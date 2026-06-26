@@ -1,0 +1,51 @@
+# =============================================================================
+# market-saturation-engine — Python dependencies
+# =============================================================================
+# Recommended: create a virtualenv before installing.
+#   python -m venv .venv && source .venv/bin/activate
+#   pip install -r requirements.txt
+# =============================================================================
+
+# --- Web framework / API ---
+django>=5.0,<6
+djangorestframework>=3.14.0
+python-dotenv>=1.0.0
+
+# --- Database (PostgreSQL + pgvector) ---
+psycopg2-binary>=2.9.0
+pgvector>=0.2.0
+SQLAlchemy>=2.0.0
+
+# --- Task queue (ARQ + Redis) ---
+arq>=0.25.0
+redis>=5.0.0
+
+# --- Data processing ---
+numpy>=1.24.0
+pandas>=2.0.0
+pillow>=10.0.0
+tqdm>=4.65.0
+
+# --- Vision + text embeddings ---
+torch>=2.0.0
+torchvision>=0.15.0
+transformers>=4.30.0            # SigLIP vision tower
+sentence-transformers>=2.2.0   # MiniLM-L12 text tower
+
+# --- The Decider (pairwise duplicate model) ---
+lightgbm>=4.0.0
+scikit-learn>=1.3.0
+
+# --- LLM-assisted classification / arbitration ---
+openai>=1.0.0                  # taxonomy classifier
+langchain>=0.1.0
+langchain-ollama>=0.1.0        # local Ollama arbiter (gray-zone clustering)
+
+# --- Market intelligence (external demand signals) ---
+pytrends>=4.9.0
+duckduckgo-search>=4.0.0
+tldextract>=5.0.0
+
+# --- Async HTTP (image downloads) ---
+aiohttp>=3.9.0
+requests>=2.28.0
