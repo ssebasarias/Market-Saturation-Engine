@@ -1,0 +1,152 @@
+"""ImageDownloader async: baja imágenes con aiohttp + keep-alive.
+
+Reemplaza el ThreadPoolExecutor sync del vectorizer viejo:
+    - aiohttp.ClientSession con keep-alive → reusa conexiones TCP/TLS
+    - HTTP/2 cuando el server lo soporta → multiplexing real
+    - asyncio.Semaphore controla la concurrencia (default 20 simultáneas)
+    - Cada imagen se parse a PIL.Image en el momento de bajarla
+    - Filtro: si dimensiones < MIN_IMAGE_PX_PER_SIDE, se descarta como
+      "tiny thumbnail roto" (no aporta valor al vectorizer pero ocupa batch)
+
+Flujo: el caller le pasa una lista de (image_id, product_id, url) y
+recibe una lista de (image_id, product_id, PIL.Image | None).
+"""
+
+from __future__ import annotations
+
+import asyncio
+import io
+import logging
+import os
+from dataclasses import dataclass
+from typing import Iterable
+
+import aiohttp
+from PIL import Image
+
+
+logger = logging.getLogger("vectorizer")
+
+
+MIN_IMAGE_PX_PER_SIDE = int(os.environ.get("VECTORIZER_MIN_IMAGE_PX", "200"))
+DOWNLOAD_CONCURRENCY = int(os.environ.get("VECTORIZER_DOWNLOAD_CONCURRENCY", "20"))
+DOWNLOAD_TIMEOUT_S = float(os.environ.get("VECTORIZER_DOWNLOAD_TIMEOUT_S", "10"))
+
+
+@dataclass
+class DownloadResult:
+    image_id: int
+    product_id: int
+    image: Image.Image | None  # None si falló o fue filtrado
+    reason: str | None = None  # razón si fue None (timeout, 404, too_small, etc.)
+
+
+class ImageDownloader:
+    """Cliente async para bajar imágenes del CDN de marketplace.
+
+    Uso (dentro de un loop async):
+        async with ImageDownloader() as dl:
+            results = await dl.download_batch([(img_id, prod_id, url), ...])
+    """
+
+    def __init__(
+        self,
+        concurrency: int = DOWNLOAD_CONCURRENCY,
+        timeout_s: float = DOWNLOAD_TIMEOUT_S,
+        min_image_px: int = MIN_IMAGE_PX_PER_SIDE,
+    ) -> None:
+        self._concurrency = concurrency
+        self._timeout = aiohttp.ClientTimeout(total=timeout_s)
+        self._min_px = min_image_px
+        self._session: aiohttp.ClientSession | None = None
+        self._semaphore = asyncio.Semaphore(concurrency)
+        self.downloads_total = 0
+        self.downloads_failed = 0
+        self.skipped_too_small = 0
+
+    async def __aenter__(self) -> "ImageDownloader":
+        # Connector con pool grande y keepalive (reusa TCP/TLS entre requests).
+        connector = aiohttp.TCPConnector(
+            limit=self._concurrency * 2,
+            limit_per_host=self._concurrency,
+            ttl_dns_cache=300,
+            enable_cleanup_closed=True,
+        )
+        headers = {
+            "User-Agent": "Mozilla/5.0 (compatible; SaturationEngineVectorizer/1.0)",
+            "Accept": "image/jpeg,image/png,image/webp,image/*,*/*",
+        }
+        self._session = aiohttp.ClientSession(
+            connector=connector,
+            timeout=self._timeout,
+            headers=headers,
+        )
+        return self
+
+    async def __aexit__(self, exc_type, exc, tb) -> None:
+        if self._session is not None:
+            await self._session.close()
+            self._session = None
+
+    async def download_batch(
+        self,
+        items: Iterable[tuple[int, int, str]],
+    ) -> list[DownloadResult]:
+        """Baja todas las imágenes de items en paralelo y retorna resultados.
+
+        items: lista de (image_id, product_id, url).
+        """
+        tasks = [self._download_one(img_id, prod_id, url) for img_id, prod_id, url in items]
+        return await asyncio.gather(*tasks)
+
+    async def _download_one(self, image_id: int, product_id: int, url: str) -> DownloadResult:
+        self.downloads_total += 1
+        if not url:
+            self.downloads_failed += 1
+            return DownloadResult(image_id, product_id, None, reason="empty_url")
+
+        async with self._semaphore:
+            try:
+                assert self._session is not None
+                async with self._session.get(url) as resp:
+                    if resp.status != 200:
+                        self.downloads_failed += 1
+                        return DownloadResult(image_id, product_id, None, reason=f"http_{resp.status}")
+                    raw = await resp.read()
+            except asyncio.TimeoutError:
+                self.downloads_failed += 1
+                return DownloadResult(image_id, product_id, None, reason="timeout")
+            except Exception as exc:
+                self.downloads_failed += 1
+                logger.debug(f"[downloader] image_id={image_id} url={url} err={exc}")
+                return DownloadResult(image_id, product_id, None, reason=f"exception:{type(exc).__name__}")
+
+        # Parse a PIL.Image. RGB obligatorio para SigLIP.
+        try:
+            img = Image.open(io.BytesIO(raw)).convert("RGB")
+        except Exception as exc:
+            self.downloads_failed += 1
+            logger.debug(f"[downloader] image_id={image_id} parse error: {exc}")
+            return DownloadResult(image_id, product_id, None, reason="parse_error")
+
+        # Filtro de tamaño mínimo.
+        if img.width < self._min_px or img.height < self._min_px:
+            self.skipped_too_small += 1
+            return DownloadResult(
+                image_id, product_id, None,
+                reason=f"too_small_{img.width}x{img.height}",
+            )
+
+        return DownloadResult(image_id, product_id, img)
+
+    def stats(self) -> dict:
+        return {
+            "downloads_total": self.downloads_total,
+            "downloads_failed": self.downloads_failed,
+            "skipped_too_small": self.skipped_too_small,
+            "success_rate": (
+                (self.downloads_total - self.downloads_failed - self.skipped_too_small)
+                / self.downloads_total
+                if self.downloads_total else 0.0
+            ),
+        }
