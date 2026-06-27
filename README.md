@@ -95,8 +95,17 @@ The engine's value is in two techniques, each with its own deep-dive:
   product. Trained with weak supervision, evaluated honestly with cluster
   metrics (B-cubed, CEAFE).
 
-See **[docs/architecture.md](docs/architecture.md)** for the full data flow and
-schema.
+## Documentation
+
+| Doc | What it covers |
+|---|---|
+| [docs/architecture.md](docs/architecture.md) | System view: components, data flow, schema, concurrency model. |
+| [docs/data-flow.md](docs/data-flow.md) | The journey of one product from ingestion to a ranked winner — the role of every file and how the DB/API/functions handle the data. |
+| [docs/saturation-detection.md](docs/saturation-detection.md) | The crown-jewel technique: turning supplier counts into a ranked opportunity signal. |
+| [docs/the-decider.md](docs/the-decider.md) | The LightGBM duplicate model — features, weak labels, honest evaluation. |
+| [docs/scraping-technique.md](docs/scraping-technique.md) | The data-acquisition method: capturing the marketplace's JSON API over XHR instead of parsing HTML. |
+| [docs/tech-stack.md](docs/tech-stack.md) | Every technology, library and framework used, and why. |
+| [docs/research.md](docs/research.md) | The research and bibliography behind the hard design decisions. |
 
 ## Tech stack
 
