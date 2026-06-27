@@ -22,6 +22,9 @@ secrets/
 *.pt
 *.onnx
 raw_data/
+datasets/
+models/
+*.sqlite3
 logs/
 *.log
 

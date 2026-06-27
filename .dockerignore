@@ -1,0 +1,12 @@
+.git
+.venv
+venv
+__pycache__
+*.pyc
+node_modules
+frontend/node_modules
+models
+datasets
+*.sqlite3
+*.log
+docs/screenshots

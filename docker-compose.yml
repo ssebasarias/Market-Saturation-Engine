@@ -1,0 +1,68 @@
+# One-command local stack: PostgreSQL+pgvector, Ollama (local LLM), Django API,
+# React/Vite frontend. No cloud services, no API keys.
+#
+#   docker compose up -d db ollama
+#   docker compose exec ollama ollama pull llama3.2
+#   docker compose up backend frontend
+#
+# Then feed data and run the pipeline stages (see README "Run it locally").
+
+services:
+  db:
+    image: pgvector/pgvector:pg17
+    environment:
+      POSTGRES_DB: mse_db
+      POSTGRES_USER: mse_admin
+      POSTGRES_PASSWORD: mse_secret
+    ports:
+      - "5432:5432"
+    volumes:
+      - mse_pg:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U mse_admin -d mse_db"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  ollama:
+    image: ollama/ollama:latest
+    ports:
+      - "11434:11434"
+    volumes:
+      - mse_ollama:/root/.ollama
+
+  backend:
+    build: .
+    environment:
+      POSTGRES_HOST: db
+      POSTGRES_PORT: "5432"
+      POSTGRES_DB: mse_db
+      POSTGRES_USER: mse_admin
+      POSTGRES_PASSWORD: mse_secret
+      OLLAMA_BASE_URL: http://ollama:11434
+      DEMO_OPEN_API: "1"
+      DJANGO_DEBUG: "1"
+    ports:
+      - "8011:8011"
+    depends_on:
+      db:
+        condition: service_healthy
+    # NOTE: the vectorizer stage benefits from an NVIDIA GPU (SigLIP); the rest
+    # of the pipeline and the API run fine on CPU.
+
+  frontend:
+    image: node:20-alpine
+    working_dir: /app
+    volumes:
+      - ./frontend:/app
+    environment:
+      VITE_API_TARGET: http://backend:8011
+    ports:
+      - "5174:5174"
+    command: sh -c "npm install && npm run dev -- --host"
+    depends_on:
+      - backend
+
+volumes:
+  mse_pg:
+  mse_ollama:
