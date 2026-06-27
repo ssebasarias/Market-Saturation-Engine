@@ -6,13 +6,23 @@ they are thin DRF permission stubs so the API layer reads the same way; replace
 the bodies with your own auth to enforce real access control.
 """
 
+import os
+
 from rest_framework.permissions import BasePermission
+
+
+def _demo_open() -> bool:
+    """Local-demo escape hatch: open the API so the showcase UI renders real
+    data without an auth flow. NEVER set this in production."""
+    return os.environ.get("DEMO_OPEN_API", "").strip().lower() in ("1", "true", "yes")
 
 
 class IsAdminRole(BasePermission):
     """Allow only staff/admin users. Swap in your own role check."""
 
     def has_permission(self, request, view):
+        if _demo_open():
+            return True
         user = getattr(request, "user", None)
         return bool(user and user.is_authenticated and user.is_staff)
 
@@ -29,6 +39,8 @@ def MinSubscriptionTier(min_tier):
         required_tier = min_tier
 
         def has_permission(self, request, view):
+            if _demo_open():
+                return True
             user = getattr(request, "user", None)
             return bool(user and user.is_authenticated)
 
