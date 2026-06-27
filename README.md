@@ -11,6 +11,36 @@ product marketplace, not a specific one.
 
 ---
 
+## Live demo — running on real data
+
+The engine has been run end-to-end on a real scraped catalog (~3,000 products
+with visual + text embeddings): the **Decider** (LightGBM) was trained, the
+**clusterizer** resolved near-duplicate listings into concepts, and the
+**scorers** ranked the openings — all served through the Django API and a
+React + Vite frontend.
+
+### Overview — live pipeline metrics
+Every number is computed live from the database: products ingested, product
+concepts resolved (and how many span multiple suppliers), pairwise Decider
+decisions, and winner candidates.
+
+![Overview](docs/screenshots/mse-01-overview.png)
+
+### The Gold Mine — ranked product opportunities
+Each card is one resolved product concept (its near-duplicate listings collapsed
+across suppliers), ranked by **winner score** = low saturation × healthy margin.
+
+![Gold Mine](docs/screenshots/mse-02-goldmine.png)
+
+### The Match Lab — human-in-the-loop duplicate review
+When the Decider isn't confident two listings are the **same physical product**,
+the pair lands here for a human call (a "Tinder for products"). Each decision
+becomes ground-truth feedback that sharpens the model.
+
+![Match Lab](docs/screenshots/mse-03-matchlab.png)
+
+---
+
 ## The problem
 
 On any dropshipping/reseller marketplace, thousands of suppliers list the same
@@ -99,23 +129,56 @@ scripts/              # stage orchestrator + decider training / eval commands
 frontend/             # React review & monitoring UIs
 ```
 
-## Try the data flow
+## Run it locally
 
-The engine runs against a synthetic catalog so you can see the shape of the data
-without any live marketplace:
+Everything runs locally — **no cloud APIs, no keys**. The only services are
+PostgreSQL (with pgvector) and a local Ollama server.
+
+**1. Infrastructure** (PostgreSQL + pgvector, Ollama):
+
+```bash
+docker compose up -d db ollama
+docker compose exec ollama ollama pull llama3.2
+```
+
+**2. Backend** (Django + DRF):
 
 ```bash
 python -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt
+python manage.py migrate          # creates the schema + enables pgvector
+python manage.py runserver 0.0.0.0:8011
+```
 
-# Generate a synthetic catalog of near-duplicate listings across suppliers
+**3. Feed it data and run the pipeline.** Either generate a synthetic catalog:
+
+```bash
 python sample_data/generate_sample_catalog.py --products 600 --out sample_data/catalog.jsonl
 ```
 
-The synthetic catalog is built from a fixed set of *concepts*, each offered by a
-varying number of suppliers (some deliberately saturated, some not), which is
-exactly the structure the clusterizer and saturation detector are designed to
-untangle.
+…then run the stages (each is an independent worker):
+
+```bash
+python manage.py unified_product_winner --stage loader        # ingest + saturation filter
+python manage.py unified_product_winner --stage vectorizer    # SigLIP + MiniLM embeddings
+python manage.py build_decider_dataset --output datasets/d.csv --format csv
+python manage.py train_decider --dataset datasets/d.csv --output-dir models
+CLUSTERIZER_USE_DECIDER=true python manage.py unified_product_winner --stage clusterizer
+python manage.py unified_product_winner --stage winner_scorer
+```
+
+**4. Frontend** (React + Vite):
+
+```bash
+cd frontend && npm install && npm run dev    # http://localhost:5174
+```
+
+Open `http://localhost:5174` — the Overview, Gold Mine, and Match Lab render the
+results live from the database (the screenshots above were captured this way).
+
+> The LLM stages (taxonomy classifier, cluster gray-zone arbiter) call your
+> local Ollama server over plain HTTP — set `DEMO_OPEN_API=1` when running the
+> backend to open the API for the local UI without an auth flow.
 
 ## Status & scope
 
