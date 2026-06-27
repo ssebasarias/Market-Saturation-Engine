@@ -1,21 +1,39 @@
+"""
+Taxonomy classifier — assigns a short, general *concept* to a product.
+
+Two-tier design (cheap first, LLM only when needed):
+
+1. **Neighbor consensus (free, no model call).** If the product's visual
+   nearest-neighbors already agree on a concept with high similarity, we adopt
+   that concept directly. `compute_concept_consensus` / `should_call_llm`
+   implement this — it resolves the large majority of products with zero LLM
+   cost.
+2. **Local LLM fallback (Ollama).** Only the ambiguous remainder is sent to a
+   **local** Ollama model (Llama 3.x by default). No cloud API, no API key — the
+   whole pipeline is reproducible offline. If Ollama is unreachable the
+   classifier degrades gracefully (returns None; the worker keeps UNKNOWN).
+"""
+
 from __future__ import annotations
 
 import json
 import logging
 import os
+import re
 from collections import Counter
 
-from openai import OpenAI
+# Reuse the same Ollama endpoint resolution the cluster arbiter uses (handles
+# localhost / host.docker.internal / container-name fallbacks).
+from saturation_engine.services.ollama_client import resolve_ollama_base_url
 
-# Log Setup
-logging.basicConfig(level=logging.INFO, format='%(asctime)s - %(levelname)s - %(message)s')
+logging.basicConfig(level=logging.INFO, format="%(asctime)s - %(levelname)s - %(message)s")
 logger = logging.getLogger(__name__)
 
-# --- Config desde entorno ---
-OPENAI_API_KEY = os.getenv("OPENAI_API_KEY", "").strip()
-OPENAI_CLASSIFIER_MODEL = os.getenv("OPENAI_CLASSIFIER_MODEL", "gpt-4o-mini")
+# --- Config (local Ollama only) ---
+CLASSIFIER_OLLAMA_MODEL = os.getenv("CLASSIFIER_OLLAMA_MODEL", "llama3.2")
+CLASSIFIER_OLLAMA_TIMEOUT = int(os.getenv("CLASSIFIER_OLLAMA_TIMEOUT", "30"))
 
-# Consenso: solo vecinos con similitud > 0.88; concepto dominante >= 80%
+# Consensus: only neighbors with similarity > 0.88; dominant concept >= 80%.
 SIMILARITY_THRESHOLD = 0.88
 CONSENSUS_MIN_CONFIDENCE = 0.80
 CONSENSUS_MIN_VALID_NEIGHBORS = 1
@@ -23,14 +41,9 @@ CONSENSUS_MIN_VALID_NEIGHBORS = 1
 
 def compute_concept_consensus(neighbors_with_similarity: list[dict]) -> dict:
     """
-    Evalúa consenso de concepto entre vecinos con similitud > SIMILARITY_THRESHOLD.
-    Normaliza concepto a minúsculas para contar; asigna la forma más frecuente.
-    Returns: {
-        "concept": str | None,
-        "confidence": float,
-        "dominant_neighbor": dict | None,
-        "valid_count": int,
-    }
+    Evaluate concept consensus among neighbors with similarity > SIMILARITY_THRESHOLD.
+    Normalizes concepts to lowercase to count; assigns the most frequent form.
+    Returns: {"concept": str|None, "confidence": float, "dominant_neighbor": dict|None, "valid_count": int}
     """
     valid = [
         n for n in neighbors_with_similarity
@@ -41,18 +54,13 @@ def compute_concept_consensus(neighbors_with_similarity: list[dict]) -> dict:
     if valid_count < CONSENSUS_MIN_VALID_NEIGHBORS:
         return {"concept": None, "confidence": 0.0, "dominant_neighbor": None, "valid_count": valid_count}
 
-    # Contar por concepto normalizado (minúsculas)
     normalized_counts: Counter = Counter()
-    # Guardar una forma "original" por concepto normalizado (la que más se repite)
     form_by_normalized: dict[str, str] = {}
-    count_by_normalized: dict[str, int] = {}
 
     for n in valid:
         raw = (n.get("concept") or "").strip()
         norm = raw.lower()
         normalized_counts[norm] += 1
-        count_by_normalized[norm] = normalized_counts[norm]
-        # Mantener la forma que más aparece (cualquiera de las que tienen ese count)
         form_by_normalized[norm] = raw
 
     if not normalized_counts:
@@ -62,7 +70,6 @@ def compute_concept_consensus(neighbors_with_similarity: list[dict]) -> dict:
     confidence = dominant_count / valid_count
     concept_display = form_by_normalized.get(dominant_norm) or dominant_norm
 
-    # Vecino dominante: uno que tenga ese concepto (preferir el de mayor similitud)
     candidates = [n for n in valid if (n.get("concept") or "").strip().lower() == dominant_norm]
     dominant_neighbor = max(candidates, key=lambda x: x.get("similarity") or 0) if candidates else None
 
@@ -75,10 +82,7 @@ def compute_concept_consensus(neighbors_with_similarity: list[dict]) -> dict:
 
 
 def should_call_llm(consensus_result: dict, neighbors_filtered: list) -> bool:
-    """
-    True si hay que usar LLM: pocos vecinos válidos, sin concepto, sin consenso >= 80%.
-    False si hay consenso fuerte (>= 80% y al menos 1 vecino válido).
-    """
+    """True if we must fall back to the LLM: too few valid neighbors, no concept, or weak consensus."""
     if consensus_result["valid_count"] < CONSENSUS_MIN_VALID_NEIGHBORS:
         return True
     if consensus_result["concept"] is None:
@@ -89,10 +93,7 @@ def should_call_llm(consensus_result: dict, neighbors_filtered: list) -> bool:
 
 
 def assign_concept_from_neighbors(consensus_result: dict) -> dict:
-    """
-    Devuelve dict compatible con el classifier: concept_name, parent_industry, taxonomy_level.
-    industry/level del vecino dominante; si no tiene, None.
-    """
+    """Return a classifier-compatible dict: concept_name, parent_industry, classification."""
     concept_name = (consensus_result.get("concept") or "").strip()
     dominant = consensus_result.get("dominant_neighbor") or {}
     return {
@@ -102,35 +103,42 @@ def assign_concept_from_neighbors(consensus_result: dict) -> dict:
     }
 
 
-# Prompt reducido para uso como fallback (máx 5 vecinos en contexto)
-SYSTEM_PROMPT = """Eres un taxónomo de e-commerce. Clasifica el producto en un concepto corto y general.
+# Compact prompt for the LLM fallback (max 5 neighbors in context).
+SYSTEM_PROMPT = """You are an e-commerce taxonomist. Classify the product into a short, general concept.
 
-Niveles: INDUSTRY (sector amplio), CONCEPT (tipo de producto), PRODUCT (item concreto).
-Responde solo con este JSON (sin markdown):
-{"term": "...", "classification": "INDUSTRY|CONCEPT|PRODUCT|UNKNOWN", "concept_name": "Nombre Estandarizado", "parent_industry": "Industria", "reason": "Breve."}
+Levels: INDUSTRY (broad sector), CONCEPT (product type), PRODUCT (specific item).
+Reply ONLY with this JSON (no markdown):
+{"term": "...", "classification": "INDUSTRY|CONCEPT|PRODUCT|UNKNOWN", "concept_name": "Standardized Name", "parent_industry": "Industry", "reason": "Brief."}
 """
 
 
 def _build_user_message(term: str, context_visual: str, source_categories: str) -> str:
-    return f"""Producto: '{term}'
-Categorías: {source_categories}
+    return f"""Product: '{term}'
+Categories: {source_categories}
 
-Vecinos visuales (título, concepto, similitud):
+Visual neighbors (title, concept, similarity):
 {context_visual}
 """
 
 
 class TaxonomistAI:
-    """Clasificador taxonómico usando OpenAI API (cloud)."""
+    """Taxonomy classifier backed by a LOCAL Ollama model (no cloud API)."""
 
-    def __init__(self, model_name: str | None = None, api_key: str | None = None):
-        self.model = (model_name or OPENAI_CLASSIFIER_MODEL).strip() or "gpt-4o-mini"
-        key = (api_key or OPENAI_API_KEY).strip()
-        if not key:
-            raise ValueError(
-                "OPENAI_API_KEY no está configurada. Añade OPENAI_API_KEY=sk-... en tu archivo .env"
-            )
-        self.client = OpenAI(api_key=key)
+    def __init__(self, model_name: str | None = None, base_url: str | None = None):
+        self.model = (model_name or CLASSIFIER_OLLAMA_MODEL).strip() or "llama3.2"
+        self.timeout = CLASSIFIER_OLLAMA_TIMEOUT
+        self._base_url = base_url
+        self._resolved = base_url is not None
+
+    def _ensure_base_url(self) -> str | None:
+        if not self._resolved:
+            try:
+                self._base_url = resolve_ollama_base_url()
+            except Exception as e:
+                logger.warning("resolve_ollama_base_url failed: %s", e)
+                self._base_url = None
+            self._resolved = True
+        return self._base_url
 
     def classify(
         self,
@@ -138,66 +146,65 @@ class TaxonomistAI:
         visual_context: list[dict] | None = None,
         source_categories: list[str] | None = None,
     ) -> dict | None:
-        """
-        Clasifica un término con contexto enriquecido (vecinos visuales + categorías fuente).
-        Devuelve dict con concept_name, parent_industry, classification, reason (y term).
-        """
+        """Classify a term with enriched context (visual neighbors + source categories)."""
+        base_url = self._ensure_base_url()
+        if not base_url:
+            logger.warning("Ollama not reachable; skipping LLM classification for '%s'.", term)
+            return None
+
+        ctx_str = "Not available"
+        if visual_context:
+            lines = []
+            for v in visual_context[:5]:  # max 5 neighbors to keep the prompt small
+                t = v.get("title", "N/A")
+                con = v.get("concept", "")
+                sim = v.get("similarity")
+                line = f"- {t}"
+                if con:
+                    line += f" | Concept: {con}"
+                if sim is not None:
+                    line += f" | sim: {sim:.2f}"
+                lines.append(line)
+            ctx_str = "\n".join(lines)
+
+        cats_str = ", ".join(source_categories) if source_categories else "Not available"
+        prompt = f"{SYSTEM_PROMPT}\n\n{_build_user_message(term, ctx_str, cats_str)}"
+
+        raw = self._call_ollama(base_url, prompt)
+        if not raw:
+            return None
         try:
-            ctx_str = "No disponible"
-            if visual_context and len(visual_context) > 0:
-                lines = []
-                for i, v in enumerate(visual_context[:5]):  # Máximo 5 vecinos para reducir tokens
-                    t = v.get("title", "N/A")
-                    con = v.get("concept", "")
-                    sim = v.get("similarity")
-                    line = f"- {t}"
-                    if con:
-                        line += f" | Concept: {con}"
-                    if sim is not None:
-                        line += f" | sim: {sim:.2f}"
-                    lines.append(line)
-                ctx_str = "\n".join(lines)
-
-            cats_str = "No disponibles"
-            if source_categories and len(source_categories) > 0:
-                cats_str = ", ".join(source_categories)
-
-            user_content = _build_user_message(term, ctx_str, cats_str)
-
-            response = self.client.chat.completions.create(
-                model=self.model,
-                messages=[
-                    {"role": "system", "content": SYSTEM_PROMPT},
-                    {"role": "user", "content": user_content},
-                ],
-                temperature=0,
-                response_format={"type": "json_object"},
-            )
-
-            content = (response.choices[0].message.content or "").strip()
-            if not content:
-                logger.error("❌ Respuesta vacía de OpenAI")
-                return None
-
-            # Extracción robusta de JSON (por si viene envuelto en markdown)
-            start = content.find("{")
-            end = content.rfind("}") + 1
+            start, end = raw.find("{"), raw.rfind("}") + 1
             if start != -1 and end > start:
-                json_str = content[start:end]
-                data = json.loads(json_str)
-                return data
-            logger.error(f"❌ No se pudo extraer JSON de la respuesta: {content[:200]}")
-            return None
-
+                return json.loads(raw[start:end])
         except json.JSONDecodeError as e:
-            logger.error(f"❌ Error parseando JSON de OpenAI: {e}")
-            return None
+            logger.error("Could not parse JSON from Ollama: %s", e)
+        return None
+
+    def _call_ollama(self, base_url: str, prompt: str) -> str | None:
+        """POST /api/generate with format=json. Returns the response text or None."""
+        import requests
+
+        url = f"{base_url.rstrip('/')}/api/generate"
+        payload = {
+            "model": self.model,
+            "prompt": prompt,
+            "stream": False,
+            "format": "json",
+            "options": {"temperature": 0.0},
+        }
+        try:
+            resp = requests.post(url, json=payload, timeout=self.timeout)
+            if resp.status_code != 200:
+                logger.warning("Ollama HTTP %s at %s", resp.status_code, url)
+                return None
+            return resp.json().get("response", "")
         except Exception as e:
-            logger.error(f"❌ AI Classification Error: {e}")
+            logger.warning("Ollama call failed: %s", e)
             return None
 
 
-# Singleton Helper (misma interfaz que antes)
+# Singleton helper (same interface as before).
 _taxonomist: TaxonomistAI | None = None
 
 

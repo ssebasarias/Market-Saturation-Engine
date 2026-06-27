@@ -33,7 +33,7 @@ from typing import Optional
 logger = logging.getLogger("clusterizer.arbiter")
 
 # Reusamos la resolucion de endpoint de meta_scholar (no la reimplementamos).
-from saturation_engine.workers.meta_scholar import resolve_ollama_base_url
+from saturation_engine.services.ollama_client import resolve_ollama_base_url
 
 
 _PROMPT_TEMPLATE = (
