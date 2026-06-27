@@ -20,5 +20,6 @@ ENV DJANGO_SETTINGS_MODULE=config.settings \
 
 EXPOSE 8011
 
-# Apply migrations (enables pgvector + builds the schema) then serve the API.
-CMD ["sh", "-c", "python manage.py migrate && python manage.py runserver 0.0.0.0:8011"]
+# Apply migrations then serve. --fake-initial lets the schema that ships in the
+# seed dump coexist with Django's migration state (no-op on a fresh DB).
+CMD ["sh", "-c", "python manage.py migrate --fake-initial && python manage.py runserver 0.0.0.0:8011"]

@@ -18,6 +18,9 @@ services:
       - "5432:5432"
     volumes:
       - mse_pg:/var/lib/postgresql/data
+      # Real data seed (~3k products + embeddings + clusters). PostgreSQL loads
+      # and gunzips this automatically on the FIRST start (empty data volume).
+      - ./seed/mse_seed.sql.gz:/docker-entrypoint-initdb.d/seed.sql.gz:ro
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -U mse_admin -d mse_db"]
       interval: 10s
