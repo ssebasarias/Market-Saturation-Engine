@@ -137,3 +137,26 @@ def test_fetch_reads_the_whole_streamed_body(make_image, to_bytes):
     ok, too_big = asyncio.run(run())
     assert ok.content == big
     assert too_big.content is None and too_big.error == "too_large"
+
+
+def test_unexpected_errors_never_crash_the_batch(monkeypatch, make_image, to_bytes):
+    """A malformed URL or a decoder bug must become an error row, not a crash."""
+    jpg = to_bytes(make_image(4, size=64), "JPEG")
+
+    async def ok(request, n):
+        return web.Response(body=jpg, content_type="image/jpeg")
+
+    def boom(data):
+        raise RuntimeError("decoder exploded")
+
+    async def run():
+        async with serve({"/a.jpg": ok}) as (base, _):
+            async with ih.ImageFetcher(concurrency=2, timeout_s=2, retries=0, max_rps=0) as f:
+                bad_url = await f.fetch(1, "http://exa mple.invalid:notaport/x.jpg")
+                monkeypatch.setattr(ih, "compute_hashes", boom)
+                outcomes = await ih.fetch_and_hash([(2, base + "/a.jpg")], fetcher=f)
+            return bad_url, outcomes[0]
+
+    bad_url, decoded = asyncio.run(run())
+    assert bad_url.content is None and bad_url.error.startswith(("error:", "client_error:"))
+    assert decoded.status == ih.STATUS_DECODE_ERROR and "RuntimeError" in decoded.error

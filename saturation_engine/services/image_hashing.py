@@ -321,6 +321,9 @@ class ImageFetcher:
                     result.error, retry = "timeout", True
                 except aiohttp.ClientError as exc:
                     result.error, retry = f"client_error:{type(exc).__name__}", True
+                except Exception as exc:  # malformed URL, unexpected library error
+                    result.error = f"error:{type(exc).__name__}"
+                    return result
                 if not retry or attempt >= self.retries:
                     return result
                 await asyncio.sleep(self.backoff_base_s * (2**attempt) * (0.5 + random.random()))
@@ -366,9 +369,10 @@ async def fetch_and_hash(
         size = len(data)
         try:
             res = await loop.run_in_executor(executor, compute_hashes, data)
-        except ImageDecodeError as exc:
+        except Exception as exc:  # ImageDecodeError or anything the decoder raises
+            msg = str(exc) if isinstance(exc, ImageDecodeError) else f"{type(exc).__name__}: {exc}"
             return HashOutcome(
-                key, url, STATUS_DECODE_ERROR, error=str(exc)[:200], bytes=size,
+                key, url, STATUS_DECODE_ERROR, error=msg[:200], bytes=size,
                 attempts=fetched.attempts,
             )
         finally:
