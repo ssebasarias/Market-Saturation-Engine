@@ -226,12 +226,40 @@ Notas del refresco:
 4. Cada etiqueta es una fila de **`pair_labels`** con `source='HUMAN'`, `labeled_by` (por defecto `"dueño"`,
    D-114), `origin` = la cola (`candidate_pairs:gray`, …; D-123) y `notes` opcional. Re-etiquetar el mismo par
    actualiza la fila.
-5. Conteos: `GET /api/v2/review/stats/` (`by_label`, `by_origin`, `eval_ready`…).
+5. Conteos: `GET /api/v2/review/stats/` (`by_label`, `by_origin`, `eval_ready`…; `claude`, `by_source_detail` y
+   `human_vs_claude` para las etiquetas de Claude).
+6. Los pares que solo etiquetó Claude **siguen en la cola** (D-192) y llegan con `claude_label`: re-etiquetarlos
+   mide el acuerdo y, si discrepan, la etiqueta humana gana (D-191).
+
+### 4.1 Etiquetas de Claude (scripts)
+
+Claude etiqueta lotes de pares fuera de la UI; el protocolo completo (criterios, formato, riesgos) está en
+[etiquetas-claude.md](etiquetas-claude.md).
+
+```bash
+# 1) Lote para el anotador: mismas colas que la UI; excluye pares con etiqueta HUMAN o CLAUDE y los de otros lotes.
+#    Fotos a raw_data/label_cache/ (512 px); exporte desde el checkout donde se va a etiquetar (rutas absolutas).
+py scripts/export_review_pairs.py --batch-id b01 --queues winners,random,gray --per-queue 100
+# 2) El anotador escribe docs/evidencia/etiquetas-claude/batches/b01/labels.csv
+#    (pair_id,pid_a,pid_b,label,confidence,reason)
+# 3) Importar como source='CLAUDE' (idempotente; primero simulación)
+py scripts/import_claude_labels.py docs/evidencia/etiquetas-claude/batches/b01/labels.csv \
+    --batch-dir docs/evidencia/etiquetas-claude/batches/b01 --dry-run
+py scripts/import_claude_labels.py docs/evidencia/etiquetas-claude/batches/b01/labels.csv \
+    --batch-dir docs/evidencia/etiquetas-claude/batches/b01
+# 4) Acuerdo con juez, scorer ps1, build publicado y humanos
+py scripts/label_agreement_report.py --out docs/evidencia/etiquetas-claude/acuerdo-b01.md
+# 5) Un build NUEVO las usa (§3, pasos 6 y 6b)
+py manage.py build_clusters_v2 --build cv2.N --judge-cache-only
+py manage.py score_winners_v2 --build cv2.N
+py manage.py publish_build --build cv2.N
+```
 
 Qué pasa después con las etiquetas:
 
 - El **siguiente `build_clusters_v2`** las usa: SAME/VARIANT ⇒ arista aceptada (`HUMAN`), DIFFERENT ⇒ veto
-  ([cluster-v2.md](cluster-v2.md) §2).
+  ([cluster-v2.md](cluster-v2.md) §2). Las de Claude entran igual, con `band_source = 'CLAUDE'`; si un par tiene
+  las dos, gana la humana (D-190, D-191).
 - **`score_winners_v2`** las cuenta al verificar: un SAME con otro proveedor puede llevar un ganador a ≥ 3
   proveedores y marcarlo `REJECTED` ([winners-v2.md](winners-v2.md) §3).
 - Son la semilla del **gold set** que todavía no existe (H-144): con ~300–500 pares se pueden calibrar las

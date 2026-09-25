@@ -1,0 +1,170 @@
+"""Exporta un lote de pares de las colas de revisión para el anotador Claude (D-190…D-194).
+
+    py scripts/export_review_pairs.py --batch-id b01 --queues winners,random,gray --per-queue 100
+    py scripts/export_review_pairs.py --batch-id smoke --per-queue 3            # prueba rápida
+
+Toma los pares con el mismo SQL que la UI (``views/v2/review.queue_pairs`` + ``enrich_pairs``), del build
+publicado por defecto (``build_registry``) o de ``--build``. Por defecto **excluye** los pares que ya tienen
+etiqueta HUMAN o CLAUDE (``--exclude-labeled``) y los pares de los otros lotes de ``--out-dir``
+(``--no-skip-exported`` lo desactiva). Escribe:
+
+* ``<out-dir>/<batch-id>/pairs.json`` — lista de pares (``pair_id``, ``origin``, ``queue``, ``pid_a``,
+  ``pid_b``, ``a``/``b`` con título, precio, proveedor, categorías, descripción ≤ 400 caracteres,
+  ``image_paths`` locales; ``signals`` y ``context``). Sin veredictos del juez ni ``p_same`` (D-193).
+* ``<out-dir>/<batch-id>/manifest.md`` — conteos por cola y origen, imágenes fallidas.
+
+Las fotos (principal + hasta 2 de galería) se bajan a ``--cache-dir/<pid>/main.jpg, g1.jpg, g2.jpg``
+(por defecto ``raw_data/label_cache/``, fuera de git), reducidas a ``--image-max`` px, JPEG calidad 80,
+con 3 reintentos, 20 s de timeout y ≤ 4 hilos; lo que ya existe no se vuelve a bajar. Solo lee la BD.
+"""
+
+from __future__ import annotations
+
+import argparse
+import json
+import os
+import sys
+import time
+from datetime import datetime
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
+from saturation_engine.console import utf8_stdio  # noqa: E402
+
+utf8_stdio()  # cp1252 al redirigir en Windows (H-124)
+os.environ.setdefault("DJANGO_SETTINGS_MODULE", "config.settings")
+
+import django  # noqa: E402
+
+django.setup()
+
+from django.conf import settings  # noqa: E402
+
+from saturation_engine.services import claude_labels as cl  # noqa: E402
+from saturation_engine.services import labels_common as lc  # noqa: E402
+from saturation_engine.views.v2.common import OptionalTables, latest_build  # noqa: E402
+from saturation_engine.views.v2.review import DEFAULT_BAND, STRATEGIES, enrich_pairs, queue_pairs  # noqa: E402
+
+DEFAULT_OUT = ROOT / "docs" / "evidencia" / "etiquetas-claude" / "batches"
+DEFAULT_CACHE = ROOT / "raw_data" / "label_cache"
+
+
+def parse_args(argv=None) -> argparse.Namespace:
+    ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
+    ap.add_argument("--build", help="build de clústeres (por defecto el publicado en build_registry)")
+    ap.add_argument("--queues", default="winners,random,gray", help="colas en orden: winners,random,gray")
+    ap.add_argument("--per-queue", type=int, default=50, help="pares por cola (defecto 50)")
+    ap.add_argument("--out-dir", type=Path, default=DEFAULT_OUT, help=f"carpeta de lotes (defecto {DEFAULT_OUT})")
+    ap.add_argument("--batch-id", required=True, help="nombre del lote: [A-Za-z0-9_.-]")
+    ap.add_argument("--image-max", type=int, default=cl.IMAGE_MAX_SIDE, help="lado máximo de las fotos en px")
+    ap.add_argument("--cache-dir", type=Path, default=DEFAULT_CACHE, help=f"caché de fotos (defecto {DEFAULT_CACHE})")
+    ap.add_argument("--exclude-labeled", default=",".join(lc.TRUSTED_LABEL_SOURCES),
+                    help="fuentes cuyas etiquetas sacan el par del lote (defecto HUMAN,CLAUDE; 'none' = ninguna)")
+    ap.add_argument("--no-skip-exported", action="store_true", help="no excluir pares de otros lotes de --out-dir")
+    ap.add_argument("--include-judged", action="store_true",
+                    help="cola winners: incluir pares con veredicto del juez de confianza >= 0.8 (como la UI)")
+    ap.add_argument("--vmin", type=float, default=DEFAULT_BAND[0], help="cola gray: visual_cos mínimo")
+    ap.add_argument("--vmax", type=float, default=DEFAULT_BAND[1], help="cola gray: visual_cos máximo (excluido)")
+    ap.add_argument("--seed", type=int, default=None, help="semilla de la cola random (repetible con los mismos datos)")
+    ap.add_argument("--threads", type=int, default=cl.MAX_THREADS, help="hilos de descarga (máximo 4)")
+    ap.add_argument("--no-images", action="store_true", help="no descargar fotos (image_paths vacío)")
+    args = ap.parse_args(argv)
+    if not args.batch_id or any(c not in "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789_.-"
+                                for c in args.batch_id):
+        ap.error("--batch-id solo admite letras, dígitos, '_', '.' y '-'")
+    args.queue_list = [q.strip().lower() for q in args.queues.split(",") if q.strip()]
+    bad = [q for q in args.queue_list if q not in STRATEGIES]
+    if bad or not args.queue_list:
+        ap.error(f"colas desconocidas {bad}; use {list(STRATEGIES)}")
+    if not 1 <= args.per_queue <= 2000:
+        ap.error("--per-queue debe estar entre 1 y 2000")
+    if not 64 <= args.image_max <= 2048:
+        ap.error("--image-max debe estar entre 64 y 2048")
+    if not 0.0 <= args.vmin < args.vmax <= 1.0:
+        ap.error("se requiere 0 <= vmin < vmax <= 1")
+    raw = args.exclude_labeled.strip()
+    args.excluded = () if raw.lower() in ("", "none", "ninguna") else tuple(
+        s.strip().upper() for s in raw.split(",") if s.strip())
+    try:
+        lc.check_sources(args.excluded)
+    except ValueError as exc:
+        ap.error(str(exc))
+    return args
+
+
+def main(argv=None) -> int:
+    args = parse_args(argv)
+    t0 = time.perf_counter()
+
+    def say(msg: str) -> None:
+        print(f"[{time.perf_counter() - t0:6.1f}s] {msg}", flush=True)
+
+    build = args.build or latest_build()
+    if not build:
+        print("No hay ningún build de clústeres: nada que exportar.", file=sys.stderr)
+        return 2
+    out_dir = args.out_dir if args.out_dir.is_absolute() else (Path.cwd() / args.out_dir)
+    batch_dir = out_dir / args.batch_id
+    cache_dir = (args.cache_dir if args.cache_dir.is_absolute() else Path.cwd() / args.cache_dir).resolve()
+    skip_exported = set() if args.no_skip_exported else cl.exported_pair_keys(out_dir, exclude_batch=args.batch_id)
+    say(f"build {build}; colas {args.queue_list} × {args.per_queue}; excluye etiquetas {list(args.excluded)}; "
+        f"pares de otros lotes excluidos: {len(skip_exported)}")
+
+    ot = OptionalTables()
+    skip = sorted(skip_exported)
+    enriched: list[tuple[str, dict]] = []
+    queue_info: dict[str, dict] = {}
+    for q in args.queue_list:
+        res = queue_pairs(ot, q, build, args.per_queue, skip, band=(args.vmin, args.vmax),
+                          include_judged=args.include_judged, label_sources=args.excluded, seed=args.seed)
+        pairs = enrich_pairs(ot, res["raw"], build)[: args.per_queue]
+        queue_info[q] = {"source": res["source"], "fallback": res["fallback"], "note": res["note"],
+                         "winners": res["winners"], "n": len(pairs)}
+        say(f"cola {q}: {len(pairs)} pares (fuente {res['source']}{', respaldo' if res['fallback'] else ''})")
+        for p in pairs:
+            enriched.append((q, p))
+            skip.append((p["pid_a"], p["pid_b"]))  # una cola posterior no repite el par
+
+    pids = {int(x) for _, p in enriched for x in (p["pid_a"], p["pid_b"])}
+    extras = cl.load_product_extras(pids)
+    briefs = {int(p[s]["id"]): p[s] for _, p in enriched for s in ("a", "b")}  # imagen + galería ≤ 3
+    images: list[cl.ImageResult] = []
+    if not args.no_images:
+        jobs = cl.image_jobs(briefs)
+        say(f"fotos: {len(jobs)} para {len(briefs)} productos → {cache_dir}")
+        images = cl.download_images(jobs, cache_dir, threads=args.threads, max_side=args.image_max,
+                                    quality=cl.JPEG_QUALITY, progress=say)
+    paths: dict[int, list[str]] = {}
+    for im in images:
+        if im.ok:
+            paths.setdefault(im.pid, []).append(str(im.path.resolve()))
+    for pid in paths:  # main, g1, g2
+        paths[pid].sort(key=lambda s: (not s.endswith("main.jpg"), s))
+
+    records = [cl.pair_record(p, q, extras, paths) for q, p in enriched]
+    batch_dir.mkdir(parents=True, exist_ok=True)
+    (batch_dir / "pairs.json").write_text(json.dumps(records, ensure_ascii=False, indent=1, default=str),
+                                          encoding="utf-8")
+    meta = {
+        "batch_id": args.batch_id,
+        "created_at": datetime.now().strftime("%Y-%m-%d %H:%M"),
+        "database": settings.DATABASES["default"]["NAME"],
+        "build": build,
+        "command": "py scripts/export_review_pairs.py " + " ".join(sys.argv[1:] if argv is None else argv),
+        "excluded_sources": list(args.excluded),
+        "skip_exported": not args.no_skip_exported,
+        "n_skipped_exported": len(skip_exported),
+        "queues": args.queue_list,
+        "per_queue": args.per_queue,
+        "queue_info": queue_info,
+    }
+    (batch_dir / "manifest.md").write_text(cl.manifest_markdown(meta, records, images), encoding="utf-8")
+    failed = sum(1 for i in images if not i.ok)
+    say(f"lote {args.batch_id}: {len(records)} pares; fotos ok {len(images) - failed}, fallidas {failed} "
+        f"→ {batch_dir}")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

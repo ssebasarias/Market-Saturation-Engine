@@ -1,0 +1,3 @@
+pair_id,pid_a,pid_b,label,confidence,reason
+949629-1833324,949629,1833324,DIFFERENT,alta,fila de prueba (smoke) - no es una etiqueta real
+1462064-1650570,1462064,1650570,UNSURE,baja,fila de prueba (smoke) - no es una etiqueta real

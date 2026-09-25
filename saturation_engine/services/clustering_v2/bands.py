@@ -3,8 +3,9 @@
 Every candidate pair gets a fused score and one of four bands:
 
 * ``ACCEPT`` – D-041 auto-accept rules (with D-109: pHash needs visual >= 0.783),
-  the D-040 no-visual text path, a human SAME/VARIANT label or a judge SAME/VARIANT;
-* ``REJECT`` – low signals, a x4 price gap (unless ``title_core`` is equal), a human
+  the D-040 no-visual text path, a trusted (HUMAN or CLAUDE, D-190) SAME/VARIANT label or a
+  judge SAME/VARIANT;
+* ``REJECT`` – low signals, a x4 price gap (unless ``title_core`` is equal), a trusted
   DIFFERENT label or a judge DIFFERENT / DIFFERENT_MODEL (the last two are *vetoes*);
 * ``GRAY``   – everything else (goes to the judge by priority). What is still GRAY after
   the judge and the human labels is decided by the calibrated pair scorer when it is
@@ -36,6 +37,10 @@ J_SCORER = "SCORER"  # GRAY pair accepted by the calibrated pair scorer (D-145/D
 
 # what decided the final band of a pair (pair_decisions.band_source; None = still GRAY)
 SRC_RULES, SRC_HUMAN, SRC_JUDGE, SRC_SCORER = "RULES", "HUMAN", "JUDGE", "SCORER"
+#: ``band_source`` of a pair decided by a CLAUDE label (``pair_labels.source = 'CLAUDE'``). The label acts
+#: exactly like a human one (reason ``HUMAN_*``, join method ``HUMAN``, veto); only the provenance
+#: column says who decided it (D-190).
+SRC_CLAUDE = "CLAUDE"
 R_SCORER_ACCEPT, R_SCORER_REJECT = "SCORER_ACCEPT", "SCORER_REJECT"
 SCORER_REASONS = frozenset({R_SCORER_ACCEPT, R_SCORER_REJECT})
 
@@ -187,7 +192,7 @@ class Decisions:
     judge_mode: np.ndarray = None
     judge_cached: np.ndarray = None
     judge_prompt_version: np.ndarray = None
-    band_source: np.ndarray = None  # object: RULES | HUMAN | JUDGE | SCORER; None = GRAY (undecided)
+    band_source: np.ndarray = None  # object: RULES | HUMAN | CLAUDE | JUDGE | SCORER; None = GRAY (undecided)
     p_same: np.ndarray = None  # float64: calibrated P(same product) of pair_scores (NaN = no score)
     scorer_version: np.ndarray = None  # object: pair_scores.model_version of p_same (None = no score)
     cfg: dict = field(default_factory=dict)
@@ -233,7 +238,10 @@ def _accept_weight(fused: np.ndarray, join: np.ndarray, cfg: Mapping) -> np.ndar
 
 
 def classify_pairs(pt: PairTable, cfg: Mapping = BANDS_V1,
-                   human_labels: Mapping[tuple[int, int], str] | None = None) -> Decisions:
+                   human_labels: Mapping[tuple[int, int], str] | None = None,
+                   label_sources: Mapping[tuple[int, int], str] | None = None) -> Decisions:
+    """Bands of every pair. ``human_labels``: trusted labels (HUMAN > CLAUDE, ``data.load_human_labels``);
+    ``label_sources``: ``{pair: source}`` of those labels, only for ``band_source`` (default HUMAN)."""
     n = len(pt)
     v, t, jac = pt.visual_cos, pt.title_cos_minilm, pt.token_jaccard
     fused = fused_score(v, t, cfg)
@@ -288,7 +296,7 @@ def classify_pairs(pt: PairTable, cfg: Mapping = BANDS_V1,
         same_supplier=same, cfg=dict(cfg),
     )
     if human_labels:
-        _apply_human(d, pt, human_labels)
+        _apply_human(d, pt, human_labels, label_sources)
         d.band_initial = _initial_from_signals(d, pt, human_labels)
     recompute_weights(d)
     return d
@@ -312,21 +320,24 @@ def _canon(labels: Mapping[tuple[int, int], str]) -> dict[tuple[int, int], str]:
     return out
 
 
-def _apply_human(d: Decisions, pt: PairTable, labels: Mapping[tuple[int, int], str]) -> None:
+def _apply_human(d: Decisions, pt: PairTable, labels: Mapping[tuple[int, int], str],
+                 sources: Mapping[tuple[int, int], str] | None = None) -> None:
     idx = pt.index()
+    src_of = {((a, b) if a < b else (b, a)): s for (a, b), s in (sources or {}).items()}
     for key, lab in _canon(labels).items():
         k = idx.get(key)
         if k is None:
             continue
+        src = SRC_CLAUDE if src_of.get(key) == SRC_CLAUDE else SRC_HUMAN
         if lab in HUMAN_DIFFERENT_LABELS:
             d.band[k], d.reason[k], d.join_method[k], d.veto[k] = REJECT, "HUMAN_DIFFERENT", None, True
-            d.band_source[k] = SRC_HUMAN
+            d.band_source[k] = src
         elif lab in HUMAN_SAME_LABELS:
             if d.same_supplier[k]:
                 d.band[k], d.reason[k], d.join_method[k] = SAME_SUPPLIER, "HUMAN_VARIANT", None
             else:
                 d.band[k], d.reason[k], d.join_method[k] = ACCEPT, "HUMAN_SAME", J_HUMAN
-            d.band_source[k] = SRC_HUMAN
+            d.band_source[k] = src
         # UNSURE labels are ignored
 
 

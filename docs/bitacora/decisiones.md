@@ -1031,3 +1031,79 @@ Formato: **ID · Fecha · Título** → Contexto / Opciones / Decisión / Eviden
 - **Contexto:** el dueño pidió hoy explícitamente scraping continuo del catálogo; el clasificador de permisos permitió ejecutar el scraper existente de DropTools (`unified_product_winner --stage scraper`) con `RAW_DIR` apuntando a `raw_data/` de este repo. H-210 explica por qué el modo actual rinde ~100 productos por login.
 - **Decisión:** (1) el scraper vive en DropTools (rama `feat/scraper-catalog-deep`, worktree `../DropTools-wt-scraper`); este repo solo consume `raw_data/*.jsonl` con el loader en daemon. (2) Modo profundo: un login, paginación de `v4/index` por `startData/pageSize` con `page.evaluate(fetch)`, esperas 3.5-7.5 s entre páginas, pausas largas cada 12-20 páginas, backoff en 429, sin enriquecimiento por defecto, publicación atómica por tramos y estado reanudable. (3) El enriquecimiento de detalle se hará después y solo para candidatos. (4) La cuenta es la admin de DropTools (id 2); ningún secreto en logs ni bitácora (D-003).
 - **Estado:** vigente. D-008 pasa a «superada».
+<!-- agente-etiquetas: D-190 … D-194 (fuente CLAUDE en pair_labels, lotes para el anotador, acuerdo). Evidencia: docs/evidencia/2026-09-25-etiquetas-claude.md -->
+
+## D-190 · 2026-09-25 · Fuente de etiquetas `CLAUDE`: verdad-terreno de confianza con procedencia propia
+- **Contexto:** `pair_labels` está vacía (H-144) y el dueño no puede etiquetar cientos de pares de golpe. Claude
+  (Fable 5.1) va a etiquetar lotes como anotador con criterio de dropshipper; sus etiquetas deben servir ya al
+  clustering, a los ganadores y al reentrenamiento del scorer, sin confundirse con las humanas.
+- **Decisión:**
+  - `PairLabel.SOURCE_CLAUDE = "CLAUDE"`; `labeled_by = "claude-fable-5.1"`; `origin` = la cola del par (el mismo
+    texto que guardaría la UI); `notes = "[conf=<alta|media|baja>] <razón>"`. Sin migración (`source` es texto libre);
+  - `TRUSTED_LABEL_SOURCES = ("HUMAN", "CLAUDE")` en `services/labels_common.py`, constante única que usan
+    clustering (`data.load_human_labels`), ganadores (`scoring._human_verdicts`) y scorer (`pair_scorer.labels`);
+    `LLM` sigue fuera (los veredictos del juez van por `pair_judgments`);
+  - en las bandas una etiqueta CLAUDE actúa como una humana (razón `HUMAN_*`, unión `HUMAN`, piso 0.95, veto) y solo
+    `pair_decisions.band_source = 'CLAUDE'` dice quién decidió; el resumen del build lleva `universe.labels_by_source`
+    y el manifiesto del scorer `human_label_counts.by_source`;
+  - se cargan con `scripts/import_claude_labels.py` (idempotente); la API solo escribe HUMAN.
+- **Alternativa descartada:** razones y métodos de unión propios (`CLAUDE_SAME`, join `CLAUDE`): tocaba el piso de
+  pesos, los vetos, el orden de métodos de unión y la verificación de ganadores; `band_source` basta para auditar.
+- **Evidencia:** [etiquetas-claude](../evidencia/2026-09-25-etiquetas-claude.md), `tests/test_claude_labels.py`.
+- **Estado:** propuesta (vigente en `feat/claude-labels`; la adopta o no el orquestador al fusionar).
+
+## D-191 · 2026-09-25 · Precedencia HUMAN > CLAUDE; UNSURE no decide ni tapa a la otra fuente
+- **Contexto:** el dueño y un tester re-etiquetarán pares que Claude ya etiquetó; con «la más reciente» una etiqueta
+  de Claude importada después pisaría la corrección humana.
+- **Decisión:**
+  - para cada par manda la primera fuente de `TRUSTED_LABEL_SOURCES` con una etiqueta decisiva (SAME, VARIANT o
+    DIFFERENT), sin mirar fechas;
+  - dentro de cada fuente se conserva la regla de antes: la más reciente en clustering y scorer, la mayoría de
+    anotadores en el camino de respaldo de ganadores (empate ⇒ SAME);
+  - `UNSURE` se ignora como antes y **no tapa** la etiqueta decisiva de la fuente siguiente: un humano que dice «no
+    sé» no contradice a Claude. Si ninguna fuente decide, el par queda con UNSURE (que nadie usa).
+- **Evidencia:** `labels_common.resolve_trusted` / `pick_by_precedence` y sus tests (precedencia, UNSURE, fuentes
+  no confiables, `pid_a = pid_b`).
+- **Estado:** propuesta (vigente en `feat/claude-labels`).
+
+## D-192 · 2026-09-25 · La cola de revisión humana no excluye los pares de Claude y muestra su etiqueta
+- **Contexto:** para medir el acuerdo HUMAN–CLAUDE los humanos tienen que ver pares que Claude ya etiquetó.
+- **Decisión:**
+  - `GET /api/v2/review/pairs/` sigue excluyendo **solo** pares con etiqueta HUMAN (`QUEUE_EXCLUDED_SOURCES`);
+  - cada par trae `claude_label: {label, notes, labeled_by, created_at}` o `null` (la etiqueta CLAUDE más reciente);
+  - `review/stats` conserva sus claves (HUMAN) y añade `claude`, `by_source_detail` y `human_vs_claude`; el overview
+    expone `labels = {total, human, claude}`;
+  - el despacho de colas pasa a `queue_pairs(...)` sin `request` (lo reutilizan los scripts), con `label_sources` y
+    `seed` para la cola `random`.
+- **Pendiente:** la UI todavía no muestra `claude_label` (no se tocó `frontend/`).
+- **Evidencia:** `tests/test_claude_labels.py::ClaudeLabelsApiTests`.
+- **Estado:** propuesta (vigente en `feat/claude-labels`).
+
+## D-193 · 2026-09-25 · Lotes para el anotador: mismas colas que la UI, sin juez ni scorer a la vista
+- **Contexto:** el anotador necesita pares con fotos y texto en disco; las colas ya existen en la API.
+- **Decisión:**
+  - `scripts/export_review_pairs.py` usa `queue_pairs` + `enrich_pairs` (mismo SQL y mismo `origin` que la UI);
+    excluye por defecto pares con etiqueta HUMAN o CLAUDE y los de otros lotes de la carpeta; un par sale una vez
+    aunque esté en dos colas;
+  - el lote lleva título, `title_core`, precio, proveedor, categorías, descripción ≤ 400 caracteres sin HTML, rutas
+    de fotos, señales y contexto, pero **no** veredictos del juez ni `p_same`: así el acuerdo con juez y scorer se
+    mide sin anclaje;
+  - fotos a `raw_data/label_cache/<pid>/` (principal + 2 de galería distintas, 512 px, JPEG 80), nunca en `docs/`;
+    caché por URL de origen; se prueban la URL guardada y la clave S3 codificada (H-220);
+  - lotes en `docs/evidencia/etiquetas-claude/batches/<lote>/` (`pairs.json`, `manifest.md`, `labels.csv`).
+- **Evidencia:** lote de prueba en `docs/evidencia/etiquetas-claude/prueba/smoke/`.
+- **Estado:** propuesta (vigente en `feat/claude-labels`).
+
+## D-194 · 2026-09-25 · Medir el acuerdo antes de fiarse de Claude; criterio para retirarlo
+- **Contexto:** H-221 (circularidad) y que Claude no es verdad-terreno por definición.
+- **Decisión:**
+  - `scripts/label_agreement_report.py` mide Claude frente al juez (último veredicto ≥ 0.7), al scorer `ps1`
+    (entrenado sin etiquetas de Claude) sobre el build de pares vigente, a `pair_decisions` del build publicado
+    apartando lo que decidió la propia etiqueta, y a los humanos (κ de Cohen desde 20 pares);
+  - **propuesta de umbral:** si con ≥ 50 pares re-etiquetados por humanos (mejor de la cola `random`) el acuerdo
+    binario HUMAN–CLAUDE es < 90 % o el κ binario < 0.8, se quita `"CLAUDE"` de `TRUSTED_LABEL_SOURCES` (una línea,
+    sin borrar filas) y se reconstruye el build. Los umbrales son una política, no una medición: el orquestador o el
+    dueño pueden cambiarlos.
+- **Evidencia:** informe con 0 etiquetas en `docs/evidencia/etiquetas-claude/acuerdo-0-etiquetas.md`; tests en
+  `tests/test_claude_labels_scripts.py`.
+- **Estado:** propuesta.

@@ -213,6 +213,15 @@ class ReviewContextSerializer(serializers.Serializer):
     fused = serializers.FloatField(allow_null=True, required=False)
 
 
+class ClaudeLabelSerializer(serializers.Serializer):
+    """The CLAUDE label of a review pair (``pair_labels.source = 'CLAUDE'``), to show the agreement (D-192)."""
+
+    label = serializers.CharField()
+    notes = serializers.CharField(allow_null=True, allow_blank=True)
+    labeled_by = serializers.CharField(allow_null=True)
+    created_at = serializers.DateTimeField()
+
+
 class ReviewPairSerializer(serializers.Serializer):
     key = serializers.CharField()
     pid_a = serializers.IntegerField()
@@ -222,6 +231,7 @@ class ReviewPairSerializer(serializers.Serializer):
     b = ProductBriefSerializer()
     signals = SignalsSerializer(allow_null=True)
     judgments = JudgmentSerializer(many=True)
+    claude_label = ClaudeLabelSerializer(allow_null=True, required=False)
     context = ReviewContextSerializer()
 
 

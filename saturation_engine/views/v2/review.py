@@ -1,7 +1,11 @@
 """Pair review for the owner: `/api/v2/review/pairs/` (GET queue, POST label) and `/api/v2/review/stats/`.
 
 Queue strategies (all exclude pairs that already have a HUMAN label and the
-``?skip=`` pairs the client passed over in this session):
+``?skip=`` pairs the client passed over in this session). Pairs labelled only by
+Claude (``source = 'CLAUDE'``) stay in the queue on purpose: the owner and a
+tester relabel a sample of them to measure the agreement; each pair carries the
+Claude label in ``claude_label`` (D-192). ``scripts/export_review_pairs.py``
+reuses these functions with ``label_sources=("HUMAN", "CLAUDE")``.
 
 * ``gray``    — cross-supplier ``candidate_pairs`` with ``visual_cos`` in
   ``[vmin, vmax)`` (default [0.80, 0.95)), in a stable pseudo-random order
@@ -30,6 +34,7 @@ from rest_framework.views import APIView
 
 from saturation_engine._compat.permissions import IsAdminRole
 from saturation_engine.models import PairLabel, WinnerV2
+from saturation_engine.services import labels_common
 from saturation_engine.services.image_duplicates import generic_main_image_products
 
 from .common import (
@@ -54,9 +59,16 @@ MAX_SKIP = 500
 MAX_PID = 2**63 - 1
 
 
-def _not_labeled(a: str, b: str) -> str:
+#: Label sources that take a pair out of the review queue: only HUMAN (D-192). A CLAUDE label keeps
+#: the pair visible so a human can relabel it and the agreement can be measured.
+QUEUE_EXCLUDED_SOURCES: tuple[str, ...] = (labels_common.SOURCE_HUMAN,)
+
+
+def _not_labeled(a: str, b: str, sources=QUEUE_EXCLUDED_SOURCES) -> str:
+    if not sources:  # scripts may export already-labelled pairs on purpose
+        return "TRUE"
     return (
-        "NOT EXISTS (SELECT 1 FROM pair_labels l WHERE l.source = 'HUMAN' "
+        f"NOT EXISTS (SELECT 1 FROM pair_labels l WHERE l.source IN ({labels_common.sql_source_list(sources)}) "
         f"AND l.pid_a = LEAST({a}, {b}) AND l.pid_b = GREATEST({a}, {b}))"
     )
 
@@ -91,7 +103,8 @@ def parse_skip(raw: str | None) -> list[tuple[int, int]]:
 
 
 # ── strategies over candidate_pairs ───────────────────────────────────────────
-def gray_pairs(limit: int, skip, band: tuple[float, float]) -> list[dict]:
+def gray_pairs(limit: int, skip, band: tuple[float, float], *,
+               label_sources=QUEUE_EXCLUDED_SOURCES) -> list[dict]:
     rows = fetch_dicts(
         f"""
         SELECT cp.pid_a, cp.pid_b
@@ -101,7 +114,7 @@ def gray_pairs(limit: int, skip, band: tuple[float, float]) -> list[dict]:
         WHERE cp.visual_cos >= %s AND cp.visual_cos < %s
           AND pa.supplier_id IS DISTINCT FROM pb.supplier_id
           AND {_sellable('pa')} AND {_sellable('pb')}
-          AND {_not_labeled('cp.pid_a', 'cp.pid_b')}
+          AND {_not_labeled('cp.pid_a', 'cp.pid_b', label_sources)}
           AND {_not_skipped('cp.pid_a', 'cp.pid_b')}
         ORDER BY md5(cp.pid_a::text || ':' || cp.pid_b::text)
         LIMIT %s
@@ -112,10 +125,18 @@ def gray_pairs(limit: int, skip, band: tuple[float, float]) -> list[dict]:
              "relation": "gray_zone"} for r in rows]
 
 
-def random_pairs(limit: int, skip) -> list[dict]:
-    """Uniform sample; ``TABLESAMPLE SYSTEM`` first (fast on 500k+ rows), full scan if it comes up short."""
+def random_pairs(limit: int, skip, *, label_sources=QUEUE_EXCLUDED_SOURCES, seed: int | None = None) -> list[dict]:
+    """Uniform sample; ``TABLESAMPLE SYSTEM`` first (fast on 500k+ rows), full scan if it comes up short.
+
+    ``seed`` (scripts only) makes the sample repeatable while the data do not change:
+    ``TABLESAMPLE ... REPEATABLE (seed)`` and ``setseed`` for ``random()`` in this session.
+    """
     rows: list[dict] = []
     for sample in ("TABLESAMPLE SYSTEM (5)", ""):
+        if seed is not None:
+            if sample:
+                sample = f"{sample} REPEATABLE ({int(seed)})"
+            fetch_scalar("SELECT setseed(%s)", [(int(seed) % 2**31) / 2**31])
         rows = fetch_dicts(
             f"""
             SELECT cp.pid_a, cp.pid_b
@@ -124,7 +145,7 @@ def random_pairs(limit: int, skip) -> list[dict]:
             JOIN products pb ON pb.product_id = cp.pid_b
             WHERE pa.supplier_id IS DISTINCT FROM pb.supplier_id
               AND {_sellable('pa')} AND {_sellable('pb')}
-              AND {_not_labeled('cp.pid_a', 'cp.pid_b')}
+              AND {_not_labeled('cp.pid_a', 'cp.pid_b', label_sources)}
               AND {_not_skipped('cp.pid_a', 'cp.pid_b')}
             ORDER BY random()
             LIMIT %s
@@ -137,7 +158,8 @@ def random_pairs(limit: int, skip) -> list[dict]:
              "relation": "random"} for r in rows]
 
 
-def title_core_pairs(limit: int, skip, *, randomize: bool = False) -> list[dict]:
+def title_core_pairs(limit: int, skip, *, randomize: bool = False,
+                     label_sources=QUEUE_EXCLUDED_SOURCES) -> list[dict]:
     """Fallback: exact ``title_core`` across different suppliers (a weak positive label)."""
     order = "random()" if randomize else "md5(a.product_id::text || ':' || b.product_id::text)"
     rows = fetch_dicts(
@@ -148,7 +170,7 @@ def title_core_pairs(limit: int, skip, *, randomize: bool = False) -> list[dict]
         WHERE a.title_core IS NOT NULL AND a.title_core <> ''
           AND a.supplier_id IS DISTINCT FROM b.supplier_id
           AND {_sellable('a')} AND {_sellable('b')}
-          AND {_not_labeled('a.product_id', 'b.product_id')}
+          AND {_not_labeled('a.product_id', 'b.product_id', label_sources)}
           AND {_not_skipped('a.product_id', 'b.product_id')}
         ORDER BY {order}
         LIMIT %s
@@ -315,7 +337,8 @@ def _dedupe(rows: list[dict]) -> list[dict]:
 
 
 def winner_pairs(
-    ot: OptionalTables, build: str | None, limit: int, skip, *, include_judged: bool = False
+    ot: OptionalTables, build: str | None, limit: int, skip, *, include_judged: bool = False,
+    label_sources=QUEUE_EXCLUDED_SOURCES,
 ) -> tuple[list[dict], str, dict]:
     """Pairs that touch the **candidate** winners of ``build`` (``is_candidate``), best rank first.
 
@@ -327,7 +350,7 @@ def winner_pairs(
     * *intra-cluster* cross-supplier pairs of candidates with 2 suppliers (does the merge
       hold?), by rank, weakest link first.
 
-    Skips HUMAN-labelled and ``?skip=`` pairs, pairs whose main photo is a placeholder
+    Skips pairs labelled by ``label_sources`` (HUMAN in the API), ``?skip=`` pairs, pairs whose main photo is a placeholder
     (``image_duplicates.generic_main_image_products``) and, unless ``include_judged``,
     pairs with a confident judge verdict. Returns ``(pairs, source, info)``.
     """
@@ -340,7 +363,8 @@ def winner_pairs(
         source = "title_core"
     has_pd = ot.has("pair_decisions", "pid_a", "pid_b", "fused", "build_version")
     # Each filter placeholder pair "%s" in order: skip (2 arrays), generic photos (2 arrays).
-    filters = " AND ".join([_not_labeled("{a}", "{b}"), _not_skipped("{a}", "{b}"), _not_generic("{a}", "{b}")])
+    filters = " AND ".join([_not_labeled("{a}", "{b}", label_sources), _not_skipped("{a}", "{b}"),
+                            _not_generic("{a}", "{b}")])
     if not include_judged:
         skip = [*skip, *_judged_keys(ot)]
     fetch = limit + 20  # headroom for the photo filter and the pairs seen from both sides
@@ -389,7 +413,30 @@ def winner_pairs(
 
 
 # ── enrichment ────────────────────────────────────────────────────────────────
+def claude_labels_for(keys: list[tuple[int, int]]) -> dict[tuple[int, int], dict]:
+    """Latest CLAUDE label of each pair (``{label, notes, labeled_by, created_at}``), for ``claude_label``."""
+    if not keys:
+        return {}
+    rows = fetch_dicts(
+        """
+        SELECT DISTINCT ON (l.pid_a, l.pid_b) l.pid_a, l.pid_b, l.label, l.notes, l.labeled_by, l.created_at
+        FROM pair_labels l
+        JOIN unnest(%s::bigint[], %s::bigint[]) AS k(a, b) ON l.pid_a = k.a AND l.pid_b = k.b
+        WHERE l.source = %s
+        ORDER BY l.pid_a, l.pid_b, COALESCE(l.updated_at, l.created_at) DESC, l.id DESC
+        """,
+        [[a for a, _ in keys], [b for _, b in keys], labels_common.SOURCE_CLAUDE],
+    )
+    return {
+        (int(r["pid_a"]), int(r["pid_b"])): {"label": r["label"], "notes": r["notes"],
+                                             "labeled_by": r["labeled_by"], "created_at": r["created_at"]}
+        for r in rows
+    }
+
+
 def enrich_pairs(ot: OptionalTables, raw: list[dict], build: str | None) -> list[dict]:
+    """Queue rows → review pairs: both products, signals, judge verdicts, cluster context and the
+    Claude label of the pair if any (``claude_label``, D-192). Needs no request (scripts reuse it)."""
     seen: set[tuple[int, int]] = set()
     uniq = []
     for p in raw:
@@ -403,6 +450,7 @@ def enrich_pairs(ot: OptionalTables, raw: list[dict], build: str | None) -> list
     signals = signals_for_pairs(ot, keys)
     judgments = judgments_for_pairs(ot, keys)
     clusters = product_clusters_for(pids, build)
+    claude = claude_labels_for(keys)
     out = []
     for (a, b), p in uniq:
         if a not in briefs or b not in briefs:
@@ -419,6 +467,7 @@ def enrich_pairs(ot: OptionalTables, raw: list[dict], build: str | None) -> list
                 "b": briefs[b],
                 "signals": signals.get((a, b)),
                 "judgments": judgments.get((a, b), []),
+                "claude_label": claude.get((a, b)),
                 "context": {
                     "cluster_a": ca,
                     "cluster_b": cb,
@@ -459,6 +508,40 @@ def label_origin(origin: str | None, notes: str | None) -> str:
     return m.group(1) if m else "desconocido"
 
 
+def queue_pairs(
+    ot: OptionalTables, strategy: str, build: str | None, limit: int, skip, *,
+    band: tuple[float, float] = DEFAULT_BAND, include_judged: bool = False,
+    label_sources=QUEUE_EXCLUDED_SOURCES, seed: int | None = None,
+) -> dict:
+    """Raw pairs of one queue, without a request (the API and ``scripts/export_review_pairs.py``).
+
+    Returns ``{raw, source, fallback, note, winners, has_candidate_pairs}``; ``raw`` still needs
+    :func:`enrich_pairs`. ``label_sources`` = sources whose labels take a pair out (HUMAN in the API);
+    ``seed`` only affects ``random``.
+    """
+    if strategy not in STRATEGIES:
+        raise ValueError(f"estrategia desconocida {strategy!r}; use {list(STRATEGIES)}")
+    has_cp = ot.has("candidate_pairs", "pid_a", "pid_b") and ot.has_rows("candidate_pairs")
+    note, winners_info = None, None
+    if strategy == "winners":
+        raw, source, winners_info = winner_pairs(ot, build, limit, skip, include_judged=include_judged,
+                                                 label_sources=label_sources)
+        fallback = source not in ("pair_decisions", "candidate_pairs")
+        if source == "none":
+            note = "No hay ganadores candidatos en el build seleccionado."
+    elif strategy == "gray" and has_cp and ot.has("candidate_pairs", "visual_cos"):
+        raw, source, fallback = gray_pairs(limit, skip, band, label_sources=label_sources), "candidate_pairs", False
+    elif strategy == "random" and has_cp:
+        raw = random_pairs(limit, skip, label_sources=label_sources, seed=seed)
+        source, fallback = "candidate_pairs", False
+    else:
+        raw = title_core_pairs(limit, skip, randomize=strategy == "random", label_sources=label_sources)
+        source, fallback = "title_core", True
+        note = "candidate_pairs no disponible: pares con title_core idéntico entre proveedores."
+    return {"raw": raw, "source": source, "fallback": fallback, "note": note, "winners": winners_info,
+            "has_candidate_pairs": has_cp}
+
+
 class ReviewPairsView(APIView):
     permission_classes = [IsAdminRole]
     # JSON only: with DEMO_OPEN_API=1 there is no session, hence no CSRF check, and a
@@ -492,24 +575,10 @@ class ReviewPairsView(APIView):
         ot = OptionalTables()
         build = resolve_build(request)
         skip = parse_skip(params.get("skip"))
-        has_cp = ot.has("candidate_pairs", "pid_a", "pid_b") and ot.has_rows("candidate_pairs")
-        note = None
-
-        winners_info = None
-        if strategy == "winners":
-            include_judged = (params.get("include_judged") or "").strip().lower() in ("1", "true", "yes")
-            raw, source, winners_info = winner_pairs(ot, build, limit, skip, include_judged=include_judged)
-            fallback = source not in ("pair_decisions", "candidate_pairs")
-            if source == "none":
-                note = "No hay ganadores candidatos en el build seleccionado."
-        elif strategy == "gray" and has_cp and ot.has("candidate_pairs", "visual_cos"):
-            raw, source, fallback = gray_pairs(limit, skip, band), "candidate_pairs", False
-        elif strategy == "random" and has_cp:
-            raw, source, fallback = random_pairs(limit, skip), "candidate_pairs", False
-        else:
-            raw = title_core_pairs(limit, skip, randomize=strategy == "random")
-            source, fallback = "title_core", True
-            note = "candidate_pairs no disponible: pares con title_core idéntico entre proveedores."
+        include_judged = (params.get("include_judged") or "").strip().lower() in ("1", "true", "yes")
+        q = queue_pairs(ot, strategy, build, limit, skip, band=band, include_judged=include_judged)
+        raw, source, fallback, note, winners_info, has_cp = (
+            q["raw"], q["source"], q["fallback"], q["note"], q["winners"], q["has_candidate_pairs"])
 
         pairs = enrich_pairs(ot, raw, build)
         return Response(
@@ -549,35 +618,88 @@ class ReviewPairsView(APIView):
         return Response(body, status=status.HTTP_201_CREATED if created else status.HTTP_200_OK)
 
 
+def _source_stats(qs) -> dict:
+    """Counts of one label source (``qs`` = ``PairLabel`` rows of that source)."""
+    by_label = {c: 0 for c, _ in PairLabel.LABEL_CHOICES}
+    for r in qs.values("label").annotate(n=Count("id")):
+        by_label[r["label"]] = r["n"]
+    by_labeler = list(qs.values("labeled_by").annotate(n=Count("id"), last=Max("created_at")).order_by("-n"))
+    by_origin: dict[str, int] = {}
+    for origin, notes in qs.values_list("origin", "notes"):
+        key = label_origin(origin, notes)
+        by_origin[key] = by_origin.get(key, 0) + 1
+    positives = by_label[PairLabel.LABEL_SAME] + by_label[PairLabel.LABEL_VARIANT]
+    negatives = by_label[PairLabel.LABEL_DIFFERENT]
+    return {
+        "total": sum(by_label.values()),
+        "by_label": by_label,
+        "by_labeled_by": by_labeler,
+        "by_origin": by_origin,
+        "eval_ready": positives + negatives,
+        "positives": positives,
+        "negatives": negatives,
+        "last_labeled_at": qs.aggregate(last=Max("created_at"))["last"],
+    }
+
+
+def human_vs_claude() -> dict:
+    """Pairs with both a HUMAN and a CLAUDE label (latest of each) and how often they agree.
+
+    ``agree_binary`` compares positive (SAME/VARIANT) vs negative (DIFFERENT) over the pairs where both
+    labels are decisive; ``agree_exact`` compares the label itself. The full report (per labeller, kappa)
+    is ``scripts/label_agreement_report.py``.
+    """
+    rows = fetch_dicts(
+        """
+        WITH latest AS (
+            SELECT DISTINCT ON (pid_a, pid_b, source) pid_a, pid_b, source, upper(label) AS label
+            FROM pair_labels WHERE source IN (%s, %s)
+            ORDER BY pid_a, pid_b, source, COALESCE(updated_at, created_at) DESC, id DESC
+        )
+        SELECT h.label AS human, c.label AS claude, COUNT(*) AS n
+        FROM latest h JOIN latest c ON c.pid_a = h.pid_a AND c.pid_b = h.pid_b AND c.source = %s
+        WHERE h.source = %s
+        GROUP BY 1, 2
+        """,
+        [labels_common.SOURCE_HUMAN, labels_common.SOURCE_CLAUDE, labels_common.SOURCE_CLAUDE,
+         labels_common.SOURCE_HUMAN],
+    )
+    pos = labels_common.POSITIVE_LABELS
+    out = {"pairs_both": 0, "decisive_both": 0, "agree_binary": 0, "agree_exact": 0}
+    for r in rows:
+        n = int(r["n"])
+        out["pairs_both"] += n
+        if r["human"] in labels_common.DECISIVE_LABELS and r["claude"] in labels_common.DECISIVE_LABELS:
+            out["decisive_both"] += n
+            out["agree_binary"] += n if (r["human"] in pos) == (r["claude"] in pos) else 0
+            out["agree_exact"] += n if r["human"] == r["claude"] else 0
+    return out
+
+
 class ReviewStatsView(APIView):
+    """Label counts. The top-level keys describe the HUMAN labels (the UI's contract); ``claude`` and
+    ``by_source_detail`` add the CLAUDE labels and ``human_vs_claude`` their overlap (D-192)."""
+
     permission_classes = [IsAdminRole]
 
     def get(self, request):
-        human = PairLabel.objects.filter(source=PairLabel.SOURCE_HUMAN)
-        by_label = {c: 0 for c, _ in PairLabel.LABEL_CHOICES}
-        for r in human.values("label").annotate(n=Count("id")):
-            by_label[r["label"]] = r["n"]
+        human = _source_stats(PairLabel.objects.filter(source=PairLabel.SOURCE_HUMAN))
+        claude = _source_stats(PairLabel.objects.filter(source=PairLabel.SOURCE_CLAUDE))
         by_source = {r["source"]: r["n"] for r in PairLabel.objects.values("source").annotate(n=Count("id"))}
-        by_labeler = list(
-            human.values("labeled_by").annotate(n=Count("id"), last=Max("created_at")).order_by("-n")
-        )
-        agg = human.aggregate(last=Max("created_at"))
-        by_origin: dict[str, int] = {}
-        for origin, notes in human.values_list("origin", "notes"):
-            key = label_origin(origin, notes)
-            by_origin[key] = by_origin.get(key, 0) + 1
-        decisive = by_label[PairLabel.LABEL_SAME] + by_label[PairLabel.LABEL_VARIANT] + by_label[PairLabel.LABEL_DIFFERENT]
         return Response(
             {
                 "total": PairLabel.objects.count(),
-                "human": sum(by_label.values()),
-                "by_label": by_label,
+                "human": human["total"],
+                "claude": claude["total"],
+                "by_label": human["by_label"],
                 "by_source": by_source,
-                "by_labeled_by": by_labeler,
-                "by_origin": by_origin,
-                "eval_ready": decisive,
-                "positives": by_label[PairLabel.LABEL_SAME] + by_label[PairLabel.LABEL_VARIANT],
-                "negatives": by_label[PairLabel.LABEL_DIFFERENT],
-                "last_labeled_at": agg["last"],
+                "by_labeled_by": human["by_labeled_by"],
+                "by_origin": human["by_origin"],
+                "eval_ready": human["eval_ready"],
+                "positives": human["positives"],
+                "negatives": human["negatives"],
+                "last_labeled_at": human["last_labeled_at"],
+                "by_source_detail": {PairLabel.SOURCE_HUMAN: human, PairLabel.SOURCE_CLAUDE: claude},
+                "human_vs_claude": human_vs_claude(),
             }
         )

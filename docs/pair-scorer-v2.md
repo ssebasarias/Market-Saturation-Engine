@@ -85,6 +85,8 @@ se reportan al lado (el EM colapsa, H-166).
 
 ## Reentrenar con etiquetas humanas
 
-Las etiquetas de `pair_labels` (HUMAN) entran solas como `pos_human`/`neg_human` y deciden los conflictos. Para medir la
+Las etiquetas de confianza de `pair_labels` (HUMAN y CLAUDE; HUMAN gana si un par tiene las dos, D-191) entran solas
+como `pos_human`/`neg_human` y deciden los conflictos; `stats.human_label_counts.by_source` las separa en el manifiesto.
+Ojo: un scorer entrenado con etiquetas de Claude no sirve para medir el acuerdo con Claude (H-221). Para medir la
 precisión real hace falta la cola `random` (D-123) y una cola de desacuerdos reglas ↔ ps1 (D-146). Con ≥ 200 etiquetas
 aleatorias se puede estimar `π_T` directamente y dejar el ancla de reglas.
