@@ -68,6 +68,32 @@ class Product(models.Model):
     updated_at = models.DateTimeField(auto_now=True)
     is_active = models.BooleanField(default=True)
 
+    # ──────────────────────────────────────────────────────────────────────
+    # Data hygiene (filled by `manage.py normalize_products`, see docs/hygiene.md).
+    # Raw columns above are never modified; these are derived, re-computable.
+    # ──────────────────────────────────────────────────────────────────────
+    # normalize_title(): NFKC, lowercase, no supplier prefixes / SKU codes / emojis.
+    title_clean = models.TextField(null=True, blank=True)
+    # title_core(): title_clean without quantity/size/colour tokens, accent-folded.
+    # Product-identity key to compare / embed.
+    title_core = models.TextField(null=True, blank=True, db_index=True)
+    # strip_html(description): plain text to embed instead of raw HTML.
+    description_clean = models.TextField(null=True, blank=True)
+    # extract_title_signals(): {quantity, is_combo, size_tokens, color_tokens, variant_tokens}
+    title_signals = models.JSONField(null=True, blank=True)
+    # classify_listing(): PRODUCT | SHIPPING_FEE | SERVICE_OR_ADJUSTMENT | TEST_OR_PLACEHOLDER
+    # db_default keeps a DEFAULT in PostgreSQL: the loader (SQLAlchemy insert) and
+    # scripts/import_droptools_dataset.sh (psql copy) insert rows without this column.
+    listing_kind = models.CharField(
+        max_length=32, default='PRODUCT', db_default='PRODUCT', db_index=True
+    )
+    listing_kind_reason = models.CharField(max_length=255, null=True, blank=True)
+    # normalize_physical(): placeholders (1.00 kg, 0/1/10 cubes…) -> NULL, grams -> kg.
+    weight_kg_norm = models.DecimalField(max_digits=10, decimal_places=3, null=True, blank=True)
+    volume_cm3_norm = models.DecimalField(max_digits=14, decimal_places=2, null=True, blank=True)
+    # Version of the rules that produced the fields above (NULL = never processed).
+    hygiene_version = models.CharField(max_length=16, null=True, blank=True)
+
     class Meta:
         db_table = 'products'
         # Clave compuesta: Un proveedor puede vender un producto solo UNA vez
