@@ -86,8 +86,19 @@ BANDS_V2: dict = {
     "visual_title_enabled": False,
 }
 
+#: Pair bands ``bands-v2vt`` — **adopted** by the orchestrator in D-183 (vigente): the guards of ``bands-v2`` with
+#: ``VISUAL_TITLE`` still on (the intermediate option: 88.6 % co-clustering precision on the CLAUDE labels, recall
+#: 32.6 % instead of 23.2 %) until ``q`` is recalibrated (D-216). Identical to ``BANDS_V2`` except
+#: ``visual_title_enabled`` and ``version`` (tests/test_bands_v2vt.py). Pass ``--bands bands-v2vt``; the default of
+#: ``build_clusters_v2`` stays ``bands-v1`` so older commands reproduce their builds (D-222).
+BANDS_V2VT: dict = {
+    **copy.deepcopy(BANDS_V2),
+    "version": "bands-v2vt",
+    "visual_title_enabled": True,
+}
+
 #: Named band configurations (``build_clusters_v2 --bands``).
-BANDS_CONFIGS: dict[str, dict] = {"bands-v1": BANDS_V1, "bands-v2": BANDS_V2}
+BANDS_CONFIGS: dict[str, dict] = {"bands-v1": BANDS_V1, "bands-v2": BANDS_V2, "bands-v2vt": BANDS_V2VT}
 
 #: Agglomerative clustering (D-040/D-014 + D-061…D-064).
 CLUSTER_V1: dict = {
