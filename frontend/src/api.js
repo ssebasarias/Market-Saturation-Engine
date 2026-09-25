@@ -1,8 +1,9 @@
 // Thin API client. /api is proxied to the Django backend by Vite (see vite.config.js).
 const BASE = '/api'
 
-async function get(path) {
-  const res = await fetch(BASE + path)
+// `signal` (AbortController) lets a view cancel a request it no longer needs (H-150).
+async function get(path, { signal } = {}) {
+  const res = await fetch(BASE + path, { signal })
   if (!res.ok) throw new Error(`GET ${path} -> ${res.status}`)
   return res.json()
 }
@@ -50,6 +51,6 @@ export const fetchOverviewV2 = (params) => get(`/v2/overview/${qs(params)}`)
 export const fetchWinnersV2 = (params) => get(`/v2/winners/${qs(params)}`)
 export const fetchClusterV2 = (id) => get(`/v2/clusters/${id}/`)
 export const fetchFamiliesV2 = (params) => get(`/v2/families/${qs(params)}`)
-export const fetchReviewPairs = (params) => get(`/v2/review/pairs/${qs(params)}`)
+export const fetchReviewPairs = (params, opts) => get(`/v2/review/pairs/${qs(params)}`, opts)
 export const postPairLabel = (body) => post('/v2/review/pairs/', body)
 export const fetchReviewStats = () => get('/v2/review/stats/')

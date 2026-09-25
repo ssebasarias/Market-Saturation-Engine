@@ -54,7 +54,7 @@ class OverviewV2View(APIView):
         dominios = list(
             product_clusters.exclude(dominio_uso=None)
             .values("dominio_uso")
-            .annotate(n=Count("cluster_id"), n_winners=Count("winner"))
+            .annotate(n=Count("cluster_id"), n_winners=Count("winner", filter=Q(winner__is_candidate=True)))
             .order_by("-n", "dominio_uso")
         )
 

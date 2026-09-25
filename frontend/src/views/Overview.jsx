@@ -2,7 +2,8 @@ import { useEffect, useState } from 'react'
 import { fetchOverview } from '../api.js'
 import ResumenV2 from './v2/ResumenV2.jsx'
 
-const fmt = (n) => (n == null ? '—' : Number(n).toLocaleString('en-US'))
+// es-CO like the "Resumen v2" row on the same screen (H-154).
+const fmt = (n) => (n == null ? '—' : Number(n).toLocaleString('es-CO'))
 
 export default function Overview() {
   const [s, setS] = useState(null)
@@ -41,7 +42,7 @@ export default function Overview() {
           Top features: visual-centroid cosine, physical-dimension ratios, weight &amp; price ratios.
         </p>
         <div className="kpi-grid" style={{ marginTop: 16, marginBottom: 0 }}>
-          <div className="kpi accent"><div className="label">F1 macro</div><div className="value">{d.f1_macro != null ? d.f1_macro.toFixed(3) : '—'}</div><div className="sub">honest eval</div></div>
+          <div className="kpi accent"><div className="label">F1 macro</div><div className="value">{d.f1_macro != null ? d.f1_macro.toLocaleString('es-CO', { minimumFractionDigits: 3, maximumFractionDigits: 3 }) : '—'}</div><div className="sub">honest eval</div></div>
           <div className="kpi"><div className="label">Train pairs</div><div className="value">{fmt(d.n_train)}</div><div className="sub">weak supervision</div></div>
           <div className="kpi"><div className="label">Pairs to audit</div><div className="value">{fmt(s.needs_audit)}</div><div className="sub">gray zone → Match Lab</div></div>
         </div>

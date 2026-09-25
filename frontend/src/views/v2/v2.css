@@ -58,6 +58,7 @@
 .v2-badge.st-UNVERIFIED { color: var(--text-dim); }
 .v2-badge.st-PENDING { color: var(--amber); border-color: rgba(245,158,11,.45); }
 .v2-badge.st-REJECTED { color: var(--rose); border-color: rgba(244,63,94,.45); }
+.v2-badge.cand { color: var(--violet); border-color: rgba(139,92,246,.5); background: rgba(139,92,246,.12); }
 .v2-badge-ghost { font-size: 11px; color: var(--text-mute); white-space: nowrap; }
 
 .v2-noimg { display: grid; place-items: center; color: var(--text-mute); background: var(--bg-2); width: 100%; height: 100%; }

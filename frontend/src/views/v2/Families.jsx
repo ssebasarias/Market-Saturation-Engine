@@ -4,10 +4,11 @@ import { ChevronDown, ChevronRight, Search, Eye } from 'lucide-react'
 import { fetchClusterV2, fetchFamiliesV2, fetchOverviewV2 } from '../../api.js'
 import ClusterDrawer from './ClusterDrawer.jsx'
 import {
-  DemoBanner, Img, JOIN_LABEL, Pager, StatusBadge, TierBadge, dominioLabel, money, num, priceRange, useDebounced,
+  CandidateBadge, DemoBanner, Img, JOIN_LABEL, Pager, StatusBadge, TierBadge, dominioLabel, fmtN, money, num, plural,
+  priceRange, showStatus, useDebounced,
 } from './shared.jsx'
 
-const ORDERINGS = [['products', 'Más productos'], ['suppliers', 'Más proveedores'], ['winners', 'Más ganadores'], ['title', 'Nombre']]
+const ORDERINGS = [['products', 'Más productos'], ['suppliers', 'Más proveedores'], ['winners', 'Más candidatos'], ['title', 'Nombre']]
 
 function Listings({ clusterId, cache, setCache }) {
   const d = cache[clusterId]
@@ -27,7 +28,7 @@ function Listings({ clusterId, cache, setCache }) {
           <span className={`v2-join j-${m.join_method}`}>{JOIN_LABEL[m.join_method] || m.join_method}{m.join_confidence != null && ` · ${num(m.join_confidence)}`}</span>
         </div>
       ))}
-      {d.members.length < d.n_members && <div className="v2-muted">… {d.n_members - d.members.length} listados más en el detalle.</div>}
+      {d.members.length < d.n_members && <div className="v2-muted">… {plural(d.n_members - d.members.length, 'listado más', 'listados más')} en el detalle.</div>}
     </div>
   )
 }
@@ -40,9 +41,10 @@ function ProductRow({ c, open, toggle, onDetail, cache, setCache }) {
         <Img src={c.image} className="v2-thumb" />
         <span className="v2-row-title" title={c.canonical_title}>{c.canonical_title}<small>#{c.cluster_id} · {c.supplier_names.join(' · ')}</small></span>
         <TierBadge tier={c.competition_tier} />
-        <span className="v2-muted v2-nowrap">{c.n_suppliers} prov. · {c.n_listings} list.</span>
+        <span className="v2-muted v2-nowrap">{fmtN(c.n_suppliers)} prov. · {fmtN(c.n_listings)} list.</span>
         <span className="v2-nowrap">{priceRange(c.price_min, c.price_max)}</span>
-        {c.winner ? <StatusBadge status={c.winner.verification_status} /> : <span className="v2-badge-ghost">no ganador</span>}
+        {c.winner?.is_candidate && <CandidateBadge rank={c.winner.rank} />}
+        {showStatus(c.winner, c.n_suppliers) && <StatusBadge status={c.winner.verification_status} />}
         <button className="v2-icon-btn" title="Ver detalle y evidencia" onClick={(e) => { e.stopPropagation(); onDetail(c.cluster_id) }}><Eye size={15} /></button>
       </div>
       {open && <Listings clusterId={c.cluster_id} cache={cache} setCache={setCache} />}
@@ -63,10 +65,11 @@ function FamilyRow({ f, onDetail, cache, setCache }) {
           <small>{dominioLabel(f.dominio_uso) || 'sin dominio'}{(f.concept_name || f.concept_key) && ` · ${f.concept_name || f.concept_key}`}</small>
         </div>
         <div className="v2-fam-kpis">
-          <span><b>{f.n_products}</b> productos</span>
-          <span><b>{f.total_suppliers}</b> proveedores</span>
-          <span><b>{f.n_listings}</b> listados</span>
-          <span className={f.winners_inside ? 'v2-good' : ''}><b>{f.winners_inside}</b> ganadores</span>
+          <span><b>{fmtN(f.n_products)}</b> {f.n_products === 1 ? 'producto' : 'productos'}</span>
+          <span><b>{fmtN(f.total_suppliers)}</b> {f.total_suppliers === 1 ? 'proveedor' : 'proveedores'}</span>
+          <span><b>{fmtN(f.n_listings)}</b> {f.n_listings === 1 ? 'listado' : 'listados'}</span>
+          <span className={f.candidates_inside ? 'v2-good' : 'v2-muted'} title="Clústeres de producto que son ganadores candidatos">
+            <b>{fmtN(f.candidates_inside)}</b> {f.candidates_inside === 1 ? 'candidato' : 'candidatos'}</span>
           <span className="v2-nowrap">{priceRange(f.price_min, f.price_max)}</span>
         </div>
         <button className="v2-icon-btn" title="Ver familia" onClick={(e) => { e.stopPropagation(); onDetail(f.cluster_id) }}><Eye size={15} /></button>
@@ -77,7 +80,7 @@ function FamilyRow({ f, onDetail, cache, setCache }) {
             <ProductRow key={c.cluster_id} c={c} open={!!openKids[c.cluster_id]} onDetail={onDetail}
               toggle={() => setOpenKids((o) => ({ ...o, [c.cluster_id]: !o[c.cluster_id] }))} cache={cache} setCache={setCache} />
           ))}
-          {f.children_truncated && <div className="v2-muted">Se muestran los primeros {f.children.length} clústeres; abre el detalle de la familia para ver todos.</div>}
+          {f.children_truncated && <div className="v2-muted">Se muestran los primeros {fmtN(f.children.length)} clústeres; abre el detalle de la familia para ver todos.</div>}
         </div>
       )}
     </div>
@@ -124,7 +127,7 @@ export default function Families() {
           {ORDERINGS.map(([v, l]) => <option key={v} value={v}>Orden: {l}</option>)}
         </select>
         <span className="nav-spacer" />
-        {data && <span className="count-pill"><b>{data.count}</b> familias · build <b>{data.build_version || '—'}</b></span>}
+        {data && <span className="count-pill"><b>{fmtN(data.count)}</b> {data.count === 1 ? 'familia' : 'familias'} · build <b>{data.build_version || '—'}</b></span>}
       </div>
       {err ? (
         <div className="empty-state">No se pudo consultar la API v2. {err}</div>

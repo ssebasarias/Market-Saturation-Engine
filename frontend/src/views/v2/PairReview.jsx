@@ -2,16 +2,16 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { ArrowRight, Keyboard, RefreshCw, Gavel } from 'lucide-react'
 import { fetchReviewPairs, fetchReviewStats, postPairLabel } from '../../api.js'
-import { Img, LABELS, LABEL_SHORT, money, num } from './shared.jsx'
+import { CandidateBadge, Img, LABELS, LABEL_SHORT, fmtN, money, num } from './shared.jsx'
 
 const STRATEGIES = [
   ['gray', 'Zona gris', 'Pares entre proveedores con similitud visual 0.80–0.95: donde el modelo más duda.'],
-  ['winners', 'Ganadores', 'Pares que tocan clústeres ganadores: vecinos fuera del clúster (¿duplicado no encontrado?) y pares dentro (¿la fusión es correcta?).'],
+  ['winners', 'Ganadores', 'Pares que tocan ganadores candidatos, del mejor rank hacia abajo: vecinos pendientes fuera del clúster (¿duplicado no encontrado?) y pares dentro (¿la fusión es correcta?). Sin fotos genéricas ni pares que el juez ya resolvió.'],
   ['random', 'Aleatorio', 'Muestra uniforme de pares candidatos entre proveedores: mide la tasa real de acierto.'],
 ]
 const RELATION = {
   gray_zone: 'Zona gris visual', random: 'Muestra aleatoria', title_core_equal: 'title_core idéntico',
-  outside_neighbor: 'Vecino fuera del clúster ganador', intra_cluster: 'Dentro del clúster ganador',
+  outside_neighbor: 'Vecino fuera del clúster candidato', intra_cluster: 'Dentro del clúster candidato',
 }
 const BATCH = 20
 const SKIP_CAP = 300
@@ -28,7 +28,7 @@ function preload(pair) {
   }
 }
 
-function ProductPanel({ p, side, cluster, winnerCluster }) {
+function ProductPanel({ p, side, cluster, ctx }) {
   const images = [p.image, ...(p.gallery || [])].filter(Boolean)
   const [main, setMain] = useState(0)
   useEffect(() => setMain(0), [p.id])
@@ -46,7 +46,11 @@ function ProductPanel({ p, side, cluster, winnerCluster }) {
         <div className="v2-panel-row"><span>Listado</span><b className="v2-mono">#{p.id}</b></div>
         <div className="v2-panel-row"><span>title_core</span><b className="v2-mono v2-ellipsis" title={p.title_core}>{p.title_core || '—'}</b></div>
         <div className="v2-panel-row"><span>Clúster v2</span>
-          <b>{cluster ? `#${cluster}` : '—'}{cluster && cluster === winnerCluster && <span className="v2-badge st-VERIFIED" style={{ marginLeft: 6 }}>ganador</span>}</b></div>
+          <b>{cluster ? `#${cluster}` : '—'}</b></div>
+        {/* "candidato" only when this side is the candidate cluster of the pair (H-151) */}
+        {cluster && cluster === ctx.winner_cluster_id && ctx.winner_is_candidate && (
+          <div className="v2-panel-row"><span>Ganador</span><CandidateBadge rank={ctx.winner_rank} /></div>
+        )}
         <div className="v2-gallery">
           {images.map((u, i) => (
             <button key={u} className={i === main ? 'on' : ''} onClick={() => setMain(i)} title={`Imagen ${i + 1}`}>
@@ -76,7 +80,12 @@ function Signals({ pair }) {
   return (
     <div className="v2-signals">
       <span className="v2-relation">{RELATION[ctx.relation] || ctx.relation || pair.origin}</span>
-      {ctx.winner_cluster_id && <span className="v2-muted">ganador #{ctx.winner_cluster_id} · {ctx.winner_cluster_title}</span>}
+      {ctx.winner_cluster_id && (
+        <span className="v2-muted">
+          {ctx.winner_is_candidate ? `candidato${ctx.winner_rank != null ? ` #${fmtN(ctx.winner_rank)}` : ''} · ` : ''}clúster #{ctx.winner_cluster_id} · {ctx.winner_cluster_title}
+        </span>
+      )}
+      {ctx.band && <span className="v2-muted">banda {ctx.band}{ctx.judge_priority ? ` · prioridad ${ctx.judge_priority}` : ''}{ctx.fused != null ? ` · fused ${num(ctx.fused)}` : ''}</span>}
       {items.map(([k, v, c]) => <span key={k} className={`v2-sig big ${c}`}><i>{k}</i>{v}</span>)}
       {!s && <span className="v2-muted">sin señales de candidate_pairs</span>}
       {s?.lanes?.length > 0 && <span className="v2-muted">carriles: {s.lanes.join(', ')}</span>}
@@ -92,6 +101,7 @@ function Signals({ pair }) {
 export default function PairReview() {
   const [strategy, setStrategy] = useState(() => store.get('mse.review.strategy', 'gray'))
   const [labeledBy, setLabeledBy] = useState(() => store.get('mse.review.labeledBy', 'dueño'))
+  const [includeJudged, setIncludeJudged] = useState(false)
   const [queue, setQueue] = useState([])
   const [meta, setMeta] = useState(null)
   const [stats, setStats] = useState(null)
@@ -106,6 +116,7 @@ export default function PairReview() {
   const doneRef = useRef(new Set()) // labeled or skipped this session
   const fetching = useRef(false)
   const reqId = useRef(0)
+  const inflight = useRef(null) // AbortController of the request in flight (H-150)
   const toastTimer = useRef(null)
 
   queueRef.current = queue
@@ -121,11 +132,17 @@ export default function PairReview() {
   const refill = useCallback(async (reset = false) => {
     if (fetching.current && !reset) return
     const my = ++reqId.current // a reset (strategy change) supersedes any request in flight
+    // ...and cancels it: React.StrictMode mounts effects twice in dev, and without this the
+    // superseded request kept the server busy and doubled the wait (H-150).
+    inflight.current?.abort()
+    const ctrl = new AbortController()
+    inflight.current = ctrl
     fetching.current = true
     try {
       const base = reset ? [] : queueRef.current
       const skip = [...doneRef.current, ...base.map((p) => p.key)].slice(-SKIP_CAP).join(',')
-      const d = await fetchReviewPairs({ strategy, limit: BATCH, skip })
+      const params = { strategy, limit: BATCH, skip, ...(strategy === 'winners' && includeJudged ? { include_judged: 1 } : {}) }
+      const d = await fetchReviewPairs(params, { signal: ctrl.signal })
       if (my !== reqId.current) return
       const seen = new Set(base.map((p) => p.key))
       const fresh = d.pairs.filter((p) => !seen.has(p.key) && !doneRef.current.has(p.key))
@@ -137,13 +154,18 @@ export default function PairReview() {
       })
       setExhausted(fresh.length === 0)
     } catch (e) {
+      if (e?.name === 'AbortError') return
       if (my === reqId.current) setErr(String(e))
     } finally {
+      if (inflight.current === ctrl) inflight.current = null
       if (my === reqId.current) { fetching.current = false; setLoading(false) }
     }
-  }, [strategy])
+  }, [strategy, includeJudged])
 
-  useEffect(() => { setLoading(true); setQueue([]); setExhausted(false); refill(true); refreshStats() }, [strategy, refill, refreshStats])
+  useEffect(() => {
+    setLoading(true); setQueue([]); setExhausted(false); refill(true); refreshStats()
+    return () => { inflight.current?.abort(); inflight.current = null; fetching.current = false }
+  }, [strategy, refill, refreshStats])
   useEffect(() => { if (!loading && !exhausted && queue.length <= 3) refill() }, [queue.length, loading, exhausted, refill])
   useEffect(() => { preload(queue[1]); preload(queue[2]) }, [queue])
   useEffect(() => { store.set('mse.review.strategy', strategy) }, [strategy])
@@ -207,19 +229,24 @@ export default function PairReview() {
             <button key={k} role="tab" aria-selected={strategy === k} className={strategy === k ? 'on' : ''} onClick={() => setStrategy(k)}>{l}</button>
           ))}
         </div>
+        {strategy === 'winners' && (
+          <label className="v2-check" title="Incluir pares que el juez ya resolvió con confianza ≥ 0,8">
+            <input type="checkbox" checked={includeJudged} onChange={(e) => setIncludeJudged(e.target.checked)} />incluir juzgados</label>
+        )}
         <label className="v2-labeler">Etiquetador
           <input value={labeledBy} onChange={(e) => setLabeledBy(e.target.value)} maxLength={128} />
         </label>
         <span className="nav-spacer" />
-        <span className="count-pill">Esta sesión: <b>{session}</b></span>
+        <span className="count-pill">Esta sesión: <b>{fmtN(session)}</b></span>
         <span className="count-pill" title="Etiquetas humanas guardadas (todas las sesiones)">
-          Total: <b>{stats?.human ?? '—'}</b> · <span className="v2-good">{s.SAME ?? 0} mismo</span> · {s.VARIANT ?? 0} var. · <span className="v2-bad">{s.DIFFERENT ?? 0} dist.</span> · {s.UNSURE ?? 0} ?
+          Total: <b>{fmtN(stats?.human)}</b> · <span className="v2-good">{fmtN(s.SAME ?? 0)} mismo</span> · {fmtN(s.VARIANT ?? 0)} var. · <span className="v2-bad">{fmtN(s.DIFFERENT ?? 0)} dist.</span> · {fmtN(s.UNSURE ?? 0)} ?
         </span>
-        <span className="count-pill">En cola: <b>{queue.length}</b></span>
+        <span className="count-pill">En cola: <b>{fmtN(queue.length)}</b></span>
       </div>
       <p className="v2-muted v2-strategy-desc">{desc}
         {meta?.fallback && <b className="v2-warn"> {meta.note || 'Modo alternativo.'}</b>}
-        {meta && <> · fuente: <code>{meta.source}</code>{meta.band && <> · banda visual [{meta.band[0]}, {meta.band[1]})</>}</>}
+        {meta && <> · fuente: <code>{meta.source}</code>{meta.band && <> · banda visual [{num(meta.band[0])}, {num(meta.band[1])})</>}</>}
+        {meta?.winners?.excluded_generic_products > 0 && <> · {fmtN(meta.winners.excluded_generic_products)} listados con foto genérica excluidos</>}
       </p>
 
       {err ? (
@@ -236,8 +263,8 @@ export default function PairReview() {
         <>
           <Signals pair={pair} />
           <div className="v2-pair">
-            <ProductPanel p={pair.a} side="A" cluster={pair.context.cluster_a} winnerCluster={pair.context.winner_cluster_id} />
-            <ProductPanel p={pair.b} side="B" cluster={pair.context.cluster_b} winnerCluster={pair.context.winner_cluster_id} />
+            <ProductPanel p={pair.a} side="A" cluster={pair.context.cluster_a} ctx={pair.context} />
+            <ProductPanel p={pair.b} side="B" cluster={pair.context.cluster_b} ctx={pair.context} />
           </div>
           <div className="v2-actionbar">
             <div className="v2-actions">

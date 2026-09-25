@@ -228,6 +228,7 @@ class OverviewV2Tests(V2Base):
         assert d["winners"]["candidates"] == 2
         # H-151: a winner is a candidate; the F9 row (REJECTED) is a scored cluster, not a winner
         assert d["winners"]["candidates_by_status"] == {"UNVERIFIED": 0, "PENDING": 1, "VERIFIED": 1, "REJECTED": 0}
+        assert {x["dominio_uso"]: x["n_winners"] for x in d["dominios"]} == {"mascotas": 2, "audio_video": 0}
         assert d["products"]["total"] == 8 and d["products"]["sellable"] == 8
         assert d["suppliers"]["with_sellable"] == 6
 

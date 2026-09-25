@@ -1,11 +1,13 @@
 // "Ganadores v2": winner candidates with distinct-supplier saturation, uncertainty and verification status.
+// A *winner* is a candidate (is_candidate). By default only candidates are listed; "ver todos los
+// clústeres" shows every scored PRODUCT cluster with its tier (H-151).
 import { useEffect, useState } from 'react'
 import { Search, Users, Trophy } from 'lucide-react'
 import { fetchOverviewV2, fetchWinnersV2 } from '../../api.js'
 import ClusterDrawer from './ClusterDrawer.jsx'
 import {
-  DemoBanner, Img, PBar, Pager, STATUSES, STATUS_LABEL, StatusBadge, TIERS, TIER_LABEL, TierBadge,
-  dominioLabel, marginPct, num, priceRange, useDebounced,
+  CandidateBadge, DemoBanner, Img, PBar, Pager, STATUSES, STATUS_LABEL, StatusBadge, TIERS, TIER_LABEL, TierBadge,
+  dominioLabel, fmtN, marginPct, num, plural, priceRange, showStatus, useDebounced,
 } from './shared.jsx'
 
 const ORDERINGS = [
@@ -23,17 +25,18 @@ function WinnerCard({ w, onOpen }) {
       <div className="thumb">
         <Img src={w.image} alt={w.canonical_title} />
         <div className={`ws ${w.winner_score >= 0.7 ? 'hot' : ''}`}>★ {num(w.winner_score)}</div>
-        {w.rank != null && <div className="v2-rank">#{w.rank}</div>}
+        {w.is_candidate && w.rank != null && <div className="v2-rank">#{fmtN(w.rank)}</div>}
       </div>
       <div className="body">
         <div className="title" title={w.canonical_title}>{w.canonical_title || 'Sin título'}</div>
         <div className="chips">
+          {w.is_candidate && <CandidateBadge />}
           <TierBadge tier={w.competition_tier} />
           <span className="chip" title={w.supplier_names.join(' · ')}>
-            <Users size={12} />{w.n_suppliers} {w.n_suppliers === 1 ? 'proveedor' : 'proveedores'}
-            {verified != null && verified !== w.n_suppliers && <b className="v2-warn"> → {verified}</b>}
+            <Users size={12} />{plural(w.n_suppliers, 'proveedor', 'proveedores')}
+            {verified != null && verified !== w.n_suppliers && <b className="v2-warn" title="proveedores tras la verificación"> → {fmtN(verified)}</b>}
           </span>
-          <StatusBadge status={w.verification_status} />
+          {showStatus(w, w.n_suppliers) && <StatusBadge status={w.verification_status} />}
         </div>
         <PBar p={w.p_low_saturation} upper={w.s_upper90} />
         <div className="meta">
@@ -43,7 +46,7 @@ function WinnerCard({ w, onOpen }) {
         <div className="v2-card-foot">
           <span>{dominioLabel(w.dominio_uso) || 'sin dominio'}</span>
           {(w.concept_name || w.concept_key) && <span title={w.concept_key}>· {w.concept_name || w.concept_key}</span>}
-          <span className="v2-muted">· {w.n_listings} listados</span>
+          <span className="v2-muted">· {plural(w.n_listings, 'listado', 'listados')}</span>
         </div>
       </div>
     </button>
@@ -57,7 +60,7 @@ export default function WinnersV2() {
   const [tier, setTier] = useState('')
   const [dominio, setDominio] = useState('')
   const [ordering, setOrdering] = useState('score')
-  const [candidate, setCandidate] = useState(false)
+  const [candidate, setCandidate] = useState(true) // default: winners = candidates only (H-151)
   const [page, setPage] = useState(1)
   const [data, setData] = useState(null)
   const [err, setErr] = useState(null)
@@ -75,7 +78,8 @@ export default function WinnersV2() {
       .finally(() => setLoading(false))
   }, [dq, status, tier, dominio, ordering, candidate, page])
 
-  const byStatus = ov?.winners?.by_status || {}
+  const byStatus = (candidate ? ov?.winners?.candidates_by_status : ov?.winners?.by_status) || {}
+  const noun = candidate ? ['ganador', 'ganadores'] : ['clúster', 'clústeres']
 
   return (
     <div className="page">
@@ -84,7 +88,9 @@ export default function WinnersV2() {
         <h1>Ganadores v2</h1>
         <p>Cada tarjeta es un <b>clúster de producto</b> (el mismo artículo físico entre proveedores). La saturación se mide en
           <b> proveedores distintos</b> con listados vendibles, no en listados. <b>P(S≤2)</b> es la probabilidad de que en realidad
-          haya dos proveedores o menos; el estado dice si los duplicados dudosos ya pasaron por verificación.</p>
+          haya dos proveedores o menos; el estado dice si los duplicados dudosos ya pasaron por verificación.
+          Un <b>ganador</b> es un <b>candidato</b>: un clúster con P(S≤2) alta que pasó la selección (FDR bayesiana). Por defecto
+          solo se listan los candidatos; «ver todos los clústeres» muestra el resto con su nivel de competencia.</p>
       </div>
 
       <DemoBanner build={ov?.build_version} isDemo={ov?.is_demo} />
@@ -95,7 +101,7 @@ export default function WinnersV2() {
         </label>
         <select value={status} onChange={(e) => setStatus(e.target.value)} aria-label="Estado de verificación">
           <option value="">Todos los estados</option>
-          {STATUSES.map((s) => <option key={s} value={s}>{STATUS_LABEL[s]} ({byStatus[s] ?? 0})</option>)}
+          {STATUSES.map((s) => <option key={s} value={s}>{STATUS_LABEL[s]} ({fmtN(byStatus[s] ?? 0)})</option>)}
         </select>
         <select value={tier} onChange={(e) => setTier(e.target.value)} aria-label="Competencia">
           <option value="">Toda competencia</option>
@@ -104,15 +110,16 @@ export default function WinnersV2() {
         <select value={dominio} onChange={(e) => setDominio(e.target.value)} aria-label="Dominio">
           <option value="">Todos los dominios</option>
           {(ov?.dominios || []).map((d) => (
-            <option key={d.dominio_uso} value={d.dominio_uso}>{dominioLabel(d.dominio_uso)} ({d.n_winners})</option>
+            <option key={d.dominio_uso} value={d.dominio_uso}>{dominioLabel(d.dominio_uso)} ({fmtN(d.n_winners)})</option>
           ))}
         </select>
         <select value={ordering} onChange={(e) => setOrdering(e.target.value)} aria-label="Orden">
           {ORDERINGS.map(([v, l]) => <option key={v} value={v}>Orden: {l}</option>)}
         </select>
-        <label className="v2-check"><input type="checkbox" checked={candidate} onChange={(e) => setCandidate(e.target.checked)} />solo candidatos</label>
+        <label className="v2-check" title="Por defecto solo se listan los ganadores candidatos">
+          <input type="checkbox" checked={!candidate} onChange={(e) => setCandidate(!e.target.checked)} />ver todos los clústeres</label>
         <span className="nav-spacer" />
-        {data && <span className="count-pill"><Trophy size={13} style={{ verticalAlign: '-2px' }} /> <b>{data.count}</b> ganadores · build <b>{data.build_version || '—'}</b></span>}
+        {data && <span className="count-pill"><Trophy size={13} style={{ verticalAlign: '-2px' }} /> <b>{fmtN(data.count)}</b> {data.count === 1 ? noun[0] : noun[1]} · build <b>{data.build_version || '—'}</b></span>}
       </div>
 
       {err ? (
@@ -121,8 +128,8 @@ export default function WinnersV2() {
         <div className="loading"><div className="spinner" />Cargando ganadores…</div>
       ) : data.results.length === 0 ? (
         <div className="empty-state">
-          <div className="big">Sin ganadores</div>
-          {data.build_version ? 'Ningún ganador coincide con los filtros.' : 'Todavía no hay ningún build v2. Ejecuta el clusterizador v2 o `py manage.py seed_v2_demo`.'}
+          <div className="big">Sin {noun[1]}</div>
+          {data.build_version ? `Ningún ${noun[0]} coincide con los filtros.` : 'Todavía no hay ningún build v2. Ejecuta el clusterizador v2 o `py manage.py seed_v2_demo`.'}
         </div>
       ) : (
         <div className={`grid ${loading ? 'v2-dim' : ''}`}>
