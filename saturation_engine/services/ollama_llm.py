@@ -248,6 +248,23 @@ class LLMResult:
     done_reason: str | None = None
     base_url: str | None = None
     thinking: str | None = None
+    load_s: float | None = None  # tiempo de carga del modelo (≫0 ⇒ hubo recarga)
+    prompt_eval_s: float | None = None  # cómputo del prompt (incluye imágenes)
+    eval_s: float | None = None  # cómputo de la generación
+
+    @property
+    def compute_s(self) -> float | None:
+        """Cómputo puro del modelo (sin carga ni cola): prompt_eval + eval."""
+        if self.prompt_eval_s is None and self.eval_s is None:
+            return None
+        return (self.prompt_eval_s or 0.0) + (self.eval_s or 0.0)
+
+
+def _ns_to_s(value: Any) -> float | None:
+    try:
+        return float(value) / 1e9 if value is not None else None
+    except (TypeError, ValueError):
+        return None
 
 
 def encode_image(img: bytes) -> str:
@@ -371,6 +388,9 @@ def chat_json(
             done_reason=body.get("done_reason"),
             base_url=url,
             thinking=message.get("thinking"),
+            load_s=_ns_to_s(body.get("load_duration")),
+            prompt_eval_s=_ns_to_s(body.get("prompt_eval_duration")),
+            eval_s=_ns_to_s(body.get("eval_duration")),
         )
     raise OllamaUnavailable(f"Ollama no respondió para {model} tras {attempts} intentos: {last_err}")
 

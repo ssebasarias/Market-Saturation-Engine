@@ -244,6 +244,15 @@ def test_chat_json_returns_metadata_and_tolerates_bad_json(monkeypatch, reachabl
     assert res.latency_s >= 0
 
 
+def test_chat_json_exposes_ollama_timings(monkeypatch, reachable):
+    body = chat_payload('{"a": 1}', load_duration=2_000_000_000, prompt_eval_duration=500_000_000,
+                        eval_duration=1_500_000_000)
+    monkeypatch.setattr(ol.requests, "post", lambda url, json, timeout: FakeResp(200, body))
+    res = ol.chat_json("gemma3:4b", "x")
+    assert res.load_s == 2.0 and res.prompt_eval_s == 0.5 and res.eval_s == 1.5
+    assert res.compute_s == 2.0
+
+
 def test_bad_request_400_is_not_retried(monkeypatch, reachable):
     n = {"post": 0}
 

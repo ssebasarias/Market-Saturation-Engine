@@ -70,6 +70,9 @@ IMAGE_CDN_BASE = os.getenv("IMAGE_CDN_BASE", "https://d39ru7awumhhs2.cloudfront.
 DESCRIPTION_MAX_CHARS = 400
 PRICE_RATIO_SUSPICIOUS = 3.0
 IMAGE_MAX_SIDE = 512
+# Mismo num_ctx que el extractor de conceptos (concept-v2): si dos procesos comparten
+# modelo con distinto num_ctx, Ollama recarga el modelo en cada alternancia.
+DEFAULT_NUM_CTX = int(os.getenv("JUDGE_NUM_CTX", "6144"))
 
 LLMCallable = Callable[..., LLMResult]
 
@@ -487,6 +490,9 @@ class Verdict:
     pid_a: int | None = None
     pid_b: int | None = None
     output_tokens: int | None = None
+    prompt_tokens: int | None = None
+    compute_s: float | None = None  # cómputo del modelo según Ollama (sin carga ni cola)
+    load_s: float | None = None  # carga del modelo en esta llamada (≫0 ⇒ recarga)
     relation_raw: str | None = None  # decisión del modelo antes de la regla de coherencia
     guard: str | None = None  # motivo si la regla de coherencia cambió la relación
     comparison: dict = field(default_factory=dict)
@@ -783,6 +789,7 @@ def judge_pair(
     image_loader: Callable[[str], bytes] | None = None,
     num_predict: int = 700,
     timeout: float = 180.0,
+    num_ctx: int | None = None,
 ) -> Verdict:
     """¿`a` y `b` son el mismo producto físico? (`a`/`b`: ListingView, Product o product_id).
 
@@ -828,6 +835,7 @@ def judge_pair(
     res = call(
         model, prompt, images=images, schema=PAIR_SCHEMA, system=system,
         temperature=0, num_predict=num_predict, timeout=timeout, think=False,
+        num_ctx=num_ctx or DEFAULT_NUM_CTX,
     )
     latency = time.perf_counter() - t0
     data = res.data if res.data is not None else ollama_llm.parse_json_object(res.raw)
@@ -855,6 +863,9 @@ def judge_pair(
         pid_a=first.product_id,
         pid_b=second.product_id,
         output_tokens=res.output_tokens,
+        prompt_tokens=res.prompt_tokens,
+        compute_s=getattr(res, "compute_s", None),
+        load_s=getattr(res, "load_s", None),
         relation_raw=dec["relation_raw"],
         guard=dec["guard"],
         comparison=comparison,
@@ -879,6 +890,7 @@ def judge_listwise(
     max_per_prompt: int = MAX_LISTWISE,
     num_predict: int | None = None,
     timeout: float = 300.0,
+    num_ctx: int | None = None,
 ) -> list[Verdict]:
     """¿Qué candidatas son el mismo producto que `target`? Un prompt por cada ≤8 candidatas.
 
@@ -920,6 +932,7 @@ def judge_listwise(
         res = call(
             model, prompt, images=None, schema=listwise_schema(len(chunk)), system=system,
             temperature=0, num_predict=num_predict or (200 + 130 * len(chunk)), timeout=timeout, think=False,
+            num_ctx=num_ctx or DEFAULT_NUM_CTX,
         )
         latency = (time.perf_counter() - t0) / len(chunk)
         data = res.data if res.data is not None else ollama_llm.parse_json_object(res.raw)
@@ -976,6 +989,9 @@ def judge_listwise(
                 pid_a=t.product_id,
                 pid_b=c.product_id,
                 output_tokens=tokens,
+                prompt_tokens=res.prompt_tokens,
+                compute_s=(res.compute_s / len(chunk)) if getattr(res, "compute_s", None) else None,
+                load_s=getattr(res, "load_s", None),
                 relation_raw=dec["relation_raw"],
                 guard=dec["guard"],
                 comparison=comparison,
