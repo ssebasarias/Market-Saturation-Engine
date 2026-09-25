@@ -147,8 +147,9 @@ def feature_table(groups: dict[str, list[rk.ValueFeatures]], wins: dict) -> list
         [
             row("n", lambda fs: f"{len(fs):,}"),
             row("listado representativo `PRODUCT`", lambda fs: share(fs, lambda f: f.representative_kind == "PRODUCT")),
-            row("precio de venta (proveedor) p10 / p50 / p90",
-                lambda fs: f"{P(fs, 'sale_price', 10)} / {P(fs, 'sale_price', 50)} / {P(fs, 'sale_price', 90)}"),
+            row("precio de venta (proveedor) p10 / p20 / p50 / p90",
+                lambda fs: f"{P(fs, 'sale_price', 10)} / {P(fs, 'sale_price', 20)} / {P(fs, 'sale_price', 50)} / "
+                           f"{P(fs, 'sale_price', 90)}"),
             row("precio sugerido p50", lambda fs: P(fs, "suggested_price", 50)),
             row("sugerido / venta p50", lambda fs: cell(med([f.markup for f in fs]))),
             row("sugerido / venta > 3.2 (p95 del catálogo)", lambda fs: share(fs, lambda f: (f.markup or 0) > 3.2)),
@@ -156,7 +157,8 @@ def feature_table(groups: dict[str, list[rk.ValueFeatures]], wins: dict) -> list
             row("margen relativo < 0.20", lambda fs: share(fs, lambda f: f.margin_rel is not None and f.margin_rel < 0.2)),
             row("sin precio sugerido plausible", lambda fs: share(fs, lambda f: f.margin_rel is None)),
             row("margen absoluto p50 (COP)", lambda fs: P(fs, "margin_abs", 50)),
-            row("margen acotado p50 (COP, sugerido ≤ 3.2 × venta)", lambda fs: P(fs, "margin_bounded", 50)),
+            row("margen acotado p50 / p95 (COP, sugerido ≤ 3.2 × venta)",
+                lambda fs: f"{P(fs, 'margin_bounded', 50)} / {P(fs, 'margin_bounded', 95)}"),
             row("stock total p50", lambda fs: P(fs, "stock_total", 50)),
             row("stock total = 0", lambda fs: share(fs, lambda f: f.stock_total <= 0)),
             row("stock total ≥ 100", lambda fs: share(fs, lambda f: f.stock_total >= 100)),
