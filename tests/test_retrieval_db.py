@@ -8,6 +8,7 @@ transaction) and hashes are inserted through the ORM.
 from __future__ import annotations
 
 import urllib.error
+import zlib
 from decimal import Decimal
 from io import StringIO
 
@@ -49,10 +50,16 @@ class FakeBge:
         return {"model": "fake-bge", "input": "title_clean", "digest": None}
 
 
+def _seed(text: str) -> int:
+    # zlib.crc32, not hash(): str hashes change per process (PYTHONHASHSEED), so the
+    # fixture vectors -- and any tie between neighbours -- changed from run to run.
+    return zlib.crc32(text.encode("utf-8"))
+
+
 def _text_vec(text: str, dim: int) -> np.ndarray:
     # texts sharing their first word are close (cos ~0.9), others ~random
-    base = np.random.default_rng(abs(hash(text.split()[0])) % 2**32).normal(size=dim)
-    noise = np.random.default_rng(abs(hash(text)) % 2**32).normal(size=dim)
+    base = np.random.default_rng(_seed(text.split()[0])).normal(size=dim)
+    noise = np.random.default_rng(_seed(text)).normal(size=dim)
     v = base + 0.3 * noise
     return (v / np.linalg.norm(v)).astype(np.float32)
 
