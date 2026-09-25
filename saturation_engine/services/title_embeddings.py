@@ -1,8 +1,12 @@
 """Clean title embeddings for retrieval v2 (table ``product_title_embeddings``).
 
 * MiniLM (sentence-transformers ``paraphrase-multilingual-MiniLM-L12-v2``) over
-  ``title_core`` — the product-identity key produced by the hygiene layer.
+  ``title_clean``.
 * bge-m3 (local Ollama ``/api/embed``) over ``title_clean``.
+
+``title_clean`` keeps model codes (F9, W26, Nf5062): stripping them does not
+improve AUC (0.929 vs 0.925) and merges different models (similarity study,
+D-042 / D-014). ``title_core`` is used only by the exact lane and the Jaccard.
 
 Never the description: 64 % of the stored ``product_text_embeddings`` embed raw
 HTML (H-032). Both vectors are L2-normalised so cosine = dot product.
@@ -71,7 +75,7 @@ class MiniLMEncoder:
         return _normalize(emb)
 
     def info(self) -> dict:
-        return {"model": self.model_name, "input": "title_core", "device": self.device}
+        return {"model": self.model_name, "input": "title_clean", "device": self.device}
 
 
 class OllamaUnavailable(RuntimeError):

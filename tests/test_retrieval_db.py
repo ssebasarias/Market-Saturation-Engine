@@ -27,7 +27,7 @@ class FakeMiniLM:
         return np.stack([_text_vec(t, 384) for t in texts])
 
     def info(self):
-        return {"model": "fake-minilm", "input": "title_core", "device": "cpu"}
+        return {"model": "fake-minilm", "device": "cpu"}
 
 
 class FakeBge:
@@ -108,7 +108,7 @@ def _embed(monkeypatch, fail_bge=False, *extra):
     from saturation_engine.management.commands import embed_titles as cmd
 
     monkeypatch.setattr(cmd, "get_minilm_encoder", lambda: FakeMiniLM())
-    monkeypatch.setattr(cmd, "get_bge_embedder", lambda keep_alive: FakeBge(fail=fail_bge))
+    monkeypatch.setattr(cmd, "get_bge_embedder", lambda *a, **k: FakeBge(fail=fail_bge))
     out = StringIO()
     call_command("embed_titles", *extra, stdout=out, stderr=StringIO())
     return out.getvalue()
@@ -129,14 +129,16 @@ def test_embed_titles_minilm_and_bge(catalog, monkeypatch):
     rows = {e.product_id: e for e in ProductTitleEmbedding.objects.all()}
     assert set(rows) == {101, 102, 103, 104, 105, 106}
     e = rows[101]
-    assert e.text_used == "organizador de huevos"
+    assert e.text_used == "organizador de huevos x2"  # title_clean (keeps codes/quantities)
     assert e.text_used_bge == "organizador de huevos x2"
     assert len(e.emb_minilm) == 384 and len(e.emb_bge) == 1024
     assert abs(np.linalg.norm(e.emb_minilm) - 1) < 1e-5
     assert e.model_versions["minilm"]["model"] == "fake-minilm"
     assert e.model_versions["bge"]["model"] == "fake-bge"
-    # identical title_core -> identical MiniLM vector
-    np.testing.assert_allclose(rows[101].emb_minilm, rows[102].emb_minilm, rtol=1e-6)
+    assert e.model_versions["minilm"]["input"] == "title_clean"
+    # identical title_clean -> identical MiniLM vector; title_core is not embedded
+    np.testing.assert_allclose(rows[104].emb_minilm, _text_vec("lampara luna", 384), rtol=1e-5)
+    assert not np.allclose(rows[101].emb_minilm, rows[102].emb_minilm)
 
 
 @pytest.mark.django_db
@@ -149,12 +151,13 @@ def test_embed_titles_only_missing_skips_done_rows_and_bge_failure_is_tolerated(
     assert ProductTitleEmbedding.objects.filter(emb_bge__isnull=True).count() == 6
 
     FakeMiniLM.calls = 0
-    Product.objects.filter(product_id=104).update(title_core="lampara lunar")
+    Product.objects.filter(product_id=104).update(title_clean="lampara lunar")
     out = _embed(monkeypatch, False, "--only-missing")
-    assert "'minilm_todo': 1" in out  # only the row whose title_core changed
+    assert "'minilm_todo': 1" in out  # only the row whose title_clean changed
     assert "'bge_todo': 6" in out
     assert ProductTitleEmbedding.objects.filter(emb_bge__isnull=True).count() == 0
     assert ProductTitleEmbedding.objects.get(product_id=104).text_used == "lampara lunar"
+    assert ProductTitleEmbedding.objects.get(product_id=104).text_used_bge == "lampara lunar"
     # model_versions keeps both keys after partial updates
     assert set(ProductTitleEmbedding.objects.get(product_id=101).model_versions) == {"minilm", "bge"}
 
@@ -207,7 +210,7 @@ def test_build_candidate_pairs_end_to_end(catalog, monkeypatch):
     assert p.lanes == sorted(p.lanes)
     assert p.visual_cos > 0.95
     assert p.title_core_equal and p.token_jaccard == 1.0
-    assert p.title_cos_minilm == pytest.approx(1.0, abs=1e-5)
+    assert 0.8 < p.title_cos_minilm < 0.999  # title_clean differs ("x2")
     assert p.price_ratio == pytest.approx(0.8)
     assert p.mutual_visual and p.rank_visual == 1
     assert p.mutual_title and p.rank_title == 1

@@ -1,8 +1,8 @@
 """Build ``candidate_pairs`` (retrieval v2, plan-v2 phase 2).
 
     py manage.py build_candidate_pairs [--k-visual 50] [--k-title 50] [--k-same 10]
-        [--visual-min 0.80] [--title-min 0.70] [--title-min-bge X]
-        [--phash-max 4] [--phash-hub-max 50] [--no-same-supplier] [--all-listings]
+        [--visual-min 0.78] [--title-min 0.70] [--title-min-bge X]
+        [--phash-max 6] [--phash-hub-max 50] [--no-same-supplier] [--all-listings]
         [--rebuild] [--limit N] [--chunk 2048] [--stats-json PATH]
 
 Union of lanes (visual kNN, MiniLM title kNN, bge-m3 title kNN, exact
@@ -29,10 +29,11 @@ class Command(BaseCommand):
         parser.add_argument("--k-visual", type=int, default=50)
         parser.add_argument("--k-title", type=int, default=50)
         parser.add_argument("--k-same", type=int, default=10, help="same-supplier neighbours per product")
-        parser.add_argument("--visual-min", type=float, default=0.80)
+        parser.add_argument("--visual-min", type=float, default=0.78,
+                            help="0.78 keeps the whole visual grey zone [0.783, 0.953) (D-041)")
         parser.add_argument("--title-min", type=float, default=0.70)
         parser.add_argument("--title-min-bge", type=float, default=None, help="default: --title-min")
-        parser.add_argument("--phash-max", type=int, default=4)
+        parser.add_argument("--phash-max", type=int, default=6)
         parser.add_argument("--phash-hub-max", type=int, default=50)
         parser.add_argument("--no-same-supplier", action="store_true")
         parser.add_argument("--all-listings", action="store_true", help="include non-sellable listings")

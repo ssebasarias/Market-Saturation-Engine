@@ -8,7 +8,7 @@ persist every candidate pair with all its raw similarity signals
 Lanes (docs/research/01 §3-§5, docs/research/02 §4):
 
 * ``visual_knn``        exact top-k cosine over SigLIP product centroids.
-* ``title_knn_minilm``  exact top-k cosine over MiniLM(title_core).
+* ``title_knn_minilm``  exact top-k cosine over MiniLM(title_clean).
 * ``title_knn_bge``     exact top-k cosine over bge-m3(title_clean).
 * ``title_core_exact``  all pairs inside identical ``title_core`` groups.
 * ``phash``             pairs with an image pair at pHash Hamming <= max (hub images removed).
@@ -519,20 +519,28 @@ def fetch_vectors(sql: str, params: Sequence | None, dim: int) -> tuple[np.ndarr
     import psycopg
 
     raw = _raw_connection()
+    width = 4 + 4 * dim
+    id_parts: list[np.ndarray] = []
+    mat_parts: list[np.ndarray] = []
     # Django uses client-side-binding cursors, which cannot return binary rows.
     with psycopg.Cursor(raw) as cur:
         cur.execute(sql, params, binary=True)
-        rows = [(r[0], r[1]) for r in cur.fetchall() if r[1] is not None]
-    if not rows:
+        while True:
+            batch = cur.fetchmany(4096)
+            if not batch:
+                break
+            rows = [r for r in batch if r[1] is not None]
+            if not rows:
+                continue
+            buf = b"".join(bytes(r[1]) for r in rows)
+            if len(buf) != width * len(rows):
+                raise ValueError(f"unexpected vector payload size (dim != {dim}?)")
+            arr = np.frombuffer(buf, dtype=np.uint8).reshape(len(rows), width)[:, 4:]
+            mat_parts.append(np.ascontiguousarray(arr).view(">f4").astype(np.float32))
+            id_parts.append(np.fromiter((r[0] for r in rows), dtype=np.int64, count=len(rows)))
+    if not id_parts:
         return np.zeros(0, dtype=np.int64), np.zeros((0, dim), dtype=np.float32)
-    ids = np.fromiter((r[0] for r in rows), dtype=np.int64, count=len(rows))
-    buf = b"".join(bytes(r[1]) for r in rows)
-    width = 4 + 4 * dim
-    if len(buf) != width * len(rows):
-        raise ValueError(f"unexpected vector payload size (dim != {dim}?)")
-    arr = np.frombuffer(buf, dtype=np.uint8).reshape(len(rows), width)[:, 4:]
-    mat = arr.copy().view(">f4").astype(np.float32).reshape(len(rows), dim)
-    return ids, mat
+    return np.concatenate(id_parts), np.concatenate(mat_parts)
 
 
 @dataclass
@@ -677,10 +685,10 @@ class BuildParams:
     k_visual: int = 50
     k_title: int = 50
     k_same: int = 10
-    visual_min: float = 0.80
+    visual_min: float = 0.78
     title_min: float = 0.70
     title_min_bge: float | None = None  # None -> title_min
-    phash_max: int = 4
+    phash_max: int = 6
     phash_hub_max: int = 50
     title_core_max_group: int = 200
     include_same_supplier: bool = True
@@ -718,7 +726,7 @@ def _knn_lane(space: VectorSpace, uni: Universe, k: int, k_same: int, min_sim: f
 def build_candidate_pairs(
     k_visual: int = 50,
     k_title: int = 50,
-    visual_min: float = 0.80,
+    visual_min: float = 0.78,
     title_min: float = 0.70,
     include_same_supplier: bool = True,
     only_sellable: bool = True,

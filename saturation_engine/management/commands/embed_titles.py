@@ -3,15 +3,16 @@
     py manage.py embed_titles [--only-missing] [--skip-bge] [--batch 256]
                               [--bge-batch 64] [--keep-alive 5m] [--limit N]
 
-1. MiniLM (``paraphrase-multilingual-MiniLM-L12-v2``) over ``title_core`` for
+1. MiniLM (``paraphrase-multilingual-MiniLM-L12-v2``) over ``title_clean`` for
    every product (GPU only if a CUDA torch build sees >= 1 GB free, else CPU).
+   ``title_clean`` keeps model codes (F9, W26, Nf5062); ``title_core`` is only
+   used by the exact lane and the token Jaccard (D-042 / D-014).
 2. bge-m3 via Ollama ``/api/embed`` over ``title_clean`` in batches of 64,
    with retry + backoff. If Ollama keeps failing, the MiniLM part is already
    stored and the rest of bge is left for ``--only-missing``.
 
 ``--only-missing`` recomputes only rows without an embedding or whose stored
-input text differs from the current ``title_core`` / ``title_clean`` (new
-hygiene version). Distinct texts are encoded once.
+input text differs from the current ``title_clean`` (new hygiene version). Distinct texts are encoded once.
 """
 
 from __future__ import annotations
@@ -30,19 +31,19 @@ def get_minilm_encoder():
     return te.MiniLMEncoder()
 
 
-def get_bge_embedder(keep_alive: str):
-    return te.OllamaEmbedder(keep_alive=keep_alive)
+def get_bge_embedder(keep_alive: str, timeout: float = 180.0, retries: int = 5):
+    return te.OllamaEmbedder(keep_alive=keep_alive, timeout=timeout, max_retries=retries)
 
 
 def _texts(row) -> tuple[str, str]:
+    """(MiniLM input, bge-m3 input): both ``title_clean`` (fallbacks: raw title, title_core)."""
     pid, core, clean, title = row
-    minilm_text = core or clean or title or ""
-    bge_text = clean or title or core or ""
-    return minilm_text, bge_text
+    text = clean or (title or "").strip().lower() or core or ""
+    return text, text
 
 
 class Command(BaseCommand):
-    help = "Embed title_core (MiniLM) and title_clean (bge-m3 via Ollama) into product_title_embeddings."
+    help = "Embed title_clean with MiniLM and bge-m3 (via Ollama) into product_title_embeddings."
 
     def add_arguments(self, parser):
         parser.add_argument("--only-missing", action="store_true")
@@ -50,6 +51,8 @@ class Command(BaseCommand):
         parser.add_argument("--batch", type=int, default=256, help="MiniLM encode batch size")
         parser.add_argument("--bge-batch", type=int, default=64)
         parser.add_argument("--keep-alive", default="5m", help="Ollama keep_alive for bge-m3")
+        parser.add_argument("--bge-timeout", type=float, default=180.0, help="seconds per /api/embed call")
+        parser.add_argument("--bge-retries", type=int, default=5, help="retries (exponential backoff) per batch")
         parser.add_argument("--limit", type=int, default=None)
 
     def log(self, msg: str):
@@ -78,7 +81,7 @@ class Command(BaseCommand):
         t = time.perf_counter()
         if todo:
             enc = get_minilm_encoder()
-            info = enc.info()
+            info = {**enc.info(), "input": "title_clean"}
             texts = [x[1] for x in todo]
             n_unique = len(set(texts))
             done = 0
@@ -104,8 +107,8 @@ class Command(BaseCommand):
                     todo.append((r[0], bge_text))
             stats["bge_todo"] = len(todo)
             t = time.perf_counter()
-            emb = get_bge_embedder(opts["keep_alive"])
-            info = emb.info()
+            emb = get_bge_embedder(opts["keep_alive"], opts["bge_timeout"], opts["bge_retries"])
+            info = {**emb.info(), "input": "title_clean"}
             # distinct texts once; map back when writing
             uniq: dict[str, list[int]] = {}
             for pid, text in todo:

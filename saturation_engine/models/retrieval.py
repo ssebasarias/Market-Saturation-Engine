@@ -22,9 +22,12 @@ BGE_DIM = 1024  # Ollama bge-m3 (dense)
 class ProductTitleEmbedding(models.Model):
     """L2-normalised embeddings of the cleaned title (never the HTML description).
 
-    * ``emb_minilm``: MiniLM-L12 multilingual over ``products.title_core``.
+    * ``emb_minilm``: MiniLM-L12 multilingual over ``products.title_clean``.
     * ``emb_bge``: bge-m3 (Ollama ``/api/embed``) over ``products.title_clean``;
       NULL while Ollama has not been available (``embed_titles --only-missing``).
+
+    ``title_clean`` keeps model codes (D-042 / D-014); ``title_core`` is used
+    only by the exact lane and the token Jaccard of ``candidate_pairs``.
     """
 
     product = models.OneToOneField(
@@ -36,11 +39,11 @@ class ProductTitleEmbedding(models.Model):
     )
     emb_minilm = VectorField(dimensions=MINILM_DIM)
     emb_bge = VectorField(dimensions=BGE_DIM, null=True, blank=True)
-    # Text fed to MiniLM (title_core) and to bge-m3 (title_clean); lets
+    # Text fed to MiniLM and to bge-m3 (both title_clean); lets
     # --only-missing detect rows made stale by a new hygiene version.
     text_used = models.TextField()
     text_used_bge = models.TextField(null=True, blank=True)
-    # {"minilm": {"model": ..., "input": "title_core", "device": ...},
+    # {"minilm": {"model": ..., "input": "title_clean", "device": ...},
     #  "bge": {"model": "bge-m3", "input": "title_clean", "digest": ...}}
     model_versions = models.JSONField(default=dict)
     computed_at = models.DateTimeField(auto_now=True)
