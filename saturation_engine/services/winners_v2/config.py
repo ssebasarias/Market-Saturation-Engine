@@ -10,7 +10,8 @@ from __future__ import annotations
 import copy
 
 WINNERS_V1: dict = {
-    "version": "wv2.1",
+    # wv2.2: winner_score = p_low + bounded bonuses (H-153, D-153); selection unchanged.
+    "version": "wv2.2",
     # ── sampling layer ─────────────────────────────────────────────────────
     # pi = fraction of the Dropi catalogue in the snapshot. 1.0 = "saturation
     # inside the scraped snapshot": the external coverage is unknown until the
@@ -89,6 +90,8 @@ WINNERS_V1: dict = {
     "price_min_cop": 1000.0,
     "margin_max_plausible": 0.90,
     "winner_threshold": 2,
+    # Weights of winner_score (wv2.2, docs/winners-v2.md §5). None = stats.SCORE_WEIGHTS.
+    "score_weights": None,
     # Clusters needed to fit the prior on the build itself; smaller builds (the
     # 15-cluster demo) fit it on the exact title_core groups of the catalogue (D-039).
     # On the build, the prior is fitted on the clusters WITH a visual embedding (rho high,
