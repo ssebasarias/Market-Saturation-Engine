@@ -10,14 +10,13 @@ from pathlib import Path
 
 BASE_DIR = Path(__file__).resolve().parent.parent
 
-# Local development: load the repo-root .env (gitignored) if python-dotenv is
-# installed. Real environment variables always win (override=False), so docker
-# compose / CI values are never replaced by the file.
+# Load a local `.env` (gitignored) so `manage.py` works on the host without
+# exporting variables by hand. Real environment variables take precedence.
 try:
     from dotenv import load_dotenv
 
     load_dotenv(BASE_DIR / ".env", override=False)
-except ImportError:  # pragma: no cover
+except ImportError:  # python-dotenv is optional
     pass
 
 

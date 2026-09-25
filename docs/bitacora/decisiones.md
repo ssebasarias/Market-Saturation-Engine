@@ -65,7 +65,7 @@ Formato: **ID · Fecha · Título** → Contexto / Opciones / Decisión / Eviden
 ## D-037 · 2026-09-24 · `config/settings.py` carga `.env` con python-dotenv
 - **Contexto:** `manage.py` y los scripts requerían exportar `POSTGRES_*` a mano; si no, apuntaban a `mse_db:5432`.
 - **Decisión:** `load_dotenv(BASE_DIR / '.env', override=False)` si python-dotenv está instalado (ya está en `requirements.txt`). Las variables reales del entorno (docker compose, CI) siempre ganan.
-- **Estado:** vigente.
+- **Estado:** vigente. Coincide con el cambio de `desarrollo` en `082280e` (hecho en paralelo); esta rama dejó `config/settings.py` idéntico al de `desarrollo` para que ese archivo fusione sin conflicto.
 
 ## D-038 · 2026-09-24 · Tests con pytest + pytest-django; los de BD se saltan si no hay BD
 - **Decisión:** `pytest.ini` (`DJANGO_SETTINGS_MODULE = config.settings`, `testpaths = tests`). Los normalizadores son funciones puras testeadas sin BD. Los tests `@pytest.mark.django_db` usan `test_mse_dev` (creada por pytest-django en el mismo servidor) y `tests/conftest.py` los marca como *skip* si PostgreSQL no responde.
