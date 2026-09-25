@@ -1,0 +1,277 @@
+"""PRODUCT level: partition + per-cluster attributes (plan-v2 phase 3, steps 3–4)."""
+
+from __future__ import annotations
+
+import re
+from dataclasses import dataclass, field
+from typing import Mapping
+
+import numpy as np
+
+from saturation_engine.services.saturation_metrics import competition_tier
+
+from .agglomerative import attach_same_supplier_variants, average_linkage, component_sizes
+from .bands import ACCEPT, GRAY, SAME_SUPPLIER, Decisions, PairTable
+from .config import CLUSTER_V1
+from .data import Catalog
+
+J_SINGLETON = "SINGLETON"
+J_SAME_SUPPLIER = "SAME_SUPPLIER"  # joined only through a same-supplier near-duplicate (D-063)
+_METHOD_RANK = {"HUMAN": 0, "JUDGE_VISION": 1, "JUDGE_TEXT": 2, "TITLE_EXACT": 3, "PHASH": 4, "AUTO_ACCEPT": 5}
+_TOKEN_RE = re.compile(r"\w+", re.UNICODE)
+
+
+@dataclass
+class Graph:
+    """Node ids (catalog rows) of each pair; -1 when an end is outside the universe."""
+
+    na: np.ndarray
+    nb: np.ndarray
+
+    @property
+    def valid(self) -> np.ndarray:
+        return (self.na >= 0) & (self.nb >= 0)
+
+    @classmethod
+    def build(cls, cat: Catalog, pt: PairTable) -> "Graph":
+        return cls(cat.node_of(pt.pid_a), cat.node_of(pt.pid_b))
+
+
+@dataclass
+class Partition:
+    labels: np.ndarray
+    variant_info: dict = field(default_factory=dict)
+    diag: dict = field(default_factory=dict)
+    merges: list = field(default_factory=list)
+
+
+def cluster_products(cat: Catalog, pt: PairTable, d: Decisions, g: Graph | None = None,
+                     cfg: Mapping = CLUSTER_V1) -> Partition:
+    """Average-linkage over ACCEPT + SAME_SUPPLIER edges with vetoes, then variants."""
+    g = g or Graph.build(cat, pt)
+    ok = g.valid
+    edge = ok & np.isin(d.band, [ACCEPT, SAME_SUPPLIER]) & (d.weight > 0)
+    veto = ok & d.veto
+    res = average_linkage(
+        len(cat), g.na[edge], g.nb[edge], d.weight[edge], float(cfg["cut"]),
+        veto_i=g.na[veto], veto_j=g.nb[veto], max_size=cfg.get("max_size"),
+        tighten_step=cfg.get("tighten_step", 0.01),
+    )
+    labels = res.labels
+    info: dict = {}
+    if cfg.get("variant_attach", True):
+        ss = ok & (d.band == SAME_SUPPLIER)
+        labels, info = attach_same_supplier_variants(
+            labels, cat.suppliers, g.na[ss], g.nb[ss], d.fused[ss], min_fused=float(cfg["variant_min_fused"]),
+            veto_i=g.na[veto], veto_j=g.nb[veto], max_size=cfg.get("max_size"),
+        )
+    acc = ok & (d.band == ACCEPT)
+    comp = component_sizes(len(cat), g.na[acc], g.nb[acc])
+    diag = {
+        "n_edges_accept": int(acc.sum()),
+        "n_edges_same_supplier": int((ok & (d.band == SAME_SUPPLIER) & (d.weight > 0)).sum()),
+        "n_veto_pairs": int(veto.sum()),
+        "n_merges": len(res.merges),
+        "n_veto_blocked": res.n_veto_blocked,
+        "tightened": res.tightened,
+        "n_variant_attached": sum(1 for v in info.values() if v[0] == "attach"),
+        "n_variant_grouped": sum(1 for v in info.values() if v[0] == "group"),
+        "accept_graph_max_component": int(comp.max()) if len(comp) else 0,
+        "accept_graph_components_over_alarm": int((comp > cfg.get("component_alarm", 50)).sum()),
+    }
+    return Partition(labels=labels, variant_info=info, diag=diag, merges=res.merges)
+
+
+# =============================================================================
+# Cluster attributes
+# =============================================================================
+@dataclass
+class ProductClusters:
+    labels: np.ndarray  # cluster label per node
+    members: list  # node arrays per cluster label
+    join_method: np.ndarray  # object per node
+    join_conf: np.ndarray  # float per node (NaN = none)
+    n_suppliers: np.ndarray
+    tier: list
+    rep_node: np.ndarray
+    canonical_title: list
+    price_min: np.ndarray
+    price_median: np.ndarray
+    price_max: np.ndarray
+    coherence_mean: np.ndarray
+    coherence_min: np.ndarray
+    pending_gray: np.ndarray  # cross-supplier GRAY pairs that could add a supplier
+    judged_pairs: np.ndarray  # cross-supplier pairs with a judge verdict touching the cluster
+    n_verified: list  # n_suppliers when verified by the judge, else None
+
+    def __len__(self) -> int:
+        return len(self.members)
+
+
+def _title_tokens(s: str) -> int:
+    return len(_TOKEN_RE.findall(s or ""))
+
+
+def describe_clusters(cat: Catalog, pt: PairTable, d: Decisions, part: Partition, g: Graph | None = None,
+                      verified: bool = False) -> ProductClusters:
+    g = g or Graph.build(cat, pt)
+    labels = part.labels
+    n = len(cat)
+    k = int(labels.max()) + 1 if n else 0
+    order = np.argsort(labels, kind="stable")
+    bounds = np.searchsorted(labels[order], np.arange(k + 1))
+    members = [order[bounds[c]:bounds[c + 1]] for c in range(k)]
+    size = np.diff(bounds)
+
+    ok = g.valid
+    la = np.where(ok, labels[np.clip(g.na, 0, None)], -1)
+    lb = np.where(ok, labels[np.clip(g.nb, 0, None)], -2)
+    intra = ok & (la == lb)
+
+    # ---- join method / confidence per node
+    join = np.full(n, J_SINGLETON, dtype=object)
+    conf = np.full(n, np.nan)
+    wsum = np.zeros(n)
+    ew = intra & (d.weight > 0)
+    np.add.at(wsum, g.na[ew], d.weight[ew])
+    np.add.at(wsum, g.nb[ew], d.weight[ew])
+    multi = size[labels] > 1
+    conf[multi] = wsum[multi] / (size[labels][multi] - 1)
+    best: dict[int, tuple] = {}
+    acc = intra & (d.band == ACCEPT)
+    for a, b, w, jm in zip(g.na[acc].tolist(), g.nb[acc].tolist(), d.weight[acc].tolist(),
+                           d.join_method[acc].tolist()):
+        key = (w, -_METHOD_RANK.get(jm, 9))
+        for node in (a, b):
+            if node not in best or key > best[node][0]:
+                best[node] = (key, jm)
+    for node in np.flatnonzero(multi).tolist():
+        if node in best:
+            join[node] = best[node][1]
+        elif node in part.variant_info:
+            join[node] = J_SAME_SUPPLIER
+            conf[node] = part.variant_info[node][1]
+        else:
+            # member of a multi-member cluster without its own accepted edge: it came in
+            # through the cluster average (e.g. only same-supplier edges) -> weakest method
+            join[node] = J_SAME_SUPPLIER
+    # ---- suppliers per cluster (active sellable listings)
+    sup_ok = (cat.suppliers >= 0) & cat.sellable
+    lab_sup = np.unique(labels[sup_ok] * np.int64(10**9) + cat.suppliers[sup_ok])
+    n_sup = np.bincount((lab_sup // np.int64(10**9)).astype(np.int64), minlength=k)
+    tiers = [competition_tier(int(x)) for x in n_sup.tolist()]
+    # ---- coherence: fused over intra-cluster cross-supplier pairs
+    coh_m = np.full(k, np.nan)
+    coh_min = np.full(k, np.nan)
+    cm = intra & ~d.same_supplier & ~np.isnan(d.fused)
+    if cm.any():
+        cl = la[cm]
+        f = d.fused[cm]
+        cnt = np.bincount(cl, minlength=k)
+        s = np.bincount(cl, weights=f, minlength=k)
+        has = cnt > 0
+        coh_m[has] = s[has] / cnt[has]
+        mins = np.full(k, np.inf)
+        np.minimum.at(mins, cl, f)
+        coh_min[has] = mins[has]
+    # ---- pairs the judge looked at, per cluster (either side)
+    judged_m = ok & ~d.same_supplier & np.array([r is not None for r in d.judge_relation], dtype=bool)
+    judged = np.zeros(k, dtype=np.int64)
+    if judged_m.any():
+        other = judged_m & (la != lb)
+        judged += np.bincount(la[judged_m], minlength=k) + np.bincount(lb[other], minlength=k)
+    # ---- pending gray pairs that could add a supplier to each cluster
+    gray = ok & (d.band == GRAY) & ~d.same_supplier & (la != lb)
+    pending = np.zeros(k, dtype=np.int64)
+    if gray.any():
+        enc = set(lab_sup.tolist())
+        for lab, osup in ((la[gray], pt.supplier_b[gray]), (lb[gray], pt.supplier_a[gray])):
+            key = lab * np.int64(10**9) + osup
+            new = ~np.isin(key, np.fromiter(enc, dtype=np.int64, count=len(enc))) & (osup >= 0)
+            pending += np.bincount(lab[new], minlength=k)
+    # ---- representative, titles, prices
+    has_img = cat.has_visual * 2.0 + cat.has_image_url * 1.0 + np.minimum(cat.n_images, 5) / 5 * 0.5
+    tok = np.array([min(_title_tokens(t), 10) / 10 for t in cat.title_clean.tolist()])
+    rep_score = has_img + tok + np.nan_to_num(conf, nan=0.0)
+    rep = np.zeros(k, dtype=np.int64)
+    titles, pmin, pmed, pmax = [], np.full(k, np.nan), np.full(k, np.nan), np.full(k, np.nan)
+    n_verified = []
+    for c, mem in enumerate(members):
+        sc = rep_score[mem]
+        best_i = mem[np.lexsort((cat.pids[mem], -sc))[0]]
+        rep[c] = best_i
+        titles.append((cat.title_clean[best_i] or cat.title[best_i] or "").strip() or None)
+        pr = cat.price[mem]
+        pr = pr[~np.isnan(pr)]
+        if len(pr):
+            pmin[c], pmed[c], pmax[c] = pr.min(), float(np.median(pr)), pr.max()
+        # D-067: verified = the judge looked at >= 1 of its doubtful pairs and none is pending
+        n_verified.append(int(n_sup[c]) if verified and judged[c] > 0 and pending[c] == 0 else None)
+    return ProductClusters(
+        labels=labels, members=members, join_method=join, join_conf=conf, n_suppliers=n_sup, tier=tiers,
+        rep_node=rep, canonical_title=titles, price_min=pmin, price_median=pmed, price_max=pmax,
+        coherence_mean=coh_m, coherence_min=coh_min, pending_gray=pending, judged_pairs=judged,
+        n_verified=n_verified,
+    )
+
+
+def cluster_summary(pc: ProductClusters, cat: Catalog, part: Partition) -> dict:
+    """Size / supplier / tier distributions, purity and diagnostics of a PRODUCT partition."""
+    sizes = np.array([len(m) for m in pc.members])
+    nsup = pc.n_suppliers
+    multi = sizes > 1
+
+    def hist(values, edges, labels_):
+        out = {}
+        for lab, (lo, hi) in zip(labels_, edges):
+            out[lab] = int(((values >= lo) & (values <= hi)).sum())
+        return out
+
+    size_edges = [(1, 1), (2, 2), (3, 3), (4, 5), (6, 10), (11, 20), (21, 50), (51, 100), (101, 200), (201, 10**9)]
+    size_labels = ["1", "2", "3", "4-5", "6-10", "11-20", "21-50", "51-100", "101-200", ">200"]
+    sup_edges = [(0, 0), (1, 1), (2, 2), (3, 5), (6, 10), (11, 20), (21, 10**9)]
+    sup_labels = ["0", "1", "2", "3-5", "6-10", "11-20", ">20"]
+    # purity: multi-member clusters in which no supplier repeats; listings per supplier
+    pure = 0
+    lps = []
+    for c in np.flatnonzero(multi).tolist():
+        s = cat.suppliers[pc.members[c]]
+        s = s[s >= 0]
+        if len(s) == len(np.unique(s)):
+            pure += 1
+        if nsup[c]:
+            lps.append(len(pc.members[c]) / nsup[c])
+    tiers = {}
+    tiers_products = {}
+    for c, t in enumerate(pc.tier):
+        tiers[t] = tiers.get(t, 0) + 1
+        tiers_products[t] = tiers_products.get(t, 0) + int(sizes[c])
+    methods = {}
+    for m in pc.join_method.tolist():
+        methods[m] = methods.get(m, 0) + 1
+    return {
+        "n_products": int(len(cat)),
+        "n_clusters": int(len(sizes)),
+        "n_singletons": int((sizes == 1).sum()),
+        "n_multi_member": int(multi.sum()),
+        "n_multi_supplier": int((nsup >= 2).sum()),
+        "products_in_multi_supplier": int(sizes[nsup >= 2].sum()),
+        "max_size": int(sizes.max()) if len(sizes) else 0,
+        "p99_size_multi": float(np.percentile(sizes[multi], 99)) if multi.any() else 0.0,
+        "max_suppliers": int(nsup.max()) if len(nsup) else 0,
+        "size_hist": hist(sizes, size_edges, size_labels),
+        "suppliers_hist": hist(nsup, sup_edges, sup_labels),
+        "tier_clusters": tiers,
+        "tier_products": tiers_products,
+        "purity_multi": round(pure / max(1, int(multi.sum())), 4),
+        "listings_per_supplier_multi": round(float(np.mean(lps)), 3) if lps else None,
+        "join_methods_nodes": methods,
+        "coherence_mean_median": float(np.nanmedian(pc.coherence_mean)) if np.isfinite(pc.coherence_mean).any() else None,
+        "coherence_min_p10": float(np.nanpercentile(pc.coherence_min, 10)) if np.isfinite(pc.coherence_min).any() else None,
+        "clusters_le2_suppliers": int((nsup <= 2).sum()),
+        "clusters_le2_with_pending_gray": int(((nsup <= 2) & (pc.pending_gray > 0)).sum()),
+        "n_verified": int(sum(v is not None for v in pc.n_verified)),
+        "clusters_with_judged_pairs": int((pc.judged_pairs > 0).sum()),
+        "clusters_without_pending_gray": int((pc.pending_gray == 0).sum()),
+        "partition": part.diag,
+    }

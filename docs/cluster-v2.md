@@ -1,0 +1,170 @@
+# Clustering v2 — pares → bandas → juez → average-linkage → PRODUCT ⊆ FAMILY
+
+Fase 3 del plan v2 (`docs/bitacora/plan-v2.md`). Convierte los pares candidatos de la fase 2
+(`candidate_pairs`, build `rv2.1`) en clústeres de dos niveles con **proveedores distintos activos**:
+
+- **PRODUCT**: el mismo artículo físico vendido por proveedores distintos; las variantes (color,
+  talla, personaje, cantidad) del mismo proveedor quedan en el mismo clúster sin contarse dos veces.
+- **FAMILY**: línea / concepto (p. ej. «proyector de estrellas») que agrupa clústeres PRODUCT.
+
+- Código: `saturation_engine/services/clustering_v2/` (`config.py`, `bands.py`, `arbiter.py`,
+  `agglomerative.py`, `products.py`, `families.py`, `data.py`, `persist.py`, `pipeline.py`).
+- Comando: `py manage.py build_clusters_v2`.
+- Tablas: `clusters_v2`, `cluster_membership_v2` (esquema del orquestador, D-013, sin cambios) y
+  `pair_decisions` (nueva, migración `0015_pair_decisions`).
+- Evidencia: [`docs/evidencia/2026-09-25-cluster-v2.md`](evidencia/2026-09-25-cluster-v2.md) y
+  tablas generadas en `docs/evidencia/cluster-v2/` (`scripts/cluster_v2_report.py`).
+- Decisiones D-060…D-069 y hallazgos H-060…H-069 en `docs/bitacora/`.
+
+## 1. Principios
+
+1. **Nunca componentes conexas.** Average-linkage (UPGMA) exacto sobre el grafo disperso: la
+   similitud entre dos clústeres es la media de los pesos de todas las parejas de miembros, y una
+   arista ausente vale 0. Una cadena A–B–C no colapsa (research 02 §1; estudio de similitud T12).
+2. **Bandas calibradas** (D-041 + D-109 + D-040): la mayoría de los pares se decide con señales
+   baratas; el juez solo mira la zona gris, por prioridad.
+3. **Contar proveedores distintos activos** con listados vendibles (`saturation_metrics`), nunca
+   listados (D-035, D-044).
+4. **Los pares del mismo proveedor nunca cuentan como competencia** (D-105): son una arista suave
+   (peso × 0.5, *cannot-link* suave) y un paso aparte agrupa las variantes sin añadir proveedores.
+5. **Todo umbral en un dict** (`config.py`: `BANDS_V1`, `CLUSTER_V1`, `FAMILY_V1`, `ARBITER_V1`) y cada
+   build lleva su `build_version`.
+
+## 2. Bandas por par (`bands.py`, `BANDS_V1`)
+
+`fused = 0.6·visual_cos + 0.4·title_cos_minilm`; sin visual, `fused = title_cos_minilm` y se marca
+`no_visual`. Orden de evaluación (el primero que aplica):
+
+| # | condición | banda | motivo (`reason`) | `join_method` |
+|---|---|---|---|---|
+| 1 | mismo proveedor | `SAME_SUPPLIER` | `SAME_SUPPLIER` | — |
+| 2 | `price_ratio < 0.25` (×4) y `title_core` distinto y precio menor ≥ 1,000 COP | `REJECT` | `PRICE_GAP` | — |
+| 3 | `title_core` igual y visual ≥ 0.70 | `ACCEPT` | `TITLE_EXACT` | `TITLE_EXACT` |
+| 4 | pHash ≤ 4 y visual ≥ 0.783 (D-109) | `ACCEPT` | `PHASH` | `PHASH` |
+| 5 | visual ≥ 0.953 | `ACCEPT` | `VISUAL_HIGH` | `AUTO_ACCEPT` |
+| 6 | visual ∈ [0.783, 0.953) y título ≥ 0.867 | `ACCEPT` | `VISUAL_TITLE` | `AUTO_ACCEPT` |
+| 7 | visual ∈ [0.783, 0.953) y Jaccard ≥ 0.81 | `ACCEPT` | `VISUAL_JACCARD` | `AUTO_ACCEPT` |
+| 8 | sin visual y (título ≥ 0.95 o Jaccard ≥ 0.81) (D-040) | `ACCEPT` | `TITLE_EXACT` / `TEXT_ONLY` | ídem |
+| 9 | visual < 0.783 y título < 0.95 | `REJECT` | `LOW_SIGNAL` | — |
+| 10 | sin visual, título < 0.867, Jaccard < 0.5 y bge-m3 < 0.80 (D-069) | `REJECT` | `NO_VISUAL_LOW_TITLE` | — |
+| 11 | el resto | `GRAY` | `GRAY_VISUAL` / `GRAY_NO_VISUAL` | — |
+
+Etiquetas humanas (`pair_labels`, `source = HUMAN`, la más reciente): SAME/VARIANT ⇒ `ACCEPT`
+(`HUMAN`); DIFFERENT ⇒ `REJECT` con **veto**. Los pares etiquetados que la recuperación no produjo se
+añaden con señales `NULL`.
+
+**Peso de arista** (D-062): una arista aceptada pesa `max(fused, piso)` con piso 0.88 (automáticas),
+0.90 (juez) y 0.95 (humano): un par aceptado debe poder unir dos singletons al corte 0.85 (sin el
+piso, la mitad de los `VISUAL_HIGH` tienen `fused` < 0.85 porque sus títulos difieren). Las aristas
+`SAME_SUPPLIER` pesan `fused × 0.5`. `GRAY` y `REJECT` no son aristas (valen 0 en la media).
+
+## 3. Juez en la zona gris (`arbiter.py`, `ARBITER_V1`; reglas D-015 del orquestador)
+
+1. **Primera pasada** con las aristas ACCEPT (+ `SAME_SUPPLIER`) → clústeres provisionales.
+2. **Clases**: `a` = el par gris toca un clúster con ≤ 2 proveedores (decide si es candidato a
+   ganador); `b` = el resto. Con D-015 solo se juzga la clase `a`, por `fused` descendente.
+3. **Lotes por objetivo**: el objetivo es el lado del clúster con menos proveedores; se juntan hasta 8
+   candidatas pendientes suyas por prompt (`judge_listwise`); con una sola candidata, `judge_pair`
+   en modo texto. Listwise solo si el prompt de lista es de la misma generación que el de pares
+   (`pj-v1`/`pjl-v1`); si llega `pj-v2` sin `pjl-v2`, se juzga par a par.
+4. **Modelo**: `qwen3:8b` en texto (`think=false`) con el prompt **`pj-v2`** (D-017), que recibe como
+   dato el coseno visual y el pHash de `candidate_pairs`; `pj-v2` no tiene versión listwise, así que se
+   juzga par a par (las candidatas de un mismo objetivo siguen yendo juntas en la cola). gemma3:4b nunca
+   decide (D-015). Visión
+   (`qwen2.5vl:7b`) desactivada por defecto; con `--vision` se escalan los pares de clase `a` con
+   UNSURE, confianza < 0.6 o regla de coherencia aplicada, en una segunda fase (un solo cambio de
+   modelo en la GPU).
+5. **Veredicto → banda** (D-015): SAME/VARIANT ⇒ `ACCEPT` (`JUDGE_TEXT`/`JUDGE_VISION`);
+   DIFFERENT_MODEL con confianza ≥ 0.8 **y conflicto concreto** (pj-v2) ⇒ `REJECT` con veto; cualquier otro «distinto»
+   (`JUDGE_WEAK_DIFFERENT`), UNSURE (`JUDGE_UNSURE`) o fallo (`JUDGE_FAILED`) ⇒ sigue `GRAY`.
+6. **Caché**: antes de llamar al modelo se registran todos los veredictos de `pair_judgments` de
+   confianza (`trusted_models` = `qwen3:8b`, `trusted_prompt_versions` = `pj-v2`) y cambian de banda los
+   que la política convierte en ACCEPT o REJECT. El propio juez cachea cada veredicto nuevo, así que
+   `--judge-cache-only` reconstruye un build con juez sin GPU (así se reconstruyó `cv2.1`).
+7. **Presupuesto**: `--judge-budget-minutes` (reloj de pared) y `--judge-max-pairs`; tres fallos de
+   infraestructura seguidos detienen el juez y el build sigue con lo decidido. Si
+   `saturation_engine.services.pair_judge` no se puede importar, el build corre como `--no-judge`.
+
+## 4. Clustering PRODUCT (`agglomerative.py`, `products.py`, `CLUSTER_V1`)
+
+- **Average-linkage exacto disperso**: montículo de pares de clústeres con aristas, invalidación
+  perezosa por versión y mapas `{vecino: suma de pesos}`; enlace = suma / (|A|·|B|). Verificado
+  contra `scipy.cluster.hierarchy.linkage(method="average")` en los tests. Corte `0.85`.
+- **Vetos**: un clúster nunca contiene un par `REJECT` de juez o humano (los conteos de veto se
+  suman al fusionar).
+- **Tamaño máximo 200**: un clúster mayor se re-agrupa con corte +0.01 hasta que quepa.
+- **Variantes del mismo proveedor** (D-063): tras el average-linkage todo clúster con ≥ 2 miembros
+  tiene ≥ 2 proveedores (las aristas aceptadas son entre proveedores). Un singleton cuyo casi
+  duplicado del **mismo** proveedor (`fused ≥ 0.92`) está en otro clúster se une a ese clúster (no
+  añade proveedores; decidido sobre el estado previo, así no hace de puente); los singletons
+  restantes con casi duplicados del mismo proveedor se agrupan entre sí por average-linkage a 0.92.
+  Evita que cada talla/color re-publicado sea un «ganador» UNIQUE falso (H-011, H-048).
+- **Atributos** de cada clúster: `n_listings`, `n_suppliers` (proveedores distintos de listados
+  activos `PRODUCT`, verificado en SQL tras escribir), precios min/mediana/máx, coherencia =
+  media/mín de `fused` sobre los pares entre proveedores internos, `competition_tier`
+  (`saturation_metrics.competition_tier`), representante = mejor imagen (visual, URL, nº de fotos)
+  + título más completo + centralidad, `canonical_title` = `title_clean` del representante.
+- **`n_suppliers_verified`** (D-067): solo en builds con juez, = `n_suppliers` cuando el juez dio
+  veredicto sobre ≥ 1 par del clúster y no queda ningún par gris que pudiera añadirle un proveedor
+  nuevo; si no, `NULL`.
+- **Membresías**: `join_method` = método de la arista aceptada más fuerte del miembro dentro del
+  clúster (`AUTO_ACCEPT`, `TITLE_EXACT`, `PHASH`, `JUDGE_TEXT`, `JUDGE_VISION`, `HUMAN`),
+  `SINGLETON` si está solo, y **`SAME_SUPPLIER`** (valor nuevo, ver D-063) si entró solo como
+  variante de su proveedor; `join_confidence` = enlace medio del miembro con el resto del clúster.
+
+## 5. Nivel FAMILY (`families.py`, `FAMILY_V1`)
+
+- Concepto de un clúster PRODUCT = concepto mayoritario de sus miembros en `product_concepts`
+  (rama `feat/concept-v2`; `concept_key` real si existe en `concepts`, si no `dominio:concepto`).
+  Clústeres con el mismo concepto empiezan en la misma familia.
+- Después, average-linkage sobre el coseno bge-m3 entre representantes (kNN exacto k = 30, aristas
+  ≥ 0.70, corte **0.80**); una familia nunca mezcla dos conceptos distintos.
+- Fila FAMILY solo para grupos con ≥ 2 clústeres PRODUCT o con concepto; los demás PRODUCT quedan
+  con `parent = NULL`. Membresías FAMILY con `join_method = PROPAGATED`.
+- `concept_key` solo se escribe si es una clave real de `concepts`; `dominio_uso` y
+  `canonical_title` (nombre canónico del concepto o título del clúster PRODUCT mayor) siempre.
+
+## 6. Salida: `pair_decisions`
+
+Una fila por par y build: `band`, `band_initial` (antes del juez), `reason`, `fused`, `no_visual`,
+`edge_weight`, `join_method`, `veto`, `judge_priority` (`a`/`b`), `judge_relation`,
+`judge_relation_raw`, `judge_confidence`, `judge_model`, `judge_mode`, `judge_prompt_version`,
+`judge_cached`. La fase 4 (ganadores) usa los pares `GRAY` que tocan un clúster para acotar su número
+real de proveedores (P(S ≤ 2), `s_upper90`).
+
+## 7. Cómo ejecutar
+
+```bash
+py manage.py migrate saturation_engine                 # 0015_pair_decisions
+# línea base sin juez (≈ 50 s con escritura)
+py manage.py build_clusters_v2 --build cv2.1-nj --no-judge \
+    --summary-json docs/evidencia/cluster-v2/summary-cv2.1-nj.json
+# con juez (qwen3:8b texto, pj-v2, clase a, 45 min)
+py manage.py build_clusters_v2 --build cv2.1 --judge-budget-minutes 45 \
+    --summary-json docs/evidencia/cluster-v2/summary-cv2.1-juez-en-vivo.json
+# reconstruir el build con juez desde la caché (sin GPU, ≈ 45 s)
+py manage.py build_clusters_v2 --build cv2.1 --judge-cache-only --rebuild \
+    --summary-json docs/evidencia/cluster-v2/summary-cv2.1.json
+# tablas de evidencia
+py scripts/cluster_v2_report.py --before cv2.1-nj --after cv2.1 \
+    --summary-after docs/evidencia/cluster-v2/summary-cv2.1-juez-en-vivo.json --out docs/evidencia/cluster-v2/tablas.md
+py scripts/cluster_v2_sweep.py            # sensibilidad a los cortes (no escribe en la BD)
+```
+
+Opciones: `--no-judge`, `--judge-cache-only` (solo veredictos cacheados), `--judge-budget-minutes`,
+`--judge-max-pairs`, `--judge-text-model`, `--judge-vision-model`, `--vision`, `--judge-classes a,b`,
+`--cut`, `--family-cut`, `--no-families`, `--no-variants`, `--limit-products N` (humo),
+`--pairs-build rv2.1`, `--rebuild` (borra **solo** las filas de ese build; nunca `demo`),
+`--dry-run`, `--summary-json`, `--merge-log`. En Windows, `PYTHONIOENCODING=utf-8` si la consola
+no es UTF-8.
+
+## 8. Limitaciones
+
+- La zona gris (159,711 pares entre proveedores) es dos órdenes de magnitud mayor que lo que el juez
+  local puede ver en una noche; sin juez, los productos cuyas fotos y títulos difieren entre
+  proveedores quedan fragmentados y aparecen como UNIQUE/LOW (ver evidencia).
+- Con `fused` descendente, los primeros pares grises son los **sin visual** (`fused` = coseno de
+  título hasta 0.95), así que un presupuesto corto se gasta sobre todo en ellos (H-066, D-069).
+- Umbrales heredados del estudio de similitud; se recalibran cuando haya etiquetas humanas.
+- La familia por bge a 0.80 es estricta (familias pequeñas); con más conceptos de `feat/concept-v2`
+  mejora sola.

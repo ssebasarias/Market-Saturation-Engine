@@ -618,3 +618,56 @@ Tamaño máximo de clúster según el método (T12):
 ## H-148 · 2026-09-25 · [Docs] Cobertura de concepto al documentar: 78 de 25,958 productos (0.3 %)
 - `product_concepts` a las 02:37: 56 `LLM`, 4 `PROPAGATED_TITLE`, 18 `PROPAGATED_KNN` = 78 filas; `concepts` = 47. Es la muestra de validación de la fase 1 (evidencia de concepto §8–§9): la pasada priorizada sobre candidatos a ganador de D-016 todavía no había escrito filas.
 - Implicación: el nivel FAMILY de los builds `cv2.1-nj` y `cv2.1` se forma casi solo por similitud de título (D-016), y el filtro por dominio de la UI apenas tiene datos. Evidencia: [docs-v2 §2](../evidencia/2026-09-25-docs-v2.md).
+<!-- agente-cluster: H-060 … H-069 (fase 3, rama feat/cluster-v2). Evidencia: docs/evidencia/2026-09-25-cluster-v2.md -->
+
+## H-060 · 2026-09-25 · Bandas: 1.6 % ACCEPT, 22.8 % GRAY, 75.6 % REJECT; la zona gris es 14 veces lo aceptado
+- De 701,545 pares entre proveedores (`rv2.1`), `BANDS_V1` acepta 11,360, deja en gris 159,711 (138,787 con visual y 20,924 sin visual) y rechaza 530,474: `LOW_SIGNAL` 228,485, `NO_VISUAL_LOW_TITLE` 190,609 y `PRICE_GAP` 111,380.
+- El veto de precio ×4 casi no cuesta aceptaciones: solo 378 de los 111,380 `PRICE_GAP` habrían sido ACCEPT por sus señales.
+- Evidencia: `docs/evidencia/cluster-v2/tablas.md` §1.
+
+## H-061 · 2026-09-25 · El 29 % de los pares aceptados tiene `fused` < 0.85: sin piso de peso nunca se unirían
+- 3,332 de 11,360 aceptados; 1,492 de 2,791 `VISUAL_HIGH` y 521 de 855 `PHASH` (misma foto, títulos distintos: H-102). Con peso = `fused`, dos singletons unidos por una aceptación no alcanzan el corte 0.85 → D-062 (piso 0.88/0.90/0.95).
+- Evidencia: consulta sobre `pair_decisions` de `cv2.1-nj` (evidencia §1).
+
+## H-062 · 2026-09-25 · Con las mismas aristas ACCEPT, las componentes conexas darían un grupo de 215 listings; el average-linkage no pasa de 13
+- La mayor componente del grafo ACCEPT mezcla cepillos alisadores, secadores «one step», encrespadores de pestañas y planchas; el average-linkage la reparte en 91 clústeres PRODUCT. Las siguientes componentes tienen 100 y 91 listings.
+- Evidencia: `tablas.md` §9.
+
+## H-063 · 2026-09-25 · Sin juez, el 88 % de los clústeres PRODUCT son UNIQUE
+- `cv2.1-nj`: 21,470 clústeres PRODUCT para 25,904 listings; 18,354 singletons; 2,581 con ≥ 2 proveedores (6,329 listings); 646 con ≥ 3; máximo 9 proveedores y 13 listings. UNIQUE 18,889 · LOW 1,935 · MEDIUM 618 · HIGH 28 · SATURATED 0.
+- La zona gris vale 0 en la media: los productos con fotos y títulos distintos entre proveedores quedan partidos (compárese con la fusión sin bandas del estudio de similitud: 1,751 clústeres multi-proveedor con hasta 19 proveedores). Un «UNIQUE» de este build **no** es un ganador: casi todos tienen pares grises pendientes (fase 4).
+- Evidencia: `tablas.md` §3, `summary-cv2.1-nj.json`.
+
+## H-064 · 2026-09-25 · El paso de variantes evita 1,421 singletons UNIQUE falsos
+- 200 listings se unieron a un clúster que ya tenía a su proveedor y 1,221 se agruparon con otras variantes de su proveedor (535 clústeres de un solo proveedor). Ejemplo: el proveedor 12108 publica «reloj g-force cronografo funciona» 12 veces y el 44131 una: un clúster LOW de 13 listings en vez de 1 LOW + 11 UNIQUE.
+- Pureza (clústeres ≥ 2 miembros sin proveedor repetido) 0.787; 1.25 listings por proveedor.
+- Evidencia: `tablas.md` §3–§4, `summary-cv2.1-nj.json` (`partition`).
+
+## H-065 · 2026-09-25 · El juez listwise truncaba el JSON de qwen3:8b: 30 de 56 veredictos fallidos
+- `judge_listwise` reserva `200 + 130·k` tokens; qwen3:8b escribe ~180 por candidata, así que con 5–8 candidatas el JSON se corta y **todos** los veredictos del lote fallan (no se cachean). En los primeros 6 min de la corrida con pj-v1: 30 fallos de 56 pares. Se pasó `num_predict = 300 + 230·k`; en la repetición 0 fallos en 134 pares. La corrida se detuvo después por D-017 (pj-v2, modo par).
+- Evidencia: `docs/evidencia/cluster-v2/run-cv2.1-abortada.txt`, `run-cv2.1-pj-v1-detenida.txt`.
+
+## H-066 · 2026-09-25 · Con `fused` descendente, la cola del juez empieza por los pares sin foto
+- Sin visual, `fused` = coseno de título; los pares grises sin visual con título ≥ 0.918 superan a cualquier par gris con visual (máximo 0.918). De los 240 pares con veredicto de `cv2.1`, **192 (80 %) no tienen foto** en alguno de los dos lados; los 48 restantes entraron como candidatas del mismo objetivo. El juez de texto casi no vio pares con foto dudosa, que son el 87 % de la zona gris (138,787 de 159,711).
+- Evidencia: `tablas.md` §1 (cola gris) y §2; consulta sobre `pair_decisions` (`no_visual`).
+
+## H-067 · 2026-09-25 · El juez pj-v2 en 45 min: 235 pares, 16 aceptados, 17 listings cambian de tier
+- `qwen3:8b` texto, `pj-v2`, modo par con señales de `candidate_pairs` (coseno visual, pHash), solo clase `a` por `fused` (D-015, D-017). GPU compartida con el benchmark `pj-v2` del agente-juez. 235 pares en vivo en 2,709 s: **11.5 s/par** (p50 11.5, p90 12.7), 0 fallos de infraestructura o JSON.
+- Relaciones: SAME 12, VARIANT 3, DIFFERENT_MODEL 117, DIFFERENT 82, UNSURE 21. Con D-015 (+ caché de `pj-v2`): 16 ACCEPT, 78 REJECT con veto (DIFFERENT_MODEL ≥ 0.8 con conflicto concreto), 146 siguen GRAY.
+- Efecto en `cv2.1` frente a `cv2.1-nj`: 17 de 25,904 listings cambian de tier; 8 clústeres con ≤ 2 proveedores pasan a tener un listing en un clúster con ≥ 3; UNIQUE 18,889 → 18,881; MEDIUM 618 → 621. Un REJECT del juez no cambia clústeres (GRAY y REJECT valen 0 en la media): solo veta y deja constancia.
+- A 11.5 s/par, juzgar la clase `a` entera (149,453 pares) costaría ≈ 477 h de GPU (≈ 20 días): el juez local no puede cerrar la zona gris; solo verificar candidatos concretos.
+- Evidencia: `summary-cv2.1-juez-en-vivo.json`, `run-cv2.1-juez-en-vivo.txt`, `tablas.md` §2, §5, §6.
+
+## H-068 · 2026-09-25 · Casos H-005: sin encadenamiento ni fusiones erróneas, pero fragmentados en sub-modelos y UNIQUE falsos
+- Baby Yoda: los dos listings de título idéntico (proveedores 75 y 269883) quedan juntos (LOW); «star wars the child baby yoda peluche» (5935, $39,700 frente a $76,000) queda aparte.
+- Proyector astronauta: 32 listings de 31 proveedores en 12 clústeres PRODUCT: núcleo de 9 proveedores (HIGH) y sub-modelos (galaxia 5, bluetooth 4, parlante 3, estrellas 3, bluetooth + control 3), tres LOW y un UNIQUE («peluche astronauta proyector»). La familia bge a 0.80 los reparte en 6 familias.
+- Cepillo secador one step: 18 listings / 18 proveedores → núcleo de 6 (HIGH), «voluminizador» 5 (MEDIUM), «3 en 1» 2 (LOW) y 6 UNIQUE (2 son combos con plancha; «lemman», «2336», «control volumen» y «alisador 3 en 1» probablemente no).
+- Cámara espía A9: núcleo de 4 (MEDIUM), versión magnética wifi (LOW) y 2 UNIQUE («mini camara espia a9», «camara a9 mini vision nocturna») con pares grises pendientes.
+- Audífonos F9: «audifonos f9» 4 proveedores (MEDIUM), variante con power bank 5 (MEDIUM), 1 LOW y 4 UNIQUE; ver H-069.
+- Precisión: en las muestras aparecen fusiones dudosas por `title_core` igual con tallas distintas («juego de llaves» x8 / 145 piezas, $41k–$230k, ya descrito en H-119) y por visual alto con modelos distintos (zapatos «verona»/«amparo»/«velez», soportes de TV de rangos distintos).
+- Evidencia: `tablas.md` §4 y §7.
+
+## H-069 · 2026-09-25 · MiniLM falla en títulos cortos: «audifonos f9» frente a «audifonos bluetooth f9» = 0.69 (bge-m3 0.93)
+- Sin foto, la regla inicial rechazaba todo par con MiniLM < 0.867; ese par (Jaccard 0.67, bge-m3 0.93) salía REJECT y el listing quedaba como UNIQUE «sin dudas». Un REJECT oculta un competidor posible a la fase de ganadores (H-018).
+- 11,032 pares sin visual tenían Jaccard ≥ 0.5 o bge-m3 ≥ 0.80 con MiniLM < 0.867: ahora son GRAY (`GRAY_NO_VISUAL` 9,892 → 20,924; D-069). No cambia ningún clúster, sí la cola del juez y las cotas de la fase 4.
+- Evidencia: consulta sobre `pair_decisions`/`candidate_pairs` (evidencia §1, §7).

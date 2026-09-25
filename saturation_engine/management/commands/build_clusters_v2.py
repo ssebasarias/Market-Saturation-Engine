@@ -1,0 +1,148 @@
+"""Clustering v2 (plan-v2 phase 3): candidate pairs -> bands -> judge -> PRODUCT/FAMILY clusters.
+
+    py manage.py build_clusters_v2 --build cv2.1 --no-judge
+    py manage.py build_clusters_v2 --build cv2.1 --judge-budget-minutes 45 --rebuild
+
+See docs/cluster-v2.md. Thresholds: ``services/clustering_v2/config.py``.
+"""
+
+from __future__ import annotations
+
+import json
+import logging
+import time
+from pathlib import Path
+
+from django.core.management.base import BaseCommand, CommandError
+
+from saturation_engine.services.clustering_v2 import persist
+from saturation_engine.services.clustering_v2.config import ARBITER_V1, BANDS_V1, CLUSTER_V1, FAMILY_V1, merged
+from saturation_engine.services.clustering_v2.pipeline import BuildOptions, run_build
+
+
+class Command(BaseCommand):
+    help = "Build v2 PRODUCT/FAMILY clusters from candidate_pairs (bands + judge + average-linkage)."
+
+    def add_arguments(self, parser):
+        parser.add_argument("--build", required=True, help="build_version to write (e.g. cv2.1)")
+        parser.add_argument("--no-judge", action="store_true", help="gray pairs stay undecided (pure baseline)")
+        parser.add_argument("--judge-cache-only", action="store_true",
+                            help="apply cached pair_judgments verdicts but make no new judge calls")
+        parser.add_argument("--judge-budget-minutes", type=float, default=ARBITER_V1["budget_minutes"])
+        parser.add_argument("--judge-max-pairs", type=int, default=None)
+        parser.add_argument("--judge-text-model", default=None, help=f"default {ARBITER_V1['text_model']}")
+        parser.add_argument("--judge-vision-model", default=None, help=f"default {ARBITER_V1['vision_model']}")
+        parser.add_argument("--vision", action="store_true",
+                            help="escalate unsure class-a pairs to the vision judge (off by default, D-015)")
+        parser.add_argument("--judge-classes", default=",".join(ARBITER_V1["judge_classes"]),
+                            help="priority classes to judge: a (touch <=2-supplier clusters) and/or b")
+        parser.add_argument("--cut", type=float, default=None, help=f"product cut (default {CLUSTER_V1['cut']})")
+        parser.add_argument("--family-cut", type=float, default=None, help=f"default {FAMILY_V1['cut']}")
+        parser.add_argument("--no-families", action="store_true")
+        parser.add_argument("--no-variants", action="store_true", help="disable same-supplier variant attach")
+        parser.add_argument("--limit-products", type=int, default=None, help="first N sellable listings (smoke)")
+        parser.add_argument("--pairs-build", default=None, help="candidate_pairs build_version (default: all)")
+        parser.add_argument("--rebuild", action="store_true", help="delete ONLY this build's rows first")
+        parser.add_argument("--dry-run", action="store_true", help="compute and summarise, write nothing")
+        parser.add_argument("--summary-json", default=None, help="write the summary to this path")
+        parser.add_argument("--merge-log", default=None, help="write the product merges (JSON lines)")
+
+    def handle(self, *args, **opts):
+        logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(name)s: %(message)s")
+        build = opts["build"].strip()
+        if build == "demo":
+            raise CommandError("the 'demo' build belongs to seed_v2_demo")
+        if not opts["dry_run"] and not opts["rebuild"]:
+            existing = persist.build_rows_exist(build)
+            if any(existing.values()):
+                raise CommandError(f"build {build!r} already has rows {existing}; use --rebuild")
+
+        t0 = time.perf_counter()
+
+        def say(msg: str) -> None:
+            self.stdout.write(f"[{time.perf_counter() - t0:7.1f}s] {msg}")
+            self.stdout.flush()
+
+        classes = [c.strip() for c in opts["judge_classes"].split(",") if c.strip()]
+        options = BuildOptions(
+            build_version=build,
+            use_judge=not opts["no_judge"],
+            judge_budget_minutes=opts["judge_budget_minutes"],
+            judge_max_pairs=opts["judge_max_pairs"],
+            judge_cache_only=opts["judge_cache_only"],
+            vision=opts["vision"],
+            cut=opts["cut"],
+            limit_products=opts["limit_products"],
+            pairs_build=opts["pairs_build"],
+            text_model=opts["judge_text_model"],
+            vision_model=opts["judge_vision_model"],
+            families=not opts["no_families"],
+            bands_cfg=merged(BANDS_V1),
+            cluster_cfg=merged(CLUSTER_V1, variant_attach=False if opts["no_variants"] else None),
+            family_cfg=merged(FAMILY_V1, cut=opts["family_cut"]),
+            arbiter_cfg=merged(ARBITER_V1, judge_classes=classes),
+        )
+        if options.arbiter_cfg.get("text_model") == "gemma3:4b" and not opts["judge_text_model"]:
+            raise CommandError("gemma3:4b cannot be the gray-zone judge (D-015)")
+        res = run_build(options, progress=say)
+        summary = res.summary
+
+        if opts["merge_log"]:
+            path = Path(opts["merge_log"])
+            path.parent.mkdir(parents=True, exist_ok=True)
+            pids = res.catalog.pids
+            with path.open("w", encoding="utf-8") as fh:
+                for a, b, link, size in res.partition.merges:
+                    fh.write(json.dumps({"a": int(pids[a]), "b": int(pids[b]), "link": round(float(link), 4),
+                                         "size": int(size)}) + "\n")
+            say(f"merges -> {path} ({len(res.partition.merges)})")
+
+        if not opts["dry_run"]:
+            t_w = time.perf_counter()
+            written = persist.persist_build(build, res.catalog, res.pairs, res.decisions, res.clusters,
+                                            res.families, rebuild=opts["rebuild"], progress=say)
+            summary["written"] = written
+            summary["timings_s"]["persist"] = round(time.perf_counter() - t_w, 2)
+            summary["consistency"] = persist.consistency_check(build)
+            say(f"[persistir] {written} ; verificación SQL {summary['consistency']}")
+        summary["timings_s"]["command_total"] = round(time.perf_counter() - t0, 2)
+
+        self._print_summary(summary)
+        if opts["summary_json"]:
+            path = Path(opts["summary_json"])
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_text(json.dumps(summary, ensure_ascii=False, indent=2, default=str), encoding="utf-8")
+            say(f"resumen -> {path}")
+
+    def _print_summary(self, s: dict) -> None:
+        c = s["clusters"]
+        w = self.stdout.write
+        w("")
+        w(f"=== build_clusters_v2 {s['build_version']} — resumen ===")
+        w(f"universo: {s['universe']['n_products']:,} listings; pares: {s['universe']['n_pairs']:,}")
+        w(f"bandas iniciales (entre proveedores): {s['bands_initial']['cross_supplier_band']}")
+        w(f"bandas finales (entre proveedores):   {s['bands_final']['cross_supplier_band']}")
+        j = s["judge"]
+        if j.get("live"):
+            lv = j["live"]
+            w(f"juez: {lv['n_text_pairs']} pares texto ({lv['n_batches']} lotes, {lv['n_cached_hits']} en caché), "
+              f"{lv['n_vision']} visión; s/par {lv['text_s_per_pair']}; parada {lv['stopped']}; "
+              f"cambios {j.get('live_changes')}")
+        elif j.get("enabled"):
+            w(f"juez: sin llamadas en vivo ({j.get('unavailable') or 'solo caché'}); caché {j.get('cache_applied')}")
+        else:
+            w("juez: desactivado (--no-judge)")
+        w(f"clústeres PRODUCT: {c['n_clusters']:,} ({c['n_singletons']:,} singletons, "
+          f"{c['n_multi_supplier']:,} con >=2 proveedores cubriendo {c['products_in_multi_supplier']:,} productos)")
+        w(f"tamaño: máx {c['max_size']}, p99 (multi) {c['p99_size_multi']:.1f}; hist {c['size_hist']}")
+        w(f"proveedores: máx {c['max_suppliers']}; hist {c['suppliers_hist']}")
+        w(f"tiers (clústeres): {c['tier_clusters']}")
+        w(f"pureza (multi): {c['purity_multi']}; listados/proveedor {c['listings_per_supplier_multi']}")
+        w(f"variantes mismo proveedor: {c['partition']['n_variant_attached']} adjuntadas, "
+          f"{c['partition']['n_variant_grouped']} agrupadas; vetos bloqueados {c['partition']['n_veto_blocked']}; "
+          f"componente conexa ACCEPT máx {c['partition']['accept_graph_max_component']}")
+        f = s["families"]
+        if not f.get("skipped"):
+            w(f"familias: {f['n_families']:,} {f['families_by_source']}; clústeres en familia "
+              f"{f['product_clusters_in_family']:,}")
+        w(f"tiempos (s): {s['timings_s']}")
