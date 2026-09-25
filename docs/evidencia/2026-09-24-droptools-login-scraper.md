@@ -1,0 +1,32 @@
+# Evidencia · Cómo entra DropTools a Dropi y cómo scrapea el catálogo (agente explorador, 2026-09-24)
+
+> Reporte del agente explorador sobre `C:\Users\guerr\Documents\DropTools`.
+> Sin valores de secretos: solo rutas, nombres de variables y mecanismo.
+
+## Login (bot de confirmaciones → reutiliza `reporter/bot/auth_manager.py`)
+- 2FA = **TOTP con `pyotp`** a partir de un secreto Base32 almacenado. Sin email/SMS, sin paso manual.
+- Credenciales: `backend/core/domains/confirmacion/_local_config.py` (`DROPI_EMAIL`, `DROPI_PASSWORD`, `DROPI_TOTP_SECRET`, `DROPI_USER_ID`; gitignored) cuando `user_id=None`; o BD (`User.dropi_email/dropi_password/dropi_totp_secret`, cifrados Fernet con `DROPI_PASSWORD_ENCRYPTION_KEY`) cuando `user_id=N`; o env `DROPI_EMAIL`/`DROPI_PASSWORD` como fallback (`auth_manager.py:233-241`).
+- URLs: `LOGIN_URL_AUTH = https://app.dropi.co/auth/login` (desde 2026-09-11; `/login` retirado), `LOGIN_URL = https://app.dropi.co/login`, landing `https://dropi.co/inicio-de-sesion/`. `DROPI_LOGIN_DIRECT=true` prueba las URLs directas (sonda 10 s).
+- Selectores: email `input[type='email'], input[name='email'], input[formcontrolname='email']`; password análogo; submit `button[type='submit'], form button, button.btn.primary` (empieza deshabilitado; click + fallback ENTER). Diálogo 2FA `div[role='dialog'].dropi-dialog, div.dropi-modal__panel[role='dialog'], div.p-dialog[...]`; OTP `input.otp-input` (6 inputs de 1 dígito); "Continuar" `div.dropi-dialog button.btn.primary:not(.disabled):not([disabled])`; setup 2FA `div.c-token`.
+- Éxito: `wait_for_function("() => !!localStorage.getItem('DROPI_token') && location.href.includes('/dashboard')", 30 s)` y luego `GET https://app.dropi.co/api/users/personal/status`.
+- TOTP: si faltan <8 s de ventana espera; rellena 6 inputs con `fill` (0.08 s entre dígitos); click "Continuar"; espera que desaparezcan los inputs o aparezca el token; 3 intentos (`REPORTER_2FA_MAX_ATTEMPTS`).
+- Reintentos: `REPORTER_LOGIN_MAX_ATTEMPTS`=3, backoff 8 s·intento, timeout nav 45 s·1.5^(n-1) (máx 120 s). Errores: `wrong_password`, `wrong_totp`, `no_totp_secret`, `dropi_down`, `internal`. Captura `results/screenshots/login_fail_*.png` al fallar.
+- Sesión: **no se persiste a disco**; el JWT vive en `localStorage['DROPI_token']` (JSON string). Las llamadas API desde la página usan `x-authorization: Bearer <token>` vía `page.evaluate(fetch)`.
+- Anti-bot: args `--disable-blink-features=AutomationControlled --no-sandbox --disable-dev-shm-usage --start-maximized`; `locale=es-CO`, `timezone_id=America/Bogota`, viewport 1680×1050. El reporter/scraper además usa `realistic_user_agent()` (Chrome real, Linux) — **necesario en headless**: `api.dropi.co` devuelve 403 al UA "HeadlessChrome" (incidente 2026-09-11). Sin stealth, sin slow_mo, sin proxy obligatorio (`--no-proxy-server` si no hay).
+
+## Scraper de catálogo (`backend/core/domains/winner_products/workers/scraper.py` + `scraper_components/`)
+- Página: `https://app.dropi.co/dashboard/search` (`DROPI_DEFAULT_CATALOG_URL`; env `DROPI_CATALOG_URL`). Carga directa (no navega por el menú).
+- Endpoint detectado en runtime: **`POST https://api.dropi.co/api/products/v4/index`** (189 respuestas 200 y 35×429 en `backend/raw_data/*.network.jsonl`). Detección por puntuación de claves: fuertes `sku, sale_price, suggested_price, supplier, supplier_id, warehouse, warehouse_id, stock, gallery, image_url, product_type, is_active, categories`; débiles `id, name, title, description, price, user`. Extrae items de `objects|data|products|items|results|rows|content`.
+- Paginación: botón **"Mostrar más productos"** (`CARGAR_MAS_TEXTS`) + scroll; loop cada 2 s; para tras `SCRAPER_SCROLL_IDLE`=40 iteraciones sin crecer o `SCRAPER_SCROLL_ITERS`=900. **Bug:** `captured_prev` se actualiza antes de comparar (`catalog_navigator.py:222-225`).
+- Enriquecimiento desde la página (`page.evaluate(fetch)`, header `x-authorization`): detalle `GET https://api.dropi.co/api/products/productlist/v1/show/?id={pid}` (campos `description, weight, length, width, height, bar_code, dropi_app_description, shipping_method, external_code, shared_warehouses, combo_combinations, gallery_full, variations_full, attributes`; concurrencia 10; 429 → 3 reintentos con 30 s); proveedor `GET https://api.dropi.co/api/products/supplier/v1?user_id={uid}` (`total_products, user_verified, categories, cities, store_name, store_phone, store_url`; caché por proveedor; concurrencia 5).
+- Otras respuestas vistas: `/api/users/getDataProductsSuplier`, `/api/product/categoryuser/list`, `/api/categories`.
+- CDN imágenes: `https://d39ru7awumhhs2.cloudfront.net/` + `gallery[].urlS3`.
+- Salida: `raw_data/raw_products_{UTC ts}.jsonl` (escrito como `.partial` + `os.replace`), más `.network.jsonl`. Registro: `id, sku, name, description, type, sale_price, suggested_price, image_url, gallery[{main,url,urlS3}], warehouse_id, stock, categories[{name}], capture_timestamp, supplier{id,name,store_name,plan,plan_name,is_verified,extra{...}}, raw_json` + campos de enriquecimiento.
+- Ejecución: `python backend/manage.py unified_product_winner --stage scraper` (usuario admin con credenciales en BD: `--user-id` / `DROPI_SCRAPER_USER_ID`); daemon `SCRAPER_DAEMON=1`; docker `droptools_scraper` con `SCRAPER_HEADLESS=1`. Loader: lee `RAW_DIR/*.jsonl`, valida `id` + (name|image), upsert `products/suppliers/warehouses/product_stock_log/product_images`, archiva en `processed/*.jsonl.gz`.
+- Código muerto: `api_scraper.scrape_with_api` (replay por `start/result_number`) nunca se llama; `dropi_scraper_credentials.py` no se importa.
+
+## Pipeline downstream: DropTools vs copia extraída
+- Idénticos salvo imports: clusterizer + componentes, vectorizer, winner_scorer, decider, cluster_metrics, eval_runner, loader_components, classifier worker.
+- Diferencias: `ai_classifier.py` usa OpenAI `gpt-4o-mini` en DropTools vs Ollama en la copia; `dropi_app_description` vs `app_description`; `source_platform` 'dropi' vs 'marketplace'; CDN real vs `cdn.example.com`; nombres de contenedores.
+- Solo en DropTools: `workers/scraper.py` + `scraper_components/*` (8 archivos), `winner_products/README.md` (diccionario de datos §12 L578-670), `PLAN-FASE1-BAJA-SATURACION-2026-06-02.md`.
+- Entorno: venv `DropTools/venv` Python 3.14.2, Playwright 1.59, pyotp 2.9; docker python 3.11 + `playwright install --with-deps chromium`. Chromium bundled, sin `channel`.

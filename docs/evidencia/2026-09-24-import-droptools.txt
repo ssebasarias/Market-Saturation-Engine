@@ -1,0 +1,31 @@
+>> suppliers (supplier_id,name,store_name,plan_name,is_verified,reputation_score,created_at,updated_at,categories,cities,enriched_at,products_count,store_phone,store_url,urls3_logo,user_verified)
+COPY 3574
+>> warehouses (warehouse_id,city,first_seen_at,last_seen_at)
+COPY 1361
+>> categories (id,name,description,embedding,semantic_coherence_score,intent_validation_status,taxonomy_type,suggested_parent)
+COPY 0
+>> products (product_id,sku,title,description,sale_price,suggested_price,profit_margin,product_type,url_image_s3,taxonomy_concept,taxonomy_industry,taxonomy_level,source_platform,last_seen_at,raw_data,created_at,updated_at,is_active,supplier_id,attributes,bar_code,combo_combinations,enriched_at,external_code,height,length,shared_warehouses,variations,weight,width + app_description)
+COPY 25958
+>> product_images (id,url,position,is_main,external_id,created_at,product_id)
+COPY 63700
+>> product_categories (id,category_id,product_id)
+COPY 0
+>> product_embeddings (product_id,embedding_visual,processed_at,images_used,model_version)
+COPY 19407
+>> product_text_embeddings (product_id,embedding_text,text_source,processed_at,model_version)
+COPY 25958
+>> image_embeddings (image_id,embedding_visual,processed_at,model_version,product_id)
+COPY 45499
+>> conteos destino (mse_dev)
+            t            | count 
+-------------------------+-------
+ categories              |     0
+ product_categories      |     0
+ suppliers               |  3574
+ product_embeddings      | 19407
+ product_text_embeddings | 25958
+ products                | 25958
+ image_embeddings        | 45499
+ product_images          | 63700
+(8 rows)
+

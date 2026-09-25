@@ -109,7 +109,9 @@ class Command(BaseCommand):
     help = 'ETL Loader Daemon con Validación de Calidad y Gestión de Archivos'
 
     def handle(self, *args, **options):
-        logger.info("🚀 LOADER DAEMON INICIADO (Ciclo de 5 minutos)")
+        one_cycle = bool(options.get("one_cycle"))
+        logger.info("🚀 LOADER DAEMON INICIADO (Ciclo de 5 minutos)" if not one_cycle
+                    else "🚀 LOADER: un solo ciclo")
         
         session = self.get_session()
         
@@ -135,6 +137,10 @@ class Command(BaseCommand):
                             self.archive_file(filepath, success=False, reason=str(e))
                             # Continuar con el siguiente archivo
                 
+                if one_cycle:
+                    logger.info("Ciclo unico completado; saliendo.")
+                    break
+
                 # Esperar hasta completar el ciclo de 5 minutos
                 elapsed = time.time() - cycle_start
                 remaining = PROCESS_INTERVAL - elapsed

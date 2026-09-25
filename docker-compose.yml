@@ -15,7 +15,7 @@ services:
       POSTGRES_USER: mse_admin
       POSTGRES_PASSWORD: mse_secret
     ports:
-      - "5432:5432"
+      - "${MSE_DB_PORT:-5432}:5432"   # host port (override with MSE_DB_PORT in .env)
     volumes:
       - mse_pg:/var/lib/postgresql/data
       # Real data seed (~3k products + embeddings + clusters). PostgreSQL loads
