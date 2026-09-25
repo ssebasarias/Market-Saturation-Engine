@@ -158,3 +158,4 @@
 | 2026-09-25 06:04 | orquestador | Corrida nocturna de concepto completa (H-021): 6,307 productos, 0 fallos, 1,952 productos/h. Sigue la cadena automática (canonicalizar → propagar → `cv2.3` → publicar). | `docs/evidencia/concept-v2/run-night-2026-09-25-metrics.json` |
 | 2026-09-25 06:23 | orquestador (automático) | Post-corrida de concepto: retry (549 productos), canonicalización (3,473 conceptos), propagación evaluada (H-022). Construyendo `cv2.3`. | H-022 |
 | 2026-09-25 06:32 | orquestador (automático) | Cadena nocturna terminada: concepto → canonicalización → propagación → build `cv2.3` → ganadores → publicación de `cv2.3`. | `docs/evidencia/2026-09-25-winners-v2-cv23.md`, `docs/evidencia/cluster-v2/summary-cv2.3.json` |
+| 2026-09-25 06:33 | orquestador | Cierre de la sesión nocturna: `cv2.3` publicado; informe §10, estado actual y memoria actualizados. Corrida diurna de concepto (2 h) en marcha. | `docs/bitacora/informe-noche-2026-09-25.md` |

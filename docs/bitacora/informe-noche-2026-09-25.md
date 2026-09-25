@@ -86,3 +86,10 @@ API: `GET /api/v2/overview/`, `/api/v2/winners/?candidate=1&status=VERIFIED&orde
 - Evidencia: `docs/evidencia/2026-09-24-*.md` y `docs/evidencia/2026-09-25-*.md` (auditoría v1, DropTools, importación, higiene, dataset, similitud, hashes, juez, concepto, recuperación, UI, clustering, ganadores, scorer, cv2.2, revisiones 1 y 2, UI con datos reales y correcciones, docs, auditoría del informe).
 - Investigación: `docs/research/01…04`.
 - Guías: `docs/{hygiene,image-hashes,retrieval-v2,pair-judge,concept-v2,cluster-v2,winners-v2,pair-scorer-v2,ui-v2,architecture-v2,runbook-v2}.md`.
+
+## 10. Cierre (06:35, hora real)
+
+- **Build publicado: `cv2.3`** (`py manage.py publish_build --list`): mismos 21,436 clústeres de producto que `cv2.2` (el scorer y la caché del juez no cambiaron) y **3,884 familias**, de las cuales 1,409 se forman por concepto (antes 1,140), 741 por concepto + título y 1,734 solo por título. Candidatos 16,961 (α = 0.10, FDR 0.026). Evidencia: `docs/evidencia/cluster-v2/summary-cv2.3.json`, `docs/evidencia/2026-09-25-winners-v2-cv23.md`.
+- **Concepto:** corrida nocturna completa sobre los 6,337 listados priorizados (0 fallos, 1,952 productos/h; H-021) + post-corrida (H-022): 6,979 fichas y 3,476 conceptos canónicos. La propagación kNN por título no sirve para el concepto fino (precisión 54.5 %) y sí para el dominio (89.7 %): la cobertura del resto del catálogo debe venir del LLM (≈8–10 h de GPU). Una corrida de 2 h sobre el resto quedó en marcha al cierre (reanudable; ver `estado-actual.md`).
+- **Endurecimiento** (`docs/evidencia/2026-09-25-hardening-1.md`): publicación explícita y atómica de builds (la UI ya no muestra builds a medio escribir), caché del juez validada por hash, procedencia de `pair_scores`, cola de revisión sin etiquetados fantasma, claves de concepto estables entre corridas. Migraciones hasta 0022.
+- **Estado final del repo:** rama `desarrollo` en 734434f o posterior, 827 tests en verde, sin worktrees pendientes, 19 ramas de agentes fusionadas. `main` intacto. Nada se subió a `origin` (no se pidió); `git push origin desarrollo` cuando quieras.
