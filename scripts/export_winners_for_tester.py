@@ -1,0 +1,154 @@
+"""Exporta la lista de ganadores de un build para el dropshipper tester (D-236): ``ganadores.csv``, ``ganadores.md`` y
+``hoja-de-etiquetado.md``. Solo lectura.
+
+    py scripts/export_winners_for_tester.py --build cv2.3 --top 100 --deliverable-only \
+        --out docs/evidencia/tester/cv2.3/
+
+Orden: con ``--deliverable-only``, los candidatos entregables por ``rank_v2``; sin él, todos los candidatos por
+``winner_score_v2`` (los excluidos por la compuerta llevan «entregable = no» y la regla; sirven de grupo de control).
+Si el build no tiene las columnas de ranking-v2 escritas, se calculan en memoria con ``RANKINGS['ranking-v2']`` y el
+encabezado lo dice. Sin datos personales de terceros: ni nombres ni teléfonos de proveedores, ni descripciones; en los
+títulos se enmascaran correos y series de ≥ 7 dígitos.
+"""
+
+from __future__ import annotations
+
+import argparse
+import csv
+import os
+import subprocess
+import sys
+from datetime import datetime
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
+from saturation_engine.console import utf8_stdio  # noqa: E402
+
+utf8_stdio()
+os.environ.setdefault("DJANGO_SETTINGS_MODULE", "config.settings")
+
+import django  # noqa: E402
+
+django.setup()
+
+from saturation_engine.models import WinnerV2  # noqa: E402
+from saturation_engine.services.winners_v2 import ranking as rk  # noqa: E402
+from saturation_engine.services.winners_v2 import tester_export as te  # noqa: E402
+
+LABELING_SHEET = """# Hoja de etiquetado — lista de ganadores
+
+1. Cada fila es un **producto** que, según el catálogo de Dropi que hemos leído, venden como mucho 2 proveedores (poca competencia). Tu trabajo: decir si lo venderías.
+2. **Foto** y **Dropi** abren la foto principal y la ficha del producto en Dropi (necesitas tu sesión de Dropi).
+3. **Precio venta** es lo que cobra el proveedor; **sugerido** es el precio de venta al público que sugiere; **margen** = sugerido − venta (en COP y en %). El sugerido lo pone el proveedor: juzga tú si es realista.
+4. **Proveedores (cuentas)**: cuántos proveedores distintos lo venden en nuestro catálogo (y cuántas cuentas de Dropi hay detrás). **P(≤2)** es la probabilidad estimada de que de verdad sean ≤ 2; **verificación** dice si revisamos los parecidos (VERIFIED) o quedan dudas (PENDING / UNVERIFIED).
+5. **Tipo** (SIMPLE / VARIABLE con tallas o colores), **stock** (unidades en bodega) y **fotos** describen el listado.
+6. En **veredicto del tester** escribe una sola palabra: `ganador`, `no ganador` o `duda`.
+7. `ganador`: lo lanzarías con anuncios hoy (hay demanda, el margen da para pautar, se puede mostrar en un video, el proveedor parece serio).
+8. `no ganador`: no lo lanzarías; `duda`: te falta información (p. ej. no se ve bien qué es o no conoces el nicho).
+9. En **comentario** di **por qué** en pocas palabras (p. ej. «muy visto en TikTok», «margen no da para pauta», «réplica de marca», «estacional», «hay muchos vendedores fuera de Dropi»).
+10. Si ves el mismo producto con otro nombre en Dropi (más proveedores de los que decimos), anótalo en el comentario con el enlace: es el error que más nos importa encontrar.
+"""
+
+
+def _git(*args) -> str:
+    try:
+        return subprocess.run(["git", "-C", str(ROOT), *args], capture_output=True, text=True).stdout.strip()
+    except OSError:
+        return "?"
+
+
+def _cop(x) -> str:
+    return "—" if x is None else f"{float(x):,.0f}"
+
+
+def _md(text) -> str:
+    return str(text).replace("|", "/").replace("\n", " ")
+
+
+def collect(build: str, top: int, deliverable_only: bool):
+    """(rows, source): the tester rows and where the ranking came from."""
+    raw = list(WinnerV2.objects.filter(build_version=build, is_candidate=True).values_list(
+        "cluster_id", "p_low_saturation", "verification_status", "rank", "rank_v2", "is_deliverable",
+        "winner_score_v2", "ranking_breakdown", "ranking_version"))
+    if not raw:
+        raise SystemExit(f"el build {build!r} no tiene candidatos en winners_v2")
+    persisted = any(r[8] for r in raw)
+    cfg = rk.get_ranking(rk.RANKING_V2)
+    feats = rk.load_value_features(build, [r[0] for r in raw], cfg)
+    if persisted:
+        source = f"columnas persistidas ({sorted({r[8] for r in raw if r[8]})[0]})"
+        info = {r[0]: dict(p_low=r[1], status=r[2], rank=r[3], rank_v2=r[4], deliverable=r[5], score=r[6],
+                           failed=((r[7] or {}).get("gate") or {}).get("failed") or []) for r in raw}
+    else:
+        source = "calculado en memoria con ranking-v2 (el build no tiene las columnas escritas)"
+        rows = rk.rank_build([rk.RankInput(r[0], True, r[1]) for r in raw], feats, cfg)
+        by = {x.cluster_id: x for x in rows}
+        info = {r[0]: dict(p_low=r[1], status=r[2], rank=r[3], rank_v2=by[r[0]].rank_v2,
+                           deliverable=by[r[0]].is_deliverable, score=by[r[0]].winner_score_v2,
+                           failed=by[r[0]].breakdown.get("gate", {}).get("failed", [])) for r in raw}
+    winners = [te.WinnerInfo(c, v["p_low"], v["status"], v["rank"], v["rank_v2"], v["deliverable"],
+                             tuple(v["failed"])) for c, v in info.items()]
+    if deliverable_only:
+        ordered = te.order_winners(winners, deliverable_only=True)
+    else:
+        def key(w):
+            f = feats.get(w.cluster_id)
+            return (-(info[w.cluster_id]["score"] or 0.0), -(w.p_low or 0.0),
+                    (f.min_product_id if f else None) or 0, w.cluster_id)
+        ordered = sorted(winners, key=key)
+    return te.tester_rows(ordered[:top], feats), source, len(raw), sum(1 for w in winners if w.is_deliverable)
+
+
+def write_outputs(out: Path, build: str, rows, source: str, n_cands: int, n_deliv: int, cmd: str,
+                  deliverable_only: bool) -> None:
+    out.mkdir(parents=True, exist_ok=True)
+    with open(out / "ganadores.csv", "w", encoding="utf-8-sig", newline="") as fh:
+        w = csv.DictWriter(fh, fieldnames=te.CSV_COLUMNS)
+        w.writeheader()
+        for r in rows:
+            w.writerow(r.as_csv())
+    L = [f"# Ganadores de `{build}` para el tester", "",
+         f"- Generado: {datetime.now():%Y-%m-%d %H:%M} (hora local) con `{cmd}` (rama `{_git('branch', '--show-current')}`, "
+         f"commit `{_git('rev-parse', '--short', 'HEAD')}`).",
+         f"- Lista: {'solo candidatos **entregables** (compuerta de valor) por `rank_v2`' if deliverable_only else 'todos los candidatos por `winner_score_v2` (con los excluidos por la compuerta como control)'}; "
+         f"{len(rows)} filas de {n_deliv:,} entregables / {n_cands:,} candidatos. Orden: {source}.",
+         "- Cómo responder: [hoja-de-etiquetado.md](hoja-de-etiquetado.md). La misma tabla en `ganadores.csv` "
+         "(UTF-8, se abre en Excel / Sheets) para rellenar las dos últimas columnas.",
+         "- Precios en COP; margen = sugerido − venta; «prov. (cuentas)» = proveedores distintos (identidades) y cuentas "
+         "de Dropi entre los listados vendibles de hoy; P(≤2) = probabilidad de que lo vendan ≤ 2 proveedores.", ""]
+    header = ["nº", "título", "foto", "venta / sugerido / margen", "prov. (cuentas)", "P(≤2)", "verificación",
+              "tipo", "stock", "Dropi", "veredicto del tester", "comentario"]
+    L += ["| " + " | ".join(header) + " |", "|" + "|".join(["---:"] + ["---"] * (len(header) - 1)) + "|"]
+    for r in rows:
+        margin = "—" if r.margin_abs is None else (
+            f"{_cop(r.margin_abs)}" + ("" if r.margin_rel is None else f" ({100 * r.margin_rel:.0f} %)"))
+        typ = r.product_type + (f" ({r.n_variations} var.)" if r.n_variations else "")
+        gate = "" if deliverable_only or r.is_deliverable else f" — excluido: {', '.join(r.gate_failed)}"
+        L.append("| " + " | ".join([
+            str(r.n), _md(r.title) + gate, f"[foto]({te.md_url(r.image_url)})" if r.image_url else "—",
+            f"{_cop(r.sale_price)} / {_cop(r.suggested_price)} / {margin}", f"{r.n_identities} ({r.n_accounts})",
+            "—" if r.p_low is None else f"{r.p_low:.3f}", r.verification_status, typ, _cop(r.stock),
+            f"[ver]({te.md_url(r.dropi_link)})" if r.dropi_link else "—", "", ""]) + " |")
+    L.append("")
+    (out / "ganadores.md").write_text("\n".join(L), encoding="utf-8")
+    (out / "hoja-de-etiquetado.md").write_text(LABELING_SHEET, encoding="utf-8")
+
+
+def main(argv=None) -> int:
+    ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    ap.add_argument("--build", required=True)
+    ap.add_argument("--top", type=int, default=100)
+    ap.add_argument("--deliverable-only", action="store_true")
+    ap.add_argument("--out", required=True, help="output directory (docs/evidencia/tester/<build>/)")
+    args = ap.parse_args(argv)
+    rows, source, n_cands, n_deliv = collect(args.build, args.top, args.deliverable_only)
+    cmd = (f"py scripts/export_winners_for_tester.py --build {args.build} --top {args.top}"
+           f"{' --deliverable-only' if args.deliverable_only else ''} --out {args.out}")
+    write_outputs(Path(args.out), args.build, rows, source, n_cands, n_deliv, cmd, args.deliverable_only)
+    print(f"{len(rows)} filas → {Path(args.out) / 'ganadores.csv'}, ganadores.md, hoja-de-etiquetado.md ({source})")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
