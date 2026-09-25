@@ -47,7 +47,7 @@ from saturation_engine.services.concept_taxonomy import (
 )
 from saturation_engine.services.concept_text import format_variations, product_categories, strip_html
 
-PROMPT_VERSION = "concept-v2.2"
+PROMPT_VERSION = "concept-v2.3"
 DEFAULT_MODEL = "qwen3:8b"
 DEFAULT_TIMEOUT_S = 180
 DEFAULT_NUM_PREDICT = 250
@@ -182,12 +182,12 @@ Campos (claves cortas):
 - motivo: solo cuando vendible = false: por qué no es un producto.
 
 Reglas:
-1. La FUNCIÓN separa conceptos: un peluche térmico para cólicos (salud_bienestar) no es un peluche de juguete (juguetes_juegos), ni un juguete de peluche para perro (mascotas), ni una mochila de peluche (bolsos_accesorios_moda).
+1. La FUNCIÓN separa conceptos: un peluche térmico para cólicos (salud_bienestar) no es un peluche de juguete (juguetes_juegos), ni un juguete de peluche para perro (mascotas), ni una mochila de peluche (bolsos_accesorios_moda). La FORMA no es el usuario: un "peluche de perro" (con forma de perro, para abrazar) es un juguete; solo es mascotas si es PARA el animal ("para perro", "para mascotas", "que tu perro muerda").
 2. Las VARIANTES no separan conceptos: un oso, un conejo y una jirafa de peluche para jugar son el mismo concepto "peluche de juguete"; una camiseta negra talla M y una blanca talla L son "camiseta básica". Personajes con licencia (Stitch, Labubu, Baby Yoda, Mickey) y formas (oso, astronauta, unicornio) van en variante.personaje, nunca en el concepto.
 3. En el concepto conserva solo lo que cambia para qué se compra: térmico, que respira, antiestrés, recargable, para perro, para cólicos, inalámbrico.
 4. Usa título, categorías, descripción y variantes. Si se contradicen, manda el título. Las categorías del marketplace son ruidosas: úsalas solo como pista. Ignora en la descripción los textos de garantía, envío, stock o políticas: no dicen qué es el producto.
 5. No inventes datos: si algo no aparece, omite la clave opcional.
-6. Si el aviso no permite saber qué es el producto (título en clave o código y sin descripción útil), no adivines: tipo, funcion y concepto = "sin identificar", y el dominio más probable según las categorías.
+6. "sin identificar" es solo para títulos que NO nombran ningún objeto (un código como "A053" o "REF B-217", un nombre propio suelto) y cuya descripción tampoco dice qué es: entonces tipo, funcion y concepto = "sin identificar" y el dominio más probable según las categorías. Si el título nombra el objeto (jogger, bolso, peluche, cepillo…), identifícalo aunque no haya descripción.
 
 Dominios de uso:
 {dominio_prompt_lines()}"""
@@ -588,6 +588,31 @@ class ConceptExtractor:
                     time.sleep(_TRANSPORT_BACKOFF_S[min(attempt, len(_TRANSPORT_BACKOFF_S) - 1)])
         assert last is not None
         raise last
+
+    def unload_other_models(self) -> list[str]:
+        """Unload every model other than ``self.model`` (``keep_alive: 0``).
+
+        Ollama evicts a loaded model only when its in-flight requests end *and* its
+        keep-alive expires; a busy or recently used model can block a switch for up
+        to its keep-alive (H-054). Opt-in: only when this run owns the GPU.
+        """
+        try:
+            resp = self.session.get(f"{self.base_url}/api/ps", timeout=10)
+            loaded = [m.get("name") or m.get("model") for m in resp.json().get("models", [])]
+        except Exception:
+            return []
+        unloaded = []
+        for name in loaded:
+            if not name or name == self.model:
+                continue
+            try:
+                self.session.post(
+                    f"{self.base_url}/api/generate", json={"model": name, "keep_alive": 0}, timeout=60
+                )
+                unloaded.append(name)
+            except requests.RequestException:
+                continue
+        return unloaded
 
     def warm_up(self) -> float:
         """Load the model (not counted in throughput); one attempt. Returns seconds taken.

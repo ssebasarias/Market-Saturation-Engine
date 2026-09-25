@@ -307,6 +307,18 @@ def test_warm_up_is_a_single_attempt_and_raises_when_model_cannot_load():
     assert "format" not in session.calls[0]["json"]
 
 
+def test_unload_other_models_sends_keep_alive_zero():
+    class PsSession(FakeSession):
+        def get(self, url, timeout=None):
+            return FakeResponse({"models": [{"name": "gemma3:4b"}, {"name": "qwen3:8b"}]})
+
+    session = PsSession([FakeResponse({"done": True})])
+    ex = ce.ConceptExtractor(model="qwen3:8b", base_url="http://x", session=session)
+    assert ex.unload_other_models() == ["gemma3:4b"]
+    assert session.calls[0]["url"] == "http://x/api/generate"
+    assert session.calls[0]["json"] == {"model": "gemma3:4b", "keep_alive": 0}
+
+
 def test_extract_batch_maps_items_by_index_and_falls_back_to_single():
     p2 = ce.ProductInput(2, "ENVIO PRIORITARIO", 1, [], "", "")
     batch_reply = {

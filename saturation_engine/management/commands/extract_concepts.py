@@ -109,6 +109,8 @@ class Command(BaseCommand):
         parser.add_argument("--progress-every", type=int, default=10)
         parser.add_argument("--no-warmup", action="store_true")
         parser.add_argument("--plan", action="store_true", help="solo cuenta grupos/productos pendientes")
+        parser.add_argument("--unload-others", action="store_true",
+                            help="descarga de Ollama los demás modelos antes de empezar (solo si la GPU es tuya)")
         parser.add_argument("--max-transport-failures", type=int, default=3,
                             help="aborta tras N fallos seguidos de conexión/timeout con Ollama")
 
@@ -267,6 +269,9 @@ class Command(BaseCommand):
 
         model = opts["model"] or DEFAULT_MODEL
         extractor = make_extractor(model)
+        if opts["unload_others"] and llm_groups:
+            unloaded = extractor.unload_other_models()
+            self.stdout.write(f"[gpu] modelos descargados: {unloaded or 'ninguno'}")
         if not opts["no_warmup"] and llm_groups:
             try:
                 warm = extractor.warm_up()

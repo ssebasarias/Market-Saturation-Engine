@@ -21,7 +21,8 @@ import unicodedata
 DOMINIOS: list[tuple[str, str, str]] = [
     ("salud_bienestar", "Salud y bienestar",
      "alivio de dolor y cólicos, terapia de calor o frío, masajeadores, ortopedia, "
-     "cuidado médico, relajación, ansiedad y sueño"),
+     "cuidado médico, relajación, ansiedad y sueño (incluye peluches relajantes, antiestrés "
+     "o que respiran)"),
     ("belleza_cuidado_personal", "Belleza y cuidado personal",
      "cabello (secadores, planchas, cepillos secadores), maquillaje, cuidado de la piel, "
      "uñas, depilación, afeitado, perfumes, higiene personal"),
@@ -42,9 +43,10 @@ DOMINIOS: list[tuple[str, str, str]] = [
      "industrial, plomería, electricidad"),
     ("electronica_accesorios", "Electrónica y gadgets",
      "relojes inteligentes, cámaras, drones, baterías y cargadores genéricos, "
-     "ventiladores portátiles, gadgets electrónicos"),
+     "ventiladores portátiles, gadgets electrónicos (los audífonos van en audio_video)"),
     ("audio_video", "Audio y video",
-     "audífonos, parlantes, micrófonos, televisores, TV box, proyectores de video"),
+     "audífonos (también inalámbricos, bluetooth o TWS), parlantes, micrófonos, "
+     "televisores, TV box, proyectores de video"),
     ("celulares_accesorios", "Celulares y accesorios",
      "celulares, forros, protectores de pantalla, soportes, cables y cargadores de celular"),
     ("computacion_oficina", "Computación y oficina",
