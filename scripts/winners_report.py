@@ -172,6 +172,8 @@ def evidence_section(res, data) -> str:
     gray_pairs = sum(r.evidence.n_gray_pairs for r in naive)
     gray_judged = sum(r.evidence.n_gray_judged for r in naive)
     gray_pend = sum(r.evidence.n_gray_pending for r in naive)
+    gray_scored = sum(getattr(r.evidence, "n_gray_scored", 0) for r in naive)
+    units_scored = sum(getattr(r.evidence, "n_units_scored", 0) for r in naive)
     vis = sum(1 for r in naive if r.has_visual)
     stock = sum(1 for r in naive if r.in_stock)
     marg = [r.margin for r in naive if r.margin is not None]
@@ -203,7 +205,9 @@ def evidence_section(res, data) -> str:
             ["pares grises entre proveedores que los tocan", n(gray_pairs)],
             ["… juzgados", pct(gray_judged, gray_pairs)],
             ["… pendientes (sin juez o juez inseguro)", pct(gray_pend, gray_pairs)],
+            ["… resueltos por el scorer calibrado del clusterizador (`SCORER_*`, D-147)", pct(gray_scored, gray_pairs)],
             ["unidades pendientes: gris sin juzgar", n(kinds.get(KIND_GRAY, 0))],
+            ["… con `q` = 1 − Π(1 − p_same) de `pair_scores` (D-148)", n(units_scored)],
             ["unidades pendientes: aceptado sin fusionar", n(kinds.get(KIND_ACCEPT, 0))],
             ["unidades pendientes: juzgado SAME sin fusionar", n(kinds.get(KIND_JUDGED_SAME, 0))],
             ["unidades que son otro clúster con ≥ 2 proveedores nuevos (fragmento)", n(frag)],
