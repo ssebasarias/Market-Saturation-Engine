@@ -13,9 +13,7 @@ from __future__ import annotations
 import csv
 import json
 import random
-import re
 import time
-import unicodedata
 from collections import Counter, defaultdict
 
 from django.core.management.base import BaseCommand
@@ -24,17 +22,26 @@ from django.db import connection
 from saturation_engine.services import image_duplicates as dup
 from saturation_engine.services.image_hashing import hex_to_int64
 
-_TOKEN = re.compile(r"[a-z0-9]+")
-_STOP = {
-    "de", "la", "el", "en", "y", "para", "con", "por", "los", "las", "un", "una", "x",
-    "del", "al", "a", "o", "sin", "tu", "su", "mas", "the", "and", "for", "with",
-}
+_tokens = dup.title_tokens
 
 
-def _tokens(title: str) -> set[str]:
-    t = unicodedata.normalize("NFKD", (title or "").lower())
-    t = "".join(c for c in t if not unicodedata.combining(c))
-    return {w for w in _TOKEN.findall(t) if len(w) > 1 and w not in _STOP}
+def _components(pairs) -> list[int]:
+    """Sizes of the connected components of a product-pair graph (desc)."""
+    parent: dict[int, int] = {}
+
+    def find(x):
+        parent.setdefault(x, x)
+        while parent[x] != x:
+            parent[x] = parent[parent[x]]
+            x = parent[x]
+        return x
+
+    for h in pairs:
+        ra, rb = find(h.product_a), find(h.product_b)
+        if ra != rb:
+            parent[ra] = rb
+    nodes = {p for h in pairs for p in (h.product_a, h.product_b)}
+    return sorted(Counter(find(p) for p in nodes).values(), reverse=True)
 
 
 def _jaccard(a: set[str], b: set[str]) -> float:
@@ -189,31 +196,23 @@ class Command(BaseCommand):
         sups_cross = {s for h in cross for s in (h.supplier_a, h.supplier_b)}
 
         # connected components over cross pairs (warning about chaining)
-        parent: dict[int, int] = {}
+        comp_sizes = _components(cross)
 
-        def find(x):
-            parent.setdefault(x, x)
-            while parent[x] != x:
-                parent[x] = parent[parent[x]]
-                x = parent[x]
-            return x
+        # free positive labels: flat-background and generic images excluded
+        titles = dup.load_titles()
+        rows_all = dup.load_hash_rows()
+        generic = dup.find_generic_images(rows_all, titles)
+        free = dup.find_cross_supplier_duplicates(
+            o["max_hamming"],
+            placeholder_max_products=ph_limit,
+            exclude_low_information=True,
+            exclude_generic=True,
+        )
+        free_keys = {(h.product_a, h.product_b) for h in free}
 
-        for h in cross:
-            ra, rb = find(h.product_a), find(h.product_b)
-            if ra != rb:
-                parent[ra] = rb
-        comps = Counter(find(p) for p in prods_cross)
-        comp_sizes = sorted(comps.values(), reverse=True)
-
-        # titles for agreement proxy + examples
-        titles: dict[int, str] = {}
         urls: dict[int, str] = {}
         with connection.cursor() as cur:
-            ids = list(prods_cross | {p for h in same for p in (h.product_a, h.product_b)})
-            if ids:
-                cur.execute("SELECT product_id, title FROM products WHERE product_id = ANY(%s)", [ids])
-                titles = dict(cur.fetchall())
-            img_ids = list({i for h in hits for i in (h.image_a, h.image_b)})
+            img_ids = list({i for h in hits + free for i in (h.image_a, h.image_b)} | set(generic))
             if img_ids:
                 cur.execute("SELECT id, url FROM product_images WHERE id = ANY(%s)", [img_ids])
                 urls = dict(cur.fetchall())
@@ -318,10 +317,64 @@ class Command(BaseCommand):
                 cells.append(f"{n} ({100 * s / n:.0f} %)" if n else "0")
             w(f"| {d} | " + " | ".join(cells) + " |")
 
+        # ── generic images + free positive labels ──
+        fams: dict[tuple, list] = {}
+        for g in generic.values():
+            fams.setdefault((g.n_products, g.n_suppliers, g.title_coherence), []).append(g.image_id)
+        n_flat_imgs = sum(
+            1 for r in rows_all if (dup.ahash_imbalance(r.ahash) or 0) >= dup.LOW_INFO_AHASH_IMBALANCE
+        )
+        out["generic_images"] = {
+            "images": len(generic),
+            "products": len({r.product_id for r in rows_all if r.image_id in generic}),
+            "flat_background_images": n_flat_imgs,
+            "top": [
+                {"n_products": k[0], "n_suppliers": k[1], "title_coherence": k[2], "n_images": len(v),
+                 "sample_url": urls.get(v[0], "")}
+                for k, v in sorted(fams.items(), key=lambda kv: -kv[0][0])[:15]
+            ],
+        }
+        w(
+            f"\n## Imágenes genéricas (familia ≥ {dup.GENERIC_MIN_PRODUCTS} productos con títulos "
+            f"incoherentes, coherencia < {dup.GENERIC_MAX_TITLE_COHERENCE}): {len(generic)} imágenes; "
+            f"fondo plano: {n_flat_imgs} imágenes"
+        )
+        for t in out["generic_images"]["top"]:
+            w(f"- productos={t['n_products']} proveedores={t['n_suppliers']} coherencia={t['title_coherence']} "
+              f"imágenes={t['n_images']} ej: {t['sample_url']}")
+
+        free_by_h = Counter(h.hamming for h in free)
+        prods_free = {p for h in free for p in (h.product_a, h.product_b)}
+        prods_free_exact = {p for h in free if h.hamming == 0 for p in (h.product_a, h.product_b)}
+        comp_free = _components(free)
+        free_share = {
+            d: round(
+                sum(bool(tok.get(h.product_a, set()) & tok.get(h.product_b, set())) for h in free if h.hamming == d)
+                / free_by_h[d], 3)
+            for d in free_by_h
+        }
+        out["free_positive"] = {
+            "pairs": len(free),
+            "by_hamming": dict(sorted(free_by_h.items())),
+            "title_share_by_hamming": dict(sorted(free_share.items())),
+            "products": len(prods_free),
+            "products_exact": len(prods_free_exact),
+            "suppliers": len({s for h in free for s in (h.supplier_a, h.supplier_b)}),
+            "components": len(comp_free),
+            "largest_components": comp_free[:10],
+            "component_size_hist": dict(sorted(Counter(min(c, 6) for c in comp_free).items())),
+        }
+        fp = out["free_positive"]
+        w(f"\n## Etiquetas positivas libres (sin fondo plano ni genéricas, pHash ≤ {o['max_hamming']})")
+        w(f"- pares: {fp['pairs']} · por distancia: {fp['by_hamming']} · comparten palabra: {fp['title_share_by_hamming']}")
+        w(f"- productos: {fp['products']} (en par idéntico: {fp['products_exact']}); proveedores: {fp['suppliers']}")
+        w(f"- componentes: {fp['components']}; mayores: {fp['largest_components']}; "
+          f"histograma de tamaños (6 = ≥6): {fp['component_size_hist']}")
+
         # ── nearest-neighbour distribution ──
         if not o["skip_nn"]:
             t_nn = time.monotonic()
-            rows = dup.load_hash_rows()
+            rows = rows_all
             excl = {hex_to_int64(p.phash) for p in placeholders}
             nn_cross = dup.nearest_cross_supplier_hamming(rows, exclude_phash_ints=excl)
             nn_same = dup.nearest_cross_supplier_hamming(rows, exclude_phash_ints=excl, same_supplier=True)
@@ -346,16 +399,16 @@ class Command(BaseCommand):
         # ── examples ──
         rng = random.Random(o["seed"])
         n_ex = o["examples"]
-        exact_pool = list(cross_exact)
-        near_pool = [h for h in cross if h.hamming > 0]
+        exact_pool = [h for h in free if h.hamming == 0]
+        near_pool = [h for h in free if h.hamming > 0]
         k_near = min(len(near_pool), n_ex // 3)
         examples = rng.sample(exact_pool, min(len(exact_pool), n_ex - k_near)) + rng.sample(near_pool, k_near)
         if len(examples) < n_ex:
-            rest = [h for h in cross if h not in examples]
+            rest = [h for h in free if h not in examples]
             examples += rng.sample(rest, min(len(rest), n_ex - len(examples)))
         examples.sort(key=lambda h: (h.hamming, h.product_a))
         out["examples"] = []
-        w(f"\n## {len(examples)} ejemplos de pares entre proveedores (semilla {o['seed']})")
+        w(f"\n## {len(examples)} ejemplos de etiquetas positivas libres (semilla {o['seed']})")
         for i, h in enumerate(examples, 1):
             ex = {
                 **h.__dict__,
@@ -377,11 +430,14 @@ class Command(BaseCommand):
                 wr = csv.writer(fh)
                 wr.writerow(["product_a", "product_b", "supplier_a", "supplier_b", "image_a", "image_b",
                              "hamming", "dhash_hamming", "n_image_pairs", "same_supplier",
-                             "ahash_imbalance", "low_information", "title_a", "title_b"])
+                             "ahash_imbalance", "low_information", "generic_image", "free_positive",
+                             "title_a", "title_b"])
                 for h in hits:
                     wr.writerow([h.product_a, h.product_b, h.supplier_a, h.supplier_b, h.image_a, h.image_b,
                                  h.hamming, h.dhash_hamming, h.n_image_pairs, h.same_supplier,
                                  h.ahash_imbalance, h.low_information,
+                                 h.image_a in generic or h.image_b in generic,
+                                 (h.product_a, h.product_b) in free_keys,
                                  titles.get(h.product_a, ""), titles.get(h.product_b, "")])
         out["seconds_total"] = round(time.monotonic() - t0, 1)
         if o["json_path"]:

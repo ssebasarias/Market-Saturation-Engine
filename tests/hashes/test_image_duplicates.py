@@ -292,6 +292,7 @@ def test_image_duplicates_report_command(catalog, tmp_path):
     assert rep["pairs"]["products_in_cross_pair"] == 4
     assert [p["phash"] for p in rep["placeholders"]] == ["8000000000000000"]
     assert len(rep["examples"]) == 3
+    assert rep["free_positive"]["pairs"] >= 2 and "generic_images" in rep
     assert rep["nearest_neighbour"]["cross"]["0"] >= 3
     assert len(csv_path.read_text(encoding="utf-8").strip().splitlines()) == 1 + 6
 
@@ -309,3 +310,51 @@ def test_ahash_imbalance_flags_flat_background_pairs():
     hits = {(h.product_a, h.product_b): h for h in dup.near_duplicate_pairs(rows, max_hamming=0)}
     assert hits[(100, 200)].ahash_imbalance == 20 and hits[(100, 200)].low_information
     assert hits[(300, 400)].ahash_imbalance == 4 and not hits[(300, 400)].low_information
+
+
+# ───────────────────────────── generic images ─────────────────────────────
+
+
+def test_title_tokens_and_coherence():
+    assert dup.title_tokens("Almohada Ortopédica de Aloe") == {"almohada", "ortopedica", "aloe"}
+    assert dup.title_coherence(["Audifonos F9", "AUDÍFONOS f9 bluetooth", "audifonos inalambricos"]) == 1.0
+    assert dup.title_coherence(["Diversi Store RN", "Edusaludshop", "CamSo X4"]) == 0.0
+    assert dup.title_coherence(["solo uno"]) == 1.0
+
+
+def test_generic_images_need_many_products_and_incoherent_titles():
+    banner = hex_to_int64("d3700a4c2d9d96fa")
+    viral = hex_to_int64("c3d2e1f0a5b69788")
+    rows, titles = [], {}
+    # a "PRODUCTO PRIVADO" banner on 7 unrelated products (2 suppliers)
+    for k, name in enumerate(["Diversi Store", "Edusalud", "CamSo X4", "Shopi go", "Matelus", "SBK", "Alma"]):
+        rows.append(dup.HashRow(100 + k, 1000 + k, 1 + k % 2, flip(banner, k % 2), None, None))
+        titles[1000 + k] = name
+    # a viral item: same photo, 7 suppliers, coherent titles → kept
+    for k in range(7):
+        rows.append(dup.HashRow(200 + k, 2000 + k, 10 + k, viral, None, None))
+        titles[2000 + k] = f"Audifonos F9 bluetooth v{k}"
+    # small unrelated family (2 products) → kept regardless of titles
+    rows += [dup.HashRow(300, 3000, 20, OTHER), dup.HashRow(301, 3001, 21, OTHER)]
+    titles.update({3000: "Lampara", 3001: "Zapato"})
+
+    generic = dup.find_generic_images(rows, titles, max_hamming=4, min_products=6)
+    assert set(generic) == set(range(100, 107))
+    g = generic[100]
+    assert (g.n_products, g.n_suppliers, g.title_coherence) == (7, 2, 0.0)
+
+
+@pytest.mark.django_db
+def test_exclusions_and_free_positive_pairs(catalog):
+    from saturation_engine.models import ImageHash
+
+    # make product 400's photo a flat-background picture
+    ImageHash.objects.filter(product_id=400).update(ahash="fffffffffffff000")
+    kept = dup.find_cross_supplier_duplicates(max_hamming=4, placeholder_max_products=3)
+    assert (100, 400) in {(h.product_a, h.product_b) for h in kept}
+    flat_out = dup.find_cross_supplier_duplicates(
+        max_hamming=4, placeholder_max_products=3, exclude_low_information=True
+    )
+    assert {(h.product_a, h.product_b) for h in flat_out} == {(100, 200), (200, 300)}
+    free = dup.free_positive_pairs(max_hamming=4, placeholder_max_products=3)
+    assert {(h.product_a, h.product_b) for h in free} == {(100, 200), (200, 300)}

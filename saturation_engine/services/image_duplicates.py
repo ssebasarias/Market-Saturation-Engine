@@ -17,12 +17,21 @@ Algorithm
 * **Placeholders** (the same picture in more than ``placeholder_max_products``
   products — "sin imagen", shipping banners, size charts) are excluded; list
   them with :func:`find_placeholder_hashes`.
+* **Flat-background pictures** (``low_information``: unbalanced aHash — black,
+  white, a slender object on white) and **generic images** (a photo whose
+  near-duplicates span >= ``GENERIC_MIN_PRODUCTS`` products with unrelated
+  titles: "PRODUCTO PRIVADO", brand banners, promo templates) can be excluded
+  with ``exclude_low_information`` / ``exclude_generic``; both are on in
+  :func:`free_positive_pairs` (see H-083 / D-046).
 """
 
 from __future__ import annotations
 
+import random
+import re
+import unicodedata
 from dataclasses import dataclass
-from typing import Iterable, Sequence
+from typing import Iterable, Mapping, Sequence
 
 import numpy as np
 
@@ -34,7 +43,15 @@ DEFAULT_PLACEHOLDER_MAX_PRODUCTS = 50
 # (or darker) than the mean: a small or slender object on a flat background.
 # pHash collides easily between such pictures (see H-083 / D-046).
 LOW_INFO_AHASH_IMBALANCE = 13
+# A photo whose near-duplicates (<= max_hamming) cover at least this many
+# products, whose titles mostly share no word, is a banner/placeholder.
+GENERIC_MIN_PRODUCTS = 6
+GENERIC_MAX_TITLE_COHERENCE = 0.5
 _BLOCK = 512
+_WORD = re.compile(r"[a-z0-9]+")
+_STOPWORDS = frozenset(
+    "de la el en y para con por los las un una x del al a o sin tu su mas the and for with".split()
+)
 
 
 @dataclass(frozen=True)
@@ -65,6 +82,14 @@ class PairHit:
     def low_information(self) -> bool:
         """Closest pair involves a flat-background picture (pHash-collision prone)."""
         return self.ahash_imbalance is not None and self.ahash_imbalance >= LOW_INFO_AHASH_IMBALANCE
+
+
+@dataclass(frozen=True)
+class GenericImage:
+    image_id: int
+    n_products: int  # distinct products with this photo (<= max_hamming), own included
+    n_suppliers: int
+    title_coherence: float  # share of product pairs whose titles share a word
 
 
 @dataclass(frozen=True)
@@ -137,6 +162,67 @@ def ahash_imbalance(ahash_hex: str | None) -> int | None:
     if not ahash_hex:
         return None
     return abs(int(ahash_hex, 16).bit_count() - len(ahash_hex) * 2)
+
+
+def title_tokens(title: str | None) -> set[str]:
+    """Lower-case, accent-free content words of a title (for coherence checks)."""
+    t = unicodedata.normalize("NFKD", (title or "").lower())
+    t = "".join(c for c in t if not unicodedata.combining(c))
+    return {w for w in _WORD.findall(t) if len(w) > 1 and w not in _STOPWORDS}
+
+
+def title_coherence(titles: Sequence[str], *, max_pairs: int = 500, seed: int = 0) -> float:
+    """Share of title pairs with at least one word in common (sampled if many)."""
+    toks = [title_tokens(t) for t in titles]
+    n = len(toks)
+    if n < 2:
+        return 1.0
+    pairs = [(a, b) for a in range(n) for b in range(a + 1, n)]
+    if len(pairs) > max_pairs:
+        pairs = random.Random(seed).sample(pairs, max_pairs)
+    return sum(bool(toks[a] & toks[b]) for a, b in pairs) / len(pairs)
+
+
+def find_generic_images(
+    rows: Sequence[HashRow],
+    titles: Mapping[int, str],
+    *,
+    max_hamming: int = DEFAULT_MAX_HAMMING,
+    min_products: int = GENERIC_MIN_PRODUCTS,
+    max_title_coherence: float = GENERIC_MAX_TITLE_COHERENCE,
+) -> dict[int, GenericImage]:
+    """Images reused across many unrelated products (banners, placeholders).
+
+    For every image, its *family* is the set of products having a photo within
+    ``max_hamming`` (plus its own product). A family of ``min_products`` or more
+    whose titles are incoherent (share of title pairs with a common word below
+    ``max_title_coherence``) marks the image as generic. Coherent big families
+    (a viral item sold by many suppliers with the same photo) are kept.
+    """
+    rows = [r for r in rows if r.phash_int is not None]
+    h = _as_uint64(r.phash_int for r in rows)
+    i, j, _ = _candidate_image_pairs(h, max_hamming)
+    family: dict[int, set[int]] = {}
+    for a, b in zip(i.tolist(), j.tolist()):
+        pa, pb = rows[a].product_id, rows[b].product_id
+        if pa == pb:
+            continue
+        family.setdefault(a, {pa}).add(pb)
+        family.setdefault(b, {pb}).add(pa)
+    supplier = {r.product_id: r.supplier_id for r in rows}
+    cache: dict[frozenset, float] = {}
+    out: dict[int, GenericImage] = {}
+    for idx, prods in family.items():
+        if len(prods) < min_products:
+            continue
+        key = frozenset(prods)
+        if key not in cache:
+            cache[key] = title_coherence([titles.get(p, "") for p in sorted(prods)])
+        coh = cache[key]
+        if coh < max_title_coherence:
+            img = rows[idx].image_id
+            out[img] = GenericImage(img, len(prods), len({supplier[p] for p in prods}), round(coh, 3))
+    return out
 
 
 def _classify(sa, sb) -> bool | None:
@@ -257,6 +343,19 @@ _ROWS_SQL = """
 """
 
 
+def load_titles(product_ids: Iterable[int] | None = None) -> dict[int, str]:
+    from django.db import connection
+
+    with connection.cursor() as cur:
+        if product_ids is None:
+            cur.execute("SELECT product_id, title FROM products")
+        else:
+            cur.execute(
+                "SELECT product_id, title FROM products WHERE product_id = ANY(%s)", [list(product_ids)]
+            )
+        return dict(cur.fetchall())
+
+
 def load_hash_rows(*, active_only: bool = False) -> list[HashRow]:
     from django.db import connection
 
@@ -301,6 +400,7 @@ def exact_phash_pairs(
     max_products_per_hash: int | None = DEFAULT_PLACEHOLDER_MAX_PRODUCTS,
     include_same_supplier: bool = False,
     active_only: bool = False,
+    exclude_image_ids: Iterable[int] = (),
 ) -> list[PairHit]:
     """Product pairs sharing an identical pHash (SQL self-join on ``phash``).
 
@@ -331,6 +431,9 @@ def exact_phash_pairs(
     with connection.cursor() as cur:
         cur.execute(sql, {"maxp": max_products_per_hash})
         pairs = [(HashRow(*r[:6]), HashRow(*r[6:]), 0) for r in cur.fetchall()]
+    skip = set(exclude_image_ids)
+    if skip:
+        pairs = [p for p in pairs if p[0].image_id not in skip and p[1].image_id not in skip]
     return _aggregate(pairs, include_same_supplier)
 
 
@@ -340,20 +443,35 @@ def find_cross_supplier_duplicates(
     include_same_supplier: bool = False,
     placeholder_max_products: int | None = DEFAULT_PLACEHOLDER_MAX_PRODUCTS,
     active_only: bool = False,
+    exclude_low_information: bool = False,
+    exclude_generic: bool = False,
 ) -> list[PairHit]:
     """Product pairs from different suppliers whose photos match.
 
     ``hamming`` is the minimal pHash distance over any image pair. Exact
     matches come from SQL; ``max_hamming > 0`` adds the multi-index pass.
     ``include_same_supplier=True`` also returns same-supplier pairs
-    (``same_supplier=True``) for diagnostics.
+    (``same_supplier=True``) for diagnostics. ``exclude_low_information`` and
+    ``exclude_generic`` drop flat-background and banner/placeholder images
+    before matching (a product pair can still match through other photos).
     """
+    rows: list[HashRow] = []
+    skip: set[int] = set()
+    if exclude_low_information or exclude_generic or max_hamming > 0:
+        rows = load_hash_rows(active_only=active_only)
+    if exclude_low_information:
+        skip |= {
+            r.image_id for r in rows if (ahash_imbalance(r.ahash) or 0) >= LOW_INFO_AHASH_IMBALANCE
+        }
+    if exclude_generic:
+        skip |= set(find_generic_images(rows, load_titles(), max_hamming=max(max_hamming, 4)))
     merged: dict[tuple[int, int], PairHit] = {
         (h.product_a, h.product_b): h
         for h in exact_phash_pairs(
             max_products_per_hash=placeholder_max_products,
             include_same_supplier=include_same_supplier,
             active_only=active_only,
+            exclude_image_ids=skip,
         )
     }
     if max_hamming > 0:
@@ -361,7 +479,7 @@ def find_cross_supplier_duplicates(
         if placeholder_max_products:
             excluded = {hex_to_int64(p.phash) for p in find_placeholder_hashes(placeholder_max_products)}
         near = near_duplicate_pairs(
-            load_hash_rows(active_only=active_only),
+            [r for r in rows if r.image_id not in skip],
             max_hamming=max_hamming,
             exclude_phash_ints=excluded,
             include_same_supplier=include_same_supplier,
@@ -371,3 +489,15 @@ def find_cross_supplier_duplicates(
             if key not in merged or h.hamming < merged[key].hamming:
                 merged[key] = h
     return sorted(merged.values(), key=lambda h: (h.hamming, h.product_a, h.product_b))
+
+
+def free_positive_pairs(max_hamming: int = DEFAULT_MAX_HAMMING, **kwargs) -> list[PairHit]:
+    """Cross-supplier photo matches usable as positive labels.
+
+    Same as :func:`find_cross_supplier_duplicates` with flat-background and
+    generic images excluded (visual check in
+    docs/evidencia/2026-09-24-image-hashes.md §7).
+    """
+    kwargs.setdefault("exclude_low_information", True)
+    kwargs.setdefault("exclude_generic", True)
+    return find_cross_supplier_duplicates(max_hamming, **kwargs)
