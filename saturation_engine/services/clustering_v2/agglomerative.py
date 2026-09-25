@@ -293,6 +293,8 @@ def attach_same_supplier_variants(
         labels[s] = t
         grown[t] += 1
         info[s] = ("attach", float(f))
+        if vetoed:  # later attaches to t must also respect a veto against s (review 2, H-192)
+            members_of.setdefault(t, []).append(s)
 
     # --- 2) group the remaining same-supplier singletons ------------------------
     counts2 = np.bincount(labels, minlength=len(counts))

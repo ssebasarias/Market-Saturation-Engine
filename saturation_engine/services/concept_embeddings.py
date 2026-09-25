@@ -4,7 +4,10 @@ Used by ``canonicalize_concepts`` (concept strings) and ``propagate_concepts``
 (product titles). Vectors are L2-normalised float32, so cosine = dot product.
 The cache key is ``sha1(text)``: any product with the same title reuses the
 vector, and a changed title is simply a new key. Files:
-``<name>.npy`` (N x D matrix) + ``<name>.keys.json`` (row -> sha1).
+``<name>.npy`` (N x D matrix) + ``<name>.keys.json`` (``{"model", "matrix_sha1", "keys"}``:
+row -> sha1; the legacy plain key list is still read). Both files are replaced atomically
+and the keys file carries a checksum of the matrix it describes, so two runs saving the same
+cache can never leave one run's keys over the other's vectors (review 2, H-185).
 """
 
 from __future__ import annotations
@@ -90,20 +93,30 @@ def text_key(text: str) -> str:
 
 
 class EmbeddingCache:
-    """sha1(text) -> normalised vector, persisted as ``.npy`` + ``.keys.json``."""
+    """sha1(text) -> normalised vector, persisted as ``.npy`` + ``.keys.json`` (per model)."""
 
-    def __init__(self, path: str | Path):
+    def __init__(self, path: str | Path, model: str | None = None):
         self.path = Path(path)
         self.keys_path = self.path.with_suffix(".keys.json")
+        self.model = model
         self._index: dict[str, int] = {}
         self._matrix: np.ndarray | None = None
         self._dirty = False
         if self.path.exists() and self.keys_path.exists():
-            keys = json.loads(self.keys_path.read_text(encoding="utf-8"))
-            matrix = np.load(self.path)
-            if len(keys) == matrix.shape[0]:
+            meta = json.loads(self.keys_path.read_text(encoding="utf-8"))
+            if isinstance(meta, list):  # legacy format: no model, no checksum
+                keys, digest, cached_model = meta, None, None
+            else:
+                keys, digest, cached_model = meta.get("keys") or [], meta.get("matrix_sha1"), meta.get("model")
+            matrix = np.load(self.path).astype(np.float32, copy=False)
+            usable = len(keys) == matrix.shape[0]
+            if usable and digest is not None:
+                usable = _matrix_digest(matrix) == digest  # keys written by another run's save
+            if usable and model and cached_model and cached_model != model:
+                usable = False  # vectors of another embedding model
+            if usable:
                 self._index = {k: i for i, k in enumerate(keys)}
-                self._matrix = matrix.astype(np.float32, copy=False)
+                self._matrix = matrix
 
     def __len__(self) -> int:
         return len(self._index)
@@ -131,6 +144,17 @@ class EmbeddingCache:
             return
         self.path.parent.mkdir(parents=True, exist_ok=True)
         ordered = sorted(self._index.items(), key=lambda kv: kv[1])
-        np.save(self.path, self._matrix)
-        self.keys_path.write_text(json.dumps([k for k, _ in ordered]), encoding="utf-8")
+        meta = {"model": self.model, "matrix_sha1": _matrix_digest(self._matrix), "keys": [k for k, _ in ordered]}
+        tag = f".tmp-{os.getpid()}-{time.monotonic_ns()}"
+        tmp_matrix = self.path.with_name(self.path.name + tag)
+        tmp_keys = self.keys_path.with_name(self.keys_path.name + tag)
+        with open(tmp_matrix, "wb") as fh:
+            np.save(fh, self._matrix)
+        tmp_keys.write_text(json.dumps(meta), encoding="utf-8")
+        os.replace(tmp_matrix, self.path)
+        os.replace(tmp_keys, self.keys_path)
         self._dirty = False
+
+
+def _matrix_digest(matrix: np.ndarray) -> str:
+    return hashlib.sha1(np.ascontiguousarray(matrix, dtype=np.float32).tobytes()).hexdigest()

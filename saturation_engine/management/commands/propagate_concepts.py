@@ -22,6 +22,7 @@ from collections import Counter
 from django.core.management.base import BaseCommand
 from django.db import transaction
 from django.db.models import Count, Q
+from django.utils import timezone
 
 from saturation_engine.models import Concept, Product, ProductConcept
 from saturation_engine.services.concept_embeddings import (
@@ -98,7 +99,7 @@ class Command(BaseCommand):
             return
 
         embedder = make_embedder(opts["embed_model"], opts["embed_batch"])
-        cache = EmbeddingCache(opts["cache"])
+        cache = EmbeddingCache(opts["cache"], model=opts["embed_model"])
         seed_titles = [_title_text(t) for _, _, t in seeds]
         seed_labels = [key for _, key, _ in seeds]
         seed_vecs = cache.get_matrix(seed_titles, embedder)
@@ -166,31 +167,41 @@ class Command(BaseCommand):
             )
         )
         touched = set()
+        kept = 0
+        knn = ProductConcept.Source.PROPAGATED_KNN
         with transaction.atomic():
             for (pid, _title), vote in assigned:
                 donor = cards[seeds[vote.best_index][0]]
-                ProductConcept.objects.update_or_create(
-                    product_id=pid,
-                    defaults={
-                        **{f: getattr(donor, f) for f in COPY_FIELDS},
-                        "dominio_uso": vote.label.split("|", 1)[0],
-                        "concepto": names.get(vote.label, donor.concepto),
-                        "atributos_variante": {},
-                        "marca_modelo": None,
-                        "source": ProductConcept.Source.PROPAGATED_KNN,
-                        "model": opts["embed_model"],
-                        "prompt_version": KNN_PROMPT_VERSION,
-                        "concept_key_id": vote.label,
-                        "raw_json": {
-                            "best_neighbor": donor.product_id,
-                            "best_sim": round(vote.best_sim, 4),
-                            "agreement": round(vote.agreement, 3),
-                            "n_neighbors": vote.n_neighbors,
-                            "neighbors": [[seeds[j][0], round(s, 4), seeds[j][1]] for j, s in vote.neighbors],
-                            "params": {k: opts[k] for k in ("min_sim", "min_agreement", "k", "floor")},
-                        },
+                fields = {
+                    **{f: getattr(donor, f) for f in COPY_FIELDS},
+                    "dominio_uso": vote.label.split("|", 1)[0],
+                    "concepto": names.get(vote.label, donor.concepto),
+                    "atributos_variante": {},
+                    "marca_modelo": None,
+                    "source": ProductConcept.Source.PROPAGATED_KNN,
+                    "model": opts["embed_model"],
+                    "prompt_version": KNN_PROMPT_VERSION,
+                    "concept_key_id": vote.label,
+                    "raw_json": {
+                        "best_neighbor": donor.product_id,
+                        "best_sim": round(vote.best_sim, 4),
+                        "agreement": round(vote.agreement, 3),
+                        "n_neighbors": vote.n_neighbors,
+                        "neighbors": [[seeds[j][0], round(s, 4), seeds[j][1]] for j, s in vote.neighbors],
+                        "params": {k: opts[k] for k in ("min_sim", "min_agreement", "k", "floor")},
                     },
-                )
+                }
+                # Only a product without a card, or with a kNN card (--replace-knn), is written. The
+                # targets were chosen before minutes of embedding: a card that extract_concepts stored
+                # meanwhile (LLM / title) must survive, not be replaced by a kNN copy (review 2, H-184).
+                # Conditional UPDATE + INSERT ... ON CONFLICT DO NOTHING: no check-then-write window.
+                if ProductConcept.objects.filter(product_id=pid, source=knn).update(**fields, updated_at=timezone.now()):
+                    touched.add(vote.label)
+                    continue
+                if ProductConcept.objects.filter(product_id=pid).exists():
+                    kept += 1
+                    continue
+                ProductConcept.objects.bulk_create([ProductConcept(product_id=pid, **fields)], ignore_conflicts=True)
                 touched.add(vote.label)
             counts = dict(
                 ProductConcept.objects.filter(concept_key__in=touched)
@@ -199,6 +210,8 @@ class Command(BaseCommand):
             )
             for key, n in counts.items():
                 Concept.objects.filter(concept_key=key).update(n_products=n)
+        if kept:
+            self.stdout.write(f"[propagate] {kept} objetivos recibieron una ficha LLM/título durante la corrida: se conservan")
 
     def _evaluate(self, seeds, seed_vecs, seed_labels, opts) -> None:
         keys = [dedup_key(t) for _, _, t in seeds]

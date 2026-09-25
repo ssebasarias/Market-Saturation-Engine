@@ -852,6 +852,12 @@ Formato: **ID · Fecha · Título** → Contexto / Opciones / Decisión / Eviden
 - **Propuesta:**
   1. **UI:** distinguir «verificado por el juez» de «verificado por el scorer». El dato ya está en
      `winners_v2.breakdown.pending.gray_scored` (> 0 y `gray_judged` = 0).
+     **Implementado** (2026-09-25, agente-revision2, rama `fix/review-2`): campo `verification_basis`
+     (`judge` / `scorer` / `mixed` / `none`) en `/api/v2/winners/` (tarjetas y filtro `?basis=`) y en
+     `/api/v2/clusters/{id}/` (`winner_detail` y `winner` de los resúmenes); insignias «verificado (juez)» /
+     «verificado (scorer)» y filtro «Resueltos por» en la UI. `verification_status` no cambia. En `cv2.2`, candidatos
+     VERIFIED: 1 `judge`, 1,455 `scorer`, 4,321 `none`. Docs: [ui-v2.md](../ui-v2.md) (`GET /api/v2/winners/`),
+     [winners-v2.md](../winners-v2.md) §3.
   2. **Revisión humana**, antes de tomar como definitivos los +3,534 candidatos:
      - los 133 pares `SCORER_ACCEPT`, que son baratos, y los 39 fusionados primero;
      - una muestra aleatoria de `SCORER_REJECT` que tocan el top-1,000;
@@ -861,4 +867,82 @@ Formato: **ID · Fecha · Título** → Contexto / Opciones / Decisión / Eviden
   4. **Juez:** ordenar la cola por `p_same × proveedores nuevos` de un clúster con ≤ 2 proveedores, en lugar de
      `fused` (D-145 (3)). La cola por candidato ya existe en `winners-v2/cola-juez-cv2.2.csv`.
   5. **Paso de variantes:** revisar por qué D-063 dejó separados «pin de uñas» y «pin uñas» (mismo proveedor, H-176).
+- **Estado:** punto 1 implementado (`fix/review-2`); puntos 2–5, propuesta; decide el orquestador.
+
+<!-- agente-revision2: D-160 … D-165 (revisión de código 2). Evidencia: docs/evidencia/2026-09-25-code-review-2.md -->
+
+## D-160 · 2026-09-25 · Salida de consola: UTF-8 y búfer por líneas en `manage.py` y en los scripts
+- **Contexto:** H-180 y H-181. Amplía D-124.
+- **Decisión:**
+  - `saturation_engine/console.utf8_stdio()` reconfigura stdout/stderr a UTF-8 cuando no lo son y, si no son una
+    terminal, les pone búfer por líneas;
+  - lo llama `manage.py` y todo script de `scripts/` que imprima símbolos o títulos, como primera línea de `main()`;
+  - un log de una corrida en segundo plano debe mostrar el progreso mientras corre. Para procesos ya lanzados,
+    `PYTHONUNBUFFERED=1`.
+- **Evidencia:** [revisión 2 §H-180, §H-181](../evidencia/2026-09-25-code-review-2.md).
+- **Estado:** vigente en `fix/review-2`.
+
+## D-161 · 2026-09-25 · Escrituras concurrentes de concepto: sin pisar fichas y sin cachés mezcladas
+- **Contexto:** H-184 y H-185. `extract_concepts`, `canonicalize_concepts` y `propagate_concepts` pueden coincidir
+  en el tiempo, porque las cadenas se lanzan en segundo plano.
+- **Decisión:**
+  - `propagate_concepts` escribe solo donde no hay ficha (`INSERT … ON CONFLICT DO NOTHING`) o donde hay una ficha
+    kNN (`UPDATE` condicionado a la fuente). Nunca reemplaza una ficha LLM o de título;
+  - `EmbeddingCache` se escribe de forma atómica (`os.replace`) y el archivo de claves guarda el modelo y el SHA-1 de
+    la matriz. Si algo no cuadra, se recalcula en vez de servir vectores ajenos.
+- **Estado:** vigente en `fix/review-2`.
+
+## D-162 · 2026-09-25 · Respuestas de LLM por lotes: `n` solo si es una numeración 1..k única
+- **Contexto:** H-183. Es la misma regla que H-121 para el juez por lista.
+- **Decisión:**
+  - la posición declarada por el modelo (`n`) se usa solo si es una numeración única 1..k;
+  - una numeración 0..k-1 se desplaza en uno;
+  - en cualquier otro caso manda la posición, que fija la gramática (`minItems = maxItems = k`).
+
+  Aplica a la extracción de concepto por lotes (`items_by_position`) y a todo lote nuevo. No se toca el esquema
+  enviado a Ollama: `minimum`/`maximum` en enteros puede no estar soportado.
+- **Estado:** vigente en `fix/review-2`.
+
+## D-163 · 2026-09-25 · La `q` de ganadores debe seguir la política de confianza del juez del clusterizador — **propuesta**
+- **Contexto:** H-188. La `q` por tramo usa hoy:
+  - los DIFFERENT débiles del build;
+  - los `pair_judgments` de cualquier modelo o prompt, incluidos gemma3:4b, visión y pj-v1/pjl-v1;
+  - la mayoría entre modelos, con los empates resueltos como SAME.
+
+  ARBITER_V1/D-015 no aceptan esos veredictos para decidir.
+- **Propuesta:**
+  - para `q` (`judged_samples`), usar solo `trusted_models`/`trusted_prompt_versions` de ARBITER_V1;
+  - decidir y documentar si los `JUDGE_WEAK_DIFFERENT` cuentan. Contarlos es compatible con la corrección por
+    sensibilidad de D-074;
+  - la cola `winners` (`_judged_keys`) debería excluir pares con el mismo criterio.
+- **Impacto medido** (solo lectura), candidatos de `cv2.1` (wv2.2):
+
+  | veredictos usados para `q` | candidatos |
+  |---|---|
+  | actual | 13,427 |
+  | solo los del build | 12,533 |
+  | solo decisivos | 10,995 |
+
+  En `cv2.2` (wv2.3, `q = p_same`) no cambia: 16,961.
 - **Estado:** propuesta; decide el orquestador.
+
+## D-164 · 2026-09-25 · Procedencia de `pair_scores` y re-puntuado tras cada rebuild de pares — **propuesta** (la parte del runbook es vigente)
+- **Contexto:** H-190.
+- **Decisión:**
+  - **Vigente.** El runbook re-puntúa (`score_candidate_pairs --version ps1`) tras cada
+    `build_candidate_pairs --rebuild` y tras `train_pair_scorer --force`.
+  - **Propuesta, con migración.**
+    - Añadir `pairs_build` (el `build_version` de `candidate_pairs`) y `model_sha1` (el SHA-1 de `model.txt` +
+      `scoring.json`) a `pair_scores`.
+    - `load_pair_scores` y `attach_pair_scores` rechazarían filas de otro build de pares o de otro modelo, igual que
+      ya hacen con `features_version` (D-145 (5)).
+- **Estado:** runbook vigente; columnas, propuesta.
+
+## D-165 · 2026-09-25 · «sin identificar» y el dominio de respaldo nunca son concepto para el clustering
+- **Contexto:** H-182. `canonicalize_concepts` ya los deja sin `concept_key`, pero `load_concepts` les rearmaba una
+  clave común por dominio y las familias los juntaban.
+- **Decisión:** `load_concepts` omite las fichas sin `concept_key` cuyo concepto es «sin identificar» o cuyo
+  dominio es `no_clasificado`. Esos productos se tratan como si no tuvieran ficha.
+- **Acción pendiente:** reconstruir `cv2.2` (`--judge-cache-only --rebuild`) y volver a puntuar sus ganadores para
+  quitar sus 12 familias «sin identificar».
+- **Estado:** vigente en `fix/review-2`.

@@ -11,10 +11,14 @@ from __future__ import annotations
 
 import argparse
 import csv
+import sys
 from collections import Counter, defaultdict
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
+from saturation_engine.console import utf8_stdio  # noqa: E402
+
 SENTINEL = "sin identificar"
 
 
@@ -75,6 +79,7 @@ def score(run: dict[str, dict], gold: dict[str, dict]) -> dict:
 
 
 def main() -> None:
+    utf8_stdio()  # prints product titles (emojis): cp1252 when redirected (H-181)
     parser = argparse.ArgumentParser()
     parser.add_argument("runs", nargs="+")
     parser.add_argument("--gold", default=str(ROOT / "docs/evidencia/concept-v2/gold_agente.csv"))

@@ -84,7 +84,7 @@ class Command(BaseCommand):
         la, lb = opts["label_a"], opts["label_b"]
 
         embedder = make_embedder(opts["embed_model"])
-        cache = EmbeddingCache(opts["cache"])
+        cache = EmbeddingCache(opts["cache"], model=opts["embed_model"])
         va = cache.get_matrix([run_a[p]["concepto"] or "(vacío)" for p in common], embedder)
         vb = cache.get_matrix([run_b[p]["concepto"] or "(vacío)" for p in common], embedder)
         cache.save()

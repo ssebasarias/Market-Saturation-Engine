@@ -364,3 +364,21 @@ def test_result_to_row_is_json_serialisable():
 @pytest.mark.parametrize("title", ["", None])
 def test_format_product_handles_empty_title(title):
     assert "Título:" in ce.format_product(ce.ProductInput(1, title, None, [], "", ""))
+
+
+@pytest.mark.parametrize("numbers", [(0, 1, 2), (1, 1, 1), (7, 8, 9), (3, 2, 1)])
+def test_extract_batch_never_shifts_answers_between_products(numbers):
+    """Review 2 (H-183): with ``n = 0..k-1`` (distinct, so the positional fallback never ran)
+    product 1 got product 2's card, product 2 got product 3's, silently (batch_fallback False).
+    Same rule as the listwise judge (H-121): ``n`` counts only as a unique 1..k (or 0..k-1)
+    numbering; anything else falls back to the position, which the grammar fixes."""
+    products = [ce.ProductInput(i, f"producto {i}", 1000, [], "", "") for i in (1, 2, 3)]
+    names = {1: "peluche de juguete", 2: "cobija termica", 3: "lampara de noche"}
+    order = (3, 2, 1) if numbers == (3, 2, 1) else (1, 2, 3)  # (3,2,1): the model answered in reverse
+    items = [dict(_answer(concepto=names[pid]), n=n) for pid, n in zip(order, numbers)]
+    session = FakeSession([_chat_reply(json.dumps({"items": items}), eval_count=300)])
+    ex = ce.ConceptExtractor(model="m", base_url="http://x", session=session)
+    results = ex.extract_batch(products)
+    assert [r.concepto for r in results] == [names[1], names[2], names[3]]
+    assert all(r.stats["batch_fallback"] is False for r in results)
+    assert len(session.calls) == 1

@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from collections import defaultdict
 
-from django.db.models import Count, Q
+from django.db.models import Count, F, Q
 from django.shortcuts import get_object_or_404
 from rest_framework.response import Response
 from rest_framework.views import APIView
@@ -66,7 +66,12 @@ class ClusterV2DetailView(APIView):
         members.sort(key=lambda x: (str(x["supplier"]).lower(), x["price"] or 0))
 
         parent = cluster_summaries([cluster.parent], ot)[0] if cluster.parent_id else None
-        children_qs = ClusterV2.objects.filter(parent=cluster)
+        # Ordered in SQL like _children_order BEFORE the slice: an unordered [:200] could leave a
+        # candidate child of a large family out of the drawer (review 2, H-186).
+        children_qs = ClusterV2.objects.filter(parent=cluster).order_by(
+            F("winner__is_candidate").desc(nulls_last=True), F("winner__rank").asc(nulls_last=True),
+            F("winner__winner_score").desc(nulls_last=True), "n_suppliers", "cluster_id",
+        )
         n_children = children_qs.count()
         children = sorted(
             cluster_summaries(list(children_qs[:MAX_CHILDREN_DETAIL]), ot), key=_children_order

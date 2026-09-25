@@ -121,6 +121,10 @@ export default function PairReview() {
 
   queueRef.current = queue
   const pair = queue[0]
+  // The error view replaces the pair view: while it is shown, the shortcuts must not label or
+  // skip queue[0], a pair the owner cannot see (review 2, H-187; same class as H-133).
+  const errRef = useRef(null)
+  errRef.current = err
 
   const flash = (kind, text) => {
     setToast({ kind, text })
@@ -175,7 +179,7 @@ export default function PairReview() {
 
   const label = useCallback((code) => {
     const p = queueRef.current[0]
-    if (!p) return
+    if (!p || errRef.current) return
     doneRef.current.add(p.key)
     advance()
     setSession((n) => n + 1)
@@ -193,7 +197,7 @@ export default function PairReview() {
 
   const skip = useCallback(() => {
     const p = queueRef.current[0]
-    if (!p) return
+    if (!p || errRef.current) return
     doneRef.current.add(p.key)
     advance()
   }, [])
@@ -201,7 +205,7 @@ export default function PairReview() {
   useEffect(() => {
     const onKey = (e) => {
       // Holding a key auto-repeats: without this, one press labelled several pairs unseen (H-133).
-      if (e.repeat) return
+      if (e.repeat || errRef.current) return
       const tag = (e.target.tagName || '').toLowerCase()
       if (tag === 'input' || tag === 'textarea' || tag === 'select' || e.ctrlKey || e.metaKey || e.altKey) return
       const l = LABELS.find((x) => x.key === e.key)

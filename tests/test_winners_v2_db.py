@@ -325,6 +325,20 @@ def test_family_supplier_count_in_breakdown(build):
     assert r["C"].breakdown["family"] is None
 
 
+def test_decisions_of_another_build_are_used_only_with_a_warning(build):
+    """Review 2 (H-189): a build without pair_decisions of its own was scored with the latest other
+    build's decisions without any notice; a crash of build_clusters_v2 between writing the clusters
+    and the decisions would then mix two builds silently."""
+    _pair_decisions([(2, 20, "GRAY", "GRAY", "GRAY_VISUAL", None)], build="otro-build")
+    msgs: list[str] = []
+    data = load_build(BUILD, prior_source="title_core", progress=msgs.append)
+    assert data.source == SOURCE_DECISIONS and data.source_build == "otro-build"
+    assert any("WARNING" in m and "otro-build" in m for m in msgs), msgs
+    msgs.clear()
+    load_build(BUILD, decisions_build="otro-build", prior_source="title_core", progress=msgs.append)
+    assert not any("WARNING" in m and "otro-build" in m for m in msgs)  # asked for explicitly
+
+
 # --------------------------------------------------------------------------- pair scores (D-148)
 def _scores(rows, version="ps1", features="psf-v1"):
     from django.utils import timezone

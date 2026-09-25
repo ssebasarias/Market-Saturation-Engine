@@ -47,9 +47,12 @@ class OverviewV2View(APIView):
         by_status = {c: 0 for c, _ in WinnerV2.STATUS_CHOICES}
         cand_status = {c: 0 for c, _ in WinnerV2.STATUS_CHOICES}
         for r in winners.values("verification_status", "is_candidate").annotate(n=Count("id")):
-            by_status[r["verification_status"]] += r["n"]
+            # .get: a status outside STATUS_CHOICES (another branch, an older scorer) is counted,
+            # not a KeyError that turns the whole overview into a 500 (review 2, H-186)
+            st = r["verification_status"]
+            by_status[st] = by_status.get(st, 0) + r["n"]
             if r["is_candidate"]:
-                cand_status[r["verification_status"]] += r["n"]
+                cand_status[st] = cand_status.get(st, 0) + r["n"]
 
         dominios = list(
             product_clusters.exclude(dominio_uso=None)

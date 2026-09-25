@@ -55,6 +55,8 @@
 .v2-badge.tier-MEDIUM { color: var(--amber); border-color: rgba(245,158,11,.45); background: rgba(245,158,11,.1); }
 .v2-badge.tier-HIGH, .v2-badge.tier-SATURATED { color: var(--rose); border-color: rgba(244,63,94,.45); background: rgba(244,63,94,.1); }
 .v2-badge.st-VERIFIED { color: var(--primary); border-color: rgba(16,185,129,.45); }
+/* verified by the calibrated scorer alone (D-149 (1)): weaker than a judge verdict */
+.v2-badge.st-VERIFIED.basis-scorer { color: var(--amber); border-color: rgba(245,158,11,.45); border-style: dashed; }
 .v2-badge.st-UNVERIFIED { color: var(--text-dim); }
 .v2-badge.st-PENDING { color: var(--amber); border-color: rgba(245,158,11,.45); }
 .v2-badge.st-REJECTED { color: var(--rose); border-color: rgba(244,63,94,.45); }

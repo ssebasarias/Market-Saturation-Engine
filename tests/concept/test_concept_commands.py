@@ -340,3 +340,25 @@ def test_compare_concepts_agreement_and_review_sheet(fake_embed, tmp_path):
     rows = list(csv.DictReader(out_csv.open(encoding="utf-8-sig")))
     assert rows[0]["qwen3_dominio_uso"] == "juguetes_juegos" and "gemma3_concepto" in rows[0]
     assert {r["acuerdo_dominio"] for r in rows} == {"si", "no"}
+
+
+def test_propagate_never_overwrites_a_card_written_while_it_ran(fake_embed, tmp_path, monkeypatch):
+    """Review 2 (H-184): targets are chosen, then embedded for minutes; an LLM card stored for a
+    target by a concurrent ``extract_concepts`` was replaced by a PROPAGATED_KNN copy."""
+    from saturation_engine.management.commands import propagate_concepts
+
+    _seed_cards()
+    _run("canonicalize_concepts", "--cache", str(tmp_path / "c.npy"), "--threshold", "0.60")
+    _mk(20, "Peluche oso de juguete grande")  # a propagate target (near-duplicate of seeds 10/11)
+
+    class RacingEmbedder(FakeEmbedder):
+        def embed(self, texts):
+            if any("grande" in t for t in texts):  # the target batch: extraction lands meanwhile
+                ProductConcept.objects.create(product_id=20, dominio_uso="mascotas", concepto="cama para perro",
+                                              source="LLM", model="qwen3:8b", prompt_version="concept-v2.4")
+            return super().embed(texts)
+
+    monkeypatch.setattr(propagate_concepts, "make_embedder", lambda *a, **k: RacingEmbedder())
+    out = _run("propagate_concepts", "--cache", str(tmp_path / "t.npy"), "--min-sim", "0.80", "--floor", "0.5")
+    card = ProductConcept.objects.get(product_id=20)
+    assert card.source == "LLM" and card.concepto == "cama para perro", out

@@ -39,6 +39,7 @@ class MemberSerializer(ProductBriefSerializer):
 class WinnerMiniSerializer(serializers.Serializer):
     winner_id = serializers.IntegerField()
     verification_status = serializers.CharField()
+    verification_basis = serializers.CharField(allow_null=True)  # judge / scorer / mixed / none (D-149 (1))
     winner_score = serializers.FloatField()
     p_low_saturation = serializers.FloatField(allow_null=True)
     s_upper90 = serializers.FloatField(allow_null=True)
@@ -85,6 +86,7 @@ class WinnerCardSerializer(serializers.Serializer):
     p_low_saturation = serializers.FloatField(allow_null=True)
     s_upper90 = serializers.FloatField(allow_null=True)
     verification_status = serializers.CharField()
+    verification_basis = serializers.CharField(allow_null=True)  # judge / scorer / mixed / none (D-149 (1))
     price_min = serializers.FloatField(allow_null=True)
     price_median = serializers.FloatField(allow_null=True)
     price_max = serializers.FloatField(allow_null=True)

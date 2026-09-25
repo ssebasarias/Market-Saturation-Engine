@@ -333,3 +333,53 @@ def test_scorer_ignores_rows_of_other_features_and_judge_keeps_precedence(world)
     assert (d.band[k], d.reason[k], d.band_source[k], bool(d.veto[k])) == ("REJECT", "JUDGE_DIFFERENT", "JUDGE", True)
     assert d.p_same[k] == pytest.approx(0.99)
     assert res.summary["scorer"]["applied"]["gray_before"] == 0
+
+
+@pytest.mark.django_db
+def test_placeholder_concepts_never_group_families():
+    """Review 2 (H-182): canonicalize leaves 'sin identificar' (and the fallback domain) without a
+    concept_key, but load_concepts rebuilt a key 'dominio:sin identificar' for them, so every
+    unidentified product of a domain was forced into ONE family (cv2.2: 12 such families, the
+    largest with 23 unrelated listings: ankle braces, 'Deportivo Amparo', 'PUMA'...)."""
+    import numpy as np
+
+    from saturation_engine.models import Concept, Product, ProductConcept
+    from saturation_engine.services.clustering_v2.data import load_concepts
+    from saturation_engine.services.concept_extractor import CONCEPTO_SIN_IDENTIFICAR
+    from saturation_engine.services.concept_taxonomy import DOMINIO_FALLBACK
+
+    for pid in (9001, 9002, 9003, 9004, 9005):
+        Product.objects.create(product_id=pid, title=f"p{pid}")
+    Concept.objects.create(concept_key="ropa_calzado|tobillera", dominio_uso="ropa_calzado",
+                           nombre_canonico="tobillera")
+    rows = [(9001, "ropa_calzado", CONCEPTO_SIN_IDENTIFICAR, None), (9002, "ropa_calzado", "Sin identificar", None),
+            (9003, DOMINIO_FALLBACK, "algo", None), (9004, "ropa_calzado", "tobillera", "ropa_calzado|tobillera"),
+            (9005, "ropa_calzado", "zapato deportivo", None)]
+    for pid, dom, conc, key in rows:
+        ProductConcept.objects.create(product_id=pid, dominio_uso=dom, concepto=conc, source="LLM", concept_key_id=key)
+    got = load_concepts(np.array([9001, 9002, 9003, 9004, 9005]))
+    assert set(got) == {9004, 9005}
+    assert got[9004].key == "ropa_calzado|tobillera"
+    assert got[9005].key == "ropa_calzado:zapato deportivo"  # a real, not yet canonicalised concept still groups
+
+
+@pytest.mark.django_db
+def test_rebuild_reports_the_winners_it_cascades(world):
+    """Review 2 (H-194): WinnerV2.cluster cascades, so --rebuild silently deleted the build's
+    winners_v2 rows and counted them as 'clusters'; the pre-check did not mention them."""
+    from saturation_engine.models import ClusterV2, WinnerV2
+    from saturation_engine.services.clustering_v2 import persist
+
+    _run("--build", "t3", "--no-judge")
+    product = ClusterV2.objects.filter(build_version="t3", level="PRODUCT")
+    n_clusters = ClusterV2.objects.filter(build_version="t3").count()
+    for c in product[:2]:
+        WinnerV2.objects.create(cluster=c, n_suppliers=1, winner_score=0.5, verification_status="VERIFIED",
+                                build_version="t3")
+    assert persist.build_rows_exist("t3")["winners_v2"] == 2
+    with pytest.raises(CommandError, match="winners_v2"):
+        _run("--build", "t3", "--no-judge")
+    text = _run("--build", "t3", "--no-judge", "--rebuild")
+    assert "score_winners_v2" in text and "'winners_v2': 2" in text, text[-800:]
+    assert f"'clusters': {n_clusters}" in text  # no longer inflated by the cascade
+    assert not WinnerV2.objects.filter(build_version="t3").exists()

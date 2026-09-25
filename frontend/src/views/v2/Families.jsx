@@ -44,7 +44,7 @@ function ProductRow({ c, open, toggle, onDetail, cache, setCache }) {
         <span className="v2-muted v2-nowrap">{fmtN(c.n_suppliers)} prov. · {fmtN(c.n_listings)} list.</span>
         <span className="v2-nowrap">{priceRange(c.price_min, c.price_max)}</span>
         {c.winner?.is_candidate && <CandidateBadge rank={c.winner.rank} />}
-        {showStatus(c.winner, c.n_suppliers) && <StatusBadge status={c.winner.verification_status} />}
+        {showStatus(c.winner, c.n_suppliers) && <StatusBadge status={c.winner.verification_status} basis={c.winner.verification_basis} />}
         <button className="v2-icon-btn" title="Ver detalle y evidencia" onClick={(e) => { e.stopPropagation(); onDetail(c.cluster_id) }}><Eye size={15} /></button>
       </div>
       {open && <Listings clusterId={c.cluster_id} cache={cache} setCache={setCache} />}

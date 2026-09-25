@@ -2,14 +2,24 @@
 
 from __future__ import annotations
 
-from django.db.models import F, Q
+from django.db.models import F, IntegerField, Q, Value
+from django.db.models.fields.json import KeyTextTransform, KeyTransform
+from django.db.models.functions import Cast, Coalesce
 from rest_framework.response import Response
 from rest_framework.views import APIView
 
 from saturation_engine._compat.permissions import IsAdminRole
 from saturation_engine.models import WinnerV2
 
-from .builders import V2Pagination, winner_cards
+from .builders import (
+    BASIS_JUDGE,
+    BASIS_MIXED,
+    BASIS_NONE,
+    BASIS_SCORER,
+    VERIFICATION_BASES,
+    V2Pagination,
+    winner_cards,
+)
 from .common import (
     TIER_ORDER,
     OptionalTables,
@@ -48,6 +58,25 @@ def _tier_q(tiers: list[str]) -> Q:
         if hi is not None:
             rng &= Q(cluster__n_suppliers__lte=hi)
         q |= rng
+    return q
+
+
+def _pending_count(key: str):
+    """``breakdown.pending.<key>`` as an integer (0 when absent: builds scored before wv2.3)."""
+    return Coalesce(Cast(KeyTextTransform(key, KeyTransform("pending", "breakdown")), IntegerField()), Value(0))
+
+
+def _basis_q(bases: list[str]) -> Q:
+    """``?basis=`` on the same counts as ``builders.verification_basis`` (D-149 (1))."""
+    by_basis = {
+        BASIS_JUDGE: Q(basis_judged__gt=0, basis_scored=0),
+        BASIS_SCORER: Q(basis_judged=0, basis_scored__gt=0),
+        BASIS_MIXED: Q(basis_judged__gt=0, basis_scored__gt=0),
+        BASIS_NONE: Q(basis_judged=0, basis_scored=0),
+    }
+    q = Q(pk__in=[])
+    for b in bases:
+        q |= by_basis[b]
     return q
 
 
@@ -108,6 +137,14 @@ class WinnersV2View(APIView):
                 qs = qs.filter(p_low_saturation__gte=min_p)
             except ValueError:
                 errors["min_p"] = "Debe ser un número entre 0 y 1."
+
+        bases = [b.lower() for b in split_param(params.get("basis"))]
+        bad = [b for b in bases if b not in VERIFICATION_BASES]
+        if bad:
+            errors["basis"] = f"Valores inválidos {bad}; use {list(VERIFICATION_BASES)}."
+        elif bases:
+            qs = qs.annotate(basis_judged=_pending_count("gray_judged"),
+                             basis_scored=_pending_count("gray_scored")).filter(_basis_q(bases))
 
         candidate = (params.get("candidate") or "").strip().lower()
         if candidate in ("1", "true", "yes"):

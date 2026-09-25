@@ -863,3 +863,86 @@ class CsrfSessionTests(V2Base):
             r = client.post(url, body, format="json", HTTP_X_CSRFTOKEN=secret, **ui)
         assert r.status_code == 201, r.content
         assert PairLabel.objects.count() == 1
+
+
+# ── review 2: robustness of the v2 API (H-186) ────────────────────────────────
+@pytest.mark.django_db
+class Review2ApiRobustnessTests(V2Base):
+    def test_overview_tolerates_a_status_outside_the_choices(self):
+        # a status written by another branch / an older scorer must not turn the overview into a 500
+        WinnerV2.objects.filter(pk=self.w_f9.pk).update(verification_status="LEGACY")
+        r = self.client.get("/api/v2/overview/")
+        assert r.status_code == 200, r.content[:300]
+        assert r.json()["winners"]["by_status"]["LEGACY"] == 1
+
+    def test_concept_search_treats_like_wildcards_literally(self):
+        from saturation_engine.views.v2.common import OptionalTables, concept_keys_matching
+
+        self.enterContext(concept_tables([("mascotas/aseo", "Aseo de mascotas"), ("hogar/100pct", "Algodón 100%")],
+                                         []))
+        ot = OptionalTables()
+        assert concept_keys_matching(ot, "_") == []  # '_' matched every name
+        assert concept_keys_matching(ot, "%") == ["hogar/100pct"]  # only the name holding a literal '%'
+        assert concept_keys_matching(ot, "aseo") == ["mascotas/aseo"]
+
+    def test_verification_log_drops_entries_that_are_not_objects(self):
+        # the drawer's LogEntry reads e.verdict: a null entry blanked the whole UI (no ErrorBoundary)
+        WinnerV2.objects.filter(pk=self.w_brush.pk).update(
+            verification_log=[None, "texto", {"step": "result", "status": "VERIFIED"}])
+        d = self.client.get(f"/api/v2/clusters/{self.c_brush.pk}/").json()
+        assert d["winner_detail"]["verification_log"] == [{"step": "result", "status": "VERIFIED"}]
+        WinnerV2.objects.filter(pk=self.w_brush.pk).update(verification_log={"step": "result"})
+        d = self.client.get(f"/api/v2/clusters/{self.c_brush.pk}/").json()
+        assert d["winner_detail"]["verification_log"] == [{"step": "result"}]
+
+    def test_family_detail_keeps_candidates_when_children_are_truncated(self):
+        from saturation_engine.views.v2 import clusters as clusters_view
+
+        fam = mk_cluster(ClusterV2.LEVEL_FAMILY, "Familia grande", [self.P[7], self.P[8]])
+        plain = mk_cluster(ClusterV2.LEVEL_PRODUCT, "Sin puntuar", [self.P[7]], parent=fam)  # lower id
+        cand = mk_cluster(ClusterV2.LEVEL_PRODUCT, "Candidato", [self.P[8]], parent=fam)
+        mk_winner(cand, "VERIFIED", 0.95, 0.9, 7)
+        with mock.patch.object(clusters_view, "MAX_CHILDREN_DETAIL", 1):
+            d = self.client.get(f"/api/v2/clusters/{fam.pk}/").json()
+        assert d["n_children"] == 2
+        assert [c["cluster_id"] for c in d["children"]] == [cand.pk], f"sliced before ordering; plain={plain.pk}"
+
+
+# ── D-149 (1): verified by the judge or by the scorer ─────────────────────────
+@pytest.mark.django_db
+class VerificationBasisTests(V2Base):
+    def setUp(self):
+        super().setUp()
+        pend = {"gray_pairs": 3, "gray_judged": 0, "gray_scored": 3, "gray_pending": 0}
+        WinnerV2.objects.filter(pk=self.w_brush.pk).update(  # VERIFIED only because ps1 rejected its gray pairs
+            breakdown={"pending": pend})
+        WinnerV2.objects.filter(pk=self.w_fountain.pk).update(
+            breakdown={"pending": {**pend, "gray_judged": 1, "gray_scored": 2}})
+        WinnerV2.objects.filter(pk=self.w_f9.pk).update(breakdown={"pending": {"gray_judged": 2}})  # pre-wv2.3
+
+    def basis(self, url):
+        r = self.client.get(url)
+        assert r.status_code == 200, r.content[:300]
+        return {c["cluster_id"]: c["verification_basis"] for c in r.json()["results"]}
+
+    def test_cards_carry_the_basis(self):
+        assert self.basis("/api/v2/winners/") == {
+            self.c_brush.pk: "scorer", self.c_fountain.pk: "mixed", self.c_f9.pk: "judge"}
+        assert self.client.get("/api/v2/winners/?build=demo").json()["results"][0]["verification_basis"] == "none"
+
+    def test_basis_filter(self):
+        assert set(self.basis("/api/v2/winners/?basis=scorer")) == {self.c_brush.pk}
+        assert set(self.basis("/api/v2/winners/?basis=SCORER,mixed")) == {self.c_brush.pk, self.c_fountain.pk}
+        assert set(self.basis("/api/v2/winners/?basis=judge")) == {self.c_f9.pk}  # no gray_scored key = 0
+        assert set(self.basis("/api/v2/winners/?basis=none")) == set()
+        assert set(self.basis("/api/v2/winners/?basis=scorer&status=VERIFIED")) == {self.c_brush.pk}
+        r = self.client.get("/api/v2/winners/?basis=llm")
+        assert r.status_code == 400 and "basis" in r.json()
+
+    def test_cluster_detail_and_children_carry_the_basis(self):
+        d = self.client.get(f"/api/v2/clusters/{self.c_brush.pk}/").json()
+        assert d["winner_detail"]["verification_basis"] == "scorer"
+        assert d["winner_detail"]["verification_status"] == "VERIFIED"  # the status enum is unchanged
+        fam = self.client.get(f"/api/v2/clusters/{self.fam_pets.pk}/").json()
+        assert {c["cluster_id"]: c["winner"]["verification_basis"] for c in fam["children"]} == {
+            self.c_brush.pk: "scorer", self.c_fountain.pk: "mixed"}

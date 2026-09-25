@@ -70,16 +70,34 @@ Parámetros: `status` (UNVERIFIED, PENDING, VERIFIED, REJECTED; admite lista sep
 `tier` (UNIQUE, LOW, MEDIUM, HIGH, SATURATED, NONE; si `competition_tier` es nulo se deriva de `n_suppliers` con los
 cortes de `services/saturation_metrics.py`), `dominio`, `q`, `min_p` (0–1, sobre P(S≤2)), `candidate=1|0`
 (sin el parámetro, la API devuelve todos los clústeres puntuados; la UI envía `candidate=1` por defecto),
+`basis` (`judge`, `scorer`, `mixed`, `none`; lista separada por comas; ver abajo),
 `ordering` = `score` (defecto) · `p_low` · `rank` · `suppliers` · `margin` · `price` (prefijo `-` invierte), `build`.
 
 Cada tarjeta: `winner_id, cluster_id, canonical_title, image, n_suppliers, n_suppliers_verified, competition_tier,
-p_low_saturation, s_upper90, verification_status, price_min, price_median, price_max, margin_est, winner_score, rank,
-is_candidate, dominio_uso, concept_key, concept_name, n_listings, supplier_names (≤3), family_id, family_title,
+p_low_saturation, s_upper90, verification_status, verification_basis, price_min, price_median, price_max, margin_est,
+winner_score, rank, is_candidate, dominio_uso, concept_key, concept_name, n_listings, supplier_names (≤3), family_id, family_title,
 build_version`.
 
 `margin_est` se interpreta como **fracción** (0.35 = 35 %); la UI tolera porcentajes (D-118).
 `n_suppliers_verified` es el del clusterizador o, si es nulo (casi siempre en `cv2.1`), el del paso `result` de
 `verification_log` (VERIFIED/REJECTED) (D-154).
+
+**Base de la verificación (`verification_basis`, D-149 (1)).** Dice quién resolvió los pares dudosos (GRAY antes
+del juez) entre proveedores del clúster. Se deriva de `breakdown.pending` de `winners_v2`; `verification_status` no
+cambia:
+
+| valor | regla | en `cv2.2` (candidatos VERIFIED) |
+|---|---|---|
+| `judge` | `gray_judged > 0` y `gray_scored = 0`: el juez o una etiqueta humana | 1 |
+| `scorer` | `gray_scored > 0` y `gray_judged = 0`: solo el scorer calibrado ps1 (`SCORER_*`, D-147) | 1,455 |
+| `mixed` | ambos > 0 | 0 |
+| `none` | ninguno: no quedaba ningún par dudoso (las reglas rechazaron todos los parecidos) | 4,321 |
+
+Las claves que faltan (builds puntuados antes de `wv2.3`) cuentan como 0. El filtro `?basis=` usa las mismas dos
+claves en SQL; se combina con `status=VERIFIED` para ver «verificado por el scorer». También está en
+`winner` de los resúmenes y en `winner_detail` de `/api/v2/clusters/{id}/`. La UI muestra «verificado (juez)»,
+«verificado (scorer)» (borde discontinuo ámbar: más débil que un veredicto del juez), «verificado (juez + scorer)» o
+«verificado (sin pares dudosos)», y la lista de ganadores tiene el filtro «Resueltos por».
 
 **Búsqueda (`q`, también en `families`).** El texto se parte en palabras (hasta 8) y **todas** deben coincidir, en
 cualquier orden, con el título canónico, el `concept_key`, o el título / `title_core` (sin acentos) del listado
@@ -89,7 +107,8 @@ frase completa se busca en `concepts.nombre_canonico` (D-154).
 ### `GET /api/v2/clusters/{id}/`
 Campos de resumen + `coherence_mean/min`, `representative_product_id`, `parent` (si es PRODUCT), `children` y
 `n_children` (si es FAMILY), `members` (hasta 300: producto, proveedor, precio, imagen, galería ≤3, `join_method`,
-`join_confidence`), `winner_detail` (incluye `breakdown` y `verification_log`) y `evidence`:
+`join_confidence`), `winner_detail` (incluye `verification_basis`, `breakdown` y `verification_log`; el log solo trae
+entradas que son objetos) y `evidence`:
 
 - `pair_signals`: señales de `candidate_pairs` entre miembros (visual, título MiniLM/BGE, pHash, razón de precio, carriles).
 - `judgments`: veredictos del juez (`pair_judgments`) entre miembros.
@@ -154,7 +173,7 @@ negatives, last_labeled_at`.
 | Ruta | Página | Qué permite |
 |---|---|---|
 | `/overview` | **Resumen v2** (fila nueva arriba) | listados vendibles, «Clústeres de producto» (familias y puntuados), «Ganadores v2 (candidatos)» con sus estados, cobertura de concepto, pares candidatos/juicios/etiquetas, barra de tiers, build activo |
-| `/v2/ganadores` | **Ganadores v2** | por defecto solo candidatos; «ver todos los clústeres» muestra el resto. Tarjetas con imagen, «candidato» + `#rank`, tier, «N proveedores» (→ N tras verificar), estado (solo candidatos y clústeres de ≤ 2 proveedores), barra P(S≤2) con S₉₀, rango de precio, margen, dominio/concepto; filtros estado/competencia/dominio/búsqueda; orden puntaje/P(S≤2)/rank/…; clic → panel de detalle |
+| `/v2/ganadores` | **Ganadores v2** | por defecto solo candidatos; «ver todos los clústeres» muestra el resto. Tarjetas con imagen, «candidato» + `#rank`, tier, «N proveedores» (→ N tras verificar), estado (solo candidatos y clústeres de ≤ 2 proveedores; VERIFIED dice «(juez)», «(scorer)», «(juez + scorer)» o «(sin pares dudosos)»), barra P(S≤2) con S₉₀, rango de precio, margen, dominio/concepto; filtros estado/«Resueltos por»/competencia/dominio/búsqueda; orden puntaje/P(S≤2)/rank/…; clic → panel de detalle |
 | (panel) | **Detalle del clúster** | «candidato #rank», estado guardado en «Proveedores» (p. ej. «verificado»), miembros con método de unión, familia padre / productos hijos navegables, posibles duplicados fuera del clúster, señales y veredictos entre miembros (oculto en clústeres de un listado), etiquetas, bitácora de verificación, desglose del puntaje |
 | `/v2/familias` | **Familias** | lista desplegable familia → clústeres producto → listados (miniatura, proveedor, precio, `join_method`); «N candidatos» por familia; orden «Más candidatos» |
 | `/v2/revision` | **Revisión de pares** | dos productos lado a lado (imagen grande + galería), señales, banda/prioridad del par y veredictos del juez; «candidato #rank» en el lado que es el clúster candidato; teclas **1** mismo · **2** variante · **3** distinto · **4** no sé · **→** siguiente; selector de estrategia, «incluir juzgados» (cola Ganadores), contador de sesión y totales, nota opcional |
