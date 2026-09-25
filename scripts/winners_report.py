@@ -437,6 +437,77 @@ def sensitivity_section(res, data) -> str:
     ])
 
 
+def _persisted(build: str) -> dict:
+    rows = q(
+        """SELECT w.cluster_id, w.n_suppliers, w.p_low_saturation, w.is_candidate, w.verification_status,
+                  w.rank, c.canonical_title
+           FROM winners_v2 w JOIN clusters_v2 c ON c.cluster_id = w.cluster_id
+           WHERE c.build_version = %s AND c.level = 'PRODUCT'""",
+        [build],
+    )
+    members = q(
+        """SELECT m.cluster_id, m.product_id FROM cluster_membership_v2 m
+           JOIN clusters_v2 c ON c.cluster_id = m.cluster_id
+           WHERE c.build_version = %s AND c.level = 'PRODUCT' AND m.level = 'PRODUCT'""",
+        [build],
+    )
+    by_c: dict[int, list[int]] = {}
+    for cid, pid in members:
+        by_c.setdefault(int(cid), []).append(int(pid))
+    return {"rows": rows, "members": by_c}
+
+
+def compare_section(build: str, other: str) -> str:
+    a, b = _persisted(build), _persisted(other)
+    if not a["rows"] or not b["rows"]:
+        return f"## 10. Comparación con `{other}`\n\n_Sin filas `winners_v2` persistidas para alguno de los dos builds._"
+
+    def summary(d):
+        rows = d["rows"]
+        st_ = Counter(r[4] for r in rows)
+        naive = sum(1 for r in rows if r[1] is not None and 1 <= r[1] <= 2)
+        cand = [r for r in rows if r[3]]
+        return [n(len(rows)), n(naive), n(len(cand)),
+                ", ".join(f"{k} {v:,}" for k, v in sorted(st_.items())),
+                ", ".join(f"{k} {v:,}" for k, v in sorted(Counter(r[4] for r in cand).items()))]
+
+    def cand_products(d):
+        out = set()
+        for r in d["rows"]:
+            if r[3]:
+                out |= set(d["members"].get(int(r[0]), []))
+        return out
+
+    sa, sb = summary(a), summary(b)
+    pa, pb = cand_products(a), cand_products(b)
+    lines = [
+        f"## 10. Comparación con el build `{other}` (filas `winners_v2` persistidas)",
+        "",
+        table(["concepto", f"`{build}`", f"`{other}`"], [
+            ["clústeres PRODUCT", sa[0], sb[0]],
+            ["con 1–2 proveedores", sa[1], sb[1]],
+            ["candidatos", sa[2], sb[2]],
+            ["estados (todos)", sa[3], sb[3]],
+            ["estados (candidatos)", sa[4], sb[4]],
+        ]),
+        "",
+        "A nivel de producto (listados que pertenecen a un clúster candidato):",
+        "",
+        table(["concepto", "listados"], [
+            [f"candidatos en ambos builds", n(len(pa & pb))],
+            [f"solo en `{build}`", n(len(pa - pb))],
+            [f"solo en `{other}`", n(len(pb - pa))],
+        ]),
+    ]
+    rej = sorted((r for r in a["rows"] if r[4] == "REJECTED"), key=lambda r: (r[1], r[0]))[:10]
+    if rej:
+        lines += ["", f"Ejemplos de clústeres REJECTED en `{build}` (el juez encontró duplicados que llevan a ≥ 3 "
+                      "proveedores):", "",
+                  table(["cluster", "título canónico", "proveedores"],
+                        [[r[0], (r[6] or "")[:70], r[1]] for r in rej])]
+    return "\n".join(lines)
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--build", required=True)
@@ -448,6 +519,7 @@ def main():
     ap.add_argument("--top", type=int, default=50)
     ap.add_argument("--examples", type=int, default=10)
     ap.add_argument("--notes", default=None, help="Markdown file appended verbatim as the hand-written reading")
+    ap.add_argument("--compare-build", default=None, help="another build to compare against (persisted rows)")
     args = ap.parse_args()
 
     cfg = wconfig.merged(alpha=args.alpha, pi=args.pi)
@@ -471,7 +543,7 @@ def main():
         "rama `feat/winners-v2`.",
         "- Modelo y fórmulas: [`docs/winners-v2.md`](../winners-v2.md); decisiones D-070…D-079 y hallazgos "
         "H-070…H-079 en `docs/bitacora/`.",
-        "- **Procedencia de las cifras:** las secciones 0–8 son la salida literal de este script (SQL sobre "
+        "- **Procedencia de las cifras:** las secciones 0–8 (y 10, si existe) son la salida literal de este script (SQL sobre "
         "`mse_dev` + el modelo de `saturation_engine/services/winners_v2`). Nada está escrito a mano"
         + (f"; la sección final («Lectura») sí, desde `{args.notes}`." if args.notes else "."),
         "",
@@ -504,6 +576,8 @@ def main():
     cand_md, _ = candidates_section(res, data)
     parts += [cand_md, "", top_section(res, args.top), "", naive_section(res, args.examples), "",
               sensitivity_section(res, data), ""]
+    if args.compare_build:
+        parts += [compare_section(args.build, args.compare_build), ""]
     if args.notes:
         parts += [Path(args.notes).read_text(encoding="utf-8").rstrip(), ""]
     out = Path(args.out)
