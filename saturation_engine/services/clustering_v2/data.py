@@ -301,9 +301,17 @@ def load_concepts(pids: np.ndarray) -> dict[int, ConceptInfo]:
             [[int(x) for x in pids]],
         )
         rows = cur.fetchall()
+    from saturation_engine.services.concept_extractor import CONCEPTO_SIN_IDENTIFICAR
+    from saturation_engine.services.concept_taxonomy import DOMINIO_FALLBACK
+
     out = {}
     for pid, real_key, dom, name in rows:
         name = (name or "").strip().lower() or None
+        if not real_key and (name == CONCEPTO_SIN_IDENTIFICAR or dom == DOMINIO_FALLBACK):
+            # "no concept" for canonicalize_concepts (it unlinks both): a shared key
+            # "dominio:sin identificar" forced every unidentified product of a domain into one
+            # family (review 2, H-182)
+            continue
         if real_key:
             key = str(real_key)
         elif name:
