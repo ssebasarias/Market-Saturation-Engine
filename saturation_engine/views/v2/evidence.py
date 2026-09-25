@@ -127,6 +127,7 @@ def labels_among(pids: Iterable[int], limit: int = 200) -> list[dict]:
             "label": lab.label,
             "source": lab.source,
             "labeled_by": lab.labeled_by,
+            "origin": lab.origin,
             "notes": lab.notes,
             "created_at": lab.created_at,
         }
@@ -140,6 +141,8 @@ def outside_candidates(
     """Strongest cross-supplier candidate pairs from a member to a product *outside* the set.
 
     These are the potential missed duplicates — the expensive error for a winner (plan-v2 §Principios 1).
+    Only active ``PRODUCT`` listings count as outside competitors (D-013): an inactive
+    listing or a shipping fee is not a missed duplicate (review H-127).
     """
     ids = _ids(member_ids)
     if not ids or not ot.has("candidate_pairs", "pid_a", "pid_b"):
@@ -153,10 +156,13 @@ def outside_candidates(
         WHERE (cp.pid_a = ANY(%s) OR cp.pid_b = ANY(%s))
           AND NOT (cp.pid_a = ANY(%s) AND cp.pid_b = ANY(%s))
           AND pa.supplier_id IS DISTINCT FROM pb.supplier_id
+          AND CASE WHEN cp.pid_a = ANY(%s)
+                   THEN pb.is_active AND pb.listing_kind = 'PRODUCT'
+                   ELSE pa.is_active AND pa.listing_kind = 'PRODUCT' END
         ORDER BY strength DESC, cp.pid_a, cp.pid_b
         LIMIT %s
         """,
-        [ids, ids, ids, ids, limit * 4],
+        [ids, ids, ids, ids, ids, limit * 4],
     )
     member_set = set(ids)
     # One entry per outside product (its strongest link to any member).
