@@ -1,0 +1,718 @@
+[
+ {
+  "pair_id": "949629-1833324",
+  "origin": "pair_decisions:winner_neighbor",
+  "queue": "winners",
+  "pid_a": 949629,
+  "pid_b": 1833324,
+  "a": {
+   "pid": 949629,
+   "title": "PIN DE UÑAS",
+   "title_core": "pin de unas",
+   "price": 3500.0,
+   "supplier_id": 259305,
+   "supplier_name": "Fantasías Apolo",
+   "categories": [
+    "Belleza"
+   ],
+   "description": "",
+   "image_paths": [
+    "C:\\Users\\guerr\\Documents\\mse-wt-labels\\raw_data\\label_cache\\949629\\main.jpg"
+   ],
+   "image_urls": [
+    "https://d39ru7awumhhs2.cloudfront.net/colombia/products/949629/1720453952WhatsApp%20Image%202024-07-08%20at%2010.51.59%20AM.jpeg"
+   ]
+  },
+  "b": {
+   "pid": 1833324,
+   "title": "Pinza Para uñas",
+   "title_core": "pinza para unas",
+   "price": 800.0,
+   "supplier_id": 409514,
+   "supplier_name": "ERIKA",
+   "categories": [
+    "Belleza"
+   ],
+   "description": "Pinza fina para manipular decoraciones pequeñas o remover residuos. Esencial en kits de manicura.",
+   "image_paths": [
+    "C:\\Users\\guerr\\Documents\\mse-wt-labels\\raw_data\\label_cache\\1833324\\main.jpg"
+   ],
+   "image_urls": [
+    "https://d39ru7awumhhs2.cloudfront.net/colombia/products/1833324/1748393322Captura de pantalla 2025-05-27 194829.png"
+   ]
+  },
+  "signals": {
+   "visual_cos": null,
+   "visual_max_img": null,
+   "title_cos_minilm": 0.873232901096344,
+   "title_cos_bge": 0.831639289855957,
+   "title_core_equal": false,
+   "token_jaccard": 0.20000000298023224,
+   "price_ratio": 0.22857142857142856,
+   "phash_min_hamming": null,
+   "same_supplier": false,
+   "lanes": [
+    "title_knn_bge",
+    "title_knn_minilm"
+   ],
+   "mutual_visual": false,
+   "mutual_title": true,
+   "title_cos": 0.873232901096344,
+   "phash_hamming": null,
+   "fused": 0.873233
+  },
+  "context": {
+   "band": "GRAY",
+   "judge_priority": "a",
+   "winner_rank": 1,
+   "winner_cluster_id": 205321,
+   "winner_cluster_title": "pin de uñas",
+   "share_cluster": false,
+   "cluster_a": 205321,
+   "cluster_b": 211757,
+   "relation": "outside_neighbor"
+  }
+ },
+ {
+  "pair_id": "950318-1833324",
+  "origin": "pair_decisions:winner_neighbor",
+  "queue": "winners",
+  "pid_a": 950318,
+  "pid_b": 1833324,
+  "a": {
+   "pid": 950318,
+   "title": "PIN DE UÑAS",
+   "title_core": "pin de unas",
+   "price": 2500.0,
+   "supplier_id": 259305,
+   "supplier_name": "Fantasías Apolo",
+   "categories": [
+    "Belleza"
+   ],
+   "description": "",
+   "image_paths": [
+    "C:\\Users\\guerr\\Documents\\mse-wt-labels\\raw_data\\label_cache\\950318\\main.jpg"
+   ],
+   "image_urls": [
+    "https://d39ru7awumhhs2.cloudfront.net/colombia/products/950318/1720455856WhatsApp%20Image%202024-07-08%20at%2011.23.43%20AM.jpeg"
+   ]
+  },
+  "b": {
+   "pid": 1833324,
+   "title": "Pinza Para uñas",
+   "title_core": "pinza para unas",
+   "price": 800.0,
+   "supplier_id": 409514,
+   "supplier_name": "ERIKA",
+   "categories": [
+    "Belleza"
+   ],
+   "description": "Pinza fina para manipular decoraciones pequeñas o remover residuos. Esencial en kits de manicura.",
+   "image_paths": [
+    "C:\\Users\\guerr\\Documents\\mse-wt-labels\\raw_data\\label_cache\\1833324\\main.jpg"
+   ],
+   "image_urls": [
+    "https://d39ru7awumhhs2.cloudfront.net/colombia/products/1833324/1748393322Captura de pantalla 2025-05-27 194829.png"
+   ]
+  },
+  "signals": {
+   "visual_cos": null,
+   "visual_max_img": null,
+   "title_cos_minilm": 0.873232901096344,
+   "title_cos_bge": 0.831639289855957,
+   "title_core_equal": false,
+   "token_jaccard": 0.20000000298023224,
+   "price_ratio": 0.32,
+   "phash_min_hamming": null,
+   "same_supplier": false,
+   "lanes": [
+    "title_knn_bge",
+    "title_knn_minilm"
+   ],
+   "mutual_visual": false,
+   "mutual_title": true,
+   "title_cos": 0.873232901096344,
+   "phash_hamming": null,
+   "fused": 0.873233
+  },
+  "context": {
+   "band": "GRAY",
+   "judge_priority": "a",
+   "winner_rank": 1,
+   "winner_cluster_id": 205321,
+   "winner_cluster_title": "pin de uñas",
+   "share_cluster": false,
+   "cluster_a": 205321,
+   "cluster_b": 211757,
+   "relation": "outside_neighbor"
+  }
+ },
+ {
+  "pair_id": "1462064-1650570",
+  "origin": "pair_decisions:winner_neighbor",
+  "queue": "winners",
+  "pid_a": 1462064,
+  "pid_b": 1650570,
+  "a": {
+   "pid": 1462064,
+   "title": "Rejilla Sifon Lavaplatos En Silicona",
+   "title_core": "rejilla sifon lavaplatos en silicona",
+   "price": 2900.0,
+   "supplier_id": 328474,
+   "supplier_name": "INOTEK",
+   "categories": [
+    "Cocina",
+    "Hogar"
+   ],
+   "description": "Rejilla Sifon Lavaplatos Malla En Silicona Flexible Plegable Ya no tendrás que preocuparte porque se te va la comida por el desagüe de tu lavaplatos. Con esta rejilla que atrapa todos esos pequeños restos de comida evitará que se vayan por el desagüe, mientras deja que el agua se escurra. Con un borde ancho de acero inoxidable podrás mantenerlo en su lugar y la rejilla de silicona en el medio…",
+   "image_paths": [
+    "C:\\Users\\guerr\\Documents\\mse-wt-labels\\raw_data\\label_cache\\1462064\\main.jpg",
+    "C:\\Users\\guerr\\Documents\\mse-wt-labels\\raw_data\\label_cache\\1462064\\g1.jpg",
+    "C:\\Users\\guerr\\Documents\\mse-wt-labels\\raw_data\\label_cache\\1462064\\g2.jpg"
+   ],
+   "image_urls": [
+    "https://d39ru7awumhhs2.cloudfront.net/colombia/products/1462064/17313751605_extraLargeThumb.webp",
+    "https://d39ru7awumhhs2.cloudfront.net/colombia/products/1462064/17313751606_extraLargeThumb.webp",
+    "https://d39ru7awumhhs2.cloudfront.net/colombia/products/1462064/17313751603_extraLargeThumb.webp"
+   ]
+  },
+  "b": {
+   "pid": 1650570,
+   "title": "REJILLA PARA FREGADERO COCINA (SETx2)",
+   "title_core": "rejilla para fregadero cocina set",
+   "price": 11000.0,
+   "supplier_id": 292794,
+   "supplier_name": "360 WORLD",
+   "categories": [
+    "Cocina"
+   ],
+   "description": "Esta innovadora rejilla de drenaje para fregadero de cactus cuenta con un diseño único que añade un toque de fantasía y estilo a tu cocina o baño. Los elementos decorativos no solo mejoran la estética del área del fregadero, sino que también filtran eficazmente las partículas de alimentos y los desechos. Innovador filtro de drenaje de fregadero de cactus: recibirás 2 filtros Colector de residuos…",
+   "image_paths": [
+    "C:\\Users\\guerr\\Documents\\mse-wt-labels\\raw_data\\label_cache\\1650570\\main.jpg",
+    "C:\\Users\\guerr\\Documents\\mse-wt-labels\\raw_data\\label_cache\\1650570\\g1.jpg",
+    "C:\\Users\\guerr\\Documents\\mse-wt-labels\\raw_data\\label_cache\\1650570\\g2.jpg"
+   ],
+   "image_urls": [
+    "https://d39ru7awumhhs2.cloudfront.net/colombia/products/1650570/1738428737WhatsApp Image 2025-01-27 at 7.11.37 PM (2).jpeg",
+    "https://d39ru7awumhhs2.cloudfront.net/colombia/products/1650570/1738428738WhatsApp Image 2025-01-27 at 7.12.28 PM.jpeg",
+    "https://d39ru7awumhhs2.cloudfront.net/colombia/products/1650570/1738428737WhatsApp Image 2025-01-27 at 7.12.19 PM.jpeg"
+   ]
+  },
+  "signals": {
+   "visual_cos": 0.8552223443984985,
+   "visual_max_img": 0.8773909211158752,
+   "title_cos_minilm": 0.536007285118103,
+   "title_cos_bge": 0.5655377507209778,
+   "title_core_equal": false,
+   "token_jaccard": 0.1111111119389534,
+   "price_ratio": 0.2636363636363636,
+   "phash_min_hamming": 22,
+   "same_supplier": false,
+   "lanes": [
+    "visual_knn"
+   ],
+   "mutual_visual": true,
+   "mutual_title": false,
+   "title_cos": 0.536007285118103,
+   "phash_hamming": 22,
+   "fused": 0.727536
+  },
+  "context": {
+   "band": "GRAY",
+   "judge_priority": "a",
+   "winner_rank": 26,
+   "winner_cluster_id": 207732,
+   "winner_cluster_title": "rejilla sifon lavaplatos en silicona",
+   "share_cluster": false,
+   "cluster_a": 207732,
+   "cluster_b": 209088,
+   "relation": "outside_neighbor"
+  }
+ },
+ {
+  "pair_id": "774758-2096502",
+  "origin": "candidate_pairs:random",
+  "queue": "random",
+  "pid_a": 774758,
+  "pid_b": 2096502,
+  "a": {
+   "pid": 774758,
+   "title": "Pala Recogedora Arena Para Gatos Limpiez",
+   "title_core": "pala recogedora arena para gatos limpiez",
+   "price": 42000.0,
+   "supplier_id": 169984,
+   "supplier_name": "Amparo",
+   "categories": [
+    "Mascotas"
+   ],
+   "description": "Diseño Único con Papelera Integrada: Olvídate de los derrames y ensuciamientos. La pala recogedora de arena cuenta con una papelera incorporada, facilitando la recogida y disposición de la arena usada de manera rápida y eficiente. Práctica y Higiénica: Simplifica la limpieza diaria de la caja de arena de tu gato. El sistema integrado asegura una disposición fácil y sin complicaciones. Material…",
+   "image_paths": [
+    "C:\\Users\\guerr\\Documents\\mse-wt-labels\\raw_data\\label_cache\\774758\\main.jpg"
+   ],
+   "image_urls": [
+    "https://d39ru7awumhhs2.cloudfront.net/colombia/products/774758/1713068906D_NQ_NP_2X_706141-MCO75055029726_032024-F.webp"
+   ]
+  },
+  "b": {
+   "pid": 2096502,
+   "title": "JUEGO LINEAS GATO",
+   "title_core": "juego lineas gato",
+   "price": 34000.0,
+   "supplier_id": 17053,
+   "supplier_name": "BGZ ONLINE",
+   "categories": [
+    "Mascotas"
+   ],
+   "description": "Juguete Interactivo para Gatos con Ventosas Las ventosas permiten una instalación y remoción rápidas, facilitando el cambio de ubicación del juguete para mantener el interés de tu gato. DESCRIPCION PRM El juguete interactivo para gatos con pelotas y ventosas es una herramienta fantástica para mantener a tu felino entretenido y activo. Este innovador juguete se adhiere a la ventana con seis…",
+   "image_paths": [
+    "C:\\Users\\guerr\\Documents\\mse-wt-labels\\raw_data\\label_cache\\2096502\\main.jpg",
+    "C:\\Users\\guerr\\Documents\\mse-wt-labels\\raw_data\\label_cache\\2096502\\g1.jpg",
+    "C:\\Users\\guerr\\Documents\\mse-wt-labels\\raw_data\\label_cache\\2096502\\g2.jpg"
+   ],
+   "image_urls": [
+    "https://d39ru7awumhhs2.cloudfront.net/colombia/products/2096502/1772224556Copia de BGZ ONLINE  (73).png",
+    "https://d39ru7awumhhs2.cloudfront.net/colombia/products/2096502/1772224556Diseño sin título (89).png",
+    "https://d39ru7awumhhs2.cloudfront.net/colombia/products/2096502/1772224556Diseño sin título (88).png"
+   ]
+  },
+  "signals": {
+   "visual_cos": 0.5543244481086731,
+   "visual_max_img": 0.5705080032348633,
+   "title_cos_minilm": 0.7383192777633667,
+   "title_cos_bge": 0.5345844626426697,
+   "title_core_equal": false,
+   "token_jaccard": 0.0,
+   "price_ratio": 0.8095238095238095,
+   "phash_min_hamming": 26,
+   "same_supplier": false,
+   "lanes": [
+    "title_knn_minilm"
+   ],
+   "mutual_visual": false,
+   "mutual_title": false,
+   "title_cos": 0.7383192777633667,
+   "phash_hamming": 26,
+   "fused": 0.6279
+  },
+  "context": {
+   "band": null,
+   "judge_priority": null,
+   "winner_rank": null,
+   "winner_cluster_id": null,
+   "winner_cluster_title": null,
+   "share_cluster": false,
+   "cluster_a": 203943,
+   "cluster_b": 218988,
+   "relation": "random"
+  }
+ },
+ {
+  "pair_id": "1880287-2126502",
+  "origin": "candidate_pairs:random",
+  "queue": "random",
+  "pid_a": 1880287,
+  "pid_b": 2126502,
+  "a": {
+   "pid": 1880287,
+   "title": "DEPORTIVO NIKE DAMA",
+   "title_core": "deportivo nike dama",
+   "price": 70000.0,
+   "supplier_id": 255063,
+   "supplier_name": "calzado mila",
+   "categories": [
+    "Ropa Deportiva",
+    "Moda",
+    "Belleza",
+    "Deportes",
+    "Otro"
+   ],
+   "description": "",
+   "image_paths": [
+    "C:\\Users\\guerr\\Documents\\mse-wt-labels\\raw_data\\label_cache\\1880287\\main.jpg"
+   ],
+   "image_urls": [
+    "https://d39ru7awumhhs2.cloudfront.net/colombia/products/1880287/1753307836WhatsApp%20Image%202025-07-18%20at%209.40.45%20AM.jpeg"
+   ]
+  },
+  "b": {
+   "pid": 2126502,
+   "title": "Tenis Deportivos Nova Max  Unisex",
+   "title_core": "tenis deportivos nova max unisex",
+   "price": 70000.0,
+   "supplier_id": 501945,
+   "supplier_name": "Harumishoes",
+   "categories": [
+    "Moda"
+   ],
+   "description": "Tenis Deportivos Nova Max Genero: Unisex Disponible Talla 35 al 43 Material: Textil Sintético Interior Acolchonado Suela: Goma Suave Ajuste Cordones. Garantías 30 Días Mal Funcionamiento 30 Días Producto Roto 10 Días Orden Imcompleta",
+   "image_paths": [],
+   "image_urls": [
+    "https://d39ru7awumhhs2.cloudfront.net/colombia/products/2126502/1775790006825773.jpg",
+    "https://d39ru7awumhhs2.cloudfront.net/colombia/products/2126502/1775790006825774.jpg",
+    "https://d39ru7awumhhs2.cloudfront.net/colombia/products/2126502/1775790006825770.jpg"
+   ]
+  },
+  "signals": {
+   "visual_cos": null,
+   "visual_max_img": null,
+   "title_cos_minilm": 0.5054408311843872,
+   "title_cos_bge": 0.6545212864875793,
+   "title_core_equal": false,
+   "token_jaccard": 0.0,
+   "price_ratio": 1.0,
+   "phash_min_hamming": null,
+   "same_supplier": false,
+   "lanes": [
+    "title_knn_bge"
+   ],
+   "mutual_visual": false,
+   "mutual_title": false,
+   "title_cos": 0.5054408311843872,
+   "phash_hamming": null,
+   "fused": 0.5054
+  },
+  "context": {
+   "band": null,
+   "judge_priority": null,
+   "winner_rank": null,
+   "winner_cluster_id": null,
+   "winner_cluster_title": null,
+   "share_cluster": false,
+   "cluster_a": 200939,
+   "cluster_b": 219776,
+   "relation": "random"
+  }
+ },
+ {
+  "pair_id": "1121139-1734847",
+  "origin": "candidate_pairs:random",
+  "queue": "random",
+  "pid_a": 1121139,
+  "pid_b": 1734847,
+  "a": {
+   "pid": 1121139,
+   "title": "Masajeador mini eléctrico",
+   "title_core": "masajeador mini electrico",
+   "price": 9000.0,
+   "supplier_id": 274620,
+   "supplier_name": "Bod-shipping",
+   "categories": [
+    "Otro",
+    "Hogar"
+   ],
+   "description": "Masajeador Portatil Mimo –Multicolor, te va ayudar a relajar, desestresar, tranquilizar. Este masajeador tiene 3 brazos que por medio de pequeñas vibraciones haran que te sientas como nuevo despues de finalizar su uso, este masajeador puede ser usado por cualquier persona y ayuda a bajar la tensión de los musculos.",
+   "image_paths": [
+    "C:\\Users\\guerr\\Documents\\mse-wt-labels\\raw_data\\label_cache\\1121139\\main.jpg",
+    "C:\\Users\\guerr\\Documents\\mse-wt-labels\\raw_data\\label_cache\\1121139\\g1.jpg",
+    "C:\\Users\\guerr\\Documents\\mse-wt-labels\\raw_data\\label_cache\\1121139\\g2.jpg"
+   ],
+   "image_urls": [
+    "https://d39ru7awumhhs2.cloudfront.net/colombia/products/1121139/1724724545WhatsApp Image 2024-08-26 at 4.06.42 PM (1).jpeg",
+    "https://d39ru7awumhhs2.cloudfront.net/colombia/products/1121139/1724724545WhatsApp Image 2024-08-26 at 4.06.42 PM.jpeg",
+    "https://d39ru7awumhhs2.cloudfront.net/colombia/products/1121139/1724724545WhatsApp Image 2024-08-26 at 4.06.40 PM.jpeg"
+   ]
+  },
+  "b": {
+   "pid": 1734847,
+   "title": "Mini ventilador portatil de mano FK15-83",
+   "title_core": "mini ventilador portatil de mano",
+   "price": 21000.0,
+   "supplier_id": 786,
+   "supplier_name": "FAKA STORE  SAS",
+   "categories": [
+    "Belleza",
+    "Salud"
+   ],
+   "description": "",
+   "image_paths": [],
+   "image_urls": [
+    "https://d39ru7awumhhs2.cloudfront.net/colombia/products/1734847/1743111594169452062727d15ca76d9e14f2c8245d47d64a2af1-680x680.png"
+   ]
+  },
+  "signals": {
+   "visual_cos": null,
+   "visual_max_img": null,
+   "title_cos_minilm": 0.8175045251846313,
+   "title_cos_bge": 0.6835850477218628,
+   "title_core_equal": false,
+   "token_jaccard": 0.1428571492433548,
+   "price_ratio": 0.42857142857142855,
+   "phash_min_hamming": null,
+   "same_supplier": false,
+   "lanes": [
+    "title_knn_minilm"
+   ],
+   "mutual_visual": false,
+   "mutual_title": false,
+   "title_cos": 0.8175045251846313,
+   "phash_hamming": null,
+   "fused": 0.8175
+  },
+  "context": {
+   "band": null,
+   "judge_priority": null,
+   "winner_rank": null,
+   "winner_cluster_id": null,
+   "winner_cluster_title": null,
+   "share_cluster": false,
+   "cluster_a": 199569,
+   "cluster_b": 210348,
+   "relation": "random"
+  }
+ },
+ {
+  "pair_id": "1474479-1681930",
+  "origin": "candidate_pairs:gray",
+  "queue": "gray",
+  "pid_a": 1474479,
+  "pid_b": 1681930,
+  "a": {
+   "pid": 1474479,
+   "title": "Astronauta Proyector De Luces Galaxia B",
+   "title_core": "astronauta proyector de luces galaxia b",
+   "price": 125150.0,
+   "supplier_id": 325736,
+   "supplier_name": "3 Tiendas SAS",
+   "categories": [
+    "Hogar"
+   ],
+   "description": "\"\"\"Recuérdalo, ¡tú tienes el control! Te ofrecemos productos de tecnología incomparables, de calidad garantizada que se acomodan a tus necesidades y gustos. Con nosotros encuentras todo lo que necesites para tu día a día. ~ DESCRIPCION • Proyector con altavoz Bluetooth: el proyector de galaxia cuenta con un altavoz Bluetooth integrado. Reproduce tu música o audiolibros favoritos a través de…",
+   "image_paths": [
+    "C:\\Users\\guerr\\Documents\\mse-wt-labels\\raw_data\\label_cache\\1474479\\main.jpg"
+   ],
+   "image_urls": [
+    "https://d39ru7awumhhs2.cloudfront.net/colombia/products/1474479/1732295407D_941131-MCO75683012524_042024-F.jpg"
+   ]
+  },
+  "b": {
+   "pid": 1681930,
+   "title": "Speaker y Proyector Astronauta MXS-003",
+   "title_core": "speaker y proyector astronauta",
+   "price": 44900.0,
+   "supplier_id": 328474,
+   "supplier_name": "INOTEK",
+   "categories": [
+    "Tecnologia"
+   ],
+   "description": "Speaker y Proyector Astronauta MXS-003 Material: ABS + PC Voltaje de entrada: 5V2A Potencia: 8W Altavoz: 4 Ω 5W * 1 Efecto de lámpara: mezcla de colores RGB + láser verde + proyección de luna Metodo de carga: fuente de alimentación por cable USB Modo de control: botones y control remoto Reproducción de música: modo Bluetooth, modo música Accesorios: Proyector + control remoto + cable de carga…",
+   "image_paths": [
+    "C:\\Users\\guerr\\Documents\\mse-wt-labels\\raw_data\\label_cache\\1681930\\main.jpg",
+    "C:\\Users\\guerr\\Documents\\mse-wt-labels\\raw_data\\label_cache\\1681930\\g1.jpg",
+    "C:\\Users\\guerr\\Documents\\mse-wt-labels\\raw_data\\label_cache\\1681930\\g2.jpg"
+   ],
+   "image_urls": [
+    "https://d39ru7awumhhs2.cloudfront.net/colombia/products/1681930/1740180481202411192335521_1732637268055.jpg",
+    "https://d39ru7awumhhs2.cloudfront.net/colombia/products/1681930/174018048120241119233553_1732637241046.jpg",
+    "https://d39ru7awumhhs2.cloudfront.net/colombia/products/1681930/1740180481202411192335531_1732637278291.jpg"
+   ]
+  },
+  "signals": {
+   "visual_cos": 0.933017373085022,
+   "visual_max_img": 0.9196568727493286,
+   "title_cos_minilm": 0.6753863096237183,
+   "title_cos_bge": 0.6674943566322327,
+   "title_core_equal": false,
+   "token_jaccard": 0.25,
+   "price_ratio": 0.35876947662804637,
+   "phash_min_hamming": 24,
+   "same_supplier": false,
+   "lanes": [
+    "title_knn_bge",
+    "visual_knn"
+   ],
+   "mutual_visual": true,
+   "mutual_title": true,
+   "title_cos": 0.6753863096237183,
+   "phash_hamming": 24,
+   "fused": 0.83
+  },
+  "context": {
+   "band": null,
+   "judge_priority": null,
+   "winner_rank": null,
+   "winner_cluster_id": null,
+   "winner_cluster_title": null,
+   "share_cluster": false,
+   "cluster_a": 207799,
+   "cluster_b": 204055,
+   "relation": "gray_zone"
+  }
+ },
+ {
+  "pair_id": "1379522-1723875",
+  "origin": "candidate_pairs:gray",
+  "queue": "gray",
+  "pid_a": 1379522,
+  "pid_b": 1723875,
+  "a": {
+   "pid": 1379522,
+   "title": "Gimnasia pasiva chanclas electroestimula",
+   "title_core": "gimnasia pasiva chanclas electroestimula",
+   "price": 38000.0,
+   "supplier_id": 44533,
+   "supplier_name": "Lopez",
+   "categories": [
+    "Moda",
+    "Tecnologia",
+    "Belleza",
+    "Salud",
+    "Hogar",
+    "Bienestar",
+    "Otro"
+   ],
+   "description": "Monitor gimnasia pasiva terapia electro masajeador muscular, alivia el dolor muscular. Promueve el metabolismo. Reduce el estrés y relaja el cuerpo Gana masa muscular. Tonifica tu cuerpo. Fisioterapia y masajes de pies (Hasta cuatro partes del cuerpo al mismo tiempo) cintura, hombros, piernas, manos, cuello, espalda. Ayuda a pacientes con cervicalgia, lumbalgia, artritis, fibromialgia, parálisis…",
+   "image_paths": [
+    "C:\\Users\\guerr\\Documents\\mse-wt-labels\\raw_data\\label_cache\\1379522\\main.jpg",
+    "C:\\Users\\guerr\\Documents\\mse-wt-labels\\raw_data\\label_cache\\1379522\\g1.jpg",
+    "C:\\Users\\guerr\\Documents\\mse-wt-labels\\raw_data\\label_cache\\1379522\\g2.jpg"
+   ],
+   "image_urls": [
+    "https://d39ru7awumhhs2.cloudfront.net/colombia/products/1379522/1729613720IMG_4959.jpeg",
+    "https://d39ru7awumhhs2.cloudfront.net/colombia/products/1379522/1729613718IMG_4961.jpeg",
+    "https://d39ru7awumhhs2.cloudfront.net/colombia/products/1379522/1729613718IMG_4960.jpeg"
+   ]
+  },
+  "b": {
+   "pid": 1723875,
+   "title": "Kit CHALECO REDUCTOR+MASAJEADOR MARIPOSA",
+   "title_core": "kit chaleco reductor + masajeador mariposa",
+   "price": 27000.0,
+   "supplier_id": 66579,
+   "supplier_name": "EL CAMINO",
+   "categories": [
+    "Ropa Deportiva",
+    "Moda",
+    "Tecnologia",
+    "Belleza",
+    "Salud",
+    "Hogar"
+   ],
+   "description": "Faja Chaleco reductor en neopreno para hombre y mujer, ayuda a moldear y quema calorías Masajeador mariposa con 1 parche y 1 control + cable de carga 8 estilos de masaje y 19 niveles de intensidad 3.7 voltios uso máximo por día de 15 minutos",
+   "image_paths": [
+    "C:\\Users\\guerr\\Documents\\mse-wt-labels\\raw_data\\label_cache\\1723875\\main.jpg",
+    "C:\\Users\\guerr\\Documents\\mse-wt-labels\\raw_data\\label_cache\\1723875\\g1.jpg"
+   ],
+   "image_urls": [
+    "https://d39ru7awumhhs2.cloudfront.net/colombia/products/1723875/1742321166WhatsApp Image 2025-03-10 at 1.54.03 PM.jpeg",
+    "https://d39ru7awumhhs2.cloudfront.net/colombia/products/1723875/1742321166Captura.PNG"
+   ]
+  },
+  "signals": {
+   "visual_cos": 0.8177462816238403,
+   "visual_max_img": 0.8106451034545898,
+   "title_cos_minilm": 0.30935245752334595,
+   "title_cos_bge": 0.5263125896453857,
+   "title_core_equal": false,
+   "token_jaccard": 0.0,
+   "price_ratio": 0.7105263157894737,
+   "phash_min_hamming": 28,
+   "same_supplier": false,
+   "lanes": [
+    "visual_knn"
+   ],
+   "mutual_visual": false,
+   "mutual_title": false,
+   "title_cos": 0.30935245752334595,
+   "phash_hamming": 28,
+   "fused": 0.6144
+  },
+  "context": {
+   "band": null,
+   "judge_priority": null,
+   "winner_rank": null,
+   "winner_cluster_id": null,
+   "winner_cluster_title": null,
+   "share_cluster": false,
+   "cluster_a": 207186,
+   "cluster_b": 210116,
+   "relation": "gray_zone"
+  }
+ },
+ {
+  "pair_id": "788716-1613071",
+  "origin": "candidate_pairs:gray",
+  "queue": "gray",
+  "pid_a": 788716,
+  "pid_b": 1613071,
+  "a": {
+   "pid": 788716,
+   "title": "TAPETE MASAJEADOR DE PIES SMART CON CONT",
+   "title_core": "tapete masajeador de pies smart con cont",
+   "price": 23000.0,
+   "supplier_id": 197931,
+   "supplier_name": "Todonovedad",
+   "categories": [
+    "Belleza",
+    "Salud"
+   ],
+   "description": "Tensión: 3,7 V Cómo usar: (8 modos) 19 marchas Frecuencia: 1-100HZ Horas de trabajo de sincronización inteligente: 15 minutos Salida: 35mA máximo Capacidad de la batería: 200mAh Frecuencia: 1 ~ 100Hz * 100% nuevo y de alta calidad. * Parte de masaje: pie/espalda/cintura/cadera/pierna y otras partes. * 8 modos y 19 niveles: hay diferentes niveles de intensidad para cada modo (golpeteo, masaje…",
+   "image_paths": [
+    "C:\\Users\\guerr\\Documents\\mse-wt-labels\\raw_data\\label_cache\\788716\\main.jpg",
+    "C:\\Users\\guerr\\Documents\\mse-wt-labels\\raw_data\\label_cache\\788716\\g1.jpg"
+   ],
+   "image_urls": [
+    "https://d39ru7awumhhs2.cloudfront.net/colombia/products/788716/1713474286Diseño sin título - 2024-04-18T160242.013.png",
+    "https://d39ru7awumhhs2.cloudfront.net/colombia/products/788716/1713474286Diseño sin título - 2024-04-18T160307.735.png"
+   ]
+  },
+  "b": {
+   "pid": 1613071,
+   "title": "Tapete Masajeador De Pies Cuadrado",
+   "title_core": "tapete masajeador de pies cuadrado",
+   "price": 17000.0,
+   "supplier_id": 174332,
+   "supplier_name": "PERLAZA SHOP",
+   "categories": [
+    "Tecnologia",
+    "Salud",
+    "Natural Home",
+    "Deportes",
+    "Bienestar",
+    "Camping"
+   ],
+   "description": "1.MASAJADOR DE PIES EMS: Una almohadilla para los pies suave y cómoda, liviana, plegable, fácil de llevar a cualquier lugar, se puede secar con una toalla húmeda después de su uso. Utiliza la tecnología EMS para el masaje de los músculos del pie, el tobillo, el tendón de Aquiles y la pantorrilla, para promover la circulación sanguínea y relajar los pies. (NOTA: no debe usar si tiene un…",
+   "image_paths": [
+    "C:\\Users\\guerr\\Documents\\mse-wt-labels\\raw_data\\label_cache\\1613071\\main.jpg",
+    "C:\\Users\\guerr\\Documents\\mse-wt-labels\\raw_data\\label_cache\\1613071\\g1.jpg",
+    "C:\\Users\\guerr\\Documents\\mse-wt-labels\\raw_data\\label_cache\\1613071\\g2.jpg"
+   ],
+   "image_urls": [
+    "https://d39ru7awumhhs2.cloudfront.net/colombia/products/1613071/1735857321MASAJEADOR DE PIES CUADRADO5.jpeg",
+    "https://d39ru7awumhhs2.cloudfront.net/colombia/products/1613071/1735857321MASAJEADOR DE PIES CUADRADO1.jpeg",
+    "https://d39ru7awumhhs2.cloudfront.net/colombia/products/1613071/1735857321MASAJEADOR DE PIES CUADRADO3.jpeg"
+   ]
+  },
+  "signals": {
+   "visual_cos": 0.916082501411438,
+   "visual_max_img": 0.9127328991889954,
+   "title_cos_minilm": 0.8342198133468628,
+   "title_cos_bge": 0.8030747175216675,
+   "title_core_equal": false,
+   "token_jaccard": 0.5,
+   "price_ratio": 0.7391304347826086,
+   "phash_min_hamming": 26,
+   "same_supplier": false,
+   "lanes": [
+    "title_knn_bge",
+    "title_knn_minilm",
+    "visual_knn"
+   ],
+   "mutual_visual": true,
+   "mutual_title": true,
+   "title_cos": 0.8342198133468628,
+   "phash_hamming": 26,
+   "fused": 0.8833
+  },
+  "context": {
+   "band": null,
+   "judge_priority": null,
+   "winner_rank": null,
+   "winner_cluster_id": null,
+   "winner_cluster_title": null,
+   "share_cluster": false,
+   "cluster_a": 204019,
+   "cluster_b": 200792,
+   "relation": "gray_zone"
+  }
+ }
+]

@@ -1,0 +1,159 @@
+# Evidencia · Etiquetas de Claude (fuente `CLAUDE`) — 2026-09-25
+
+- **Rama:** `feat/claude-labels` (worktree `../mse-wt-labels`, desde `desarrollo@fc8be11`); agente-etiquetas.
+- **BD:** `mse_dev` (docker `market-saturation-engine-db-1`, puerto 5434). **Solo lectura**: `pair_labels` tenía 0
+  filas antes y 0 después (`SELECT count(*) FROM pair_labels`); no se escribió ni migró nada. Sin GPU; no se
+  reconstruyeron pares ni clústeres.
+- **Protocolo:** [etiquetas-claude.md](../etiquetas-claude.md). Decisiones D-190…D-194, hallazgos H-220 y H-221.
+- Todas las cifras de este documento son salidas de los comandos citados (copiadas de la terminal).
+
+## 1. Línea base
+
+`py -m pytest -q` en el worktree recién creado: `827 passed, 3 warnings in 40.16s`.
+
+## 2. Qué cambió
+
+| Parte | Archivos | Commit |
+|---|---|---|
+| Rango de IDs | `docs/bitacora/README.md` | `5af4159` |
+| A. Fuente `CLAUDE` y precedencia HUMAN > CLAUDE | `models/clustering_v2.py`, `services/labels_common.py` (nuevo), `clustering_v2/{data,bands,pipeline}.py`, `winners_v2/scoring.py`, `pair_scorer/labels.py`, `commands/train_pair_scorer.py` | `fc8eede` |
+| A. API: `claude_label`, `queue_pairs`, conteos | `views/v2/{review,serializers,overview}.py` | `6197e51` |
+| A. Tests | `tests/test_claude_labels.py` (15 tests) | `6e435a4` |
+| B. Exportador de lotes | `services/claude_labels.py` (nuevo), `scripts/export_review_pairs.py` | `543f6ef` |
+| C. Importador | `scripts/import_claude_labels.py` | `a44cb95` |
+| D. Informe de acuerdo | `scripts/label_agreement_report.py` | `fb4feef` |
+| B–D. Tests | `tests/test_claude_labels_scripts.py` (13 tests) | `43d22a2` |
+| E. Documentación y bitácora | este archivo, `docs/etiquetas-claude.md`, `ui-v2.md`, `runbook-v2.md`, `cluster-v2.md`, `pair-scorer-v2.md`, `architecture-v2.md`, bitácora | ver `git log` |
+
+Sin migración: `pair_labels.source` es un `CharField` libre y `pair_decisions.band_source` admite `CLAUDE` (16
+caracteres).
+
+## 3. Tests
+
+```
+$ py -m pytest -q
+........................................................................ [  8%]
+…
+855 passed, 3 warnings in 42.77s
+```
+
+Las 3 advertencias son las de siempre (`RemovedInDjango60Warning` de `models/eval.py`). 855 = 827 + 28 nuevos
+(`py -m pytest -q --co tests/test_claude_labels.py tests/test_claude_labels_scripts.py` → `28 tests collected`).
+
+Qué cubren los nuevos:
+
+- precedencia HUMAN > CLAUDE sin mirar fechas, UNSURE ignorado y sin tapar a la otra fuente, `LLM` y `pid_a = pid_b`
+  fuera, lista blanca de fuentes para SQL (`labels_common`);
+- clustering: `load_human_labels` / `load_trusted_labels` sobre la BD; bandas con `band_source = 'CLAUDE'`, veto y
+  piso 0.95;
+- ganadores: `_human_verdicts` (mayoría dentro de HUMAN, luego CLAUDE);
+- scorer: una etiqueta CLAUDE decide un conflicto `pos_title` + `neg_judge`; `human_label_counts.by_source`;
+- API: la cola `gray` conserva el par etiquetado por Claude con `claude_label` y lo quita tras un POST humano;
+  `queue_pairs` con `label_sources` (incluida la cola `winners`); `random` repetible con `seed`; `review/stats`
+  (`claude`, `by_source_detail`, `human_vs_claude`) y `overview.labels`;
+- lotes: HTML y descripción ≤ 400, categorías, JPEG ≤ 512 px con transparencia, deduplicación de la galería,
+  variante de URL codificada y reintentos (sesión HTTP falsa), caché por URL, registro sin juez ni `p_same`, lotes ya
+  exportados;
+- CSV: columnas, `pair_id` solo, discrepancias, etiquetas y confianzas inválidas, origen inválido, BOM;
+- importación idempotente (creadas → sin cambios → actualizada conservando el origen), la etiqueta humana intacta;
+- κ de Cohen (caso de libro: po 0.70, pe 0.50 → κ 0.40) y acuerdo binario;
+- los tres scripts ejecutados en el proceso sobre datos de prueba (`export` sin red, `import` con `--dry-run` y
+  `--strict`, informe con juez, scorer, decisiones —la circular apartada— y una etiqueta humana).
+
+## 4. Prueba de humo del exportador (contra `mse_dev`)
+
+Con la salida por defecto (`docs/evidencia/etiquetas-claude/batches/`):
+
+```
+$ py scripts/export_review_pairs.py --batch-id smoke --per-queue 3 --seed 42
+[   0.0s] build cv2.3; colas ['winners', 'random', 'gray'] × 3; excluye etiquetas ['HUMAN', 'CLAUDE']; pares de otros lotes excluidos: 0
+[   0.1s] cola winners: 3 pares (fuente pair_decisions)
+[   0.2s] cola random: 3 pares (fuente candidate_pairs)
+[   0.4s] cola gray: 3 pares (fuente candidate_pairs)
+[   0.4s] fotos: 35 para 17 productos → C:\Users\guerr\Documents\mse-wt-labels\raw_data\label_cache
+imagen 2126502/main no descargada (HTTP 403): https://d39ru7awumhhs2.cloudfront.net/colombia/products/2126502/1775790006825773.jpg
+imagen 2126502/g1 no descargada (HTTP 403): https://d39ru7awumhhs2.cloudfront.net/colombia/products/2126502/1775790006825774.jpg
+imagen 1734847/main no descargada (HTTP 403): https://d39ru7awumhhs2.cloudfront.net/colombia/products/1734847/1743111594169452062727d15ca76d9e14f2c8245d47d64a2af1-680x680.png
+imagen 2126502/g2 no descargada (HTTP 403): https://d39ru7awumhhs2.cloudfront.net/colombia/products/2126502/1775790006825770.jpg
+[   1.0s] imágenes 35/35
+[   1.0s] lote smoke: 9 pares; fotos ok 31, fallidas 4 → C:\Users\guerr\Documents\mse-wt-labels\docs\evidencia\etiquetas-claude\batches\smoke
+$ ls docs/evidencia/etiquetas-claude/batches/smoke
+manifest.md
+pairs.json
+```
+
+Esa carpeta se borró después para que `batches/` empiece vacía (sus 9 pares no deben saltarse en los lotes reales).
+La copia que se versiona se exportó igual con `--out-dir docs/evidencia/etiquetas-claude/prueba` (misma semilla,
+mismos 9 pares): [`prueba/smoke/pairs.json`](etiquetas-claude/prueba/smoke/pairs.json) y
+[`prueba/smoke/manifest.md`](etiquetas-claude/prueba/smoke/manifest.md). Las rutas de `image_paths` apuntan al
+worktree `mse-wt-labels`: en un lote real se exporta desde el checkout donde se va a etiquetar.
+
+Comprobación de las fotos del lote versionado (`py -c` con Pillow sobre `pairs.json`):
+
+```
+pares 9 | rutas de fotos 32 | distintas 31 | todas JPEG <= 512 px: True
+lados sin foto: 2
+$ find raw_data/label_cache -name "*.jpg" | wc -l   →  31
+$ du -sh raw_data/label_cache                       →  1.1M
+```
+
+- Las 4 fotos fallidas son 403 del CDN con cualquier variante de URL (`curl` las confirma; 2126502 también tiene
+  `http_403` en `image_hashes`). Los pares `1880287-2126502` y `1121139-1734847` quedan con un lado sin foto: se
+  etiquetan por texto o como UNSURE (el manifiesto los lista).
+- Semilla: dos ejecuciones con `--seed 42` dieron los mismos 9 pares; la segunda sirvió todas las fotos desde la caché.
+- En un sorteo anterior sin la variante de URL fallaron 4 de 34 fotos, 3 de ellas por la recodificación de claves
+  ya codificadas (H-220); con la variante el siguiente sorteo bajó 38/38.
+
+## 5. Importación en simulación (CSV de 2 filas)
+
+[`prueba/smoke/labels-smoke.csv`](etiquetas-claude/prueba/smoke/labels-smoke.csv) (filas de prueba, no son
+etiquetas reales):
+
+```
+$ py scripts/import_claude_labels.py docs/evidencia/etiquetas-claude/prueba/smoke/labels-smoke.csv \
+      --batch-dir docs/evidencia/etiquetas-claude/prueba/smoke --dry-run
+BD mse_dev · fuente CLAUDE · labeled_by=claude-fable-5.1 · SIMULACIÓN (no se escribió nada)
+filas leídas 2: aceptadas 2, rechazadas 0 (formato 0, productos 0); duplicadas en el CSV 0 (gana la última)
+se crearían 2 · se actualizarían 0 · sin cambios 0 · sin origen 0
+por etiqueta: {'DIFFERENT': 1, 'UNSURE': 1}
+por confianza: {'alta': 1, 'baja': 1}
+por origen: {'pair_decisions:winner_neighbor': 2}
+exit=0
+```
+
+Validación con un CSV malo (en el scratchpad, en simulación):
+
+```
+filas leídas 5: aceptadas 0, rechazadas 5 (formato 3, productos 2); duplicadas en el CSV 0 (gana la última)
+  rechazada línea 2: pid_a y pid_b son el mismo producto
+  rechazada línea 3: etiqueta 'MAYBE' fuera de ['SAME', 'VARIANT', 'DIFFERENT', 'UNSURE']
+  rechazada línea 4: confianza 'segura' fuera de ['alta', 'media', 'baja']
+  rechazada línea 5: producto(s) inexistente(s) [7, 999999999]
+  rechazada línea 6: producto(s) inexistente(s) [8, 9]
+exit=1
+```
+
+## 6. Informe de acuerdo con 0 etiquetas
+
+```
+$ py scripts/label_agreement_report.py --out docs/evidencia/etiquetas-claude/acuerdo-0-etiquetas.md
+informe -> …\docs\evidencia\etiquetas-claude\acuerdo-0-etiquetas.md (0 etiquetas de confianza)
+exit=0
+```
+
+[`acuerdo-0-etiquetas.md`](etiquetas-claude/acuerdo-0-etiquetas.md): build `cv2.3`, scorer `ps1` sobre el build de
+pares `rv2.1`; las cinco secciones salen vacías y lo dicen («No hay etiquetas HUMAN ni CLAUDE en `pair_labels`: no hay
+nada que medir»).
+
+## 7. Lotes
+
+El orquestador añade una fila por lote (comandos exactos en [etiquetas-claude.md §2](../etiquetas-claude.md#2-flujo)).
+
+| Lote | Fecha | Exportación (colas × pares, build) | Fotos ok / fallidas | Importación (creadas / actualizadas / rechazadas) | Etiquetas (SAME / VARIANT / DIFFERENT / UNSURE) | Informe |
+|---|---|---|---|---|---|---|
+
+## 8. Pendiente
+
+- La UI no muestra todavía `claude_label` ni los conteos de Claude (no se tocó `frontend/`); la API ya los entrega.
+- Reentrenar `ps2` y reconstruir con las etiquetas: después de importar lotes y medir el acuerdo (D-194).
+- El umbral de D-194 para retirar la fuente CLAUDE es una propuesta, no una medición.
