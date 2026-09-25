@@ -652,6 +652,40 @@ Tamaño máximo de clúster según el método (T12):
 - Rendimiento: la cola `gray` (seq scan de 414 MB) tarda 150–340 ms y no falta ningún índice (ver EXPLAIN en la evidencia).
 - Hay notas menores de consistencia. Detalle en [revisión §H-139](../evidencia/2026-09-25-code-review-1.md).
 
+<!-- agente-ui-evidencia: H-150 … H-154 (UI/API v2 sobre el build real cv2.1). Evidencia: docs/evidencia/2026-09-25-ui-v2-datos-reales.md -->
+
+## H-150 · 2026-09-25 · [UI real] La cola `winners` de la revisión de pares tarda 16–20 s en `cv2.1` (Alto, abierto)
+- `GET /api/v2/review/pairs/?strategy=winners&limit=5` tarda 17–20 s (con `limit=1`, 18.3 s). `gray` tarda 0.69 s y `random` 0.22 s. En la UI, la primera pareja tarda 32 s en aparecer: StrictMode lanza dos peticiones sin `AbortController` (H-138) y la segunda tarda 31.9 s.
+- Causa probable: `_winner_members` toma las 21,464 filas `WinnerV2` (una por clúster PRODUCT) en 4.4 s y el SQL filtra `candidate_pairs` con `ANY` sobre 25,904 pids. Son todos los listados vendibles.
+- Evidencia: [UI real §4](../evidencia/2026-09-25-ui-v2-datos-reales.md) · `docs/evidencia/ui-v2/api-real/00-tiempos.txt`.
+
+## H-151 · 2026-09-25 · [UI real] La UI llama «ganador» a todo clúster PRODUCT (Medio, abierto)
+- En `cv2.1` hay una fila `WinnerV2` por cada clúster PRODUCT, incluidos 8,037 no candidatos. 649 son Media/Alta, con 3–9 proveedores.
+- Dónde se ve:
+  - el Resumen dice «Ganadores v2 21.464» y no muestra los 13,427 candidatos;
+  - la lista incluye por defecto clústeres de 9 proveedores con la insignia «pendiente»;
+  - Familias muestra «3 ganadores» en verde cuando `candidates_inside = 0`;
+  - la revisión pone la insignia verde «ganador» a clústeres sin rank.
+- Evidencia: capturas `real-1`, `real-7`, `real-8` · [UI real §4](../evidencia/2026-09-25-ui-v2-datos-reales.md).
+
+## H-152 · 2026-09-25 · [UI real] La cola `winners` no prioriza candidatos y la encabezan imágenes de marcador de posición (Medio, abierto)
+- En los 5 primeros pares, los 4 vecinos externos salen de clústeres no candidatos (#124604, #133156, #134069) y el par interno tiene rank 9,248: el orden es `strength DESC` global.
+- 3 de los 5 pares enfrentan la misma imagen `PRIVADO.png` (visual 1.00, pHash 0) de listados privados, por ejemplo «Diversi Store RN» ↔ «Nb clic y compra.».
+- Evidencia: `docs/evidencia/ui-v2/api-real/08-review-winners.json`.
+
+## H-153 · 2026-09-25 · [UI real] Los 245 primeros del rank empatan en `winner_score = 0.998999` (Medio, abierto)
+- Los ranks 1–245 tienen el mismo puntaje y el mismo P(S≤2). El rank dentro del empate sigue el `cluster_id` ascendente, así que el «#1» es arbitrario y la UI muestra unas 10 páginas de tarjetas idénticas (★ 1.00, 100 %).
+- Lo produce la fórmula de `docs/winners-v2.md` §5: el tope de margen en 0.70 satura.
+- El rank 1 (#123882) no tiene ninguna fila en `candidate_pairs`.
+- Evidencia: `docs/evidencia/ui-v2/api-real/02-winners-verified-rank.json`, captura `real-2`.
+
+## H-154 · 2026-09-25 · [UI real] Detalles de UI con datos reales (Bajo, abierto)
+- El panel dice «Proveedores … sin verificar» en ganadores VERIFIED, porque lee `ClusterV2.n_suppliers_verified`, que es `null` en 21,463 de los 21,464 clústeres.
+- La búsqueda depende del orden de las palabras: `proyector astronauta` y `astronauta proyector` devuelven 5 resultados cada una, distintos entre sí, y `astronauta` devuelve 39.
+- Los números no tienen un formato uniforme («21464» junto a «21.464», «0.31 %», «1 listados»).
+- «Evidencia entre miembros» queda vacía en los clústeres de un solo listado.
+- Evidencia: captura `real-6` · [UI real §4](../evidencia/2026-09-25-ui-v2-datos-reales.md).
+
 <!-- agente-cluster: H-060 … H-069 (fase 3, rama feat/cluster-v2). Evidencia: docs/evidencia/2026-09-25-cluster-v2.md -->
 
 ## H-060 · 2026-09-25 · Bandas: 1.6 % ACCEPT, 22.8 % GRAY, 75.6 % REJECT; la zona gris es 14 veces lo aceptado

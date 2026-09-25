@@ -1,0 +1,61 @@
+{
+  "count": 2750,
+  "page": 1,
+  "num_pages": 115,
+  "page_size": 24,
+  "next": "http://127.0.0.1:8011/api/v2/families/?page=2",
+  "previous": null,
+  "build_version": "cv2.1",
+  "ordering": "products",
+  "results": [
+    {
+      "cluster_id": 121876,
+      "canonical_title": "camiseta oversize + sudadera 1329861",
+      "image": "https://d39ru7awumhhs2.cloudfront.net/colombia/products/1329861/1758307415Generated Image September 19, 2025 - 1_41PM.png",
+      "dominio_uso": null,
+      "concept_key": null,
+      "concept_name": null,
+      "n_listings": 28,
+      "n_products": 20,
+      "total_suppliers": 1,
+      "winners_inside": 20,
+      "candidates_inside": 20,
+      "price_min": 65000.0,
+      "price_max": 75000.0,
+      "children": [
+        {
+          "cluster_id": 130054,
+          "level": "PRODUCT",
+          "canonical_title": "camisa + pantaloneta oversize 1021843",
+          "image": "https://d39ru7awumhhs2.cloudfront.net/colombia/products/1021843/1758574161Generated Image September 22, 2025 - 3_48PM.png",
+          "n_listings": 1,
+          "n_suppliers": 1,
+          "n_suppliers_verified": null,
+          "competition_tier": "UNIQUE",
+          "price_min": 65000.0,
+          "price_median": 65000.0,
+          "price_max": 65000.0,
+          "dominio_uso": null,
+          "concept_key": null,
+          "concept_name": null,
+          "supplier_names": [
+            "Zona Vip Urban"
+          ],
+          "build_version": "cv2.1",
+          "winner": {
+            "winner_id": 70614,
+            "verification_status": "VERIFIED",
+            "winner_score": 0.998667,
+            "p_low_saturation": 0.999493,
+            "s_upper90": 1.0,
+            "rank": 1746,
+            "is_candidate": true
+          }
+        },
+        {
+          "cluster_id": 126813,
+          "level": "PRODUCT",
+          "canonical_title": "camiseta + pantalonetas oversize 499190",
+          "image": "https://d39ru7awumhhs2.cloudfront.net/colombia/products/499190/1699991724857eb6b627b3ad1d8d081336d9189769.jpg",
+          "n_listings": 1,
+… [recortado: primeras 60 de 7692 líneas; respuesta completa 169,966 bytes]
