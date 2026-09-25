@@ -3,6 +3,7 @@ import { useCallback, useEffect, useRef, useState } from 'react'
 import { ArrowRight, Keyboard, RefreshCw, Gavel } from 'lucide-react'
 import { fetchReviewPairs, fetchReviewStats, postPairLabel } from '../../api.js'
 import { CandidateBadge, Img, LABELS, LABEL_SHORT, fmtN, money, num } from './shared.jsx'
+import { canAct, createLatest, refillOutcome, skipKeys } from './reviewQueue.js'
 
 const STRATEGIES = [
   ['gray', 'Zona gris', 'Pares entre proveedores con similitud visual 0.80–0.95: donde el modelo más duda.'],
@@ -14,7 +15,6 @@ const RELATION = {
   outside_neighbor: 'Vecino fuera del clúster candidato', intra_cluster: 'Dentro del clúster candidato',
 }
 const BATCH = 20
-const SKIP_CAP = 300
 
 const store = {
   get: (k, d) => { try { return window.localStorage.getItem(k) ?? d } catch { return d } },
@@ -111,9 +111,14 @@ export default function PairReview() {
   const [toast, setToast] = useState(null)
   const [loading, setLoading] = useState(true)
   const [exhausted, setExhausted] = useState(false)
+  // the server only returned pairs already seen: the skip list could not name them all (H-195)
+  const [stalled, setStalled] = useState(false)
   const [err, setErr] = useState(null)
   const queueRef = useRef([])
-  const doneRef = useRef(new Set()) // labeled or skipped this session
+  const doneRef = useRef(new Set()) // labeled or skipped this session: never shown again
+  const skippedRef = useRef([]) // skipped with →, in order: the server cannot know them (H-195)
+  const pendingRef = useRef(new Set()) // labels whose POST has not landed yet
+  const statsLatest = useRef(createLatest()) // a slow stats answer must not overwrite a newer one
   const fetching = useRef(false)
   const reqId = useRef(0)
   const inflight = useRef(null) // AbortController of the request in flight (H-150)
@@ -131,7 +136,10 @@ export default function PairReview() {
     clearTimeout(toastTimer.current)
     toastTimer.current = setTimeout(() => setToast(null), 1300)
   }
-  const refreshStats = useCallback(() => { fetchReviewStats().then(setStats).catch(() => {}) }, [])
+  const refreshStats = useCallback(() => {
+    const isLatest = statsLatest.current.next()
+    fetchReviewStats().then((d) => { if (isLatest()) setStats(d) }).catch(() => {})
+  }, [])
 
   const refill = useCallback(async (reset = false) => {
     if (fetching.current && !reset) return
@@ -144,7 +152,10 @@ export default function PairReview() {
     fetching.current = true
     try {
       const base = reset ? [] : queueRef.current
-      const skip = [...doneRef.current, ...base.map((p) => p.key)].slice(-SKIP_CAP).join(',')
+      // labelled pairs are excluded by the server once saved: only skipped, in-flight and queued pairs
+      // go in ?skip= (before, the labelled ones filled the 300-key cap and the queue looked empty, H-195)
+      const skip = skipKeys({ skipped: skippedRef.current, pending: [...pendingRef.current],
+        queued: base.map((p) => p.key) }).keys.join(',')
       const params = { strategy, limit: BATCH, skip, ...(strategy === 'winners' && includeJudged ? { include_judged: 1 } : {}) }
       const d = await fetchReviewPairs(params, { signal: ctrl.signal })
       if (my !== reqId.current) return
@@ -156,7 +167,9 @@ export default function PairReview() {
         const have = new Set(cur.map((p) => p.key))
         return [...cur, ...fresh.filter((p) => !have.has(p.key))]
       })
-      setExhausted(fresh.length === 0)
+      const outcome = refillOutcome(d.pairs.length, fresh.length)
+      setExhausted(outcome === 'exhausted')
+      setStalled(outcome === 'stalled')
     } catch (e) {
       if (e?.name === 'AbortError') return
       if (my === reqId.current) setErr(String(e))
@@ -167,10 +180,12 @@ export default function PairReview() {
   }, [strategy, includeJudged])
 
   useEffect(() => {
-    setLoading(true); setQueue([]); setExhausted(false); refill(true); refreshStats()
+    setLoading(true); setQueue([]); setExhausted(false); setStalled(false); refill(true); refreshStats()
     return () => { inflight.current?.abort(); inflight.current = null; fetching.current = false }
   }, [strategy, refill, refreshStats])
-  useEffect(() => { if (!loading && !exhausted && queue.length <= 3) refill() }, [queue.length, loading, exhausted, refill])
+  useEffect(() => {
+    if (!loading && !exhausted && !stalled && !err && queue.length <= 3) refill()
+  }, [queue.length, loading, exhausted, stalled, err, refill])
   useEffect(() => { preload(queue[1]); preload(queue[2]) }, [queue])
   useEffect(() => { store.set('mse.review.strategy', strategy) }, [strategy])
   useEffect(() => { store.set('mse.review.labeledBy', labeledBy) }, [labeledBy])
@@ -179,15 +194,17 @@ export default function PairReview() {
 
   const label = useCallback((code) => {
     const p = queueRef.current[0]
-    if (!p || errRef.current) return
+    if (!canAct({ pair: p, error: errRef.current })) return
     doneRef.current.add(p.key)
+    pendingRef.current.add(p.key)
     advance()
     setSession((n) => n + 1)
     setLast({ key: p.key, code })
     flash(code === 'DIFFERENT' ? 'reject' : 'match', `✓ ${LABEL_SHORT[code]} · #${p.pid_a} ↔ #${p.pid_b}`)
     postPairLabel({ pid_a: p.pid_a, pid_b: p.pid_b, label: code, notes: notes || null, labeled_by: labeledBy || null, origin: p.origin })
-      .then(refreshStats)
+      .then(() => { pendingRef.current.delete(p.key); refreshStats() })
       .catch((e) => {
+        pendingRef.current.delete(p.key)
         doneRef.current.delete(p.key)
         setQueue((q) => [p, ...q])
         setSession((n) => n - 1)
@@ -197,12 +214,22 @@ export default function PairReview() {
 
   const skip = useCallback(() => {
     const p = queueRef.current[0]
-    if (!p || errRef.current) return
+    if (!canAct({ pair: p, error: errRef.current })) return
     doneRef.current.add(p.key)
+    skippedRef.current.push(p.key)
     advance()
   }, [])
 
+  const reload = () => {
+    doneRef.current = new Set(); skippedRef.current = []
+    setLoading(true); setExhausted(false); setStalled(false); setErr(null); refill(true)
+  }
+
+  // No listener at all while no pair is visible (empty queue, loading, error, skip limit): 1–4 and →
+  // must never act on a pair the owner cannot see (H-133, H-187, H-195).
+  const actionable = canAct({ pair, error: err })
   useEffect(() => {
+    if (!actionable) return undefined
     const onKey = (e) => {
       // Holding a key auto-repeats: without this, one press labelled several pairs unseen (H-133).
       if (e.repeat || errRef.current) return
@@ -213,7 +240,7 @@ export default function PairReview() {
     }
     window.addEventListener('keydown', onKey)
     return () => window.removeEventListener('keydown', onKey)
-  }, [label, skip])
+  }, [label, skip, actionable])
 
   const s = stats?.by_label || {}
   const desc = STRATEGIES.find(([k]) => k === strategy)?.[2]
@@ -257,11 +284,18 @@ export default function PairReview() {
         <div className="empty-state">No se pudo cargar la cola. {err} <button className="v2-btn" onClick={() => refill(true)}><RefreshCw size={14} /> Reintentar</button></div>
       ) : loading && !pair ? (
         <div className="loading"><div className="spinner" />Buscando pares…</div>
+      ) : !pair && stalled ? (
+        <div className="empty-state">
+          <div className="big">Se alcanzó el límite de pares omitidos, recarga</div>
+          Omitiste muchos pares en esta sesión y el servidor solo devuelve pares que ya viste. Recarga para empezar de
+          nuevo (los pares omitidos vuelven a la cola; los etiquetados no).
+          <div style={{ marginTop: 14 }}><button className="v2-btn" onClick={reload}><RefreshCw size={14} /> Recargar</button></div>
+        </div>
       ) : !pair ? (
         <div className="empty-state">
           <div className="big">No quedan pares en esta estrategia</div>
           {meta?.note || 'Prueba otra estrategia o vuelve cuando haya nuevos candidatos.'}
-          <div style={{ marginTop: 14 }}><button className="v2-btn" onClick={() => { doneRef.current = new Set(); setLoading(true); setExhausted(false); refill(true) }}><RefreshCw size={14} /> Volver a consultar</button></div>
+          <div style={{ marginTop: 14 }}><button className="v2-btn" onClick={reload}><RefreshCw size={14} /> Volver a consultar</button></div>
         </div>
       ) : (
         <>
@@ -273,11 +307,12 @@ export default function PairReview() {
           <div className="v2-actionbar">
             <div className="v2-actions">
               {LABELS.map((l) => (
-                <button key={l.code} className={`v2-lbtn ${l.cls}`} onClick={(e) => { e.currentTarget.blur(); label(l.code) }}>
+                // e.detail > 1: second click of a double click, which would label the NEXT pair unseen (H-195)
+                <button key={l.code} className={`v2-lbtn ${l.cls}`} onClick={(e) => { e.currentTarget.blur(); if (e.detail > 1) return; label(l.code) }}>
                   <kbd>{l.key}</kbd>{l.text}
                 </button>
               ))}
-              <button className="v2-lbtn skip" onClick={(e) => { e.currentTarget.blur(); skip() }}><kbd>→</kbd>Siguiente <ArrowRight size={15} /></button>
+              <button className="v2-lbtn skip" onClick={(e) => { e.currentTarget.blur(); if (e.detail > 1) return; skip() }}><kbd>→</kbd>Siguiente <ArrowRight size={15} /></button>
             </div>
             <div className="v2-notes">
               <input value={notes} onChange={(e) => setNotes(e.target.value)} placeholder="Nota opcional (p. ej. «misma foto, distinto voltaje»)…" maxLength={4000} />

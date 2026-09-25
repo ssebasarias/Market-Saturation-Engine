@@ -73,11 +73,15 @@ export default function WinnersV2() {
   useEffect(() => { fetchOverviewV2().then(setOv).catch(() => setOv(null)) }, [])
   useEffect(() => { setPage(1) }, [dq, status, basis, tier, dominio, ordering, candidate])
   useEffect(() => {
+    // Cancel the previous request: a slower answer (or the 404 of page N with new filters, before the
+    // page resets to 1) must not overwrite the newer one (H-195).
+    const ctrl = new AbortController()
     setLoading(true)
-    fetchWinnersV2({ q: dq, status, basis, tier, dominio, ordering, candidate, page })
-      .then((d) => { setData(d); setErr(null) })
-      .catch((e) => setErr(String(e)))
-      .finally(() => setLoading(false))
+    fetchWinnersV2({ q: dq, status, basis, tier, dominio, ordering, candidate, page }, { signal: ctrl.signal })
+      .then((d) => { if (!ctrl.signal.aborted) { setData(d); setErr(null) } })
+      .catch((e) => { if (!ctrl.signal.aborted && e?.name !== 'AbortError') setErr(String(e)) })
+      .finally(() => { if (!ctrl.signal.aborted) setLoading(false) })
+    return () => ctrl.abort()
   }, [dq, status, basis, tier, dominio, ordering, candidate, page])
 
   const byStatus = (candidate ? ov?.winners?.candidates_by_status : ov?.winners?.by_status) || {}

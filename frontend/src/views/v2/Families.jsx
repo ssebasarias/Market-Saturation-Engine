@@ -102,7 +102,11 @@ export default function Families() {
   useEffect(() => { fetchOverviewV2().then(setOv).catch(() => setOv(null)) }, [])
   useEffect(() => { setPage(1) }, [dq, dominio, ordering])
   useEffect(() => {
-    fetchFamiliesV2({ q: dq, dominio, ordering, page }).then((d) => { setData(d); setErr(null) }).catch((e) => setErr(String(e)))
+    const ctrl = new AbortController() // the newest filters win (H-195)
+    fetchFamiliesV2({ q: dq, dominio, ordering, page }, { signal: ctrl.signal })
+      .then((d) => { if (!ctrl.signal.aborted) { setData(d); setErr(null) } })
+      .catch((e) => { if (!ctrl.signal.aborted && e?.name !== 'AbortError') setErr(String(e)) })
+    return () => ctrl.abort()
   }, [dq, dominio, ordering, page])
 
   return (

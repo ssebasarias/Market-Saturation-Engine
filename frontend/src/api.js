@@ -49,9 +49,9 @@ export const submitDecision = (body) => post('/admin/cluster-audit/decide/', bod
 // ── API v2 (docs/ui-v2.md) ─────────────────────────────────────────────────
 export const fetchOverviewV2 = (params) => get(`/v2/overview/${qs(params)}`)
 export const fetchBuildsV2 = (opts) => get('/v2/builds/', opts)
-export const fetchWinnersV2 = (params) => get(`/v2/winners/${qs(params)}`)
-export const fetchClusterV2 = (id) => get(`/v2/clusters/${id}/`)
-export const fetchFamiliesV2 = (params) => get(`/v2/families/${qs(params)}`)
+export const fetchWinnersV2 = (params, opts) => get(`/v2/winners/${qs(params)}`, opts)
+export const fetchClusterV2 = (id, opts) => get(`/v2/clusters/${id}/`, opts)
+export const fetchFamiliesV2 = (params, opts) => get(`/v2/families/${qs(params)}`, opts)
 export const fetchReviewPairs = (params, opts) => get(`/v2/review/pairs/${qs(params)}`, opts)
 export const postPairLabel = (body) => post('/v2/review/pairs/', body)
-export const fetchReviewStats = () => get('/v2/review/stats/')
+export const fetchReviewStats = (opts) => get('/v2/review/stats/', opts)
