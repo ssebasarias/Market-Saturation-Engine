@@ -1,6 +1,6 @@
 # Precisión por regla de las bandas frente a las etiquetas CLAUDE
 
-- Generado: 2026-09-25 08:52 · BD `mse_dev` · build `cv2.3` · scorer `ps1` (ACCEPT p ≥ 0.9, REJECT p < 0.00378)
+- Generado: 2026-09-25 09:15 · BD `mse_dev` · build `cv2.3` · scorer `ps1` (ACCEPT p ≥ 0.9, REJECT p < 0.00378)
 - Comando: `py scripts/label_rule_precision_report.py --build cv2.3 --scorer ps1 --out docs/evidencia/calibracion/precision-reglas-cv2.3.md`
 - Etiquetas CLAUDE: 600 pares (b01 300, b02 300); en `candidate_pairs`: 600; con decisión en `cv2.3`: 600; con `p_same` de `ps1`: 600.
 - Regla recalculada con `BANDS_V1` sobre las señales de `candidate_pairs` (`label_calibration.rule_bands`); diferencias con `band_initial` guardado: **0**.
@@ -237,3 +237,25 @@ Reglas de ACCEPT dentro de G (pares de `cv2.3` aceptados por esa regla con visua
 | 1583360-2057318 | SAME | winner_neighbor | MARY RUTH´S LIQUID MORNING ‖ MARY RUTH FRESA | `mary ruth s liquid morning` ‖ `mary ruth fresa` | 0.825 | 0.709 | 0.596 | 0.333 | 28 | 0.973 | 0.004 | 346940/35040 | [conf=media] mismo MaryRuth's Liquid Morning Multivitamin frasco rojo; B dice fresa pero l |
 | 1752413-2151611 | SAME | winner_neighbor | Exprimidor De Tubos Multiuso ‖ Exprimidor de crema dental | `exprimidor de tubos multiuso` ‖ `exprimidor de crema dental` | 0.816 | 0.356 | 0.678 | 0.333 | 24 | 0.909 | 0.004 | 13544/32318 | [conf=alta] mismo exprimidor de tubos rojo con palanca giratoria; mismo molde |
 | 2093931-2152922 | SAME | winner_neighbor | DROPI CUP,CREMA FORGE ‖ Forge Skin | `dropi cup crema forge` ‖ `forge skin` | 0.810 | 0.501 | 0.560 | 0.200 | 30 | 0.727 | 0.004 | 434826/205895 | [conf=alta] mismo frasco Forge Skin bálsamo facial de sebo para hombre 50 g |
+
+## 7. `PHASH`: ¿fotos plantilla del proveedor?
+
+Para cada par etiquetado que aceptó `PHASH`: cuántos otros productos tienen una foto a Hamming ≤ 4 de alguna foto de cada lado (`image_hashes`, 62,120 fotos con pHash) y cuántos son del mismo proveedor. Una guarda «foto compartida por ≥ k productos del proveedor» no actuaría sobre estos pares.
+
+| par | etiqueta | pHash | lado A: otros productos con la foto | lado B | títulos |
+|---|---:|---:|---:|---:|---:|
+| 1546381-1591555 | SAME | 0 | 3 (0 del mismo proveedor) | 1 (0 del mismo proveedor) | Peluche Realista Nutria Bebe E ‖ DI Peluche Antiestres Dormilon |
+| 1650613-1875200 | UNSURE | 0 | 1 (0 del mismo proveedor) | 1 (0 del mismo proveedor) | PRIV Multishop ‖ SuperMagnesio x 2 |
+| 1684659-2027259 | SAME | 4 | 1 (0 del mismo proveedor) | 1 (0 del mismo proveedor) | Llavero quita motas 33077W ‖ Llavero Quita Motas Reutilizab |
+| 1904802-1935038 | SAME | 0 | 1 (0 del mismo proveedor) | 1 (0 del mismo proveedor) | Lapiz de maquillaje 4 en 1 ‖ LAPIZ 4 EN 1 MAQUILLAJE |
+| 2074309-2126398 | DIFFERENT | 2 | 2 (0 del mismo proveedor) | 2 (0 del mismo proveedor) | OXYLAKY PETS - Regulador Estad ‖ OXYLAKY PETS - Articulaciones |
+| 2140773-2140836 | VARIANT | 0 | 1 (0 del mismo proveedor) | 1 (0 del mismo proveedor) | ESPEJO ACRILICO DECORATIVO PAR ‖ ESPEJO ACRILICO DECORAZION HOG |
+| 2162762-2162909 | SAME | 0 | 3 (1 del mismo proveedor) | 3 (1 del mismo proveedor) | Masculinidad enfoque maca ‖ Suplemento hombre vitalidad ma |
+
+## 8. Cobertura del visual (por qué hay tantos pares «sin visual»)
+
+| listados activos vendibles (hoy) | con URL de foto | con embedding visual | con foto y sin embedding | … creados antes de hoy | con foto y sin filas en product_images |
+|---|---:|---:|---:|---:|---:|
+| 39,222 | 38,747 | 19,373 | 19,374 | 6,231 | 5,858 |
+
+En `cv2.3`, pares aceptados sin visual: `TITLE_EXACT` 1,013, `TEXT_ONLY` 1,246.

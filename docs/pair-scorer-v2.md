@@ -90,3 +90,51 @@ como `pos_human`/`neg_human` y deciden los conflictos; `stats.human_label_counts
 Ojo: un scorer entrenado con etiquetas de Claude no sirve para medir el acuerdo con Claude (H-221). Para medir la
 precisión real hace falta la cola `random` (D-123) y una cola de desacuerdos reglas ↔ ps1 (D-146). Con ≥ 200 etiquetas
 aleatorias se puede estimar `π_T` directamente y dejar el ancla de reglas.
+
+## `ps2` y bandas `psb-v2` — **propuesta** (agente-calibracion, D-211, D-212)
+
+Evidencia: [`evidencia/2026-09-25-calibracion-etiquetas.md`](evidencia/2026-09-25-calibracion-etiquetas.md) §3 y
+[`evidencia/calibracion/scorer-cv.md`](evidencia/calibracion/scorer-cv.md). **Vigente solo si el orquestador lo adopta**:
+el clusterizador sigue usando `ps1` / `psb-v1` por defecto (`SCORER_V1`).
+
+- **Qué es.** `ps1` reentrenado con las 600 etiquetas CLAUDE como `pos_human` (95) / `neg_human` (486) además de las
+  etiquetas libres `psl-v1`; mismas features `psf-v1`, mismo modelo, misma calibración (isotónica + prior anclado en las
+  reglas). `MODEL_V1["human_weight"]` multiplica el peso de esas filas (1.0 = `ps1`); `ps2` usa 1.0, el mejor de 1 / 5 / 20
+  en la validación cruzada.
+
+  ```bash
+  py manage.py train_pair_scorer --version ps2 --human-weight 1      # ~20 s en CPU; manifiesto docs/evidencia/pair-scorer/manifest-ps2.json
+  py manage.py score_candidate_pairs --version ps2                   # 701,545 filas de pair_scores (ps1 no se toca)
+  py scripts/calib_scorer_cv.py --weights 1,5,20 \
+      --out docs/evidencia/calibracion/scorer-cv.md --oof-csv docs/evidencia/calibracion/scorer-cv-oof.csv
+  ```
+
+- **Evaluación honesta** (`calib_scorer_cv.py`): 5 folds agrupados por componentes conexas de los 600 pares CLAUDE; en
+  cada fold se entrena el scorer completo sin **ninguna** fila de los pares de prueba (tampoco sus etiquetas libres) y se
+  puntúan con `Scorer.p_same`. `ps1` es el `p_same` guardado (sin CLAUDE, pero con las etiquetas libres de esos pares).
+
+  | modelo | AUC | ACCEPT p ≥ 0.90 | REJECT p < 0.00378 (FNR) | GRAY |
+  |---|---:|---:|---:|---:|
+  | `ps1` | 0.875 | 10 (10/10 correctos) | 182 (1/95) | 68.0 % |
+  | libre (CV, sin CLAUDE) | 0.870 | 4 (4/4) | 177 (3/95) | 69.8 % |
+  | `ps2` (w = 1) | 0.877 | 0 | 142 (1/95) | 76.3 % |
+  | w = 5 / w = 20 | 0.860 / 0.848 | 0 / 0 | 102 / 88 (1/95) | 83.0 % / 85.3 % |
+
+  Las etiquetas CLAUDE casi no mejoran la discriminación con las features `psf-v1` (H-244): los pares difíciles no se
+  separan con visual/título/precio (los errores de `VISUAL_TITLE` y de títulos plantilla tienen las mismas señales que
+  los aciertos).
+- **Calibración (H-243).** En la zona difícil `p_same` es **subconfiado**: en la muestra de probabilidad (colas `gray` +
+  `random`), los pares con `ps1` en [0.05, 0.2) son positivos el 31 % de las veces (9/29) y en [0.2, 0.5) el 80 % (8/10).
+  Por eso ACCEPT a 0.90 casi no dispara y la `q = p_same` de ganadores (D-148) subestima los proveedores pendientes.
+- **Bandas `psb-v2`** (para `ps2`; `SCORER_V2` en `clustering_v2/config.py`):
+  - ACCEPT si `p ≥ 0.50`: fuera de fold, 17/17 correctos sobre las etiquetas CLAUDE (Wilson 82–100 %) y FPR 0.17 % en los
+    negativos duros de todas las etiquetas (D-144 pide ≤ 1 %);
+  - REJECT si `p < 0.005`: FNR 1/95 sobre las positivas CLAUDE fuera de fold y 1.8 % sobre todas las positivas fuera de
+    fold (`reject_below_fnr` del manifiesto = 0.00548); el criterio de D-144 (FNR ≤ 2 %) se mantiene;
+  - con `ps1` estos umbrales **no** sirven (su escala es más baja: rechazaría 7/95 positivos).
+- **Qué falta para que el scorer ayude de verdad** (propuesto): features `psf-v2` con el contexto de `bands-v2`
+  (códigos de modelo distintos —24/24 pares etiquetados con conflicto son DIFFERENT, H-246—, frecuencia del
+  `title_core`, foto pendiente), y recalibrar `p_same` con una muestra aleatoria etiquetada mayor (D-143 pedía ≥ 200).
+- **Artefactos.** `models/pair_scorer/ps2/` vive en el worktree `mse-wt-calib` (no versionado); `pair_scores` guarda
+  `model_sha1` y `pairs_build_version = rv2.1` (D-164, D-172). Copiar la carpeta al checkout principal antes de borrar el
+  worktree o reentrenar con el mismo comando.

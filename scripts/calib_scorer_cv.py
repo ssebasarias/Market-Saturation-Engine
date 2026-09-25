@@ -237,6 +237,22 @@ def main() -> int:
         rows.append(r)
     lines(lcal.md_table(["tramo de p", *[f"`{n}`" for n in cols]], rows))
 
+    w("### 2.1 Solo la muestra probabilística (colas `gray` + `random`)")
+    w()
+    w("Las colas `winner_neighbor` e `intra` eligen pares por la estructura de los clústeres; `gray` (orden md5 dentro de "
+      "visual [0.80, 0.95)) y `random` solo por las señales del par.")
+    w()
+    prob = lab_df["origin"].isin(["candidate_pairs:gray", "candidate_pairs:random"]).to_numpy()
+    rows = []
+    for lo_, hi_ in zip(BINS[:-1], BINS[1:]):
+        r = [f"[{lo_:g}, {min(hi_, 1):g}{']' if hi_ > 1 else ')'}"]
+        for name, p in cols.items():
+            m = prob & (p >= lo_) & (p < hi_) & (y >= 0)
+            k, n = int((y[m] == 1).sum()), int(m.sum())
+            r.append(f"{k}/{n}" + (f" ({100 * k / n:.0f} %)" if n else ""))
+        rows.append(r)
+    lines(lcal.md_table(["tramo de p", *[f"`{n}`" for n in cols]], rows))
+
     w("## 3. Umbrales propuestos (`psb-v2`)")
     w()
     rows = []

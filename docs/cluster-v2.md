@@ -222,3 +222,43 @@ py scripts/cluster_scorer_report.py --before cv2.1 --after cv2.2         # tabla
 - 62 clústeres con ≤ 2 proveedores ganan proveedores, 59 de ellos por una arista SCORER.
 - Los 133 ACCEPT comparten p = 0.922, el último bloque de la isotónica, y el average-linkage solo fusiona 39.
 - Con `--no-scorer`, el mismo código reproduce `cv2.1` a nivel PRODUCT.
+
+## 10. `bands-v2` — **propuesta** (agente-calibracion, D-210; vigente solo si el orquestador la adopta)
+
+Medida con las 600 etiquetas CLAUDE ([evidencia](evidencia/2026-09-25-calibracion-etiquetas.md)): en `cv2.3`, 20 de los
+63 pares etiquetados que las bandas aceptaron son DIFFERENT. `BANDS_V2` (`config.py`) = `BANDS_V1` más estas guardas; lo
+que una guarda detiene queda **GRAY** con motivo propio (lo decide el scorer o el juez), nunca REJECT:
+
+| guarda (clave) | qué hace | motivo | etiquetas afectadas |
+|---|---|---|---|
+| `title_exact_visual_min` 0.80 + `visual_jaccard_excludes_title_core_equal` | `TITLE_EXACT` con visual ≥ 0.80; `VISUAL_JACCARD` no re-acepta pares de `title_core` igual (su Jaccard es 1) | `GRAY_TITLE_LOW_VISUAL` | 1 DIFFERENT |
+| `title_exact_max_core_freq` 4 + `title_exact_generic_visual_min` 0.90 | `title_core` de más de 4 listados = título plantilla: `TITLE_EXACT` solo con visual ≥ 0.90, nunca sin visual (tampoco `TEXT_ONLY`) | `GRAY_GENERIC_TITLE` | 3 DIFFERENT, 7 VARIANT |
+| `model_code_guard` | códigos de modelo distintos en el título crudo (NF9250 / NF8070): ninguna regla de texto acepta | `GRAY_MODEL_CODE` | 8 DIFFERENT |
+| `same_supplier_model_code_guard` | lo mismo entre dos listados de un proveedor: arista `SAME_SUPPLIER` de peso 0 y fuera del paso de variantes (H-245) | `SAME_SUPPLIER_MODEL_CODE` | — (pares del mismo proveedor) |
+| `text_only_requires_missing_image` | `TEXT_ONLY` solo si un lado no tiene foto; si las dos existen, el visual está pendiente | `GRAY_TEXT_IMAGE_PENDING` | 2 DIFFERENT, 1 UNSURE |
+| `visual_title_enabled` False | `VISUAL_TITLE` apagada (5/10 en la muestra `gray`, H-242) | `GRAY_VISUAL_TITLE` | 5 DIFFERENT, 10 positivos |
+
+- **Contexto de catálogo.** Las guardas leen `PairTable.title_core_freq`, `both_have_image` y `model_conflict`, que llena
+  `bands.attach_catalog_context(pairs, catalog)` (el pipeline lo llama solo si la config lo pide, `bands.needs_context`).
+  `bands.model_codes(title)` = tokens con letras y dígitos que no son cantidad, unidad, pack ni ordinal («30ml», «x3», «4K»,
+  «1080p», «3en1» no cuentan). `bands-v1` no cambia (test con y sin contexto).
+- **Resultado sobre las etiquetas** (sin etiquetas en el build, `ps2` fuera de fold): precisión de ACCEPT 66.7 % → 96.4 %
+  [82–99], recobrado 42.1 % → 28.4 %; co-agrupación en el clúster 61.5 % → 95.7 % de precisión y 42.1 % → 23.2 % de
+  recobrado; 19 de los 20 falsos ACCEPT corregidos (queda un `PHASH`, H-249). Población: ACCEPT de las reglas 11,360 →
+  4,923; GRAY final 74,679 → 100,391.
+- **Cómo se usa:**
+
+  ```bash
+  py manage.py build_clusters_v2 --build cv2.4-lab --judge-cache-only --rebuild --bands bands-v2 --scorer-version ps2
+  py manage.py score_winners_v2 --build cv2.4-lab --pair-scores-version ps2 --rebuild
+  # sin etiquetas (medir sin circularidad, H-221):
+  py manage.py build_clusters_v2 --build cv2.4-lab-nl --judge-cache-only --no-labels --bands bands-v2 --scorer-version ps2 --dry-run
+  ```
+
+  Opciones nuevas: `--bands bands-v1|bands-v2` (defecto v1), `--no-labels`, `--scorer-accept` / `--scorer-reject`
+  (defecto: los de la versión, `SCORER_CONFIGS`; `ps2` → `psb-v2`, ACCEPT 0.50 / REJECT 0.005, D-212).
+- **Builds de laboratorio** (no publicados, `ready`): `cv2.4-lab-v1` (`bands-v1` + `ps1` + etiquetas, control) y `cv2.4-lab`
+  (`bands-v2` + `ps2` + etiquetas). Comparación con `cv2.3`: [`calibracion/builds-lab.md`](evidencia/calibracion/builds-lab.md).
+- **Riesgo antes de adoptarla (D-216):** apagar `VISUAL_TITLE` y las demás guardas manda ~6,400 pares aceptados a GRAY;
+  con `p_same` subconfiado (H-243) los ganadores los cuentan poco y los candidatos pendientes crecen (+1,392 productos del
+  universo de `cv2.3` en candidatos de `cv2.4-lab`). Recalibrar la `q` de ganadores va con la adopción.

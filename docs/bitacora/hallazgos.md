@@ -1153,3 +1153,87 @@ Tamaño máximo de clúster según el método (T12):
 ## H-213 · 2026-09-25 · Ruido de datos observado por los anotadores del lote `b01`
 - Descripción con datos personales de un tercero (nombre, dirección y cédula) en el listado 1997564; descripciones de relleno («xxxx…»), descripciones de otro producto (plantilla de perfume en unos audífonos), galerías con fotos de otro artículo (156706 g2, 1962202 g1, 1920838 g1), fotos de logo o «PRIVADO» como imagen principal, títulos que no corresponden a la foto (1827351, 1100523, 1572690, 1974504, 349571, 798777), listados con 15 o más categorías, precios absurdos ($100, $7,500).
 - Sugerencia: regla de higiene para ocultar descripciones con patrones de cédula/dirección en la UI y en las exportaciones; y no usar la imagen principal cuando sea un logo o placeholder (ya se filtra en parte, H-150).
+
+<!-- agente-calibracion: H-240 … H-249 (calibración con las 600 etiquetas CLAUDE, rama feat/calibracion-etiquetas). Evidencia: docs/evidencia/2026-09-25-calibracion-etiquetas.md -->
+
+## H-240 · 2026-09-25 · [Calibración] `TITLE_EXACT` acepta títulos plantilla y modelos distintos: 12 de 35 pares etiquetados son DIFFERENT
+- Precisión 23/35 = 65.7 % [49–79] (UNSURE 1). 10 de los 12 errores son relojes **sin visual** entre las cuentas 12108 y
+  44131: `title_core` «reloj naviforce original analogo» (19 listados activos) o «reloj dama g-force mujer digital
+  deporti» (5). El código de modelo («Nf9250», «Nf8070»…) solo está en el título crudo: `title_clean` y `title_core` lo
+  borran. El otro error, «YERBA MAGIC X3» (sobres de polvo) frente a «YERBA MAGIC» (cápsulas), tiene visual 0.793.
+- 1,013 de los 1,855 `TITLE_EXACT` de `cv2.3` no tienen visual. Todos los `TITLE_EXACT` etiquetados con `title_core`
+  compartido por ≤ 4 listados son correctos (13/13 decididos), y la muestra viene de la cola `intra` (sesgada).
+- Evidencia: [precision-reglas-cv2.3.md](../evidencia/calibracion/precision-reglas-cv2.3.md) §1, §6.1.
+
+## H-241 · 2026-09-25 · [Calibración] El camino «sin visual» vive de fotos sin embedding: 6,231 listados anteriores a hoy tienen foto y no tienen `embedding_visual`
+- A las 09:20, de 39,222 listados activos vendibles 38,747 tienen URL de foto y 19,373 embedding visual; de los 19,374 con
+  foto y sin embedding, 6,231 son anteriores a hoy (los demás los está cargando el loader) y 5,858 no tienen filas en
+  `product_images` (la foto nunca se bajó). La cifra crece con cada carga.
+- De ahí salen los 1,246 `TEXT_ONLY` de `cv2.3` (todos sin visual) y la mitad de los `TITLE_EXACT`. `TEXT_ONLY` acierta
+  1/3 en las etiquetas («cortina de baño en tela» / «Cortina De Baño A-021» y dos pipetas de gas distintas, MiniLM ≥ 0.96).
+- Evidencia: [precision-reglas-cv2.3.md](../evidencia/calibracion/precision-reglas-cv2.3.md) §6.1 y §8.
+
+## H-242 · 2026-09-25 · [Calibración] `VISUAL_TITLE` acierta la mitad: ~2,000 falsos ACCEPT estimados en el estrato visual [0.80, 0.95)
+- 10/15 en todas las colas y **5/10** en la muestra de la cola `gray` (probabilística). `cv2.3` acepta por esta regla
+  4,002 pares con visual en [0.80, 0.95): 2,001 falsos ACCEPT estimados [947–3,055].
+- Sus errores (lámpara solar COB frente a aplique LED, AirPods Pro 1.ª frente a 2.ª generación, astronauta de pie frente a
+  sentado…) tienen las mismas señales que sus aciertos (visual 0.80–0.87, MiniLM 0.87–0.92, bge, pHash 20–38, precio): no
+  hay umbral que los separe; ni `ps1` ni `ps2` los distinguen (p 0.003–0.13 en ambos grupos).
+- Evidencia: [precision-reglas-cv2.3.md](../evidencia/calibracion/precision-reglas-cv2.3.md) §1, §5.
+
+## H-243 · 2026-09-25 · [Calibración] `p_same` es subconfiado en la zona difícil (`ps1` y `ps2`)
+- En la muestra probabilística (colas `gray` + `random`, 342 pares decididos), los pares con `ps1` en [0.00378, 0.05) son
+  positivos el 8 % de las veces (10/121), en [0.05, 0.2) el 31 % (9/29) y en [0.2, 0.5) el 80 % (8/10); `ps2` fuera de fold
+  da 12/35 en [0.05, 0.2) y 7/7 en [0.5, 0.9). Las colas eligen pares por sus señales, así que la fracción observada
+  estima P(mismo | p).
+- Consecuencias: ACCEPT a 0.90 casi no dispara (133 `SCORER_ACCEPT` en `cv2.2/2.3`) y la `q = p_same` de ganadores (D-148)
+  subestima los proveedores pendientes, lo que infla P(S ≤ 2).
+- Causa probable: la isotónica se ajusta con etiquetas libres fáciles (pHash, `title_core`) y el prior de las reglas
+  (2.05 % con foto) viene de las mismas reglas cuyos errores mide H-242.
+- Evidencia: [scorer-cv.md](../evidencia/calibracion/scorer-cv.md) §2 y §2.1 (por cola).
+
+## H-244 · 2026-09-25 · [Calibración] Las 581 etiquetas CLAUDE decisivas casi no mejoran la discriminación del scorer con `psf-v1`
+- Validación cruzada de 5 folds agrupados sobre los 600 pares: AUC `ps1` 0.875, libre 0.870, `ps2` (peso 1) 0.877, peso 5
+  0.860, peso 20 0.848. Con más peso el modelo aprende la mezcla de las colas (más GRAY: 76 % → 85 %) sin separar mejor.
+- Los pares que fallan no tienen una señal que los distinga en `psf-v1` (H-242); sí la tienen fuera de él (H-246).
+- Evidencia: [scorer-cv.md](../evidencia/calibracion/scorer-cv.md) §1.
+
+## H-245 · 2026-09-25 · [Calibración] El paso de variantes del mismo proveedor (D-063) une modelos distintos con título plantilla
+- En la corrida sin etiquetas de `bands-v2`, 5 de los 20 falsos ACCEPT corregidos seguían en el mismo clúster: un clúster
+  de 10 relojes Naviforce (8 modelos, cuentas 12108 y 44131) nacido de un `JUDGE_SAME` correcto NF6103–NF6103 más aristas
+  `SAME_SUPPLIER` con `fused` 1.0 (títulos idénticos sin visual) y el adjunto de variantes.
+- Corregido en `bands-v2`: un par del mismo proveedor con códigos de modelo distintos queda `SAME_SUPPLIER_MODEL_CODE`,
+  peso 0, fuera del paso de variantes (`bands-v1` no cambia).
+- Evidencia: [builds-lab.md](../evidencia/calibracion/builds-lab.md) §2 (antes y después de la corrección: evidencia §4).
+
+## H-246 · 2026-09-25 · [Calibración] Códigos de modelo distintos en el título crudo = DIFFERENT en 24 de 24 pares etiquetados
+- `bands.model_codes` (tokens con letras y dígitos que no son cantidad, unidad, pack ni ordinal) en los dos lados y sin
+  código común: 24 pares etiquetados, los 24 DIFFERENT (8 eran `TITLE_EXACT` aceptados). 23,522 pares de `rv2.1` tienen
+  conflicto. El scorer no lo ve (no es una feature de `psf-v1`).
+- Evidencia: [bands-v2-etiquetas.md](../evidencia/calibracion/bands-v2-etiquetas.md) §3; `run-cv2.4-lab.txt` (23,522 pares con conflicto); `tests/test_bands_v2.py::test_model_codes`.
+
+## H-247 · 2026-09-25 · [Calibración] El pipeline fusiona pocos de los pares que son el mismo producto
+- En el estrato visual [0.80, 0.95) (111,761 pares) la muestra `gray`+`random` da 11.2 % [8–16] de positivos: ~12,500
+  [8,900–17,400] pares del mismo producto, de los que `cv2.3` acepta 8/30 (27 %). Sobre las 95 positivas etiquetadas,
+  `cv2.3` co-agrupa 40 (42 %) y deja 54 GRAY.
+- Las colas `winners` e `intra` confirman el patrón (29 de 188 vecinos de candidatos son el mismo producto, todos GRAY).
+- Evidencia: [precision-reglas-cv2.3.md](../evidencia/calibracion/precision-reglas-cv2.3.md) §5, [builds-lab.md](../evidencia/calibracion/builds-lab.md) §2.
+
+## H-248 · 2026-09-25 · [Proveedores] 113 identidades tienen 2–5 cuentas; 40 de los 437 candidatos de `cv2.3` con 2 proveedores son uno solo
+- Con `sg-v1` (teléfono, URL, o nombre + ciudad/persona): 245 cuentas en 113 grupos, 132 cuentas sobrantes (2.9 % de 4,515);
+  solo con teléfono/URL, 90 grupos. Mayores: LIFE & NATURA / Nutravida / Explora tu vida (5 cuentas, un teléfono
+  compartido por 4), Sex Love Potion / Natural One World / Rossy cosmetics / Andreina Briceño (4, un teléfono), GRAVIFLY (3).
+- En `cv2.3`: 74 de 1,954 clústeres de 2 proveedores son una identidad (40 candidatos a ganador; 31 solo por teléfono/URL);
+  22 clústeres de 3 proveedores bajan a ≤ 2. En las etiquetas, 10 de los 35 positivos de la cola `intra` son pares entre
+  cuentas de la misma identidad.
+- No son identidad: `app.dropi.co` como URL de tienda (66 cuentas) y las bodegas compartidas (la 7582 la usan 20 cuentas,
+  entre ellas 12108 y 44131: por eso venden los mismos relojes con el mismo título).
+- Evidencia: [proveedores-duplicados.md](../evidencia/calibracion/proveedores-duplicados.md).
+
+## H-249 · 2026-09-25 · [Calibración] Las «fotos plantilla» por proveedor no explican el falso `PHASH` observado
+- El único `PHASH` DIFFERENT (Oxylaky «Regulador de ánimo» frente a «Articulaciones», dos cuentas de la misma identidad
+  Drupow, pHash 2) comparte la foto (Hamming ≤ 4) con otros 2 productos por lado, ninguno de su proveedor;
+  el `PHASH` UNSURE (logo de Alma Verde, pHash 0) también es entre dos cuentas de una identidad (H-248).
+- Una guarda «mismo pHash en ≥ k productos del proveedor» no habría cambiado ninguno de los 7 `PHASH` etiquetados: no se
+  implementó. `PHASH` acierta 5/6.
+- Evidencia: [precision-reglas-cv2.3.md](../evidencia/calibracion/precision-reglas-cv2.3.md) §1 y §7.

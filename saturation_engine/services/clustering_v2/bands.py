@@ -391,7 +391,8 @@ def classify_pairs(pt: PairTable, cfg: Mapping = BANDS_V1,
     g = _guards(pt, cfg, tce, v)
     # 1) same supplier: variants / calibration pairs, never a competitor match. bands-v2: two listings of one
     #    supplier with disjoint model codes are not variants of each other (no edge, no variant attach, H-245)
-    assign(same & g["code"], SAME_SUPPLIER, R_SS_MODEL_CODE)
+    if cfg.get("same_supplier_model_code_guard"):
+        assign(same & g["code"], SAME_SUPPLIER, R_SS_MODEL_CODE)
     assign(same, SAME_SUPPLIER, "SAME_SUPPLIER")
     # 2) price gap (x4) unless the cleaned titles are identical; placeholder prices
     #    (< price_floor COP, e.g. $1 or $46) say nothing about the product (H-038)

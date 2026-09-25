@@ -346,6 +346,64 @@ def main() -> int:
     w()
     lines(lcal.md_table(EX_HEADER, example_rows(g.sort_values(pcol, ascending=False), pcol)))
 
+    # 7) PHASH: template photos per supplier? ------------------------------------------------------
+    w("## 7. `PHASH`: ¿fotos plantilla del proveedor?")
+    w()
+    g = df[df["rule_reason"] == "PHASH"]
+    if len(g):
+        from collections import defaultdict as _dd
+
+        from saturation_engine.services import image_duplicates as idup
+
+        hmax = int(BANDS_V1["phash_accept_max"])
+        rows_h = [r for r in idup.load_hash_rows() if r.phash_int is not None]
+        h = idup._as_uint64(r.phash_int for r in rows_h)
+        ii, jj, _ = idup._candidate_image_pairs(h, hmax)
+        fam = _dd(set)
+        for a, b in zip(ii.tolist(), jj.tolist()):
+            pa, pb = rows_h[a].product_id, rows_h[b].product_id
+            if pa != pb:
+                fam[pa].add(pb)
+                fam[pb].add(pa)
+        sup_of = {r.product_id: r.supplier_id for r in rows_h}
+        rows = []
+        for _, r in g.iterrows():
+            cells = []
+            for pid in (int(r.pid_a), int(r.pid_b)):
+                others = fam.get(pid, set())
+                same = sum(1 for o in others if sup_of.get(o) == sup_of.get(pid))
+                cells.append(f"{len(others)} ({same} del mismo proveedor)")
+            rows.append([f"{r.pid_a}-{r.pid_b}", r.label,
+                         None if pd.isna(r.phash_min_hamming) else int(r.phash_min_hamming),
+                         *cells, f"{(r.title_a or '')[:30]} ‖ {(r.title_b or '')[:30]}"])
+        w(f"Para cada par etiquetado que aceptó `PHASH`: cuántos otros productos tienen una foto a Hamming ≤ {hmax} de "
+          f"alguna foto de cada lado (`image_hashes`, {len(rows_h):,} fotos con pHash) y cuántos son del mismo "
+          "proveedor. Una guarda «foto compartida por ≥ k productos del proveedor» no actuaría sobre estos pares.")
+        w()
+        lines(lcal.md_table(["par", "etiqueta", "pHash", "lado A: otros productos con la foto", "lado B", "títulos"],
+                            rows))
+
+    # 8) visual coverage ----------------------------------------------------------------------------
+    w("## 8. Cobertura del visual (por qué hay tantos pares «sin visual»)")
+    w()
+    cov = q("""SELECT count(*), count(*) FILTER (WHERE COALESCE(p.url_image_s3, '') <> ''),
+                      count(*) FILTER (WHERE e.embedding_visual IS NOT NULL),
+                      count(*) FILTER (WHERE COALESCE(p.url_image_s3, '') <> '' AND e.embedding_visual IS NULL),
+                      count(*) FILTER (WHERE COALESCE(p.url_image_s3, '') <> '' AND e.embedding_visual IS NULL
+                                         AND p.created_at < CURRENT_DATE),
+                      count(*) FILTER (WHERE COALESCE(p.url_image_s3, '') <> '' AND NOT EXISTS
+                                         (SELECT 1 FROM product_images i WHERE i.product_id = p.product_id))
+               FROM products p LEFT JOIN product_embeddings e ON e.product_id = p.product_id
+               WHERE p.is_active AND p.listing_kind = 'PRODUCT'""")[0]
+    nv = dict(q("""SELECT reason, count(*) FROM pair_decisions WHERE build_version = %s AND no_visual
+                   AND reason IN ('TITLE_EXACT', 'TEXT_ONLY') GROUP BY 1""", [args.build])) if has_dec.any() else {}
+    lines(lcal.md_table(["listados activos vendibles (hoy)", "con URL de foto", "con embedding visual",
+                         "con foto y sin embedding", "… creados antes de hoy",
+                         "con foto y sin filas en product_images"], [list(cov)]))
+    w(f"En `{args.build}`, pares aceptados sin visual: `TITLE_EXACT` {nv.get('TITLE_EXACT', 0):,}, `TEXT_ONLY` "
+      f"{nv.get('TEXT_ONLY', 0):,}.")
+    w()
+
     text = "\n".join(OUT).rstrip() + "\n"
     if args.out:
         out = Path(args.out)

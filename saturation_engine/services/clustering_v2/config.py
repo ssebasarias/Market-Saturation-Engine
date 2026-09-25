@@ -73,8 +73,10 @@ BANDS_V2: dict = {
     # analogo", 19 listings): TITLE_EXACT then needs visual >= 0.90 and never applies without visual (H-240)
     "title_exact_max_core_freq": 4,
     "title_exact_generic_visual_min": 0.90,
-    # disjoint model codes in the raw titles (NF9250 vs NF8070) stop every text-based ACCEPT rule
+    # disjoint model codes in the raw titles (NF9250 vs NF8070) stop every text-based ACCEPT rule ...
     "model_code_guard": True,
+    # ... and, between two listings of one supplier, the soft edge and the variant attach (H-245)
+    "same_supplier_model_code_guard": True,
     # TEXT_ONLY only when a product has no image URL at all; if both have one, the visual is just not
     # computed yet and the pair waits in GRAY (2 of 3 decided TEXT_ONLY pairs were DIFFERENT; H-241)
     "text_only_requires_missing_image": True,

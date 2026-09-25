@@ -83,6 +83,12 @@ def load_records() -> tuple[list[si.SupplierRecord], dict]:
     return recs, meta
 
 
+def mask_phone(phone: str) -> str:
+    """Solo los 4 últimos dígitos: los teléfonos de las cuentas no se versionan (datos de contacto, H-213)."""
+    d = si.normalize_phone(phone) or "".join(ch for ch in (phone or "") if ch.isdigit())
+    return f"···{d[-4:]}" if d else ""
+
+
 def group_table(g: si.Grouping, meta: dict, top: int) -> list[list]:
     mem = sorted(((gid, m) for gid, m in g.members().items() if len(m) > 1),
                  key=lambda x: (-len(x[1]), -sum(meta[s]["active"] for s in x[1]), x[0]))
@@ -92,7 +98,7 @@ def group_table(g: si.Grouping, meta: dict, top: int) -> list[list]:
     rows = []
     for gid, m in mem[:top]:
         rows.append([gid, len(m), " · ".join(f"{s} «{meta[s]['store'][:28]}»" for s in m),
-                     " · ".join(sorted({meta[s]['phone'] for s in m if meta[s]['phone']}))[:40],
+                     " · ".join(sorted({mask_phone(meta[s]['phone']) for s in m if meta[s]['phone']}))[:40],
                      " · ".join(sorted({meta[s]['cities'] for s in m if meta[s]['cities']}))[:40],
                      "+".join(sorted(kinds[gid])), sum(meta[s]["active"] for s in m)])
     return rows
@@ -130,6 +136,7 @@ def main() -> int:
       "Nombre: minúsculas, sin tildes ni puntuación, sin palabras de razón social («distribuidora», «sas», «store», "
       "«importadora», «tienda»…). Teléfono: dígitos sin 57, 7–10 dígitos, sin repeticiones ni secuencias. URL: host "
       "(+ ruta en redes sociales).")
+    w("- Los teléfonos se muestran solo con sus 4 últimos dígitos.")
     w("- Tres niveles: **teléfono/URL** (solo identificadores duros); **estricto** (`sg-v1`, la propuesta) = teléfono, "
       "URL, o mismo nombre + (ciudad o nombre de persona en común); **amplio** = estricto + mismo nombre sin más apoyo. "
       "Una clave compartida por más de 4 cuentas es un «hub» y no enlaza.")
@@ -161,7 +168,7 @@ def main() -> int:
         hubs = sorted(strict.hubs.get(kind, {}).items(), key=lambda kv: -kv[1])
         if hubs:
             w(f"Hubs de {dict(phone='teléfono', url='URL', name='nombre')[kind]} (no enlazan): "
-              + "; ".join(f"`{k}` ({v})" for k, v in hubs[:15]))
+              + "; ".join(f"`{mask_phone(k) if kind == 'phone' else k}` ({v})" for k, v in hubs[:15]))
             w()
 
     w("## 3. Grupos resultantes")
