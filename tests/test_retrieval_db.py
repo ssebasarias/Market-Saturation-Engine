@@ -253,11 +253,16 @@ def test_enrich_visual_max_img_and_phash(catalog, monkeypatch):
     with connection.cursor() as cur:
         cur.execute(
             "CREATE TABLE image_hashes (image_id bigint PRIMARY KEY, product_id bigint, "
-            "phash_int bigint, status varchar(20))"
+            "phash_int bigint, status varchar(20), bytes integer)"
         )
         cur.execute(
-            "INSERT INTO image_hashes VALUES (%s, 101, %s, 'OK'), (%s, 101, %s, 'OK'), (%s, 102, %s, 'OK')",
-            [catalog[(101, 0)], 0b1011, catalog[(101, 1)], -1, catalog[(102, 0)], 0b0011],
+            "INSERT INTO image_hashes VALUES (%s, 101, %s, 'OK', 50000), (%s, 101, %s, 'OK', 50000), "
+            "(%s, 102, %s, 'OK', 50000), (900001, 104, %s, 'OK', 50000), (900002, 104, %s, 'OK', 800), "
+            "(900003, 106, %s, 'OK', 50000), (900004, 106, %s, 'OK', 800)",
+            [catalog[(101, 0)], 0x0F0F0F0F0F0F0F0B, catalog[(101, 1)], 0x123456789ABCDEF0,
+             catalog[(102, 0)], 0x0F0F0F0F0F0F0F03,
+             # 104 and 106 share only generic images: a blank one (degenerate hash) and a tiny placeholder
+             -(2**63), 0x00FF00FF00FF1234, -(2**63), 0x00FF00FF00FF1234],
         )
     out = StringIO()
     call_command("enrich_candidate_pairs", "--visual-max-img", "--phash", stdout=out)
@@ -266,6 +271,7 @@ def test_enrich_visual_max_img_and_phash(catalog, monkeypatch):
     assert p.visual_max_img == pytest.approx(1.0, abs=1e-5)  # shared photo
     assert p.phash_min_hamming == 1
     assert pairs[(101, 103)].visual_max_img is None  # 103 has no gallery embeddings
+    assert pairs[(104, 106)].phash_min_hamming is None  # only generic images in common
     # the phash lane now finds the pair on a rebuild
     call_command("build_candidate_pairs", "--rebuild", "--phash-max", "2", "--visual-min", "0.99",
                  "--title-min", "0.99", stdout=StringIO())

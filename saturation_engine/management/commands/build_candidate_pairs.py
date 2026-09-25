@@ -1,7 +1,7 @@
 """Build ``candidate_pairs`` (retrieval v2, plan-v2 phase 2).
 
     py manage.py build_candidate_pairs [--k-visual 50] [--k-title 50] [--k-same 10]
-        [--visual-min 0.78] [--title-min 0.70] [--title-min-bge X]
+        [--visual-min 0.78] [--title-min 0.70] [--title-min-bge 0.65]
         [--phash-max 6] [--phash-hub-max 50] [--no-same-supplier] [--all-listings]
         [--rebuild] [--limit N] [--chunk 2048] [--stats-json PATH]
 
@@ -32,7 +32,8 @@ class Command(BaseCommand):
         parser.add_argument("--visual-min", type=float, default=0.78,
                             help="0.78 keeps the whole visual grey zone [0.783, 0.953) (D-041)")
         parser.add_argument("--title-min", type=float, default=0.70)
-        parser.add_argument("--title-min-bge", type=float, default=None, help="default: --title-min")
+        parser.add_argument("--title-min-bge", type=float, default=0.65,
+                            help="bge-m3 lane minimum (its cosine scale is lower than MiniLM, D-103)")
         parser.add_argument("--phash-max", type=int, default=6)
         parser.add_argument("--phash-hub-max", type=int, default=50)
         parser.add_argument("--no-same-supplier", action="store_true")

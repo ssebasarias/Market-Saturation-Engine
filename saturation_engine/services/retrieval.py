@@ -384,6 +384,34 @@ def hash_pairs(
     return ulo, uhi, dd[first]
 
 
+#: Images smaller than this (bytes) are placeholders / icons, not product photos.
+GENERIC_MIN_BYTES = 3000
+
+
+def generic_hash_mask(hashes, owners, nbytes=None, min_bytes: int = GENERIC_MIN_BYTES,
+                      hub_max_products: int = 50) -> np.ndarray:
+    """True for image hashes that carry no product identity.
+
+    * degenerate hashes (<= 2 or >= 62 bits set: flat / blank images, e.g. 0x8000000000000000);
+    * tiny files (< ``min_bytes``; ``nbytes < 0`` = unknown, kept);
+    * exact hashes shared by more than ``hub_max_products`` distinct products
+      (banners, frames, size charts, supplier templates).
+    """
+    h = np.asarray(hashes, dtype=np.uint64)
+    own = np.asarray(owners, dtype=np.int64)
+    bits = np.bitwise_count(h)
+    mask = (bits <= 2) | (bits >= 62)
+    if nbytes is not None:
+        nb = np.asarray(nbytes, dtype=np.int64)
+        mask |= (nb >= 0) & (nb < min_bytes)
+    if len(h):
+        uniq_pairs = np.unique(np.stack([h.view(np.int64), own], axis=1), axis=0)
+        vals, counts = np.unique(uniq_pairs[:, 0], return_counts=True)
+        hub_vals = vals[counts > hub_max_products]
+        mask |= np.isin(h.view(np.int64), hub_vals)
+    return mask
+
+
 def token_jaccard(a: str | None, b: str | None) -> float | None:
     """Jaccard similarity of whitespace tokens (None if either side is empty)."""
     ta = set((a or "").split())
@@ -635,25 +663,32 @@ def image_hashes_available() -> bool:
         return bool(cur.fetchone()[0])
 
 
-def load_image_hashes(uni: Universe) -> tuple[np.ndarray, np.ndarray]:
-    """(item index, uint64 phash) of every OK image hash of a universe product."""
+def load_image_hashes(
+    uni: Universe, min_bytes: int = GENERIC_MIN_BYTES, hub_max_products: int = 50
+) -> tuple[np.ndarray, np.ndarray, int]:
+    """(item index, uint64 phash, n_generic_dropped) of the OK, non-generic image
+    hashes of universe products. Generic images (see :func:`generic_hash_mask`) are
+    computed over the whole table, then dropped."""
     from django.db import connection
 
+    empty = (np.zeros(0, dtype=np.int64), np.zeros(0, dtype=np.uint64), 0)
     if not image_hashes_available():
-        return np.zeros(0, dtype=np.int64), np.zeros(0, dtype=np.uint64)
+        return empty
     with connection.cursor() as cur:
         cur.execute(
-            "SELECT product_id, phash_int FROM image_hashes "
+            "SELECT product_id, phash_int, bytes FROM image_hashes "
             "WHERE status = 'OK' AND phash_int IS NOT NULL ORDER BY product_id, image_id"
         )
         rows = cur.fetchall()
     if not rows:
-        return np.zeros(0, dtype=np.int64), np.zeros(0, dtype=np.uint64)
+        return empty
     pids = np.array([r[0] for r in rows], dtype=np.int64)
     hashes = as_uint64(np.array([r[1] for r in rows], dtype=np.int64))
+    nbytes = np.array([-1 if r[2] is None else r[2] for r in rows], dtype=np.int64)
+    generic = generic_hash_mask(hashes, pids, nbytes, min_bytes, hub_max_products)
     items = uni.rows_for(pids)
-    keep = items >= 0
-    return items[keep], hashes[keep]
+    keep = (items >= 0) & ~generic
+    return items[keep], hashes[keep], int(((items >= 0) & generic).sum())
 
 
 def load_image_embeddings(uni: Universe) -> tuple[np.ndarray, np.ndarray]:
@@ -687,7 +722,7 @@ class BuildParams:
     k_same: int = 10
     visual_min: float = 0.78
     title_min: float = 0.70
-    title_min_bge: float | None = None  # None -> title_min
+    title_min_bge: float | None = 0.65  # bge-m3 cosines sit lower than MiniLM (D-103); None -> title_min
     phash_max: int = 6
     phash_hub_max: int = 50
     title_core_max_group: int = 200
@@ -757,11 +792,11 @@ def build_candidate_pairs(
     visual = load_visual(uni)
     minilm = load_title(uni, "emb_minilm")
     bge = load_title(uni, "emb_bge")
-    img_items, img_hashes = load_image_hashes(uni)
+    img_items, img_hashes, n_generic = load_image_hashes(uni, hub_max_products=p.phash_hub_max)
     t = tick("load_vectors", t)
     stats.update(
         universe=len(uni), with_visual=len(visual.items), with_minilm=len(minilm.items),
-        with_bge=len(bge.items), image_hashes=len(img_hashes),
+        with_bge=len(bge.items), image_hashes=len(img_hashes), generic_image_hashes_dropped=n_generic,
         products_with_hash=int(len(np.unique(img_items))) if len(img_items) else 0,
     )
 
@@ -972,14 +1007,14 @@ def enrich_phash(only_missing: bool = True) -> dict:
         return {"skipped": "image_hashes table not found"}
     ids, pa, pb = load_pairs("WHERE phash_min_hamming IS NULL" if only_missing else "")
     uni = Universe(np.unique(np.r_[pa, pb]), np.zeros(0), np.zeros(0), np.zeros(0), np.zeros(0))
-    items, hashes = load_image_hashes(uni)
+    items, hashes, n_generic = load_image_hashes(uni)
     order, start, count = items_index(items, len(uni))
     hashes = hashes[order]
     a, b = uni.rows_for(pa), uni.rows_for(pb)
     vals = group_reduce_pairs(a, b, start, count, hashes, hamming_matrix, "min")
     n = update_pair_column("phash_min_hamming", ids, vals, "integer")
     return {
-        "pairs_considered": int(len(ids)), "hashes": int(len(hashes)),
+        "pairs_considered": int(len(ids)), "hashes": int(len(hashes)), "generic_dropped": n_generic,
         "filled": int(np.isfinite(vals).sum()), "updated": int(n),
         "seconds_total": round(time.perf_counter() - t0, 1),
     }

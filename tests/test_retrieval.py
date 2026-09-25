@@ -253,3 +253,22 @@ def test_group_reduce_pairs_min_hamming():
     )
     assert out[0] == 1  # 0b0000 vs 0b0001
     assert math.isnan(out[1])
+
+
+def test_generic_hash_mask_degenerate_tiny_and_hub_images():
+    x = 0x0F0F_0F0F_0F0F_0F0B
+    h = r.as_uint64(np.array([
+        -(2**63),             # 0x8000000000000000: flat image -> degenerate
+        0,                    # degenerate
+        -1,                   # all ones -> degenerate
+        x, x, x,              # shared by products 1, 2, 3 -> hub when hub_max=2
+        0x1234_5678_9ABC_DEF0, 0x1234_5678_9ABC_DEF0,  # same product twice -> 1 product
+        0x0FF0_0FF0_1234_4321,  # tiny file
+        0x0FF0_0FF0_1234_4321,  # unknown size -> kept
+    ], dtype=np.int64))
+    owners = np.array([9, 9, 9, 1, 2, 3, 4, 4, 5, 6])
+    nbytes = np.array([50_000] * 8 + [900, -1])
+    mask = r.generic_hash_mask(h, owners, nbytes, min_bytes=3000, hub_max_products=2)
+    assert mask.tolist() == [True, True, True, True, True, True, False, False, True, False]
+    mask = r.generic_hash_mask(h, owners, nbytes, min_bytes=3000, hub_max_products=3)
+    assert mask[3:6].tolist() == [False, False, False]
