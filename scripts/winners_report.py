@@ -437,6 +437,82 @@ def sensitivity_section(res, data) -> str:
     ])
 
 
+def _pending_gray_pairs(r, c, data) -> list:
+    """Unjudged gray pairs of cluster ``c`` that could add a supplier (the judge's work for it)."""
+    own = c.suppliers
+    out = []
+    for p in c.pairs:
+        if p.band != "GRAY" or p.verdict is not None or not p.was_gray:
+            continue
+        _, sups = data.unit_of(p.other_pid, p.other_supplier)
+        if frozenset(sups) - own:
+            out.append(p)
+    return out
+
+
+def queue_section(res, data, queue_out: str | None = None, limit: int = 20000) -> str:
+    """How many gray pairs the judge must see to verify the best PENDING candidates, or to
+    recover the naive winners dropped for unresolved pairs (value of information)."""
+    by_id = {c.cluster_id: c for c in data.clusters}
+    pend = sorted((r for r in res.rows if r.is_candidate and r.status == "PENDING"), key=lambda r: r.rank)
+    dropped = [r for r, w in drop_reasons(res) if w.startswith("pares") and r.status == "PENDING"]
+    dropped.sort(key=lambda r: (-_no_pending_p(r, res), r.cluster_id))
+
+    def cumulative(rows, cuts):
+        seen: set = set()
+        out, i = [], 0
+        for cut in cuts:
+            while i < min(cut, len(rows)):
+                r = rows[i]
+                for p in _pending_gray_pairs(r, by_id[r.cluster_id], data):
+                    seen.add((min(p.member_pid, p.other_pid), max(p.member_pid, p.other_pid)))
+                i += 1
+            out.append([f"primeros {min(cut, len(rows)):,}" if cut < len(rows) else f"todos ({len(rows):,})",
+                        n(len(seen))])
+            if cut >= len(rows):
+                break
+        return out
+
+    cuts = [50, 100, 500, 1000, 5000, 10 ** 9]
+    lines = [
+        "## 9. Cola de verificación para el juez (valor de la información)",
+        "",
+        "Pares grises distintos, sin juzgar, que habría que juzgar para verificar los candidatos PENDING (en orden "
+        "de `rank`) o para recuperar ganadores ingenuos descartados por pares sin resolver (en orden de `p_low` "
+        "sin pendientes). Solo cuentan los pares que podrían añadir un proveedor.",
+        "",
+        table(["candidatos PENDING", "pares grises a juzgar"], cumulative(pend, cuts)),
+        "",
+        table(["descartados recuperables", "pares grises a juzgar"], cumulative(dropped, cuts)),
+    ]
+    if queue_out:
+        import csv
+
+        seen: set = set()
+        with open(queue_out, "w", newline="", encoding="utf-8") as fh:
+            w = csv.writer(fh)
+            w.writerow(["orden", "motivo", "cluster_id", "rank", "p_low", "pid_miembro", "pid_otro",
+                        "proveedor_otro", "fused", "visual_cos", "title_cos", "q", "proveedores_nuevos"])
+            order = 0
+            for motive, rows in (("verificar candidato", pend), ("recuperar descartado", dropped)):
+                for r in rows:
+                    c = by_id[r.cluster_id]
+                    q_of = {(u.best_pair.member_pid, u.best_pair.other_pid): u for u in r.evidence.units}
+                    for p in sorted(_pending_gray_pairs(r, c, data), key=lambda p: -(p.fused or 0.0)):
+                        key = (min(p.member_pid, p.other_pid), max(p.member_pid, p.other_pid))
+                        if key in seen or order >= limit:
+                            continue
+                        seen.add(key)
+                        order += 1
+                        u = q_of.get((p.member_pid, p.other_pid))
+                        w.writerow([order, motive, r.cluster_id, r.rank or "", f"{r.p_low:.4f}", p.member_pid,
+                                    p.other_pid, p.other_supplier, f3(p.fused), f3(p.visual_cos), f3(p.title_cos),
+                                    "" if u is None else f"{u.q:.4f}", "" if u is None else u.size])
+        lines += ["", f"Cola en orden de prioridad (primeros {len(seen):,} pares; cubre primero todos los candidatos "
+                      f"PENDING): `{Path(queue_out).as_posix()}`."]
+    return "\n".join(lines)
+
+
 def _persisted(build: str) -> dict:
     rows = q(
         """SELECT w.cluster_id, w.n_suppliers, w.p_low_saturation, w.is_candidate, w.verification_status,
@@ -520,6 +596,8 @@ def main():
     ap.add_argument("--examples", type=int, default=10)
     ap.add_argument("--notes", default=None, help="Markdown file appended verbatim as the hand-written reading")
     ap.add_argument("--compare-build", default=None, help="another build to compare against (persisted rows)")
+    ap.add_argument("--queue-out", default=None, help="CSV with the prioritised judge queue")
+    ap.add_argument("--queue-limit", type=int, default=20000, help="rows in --queue-out")
     args = ap.parse_args()
 
     cfg = wconfig.merged(alpha=args.alpha, pi=args.pi)
@@ -543,7 +621,7 @@ def main():
         "rama `feat/winners-v2`.",
         "- Modelo y fórmulas: [`docs/winners-v2.md`](../winners-v2.md); decisiones D-070…D-079 y hallazgos "
         "H-070…H-079 en `docs/bitacora/`.",
-        "- **Procedencia de las cifras:** las secciones 0–8 (y 10, si existe) son la salida literal de este script (SQL sobre "
+        "- **Procedencia de las cifras:** las secciones 0–9 (y 10, si existe) son la salida literal de este script (SQL sobre "
         "`mse_dev` + el modelo de `saturation_engine/services/winners_v2`). Nada está escrito a mano"
         + (f"; la sección final («Lectura») sí, desde `{args.notes}`." if args.notes else "."),
         "",
@@ -575,7 +653,7 @@ def main():
     ]
     cand_md, _ = candidates_section(res, data)
     parts += [cand_md, "", top_section(res, args.top), "", naive_section(res, args.examples), "",
-              sensitivity_section(res, data), ""]
+              sensitivity_section(res, data), "", queue_section(res, data, args.queue_out, args.queue_limit), ""]
     if args.compare_build:
         parts += [compare_section(args.build, args.compare_build), ""]
     if args.notes:
