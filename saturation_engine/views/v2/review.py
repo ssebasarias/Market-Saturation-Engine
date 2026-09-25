@@ -12,8 +12,9 @@ Queue strategies (all exclude pairs that already have a HUMAN label and the
   cross-supplier pairs *inside* the cluster (does the merge hold?).
 * ``random``  — uniform sample of cross-supplier candidate pairs.
 
-Without ``candidate_pairs`` every strategy falls back to exact ``title_core``
-pairs across suppliers (``winners`` keeps its intra-cluster pairs).
+Without ``candidate_pairs`` — or with the table present but still empty —
+every strategy falls back to exact ``title_core`` pairs across suppliers
+(``winners`` keeps its intra-cluster pairs).
 """
 
 from __future__ import annotations
@@ -206,7 +207,7 @@ def winner_pairs(ot: OptionalTables, build: str | None, limit: int, skip) -> tup
 
     # Neighbours outside the cluster (missed duplicates?).
     member_arr = [pids, [member_of[p] for p in pids]]
-    if ot.has("candidate_pairs", "pid_a", "pid_b"):
+    if ot.has("candidate_pairs", "pid_a", "pid_b") and ot.has_rows("candidate_pairs"):
         source = "candidate_pairs"
         rows = fetch_dicts(
             f"""
@@ -346,7 +347,7 @@ class ReviewPairsView(APIView):
         ot = OptionalTables()
         build = resolve_build(request)
         skip = parse_skip(params.get("skip"))
-        has_cp = ot.has("candidate_pairs", "pid_a", "pid_b")
+        has_cp = ot.has("candidate_pairs", "pid_a", "pid_b") and ot.has_rows("candidate_pairs")
         note = None
 
         if strategy == "winners":
