@@ -29,6 +29,8 @@ import time
 from pathlib import Path
 
 from django.core.management.base import BaseCommand, CommandError
+from django.utils import timezone
+from django.utils.dateparse import parse_datetime
 
 from saturation_engine.services import build_registry
 from saturation_engine.services import supplier_identity as si
@@ -83,6 +85,10 @@ class Command(BaseCommand):
         parser.add_argument("--no-families", action="store_true")
         parser.add_argument("--no-variants", action="store_true", help="disable same-supplier variant attach")
         parser.add_argument("--limit-products", type=int, default=None, help="first N sellable listings (smoke)")
+        parser.add_argument("--created-before", default=None,
+                            help="catalogue snapshot: only listings with products.created_at <= this ISO datetime "
+                                 "with offset (2026-09-25T13:05:00-05:00), e.g. the last vectorizer pass; later "
+                                 "listings have no embeddings or pairs yet (H-270, D-240)")
         parser.add_argument("--pairs-build", default=None, help="candidate_pairs build_version (default: all)")
         parser.add_argument("--rebuild", action="store_true", help="delete ONLY this build's rows first")
         parser.add_argument("--dry-run", action="store_true", help="compute and summarise, write nothing")
@@ -105,6 +111,14 @@ class Command(BaseCommand):
         except si.IdentityUnavailable as exc:
             raise CommandError(str(exc)) from exc
 
+        created_before = None
+        if opts["created_before"]:
+            created_before = parse_datetime(opts["created_before"].strip())
+            if created_before is None:
+                raise CommandError(f"--created-before: not an ISO datetime: {opts['created_before']!r}")
+            if timezone.is_naive(created_before):  # TIME_ZONE is UTC here: a naive value would be ambiguous
+                raise CommandError("--created-before needs a UTC offset, e.g. 2026-09-25T13:05:00-05:00")
+
         t0 = time.perf_counter()
 
         def say(msg: str) -> None:
@@ -121,6 +135,7 @@ class Command(BaseCommand):
             vision=opts["vision"],
             cut=opts["cut"],
             limit_products=opts["limit_products"],
+            created_before=created_before,
             pairs_build=opts["pairs_build"],
             text_model=opts["judge_text_model"],
             vision_model=opts["judge_vision_model"],

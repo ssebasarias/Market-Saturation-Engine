@@ -31,6 +31,8 @@ class BuildOptions:
     vision_share: float = 0.35
     cut: float | None = None
     limit_products: int | None = None
+    # catalogue snapshot (H-270, D-240): only listings with products.created_at <= this aware datetime
+    created_before: object = None
     pairs_build: str | None = None
     text_model: str | None = None
     vision_model: str | None = None
@@ -88,9 +90,11 @@ def run_build(opts: BuildOptions, progress: Callable[[str], None] | None = None,
     marks, mark, t0 = _timer()
 
     # 1) data ------------------------------------------------------------------------------
-    cat = data.load_catalog(limit=opts.limit_products)
+    cat = data.load_catalog(limit=opts.limit_products, created_before=opts.created_before)
     say(f"[carga] universo: {len(cat):,} listings activos vendibles "
-        f"({int(cat.has_visual.sum()):,} con visual); {mark('load_catalog')} s")
+        f"({int(cat.has_visual.sum()):,} con visual)"
+        + (f", cargados hasta {opts.created_before.isoformat()}" if opts.created_before is not None else "")
+        + f"; {mark('load_catalog')} s")
     from saturation_engine.services import supplier_identity as si
 
     id_version = si.resolve_version(opts.supplier_identity)
@@ -288,6 +292,7 @@ def run_build(opts: BuildOptions, progress: Callable[[str], None] | None = None,
             "use_judge": opts.use_judge, "judge_budget_minutes": opts.judge_budget_minutes,
             "judge_max_pairs": opts.judge_max_pairs, "judge_cache_only": opts.judge_cache_only,
             "vision": opts.vision, "vision_share": opts.vision_share, "limit_products": opts.limit_products,
+            "created_before": opts.created_before.isoformat() if opts.created_before is not None else None,
             "scorer": scorer_info["enabled"], "scorer_version": scfg.get("model_version"),
             "bands_version": opts.bands_cfg.get("version"), "use_labels": opts.use_labels,
             "supplier_identity": id_version,
