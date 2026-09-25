@@ -1,4 +1,4 @@
-"""Every tunable parameter of winners v2 in one dict (decisions D-070…D-079).
+"""Every tunable parameter of winners v2 in one dict (decisions D-070…D-079, D-148).
 
 Sources are cited next to each value; ``docs/winners-v2.md`` explains them.
 ``score_winners_v2`` accepts overrides on the command line and copies the
@@ -9,9 +9,14 @@ from __future__ import annotations
 
 import copy
 
+#: D-145 (4) / D-148: use the calibrated P(same product) of ``pair_scores`` as the ``q`` of a
+#: pending gray pair (fallback: the per-tier ``q_gray`` when the pair has no score).
+USE_PAIR_SCORES = True
+
 WINNERS_V1: dict = {
     # wv2.2: winner_score = p_low + bounded bonuses (H-153, D-153); selection unchanged.
-    "version": "wv2.2",
+    # wv2.3: q of a pending gray pair = p_same of pair_scores (D-148); winner_score as wv2.2.
+    "version": "wv2.3",
     # ── sampling layer ─────────────────────────────────────────────────────
     # pi = fraction of the Dropi catalogue in the snapshot. 1.0 = "saturation
     # inside the scraped snapshot": the external coverage is unknown until the
@@ -72,6 +77,15 @@ WINNERS_V1: dict = {
     "q_accept_unmerged": 0.5,
     # Judged SAME/VARIANT but not merged: judge precision (not 1.0: small local models).
     "q_judged_same": 0.9,
+    # ── calibrated pair scores (D-145 (4), D-148) ──────────────────────────
+    # A pending gray pair with a row in pair_scores (model ``pair_scores_version``, features
+    # ``pair_scores_features_version``) contributes q = p_same instead of its tier's q_gray; a
+    # unit (other cluster / unclustered supplier) with several scored pending pairs gets
+    # q = 1 − Π(1 − p). ps1 is calibrated to the population of cross-supplier candidate pairs
+    # (docs/evidencia/2026-09-25-pair-scorer-v2.md §4). No row -> the per-tier q_gray above.
+    "use_pair_scores": USE_PAIR_SCORES,
+    "pair_scores_version": "ps1",
+    "pair_scores_features_version": "psf-v1",
     # ── conservative bound ─────────────────────────────────────────────────
     "pessimistic_n0": 30.0,
     "pessimistic_level": 0.10,

@@ -113,3 +113,105 @@ def test_summarize_cluster_units_and_counts():
 def test_summarize_cluster_without_pairs():
     out = ev.summarize_cluster({1, 2}, [], _units({}), q_gray=0.1)
     assert out.units == [] and out.n_gray_pairs == 0 and out.counts()["pending_units"] == 0
+
+
+# --------------------------------------------------------------------------- pair scores (D-148)
+from dataclasses import replace  # noqa: E402
+from types import SimpleNamespace  # noqa: E402
+
+import numpy as np  # noqa: E402
+
+from saturation_engine.services.winners_v2 import config as wconfig  # noqa: E402
+from saturation_engine.services.winners_v2 import pair_scores as wps  # noqa: E402
+
+ON = wconfig.merged(use_pair_scores=True)
+OFF = wconfig.merged(use_pair_scores=False)
+
+
+def _gray(other, sup, p=None, fused=0.8, **kw):
+    return replace(_pair(other, sup, "GRAY", **kw), fused=fused, p_same=p)
+
+
+def test_winners_config_uses_pair_scores_ps1():
+    assert wconfig.USE_PAIR_SCORES is True and WINNERS_V1["use_pair_scores"] is True
+    assert WINNERS_V1["pair_scores_version"] == "ps1" and WINNERS_V1["pair_scores_features_version"] == "psf-v1"
+    assert WINNERS_V1["version"] == "wv2.3"
+
+
+def test_q_of_a_scored_gray_pair_is_p_same():
+    pairs = [_gray(100, 20, p=0.02), _gray(200, 30, p=None)]
+    on = {u.key: u.q for u in ev.summarize_cluster({10}, pairs, _units({}), q_gray=0.1, cfg=ON).units}
+    off = {u.key: u.q for u in ev.summarize_cluster({10}, pairs, _units({}), q_gray=0.1, cfg=OFF).units}
+    assert on == {("supplier", 20): pytest.approx(0.02), ("supplier", 30): pytest.approx(0.1)}  # no score: tier q
+    assert off == {("supplier", 20): pytest.approx(0.1), ("supplier", 30): pytest.approx(0.1)}
+    out = ev.summarize_cluster({10}, pairs, _units({}), q_gray=0.1, cfg=ON)
+    assert out.n_units_scored == 1 and out.counts()["pending_units_scored"] == 1
+    assert out.n_gray_pending == 2  # scored or not, both are still pending (status PENDING)
+
+
+def test_unit_q_is_one_minus_product_over_its_scored_pairs():
+    big = (("cluster", 77), frozenset({20, 21}))
+    pairs = [_gray(100, 20, p=0.5, fused=0.70), _gray(101, 21, p=0.2, fused=0.90), _gray(102, 21, p=0.1)]
+    (u,) = ev.summarize_cluster({10}, pairs, _units({100: big, 101: big, 102: big}), q_gray=0.05, cfg=ON).units
+    assert u.q == pytest.approx(1 - 0.5 * 0.8 * 0.9)
+    assert u.best_pair.other_pid == 101  # the unit is still represented by its strongest pair (fused)
+    # an unscored pair of the same unit enters with its tier q
+    mixed = pairs + [_gray(103, 20, p=None, fused=0.95)]
+    (u2,) = ev.summarize_cluster({10}, mixed, _units({100: big, 101: big, 102: big, 103: big}), q_gray=0.05,
+                                 cfg=ON).units
+    assert u2.q == pytest.approx(1 - 0.5 * 0.8 * 0.9 * 0.95)
+
+
+def test_q_gray_scale_scales_p_and_override_disables_scores():
+    pairs = [_gray(100, 20, p=0.3)]
+    (u,) = ev.summarize_cluster({10}, pairs, _units({}), q_gray=0.1, cfg=wconfig.merged(q_gray_scale=2.0)).units
+    assert u.q == pytest.approx(0.6)
+    (u,) = ev.summarize_cluster({10}, pairs, _units({}), q_gray=0.1, cfg=wconfig.merged(q_gray_scale=5.0)).units
+    assert u.q == pytest.approx(1.0)
+    (u,) = ev.summarize_cluster({10}, pairs, _units({}), q_gray=0.25,
+                                cfg=wconfig.merged(q_gray_override=0.25)).units
+    assert u.q == pytest.approx(0.25)
+
+
+def test_scorer_decisions_are_not_judge_verdicts():
+    """The loader turns 'band moved out of GRAY' into a verdict; SCORER_* pairs must not count as judged."""
+    rej = replace(_pair(300, 40, "REJECT", was_gray=True, verdict="DIFFERENT"), reason="SCORER_REJECT", p_same=0.001)
+    acc = replace(_pair(400, 50, "ACCEPT", was_gray=True, verdict="SAME"), reason="SCORER_ACCEPT", p_same=0.95)
+    pending = _gray(500, 60, p=0.2)
+    out = ev.summarize_cluster({10}, [rej, acc, pending], _units({}), q_gray=0.1, cfg=ON, q_accept=0.55)
+    kinds = {u.key: (u.kind, round(u.q, 9)) for u in out.units}
+    assert kinds == {("supplier", 50): ("accept_unmerged", 0.55), ("supplier", 60): ("gray_pending", 0.2)}
+    assert out.judged_same_suppliers == frozenset()  # never REJECTED by a scorer ACCEPT
+    assert out.n_gray_pairs == 3 and out.n_gray_judged == 0 and out.n_gray_pending == 1
+    assert (out.n_gray_scored, out.n_scorer_accept_pairs, out.n_scorer_reject_pairs) == (2, 1, 1)
+    assert out.n_judged_different_pairs == 0
+    assert all(e.verdict is None for e in out.examples)
+    c = out.counts()
+    assert (c["gray_scored"], c["scorer_accept_pairs"], c["scorer_reject_pairs"]) == (2, 1, 1)
+    # without the pending pair every gray pair is resolved: nothing pending -> VERIFIED downstream
+    out2 = ev.summarize_cluster({10}, [rej], _units({}), q_gray=0.1, cfg=ON)
+    assert out2.units == [] and out2.n_gray_pending == 0 and out2.n_gray_judged == 0
+
+
+def test_as_log_carries_p_same():
+    assert "p_same" not in _gray(1, 2).as_log()
+    assert _gray(1, 2, p=0.123456).as_log()["p_same"] == pytest.approx(0.1235)
+
+
+def test_pair_scores_lookup_is_order_free():
+    arr = np.array([[1, 2, 0.9], [3, 7, 0.01], [5, 6, 0.3]], dtype=np.float64)
+    got = wps.lookup(arr, [2, 3, 6, 8], [1, 7, 5, 9])
+    assert got[:3].tolist() == pytest.approx([0.9, 0.01, 0.3]) and np.isnan(got[3])
+    assert np.isnan(wps.lookup(np.zeros((0, 3)), [1], [2])).all()
+
+
+def test_attach_pair_scores_in_place_and_disabled():
+    cl = SimpleNamespace(pairs=[_gray(100, 20), _pair(200, 30, "ACCEPT"), _gray(300, 40)])
+    data = SimpleNamespace(clusters=[cl])
+    arr = np.array([[1, 100, 0.04], [1, 200, 0.97]], dtype=np.float64)
+    assert wps.attach_pair_scores(data, OFF, scores=arr) == {"enabled": False, "model_version": "ps1"}
+    assert cl.pairs[0].p_same is None
+    info = wps.attach_pair_scores(data, ON, scores=arr)
+    assert [p.p_same for p in cl.pairs] == [pytest.approx(0.04), pytest.approx(0.97), None]
+    assert (info["n_evidence_pairs"], info["n_with_score"], info["n_gray_pending"],
+            info["n_gray_pending_with_score"]) == (3, 2, 2, 1)

@@ -10,24 +10,34 @@ Output (``summarize_cluster``):
 * **pending units** — each other cluster (or unclustered supplier) that could be
   the same product and was not resolved, with ``q`` = probability of being a
   true duplicate and ``size`` = suppliers it would add. They feed the mixture
-  over ``D`` of ``stats.posterior_s``.
+  over ``D`` of ``stats.posterior_s``. With ``cfg["use_pair_scores"]`` (D-145 (4),
+  D-148) a pending gray pair that carries the calibrated ``p_same`` of
+  ``pair_scores`` contributes ``q = p_same`` instead of its stratum prior, and a
+  unit with several such pairs gets ``1 − Π(1 − p)``; without scores the old
+  per-tier ``q_gray`` is used unchanged.
 * **status counts** — gray pairs, judged / pending, suppliers that the judge
   confirmed as duplicates — for ``stats.verification_status``.
 
 A pair whose other side only brings suppliers already in the cluster is
-ignored: it cannot change the supplier count.
+ignored: it cannot change the supplier count. A pair that the clusterizer's
+calibrated scorer decided (``reason`` ``SCORER_ACCEPT`` / ``SCORER_REJECT``, D-147)
+is not a judge verdict: a scorer REJECT is resolved like a rule REJECT and a scorer
+ACCEPT left in another cluster is an "accepted but unmerged" unit.
 """
 
 from __future__ import annotations
 
 import math
 from collections.abc import Callable, Iterable, Mapping
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 
 from .config import WINNERS_V1
 
 ACCEPT, REJECT, GRAY = "ACCEPT", "REJECT", "GRAY"
 SAME, DIFFERENT = "SAME", "DIFFERENT"
+
+#: reasons of the pairs the clusterizer's calibrated scorer decided (clustering_v2.bands, D-147)
+SCORER_REASONS = frozenset({"SCORER_ACCEPT", "SCORER_REJECT"})
 
 KIND_JUDGED_SAME = "judged_same"
 KIND_ACCEPT = "accept_unmerged"
@@ -131,6 +141,12 @@ class PairEvidence:
     title_cos: float | None = None
     reason: str | None = None
     fused: float | None = None  # 0.6·visual + 0.4·title (title alone without visual), as the clusterizer
+    p_same: float | None = None  # calibrated P(same product) of pair_scores (None = no score), D-148
+
+    @property
+    def scorer_decided(self) -> bool:
+        """The clusterizer's calibrated scorer (not the judge) moved this pair out of GRAY."""
+        return self.reason in SCORER_REASONS
 
     @property
     def strength(self) -> float:
@@ -140,7 +156,7 @@ class PairEvidence:
         return 0.0
 
     def as_log(self) -> dict:
-        return {
+        out = {
             "pid_a": self.member_pid,
             "pid_b": self.other_pid,
             "other_supplier": self.other_supplier,
@@ -151,6 +167,9 @@ class PairEvidence:
             "fused": None if self.fused is None else round(self.fused, 4),
             "reason": self.reason,
         }
+        if self.p_same is not None:
+            out["p_same"] = round(float(self.p_same), 4)
+        return out
 
 
 @dataclass
@@ -175,6 +194,10 @@ class ClusterEvidence:
     n_gray_pending: int = 0  # ... still GRAY (not judged, or judge unsure)
     n_accept_unmerged_pairs: int = 0  # ACCEPT without a judge verdict but not merged
     n_judged_different_pairs: int = 0
+    n_gray_scored: int = 0  # gray pairs (before the judge) that the calibrated scorer decided (D-147)
+    n_scorer_accept_pairs: int = 0  # ... of those, SCORER_ACCEPT (left in another cluster)
+    n_scorer_reject_pairs: int = 0  # ... SCORER_REJECT (resolved, like a rule REJECT)
+    n_units_scored: int = 0  # gray pending units whose q comes from pair_scores (D-148)
     judged_same_suppliers: frozenset = frozenset()
     examples: list[PairEvidence] = field(default_factory=list)
 
@@ -198,6 +221,10 @@ class ClusterEvidence:
             "accept_unmerged_pairs": self.n_accept_unmerged_pairs,
             "judged_different_pairs": self.n_judged_different_pairs,
             "judged_same_suppliers": len(self.judged_same_suppliers),
+            "gray_scored": self.n_gray_scored,
+            "scorer_accept_pairs": self.n_scorer_accept_pairs,
+            "scorer_reject_pairs": self.n_scorer_reject_pairs,
+            "pending_units_scored": self.n_units_scored,
             "pending_units": len(self.units),
             "pending_units_by_kind": kinds,
             "pending_new_suppliers": sum(u.size for u in self.units),
@@ -237,15 +264,40 @@ def summarize_cluster(
     (``q_gray``, a number or a function of the pair, e.g. tiers of the fused
     score) > resolved (dropped). Inside a kind, the strongest pair (fused score)
     represents the unit.
+
+    Pair scores (D-148): when ``cfg["use_pair_scores"]`` is true and the pending
+    gray pairs of a unit carry ``p_same``, the unit's ``q`` is
+    ``1 − Π(1 − min(1, p·q_gray_scale))`` over those pairs (times ``1 − q_gray``
+    of the strongest unscored gray pair, if any); a unit without scored pairs
+    keeps ``q_gray``. ``cfg["q_gray_override"]`` (sensitivity) disables it.
+    Pairs decided by the clusterizer's scorer (``SCORER_*`` reasons) carry no
+    verdict: SCORER_REJECT is resolved, SCORER_ACCEPT is "accepted but unmerged".
     """
     c = cfg or WINNERS_V1
     qa = c["q_accept_unmerged"] if q_accept is None else q_accept
     q_fixed = {KIND_JUDGED_SAME: c["q_judged_same"], KIND_ACCEPT: qa}
+    use_scores = bool(c.get("use_pair_scores", False)) and c.get("q_gray_override") is None
+    scale = float(c.get("q_gray_scale", 1.0) or 1.0)
 
-    def q_of(kind: str, p: PairEvidence) -> float:
-        if kind == KIND_GRAY:
-            return float(q_gray(p) if callable(q_gray) else q_gray)
-        return float(q_fixed[kind])
+    def q_tier(p: PairEvidence) -> float:
+        return float(q_gray(p) if callable(q_gray) else q_gray)
+
+    gray_scores: dict[tuple, list[float]] = {}  # unit -> p_same of its scored pending gray pairs
+    gray_unscored: dict[tuple, PairEvidence] = {}  # unit -> strongest pending gray pair without a score
+
+    def q_of(kind: str, key: tuple, p: PairEvidence) -> tuple[float, bool]:
+        if kind != KIND_GRAY:
+            return float(q_fixed[kind]), False
+        ps = gray_scores.get(key) if use_scores else None
+        if not ps:
+            return q_tier(p), False
+        miss = 1.0
+        for x in ps:
+            miss *= 1.0 - min(1.0, max(0.0, float(x) * scale))
+        fb = gray_unscored.get(key)
+        if fb is not None:
+            miss *= 1.0 - q_tier(fb)
+        return 1.0 - miss, True
 
     own = frozenset(int(s) for s in cluster_suppliers)
     ev = ClusterEvidence()
@@ -257,6 +309,13 @@ def summarize_cluster(
         new = frozenset(sups) - own
         if not new:
             continue
+        if p.scorer_decided:
+            # the loader reads "band moved out of GRAY" as a verdict; the scorer is not the judge
+            if p.verdict is not None:
+                p = replace(p, verdict=None)
+            ev.n_gray_scored += int(p.was_gray)
+            ev.n_scorer_accept_pairs += int(p.band == ACCEPT)
+            ev.n_scorer_reject_pairs += int(p.band == REJECT)
         ev.n_external_pairs += 1
         if p.was_gray:
             ev.n_gray_pairs += 1
@@ -276,15 +335,24 @@ def summarize_cluster(
                 interesting.append((0, -p.strength, p))
             continue
         interesting.append((_KIND_RANK[kind], p.strength, p))
+        if kind == KIND_GRAY:
+            if p.p_same is not None:
+                gray_scores.setdefault(key, []).append(float(p.p_same))
+            else:
+                prev = gray_unscored.get(key)
+                if prev is None or p.strength > prev.strength:
+                    gray_unscored[key] = p
         cur = best.get(key)
         if cur is None or _KIND_RANK[kind] > _KIND_RANK[cur[0]] or (
             _KIND_RANK[kind] == _KIND_RANK[cur[0]] and p.strength > cur[1].strength
         ):
             best[key] = (kind, p, new)
-    ev.units = [
-        PendingUnit(key=k, new_suppliers=new, kind=kind, q=q_of(kind, p), best_pair=p)
-        for k, (kind, p, new) in sorted(best.items(), key=lambda kv: (-_KIND_RANK[kv[1][0]], str(kv[0])))
-    ]
+    units = []
+    for k, (kind, p, new) in sorted(best.items(), key=lambda kv: (-_KIND_RANK[kv[1][0]], str(kv[0]))):
+        q, scored = q_of(kind, k, p)
+        ev.n_units_scored += int(scored)
+        units.append(PendingUnit(key=k, new_suppliers=new, kind=kind, q=q, best_pair=p))
+    ev.units = units
     ev.judged_same_suppliers = frozenset(judged_same)
     interesting.sort(key=lambda t: (-t[0], -t[1], t[2].other_pid))
     ev.examples = [p for _, _, p in interesting[:max_examples]]
