@@ -1,0 +1,201 @@
+{
+  "build": "cv2.3",
+  "clusters": 21436,
+  "with_suppliers": 21436,
+  "naive_winners": 20804,
+  "eligible": 20763,
+  "candidates": 17037,
+  "fdr": 0.025793,
+  "p_cutoff": 0.8000479786665641,
+  "status": {
+    "PENDING": 12824,
+    "REJECTED": 3,
+    "UNVERIFIED": 2732,
+    "VERIFIED": 5877
+  },
+  "prior": {
+    "form": "1 + NegBin(r, mu)",
+    "method": "mle",
+    "n_obs": 16254,
+    "r": 0.270725,
+    "mu": 0.213549,
+    "mean_S": 1.213549,
+    "var_S": 0.381997,
+    "loglik": -8892.6672,
+    "fit_params": {
+      "rho": 0.88,
+      "lam": 0.02088716623600344,
+      "pi": 1.0,
+      "smax": 76,
+      "converged": true,
+      "counts_source": "build (estrato con embedding visual)"
+    }
+  },
+  "q_gray_tiers": [
+    0.153061,
+    0.037736,
+    0.1
+  ],
+  "q_gray_fused_edges": [
+    0.75
+  ],
+  "q_accept_unmerged": 0.509091,
+  "q_source": "pair_decisions:cv2.3 + pair_judgments sobre pares de cv2.3",
+  "lfdr_max": 0.2,
+  "source": "pair_decisions",
+  "source_build": "cv2.3",
+  "recount_mismatches": 0,
+  "supplier_identity_version": "sg-v1",
+  "supplier_identity_source": "option",
+  "clusters_fewer_identities": 102,
+  "candidates_with_more_accounts": 63,
+  "timing_s": {
+    "load": 8.6,
+    "score": 5.75
+  },
+  "pair_scores": {
+    "enabled": true,
+    "model_version": "ps1",
+    "features_version_expected": "psf-v1",
+    "available": true,
+    "n_rows": 701545,
+    "n_rows_other_features": 0,
+    "provenance_available": true,
+    "pairs_builds_current": [
+      "rv2.1"
+    ],
+    "pairs_builds_of_scores": {
+      "rv2.1": 701545
+    },
+    "n_rows_other_pairs_build": 0,
+    "n_rows_unknown_pairs_build": 0,
+    "n_evidence_pairs": 331566,
+    "n_with_score": 331566,
+    "n_gray_pending": 149020,
+    "n_gray_pending_with_score": 149020
+  },
+  "model_version": "wv2.3",
+  "written": null,
+  "top10": [
+    {
+      "rank": 1,
+      "cluster_id": 205321,
+      "title": "pin de uñas",
+      "n_suppliers": 1,
+      "n_accounts": 1,
+      "p_low": 0.9977,
+      "p_low_lb": 0.9906,
+      "status": "PENDING",
+      "margin": 0.883,
+      "score": 1.0332
+    },
+    {
+      "rank": 2,
+      "cluster_id": 216589,
+      "title": "power sex",
+      "n_suppliers": 1,
+      "n_accounts": 1,
+      "p_low": 0.9995,
+      "p_low_lb": 0.9986,
+      "status": "VERIFIED",
+      "margin": 0.9,
+      "score": 1.0319
+    },
+    {
+      "rank": 3,
+      "cluster_id": 206214,
+      "title": "control remoto smart tv curvo",
+      "n_suppliers": 1,
+      "n_accounts": 1,
+      "p_low": 0.9995,
+      "p_low_lb": 0.9986,
+      "status": "VERIFIED",
+      "margin": 0.885,
+      "score": 1.0316
+    },
+    {
+      "rank": 4,
+      "cluster_id": 214658,
+      "title": "royal-winter-cap",
+      "n_suppliers": 1,
+      "n_accounts": 1,
+      "p_low": 0.9995,
+      "p_low_lb": 0.9986,
+      "status": "VERIFIED",
+      "margin": 0.889,
+      "score": 1.0316
+    },
+    {
+      "rank": 5,
+      "cluster_id": 217888,
+      "title": "super removedor de uñas",
+      "n_suppliers": 1,
+      "n_accounts": 1,
+      "p_low": 0.9995,
+      "p_low_lb": 0.9986,
+      "status": "VERIFIED",
+      "margin": 0.9,
+      "score": 1.0315
+    },
+    {
+      "rank": 6,
+      "cluster_id": 209393,
+      "title": "esfero encauchetado dinosaurio",
+      "n_suppliers": 1,
+      "n_accounts": 1,
+      "p_low": 0.9995,
+      "p_low_lb": 0.9986,
+      "status": "VERIFIED",
+      "margin": 0.891,
+      "score": 1.0315
+    },
+    {
+      "rank": 7,
+      "cluster_id": 205009,
+      "title": "calzado zapato ortopédico versalles",
+      "n_suppliers": 1,
+      "n_accounts": 1,
+      "p_low": 0.9995,
+      "p_low_lb": 0.9986,
+      "status": "VERIFIED",
+      "margin": 0.899,
+      "score": 1.0314
+    },
+    {
+      "rank": 8,
+      "cluster_id": 205281,
+      "title": "reloj pulsera tipo joya en estuche",
+      "n_suppliers": 1,
+      "n_accounts": 1,
+      "p_low": 0.9995,
+      "p_low_lb": 0.9986,
+      "status": "VERIFIED",
+      "margin": 0.787,
+      "score": 1.0314
+    },
+    {
+      "rank": 9,
+      "cluster_id": 213687,
+      "title": "malla metalica pajarito de 1/2 x 30 mts",
+      "n_suppliers": 1,
+      "n_accounts": 1,
+      "p_low": 0.9995,
+      "p_low_lb": 0.9986,
+      "status": "VERIFIED",
+      "margin": 0.9,
+      "score": 1.0314
+    },
+    {
+      "rank": 10,
+      "cluster_id": 215009,
+      "title": "billetera cuero castell trama",
+      "n_suppliers": 1,
+      "n_accounts": 1,
+      "p_low": 0.9995,
+      "p_low_lb": 0.9986,
+      "status": "VERIFIED",
+      "margin": 0.72,
+      "score": 1.0314
+    }
+  ]
+}

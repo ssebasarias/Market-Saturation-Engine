@@ -1,0 +1,420 @@
+{
+  "build_version": "dryrun-sg",
+  "pairs_build": "all",
+  "options": {
+    "use_judge": true,
+    "judge_budget_minutes": 45.0,
+    "judge_max_pairs": null,
+    "judge_cache_only": true,
+    "vision": false,
+    "vision_share": 0.35,
+    "limit_products": null,
+    "scorer": true,
+    "scorer_version": "ps2",
+    "bands_version": "bands-v2vt",
+    "use_labels": true,
+    "supplier_identity": "sg-v1"
+  },
+  "supplier_identity": {
+    "version": "sg-v1",
+    "accounts_in_universe": 4779,
+    "identities_in_universe": 4652,
+    "accounts_grouped_in_universe": 236,
+    "rows": 4805,
+    "accounts_grouped": 236,
+    "identities": 4678,
+    "built_at": "2026-09-25T14:59:59+00:00"
+  },
+  "config": {
+    "bands": {
+      "version": "bands-v2vt",
+      "w_visual": 0.6,
+      "w_title": 0.4,
+      "visual_accept": 0.953,
+      "phash_accept_max": 4,
+      "phash_visual_min": 0.783,
+      "title_exact_visual_min": 0.8,
+      "gray_visual_min": 0.783,
+      "title_accept": 0.867,
+      "jaccard_accept": 0.81,
+      "text_only_title_accept": 0.95,
+      "text_only_jaccard_accept": 0.81,
+      "reject_visual_below": 0.783,
+      "reject_title_below": 0.95,
+      "price_ratio_min": 0.25,
+      "price_floor": 1000.0,
+      "no_visual_gray_title_min": 0.867,
+      "no_visual_gray_jaccard_min": 0.5,
+      "no_visual_gray_bge_min": 0.8,
+      "accept_weight_floor": {
+        "AUTO_ACCEPT": 0.88,
+        "PHASH": 0.88,
+        "TITLE_EXACT": 0.88,
+        "JUDGE_TEXT": 0.9,
+        "JUDGE_VISION": 0.9,
+        "HUMAN": 0.95,
+        "SCORER": 0.88
+      },
+      "same_supplier_factor": 0.5,
+      "veto_reasons": [
+        "JUDGE_DIFFERENT",
+        "HUMAN_DIFFERENT"
+      ],
+      "visual_jaccard_excludes_title_core_equal": true,
+      "title_exact_max_core_freq": 4,
+      "title_exact_generic_visual_min": 0.9,
+      "model_code_guard": true,
+      "same_supplier_model_code_guard": true,
+      "text_only_requires_missing_image": true,
+      "title_exact_no_visual_requires_missing_image": false,
+      "visual_title_enabled": true
+    },
+    "cluster": {
+      "version": "cluster-v1",
+      "cut": 0.85,
+      "max_size": 200,
+      "tighten_step": 0.01,
+      "variant_attach": true,
+      "variant_min_fused": 0.92,
+      "component_alarm": 50
+    },
+    "family": {
+      "version": "family-v1",
+      "cut": 0.8,
+      "knn_k": 30,
+      "edge_min": 0.7,
+      "max_size": 400,
+      "tighten_step": 0.01,
+      "min_children_without_concept": 2
+    },
+    "arbiter": {
+      "version": "arbiter-v1",
+      "text_model": "qwen3:8b",
+      "vision_model": "qwen2.5vl:7b",
+      "prompt_version": "pj-v2",
+      "vision": false,
+      "listwise": "auto",
+      "max_per_prompt": 8,
+      "listwise_num_predict": [
+        300,
+        230
+      ],
+      "accept_relations": [
+        "SAME",
+        "VARIANT"
+      ],
+      "reject_relations": [
+        "DIFFERENT_MODEL"
+      ],
+      "reject_min_confidence": 0.8,
+      "reject_requires_conflict": true,
+      "trusted_models": [
+        "qwen3:8b"
+      ],
+      "trusted_prompt_versions": [
+        "pj-v2"
+      ],
+      "judge_classes": [
+        "a"
+      ],
+      "gain_first": false,
+      "escalate_conf_below": 0.6,
+      "escalate_on_guard": true,
+      "budget_minutes": 45.0,
+      "max_pairs": null,
+      "max_consecutive_failures": 3
+    },
+    "scorer": {
+      "model_version": "ps2",
+      "accept": 0.5,
+      "reject": 0.005,
+      "enabled": true,
+      "features_version": "psf-v1",
+      "bands_version": "psb-v2"
+    }
+  },
+  "universe": {
+    "n_products": 49725,
+    "n_with_visual": 19373,
+    "n_loaded": 746806,
+    "n_in_universe": 746806,
+    "n_pairs": 746806,
+    "n_human_labels": 600,
+    "labels_by_source": {
+      "CLAUDE": 600
+    }
+  },
+  "bands_initial": {
+    "band": {
+      "GRAY": 161422,
+      "REJECT": 530875,
+      "ACCEPT": 9248,
+      "SAME_SUPPLIER": 45261
+    },
+    "cross_supplier_band": {
+      "GRAY": 161422,
+      "REJECT": 530875,
+      "ACCEPT": 9248
+    },
+    "reason": {
+      "GRAY_VISUAL": 138414,
+      "NO_VISUAL_LOW_TITLE": 190579,
+      "PRICE_GAP": 111348,
+      "LOW_SIGNAL": 228462,
+      "VISUAL_TITLE": 4539,
+      "GRAY_NO_VISUAL": 20860,
+      "SAME_SUPPLIER": 41398,
+      "GRAY_TITLE_LOW_VISUAL": 131,
+      "VISUAL_HIGH": 2791,
+      "PHASH": 849,
+      "HUMAN_SAME": 95,
+      "HUMAN_DIFFERENT": 486,
+      "GRAY_TEXT_IMAGE_PENDING": 1143,
+      "TITLE_EXACT": 914,
+      "SAME_SUPPLIER_MODEL_CODE": 3863,
+      "GRAY_MODEL_CODE": 479,
+      "VISUAL_JACCARD": 28,
+      "GRAY_GENERIC_TITLE": 395,
+      "TEXT_ONLY": 32
+    },
+    "band_initial": {
+      "GRAY": 161879,
+      "REJECT": 530474,
+      "ACCEPT": 9192,
+      "SAME_SUPPLIER": 45261
+    },
+    "band_source_cross_supplier": {
+      "NONE": 161422,
+      "RULES": 539542,
+      "CLAUDE": 581
+    },
+    "n_pairs": 746806,
+    "n_cross_supplier": 701545,
+    "n_veto": 486,
+    "n_with_p_same": 0
+  },
+  "bands_final": {
+    "band": {
+      "REJECT": 595544,
+      "GRAY": 96060,
+      "ACCEPT": 9941,
+      "SAME_SUPPLIER": 45261
+    },
+    "cross_supplier_band": {
+      "REJECT": 595544,
+      "GRAY": 96060,
+      "ACCEPT": 9941
+    },
+    "reason": {
+      "SCORER_REJECT": 64602,
+      "GRAY_VISUAL": 79274,
+      "NO_VISUAL_LOW_TITLE": 190579,
+      "PRICE_GAP": 111348,
+      "LOW_SIGNAL": 228462,
+      "VISUAL_TITLE": 4539,
+      "GRAY_NO_VISUAL": 14660,
+      "SAME_SUPPLIER": 41398,
+      "GRAY_TITLE_LOW_VISUAL": 128,
+      "VISUAL_HIGH": 2791,
+      "SCORER_ACCEPT": 675,
+      "PHASH": 849,
+      "HUMAN_SAME": 95,
+      "HUMAN_DIFFERENT": 486,
+      "GRAY_TEXT_IMAGE_PENDING": 1063,
+      "TITLE_EXACT": 914,
+      "SAME_SUPPLIER_MODEL_CODE": 3863,
+      "GRAY_MODEL_CODE": 471,
+      "VISUAL_JACCARD": 28,
+      "JUDGE_WEAK_DIFFERENT": 68,
+      "JUDGE_UNSURE": 16,
+      "JUDGE_DIFFERENT": 67,
+      "GRAY_GENERIC_TITLE": 380,
+      "TEXT_ONLY": 32,
+      "JUDGE_SAME": 18
+    },
+    "band_initial": {
+      "GRAY": 161879,
+      "REJECT": 530474,
+      "ACCEPT": 9192,
+      "SAME_SUPPLIER": 45261
+    },
+    "band_source_cross_supplier": {
+      "SCORER": 65277,
+      "NONE": 96060,
+      "RULES": 539542,
+      "CLAUDE": 581,
+      "JUDGE": 85
+    },
+    "n_pairs": 746806,
+    "n_cross_supplier": 701545,
+    "n_veto": 553,
+    "n_with_p_same": 701545
+  },
+  "first_pass": {
+    "n_clusters": 45871,
+    "clusters_le2": 45349,
+    "gray_queue": {
+      "a": 153013,
+      "b": 8409,
+      "a_gain": 152524,
+      "same_cluster": 89
+    },
+    "partition": {
+      "n_edges_accept": 9248,
+      "n_edges_same_supplier": 41398,
+      "n_veto_pairs": 486,
+      "n_merges": 3055,
+      "n_veto_blocked": 0,
+      "tightened": [],
+      "n_variant_attached": 104,
+      "n_variant_grouped": 1231,
+      "accept_graph_max_component": 180,
+      "accept_graph_components_over_alarm": 7
+    }
+  },
+  "judge": {
+    "enabled": true,
+    "cache_only": true,
+    "cache_input_hash": {
+      "n_checked": 836,
+      "n_fresh": 735,
+      "n_stale": 101,
+      "n_no_hash": 0,
+      "n_product_missing": 0
+    },
+    "cache_rows": 848,
+    "cache_trusted_models": [
+      "qwen3:8b"
+    ],
+    "cache_trusted_prompts": [
+      "pj-v2"
+    ],
+    "cache_applied": {
+      "weak_different": 117,
+      "reject": 67,
+      "accept": 18,
+      "unsure": 21
+    }
+  },
+  "scorer": {
+    "enabled": true,
+    "model_version": "ps2",
+    "accept": 0.5,
+    "reject": 0.005,
+    "features_version_expected": "psf-v1",
+    "available": true,
+    "n_rows": 701545,
+    "n_rows_other_features": 0,
+    "n_matched": 701545,
+    "provenance_available": true,
+    "pairs_builds_current": [
+      "rv2.1"
+    ],
+    "pairs_builds_of_scores": {
+      "rv2.1": 701545
+    },
+    "n_rows_other_pairs_build": 0,
+    "n_rows_unknown_pairs_build": 0,
+    "applied": {
+      "gray_before": 161337,
+      "gray_with_score": 161337,
+      "accept": 675,
+      "reject": 64602,
+      "gray_after": 96060,
+      "gray_without_score": 0
+    }
+  },
+  "clusters": {
+    "n_products": 49725,
+    "n_clusters": 45764,
+    "n_singletons": 42940,
+    "n_multi_member": 2824,
+    "n_multi_supplier": 2212,
+    "products_in_multi_supplier": 5397,
+    "max_size": 12,
+    "p99_size_multi": 6.0,
+    "max_suppliers": 9,
+    "size_hist": {
+      "1": 42940,
+      "2": 2085,
+      "3": 508,
+      "4-5": 189,
+      "6-10": 41,
+      "11-20": 1,
+      "21-50": 0,
+      "51-100": 0,
+      "101-200": 0,
+      ">200": 0
+    },
+    "suppliers_hist": {
+      "0": 0,
+      "1": 43552,
+      "2": 1660,
+      "3-5": 519,
+      "6-10": 33,
+      "11-20": 0,
+      ">20": 0
+    },
+    "tier_clusters": {
+      "LOW": 1660,
+      "UNIQUE": 43552,
+      "MEDIUM": 519,
+      "HIGH": 33
+    },
+    "tier_products": {
+      "LOW": 3409,
+      "UNIQUE": 44328,
+      "MEDIUM": 1766,
+      "HIGH": 222
+    },
+    "purity_multi": 0.7797,
+    "listings_per_supplier_multi": 1.294,
+    "join_methods_nodes": {
+      "AUTO_ACCEPT": 3289,
+      "SINGLETON": 42940,
+      "SCORER": 230,
+      "TITLE_EXACT": 1300,
+      "PHASH": 499,
+      "SAME_SUPPLIER": 1294,
+      "HUMAN": 154,
+      "JUDGE_TEXT": 19
+    },
+    "coherence_mean_median": 0.8975127935409546,
+    "coherence_min_p10": 0.7608353519439698,
+    "clusters_le2_suppliers": 45212,
+    "supplier_identity_version": "sg-v1",
+    "clusters_fewer_identities_than_accounts": 97,
+    "clusters_le2_only_by_identity": 16,
+    "clusters_le2_with_pending_gray": 13395,
+    "n_verified": 7,
+    "clusters_with_judged_pairs": 213,
+    "clusters_without_pending_gray": 31819,
+    "partition": {
+      "n_edges_accept": 9941,
+      "n_edges_same_supplier": 41398,
+      "n_veto_pairs": 553,
+      "n_merges": 3165,
+      "n_veto_blocked": 0,
+      "tightened": [],
+      "n_variant_attached": 102,
+      "n_variant_grouped": 1229,
+      "accept_graph_max_component": 196,
+      "accept_graph_components_over_alarm": 7
+    }
+  },
+  "families": {
+    "skipped": true
+  },
+  "timings_s": {
+    "load_catalog": 0.49,
+    "load_pairs": 2.57,
+    "context": 1.12,
+    "bands": 1.16,
+    "first_pass": 0.91,
+    "judge": 0.74,
+    "scorer": 2.77,
+    "cluster": 1.52,
+    "total": 11.51,
+    "command_total": 11.57
+  }
+}

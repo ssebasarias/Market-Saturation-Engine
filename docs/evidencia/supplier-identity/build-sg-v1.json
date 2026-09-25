@@ -1,0 +1,136 @@
+{
+  "version": "sg-v1",
+  "config": {
+    "version": "sg-v1",
+    "link_phone": true,
+    "link_url": true,
+    "link_name": "strong",
+    "max_phone_share": 4,
+    "max_url_share": 4,
+    "max_name_share": 4,
+    "max_person_share": 10
+  },
+  "generated": "2026-09-25T10:00:00",
+  "counts": {
+    "suppliers": 4805,
+    "groups": 4678,
+    "multi_groups": 109,
+    "accounts_in_multi": 236,
+    "redundant_accounts": 127,
+    "links_by_kind": {
+      "phone": 117,
+      "url": 2,
+      "name_person": 19,
+      "name_city": 34,
+      "name": 0
+    }
+  },
+  "reasons": {
+    "name_person": 17,
+    "self": 4569,
+    "phone": 192,
+    "name_city": 27
+  },
+  "hubs": {
+    "phone": 0,
+    "url": 0,
+    "name": 0
+  },
+  "excluded": {
+    "url_excluded_or_invalid": 69,
+    "name_links_generic_person": 3,
+    "name_links_generic_store_name": 5
+  },
+  "written": {
+    "new": 54,
+    "changed": 2,
+    "unchanged": 4749,
+    "removed": 0
+  },
+  "coverage": {
+    "phone": 2715,
+    "url": 249,
+    "name": 3304,
+    "name_distinctive": 3262,
+    "city": 3020,
+    "person": 4750,
+    "person_specific": 2645
+  },
+  "impact": {
+    "build": "cv2.3",
+    "n_clusters": 21436,
+    "totals": {
+      "clusters": 21436,
+      "candidates": 16961,
+      "collapse": 102,
+      "collapse_candidates": 40,
+      "to_le2": 22,
+      "to_1": 76
+    },
+    "table": [
+      [
+        "1",
+        18828,
+        16524,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "2",
+        1954,
+        437,
+        74,
+        40,
+        0,
+        74
+      ],
+      [
+        "3",
+        452,
+        0,
+        22,
+        0,
+        22,
+        2
+      ],
+      [
+        "4",
+        131,
+        0,
+        4,
+        0,
+        0,
+        0
+      ],
+      [
+        "5",
+        43,
+        0,
+        2,
+        0,
+        0,
+        0
+      ],
+      [
+        "6",
+        18,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "> 6",
+        10,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    ]
+  }
+}

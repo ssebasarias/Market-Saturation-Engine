@@ -5,6 +5,13 @@
     py manage.py build_clusters_v2 --build cv2.2 --judge-cache-only --rebuild    # + scorer ps1 (D-147)
     py manage.py build_clusters_v2 --build cv2.4-lab --judge-cache-only --bands bands-v2 --scorer-version ps2
         # proposals D-210…D-213: bands-v2 guards + scorer ps2 (psb-v2 thresholds from SCORER_CONFIGS)
+    py manage.py build_clusters_v2 --build cv2.5 --bands bands-v2vt --scorer-version ps2 --supplier-identity sg-v1
+        # adopted in D-183: bands-v2 guards with VISUAL_TITLE on; n_suppliers counts supplier identities (D-221)
+
+Supplier identity (D-221): ``--supplier-identity auto`` (default) counts identities of ``supplier_groups`` sg-v1
+when the table has rows of it (run ``build_supplier_groups --version sg-v1`` first), else accounts; ``none``
+counts accounts (the behaviour before 0023). ``clusters_v2.n_accounts`` keeps the account count and
+``supplier_identity_version`` the version used.
 
 See docs/cluster-v2.md. Thresholds: ``services/clustering_v2/config.py``.
 
@@ -24,6 +31,7 @@ from pathlib import Path
 from django.core.management.base import BaseCommand, CommandError
 
 from saturation_engine.services import build_registry
+from saturation_engine.services import supplier_identity as si
 from saturation_engine.services.clustering_v2 import persist
 from saturation_engine.services.clustering_v2.config import (
     ARBITER_V1,
@@ -64,6 +72,9 @@ class Command(BaseCommand):
                             help="p_same < this -> SCORER_REJECT (default: the version's config, e.g. psb-v1 0.00378)")
         parser.add_argument("--bands", default="bands-v1", choices=sorted(BANDS_CONFIGS),
                             help="pair band rules (default bands-v1; bands-v2 is a proposal, D-210)")
+        parser.add_argument("--supplier-identity", default="auto",
+                            help="count supplier identities of supplier_groups: auto (sg-v1 if it has rows, else "
+                                 "accounts), none (accounts), or a version such as sg-v1 (must have rows; D-221)")
         parser.add_argument("--no-labels", action="store_true",
                             help="ignore the trusted labels (HUMAN/CLAUDE): signals only, to measure without "
                                  "circularity (H-221)")
@@ -89,6 +100,10 @@ class Command(BaseCommand):
             existing = persist.build_rows_exist(build)
             if any(existing.values()):
                 raise CommandError(f"build {build!r} already has rows {existing}; use --rebuild")
+        try:  # fail before the registry and the judge (an explicit version without rows is an error)
+            si.resolve_version(opts["supplier_identity"])
+        except si.IdentityUnavailable as exc:
+            raise CommandError(str(exc)) from exc
 
         t0 = time.perf_counter()
 
@@ -111,6 +126,7 @@ class Command(BaseCommand):
             vision_model=opts["judge_vision_model"],
             families=not opts["no_families"],
             use_labels=not opts["no_labels"],
+            supplier_identity=opts["supplier_identity"],
             bands_cfg=merged(BANDS_CONFIGS[opts["bands"]]),
             cluster_cfg=merged(CLUSTER_V1, variant_attach=False if opts["no_variants"] else None),
             family_cfg=merged(FAMILY_V1, cut=opts["family_cut"]),
@@ -161,7 +177,8 @@ class Command(BaseCommand):
                                             res.families, rebuild=opts["rebuild"], progress=say)
             summary["written"] = written
             summary["timings_s"]["persist"] = round(time.perf_counter() - t_w, 2)
-            summary["consistency"] = persist.consistency_check(build)
+            summary["consistency"] = persist.consistency_check(
+                build, (summary.get("supplier_identity") or {}).get("version"))
             say(f"[persistir] {written} ; verificación SQL {summary['consistency']}")
         summary["timings_s"]["command_total"] = round(time.perf_counter() - t0, 2)
 
@@ -206,6 +223,14 @@ class Command(BaseCommand):
         w(f"clústeres PRODUCT: {c['n_clusters']:,} ({c['n_singletons']:,} singletons, "
           f"{c['n_multi_supplier']:,} con >=2 proveedores cubriendo {c['products_in_multi_supplier']:,} productos)")
         w(f"tamaño: máx {c['max_size']}, p99 (multi) {c['p99_size_multi']:.1f}; hist {c['size_hist']}")
+        ident = s.get("supplier_identity") or {}
+        if ident.get("version"):
+            w(f"identidad de proveedor: {ident['version']} ({ident.get('accounts_in_universe', 0):,} cuentas -> "
+              f"{ident.get('identities_in_universe', 0):,} identidades); clústeres con menos identidades que cuentas "
+              f"{c.get('clusters_fewer_identities_than_accounts', 0):,}, de ellos pasan a <= 2 "
+              f"{c.get('clusters_le2_only_by_identity', 0):,}")
+        else:
+            w("identidad de proveedor: ninguna (n_suppliers = cuentas)")
         w(f"proveedores: máx {c['max_suppliers']}; hist {c['suppliers_hist']}")
         w(f"tiers (clústeres): {c['tier_clusters']}")
         w(f"pureza (multi): {c['purity_multi']}; listados/proveedor {c['listings_per_supplier_multi']}")

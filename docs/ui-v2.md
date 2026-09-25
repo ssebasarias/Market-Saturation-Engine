@@ -94,7 +94,14 @@ cortes de `services/saturation_metrics.py`), `dominio`, `q`, `min_p` (0–1, sob
 Cada tarjeta: `winner_id, cluster_id, canonical_title, image, n_suppliers, n_suppliers_verified, competition_tier,
 p_low_saturation, s_upper90, verification_status, verification_basis, price_min, price_median, price_max, margin_est,
 winner_score, rank, is_candidate, dominio_uso, concept_key, concept_name, n_listings, supplier_names (≤3), family_id, family_title,
-build_version`.
+build_version, n_accounts, supplier_identity_version`.
+
+**Identidades de proveedor (D-221, D-223).** Desde la migración 0023, `n_suppliers` cuenta **identidades** de proveedor
+(cuentas de Dropi del mismo negocio agrupadas en `supplier_groups`, [supplier-identity.md](supplier-identity.md)) cuando
+el build se hizo con ellas; `n_accounts` = cuentas distintas detrás (de `breakdown.n_accounts` del ganador o, si falta,
+de `clusters_v2.n_accounts`) y `supplier_identity_version` = la versión (`sg-v1`). En builds anteriores a 0023 los dos
+son `null` y `n_suppliers` son cuentas. La tarjeta muestra «1 proveedor (2 cuentas)» cuando hay más cuentas que
+identidades. `supplier_names` sigue listando las cuentas.
 
 `margin_est` se interpreta como **fracción** (0.35 = 35 %); la UI tolera porcentajes (D-118).
 `n_suppliers_verified` es el del clusterizador o, si es nulo (casi siempre en `cv2.1`), el del paso `result` de
@@ -123,10 +130,17 @@ representativo: «astronauta proyector» y «proyector astronauta» dan lo mismo
 frase completa se busca en `concepts.nombre_canonico` (D-154).
 
 ### `GET /api/v2/clusters/{id}/`
-Campos de resumen + `coherence_mean/min`, `representative_product_id`, `parent` (si es PRODUCT), `children` y
-`n_children` (si es FAMILY), `members` (hasta 300: producto, proveedor, precio, imagen, galería ≤3, `join_method`,
-`join_confidence`), `winner_detail` (incluye `verification_basis`, `breakdown` y `verification_log`; el log solo trae
-entradas que son objetos) y `evidence`:
+Campos de resumen (incluidos `n_accounts` y `supplier_identity_version`) + `coherence_mean/min`,
+`representative_product_id`, `parent` (si es PRODUCT), `children` y `n_children` (si es FAMILY), `members` (hasta 300:
+producto, proveedor, `group_id`, precio, imagen, galería ≤3, `join_method`, `join_confidence`), `winner_detail`
+(incluye `n_accounts`, `verification_basis`, `breakdown` y `verification_log`; el log solo trae entradas que son
+objetos) y `evidence`:
+
+- `members[].group_id` = la identidad de proveedor de la cuenta del listado (`supplier_groups.group_id`; la propia
+  `supplier_id` si la cuenta no tiene fila, p. ej. llegó después de `build_supplier_groups`). Dos listados con el mismo
+  `group_id` y distinto `supplier_id` son el mismo proveedor con dos cuentas. Todo `ProductBrief` de la API (revisión
+  de pares, candidatos de fuera) trae el mismo campo.
+
 
 - `pair_signals`: señales de `candidate_pairs` entre miembros (visual, título MiniLM/BGE, pHash, razón de precio, carriles).
 - `judgments`: veredictos del juez (`pair_judgments`) entre miembros.
@@ -139,7 +153,8 @@ entradas que son objetos) y `evidence`:
 ### `GET /api/v2/families/`
 Parámetros: `q` (familia o cualquiera de sus productos), `dominio`, `ordering` = `products` · `suppliers` ·
 `winners` (cuenta solo candidatos) · `title`, `build`. Cada familia: `n_products` (clústeres PRODUCT hijos),
-`total_suppliers` (proveedores distintos activos vendibles entre todos sus listados), `n_listings`, `winners_inside`
+`total_suppliers` (proveedores distintos activos vendibles entre todos sus listados; identidades si el build las usó),
+`total_accounts` (cuentas distintas), `n_listings`, `winners_inside`
 (hijos **puntuados**; nombre heredado), `candidates_inside` (hijos **candidatos**: es el número que muestra la UI),
 rango de precio y `children` (hasta 50: candidatos primero por rank, luego el resto por puntaje).
 

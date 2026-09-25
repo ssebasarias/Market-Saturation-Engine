@@ -95,6 +95,7 @@ se desarrolló sobre `mse_dev` con los 25,958 productos de DropTools.
 | 4 | `py manage.py build_candidate_pairs --rebuild` | 71.6 s (59 s de cálculo + 12.6 s de `COPY`), 746,806 pares | [recuperación §0](evidencia/2026-09-25-retrieval-v2.md) |
 | 5 | `py manage.py enrich_candidate_pairs --visual-max-img --phash` | 42 s | [recuperación §0](evidencia/2026-09-25-retrieval-v2.md) |
 | 5b | `py manage.py train_pair_scorer --version ps1` (una vez) y `py manage.py score_candidate_pairs --version ps1` | ~25 s + ~20 s en CPU, 701,545 filas en `pair_scores` | [pair-scorer-v2.md](pair-scorer-v2.md) |
+| 5c | `py manage.py build_supplier_groups --version sg-v1` | ≈ 2 s (4,805 cuentas, 109 grupos); idempotente | [supplier-identity.md](supplier-identity.md), [evidencia](evidencia/2026-09-25-supplier-identity.md) |
 | 6 | `py manage.py build_clusters_v2 --build cv2.1-nj --no-judge` | 48 s (14 s de cálculo + 20 s de escritura) | [clustering §0](evidencia/2026-09-25-cluster-v2.md) |
 | 7 | `py manage.py build_clusters_v2 --build cv2.1 --judge-budget-minutes 45` | 2,750 s (juez 2,709 s; 235 pares juzgados, GPU compartida) | [clustering §0, §2](evidencia/2026-09-25-cluster-v2.md) |
 | 7b | `py manage.py build_clusters_v2 --build cv2.1 --judge-cache-only --rebuild` (opcional) | 34 s, sin GPU: reconstruye el build con los veredictos cacheados | [clustering §0](evidencia/2026-09-25-cluster-v2.md) |
@@ -108,8 +109,14 @@ Notas:
 
 - **Pasos 1–5 sin GPU** salvo bge-m3 (paso 3). Si Ollama no responde, `embed_titles` deja MiniLM escrito y se
   completa después con `embed_titles --only-missing` (D-108).
+- **Paso 5c (identidad de proveedor, D-221)** va **justo antes** de `build_clusters_v2`: agrupa las cuentas de Dropi
+  del mismo negocio (mismo teléfono, URL o nombre + persona/ciudad) en `supplier_groups`, y los builds cuentan
+  identidades (`--supplier-identity auto`, el defecto, la usa si tiene filas). El loader crea cuentas en cada ciclo:
+  las que lleguen después cuentan como su propia identidad hasta la siguiente corrida.
 - **Pasos 6–7**: el build sin juez (`-nj`) es la línea base barata; el build con juez usa `qwen3:8b` y `pj-v2`
-  solo en pares grises que tocan clústeres con ≤ 2 proveedores (D-015, D-017). Libere la GPU antes (§6).
+  solo en pares grises que tocan clústeres con ≤ 2 proveedores (D-015, D-017). Libere la GPU antes (§6). Con lo
+  adoptado en D-183: `--bands bands-v2vt --scorer-version ps2 --supplier-identity sg-v1` (el defecto de `--bands`
+  sigue siendo `bands-v1`, D-222).
 - **Paso 8** necesita clústeres PRODUCT del build y lee `pair_decisions` del mismo build. **Después de cada
   `build_clusters_v2 --rebuild` hay que repetirlo**: el rebuild borra en cascada las filas de `winners_v2` de ese
   build ([winners-v2.md](winners-v2.md) §8, D-079).
@@ -183,10 +190,13 @@ py manage.py enrich_candidate_pairs --visual-max-img --phash
 #     repetir este paso. Cada fila guarda su procedencia (pairs_build_version, features_hash, model_sha1);
 #     el clusterizador y ganadores avisan si leen puntuaciones de otro build de pares (D-164, D-172)
 py manage.py score_candidate_pairs --version ps1 --pairs-build rv2.2
-# 6) Clústeres y ganadores con un build NUEVO (no pise el anterior para poder comparar)
-py manage.py build_clusters_v2 --build cv2.2-nj --no-judge
-py manage.py build_clusters_v2 --build cv2.2 --judge-budget-minutes 45
-py manage.py score_winners_v2 --build cv2.2
+# 5c) Identidad de proveedor: cuentas del mismo negocio -> un proveedor (D-221); justo antes de los clústeres
+py manage.py build_supplier_groups --version sg-v1
+# 6) Clústeres y ganadores con un build NUEVO (no pise el anterior para poder comparar);
+#    con lo adoptado en D-183: bandas bands-v2vt, scorer ps2 (psb-v2), identidades sg-v1
+py manage.py build_clusters_v2 --build cv2.2-nj --no-judge --bands bands-v2vt --scorer-version ps2 --supplier-identity sg-v1
+py manage.py build_clusters_v2 --build cv2.2 --judge-budget-minutes 45 --bands bands-v2vt --scorer-version ps2 --supplier-identity sg-v1
+py manage.py score_winners_v2 --build cv2.2 --pair-scores-version ps2   # cuenta con la identidad que registró el build
 # 6b) Revisar y publicar: hasta aquí la UI sigue mostrando el build publicado anterior (D-170)
 py manage.py publish_build --list
 py manage.py publish_build --build cv2.2

@@ -93,7 +93,7 @@ class ProductClusters:
     members: list  # node arrays per cluster label
     join_method: np.ndarray  # object per node
     join_conf: np.ndarray  # float per node (NaN = none)
-    n_suppliers: np.ndarray
+    n_suppliers: np.ndarray  # distinct supplier identities (= accounts when the catalog has no identity map)
     tier: list
     rep_node: np.ndarray
     canonical_title: list
@@ -105,6 +105,7 @@ class ProductClusters:
     pending_gray: np.ndarray  # cross-supplier GRAY pairs that could add a supplier
     judged_pairs: np.ndarray  # cross-supplier pairs with a judge verdict touching the cluster
     n_verified: list  # n_suppliers when verified by the judge, else None
+    n_accounts: np.ndarray | None = None  # distinct supplier accounts (supplier_id), D-221
 
     def __len__(self) -> int:
         return len(self.members)
@@ -157,10 +158,13 @@ def describe_clusters(cat: Catalog, pt: PairTable, d: Decisions, part: Partition
             # member of a multi-member cluster without its own accepted edge: it came in
             # through the cluster average (e.g. only same-supplier edges) -> weakest method
             join[node] = J_SAME_SUPPLIER
-    # ---- suppliers per cluster (active sellable listings)
+    # ---- suppliers per cluster (active sellable listings): identities (supplier_groups, D-221) and accounts
+    idents = cat.identities if cat.identities is not None else cat.suppliers
     sup_ok = (cat.suppliers >= 0) & cat.sellable
-    lab_sup = np.unique(labels[sup_ok] * np.int64(10**9) + cat.suppliers[sup_ok])
+    lab_sup = np.unique(labels[sup_ok] * np.int64(10**9) + idents[sup_ok])
     n_sup = np.bincount((lab_sup // np.int64(10**9)).astype(np.int64), minlength=k)
+    lab_acc = np.unique(labels[sup_ok] * np.int64(10**9) + cat.suppliers[sup_ok])
+    n_acc = np.bincount((lab_acc // np.int64(10**9)).astype(np.int64), minlength=k)
     tiers = [competition_tier(int(x)) for x in n_sup.tolist()]
     # ---- coherence: fused over intra-cluster cross-supplier pairs
     coh_m = np.full(k, np.nan)
@@ -182,12 +186,14 @@ def describe_clusters(cat: Catalog, pt: PairTable, d: Decisions, part: Partition
     if judged_m.any():
         other = judged_m & (la != lb)
         judged += np.bincount(la[judged_m], minlength=k) + np.bincount(lb[other], minlength=k)
-    # ---- pending gray pairs that could add a supplier to each cluster
+    # ---- pending gray pairs that could add a supplier (identity) to each cluster
     gray = ok & (d.band == GRAY) & ~d.same_supplier & (la != lb)
     pending = np.zeros(k, dtype=np.int64)
     if gray.any():
         enc = set(lab_sup.tolist())
-        for lab, osup in ((la[gray], pt.supplier_b[gray]), (lb[gray], pt.supplier_a[gray])):
+        id_a = np.where(pt.supplier_a[gray] >= 0, idents[g.na[gray]], -1)
+        id_b = np.where(pt.supplier_b[gray] >= 0, idents[g.nb[gray]], -1)
+        for lab, osup in ((la[gray], id_b), (lb[gray], id_a)):
             key = lab * np.int64(10**9) + osup
             new = ~np.isin(key, np.fromiter(enc, dtype=np.int64, count=len(enc))) & (osup >= 0)
             pending += np.bincount(lab[new], minlength=k)
@@ -213,7 +219,7 @@ def describe_clusters(cat: Catalog, pt: PairTable, d: Decisions, part: Partition
         labels=labels, members=members, join_method=join, join_conf=conf, n_suppliers=n_sup, tier=tiers,
         rep_node=rep, canonical_title=titles, price_min=pmin, price_median=pmed, price_max=pmax,
         coherence_mean=coh_m, coherence_min=coh_min, pending_gray=pending, judged_pairs=judged,
-        n_verified=n_verified,
+        n_verified=n_verified, n_accounts=n_acc,
     )
 
 
@@ -271,6 +277,10 @@ def cluster_summary(pc: ProductClusters, cat: Catalog, part: Partition) -> dict:
         "coherence_mean_median": float(np.nanmedian(pc.coherence_mean)) if np.isfinite(pc.coherence_mean).any() else None,
         "coherence_min_p10": float(np.nanpercentile(pc.coherence_min, 10)) if np.isfinite(pc.coherence_min).any() else None,
         "clusters_le2_suppliers": int((nsup <= 2).sum()),
+        # supplier identities (D-221): clusters whose accounts are fewer identities, and those that reach <= 2
+        "supplier_identity_version": cat.identity_version,
+        "clusters_fewer_identities_than_accounts": int((pc.n_accounts > nsup).sum()) if pc.n_accounts is not None else 0,
+        "clusters_le2_only_by_identity": int(((pc.n_accounts > 2) & (nsup <= 2)).sum()) if pc.n_accounts is not None else 0,
         "clusters_le2_with_pending_gray": int(((nsup <= 2) & (pc.pending_gray > 0)).sum()),
         "n_verified": int(sum(v is not None for v in pc.n_verified)),
         "clusters_with_judged_pairs": int((pc.judged_pairs > 0).sum()),

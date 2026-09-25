@@ -1212,3 +1212,59 @@ Formato: **ID · Fecha · Título** → Contexto / Opciones / Decisión / Eviden
 - **Decisión:** (1) se adoptan las guardas: conflicto de códigos de modelo veta las reglas de texto (también entre variantes del mismo proveedor), `title_core` compartido por > 4 listados exige visual ≥ 0.90, `TITLE_EXACT` exige visual ≥ 0.80, `TEXT_ONLY` solo cuando falta la foto de un lado; toda guarda deja el par en GRAY, nunca en REJECT. (2) `VISUAL_TITLE` sigue activa (opción intermedia: 88.6 % de precisión de co-agrupación) hasta que se recalibre `q` (D-216). (3) `ps2` con `psb-v2` (ACCEPT p ≥ 0.50, REJECT p < 0.005) sustituye a `ps1`/`psb-v1` en los builds nuevos; el modelo vive en `models/pair_scorer/ps2` (no versionado) con procedencia en su `manifest.json`. (4) La identidad de proveedor `sg-v1` (teléfono, URL de tienda, o nombre normalizado + ciudad/persona) se implementa como columna derivada y los ganadores cuentan identidades, no cuentas (encargo al agente-proveedores, H-250…H-259 / D-220…D-229). (5) El recobrado perdido se recupera con el juez sobre la cola GRAY (GPU, esta noche), las etiquetas CLAUDE y nuevos lotes de anotación centrados en pares GRAY positivos probables.
 - **Por qué recobrado antes que precisión en la lista final:** el error caro para la lista de ganadores es el duplicado no fusionado (un producto saturado que parece único, H-018); las guardas solo mueven pares a GRAY, donde el juez y el scorer siguen decidiendo, así que no se pierde recobrado definitivo, solo automático.
 - **Estado:** vigente. Fusionado en `desarrollo` (`99dfd9e`).
+
+<!-- agente-proveedores: D-220 … D-229 (identidad de proveedor sg-v1 materializada, conteo de identidades, bands-v2vt; rama feat/supplier-identity). Evidencia: docs/evidencia/2026-09-25-supplier-identity.md -->
+
+## D-220 · 2026-09-25 · `supplier_groups`: una fila por cuenta, una versión a la vez, reglas `sg-v1` con exclusiones explícitas
+- **Contexto:** D-183 (4) encarga materializar la propuesta D-214 (H-212, H-248).
+- **Decisión:** tabla `supplier_groups` (migración `0023_supplier_identity`): `supplier_id` PK/FK, `group_id` = menor
+  `supplier_id` de la componente conexa, `version`, `reason` (`phone` > `url` > `name_person` > `name_city`, el enlace
+  más fuerte de la cuenta; `self` si está sola: se guardan **todas** las cuentas para distinguir «sola» de «llegó después
+  de la construcción»), `evidence` (clave normalizada, otra cuenta, hasta 10 enlaces), `created_at` (se conserva si la
+  fila no cambia). Una versión materializada a la vez. Comando `build_supplier_groups --version sg-v1` idempotente
+  (actualiza solo lo que cambia) y determinista, con `--dry-run`, `--impact-build` e informe con teléfonos enmascarados.
+  Reglas `sg-v1` = D-214 con estas correcciones: (1) los enlaces de registro de afiliado (`app.dropi.co/auth/register`,
+  `app.seventyblock.com`, `app.vendeovende.com`) se descartan antes de contar (antes caían como hub); (2) tope propio
+  para URLs (`max_url_share` 4; antes usaba el del teléfono); (3) en redes y plataformas la clave es host + ruta hasta
+  el primer segmento no genérico (`wa.me/message/<código>`, `admin.shopify.com/store/<x>`); (4) la persona de contacto
+  apoya un enlace por nombre solo si no es genérica (nombres de pila comunes o compartida por > 10 cuentas); (5) el
+  enlace nombre + ciudad exige un nombre distintivo (no una sola palabra genérica: «Novedades», «Bodega», «Chic»).
+  No se usan bodegas, categoría, plan, logo ni `user_verified`.
+- **Evidencia:** H-250, H-251, H-253; [supplier-identity.md](../supplier-identity.md).
+- **Estado:** implementada en `feat/supplier-identity` (sin fusionar); `supplier_groups` ya poblada en `mse_dev`.
+
+## D-221 · 2026-09-25 · Qué cuenta identidades y qué sigue siendo por cuenta
+- **Contexto:** D-183 (4): «los ganadores cuentan identidades, no cuentas».
+- **Decisión:** con `--supplier-identity` (clustering: `auto` por defecto = `sg-v1` si hay filas, `none`, o una versión
+  exigida; ganadores: `build` por defecto = la versión que registró el build) cuentan identidades
+  `clusters_v2.n_suppliers` (PRODUCT y FAMILY), `n_suppliers_verified`, `competition_tier`, la clase de prioridad del juez
+  (clase `a` = toca un clúster de ≤ 2 identidades), y en ganadores `k`, P(S ≤ 2), las unidades pendientes (un par hacia
+  otra cuenta de la misma identidad ya no añade proveedor), el prior por `title_core` y la regla «verificado por el
+  juez». Se guardan `clusters_v2.n_accounts`, `clusters_v2.supplier_identity_version` y `breakdown.n_accounts` /
+  `supplier_identity_version`. **Siguen por cuenta** las bandas, `same_supplier` de los pares, las aristas
+  `SAME_SUPPLIER` y el paso de variantes: la partición no cambia (45,764 clústeres con y sin identidad, H-252). La
+  verificación SQL y el control de recuento de ganadores comparan en la unidad que registró el build.
+  `n_suppliers_verified` conserva el significado de D-067 (conteo tras la verificación del juez), ahora en identidades;
+  el encargo mencionaba «identidades con alguna cuenta verificada», pero `user_verified` no lo usa el motor y la columna
+  nunca significó eso: no se añadió ese conteo.
+- **Evidencia:** H-252; `tests/test_supplier_identity_counts.py`.
+- **Estado:** implementada en `feat/supplier-identity` (sin fusionar).
+
+## D-222 · 2026-09-25 · `bands-v2vt` en `BANDS_CONFIGS`; los defectos de `--bands` y del scorer no cambian
+- **Contexto:** D-183 (2) adopta las guardas de `bands-v2` con `VISUAL_TITLE` activa.
+- **Decisión:** `BANDS_V2VT` = `BANDS_V2` con `visual_title_enabled = True` y `version = "bands-v2vt"` (test que exige
+  que solo difieran esos dos campos). Documentada como **vigente** en `cluster-v2.md` §10 junto a `bands-v2` (propuesta) y
+  `bands-v1` (anterior). El defecto de `build_clusters_v2 --bands` sigue siendo `bands-v1` (y el scorer `ps1`) para que
+  los comandos de los builds anteriores los reproduzcan: el orquestador pasa `--bands bands-v2vt --scorer-version ps2`.
+  Coste conocido: `VISUAL_TITLE` puede aceptar un par de `title_core` igual con visual en [0.783, 0.80) que la guarda de
+  `TITLE_EXACT` deja en GRAY (el falso «YERBA MAGIC», H-240).
+- **Estado:** implementada en `feat/supplier-identity`; cambiar los defectos lo decide el orquestador.
+
+## D-223 · 2026-09-25 · Contrato de la API para las identidades y tarjeta con «cuentas»
+- **Decisión:** `/api/v2/winners/` y los resúmenes de clúster añaden `n_accounts` y `supplier_identity_version` (nulos en
+  builds anteriores a 0023); el detalle del clúster, `n_accounts` en `winner_detail` y `group_id` en cada listado (todo
+  `ProductBrief` lo trae: `COALESCE(supplier_groups.group_id, supplier_id)`); `/api/v2/families/` cuenta
+  `total_suppliers` en identidades (según la versión de los clústeres hijos) y añade `total_accounts`. La tarjeta de
+  ganador muestra «1 proveedor (2 cuentas)» cuando hay más cuentas que identidades (cambio de 5 líneas en
+  `WinnersV2.jsx`; `vite build` y `npm test` sin fallos).
+- **Estado:** implementada en `feat/supplier-identity` (sin fusionar).

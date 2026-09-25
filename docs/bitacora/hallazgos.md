@@ -1245,3 +1245,58 @@ Tamaño máximo de clúster según el método (T12):
 - Una guarda «mismo pHash en ≥ k productos del proveedor» no habría cambiado ninguno de los 7 `PHASH` etiquetados: no se
   implementó. `PHASH` acierta 5/6.
 - Evidencia: [precision-reglas-cv2.3.md](../evidencia/calibracion/precision-reglas-cv2.3.md) §1 y §7.
+
+<!-- agente-proveedores: H-250 … H-259 (identidad de proveedor sg-v1, rama feat/supplier-identity). Evidencia: docs/evidencia/2026-09-25-supplier-identity.md -->
+
+## H-250 · 2026-09-25 · [Proveedores] `sg-v1` en `mse_dev`: 4,805 cuentas → 4,678 identidades; 109 grupos, 127 cuentas sobrantes
+- `build_supplier_groups --version sg-v1` a las 09:59 (4,805 cuentas en `suppliers`): 109 grupos con ≥ 2 cuentas (236
+  cuentas; tamaños 2: 95, 3: 11, 4: 2, 5: 1), 127 cuentas sobrantes (2.6 %). `reason`: phone 192, name_city 27,
+  name_person 17, url 0 (los dos enlaces por URL unen cuentas que ya comparten teléfono), self 4,569. Segunda corrida:
+  0 filas nuevas o cambiadas (idempotente). Los cinco casos de H-212 quedan agrupados.
+- Mayores: LIFE & NATURA / Nutravida / Explora tu vida (5 cuentas, 279 listados activos), Sex Love Potion / Natural One
+  World / Rossy cosmetics / Andreina Briceño (4), Importadora de Belleza (4), GRAVIFLY (3), Perfumería Mayorista (3).
+- Evidencia: [build-sg-v1.md](../evidencia/supplier-identity/build-sg-v1.md).
+
+## H-251 · 2026-09-25 · [Proveedores] Las URL casi no sirven y la persona de contacto suele ser un nombre de pila
+- Solo 249 de 4,805 cuentas (5.2 %) tienen una URL de tienda útil: `app.dropi.co/auth/register?afl=N` la ponen 67 (en 64
+  `N` es la propia cuenta: es su enlace de afiliado, no una tienda), 16 son texto sin dominio y 1 + 1 son enlaces de
+  registro de otras plataformas marca blanca.
+- La persona de contacto está en el 98.9 % de las cuentas pero solo el 55.0 % no es genérica: «juan» 174 cuentas,
+  «andres» 73, «luis» 66, «jose» 66, «maria» 60. Teléfono válido 56.5 %, nombre de tienda útil 68.8 %, ciudad 62.9 %.
+- La normalización de rutas de redes tomaba solo el primer segmento y unía «Clan» y «Tienda divina» por `wa.me/message`;
+  corregido antes de la corrida final (D-220 (3)).
+- Evidencia: [build-sg-v1.md](../evidencia/supplier-identity/build-sg-v1.md) §1–§2.
+
+## H-252 · 2026-09-25 · [Proveedores] Contar identidades en `cv2.3`: +76 candidatos; los 40 «2 proveedores» que eran uno suben al principio del orden
+- Puntuación en memoria de `cv2.3` con la config por defecto: candidatos 16,961 → 17,037 (entran 78, salen 2);
+  clústeres con ≤ 2 proveedores 20,782 → 20,804; VERIFIED 5,826 → 5,877. 102 clústeres tienen menos identidades que
+  cuentas: 74 de 2 cuentas son 1 identidad (sus 40 candidatos siguen siéndolo, P(S ≤ 2) media 0.915 → 0.992, y 19 más
+  entran), 22 de 3 cuentas pasan a ≤ 2 identidades. 55 candidatos entran sin cambiar `k`: las unidades pendientes bajan
+  de 93,785 a 93,197 (una cuenta de la misma identidad ya no es un proveedor más).
+- Con lo adoptado en D-183 (`bands-v2vt` + `ps2`, dry-run sobre 49,725 listados): la partición no cambia (45,764
+  clústeres), 97 clústeres tienen menos identidades que cuentas, 16 pasan a ≤ 2, la clase `a` del juez crece de 152,757 a
+  153,013 pares.
+- Consecuencia: los productos de un proveedor con dos cuentas pasan a UNIQUE con 2 listados y suben al principio del
+  orden (13,540 → 50). Son correctos (un proveedor), pero el tester debe verlos como tales: la tarjeta muestra «(2
+  cuentas)» (D-223).
+- Evidencia: [winners-cv2.3-identidad.md](../evidencia/supplier-identity/winners-cv2.3-identidad.md),
+  [evidencia §5](../evidencia/2026-09-25-supplier-identity.md).
+
+## H-253 · 2026-09-25 · [Proveedores] Los enlaces por nombre son la parte débil: 4 pares genéricos fuera, 3 cuentas perdidas, sin etiquetas
+- Frente a la medición de la calibración sobre las mismas cuentas (114 → 109 grupos), 13 cuentas cambian de grupo, todas
+  por nombre: se separan «SHOP NOVEDADES CALI» / «NOVEDADES ONLINE CALI», «La Bodega» / «Bodega Bogota», «IMPORTADORA LA
+  CHIC» / «chic», «Shopping Online Colombia SAS» / «Shopping.co»; y se pierden «MODA LANDAZURY» 14341 (persona «Victor»,
+  sin ciudad; su gemela 1381 queda con 679852 por teléfono) y las dos «Ofertix» (persona «Fernando», compartida por > 10 cuentas).
+- Posible falso positivo que queda: «Sokany Bogota» / «SOKANY» / «Sokany» (marca de electrodomésticos, tres teléfonos;
+  dos comparten persona, la tercera entra solo por ciudad). Dos teléfonos válidos distintos no se usan como veto:
+  «LIFE & NATURA» 205052/281694 tiene dos teléfonos y es una empresa (H-212).
+- Pendiente: un lote de etiquetas de pares de cuentas (¿mismo negocio?) para medir la precisión de `name_city` y
+  `name_person` antes de una `sg-v2`.
+- Evidencia: [compare-calibracion.md](../evidencia/supplier-identity/compare-calibracion.md).
+
+## H-254 · 2026-09-25 · [Proveedores] El loader crea cuentas a cada ciclo: `supplier_groups` envejece entre builds
+- `suppliers` pasó de 4,551 (09:31) a 4,640 (09:41), 4,751 (09:52) y 4,805 (09:59). Las cuentas creadas después de la
+  última corrida no tienen fila y cuentan como su propia identidad; si una comparte teléfono con otra, el build la cuenta
+  como otro proveedor hasta la siguiente corrida. Por eso `build_supplier_groups` es el paso 5c del runbook, justo antes
+  de `build_clusters_v2`, y el resumen del build guarda la hora de construcción de la tabla (`supplier_identity.built_at`).
+- Evidencia: [evidencia §0](../evidencia/2026-09-25-supplier-identity.md).

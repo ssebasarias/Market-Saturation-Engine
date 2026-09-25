@@ -35,6 +35,11 @@ function WinnerCard({ w, onOpen }) {
           <TierBadge tier={w.competition_tier} />
           <span className="chip" title={w.supplier_names.join(' · ')}>
             <Users size={12} />{plural(w.n_suppliers, 'proveedor', 'proveedores')}
+            {w.n_accounts != null && w.n_accounts > w.n_suppliers && (
+              <span className="v2-muted" title={`cuentas de Dropi; varias cuentas del mismo proveedor cuentan como uno (identidad ${w.supplier_identity_version || ''})`}>
+                {' '}({plural(w.n_accounts, 'cuenta', 'cuentas')})
+              </span>
+            )}
             {verified != null && verified !== w.n_suppliers && <b className="v2-warn" title="proveedores tras la verificación"> → {fmtN(verified)}</b>}
           </span>
           {showStatus(w, w.n_suppliers) && <StatusBadge status={w.verification_status} basis={w.verification_basis} />}

@@ -19,7 +19,7 @@ Regla del dueño: un producto es **ganador si y solo si S ≤ 2**, donde `S` es 
 
 | símbolo | significado | fuente |
 |---|---|---|
-| `k` | proveedores distintos con listados activos `PRODUCT` en el clúster PRODUCT | recuento con `saturation_metrics.distinct_active_suppliers`; el valor guardado en `clusters_v2.n_suppliers` no se da por bueno, y las diferencias se registran |
+| `k` | proveedores distintos con listados activos `PRODUCT` en el clúster PRODUCT; desde 0023, **identidades de proveedor** si el build las usó (§11) | recuento sobre los miembros cargados con la regla de `saturation_metrics.distinct_active_suppliers`; el valor guardado en `clusters_v2.n_suppliers` no se da por bueno, y las diferencias se registran |
 | pares candidatos | pares entre proveedores que tocan el clúster desde fuera: un lado es miembro y el otro no | `pair_decisions` (bandas del clusterizador v2 y veredictos del juez); si falta, `candidate_pairs` más las bandas D-041 más `pair_judgments` y las etiquetas humanas |
 
 Contar listados en vez de proveedores fue la causa raíz nº 7 de la auditoría, y aquí no se hace. Tampoco se usa en ningún sitio el número de listados como señal de demanda.
@@ -240,3 +240,30 @@ Limitaciones propias de esta sección:
    candidatos. Queda implícito en ρ, que no se re-estimó.
 3. **Re-puntuar un build viejo cambia sus números.** Si se re-puntúa `cv2.1` con wv2.3, sus pares grises también
    reciben `p_same`: 16,842 candidatos. Para reproducir wv2.2, usar `--no-pair-scores`.
+
+## 11. Identidades de proveedor (`sg-v1`, D-183 (4) → D-221)
+
+Varias cuentas de Dropi pueden ser el mismo negocio (H-212, H-248). Con `supplier_groups` construida
+(`build_supplier_groups --version sg-v1`, [supplier-identity.md](supplier-identity.md)) y un build de clústeres que la
+usó, `score_winners_v2` cuenta **identidades**:
+
+- `k` = identidades distintas con listados activos vendibles; `n_accounts` = cuentas. `winners_v2.n_suppliers` guarda
+  `k`; `breakdown.n_accounts` y `breakdown.supplier_identity_version` dicen cuántas cuentas hay detrás y con qué versión
+  (también en el paso `recount` del `verification_log`: «2 proveedores… (almacenado: 2; 3 cuentas, identidad sg-v1)»).
+- El otro lado de cada par externo se traduce a su identidad: un par gris hacia otra cuenta de la **misma identidad**
+  ya no es una unidad pendiente (no puede añadir proveedor). El prior por `title_core` y la regla «verificado por el
+  juez» (λ) también cuentan identidades.
+- `--supplier-identity build` (defecto): la versión que registró el clusterizador en
+  `clusters_v2.supplier_identity_version` (cuentas en los builds anteriores a 0023); `auto`, `none` o una versión
+  explícita para medir (`--dry-run`). Si el build registró una versión que ya no tiene filas, el comando falla.
+- El control de recuento compara `n_suppliers` guardado con la misma unidad que registró el build (identidades de su
+  versión, o cuentas).
+
+**Efecto medido en `cv2.3`** (solo lectura, `scripts/supplier_identity_report.py`, 10:01; la config por defecto):
+candidatos 16,961 → **17,037** (entran 78, salen 2); 74 clústeres de 2 cuentas son 1 identidad y sus 40 candidatos
+siguen siéndolo con P(S ≤ 2) media 0.915 → 0.992 (los 15 primeros pasan de los puestos 13,540–14,372 a 50–4,273); 22 clústeres de 3 cuentas
+pasan a ≤ 2 identidades; 55 candidatos entran sin cambiar `k` porque desaparecen unidades pendientes hacia la misma
+identidad; VERIFIED 5,826 → 5,877. Detalle: [evidencia](evidencia/2026-09-25-supplier-identity.md), H-252.
+
+Límite: una identidad unida por nombre + ciudad puede ser falsa (marcas revendidas, «Sokany»); el ganador que sube
+por una identidad así debe mirarse en el detalle (`group_id` por listado, [ui-v2.md](ui-v2.md)).

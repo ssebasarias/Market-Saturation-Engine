@@ -39,10 +39,16 @@ class ClusterV2(models.Model):
     )
 
     n_listings = models.IntegerField(default=0)
-    # Proveedores distintos con listados activos de tipo PRODUCT.
+    # Proveedores distintos con listados activos de tipo PRODUCT: identidades de proveedor
+    # (``supplier_groups``) si el build se hizo con ``supplier_identity_version``; si no, cuentas (D-221).
     n_suppliers = models.IntegerField(default=0, db_index=True)
-    # Proveedores distintos tras verificar con el juez los pares dudosos (nulo = sin verificar).
+    # Proveedores distintos tras verificar con el juez los pares dudosos (nulo = sin verificar); mismas unidades
+    # que ``n_suppliers``.
     n_suppliers_verified = models.IntegerField(null=True, blank=True)
+    # Cuentas (``supplier_id``) distintas con listados activos de tipo PRODUCT (nulo = build anterior a 0023).
+    n_accounts = models.IntegerField(null=True, blank=True)
+    # Versión de ``supplier_groups`` con la que se contaron las identidades (``sg-v1``); nulo = se contaron cuentas.
+    supplier_identity_version = models.CharField(max_length=16, null=True, blank=True)
     price_min = models.DecimalField(max_digits=12, decimal_places=2, null=True, blank=True)
     price_median = models.DecimalField(max_digits=12, decimal_places=2, null=True, blank=True)
     price_max = models.DecimalField(max_digits=12, decimal_places=2, null=True, blank=True)

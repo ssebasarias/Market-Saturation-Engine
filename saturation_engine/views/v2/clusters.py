@@ -111,24 +111,33 @@ class ClusterV2DetailView(APIView):
 
 
 def _family_supplier_stats(family_ids: list[int]) -> dict[int, dict]:
-    """Distinct active sellable suppliers and price range over the PRODUCT members of each family."""
+    """Distinct active sellable suppliers and price range over the PRODUCT members of each family.
+
+    Suppliers are identities of the ``supplier_groups`` version the build counted with (``clusters_v2.
+    supplier_identity_version``; NULL = accounts), and ``n_accounts`` the accounts (D-221).
+    """
     if not family_ids:
         return {}
     rows = fetch_dicts(
         """
         SELECT c.parent_id AS family_id,
-               COUNT(DISTINCT p.supplier_id) FILTER (
+               COUNT(DISTINCT COALESCE(g.group_id, p.supplier_id)) FILTER (
                    WHERE p.is_active AND p.listing_kind = ANY(%s) AND p.supplier_id IS NOT NULL
                ) AS n_suppliers,
+               COUNT(DISTINCT p.supplier_id) FILTER (
+                   WHERE p.is_active AND p.listing_kind = ANY(%s) AND p.supplier_id IS NOT NULL
+               ) AS n_accounts,
                COUNT(DISTINCT m.product_id) AS n_listings,
                MIN(p.sale_price) AS price_min, MAX(p.sale_price) AS price_max
         FROM clusters_v2 c
         JOIN cluster_membership_v2 m ON m.cluster_id = c.cluster_id
         JOIN products p ON p.product_id = m.product_id
+        LEFT JOIN supplier_groups g
+               ON g.supplier_id = p.supplier_id AND g.version = c.supplier_identity_version
         WHERE c.parent_id = ANY(%s)
         GROUP BY c.parent_id
         """,
-        [list(ELIGIBLE_LISTING_KINDS), family_ids],
+        [list(ELIGIBLE_LISTING_KINDS), list(ELIGIBLE_LISTING_KINDS), family_ids],
     )
     return {int(r["family_id"]): r for r in rows}
 
@@ -215,6 +224,8 @@ class FamiliesV2View(APIView):
                     "n_listings": int(st.get("n_listings") or f.n_listings or 0),
                     "n_products": len(kids),
                     "total_suppliers": int(st.get("n_suppliers") or f.n_suppliers or 0),
+                    "total_accounts": (int(st["n_accounts"]) if st.get("n_accounts") is not None
+                                       else f.n_accounts),
                     # scored product clusters (a WinnerV2 row); only candidates are winners (H-151)
                     "winners_inside": sum(1 for k in kids if k["winner"]),
                     "candidates_inside": sum(1 for k in kids if k["winner"] and k["winner"]["is_candidate"]),

@@ -134,12 +134,33 @@ def winner_mini(w: WinnerV2 | None) -> dict | None:
     }
 
 
+def winner_accounts(w: WinnerV2 | None, c: ClusterV2 | None = None) -> int | None:
+    """Accounts behind the winner's ``n_suppliers`` (``breakdown.n_accounts``, scored with wv2 + D-221), else the
+    clusterizer's ``ClusterV2.n_accounts``; None for builds before migration 0023."""
+    breakdown = w.breakdown if w is not None and isinstance(w.breakdown, dict) else {}
+    v = breakdown.get("n_accounts")
+    if v is None and c is not None:
+        v = c.n_accounts
+    try:
+        return None if v is None else int(v)
+    except (TypeError, ValueError):
+        return None
+
+
+def winner_identity_version(w: WinnerV2 | None, c: ClusterV2 | None = None) -> str | None:
+    breakdown = w.breakdown if w is not None and isinstance(w.breakdown, dict) else {}
+    if "supplier_identity_version" in breakdown:
+        return breakdown.get("supplier_identity_version")
+    return c.supplier_identity_version if c is not None else None
+
+
 def winner_detail(w: WinnerV2 | None) -> dict | None:
     if w is None:
         return None
     return {
         **winner_mini(w),
         "n_suppliers": w.n_suppliers,
+        "n_accounts": winner_accounts(w),
         "margin_est": w.margin_est,
         "breakdown": w.breakdown if isinstance(w.breakdown, dict) else {"value": w.breakdown},
         "verification_log": verification_entries(w.verification_log),
@@ -179,6 +200,8 @@ def cluster_summaries(
                 "n_listings": c.n_listings or 0,
                 "n_suppliers": c.n_suppliers or 0,
                 "n_suppliers_verified": _n_verified(c, wins.get(c.cluster_id)),
+                "n_accounts": c.n_accounts,
+                "supplier_identity_version": c.supplier_identity_version,
                 "competition_tier": tier_for(c),
                 "price_min": to_float(c.price_min),
                 "price_median": to_float(c.price_median),
@@ -216,6 +239,8 @@ def winner_cards(winners: Sequence[WinnerV2], ot: OptionalTables) -> list[dict]:
                 "image": s["image"],
                 "n_suppliers": w.n_suppliers,
                 "n_suppliers_verified": _n_verified(c, w),
+                "n_accounts": winner_accounts(w, c),
+                "supplier_identity_version": winner_identity_version(w, c),
                 "competition_tier": s["competition_tier"],
                 "p_low_saturation": w.p_low_saturation,
                 "s_upper90": w.s_upper90,
