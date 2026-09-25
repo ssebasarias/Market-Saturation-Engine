@@ -551,7 +551,8 @@ def estimate_q(judged, cfg: Mapping) -> tuple[list[float], float, dict]:
     * accepted but unmerged: Beta ``q_accept_prior`` updated with the judged
       ACCEPT-band pairs (``q_accept_unmerged`` when there are none).
     Overrides for the sensitivity analysis: ``q_gray_override`` / ``q_gray_scale``,
-    ``q_accept_override``.
+    ``q_accept_override``; ``q_gray_tiers_override`` / ``q_counts_override`` pin the
+    values of a persisted run (the judged-pair tables grow while other agents work).
     """
     edges = list(cfg["q_gray_fused_edges"])
     counts = {"gray_tiers": [], "accept": [0, 0]}
@@ -562,9 +563,14 @@ def estimate_q(judged, cfg: Mapping) -> tuple[list[float], float, dict]:
         counts["gray_tiers"].append([ns, nd])
         q = q_gray_estimate(ns, nd, cfg) if cfg.get("q_gray_override") is None else float(cfg["q_gray_override"])
         tiers.append(min(1.0, q * float(cfg.get("q_gray_scale", 1.0))))
+    pinned = cfg.get("q_gray_tiers_override")
+    if pinned is not None and len(pinned) == len(tiers):  # reproduce a persisted run exactly
+        tiers = [min(1.0, float(q) * float(cfg.get("q_gray_scale", 1.0))) for q in pinned]
     ns = sum(1 for bi, _, v in judged if bi == ACCEPT and v == SAME)
     nd = sum(1 for bi, _, v in judged if bi == ACCEPT and v == DIFFERENT)
     counts["accept"] = [ns, nd]
+    if cfg.get("q_counts_override") is not None:
+        counts = cfg["q_counts_override"]
     if cfg.get("q_accept_override") is not None:
         qa = float(cfg["q_accept_override"])
     elif ns + nd:
@@ -704,7 +710,7 @@ def score_build(data: BuildData, cfg: Mapping | None = None, *, prior: st.Prior 
         "pessimistic_n0": cfg["pessimistic_n0"], "pessimistic_level": cfg["pessimistic_level"],
         "min_listings": cfg["min_listings"], "lfdr_max": lfdr_max,
         "price_min_cop": cfg["price_min_cop"], "margin_max_plausible": cfg["margin_max_plausible"],
-        "q_gray_source": data.q_gray_source,
+        "q_gray_source": cfg.get("q_source_override") or data.q_gray_source,
         "evidence_source": data.source, "evidence_build": data.source_build,
         "prior": prior.as_dict(), "smax": smax,
     }

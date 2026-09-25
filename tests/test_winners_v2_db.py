@@ -27,6 +27,7 @@ from saturation_engine.services.winners_v2 import config as wconfig
 from saturation_engine.services.winners_v2.scoring import (
     SOURCE_DECISIONS,
     SOURCE_FALLBACK,
+    estimate_q,
     load_build,
     persist,
     score_build,
@@ -268,3 +269,13 @@ def test_command_unknown_build():
 
     with pytest.raises(CommandError):
         call_command("score_winners_v2", "--build", "no-existe")
+
+
+def test_estimate_q_tiers_accept_and_pinning():
+    judged = [("GRAY", 0.9, "SAME"), ("GRAY", 0.9, "DIFFERENT"), ("GRAY", 0.5, "DIFFERENT"), ("ACCEPT", 0.95, "SAME")]
+    tiers, qa, counts = estimate_q(judged, wconfig.WINNERS_V1)
+    # Beta(2, 18): tier < 0.75 -> 2/21 ; tier >= 0.75 -> 3/22 ; accept Beta(5, 5) -> 6/11
+    assert tiers == pytest.approx([2 / 21, 3 / 22]) and qa == pytest.approx(6 / 11)
+    assert counts == {"gray_tiers": [[0, 1], [1, 1]], "accept": [1, 0]}
+    cfg = wconfig.merged(q_gray_tiers_override=[0.2, 0.3], q_counts_override={"pinned": True}, q_accept_override=0.4)
+    assert estimate_q(judged, cfg) == ([0.2, 0.3], 0.4, {"pinned": True})

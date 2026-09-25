@@ -187,7 +187,7 @@ def evidence_section(res, data) -> str:
         "",
         f"Fuente de pares: **{data.source}**" + (f" (build `{data.source_build}`)" if data.source_build else "") + ".",
         f"Probabilidad `q` de que una unidad pendiente sea un duplicado real (media posterior Beta con los pares "
-        f"juzgados; fuente: {data.q_gray_source}):",
+        f"juzgados; fuente: {res.rows[0].breakdown['params']['q_gray_source'] if res.rows else data.q_gray_source}):",
         "",
         table(["unidad pendiente", "prior", "juzgados SAME / DIFFERENT", "q"], qrows),
         "",
@@ -404,7 +404,8 @@ def sensitivity_section(res, data) -> str:
         ("q_gray × 2", {"q_gray_scale": 2.0}, "fijo"),
         ("q aceptado sin fusionar 0.3", {"q_accept_override": 0.3}, "fijo"),
         ("q aceptado sin fusionar 0.8", {"q_accept_override": 0.8}, "fijo"),
-        ("q gris único (sin tiers de fused)", {"q_gray_fused_edges": []}, "fijo"),
+        ("q gris único (sin tiers de fused, re-estimada)", {"q_gray_fused_edges": [], "q_gray_tiers_override": None,
+                                                           "q_counts_override": None}, "fijo"),
         ("FDR pura (sin tope local)", {"lfdr_max": 1.0}, "fijo"),
         ("intrusos: tasa 0 (λ = 0)", {"intruder_rate": 0.0}, "fijo"),
         ("intrusos: tasa 0.25", {"intruder_rate": 0.25}, "fijo"),
@@ -598,9 +599,21 @@ def main():
     ap.add_argument("--compare-build", default=None, help="another build to compare against (persisted rows)")
     ap.add_argument("--queue-out", default=None, help="CSV with the prioritised judge queue")
     ap.add_argument("--queue-limit", type=int, default=20000, help="rows in --queue-out")
+    ap.add_argument("--no-pin", action="store_true", help="re-estimate q instead of pinning the persisted values")
     args = ap.parse_args()
 
     cfg = wconfig.merged(alpha=args.alpha, pi=args.pi)
+    # Pin q to the persisted run: pair_judgments grows while the judge agents work, and
+    # the report must describe exactly what score_winners_v2 wrote.
+    pinned = WinnerV2.objects.filter(cluster__build_version=args.build).values_list("breakdown", flat=True).first()
+    pin_note = "q re-estimada ahora (no hay filas persistidas del mismo modelo)"
+    pp = (pinned or {}).get("params") or {}
+    if not args.no_pin and pp.get("version") == cfg["version"] and pp.get("q_gray_fused_edges") == cfg["q_gray_fused_edges"]:
+        cfg["q_gray_tiers_override"] = pp["q_gray_tiers"]
+        cfg["q_accept_override"] = pp["q_accept_unmerged"]
+        cfg["q_counts_override"] = pp["q_judged_counts"]
+        cfg["q_source_override"] = pp.get("q_gray_source")
+        pin_note = "q fijada a la de la corrida persistida de `score_winners_v2`"
     t0 = time.monotonic()
     data = load_build(args.build, decisions_build=args.decisions_build, cfg=cfg, prior_source=args.prior_source,
                       progress=lambda m: print(" ", m, flush=True))
@@ -640,6 +653,7 @@ def main():
             ["`winners_v2` persistidos para el build", f"{p_total:,} filas, {p_cand:,} candidatos "
              f"({'coincide' if p_cand == model_cand and p_total == len(res.rows) else 'NO coincide: re-ejecutar score_winners_v2'})"],
             ["tiempo carga / puntuación", f"{t1 - t0:.1f} s / {t2 - t1:.1f} s"],
+            ["parámetros `q`", pin_note],
         ]),
         "",
         prior_section(res, data),
