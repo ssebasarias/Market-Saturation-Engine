@@ -197,3 +197,17 @@ def test_variant_attach_picks_best_target():
         labels, suppliers, np.array([0, 2]), np.array([4, 4]), np.array([0.93, 0.97]), min_fused=0.92
     )
     assert out[4] == out[2]
+
+
+def test_variant_attach_never_co_clusters_two_attached_nodes_with_a_veto():
+    """Review 2 (H-192): the veto check looked only at the members BEFORE the attach pass, so two
+    singletons with a judge/human veto between them could both attach to the same cluster
+    (docs/cluster-v2.md §4: a cluster never holds a REJECT pair of the judge or a human)."""
+    labels = np.array([0, 0, 1, 2])  # {0 (s1), 1 (s2)}; singletons 2 (s1) and 3 (s2)
+    suppliers = np.array([1, 2, 1, 2])
+    out, info = ag.attach_same_supplier_variants(
+        labels, suppliers, np.array([0, 1]), np.array([2, 3]), np.array([0.96, 0.95]), min_fused=0.92,
+        veto_i=np.array([2]), veto_j=np.array([3]),
+    )
+    assert out[2] == out[0] and info[2][0] == "attach"  # the stronger variant attaches
+    assert out[3] != out[2]  # ... and the vetoed one is kept out
