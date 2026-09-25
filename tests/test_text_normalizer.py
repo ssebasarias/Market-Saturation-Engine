@@ -365,3 +365,12 @@ def test_normalize_title_leading_codes(raw, expected):
 def test_normalize_title_reference_only_title_is_kept(raw, expected):
     # a title made only of a reference must not become empty
     assert normalize_title(raw) == expected
+
+
+@pytest.mark.parametrize(
+    "raw, expected",
+    [("combo 18", "combo 18"), ("COMBO 3", "combo 3"), ("Kit x2", "kit x2"), ("SET X 12", "set x 12")],
+)
+def test_title_core_never_reduces_to_a_bare_bundle_word(raw, expected):
+    # "combo 2" and "combo 18" are different listings, not one product "combo"
+    assert title_core(raw) == expected

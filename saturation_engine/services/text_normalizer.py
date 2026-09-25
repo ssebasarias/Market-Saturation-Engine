@@ -453,6 +453,11 @@ def _find_colors(norm: str) -> tuple[list[str], list[tuple[int, int]]]:
 
 
 _CONNECTORS = {"de", "del", "con", "para", "en", "y", "x", "por", "a", "la", "el", "los", "las", "e", "o", "+", "-"}
+#: A core made only of these words carries no product identity.
+_BARE_CORE_WORDS = {
+    "combo", "combos", "kit", "set", "pack", "paquete", "promo", "promocion", "oferta",
+    "duo", "dúo", "trio", "trío", "juego", "caja", "lote", "unidad", "unidades", "und", "+",
+}
 
 
 def _strip_connectors(tokens: list[str]) -> list[str]:
@@ -511,7 +516,8 @@ def analyze_title(title: str | None, *, sku: str | None = None) -> TitleAnalysis
                     break
     core = _clean_punctuation(" ".join(_strip_connectors(core_tokens)))
     core = " ".join(_strip_connectors(core.split()))
-    if not core:
+    if not core or all(tok in _BARE_CORE_WORDS for tok in core.split()):
+        # "combo 2" -> "combo" would merge unrelated listings: keep the clean title
         core = norm
     core = _WS_RE.sub(" ", fold_accents(core)).strip()
     return TitleAnalysis(clean=norm, core=core, signals=signals)
