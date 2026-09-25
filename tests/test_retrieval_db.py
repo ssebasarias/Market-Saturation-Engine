@@ -297,3 +297,35 @@ def test_enrich_visual_max_img_and_phash(catalog, monkeypatch):
                  "--title-min", "0.99", stdout=StringIO())
     p = _pairs()[(101, 102)]
     assert "phash" in p.lanes and p.phash_min_hamming == 1
+
+
+@pytest.mark.django_db
+def test_update_pair_column_skips_ids_reissued_by_a_rebuild(catalog, monkeypatch):
+    """H-120: enrich loads (id, pid_a, pid_b), computes for minutes, then UPDATEs by id.
+    A rebuild committed in between (TRUNCATE ... RESTART IDENTITY) hands the same ids
+    to other pairs; the values must not land on those pairs."""
+    from django.db import connection
+
+    from saturation_engine.models import CandidatePair
+
+    _embed(monkeypatch)
+    with connection.cursor() as cur:  # sequences survive the rollback of earlier tests
+        cur.execute("TRUNCATE candidate_pairs RESTART IDENTITY")
+    call_command("build_candidate_pairs", "--visual-min", "0.5", "--title-min", "0.5", stdout=StringIO())
+    ids, pa, pb = r.load_pairs()
+    stale = {int(i): (int(a), int(b)) for i, a, b in zip(ids, pa, pb)}
+    # concurrent rebuild with another pair set: ids restart at 1
+    call_command("build_candidate_pairs", "--rebuild", "--no-same-supplier", "--visual-min", "0.5",
+                 "--title-min", "0.5", stdout=StringIO())
+    now = {p.id: (p.pid_a, p.pid_b) for p in CandidatePair.objects.all()}
+    moved = [i for i in stale if i in now and now[i] != stale[i]]
+    kept = [i for i in stale if now.get(i) == stale[i]]
+    assert moved, "precondition: the rebuild re-issued some ids to other pairs"
+
+    n = r.update_pair_column("visual_max_img", ids, np.full(len(ids), 0.25), "real", pa, pb)
+
+    assert n == len(kept)
+    for p in CandidatePair.objects.all():
+        if p.visual_max_img is not None:
+            assert stale.get(p.id) == (p.pid_a, p.pid_b)
+    assert not CandidatePair.objects.filter(id__in=moved, visual_max_img__isnull=False).exists()
