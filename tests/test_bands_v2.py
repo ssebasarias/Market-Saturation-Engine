@@ -137,3 +137,16 @@ def test_attach_context_from_catalog_columns():
     assert sub.title_core_freq.tolist() == [3, 1]
     both = sub.concat(bd.PairTable.from_records([{"pid_a": 7, "pid_b": 8}]))
     assert both.both_have_image.tolist() == [1, 1, -1]
+
+
+def test_same_supplier_model_code_pair_is_not_a_variant_link():
+    # two listings of one supplier: identical template title, different model codes (Naviforce NF8070 / NF9250)
+    r = rec(1941136, 1941483, supplier_a=44131, supplier_b=44131, same_supplier=True, title_cos_minilm=1.0,
+            token_jaccard=1.0, title_core_equal=True, title_core_freq=19, both_have_image=1, model_conflict=True)
+    ok = rec(1, 2, supplier_a=7, supplier_b=7, same_supplier=True, title_cos_minilm=1.0, title_core_freq=2,
+             both_have_image=1)
+    d1 = bd.classify_pairs(bd.PairTable.from_records([r, ok]), BANDS_V1)
+    d2 = bd.classify_pairs(bd.PairTable.from_records([r, ok]), BANDS_V2)
+    assert d1.reason.tolist() == ["SAME_SUPPLIER", "SAME_SUPPLIER"] and d1.weight.tolist() == [0.5, 0.5]
+    assert d2.reason.tolist() == ["SAME_SUPPLIER_MODEL_CODE", "SAME_SUPPLIER"]
+    assert d2.band.tolist() == ["SAME_SUPPLIER", "SAME_SUPPLIER"] and d2.weight.tolist() == [0.0, 0.5]

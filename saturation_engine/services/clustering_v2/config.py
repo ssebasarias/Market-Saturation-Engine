@@ -165,12 +165,15 @@ SCORER_V1: dict = {
 
 
 #: Scorer ``ps2`` with bands ``psb-v2`` — **proposal** of the agente-calibracion (D-211, D-212): ``ps1`` retrained
-#: with the CLAUDE labels as ``pos_human`` / ``neg_human``; thresholds from the 5-fold CV on those labels
-#: (docs/evidencia/2026-09-25-calibracion-etiquetas.md §3).
+#: with the CLAUDE labels as ``pos_human`` / ``neg_human`` (human_weight 1). ``p_same`` is under-confident in the
+#: hard region (H-243: p in [0.05, 0.2) holds ~30-50 % positives), so ACCEPT moves to 0.50: 17/17 correct out of
+#: fold on the CLAUDE labels and FPR 0.17 % on the hard negatives (D-144 asks <= 1 %); REJECT p < 0.005 keeps
+#: FNR <= 2 % (1/95 CLAUDE positives; 1.8 % of all out-of-fold positives). Evidence:
+#: docs/evidencia/2026-09-25-calibracion-etiquetas.md §3.
 SCORER_V2: dict = {
     "model_version": "ps2",
-    "accept": 0.90,
-    "reject": 0.00378,
+    "accept": 0.50,
+    "reject": 0.005,
     "enabled": True,
     "features_version": "psf-v1",
     "bands_version": "psb-v2",

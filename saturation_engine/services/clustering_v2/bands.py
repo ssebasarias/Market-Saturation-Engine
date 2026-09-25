@@ -44,6 +44,10 @@ SRC_RULES, SRC_HUMAN, SRC_JUDGE, SRC_SCORER = "RULES", "HUMAN", "JUDGE", "SCORER
 #: column says who decided it (D-190).
 SRC_CLAUDE = "CLAUDE"
 R_SCORER_ACCEPT, R_SCORER_REJECT = "SCORER_ACCEPT", "SCORER_REJECT"
+#: bands-v2: same-supplier pair whose raw titles name different models: SAME_SUPPLIER band with weight 0, so it
+#: is neither a soft edge nor a variant link (D-063 attached every "Reloj Naviforce Original NFxxxx Analogo" of
+#: one supplier to the cluster of another model, H-245)
+R_SS_MODEL_CODE = "SAME_SUPPLIER_MODEL_CODE"
 SCORER_REASONS = frozenset({R_SCORER_ACCEPT, R_SCORER_REJECT})
 
 SAME_RELATIONS = frozenset({"SAME", "VARIANT"})
@@ -382,7 +386,12 @@ def classify_pairs(pt: PairTable, cfg: Mapping = BANDS_V1,
             join[m] = j
         decided[m] = True
 
-    # 1) same supplier: variants / calibration pairs, never a competitor match
+    # bands-v2 guards (D-210; all off in bands-v1): a generic title_core, disjoint model codes, a text-only
+    # match while both photos exist but are not embedded yet, and the VISUAL_TITLE rule switched off
+    g = _guards(pt, cfg, tce, v)
+    # 1) same supplier: variants / calibration pairs, never a competitor match. bands-v2: two listings of one
+    #    supplier with disjoint model codes are not variants of each other (no edge, no variant attach, H-245)
+    assign(same & g["code"], SAME_SUPPLIER, R_SS_MODEL_CODE)
     assign(same, SAME_SUPPLIER, "SAME_SUPPLIER")
     # 2) price gap (x4) unless the cleaned titles are identical; placeholder prices
     #    (< price_floor COP, e.g. $1 or $46) say nothing about the product (H-038)
@@ -393,9 +402,6 @@ def classify_pairs(pt: PairTable, cfg: Mapping = BANDS_V1,
     title_ok = _ge(t, cfg["title_accept"])
     jac_ok = _ge(jac, cfg["jaccard_accept"])
     text_ok = _ge(t, cfg["text_only_title_accept"]) | _ge(jac, cfg["text_only_jaccard_accept"])
-    # bands-v2 guards (D-210; all off in bands-v1): a generic title_core, disjoint model codes, a text-only
-    # match while both photos exist but are not embedded yet, and the VISUAL_TITLE rule switched off
-    g = _guards(pt, cfg, tce, v)
     te_visual = tce & _ge(v, cfg["title_exact_visual_min"])
     assign(te_visual & ~g["code"] & ~(g["generic"] & ~g["generic_visual_ok"]), ACCEPT, "TITLE_EXACT", J_TITLE)
     phash_ok = ~np.isnan(pt.phash_min_hamming) & (np.nan_to_num(pt.phash_min_hamming, nan=99) <= cfg["phash_accept_max"])
@@ -527,6 +533,7 @@ def recompute_weights(d: Decisions) -> None:
     human_var = ss & (d.reason == "HUMAN_VARIANT")
     base = np.where(human_var, np.maximum(base, cfg["accept_weight_floor"].get(J_HUMAN, 0.0)), base)
     w[ss] = np.clip(base[ss], 0.0, None) * cfg["same_supplier_factor"]
+    w[ss & (d.reason == R_SS_MODEL_CODE)] = 0.0
     d.weight = w
     veto_reasons = set(cfg.get("veto_reasons", ()))
     d.veto = (d.band == REJECT) & np.isin(d.reason, list(veto_reasons)) if veto_reasons else np.zeros(len(d), bool)
