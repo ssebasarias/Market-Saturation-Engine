@@ -1140,3 +1140,7 @@ Tamaño máximo de clúster según el método (T12):
 - **Mitigación** (`label_agreement_report.py`, D-194): aparta los pares con `band_source` HUMAN/CLAUDE, compara
   también con `band_initial` (las señales), usa `ps1` por defecto (entrenado sin etiquetas de Claude) y el juez no ve
   las etiquetas. La medida que decide si Claude es fiable es el acuerdo con humanos (sección 5 del informe).
+
+## H-211 · 2026-09-25 · El catálogo de Dropi se muestra en orden aleatorio por defecto y la UI expone un listado de proveedores con su número de productos
+- En `/dashboard/search` el desplegable «Ordenar por» está en «Aleatorio»: cada sesión (y posiblemente cada página) devuelve una muestra distinta, lo que explica que las pasadas cortas de junio trajeran productos nuevos casi siempre y que la paginación profunda por `startData` pueda solaparse.
+- La UI lista proveedores con su total de productos (endpoint `getDataProductsSuplier`, campo `total_products`) y el índice admite `supplier_id`: recorrer el catálogo proveedor por proveedor da cobertura completa, orden estable y un total verificable (Σ `total_products`). Propuesto al agente-scraper-profundo como estrategia alternativa.
