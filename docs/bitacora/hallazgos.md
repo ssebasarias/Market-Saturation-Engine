@@ -1096,3 +1096,8 @@ Tamaño máximo de clúster según el método (T12):
 - Con la migración `0022_hardening` aplicada, ese comando borraría `build_registry` y la procedencia de `pair_scores`
   (misma clase que H-199).
 - **Corregido** (commit de docs de `fix/hardening-1`): `migrate` sin destino, más el paso `publish_build`.
+
+## H-021 · 2026-09-25 · Corrida nocturna de concepto priorizada (D-016): completa y sin fallos
+- `extract_concepts --only-missing --model qwen3:8b --ids-file datasets/concept_priority_ids.txt --max-minutes 240 --unload-others` (miembros de clústeres con ≥2 proveedores, 6,337 ids): 5,547 grupos de título → 6,307 productos escritos (5,547 LLM + 760 propagados por título), 0 fallos de JSON, 1,952 productos/h (2.1 s/grupo, 66 tokens de salida), 3 h 14 min, parada "completo" a las 06:04. 135 fichas "sin identificar", 48 `no_producto`.
+- Evidencia: `docs/evidencia/concept-v2/run-night-2026-09-25-metrics.json` y `…-tail.txt`.
+- Implicación: con la GPU dedicada, cubrir los 25,958 productos cuesta ≈ 10 h más (no 15 h como se estimó con contención); cabe en dos ventanas diurnas.

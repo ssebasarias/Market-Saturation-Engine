@@ -1,0 +1,3 @@
+[progreso] grupos 5450/5547 productos=6210 ok=5450 fallos=0 json_fail_1er_intento=0.0% 1952 prod/h 1713 grupos/h (2.1 s/grupo, 66.1 tok)
+[progreso] grupos 5500/5547 productos=6260 ok=5500 fallos=0 json_fail_1er_intento=0.0% 1952 prod/h 1715 grupos/h (2.1 s/grupo, 66.0 tok)
+[final] grupos 5547/5547 productos=6307 ok=5547 fallos=0 json_fail_1er_intento=0.0% 1952 prod/h 1717 grupos/h (2.1 s/grupo, 66.1 tok)
