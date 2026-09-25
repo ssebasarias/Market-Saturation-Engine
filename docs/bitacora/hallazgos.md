@@ -1429,3 +1429,8 @@ Tamaño máximo de clúster según el método (T12):
 - Efecto: `embed_titles --only-missing --skip-bge` cae con `MemoryError` a los 8 s (al construir una lista de textos) y `compute_image_hashes` registra `MemoryError` sueltos en la lectura TLS (quedan como errores y se reintentan con `--retry-errors`).
 - Consecuencia operativa: `embed_titles`, `build_candidate_pairs` y el clustering esperan a que el vectorizador se detenga; con la GPU del juez (qwen3:8b) y SigLIP a la vez tampoco cabrían.
 - Evidencia: [refresco §3b](../evidencia/2026-09-25-refresco-cv2.5.md).
+
+## H-217 · 2026-09-25 · La paginación profunda de Dropi devuelve 400 transitorios y el orden «aleatorio» repite ≈ 20 % de los ítems
+- La pasada `deep` abortó a las 13:49 en `startData = 104,700` con HTTP 400 («Ha ocurrido un error interno. Error SQL desconocido [1001][9999]») tras 1,745 páginas: 75,467 productos únicos, 14,900 repetidos (≈ 20 %), 0×429, 0 re-logins. Una sonda 60 posiciones más adelante (104,760–105,000) respondió 200 con 4 páginas normales: el error es transitorio del servidor, no un tope de paginación.
+- El orden «Aleatorio» del índice no es estable entre peticiones lejanas: la tasa de repetidos por página subió de 0 (primeras 300 páginas) a 13–17 de 60 hacia la página 1,700. Consecuencia: una sola pasada por offset cubre ≈ 75–80 % de los ítems del tramo recorrido; para el censo completo hacen falta pasadas adicionales (o una partición por palabra clave vía `DROPI_CATALOG_URL` con `search=`), y el conteo de proveedores por concepto debe leerse como cota inferior hasta entonces.
+- Mejora pendiente en el modo `deep` (repo DropTools): reintentar el mismo offset ante 400 (hoy solo reintenta 429/401/403/red) antes de abortar.
