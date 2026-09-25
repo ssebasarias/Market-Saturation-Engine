@@ -123,3 +123,53 @@ Formato: **ID · Fecha · Título** → Contexto / Opciones / Decisión / Eviden
 - **Decisión:** el reporte mide grupos de `title_core` idéntico con ≥ 2 proveedores distintos (universo: activos, PRODUCT). Se presenta como **estimación conservadora**: no ve duplicados con títulos distintos y puede fusionar modelos distintos con título genérico. No sustituye la identidad por imagen + embeddings.
 - **Evidencia:** reporte §7 (H-035).
 - **Estado:** vigente.
+
+<!-- agente-recuperacion: D-100 … D-109. Evidencia: docs/evidencia/2026-09-25-retrieval-v2.md; diseño: docs/retrieval-v2.md -->
+
+## D-100 · 2026-09-25 · Embeddings de título limpios en una tabla nueva (`product_title_embeddings`)
+- **Contexto:** el 64 % de `product_text_embeddings` embebe HTML (H-032); el estudio de similitud mide AUC 0.747 para ese vector frente a 0.928 del solo-título (D-042).
+- **Decisión:** tabla nueva 1-a-1 con `products`: `emb_minilm` (paraphrase-multilingual-MiniLM-L12-v2) y `emb_bge` (bge-m3 por Ollama, nullable), ambos **sobre `title_clean`** y L2-normalizados, con `text_used`, `text_used_bge`, `model_versions` y `computed_at`. `product_text_embeddings` no se toca pero no se usa para emparejar. Migración `0008_retrieval_v2`, que depende solo de `0003_hygiene_fields`.
+- **Ajuste del orquestador (D-042 / D-014):** la primera versión embebía `title_core`; se recalculó sobre `title_clean`, que conserva los códigos de modelo (Nf5062, F9). `title_core` queda solo para el carril exacto y el Jaccard.
+- **Estado:** vigente.
+
+## D-101 · 2026-09-25 · kNN exacto en memoria con numpy por bloques, no HNSW
+- **Contexto:** con 19k–26k ítems el producto matricial completo cuesta segundos; HNSW pierde recall y filtra después del índice (research 02 §4).
+- **Decisión:** `knn_cosine(matrix, k, chunk)`: bloques de filas × todos, máscara de uno mismo y del mismo proveedor, `argpartition` y orden. Usa GPU (torch CUDA) solo si hay ≥ 2 GB libres; en esta máquina torch es CPU. Medido: 6–9 s por espacio con bloques de 1,024.
+- **Estado:** vigente.
+
+## D-102 · 2026-09-25 · Dos listas por producto: top-k de otros proveedores + top-10 del propio
+- **Contexto:** un catálogo grande de variantes casi idénticas (proveedor 192984, 1,392 listings) puede llenar el top-k y expulsar a los competidores reales, que es el error caro (H-018).
+- **Decisión:** cada carril kNN calcula el top-`k` excluyendo al propio proveedor y, aparte, el top-`k_same` = 10 dentro del proveedor. Rangos (`rank_*`, `lane_ranks`) y mutualidad (`mutual_*`) se miden dentro de la lista en la que se encontró el par. `mutual_title` = mutuo en MiniLM o en bge; `rank_title` = mínimo de ambos carriles y direcciones.
+- **Estado:** vigente.
+
+## D-103 · 2026-09-25 · Umbrales de recuperación: visual 0.78, MiniLM 0.70, bge-m3 0.65, k = 50
+- **Contexto:** son mínimos de recuperación (recall primero), no de aceptación. El orquestador sugiere visual ≥ 0.78 (cubre la zona gris [0.783, 0.953) de D-041) y título ≥ 0.70.
+- **Decisión:** `visual_min = 0.78`, `title_min = 0.70` para MiniLM y `title_min_bge = 0.65` para bge-m3, porque su escala de coseno es más baja (H-106): a 0.65 recupera 0.627 de los positivos plata con 284,768 pares, frente a 0.406 con 389,093 pares de MiniLM a 0.70 (evidencia §9).
+- **Estado:** vigente (se recalibran cuando haya etiquetas del juez o de la hoja de revisión).
+
+## D-104 · 2026-09-25 · Carril pHash: Hamming ≤ 6 sin imágenes genéricas; `image_hashes` opcional
+- **Contexto:** placeholders de 240 B–2 kB, imágenes planas y plantillas de un proveedor producían pares pHash ≤ 4 sin relación (H-104).
+- **Decisión:** `generic_hash_mask` descarta hashes degenerados (≤ 2 o ≥ 62 bits), archivos < 3 kB y hashes exactos compartidos por > 50 productos, tanto en el carril (Hamming ≤ 6, recall) como en `phash_min_hamming`. Además, en el carril se ignora toda imagen que coincide con > 50 productos a distancia ≤ 6. `image_hashes` se lee con SQL crudo protegido por `to_regclass` (su modelo vive en `feat/image-hashes`); si falta, el carril se omite.
+- **Estado:** vigente.
+
+## D-105 · 2026-09-25 · Los pares del mismo proveedor se guardan, marcados
+- **Decisión:** `same_supplier = true` para pares con el mismo `supplier_id` (45,261 en la corrida). Son variantes y negativos de calibración; la fase 3 nunca los cuenta como coincidencia entre competidores. `--no-same-supplier` los omite.
+- **Estado:** vigente.
+
+## D-106 · 2026-09-25 · Señales caras en un paso aparte y solo para pares existentes; `NULL` = sin evidencia
+- **Decisión:** `build_candidate_pairs` calcula `visual_cos`, `title_cos_*`, `title_core_equal`, `token_jaccard`, `price_ratio`, rangos y mutualidad. `enrich_candidate_pairs` calcula `visual_max_img` (máximo sobre las parejas de imágenes) y `phash_min_hamming` solo para los pares ya guardados (26.8 s + 13.5 s), y se puede repetir con `--all` cuando avance `image_hashes`. Todo valor que falta es `NULL`, nunca 0 ni 1.
+- **Estado:** vigente.
+
+## D-107 · 2026-09-25 · Persistencia con COPY en una transacción y `build_version`
+- **Decisión:** `candidate_pairs` con `pid_a < pid_b` (CHECK) y `UNIQUE (pid_a, pid_b)`; `lanes` (lista ordenada) y `lane_ranks` (`{carril: [rango a→b, rango b→a]}`) en jsonb; escritura con COPY de psycopg 3 (746,806 filas en 12.6 s). Sin `--rebuild` el comando se niega a escribir sobre una tabla con filas; con `--rebuild` hace TRUNCATE en la misma transacción. `build_version = rv2.1`.
+- **Estado:** vigente.
+
+## D-108 · 2026-09-25 · Tolerancia a Ollama: MiniLM primero, bge-m3 con reintentos y `--only-missing`
+- **Contexto:** H-100 (GPU compartida con los LLM de otros agentes).
+- **Decisión:** `embed_titles` escribe MiniLM antes de llamar a Ollama; bge-m3 va en lotes de 64 con `keep_alive`, timeout configurable y backoff exponencial (2, 4, 8, 16, 32 s). Si se agotan los reintentos, se detiene sin error y deja el resto para `--only-missing`, que también recalcula filas cuyo `title_clean` cambió.
+- **Estado:** vigente.
+
+## D-109 · 2026-09-25 · Propuesta para la fase 3: pHash ≤ 4 solo acepta si el visual no lo contradice — **propuesta**
+- **Contexto:** H-104: aun con el filtro de imágenes genéricas, 325 de 1,338 pares entre proveedores con pHash ≤ 4 tienen `visual_cos < 0.783`, y la muestra revisada son productos distintos.
+- **Propuesta:** en la regla de aceptación de D-041, sustituir «pHash ≤ 4» por «pHash ≤ 4 y `visual_cos ≥ 0.783`». Los pares pHash ≤ 4 con visual bajo van al juez.
+- **Estado:** propuesta (decide el orquestador / fase 3).
