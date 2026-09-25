@@ -94,8 +94,9 @@ se desarrolló sobre `mse_dev` con los 25,958 productos de DropTools.
 | 3 | `py manage.py embed_titles` | MiniLM 77.1 s (CPU) + bge-m3 828.4 s (GPU compartida, 29.9 textos/s) | [recuperación §0](evidencia/2026-09-25-retrieval-v2.md), H-100 |
 | 4 | `py manage.py build_candidate_pairs --rebuild` | 71.6 s (59 s de cálculo + 12.6 s de `COPY`), 746,806 pares | [recuperación §0](evidencia/2026-09-25-retrieval-v2.md) |
 | 5 | `py manage.py enrich_candidate_pairs --visual-max-img --phash` | 42 s | [recuperación §0](evidencia/2026-09-25-retrieval-v2.md) |
-| 6 | `py manage.py build_clusters_v2 --build cv2.1-nj --no-judge` | ver [evidencia de clustering](evidencia/2026-09-25-cluster-v2.md) | [cluster-v2.md](cluster-v2.md) §7 |
-| 7 | `py manage.py build_clusters_v2 --build cv2.1 --judge-budget-minutes 45` | presupuesto de juez de 45 min (D-015) | [cluster-v2.md](cluster-v2.md) §7 |
+| 6 | `py manage.py build_clusters_v2 --build cv2.1-nj --no-judge` | 48 s (14 s de cálculo + 20 s de escritura) | [clustering §0](evidencia/2026-09-25-cluster-v2.md) |
+| 7 | `py manage.py build_clusters_v2 --build cv2.1 --judge-budget-minutes 45` | 2,750 s (juez 2,709 s; 235 pares juzgados, GPU compartida) | [clustering §0, §2](evidencia/2026-09-25-cluster-v2.md) |
+| 7b | `py manage.py build_clusters_v2 --build cv2.1 --judge-cache-only --rebuild` (opcional) | 34 s, sin GPU: reconstruye el build con los veredictos cacheados | [clustering §0](evidencia/2026-09-25-cluster-v2.md) |
 | 8 | `py manage.py score_winners_v2 --build cv2.1` | ver [evidencia de ganadores](evidencia/2026-09-25-winners-v2.md) | [winners-v2.md](winners-v2.md) §8 |
 | 9 | `py scripts/winners_report.py --build cv2.1 --out docs/evidencia/AAAA-MM-DD-winners-v2.md --compare-build cv2.1-nj --queue-out docs/evidencia/winners-v2/cola-juez-cv2.1.csv` | ver la evidencia de ganadores | [winners-v2.md](winners-v2.md) §8 |
 | 10 | `py manage.py extract_concepts --only-missing --model qwen3:8b --ids-file <candidatos.txt> --max-minutes 60 --unload-others` (opcional) | 1,645 productos/h con la GPU dedicada; los 24,924 grupos completos ≈ 15.1 h | H-052, H-058 |
@@ -241,8 +242,11 @@ py manage.py score_winners_v2 --build cv2.1 --rebuild
 - **Qué pares juzgar primero:** `scripts/winners_report.py --queue-out …` escribe la cola de pares grises
   ordenada por valor de información para verificar los N mejores candidatos `PENDING`
   ([winners-v2.md](winners-v2.md) §8).
-- Costo de referencia: qwen3:8b ≈ 13.35 s de cómputo por par, 3.71 GPU·h por 1,000 pares (H-096); 45 min
-  alcanzan para unos 200 pares con la GPU dedicada (derivado de H-096).
+- Costo de referencia: qwen3:8b ≈ 13.35 s de cómputo por par, 3.71 GPU·h por 1,000 pares (H-096). En el build
+  `cv2.1`, 45 min juzgaron 235 pares (11.53 s de reloj por par); juzgar toda la clase `a` (149,453 pares)
+  costaría ≈ 477 h de GPU (H-067).
+- `--judge-cache-only --rebuild` reconstruye un build con juez sin GPU a partir de `pair_judgments` (34 s), por
+  ejemplo después de cambiar una regla que no afecta a qué pares se juzgan ([cluster-v2.md](cluster-v2.md) §3).
 - Para medir un prompt nuevo: `py scripts/judge_benchmark.py run --configs text:qwen3:8b@pj-vN …` y
   `… report` ([benchmark §1](evidencia/2026-09-24-judge-benchmark.md)); cualquier cambio de texto del prompt exige
   una `prompt_version` nueva (D-087).

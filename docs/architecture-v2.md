@@ -186,7 +186,9 @@ Una fila por par y build del clusterizador: `band` final y `band_initial` (antes
 (`a` = el par toca un clúster con ≤ 2 proveedores) y los campos del veredicto aplicado (`judge_relation`,
 `judge_relation_raw`, `judge_confidence`, `judge_model`, `judge_mode`, `judge_prompt_version`,
 `judge_cached`). La fase de ganadores lee los pares `GRAY` que tocan un clúster para acotar su número real de
-proveedores. Detalle: [cluster-v2.md](cluster-v2.md) §6.
+proveedores. Build `cv2.1`: 746,806 filas; entre proveedores, 11,360 `ACCEPT` (1.62 %), 159,711 `GRAY` (22.77 %)
+y 530,474 `REJECT` (75.62 %), más 45,261 pares del mismo proveedor en `SAME_SUPPLIER`
+([evidencia de clustering §1](evidencia/2026-09-25-cluster-v2.md), H-060). Detalle: [cluster-v2.md](cluster-v2.md) §6.
 
 ### 4.7 `product_concepts` y `concepts` (migración `0007_product_concepts`)
 
@@ -210,6 +212,17 @@ Contrato común definido por el orquestador (D-013) para que clusterizador, gana
 | `pair_labels` | `pid_a`, `pid_b`, `label` (`SAME`, `VARIANT`, `DIFFERENT`, `UNSURE`), `source` (`HUMAN` / `LLM`), `labeled_by` (por defecto `"dueño"`), `origin` (cola de revisión), `notes`, `created_at`, `updated_at` | `POST /api/v2/review/pairs/` | clusterizador, ganadores, evaluación |
 
 `SAME` y `VARIANT` son positivos a nivel PRODUCT; `DIFFERENT` es negativo; `UNSURE` se excluye (D-115).
+
+Notas sobre el build `cv2.1` ([evidencia de clustering §3, §8, §12](evidencia/2026-09-25-cluster-v2.md)):
+
+- 21,464 clústeres PRODUCT (18,346 singletons; 2,583 con ≥ 2 proveedores; tamaño máximo 13 listados) y
+  2,750 FAMILY; 6,866 clústeres PRODUCT tienen `parent`.
+- `join_method` en `cv2.1`: SINGLETON 18,346 · AUTO_ACCEPT 4,047 · TITLE_EXACT 1,712 · SAME_SUPPLIER 1,312 ·
+  PHASH 476 · JUDGE_TEXT 11. `SAME_SUPPLIER` no está entre las constantes de `ClusterMembershipV2` (D-063): la
+  UI lo muestra como texto crudo.
+- `n_suppliers_verified` solo se llena si el juez miró ≥ 1 par del clúster y no queda ninguno gris que pueda
+  añadir un proveedor (D-067): en `cv2.1` está puesto en 1 clúster. «No nulo» no equivale a ganador verificado;
+  el estado de verificación de un ganador está en `winners_v2.verification_status`.
 
 ### 4.9 Tablas v1 que siguen existiendo
 
@@ -331,7 +344,7 @@ Hay **una** GPU (RTX 4060 Laptop, 8 GB) servida por Ollama; solo cabe un modelo 
 | SigLIP so400m-patch14-384 | embedding visual (1152-d) de `product_embeddings` / `image_embeddings`, importado de DropTools | 19,407 productos con embedding visual (H-036) | se mantiene; es la señal principal (AUC 0.975, H-043) |
 | paraphrase-multilingual-MiniLM-L12-v2 | embedding de título (CPU) | 25,958 títulos en 77.1 s en CPU ([recuperación §0](evidencia/2026-09-25-retrieval-v2.md)) | carril de título (D-100) |
 | bge-m3 (Ollama) | embedding de título; canonización y propagación de conceptos | 29.9 textos/s con la GPU compartida (H-100) | carril de título a 0.65 (D-103) |
-| **qwen3:8b** (`think=false`) | **único juez de la zona gris** (texto); extractor de concepto por defecto | juez: 13.35 s de cómputo por par, 3.71 GPU·h por 1,000 pares (H-096); concepto: 1,645 productos/h (H-052) | D-015 y D-017 (juez con `pj-v2` sobre candidatos a ganador); D-055 (concepto) |
+| **qwen3:8b** (`think=false`) | **único juez de la zona gris** (texto); extractor de concepto por defecto | juez: 13.35 s de cómputo por par, 3.71 GPU·h por 1,000 pares (H-096); en el build `cv2.1`, 235 pares en 45 min (11.53 s de reloj por par, H-067); concepto: 1,645 productos/h (H-052) | D-015 y D-017 (juez con `pj-v2` sobre candidatos a ganador); D-055 (concepto) |
 | gemma3:4b | extracción de concepto rápida, si hay que cubrir todo en una noche | 3,216 productos/h (H-052); como juez acepta el 65 % de los negativos duros (H-091) | **nunca decide un match** (D-015, D-081) |
 | qwen2.5vl:7b | juez con imágenes (opcional, `--vision`) | 16.72 s por par, 4.64 GPU·h por 1,000 pares; no aportó discriminación con `pj-v1` en 39 pares (H-097) | desactivado por defecto (D-015) |
 | llama3.1:8b | — | JSON pobre en la prueba ([plan maestro](bitacora/plan-v2.md) §Presupuesto) | descartado (D-011) |
