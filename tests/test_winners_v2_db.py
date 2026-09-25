@@ -99,14 +99,43 @@ def build():
     return cl
 
 
+_FILL = {  # values for NOT NULL columns without a DB default that a test does not care about
+    "boolean": False, "integer": 0, "bigint": 0, "double precision": 0.0, "real": 0.0, "numeric": 0,
+    "text": "", "character varying": "", "jsonb": "{}", "json": "{}",
+}
+
+
+def _insert(table: str, values: dict) -> None:
+    """INSERT that works both with the minimal test DDL below and with the real
+    tables once their migrations are merged (extra NOT NULL columns get fillers)."""
+    with connection.cursor() as cur:
+        cur.execute(
+            """SELECT column_name, data_type, is_nullable, column_default FROM information_schema.columns
+               WHERE table_schema = current_schema() AND table_name = %s""",
+            [table],
+        )
+        row = dict(values)
+        for col, dtype, nullable, default in cur.fetchall():
+            if col in row or nullable == "YES" or default is not None or col == "id":
+                continue
+            if dtype.startswith("timestamp"):
+                row[col] = "now()"
+            elif dtype in _FILL:
+                row[col] = _FILL[dtype]
+        cols = list(row)
+        marks = ["now()" if row[c] == "now()" else "%s" for c in cols]
+        cur.execute(f"INSERT INTO {table} ({', '.join(cols)}) VALUES ({', '.join(marks)})",
+                    [row[c] for c in cols if row[c] != "now()"])
+
+
 def _pair_judgments(rows):
     with connection.cursor() as cur:
         cur.execute("""CREATE TABLE IF NOT EXISTS pair_judgments (
             id bigserial PRIMARY KEY, pid_a bigint, pid_b bigint, mode varchar(16), model varchar(64),
             same_product boolean, confidence double precision, relation varchar(20), created_at timestamptz DEFAULT now())""")
-        for a, b, rel, same in rows:
-            cur.execute("INSERT INTO pair_judgments (pid_a, pid_b, mode, model, same_product, relation) "
-                        "VALUES (%s, %s, 'text', 'gemma3:4b', %s, %s)", [a, b, same, rel])
+    for a, b, rel, same in rows:
+        _insert("pair_judgments", {"pid_a": a, "pid_b": b, "mode": "text", "model": "gemma3:4b",
+                                   "same_product": same, "relation": rel, "confidence": 0.8})
 
 
 def _pair_decisions(rows, build=BUILD):
@@ -115,11 +144,10 @@ def _pair_decisions(rows, build=BUILD):
             id bigserial PRIMARY KEY, pid_a bigint NOT NULL, pid_b bigint NOT NULL, supplier_a bigint, supplier_b bigint,
             same_supplier boolean NOT NULL DEFAULT false, band varchar(16) NOT NULL, band_initial varchar(16) NOT NULL,
             reason varchar(32) NOT NULL, fused double precision, judge_relation varchar(20),
-            build_version varchar(32) NOT NULL,
-            created_at timestamptz NOT NULL DEFAULT now())""")
-        for a, b, band, bi, reason, rel in rows:
-            cur.execute("INSERT INTO pair_decisions (pid_a, pid_b, band, band_initial, reason, judge_relation, "
-                        "build_version) VALUES (%s, %s, %s, %s, %s, %s, %s)", [a, b, band, bi, reason, rel, build])
+            build_version varchar(32) NOT NULL, created_at timestamptz NOT NULL DEFAULT now())""")
+    for a, b, band, bi, reason, rel in rows:
+        _insert("pair_decisions", {"pid_a": a, "pid_b": b, "same_supplier": False, "band": band, "band_initial": bi,
+                                   "reason": reason, "judge_relation": rel, "build_version": build})
 
 
 def _by_title(result):
