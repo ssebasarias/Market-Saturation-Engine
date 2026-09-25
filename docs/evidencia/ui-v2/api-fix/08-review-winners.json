@@ -1,0 +1,61 @@
+{
+  "strategy": "winners",
+  "source": "pair_decisions",
+  "fallback": false,
+  "band": null,
+  "limit": 5,
+  "count": 5,
+  "build_version": "cv2.1",
+  "available": {
+    "candidate_pairs": true,
+    "pair_judgments": true
+  },
+  "note": null,
+  "winners": {
+    "include_judged": false,
+    "excluded_generic_products": 0
+  },
+  "pairs": [
+    {
+      "key": "304579-572651",
+      "pid_a": 304579,
+      "pid_b": 572651,
+      "origin": "pair_decisions:winner_neighbor",
+      "a": {
+        "id": 304579,
+        "title": "Marcador plumón x 12",
+        "title_core": "marcador plumon",
+        "price": 3000.0,
+        "suggested_price": 4500.0,
+        "supplier_id": 53474,
+        "supplier": "Fantasías New York",
+        "image": "https://d39ru7awumhhs2.cloudfront.net/colombia/products/304579/17018910911701891091c97d1ebc-a535-4464-8a77-3caf9366ef92-img_0048.jpg",
+        "gallery": [
+          "https://d39ru7awumhhs2.cloudfront.net/colombia/products/304579/17018910901701891090f2403fa7-b074-41ec-bd8a-ebc7738b43a8-img_0052.jpg",
+          "https://d39ru7awumhhs2.cloudfront.net/colombia/products/304579/17018910901701891090178b0901-7491-418c-ad18-2f112ecda582-img_0051.jpg"
+        ],
+        "listing_kind": "PRODUCT",
+        "is_active": true
+      },
+      "b": {
+        "id": 572651,
+        "title": "REPUESTO MINAS X 10 SANKMAGIC MONTESSORI",
+        "title_core": "repuesto minas sankmagic montessori",
+        "price": 2400.0,
+        "suggested_price": 15900.0,
+        "supplier_id": 35765,
+        "supplier": "Neopro Bodega Textil y Comercializadora",
+        "image": "https://d39ru7awumhhs2.cloudfront.net/colombia/products/572651/1703190178Diseño sin título (1).jpg",
+        "gallery": [],
+        "listing_kind": "PRODUCT",
+        "is_active": true
+      },
+      "signals": {
+        "visual_cos": 0.783358097076416,
+        "visual_max_img": 0.7857178449630737,
+        "title_cos_minilm": 0.34541091322898865,
+        "title_cos_bge": 0.5054965019226074,
+        "title_core_equal": false,
+        "token_jaccard": 0.0,
+        "price_ratio": 0.8,
+… [recortado: 358 líneas, 9665 bytes]

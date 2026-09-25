@@ -1,0 +1,175 @@
+  21464 PRODUCT clusters in build 'cv2.1'
+  25904 PRODUCT memberships loaded
+  171071 candidate pairs from pair_decisions (cv2.1); 336 judged pairs for q (gray SAME=18 DIFFERENT=271)
+{
+  "build": "cv2.1",
+  "clusters": 21464,
+  "with_suppliers": 21464,
+  "naive_winners": 20815,
+  "eligible": 20774,
+  "candidates": 13427,
+  "fdr": 0.041703,
+  "p_cutoff": 0.8001915681596498,
+  "status": {
+    "PENDING": 14619,
+    "REJECTED": 3,
+    "UNVERIFIED": 2496,
+    "VERIFIED": 4346
+  },
+  "prior": {
+    "form": "1 + NegBin(r, mu)",
+    "method": "mle",
+    "n_obs": 16282,
+    "r": 0.275895,
+    "mu": 0.217961,
+    "mean_S": 1.217961,
+    "var_S": 0.390152,
+    "loglik": -9032.8295,
+    "fit_params": {
+      "rho": 0.88,
+      "lam": 0.021318019899275266,
+      "pi": 1.0,
+      "smax": 76,
+      "converged": true,
+      "counts_source": "build (estrato con embedding visual)"
+    }
+  },
+  "q_gray_tiers": [
+    0.153061,
+    0.037736,
+    0.1
+  ],
+  "q_gray_fused_edges": [
+    0.75
+  ],
+  "q_accept_unmerged": 0.509091,
+  "q_source": "pair_decisions:cv2.1 + pair_judgments sobre pares de cv2.1",
+  "lfdr_max": 0.2,
+  "source": "pair_decisions",
+  "source_build": "cv2.1",
+  "recount_mismatches": 0,
+  "timing_s": {
+    "load": 24.05,
+    "score": 8.94,
+    "persist": 40.36
+  },
+  "written": {
+    "created": 0,
+    "updated": 21464,
+    "deleted": 0,
+    "tiers_changed": 0
+  },
+  "top10": [
+    {
+      "rank": 1,
+      "cluster_id": 141005,
+      "title": "power sex",
+      "n_suppliers": 1,
+      "p_low": 0.9995,
+      "p_low_lb": 0.9986,
+      "status": "VERIFIED",
+      "margin": 0.9,
+      "score": 1.0319
+    },
+    {
+      "rank": 2,
+      "cluster_id": 139073,
+      "title": "royal-winter-cap",
+      "n_suppliers": 1,
+      "p_low": 0.9995,
+      "p_low_lb": 0.9986,
+      "status": "VERIFIED",
+      "margin": 0.889,
+      "score": 1.0316
+    },
+    {
+      "rank": 3,
+      "cluster_id": 142306,
+      "title": "super removedor de uñas",
+      "n_suppliers": 1,
+      "p_low": 0.9995,
+      "p_low_lb": 0.9986,
+      "status": "VERIFIED",
+      "margin": 0.9,
+      "score": 1.0315
+    },
+    {
+      "rank": 4,
+      "cluster_id": 133802,
+      "title": "esfero encauchetado dinosaurio",
+      "n_suppliers": 1,
+      "p_low": 0.9995,
+      "p_low_lb": 0.9986,
+      "status": "VERIFIED",
+      "margin": 0.891,
+      "score": 1.0314
+    },
+    {
+      "rank": 5,
+      "cluster_id": 129685,
+      "title": "reloj pulsera tipo joya en estuche",
+      "n_suppliers": 1,
+      "p_low": 0.9995,
+      "p_low_lb": 0.9986,
+      "status": "VERIFIED",
+      "margin": 0.787,
+      "score": 1.0314
+    },
+    {
+      "rank": 6,
+      "cluster_id": 138101,
+      "title": "malla metalica pajarito de 1/2 x 30 mts",
+      "n_suppliers": 1,
+      "p_low": 0.9995,
+      "p_low_lb": 0.9986,
+      "status": "VERIFIED",
+      "margin": 0.9,
+      "score": 1.0314
+    },
+    {
+      "rank": 7,
+      "cluster_id": 139424,
+      "title": "billetera cuero castell trama",
+      "n_suppliers": 1,
+      "p_low": 0.9995,
+      "p_low_lb": 0.9986,
+      "status": "VERIFIED",
+      "margin": 0.72,
+      "score": 1.0314
+    },
+    {
+      "rank": 8,
+      "cluster_id": 133805,
+      "title": "esfero encauchetado garas felinas",
+      "n_suppliers": 1,
+      "p_low": 0.9995,
+      "p_low_lb": 0.9986,
+      "status": "VERIFIED",
+      "margin": 0.891,
+      "score": 1.0314
+    },
+    {
+      "rank": 9,
+      "cluster_id": 129724,
+      "title": "pin uñas",
+      "n_suppliers": 1,
+      "p_low": 0.9995,
+      "p_low_lb": 0.9986,
+      "status": "VERIFIED",
+      "margin": 0.883,
+      "score": 1.0313
+    },
+    {
+      "rank": 10,
+      "cluster_id": 142211,
+      "title": "muñeco godzilla articulado figura 3d fot",
+      "n_suppliers": 1,
+      "p_low": 0.9995,
+      "p_low_lb": 0.9986,
+      "status": "VERIFIED",
+      "margin": 0.878,
+      "score": 1.0312
+    }
+  ]
+}
+build cv2.1: 13427 candidates of 20815 clusters with <= 2 suppliers (alpha 0.1, pi 1.0, set FDR 0.041703)

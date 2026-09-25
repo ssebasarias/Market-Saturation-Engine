@@ -1,0 +1,61 @@
+{
+  "cluster_id": 126849,
+  "level": "PRODUCT",
+  "canonical_title": "proyector astronauta bt con obsequio",
+  "image": "https://d39ru7awumhhs2.cloudfront.net/colombia/products/1022364/1722267424D_NQ_NP_807825-MCO75807007769_042024-O.webp",
+  "n_listings": 9,
+  "n_suppliers": 9,
+  "n_suppliers_verified": null,
+  "competition_tier": "HIGH",
+  "price_min": 45.99,
+  "price_median": 44900.0,
+  "price_max": 60000.0,
+  "dominio_uso": null,
+  "concept_key": null,
+  "concept_name": null,
+  "supplier_names": [
+    "impor house",
+    "TECNOINNOVA STORE",
+    "AZ COMMERCE"
+  ],
+  "build_version": "cv2.1",
+  "winner": {
+    "winner_id": 67409,
+    "verification_status": "PENDING",
+    "winner_score": 0.029228314,
+    "p_low_saturation": 0.0,
+    "s_upper90": 34.0,
+    "rank": null,
+    "is_candidate": false
+  },
+  "coherence_mean": 0.942327,
+  "coherence_min": 0.894775,
+  "representative_product_id": 1022364,
+  "parent": {
+    "cluster_id": 121889,
+    "level": "FAMILY",
+    "canonical_title": "proyector de estrellas",
+    "image": "https://d39ru7awumhhs2.cloudfront.net/colombia/products/1022364/1722267424D_NQ_NP_807825-MCO75807007769_042024-O.webp",
+    "n_listings": 9,
+    "n_suppliers": 9,
+    "n_suppliers_verified": null,
+    "competition_tier": "HIGH",
+    "price_min": 45.99,
+    "price_median": 44900.0,
+    "price_max": 60000.0,
+    "dominio_uso": "iluminacion",
+    "concept_key": "iluminacion|proyector-de-estrellas",
+    "concept_name": "proyector de estrellas",
+    "supplier_names": [
+      "Everyday Needs",
+      "Miguel",
+      "StarCP Tech"
+    ],
+    "build_version": "cv2.1",
+    "winner": null
+  },
+  "children": [],
+  "n_children": 0,
+  "members": [
+    {
+… [recortado: 1803 líneas, 38037 bytes]

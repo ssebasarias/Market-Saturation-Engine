@@ -719,3 +719,56 @@ Formato: **ID · Fecha · Título** → Contexto / Opciones / Decisión / Eviden
 - **Decisión (vigente):** un par sin visual es `GRAY` si MiniLM ≥ 0.867, Jaccard ≥ 0.5 o bge-m3 ≥ 0.80; si no, `REJECT/NO_VISUAL_LOW_TITLE` (`BANDS_V1.no_visual_gray_*`).
 - **Propuesta (decide el orquestador):** repartir el presupuesto del juez entre pares sin foto (texto) y pares con foto dudosa (visual en [0.85, 0.953) con título medio), p. ej. 50/50, o priorizar por una P(mismo) calibrada en vez de `fused`; y usar el nivel FAMILY y los pares GRAY pendientes (`pair_decisions`) como cota superior de proveedores en la fase 4.
 - **Estado:** vigente / propuesta.
+
+<!-- agente-uifix: D-150 … D-154 (correcciones de la UI/API v2 sobre cv2.1, rama fix/ui-v2-defects). Evidencia: docs/evidencia/2026-09-25-ui-v2-fixes.md -->
+
+## D-150 · 2026-09-25 · La cola `winners` recorre los candidatos por rank con índices parciales, sin JIT y sin anti-join de juzgados
+- **Contexto:** H-150. `GET /api/v2/review/pairs/?strategy=winners` tardaba 16–20 s en `cv2.1`: cargaba las 21,464 filas `WinnerV2` y filtraba 746,806 `candidate_pairs` con `= ANY(25,904 pids)`.
+- **Decisión:**
+  - Solo candidatos del build; un `JOIN LATERAL` por miembro busca sus pares pendientes; los candidatos se recorren por rank y el plan corta en el `LIMIT` (Incremental Sort).
+  - Migración `0019_review_indexes` (depende de `0017`, `CREATE INDEX CONCURRENTLY`): `winners_v2_cand_rank_idx` (`build_version, rank` donde `is_candidate`) y `pair_dec_pend_a_idx` / `pair_dec_pend_b_idx` (`pid, build_version` en bandas GRAY/ACCEPT entre proveedores).
+  - Las consultas de la cola corren con `SET LOCAL jit = off` (`fetch_dicts(jit=False)`): el JIT costaba ~0.8 s por consulta.
+  - Los pares juzgados entran en la lista `skip` en lugar de un `NOT EXISTS`, cuyo anti-join llevaba al plan completo (287 ms frente a 8 ms).
+  - La UI cancela con `AbortController` la petición anterior (StrictMode, cambio de estrategia, desmontaje).
+- **Evidencia:** 17–20 s → 0.11–0.14 s por curl; en la UI, 3 ms (abortada) + 156 ms. [UI v2 fixes §2](../evidencia/2026-09-25-ui-v2-fixes.md).
+- **Estado:** vigente en `fix/ui-v2-defects`; la adopta el orquestador al fusionar.
+
+## D-151 · 2026-09-25 · Un «ganador» es un candidato (`is_candidate`); las demás filas `WinnerV2` son clústeres puntuados
+- **Contexto:** H-151. `score_winners_v2` escribe una fila por clúster PRODUCT (21,464) y la UI trataba cada fila como un ganador.
+- **Decisión:**
+  - API: `overview.winners.candidates_by_status`; `dominios[].n_winners`, el orden `winners` de familias y la cola de revisión cuentan solo candidatos. `winners.total` / `by_status` / `families.winners_inside` conservan su significado (clústeres puntuados) para no romper el contrato.
+  - UI: «Ganadores v2 (candidatos)» y «Clústeres de producto» en el Resumen. «Ganadores v2» lista por defecto `candidate=1`, con la casilla «ver todos los clústeres». La insignia es «candidato #rank». El estado de verificación solo se muestra en candidatos y en clústeres de ≤ 2 proveedores; los de 3 o más muestran su nivel. Familias muestra «N candidatos».
+- **Evidencia:** [UI v2 fixes §3](../evidencia/2026-09-25-ui-v2-fixes.md).
+- **Estado:** vigente en `fix/ui-v2-defects`.
+
+## D-152 · 2026-09-25 · Prioridad y filtros de la cola `winners`: rank, luego `judge_priority` y `fused`; sin fotos genéricas ni pares ya juzgados
+- **Contexto:** H-152. La cola ordenaba por similitud sobre todo el catálogo y la encabezaban pares con la foto `PRIVADO.png` (pHash `d3700a4c2d9d96fa`, 11 productos).
+- **Decisión:**
+  - **Vecinos externos:** bandas pendientes de `pair_decisions` (GRAY, ACCEPT sin fusionar). Sin decisiones del build, `candidate_pairs` con visual ≥ 0.783, título ≥ 0.867 o `title_core` igual.
+  - **Pares internos:** candidatos de 2 proveedores, el enlace más débil primero; al menos ¼ de la página.
+  - **Orden:** `rank` del candidato; dentro del rank, `judge_priority` (a < b) y `fused` descendente.
+  - **Fotos genéricas:** se excluyen los pares cuya foto principal comparte pHash exacto con ≥ 6 productos de títulos incoherentes, pesa menos de 3 KB o termina en `PRIVADO.png` (`image_duplicates.generic_main_image_products`). Si una página trae productos genéricos, se vuelve a pedir sin ellos, hasta 3 rondas.
+  - **Pares juzgados:** se excluyen los que tienen veredicto de confianza ≥ 0.8 que no sea UNSURE, salvo `?include_judged=1` (casilla «incluir juzgados»).
+- **Evidencia:** la primera página son 15 vecinos de candidatos PENDING (ranks 125–383) y 5 pares internos; de 455 pares pendientes con foto genérica, 0 llegan a la cola. [UI v2 fixes §4](../evidencia/2026-09-25-ui-v2-fixes.md).
+- **Estado:** vigente en `fix/ui-v2-defects`.
+
+## D-153 · 2026-09-25 · `winner_score` `wv2.2` = `p_low` + bonificaciones acotadas; orden estricto entre candidatos
+- **Contexto:** H-153. La clave `wv2.1` (cubeta de `p_low_lb` + margen recortado en 0.70 + stock) saturaba: 245 candidatos empataban en 0.998999 y el rank salía del `cluster_id`.
+- **Decisión:**
+  - `winner_score = p_low + 0.02·clip(margen,0,1) + 0.01·hay_foto + 0.005·log1p(min(listados,20)) − 0.005·sin_pares + 0.001·stock normalizado (log1p, tope 10,000)`, en [0, 1.05). Es monótono en `p_low` y en cada término.
+  - Los empates exactos entre candidatos bajan 1e-9 cada uno en el orden `(−score, −p_low, cluster_id)`, anotado en `breakdown.score.tie_break`. El puntaje se guarda con 9 decimales.
+  - `sin_pares` = ningún par de `candidate_pairs` entre proveedores toca el clúster.
+  - Config `wv2.2`; pesos en `stats.SCORE_WEIGHTS` (`score_weights` en la config). `is_candidate` no cambia.
+  - El stock se añadió como desempate porque la fórmula del encargo dejaba 37 valores distintos en el top 50 y la ganancia por unidad no ayudaba (46).
+- **Evidencia:** re-puntuado de `cv2.1`: 13,427 puntajes distintos (antes 4,882), ranks 1–50 distintos (antes 1 valor), mismo md5 del conjunto de candidatos y de los estados. `docs/winners-v2.md` §5; [UI v2 fixes §5](../evidencia/2026-09-25-ui-v2-fixes.md).
+- **Estado:** vigente en `fix/ui-v2-defects`; `cv2.1` ya está re-puntuado en `mse_dev`.
+
+## D-154 · 2026-09-25 · Detalles de la UI v2: estado guardado, búsqueda por palabras, formato es-CO, sin bloques vacíos
+- **Contexto:** H-154.
+- **Decisión:**
+  - **Detalle:** la tarjeta «Proveedores» muestra el `verification_status` guardado («verificado»). `n_suppliers_verified` usa el paso `result` de `verification_log` cuando el del clusterizador es NULL.
+  - **Búsqueda:** `?q=` (winners y families) se parte en palabras (hasta 8), unidas con AND e ILIKE por palabra, en cualquier orden.
+  - **Formato:** todos los números de la UI v2, y los KPI v1 del Overview, con `toLocaleString('es-CO')` y plurales concordados.
+  - **Bloque vacío:** «Evidencia entre miembros» se oculta en clústeres de un solo listado.
+- **Evidencia:** «proyector astronauta» = «astronauta proyector» = 14 clústeres; capturas `fix-1` y `fix-2`. [UI v2 fixes §6](../evidencia/2026-09-25-ui-v2-fixes.md).
+- **Estado:** vigente en `fix/ui-v2-defects`.

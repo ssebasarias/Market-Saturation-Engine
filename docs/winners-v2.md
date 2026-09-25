@@ -134,7 +134,7 @@ Solo se cuentan los pares que podrían **añadir** un proveedor. Un par con un l
 desempataba dentro de ella con `0.8 · min(margen, 0.70)/0.70 + 0.2 · hay_stock`. En `cv2.1` saturaba: 245 candidatos
 de un proveedor, con foto, margen ≥ 0.70 y stock compartían 0.998999, y el rank entre ellos era el `cluster_id`. Con
 `wv2.2` los 13,427 candidatos tienen 13,427 puntajes distintos (evidencia
-[UI v2 fixes §4](evidencia/2026-09-25-ui-v2-fixes.md)). La función anterior se conserva como
+[UI v2 fixes §5](evidencia/2026-09-25-ui-v2-fixes.md)). La función anterior se conserva como
 `stats.wilson_like_rank_key` (sin uso en el puntaje).
 
 ## 6. Parámetros (config `WINNERS_V1`, versión `wv2.2`)

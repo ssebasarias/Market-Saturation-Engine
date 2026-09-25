@@ -1,0 +1,17 @@
+{
+  "total": 0,
+  "human": 0,
+  "by_label": {
+    "SAME": 0,
+    "VARIANT": 0,
+    "DIFFERENT": 0,
+    "UNSURE": 0
+  },
+  "by_source": {},
+  "by_labeled_by": [],
+  "by_origin": {},
+  "eval_ready": 0,
+  "positives": 0,
+  "negatives": 0,
+  "last_labeled_at": null
+}

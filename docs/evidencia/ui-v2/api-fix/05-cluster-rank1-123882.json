@@ -1,0 +1,61 @@
+{
+  "cluster_id": 123882,
+  "level": "PRODUCT",
+  "canonical_title": "pastillas goji + ginger",
+  "image": "https://d39ru7awumhhs2.cloudfront.net/colombia/products/6805/1706129061GINJER.png",
+  "n_listings": 1,
+  "n_suppliers": 1,
+  "n_suppliers_verified": 1,
+  "competition_tier": "UNIQUE",
+  "price_min": 18500.0,
+  "price_median": 18500.0,
+  "price_max": 18500.0,
+  "dominio_uso": null,
+  "concept_key": null,
+  "concept_name": null,
+  "supplier_names": [
+    "ULTRALOGI"
+  ],
+  "build_version": "cv2.1",
+  "winner": {
+    "winner_id": 64442,
+    "verification_status": "VERIFIED",
+    "winner_score": 1.023340659,
+    "p_low_saturation": 0.999493,
+    "s_upper90": 1.0,
+    "rank": 1269,
+    "is_candidate": true
+  },
+  "coherence_mean": null,
+  "coherence_min": null,
+  "representative_product_id": 6805,
+  "parent": null,
+  "children": [],
+  "n_children": 0,
+  "members": [
+    {
+      "id": 6805,
+      "title": "PASTILLAS GOJI + GINGER",
+      "title_core": "pastillas goji + ginger",
+      "price": 18500.0,
+      "suggested_price": 69900.0,
+      "supplier_id": 2049,
+      "supplier": "ULTRALOGI",
+      "image": "https://d39ru7awumhhs2.cloudfront.net/colombia/products/6805/1706129061GINJER.png",
+      "gallery": [],
+      "listing_kind": "PRODUCT",
+      "is_active": true,
+      "join_method": "SINGLETON",
+      "join_confidence": null,
+      "level": "PRODUCT"
+    }
+  ],
+  "n_members": 1,
+  "winner_detail": {
+    "winner_id": 64442,
+    "verification_status": "VERIFIED",
+    "winner_score": 1.023340659,
+    "p_low_saturation": 0.999493,
+    "s_upper90": 1.0,
+    "rank": 1269,
+… [recortado: 263 líneas, 4743 bytes]
