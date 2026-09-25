@@ -1,0 +1,146 @@
+{
+  "request": "GET /api/v2/review/pairs/?limit=3&strategy=winners",
+  "body": null,
+  "status": 200,
+  "time_s": 0.270027,
+  "response": {
+    "strategy": "winners",
+    "source": "candidate_pairs",
+    "fallback": false,
+    "band": null,
+    "limit": 3,
+    "count": 3,
+    "build_version": "demo",
+    "available": {
+      "candidate_pairs": true,
+      "pair_judgments": true
+    },
+    "note": null,
+    "pairs": [
+      {
+        "key": "882851-1776390",
+        "pid_a": 882851,
+        "pid_b": 1776390,
+        "origin": "candidate_pairs:winner_neighbor",
+        "a": {
+          "id": 882851,
+          "title": "Proyector Astronauta con bluetooth",
+          "title_core": "proyector astronauta con bluetooth",
+          "price": 41000.0,
+          "suggested_price": 67400.0,
+          "supplier_id": 73211,
+          "supplier": "Ventas colombia",
+          "image": "https://d39ru7awumhhs2.cloudfront.net/colombia/products/882851/1716494178D_NQ_NP_2X_857171-MCO72039568648_102023-F.webp",
+          "gallery": [],
+          "listing_kind": "PRODUCT",
+          "is_active": true
+        },
+        "b": {
+          "id": 1776390,
+          "title": "ASTRONAUTA PROYECTOR BLUETOOTH",
+          "title_core": "astronauta proyector bluetooth",
+          "price": 80000.0,
+          "suggested_price": 85000.0,
+          "supplier_id": 61333,
+          "supplier": "TIENDA IMPOMAJO",
+          "image": "https://d39ru7awumhhs2.cloudfront.net/colombia/products/1776390/1745968987Astronauta%20bluetooth%201.JPG",
+          "gallery": [
+            "https://d39ru7awumhhs2.cloudfront.net/colombia/products/1776390/1745968987Astronauta bluetooth 1.JPG"
+          ],
+          "listing_kind": "PRODUCT",
+          "is_active": true
+        },
+        "signals": {
+          "visual_cos": null,
+          "visual_max_img": null,
+          "title_cos_minilm": 0.9910865426063538,
+          "title_cos_bge": 0.9578043222427368,
+          "title_core_equal": false,
+          "token_jaccard": 0.75,
+          "price_ratio": 0.5125,
+          "phash_min_hamming": null,
+          "same_supplier": false,
+          "lanes": [
+            "title_knn_bge",
+            "title_knn_minilm"
+          ],
+          "mutual_visual": false,
+          "mutual_title": true
+        },
+        "judgments": [],
+        "context": {
+          "cluster_a": 2,
+          "cluster_b": null,
+          "same_cluster": false,
+          "winner_cluster_id": 2,
+          "winner_cluster_title": "Proyector Astronauta con bluetooth",
+          "relation": "outside_neighbor"
+        }
+      },
+      {
+        "key": "1000535-1776390",
+        "pid_a": 1000535,
+        "pid_b": 1776390,
+        "origin": "candidate_pairs:winner_neighbor",
+        "a": {
+          "id": 1000535,
+          "title": "PROYECTOR ASTRONAUTA CON BLUETOOTH 🎶",
+          "title_core": "proyector astronauta con bluetooth",
+          "price": 41900.0,
+          "suggested_price": 60000.0,
+          "supplier_id": 233103,
+          "supplier": "Fluxon",
+          "image": "https://d39ru7awumhhs2.cloudfront.net/colombia/products/1000535/1728044487ASTRONAUTA.gif",
+          "gallery": [
+            "https://d39ru7awumhhs2.cloudfront.net/colombia/products/1000535/1773778210descarga (6).gif",
+            "https://d39ru7awumhhs2.cloudfront.net/colombia/products/1000535/17737782101728044487ASTRONAUTA.gif"
+          ],
+          "listing_kind": "PRODUCT",
+          "is_active": true
+        },
+        "b": {
+          "id": 1776390,
+          "title": "ASTRONAUTA PROYECTOR BLUETOOTH",
+          "title_core": "astronauta proyector bluetooth",
+          "price": 80000.0,
+          "suggested_price": 85000.0,
+          "supplier_id": 61333,
+          "supplier": "TIENDA IMPOMAJO",
+          "image": "https://d39ru7awumhhs2.cloudfront.net/colombia/products/1776390/1745968987Astronauta%20bluetooth%201.JPG",
+          "gallery": [
+            "https://d39ru7awumhhs2.cloudfront.net/colombia/products/1776390/1745968987Astronauta bluetooth 1.JPG"
+          ],
+          "listing_kind": "PRODUCT",
+          "is_active": true
+        },
+        "signals": {
+          "visual_cos": null,
+          "visual_max_img": null,
+          "title_cos_minilm": 0.9910865426063538,
+          "title_cos_bge": 0.9578043222427368,
+          "title_core_equal": false,
+          "token_jaccard": 0.75,
+          "price_ratio": 0.52375,
+          "phash_min_hamming": null,
+          "same_supplier": false,
+          "lanes": [
+            "title_knn_bge",
+            "title_knn_minilm"
+          ],
+          "mutual_visual": false,
+          "mutual_title": true
+        },
+        "judgments": [],
+        "context": {
+          "cluster_a": 2,
+          "cluster_b": null,
+          "same_cluster": false,
+          "winner_cluster_id": 2,
+          "winner_cluster_title": "Proyector Astronauta con bluetooth",
+          "relation": "outside_neighbor"
+        }
+      },
+      "… 1 más"
+    ]
+  }
+}

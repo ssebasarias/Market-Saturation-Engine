@@ -1,0 +1,148 @@
+{
+  "request": "GET /api/v2/review/pairs/?limit=3&strategy=gray",
+  "body": null,
+  "status": 200,
+  "time_s": 0.399657,
+  "response": {
+    "strategy": "gray",
+    "source": "candidate_pairs",
+    "fallback": false,
+    "band": [
+      0.8,
+      0.95
+    ],
+    "limit": 3,
+    "count": 3,
+    "build_version": "demo",
+    "available": {
+      "candidate_pairs": true,
+      "pair_judgments": true
+    },
+    "note": null,
+    "pairs": [
+      {
+        "key": "788716-1613071",
+        "pid_a": 788716,
+        "pid_b": 1613071,
+        "origin": "candidate_pairs:gray",
+        "a": {
+          "id": 788716,
+          "title": "TAPETE MASAJEADOR DE PIES SMART CON CONT",
+          "title_core": "tapete masajeador de pies smart con cont",
+          "price": 23000.0,
+          "suggested_price": 58000.0,
+          "supplier_id": 197931,
+          "supplier": "Todonovedad",
+          "image": "https://d39ru7awumhhs2.cloudfront.net/colombia/products/788716/1713474286Diseño sin título - 2024-04-18T160242.013.png",
+          "gallery": [
+            "https://d39ru7awumhhs2.cloudfront.net/colombia/products/788716/1713474286Diseño sin título - 2024-04-18T160307.735.png"
+          ],
+          "listing_kind": "PRODUCT",
+          "is_active": true
+        },
+        "b": {
+          "id": 1613071,
+          "title": "Tapete Masajeador De Pies Cuadrado",
+          "title_core": "tapete masajeador de pies cuadrado",
+          "price": 17000.0,
+          "suggested_price": 25000.0,
+          "supplier_id": 174332,
+          "supplier": "PERLAZA SHOP",
+          "image": "https://d39ru7awumhhs2.cloudfront.net/colombia/products/1613071/1735857321MASAJEADOR DE PIES CUADRADO5.jpeg",
+          "gallery": [
+            "https://d39ru7awumhhs2.cloudfront.net/colombia/products/1613071/1735857321MASAJEADOR DE PIES CUADRADO1.jpeg",
+            "https://d39ru7awumhhs2.cloudfront.net/colombia/products/1613071/1735857321MASAJEADOR DE PIES CUADRADO3.jpeg",
+            "… 1 más"
+          ],
+          "listing_kind": "PRODUCT",
+          "is_active": true
+        },
+        "signals": {
+          "visual_cos": 0.916082501411438,
+          "visual_max_img": 0.9127328991889954,
+          "title_cos_minilm": 0.8342198133468628,
+          "title_cos_bge": 0.8030747175216675,
+          "title_core_equal": false,
+          "token_jaccard": 0.5,
+          "price_ratio": 0.7391304347826086,
+          "phash_min_hamming": 26,
+          "same_supplier": false,
+          "lanes": [
+            "title_knn_bge",
+            "title_knn_minilm",
+            "… 1 más"
+          ],
+          "mutual_visual": true,
+          "mutual_title": true
+        },
+        "judgments": [],
+        "context": {
+          "cluster_a": null,
+          "cluster_b": null,
+          "same_cluster": false,
+          "winner_cluster_id": null,
+          "winner_cluster_title": null,
+          "relation": "gray_zone"
+        }
+      },
+      {
+        "key": "1694577-1930758",
+        "pid_a": 1694577,
+        "pid_b": 1930758,
+        "origin": "candidate_pairs:gray",
+        "a": {
+          "id": 1694577,
+          "title": "BHARAROSE+KHAMRAH+THANKUNEXT+BHARAKING+P",
+          "title_core": "bhararose + khamrah + thankunext + bharaking + p",
+          "price": 163000.0,
+          "suggested_price": 165000.0,
+          "supplier_id": 94839,
+          "supplier": "AROMA DE PRIMERA",
+          "image": "https://d39ru7awumhhs2.cloudfront.net/colombia/products/1694577/1757698634WhatsApp Image 2025-09-11 at 12.38.50 PM.jpeg",
+          "gallery": [],
+          "listing_kind": "PRODUCT",
+          "is_active": true
+        },
+        "b": {
+          "id": 1930758,
+          "title": "PROMO - 603 X4",
+          "title_core": "promo 603",
+          "price": 145000.0,
+          "suggested_price": 145000.0,
+          "supplier_id": 118707,
+          "supplier": "PERFUMERIA GLOW FRAGANCE",
+          "image": "https://d39ru7awumhhs2.cloudfront.net/colombia/products/1930758/1758228812WhatsApp Image 2025-09-18 at 3.33.07 PM.jpeg",
+          "gallery": [],
+          "listing_kind": "PRODUCT",
+          "is_active": true
+        },
+        "signals": {
+          "visual_cos": 0.8485227823257446,
+          "visual_max_img": 0.8485227823257446,
+          "title_cos_minilm": 0.3277716040611267,
+          "title_cos_bge": 0.3654173016548157,
+          "title_core_equal": false,
+          "token_jaccard": 0.0,
+          "price_ratio": 0.8895705521472392,
+          "phash_min_hamming": 26,
+          "same_supplier": false,
+          "lanes": [
+            "visual_knn"
+          ],
+          "mutual_visual": true,
+          "mutual_title": false
+        },
+        "judgments": [],
+        "context": {
+          "cluster_a": null,
+          "cluster_b": null,
+          "same_cluster": false,
+          "winner_cluster_id": null,
+          "winner_cluster_title": null,
+          "relation": "gray_zone"
+        }
+      },
+      "… 1 más"
+    ]
+  }
+}

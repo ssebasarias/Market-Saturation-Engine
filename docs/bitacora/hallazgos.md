@@ -262,3 +262,46 @@ Tamaño máximo de clúster según el método (T12):
 
 ## H-089 · 2026-09-24 · [Hashes] 7.3 % de las imágenes son copias de fotos de MercadoLibre
 - 4,662 URLs contienen el patrón `D_NQ_NP_…-MCO/MLA/MLU<id>_<mmaaaa>` (foto descargada de MercadoLibre). 75 IDs de foto de MercadoLibre se repiten entre productos de proveedores distintos (156 productos): señal barata de "misma foto de origen", complementaria al hash.
+
+## H-110 · 2026-09-25 · [UI v2] Ningún «ganador» por `title_core` exacto sobrevive sin revisar: 3–20 proveedores candidatos más
+- Para los 8 ganadores del build demo (clústeres = grupos exactos de `title_core`), `candidate_pairs` (rv2.1, 746,806 pares) tiene entre **3 y 21 productos de otros proveedores fuera del clúster con similitud ≥ 0.90** (máx. de visual, visual por imagen, título MiniLM/BGE), de 3 a 20 proveedores distintos; 7 de 8 tienen además vecinos ≥ 0.95. Ej.: «Proyector Astronauta con bluetooth» 2 proveedores por título → 12 proveedores candidatos ≥ 0.90; «Cepillo vapor mascotas» 2 → 7 (visual 0.94 con «CEPILLO DE VAPOR PARA MASCOTAS» de otro proveedor).
+- Implicación: confirma D-039 y H-018 (el falso ganador nace del duplicado no encontrado). La UI muestra estos vecinos en el detalle («Posibles duplicados fuera del clúster») y la cola `winners` de la revisión los pone primero.
+- Evidencia: [evidencia](../evidencia/2026-09-25-ui-v2.md) §6.
+
+## H-111 · 2026-09-25 · [UI v2] La zona gris visual es demasiado grande para revisarla entera
+- De 701,545 pares candidatos entre proveedores distintos, **111,761** tienen `visual_cos` ∈ [0.80, 0.95). Aun a 10 pares/min serían ~186 h de revisión humana.
+- Implicación: la revisión humana debe ser una **muestra** (cola `gray` en orden pseudoaleatorio estable) más una muestra uniforme (`random`) para estimar tasas sin sesgo; el juez LLM/VLM cubre el resto. Cada etiqueta necesita su cola de origen (H-115).
+- Evidencia: [evidencia](../evidencia/2026-09-25-ui-v2.md) §1, consulta en `docs/ui-v2.md`.
+
+## H-112 · 2026-09-25 · [UI v2] El 36 % de los pares candidatos no tiene similitud visual
+- `candidate_pairs`: `visual_cos` presente en 475,131 de 746,806 pares (63.6 %); el resto viene solo por carriles de título. Coherente con H-036 (25 % del catálogo sin embedding visual).
+- Implicación: la banda `gray` (definida sobre `visual_cos`) nunca muestra esos pares; se ven en `random` y `winners`. Una banda sobre el score fusionado (fase 3) la sustituirá.
+- Evidencia: [evidencia](../evidencia/2026-09-25-ui-v2.md) §1.
+
+## H-113 · 2026-09-25 · [UI v2] `store_name = 'null'` (texto) llegaba a la interfaz
+- 1,036 de 3,574 proveedores (29 %) tienen `store_name` igual al texto «null» (ya contado en H-037); todos tienen `name`. La primera versión del detalle mostraba «null» como proveedor.
+- Corrección: la API usa `name` cuando `store_name` es vacío, «null» o «none» (`SUPPLIER_NAME_SQL`, commit `cb96ad6`, test `test_literal_null_store_name_falls_back_to_name`).
+
+## H-114 · 2026-09-25 · [UI v2] La restricción única de `pair_labels` no deduplica si `labeled_by` es NULL
+- `pair_labels_uniq` = (`pid_a`, `pid_b`, `source`, `labeled_by`); en PostgreSQL los NULL son distintos entre sí, así que dos etiquetas humanas anónimas del mismo par no chocan.
+- Implicación: la API pone `labeled_by = "dueño"` por defecto y usa `update_or_create` (D-114).
+
+## H-115 · 2026-09-25 · [UI v2] `PairLabel` no registra de qué cola salió el par ni cuándo se re-etiquetó
+- El modelo (D-013) no tiene columna de origen/estrategia ni `updated_at`. Sin el origen no se puede re-ponderar la evaluación: los pares `gray` y `winners` están sesgados hacia casos difíciles; solo `random` estima tasas reales.
+- Mitigación sin migración: prefijo `[origen=…]` en `notes` (D-116). Pendiente: columna `origin` (+ `updated_at`) en una migración del orquestador.
+
+## H-116 · 2026-09-25 · [UI v2] La galería vive en `product_images`, no en `raw_data.gallery`
+- `raw_data.gallery` tiene exactamente 1 entrada en 25,658 productos (0 en 300); `product_images` tiene 63,700 imágenes de 19,549 productos (hasta 10+ por producto), todas con URL absoluta del CDN.
+- Implicación: la API arma la galería desde `product_images` (principal primero, por `position`) y cae a `raw_data.gallery[].urlS3` + CDN solo si no hay filas.
+
+## H-117 · 2026-09-25 · [UI v2] Las tablas de otras ramas cambian mientras el servidor corre
+- Durante la sesión: `candidate_pairs` 569,961 → 746,806 filas y se llenó `title_cos_bge`; `pair_judgments` 160 → 269; `product_concepts` 0 → 60. Existen en `mse_dev` pero no en la BD de tests.
+- Implicación: la existencia de tablas/columnas se comprueba por petición y no se cachea (D-112); los tests crean las tablas con DDL dentro de la transacción.
+
+## H-118 · 2026-09-25 · [UI v2] El contrato D-013 no fija la unidad de `margin_est` ni qué build manda en `winners_v2`
+- `WinnerV2.margin_est` no dice si es fracción o porcentaje; `WinnerV2.build_version` puede diferir del build de su clúster.
+- Implicación: la API interpreta `margin_est` como fracción (D-118) y filtra ganadores por el build del clúster (D-117). La fase 4 debe respetar ambas convenciones o avisar.
+
+## H-119 · 2026-09-25 · [UI v2] `title_core` exacto junta tamaños distintos por debajo del veto de precio ×3
+- «Fuente de agua para mascotas»: 3 proveedores con precios 45,000 / 73,000 / 131,950 COP (razón 0.34); el más caro es la versión de 2.4 L. La razón max/min (2.93) no alcanza el veto «precio ratio > 3» del plan v2 (principio 3).
+- Implicación: la capacidad/tamaño debe ser atributo de variante o veto propio; la vista Familias lo hace visible con el rango de precio por clúster.

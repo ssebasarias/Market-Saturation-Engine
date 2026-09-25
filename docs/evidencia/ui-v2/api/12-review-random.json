@@ -1,0 +1,146 @@
+{
+  "request": "GET /api/v2/review/pairs/?limit=3&strategy=random",
+  "body": null,
+  "status": 200,
+  "time_s": 0.343342,
+  "response": {
+    "strategy": "random",
+    "source": "candidate_pairs",
+    "fallback": false,
+    "band": null,
+    "limit": 3,
+    "count": 3,
+    "build_version": "demo",
+    "available": {
+      "candidate_pairs": true,
+      "pair_judgments": true
+    },
+    "note": null,
+    "pairs": [
+      {
+        "key": "1470091-1949788",
+        "pid_a": 1470091,
+        "pid_b": 1949788,
+        "origin": "candidate_pairs:random",
+        "a": {
+          "id": 1470091,
+          "title": "ADIDAS 3D",
+          "title_core": "adidas 3d",
+          "price": 68000.0,
+          "suggested_price": 100000.0,
+          "supplier_id": 84815,
+          "supplier": "Andres",
+          "image": "https://d39ru7awumhhs2.cloudfront.net/colombia/products/1470091/17315109157535a655-4e75-4be4-aeaf-2efd873b1b3c.jpeg",
+          "gallery": [
+            "https://d39ru7awumhhs2.cloudfront.net/colombia/products/1470091/1731510915a79f31cf-e296-4c8b-ae2e-cc4319778735.jpeg",
+            "https://d39ru7awumhhs2.cloudfront.net/colombia/products/1470091/1731510915d6dd1ad5-4757-4d8d-a653-44b77c4a24a3.jpeg",
+            "… 1 más"
+          ],
+          "listing_kind": "PRODUCT",
+          "is_active": true
+        },
+        "b": {
+          "id": 1949788,
+          "title": "Bellos Nike Zoom TT",
+          "title_core": "bellos nike zoom tt",
+          "price": 75000.0,
+          "suggested_price": 140000.0,
+          "supplier_id": 72363,
+          "supplier": "2024Store",
+          "image": "https://d39ru7awumhhs2.cloudfront.net/colombia/products/1949788/1759534232WhatsApp Image 2025-10-01 at 1.21.22 PM.jpeg",
+          "gallery": [],
+          "listing_kind": "PRODUCT",
+          "is_active": true
+        },
+        "signals": {
+          "visual_cos": 0.8595349788665771,
+          "visual_max_img": 0.8560677766799927,
+          "title_cos_minilm": 0.19368746876716614,
+          "title_cos_bge": 0.44087523221969604,
+          "title_core_equal": false,
+          "token_jaccard": 0.0,
+          "price_ratio": 0.9066666666666666,
+          "phash_min_hamming": 22,
+          "same_supplier": false,
+          "lanes": [
+            "visual_knn"
+          ],
+          "mutual_visual": true,
+          "mutual_title": false
+        },
+        "judgments": [],
+        "context": {
+          "cluster_a": null,
+          "cluster_b": null,
+          "same_cluster": false,
+          "winner_cluster_id": null,
+          "winner_cluster_title": null,
+          "relation": "random"
+        }
+      },
+      {
+        "key": "1974094-2142687",
+        "pid_a": 1974094,
+        "pid_b": 2142687,
+        "origin": "candidate_pairs:random",
+        "a": {
+          "id": 1974094,
+          "title": "Patillera Electrica Profesional Diseno M",
+          "title_core": "patillera electrica profesional diseno",
+          "price": 80900.0,
+          "suggested_price": 110900.0,
+          "supplier_id": 192984,
+          "supplier": "ADRIANA",
+          "image": "https://d39ru7awumhhs2.cloudfront.net/colombia/products/1974094/176134083619.png",
+          "gallery": [
+            "https://d39ru7awumhhs2.cloudfront.net/colombia/products/1974094/176134083621.png"
+          ],
+          "listing_kind": "PRODUCT",
+          "is_active": true
+        },
+        "b": {
+          "id": 2142687,
+          "title": "DT Picador Electrico",
+          "title_core": "picador electrico",
+          "price": 26400.0,
+          "suggested_price": 56400.0,
+          "supplier_id": 73779,
+          "supplier": "A Tu Mano Bodega",
+          "image": "https://d39ru7awumhhs2.cloudfront.net/colombia/products/2142687/1777667671PICAD.jpg",
+          "gallery": [
+            "https://d39ru7awumhhs2.cloudfront.net/colombia/products/2142687/1777667672PICADOR.jpg",
+            "https://d39ru7awumhhs2.cloudfront.net/colombia/products/2142687/1777667672PICADO.jpg"
+          ],
+          "listing_kind": "PRODUCT",
+          "is_active": true
+        },
+        "signals": {
+          "visual_cos": 0.6213086843490601,
+          "visual_max_img": 0.6438328623771667,
+          "title_cos_minilm": 0.7624511122703552,
+          "title_cos_bge": 0.6003996133804321,
+          "title_core_equal": false,
+          "token_jaccard": 0.0,
+          "price_ratio": 0.3263288009888752,
+          "phash_min_hamming": 26,
+          "same_supplier": false,
+          "lanes": [
+            "title_knn_minilm"
+          ],
+          "mutual_visual": false,
+          "mutual_title": false
+        },
+        "judgments": [],
+        "context": {
+          "cluster_a": null,
+          "cluster_b": null,
+          "same_cluster": false,
+          "winner_cluster_id": null,
+          "winner_cluster_title": null,
+          "relation": "random"
+        }
+      },
+      "… 1 más"
+    ]
+  }
+}

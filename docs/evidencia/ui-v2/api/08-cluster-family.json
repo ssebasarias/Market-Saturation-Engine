@@ -1,0 +1,189 @@
+{
+  "request": "GET /api/v2/clusters/1/",
+  "body": null,
+  "status": 200,
+  "time_s": 0.286468,
+  "response": {
+    "cluster_id": 1,
+    "level": "FAMILY",
+    "canonical_title": "Proyectores y luces decorativas",
+    "image": "https://d39ru7awumhhs2.cloudfront.net/colombia/products/882851/1716494178D_NQ_NP_2X_857171-MCO72039568648_102023-F.webp",
+    "n_listings": 8,
+    "n_suppliers": 8,
+    "n_suppliers_verified": null,
+    "competition_tier": null,
+    "price_min": 14000.0,
+    "price_median": 32250.0,
+    "price_max": 43000.0,
+    "dominio_uso": "iluminacion",
+    "concept_key": "iluminacion/luz_decorativa",
+    "concept_name": null,
+    "supplier_names": [
+      "Mauricio",
+      "camilo",
+      "… 1 más"
+    ],
+    "build_version": "demo",
+    "winner": null,
+    "coherence_mean": null,
+    "coherence_min": null,
+    "representative_product_id": 882851,
+    "parent": null,
+    "children": [
+      {
+        "cluster_id": 3,
+        "level": "PRODUCT",
+        "canonical_title": "LÁMPARA EFECTO ATARDECER",
+        "image": "https://d39ru7awumhhs2.cloudfront.net/colombia/products/573441/1703264366Imagen%20de%20WhatsApp%202023-12-22%20a%20las%2011.58.15_e6e40cb…",
+        "n_listings": 2,
+        "n_suppliers": 2,
+        "n_suppliers_verified": null,
+        "competition_tier": "LOW",
+        "price_min": 20000.0,
+        "price_median": 25000.0,
+        "price_max": 30000.0,
+        "dominio_uso": "iluminacion",
+        "concept_key": "iluminacion/luz_decorativa",
+        "concept_name": null,
+        "supplier_names": [
+          "Mauricio",
+          "TeamG6"
+        ],
+        "build_version": "demo",
+        "winner": {
+          "winner_id": 2,
+          "verification_status": "UNVERIFIED",
+          "winner_score": 0.714,
+          "p_low_saturation": 0.56,
+          "s_upper90": 3.8,
+          "rank": 3,
+          "is_candidate": true
+        }
+      },
+      {
+        "cluster_id": 2,
+        "level": "PRODUCT",
+        "canonical_title": "Proyector Astronauta con bluetooth",
+        "image": "https://d39ru7awumhhs2.cloudfront.net/colombia/products/882851/1716494178D_NQ_NP_2X_857171-MCO72039568648_102023-F.webp",
+        "n_listings": 2,
+        "n_suppliers": 2,
+        "n_suppliers_verified": 2,
+        "competition_tier": "LOW",
+        "price_min": 41000.0,
+        "price_median": 41450.0,
+        "price_max": 41900.0,
+        "dominio_uso": "iluminacion",
+        "concept_key": "iluminacion/luz_decorativa",
+        "concept_name": null,
+        "supplier_names": [
+          "Ventas colombia",
+          "Fluxon"
+        ],
+        "build_version": "demo",
+        "winner": {
+          "winner_id": 1,
+          "verification_status": "VERIFIED",
+          "winner_score": 0.6628,
+          "p_low_saturation": 0.73,
+          "s_upper90": 2.6,
+          "rank": 5,
+          "is_candidate": true
+        }
+      },
+      "… 1 más"
+    ],
+    "n_children": 3,
+    "members": [
+      {
+        "id": 838049,
+        "title": "cinta led 5 metros",
+        "title_core": "cinta led",
+        "price": 43000.0,
+        "suggested_price": 63000.0,
+        "supplier_id": 215678,
+        "supplier": "camilo",
+        "image": "https://d39ru7awumhhs2.cloudfront.net/colombia/products/838049/1715119359cinta led 5 metros.png",
+        "gallery": [],
+        "listing_kind": "PRODUCT",
+        "is_active": true,
+        "join_method": "PROPAGATED",
+        "join_confidence": null,
+        "level": "FAMILY"
+      },
+      {
+        "id": 1639241,
+        "title": "cinta led 5 metros",
+        "title_core": "cinta led",
+        "price": 34500.0,
+        "suggested_price": 50000.0,
+        "supplier_id": 383678,
+        "supplier": "Estilo a un Click",
+        "image": "https://d39ru7awumhhs2.cloudfront.net/colombia/products/1639241/1737670749cinta led 1.jpg",
+        "gallery": [
+          "https://d39ru7awumhhs2.cloudfront.net/colombia/products/1639241/1737670749cinta led 3.jpg",
+          "https://d39ru7awumhhs2.cloudfront.net/colombia/products/1639241/1737670749cinta led 2.jpg"
+        ],
+        "listing_kind": "PRODUCT",
+        "is_active": true,
+        "join_method": "PROPAGATED",
+        "join_confidence": null,
+        "level": "FAMILY"
+      },
+      "… 6 más"
+    ],
+    "n_members": 8,
+    "winner_detail": null,
+    "evidence": {
+      "available": {
+        "candidate_pairs": true,
+        "pair_judgments": true
+      },
+      "pair_signals": [
+        {
+          "visual_cos": 0.9175350666046143,
+          "visual_max_img": 0.9007171392440796,
+          "title_cos_minilm": 1.0,
+          "title_cos_bge": 1.000000238418579,
+          "title_core_equal": true,
+          "token_jaccard": 1.0,
+          "price_ratio": 0.8023255813953488,
+          "phash_min_hamming": 26,
+          "same_supplier": false,
+          "lanes": [
+            "title_core_exact",
+            "title_knn_bge",
+            "… 2 más"
+          ],
+          "mutual_visual": true,
+          "mutual_title": true,
+          "pid_a": 838049,
+          "pid_b": 1639241
+        },
+        {
+          "visual_cos": 0.9234203100204468,
+          "visual_max_img": 0.923420250415802,
+          "title_cos_minilm": 1.0,
+          "title_cos_bge": 1.000000238418579,
+          "title_core_equal": true,
+          "token_jaccard": 1.0,
+          "price_ratio": 0.32558139534883723,
+          "phash_min_hamming": 30,
+          "same_supplier": false,
+          "lanes": [
+            "title_core_exact",
+            "title_knn_bge",
+            "… 2 más"
+          ],
+          "mutual_visual": true,
+          "mutual_title": true,
+          "pid_a": 838049,
+          "pid_b": 1902484
+        },
+        "… 6 más"
+      ],
+      "judgments": [],
+      "labels": [],
+      "outside_candidates": []
+    }
+  }
+}

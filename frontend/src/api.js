@@ -13,11 +13,34 @@ async function post(path, body) {
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify(body),
   })
-  if (!res.ok) throw new Error(`POST ${path} -> ${res.status}`)
+  if (!res.ok) {
+    let detail = ''
+    try { detail = JSON.stringify(await res.json()) } catch { /* not JSON */ }
+    throw new Error(`POST ${path} -> ${res.status} ${detail}`)
+  }
   return res.json()
+}
+
+// Query string from an object, skipping empty values.
+const qs = (params = {}) => {
+  const u = new URLSearchParams()
+  Object.entries(params).forEach(([k, v]) => {
+    if (v !== undefined && v !== null && v !== '' && v !== false) u.set(k, v === true ? '1' : String(v))
+  })
+  const s = u.toString()
+  return s ? `?${s}` : ''
 }
 
 export const fetchOverview = () => get('/overview/')
 export const fetchGoldMine = (page = 1) => get(`/gold-mine/?page=${page}`)
 export const fetchNextPair = () => get('/admin/cluster-audit/next/')
 export const submitDecision = (body) => post('/admin/cluster-audit/decide/', body)
+
+// ── API v2 (docs/ui-v2.md) ─────────────────────────────────────────────────
+export const fetchOverviewV2 = (params) => get(`/v2/overview/${qs(params)}`)
+export const fetchWinnersV2 = (params) => get(`/v2/winners/${qs(params)}`)
+export const fetchClusterV2 = (id) => get(`/v2/clusters/${id}/`)
+export const fetchFamiliesV2 = (params) => get(`/v2/families/${qs(params)}`)
+export const fetchReviewPairs = (params) => get(`/v2/review/pairs/${qs(params)}`)
+export const postPairLabel = (body) => post('/v2/review/pairs/', body)
+export const fetchReviewStats = () => get('/v2/review/stats/')

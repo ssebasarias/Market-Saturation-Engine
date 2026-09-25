@@ -1,0 +1,30 @@
+{
+  "request": "GET /api/v2/review/stats/",
+  "body": null,
+  "status": 200,
+  "time_s": 0.227667,
+  "response": {
+    "total": 4,
+    "human": 4,
+    "by_label": {
+      "SAME": 1,
+      "VARIANT": 1,
+      "DIFFERENT": 2,
+      "UNSURE": 0
+    },
+    "by_source": {
+      "HUMAN": 4
+    },
+    "by_labeled_by": [
+      {
+        "labeled_by": "agente-ui-prueba",
+        "n": 4,
+        "last": "2026-09-25T05:26:34.029560Z"
+      }
+    ],
+    "eval_ready": 4,
+    "positives": 2,
+    "negatives": 2,
+    "last_labeled_at": "2026-09-25T05:26:34.029560Z"
+  }
+}

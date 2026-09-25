@@ -1,0 +1,15 @@
+{
+  "request": "POST /api/v2/review/pairs/",
+  "body": {
+    "pid_a": 788716,
+    "pid_b": 788716,
+    "label": "MAYBE"
+  },
+  "status": 400,
+  "time_s": 0.214229,
+  "response": {
+    "label": [
+      "\"MAYBE\" is not a valid choice."
+    ]
+  }
+}

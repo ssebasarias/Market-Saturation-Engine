@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import { fetchOverview } from '../api.js'
+import ResumenV2 from './v2/ResumenV2.jsx'
 
 const fmt = (n) => (n == null ? '—' : Number(n).toLocaleString('en-US'))
 
@@ -23,6 +24,8 @@ export default function Overview() {
           suppliers, and ranks the openings. Every number below is computed live from the database.
         </p>
       </div>
+
+      <ResumenV2 />
 
       <div className="kpi-grid">
         <div className="kpi"><div className="label">Products ingested</div><div className="value">{fmt(s.products)}</div><div className="sub">with visual + text embeddings</div></div>

@@ -1,0 +1,9 @@
+{
+  "request": "GET /api/v2/clusters/99999999/",
+  "body": null,
+  "status": 404,
+  "time_s": 0.221813,
+  "response": {
+    "detail": "No ClusterV2 matches the given query."
+  }
+}
