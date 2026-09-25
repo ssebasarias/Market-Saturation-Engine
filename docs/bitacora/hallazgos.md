@@ -1423,3 +1423,9 @@ Tamaño máximo de clúster según el método (T12):
 - `build_supplier_groups --version sg-v1`: 4 s; 5,680 cuentas → 5,551 identidades, 110 grupos, 129 cuentas sobrantes.
 - `propagate_concepts`: 1,622 s (bge-m3 1,536 s, 991 llamadas); de 59,158 productos sin ficha asigna 2,065 (3.5 %): 39,220 no tienen vecinos semilla ≥ 0.80 y 14,667 no llegan a 0.92. Con el catálogo ampliado la propagación por título cubre poco: los conceptos de los nuevos necesitan `extract_concepts`.
 - Evidencia: [refresco §2](../evidencia/2026-09-25-refresco-cv2.5.md).
+
+## H-274 · 2026-09-25 · [Refresco] La memoria comprometida de Windows se agota con el vectorizador en GPU y Docker/WSL: los pasos pesados no pueden correr a la vez
+- 12:35: límite de memoria comprometida 61.3 GB (15.3 GB de RAM + archivo de paginación de 46 GB, ya en su tamaño máximo), 0.1 GB libres; suma de memoria privada de los procesos 51.4 GB. Mayores: `vmmemWSL` (Docker, PostgreSQL) 11.5 GB, vectorizador en GPU (venv de DropTools) 10.6 GB (reserva del runtime de CUDA; conjunto de trabajo 0.4 GB), `dwm` 2.2 GB, `llama-server` (bge-m3 de Ollama) 2.1 GB.
+- Efecto: `embed_titles --only-missing --skip-bge` cae con `MemoryError` a los 8 s (al construir una lista de textos) y `compute_image_hashes` registra `MemoryError` sueltos en la lectura TLS (quedan como errores y se reintentan con `--retry-errors`).
+- Consecuencia operativa: `embed_titles`, `build_candidate_pairs` y el clustering esperan a que el vectorizador se detenga; con la GPU del juez (qwen3:8b) y SigLIP a la vez tampoco cabrían.
+- Evidencia: [refresco §3b](../evidencia/2026-09-25-refresco-cv2.5.md).

@@ -3,7 +3,7 @@
 - **Actor:** agente-refresco (IDs H-270…H-279, D-240…D-249). Rama `desarrollo` (checkout principal), BD `mse_dev`
   (docker `market-saturation-engine-db-1`, puerto 5434). Arreglo de código aparte en `fix/refresco-corte-catalogo`
   (worktree `../mse-wt-refresco`, commit `faa163f`, sin fusionar).
-- **Estado: BLOQUEADO en el paso 1 (12:31; paso 0 completo).** El vectorizador visual que debía correr en la GPU corre en la **CPU**
+- **Estado (12:40): paso 0 completo; vectorizador en GPU desde las 12:33; pasos 1–9 en espera de «No hay pendientes».** Antes, bloqueado en el paso 1 (12:31). El vectorizador visual que debía correr en la GPU corre en la **CPU**
   (H-270): ≈ 0.23 productos/s y re-vectoriza también los 19,362 productos que ya tenían embedding. Sin embeddings visuales
   de los productos nuevos no tiene sentido construir pares, puntuarlos ni armar `cv2.5`. No se ejecutaron los pasos 1–9.
 - Horas locales de `date` (UTC−5). Los tiempos de cada paso salen de `raw_data/logs/refresco-tiempos.log` (fuera de git);
@@ -87,6 +87,24 @@ PYTHONIOENCODING=utf-8 VECTORIZER_TEXT_PER_CYCLE=0 VECTORIZER_COMPILE=false \
   nuevos y las ≈ 150 filas `fp32` que dejó la corrida en CPU.
 - Conviene una prueba con `--one-cycle` antes del daemon. **No medido:** el rendimiento en GPU de este vectorizador (la
   corrida de hoy es la primera; el runbook §3 ya lo decía).
+
+### 3a. Relanzamiento en GPU (orquestador, 12:33)
+
+El orquestador detuvo el proceso en CPU a las 12:31 y relanzó el vectorizador con el Python del venv de DropTools
+(D-242): `model_version = siglip-so400m-patch14-384-fp16-v1`, ciclos de 50 productos en 8–11 s (6–9 img/s). Filas
+`fp32-v1` que dejó la corrida en CPU (SQL, 12:33): 289 en `product_embeddings` y 397 en `image_embeddings` (no ≈ 150).
+El proceso en GPU las sobrescribe: su selección de pendientes exige una fila `fp16` del producto y el escritor hace
+`ON CONFLICT (product_id)` / `ON CONFLICT (image_id)`. `build_candidate_pairs` lee `product_embeddings` e
+`image_embeddings` **sin filtrar por `model_version`** (`services/retrieval.py`, consultas de `embedding_visual`), así que
+si quedaran filas `fp32` mezclaría versiones: se cuentan justo antes del paso 2 (§8).
+
+### 3b. Memoria comprometida agotada (H-274, 12:35)
+
+Con el vectorizador en GPU en marcha, `embed_titles --only-missing --skip-bge` (lanzado para adelantar la parte de CPU)
+cayó a los 8 s con `MemoryError` y `compute_image_hashes --only-missing` registró `MemoryError` sueltos. Windows: límite
+de memoria comprometida 61.3 GB (15.3 GB de RAM + 46 GB de paginación, en su máximo), 0.1 GB libres; `vmmemWSL` 11.5 GB,
+vectorizador 10.6 GB (reserva de CUDA; 0.4 GB en uso real), `dwm` 2.2 GB, `llama-server` 2.1 GB. Los pasos pesados
+esperan a que el vectorizador se detenga. Primer intento de `embed_titles` fallido por memoria (queda un reintento).
 
 ## 4. Foto del catálogo de un build con el loader en marcha (H-271, D-240)
 
