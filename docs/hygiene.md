@@ -210,7 +210,7 @@ py manage.py migrate                                # aplica 0003_hygiene_fields
 py manage.py normalize_products --batch 2000        # todos los productos (~40–60 s para 25,958)
 py manage.py normalize_products --only-missing      # solo filas con hygiene_version NULL o != h1
 py scripts/dataset_report.py --out docs/evidencia/AAAA-MM-DD-dataset-report.md
-py -m pytest -q                                     # tests puros + tests de BD (test_mse_dev)
+py -m pytest -q                                     # tests puros + tests de BD (test_mse_<hash del checkout>)
 ```
 
 - **Idempotente:** la salida depende solo de las columnas crudas y de la versión de reglas.
@@ -218,8 +218,9 @@ py -m pytest -q                                     # tests puros + tests de BD 
   `saturation_engine/management/commands/normalize_products.py` (`h1` → `h2`) y ejecuta con
   `--only-missing` (o sin flag) para recalcular.
 - `updated_at` no se modifica (las columnas de higiene son datos derivados).
-- Los tests de BD crean `test_mse_dev` en el mismo servidor y se **saltan** si PostgreSQL no
-  está accesible; los tests puros no necesitan BD.
+- Los tests de BD crean `test_mse_<hash de la ruta del checkout>` en el mismo servidor (una BD por worktree para
+  que dos agentes no se borren la BD de pruebas entre sí, H-130; `MSE_TEST_DB_NAME` la fija) y se **saltan** si
+  PostgreSQL no está accesible; los tests puros no necesitan BD.
 
 ## 6. Próximos pasos sugeridos
 1. Vectorizer: embeber `title_core + ' | ' + description_clean` y recalcular los 25,958
