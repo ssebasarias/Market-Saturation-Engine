@@ -356,3 +356,12 @@ def test_signals_quantity_from_glued_bundle_token():
 )
 def test_normalize_title_leading_codes(raw, expected):
     assert normalize_title(raw) == expected
+
+
+@pytest.mark.parametrize(
+    "raw, expected",
+    [("REF 3050", "ref 3050"), ("Ref. 999", "ref 999"), ("REFERENCIA J3050NEGRO", "referencia j3050negro")],
+)
+def test_normalize_title_reference_only_title_is_kept(raw, expected):
+    # a title made only of a reference must not become empty
+    assert normalize_title(raw) == expected

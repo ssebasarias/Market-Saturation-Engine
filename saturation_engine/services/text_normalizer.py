@@ -235,6 +235,7 @@ def normalize_title(title: str | None, *, sku: str | None = None) -> str:
     s = _base_text(title).lower()
     s = re.sub(r"(\d)\s*\*\s*(?=\d)", r"\1x", s)  # 30*30*30 -> 30x30x30
     s = _symbols_to_space(s)
+    before_codes = s
     s = _REF_CODE_RE.sub(" ", s)
 
     tokens = [part for tok in s.split() for part in _split_glued(tok)]
@@ -251,7 +252,7 @@ def normalize_title(title: str | None, *, sku: str | None = None) -> str:
         kept.append(raw_tok)
     cleaned = _clean_punctuation(" ".join(kept))
     if not cleaned:  # the title was only a code: keep it rather than lose it
-        cleaned = _clean_punctuation(s)
+        cleaned = _clean_punctuation(before_codes)
     return cleaned
 
 
