@@ -96,7 +96,7 @@ py manage.py canonicalize_concepts
 py manage.py propagate_concepts
 
 # 5) API + UI
-py manage.py runserver 127.0.0.1:8011
+py manage.py runserver 0.0.0.0:8011              # así se verificó la UI; expone la API a la red local (H-137)
 cd frontend && npm install && npm run dev      # http://localhost:5174/v2/ganadores
 ```
 
@@ -163,8 +163,8 @@ La API y la UI v1 (`/api/gold-mine/`, `/gold-mine`, `/lab`…) siguen funcionand
   idéntico entre proveedores (objetivo ≥ 90 %) y en el 40 % de la banda visual ≥ 0.95 (D-088). Por eso un
   «distinto» sin conflicto concreto no rechaza (D-015). gemma3:4b quedó fuera (H-091) y la visión no aportó con
   `pj-v1` (H-097).
-- **La zona gris no se juzga entera.** Hay decenas de miles de pares grises entre proveedores (H-044, H-111) y el
-  juez local cuesta 3.71 GPU·h por 1,000 pares (H-096); la pasada se limita a los pares que tocan candidatos a
+- **La zona gris no se juzga entera.** Hay más de 100,000 pares grises entre proveedores (121,034 en el estudio de
+  similitud, H-044; 111,761 con `visual_cos` ∈ [0.80, 0.95), H-111) y el juez local cuesta 3.71 GPU·h por 1,000 pares (H-096); la pasada se limita a los pares que tocan candidatos a
   ganador (D-015, D-016). Lo no juzgado se refleja como `PENDING` y baja P(S≤2).
 - **Cobertura de concepto parcial.** La extracción completa cuesta ≈ 15.1 h de GPU dedicada con qwen3:8b (H-058);
   esta noche se priorizaron los candidatos a ganador (D-016). Sin concepto, el nivel FAMILY se forma por

@@ -127,7 +127,9 @@ cd frontend && npm install && npm run dev    # UI en http://localhost:5174 (prox
 - Sin un build real, `py manage.py seed_v2_demo` crea un build `demo` ilustrativo con productos reales
   (`--clear` lo borra); la UI avisa cuando muestra el demo (D-119).
 - `runserver 0.0.0.0` expone la API a la red local; con `DEMO_OPEN_API=1` eso incluye escrituras (H-137). En
-  una red que no sea la suya use `127.0.0.1:8011`.
+  una red que no sea la suya use `runserver 127.0.0.1:8011` y arranque Vite con
+  `VITE_API_TARGET=http://127.0.0.1:8011` (el proxy apunta a `localhost:8011`, que Node puede resolver a IPv6);
+  esta variante no se probó.
 
 ### 2.5 Tests
 
