@@ -342,8 +342,8 @@ PAIR_SYSTEM = (
     + RELATIONS_TEXT + "\n\n" + RULES_TEXT + "\n\n" + COMPARISON_TEXT + "\n\n"
     "PROCEDIMIENTO: (1) extrae los atributos de A y de B; (2) llena la comparación; (3) lista coincidencias "
     "y conflictos; (4) explica en una o dos frases; (5) al final decide la relación, coherente con la "
-    "comparación, y tu confianza (de 0 a 1). Responde solo con el JSON pedido, en español y con valores "
-    'cortos; usa "" cuando un atributo no aparezca.'
+    "comparación, y tu confianza (de 0 a 1). Responde solo con el JSON pedido, en español, con valores "
+    'de máximo 4 palabras; usa "" cuando un atributo no aparezca.'
 )
 
 VISION_ADDENDUM = (
@@ -373,8 +373,8 @@ def _s(max_len: int) -> dict:
 
 # Los maxLength/maxItems los impone la gramática de Ollama: acotan la salida (y la latencia).
 ATTR_LIMITS = {
-    "tipo": 40, "marca_modelo": 40, "funcion": 50, "usuario": 30, "capacidad": 30,
-    "material": 30, "cantidad": 20, "variantes": 50,
+    "tipo": 30, "marca_modelo": 30, "funcion": 30, "usuario": 20, "capacidad": 20,
+    "material": 20, "cantidad": 15, "variantes": 30,
 }
 ATTR_KEYS = tuple(ATTR_LIMITS)
 ATTR_SCHEMA: dict = {
@@ -399,9 +399,9 @@ PAIR_SCHEMA: dict = {
         "atributos_a": ATTR_SCHEMA,
         "atributos_b": ATTR_SCHEMA,
         "comparacion": COMPARISON_SCHEMA,
-        "coincidencias": {"type": "array", "items": _s(60), "maxItems": 5},
-        "conflictos": {"type": "array", "items": _s(60), "maxItems": 5},
-        "razonamiento": _s(300),
+        "coincidencias": {"type": "array", "items": _s(40), "maxItems": 3},
+        "conflictos": {"type": "array", "items": _s(40), "maxItems": 3},
+        "razonamiento": _s(200),
         "relacion": {"type": "string", "enum": list(RELATIONS)},
         "confianza": {"type": "number"},
     },
@@ -410,7 +410,7 @@ PAIR_SCHEMA: dict = {
         "relacion", "confianza",
     ],
 }
-CAND_LIMITS = {"tipo": 40, "marca_modelo": 40, "capacidad": 30, "variantes": 40}
+CAND_LIMITS = {"tipo": 30, "marca_modelo": 30, "capacidad": 20, "variantes": 30}
 CAND_KEYS = tuple(CAND_LIMITS)
 CAND_COMPARISON_KEYS = ("mismo_tipo", "mismo_modelo", "misma_capacidad", "combo_vs_suelto")
 CANDIDATE_SCHEMA: dict = {
@@ -420,8 +420,8 @@ CANDIDATE_SCHEMA: dict = {
         **{k: _s(n) for k, n in CAND_LIMITS.items()},
         "es_combo": {"type": "boolean"},
         **{k: COMPARISON_SCHEMA["properties"][k] for k in CAND_COMPARISON_KEYS},
-        "coincidencias": _s(80),
-        "diferencias": _s(80),
+        "coincidencias": _s(60),
+        "diferencias": _s(60),
         "relacion": {"type": "string", "enum": list(RELATIONS)},
         "confianza": {"type": "number"},
     },
