@@ -522,3 +522,84 @@ Formato: **ID · Fecha · Título** → Contexto / Opciones / Decisión / Eviden
 ## D-068 · 2026-09-25 · Builds `cv2.1-nj` (línea base sin juez) y `cv2.1` (con juez, el que consume la fase 4)
 - **Decisión:** dos `build_version` en las mismas tablas para comparar; `--rebuild` borra solo las filas de su build y el comando se niega a tocar `demo`. La fase 4 (ganadores v2) debe leer **`cv2.1`**.
 - **Estado:** vigente.
+## D-016 · 2026-09-25 · Presupuesto de GPU de la noche: verificación de ganadores antes que cobertura de concepto
+- **Contexto:** la GPU (una RTX 4060 con Ollama) es el cuello de botella. Concepto v2 completo cuesta ≈15 h con qwen3:8b (H-05x); el juez cuesta ≈3.7 GPU·h por 1,000 pares (H-09x). Ambos son secuenciales en la misma GPU y los cambios de modelo bloquean.
+- **Decisión:** orden de uso de la GPU: (1) medición de `pj-v2` (≤40 min); (2) juez de zona gris solo sobre pares que tocan clústeres con ≤2 proveedores (≤45 min, D-015); (3) extracción de concepto con `qwen3:8b` priorizada por `--ids-file` = productos de clústeres candidatos a ganador (hasta agotar la ventana antes de que despierte el dueño); (4) canonicalización y propagación kNN. La cobertura total de concepto queda como tarea de día (puede correr en background con `--max-minutes` en ventanas sucesivas; el comando reanuda solo).
+- **Consecuencia:** el nivel FAMILY de los clústeres sin concepto se forma por corte laxo de similitud de título (D-013/fase 3), y se refinará cuando el concepto cubra el catálogo.
+- **Estado:** vigente.
+## D-088 · 2026-09-25 · `pj-v2` implementado y medido: mejora el recall, pero no cumple el objetivo
+- **Contexto:** D-083 y D-015 §4. Objetivo: con qwen3:8b en texto, ≥ 90 % «mismo» en título idéntico entre proveedores y ≤ 10 % en negativos duros del mismo proveedor.
+- **Qué se hizo:**
+  - `PROMPT_VERSION` es configurable (`JUDGE_PROMPT_VERSION`); los textos de `pj-v1` quedaron idénticos, así que su caché sigue válida.
+  - `pj-v2` añade:
+    - la duda va a UNSURE;
+    - campo `conflicto` obligatorio para DIFFERENT_* (si no es concreto, el veredicto pasa a UNSURE);
+    - señales `pair_signals` como dato (coseno SigLIP, pHash mínimo, Jaccard de título);
+    - regla de coherencia ligera; sin `solo_variantes`.
+- **Resultado (65 pares):**
+  - título idéntico: 60 % → 70 % (✗);
+  - negativos duros: 5 % → 10 % (✓, en el límite);
+  - banda ≥ 0.95: 20 % → 40 %;
+  - UNSURE: 0 → 2;
+  - cómputo: 11.77 → 12.57 s/par.
+- **Por qué no alcanza:** qwen3:8b declara DIFFERENT_MODEL con «conflictos» no concretos. En 4 de los 6 fallos de título idéntico cita datos de una sola publicación («X vs desconocido») o campos genéricos.
+- **Evidencia:** `docs/evidencia/2026-09-24-judge-benchmark.md` §8b y §14; `results.csv` (config `text:qwen3:8b@pj-v2`).
+- **Estado:** implementado; no adoptado como versión por defecto.
+
+## D-089 · 2026-09-25 · La versión por defecto sigue siendo `pj-v1`; `pj-v2` solo si se pide explícitamente para recall (propuesta)
+- **Decisión:**
+  - `JUDGE_PROMPT_VERSION` queda en `pj-v1`, porque `pj-v2` no cumplió ambos objetivos (D-088).
+  - Para verificar candidatos a ganador, donde pesa el recall, se recomienda llamar a `judge_pair(..., prompt_version="pj-v2")`.
+  - Con ambas versiones rige D-015: un DIFFERENT_* solo rechaza con un conflicto concreto y confianza alta.
+- **Siguiente paso propuesto:**
+  - filtro determinista más estricto de conflictos: descartar «vs desconocido/no mencionado», nombres de campo, y peso/medidas;
+  - pocos ejemplos resueltos en el prompt (títulos idénticos → SAME);
+  - o un modelo más grande o `qwen3-vl:8b`;
+  - validar con la hoja de revisión humana.
+- **Estado:** vigente para el código (valor por defecto); el resto, propuesta.
+
+## D-017 · 2026-09-25 · `pj-v2` para verificar candidatos a ganador; `pj-v1` por defecto en el resto
+- **Contexto:** medición de `pj-v2` (D-088/D-089): 70 % "mismo" en títulos idénticos (vs 60 %), 10 % en negativos duros, 40 % en banda ≥0.95 (vs 20 %), UNSURE 3 %, +6.8 % de cómputo. No alcanza el objetivo del 90 %, pero para candidatos a ganador el recall pesa más.
+- **Decisión:** el clusterizador v2 llama al juez con `prompt_version="pj-v2"` (variable `JUDGE_PROMPT_VERSION`) en la pasada priorizada sobre clústeres con ≤2 proveedores; en cualquier otro uso queda `pj-v1`. Se mantiene D-015: un "distinto" sin conflicto concreto no rechaza. La verificación completa de ganadores requiere la hoja de revisión humana (pantalla "Revisión de pares") o un modelo mayor.
+- **Estado:** vigente.
+## D-120 · 2026-09-25 · Las escrituras de enriquecimiento verifican la identidad del par, no solo el `id`
+- **Contexto:** H-120. `write_candidate_pairs` reinicia la identidad en cada `--rebuild`.
+- **Decisión:** todo `UPDATE` masivo de `candidate_pairs` desde un cálculo previo casa `id` + `pid_a` + `pid_b`. Un rebuild intermedio deja esos valores sin escribir; se recuperan con otro `enrich --only-missing`.
+- **Estado:** vigente (revisión, `fix/review-1`).
+
+## D-121 · 2026-09-25 · Una base de datos de pruebas por checkout
+- **Contexto:** H-130. Varios agentes corren `pytest` a la vez contra el mismo PostgreSQL.
+- **Decisión:** `tests/conftest.py` usa `test_mse_<sha1 de la ruta del checkout>[:10]`. `MSE_TEST_DB_NAME` la fija, y ningún subpaquete de tests redefine el nombre.
+- **Estado:** vigente.
+
+## D-122 · 2026-09-25 · Escrituras de la API v2: solo JSON, y CSRF cuando hay sesión
+- **Contexto:** H-122 y H-134.
+- **Decisión:**
+  - El POST de etiquetas acepta solo `application/json`.
+  - La UI envía `X-CSRFToken` (cookie `csrftoken`).
+  - `CSRF_TRUSTED_ORIGINS` (variable de entorno) incluye por defecto los orígenes de Vite 5173 y 5174.
+  - `DEMO_OPEN_API` sigue siendo solo para uso local (ver H-137).
+- **Estado:** vigente.
+
+## D-123 · 2026-09-25 · `PairLabel.origin` es la fuente de la cola de revisión (cierra D-116)
+- **Decisión:**
+  - La API escribe la columna.
+  - El prefijo `[origen=…]` de `notes` se mantiene por compatibilidad y solo sirve de respaldo en `review/stats`.
+  - La migración 0014 rellena las etiquetas anteriores.
+  - Reetiquetar sin `origin` conserva la cola original.
+- **Estado:** vigente.
+
+## D-124 · 2026-09-25 · La salida de comandos y scripts es UTF-8
+- **Contexto:** H-124.
+- **Decisión:**
+  - `manage.py` reconfigura stdout/stderr a UTF-8 si no lo son.
+  - Todo script que imprima símbolos o títulos hace lo mismo al arrancar.
+  - Los archivos se abren siempre con `encoding="utf-8"`.
+- **Estado:** vigente.
+
+## D-125 · 2026-09-25 · Publicar builds de forma atómica (propuesta)
+- **Contexto:** H-135.
+- **Decisión (propuesta):**
+  - `candidate_pairs` se construye en una tabla de staging y se publica con `RENAME` en una transacción corta.
+  - Los builds de clústeres v2 se registran con `status` (`BUILDING`/`COMPLETE`), y la API solo elige builds `COMPLETE`.
+- **Estado:** propuesta, para `feat/cluster-v2` y el orquestador.

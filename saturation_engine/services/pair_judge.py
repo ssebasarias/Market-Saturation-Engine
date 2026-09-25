@@ -56,7 +56,9 @@ from saturation_engine.services.ollama_llm import LLMResult
 
 log = logging.getLogger(__name__)
 
-PROMPT_VERSION = "pj-v1"
+PROMPT_VERSIONS = ("pj-v1", "pj-v2")
+# Versión por defecto; ver docs/evidencia/2026-09-24-judge-benchmark.md §14 para por qué es esta.
+PROMPT_VERSION = os.getenv("JUDGE_PROMPT_VERSION", "pj-v1")
 LISTWISE_PROMPT_VERSION = "pjl-v1"
 RELATIONS = ("SAME", "VARIANT", "DIFFERENT_MODEL", "DIFFERENT", "UNSURE")
 SAME_RELATIONS = frozenset({"SAME", "VARIANT"})
@@ -454,6 +456,155 @@ def build_pair_prompt(a: ListingView, b: ListingView, vision: bool = False) -> t
     return system, prompt
 
 
+# --------------------------------------------------------------------------- #
+# pj-v2 (D-083): la duda va a UNSURE, "distinto" exige un conflicto concreto,
+# señales numéricas ya calculadas como dato, regla de coherencia ligera.
+# Los textos de pj-v1 no se tocan (su caché depende del hash del prompt).
+# --------------------------------------------------------------------------- #
+RELATIONS_TEXT_V2 = """RELACIONES (elige una):
+- SAME: el mismo artículo (mismo tipo, modelo, forma, función y capacidad). Pueden cambiar el título, las fotos, la descripción, el precio o el proveedor.
+- VARIANT: la misma línea de producto, pero cambia solo el color, la talla, el estampado, el personaje o animal, el sabor o aroma, o el número de unidades del MISMO artículo (x1 frente a pack x2). Cuenta como el mismo producto.
+- DIFFERENT_MODEL: el mismo tipo de producto pero otro modelo, SOLO si puedes nombrar la diferencia concreta: referencia distinta que aparece en ambas ("NF9246" frente a "NF5045"), otra capacidad o clase de tamaño (1 L frente a 5 L), combo frente a artículo suelto, piezas o funciones distintas.
+- DIFFERENT: otro tipo de objeto, otra función u otro usuario objetivo, nombrando la diferencia (para perro frente a para bebé).
+- UNSURE: no hay evidencia suficiente para afirmar ni para negar. Es la respuesta correcta cuando los títulos son genéricos o falta información."""
+
+RULES_TEXT_V2 = """REGLAS:
+1. Un combo o kit que añade OTRO artículo ("reloj + audífonos") es un producto distinto del artículo solo (DIFFERENT_MODEL; conflicto: "combo con …").
+2. Un título genérico ("Reloj inteligente", "Organizador") no basta para SAME/VARIANT ni para DIFFERENT_MODEL/DIFFERENT: si no hay más evidencia, responde UNSURE.
+3. Para DIFFERENT_MODEL o DIFFERENT debes escribir en "conflicto" la diferencia concreta que se ve en los textos (ej. "NF9246 vs NF5045", "1 L vs 5 L", "combo con reloj", "para perro vs para bebé"). Un dato que solo aparece en una publicación NO es un conflicto. Si no puedes nombrar una diferencia concreta, NO respondas DIFFERENT_MODEL ni DIFFERENT.
+4. Un dato que falta en una publicación es desconocido, no evidencia en contra.
+5. Si el precio de una publicación es más de 3 veces el de la otra, sospecha otro modelo, pack o combo; el precio solo no decide.
+6. El peso y las medidas declarados son poco fiables. Ignora palabras de marketing y diferencias de redacción u ortografía.
+7. SEÑALES CALCULADAS: una similitud visual ≥ 0.95 o una distancia pHash ≤ 6 indican casi siempre la misma foto o el mismo producto fotografiado: son evidencia fuerte a favor de SAME/VARIANT, salvo que el texto muestre un conflicto concreto (combo, otra capacidad, otra referencia). Una similitud baja NO prueba que sean distintos (cada proveedor toma sus fotos)."""
+
+COMPARISON_TEXT_V2 = """COMPARACIÓN (responde "si", "no" o "desconocido"; "desconocido" cuando alguna publicación no menciona el dato; "no" solo cuando ambas lo mencionan y es distinto):
+- mismo_tipo / misma_funcion: ¿es el mismo tipo de objeto? ¿sirve para lo mismo y para el mismo usuario?
+- mismo_modelo: "no" solo si hay referencias o números de modelo distintos en ambas, o diseños claramente distintos.
+- misma_capacidad: capacidad, potencia, volumen o número de piezas de un set; la talla de ropa o calzado NO cuenta.
+- combo_vs_suelto: "si" cuando una publicación es un combo o kit con OTRO artículo y la otra no."""
+
+PAIR_SYSTEM_V2 = (
+    "Eres un auditor experto de catálogos de dropshipping en Colombia. Recibes dos publicaciones, "
+    "A y B, normalmente de proveedores distintos, y decides si venden el MISMO PRODUCTO FÍSICO.\n\n"
+    + RELATIONS_TEXT_V2 + "\n\n" + RULES_TEXT_V2 + "\n\n" + COMPARISON_TEXT_V2 + "\n\n"
+    "PROCEDIMIENTO: (1) extrae los atributos de A y de B; (2) llena la comparación; (3) lista coincidencias "
+    "y conflictos; (4) explica en una o dos frases; (5) escribe en \"conflicto\" la diferencia concreta y "
+    "decisiva, o \"\" si no hay ninguna; (6) al final decide la relación y tu confianza (de 0 a 1). "
+    "Responde solo con el JSON pedido, en español, con valores de máximo 4 palabras; "
+    'usa "" cuando un atributo no aparezca.'
+)
+
+COMPARISON_KEYS_V2 = ("mismo_tipo", "misma_funcion", "mismo_modelo", "misma_capacidad", "combo_vs_suelto")
+COMPARISON_SCHEMA_V2: dict = {
+    "type": "object",
+    "properties": {k: COMPARISON_SCHEMA["properties"][k] for k in COMPARISON_KEYS_V2},
+    "required": list(COMPARISON_KEYS_V2),
+}
+PAIR_SCHEMA_V2: dict = {
+    "type": "object",
+    "properties": {
+        "atributos_a": ATTR_SCHEMA,
+        "atributos_b": ATTR_SCHEMA,
+        "comparacion": COMPARISON_SCHEMA_V2,
+        "coincidencias": {"type": "array", "items": _s(40), "maxItems": 3},
+        "conflictos": {"type": "array", "items": _s(40), "maxItems": 3},
+        "razonamiento": _s(200),
+        "conflicto": _s(80),
+        "relacion": {"type": "string", "enum": list(RELATIONS)},
+        "confianza": {"type": "number"},
+    },
+    "required": [
+        "atributos_a", "atributos_b", "comparacion", "coincidencias", "conflictos", "razonamiento",
+        "conflicto", "relacion", "confianza",
+    ],
+}
+
+
+def is_v2(version: str | None) -> bool:
+    return bool(version) and str(version).startswith("pj-v2")
+
+
+def title_jaccard(a: str, b: str) -> float | None:
+    ta = set(re.sub(r"[^a-z0-9]+", " ", _strip_accents(a or "").lower()).split())
+    tb = set(re.sub(r"[^a-z0-9]+", " ", _strip_accents(b or "").lower()).split())
+    if not ta or not tb:
+        return None
+    return len(ta & tb) / len(ta | tb)
+
+
+def pair_signals(a: ListingView, b: ListingView) -> dict:
+    """Señales numéricas del par: coseno visual SigLIP (BD), pHash mínimo (BD) y Jaccard de título.
+
+    Nunca lanza: si la BD o una tabla no está disponible, la señal queda en None.
+    """
+    out: dict = {"visual_cos": None, "phash_min": None, "title_jaccard": title_jaccard(a.title, b.title)}
+    try:
+        from django.db import connection
+
+        with connection.cursor() as cur:
+            cur.execute(
+                "select 1 - (x.embedding_visual <=> y.embedding_visual) from product_embeddings x, "
+                "product_embeddings y where x.product_id = %s and y.product_id = %s "
+                "and x.embedding_visual is not null and y.embedding_visual is not null",
+                [a.product_id, b.product_id],
+            )
+            row = cur.fetchone()
+            out["visual_cos"] = float(row[0]) if row and row[0] is not None else None
+            cur.execute(
+                "select min(bit_count((x.phash_int # y.phash_int)::bit(64))) from image_hashes x, image_hashes y "
+                "where x.product_id = %s and y.product_id = %s and x.status = 'OK' and y.status = 'OK' "
+                "and x.phash_int is not null and y.phash_int is not null",
+                [a.product_id, b.product_id],
+            )
+            row = cur.fetchone()
+            out["phash_min"] = int(row[0]) if row and row[0] is not None else None
+    except Exception as exc:  # noqa: BLE001 - señales opcionales
+        log.warning("pair_signals(%s, %s): %s", a.product_id, b.product_id, exc)
+    return out
+
+
+def _signal_lines(signals: dict | None) -> list[str]:
+    s = signals or {}
+    vc, ph, tj = s.get("visual_cos"), s.get("phash_min"), s.get("title_jaccard")
+    lines = []
+    if vc is None:
+        lines.append("Similitud visual de las fotos principales (coseno SigLIP, 0–1): desconocida")
+    else:
+        tag = " (≥ 0.95: casi idénticas)" if vc >= 0.95 else ""
+        lines.append(f"Similitud visual de las fotos principales (coseno SigLIP, 0–1): {vc:.3f}{tag}")
+    if ph is None:
+        lines.append("Distancia pHash mínima entre fotos (0 = idénticas, ≤ 6 = casi idénticas, máx. 64): desconocida")
+    else:
+        tag = " (foto prácticamente idéntica)" if ph <= 6 else ""
+        lines.append(f"Distancia pHash mínima entre fotos (0 = idénticas, ≤ 6 = casi idénticas, máx. 64): {ph}{tag}")
+    lines.append("Jaccard de palabras del título (0–1): " + ("desconocido" if tj is None else f"{tj:.2f}"))
+    return lines
+
+
+def build_pair_prompt_v2(a: ListingView, b: ListingView, signals: dict | None = None,
+                         vision: bool = False) -> tuple[str, str]:
+    system = PAIR_SYSTEM_V2 + (VISION_ADDENDUM if vision else "")
+    data = [_ratio_line(a, b, "Relación de precios de venta (mayor/menor)"), *_signal_lines(signals)]
+    prompt = (
+        "PUBLICACIÓN A\n" + a.to_prompt() + "\n\n"
+        "PUBLICACIÓN B\n" + b.to_prompt() + "\n\n"
+        "DATOS CALCULADOS\n" + "\n".join("- " + x for x in data) + "\n\n"
+        "Responde con el JSON."
+    )
+    return system, prompt
+
+
+_NO_CONFLICT = {"", "ninguno", "ninguna", "no", "n/a", "na", "-", "sin conflicto", "no hay", "ningun", "none",
+                "desconocido", "no aplica", "sin conflictos", "ninguno concreto"}
+
+
+def has_concrete_conflict(value: Any) -> bool:
+    if value is None:
+        return False
+    s = _strip_accents(str(value)).strip().lower().strip(".\"' ")
+    return s not in _NO_CONFLICT and len(s) >= 3
+
+
 def build_listwise_prompt(target: ListingView, candidates: list[ListingView]) -> tuple[str, str]:
     parts = ["OBJETIVO (T)\n" + target.to_prompt()]
     for i, c in enumerate(candidates, 1):
@@ -496,6 +647,8 @@ class Verdict:
     relation_raw: str | None = None  # decisión del modelo antes de la regla de coherencia
     guard: str | None = None  # motivo si la regla de coherencia cambió la relación
     comparison: dict = field(default_factory=dict)
+    conflict: str = ""  # pj-v2: diferencia concreta que justifica DIFFERENT_*
+    signals: dict = field(default_factory=dict)  # pj-v2: señales numéricas enviadas al modelo
     raw: str = ""
 
     def to_dict(self, include_raw: bool = False) -> dict:
@@ -623,12 +776,41 @@ def consistency_guard(relation: str, comparison: Any) -> tuple[str, str | None]:
     return relation, None
 
 
-def _decide(data: Any, comparison: Any) -> dict:
-    """interpret_decision + regla de coherencia (si está activa)."""
+def consistency_guard_light(relation: str, comparison: Any) -> tuple[str, str | None]:
+    """Regla ligera (pj-v2): solo otro tipo u otra función contradicen un SAME/VARIANT."""
+    if relation not in SAME_RELATIONS or not isinstance(comparison, dict):
+        return relation, None
+    if _yn(comparison.get("mismo_tipo")) == "no" or _yn(comparison.get("misma_funcion")) == "no":
+        return "DIFFERENT", "comparación: otro tipo o función"
+    return relation, None
+
+
+def _decide(data: Any, comparison: Any, version: str | None = None) -> dict:
+    """interpret_decision + regla de coherencia (completa en pj-v1, ligera en pj-v2).
+
+    pj-v2 además exige un conflicto concreto para DIFFERENT_MODEL/DIFFERENT: sin
+    él, la relación pasa a UNSURE (confianza ≤ 0.5).
+    """
     dec = interpret_decision(data)
     dec["relation_raw"] = dec["relation"] if dec["json_ok"] else None
     dec["guard"] = None
-    if dec["json_ok"] and GUARD_ENABLED:
+    dec["conflict"] = ""
+    if not dec["json_ok"]:
+        return dec
+    if is_v2(version):
+        conflict = _first_key(data, ("conflicto", "conflict")) if isinstance(data, dict) else None
+        dec["conflict"] = str(conflict).strip() if has_concrete_conflict(conflict) else ""
+        if dec["relation"] in ("DIFFERENT_MODEL", "DIFFERENT") and not dec["conflict"]:
+            dec["relation"], dec["guard"] = "UNSURE", "sin conflicto concreto → UNSURE"
+            dec["confidence"] = min(dec["confidence"], 0.5)
+            return dec
+        if GUARD_ENABLED:
+            new_rel, why = consistency_guard_light(dec["relation"], comparison)
+            if why:
+                dec["relation"], dec["guard"] = new_rel, why
+                dec["confidence"] = min(dec["confidence"], GUARD_MAX_CONFIDENCE)
+        return dec
+    if GUARD_ENABLED:
         new_rel, why = consistency_guard(dec["relation"], comparison)
         if why:
             dec["relation"], dec["guard"] = new_rel, why
@@ -743,6 +925,7 @@ def _cache_get(pid_a: int, pid_b: int, mode: str, model: str, version: str, ihas
         conflicts=list(ev.get("conflictos") or []), pid_a=row.pid_a, pid_b=row.pid_b,
         output_tokens=row.output_tokens, relation_raw=ev.get("relacion_modelo") or row.relation,
         guard=ev.get("regla"), comparison=ev.get("comparacion") or {},
+        conflict=ev.get("conflicto") or "", signals=ev.get("senales") or {},
     )
 
 
@@ -763,6 +946,7 @@ def _cache_put(v: Verdict, ihash: str) -> None:
                 "evidence": {
                     "coincidencias": v.matches, "conflictos": v.conflicts, "comparacion": v.comparison,
                     "relacion_modelo": v.relation_raw, "regla": v.guard,
+                    "conflicto": v.conflict, "senales": v.signals,
                 },
                 "latency_s": v.latency_s, "output_tokens": v.output_tokens, "input_hash": ihash,
             },
@@ -790,8 +974,13 @@ def judge_pair(
     num_predict: int = 700,
     timeout: float = 180.0,
     num_ctx: int | None = None,
+    prompt_version: str | None = None,
+    signals: dict | None = None,
 ) -> Verdict:
     """¿`a` y `b` son el mismo producto físico? (`a`/`b`: ListingView, Product o product_id).
+
+    `prompt_version` (por defecto `PROMPT_VERSION` / `JUDGE_PROMPT_VERSION`): "pj-v1" o "pj-v2".
+    En pj-v2, si no se pasan `signals`, se calculan con `pair_signals` (coseno visual, pHash, Jaccard).
 
     El prompt siempre presenta primero el pid menor (caché y resultado estables
     ante el orden); el Verdict devuelto está orientado como lo pidió el llamador.
@@ -802,11 +991,20 @@ def judge_pair(
     if va.product_id == vb.product_id:
         raise ValueError("a y b son la misma publicación")
     model = model or (DEFAULT_VISION_MODEL if mode == "vision" else DEFAULT_TEXT_MODEL)
-    version = PROMPT_VERSION
+    version = prompt_version or PROMPT_VERSION
     swapped = va.product_id > vb.product_id
     first, second = (vb, va) if swapped else (va, vb)
     vision = mode == "vision"
-    system, prompt = build_pair_prompt(first, second, vision=vision)
+    v2 = is_v2(version)
+    if v2:
+        if signals is None:
+            signals = pair_signals(first, second)
+        elif "title_jaccard" not in signals:
+            signals = {**signals, "title_jaccard": title_jaccard(first.title, second.title)}
+        system, prompt = build_pair_prompt_v2(first, second, signals, vision=vision)
+    else:
+        signals = {}
+        system, prompt = build_pair_prompt(first, second, vision=vision)
     ihash = _input_hash(system, prompt, first.image_url if vision else "", second.image_url if vision else "")
 
     if use_cache:
@@ -833,7 +1031,7 @@ def judge_pair(
     call = llm or ollama_llm.chat_json
     t0 = time.perf_counter()
     res = call(
-        model, prompt, images=images, schema=PAIR_SCHEMA, system=system,
+        model, prompt, images=images, schema=PAIR_SCHEMA_V2 if v2 else PAIR_SCHEMA, system=system,
         temperature=0, num_predict=num_predict, timeout=timeout, think=False,
         num_ctx=num_ctx or DEFAULT_NUM_CTX,
     )
@@ -841,7 +1039,7 @@ def judge_pair(
     data = res.data if res.data is not None else ollama_llm.parse_json_object(res.raw)
     data = data if isinstance(data, dict) else None
     comparison = _clean_attrs(_first_key(data, ("comparacion", "comparación", "comparison"))) if data else {}
-    dec = _decide(data, comparison)
+    dec = _decide(data, comparison, version)
     if dec["error"] and res.done_reason == "length":
         dec["error"] += " (salida truncada por num_predict)"
     data = data or {}
@@ -869,6 +1067,8 @@ def judge_pair(
         relation_raw=dec["relation_raw"],
         guard=dec["guard"],
         comparison=comparison,
+        conflict=dec.get("conflict", ""),
+        signals=dict(signals or {}),
         raw=res.raw,
     )
     if use_cache and v.json_ok:
@@ -878,6 +1078,38 @@ def judge_pair(
 
 def _listwise_pair_hash(target: ListingView, cand: ListingView) -> str:
     return _input_hash(LISTWISE_SYSTEM, target.to_prompt(), cand.to_prompt())
+
+
+def _entries_by_candidate(entries: Any, k: int) -> dict[int, dict]:
+    """``{1-based candidate position: entry}`` of a listwise answer.
+
+    The model-typed ``n`` is trusted only when it is a unique 1..k numbering
+    (entries may be missing: those candidates get ``falta_candidata``). A
+    0-based numbering (0..k-1) is shifted; duplicated, out-of-range or
+    non-numeric ``n`` fall back to the entry position, which the grammar fixes
+    (``minItems = maxItems = k``, in order). Before this, ``n = 0..k-1`` moved
+    every verdict onto the next candidate without any error (review H-121).
+    """
+    if not isinstance(entries, list):
+        return {}
+    items = [(pos, e) for pos, e in enumerate(entries, 1) if isinstance(e, dict)]
+    ns: list[int] = []
+    for _, e in items:
+        n = e.get("n")
+        if isinstance(n, bool) or not isinstance(n, (int, float, str)):
+            ns = []
+            break
+        try:
+            ns.append(int(n))
+        except (TypeError, ValueError):
+            ns = []
+            break
+    if ns and len(set(ns)) == len(ns):
+        if all(1 <= n <= k for n in ns):
+            return {n: e for n, (_, e) in zip(ns, items)}
+        if all(0 <= n < k for n in ns):
+            return {n + 1: e for n, (_, e) in zip(ns, items)}
+    return {pos: e for pos, e in items if pos <= k}
 
 
 def judge_listwise(
@@ -939,16 +1171,7 @@ def judge_listwise(
         data = data if isinstance(data, dict) else None
         target_attrs = _clean_attrs(_first_key(data, ("atributos_objetivo", "atributos_t"))) if data else {}
         entries = _first_key(data, ("candidatas", "candidatos", "candidates")) if data else None
-        by_n: dict[int, dict] = {}
-        if isinstance(entries, list):
-            for pos, e in enumerate(entries, 1):
-                if not isinstance(e, dict):
-                    continue
-                try:
-                    n = int(e.get("n", pos))
-                except (TypeError, ValueError):
-                    n = pos
-                by_n.setdefault(n, e)
+        by_n = _entries_by_candidate(entries, len(chunk))
         tokens = None
         if res.output_tokens:
             tokens = int(round(res.output_tokens / len(chunk)))

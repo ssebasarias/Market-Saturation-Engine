@@ -112,12 +112,19 @@ _STORE_NAME_RE = re.compile(r"\b(?:tienda|store|shop|bodega)\b")
 
 
 def _to_price(value: Any) -> Decimal | None:
+    """Price as Decimal; ``None`` when missing, not numeric or not finite.
+
+    ``Decimal('NaN') <= 100`` raises InvalidOperation, so a NaN price (numeric
+    'NaN' in PostgreSQL, float('nan'), "nan" in raw_data) used to crash
+    ``normalize_products`` (review H-125).
+    """
     if value is None or value == "" or isinstance(value, bool):
         return None
     try:
-        return Decimal(str(value))
+        price = Decimal(str(value).strip())
     except (InvalidOperation, ValueError):
         return None
+    return price if price.is_finite() else None
 
 
 def _key(text: str | None) -> str:

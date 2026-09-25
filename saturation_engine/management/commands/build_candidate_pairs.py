@@ -18,6 +18,7 @@ import logging
 import time
 
 from django.core.management.base import BaseCommand, CommandError
+from django.db import connection
 
 from saturation_engine.services import retrieval as r
 
@@ -48,6 +49,13 @@ class Command(BaseCommand):
         self.stdout.flush()
 
     def handle(self, *args, **o):
+        if not o["rebuild"]:
+            # Fail before the minutes-long compute, not after it (write_candidate_pairs
+            # checks again inside its transaction).
+            with connection.cursor() as cur:
+                cur.execute("SELECT EXISTS (SELECT 1 FROM candidate_pairs)")
+                if cur.fetchone()[0]:
+                    raise CommandError("candidate_pairs is not empty; use --rebuild to replace it")
         logging.getLogger("saturation_engine.services.retrieval").setLevel(logging.INFO)
         t0 = time.perf_counter()
         res = r.build_candidate_pairs(

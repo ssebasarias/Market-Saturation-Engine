@@ -452,11 +452,16 @@ def price_ratio(pa, pb) -> np.ndarray:
 
 
 def row_cosines(matrix, row_of, ia, ib, chunk: int = 50_000) -> np.ndarray:
-    """Cosine between items ``ia[i]`` and ``ib[i]`` through ``row_of`` (-1 = no vector -> NaN)."""
+    """Cosine between items ``ia[i]`` and ``ib[i]`` through ``row_of`` (-1 = no vector -> NaN).
+
+    An item index of -1 (``Universe.rows_for`` of a product outside the
+    universe) is also NaN; numpy would otherwise wrap it to the *last* item.
+    """
     ia = np.asarray(ia, dtype=np.int64)
     ib = np.asarray(ib, dtype=np.int64)
-    ra = np.asarray(row_of)[ia]
-    rb = np.asarray(row_of)[ib]
+    row_of = np.asarray(row_of)
+    ra = np.where(ia >= 0, row_of[ia], -1) if len(row_of) else np.full(len(ia), -1)
+    rb = np.where(ib >= 0, row_of[ib], -1) if len(row_of) else np.full(len(ib), -1)
     out = np.full(len(ia), np.nan, dtype=np.float32)
     ok = np.flatnonzero((ra >= 0) & (rb >= 0))
     for s in range(0, len(ok), chunk):
@@ -486,7 +491,8 @@ def group_reduce_pairs(
     start = np.asarray(item_start, dtype=np.int64)
     count = np.asarray(item_count, dtype=np.int64)
     out = np.full(len(pa), np.nan, dtype=np.float64)
-    ok = np.flatnonzero((count[pa] > 0) & (count[pb] > 0))
+    valid = (pa >= 0) & (pb >= 0)  # -1 = entity unknown (would wrap to the last one)
+    ok = np.flatnonzero(valid & (count[np.where(valid, pa, 0)] > 0) & (count[np.where(valid, pb, 0)] > 0))
     if len(ok) == 0:
         return out
     order = ok[np.argsort(pa[ok], kind="stable")]
@@ -944,22 +950,45 @@ def write_candidate_pairs(res: BuildResult, rebuild: bool = False, progress=None
     return n
 
 
-def update_pair_column(column: str, ids: np.ndarray, values: np.ndarray, sql_type: str) -> int:
-    """Bulk UPDATE candidate_pairs.<column> by id via a temp table + COPY."""
+def update_pair_column(
+    column: str,
+    ids: np.ndarray,
+    values: np.ndarray,
+    sql_type: str,
+    pid_a: np.ndarray | None = None,
+    pid_b: np.ndarray | None = None,
+) -> int:
+    """Bulk UPDATE candidate_pairs.<column> by id via a temp table + COPY.
+
+    With ``pid_a``/``pid_b`` (what the enrich functions pass) a row is updated
+    only if its id still names the same pair. ``write_candidate_pairs`` uses
+    ``TRUNCATE ... RESTART IDENTITY``: a rebuild that commits while an enrich is
+    computing re-issues ids 1..N to *other* pairs, and an id-only UPDATE would
+    silently write the values onto the wrong pairs (review H-120).
+    """
     from django.db import connection, transaction
 
     assert column in {"visual_max_img", "phash_min_hamming"}
+    with_pids = pid_a is not None and pid_b is not None
+    if with_pids:
+        rows = zip(ids.tolist(), np.asarray(pid_a).tolist(), np.asarray(pid_b).tolist(), values.tolist())
+    else:
+        rows = ((i, None, None, v) for i, v in zip(ids.tolist(), values.tolist()))
     with transaction.atomic():
         raw = _raw_connection()
         with raw.cursor() as cur:
             cur.execute("DROP TABLE IF EXISTS _cp_upd")
-            cur.execute(f"CREATE TEMP TABLE _cp_upd (id bigint PRIMARY KEY, v {sql_type}) ON COMMIT DROP")
-            with cur.copy("COPY _cp_upd (id, v) FROM STDIN") as cp:
-                for i, v in zip(ids.tolist(), values.tolist()):
+            cur.execute(
+                f"CREATE TEMP TABLE _cp_upd (id bigint PRIMARY KEY, pid_a bigint, pid_b bigint, v {sql_type}) "
+                "ON COMMIT DROP"
+            )
+            with cur.copy("COPY _cp_upd (id, pid_a, pid_b, v) FROM STDIN") as cp:
+                for i, a, b, v in rows:
                     if v is None or (isinstance(v, float) and math.isnan(v)):
                         continue
-                    cp.write_row((i, int(v) if sql_type == "integer" else float(v)))
-            cur.execute(f"UPDATE candidate_pairs c SET {column} = u.v FROM _cp_upd u WHERE c.id = u.id")
+                    cp.write_row((i, a, b, int(v) if sql_type == "integer" else float(v)))
+            same_pair = " AND c.pid_a = u.pid_a AND c.pid_b = u.pid_b" if with_pids else ""
+            cur.execute(f"UPDATE candidate_pairs c SET {column} = u.v FROM _cp_upd u WHERE c.id = u.id{same_pair}")
             n = cur.rowcount
             cur.execute("DROP TABLE IF EXISTS _cp_upd")
     return n
@@ -991,7 +1020,7 @@ def enrich_visual_max_img(only_missing: bool = True) -> dict:
     a, b = uni.rows_for(pa), uni.rows_for(pb)
     vals = group_reduce_pairs(a, b, start, count, img_mat, cosine_block, "max")
     t_comp = time.perf_counter() - t0 - t_load
-    n = update_pair_column("visual_max_img", ids, vals, "real")
+    n = update_pair_column("visual_max_img", ids, vals, "real", pa, pb)
     return {
         "pairs_considered": int(len(ids)), "images": int(len(img_items)),
         "filled": int(np.isfinite(vals).sum()), "updated": int(n),
@@ -1012,7 +1041,7 @@ def enrich_phash(only_missing: bool = True) -> dict:
     hashes = hashes[order]
     a, b = uni.rows_for(pa), uni.rows_for(pb)
     vals = group_reduce_pairs(a, b, start, count, hashes, hamming_matrix, "min")
-    n = update_pair_column("phash_min_hamming", ids, vals, "integer")
+    n = update_pair_column("phash_min_hamming", ids, vals, "integer", pa, pb)
     return {
         "pairs_considered": int(len(ids)), "hashes": int(len(hashes)), "generic_dropped": n_generic,
         "filled": int(np.isfinite(vals).sum()), "updated": int(n),

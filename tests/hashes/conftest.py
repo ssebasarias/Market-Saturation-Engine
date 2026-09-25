@@ -1,9 +1,9 @@
 """pytest configuration for the image-hash test package.
 
-DB tests in this package use their own test database name
-(``test_mse_hashes``) so they never collide with other feature branches that
-run ``pytest`` against the same PostgreSQL server concurrently (pytest-django
-drops and recreates the test DB on every session).
+The test database name is set once for the whole session by
+``tests/conftest.py`` (one database per checkout, H-130). A session-scoped
+override here only took effect when a test of this package happened to be the
+first DB test collected, so the name depended on the selection of tests.
 """
 
 from __future__ import annotations
@@ -13,13 +13,6 @@ import io
 import numpy as np
 import pytest
 from PIL import Image, ImageDraw
-
-
-@pytest.fixture(scope="session")
-def django_db_modify_db_settings():
-    from django.conf import settings
-
-    settings.DATABASES["default"].setdefault("TEST", {})["NAME"] = "test_mse_hashes"
 
 
 def synthetic_image(seed: int, size: int = 400) -> Image.Image:

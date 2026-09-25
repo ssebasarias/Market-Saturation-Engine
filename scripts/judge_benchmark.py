@@ -438,8 +438,13 @@ def cmd_sample(args) -> None:
 # --------------------------------------------------------------------------- #
 # run
 # --------------------------------------------------------------------------- #
+def config_version(c: str) -> str | None:
+    """`text:qwen3:8b@pj-v2` → "pj-v2" (None = versión por defecto)."""
+    return c.partition("@")[2] or None
+
+
 def parse_config(c: str) -> tuple[str, str]:
-    mode, _, model = c.partition(":")
+    mode, _, model = c.partition("@")[0].partition(":")
     if mode not in ("text", "vision") or not model:
         raise SystemExit(f"Config inválida {c!r}: usa text:<modelo> o vision:<modelo>")
     return mode, model
@@ -472,7 +477,9 @@ def verdict_row(p: dict, config: str, v: pj.Verdict) -> dict:
         "compute_s": "" if v.compute_s is None else round(v.compute_s, 3),
         "load_s": "" if v.load_s is None else round(v.load_s, 3),
         "output_tokens": v.output_tokens or "", "prompt_tokens": v.prompt_tokens or "", "cached": int(v.cached),
-        "comparison": json.dumps(v.comparison, ensure_ascii=False),
+        "comparison": json.dumps(
+            {**v.comparison, **({"_conflicto": v.conflict, "_senales": v.signals} if pj.is_v2(v.prompt_version) else {})},
+            ensure_ascii=False, default=str),
         "reasoning": (v.reasoning or "").replace("\n", " ")[:400], "ts": datetime.now().isoformat(timespec="seconds"),
     }
 
@@ -491,7 +498,7 @@ def run_config(config: str, pairs: list[dict], views: dict, done: set) -> None:
     for i, p in enumerate(todo, 1):
         a, b = views.get(int(p["pid_a"])), views.get(int(p["pid_b"]))
         try:
-            v = pj.judge_pair(a, b, mode=mode, model=model, use_cache=True)
+            v = pj.judge_pair(a, b, mode=mode, model=model, use_cache=True, prompt_version=config_version(config))
             consecutive_err = 0
         except ollama_llm.OllamaModelNotFound:
             sampler.stop()
@@ -825,18 +832,19 @@ def cmd_report(args) -> None:
             cells.append(f"{fmt(k)} / {fmt(kr)} / {pct(agree, len(common))} / {len(common)}")
         w(f"| `{c1}` | " + " | ".join(cells) + " |")
     w("")
-    if len(configs) >= 2:
+    base_configs = [c for c in configs if "@" not in c]
+    if len(base_configs) >= 2:
         w("Acuerdo de TODAS las configuraciones (binario, pares con veredicto válido en todas):")
         w("")
         w("| Grupo | Pares | Todas de acuerdo | Mayoría «mismo» |")
         w("|---|---|---|---|")
         for g in GROUP_ORDER + ["total"]:
             ids = [p["pair_id"] for p in pairs if (g == "total" or p["group"] == g)]
-            ids = [pid for pid in ids if all(res.get((pid, c), {}).get("status") == "ok" for c in configs)]
+            ids = [pid for pid in ids if all(res.get((pid, c), {}).get("status") == "ok" for c in base_configs)]
             if not ids:
                 continue
-            allag = sum(1 for pid in ids if len({res[(pid, c)]["same_product"] for c in configs}) == 1)
-            maj = sum(1 for pid in ids if sum(int(res[(pid, c)]["same_product"]) for c in configs) * 2 > len(configs))
+            allag = sum(1 for pid in ids if len({res[(pid, c)]["same_product"] for c in base_configs}) == 1)
+            maj = sum(1 for pid in ids if sum(int(res[(pid, c)]["same_product"]) for c in base_configs) * 2 > len(base_configs))
             w(f"| {g} | {len(ids)} | {allag} ({pct(allag, len(ids))}) | {maj} ({pct(maj, len(ids))}) |")
         w("")
 
@@ -968,6 +976,57 @@ def cmd_report(args) -> None:
           + ", ".join(f"pos {k}: {pct(v[0], v[1])}" for k, v in sorted(pos.items())) + ".")
         w("")
 
+    # ---- 8b. Versiones de prompt
+    twins = [c for c in configs if "@" in c]
+    if twins:
+        w("## 8b. Comparación de versiones de prompt (mismo modelo, mismos pares)")
+        w("")
+        w("Solo los pares juzgados por la versión nueva. Objetivos (orquestador, D-015): «mismo» ≥ 90 % en"
+          " `titulo_identico_cross` y ≤ 10 % en `mismo_prov_titulo_distinto`. Celda: % «mismo» · % UNSURE · n.")
+        w("")
+        for tw in twins:
+            base = tw.split("@")[0]
+            ids = {pid for (pid, cc), r in res.items() if cc == tw and r["status"] == "ok"}
+            w(f"**`{base}` (`{pj.PROMPT_VERSION if '@' not in base else ''}` por defecto = `pj-v1`) frente a `{tw}`**")
+            w("")
+            w("| Grupo | `" + base + "` | `" + tw + "` |")
+            w("|---|---|---|")
+            summary = {}
+            for g in ["titulo_identico_cross", "mismo_prov_titulo_distinto", "v095-100"]:
+                cells = []
+                for c in (base, tw):
+                    rows = [res[(pid, c)] for pid in ids if (pid, c) in res and res[(pid, c)]["status"] == "ok"
+                            and res[(pid, c)]["group"] == g]
+                    same = sum(int(r["same_product"]) for r in rows)
+                    uns = sum(1 for r in rows if r["relation"] == "UNSURE")
+                    summary[(c, g)] = (same, len(rows))
+                    cells.append(f"{pct(same, len(rows))} · {pct(uns, len(rows))} · n={len(rows)}")
+                w(f"| {g} | " + " | ".join(cells) + " |")
+            for c in (base, tw):
+                rows = [res[(pid, c)] for pid in ids if (pid, c) in res and res[(pid, c)]["status"] == "ok"]
+                comp = [float(r["compute_s"]) for r in rows if r.get("compute_s") and r["cached"] == "0"]
+                lat = [float(r["latency_s"]) for r in rows if r["cached"] == "0"]
+                if not comp:  # veredictos cacheados: usar la latencia guardada en la corrida original
+                    comp = [float(r["compute_s"]) for r in rows if r.get("compute_s")]
+                    lat = [float(r["latency_s"]) for r in rows]
+                s1, n1 = summary.get((c, "titulo_identico_cross"), (0, 0))
+                s2, n2 = summary.get((c, "mismo_prov_titulo_distinto"), (0, 0))
+                ok = n1 and n2 and s1 / n1 >= 0.90 and s2 / n2 <= 0.10
+                w(f"- `{c}`: cómputo medio {fmt(statistics.fmean(comp) if comp else None)} s/par (p90 "
+                  f"{fmt(percentile(comp, 90))}), pared {fmt(statistics.fmean(lat) if lat else None)} s; "
+                  f"UNSURE total {sum(1 for r in rows if r['relation'] == 'UNSURE')}/{len(rows)}; "
+                  f"**objetivos {'CUMPLIDOS' if ok else 'NO cumplidos'}** "
+                  f"(título idéntico {pct(s1, n1)} ≥ 90 %; negativos duros {pct(s2, n2)} ≤ 10 %).")
+            w("")
+            vague = re.compile(r"(no mencionad|no especificad|desconocid|no aparece|no indica|sin informaci|"
+                               r"^mism[oa]_|^combo_vs_suelto$|^misma_)", re.IGNORECASE)
+            diff = [res[(pid, tw)] for pid in ids if res[(pid, tw)]["relation"] in ("DIFFERENT_MODEL", "DIFFERENT")]
+            bad = [r for r in diff if vague.search(str(json.loads(r["comparison"] or "{}").get("_conflicto", "")).strip())]
+            w(f"Conflictos no concretos en `{tw}`: {len(bad)} de {len(diff)} veredictos DIFFERENT_* nombran un campo"
+              " de la lista o un dato que solo aparece en una publicación (p. ej. «X vs no mencionado»). Una regla"
+              " más estricta los pasaría a UNSURE; no cambia el % «mismo».")
+            w("")
+
     # ---- 9. Desacuerdos
     w("## 9. Desacuerdos para revisión humana (15)")
     w("")
@@ -976,8 +1035,8 @@ def cmd_report(args) -> None:
     w("")
     dis = []
     for p in pairs:
-        rs = [res.get((p["pair_id"], c)) for c in configs]
-        if len(configs) < 2 or any(r is None or r["status"] != "ok" for r in rs):
+        rs = [res.get((p["pair_id"], c)) for c in base_configs]
+        if len(base_configs) < 2 or any(r is None or r["status"] != "ok" for r in rs):
             continue
         votes = [int(r["same_product"]) for r in rs]
         if len(set(votes)) > 1:
@@ -993,7 +1052,7 @@ def cmd_report(args) -> None:
         for g in GROUP_ORDER:
             if by_group.get(g) and len(picked) < 15:
                 picked.append(by_group[g].pop(0))
-    w(f"Total de pares con desacuerdo: {len(dis)} de {sum(1 for p in pairs if all(res.get((p['pair_id'], c), {}).get('status') == 'ok' for c in configs))}.")
+    w(f"Total de pares con desacuerdo: {len(dis)} de {sum(1 for p in pairs if all(res.get((p['pair_id'], c), {}).get('status') == 'ok' for c in base_configs))}.")
     w("")
     for n, (p, rs, _) in enumerate(picked, 1):
         w(f"**{n}. `{p['pair_id']}`** ({p['group']}, coseno visual {p['visual_cos'] or 'n/d'}, texto {p['text_cos'] or 'n/d'},"
@@ -1002,7 +1061,7 @@ def cmd_report(args) -> None:
         w(f"- B `{p['pid_b']}` (proveedor {p['supplier_b']}, ${fmt(fnum(p['price_b']), 0)}): {p['title_b']} — {p['image_b']}")
         w("- Veredictos: " + "; ".join(
             f"`{c}` → {r['relation']} ({float(r['confidence']):.2f})" + (f" [crudo {r['relation_raw']}]" if r["guard"] else "")
-            for c, r in zip(configs, rs)))
+            for c, r in zip(base_configs, rs)))
         w("")
 
     w(MARKER)
@@ -1017,6 +1076,11 @@ def cmd_report(args) -> None:
 
 
 def main() -> None:
+    for stream in (sys.stdout, sys.stderr):  # cp1252 when redirected on Windows: '≥', '→', '×' (H-124)
+        try:
+            stream.reconfigure(encoding="utf-8", errors="replace")
+        except (AttributeError, ValueError):
+            pass
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = ap.add_subparsers(dest="cmd", required=True)
     s = sub.add_parser("sample")
