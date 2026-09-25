@@ -129,6 +129,13 @@ class WinnerV2(models.Model):
 
     class Meta:
         db_table = "winners_v2"
+        indexes = [
+            # Candidates of a build in rank order (winners review queue, H-150 / D-150).
+            models.Index(
+                fields=["build_version", "rank"], name="winners_v2_cand_rank_idx",
+                condition=models.Q(is_candidate=True),
+            ),
+        ]
 
 
 class PairLabel(models.Model):

@@ -20,7 +20,7 @@ import os
 import unicodedata
 from collections.abc import Iterable
 
-from django.db import connection
+from django.db import connection, transaction
 from django.db.models import Count, Max
 
 from saturation_engine.models import ClusterMembershipV2, ClusterV2, WinnerV2
@@ -119,8 +119,20 @@ def pair_key(a: int, b: int) -> tuple[int, int]:
     return (a, b) if a <= b else (b, a)
 
 
-def fetch_dicts(sql: str, params: Iterable | None = None) -> list[dict]:
-    with connection.cursor() as cur:
+def fetch_dicts(sql: str, params: Iterable | None = None, *, jit: bool = True) -> list[dict]:
+    """Rows of a raw query as dicts.
+
+    ``jit=False`` runs it with ``SET LOCAL jit = off`` inside a transaction: PostgreSQL's
+    JIT compiles any plan above ``jit_above_cost`` and, for the review queues (a few
+    hundred ms of real work over 10k+ rows), the compilation alone cost ~0.8 s (H-150).
+    """
+    if jit:
+        with connection.cursor() as cur:
+            cur.execute(sql, list(params or []))
+            cols = [c[0] for c in cur.description]
+            return [dict(zip(cols, row)) for row in cur.fetchall()]
+    with transaction.atomic(), connection.cursor() as cur:
+        cur.execute("SET LOCAL jit = off")
         cur.execute(sql, list(params or []))
         cols = [c[0] for c in cur.description]
         return [dict(zip(cols, row)) for row in cur.fetchall()]

@@ -6,10 +6,13 @@ Queue strategies (all exclude pairs that already have a HUMAN label and the
 * ``gray``    — cross-supplier ``candidate_pairs`` with ``visual_cos`` in
   ``[vmin, vmax)`` (default [0.80, 0.95)), in a stable pseudo-random order
   (``md5`` of the pair) so a reload shows the same next pair.
-* ``winners`` — pairs that touch winner clusters of the current build: first
-  the strongest candidate pairs from a member to a product *outside* the
-  cluster (potential missed duplicates, the expensive error), then
-  cross-supplier pairs *inside* the cluster (does the merge hold?).
+* ``winners`` — pairs that touch the **candidate** winners (``is_candidate``)
+  of the current build, best rank first: pending pairs from a member to a
+  product *outside* the cluster (potential missed duplicates, the expensive
+  error), then cross-supplier pairs *inside* the cluster (does the merge
+  hold?). Pairs whose main photo is a placeholder and pairs the judge already
+  settled (confidence >= 0.8) are left out; ``?include_judged=1`` keeps the
+  latter (H-150, H-152).
 * ``random``  — uniform sample of cross-supplier candidate pairs.
 
 Without ``candidate_pairs`` — or with the table present but still empty —
@@ -19,25 +22,26 @@ every strategy falls back to exact ``title_core`` pairs across suppliers
 
 from __future__ import annotations
 
-from itertools import combinations
-
-from django.db.models import Count, F, Max
+from django.db.models import Count, Max
 from rest_framework import status
 from rest_framework.parsers import JSONParser
 from rest_framework.response import Response
 from rest_framework.views import APIView
 
 from saturation_engine._compat.permissions import IsAdminRole
-from saturation_engine.models import ClusterMembershipV2, PairLabel, Product, WinnerV2
+from saturation_engine.models import PairLabel, WinnerV2
+from saturation_engine.services.image_duplicates import generic_main_image_products
 
 from .common import (
     OptionalTables,
     fetch_dicts,
+    fetch_scalar,
     pair_key,
     product_briefs,
     product_clusters_for,
     resolve_build,
     split_param,
+    to_float,
 )
 from .evidence import judgments_for_pairs, signals_for_pairs
 from .serializers import ORIGIN_RE, PairLabelInputSerializer, PairLabelSerializer, ReviewPairSerializer
@@ -156,120 +160,230 @@ def title_core_pairs(limit: int, skip, *, randomize: bool = False) -> list[dict]
 
 
 # ── winners strategy ──────────────────────────────────────────────────────────
-def _winner_members(build: str) -> tuple[list[WinnerV2], dict[int, int]]:
-    winners = list(
-        WinnerV2.objects.filter(cluster__build_version=build)
-        .select_related("cluster")
-        .order_by(F("rank").asc(nulls_last=True), "-winner_score", "id")
+#: A judge verdict this confident (and not UNSURE) settles a pair: the winners queue skips it
+#: unless ``?include_judged=1`` (H-152). 0.8 is the veto threshold of D-015.
+JUDGED_CONFIDENCE = 0.8
+#: Outside pairs worth a look when ``pair_decisions`` has rows for the build: the bands that
+#: keep a candidate PENDING (gray, not judged) or leave a pending unit (accepted, not merged).
+PENDING_BANDS = ("GRAY", "ACCEPT")
+#: Without ``pair_decisions`` for the build: the D-041 gray edge (visual) and the no-visual
+#: title edge (D-040) of the clusterizer's bands.
+FALLBACK_VISUAL_MIN = 0.783
+FALLBACK_TITLE_MIN = 0.867
+#: Rounds of "fetch, drop placeholder photos, fetch again" before settling for fewer pairs.
+GENERIC_ROUNDS = 3
+
+
+def _not_judged(ot: OptionalTables, a: str, b: str) -> str:
+    if not ot.has("pair_judgments", "pid_a", "pid_b", "confidence", "relation"):
+        return "TRUE"
+    return (
+        "NOT EXISTS (SELECT 1 FROM pair_judgments j WHERE "
+        f"j.pid_a = LEAST({a}, {b}) AND j.pid_b = GREATEST({a}, {b}) "
+        f"AND j.confidence >= {JUDGED_CONFIDENCE} AND j.relation <> 'UNSURE')"
     )
-    ids = [w.cluster_id for w in winners]
-    member_of = dict(
-        ClusterMembershipV2.objects.filter(cluster_id__in=ids).values_list("product_id", "cluster_id")
+
+
+def _not_generic(a: str, b: str) -> str:
+    return f"NOT ({a} = ANY(%s::bigint[]) OR {b} = ANY(%s::bigint[]))"
+
+
+def _decisions_ready(ot: OptionalTables, build: str) -> bool:
+    return ot.has("pair_decisions", "pid_a", "pid_b", "band", "build_version", "same_supplier") and bool(
+        fetch_scalar("SELECT EXISTS (SELECT 1 FROM pair_decisions WHERE build_version = %s)", [build])
     )
-    return winners, member_of
 
 
-def _labeled_or_skipped(keys: set[tuple[int, int]], skip) -> set[tuple[int, int]]:
-    if not keys:
-        return set()
-    ids = {p for k in keys for p in k}
-    labeled = {
-        (a, b)
-        for a, b in PairLabel.objects.filter(
-            source=PairLabel.SOURCE_HUMAN, pid_a__in=ids, pid_b__in=ids
-        ).values_list("pid_a", "pid_b")
-    }
-    return labeled | set(skip)
+#: Candidate winners of the build in rank order, with their PRODUCT members. The ordered
+#: index ``winners_v2_cand_rank_idx`` (migration 0019) lets the LIMIT stop the walk early.
+_CANDIDATES = """
+    FROM winners_v2 w
+    JOIN clusters_v2 c ON c.cluster_id = w.cluster_id AND c.build_version = %s
+    JOIN cluster_membership_v2 m ON m.cluster_id = w.cluster_id AND m.level = 'PRODUCT'
+    JOIN products pm ON pm.product_id = m.product_id
+"""
 
 
-def winner_pairs(ot: OptionalTables, build: str | None, limit: int, skip) -> tuple[list[dict], str]:
-    if not build:
-        return [], "none"
-    winners, member_of = _winner_members(build)
-    if not member_of:
-        return [], "none"
-    titles = {w.cluster_id: w.cluster.canonical_title for w in winners}
-    priority = {w.cluster_id: i for i, w in enumerate(winners)}
-    pids = sorted(member_of)
-
-    # Intra-cluster cross-supplier pairs (does the merge hold?). Only active PRODUCT
-    # listings, like every other queue: memberships may still hold listings that were
-    # deactivated or reclassified after clustering (review H-126).
-    supplier = dict(
-        Product.objects.filter(product_id__in=pids, is_active=True, listing_kind="PRODUCT")
-        .values_list("product_id", "supplier_id")
-    )
-    by_cluster: dict[int, list[int]] = {}
-    for pid, cid in member_of.items():
-        if pid in supplier:
-            by_cluster.setdefault(cid, []).append(pid)
-    intra_keys = []
-    for cid in sorted(by_cluster, key=lambda c: priority.get(c, 1e9)):
-        for a, b in combinations(sorted(by_cluster[cid]), 2):
-            if supplier[a] is not None and supplier[b] is not None and supplier[a] != supplier[b]:
-                intra_keys.append((pair_key(a, b), cid))
-    excluded = _labeled_or_skipped({k for k, _ in intra_keys}, skip)
-    intra = [
-        {"pid_a": k[0], "pid_b": k[1], "origin": "clusters_v2:intra", "relation": "intra_cluster",
-         "winner_cluster_id": cid, "winner_cluster_title": titles.get(cid)}
-        for k, cid in intra_keys
-        if k not in excluded
-    ]
-
-    # Neighbours outside the cluster (missed duplicates?).
-    member_arr = [pids, [member_of[p] for p in pids]]
-    if ot.has("candidate_pairs", "pid_a", "pid_b") and ot.has_rows("candidate_pairs"):
-        source = "candidate_pairs"
-        rows = fetch_dicts(
-            f"""
-            WITH m AS (SELECT * FROM unnest(%s::bigint[], %s::bigint[]) AS m(pid, cid))
-            SELECT cp.pid_a, cp.pid_b, COALESCE(ma.cid, mb.cid) AS cid, {ot.strength_expr('cp')} AS strength
-            FROM candidate_pairs cp
-            JOIN products pa ON pa.product_id = cp.pid_a
-            JOIN products pb ON pb.product_id = cp.pid_b
-            LEFT JOIN m ma ON ma.pid = cp.pid_a
-            LEFT JOIN m mb ON mb.pid = cp.pid_b
-            WHERE (cp.pid_a = ANY(%s) OR cp.pid_b = ANY(%s))
-              AND ma.cid IS DISTINCT FROM mb.cid
-              AND pa.supplier_id IS DISTINCT FROM pb.supplier_id
-              AND {_sellable('pa')} AND {_sellable('pb')}
-              AND {_not_labeled('cp.pid_a', 'cp.pid_b')}
-              AND {_not_skipped('cp.pid_a', 'cp.pid_b')}
-            ORDER BY strength DESC, cp.pid_a, cp.pid_b
-            LIMIT %s
-            """,
-            [*member_arr, pids, pids, *_skip_params(skip), limit],
+def _outside_sql(ot: OptionalTables, source: str, filters: str) -> tuple[str, int]:
+    """SQL of the outside-neighbour queue and how many ``build`` params its lateral takes."""
+    if source == "pair_decisions":
+        bands = ", ".join(f"'{b}'" for b in PENDING_BANDS)
+        side = (
+            "SELECT d.pid_a, d.pid_b, d.{other} AS other, d.judge_priority, d.fused, d.band "
+            "FROM pair_decisions d "
+            "WHERE d.{me} = m.product_id AND d.build_version = %s AND d.band IN ({bands}) AND NOT d.same_supplier"
         )
-        origin = "candidate_pairs:winner_neighbor"
+        lateral = (side.format(me="pid_a", other="pid_b", bands=bands) + " UNION ALL "
+                   + side.format(me="pid_b", other="pid_a", bands=bands))
+        order = "x.judge_priority ASC NULLS LAST, x.fused DESC NULLS LAST"
+        n_build = 2
+    else:  # candidate_pairs without decisions for this build
+        cols = ot.columns("candidate_pairs")
+        worth = [f"COALESCE(cp.visual_cos, 0) >= {FALLBACK_VISUAL_MIN}"] if "visual_cos" in cols else []
+        if "title_cos_minilm" in cols:
+            worth.append(f"COALESCE(cp.title_cos_minilm, 0) >= {FALLBACK_TITLE_MIN}")
+        if "title_core_equal" in cols:
+            worth.append("cp.title_core_equal")
+        side = (
+            "SELECT cp.pid_a, cp.pid_b, cp.{other} AS other, NULL::varchar AS judge_priority, "
+            f"{ot.strength_expr('cp')} AS fused, NULL::varchar AS band "
+            "FROM candidate_pairs cp "
+            f"WHERE cp.{{me}} = m.product_id AND ({' OR '.join(worth) or 'TRUE'})"
+        )
+        lateral = side.format(me="pid_a", other="pid_b") + " UNION ALL " + side.format(me="pid_b", other="pid_a")
+        order = "x.fused DESC NULLS LAST"
+        n_build = 0
+    sql = f"""
+        SELECT w.rank, w.cluster_id AS cid, c.canonical_title AS title, x.pid_a, x.pid_b,
+               x.judge_priority, x.fused, x.band
+        {_CANDIDATES}
+        CROSS JOIN LATERAL ({lateral}) x
+        JOIN products po ON po.product_id = x.other
+        LEFT JOIN cluster_membership_v2 mo
+               ON mo.product_id = x.other AND mo.level = 'PRODUCT' AND mo.build_version = %s
+        WHERE w.build_version = %s AND w.is_candidate
+          AND mo.cluster_id IS DISTINCT FROM w.cluster_id
+          AND pm.supplier_id IS DISTINCT FROM po.supplier_id
+          AND {_sellable('pm')} AND {_sellable('po')}
+          AND {filters.format(a='x.pid_a', b='x.pid_b')}
+        ORDER BY w.rank ASC NULLS LAST, {order}, x.pid_a, x.pid_b
+        LIMIT %s
+    """
+    return sql, n_build
+
+
+def _intra_sql(has_pd: bool, filters: str) -> str:
+    """Cross-supplier pairs inside candidate clusters, weakest link first (does the merge hold?)."""
+    fused = "d.fused" if has_pd else "NULL::float"
+    join_pd = (
+        "LEFT JOIN pair_decisions d ON d.pid_a = LEAST(m.product_id, m2.product_id) "
+        "AND d.pid_b = GREATEST(m.product_id, m2.product_id) AND d.build_version = %s"
+        if has_pd else ""
+    )
+    return f"""
+        SELECT w.rank, w.cluster_id AS cid, c.canonical_title AS title,
+               LEAST(m.product_id, m2.product_id) AS pid_a, GREATEST(m.product_id, m2.product_id) AS pid_b,
+               NULL::varchar AS judge_priority, {fused} AS fused, NULL::varchar AS band
+        {_CANDIDATES}
+        JOIN cluster_membership_v2 m2
+          ON m2.cluster_id = w.cluster_id AND m2.level = 'PRODUCT' AND m2.product_id > m.product_id
+        JOIN products p2 ON p2.product_id = m2.product_id
+        {join_pd}
+        WHERE w.build_version = %s AND w.is_candidate AND w.n_suppliers >= 2
+          AND pm.supplier_id IS NOT NULL AND p2.supplier_id IS NOT NULL AND pm.supplier_id <> p2.supplier_id
+          AND {_sellable('pm')} AND {_sellable('p2')}
+          AND {filters.format(a='m.product_id', b='m2.product_id')}
+        ORDER BY w.rank ASC NULLS LAST, {fused} ASC NULLS FIRST, 4, 5
+        LIMIT %s
+    """
+
+
+def _title_core_outside_sql(filters: str) -> str:
+    """Fallback without candidate pairs: same ``title_core`` from another supplier, outside the cluster."""
+    return f"""
+        SELECT w.rank, w.cluster_id AS cid, c.canonical_title AS title,
+               LEAST(m.product_id, o.product_id) AS pid_a, GREATEST(m.product_id, o.product_id) AS pid_b,
+               NULL::varchar AS judge_priority, NULL::float AS fused, NULL::varchar AS band
+        {_CANDIDATES}
+        JOIN products o ON o.title_core = pm.title_core AND o.product_id <> pm.product_id
+        LEFT JOIN cluster_membership_v2 mo
+               ON mo.product_id = o.product_id AND mo.level = 'PRODUCT' AND mo.build_version = %s
+        WHERE w.build_version = %s AND w.is_candidate
+          AND pm.title_core IS NOT NULL AND pm.title_core <> ''
+          AND o.supplier_id IS DISTINCT FROM pm.supplier_id
+          AND mo.cluster_id IS DISTINCT FROM w.cluster_id
+          AND {_sellable('pm')} AND {_sellable('o')}
+          AND {filters.format(a='m.product_id', b='o.product_id')}
+        ORDER BY w.rank ASC NULLS LAST, 4, 5
+        LIMIT %s
+    """
+
+
+def _dedupe(rows: list[dict]) -> list[dict]:
+    """A pair between two candidates comes once per side: keep the better-ranked one."""
+    seen: set[tuple[int, int]] = set()
+    out = []
+    for r in rows:
+        k = pair_key(r["pid_a"], r["pid_b"])
+        if k not in seen:
+            seen.add(k)
+            out.append(r)
+    return out
+
+
+def winner_pairs(
+    ot: OptionalTables, build: str | None, limit: int, skip, *, include_judged: bool = False
+) -> tuple[list[dict], str, dict]:
+    """Pairs that touch the **candidate** winners of ``build`` (``is_candidate``), best rank first.
+
+    * *outside neighbours* (possible missed duplicates, the expensive error): pending pairs
+      (``pair_decisions`` GRAY / ACCEPT across suppliers, or the D-041 edges on
+      ``candidate_pairs`` when the build has no decisions) from a member to a product of
+      another cluster, ordered by the candidate's rank, then the pair's priority for the
+      judge (``judge_priority``) and ``fused``;
+    * *intra-cluster* cross-supplier pairs of candidates with 2 suppliers (does the merge
+      hold?), by rank, weakest link first.
+
+    Skips HUMAN-labelled and ``?skip=`` pairs, pairs whose main photo is a placeholder
+    (``image_duplicates.generic_main_image_products``) and, unless ``include_judged``,
+    pairs with a confident judge verdict. Returns ``(pairs, source, info)``.
+    """
+    info = {"include_judged": include_judged, "excluded_generic_products": 0}
+    if not build or not WinnerV2.objects.filter(build_version=build, is_candidate=True).exists():
+        return [], "none", info
+    if ot.has("candidate_pairs", "pid_a", "pid_b") and ot.has_rows("candidate_pairs"):
+        source = "pair_decisions" if _decisions_ready(ot, build) else "candidate_pairs"
     else:
         source = "title_core"
-        rows = fetch_dicts(
-            f"""
-            SELECT LEAST(m.pid, o.product_id) AS pid_a, GREATEST(m.pid, o.product_id) AS pid_b, m.cid
-            FROM unnest(%s::bigint[], %s::bigint[]) AS m(pid, cid)
-            JOIN products p ON p.product_id = m.pid
-            JOIN products o ON o.title_core = p.title_core AND o.product_id <> p.product_id
-            WHERE p.title_core IS NOT NULL AND p.title_core <> ''
-              AND o.supplier_id IS DISTINCT FROM p.supplier_id
-              AND o.product_id <> ALL(%s)
-              AND {_sellable('o')}
-              AND {_not_labeled('m.pid', 'o.product_id')}
-              AND {_not_skipped('m.pid', 'o.product_id')}
-            ORDER BY m.pid, o.product_id
-            LIMIT %s
-            """,
-            [*member_arr, pids, *_skip_params(skip), limit],
+    has_pd = ot.has("pair_decisions", "pid_a", "pid_b", "fused", "build_version")
+    # Each filter placeholder pair "%s" in order: skip (2 arrays), generic photos (2 arrays).
+    filters = " AND ".join(
+        [_not_labeled("{a}", "{b}"), _not_skipped("{a}", "{b}"), _not_generic("{a}", "{b}")]
+        + ([] if include_judged else [_not_judged(ot, "{a}", "{b}")])
+    )
+    fetch = limit + 20  # headroom for the photo filter and the pairs seen from both sides
+    generic: set[int] = set()
+    checked: set[int] = set()
+    outside: list[dict] = []
+    intra: list[dict] = []
+    for _ in range(GENERIC_ROUNDS):
+        fparams = [*_skip_params(skip), sorted(generic), sorted(generic)]
+        if source == "title_core":
+            outside = fetch_dicts(_title_core_outside_sql(filters), [build, build, build, *fparams, fetch], jit=False)
+        else:
+            sql, n_build = _outside_sql(ot, source, filters)
+            outside = fetch_dicts(sql, [build, *([build] * n_build), build, build, *fparams, fetch], jit=False)
+        intra = fetch_dicts(
+            _intra_sql(has_pd, filters), [build, *([build] if has_pd else []), build, *fparams, fetch], jit=False
         )
-        origin = "products:title_core_neighbor"
-    outside = [
-        {"pid_a": r["pid_a"], "pid_b": r["pid_b"], "origin": origin, "relation": "outside_neighbor",
-         "winner_cluster_id": r["cid"], "winner_cluster_title": titles.get(r["cid"])}
-        for r in rows
-    ]
+        pids = {p for r in outside + intra for p in (r["pid_a"], r["pid_b"])} - checked
+        checked |= pids
+        found = generic_main_image_products(pids)
+        if not found:
+            break
+        generic |= found
+    if generic:
+        outside = [r for r in outside if r["pid_a"] not in generic and r["pid_b"] not in generic]
+        intra = [r for r in intra if r["pid_a"] not in generic and r["pid_b"] not in generic]
+    info["excluded_generic_products"] = len(generic)
 
-    n_intra = min(len(intra), max(limit // 4, limit - len(outside)))
-    mixed = outside[: limit - n_intra] + intra[:n_intra]
-    return mixed, source
+    def as_pairs(rows: list[dict], origin: str, relation: str) -> list[dict]:
+        return [
+            {"pid_a": r["pid_a"], "pid_b": r["pid_b"], "origin": origin, "relation": relation,
+             "winner_cluster_id": r["cid"], "winner_cluster_title": r["title"], "winner_rank": r["rank"],
+             "winner_is_candidate": True, "band": r["band"], "judge_priority": r["judge_priority"],
+             "fused": to_float(r["fused"])}
+            for r in _dedupe(rows)
+        ]
+
+    origin = {"pair_decisions": "pair_decisions:winner_neighbor",
+              "candidate_pairs": "candidate_pairs:winner_neighbor",
+              "title_core": "products:title_core_neighbor"}[source]
+    outside_p = as_pairs(outside, origin, "outside_neighbor")
+    intra_p = as_pairs(intra, "clusters_v2:intra", "intra_cluster")
+    n_intra = min(len(intra_p), max(limit // 4, limit - len(outside_p)))
+    mixed = _dedupe(outside_p[: limit - n_intra] + intra_p[:n_intra])
+    return mixed, source, info
 
 
 # ── enrichment ────────────────────────────────────────────────────────────────
@@ -309,7 +423,12 @@ def enrich_pairs(ot: OptionalTables, raw: list[dict], build: str | None) -> list
                     "same_cluster": ca is not None and ca == cb,
                     "winner_cluster_id": p.get("winner_cluster_id"),
                     "winner_cluster_title": p.get("winner_cluster_title"),
+                    "winner_rank": p.get("winner_rank"),
+                    "winner_is_candidate": p.get("winner_is_candidate"),
                     "relation": p.get("relation"),
+                    "band": p.get("band"),
+                    "judge_priority": p.get("judge_priority"),
+                    "fused": p.get("fused"),
                 },
             }
         )
@@ -374,11 +493,13 @@ class ReviewPairsView(APIView):
         has_cp = ot.has("candidate_pairs", "pid_a", "pid_b") and ot.has_rows("candidate_pairs")
         note = None
 
+        winners_info = None
         if strategy == "winners":
-            raw, source = winner_pairs(ot, build, limit, skip)
-            fallback = source != "candidate_pairs"
+            include_judged = (params.get("include_judged") or "").strip().lower() in ("1", "true", "yes")
+            raw, source, winners_info = winner_pairs(ot, build, limit, skip, include_judged=include_judged)
+            fallback = source not in ("pair_decisions", "candidate_pairs")
             if source == "none":
-                note = "No hay ganadores en el build seleccionado."
+                note = "No hay ganadores candidatos en el build seleccionado."
         elif strategy == "gray" and has_cp and ot.has("candidate_pairs", "visual_cos"):
             raw, source, fallback = gray_pairs(limit, skip, band), "candidate_pairs", False
         elif strategy == "random" and has_cp:
@@ -403,6 +524,7 @@ class ReviewPairsView(APIView):
                     "pair_judgments": bool(ot.columns("pair_judgments")),
                 },
                 "note": note,
+                "winners": winners_info,
                 "pairs": ReviewPairSerializer(pairs, many=True).data,
             }
         )

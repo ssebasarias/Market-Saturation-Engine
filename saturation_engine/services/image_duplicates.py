@@ -501,3 +501,89 @@ def free_positive_pairs(max_hamming: int = DEFAULT_MAX_HAMMING, **kwargs) -> lis
     kwargs.setdefault("exclude_low_information", True)
     kwargs.setdefault("exclude_generic", True)
     return find_cross_supplier_duplicates(max_hamming, **kwargs)
+
+
+# ─────────────────── placeholder main images (review queue, H-152) ───────────────────
+
+#: Dropi's "private listing" banner is uploaded as ``…PRIVADO.png`` (H-152).
+PLACEHOLDER_URL_SUFFIX = "privado.png"
+#: A main image under 3 KB is an icon or a blank frame, not a product photo.
+PLACEHOLDER_MAX_BYTES = 3000
+
+
+def generic_main_image_products(
+    product_ids: Iterable[int],
+    *,
+    min_products: int = GENERIC_MIN_PRODUCTS,
+    max_title_coherence: float = GENERIC_MAX_TITLE_COHERENCE,
+    max_bytes: int = PLACEHOLDER_MAX_BYTES,
+) -> set[int]:
+    """The subset of ``product_ids`` whose **main** photo is generic or a placeholder.
+
+    A cheap, index-backed variant of :func:`find_generic_images` for request
+    time (two queries for the given products, no pass over every hash): only
+    *exact* pHash matches (Hamming 0) are grouped, which is how Dropi's banners
+    are reused (the same file uploaded again). A main image counts as generic when
+
+    * its pHash is shared by ``min_products`` or more products whose titles are
+      incoherent (:func:`title_coherence` below ``max_title_coherence``), the
+      same rule as :func:`find_generic_images`;
+    * the file is smaller than ``max_bytes``; or
+    * its URL ends in ``PRIVADO.png`` (``products.url_image_s3`` or the first
+      ``product_images`` row).
+
+    The main photo is ``product_images`` ordered by ``is_main DESC, position``.
+    Returns an empty set when ``image_hashes`` / ``product_images`` are missing.
+    """
+    from django.db import connection
+
+    ids = sorted({int(p) for p in product_ids})
+    if not ids:
+        return set()
+    with connection.cursor() as cur:
+        cur.execute("SELECT to_regclass('image_hashes') IS NOT NULL AND to_regclass('product_images') IS NOT NULL")
+        if not cur.fetchone()[0]:
+            return set()
+        cur.execute(
+            """
+            SELECT p.product_id, p.url_image_s3, mi.url, mi.phash, mi.bytes
+            FROM products p
+            LEFT JOIN LATERAL (
+                SELECT pi.url, ih.phash, ih.bytes
+                FROM product_images pi
+                LEFT JOIN image_hashes ih ON ih.image_id = pi.id AND ih.status = 'OK'
+                WHERE pi.product_id = p.product_id
+                ORDER BY pi.is_main DESC, pi.position
+                LIMIT 1
+            ) mi ON TRUE
+            WHERE p.product_id = ANY(%s)
+            """,
+            [ids],
+        )
+        main = cur.fetchall()
+        out: set[int] = set()
+        by_hash: dict[str, list[int]] = {}
+        for pid, url_s3, url, phash, nbytes in main:
+            urls = ((url_s3 or "").strip().lower(), (url or "").strip().lower())
+            if any(u.endswith(PLACEHOLDER_URL_SUFFIX) for u in urls) or (nbytes is not None and nbytes < max_bytes):
+                out.add(int(pid))
+            elif phash:
+                by_hash.setdefault(phash, []).append(int(pid))
+        if by_hash:
+            cur.execute(
+                """
+                SELECT ih.phash, ih.product_id, p.title
+                FROM image_hashes ih JOIN products p ON p.product_id = ih.product_id
+                WHERE ih.status = 'OK' AND ih.phash = ANY(%s)
+                """,
+                [sorted(by_hash)],
+            )
+            groups: dict[str, dict[int, str]] = {}
+            for phash, pid, title in cur.fetchall():
+                groups.setdefault(phash, {})[int(pid)] = title or ""
+            for phash, titles in groups.items():
+                if len(titles) >= min_products and (
+                    title_coherence([titles[p] for p in sorted(titles)]) < max_title_coherence
+                ):
+                    out.update(by_hash.get(phash, []))
+    return out

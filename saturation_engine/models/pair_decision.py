@@ -79,6 +79,16 @@ class PairDecision(models.Model):
         ]
         indexes = [
             models.Index(fields=["build_version", "band"], name="pair_dec_build_band_idx"),
+            # Pending pairs (GRAY / ACCEPT across suppliers) of one product: the winners review
+            # queue walks the candidates in rank order and looks them up by pid (H-150, D-150).
+            models.Index(
+                fields=["pid_a", "build_version"], name="pair_dec_pend_a_idx",
+                condition=Q(band__in=["GRAY", "ACCEPT"], same_supplier=False),
+            ),
+            models.Index(
+                fields=["pid_b", "build_version"], name="pair_dec_pend_b_idx",
+                condition=Q(band__in=["GRAY", "ACCEPT"], same_supplier=False),
+            ),
         ]
 
     def __str__(self) -> str:  # pragma: no cover - trivial
