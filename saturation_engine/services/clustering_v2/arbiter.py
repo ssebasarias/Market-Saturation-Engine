@@ -31,7 +31,7 @@ from typing import Callable, Iterator, Mapping, Protocol
 
 import numpy as np
 
-from .bands import GRAY, Decisions, JudgeOutcome, PairTable, SAME_RELATIONS
+from .bands import GRAY, Decisions, JudgeOutcome, PairTable, SAME_RELATIONS, verdict_band
 from .config import ARBITER_V1
 
 log = logging.getLogger(__name__)
@@ -78,7 +78,7 @@ def cluster_supplier_table(labels: np.ndarray, suppliers: np.ndarray, sellable: 
 
 def prioritize_gray(d: Decisions, pt: PairTable, node_of_pid: Callable[[np.ndarray], np.ndarray],
                     labels: np.ndarray, node_suppliers: np.ndarray, sellable: np.ndarray | None = None,
-                    low_max: int = 2) -> GrayQueue:
+                    low_max: int = 2, gain_first: bool = True) -> GrayQueue:
     """Order the cross-supplier GRAY pairs by impact on winner status."""
     n = len(pt)
     prio = np.full(n, None, dtype=object)
@@ -114,7 +114,7 @@ def prioritize_gray(d: Decisions, pt: PairTable, node_of_pid: Callable[[np.ndarr
     side[gray] = tside
     fused = np.nan_to_num(d.fused[gray], nan=0.0)
     key_class = np.where(is_a, 0, 1)
-    key_gain = np.where(g, 0, 1)
+    key_gain = np.where(g, 0, 1) if gain_first else np.zeros(len(gray), dtype=np.int64)
     order = gray[np.lexsort((gray, -fused, key_gain, key_class))]
     counts = {"a": int(is_a.sum()), "b": int((~is_a).sum()), "a_gain": int((is_a & g).sum()),
               "same_cluster": int(same_cluster.sum())}
@@ -132,16 +132,21 @@ class Batch:
 
 
 def plan_batches(q: GrayQueue, pt: PairTable, max_per_prompt: int = 8,
-                 skip: set | None = None) -> Iterator[Batch]:
-    """Group the queue into (target, <= max_per_prompt candidates) batches, lazily."""
+                 skip: set | None = None, classes: tuple | list | None = None) -> Iterator[Batch]:
+    """Group the queue into (target, <= max_per_prompt candidates) batches, lazily.
+
+    ``classes`` restricts the queue (D-015: only class "a").
+    """
     skip = set(skip or ())
+    allowed = set(classes) if classes else None
     incident: dict[int, list[int]] = defaultdict(list)
-    for k in q.order.tolist():  # already in priority order
+    order = [k for k in q.order.tolist() if allowed is None or q.prio[k] in allowed]
+    for k in order:  # already in priority order
         incident[int(pt.pid_a[k])].append(k)
         incident[int(pt.pid_b[k])].append(k)
     cursor: dict[int, int] = defaultdict(int)
     done = set(skip)
-    for k in q.order.tolist():
+    for k in order:
         if k in done:
             continue
         pa, pb = int(pt.pid_a[k]), int(pt.pid_b[k])
@@ -185,14 +190,14 @@ def outcome_from_verdict(v) -> JudgeOutcome:
     return JudgeOutcome(
         relation=v.relation, confidence=float(v.confidence or 0.0), model=v.model, mode=v.mode,
         relation_raw=v.relation_raw, guard=v.guard, cached=bool(v.cached), latency_s=v.latency_s,
-        error=v.error, json_ok=bool(v.json_ok),
+        error=v.error, json_ok=bool(v.json_ok), prompt_version=getattr(v, "prompt_version", None),
     )
 
 
 class PairJudgeBackend:
     """Adapter over ``saturation_engine.services.pair_judge`` (feat/pair-judge)."""
 
-    def __init__(self, text_model: str, vision_model: str):
+    def __init__(self, text_model: str, vision_model: str, listwise: str | bool = "auto"):
         try:
             from saturation_engine.services import ollama_llm, pair_judge  # noqa: F401
         except Exception as exc:  # ImportError, or the model/migration is missing
@@ -201,6 +206,14 @@ class PairJudgeBackend:
         self._errors = (ollama_llm.OllamaError,)
         self.text_model = text_model
         self.vision_model = vision_model
+        self.prompt_version = getattr(pair_judge, "PROMPT_VERSION", None)
+        self.listwise_prompt_version = getattr(pair_judge, "LISTWISE_PROMPT_VERSION", None)
+        if listwise == "auto":
+            # the listwise prompt must be of the same generation as the pair prompt
+            # (pj-v1 / pjl-v1); if pj-v2 lands without a pjl-v2, judge pair by pair
+            self.supports_listwise = _prompt_gen(self.prompt_version) == _prompt_gen(self.listwise_prompt_version)
+        else:
+            self.supports_listwise = bool(listwise)
 
     def listwise(self, target: int, candidates: list[int]) -> list[JudgeOutcome]:
         try:
@@ -218,8 +231,13 @@ class PairJudgeBackend:
         return outcome_from_verdict(v)
 
 
+def _prompt_gen(version: str | None) -> str:
+    """'pj-v1' -> 'v1', 'pjl-v1' -> 'v1'."""
+    return (version or "").rsplit("-", 1)[-1]
+
+
 def make_backend(cfg: Mapping = ARBITER_V1) -> PairJudgeBackend:
-    return PairJudgeBackend(cfg["text_model"], cfg["vision_model"])
+    return PairJudgeBackend(cfg["text_model"], cfg["vision_model"], cfg.get("listwise", "auto"))
 
 
 # =============================================================================
@@ -228,16 +246,22 @@ def make_backend(cfg: Mapping = ARBITER_V1) -> PairJudgeBackend:
 _MODE_RANK = {"vision": 0, "text": 1, "listwise": 2}
 
 
-def best_cached(rows: list[dict]) -> dict[tuple[int, int], JudgeOutcome]:
-    """Pick one verdict per pair: vision > text > listwise, then the most recent."""
+def best_cached(rows: list[dict], trusted_models: list | tuple | None = None,
+                allow_vision: bool = True) -> dict[tuple[int, int], JudgeOutcome]:
+    """One verdict per pair among trusted models: vision > text > listwise, then the most recent."""
     best: dict[tuple[int, int], tuple] = {}
+    trusted = set(trusted_models) if trusted_models else None
     for r in rows:
+        if trusted is not None and r["model"] not in trusted:
+            continue
+        if r["mode"] == "vision" and not allow_vision:
+            continue
         key = (int(r["pid_a"]), int(r["pid_b"]))
         ev = r.get("evidence") or {}
         out = JudgeOutcome(
             relation=r["relation"], confidence=float(r["confidence"]), model=r["model"], mode=r["mode"],
             relation_raw=ev.get("relacion_modelo") or r["relation"], guard=ev.get("regla"), cached=True,
-            latency_s=r.get("latency_s"),
+            latency_s=r.get("latency_s"), prompt_version=r.get("prompt_version"),
         )
         rank = (_MODE_RANK.get(r["mode"], 9), -(r.get("created_ts") or 0.0))
         if key not in best or rank < best[key][0]:
@@ -246,8 +270,8 @@ def best_cached(rows: list[dict]) -> dict[tuple[int, int], JudgeOutcome]:
 
 
 def usable_cached(out: JudgeOutcome, cfg: Mapping = ARBITER_V1) -> bool:
-    """A cached verdict is final only if decisive, confident and not self-contradictory."""
-    return out.decisive and not out.guarded and out.confidence >= cfg["escalate_conf_below"]
+    """A cached verdict is final only if the verdict policy maps it to ACCEPT or REJECT."""
+    return verdict_band(out, cfg)[0] != GRAY
 
 
 # =============================================================================
@@ -345,14 +369,24 @@ def run_arbiter(
         if max_pairs is not None:
             items = items[: max(0, max_pairs - st.n_text_pairs)]
         cands = [c for _, c in items]
+        listwise = getattr(backend, "supports_listwise", True) and len(cands) > 1
         t_call = clock()
+        outs: list[JudgeOutcome] = []
         try:
-            if len(cands) == 1:
-                outs = [backend.pair(batch.target, cands[0], "text")]
-                st.n_text_single += 1
-            else:
+            if listwise:
                 outs = backend.listwise(batch.target, cands)
                 st.n_text_listwise += len(cands)
+            else:
+                for c in cands:
+                    if outs and clock() >= text_deadline:
+                        break
+                    t_one = clock()
+                    o = backend.pair(batch.target, c, "text")
+                    if not o.cached:
+                        st.text_call_s.append(clock() - t_one)
+                        st.text_pair_s.append(clock() - t_one)
+                    outs.append(o)
+                    st.n_text_single += 1
             consecutive = 0
         except JudgeUnavailable as exc:
             consecutive += 1
@@ -361,10 +395,11 @@ def run_arbiter(
             if consecutive >= cfg.get("max_consecutive_failures", 3):
                 st.stopped = "unavailable"
                 break
-            continue
+            if not outs:
+                continue
+        items = items[: len(outs)]
         dt = clock() - t_call
-        live = [o for o in outs if not o.cached]
-        if live:
+        if listwise and any(not o.cached for o in outs):
             st.text_call_s.append(dt)
             st.text_pair_s.append(dt / len(outs))
         st.n_batches += 1

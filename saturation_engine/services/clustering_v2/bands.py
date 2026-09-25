@@ -57,10 +57,13 @@ class PairTable:
     price_ratio: np.ndarray
     phash_min_hamming: np.ndarray  # float64 (NaN = NULL)
     source: np.ndarray = None  # "cp" (candidate_pairs) | "label" (human label only)
+    price_lo: np.ndarray = None  # float64: the lower of the two sale prices (NaN = unknown)
 
     def __post_init__(self):
         if self.source is None:
             self.source = np.full(len(self.pid_a), "cp", dtype=object)
+        if self.price_lo is None:
+            self.price_lo = np.full(len(self.pid_a), np.nan)
 
     def __len__(self) -> int:
         return len(self.pid_a)
@@ -93,6 +96,7 @@ class PairTable:
             token_jaccard=f("token_jaccard"), price_ratio=f("price_ratio"),
             phash_min_hamming=f("phash_min_hamming"),
             source=np.array([r.get("source", "cp") for r in rows], dtype=object),
+            price_lo=f("price_lo"),
         )
 
     def take(self, idx) -> "PairTable":
@@ -141,6 +145,7 @@ class JudgeOutcome:
     latency_s: float | None = None
     error: str | None = None
     json_ok: bool = True
+    prompt_version: str | None = None
 
     @property
     def decisive(self) -> bool:
@@ -172,12 +177,13 @@ class Decisions:
     judge_model: np.ndarray = None
     judge_mode: np.ndarray = None
     judge_cached: np.ndarray = None
+    judge_prompt_version: np.ndarray = None
     cfg: dict = field(default_factory=dict)
 
     def __post_init__(self):
         n = len(self.band)
         for name in ("judge_priority", "judge_relation", "judge_relation_raw", "judge_model", "judge_mode",
-                     "judge_cached"):
+                     "judge_cached", "judge_prompt_version"):
             if getattr(self, name) is None:
                 setattr(self, name, np.full(n, None, dtype=object))
         if self.judge_confidence is None:
@@ -236,8 +242,10 @@ def classify_pairs(pt: PairTable, cfg: Mapping = BANDS_V1,
 
     # 1) same supplier: variants / calibration pairs, never a competitor match
     assign(same, SAME_SUPPLIER, "SAME_SUPPLIER")
-    # 2) price gap veto (x4) unless the cleaned titles are identical
-    assign(_lt(pt.price_ratio, cfg["price_ratio_min"]) & ~tce, REJECT, "PRICE_GAP")
+    # 2) price gap (x4) unless the cleaned titles are identical; placeholder prices
+    #    (< price_floor COP, e.g. $1 or $46) say nothing about the product (H-038)
+    placeholder = _lt(pt.price_lo, cfg.get("price_floor", 0.0))
+    assign(_lt(pt.price_ratio, cfg["price_ratio_min"]) & ~tce & ~placeholder, REJECT, "PRICE_GAP")
     # 3) accept rules (most explainable evidence first for the join method)
     band_lo = _ge(v, cfg["gray_visual_min"])
     title_ok = _ge(t, cfg["title_accept"])
@@ -318,12 +326,41 @@ def recompute_weights(d: Decisions) -> None:
     d.veto = (d.band == REJECT) & np.isin(d.reason, list(veto_reasons)) if veto_reasons else np.zeros(len(d), bool)
 
 
-def apply_verdicts(d: Decisions, verdicts: Mapping[int, JudgeOutcome]) -> Counter:
+#: verdict -> band policy (orchestrator D-015 after the judge benchmark)
+VERDICT_POLICY_D015 = {
+    "accept_relations": ["SAME", "VARIANT"],
+    "reject_relations": ["DIFFERENT_MODEL"],
+    "reject_min_confidence": 0.8,
+}
+
+
+def verdict_band(v: JudgeOutcome, policy: Mapping = VERDICT_POLICY_D015) -> tuple[str, str]:
+    """(band, reason) a verdict implies for a GRAY pair.
+
+    SAME/VARIANT -> ACCEPT; a *confident* DIFFERENT_MODEL (>= 0.8) -> REJECT (veto); any
+    other "different" (DIFFERENT, low-confidence or guard-downgraded DIFFERENT_MODEL) and
+    UNSURE stay GRAY: with prompt pj-v1 the judge leans to "different" (H-090…H-099), and
+    a false "different" fabricates a false winner (H-018).
+    """
+    if not v.json_ok:
+        return GRAY, "JUDGE_FAILED"
+    if v.relation in set(policy.get("accept_relations", SAME_RELATIONS)):
+        return ACCEPT, "JUDGE_SAME"
+    if (v.relation in set(policy.get("reject_relations", DIFFERENT_RELATIONS))
+            and v.confidence >= float(policy.get("reject_min_confidence", 0.0))):
+        return REJECT, "JUDGE_DIFFERENT"
+    if v.relation in DIFFERENT_RELATIONS:
+        return GRAY, "JUDGE_WEAK_DIFFERENT"
+    return GRAY, "JUDGE_UNSURE"
+
+
+def apply_verdicts(d: Decisions, verdicts: Mapping[int, JudgeOutcome],
+                   policy: Mapping | None = None) -> Counter:
     """Fold judge verdicts into the decisions (only GRAY pairs change band).
 
-    SAME/VARIANT -> ACCEPT (JUDGE_TEXT / JUDGE_VISION); DIFFERENT/DIFFERENT_MODEL ->
-    REJECT with veto; UNSURE / failed -> stays GRAY (reason JUDGE_UNSURE).
+    See ``verdict_band`` for the mapping; the verdict itself is always recorded.
     """
+    policy = VERDICT_POLICY_D015 if policy is None else policy
     changes: Counter = Counter()
     for k, v in verdicts.items():
         d.judge_relation[k] = v.relation
@@ -332,22 +369,20 @@ def apply_verdicts(d: Decisions, verdicts: Mapping[int, JudgeOutcome]) -> Counte
         d.judge_model[k] = v.model
         d.judge_mode[k] = v.mode
         d.judge_cached[k] = v.cached
+        d.judge_prompt_version[k] = v.prompt_version
         if d.band[k] != GRAY:
             changes["not_gray"] += 1
             continue
-        if not v.json_ok:
-            d.reason[k] = "JUDGE_FAILED"
-            changes["failed"] += 1
-        elif v.relation in SAME_RELATIONS:
-            d.band[k], d.reason[k] = ACCEPT, "JUDGE_SAME"
+        band, reason = verdict_band(v, policy)
+        d.band[k], d.reason[k] = band, reason
+        if band == ACCEPT:
             d.join_method[k] = J_JUDGE_VISION if v.mode == "vision" else J_JUDGE_TEXT
             changes["accept"] += 1
-        elif v.relation in DIFFERENT_RELATIONS:
-            d.band[k], d.reason[k], d.join_method[k] = REJECT, "JUDGE_DIFFERENT", None
+        elif band == REJECT:
+            d.join_method[k] = None
             changes["reject"] += 1
         else:
-            d.reason[k] = "JUDGE_UNSURE"
-            changes["unsure"] += 1
+            changes[reason.lower().replace("judge_", "")] += 1
     recompute_weights(d)
     return changes
 

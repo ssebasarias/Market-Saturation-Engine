@@ -194,7 +194,7 @@ def test_apply_verdicts():
     })
     assert (d.band[0], d.reason[0], d.join_method[0]) == ("ACCEPT", "JUDGE_SAME", "JUDGE_TEXT")
     assert d.weight[0] == pytest.approx(0.90)
-    assert (d.band[1], d.reason[1], bool(d.veto[1])) == ("REJECT", "JUDGE_DIFFERENT", True)
+    assert (d.band[1], d.reason[1], bool(d.veto[1])) == ("REJECT", "JUDGE_DIFFERENT", True)  # >= 0.8
     assert (d.band[2], d.reason[2]) == ("GRAY", "JUDGE_UNSURE")
     assert (d.band[3], d.join_method[3]) == ("ACCEPT", "JUDGE_VISION")
     assert d.judge_model[3] == "qwen2.5vl:7b"
@@ -212,3 +212,36 @@ def test_band_counts():
     assert counts["band"] == {"ACCEPT": 1, "REJECT": 1, "SAME_SUPPLIER": 1}
     assert counts["cross_supplier_band"] == {"ACCEPT": 1, "REJECT": 1}
     assert counts["reason"]["VISUAL_HIGH"] == 1
+
+
+@pytest.mark.parametrize(
+    "rel, conf, band, reason",
+    [
+        ("SAME", 0.3, "ACCEPT", "JUDGE_SAME"),
+        ("VARIANT", 0.9, "ACCEPT", "JUDGE_SAME"),
+        ("DIFFERENT_MODEL", 0.8, "REJECT", "JUDGE_DIFFERENT"),
+        ("DIFFERENT_MODEL", 0.79, "GRAY", "JUDGE_WEAK_DIFFERENT"),
+        ("DIFFERENT", 0.95, "GRAY", "JUDGE_WEAK_DIFFERENT"),
+        ("UNSURE", 0.5, "GRAY", "JUDGE_UNSURE"),
+    ],
+)
+def test_verdict_policy_d015(rel, conf, band, reason):
+    assert b.verdict_band(b.JudgeOutcome(rel, conf, "qwen3:8b", "text")) == (band, reason)
+
+
+def test_failed_verdict_stays_gray():
+    out = b.JudgeOutcome("UNSURE", 0.0, "qwen3:8b", "text", json_ok=False)
+    assert b.verdict_band(out) == ("GRAY", "JUDGE_FAILED")
+
+
+def test_prompt_version_recorded():
+    d = b.classify_pairs(_pt(_row(visual_cos=0.9, title_cos_minilm=0.5)))
+    b.apply_verdicts(d, {0: b.JudgeOutcome("SAME", 0.9, "qwen3:8b", "listwise", prompt_version="pjl-v1")})
+    assert d.judge_prompt_version[0] == "pjl-v1"
+
+
+def test_placeholder_price_skips_price_gap():
+    band, reason, _ = _one(visual_cos=0.99, title_cos_minilm=0.9, price_ratio=0.001, price_lo=46.0)
+    assert band == "ACCEPT"
+    band, reason, _ = _one(visual_cos=0.99, title_cos_minilm=0.9, price_ratio=0.1, price_lo=5000.0)
+    assert (band, reason) == ("REJECT", "PRICE_GAP")

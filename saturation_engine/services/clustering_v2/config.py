@@ -32,6 +32,7 @@ BANDS_V1: dict = {
     "reject_visual_below": 0.783,  # visual < 0.783 ...
     "reject_title_below": 0.95,  # ... and title < 0.95
     "price_ratio_min": 0.25,  # min/max price < 0.25 (x4 gap) unless title_core equal
+    "price_floor": 1000.0,  # a pair whose lower price is < 1,000 COP (placeholder) skips the price rule
     # no visual: title below this is REJECT, between it and the text-only accept is GRAY
     "no_visual_gray_title_min": 0.867,
     # --- edge weights in the clustering graph --------------------------------
@@ -75,19 +76,30 @@ FAMILY_V1: dict = {
     "min_children_without_concept": 2,  # a FAMILY row needs >= 2 PRODUCT clusters or a concept
 }
 
-#: Judge in the gray zone (D-066, D-067).
+#: Judge in the gray zone (D-066, D-067; orchestrator rules D-015 after the judge benchmark).
 ARBITER_V1: dict = {
     "version": "arbiter-v1",
-    "text_model": "gemma3:4b",
+    # D-015: qwen3:8b text (think=false) is the only gray-zone judge; gemma3:4b never decides
+    "text_model": "qwen3:8b",
     "vision_model": "qwen2.5vl:7b",
-    "max_per_prompt": 8,  # listwise
+    "vision": False,  # D-015 (4): vision escalation off by default (pj-v1 vision did not discriminate)
+    "listwise": "auto",  # listwise only when the listwise prompt matches the pair prompt generation
+    "max_per_prompt": 8,
+    # verdict -> band (D-015 (2)): SAME/VARIANT -> ACCEPT; DIFFERENT_MODEL with confidence
+    # >= 0.8 -> REJECT (veto); any other "different" or UNSURE stays GRAY
+    "accept_relations": ["SAME", "VARIANT"],
+    "reject_relations": ["DIFFERENT_MODEL"],
+    "reject_min_confidence": 0.8,
+    # cached verdicts of other runs are reused only from these models (gemma3:4b excluded)
+    "trusted_models": ["qwen3:8b"],
+    # D-015 (3): only pairs that touch a PRODUCT cluster with <= 2 suppliers, by fused desc
+    "judge_classes": ["a"],
+    "gain_first": False,
     "escalate_conf_below": 0.6,
-    "escalate_on_guard": True,  # SAME/VARIANT downgraded by the consistency guard -> escalate
-    "vision": True,
-    "budget_minutes": 60.0,
+    "escalate_on_guard": True,
+    "budget_minutes": 45.0,
     "max_pairs": None,
     "max_consecutive_failures": 3,
-    "priority_classes": ["a", "b"],
 }
 
 

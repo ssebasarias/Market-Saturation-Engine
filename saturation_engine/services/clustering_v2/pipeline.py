@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import logging
 import time
+from collections import Counter
 from dataclasses import dataclass, field
 from typing import Callable
 
@@ -23,10 +24,10 @@ log = logging.getLogger(__name__)
 class BuildOptions:
     build_version: str
     use_judge: bool = True
-    judge_budget_minutes: float = 60.0
+    judge_budget_minutes: float = 45.0
     judge_max_pairs: int | None = None
     judge_cache_only: bool = False
-    vision: bool = True
+    vision: bool = False
     vision_share: float = 0.35
     cut: float | None = None
     limit_products: int | None = None
@@ -95,6 +96,11 @@ def run_build(opts: BuildOptions, progress: Callable[[str], None] | None = None,
     say(f"[carga] etiquetas humanas: {len(labels_h)}")
 
     # 2) bands -------------------------------------------------------------------------------
+    na, nb = cat.node_of(pt.pid_a), cat.node_of(pt.pid_b)
+    pa = np.where(na >= 0, cat.price[np.clip(na, 0, None)], np.nan) if len(cat) else np.full(len(pt), np.nan)
+    pb = np.where(nb >= 0, cat.price[np.clip(nb, 0, None)], np.nan) if len(cat) else np.full(len(pt), np.nan)
+    with np.errstate(invalid="ignore"):
+        pt.price_lo = np.fmin(pa, pb)
     d = bd.classify_pairs(pt, opts.bands_cfg, human_labels=labels_h or None)
     bands0 = bd.band_counts(d)
     say(f"[bandas] {bands0['cross_supplier_band']} (entre proveedores); {mark('bands')} s")
@@ -103,7 +109,11 @@ def run_build(opts: BuildOptions, progress: Callable[[str], None] | None = None,
     # 3) cached verdicts (judge runs only; the --no-judge baseline stays pure)
     if opts.use_judge:
         rows = data.load_judgment_rows()
-        best = arb.best_cached(rows)
+        acfg = opts.arbiter_cfg
+        trusted = list(acfg.get("trusted_models") or [acfg["text_model"]])
+        if acfg.get("vision") and acfg["vision_model"] not in trusted:
+            trusted.append(acfg["vision_model"])
+        best = arb.best_cached(rows, trusted_models=trusted, allow_vision=bool(acfg.get("vision")))
         idx = pt.index()
         cached = {}
         for key, out in best.items():
@@ -111,15 +121,17 @@ def run_build(opts: BuildOptions, progress: Callable[[str], None] | None = None,
             if k is not None and d.band[k] == bd.GRAY and not d.same_supplier[k] and arb.usable_cached(out,
                                                                                                    opts.arbiter_cfg):
                 cached[k] = out
-        ch = bd.apply_verdicts(d, cached)
+        ch = bd.apply_verdicts(d, cached, policy=acfg)
         judge_info["cache_rows"] = len(rows)
+        judge_info["cache_trusted_models"] = trusted
         judge_info["cache_applied"] = dict(ch)
         say(f"[juez] caché pair_judgments: {len(rows)} filas, aplicadas a {len(cached)} pares grises {dict(ch)}")
 
     # 4) first pass (ACCEPT-only) -> priorities --------------------------------------------------
     g = Graph.build(cat, pt)
     part1 = cluster_products(cat, pt, d, g, opts.cluster_cfg)
-    q = arb.prioritize_gray(d, pt, cat.node_of, part1.labels, cat.suppliers, cat.sellable)
+    q = arb.prioritize_gray(d, pt, cat.node_of, part1.labels, cat.suppliers, cat.sellable,
+                            gain_first=bool(opts.arbiter_cfg.get("gain_first", False)))
     d.judge_priority[:] = q.prio
     nsup1 = arb.cluster_supplier_table(part1.labels, cat.suppliers, cat.sellable)[0]
     first = {
@@ -128,7 +140,7 @@ def run_build(opts: BuildOptions, progress: Callable[[str], None] | None = None,
         "gray_queue": q.counts,
         "partition": part1.diag,
     }
-    say(f"[1.a pasada] {first['n_clusters']:,} clústeres, {first['clusters_le2']:,} con ≤2 proveedores; "
+    say(f"[1.a pasada] {first['n_clusters']:,} clústeres, {first['clusters_le2']:,} con <=2 proveedores; "
         f"cola gris {q.counts}; {mark('first_pass')} s")
 
     # 5) live judge ----------------------------------------------------------------------------
@@ -140,17 +152,25 @@ def run_build(opts: BuildOptions, progress: Callable[[str], None] | None = None,
             judge_info["unavailable"] = str(exc)
             say(f"[juez] NO disponible ({exc}); se sigue en modo --no-judge")
         if be is not None:
-            batches = arb.plan_batches(q, pt, max_per_prompt=int(opts.arbiter_cfg["max_per_prompt"]))
+            judge_info["prompt_version"] = getattr(be, "prompt_version", None)
+            judge_info["listwise_prompt_version"] = getattr(be, "listwise_prompt_version", None)
+            judge_info["listwise"] = bool(getattr(be, "supports_listwise", True))
+            judge_info["text_model"] = be.text_model
+            say(f"[juez] modelo {be.text_model}, prompt {judge_info['prompt_version']} / "
+                f"lista {judge_info['listwise_prompt_version']} (listwise={judge_info['listwise']}), "
+                f"visión={'sí' if opts.vision else 'no'}, clases {opts.arbiter_cfg.get('judge_classes')}")
+            batches = arb.plan_batches(q, pt, max_per_prompt=int(opts.arbiter_cfg["max_per_prompt"]),
+                                       classes=opts.arbiter_cfg.get("judge_classes"))
             verdicts, st = arb.run_arbiter(
                 batches, be, cfg=opts.arbiter_cfg, budget_s=opts.judge_budget_minutes * 60.0,
                 max_pairs=opts.judge_max_pairs, vision_share=opts.vision_share if opts.vision else 0.0,
                 progress=say,
             )
-            ch = bd.apply_verdicts(d, verdicts)
+            ch = bd.apply_verdicts(d, verdicts, policy=opts.arbiter_cfg)
             judge_info["live"] = st.as_dict()
             judge_info["live_changes"] = dict(ch)
             judge_info["live_by_class"] = {
-                c: dict(__import__("collections").Counter(
+                c: dict(Counter(
                     ("accept" if d.band[k] == bd.ACCEPT else "reject" if d.band[k] == bd.REJECT else "gray")
                     for k in verdicts if q.prio[k] == c))
                 for c in ("a", "b")

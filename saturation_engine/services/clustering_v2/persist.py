@@ -61,7 +61,8 @@ def delete_build(build_version: str) -> dict:
 _PD_COLS = (
     "pid_a", "pid_b", "supplier_a", "supplier_b", "same_supplier", "band", "band_initial", "reason", "fused",
     "no_visual", "edge_weight", "join_method", "veto", "judge_priority", "judge_relation", "judge_relation_raw",
-    "judge_confidence", "judge_model", "judge_mode", "judge_cached", "build_version", "created_at",
+    "judge_confidence", "judge_model", "judge_mode", "judge_cached", "judge_prompt_version", "build_version",
+    "created_at",
 )
 
 
@@ -70,13 +71,14 @@ def _iter_decisions(pt: PairTable, d: Decisions, build_version: str, now):
             d.same_supplier.tolist(), d.band.tolist(), d.band_initial.tolist(), d.reason.tolist(),
             d.fused.tolist(), d.no_visual.tolist(), d.weight.tolist(), d.join_method.tolist(), d.veto.tolist(),
             d.judge_priority.tolist(), d.judge_relation.tolist(), d.judge_relation_raw.tolist(),
-            d.judge_confidence.tolist(), d.judge_model.tolist(), d.judge_mode.tolist(), d.judge_cached.tolist()]
+            d.judge_confidence.tolist(), d.judge_model.tolist(), d.judge_mode.tolist(), d.judge_cached.tolist(),
+            d.judge_prompt_version.tolist()]
     for (pa, pb, sa, sb, same, band, band0, reason, fused, nov, w, jm, veto, prio, rel, rel_raw, jc, jmod,
-         jmode, jcached) in zip(*cols):
+         jmode, jcached, jpv) in zip(*cols):
         yield (
             pa, pb, None if sa < 0 else sa, None if sb < 0 else sb, bool(same), band, band0, reason,
             _f(fused), bool(nov), _f(w) if w > 0 else None, jm, bool(veto), prio, rel, rel_raw, _f(jc), jmod,
-            jmode, jcached, build_version, now,
+            jmode, jcached, jpv, build_version, now,
         )
 
 

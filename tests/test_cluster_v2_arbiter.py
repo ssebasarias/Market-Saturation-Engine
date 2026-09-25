@@ -7,6 +7,7 @@ import pytest
 
 from saturation_engine.services.clustering_v2 import arbiter as ar
 from saturation_engine.services.clustering_v2 import bands as b
+from saturation_engine.services.clustering_v2.config import ARBITER_V1, merged
 
 
 def _table(rows):
@@ -145,7 +146,7 @@ def test_run_arbiter_listwise_and_escalation():
 
     backend._o = _o
     batches = ar.plan_batches(q, pt, max_per_prompt=8)
-    verdicts, st = ar.run_arbiter(batches, backend, budget_s=100.0)
+    verdicts, st = ar.run_arbiter(batches, backend, budget_s=100.0, cfg=merged(ARBITER_V1, vision=True))
     assert verdicts[0].relation == "SAME"
     assert verdicts[1].relation == "VARIANT" and verdicts[1].mode == "vision"
     assert verdicts[2].relation == "DIFFERENT" and verdicts[2].mode == "vision"
@@ -154,8 +155,10 @@ def test_run_arbiter_listwise_and_escalation():
     modes = [c[0] for c in backend.calls]
     assert modes.index("vision") > max(i for i, m in enumerate(modes) if m in ("listwise", "text"))
     changes = b.apply_verdicts(d, verdicts)
-    assert changes["accept"] == 2 and changes["reject"] == 1
+    # D-015: a plain DIFFERENT (even confident) does not reject -> stays GRAY
+    assert changes["accept"] == 2 and changes["reject"] == 0 and changes["weak_different"] == 1
     assert d.join_method[1] == "JUDGE_VISION"
+    assert d.band[2] == "GRAY" and d.reason[2] == "JUDGE_WEAK_DIFFERENT"
 
 
 def test_run_arbiter_respects_budget():
@@ -244,3 +247,44 @@ def test_no_gain_pairs_come_after_gain_pairs():
     q = ar.prioritize_gray(d, pt, node_of, labels, node_sup)
     assert q.prio[0] is None
     assert q.order.tolist() == [1, 2]
+
+
+def test_default_config_has_no_vision_and_no_gemma():
+    assert ARBITER_V1["vision"] is False
+    assert ARBITER_V1["text_model"] == "qwen3:8b"
+    assert "gemma3:4b" not in ARBITER_V1["trusted_models"]
+
+
+def test_default_run_does_not_escalate():
+    pt, d, q = _setup_simple()
+    backend = FakeBackend(text={(1, 2): ("UNSURE", 0.3)})
+    verdicts, st = ar.run_arbiter(ar.plan_batches(q, pt), backend, budget_s=100.0)
+    assert st.n_vision == 0 and all(c[0] != "vision" for c in backend.calls)
+
+
+def test_plan_batches_class_filter():
+    pids, node_of = _node_map([1, 2, 3, 4, 5, 6])
+    labels = np.array([0, 0, 0, 1, 1, 1])  # two 3-supplier clusters -> all pairs class b
+    node_sup = np.array([1, 2, 3, 4, 5, 6])
+    pt = _table([_gray(1, 4, 1, 4), _gray(2, 5, 2, 5)])
+    d = b.classify_pairs(pt)
+    q = ar.prioritize_gray(d, pt, node_of, labels, node_sup)
+    assert list(ar.plan_batches(q, pt, classes=["a"])) == []
+    assert len(list(ar.plan_batches(q, pt, classes=["a", "b"]))) == 2
+
+
+def test_pair_by_pair_when_listwise_unsupported():
+    pt, d, q = _setup_simple()
+    backend = FakeBackend()
+    backend.supports_listwise = False
+    verdicts, st = ar.run_arbiter(ar.plan_batches(q, pt), backend, budget_s=100.0)
+    assert all(c[0] == "text" for c in backend.calls)
+    assert st.n_text_single == 3 and len(verdicts) == 3
+
+
+def test_best_cached_filters_untrusted_models():
+    rows = [{"pid_a": 1, "pid_b": 2, "relation": "SAME", "confidence": 0.9, "model": "gemma3:4b",
+             "mode": "text", "created_ts": 1.0, "prompt_version": "pj-v1"}]
+    assert ar.best_cached(rows, trusted_models=["qwen3:8b"]) == {}
+    got = ar.best_cached(rows, trusted_models=["gemma3:4b"])
+    assert got[(1, 2)].prompt_version == "pj-v1"
