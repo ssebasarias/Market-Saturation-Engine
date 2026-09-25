@@ -82,6 +82,9 @@ ARBITER_V1: dict = {
     # D-015: qwen3:8b text (think=false) is the only gray-zone judge; gemma3:4b never decides
     "text_model": "qwen3:8b",
     "vision_model": "qwen2.5vl:7b",
+    # D-017: the prioritised pass over <= 2-supplier clusters uses prompt pj-v2 (doubt -> UNSURE,
+    # DIFFERENT needs a concrete conflict, receives visual cosine / pHash as data); pair mode
+    "prompt_version": "pj-v2",
     "vision": False,  # D-015 (4): vision escalation off by default (pj-v1 vision did not discriminate)
     "listwise": "auto",  # listwise only when the listwise prompt matches the pair prompt generation
     "max_per_prompt": 8,
@@ -92,8 +95,10 @@ ARBITER_V1: dict = {
     "accept_relations": ["SAME", "VARIANT"],
     "reject_relations": ["DIFFERENT_MODEL"],
     "reject_min_confidence": 0.8,
+    "reject_requires_conflict": True,  # pj-v2 verdicts must name a concrete conflict to reject
     # cached verdicts of other runs are reused only from these models (gemma3:4b excluded)
     "trusted_models": ["qwen3:8b"],
+    "trusted_prompt_versions": ["pj-v2"],  # cached verdicts of the biased pj-v1 are not reused (D-015)
     # D-015 (3): only pairs that touch a PRODUCT cluster with <= 2 suppliers, by fused desc
     "judge_classes": ["a"],
     "gain_first": False,

@@ -113,7 +113,8 @@ def run_build(opts: BuildOptions, progress: Callable[[str], None] | None = None,
         trusted = list(acfg.get("trusted_models") or [acfg["text_model"]])
         if acfg.get("vision") and acfg["vision_model"] not in trusted:
             trusted.append(acfg["vision_model"])
-        best = arb.best_cached(rows, trusted_models=trusted, allow_vision=bool(acfg.get("vision")))
+        best = arb.best_cached(rows, trusted_models=trusted, allow_vision=bool(acfg.get("vision")),
+                               trusted_prompts=acfg.get("trusted_prompt_versions"))
         idx = pt.index()
         cached = {}
         for key, out in best.items():
@@ -124,6 +125,7 @@ def run_build(opts: BuildOptions, progress: Callable[[str], None] | None = None,
         ch = bd.apply_verdicts(d, cached, policy=acfg)
         judge_info["cache_rows"] = len(rows)
         judge_info["cache_trusted_models"] = trusted
+        judge_info["cache_trusted_prompts"] = acfg.get("trusted_prompt_versions")
         judge_info["cache_applied"] = dict(ch)
         say(f"[juez] caché pair_judgments: {len(rows)} filas, aplicadas a {len(cached)} pares grises {dict(ch)}")
 
@@ -161,10 +163,16 @@ def run_build(opts: BuildOptions, progress: Callable[[str], None] | None = None,
                 f"visión={'sí' if opts.vision else 'no'}, clases {opts.arbiter_cfg.get('judge_classes')}")
             batches = arb.plan_batches(q, pt, max_per_prompt=int(opts.arbiter_cfg["max_per_prompt"]),
                                        classes=opts.arbiter_cfg.get("judge_classes"))
+            def signals_of(k: int) -> dict:
+                # pj-v2 receives the signals already in candidate_pairs (title Jaccard: computed by the judge)
+                v, h = pt.visual_cos[k], pt.phash_min_hamming[k]
+                return {"visual_cos": None if np.isnan(v) else round(float(v), 4),
+                        "phash_min": None if np.isnan(h) else int(h)}
+
             verdicts, st = arb.run_arbiter(
                 batches, be, cfg=opts.arbiter_cfg, budget_s=opts.judge_budget_minutes * 60.0,
                 max_pairs=opts.judge_max_pairs, vision_share=opts.vision_share if opts.vision else 0.0,
-                progress=say,
+                progress=say, signals_of=signals_of,
             )
             ch = bd.apply_verdicts(d, verdicts, policy=opts.arbiter_cfg)
             judge_info["live"] = st.as_dict()

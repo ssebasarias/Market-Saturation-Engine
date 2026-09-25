@@ -146,6 +146,7 @@ class JudgeOutcome:
     error: str | None = None
     json_ok: bool = True
     prompt_version: str | None = None
+    conflict: str | None = None  # pj-v2: the concrete difference behind a DIFFERENT_* (None = not asked)
 
     @property
     def decisive(self) -> bool:
@@ -346,8 +347,9 @@ def verdict_band(v: JudgeOutcome, policy: Mapping = VERDICT_POLICY_D015) -> tupl
         return GRAY, "JUDGE_FAILED"
     if v.relation in set(policy.get("accept_relations", SAME_RELATIONS)):
         return ACCEPT, "JUDGE_SAME"
+    concrete = not (policy.get("reject_requires_conflict") and v.conflict is not None and not v.conflict.strip())
     if (v.relation in set(policy.get("reject_relations", DIFFERENT_RELATIONS))
-            and v.confidence >= float(policy.get("reject_min_confidence", 0.0))):
+            and v.confidence >= float(policy.get("reject_min_confidence", 0.0)) and concrete):
         return REJECT, "JUDGE_DIFFERENT"
     if v.relation in DIFFERENT_RELATIONS:
         return GRAY, "JUDGE_WEAK_DIFFERENT"

@@ -306,9 +306,35 @@ def test_backend_passes_listwise_token_budget(monkeypatch):
         return [V(c) for c in candidates]
 
     monkeypatch.setattr(pair_judge, "judge_listwise", fake_listwise)
-    be = ar.make_backend(merged(ARBITER_V1))
+    be = ar.make_backend(merged(ARBITER_V1, prompt_version="pj-v1"))
     outs = be.listwise(1, [2, 3, 4])
     assert [o.relation for o in outs] == ["SAME"] * 3
     assert seen["model"] == "qwen3:8b"
     assert seen["num_predict"] == 300 + 230 * 3
     assert be.supports_listwise  # pj-v1 / pjl-v1
+
+
+def test_backend_pj_v2_is_pairwise_with_signals(monkeypatch):
+    from saturation_engine.services import pair_judge
+
+    seen = {}
+
+    class V:
+        relation, confidence, model, mode = "DIFFERENT_MODEL", 0.9, "qwen3:8b", "text"
+        relation_raw, guard, cached, latency_s, error, json_ok = "DIFFERENT_MODEL", None, False, 1.0, None, True
+        prompt_version, conflict = "pj-v2", ""
+
+    def fake_pair(a, b, mode="text", model=None, **kw):
+        seen.update(kw, model=model)
+        return V()
+
+    monkeypatch.setattr(pair_judge, "judge_pair", fake_pair)
+    be = ar.make_backend(ARBITER_V1)  # default: pj-v2 (D-017)
+    assert not be.supports_listwise  # pjl-v1 is another generation
+    out = be.pair(1, 2, "text", signals={"visual_cos": 0.91, "phash_min": 3})
+    assert seen["prompt_version"] == "pj-v2" and seen["signals"]["phash_min"] == 3
+    # DIFFERENT_MODEL 0.9 without a concrete conflict does not reject
+    assert out.conflict == "" and b.verdict_band(out, ARBITER_V1) == ("GRAY", "JUDGE_WEAK_DIFFERENT")
+    V.conflict = "otra capacidad: 1 L frente a 5 L"
+    out = be.pair(1, 2, "text")
+    assert b.verdict_band(out, ARBITER_V1) == ("REJECT", "JUDGE_DIFFERENT")

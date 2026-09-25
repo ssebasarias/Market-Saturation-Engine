@@ -182,9 +182,10 @@ class FakeBackend:
         self.calls.append(("listwise", target, tuple(candidates)))
         return [self.pair(target, c, "text") for c in candidates]
 
-    def pair(self, a, b, mode):
+    def pair(self, a, b, mode, signals=None):
         self.calls.append((mode, a, b))
-        return bd.JudgeOutcome("SAME", 0.9, self.text_model, "text", prompt_version="pj-v1")
+        self.signals = signals
+        return bd.JudgeOutcome("SAME", 0.9, self.text_model, "text", prompt_version="pj-v2", conflict="")
 
 
 @pytest.mark.django_db
@@ -203,7 +204,9 @@ def test_judge_accept_merges_gray_pair_and_persists_verdict(world):
     persist.persist_build("t4", res.catalog, res.pairs, res.decisions, res.clusters, res.families)
     p = PairDecision.objects.get(build_version="t4", pid_a=9, pid_b=10)
     assert (p.band, p.band_initial, p.reason, p.join_method) == ("ACCEPT", "GRAY", "JUDGE_SAME", "JUDGE_TEXT")
-    assert p.judge_model == "qwen3:8b" and p.judge_prompt_version == "pj-v1"
+    assert p.judge_model == "qwen3:8b" and p.judge_prompt_version == "pj-v2"
+    # pj-v2 receives the candidate_pairs signals
+    assert backend.signals == {"visual_cos": 0.9, "phash_min": None}
     check = persist.consistency_check("t4")
     assert check["n_suppliers_mismatches"] == 0
     assert check["product_memberships"] == check["distinct_products"] == 11
@@ -214,7 +217,10 @@ def test_cached_judgment_used_and_human_label_veto(world):
     from saturation_engine.models import PairJudgment, PairLabel
 
     # a trusted cached verdict (qwen3:8b) accepts 9-10; a gemma verdict is ignored
-    PairJudgment.objects.create(pid_a=9, pid_b=10, mode="text", model="qwen3:8b", prompt_version="pj-v1",
+    PairJudgment.objects.create(pid_a=9, pid_b=10, mode="text", model="qwen3:8b", prompt_version="pj-v2",
+                                same_product=True, confidence=0.9, relation="SAME")
+    # a pj-v1 verdict (biased prompt) is not reused even from qwen3:8b
+    PairJudgment.objects.create(pid_a=6, pid_b=8, mode="text", model="qwen3:8b", prompt_version="pj-v1",
                                 same_product=True, confidence=0.9, relation="SAME")
     PairJudgment.objects.create(pid_a=9, pid_b=10, mode="listwise", model="gemma3:4b", prompt_version="pjl-v1",
                                 same_product=False, confidence=0.9, relation="DIFFERENT_MODEL")
@@ -226,7 +232,7 @@ def test_cached_judgment_used_and_human_label_veto(world):
     n1, n2, n9, n10 = res.catalog.node_of([1, 2, 9, 10])
     assert lab[n9] == lab[n10]
     assert lab[n1] != lab[n2]
-    assert res.summary["judge"]["cache_applied"]["accept"] == 1
+    assert res.summary["judge"]["cache_applied"] == {"accept": 1}
     k = res.pairs.index()[(1, 2)]
     assert res.decisions.reason[k] == "HUMAN_DIFFERENT" and res.decisions.veto[k]
 

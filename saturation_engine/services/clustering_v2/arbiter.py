@@ -191,14 +191,24 @@ def outcome_from_verdict(v) -> JudgeOutcome:
         relation=v.relation, confidence=float(v.confidence or 0.0), model=v.model, mode=v.mode,
         relation_raw=v.relation_raw, guard=v.guard, cached=bool(v.cached), latency_s=v.latency_s,
         error=v.error, json_ok=bool(v.json_ok), prompt_version=getattr(v, "prompt_version", None),
+        conflict=_conflict_of(v),
     )
+
+
+def _conflict_of(v) -> str | None:
+    """pj-v2 verdicts carry ``conflict`` (possibly empty); pj-v1 ones never asked for it (None)."""
+    pv = getattr(v, "prompt_version", None) or ""
+    if not str(pv).startswith("pj-v2"):
+        return None
+    return str(getattr(v, "conflict", "") or "")
 
 
 class PairJudgeBackend:
     """Adapter over ``saturation_engine.services.pair_judge`` (feat/pair-judge)."""
 
     def __init__(self, text_model: str, vision_model: str, listwise: str | bool = "auto",
-                 listwise_tokens: tuple[int, int] = (300, 230), listwise_timeout: float = 420.0):
+                 listwise_tokens: tuple[int, int] = (300, 230), listwise_timeout: float = 420.0,
+                 prompt_version: str | None = None):
         try:
             from saturation_engine.services import ollama_llm, pair_judge  # noqa: F401
         except Exception as exc:  # ImportError, or the model/migration is missing
@@ -211,7 +221,13 @@ class PairJudgeBackend:
         # truncates the JSON of 5+ candidates -> every verdict of the batch fails (D-066)
         self.listwise_tokens = listwise_tokens
         self.listwise_timeout = listwise_timeout
-        self.prompt_version = getattr(pair_judge, "PROMPT_VERSION", None)
+        known = getattr(pair_judge, "PROMPT_VERSIONS", (getattr(pair_judge, "PROMPT_VERSION", None),))
+        if prompt_version and prompt_version not in known:
+            log.warning("prompt %s no existe en pair_judge %s; se usa %s", prompt_version, known,
+                        getattr(pair_judge, "PROMPT_VERSION", None))
+            prompt_version = None
+        self.prompt_version = prompt_version or getattr(pair_judge, "PROMPT_VERSION", None)
+        self._pass_version = prompt_version is not None
         self.listwise_prompt_version = getattr(pair_judge, "LISTWISE_PROMPT_VERSION", None)
         if listwise == "auto":
             # the listwise prompt must be of the same generation as the pair prompt
@@ -229,10 +245,15 @@ class PairJudgeBackend:
             raise JudgeUnavailable(str(exc)) from exc
         return [outcome_from_verdict(v) for v in vs]
 
-    def pair(self, a: int, b: int, mode: str) -> JudgeOutcome:
+    def pair(self, a: int, b: int, mode: str, signals: dict | None = None) -> JudgeOutcome:
         model = self.vision_model if mode == "vision" else self.text_model
+        kw = {}
+        if self._pass_version:
+            kw["prompt_version"] = self.prompt_version
+            if signals is not None and str(self.prompt_version).startswith("pj-v2"):
+                kw["signals"] = signals
         try:
-            v = self._pj.judge_pair(a, b, mode=mode, model=model)
+            v = self._pj.judge_pair(a, b, mode=mode, model=model, **kw)
         except self._errors as exc:
             raise JudgeUnavailable(str(exc)) from exc
         return outcome_from_verdict(v)
@@ -245,7 +266,8 @@ def _prompt_gen(version: str | None) -> str:
 
 def make_backend(cfg: Mapping = ARBITER_V1) -> PairJudgeBackend:
     return PairJudgeBackend(cfg["text_model"], cfg["vision_model"], cfg.get("listwise", "auto"),
-                            listwise_tokens=tuple(cfg.get("listwise_num_predict", (300, 230))))
+                            listwise_tokens=tuple(cfg.get("listwise_num_predict", (300, 230))),
+                            prompt_version=cfg.get("prompt_version"))
 
 
 # =============================================================================
@@ -255,12 +277,16 @@ _MODE_RANK = {"vision": 0, "text": 1, "listwise": 2}
 
 
 def best_cached(rows: list[dict], trusted_models: list | tuple | None = None,
-                allow_vision: bool = True) -> dict[tuple[int, int], JudgeOutcome]:
-    """One verdict per pair among trusted models: vision > text > listwise, then the most recent."""
+                allow_vision: bool = True,
+                trusted_prompts: list | tuple | None = None) -> dict[tuple[int, int], JudgeOutcome]:
+    """One verdict per pair among trusted models / prompts: vision > text > listwise, then the most recent."""
     best: dict[tuple[int, int], tuple] = {}
     trusted = set(trusted_models) if trusted_models else None
+    prompts = set(trusted_prompts) if trusted_prompts else None
     for r in rows:
         if trusted is not None and r["model"] not in trusted:
+            continue
+        if prompts is not None and r.get("prompt_version") not in prompts:
             continue
         if r["mode"] == "vision" and not allow_vision:
             continue
@@ -270,6 +296,8 @@ def best_cached(rows: list[dict], trusted_models: list | tuple | None = None,
             relation=r["relation"], confidence=float(r["confidence"]), model=r["model"], mode=r["mode"],
             relation_raw=ev.get("relacion_modelo") or r["relation"], guard=ev.get("regla"), cached=True,
             latency_s=r.get("latency_s"), prompt_version=r.get("prompt_version"),
+            conflict=(str(ev.get("conflicto") or "") if str(r.get("prompt_version") or "").startswith("pj-v2")
+                      else None),
         )
         rank = (_MODE_RANK.get(r["mode"], 9), -(r.get("created_ts") or 0.0))
         if key not in best or rank < best[key][0]:
@@ -354,6 +382,7 @@ def run_arbiter(
     vision_share: float = 0.35,
     clock: Callable[[], float] = time.monotonic,
     progress: Callable[[str], None] | None = None,
+    signals_of: Callable[[int], dict] | None = None,
 ) -> tuple[dict[int, JudgeOutcome], ArbiterStats]:
     """Judge batches until the budget / pair cap runs out. Returns {pair index: outcome}."""
     st = ArbiterStats()
@@ -387,11 +416,12 @@ def run_arbiter(
                 outs = backend.listwise(batch.target, cands)
                 st.n_text_listwise += len(cands)
             else:
-                for c in cands:
+                for (k_pair, c) in items:
                     if outs and clock() >= text_deadline:
                         break
                     t_one = clock()
-                    o = backend.pair(batch.target, c, "text")
+                    sig = signals_of(k_pair) if signals_of is not None else None
+                    o = backend.pair(batch.target, c, "text", **({"signals": sig} if sig is not None else {}))
                     if not o.cached:
                         st.text_call_s.append(clock() - t_one)
                         st.text_pair_s.append(clock() - t_one)
