@@ -400,8 +400,22 @@ def knn_exact(X: np.ndarray, rows: np.ndarray, sup: np.ndarray, k: int, floor: f
     return out
 
 
+def knn_cache_key(D: dict, X: np.ndarray, rows: np.ndarray, floor) -> str:
+    """Fingerprint of everything the cached kNN depends on (revisión H-131).
+
+    The file used to be keyed only by ``D["tag"]`` ("full" / sample+seed): after
+    ``--refresh`` reloaded a changed snapshot, the old ``nbr/pi/pj/rows`` (row
+    positions of the *old* snapshot) were reused and pointed at other products.
+    """
+    h = hashlib.sha1()
+    for arr in (D["pid"], D["sup"], rows, X):
+        h.update(memoryview(np.ascontiguousarray(arr)).cast("B"))
+    h.update(f"{K}|{floor}".encode())
+    return h.hexdigest()[:12]
+
+
 def cached_knn(name: str, D: dict, X: np.ndarray, rows: np.ndarray, floor):
-    path = CACHE_DIR / f"knn_{name}_{D['tag']}.npz"
+    path = CACHE_DIR / f"knn_{name}_{D['tag']}_{knn_cache_key(D, X, rows, floor)}.npz"
     if path.exists():
         log(f"kNN {name} desde caché {path.name}")
         z = np.load(path)
