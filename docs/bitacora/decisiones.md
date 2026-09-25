@@ -380,3 +380,8 @@ Formato: **ID · Fecha · Título** → Contexto / Opciones / Decisión / Eviden
 - `pj-v1`: el prompt medido en este benchmark (regla de coherencia completa). Los veredictos en `pair_judgments` de mse_dev llevan esa versión.
 - `pj-v2` (D-083) cambia las reglas y la política de la regla de coherencia. Debe usar otra versión para que la caché no mezcle criterios.
 - **Estado:** propuesta.
+
+## D-015 · 2026-09-25 · Reglas de uso del juez mientras el prompt esté sesgado
+- **Contexto:** benchmark del juez (H-090…H-099): con `pj-v1` los tres modelos se inclinan a "distinto" y nunca emiten UNSURE; gemma3:4b acepta el 65 % de los negativos duros en crudo; qwen3:8b solo confirma el 60–70 % de los pares con título idéntico. Para detectar ganadores, un "distinto" falso fragmenta el clúster y fabrica un ganador falso (H-018).
+- **Decisión:** (1) único juez de zona gris: `qwen3:8b` texto; gemma3:4b nunca decide un match; visión desactivada por defecto. (2) SAME/VARIANT ⇒ ACCEPT; DIFFERENT_MODEL con confianza ≥ 0.8 ⇒ REJECT; cualquier otro "distinto" ⇒ sigue GRAY (no rechaza, no verifica). (3) Presupuesto de juez esta noche ≤ 45 min, solo pares que tocan clústeres con ≤2 proveedores. (4) El agente-juez implementa y mide `pj-v2` (duda → UNSURE, conflicto concreto obligatorio, señales numéricas como dato); si cumple ≥90 % "mismo" en título idéntico y ≤10 % en negativos duros, pasa a ser el prompt por defecto.
+- **Estado:** vigente.
