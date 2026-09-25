@@ -514,3 +514,8 @@ Formato: **ID · Fecha · Título** → Contexto / Opciones / Decisión / Eviden
   - o un modelo más grande o `qwen3-vl:8b`;
   - validar con la hoja de revisión humana.
 - **Estado:** vigente para el código (valor por defecto); el resto, propuesta.
+
+## D-017 · 2026-09-25 · `pj-v2` para verificar candidatos a ganador; `pj-v1` por defecto en el resto
+- **Contexto:** medición de `pj-v2` (D-088/D-089): 70 % "mismo" en títulos idénticos (vs 60 %), 10 % en negativos duros, 40 % en banda ≥0.95 (vs 20 %), UNSURE 3 %, +6.8 % de cómputo. No alcanza el objetivo del 90 %, pero para candidatos a ganador el recall pesa más.
+- **Decisión:** el clusterizador v2 llama al juez con `prompt_version="pj-v2"` (variable `JUDGE_PROMPT_VERSION`) en la pasada priorizada sobre clústeres con ≤2 proveedores; en cualquier otro uso queda `pj-v1`. Se mantiene D-015: un "distinto" sin conflicto concreto no rechaza. La verificación completa de ganadores requiere la hoja de revisión humana (pantalla "Revisión de pares") o un modelo mayor.
+- **Estado:** vigente.
