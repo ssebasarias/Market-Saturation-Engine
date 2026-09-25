@@ -41,6 +41,7 @@ from saturation_engine.models import WinnerV2  # noqa: E402
 from saturation_engine.services.winners_v2 import ranking as rk  # noqa: E402
 from saturation_engine.services.winners_v2.tester_export import link_url, mask_personal, md_url  # noqa: E402
 
+SIGNAL_CODES = {"variable": "Va", "verified_supplier": "Ve", "photos": "Fo", "stock": "St"}
 QUALITY_PRICE = 30000.0
 QUALITY_MARGIN = 0.40
 SAMPLE_SEED = 20260925
@@ -228,7 +229,7 @@ def top_table_v2(ranked, wins, feats, n) -> list[str]:
     top = sorted((r for r in ranked.values() if r.is_deliverable), key=lambda r: r.rank_v2)[:n]
     for r in top:
         f, o = feats[r.cluster_id], r.breakdown["order"]
-        sig = "".join(k[0].upper() if v else "·" for k, v in o["signals"].items())
+        sig = "".join(SIGNAL_CODES[k] if v else "··" for k, v in o["signals"].items())
         rows.append([r.rank_v2, title_of(f), cop(f.sale_price), cop(f.suggested_price), cop(f.margin_abs),
                      cop(f.margin_bounded), cell(f.margin_rel), f"{f.n_identities}/{f.n_accounts}",
                      cell(wins[r.cluster_id][2]), cop(f.stock_total), wins[r.cluster_id][3],
@@ -356,8 +357,8 @@ def main() -> int:
     L += ["## 5. Orden `winner_score_v2`", "",
           "`winner_score_v2 = banda + cubeta_margen / 10 + señales / 100 + fracción_margen / 10⁴` (lexicográfico, "
           "`docs/winners-v2.md` §12). Banda 5…1 = lfdr ≤ 0.01, 0.02, 0.05, 0.10, 0.20; cubeta 0…5 = margen acotado "
-          "≥ 5k, 10k, 20k, 40k, 80k COP; señales 0…4 = VARIABLE con ≥ 2 variaciones (V), proveedor verificado (V), "
-          "≥ 3 fotos (P), stock ≥ 100 (S). Empates: P(S ≤ 2), luego el `product_id` más antiguo.", ""]
+          "≥ 5k, 10k, 20k, 40k, 80k COP; señales 0…4 = VARIABLE con ≥ 2 variaciones (Va), proveedor verificado (Ve), "
+          "≥ 3 fotos (Fo), stock ≥ 100 (St). Empates: P(S ≤ 2), luego el `product_id` más antiguo.", ""]
     D = [r for r in ranked.values() if r.is_deliverable]
     for key, label in (("band", "banda"), ("margin_bucket", "cubeta de margen"), ("established", "señales")):
         c = Counter(r.breakdown["order"][key] for r in D)
@@ -375,8 +376,9 @@ def main() -> int:
           "lo excluyen (o «pasa»).", ""]
     L += top_table_v1(cands, wins, feats, ranked, args.top)
     L += [f"## 7. Top-{args.top} después (`rank_v2`, solo entregables)", "",
-          "«banda·cubeta·señales»: los tres niveles del orden y, en letras, las señales presentes (V variable, V "
-          "verificado, P fotos, S stock; «·» ausente).", ""]
+          "«banda·cubeta·señales»: los tres niveles del orden y, en letras, las señales presentes (Va VARIABLE con "
+          "≥ 2 variaciones, Ve proveedor "
+          "verificado, Fo ≥ 3 fotos, St stock ≥ 100; «··» ausente).", ""]
     L += top_table_v2(ranked, wins, feats, args.top)
     persisted = sum(1 for v in wins.values() if v[7] is not None)
     L += ["## 8. Columnas persistidas", ""]

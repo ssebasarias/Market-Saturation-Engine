@@ -1,4 +1,4 @@
-"""Exporta la lista de ganadores de un build para el dropshipper tester (D-236): ``ganadores.csv``, ``ganadores.md`` y
+"""Exporta la lista de ganadores de un build para el dropshipper tester (D-235): ``ganadores.csv``, ``ganadores.md`` y
 ``hoja-de-etiquetado.md``. Solo lectura.
 
     py scripts/export_winners_for_tester.py --build cv2.3 --top 100 --deliverable-only \

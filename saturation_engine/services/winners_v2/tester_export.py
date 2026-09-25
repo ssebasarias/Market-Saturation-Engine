@@ -1,4 +1,4 @@
-"""Rows of the winners list for the dropshipper tester (``scripts/export_winners_for_tester.py``, D-236).
+"""Rows of the winners list for the dropshipper tester (``scripts/export_winners_for_tester.py``, D-235).
 
 Pure helpers (slug, Dropi link, masking) + ``tester_rows`` that joins the persisted ``WinnerV2`` rows of a build with
 the value features of ``ranking.load_value_features``. Read-only.
