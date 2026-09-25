@@ -51,10 +51,35 @@ flowchart LR
 | **Concepto** | Ficha por LLM (dominio de uso de 25, tipo, función, usuario, variantes) para separar por **función** (peluche térmico ≠ peluche de juguete ≠ peluche para perro). | [concept-v2.md](docs/concept-v2.md) |
 | **Revisión humana** | Pantalla para etiquetar pares en segundos; las etiquetas entran al siguiente build como aristas o vetos y son la semilla del conjunto de evaluación. | [ui-v2.md](docs/ui-v2.md) |
 
-Resultados de la corrida de clustering y ganadores sobre los 26k: ver
-[evidencia de clustering](docs/evidencia/2026-09-25-cluster-v2.md) y
-[evidencia de ganadores](docs/evidencia/2026-09-25-winners-v2.md).
-<!-- RESULTADOS-CLUSTER-WINNERS -->
+### Resultados sobre los 26k listados
+
+**Clustering, build `cv2.1`** ([evidencia de clustering](docs/evidencia/2026-09-25-cluster-v2.md)):
+
+- De 701,545 pares entre proveedores, el 1.62 % se acepta, el 22.77 % queda en la zona gris y el 75.62 % se
+  rechaza (H-060).
+- 21,464 clústeres PRODUCT: 18,346 singletons, 2,583 con ≥ 2 proveedores y 649 con ≥ 3. Ningún clúster pasa de
+  13 listados; con las mismas aristas, las componentes conexas del v1 habrían formado un grupo de 215 que mezcla
+  cepillos, secadores, rizadores y planchas (H-062).
+- Tiers: UNIQUE 18,881 · LOW 1,934 · MEDIUM 621 · HIGH 28. El 88 % UNIQUE **no** son ganadores: son productos
+  cuyos posibles duplicados siguen en la zona gris (H-063).
+- El juez (qwen3:8b, `pj-v2`) juzgó 235 pares en 45 min: 16 aceptados y 78 rechazados con veto; 17 listados
+  cambiaron de tier (H-067). Juzgar toda la zona gris que toca candidatos costaría ≈ 477 h de GPU.
+
+**Ganadores, build `cv2.1`** ([evidencia de ganadores](docs/evidencia/2026-09-25-winners-v2.md), H-070):
+
+- La regla ingenua (≤ 2 proveedores) marcaría como ganador a 20,815 de 21,464 clústeres (97 %). El v2 deja
+  **13,427 candidatos** (α = 0.10, FDR bayesiana esperada 0.042) y descarta 7,388 (35.5 %): 7,008 porque tienen
+  parecidos sin resolver con un clúster que aportaría ≥ 2 proveedores, es decir, probables fragmentos de un
+  producto saturado.
+- Estado de los candidatos: 4,322 `VERIFIED` (con foto y todos sus parecidos de otros proveedores rechazados por
+  las bandas), 6,628 `PENDING` (parecidos sin juzgar; su P(S≤2) ya descuenta ese riesgo) y 2,477 `UNVERIFIED`
+  (sin foto). El juez marcó 3 clústeres `REJECTED`.
+- **Lectura correcta de la lista:** mide la saturación **dentro de los 26k listados scrapeados** (π = 1). Si la
+  foto cubriera solo una cuarta parte del catálogo de Dropi (π = 0.25, prior re-ajustado), no quedaría ningún
+  candidato (H-078). Lo accionable es el **orden** (`rank`): verificar con el juez los 1,000 primeros `PENDING`
+  cuesta 1,099 juicios, ≈ 3.5 h (H-079).
+- Un candidato es un producto con poca competencia de **proveedores**, no un producto que se venda: no hay señal
+  de demanda (H-075).
 
 Arquitectura completa: [docs/architecture-v2.md](docs/architecture-v2.md).
 
@@ -147,8 +172,8 @@ La API y la UI v1 (`/api/gold-mine/`, `/gold-mine`, `/lab`…) siguen funcionand
 | El juez devuelve JSON válido siempre (0 inválidos en 359 juicios) y su costo está medido | [benchmark del juez](docs/evidencia/2026-09-24-judge-benchmark.md), H-090, H-096 |
 | El extractor de concepto separa por función en la muestra (dominio correcto 87 % estricto / 93 % aceptable en 60 productos) | [concepto](docs/evidencia/2026-09-24-concept-v2.md), H-050 |
 | API y UI v2 responden y se ven como se describe | [UI v2](docs/evidencia/2026-09-25-ui-v2.md) §3–§4 |
-| 15 defectos de la revisión de código corregidos, cada uno con una prueba que fallaba antes; 458 tests en verde | [revisión 1](docs/evidencia/2026-09-25-code-review-1.md) |
-| Clústeres y ganadores v2 sobre los 26k | [clustering](docs/evidencia/2026-09-25-cluster-v2.md), [ganadores](docs/evidencia/2026-09-25-winners-v2.md) |
+| 15 defectos de la revisión de código corregidos, cada uno con una prueba que fallaba antes (458 tests en verde tras la revisión; 703 en la rama de ganadores tras fusionar `desarrollo`) | [revisión 1](docs/evidencia/2026-09-25-code-review-1.md), [cronología](docs/bitacora/cronologia.md) 03:00 |
+| Clústeres v2 sin encadenamiento (máximo 13 listados; 0 discrepancias en el conteo de proveedores distintos, verificado en SQL) y ganadores con P(S≤2), FDR y estado de verificación | [clustering](docs/evidencia/2026-09-25-cluster-v2.md) §0, §3, §9 · [ganadores](docs/evidencia/2026-09-25-winners-v2.md) §0, §5, §7 |
 
 ### Qué no está verificado y límites conocidos
 
@@ -184,7 +209,9 @@ La API y la UI v1 (`/api/gold-mine/`, `/gold-mine`, `/lab`…) siguen funcionand
 ### Pipeline v2 (UI v2 sobre el build `demo`)
 
 Capturas de la verificación de la UI v2 (Playwright, 1280×900). Muestran el build de demostración: productos
-reales, pero P(S≤2), S₉₀ y la bitácora son **ilustrativos** (D-119).
+reales, pero P(S≤2), S₉₀ y la bitácora son **ilustrativos** (D-119). Puntuados con el modelo real, esos
+«ganadores» del demo resultan ser productos saturados (0 de 8 pasan a candidato, H-077). No hay capturas de la
+UI con el build `cv2.1`.
 
 | Ganadores v2 | Detalle del clúster |
 |---|---|

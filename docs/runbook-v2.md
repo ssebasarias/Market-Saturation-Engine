@@ -97,8 +97,8 @@ se desarrolló sobre `mse_dev` con los 25,958 productos de DropTools.
 | 6 | `py manage.py build_clusters_v2 --build cv2.1-nj --no-judge` | 48 s (14 s de cálculo + 20 s de escritura) | [clustering §0](evidencia/2026-09-25-cluster-v2.md) |
 | 7 | `py manage.py build_clusters_v2 --build cv2.1 --judge-budget-minutes 45` | 2,750 s (juez 2,709 s; 235 pares juzgados, GPU compartida) | [clustering §0, §2](evidencia/2026-09-25-cluster-v2.md) |
 | 7b | `py manage.py build_clusters_v2 --build cv2.1 --judge-cache-only --rebuild` (opcional) | 34 s, sin GPU: reconstruye el build con los veredictos cacheados | [clustering §0](evidencia/2026-09-25-cluster-v2.md) |
-| 8 | `py manage.py score_winners_v2 --build cv2.1` | ver [evidencia de ganadores](evidencia/2026-09-25-winners-v2.md) | [winners-v2.md](winners-v2.md) §8 |
-| 9 | `py scripts/winners_report.py --build cv2.1 --out docs/evidencia/AAAA-MM-DD-winners-v2.md --compare-build cv2.1-nj --queue-out docs/evidencia/winners-v2/cola-juez-cv2.1.csv` | ver la evidencia de ganadores | [winners-v2.md](winners-v2.md) §8 |
+| 8 | `py manage.py score_winners_v2 --build cv2.1` | ≈ 45 s (carga 23.8 s + puntuación 8.9 s + escritura) | [ganadores §0](evidencia/2026-09-25-winners-v2.md), [winners-v2.md](winners-v2.md) §8 |
+| 9 | `py scripts/winners_report.py --build cv2.1 --out docs/evidencia/AAAA-MM-DD-winners-v2.md --compare-build cv2.1-nj --queue-out docs/evidencia/winners-v2/cola-juez-cv2.1.csv` | ≈ 5 min según [winners-v2.md](winners-v2.md) §8; sus 18 corridas de sensibilidad tardaron 238 s | [ganadores §8](evidencia/2026-09-25-winners-v2.md) |
 | 10 | `py manage.py extract_concepts --only-missing --model qwen3:8b --ids-file <candidatos.txt> --max-minutes 60 --unload-others` (opcional) | 1,645 productos/h con la GPU dedicada; los 24,924 grupos completos ≈ 15.1 h | H-052, H-058 |
 | 11 | `py manage.py canonicalize_concepts` y `py manage.py propagate_concepts` (opcional) | sin medición a escala (la muestra fue de 60 productos) | [concepto §8–§9](evidencia/2026-09-24-concept-v2.md) |
 
@@ -108,7 +108,9 @@ Notas:
   completa después con `embed_titles --only-missing` (D-108).
 - **Pasos 6–7**: el build sin juez (`-nj`) es la línea base barata; el build con juez usa `qwen3:8b` y `pj-v2`
   solo en pares grises que tocan clústeres con ≤ 2 proveedores (D-015, D-017). Libere la GPU antes (§6).
-- **Paso 8** necesita clústeres PRODUCT del build y lee `pair_decisions` del mismo build.
+- **Paso 8** necesita clústeres PRODUCT del build y lee `pair_decisions` del mismo build. **Después de cada
+  `build_clusters_v2 --rebuild` hay que repetirlo**: el rebuild borra en cascada las filas de `winners_v2` de ese
+  build ([winners-v2.md](winners-v2.md) §8, D-079).
 - **Pasos 10–11** no hacen falta para tener ganadores: sin conceptos, el nivel FAMILY se forma por similitud de
   título (D-016). Van después porque el `--ids-file` (un `product_id` por línea) se arma con los productos de los
   clústeres candidatos del paso 8, que es lo que D-016 prioriza. Para que las familias usen los conceptos nuevos,
@@ -125,7 +127,9 @@ cd frontend && npm install && npm run dev    # UI en http://localhost:5174 (prox
 
 - `http://localhost:5174/v2/ganadores`: tarjetas con proveedores distintos, P(S≤2), S₉₀ y estado de verificación.
 - `http://localhost:5174/v2/familias`, `/v2/revision` y la fila «Resumen v2» en `/overview`.
-- La API muestra el build más reciente que no sea `demo` (D-111); `?build=cv2.1-nj` fuerza otro.
+- La API muestra el build más reciente que no sea `demo` (D-111); `?build=cv2.1-nj` fuerza otro. «Más reciente»
+  es el último escrito: si reconstruye `cv2.1-nj` después de `cv2.1`, la UI mostrará el build sin juez; use
+  `?build=cv2.1` o reconstruya `cv2.1` al final (H-149).
 - Sin un build real, `py manage.py seed_v2_demo` crea un build `demo` ilustrativo con productos reales
   (`--clear` lo borra); la UI avisa cuando muestra el demo (D-119).
 - `runserver 0.0.0.0` expone la API a la red local; con `DEMO_OPEN_API=1` eso incluye escrituras (H-137). En
@@ -141,7 +145,8 @@ py -m pytest -q
 
 Crean una BD de pruebas propia por checkout (`test_mse_<hash de la ruta>`, D-121; `MSE_TEST_DB_NAME` la fija) y
 se saltan los de BD si PostgreSQL no responde (D-038). Tras la revisión de código: 458 tests en verde
-([revisión](evidencia/2026-09-25-code-review-1.md)); las fases de clustering y ganadores añaden los suyos.
+([revisión](evidencia/2026-09-25-code-review-1.md)); con clustering: 624 ([clustering §13](evidencia/2026-09-25-cluster-v2.md));
+con ganadores, tras fusionar `desarrollo`: 703 ([cronología](bitacora/cronologia.md), 03:00).
 
 ---
 
@@ -180,7 +185,7 @@ Notas del refresco:
 - **Antes del paso 1**, compruebe la secuencia de `product_images` (§2.2, H-087).
 - **Paso 1b (vectorizer).** La secuencia de refresco del plan no lo menciona (H-143), pero sin él los productos
   nuevos no tienen embedding visual: quedan en el camino solo-texto, cuyo recall de duplicados es ≈ 18 %
-  (H-072 en [winners-v2.md](winners-v2.md) §6) y salen `UNVERIFIED`. El vectorizer v1 **no se ejecutó esta
+  (H-072) y salen `UNVERIFIED`. El vectorizer v1 **no se ejecutó esta
   noche** (los 19,407 embeddings visuales se importaron de DropTools), así que su tiempo no está medido.
 - El **paso 5** reemplaza todos los pares (`TRUNCATE` + `COPY`). Mientras corre, la cola de revisión de la API
   queda bloqueada (H-135).
@@ -241,7 +246,10 @@ py manage.py score_winners_v2 --build cv2.1 --rebuild
   veto; cualquier otro «distinto», UNSURE o fallo ⇒ sigue gris (no rechaza ni verifica).
 - **Qué pares juzgar primero:** `scripts/winners_report.py --queue-out …` escribe la cola de pares grises
   ordenada por valor de información para verificar los N mejores candidatos `PENDING`
-  ([winners-v2.md](winners-v2.md) §8).
+  ([winners-v2.md](winners-v2.md) §8). En `cv2.1`: los 100 / 1,000 primeros cuestan 92 / 1,099 juicios
+  (≈ 18 min / 3.5 h) y todos los `PENDING`, 20,759 (≈ 66 h); la cola ya calculada está en
+  `docs/evidencia/winners-v2/cola-juez-cv2.1.csv` (H-079). Hoy el clusterizador ordena la zona gris por `fused`,
+  no por esa cola (D-069 propone una cola mixta).
 - Costo de referencia: qwen3:8b ≈ 13.35 s de cómputo por par, 3.71 GPU·h por 1,000 pares (H-096). En el build
   `cv2.1`, 45 min juzgaron 235 pares (11.53 s de reloj por par); juzgar toda la clase `a` (149,453 pares)
   costaría ≈ 477 h de GPU (H-067).

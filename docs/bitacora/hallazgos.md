@@ -697,6 +697,12 @@ Tamaño máximo de clúster según el método (T12):
 ## H-148 · 2026-09-25 · [Docs] Cobertura de concepto al documentar: 78 de 25,958 productos (0.3 %)
 - `product_concepts` a las 02:37: 56 `LLM`, 4 `PROPAGATED_TITLE`, 18 `PROPAGATED_KNN` = 78 filas; `concepts` = 47. Es la muestra de validación de la fase 1 (evidencia de concepto §8–§9): la pasada priorizada sobre candidatos a ganador de D-016 todavía no había escrito filas.
 - Implicación: el nivel FAMILY de los builds `cv2.1-nj` y `cv2.1` se forma casi solo por similitud de título (D-016), y el filtro por dominio de la UI apenas tiene datos. Evidencia: [docs-v2 §2](../evidencia/2026-09-25-docs-v2.md).
+- Actualización 03:23: 1,780 filas (993 `LLM`, 775 `PROPAGATED_TITLE`, 12 `PROPAGATED_KNN`; 6.9 % del catálogo) con la corrida priorizada de D-016 que el orquestador inició a las 02:49. Los builds `cv2.1-nj` y `cv2.1` (02:40) no la usan: hace falta un build nuevo (evidencia docs-v2 §4).
+
+## H-149 · 2026-09-25 · [Docs] El build que muestra la UI depende del orden de escritura, no de cuál tiene juez
+- D-111 elige el build de clústeres con el `created_at` más reciente que no sea `demo`. En `mse_dev` (03:23): `cv2.1-nj` escrito 07:40:02–07:40:04 UTC y `cv2.1` 07:40:46–07:40:48 UTC (02:40 hora local), así que hoy la UI muestra `cv2.1`, el build con juez que consume la fase 4 (D-068).
+- Si alguien reconstruye `cv2.1-nj` (por ejemplo, para comparar) después de `cv2.1`, la UI pasa a mostrar el build sin juez sin ningún aviso, y `score_winners_v2` también tendría que re-ejecutarse sobre él (el `--rebuild` borra `winners_v2` en cascada, D-079).
+- Mitigación en docs: aviso en `docs/architecture-v2.md` §5 y `docs/runbook-v2.md` §2.4. Encaja con la propuesta D-125 (registro de builds con estado): convendría además marcar qué build es el «publicado». Evidencia: [docs-v2 §4](../evidencia/2026-09-25-docs-v2.md).
 <!-- agente-cluster: H-060 … H-069 (fase 3, rama feat/cluster-v2). Evidencia: docs/evidencia/2026-09-25-cluster-v2.md -->
 
 ## H-060 · 2026-09-25 · Bandas: 1.6 % ACCEPT, 22.8 % GRAY, 75.6 % REJECT; la zona gris es 14 veces lo aceptado

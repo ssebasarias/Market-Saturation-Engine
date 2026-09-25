@@ -197,8 +197,9 @@ y 530,474 `REJECT` (75.62 %), más 45,261 pares del mismo proveedor en `SAME_SUP
 `es_combo`, `es_producto_vendible`, `source` (`LLM`, `PROPAGATED_TITLE`, `PROPAGATED_KNN`), `model`,
 `prompt_version` (`concept-v2.4`), `raw_json` y `concept_key` (FK a `concepts`).
 `concepts`: `concept_key` = `dominio|slug`, `nombre_canonico`, `n_products`, `aliases` y un `embedding` bge-m3.
-La cobertura es **parcial** (§8 y la [sección de límites del README](../README.md#qué-no-está-verificado-y-límites-conocidos)):
-la corrida completa cuesta ≈ 15.1 h de GPU dedicada con qwen3:8b (H-058). Detalle: [concept-v2.md](concept-v2.md).
+La cobertura es **parcial**: 78 productos a las 02:37 y 1,780 a las 03:23 (6.9 %), con la corrida priorizada de
+D-016 en curso (H-148, [evidencia docs-v2](evidencia/2026-09-25-docs-v2.md)); la corrida completa cuesta ≈ 15.1 h
+de GPU dedicada con qwen3:8b (H-058). Ver también la [sección de límites del README](../README.md#qué-no-está-verificado-y-límites-conocidos). Detalle: [concept-v2.md](concept-v2.md).
 
 ### 4.8 `clusters_v2`, `cluster_membership_v2`, `winners_v2`, `pair_labels` (migraciones `0009`, `0011`, `0016`)
 
@@ -224,6 +225,10 @@ Notas sobre el build `cv2.1` ([evidencia de clustering §3, §8, §12](evidencia
 - `n_suppliers_verified` solo se llena si el juez miró ≥ 1 par del clúster y no queda ninguno gris que pueda
   añadir un proveedor (D-067): en `cv2.1` está puesto en 1 clúster. «No nulo» no equivale a ganador verificado;
   el estado de verificación de un ganador está en `winners_v2.verification_status`.
+- `winners_v2` de `cv2.1`: una fila por clúster PRODUCT (21,464); 13,427 candidatos (`is_candidate`), con
+  estados PENDING 14,619 · VERIFIED 4,346 · UNVERIFIED 2,496 · REJECTED 3 sobre todas las filas
+  ([evidencia de ganadores §0](evidencia/2026-09-25-winners-v2.md), H-070). `breakdown.family` da la familia y
+  sus proveedores como contexto, no como restricción ([winners-v2.md](winners-v2.md) §2).
 
 ### 4.9 Tablas v1 que siguen existiendo
 
@@ -244,9 +249,9 @@ Cada etapa etiqueta lo que escribe para que dos corridas puedan compararse y la 
 | Recuperación | `candidate_pairs.build_version` | `rv2.1` | **un solo build en la tabla**: `--rebuild` hace `TRUNCATE` en la misma transacción que el `COPY` (D-107); sin `--rebuild` el comando se niega |
 | Juez | clave de caché `(pid_a, pid_b, mode, model, prompt_version)` + `input_hash` | `pj-v1` por defecto; `pj-v2` para candidatos a ganador | no hay build: versiones de prompt distintas nunca mezclan caché (D-087, D-089, D-017) |
 | Concepto | `product_concepts.prompt_version`, `model`, `source` | `concept-v2.4`, `qwen3:8b` | `--only-missing` reutiliza las fichas LLM y reemplaza las kNN (D-056) |
-| Clustering | `.build_version` de `clusters_v2`, `cluster_membership_v2` y `pair_decisions` | `cv2.1-nj` (sin juez), `cv2.1` (con juez), `demo` | **varios builds conviven**; `build_clusters_v2 --rebuild` borra solo las filas de su build y nunca `demo` |
+| Clustering | `.build_version` de `clusters_v2`, `cluster_membership_v2` y `pair_decisions` | `cv2.1-nj` (sin juez), `cv2.1` (con juez), `demo` | **varios builds conviven**; `build_clusters_v2 --rebuild` borra solo las filas de su build y nunca `demo`, y **en cascada** las filas de `winners_v2` de ese build (hay que volver a correr `score_winners_v2`) |
 | Ganadores | `winners_v2.build_version`; config `WINNERS_V1` | `wv2.1` | la API filtra ganadores por el build **de su clúster**, no por el suyo (D-117) |
-| API | `?build=` | el más reciente que no sea `demo` (D-111) | el demo solo se muestra si no hay otro build |
+| API | `?build=` | el más reciente que no sea `demo` (D-111) | el demo solo se muestra si no hay otro build. «Más reciente» es por `created_at`: hoy gana `cv2.1` porque se escribió unos 40 s después de `cv2.1-nj` (02:40:46 frente a 02:40:04, hora local); si se reconstruye `cv2.1-nj`, la UI pasa a mostrar el build sin juez (H-149) |
 
 Advertencia (H-135, propuesta D-125): la publicación de builds **no es atómica**. Un `--rebuild` de
 `candidate_pairs` bloquea las lecturas de la API durante el `COPY`, y `latest_build()` puede elegir un build de
@@ -329,7 +334,7 @@ Reglas para quien añada una migración (ver también [bitacora/README.md](bitac
 | Concepto | `extract_concepts --only-missing --max-minutes N` | — | sí, reanudable | canonización, propagación, FAMILY |
 | Canonización | `canonicalize_concepts` | ídem (`--prune`) | sí (H-056) | `concept_key` de las FAMILY |
 | Propagación | `propagate_concepts` | `propagate_concepts --replace-knn` | sí | FAMILY |
-| Clustering | — | `build_clusters_v2 --build <v> [--rebuild]` | sí dentro de un build | ganadores de ese build |
+| Clustering | `build_clusters_v2 --build <v> --judge-cache-only --rebuild` (sin GPU) | `build_clusters_v2 --build <v> [--rebuild]` | sí dentro de un build | ganadores de ese build (se borran en cascada) |
 | Ganadores | — | `score_winners_v2 --build <v> [--rebuild]` | sí | UI |
 
 Orden completo y tiempos medidos: [runbook-v2.md](runbook-v2.md).
@@ -377,4 +382,4 @@ Reglas de convivencia en la GPU (H-054, H-098, D-086, D-016):
 | Clustering | [2026-09-25-cluster-v2.md](evidencia/2026-09-25-cluster-v2.md) | `tests/test_cluster_v2_*.py` (bandas, árbitro, aglomerativo, familias, BD) |
 | Ganadores | [2026-09-25-winners-v2.md](evidencia/2026-09-25-winners-v2.md) | `tests/test_winners_v2_*.py` |
 | API/UI | [2026-09-25-ui-v2.md](evidencia/2026-09-25-ui-v2.md) | `tests/test_api_v2.py` |
-| Revisión de código | [2026-09-25-code-review-1.md](evidencia/2026-09-25-code-review-1.md) (458 tests en verde tras la revisión) | varios |
+| Revisión de código | [2026-09-25-code-review-1.md](evidencia/2026-09-25-code-review-1.md) (458 tests en verde tras la revisión; 703 en la rama de ganadores tras fusionar `desarrollo`, [cronología](bitacora/cronologia.md) 03:00) | varios |
