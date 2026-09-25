@@ -283,23 +283,27 @@
     "n_products_with_concept": 66
   },
   "timings_s": {
-    "load_catalog": 0.15,
-    "load_pairs": 2.94,
-    "bands": 0.65,
-    "first_pass": 0.81,
+    "load_catalog": 1.23,
+    "load_pairs": 7.32,
+    "bands": 0.71,
+    "first_pass": 0.92,
     "judge": 0.0,
-    "cluster": 0.81,
-    "families": 11.1,
-    "total": 16.76,
-    "persist": 19.12,
-    "command_total": 36.02
+    "cluster": 0.91,
+    "families": 11.49,
+    "total": 22.87,
+    "persist": 26.35,
+    "command_total": 49.37
   },
   "written": {
     "families": 2750,
     "products": 21470,
     "memberships": 35303,
     "pair_decisions": 746806,
-    "deleted": null
+    "deleted": {
+      "memberships": 35303,
+      "clusters": 24220,
+      "pair_decisions": 746806
+    }
   },
   "consistency": {
     "clusters_checked": 21470,

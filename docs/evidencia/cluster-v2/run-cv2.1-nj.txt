@@ -1,0 +1,28 @@
+[    1.2s] [carga] universo: 25,904 listings activos vendibles (19,373 con visual); 1.23 s
+[    8.5s] [carga] candidate_pairs: 746,806 leídos, 746,806 dentro del universo; 7.32 s
+[    8.6s] [carga] etiquetas humanas: 0
+[    9.3s] [bandas] {'GRAY': 148679, 'REJECT': 541506, 'ACCEPT': 11360} (entre proveedores); 0.71 s
+[   10.2s] [1.a pasada] 21,470 clústeres, 20,824 con <=2 proveedores; cola gris {'a': 139176, 'b': 9503, 'a_gain': 138945, 'same_cluster': 98}; 0.92 s
+[   11.1s] [clúster] 21,470 clústeres PRODUCT; 0.91 s
+[   22.6s] [familia] 2,750 familias {'bge': 2704, 'concept+bge': 12, 'concept': 34}; 11.49 s
+[   29.5s] --rebuild: borradas filas del build cv2.1-nj: {'memberships': 35303, 'clusters': 24220, 'pair_decisions': 746806}
+[   30.0s] FAMILY: 2750 filas
+[   32.4s] PRODUCT: 21470 filas
+[   33.1s] membresías: 35303
+[   47.2s] pair_decisions: 746806
+[   49.4s] [persistir] {'families': 2750, 'products': 21470, 'memberships': 35303, 'pair_decisions': 746806, 'deleted': {'memberships': 35303, 'clusters': 24220, 'pair_decisions': 746806}} ; verificación SQL {'clusters_checked': 21470, 'n_suppliers_mismatches': 0, 'product_memberships': 25904, 'distinct_products': 25904}
+
+=== build_clusters_v2 cv2.1-nj — resumen ===
+universo: 25,904 listings; pares: 746,806
+bandas iniciales (entre proveedores): {'GRAY': 148679, 'REJECT': 541506, 'ACCEPT': 11360}
+bandas finales (entre proveedores):   {'GRAY': 148679, 'REJECT': 541506, 'ACCEPT': 11360}
+juez: desactivado (--no-judge)
+clústeres PRODUCT: 21,470 (18,354 singletons, 2,581 con >=2 proveedores cubriendo 6,329 productos)
+tamaño: máx 13, p99 (multi) 6.0; hist {'1': 18354, '2': 2262, '3': 582, '4-5': 231, '6-10': 38, '11-20': 3, '21-50': 0, '51-100': 0, '101-200': 0, '>200': 0}
+proveedores: máx 9; hist {'0': 0, '1': 18889, '2': 1935, '3-5': 618, '6-10': 28, '11-20': 0, '>20': 0}
+tiers (clústeres): {'LOW': 1935, 'UNIQUE': 18889, 'MEDIUM': 618, 'HIGH': 28}
+pureza (multi): 0.7869; listados/proveedor 1.251
+variantes mismo proveedor: 200 adjuntadas, 1221 agrupadas; vetos bloqueados 0; componente conexa ACCEPT máx 215
+familias: 2,750 {'bge': 2704, 'concept+bge': 12, 'concept': 34}; clústeres en familia 6,875
+tiempos (s): {'load_catalog': 1.23, 'load_pairs': 7.32, 'bands': 0.71, 'first_pass': 0.92, 'judge': 0.0, 'cluster': 0.91, 'families': 11.49, 'total': 22.87, 'persist': 26.35, 'command_total': 49.37}
+[   49.4s] resumen -> docs\evidencia\cluster-v2\summary-cv2.1-nj.json
