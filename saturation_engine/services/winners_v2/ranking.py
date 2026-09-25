@@ -71,9 +71,9 @@ RANKINGS: dict[str, dict | None] = {
             # Zero stock in every listing = nothing to sell today.
             "require_stock": True,
             # A title with ≤ 1 informative word ("chupo", "navidad 405", "ref857", "promo 695 x 3") does not say
-            # what the product is. The brief proposed ≤ 2; in cv2.3 that leaves 1,564 fewer deliverables, and the
-            # seeded sample of them is mostly specific products ("bicicletas de impulso", "microfono de solapa"),
-            # H-262 / D-232.
+            # what the product is. The brief proposed ≤ 2; in cv2.3 that leaves 1,550 fewer deliverables (report of
+            # 11:11), and the seeded sample of them is mostly specific products ("joyero 3 niveles", "molde para
+            # pancakes"), H-262 / D-232.
             "generic_title_max_tokens": 1,
             # At least one listing with a resolvable main photo that did not fail to download everywhere.
             "require_photo": True,
