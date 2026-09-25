@@ -22,3 +22,4 @@
 | 2026-09-24 23:14 | agente-higiene | Ajuste de reglas h1 (`title_core` nunca queda en «combo»); re-ejecución completa (62.9 s) y `--only-missing` = 0 filas (idempotente). | commit `d670ba2` · [evidencia §2](../evidencia/2026-09-24-higiene.md) |
 | 2026-09-24 23:16 | agente-higiene | `scripts/dataset_report.py` genera el reporte del dataset; hallazgos H-030 … H-039 (D-039). | [2026-09-24-dataset-report.md](../evidencia/2026-09-24-dataset-report.md) |
 | 2026-09-24 23:18 | agente-higiene | `py -m pytest -q`: 229 passed (217 puros + 12 con BD). `docs/hygiene.md` escrito. | [evidencia §4](../evidencia/2026-09-24-higiene.md) · [hygiene.md](../hygiene.md) |
+| 2026-09-25 00:20 | orquestador | Fusionada `feat/data-hygiene` en `desarrollo` (e59e5ce): 229 tests OK; migración 0003 aplicada en mse_dev; 25,958 productos normalizados. `.gitattributes` con merge=union para la bitácora. | `docs/evidencia/2026-09-24-higiene.md`, `docs/evidencia/2026-09-24-dataset-report.md` |
