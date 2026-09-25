@@ -1,0 +1,61 @@
+product_id,grupo,dominio_estricto,dominios_aceptables,nota
+526175,peluche-juguete,juguetes_juegos,juguetes_juegos,
+2002727,peluche-juguete,juguetes_juegos,juguetes_juegos,
+2103563,peluche-juguete,juguetes_juegos,juguetes_juegos,
+1550417,peluche-relajante,salud_bienestar,salud_bienestar|juguetes_juegos|bebes_maternidad,nutria que respira para calmar al bebé
+2014981,peluche-juguete,juguetes_juegos,juguetes_juegos,
+2017246,peluche-juguete,juguetes_juegos,juguetes_juegos,
+682106,peluche-juguete,juguetes_juegos,juguetes_juegos,
+681602,peluche-juguete,juguetes_juegos,juguetes_juegos,peluche gigante con forma de perra (1.40 m): juguete para personas
+680846,peluche-juguete,juguetes_juegos,juguetes_juegos,peluche gigante con forma de perro (1 m): juguete para personas
+1996697,peluche-juguete,juguetes_juegos,juguetes_juegos,
+1996820,peluche-bolso,bolsos_accesorios_moda,bolsos_accesorios_moda,
+113203,peluche-bolso,bolsos_accesorios_moda,bolsos_accesorios_moda,
+1943082,peluche-bolso,bolsos_accesorios_moda,bolsos_accesorios_moda,
+957544,peluche-bolso,bolsos_accesorios_moda,bolsos_accesorios_moda|belleza_cuidado_personal,
+1108626,peluche-mascota,mascotas,mascotas,
+2026410,peluche-mascota,mascotas,mascotas,
+1591555,peluche-relajante,salud_bienestar,salud_bienestar|juguetes_juegos,
+1541788,peluche-relajante,salud_bienestar,salud_bienestar|juguetes_juegos,
+1983400,peluche-relajante,salud_bienestar,salud_bienestar|juguetes_juegos|bebes_maternidad,
+1610963,peluche-relajante,salud_bienestar,salud_bienestar|juguetes_juegos,
+1330812,peluche-otros,hogar_cocina,hogar_cocina|bebes_maternidad,termo infantil con figura de peluche
+662814,peluche-otros,hogar_cocina,hogar_cocina|decoracion,
+435697,peluche-otros,fiestas_eventos,fiestas_eventos,
+850729,peluche-otros,bienestar_sexual,bienestar_sexual,
+1912387,peluche-otros,decoracion,decoracion|fiestas_eventos|juguetes_juegos,ramo de regalo
+476459,peluche-otros,bebes_maternidad,bebes_maternidad|juguetes_juegos,
+1991879,peluche-otros,audio_video,audio_video|electronica_accesorios,combo audífonos + peluche
+1757262,termico-colicos,salud_bienestar,salud_bienestar,
+1953873,termico-colicos,salud_bienestar,salud_bienestar,
+2096875,termico-colicos,salud_bienestar,salud_bienestar,
+1677853,proyector-astronauta,iluminacion,iluminacion|decoracion,
+1945619,proyector-astronauta,iluminacion,iluminacion|decoracion,
+723701,proyector-astronauta,iluminacion,iluminacion|decoracion,
+2099895,proyector-astronauta,iluminacion,iluminacion|decoracion,
+1897117,cepillo-one-step,belleza_cuidado_personal,belleza_cuidado_personal,
+862828,cepillo-one-step,belleza_cuidado_personal,belleza_cuidado_personal,
+1756689,cepillo-one-step,belleza_cuidado_personal,belleza_cuidado_personal,
+1101423,envio-prioritario,no_producto,no_producto,
+89346,envio-prioritario,no_producto,no_producto,
+384674,combo-w26,electronica_accesorios,electronica_accesorios|audio_video,
+90619,jogger,ropa_calzado,ropa_calzado,
+90662,jogger,ropa_calzado,ropa_calzado,
+453917,audifonos-tws,audio_video,audio_video,la taxonomía pone los audífonos en audio_video
+1191781,aleatorio,salud_bienestar,salud_bienestar|hogar_cocina|electronica_accesorios,báscula de peso corporal con app
+862746,aleatorio,belleza_cuidado_personal,belleza_cuidado_personal,
+1714065,aleatorio,ropa_calzado,ropa_calzado|bolsos_accesorios_moda|joyeria_relojes,título en clave: se espera concepto "sin identificar"
+2037013,aleatorio,electronica_accesorios,electronica_accesorios|audio_video,
+399406,aleatorio,salud_bienestar,salud_bienestar,
+559075,aleatorio,hogar_cocina,hogar_cocina,
+2144385,aleatorio,herramientas_ferreteria,herramientas_ferreteria|jardin_exterior,
+440378,aleatorio,juguetes_juegos,juguetes_juegos,carpa de juego infantil
+956465,aleatorio,hogar_cocina,hogar_cocina|limpieza_organizacion,
+390851,aleatorio,automotriz_motos,automotriz_motos,
+2155234,aleatorio,belleza_cuidado_personal,belleza_cuidado_personal|no_producto,aviso genérico de un proveedor de perfumes
+669598,aleatorio,decoracion,decoracion|jardin_exterior,
+125177,aleatorio,bienestar_sexual,bienestar_sexual,
+559316,aleatorio,bebes_maternidad,bebes_maternidad|hogar_cocina,escalera entrenadora para ir al baño
+1639266,aleatorio,mascotas,mascotas,
+1886179,aleatorio,limpieza_organizacion,limpieza_organizacion|herramientas_ferreteria|hogar_cocina,sopladora/aspiradora de limpieza
+2050873,aleatorio,papeleria_arte,papeleria_arte,

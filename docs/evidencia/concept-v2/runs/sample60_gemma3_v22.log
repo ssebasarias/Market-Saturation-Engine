@@ -1,0 +1,9 @@
+[plan] productos=60 grupos=56 ya_hechos=0 completables_sin_llm=0 grupos_llm=56 productos_llm=60 tamaños={1: 52, 2: 4}
+[warmup] modelo gemma3:4b listo en 1.8s
+[progreso] grupos 10/56 productos=14 ok=10 fallos=0 json_fail_1er_intento=0.0% 412 prod/h 294 grupos/h (12.23 s/grupo, 59.3 tok)
+[progreso] grupos 20/56 productos=24 ok=20 fallos=0 json_fail_1er_intento=0.0% 348 prod/h 290 grupos/h (12.42 s/grupo, 57.8 tok)
+[progreso] grupos 30/56 productos=34 ok=30 fallos=0 json_fail_1er_intento=0.0% 338 prod/h 298 grupos/h (12.07 s/grupo, 57.9 tok)
+[progreso] grupos 40/56 productos=44 ok=40 fallos=0 json_fail_1er_intento=0.0% 329 prod/h 299 grupos/h (12.04 s/grupo, 58.1 tok)
+[progreso] grupos 50/56 productos=54 ok=50 fallos=0 json_fail_1er_intento=0.0% 334 prod/h 309 grupos/h (11.64 s/grupo, 57.8 tok)
+[final] grupos 56/56 productos=60 ok=56 fallos=0 json_fail_1er_intento=0.0% 328 prod/h 306 grupos/h (11.76 s/grupo, 57.9 tok)
+METRICS {"groups_llm": 56, "groups_total": 56, "products_written": 60, "propagated_title": 4, "ok": 56, "failed": 0, "json_fail_first_attempt_rate": 0.0, "final_fail_rate": 0.0, "batch_fallbacks": 0, "sin_identificar": 1, "no_producto": 3, "errors": {}, "elapsed_s": 658.8, "groups_per_h": 306.0, "products_per_h": 327.9, "avg_s_per_group": 11.76, "avg_eval_tokens": 57.9, "avg_compute_s_per_group": 1.652, "compute_groups_per_h": 2178.6, "stop": "completo", "model": "gemma3:4b", "batch_size": 1, "prompt_version": "concept-v2.2"}

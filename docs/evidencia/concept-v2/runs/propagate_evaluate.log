@@ -1,0 +1,3 @@
+[aviso] 2 fichas sin concept_key no votan: corre canonicalize_concepts
+[evaluate] semillas=58 cobertura=1/58 (1.7%) precisión_concepto=0/1 (0.0%) precisión_dominio=1/1 (100.0%) motivos={'similitud_baja': 4, 'sin_vecinos': 51, 'desacuerdo': 2, 'asignado': 1}
+  ERR 'ASTRONAUTA PROYECTOR' real=iluminacion|proyector-de-luz-estelar propuesto=iluminacion|proyector-de-estrellas sim=0.976
