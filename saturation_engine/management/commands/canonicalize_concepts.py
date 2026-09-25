@@ -61,7 +61,7 @@ class Command(BaseCommand):
             return
 
         embedder = make_embedder(opts["embed_model"], opts["embed_batch"])
-        cache = EmbeddingCache(opts["cache"])
+        cache = EmbeddingCache(opts["cache"], model=opts["embed_model"])
         vectors = cache.get_matrix([e.concepto for e in entries], embedder)
         cache.save()
         concepts = cluster_concepts(entries, vectors, threshold=opts["threshold"])

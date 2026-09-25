@@ -99,7 +99,7 @@ class Command(BaseCommand):
             return
 
         embedder = make_embedder(opts["embed_model"], opts["embed_batch"])
-        cache = EmbeddingCache(opts["cache"])
+        cache = EmbeddingCache(opts["cache"], model=opts["embed_model"])
         seed_titles = [_title_text(t) for _, _, t in seeds]
         seed_labels = [key for _, key, _ in seeds]
         seed_vecs = cache.get_matrix(seed_titles, embedder)

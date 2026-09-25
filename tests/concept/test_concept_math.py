@@ -62,6 +62,49 @@ def test_embedding_cache_roundtrip_and_only_embeds_missing(tmp_path):
     assert np.allclose(m2[0], m1[1]) and np.allclose(m2[2], m1[0])
 
 
+class WordEmbedder:
+    """Deterministic distinct vectors per text (the fake session above maps equal lengths alike)."""
+
+    def embed(self, texts):
+        out = np.zeros((len(texts), 8), dtype=np.float32)
+        for i, t in enumerate(texts):
+            out[i, sum(map(ord, t)) % 8] = 1.0
+            out[i, len(t) % 8] += 0.5
+        return out / np.linalg.norm(out, axis=1, keepdims=True)
+
+
+def test_embedding_cache_never_pairs_keys_with_another_writers_matrix(tmp_path):
+    """Review 2 (H-185): two runs saving the same cache interleave their two files (npy of one,
+    keys of the other, same length): the reload served one text's vector for another text."""
+    path = tmp_path / "c.npy"
+    a, b = emb.EmbeddingCache(path), emb.EmbeddingCache(path)
+    a.get_matrix(["peluche de juguete", "taladro"], WordEmbedder())
+    b.get_matrix(["lampara", "cobija"], WordEmbedder())
+    a.save()
+    keys_of_a = path.with_suffix(".keys.json").read_bytes()
+    b.save()
+    path.with_suffix(".keys.json").write_bytes(keys_of_a)  # interleaving: B's matrix, A's keys
+    c = emb.EmbeddingCache(path)
+    got = c.get_matrix(["peluche de juguete", "taladro"], WordEmbedder())
+    assert np.allclose(got, WordEmbedder().embed(["peluche de juguete", "taladro"]))
+
+
+def test_embedding_cache_is_per_model(tmp_path):
+    path = tmp_path / "c.npy"
+    first = emb.EmbeddingCache(path, model="bge-m3")
+    first.get_matrix(["peluche"], WordEmbedder())
+    first.save()
+    assert len(emb.EmbeddingCache(path, model="bge-m3")) == 1
+    assert len(emb.EmbeddingCache(path, model="otro-modelo")) == 0  # never reuse another model's vectors
+
+
+def test_embedding_cache_reads_the_legacy_key_list(tmp_path):
+    path = tmp_path / "c.npy"
+    np.save(path, WordEmbedder().embed(["uno", "dos"]))
+    path.with_suffix(".keys.json").write_text(json.dumps([emb.text_key("uno"), emb.text_key("dos")]), encoding="utf-8")
+    assert len(emb.EmbeddingCache(path, model="bge-m3")) == 2
+
+
 # ------------------------------------------------------------------ canonicalisation
 def test_canonical_key_is_domain_plus_slug():
     assert canonical_key("salud_bienestar", "Peluche térmico de semillas para cólicos") == (
