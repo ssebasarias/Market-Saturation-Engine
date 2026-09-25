@@ -226,7 +226,7 @@ Notas del refresco:
   describen la saturación **dentro de lo scrapeado** ([winners-v2.md](winners-v2.md) §9).
 - **ranking-v2 en un build ya publicado** (sin repuntuar, sin tocar `rank`, `winner_score`, `is_candidate` ni
   `verification_status`): `py manage.py score_winners_v2 --build cv2.3 --ranking ranking-v2 --ranking-only`
-  (≈ 10 s en `cv2.3`). Lee los listados **de hoy**: repítalo tras refrescar el catálogo o los hashes, porque la regla de
+  (≈ 30 s en `cv2.3`: lectura 4 s, escritura 28 s). Lee los listados **de hoy**: repítalo tras refrescar el catálogo o los hashes, porque la regla de
   la foto y los precios cambian ([winners-v2.md](winners-v2.md) §12.6). Una repuntuación con `ranking-v1` (defecto)
   deja esas columnas en `NULL`. Antes del paso 6, el paso 2 (higiene) debe haber clasificado los listados: el comando
   avisa si hay candidatos sin `hygiene_version`.
