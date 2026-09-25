@@ -31,13 +31,18 @@ py manage.py compute_image_hashes --main-only --limit 500
 
 - `saturation_engine/services/image_hashing.py`: `compute_hashes(bytes)`
   (aplica la orientación EXIF y aplana la transparencia sobre blanco antes de
-  hashear), `hamming(a, b)`, `resolve_image_url()` y el descargador asíncrono
+  hashear), `hamming(a, b)`, `resolve_image_url()` / `image_url_candidates()`
+  (reexportadas de `services/image_urls.py`, D-184) y el descargador asíncrono
   (aiohttp; 16 conexiones, tope global de 25 req/s, timeout 20 s, 2 reintentos
   con backoff en timeouts/5xx/429; si el CDN responde 429/503 baja el tope a la
   mitad).
 - `product_images.url` guarda la clave S3 **cruda** (espacios, `Ñ`, `%`, `#`,
-  `?`…). Se codifica la clave completa (`quote(key, safe="/")`): un cliente
-  ingenuo toma `#` como fragmento y `%xx` como escape y recibe **403** (ver H-081).
+  `?`…). Se pide primero la URL guardada tal cual (solo se codifica lo ilegal;
+  `%20` ya codificado no se recodifica, H-220) y, si el CDN responde 4xx, la clave
+  completa codificada (`quote(key, safe="/")`): un cliente ingenuo toma `#` como
+  fragmento y `%xx` como escape y recibe **403** (ver H-081).
+- Las filas con el dominio de relleno `https://cdn.example.com/` (loader sin
+  `IMAGE_CDN_BASE`, H-216) y las rutas relativas se piden a `IMAGE_CDN_BASE`.
 - Una URL compartida por varias filas se descarga una sola vez.
 
 ## Cómo se usa
