@@ -49,7 +49,9 @@ estaban en D-012 (H-145).
 | agente-revision2 (revisión de código 2) † | H-180…H-199 | D-160…D-165 | [evidencia](../evidencia/2026-09-25-code-review-2.md) |
 | agente-hardening (recomendaciones de las revisiones 1 y 2) † | H-200…H-209 | D-170…D-179 | [evidencia](../evidencia/2026-09-25-hardening-1.md) |
 | agente-etiquetas (fuente `CLAUDE` en `pair_labels`, lotes para el anotador) † | H-220…H-229 | D-190…D-199 | [etiquetas-claude.md](../etiquetas-claude.md) |
-| **libres** | **H-155…H-159, H-177…H-179, H-210…H-219, H-230 en adelante** | **D-090…D-099, D-135…D-139, D-166…D-169, D-180…D-189, D-200 en adelante** | — |
+| orquestador-día (sesión diurna 2026-09-25: scraping, etiquetas, validación) † | H-210…H-219 | D-180…D-189 | [informe-dia-2026-09-25.md](informe-dia-2026-09-25.md) |
+| agente-scraper-profundo (modo `deep` del scraper, repo DropTools) † | H-230…H-239 | D-020…D-029 | [evidencia](../evidencia/2026-09-25-scraper-deep.md) |
+| **libres** | **H-155…H-159, H-177…H-179, H-240 en adelante** | **D-090…D-099, D-135…D-139, D-166…D-169, D-210 en adelante** | — |
 
 Una sesión nueva pide un rango libre al orquestador (o al dueño) y lo anota en esta tabla **antes** de escribir
 el primer ID. Si dos entradas comparten ID por error (ya pasó con H-003, ver H-146), no se renumera la antigua: se

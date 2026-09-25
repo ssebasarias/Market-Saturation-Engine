@@ -1107,3 +1107,8 @@ Formato: **ID · Fecha · Título** → Contexto / Opciones / Decisión / Eviden
 - **Evidencia:** informe con 0 etiquetas en `docs/evidencia/etiquetas-claude/acuerdo-0-etiquetas.md`; tests en
   `tests/test_claude_labels_scripts.py`.
 - **Estado:** propuesta.
+
+## D-181 · 2026-09-25 · Se adoptan D-190…D-194 (fuente `CLAUDE`, precedencia HUMAN > CLAUDE, exportación sin señales del juez, umbral de retirada)
+- **Contexto:** el dueño delegó hoy en Claude el etiquetado de pares con criterio de dropshipper para calibrar el clustering y reentrenar el scorer, y un dropshipper tester re-etiquetará una muestra. El agente-etiquetas entregó la rama `feat/claude-labels` (855 tests) con D-190…D-194 como propuestas y H-220/H-221.
+- **Decisión:** se adoptan las cinco: fuente `CLAUDE` en `pair_labels` (`labeled_by = claude-fable-5.1`); precedencia HUMAN > CLAUDE en clustering, ganadores y scorer; la cola humana no excluye pares con etiqueta CLAUDE (para medir acuerdo); el exportador no muestra veredictos del juez ni `p_same` al anotador; la fuente CLAUDE se retira de las bandas si con ≥ 50 pares re-etiquetados por humanos el acuerdo binario baja de 90 % o κ de 0.8 (D-194). El informe de acuerdo aparta los pares ya decididos por HUMAN/CLAUDE (H-221) para no medir a Claude consigo mismo.
+- **Estado:** vigente. Fusionado en `desarrollo` (commit `9118b04`).
