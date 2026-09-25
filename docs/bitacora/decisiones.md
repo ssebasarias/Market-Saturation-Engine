@@ -852,6 +852,12 @@ Formato: **ID · Fecha · Título** → Contexto / Opciones / Decisión / Eviden
 - **Propuesta:**
   1. **UI:** distinguir «verificado por el juez» de «verificado por el scorer». El dato ya está en
      `winners_v2.breakdown.pending.gray_scored` (> 0 y `gray_judged` = 0).
+     **Implementado** (2026-09-25, agente-revision2, rama `fix/review-2`): campo `verification_basis`
+     (`judge` / `scorer` / `mixed` / `none`) en `/api/v2/winners/` (tarjetas y filtro `?basis=`) y en
+     `/api/v2/clusters/{id}/` (`winner_detail` y `winner` de los resúmenes); insignias «verificado (juez)» /
+     «verificado (scorer)» y filtro «Resueltos por» en la UI. `verification_status` no cambia. En `cv2.2`, candidatos
+     VERIFIED: 1 `judge`, 1,455 `scorer`, 4,321 `none`. Docs: [ui-v2.md](../ui-v2.md) (`GET /api/v2/winners/`),
+     [winners-v2.md](../winners-v2.md) §3.
   2. **Revisión humana**, antes de tomar como definitivos los +3,534 candidatos:
      - los 133 pares `SCORER_ACCEPT`, que son baratos, y los 39 fusionados primero;
      - una muestra aleatoria de `SCORER_REJECT` que tocan el top-1,000;
@@ -861,4 +867,4 @@ Formato: **ID · Fecha · Título** → Contexto / Opciones / Decisión / Eviden
   4. **Juez:** ordenar la cola por `p_same × proveedores nuevos` de un clúster con ≤ 2 proveedores, en lugar de
      `fused` (D-145 (3)). La cola por candidato ya existe en `winners-v2/cola-juez-cv2.2.csv`.
   5. **Paso de variantes:** revisar por qué D-063 dejó separados «pin de uñas» y «pin uñas» (mismo proveedor, H-176).
-- **Estado:** propuesta; decide el orquestador.
+- **Estado:** punto 1 implementado (`fix/review-2`); puntos 2–5, propuesta; decide el orquestador.

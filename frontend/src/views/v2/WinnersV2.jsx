@@ -6,7 +6,8 @@ import { Search, Users, Trophy } from 'lucide-react'
 import { fetchOverviewV2, fetchWinnersV2 } from '../../api.js'
 import ClusterDrawer from './ClusterDrawer.jsx'
 import {
-  CandidateBadge, DemoBanner, Img, PBar, Pager, STATUSES, STATUS_LABEL, StatusBadge, TIERS, TIER_LABEL, TierBadge,
+  BASES, BASIS_LABEL, CandidateBadge, DemoBanner, Img, PBar, Pager, STATUSES, STATUS_LABEL, StatusBadge, TIERS,
+  TIER_LABEL, TierBadge,
   dominioLabel, fmtN, marginPct, num, plural, priceRange, showStatus, useDebounced,
 } from './shared.jsx'
 
@@ -36,7 +37,7 @@ function WinnerCard({ w, onOpen }) {
             <Users size={12} />{plural(w.n_suppliers, 'proveedor', 'proveedores')}
             {verified != null && verified !== w.n_suppliers && <b className="v2-warn" title="proveedores tras la verificación"> → {fmtN(verified)}</b>}
           </span>
-          {showStatus(w, w.n_suppliers) && <StatusBadge status={w.verification_status} />}
+          {showStatus(w, w.n_suppliers) && <StatusBadge status={w.verification_status} basis={w.verification_basis} />}
         </div>
         <PBar p={w.p_low_saturation} upper={w.s_upper90} />
         <div className="meta">
@@ -57,6 +58,7 @@ export default function WinnersV2() {
   const [ov, setOv] = useState(null)
   const [q, setQ] = useState('')
   const [status, setStatus] = useState('')
+  const [basis, setBasis] = useState('') // D-149 (1): verified by the judge or by the scorer
   const [tier, setTier] = useState('')
   const [dominio, setDominio] = useState('')
   const [ordering, setOrdering] = useState('score')
@@ -69,14 +71,14 @@ export default function WinnersV2() {
   const dq = useDebounced(q)
 
   useEffect(() => { fetchOverviewV2().then(setOv).catch(() => setOv(null)) }, [])
-  useEffect(() => { setPage(1) }, [dq, status, tier, dominio, ordering, candidate])
+  useEffect(() => { setPage(1) }, [dq, status, basis, tier, dominio, ordering, candidate])
   useEffect(() => {
     setLoading(true)
-    fetchWinnersV2({ q: dq, status, tier, dominio, ordering, candidate, page })
+    fetchWinnersV2({ q: dq, status, basis, tier, dominio, ordering, candidate, page })
       .then((d) => { setData(d); setErr(null) })
       .catch((e) => setErr(String(e)))
       .finally(() => setLoading(false))
-  }, [dq, status, tier, dominio, ordering, candidate, page])
+  }, [dq, status, basis, tier, dominio, ordering, candidate, page])
 
   const byStatus = (candidate ? ov?.winners?.candidates_by_status : ov?.winners?.by_status) || {}
   const noun = candidate ? ['ganador', 'ganadores'] : ['clúster', 'clústeres']
@@ -102,6 +104,11 @@ export default function WinnersV2() {
         <select value={status} onChange={(e) => setStatus(e.target.value)} aria-label="Estado de verificación">
           <option value="">Todos los estados</option>
           {STATUSES.map((s) => <option key={s} value={s}>{STATUS_LABEL[s]} ({fmtN(byStatus[s] ?? 0)})</option>)}
+        </select>
+        <select value={basis} onChange={(e) => setBasis(e.target.value)} aria-label="Base de la verificación"
+          title="Quién resolvió los pares dudosos: el juez, el scorer calibrado, ambos o ninguno (no había)">
+          <option value="">Verificación: juez o scorer</option>
+          {BASES.map((b) => <option key={b} value={b}>Resueltos por: {BASIS_LABEL[b]}</option>)}
         </select>
         <select value={tier} onChange={(e) => setTier(e.target.value)} aria-label="Competencia">
           <option value="">Toda competencia</option>

@@ -40,6 +40,18 @@ export const STATUS_LABEL = {
 }
 export const STATUSES = ['VERIFIED', 'UNVERIFIED', 'PENDING', 'REJECTED']
 
+// How the doubtful (gray) pairs of a cluster were resolved: API field verification_basis (D-149 (1)).
+// A cluster VERIFIED by the calibrated scorer alone (ps1 rejected its gray pairs) is not the same as one
+// the judge looked at: the badge says which.
+export const BASIS_LABEL = { judge: 'juez', scorer: 'scorer', mixed: 'juez + scorer', none: 'sin pares dudosos' }
+export const BASIS_HINT = {
+  judge: 'El juez (o una etiqueta humana) resolvió sus pares dudosos',
+  scorer: 'Solo el scorer calibrado (ps1) resolvió sus pares dudosos; ningún veredicto del juez',
+  mixed: 'Pares dudosos resueltos por el juez y por el scorer',
+  none: 'No tenía pares dudosos: las reglas rechazaron todos sus parecidos',
+}
+export const BASES = ['judge', 'scorer', 'mixed', 'none']
+
 export const JOIN_LABEL = {
   AUTO_ACCEPT: 'auto (score alto)', JUDGE_TEXT: 'juez texto', JUDGE_VISION: 'juez visión',
   TITLE_EXACT: 'título exacto', PHASH: 'misma foto', HUMAN: 'humano', SINGLETON: 'único',
@@ -78,12 +90,13 @@ export function TierBadge({ tier }) {
 
 const STATUS_ICON = { VERIFIED: ShieldCheck, REJECTED: ShieldAlert, PENDING: Clock, UNVERIFIED: ShieldQuestion }
 
-export function StatusBadge({ status }) {
+export function StatusBadge({ status, basis }) {
   if (!status) return null
   const Icon = STATUS_ICON[status] || ShieldQuestion
+  const withBasis = status === 'VERIFIED' && BASIS_LABEL[basis]
   return (
-    <span className={`v2-badge st-${status}`}>
-      <Icon size={11} />{STATUS_LABEL[status] || status}
+    <span className={`v2-badge st-${status}${withBasis ? ` basis-${basis}` : ''}`} title={withBasis ? BASIS_HINT[basis] : undefined}>
+      <Icon size={11} />{STATUS_LABEL[status] || status}{withBasis && ` (${BASIS_LABEL[basis]})`}
     </span>
   )
 }

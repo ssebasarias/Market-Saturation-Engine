@@ -3,7 +3,7 @@ import { useEffect, useState } from 'react'
 import { X, Users, Gavel, Link2, ListTree, ChevronRight } from 'lucide-react'
 import { fetchClusterV2 } from '../../api.js'
 import {
-  CandidateBadge, Img, PBar, STATUS_LABEL, StatusBadge, TierBadge, JOIN_LABEL, LABEL_SHORT, dominioLabel, fmtN,
+  BASIS_LABEL, CandidateBadge, Img, PBar, STATUS_LABEL, StatusBadge, TierBadge, JOIN_LABEL, LABEL_SHORT, dominioLabel, fmtN,
   marginPct, money, num, pct, plural, priceRange, showStatus,
 } from './shared.jsx'
 
@@ -66,6 +66,7 @@ export default function ClusterDrawer({ clusterId, onClose }) {
   // n_suppliers_verified, which is NULL in almost every cluster.
   const verifiedSub = !d ? null : w
     ? `${STATUS_LABEL[w.verification_status] || w.verification_status}${
+      w.verification_status === 'VERIFIED' && BASIS_LABEL[w.verification_basis] ? ` (${BASIS_LABEL[w.verification_basis]})` : ''}${
       d.n_suppliers_verified != null && d.n_suppliers_verified !== d.n_suppliers ? ` · ${fmtN(d.n_suppliers_verified)} tras verificar` : ''}`
     : d.n_suppliers_verified != null ? `${fmtN(d.n_suppliers_verified)} verificados` : null
 
@@ -85,7 +86,7 @@ export default function ClusterDrawer({ clusterId, onClose }) {
                 <div className="chips">
                   {w?.is_candidate && <CandidateBadge rank={w.rank} />}
                   <TierBadge tier={d.competition_tier} />
-                  {showStatus(w, d.n_suppliers) && <StatusBadge status={w.verification_status} />}
+                  {showStatus(w, d.n_suppliers) && <StatusBadge status={w.verification_status} basis={w.verification_basis} />}
                   {d.dominio_uso && <span className="chip">{dominioLabel(d.dominio_uso)}</span>}
                   {(d.concept_name || d.concept_key) && <span className="chip">{d.concept_name || d.concept_key}</span>}
                 </div>
@@ -118,7 +119,7 @@ export default function ClusterDrawer({ clusterId, onClose }) {
                       <TierBadge tier={c.competition_tier} />
                       <span className="v2-muted">{fmtN(c.n_suppliers)} prov.</span>
                       {c.winner?.is_candidate && <CandidateBadge rank={c.winner.rank} />}
-                      {showStatus(c.winner, c.n_suppliers) && <StatusBadge status={c.winner.verification_status} />}
+                      {showStatus(c.winner, c.n_suppliers) && <StatusBadge status={c.winner.verification_status} basis={c.winner.verification_basis} />}
                       <ChevronRight size={14} />
                     </button>
                   ))}

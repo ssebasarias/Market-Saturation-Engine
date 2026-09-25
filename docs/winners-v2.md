@@ -76,6 +76,13 @@ Se aplica la primera regla que se cumpla:
 | `UNVERIFIED` | la búsqueda de duplicados no pudo examinar el clúster: no hay tablas de pares, o **ningún miembro tiene embedding visual**. El camino solo-texto ve el 18 % de los duplicados reales (H-072) |
 | `VERIFIED` | se juzgaron todos los pares grises entre proveedores, o no había ninguno. En un build sin juez significa «no había nada dudoso», no que el juez lo confirmara |
 
+**Quién verificó (D-149 (1)).** Desde `wv2.3` un par gris también queda resuelto por un `SCORER_REJECT` del
+clusterizador (D-147, D-148), así que VERIFIED puede no tener ningún veredicto del juez. La API expone
+`verification_basis` sin tocar el estado: `judge` (`breakdown.pending.gray_judged > 0`, sin `gray_scored`),
+`scorer` (solo `gray_scored > 0`), `mixed` (ambos) o `none` (no había pares grises). En `cv2.2`, de los candidatos
+VERIFIED, 1 es `judge`, 1,455 `scorer` y 4,321 `none` (H-175). La UI marca «verificado (scorer)» aparte y la lista
+filtra con `?basis=` ([ui-v2.md](ui-v2.md), `GET /api/v2/winners/`).
+
 Solo se cuentan los pares que podrían **añadir** un proveedor. Un par con un listado de un proveedor que ya está en el clúster no cambia el conteo.
 
 `verification_log` es una lista que la UI v2 (`ClusterDrawer`) muestra paso a paso:

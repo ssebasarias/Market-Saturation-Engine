@@ -906,3 +906,43 @@ class Review2ApiRobustnessTests(V2Base):
             d = self.client.get(f"/api/v2/clusters/{fam.pk}/").json()
         assert d["n_children"] == 2
         assert [c["cluster_id"] for c in d["children"]] == [cand.pk], f"sliced before ordering; plain={plain.pk}"
+
+
+# ── D-149 (1): verified by the judge or by the scorer ─────────────────────────
+@pytest.mark.django_db
+class VerificationBasisTests(V2Base):
+    def setUp(self):
+        super().setUp()
+        pend = {"gray_pairs": 3, "gray_judged": 0, "gray_scored": 3, "gray_pending": 0}
+        WinnerV2.objects.filter(pk=self.w_brush.pk).update(  # VERIFIED only because ps1 rejected its gray pairs
+            breakdown={"pending": pend})
+        WinnerV2.objects.filter(pk=self.w_fountain.pk).update(
+            breakdown={"pending": {**pend, "gray_judged": 1, "gray_scored": 2}})
+        WinnerV2.objects.filter(pk=self.w_f9.pk).update(breakdown={"pending": {"gray_judged": 2}})  # pre-wv2.3
+
+    def basis(self, url):
+        r = self.client.get(url)
+        assert r.status_code == 200, r.content[:300]
+        return {c["cluster_id"]: c["verification_basis"] for c in r.json()["results"]}
+
+    def test_cards_carry_the_basis(self):
+        assert self.basis("/api/v2/winners/") == {
+            self.c_brush.pk: "scorer", self.c_fountain.pk: "mixed", self.c_f9.pk: "judge"}
+        assert self.client.get("/api/v2/winners/?build=demo").json()["results"][0]["verification_basis"] == "none"
+
+    def test_basis_filter(self):
+        assert set(self.basis("/api/v2/winners/?basis=scorer")) == {self.c_brush.pk}
+        assert set(self.basis("/api/v2/winners/?basis=SCORER,mixed")) == {self.c_brush.pk, self.c_fountain.pk}
+        assert set(self.basis("/api/v2/winners/?basis=judge")) == {self.c_f9.pk}  # no gray_scored key = 0
+        assert set(self.basis("/api/v2/winners/?basis=none")) == set()
+        assert set(self.basis("/api/v2/winners/?basis=scorer&status=VERIFIED")) == {self.c_brush.pk}
+        r = self.client.get("/api/v2/winners/?basis=llm")
+        assert r.status_code == 400 and "basis" in r.json()
+
+    def test_cluster_detail_and_children_carry_the_basis(self):
+        d = self.client.get(f"/api/v2/clusters/{self.c_brush.pk}/").json()
+        assert d["winner_detail"]["verification_basis"] == "scorer"
+        assert d["winner_detail"]["verification_status"] == "VERIFIED"  # the status enum is unchanged
+        fam = self.client.get(f"/api/v2/clusters/{self.fam_pets.pk}/").json()
+        assert {c["cluster_id"]: c["winner"]["verification_basis"] for c in fam["children"]} == {
+            self.c_brush.pk: "scorer", self.c_fountain.pk: "mixed"}
