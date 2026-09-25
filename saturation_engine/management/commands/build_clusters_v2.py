@@ -3,6 +3,8 @@
     py manage.py build_clusters_v2 --build cv2.1 --no-judge
     py manage.py build_clusters_v2 --build cv2.1 --judge-budget-minutes 45 --rebuild
     py manage.py build_clusters_v2 --build cv2.2 --judge-cache-only --rebuild    # + scorer ps1 (D-147)
+    py manage.py build_clusters_v2 --build cv2.4-lab --judge-cache-only --bands bands-v2 --scorer-version ps2
+        # proposals D-210…D-213: bands-v2 guards + scorer ps2 (psb-v2 thresholds from SCORER_CONFIGS)
 
 See docs/cluster-v2.md. Thresholds: ``services/clustering_v2/config.py``.
 
@@ -25,9 +27,10 @@ from saturation_engine.services import build_registry
 from saturation_engine.services.clustering_v2 import persist
 from saturation_engine.services.clustering_v2.config import (
     ARBITER_V1,
-    BANDS_V1,
+    BANDS_CONFIGS,
     CLUSTER_V1,
     FAMILY_V1,
+    SCORER_CONFIGS,
     SCORER_V1,
     merged,
 )
@@ -55,6 +58,15 @@ class Command(BaseCommand):
                                  f"judge and humans (default {SCORER_V1['model_version']}; D-147)")
         parser.add_argument("--no-scorer", action="store_true",
                             help="do not use the calibrated pair scorer (pure rules + judge build)")
+        parser.add_argument("--scorer-accept", type=float, default=None,
+                            help="p_same >= this -> SCORER_ACCEPT (default: the version's config, e.g. psb-v1 0.90)")
+        parser.add_argument("--scorer-reject", type=float, default=None,
+                            help="p_same < this -> SCORER_REJECT (default: the version's config, e.g. psb-v1 0.00378)")
+        parser.add_argument("--bands", default="bands-v1", choices=sorted(BANDS_CONFIGS),
+                            help="pair band rules (default bands-v1; bands-v2 is a proposal, D-210)")
+        parser.add_argument("--no-labels", action="store_true",
+                            help="ignore the trusted labels (HUMAN/CLAUDE): signals only, to measure without "
+                                 "circularity (H-221)")
         parser.add_argument("--cut", type=float, default=None, help=f"product cut (default {CLUSTER_V1['cut']})")
         parser.add_argument("--family-cut", type=float, default=None, help=f"default {FAMILY_V1['cut']}")
         parser.add_argument("--no-families", action="store_true")
@@ -98,12 +110,14 @@ class Command(BaseCommand):
             text_model=opts["judge_text_model"],
             vision_model=opts["judge_vision_model"],
             families=not opts["no_families"],
-            bands_cfg=merged(BANDS_V1),
+            use_labels=not opts["no_labels"],
+            bands_cfg=merged(BANDS_CONFIGS[opts["bands"]]),
             cluster_cfg=merged(CLUSTER_V1, variant_attach=False if opts["no_variants"] else None),
             family_cfg=merged(FAMILY_V1, cut=opts["family_cut"]),
             arbiter_cfg=merged(ARBITER_V1, judge_classes=classes),
-            scorer_cfg=merged(SCORER_V1, model_version=opts["scorer_version"],
-                              enabled=False if opts["no_scorer"] else None),
+            scorer_cfg=merged(SCORER_CONFIGS.get(opts["scorer_version"] or SCORER_V1["model_version"], SCORER_V1),
+                              model_version=opts["scorer_version"], accept=opts["scorer_accept"],
+                              reject=opts["scorer_reject"], enabled=False if opts["no_scorer"] else None),
         )
         if options.arbiter_cfg.get("text_model") == "gemma3:4b" and not opts["judge_text_model"]:
             raise CommandError("gemma3:4b cannot be the gray-zone judge (D-015)")
@@ -165,6 +179,8 @@ class Command(BaseCommand):
         w("")
         w(f"=== build_clusters_v2 {s['build_version']} — resumen ===")
         w(f"universo: {s['universe']['n_products']:,} listings; pares: {s['universe']['n_pairs']:,}")
+        w(f"bandas: {s['options'].get('bands_version')}; etiquetas de confianza: "
+          f"{'sí' if s['options'].get('use_labels', True) else 'no (--no-labels)'}")
         w(f"bandas iniciales (entre proveedores): {s['bands_initial']['cross_supplier_band']}")
         w(f"bandas finales (entre proveedores):   {s['bands_final']['cross_supplier_band']}")
         j = s["judge"]

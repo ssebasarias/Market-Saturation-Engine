@@ -19,6 +19,8 @@ classified in well under a second. Thresholds live in ``config.BANDS_V1``.
 
 from __future__ import annotations
 
+import re
+import unicodedata
 from collections import Counter
 from dataclasses import dataclass, field, fields
 from typing import Iterable, Mapping
@@ -71,12 +73,23 @@ class PairTable:
     phash_min_hamming: np.ndarray  # float64 (NaN = NULL)
     source: np.ndarray = None  # "cp" (candidate_pairs) | "label" (human label only)
     price_lo: np.ndarray = None  # float64: the lower of the two sale prices (NaN = unknown)
+    # --- catalog context of the pair (``attach_context``); only ``bands-v2`` reads it (D-210) ----------
+    title_core_freq: np.ndarray = None  # int64: active listings sharing the title_core (max of both; -1 unknown)
+    both_have_image: np.ndarray = None  # int8: 1 both have an image URL, 0 one lacks it, -1 unknown
+    model_conflict: np.ndarray = None  # bool: both raw titles carry model codes and they share none
 
     def __post_init__(self):
+        n = len(self.pid_a)
         if self.source is None:
-            self.source = np.full(len(self.pid_a), "cp", dtype=object)
+            self.source = np.full(n, "cp", dtype=object)
         if self.price_lo is None:
-            self.price_lo = np.full(len(self.pid_a), np.nan)
+            self.price_lo = np.full(n, np.nan)
+        if self.title_core_freq is None:
+            self.title_core_freq = np.full(n, -1, dtype=np.int64)
+        if self.both_have_image is None:
+            self.both_have_image = np.full(n, -1, dtype=np.int8)
+        if self.model_conflict is None:
+            self.model_conflict = np.zeros(n, dtype=bool)
 
     def __len__(self) -> int:
         return len(self.pid_a)
@@ -110,6 +123,10 @@ class PairTable:
             phash_min_hamming=f("phash_min_hamming"),
             source=np.array([r.get("source", "cp") for r in rows], dtype=object),
             price_lo=f("price_lo"),
+            title_core_freq=i("title_core_freq"),
+            both_have_image=np.array([-1 if r.get("both_have_image") is None else int(bool(r["both_have_image"]))
+                                      for r in rows], dtype=np.int8),
+            model_conflict=np.array([bool(r.get("model_conflict", False)) for r in rows], dtype=bool),
         )
 
     def take(self, idx) -> "PairTable":
@@ -139,6 +156,107 @@ def add_label_only_pairs(pt: PairTable, labels: Mapping[tuple[int, int], str],
     if not extra:
         return pt
     return pt.concat(PairTable.from_records(extra))
+
+
+# =============================================================================
+# Catalog context of a pair (bands-v2, D-210)
+# =============================================================================
+_CODE_JOIN = re.compile(r"(?<=[a-z])[-_](?=\d)|(?<=\d)[-_](?=[a-z])")
+_CODE_TOKEN = re.compile(r"[a-z0-9]+")
+#: tokens with letters and digits that are a quantity, a unit, a pack or an ordinal, not a model:
+#: 30ml, 450g, 12v, 4k, 1080p, 64gb, x3, x100, 2x, 1ra, 2da, 3en1...
+_NOT_A_CODE = re.compile(
+    r"^(?:x?\d+(?:ml|l|lt|lts|g|gr|grs|kg|mg|cm|mm|m|mt|mts|w|v|mah|ah|a|gb|tb|mb|oz|hz|khz|k|p|x|u|und|unds|uds"
+    r"|un|pcs|pc|pz|pzs|piezas|pulg|in|da|do|ra|ro|er|ta|to|va|vo|na|no|mo|ma|s|h|d)|x\d+|\d+x\d*|\d*(?:en|in)\d+)$"
+)
+
+
+def model_codes(title: str | None) -> frozenset[str]:
+    """Model references of a raw title: tokens with letters and digits that are not a quantity, a unit, a
+    pack or an ordinal ("NF9250", "T-500" -> {"nf9250", "t500"}; "30ml", "x3", "4K" are not). Pure.
+
+    ``title_core`` / ``title_clean`` drop these codes (H-240: "Reloj Naviforce Original Nf9250 Analogo" and
+    "... Nf8070 ..." share the title_core "reloj naviforce original analogo"), so they are read from the
+    raw title.
+    """
+    t = unicodedata.normalize("NFKD", (title or "").lower())
+    t = "".join(c for c in t if not unicodedata.combining(c))
+    t = _CODE_JOIN.sub("", t)
+    out = set()
+    for w in _CODE_TOKEN.findall(t):
+        if len(w) < 2 or w.isdigit() or w.isalpha() or _NOT_A_CODE.match(w):
+            continue
+        out.add(w)
+    return frozenset(out)
+
+
+def codes_conflict(a: frozenset, b: frozenset) -> bool:
+    """Both titles name a model and no model is shared (T500 vs T800). Pure."""
+    return bool(a) and bool(b) and not (a & b)
+
+
+def attach_context(pt: PairTable, pids: np.ndarray, titles: np.ndarray, title_cores: np.ndarray,
+                   has_image_url: np.ndarray) -> PairTable:
+    """Fill ``title_core_freq``, ``both_have_image`` and ``model_conflict`` of ``pt`` in place from the
+    catalog columns (``pids`` sorted; ``titles`` raw; ``title_cores``; ``has_image_url``). Pure.
+
+    ``title_core_freq`` = number of catalog listings with the pair's ``title_core`` (the larger of the two
+    sides; 0 when the core is empty). A pair whose product is not in the catalog keeps -1 / unknown.
+    """
+    pids = np.asarray(pids, dtype=np.int64)
+    n = len(pt)
+    if not n:
+        return pt
+    cores = np.asarray(title_cores, dtype=object)
+    freq = np.zeros(len(pids), dtype=np.int64)
+    nonempty = np.array([bool(c) for c in cores], dtype=bool)
+    if nonempty.any():
+        uniq, inv, counts = np.unique(cores[nonempty].astype(str), return_inverse=True, return_counts=True)
+        freq[nonempty] = counts[inv]
+
+    def node(ids):
+        ids = np.asarray(ids, dtype=np.int64)
+        if not len(pids):
+            return np.full(len(ids), -1, dtype=np.int64)
+        pos = np.clip(np.searchsorted(pids, ids), 0, len(pids) - 1)
+        return np.where(pids[pos] == ids, pos, -1)
+
+    na, nb = node(pt.pid_a), node(pt.pid_b)
+    known = (na >= 0) & (nb >= 0)
+    ca, cb = np.clip(na, 0, None), np.clip(nb, 0, None)
+    fq = np.maximum(freq[ca], freq[cb]) if len(pids) else np.zeros(n, dtype=np.int64)
+    pt.title_core_freq = np.where(known, fq, -1).astype(np.int64)
+    img = np.asarray(has_image_url, dtype=bool)
+    both = (img[ca] & img[cb]) if len(pids) else np.zeros(n, dtype=bool)
+    pt.both_have_image = np.where(known, both.astype(np.int8), -1).astype(np.int8)
+    code_cache: dict[int, frozenset] = {}
+    titles = np.asarray(titles, dtype=object)
+
+    def codes(k: int) -> frozenset:
+        if k not in code_cache:
+            code_cache[k] = model_codes(titles[k])
+        return code_cache[k]
+
+    conflict = np.zeros(n, dtype=bool)
+    for r in np.flatnonzero(known):
+        conflict[r] = codes_conflict(codes(int(na[r])), codes(int(nb[r])))
+    pt.model_conflict = conflict
+    return pt
+
+
+def attach_catalog_context(pt: PairTable, catalog) -> PairTable:
+    """``attach_context`` with a ``clustering_v2.data.Catalog``."""
+    return attach_context(pt, catalog.pids, catalog.title, catalog.title_core, catalog.has_image_url)
+
+
+#: bands keys that read the catalog context of a pair (``attach_context``)
+CONTEXT_KEYS = ("title_exact_max_core_freq", "model_code_guard", "text_only_requires_missing_image",
+                "title_exact_no_visual_requires_missing_image")
+
+
+def needs_context(cfg: Mapping) -> bool:
+    """True when the bands config uses the catalog context of a pair (bands-v2)."""
+    return any(cfg.get(k) not in (None, False) for k in CONTEXT_KEYS)
 
 
 # =============================================================================
@@ -274,15 +392,38 @@ def classify_pairs(pt: PairTable, cfg: Mapping = BANDS_V1,
     band_lo = _ge(v, cfg["gray_visual_min"])
     title_ok = _ge(t, cfg["title_accept"])
     jac_ok = _ge(jac, cfg["jaccard_accept"])
-    assign(tce & _ge(v, cfg["title_exact_visual_min"]), ACCEPT, "TITLE_EXACT", J_TITLE)
+    text_ok = _ge(t, cfg["text_only_title_accept"]) | _ge(jac, cfg["text_only_jaccard_accept"])
+    # bands-v2 guards (D-210; all off in bands-v1): a generic title_core, disjoint model codes, a text-only
+    # match while both photos exist but are not embedded yet, and the VISUAL_TITLE rule switched off
+    g = _guards(pt, cfg, tce, v)
+    te_visual = tce & _ge(v, cfg["title_exact_visual_min"])
+    assign(te_visual & ~g["code"] & ~(g["generic"] & ~g["generic_visual_ok"]), ACCEPT, "TITLE_EXACT", J_TITLE)
     phash_ok = ~np.isnan(pt.phash_min_hamming) & (np.nan_to_num(pt.phash_min_hamming, nan=99) <= cfg["phash_accept_max"])
     assign(phash_ok & _ge(v, cfg["phash_visual_min"]), ACCEPT, "PHASH", J_PHASH)
     assign(_ge(v, cfg["visual_accept"]), ACCEPT, "VISUAL_HIGH", J_AUTO)
-    assign(band_lo & title_ok, ACCEPT, "VISUAL_TITLE", J_AUTO)
-    assign(band_lo & jac_ok, ACCEPT, "VISUAL_JACCARD", J_AUTO)
-    text_ok = _ge(t, cfg["text_only_title_accept"]) | _ge(jac, cfg["text_only_jaccard_accept"])
-    assign(no_visual & tce & text_ok, ACCEPT, "TITLE_EXACT", J_TITLE)
-    assign(no_visual & text_ok, ACCEPT, "TEXT_ONLY", J_AUTO)
+    vt_band = _ge(v, cfg.get("visual_title_visual_min", cfg["gray_visual_min"]))
+    vt_title = _ge(t, cfg.get("visual_title_title_min", cfg["title_accept"]))
+    vt_on = bool(cfg.get("visual_title_enabled", True))
+    if vt_on:
+        assign(vt_band & vt_title & ~g["code"], ACCEPT, "VISUAL_TITLE", J_AUTO)
+    # bands-v2: a pair with equal title_core has token Jaccard 1 by construction, so VISUAL_JACCARD would
+    # re-accept it below the TITLE_EXACT visual floor and past the generic-title guard
+    vj_skip = tce if cfg.get("visual_jaccard_excludes_title_core_equal") else np.zeros(n, dtype=bool)
+    assign(band_lo & jac_ok & ~g["code"] & ~vj_skip, ACCEPT, "VISUAL_JACCARD", J_AUTO)
+    te_text = no_visual & tce & text_ok
+    assign(te_text & ~g["code"] & ~g["generic"] & ~g["te_pending"], ACCEPT, "TITLE_EXACT", J_TITLE)
+    assign(no_visual & text_ok & ~g["code"] & ~g["generic"] & ~g["pending"], ACCEPT, "TEXT_ONLY", J_AUTO)
+    # 3b) what bands-v1 would have accepted and a bands-v2 guard stopped stays GRAY (never REJECT), with a
+    #     reason that names the guard
+    v1_text_accept = te_visual | (band_lo & (title_ok | jac_ok)) | (no_visual & text_ok)
+    assign(g["code"] & v1_text_accept, GRAY, "GRAY_MODEL_CODE")
+    assign(g["generic"] & (te_visual | te_text | (band_lo & jac_ok)), GRAY, "GRAY_GENERIC_TITLE")
+    if cfg.get("visual_jaccard_excludes_title_core_equal"):
+        # equal title_core with visual in [title_exact_visual_min of v1, of v2): bands-v1 accepted it
+        assign(tce & _ge(v, BANDS_V1["title_exact_visual_min"]), GRAY, "GRAY_TITLE_LOW_VISUAL")
+    assign((g["pending"] | g["te_pending"]) & no_visual & text_ok, GRAY, "GRAY_TEXT_IMAGE_PENDING")
+    if not vt_on:
+        assign(band_lo & title_ok, GRAY, "GRAY_VISUAL_TITLE")
     # 4) reject rules
     assign(has_v & _lt(v, cfg["reject_visual_below"]) & _lt(t, cfg["reject_title_below"]), REJECT, "LOW_SIGNAL")
     nv_gray = (_ge(t, cfg["no_visual_gray_title_min"]) | _ge(jac, cfg.get("no_visual_gray_jaccard_min", 2.0))
@@ -300,6 +441,40 @@ def classify_pairs(pt: PairTable, cfg: Mapping = BANDS_V1,
         d.band_initial = _initial_from_signals(d, pt, human_labels)
     recompute_weights(d)
     return d
+
+
+def _guards(pt: PairTable, cfg: Mapping, tce: np.ndarray, v: np.ndarray) -> dict[str, np.ndarray]:
+    """Masks of the bands-v2 guards (all False when the config does not ask for them, i.e. bands-v1).
+
+    * ``generic``: equal ``title_core`` shared by more than ``title_exact_max_core_freq`` catalog listings
+      (a template title such as "reloj naviforce original analogo", 19 listings, H-240); TITLE_EXACT then
+      needs ``visual >= title_exact_generic_visual_min`` (``generic_visual_ok``) and never applies without
+      visual, TEXT_ONLY neither;
+    * ``code``: both raw titles carry model codes and share none (``model_code_guard``): no text-based
+      ACCEPT rule applies (TITLE_EXACT, VISUAL_TITLE, VISUAL_JACCARD, TEXT_ONLY);
+    * ``pending``: no visual cosine although both products have an image URL
+      (``text_only_requires_missing_image``): the photos exist but are not embedded, so TEXT_ONLY waits
+      (GRAY); ``te_pending`` is the same for the text-only TITLE_EXACT
+      (``title_exact_no_visual_requires_missing_image``).
+    """
+    n = len(pt)
+    z = np.zeros(n, dtype=bool)
+    if needs_context(cfg) and n and (np.asarray(pt.title_core_freq) < 0).all()             and (np.asarray(pt.both_have_image) < 0).all():
+        raise ValueError(f"bands {cfg.get('version')!r} need the catalog context of the pairs: "
+                         "call bands.attach_catalog_context(pairs, catalog) first")
+    out = {"generic": z, "generic_visual_ok": z, "code": z, "pending": z, "te_pending": z}
+    max_freq = cfg.get("title_exact_max_core_freq")
+    if max_freq is not None:
+        out["generic"] = tce & (np.asarray(pt.title_core_freq) > int(max_freq))
+        out["generic_visual_ok"] = _ge(v, float(cfg.get("title_exact_generic_visual_min", 2.0)))
+    if cfg.get("model_code_guard"):
+        out["code"] = np.asarray(pt.model_conflict, dtype=bool).copy()
+    pending = np.asarray(pt.both_have_image) == 1
+    if cfg.get("text_only_requires_missing_image"):
+        out["pending"] = pending
+    if cfg.get("title_exact_no_visual_requires_missing_image"):
+        out["te_pending"] = pending
+    return out
 
 
 def _initial_from_signals(d: Decisions, pt: PairTable, labels) -> np.ndarray:
