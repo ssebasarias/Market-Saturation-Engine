@@ -38,6 +38,7 @@ Dimensions (assumed centimetres)
 
 from __future__ import annotations
 
+import math
 from dataclasses import dataclass
 from decimal import Decimal, InvalidOperation
 
@@ -74,16 +75,23 @@ class PhysicalNorm:
 
 
 def _to_float(value) -> float | None:
+    """Finite float or ``None``: NaN / Infinity are unknown, never a measurement.
+
+    A NaN weight used to pass every comparison (``nan <= 0`` is False) and was
+    written as ``weight_kg_norm = NaN`` (review H-125).
+    """
     if value is None:
         return None
     if isinstance(value, bool):
         return None
     if isinstance(value, (int, float)):
-        return float(value)
-    try:
-        return float(Decimal(str(value).strip()))
-    except (InvalidOperation, ValueError):
-        return None
+        x = float(value)
+    else:
+        try:
+            x = float(Decimal(str(value).strip()))
+        except (InvalidOperation, ValueError):
+            return None
+    return x if math.isfinite(x) else None
 
 
 def _weight(w: float | None, four_equal: bool):
