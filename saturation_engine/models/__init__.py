@@ -40,3 +40,4 @@ from .retrieval import CandidatePair, ProductTitleEmbedding  # noqa: F401
 from .judge import PairJudgment  # noqa: F401
 from .concept import Concept, ProductConcept  # noqa: F401
 from .pair_decision import PairDecision  # noqa: F401
+from .pair_score import PairScore  # noqa: F401

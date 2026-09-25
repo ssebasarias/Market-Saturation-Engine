@@ -1,0 +1,113 @@
+{
+ "n_scored": 701545,
+ "crosstab_initial_s_nom": {
+  "ACCEPT": {
+   "ACCEPT": 1474,
+   "GRAY": 5884,
+   "REJECT": 4002
+  },
+  "GRAY": {
+   "ACCEPT": 133,
+   "GRAY": 14255,
+   "REJECT": 145323
+  },
+  "REJECT": {
+   "ACCEPT": 0,
+   "GRAY": 390,
+   "REJECT": 530084
+  }
+ },
+ "crosstab_initial_s_fnr": {
+  "ACCEPT": {
+   "ACCEPT": 1474,
+   "GRAY": 9332,
+   "REJECT": 554
+  },
+  "GRAY": {
+   "ACCEPT": 133,
+   "GRAY": 74681,
+   "REJECT": 84897
+  },
+  "REJECT": {
+   "ACCEPT": 0,
+   "GRAY": 68057,
+   "REJECT": 462417
+  }
+ },
+ "gray": {
+  "n": 159617,
+  "to_accept": 133,
+  "to_reject_nominal": 145247,
+  "still_gray_nominal": 14237,
+  "to_reject_fnr": 84880,
+  "still_gray_fnr": 74604,
+  "sum_p": 3845.81634671,
+  "sum_p_rejected_nominal": 1317.29127705,
+  "sum_p_rejected_fnr": 217.77876071999998
+ },
+ "gray_zone_size": {
+  "bands_v1_initial": 159711,
+  "after_judge": 159617,
+  "ps1_nominal": 20529,
+  "ps1_fnr": 152070,
+  "rules_plus_ps1_nominal": 14237,
+  "rules_plus_ps1_fnr": 74604
+ },
+ "prior_sensitivity_gray": {
+  "0.5": [
+   0,
+   150132,
+   97197,
+   2192.798165991349
+  ],
+  "1.0": [
+   133,
+   145247,
+   84880,
+   3845.8163467099994
+  ],
+  "2.0": [
+   133,
+   126416,
+   28373,
+   6628.086867183205
+  ],
+  "em": [
+   0,
+   150150,
+   109185,
+   2138.6988923391464
+  ],
+  "mpe": [
+   133,
+   134228,
+   32672,
+   5417.9360106672775
+  ]
+ },
+ "clusters": {
+  "clústeres PRODUCT con ≤ 2 proveedores": 20815,
+  "… con pares GRAY pendientes que añadirían un proveedor": 13974,
+  "pares pendientes (clúster, par)": 243616,
+  "clústeres con ≥ 1 par pendiente que ps1 acepta (p ≥ 0.90)": 151,
+  "clústeres con TODOS sus pendientes en REJECT nominal (p < 0.05)": 9035,
+  "clústeres con TODOS sus pendientes en REJECT por FNR (p < 0.0038)": 1703,
+  "Σ p sobre pendientes (proveedores extra esperados, ingenuo)": 5356.16359831,
+  "Σ por proveedor nuevo de 1 − Π(1 − p) (sin contar dos veces un proveedor)": 5175.211654752729,
+  "clústeres con E[extra] ≥ 0.5 (dedup)": 2652,
+  "clústeres con E[extra] ≥ 1 (dedup)": 1456,
+  "clústeres con n_proveedores + E[extra] ≥ 3": 934,
+  "clústeres con P(ningún proveedor extra) ≥ 0.9 (independencia)": 7575,
+  "clústeres con P(ningún proveedor extra) < 0.5": 2191
+ },
+ "clusters_e_hist": {
+  "[0, 0.01]": 2054,
+  "(0.01, 0.05]": 3482,
+  "(0.05, 0.1]": 1936,
+  "(0.1, 0.25]": 2368,
+  "(0.25, 0.5]": 1482,
+  "(0.5, 1]": 1196,
+  "(1, 2]": 843,
+  "> 2": 613
+ }
+}

@@ -719,3 +719,39 @@ Formato: **ID · Fecha · Título** → Contexto / Opciones / Decisión / Eviden
 - **Decisión (vigente):** un par sin visual es `GRAY` si MiniLM ≥ 0.867, Jaccard ≥ 0.5 o bge-m3 ≥ 0.80; si no, `REJECT/NO_VISUAL_LOW_TITLE` (`BANDS_V1.no_visual_gray_*`).
 - **Propuesta (decide el orquestador):** repartir el presupuesto del juez entre pares sin foto (texto) y pares con foto dudosa (visual en [0.85, 0.953) con título medio), p. ej. 50/50, o priorizar por una P(mismo) calibrada en vez de `fused`; y usar el nivel FAMILY y los pares GRAY pendientes (`pair_decisions`) como cota superior de proveedores en la fase 4.
 - **Estado:** vigente / propuesta.
+
+## D-140 · 2026-09-25 · Etiquetas del scorer `psl-v1` con procedencia por fila — **propuesta**
+- **Contexto:** H-160, H-163; brief del orquestador; research 01 §6; estudio de similitud (T4/T7).
+- **Decisión (propuesta):** positivas = pHash ≤ 2 sin fotos genéricas, `title_core` idéntico + visual ≥ 0.70, juez qwen3:8b SAME/VARIANT ≥ 0.7 (pj-v1/pjl-v1/pj-v2, último veredicto por generación de prompt), humanas; negativas = mismo proveedor con `title_core` distinto y categorías disjuntas (tope 200 por proveedor, sin misma foto: pHash ≤ 4 o visual ≥ 0.97), claras (visual < 0.60 y MiniLM < 0.50, tope = nº de positivas), juez pj-v2 DIFFERENT_MODEL ≥ 0.8 con conflicto, humanas. Solo pares de `candidate_pairs` y del juez entre proveedores. Conflictos → fuera, salvo etiqueta humana. Umbrales en `services/pair_scorer/config.py` (`LABELS_V1`).
+- **Estado:** propuesta (implementada en `feat/pair-scorer-v2`).
+
+## D-141 · 2026-09-25 · Anti-fuga: enmascarado E2 balanceado por patrón y grupos disjuntos — **propuesta**
+- **Contexto:** H-161, estudio de similitud E2, auditoría §4.
+- **Decisión (propuesta):** NaN en el grupo de título (`title_cos_*`, `token_jaccard`, `title_core_equal`, `rank_title`, `mutual_title`, `n_lanes`) para las positivas por `title_core` y en `phash_min_hamming` para las de pHash; cada negativa recibe un patrón de enmascarado sacado sin reemplazo de los de las positivas de su estrato con/sin foto. `n_lanes` cuenta solo carriles kNN. Las variantes sin enmascarar y con enmascarado ingenuo se reportan siempre.
+- **Estado:** propuesta (implementada).
+
+## D-142 · 2026-09-25 · CV agrupada, corrección de sesgos de fuente y modelo pequeño — **propuesta**
+- **Contexto:** H-162, H-164, H-165; auditoría §4 (split aleatorio, 111 filas).
+- **Decisión (propuesta):** GroupKFold (5) sobre componentes conexas del grafo de pares etiquetados (0 productos en dos folds); rangos del mismo proveedor recalculados entre otros proveedores; pesos balanceados por clase dentro de cada estrato con/sin foto; copias sin foto del 50 % de las filas con título; LightGBM 300 árboles, 15 hojas, `min_child_samples` 50, monotonía (incluye peso y volumen); `same_dominio` fuera. Métricas por fold (media ± sd), también sin negativos claros y sobre las etiquetas del juez.
+- **Estado:** propuesta (implementada).
+
+## D-143 · 2026-09-25 · Calibración: isotónica fuera de fold + prior por estrato anclado en las reglas — **propuesta**
+- **Contexto:** H-163, H-166; research 01 §6 y 02 §1.
+- **Decisión (propuesta):** isotónica sobre puntuaciones fuera de fold con encogimiento de cada bloque hacia π_L (2 pseudo-observaciones); `p_same` = cambio de prior de π_L (0.3044) a π_T por estrato: fracción del estrato que acepta `BANDS_V1` (2.05 % con foto, 0.88 % sin foto). EM y MPE se reportan en el manifiesto; si hay ≥ 200 etiquetas humanas aleatorias, π_T se estima con ellas.
+- **Estado:** propuesta.
+
+## D-144 · 2026-09-25 · Bandas `psb-v1`: ACCEPT p ≥ 0.90, REJECT p < 0.00378 (FNR ≤ 2 %) — **propuesta**
+- **Contexto:** H-167. El brief pedía [0.05, 0.90] ajustando el FPR ≤ 1 %.
+- **Opciones:** (a) nominal p < 0.05: zona gris 14,237, pero FNR 25.5 % y 7 de 12 SAME del juez rechazados; (b) umbral por FNR ≤ 2 %: zona gris 74,604, 0 SAME del juez rechazados, Σ p rechazada 218.
+- **Decisión (propuesta):** (b). ACCEPT se mantiene en 0.90 (FPR en negativos duros 0.05 %). Los umbrales viven en `scoring.json` de cada versión.
+- **Estado:** propuesta; decide el orquestador.
+
+## D-145 · 2026-09-25 · Cómo consumen `pair_scores` el clustering y los ganadores — **propuesta**
+- **Contexto:** H-167, H-168, H-169; D-062, D-066, D-069.
+- **Decisión (propuesta):** (1) reglas, juez y humanos mandan; ps1 solo decide pares GRAY. (2) GRAY con p ≥ 0.90 → ACCEPT, `join_method = SCORER`, peso `max(fused, 0.88)`; GRAY con p < 0.00378 → REJECT sin veto. (3) La cola del juez se ordena por ganancia esperada para candidatos a ganador (p × proveedores nuevos de un clúster con ≤ 2 proveedores), no por `fused` (H-066). (4) Fase 4: `q` por par pendiente = `p_same`; por proveedor nuevo, 1 − Π(1 − p). (5) `pair_decisions` guarda la versión del scorer; se filtra `pair_scores` por `model_version` y se comprueba `features_version`.
+- **Estado:** propuesta; no implementada en `clustering_v2` (fuera del alcance de esta rama).
+
+## D-146 · 2026-09-25 · Cola de revisión humana de desacuerdos y reentrenamiento `ps2` — **propuesta**
+- **Contexto:** H-160, H-166, H-168.
+- **Decisión (propuesta):** añadir a la hoja de revisión (D-123) una cola `scorer` estratificada: ACCEPT por reglas con p < 0.05 (4,002), GRAY con p en [0.3, 0.9) y una muestra aleatoria (`random`) para estimar π_T y la precisión real. Reentrenar `ps2` cuando haya ≥ 200 etiquetas humanas; `same_dominio` vuelve cuando el concepto cubra el catálogo.
+- **Estado:** propuesta.
