@@ -346,7 +346,7 @@ Formato: **ID · Fecha · Título** → Contexto / Opciones / Decisión / Eviden
 
 ## D-074 · 2026-09-25 · Probabilidad `q` de las unidades pendientes, estimada con los pares juzgados
 - **Decisión:**
-  - Gris sin juzgar: Beta(2, 18) por tramo del score fusionado (`< 0.75` / `≥ 0.75`), actualizada con los pares grises juzgados (`pair_decisions`; si el build no tiene juez, `pair_judgments` sobre sus pares).
+  - Gris sin juzgar: Beta(2, 18) por tramo (**sin foto** / **con foto y fused < 0.75** / **con foto y fused ≥ 0.75**). Se actualiza con los pares grises juzgados de ese tramo (`pair_decisions` del build más `pair_judgments` sobre sus pares), con el número de SAME **dividido por la sensibilidad del juez, 0.5**. El benchmark del juez (§6, §8b) mide 60–70 % de «mismo» en título idéntico y 20–40 % en visual ≥ 0.95. No se resta su tasa de falso «mismo» (5–10 %): se yerra hacia penalizar los grises (principio de recall del plan v2, D-009). El tramo sin foto se separa porque el 80 % de los pares juzgados no tiene foto (H-066), mientras que el 87 % de la zona gris sí la tiene.
   - Aceptado por reglas pero sin fusionar: Beta(5, 5), actualizada con los pares ACCEPT juzgados.
   - Juzgado SAME/VARIANT sin fusionar: 0.9.
   - Juzgado DIFFERENT: resuelto (su error residual queda en `ρ`).
@@ -392,6 +392,7 @@ Formato: **ID · Fecha · Título** → Contexto / Opciones / Decisión / Eviden
   - `ClusterV2.competition_tier` se recalcula desde el recuento.
   - `ClusterV2.n_suppliers` / `n_suppliers_verified` no se tocan: son del clusterizador. Las diferencias de recuento se registran en `breakdown` y en la evidencia.
   - `breakdown.params` guarda todos los parámetros efectivos, el prior y la versión del modelo (`wv2.1`).
+  - Un `build_clusters_v2 --rebuild` borra en cascada las filas `winners_v2` del build. Hay que volver a ejecutar `score_winners_v2 --build <b>` (≈ 45 s) después de cada rebuild. El reporte fija `q` a la corrida persistida para describirla exactamente.
 - **Estado:** vigente.
 ## D-080 · 2026-09-25 · Interfaz única del juez: `services/pair_judge.py` + caché `pair_judgments` (propuesta)
 - **Contexto:** el árbitro viejo era solo texto, tenía un prompt contradictorio, ignoraba la confianza y cacheaba los fallos (auditoría §3.4; H-010).

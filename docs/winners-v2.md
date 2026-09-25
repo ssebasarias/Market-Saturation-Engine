@@ -10,7 +10,7 @@ Fase 4 del plan v2 (`docs/bitacora/plan-v2.md`). Reemplaza el puntaje de ganador
 - **Decisiones y hallazgos:** D-070…D-079 y H-070…H-079 en `docs/bitacora/`.
 - **Evidencia con cifras:**
   - `docs/evidencia/2026-09-25-winners-v2-nj.md` (build sin juez `cv2.1-nj`).
-  - `docs/evidencia/2026-09-25-winners-v2.md` (build con juez, cuando exista).
+  - `docs/evidencia/2026-09-25-winners-v2.md` (build final con juez `cv2.1`, con comparación frente a `cv2.1-nj`).
 - **Tests:** `tests/test_winners_v2_stats.py` (números calculados a mano, incluida la tabla de R04 §2.2), `tests/test_winners_v2_evidence.py` y `tests/test_winners_v2_db.py`.
 
 ## 1. Qué se mide
@@ -94,6 +94,8 @@ Solo se cuentan los pares que podrían **añadir** un proveedor. Un par con un l
    - algún listado con precio de venta ≥ 1,000 COP. Con un precio de 1 COP, la regla PRICE_GAP del clusterizador rechaza todos los parecidos del listado, que parece único por construcción (H-073).
 2. **FDR bayesiana** (R04 §2.3; Efron 2010). La tasa de falso descubrimiento local es `lfdr = 1 − p_low`. Los clústeres se ordenan por `p_low` y se toma el prefijo más largo cuya media de `lfdr` sea ≤ α (0.10 por defecto). La tasa esperada de falsos ganadores del conjunto es esa media, y se guarda en `breakdown.fdr.set_fdr`.
 3. **Tope local** `lfdr ≤ 2·α` (0.2 con α = 0.10, el umbral de reporte de Efron). Sin este tope, miles de clústeres casi seguros «arrastran» dentro del conjunto a clústeres con `p_low = 0.38` (H-074). El tope recorta el mismo prefijo, así que la FDR del conjunto sigue siendo ≤ α. `--lfdr-max 1.0` reproduce la regla literal.
+
+**Tamaño de la lista (H-070).** En `cv2.1` salen 13,427 candidatos con α = 0.10. 6,799 de ellos no tienen ningún parecido pendiente: 4,322 son VERIFIED, con foto y todos sus pares rechazados por las bandas, y 2,477 son UNVERIFIED, sin foto ni pares grises. Por eso ningún `q` baja la lista a cientos: con `q = 0.3` para todo par gris quedan 9,283. Solo la cobertura externa π la reduce de verdad: con el prior re-ajustado, π = 0.25 deja 0 candidatos. La lista mide la saturación dentro de la foto scrapeada; para actuar, lo que cuenta es el orden (`rank`). Verificar la cabeza de la lista es barato: los 1,000 primeros PENDING necesitan 1,099 juicios (H-079).
 
 ## 5. Orden: `winner_score`
 
