@@ -268,3 +268,29 @@ def test_find_cross_supplier_duplicates(catalog):
     # without placeholder filtering the generic picture floods the output
     flooded = dup.find_cross_supplier_duplicates(max_hamming=0, placeholder_max_products=None)
     assert len(flooded) == 2 + 6
+
+
+@pytest.mark.django_db
+def test_image_duplicates_report_command(catalog, tmp_path):
+    import json
+
+    from django.core.management import call_command
+
+    js, csv_path = tmp_path / "r.json", tmp_path / "pairs.csv"
+    call_command(
+        "image_duplicates_report",
+        "--placeholder-max-products", "3",
+        "--examples", "3",
+        "--json", str(js),
+        "--pairs-csv", str(csv_path),
+        stdout=__import__("io").StringIO(),
+    )
+    rep = json.loads(js.read_text(encoding="utf-8"))
+    assert rep["pairs"]["cross_supplier_pairs_le_max"] == 5
+    assert rep["pairs"]["cross_supplier_pairs_exact"] == 2
+    assert rep["pairs"]["same_supplier_pairs_exact"] == 1
+    assert rep["pairs"]["products_in_cross_pair"] == 4
+    assert [p["phash"] for p in rep["placeholders"]] == ["8000000000000000"]
+    assert len(rep["examples"]) == 3
+    assert rep["nearest_neighbour"]["cross"]["0"] >= 3
+    assert len(csv_path.read_text(encoding="utf-8").strip().splitlines()) == 1 + 6
