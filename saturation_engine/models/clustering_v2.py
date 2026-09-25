@@ -75,6 +75,7 @@ class ClusterMembershipV2(models.Model):
     JOIN_HUMAN = "HUMAN"                  # etiqueta humana
     JOIN_SINGLETON = "SINGLETON"          # sin pares aceptados
     JOIN_PROPAGATED = "PROPAGATED"        # asignado por pertenencia de su clúster PRODUCT a una FAMILY
+    JOIN_SAME_SUPPLIER = "SAME_SUPPLIER"  # variante del mismo proveedor (no cuenta como competidor)
 
     product = models.ForeignKey(Product, on_delete=models.CASCADE, related_name="memberships_v2")
     cluster = models.ForeignKey(ClusterV2, on_delete=models.CASCADE, related_name="memberships")
