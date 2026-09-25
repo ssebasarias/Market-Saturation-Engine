@@ -1,0 +1,11 @@
+pair_id,pid_a,pid_b,label,confidence,reason
+1772278-1905222,1772278,1905222,DIFFERENT,alta,A pistola sopladora plegable 90°; B aspiradora cápsula de escritorio K-6; forma y función distintas
+1696304-2096369,1696304,2096369,DIFFERENT,alta,A limpiador giratorio cilíndrico de brochas; B secador de brochas ovalado A2503-1700
+999167-1453554,999167,1453554,DIFFERENT,alta,A estante de baño sobre sanitario; B aro colgador de bolsa de basura
+926160-1841933,926160,1841933,UNSURE,media,B sin fotos y título genérico; A es pack x10 de la lámpara Gecko LTX-01
+1007893-1092719,1007893,1092719,VARIANT,media,mismo cepillo secador one step 2000W; A edición dorada Keratin 3D Pro y B edición aguacate verde
+170534-2085253,170534,2085253,DIFFERENT,alta,A intercomunicador BT-12 básico; B Karler Bass KR-M1 con luz RGB; otro modelo
+385473-2073667,385473,2073667,DIFFERENT,alta,A frutero de 2 niveles de alambre; B carrito organizador de 3 niveles con ruedas
+1007764-1690837,1007764,1690837,DIFFERENT,alta,A licuadora portátil de vaso clásico; B licuadora plegable tipo acordeón
+1331791-2106399,1331791,2106399,DIFFERENT,alta,A cadena delgada tipo serpiente; B pulsera ancha de malla tejida
+1756689-1867296,1756689,1867296,DIFFERENT,alta,A cepillo secador redondo one step; B plancha alisadora con cepillo

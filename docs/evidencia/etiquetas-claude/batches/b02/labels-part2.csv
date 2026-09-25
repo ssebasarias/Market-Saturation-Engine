@@ -1,0 +1,21 @@
+pair_id,pid_a,pid_b,label,confidence,reason
+270660-1748311,270660,1748311,UNSURE,media,A sin fotos; título y descripción hablan de linterna USB y B es mini bola de luces disco USB para celular
+1457080-1761330,1457080,1761330,DIFFERENT,alta,A frasco Turbo Flimsy 90 cáps suelto; B es combo linaza dorada + Turbo Flimsy 100 und de otra marca
+1959982-2034686,1959982,2034686,VARIANT,alta,mismo frasco Melena de León Naturalsplast 100 cáps; B es el pack x3 (precio ~3x)
+543762-2110716,543762,2110716,DIFFERENT,alta,panel 3D blanco de PVC con cuadros vs rollo adhesivo de listones de madera
+543701-2110716,543701,2110716,DIFFERENT,alta,panel 3D blanco de PVC tipo ladrillo vs rollo adhesivo de listones de madera
+386336-845715,386336,845715,DIFFERENT,alta,dos cuadros de pesebre con escenas distintas; A 5 piezas y B 3 piezas con otra ilustración
+1924097-2101192,1924097,2101192,DIFFERENT,media,fotos negras en ambos lados; por título A es pulsera turquesa de bisutería y B un Geemy 8036 (reloj)
+439545-1845459,439545,1845459,DIFFERENT,alta,A pantalón de pijama estampado Lisa Simpson; B conjunto negro de esqueleto y pantalón liso
+1171841-1332389,1171841,1332389,DIFFERENT,media,misma idea de spray para cicatrices pero otra marca y frasco (ScarRemove ámbar vs South Moon blanco); B x2
+304683-309048,304683,309048,DIFFERENT,alta,A vara de madera con ratón colgante; B dos ratones de sisal con plumas sueltos
+304853-309048,304853,309048,DIFFERENT,alta,A vara con resorte y plumas; B dos ratones de sisal con plumas sueltos
+349623-1366774,349623,1366774,DIFFERENT,alta,A garrafa de 1 L de líquido para máquina de burbujas; B caja de 24 tubos de burbujas con varitas
+100719-1366774,100719,1366774,DIFFERENT,alta,A pistola gatling de burbujas; B caja de tubos de burbujas con varitas
+1366774-1999890,1366774,1999890,DIFFERENT,alta,kit de tubos de burbujas vs kit de despinche para llantas
+164975-259898,164975,259898,VARIANT,media,mismo borrador de cristal ovalado para depilar; cambia color y acabado de la carcasa (negro/rosa vs azul)
+164975-253017,164975,253017,VARIANT,media,mismo borrador de cristal ovalado; B en carcasas metalizadas de colores y negra
+164975-1943484,164975,1943484,VARIANT,media,mismo borrador de cristal ovalado; B en colores metalizados y rosa mate
+1905324-1959483,1905324,1959483,DIFFERENT,alta,A Lion's Mane+ Microingredients 240 cáps blanco; B Lion's Mane 2100 mg frasco negro de otra marca
+682352-814972,682352,814972,DIFFERENT,media,kits limpia oídos distintos: A 7 puntas + cepillo en estuche transparente; B 5 puntas en estuche gris
+660116-814972,660116,814972,DIFFERENT,media,A 7 puntas + cepillo en estuche blanco; B 5 puntas en estuche gris; otro número de piezas

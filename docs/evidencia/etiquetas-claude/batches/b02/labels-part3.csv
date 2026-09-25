@@ -1,0 +1,31 @@
+pair_id,pid_a,pid_b,label,confidence,reason
+314940-1998306,314940,1998306,DIFFERENT,alta,A batería de teléfono inalámbrico Beston 3.6 V; B par de pilas AAA Sony CycleEnergy
+76470-1238683,76470,1238683,DIFFERENT,alta,A esposas de cuero con peluche (sex shop); B funda de cuero para iPhone 13 Pro
+1238683-1991200,1238683,1991200,DIFFERENT,alta,A funda de cuero para iPhone; B látigo de cuero (sex shop)
+1071119-2080438,1071119,2080438,SAME,alta,mismo escarchador negro de 3 bandejas giratorias con esponja; mismas fotos del molde
+1110825-1804301,1110825,1804301,SAME,alta,mismo frasco BMVINVOL Horny Goat Weed 100 cápsulas 8 en 1
+371663-1640249,371663,1640249,SAME,media,misma hamaca de aseo con 4 huecos y ganchos S; A ofrece varios colores y B muestra la azul
+1574351-1936485,1574351,1936485,DIFFERENT,alta,A combo melena de león líquida + polvo; B solo el frasco líquido (combo vs componente)
+1400907-1878577,1400907,1878577,UNSURE,media,B sin fotos; A regleta blanca 6 tomas genérica y B dice marca TRIC 1 m; texto no concluyente
+1071908-1905556,1071908,1905556,DIFFERENT,alta,A cable Speedy 2.4 A en caja; B cable WE-102 trenzado 6 A tipo C; otra marca y modelo
+1071908-1206677,1071908,1206677,DIFFERENT,alta,A solo cable; B cargador de pared Belkin con cable micro USB (combo vs cable)
+1675726-1879033,1675726,1879033,DIFFERENT,alta,A pulidor eléctrico recargable de callos con rodillos; B lima manual de cristal en forma de pie
+253017-1879033,253017,1879033,DIFFERENT,alta,A borrador de vello de cristal ovalado; B lima de callos manual en forma de pie; otra función
+710470-1608688,710470,1608688,DIFFERENT,alta,A Ray-Ban redonda metálica doble puente 2644; B Ray-Ban Chris cuadrada rosa; otro modelo
+1735988-1873660,1735988,1873660,VARIANT,media,mismo frasco Sleep Health Melatonin 12 mg 100 softgels; A es pack x2 y B x1
+1735986-1873660,1735986,1873660,SAME,alta,mismo frasco Sleep Health Melatonin 12 mg 100 softgels; ambos x1
+1031984-1818126,1031984,1818126,DIFFERENT,media,A reloj con tapa en figura 3D del personaje y música; B tapa ovalada lisa con luces; otro modelo
+1031984-1819428,1031984,1819428,DIFFERENT,media,A reloj con tapa en figura 3D del personaje y música; B tapa ovalada lisa con luces; otro modelo
+1031984-1819457,1031984,1819457,DIFFERENT,media,A reloj con tapa en figura 3D del personaje y música; B tapa ovalada lisa con luces; otro modelo
+1031984-1818026,1031984,1818026,DIFFERENT,media,A reloj con tapa en figura 3D del personaje y música; B tapa ovalada lisa con luces; otro modelo
+1031984-1818062,1031984,1818062,DIFFERENT,media,A reloj con tapa en figura 3D del personaje y música; B tapa ovalada lisa con luces; otro modelo
+1031984-1818094,1031984,1818094,DIFFERENT,media,A reloj con tapa en figura 3D del personaje y música; B tapa ovalada lisa con luces; otro modelo
+1031984-1818155,1031984,1818155,DIFFERENT,media,A reloj con tapa en figura 3D del personaje y música; B tapa ovalada lisa con luces; otro modelo
+1031984-1818378,1031984,1818378,DIFFERENT,media,A reloj con tapa en figura 3D del personaje y música; B tapa ovalada lisa con luces; otro modelo
+1031984-1819389,1031984,1819389,DIFFERENT,media,A reloj con tapa en figura 3D del personaje y música; B tapa ovalada lisa con luces; otro modelo
+1818126-1820529,1818126,1820529,VARIANT,alta,mismo reloj de tapa ovalada abatible con luces y pantalla 11:24; cambia el personaje (Sofía vs Spider-Man)
+1819428-1820529,1819428,1820529,VARIANT,alta,mismo reloj de tapa ovalada abatible con luces; cambia el personaje (Blancanieves vs Spider-Man)
+1819457-1820529,1819457,1820529,VARIANT,alta,mismo reloj de tapa ovalada abatible con luces; cambia el personaje (Barbie vs Spider-Man)
+1818026-1820529,1818026,1820529,VARIANT,alta,mismo reloj de tapa ovalada abatible con luces; cambia el personaje (Batman vs Spider-Man)
+1818062-1820529,1818062,1820529,VARIANT,alta,mismo reloj de tapa ovalada abatible con luces; cambia el personaje (Hulk/Avengers vs Spider-Man)
+1818094-1820529,1818094,1820529,VARIANT,alta,mismo reloj Spider-Man de tapa ovalada abatible; A en rojo y B en negro
