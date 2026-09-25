@@ -82,6 +82,9 @@ MODEL_V1: dict = {
     # whose label they define AND for a random share of the other rows at the same
     # rate, so missingness carries no label. "naive": positives only. "none".
     "masking": "balanced",
+    # weight multiplier of the rows labelled by a trusted HUMAN / CLAUDE label (pos_human / neg_human), on
+    # top of the per-stratum class balance; 1.0 = ps1 (D-211: ps2 is chosen by CV on the CLAUDE labels)
+    "human_weight": 1.0,
 }
 
 #: Prior of "same product" among the scored cross-supplier candidate pairs, per has_visual

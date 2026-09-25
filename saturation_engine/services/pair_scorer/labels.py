@@ -340,6 +340,19 @@ def build_labels(
     return LabelSet(frame=frame, stats=stats)
 
 
+def drop_pairs(frame: pd.DataFrame, keys) -> tuple[pd.DataFrame, int]:
+    """Label rows whose (pid_a, pid_b) is not in ``keys`` (any order), and how many were dropped. Pure.
+
+    Held-out evaluation (``scripts/calib_scorer_cv.py``): every row of a test pair leaves the training set,
+    its trusted label **and** any free label of the same pair (pHash, title_core, judge...)."""
+    ks = {(min(int(a), int(b)), max(int(a), int(b))) for a, b in keys}
+    if not ks or not len(frame):
+        return frame.reset_index(drop=True), 0
+    drop = np.array([(min(int(a), int(b)), max(int(a), int(b))) in ks
+                     for a, b in zip(frame["pid_a"], frame["pid_b"])], dtype=bool)
+    return frame[~drop].reset_index(drop=True), int(drop.sum())
+
+
 def apply_masking(X: pd.DataFrame, labels: pd.DataFrame, mode: str = "balanced", seed: int = 42,
                   title_group: Iterable[str] = TITLE_GROUP,
                   phash_group: Iterable[str] = PHASH_GROUP) -> tuple[pd.DataFrame, dict]:
