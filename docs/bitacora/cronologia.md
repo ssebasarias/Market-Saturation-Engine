@@ -11,3 +11,8 @@
 | 2026-09-24 22:55 | orquestador | Intentos de usar credenciales de Dropi denegados por el clasificador de permisos (H-019, D-008). Sin login esta noche. | — |
 | 2026-09-24 23:00 | orquestador | Investigación 01 (product matching), 02 (clustering) y 04 (estadística) recibidas → H-017, H-018. Benchmark de LLM locales. Plan maestro v2 (D-009…D-012). Modelos qwen2.5vl:7b y gemma3:4b descargados. | `docs/bitacora/plan-v2.md` |
 | 2026-09-24 23:05 | orquestador | Lanzados agentes: higiene de datos (`feat/data-hygiene`), estudio de similitud (`feat/similarity-study`), hashes de imagen (`feat/image-hashes`), juez LLM/VLM (`feat/pair-judge`). | — |
+| 2026-09-24 23:01 | agente-hashes | Worktree `feat/image-hashes` desde `desarrollo@082280e`. Servicio `image_hashing` (pHash/dHash/aHash, URLs, descargador aiohttp cortés) con tests. | commit 8123987 |
+| 2026-09-24 23:06 | agente-hashes | Modelo `ImageHash` + migración `0004_image_hashes` aplicada en `mse_dev` (se reparó `django_migrations_id_seq`, H-087). Servicio `image_duplicates` (SQL exacto + multi-índice). | commits b524afa, a4f724d |
+| 2026-09-24 23:11 | agente-hashes | Corregida lectura truncada del descargador (prueba: 273/300 `DECODE_ERROR`). Comando `compute_image_hashes`; corrida completa lanzada. | commit f0dbab0 |
+| 2026-09-24 23:59 | agente-hashes | Corrida completa: 63,700 imágenes en 47.7 min, 62,120 OK (H-080). | `docs/evidencia/2026-09-24-image-hashes.md` §2 |
+| 2026-09-25 00:14 | agente-hashes | Reporte, inspección visual de 160 pares, filtros de fondo plano y fotos genéricas, `free_positive_pairs()`: 939 pares / 1,387 productos (H-082…H-086, D-045…D-049). | commits f3ba055, c518686; evidencia §5–§8 |
