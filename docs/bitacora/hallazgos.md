@@ -845,3 +845,88 @@ Tamaño máximo de clúster según el método (T12):
 - De 20,815 clústeres PRODUCT de `cv2.1` con ≤ 2 proveedores, 13,974 tienen pares GRAY que añadirían un proveedor. Σ p = 5,356 (ingenuo) y 5,175 contando cada proveedor nuevo una vez (Σ 1 − Π(1 − p)). 1,456 clústeres tienen E ≥ 1 y 934 llegan a n + E ≥ 3; 7,575 tienen P(ningún proveedor extra) ≥ 0.9; 151 ganarían un proveedor por un ACCEPT de ps1.
 - Control con el juez: el modelo entrenado sin etiquetas del juez separa SAME/VARIANT de DIFFERENT_MODEL con ROC-AUC 0.865 (n = 170; p media 0.306 SAME, 0.598 VARIANT, 0.098 DIFFERENT_MODEL).
 - Evidencia: [../evidencia/2026-09-25-pair-scorer-v2.md](../evidencia/2026-09-25-pair-scorer-v2.md) §7 y §9; [../evidencia/pair-scorer/tablas-ps1.md](../evidencia/pair-scorer/tablas-ps1.md) §7 y §11.
+
+## H-170 · 2026-09-25 · [cv2.2] El scorer ps1 reduce la zona gris de 159,617 a 74,602 pares; los 133 ACCEPT comparten p = 0.922
+- En `cv2.2`, el scorer decide los pares que siguen GRAY tras reglas y juez: 84,882 pasan a REJECT (p < 0.00378,
+  Σ p = 217.8 duplicados esperados) y 133 a ACCEPT (p ≥ 0.90). Siguen GRAY 74,602 (−53.3 %). Es lo que predijo
+  H-167; la diferencia de 2 pares viene de que ese reporte redondeaba el umbral a 0.0038.
+- Los 133 ACCEPT tienen **el mismo p = 0.922011**. La isotónica es escalonada (4,798 valores distintos en 701,545
+  pares) y el umbral 0.90 coincide con su último bloque. Ninguno es un par sin foto. Un umbral por encima de 0.922
+  no deja ningún ACCEPT, y bajarlo a ≤ 0.745 suma de golpe los 462 pares grises del bloque siguiente
+  (p = 0.7446). En toda la población, el bloque de 0.922 tiene 1,607 pares (consulta sobre `pair_scores` y
+  `pair_decisions`).
+- La zona gris restante suma Σ p = 3,505. La clase `a` con foto concentra 54,235 pares y Σ p = 2,899.
+- Evidencia: [../evidencia/2026-09-25-cluster-v2-cv22.md](../evidencia/2026-09-25-cluster-v2-cv22.md) §1;
+  [../evidencia/cluster-v2/tablas-scorer-cv2.2.md](../evidencia/cluster-v2/tablas-scorer-cv2.2.md) §1.
+
+## H-171 · 2026-09-25 · [cv2.2] El average-linkage solo fusiona 39 de los 133 ACCEPT del scorer; 62 clústeres ≤ 2 ganan proveedores y 3 de ≥ 3 los pierden
+- En 94 de los 133 pares, un lado ya está en un clúster de varios miembros sin aristas hacia el otro, y la media
+  queda por debajo de 0.85. Llegan a la fase 4 como «aceptado sin fusionar».
+- 62 de los 20,815 clústeres con ≤ 2 proveedores de `cv2.1` ganan proveedores: 59 por una arista SCORER interna y
+  3 porque cambió el orden de fusión. Por proveedores: 1 → 2 en 51, 1 → 3 en 5, 1 → ≥ 4 en 1 y 2 → 3 en 5.
+  Cambian de tier 76 de 25,904 listings. Tamaño máximo 13 y pureza de 0.787 a 0.789.
+- Una arista nueva reordena las fusiones: 3 clústeres de ≥ 3 proveedores bajan, por ejemplo «hervidor de agua
+  plegable» de 5 a 2.
+- Con `--no-scorer`, el mismo código reproduce `cv2.1` a nivel PRODUCT: la caché del juez no cambió. El nivel
+  FAMILY (2,750 → 3,610) no es comparable, porque `product_concepts` creció durante la corrida: 66 → 3,775
+  productos con concepto.
+- Evidencia: [../evidencia/2026-09-25-cluster-v2-cv22.md](../evidencia/2026-09-25-cluster-v2-cv22.md) §0 y §2.
+
+## H-172 · 2026-09-25 · [cv2.2] Muestra de 10 ACCEPT del scorer: 8 plausibles, 1 dudoso y 1 error «combo frente a componente»
+- Lectura del agente con títulos y señales, más las fotos de 3 pares:
+  - error: «combo tensiómetro + oxímetro» ↔ «oxímetro digital»;
+  - dudoso: dos camisetas de Colombia de versión distinta;
+  - plausibles: cinta led, irrigador, picador sokany, cámara bombillo, set de arte, kit parrillero, muñequera y
+    clones de AirPods Pro.
+- El FPR de 0.05 % en negativos duros de ps1 no cubre el patrón combo/componente, que no está entre sus negativas
+  (H-168). No es una medida de precisión: hace falta revisión humana de los 133.
+- Evidencia: [../evidencia/2026-09-25-cluster-v2-cv22.md](../evidencia/2026-09-25-cluster-v2-cv22.md) §4.
+
+## H-173 · 2026-09-25 · [cv2.2] Candidatos a ganador de 13,427 a 16,961: +1,721 por el clustering con scorer y +1,813 por q = p_same
+- Puntuación en seco 2×2 con el mismo código (`winner_score` wv2.2 y `q` por tramo fijada):
+
+  | build | `q` por tramo | `q` = p_same |
+  |---|---|---|
+  | `cv2.1` | 13,427 | 16,842 |
+  | `cv2.2` | 15,148 | 16,961 |
+
+- FDR del conjunto: 0.042 en `cv2.1` y 0.026 en `cv2.2`.
+- Estados, todos los clústeres: VERIFIED 4,346 → 5,826, PENDING 14,619 → 12,886, UNVERIFIED 2,496 → 2,721.
+  UNVERIFIED sube porque hay clústeres sin foto cuyos grises quedaron resueltos.
+- Estados, candidatos: PENDING 6,628 → 8,483, VERIFIED 4,322 → 5,777, UNVERIFIED 2,477 → 2,701.
+- A nivel de listado: 14,038 en ambos builds, 4,094 solo en `cv2.2` y 126 solo en `cv2.1`.
+- Evidencia: [../evidencia/2026-09-25-cluster-v2-cv22.md](../evidencia/2026-09-25-cluster-v2-cv22.md) §3;
+  [../evidencia/2026-09-25-winners-v2-cv22.md](../evidencia/2026-09-25-winners-v2-cv22.md) §10.
+
+## H-174 · 2026-09-25 · [cv2.2] q = p_same es mucho menor que la q por tramo; la lista depende de la calibración de ps1
+- La mediana de p en los 74,602 pares grises que quedan es 0.017, frente a una `q` por tramo de 0.038–0.153. La
+  suma Σ q·tamaño sobre los candidatos baja de 1,856 (`cv2.1`) a 1,139 (`cv2.2`).
+- Candidatos de `cv2.2` según la escala de p: × 0.5 → 17,698; × 2 → 15,997; × 5 → 14,271; × 10 → 12,944. Si ps1
+  subestima ×5–10 los duplicados de la zona gris, la lista vuelve al tamaño de `cv2.1`. El prior de ps1 está
+  anclado en las reglas y no es identificable sin etiquetas humanas aleatorias (H-166).
+- La cola del juez se encarece: verificar los 1,000 primeros candidatos PENDING cuesta 1,369 juicios, frente a
+  1,099 en `cv2.1` (H-079), porque entran 3,545 clústeres PENDING que antes no eran candidatos.
+- Evidencia: [../evidencia/2026-09-25-cluster-v2-cv22.md](../evidencia/2026-09-25-cluster-v2-cv22.md) §3;
+  [../evidencia/cluster-v2/tablas-scorer-cv2.2.md](../evidencia/cluster-v2/tablas-scorer-cv2.2.md) §5.
+
+## H-175 · 2026-09-25 · [cv2.2] 1,455 candidatos VERIFIED no tienen ningún juicio: los verifican solo los rechazos del scorer
+- Un par `SCORER_REJECT` queda resuelto (D-148). En 1,455 candidatos VERIFIED de `cv2.2` todos los pares grises
+  los resolvió el scorer. La UI no distingue ese caso de «el juez los miró».
+- Sobre los 16,961 candidatos, 55,926 pares `SCORER_REJECT` que podrían añadir un proveedor tocan 7,211
+  candidatos, con Σ p = 152.5 duplicados esperados que ya no entran en `q`. Los pares grises pendientes suman
+  Σ p = 782.8.
+- Los rechazos revisados a mano son plausibles: «zapato ortopédico versalles» frente a «tommy firma» o
+  «calzado urbots ride», y «control remoto smart tv curvo» frente a «control air mouse».
+- Evidencia: [../evidencia/2026-09-25-cluster-v2-cv22.md](../evidencia/2026-09-25-cluster-v2-cv22.md) §3–§6.
+
+## H-176 · 2026-09-25 · [cv2.2] Top-20: coinciden 14; entran clústeres que el scorer liberó de pendientes, y un proveedor aparece dos veces
+- Salen 6 del top-20 de `cv2.1`, que quedan en los puestos 22–28, VERIFIED y con p_low 0.9995. Entran, entre
+  otros:
+  - «control remoto smart tv curvo» (de rank 6,398 PENDING a 3);
+  - «calzado zapato ortopédico versalles» (no era candidato, p_low 0.791 → rank 7);
+  - «cable auxiliar 3.5 mm» (de 10,906 a 13).
+- El rank 1 «pin de uñas» (3 listings) y el rank 12 «pin uñas» (1 listing) son del **mismo proveedor** 259305.
+  Sus pares son `SAME_SUPPLIER` con `fused` de 0.87 a 1.0, pero el paso de variantes (D-063) no los juntó. Ya
+  pasaba en `cv2.1` (ranks 411 y 9). No es un falso ganador, pero duplica una entrada de la lista.
+- Evidencia: [../evidencia/2026-09-25-cluster-v2-cv22.md](../evidencia/2026-09-25-cluster-v2-cv22.md) §5;
+  [../evidencia/cluster-v2/tablas-scorer-cv2.2.md](../evidencia/cluster-v2/tablas-scorer-cv2.2.md) §7.

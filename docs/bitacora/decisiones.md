@@ -746,10 +746,13 @@ Formato: **ID · Fecha · Título** → Contexto / Opciones / Decisión / Eviden
 - **Decisión (propuesta):** (b). ACCEPT se mantiene en 0.90 (FPR en negativos duros 0.05 %). Los umbrales viven en `scoring.json` de cada versión.
 - **Estado:** propuesta; decide el orquestador.
 
-## D-145 · 2026-09-25 · Cómo consumen `pair_scores` el clustering y los ganadores — **propuesta**
+## D-145 · 2026-09-25 · Cómo consumen `pair_scores` el clustering y los ganadores — **vigente** (salvo (3))
 - **Contexto:** H-167, H-168, H-169; D-062, D-066, D-069.
 - **Decisión (propuesta):** (1) reglas, juez y humanos mandan; ps1 solo decide pares GRAY. (2) GRAY con p ≥ 0.90 → ACCEPT, `join_method = SCORER`, peso `max(fused, 0.88)`; GRAY con p < 0.00378 → REJECT sin veto. (3) La cola del juez se ordena por ganancia esperada para candidatos a ganador (p × proveedores nuevos de un clúster con ≤ 2 proveedores), no por `fused` (H-066). (4) Fase 4: `q` por par pendiente = `p_same`; por proveedor nuevo, 1 − Π(1 − p). (5) `pair_decisions` guarda la versión del scorer; se filtra `pair_scores` por `model_version` y se comprueba `features_version`.
-- **Estado:** propuesta; no implementada en `clustering_v2` (fuera del alcance de esta rama).
+- **Estado:** vigente desde 2026-09-25 04:55 (encargo del orquestador al `agente-cv22`). (1), (2) y (5) se
+  implementan en D-147 (`clustering_v2`, build `cv2.2`) y (4) en D-148 (`winners_v2` wv2.3). **(3), ordenar la
+  cola del juez por ganancia esperada, sigue propuesta** (D-149). Evidencia:
+  [`2026-09-25-cluster-v2-cv22.md`](../evidencia/2026-09-25-cluster-v2-cv22.md).
 
 ## D-146 · 2026-09-25 · Cola de revisión humana de desacuerdos y reentrenamiento `ps2` — **propuesta**
 - **Contexto:** H-160, H-166, H-168.
@@ -807,3 +810,55 @@ Formato: **ID · Fecha · Título** → Contexto / Opciones / Decisión / Eviden
   - **Bloque vacío:** «Evidencia entre miembros» se oculta en clústeres de un solo listado.
 - **Evidencia:** «proyector astronauta» = «astronauta proyector» = 14 clústeres; capturas `fix-1` y `fix-2`. [UI v2 fixes §6](../evidencia/2026-09-25-ui-v2-fixes.md).
 - **Estado:** vigente en `fix/ui-v2-defects`.
+
+## D-147 · 2026-09-25 · Fuente de banda `SCORER` en el clustering v2: solo los pares que siguen GRAY; build `cv2.2`
+- **Contexto:** D-144 (bandas `psb-v1`), D-145 (1), (2) y (5), H-167 y H-170. Es un encargo del orquestador.
+- **Decisión:**
+  - **Alcance.** Tras las reglas, las etiquetas humanas y el juez, cada par entre proveedores que sigue GRAY y
+    tiene fila en `pair_scores` (`model_version` ps1, `features_version` psf-v1) se decide así:
+    - `p ≥ 0.90` → ACCEPT (`SCORER_ACCEPT`, `join_method = SCORER`, peso `max(fused, 0.88)`);
+    - `p < 0.00378` → REJECT (`SCORER_REJECT`) **sin veto**;
+    - en medio, sigue GRAY.
+  - **Configuración.** `SCORER_V1` en `clustering_v2/config.py`; opciones `--scorer-version` y `--no-scorer`.
+  - **Registro.** `pair_decisions` guarda `band_source` (RULES/HUMAN/JUDGE/SCORER), `p_same` y `scorer_version`
+    (migración `0021_pair_decisions_scorer`). `band_initial` no cambia. Se añade
+    `ClusterMembershipV2.JOIN_SCORER`.
+  - **Orden.** El scorer corre después del juez en vivo, así que el juez conserva la precedencia.
+- **Evidencia:** [`2026-09-25-cluster-v2-cv22.md`](../evidencia/2026-09-25-cluster-v2-cv22.md) §1–§2. La zona gris baja
+  de 159,617 a 74,602 pares, 62 clústeres ≤ 2 ganan proveedores, tamaño máximo 13 y pureza 0.789.
+- **Estado:** vigente en `feat/cluster-scorer-integration` (build `cv2.2` escrito en `mse_dev`); la adopta el orquestador
+  al fusionar.
+
+## D-148 · 2026-09-25 · Ganadores `wv2.3`: `q = p_same` por par gris pendiente y 1 − Π(1 − p) por unidad; las decisiones del scorer no son veredictos
+- **Contexto:** D-145 (4), H-169, H-173 y H-174.
+- **Decisión:**
+  - **`q`.** Un par gris pendiente con fila en `pair_scores` aporta `q = p_same`. Una unidad pendiente, sea otro
+    clúster o un proveedor, recibe `q = 1 − Π(1 − p)` sobre sus pares puntuados; si además tiene pares sin
+    puntuación, entra la `q` por tramo del más fuerte. Sin pares puntuados, la unidad se trata como en wv2.2.
+  - **Configuración.** `USE_PAIR_SCORES = True`; `WINNERS_V1.version = "wv2.3"`; el `winner_score` sigue en wv2.2.
+    Opciones `--pair-scores-version` y `--no-pair-scores`.
+  - **Decisiones del scorer.** `SCORER_REJECT` queda resuelto, como un REJECT de reglas, y puede dejar el clúster
+    VERIFIED. Un `SCORER_ACCEPT` sin fusionar es «aceptado sin fusionar» (`q_accept`); nunca es «juzgado SAME» y
+    nunca da REJECTED.
+- **Evidencia:** [`2026-09-25-cluster-v2-cv22.md`](../evidencia/2026-09-25-cluster-v2-cv22.md) §3. Los candidatos pasan de
+  13,427 a 16,961 (+1,721 por el clustering y +1,813 por `q`); VERIFIED de 4,346 a 5,826. Con p × 10 quedarían
+  12,944.
+- **Estado:** vigente en `feat/cluster-scorer-integration` (`winners_v2` de `cv2.2` escrito con wv2.3); la adopta el
+  orquestador al fusionar.
+
+## D-149 · 2026-09-25 · Qué falta para confiar en `cv2.2`: marcar lo verificado por el scorer, revisar sus ACCEPT y ordenar la cola del juez por ganancia — **propuesta**
+- **Contexto:** H-172 (1 error «combo frente a componente» en 10 ACCEPT), H-174 (la lista depende del prior de ps1),
+  H-175 (1,455 VERIFIED sin juicio) y D-145 (3).
+- **Propuesta:**
+  1. **UI:** distinguir «verificado por el juez» de «verificado por el scorer». El dato ya está en
+     `winners_v2.breakdown.pending.gray_scored` (> 0 y `gray_judged` = 0).
+  2. **Revisión humana**, antes de tomar como definitivos los +3,534 candidatos:
+     - los 133 pares `SCORER_ACCEPT`, que son baratos, y los 39 fusionados primero;
+     - una muestra aleatoria de `SCORER_REJECT` que tocan el top-1,000;
+     - la cola `random` de D-123 y D-146, para estimar π_T.
+  3. **Negativas de ps2:** añadir el patrón «combo frente a componente» (título con `combo`, `kit`, `+` o `set`
+     frente a uno de sus componentes).
+  4. **Juez:** ordenar la cola por `p_same × proveedores nuevos` de un clúster con ≤ 2 proveedores, en lugar de
+     `fused` (D-145 (3)). La cola por candidato ya existe en `winners-v2/cola-juez-cv2.2.csv`.
+  5. **Paso de variantes:** revisar por qué D-063 dejó separados «pin de uñas» y «pin uñas» (mismo proveedor, H-176).
+- **Estado:** propuesta; decide el orquestador.

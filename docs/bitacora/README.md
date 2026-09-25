@@ -44,7 +44,9 @@ estaban en D-012 (H-145).
 | agente-docs † | H-140…H-149 | D-130…D-134 | [architecture-v2.md](../architecture-v2.md), [runbook-v2.md](../runbook-v2.md) |
 | agente-ui-evidencia (QA de la UI sobre `cv2.1`) † | H-150…H-154 | — | [evidencia](../evidencia/2026-09-25-ui-v2-datos-reales.md) |
 | agente-uifix (correcciones H-150…H-154) † | — (anota «corregido» en H-150…H-154) | D-150…D-159 | [evidencia](../evidencia/2026-09-25-ui-v2-fixes.md), [ui-v2.md](../ui-v2.md) |
-| **libres** | **H-155 en adelante** | **D-090…D-099, D-135…D-149, D-160 en adelante** | — |
+| agente-scorer (Decider v2, `ps1`) † | H-160…H-169 | D-140…D-146 | [pair-scorer-v2.md](../pair-scorer-v2.md) |
+| agente-cv22 (scorer en clustering y ganadores, build `cv2.2`) † | H-170…H-176 | D-147…D-149 | [cluster-v2.md §9](../cluster-v2.md), [winners-v2.md §10](../winners-v2.md) |
+| **libres** | **H-155…H-159, H-177 en adelante** | **D-090…D-099, D-135…D-139, D-160 en adelante** | — |
 
 Una sesión nueva pide un rango libre al orquestador (o al dueño) y lo anota en esta tabla **antes** de escribir
 el primer ID. Si dos entradas comparten ID por error (ya pasó con H-003, ver H-146), no se renumera la antigua: se
