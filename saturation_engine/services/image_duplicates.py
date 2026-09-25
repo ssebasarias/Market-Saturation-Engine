@@ -36,6 +36,7 @@ from typing import Iterable, Mapping, Sequence
 import numpy as np
 
 from saturation_engine.services.image_hashing import hamming, hex_to_int64
+from saturation_engine.services.image_urls import resolve_image_url
 
 DEFAULT_MAX_HAMMING = 4
 DEFAULT_PLACEHOLDER_MAX_PRODUCTS = 50
@@ -392,7 +393,7 @@ def find_placeholder_hashes(
                 "SELECT id, url FROM product_images WHERE id = ANY(%s)", [[r[4] for r in rows]]
             )
             urls = dict(cur.fetchall())
-    return [PlaceholderHash(r[0], r[1], r[2], r[3], r[4], urls.get(r[4], "")) for r in rows]
+    return [PlaceholderHash(r[0], r[1], r[2], r[3], r[4], resolve_image_url(urls.get(r[4])) or "") for r in rows]
 
 
 def exact_phash_pairs(

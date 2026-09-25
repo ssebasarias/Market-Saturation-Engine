@@ -8,7 +8,10 @@
 Idempotent: rows are upserted into ``image_hashes`` (one per image). Images
 are downloaded politely (bounded concurrency + global req/s cap + retries),
 hashed in memory and discarded — nothing is written to disk. A URL shared by
-several ``product_images`` rows is downloaded once.
+several ``product_images`` rows is downloaded once. URLs are read through
+``image_urls`` (H-216): the placeholder CDN ``cdn.example.com`` and relative
+paths get ``IMAGE_CDN_BASE``; the stored spelling is tried first and the fully
+encoded S3 key after a 4xx (H-220).
 """
 
 from __future__ import annotations
@@ -24,6 +27,7 @@ from django.utils import timezone
 
 from saturation_engine.models import ImageHash
 from saturation_engine.services import image_hashing as ih
+from saturation_engine.services.image_urls import is_placeholder_url
 
 UPDATE_FIELDS = [
     "product",
@@ -101,22 +105,31 @@ class Command(BaseCommand):
     def handle(self, *args, **opts):
         t0 = time.monotonic()
         rows = self._select(opts)
-        cdn = ih.default_cdn_base()
+        cdn = ih.image_cdn_base()
 
-        # Group rows by resolved URL: each distinct URL is downloaded once.
+        # Group rows by the URL requested first (the stored one with the right
+        # CDN base, H-216): each distinct URL is downloaded once. Each group
+        # keeps the spellings to try in order (stored as is, then the fully
+        # encoded S3 key — H-220).
         groups: dict[str, list[tuple[int, int]]] = {}
+        candidates: dict[str, list[str]] = {}
         unresolvable: list[tuple[int, int, str | None]] = []
+        placeholder = 0
         for image_id, product_id, raw in rows:
-            url = ih.resolve_image_url(raw, cdn_base=cdn)
-            if url is None:
+            urls = ih.image_url_candidates(raw, cdn_base=cdn)
+            if not urls:
                 unresolvable.append((image_id, product_id, raw))
-            else:
-                groups.setdefault(url, []).append((image_id, product_id))
+                continue
+            placeholder += is_placeholder_url(raw)
+            groups.setdefault(urls[0], []).append((image_id, product_id))
+            known = candidates.setdefault(urls[0], [])
+            known.extend(u for u in urls if u not in known)
 
         self._log(
             f"Seleccionadas {len(rows)} imágenes ({len(groups)} URLs distintas, "
-            f"{len(unresolvable)} sin URL) · concurrency={opts['concurrency']} "
-            f"max_rps={opts['max_rps']} timeout={opts['timeout']}s retries={opts['retries']}"
+            f"{len(unresolvable)} sin URL, {placeholder} con el dominio de relleno → {cdn}) · "
+            f"concurrency={opts['concurrency']} max_rps={opts['max_rps']} "
+            f"timeout={opts['timeout']}s retries={opts['retries']}"
         )
 
         stats: Counter = Counter()
@@ -158,7 +171,7 @@ class Command(BaseCommand):
                         batch = urls[start : start + chunk]
                         throttled_before = fetcher.throttled
                         outcomes = runner.run(
-                            ih.fetch_and_hash([(u, u) for u in batch], fetcher=fetcher, executor=pool)
+                            ih.fetch_and_hash([(u, candidates[u]) for u in batch], fetcher=fetcher, executor=pool)
                         )
                         objs = []
                         now = timezone.now()

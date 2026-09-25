@@ -37,6 +37,8 @@ from django.core.management.base import BaseCommand
 from django.db import transaction
 from django.utils import timezone
 
+from saturation_engine.services.image_urls import resolve_image_url
+
 logger = logging.getLogger(__name__)
 
 VALID_LABELS = {"MATCH", "NO_MATCH", "AMBIGUOUS"}
@@ -78,7 +80,7 @@ def _build_product_dict(
     gallery_urls: lista de URLs del gallery EXCLUYENDO main_image, ya ordenadas,
                   max 2 elementos.
     """
-    main_image = product.url_image_s3 or None
+    main_image = resolve_image_url(product.url_image_s3)  # H-216: base del CDN correcta
     return {
         "pid": product.product_id,
         "title": product.title or "",
@@ -254,7 +256,8 @@ def _load_gallery_for_pids(pids) -> Dict[int, List[str]]:
     result = {}
     for pid, imgs in gallery.items():
         sorted_imgs = sorted(imgs, key=lambda x: (not x[0], x[1]))
-        result[pid] = [url for _is_main, _pos, url in sorted_imgs]
+        # H-216: product_images.url puede traer el dominio de relleno → IMAGE_CDN_BASE
+        result[pid] = [u for u in (resolve_image_url(url) for _is_main, _pos, url in sorted_imgs) if u]
 
     return result
 
@@ -324,8 +327,8 @@ def _run_export(stdout, out_path: str, status: str, limit: Optional[int], offset
             raw_gallery_a = gallery_map.get(pair.pid_a_id, [])
             raw_gallery_b = gallery_map.get(pair.pid_b_id, [])
 
-            gallery_a = _build_gallery(raw_gallery_a, prod_a.url_image_s3)
-            gallery_b = _build_gallery(raw_gallery_b, prod_b.url_image_s3)
+            gallery_a = _build_gallery(raw_gallery_a, resolve_image_url(prod_a.url_image_s3))
+            gallery_b = _build_gallery(raw_gallery_b, resolve_image_url(prod_b.url_image_s3))
 
             row = _serialize_pair(pair, prod_a, prod_b, gallery_a, gallery_b)
             fh.write(json.dumps(row, ensure_ascii=False) + "\n")

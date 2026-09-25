@@ -317,6 +317,10 @@ class Command(BaseCommand):
         logger.info("=" * 70)
         logger.info("VECTORIZER multi-imagen async iniciando")
         logger.info("=" * 70)
+        # product_images.url se lee con image_urls (H-216): relleno cdn.example.com / rutas relativas → esta base.
+        from saturation_engine.services.image_urls import image_cdn_base
+
+        logger.info(f"Imágenes: base del CDN {image_cdn_base()} (IMAGE_CDN_BASE)")
 
         one_cycle = options.get("one_cycle", False)
         max_products_global = options.get("max_products")

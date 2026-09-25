@@ -127,6 +127,7 @@ def normalize_sku(sku):
     return re.sub(r'[^a-zA-Z0-9]', '', str(sku)).upper()
 
 from saturation_engine.models import ClusterDecisionLog
+from saturation_engine.services.image_urls import resolve_image_url
 
 def log_decision(pid_a, pid_b, visual_score, text_score, final_score, decision, method, title_a, title_b, active_weights, image_a=None, image_b=None):
     """Guarda la decisión en la Base de Datos (Persistente)"""
@@ -136,8 +137,8 @@ def log_decision(pid_a, pid_b, visual_score, text_score, final_score, decision, 
             candidate_id=pid_b,
             title_a=title_a,
             title_b=title_b,
-            image_a=image_a,
-            image_b=image_b,
+            image_a=resolve_image_url(image_a),  # H-216: base del CDN correcta
+            image_b=resolve_image_url(image_b),
             visual_score=visual_score,
             text_score=text_score,
             final_score=final_score,

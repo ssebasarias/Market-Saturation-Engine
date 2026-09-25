@@ -10,6 +10,11 @@ Reemplaza el ThreadPoolExecutor sync del vectorizer viejo:
 
 Flujo: el caller le pasa una lista de (image_id, product_id, url) y
 recibe una lista de (image_id, product_id, PIL.Image | None).
+
+Las URLs de ``product_images.url`` se leen con ``image_urls.image_url_candidates``
+(H-216, D-184): el dominio de relleno ``cdn.example.com`` y las rutas relativas
+cuelgan de ``IMAGE_CDN_BASE``; se prueba la URL guardada y, tras un 4xx, la clave
+S3 codificada entera (H-220).
 """
 
 from __future__ import annotations
@@ -23,6 +28,9 @@ from typing import Iterable
 
 import aiohttp
 from PIL import Image
+from yarl import URL
+
+from saturation_engine.services.image_urls import image_url_candidates
 
 
 logger = logging.getLogger("vectorizer")
@@ -105,21 +113,35 @@ class ImageDownloader:
             self.downloads_failed += 1
             return DownloadResult(image_id, product_id, None, reason="empty_url")
 
+        # H-216 / H-220: el dominio de relleno y las rutas relativas cuelgan de IMAGE_CDN_BASE; se pide primero
+        # la URL guardada tal cual y, tras un 4xx, la clave S3 codificada entera.
+        candidates = image_url_candidates(url)
+        if not candidates:
+            self.downloads_failed += 1
+            return DownloadResult(image_id, product_id, None, reason="empty_url")
+
+        raw, reason = None, "unknown"
         async with self._semaphore:
-            try:
-                assert self._session is not None
-                async with self._session.get(url) as resp:
-                    if resp.status != 200:
-                        self.downloads_failed += 1
-                        return DownloadResult(image_id, product_id, None, reason=f"http_{resp.status}")
-                    raw = await resp.read()
-            except asyncio.TimeoutError:
-                self.downloads_failed += 1
-                return DownloadResult(image_id, product_id, None, reason="timeout")
-            except Exception as exc:
-                self.downloads_failed += 1
-                logger.debug(f"[downloader] image_id={image_id} url={url} err={exc}")
-                return DownloadResult(image_id, product_id, None, reason=f"exception:{type(exc).__name__}")
+            for fetch_url in candidates:
+                try:
+                    assert self._session is not None
+                    async with self._session.get(URL(fetch_url, encoded=True)) as resp:
+                        if resp.status == 200:
+                            raw = await resp.read()
+                            break
+                        reason = f"http_{resp.status}"
+                        if not 400 <= resp.status < 500 or resp.status == 429:
+                            break  # 5xx / 429: otra forma de la misma URL no lo arregla
+                except asyncio.TimeoutError:
+                    reason = "timeout"
+                    break
+                except Exception as exc:
+                    logger.debug(f"[downloader] image_id={image_id} url={fetch_url} err={exc}")
+                    reason = f"exception:{type(exc).__name__}"
+                    break
+        if raw is None:
+            self.downloads_failed += 1
+            return DownloadResult(image_id, product_id, None, reason=reason)
 
         # Parse a PIL.Image. RGB obligatorio para SigLIP.
         try:

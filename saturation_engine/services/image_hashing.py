@@ -7,8 +7,10 @@ of Django so it can be unit-tested and reused by workers:
 * :func:`compute_hashes` — bytes → :class:`HashResult` (64-bit hashes as
   16-char hex plus the pHash as a signed int64 for XOR/popcount in SQL).
 * :func:`hamming` / :func:`hamming_int` — bit distance between two hashes.
-* :func:`resolve_image_url` — builds a fetchable URL from ``product_images.url``
-  (relative paths get the CDN prefix; raw S3 keys are fully percent-encoded).
+* :func:`resolve_image_url` / :func:`image_url_candidates` — re-exported from
+  :mod:`~saturation_engine.services.image_urls` (the placeholder CDN and relative
+  paths get the real base; downloads try the stored URL first, then the fully
+  encoded S3 key — H-216, H-220).
 * :class:`ImageFetcher` / :func:`fetch_and_hash` — polite async downloader
   (aiohttp, bounded concurrency, global requests-per-second cap, retries with
   backoff). Downloaded bytes live only in memory: they are hashed and dropped.
@@ -19,16 +21,23 @@ from __future__ import annotations
 import asyncio
 import io
 import logging
-import os
 import random
 import time
-import urllib.parse
 from concurrent.futures import Executor
 from dataclasses import dataclass
 from typing import Any, Hashable, Iterable, Sequence
 
 import imagehash
 from PIL import Image, ImageFile, ImageOps, UnidentifiedImageError
+
+# URLs: one rule for every reader of ``product_images.url`` (H-216, D-184), see
+# :mod:`saturation_engine.services.image_urls`; re-exported for existing callers.
+from saturation_engine.services.image_urls import (  # noqa: F401
+    encode_image_url,
+    image_cdn_base,
+    image_url_candidates,
+    resolve_image_url,
+)
 
 logger = logging.getLogger(__name__)
 
@@ -140,48 +149,6 @@ def hamming(a_hex: str, b_hex: str) -> int:
 def hamming_int(a: int, b: int) -> int:
     """Hamming distance between two signed int64 hashes."""
     return ((a ^ b) & 0xFFFFFFFFFFFFFFFF).bit_count()
-
-
-# ───────────────────────────── URLs ─────────────────────────────
-
-
-def default_cdn_base() -> str:
-    return os.environ.get("IMAGE_CDN_BASE", "").strip()
-
-
-def _quote_key(key: str) -> str:
-    # Every character of an S3 key except '/' is literal ('%', '#', '?'
-    # included). Used raw, '#' becomes a URL fragment and '%xx' an escape, so
-    # CloudFront gets another key and answers 403. Percent-encoding the whole
-    # key (everything outside the unreserved set) is always correct.
-    return urllib.parse.quote(key, safe="/")
-
-
-def resolve_image_url(raw: str | None, cdn_base: str | None = None) -> str | None:
-    """``product_images.url`` → fetchable, percent-encoded URL (or ``None``).
-
-    Mirrors ``workers.loader._resolve_image_url`` (relative path → CDN prefix)
-    and additionally encodes raw S3 keys, which contain spaces, 'Ñ',
-    parentheses, '%', '#', '?' …
-    """
-    if cdn_base is None:
-        cdn_base = default_cdn_base()
-    if not raw or not isinstance(raw, str):
-        return None
-    raw = raw.strip()
-    if not raw:
-        return None
-
-    base = cdn_base.rstrip("/") if cdn_base else ""
-    if raw.startswith(("http://", "https://")):
-        if base and raw.startswith(base + "/"):
-            return base + "/" + _quote_key(raw[len(base) + 1 :])
-        # Foreign host: keep query/escapes, only encode what is illegal.
-        return urllib.parse.quote(raw, safe=":/?#[]@!$&'()*+,;=%~")
-
-    if not base:
-        return None
-    return base + "/" + _quote_key(raw.lstrip("/"))
 
 
 # ───────────────────────────── downloader ─────────────────────────────
@@ -329,6 +296,28 @@ class ImageFetcher:
                 await asyncio.sleep(self.backoff_base_s * (2**attempt) * (0.5 + random.random()))
         return result
 
+    async def fetch_first(self, key: Any, urls: Sequence[str]) -> FetchResult:
+        """Try ``urls`` in order (:func:`image_url_candidates`, H-220).
+
+        The next spelling is tried only when the CDN answers a non-retryable 4xx
+        (403/404: another key); network errors and 5xx end the attempt.
+        """
+        urls = [u for u in urls if u]
+        if not urls:
+            return FetchResult(key, None, None, error="no_url")
+        attempts = 0
+        result = FetchResult(key, urls[0], None)
+        for url in urls:
+            result = await self.fetch(key, url)
+            attempts += result.attempts
+            result.attempts = attempts
+            if result.content is not None:
+                return result
+            status = result.status
+            if status is None or not 400 <= status < 500 or status in _RETRYABLE_STATUS:
+                return result
+        return result
+
 
 @dataclass
 class HashOutcome:
@@ -342,7 +331,7 @@ class HashOutcome:
 
 
 async def fetch_and_hash(
-    items: Iterable[tuple[Hashable, str | None]],
+    items: Iterable[tuple[Hashable, str | Sequence[str] | None]],
     *,
     concurrency: int = DEFAULT_CONCURRENCY,
     timeout_s: float = DEFAULT_TIMEOUT_S,
@@ -353,13 +342,19 @@ async def fetch_and_hash(
 ) -> list[HashOutcome]:
     """Download every ``(key, url)`` and hash it; bytes are never persisted.
 
+    ``url`` may also be a list of spellings to try in order
+    (:meth:`ImageFetcher.fetch_first`); the outcome reports the one fetched.
     Decoding/hashing runs in ``executor`` (default thread pool) so the event
     loop keeps downloading meanwhile.
     """
     loop = asyncio.get_running_loop()
 
-    async def one(f: ImageFetcher, key, url) -> HashOutcome:
-        fetched = await f.fetch(key, url)
+    async def one(f: ImageFetcher, key, target) -> HashOutcome:
+        if isinstance(target, (list, tuple)):
+            fetched = await f.fetch_first(key, target)
+        else:
+            fetched = await f.fetch(key, target)
+        url = fetched.url
         if fetched.content is None:
             return HashOutcome(
                 key, url, STATUS_DOWNLOAD_ERROR, error=fetched.error or "unknown",

@@ -104,9 +104,12 @@ class _Session:
 def test_fetch_image_tries_the_encoded_variant_and_retries(tmp_path, monkeypatch):
     monkeypatch.setenv("IMAGE_CDN_BASE", "https://cdn.test/")
     raw = "https://cdn.test/p/1/Foto #1.png"
+    as_is = "https://cdn.test/p/1/Foto%20#1.png"  # lo que pide el navegador: solo el espacio codificado
     quoted = "https://cdn.test/p/1/Foto%20%231.png"
-    assert cl.url_variants(raw) == [raw, quoted]
-    s = _Session({raw: [_Resp(403)], quoted: [ConnectionError("reset"), _Resp(503), _Resp(200, _png())]})
+    assert cl.url_variants(raw) == [as_is, quoted]
+    # dominio de relleno del loader (H-216) → la base configurada
+    assert cl.url_variants("https://cdn.example.com/p/2/x.jpg") == ["https://cdn.test/p/2/x.jpg"]
+    s = _Session({as_is: [_Resp(403)], quoted: [ConnectionError("reset"), _Resp(503), _Resp(200, _png())]})
     ok, err, n = cl.fetch_image(raw, tmp_path / "main.jpg", s, sleep=lambda _: None)
     assert ok and err is None and n == 4  # 403 sin reintento, luego error de red, 503 y 200
     assert (tmp_path / "main.jpg").stat().st_size > 0

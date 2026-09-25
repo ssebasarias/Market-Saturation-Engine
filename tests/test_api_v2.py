@@ -480,6 +480,45 @@ class FamiliesV2Tests(V2Base):
 
 # ── review ────────────────────────────────────────────────────────────────────
 @pytest.mark.django_db
+class PlaceholderCdnTests(V2Base):
+    """H-216 / D-184: the public loader stored product_images.url with the placeholder domain
+    ``cdn.example.com``; every image the API returns is resolved against IMAGE_CDN_BASE."""
+
+    BASE = "https://img.test/"
+
+    def setUp(self):
+        super().setUp()
+        Product.objects.filter(product_id=1).update(
+            url_image_s3="https://cdn.example.com/colombia/products/1/main.jpg")
+        mk = ProductImage.objects.create
+        mk(product=self.P[1], url="https://cdn.example.com/colombia/products/1/main.jpg", position=0, is_main=True)
+        mk(product=self.P[1], url="https://cdn.example.com/colombia/products/1/Foto%201.jpg", position=1)
+        mk(product=self.P[1], url="colombia/products/1/g2.jpg", position=2)
+        self.enterContext(mock.patch.dict(os.environ, {"IMAGE_CDN_BASE": self.BASE}))
+
+    def test_cards_detail_and_review_queue_return_resolved_urls(self):
+        base = self.BASE
+        gallery = [base + "colombia/products/1/Foto%201.jpg", base + "colombia/products/1/g2.jpg"]
+        card = next(c for c in self.client.get("/api/v2/winners/").json()["results"]
+                    if c["cluster_id"] == self.c_brush.pk)
+        assert card["image"] == base + "colombia/products/1/main.jpg"
+
+        detail = self.client.get(f"/api/v2/clusters/{self.c_brush.pk}/")
+        m1 = next(m for m in detail.json()["members"] if m["id"] == 1)
+        # the main photo is not repeated in the gallery once both spellings resolve to the same URL
+        assert m1["image"] == base + "colombia/products/1/main.jpg" and m1["gallery"] == gallery
+
+        with tables_hidden(*OPTIONAL_TABLES):
+            review = self.client.get("/api/v2/review/pairs/?strategy=gray")
+        pair = next(p for p in review.json()["pairs"] if p["key"] == "1-2")
+        assert pair["a"]["image"] == base + "colombia/products/1/main.jpg" and pair["a"]["gallery"] == gallery
+        # other hosts are left intact
+        assert pair["b"]["image"] == "https://cdn.example/2.jpg"
+        for r in (detail, review):
+            assert "cdn.example.com" not in r.content.decode()
+
+
+@pytest.mark.django_db
 class ReviewPairsTests(V2Base):
     def get(self, qs=""):
         r = self.client.get(f"/api/v2/review/pairs/?{qs}")

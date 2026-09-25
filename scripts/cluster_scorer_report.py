@@ -30,10 +30,10 @@ import django  # noqa: E402
 
 django.setup()
 
-from django.conf import settings  # noqa: E402
 from django.db import connection  # noqa: E402
 
 from saturation_engine.models import WinnerV2  # noqa: E402
+from saturation_engine.services.image_urls import resolve_image_url  # noqa: E402
 from saturation_engine.services.winners_v2 import config as wconfig  # noqa: E402
 from saturation_engine.services.winners_v2.pair_scores import attach_pair_scores  # noqa: E402
 from saturation_engine.services.winners_v2.scoring import load_build, score_build  # noqa: E402
@@ -70,11 +70,8 @@ def table(headers: list[str], rows: list[list]) -> None:
 
 
 def cdn(path: str | None) -> str:
-    if not path:
-        return "—"
-    base = os.environ.get("IMAGE_CDN_BASE") or getattr(settings, "IMAGE_CDN_BASE", "") or ""
-    url = path if path.startswith("http") else base.rstrip("/") + "/" + path.lstrip("/")
-    return f"[foto]({url})"
+    url = resolve_image_url(path)  # H-216: relativas y dominio de relleno → IMAGE_CDN_BASE
+    return f"[foto]({url})" if url else "—"
 
 
 # =============================================================================

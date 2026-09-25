@@ -118,3 +118,23 @@ def test_main_only_and_limit(fake_cdn, images):
     ImageHash.objects.all().delete()
     run("--limit", "2")
     assert ImageHash.objects.count() == 2
+
+
+@pytest.mark.django_db
+def test_placeholder_cdn_rows_are_fetched_from_image_cdn_base(fake_cdn, images):
+    """H-216: rows stored with the loader's placeholder domain download from IMAGE_CDN_BASE."""
+    from saturation_engine.models import ImageHash, Product, ProductImage
+    from saturation_engine.models.warehouse import Supplier
+
+    Supplier.objects.create(supplier_id=4)
+    Product.objects.create(product_id=4, supplier_id=4, title="cuatro")
+    ph = ProductImage.objects.create(
+        product_id=4, url="https://cdn.example.com/p/1/a.jpg", position=0, is_main=True
+    ).id
+    out = run()
+    assert ImageHash.objects.get(image_id=ph).status == "OK"
+    assert ImageHash.objects.get(image_id=ph).phash == ImageHash.objects.get(image_id=images["1a"]).phash
+    assert not any("cdn.example.com" in u for u in fake_cdn)
+    # same file as 1a once the base is fixed → still one download
+    assert fake_cdn.count(CDN + "p/1/a.jpg") == 1
+    assert "1 con el dominio de relleno" in out

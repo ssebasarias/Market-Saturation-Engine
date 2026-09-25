@@ -4,6 +4,7 @@ from rest_framework.views import APIView
 
 from saturation_engine.models import UniqueProductCluster
 from saturation_engine._compat.permissions import MinSubscriptionTier
+from saturation_engine.services.image_urls import resolve_image_url
 
 # Umbral mínimo de winner_score para considerar candidato (si is_candidate no está activo)
 WINNER_SCORE_MIN = 0.55
@@ -103,7 +104,7 @@ class GoldMineClientView(APIView):
                     "cluster_id": row.cluster_id,
                     "title": p.title,
                     "price": p.sale_price,
-                    "image": p.url_image_s3,
+                    "image": resolve_image_url(p.url_image_s3),
                     "competitors": row.total_competitors,
                     "profit_margin": int(margin_val),
                     "saturation": row.saturation_score,

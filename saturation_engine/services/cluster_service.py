@@ -5,6 +5,7 @@ Lógica de negocio para Cluster Lab
 """
 from django.db.models import Count
 from django.utils import timezone
+from .image_urls import resolve_image_url
 from ..models import (
     UniqueProductCluster, 
     ProductClusterMembership, 
@@ -138,7 +139,7 @@ class ClusterService:
                     candidates.append({
                         'product_id': pid,
                         'title': product.title,
-                        'image': product.url_image_s3,
+                        'image': resolve_image_url(product.url_image_s3),
                         'price': product.sale_price,
                         'visual_score': round((1 - visual_score) * 100, 2),
                         'supplier': product.supplier.name if product.supplier else 'N/A'
