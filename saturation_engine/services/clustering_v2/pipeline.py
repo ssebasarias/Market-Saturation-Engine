@@ -106,7 +106,25 @@ def run_build(opts: BuildOptions, progress: Callable[[str], None] | None = None,
     say(f"[bandas] {bands0['cross_supplier_band']} (entre proveedores); {mark('bands')} s")
 
     judge_info: dict = {"enabled": bool(opts.use_judge), "cache_only": bool(opts.judge_cache_only)}
-    # 3) cached verdicts (judge runs only; the --no-judge baseline stays pure)
+    # 3) first pass (ACCEPT-only: auto rules + human labels) -> priority classes ---------------
+    g = Graph.build(cat, pt)
+    part1 = cluster_products(cat, pt, d, g, opts.cluster_cfg)
+    gain_first = bool(opts.arbiter_cfg.get("gain_first", False))
+    q = arb.prioritize_gray(d, pt, cat.node_of, part1.labels, cat.suppliers, cat.sellable, gain_first=gain_first)
+    d.judge_priority[:] = q.prio
+    nsup1 = arb.cluster_supplier_table(part1.labels, cat.suppliers, cat.sellable)[0]
+    first = {
+        "n_clusters": int(len(nsup1)),
+        "clusters_le2": int((nsup1 <= 2).sum()),
+        "gray_queue": q.counts,
+        "partition": part1.diag,
+    }
+    say(f"[1.a pasada] {first['n_clusters']:,} clústeres, {first['clusters_le2']:,} con <=2 proveedores; "
+        f"cola gris {q.counts}; {mark('first_pass')} s")
+
+    # 4) cached verdicts (judge runs only; the --no-judge baseline stays pure). Every trusted
+    #    verdict is recorded; only the decisive ones (policy) change the band. The rest stay
+    #    GRAY and, in a live run, are re-asked (the judge answers them from its own cache).
     if opts.use_judge:
         rows = data.load_judgment_rows()
         acfg = opts.arbiter_cfg
@@ -119,31 +137,18 @@ def run_build(opts: BuildOptions, progress: Callable[[str], None] | None = None,
         cached = {}
         for key, out in best.items():
             k = idx.get(key)
-            if k is not None and d.band[k] == bd.GRAY and not d.same_supplier[k] and arb.usable_cached(out,
-                                                                                                   opts.arbiter_cfg):
+            if k is not None and d.band[k] == bd.GRAY and not d.same_supplier[k]:
                 cached[k] = out
         ch = bd.apply_verdicts(d, cached, policy=acfg)
         judge_info["cache_rows"] = len(rows)
         judge_info["cache_trusted_models"] = trusted
         judge_info["cache_trusted_prompts"] = acfg.get("trusted_prompt_versions")
         judge_info["cache_applied"] = dict(ch)
-        say(f"[juez] caché pair_judgments: {len(rows)} filas, aplicadas a {len(cached)} pares grises {dict(ch)}")
-
-    # 4) first pass (ACCEPT-only) -> priorities --------------------------------------------------
-    g = Graph.build(cat, pt)
-    part1 = cluster_products(cat, pt, d, g, opts.cluster_cfg)
-    q = arb.prioritize_gray(d, pt, cat.node_of, part1.labels, cat.suppliers, cat.sellable,
-                            gain_first=bool(opts.arbiter_cfg.get("gain_first", False)))
-    d.judge_priority[:] = q.prio
-    nsup1 = arb.cluster_supplier_table(part1.labels, cat.suppliers, cat.sellable)[0]
-    first = {
-        "n_clusters": int(len(nsup1)),
-        "clusters_le2": int((nsup1 <= 2).sum()),
-        "gray_queue": q.counts,
-        "partition": part1.diag,
-    }
-    say(f"[1.a pasada] {first['n_clusters']:,} clústeres, {first['clusters_le2']:,} con <=2 proveedores; "
-        f"cola gris {q.counts}; {mark('first_pass')} s")
+        say(f"[juez] caché pair_judgments: {len(rows)} filas, {len(cached)} veredictos de confianza sobre pares "
+            f"grises {dict(ch)}")
+        if cached:
+            q = arb.prioritize_gray(d, pt, cat.node_of, part1.labels, cat.suppliers, cat.sellable,
+                                    gain_first=gain_first)
 
     # 5) live judge ----------------------------------------------------------------------------
     if opts.use_judge and not opts.judge_cache_only:

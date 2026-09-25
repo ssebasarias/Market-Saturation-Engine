@@ -107,8 +107,13 @@ def test_missing_price_ratio_is_not_a_gap():
 def test_no_visual_gray_and_reject():
     band, reason, _ = _one(visual_cos=None, title_cos_minilm=0.90, token_jaccard=0.5)
     assert (band, reason) == ("GRAY", "GRAY_NO_VISUAL")
-    band, reason, _ = _one(visual_cos=None, title_cos_minilm=0.80, token_jaccard=0.5)
+    band, reason, _ = _one(visual_cos=None, title_cos_minilm=0.80, token_jaccard=0.4, title_cos_bge=0.7)
     assert (band, reason) == ("REJECT", "NO_VISUAL_LOW_TITLE")
+    # short titles: MiniLM low but Jaccard or bge-m3 high -> GRAY, not REJECT
+    band, reason, _ = _one(visual_cos=None, title_cos_minilm=0.69, token_jaccard=0.67, title_cos_bge=0.93)
+    assert (band, reason) == ("GRAY", "GRAY_NO_VISUAL")
+    band, reason, _ = _one(visual_cos=None, title_cos_minilm=0.69, token_jaccard=0.2, title_cos_bge=0.85)
+    assert (band, reason) == ("GRAY", "GRAY_NO_VISUAL")
 
 
 # --------------------------------------------------------------------------- same supplier

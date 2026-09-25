@@ -262,7 +262,9 @@ def classify_pairs(pt: PairTable, cfg: Mapping = BANDS_V1,
     assign(no_visual & text_ok, ACCEPT, "TEXT_ONLY", J_AUTO)
     # 4) reject rules
     assign(has_v & _lt(v, cfg["reject_visual_below"]) & _lt(t, cfg["reject_title_below"]), REJECT, "LOW_SIGNAL")
-    assign(no_visual & _lt(t, cfg["no_visual_gray_title_min"]) & ~jac_ok, REJECT, "NO_VISUAL_LOW_TITLE")
+    nv_gray = (_ge(t, cfg["no_visual_gray_title_min"]) | _ge(jac, cfg.get("no_visual_gray_jaccard_min", 2.0))
+               | _ge(pt.title_cos_bge, cfg.get("no_visual_gray_bge_min", 2.0)))
+    assign(no_visual & ~nv_gray, REJECT, "NO_VISUAL_LOW_TITLE")
     # 5) the rest stays GRAY (reason already set)
 
     d = Decisions(

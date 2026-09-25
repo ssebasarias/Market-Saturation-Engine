@@ -207,6 +207,13 @@ def test_judge_accept_merges_gray_pair_and_persists_verdict(world):
     assert p.judge_model == "qwen3:8b" and p.judge_prompt_version == "pj-v2"
     # pj-v2 receives the candidate_pairs signals
     assert backend.signals == {"visual_cos": 0.9, "phash_min": None}
+    from saturation_engine.models import ClusterV2
+
+    # D-067: verified only where the judge looked and nothing is pending
+    c910 = ClusterV2.objects.get(build_version="t4", level="PRODUCT", memberships__product_id=9)
+    c11 = ClusterV2.objects.get(build_version="t4", level="PRODUCT", memberships__product_id=11)
+    assert c910.n_suppliers_verified == 2
+    assert c11.n_suppliers_verified is None
     check = persist.consistency_check("t4")
     assert check["n_suppliers_mismatches"] == 0
     assert check["product_memberships"] == check["distinct_products"] == 11

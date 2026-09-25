@@ -33,8 +33,12 @@ BANDS_V1: dict = {
     "reject_title_below": 0.95,  # ... and title < 0.95
     "price_ratio_min": 0.25,  # min/max price < 0.25 (x4 gap) unless title_core equal
     "price_floor": 1000.0,  # a pair whose lower price is < 1,000 COP (placeholder) skips the price rule
-    # no visual: title below this is REJECT, between it and the text-only accept is GRAY
+    # no visual: GRAY (not REJECT) if MiniLM >= 0.867, or token Jaccard >= 0.5, or bge-m3 >= 0.80.
+    # MiniLM is weak on short titles ("audifonos f9" vs "audifonos bluetooth f9": 0.69; bge 0.93),
+    # and a false REJECT hides a competitor from the winners phase (H-018, H-067)
     "no_visual_gray_title_min": 0.867,
+    "no_visual_gray_jaccard_min": 0.5,
+    "no_visual_gray_bge_min": 0.80,
     # --- edge weights in the clustering graph --------------------------------
     # accepted edges weigh max(fused, floor): an accepted pair must be able to join
     # two singletons at the product cut (D-062); judge floor 0.90 is the brief's.

@@ -101,6 +101,7 @@ class ProductClusters:
     coherence_mean: np.ndarray
     coherence_min: np.ndarray
     pending_gray: np.ndarray  # cross-supplier GRAY pairs that could add a supplier
+    judged_pairs: np.ndarray  # cross-supplier pairs with a judge verdict touching the cluster
     n_verified: list  # n_suppliers when verified by the judge, else None
 
     def __len__(self) -> int:
@@ -173,6 +174,12 @@ def describe_clusters(cat: Catalog, pt: PairTable, d: Decisions, part: Partition
         mins = np.full(k, np.inf)
         np.minimum.at(mins, cl, f)
         coh_min[has] = mins[has]
+    # ---- pairs the judge looked at, per cluster (either side)
+    judged_m = ok & ~d.same_supplier & np.array([r is not None for r in d.judge_relation], dtype=bool)
+    judged = np.zeros(k, dtype=np.int64)
+    if judged_m.any():
+        other = judged_m & (la != lb)
+        judged += np.bincount(la[judged_m], minlength=k) + np.bincount(lb[other], minlength=k)
     # ---- pending gray pairs that could add a supplier to each cluster
     gray = ok & (d.band == GRAY) & ~d.same_supplier & (la != lb)
     pending = np.zeros(k, dtype=np.int64)
@@ -198,11 +205,13 @@ def describe_clusters(cat: Catalog, pt: PairTable, d: Decisions, part: Partition
         pr = pr[~np.isnan(pr)]
         if len(pr):
             pmin[c], pmed[c], pmax[c] = pr.min(), float(np.median(pr)), pr.max()
-        n_verified.append(int(n_sup[c]) if verified and pending[c] == 0 else None)
+        # D-067: verified = the judge looked at >= 1 of its doubtful pairs and none is pending
+        n_verified.append(int(n_sup[c]) if verified and judged[c] > 0 and pending[c] == 0 else None)
     return ProductClusters(
         labels=labels, members=members, join_method=join, join_conf=conf, n_suppliers=n_sup, tier=tiers,
         rep_node=rep, canonical_title=titles, price_min=pmin, price_median=pmed, price_max=pmax,
-        coherence_mean=coh_m, coherence_min=coh_min, pending_gray=pending, n_verified=n_verified,
+        coherence_mean=coh_m, coherence_min=coh_min, pending_gray=pending, judged_pairs=judged,
+        n_verified=n_verified,
     )
 
 
@@ -262,5 +271,7 @@ def cluster_summary(pc: ProductClusters, cat: Catalog, part: Partition) -> dict:
         "clusters_le2_suppliers": int((nsup <= 2).sum()),
         "clusters_le2_with_pending_gray": int(((nsup <= 2) & (pc.pending_gray > 0)).sum()),
         "n_verified": int(sum(v is not None for v in pc.n_verified)),
+        "clusters_with_judged_pairs": int((pc.judged_pairs > 0).sum()),
+        "clusters_without_pending_gray": int((pc.pending_gray == 0).sum()),
         "partition": part.diag,
     }
