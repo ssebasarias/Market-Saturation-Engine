@@ -35,6 +35,9 @@ class BuildOptions:
     text_model: str | None = None
     vision_model: str | None = None
     families: bool = True
+    # trusted labels (HUMAN > CLAUDE) decide their pairs; False = a build from the signals only, to measure
+    # the rules / scorer against the labels without circularity (H-221, D-213)
+    use_labels: bool = True
     bands_cfg: dict = field(default_factory=lambda: dict(BANDS_V1))
     cluster_cfg: dict = field(default_factory=lambda: dict(CLUSTER_V1))
     family_cfg: dict = field(default_factory=lambda: dict(FAMILY_V1))
@@ -89,7 +92,7 @@ def run_build(opts: BuildOptions, progress: Callable[[str], None] | None = None,
     say(f"[carga] candidate_pairs: {pinfo['n_loaded']:,} leídos, {pinfo['n_in_universe']:,} dentro del universo; "
         f"{mark('load_pairs')} s")
     # trusted labels: HUMAN > CLAUDE (D-190, D-191); the source only feeds band_source
-    labels_src = data.load_trusted_labels()
+    labels_src = data.load_trusted_labels() if opts.use_labels else {}
     labels_h = {k: lab for k, (lab, _src) in labels_src.items()}
     sup_of = {int(p): int(s) for p, s in zip(cat.pids.tolist(), cat.suppliers.tolist())}
     if labels_h:
@@ -98,7 +101,8 @@ def run_build(opts: BuildOptions, progress: Callable[[str], None] | None = None,
         labels_h = in_uni
     label_src = {k: labels_src[k][1] for k in labels_h}
     labels_by_source = dict(sorted(Counter(label_src.values()).items()))
-    say(f"[carga] etiquetas de confianza: {len(labels_h)} {labels_by_source}")
+    say(f"[carga] etiquetas de confianza: {len(labels_h)} {labels_by_source}"
+        + ("" if opts.use_labels else " (--no-labels: no se usan)"))
 
     # 2) bands -------------------------------------------------------------------------------
     na, nb = cat.node_of(pt.pid_a), cat.node_of(pt.pid_b)
@@ -106,6 +110,12 @@ def run_build(opts: BuildOptions, progress: Callable[[str], None] | None = None,
     pb = np.where(nb >= 0, cat.price[np.clip(nb, 0, None)], np.nan) if len(cat) else np.full(len(pt), np.nan)
     with np.errstate(invalid="ignore"):
         pt.price_lo = np.fmin(pa, pb)
+    if bd.needs_context(opts.bands_cfg):  # bands-v2: title_core frequency, image URLs, model codes (D-210)
+        bd.attach_catalog_context(pt, cat)
+        say(f"[bandas] contexto de catálogo ({opts.bands_cfg.get('version')}): "
+            f"{int((pt.title_core_freq > int(opts.bands_cfg.get('title_exact_max_core_freq') or 10**9)).sum()):,} "
+            f"pares con title_core genérico, {int(pt.model_conflict.sum()):,} con códigos de modelo distintos, "
+            f"{int((pt.both_have_image == 1).sum()):,} con foto en los dos lados; {mark('context')} s")
     d = bd.classify_pairs(pt, opts.bands_cfg, human_labels=labels_h or None, label_sources=label_src)
     bands0 = bd.band_counts(d)
     say(f"[bandas] {bands0['cross_supplier_band']} (entre proveedores); {mark('bands')} s")
@@ -267,6 +277,7 @@ def run_build(opts: BuildOptions, progress: Callable[[str], None] | None = None,
             "judge_max_pairs": opts.judge_max_pairs, "judge_cache_only": opts.judge_cache_only,
             "vision": opts.vision, "vision_share": opts.vision_share, "limit_products": opts.limit_products,
             "scorer": scorer_info["enabled"], "scorer_version": scfg.get("model_version"),
+            "bands_version": opts.bands_cfg.get("version"), "use_labels": opts.use_labels,
         },
         "config": {"bands": opts.bands_cfg, "cluster": opts.cluster_cfg, "family": opts.family_cfg,
                    "arbiter": opts.arbiter_cfg, "scorer": scfg},

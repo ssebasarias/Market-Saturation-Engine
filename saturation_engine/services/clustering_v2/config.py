@@ -58,6 +58,37 @@ BANDS_V1: dict = {
     "veto_reasons": ["JUDGE_DIFFERENT", "HUMAN_DIFFERENT"],
 }
 
+#: Pair bands ``bands-v2`` — **proposal** of the agente-calibracion (D-210), measured on the 600 CLAUDE labels
+#: (docs/evidencia/2026-09-25-calibracion-etiquetas.md). Same thresholds as ``BANDS_V1`` plus guards that
+#: remove the false ACCEPTs seen in ``cv2.3``; what a guard stops stays GRAY (scorer / judge), never REJECT.
+#: ``bands-v1`` stays the default of ``build_clusters_v2`` until the orchestrator adopts this.
+BANDS_V2: dict = {
+    **copy.deepcopy(BANDS_V1),
+    "version": "bands-v2",
+    # TITLE_EXACT with visual: 0.70 -> 0.80 (the only false TITLE_EXACT with visual had 0.793; H-240) and
+    # VISUAL_JACCARD no longer re-accepts equal title_core pairs (their token Jaccard is 1 by construction)
+    "title_exact_visual_min": 0.80,
+    "visual_jaccard_excludes_title_core_equal": True,
+    # a title_core shared by more than 4 catalog listings is a template title ("reloj naviforce original
+    # analogo", 19 listings): TITLE_EXACT then needs visual >= 0.90 and never applies without visual (H-240)
+    "title_exact_max_core_freq": 4,
+    "title_exact_generic_visual_min": 0.90,
+    # disjoint model codes in the raw titles (NF9250 vs NF8070) stop every text-based ACCEPT rule ...
+    "model_code_guard": True,
+    # ... and, between two listings of one supplier, the soft edge and the variant attach (H-245)
+    "same_supplier_model_code_guard": True,
+    # TEXT_ONLY only when a product has no image URL at all; if both have one, the visual is just not
+    # computed yet and the pair waits in GRAY (2 of 3 decided TEXT_ONLY pairs were DIFFERENT; H-241)
+    "text_only_requires_missing_image": True,
+    "title_exact_no_visual_requires_missing_image": False,
+    # VISUAL_TITLE off: 50 % precision in the gray-queue sample (5/10), the signals do not separate its
+    # positives from its negatives (H-242); those pairs stay GRAY for the scorer / judge
+    "visual_title_enabled": False,
+}
+
+#: Named band configurations (``build_clusters_v2 --bands``).
+BANDS_CONFIGS: dict[str, dict] = {"bands-v1": BANDS_V1, "bands-v2": BANDS_V2}
+
 #: Agglomerative clustering (D-040/D-014 + D-061…D-064).
 CLUSTER_V1: dict = {
     "version": "cluster-v1",
@@ -133,6 +164,25 @@ SCORER_V1: dict = {
     # must equal services/pair_scorer/features.FEATURES_VERSION
     "features_version": "psf-v1",
 }
+
+
+#: Scorer ``ps2`` with bands ``psb-v2`` — **proposal** of the agente-calibracion (D-211, D-212): ``ps1`` retrained
+#: with the CLAUDE labels as ``pos_human`` / ``neg_human`` (human_weight 1). ``p_same`` is under-confident in the
+#: hard region (H-243: p in [0.05, 0.2) holds ~30-50 % positives), so ACCEPT moves to 0.50: 17/17 correct out of
+#: fold on the CLAUDE labels and FPR 0.17 % on the hard negatives (D-144 asks <= 1 %); REJECT p < 0.005 keeps
+#: FNR <= 2 % (1/95 CLAUDE positives; 1.8 % of all out-of-fold positives). Evidence:
+#: docs/evidencia/2026-09-25-calibracion-etiquetas.md §3.
+SCORER_V2: dict = {
+    "model_version": "ps2",
+    "accept": 0.50,
+    "reject": 0.005,
+    "enabled": True,
+    "features_version": "psf-v1",
+    "bands_version": "psb-v2",
+}
+
+#: Scorer configuration per ``pair_scores.model_version`` (``build_clusters_v2 --scorer-version``).
+SCORER_CONFIGS: dict[str, dict] = {"ps1": SCORER_V1, "ps2": SCORER_V2}
 
 
 def merged(base: dict, **overrides) -> dict:

@@ -1,0 +1,33 @@
+[    0.2s] [carga] universo: 36,491 listings activos vendibles (19,373 con visual); 0.17 s
+[    3.0s] [carga] candidate_pairs: 746,806 leídos, 746,806 dentro del universo; 2.75 s
+[    3.3s] [carga] etiquetas de confianza: 600 {'CLAUDE': 600}
+[    4.6s] [bandas] {'GRAY': 159274, 'REJECT': 530875, 'ACCEPT': 11396} (entre proveedores); 1.64 s
+[    5.5s] [1.a pasada] 32,037 clústeres, 31,396 con <=2 proveedores; cola gris {'a': 149158, 'b': 10116, 'a_gain': 148859, 'same_cluster': 89}; 0.91 s
+[    6.3s] [juez] caché: 52 veredictos obsoletos (el listado cambió), 0 sin input_hash y 0 sin producto: no se aplican (de 836 sobre pares del build)
+[    6.3s] [juez] caché pair_judgments: 848 filas, 227 veredictos de confianza sobre pares grises {'weak_different': 122, 'reject': 68, 'accept': 16, 'unsure': 21}
+[    8.6s] [scorer] ps1: 701,545 pares con p_same; grises 159,190 -> ACCEPT 132, REJECT 84,783, siguen GRAY 74,275 (0 sin puntuación)
+[   10.0s] [clúster] 32,004 clústeres PRODUCT; 1.31 s
+[   20.1s] [familia] 6,656 familias {'concept': 4501, 'concept+bge': 1044, 'bge': 1111}; 10.11 s
+[   21.7s] FAMILY: 6656 filas
+[   25.1s] PRODUCT: 32004 filas
+[   26.5s] membresías: 51746
+[   47.5s] pair_decisions: 746806
+[   49.7s] [persistir] {'families': 6656, 'products': 32004, 'memberships': 51746, 'pair_decisions': 746806, 'deleted': None} ; verificación SQL {'clusters_checked': 32004, 'n_suppliers_mismatches': 0, 'product_memberships': 36491, 'distinct_products': 36491}
+
+=== build_clusters_v2 cv2.4-lab-v1 — resumen ===
+universo: 36,491 listings; pares: 746,806
+bandas: bands-v1; etiquetas de confianza: sí
+bandas iniciales (entre proveedores): {'GRAY': 159274, 'REJECT': 530875, 'ACCEPT': 11396}
+bandas finales (entre proveedores):   {'REJECT': 615726, 'GRAY': 74275, 'ACCEPT': 11544}
+juez: sin llamadas en vivo (solo caché); caché {'weak_different': 122, 'reject': 68, 'accept': 16, 'unsure': 21}
+scorer ps1 (ACCEPT p >= 0.9, REJECT p < 0.00378): 701,545 pares con p_same; grises 159,190 -> ACCEPT 132, REJECT 84,783, siguen GRAY 74,275
+clústeres PRODUCT: 32,004 (28,830 singletons, 2,636 con >=2 proveedores cubriendo 6,433 productos)
+tamaño: máx 13, p99 (multi) 6.0; hist {'1': 28830, '2': 2320, '3': 583, '4-5': 230, '6-10': 39, '11-20': 2, '21-50': 0, '51-100': 0, '101-200': 0, '>200': 0}
+proveedores: máx 9; hist {'0': 0, '1': 29368, '2': 1987, '3-5': 621, '6-10': 28, '11-20': 0, '>20': 0}
+tiers (clústeres): {'LOW': 1987, 'UNIQUE': 29368, 'MEDIUM': 621, 'HIGH': 28}
+pureza (multi): 0.7911; listados/proveedor 1.246
+variantes mismo proveedor: 193 adjuntadas, 1228 agrupadas; vetos bloqueados 0; componente conexa ACCEPT máx 229
+familias: 6,656 {'concept': 4501, 'concept+bge': 1044, 'bge': 1111}; clústeres en familia 10,962
+tiempos (s): {'load_catalog': 0.17, 'load_pairs': 2.75, 'bands': 1.64, 'first_pass': 0.91, 'judge': 0.92, 'scorer': 2.21, 'cluster': 1.31, 'families': 10.11, 'total': 20.25, 'persist': 29.16, 'command_total': 49.66}
+[   49.7s] resumen -> docs\evidencia\calibracion\summary-cv2.4-lab-v1.json
+[   49.8s] build_registry: cv2.4-lab-v1 -> ready (publíquelo con: py manage.py publish_build --build cv2.4-lab-v1)

@@ -46,7 +46,7 @@ from sklearn.model_selection import GroupKFold
 from . import calibrate as cal
 from .config import BANDS_PS_V1, MODEL_V1, PRIOR_V1, merged
 from .features import FEATURES_VERSION, MODEL_FEATURES_V1
-from .labels import NEG_CLEAR, NEG_JUDGE, POS_JUDGE, apply_masking
+from .labels import NEG_CLEAR, NEG_HUMAN, NEG_JUDGE, POS_HUMAN, POS_JUDGE, apply_masking
 
 log = logging.getLogger(__name__)
 
@@ -172,9 +172,20 @@ def make_model(cfg: Mapping, features: Iterable[str]):
     return lgb.LGBMClassifier(**params)
 
 
+def training_weights(cfg: Mapping, lab: pd.DataFrame) -> np.ndarray:
+    """Class-balanced weights per ``has_visual`` stratum (H-164), times ``cfg["human_weight"]`` for the rows
+    whose label is a trusted HUMAN / CLAUDE label (``pos_human`` / ``neg_human``, D-211). Default 1.0 = ps1."""
+    w = stratified_weights(lab["y"].to_numpy(), lab["has_visual"].to_numpy())
+    hw = float(cfg.get("human_weight", 1.0) or 1.0)
+    if hw != 1.0 and "source" in lab:
+        is_h = lab["source"].isin([POS_HUMAN, NEG_HUMAN]).to_numpy()
+        w = np.where(is_h, w * hw, w)
+    return w
+
+
 def fit_model(cfg: Mapping, features, X: pd.DataFrame, lab: pd.DataFrame):
     feats = list(features)
-    w = stratified_weights(lab["y"].to_numpy(), lab["has_visual"].to_numpy())
+    w = training_weights(cfg, lab)
     model = make_model(cfg, feats)
     model.fit(X[feats], lab["y"].to_numpy().astype(int), sample_weight=w)
     return model

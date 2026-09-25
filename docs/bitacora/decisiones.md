@@ -1117,3 +1117,92 @@ Formato: **ID · Fecha · Título** → Contexto / Opciones / Decisión / Eviden
 - **Contexto:** el dueño delegó el etiquetado en Claude («confío en tu criterio»). Etiquetar cientos de pares con fotos no cabe en el contexto del orquestador; D-181 fija la fuente CLAUDE.
 - **Decisión:** (1) el orquestador (Fable 5.1) escribe el protocolo (`docs/evidencia/etiquetas-claude/protocolo-anotador.md`: las fotos mandan, el título desempata, combo ≠ componente, fotos genéricas → UNSURE, confianza declarada) y lo mantiene; (2) los lotes se anotan en paralelo por subagentes Opus 5.5 (50–75 pares cada uno) que ven todas las fotos y no ven señales del sistema; (3) `labeled_by` queda en `claude-fable-5.1` porque el criterio y la responsabilidad son del orquestador, y la evidencia de cada lote dice qué modelo anotó; (4) el orquestador revisa por muestreo 20 pares de la cola `winners` de cada lote y anota el acuerdo con los anotadores en la evidencia; si el acuerdo binario baja de 90 %, se re-anota el lote; (5) prioridad de colas: `winners` e `intra` (afectan directamente a los candidatos), luego `gray`, y `random` solo para estimar tasas.
 - **Estado:** vigente.
+
+<!-- agente-calibracion: D-210 … D-216 (calibración con las 600 etiquetas CLAUDE, rama feat/calibracion-etiquetas). Evidencia: docs/evidencia/2026-09-25-calibracion-etiquetas.md -->
+
+## D-210 · 2026-09-25 · Bandas `bands-v2`: guardas contra los falsos ACCEPT de `cv2.3`; lo que detienen queda GRAY — **propuesta**
+- **Contexto:** H-240…H-242, H-245. En `cv2.3`, 20 de los 63 pares etiquetados que las bandas aceptaron son DIFFERENT
+  (precisión 66.7 % [54–77]); `VISUAL_TITLE` acierta 5/10 en la muestra de la cola `gray`.
+- **Decisión (propuesta):** `BANDS_V2` en `clustering_v2/config.py` = `BANDS_V1` más:
+  1. `TITLE_EXACT` con visual ≥ 0.80 (antes 0.70) y `VISUAL_JACCARD` ya no re-acepta pares de `title_core` igual;
+  2. `title_core` compartido por más de 4 listados del catálogo = título plantilla: `TITLE_EXACT` exige visual ≥ 0.90 y
+     nunca aplica sin visual (tampoco `TEXT_ONLY`);
+  3. códigos de modelo distintos en el título crudo (NF9250 frente a NF8070) detienen toda regla de texto
+     (`TITLE_EXACT`, `VISUAL_TITLE`, `VISUAL_JACCARD`, `TEXT_ONLY`) y, entre listados del mismo proveedor, anulan la
+     arista `SAME_SUPPLIER` y el paso de variantes (`SAME_SUPPLIER_MODEL_CODE`, peso 0);
+  4. `TEXT_ONLY` solo si un lado no tiene foto; si los dos la tienen, el visual está pendiente y el par espera en GRAY;
+  5. `VISUAL_TITLE` apagada.
+
+  Lo detenido queda `GRAY` con motivo propio (`GRAY_MODEL_CODE`, `GRAY_GENERIC_TITLE`, `GRAY_TITLE_LOW_VISUAL`,
+  `GRAY_TEXT_IMAGE_PENDING`, `GRAY_VISUAL_TITLE`), nunca `REJECT`, y lo decide el scorer o el juez. Se elige con
+  `build_clusters_v2 --bands bands-v2`; `bands-v1` sigue por defecto y no cambia (tests con y sin contexto).
+- **Evidencia:** sobre las 600 etiquetas (solo reglas) la precisión de ACCEPT pasa de 39/59 = 66.1 % a 22/23 = 95.7 %
+  [79–99] y corrige 19 de los 20 falsos ACCEPT; el recobrado de positivos baja de 41.1 % a 23.2 % (pierde 7 VARIANT de
+  títulos plantilla y 10 aciertos de `VISUAL_TITLE`). En la población, ACCEPT de las reglas 11,360 → 4,923.
+- **Riesgo:** más GRAY; con `p_same` subconfiado (H-243) la fase de ganadores cuenta esos pares como poco probables y
+  puede inflar candidatos (ver D-216).
+- **Estado:** propuesta; decide el orquestador.
+
+## D-211 · 2026-09-25 · Scorer `ps2`: `ps1` reentrenado con las etiquetas CLAUDE (`human_weight` 1) — **propuesta**
+- **Contexto:** D-146 pedía reentrenar con etiquetas humanas; D-181 adoptó las etiquetas CLAUDE como verdad-terreno.
+- **Decisión (propuesta):** `train_pair_scorer --version ps2 --human-weight 1` (features `psf-v1`, 5,549 etiquetas:
+  95 `pos_human` + 486 `neg_human` + libres); el peso 1 es el mejor de 1 / 5 / 20 en la validación cruzada de 5 folds
+  agrupados sobre los 600 pares CLAUDE (AUC 0.877 / 0.860 / 0.848; `ps1` 0.875; libre 0.870). `pair_scores` con
+  `model_version = ps2` (701,545 filas, `model_sha1`, `pairs_build_version = rv2.1`); `ps1` no se toca.
+- **Consecuencia:** la mejora de discriminación es mínima (H-244); lo útil de `ps2` son sus umbrales recalibrados
+  (D-212). Features nuevas (`psf-v2`) quedan propuestas en D-216.
+- **Estado:** propuesta.
+
+## D-212 · 2026-09-25 · Bandas `psb-v2` para `ps2`: ACCEPT p ≥ 0.50, REJECT p < 0.005 — **propuesta**
+- **Contexto:** H-243 (`p_same` subconfiado en la zona difícil); D-144 (REJECT por FNR ≤ 2 %, ACCEPT por FPR en negativos
+  duros ≤ 1 %).
+- **Decisión (propuesta):** `SCORER_V2` (`SCORER_CONFIGS["ps2"]`): ACCEPT `p ≥ 0.50` (fuera de fold: 17/17 correctos en
+  las etiquetas CLAUDE; FPR 0.17 % en los negativos duros de todas las etiquetas); REJECT `p < 0.005` (FNR 1/95 en las
+  positivas CLAUDE y 1.8 % en todas las positivas fuera de fold). `--scorer-version ps2` los toma solos; `--scorer-accept`
+  / `--scorer-reject` los cambian.
+- **Evidencia:** con `bands-v2`, `ps2 · psb-v2` añade 5 aciertos y ningún falso ACCEPT sobre las 600 etiquetas; en la
+  población, 927 `SCORER_ACCEPT` y 64,740 `SCORER_REJECT` (con `ps1 · psb-v1`: 133 y 84,885).
+- **Estado:** propuesta.
+
+## D-213 · 2026-09-25 · Medir sin circularidad: `--no-labels`, `p_same` fuera de fold y builds de laboratorio `cv2.4-lab*`
+- **Contexto:** H-221. Un build que usa las etiquetas CLAUDE las «acierta» por construcción.
+- **Decisión:** `build_clusters_v2 --no-labels` (y `BuildOptions.use_labels`) construye solo con señales; la comparación
+  de builds (`scripts/calib_build_compare.py`) corre en memoria `bands-v1 + ps1` y `bands-v2 + ps2` sin etiquetas, esta
+  última con el `p_same` fuera de fold de los 600 pares; los builds persistidos `cv2.4-lab-v1` (control: `bands-v1` +
+  `ps1` + etiquetas) y `cv2.4-lab` (`bands-v2` + `ps2 · psb-v2` + etiquetas), con juez solo de caché, se comparan con
+  `cv2.3` en el universo común y **no se publican**.
+- **Estado:** vigente como método del agente-calibracion; los builds `cv2.4-lab*` quedan en `ready` para inspección.
+
+## D-214 · 2026-09-25 · Identidad de proveedor `supplier_group_id` (`sg-v1`) — **propuesta, no implementada**
+- **Contexto:** H-212, H-248.
+- **Decisión (propuesta):** `supplier_group_id` = menor `supplier_id` de la componente conexa de las cuentas enlazadas
+  por (a) el mismo teléfono normalizado, (b) la misma URL de tienda normalizada o (c) el mismo nombre de tienda
+  normalizado **y** además la misma ciudad o el mismo nombre de persona; una clave compartida por más de 4 cuentas es un
+  «hub» y no enlaza (`app.dropi.co` la comparten 66). Código de medición: `services/supplier_identity.py`
+  (`GROUPING_V1`). Implementación propuesta: tabla `supplier_groups (supplier_id, supplier_group_id, criterio, enlaces)`
+  recalculada tras cada carga; `n_suppliers` y los ganadores cuentan grupos, no cuentas; la UI muestra las cuentas del
+  grupo. El nivel «solo nombre» no enlaza (marcas revendidas por varias tiendas, p. ej. «Sokany»).
+- **Evidencia:** 113 grupos con 245 cuentas (132 sobrantes, 2.9 % de 4,515); 40 de los 437 candidatos de `cv2.3` con 2
+  proveedores son una sola identidad (31 solo por teléfono/URL); 22 clústeres de 3 proveedores bajan a ≤ 2.
+- **Estado:** propuesta; decide el orquestador (toca migración, `saturation_metrics` y ganadores).
+
+## D-215 · 2026-09-25 · Criterio de capacidad del anotador: consumible → VARIANT; tamaño de un bien duradero → DIFFERENT
+- **Contexto:** `docs/etiquetas-claude.md` decía «otra capacidad → DIFFERENT» y el protocolo del anotador «otra
+  capacidad del mismo modelo → VARIANT».
+- **Decisión:** cantidad de un consumible o tamaño del pack (ml, g, unidades; x1 frente a x3) → VARIANT; tamaño de un
+  bien duradero que cambia el uso (olla 3 L frente a 10 L, regleta 60 frente a 120 cm, zapatero de 8 frente a 10
+  niveles) → DIFFERENT. Escrito igual en los dos documentos. Las razones de las 600 etiquetas que citan tamaño o
+  capacidad ya siguen este criterio (recarga Toppik 50 g / 100 g → VARIANT; zapatero 10 / 8 niveles → DIFFERENT): no hay
+  que re-etiquetar.
+- **Estado:** vigente en la documentación del anotador (encargo del orquestador).
+
+## D-216 · 2026-09-25 · Qué falta antes de adoptar `bands-v2`: `q` recalibrada, features `psf-v2` y visual pendiente — **propuesta**
+- **Contexto:** H-241, H-243, H-244, H-246, H-247.
+- **Propuesta:**
+  1. no usar `p_same` crudo como `q` de ganadores mientras esté subconfiado: recalibrarlo con la muestra aleatoria
+     etiquetada (colas `random` + `gray`, pesos por estrato) o subir la `q` por tramo;
+  2. `psf-v2`: añadir al scorer el conflicto de códigos de modelo, la frecuencia del `title_core` y «foto pendiente»;
+  3. vectorizar (GPU, otro día) los 16,676 listados activos con foto y sin `embedding_visual`, que hoy alimentan
+     `TEXT_ONLY` y el `TITLE_EXACT` sin visual;
+  4. ampliar la cola `random` a ≥ 200 pares para estimar π_T (D-143).
+- **Estado:** propuesta.

@@ -61,7 +61,8 @@ def cluster_products(cat: Catalog, pt: PairTable, d: Decisions, g: Graph | None 
     labels = res.labels
     info: dict = {}
     if cfg.get("variant_attach", True):
-        ss = ok & (d.band == SAME_SUPPLIER)
+        # weight 0 = not a variant link (bands-v2 SAME_SUPPLIER_MODEL_CODE; in bands-v1 fused >= 0.92 implies w > 0)
+        ss = ok & (d.band == SAME_SUPPLIER) & (d.weight > 0)
         labels, info = attach_same_supplier_variants(
             labels, cat.suppliers, g.na[ss], g.nb[ss], d.fused[ss], min_fused=float(cfg["variant_min_fused"]),
             veto_i=g.na[veto], veto_j=g.nb[veto], max_size=cfg.get("max_size"),

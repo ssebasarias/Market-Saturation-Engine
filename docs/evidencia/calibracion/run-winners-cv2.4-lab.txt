@@ -1,0 +1,198 @@
+  35147 PRODUCT clusters in build 'cv2.4-lab'
+  38325 PRODUCT memberships loaded
+  171156 candidate pairs from pair_decisions (cv2.4-lab); 336 judged pairs for q (gray SAME=20 DIFFERENT=276)
+  pair_scores ps2: 335,602 of 335,602 evidence pairs scored; pending gray pairs 199,754/199,754 with p_same
+{
+  "build": "cv2.4-lab",
+  "clusters": 35147,
+  "with_suppliers": 35147,
+  "naive_winners": 34760,
+  "eligible": 34654,
+  "candidates": 30454,
+  "fdr": 0.022727,
+  "p_cutoff": 0.8001443375866897,
+  "status": {
+    "PENDING": 14783,
+    "REJECTED": 21,
+    "UNVERIFIED": 15288,
+    "VERIFIED": 5055
+  },
+  "prior": {
+    "form": "1 + NegBin(r, mu)",
+    "method": "mle",
+    "n_obs": 17002,
+    "r": 0.187034,
+    "mu": 0.139587,
+    "mean_S": 1.139587,
+    "var_S": 0.243765,
+    "loglik": -6916.6865,
+    "fit_params": {
+      "rho": 0.88,
+      "lam": 0.013663098459004819,
+      "pi": 1.0,
+      "smax": 80,
+      "converged": true,
+      "counts_source": "build (estrato con embedding visual)"
+    }
+  },
+  "q_gray_tiers": [
+    0.162437,
+    0.037736,
+    0.113208
+  ],
+  "q_gray_fused_edges": [
+    0.75
+  ],
+  "q_accept_unmerged": 0.5625,
+  "q_source": "pair_decisions:cv2.4-lab + pair_judgments sobre pares de cv2.4-lab",
+  "lfdr_max": 0.2,
+  "source": "pair_decisions",
+  "source_build": "cv2.4-lab",
+  "recount_mismatches": 0,
+  "timing_s": {
+    "load": 54.02,
+    "score": 7.18,
+    "persist": 20.11
+  },
+  "pair_scores": {
+    "enabled": true,
+    "model_version": "ps2",
+    "features_version_expected": "psf-v1",
+    "available": true,
+    "n_rows": 701545,
+    "n_rows_other_features": 0,
+    "provenance_available": true,
+    "pairs_builds_current": [
+      "rv2.1"
+    ],
+    "pairs_builds_of_scores": {
+      "rv2.1": 701545
+    },
+    "n_rows_other_pairs_build": 0,
+    "n_rows_unknown_pairs_build": 0,
+    "n_evidence_pairs": 335602,
+    "n_with_score": 335602,
+    "n_gray_pending": 199754,
+    "n_gray_pending_with_score": 199754
+  },
+  "model_version": "wv2.3",
+  "written": {
+    "created": 35147,
+    "updated": 0,
+    "deleted": 0,
+    "tiers_changed": 0
+  },
+  "top10": [
+    {
+      "rank": 1,
+      "cluster_id": 316062,
+      "title": "pin de uñas",
+      "n_suppliers": 1,
+      "p_low": 0.9997,
+      "p_low_lb": 0.9992,
+      "status": "VERIFIED",
+      "margin": 0.883,
+      "score": 1.0352
+    },
+    {
+      "rank": 2,
+      "cluster_id": 332857,
+      "title": "power sex",
+      "n_suppliers": 1,
+      "p_low": 0.9997,
+      "p_low_lb": 0.9992,
+      "status": "VERIFIED",
+      "margin": 0.9,
+      "score": 1.0321
+    },
+    {
+      "rank": 3,
+      "cluster_id": 329930,
+      "title": "royal-winter-cap",
+      "n_suppliers": 1,
+      "p_low": 0.9997,
+      "p_low_lb": 0.9992,
+      "status": "VERIFIED",
+      "margin": 0.889,
+      "score": 1.0318
+    },
+    {
+      "rank": 4,
+      "cluster_id": 334745,
+      "title": "super removedor de uñas",
+      "n_suppliers": 1,
+      "p_low": 0.9997,
+      "p_low_lb": 0.9992,
+      "status": "VERIFIED",
+      "margin": 0.9,
+      "score": 1.0317
+    },
+    {
+      "rank": 5,
+      "cluster_id": 322031,
+      "title": "esfero encauchetado dinosaurio",
+      "n_suppliers": 1,
+      "p_low": 0.9997,
+      "p_low_lb": 0.9992,
+      "status": "VERIFIED",
+      "margin": 0.891,
+      "score": 1.0317
+    },
+    {
+      "rank": 6,
+      "cluster_id": 328429,
+      "title": "malla metalica pajarito de 1/2 x 30 mts",
+      "n_suppliers": 1,
+      "p_low": 0.9997,
+      "p_low_lb": 0.9992,
+      "status": "VERIFIED",
+      "margin": 0.9,
+      "score": 1.0316
+    },
+    {
+      "rank": 7,
+      "cluster_id": 330480,
+      "title": "billetera cuero castell trama",
+      "n_suppliers": 1,
+      "p_low": 0.9997,
+      "p_low_lb": 0.9992,
+      "status": "VERIFIED",
+      "margin": 0.72,
+      "score": 1.0316
+    },
+    {
+      "rank": 8,
+      "cluster_id": 322034,
+      "title": "esfero encauchetado garas felinas",
+      "n_suppliers": 1,
+      "p_low": 0.9997,
+      "p_low_lb": 0.9992,
+      "status": "VERIFIED",
+      "margin": 0.891,
+      "score": 1.0316
+    },
+    {
+      "rank": 9,
+      "cluster_id": 316061,
+      "title": "pin uñas",
+      "n_suppliers": 1,
+      "p_low": 0.9997,
+      "p_low_lb": 0.9992,
+      "status": "VERIFIED",
+      "margin": 0.883,
+      "score": 1.0316
+    },
+    {
+      "rank": 10,
+      "cluster_id": 334609,
+      "title": "muñeco godzilla articulado figura 3d fot",
+      "n_suppliers": 1,
+      "p_low": 0.9997,
+      "p_low_lb": 0.9992,
+      "status": "VERIFIED",
+      "margin": 0.878,
+      "score": 1.0314
+    }
+  ]
+}
+build cv2.4-lab: 30454 candidates of 34760 clusters with <= 2 suppliers (alpha 0.1, pi 1.0, set FDR 0.022727)

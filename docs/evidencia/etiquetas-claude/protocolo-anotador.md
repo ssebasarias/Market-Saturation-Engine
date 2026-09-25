@@ -9,10 +9,11 @@ contar proveedores por producto sea correcto. La pregunta operativa es: «si un 
 - **SAME**: mismo producto físico (mismo diseño/modelo/forma/función), aunque cambie la marca de foto, el
   fondo, el texto del título, el precio o el idioma. Kits idénticos también son SAME.
 - **VARIANT**: mismo producto en otra variante comercial que un comprador consideraría intercambiable:
-  otro color, otra talla, otro pack de unidades (x1 vs x2) del mismo artículo, otra capacidad del mismo modelo.
-  Para contar proveedores, VARIANT cuenta como el mismo producto.
+  otro color, otra talla, otro pack de unidades (x1 vs x2) del mismo artículo, u otra **cantidad de un consumible**
+  (30 ml vs 60 ml, 450 g vs 1 kg de la misma fórmula). Para contar proveedores, VARIANT cuenta como el mismo producto.
 - **DIFFERENT**: productos distintos aunque compartan categoría, concepto o estilo de foto: otro modelo
-  (reloj digital vs analógico), otro tamaño de la familia con función distinta (olla 3 L vs 10 L), combo vs
+  (reloj digital vs analógico), otro **tamaño de un bien duradero que cambia el uso** (olla 3 L vs 10 L, regleta
+  60 cm vs 120 cm), combo vs
   componente suelto (set de 5 herramientas vs una herramienta), producto genérico vs específico (funda para
   iPhone 12 vs para Samsung), accesorio vs producto principal.
 - **UNSURE**: las fotos no permiten decidir (imagen genérica, placeholder, foto borrosa) o el título contradice
@@ -23,8 +24,9 @@ contar proveedores por producto sea correcto. La pregunta operativa es: «si un 
 1. **Las fotos mandan.** Compara forma, proporciones, detalles (botones, costuras, patrones, textos impresos,
    accesorios incluidos). Dos fotos del mismo render/estudio con el mismo ángulo son casi siempre SAME.
 2. **El título ayuda a desempatar.** Medidas, capacidad, modelo, número de piezas, compatibilidad. Si las fotos
-   parecen iguales pero el título indica una diferencia material (5 L vs 10 L; 12 piezas vs 24), es DIFFERENT,
-   salvo que sea una variante comercial (color/talla/pack) → VARIANT.
+   parecen iguales pero el título indica una diferencia material de un bien duradero (olla 5 L vs 10 L; set de 12
+   piezas vs 24), es DIFFERENT, salvo que sea una variante comercial (color/talla/pack) o la cantidad de un
+   consumible (ml, g, unidades) → VARIANT (D-215; mismo criterio que `docs/etiquetas-claude.md`).
 3. **Combo vs componente** es DIFFERENT (el título con «combo», «kit», «set», «+», «x2» frente a un solo
    artículo), salvo que ambos sean el mismo combo.
 4. **Fotos genéricas** (logo del proveedor, «PRIVADO», imagen de catálogo compartida por muchos productos

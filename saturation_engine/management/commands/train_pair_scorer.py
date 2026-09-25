@@ -24,7 +24,7 @@ from django.core.management.base import BaseCommand, CommandError
 from saturation_engine.services.pair_scorer import features as F
 from saturation_engine.services.pair_scorer import labels as L
 from saturation_engine.services.pair_scorer import train as T
-from saturation_engine.services.pair_scorer.config import LABELS_V1
+from saturation_engine.services.pair_scorer.config import LABELS_V1, MODEL_V1, merged
 
 
 class Command(BaseCommand):
@@ -44,6 +44,9 @@ class Command(BaseCommand):
         parser.add_argument("--evidence-dir", default="docs/evidencia/pair-scorer",
                             help="where the committed manifest goes ('' to skip)")
         parser.add_argument("--force", action="store_true", help="overwrite an existing artefact folder")
+        parser.add_argument("--human-weight", type=float, default=None,
+                            help="weight multiplier of the trusted HUMAN/CLAUDE labels (default MODEL_V1: 1.0; "
+                                 "ps2 uses the CV choice, D-211)")
 
     def handle(self, *args, **opts):
         logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(name)s: %(message)s")
@@ -83,8 +86,11 @@ class Command(BaseCommand):
         st = ls.stats
         say(f"etiquetas: {st['n_labels']:,} ({st['n_pos']:,} positivas, {st['n_neg']:,} negativas); "
             f"por fuente {st['by_source_any']}; conflictos descartados {st['conflicts_dropped']}")
+        cfg = merged(MODEL_V1, human_weight=opts["human_weight"])
+        if opts["human_weight"] is not None:
+            say(f"peso de las etiquetas de confianza (pos_human/neg_human): x{cfg['human_weight']}")
         manifest = T.train_scorer(version, pairs, X, ls.frame, st, judgments=judgments, variants=variants,
-                                  out_dir=out_dir, progress=say, products=products)
+                                  out_dir=out_dir, progress=say, products=products, cfg=cfg)
         b = manifest["bands"]
         cv = manifest["cv"]["main"]["summary"]
         say(f"CV main: ROC-AUC {cv['roc_auc']['mean']:.4f} ± {cv['roc_auc']['sd']:.4f}; "
