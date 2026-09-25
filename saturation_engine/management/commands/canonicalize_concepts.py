@@ -7,6 +7,9 @@ Each cluster becomes one ``Concept`` (key ``{dominio}|{slug}`` of its most
 frequent string) and every product card is linked through ``concept_key``.
 
 Idempotent: re-running with the same cards produces the same keys and links.
+Stable (H-196, D-173): a group keeps the key of the existing concept whose aliases
+cover >= 50 % of its cards, even if its most frequent string changed; ``--fresh-keys``
+recomputes every key from the most frequent string (old behaviour).
 Concepts that lost all their products keep ``n_products=0`` (``--prune``
 deletes them).
 """
@@ -18,7 +21,7 @@ from django.db import transaction
 from django.db.models import Count
 
 from saturation_engine.models import Concept, ProductConcept
-from saturation_engine.services.concept_canonical import ConceptString, cluster_concepts
+from saturation_engine.services.concept_canonical import ConceptString, ExistingConcept, cluster_concepts
 from saturation_engine.services.concept_embeddings import (
     DEFAULT_EMBED_BATCH,
     DEFAULT_EMBED_MODEL,
@@ -46,6 +49,8 @@ class Command(BaseCommand):
         parser.add_argument("--cache", type=str, default=DEFAULT_CACHE)
         parser.add_argument("--top", type=int, default=40)
         parser.add_argument("--prune", action="store_true", help="borra conceptos sin productos")
+        parser.add_argument("--fresh-keys", action="store_true",
+                            help="no conserva las claves existentes: clave = slug de la cadena más frecuente")
 
     def handle(self, *args, **opts):
         rows = (
@@ -64,7 +69,13 @@ class Command(BaseCommand):
         cache = EmbeddingCache(opts["cache"], model=opts["embed_model"])
         vectors = cache.get_matrix([e.concepto for e in entries], embedder)
         cache.save()
-        concepts = cluster_concepts(entries, vectors, threshold=opts["threshold"])
+        existing = [] if opts["fresh_keys"] else [
+            ExistingConcept(r["concept_key"], r["dominio_uso"], r["nombre_canonico"], list(r["aliases"] or []))
+            for r in Concept.objects.order_by("concept_key").values("concept_key", "dominio_uso", "nombre_canonico",
+                                                                    "aliases")
+        ]
+        concepts = cluster_concepts(entries, vectors, threshold=opts["threshold"], existing=existing)
+        n_kept = sum(1 for c in concepts if c.kept_existing_key)
 
         keys = {c.concept_key for c in concepts}
         created = relinked = 0
@@ -109,6 +120,7 @@ class Command(BaseCommand):
         self.stdout.write(
             f"[canonicalize] cadenas={n_strings} conceptos={len(concepts)} "
             f"(fusionados={merged}, reducción={1 - len(concepts) / n_strings:.1%}) nuevos={created} "
+            f"claves_conservadas={n_kept} "
             f"fichas_reenlazadas={relinked} fichas_con_concepto={linked}/{total} "
             f"sin_identificar={unidentified} huérfanos={n_orphans}"
             f"{' (borrados)' if opts['prune'] else ''} embed_llamadas={embedder.calls} "

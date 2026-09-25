@@ -116,7 +116,9 @@ class Command(BaseCommand):
 
     # ------------------------------------------------------------------ selection
     def _load_groups(self, ids: list[int] | None) -> dict[str, list[int]]:
-        qs = Product.objects.all()
+        # ordered: the groups (and --order random --seed, which shuffles them) must not depend on the
+        # physical order of the rows (H-197)
+        qs = Product.objects.order_by("product_id")
         if ids is not None:
             qs = qs.filter(product_id__in=ids)
         groups: dict[str, list[int]] = defaultdict(list)

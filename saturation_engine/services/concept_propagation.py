@@ -35,6 +35,19 @@ class Vote:
     neighbors: list[tuple[int, float]] = field(default_factory=list)
 
 
+def _top_k(row: np.ndarray, k: int) -> np.ndarray:
+    """Indices of the ``k`` largest values, by value then by index (deterministic ties), in O(n).
+
+    ``argpartition`` + ``argsort`` left the order of equal similarities, and which of them are kept
+    at the k-th place, to the partition algorithm (H-197).
+    """
+    kth = row[np.argpartition(-row, k - 1)[:k]].min()
+    above = np.flatnonzero(row > kth)
+    ties = np.flatnonzero(row == kth)[: k - len(above)]
+    top = np.concatenate([above, ties])
+    return top[np.lexsort((top, -row[top]))]
+
+
 def knn_vote(
     targets: np.ndarray,
     seeds: np.ndarray,
@@ -64,8 +77,7 @@ def knn_vote(
             if banned:
                 row = row.copy()
                 row[list(banned)] = -np.inf
-            top = np.argpartition(-row, k_eff - 1)[:k_eff]
-            top = top[np.argsort(-row[top])]
+            top = _top_k(row, k_eff)
             neigh = [(int(j), float(row[j])) for j in top if np.isfinite(row[j]) and row[j] >= floor]
             if not neigh:
                 best = float(row[top[0]]) if np.isfinite(row[top[0]]) else 0.0

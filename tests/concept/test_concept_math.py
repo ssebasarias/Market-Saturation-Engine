@@ -206,3 +206,79 @@ def test_knn_vote_excludes_masked_neighbours():
     (vote,) = knn_vote(target, seeds, labels, k=10, min_sim=0.92, min_agreement=0.67, floor=0.80,
                        exclude=exclude)
     assert vote.label == "B"
+
+
+# ------------------------------------------------------------------ stable keys across runs (H-196, D-173)
+def _peluche_world(n_juguete=10, n_de_juguete=3):
+    entries = [
+        ConceptString("juguetes_juegos", "peluche de juguete", n_de_juguete),
+        ConceptString("juguetes_juegos", "peluche juguete", n_juguete),
+        ConceptString("juguetes_juegos", "carro de control remoto", 4),
+    ]
+    vecs = np.stack([_unit(1, 0.02, 0), _unit(1, 0.05, 0), _unit(0, 1, 0)])
+    return entries, vecs
+
+
+def test_frequencies_changing_keep_the_existing_key_and_name():
+    """H-196: with two more 'peluche juguete' cards the most frequent string changes and the key used
+    to jump from ...|peluche-de-juguete to ...|peluche-juguete, orphaning the concept."""
+    from saturation_engine.services.concept_canonical import ExistingConcept
+
+    first = {c.concept_key: c for c in cluster_concepts(*_peluche_world(n_juguete=2, n_de_juguete=3))}
+    assert "juguetes_juegos|peluche-de-juguete" in first
+    existing = [ExistingConcept(c.concept_key, c.dominio_uso, c.nombre_canonico, c.aliases) for c in first.values()]
+    entries, vecs = _peluche_world(n_juguete=10, n_de_juguete=3)
+    fresh = {c.concept_key for c in cluster_concepts(entries, vecs)}
+    assert "juguetes_juegos|peluche-juguete" in fresh  # without the registry: the key moves (old behaviour)
+    stable = {c.concept_key: c for c in cluster_concepts(entries, vecs, existing=existing)}
+    assert set(stable) == set(first)
+    toy = stable["juguetes_juegos|peluche-de-juguete"]
+    assert toy.nombre_canonico == "peluche de juguete" and toy.n_products == 13
+    assert toy.kept_existing_key
+
+
+def test_existing_key_needs_half_of_the_group_and_goes_to_one_group_only():
+    from saturation_engine.services.concept_canonical import ExistingConcept
+
+    entries = [
+        ConceptString("hogar_cocina", "termo", 2),
+        ConceptString("hogar_cocina", "termo metalico", 1),
+        ConceptString("hogar_cocina", "botella termica", 30),  # joins the group, not an alias of the old concept
+    ]
+    vecs = np.stack([_unit(1, 0, 0), _unit(1, 0.01, 0), _unit(1, 0.02, 0)])
+    old = [ExistingConcept("hogar_cocina|termo", "hogar_cocina", "termo", ["termo", "termo metalico"])]
+    (only,) = cluster_concepts(entries, vecs, existing=old)
+    # 3 of 33 cards were aliases of hogar_cocina|termo (< 50 %): the group is a new concept
+    assert only.concept_key == "hogar_cocina|botella-termica" and not only.kept_existing_key
+    # other domain: never inherits a key
+    other = [ExistingConcept("salud_bienestar|termo", "salud_bienestar", "termo", ["termo"])]
+    assert cluster_concepts(entries[:2], vecs[:2], existing=other)[0].concept_key == "hogar_cocina|termo"
+    # two groups overlapping the same old concept: the one with more shared cards keeps its key
+    entries = [ConceptString("hogar_cocina", "termo", 5), ConceptString("hogar_cocina", "vaso termico", 2)]
+    vecs = np.stack([_unit(1, 0, 0), _unit(0, 1, 0)])
+    old = [ExistingConcept("hogar_cocina|termo-vaso", "hogar_cocina", "termo vaso", ["termo", "vaso termico"])]
+    got = {c.concept_key: c.aliases for c in cluster_concepts(entries, vecs, existing=old)}
+    assert got == {"hogar_cocina|termo-vaso": ["termo"], "hogar_cocina|vaso-termico": ["vaso termico"]}
+
+
+def test_cluster_concepts_is_independent_of_input_order():
+    entries, vecs = _peluche_world()
+    a = cluster_concepts(entries, vecs)
+    order = [2, 0, 1]
+    b = cluster_concepts([entries[i] for i in order], vecs[order])
+    assert [(c.concept_key, c.nombre_canonico, c.aliases, c.n_products) for c in a] == [
+        (c.concept_key, c.nombre_canonico, c.aliases, c.n_products) for c in b]
+    assert all(np.allclose(x.embedding, y.embedding) for x, y in zip(a, b))
+
+
+def test_knn_vote_ties_break_by_seed_order_not_by_argpartition():
+    """H-197: argpartition + argsort leave the order of equal similarities to the partition algorithm;
+    the best neighbour (and the neighbours kept at the k boundary) must depend on the seed order only."""
+    sims = [0.5, 0.5, 0.25, 0.25, 0.25, 0.5, 0.25, 0.0, 0.0, 0.0, 0.0, 0.25, 0.25, 0.0, 0.25, 0.5, 0.25, 0.75,
+            0.5, 0.0, 0.75, 0.75, 0.75, 0.0, 0.75, 0.5, 0.75, 0.5, 0.5, 0.25, 0.75, 0.75, 0.5, 0.25]
+    seeds = np.array([[a, np.sqrt(1 - a * a), 0.0] for a in sims], dtype=np.float32)
+    target = np.array([[1.0, 0.0, 0.0]], dtype=np.float32)
+    (v,) = knn_vote(target, seeds, [f"s{i}" for i in range(len(sims))], k=8, min_sim=0.5, min_agreement=0.1,
+                    floor=0.1)
+    assert v.best_index == 17  # the first seed at the top similarity (0.75)
+    assert [j for j, _ in v.neighbors] == [17, 20, 21, 22, 24, 26, 30, 31]
