@@ -33,3 +33,4 @@
 | 2026-09-24 23:11 | agente-hashes | Corregida lectura truncada del descargador (prueba: 273/300 `DECODE_ERROR`). Comando `compute_image_hashes`; corrida completa lanzada. | commit f0dbab0 |
 | 2026-09-24 23:59 | agente-hashes | Corrida completa: 63,700 imágenes en 47.7 min, 62,120 OK (H-080). | `docs/evidencia/2026-09-24-image-hashes.md` §2 |
 | 2026-09-25 00:14 | agente-hashes | Reporte, inspección visual de 160 pares, filtros de fondo plano y fotos genéricas, `free_positive_pairs()`: 939 pares / 1,387 productos (H-082…H-086, D-045…D-049). | commits f3ba055, c518686; evidencia §5–§8 |
+| 2026-09-25 01:35 | orquestador | Fusionada `feat/image-hashes` en `desarrollo` (c502575); migración de merge 0004+0009; reparada secuencia `product_images_id_seq` (H-087). | `docs/evidencia/2026-09-24-image-hashes.md` |
