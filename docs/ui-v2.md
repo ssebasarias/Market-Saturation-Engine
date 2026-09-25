@@ -32,6 +32,8 @@ cd frontend && npm run dev           # UI en http://localhost:5174 (proxy /api �
    `null`/vacíos y un bloque `available` lo dice (D-112).
 3. **Solo lectura, salvo etiquetas.** El único POST crea/actualiza `PairLabel` con `source=HUMAN`.
 4. **Permisos:** `IsAdminRole` en todo `/api/v2/` (superficie del dueño; `DEMO_OPEN_API=1` la abre en local) (D-110).
+   Con una sesión de Django (p. ej. tras entrar a `/admin`) DRF exige CSRF: la UI envía `X-CSRFToken` (cookie
+   `csrftoken`) y `CSRF_TRUSTED_ORIGINS` incluye los orígenes de Vite 5173/5174 (H-134).
 5. **Paginación:** 24 por página (`?page=`, `?page_size=` hasta 96). Respuesta: `count, page, num_pages, page_size,
    next, previous, build_version, ordering, results`.
 6. **Errores de parámetros → 400** con un mensaje por parámetro (`{"status": "Valores inválidos …"}`).

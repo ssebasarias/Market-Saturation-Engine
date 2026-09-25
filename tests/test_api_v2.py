@@ -691,3 +691,24 @@ class QueryCountTests(V2Base):
             mk_winner(c, "UNVERIFIED", 0.5, 0.4, 10 + i)
         after = {u: self._count(u) for u in urls}
         assert after == before
+
+
+@pytest.mark.django_db
+class CsrfSessionTests(V2Base):
+    """H-134: a logged-in session (e.g. /admin) makes DRF enforce CSRF on the label POST."""
+
+    def test_session_post_from_the_ui_origin_needs_and_accepts_the_csrf_token(self):
+        from rest_framework.test import APIClient
+
+        client = APIClient(enforce_csrf_checks=True)
+        client.force_login(self.staff)
+        url = "/api/v2/review/pairs/"
+        body = {"pid_a": 1, "pid_b": 2, "label": "SAME"}
+        ui = {"HTTP_ORIGIN": "http://localhost:5174"}  # Vite proxy with changeOrigin
+        with mock.patch.dict(os.environ, {"DEMO_OPEN_API": "1"}):
+            assert client.post(url, body, format="json", **ui).status_code == 403  # no token
+            secret = "a" * 32
+            client.cookies["csrftoken"] = secret
+            r = client.post(url, body, format="json", HTTP_X_CSRFTOKEN=secret, **ui)
+        assert r.status_code == 201, r.content
+        assert PairLabel.objects.count() == 1
