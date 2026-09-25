@@ -264,6 +264,35 @@ class Command(BaseCommand):
             else:
                 w(f"| {d} | 0 | {same_by_h.get(d, 0)} | – | – | – |")
 
+        # pHash × dHash grid: does requiring a close dHash clean up pHash hits?
+        def dh_bucket(v):
+            if v is None:
+                return "n/a"
+            return "0-4" if v <= 4 else "5-8" if v <= 8 else "9-12" if v <= 12 else ">12"
+
+        grid: dict = defaultdict(lambda: [0, 0])
+        for h in cross:
+            share = bool(tok.get(h.product_a, set()) & tok.get(h.product_b, set()))
+            cell = grid[(h.hamming, dh_bucket(h.dhash_hamming))]
+            cell[0] += 1
+            cell[1] += share
+        dh_cols = ["0-4", "5-8", "9-12", ">12"]
+        out["pairs"]["phash_x_dhash"] = {
+            f"{d}|{c}": {"pairs": grid[(d, c)][0], "title_share": grid[(d, c)][1]}
+            for d in range(o["max_hamming"] + 1)
+            for c in dh_cols
+            if grid[(d, c)][0]
+        }
+        w("\nPares entre proveedores por pHash (filas) × dHash (columnas): `n (comparten palabra %)`\n")
+        w("| pHash \\ dHash | " + " | ".join(dh_cols) + " |")
+        w("|---|" + "---|" * len(dh_cols))
+        for d in range(o["max_hamming"] + 1):
+            cells = []
+            for c in dh_cols:
+                n, s = grid[(d, c)]
+                cells.append(f"{n} ({100 * s / n:.0f} %)" if n else "0")
+            w(f"| {d} | " + " | ".join(cells) + " |")
+
         # ── nearest-neighbour distribution ──
         if not o["skip_nn"]:
             t_nn = time.monotonic()

@@ -8,7 +8,7 @@ of Django so it can be unit-tested and reused by workers:
   16-char hex plus the pHash as a signed int64 for XOR/popcount in SQL).
 * :func:`hamming` / :func:`hamming_int` — bit distance between two hashes.
 * :func:`resolve_image_url` — builds a fetchable URL from ``product_images.url``
-  (relative paths get the CDN prefix; raw S3 keys are percent-encoded).
+  (relative paths get the CDN prefix; raw S3 keys are fully percent-encoded).
 * :class:`ImageFetcher` / :func:`fetch_and_hash` — polite async downloader
   (aiohttp, bounded concurrency, global requests-per-second cap, retries with
   backoff). Downloaded bytes live only in memory: they are hashed and dropped.
@@ -150,9 +150,10 @@ def default_cdn_base() -> str:
 
 
 def _quote_key(key: str) -> str:
-    # Every character of an S3 key except '/' is literal ('%', '#', '?', '(',
-    # '[' included). CloudFront answers 403 for unencoded parentheses, so we
-    # percent-encode everything outside the unreserved set.
+    # Every character of an S3 key except '/' is literal ('%', '#', '?'
+    # included). Used raw, '#' becomes a URL fragment and '%xx' an escape, so
+    # CloudFront gets another key and answers 403. Percent-encoding the whole
+    # key (everything outside the unreserved set) is always correct.
     return urllib.parse.quote(key, safe="/")
 
 
