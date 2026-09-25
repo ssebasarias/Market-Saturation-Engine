@@ -1,7 +1,7 @@
 # Reporte del dataset — calidad de datos e higiene
 
-- Generado: 2026-09-24 23:16 (hora local) por `py scripts/dataset_report.py`
-- Base de datos: `mse_dev` en `localhost:5434` · commit `40fec4a`
+- Generado: 2026-09-24 23:17 (hora local) por `py scripts/dataset_report.py`
+- Base de datos: `mse_dev` en `localhost:5434` · commit `fe9220c`
 - `hygiene_version` en `products`: `h1` = 25,958
 - Todas las cifras de este documento las calcula el script (SQL sobre la BD y `services/physical_normalizer.py`); ninguna está escrita a mano.
 
@@ -346,6 +346,7 @@ Listings PRODUCT con `suggested_price < sale_price` (margen negativo): 282.
 | `product_type` = VARIABLE | 4,568 | 17.6 % |
 | `variations` no vacío (columna) | 3,324 | 12.8 % |
 | `raw_data.variations` no vacío | 4,578 | 17.6 % |
+| … pero la columna `variations` vacía (variantes perdidas al cargar) | 1,254 | 4.8 % |
 | `combo_combinations` no vacío (columna) | 0 | 0.0 % |
 | `raw_data.combo_combinations` no vacío | 0 | 0.0 % |
 | Título indica combo/kit/set/pack o «+» (`is_combo`) | 2,963 | 11.4 % |
