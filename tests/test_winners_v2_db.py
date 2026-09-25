@@ -181,6 +181,7 @@ def test_fallback_path_statuses_candidates_and_persist(build):
     assert w.verification_status == "VERIFIED" and w.is_candidate and w.rank == 1
     assert w.breakdown["params"]["evidence_source"] == SOURCE_FALLBACK
     assert w.breakdown["score"]["margin"] == pytest.approx(0.6)
+    assert w.breakdown["family"] is None  # no FAMILY parent in the fixture
     assert [e["step"] for e in w.verification_log][0] == "recount"
     assert w.verification_log[-1]["detail"].startswith("candidato (rank 1)")
     assert WinnerV2.objects.get(cluster=build["D"]).verification_log[-1]["detail"].startswith("no elegible: 3 proveedores")
@@ -272,10 +273,26 @@ def test_command_unknown_build():
 
 
 def test_estimate_q_tiers_accept_and_pinning():
-    judged = [("GRAY", 0.9, "SAME"), ("GRAY", 0.9, "DIFFERENT"), ("GRAY", 0.5, "DIFFERENT"), ("ACCEPT", 0.95, "SAME")]
+    judged = [("GRAY", 0.9, "SAME"), ("GRAY", 0.9, "DIFFERENT"), ("GRAY", 0.5, "DIFFERENT"),
+              ("GRAY", 0.95, "SAME", False), ("GRAY", 0.95, "DIFFERENT", False), ("ACCEPT", 0.95, "SAME")]
     tiers, qa, counts = estimate_q(judged, wconfig.WINNERS_V1)
-    # Beta(2, 18): tier < 0.75 -> 2/21 ; tier >= 0.75 -> 3/22 ; accept Beta(5, 5) -> 6/11
-    assert tiers == pytest.approx([2 / 21, 3 / 22]) and qa == pytest.approx(6 / 11)
-    assert counts == {"gray_tiers": [[0, 1], [1, 1]], "accept": [1, 0]}
-    cfg = wconfig.merged(q_gray_tiers_override=[0.2, 0.3], q_counts_override={"pinned": True}, q_accept_override=0.4)
-    assert estimate_q(judged, cfg) == ([0.2, 0.3], 0.4, {"pinned": True})
+    # tiers: [no photo, photo & fused < 0.75, photo & fused >= 0.75]; Beta(2, 18); SAME / 0.5 (judge sensitivity)
+    #   no photo:      1 SAME, 1 DIFF -> SAME_eff = min(2, 2) = 2, DIFF_eff = 0 -> (2 + 2) / 22
+    #   photo < 0.75:  0 / 1          -> 2 / 21
+    #   photo >= 0.75: 1 SAME, 1 DIFF -> 4 / 22
+    # accept: Beta(5, 5) + 1 SAME -> 6 / 11
+    assert tiers == pytest.approx([4 / 22, 2 / 21, 4 / 22]) and qa == pytest.approx(6 / 11)
+    assert counts == {"gray_tiers": [[1, 1], [0, 1], [1, 1]], "accept": [1, 0], "judge_sensitivity": 0.5}
+    raw, _, _ = estimate_q(judged, wconfig.merged(judge_sensitivity=1.0))
+    assert raw == pytest.approx([3 / 22, 2 / 21, 3 / 22])  # without the correction
+    cfg = wconfig.merged(q_gray_tiers_override=[0.1, 0.2, 0.3], q_counts_override={"pinned": True},
+                         q_accept_override=0.4)
+    assert estimate_q(judged, cfg) == ([0.1, 0.2, 0.3], 0.4, {"pinned": True})
+
+
+def test_family_supplier_count_in_breakdown(build):
+    fam = ClusterV2.objects.create(level=ClusterV2.LEVEL_FAMILY, canonical_title="familia", build_version=BUILD)
+    ClusterV2.objects.filter(pk__in=[build["A"].pk, build["B"].pk]).update(parent=fam)
+    r = _by_title(score_build(load_build(BUILD, prior_source="title_core"), wconfig.WINNERS_V1))
+    assert r["A"].breakdown["family"] == {"cluster_id": fam.pk, "n_suppliers": 3}  # s1 (A) + s2, s3 (B)
+    assert r["C"].breakdown["family"] is None

@@ -49,12 +49,16 @@ WINNERS_V1: dict = {
     "lam_judge_verified": 0.0,
     "judge_join_methods": ["JUDGE_TEXT", "JUDGE_VISION", "HUMAN"],
     # ── pending candidate units ────────────────────────────────────────────
-    # q_gray = P(duplicate | gray pair, not judged), per tier of the fused score
-    # (0.6·visual + 0.4·title): Beta(2, 18) prior (mean 0.10, the judge's overall gray rate
-    # weighted as 20 pairs) updated with the judged gray pairs of each tier. Judged gray
-    # pairs of cv2.1-nj: fused < 0.75 -> 0/27 SAME; >= 0.75 -> 8/84 (D-07x).
+    # q_gray = P(duplicate | gray pair, not judged), per tier: [without photo, with photo &
+    # fused < 0.75, with photo & fused >= 0.75] (fused = 0.6·visual + 0.4·title). Beta(2, 18)
+    # prior (mean 0.10, weighted as 20 pairs) updated with the judged gray pairs of each tier,
+    # whose SAME counts are divided by the judge's sensitivity (D-074): the text judge says
+    # "same" to only 60-70 % of identical-title pairs and 20-40 % of visual >= 0.95 pairs
+    # (judge benchmark §6, §8b), so its raw SAME rate understates duplicates. The false-"same"
+    # rate (5-10 % on hard negatives) is NOT subtracted: conservative against false winners.
     "q_gray_prior": [2.0, 18.0],
     "q_gray_fused_edges": [0.75],
+    "judge_sensitivity": 0.5,
     # Sensitivity knobs: force q_gray / q_accept (None = estimate) and scale q_gray.
     "q_gray_override": None,
     "q_gray_scale": 1.0,

@@ -56,6 +56,7 @@ def test_fused_score_and_tier():
     assert ev.fused_score(None, 0.8) == pytest.approx(0.8)  # no visual: title alone
     assert ev.fused_score(0.9, None) is None
     assert [ev.fused_tier(x, [0.75]) for x in (None, 0.5, 0.75, 0.9)] == [0, 0, 1, 1]
+    assert [ev.gray_tier(v, f, [0.75]) for v, f in ((False, 0.99), (True, 0.5), (True, 0.8), (True, None))] == [0, 1, 2, 1]
 
 
 def test_summarize_cluster_q_function_and_strength():

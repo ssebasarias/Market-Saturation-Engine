@@ -314,3 +314,11 @@ def fused_tier(fused: float | None, edges) -> int:
     if fused is None:
         return 0
     return sum(1 for e in edges if fused >= e)
+
+
+def gray_tier(has_visual: bool, fused: float | None, edges) -> int:
+    """q tier of a gray pair: 0 = without photo on some side (the text judge's own
+    ground, H-066); 1.. = with photo, by fused-score tier."""
+    if not has_visual:
+        return 0
+    return 1 + fused_tier(fused, edges)

@@ -48,7 +48,7 @@ from .evidence import (
     PairEvidence,
     classify_band,
     fused_score,
-    fused_tier,
+    gray_tier,
     q_gray_estimate,
     summarize_cluster,
     verdict_from_relation,
@@ -91,6 +91,7 @@ class ClusterRow:
     pairs: list[PairEvidence] = field(default_factory=list)
     price_min: float | None = None
     price_max: float | None = None
+    family_id: int | None = None
 
     @property
     def eligible_members(self) -> list[Member]:
@@ -114,7 +115,8 @@ class BuildData:
     prior_counts: list[int]
     prior_source: str
     prior_visual_only: bool = False
-    judged_samples: list = field(default_factory=list)  # (band before the judge, fused, SAME/DIFFERENT)
+    judged_samples: list = field(default_factory=list)  # (band before the judge, fused, SAME/DIFFERENT, has_visual)
+    family_suppliers: dict = field(default_factory=dict)  # FAMILY cluster_id -> distinct suppliers of its products
     recount_mismatches: list[dict] = field(default_factory=list)
     loaded_at: str = ""
 
@@ -332,7 +334,7 @@ def load_build(
 
     clusters: dict[int, ClusterRow] = {}
     for c in ClusterV2.objects.filter(build_version=build, level=ClusterV2.LEVEL_PRODUCT).order_by("cluster_id").values(
-        "cluster_id", "canonical_title", "representative_product_id", "n_suppliers", "n_listings"
+        "cluster_id", "canonical_title", "representative_product_id", "n_suppliers", "n_listings", "parent_id"
     ):
         clusters[c["cluster_id"]] = ClusterRow(
             cluster_id=c["cluster_id"],
@@ -340,6 +342,7 @@ def load_build(
             representative_product_id=c["representative_product_id"],
             n_suppliers_stored=int(c["n_suppliers"] or 0),
             n_listings_stored=int(c["n_listings"] or 0),
+            family_id=c["parent_id"],
         )
     say(f"{len(clusters)} PRODUCT clusters in build {build!r}")
     has_pe = _table_exists("product_embeddings")
@@ -378,6 +381,11 @@ def load_build(
     if mismatches:
         say(f"WARNING: {len(mismatches)} clusters whose stored n_suppliers differs from the recount")
     unit_suppliers = {cid: c.suppliers for cid, c in clusters.items()}
+    fam: dict[int, set] = defaultdict(set)
+    for c in clusters.values():
+        if c.family_id is not None:
+            fam[c.family_id] |= set(c.suppliers)
+    family_suppliers = {fid: len(sups) for fid, sups in fam.items()}
 
     sellable = {
         int(pid): int(sup)
@@ -391,7 +399,7 @@ def load_build(
     src_build = _decisions_source_build(build, decisions_build)
     has_cp = _table_exists("candidate_pairs")
     pairs_raw: list[tuple] = []  # (a, b, band, was_gray, verdict, reason, visual, title, fused)
-    judged: list[tuple[str, float | None, str]] = []  # (band before the judge, fused, SAME/DIFFERENT)
+    judged: list[tuple] = []  # (band before the judge, fused, SAME/DIFFERENT, has_visual)
     q_sources: list[str] = []
     if src_build is not None:
         source = SOURCE_DECISIONS
@@ -412,14 +420,16 @@ def load_build(
             pairs_raw.append((int(a), int(b), band, bi == GRAY, verdict, reason, _f(vis), _f(ttl), fz))
         # judged samples for q: the decisions build's own judge verdicts ...
         seen_j: set[tuple[int, int]] = set()
-        for a, b, bi, fz, rel in _rows(
-            """SELECT pid_a, pid_b, band_initial, fused, judge_relation FROM pair_decisions
-               WHERE build_version = %s AND NOT same_supplier AND judge_relation IS NOT NULL""",
+        vis_sel = "cp.visual_cos IS NOT NULL" if has_cp else "FALSE"
+        for a, b, bi, fz, rel, hv in _rows(
+            f"""SELECT d.pid_a, d.pid_b, d.band_initial, d.fused, d.judge_relation, {vis_sel}
+                FROM pair_decisions d {join_cp}
+                WHERE d.build_version = %s AND NOT d.same_supplier AND d.judge_relation IS NOT NULL""",
             [src_build],
         ):
             v = verdict_from_relation(rel, cfg)
             if v is not None:
-                judged.append((bi, _f(fz), v))
+                judged.append((bi, _f(fz), v, bool(hv)))
                 seen_j.add((int(a), int(b)))
         if judged:
             q_sources.append(f"pair_decisions:{src_build}")
@@ -428,13 +438,14 @@ def load_build(
         if judge:
             keys = list(judge)
             n0 = len(judged)
-            for a, b, bi, fz in _rows(
-                """SELECT d.pid_a, d.pid_b, d.band_initial, d.fused FROM pair_decisions d
+            for a, b, bi, fz, hv in _rows(
+                f"""SELECT d.pid_a, d.pid_b, d.band_initial, d.fused, {vis_sel} FROM pair_decisions d
                    JOIN unnest(%s::bigint[], %s::bigint[]) AS k(a, b) ON d.pid_a = k.a AND d.pid_b = k.b
+                   {join_cp}
                    WHERE d.build_version = %s AND NOT d.same_supplier""",
                 [[k[0] for k in keys], [k[1] for k in keys], src_build],
             ):
-                judged.append((bi, _f(fz), judge[(int(a), int(b))]))
+                judged.append((bi, _f(fz), judge[(int(a), int(b))], bool(hv)))
             if len(judged) > n0:
                 q_sources.append(f"pair_judgments sobre pares de {src_build}")
     elif has_cp:
@@ -475,14 +486,15 @@ def load_build(
             ):
                 v = judge.get((int(a), int(bb)))
                 if v is not None:
-                    judged.append((classify_band(vis, ttl, jac, ph, pr, bool(tce), cfg)[0], fused_score(vis, ttl), v))
+                    judged.append((classify_band(vis, ttl, jac, ph, pr, bool(tce), cfg)[0], fused_score(vis, ttl), v,
+                                   vis is not None))
             if judged:
                 q_sources.append("pair_judgments (bandas D-041)")
     else:
         source = SOURCE_NONE
 
-    q_same = sum(1 for bi, _, v in judged if bi == GRAY and v == SAME)
-    q_diff = sum(1 for bi, _, v in judged if bi == GRAY and v == DIFFERENT)
+    q_same = sum(1 for bi, _, v, _h in judged if bi == GRAY and v == SAME)
+    q_diff = sum(1 for bi, _, v, _h in judged if bi == GRAY and v == DIFFERENT)
     q_src = " + ".join(q_sources) if q_sources else "solo los priors Beta (sin pares juzgados)"
     for a, b, band, was_gray, verdict, reason, vis, ttl, fz in pairs_raw:
         for inside, other in ((a, b), (b, a)):
@@ -530,6 +542,7 @@ def load_build(
         prior_counts=counts,
         prior_source=psrc,
         prior_visual_only=visual_only,
+        family_suppliers=family_suppliers,
         recount_mismatches=mismatches,
         loaded_at=datetime.now(dt_tz.utc).isoformat(timespec="seconds"),
     )
@@ -542,32 +555,49 @@ def effective_lfdr_max(cfg: Mapping) -> float:
     return float(min(1.0, 2.0 * float(cfg["alpha"]) if v is None else float(v)))
 
 
+def gray_tier_labels(edges) -> list[str]:
+    edges = list(edges)
+    if not edges:
+        return ["sin foto", "con foto"]
+    labs = [f"con foto, fused < {edges[0]}"] + [f"con foto, fused ≥ {e}" for e in edges]
+    return ["sin foto"] + labs
+
+
 def estimate_q(judged, cfg: Mapping) -> tuple[list[float], float, dict]:
     """Probabilities that a pending unit is a true duplicate, from judged pairs.
 
-    * gray, per tier of the fused score (``q_gray_fused_edges``): Beta
-      ``q_gray_prior`` updated with the judged pairs whose band before the judge
-      was GRAY and whose fused score falls in the tier;
+    * gray, per tier (``gray_tier``: without photo / with photo by fused-score tier):
+      Beta ``q_gray_prior`` updated with the judged pairs whose band before the judge
+      was GRAY, with the SAME count divided by ``judge_sensitivity`` (the judge misses
+      duplicates; its false "same" rate is not subtracted, D-074);
     * accepted but unmerged: Beta ``q_accept_prior`` updated with the judged
       ACCEPT-band pairs (``q_accept_unmerged`` when there are none).
     Overrides for the sensitivity analysis: ``q_gray_override`` / ``q_gray_scale``,
     ``q_accept_override``; ``q_gray_tiers_override`` / ``q_counts_override`` pin the
     values of a persisted run (the judged-pair tables grow while other agents work).
+    ``judged`` rows are ``(band before the judge, fused, SAME/DIFFERENT[, has_visual])``.
     """
     edges = list(cfg["q_gray_fused_edges"])
-    counts = {"gray_tiers": [], "accept": [0, 0]}
+    sens = float(cfg.get("judge_sensitivity") or 1.0)
+    n_tiers = len(edges) + 2
+    counts = {"gray_tiers": [], "accept": [0, 0], "judge_sensitivity": sens}
+    samples = [(r[0], r[1], r[2], (r[3] if len(r) > 3 else True)) for r in judged]
     tiers = []
-    for t in range(len(edges) + 1):
-        ns = sum(1 for bi, fz, v in judged if bi == GRAY and fused_tier(fz, edges) == t and v == SAME)
-        nd = sum(1 for bi, fz, v in judged if bi == GRAY and fused_tier(fz, edges) == t and v == DIFFERENT)
+    for t in range(n_tiers):
+        ns = sum(1 for bi, fz, v, hv in samples if bi == GRAY and gray_tier(hv, fz, edges) == t and v == SAME)
+        nd = sum(1 for bi, fz, v, hv in samples if bi == GRAY and gray_tier(hv, fz, edges) == t and v == DIFFERENT)
         counts["gray_tiers"].append([ns, nd])
-        q = q_gray_estimate(ns, nd, cfg) if cfg.get("q_gray_override") is None else float(cfg["q_gray_override"])
+        n_same = min(ns / sens, ns + nd)
+        if cfg.get("q_gray_override") is None:
+            q = q_gray_estimate(n_same, ns + nd - n_same, cfg)
+        else:
+            q = float(cfg["q_gray_override"])
         tiers.append(min(1.0, q * float(cfg.get("q_gray_scale", 1.0))))
     pinned = cfg.get("q_gray_tiers_override")
     if pinned is not None and len(pinned) == len(tiers):  # reproduce a persisted run exactly
         tiers = [min(1.0, float(q) * float(cfg.get("q_gray_scale", 1.0))) for q in pinned]
-    ns = sum(1 for bi, _, v in judged if bi == ACCEPT and v == SAME)
-    nd = sum(1 for bi, _, v in judged if bi == ACCEPT and v == DIFFERENT)
+    ns = sum(1 for bi, _, v, _h in samples if bi == ACCEPT and v == SAME)
+    nd = sum(1 for bi, _, v, _h in samples if bi == ACCEPT and v == DIFFERENT)
     counts["accept"] = [ns, nd]
     if cfg.get("q_counts_override") is not None:
         counts = cfg["q_counts_override"]
@@ -617,7 +647,7 @@ def score_build(data: BuildData, cfg: Mapping | None = None, *, prior: st.Prior 
     edges = list(cfg["q_gray_fused_edges"])
 
     def q_gray(p: PairEvidence) -> float:
-        return q_tiers[fused_tier(p.fused, edges)]
+        return q_tiers[gray_tier(p.visual_cos is not None, p.fused, edges)]
 
     lfdr_max = effective_lfdr_max(cfg)
     explicit = cfg["error_model"] == "explicit"
@@ -705,6 +735,7 @@ def score_build(data: BuildData, cfg: Mapping | None = None, *, prior: st.Prior 
         "rho_visual": cfg["rho_visual"], "rho_text_only": cfg["rho_text_only"], "lam": round(lam_base, 6),
         "lam_forced": cfg["lam"] is not None, "intruder_rate": cfg["intruder_rate"],
         "q_gray_tiers": [round(q, 6) for q in q_tiers], "q_gray_fused_edges": edges,
+        "q_gray_tier_labels": gray_tier_labels(edges), "judge_sensitivity": cfg.get("judge_sensitivity"),
         "q_accept_unmerged": round(q_accept, 6), "q_judged_counts": q_counts,
         "q_judged_same": cfg["q_judged_same"],
         "pessimistic_n0": cfg["pessimistic_n0"], "pessimistic_level": cfg["pessimistic_level"],
@@ -717,6 +748,7 @@ def score_build(data: BuildData, cfg: Mapping | None = None, *, prior: st.Prior 
     fdr_info = {"alpha": fdr.alpha, "lfdr_max": lfdr_max, "set_fdr": round(fdr.fdr, 6),
                 "n_selected": fdr.n_selected,
                 "p_cutoff": _r(fdr.p_cutoff), "n_eligible": len(elig_rows)}
+    by_id = {c.cluster_id: c for c in data.clusters}
     for r in rows:
         ev = r.evidence
         r.breakdown = {
@@ -731,6 +763,10 @@ def score_build(data: BuildData, cfg: Mapping | None = None, *, prior: st.Prior 
             "rho": r.rho,
             "lam": r.lam,
             "has_visual": r.has_visual,
+            # Upper bound of S inside the snapshot IF every duplicate fell in the same FAMILY
+            # (concept); families split real products (H-068), so it is context, not a constraint.
+            "family": {"cluster_id": fam_id, "n_suppliers": data.family_suppliers.get(fam_id)}
+            if (fam_id := by_id[r.cluster_id].family_id) is not None else None,
             "pending": {
                 **ev.counts(),
                 "units": [
