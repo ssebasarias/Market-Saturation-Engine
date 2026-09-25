@@ -51,6 +51,14 @@ class Catalog:
     has_visual: np.ndarray  # bool
     n_images: np.ndarray  # int64
     sellable: np.ndarray  # bool (always True for the default universe)
+    #: supplier identity per node (``supplier_groups.group_id``; -1 = NULL). Defaults to ``suppliers`` (every
+    #: account is its own identity) until :func:`apply_supplier_identity` maps it (D-221).
+    identities: np.ndarray | None = None
+    identity_version: str | None = None
+
+    def __post_init__(self) -> None:
+        if self.identities is None:
+            self.identities = np.asarray(self.suppliers, dtype=np.int64).copy()
 
     def __len__(self) -> int:
         return len(self.pids)
@@ -82,6 +90,9 @@ class Catalog:
             has_visual=np.array([bool(x) for x in col("has_visual", True)], dtype=bool),
             n_images=np.array([int(x or 0) for x in col("n_images", 1)], dtype=np.int64),
             sellable=np.ones(len(rows), dtype=bool),
+            # optional "identity" per row (supplier identity, D-221); default: the account itself
+            identities=np.array([-1 if r.get("supplier_id") is None else int(r.get("identity", r["supplier_id"]))
+                                 for r in rows], dtype=np.int64),
         )
 
 
@@ -116,6 +127,33 @@ def load_catalog(limit: int | None = None) -> Catalog:
         n_images=np.array([int(r[8]) for r in rows], dtype=np.int64),
         sellable=np.ones(len(rows), dtype=bool),
     )
+
+
+def map_identities(suppliers: np.ndarray, group_of: dict[int, int]) -> np.ndarray:
+    """``suppliers`` (int64, -1 = NULL) mapped to their identity (``group_of``; unmapped = the account). Pure."""
+    s = np.asarray(suppliers, dtype=np.int64)
+    if not group_of or not len(s):
+        return s.copy()
+    keys = np.array(sorted(group_of), dtype=np.int64)
+    vals = np.array([group_of[int(k)] for k in keys.tolist()], dtype=np.int64)
+    pos = np.clip(np.searchsorted(keys, s), 0, len(keys) - 1)
+    hit = (keys[pos] == s) & (s >= 0)
+    return np.where(hit, vals[pos], s)
+
+
+def apply_supplier_identity(cat: Catalog, version: str | None, group_of: dict[int, int] | None = None) -> dict:
+    """Map ``cat.identities`` with ``supplier_groups`` of ``version`` (None = accounts). Returns counters."""
+    from saturation_engine.services import supplier_identity as si
+
+    group_of = si.load_group_map(version) if group_of is None and version else (group_of or {})
+    cat.identities = map_identities(cat.suppliers, group_of)
+    cat.identity_version = version
+    ok = cat.suppliers >= 0
+    accounts = np.unique(cat.suppliers[ok])
+    idents = np.unique(cat.identities[ok])
+    return {"version": version, "accounts_in_universe": int(len(accounts)),
+            "identities_in_universe": int(len(idents)),
+            "accounts_grouped_in_universe": int(sum(1 for s in accounts.tolist() if s in group_of))}
 
 
 # =============================================================================

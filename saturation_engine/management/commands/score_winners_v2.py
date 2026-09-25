@@ -4,9 +4,11 @@
     py manage.py score_winners_v2 --build cv2.1 --alpha 0.10 --pi 1.0 --min-listings 1 --rebuild
     py manage.py score_winners_v2 --build demo --dry-run --json-out summary.json
     py manage.py score_winners_v2 --build cv2.2 --no-pair-scores --dry-run   # q per tier only
+    py manage.py score_winners_v2 --build cv2.3 --supplier-identity sg-v1 --dry-run   # identities on an old build
 
 For every PRODUCT cluster: recount distinct active sellable suppliers
-(``saturation_metrics.distinct_active_suppliers``), margin, posterior of the
+(the rule of ``saturation_metrics.distinct_active_suppliers``; supplier identities of
+``supplier_groups`` when the build counted them, ``--supplier-identity``, D-221), margin, posterior of the
 true supplier count, ``p_low_saturation`` = P(S <= 2), ``s_upper90``,
 conservative bound, ``winner_score``, verification status, Bayesian-FDR
 ``is_candidate`` (at ``--alpha``, only clusters with <= 2 suppliers, sellable,
@@ -27,6 +29,7 @@ from django.core.management.base import BaseCommand, CommandError
 
 from saturation_engine.models import ClusterV2
 from saturation_engine.services import build_registry
+from saturation_engine.services import supplier_identity as si
 from saturation_engine.services.winners_v2 import config as wconfig
 from saturation_engine.services.winners_v2.pair_scores import attach_pair_scores
 from saturation_engine.services.winners_v2.scoring import load_build, persist, score_build
@@ -57,6 +60,9 @@ class Command(BaseCommand):
                                  f"(default {wconfig.WINNERS_V1['pair_scores_version']}; D-148)")
         parser.add_argument("--no-pair-scores", action="store_true",
                             help="q of every pending gray pair from its tier (wv2.2 behaviour)")
+        parser.add_argument("--supplier-identity", default="build",
+                            help="count supplier identities: build (default: the version the clusterizer recorded "
+                                 "in the build; accounts for builds before 0023), auto, none, or a version (sg-v1)")
         parser.add_argument("--rebuild", action="store_true", help="delete the build's WinnerV2 rows first")
         parser.add_argument("--dry-run", action="store_true", help="score and print, do not write")
         parser.add_argument("--json-out", default=None, help="write the run summary as JSON here")
@@ -75,8 +81,12 @@ class Command(BaseCommand):
             raise CommandError("--alpha must be in (0, 1)")
 
         t0 = time.monotonic()
-        data = load_build(build, decisions_build=opts["decisions_build"], cfg=cfg,
-                          prior_source=opts["prior_source"], progress=lambda m: self.stdout.write(f"  {m}"))
+        try:
+            data = load_build(build, decisions_build=opts["decisions_build"], cfg=cfg,
+                              prior_source=opts["prior_source"], progress=lambda m: self.stdout.write(f"  {m}"),
+                              supplier_identity=opts["supplier_identity"])
+        except si.IdentityUnavailable as exc:
+            raise CommandError(str(exc)) from exc
         ps_info = attach_pair_scores(data, cfg)
         if ps_info.get("enabled"):
             self.stdout.write(
@@ -105,6 +115,7 @@ class Command(BaseCommand):
             ps = summary.get("pair_scores") or {}
             reg = build_registry.record_winners(build, {
                 "model_version": cfg["version"], "alpha": cfg["alpha"], "candidates": summary.get("candidates"),
+                "supplier_identity_version": summary.get("supplier_identity_version"),
                 "naive_winners": summary.get("naive_winners"), "fdr": summary.get("fdr"),
                 "written": summary["written"],
                 "pair_scores": {k: ps.get(k) for k in (
@@ -117,6 +128,7 @@ class Command(BaseCommand):
         top = sorted((r for r in result.rows if r.is_candidate), key=lambda r: r.rank)[:10]
         summary["top10"] = [
             {"rank": r.rank, "cluster_id": r.cluster_id, "title": r.canonical_title, "n_suppliers": r.k,
+             "n_accounts": r.n_accounts,
              "p_low": round(r.p_low, 4), "p_low_lb": round(r.p_low_lb, 4), "status": r.status,
              "margin": None if r.margin is None else round(r.margin, 3), "score": round(r.winner_score, 4)}
             for r in top

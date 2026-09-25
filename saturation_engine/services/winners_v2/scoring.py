@@ -4,9 +4,11 @@
 
 * members of every PRODUCT cluster of the build (supplier, active, listing
   kind, prices, stock from ``raw_data``, visual embedding present, join method);
-* the recount of distinct active sellable suppliers per cluster with
-  ``saturation_metrics.distinct_active_suppliers`` (the stored ``n_suppliers``
-  is not trusted blindly: discrepancies are logged);
+* the recount of distinct active sellable suppliers per cluster over the loaded
+  members (the rule of ``saturation_metrics.distinct_active_suppliers``; the
+  stored ``n_suppliers`` is not trusted blindly: discrepancies are logged). With
+  a supplier identity (``supplier_groups``, D-221) a supplier is an identity:
+  ``k`` counts identities and ``n_accounts`` the accounts;
 * the cross-supplier candidate pairs that touch the members, with their band
   and verdict: from ``pair_decisions`` (clusterizer v2, judge folded in) when
   it has rows, otherwise ``candidate_pairs`` + the D-041 fallback bands +
@@ -31,11 +33,8 @@ from django.utils import timezone
 
 from saturation_engine.models import ClusterV2, WinnerV2
 from saturation_engine.services import labels_common
-from saturation_engine.services.saturation_metrics import (
-    ELIGIBLE_LISTING_KINDS,
-    competition_tier,
-    distinct_active_suppliers,
-)
+from saturation_engine.services import supplier_identity as si
+from saturation_engine.services.saturation_metrics import ELIGIBLE_LISTING_KINDS, competition_tier
 
 from . import stats as st
 from .config import WINNERS_V1
@@ -74,10 +73,15 @@ class Member:
     stock: float
     has_visual: bool
     join_method: str | None
+    identity_id: int | None = None  # supplier identity (supplier_groups.group_id); None = the account itself
 
     @property
     def eligible(self) -> bool:
         return bool(self.is_active) and self.listing_kind in ELIGIBLE_LISTING_KINDS and self.supplier_id is not None
+
+    @property
+    def identity(self) -> int | None:
+        return self.supplier_id if self.identity_id is None else self.identity_id
 
 
 @dataclass
@@ -88,7 +92,8 @@ class ClusterRow:
     n_suppliers_stored: int
     n_listings_stored: int
     members: list[Member] = field(default_factory=list)
-    k: int = 0  # recount (distinct_active_suppliers)
+    k: int = 0  # recount: distinct active sellable suppliers (identities when the build uses them, D-221)
+    n_accounts: int = 0  # distinct active sellable accounts (supplier_id)
     pairs: list[PairEvidence] = field(default_factory=list)
     price_min: float | None = None
     price_max: float | None = None
@@ -100,6 +105,11 @@ class ClusterRow:
 
     @property
     def suppliers(self) -> frozenset:
+        """Eligible supplier identities (= accounts without an identity map)."""
+        return frozenset(m.identity for m in self.eligible_members)
+
+    @property
+    def accounts(self) -> frozenset:
         return frozenset(m.supplier_id for m in self.eligible_members)
 
 
@@ -122,6 +132,9 @@ class BuildData:
     loaded_at: str = ""
     #: products with at least one cross-supplier candidate pair (any band); None = no pair table
     paired_pids: frozenset | None = None
+    #: supplier identity used to count (supplier_groups version; None = accounts) and where it came from
+    supplier_identity_version: str | None = None
+    supplier_identity_source: str = "none"
 
     @property
     def has_candidate_data(self) -> bool:
@@ -163,6 +176,7 @@ class ClusterScore:
     log: list = field(default_factory=list)
     price_min: float | None = None
     price_max: float | None = None
+    n_accounts: int | None = None  # distinct accounts behind the k identities (D-221)
 
 
 @dataclass
@@ -200,6 +214,10 @@ class BuildScore:
             "source": self.data.source,
             "source_build": self.data.source_build,
             "recount_mismatches": len(self.data.recount_mismatches),
+            "supplier_identity_version": self.data.supplier_identity_version,
+            "supplier_identity_source": self.data.supplier_identity_source,
+            "clusters_fewer_identities": sum(1 for c in self.data.clusters if c.n_accounts > c.k),
+            "candidates_with_more_accounts": sum(1 for r in rows if r.is_candidate and (r.n_accounts or 0) > r.k),
         }
 
 
@@ -343,10 +361,21 @@ def load_build(
     cfg: Mapping | None = None,
     prior_source: str = "auto",
     progress: Callable[[str], None] | None = None,
+    supplier_identity: str | None = "build",
 ) -> BuildData:
-    """Load the PRODUCT clusters of ``build`` and all the evidence around them."""
+    """Load the PRODUCT clusters of ``build`` and all the evidence around them.
+
+    ``supplier_identity`` (D-221): ``build`` (default) = the ``supplier_identity_version`` the clusterizer recorded
+    in the build's ``clusters_v2`` rows (None for builds before 0023: accounts); ``auto`` / ``none`` / a version as
+    in ``supplier_identity.resolve_version``. With a version every supplier id (members, the other side of the
+    external pairs, the title_core prior) is replaced by its identity, so ``k`` and P(S ≤ 2) count identities.
+    """
     cfg = cfg or WINNERS_V1
     say = progress or (lambda msg: log.info(msg))
+    id_version, id_source = _identity_version(build, supplier_identity)
+    group_of = si.load_group_map(id_version)
+    say(f"supplier identity: {id_version or 'none (accounts)'} [{id_source}]"
+        + (f"; {len(group_of):,} accounts grouped" if id_version else ""))
 
     clusters: dict[int, ClusterRow] = {}
     for c in ClusterV2.objects.filter(build_version=build, level=ClusterV2.LEVEL_PRODUCT).order_by("cluster_id").values(
@@ -383,15 +412,21 @@ def load_build(
         if c is None:
             continue
         c.members.append(Member(int(pid), None if sup is None else int(sup), bool(active), kind,
-                                _f(sale), _f(sugg), float(stock or 0), bool(vis), join))
+                                _f(sale), _f(sugg), float(stock or 0), bool(vis), join,
+                                si.identity_of(group_of, sup)))
         cluster_of[int(pid)] = cid
     say(f"{len(rows)} PRODUCT memberships loaded")
 
     mismatches = []
+    recorded = _recorded_identity_version(build)
     for c in clusters.values():
-        c.k = distinct_active_suppliers([m.product_id for m in c.members])
-        if c.k != c.n_suppliers_stored:
-            mismatches.append({"cluster_id": c.cluster_id, "stored": c.n_suppliers_stored, "recount": c.k})
+        # recount over the loaded members: same rule as saturation_metrics.distinct_active_suppliers (active,
+        # sellable kind, supplier not NULL), in identities (k) and accounts
+        c.k, c.n_accounts = len(c.suppliers), len(c.accounts)
+        # the stored n_suppliers is in the unit the build recorded: identities of its version, else accounts
+        recount = c.k if recorded == id_version else (c.n_accounts if recorded is None else c.k)
+        if recount != c.n_suppliers_stored:
+            mismatches.append({"cluster_id": c.cluster_id, "stored": c.n_suppliers_stored, "recount": recount})
         prices = [m.sale_price for m in c.eligible_members if m.sale_price]
         c.price_min, c.price_max = (min(prices), max(prices)) if prices else (None, None)
     if mismatches:
@@ -403,8 +438,8 @@ def load_build(
             fam[c.family_id] |= set(c.suppliers)
     family_suppliers = {fid: len(sups) for fid, sups in fam.items()}
 
-    sellable = {
-        int(pid): int(sup)
+    sellable = {  # product -> supplier identity (the account without an identity map)
+        int(pid): si.identity_of(group_of, sup)
         for pid, sup in _rows(
             "SELECT product_id, supplier_id FROM products WHERE is_active AND listing_kind = ANY(%s) "
             "AND supplier_id IS NOT NULL",
@@ -544,13 +579,16 @@ def load_build(
     use_title = prior_source == "title_core" or (prior_source == "auto" and len(counts) < cfg["prior_min_clusters"])
     visual_only = False
     if use_title:
+        ident = "COALESCE(g.group_id, p.supplier_id)" if id_version else "p.supplier_id"
+        join_g = ("LEFT JOIN supplier_groups g ON g.supplier_id = p.supplier_id AND g.version = %s"
+                  if id_version else "")
         counts = [
             int(n)
             for (n,) in _rows(
-                """SELECT COUNT(DISTINCT supplier_id) FROM products
-                   WHERE is_active AND listing_kind = ANY(%s) AND supplier_id IS NOT NULL
-                     AND title_core IS NOT NULL AND title_core <> '' GROUP BY title_core""",
-                [list(ELIGIBLE_LISTING_KINDS)],
+                f"""SELECT COUNT(DISTINCT {ident}) FROM products p {join_g}
+                   WHERE p.is_active AND p.listing_kind = ANY(%s) AND p.supplier_id IS NOT NULL
+                     AND p.title_core IS NOT NULL AND p.title_core <> '' GROUP BY p.title_core""",
+                ([id_version] if id_version else []) + [list(ELIGIBLE_LISTING_KINDS)],
             )
         ]
         psrc = "title_core"
@@ -575,7 +613,30 @@ def load_build(
         recount_mismatches=mismatches,
         loaded_at=datetime.now(dt_tz.utc).isoformat(timespec="seconds"),
         paired_pids=paired_pids,
+        supplier_identity_version=id_version,
+        supplier_identity_source=id_source,
     )
+
+
+def _recorded_identity_version(build: str) -> str | None:
+    """``supplier_identity_version`` recorded by the clusterizer in the build (None: accounts / before 0023)."""
+    vs = sorted({v for v in ClusterV2.objects.filter(build_version=build, level=ClusterV2.LEVEL_PRODUCT)
+                .exclude(supplier_identity_version=None).values_list("supplier_identity_version", flat=True)
+                .distinct()})
+    return vs[0] if vs else None
+
+
+def _identity_version(build: str, requested: str | None) -> tuple[str | None, str]:
+    """(version, source) of the supplier identity to count with (see ``load_build``)."""
+    req = (requested or "build").strip()
+    if req.lower() == "build":
+        v = _recorded_identity_version(build)
+        if v and not si.rows_count(v):
+            raise si.IdentityUnavailable(
+                f"el build {build!r} contó identidades {v!r} pero supplier_groups no tiene filas de esa versión: "
+                f"corra build_supplier_groups --version {v} o use --supplier-identity none")
+        return v, "build"
+    return si.resolve_version(req), "option"
 
 
 # ── scoring (pure over BuildData) ─────────────────────────────────────────────
@@ -652,15 +713,15 @@ def derive_lam(counts, cfg: Mapping) -> float:
 
 
 def _judge_verified(c: ClusterRow, cfg: Mapping) -> bool:
-    """Every supplier other than the representative's joined through the judge or a human."""
+    """Every supplier (identity) other than the representative's joined through the judge or a human."""
     elig = c.eligible_members
-    if len({m.supplier_id for m in elig}) < 2:
+    if len({m.identity for m in elig}) < 2:
         return False
-    rep_sup = next((m.supplier_id for m in elig if m.product_id == c.representative_product_id), elig[0].supplier_id)
+    rep_sup = next((m.identity for m in elig if m.product_id == c.representative_product_id), elig[0].identity)
     methods = set(cfg["judge_join_methods"])
     by_sup: dict[int, set] = defaultdict(set)
     for m in elig:
-        by_sup[m.supplier_id].add(m.join_method)
+        by_sup[m.identity].add(m.join_method)
     return all(by_sup[s] & methods for s in by_sup if s != rep_sup)
 
 
@@ -748,7 +809,7 @@ def score_build(data: BuildData, cfg: Mapping | None = None, *, prior: st.Prior 
                 n_listings_eligible=len(elig), has_visual=has_visual, rho=rho, lam=lam, evidence=evid,
                 p_low=p_low, p_low_lb=p_lb, s_upper90=s_up, e_s=e_s, margin=margin, in_stock=in_stock,
                 status=status, eligible=reason is None, ineligible_reason=reason, winner_score=score,
-                tier=competition_tier(k), price_min=c.price_min, price_max=c.price_max,
+                tier=competition_tier(k), price_min=c.price_min, price_max=c.price_max, n_accounts=c.n_accounts,
             )
         )
         rows[-1].breakdown = {"score": score_parts}  # completed after the FDR step
@@ -787,6 +848,7 @@ def score_build(data: BuildData, cfg: Mapping | None = None, *, prior: st.Prior 
         "price_min_cop": cfg["price_min_cop"], "margin_max_plausible": cfg["margin_max_plausible"],
         "q_gray_source": cfg.get("q_source_override") or data.q_gray_source,
         "evidence_source": data.source, "evidence_build": data.source_build,
+        "supplier_identity_version": data.supplier_identity_version,
         "prior": prior.as_dict(), "smax": smax,
     }
     fdr_info = {"alpha": fdr.alpha, "lfdr_max": lfdr_max, "set_fdr": round(fdr.fdr, 6),
@@ -799,6 +861,9 @@ def score_build(data: BuildData, cfg: Mapping | None = None, *, prior: st.Prior 
             "model": "winners-v2",
             "n_suppliers": r.k,
             "n_suppliers_stored": r.k_stored,
+            # D-221: accounts behind the k suppliers; k counts identities when supplier_identity_version is set
+            "n_accounts": r.n_accounts,
+            "supplier_identity_version": data.supplier_identity_version,
             "n_listings_eligible": r.n_listings_eligible,
             "p_low": _r(r.p_low),
             "p_low_lb": _r(r.p_low_lb),
@@ -845,10 +910,13 @@ def _outcome(r: ClusterScore, p_cutoff: float | None) -> str:
 def _verification_log(r: ClusterScore, c: ClusterRow, data: BuildData, now: str,
                       p_cutoff: float | None = None) -> list[dict]:
     ev = r.evidence
+    ident = data.supplier_identity_version
+    extra = (f"; {r.n_accounts} cuentas, identidad {ident}" if ident and r.n_accounts is not None else "")
     out = [{
         "step": "recount", "at": now,
-        "detail": f"{r.k} proveedores distintos activos con listados vendibles (almacenado: {r.k_stored})",
-        "n_suppliers": r.k, "n_suppliers_stored": r.k_stored,
+        "detail": f"{r.k} proveedores distintos activos con listados vendibles (almacenado: {r.k_stored}{extra})",
+        "n_suppliers": r.k, "n_suppliers_stored": r.k_stored, "n_accounts": r.n_accounts,
+        "supplier_identity_version": ident,
     }]
     if not data.has_candidate_data:
         out.append({"step": "candidates", "at": now, "detail": "sin tablas de pares candidatos: no se pudo verificar"})

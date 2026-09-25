@@ -38,6 +38,9 @@ class BuildOptions:
     # trusted labels (HUMAN > CLAUDE) decide their pairs; False = a build from the signals only, to measure
     # the rules / scorer against the labels without circularity (H-221, D-213)
     use_labels: bool = True
+    # supplier identity (D-221): "auto" = sg-v1 when supplier_groups has rows of it, "none" = count accounts,
+    # or an explicit version (must have rows). n_suppliers / the judge priority count identities.
+    supplier_identity: str | None = "auto"
     bands_cfg: dict = field(default_factory=lambda: dict(BANDS_V1))
     cluster_cfg: dict = field(default_factory=lambda: dict(CLUSTER_V1))
     family_cfg: dict = field(default_factory=lambda: dict(FAMILY_V1))
@@ -88,6 +91,14 @@ def run_build(opts: BuildOptions, progress: Callable[[str], None] | None = None,
     cat = data.load_catalog(limit=opts.limit_products)
     say(f"[carga] universo: {len(cat):,} listings activos vendibles "
         f"({int(cat.has_visual.sum()):,} con visual); {mark('load_catalog')} s")
+    from saturation_engine.services import supplier_identity as si
+
+    id_version = si.resolve_version(opts.supplier_identity)
+    identity_info = {**data.apply_supplier_identity(cat, id_version), **si.snapshot_info(id_version)}
+    say(f"[carga] identidad de proveedor: "
+        + (f"{id_version} ({identity_info['accounts_in_universe']:,} cuentas -> "
+           f"{identity_info['identities_in_universe']:,} identidades en el universo; supplier_groups construida "
+           f"{identity_info.get('built_at')})" if id_version else "ninguna (se cuentan cuentas)"))
     pt, pinfo = data.load_pair_table(cat, build_version=opts.pairs_build)
     say(f"[carga] candidate_pairs: {pinfo['n_loaded']:,} leídos, {pinfo['n_in_universe']:,} dentro del universo; "
         f"{mark('load_pairs')} s")
@@ -125,9 +136,10 @@ def run_build(opts: BuildOptions, progress: Callable[[str], None] | None = None,
     g = Graph.build(cat, pt)
     part1 = cluster_products(cat, pt, d, g, opts.cluster_cfg)
     gain_first = bool(opts.arbiter_cfg.get("gain_first", False))
-    q = arb.prioritize_gray(d, pt, cat.node_of, part1.labels, cat.suppliers, cat.sellable, gain_first=gain_first)
+    # priority classes count supplier identities (a cluster of 3 accounts / 2 identities is class "a", D-221)
+    q = arb.prioritize_gray(d, pt, cat.node_of, part1.labels, cat.identities, cat.sellable, gain_first=gain_first)
     d.judge_priority[:] = q.prio
-    nsup1 = arb.cluster_supplier_table(part1.labels, cat.suppliers, cat.sellable)[0]
+    nsup1 = arb.cluster_supplier_table(part1.labels, cat.identities, cat.sellable)[0]
     first = {
         "n_clusters": int(len(nsup1)),
         "clusters_le2": int((nsup1 <= 2).sum()),
@@ -171,7 +183,7 @@ def run_build(opts: BuildOptions, progress: Callable[[str], None] | None = None,
         say(f"[juez] caché pair_judgments: {len(rows)} filas, {len(cached)} veredictos de confianza sobre pares "
             f"grises {dict(ch)}")
         if cached:
-            q = arb.prioritize_gray(d, pt, cat.node_of, part1.labels, cat.suppliers, cat.sellable,
+            q = arb.prioritize_gray(d, pt, cat.node_of, part1.labels, cat.identities, cat.sellable,
                                     gain_first=gain_first)
 
     # 5) live judge ----------------------------------------------------------------------------
@@ -278,7 +290,9 @@ def run_build(opts: BuildOptions, progress: Callable[[str], None] | None = None,
             "vision": opts.vision, "vision_share": opts.vision_share, "limit_products": opts.limit_products,
             "scorer": scorer_info["enabled"], "scorer_version": scfg.get("model_version"),
             "bands_version": opts.bands_cfg.get("version"), "use_labels": opts.use_labels,
+            "supplier_identity": id_version,
         },
+        "supplier_identity": identity_info,
         "config": {"bands": opts.bands_cfg, "cluster": opts.cluster_cfg, "family": opts.family_cfg,
                    "arbiter": opts.arbiter_cfg, "scorer": scfg},
         "universe": {"n_products": len(cat), "n_with_visual": int(cat.has_visual.sum()), **pinfo,

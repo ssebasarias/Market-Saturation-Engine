@@ -133,7 +133,9 @@ def persist_build(
             fam_members.append(nodes)
             biggest = max(f["clusters"], key=lambda c: (len(pc.members[c]), -c))
             sups = cat.suppliers[nodes]
-            n_sup = int(len(np.unique(sups[(sups >= 0) & cat.sellable[nodes]])))
+            keep = (sups >= 0) & cat.sellable[nodes]
+            n_acc = int(len(np.unique(sups[keep])))
+            n_sup = int(len(np.unique(cat.identities[nodes][keep])))  # identities (D-221)
             pr = cat.price[nodes]
             pr = pr[~np.isnan(pr)]
             concept = f["concept"]
@@ -145,7 +147,8 @@ def persist_build(
                 canonical_title=(getattr(concept, "name", None) if concept is not None else None)
                 or pc.canonical_title[biggest],
                 representative_product_id=int(cat.pids[pc.rep_node[biggest]]),
-                n_listings=int(len(nodes)), n_suppliers=n_sup,
+                n_listings=int(len(nodes)), n_suppliers=n_sup, n_accounts=n_acc,
+                supplier_identity_version=cat.identity_version,
                 price_min=_dec(pr.min()) if len(pr) else None,
                 price_median=_dec(float(np.median(pr))) if len(pr) else None,
                 price_max=_dec(pr.max()) if len(pr) else None,
@@ -169,6 +172,8 @@ def persist_build(
                 representative_product_id=int(cat.pids[pc.rep_node[c]]),
                 n_listings=int(len(mem)), n_suppliers=int(pc.n_suppliers[c]),
                 n_suppliers_verified=pc.n_verified[c],
+                n_accounts=None if pc.n_accounts is None else int(pc.n_accounts[c]),
+                supplier_identity_version=cat.identity_version,
                 price_min=_dec(pc.price_min[c]), price_median=_dec(pc.price_median[c]),
                 price_max=_dec(pc.price_max[c]),
                 coherence_mean=_f(pc.coherence_mean[c]), coherence_min=_f(pc.coherence_min[c]),
@@ -202,29 +207,44 @@ def persist_build(
             "deleted": deleted}
 
 
-def consistency_check(build_version: str) -> dict:
-    """Re-count distinct active PRODUCT suppliers in SQL (same rule as saturation_metrics)."""
+def consistency_check(build_version: str, identity_version: str | None = None) -> dict:
+    """Re-count distinct active PRODUCT suppliers in SQL (same rule as saturation_metrics).
+
+    With ``identity_version`` the recount of ``n_suppliers`` is of identities (``supplier_groups``; an account
+    without a row is its own identity) and ``n_accounts`` is checked too (D-221).
+    """
     from saturation_engine.services.saturation_metrics import ELIGIBLE_LISTING_KINDS
 
+    ident = "COALESCE(g.group_id, p.supplier_id)" if identity_version else "p.supplier_id"
+    join_g = ("LEFT JOIN supplier_groups g ON g.supplier_id = p.supplier_id AND g.version = %s"
+              if identity_version else "")
+    # placeholders in text order: the two FILTERs, the JOIN (version), the WHERE (build)
+    params = [list(ELIGIBLE_LISTING_KINDS)] * 2 + ([identity_version] if identity_version else []) + [build_version]
     with connection.cursor() as cur:
         cur.execute(
-            """
-            SELECT c.cluster_id, c.n_suppliers,
+            f"""
+            SELECT c.cluster_id, c.n_suppliers, c.n_accounts,
+                   COUNT(DISTINCT {ident}) FILTER (
+                       WHERE p.is_active AND p.listing_kind = ANY(%s) AND p.supplier_id IS NOT NULL),
                    COUNT(DISTINCT p.supplier_id) FILTER (
                        WHERE p.is_active AND p.listing_kind = ANY(%s) AND p.supplier_id IS NOT NULL)
             FROM clusters_v2 c
             JOIN cluster_membership_v2 m ON m.cluster_id = c.cluster_id
             JOIN products p ON p.product_id = m.product_id
+            {join_g}
             WHERE c.build_version = %s AND c.level = 'PRODUCT'
-            GROUP BY c.cluster_id, c.n_suppliers
+            GROUP BY c.cluster_id, c.n_suppliers, c.n_accounts
             """,
-            [list(ELIGIBLE_LISTING_KINDS), build_version],
+            params,
         )
         rows = cur.fetchall()
         cur.execute(
             "SELECT COUNT(*), COUNT(DISTINCT product_id) FROM cluster_membership_v2 "
             "WHERE build_version = %s AND level = 'PRODUCT'", [build_version])
         n_mem, n_distinct = cur.fetchone()
-    mismatches = [r for r in rows if int(r[1]) != int(r[2])]
+    mismatches = [r for r in rows if int(r[1]) != int(r[3])]
+    acc_mismatches = [r for r in rows if r[2] is not None and int(r[2]) != int(r[4])]
     return {"clusters_checked": len(rows), "n_suppliers_mismatches": len(mismatches),
+            "n_accounts_mismatches": len(acc_mismatches), "supplier_identity_version": identity_version,
+            "clusters_fewer_identities": sum(1 for r in rows if int(r[3]) < int(r[4])),
             "product_memberships": int(n_mem), "distinct_products": int(n_distinct)}

@@ -430,7 +430,12 @@ def _gallery_urls(pids: list[int], per_product: int) -> dict[int, list[str]]:
 
 
 def product_briefs(pids: Iterable[int], *, gallery: int = 0) -> dict[int, dict]:
-    """``{product_id: brief}`` with supplier name, main image and up to ``gallery`` extra images."""
+    """``{product_id: brief}`` with supplier name, main image and up to ``gallery`` extra images.
+
+    ``group_id`` = the supplier identity of the listing's account (``supplier_groups``, D-221): two listings with
+    the same ``group_id`` are the same supplier even with different ``supplier_id``; an account without a row
+    (loaded after ``build_supplier_groups``) is its own identity.
+    """
     ids = sorted({int(p) for p in pids})
     if not ids:
         return {}
@@ -438,11 +443,13 @@ def product_briefs(pids: Iterable[int], *, gallery: int = 0) -> dict[int, dict]:
         f"""
         SELECT p.product_id, p.title, p.title_core, p.sale_price, p.suggested_price,
                p.supplier_id, {SUPPLIER_NAME_SQL} AS supplier_name,
+               COALESCE(g.group_id, p.supplier_id) AS group_id,
                p.url_image_s3,
                CASE WHEN jsonb_typeof(p.raw_data -> 'gallery') = 'array'
                     THEN p.raw_data -> 'gallery' END AS raw_gallery,
                p.listing_kind, p.is_active
         FROM products p LEFT JOIN suppliers s ON s.supplier_id = p.supplier_id
+        LEFT JOIN supplier_groups g ON g.supplier_id = p.supplier_id  -- migration 0023 (D-221)
         WHERE p.product_id = ANY(%s)
         """,
         [ids],
@@ -472,6 +479,7 @@ def product_briefs(pids: Iterable[int], *, gallery: int = 0) -> dict[int, dict]:
             "price": to_float(r["sale_price"]),
             "suggested_price": to_float(r["suggested_price"]),
             "supplier_id": supplier_id,
+            "group_id": r["group_id"],
             "supplier": r["supplier_name"] or (f"Proveedor {supplier_id}" if supplier_id else "Desconocido"),
             "image": main,
             "gallery": more,
