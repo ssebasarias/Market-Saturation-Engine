@@ -1,0 +1,24 @@
+
+# GET /api/v2/review/pairs/?strategy=winners&limit=20 sobre cv2.1 · 2026-09-25 04:20 · APIClient de Django (solo lectura)
+# source = pair_decisions · fallback = False · winners = {'include_judged': False, 'excluded_generic_products': 0}
+# par | relación | candidato (rank, estado) | banda | prioridad | fused | A ↔ B
+304579-572651 | outside_neighbor | #127112 (rank 125, PENDING) | GRAY | a | 0.608179 | 'Marcador plumón x 12' ↔ 'REPUESTO MINAS X 10 SANKMAGIC MO'
+303258-2107172 | outside_neighbor | #143737 (rank 142, PENDING) | GRAY | a | 0.685461 | 'Pegante Trampa Ratones Green Far' ↔ 'TRAMPA PEGA DE RATA'
+401842-1870995 | outside_neighbor | #126142 (rank 173, PENDING) | GRAY | a | 0.666863 | 'KIT ECLIPSE' ↔ 'Collar Duo Sol y Luna + CAJAREGA'
+1732478-1896606 | outside_neighbor | #137930 (rank 176, PENDING) | GRAY | a | 0.559521 | 'CAMANDULA BOLAS DE FUEGO' ↔ 'SAN JUDAS TADEO'
+643576-882318 | outside_neighbor | #129082 (rank 188, PENDING) | GRAY | a | 0.711009 | 'Vaper 5000 Puff 5% De Nicotina' ↔ 'Vape Vaporizador hyde 5000 puff'
+1669222-2071696 | outside_neighbor | #133714 (rank 237, PENDING) | GRAY | a | 0.58499 | 'NH ADVANCE X30' ↔ 'Vitamina C con Zinc 30Und Natura'
+1847514-1984630 | outside_neighbor | #136511 (rank 281, PENDING) | GRAY | a | 0.727869 | 'Cable Adaptador AV/HDTV Audio Vi' ↔ 'Cable Cargador Para Control Play'
+1285865-1646895 | outside_neighbor | #131927 (rank 285, PENDING) | GRAY | a | 0.589866 | 'Cadena con placa de inicial de o' ↔ 'CADENA DUO DIJE-COLLAR DOLAR D-P'
+1966015-2017941 | outside_neighbor | #141806 (rank 328, PENDING) | GRAY | a | 0.666857 | 'COMBO DHT BLOCKER Y TONICO CAPIL' ↔ 'DHT Blocker X60'
+1044469-1873771 | outside_neighbor | #137237 (rank 335, PENDING) | GRAY | a | 0.686935 | 'Adaptador De Audio iPhone Lightn' ↔ 'Adaptador Audio 2 A 3 MM Audifon'
+1537883-2025587 | outside_neighbor | #142060 (rank 362, PENDING) | GRAY | a | 0.70498 | 'Soporte Para Celular  Carga Inal' ↔ 'Base Carga 360 Bateria Plastico '
+1594335-2065586 | outside_neighbor | #142724 (rank 363, PENDING) | GRAY | a | 0.749389 | 'BOLÍGRAFO TAPA GEL PUNTA MEDIA 1' ↔ 'Caja Esfero Lapicero Boligrafo B'
+256948-725761 | outside_neighbor | #128079 (rank 375, PENDING) | GRAY | a | 0.677778 | 'Guantes De Cocina Asados Protect' ↔ 'Hot Hands'
+914747-2109105 | outside_neighbor | #129364 (rank 376, PENDING) | GRAY | a | 0.744956 | 'Audífonos Manos Libres Con Micró' ↔ 'AUDIFONOS ALAMBRICOS STEREO'
+1120892-1992300 | outside_neighbor | #130583 (rank 383, PENDING) | GRAY | a | 0.671448 | 'Protector de Tenis Sneaker Shiel' ↔ 'Kit Limpieza Tenis Cepillo Espum'
+2074309-2126398 | intra_cluster | #142805 (rank 9534, VERIFIED) | None | None | 0.828819 | 'OXYLAKY PETS - Regulador Estado ' ↔ 'OXYLAKY PETS - Articulaciones'
+1616589-2031612 | intra_cluster | #132983 (rank 9564, VERIFIED) | None | None | 1.0 | 'FIBRA COL-NCLIN' ↔ 'FIBRA COL-NCLIN'
+1738817-1738819 | intra_cluster | #134838 (rank 9578, VERIFIED) | None | None | 1.0 | 'QB LINAZA X450 G' ↔ 'QB LINAZA X450 G'
+1920751-1938470 | intra_cluster | #138669 (rank 9580, VERIFIED) | None | None | 0.931702 | 'BETAGLUCANONOS DE GANODERMA' ↔ 'BETAGLUCANONOS DE GANODERMA X 3'
+1938462-1938470 | intra_cluster | #138669 (rank 9580, VERIFIED) | None | None | 0.939209 | 'BETAGLUCANONOS DE GANODERMA X2' ↔ 'BETAGLUCANONOS DE GANODERMA X 3'

@@ -119,6 +119,8 @@ class BuildData:
     family_suppliers: dict = field(default_factory=dict)  # FAMILY cluster_id -> distinct suppliers of its products
     recount_mismatches: list[dict] = field(default_factory=list)
     loaded_at: str = ""
+    #: products with at least one cross-supplier candidate pair (any band); None = no pair table
+    paired_pids: frozenset | None = None
 
     @property
     def has_candidate_data(self) -> bool:
@@ -398,6 +400,13 @@ def load_build(
     member_pids = sorted(cluster_of)
     src_build = _decisions_source_build(build, decisions_build)
     has_cp = _table_exists("candidate_pairs")
+    paired_pids: frozenset | None = None
+    if has_cp:
+        cross = "WHERE NOT same_supplier" if "same_supplier" in _columns("candidate_pairs") else ""
+        paired_pids = frozenset(
+            int(p) for (p,) in _rows(
+                f"SELECT pid_a FROM candidate_pairs {cross} UNION SELECT pid_b FROM candidate_pairs {cross}")
+        )
     pairs_raw: list[tuple] = []  # (a, b, band, was_gray, verdict, reason, visual, title, fused)
     judged: list[tuple] = []  # (band before the judge, fused, SAME/DIFFERENT, has_visual)
     q_sources: list[str] = []
@@ -545,6 +554,7 @@ def load_build(
         family_suppliers=family_suppliers,
         recount_mismatches=mismatches,
         loaded_at=datetime.now(dt_tz.utc).isoformat(timespec="seconds"),
+        paired_pids=paired_pids,
     )
 
 
@@ -707,7 +717,11 @@ def score_build(data: BuildData, cfg: Mapping | None = None, *, prior: st.Prior 
             reason = "el juez confirmó duplicados de otros proveedores"
         elif not any((m.sale_price or 0) >= cfg["price_min_cop"] for m in elig):
             reason = f"precio de venta no plausible (< {cfg['price_min_cop']:,.0f} COP)"
-        score, score_parts = st.winner_score(p_lb or 0.0, margin, in_stock)
+        has_pairs = (None if data.paired_pids is None
+                     else any(m.product_id in data.paired_pids for m in elig))
+        score, score_parts = st.winner_score(
+            p_low, margin, has_photo=has_visual, n_listings=len(elig), has_pairs=has_pairs,
+            stock=sum(max(m.stock, 0.0) for m in elig), weights=cfg.get("score_weights"))
         rows.append(
             ClusterScore(
                 cluster_id=c.cluster_id, canonical_title=c.canonical_title, k=k, k_stored=c.n_suppliers_stored,
@@ -725,8 +739,18 @@ def score_build(data: BuildData, cfg: Mapping | None = None, *, prior: st.Prior 
     for r, sel in zip(elig_rows, fdr.selected):
         r.is_candidate = bool(sel)
     cands = sorted((r for r in rows if r.is_candidate), key=lambda r: (-r.winner_score, -(r.p_low or 0), r.cluster_id))
+    prev = None
     for i, r in enumerate(cands, 1):
         r.rank = i
+        # Strict order (H-153): a candidate whose score equals the previous one's (same p_low,
+        # margin, photo, listings and stock: near-identical listings) goes one step below it.
+        # The rank key above decides who; the step is recorded in breakdown.score.tie_break.
+        score = round(float(r.winner_score), 9)
+        if prev is not None and score >= prev:
+            adjusted = round(prev - st.SCORE_TIE_STEP, 9)
+            r.breakdown["score"]["tie_break"] = round(score - adjusted, 9)
+            score = adjusted
+        r.winner_score = prev = score
     for r, c in zip(rows, data.clusters):
         r.log = _verification_log(r, c, data, now, fdr.p_cutoff)
 
@@ -845,7 +869,7 @@ def persist(result: BuildScore, *, rebuild: bool = False, batch_size: int = 1000
         for r in result.rows:
             vals = dict(
                 n_suppliers=r.k, p_low_saturation=_r(r.p_low), s_upper90=r.s_upper90, margin_est=_r(r.margin),
-                winner_score=round(float(r.winner_score), 6), breakdown=r.breakdown, is_candidate=r.is_candidate,
+                winner_score=round(float(r.winner_score), 9), breakdown=r.breakdown, is_candidate=r.is_candidate,
                 rank=r.rank, verification_status=r.status, verification_log=r.log, build_version=result.build,
                 updated_at=now,
             )

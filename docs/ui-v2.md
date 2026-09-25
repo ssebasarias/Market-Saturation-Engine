@@ -7,9 +7,24 @@ una pantalla rápida para **etiquetar pares** de listados, que son la semilla de
 - Contrato de datos: `saturation_engine/models/clustering_v2.py` (D-013): `ClusterV2` (FAMILY ⊇ PRODUCT),
   `ClusterMembershipV2`, `WinnerV2`, `PairLabel`.
 - Código: `saturation_engine/views/v2/` (API), `frontend/src/views/v2/` (UI), `saturation_engine/management/commands/seed_v2_demo.py`.
-- Tests: `tests/test_api_v2.py` (33 casos, pytest + DRF `APITestCase`).
-- Evidencia: [`docs/evidencia/2026-09-25-ui-v2.md`](evidencia/2026-09-25-ui-v2.md).
-- Decisiones D-110 … D-119 y hallazgos H-110 … H-119 en `docs/bitacora/`.
+- Tests: `tests/test_api_v2.py` (pytest + DRF `APITestCase`).
+- Evidencia: [`docs/evidencia/2026-09-25-ui-v2.md`](evidencia/2026-09-25-ui-v2.md) (demo),
+  [`2026-09-25-ui-v2-datos-reales.md`](evidencia/2026-09-25-ui-v2-datos-reales.md) (QA sobre `cv2.1`, H-150…H-154) y
+  [`2026-09-25-ui-v2-fixes.md`](evidencia/2026-09-25-ui-v2-fixes.md) (correcciones, D-150…D-154).
+- Decisiones D-110 … D-119 y D-150 … D-154, hallazgos H-110 … H-119 y H-150 … H-154 en `docs/bitacora/`.
+
+## Ganador, candidato y clúster (D-151)
+
+`score_winners_v2` escribe una fila `WinnerV2` por **cada** clúster PRODUCT del build (21,464 en `cv2.1`). Esa fila
+es la **puntuación** del clúster, no un ganador. Un **ganador** es un **candidato**: `is_candidate = true`, el
+clúster pasó la selección por FDR bayesiana (13,427 en `cv2.1`, `docs/winners-v2.md` §4) y tiene `rank`. El resto
+son **clústeres** con su nivel de competencia (Único, Baja, Media…) y, si tienen ≤ 2 proveedores, su estado de
+verificación. En la UI:
+
+- solo los candidatos llevan la insignia violeta **«candidato #rank»**;
+- el estado (verificado, pendiente…) se muestra a candidatos y a clústeres de ≤ 2 proveedores; un clúster de 3 o más
+  proveedores no es elegible y muestra solo su nivel;
+- «Ganadores v2» lista por defecto solo candidatos; «ver todos los clústeres» muestra todas las filas puntuadas.
 
 ## Cómo levantarlo
 
@@ -42,7 +57,7 @@ cd frontend && npm run dev           # UI en http://localhost:5174 (proxy /api �
 
 | Método y ruta | Qué devuelve |
 |---|---|
-| `GET /api/v2/overview/` | Conteos: listados y vendibles, proveedores, clústeres por nivel, distribución de tiers (nivel PRODUCT), ganadores por estado, builds, dominios, cobertura de concepto, pares candidatos, juicios, etiquetas |
+| `GET /api/v2/overview/` | Conteos: listados y vendibles, proveedores, clústeres por nivel, distribución de tiers (nivel PRODUCT), `winners` (`total` y `by_status` = clústeres puntuados; `candidates` y `candidates_by_status` = ganadores), builds, dominios (`n_winners` = candidatos), cobertura de concepto, pares candidatos, juicios, etiquetas |
 | `GET /api/v2/winners/` | Tarjetas de ganadores (paginadas) |
 | `GET /api/v2/clusters/{id}/` | Detalle de un clúster PRODUCT o FAMILY con miembros, padre/hijos, ganador y evidencia |
 | `GET /api/v2/families/` | Familias con el resumen de sus clústeres PRODUCT (paginadas) |
@@ -53,8 +68,8 @@ cd frontend && npm run dev           # UI en http://localhost:5174 (proxy /api �
 ### `GET /api/v2/winners/`
 Parámetros: `status` (UNVERIFIED, PENDING, VERIFIED, REJECTED; admite lista separada por comas),
 `tier` (UNIQUE, LOW, MEDIUM, HIGH, SATURATED, NONE; si `competition_tier` es nulo se deriva de `n_suppliers` con los
-cortes de `services/saturation_metrics.py`), `dominio`, `q` (título canónico, `title_core` del representante sin
-acentos, `concept_key` y `concepts.nombre_canonico`), `min_p` (0–1, sobre P(S≤2)), `candidate=1|0`,
+cortes de `services/saturation_metrics.py`), `dominio`, `q`, `min_p` (0–1, sobre P(S≤2)), `candidate=1|0`
+(sin el parámetro, la API devuelve todos los clústeres puntuados; la UI envía `candidate=1` por defecto),
 `ordering` = `score` (defecto) · `p_low` · `rank` · `suppliers` · `margin` · `price` (prefijo `-` invierte), `build`.
 
 Cada tarjeta: `winner_id, cluster_id, canonical_title, image, n_suppliers, n_suppliers_verified, competition_tier,
@@ -63,6 +78,13 @@ is_candidate, dominio_uso, concept_key, concept_name, n_listings, supplier_names
 build_version`.
 
 `margin_est` se interpreta como **fracción** (0.35 = 35 %); la UI tolera porcentajes (D-118).
+`n_suppliers_verified` es el del clusterizador o, si es nulo (casi siempre en `cv2.1`), el del paso `result` de
+`verification_log` (VERIFIED/REJECTED) (D-154).
+
+**Búsqueda (`q`, también en `families`).** El texto se parte en palabras (hasta 8) y **todas** deben coincidir, en
+cualquier orden, con el título canónico, el `concept_key`, o el título / `title_core` (sin acentos) del listado
+representativo: «astronauta proyector» y «proyector astronauta» dan lo mismo (14 clústeres en `cv2.1`). Además, la
+frase completa se busca en `concepts.nombre_canonico` (D-154).
 
 ### `GET /api/v2/clusters/{id}/`
 Campos de resumen + `coherence_mean/min`, `representative_product_id`, `parent` (si es PRODUCT), `children` y
@@ -79,24 +101,35 @@ Campos de resumen + `coherence_mean/min`, `representative_product_id`, `parent` 
 
 ### `GET /api/v2/families/`
 Parámetros: `q` (familia o cualquiera de sus productos), `dominio`, `ordering` = `products` · `suppliers` ·
-`winners` · `title`, `build`. Cada familia: `n_products` (clústeres PRODUCT hijos), `total_suppliers` (proveedores
-distintos activos vendibles entre todos sus listados), `n_listings`, `winners_inside`, `candidates_inside`, rango de
-precio y `children` (hasta 50, ganadores primero).
+`winners` (cuenta solo candidatos) · `title`, `build`. Cada familia: `n_products` (clústeres PRODUCT hijos),
+`total_suppliers` (proveedores distintos activos vendibles entre todos sus listados), `n_listings`, `winners_inside`
+(hijos **puntuados**; nombre heredado), `candidates_inside` (hijos **candidatos**: es el número que muestra la UI),
+rango de precio y `children` (hasta 50: candidatos primero por rank, luego el resto por puntaje).
 
 ### `GET /api/v2/review/pairs/`
 Parámetros: `strategy` = `gray` (defecto) · `winners` · `random`; `limit` (1–100, defecto 20); `skip` (pares ya
-vistos en la sesión, `a-b,c-d`, hasta 500); `vmin`/`vmax` (banda de `gray`, defecto [0.80, 0.95)); `build`.
+vistos en la sesión, `a-b,c-d`, hasta 500); `vmin`/`vmax` (banda de `gray`, defecto [0.80, 0.95));
+`include_judged=1` (solo `winners`); `build`.
 
 | Estrategia | Pares | Orden |
 |---|---|---|
 | `gray` | `candidate_pairs` entre proveedores distintos con `visual_cos` ∈ [0.80, 0.95) | pseudoaleatorio estable (`md5` del par): recargar muestra el mismo siguiente par |
-| `winners` | pares que tocan clústeres ganadores: ¾ vecinos **fuera** del clúster (¿duplicado no encontrado?) por similitud descendente, ≥¼ pares **dentro** (¿la fusión es correcta?) | fuerza de la señal / prioridad del ganador |
+| `winners` | pares que tocan **candidatos** (`is_candidate`) del build: vecinos **fuera** del clúster (¿duplicado no encontrado?) en las bandas pendientes de `pair_decisions` (GRAY, ACCEPT sin fusionar; sin decisiones del build, `candidate_pairs` con visual ≥ 0.783, título ≥ 0.867 o `title_core` igual) y, al menos ¼ de la página, pares **dentro** de candidatos de 2 proveedores (¿la fusión es correcta?). Sin pares con foto principal genérica (`PRIVADO.png`, archivo < 3 KB o pHash compartido por ≥ 6 productos con títulos incoherentes) ni pares con veredicto del juez de confianza ≥ 0.8 (salvo `include_judged=1`) | `rank` del candidato; dentro del rank, `judge_priority` (a, b) y `fused` descendente; los internos, el enlace más débil primero |
 | `random` | cualquier par candidato entre proveedores distintos | aleatorio (`TABLESAMPLE` + respaldo) |
 | sin `candidate_pairs`, o la tabla está vacía | pares con `title_core` idéntico entre proveedores (`winners` conserva los pares internos) | `fallback: true` y `note` |
 
 Siempre se excluyen pares con etiqueta humana, pares del mismo proveedor y listados no vendibles. Cada par trae los
 dos productos (título, precio, proveedor, imagen principal, galería ≤3, `title_core`), `signals`, `judgments`,
-`origin` (cola de la que salió) y `context` (clúster de cada lado, si comparten clúster, ganador involucrado).
+`origin` (cola de la que salió) y `context` (clúster de cada lado, si comparten clúster, candidato involucrado:
+`winner_cluster_id`, `winner_cluster_title`, `winner_rank`, `winner_is_candidate`, y para `winners` la `band`,
+`judge_priority` y `fused` del par). La respuesta de `winners` añade `winners: {include_judged,
+excluded_generic_products}`.
+
+**Rendimiento de `winners` (D-150).** Recorre los candidatos en orden de rank con el índice parcial
+`winners_v2_cand_rank_idx` y busca sus pares pendientes con `pair_dec_pend_a_idx` / `pair_dec_pend_b_idx`
+(migración `0019_review_indexes`); PostgreSQL corta en el `LIMIT` (Incremental Sort). Las consultas corren con
+`SET LOCAL jit = off` y los pares juzgados entran por la lista `skip`. En `cv2.1`: 0.11–0.14 s por curl (antes
+17–20 s).
 
 ### `POST /api/v2/review/pairs/`
 Cuerpo JSON (`Content-Type: application/json`; un formulario urlencoded/multipart → **415**, H-122):
@@ -120,15 +153,19 @@ negatives, last_labeled_at`.
 
 | Ruta | Página | Qué permite |
 |---|---|---|
-| `/overview` | **Resumen v2** (fila nueva arriba) | listados vendibles, clústeres producto/familias, ganadores por estado, cobertura de concepto, pares candidatos/juicios/etiquetas, barra de tiers, build activo |
-| `/v2/ganadores` | **Ganadores v2** | tarjetas con imagen, tier, «N proveedores» + estado (verificado / sin verificar / pendiente / rechazado), barra P(S≤2) con S₉₀, rango de precio, margen, dominio/concepto; filtros estado/competencia/dominio/búsqueda/solo candidatos; orden puntaje/P(S≤2)/rank/…; clic → panel de detalle |
-| (panel) | **Detalle del clúster** | miembros con método de unión, familia padre / productos hijos navegables, posibles duplicados fuera del clúster, señales y veredictos entre miembros, etiquetas, bitácora de verificación, desglose del puntaje |
-| `/v2/familias` | **Familias** | lista desplegable familia → clústeres producto → listados (miniatura, proveedor, precio, `join_method`) |
-| `/v2/revision` | **Revisión de pares** | dos productos lado a lado (imagen grande + galería), señales y veredictos del juez; teclas **1** mismo · **2** variante · **3** distinto · **4** no sé · **→** siguiente; selector de estrategia, contador de sesión y totales, nota opcional |
+| `/overview` | **Resumen v2** (fila nueva arriba) | listados vendibles, «Clústeres de producto» (familias y puntuados), «Ganadores v2 (candidatos)» con sus estados, cobertura de concepto, pares candidatos/juicios/etiquetas, barra de tiers, build activo |
+| `/v2/ganadores` | **Ganadores v2** | por defecto solo candidatos; «ver todos los clústeres» muestra el resto. Tarjetas con imagen, «candidato» + `#rank`, tier, «N proveedores» (→ N tras verificar), estado (solo candidatos y clústeres de ≤ 2 proveedores), barra P(S≤2) con S₉₀, rango de precio, margen, dominio/concepto; filtros estado/competencia/dominio/búsqueda; orden puntaje/P(S≤2)/rank/…; clic → panel de detalle |
+| (panel) | **Detalle del clúster** | «candidato #rank», estado guardado en «Proveedores» (p. ej. «verificado»), miembros con método de unión, familia padre / productos hijos navegables, posibles duplicados fuera del clúster, señales y veredictos entre miembros (oculto en clústeres de un listado), etiquetas, bitácora de verificación, desglose del puntaje |
+| `/v2/familias` | **Familias** | lista desplegable familia → clústeres producto → listados (miniatura, proveedor, precio, `join_method`); «N candidatos» por familia; orden «Más candidatos» |
+| `/v2/revision` | **Revisión de pares** | dos productos lado a lado (imagen grande + galería), señales, banda/prioridad del par y veredictos del juez; «candidato #rank» en el lado que es el clúster candidato; teclas **1** mismo · **2** variante · **3** distinto · **4** no sé · **→** siguiente; selector de estrategia, «incluir juzgados» (cola Ganadores), contador de sesión y totales, nota opcional |
+
+Todos los números de la UI v2 (y los KPI v1 del Overview) usan `toLocaleString('es-CO')`: «21.464», «0,31 %»,
+«0,92»; los plurales se concuerdan («1 listado») (D-154).
 
 La barra de acciones de la revisión es fija abajo y todo cabe en 1280×900. Los atajos no actúan mientras se escribe
 en un campo ni se repiten al mantener la tecla (H-133). La cola precarga las imágenes de los dos pares siguientes y pide más pares cuando quedan ≤3, enviando
-los ya vistos en `skip`. El nombre del etiquetador y la estrategia se recuerdan en `localStorage`. Si el POST falla,
+los ya vistos en `skip`. Cada petición lleva un `AbortController`: cambiar de estrategia o desmontar la página cancela
+la anterior, así que el doble montaje de `React.StrictMode` en desarrollo ya no duplica la espera (H-150). El nombre del etiquetador y la estrategia se recuerdan en `localStorage`. Si el POST falla,
 el par vuelve al frente de la cola y se avisa.
 
 ## Cómo las etiquetas alimentan el conjunto de evaluación
@@ -148,8 +185,8 @@ Usos previstos (fase 6 del plan):
 2. **Medir al juez LLM/VLM**: acuerdo entre `pair_judgments` y las etiquetas humanas en los mismos pares.
 3. **B-cubed / precisión y recall de pares** de los clústeres v2: un par `SAME/VARIANT` separado en dos clústeres
    es un duplicado no encontrado; un par `DIFFERENT` dentro del mismo clúster es una fusión errónea.
-4. **Verificar ganadores**: la cola `winners` pone primero los vecinos de otros proveedores más parecidos a cada
-   ganador; un `SAME` ahí sube el número real de proveedores y puede tumbar el ganador.
+4. **Verificar ganadores**: la cola `winners` pone primero los pares pendientes de los candidatos mejor rankeados;
+   un `SAME` ahí sube el número real de proveedores y puede tumbar el ganador.
 
 Las métricas deben ponderar por la cola de origen (`by_origin`): los pares `gray` y `winners` están sesgados hacia
 casos difíciles, los `random` estiman la tasa real.
@@ -168,5 +205,10 @@ es el demo.
 - ~~`PairLabel` no tiene columna de origen ni `updated_at`~~: resuelto por la migración 0011 y la revisión
   (H-123): la API llena `origin`.
 - `outside_candidates` y la cola `winners` dependen de `candidate_pairs`; sin esa tabla solo se usan `title_core` idénticos.
+- El filtro de fotos genéricas de la cola `winners` agrupa solo pHash **exactos** (Hamming 0); una variante del banner
+  re-comprimida con otro pHash pasaría. `find_generic_images` (Hamming ≤ 4) es más completo pero recorre todos los
+  hashes y no cabe en una petición.
+- `WinnerCard` sigue llamándose así y `/api/v2/winners/` sin `candidate` devuelve todos los clústeres puntuados
+  (contrato estable); la UI siempre distingue candidato de clúster.
 - La banda `gray` usa `visual_cos`; los pares sin embedding visual (≈36 % de `candidate_pairs`) nunca entran en ella (H-112).
 - La API no expone todavía las tarjetas de concepto de `product_concepts` por producto (solo la cobertura).

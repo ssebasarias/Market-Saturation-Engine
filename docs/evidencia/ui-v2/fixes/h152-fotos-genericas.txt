@@ -1,0 +1,8 @@
+# H-152 sobre cv2.1 (2026-09-25 04:20): pares pendientes de candidatos con foto principal genérica y recorrido de la cola winners
+# (py manage.py shell; winner_pairs(ot, 'cv2.1', 100, skip=todo lo visto) hasta pasar el rank del último par con foto genérica; solo lectura)
+
+pares pendientes (GRAY/ACCEPT) que tocan candidatos: 21315
+productos en esos pares: 13390 - con foto principal genérica: 161
+pares con foto genérica: 455 - rank más alto: 1322
+pares recorridos en la cola: 200 - vecinos externos hasta el rank 1712 - con foto genérica: 0
+excluded_generic_products en la última página: 4

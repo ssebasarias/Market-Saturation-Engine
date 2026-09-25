@@ -45,13 +45,16 @@ class OverviewV2View(APIView):
 
         winners = WinnerV2.objects.filter(cluster__build_version=build) if build else WinnerV2.objects.none()
         by_status = {c: 0 for c, _ in WinnerV2.STATUS_CHOICES}
-        for r in winners.values("verification_status").annotate(n=Count("id")):
-            by_status[r["verification_status"]] = r["n"]
+        cand_status = {c: 0 for c, _ in WinnerV2.STATUS_CHOICES}
+        for r in winners.values("verification_status", "is_candidate").annotate(n=Count("id")):
+            by_status[r["verification_status"]] += r["n"]
+            if r["is_candidate"]:
+                cand_status[r["verification_status"]] += r["n"]
 
         dominios = list(
             product_clusters.exclude(dominio_uso=None)
             .values("dominio_uso")
-            .annotate(n=Count("cluster_id"), n_winners=Count("winner"))
+            .annotate(n=Count("cluster_id"), n_winners=Count("winner", filter=Q(winner__is_candidate=True)))
             .order_by("-n", "dominio_uso")
         )
 
@@ -102,10 +105,13 @@ class OverviewV2View(APIView):
                     "product_without_family": product_clusters.filter(parent=None).count(),
                 },
                 "tiers": tiers,
+                # A *winner* is a candidate (is_candidate); every PRODUCT cluster gets a
+                # WinnerV2 row, so "total" / "by_status" count scored clusters (H-151).
                 "winners": {
                     "total": sum(by_status.values()),
-                    "candidates": winners.filter(is_candidate=True).count(),
+                    "candidates": sum(cand_status.values()),
                     "by_status": by_status,
+                    "candidates_by_status": cand_status,
                 },
                 "dominios": dominios,
                 "concepts": concepts,

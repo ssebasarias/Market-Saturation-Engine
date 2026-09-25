@@ -303,9 +303,8 @@ def top_section(res, top=50) -> str:
     return "\n".join([
         f"## 6. Top-{top} ganadores v2 (α = {res.cfg['alpha']})",
         "",
-        "Orden = `winner_score`: la cota conservadora `p_low_lb` cae en una cubeta de la serie 1-2-5 de riesgo "
-        "(0.5, 0.8, 0.9, 0.95, 0.98, 0.99, 0.995, 0.998, 0.999); dentro de la cubeta desempatan el margen "
-        "(peso 0.8, recortado en 0.70) y el stock (0.2).",
+        "Orden = `winner_score` (wv2.2): `p_low` + 0.02·margen + 0.01·foto + 0.005·log1p(listados) "
+        "− 0.005·sin pares + 0.001·stock normalizado; empates exactos separados por 1e-9 (docs/winners-v2.md §5).",
         "",
         table(["rank", "cluster", "título canónico", "prov.", "p_low", "p_low_lb", "S₉₀", "margen", "estado",
                "precio (COP)", "score"], rows) if rows else "_Sin candidatos._",

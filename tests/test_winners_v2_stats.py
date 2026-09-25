@@ -289,3 +289,34 @@ def test_good_turing_coverage_and_chao1():
     assert st.chao1(counts) == pytest.approx(6 + 0.9 * 9 / 4)  # 8.025
     # f2 = 0 branch: n = 5, f1 = 2 -> f0 = (4/5) * 2 * 1 / 2 = 0.8
     assert st.chao1([1, 1, 3]) == pytest.approx(3 + 0.8)
+
+
+def test_winner_score_v22_is_p_low_plus_bounded_bonuses():
+    """H-153: the v2.1 bucketed key saturated (245 ties at 0.998999); v2.2 adds bounded bonuses to p_low."""
+    import math
+
+    base = dict(has_photo=True, n_listings=1, has_pairs=True, stock=100)
+    s1, parts = st.winner_score(0.999493, 0.735336, **base)
+    s2, _ = st.winner_score(0.999493, 0.777289, **base)
+    assert s2 > s1  # margins above 0.70 no longer tie
+    expected = (0.999493 + 0.02 * 0.735336 + 0.01 + 0.005 * math.log1p(1)
+                + 0.001 * math.log1p(100) / math.log1p(10000))
+    assert s1 == pytest.approx(expected)
+    assert parts["version"] == "wv2.2" and parts["terms"]["no_pairs"] == 0.0
+    assert parts["has_pairs"] is True and parts["n_listings"] == 1
+
+    ref = st.winner_score(0.99, 0.5, **base)[0]
+    assert st.winner_score(0.995, 0.5, **base)[0] > ref  # monotone in p_low
+    assert st.winner_score(0.99, 0.6, **base)[0] > ref  # ... in the margin
+    assert st.winner_score(0.99, 0.5, **dict(base, has_photo=False))[0] == pytest.approx(ref - 0.01)
+    assert st.winner_score(0.99, 0.5, **dict(base, n_listings=3))[0] > ref
+    assert st.winner_score(0.99, 0.5, **dict(base, stock=1000))[0] > ref
+    assert st.winner_score(0.99, 0.5, **dict(base, has_pairs=False))[0] == pytest.approx(ref - 0.005)
+    assert st.winner_score(0.99, 0.5, **dict(base, has_pairs=None))[0] == ref  # no pair table: no penalty
+    # primarily p_low: 0.05 of probability beats every bonus together
+    worst = st.winner_score(0.95, None, has_photo=False, n_listings=1, has_pairs=False)[0]
+    best = st.winner_score(0.90, 1.0, has_photo=True, n_listings=10**6, has_pairs=True, stock=1e12)[0]
+    assert worst > best
+    top = st.winner_score(1.0, 5.0, has_photo=True, n_listings=10**6, has_pairs=True, stock=1e12)[0]
+    assert 1.0 < top < st.SCORE_MAX == 1.05
+    assert st.winner_score(None, None, has_photo=False, n_listings=0, has_pairs=False)[0] == 0.0

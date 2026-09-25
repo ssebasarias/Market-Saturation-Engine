@@ -197,6 +197,33 @@ def test_fallback_path_statuses_candidates_and_persist(build):
     assert rebuilt["deleted"] == 6 and rebuilt["created"] == 6
 
 
+def test_winner_score_v22_strict_order_and_components(build):
+    """H-153: candidates get strictly decreasing scores by rank; exact ties are split by 1e-9 steps."""
+    _product(30, 5)
+    _product(31, 6)
+    twin_a, twin_b = _cluster("G gemelo", [30]), _cluster("H gemelo", [31])  # same price, stock, no photo
+    res = score_build(load_build(BUILD, prior_source="title_core"), wconfig.WINNERS_V1)
+    r = {row.cluster_id: row for row in res.rows}
+    cands = sorted((row for row in res.rows if row.is_candidate), key=lambda row: row.rank)
+    scores = [row.winner_score for row in cands]
+    assert len(cands) >= 3 and all(a > b for a, b in zip(scores, scores[1:]))
+    g, h = r[twin_a.cluster_id], r[twin_b.cluster_id]
+    assert g.is_candidate and h.is_candidate and g.rank < h.rank  # cluster_id decides an exact tie
+    assert g.winner_score - h.winner_score == pytest.approx(1e-9, abs=1e-12)
+    # F (text-only singleton, same prices and stock) ties with both: F, G -1e-9, H -2e-9
+    f = r[build["F"].cluster_id]
+    assert f.rank < g.rank and h.breakdown["score"]["tie_break"] == pytest.approx(2e-9, abs=1e-12)
+    sa = r[build["A"].cluster_id].breakdown["score"]
+    assert sa["version"] == "wv2.2" and sa["has_photo"] is True and sa["has_pairs"] is True  # pair 1-3 (REJECT)
+    assert g.breakdown["score"]["has_pairs"] is False and g.breakdown["score"]["terms"]["no_pairs"] == -0.005
+    assert g.breakdown["score"]["has_photo"] is False and g.breakdown["score"]["stock"] == 5.0
+    assert r[build["A"].cluster_id].rank == 1  # photo, pairs and margin 0.6 on top of the same p_low tier
+    assert all(0.0 <= row.winner_score < 1.05 for row in res.rows)
+    persist(res)
+    w = WinnerV2.objects.get(cluster=twin_b)
+    assert w.winner_score == pytest.approx(g.winner_score - 1e-9, abs=1e-12)  # stored with 9 decimals
+
+
 def test_decisions_path_uses_bands_and_judge(build):
     _pair_decisions([
         (2, 20, "GRAY", "GRAY", "JUDGE_UNSURE", "UNSURE"),  # still pending

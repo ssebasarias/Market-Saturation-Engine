@@ -203,7 +203,12 @@ class ReviewContextSerializer(serializers.Serializer):
     same_cluster = serializers.BooleanField()
     winner_cluster_id = serializers.IntegerField(allow_null=True)
     winner_cluster_title = serializers.CharField(allow_null=True, allow_blank=True)
+    winner_rank = serializers.IntegerField(allow_null=True, required=False)
+    winner_is_candidate = serializers.BooleanField(allow_null=True, required=False)
     relation = serializers.CharField(allow_null=True)
+    band = serializers.CharField(allow_null=True, required=False)
+    judge_priority = serializers.CharField(allow_null=True, required=False)
+    fused = serializers.FloatField(allow_null=True, required=False)
 
 
 class ReviewPairSerializer(serializers.Serializer):

@@ -1,0 +1,64 @@
+ candidatos | puntajes_distintos | empatados_en_el_maximo | distintos_rank_1_50 
+------------+--------------------+------------------------+---------------------
+      13427 |               4882 |                    245 |                   1
+(1 row)
+
+ rank | cluster_id |                  titulo                  | k |  p_low   |  margen  |  estado  | winner_score 
+------+------------+------------------------------------------+---+----------+----------+----------+--------------
+    1 |     123882 | pastillas goji + ginger                  | 1 | 0.999493 | 0.735336 | VERIFIED |     0.998999
+    2 |     123933 | michi horus ar cafe claro con rayas      | 1 | 0.999493 | 0.777289 | VERIFIED |     0.998999
+    3 |     124029 | mascarilla carbonatada aclaradora        | 1 | 0.999493 | 0.781625 | VERIFIED |     0.998999
+    4 |     124074 | bolibarber                               | 1 | 0.999493 | 0.806678 | VERIFIED |     0.998999
+    5 |     124083 | serum anti edad                          | 1 | 0.999493 |      0.7 | VERIFIED |     0.998999
+    6 |     124311 | manito rascadora de espalda de colores   | 1 | 0.999493 |   0.8635 | VERIFIED |     0.998999
+    7 |     124370 | figura coleccionable muñeco venom medida | 1 | 0.999493 | 0.751818 | VERIFIED |     0.998999
+    8 |     124376 | sombrilla para niños de diseños con pito | 1 | 0.999493 |      0.7 | VERIFIED |     0.998999
+    9 |     124529 | clip invisible para el cabello x 2       | 1 | 0.999493 | 0.732882 | VERIFIED |     0.998999
+   10 |     124597 | mokuru juego de mesa azul spinner        | 1 | 0.999493 | 0.707692 | VERIFIED |     0.998999
+   11 |     124793 | tratamiento lisos perfectos              | 1 | 0.999493 |  0.74392 | VERIFIED |     0.998999
+   12 |     124794 | sh cubre canas s angeles obsequio        | 1 | 0.999493 | 0.772532 | VERIFIED |     0.998999
+   13 |     124885 | l ouis feromonas hombre                  | 1 | 0.999493 | 0.772532 | VERIFIED |     0.998999
+   14 |     124918 | orinal embudo silicona morado            | 1 | 0.999493 | 0.714286 | VERIFIED |     0.998999
+   15 |     124993 | kit proteccion tipo panal                | 1 | 0.999493 |   0.8752 | VERIFIED |     0.998999
+   16 |     125033 | anillo círculos colores                  | 1 | 0.999493 | 0.729114 | VERIFIED |     0.998999
+   17 |     125157 | cable v8 magnetico                       | 1 | 0.999493 | 0.833333 | VERIFIED |     0.998999
+   18 |     125213 | soporte adhesivo pared multiusos 1 ud    | 1 | 0.999493 | 0.748744 | VERIFIED |     0.998999
+   19 |     125409 | nails repailing                          | 1 | 0.999493 | 0.828571 | VERIFIED |     0.998999
+   20 |     125448 | jabón de glicerina natural carbón activo | 1 | 0.999493 | 0.822222 | VERIFIED |     0.998999
+   21 |     125457 | tratamiento para cejas y pestañas        | 1 | 0.999493 | 0.733333 | VERIFIED |     0.998999
+   22 |     125475 | rd                                       | 1 | 0.999493 | 0.726776 | VERIFIED |     0.998999
+   23 |     126340 | mascara momo                             | 1 | 0.999493 | 0.744802 | VERIFIED |     0.998999
+   24 |     126481 | no 5510g olev bulldog francés black days | 1 | 0.999493 | 0.835897 | VERIFIED |     0.998999
+   25 |     126578 | spray bucal para mascotas                | 1 | 0.999493 | 0.713877 | VERIFIED |     0.998999
+   26 |     126691 | cardiotens plus                          | 1 | 0.999493 |     0.75 | VERIFIED |     0.998999
+   27 |     126726 | potencializador alphamen x 30 tab        | 1 | 0.999493 | 0.741176 | VERIFIED |     0.998999
+   28 |     126929 | broches navideños                        | 1 | 0.999493 | 0.785714 | VERIFIED |     0.998999
+   29 |     127107 | ángel macramé hecho a mano para navidad  | 1 | 0.999493 |      0.9 | VERIFIED |     0.998999
+   30 |     127111 | cosmeticos                               | 1 | 0.999493 |      0.8 | VERIFIED |     0.998999
+   31 |     127179 | adorno para carro mano dedo enmovimiento | 1 | 0.999493 | 0.724743 | VERIFIED |     0.998999
+   32 |     127236 | spray eliminación de lipomas             | 1 | 0.999493 | 0.856938 | VERIFIED |     0.998999
+   33 |     127327 | rexaca el fin del guayabo                | 1 | 0.999493 | 0.840348 | VERIFIED |     0.998999
+   34 |     127429 | zarcillos topo                           | 1 | 0.999493 | 0.711111 | VERIFIED |     0.998999
+   35 |     127451 | honey bee pomada                         | 1 | 0.999493 |    0.775 | VERIFIED |     0.998999
+   36 |     127480 | gafas madrid ed limitada                 | 1 | 0.999493 | 0.812265 | VERIFIED |     0.998999
+   37 |     127482 | agarradera para bolsas                   | 1 | 0.999493 |     0.75 | VERIFIED |     0.998999
+   38 |     127533 | descontaminador de cristales atomax      | 1 | 0.999493 | 0.733289 | VERIFIED |     0.998999
+   39 |     127535 | cera hidrofóbica                         | 1 | 0.999493 | 0.833333 | VERIFIED |     0.998999
+   40 |     127550 | juguete mini cuchillo navaja 3d viral    | 1 | 0.999493 | 0.749164 | VERIFIED |     0.998999
+   41 |     127609 | tono a tono plata                        | 1 | 0.999493 | 0.709302 | VERIFIED |     0.998999
+   42 |     127615 | bioaqua tonico facial hinojo de marino   | 1 | 0.999493 | 0.726817 | VERIFIED |     0.998999
+   43 |     127662 | feromonas woman                          | 1 | 0.999493 | 0.724656 | VERIFIED |     0.998999
+   44 |     127813 | producto nuevo kit de reloj master       | 1 | 0.999493 | 0.780976 | VERIFIED |     0.998999
+   45 |     127883 | cera quita rayones d                     | 1 | 0.999493 | 0.718398 | VERIFIED |     0.998999
+   46 |     128013 | sombrero de ala grande lazo ondulado     | 1 | 0.999493 |     0.76 | VERIFIED |     0.998999
+   47 |     128023 | sombrero de ala grande lazo estampado 2  | 1 | 0.999493 |     0.76 | VERIFIED |     0.998999
+   48 |     128150 | crema reductora                          | 1 | 0.999493 | 0.781421 | VERIFIED |     0.998999
+   49 |     128304 | maxman gel para hombre                   | 1 | 0.999493 | 0.733333 | VERIFIED |     0.998999
+   50 |     128382 | reloj dije                               | 1 | 0.999493 |     0.75 | VERIFIED |     0.998999
+(50 rows)
+
+ candidatos |          md5_candidatos          |           md5_estados            
+------------+----------------------------------+----------------------------------
+      13427 | 59e370ddf0f98899158d89d02bc5e1b2 | e823e532cfab64ccb312882f8362a9e7
+(1 row)
+

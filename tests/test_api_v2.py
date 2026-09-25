@@ -25,7 +25,10 @@ from django.contrib.auth import get_user_model
 from django.db import connection
 from rest_framework.test import APITestCase
 
-from saturation_engine.models import CandidatePair, ClusterMembershipV2, ClusterV2, PairLabel, Product, WinnerV2
+from saturation_engine.models import (
+    CandidatePair, ClusterMembershipV2, ClusterV2, ImageHash, PairDecision, PairLabel, Product, ProductImage,
+    WinnerV2,
+)
 from saturation_engine.models.warehouse import Supplier
 from tests.optional_tables import ad_hoc_table, tables_hidden
 
@@ -223,6 +226,9 @@ class OverviewV2Tests(V2Base):
         assert d["tiers"]["LOW"] == 1 and d["tiers"]["UNIQUE"] == 1 and d["tiers"]["MEDIUM"] == 1
         assert d["winners"]["by_status"] == {"UNVERIFIED": 0, "PENDING": 1, "VERIFIED": 1, "REJECTED": 1}
         assert d["winners"]["candidates"] == 2
+        # H-151: a winner is a candidate; the F9 row (REJECTED) is a scored cluster, not a winner
+        assert d["winners"]["candidates_by_status"] == {"UNVERIFIED": 0, "PENDING": 1, "VERIFIED": 1, "REJECTED": 0}
+        assert {x["dominio_uso"]: x["n_winners"] for x in d["dominios"]} == {"mascotas": 2, "audio_video": 0}
         assert d["products"]["total"] == 8 and d["products"]["sellable"] == 8
         assert d["suppliers"]["with_sellable"] == 6
 
@@ -310,6 +316,29 @@ class WinnersV2Tests(V2Base):
         assert self.ids("/api/v2/winners/?min_p=0.8") == [self.c_fountain.pk]
         assert self.ids("/api/v2/winners/?candidate=1") == [self.c_brush.pk, self.c_fountain.pk]
         assert self.ids("/api/v2/winners/?build=demo") == [self.demo.pk]
+
+    def test_search_is_word_order_insensitive(self):
+        # H-154: every word must match, in any order (it used to be one icontains on the phrase)
+        assert self.ids("/api/v2/winners/?q=vapor%20cepillo") == [self.c_brush.pk]
+        assert self.ids("/api/v2/winners/?q=cepillo%20vapor") == [self.c_brush.pk]
+        assert self.ids("/api/v2/winners/?q=mascotas%20vapor%20cepillo") == [self.c_brush.pk]
+        assert self.ids("/api/v2/winners/?q=f9%20AUDIFONOS") == [self.c_f9.pk]  # folded title_core per word
+        assert self.ids("/api/v2/winners/?q=cepillo%20audifonos") == []
+
+    def test_verified_suppliers_fall_back_to_the_verification_log(self):
+        # H-154: ClusterV2.n_suppliers_verified is NULL in almost every cluster of cv2.1
+        WinnerV2.objects.filter(pk=self.w_brush.pk).update(verification_log=[
+            {"step": "recount", "n_suppliers": 2},
+            {"step": "result", "status": "VERIFIED", "n_suppliers_verified": 2},
+        ])
+        WinnerV2.objects.filter(pk=self.w_fountain.pk).update(verification_log=[{"step": "result", "status": "PENDING"}])
+        cards = {c["cluster_id"]: c for c in self.client.get("/api/v2/winners/").json()["results"]}
+        assert cards[self.c_brush.pk]["n_suppliers_verified"] == 2
+        assert cards[self.c_fountain.pk]["n_suppliers_verified"] is None
+        d = self.client.get(f"/api/v2/clusters/{self.c_brush.pk}/").json()
+        assert d["n_suppliers_verified"] == 2 and d["winner_detail"]["verification_status"] == "VERIFIED"
+        ClusterV2.objects.filter(pk=self.c_brush.pk).update(n_suppliers_verified=3)  # the clusterizer's value wins
+        assert self.client.get(f"/api/v2/clusters/{self.c_brush.pk}/").json()["n_suppliers_verified"] == 3
 
     def test_ordering(self):
         assert self.ids("/api/v2/winners/?ordering=p_low") == [self.c_fountain.pk, self.c_brush.pk, self.c_f9.pk]
@@ -426,6 +455,28 @@ class FamiliesV2Tests(V2Base):
         assert [f["canonical_title"] for f in d["results"]] == ["Accesorios para mascotas", "Audífonos"]
         assert self.client.get("/api/v2/families/?ordering=nope").status_code == 400
 
+    def test_search_words_in_any_order(self):
+        ids = lambda q: [f["cluster_id"] for f in self.client.get(f"/api/v2/families/?q={q}").json()["results"]]
+        assert ids("agua%20fuente") == ids("fuente%20agua") == [self.fam_pets.pk]
+        assert ids("f9%20audifonos") == [self.fam_audio.pk]
+        assert ids("fuente%20audifonos") == []
+
+    def test_candidates_first_and_winners_ordering_counts_candidates(self):
+        # H-151: a family whose only scored child is not a candidate has 0 winners
+        extra = mk_product(30, self.s[0], "Fuente grande", "fuente grande")
+        fam = mk_cluster(ClusterV2.LEVEL_FAMILY, "Fuentes", [extra])
+        c = mk_cluster(ClusterV2.LEVEL_PRODUCT, "Fuente grande", [extra], parent=fam)
+        mk_winner(c, "PENDING", 0.2, 0.9, None, candidate=False)
+        d = self.client.get("/api/v2/families/?ordering=winners").json()
+        assert [f["cluster_id"] for f in d["results"]][0] == self.fam_pets.pk
+        by_id = {f["cluster_id"]: f for f in d["results"]}
+        assert by_id[fam.pk]["winners_inside"] == 1 and by_id[fam.pk]["candidates_inside"] == 0
+        # inside a family, candidates come first by rank even when a non-candidate scores higher
+        WinnerV2.objects.filter(pk=self.w_brush.pk).update(rank=2, winner_score=0.1)
+        WinnerV2.objects.filter(pk=self.w_fountain.pk).update(rank=1)
+        pets = next(f for f in self.client.get("/api/v2/families/").json()["results"] if f["cluster_id"] == self.fam_pets.pk)
+        assert [k["cluster_id"] for k in pets["children"]] == [self.c_fountain.pk, self.c_brush.pk]
+
 
 # ── review ────────────────────────────────────────────────────────────────────
 @pytest.mark.django_db
@@ -434,6 +485,10 @@ class ReviewPairsTests(V2Base):
         r = self.client.get(f"/api/v2/review/pairs/?{qs}")
         assert r.status_code == 200, r.content
         return r.json()
+
+    @staticmethod
+    def outside(d):
+        return [p for p in d["pairs"] if p["context"]["relation"] == "outside_neighbor"]
 
     def test_fallback_title_core_when_candidate_pairs_missing(self):
         with tables_hidden(*OPTIONAL_TABLES):
@@ -486,18 +541,93 @@ class ReviewPairsTests(V2Base):
         assert d["source"] == "candidate_pairs" and {p["key"] for p in d["pairs"]} == {"1-2", "3-7"}
 
     def test_winners_strategy_with_candidate_pairs(self):
-        create_candidate_pairs([(1, 8, 0.93, 0.8), (3, 7, 0.99, 1.0), (1, 2, 0.97, 0.9), (4, 8, 0.2, 0.1)])
+        # H-150/H-151: only candidate winners (brush rank 1, fountain rank 2); the F9 cluster
+        # (REJECTED, not a candidate) no longer feeds the queue.
+        create_candidate_pairs([(1, 8, 0.93, 0.8), (3, 7, 0.99, 1.0), (1, 2, 0.97, 0.9), (4, 8, 0.95, 0.9),
+                                (3, 5, 0.50, 0.3)])
         self.enterContext(pair_judgments([(3, 7, True, 0.8, "SAME")]))
         d = self.get("strategy=winners&limit=10")
-        assert d["source"] == "candidate_pairs"
+        assert d["source"] == "candidate_pairs" and d["fallback"] is False
+        assert d["winners"] == {"include_judged": False, "excluded_generic_products": 0}
+        keys = [p["key"] for p in d["pairs"]]
+        # 3-7 has a confident judge verdict (H-152), 3-5 is below the D-041 edges, 4-8 only
+        # touches a non-candidate cluster.
+        assert keys == ["1-8", "1-2"]
+        out = d["pairs"][0]["context"]
+        assert out["relation"] == "outside_neighbor" and out["winner_cluster_id"] == self.c_brush.pk
+        assert out["winner_rank"] == 1 and out["winner_is_candidate"] is True
+        assert d["pairs"][1]["context"]["relation"] == "intra_cluster"
+
+        d = self.get("strategy=winners&limit=10&include_judged=1")
         by_key = {p["key"]: p for p in d["pairs"]}
-        # outside neighbours of winner members (1→8, 3→7, 4→8), then the intra-cluster pairs
-        assert by_key["3-7"]["context"]["relation"] == "outside_neighbor"
+        assert d["winners"]["include_judged"] is True
+        assert [k for k in by_key if by_key[k]["context"]["relation"] == "outside_neighbor"] == ["1-8", "3-7"]
         assert by_key["3-7"]["context"]["winner_cluster_id"] == self.c_fountain.pk
+        assert by_key["3-7"]["context"]["winner_rank"] == 2
         assert by_key["3-7"]["judgments"][0]["relation"] == "SAME"
-        assert by_key["1-2"]["context"]["relation"] == "intra_cluster"
-        assert {"4-5", "4-6", "5-6"} <= set(by_key)
-        assert d["pairs"][0]["key"] == "3-7"  # strongest outside link first
+
+    def test_winners_queue_unsure_or_weak_verdicts_stay(self):
+        create_candidate_pairs([(3, 7, 0.99, 1.0)])
+        self.enterContext(pair_judgments([(3, 7, True, 0.95, "UNSURE")]))
+        assert [p["key"] for p in self.outside(self.get("strategy=winners"))] == ["3-7"]
+
+    def test_winners_queue_orders_by_candidate_rank_then_judge_priority(self):
+        """With ``pair_decisions`` for the build: pending bands only, rank first, then priority and fused."""
+        create_candidate_pairs([(1, 8, 0.90, 0.8), (2, 8, 0.85, 0.8), (3, 7, 0.99, 1.0), (1, 4, 0.99, 0.9),
+                                (3, 4, 0.88, 0.7)])
+        rows = [  # (a, b, band, band_initial, judge_priority, fused)
+            (1, 8, "GRAY", "GRAY", "b", 0.95),
+            (2, 8, "GRAY", "GRAY", "a", 0.70),
+            (3, 7, "ACCEPT", "ACCEPT", None, 0.99),   # accepted but not merged
+            (1, 4, "REJECT", "REJECT", None, 0.99),   # rejected by the bands: not pending
+            (3, 4, "GRAY", "GRAY", "a", 0.80),
+        ]
+        PairDecision.objects.bulk_create([
+            PairDecision(pid_a=a, pid_b=b, band=band, band_initial=bi, reason="GRAY_VISUAL", judge_priority=jp,
+                         fused=fz, build_version=BUILD)
+            for a, b, band, bi, jp, fz in rows
+        ])
+        d = self.get("strategy=winners&limit=10")
+        assert d["source"] == "pair_decisions" and d["fallback"] is False
+        outside = [p for p in d["pairs"] if p["context"]["relation"] == "outside_neighbor"]
+        # rank 1 (brush: 2-8 priority a before 1-8 priority b), then rank 2 (fountain: a/0.80 before ACCEPT)
+        assert [p["key"] for p in outside] == ["2-8", "1-8", "3-4", "3-7"]
+        assert outside[0]["context"]["judge_priority"] == "a" and outside[0]["context"]["band"] == "GRAY"
+        assert outside[3]["context"]["band"] == "ACCEPT" and outside[3]["origin"] == "pair_decisions:winner_neighbor"
+        assert "1-4" not in {p["key"] for p in d["pairs"]}
+
+    def test_winners_queue_skips_placeholder_main_images(self):
+        """H-152: Dropi's PRIVADO.png banner, a tiny file and a pHash shared by unrelated products."""
+        create_candidate_pairs([(1, 8, 0.93, 0.8), (3, 7, 0.99, 1.0), (2, 6, 0.96, 0.9)])
+        Product.objects.filter(product_id=8).update(url_image_s3="https://cdn.example/8/1749822803PRIVADO.png")
+        d = self.get("strategy=winners")
+        assert "1-8" not in {p["key"] for p in d["pairs"]} and "3-7" in {p["key"] for p in d["pairs"]}
+        assert d["winners"]["excluded_generic_products"] == 1
+
+        # a banner re-uploaded by 6 products with unrelated titles (the main photo of #7)
+        titles = ["Diversi Store RN", "Nb clic y compra", "AW UPC", "Priv Naturvital", "Cielo x 3", "Matelus"]
+        extra = [mk_product(700 + i, self.s[i % 6], t, t.lower()) for i, t in enumerate(titles)]
+        for prod in [self.P[7], *extra]:
+            img = ProductImage.objects.create(product=prod, url=f"https://cdn.example/{prod.pk}/banner.png",
+                                              position=0, is_main=True)
+            ImageHash.objects.create(image=img, product=prod, phash="d3700a4c2d9d96fa", bytes=89559)
+        # the tiny file: main photo of #2 is 900 bytes
+        img = ProductImage.objects.create(product=self.P[2], url="https://cdn.example/2/x.png", position=0,
+                                          is_main=True)
+        ImageHash.objects.create(image=img, product=self.P[2], phash="0123456789abcdef", bytes=900)
+        d = self.get("strategy=winners")
+        assert d["pairs"] == [] and d["winners"]["excluded_generic_products"] == 3
+
+    def test_winners_queue_keeps_coherent_shared_photo(self):
+        """A viral item sold by many suppliers with the same photo is not a placeholder."""
+        create_candidate_pairs([(3, 7, 0.99, 1.0)])
+        for i in range(6):
+            prod = self.P[7] if i == 0 else mk_product(720 + i, self.s[i], f"Fuente de agua mascotas {i}",
+                                                       "fuente de agua para mascotas")
+            img = ProductImage.objects.create(product=prod, url=f"https://cdn.example/{prod.pk}/f.jpg", position=0,
+                                              is_main=True)
+            ImageHash.objects.create(image=img, product=prod, phash="ffff0000ffff0000", bytes=50000)
+        assert [p["key"] for p in self.outside(self.get("strategy=winners"))] == ["3-7"]
 
     def test_winners_strategy_without_candidate_pairs(self):
         with tables_hidden(*OPTIONAL_TABLES):
@@ -522,10 +652,31 @@ class ReviewPairsTests(V2Base):
 
     def test_winners_intra_pairs_skip_inactive_members(self):
         # H-126: P[6] was deactivated after clustering; its intra-cluster pairs must not be queued
+        WinnerV2.objects.filter(pk=self.w_f9.pk).update(is_candidate=True, rank=3)
         Product.objects.filter(product_id=6).update(is_active=False)
         d = self.get("strategy=winners&limit=20")
         keys = {p["key"] for p in d["pairs"] if p["context"]["relation"] == "intra_cluster"}
         assert "4-5" in keys and not any("6" in k.split("-") for k in keys)
+
+    def test_review_indexes_from_migration_0019(self):
+        with connection.cursor() as cur:
+            cur.execute(
+                "SELECT indexname FROM pg_indexes WHERE indexname IN "
+                "('winners_v2_cand_rank_idx', 'pair_dec_pend_a_idx', 'pair_dec_pend_b_idx')"
+            )
+            assert {r[0] for r in cur.fetchall()} == {
+                "winners_v2_cand_rank_idx", "pair_dec_pend_a_idx", "pair_dec_pend_b_idx"}
+
+    def test_fetch_dicts_without_jit(self):
+        from saturation_engine.views.v2.common import fetch_dicts
+
+        assert fetch_dicts("SELECT current_setting('jit') AS jit", jit=False) == [{"jit": "off"}]
+
+    def test_winners_queue_ignores_non_candidates(self):
+        # H-151: a WinnerV2 row that is not a candidate is a scored cluster, not a winner
+        WinnerV2.objects.filter(is_candidate=True).update(is_candidate=False, rank=None)
+        d = self.get("strategy=winners")
+        assert d["pairs"] == [] and d["note"] == "No hay ganadores candidatos en el build seleccionado."
 
 
 @pytest.mark.django_db

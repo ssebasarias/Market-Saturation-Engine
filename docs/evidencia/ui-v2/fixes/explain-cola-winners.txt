@@ -1,0 +1,107 @@
+# EXPLAIN (ANALYZE) de las dos consultas de la cola winners (limit=5) en cv2.1, con jit = off, 2026-09-25 04:19
+# 1) vecinos fuera del clúster (pair_decisions, bandas GRAY/ACCEPT)  2) pares dentro de candidatos de 2 proveedores
+# Parámetros ya interpolados por Django (CaptureQueriesContext); la lista skip incluye los pares juzgados con confianza >= 0.8.
+                                                                                                             QUERY PLAN                                                                                                             
+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ Limit (actual time=12.629..12.637 rows=25 loops=1)
+   ->  Incremental Sort (actual time=12.628..12.633 rows=25 loops=1)
+         Sort Key: w.rank, "*SELECT* 1".judge_priority, "*SELECT* 1".fused DESC NULLS LAST, "*SELECT* 1".pid_a, "*SELECT* 1".pid_b
+         Presorted Key: w.rank
+         Full-sort Groups: 1  Sort Method: quicksort  Average Memory: 28kB  Peak Memory: 28kB
+         ->  Nested Loop Left Join (actual time=4.124..12.539 rows=26 loops=1)
+               Filter: (mo.cluster_id IS DISTINCT FROM w.cluster_id)
+               ->  Nested Loop Anti Join (actual time=4.100..12.285 rows=26 loops=1)
+                     Join Filter: ((l.pid_a = LEAST("*SELECT* 1".pid_a, "*SELECT* 1".pid_b)) AND (l.pid_b = GREATEST("*SELECT* 1".pid_a, "*SELECT* 1".pid_b)))
+                     ->  Nested Loop (actual time=4.077..12.241 rows=26 loops=1)
+                           Join Filter: (pm.supplier_id IS DISTINCT FROM po.supplier_id)
+                           ->  Nested Loop (actual time=4.057..11.944 rows=26 loops=1)
+                                 ->  Nested Loop (actual time=4.036..11.433 rows=26 loops=1)
+                                       ->  Nested Loop (actual time=0.064..6.551 rows=520 loops=1)
+                                             Join Filter: (c.cluster_id = w.cluster_id)
+                                             ->  Nested Loop (actual time=0.044..3.716 rows=520 loops=1)
+                                                   ->  Index Scan using winners_v2_cand_rank_idx on winners_v2 w (actual time=0.015..0.957 rows=490 loops=1)
+                                                         Index Cond: ((build_version)::text = 'cv2.1'::text)
+                                                   ->  Index Scan using cluster_membership_v2_cluster_id_4eb5c7e6 on cluster_membership_v2 m (actual time=0.005..0.005 rows=1 loops=490)
+                                                         Index Cond: (cluster_id = w.cluster_id)
+                                                         Filter: ((level)::text = 'PRODUCT'::text)
+                                             ->  Index Scan using clusters_v2_pkey on clusters_v2 c (actual time=0.005..0.005 rows=1 loops=520)
+                                                   Index Cond: (cluster_id = m.cluster_id)
+                                                   Filter: ((build_version)::text = 'cv2.1'::text)
+                                       ->  Append (actual time=0.009..0.009 rows=0 loops=520)
+                                             ->  Subquery Scan on "*SELECT* 1" (actual time=0.004..0.004 rows=0 loops=520)
+                                                   Filter: (NOT (ANY ((LEAST("*SELECT* 1".pid_a, "*SELECT* 1".pid_b) = (hashed SubPlan 1).col1) AND (GREATEST("*SELECT* 1".pid_a, "*SELECT* 1".pid_b) = (hashed SubPlan 1).col2))))
+                                                   ->  Index Scan using pair_dec_pend_a_idx on pair_decisions d (actual time=0.004..0.004 rows=0 loops=520)
+                                                         Index Cond: ((pid_a = m.product_id) AND ((build_version)::text = 'cv2.1'::text))
+                                                   SubPlan 1
+                                                     ->  Function Scan on s (actual time=0.047..0.068 rows=340 loops=2)
+                                             ->  Subquery Scan on "*SELECT* 2" (actual time=0.004..0.004 rows=0 loops=519)
+                                                   Filter: (NOT (ANY ((LEAST("*SELECT* 2".pid_a, "*SELECT* 2".pid_b) = (hashed SubPlan 1).col1) AND (GREATEST("*SELECT* 2".pid_a, "*SELECT* 2".pid_b) = (hashed SubPlan 1).col2))))
+                                                   ->  Index Scan using pair_dec_pend_b_idx on pair_decisions d_1 (actual time=0.004..0.004 rows=0 loops=519)
+                                                         Index Cond: ((pid_b = m.product_id) AND ((build_version)::text = 'cv2.1'::text))
+                                 ->  Memoize (actual time=0.019..0.019 rows=1 loops=26)
+                                       Cache Key: "*SELECT* 1".other
+                                       Cache Mode: logical
+                                       Hits: 1  Misses: 25  Evictions: 0  Overflows: 0  Memory Usage: 3kB
+                                       ->  Index Scan using products_product_c3fbc6_idx on products po (actual time=0.017..0.017 rows=1 loops=25)
+                                             Index Cond: (product_id = "*SELECT* 1".other)
+                                             Filter: (is_active AND ((listing_kind)::text = 'PRODUCT'::text))
+                           ->  Index Scan using products_product_c3fbc6_idx on products pm (actual time=0.010..0.010 rows=1 loops=26)
+                                 Index Cond: (product_id = m.product_id)
+                                 Filter: (is_active AND ((listing_kind)::text = 'PRODUCT'::text))
+                     ->  Materialize (actual time=0.001..0.001 rows=0 loops=26)
+                           ->  Seq Scan on pair_labels l (actual time=0.010..0.011 rows=0 loops=1)
+                                 Filter: ((source)::text = 'HUMAN'::text)
+               ->  Index Scan using cmv2_product_level_build_uniq on cluster_membership_v2 mo (actual time=0.008..0.008 rows=1 loops=26)
+                     Index Cond: ((product_id = "*SELECT* 1".other) AND ((level)::text = 'PRODUCT'::text) AND ((build_version)::text = 'cv2.1'::text))
+ Planning Time: 11.403 ms
+ Execution Time: 13.039 ms
+(52 rows)
+
+                                                                                                                 QUERY PLAN                                                                                                                 
+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ Limit (actual time=8.395..8.400 rows=25 loops=1)
+   ->  Incremental Sort (actual time=8.393..8.397 rows=25 loops=1)
+         Sort Key: w.rank, d.fused NULLS FIRST, (LEAST(m.product_id, m2.product_id)), (GREATEST(m.product_id, m2.product_id))
+         Presorted Key: w.rank
+         Full-sort Groups: 1  Sort Method: quicksort  Average Memory: 30kB  Peak Memory: 30kB
+         ->  Nested Loop Anti Join (actual time=7.531..8.346 rows=40 loops=1)
+               Join Filter: ((l.pid_a = LEAST(m.product_id, m2.product_id)) AND (l.pid_b = GREATEST(m.product_id, m2.product_id)))
+               ->  Nested Loop Left Join (actual time=7.517..8.324 rows=40 loops=1)
+                     ->  Nested Loop (actual time=7.501..8.146 rows=40 loops=1)
+                           Join Filter: (pm.supplier_id <> p2.supplier_id)
+                           Rows Removed by Join Filter: 38
+                           ->  Nested Loop (actual time=7.487..8.002 rows=78 loops=1)
+                                 ->  Nested Loop (actual time=7.474..7.855 rows=78 loops=1)
+                                       Join Filter: ((m2.product_id > m.product_id) AND (NOT (ANY ((LEAST(m.product_id, m2.product_id) = (hashed SubPlan 1).col1) AND (GREATEST(m.product_id, m2.product_id) = (hashed SubPlan 1).col2)))))
+                                       Rows Removed by Join Filter: 134
+                                       ->  Nested Loop (actual time=7.334..7.627 rows=55 loops=1)
+                                             Join Filter: (c.cluster_id = w.cluster_id)
+                                             ->  Nested Loop (actual time=7.317..7.515 rows=55 loops=1)
+                                                   ->  Index Scan using winners_v2_cand_rank_idx on winners_v2 w (actual time=7.288..7.389 rows=23 loops=1)
+                                                         Index Cond: ((build_version)::text = 'cv2.1'::text)
+                                                         Filter: (n_suppliers >= 2)
+                                                         Rows Removed by Filter: 9672
+                                                   ->  Index Scan using cmv2_cluster_level_idx on cluster_membership_v2 m (actual time=0.004..0.005 rows=2 loops=23)
+                                                         Index Cond: ((cluster_id = w.cluster_id) AND ((level)::text = 'PRODUCT'::text))
+                                             ->  Index Scan using clusters_v2_pkey on clusters_v2 c (actual time=0.002..0.002 rows=1 loops=55)
+                                                   Index Cond: (cluster_id = m.cluster_id)
+                                                   Filter: ((build_version)::text = 'cv2.1'::text)
+                                       ->  Index Scan using cmv2_cluster_level_idx on cluster_membership_v2 m2 (actual time=0.001..0.001 rows=4 loops=55)
+                                             Index Cond: ((cluster_id = c.cluster_id) AND ((level)::text = 'PRODUCT'::text))
+                                       SubPlan 1
+                                         ->  Function Scan on s (actual time=0.056..0.072 rows=340 loops=1)
+                                 ->  Index Scan using products_product_c3fbc6_idx on products pm (actual time=0.002..0.002 rows=1 loops=78)
+                                       Index Cond: (product_id = m.product_id)
+                                       Filter: ((supplier_id IS NOT NULL) AND is_active AND ((listing_kind)::text = 'PRODUCT'::text))
+                           ->  Index Scan using products_product_c3fbc6_idx on products p2 (actual time=0.002..0.002 rows=1 loops=78)
+                                 Index Cond: (product_id = m2.product_id)
+                                 Filter: ((supplier_id IS NOT NULL) AND is_active AND ((listing_kind)::text = 'PRODUCT'::text))
+                     ->  Index Scan using pair_decisions_pair_build_uniq on pair_decisions d (actual time=0.004..0.004 rows=1 loops=40)
+                           Index Cond: ((pid_a = LEAST(m.product_id, m2.product_id)) AND (pid_b = GREATEST(m.product_id, m2.product_id)) AND ((build_version)::text = 'cv2.1'::text))
+               ->  Materialize (actual time=0.000..0.000 rows=0 loops=40)
+                     ->  Seq Scan on pair_labels l (actual time=0.009..0.009 rows=0 loops=1)
+                           Filter: ((source)::text = 'HUMAN'::text)
+ Planning Time: 16.426 ms
+ Execution Time: 8.553 ms
+(44 rows)
+

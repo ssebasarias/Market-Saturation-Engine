@@ -3,8 +3,8 @@ import { useEffect, useState } from 'react'
 import { X, Users, Gavel, Link2, ListTree, ChevronRight } from 'lucide-react'
 import { fetchClusterV2 } from '../../api.js'
 import {
-  Img, PBar, StatusBadge, TierBadge, JOIN_LABEL, LABEL_SHORT, dominioLabel, fmtN, marginPct, money, num,
-  pct, priceRange,
+  CandidateBadge, Img, PBar, STATUS_LABEL, StatusBadge, TierBadge, JOIN_LABEL, LABEL_SHORT, dominioLabel, fmtN,
+  marginPct, money, num, pct, plural, priceRange, showStatus,
 } from './shared.jsx'
 
 const Stat = ({ k, v, sub }) => (
@@ -62,6 +62,12 @@ export default function ClusterDrawer({ clusterId, onClose }) {
   if (!clusterId) return null
   const w = d?.winner_detail
   const ev = d?.evidence
+  // Suppliers card: the stored verification status of the winner row (H-154), not the clusterizer's
+  // n_suppliers_verified, which is NULL in almost every cluster.
+  const verifiedSub = !d ? null : w
+    ? `${STATUS_LABEL[w.verification_status] || w.verification_status}${
+      d.n_suppliers_verified != null && d.n_suppliers_verified !== d.n_suppliers ? ` · ${fmtN(d.n_suppliers_verified)} tras verificar` : ''}`
+    : d.n_suppliers_verified != null ? `${fmtN(d.n_suppliers_verified)} verificados` : null
 
   return (
     <div className="v2-overlay" onClick={onClose}>
@@ -77,8 +83,9 @@ export default function ClusterDrawer({ clusterId, onClose }) {
                 <div className="v2-eyebrow">{d.level === 'FAMILY' ? 'Familia' : 'Producto'} #{d.cluster_id} · build {d.build_version}</div>
                 <h2>{d.canonical_title || 'Sin título'}</h2>
                 <div className="chips">
+                  {w?.is_candidate && <CandidateBadge rank={w.rank} />}
                   <TierBadge tier={d.competition_tier} />
-                  {w && <StatusBadge status={w.verification_status} />}
+                  {showStatus(w, d.n_suppliers) && <StatusBadge status={w.verification_status} />}
                   {d.dominio_uso && <span className="chip">{dominioLabel(d.dominio_uso)}</span>}
                   {(d.concept_name || d.concept_key) && <span className="chip">{d.concept_name || d.concept_key}</span>}
                 </div>
@@ -91,10 +98,10 @@ export default function ClusterDrawer({ clusterId, onClose }) {
             </div>
 
             <div className="v2-stats">
-              <Stat k="Proveedores" v={fmtN(d.n_suppliers)} sub={d.n_suppliers_verified != null ? `${d.n_suppliers_verified} verificados` : 'sin verificar'} />
+              <Stat k="Proveedores" v={fmtN(d.n_suppliers)} sub={verifiedSub} />
               <Stat k="Listados" v={fmtN(d.n_listings)} />
               <Stat k="Precio" v={priceRange(d.price_min, d.price_max)} sub={d.price_median != null ? `mediana ${money(d.price_median)}` : null} />
-              {w && <Stat k="Puntaje" v={num(w.winner_score)} sub={w.rank ? `rank #${w.rank}` : 'sin rank'} />}
+              {w && <Stat k="Puntaje" v={num(w.winner_score, 3)} sub={w.is_candidate && w.rank ? `candidato #${fmtN(w.rank)}` : 'no candidato'} />}
               {w && <Stat k="Margen est." v={marginPct(w.margin_est)} />}
               {d.coherence_mean != null && <Stat k="Coherencia" v={num(d.coherence_mean)} sub={`mín ${num(d.coherence_min)}`} />}
             </div>
@@ -109,8 +116,9 @@ export default function ClusterDrawer({ clusterId, onClose }) {
                       <Img src={c.image} className="v2-thumb" />
                       <span className="v2-row-title">{c.canonical_title}</span>
                       <TierBadge tier={c.competition_tier} />
-                      <span className="v2-muted">{c.n_suppliers} prov.</span>
-                      {c.winner && <StatusBadge status={c.winner.verification_status} />}
+                      <span className="v2-muted">{fmtN(c.n_suppliers)} prov.</span>
+                      {c.winner?.is_candidate && <CandidateBadge rank={c.winner.rank} />}
+                      {showStatus(c.winner, c.n_suppliers) && <StatusBadge status={c.winner.verification_status} />}
                       <ChevronRight size={14} />
                     </button>
                   ))}
@@ -119,7 +127,7 @@ export default function ClusterDrawer({ clusterId, onClose }) {
             )}
 
             <section className="v2-sec">
-              <h4><Users size={14} />Listados ({d.n_members}{d.members.length < d.n_members ? `, ${d.members.length} mostrados` : ''})</h4>
+              <h4><Users size={14} />Listados ({fmtN(d.n_members)}{d.members.length < d.n_members ? `, ${fmtN(d.members.length)} mostrados` : ''})</h4>
               <div className="v2-rows">
                 {d.members.map((m) => (
                   <div key={m.id} className="v2-row">
@@ -158,6 +166,8 @@ export default function ClusterDrawer({ clusterId, onClose }) {
               </section>
             )}
 
+            {/* A single-listing cluster has no pair of members: the block would only show its title (H-154). */}
+            {(d.n_members > 1 || ev.labels.length > 0 || ev.judgments.length > 0) && (
             <section className="v2-sec">
               <h4><Gavel size={14} />Evidencia entre miembros</h4>
               {!ev.available.candidate_pairs && !ev.available.pair_judgments && ev.labels.length === 0 && (
@@ -205,6 +215,7 @@ export default function ClusterDrawer({ clusterId, onClose }) {
                 <p className="v2-muted">Ningún par de miembros aparece en <code>candidate_pairs</code>.</p>
               )}
             </section>
+            )}
 
             {w && (
               <section className="v2-sec">

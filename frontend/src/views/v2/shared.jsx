@@ -1,11 +1,17 @@
 // Shared formatters, labels and small components for the v2 pages (Spanish UI).
 import { useEffect, useState } from 'react'
-import { ShieldCheck, ShieldAlert, ShieldQuestion, Clock, ImageOff } from 'lucide-react'
+import { ShieldCheck, ShieldAlert, ShieldQuestion, Clock, ImageOff, Trophy } from 'lucide-react'
 
+// Every number goes through es-CO (thousands "21.464", decimals "0,92") — H-154.
+const fixed = (d) => ({ minimumFractionDigits: d, maximumFractionDigits: d })
 export const money = (n) => (n == null ? '—' : '$' + Math.round(Number(n)).toLocaleString('es-CO'))
 export const fmtN = (n) => (n == null ? '—' : Number(n).toLocaleString('es-CO'))
-export const pct = (n, d = 0) => (n == null ? '—' : (Number(n) * 100).toFixed(d) + ' %')
-export const num = (n, d = 2) => (n == null ? '—' : Number(n).toFixed(d))
+export const pct = (n, d = 0) => (n == null ? '—' : (Number(n) * 100).toLocaleString('es-CO', fixed(d)) + ' %')
+// A value that is already a percentage (e.g. coverage_pct = 0.31 → "0,31 %").
+export const pctRaw = (n, d = 2) => (n == null ? '—' : Number(n).toLocaleString('es-CO', { maximumFractionDigits: d }) + ' %')
+export const num = (n, d = 2) => (n == null ? '—' : Number(n).toLocaleString('es-CO', fixed(d)))
+// "1 listado" / "3 listados" with the count formatted.
+export const plural = (n, one, many) => `${fmtN(n)} ${Number(n) === 1 ? one : many}`
 
 export const priceRange = (min, max) => {
   if (min == null && max == null) return '—'
@@ -81,6 +87,19 @@ export function StatusBadge({ status }) {
     </span>
   )
 }
+
+// A *winner* is a candidate (is_candidate); every other scored cluster only has a tier (H-151).
+export function CandidateBadge({ rank }) {
+  return (
+    <span className="v2-badge cand" title="Ganador candidato: seleccionado por la FDR bayesiana (P(S≤2) alta)">
+      <Trophy size={11} />candidato{rank != null && ` #${fmtN(rank)}`}
+    </span>
+  )
+}
+
+// Verification status only means something for a candidate or a cluster with ≤ 2 suppliers;
+// a cluster with 3+ suppliers is simply not eligible, so it shows its tier alone (H-151).
+export const showStatus = (winner, nSuppliers) => !!winner && (winner.is_candidate || (nSuppliers ?? 0) <= 2)
 
 export function Img({ src, alt = '', className = '', onClick }) {
   const [broken, setBroken] = useState(false)

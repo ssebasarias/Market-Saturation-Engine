@@ -1,6 +1,6 @@
 # Ganadores v2: saturación con incertidumbre explícita
 
-Fase 4 del plan v2 (`docs/bitacora/plan-v2.md`). Reemplaza el puntaje de ganadores v1, que según la auditoría §5 marcaba como candidato todo clúster de un listado, contaba listados en vez de proveedores y no expresaba incertidumbre ni verificación. El modelo de v2 cuenta **proveedores distintos activos con listados vendibles** en cada clúster PRODUCT. Con eso estima la probabilidad de que el número **real** de proveedores sea ≤ 2, teniendo en cuenta los errores del clustering y el muestreo. Luego ordena por una cota conservadora y asigna a cada clúster un estado de verificación.
+Fase 4 del plan v2 (`docs/bitacora/plan-v2.md`). Reemplaza el puntaje de ganadores v1, que según la auditoría §5 marcaba como candidato todo clúster de un listado, contaba listados en vez de proveedores y no expresaba incertidumbre ni verificación. El modelo de v2 cuenta **proveedores distintos activos con listados vendibles** en cada clúster PRODUCT. Con eso estima la probabilidad de que el número **real** de proveedores sea ≤ 2, teniendo en cuenta los errores del clustering y el muestreo. Luego ordena por esa probabilidad con bonificaciones acotadas (§5) y asigna a cada clúster un estado de verificación.
 
 - **Código:**
   - `saturation_engine/services/winners_v2/`: `stats.py` (estadística pura), `evidence.py` (reglas de bandas y unidades pendientes), `scoring.py` (carga, puntuación y persistencia), `config.py` (todos los parámetros).
@@ -97,22 +97,47 @@ Solo se cuentan los pares que podrían **añadir** un proveedor. Un par con un l
 
 **Tamaño de la lista (H-070).** En `cv2.1` salen 13,427 candidatos con α = 0.10. 6,799 de ellos no tienen ningún parecido pendiente: 4,322 son VERIFIED, con foto y todos sus pares rechazados por las bandas, y 2,477 son UNVERIFIED, sin foto ni pares grises. Por eso ningún `q` baja la lista a cientos: con `q = 0.3` para todo par gris quedan 9,283. Solo la cobertura externa π la reduce de verdad: con el prior re-ajustado, π = 0.25 deja 0 candidatos. La lista mide la saturación dentro de la foto scrapeada; para actuar, lo que cuenta es el orden (`rank`). Verificar la cabeza de la lista es barato: los 1,000 primeros PENDING necesitan 1,099 juicios (H-079).
 
-## 5. Orden: `winner_score`
+## 5. Orden: `winner_score` (versión `wv2.2`, D-153)
 
-El orden sigue el principio de ordenar por la cota y no por la media (Miller, citado en R04 §2.1).
+`winner_score` ordena a los candidatos: `rank` = 1…N por `winner_score` descendente. La selección
+(`is_candidate`, §4) no depende de él.
 
-1. `p_low_lb` cae en una cubeta `[lo, hi)` de la serie 1-2-5 de riesgo: 0.5, 0.8, 0.9, 0.95, 0.98, 0.99, 0.995, 0.998, 0.999. Así, un riesgo de 3.5 % y uno de 0.14 % no comparten cubeta.
-2. Dentro de cada cubeta desempatan el margen (peso 0.8, recortado en 0.70, que es aproximadamente el p95 del catálogo) y el stock (peso 0.2).
-3. La fórmula es:
+1. **Base: `p_low`** (`p_low_saturation`, P(S ≤ 2 | datos)).
+2. **Bonificaciones pequeñas y acotadas**, que solo reordenan clústeres cuyo `p_low` difiere en menos de 0.046:
 
    ```
-   winner_score = lo + 0.999 · (hi − lo) · (0.8 · min(margen, 0.70)/0.70 + 0.2 · hay_stock)
+   winner_score = p_low
+                + 0.02  · clip(margen, 0, 1)                                  margen = margin_est
+                + 0.01  · hay_foto                                            algún listado vendible con embedding visual
+                + 0.005 · log1p(min(listados, 20))                            listados vendibles del clúster
+                − 0.005 · sin_pares                                           ningún par de candidate_pairs entre proveedores toca el clúster
+                + 0.001 · min(log1p(stock), log1p(10000)) / log1p(10000)      unidades en stock (desempate)
    ```
 
-   El puntaje queda en la escala de probabilidad: es ≈ `p_low_lb`, siempre < 1 y monótono en cada argumento. Un margen o un stock desconocidos cuentan como 0.
-4. **No hay señal de demanda.** `product_stock_log` está vacío. El stock de una sola foto del catálogo indica disponibilidad, no ventas, y el 100 % de los listados SIMPLE activos tiene stock (H-075). El campo `breakdown.score.demand_proxy` vale `null` hasta que el scraper guarde series de stock.
+   El resultado se recorta a [0, 1.05): el máximo teórico es 1 + 0.02 + 0.01 + 0.005·log1p(20) + 0.001 = 1.0462.
+   Es monótono en `p_low` y en cada bonificación. Un margen o un stock desconocidos cuentan como 0. `sin_pares`
+   solo penaliza cuando existe la tabla `candidate_pairs`: un clúster al que la recuperación no le encontró ningún
+   vecino no fue verificado de verdad (el rank 1 de `wv2.1`, #123882, era VERIFIED por «no había ningún par gris»,
+   H-153).
+3. **Orden estricto.** `rank` sigue `(−winner_score, −p_low, cluster_id)`. Si dos candidatos siguen empatados
+   (listados casi idénticos: mismo `p_low`, margen, foto, listados y stock), el segundo queda 1e-9 por debajo del
+   anterior y el ajuste se guarda en `breakdown.score.tie_break`. `winner_score` se guarda con 9 decimales.
+4. `breakdown.score` guarda la fórmula, `version`, las entradas (`p_low`, `margin`, `has_photo`, `n_listings`,
+   `has_pairs`, `stock`), cada término (`terms`), los pesos (`weights`) y, si aplica, `tie_break`. Los pesos se
+   pueden cambiar con `score_weights` en la config (`None` = `stats.SCORE_WEIGHTS`).
+5. **No hay señal de demanda.** `product_stock_log` está vacío. El stock de una sola foto del catálogo indica
+   disponibilidad, no ventas, y el 100 % de los listados SIMPLE activos tiene stock (H-075). Por eso el stock solo
+   desempata (peso 0.001). El campo `breakdown.score.demand_proxy` vale `null` hasta que el scraper guarde series de
+   stock.
 
-## 6. Parámetros (config `WINNERS_V1`, versión `wv2.1`)
+**Por qué cambió (H-153).** La clave de `wv2.1` ponía `p_low_lb` en una cubeta de la serie 1-2-5 de riesgo y
+desempataba dentro de ella con `0.8 · min(margen, 0.70)/0.70 + 0.2 · hay_stock`. En `cv2.1` saturaba: 245 candidatos
+de un proveedor, con foto, margen ≥ 0.70 y stock compartían 0.998999, y el rank entre ellos era el `cluster_id`. Con
+`wv2.2` los 13,427 candidatos tienen 13,427 puntajes distintos (evidencia
+[UI v2 fixes §5](evidencia/2026-09-25-ui-v2-fixes.md)). La función anterior se conserva como
+`stats.wilson_like_rank_key` (sin uso en el puntaje).
+
+## 6. Parámetros (config `WINNERS_V1`, versión `wv2.2`)
 
 | parámetro | valor | fuente |
 |---|---|---|
@@ -159,6 +184,6 @@ El reporte fija `q` a la de la corrida persistida: `pair_judgments` crece mientr
 3. **`q` sale de un juez pequeño** (gemma3:4b / qwen3:8b) con pocos cientos de pares, sin etiquetas humanas todavía (`pair_labels` vacío). Cuando el dueño etiquete la cola de revisión, `q` y `ρ` se re-estiman solos con los mismos priors Beta.
 4. **El prior es global.** No depende de la categoría ni de la familia. Un «smart watch» y un ángel de macramé hecho a mano comparten prior. R04 §5.6 propone calibrar con regresión Binomial Negativa por categoría cuando existan sondas.
 5. **Sin prueba de estabilidad** τ ± δ (R04 §6.3) ni distancia al clúster vecino. Parte de ese papel lo cumplen las unidades «aceptado sin fusionar».
-6. **Sin demanda.** El orden dentro de cada cubeta usa margen y stock, nunca el número de listados. La oportunidad de R04 §4.3 (`p_gan × P(demanda) × margen`) queda para cuando existan series de stock.
+6. **Sin demanda.** El orden usa margen, foto, listados vendibles y stock (solo como desempate); nunca el número de listados como demanda. La oportunidad de R04 §4.3 (`p_gan × P(demanda) × margen`) queda para cuando existan series de stock.
 7. **Precios del proveedor.** El precio sugerido lo fija el proveedor. Los márgenes > 0.70 se tratan como iguales al desempatar, y los > 0.90 se descartan.
 8. **Parecidos rechazados por precio.** La regla PRICE_GAP (ratio < 0.25) del clusterizador rechaza 14,875 pares que por sus señales serían grises o aceptados. Tocan a 5,636 ganadores ingenuos. Una muestra de 14 con visual ≥ 0.85 son casi todos productos distintos de la misma categoría: botas Caterpillar frente a una bota genérica, perfume frente a atomizador, combo de lámpara frente a lámpara, parlantes de modelos distintos. Se tratan como resueltos; su error residual queda en `ρ`.

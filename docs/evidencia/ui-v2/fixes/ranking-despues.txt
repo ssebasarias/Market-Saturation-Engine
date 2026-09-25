@@ -1,0 +1,78 @@
+ candidatos | puntajes_distintos | empatados_en_el_maximo | distintos_rank_1_50 | con_tie_break | tie_break_rank_1_50 |     min     |     max     
+------------+--------------------+------------------------+---------------------+---------------+---------------------+-------------+-------------
+      13427 |              13427 |                      1 |                  50 |          1642 |                   3 | 0.815043275 | 1.031859515
+(1 row)
+
+ rank | cluster_id |                  titulo                  | k |  p_low   |  margen  | foto | listados | pares |  stock  |  estado  | winner_score |  tie_break  
+------+------------+------------------------------------------+---+----------+----------+------+----------+-------+---------+----------+--------------+-------------
+    1 |     141005 | power sex                                | 1 | 0.999493 |      0.9 | true | 1        | true  | 4000.0  | VERIFIED |  1.031859515 | 
+    2 |     139073 | royal-winter-cap                         | 1 | 0.999493 | 0.888765 | true | 1        | true  | 1988.0  | VERIFIED |  1.031558939 | 
+    3 |     142306 | super removedor de uñas                  | 1 | 0.999493 |      0.9 | true | 1        | true  | 100.0   | VERIFIED |  1.031460058 | 
+    4 |     133802 | esfero encauchetado dinosaurio           | 1 | 0.999493 | 0.891304 | true | 1        | true  | 450.0   | VERIFIED |  1.031448607 | 
+    5 |     129685 | reloj pulsera tipo joya en estuche       | 1 | 0.999493 | 0.787234 | true | 2        | true  | 454.0   | VERIFIED |  1.031395485 | 
+    6 |     138101 | malla metalica pajarito de 1/2 x 30 mts  | 1 | 0.999493 |      0.9 | true | 1        | true  | 44.0    | VERIFIED |  1.031372282 | 
+    7 |     139424 | billetera cuero castell trama            | 1 | 0.999493 | 0.719764 | true | 3        | true  | 148.0   | VERIFIED |   1.03136329 | 
+    8 |     133805 | esfero encauchetado garas felinas        | 1 | 0.999493 | 0.891304 | true | 1        | true  | 200.0   | VERIFIED |  1.031360863 | 
+    9 |     129724 | pin uñas                                 | 1 | 0.999493 | 0.883333 | true | 1        | true  | 768.0   | VERIFIED |  1.031347123 | 
+   10 |     142211 | muñeco godzilla articulado figura 3d fot | 1 | 0.999493 | 0.877778 | true | 1        | true  | 500.0   | VERIFIED |  1.031189491 | 
+   11 |     133004 | cortina flecos para fiesta               | 1 | 0.999493 | 0.883534 | true | 1        | true  | 125.0   | VERIFIED |  1.031154753 | 
+   12 |     133005 | cortina cuadros metalizada fiesta        | 1 | 0.999493 | 0.874552 | true | 1        | true  | 500.0   | VERIFIED |  1.031124974 | 
+   13 |     127236 | spray eliminación de lipomas             | 1 | 0.999493 | 0.856938 | true | 1        | true  | 20734.0 | VERIFIED |  1.031097753 | 
+   14 |     127107 | ángel macramé hecho a mano para navidad  | 1 | 0.999493 |      0.9 | true | 1        | true  | 2.0     | VERIFIED |  1.031078262 | 
+   15 |     124993 | kit proteccion tipo panal                | 1 | 0.999493 |   0.8752 | true | 1        | true  | 90.0    | VERIFIED |  1.030952738 | 
+   16 |     136863 | accesorio para smartwach                 | 1 | 0.999493 | 0.859719 | true | 1        | true  | 999.0   | VERIFIED |  1.030903364 | 
+   17 |     129825 | gorra de mujer travel hair               | 1 | 0.999493 | 0.872587 | true | 1        | true  | 75.0    | VERIFIED |  1.030880919 | 
+   18 |     136168 | pestaña postiza punto s-m-l por 12 unds  | 1 | 0.999493 | 0.862069 | true | 1        | true  | 300.0   | VERIFIED |  1.030819997 | 
+   19 |     124311 | manito rascadora de espalda de colores   | 1 | 0.999493 |   0.8635 | true | 1        | true  | 100.0   | VERIFIED |  1.030730058 | 
+   20 |     138862 | regla medición de drenaje multifuncional | 1 | 0.999493 |     0.85 | true | 1        | true  | 568.0   | VERIFIED |  1.030647753 | 
+   21 |     125157 | cable v8 magnetico                       | 1 | 0.999493 | 0.833333 | true | 1        | true  | 5000.0  | VERIFIED |  1.030550404 | 
+   22 |     141994 | dbetsol 2 frascos                        | 1 | 0.999493 | 0.849875 | true | 1        | true  | 187.0   | VERIFIED |  1.030525014 | 
+   23 |     144007 | bolso milan top 2026                     | 1 | 0.999493 |     0.85 | true | 1        | true  | 100.0   | VERIFIED |  1.030460058 | 
+   24 |     130567 | kit antiderrame para termo stanley 10mm  | 1 | 0.999493 |     0.85 | true | 1        | true  | 94.0    | VERIFIED |  1.030453408 | 
+   25 |     127327 | rexaca el fin del guayabo                | 1 | 0.999493 | 0.840348 | true | 1        | true  | 500.0   | VERIFIED |  1.030440902 | 
+   26 |     144963 | oro liquido capilar 60ml dropi cup       | 1 | 0.999493 | 0.825465 | true | 1        | true  | 5000.0  | VERIFIED |  1.030393036 | 
+   27 |     131344 | chupo                                    | 1 | 0.999493 | 0.862069 | true | 1        | true  | 3.0     | VERIFIED |  1.030350876 | 
+   28 |     135809 | balinera pfi 6202 pfi dtj 50107112       | 1 | 0.999493 | 0.833333 | true | 1        | true  | 600.0   | VERIFIED |  1.030320361 | 
+   29 |     125409 | nails repailing                          | 1 | 0.999493 | 0.828571 | true | 1        | true  | 1411.0  | VERIFIED |  1.030317862 | 
+   30 |     126481 | no 5510g olev bulldog francés black days | 1 | 0.999493 | 0.835897 | true | 1        | true  | 309.0   | VERIFIED |  1.030299765 | 
+   31 |     132557 | nails nature repair x2                   | 1 | 0.999493 | 0.828326 | true | 1        | true  | 1084.0  | VERIFIED |  1.030284356 | 
+   32 |     127535 | cera hidrofóbica                         | 1 | 0.999493 | 0.833333 | true | 1        | true  | 351.0   | VERIFIED |  1.030262278 | 
+   33 |     131924 | labial dior                              | 1 | 0.999493 | 0.837093 | true | 1        | true  | 150.0   | VERIFIED |  1.030245576 | 
+   34 |     142450 | huevo de dragon articulado figura 3d fot | 1 | 0.999493 |    0.825 | true | 1        | true  | 1000.0  | VERIFIED |  1.030209083 | 
+   35 |     137331 | aceite reafirmante para gluteos bootypro | 1 | 0.999493 | 0.833667 | true | 1        | true  | 192.0   | VERIFIED |  1.030203713 | 
+   36 |     131987 | set mini palitos x6 snack pincho dinos   | 1 | 0.999493 | 0.835655 | true | 1        | true  | 100.0   | VERIFIED |   1.03017315 | 
+   37 |     142775 | sello fechador manual 4 digitos 4mm      | 1 | 0.999493 | 0.835655 | true | 1        | true  | 100.0   | VERIFIED |  1.030173149 | 0.000000001
+   38 |     141637 | convertidor europeo 3 entradas           | 1 | 0.999493 | 0.833333 | true | 1        | true  | 68.0    | VERIFIED |  1.030085357 | 
+   39 |     144975 | irrigador de agua kit x 30 dropi cup     | 1 | 0.999493 | 0.821224 | true | 1        | true  | 600.0   | VERIFIED |  1.030078184 | 
+   40 |     127111 | cosmeticos                               | 1 | 0.999493 |      0.8 | true | 1        | true  | 69184.0 | VERIFIED |  1.029958983 | 
+   41 |     127480 | gafas madrid ed limitada                 | 1 | 0.999493 | 0.812265 | true | 1        | true  | 970.0   | VERIFIED |  1.029951086 | 
+   42 |     144961 | comb balsamo ultrapotente 50ml dropi cup | 1 | 0.999493 | 0.801144 | true | 1        | true  | 5000.0  | VERIFIED |  1.029906627 | 
+   43 |     133610 | parche adhesivo reparador roto zapatosgc | 1 | 0.999493 |  0.71599 | true | 2        | true  | 200.0   | VERIFIED |   1.02988191 | 
+   44 |     131218 | serum tonico facial suero vitamina c     | 1 | 0.999493 | 0.803725 | true | 1        | true  | 997.0   | VERIFIED |  1.029783267 | 
+   45 |     141647 | 851132 parches invisibles para el acne   | 1 | 0.999493 | 0.800251 | true | 1        | true  | 1559.0  | VERIFIED |  1.029762268 | 
+   46 |     131952 | set x8 mini palitos fruta postres astro  | 1 | 0.999493 | 0.813008 | true | 1        | true  | 100.0   | VERIFIED |   1.02972022 | 
+   47 |     133523 | adaptador convertidor pila bateria       | 1 | 0.999493 | 0.813008 | true | 1        | true  | 100.0   | VERIFIED |  1.029720219 | 0.000000001
+   48 |     134794 | organizador zapatos doble capa ajustable | 1 | 0.999493 | 0.813008 | true | 1        | true  | 100.0   | VERIFIED |  1.029720218 | 0.000000002
+   49 |     138158 | 5-mthf + obsequio                        | 1 | 0.999493 |      0.8 | true | 1        | true  | 999.0   | VERIFIED |  1.029708975 | 
+   50 |     133741 | gorro para casco ciclismo moto balaclava | 1 | 0.999493 | 0.797436 | true | 1        | true  | 1400.0  | VERIFIED |  1.029694302 | 
+(50 rows)
+
+ cluster_id |               titulo                | rank_nuevo | winner_score | pares |  margen  | stock  
+------------+-------------------------------------+------------+--------------+-------+----------+--------
+     124029 | mascarilla carbonatada aclaradora   |         54 |  1.029491143 | true  | 0.781625 | 3968.0
+     124074 | bolibarber                          |         67 |  1.029318321 | true  | 0.806678 | 7.0
+     123933 | michi horus ar cafe claro con rayas |         91 |  1.028905271 | true  | 0.777289 | 39.0
+     124083 | serum anti edad                     |        207 |  1.027804703 | true  |      0.7 | 2414.0
+     123882 | pastillas goji + ginger             |       1269 |  1.023340659 | false | 0.735336 | 500.0
+(5 rows)
+
+ candidatos |          md5_candidatos          |           md5_estados            
+------------+----------------------------------+----------------------------------
+      13427 | 59e370ddf0f98899158d89d02bc5e1b2 | e823e532cfab64ccb312882f8362a9e7
+(1 row)
+
+ sin_pares | candidatos 
+-----------+------------
+       534 |      13427
+(1 row)
+

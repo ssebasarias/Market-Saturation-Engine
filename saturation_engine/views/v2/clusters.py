@@ -21,6 +21,7 @@ from .common import (
     fold,
     product_briefs,
     resolve_build,
+    search_words,
     split_param,
     to_float,
 )
@@ -33,8 +34,11 @@ MAX_CHILDREN_FAMILY = 50
 
 
 def _children_order(summary: dict):
+    """Candidates first (by rank), then the other scored clusters by score, then the rest (H-151)."""
     w = summary["winner"]
-    return (0 if w else 1, -(w["winner_score"] if w else 0.0), summary["n_suppliers"], summary["cluster_id"])
+    if w and w["is_candidate"]:
+        return (0, w["rank"] if w["rank"] is not None else 1 << 30, 0.0, summary["n_suppliers"], summary["cluster_id"])
+    return (1 if w else 2, 0, -(w["winner_score"] if w else 0.0), summary["n_suppliers"], summary["cluster_id"])
 
 
 class ClusterV2DetailView(APIView):
@@ -130,7 +134,7 @@ class FamiliesV2View(APIView):
     ORDERINGS = {
         "products": ("-n_children", "cluster_id"),
         "suppliers": ("-n_suppliers", "cluster_id"),
-        "winners": ("-n_winners", "-n_children", "cluster_id"),
+        "winners": ("-n_candidates", "-n_children", "cluster_id"),  # candidates only (H-151)
         "title": ("canonical_title", "cluster_id"),
     }
 
@@ -148,13 +152,16 @@ class FamiliesV2View(APIView):
 
         q = (params.get("q") or "").strip()
         if q:
-            folded = fold(q)
-            text_q = (
-                Q(canonical_title__icontains=q)
-                | Q(concept_key__icontains=folded)
-                | Q(children__canonical_title__icontains=q)
-                | Q(children__representative_product__title_core__icontains=folded)
-            )
+            # Every word must match the family or the same product cluster, in any order (H-154).
+            text_q = Q()
+            for word in search_words(q):
+                folded = fold(word)
+                text_q &= (
+                    Q(canonical_title__icontains=word)
+                    | Q(concept_key__icontains=folded)
+                    | Q(children__canonical_title__icontains=word)
+                    | Q(children__representative_product__title_core__icontains=folded)
+                )
             keys = concept_keys_matching(ot, q)
             if keys:
                 text_q |= Q(concept_key__in=keys) | Q(children__concept_key__in=keys)
@@ -168,7 +175,9 @@ class FamiliesV2View(APIView):
             )
         qs = qs.annotate(
             n_children=Count("children", distinct=True),
-            n_winners=Count("children__winner", distinct=True),
+            n_candidates=Count(
+                "children__winner", filter=Q(children__winner__is_candidate=True), distinct=True
+            ),
         ).order_by(*self.ORDERINGS[ordering])
 
         paginator = V2Pagination(meta={"build_version": build, "ordering": ordering})
@@ -201,6 +210,7 @@ class FamiliesV2View(APIView):
                     "n_listings": int(st.get("n_listings") or f.n_listings or 0),
                     "n_products": len(kids),
                     "total_suppliers": int(st.get("n_suppliers") or f.n_suppliers or 0),
+                    # scored product clusters (a WinnerV2 row); only candidates are winners (H-151)
                     "winners_inside": sum(1 for k in kids if k["winner"]),
                     "candidates_inside": sum(1 for k in kids if k["winner"] and k["winner"]["is_candidate"]),
                     "price_min": to_float(st.get("price_min")) if st else to_float(f.price_min),

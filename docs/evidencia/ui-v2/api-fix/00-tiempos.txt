@@ -1,0 +1,32 @@
+# curl -s -o <archivo> -w '%{http_code} %{time_total} %{size_download}' http://127.0.0.1:8011<ruta>
+# 3 ejecuciones seguidas por endpoint · 2026-09-25 04:18 (hora local) · runserver 0.0.0.0:8011 --noreload · rama fix/ui-v2-defects
+# archivo | HTTP s bytes (1.ª) | (2.ª) | (3.ª)
+01-overview | 200 0.296926 1121 | 200 0.209463 1121 | 200 0.220594 1121
+02-winners-verified-rank | 200 0.101767 16051 | 200 0.092025 16051 | 200 0.091350 16051
+03-winners-tier-low | 200 0.076869 16809 | 200 0.082512 16809 | 200 0.092183 16809
+04-families | 200 0.188949 170706 | 200 0.184542 170706 | 200 0.191706 170706
+05-cluster-rank1-123882 | 200 0.046143 4743 | 200 0.048121 4743 | 200 0.051521 4743
+06-cluster-high-128095 | 200 0.076824 27018 | 200 0.074592 27018 | 200 0.070350 27018
+07-cluster-astronauta-126849 | 200 0.095299 38037 | 200 0.087275 38037 | 200 0.097263 38037
+08-review-winners | 200 0.135188 9665 | 200 0.111968 9665 | 200 0.109569 9665
+09-review-stats | 200 0.024985 195 | 200 0.039097 195 | 200 0.024407 195
+10-winners-q-astronauta | 200 0.187455 10028 | 200 0.187384 10028 | 200 0.170659 10028
+
+# Rutas
+# 01-overview /api/v2/overview/
+# 02-winners-verified-rank /api/v2/winners/?status=VERIFIED&ordering=rank&page_size=24
+# 03-winners-tier-low /api/v2/winners/?tier=LOW
+# 04-families /api/v2/families/
+# 05-cluster-rank1-123882 /api/v2/clusters/123882/
+# 06-cluster-high-128095 /api/v2/clusters/128095/
+# 07-cluster-astronauta-126849 /api/v2/clusters/126849/
+# 08-review-winners /api/v2/review/pairs/?strategy=winners&limit=5
+# 09-review-stats /api/v2/review/stats/
+# 10-winners-q-astronauta /api/v2/winners/?q=proyector%20astronauta
+
+# Colas de revisión (una ejecución cada una)
+/api/v2/review/pairs/?strategy=winners&limit=20 -> 200 0.121210 37456
+/api/v2/review/pairs/?strategy=winners&limit=1 -> 200 0.139533 2036
+/api/v2/review/pairs/?strategy=winners&limit=20&include_judged=1 -> 200 0.111286 37455
+/api/v2/review/pairs/?strategy=gray&limit=20 -> 200 0.220105 36616
+/api/v2/review/pairs/?strategy=random&limit=20 -> 200 0.200194 33904

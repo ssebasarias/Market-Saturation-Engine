@@ -49,7 +49,7 @@ from __future__ import annotations
 import math
 import statistics
 from collections import Counter
-from collections.abc import Iterable, Sequence
+from collections.abc import Iterable, Mapping, Sequence
 from dataclasses import dataclass, field
 from functools import lru_cache
 
@@ -574,19 +574,69 @@ def wilson_like_rank_key(p_low_lb: float, margin: float | None, in_stock: bool |
     return lo + 0.999 * (hi - lo) * tie
 
 
-def winner_score(p_low_lb: float, margin: float | None, in_stock: bool | None) -> tuple[float, dict]:
-    """``winner_score`` (= ``wilson_like_rank_key``) plus its components for ``breakdown``."""
-    score = wilson_like_rank_key(p_low_lb, margin, in_stock)
-    lo, hi = _bucket(p_low_lb or 0.0)
+#: ``winner_score`` of winners v2.2 (H-153, D-153): ``p_low`` plus small bounded bonuses.
+#: The bucketed key of v2.1 (``wilson_like_rank_key``) saturated: 245 candidates with one
+#: supplier, a photo, margin >= 0.70 and stock shared 0.998999 and the rank among them was
+#: the ``cluster_id``. Every bonus is continuous or nearly so and the largest possible sum
+#: (0.02 + 0.01 + 0.005·log1p(20) + 0.001 = 0.0462) keeps the score in [0, 1.05).
+SCORE_WEIGHTS: dict = {
+    "margin": 0.02,         # × margin_est clipped to [0, 1]
+    "photo": 0.01,          # × some sellable listing has a visual embedding
+    "listings": 0.005,      # × log1p(min(sellable listings, listings_cap))
+    "listings_cap": 20,
+    "no_pairs": -0.005,     # × no cross-supplier candidate pair touches the cluster at all
+    "stock": 0.001,         # × min(log1p(units), log1p(stock_cap)) / log1p(stock_cap)  (tie-break)
+    "stock_cap": 10000,
+}
+SCORE_MAX = 1.05
+#: Candidates whose score still ties are separated by this step in rank order (scoring.score_build).
+SCORE_TIE_STEP = 1e-9
+
+
+def winner_score(p_low: float | None, margin: float | None, *, has_photo: bool, n_listings: int,
+                 has_pairs: bool | None, stock: float | None = None,
+                 weights: Mapping | None = None) -> tuple[float, dict]:
+    """``winner_score`` (v2.2) plus its components for ``breakdown["score"]``::
+
+        score = p_low
+              + 0.02  · clip(margin, 0, 1)
+              + 0.01  · has_photo
+              + 0.005 · log1p(min(n_listings, 20))
+              − 0.005 · [no cross-supplier candidate pair at all]
+              + 0.001 · min(log1p(stock), log1p(10000)) / log1p(10000)
+
+    clamped to [0, 1.05). Primarily ``p_low`` (P(S ≤ 2)): the bonuses add at most 0.046,
+    so they only reorder clusters whose ``p_low`` differ by less than that, and the score
+    is monotone in ``p_low`` and in every bonus. Unknown margin / stock count as 0;
+    ``has_pairs=None`` (no candidate-pair table) applies no penalty. There is still no
+    demand signal (H-075): stock is availability, not sales.
+    """
+    w = dict(SCORE_WEIGHTS if weights is None else weights)
+    p = 0.0 if p_low is None else min(1.0, max(0.0, float(p_low)))
+    m = 0.0 if margin is None else min(1.0, max(0.0, float(margin)))
+    n = max(0, int(n_listings or 0))
+    units = max(0.0, float(stock or 0.0))
+    cap = float(w["stock_cap"])
+    terms = {
+        "margin": w["margin"] * m,
+        "photo": w["photo"] * (1.0 if has_photo else 0.0),
+        "listings": w["listings"] * math.log1p(min(n, int(w["listings_cap"]))),
+        "no_pairs": w["no_pairs"] * (1.0 if has_pairs is False else 0.0),
+        "stock": w["stock"] * min(math.log1p(units), math.log1p(cap)) / math.log1p(cap),
+    }
+    score = min(max(p + sum(terms.values()), 0.0), math.nextafter(SCORE_MAX, 0.0))
     return score, {
-        "formula": "lo + 0.999*(hi-lo)*(w_margin*min(margin,cap)/cap + w_stock*in_stock), [lo,hi) = bucket of p_low_lb",
-        "p_low_lb": round(float(p_low_lb or 0.0), 6),
-        "bucket": [lo, hi],
+        "formula": ("p_low + 0.02*clip(margin,0,1) + 0.01*has_photo + 0.005*log1p(min(n_listings,20)) "
+                    "- 0.005*no_pairs + 0.001*min(log1p(stock),log1p(10000))/log1p(10000), en [0, 1.05)"),
+        "version": "wv2.2",
+        "p_low": round(p, 9),
         "margin": None if margin is None else round(float(margin), 6),
-        "margin_cap": SCORE_MARGIN_CAP,
-        "in_stock": None if in_stock is None else bool(in_stock),
-        "w_margin": SCORE_W_MARGIN,
-        "w_stock": SCORE_W_STOCK,
+        "has_photo": bool(has_photo),
+        "n_listings": n,
+        "has_pairs": has_pairs,
+        "stock": round(units, 3),
+        "terms": {k: round(v, 9) for k, v in terms.items()},
+        "weights": w,
         "demand_proxy": None,
     }
 

@@ -1,0 +1,61 @@
+{
+  "cluster_id": 128095,
+  "level": "PRODUCT",
+  "canonical_title": "esterilizador de cepillos dental dispens",
+  "image": "https://d39ru7awumhhs2.cloudfront.net/colombia/products/2127136/1775861164WhatsApp Image 2026-04-10 at 5.34.05 PM.jpeg",
+  "n_listings": 6,
+  "n_suppliers": 6,
+  "n_suppliers_verified": null,
+  "competition_tier": "HIGH",
+  "price_min": 13500.0,
+  "price_median": 17495.0,
+  "price_max": 25000.0,
+  "dominio_uso": null,
+  "concept_key": null,
+  "concept_name": null,
+  "supplier_names": [
+    "SEVEN Y ELEVEN",
+    "Nexion tech",
+    "RaymanGametch"
+  ],
+  "build_version": "cv2.1",
+  "winner": {
+    "winner_id": 68655,
+    "verification_status": "PENDING",
+    "winner_score": 0.029221474,
+    "p_low_saturation": 0.0,
+    "s_upper90": 23.0,
+    "rank": null,
+    "is_candidate": false
+  },
+  "coherence_mean": 0.940633,
+  "coherence_min": 0.905276,
+  "representative_product_id": 2127136,
+  "parent": null,
+  "children": [],
+  "n_children": 0,
+  "members": [
+    {
+      "id": 886185,
+      "title": "Soporte cepillo dental esterilizador uv",
+      "title_core": "soporte cepillo dental esterilizador uv",
+      "price": 13500.0,
+      "suggested_price": 13500.0,
+      "supplier_id": 3598,
+      "supplier": "Compras de Verdad",
+      "image": "https://d39ru7awumhhs2.cloudfront.net/colombia/products/886185/1716576473Soporte Esterilizador de Cepillos de Dientes 10.jpg",
+      "gallery": [
+        "https://d39ru7awumhhs2.cloudfront.net/colombia/products/886185/1741204760Soporte Esterilizador de Cepillos de Dientes 1.jpg",
+        "https://d39ru7awumhhs2.cloudfront.net/colombia/products/886185/1716576474Soporte Esterilizador de Cepillos de Dientes 3.jpg",
+        "https://d39ru7awumhhs2.cloudfront.net/colombia/products/886185/1716576474Soporte Esterilizador de Cepillos de Dientes 5.jpg"
+      ],
+      "listing_kind": "PRODUCT",
+      "is_active": true,
+      "join_method": "AUTO_ACCEPT",
+      "join_confidence": 0.930748,
+      "level": "PRODUCT"
+    },
+    {
+      "id": 728417,
+      "title": "Esterilizador De Cepillo de Dientes",
+… [recortado: 1249 líneas, 27018 bytes]
