@@ -1,0 +1,3 @@
+[plan] productos=25958 grupos=24924 ya_hechos=0 completables_sin_llm=0 grupos_llm=24924 productos_llm=25958 tamaños={1: 24109, 2: 687, 3: 92, 4: 23, 5: 4, 6: 3, 7: 2, 9: 2, 16: 1, 21: 1}
+[plan] qwen3:8b ~1650 grupos/h -> 15.1 h de GPU dedicada
+[plan] gemma3:4b ~3200 grupos/h -> 7.8 h de GPU dedicada

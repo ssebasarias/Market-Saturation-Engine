@@ -419,3 +419,278 @@ Tamaño máximo de clúster según el método (T12):
   - recuperar los ganadores ingenuos descartados por pares sin resolver cuesta 134,061.
 - `scripts/winners_report.py --queue-out` escribe la cola en orden de valor (primero los candidatos por `rank`, dentro de cada uno el par más fuerte): `docs/evidencia/winners-v2/cola-juez-cv2.1-nj.csv` (20,000 pares).
 - Propuesta para el orquestador: que el juez consuma esta cola en lugar de la prioridad «a» completa.
+## H-090 · 2026-09-25 · [Juez] Con esquema JSON en `format`, 0 respuestas inválidas
+- 0 JSON inválidos en 359 juicios con modelo (160 gemma3:4b texto, 160 qwen3:8b texto, 39 qwen2.5vl:7b visión; el par 40 no llegó al modelo por una imagen no descargable). Ollama respeta el orden de propiedades del esquema (atributos → comparación → razonamiento → decisión) y hace cumplir `maxLength`/`maxItems` en la gramática, que acotan la salida (~350–380 tokens).
+- El parseo tolerante (texto extra, claves ausentes → `UNSURE`) queda como red de seguridad; en este benchmark no hizo falta.
+- Evidencia: `docs/evidencia/2026-09-24-judge-benchmark.md` §3.
+
+## H-091 · 2026-09-25 · [Juez] gemma3:4b no sirve como juez de pares: liberal sin regla, lista de comprobación colapsada
+- Decisión cruda: 64 % «mismo» en 0.80–0.85, 64 % en 0.85–0.90, 80 % en 0.90–0.95, 88 % en 0.95–1.0, y **65 % en los negativos duros** (mismo proveedor, título distinto; se espera «distinto»).
+- La lista de comprobación colapsa: `mismo_modelo = "no"` en el 85 % de los veredictos aunque diga SAME. Con la regla de coherencia completa todo baja a DIFFERENT_MODEL (0–4 % «mismo» en 0.80–0.95): la regla no arregla el modelo, solo invierte el sesgo.
+- Evidencia: reporte §4, §6, §7.
+
+## H-092 · 2026-09-25 · [Juez] qwen3:8b con `pj-v1` es extremadamente conservador y nunca dice UNSURE
+- 4 % / 0 % / 0 % «mismo» en las bandas 0.80–0.85 / 0.85–0.90 / 0.90–0.95 y 20 % en 0.95–1.0. Acierta el 95 % de los negativos duros, pero solo el 60 % de los pares con título idéntico entre proveedores.
+- Ni gemma3 ni qwen3 usaron `UNSURE` (0/320): la regla 2 del prompt («título genérico… responde UNSURE o DIFFERENT_MODEL») y la falta de números de modelo en Dropi empujan todo lo dudoso a DIFFERENT_MODEL.
+- Consecuencia: un «no» del juez de texto no prueba que no haya competidor. Es el error caro para ganadores (H-018): fabrica ganadores por fragmentación.
+- Evidencia: reporte §4, §6.
+
+## H-093 · 2026-09-25 · [Juez] En la banda visual ≥ 0.95 el juez de texto no ve la evidencia que creó el candidato
+- En 0.95–1.0, los jueces de texto dicen «mismo» solo en el 20–24 % de los pares. Los títulos difieren («Tetera plegable» vs «Tetera calentador plegable hervidor», «Bombillos» vs «Bombillo Led Recargable»), y el prompt de texto no sabe que las fotos son casi idénticas.
+- Es el grupo con más desacuerdo entre configuraciones: 77.8 % de pares con las tres de acuerdo, frente a 100 % en las bandas bajas.
+- Evidencia: reporte §4, §5, §9.
+
+## H-094 · 2026-09-25 · [Juez] Acuerdo entre modelos: κ = 0.53 final, 0.12 crudo
+- gemma3:4b vs qwen3:8b (texto, 160 pares): κ = 0.53 con la regla, 0.12 sin ella; 88.8 % de acuerdo final, sobre todo porque ambos dicen «distinto» casi siempre.
+- research 02 §3 pide κ ≥ 0.7 frente a humanos para usar un LLM como juez: ninguna configuración de texto lo alcanza entre modelos, así que sus veredictos no deben entrar como etiquetas sin consenso o revisión.
+- Evidencia: reporte §5.
+
+## H-095 · 2026-09-25 · [Juez] «Mismo proveedor + título casi idéntico» es una etiqueta débil: mezcla variantes y modelos distintos
+- El grupo incluye variantes reales (pantalón S/XL, Astaxanthin x2/x3) y modelos distintos (Reloj Curren 8482 vs 8490, teclado AOAS 808 vs M700). Acuerdo con «mismo»: 5 % gemma3 final, 75 % crudo, 15 % qwen3.
+- El principio 3 del plan v2 («mismo proveedor y título casi idéntico = variante») necesita una salvedad: si difiere un token alfanumérico de modelo, no es variante.
+- Evidencia: `docs/evidencia/judge-benchmark/pairs.csv` (grupo `mismo_prov_casi_identico`), reporte §6.
+
+## H-096 · 2026-09-25 · [Juez] Costo medido por 1.000 pares (cómputo Ollama, RTX 4060)
+- gemma3:4b texto: 9.13 s/par de cómputo (p90 11.29): 2.54 GPU·h y 0.141 kWh por 1.000 pares.
+- qwen3:8b texto: 13.35 s/par (p90 18.35): 3.71 GPU·h y 0.220 kWh.
+- qwen2.5vl:7b visión: ver H-097.
+- Tiempo de pared real con otros agentes usando Ollama: 10.3 s y 16.8 s (+13 % y +26 %).
+- Evidencia: reporte §3; `runs.json` (potencia media 55.6 W y 59.2 W).
+
+## H-097 · 2026-09-25 · [Juez] Visión qwen2.5vl:7b (40 pares, 10 por banda)
+- 40 pares (10 por banda visual; 39 válidos, 1 con imagen no descargable), por instrucción del orquestador.
+- Costo: 16.72 s de cómputo por par (p90 17.66), con 3,539 tokens de entrada (dos imágenes ≤ 512 px) y 403 de salida: 4.64 GPU·h y 0.268 kWh por 1.000 pares.
+- «Mismo»: 0 % en 0.80–0.95 y 11.1 % en ≥ 0.95 (crudo: 20–30 % y 22.2 %).
+- La lista de comprobación colapsa aún más que en gemma3: `mismo_modelo` «no» en el 97.4 % y `mismo_tipo` «no» en el 41 %. La regla de coherencia cambió 9 de 39 veredictos.
+- κ ≈ 0 frente a los jueces de texto: casi todo sale «distinto».
+- Violó la regla del combo: dijo SAME a «Hidrolavadora inalámbrica 48 V» frente a «Combo compresor + hidrolavadora».
+- Con `pj-v1`, el modo visión no aportó discriminación. La muestra es chica y no cubre los grupos de etiquetas libres.
+- Evidencia: reporte §3–§7.
+
+## H-098 · 2026-09-25 · [Juez] Compartir Ollama entre agentes: mismo `num_ctx`, sin recargas, pero en cola
+- El extractor de conceptos usa `num_ctx = 6144`. El juez usa el mismo (`JUDGE_NUM_CTX`), y hubo 1 recarga en 360 llamadas.
+- Las peticiones se serializan: en la corrida de qwen3:8b, el tiempo de pared llegó a 29 s/par, con 11.7 s de cómputo, mientras `extract_concepts` corría en paralelo.
+- `compute_s` (prompt_eval + eval de Ollama) es la métrica robusta a la contención.
+- Evidencia: reporte §3 (columnas pared/cómputo/recargas).
+
+## H-099 · 2026-09-25 · [Juez] Descargas de imágenes: 74/75 disponibles; los fallos no se cachean
+- En la muestra de visión, 1 de 75 imágenes principales no se pudo descargar. El juez devuelve `UNSURE` con `error = imagen_no_disponible`, sin llamar al modelo y sin guardar en la caché.
+- Evidencia: reporte §3 (`img_fail`).
+
+## H-050 · 2026-09-25 · [Concepto v2] El extractor con JSON Schema separa por función y no falla el JSON
+- Cerca de 560 respuestas de qwen3:8b y gemma3:4b (430 con log y el resto en experimentos): **0 JSON inválidos, 0 reintentos y 0 fallos finales**, con el esquema en `format` y `think:false`. El v1 había guardado 0 fichas de 3000 (H-013, H-020).
+- qwen3:8b con el prompt `concept-v2.4`, sobre 60 productos reales (56 grupos de título):
+  - dominio correcto en 52/60 (87 %) en modo estricto y 56/60 (93 %) en modo aceptable, contra el oro del agente (que el dueño no ha validado);
+  - térmicos para cólicos → salud: 3/3; peluches para mascotas → mascotas: 2/2; bolsos de peluche → bolsos: 4/4; relajantes → salud: 4/5; envío prioritario → `no_producto`: 2/2; `COMBO W26 + AIRPODS` → `es_combo`.
+- Evidencia: `docs/evidencia/2026-09-24-concept-v2.md` §4.2 y §6.1; `docs/evidencia/concept-v2/runs/`.
+
+## H-051 · 2026-09-24 · Agrupar por título idéntico ahorra poco: 25.958 productos → 24.924 grupos
+- Con `dedup_key` (NFKC, minúsculas, sin tildes ni puntuación) quedan 24.924 grupos: 24.109 de un solo producto y 815 de varios, que suman 1.849 productos. Los más grandes: "lencería fina sensual y erótica" ×21, "envío prioritario" ×16 (ya unido con "envio"), "rompecabeza didáctico…" ×9, "vitamix" ×9.
+- Una clave agresiva (sin colores, tallas ni números) da 23.838 grupos, apenas 4 % menos, y mezcla títulos genéricos ("navidad" ×42, "perro" ×12).
+- El título de Dropi viene **truncado a 40 caracteres**: 4.029 títulos (15,5 %) miden exactamente 40 y ninguno más. 8.002 productos (30,8 %) no traen descripción y 6.778 (26 %) mencionan "garantía", casi siempre como texto de relleno.
+- Implicación: el costo real son ~24,9 k llamadas al LLM (H-058).
+- Evidencia: `docs/evidencia/concept-v2/runs/plan_full_db.log`.
+
+## H-052 · 2026-09-24 · Lo que cuesta es la generación: claves cortas y sin `null` duplican el rendimiento
+- Mismos 25 productos con gemma3:4b y la GPU sin otros clientes:
+  - v2.0 (claves largas y `null` explícitos): 129,5 tokens generados por producto; 1.252 productos/h (2,87 s).
+  - v2.1 (claves cortas, opcionales omitidas y ejemplos en JSON compacto): 57,2 tokens; **2.414 productos/h** (1,49 s), ×1,93.
+- Con v2.4 y la GPU dedicada: qwen3:8b 65,8 tokens → 1.645 productos/h (genera a 33 tokens/s); gemma3:4b 55,6 tokens → 3.216 productos/h.
+- El prompt ocupa ~3.500 tokens (sistema y 10 ejemplos). Con el prefijo en caché se evalúa en ~0,13 s.
+- Evidencia: `docs/evidencia/concept-v2/runs/promptexp_*.csv` y `bench25_*_v24_*.log`.
+
+## H-053 · 2026-09-25 · Mandar 5 productos por prompt no acelera con la GPU dedicada y empeora la consistencia
+- v2.4 con la GPU dedicada: qwen3 pasa de 1.645 a 1.688 productos/h (+2,6 %) y gemma3 de 3.216 a 3.184 (−1 %).
+- Solo rindió con contención (gemma3 v2.2: 1,17 frente a 1,44 s de GPU por producto). Cuando otro cliente intercala peticiones se pierde la caché del prefijo, y el lote reparte la reevaluación del prompt entre 5 productos.
+- Calidad (gemma3 v2.1): el concepto de los lotes coincidió con el del modo individual solo en 11 de 25 casos, y se cuelan personajes en el concepto ("mochila de peluche stitch", "muñeco baby yoda").
+- Evidencia: `docs/evidencia/2026-09-24-concept-v2.md` §4.3.
+
+## H-054 · 2026-09-24 · Ollama puede bloquear un cambio de modelo hasta que vence el `keep_alive` del modelo cargado
+- 23:27:26: el log de Ollama registra "model predicted to exceed available memory, evicting". qwen3:8b necesitaba 5,7 GiB con `num_ctx` 6144 y había 4,1 GiB libres con gemma3:4b cargado.
+- En los 30 minutos siguientes otro cliente (`judge_benchmark`, con gemma3) obtuvo ~60 respuestas por la vía rápida mientras la petición de qwen3 de esta rama esperaba. El precalentamiento de `extract_concepts` agotó 3 × 180 s y detuve la corrida a mano.
+- Cuando gemma3 quedó ocioso (23:57:20), la carga siguió bloqueada: cada uso renueva el `keep_alive` (30 min) y el desalojo espera a que venza. Se destrabó a las 23:59:09 con `POST /api/generate {"model":"gemma3:4b","keep_alive":0}`, y qwen3 cargó en ~5 s.
+- Implicaciones para la corrida masiva:
+  - un solo modelo en la GPU;
+  - el mismo `num_ctx` (6144) en todos los clientes (el juez ya lo alineó);
+  - descargar los demás modelos antes de empezar (`--unload-others`);
+  - un precalentamiento de 1 intento que aborte con un mensaje claro.
+- Además, con contención el reloj se multiplica ×4 a ×8 (tabla §4.2 de la evidencia).
+- Evidencia: `%LOCALAPPDATA%/Ollama/server.log` (fuera del repo); `docs/evidencia/2026-09-24-concept-v2.md` §4.4.
+
+## H-055 · 2026-09-25 · qwen3 une las variantes de peluche en un solo concepto; gemma3 no. Queda el caso forma frente a usuario
+- De 9 peluches de juguete, comparten "peluche de juguete" (con el animal en `variante.personaje`): qwen3 v2.2 **7/9**, qwen3 v2.4 5/9, gemma3 v2.2 3/9 y gemma3 v2.4 **2/9**. gemma3 escribe "peluche de oso", "peluche de gorila" o "peluche de conejo reversible". Confirma lo que research 03 vio con 5 títulos.
+- El error que queda en qwen3: "Peluche de perro con hueso 1m" y "Peluche de perra con vestido 1.40m" (peluches gigantes para personas, 110–140 mil COP) → **mascotas**. La forma se confunde con el usuario. Una frase en el prompt citando "peluche de perro" (v2.3) no lo arregló e hizo que qwen3 copiara "peluche de <animal>" en otros conceptos (7/9 → 4/9); en v2.4 se reemplazó por un ejemplo fijo ("Peluche Gigante Gato 1 m" → juguete).
+- Los nombres de concepto son sensibles al prompt. El mismo par Baby Yoda pasó de "peluche de juguete" (v2.2) a "peluche de muñeco baby yoda" (v2.3 y v2.4).
+- gemma3 marcó como `no_producto` dos productos reales: "DI Peluche Elefante Relajante", cuya descripción es solo garantía, y "Esposas Metalicas Peluche…".
+- Acuerdo qwen3/gemma3 en v2.4: dominio 76,7 % (κ 0,746); concepto con coseno ≥ 0,85: 55 %; ambos a la vez: 45 %.
+- Evidencia: `docs/evidencia/2026-09-24-concept-v2.md` §6 y §7; `docs/evidencia/concept-v2/review_sample.csv`.
+
+## H-056 · 2026-09-25 · Canonizar con coseno ≥ 0,90 fusiona poco; los sinónimos reales quedan entre 0,85 y 0,90
+- Con 50 cadenas (dominio + concepto) de la muestra salen 47 conceptos: solo 3 fusiones ("mochila de peluche infantil" → "mochila de peluche", "peluche de perro" → "peluche de perra", "peluche relajante para ansiedad" → "peluche para aliviar ansiedad"). Es idempotente: la segunda corrida da 0 nuevos y 0 reenlazados.
+- Sin fusionar entre 0,85 y 0,90 quedan sinónimos: "proyector de galaxias" y "proyector de estrellas" (0,884), "peluche relajante" y "peluche relajante para ansiedad" (0,872), "proyector de luz estelar" y "proyector de estrellas" (0,871).
+- Por debajo de 0,85 aparecen pares que no deben unirse: "bolso de peluche" y "mochila de peluche" (0,840), "almohadilla térmica" y "bolsa térmica para cólicos" (0,797).
+- Recomendación: recalibrar a ~0,87 con la corrida completa.
+- Evidencia: `docs/evidencia/concept-v2/runs/canonicalize*.log`; `docs/evidencia/2026-09-24-concept-v2.md` §8.
+
+## H-057 · 2026-09-25 · bge-m3 distingue mayúsculas: hay que normalizar el título antes de propagar
+- "ENVIO PRIORITARIO" frente a "envio prioritario": 0,871. "CEPILLO SECADOR ONE STEP" frente a "Cepillo secador one step": 0,907. Ambos quedan bajo el umbral de 0,92 aunque son el mismo texto. Con títulos en NFKC y minúsculas, los productos asignados pasaron de 7 a **18 de 66**, todos correctos al revisarlos a mano (15 con el mismo texto en otra grafía y 3 casi idénticos).
+- Un 2/3 (0,667) no pasaba `--min-agreement 0.67`; ahora el acuerdo se redondea a 2 decimales.
+- El veto funciona: "Peluche stitch" tenía como vecino más cercano "Bolso Peluche Stitch" (0,875) y quedó sin asignar.
+- Leave-one-out sobre 58 semillas diversas: cobertura 1/58. No sirve para estimar la precisión a escala; hay que repetirlo tras la corrida masiva.
+- Evidencia: `docs/evidencia/concept-v2/runs/propagate*.log`.
+
+## H-058 · 2026-09-25 · Costo de los 26k: ~15 h de GPU dedicada con qwen3:8b, ~7,8 h con gemma3:4b
+- 24.924 grupos (24.868 pendientes tras la muestra). Tasa medida con v2.4, uno por llamada y la GPU dedicada: qwen3:8b 1.645–1.674 grupos/h (≈ 15,1 h); gemma3:4b 3.216–3.276 grupos/h (≈ 7,8 h). Los lotes no cambian estas cifras (H-053).
+- Con contención (otro agente usando Ollama) el reloj se multiplica ×4 a ×8.
+- Evidencia: `docs/evidencia/2026-09-24-concept-v2.md` §5.
+
+## H-059 · 2026-09-25 · La muestra de validación también fue de ajuste
+- El prompt se ajustó (v2.2 → v2.4) mirando esos 60 productos, y dos ejemplos fijos son casi iguales a productos de la muestra ("ENVIO PRIORITARIO", "COMBO W26…"). Las cifras de §6 son optimistas.
+- Falta una muestra de control revisada por el dueño (~300–385 productos, research 03) antes de dar por buenos los porcentajes.
+## H-120 · 2026-09-25 · [Revisión] `enrich_candidate_pairs` escribía señales en pares ajenos si corría junto a un `--rebuild` (Alto, corregido)
+- `update_pair_column` actualizaba por `id`, pero `write_candidate_pairs` hace `TRUNCATE … RESTART IDENTITY`, así que un rebuild confirmado a mitad del cálculo reasigna los ids 1..N a otros pares.
+- Prueba: con el código viejo se escriben 3 filas, 2 en pares equivocados. Ahora el `UPDATE` exige también `pid_a`/`pid_b` (D-120).
+- Evidencia: [revisión §H-120](../evidencia/2026-09-25-code-review-1.md) · commit `3ef1d50`.
+
+## H-121 · 2026-09-25 · [Revisión] Juez en modo lista: con `n = 0..k-1` cada veredicto va a la candidata siguiente (Medio, corregido)
+- El esquema fija la cantidad y el orden de las entradas, no el valor de `n`, y el código indexaba por `n`. Ahora se usa `n` solo si es 1..k único; con 0..k-1 se desplaza y, si no, se usa la posición.
+- Evidencia: 3 pruebas en `tests/test_pair_judge.py` · commit `97831f8`.
+
+## H-122 · 2026-09-25 · [Revisión] Con `DEMO_OPEN_API=1` un formulario de otro sitio podía crear etiquetas (Medio, corregido)
+- Sin sesión DRF no aplica CSRF, y el POST aceptaba urlencoded/multipart. Ahora `parser_classes = [JSONParser]`: formulario → 415 (D-122).
+- Evidencia: `PairLabelPostTests.test_form_encoded_post_is_rejected` · commit `a8aa877`.
+
+## H-123 · 2026-09-25 · [Revisión] `PairLabel.origin` (0011) existía pero nunca se escribía (Medio, corregido)
+- La cola quedaba solo como prefijo de `notes` y los docs decían «hasta que exista la columna». La API ahora llena `origin`, `stats` la lee y la migración 0014 rellena las etiquetas anteriores (D-123).
+- Evidencia: `test_origin_is_stored_in_its_column`, `test_migration_0014_backfills_origin_from_notes_prefix` · commit `a8aa877`.
+
+## H-124 · 2026-09-25 · [Revisión] Con la salida redirigida (cp1252) comandos y scripts morían con `UnicodeEncodeError` (Alto, corregido)
+- Casos:
+  - `compute_image_hashes` imprime `⚠` cuando el CDN limita;
+  - `image_duplicates_report` saca el reporte Markdown por stdout;
+  - `judge_benchmark` imprime `≥ × →` antes de escribir `pairs.csv`;
+  - `retrieval_report` falla en modo stdout.
+- En Windows toda tarea en segundo plano usa cp1252. Ahora `manage.py` y los dos scripts escriben en UTF-8 (D-124).
+- Evidencia: `tests/test_console_encoding.py` · commit `6d4624a`.
+
+## H-125 · 2026-09-25 · [Revisión] Un precio `NaN` hacía caer `normalize_products`; un peso `NaN` se guardaría (Bajo, corregido)
+- `Decimal('NaN') <= 100` lanza `InvalidOperation`. Los valores no finitos ahora cuentan como desconocidos. `mse_dev`: 0 filas afectadas.
+- Evidencia: commit `4b003ef`.
+
+## H-126 · 2026-09-25 · [Revisión] La cola `winners` ofrecía pares intra-clúster con listados no vendibles (Medio, corregido)
+- Los docs prometen excluirlos en todas las colas. Hoy afecta a 0 pares: todos los listados de `mse_dev` están activos.
+- Evidencia: `test_winners_intra_pairs_skip_inactive_members` · commit `a8aa877`.
+
+## H-127 · 2026-09-25 · [Revisión] `outside_candidates` mostraba listados inactivos o `SHIPPING_FEE` como duplicados no encontrados (Medio, corregido)
+- Contradice D-013 (solo cuentan los listados activos de tipo PRODUCT) y puede inducir el rechazo de un ganador.
+- Evidencia: `test_outside_candidates_ignore_inactive_and_non_product_listings` · commit `a8aa877`.
+
+## H-128 · 2026-09-25 · [Revisión] `?skip=` con ids fuera de `bigint` devolvía 500 (Bajo, corregido)
+- Evidencia: `test_skip_with_out_of_range_ids_is_ignored_not_a_500` · commit `a8aa877`.
+
+## H-129 · 2026-09-25 · [Revisión] `build_candidate_pairs` se negaba después de calcular; índice -1 envuelto (Bajo, corregido)
+- La negativa a escribir sobre una tabla con filas ahora llega antes del cálculo.
+- `row_cosines` y `group_reduce_pairs` convertían el índice -1 en el último ítem, lo que afectaba la sonda de `retrieval_report`. Ahora dan `NaN`.
+- Evidencia: commit `a3e260e`.
+
+## H-130 · 2026-09-25 · [Revisión] La BD de pruebas se compartía entre worktrees y su nombre dependía del orden de colección (Medio, corregido)
+- Era `test_mse_hashes` o `test_mse_dev` según qué test de BD se recogiera primero. Dos `pytest` concurrentes se borraban la BD entre sí.
+- Ahora es `test_mse_<hash del checkout>`, sobrescribible con `MSE_TEST_DB_NAME` (D-121).
+- Evidencia: `tests/test_test_database.py` · commit `a5d0b66`.
+
+## H-131 · 2026-09-25 · [Revisión] `similarity_study.py --refresh` reutilizaba la caché kNN de otra instantánea (Alto, corregido)
+- La caché se nombraba solo por el tag, y sus índices de fila apuntaban a otros productos. Ahora el nombre lleva una huella de los datos.
+- Evidencia: `tests/test_similarity_study_cache.py` · commit `db21d07`.
+
+## H-132 · 2026-09-25 · [Revisión] Los vectores de prueba de retrieval dependían de `hash()` aleatorio por proceso (Bajo, corregido)
+- Evidencia: commit `c8e6475`.
+
+## H-133 · 2026-09-25 · [Revisión] Revisión de pares: tecla mantenida o Espacio/Enter tras un clic etiquetaban pares no vistos (Medio, corregido)
+- Evidencia: commit `4955d22` (sintaxis verificada con esbuild; la UI no se ejecutó).
+
+## H-134 · 2026-09-25 · [Revisión] El POST de etiquetas daba 403 con una sesión de Django (Alto, corregido)
+- Faltaba `X-CSRFToken`, y el proxy de Vite deja `Origin: http://localhost:5174`, que Django no aceptaba como origen de confianza.
+- Ahora `api.js` envía el token y `CSRF_TRUSTED_ORIGINS` incluye 5173 y 5174 (D-122).
+- Evidencia: `CsrfSessionTests` · commit `c972c53`.
+
+## H-135 · 2026-09-25 · [Revisión] Publicación no atómica de builds (Medio, recomendación)
+- El `TRUNCATE` del rebuild bloquea las lecturas de `candidate_pairs` en la API durante el `COPY`.
+- `latest_build()` puede elegir un build de clústeres a medio escribir.
+- Propuesta: tabla de staging + `RENAME`, y un registro de builds con estado (D-125).
+
+## H-136 · 2026-09-25 · [Revisión] `pair_labels` sin `CHECK (pid_a < pid_b)` (Medio, recomendación)
+- El orden depende de `save()`, que `bulk_create`/`update()` se saltan, y las colas comparan con `LEAST`/`GREATEST`. Conviene añadir la restricción cuando las ramas que escriben etiquetas lo confirmen.
+
+## H-137 · 2026-09-25 · [Revisión] Modo demo expuesto a la LAN (Medio, recomendación)
+- Factores: `DEMO_OPEN_API`, `ALLOWED_HOSTS='*'`, `DEBUG` por defecto y `runserver 0.0.0.0` en los docs.
+- Deja abiertas la lectura y las escrituras de la API v2 y de la v1 (`winner-pipeline/start|pause`, `cluster-audit/decide`).
+
+## H-138 · 2026-09-25 · [Revisión] Robustez de la UI v2 (Medio, recomendación)
+- Problemas:
+  - atajos activos sobre una cola oculta tras un error;
+  - «No quedan pares» falso por `SKIP_CAP = 300`;
+  - respuestas viejas que pisan a las nuevas (sin `AbortController`);
+  - `null` en `verification_log` deja la pantalla en blanco;
+  - deriva UI ↔ docs (orden `price`, `min_p`, selector de build, tope de `skip`).
+- Evidencia: [revisión §H-138](../evidencia/2026-09-25-code-review-1.md).
+
+## H-139 · 2026-09-25 · [Revisión] Scripts de evidencia y observaciones menores (Medio/Bajo, recomendación)
+- `judge_benchmark` reanuda por `(pair_id, config)` e ignora la versión de prompt y los pids.
+- `similarity_study` tiene sesgo de selección de reglas, un IC que supone independencia y un histograma que descarta cos > 1.
+- `import_droptools_dataset.sh` no es transaccional ni hace `setval`.
+- Rendimiento: la cola `gray` (seq scan de 414 MB) tarda 150–340 ms y no falta ningún índice (ver EXPLAIN en la evidencia).
+- Hay notas menores de consistencia. Detalle en [revisión §H-139](../evidencia/2026-09-25-code-review-1.md).
+
+<!-- agente-cluster: H-060 … H-069 (fase 3, rama feat/cluster-v2). Evidencia: docs/evidencia/2026-09-25-cluster-v2.md -->
+
+## H-060 · 2026-09-25 · Bandas: 1.6 % ACCEPT, 22.8 % GRAY, 75.6 % REJECT; la zona gris es 14 veces lo aceptado
+- De 701,545 pares entre proveedores (`rv2.1`), `BANDS_V1` acepta 11,360, deja en gris 159,711 (138,787 con visual y 20,924 sin visual) y rechaza 530,474: `LOW_SIGNAL` 228,485, `NO_VISUAL_LOW_TITLE` 190,609 y `PRICE_GAP` 111,380.
+- El veto de precio ×4 casi no cuesta aceptaciones: solo 378 de los 111,380 `PRICE_GAP` habrían sido ACCEPT por sus señales.
+- Evidencia: `docs/evidencia/cluster-v2/tablas.md` §1.
+
+## H-061 · 2026-09-25 · El 29 % de los pares aceptados tiene `fused` < 0.85: sin piso de peso nunca se unirían
+- 3,332 de 11,360 aceptados; 1,492 de 2,791 `VISUAL_HIGH` y 521 de 855 `PHASH` (misma foto, títulos distintos: H-102). Con peso = `fused`, dos singletons unidos por una aceptación no alcanzan el corte 0.85 → D-062 (piso 0.88/0.90/0.95).
+- Evidencia: consulta sobre `pair_decisions` de `cv2.1-nj` (evidencia §1).
+
+## H-062 · 2026-09-25 · Con las mismas aristas ACCEPT, las componentes conexas darían un grupo de 215 listings; el average-linkage no pasa de 13
+- La mayor componente del grafo ACCEPT mezcla cepillos alisadores, secadores «one step», encrespadores de pestañas y planchas; el average-linkage la reparte en 91 clústeres PRODUCT. Las siguientes componentes tienen 100 y 91 listings.
+- Evidencia: `tablas.md` §9.
+
+## H-063 · 2026-09-25 · Sin juez, el 88 % de los clústeres PRODUCT son UNIQUE
+- `cv2.1-nj`: 21,470 clústeres PRODUCT para 25,904 listings; 18,354 singletons; 2,581 con ≥ 2 proveedores (6,329 listings); 646 con ≥ 3; máximo 9 proveedores y 13 listings. UNIQUE 18,889 · LOW 1,935 · MEDIUM 618 · HIGH 28 · SATURATED 0.
+- La zona gris vale 0 en la media: los productos con fotos y títulos distintos entre proveedores quedan partidos (compárese con la fusión sin bandas del estudio de similitud: 1,751 clústeres multi-proveedor con hasta 19 proveedores). Un «UNIQUE» de este build **no** es un ganador: casi todos tienen pares grises pendientes (fase 4).
+- Evidencia: `tablas.md` §3, `summary-cv2.1-nj.json`.
+
+## H-064 · 2026-09-25 · El paso de variantes evita 1,421 singletons UNIQUE falsos
+- 200 listings se unieron a un clúster que ya tenía a su proveedor y 1,221 se agruparon con otras variantes de su proveedor (535 clústeres de un solo proveedor). Ejemplo: el proveedor 12108 publica «reloj g-force cronografo funciona» 12 veces y el 44131 una: un clúster LOW de 13 listings en vez de 1 LOW + 11 UNIQUE.
+- Pureza (clústeres ≥ 2 miembros sin proveedor repetido) 0.787; 1.25 listings por proveedor.
+- Evidencia: `tablas.md` §3–§4, `summary-cv2.1-nj.json` (`partition`).
+
+## H-065 · 2026-09-25 · El juez listwise truncaba el JSON de qwen3:8b: 30 de 56 veredictos fallidos
+- `judge_listwise` reserva `200 + 130·k` tokens; qwen3:8b escribe ~180 por candidata, así que con 5–8 candidatas el JSON se corta y **todos** los veredictos del lote fallan (no se cachean). En los primeros 6 min de la corrida con pj-v1: 30 fallos de 56 pares. Se pasó `num_predict = 300 + 230·k`; en la repetición 0 fallos en 134 pares. La corrida se detuvo después por D-017 (pj-v2, modo par).
+- Evidencia: `docs/evidencia/cluster-v2/run-cv2.1-abortada.txt`, `run-cv2.1-pj-v1-detenida.txt`.
+
+## H-066 · 2026-09-25 · Con `fused` descendente, la cola del juez empieza por los pares sin foto
+- Sin visual, `fused` = coseno de título; los pares grises sin visual con título ≥ 0.918 superan a cualquier par gris con visual (máximo 0.918). De los 240 pares con veredicto de `cv2.1`, **192 (80 %) no tienen foto** en alguno de los dos lados; los 48 restantes entraron como candidatas del mismo objetivo. El juez de texto casi no vio pares con foto dudosa, que son el 87 % de la zona gris (138,787 de 159,711).
+- Evidencia: `tablas.md` §1 (cola gris) y §2; consulta sobre `pair_decisions` (`no_visual`).
+
+## H-067 · 2026-09-25 · El juez pj-v2 en 45 min: 235 pares, 16 aceptados, 17 listings cambian de tier
+- `qwen3:8b` texto, `pj-v2`, modo par con señales de `candidate_pairs` (coseno visual, pHash), solo clase `a` por `fused` (D-015, D-017). GPU compartida con el benchmark `pj-v2` del agente-juez. 235 pares en vivo en 2,709 s: **11.5 s/par** (p50 11.5, p90 12.7), 0 fallos de infraestructura o JSON.
+- Relaciones: SAME 12, VARIANT 3, DIFFERENT_MODEL 117, DIFFERENT 82, UNSURE 21. Con D-015 (+ caché de `pj-v2`): 16 ACCEPT, 78 REJECT con veto (DIFFERENT_MODEL ≥ 0.8 con conflicto concreto), 146 siguen GRAY.
+- Efecto en `cv2.1` frente a `cv2.1-nj`: 17 de 25,904 listings cambian de tier; 8 clústeres con ≤ 2 proveedores pasan a tener un listing en un clúster con ≥ 3; UNIQUE 18,889 → 18,881; MEDIUM 618 → 621. Un REJECT del juez no cambia clústeres (GRAY y REJECT valen 0 en la media): solo veta y deja constancia.
+- A 11.5 s/par, juzgar la clase `a` entera (149,453 pares) costaría ≈ 477 h de GPU (≈ 20 días): el juez local no puede cerrar la zona gris; solo verificar candidatos concretos.
+- Evidencia: `summary-cv2.1-juez-en-vivo.json`, `run-cv2.1-juez-en-vivo.txt`, `tablas.md` §2, §5, §6.
+
+## H-068 · 2026-09-25 · Casos H-005: sin encadenamiento ni fusiones erróneas, pero fragmentados en sub-modelos y UNIQUE falsos
+- Baby Yoda: los dos listings de título idéntico (proveedores 75 y 269883) quedan juntos (LOW); «star wars the child baby yoda peluche» (5935, $39,700 frente a $76,000) queda aparte.
+- Proyector astronauta: 32 listings de 31 proveedores en 12 clústeres PRODUCT: núcleo de 9 proveedores (HIGH) y sub-modelos (galaxia 5, bluetooth 4, parlante 3, estrellas 3, bluetooth + control 3), tres LOW y un UNIQUE («peluche astronauta proyector»). La familia bge a 0.80 los reparte en 6 familias.
+- Cepillo secador one step: 18 listings / 18 proveedores → núcleo de 6 (HIGH), «voluminizador» 5 (MEDIUM), «3 en 1» 2 (LOW) y 6 UNIQUE (2 son combos con plancha; «lemman», «2336», «control volumen» y «alisador 3 en 1» probablemente no).
+- Cámara espía A9: núcleo de 4 (MEDIUM), versión magnética wifi (LOW) y 2 UNIQUE («mini camara espia a9», «camara a9 mini vision nocturna») con pares grises pendientes.
+- Audífonos F9: «audifonos f9» 4 proveedores (MEDIUM), variante con power bank 5 (MEDIUM), 1 LOW y 4 UNIQUE; ver H-069.
+- Precisión: en las muestras aparecen fusiones dudosas por `title_core` igual con tallas distintas («juego de llaves» x8 / 145 piezas, $41k–$230k, ya descrito en H-119) y por visual alto con modelos distintos (zapatos «verona»/«amparo»/«velez», soportes de TV de rangos distintos).
+- Evidencia: `tablas.md` §4 y §7.
+
+## H-069 · 2026-09-25 · MiniLM falla en títulos cortos: «audifonos f9» frente a «audifonos bluetooth f9» = 0.69 (bge-m3 0.93)
+- Sin foto, la regla inicial rechazaba todo par con MiniLM < 0.867; ese par (Jaccard 0.67, bge-m3 0.93) salía REJECT y el listing quedaba como UNIQUE «sin dudas». Un REJECT oculta un competidor posible a la fase de ganadores (H-018).
+- 11,032 pares sin visual tenían Jaccard ≥ 0.5 o bge-m3 ≥ 0.80 con MiniLM < 0.867: ahora son GRAY (`GRAY_NO_VISUAL` 9,892 → 20,924; D-069). No cambia ningún clúster, sí la cola del juez y las cotas de la fase 4.
+- Evidencia: consulta sobre `pair_decisions`/`candidate_pairs` (evidencia §1, §7).

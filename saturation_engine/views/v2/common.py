@@ -6,7 +6,9 @@
 * **Optional tables.** ``candidate_pairs``, ``pair_judgments``, ``product_concepts``
   and ``concepts`` are produced by other branches. They are read only with raw SQL
   after checking ``to_regclass`` and ``information_schema.columns``, so a missing
-  table or column degrades to ``None`` instead of a 500 (D-112).
+  table or column degrades to ``None`` instead of a 500 (D-112). Since migration
+  0008 ``candidate_pairs`` always exists; the review queue treats an *empty*
+  table like a missing one (:meth:`OptionalTables.has_rows`).
 * **Products.** Product summaries (title, price, supplier, main image, gallery)
   are fetched in bulk with one SQL round-trip per concern.
 """
@@ -143,6 +145,7 @@ class OptionalTables:
 
     def __init__(self) -> None:
         self._cols: dict[str, frozenset[str]] = {}
+        self._rows: dict[str, bool] = {}
 
     def columns(self, table: str) -> frozenset[str]:
         if table not in self._cols:
@@ -163,6 +166,19 @@ class OptionalTables:
     def has(self, table: str, *columns: str) -> bool:
         cols = self.columns(table)
         return bool(cols) and all(c in cols for c in columns)
+
+    def has_rows(self, table: str) -> bool:
+        """The table exists and holds at least one row.
+
+        A migrated but still empty table (e.g. ``candidate_pairs`` before
+        ``build_candidate_pairs`` runs) must degrade like a missing one wherever
+        a fallback exists.
+        """
+        if table not in self._rows:
+            self._rows[table] = bool(self.columns(table)) and bool(
+                fetch_scalar(f"SELECT EXISTS (SELECT 1 FROM {connection.ops.quote_name(table)})")
+            )
+        return self._rows[table]
 
     # -- SQL fragments built from whitelisted column names only --------------
     def signal_select(self, alias: str = "cp") -> str:

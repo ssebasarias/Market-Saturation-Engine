@@ -142,6 +142,7 @@ class PairLabelSerializer(serializers.Serializer):
     label = serializers.CharField()
     source = serializers.CharField()
     labeled_by = serializers.CharField(allow_null=True)
+    origin = serializers.CharField(allow_null=True, required=False)
     notes = serializers.CharField(allow_null=True, allow_blank=True)
     created_at = serializers.DateTimeField()
 
@@ -223,8 +224,8 @@ class PairLabelInputSerializer(serializers.Serializer):
     label = serializers.ChoiceField(choices=[c for c, _ in PairLabel.LABEL_CHOICES])
     notes = serializers.CharField(required=False, allow_blank=True, allow_null=True, max_length=4000)
     labeled_by = serializers.CharField(required=False, allow_blank=True, allow_null=True, max_length=128)
-    # Queue the pair came from (e.g. "candidate_pairs:gray"). PairLabel has no column for it yet,
-    # so it is stored as a parseable "[origen=...]" prefix of `notes` (D-116).
+    # Queue the pair came from (e.g. "candidate_pairs:gray"): stored in PairLabel.origin
+    # (migration 0011) and, for older readers, as a parseable "[origen=...]" prefix of `notes` (D-116).
     origin = serializers.RegexField(r"^[a-z0-9_:.-]{1,64}$", required=False, allow_blank=True, allow_null=True)
 
     def validate(self, attrs):
@@ -241,6 +242,7 @@ class PairLabelInputSerializer(serializers.Serializer):
         origin = (attrs.pop("origin", None) or "").strip()
         if origin:
             notes = f"{ORIGIN_PREFIX}{origin}] {notes}".strip()
+        attrs["origin"] = origin or None
         attrs["notes"] = notes or None
         return attrs
 

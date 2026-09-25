@@ -1,0 +1,109 @@
+[
+  {
+    "kind": "sample",
+    "argv": [
+      "scripts/judge_benchmark.py",
+      "sample"
+    ],
+    "started": "2026-09-24T23:22:25",
+    "elapsed_s": 19.7,
+    "n_products_visual": 19407,
+    "n_seeds": 400,
+    "seed": 42,
+    "cross_candidates": 1859,
+    "band_available": {
+      "v080-085": 648,
+      "v085-090": 565,
+      "v090-095": 464,
+      "v095-100": 182
+    },
+    "free_available": {
+      "titulo_identico_cross": 495,
+      "mismo_prov_casi_identico": 3322,
+      "mismo_prov_titulo_distinto": 233
+    },
+    "extra_seed_rounds_hard_negatives": 0,
+    "pairs": {
+      "v080-085": 25,
+      "v085-090": 25,
+      "v090-095": 25,
+      "v095-100": 25,
+      "titulo_identico_cross": 20,
+      "mismo_prov_casi_identico": 20,
+      "mismo_prov_titulo_distinto": 20
+    }
+  },
+  {
+    "kind": "run",
+    "config": "text:gemma3:4b",
+    "argv": [
+      "scripts/judge_benchmark.py",
+      "run",
+      "--configs",
+      "text:gemma3:4b",
+      "--no-report"
+    ],
+    "started": "2026-09-24T23:29:12",
+    "elapsed_s": 1652.8,
+    "n_pairs": 160,
+    "n_new_calls": 160,
+    "mean_power_w": 55.6,
+    "power_samples": 788
+  },
+  {
+    "kind": "run",
+    "config": "text:qwen3:8b",
+    "argv": [
+      "scripts/judge_benchmark.py",
+      "run",
+      "--configs",
+      "text:qwen3:8b",
+      "--no-report"
+    ],
+    "started": "2026-09-24T23:56:48",
+    "elapsed_s": 2683.5,
+    "n_pairs": 160,
+    "n_new_calls": 160,
+    "mean_power_w": 59.2,
+    "power_samples": 1281
+  },
+  {
+    "kind": "run",
+    "config": "vision:qwen2.5vl:7b",
+    "argv": [
+      "scripts/judge_benchmark.py",
+      "run",
+      "--configs",
+      "vision:qwen2.5vl:7b",
+      "--groups",
+      "v080-085,v085-090,v090-095,v095-100",
+      "--per-group",
+      "10"
+    ],
+    "started": "2026-09-25T00:42:30",
+    "elapsed_s": 672.5,
+    "n_pairs": 40,
+    "n_new_calls": 39,
+    "mean_power_w": 57.6,
+    "power_samples": 317
+  },
+  {
+    "kind": "run",
+    "config": "text:qwen3:8b@pj-v2",
+    "argv": [
+      "scripts/judge_benchmark.py",
+      "run",
+      "--configs",
+      "text:qwen3:8b@pj-v2",
+      "--groups",
+      "titulo_identico_cross,mismo_prov_titulo_distinto,v095-100",
+      "--no-report"
+    ],
+    "started": "2026-09-25T01:07:11",
+    "elapsed_s": 1494.7,
+    "n_pairs": 65,
+    "n_new_calls": 65,
+    "mean_power_w": 62.1,
+    "power_samples": 721
+  }
+]

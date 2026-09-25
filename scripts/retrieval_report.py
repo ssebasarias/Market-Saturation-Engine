@@ -486,6 +486,7 @@ def main():
         Path(args.out).write_text(text, encoding="utf-8")
         print(f"written {args.out}")
     else:
+        sys.stdout.reconfigure(encoding="utf-8", errors="replace")  # cp1252 when redirected (H-124)
         sys.stdout.write(text)
 
 

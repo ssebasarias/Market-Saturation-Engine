@@ -156,3 +156,12 @@ def test_accepts_strings_and_rounds_volume():
 def test_garbage_values_are_treated_as_missing():
     out = normalize_physical("n/a", "x", None, "")
     assert out.weight_kg is None and out.volume_cm3 is None
+
+
+@pytest.mark.parametrize("bad", [float("nan"), "NaN", float("inf"), "Infinity"])
+def test_non_finite_values_are_unknown(bad):
+    # H-125: NaN passed every comparison and ended up stored as weight_kg_norm = NaN
+    n = normalize_physical(bad, bad, bad, bad)
+    assert n.weight_kg is None and n.volume_cm3 is None
+    n = normalize_physical(2.5, 10, bad, 20)
+    assert n.weight_kg == 2.5 and n.volume_cm3 is None and n.dims_are_placeholder  # partially filled

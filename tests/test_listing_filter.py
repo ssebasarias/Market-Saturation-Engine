@@ -174,3 +174,10 @@ def test_description_alone_never_flags_a_real_product():
 )
 def test_code_only_titles_are_products_unless_symbolic_price(title, price, expected):
     assert kind(title, price) is expected
+
+
+@pytest.mark.parametrize("price", [float("nan"), "NaN", "nan", float("inf"), "-Infinity"])
+def test_non_finite_price_is_unknown_not_a_crash(price):
+    # H-125: Decimal('NaN') <= 100 raised InvalidOperation inside classify_listing
+    assert classify_listing("Audífonos F9", None, price, None).kind is ListingKind.PRODUCT
+    assert classify_listing("Obsequio", None, price, {"sale_price": 50}).kind is ListingKind.SERVICE_OR_ADJUSTMENT

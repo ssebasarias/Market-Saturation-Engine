@@ -1,0 +1,405 @@
+{
+  "build_version": "cv2.1",
+  "pairs_build": "all",
+  "options": {
+    "use_judge": true,
+    "judge_budget_minutes": 45.0,
+    "judge_max_pairs": null,
+    "judge_cache_only": false,
+    "vision": false,
+    "vision_share": 0.35,
+    "limit_products": null
+  },
+  "config": {
+    "bands": {
+      "version": "bands-v1",
+      "w_visual": 0.6,
+      "w_title": 0.4,
+      "visual_accept": 0.953,
+      "phash_accept_max": 4,
+      "phash_visual_min": 0.783,
+      "title_exact_visual_min": 0.7,
+      "gray_visual_min": 0.783,
+      "title_accept": 0.867,
+      "jaccard_accept": 0.81,
+      "text_only_title_accept": 0.95,
+      "text_only_jaccard_accept": 0.81,
+      "reject_visual_below": 0.783,
+      "reject_title_below": 0.95,
+      "price_ratio_min": 0.25,
+      "price_floor": 1000.0,
+      "no_visual_gray_title_min": 0.867,
+      "accept_weight_floor": {
+        "AUTO_ACCEPT": 0.88,
+        "PHASH": 0.88,
+        "TITLE_EXACT": 0.88,
+        "JUDGE_TEXT": 0.9,
+        "JUDGE_VISION": 0.9,
+        "HUMAN": 0.95
+      },
+      "same_supplier_factor": 0.5,
+      "veto_reasons": [
+        "JUDGE_DIFFERENT",
+        "HUMAN_DIFFERENT"
+      ]
+    },
+    "cluster": {
+      "version": "cluster-v1",
+      "cut": 0.85,
+      "max_size": 200,
+      "tighten_step": 0.01,
+      "variant_attach": true,
+      "variant_min_fused": 0.92,
+      "component_alarm": 50
+    },
+    "family": {
+      "version": "family-v1",
+      "cut": 0.8,
+      "knn_k": 30,
+      "edge_min": 0.7,
+      "max_size": 400,
+      "tighten_step": 0.01,
+      "min_children_without_concept": 2
+    },
+    "arbiter": {
+      "version": "arbiter-v1",
+      "text_model": "qwen3:8b",
+      "vision_model": "qwen2.5vl:7b",
+      "prompt_version": "pj-v2",
+      "vision": false,
+      "listwise": "auto",
+      "max_per_prompt": 8,
+      "listwise_num_predict": [
+        300,
+        230
+      ],
+      "accept_relations": [
+        "SAME",
+        "VARIANT"
+      ],
+      "reject_relations": [
+        "DIFFERENT_MODEL"
+      ],
+      "reject_min_confidence": 0.8,
+      "reject_requires_conflict": true,
+      "trusted_models": [
+        "qwen3:8b"
+      ],
+      "trusted_prompt_versions": [
+        "pj-v2"
+      ],
+      "judge_classes": [
+        "a"
+      ],
+      "gain_first": false,
+      "escalate_conf_below": 0.6,
+      "escalate_on_guard": true,
+      "budget_minutes": 45.0,
+      "max_pairs": null,
+      "max_consecutive_failures": 3
+    }
+  },
+  "universe": {
+    "n_products": 25904,
+    "n_with_visual": 19373,
+    "n_loaded": 746806,
+    "n_in_universe": 746806,
+    "n_pairs": 746806,
+    "n_human_labels": 0
+  },
+  "bands_initial": {
+    "band": {
+      "GRAY": 148679,
+      "REJECT": 541506,
+      "ACCEPT": 11360,
+      "SAME_SUPPLIER": 45261
+    },
+    "cross_supplier_band": {
+      "GRAY": 148679,
+      "REJECT": 541506,
+      "ACCEPT": 11360
+    },
+    "reason": {
+      "GRAY_VISUAL": 138787,
+      "NO_VISUAL_LOW_TITLE": 201641,
+      "PRICE_GAP": 111380,
+      "LOW_SIGNAL": 228485,
+      "VISUAL_TITLE": 4585,
+      "SAME_SUPPLIER": 45261,
+      "TITLE_EXACT": 1855,
+      "GRAY_NO_VISUAL": 9892,
+      "VISUAL_HIGH": 2791,
+      "PHASH": 855,
+      "TEXT_ONLY": 1246,
+      "VISUAL_JACCARD": 28
+    },
+    "band_initial": {
+      "GRAY": 148679,
+      "REJECT": 541506,
+      "ACCEPT": 11360,
+      "SAME_SUPPLIER": 45261
+    },
+    "n_pairs": 746806,
+    "n_cross_supplier": 701545,
+    "n_veto": 0
+  },
+  "bands_final": {
+    "band": {
+      "GRAY": 148585,
+      "REJECT": 541584,
+      "ACCEPT": 11376,
+      "SAME_SUPPLIER": 45261
+    },
+    "cross_supplier_band": {
+      "GRAY": 148585,
+      "REJECT": 541584,
+      "ACCEPT": 11376
+    },
+    "reason": {
+      "GRAY_VISUAL": 138740,
+      "NO_VISUAL_LOW_TITLE": 201641,
+      "PRICE_GAP": 111380,
+      "LOW_SIGNAL": 228485,
+      "VISUAL_TITLE": 4585,
+      "SAME_SUPPLIER": 45261,
+      "TITLE_EXACT": 1855,
+      "GRAY_NO_VISUAL": 9700,
+      "VISUAL_HIGH": 2791,
+      "PHASH": 855,
+      "JUDGE_WEAK_DIFFERENT": 124,
+      "TEXT_ONLY": 1246,
+      "VISUAL_JACCARD": 28,
+      "JUDGE_UNSURE": 21,
+      "JUDGE_DIFFERENT": 78,
+      "JUDGE_SAME": 16
+    },
+    "band_initial": {
+      "GRAY": 148679,
+      "REJECT": 541506,
+      "ACCEPT": 11360,
+      "SAME_SUPPLIER": 45261
+    },
+    "n_pairs": 746806,
+    "n_cross_supplier": 701545,
+    "n_veto": 78
+  },
+  "first_pass": {
+    "n_clusters": 21469,
+    "clusters_le2": 20823,
+    "gray_queue": {
+      "a": 139170,
+      "b": 9505,
+      "a_gain": 138939,
+      "same_cluster": 98
+    },
+    "partition": {
+      "n_edges_accept": 11361,
+      "n_edges_same_supplier": 45261,
+      "n_veto_pairs": 3,
+      "n_merges": 3549,
+      "n_veto_blocked": 0,
+      "tightened": [],
+      "n_variant_attached": 200,
+      "n_variant_grouped": 1221,
+      "accept_graph_max_component": 215,
+      "accept_graph_components_over_alarm": 11
+    }
+  },
+  "judge": {
+    "enabled": true,
+    "cache_only": false,
+    "cache_rows": 613,
+    "cache_trusted_models": [
+      "qwen3:8b"
+    ],
+    "cache_trusted_prompts": [
+      "pj-v2"
+    ],
+    "cache_applied": {
+      "reject": 3,
+      "accept": 1
+    },
+    "prompt_version": "pj-v2",
+    "listwise_prompt_version": "pjl-v1",
+    "listwise": false,
+    "text_model": "qwen3:8b",
+    "live": {
+      "n_batches": 37,
+      "n_text_pairs": 235,
+      "n_text_listwise_pairs": 0,
+      "n_text_single_pairs": 235,
+      "n_vision": 0,
+      "n_escalation_queued": 0,
+      "n_cached_hits": 0,
+      "n_failures": 0,
+      "text_call_s": {
+        "n": 235,
+        "mean": 11.53,
+        "p50": 11.51,
+        "p90": 12.67
+      },
+      "text_s_per_pair": {
+        "mean": 11.53,
+        "p50": 11.51,
+        "p90": 12.67
+      },
+      "vision_call_s": {
+        "n": 0,
+        "mean": null,
+        "p50": null,
+        "p90": null
+      },
+      "relations_text": {
+        "SAME": 12,
+        "DIFFERENT_MODEL": 117,
+        "DIFFERENT": 82,
+        "UNSURE": 21,
+        "VARIANT": 3
+      },
+      "relations_vision": {},
+      "relations_final": {
+        "SAME": 12,
+        "DIFFERENT_MODEL": 117,
+        "DIFFERENT": 82,
+        "UNSURE": 21,
+        "VARIANT": 3
+      },
+      "by_class": {
+        "a": 235
+      },
+      "json_errors": {},
+      "stopped": "budget",
+      "vision_stopped": "exhausted",
+      "elapsed_s": 2708.8,
+      "text_elapsed_s": 2708.8,
+      "vision_elapsed_s": 0.0,
+      "errors": []
+    },
+    "live_changes": {
+      "accept": 15,
+      "weak_different": 124,
+      "reject": 75,
+      "unsure": 21
+    },
+    "live_by_class": {
+      "a": {
+        "accept": 15,
+        "gray": 145,
+        "reject": 75
+      },
+      "b": {}
+    }
+  },
+  "clusters": {
+    "n_products": 25904,
+    "n_clusters": 21464,
+    "n_singletons": 18346,
+    "n_multi_member": 3118,
+    "n_multi_supplier": 2583,
+    "products_in_multi_supplier": 6337,
+    "max_size": 13,
+    "p99_size_multi": 6.0,
+    "max_suppliers": 9,
+    "size_hist": {
+      "1": 18346,
+      "2": 2261,
+      "3": 584,
+      "4-5": 232,
+      "6-10": 38,
+      "11-20": 3,
+      "21-50": 0,
+      "51-100": 0,
+      "101-200": 0,
+      ">200": 0
+    },
+    "suppliers_hist": {
+      "0": 0,
+      "1": 18881,
+      "2": 1934,
+      "3-5": 621,
+      "6-10": 28,
+      "11-20": 0,
+      ">20": 0
+    },
+    "tier_clusters": {
+      "LOW": 1934,
+      "UNIQUE": 18881,
+      "MEDIUM": 621,
+      "HIGH": 28
+    },
+    "tier_products": {
+      "LOW": 4044,
+      "UNIQUE": 19567,
+      "MEDIUM": 2107,
+      "HIGH": 186
+    },
+    "purity_multi": 0.787,
+    "listings_per_supplier_multi": 1.251,
+    "join_methods_nodes": {
+      "AUTO_ACCEPT": 4047,
+      "SINGLETON": 18346,
+      "TITLE_EXACT": 1712,
+      "PHASH": 476,
+      "SAME_SUPPLIER": 1312,
+      "JUDGE_TEXT": 11
+    },
+    "coherence_mean_median": 0.9125983715057373,
+    "coherence_min_p10": 0.7770374250411987,
+    "clusters_le2_suppliers": 20815,
+    "clusters_le2_with_pending_gray": 12563,
+    "n_verified": 8254,
+    "partition": {
+      "n_edges_accept": 11376,
+      "n_edges_same_supplier": 45261,
+      "n_veto_pairs": 78,
+      "n_merges": 3554,
+      "n_veto_blocked": 0,
+      "tightened": [],
+      "n_variant_attached": 200,
+      "n_variant_grouped": 1221,
+      "accept_graph_max_component": 215,
+      "accept_graph_components_over_alarm": 11
+    }
+  },
+  "families": {
+    "n_product_clusters": 21464,
+    "n_with_concept": 53,
+    "n_with_bge": 21464,
+    "n_rep_edges": 131989,
+    "n_families": 2750,
+    "families_by_source": {
+      "bge": 2704,
+      "concept+bge": 12,
+      "concept": 34
+    },
+    "product_clusters_in_family": 6866,
+    "n_disallowed_concept_merges": 1,
+    "tightened": [],
+    "n_products_with_concept": 66
+  },
+  "timings_s": {
+    "load_catalog": 0.19,
+    "load_pairs": 5.42,
+    "bands": 0.56,
+    "first_pass": 1.39,
+    "judge": 2709.14,
+    "cluster": 1.17,
+    "families": 10.54,
+    "total": 2728.64,
+    "persist": 21.28,
+    "command_total": 2750.2
+  },
+  "written": {
+    "families": 2750,
+    "products": 21464,
+    "memberships": 35298,
+    "pair_decisions": 746806,
+    "deleted": null
+  },
+  "consistency": {
+    "clusters_checked": 21464,
+    "n_suppliers_mismatches": 0,
+    "product_memberships": 25904,
+    "distinct_products": 25904
+  }
+}

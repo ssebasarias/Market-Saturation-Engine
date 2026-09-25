@@ -1,8 +1,14 @@
-"""DB tests for retrieval v2: embed_titles, build_candidate_pairs, enrich_candidate_pairs."""
+"""DB tests for retrieval v2: embed_titles, build_candidate_pairs, enrich_candidate_pairs.
+
+``image_hashes`` is created by migration 0004 (``ImageHash``); the "no hash
+table" path is simulated with ``tables_hidden`` (rename inside the test
+transaction) and hashes are inserted through the ORM.
+"""
 
 from __future__ import annotations
 
 import urllib.error
+import zlib
 from decimal import Decimal
 from io import StringIO
 
@@ -10,10 +16,10 @@ import numpy as np
 import pytest
 from django.core.management import call_command
 from django.core.management.base import CommandError
-from django.db import connection
 
 from saturation_engine.services import retrieval as r
 from saturation_engine.services import title_embeddings as te
+from tests.optional_tables import tables_hidden
 
 
 # ----------------------------------------------------------------------------- fakes
@@ -44,10 +50,16 @@ class FakeBge:
         return {"model": "fake-bge", "input": "title_clean", "digest": None}
 
 
+def _seed(text: str) -> int:
+    # zlib.crc32, not hash(): str hashes change per process (PYTHONHASHSEED), so the
+    # fixture vectors -- and any tie between neighbours -- changed from run to run.
+    return zlib.crc32(text.encode("utf-8"))
+
+
 def _text_vec(text: str, dim: int) -> np.ndarray:
     # texts sharing their first word are close (cos ~0.9), others ~random
-    base = np.random.default_rng(abs(hash(text.split()[0])) % 2**32).normal(size=dim)
-    noise = np.random.default_rng(abs(hash(text)) % 2**32).normal(size=dim)
+    base = np.random.default_rng(_seed(text.split()[0])).normal(size=dim)
+    noise = np.random.default_rng(_seed(text)).normal(size=dim)
     v = base + 0.3 * noise
     return (v / np.linalg.norm(v)).astype(np.float32)
 
@@ -237,33 +249,48 @@ def test_build_candidate_pairs_end_to_end(catalog, monkeypatch):
 @pytest.mark.django_db
 def test_build_python_api_signature_and_no_hash_table(catalog, monkeypatch):
     _embed(monkeypatch)
-    assert not r.image_hashes_available()
-    res = r.build_candidate_pairs(k_visual=3, k_title=3, visual_min=0.5, title_min=0.5)
+    with tables_hidden("image_hashes"):
+        assert not r.image_hashes_available()
+        res = r.build_candidate_pairs(k_visual=3, k_title=3, visual_min=0.5, title_min=0.5)
+        assert r.enrich_phash() == {"skipped": "image_hashes table not found"}
     assert "phash" not in res.stats["lane_pairs"]
     assert res.stats["universe"] == 5
     assert len(res.merged) == len(res.signals["visual_cos"])
+
+
+@pytest.mark.django_db
+def test_build_with_empty_hash_table_skips_phash_lane(catalog, monkeypatch):
+    _embed(monkeypatch)
+    assert r.image_hashes_available()  # migration 0004, no rows yet
+    res = r.build_candidate_pairs(k_visual=3, k_title=3, visual_min=0.5, title_min=0.5)
+    assert "phash" not in res.stats["lane_pairs"] and res.stats["image_hashes"] == 0
 
 
 # ----------------------------------------------------------------------------- enrich
 @pytest.mark.django_db
 def test_enrich_visual_max_img_and_phash(catalog, monkeypatch):
     _embed(monkeypatch)
+    from saturation_engine.models import ImageHash, ProductImage
+
     call_command("build_candidate_pairs", "--visual-min", "0.5", "--title-min", "0.5", stdout=StringIO())
-    # optional image_hashes table (created by feat/image-hashes; here ad hoc, rolled back)
-    with connection.cursor() as cur:
-        cur.execute(
-            "CREATE TABLE image_hashes (image_id bigint PRIMARY KEY, product_id bigint, "
-            "phash_int bigint, status varchar(20), bytes integer)"
-        )
-        cur.execute(
-            "INSERT INTO image_hashes VALUES (%s, 101, %s, 'OK', 50000), (%s, 101, %s, 'OK', 50000), "
-            "(%s, 102, %s, 'OK', 50000), (900001, 104, %s, 'OK', 50000), (900002, 104, %s, 'OK', 800), "
-            "(900003, 106, %s, 'OK', 50000), (900004, 106, %s, 'OK', 800)",
-            [catalog[(101, 0)], 0x0F0F0F0F0F0F0F0B, catalog[(101, 1)], 0x123456789ABCDEF0,
-             catalog[(102, 0)], 0x0F0F0F0F0F0F0F03,
-             # 104 and 106 share only generic images: a blank one (degenerate hash) and a tiny placeholder
-             -(2**63), 0x00FF00FF00FF1234, -(2**63), 0x00FF00FF00FF1234],
-        )
+
+    def extra_image(pid, pos):
+        return ProductImage.objects.create(product_id=pid, url=f"g{pid}-{pos}", position=pos).id
+
+    hashes = [  # (product_id, image_id, phash_int, bytes)
+        (101, catalog[(101, 0)], 0x0F0F0F0F0F0F0F0B, 50000),
+        (101, catalog[(101, 1)], 0x123456789ABCDEF0, 50000),
+        (102, catalog[(102, 0)], 0x0F0F0F0F0F0F0F03, 50000),
+        # 104 and 106 share only generic images: a blank one (degenerate hash) and a tiny placeholder
+        (104, extra_image(104, 1), -(2**63), 50000),
+        (104, extra_image(104, 2), 0x00FF00FF00FF1234, 800),
+        (106, extra_image(106, 0), -(2**63), 50000),
+        (106, extra_image(106, 1), 0x00FF00FF00FF1234, 800),
+    ]
+    ImageHash.objects.bulk_create([
+        ImageHash(image_id=img, product_id=pid, phash_int=h, phash=f"{h & (2**64 - 1):016x}", bytes=n)
+        for pid, img, h, n in hashes
+    ])
     out = StringIO()
     call_command("enrich_candidate_pairs", "--visual-max-img", "--phash", stdout=out)
     pairs = _pairs()
@@ -277,3 +304,50 @@ def test_enrich_visual_max_img_and_phash(catalog, monkeypatch):
                  "--title-min", "0.99", stdout=StringIO())
     p = _pairs()[(101, 102)]
     assert "phash" in p.lanes and p.phash_min_hamming == 1
+
+
+@pytest.mark.django_db
+def test_update_pair_column_skips_ids_reissued_by_a_rebuild(catalog, monkeypatch):
+    """H-120: enrich loads (id, pid_a, pid_b), computes for minutes, then UPDATEs by id.
+    A rebuild committed in between (TRUNCATE ... RESTART IDENTITY) hands the same ids
+    to other pairs; the values must not land on those pairs."""
+    from django.db import connection
+
+    from saturation_engine.models import CandidatePair
+
+    _embed(monkeypatch)
+    with connection.cursor() as cur:  # sequences survive the rollback of earlier tests
+        cur.execute("TRUNCATE candidate_pairs RESTART IDENTITY")
+    call_command("build_candidate_pairs", "--visual-min", "0.5", "--title-min", "0.5", stdout=StringIO())
+    ids, pa, pb = r.load_pairs()
+    stale = {int(i): (int(a), int(b)) for i, a, b in zip(ids, pa, pb)}
+    # concurrent rebuild with another pair set: ids restart at 1
+    call_command("build_candidate_pairs", "--rebuild", "--no-same-supplier", "--visual-min", "0.5",
+                 "--title-min", "0.5", stdout=StringIO())
+    now = {p.id: (p.pid_a, p.pid_b) for p in CandidatePair.objects.all()}
+    moved = [i for i in stale if i in now and now[i] != stale[i]]
+    kept = [i for i in stale if now.get(i) == stale[i]]
+    assert moved, "precondition: the rebuild re-issued some ids to other pairs"
+
+    n = r.update_pair_column("visual_max_img", ids, np.full(len(ids), 0.25), "real", pa, pb)
+
+    assert n == len(kept)
+    for p in CandidatePair.objects.all():
+        if p.visual_max_img is not None:
+            assert stale.get(p.id) == (p.pid_a, p.pid_b)
+    assert not CandidatePair.objects.filter(id__in=moved, visual_max_img__isnull=False).exists()
+
+
+@pytest.mark.django_db
+def test_build_refuses_non_empty_table_before_computing(catalog, monkeypatch):
+    from saturation_engine.models import CandidatePair
+
+    CandidatePair.objects.create(pid_a=101, pid_b=102, build_version="old")
+
+    def boom(*a, **k):
+        raise AssertionError("the build must not be computed when it cannot be written")
+
+    monkeypatch.setattr(r, "build_candidate_pairs", boom)
+    with pytest.raises(CommandError, match="--rebuild"):
+        call_command("build_candidate_pairs", stdout=StringIO())
+    assert CandidatePair.objects.count() == 1

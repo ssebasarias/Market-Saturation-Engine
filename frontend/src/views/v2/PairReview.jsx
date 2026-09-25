@@ -178,6 +178,8 @@ export default function PairReview() {
 
   useEffect(() => {
     const onKey = (e) => {
+      // Holding a key auto-repeats: without this, one press labelled several pairs unseen (H-133).
+      if (e.repeat) return
       const tag = (e.target.tagName || '').toLowerCase()
       if (tag === 'input' || tag === 'textarea' || tag === 'select' || e.ctrlKey || e.metaKey || e.altKey) return
       const l = LABELS.find((x) => x.key === e.key)
@@ -240,11 +242,11 @@ export default function PairReview() {
           <div className="v2-actionbar">
             <div className="v2-actions">
               {LABELS.map((l) => (
-                <button key={l.code} className={`v2-lbtn ${l.cls}`} onClick={() => label(l.code)}>
+                <button key={l.code} className={`v2-lbtn ${l.cls}`} onClick={(e) => { e.currentTarget.blur(); label(l.code) }}>
                   <kbd>{l.key}</kbd>{l.text}
                 </button>
               ))}
-              <button className="v2-lbtn skip" onClick={skip}><kbd>→</kbd>Siguiente <ArrowRight size={15} /></button>
+              <button className="v2-lbtn skip" onClick={(e) => { e.currentTarget.blur(); skip() }}><kbd>→</kbd>Siguiente <ArrowRight size={15} /></button>
             </div>
             <div className="v2-notes">
               <input value={notes} onChange={(e) => setNotes(e.target.value)} placeholder="Nota opcional (p. ej. «misma foto, distinto voltaje»)…" maxLength={4000} />

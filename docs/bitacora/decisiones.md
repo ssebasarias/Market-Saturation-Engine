@@ -235,6 +235,7 @@ Formato: **ID · Fecha · Título** → Contexto / Opciones / Decisión / Eviden
 - **Contexto:** `candidate_pairs`, `pair_judgments`, `product_concepts`, `concepts` no están en `desarrollo` y cambian en caliente (H-117).
 - **Decisión:** `OptionalTables` comprueba existencia y columnas en cada petición; los SELECT se arman solo con columnas de una lista blanca fija (`NULL AS col` si falta); si falta la tabla, los campos salen vacíos y un bloque `available` lo indica; la cola de revisión cae a pares de `title_core` idéntico.
 - **Evidencia:** tests `test_optional_tables_missing_degrade`, `test_evidence_with_partial_candidate_pairs_columns`, `test_fallback_title_core_when_candidate_pairs_missing`.
+- **Actualización (rama `fix/tests-after-merge`, tras fusionar `feat/retrieval-v2` e `feat/image-hashes`):** `candidate_pairs` (migración 0008) e `image_hashes` (0004) ya existen siempre. Una `candidate_pairs` vacía (antes de `build_candidate_pairs`) dejaba la cola de revisión vacía, con `fallback: false` y sin aviso; ahora `OptionalTables.has_rows()` hace que la cola la trate como ausente y caiga a `title_core` (test `test_empty_candidate_pairs_falls_back_to_title_core`). Overview y evidencia del clúster siguen diciendo `available: true` con 0 filas. En los tests, la ausencia se simula renombrando la tabla dentro de la transacción (`tests/optional_tables.py`) y las filas se crean con los modelos; `pair_judgments`, `product_concepts` y `concepts` siguen con DDL ad hoc (solo si no existen) hasta que se fusionen sus modelos.
 - **Estado:** vigente hasta que esas tablas se fusionen con sus modelos.
 
 ## D-113 · 2026-09-25 · Colas de revisión: `gray`, `winners`, `random`
@@ -392,3 +393,295 @@ Formato: **ID · Fecha · Título** → Contexto / Opciones / Decisión / Eviden
   - `ClusterV2.n_suppliers` / `n_suppliers_verified` no se tocan: son del clusterizador. Las diferencias de recuento se registran en `breakdown` y en la evidencia.
   - `breakdown.params` guarda todos los parámetros efectivos, el prior y la versión del modelo (`wv2.1`).
 - **Estado:** vigente.
+## D-080 · 2026-09-25 · Interfaz única del juez: `services/pair_judge.py` + caché `pair_judgments` (propuesta)
+- **Contexto:** el árbitro viejo era solo texto, tenía un prompt contradictorio, ignoraba la confianza y cacheaba los fallos (auditoría §3.4; H-010).
+- **Decisión (propuesta):** todo juicio LLM/VLM de pares pasa por `judge_pair` / `judge_listwise`, con:
+  - relación de 5 clases y `same_product = SAME|VARIANT`;
+  - prompt versionado (`pj-v1`, lista `pjl-v1`) y esquema JSON acotado;
+  - caché `pair_judgments` (pid_a < pid_b; clave única con modo, modelo y versión; hash de entrada para invalidar);
+  - fallos (JSON inválido, imagen ausente) nunca cacheados; errores de infraestructura como excepción, nunca como «no match».
+- **Evidencia:** `docs/pair-judge.md`; 86 tests; 0 JSON inválidos en 360 juicios (H-090).
+- **Estado:** propuesta (implementada en `feat/pair-judge`, migración `0005_pair_judgments`).
+
+## D-081 · 2026-09-25 · gemma3:4b fuera del rol de juez de pares (propuesta)
+- **Contexto:** H-091. Sin regla es liberal (65 % «mismo» en negativos duros); con la regla completa su lista de comprobación colapsa y lo vuelve todo «distinto».
+- **Decisión (propuesta):** gemma3:4b sigue para extracción masiva (D-011) y como pre-filtro barato, no como juez que decida un match.
+- **Estado:** propuesta.
+
+## D-082 · 2026-09-25 · Regla de coherencia: pasar a modo «ligero» en la próxima versión (propuesta)
+- **Contexto:** H-091/H-092. La regla completa (modelo, capacidad o combo en «no» ⇒ DIFFERENT_MODEL) cambió 99/160 veredictos de gemma3 y 4/160 de qwen3. Los campos `mismo_modelo` y `misma_capacidad` no son fiables en modelos de 4–8B. El modo ligero (solo tipo o función en «no» ⇒ DIFFERENT) no cambió ningún veredicto crudo.
+- **Decisión (propuesta):** en la versión siguiente del juez (`pj-v2`), aplicar solo la regla ligera y conservar la decisión cruda. Mientras tanto, los consumidores leen `relation_raw` y `comparison` de `pair_judgments.evidence` si necesitan otra política.
+- **Estado:** propuesta (requiere nueva `prompt_version` para no mezclar cachés).
+
+## D-083 · 2026-09-25 · Prompt `pj-v2`: la duda va a UNSURE y se usan las señales ya calculadas (propuesta, sin medir)
+- **Contexto:** H-092/H-093. `pj-v1` nunca produce UNSURE y resuelve la duda como DIFFERENT_MODEL, que es el error caro para ganadores (H-018). El juez de texto no sabe que las fotos son casi idénticas.
+- **Decisión (propuesta):**
+  1. Regla 2: si solo coincide la categoría general, responder UNSURE.
+  2. DIFFERENT_MODEL/DIFFERENT exigen una diferencia concreta visible en ambas publicaciones (referencia, capacidad, piezas, función, usuario).
+  3. Añadir a «DATOS CALCULADOS» el coseno visual SigLIP y la distancia pHash del par.
+  4. Regla de coherencia ligera (D-082).
+  5. Quitar `solo_variantes` (95.6 % «no» en qwen3).
+  6. Validar con la hoja de revisión humana antes de adoptarlo.
+- **Estado:** propuesta; no se midió esta noche porque el orquestador pidió liberar la GPU.
+
+## D-084 · 2026-09-25 · Modelo y modo por banda de similitud visual (propuesta)
+- **Contexto:** reporte del benchmark §4–§7 y §11. Todas las configuraciones de `pj-v1` se inclinan a «distinto» y ninguna emite UNSURE (H-092). La visión no aportó discriminación (H-097).
+- **Decisión (propuesta):**
+  - **≥ 0.95:** aceptar primero por evidencia determinista (pHash casi idéntico, `title_core` idéntico). El resto va a qwen3:8b texto con `pj-v2`. Un DIFFERENT_* sin conflicto concreto no rechaza.
+  - **0.85–0.95:** qwen3:8b texto como juez de la zona gris. Para ganadores, solo rechaza con un conflicto concreto.
+  - **0.80–0.85:** sin juez por defecto (rechazo), salvo señales de texto fuertes.
+  - **Candidatos a ganador:** consenso qwen3:8b texto + qwen2.5vl:7b visión, y los desacuerdos van a revisión humana.
+  - **gemma3:4b:** nunca decide un match.
+- **Costo por 1.000 pares:** 3.71 GPU·h (qwen3 texto), 4.64 GPU·h (qwen2.5vl visión), 8.35 GPU·h (consenso); 0.220 / 0.268 / 0.488 kWh.
+- **Estado:** propuesta. Muestra de visión chica (39 pares).
+
+## D-085 · 2026-09-25 · Etiquetas plata = consenso de dos configuraciones; los desacuerdos van a revisión humana (propuesta)
+- **Contexto:** κ entre modelos < 0.7 (H-094); DoorDash etiqueta con consenso de dos VLM (research 01 §4).
+- **Decisión (propuesta):**
+  - Un par entra como etiqueta plata solo si qwen3:8b (texto) y qwen2.5vl:7b (visión) coinciden en `same_product`.
+  - Los desacuerdos van a la hoja de revisión del dueño (fase 6 del plan). Los 15 del reporte §9 son la semilla.
+  - Ninguna etiqueta del juez entrena al Decider sin pasar por este filtro.
+- **Estado:** propuesta.
+
+## D-086 · 2026-09-25 · Uso compartido de la GPU: mismo `num_ctx` y trabajos agrupados por modelo (propuesta)
+- **Contexto:** H-098; solo cabe un modelo en la RTX 4060.
+- **Decisión (propuesta):**
+  - `JUDGE_NUM_CTX = 6144`, igual que concept-v2.
+  - Los trabajos del juez se agrupan por modelo (todos los pares de texto, luego todos los de visión), no se intercalan.
+  - Los benchmarks reportan `compute_s` además del tiempo de pared.
+- **Estado:** propuesta (el `num_ctx` ya está implementado).
+
+## D-087 · 2026-09-25 · Versión de prompt vigente: `pj-v1` / `pjl-v1`; la próxima, `pj-v2` (propuesta)
+- `pj-v1`: el prompt medido en este benchmark (regla de coherencia completa). Los veredictos en `pair_judgments` de mse_dev llevan esa versión.
+- `pj-v2` (D-083) cambia las reglas y la política de la regla de coherencia. Debe usar otra versión para que la caché no mezcle criterios.
+- **Estado:** propuesta.
+
+## D-015 · 2026-09-25 · Reglas de uso del juez mientras el prompt esté sesgado
+- **Contexto:** benchmark del juez (H-090…H-099): con `pj-v1` los tres modelos se inclinan a "distinto" y nunca emiten UNSURE; gemma3:4b acepta el 65 % de los negativos duros en crudo; qwen3:8b solo confirma el 60–70 % de los pares con título idéntico. Para detectar ganadores, un "distinto" falso fragmenta el clúster y fabrica un ganador falso (H-018).
+- **Decisión:** (1) único juez de zona gris: `qwen3:8b` texto; gemma3:4b nunca decide un match; visión desactivada por defecto. (2) SAME/VARIANT ⇒ ACCEPT; DIFFERENT_MODEL con confianza ≥ 0.8 ⇒ REJECT; cualquier otro "distinto" ⇒ sigue GRAY (no rechaza, no verifica). (3) Presupuesto de juez esta noche ≤ 45 min, solo pares que tocan clústeres con ≤2 proveedores. (4) El agente-juez implementa y mide `pj-v2` (duda → UNSURE, conflicto concreto obligatorio, señales numéricas como dato); si cumple ≥90 % "mismo" en título idéntico y ≤10 % en negativos duros, pasa a ser el prompt por defecto.
+- **Estado:** vigente.
+
+## D-050 · 2026-09-24 · Ficha de concepto con dominio de uso de lista cerrada (25) y nunca adivinar
+- **Contexto:** H-013/H-020. El clasificador v1 producía texto libre en inglés, sin vocabulario, y no guardaba nada si fallaba. El encargo pide separar por **función** (peluche térmico ≠ peluche de juguete ≠ peluche para perro) y unir variantes.
+- **Opciones:** (a) clasificar el título en una taxonomía profunda (GPT/GS1); (b) ficha plana {tipo, función, usuario, dominio de uso, concepto, variantes}; (c) solo embeddings.
+- **Decisión:** (b), según research 03 §3/§5.
+  - `dominio_uso` sale de una lista fija de 25 dominios en español (`services/concept_taxonomy.py`), impuesta por `enum` en el JSON Schema. La lista incluye `fiestas_eventos`, `bienestar_sexual` y `no_producto`, que en la prueba de research 03 faltaban.
+  - `no_clasificado` solo se usa al guardar, cuando la respuesta no valida; el LLM nunca lo ve.
+  - La conversión de respuestas libres acepta únicamente alias inequívocos.
+  - `usuario_objetivo` también usa `enum` (7 valores), que es más barato y consistente que el texto libre.
+- **Evidencia:** `docs/evidencia/2026-09-24-concept-v2.md` §2; H-050.
+- **Estado:** vigente.
+
+## D-051 · 2026-09-24 · Salida del LLM con claves cortas y opcionales omitidas (prompt vigente `concept-v2.4`)
+- **Contexto:** la generación domina la latencia (H-052). Con claves largas y `null` explícitos (v2.0), cada producto costaba ~130 tokens.
+- **Decisión:**
+  - El LLM responde `tipo, funcion, usuario, dominio, concepto, variante{…}, combo, vendible, [marca], [motivo]`.
+  - Omite las claves vacías y los ejemplos van en JSON compacto.
+  - `result_from_obj` traduce las claves a los campos de `ProductConcept` y acepta también las claves largas.
+  - Los campos del modelo de datos son los del encargo.
+- **Evidencia:** H-052 (×1,93 productos/h en gemma3:4b).
+- **Estado:** vigente.
+
+## D-052 · 2026-09-24 · La forma o el personaje nunca entran al concepto, tampoco "astronauta"
+- **Contexto:** el encargo cita "proyector de estrellas astronauta" como ejemplo de concepto, pero también exige que oso, conejo y jirafa sean el mismo concepto. El plan v2 (principio 4) define la familia como función + tipo de objeto, **sin** atributos de variante. Research 02 §2 separa tres niveles: concepto → línea de producto → SKU. H-018 advierte que el error caro es fragmentar.
+- **Decisión:**
+  - El concepto es grueso y prioriza el recall: forma, animal y personaje, con licencia o no, van siempre a `variante.personaje`.
+  - "Proyector Astronauta" queda como `proyector de estrellas`, sin el personaje en el concepto.
+  - Separar el astronauta de la tortuga le toca al nivel producto (fase 3, imagen + juez), que nunca cruza conceptos.
+- **Estado:** vigente. Es un desvío consciente del ejemplo del encargo. Si el dueño quiere conceptos más finos, basta cambiar la regla 2 del prompt.
+
+## D-053 · 2026-09-24 · Agrupación por título conservadora (`dedup_key`) y local
+- **Decisión:**
+  - `dedup_key` = NFKC + minúsculas + sin tildes + sin puntuación + espacios colapsados. Plegar las tildes une "envío"/"envio".
+  - Color, talla y números se **conservan**, porque el grupo copia `atributos_variante` del representante.
+  - La clave agresiva (sin colores, tallas ni números) se descarta: apenas baja de 24.924 a 23.838 grupos y mezcla títulos genéricos.
+  - Representante del grupo: el miembro con la descripción más larga.
+  - El orquestador la cambiará por el normalizador compartido de `feat/data-hygiene`.
+- **Evidencia:** H-051.
+- **Estado:** vigente (provisional hasta la fusión con higiene).
+
+## D-054 · 2026-09-25 · Un producto por llamada por defecto (`--batch-size 1`); lotes de hasta 5 solo como opción
+- **Contexto:** el encargo pide medir si 5 productos por prompt es más rápido por producto (25 productos, en vivo).
+- **Decisión:** modo individual. Con la GPU dedicada el lote da +2,6 % (qwen3) y −1 % (gemma3), y en gemma3 la consistencia del concepto baja (11/25 idénticos al modo individual). El modo lote queda disponible, con recaída al modo individual para los ítems rotos.
+- **Evidencia:** H-053; `docs/evidencia/2026-09-24-concept-v2.md` §4.3.
+- **Estado:** vigente.
+
+## D-055 · 2026-09-25 · Modelo por defecto `qwen3:8b` para la corrida masiva; gemma3:4b solo si hay que terminar en una noche
+- **Contexto:** el plan v2 (D-011) proponía gemma3:4b para la extracción masiva por velocidad. La validación muestra otra cosa:
+  - qwen3 une variantes (5–7/9 peluches de juguete con el mismo concepto, frente a 2–3/9 de gemma3);
+  - qwen3 acierta más dominios (87/93 % frente a 83/88 %);
+  - gemma3 comete errores de `no_producto` sobre productos reales, que los sacarían del conteo de competidores.
+- **Costo:** qwen3 ≈ 15,1 h de GPU dedicada para los 24.924 grupos (dos ventanas con `--max-minutes` y `--only-missing`); gemma3 ≈ 7,8 h.
+- **Decisión:** `qwen3:8b`, un producto por llamada, `--order groups`. Si el orquestador necesita cobertura total en una sola noche, usar gemma3:4b y luego reprocesar con qwen3 por prioridad (`--ids-file` con los candidatos a ganador).
+- **Modifica:** D-011 (solo en la parte de la extracción de conceptos).
+- **Estado:** vigente.
+
+## D-056 · 2026-09-24 · Qué se guarda cuando algo falla
+- **Decisión:**
+  - Respuesta que no valida (parse o schema, tras 1 reintento con temperatura 0,3): se guarda `no_clasificado` con el motivo en `raw_json._meta.error`. Así nunca bloquea la cola, que era la inanición del v1 (H-013), y se reprocesa con `--retry-failed`.
+  - Error de transporte (timeout, Ollama caído, HTTP): **no** se guarda. Tras 3 seguidos la corrida aborta y los grupos quedan para `--only-missing`.
+  - El precalentamiento hace 1 intento: si el modelo no carga en 180 s, el comando termina con un mensaje (H-054).
+  - `--unload-others` (opcional) descarga los demás modelos antes de empezar.
+  - Las fichas `PROPAGATED_KNN` las reemplaza el LLM en `--only-missing`.
+- **Estado:** vigente.
+
+## D-057 · 2026-09-24 · Centinela "sin identificar" para avisos crípticos
+- **Contexto:** con título en clave y sin descripción ("A053"), gemma3 inventó "camiseta básica" (prompt v2.1).
+- **Decisión:**
+  - La regla 6 y un ejemplo fijo ("REF B-217") piden `concepto = "sin identificar"`, con el dominio más probable según las categorías.
+  - v2.3 restringió el centinela a títulos que no nombran ningún objeto: qwen3 había marcado "JOGGER HOMBRE AZUL REY XL".
+  - Esas fichas no se canonizan ni sirven de semilla. Son candidatas a una pasada con VLM (research 03, recomendación 8).
+- **Estado:** vigente.
+
+## D-058 · 2026-09-25 · Canonización por dominio y propagación kNN conservadora
+- **Canonización:**
+  - Embeddings bge-m3 (`/api/embed`, lotes de 64, caché en `datasets/cache/concept_bge_m3.npy`) de cada cadena `concepto`.
+  - Aglomerativo de enlace promedio con coseno ≥ 0,90, dentro de cada dominio.
+  - La clave es `dominio|slug` de la cadena más frecuente.
+  - `Concept.embedding` = centroide ponderado. Es idempotente; los huérfanos quedan con `n_products=0` (`--prune` los borra).
+- **Propagación:**
+  - Solo desde semillas `LLM` o `PROPAGATED_TITLE` con `concept_key`, nunca desde otras propagaciones kNN.
+  - El título se embebe en NFKC y minúsculas (H-057), con caché en `datasets/cache/title_bge_m3.npy`.
+  - Toma los 10 vecinos más cercanos y cuenta solo los que tienen coseno ≥ 0,80.
+  - Asigna si el mejor vecino tiene coseno ≥ 0,92, la mayoría llega a ≥ 0,67 (redondeado; 2/3 pasa) y el vecino más parecido está en esa mayoría (veto top-1).
+  - `--evaluate` mide cobertura y precisión con leave-one-out; `--replace-knn` vuelve a votar las fichas kNN.
+- **Evidencia:** H-056, H-057.
+- **Estado:** vigente. Los umbrales hay que recalibrarlos a escala; se sugiere ~0,87 para la canonización.
+
+## D-059 · 2026-09-24 · Migración `0007_product_concepts` aplicada en `mse_dev`; BD de pruebas propia
+- `0007` depende solo de `0002_initial`: `0006` queda reservada para la migración de fusión. Se aplicó con `migrate saturation_engine 0007_product_concepts`, que convive con `0003_hygiene_fields` y `0004_image_hashes`, ya aplicadas por otras ramas.
+- Los tests de concepto crean `test_mse_dev_concept`, con sufijo propio, para no chocar con sesiones pytest de otras ramas, que destruyen `test_mse_dev` al empezar.
+- `pytest.ini`, `tests/__init__.py` y `tests/conftest.py` son byte a byte los de `feat/data-hygiene` (726ac7e), para fusionar sin conflictos.
+- **Estado:** vigente.
+
+<!-- agente-cluster: D-060 … D-069 (fase 3, rama feat/cluster-v2). Evidencia: docs/evidencia/2026-09-25-cluster-v2.md -->
+
+## D-060 · 2026-09-25 · Bandas por par `BANDS_V1`: D-041 + D-109 + camino sin visual de D-040 + veto de precio ×4
+- **Contexto:** la fase 3 debe decidir 746,806 pares (701,545 entre proveedores) con señales baratas y dejar para el juez solo la zona gris.
+- **Decisión:** `fused = 0.6·visual + 0.4·título MiniLM` (sin visual: título, marcado `no_visual`). Orden: mismo proveedor → `SAME_SUPPLIER`; `price_ratio < 0.25` con `title_core` distinto → `REJECT/PRICE_GAP` (salvo que el precio menor sea < 1,000 COP, un marcador de posición, H-038); ACCEPT si `title_core` igual y visual ≥ 0.70, pHash ≤ 4 **y** visual ≥ 0.783 (D-109), visual ≥ 0.953, o visual en [0.783, 0.953) con título ≥ 0.867 o Jaccard ≥ 0.81; sin visual, ACCEPT con título ≥ 0.95 o Jaccard ≥ 0.81 (D-040); REJECT si visual < 0.783 y título < 0.95, o sin visual con título < 0.867, Jaccard < 0.5 y bge-m3 < 0.80 (D-069); el resto `GRAY`. Etiquetas humanas mandan (DIFFERENT = veto). Todo en `services/clustering_v2/config.py`.
+- **Evidencia:** evidencia §1 (bandas); solo 378 de los 111,380 `PRICE_GAP` habrían sido ACCEPT por señales.
+- **Estado:** vigente.
+
+## D-061 · 2026-09-25 · Average-linkage exacto disperso implementado a mano; componentes conexas solo como diagnóstico
+- **Opciones:** (a) scipy `linkage` denso por componente conexa; (b) montículo sobre pares de clústeres con aristas.
+- **Decisión:** (b): mapas `{vecino: suma de pesos}`, enlace = suma/(|A|·|B|) con arista ausente = 0, invalidación perezosa por versión, vetos sumados al fusionar, corte 0.85, tamaño máximo 200 con re-agrupado a corte +0.01. Es UPGMA exacto (test contra `scipy.cluster.hierarchy.linkage`), sin matriz densa y en < 1 s para 25,904 nodos. Las componentes conexas del grafo ACCEPT se reportan como diagnóstico (alarma > 50).
+- **Estado:** vigente.
+
+## D-062 · 2026-09-25 · Piso de peso para aristas aceptadas: 0.88 automáticas, 0.90 juez, 0.95 humanas
+- **Contexto:** con peso = `fused`, 3,332 de 11,360 pares aceptados (29 %) —y 1,492 de 2,791 `VISUAL_HIGH`— tienen `fused` < 0.85: dos singletons unidos por una aceptación no se fusionarían nunca al corte 0.85 (títulos distintos del mismo producto, H-102).
+- **Decisión:** peso = `max(fused, piso)`; el piso de 0.90 para el juez es el del encargo. `SAME_SUPPLIER` pesa `fused × 0.5`; `GRAY`/`REJECT` no son aristas. Con la media sobre todas las parejas, el piso solo habilita pares y casi-cliques: una cadena sigue sin colapsar.
+- **Estado:** vigente.
+
+## D-063 · 2026-09-25 · Variantes del mismo proveedor: paso aparte que no añade proveedores; `join_method = SAME_SUPPLIER`
+- **Contexto:** con el *cannot-link* suave (×0.5) un proveedor que re-publica cada talla/color queda con un listing en el clúster y el resto como singletons UNIQUE: ganadores falsos (H-011, H-048).
+- **Decisión:** tras el average-linkage, (1) un singleton cuyo casi duplicado del **mismo** proveedor (`fused ≥ 0.92`) está en un clúster de varios miembros se une a él (decidido sobre el estado previo: no hace de puente) y (2) los singletons restantes con casi duplicados de su proveedor se agrupan entre sí por average-linkage a 0.92. Ningún paso cambia el conjunto de proveedores de un clúster. Las membresías que solo entraron por este paso llevan `join_method = "SAME_SUPPLIER"`: **valor nuevo** (el campo no tiene `choices`; la UI muestra el texto crudo). Se pide al orquestador añadir `JOIN_SAME_SUPPLIER` a `ClusterMembershipV2` y su etiqueta en la UI.
+- **Estado:** vigente (pendiente la constante en el modelo).
+
+## D-064 · 2026-09-25 · Tabla `pair_decisions` (migración `0015_pair_decisions`)
+- **Decisión:** una fila por par y build con `band`, `band_initial` (antes del juez), `reason`, `fused`, `no_visual`, `edge_weight`, `join_method`, `veto`, `judge_priority` (a/b), `judge_relation(_raw)`, `judge_confidence`, `judge_model`, `judge_mode`, `judge_prompt_version`, `judge_cached`; `UNIQUE (pid_a, pid_b, build_version)`, `CHECK pid_a < pid_b`; escritura con COPY (746,806 filas en ≈ 14 s). La migración depende de `0014_merge_0007_0013` (se renumeró de 0013→0014→0015 al fusionar `desarrollo` dos veces; en `mse_dev` se renombró la fila de `django_migrations`, la tabla no cambió).
+- **Consecuencia:** la fase 4 acota el número real de proveedores de cada clúster con sus pares `GRAY` sin recalcular nada.
+- **Estado:** vigente.
+
+## D-065 · 2026-09-25 · FAMILY = concepto mayoritario + average-linkage bge-m3 entre representantes (corte 0.80)
+- **Decisión:** clústeres PRODUCT con el mismo concepto (`product_concepts`, clave real de `concepts` o `dominio:concepto`) arrancan juntos; luego average-linkage sobre el coseno bge-m3 de los representantes (kNN exacto k = 30, aristas ≥ 0.70, corte 0.80) con la regla de no mezclar dos conceptos. Fila FAMILY solo con ≥ 2 clústeres PRODUCT o con concepto; `concept_key` solo si existe en `concepts`; membresías FAMILY `PROPAGATED`.
+- **Estado:** vigente; el corte se revisa con la cobertura de conceptos (hoy 78 productos).
+
+## D-066 · 2026-09-25 · Árbitro según D-015: qwen3:8b texto, solo clase a por `fused`, listwise ≤ 8, visión apagada
+- **Decisión:** primera pasada solo-ACCEPT → clases (`a` = toca un clúster con ≤ 2 proveedores); se juzga la clase `a` por `fused` descendente, agrupando hasta 8 candidatas por objetivo (`judge_listwise`, `pjl-v1`) o `judge_pair` si hay una; listwise solo si el prompt de lista es de la misma generación que el de pares. Veredicto → banda: SAME/VARIANT ⇒ ACCEPT; DIFFERENT_MODEL ≥ 0.8 ⇒ REJECT con veto; lo demás sigue GRAY. Caché: se reusan los veredictos de `pair_judgments` solo de `qwen3:8b` (gemma3:4b excluido). Escalado a visión solo con `--vision`, en una segunda fase. Si `pair_judge` no importa, el build sigue como `--no-judge`.
+- **Ajuste D-017:** la pasada usa `prompt_version = "pj-v2"` con las señales de `candidate_pairs` (`visual_cos`, `phash_min`); como no existe `pjl-v2`, se juzga par a par (las candidatas de un objetivo siguen juntas en la cola); un REJECT de `pj-v2` exige además conflicto concreto; la caché solo reusa `qwen3:8b` + `pj-v2`; `num_predict` del modo lista = 300 + 230·k (H-065).
+- **Estado:** vigente.
+
+## D-067 · 2026-09-25 · `n_suppliers_verified` = `n_suppliers` solo si el juez miró ≥ 1 par del clúster y no queda ninguno gris pendiente
+- **Decisión:** en builds con juez, un clúster PRODUCT tiene `n_suppliers_verified = n_suppliers` solo si el juez dio veredicto sobre al menos uno de sus pares entre proveedores y no queda ningún par `GRAY` que pueda añadirle un proveedor nuevo; si no, `NULL`. En el build sin juez siempre `NULL`. La primera versión (sin exigir veredicto) marcaba 8,252 clústeres con ≤ 2 proveedores como «verificados» solo porque sus pares eran REJECT por señales débiles: se corrigió y `cv2.1` se reconstruyó desde la caché del juez (1 clúster verificado).
+- **Estado:** vigente.
+
+## D-068 · 2026-09-25 · Builds `cv2.1-nj` (línea base sin juez) y `cv2.1` (con juez, el que consume la fase 4)
+- **Decisión:** dos `build_version` en las mismas tablas para comparar; `--rebuild` borra solo las filas de su build y el comando se niega a tocar `demo`. La fase 4 (ganadores v2) debe leer **`cv2.1`**.
+- **Estado:** vigente.
+## D-016 · 2026-09-25 · Presupuesto de GPU de la noche: verificación de ganadores antes que cobertura de concepto
+- **Contexto:** la GPU (una RTX 4060 con Ollama) es el cuello de botella. Concepto v2 completo cuesta ≈15 h con qwen3:8b (H-05x); el juez cuesta ≈3.7 GPU·h por 1,000 pares (H-09x). Ambos son secuenciales en la misma GPU y los cambios de modelo bloquean.
+- **Decisión:** orden de uso de la GPU: (1) medición de `pj-v2` (≤40 min); (2) juez de zona gris solo sobre pares que tocan clústeres con ≤2 proveedores (≤45 min, D-015); (3) extracción de concepto con `qwen3:8b` priorizada por `--ids-file` = productos de clústeres candidatos a ganador (hasta agotar la ventana antes de que despierte el dueño); (4) canonicalización y propagación kNN. La cobertura total de concepto queda como tarea de día (puede correr en background con `--max-minutes` en ventanas sucesivas; el comando reanuda solo).
+- **Consecuencia:** el nivel FAMILY de los clústeres sin concepto se forma por corte laxo de similitud de título (D-013/fase 3), y se refinará cuando el concepto cubra el catálogo.
+- **Estado:** vigente.
+## D-088 · 2026-09-25 · `pj-v2` implementado y medido: mejora el recall, pero no cumple el objetivo
+- **Contexto:** D-083 y D-015 §4. Objetivo: con qwen3:8b en texto, ≥ 90 % «mismo» en título idéntico entre proveedores y ≤ 10 % en negativos duros del mismo proveedor.
+- **Qué se hizo:**
+  - `PROMPT_VERSION` es configurable (`JUDGE_PROMPT_VERSION`); los textos de `pj-v1` quedaron idénticos, así que su caché sigue válida.
+  - `pj-v2` añade:
+    - la duda va a UNSURE;
+    - campo `conflicto` obligatorio para DIFFERENT_* (si no es concreto, el veredicto pasa a UNSURE);
+    - señales `pair_signals` como dato (coseno SigLIP, pHash mínimo, Jaccard de título);
+    - regla de coherencia ligera; sin `solo_variantes`.
+- **Resultado (65 pares):**
+  - título idéntico: 60 % → 70 % (✗);
+  - negativos duros: 5 % → 10 % (✓, en el límite);
+  - banda ≥ 0.95: 20 % → 40 %;
+  - UNSURE: 0 → 2;
+  - cómputo: 11.77 → 12.57 s/par.
+- **Por qué no alcanza:** qwen3:8b declara DIFFERENT_MODEL con «conflictos» no concretos. En 4 de los 6 fallos de título idéntico cita datos de una sola publicación («X vs desconocido») o campos genéricos.
+- **Evidencia:** `docs/evidencia/2026-09-24-judge-benchmark.md` §8b y §14; `results.csv` (config `text:qwen3:8b@pj-v2`).
+- **Estado:** implementado; no adoptado como versión por defecto.
+
+## D-089 · 2026-09-25 · La versión por defecto sigue siendo `pj-v1`; `pj-v2` solo si se pide explícitamente para recall (propuesta)
+- **Decisión:**
+  - `JUDGE_PROMPT_VERSION` queda en `pj-v1`, porque `pj-v2` no cumplió ambos objetivos (D-088).
+  - Para verificar candidatos a ganador, donde pesa el recall, se recomienda llamar a `judge_pair(..., prompt_version="pj-v2")`.
+  - Con ambas versiones rige D-015: un DIFFERENT_* solo rechaza con un conflicto concreto y confianza alta.
+- **Siguiente paso propuesto:**
+  - filtro determinista más estricto de conflictos: descartar «vs desconocido/no mencionado», nombres de campo, y peso/medidas;
+  - pocos ejemplos resueltos en el prompt (títulos idénticos → SAME);
+  - o un modelo más grande o `qwen3-vl:8b`;
+  - validar con la hoja de revisión humana.
+- **Estado:** vigente para el código (valor por defecto); el resto, propuesta.
+
+## D-017 · 2026-09-25 · `pj-v2` para verificar candidatos a ganador; `pj-v1` por defecto en el resto
+- **Contexto:** medición de `pj-v2` (D-088/D-089): 70 % "mismo" en títulos idénticos (vs 60 %), 10 % en negativos duros, 40 % en banda ≥0.95 (vs 20 %), UNSURE 3 %, +6.8 % de cómputo. No alcanza el objetivo del 90 %, pero para candidatos a ganador el recall pesa más.
+- **Decisión:** el clusterizador v2 llama al juez con `prompt_version="pj-v2"` (variable `JUDGE_PROMPT_VERSION`) en la pasada priorizada sobre clústeres con ≤2 proveedores; en cualquier otro uso queda `pj-v1`. Se mantiene D-015: un "distinto" sin conflicto concreto no rechaza. La verificación completa de ganadores requiere la hoja de revisión humana (pantalla "Revisión de pares") o un modelo mayor.
+- **Estado:** vigente.
+## D-120 · 2026-09-25 · Las escrituras de enriquecimiento verifican la identidad del par, no solo el `id`
+- **Contexto:** H-120. `write_candidate_pairs` reinicia la identidad en cada `--rebuild`.
+- **Decisión:** todo `UPDATE` masivo de `candidate_pairs` desde un cálculo previo casa `id` + `pid_a` + `pid_b`. Un rebuild intermedio deja esos valores sin escribir; se recuperan con otro `enrich --only-missing`.
+- **Estado:** vigente (revisión, `fix/review-1`).
+
+## D-121 · 2026-09-25 · Una base de datos de pruebas por checkout
+- **Contexto:** H-130. Varios agentes corren `pytest` a la vez contra el mismo PostgreSQL.
+- **Decisión:** `tests/conftest.py` usa `test_mse_<sha1 de la ruta del checkout>[:10]`. `MSE_TEST_DB_NAME` la fija, y ningún subpaquete de tests redefine el nombre.
+- **Estado:** vigente.
+
+## D-122 · 2026-09-25 · Escrituras de la API v2: solo JSON, y CSRF cuando hay sesión
+- **Contexto:** H-122 y H-134.
+- **Decisión:**
+  - El POST de etiquetas acepta solo `application/json`.
+  - La UI envía `X-CSRFToken` (cookie `csrftoken`).
+  - `CSRF_TRUSTED_ORIGINS` (variable de entorno) incluye por defecto los orígenes de Vite 5173 y 5174.
+  - `DEMO_OPEN_API` sigue siendo solo para uso local (ver H-137).
+- **Estado:** vigente.
+
+## D-123 · 2026-09-25 · `PairLabel.origin` es la fuente de la cola de revisión (cierra D-116)
+- **Decisión:**
+  - La API escribe la columna.
+  - El prefijo `[origen=…]` de `notes` se mantiene por compatibilidad y solo sirve de respaldo en `review/stats`.
+  - La migración 0014 rellena las etiquetas anteriores.
+  - Reetiquetar sin `origin` conserva la cola original.
+- **Estado:** vigente.
+
+## D-124 · 2026-09-25 · La salida de comandos y scripts es UTF-8
+- **Contexto:** H-124.
+- **Decisión:**
+  - `manage.py` reconfigura stdout/stderr a UTF-8 si no lo son.
+  - Todo script que imprima símbolos o títulos hace lo mismo al arrancar.
+  - Los archivos se abren siempre con `encoding="utf-8"`.
+- **Estado:** vigente.
+
+## D-125 · 2026-09-25 · Publicar builds de forma atómica (propuesta)
+- **Contexto:** H-135.
+- **Decisión (propuesta):**
+  - `candidate_pairs` se construye en una tabla de staging y se publica con `RENAME` en una transacción corta.
+  - Los builds de clústeres v2 se registran con `status` (`BUILDING`/`COMPLETE`), y la API solo elige builds `COMPLETE`.
+- **Estado:** propuesta, para `feat/cluster-v2` y el orquestador.
+
+## D-069 · 2026-09-25 · Pares sin foto: GRAY con Jaccard ≥ 0.5 o bge-m3 ≥ 0.80; próxima cola del juez mixta — **propuesta** en su 2.ª parte
+- **Contexto:** H-069 (MiniLM subestima títulos cortos) y H-066 (con `fused` descendente el juez solo ve pares sin foto).
+- **Decisión (vigente):** un par sin visual es `GRAY` si MiniLM ≥ 0.867, Jaccard ≥ 0.5 o bge-m3 ≥ 0.80; si no, `REJECT/NO_VISUAL_LOW_TITLE` (`BANDS_V1.no_visual_gray_*`).
+- **Propuesta (decide el orquestador):** repartir el presupuesto del juez entre pares sin foto (texto) y pares con foto dudosa (visual en [0.85, 0.953) con título medio), p. ej. 50/50, o priorizar por una P(mismo) calibrada en vez de `fused`; y usar el nivel FAMILY y los pares GRAY pendientes (`pair_decisions`) como cota superior de proveedores en la fase 4.
+- **Estado:** vigente / propuesta.

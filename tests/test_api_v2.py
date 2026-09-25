@@ -1,14 +1,22 @@
 """API v2 (`/api/v2/`): status codes, filters, label validation and graceful degradation.
 
-The optional tables (`candidate_pairs`, `pair_judgments`, `product_concepts`,
-`concepts`) do not exist in the test database (their migrations live on other
-branches). Tests that need them create them with raw DDL inside the test
-transaction, so they are rolled back afterwards.
+The views read `candidate_pairs`, `pair_judgments`, `product_concepts` and
+`concepts` defensively (D-112):
+
+* `candidate_pairs` comes from migration 0008: rows are created through the
+  `CandidatePair` model; "table missing" is simulated with `tables_hidden`
+  (rename inside the test transaction) and "migrated but empty" is the default.
+* `pair_judgments` (feat/pair-judge) and `product_concepts` / `concepts`
+  (feat/concept-v2) are not migrated on this branch yet: `ad_hoc_table` creates
+  them with raw DDL only if no migration did, and drops them afterwards. Their
+  DDL and INSERTs list the NOT NULL columns of the models on those branches, so
+  the same rows fit the real tables once they are merged.
 """
 
 from __future__ import annotations
 
 import os
+from contextlib import contextmanager
 from decimal import Decimal
 from unittest import mock
 
@@ -17,10 +25,12 @@ from django.contrib.auth import get_user_model
 from django.db import connection
 from rest_framework.test import APITestCase
 
-from saturation_engine.models import ClusterMembershipV2, ClusterV2, PairLabel, Product, WinnerV2
+from saturation_engine.models import CandidatePair, ClusterMembershipV2, ClusterV2, PairLabel, Product, WinnerV2
 from saturation_engine.models.warehouse import Supplier
+from tests.optional_tables import ad_hoc_table, tables_hidden
 
 BUILD = "cv2-test"
+OPTIONAL_TABLES = ("candidate_pairs", "pair_judgments", "product_concepts", "concepts")
 
 
 # ── fixtures helpers ──────────────────────────────────────────────────────────
@@ -75,46 +85,86 @@ def mk_winner(cluster, status, p, score, rank, candidate=True):
     )
 
 
-CP_DDL = """
-CREATE TABLE candidate_pairs (
-    id bigserial PRIMARY KEY, pid_a bigint NOT NULL, pid_b bigint NOT NULL,
-    supplier_a bigint, supplier_b bigint, same_supplier boolean DEFAULT false,
-    visual_cos double precision, visual_max_img double precision,
-    title_cos_minilm double precision, title_cos_bge double precision,
-    title_core_equal boolean DEFAULT false, token_jaccard double precision,
-    price_ratio double precision, phash_min_hamming integer, lanes jsonb DEFAULT '[]'::jsonb,
-    mutual_visual boolean DEFAULT false, mutual_title boolean DEFAULT false
-)"""
-
+# Mirrors PairJudgment (feat/pair-judge): every NOT NULL column is filled by the INSERT below.
 PJ_DDL = """
-CREATE TABLE pair_judgments (
-    id bigserial PRIMARY KEY, pid_a bigint, pid_b bigint, mode varchar(16), model varchar(64),
-    same_product boolean, confidence double precision, relation varchar(32), reasoning text,
-    created_at timestamptz DEFAULT now()
+CREATE TABLE IF NOT EXISTS pair_judgments (
+    id bigserial PRIMARY KEY, pid_a bigint NOT NULL, pid_b bigint NOT NULL,
+    mode varchar(16) NOT NULL, model varchar(64) NOT NULL, prompt_version varchar(32) NOT NULL,
+    same_product boolean NOT NULL, confidence double precision NOT NULL, relation varchar(20) NOT NULL,
+    reasoning text NOT NULL, attributes_a jsonb NOT NULL, attributes_b jsonb NOT NULL, evidence jsonb NOT NULL,
+    latency_s double precision, output_tokens integer, input_hash varchar(40) NOT NULL,
+    created_at timestamptz NOT NULL
+)"""
+
+# Mirror Concept / ProductConcept (feat/concept-v2).
+CONCEPTS_DDL = """
+CREATE TABLE IF NOT EXISTS concepts (
+    concept_key varchar(200) PRIMARY KEY, dominio_uso varchar(64) NOT NULL,
+    nombre_canonico varchar(255) NOT NULL, n_products integer NOT NULL, aliases jsonb NOT NULL,
+    created_at timestamptz NOT NULL, updated_at timestamptz NOT NULL
+)"""
+
+PC_DDL = """
+CREATE TABLE IF NOT EXISTS product_concepts (
+    product_id bigint PRIMARY KEY, dominio_uso varchar(64) NOT NULL, tipo_objeto varchar(255) NOT NULL,
+    funcion_principal varchar(255) NOT NULL, usuario_objetivo varchar(64) NOT NULL,
+    concepto varchar(255) NOT NULL, atributos_variante jsonb NOT NULL, marca_modelo varchar(255),
+    es_combo boolean NOT NULL, es_producto_vendible boolean NOT NULL, motivo_no_vendible varchar(255),
+    source varchar(32) NOT NULL, model varchar(64) NOT NULL, prompt_version varchar(32) NOT NULL,
+    raw_json jsonb NOT NULL, concept_key varchar(200),
+    created_at timestamptz NOT NULL, updated_at timestamptz NOT NULL
 )"""
 
 
-def create_candidate_pairs(rows, ddl=CP_DDL):
-    with connection.cursor() as cur:
-        cur.execute(ddl)
-        for a, b, vis, title in rows:
-            a, b = min(a, b), max(a, b)
-            cur.execute(
-                "INSERT INTO candidate_pairs (pid_a, pid_b, visual_cos, title_cos_minilm, lanes) "
-                "VALUES (%s, %s, %s, %s, '[\"visual_knn\"]'::jsonb)",
-                [a, b, vis, title],
-            )
+def create_candidate_pairs(rows):
+    """``(a, b, visual_cos, title_cos_minilm)`` rows into the migrated table (``pid_a < pid_b``)."""
+    supplier = dict(Product.objects.values_list("product_id", "supplier_id"))
+    pairs = []
+    for a, b, vis, title in rows:
+        a, b = min(a, b), max(a, b)
+        pairs.append(CandidatePair(
+            pid_a=a, pid_b=b, supplier_a=supplier.get(a), supplier_b=supplier.get(b),
+            same_supplier=supplier.get(a) == supplier.get(b), visual_cos=vis, title_cos_minilm=title,
+            lanes=[CandidatePair.LANE_VISUAL], build_version="test",
+        ))
+    CandidatePair.objects.bulk_create(pairs)
 
 
-def create_pair_judgments(rows):
-    with connection.cursor() as cur:
-        cur.execute(PJ_DDL)
+@contextmanager
+def pair_judgments(rows):
+    """``pair_judgments`` holding ``(a, b, same_product, confidence, relation)`` rows."""
+    with ad_hoc_table("pair_judgments", PJ_DDL), connection.cursor() as cur:
         for a, b, same, conf, rel in rows:
             cur.execute(
-                "INSERT INTO pair_judgments (pid_a, pid_b, mode, model, same_product, confidence, relation, reasoning) "
-                "VALUES (%s, %s, 'text', 'gemma3:4b', %s, %s, %s, 'prueba')",
+                "INSERT INTO pair_judgments (pid_a, pid_b, mode, model, prompt_version, same_product, confidence, "
+                "relation, reasoning, attributes_a, attributes_b, evidence, input_hash, created_at) "
+                "VALUES (%s, %s, 'text', 'gemma3:4b', 'test', %s, %s, %s, 'prueba', '{}', '{}', '{}', '', now())",
                 [min(a, b), max(a, b), same, conf, rel],
             )
+        yield
+
+
+@contextmanager
+def concept_tables(concepts, cards):
+    """``concepts`` rows ``(concept_key, nombre_canonico)`` and ``product_concepts`` rows
+    ``(product_id, concept_key | None, es_producto_vendible)``."""
+    with ad_hoc_table("concepts", CONCEPTS_DDL), ad_hoc_table("product_concepts", PC_DDL):
+        with connection.cursor() as cur:
+            for key, name in concepts:
+                cur.execute(
+                    "INSERT INTO concepts (concept_key, dominio_uso, nombre_canonico, n_products, aliases, "
+                    "created_at, updated_at) VALUES (%s, 'mascotas', %s, 0, '[]', now(), now())",
+                    [key, name],
+                )
+            for pid, key, sellable in cards:
+                cur.execute(
+                    "INSERT INTO product_concepts (product_id, dominio_uso, tipo_objeto, funcion_principal, "
+                    "usuario_objetivo, concepto, atributos_variante, es_combo, es_producto_vendible, source, model, "
+                    "prompt_version, raw_json, concept_key, created_at, updated_at) "
+                    "VALUES (%s, 'mascotas', '', '', '', '', '{}', false, %s, 'LLM', '', '', '{}', %s, now(), now())",
+                    [pid, sellable, key],
+                )
+        yield
 
 
 class V2Base(APITestCase):
@@ -177,19 +227,20 @@ class OverviewV2Tests(V2Base):
         assert d["suppliers"]["with_sellable"] == 6
 
     def test_optional_tables_missing_degrade(self):
-        d = self.client.get("/api/v2/overview/").json()
+        with tables_hidden(*OPTIONAL_TABLES):
+            d = self.client.get("/api/v2/overview/").json()
         assert d["candidate_pairs"] == {"available": False, "count": None}
         assert d["pair_judgments"] == {"available": False, "count": None}
         assert d["concepts"]["available"] is False and d["concepts"]["coverage_pct"] is None
 
+    def test_candidate_pairs_migrated_but_empty(self):
+        d = self.client.get("/api/v2/overview/").json()
+        assert d["candidate_pairs"] == {"available": True, "count": 0}
+
     def test_optional_tables_present(self):
         create_candidate_pairs([(1, 2, 0.9, 0.8), (3, 7, 0.85, 0.9)])
-        with connection.cursor() as cur:
-            cur.execute("CREATE TABLE product_concepts (product_id bigint PRIMARY KEY, concept_key varchar(255), "
-                        "es_producto_vendible boolean)")
-            cur.execute("INSERT INTO product_concepts VALUES (1, 'mascotas/aseo', true), (2, NULL, true)")
-            cur.execute("CREATE TABLE concepts (concept_key varchar(255) PRIMARY KEY, nombre_canonico varchar(255))")
-            cur.execute("INSERT INTO concepts VALUES ('mascotas/aseo', 'Aseo de mascotas')")
+        self.enterContext(concept_tables([("mascotas/aseo", "Aseo de mascotas")],
+                                         [(1, "mascotas/aseo", True), (2, None, True)]))
         d = self.client.get("/api/v2/overview/").json()
         assert d["candidate_pairs"] == {"available": True, "count": 2}
         assert d["concepts"]["products_with_card"] == 2
@@ -284,7 +335,8 @@ class WinnersV2Tests(V2Base):
 @pytest.mark.django_db
 class ClusterDetailTests(V2Base):
     def test_product_cluster_detail_without_optional_tables(self):
-        r = self.client.get(f"/api/v2/clusters/{self.c_brush.pk}/")
+        with tables_hidden(*OPTIONAL_TABLES):
+            r = self.client.get(f"/api/v2/clusters/{self.c_brush.pk}/")
         assert r.status_code == 200
         d = r.json()
         assert d["level"] == "PRODUCT" and d["n_members"] == 2
@@ -315,7 +367,7 @@ class ClusterDetailTests(V2Base):
 
     def test_evidence_from_optional_tables(self):
         create_candidate_pairs([(1, 2, 0.97, 0.9), (2, 8, 0.93, 0.7), (1, 8, 0.88, 0.6), (3, 7, 0.86, 1.0)])
-        create_pair_judgments([(1, 2, True, 0.9, "SAME")])
+        self.enterContext(pair_judgments([(1, 2, True, 0.9, "SAME")]))
         PairLabel.objects.create(pid_a=1, pid_b=2, label="SAME", labeled_by="dueño")
         d = self.client.get(f"/api/v2/clusters/{self.c_brush.pk}/").json()
         ev = d["evidence"]
@@ -329,13 +381,28 @@ class ClusterDetailTests(V2Base):
         assert ev["outside_candidates"][0]["member_id"] == 2
         assert ev["outside_candidates"][0]["strength"] == pytest.approx(0.93)
 
+    def test_outside_candidates_ignore_inactive_and_non_product_listings(self):
+        # H-127: an inactive listing or a shipping fee is not a missed competitor
+        create_candidate_pairs([(2, 8, 0.93, 0.7), (1, 3, 0.91, 0.5), (1, 7, 0.90, 0.5)])
+        Product.objects.filter(product_id=8).update(is_active=False)
+        Product.objects.filter(product_id=3).update(listing_kind="SHIPPING_FEE")
+        ev = self.client.get(f"/api/v2/clusters/{self.c_brush.pk}/").json()["evidence"]
+        assert [o["product"]["id"] for o in ev["outside_candidates"]] == [7]
+
     def test_evidence_with_partial_candidate_pairs_columns(self):
-        with connection.cursor() as cur:
-            cur.execute("CREATE TABLE candidate_pairs (pid_a bigint, pid_b bigint, visual_cos double precision)")
-            cur.execute("INSERT INTO candidate_pairs VALUES (1, 2, 0.91)")
-        d = self.client.get(f"/api/v2/clusters/{self.c_brush.pk}/").json()
+        # A foreign/older schema: a 3-column stand-in replaces the migrated table.
+        with tables_hidden("candidate_pairs"):
+            with connection.cursor() as cur:
+                cur.execute("CREATE TABLE candidate_pairs (pid_a bigint, pid_b bigint, visual_cos double precision)")
+                cur.execute("INSERT INTO candidate_pairs VALUES (1, 2, 0.91)")
+            d = self.client.get(f"/api/v2/clusters/{self.c_brush.pk}/").json()
         sig = d["evidence"]["pair_signals"][0]
         assert sig["visual_cos"] == 0.91 and sig["title_cos_minilm"] is None and sig["lanes"] is None
+
+    def test_evidence_with_empty_candidate_pairs(self):
+        ev = self.client.get(f"/api/v2/clusters/{self.c_brush.pk}/").json()["evidence"]
+        assert ev["available"]["candidate_pairs"] is True
+        assert ev["pair_signals"] == [] and ev["outside_candidates"] == []
 
 
 @pytest.mark.django_db
@@ -369,7 +436,8 @@ class ReviewPairsTests(V2Base):
         return r.json()
 
     def test_fallback_title_core_when_candidate_pairs_missing(self):
-        d = self.get("strategy=gray")
+        with tables_hidden(*OPTIONAL_TABLES):
+            d = self.get("strategy=gray")
         assert d["source"] == "title_core" and d["fallback"] is True and d["note"]
         keys = {p["key"] for p in d["pairs"]}
         # cross-supplier exact title_core pairs only
@@ -380,6 +448,14 @@ class ReviewPairsTests(V2Base):
         assert len(p["a"]["gallery"]) == 1 and p["a"]["gallery"][0].endswith("/colombia/products/1/main.jpg")
         assert p["signals"] is None and p["judgments"] == []
         assert p["context"]["same_cluster"] is True and p["context"]["cluster_a"] == self.c_brush.pk
+
+    def test_empty_candidate_pairs_falls_back_to_title_core(self):
+        # Migration 0008 creates the table; until build_candidate_pairs runs it is empty.
+        for strategy in ("gray", "random", "winners"):
+            d = self.get(f"strategy={strategy}&limit=10")
+            assert d["source"] == "title_core" and d["fallback"] is True, strategy
+            assert d["available"]["candidate_pairs"] is False, strategy
+            assert {"1-2", "3-7"} <= {p["key"] for p in d["pairs"]}, strategy
 
     def test_gray_band_excludes_labeled_same_supplier_and_skipped(self):
         create_candidate_pairs([
@@ -411,7 +487,7 @@ class ReviewPairsTests(V2Base):
 
     def test_winners_strategy_with_candidate_pairs(self):
         create_candidate_pairs([(1, 8, 0.93, 0.8), (3, 7, 0.99, 1.0), (1, 2, 0.97, 0.9), (4, 8, 0.2, 0.1)])
-        create_pair_judgments([(3, 7, True, 0.8, "SAME")])
+        self.enterContext(pair_judgments([(3, 7, True, 0.8, "SAME")]))
         d = self.get("strategy=winners&limit=10")
         assert d["source"] == "candidate_pairs"
         by_key = {p["key"]: p for p in d["pairs"]}
@@ -424,7 +500,8 @@ class ReviewPairsTests(V2Base):
         assert d["pairs"][0]["key"] == "3-7"  # strongest outside link first
 
     def test_winners_strategy_without_candidate_pairs(self):
-        d = self.get("strategy=winners")
+        with tables_hidden(*OPTIONAL_TABLES):
+            d = self.get("strategy=winners")
         assert d["source"] == "title_core" and d["fallback"] is True
         keys = {p["key"] for p in d["pairs"]}
         assert "3-7" in keys and "1-2" in keys
@@ -436,6 +513,19 @@ class ReviewPairsTests(V2Base):
     def test_invalid_params(self):
         for qs in ("strategy=nope", "limit=0", "limit=101", "limit=x", "vmin=0.9&vmax=0.5"):
             assert self.client.get(f"/api/v2/review/pairs/?{qs}").status_code == 400, qs
+
+    def test_skip_with_out_of_range_ids_is_ignored_not_a_500(self):
+        # H-128: ids beyond bigint used to reach `%s::bigint[]` and raise DataError (500)
+        create_candidate_pairs([(1, 2, 0.90, 0.9)])
+        d = self.get("strategy=gray&skip=99999999999999999999-1,1-2")
+        assert d["pairs"] == []  # the valid token (1-2) still applies
+
+    def test_winners_intra_pairs_skip_inactive_members(self):
+        # H-126: P[6] was deactivated after clustering; its intra-cluster pairs must not be queued
+        Product.objects.filter(product_id=6).update(is_active=False)
+        d = self.get("strategy=winners&limit=20")
+        keys = {p["key"] for p in d["pairs"] if p["context"]["relation"] == "intra_cluster"}
+        assert "4-5" in keys and not any("6" in k.split("-") for k in keys)
 
 
 @pytest.mark.django_db
@@ -463,6 +553,30 @@ class PairLabelPostTests(V2Base):
         bad = self.client.post(self.url, {"pid_a": 1, "pid_b": 2, "label": "SAME", "origin": "DROP TABLE;"},
                                format="json")
         assert bad.status_code == 400
+
+    def test_origin_is_stored_in_its_column(self):
+        # H-123: migration 0011 added PairLabel.origin; the API left it NULL
+        r = self.client.post(self.url, {"pid_a": 1, "pid_b": 2, "label": "SAME", "origin": "candidate_pairs:gray"},
+                             format="json")
+        assert r.status_code == 201 and r.json()["origin"] == "candidate_pairs:gray"
+        assert PairLabel.objects.get().origin == "candidate_pairs:gray"
+        # a relabel without origin keeps the queue the pair came from
+        self.client.post(self.url, {"pid_a": 1, "pid_b": 2, "label": "VARIANT"}, format="json")
+        lab = PairLabel.objects.get()
+        assert lab.label == "VARIANT" and lab.origin == "candidate_pairs:gray"
+        # stats read the column (labels written by scripts have no notes prefix)
+        PairLabel.objects.create(pid_a=3, pid_b=7, label="DIFFERENT", labeled_by="script", origin="random")
+        s = self.client.get("/api/v2/review/stats/").json()
+        assert s["by_origin"] == {"candidate_pairs:gray": 1, "random": 1}
+
+    def test_form_encoded_post_is_rejected(self):
+        # H-122: with DEMO_OPEN_API there is no CSRF check; only JSON (CORS preflight) is accepted
+        for fmt in ("multipart", None):
+            kwargs = {"format": fmt} if fmt else {"content_type": "application/x-www-form-urlencoded"}
+            body = {"pid_a": 1, "pid_b": 2, "label": "SAME"} if fmt else "pid_a=1&pid_b=2&label=SAME"
+            r = self.client.post(self.url, body, **kwargs)
+            assert r.status_code == 415, (fmt, r.status_code)
+        assert PairLabel.objects.count() == 0
 
     def test_relabel_updates(self):
         self.client.post(self.url, {"pid_a": 3, "pid_b": 7, "label": "SAME"}, format="json")
@@ -531,3 +645,70 @@ class SeedDemoCommandTests(V2Base):
         assert not ClusterMembershipV2.objects.filter(build_version="demo").exists()
         assert ClusterV2.objects.filter(build_version=BUILD).count() == 5
         assert WinnerV2.objects.filter(cluster__build_version=BUILD).count() == 3
+
+
+@pytest.mark.django_db
+def test_migration_0014_backfills_origin_from_notes_prefix():
+    """H-123: labels saved before the API filled PairLabel.origin get it from their notes prefix."""
+    import importlib
+
+    mig = importlib.import_module("saturation_engine.migrations.0016_review_backfill_label_origin")
+    old = PairLabel.objects.create(pid_a=1, pid_b=2, label="SAME", labeled_by="a",
+                                   notes="[origen=candidate_pairs:gray] misma foto")
+    kept = PairLabel.objects.create(pid_a=1, pid_b=3, label="SAME", labeled_by="a",
+                                    notes="[origen=clusters_v2:intra]", origin="random")
+    plain = PairLabel.objects.create(pid_a=1, pid_b=4, label="SAME", labeled_by="a", notes="sin prefijo")
+    with connection.cursor() as cur:
+        cur.execute(mig.BACKFILL_SQL)
+        cur.execute(mig.BACKFILL_SQL)  # idempotent
+    for lab in (old, kept, plain):
+        lab.refresh_from_db()
+    assert (old.origin, kept.origin, plain.origin) == ("candidate_pairs:gray", "random", None)
+
+
+@pytest.mark.django_db
+class QueryCountTests(V2Base):
+    """Review: list endpoints must not issue queries per row (no N+1)."""
+
+    def _count(self, url):
+        from django.test.utils import CaptureQueriesContext
+
+        with CaptureQueriesContext(connection) as ctx:
+            r = self.client.get(url)
+        assert r.status_code == 200, r.content
+        return len(ctx.captured_queries)
+
+    def test_list_endpoints_query_count_does_not_grow_with_rows(self):
+        urls = ["/api/v2/winners/", "/api/v2/families/", "/api/v2/overview/",
+                "/api/v2/review/pairs/?strategy=winners&limit=50"]
+        before = {u: self._count(u) for u in urls}
+        extra = [Supplier.objects.create(supplier_id=200 + i, store_name=f"Extra {i}") for i in range(4)]
+        for i in range(4):
+            a = mk_product(900 + 2 * i, extra[i], f"Extra {i}", f"extra {i}")
+            b = mk_product(901 + 2 * i, extra[(i + 1) % 4], f"Extra {i} b", f"extra {i}")
+            fam = mk_cluster(ClusterV2.LEVEL_FAMILY, f"Familia extra {i}", [a, b])
+            c = mk_cluster(ClusterV2.LEVEL_PRODUCT, f"Extra {i}", [a, b], parent=fam)
+            mk_winner(c, "UNVERIFIED", 0.5, 0.4, 10 + i)
+        after = {u: self._count(u) for u in urls}
+        assert after == before
+
+
+@pytest.mark.django_db
+class CsrfSessionTests(V2Base):
+    """H-134: a logged-in session (e.g. /admin) makes DRF enforce CSRF on the label POST."""
+
+    def test_session_post_from_the_ui_origin_needs_and_accepts_the_csrf_token(self):
+        from rest_framework.test import APIClient
+
+        client = APIClient(enforce_csrf_checks=True)
+        client.force_login(self.staff)
+        url = "/api/v2/review/pairs/"
+        body = {"pid_a": 1, "pid_b": 2, "label": "SAME"}
+        ui = {"HTTP_ORIGIN": "http://localhost:5174"}  # Vite proxy with changeOrigin
+        with mock.patch.dict(os.environ, {"DEMO_OPEN_API": "1"}):
+            assert client.post(url, body, format="json", **ui).status_code == 403  # no token
+            secret = "a" * 32
+            client.cookies["csrftoken"] = secret
+            r = client.post(url, body, format="json", HTTP_X_CSRFTOKEN=secret, **ui)
+        assert r.status_code == 201, r.content
+        assert PairLabel.objects.count() == 1
