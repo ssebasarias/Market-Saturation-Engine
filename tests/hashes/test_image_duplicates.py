@@ -294,3 +294,18 @@ def test_image_duplicates_report_command(catalog, tmp_path):
     assert len(rep["examples"]) == 3
     assert rep["nearest_neighbour"]["cross"]["0"] >= 3
     assert len(csv_path.read_text(encoding="utf-8").strip().splitlines()) == 1 + 6
+
+
+def test_ahash_imbalance_flags_flat_background_pairs():
+    assert dup.ahash_imbalance("ffffffff00000000") == 0
+    assert dup.ahash_imbalance("ffffffffffffff00") == 24
+    assert dup.ahash_imbalance(None) is None
+    rows = [
+        dup.HashRow(1, 100, 1, BASE, None, "fffffffffffff000"),  # 52 ones → flat
+        dup.HashRow(2, 200, 2, BASE, None, "ffffffff00000000"),
+        dup.HashRow(3, 300, 3, OTHER, None, "ffffffff0000000f"),
+        dup.HashRow(4, 400, 4, OTHER, None, "fffffff00000000f"),
+    ]
+    hits = {(h.product_a, h.product_b): h for h in dup.near_duplicate_pairs(rows, max_hamming=0)}
+    assert hits[(100, 200)].ahash_imbalance == 20 and hits[(100, 200)].low_information
+    assert hits[(300, 400)].ahash_imbalance == 4 and not hits[(300, 400)].low_information

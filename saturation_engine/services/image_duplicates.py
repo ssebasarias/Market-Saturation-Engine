@@ -30,6 +30,10 @@ from saturation_engine.services.image_hashing import hamming, hex_to_int64
 
 DEFAULT_MAX_HAMMING = 4
 DEFAULT_PLACEHOLDER_MAX_PRODUCTS = 50
+# An aHash with |ones - 32| >= 13 means ≥ 70 % of the thumbnail is brighter
+# (or darker) than the mean: a small or slender object on a flat background.
+# pHash collides easily between such pictures (see H-083 / D-046).
+LOW_INFO_AHASH_IMBALANCE = 13
 _BLOCK = 512
 
 
@@ -40,6 +44,7 @@ class HashRow:
     supplier_id: int | None
     phash_int: int
     dhash: str | None = None
+    ahash: str | None = None
 
 
 @dataclass(frozen=True)
@@ -54,6 +59,12 @@ class PairHit:
     dhash_hamming: int | None  # dHash distance of that closest pair
     n_image_pairs: int  # image pairs within the threshold
     same_supplier: bool
+    ahash_imbalance: int | None = None  # max |ones-32| of the aHash of both images
+
+    @property
+    def low_information(self) -> bool:
+        """Closest pair involves a flat-background picture (pHash-collision prone)."""
+        return self.ahash_imbalance is not None and self.ahash_imbalance >= LOW_INFO_AHASH_IMBALANCE
 
 
 @dataclass(frozen=True)
@@ -121,6 +132,13 @@ def _candidate_image_pairs(h: np.ndarray, max_hamming: int) -> tuple[np.ndarray,
     return i[first], j[first], d[first]
 
 
+def ahash_imbalance(ahash_hex: str | None) -> int | None:
+    """|popcount - bits/2| of an aHash: 0 = balanced, large = flat background."""
+    if not ahash_hex:
+        return None
+    return abs(int(ahash_hex, 16).bit_count() - len(ahash_hex) * 2)
+
+
 def _classify(sa, sb) -> bool | None:
     """True = same supplier, False = different, None = unknown supplier."""
     if sa is None or sb is None:
@@ -161,11 +179,17 @@ def _aggregate(
             dhash_hamming=dd,
             n_image_pairs=counts[key],
             same_supplier=bool(same),
+            ahash_imbalance=_pair_imbalance(ra, rb),
         )
         for key, (rank, ra, rb, dd, same) in best.items()
     ]
     hits.sort(key=lambda h: (h.hamming, h.product_a, h.product_b))
     return hits
+
+
+def _pair_imbalance(ra: HashRow, rb: HashRow) -> int | None:
+    vals = [v for v in (ahash_imbalance(ra.ahash), ahash_imbalance(rb.ahash)) if v is not None]
+    return max(vals) if vals else None
 
 
 def near_duplicate_pairs(
@@ -226,7 +250,7 @@ def nearest_cross_supplier_hamming(
 # ───────────────────────────── SQL helpers ─────────────────────────────
 
 _ROWS_SQL = """
-    SELECT ih.image_id, ih.product_id, p.supplier_id, ih.phash_int, ih.dhash
+    SELECT ih.image_id, ih.product_id, p.supplier_id, ih.phash_int, ih.dhash, ih.ahash
     FROM image_hashes ih
     JOIN products p ON p.product_id = ih.product_id
     WHERE ih.status = 'OK' AND ih.phash_int IS NOT NULL {active}
@@ -290,7 +314,7 @@ def exact_phash_pairs(
     same = "" if include_same_supplier else "AND a.supplier_id <> b.supplier_id"
     sql = f"""
         WITH h AS (
-            SELECT ih.image_id, ih.product_id, p.supplier_id, ih.phash, ih.phash_int, ih.dhash
+            SELECT ih.image_id, ih.product_id, p.supplier_id, ih.phash, ih.phash_int, ih.dhash, ih.ahash
             FROM image_hashes ih
             JOIN products p ON p.product_id = ih.product_id
             WHERE ih.status = 'OK' AND ih.phash IS NOT NULL
@@ -298,15 +322,15 @@ def exact_phash_pairs(
         ), shared AS (
             SELECT phash FROM h GROUP BY phash {having}
         )
-        SELECT a.image_id, a.product_id, a.supplier_id, a.phash_int, a.dhash,
-               b.image_id, b.product_id, b.supplier_id, b.phash_int, b.dhash
+        SELECT a.image_id, a.product_id, a.supplier_id, a.phash_int, a.dhash, a.ahash,
+               b.image_id, b.product_id, b.supplier_id, b.phash_int, b.dhash, b.ahash
         FROM shared s
         JOIN h a ON a.phash = s.phash
         JOIN h b ON b.phash = s.phash AND a.product_id < b.product_id {same}
     """
     with connection.cursor() as cur:
         cur.execute(sql, {"maxp": max_products_per_hash})
-        pairs = [(HashRow(*r[:5]), HashRow(*r[5:]), 0) for r in cur.fetchall()]
+        pairs = [(HashRow(*r[:6]), HashRow(*r[6:]), 0) for r in cur.fetchall()]
     return _aggregate(pairs, include_same_supplier)
 
 

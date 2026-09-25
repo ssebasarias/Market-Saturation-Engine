@@ -232,6 +232,7 @@ class Command(BaseCommand):
                 "title_share_token": round(share, 3),
                 "title_jaccard_median": round(js_sorted[len(js) // 2], 3),
                 "dhash_le_8": round(sum(1 for h in by_h[d] if h.dhash_hamming is not None and h.dhash_hamming <= 8) / len(js), 3),
+                "low_information": round(sum(1 for h in by_h[d] if h.low_information) / len(js), 3),
             }
         same_by_h = Counter(h.hamming for h in same)
 
@@ -255,14 +256,14 @@ class Command(BaseCommand):
         w(f"- mismo proveedor: {len(same)} (idénticos: {same_by_h.get(0, 0)})")
         w(f"- productos en ≥1 par entre proveedores: {len(prods_cross)} (con pHash idéntico: {len(prods_exact)}); proveedores: {len(sups_cross)}")
         w(f"- componentes conexas: {len(comp_sizes)}; mayores: {comp_sizes[:10]}")
-        w("\n| Hamming | pares entre proveedores | mismo proveedor | comparten ≥1 palabra del título | Jaccard títulos (mediana) | dHash ≤ 8 |")
-        w("|---|---|---|---|---|---|")
+        w("\n| Hamming | pares entre proveedores | mismo proveedor | comparten ≥1 palabra del título | Jaccard títulos (mediana) | dHash ≤ 8 | fondo plano |")
+        w("|---|---|---|---|---|---|---|")
         for d in range(o["max_hamming"] + 1):
             a = agree.get(d)
             if a:
-                w(f"| {d} | {a['pairs']} | {same_by_h.get(d, 0)} | {100 * a['title_share_token']:.1f} % | {a['title_jaccard_median']} | {100 * a['dhash_le_8']:.1f} % |")
+                w(f"| {d} | {a['pairs']} | {same_by_h.get(d, 0)} | {100 * a['title_share_token']:.1f} % | {a['title_jaccard_median']} | {100 * a['dhash_le_8']:.1f} % | {100 * a['low_information']:.1f} % |")
             else:
-                w(f"| {d} | 0 | {same_by_h.get(d, 0)} | – | – | – |")
+                w(f"| {d} | 0 | {same_by_h.get(d, 0)} | – | – | – | – |")
 
         # pHash × dHash grid: does requiring a close dHash clean up pHash hits?
         def dh_bucket(v):
@@ -290,6 +291,30 @@ class Command(BaseCommand):
             cells = []
             for c in dh_cols:
                 n, s = grid[(d, c)]
+                cells.append(f"{n} ({100 * s / n:.0f} %)" if n else "0")
+            w(f"| {d} | " + " | ".join(cells) + " |")
+
+        # informative vs flat-background pictures
+        info_grid: dict = defaultdict(lambda: [0, 0])
+        for h in cross:
+            share = bool(tok.get(h.product_a, set()) & tok.get(h.product_b, set()))
+            cell = info_grid[(h.hamming, h.low_information)]
+            cell[0] += 1
+            cell[1] += share
+        out["pairs"]["phash_x_low_information"] = {
+            f"{d}|{'low' if li else 'informative'}": {"pairs": v[0], "title_share": v[1]}
+            for (d, li), v in sorted(info_grid.items())
+        }
+        w(
+            "\nPares entre proveedores por pHash × tipo de foto (fondo plano = aHash con "
+            f"|unos − 32| ≥ {dup.LOW_INFO_AHASH_IMBALANCE}): `n (comparten palabra %)`\n"
+        )
+        w("| pHash | foto informativa | fondo plano |")
+        w("|---|---|---|")
+        for d in range(o["max_hamming"] + 1):
+            cells = []
+            for li in (False, True):
+                n, s = info_grid[(d, li)]
                 cells.append(f"{n} ({100 * s / n:.0f} %)" if n else "0")
             w(f"| {d} | " + " | ".join(cells) + " |")
 
@@ -334,6 +359,7 @@ class Command(BaseCommand):
         for i, h in enumerate(examples, 1):
             ex = {
                 **h.__dict__,
+                "low_information": h.low_information,
                 "title_a": titles.get(h.product_a, ""),
                 "title_b": titles.get(h.product_b, ""),
                 "url_a": urls.get(h.image_a, ""),
@@ -341,7 +367,7 @@ class Command(BaseCommand):
             }
             out["examples"].append(ex)
             w(
-                f"{i}. d={h.hamming} dHash={h.dhash_hamming} · **{h.product_a}** (prov {h.supplier_a}) «{ex['title_a'][:70]}» "
+                f"{i}. d={h.hamming} dHash={h.dhash_hamming}{' · fondo plano' if h.low_information else ''} · **{h.product_a}** (prov {h.supplier_a}) «{ex['title_a'][:70]}» "
                 f"↔ **{h.product_b}** (prov {h.supplier_b}) «{ex['title_b'][:70]}»\n"
                 f"   - {ex['url_a']}\n   - {ex['url_b']}"
             )
@@ -350,10 +376,12 @@ class Command(BaseCommand):
             with open(o["csv_path"], "w", newline="", encoding="utf-8") as fh:
                 wr = csv.writer(fh)
                 wr.writerow(["product_a", "product_b", "supplier_a", "supplier_b", "image_a", "image_b",
-                             "hamming", "dhash_hamming", "n_image_pairs", "same_supplier", "title_a", "title_b"])
+                             "hamming", "dhash_hamming", "n_image_pairs", "same_supplier",
+                             "ahash_imbalance", "low_information", "title_a", "title_b"])
                 for h in hits:
                     wr.writerow([h.product_a, h.product_b, h.supplier_a, h.supplier_b, h.image_a, h.image_b,
                                  h.hamming, h.dhash_hamming, h.n_image_pairs, h.same_supplier,
+                                 h.ahash_imbalance, h.low_information,
                                  titles.get(h.product_a, ""), titles.get(h.product_b, "")])
         out["seconds_total"] = round(time.monotonic() - t0, 1)
         if o["json_path"]:
