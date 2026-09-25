@@ -218,8 +218,9 @@ Notas sobre el build `cv2.1` ([evidencia de clustering §3, §8, §12](evidencia
 - 21,464 clústeres PRODUCT (18,346 singletons; 2,583 con ≥ 2 proveedores; tamaño máximo 13 listados) y
   2,750 FAMILY; 6,866 clústeres PRODUCT tienen `parent`.
 - `join_method` en `cv2.1`: SINGLETON 18,346 · AUTO_ACCEPT 4,047 · TITLE_EXACT 1,712 · SAME_SUPPLIER 1,312 ·
-  PHASH 476 · JUDGE_TEXT 11. `SAME_SUPPLIER` no está entre las constantes de `ClusterMembershipV2` (D-063): la
-  UI lo muestra como texto crudo.
+  PHASH 476 · JUDGE_TEXT 11. `SAME_SUPPLIER` (D-063) se añadió a las constantes de `ClusterMembershipV2` al
+  fusionar la fase (`JOIN_SAME_SUPPLIER`, commit `1ae3858`); no requiere migración porque `join_method` es texto
+  libre.
 - `n_suppliers_verified` solo se llena si el juez miró ≥ 1 par del clúster y no queda ninguno gris que pueda
   añadir un proveedor (D-067): en `cv2.1` está puesto en 1 clúster. «No nulo» no equivale a ganador verificado;
   el estado de verificación de un ganador está en `winners_v2.verification_status`.
