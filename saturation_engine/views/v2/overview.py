@@ -1,4 +1,4 @@
-"""GET /api/v2/overview/ — headline counts for the v2 pipeline."""
+"""GET /api/v2/overview/ — headline counts for the v2 pipeline; GET /api/v2/builds/ — build status (D-170)."""
 
 from __future__ import annotations
 
@@ -11,7 +11,7 @@ from saturation_engine.models import ClusterV2, PairLabel, Product, WinnerV2
 from saturation_engine.models.warehouse import Supplier
 from saturation_engine.services.saturation_metrics import ELIGIBLE_LISTING_KINDS, competition_tier
 
-from .common import DEMO_BUILD, TIER_ORDER, OptionalTables, fetch_scalar, list_builds, resolve_build
+from .common import DEMO_BUILD, TIER_ORDER, OptionalTables, fetch_scalar, resolve_build_info
 
 
 def _optional_count(ot: OptionalTables, table: str) -> dict:
@@ -25,7 +25,8 @@ class OverviewV2View(APIView):
 
     def get(self, request):
         ot = OptionalTables()
-        build = resolve_build(request)
+        binfo = resolve_build_info(request)
+        build = binfo["build_version"]
 
         total = Product.objects.count()
         sellable_qs = Product.objects.filter(is_active=True, listing_kind__in=ELIGIBLE_LISTING_KINDS)
@@ -89,16 +90,15 @@ class OverviewV2View(APIView):
             human=Count("id", filter=Q(source=PairLabel.SOURCE_HUMAN)),
         )
 
-        builds = [
-            {"build_version": b["build_version"], "n_clusters": b["n_clusters"],
-             "last_created_at": b["last_created_at"], "is_demo": b["build_version"] == DEMO_BUILD}
-            for b in list_builds()
-        ]
+        builds = [_build_entry(b) for b in binfo["catalog"]]
 
         return Response(
             {
                 "build_version": build,
                 "is_demo": build == DEMO_BUILD,
+                # D-170: which build is shown, why, and its registry status (published / ready / ...)
+                "build": _current(binfo),
+                "published_build": binfo["published_build"],
                 "builds": builds,
                 "products": {"total": total, "sellable": sellable},
                 "suppliers": {"total": Supplier.objects.count(), "with_sellable": suppliers_with_sellable},
@@ -123,3 +123,33 @@ class OverviewV2View(APIView):
                 "labels": {"total": labels["total"], "human": labels["human"]},
             }
         )
+
+
+def _build_entry(b: dict) -> dict:
+    return {"build_version": b["build_version"], "n_clusters": b["n_clusters"],
+            "last_created_at": b["last_created_at"], "is_demo": b["build_version"] == DEMO_BUILD,
+            "status": b.get("status"), "has_winners": b.get("has_winners"),
+            "published_at": b.get("published_at"), "finished_at": b.get("finished_at"),
+            "winners_scored_at": b.get("winners_scored_at")}
+
+
+def _current(binfo: dict) -> dict:
+    return {k: binfo[k] for k in ("build_version", "selection", "status", "has_winners", "published_at",
+                                  "finished_at", "winners_scored_at")}
+
+
+class BuildsV2View(APIView):
+    """GET /api/v2/builds/ — the build the UI shows by default, the published one and every build.
+
+    Cheap (no counts beyond ``clusters_v2`` per build): the UI header reads it on every page.
+    """
+
+    permission_classes = [IsAdminRole]
+
+    def get(self, request):
+        binfo = resolve_build_info(request)
+        return Response({
+            "current": _current(binfo),
+            "published": binfo["published_build"],
+            "builds": [_build_entry(b) for b in binfo["catalog"]],
+        })

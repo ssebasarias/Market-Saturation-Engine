@@ -224,3 +224,10 @@
 .v2-tierbar .tier-MEDIUM { background: rgba(245,158,11,.25); }
 .v2-tierbar .tier-HIGH { background: rgba(244,63,94,.25); }
 .v2-tierbar .tier-SATURATED { background: rgba(244,63,94,.4); }
+
+/* header pill: default build and its publication status (D-170) */
+.v2-build-pill { margin-right: 8px; white-space: nowrap; }
+.v2-build-pill b { color: var(--text); }
+.v2-build-pill.ok { border-color: color-mix(in srgb, var(--primary) 45%, var(--border)); }
+.v2-build-pill.warn { border-color: #b7791f; color: #d69e2e; }
+.v2-build-pill.bad { border-color: #c53030; color: #fc8181; }

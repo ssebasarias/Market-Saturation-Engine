@@ -456,3 +456,67 @@ def test_rebuild_reports_the_winners_it_cascades(world):
     assert "score_winners_v2" in text and "'winners_v2': 2" in text, text[-800:]
     assert f"'clusters': {n_clusters}" in text  # no longer inflated by the cascade
     assert not WinnerV2.objects.filter(build_version="t3").exists()
+
+
+# --------------------------------------------------------------------------- build registry (D-125 / D-170)
+@pytest.mark.django_db
+def test_build_is_registered_building_then_ready_and_dry_run_registers_nothing(world, monkeypatch):
+    from saturation_engine.models import BuildRegistry
+    from saturation_engine.services import build_registry
+
+    seen = []
+    real = build_registry.mark_ready
+
+    def spy(build_version, summary=None):
+        seen.append(BuildRegistry.objects.get(pk=build_version).status)  # status while the build ran
+        return real(build_version, summary)
+
+    monkeypatch.setattr(build_registry, "mark_ready", spy)
+    _run("--build", "reg1", "--no-judge", "--dry-run")
+    assert not BuildRegistry.objects.filter(pk="reg1").exists()
+    _run("--build", "reg1", "--no-judge")
+    row = BuildRegistry.objects.get(pk="reg1")
+    assert seen == ["building"] and row.status == "ready" and row.kind == "clusters"
+    assert row.started_at <= row.finished_at
+    c = row.summary["clusters"]
+    assert c["PRODUCT"] == c["written"]["products"] and c["FAMILY"] == c["written"]["families"]
+    assert c["winners"] == 0 and c["pairs_build"] == "all" and c["consistency"]["n_suppliers_mismatches"] == 0
+
+
+@pytest.mark.django_db
+def test_a_failed_build_is_registered_failed_and_hidden(world, monkeypatch):
+    from saturation_engine.models import BuildRegistry
+    from saturation_engine.services.clustering_v2 import persist
+
+    def boom(*a, **k):
+        raise RuntimeError("disco lleno")
+
+    monkeypatch.setattr(persist, "persist_build", boom)
+    with pytest.raises(RuntimeError):
+        _run("--build", "reg2", "--no-judge")
+    row = BuildRegistry.objects.get(pk="reg2")
+    assert row.status == "failed" and "disco lleno" in row.notes and row.finished_at is not None
+
+
+@pytest.mark.django_db
+def test_rebuilding_the_published_build_warns_and_leaves_it_ready(world):
+    from saturation_engine.models import BuildRegistry, ClusterV2, WinnerV2
+    from saturation_engine.services import build_registry
+
+    _run("--build", "reg3", "--no-judge")
+    c = ClusterV2.objects.filter(build_version="reg3", level="PRODUCT").first()
+    WinnerV2.objects.create(cluster=c, n_suppliers=1, winner_score=0.5, verification_status="VERIFIED",
+                            build_version="reg3")
+    build_registry.publish("reg3")
+    text = _run("--build", "reg3", "--no-judge", "--rebuild")
+    assert "AVISO" in text and "publish_build" in text
+    assert BuildRegistry.objects.get(pk="reg3").status == "ready"
+
+
+@pytest.mark.django_db
+def test_build_runs_without_the_registry_table(world):
+    from tests.optional_tables import tables_hidden
+
+    with tables_hidden("build_registry"):
+        text = _run("--build", "reg4", "--no-judge")
+    assert "resumen" in text

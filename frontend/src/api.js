@@ -48,6 +48,7 @@ export const submitDecision = (body) => post('/admin/cluster-audit/decide/', bod
 
 // ── API v2 (docs/ui-v2.md) ─────────────────────────────────────────────────
 export const fetchOverviewV2 = (params) => get(`/v2/overview/${qs(params)}`)
+export const fetchBuildsV2 = (opts) => get('/v2/builds/', opts)
 export const fetchWinnersV2 = (params) => get(`/v2/winners/${qs(params)}`)
 export const fetchClusterV2 = (id) => get(`/v2/clusters/${id}/`)
 export const fetchFamiliesV2 = (params) => get(`/v2/families/${qs(params)}`)

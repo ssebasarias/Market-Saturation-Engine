@@ -14,7 +14,8 @@ not REJECTED), ``rank`` among candidates and ``ClusterV2.competition_tier``.
 Idempotent: one ``WinnerV2`` per cluster, updated in place (``--rebuild``
 deletes the build's rows first). The ``q`` of a pending gray pair is its calibrated
 ``p_same`` of ``pair_scores`` when it has one (D-148; ``--no-pair-scores`` turns it off).
-See ``docs/winners-v2.md``.
+A real run records the scored winners in ``build_registry.summary["winners"]`` (D-170);
+publishing the build is a separate step (``publish_build``). See ``docs/winners-v2.md``.
 """
 
 from __future__ import annotations
@@ -25,6 +26,7 @@ import time
 from django.core.management.base import BaseCommand, CommandError
 
 from saturation_engine.models import ClusterV2
+from saturation_engine.services import build_registry
 from saturation_engine.services.winners_v2 import config as wconfig
 from saturation_engine.services.winners_v2.pair_scores import attach_pair_scores
 from saturation_engine.services.winners_v2.scoring import load_build, persist, score_build
@@ -100,6 +102,18 @@ class Command(BaseCommand):
         else:
             summary["written"] = persist(result, rebuild=opts["rebuild"])
             summary["timing_s"]["persist"] = round(time.monotonic() - t2, 2)
+            ps = summary.get("pair_scores") or {}
+            reg = build_registry.record_winners(build, {
+                "model_version": cfg["version"], "alpha": cfg["alpha"], "candidates": summary.get("candidates"),
+                "naive_winners": summary.get("naive_winners"), "fdr": summary.get("fdr"),
+                "written": summary["written"],
+                "pair_scores": {k: ps.get(k) for k in (
+                    "enabled", "model_version", "n_with_score", "n_gray_pending_with_score",
+                    "n_rows_other_pairs_build", "n_rows_unknown_pairs_build", "pairs_builds_current") if k in ps},
+            })
+            if reg.get("status") in ("building", "failed"):
+                self.stdout.write(self.style.WARNING(
+                    f"  WARNING build {build} está '{reg['status']}' en build_registry: la API no lo mostrará"))
         top = sorted((r for r in result.rows if r.is_candidate), key=lambda r: r.rank)[:10]
         summary["top10"] = [
             {"rank": r.rank, "cluster_id": r.cluster_id, "title": r.canonical_title, "n_suppliers": r.k,

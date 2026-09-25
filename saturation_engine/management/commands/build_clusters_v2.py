@@ -5,6 +5,11 @@
     py manage.py build_clusters_v2 --build cv2.2 --judge-cache-only --rebuild    # + scorer ps1 (D-147)
 
 See docs/cluster-v2.md. Thresholds: ``services/clustering_v2/config.py``.
+
+Build registry (D-125, D-170): a real run registers the build as ``building`` before the work
+and ``ready`` after (``failed`` if it raises); the API never shows a ``building``/``failed``
+build. Rebuilding the published build un-publishes it: re-score its winners and run
+``publish_build --build <b>`` again. ``--dry-run`` registers nothing.
 """
 
 from __future__ import annotations
@@ -16,6 +21,7 @@ from pathlib import Path
 
 from django.core.management.base import BaseCommand, CommandError
 
+from saturation_engine.services import build_registry
 from saturation_engine.services.clustering_v2 import persist
 from saturation_engine.services.clustering_v2.config import (
     ARBITER_V1,
@@ -65,6 +71,8 @@ class Command(BaseCommand):
         build = opts["build"].strip()
         if build == "demo":
             raise CommandError("the 'demo' build belongs to seed_v2_demo")
+        if not build or len(build) > 32:  # clusters_v2 / build_registry: varchar(32); fail before the judge (H-198)
+            raise CommandError(f"--build must have 1..32 characters, got {len(build)}")
         if not opts["dry_run"] and not opts["rebuild"]:
             existing = persist.build_rows_exist(build)
             if any(existing.values()):
@@ -99,6 +107,27 @@ class Command(BaseCommand):
         )
         if options.arbiter_cfg.get("text_model") == "gemma3:4b" and not opts["judge_text_model"]:
             raise CommandError("gemma3:4b cannot be the gray-zone judge (D-015)")
+        if opts["dry_run"]:
+            self._build(build, options, opts, say, t0)
+            return
+        # committed before the heavy work: a crash (or kill) leaves the build hidden, never half-shown
+        state = build_registry.mark_building(build)
+        if state["was_published"]:
+            say(f"AVISO: {build} era el build publicado; queda sin publicar hasta que corra "
+                f"score_winners_v2 --build {build} y publish_build --build {build}")
+        try:
+            summary = self._build(build, options, opts, say, t0)
+        except BaseException as exc:
+            build_registry.mark_failed(build, f"{type(exc).__name__}: {exc}")
+            raise
+        build_registry.mark_ready(build, {
+            "pairs_build": summary.get("pairs_build"), "options": summary.get("options"),
+            "written": summary.get("written"), "consistency": summary.get("consistency"),
+            "seconds": summary["timings_s"].get("command_total"),
+        })
+        say(f"build_registry: {build} -> ready (publíquelo con: py manage.py publish_build --build {build})")
+
+    def _build(self, build, options, opts, say, t0) -> dict:
         res = run_build(options, progress=say)
         summary = res.summary
 
@@ -128,6 +157,7 @@ class Command(BaseCommand):
             path.parent.mkdir(parents=True, exist_ok=True)
             path.write_text(json.dumps(summary, ensure_ascii=False, indent=2, default=str), encoding="utf-8")
             say(f"resumen -> {path}")
+        return summary
 
     def _print_summary(self, s: dict) -> None:
         c = s["clusters"]
