@@ -2,6 +2,7 @@
 
     py manage.py build_clusters_v2 --build cv2.1 --no-judge
     py manage.py build_clusters_v2 --build cv2.1 --judge-budget-minutes 45 --rebuild
+    py manage.py build_clusters_v2 --build cv2.2 --judge-cache-only --rebuild    # + scorer ps1 (D-147)
 
 See docs/cluster-v2.md. Thresholds: ``services/clustering_v2/config.py``.
 """
@@ -16,7 +17,14 @@ from pathlib import Path
 from django.core.management.base import BaseCommand, CommandError
 
 from saturation_engine.services.clustering_v2 import persist
-from saturation_engine.services.clustering_v2.config import ARBITER_V1, BANDS_V1, CLUSTER_V1, FAMILY_V1, merged
+from saturation_engine.services.clustering_v2.config import (
+    ARBITER_V1,
+    BANDS_V1,
+    CLUSTER_V1,
+    FAMILY_V1,
+    SCORER_V1,
+    merged,
+)
 from saturation_engine.services.clustering_v2.pipeline import BuildOptions, run_build
 
 
@@ -36,6 +44,11 @@ class Command(BaseCommand):
                             help="escalate unsure class-a pairs to the vision judge (off by default, D-015)")
         parser.add_argument("--judge-classes", default=",".join(ARBITER_V1["judge_classes"]),
                             help="priority classes to judge: a (touch <=2-supplier clusters) and/or b")
+        parser.add_argument("--scorer-version", default=None,
+                            help=f"pair_scores.model_version that decides the pairs still GRAY after rules, "
+                                 f"judge and humans (default {SCORER_V1['model_version']}; D-147)")
+        parser.add_argument("--no-scorer", action="store_true",
+                            help="do not use the calibrated pair scorer (pure rules + judge build)")
         parser.add_argument("--cut", type=float, default=None, help=f"product cut (default {CLUSTER_V1['cut']})")
         parser.add_argument("--family-cut", type=float, default=None, help=f"default {FAMILY_V1['cut']}")
         parser.add_argument("--no-families", action="store_true")
@@ -81,6 +94,8 @@ class Command(BaseCommand):
             cluster_cfg=merged(CLUSTER_V1, variant_attach=False if opts["no_variants"] else None),
             family_cfg=merged(FAMILY_V1, cut=opts["family_cut"]),
             arbiter_cfg=merged(ARBITER_V1, judge_classes=classes),
+            scorer_cfg=merged(SCORER_V1, model_version=opts["scorer_version"],
+                              enabled=False if opts["no_scorer"] else None),
         )
         if options.arbiter_cfg.get("text_model") == "gemma3:4b" and not opts["judge_text_model"]:
             raise CommandError("gemma3:4b cannot be the gray-zone judge (D-015)")
@@ -132,6 +147,16 @@ class Command(BaseCommand):
             w(f"juez: sin llamadas en vivo ({j.get('unavailable') or 'solo caché'}); caché {j.get('cache_applied')}")
         else:
             w("juez: desactivado (--no-judge)")
+        sc = s.get("scorer") or {}
+        if sc.get("applied"):
+            a = sc["applied"]
+            w(f"scorer {sc['model_version']} (ACCEPT p >= {sc['accept']}, REJECT p < {sc['reject']}): "
+              f"{sc['n_matched']:,} pares con p_same; grises {a['gray_before']:,} -> ACCEPT {a['accept']:,}, "
+              f"REJECT {a['reject']:,}, siguen GRAY {a['gray_after']:,}")
+        elif sc.get("enabled"):
+            w(f"scorer {sc.get('model_version')}: sin filas en pair_scores (no aplicado)")
+        else:
+            w("scorer: desactivado (--no-scorer)")
         w(f"clústeres PRODUCT: {c['n_clusters']:,} ({c['n_singletons']:,} singletons, "
           f"{c['n_multi_supplier']:,} con >=2 proveedores cubriendo {c['products_in_multi_supplier']:,} productos)")
         w(f"tamaño: máx {c['max_size']}, p99 (multi) {c['p99_size_multi']:.1f}; hist {c['size_hist']}")

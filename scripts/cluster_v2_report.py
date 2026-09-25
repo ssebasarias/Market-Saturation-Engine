@@ -104,7 +104,7 @@ def sec_bands(before: str, after: str) -> None:
         rows = q("""SELECT band_initial, band, reason, count(*) FROM pair_decisions
                     WHERE build_version=%s AND NOT same_supplier AND band_initial <> band
                     GROUP BY 1,2,3 ORDER BY 4 DESC""", [after])
-        w(f"Cambios de banda en `{after}` (caché del juez + juez en vivo):")
+        w(f"Cambios de banda en `{after}` (caché del juez, juez en vivo y scorer calibrado `SCORER_*`):")
         w()
         table(["banda inicial", "banda final", "motivo", "pares"], [list(r) for r in rows])
 
@@ -252,12 +252,13 @@ def product_cluster(build: str) -> dict[int, tuple]:
 
 
 def sec_judge_examples(before: str, after: str) -> None:
-    w(f"## 5. Pares donde el juez cambió el resultado (`{before}` → `{after}`)")
+    w(f"## 5. Pares donde el juez o el scorer cambió el resultado (`{before}` → `{after}`)")
     w()
     pb, pa = product_cluster(before), product_cluster(after)
     rows = q("""SELECT d.pid_a, d.pid_b, d.fused, d.judge_relation, d.judge_confidence, d.judge_mode, d.judge_cached,
                        d.band, cp.visual_cos, cp.title_cos_minilm,
-                       pa.title_clean, pa.supplier_id, pa.sale_price, pb.title_clean, pb.supplier_id, pb.sale_price
+                       pa.title_clean, pa.supplier_id, pa.sale_price, pb.title_clean, pb.supplier_id, pb.sale_price,
+                       d.reason, d.p_same, d.scorer_version
                 FROM pair_decisions d
                 JOIN candidate_pairs cp ON cp.pid_a=d.pid_a AND cp.pid_b=d.pid_b
                 JOIN products pa ON pa.product_id=d.pid_a JOIN products pb ON pb.product_id=d.pid_b
@@ -278,8 +279,10 @@ def sec_judge_examples(before: str, after: str) -> None:
       f"cambió el tier de alguno de los dos listings.")
     w()
     for tier_change, r, bt, at in changed[:8]:
-        (pid_a, pid_b, fused, rel, conf, mode, cached, band, vis, ttl, ta, sa, pra, tb, sb, prb) = r
-        w(f"- **{pid_a} ↔ {pid_b}** → {band} (juez {rel} {fmt(conf)}, modo {mode}{', caché' if cached else ''}); "
+        (pid_a, pid_b, fused, rel, conf, mode, cached, band, vis, ttl, ta, sa, pra, tb, sb, prb, reason, ps, sver) = r
+        who = (f"scorer {sver} p_same {ps:.4f}" if str(reason or "").startswith("SCORER") and ps is not None
+               else f"juez {rel} {fmt(conf)}, modo {mode}{', caché' if cached else ''}")
+        w(f"- **{pid_a} ↔ {pid_b}** → {band} ({who}); "
           f"fused {fmt(fused)}, visual {fmt(vis)}, título {fmt(ttl)}")
         w(f"  - A: «{(ta or '')[:60]}» · prov. {sa} · {money(pra)} — antes: clúster #{bt[0][0]} "
           f"({bt[0][1]} prov., {bt[0][2]}) → después: #{at[0][0]} ({at[0][1]} prov., {at[0][2]})")
@@ -289,7 +292,7 @@ def sec_judge_examples(before: str, after: str) -> None:
 
 
 def sec_before_after(before: str, after: str) -> None:
-    w(f"## 6. Antes / después del juez (`{before}` → `{after}`)")
+    w(f"## 6. Antes / después (`{before}` → `{after}`)")
     w()
     pb, pa = product_cluster(before), product_cluster(after)
     trans = Counter()
@@ -422,11 +425,13 @@ def main() -> None:
     ap.add_argument("--after", default="cv2.1")
     ap.add_argument("--summary-after", default=None)
     ap.add_argument("--out", default=None)
+    ap.add_argument("--label-before", default="sin juez", help="what distinguishes --before (title)")
+    ap.add_argument("--label-after", default="con juez", help="what distinguishes --after (title)")
     args = ap.parse_args()
     summary = None
     if args.summary_after and Path(args.summary_after).exists():
         summary = json.loads(Path(args.summary_after).read_text(encoding="utf-8"))
-    w(f"# Tablas de clustering v2 — `{args.before}` (sin juez) y `{args.after}` (con juez)")
+    w(f"# Tablas de clustering v2 — `{args.before}` ({args.label_before}) y `{args.after}` ({args.label_after})")
     w()
     w("Generado por `py scripts/cluster_v2_report.py` sobre `mse_dev`. No editar a mano.")
     w()

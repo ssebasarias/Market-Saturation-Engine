@@ -1,0 +1,30 @@
+[    0.4s] [carga] universo: 25,904 listings activos vendibles (19,373 con visual); 0.37 s
+[    3.4s] [carga] candidate_pairs: 746,806 leídos, 746,806 dentro del universo; 3.07 s
+[    3.5s] [carga] etiquetas humanas: 0
+[    4.2s] [bandas] {'GRAY': 159711, 'REJECT': 530474, 'ACCEPT': 11360} (entre proveedores); 0.74 s
+[    5.3s] [1.a pasada] 21,470 clústeres, 20,824 con <=2 proveedores; cola gris {'a': 149453, 'b': 10258, 'a_gain': 149164, 'same_cluster': 102}; 1.07 s
+[    5.7s] [juez] caché pair_judgments: 848 filas, 240 veredictos de confianza sobre pares grises {'weak_different': 125, 'reject': 78, 'accept': 16, 'unsure': 21}
+[    8.1s] [scorer] ps1: 701,545 pares con p_same; grises 159,617 -> ACCEPT 133, REJECT 84,882, siguen GRAY 74,602 (0 sin puntuación)
+[    9.2s] [clúster] 21,436 clústeres PRODUCT; 1.09 s
+[   21.0s] [familia] 3,610 familias {'concept': 969, 'bge': 1908, 'concept+bge': 733}; 11.81 s
+[   22.2s] FAMILY: 3610 filas
+[   24.7s] PRODUCT: 21436 filas
+[   25.8s] membresías: 37333
+[   51.3s] pair_decisions: 746806
+[   53.1s] [persistir] {'families': 3610, 'products': 21436, 'memberships': 37333, 'pair_decisions': 746806, 'deleted': None} ; verificación SQL {'clusters_checked': 21436, 'n_suppliers_mismatches': 0, 'product_memberships': 25904, 'distinct_products': 25904}
+
+=== build_clusters_v2 cv2.2 — resumen ===
+universo: 25,904 listings; pares: 746,806
+bandas iniciales (entre proveedores): {'GRAY': 159711, 'REJECT': 530474, 'ACCEPT': 11360}
+bandas finales (entre proveedores):   {'REJECT': 615434, 'GRAY': 74602, 'ACCEPT': 11509}
+juez: sin llamadas en vivo (solo caché); caché {'weak_different': 125, 'reject': 78, 'accept': 16, 'unsure': 21}
+scorer ps1 (ACCEPT p >= 0.9, REJECT p < 0.00378): 701,545 pares con p_same; grises 159,617 -> ACCEPT 133, REJECT 84,882, siguen GRAY 74,602
+clústeres PRODUCT: 21,436 (18,293 singletons, 2,608 con >=2 proveedores cubriendo 6,390 productos)
+tamaño: máx 13, p99 (multi) 6.0; hist {'1': 18293, '2': 2281, '3': 590, '4-5': 231, '6-10': 38, '11-20': 3, '21-50': 0, '51-100': 0, '101-200': 0, '>200': 0}
+proveedores: máx 9; hist {'0': 0, '1': 18828, '2': 1954, '3-5': 626, '6-10': 28, '11-20': 0, '>20': 0}
+tiers (clústeres): {'LOW': 1954, 'UNIQUE': 18828, 'MEDIUM': 626, 'HIGH': 28}
+pureza (multi): 0.7887; listados/proveedor 1.249
+variantes mismo proveedor: 200 adjuntadas, 1221 agrupadas; vetos bloqueados 0; componente conexa ACCEPT máx 229
+familias: 3,610 {'concept': 969, 'bge': 1908, 'concept+bge': 733}; clústeres en familia 7,682
+tiempos (s): {'load_catalog': 0.37, 'load_pairs': 3.07, 'bands': 0.74, 'first_pass': 1.07, 'judge': 0.6, 'scorer': 2.22, 'cluster': 1.09, 'families': 11.81, 'total': 21.27, 'persist': 31.67, 'command_total': 53.13}
+[   53.1s] resumen -> docs\evidencia\cluster-v2\summary-cv2.2.json

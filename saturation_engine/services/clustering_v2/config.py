@@ -1,8 +1,8 @@
 """All tunable thresholds of clustering v2 in plain dicts (the orchestrator tunes here).
 
 Sources: D-014 (adopts D-040…D-044), D-041 (bands), D-109 (pHash needs visual),
-docs/evidencia/2026-09-24-similarity-study.md (T9–T12) and the decisions
-D-060…D-069 of this phase.
+docs/evidencia/2026-09-24-similarity-study.md (T9–T12), the decisions
+D-060…D-069 of this phase and D-145/D-147…D-149 (calibrated scorer on the gray zone).
 """
 
 from __future__ import annotations
@@ -49,6 +49,9 @@ BANDS_V1: dict = {
         "JUDGE_TEXT": 0.90,
         "JUDGE_VISION": 0.90,
         "HUMAN": 0.95,
+        # D-145 / D-147: a GRAY pair the calibrated scorer accepts (p_same >= SCORER_V1["accept"])
+        # weighs like an automatic acceptance
+        "SCORER": 0.88,
     },
     "same_supplier_factor": 0.5,  # soft cannot-link: same-supplier edge = fused * 0.5
     # vetoes: a merged cluster may never contain a REJECT pair with these reasons
@@ -111,6 +114,24 @@ ARBITER_V1: dict = {
     "budget_minutes": 45.0,
     "max_pairs": None,
     "max_consecutive_failures": 3,
+}
+
+
+#: Calibrated pair scorer (D-145, adopted as D-147): ``pair_scores.p_same`` of one scorer version
+#: decides ONLY the pairs that are still GRAY after the rules, the judge and the human labels
+#: (those keep precedence). ``p >= accept`` -> ACCEPT (``join_method = SCORER``, weight
+#: ``max(fused, accept_weight_floor["SCORER"])``); ``p < reject`` -> REJECT without veto (it is not
+#: a cannot-link: GRAY and REJECT are both 0 in the average-linkage); the rest stays GRAY.
+#: Bands ``psb-v1`` (D-144): ACCEPT keeps the FPR on hard negatives at 0.05 %, REJECT leaves <= 2 %
+#: of the labelled positives below it (docs/evidencia/2026-09-25-pair-scorer-v2.md §5).
+SCORER_V1: dict = {
+    "model_version": "ps1",
+    "accept": 0.90,
+    "reject": 0.00378,
+    "enabled": True,
+    # pair_scores rows of another feature set are not trusted (D-145 (5));
+    # must equal services/pair_scorer/features.FEATURES_VERSION
+    "features_version": "psf-v1",
 }
 
 

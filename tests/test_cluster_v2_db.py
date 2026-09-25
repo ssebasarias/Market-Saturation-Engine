@@ -256,3 +256,80 @@ def test_no_judge_when_pair_judge_import_fails(world, monkeypatch):
     assert "unavailable" in res.summary["judge"]
     n9, n10 = res.catalog.node_of([9, 10])
     assert res.clusters.labels[n9] != res.clusters.labels[n10]
+
+
+# --------------------------------------------------------------------------- calibrated scorer (D-147)
+def _scores(rows, version="ps1", features="psf-v1"):
+    from django.utils import timezone
+
+    from saturation_engine.models import PairScore
+
+    now = timezone.now()
+    PairScore.objects.bulk_create([
+        PairScore(pid_a=a, pid_b=b_, p_same=p, model_version=version, features_version=features, scored_at=now)
+        for a, b_, p in rows
+    ])
+
+
+@pytest.mark.django_db
+def test_scorer_accepts_gray_pair_and_records_p_same(world):
+    from saturation_engine.models import ClusterMembershipV2, PairDecision
+
+    # 9-10 is GRAY by the rules; 6-8 is a rule REJECT that ps1 would accept (rules keep precedence);
+    # 1-2 is a rule ACCEPT with a low p (stays ACCEPT); another version must be ignored
+    _scores([(9, 10, 0.95), (6, 8, 0.99), (1, 2, 0.001)])
+    _scores([(9, 10, 0.0001)], version="ps0")
+    text = _run("--build", "s1", "--no-judge")
+    assert "scorer ps1" in text
+    groups = _clusters("s1")
+    assert [9, 10] in groups and not any(set(g) >= {6, 7, 8} for g in groups)
+    pd = {(p.pid_a, p.pid_b): p for p in PairDecision.objects.filter(build_version="s1")}
+    g = pd[(9, 10)]
+    assert (g.band, g.band_initial, g.reason, g.join_method, g.band_source) == (
+        "ACCEPT", "GRAY", "SCORER_ACCEPT", "SCORER", "SCORER")
+    assert g.p_same == pytest.approx(0.95) and g.scorer_version == "ps1" and not g.veto
+    assert g.edge_weight == pytest.approx(max(0.6 * 0.90 + 0.4 * 0.70, 0.88))
+    assert (pd[(6, 8)].band, pd[(6, 8)].band_source, pd[(6, 8)].p_same) == ("REJECT", "RULES", pytest.approx(0.99))
+    assert (pd[(1, 2)].band, pd[(1, 2)].reason) == ("ACCEPT", "VISUAL_HIGH")
+    assert pd[(1, 5)].p_same is None and pd[(1, 5)].band_source == "RULES"  # same supplier: no score
+    m = {x.product_id: x.join_method for x in ClusterMembershipV2.objects.filter(build_version="s1", level="PRODUCT")}
+    assert m[9] == m[10] == "SCORER"
+
+
+@pytest.mark.django_db
+def test_scorer_reject_is_not_a_veto_and_no_scorer_flag(world):
+    from saturation_engine.models import PairDecision
+
+    _scores([(9, 10, 0.001)])
+    _run("--build", "s2", "--no-judge")
+    p = PairDecision.objects.get(build_version="s2", pid_a=9, pid_b=10)
+    assert (p.band, p.reason, p.band_source, p.veto, p.edge_weight) == ("REJECT", "SCORER_REJECT", "SCORER", False, None)
+    _run("--build", "s3", "--no-judge", "--no-scorer")
+    p = PairDecision.objects.get(build_version="s3", pid_a=9, pid_b=10)
+    assert (p.band, p.band_source, p.p_same, p.scorer_version) == ("GRAY", None, None, None)
+
+
+@pytest.mark.django_db
+def test_scorer_ignores_rows_of_other_features_and_judge_keeps_precedence(world):
+    from saturation_engine.models import PairJudgment
+
+    _scores([(9, 10, 0.99)], features="psf-v0")
+    res = run_build(BuildOptions(build_version="s4", use_judge=False), progress=lambda m: None)
+    assert res.summary["scorer"]["n_rows_other_features"] == 1 and res.summary["scorer"]["applied"] is None
+    n9, n10 = res.catalog.node_of([9, 10])
+    assert res.clusters.labels[n9] != res.clusters.labels[n10]
+
+    # a confident judge DIFFERENT_MODEL (veto) wins over a scorer p = 0.99
+    from saturation_engine.models import PairScore
+
+    PairScore.objects.all().delete()
+    _scores([(9, 10, 0.99)])
+    PairJudgment.objects.create(pid_a=9, pid_b=10, mode="text", model="qwen3:8b", prompt_version="pj-v2",
+                                same_product=False, confidence=0.9, relation="DIFFERENT_MODEL",
+                                evidence={"conflicto": "modelo F9 vs F9 Pro"})
+    res = run_build(BuildOptions(build_version="s5", use_judge=True, judge_cache_only=True), progress=lambda m: None)
+    k = res.pairs.index()[(9, 10)]
+    d = res.decisions
+    assert (d.band[k], d.reason[k], d.band_source[k], bool(d.veto[k])) == ("REJECT", "JUDGE_DIFFERENT", "JUDGE", True)
+    assert d.p_same[k] == pytest.approx(0.99)
+    assert res.summary["scorer"]["applied"]["gray_before"] == 0

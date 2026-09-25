@@ -337,3 +337,66 @@ def test_decisions_of_another_build_are_used_only_with_a_warning(build):
     msgs.clear()
     load_build(BUILD, decisions_build="otro-build", prior_source="title_core", progress=msgs.append)
     assert not any("WARNING" in m and "otro-build" in m for m in msgs)  # asked for explicitly
+
+
+# --------------------------------------------------------------------------- pair scores (D-148)
+def _scores(rows, version="ps1", features="psf-v1"):
+    from django.utils import timezone
+
+    from saturation_engine.models import PairScore
+
+    now = timezone.now()
+    PairScore.objects.bulk_create([PairScore(pid_a=min(a, b), pid_b=max(a, b), p_same=p, model_version=version,
+                                             features_version=features, scored_at=now) for a, b, p in rows])
+
+
+def test_pair_scores_give_q_and_scorer_rejects_resolve(build):
+    from saturation_engine.services.winners_v2.pair_scores import attach_pair_scores
+
+    _pair_decisions([
+        (2, 20, "GRAY", "GRAY", "GRAY_VISUAL", None),  # B: still pending, p_same = 0.003
+        (5, 21, "REJECT", "GRAY", "SCORER_REJECT", None),  # C: resolved by the clusterizer's scorer
+    ])
+    _scores([(2, 20, 0.003), (5, 21, 0.002)])
+    data = load_build(BUILD, prior_source="title_core")
+    info = attach_pair_scores(data, wconfig.WINNERS_V1)
+    assert (info["n_with_score"], info["n_gray_pending"], info["n_gray_pending_with_score"]) == (2, 1, 1)
+    off = _by_title(score_build(data, wconfig.merged(use_pair_scores=False)))
+    r = _by_title(score_build(data, wconfig.WINNERS_V1))
+    (u,) = r["B"].evidence.units
+    assert u.kind == "gray_pending" and u.q == pytest.approx(0.003)
+    (u_off,) = off["B"].evidence.units
+    assert u_off.q > 0.05  # the tier prior Beta(2, 18) without judged pairs
+    assert r["B"].status == "PENDING" and r["B"].p_low > off["B"].p_low
+    assert r["B"].breakdown["pending"]["pending_units_scored"] == 1
+    assert r["B"].breakdown["params"]["version"] == "wv2.3"
+    # a SCORER_REJECT is resolved, not a judge verdict: C is VERIFIED, not judged
+    assert off["C"].evidence.n_gray_judged == 0 and r["C"].evidence.n_gray_scored == 1
+    assert r["C"].status == "VERIFIED" and r["C"].evidence.units == []
+    assert any(e.get("p_same") == pytest.approx(0.003) for e in r["B"].log)  # the UI log shows p_same
+
+
+def test_pair_scores_of_other_features_are_ignored(build):
+    from saturation_engine.services.winners_v2.pair_scores import attach_pair_scores
+
+    _pair_decisions([(2, 20, "GRAY", "GRAY", "GRAY_VISUAL", None)])
+    _scores([(2, 20, 0.003)], features="psf-v0")
+    data = load_build(BUILD, prior_source="title_core")
+    info = attach_pair_scores(data, wconfig.WINNERS_V1)
+    assert info["n_rows_other_features"] == 1 and info["n_with_score"] == 0
+
+
+def test_command_pair_scores_flags(build, tmp_path):
+    import json
+
+    _pair_decisions([(2, 20, "GRAY", "GRAY", "GRAY_VISUAL", None)])
+    _scores([(2, 20, 0.003)])
+    out = tmp_path / "s.json"
+    call_command("score_winners_v2", "--build", BUILD, "--dry-run", "--prior-source", "title_core",
+                 "--json-out", str(out))
+    s = json.loads(out.read_text(encoding="utf-8"))
+    assert s["pair_scores"]["enabled"] and s["pair_scores"]["n_gray_pending_with_score"] == 1
+    assert s["model_version"] == "wv2.3"
+    call_command("score_winners_v2", "--build", BUILD, "--dry-run", "--prior-source", "title_core",
+                 "--no-pair-scores", "--json-out", str(out))
+    assert json.loads(out.read_text(encoding="utf-8"))["pair_scores"] == {"enabled": False, "model_version": "ps1"}

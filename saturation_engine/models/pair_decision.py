@@ -9,12 +9,16 @@ Bands (``services/clustering_v2/bands.py``, config ``BANDS_V1``):
 
 * ``ACCEPT``        – same physical product (auto rule, judge or human label).
 * ``REJECT``        – different product (low signals, price gap, judge or human).
-* ``GRAY``          – undecided: the judge did not see it (budget) or said UNSURE.
+* ``GRAY``          – undecided: the judge did not see it (budget) or said UNSURE, and the
+  calibrated pair scorer was not sure either (``p_same`` between its bands).
 * ``SAME_SUPPLIER`` – both listings belong to the same supplier: a variant /
   calibration pair that may be co-clustered but never counts as competition.
 
-``band_initial`` is the band before the judge, so a build can be audited
-("what did the judge change?") without re-running it. Downstream (winners v2)
+``band_initial`` is the band before the judge (and the scorer), so a build can be audited
+("what did the judge change?") without re-running it. ``band_source`` says what decided the
+final band (``RULES`` / ``HUMAN`` / ``JUDGE`` / ``SCORER``; NULL = still GRAY) and ``p_same`` is
+the calibrated probability of ``pair_scores`` (version ``scorer_version``) when the pair has
+one (D-145/D-147, migration ``0019_pair_decisions_scorer``). Downstream (winners v2)
 uses the GRAY pairs that touch a cluster to bound its real number of suppliers.
 """
 
@@ -65,6 +69,11 @@ class PairDecision(models.Model):
     judge_mode = models.CharField(max_length=16, null=True, blank=True)  # text | listwise | vision
     judge_prompt_version = models.CharField(max_length=32, null=True, blank=True)  # pj-v1 / pjl-v1 / pj-v2 ...
     judge_cached = models.BooleanField(null=True, blank=True)
+
+    # Calibrated pair scorer (D-145/D-147). RULES | HUMAN | JUDGE | SCORER; NULL = still GRAY.
+    band_source = models.CharField(max_length=16, null=True, blank=True)
+    p_same = models.FloatField(null=True, blank=True)  # pair_scores.p_same (NULL = no score)
+    scorer_version = models.CharField(max_length=32, null=True, blank=True)  # pair_scores.model_version
 
     build_version = models.CharField(max_length=32, db_index=True)
     created_at = models.DateTimeField(auto_now_add=True)

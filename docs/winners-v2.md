@@ -187,3 +187,49 @@ El reporte fija `q` a la de la corrida persistida: `pair_judgments` crece mientr
 6. **Sin demanda.** El orden usa margen, foto, listados vendibles y stock (solo como desempate); nunca el número de listados como demanda. La oportunidad de R04 §4.3 (`p_gan × P(demanda) × margen`) queda para cuando existan series de stock.
 7. **Precios del proveedor.** El precio sugerido lo fija el proveedor. Los márgenes > 0.70 se tratan como iguales al desempatar, y los > 0.90 se descartan.
 8. **Parecidos rechazados por precio.** La regla PRICE_GAP (ratio < 0.25) del clusterizador rechaza 14,875 pares que por sus señales serían grises o aceptados. Tocan a 5,636 ganadores ingenuos. Una muestra de 14 con visual ≥ 0.85 son casi todos productos distintos de la misma categoría: botas Caterpillar frente a una bota genérica, perfume frente a atomizador, combo de lámpara frente a lámpara, parlantes de modelos distintos. Se tratan como resueltos; su error residual queda en `ρ`.
+
+## 10. `q` desde el scorer calibrado (`wv2.3`, D-145 (4) → D-148)
+
+Desde `wv2.3`, la `q` de un par gris pendiente es su probabilidad calibrada `p_same` de `pair_scores` (versión
+`ps1`), en lugar de la `q` de su tramo (§6). El `winner_score` sigue siendo el de wv2.2.
+
+- **Por par:** `q = p_same`. `ps1` está calibrado a la población de pares candidatos entre proveedores, con un
+  prior por estrato con o sin foto ([`pair-scorer-v2.md`](pair-scorer-v2.md)).
+- **Por unidad pendiente** (otro clúster o un proveedor sin clúster): `q = 1 − Π(1 − p)` sobre sus pares grises
+  pendientes con puntuación. Si la unidad tiene también pares sin puntuación, el más fuerte entra con la `q` de su
+  tramo: `q = 1 − (1 − q_tramo) · Π(1 − p)`. Una unidad sin ningún par puntuado se trata como en wv2.2. La unidad
+  se sigue representando por su par de mayor `fused`.
+- **Configuración:**
+  - `USE_PAIR_SCORES = True` en `config.py`.
+  - `WINNERS_V1`: `use_pair_scores`, `pair_scores_version` = `"ps1"` y `pair_scores_features_version` =
+    `"psf-v1"`. Las filas de otra versión de features se ignoran.
+  - Sensibilidad: `q_gray_scale` escala p (con tope en 1) y `q_gray_override` desactiva el uso de `p_same`.
+- **Carga:** `winners_v2/pair_scores.attach_pair_scores(data, cfg)` copia `p_same` en los `PairEvidence` entre
+  `load_build` y `score_build`. Lo llaman `score_winners_v2` y `scripts/winners_report.py`. Opciones:
+  `--pair-scores-version` y `--no-pair-scores`. El resumen JSON del comando trae `pair_scores` (pares con
+  puntuación) y `model_version`.
+- **Decisiones del scorer del clusterizador** (`SCORER_ACCEPT` / `SCORER_REJECT`, D-147): el cargador lee «la banda
+  salió de GRAY» como un veredicto, pero el scorer no es el juez. Por eso `evidence.summarize_cluster` las trata así:
+  - `SCORER_REJECT` queda **resuelto**, como un REJECT de reglas. Si ya no le quedan pares grises pendientes, el
+    clúster puede quedar VERIFIED.
+  - Un `SCORER_ACCEPT` que el average-linkage no fusionó es una unidad «aceptado sin fusionar» (`q_accept`).
+    Nunca es «juzgado SAME» y nunca vuelve REJECTED un clúster.
+  - `breakdown.pending` añade `gray_scored`, `scorer_accept_pairs`, `scorer_reject_pairs` y
+    `pending_units_scored`. Los pares del `verification_log` llevan `p_same`.
+- **Efecto en `cv2.2`** ([evidencia](evidencia/2026-09-25-cluster-v2-cv22.md) §3):
+  - Los candidatos con α = 0.10 pasan de 13,427 (`cv2.1`) a **16,961**. De ellos, +1,721 vienen del clustering con
+    scorer y +1,813 de `q = p_same`.
+  - VERIFIED pasa de 4,346 a 5,826 y PENDING de 14,619 a 12,886.
+  - 1,455 candidatos VERIFIED lo son solo por rechazos del scorer.
+  - Con p × 5 quedan 14,271 candidatos y con p × 10, 12,944: **la lista depende de la calibración de ps1**, cuyo
+    prior no es identificable sin etiquetas humanas (H-166).
+
+Limitaciones propias de esta sección:
+
+1. **1 − Π(1 − p) supone pares independientes.** Los pares de una misma unidad están correlacionados, porque si
+   las dos unidades son el mismo producto, todos sus pares son duplicados. Por eso la cifra es conservadora
+   frente a falsos ganadores.
+2. **Los duplicados que el scorer rechaza ya no entran en `q`.** En `cv2.2` suman Σ p = 152.5 sobre los
+   candidatos. Queda implícito en ρ, que no se re-estimó.
+3. **Re-puntuar un build viejo cambia sus números.** Si se re-puntúa `cv2.1` con wv2.3, sus pares grises también
+   reciben `p_same`: 16,842 candidatos. Para reproducir wv2.2, usar `--no-pair-scores`.
