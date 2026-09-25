@@ -35,10 +35,12 @@ from django.db import transaction
 
 from saturation_engine.models import Product, ProductConcept
 from saturation_engine.services.concept_extractor import (
+    CONCEPTO_SIN_IDENTIFICAR,
     DEFAULT_MODEL,
     PROMPT_VERSION,
     ConceptExtractor,
     ConceptResult,
+    ExtractionError,
     product_input_from_values,
 )
 from saturation_engine.services.concept_taxonomy import DOMINIO_FALLBACK
@@ -51,9 +53,25 @@ CSV_COLUMNS = [
     "product_id", "title", "source", "representative_id", "ok", "error", "dominio_uso",
     "concepto", "tipo_objeto", "funcion_principal", "usuario_objetivo", "atributos_variante",
     "marca_modelo", "es_combo", "es_producto_vendible", "motivo_no_vendible", "model",
-    "prompt_version", "eval_count", "total_duration_s", "batch_size", "batch_fallback",
+    "prompt_version", "eval_count", "prompt_eval_count", "total_duration_s", "load_duration_s",
+    "compute_s", "batch_size", "batch_fallback",
 ]
 GOOD_SOURCES = (ProductConcept.Source.LLM, ProductConcept.Source.PROPAGATED_TITLE)
+# Transport errors say nothing about the product: they are not stored (the group is
+# retried by the next --only-missing run) and too many in a row abort the run.
+TRANSPORT_ERRORS = ("timeout", "unreachable", "http")
+
+
+def _compute_s(result: ConceptResult) -> float:
+    """GPU time of the answer (prompt eval + generation), free of queueing/model swaps."""
+    stats = result.stats
+    if stats.get("batch_fallback") and isinstance(stats.get("batch_share"), dict):
+        share = stats["batch_share"]
+        extra = float(share.get("eval_duration_s") or 0) + float(share.get("prompt_eval_duration_s") or 0)
+    else:
+        extra = 0.0
+    return round(float(stats.get("eval_duration_s") or 0) + float(stats.get("prompt_eval_duration_s") or 0)
+                 + extra, 3)
 
 
 def make_extractor(model: str) -> ConceptExtractor:
@@ -91,6 +109,8 @@ class Command(BaseCommand):
         parser.add_argument("--progress-every", type=int, default=10)
         parser.add_argument("--no-warmup", action="store_true")
         parser.add_argument("--plan", action="store_true", help="solo cuenta grupos/productos pendientes")
+        parser.add_argument("--max-transport-failures", type=int, default=3,
+                            help="aborta tras N fallos seguidos de conexión/timeout con Ollama")
 
     # ------------------------------------------------------------------ selection
     def _load_groups(self, ids: list[int] | None) -> dict[str, list[int]]:
@@ -179,7 +199,10 @@ class Command(BaseCommand):
                 "model": base["model"],
                 "prompt_version": base["prompt_version"],
                 "eval_count": result.stats.get("eval_count", ""),
+                "prompt_eval_count": result.stats.get("prompt_eval_count", ""),
                 "total_duration_s": result.stats.get("total_duration_s", ""),
+                "load_duration_s": result.stats.get("load_duration_s", ""),
+                "compute_s": _compute_s(result),
                 "batch_size": result.stats.get("batch_size", ""),
                 "batch_fallback": result.stats.get("batch_fallback", ""),
             }
@@ -245,7 +268,13 @@ class Command(BaseCommand):
         model = opts["model"] or DEFAULT_MODEL
         extractor = make_extractor(model)
         if not opts["no_warmup"] and llm_groups:
-            warm = extractor.warm_up()
+            try:
+                warm = extractor.warm_up()
+            except ExtractionError as exc:
+                raise CommandError(
+                    f"El modelo {extractor.model} no respondió al precalentar ({exc.kind}). "
+                    "¿Otro proceso mantiene ocupado otro modelo en la GPU? Reintenta cuando esté libre."
+                ) from exc
             self.stdout.write(f"[warmup] modelo {extractor.model} listo en {warm:.1f}s")
 
         csv_fh = csv_writer = None
@@ -261,9 +290,11 @@ class Command(BaseCommand):
         m = Counter()
         batches = 0
         eval_tokens = 0
+        self._compute_total = 0.0
         started = time.perf_counter()
         budget = opts["max_minutes"] * 60 if opts["max_minutes"] is not None else None
         stop_reason = "completo"
+        consecutive_transport = 0
         try:
             for start in range(0, len(llm_groups), batch_size):
                 if budget is not None and time.perf_counter() - started >= budget:
@@ -280,6 +311,12 @@ class Command(BaseCommand):
                 inputs = [product_input_from_values(rows[rep]) for rep in reps]
                 results = extractor.extract_batch(inputs) if batch_size > 1 else [extractor.extract(inputs[0])]
                 for (_, members), rep, result in zip(chunk, reps, results):
+                    if result.error in TRANSPORT_ERRORS:
+                        m["transport_fail"] += 1
+                        m[f"err:{result.error}"] += 1
+                        consecutive_transport += 1
+                        continue
+                    consecutive_transport = 0
                     if csv_writer is not None:
                         titles = {pid: rows[pid]["title"] for pid in members}
                         for row in self._csv_rows(rep, members, titles, result):
@@ -294,13 +331,24 @@ class Command(BaseCommand):
                     m["first_attempt_json_fail"] += int(result.stats.get("first_attempt_error") in ("parse", "schema"))
                     m["retries"] += max(0, int(result.stats.get("attempts", 1)) - 1)
                     m["batch_fallback"] += int(bool(result.stats.get("batch_fallback")))
-                    m[f"err:{result.error}"] += int(bool(result.error))
+                    m["sin_identificar"] += int(result.concepto == CONCEPTO_SIN_IDENTIFICAR)
+                    m["no_producto"] += int(result.ok and not result.es_producto_vendible)
+                    if result.error:
+                        m[f"err:{result.error}"] += 1
                     eval_tokens += float(result.stats.get("eval_count") or 0)
+                    self._compute_total += _compute_s(result)
                 if csv_fh is not None:
                     csv_fh.flush()
                 batches += 1
                 if batches % max(1, opts["progress_every"]) == 0:
                     self._progress(m, eval_tokens, started, len(llm_groups))
+                if consecutive_transport >= max(1, opts["max_transport_failures"]):
+                    stop_reason = "ollama-no-disponible"
+                    self.stderr.write(
+                        f"[abort] {consecutive_transport} fallos seguidos de transporte con Ollama; "
+                        "los grupos no procesados quedan pendientes para --only-missing"
+                    )
+                    break
         finally:
             if csv_fh is not None:
                 csv_fh.close()
@@ -323,12 +371,20 @@ class Command(BaseCommand):
             "json_fail_first_attempt_rate": round(m["first_attempt_json_fail"] / groups, 4) if groups else 0.0,
             "final_fail_rate": round(m["failed"] / groups, 4) if groups else 0.0,
             "batch_fallbacks": m["batch_fallback"],
+            "transport_fail_not_stored": m["transport_fail"],
+            "sin_identificar": m["sin_identificar"],
+            "no_producto": m["no_producto"],
             "errors": {k[4:]: v for k, v in m.items() if k.startswith("err:")},
             "elapsed_s": round(elapsed, 1),
             "groups_per_h": round(groups / elapsed * 3600, 1),
             "products_per_h": round(m["products"] / elapsed * 3600, 1),
             "avg_s_per_group": round(elapsed / groups, 2) if groups else None,
             "avg_eval_tokens": round(eval_tokens / groups, 1) if groups else None,
+            # pure GPU time (prompt eval + generation); excludes queueing behind other
+            # clients and model swaps, i.e. the throughput of a dedicated GPU
+            "avg_compute_s_per_group": round(self._compute_total / groups, 3) if groups else None,
+            "compute_groups_per_h": round(groups / self._compute_total * 3600, 1)
+            if groups and self._compute_total else None,
         }
         tag = "[final]" if final else "[progreso]"
         self.stdout.write(

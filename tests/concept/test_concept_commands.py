@@ -170,6 +170,42 @@ def test_extract_failures_are_stored_and_retryable(fake_llm):
     assert ProductConcept.objects.get(product_id=1).dominio_uso == "juguetes_juegos"
 
 
+def test_extract_transport_failures_not_stored_and_abort(fake_llm, monkeypatch):
+    for pid in range(1, 6):
+        _mk(pid, f"Producto distinto {pid}")
+    original = FakeExtractor.extract
+
+    def timeout_extract(self, product):
+        self.seen.append(product.title)
+        r = ce.failed_result("timeout", self.model, "t")
+        r.stats = {"attempts": 0, "first_attempt_error": "timeout"}
+        return r
+
+    monkeypatch.setattr(FakeExtractor, "extract", timeout_extract)
+    out = _run("extract_concepts")
+    assert ProductConcept.objects.count() == 0  # nothing stored for transport errors
+    assert len(fake_llm["ex"].seen) == 3  # aborted after 3 in a row
+    metrics = json.loads(out.split("METRICS ", 1)[1])
+    assert metrics["stop"] == "ollama-no-disponible" and metrics["transport_fail_not_stored"] == 3
+    monkeypatch.setattr(FakeExtractor, "extract", original)
+    _run("extract_concepts", "--only-missing")
+    assert ProductConcept.objects.count() == 5
+
+
+def test_extract_warmup_failure_aborts_cleanly(fake_llm, monkeypatch):
+    from django.core.management.base import CommandError
+
+    _mk(1, "Peluche Oso")
+
+    def bad_warm(self):
+        raise ce.ExtractionError("timeout", "busy")
+
+    monkeypatch.setattr(FakeExtractor, "warm_up", bad_warm)
+    with pytest.raises(CommandError):
+        _run("extract_concepts")
+    assert ProductConcept.objects.count() == 0
+
+
 def test_extract_ids_file_csv_out_and_batch(fake_llm, tmp_path):
     for pid, title in [(1, "Peluche Oso"), (2, "Peluche térmico cólicos"), (3, "Juguete para perro")]:
         _mk(pid, title)
@@ -208,6 +244,7 @@ def _seed_cards():
         (13, "Peluche para perro", "mascotas", "peluche de juguete"),
         (14, "Carro control remoto", "juguetes_juegos", "carro de control remoto"),
         (15, "Algo roto", "no_clasificado", ""),
+        (16, "A053", "ropa_calzado", "sin identificar"),
     ]
     for pid, title, dom, conc in specs:
         _mk(pid, title)
@@ -226,6 +263,9 @@ def test_canonicalize_links_cards_and_is_idempotent(fake_embed, tmp_path):
     assert Concept.objects.filter(concept_key="mascotas|peluche-de-juguete").exists()
     assert ProductConcept.objects.get(product_id=12).concept_key_id == "juguetes_juegos|peluche-de-juguete"
     assert ProductConcept.objects.get(product_id=15).concept_key_id is None
+    assert ProductConcept.objects.get(product_id=16).concept_key_id is None  # sentinel never canonicalised
+    assert not Concept.objects.filter(nombre_canonico="sin identificar").exists()
+    assert "sin_identificar=1" in out
     assert "Top 40" in out
     before = sorted(Concept.objects.values_list("concept_key", "n_products"))
     _run("canonicalize_concepts", "--cache", cache, "--threshold", "0.60")

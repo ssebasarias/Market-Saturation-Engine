@@ -1,11 +1,13 @@
 """Concept-v2 extractor: *what a product is* and *what it is for*, via a local LLM.
 
 Replaces the v1 ``TaxonomistAI`` (H-013, H-020). One call returns a flat JSON
-"concept card" constrained by a JSON schema passed in Ollama's ``format``:
+"concept card" constrained by a JSON schema passed in Ollama's ``format``. The
+LLM uses short keys (mapped to the ``ProductConcept`` fields)::
 
-    tipo_objeto · funcion_principal · usuario_objetivo (enum) · dominio_uso (enum)
-    · concepto · atributos_variante{color,talla,personaje,cantidad,otro}
-    · marca_modelo · es_combo · es_producto_vendible · motivo_no_vendible
+    tipo->tipo_objeto · funcion->funcion_principal · usuario->usuario_objetivo (enum)
+    · dominio->dominio_uso (enum) · concepto · variante{color,talla,personaje,cantidad,otro}
+    ->atributos_variante · combo->es_combo · vendible->es_producto_vendible
+    · marca->marca_modelo (optional) · motivo->motivo_no_vendible (optional)
 
 Design (research 03 §5, plan-v2 fase 1):
 
@@ -45,7 +47,7 @@ from saturation_engine.services.concept_taxonomy import (
 )
 from saturation_engine.services.concept_text import format_variations, product_categories, strip_html
 
-PROMPT_VERSION = "concept-v2.0"
+PROMPT_VERSION = "concept-v2.2"
 DEFAULT_MODEL = "qwen3:8b"
 DEFAULT_TIMEOUT_S = 180
 DEFAULT_NUM_PREDICT = 250
@@ -56,6 +58,9 @@ DEFAULT_NUM_CTX = 6144
 DEFAULT_KEEP_ALIVE = "30m"
 RETRY_TEMPERATURE = 0.3
 DESCRIPTION_CHARS = 300
+# Sentinel for listings whose title/description do not say what the product is
+# (e.g. "A053" with no description). Never canonicalised; candidates for a VLM pass.
+CONCEPTO_SIN_IDENTIFICAR = "sin identificar"
 VARIANT_KEYS = ("color", "talla", "personaje", "cantidad", "otro")
 _TRANSPORT_BACKOFF_S = (2.0, 5.0, 10.0)
 _NULLISH = {"", "null", "none", "n/a", "na", "ninguno", "ninguna", "no aplica", "-", "sin"}
@@ -105,34 +110,55 @@ def format_product(p: ProductInput) -> str:
 
 
 # --------------------------------------------------------------------------- schema
+# The LLM answers with SHORT keys and omits empty optional ones: generation (not
+# the prompt) dominates latency, and v2.0's long keys + explicit nulls cost ~130
+# output tokens per product (see docs/evidencia/2026-09-24-concept-v2.md).
+# ``result_from_obj`` maps them to the ``ProductConcept`` field names.
+LLM_KEYS = {
+    "tipo": "tipo_objeto",
+    "funcion": "funcion_principal",
+    "usuario": "usuario_objetivo",
+    "dominio": "dominio_uso",
+    "concepto": "concepto",
+    "variante": "atributos_variante",
+    "combo": "es_combo",
+    "vendible": "es_producto_vendible",
+    "marca": "marca_modelo",
+    "motivo": "motivo_no_vendible",
+}
+OPTIONAL_LLM_KEYS = ("marca", "motivo")
+
+
 def _concept_properties() -> dict[str, Any]:
-    nullable = {"type": ["string", "null"]}
     return {
-        "tipo_objeto": {"type": "string"},
-        "funcion_principal": {"type": "string"},
-        "usuario_objetivo": {"type": "string", "enum": list(USUARIOS)},
-        "dominio_uso": {"type": "string", "enum": list(DOMINIO_CODES)},
+        "tipo": {"type": "string"},
+        "funcion": {"type": "string"},
+        "usuario": {"type": "string", "enum": list(USUARIOS)},
+        "dominio": {"type": "string", "enum": list(DOMINIO_CODES)},
         "concepto": {"type": "string"},
-        "atributos_variante": {
+        "variante": {
             "type": "object",
-            "properties": {key: dict(nullable) for key in VARIANT_KEYS},
-            "required": list(VARIANT_KEYS),
+            "properties": {key: {"type": "string"} for key in VARIANT_KEYS},
         },
-        "marca_modelo": dict(nullable),
-        "es_combo": {"type": "boolean"},
-        "es_producto_vendible": {"type": "boolean"},
-        "motivo_no_vendible": dict(nullable),
+        "combo": {"type": "boolean"},
+        "vendible": {"type": "boolean"},
+        "marca": {"type": "string"},
+        "motivo": {"type": "string"},
     }
+
+
+def _required(props: dict[str, Any]) -> list[str]:
+    return [key for key in props if key not in OPTIONAL_LLM_KEYS]
 
 
 def concept_json_schema() -> dict[str, Any]:
     props = _concept_properties()
-    return {"type": "object", "properties": props, "required": list(props)}
+    return {"type": "object", "properties": props, "required": _required(props)}
 
 
 def batch_json_schema(k: int) -> dict[str, Any]:
     props = {"n": {"type": "integer"}, **_concept_properties()}
-    item = {"type": "object", "properties": props, "required": list(props)}
+    item = {"type": "object", "properties": props, "required": _required(props)}
     return {
         "type": "object",
         "properties": {"items": {"type": "array", "items": item, "minItems": k, "maxItems": k}},
@@ -143,23 +169,25 @@ def batch_json_schema(k: int) -> dict[str, Any]:
 # --------------------------------------------------------------------------- prompt
 SYSTEM_PROMPT = f"""Eres un catalogador experto de productos de e-commerce en Colombia (dropshipping). Para cada aviso identificas QUÉ ES el producto y PARA QUÉ SE COMPRA. Respondes solo con el JSON pedido, en español.
 
-Campos:
-- tipo_objeto: el objeto físico, sustantivo genérico en singular y sin marca (ej. "peluche", "cepillo secador", "camiseta").
-- funcion_principal: para qué se usa, en pocas palabras (ej. "aliviar cólicos con calor").
-- usuario_objetivo: ninos, bebes, adultos, mujeres, hombres, mascotas o general.
-- dominio_uso: el dominio de USO (no la forma ni el material). Exactamente uno de la lista de abajo.
-- concepto: nombre canónico de la LÍNEA de producto, en minúsculas y singular: tipo_objeto + el calificador funcional mínimo. SIN marca, color, talla, medida, personaje, forma, cantidad ni palabras de venta (oferta, original, premium, nuevo).
-- atributos_variante: lo que cambia entre variantes de la misma línea. color; talla (talla, tamaño o medida); personaje (personaje, animal o forma); cantidad (pack, x2, kit de N); otro (sabor, aroma, modelo compatible, voltaje). null si no aplica.
-- marca_modelo: marca o referencia de modelo si aparece (ej. "W26 Pro Max"); si no, null.
-- es_combo: true solo si el aviso junta DOS O MÁS productos distintos (ej. reloj + audífonos). Varias unidades del mismo producto NO son combo (van en cantidad).
-- es_producto_vendible: false si el aviso no es un producto físico (cobro de envío, flete, seguro, servicio, prueba). En ese caso dominio_uso = no_producto y motivo_no_vendible dice por qué; si es vendible, motivo_no_vendible = null.
+Campos (claves cortas):
+- tipo: el objeto físico, sustantivo genérico en singular y sin marca (ej. "peluche", "cepillo secador", "camiseta").
+- funcion: para qué se usa, en pocas palabras (ej. "aliviar cólicos con calor").
+- usuario: ninos, bebes, adultos, mujeres, hombres, mascotas o general.
+- dominio: el dominio de USO (no la forma ni el material). Exactamente uno de la lista de abajo.
+- concepto: nombre canónico de la LÍNEA de producto, en minúsculas y singular: tipo + el calificador funcional mínimo. SIN marca, color, talla, medida, personaje, forma, cantidad ni palabras de venta (oferta, original, premium, nuevo).
+- variante: solo los atributos de variante que aparecen en el aviso: color; talla (talla, tamaño o medida); personaje (personaje, animal o forma); cantidad (pack, x2, kit de N); otro (sabor, aroma, modelo compatible, voltaje). Omite las claves que no apliquen ({{}} si no hay ninguna).
+- combo: true solo si el aviso junta DOS O MÁS productos distintos (ej. reloj + audífonos). Varias unidades del mismo producto NO son combo (van en variante.cantidad).
+- vendible: false si el aviso no es un producto físico (cobro de envío, flete, seguro, servicio, prueba); en ese caso dominio = no_producto y agrega motivo.
+- marca: marca o referencia de modelo solo si aparece (ej. "W26 Pro Max"); si no, omítela.
+- motivo: solo cuando vendible = false: por qué no es un producto.
 
 Reglas:
 1. La FUNCIÓN separa conceptos: un peluche térmico para cólicos (salud_bienestar) no es un peluche de juguete (juguetes_juegos), ni un juguete de peluche para perro (mascotas), ni una mochila de peluche (bolsos_accesorios_moda).
-2. Las VARIANTES no separan conceptos: un oso, un conejo y una jirafa de peluche para jugar son el mismo concepto "peluche de juguete"; una camiseta negra talla M y una blanca talla L son "camiseta básica". Personajes con licencia (Stitch, Labubu, Baby Yoda, Mickey) y formas (oso, astronauta, unicornio) van en atributos_variante.personaje, nunca en el concepto.
+2. Las VARIANTES no separan conceptos: un oso, un conejo y una jirafa de peluche para jugar son el mismo concepto "peluche de juguete"; una camiseta negra talla M y una blanca talla L son "camiseta básica". Personajes con licencia (Stitch, Labubu, Baby Yoda, Mickey) y formas (oso, astronauta, unicornio) van en variante.personaje, nunca en el concepto.
 3. En el concepto conserva solo lo que cambia para qué se compra: térmico, que respira, antiestrés, recargable, para perro, para cólicos, inalámbrico.
-4. Usa título, categorías, descripción y variantes. Si se contradicen, manda el título. Las categorías del marketplace son ruidosas: úsalas solo como pista.
-5. No inventes datos: si algo no aparece, usa null.
+4. Usa título, categorías, descripción y variantes. Si se contradicen, manda el título. Las categorías del marketplace son ruidosas: úsalas solo como pista. Ignora en la descripción los textos de garantía, envío, stock o políticas: no dicen qué es el producto.
+5. No inventes datos: si algo no aparece, omite la clave opcional.
+6. Si el aviso no permite saber qué es el producto (título en clave o código y sin descripción útil), no adivines: tipo, funcion y concepto = "sin identificar", y el dominio más probable según las categorías.
 
 Dominios de uso:
 {dominio_prompt_lines()}"""
@@ -179,19 +207,23 @@ class FewShot:
 
 def _ans(tipo, funcion, usuario, dominio, concepto, *, color=None, talla=None, personaje=None,
          cantidad=None, otro=None, marca=None, combo=False, vendible=True, motivo=None):
-    return {
-        "tipo_objeto": tipo,
-        "funcion_principal": funcion,
-        "usuario_objetivo": usuario,
-        "dominio_uso": dominio,
+    variante = {k: v for k, v in (("color", color), ("talla", talla), ("personaje", personaje),
+                                  ("cantidad", cantidad), ("otro", otro)) if v}
+    answer: dict[str, Any] = {
+        "tipo": tipo,
+        "funcion": funcion,
+        "usuario": usuario,
+        "dominio": dominio,
         "concepto": concepto,
-        "atributos_variante": {"color": color, "talla": talla, "personaje": personaje,
-                               "cantidad": cantidad, "otro": otro},
-        "marca_modelo": marca,
-        "es_combo": combo,
-        "es_producto_vendible": vendible,
-        "motivo_no_vendible": motivo,
+        "variante": variante,
+        "combo": combo,
+        "vendible": vendible,
     }
+    if marca:
+        answer["marca"] = marca
+    if motivo:
+        answer["motivo"] = motivo
+    return answer
 
 
 FEW_SHOT_EXAMPLES: list[FewShot] = [
@@ -245,6 +277,10 @@ FEW_SHOT_EXAMPLES: list[FewShot] = [
              "cobro de envío", vendible=False, motivo="es un cobro de envío, no un producto"),
     ),
     FewShot(
+        ProductInput(0, "REF B-217", 42000, ["Moda", "Otro"], "", ""),
+        _ans("sin identificar", "sin identificar", "general", "ropa_calzado", "sin identificar"),
+    ),
+    FewShot(
         ProductInput(0, "Camiseta Básica Hombre Algodón Negra Talla M", 25000, ["Moda"],
                      "Camiseta cuello redondo 100% algodón, horma clásica.",
                      "Color: Negro, Blanco, Gris; Talla: S, M, L, XL"),
@@ -255,7 +291,7 @@ FEW_SHOT_EXAMPLES: list[FewShot] = [
 
 
 def _dumps(obj: Any) -> str:
-    return json.dumps(obj, ensure_ascii=False)
+    return json.dumps(obj, ensure_ascii=False, separators=(",", ":"))
 
 
 def build_messages(product: ProductInput) -> list[dict[str, str]]:
@@ -378,6 +414,7 @@ def result_from_obj(obj: Any, model: str, raw: Any = None) -> ConceptResult:
     raw = obj if raw is None else raw
     if not isinstance(obj, dict):
         return failed_result("schema", model, raw)
+    obj = {LLM_KEYS.get(key, key): value for key, value in obj.items()}
     dominio = coerce_dominio(obj.get("dominio_uso"))
     tipo = _clean_text(obj.get("tipo_objeto")).casefold()
     concepto = normalize_concepto(obj.get("concepto")) or normalize_concepto(tipo)
@@ -525,6 +562,7 @@ class ConceptExtractor:
                 "total_duration_s": _ns_to_s(data.get("total_duration")),
                 "load_duration_s": _ns_to_s(data.get("load_duration")),
                 "eval_duration_s": _ns_to_s(data.get("eval_duration")),
+                "prompt_eval_duration_s": _ns_to_s(data.get("prompt_eval_duration")),
             }
             return content, stats
         raise ExtractionError("http", "model rejected the think flag twice")
@@ -552,21 +590,22 @@ class ConceptExtractor:
         raise last
 
     def warm_up(self) -> float:
-        """Load the model (not counted in throughput). Returns seconds taken."""
+        """Load the model (not counted in throughput); one attempt. Returns seconds taken.
+
+        Raises :class:`ExtractionError` when the model cannot be loaded within the
+        timeout, e.g. because another client keeps a different model busy on the GPU
+        (Ollama never gets to swap it out).
+        """
         started = time.perf_counter()
-        try:
-            self._call_with_retries(
-                [{"role": "user", "content": "ok"}], None, 1, 0.0
-            )
-        except ExtractionError:
-            pass
+        self._post_chat([{"role": "user", "content": "ok"}], None, 1, 0.0)
         return time.perf_counter() - started
 
     # -- public API -------------------------------------------------------------
     def extract(self, product: ProductInput) -> ConceptResult:
         messages = build_messages(product)
         schema = concept_json_schema()
-        totals = {"eval_count": 0, "prompt_eval_count": 0, "total_duration_s": 0.0, "load_duration_s": 0.0}
+        totals = {"eval_count": 0, "prompt_eval_count": 0, "total_duration_s": 0.0, "load_duration_s": 0.0,
+                  "eval_duration_s": 0.0, "prompt_eval_duration_s": 0.0}
         first_error: str | None = None
         attempts = 0
         result: ConceptResult | None = None
@@ -619,6 +658,8 @@ class ConceptExtractor:
             "prompt_eval_count": round(stats.get("prompt_eval_count", 0) / k, 1),
             "total_duration_s": round(stats.get("total_duration_s", 0.0) / k, 3),
             "load_duration_s": round(stats.get("load_duration_s", 0.0) / k, 3),
+            "eval_duration_s": round(stats.get("eval_duration_s", 0.0) / k, 3),
+            "prompt_eval_duration_s": round(stats.get("prompt_eval_duration_s", 0.0) / k, 3),
         }
         results: list[ConceptResult] = []
         for idx, product in enumerate(products, 1):

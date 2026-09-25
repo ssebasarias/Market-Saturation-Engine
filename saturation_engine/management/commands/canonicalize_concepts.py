@@ -25,6 +25,7 @@ from saturation_engine.services.concept_embeddings import (
     EmbeddingCache,
     OllamaEmbedder,
 )
+from saturation_engine.services.concept_extractor import CONCEPTO_SIN_IDENTIFICAR
 from saturation_engine.services.concept_taxonomy import DOMINIO_FALLBACK
 
 DEFAULT_CACHE = "datasets/cache/concept_bge_m3.npy"
@@ -49,7 +50,7 @@ class Command(BaseCommand):
     def handle(self, *args, **opts):
         rows = (
             ProductConcept.objects.exclude(dominio_uso=DOMINIO_FALLBACK)
-            .exclude(concepto="")
+            .exclude(concepto__in=["", CONCEPTO_SIN_IDENTIFICAR])
             .values("dominio_uso", "concepto")
             .annotate(n=Count("product_id"))
             .order_by("dominio_uso", "concepto")
@@ -90,6 +91,9 @@ class Command(BaseCommand):
             ProductConcept.objects.filter(dominio_uso=DOMINIO_FALLBACK).exclude(concept_key=None).update(
                 concept_key=None
             )
+            ProductConcept.objects.filter(concepto=CONCEPTO_SIN_IDENTIFICAR).exclude(concept_key=None).update(
+                concept_key=None
+            )
             orphans = Concept.objects.exclude(concept_key__in=keys)
             n_orphans = orphans.count()
             if opts["prune"]:
@@ -100,11 +104,13 @@ class Command(BaseCommand):
         n_strings = len(entries)
         merged = sum(1 for c in concepts if len(c.members) > 1)
         linked = ProductConcept.objects.exclude(concept_key=None).count()
+        unidentified = ProductConcept.objects.filter(concepto=CONCEPTO_SIN_IDENTIFICAR).count()
         total = ProductConcept.objects.count()
         self.stdout.write(
             f"[canonicalize] cadenas={n_strings} conceptos={len(concepts)} "
             f"(fusionados={merged}, reducción={1 - len(concepts) / n_strings:.1%}) nuevos={created} "
-            f"fichas_reenlazadas={relinked} fichas_con_concepto={linked}/{total} huérfanos={n_orphans}"
+            f"fichas_reenlazadas={relinked} fichas_con_concepto={linked}/{total} "
+            f"sin_identificar={unidentified} huérfanos={n_orphans}"
             f"{' (borrados)' if opts['prune'] else ''} embed_llamadas={embedder.calls} "
             f"embed_s={embedder.seconds:.1f}"
         )

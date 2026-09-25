@@ -77,20 +77,24 @@ PRODUCT = ce.ProductInput(
 
 
 # ---------------------------------------------------------------- prompt & schema
-def test_schema_is_flat_with_domain_enum_and_required_fields():
+def test_schema_is_flat_short_keys_with_domain_enum():
     schema = ce.concept_json_schema()
     props = schema["properties"]
-    assert props["dominio_uso"]["enum"] == DOMINIO_CODES
-    assert DOMINIO_FALLBACK not in props["dominio_uso"]["enum"]
-    assert set(schema["required"]) == set(props)
-    for key in ("tipo_objeto", "funcion_principal", "usuario_objetivo", "concepto",
-                "atributos_variante", "marca_modelo", "es_combo", "es_producto_vendible",
-                "motivo_no_vendible"):
-        assert key in props
-    assert set(props["atributos_variante"]["properties"]) == {"color", "talla", "personaje", "cantidad", "otro"}
+    assert props["dominio"]["enum"] == DOMINIO_CODES
+    assert DOMINIO_FALLBACK not in props["dominio"]["enum"]
+    assert set(props) == set(ce.LLM_KEYS)
+    # only the rarely-present fields are optional (omitted instead of null)
+    assert set(props) - set(schema["required"]) == {"marca", "motivo"}
+    assert set(props["variante"]["properties"]) == {"color", "talla", "personaje", "cantidad", "otro"}
+    assert "required" not in props["variante"]
     # reasoning-like fields come before the decision fields (research 03 §5)
     order = list(props)
-    assert order.index("funcion_principal") < order.index("dominio_uso") < order.index("concepto")
+    assert order.index("funcion") < order.index("dominio") < order.index("concepto")
+    # every LLM key maps to a ProductConcept field
+    from saturation_engine.models import ProductConcept
+
+    model_fields = {f.name for f in ProductConcept._meta.get_fields()}
+    assert set(ce.LLM_KEYS.values()) <= model_fields
 
 
 def test_batch_schema_wraps_items_with_index():
@@ -113,22 +117,39 @@ def test_few_shot_covers_required_contrasts():
     assert len(shots) >= 6
     by_title = {s.product.title: s.answer for s in shots}
     thermal = next(a for t, a in by_title.items() if "Térmico" in t)
-    assert thermal["dominio_uso"] == "salud_bienestar"
+    assert thermal["dominio"] == "salud_bienestar"
     teddy = next(a for t, a in by_title.items() if "TEDDY" in t.upper())
     giraffe = next(a for t, a in by_title.items() if "Jirafa" in t)
     assert teddy["concepto"] == giraffe["concepto"] == "peluche de juguete"
+    assert teddy["variante"]["personaje"] != giraffe["variante"]["personaje"]
     dog = next(a for t, a in by_title.items() if "Perro" in t)
-    assert dog["dominio_uso"] == "mascotas"
+    assert dog["dominio"] == "mascotas"
     combo = next(a for t, a in by_title.items() if "COMBO W26" in t)
-    assert combo["es_combo"] is True
+    assert combo["combo"] is True
     envio = next(a for t, a in by_title.items() if "ENVIO PRIORITARIO" in t)
-    assert envio["dominio_uso"] == "no_producto" and envio["es_producto_vendible"] is False
+    assert envio["dominio"] == "no_producto" and envio["vendible"] is False and envio["motivo"]
+    cryptic = next(a for t, a in by_title.items() if t.startswith("REF "))
+    assert cryptic["concepto"] == ce.CONCEPTO_SIN_IDENTIFICAR
     shirt = next(a for t, a in by_title.items() if "Camiseta" in t)
-    assert shirt["atributos_variante"]["color"] and shirt["atributos_variante"]["talla"]
-    # every few-shot answer must itself validate against the schema rules
+    assert shirt["variante"]["color"] and shirt["variante"]["talla"]
     for shot in shots:
+        # compact answers: no explicit nulls, optional keys omitted
+        assert None not in shot.answer.values() and None not in shot.answer["variante"].values()
+        # and every answer validates against the parser rules
         result = ce.result_from_obj(shot.answer, model="x")
         assert result.ok, shot.product.title
+
+
+def test_parse_short_keys_with_omitted_optionals():
+    text = json.dumps({"tipo": "bolsa térmica", "funcion": "aliviar cólicos", "usuario": "mujeres",
+                       "dominio": "salud_bienestar", "concepto": "bolsa térmica para cólicos",
+                       "variante": {"color": "rosado"}, "combo": False, "vendible": True})
+    result = ce.result_from_text(text, model="m")
+    assert result.ok and result.dominio_uso == "salud_bienestar"
+    assert result.atributos_variante == {"color": "rosado", "talla": None, "personaje": None,
+                                         "cantidad": None, "otro": None}
+    assert result.marca_modelo is None and result.motivo_no_vendible is None
+    assert result.tipo_objeto == "bolsa térmica" and result.usuario_objetivo == "mujeres"
 
 
 def test_build_messages_static_prefix_then_product():
@@ -275,6 +296,15 @@ def test_extract_retries_without_think_when_model_rejects_it():
     session.replies.append(_chat_reply(json.dumps(_answer())))
     ex.extract(PRODUCT)
     assert "think" not in session.calls[2]["json"]
+
+
+def test_warm_up_is_a_single_attempt_and_raises_when_model_cannot_load():
+    session = FakeSession([requests.Timeout("busy")])
+    ex = ce.ConceptExtractor(model="qwen3:8b", base_url="http://x", session=session)
+    with pytest.raises(ce.ExtractionError) as info:
+        ex.warm_up()
+    assert info.value.kind == "timeout" and len(session.calls) == 1
+    assert "format" not in session.calls[0]["json"]
 
 
 def test_extract_batch_maps_items_by_index_and_falls_back_to_single():
