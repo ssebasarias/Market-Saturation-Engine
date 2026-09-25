@@ -38,6 +38,7 @@ from saturation_engine.models import WinnerV2  # noqa: E402
 from saturation_engine.services.winners_v2 import config as wconfig  # noqa: E402
 from saturation_engine.services.winners_v2 import stats as st  # noqa: E402
 from saturation_engine.services.winners_v2.evidence import KIND_ACCEPT, KIND_GRAY, KIND_JUDGED_SAME  # noqa: E402
+from saturation_engine.services.winners_v2.pair_scores import attach_pair_scores  # noqa: E402
 from saturation_engine.services.winners_v2.scoring import load_build, score_build  # noqa: E402
 
 
@@ -171,6 +172,8 @@ def evidence_section(res, data) -> str:
     gray_pairs = sum(r.evidence.n_gray_pairs for r in naive)
     gray_judged = sum(r.evidence.n_gray_judged for r in naive)
     gray_pend = sum(r.evidence.n_gray_pending for r in naive)
+    gray_scored = sum(getattr(r.evidence, "n_gray_scored", 0) for r in naive)
+    units_scored = sum(getattr(r.evidence, "n_units_scored", 0) for r in naive)
     vis = sum(1 for r in naive if r.has_visual)
     stock = sum(1 for r in naive if r.in_stock)
     marg = [r.margin for r in naive if r.margin is not None]
@@ -202,7 +205,9 @@ def evidence_section(res, data) -> str:
             ["pares grises entre proveedores que los tocan", n(gray_pairs)],
             ["… juzgados", pct(gray_judged, gray_pairs)],
             ["… pendientes (sin juez o juez inseguro)", pct(gray_pend, gray_pairs)],
+            ["… resueltos por el scorer calibrado del clusterizador (`SCORER_*`, D-147)", pct(gray_scored, gray_pairs)],
             ["unidades pendientes: gris sin juzgar", n(kinds.get(KIND_GRAY, 0))],
+            ["… con `q` = 1 − Π(1 − p_same) de `pair_scores` (D-148)", n(units_scored)],
             ["unidades pendientes: aceptado sin fusionar", n(kinds.get(KIND_ACCEPT, 0))],
             ["unidades pendientes: juzgado SAME sin fusionar", n(kinds.get(KIND_JUDGED_SAME, 0))],
             ["unidades que son otro clúster con ≥ 2 proveedores nuevos (fragmento)", n(frag)],
@@ -607,9 +612,13 @@ def main():
     ap.add_argument("--queue-out", default=None, help="CSV with the prioritised judge queue")
     ap.add_argument("--queue-limit", type=int, default=20000, help="rows in --queue-out")
     ap.add_argument("--no-pin", action="store_true", help="re-estimate q instead of pinning the persisted values")
+    ap.add_argument("--no-pair-scores", action="store_true",
+                    help="q of pending gray pairs from their tier only (no pair_scores, D-148)")
+    ap.add_argument("--agent", default="agente-ganadores", help="author shown in the header")
+    ap.add_argument("--branch", default="feat/winners-v2", help="branch shown in the header")
     args = ap.parse_args()
 
-    cfg = wconfig.merged(alpha=args.alpha, pi=args.pi)
+    cfg = wconfig.merged(alpha=args.alpha, pi=args.pi, use_pair_scores=False if args.no_pair_scores else None)
     # Pin q to the persisted run: pair_judgments grows while the judge agents work, and
     # the report must describe exactly what score_winners_v2 wrote.
     pinned = WinnerV2.objects.filter(cluster__build_version=args.build).values_list("breakdown", flat=True).first()
@@ -624,6 +633,13 @@ def main():
     t0 = time.monotonic()
     data = load_build(args.build, decisions_build=args.decisions_build, cfg=cfg, prior_source=args.prior_source,
                       progress=lambda m: print(" ", m, flush=True))
+    ps_info = attach_pair_scores(data, cfg)
+    if ps_info.get("enabled"):
+        ps_note = (f"`p_same` de `pair_scores` {ps_info['model_version']} en "
+                   f"{ps_info.get('n_gray_pending_with_score', 0):,} de {ps_info.get('n_gray_pending', 0):,} pares "
+                   "grises pendientes (q = p; por unidad 1 − Π(1 − p)); el resto, q por tramo (D-148)")
+    else:
+        ps_note = "q por tramo (sin `pair_scores`)"
     t1 = time.monotonic()
     res = score_build(data, cfg)
     t2 = time.monotonic()
@@ -637,8 +653,8 @@ def main():
         f"# Evidencia — Ganadores v2 (build `{args.build}`)",
         "",
         f"- Generado: {datetime.now().strftime('%Y-%m-%d %H:%M')} (hora local) por "
-        f"`py scripts/winners_report.py --build {args.build} --out {args.out}`. Agente: `agente-ganadores`, "
-        "rama `feat/winners-v2`.",
+        f"`py scripts/winners_report.py --build {args.build} --out {args.out}`. Agente: `{args.agent}`, "
+        f"rama `{args.branch}`. Modelo `{cfg['version']}`.",
         "- Modelo y fórmulas: [`docs/winners-v2.md`](../winners-v2.md); decisiones D-070…D-079 y hallazgos "
         "H-070…H-079 en `docs/bitacora/`.",
         "- **Procedencia de las cifras:** las secciones 0–9 (y 10, si existe) son la salida literal de este script (SQL sobre "
@@ -661,6 +677,7 @@ def main():
              f"({'coincide' if p_cand == model_cand and p_total == len(res.rows) else 'NO coincide: re-ejecutar score_winners_v2'})"],
             ["tiempo carga / puntuación", f"{t1 - t0:.1f} s / {t2 - t1:.1f} s"],
             ["parámetros `q`", pin_note],
+            ["`q` de pares grises pendientes", ps_note],
         ]),
         "",
         prior_section(res, data),

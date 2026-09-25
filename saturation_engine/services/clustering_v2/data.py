@@ -167,6 +167,68 @@ def load_pair_table(catalog: Catalog | None = None, build_version: str | None = 
     return pt, info
 
 
+def _pair_keys(a: np.ndarray, b: np.ndarray, base: int) -> np.ndarray:
+    return np.asarray(a, dtype=np.int64) * np.int64(base) + np.asarray(b, dtype=np.int64)
+
+
+def match_pair_scores(pt: PairTable, pid_a: np.ndarray, pid_b: np.ndarray, p_same: np.ndarray) -> np.ndarray:
+    """``p_same`` aligned to the rows of ``pt`` (NaN where the pair has no score). Pure."""
+    out = np.full(len(pt), np.nan)
+    if not len(pt) or not len(pid_a):
+        return out
+    base = int(max(int(pt.pid_b.max()), int(np.max(pid_b)), int(pt.pid_a.max()), int(np.max(pid_a)))) + 1
+    if base > 3_000_000_000:  # int64 key would overflow: fall back to a dict
+        look = {(int(x), int(y)): float(p) for x, y, p in zip(pid_a.tolist(), pid_b.tolist(), p_same.tolist())}
+        return np.array([look.get((int(x), int(y)), np.nan) for x, y in zip(pt.pid_a.tolist(), pt.pid_b.tolist())])
+    ks = _pair_keys(pid_a, pid_b, base)
+    order = np.argsort(ks, kind="stable")
+    ks, ps = ks[order], np.asarray(p_same, dtype=np.float64)[order]
+    kq = _pair_keys(pt.pid_a, pt.pid_b, base)
+    pos = np.clip(np.searchsorted(ks, kq), 0, len(ks) - 1)
+    hit = ks[pos] == kq
+    out[hit] = ps[pos[hit]]
+    return out
+
+
+def load_pair_scores(pt: PairTable, model_version: str, features_version: str | None = None,
+                     chunk: int = 200_000) -> tuple[np.ndarray, dict]:
+    """``pair_scores.p_same`` of one scorer version aligned to ``pt`` (D-145 (5)).
+
+    Rows whose ``features_version`` differs from ``features_version`` (when given) are ignored and
+    counted: a score computed from other features is not the calibrated probability of this
+    version. Missing table / version -> all NaN and the reason in the info dict.
+    """
+    info: dict = {"model_version": model_version, "features_version_expected": features_version,
+                  "available": table_exists("pair_scores"), "n_rows": 0, "n_rows_other_features": 0,
+                  "n_matched": 0}
+    if not info["available"] or not len(pt):
+        return np.full(len(pt), np.nan), info
+    raw = _raw_connection()
+    import psycopg
+
+    parts: list[np.ndarray] = []
+    with psycopg.Cursor(raw) as cur:
+        cur.execute(
+            "SELECT pid_a::float8, pid_b::float8, p_same::float8, "
+            "(CASE WHEN %s::text IS NULL OR features_version = %s::text THEN 1 ELSE 0 END)::float8 "
+            "FROM pair_scores WHERE model_version = %s",
+            [features_version, features_version, model_version],
+        )
+        while True:
+            rows = cur.fetchmany(chunk)
+            if not rows:
+                break
+            parts.append(np.array(rows, dtype=np.float64))
+    arr = np.concatenate(parts) if parts else np.zeros((0, 4), dtype=np.float64)
+    info["n_rows"] = int(len(arr))
+    ok = arr[:, 3] > 0.5
+    info["n_rows_other_features"] = int((~ok).sum())
+    arr = arr[ok]
+    p = match_pair_scores(pt, arr[:, 0].astype(np.int64), arr[:, 1].astype(np.int64), arr[:, 2])
+    info["n_matched"] = int((~np.isnan(p)).sum())
+    return p, info
+
+
 # =============================================================================
 # Human labels, cached judge verdicts, concepts, bge vectors
 # =============================================================================

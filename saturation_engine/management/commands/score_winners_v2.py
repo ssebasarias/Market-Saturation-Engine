@@ -3,6 +3,7 @@
     py manage.py score_winners_v2 --build cv2.1
     py manage.py score_winners_v2 --build cv2.1 --alpha 0.10 --pi 1.0 --min-listings 1 --rebuild
     py manage.py score_winners_v2 --build demo --dry-run --json-out summary.json
+    py manage.py score_winners_v2 --build cv2.2 --no-pair-scores --dry-run   # q per tier only
 
 For every PRODUCT cluster: recount distinct active sellable suppliers
 (``saturation_metrics.distinct_active_suppliers``), margin, posterior of the
@@ -11,7 +12,9 @@ conservative bound, ``winner_score``, verification status, Bayesian-FDR
 ``is_candidate`` (at ``--alpha``, only clusters with <= 2 suppliers, sellable,
 not REJECTED), ``rank`` among candidates and ``ClusterV2.competition_tier``.
 Idempotent: one ``WinnerV2`` per cluster, updated in place (``--rebuild``
-deletes the build's rows first). See ``docs/winners-v2.md``.
+deletes the build's rows first). The ``q`` of a pending gray pair is its calibrated
+``p_same`` of ``pair_scores`` when it has one (D-148; ``--no-pair-scores`` turns it off).
+See ``docs/winners-v2.md``.
 """
 
 from __future__ import annotations
@@ -23,6 +26,7 @@ from django.core.management.base import BaseCommand, CommandError
 
 from saturation_engine.models import ClusterV2
 from saturation_engine.services.winners_v2 import config as wconfig
+from saturation_engine.services.winners_v2.pair_scores import attach_pair_scores
 from saturation_engine.services.winners_v2.scoring import load_build, persist, score_build
 
 
@@ -46,6 +50,11 @@ class Command(BaseCommand):
                             help="pair_decisions.build_version to read (default: same build, else the latest)")
         parser.add_argument("--prior-source", choices=["auto", "build", "title_core"], default="auto",
                             help="counts used to fit the prior (auto: the build if it has >= 200 clusters)")
+        parser.add_argument("--pair-scores-version", default=None,
+                            help="pair_scores.model_version whose p_same is the q of a pending gray pair "
+                                 f"(default {wconfig.WINNERS_V1['pair_scores_version']}; D-148)")
+        parser.add_argument("--no-pair-scores", action="store_true",
+                            help="q of every pending gray pair from its tier (wv2.2 behaviour)")
         parser.add_argument("--rebuild", action="store_true", help="delete the build's WinnerV2 rows first")
         parser.add_argument("--dry-run", action="store_true", help="score and print, do not write")
         parser.add_argument("--json-out", default=None, help="write the run summary as JSON here")
@@ -56,7 +65,8 @@ class Command(BaseCommand):
             raise CommandError(f"no PRODUCT clusters with build_version={build!r}")
         cfg = wconfig.merged(alpha=opts["alpha"], pi=opts["pi"], min_listings=opts["min_listings"],
                              error_model=opts["error_model"], lam=opts["lam"],
-                             lfdr_max=opts["lfdr_max"])
+                             lfdr_max=opts["lfdr_max"], pair_scores_version=opts["pair_scores_version"],
+                             use_pair_scores=False if opts["no_pair_scores"] else None)
         if not 0.0 < cfg["pi"] <= 1.0:
             raise CommandError("--pi must be in (0, 1]")
         if not 0.0 < cfg["alpha"] < 1.0:
@@ -65,11 +75,21 @@ class Command(BaseCommand):
         t0 = time.monotonic()
         data = load_build(build, decisions_build=opts["decisions_build"], cfg=cfg,
                           prior_source=opts["prior_source"], progress=lambda m: self.stdout.write(f"  {m}"))
+        ps_info = attach_pair_scores(data, cfg)
+        if ps_info.get("enabled"):
+            self.stdout.write(
+                f"  pair_scores {ps_info['model_version']}: {ps_info.get('n_with_score', 0):,} of "
+                f"{ps_info.get('n_evidence_pairs', 0):,} evidence pairs scored; pending gray pairs "
+                f"{ps_info.get('n_gray_pending_with_score', 0):,}/{ps_info.get('n_gray_pending', 0):,} with p_same"
+                + (f"; {ps_info['n_rows_other_features']:,} rows of another features_version ignored"
+                   if ps_info.get("n_rows_other_features") else ""))
         t1 = time.monotonic()
         result = score_build(data, cfg)
         t2 = time.monotonic()
         summary = result.summary()
         summary["timing_s"] = {"load": round(t1 - t0, 2), "score": round(t2 - t1, 2)}
+        summary["pair_scores"] = ps_info
+        summary["model_version"] = cfg["version"]
         for m in data.recount_mismatches[:20]:
             self.stdout.write(self.style.WARNING(
                 f"  recount cluster {m['cluster_id']}: stored {m['stored']} -> {m['recount']}"))

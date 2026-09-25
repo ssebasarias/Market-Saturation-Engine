@@ -168,3 +168,52 @@ no es UTF-8.
 - Umbrales heredados del estudio de similitud; se recalibran cuando haya etiquetas humanas.
 - La familia por bge a 0.80 es estricta (familias pequeñas); con más conceptos de `feat/concept-v2`
   mejora sola.
+
+## 9. Scorer calibrado en la zona gris (`cv2.2`, D-145 → D-147)
+
+Tras las reglas, las etiquetas humanas y el juez, cada par entre proveedores que **sigue GRAY** se decide con la
+probabilidad calibrada `p_same` de `pair_scores`, del scorer `ps1` ([`pair-scorer-v2.md`](pair-scorer-v2.md)).
+Reglas, juez y humanos conservan la precedencia: el scorer nunca cambia un ACCEPT o un REJECT previo.
+
+| `p_same` del par GRAY | banda | `reason` | `join_method` | peso de arista |
+|---|---|---|---|---|
+| ≥ 0.90 | ACCEPT | `SCORER_ACCEPT` | `SCORER` | `max(fused, 0.88)`, el piso de las automáticas (D-062) |
+| < 0.00378 | REJECT **sin veto** | `SCORER_REJECT` | — | 0. No es un *cannot-link*: GRAY y REJECT valen 0 en la media |
+| en medio, o sin fila en `pair_scores` | GRAY | el anterior | — | 0 |
+
+- **Configuración:** `SCORER_V1 = {"model_version": "ps1", "accept": 0.90, "reject": 0.00378, "enabled": True,
+  "features_version": "psf-v1"}` en `config.py`, y `BANDS_V1.accept_weight_floor["SCORER"] = 0.88`. Las filas de
+  `pair_scores` con otra `features_version` se ignoran y se cuentan en el resumen (`scorer.n_rows_other_features`).
+- **Código:**
+  - `bands.scorer_band` y `bands.apply_scorer` (puros).
+  - `data.load_pair_scores` / `match_pair_scores`.
+  - Paso 5b de `pipeline.run_build`, que corre después del juez y antes del clustering final.
+  - Opciones `--scorer-version ps1` y `--no-scorer`.
+- **`pair_decisions`** tiene tres columnas nuevas, todas nulas por defecto (migración
+  `0021_pair_decisions_scorer`, después de `0020_merge_0018_0019`):
+  - `band_source`: `RULES`, `HUMAN`, `JUDGE` o `SCORER`; NULL si el par sigue GRAY.
+  - `p_same`: se guarda en todo par con puntuación, también en los que decidieron las reglas.
+  - `scorer_version`.
+
+  `band_initial` sigue siendo la banda de las señales, así que un build se puede auditar frente a las reglas.
+- **Membresías:** `ClusterMembershipV2.JOIN_SCORER = "SCORER"`, sin migración. En el desempate del método de
+  unión, `SCORER` va después de `AUTO_ACCEPT`.
+- **Juez en vivo:** el scorer corre después del juez, así que el juez sigue viendo los pares por `fused`. Ordenar su
+  cola por ganancia esperada (`p × proveedores nuevos`, D-145 (3)) queda propuesto en D-149.
+
+```bash
+py manage.py migrate saturation_engine 0021_pair_decisions_scorer
+py manage.py build_clusters_v2 --build cv2.2 --judge-cache-only --rebuild \
+    --summary-json docs/evidencia/cluster-v2/summary-cv2.2.json          # ≈ 53 s, sin GPU
+py manage.py score_winners_v2 --build cv2.2                             # siempre después de un --rebuild
+py scripts/cluster_scorer_report.py --before cv2.1 --after cv2.2         # tablas-scorer-cv2.2.md
+```
+
+**Resultado en `cv2.2`** (detalle en la [evidencia](evidencia/2026-09-25-cluster-v2-cv22.md)):
+
+- La zona gris baja de **159,617 a 74,602** pares: 133 ACCEPT y 84,882 REJECT, que suman Σ p = 217.8 duplicados
+  esperados.
+- Los clústeres PRODUCT pasan de 21,464 a 21,436. Tamaño máximo 13 y pureza de 0.787 a 0.789.
+- 62 clústeres con ≤ 2 proveedores ganan proveedores, 59 de ellos por una arista SCORER.
+- Los 133 ACCEPT comparten p = 0.922, el último bloque de la isotónica, y el average-linkage solo fusiona 39.
+- Con `--no-scorer`, el mismo código reproduce `cv2.1` a nivel PRODUCT.

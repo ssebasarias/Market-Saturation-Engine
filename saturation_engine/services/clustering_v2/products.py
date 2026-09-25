@@ -17,7 +17,8 @@ from .data import Catalog
 
 J_SINGLETON = "SINGLETON"
 J_SAME_SUPPLIER = "SAME_SUPPLIER"  # joined only through a same-supplier near-duplicate (D-063)
-_METHOD_RANK = {"HUMAN": 0, "JUDGE_VISION": 1, "JUDGE_TEXT": 2, "TITLE_EXACT": 3, "PHASH": 4, "AUTO_ACCEPT": 5}
+_METHOD_RANK = {"HUMAN": 0, "JUDGE_VISION": 1, "JUDGE_TEXT": 2, "TITLE_EXACT": 3, "PHASH": 4, "AUTO_ACCEPT": 5,
+                "SCORER": 6}
 _TOKEN_RE = re.compile(r"\w+", re.UNICODE)
 
 

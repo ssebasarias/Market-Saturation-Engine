@@ -1,0 +1,4 @@
+  21436 PRODUCT clusters in build 'cv2.2'
+  25904 PRODUCT memberships loaded
+  171071 candidate pairs from pair_decisions (cv2.2); 336 judged pairs for q (gray SAME=18 DIFFERENT=271)
+wrote docs\evidencia\2026-09-25-winners-v2-cv22.md in 200 s
