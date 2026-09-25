@@ -1,0 +1,258 @@
+"""DB tests for clustering v2: build_clusters_v2 end to end on a tiny synthetic catalog."""
+
+from __future__ import annotations
+
+from decimal import Decimal
+from io import StringIO
+
+import numpy as np
+import pytest
+from django.core.management import call_command
+from django.core.management.base import CommandError
+
+from saturation_engine.services.clustering_v2 import bands as bd
+from saturation_engine.services.clustering_v2.pipeline import BuildOptions, run_build
+
+
+def _unit(v):
+    v = np.asarray(v, dtype=np.float32)
+    return v / np.linalg.norm(v)
+
+
+# products: pid -> (supplier, title_clean, price, kind, active)
+SPEC = {
+    # "proyector astronauta": 4 suppliers, all pairs auto-accepted -> one PRODUCT cluster of 4
+    1: (10, "proyector astronauta", 40000, "PRODUCT", True),
+    2: (20, "proyector astronauta galaxia", 42000, "PRODUCT", True),
+    3: (30, "astronauta proyector", 39000, "PRODUCT", True),
+    4: (40, "proyector astronauta nebula", 45000, "PRODUCT", True),
+    # supplier 10 re-lists the projector (variant, same photo): must join cluster {1..4}
+    5: (10, "proyector astronauta azul", 40000, "PRODUCT", True),
+    # a chain 6-7-8 (only consecutive pairs accepted) must not collapse into one cluster
+    6: (50, "lampara luna", 30000, "PRODUCT", True),
+    7: (60, "lampara luna 3d", 31000, "PRODUCT", True),
+    8: (70, "lampara 3d planeta", 33000, "PRODUCT", True),
+    # gray pair 9-10 (the judge decides); 11 alone
+    9: (80, "audifonos f9", 25000, "PRODUCT", True),
+    10: (90, "audifonos inalambricos f9 pro", 26000, "PRODUCT", True),
+    11: (95, "camara espia a9", 50000, "PRODUCT", True),
+    # inactive listing: never counted
+    12: (99, "proyector astronauta", 40000, "PRODUCT", False),
+}
+
+PAIRS = [
+    # (a, b, visual, title, jaccard, title_core_equal)
+    (1, 2, 0.97, 0.90, 0.6, False),
+    (1, 3, 0.96, 0.95, 1.0, False),
+    (1, 4, 0.97, 0.88, 0.6, False),
+    (2, 3, 0.96, 0.85, 0.6, False),
+    (2, 4, 0.98, 0.90, 0.6, False),
+    (3, 4, 0.96, 0.85, 0.6, False),
+    (1, 5, 0.99, 0.93, 0.6, False),  # same supplier 10: near-duplicate of 1 only
+    (6, 7, 0.97, 0.90, 0.6, False),
+    (7, 8, 0.97, 0.80, 0.5, False),
+    (6, 8, 0.60, 0.50, 0.2, False),  # reject
+    (9, 10, 0.90, 0.70, 0.4, False),  # gray
+    (9, 11, 0.50, 0.30, 0.0, False),  # reject
+]
+
+
+@pytest.fixture
+def world(db):
+    from saturation_engine.models import CandidatePair, Product, ProductTitleEmbedding
+    from saturation_engine.models.warehouse import Supplier
+
+    for pid, (sup, title, price, kind, active) in SPEC.items():
+        s, _ = Supplier.objects.get_or_create(supplier_id=sup)
+        Product.objects.create(
+            product_id=pid, supplier=s, title=title.title(), title_clean=title, title_core=title,
+            sale_price=Decimal(price), listing_kind=kind, is_active=active, url_image_s3=f"img/{pid}.jpg",
+        )
+    rng = np.random.default_rng(3)
+    base = {"proy": rng.normal(size=1024), "lamp": rng.normal(size=1024), "aud": rng.normal(size=1024),
+            "cam": rng.normal(size=1024)}
+    fam = {1: "proy", 2: "proy", 3: "proy", 4: "proy", 5: "proy", 6: "lamp", 7: "lamp", 8: "lamp", 9: "aud",
+           10: "aud", 11: "cam", 12: "proy"}
+    for pid, key in fam.items():
+        v = _unit(base[key] + 0.05 * rng.normal(size=1024))
+        ProductTitleEmbedding.objects.create(product_id=pid, emb_minilm=_unit(rng.normal(size=384)), emb_bge=v,
+                                             text_used=SPEC[pid][1], text_used_bge=SPEC[pid][1])
+    for a, b, vis, ttl, jac, tce in PAIRS:
+        sa, sb = SPEC[a][0], SPEC[b][0]
+        pa, pb = SPEC[a][2], SPEC[b][2]
+        CandidatePair.objects.create(
+            pid_a=a, pid_b=b, supplier_a=sa, supplier_b=sb, same_supplier=sa == sb, visual_cos=vis,
+            title_cos_minilm=ttl, title_cos_bge=ttl - 0.1, title_core_equal=tce, token_jaccard=jac,
+            price_ratio=min(pa, pb) / max(pa, pb), lanes=["visual_knn"], build_version="rv2.1",
+        )
+    return True
+
+
+def _run(*args):
+    out = StringIO()
+    call_command("build_clusters_v2", *args, stdout=out)
+    return out.getvalue()
+
+
+def _clusters(build):
+    from saturation_engine.models import ClusterMembershipV2
+
+    out: dict[int, set] = {}
+    for m in ClusterMembershipV2.objects.filter(build_version=build, level="PRODUCT"):
+        out.setdefault(m.cluster_id, set()).add(m.product_id)
+    return sorted(sorted(v) for v in out.values())
+
+
+@pytest.mark.django_db
+def test_build_no_judge_end_to_end(world):
+    from saturation_engine.models import ClusterMembershipV2, ClusterV2, PairDecision
+    from saturation_engine.services.saturation_metrics import distinct_active_suppliers
+
+    text = _run("--build", "t1", "--no-judge")
+    assert "resumen" in text
+    groups = _clusters("t1")
+    # inactive 12 is outside the universe; {1..5} one product (5 = same-supplier variant)
+    assert [1, 2, 3, 4, 5] in groups
+    assert [11] in groups
+    assert not any(set(g) >= {6, 7, 8} for g in groups)  # no chaining
+    assert [9] in groups and [10] in groups  # gray stays undecided without the judge
+    assert all(12 not in g for g in groups)
+
+    proj = ClusterV2.objects.get(build_version="t1", level="PRODUCT", memberships__product_id=1)
+    assert proj.n_listings == 5
+    assert proj.n_suppliers == 4 == distinct_active_suppliers([1, 2, 3, 4, 5])
+    assert proj.competition_tier == "MEDIUM"
+    assert proj.n_suppliers_verified is None  # no judge in this build
+    assert proj.coherence_mean is not None and proj.coherence_min <= proj.coherence_mean
+    assert proj.price_min == Decimal("39000.00") and proj.price_max == Decimal("45000.00")
+    assert proj.representative_product_id in {1, 2, 3, 4, 5}
+    m5 = ClusterMembershipV2.objects.get(build_version="t1", level="PRODUCT", product_id=5)
+    assert m5.join_method == "SAME_SUPPLIER"
+    m11 = ClusterMembershipV2.objects.get(build_version="t1", level="PRODUCT", product_id=11)
+    assert m11.join_method == "SINGLETON" and m11.join_confidence is None
+
+    pd = {(p.pid_a, p.pid_b): p for p in PairDecision.objects.filter(build_version="t1")}
+    assert len(pd) == len(PAIRS)
+    assert pd[(1, 5)].band == "SAME_SUPPLIER"
+    assert pd[(9, 10)].band == "GRAY" and pd[(9, 10)].judge_priority == "a"
+    assert pd[(6, 8)].band == "REJECT"
+    assert pd[(1, 2)].band == "ACCEPT" and pd[(1, 2)].edge_weight >= 0.88
+
+    # FAMILY level: projector family exists and PRODUCT clusters point to it
+    assert ClusterV2.objects.filter(build_version="t1", level="FAMILY").exists()
+    assert ClusterMembershipV2.objects.filter(build_version="t1", level="FAMILY", join_method="PROPAGATED").exists()
+
+
+@pytest.mark.django_db
+def test_rebuild_is_idempotent_and_scoped_to_build(world):
+    from saturation_engine.models import ClusterV2, PairDecision
+
+    ClusterV2.objects.create(level="PRODUCT", build_version="demo", canonical_title="demo row")
+    _run("--build", "t2", "--no-judge")
+    n1 = ClusterV2.objects.filter(build_version="t2").count()
+    with pytest.raises(CommandError):
+        _run("--build", "t2", "--no-judge")
+    _run("--build", "t2", "--no-judge", "--rebuild")
+    assert ClusterV2.objects.filter(build_version="t2").count() == n1
+    assert PairDecision.objects.filter(build_version="t2").count() == len(PAIRS)
+    assert ClusterV2.objects.filter(build_version="demo").count() == 1
+    with pytest.raises(CommandError):
+        _run("--build", "demo", "--no-judge", "--rebuild")
+
+
+@pytest.mark.django_db
+def test_dry_run_writes_nothing(world):
+    from saturation_engine.models import ClusterV2
+
+    _run("--build", "t3", "--no-judge", "--dry-run")
+    assert not ClusterV2.objects.filter(build_version="t3").exists()
+
+
+class FakeBackend:
+    text_model = "qwen3:8b"
+    vision_model = "qwen2.5vl:7b"
+    prompt_version = "pj-v1"
+    listwise_prompt_version = "pjl-v1"
+    supports_listwise = True
+
+    def __init__(self):
+        self.calls = []
+
+    def listwise(self, target, candidates):
+        self.calls.append(("listwise", target, tuple(candidates)))
+        return [self.pair(target, c, "text") for c in candidates]
+
+    def pair(self, a, b, mode, signals=None):
+        self.calls.append((mode, a, b))
+        self.signals = signals
+        return bd.JudgeOutcome("SAME", 0.9, self.text_model, "text", prompt_version="pj-v2", conflict="")
+
+
+@pytest.mark.django_db
+def test_judge_accept_merges_gray_pair_and_persists_verdict(world):
+    from saturation_engine.models import PairDecision
+    from saturation_engine.services.clustering_v2 import persist
+
+    backend = FakeBackend()
+    res = run_build(BuildOptions(build_version="t4", use_judge=True, judge_budget_minutes=1.0),
+                    progress=lambda m: None, backend=backend)
+    assert ("text", 9, 10) in backend.calls or ("text", 10, 9) in backend.calls
+    labels = res.clusters.labels
+    n9, n10 = res.catalog.node_of([9, 10])
+    assert labels[n9] == labels[n10]
+    assert res.summary["judge"]["live_changes"]["accept"] == 1
+    persist.persist_build("t4", res.catalog, res.pairs, res.decisions, res.clusters, res.families)
+    p = PairDecision.objects.get(build_version="t4", pid_a=9, pid_b=10)
+    assert (p.band, p.band_initial, p.reason, p.join_method) == ("ACCEPT", "GRAY", "JUDGE_SAME", "JUDGE_TEXT")
+    assert p.judge_model == "qwen3:8b" and p.judge_prompt_version == "pj-v2"
+    # pj-v2 receives the candidate_pairs signals
+    assert backend.signals == {"visual_cos": 0.9, "phash_min": None}
+    from saturation_engine.models import ClusterV2
+
+    # D-067: verified only where the judge looked and nothing is pending
+    c910 = ClusterV2.objects.get(build_version="t4", level="PRODUCT", memberships__product_id=9)
+    c11 = ClusterV2.objects.get(build_version="t4", level="PRODUCT", memberships__product_id=11)
+    assert c910.n_suppliers_verified == 2
+    assert c11.n_suppliers_verified is None
+    check = persist.consistency_check("t4")
+    assert check["n_suppliers_mismatches"] == 0
+    assert check["product_memberships"] == check["distinct_products"] == 11
+
+
+@pytest.mark.django_db
+def test_cached_judgment_used_and_human_label_veto(world):
+    from saturation_engine.models import PairJudgment, PairLabel
+
+    # a trusted cached verdict (qwen3:8b) accepts 9-10; a gemma verdict is ignored
+    PairJudgment.objects.create(pid_a=9, pid_b=10, mode="text", model="qwen3:8b", prompt_version="pj-v2",
+                                same_product=True, confidence=0.9, relation="SAME")
+    # a pj-v1 verdict (biased prompt) is not reused even from qwen3:8b
+    PairJudgment.objects.create(pid_a=6, pid_b=8, mode="text", model="qwen3:8b", prompt_version="pj-v1",
+                                same_product=True, confidence=0.9, relation="SAME")
+    PairJudgment.objects.create(pid_a=9, pid_b=10, mode="listwise", model="gemma3:4b", prompt_version="pjl-v1",
+                                same_product=False, confidence=0.9, relation="DIFFERENT_MODEL")
+    # a human says 1-2 are different -> veto: 1 and 2 never share a cluster
+    PairLabel.objects.create(pid_a=1, pid_b=2, label="DIFFERENT", source="HUMAN", labeled_by="owner")
+    res = run_build(BuildOptions(build_version="t5", use_judge=True, judge_cache_only=True),
+                    progress=lambda m: None)
+    lab = res.clusters.labels
+    n1, n2, n9, n10 = res.catalog.node_of([1, 2, 9, 10])
+    assert lab[n9] == lab[n10]
+    assert lab[n1] != lab[n2]
+    assert res.summary["judge"]["cache_applied"] == {"accept": 1}
+    k = res.pairs.index()[(1, 2)]
+    assert res.decisions.reason[k] == "HUMAN_DIFFERENT" and res.decisions.veto[k]
+
+
+@pytest.mark.django_db
+def test_no_judge_when_pair_judge_import_fails(world, monkeypatch):
+    from saturation_engine.services.clustering_v2 import arbiter
+
+    def boom(cfg=None):
+        raise arbiter.JudgeUnavailable("no pair_judge")
+
+    monkeypatch.setattr(arbiter, "make_backend", boom)
+    res = run_build(BuildOptions(build_version="t6", use_judge=True), progress=lambda m: None)
+    assert "unavailable" in res.summary["judge"]
+    n9, n10 = res.catalog.node_of([9, 10])
+    assert res.clusters.labels[n9] != res.clusters.labels[n10]

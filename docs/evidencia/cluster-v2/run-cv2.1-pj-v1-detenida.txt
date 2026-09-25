@@ -1,0 +1,9 @@
+[    0.8s] [carga] universo: 25,904 listings activos vendibles (19,373 con visual); 0.83 s
+[    6.2s] [carga] candidate_pairs: 746,806 leídos, 746,806 dentro del universo; 5.32 s
+[    6.2s] [carga] etiquetas humanas: 0
+[    6.9s] [bandas] {'GRAY': 148679, 'REJECT': 541506, 'ACCEPT': 11360} (entre proveedores); 0.73 s
+[    7.3s] [juez] caché pair_judgments: 445 filas, aplicadas a 55 pares grises {'accept': 6, 'reject': 49}
+[    8.4s] [1.a pasada] 21,466 clústeres, 20,819 con <=2 proveedores; cola gris {'a': 139094, 'b': 9530, 'a_gain': 138863, 'same_cluster': 98}; 1.52 s
+[    8.4s] [juez] modelo qwen3:8b, prompt pj-v1 / lista pjl-v1 (listwise=True), visión=no, clases ['a']
+[  354.6s] juez texto: 10 lotes, 61 pares, 346s, relaciones {'DIFFERENT_MODEL': 39, 'DIFFERENT': 19, 'SAME': 3}
+[  751.1s] juez texto: 20 lotes, 134 pares, 743s, relaciones {'DIFFERENT_MODEL': 63, 'DIFFERENT': 56, 'SAME': 8, 'VARIANT': 7}

@@ -479,6 +479,50 @@ Formato: **ID · Fecha · Título** → Contexto / Opciones / Decisión / Eviden
 - `pytest.ini`, `tests/__init__.py` y `tests/conftest.py` son byte a byte los de `feat/data-hygiene` (726ac7e), para fusionar sin conflictos.
 - **Estado:** vigente.
 
+<!-- agente-cluster: D-060 … D-069 (fase 3, rama feat/cluster-v2). Evidencia: docs/evidencia/2026-09-25-cluster-v2.md -->
+
+## D-060 · 2026-09-25 · Bandas por par `BANDS_V1`: D-041 + D-109 + camino sin visual de D-040 + veto de precio ×4
+- **Contexto:** la fase 3 debe decidir 746,806 pares (701,545 entre proveedores) con señales baratas y dejar para el juez solo la zona gris.
+- **Decisión:** `fused = 0.6·visual + 0.4·título MiniLM` (sin visual: título, marcado `no_visual`). Orden: mismo proveedor → `SAME_SUPPLIER`; `price_ratio < 0.25` con `title_core` distinto → `REJECT/PRICE_GAP` (salvo que el precio menor sea < 1,000 COP, un marcador de posición, H-038); ACCEPT si `title_core` igual y visual ≥ 0.70, pHash ≤ 4 **y** visual ≥ 0.783 (D-109), visual ≥ 0.953, o visual en [0.783, 0.953) con título ≥ 0.867 o Jaccard ≥ 0.81; sin visual, ACCEPT con título ≥ 0.95 o Jaccard ≥ 0.81 (D-040); REJECT si visual < 0.783 y título < 0.95, o sin visual con título < 0.867, Jaccard < 0.5 y bge-m3 < 0.80 (D-069); el resto `GRAY`. Etiquetas humanas mandan (DIFFERENT = veto). Todo en `services/clustering_v2/config.py`.
+- **Evidencia:** evidencia §1 (bandas); solo 378 de los 111,380 `PRICE_GAP` habrían sido ACCEPT por señales.
+- **Estado:** vigente.
+
+## D-061 · 2026-09-25 · Average-linkage exacto disperso implementado a mano; componentes conexas solo como diagnóstico
+- **Opciones:** (a) scipy `linkage` denso por componente conexa; (b) montículo sobre pares de clústeres con aristas.
+- **Decisión:** (b): mapas `{vecino: suma de pesos}`, enlace = suma/(|A|·|B|) con arista ausente = 0, invalidación perezosa por versión, vetos sumados al fusionar, corte 0.85, tamaño máximo 200 con re-agrupado a corte +0.01. Es UPGMA exacto (test contra `scipy.cluster.hierarchy.linkage`), sin matriz densa y en < 1 s para 25,904 nodos. Las componentes conexas del grafo ACCEPT se reportan como diagnóstico (alarma > 50).
+- **Estado:** vigente.
+
+## D-062 · 2026-09-25 · Piso de peso para aristas aceptadas: 0.88 automáticas, 0.90 juez, 0.95 humanas
+- **Contexto:** con peso = `fused`, 3,332 de 11,360 pares aceptados (29 %) —y 1,492 de 2,791 `VISUAL_HIGH`— tienen `fused` < 0.85: dos singletons unidos por una aceptación no se fusionarían nunca al corte 0.85 (títulos distintos del mismo producto, H-102).
+- **Decisión:** peso = `max(fused, piso)`; el piso de 0.90 para el juez es el del encargo. `SAME_SUPPLIER` pesa `fused × 0.5`; `GRAY`/`REJECT` no son aristas. Con la media sobre todas las parejas, el piso solo habilita pares y casi-cliques: una cadena sigue sin colapsar.
+- **Estado:** vigente.
+
+## D-063 · 2026-09-25 · Variantes del mismo proveedor: paso aparte que no añade proveedores; `join_method = SAME_SUPPLIER`
+- **Contexto:** con el *cannot-link* suave (×0.5) un proveedor que re-publica cada talla/color queda con un listing en el clúster y el resto como singletons UNIQUE: ganadores falsos (H-011, H-048).
+- **Decisión:** tras el average-linkage, (1) un singleton cuyo casi duplicado del **mismo** proveedor (`fused ≥ 0.92`) está en un clúster de varios miembros se une a él (decidido sobre el estado previo: no hace de puente) y (2) los singletons restantes con casi duplicados de su proveedor se agrupan entre sí por average-linkage a 0.92. Ningún paso cambia el conjunto de proveedores de un clúster. Las membresías que solo entraron por este paso llevan `join_method = "SAME_SUPPLIER"`: **valor nuevo** (el campo no tiene `choices`; la UI muestra el texto crudo). Se pide al orquestador añadir `JOIN_SAME_SUPPLIER` a `ClusterMembershipV2` y su etiqueta en la UI.
+- **Estado:** vigente (pendiente la constante en el modelo).
+
+## D-064 · 2026-09-25 · Tabla `pair_decisions` (migración `0015_pair_decisions`)
+- **Decisión:** una fila por par y build con `band`, `band_initial` (antes del juez), `reason`, `fused`, `no_visual`, `edge_weight`, `join_method`, `veto`, `judge_priority` (a/b), `judge_relation(_raw)`, `judge_confidence`, `judge_model`, `judge_mode`, `judge_prompt_version`, `judge_cached`; `UNIQUE (pid_a, pid_b, build_version)`, `CHECK pid_a < pid_b`; escritura con COPY (746,806 filas en ≈ 14 s). La migración depende de `0014_merge_0007_0013` (se renumeró de 0013→0014→0015 al fusionar `desarrollo` dos veces; en `mse_dev` se renombró la fila de `django_migrations`, la tabla no cambió).
+- **Consecuencia:** la fase 4 acota el número real de proveedores de cada clúster con sus pares `GRAY` sin recalcular nada.
+- **Estado:** vigente.
+
+## D-065 · 2026-09-25 · FAMILY = concepto mayoritario + average-linkage bge-m3 entre representantes (corte 0.80)
+- **Decisión:** clústeres PRODUCT con el mismo concepto (`product_concepts`, clave real de `concepts` o `dominio:concepto`) arrancan juntos; luego average-linkage sobre el coseno bge-m3 de los representantes (kNN exacto k = 30, aristas ≥ 0.70, corte 0.80) con la regla de no mezclar dos conceptos. Fila FAMILY solo con ≥ 2 clústeres PRODUCT o con concepto; `concept_key` solo si existe en `concepts`; membresías FAMILY `PROPAGATED`.
+- **Estado:** vigente; el corte se revisa con la cobertura de conceptos (hoy 78 productos).
+
+## D-066 · 2026-09-25 · Árbitro según D-015: qwen3:8b texto, solo clase a por `fused`, listwise ≤ 8, visión apagada
+- **Decisión:** primera pasada solo-ACCEPT → clases (`a` = toca un clúster con ≤ 2 proveedores); se juzga la clase `a` por `fused` descendente, agrupando hasta 8 candidatas por objetivo (`judge_listwise`, `pjl-v1`) o `judge_pair` si hay una; listwise solo si el prompt de lista es de la misma generación que el de pares. Veredicto → banda: SAME/VARIANT ⇒ ACCEPT; DIFFERENT_MODEL ≥ 0.8 ⇒ REJECT con veto; lo demás sigue GRAY. Caché: se reusan los veredictos de `pair_judgments` solo de `qwen3:8b` (gemma3:4b excluido). Escalado a visión solo con `--vision`, en una segunda fase. Si `pair_judge` no importa, el build sigue como `--no-judge`.
+- **Ajuste D-017:** la pasada usa `prompt_version = "pj-v2"` con las señales de `candidate_pairs` (`visual_cos`, `phash_min`); como no existe `pjl-v2`, se juzga par a par (las candidatas de un objetivo siguen juntas en la cola); un REJECT de `pj-v2` exige además conflicto concreto; la caché solo reusa `qwen3:8b` + `pj-v2`; `num_predict` del modo lista = 300 + 230·k (H-065).
+- **Estado:** vigente.
+
+## D-067 · 2026-09-25 · `n_suppliers_verified` = `n_suppliers` solo si el juez miró ≥ 1 par del clúster y no queda ninguno gris pendiente
+- **Decisión:** en builds con juez, un clúster PRODUCT tiene `n_suppliers_verified = n_suppliers` solo si el juez dio veredicto sobre al menos uno de sus pares entre proveedores y no queda ningún par `GRAY` que pueda añadirle un proveedor nuevo; si no, `NULL`. En el build sin juez siempre `NULL`. La primera versión (sin exigir veredicto) marcaba 8,252 clústeres con ≤ 2 proveedores como «verificados» solo porque sus pares eran REJECT por señales débiles: se corrigió y `cv2.1` se reconstruyó desde la caché del juez (1 clúster verificado).
+- **Estado:** vigente.
+
+## D-068 · 2026-09-25 · Builds `cv2.1-nj` (línea base sin juez) y `cv2.1` (con juez, el que consume la fase 4)
+- **Decisión:** dos `build_version` en las mismas tablas para comparar; `--rebuild` borra solo las filas de su build y el comando se niega a tocar `demo`. La fase 4 (ganadores v2) debe leer **`cv2.1`**.
+- **Estado:** vigente.
 ## D-016 · 2026-09-25 · Presupuesto de GPU de la noche: verificación de ganadores antes que cobertura de concepto
 - **Contexto:** la GPU (una RTX 4060 con Ollama) es el cuello de botella. Concepto v2 completo cuesta ≈15 h con qwen3:8b (H-05x); el juez cuesta ≈3.7 GPU·h por 1,000 pares (H-09x). Ambos son secuenciales en la misma GPU y los cambios de modelo bloquean.
 - **Decisión:** orden de uso de la GPU: (1) medición de `pj-v2` (≤40 min); (2) juez de zona gris solo sobre pares que tocan clústeres con ≤2 proveedores (≤45 min, D-015); (3) extracción de concepto con `qwen3:8b` priorizada por `--ids-file` = productos de clústeres candidatos a ganador (hasta agotar la ventana antes de que despierte el dueño); (4) canonicalización y propagación kNN. La cobertura total de concepto queda como tarea de día (puede correr en background con `--max-minutes` en ventanas sucesivas; el comando reanuda solo).
@@ -560,3 +604,9 @@ Formato: **ID · Fecha · Título** → Contexto / Opciones / Decisión / Eviden
   - `candidate_pairs` se construye en una tabla de staging y se publica con `RENAME` en una transacción corta.
   - Los builds de clústeres v2 se registran con `status` (`BUILDING`/`COMPLETE`), y la API solo elige builds `COMPLETE`.
 - **Estado:** propuesta, para `feat/cluster-v2` y el orquestador.
+
+## D-069 · 2026-09-25 · Pares sin foto: GRAY con Jaccard ≥ 0.5 o bge-m3 ≥ 0.80; próxima cola del juez mixta — **propuesta** en su 2.ª parte
+- **Contexto:** H-069 (MiniLM subestima títulos cortos) y H-066 (con `fused` descendente el juez solo ve pares sin foto).
+- **Decisión (vigente):** un par sin visual es `GRAY` si MiniLM ≥ 0.867, Jaccard ≥ 0.5 o bge-m3 ≥ 0.80; si no, `REJECT/NO_VISUAL_LOW_TITLE` (`BANDS_V1.no_visual_gray_*`).
+- **Propuesta (decide el orquestador):** repartir el presupuesto del juez entre pares sin foto (texto) y pares con foto dudosa (visual en [0.85, 0.953) con título medio), p. ej. 50/50, o priorizar por una P(mismo) calibrada en vez de `fused`; y usar el nivel FAMILY y los pares GRAY pendientes (`pair_decisions`) como cota superior de proveedores en la fase 4.
+- **Estado:** vigente / propuesta.
