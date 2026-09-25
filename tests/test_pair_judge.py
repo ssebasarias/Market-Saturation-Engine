@@ -491,3 +491,80 @@ def test_listwise_uses_cache_per_pair():
     assert [v.cached for v in out] == [True, True, False]
     assert [v.relation for v in out] == ["SAME", "DIFFERENT", "VARIANT"]
     assert PairJudgment.objects.filter(mode="listwise").count() == 3
+
+
+# --------------------------------------------------------------------------- #
+# pj-v2: duda → UNSURE, conflicto concreto obligatorio, señales, regla ligera
+# --------------------------------------------------------------------------- #
+SIG = {"visual_cos": 0.97, "phash_min": 4, "title_jaccard": 0.5}
+
+
+def v2_answer(relacion, conflicto="", confianza=0.8, **comp):
+    ans = pair_answer(relacion, confianza, comparacion=comparacion(**comp))
+    ans["comparacion"].pop("solo_variantes", None)
+    ans["conflicto"] = conflicto
+    return ans
+
+
+def test_v2_prompt_has_signals_and_conflict_field():
+    system, prompt = pj.build_pair_prompt_v2(lv(1), lv(2), SIG)
+    assert "UNSURE" in system and "conflicto" in system
+    assert "0.970" in prompt and "pHash" in prompt and "Jaccard" in prompt
+    keys = list(pj.PAIR_SCHEMA_V2["properties"])
+    assert keys.index("razonamiento") < keys.index("conflicto") < keys.index("relacion")
+    assert "solo_variantes" not in pj.PAIR_SCHEMA_V2["properties"]["comparacion"]["properties"]
+
+
+def test_v2_different_without_concrete_conflict_becomes_unsure():
+    llm = FakeLLM(v2_answer("DIFFERENT_MODEL", "ninguno", 0.9))
+    v = pj.judge_pair(lv(1), lv(2), llm=llm, use_cache=False, prompt_version="pj-v2", signals=SIG)
+    assert v.relation == "UNSURE" and v.relation_raw == "DIFFERENT_MODEL"
+    assert v.confidence <= 0.5 and "conflicto" in v.guard
+    assert llm.calls[0]["schema"] == pj.PAIR_SCHEMA_V2
+
+
+def test_v2_different_with_concrete_conflict_is_kept():
+    v = pj.judge_pair(lv(1), lv(2), llm=FakeLLM(v2_answer("DIFFERENT_MODEL", "NF9246 vs NF5045")),
+                      use_cache=False, prompt_version="pj-v2", signals=SIG)
+    assert v.relation == "DIFFERENT_MODEL" and v.conflict == "NF9246 vs NF5045" and v.guard is None
+
+
+def test_v2_light_guard_ignores_model_but_not_type():
+    v = pj.judge_pair(lv(1), lv(2), llm=FakeLLM(v2_answer("SAME", mismo_modelo="no")),
+                      use_cache=False, prompt_version="pj-v2", signals=SIG)
+    assert v.relation == "SAME"
+    v = pj.judge_pair(lv(1), lv(2), llm=FakeLLM(v2_answer("SAME", mismo_tipo="no")),
+                      use_cache=False, prompt_version="pj-v2", signals=SIG)
+    assert v.relation == "DIFFERENT"
+
+
+def test_v2_computes_signals_when_missing(monkeypatch):
+    calls = []
+    monkeypatch.setattr(pj, "pair_signals", lambda a, b: calls.append((a.product_id, b.product_id)) or SIG)
+    llm = FakeLLM(v2_answer("SAME"))
+    v = pj.judge_pair(lv(9), lv(3), llm=llm, use_cache=False, prompt_version="pj-v2")
+    assert calls == [(3, 9)] and v.signals == SIG and "0.970" in llm.calls[0]["prompt"]
+
+
+def test_v1_remains_default_and_ignores_signals():
+    llm = FakeLLM(pair_answer("SAME"))
+    v = pj.judge_pair(lv(1), lv(2), llm=llm, use_cache=False)
+    assert v.prompt_version == pj.PROMPT_VERSION and llm.calls[0]["schema"] == pj.PAIR_SCHEMA
+    assert "SigLIP" not in llm.calls[0]["prompt"]
+
+
+@pytest.mark.django_db
+def test_v2_cache_is_separate_and_keeps_conflict_and_signals():
+    llm = FakeLLM(pair_answer("SAME"), v2_answer("DIFFERENT_MODEL", "1 L vs 5 L"))
+    pj.judge_pair(lv(1), lv(2), llm=llm, prompt_version="pj-v1")
+    pj.judge_pair(lv(1), lv(2), llm=llm, prompt_version="pj-v2", signals=SIG)
+    v = pj.judge_pair(lv(1), lv(2), llm=llm, prompt_version="pj-v2", signals=SIG)
+    assert len(llm.calls) == 2 and v.cached
+    assert v.relation == "DIFFERENT_MODEL" and v.conflict == "1 L vs 5 L" and v.signals["phash_min"] == 4
+    assert PairJudgment.objects.filter(pid_a=1, pid_b=2).count() == 2
+
+
+@pytest.mark.parametrize("value,ok", [("", False), ("ninguno", False), ("N/A", False), ("-", False),
+                                      ("1 L vs 5 L", True), ("combo con reloj", True)])
+def test_has_concrete_conflict(value, ok):
+    assert pj.has_concrete_conflict(value) is ok

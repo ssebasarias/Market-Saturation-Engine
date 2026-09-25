@@ -484,3 +484,33 @@ Formato: **ID · Fecha · Título** → Contexto / Opciones / Decisión / Eviden
 - **Decisión:** orden de uso de la GPU: (1) medición de `pj-v2` (≤40 min); (2) juez de zona gris solo sobre pares que tocan clústeres con ≤2 proveedores (≤45 min, D-015); (3) extracción de concepto con `qwen3:8b` priorizada por `--ids-file` = productos de clústeres candidatos a ganador (hasta agotar la ventana antes de que despierte el dueño); (4) canonicalización y propagación kNN. La cobertura total de concepto queda como tarea de día (puede correr en background con `--max-minutes` en ventanas sucesivas; el comando reanuda solo).
 - **Consecuencia:** el nivel FAMILY de los clústeres sin concepto se forma por corte laxo de similitud de título (D-013/fase 3), y se refinará cuando el concepto cubra el catálogo.
 - **Estado:** vigente.
+## D-088 · 2026-09-25 · `pj-v2` implementado y medido: mejora el recall, pero no cumple el objetivo
+- **Contexto:** D-083 y D-015 §4. Objetivo: con qwen3:8b en texto, ≥ 90 % «mismo» en título idéntico entre proveedores y ≤ 10 % en negativos duros del mismo proveedor.
+- **Qué se hizo:**
+  - `PROMPT_VERSION` es configurable (`JUDGE_PROMPT_VERSION`); los textos de `pj-v1` quedaron idénticos, así que su caché sigue válida.
+  - `pj-v2` añade:
+    - la duda va a UNSURE;
+    - campo `conflicto` obligatorio para DIFFERENT_* (si no es concreto, el veredicto pasa a UNSURE);
+    - señales `pair_signals` como dato (coseno SigLIP, pHash mínimo, Jaccard de título);
+    - regla de coherencia ligera; sin `solo_variantes`.
+- **Resultado (65 pares):**
+  - título idéntico: 60 % → 70 % (✗);
+  - negativos duros: 5 % → 10 % (✓, en el límite);
+  - banda ≥ 0.95: 20 % → 40 %;
+  - UNSURE: 0 → 2;
+  - cómputo: 11.77 → 12.57 s/par.
+- **Por qué no alcanza:** qwen3:8b declara DIFFERENT_MODEL con «conflictos» no concretos. En 4 de los 6 fallos de título idéntico cita datos de una sola publicación («X vs desconocido») o campos genéricos.
+- **Evidencia:** `docs/evidencia/2026-09-24-judge-benchmark.md` §8b y §14; `results.csv` (config `text:qwen3:8b@pj-v2`).
+- **Estado:** implementado; no adoptado como versión por defecto.
+
+## D-089 · 2026-09-25 · La versión por defecto sigue siendo `pj-v1`; `pj-v2` solo si se pide explícitamente para recall (propuesta)
+- **Decisión:**
+  - `JUDGE_PROMPT_VERSION` queda en `pj-v1`, porque `pj-v2` no cumplió ambos objetivos (D-088).
+  - Para verificar candidatos a ganador, donde pesa el recall, se recomienda llamar a `judge_pair(..., prompt_version="pj-v2")`.
+  - Con ambas versiones rige D-015: un DIFFERENT_* solo rechaza con un conflicto concreto y confianza alta.
+- **Siguiente paso propuesto:**
+  - filtro determinista más estricto de conflictos: descartar «vs desconocido/no mencionado», nombres de campo, y peso/medidas;
+  - pocos ejemplos resueltos en el prompt (títulos idénticos → SAME);
+  - o un modelo más grande o `qwen3-vl:8b`;
+  - validar con la hoja de revisión humana.
+- **Estado:** vigente para el código (valor por defecto); el resto, propuesta.
