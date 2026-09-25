@@ -1108,3 +1108,30 @@ Tamaño máximo de clúster según el método (T12):
 - `propagate_concepts --evaluate` (validación sobre 6,786 semillas): asigna solo el 9.1 % (620) con umbrales conservadores; precisión de dominio 89.7 %, de concepto 54.5 % → la propagación kNN por título NO sirve para asignar el concepto fino; sí para el dominio. Motivos de no asignación: similitud baja 3,064, sin vecinos 2,241, desacuerdo 769.
 - Estado de `product_concepts` a las 06:23: LLM 5,943, propagadas por título 1,034, kNN 2; `concepts`: 3,476.
 - Implicación: la cobertura fina de concepto debe venir del LLM (≈10 h de GPU para el resto del catálogo); la propagación queda para dominio. Evidencia: log de la cadena (scratchpad) resumido aquí; métricas en `docs/evidencia/concept-v2/run-night-2026-09-25-metrics.json`.
+
+<!-- agente-etiquetas: H-220 … H-229 (fuente CLAUDE, lotes para el anotador). Evidencia: docs/evidencia/2026-09-25-etiquetas-claude.md -->
+
+## H-220 · 2026-09-25 · [Etiquetas] Las URLs de foto principal vienen en dos codificaciones; recodificar rompe las ya codificadas (Medio, resuelto en el exportador)
+- `products.url_image_s3` en `mse_dev` (25,741 con URL): **2,846** ya vienen codificadas (`%20`…), **8,939** traen
+  espacios literales y 13,956 ninguna de las dos cosas.
+- `image_hashing.resolve_image_url` trata la clave como literal y codifica todo: una URL ya codificada pasa a
+  `%2520` y el CDN responde **403**. Medido con `curl` sobre el producto 240355: la URL guardada da 200, la
+  recodificada 403. En el primer sorteo del lote de prueba fallaron 4 de 34 fotos: 3 por esto (240355, 949629,
+  950318) y 1 porque no existe (1577919).
+- `compute_image_hashes` lee `product_images`, donde solo 3 URLs vienen codificadas (las 3 con hash OK): el efecto
+  sobre los hashes es despreciable; sí afecta a quien baje la foto principal de `products`.
+- La foto principal puede repetirse en la galería con la otra codificación (p. ej. 949629: `…WhatsApp%20Image…` y
+  `…WhatsApp Image…`).
+- Algunas fotos no existen en el CDN con ninguna variante (2126502: 403 en las tres; `image_hashes` también tiene
+  `http_403` para sus tres fotos).
+- **Resuelto en `export_review_pairs.py`** (D-193): prueba la URL guardada y después la clave codificada, deduplica
+  la galería comparando URLs decodificadas y registra en `manifest.md` lo que sigue fallando. Con eso el segundo
+  sorteo del lote de prueba bajó 38/38 fotos; el definitivo (semilla 42) 31/35, y las 4 que fallan son 403 reales.
+
+## H-221 · 2026-09-25 · [Etiquetas] Medir a Claude contra un build o un scorer que ya usan sus etiquetas es circular (Medio, mitigado en el informe)
+- Tras importar etiquetas CLAUDE, el siguiente `build_clusters_v2` decide esos pares con la propia etiqueta
+  (`band_source = 'CLAUDE'`, D-190) y un `ps2` reentrenado las usaría como `pos_human`/`neg_human`: el «acuerdo»
+  con ese build o ese scorer sería casi del 100 % por construcción.
+- **Mitigación** (`label_agreement_report.py`, D-194): aparta los pares con `band_source` HUMAN/CLAUDE, compara
+  también con `band_initial` (las señales), usa `ps1` por defecto (entrenado sin etiquetas de Claude) y el juez no ve
+  las etiquetas. La medida que decide si Claude es fiable es el acuerdo con humanos (sección 5 del informe).
