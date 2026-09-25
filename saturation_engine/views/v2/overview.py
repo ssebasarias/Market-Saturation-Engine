@@ -88,6 +88,7 @@ class OverviewV2View(APIView):
         labels = PairLabel.objects.aggregate(
             total=Count("id"),
             human=Count("id", filter=Q(source=PairLabel.SOURCE_HUMAN)),
+            claude=Count("id", filter=Q(source=PairLabel.SOURCE_CLAUDE)),
         )
 
         builds = [_build_entry(b) for b in binfo["catalog"]]
@@ -120,7 +121,8 @@ class OverviewV2View(APIView):
                 "concepts": concepts,
                 "candidate_pairs": _optional_count(ot, "candidate_pairs"),
                 "pair_judgments": _optional_count(ot, "pair_judgments"),
-                "labels": {"total": labels["total"], "human": labels["human"]},
+                # total = every row of pair_labels; human / claude = rows per trusted source (D-190)
+                "labels": {"total": labels["total"], "human": labels["human"], "claude": labels["claude"]},
             }
         )
 
