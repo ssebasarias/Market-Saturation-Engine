@@ -20,6 +20,8 @@ from sqlalchemy import create_engine, text, MetaData, func
 from sqlalchemy.orm import sessionmaker
 from sqlalchemy.dialects.postgresql import insert
 
+from saturation_engine.services.image_urls import PLACEHOLDER_CDN_BASE, is_placeholder_url
+
 
 def _normalize_rows(rows: list[dict], optional_cols: tuple[str, ...]) -> set[str]:
     """Forces all dicts in `rows` to share the same key set so SQLAlchemy's
@@ -74,17 +76,54 @@ COMPRESS_PROCESSED = True  # Comprimir archivos procesados en lugar de eliminarl
 # Image CDN base. The ingestion layer emits `gallery[].urlS3` (or `.url`) as
 # path relativo (ej: "colombia/products/<id>/<file>.webp") — necesita este
 # prefix para ser una URL fetcheable (validada contra JSONLs históricos).
-IMAGE_CDN = "https://cdn.example.com/"
+# Sale de IMAGE_CDN_BASE (.env); el dominio de relleno es solo el último recurso
+# y el arranque lo avisa con un WARNING (H-216: la pasada del 2026-09-25 guardó
+# ~26,600 filas de product_images con él). Los lectores resuelven el relleno al
+# leer (saturation_engine/services/image_urls.py, D-184).
+def loader_image_cdn_base() -> str:
+    """Base para las rutas relativas del gallery: env ``IMAGE_CDN_BASE``; si falta, el relleno."""
+    base = (os.getenv("IMAGE_CDN_BASE") or "").strip()
+    return base.rstrip("/") + "/" if base else PLACEHOLDER_CDN_BASE
 
 
-def _resolve_image_url(record: dict) -> str | None:
+def check_image_cdn_base(base: str | None = None, log=None) -> str:
+    """Registra en el arranque qué base usa el loader; WARNING claro si es el dominio de relleno."""
+    log = log or logger
+    base = base or IMAGE_CDN
+    if is_placeholder_url(base):
+        log.warning(
+            f"⚠️ IMAGE_CDN_BASE sin definir o de relleno: las URLs de product_images se guardarán con {base}, "
+            "que no se puede descargar (H-216). Define IMAGE_CDN_BASE en .env "
+            "(p. ej. https://d39ru7awumhhs2.cloudfront.net/) y reinicia el loader."
+        )
+    else:
+        log.info(f"🖼️ Base de imágenes (IMAGE_CDN_BASE): {base}")
+    return base
+
+
+IMAGE_CDN = loader_image_cdn_base()
+
+
+def _full_image_url(raw, cdn_base: str | None = None) -> str | None:
+    """``urlS3`` / ``url`` del scraper → URL absoluta (las relativas cuelgan de ``cdn_base``)."""
+    if not raw or not isinstance(raw, str):
+        return None
+    raw = raw.strip()
+    if not raw:
+        return None
+    if raw.startswith("http://") or raw.startswith("https://"):
+        return raw
+    return (cdn_base or IMAGE_CDN) + raw.lstrip("/")
+
+
+def _resolve_image_url(record: dict, cdn_base: str | None = None) -> str | None:
     """
     Devuelve la URL completa http(s) de la imagen del producto, o None si no
     se puede construir. Reglas:
       - Toma `image_url` plano si existe.
       - Si no, toma `gallery[0].urlS3` o `gallery[0].url`.
       - Si el valor empieza con http(s), retorna tal cual.
-      - Si es path relativo, antepone IMAGE_CDN.
+      - Si es path relativo, antepone IMAGE_CDN (IMAGE_CDN_BASE).
       - Si está vacío o no parseable como ruta de imagen, retorna None.
     """
     img_raw = record.get("image_url")
@@ -92,18 +131,29 @@ def _resolve_image_url(record: dict) -> str | None:
         gallery = record.get("gallery") or []
         if isinstance(gallery, list) and gallery and isinstance(gallery[0], dict):
             img_raw = gallery[0].get("urlS3") or gallery[0].get("url")
+    return _full_image_url(img_raw, cdn_base)
 
-    if not img_raw or not isinstance(img_raw, str):
-        return None
 
-    img_raw = img_raw.strip()
-    if not img_raw:
-        return None
-
-    if img_raw.startswith("http://") or img_raw.startswith("https://"):
-        return img_raw
-
-    return IMAGE_CDN + img_raw.lstrip("/")
+def _gallery_image_rows(pid, gallery, now, cdn_base: str | None = None) -> list[dict]:
+    """Filas de ``product_images`` para el gallery de un producto (rutas relativas → ``cdn_base``)."""
+    rows = []
+    if not isinstance(gallery, list):
+        return rows
+    for pos, img_obj in enumerate(gallery):
+        if not isinstance(img_obj, dict):
+            continue
+        url_full = _full_image_url(img_obj.get("urlS3") or img_obj.get("url"), cdn_base)
+        if not url_full:
+            continue
+        rows.append({
+            "product_id": pid,
+            "url": url_full,
+            "position": pos,
+            "is_main": bool(img_obj.get("main")) or pos == 0,
+            "external_id": img_obj.get("id"),
+            "created_at": now,
+        })
+    return rows
 
 class Command(BaseCommand):
     help = 'ETL Loader Daemon con Validación de Calidad y Gestión de Archivos'
@@ -112,6 +162,7 @@ class Command(BaseCommand):
         one_cycle = bool(options.get("one_cycle"))
         logger.info("🚀 LOADER DAEMON INICIADO (Ciclo de 5 minutos)" if not one_cycle
                     else "🚀 LOADER: un solo ciclo")
+        check_image_cdn_base()
         
         session = self.get_session()
         
@@ -513,28 +564,8 @@ class Command(BaseCommand):
 
                 products.append(product_row)
 
-                # 3b. Product images (de gallery)
-                gallery = d.get("gallery") or []
-                if isinstance(gallery, list):
-                    cdn = "https://cdn.example.com/"
-                    for pos, img_obj in enumerate(gallery):
-                        if not isinstance(img_obj, dict):
-                            continue
-                        raw = img_obj.get("urlS3") or img_obj.get("url")
-                        if not raw:
-                            continue
-                        if raw.startswith("http://") or raw.startswith("https://"):
-                            url_full = raw
-                        else:
-                            url_full = cdn + raw.lstrip("/")
-                        product_images_rows.append({
-                            "product_id": pid,
-                            "url": url_full,
-                            "position": pos,
-                            "is_main": bool(img_obj.get("main")) or pos == 0,
-                            "external_id": img_obj.get("id"),
-                            "created_at": now,
-                        })
+                # 3b. Product images (de gallery; rutas relativas → IMAGE_CDN_BASE)
+                product_images_rows.extend(_gallery_image_rows(pid, d.get("gallery") or [], now))
                 
                 # 4. Stock Log
                 if wh_id:

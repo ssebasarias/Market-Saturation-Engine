@@ -51,6 +51,10 @@ from pathlib import Path
 import numpy as np
 
 REPO = Path(__file__).resolve().parents[1]
+if str(REPO) not in sys.path:
+    sys.path.insert(0, str(REPO))
+from saturation_engine.services.image_urls import resolve_image_url  # noqa: E402  (H-216: base del CDN)
+
 OUT_DIR = REPO / "docs" / "evidencia" / "similarity-study"
 CACHE_DIR = OUT_DIR / "cache"
 
@@ -250,7 +254,7 @@ def load_snapshot(args) -> dict:
         "sale": np.array([float(r[2]) if r[2] is not None else np.nan for r in rows]),
         "sugg": np.array([float(r[3]) if r[3] is not None else np.nan for r in rows]),
         "sup": np.array([int(r[4]) if r[4] is not None else -1 for r in rows], dtype=np.int64),
-        "url": [r[5] or "" for r in rows],
+        "url": [resolve_image_url(r[5]) or "" for r in rows],
         "cats": [sorted({norm_cat(c.get("name")) for c in (r[6] or []) if isinstance(c, dict) and c.get("name")})
                  for r in rows],
     }
@@ -283,7 +287,7 @@ def load_snapshot(args) -> dict:
             has_txt[i] = True
             txt_html[i] = bool(h)
     cur.execute("SELECT product_id, url, is_main FROM product_images")
-    gallery = [(index[int(p)], u or "", bool(m)) for p, u, m in cur.fetchall() if int(p) in index]
+    gallery = [(index[int(p)], resolve_image_url(u) or "", bool(m)) for p, u, m in cur.fetchall() if int(p) in index]
     conn.close()
     D.update(vis=vis, has_vis=has_vis, img=img, img_pidx=img_pidx, txt=txt, has_txt=has_txt,
              txt_html=txt_html, gallery=gallery)

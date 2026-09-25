@@ -138,25 +138,29 @@ def test_resolve_relative_path_prefixes_cdn():
     )
 
 
-def test_resolve_quotes_raw_s3_keys():
+def test_encode_quotes_raw_s3_keys():
+    # The fully encoded S3 key is the fallback spelling of image_url_candidates (H-220).
     raw = CDN + "colombia/products/852384/1715359013PAÑUELERA (2).jpg"
     assert (
-        ih.resolve_image_url(raw, cdn_base=CDN)
+        ih.encode_image_url(raw, cdn_base=CDN)
         == CDN + "colombia/products/852384/1715359013PA%C3%91UELERA%20%282%29.jpg"
     )
     # '%', '#', '?' and brackets are literal characters of the S3 key
     raw = CDN + "p/1/100% original #cbd?.jpg"
-    assert ih.resolve_image_url(raw, cdn_base=CDN) == CDN + "p/1/100%25%20original%20%23cbd%3F.jpg"
+    assert ih.encode_image_url(raw, cdn_base=CDN) == CDN + "p/1/100%25%20original%20%23cbd%3F.jpg"
     raw = CDN + "p/1/x-F[1].jpg"
-    assert ih.resolve_image_url(raw, cdn_base=CDN) == CDN + "p/1/x-F%5B1%5D.jpg"
+    assert ih.encode_image_url(raw, cdn_base=CDN) == CDN + "p/1/x-F%5B1%5D.jpg"
+    # the stored spelling is tried first, the encoded key after a 4xx
+    assert ih.image_url_candidates(raw, cdn_base=CDN) == [raw, CDN + "p/1/x-F%5B1%5D.jpg"]
 
 
 def test_resolve_foreign_absolute_url_keeps_query_and_escapes():
     url = "https://other.example.com/img/a%20b.jpg?w=200"
     assert ih.resolve_image_url(url, cdn_base=CDN) == url
+    assert ih.image_url_candidates(url, cdn_base=CDN) == [url]
     assert (
-        ih.resolve_image_url("https://other.example.com/img/a b.jpg", cdn_base=CDN)
-        == "https://other.example.com/img/a%20b.jpg"
+        ih.image_url_candidates("https://other.example.com/img/a b.jpg", cdn_base=CDN)
+        == ["https://other.example.com/img/a%20b.jpg"]
     )
 
 

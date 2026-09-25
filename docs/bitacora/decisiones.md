@@ -1268,3 +1268,39 @@ Formato: **ID · Fecha · Título** → Contexto / Opciones / Decisión / Eviden
   ganador muestra «1 proveedor (2 cuentas)» cuando hay más cuentas que identidades (cambio de 5 líneas en
   `WinnersV2.jsx`; `vite build` y `npm test` sin fallos).
 - **Estado:** implementada en `feat/supplier-identity` (sin fusionar).
+## D-184 · 2026-09-25 · URLs de imagen: se resuelven al leer con una sola función y el loader usa `IMAGE_CDN_BASE`; corregir las filas guardadas queda para el dueño
+- **Contexto:** H-216. Unas 32,000 filas de `product_images` llevan el dominio de relleno `cdn.example.com`, lo que
+  bloquea los hashes y el vectorizador de hoy. El clasificador denegó el UPDATE masivo (cronología, 10:08), así que
+  el arreglo tenía que hacerse en código. Además, la regla «ruta relativa → CDN» estaba copiada en cuatro sitios
+  (API v2, juez, hashes, informe del scorer), cada uno con su propio valor por defecto.
+- **Decisión:**
+  1. `saturation_engine/services/image_urls.py` es la **única** regla para leer `product_images.url` y
+     `products.url_image_s3`. `resolve_image_url(url)` sustituye el prefijo de relleno (`https://`, `http://` o
+     `//cdn.example.com/`) por la base, prefija las rutas relativas, deja intactas las URLs absolutas de otros
+     dominios y no toca la codificación (H-220: `%20` sigue igual). `image_url_candidates(url)` devuelve lo que
+     prueba un descargador, en orden: primero la URL guardada tal cual (solo se codifica lo que no puede ir en una
+     URL, respetando los `%XX`) y, tras un 4xx, la clave S3 codificada entera (`#`, `?`, `%`, `+`…). La base sale del
+     entorno (`IMAGE_CDN_BASE`), después de `settings.IMAGE_CDN_BASE` y, si no hay ninguna, del CloudFront de Dropi.
+     Una base de relleno nunca se usa (WARNING).
+  2. Lectores que la usan: `compute_image_hashes` (agrupa por la URL resuelta y prueba las formas en orden,
+     `ImageFetcher.fetch_first`), `image_hashing` (la reexporta, sin copia propia), el descargador del vectorizador,
+     la API v2 (`views/v2/common.resolve_image`: foto principal y galería de tarjetas, detalle de clúster, cola de
+     revisión), `scripts/export_review_pairs.py` (a través de la API y de `claude_labels.url_variants`), el juez
+     (`pair_judge.resolve_image_url` y `download_image`), las vistas v1 (`client_safe`, `cluster_audit` y la
+     anotación del eval, `cluster_service`, `gold_mine_service`), `eval_annotation_io`, los informes de duplicados,
+     `scripts/cluster_scorer_report.py`, `scripts/similarity_study.py` y el registro de decisiones del
+     clusterizador v1.
+  3. Loader: `IMAGE_CDN` sale de `IMAGE_CDN_BASE` y el relleno queda solo como último recurso. Al arrancar, el loader
+     registra qué base usa y avisa con un WARNING si es el relleno.
+  4. Las filas ya guardadas no se tocan. **Acción del dueño**, cuando lo decida (el sistema funciona igual antes y
+     después, porque los lectores ya resuelven el relleno):
+     `UPDATE product_images SET url = replace(url, 'https://cdn.example.com/', 'https://d39ru7awumhhs2.cloudfront.net/') WHERE url LIKE 'https://cdn.example.com/%';`
+- **Por qué al leer y no solo en el loader:** las filas ya escritas (y las de cualquier copia futura del loader
+  público) seguirían rotas. Resolver al leer las arregla sin tocar la BD, y la función compartida elimina las
+  copias de la regla que divergían.
+- **Consecuencias operativas:** el loader en marcha (lanzado desde el checkout principal) sigue escribiendo el
+  relleno hasta que se fusione esta rama y se reinicie; eso no afecta a los lectores. `compute_image_hashes
+  --only-missing --retry-errors` reintenta primero los 403 reales antiguos (orden `is_main DESC, id`): para las filas
+  de hoy conviene `--only-missing` y, después, `--retry-errors` (los 9,004 errores de DNS de hoy).
+- **Estado:** implementada en `fix/image-cdn-placeholder` (agente-cdn), pendiente de fusión por el orquestador.
+  Evidencia: `docs/evidencia/2026-09-25-image-cdn.md`.

@@ -5,6 +5,7 @@ Lógica de negocio para la vista Gold Mine
 """
 from django.db.models import Q
 from ..models import UniqueProductCluster
+from .image_urls import resolve_image_url
 
 
 class GoldMineService:
@@ -141,7 +142,7 @@ class GoldMineService:
                 'id': product.product_id,
                 'title': product.title,
                 'price': product.sale_price,
-                'image': product.url_image_s3,
+                'image': resolve_image_url(product.url_image_s3),
                 'similarity': f"{int((1 - dist_map.get(product.product_id, 1))*100)}%",
                 'competitors': cluster_info.total_competitors if cluster_info else 1,
                 'supplier': product.supplier.store_name if product.supplier else 'Desconocido',

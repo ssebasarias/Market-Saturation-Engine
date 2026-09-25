@@ -46,8 +46,9 @@ dos niveles FAMILY ⊇ PRODUCT; todo umbral calibrado con datos; incertidumbre e
 
 | Componente | Código | Comando(s) | Escribe | Documento · evidencia |
 |---|---|---|---|---|
-| Carga (v1, sin cambios) | `workers/loader.py`, `workers/loader_components/` | `unified_product_winner --stage loader [--one-cycle]` | `products`, `suppliers`, `warehouses`, `product_images`, `product_stock_log` | [data-flow.md](data-flow.md) §2.2 (v1) |
-| Vectorizer (v1, sin cambios) | `workers/vectorizer.py` | `unified_product_winner --stage vectorizer [--one-cycle]` | `product_embeddings` (SigLIP), `image_embeddings`, `product_text_embeddings` | [data-flow.md](data-flow.md) §2.3 (v1) |
+| Carga (v1; galería con `IMAGE_CDN_BASE`, H-216) | `workers/loader.py`, `workers/loader_components/` | `unified_product_winner --stage loader [--one-cycle]` | `products`, `suppliers`, `warehouses`, `product_images`, `product_stock_log` | [data-flow.md](data-flow.md) §2.2 (v1), D-184 |
+| URLs de imagen | `services/image_urls.py` | biblioteca: la usan hashes, vectorizer, API v2, juez, exportaciones e informes | — | D-184, H-216, H-220 |
+| Vectorizer (v1; descarga con `image_urls`) | `workers/vectorizer.py` | `unified_product_winner --stage vectorizer [--one-cycle]` | `product_embeddings` (SigLIP), `image_embeddings`, `product_text_embeddings` | [data-flow.md](data-flow.md) §2.3 (v1) |
 | Importación del dataset | `scripts/import_droptools_dataset.sh` | `DST_DB=mse_dev bash scripts/import_droptools_dataset.sh` | tablas crudas + embeddings (no clústeres) | [salida](evidencia/2026-09-24-import-droptools.txt), D-004, D-006 |
 | Higiene | `services/text_normalizer.py`, `physical_normalizer.py`, `listing_filter.py`, `saturation_metrics.py` | `normalize_products` | columnas derivadas de `products` | [hygiene.md](hygiene.md) · [evidencia](evidencia/2026-09-24-higiene.md) |
 | Hashes de imagen | `services/image_hashing.py`, `image_duplicates.py` | `compute_image_hashes`, `image_duplicates_report` | `image_hashes` | [image-hashes.md](image-hashes.md) · [evidencia](evidencia/2026-09-24-image-hashes.md) |

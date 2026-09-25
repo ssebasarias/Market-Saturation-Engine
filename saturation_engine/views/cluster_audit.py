@@ -17,6 +17,7 @@ from saturation_engine.models import (
     UniqueProductCluster,
 )
 from saturation_engine._compat.permissions import IsAdminRole
+from saturation_engine.services.image_urls import resolve_image_url
 from ..services.cluster_service import ClusterService
 
 
@@ -30,7 +31,7 @@ def _product_payload(product, cluster=None):
     return {
         "id": product.product_id,
         "title": product.title or "",
-        "image": product.url_image_s3 or "",
+        "image": resolve_image_url(product.url_image_s3) or "",
         "price": float(product.sale_price) if product.sale_price is not None else None,
         "suggested_price": float(product.suggested_price) if product.suggested_price is not None else None,
         "supplier": supplier_name,

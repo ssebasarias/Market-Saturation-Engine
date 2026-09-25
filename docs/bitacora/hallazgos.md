@@ -1162,6 +1162,31 @@ Tamaño máximo de clúster según el método (T12):
 ## H-215 · 2026-09-25 · La búsqueda «simple» de Dropi es por frase casi exacta y no sirve como censo de un concepto
 - Sonda con sesión real (`docs/evidencia/2026-09-25-sonda-dropi.md`): 0–4 tarjetas por consulta; 4 de 9 consultas de títulos que existían en mayo/junio devolvieron 0. Coincide con S = 1 en los candidatos consultados, pero no puede medir cuántos proveedores venden «el mismo producto» con otro título.
 - La verificación externa de D-009 se hace con el censo del catálogo más el emparejamiento visual, no con la búsqueda por título. La sonda queda como comprobación puntual (¿sigue listado?, ¿mismo proveedor?).
+
+<!-- agente-cdn: H-216 (ID reservado por el orquestador-día). Evidencia: docs/evidencia/2026-09-25-image-cdn.md -->
+## H-216 · 2026-09-25 · El loader público guardó la galería con el dominio de relleno `cdn.example.com`: el 100 % de las descargas de hashes (y del vectorizador) falla (Alto; resuelto en código al leer, D-184; las filas quedan para el dueño)
+- **Qué pasó.** `saturation_engine/workers/loader.py`, copia pública del loader de DropTools, fijaba
+  `IMAGE_CDN = "https://cdn.example.com/"` (línea 77) y `cdn = "https://cdn.example.com/"` (línea 519) en vez de
+  leer `IMAGE_CDN_BASE`. El scraper emite `gallery[].urlS3` relativo (`colombia/products/<id>/<archivo>`), así que
+  cada fila nueva de `product_images` quedó como `https://cdn.example.com/colombia/products/<id>/<archivo>`.
+  `products.url_image_s3` no se vio afectada: sale de `image_url`, que ya viene absoluta (CloudFront) en el JSONL.
+- **Desde cuándo.** Primer archivo afectado: `raw_products_20260925_123336_20260925_123805.jsonl.gz` (pasada de
+  validación), cargado a las **07:38**; después, toda la pasada `deep` del catálogo. Hasta hoy `product_images`
+  venía de la importación de DropTools (D-004, D-006) con el CDN real, y el loader de MSE no había escrito galerías
+  a escala: por eso no se había visto (la diferencia de CDN ya estaba anotada en
+  `docs/evidencia/2026-09-24-droptools-login-scraper.md`).
+- **Cuántas filas** (`mse_dev`, 10:26, y siguen creciendo mientras el loader corra con el código viejo):
+  **31,925** filas de 31,808 productos: 29,906 creadas hoy y **2,019 de mayo/junio cuya URL buena sobrescribió** el
+  upsert `ON CONFLICT (product_id, position) DO UPDATE SET url`. 13,417 traen espacios literales y 38 `#`, `?`,
+  `+` o `%`; ninguna viene ya codificada.
+- **Efecto.** `compute_image_hashes --only-missing` (09:32–10:03, `raw_data/logs/hashes-20260925.log`): 0 OK de
+  9,004 (`client_error:ClientConnectorDNSError`). El vectorizador lee `product_images.url` y habría fallado igual.
+  La API devolvía galerías con enlaces rotos y repetía la foto principal (el mismo archivo con dos dominios no se
+  deduplicaba).
+- **Arreglo** (D-184): una sola función para leer las URLs (`services/image_urls.py`) en todos los lectores y el
+  loader con `IMAGE_CDN_BASE` más un WARNING al arrancar. Verificado: 300/300 descargas OK sobre filas de hoy con el
+  relleno y `curl -I` 200 en dos URLs resueltas.
+
 <!-- agente-calibracion: H-240 … H-249 (calibración con las 600 etiquetas CLAUDE, rama feat/calibracion-etiquetas). Evidencia: docs/evidencia/2026-09-25-calibracion-etiquetas.md -->
 
 ## H-240 · 2026-09-25 · [Calibración] `TITLE_EXACT` acepta títulos plantilla y modelos distintos: 12 de 35 pares etiquetados son DIFFERENT

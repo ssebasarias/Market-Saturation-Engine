@@ -19,7 +19,6 @@
 from __future__ import annotations
 
 import json
-import os
 import unicodedata
 from collections.abc import Iterable
 
@@ -28,6 +27,7 @@ from django.db.models import Count, Max
 
 from saturation_engine.models import ClusterMembershipV2, ClusterV2, WinnerV2
 from saturation_engine.services import build_registry
+from saturation_engine.services.image_urls import resolve_image_url
 from saturation_engine.services.saturation_metrics import (
     COMPETITION_TIER_CUTPOINTS,
     NO_COMPETITION_TIER,
@@ -36,7 +36,6 @@ from saturation_engine.services.saturation_metrics import (
 )
 
 DEMO_BUILD = "demo"
-IMAGE_CDN = os.environ.get("IMAGE_CDN_BASE", "https://d39ru7awumhhs2.cloudfront.net/")
 
 #: Tier codes in ascending order of competition.
 TIER_ORDER: tuple[str, ...] = (
@@ -392,7 +391,11 @@ def tier_supplier_range(tier: str) -> tuple[int | None, int | None]:
 # Products
 # ──────────────────────────────────────────────────────────────────────────────
 def resolve_image(url_image_s3: str | None, gallery_json=None) -> str | None:
-    """Main image URL: ``url_image_s3`` or ``raw_data.gallery[0].urlS3`` on the CDN."""
+    """Main image URL: ``url_image_s3`` or ``raw_data.gallery[0].urlS3`` on the CDN.
+
+    Every image URL of the API goes through :func:`image_urls.resolve_image_url` (H-216): relative paths and
+    the loader's placeholder domain ``cdn.example.com`` get ``IMAGE_CDN_BASE``; the encoding is kept (H-220).
+    """
     raw = (url_image_s3 or "").strip()
     if not raw:
         gallery = jsonish(gallery_json)
@@ -401,11 +404,7 @@ def resolve_image(url_image_s3: str | None, gallery_json=None) -> str | None:
                 if isinstance(g, dict) and (g.get("urlS3") or g.get("url")):
                     raw = str(g.get("urlS3") or g.get("url")).strip()
                     break
-    if not raw:
-        return None
-    if raw.startswith(("http://", "https://")):
-        return raw
-    return IMAGE_CDN + raw.lstrip("/")
+    return resolve_image_url(raw)
 
 
 def _gallery_urls(pids: list[int], per_product: int) -> dict[int, list[str]]:

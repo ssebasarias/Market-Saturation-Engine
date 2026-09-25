@@ -21,6 +21,7 @@ from django.db import connection
 
 from saturation_engine.services import image_duplicates as dup
 from saturation_engine.services.image_hashing import hex_to_int64
+from saturation_engine.services.image_urls import resolve_image_url
 
 _tokens = dup.title_tokens
 
@@ -215,7 +216,7 @@ class Command(BaseCommand):
             img_ids = list({i for h in hits + free for i in (h.image_a, h.image_b)} | set(generic))
             if img_ids:
                 cur.execute("SELECT id, url FROM product_images WHERE id = ANY(%s)", [img_ids])
-                urls = dict(cur.fetchall())
+                urls = {i: resolve_image_url(u) or "" for i, u in cur.fetchall()}  # H-216
         tok = {p: _tokens(t) for p, t in titles.items()}
 
         by_h = defaultdict(list)

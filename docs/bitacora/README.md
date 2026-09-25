@@ -51,6 +51,7 @@ estaban en D-012 (H-145).
 | agente-etiquetas (fuente `CLAUDE` en `pair_labels`, lotes para el anotador) † | H-220…H-229 | D-190…D-199 | [etiquetas-claude.md](../etiquetas-claude.md) |
 | orquestador-día (sesión diurna 2026-09-25: scraping, etiquetas, validación) † | H-210…H-219 | D-180…D-189 | [informe-dia-2026-09-25.md](informe-dia-2026-09-25.md) |
 | agente-scraper-profundo (modo `deep` del scraper, repo DropTools) † | H-230…H-239 | D-020…D-029 | [evidencia](../evidencia/2026-09-25-scraper-deep.md) |
+| agente-cdn † (URLs de imagen con el dominio de relleno del loader; IDs cedidos del rango del orquestador-día) | H-216 | D-184 | [evidencia](../evidencia/2026-09-25-image-cdn.md) |
 | agente-calibracion (calibración con las 600 etiquetas CLAUDE: precisión por regla, `ps2`, `bands-v2`, proveedores duplicados) † | H-240…H-249 | D-210…D-219 | [evidencia](../evidencia/2026-09-25-calibracion-etiquetas.md) |
 | agente-proveedores (identidad de proveedor `sg-v1` materializada, conteo de identidades en clústeres y ganadores, `bands-v2vt`) † | H-250…H-259 | D-220…D-229 | [supplier-identity.md](../supplier-identity.md), [evidencia](../evidencia/2026-09-25-supplier-identity.md) |
 | **libres** | **H-155…H-159, H-177…H-179, H-260 en adelante** | **D-090…D-099, D-135…D-139, D-166…D-169, D-230 en adelante** | — |

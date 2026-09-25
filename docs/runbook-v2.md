@@ -50,7 +50,7 @@ lo que trae `.env.example`, el v2 necesita estas variables (`.env.example` todav
 | `POSTGRES_PORT` | `5434` | el mismo puerto, para Django y los scripts |
 | `POSTGRES_DB` | `mse_dev` | BD de desarrollo con los 26k (D-006); `mse_db` guarda el seed de 3k |
 | `POSTGRES_PASSWORD` | la de `docker-compose.yml` (`mse_secret`) | `.env.example` trae `change_me` |
-| `IMAGE_CDN_BASE` | `https://d39ru7awumhhs2.cloudfront.net/` | CDN real de las imágenes (D-005) |
+| `IMAGE_CDN_BASE` | `https://d39ru7awumhhs2.cloudfront.net/` | CDN real de las imágenes (D-005). El loader lo usa para `product_images.url`: sin él guarda el relleno `cdn.example.com` y avisa al arrancar (H-216). Los lectores lo usan vía `services/image_urls.py` (D-184) |
 | `OLLAMA_BASE_URL` | `http://localhost:11434` | juez y concepto |
 | `DEMO_OPEN_API` | `1` **solo en local** | abre la API v2 sin login; nunca en una red compartida (H-137) |
 | `DJANGO_DEBUG` | `1` en local | — |
@@ -330,7 +330,8 @@ py manage.py publish_build --build cv2.1
 | `embed_titles` no avanza con bge-m3 | la GPU está ocupada por un LLM | se detiene sin error dejando MiniLM escrito; repetir `embed_titles --only-missing` con la GPU libre | H-100, D-108 |
 | El loader falla con `duplicate key value … product_images_pkey` | `product_images_id_seq` quedó en 1 tras la importación con `\copy` | `SELECT setval('product_images_id_seq', (SELECT max(id) FROM product_images));` | H-087 |
 | `migrate` falla con `duplicate key … django_migrations … id=1` | `django_migrations_id_seq` desincronizada (BD creada con `pg_dump -s` + filas copiadas) | `SELECT setval('django_migrations_id_seq', (SELECT max(id) FROM django_migrations));` y repetir `migrate` | H-087 |
-| `compute_image_hashes` reporta `http_403` | la clave ya no existe en S3 (1,544 imágenes) o tiene `#`/`%` sin codificar | las primeras no tienen arreglo; las segundas ya se codifican (`resolve_image_url`) | H-080, H-081 |
+| `compute_image_hashes` reporta `http_403` | la clave ya no existe en S3 (1,544 imágenes) o tiene `#`/`%` sin codificar | las primeras no tienen arreglo; para las segundas se prueba la URL guardada y, tras el 4xx, la clave codificada entera (`image_url_candidates`) | H-080, H-081, H-220 |
+| `compute_image_hashes` o el vectorizador fallan el 100 % con `ClientConnectorDNSError`; `product_images.url` empieza por `https://cdn.example.com/` | el loader corrió sin `IMAGE_CDN_BASE` y guardó el dominio de relleno (el log de arranque del loader lo avisa con un WARNING) | los lectores ya lo resuelven al leer (`services/image_urls.py`); definir `IMAGE_CDN_BASE` en `.env` y reiniciar el loader. Corregir las filas es decisión del dueño: sentencia exacta en D-184 | H-216, D-184 |
 | El POST de etiquetas devuelve 403 con sesión de Django | faltaba `X-CSRFToken` / origen de Vite no confiable | corregido; si sirve la UI desde otro origen, añádalo a `CSRF_TRUSTED_ORIGINS` | H-134, D-122 |
 | El POST de etiquetas devuelve 415 | se envió un formulario en vez de JSON | enviar `Content-Type: application/json` | H-122 |
 | La UI muestra el build `demo` | no hay otro build de clústeres | correr los pasos 6–8 de §2.3 o pasar `?build=` | D-111, D-119 |

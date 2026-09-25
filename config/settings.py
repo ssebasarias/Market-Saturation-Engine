@@ -116,3 +116,7 @@ USE_TZ = True
 
 STATIC_URL = "static/"
 DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
+
+# Base del CDN de imágenes (rutas relativas y dominio de relleno cdn.example.com de product_images.url, H-216).
+# Vacío → saturation_engine.services.image_urls.DEFAULT_IMAGE_CDN_BASE. El entorno manda sobre este valor.
+IMAGE_CDN_BASE = os.environ.get("IMAGE_CDN_BASE", "").strip()

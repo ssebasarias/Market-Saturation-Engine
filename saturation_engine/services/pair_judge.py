@@ -55,6 +55,7 @@ from typing import Any, Callable, Iterable
 import requests
 
 from saturation_engine.services import ollama_llm
+from saturation_engine.services.image_urls import image_url_candidates, resolve_image_url  # noqa: F401 (API: pj.resolve_image_url)
 from saturation_engine.services.ollama_llm import LLMResult
 
 log = logging.getLogger(__name__)
@@ -71,7 +72,6 @@ MAX_LISTWISE = 8
 
 DEFAULT_TEXT_MODEL = os.getenv("JUDGE_TEXT_MODEL", "qwen3:8b")
 DEFAULT_VISION_MODEL = os.getenv("JUDGE_VISION_MODEL", "qwen2.5vl:7b")
-IMAGE_CDN_BASE = os.getenv("IMAGE_CDN_BASE", "https://d39ru7awumhhs2.cloudfront.net/")
 DESCRIPTION_MAX_CHARS = 400
 PRICE_RATIO_SUSPICIOUS = 3.0
 IMAGE_MAX_SIDE = 512
@@ -136,16 +136,6 @@ def _strip_accents(s: str) -> str:
 # =========================================================================== #
 # Vista de una publicación
 # =========================================================================== #
-def resolve_image_url(raw: str | None) -> str | None:
-    """URL absoluta de imagen (las relativas cuelgan del CDN de Dropi)."""
-    if not raw or not isinstance(raw, str) or not raw.strip():
-        return None
-    raw = raw.strip()
-    if raw.startswith(("http://", "https://")):
-        return raw
-    return IMAGE_CDN_BASE.rstrip("/") + "/" + raw.lstrip("/")
-
-
 def _num(value: Any) -> float | None:
     if value is None or value == "":
         return None
@@ -855,20 +845,25 @@ def prepare_image(data: bytes, max_side: int = IMAGE_MAX_SIDE, quality: int = 85
 
 
 def download_image(url: str, timeout: float = 20.0, retries: int = 2) -> bytes:
+    """Baja ``url`` probando sus formas en orden (``image_url_candidates``: la guardada tal cual y la clave S3
+    codificada entera, H-220; dominio de relleno → ``IMAGE_CDN_BASE``, H-216). Un 4xx pasa a la siguiente forma."""
     last = ""
-    for attempt in range(retries + 1):
-        if attempt:
-            time.sleep(1.0 * attempt)
-        try:
-            resp = requests.get(url, timeout=timeout, headers={"User-Agent": "mse-pair-judge/1.0"})
-        except requests.RequestException as exc:
-            last = f"{type(exc).__name__}: {exc}"
-            continue
-        if resp.status_code == 200 and resp.content:
-            return resp.content
-        last = f"HTTP {resp.status_code}"
-        if resp.status_code < 500 and resp.status_code != 429:
-            break
+    for fetch_url in image_url_candidates(url) or [url]:
+        for attempt in range(retries + 1):
+            if attempt:
+                time.sleep(1.0 * attempt)
+            try:
+                resp = requests.get(fetch_url, timeout=timeout, headers={"User-Agent": "mse-pair-judge/1.0"})
+            except requests.RequestException as exc:
+                last = f"{type(exc).__name__}: {exc}"
+                continue
+            if resp.status_code == 200 and resp.content:
+                return resp.content
+            last = f"HTTP {resp.status_code}"
+            if resp.status_code < 500 and resp.status_code != 429:
+                break
+        if not last.startswith("HTTP 4") or last == "HTTP 429":
+            break  # red o 5xx: otra forma de la misma URL no lo arregla
     raise ImageUnavailable(f"descarga fallida {url}: {last}")
 
 

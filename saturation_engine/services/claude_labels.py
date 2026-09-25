@@ -196,15 +196,12 @@ def _default_session_factory():
 
 def url_variants(url: str) -> list[str]:
     """URLs a probar, en orden: la guardada tal cual (como la pide el navegador de la UI; ``%20`` ya
-    codificado sigue valiendo) y la clave S3 codificada entera (``image_hashing.resolve_image_url``:
-    espacios, ``#``, ``%`` literales). En ``mse_dev`` hay claves de los dos tipos (H-220)."""
-    from saturation_engine.services.image_hashing import resolve_image_url
+    codificado sigue valiendo) y la clave S3 codificada entera (espacios, ``#``, ``%`` literales). En
+    ``mse_dev`` hay claves de los dos tipos (H-220). El dominio de relleno ``cdn.example.com`` y las rutas
+    relativas cuelgan de ``IMAGE_CDN_BASE`` (H-216): :func:`image_urls.image_url_candidates`."""
+    from saturation_engine.services.image_urls import image_url_candidates
 
-    out = [url]
-    quoted = resolve_image_url(url)
-    if quoted and quoted not in out:
-        out.append(quoted)
-    return out
+    return image_url_candidates(url) or ([url] if url else [])
 
 
 def fetch_image(url: str, dest: Path, session, *, max_side: int = IMAGE_MAX_SIDE, quality: int = JPEG_QUALITY,
