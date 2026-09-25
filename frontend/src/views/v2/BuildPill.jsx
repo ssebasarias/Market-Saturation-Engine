@@ -15,7 +15,7 @@ export default function BuildPill() {
   if (!badge) return null
   return (
     <span className={`nav-pill v2-build-pill ${badge.tone}`} title={badge.title}>
-      <Layers size={12} style={{ verticalAlign: '-2px', marginRight: 5 }} />build <b>{b.current.build_version}</b> · {badge.label}
+      <Layers size={12} style={{ verticalAlign: '-2px', marginRight: 5 }} /><span className="v2-pill-word">build </span><b>{b.current.build_version}</b> · {badge.label}
     </span>
   )
 }
