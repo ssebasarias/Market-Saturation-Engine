@@ -48,7 +48,8 @@ cd frontend && npm run dev           # UI en http://localhost:5174 (proxy /api �
    producen otras ramas. Se leen con SQL crudo tras comprobar `to_regclass(...)` y las columnas en
    `information_schema` en **cada** petición (aparecen mientras el servidor corre). Si faltan, los campos salen
    `null`/vacíos y un bloque `available` lo dice (D-112).
-3. **Solo lectura, salvo etiquetas.** El único POST crea/actualiza `PairLabel` con `source=HUMAN`.
+3. **Solo lectura, salvo etiquetas.** El único POST crea/actualiza `PairLabel` con `source=HUMAN`. Las etiquetas
+   de Claude (`source=CLAUDE`) no entran por la API sino por `scripts/import_claude_labels.py`.
 4. **Permisos:** `IsAdminRole` en todo `/api/v2/` (superficie del dueño; `DEMO_OPEN_API=1` la abre en local) (D-110).
    Con una sesión de Django (p. ej. tras entrar a `/admin`) DRF exige CSRF: la UI envía `X-CSRFToken` (cookie
    `csrftoken`) y `CSRF_TRUSTED_ORIGINS` incluye los orígenes de Vite 5173/5174 (H-134).
@@ -60,7 +61,7 @@ cd frontend && npm run dev           # UI en http://localhost:5174 (proxy /api �
 
 | Método y ruta | Qué devuelve |
 |---|---|
-| `GET /api/v2/overview/` | Conteos: listados y vendibles, proveedores, clústeres por nivel, distribución de tiers (nivel PRODUCT), `winners` (`total` y `by_status` = clústeres puntuados; `candidates` y `candidates_by_status` = ganadores), `build` (el build mostrado y su estado, ver abajo), `published_build`, `builds` (cada uno con `status`, `has_winners`, `published_at`), dominios (`n_winners` = candidatos), cobertura de concepto, pares candidatos, juicios, etiquetas |
+| `GET /api/v2/overview/` | Conteos: listados y vendibles, proveedores, clústeres por nivel, distribución de tiers (nivel PRODUCT), `winners` (`total` y `by_status` = clústeres puntuados; `candidates` y `candidates_by_status` = ganadores), `build` (el build mostrado y su estado, ver abajo), `published_build`, `builds` (cada uno con `status`, `has_winners`, `published_at`), dominios (`n_winners` = candidatos), cobertura de concepto, pares candidatos, juicios, etiquetas (`labels = {total, human, claude}`: todas las filas de `pair_labels` y las de cada fuente de confianza, D-190) |
 | `GET /api/v2/builds/` | El build por defecto (`current`), el publicado (`published`) y todos los builds con su estado; barato (≈ 40 ms), lo lee la cabecera de la UI |
 | `GET /api/v2/winners/` | Tarjetas de ganadores (paginadas) |
 | `GET /api/v2/clusters/{id}/` | Detalle de un clúster PRODUCT o FAMILY con miembros, padre/hijos, ganador y evidencia |
@@ -155,8 +156,11 @@ ya tiene en cola; los etiquetados los excluye el servidor, H-195); `vmin`/`vmax`
 | `random` | cualquier par candidato entre proveedores distintos | aleatorio (`TABLESAMPLE` + respaldo) |
 | sin `candidate_pairs`, o la tabla está vacía | pares con `title_core` idéntico entre proveedores (`winners` conserva los pares internos) | `fallback: true` y `note` |
 
-Siempre se excluyen pares con etiqueta humana, pares del mismo proveedor y listados no vendibles. Cada par trae los
+Siempre se excluyen pares con etiqueta humana, pares del mismo proveedor y listados no vendibles. Los pares con
+etiqueta **solo de Claude** (`source = 'CLAUDE'`) **no** se excluyen: el dueño y el tester re-etiquetan una muestra
+para medir el acuerdo (D-192, [etiquetas-claude.md](etiquetas-claude.md)). Cada par trae los
 dos productos (título, precio, proveedor, imagen principal, galería ≤3, `title_core`), `signals`, `judgments`,
+`claude_label` (la etiqueta CLAUDE más reciente del par, `{label, notes, labeled_by, created_at}`, o `null`),
 `origin` (cola de la que salió) y `context` (clúster de cada lado, si comparten clúster, candidato involucrado:
 `winner_cluster_id`, `winner_cluster_title`, `winner_rank`, `winner_is_candidate`, y para `winners` la `band`,
 `judge_priority` y `fused` del par). La respuesta de `winners` añade `winners: {include_judged,
@@ -184,7 +188,15 @@ Cuerpo JSON (`Content-Type: application/json`; un formulario urlencoded/multipar
 
 ### `GET /api/v2/review/stats/`
 `total, human, by_label, by_source, by_labeled_by, by_origin, eval_ready (SAME+VARIANT+DIFFERENT), positives,
-negatives, last_labeled_at`.
+negatives, last_labeled_at` — las claves de arriba describen las etiquetas **HUMAN** (contrato de la UI, sin cambios).
+Además (D-192):
+
+- `claude`: filas con `source = 'CLAUDE'`;
+- `by_source_detail`: `{HUMAN: {...}, CLAUDE: {...}}`, cada uno con `total, by_label, by_labeled_by, by_origin,
+  eval_ready, positives, negatives, last_labeled_at`;
+- `human_vs_claude`: `{pairs_both, decisive_both, agree_binary, agree_exact}` sobre los pares con las dos fuentes
+  (la etiqueta más reciente de cada una; binario = SAME/VARIANT frente a DIFFERENT). El informe completo, con κ,
+  es `scripts/label_agreement_report.py`.
 
 ## Páginas (menú «v2»)
 
@@ -223,6 +235,8 @@ Robustez de la cola (H-195, `frontend/src/views/v2/reviewQueue.js`, probado con 
 ## Cómo las etiquetas alimentan el conjunto de evaluación
 
 Cada etiqueta es una fila de `pair_labels` (`source='HUMAN'`, `labeled_by`, `origin`, `notes` con `[origen=…]`).
+Las de Claude usan los mismos significados con `source='CLAUDE'` y cuentan igual en clustering, ganadores y scorer,
+salvo que un humano haya etiquetado el mismo par (gana la humana, D-191).
 
 | Etiqueta | Significado | Uso en evaluación |
 |---|---|---|

@@ -49,8 +49,9 @@ Fase 3 del plan v2 (`docs/bitacora/plan-v2.md`). Convierte los pares candidatos 
 | 10 | sin visual, título < 0.867, Jaccard < 0.5 y bge-m3 < 0.80 (D-069) | `REJECT` | `NO_VISUAL_LOW_TITLE` | — |
 | 11 | el resto | `GRAY` | `GRAY_VISUAL` / `GRAY_NO_VISUAL` | — |
 
-Etiquetas humanas (`pair_labels`, `source = HUMAN`, la más reciente): SAME/VARIANT ⇒ `ACCEPT`
-(`HUMAN`); DIFFERENT ⇒ `REJECT` con **veto**. Los pares etiquetados que la recuperación no produjo se
+Etiquetas de confianza (`pair_labels`, `source` HUMAN o CLAUDE; HUMAN gana si el par tiene las dos, y dentro de
+cada fuente la más reciente; UNSURE no decide, D-190/D-191): SAME/VARIANT ⇒ `ACCEPT`
+(`HUMAN`); DIFFERENT ⇒ `REJECT` con **veto**. Una etiqueta de Claude deja `band_source = 'CLAUDE'`. Los pares etiquetados que la recuperación no produjo se
 añaden con señales `NULL`.
 
 **Peso de arista** (D-062): una arista aceptada pesa `max(fused, piso)` con piso 0.88 (automáticas),
@@ -194,7 +195,7 @@ Reglas, juez y humanos conservan la precedencia: el scorer nunca cambia un ACCEP
   - Opciones `--scorer-version ps1` y `--no-scorer`.
 - **`pair_decisions`** tiene tres columnas nuevas, todas nulas por defecto (migración
   `0021_pair_decisions_scorer`, después de `0020_merge_0018_0019`):
-  - `band_source`: `RULES`, `HUMAN`, `JUDGE` o `SCORER`; NULL si el par sigue GRAY.
+  - `band_source`: `RULES`, `HUMAN`, `CLAUDE` (etiqueta de Claude, D-190), `JUDGE` o `SCORER`; NULL si el par sigue GRAY.
   - `p_same`: se guarda en todo par con puntuación, también en los que decidieron las reglas.
   - `scorer_version`.
 
