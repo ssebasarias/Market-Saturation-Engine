@@ -82,3 +82,12 @@ API: `GET /api/v2/overview/`, `/api/v2/winners/?status=VERIFIED&ordering=rank`, 
 - Evidencia: `docs/evidencia/2026-09-24-*.md` (auditoría, DropTools, importación, higiene, dataset, similitud, hashes, juez, concepto) y `docs/evidencia/2026-09-25-*.md` (recuperación, UI, clustering, ganadores, revisión de código, UI con datos reales).
 - Investigación: `docs/research/01-product-matching-sota.md`, `02-clustering-jerarquico-…md`, `03-clasificacion-…md`, `04-estadistica-de-saturacion-…md`.
 - Guías: `docs/hygiene.md`, `image-hashes.md`, `retrieval-v2.md`, `pair-judge.md`, `concept-v2.md`, `cluster-v2.md`, `winners-v2.md`, `ui-v2.md`, `architecture-v2.md`, `runbook-v2.md`.
+
+---
+
+## Actualización 04:40 (hora real)
+
+- **Decider v2 (scorer calibrado `ps1`)** fusionado: LightGBM pequeño + calibración isotónica sobre 4,901 etiquetas libres (pHash, título idéntico, mismo proveedor con categorías disjuntas, juez), validación por grupos de producto y **enmascaramiento** de las señales que definen cada etiqueta (sin eso la AUC sube a 0.999 por fuga, como en v1). Resultado: AUC 0.963 ± 0.010, ECE 0.014; con las bandas propuestas (aceptar p ≥ 0.90, rechazar p < 0.0038) la zona gris de `cv2.1` baja de 159,617 a 74,604 pares (−53 %) sin rechazar ningún "mismo" del juez. Evidencia: `docs/evidencia/2026-09-25-pair-scorer-v2.md`. Integración en clustering/ganadores (build `cv2.2`) en curso al cierre de esta actualización.
+- **Correcciones de UI/API tras QA con datos reales** (H-150…H-154): cola de revisión `winners` de 17 s a 0.12 s (índices parciales, `jit=off`, sin JIT en consultas cortas); la UI distingue **candidatos** (13,427) de clústeres (21,464); cola priorizada por rank sin fotos genéricas; ranking sin empates (`winner_score` wv2.2: p_low + margen + foto + listados + stock, en pasos de 1e-9; el antiguo #1 sin ningún par candidato baja al 1,269). Evidencia: `docs/evidencia/2026-09-25-ui-v2-fixes.md`, capturas `docs/evidencia/ui-v2/fix-*.png`.
+- **Concepto v2:** a las 04:26 había 2,767 fichas LLM + 775 propagadas por título sobre los 6,337 listados priorizados; la corrida sigue hasta ~06:50 y encadena canonicalización y propagación.
+- **Suite:** 740 tests en verde en `desarrollo`. Migraciones hasta `0020_merge_0018_0019`.
