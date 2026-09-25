@@ -385,3 +385,34 @@ Formato: **ID · Fecha · Título** → Contexto / Opciones / Decisión / Eviden
 - **Contexto:** benchmark del juez (H-090…H-099): con `pj-v1` los tres modelos se inclinan a "distinto" y nunca emiten UNSURE; gemma3:4b acepta el 65 % de los negativos duros en crudo; qwen3:8b solo confirma el 60–70 % de los pares con título idéntico. Para detectar ganadores, un "distinto" falso fragmenta el clúster y fabrica un ganador falso (H-018).
 - **Decisión:** (1) único juez de zona gris: `qwen3:8b` texto; gemma3:4b nunca decide un match; visión desactivada por defecto. (2) SAME/VARIANT ⇒ ACCEPT; DIFFERENT_MODEL con confianza ≥ 0.8 ⇒ REJECT; cualquier otro "distinto" ⇒ sigue GRAY (no rechaza, no verifica). (3) Presupuesto de juez esta noche ≤ 45 min, solo pares que tocan clústeres con ≤2 proveedores. (4) El agente-juez implementa y mide `pj-v2` (duda → UNSURE, conflicto concreto obligatorio, señales numéricas como dato); si cumple ≥90 % "mismo" en título idéntico y ≤10 % en negativos duros, pasa a ser el prompt por defecto.
 - **Estado:** vigente.
+
+## D-088 · 2026-09-25 · `pj-v2` implementado y medido: mejora el recall, pero no cumple el objetivo
+- **Contexto:** D-083 y D-015 §4. Objetivo: con qwen3:8b en texto, ≥ 90 % «mismo» en título idéntico entre proveedores y ≤ 10 % en negativos duros del mismo proveedor.
+- **Qué se hizo:**
+  - `PROMPT_VERSION` es configurable (`JUDGE_PROMPT_VERSION`); los textos de `pj-v1` quedaron idénticos, así que su caché sigue válida.
+  - `pj-v2` añade:
+    - la duda va a UNSURE;
+    - campo `conflicto` obligatorio para DIFFERENT_* (si no es concreto, el veredicto pasa a UNSURE);
+    - señales `pair_signals` como dato (coseno SigLIP, pHash mínimo, Jaccard de título);
+    - regla de coherencia ligera; sin `solo_variantes`.
+- **Resultado (65 pares):**
+  - título idéntico: 60 % → 70 % (✗);
+  - negativos duros: 5 % → 10 % (✓, en el límite);
+  - banda ≥ 0.95: 20 % → 40 %;
+  - UNSURE: 0 → 2;
+  - cómputo: 11.77 → 12.57 s/par.
+- **Por qué no alcanza:** qwen3:8b declara DIFFERENT_MODEL con «conflictos» no concretos. En 4 de los 6 fallos de título idéntico cita datos de una sola publicación («X vs desconocido») o campos genéricos.
+- **Evidencia:** `docs/evidencia/2026-09-24-judge-benchmark.md` §8b y §14; `results.csv` (config `text:qwen3:8b@pj-v2`).
+- **Estado:** implementado; no adoptado como versión por defecto.
+
+## D-089 · 2026-09-25 · La versión por defecto sigue siendo `pj-v1`; `pj-v2` solo si se pide explícitamente para recall (propuesta)
+- **Decisión:**
+  - `JUDGE_PROMPT_VERSION` queda en `pj-v1`, porque `pj-v2` no cumplió ambos objetivos (D-088).
+  - Para verificar candidatos a ganador, donde pesa el recall, se recomienda llamar a `judge_pair(..., prompt_version="pj-v2")`.
+  - Con ambas versiones rige D-015: un DIFFERENT_* solo rechaza con un conflicto concreto y confianza alta.
+- **Siguiente paso propuesto:**
+  - filtro determinista más estricto de conflictos: descartar «vs desconocido/no mencionado», nombres de campo, y peso/medidas;
+  - pocos ejemplos resueltos en el prompt (títulos idénticos → SAME);
+  - o un modelo más grande o `qwen3-vl:8b`;
+  - validar con la hoja de revisión humana.
+- **Estado:** vigente para el código (valor por defecto); el resto, propuesta.

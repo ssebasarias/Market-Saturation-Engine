@@ -86,5 +86,24 @@
     "n_new_calls": 39,
     "mean_power_w": 57.6,
     "power_samples": 317
+  },
+  {
+    "kind": "run",
+    "config": "text:qwen3:8b@pj-v2",
+    "argv": [
+      "scripts/judge_benchmark.py",
+      "run",
+      "--configs",
+      "text:qwen3:8b@pj-v2",
+      "--groups",
+      "titulo_identico_cross,mismo_prov_titulo_distinto,v095-100",
+      "--no-report"
+    ],
+    "started": "2026-09-25T01:07:11",
+    "elapsed_s": 1494.7,
+    "n_pairs": 65,
+    "n_new_calls": 65,
+    "mean_power_w": 62.1,
+    "power_samples": 721
   }
 ]

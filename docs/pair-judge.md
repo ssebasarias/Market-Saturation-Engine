@@ -86,6 +86,35 @@ otro modelo, otra capacidad o combo frente a suelto ⇒ `DIFFERENT_MODEL` (confi
 "distinto" en "igual" y "desconocido" no dispara nada. Se conserva `relation_raw`. Se desactiva con
 `JUDGE_CONSISTENCY_GUARD=0`. Su efecto medido (a favor y en contra) está en el reporte del benchmark §6–§7.
 
+## 4b. Versión `pj-v2` (D-083, D-088)
+
+Se elige con `judge_pair(..., prompt_version="pj-v2")` o con `JUDGE_PROMPT_VERSION=pj-v2`. `pj-v1` sigue disponible
+y sus textos no cambiaron (su caché sigue válida). Cambios frente a `pj-v1`:
+
+1. **La duda va a UNSURE.** Un título genérico no basta ni para SAME/VARIANT ni para DIFFERENT_*.
+2. **Conflicto concreto obligatorio.** El esquema tiene un campo `conflicto` (antes de `relacion`). Un
+   DIFFERENT_MODEL o DIFFERENT sin conflicto concreto (vacío, «ninguno», «N/A»…) se convierte en `UNSURE` (confianza
+   ≤ 0.5; `relation_raw` conserva la decisión del modelo y `guard` lo explica). El conflicto queda en `Verdict.conflict`.
+3. **Señales calculadas en el prompt** (`pair_signals`): coseno visual SigLIP de los centroides
+   (`product_embeddings`), distancia pHash mínima entre las fotos de ambos (`image_hashes`, Hamming en SQL) y
+   Jaccard de palabras del título. Se pueden pasar con `signals={...}`; si falta una, el prompt dice «desconocida».
+   Van en `Verdict.signals` y en `pair_judgments.evidence.senales`.
+4. **Regla de coherencia ligera**: solo otro tipo u otra función contradicen un SAME/VARIANT.
+5. Sin `solo_variantes` en la comparación.
+
+**Resultado medido (qwen3:8b texto, 65 pares; evidencia §14 y §8b):**
+
+| | `pj-v1` | `pj-v2` | objetivo |
+|---|---|---|---|
+| Título idéntico entre proveedores → «mismo» | 60 % | 70 % | ≥ 90 % ✗ |
+| Negativos duros del mismo proveedor → «mismo» | 5 % | 10 % | ≤ 10 % ✓ |
+| Banda visual ≥ 0.95 → «mismo» | 20 % | 40 % | — |
+| Cómputo medio por par | 11.77 s | 12.57 s | — |
+
+`pj-v2` **no** cumple ambos objetivos, así que **`pj-v1` sigue siendo el valor por defecto** (D-089). `pj-v2` duplica el
+recall en la banda ≥ 0.95 y es la opción explícita para verificar ganadores. Su falla principal: qwen3:8b nombra
+«conflictos» que no lo son («X vs desconocido», «medidas y peso»).
+
 ## 5. Caché (`pair_judgments`, migración `0005_pair_judgments`)
 
 - Clave única `(pid_a, pid_b, mode, model, prompt_version)` con `pid_a < pid_b` (restricción CHECK).
@@ -126,7 +155,8 @@ Un error de infraestructura **nunca** se convierte en "no match" (causa raíz n�
 | `JUDGE_TEXT_MODEL` | `qwen3:8b` | modelo de texto por defecto (pares y lista) |
 | `JUDGE_VISION_MODEL` | `qwen2.5vl:7b` | modelo de visión por defecto |
 | `JUDGE_NUM_CTX` | `6144` | contexto; igual al del extractor de conceptos para no forzar recargas al compartir modelo |
-| `JUDGE_CONSISTENCY_GUARD` | `1` | regla de coherencia activa |
+| `JUDGE_PROMPT_VERSION` | `pj-v1` | versión de prompt por defecto (`pj-v1` o `pj-v2`; ver §4b) |
+| `JUDGE_CONSISTENCY_GUARD` | `1` | regla de coherencia activa (completa en `pj-v1`, ligera en `pj-v2`) |
 | `JUDGE_IMAGE_CACHE_DIR` | (vacío) | caché en disco de imágenes reescaladas |
 | `IMAGE_CDN_BASE` | `https://d39ru7awumhhs2.cloudfront.net/` | prefijo de URLs de imagen relativas |
 | `OLLAMA_BASE_URL(S)`, `OLLAMA_KEEP_ALIVE` | `localhost:11434`, `10m` | servidor Ollama |

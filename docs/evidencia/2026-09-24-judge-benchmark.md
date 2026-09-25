@@ -9,11 +9,12 @@ py scripts/judge_benchmark.py sample
 py scripts/judge_benchmark.py run --configs text:gemma3:4b --no-report
 py scripts/judge_benchmark.py run --configs text:qwen3:8b --no-report
 py scripts/judge_benchmark.py run --configs vision:qwen2.5vl:7b --groups v080-085,v085-090,v090-095,v095-100 --per-group 10
+py scripts/judge_benchmark.py run --configs text:qwen3:8b@pj-v2 --groups titulo_identico_cross,mismo_prov_titulo_distinto,v095-100 --no-report
 py scripts/judge_benchmark.py report
 ```
 
 - Ollama 0.34.4; GPU RTX 4060 Laptop 8 GB; prompt `pj-v1` (pares) y `pjl-v1` (lista); regla de coherencia activa; temperatura 0; `think=false`.
-- Tiempo total medido (muestreo + todas las corridas): **83.8 min** (4 tramos en `runs.json`).
+- Tiempo total medido (muestreo + todas las corridas): **108.7 min** (5 tramos en `runs.json`).
 
 | Tramo | Inicio | Duración (min) | Pares/objetivos | Llamadas nuevas | Potencia GPU media (W) |
 |---|---|---|---|---|---|
@@ -21,6 +22,7 @@ py scripts/judge_benchmark.py report
 | run `text:gemma3:4b` | 2026-09-24T23:29:12 | 27.5 | 160 | 160 | 55.6 |
 | run `text:qwen3:8b` | 2026-09-24T23:56:48 | 44.7 | 160 | 160 | 59.2 |
 | run `vision:qwen2.5vl:7b` | 2026-09-25T00:42:30 | 11.2 | 40 | 39 | 57.6 |
+| run `text:qwen3:8b@pj-v2` | 2026-09-25T01:07:11 | 24.9 | 65 | 65 | 62.1 |
 
 ## 2. Muestra de pares
 
@@ -47,20 +49,21 @@ Latencias solo de llamadas nuevas con JSON válido (no cacheadas). *Pared* = rel
 | `text:gemma3:4b` | 160 | 0 (0.0 %) | 0 | 0 | 10.31 | 13.12 | 9.13 | 9.08 | 11.29 | 0 | 351 | 1193 | 99 (61.9 %) | 2.54 | 0.141 |
 | `text:qwen3:8b` | 160 | 0 (0.0 %) | 0 | 0 | 16.76 | 21.50 | 13.35 | 12.19 | 18.35 | 1 | 380 | 1330 | 4 (2.5 %) | 3.71 | 0.220 |
 | `vision:qwen2.5vl:7b` | 40 | 0 (0.0 %) | 1 | 0 | 17.21 | 17.91 | 16.72 | 16.75 | 17.66 | 1 | 403 | 3539 | 9 (23.1 %) | 4.64 | 0.268 |
+| `text:qwen3:8b@pj-v2` | 65 | 0 (0.0 %) | 0 | 0 | 22.96 | 53.07 | 12.57 | 12.51 | 13.82 | 0 | 400 | 1520 | 1 (1.5 %) | 3.49 | 0.217 |
 
 ## 4. Veredictos por banda y grupo
 
 % «mismo producto» (SAME o VARIANT) sobre veredictos válidos; entre paréntesis, el mismo porcentaje sin la regla de coherencia (decisión cruda del modelo).
 
-| Grupo | `text:gemma3:4b` | `text:qwen3:8b` | `vision:qwen2.5vl:7b` |
-|---|---|---|---|
-| v080-085 | 0.0 % (64.0 %) n=25 | 4.0 % (4.0 %) n=25 | 0.0 % (20.0 %) n=10 |
-| v085-090 | 0.0 % (64.0 %) n=25 | 0.0 % (0.0 %) n=25 | 0.0 % (30.0 %) n=10 |
-| v090-095 | 4.0 % (80.0 %) n=25 | 0.0 % (0.0 %) n=25 | 0.0 % (30.0 %) n=10 |
-| v095-100 | 24.0 % (88.0 %) n=25 | 20.0 % (20.0 %) n=25 | 11.1 % (22.2 %) n=9 |
-| titulo_identico_cross | 65.0 % (95.0 %) n=20 | 60.0 % (70.0 %) n=20 | n/d (n/d) n=0 |
-| mismo_prov_casi_identico | 5.0 % (75.0 %) n=20 | 15.0 % (20.0 %) n=20 | n/d (n/d) n=0 |
-| mismo_prov_titulo_distinto | 5.0 % (65.0 %) n=20 | 5.0 % (10.0 %) n=20 | n/d (n/d) n=0 |
+| Grupo | `text:gemma3:4b` | `text:qwen3:8b` | `vision:qwen2.5vl:7b` | `text:qwen3:8b@pj-v2` |
+|---|---|---|---|---|
+| v080-085 | 0.0 % (64.0 %) n=25 | 4.0 % (4.0 %) n=25 | 0.0 % (20.0 %) n=10 | n/d (n/d) n=0 |
+| v085-090 | 0.0 % (64.0 %) n=25 | 0.0 % (0.0 %) n=25 | 0.0 % (30.0 %) n=10 | n/d (n/d) n=0 |
+| v090-095 | 4.0 % (80.0 %) n=25 | 0.0 % (0.0 %) n=25 | 0.0 % (30.0 %) n=10 | n/d (n/d) n=0 |
+| v095-100 | 24.0 % (88.0 %) n=25 | 20.0 % (20.0 %) n=25 | 11.1 % (22.2 %) n=9 | 40.0 % (40.0 %) n=25 |
+| titulo_identico_cross | 65.0 % (95.0 %) n=20 | 60.0 % (70.0 %) n=20 | n/d (n/d) n=0 | 70.0 % (70.0 %) n=20 |
+| mismo_prov_casi_identico | 5.0 % (75.0 %) n=20 | 15.0 % (20.0 %) n=20 | n/d (n/d) n=0 | n/d (n/d) n=0 |
+| mismo_prov_titulo_distinto | 5.0 % (65.0 %) n=20 | 5.0 % (10.0 %) n=20 | n/d (n/d) n=0 | 10.0 % (10.0 %) n=20 |
 
 **`text:gemma3:4b`** — conteo por relación final (SAME / VARIANT / DIFFERENT_MODEL / DIFFERENT / UNSURE; fallos aparte)
 
@@ -95,15 +98,24 @@ Latencias solo de llamadas nuevas con JSON válido (no cacheadas). *Pared* = rel
 | v090-095 | 0 | 0 | 5 | 5 | 0 | 0 |
 | v095-100 | 1 | 0 | 6 | 2 | 0 | 1 |
 
+**`text:qwen3:8b@pj-v2`** — conteo por relación final (SAME / VARIANT / DIFFERENT_MODEL / DIFFERENT / UNSURE; fallos aparte)
+
+| Grupo | SAME | VARIANT | DIFFERENT_MODEL | DIFFERENT | UNSURE | fallos |
+|---|---|---|---|---|---|---|
+| v095-100 | 1 | 9 | 9 | 5 | 1 | 0 |
+| titulo_identico_cross | 12 | 2 | 5 | 0 | 1 | 0 |
+| mismo_prov_titulo_distinto | 1 | 1 | 14 | 4 | 0 | 0 |
+
 ## 5. Acuerdo entre configuraciones (kappa de Cohen)
 
 Binario «mismo producto» sobre los pares con veredicto válido en ambas configuraciones. Celda: κ final / κ sin regla / % de acuerdo final / n.
 
-| | `text:gemma3:4b` | `text:qwen3:8b` | `vision:qwen2.5vl:7b` |
-|---|---|---|---|
-| `text:gemma3:4b` | — | 0.53 / 0.12 / 88.8 % / 160 | -0.03 / -0.15 / 94.9 % / 39 |
-| `text:qwen3:8b` | 0.53 / 0.12 / 88.8 % / 160 | — | 0.00 / 0.00 / 97.4 % / 39 |
-| `vision:qwen2.5vl:7b` | -0.03 / -0.15 / 94.9 % / 39 | 0.00 / 0.00 / 97.4 % / 39 | — |
+| | `text:gemma3:4b` | `text:qwen3:8b` | `vision:qwen2.5vl:7b` | `text:qwen3:8b@pj-v2` |
+|---|---|---|---|---|
+| `text:gemma3:4b` | — | 0.53 / 0.12 / 88.8 % / 160 | -0.03 / -0.15 / 94.9 % / 39 | 0.53 / 0.18 / 78.5 % / 65 |
+| `text:qwen3:8b` | 0.53 / 0.12 / 88.8 % / 160 | — | 0.00 / 0.00 / 97.4 % / 39 | 0.59 / 0.64 / 81.5 % / 65 |
+| `vision:qwen2.5vl:7b` | -0.03 / -0.15 / 94.9 % / 39 | 0.00 / 0.00 / 97.4 % / 39 | — | -0.22 / -0.42 / 44.4 % / 9 |
+| `text:qwen3:8b@pj-v2` | 0.53 / 0.18 / 78.5 % / 65 | 0.59 / 0.64 / 81.5 % / 65 | -0.22 / -0.42 / 44.4 % / 9 | — |
 
 Acuerdo de TODAS las configuraciones (binario, pares con veredicto válido en todas):
 
@@ -119,11 +131,11 @@ Acuerdo de TODAS las configuraciones (binario, pares con veredicto válido en to
 
 % de veredictos válidos que coinciden con lo esperado (final / sin regla). `titulo_identico_cross` y `mismo_prov_casi_identico` esperan «mismo producto»; `mismo_prov_titulo_distinto` espera «distinto».
 
-| Grupo (esperado) | `text:gemma3:4b` | `text:qwen3:8b` | `vision:qwen2.5vl:7b` |
-|---|---|---|---|
-| titulo_identico_cross (mismo) | 65.0 % / 95.0 % (UNSURE 0, n=20) | 60.0 % / 70.0 % (UNSURE 0, n=20) | n/d / n/d (UNSURE 0, n=0) |
-| mismo_prov_casi_identico (mismo) | 5.0 % / 75.0 % (UNSURE 0, n=20) | 15.0 % / 20.0 % (UNSURE 0, n=20) | n/d / n/d (UNSURE 0, n=0) |
-| mismo_prov_titulo_distinto (distinto) | 95.0 % / 35.0 % (UNSURE 0, n=20) | 95.0 % / 90.0 % (UNSURE 0, n=20) | n/d / n/d (UNSURE 0, n=0) |
+| Grupo (esperado) | `text:gemma3:4b` | `text:qwen3:8b` | `vision:qwen2.5vl:7b` | `text:qwen3:8b@pj-v2` |
+|---|---|---|---|---|
+| titulo_identico_cross (mismo) | 65.0 % / 95.0 % (UNSURE 0, n=20) | 60.0 % / 70.0 % (UNSURE 0, n=20) | n/d / n/d (UNSURE 0, n=0) | 70.0 % / 70.0 % (UNSURE 1, n=20) |
+| mismo_prov_casi_identico (mismo) | 5.0 % / 75.0 % (UNSURE 0, n=20) | 15.0 % / 20.0 % (UNSURE 0, n=20) | n/d / n/d (UNSURE 0, n=0) | n/d / n/d (UNSURE 0, n=0) |
+| mismo_prov_titulo_distinto (distinto) | 95.0 % / 35.0 % (UNSURE 0, n=20) | 95.0 % / 90.0 % (UNSURE 0, n=20) | n/d / n/d (UNSURE 0, n=0) | 90.0 % / 90.0 % (UNSURE 0, n=20) |
 
 ## 7. Regla de coherencia: cuándo cambió la decisión
 
@@ -132,6 +144,7 @@ Acuerdo de TODAS las configuraciones (binario, pares con veredicto válido en to
 | `text:gemma3:4b` | 99 | comparación: mismo_modelo, misma_capacidad (50); comparación: mismo_modelo (33); comparación: mismo_modelo, misma_capacidad, combo_vs_suelto (8) |
 | `text:qwen3:8b` | 4 | comparación: combo_vs_suelto (2); comparación: mismo_modelo (2) |
 | `vision:qwen2.5vl:7b` | 9 | comparación: mismo_modelo (7); comparación: mismo_modelo, misma_capacidad (2) |
+| `text:qwen3:8b@pj-v2` | 1 | sin conflicto concreto → UNSURE (1) |
 
 Distribución de la lista de comprobación (`comparacion`) por configuración, % de veredictos válidos (si / no / desconocido). Una columna casi siempre en «no» indica que el modelo no usa el campo con sentido y la regla que depende de él no es fiable para ese modelo.
 
@@ -140,6 +153,7 @@ Distribución de la lista de comprobación (`comparacion`) por configuración, %
 | `text:gemma3:4b` | 98.1 % / 1.9 % / 0.0 % | 95.6 % / 4.4 % / 0.0 % | 8.1 % / 85.0 % / 6.9 % | 20.6 % / 49.4 % / 30.0 % | 10.6 % / 89.4 % / 0.0 % | 16.9 % / 76.9 % / 6.2 % |
 | `text:qwen3:8b` | 89.4 % / 8.1 % / 2.5 % | 87.5 % / 12.5 % / 0.0 % | 5.6 % / 43.1 % / 51.2 % | 11.2 % / 21.9 % / 66.9 % | 15.0 % / 85.0 % / 0.0 % | 4.4 % / 95.6 % / 0.0 % |
 | `vision:qwen2.5vl:7b` | 59.0 % / 41.0 % / 0.0 % | 59.0 % / 41.0 % / 0.0 % | 2.6 % / 97.4 % / 0.0 % | 28.2 % / 71.8 % / 0.0 % | 0.0 % / 100.0 % / 0.0 % | 10.3 % / 89.7 % / 0.0 % |
+| `text:qwen3:8b@pj-v2` | 92.3 % / 4.6 % / 3.1 % | 92.3 % / 7.7 % / 0.0 % | 12.3 % / 73.8 % / 13.8 % | 21.5 % / 23.1 % / 55.4 % | 58.5 % / 41.5 % / 0.0 % | 0.0 % / 0.0 % / 0.0 % |
 
 «UNSURE encubierto»: veredictos cuyo razonamiento admite falta de información (regex: «no hay suficiente», «información insuficiente», «no se puede determinar/confirmar»…) pero cuya relación NO es UNSURE.
 
@@ -148,6 +162,7 @@ Distribución de la lista de comprobación (`comparacion`) por configuración, %
 | `text:gemma3:4b` | 160 | 5 | 5 | 0 | 0 |
 | `text:qwen3:8b` | 160 | 45 | 40 | 5 | 0 |
 | `vision:qwen2.5vl:7b` | 39 | 3 | 3 | 0 | 0 |
+| `text:qwen3:8b@pj-v2` | 65 | 1 | 0 | 0 | 2 |
 
 Políticas alternativas calculadas **offline** con la decisión cruda y la comparación guardadas (no hace falta re-ejecutar el modelo): *cruda* = sin regla; *completa* = regla `pj-v1` (tipo/función → DIFFERENT; modelo/capacidad/combo → DIFFERENT_MODEL); *ligera* = solo tipo o función en «no». Celda: % «mismo» en bandas 0.80–0.95 / en banda 0.95–1.0 / acuerdo con etiquetas libres (3 grupos juntos).
 
@@ -156,6 +171,23 @@ Políticas alternativas calculadas **offline** con la decisión cruda y la compa
 | `text:gemma3:4b` | 69.3 % / 88.0 % / 68.3 % | 1.3 % / 24.0 % / 55.0 % | 69.3 % / 88.0 % / 68.3 % |
 | `text:qwen3:8b` | 1.3 % / 20.0 % / 60.0 % | 1.3 % / 20.0 % / 56.7 % | 1.3 % / 20.0 % / 60.0 % |
 | `vision:qwen2.5vl:7b` | 26.7 % / 22.2 % / n/d | 0.0 % / 11.1 % / n/d | 26.7 % / 22.2 % / n/d |
+| `text:qwen3:8b@pj-v2` | n/d / 40.0 % / 80.0 % | n/d / 40.0 % / 80.0 % | n/d / 40.0 % / 80.0 % |
+
+## 8b. Comparación de versiones de prompt (mismo modelo, mismos pares)
+
+Solo los pares juzgados por la versión nueva. Objetivos (orquestador, D-015): «mismo» ≥ 90 % en `titulo_identico_cross` y ≤ 10 % en `mismo_prov_titulo_distinto`. Celda: % «mismo» · % UNSURE · n.
+
+**`text:qwen3:8b` (`pj-v1` por defecto = `pj-v1`) frente a `text:qwen3:8b@pj-v2`**
+
+| Grupo | `text:qwen3:8b` | `text:qwen3:8b@pj-v2` |
+|---|---|---|
+| titulo_identico_cross | 60.0 % · 0.0 % · n=20 | 70.0 % · 5.0 % · n=20 |
+| mismo_prov_titulo_distinto | 5.0 % · 0.0 % · n=20 | 10.0 % · 0.0 % · n=20 |
+| v095-100 | 20.0 % · 0.0 % · n=25 | 40.0 % · 4.0 % · n=25 |
+- `text:qwen3:8b`: cómputo medio 11.77 s/par (p90 12.91), pared 14.21 s; UNSURE total 0/65; **objetivos NO cumplidos** (título idéntico 60.0 % ≥ 90 %; negativos duros 5.0 % ≤ 10 %).
+- `text:qwen3:8b@pj-v2`: cómputo medio 12.57 s/par (p90 13.82), pared 22.96 s; UNSURE total 2/65; **objetivos NO cumplidos** (título idéntico 70.0 % ≥ 90 %; negativos duros 10.0 % ≤ 10 %).
+
+Conflictos no concretos en `text:qwen3:8b@pj-v2`: 4 de 37 veredictos DIFFERENT_* nombran un campo de la lista o un dato que solo aparece en una publicación (p. ej. «X vs no mencionado»). Una regla más estricta los pasaría a UNSURE; no cambia el % «mismo».
 
 ## 9. Desacuerdos para revisión humana (15)
 
@@ -252,3 +284,47 @@ $ py -m pytest -q
 ```
 
 (Las 3 advertencias son `RemovedInDjango60Warning` de `saturation_engine/models/eval.py`, código previo a esta rama.)
+
+## 14. Segunda tarea: prompt `pj-v2` frente a `pj-v1` (qwen3:8b texto, 65 pares)
+
+Pedido del orquestador (D-015 §4): implementar `pj-v2` (D-083) y medirlo con qwen3:8b en texto sobre 65 pares:
+- los 20 pares de título idéntico entre proveedores;
+- los 20 negativos duros del mismo proveedor;
+- los 25 de la banda ≥ 0.95.
+
+`pj-v1` se leyó de la caché (mismos pares, misma corrida del §3). Comando:
+
+```
+OLLAMA_KEEP_ALIVE=1m py scripts/judge_benchmark.py run --configs "text:qwen3:8b@pj-v2" --groups titulo_identico_cross,mismo_prov_titulo_distinto,v095-100 --no-report
+py scripts/judge_benchmark.py report
+```
+
+Resultado (tabla completa en §8b; «mismo» = SAME o VARIANT):
+
+| Grupo (objetivo) | `pj-v1` | `pj-v2` |
+|---|---|---|
+| Título idéntico entre proveedores (≥ 90 % «mismo») | 60 % | **70 %** ✗ |
+| Negativos duros del mismo proveedor (≤ 10 % «mismo») | 5 % | **10 %** ✓ (en el límite) |
+| Banda ≥ 0.95 (sin objetivo) | 20 % | 40 % |
+| UNSURE (65 pares) | 0 | 2 |
+| Cómputo medio por par (p90) | 11.77 s (12.91) | 12.57 s (13.82) |
+
+- **`pj-v2` no cumple ambos objetivos, así que `pj-v1` sigue siendo la versión por defecto** (`JUDGE_PROMPT_VERSION`,
+  D-089).
+- Mejora el recall donde importa: duplica el «mismo» en ≥ 0.95 y sube 10 puntos en título idéntico, con 6.8 % más de
+  cómputo. Se queda lejos del 90 %.
+- **Por qué falla:** qwen3:8b sigue declarando DIFFERENT_MODEL con «conflictos» que no son concretos. De los 6 pares de título
+  idéntico que no salen «mismo»:
+  - 4 citan datos presentes en una sola publicación o campos genéricos («Vibento vs. desconocido», «capacidad 420 ml vs
+    desconocido», «medidas y peso», «capacidad, material, variante»);
+  - 1 sale UNSURE (máquina mini donas, ratio de precio 1.8);
+  - 1 («Shilajit… Promo X2und», coseno visual 0.59) cita «variante, es_combo».
+
+  En toda la corrida, 4 de 37 DIFFERENT_* tienen un conflicto que el filtro del §8b marca como no concreto. Endurecer
+  ese filtro pasaría esos casos a UNSURE (dejarían de ser rechazos), pero no a «mismo»: el objetivo de 90 % no se alcanza
+  con post-proceso.
+- **Tiempo de pared:** 22.96 s/par, casi el doble del cómputo, porque la GPU estaba compartida con concept-v2 y cluster-v2. La
+  corrida duró 24.9 min.
+- **Consecuencia práctica (coherente con D-015):** un DIFFERENT_* de cualquiera de las dos versiones solo rechaza con un
+  conflicto concreto y confianza alta. `pj-v2` es preferible cuando se quiere recall (verificación de ganadores),
+  siempre llamándolo de forma explícita con `prompt_version="pj-v2"`.
