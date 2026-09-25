@@ -464,7 +464,7 @@ class FdrSelection:
     alpha: float
 
 
-def bayes_fdr_select(p_values: Sequence[float], alpha: float = 0.10) -> FdrSelection:
+def bayes_fdr_select(p_values: Sequence[float], alpha: float = 0.10, lfdr_max: float = 1.0) -> FdrSelection:
     """Largest set whose expected share of false winners is <= ``alpha``.
 
     Bayesian FDR (R04 §2.1/§2.3; Efron 2010, Benjamini & Hochberg 1995): the
@@ -472,6 +472,11 @@ def bayes_fdr_select(p_values: Sequence[float], alpha: float = 0.10) -> FdrSelec
     expected FDR of a set is the mean of its ``lfdr``. Sorting by ``p``
     descending makes the running mean non-decreasing, so the selection is the
     longest prefix with mean ``lfdr <= alpha``. Ties keep input order.
+
+    ``lfdr_max`` additionally caps each member's own ``lfdr`` (Efron 2010
+    reports cases with local fdr <= 0.2). It truncates the same sorted prefix,
+    so the set FDR stays <= ``alpha``; without it, thousands of near-certain
+    clusters can "carry" members that are individually more likely false than not.
     """
     p = np.asarray(list(p_values), dtype=float)
     mask = np.zeros(p.size, dtype=bool)
@@ -481,6 +486,7 @@ def bayes_fdr_select(p_values: Sequence[float], alpha: float = 0.10) -> FdrSelec
     lfdr = 1.0 - p[order]
     running = np.cumsum(lfdr) / np.arange(1, p.size + 1)
     n = int(np.searchsorted(running, alpha + 1e-12, side="right"))
+    n = min(n, int(np.searchsorted(lfdr, lfdr_max + 1e-12, side="right")))
     mask[order[:n]] = True
     fdr = float(running[n - 1]) if n else 0.0
     cutoff = float(p[order[n - 1]]) if n else None
@@ -498,66 +504,84 @@ def _num(x) -> float | None:
     return v if math.isfinite(v) else None
 
 
-def margin_est(members: Iterable[tuple]) -> float | None:
+def margin_est(members: Iterable[tuple], min_price: float | None = None,
+               max_margin: float | None = None) -> float | None:
     """Median over members of ``(suggested - sale) / suggested`` clipped to [0, 1].
 
     ``members`` yields ``(sale_price, suggested_price)``. A fraction (0.35 = 35 %,
     D-118). Members without a positive sale and suggested price are skipped;
-    ``None`` when no member has both.
+    ``None`` when no member has both. Optional plausibility filter (D-07x):
+    prices below ``min_price`` (placeholders such as 1 COP) and raw margins
+    above ``max_margin`` (sale < 10 % of the suggested price) are skipped too.
     """
     vals = []
     for sale, sugg in members:
         s, g = _num(sale), _num(sugg)
         if s is None or g is None or s <= 0 or g <= 0:
             continue
-        vals.append(min(1.0, max(0.0, (g - s) / g)))
+        if min_price is not None and (s < min_price or g < min_price):
+            continue
+        m = (g - s) / g
+        if max_margin is not None and m > max_margin:
+            continue
+        vals.append(min(1.0, max(0.0, m)))
     return float(statistics.median(vals)) if vals else None
 
 
-#: Winner-score weights (D-07x). Resolution = width of the p_low buckets.
-SCORE_RESOLUTION = 0.05
+#: Winner-score buckets of the conservative p_low bound: a 1-2-5 series on the risk
+#: scale 1 - p (0.5, 0.2, 0.1, 0.05, 0.02, 0.01, 0.005, 0.002, 0.001), so that 0.965
+#: (3.5 % risk) and 0.9986 (0.14 %) never share a bucket (D-07x).
+SCORE_EDGES: tuple[float, ...] = (0.0, 0.5, 0.8, 0.9, 0.95, 0.98, 0.99, 0.995, 0.998, 0.999, 1.0)
 SCORE_W_MARGIN = 0.8
 SCORE_W_STOCK = 0.2
+#: Margin used for the tie-break is capped at 0.70 (≈ p95 of catalogue margins): above
+#: it the supplier's suggested price is rarely credible, and an uncapped margin would
+#: let those listings take the top of every bucket.
+SCORE_MARGIN_CAP = 0.70
+
+
+def _bucket(p: float, edges: Sequence[float] = SCORE_EDGES) -> tuple[float, float]:
+    p = min(1.0, max(0.0, float(p)))
+    i = int(np.searchsorted(np.asarray(edges), p, side="right")) - 1
+    i = min(max(i, 0), len(edges) - 2)
+    return float(edges[i]), float(edges[i + 1])
 
 
 def wilson_like_rank_key(p_low_lb: float, margin: float | None, in_stock: bool | None,
-                         resolution: float = SCORE_RESOLUTION, w_margin: float = SCORE_W_MARGIN,
-                         w_stock: float = SCORE_W_STOCK) -> float:
+                         edges: Sequence[float] = SCORE_EDGES, w_margin: float = SCORE_W_MARGIN,
+                         w_stock: float = SCORE_W_STOCK, margin_cap: float = SCORE_MARGIN_CAP) -> float:
     """Sort key "by the lower bound" (R04 §2.1, Miller): primarily the conservative
     ``p_low`` bound, tie-broken by margin and then by stock availability.
 
-    ``p_low_lb`` is bucketed at ``resolution`` (differences below 5 points are
-    within the model uncertainty); inside a bucket the tie-break
-    ``w_margin·margin + w_stock·in_stock`` (both in [0, 1]) orders the clusters.
-    The key is monotone in each argument and lies in [0, 1)::
+    ``p_low_lb`` falls in a bucket ``[lo, hi)`` of ``SCORE_EDGES`` (narrow near 1,
+    where a point of probability is a large relative change in risk); inside it
+    the tie-break ``w_margin·min(margin, cap)/cap + w_stock·in_stock`` (in [0, 1])
+    orders the clusters. The key stays on the probability scale::
 
-        key = res · floor(p_lb / res) + 0.999 · res · (w_m·margin + w_s·stock)
+        key = lo + 0.999 · (hi - lo) · tie        (lo <= key < hi <= 1)
 
-    Unknown margin / stock count as 0 (never rewarded). There is no demand
-    proxy in the snapshot (``product_stock_log`` is empty); stock present is an
-    availability signal, not demand, and listings across suppliers are never
-    used as demand.
+    Monotone in each argument. Unknown margin / stock count as 0 (never
+    rewarded). There is no demand proxy in the snapshot (``product_stock_log``
+    is empty); stock present is availability, not demand, and listings across
+    suppliers are never used as demand.
     """
-    p = min(1.0, max(0.0, float(p_low_lb or 0.0)))
-    nb = int(round(1.0 / resolution))
-    bucket = min(int(math.floor(p * nb + 1e-9)), nb - 1)
-    m = min(1.0, max(0.0, float(margin))) if margin is not None else 0.0
+    lo, hi = _bucket(p_low_lb or 0.0, edges)
+    m = min(max(float(margin), 0.0), margin_cap) / margin_cap if margin is not None else 0.0
     tie = w_margin * m + w_stock * (1.0 if in_stock else 0.0)
-    return bucket * resolution + 0.999 * resolution * tie
+    return lo + 0.999 * (hi - lo) * tie
 
 
 def winner_score(p_low_lb: float, margin: float | None, in_stock: bool | None) -> tuple[float, dict]:
     """``winner_score`` (= ``wilson_like_rank_key``) plus its components for ``breakdown``."""
     score = wilson_like_rank_key(p_low_lb, margin, in_stock)
-    nb = int(round(1.0 / SCORE_RESOLUTION))
-    bucket = min(int(math.floor(min(1.0, max(0.0, p_low_lb or 0.0)) * nb + 1e-9)), nb - 1)
+    lo, hi = _bucket(p_low_lb or 0.0)
     return score, {
-        "formula": "res*floor(p_low_lb/res) + 0.999*res*(w_margin*margin + w_stock*in_stock)",
+        "formula": "lo + 0.999*(hi-lo)*(w_margin*min(margin,cap)/cap + w_stock*in_stock), [lo,hi) = bucket of p_low_lb",
         "p_low_lb": round(float(p_low_lb or 0.0), 6),
-        "bucket_floor": round(bucket * SCORE_RESOLUTION, 4),
+        "bucket": [lo, hi],
         "margin": None if margin is None else round(float(margin), 6),
+        "margin_cap": SCORE_MARGIN_CAP,
         "in_stock": None if in_stock is None else bool(in_stock),
-        "resolution": SCORE_RESOLUTION,
         "w_margin": SCORE_W_MARGIN,
         "w_stock": SCORE_W_STOCK,
         "demand_proxy": None,
@@ -566,21 +590,23 @@ def winner_score(p_low_lb: float, margin: float | None, in_stock: bool | None) -
 
 def verification_status(k: int, has_candidate_data: bool, n_pending_gray: int = 0,
                         n_judged_same_suppliers: int = 0) -> str:
-    """Verification status of a cluster (D-013 vocabulary).
+    """Verification status of a cluster (D-013 vocabulary), first rule that applies:
 
     * ``REJECTED``   – judged duplicates push a cluster with ``k <= 2`` to ``>= 3``
       suppliers (``k + n_judged_same_suppliers >= 3``).
-    * ``UNVERIFIED`` – no candidate-pair evidence for the cluster at all.
     * ``PENDING``    – some gray cross-supplier candidate pairs touching the
       cluster were not judged.
+    * ``UNVERIFIED`` – the duplicate search could not examine the cluster
+      (``has_candidate_data`` false: no candidate-pair tables, or no member with
+      a visual embedding — the text-only path sees ~18 % of true duplicates).
     * ``VERIFIED``   – every gray cross-supplier pair was judged, or there were none.
     """
     if k <= 2 and k + n_judged_same_suppliers >= 3:
         return "REJECTED"
-    if not has_candidate_data:
-        return "UNVERIFIED"
     if n_pending_gray > 0:
         return "PENDING"
+    if not has_candidate_data:
+        return "UNVERIFIED"
     return "VERIFIED"
 
 

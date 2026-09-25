@@ -108,8 +108,10 @@ class BuildData:
     source: str  # SOURCE_DECISIONS / SOURCE_FALLBACK / SOURCE_NONE
     source_build: str | None
     q_gray_counts: tuple[int, int]  # judged gray pairs: (SAME, DIFFERENT)
+    q_gray_source: str
     prior_counts: list[int]
     prior_source: str
+    prior_visual_only: bool = False
     recount_mismatches: list[dict] = field(default_factory=list)
     loaded_at: str = ""
 
@@ -381,6 +383,7 @@ def load_build(
     has_cp = _table_exists("candidate_pairs")
     pairs_raw: list[tuple[int, int, str, bool, str | None, str | None, float | None, float | None]] = []
     q_same = q_diff = 0
+    q_src = "prior Beta(3, 17)"
     if src_build is not None:
         source = SOURCE_DECISIONS
         join_cp = (
@@ -404,6 +407,23 @@ def load_build(
                FROM pair_decisions WHERE build_version = %s AND NOT same_supplier AND band_initial = 'GRAY'""",
             [same_rel, diff_rel, src_build],
         )[0]
+        q_src = f"pair_decisions:{src_build}"
+        if q_same + q_diff == 0:
+            judge = _judge_verdicts(None, cfg)
+            if judge:
+                keys = list(judge)
+                gray = {
+                    (int(a), int(bb))
+                    for a, bb in _rows(
+                        """SELECT d.pid_a, d.pid_b FROM pair_decisions d
+                           JOIN unnest(%s::bigint[], %s::bigint[]) AS k(a, b) ON d.pid_a = k.a AND d.pid_b = k.b
+                           WHERE d.build_version = %s AND d.band_initial = 'GRAY' AND NOT d.same_supplier""",
+                        [[k[0] for k in keys], [k[1] for k in keys], src_build],
+                    )
+                }
+                q_same = sum(1 for k in gray if judge[k] == SAME)
+                q_diff = sum(1 for k in gray if judge[k] == DIFFERENT)
+                q_src = f"pair_judgments sobre pares GRAY de {src_build}"
     elif has_cp:
         source = SOURCE_FALLBACK
         b = cfg["bands"]
@@ -449,9 +469,12 @@ def load_build(
                 if classify_band(*s[:5], bool(s[5]), cfg)[0] == GRAY:
                     q_same += v == SAME
                     q_diff += v == DIFFERENT
+            q_src = "pair_judgments sobre pares GRAY (bandas D-041)"
     else:
         source = SOURCE_NONE
 
+    if q_same + q_diff == 0:
+        q_src = "prior Beta(3, 17) (sin pares grises juzgados)"
     for a, b, band, was_gray, verdict, reason, vis, ttl in pairs_raw:
         for inside, other in ((a, b), (b, a)):
             cid = cluster_of.get(inside)
@@ -464,7 +487,10 @@ def load_build(
     say(f"{len(pairs_raw)} candidate pairs from {source} ({src_build or '-'}); judged gray SAME={q_same} DIFFERENT={q_diff}")
 
     counts = [c.k for c in clusters.values() if c.k >= 1]
+    visual_counts = [c.k for c in clusters.values()
+                     if c.k >= 1 and any(m.has_visual for m in c.eligible_members)]
     use_title = prior_source == "title_core" or (prior_source == "auto" and len(counts) < cfg["prior_min_clusters"])
+    visual_only = False
     if use_title:
         counts = [
             int(n)
@@ -476,6 +502,8 @@ def load_build(
             )
         ]
         psrc = "title_core"
+    elif len(visual_counts) >= cfg["prior_min_clusters"]:
+        counts, psrc, visual_only = visual_counts, "build (estrato con embedding visual)", True
     else:
         psrc = "build"
     return BuildData(
@@ -486,8 +514,10 @@ def load_build(
         source=source,
         source_build=src_build,
         q_gray_counts=(int(q_same), int(q_diff)),
+        q_gray_source=q_src,
         prior_counts=counts,
         prior_source=psrc,
+        prior_visual_only=visual_only,
         recount_mismatches=mismatches,
         loaded_at=datetime.now(dt_tz.utc).isoformat(timespec="seconds"),
     )
@@ -527,7 +557,10 @@ def score_build(data: BuildData, cfg: Mapping | None = None, *, prior: st.Prior 
     cfg = dict(cfg or WINNERS_V1)
     pi = float(cfg["pi"])
     thr = int(cfg["winner_threshold"])
-    q_gray = q_gray_estimate(*data.q_gray_counts, cfg)
+    q_gray = cfg.get("q_gray_override")
+    if q_gray is None:
+        q_gray = q_gray_estimate(*data.q_gray_counts, cfg)
+    q_gray = min(1.0, float(q_gray) * float(cfg.get("q_gray_scale", 1.0)))
     explicit = cfg["error_model"] == "explicit"
     if cfg["error_model"] not in ("explicit", "rho"):
         raise ValueError("error_model must be 'explicit' or 'rho'")
@@ -544,12 +577,12 @@ def score_build(data: BuildData, cfg: Mapping | None = None, *, prior: st.Prior 
             rho, pq, ps = rho_base, evid.pending_q, evid.pending_size
         else:
             f = evid.n_gray_pending / evid.n_gray_pairs if evid.n_gray_pairs else 0.0
-            rho, pq, ps = round(rho_base - cfg["rho_gray_delta"] * f, 3), [], []
+            rho, pq, ps = round(max(cfg["rho_min"], rho_base - cfg["rho_gray_delta"] * f), 3), [], []
         lam = cfg["lam_judge_verified"] if _judge_verified(c, cfg) else lam_base
         prep.append((c, elig, has_visual, evid, float(rho), float(lam), pq, ps))
 
     if prior is None:
-        rhos = [p[4] for p in prep if p[0].k >= 1] or [cfg["rho_visual"]]
+        rhos = [p[4] for p in prep if p[0].k >= 1 and (p[2] or not data.prior_visual_only)] or [cfg["rho_visual"]]
         prior = st.fit_prior(counts, rho=float(statistics.fmean(rhos)), lam=lam_base, pi=pi)
         prior = st.Prior(r=prior.r, mu=prior.mu, method=prior.method, n_obs=prior.n_obs, loglik=prior.loglik,
                          fit_params={**prior.fit_params, "counts_source": data.prior_source})
@@ -560,9 +593,10 @@ def score_build(data: BuildData, cfg: Mapping | None = None, *, prior: st.Prior 
     now = timezone.now().isoformat(timespec="seconds")
     for c, elig, has_visual, evid, rho, lam, pq, ps in prep:
         k = c.k
-        status = st.verification_status(k, data.has_candidate_data, evid.n_gray_pending,
+        status = st.verification_status(k, data.has_candidate_data and has_visual, evid.n_gray_pending,
                                         len(evid.judged_same_suppliers))
-        margin = st.margin_est((m.sale_price, m.suggested_price) for m in elig)
+        margin = st.margin_est(((m.sale_price, m.suggested_price) for m in elig),
+                               min_price=cfg["price_min_cop"], max_margin=cfg["margin_max_plausible"])
         in_stock = any(m.stock > 0 for m in elig)
         if k >= 1:
             post = st.posterior_s(k, prior, rho, lam, pi, pending_q=pq, pending_size=ps, smax=smax)
@@ -582,6 +616,8 @@ def score_build(data: BuildData, cfg: Mapping | None = None, *, prior: st.Prior 
             reason = f"{k} proveedores (> {thr})"
         elif status == WinnerV2.STATUS_REJECTED:
             reason = "el juez confirmó duplicados de otros proveedores"
+        elif not any((m.sale_price or 0) >= cfg["price_min_cop"] for m in elig):
+            reason = f"precio de venta no plausible (< {cfg['price_min_cop']:,.0f} COP)"
         score, score_parts = st.winner_score(p_lb or 0.0, margin, in_stock)
         rows.append(
             ClusterScore(
@@ -596,7 +632,8 @@ def score_build(data: BuildData, cfg: Mapping | None = None, *, prior: st.Prior 
         rows[-1].log = _verification_log(rows[-1], c, data, now)
 
     elig_rows = [r for r in rows if r.eligible]
-    fdr = st.bayes_fdr_select([r.p_low for r in elig_rows], alpha=float(cfg["alpha"]))
+    fdr = st.bayes_fdr_select([r.p_low for r in elig_rows], alpha=float(cfg["alpha"]),
+                              lfdr_max=float(cfg.get("lfdr_max", 1.0)))
     for r, sel in zip(elig_rows, fdr.selected):
         r.is_candidate = bool(sel)
     cands = sorted((r for r in rows if r.is_candidate), key=lambda r: (-r.winner_score, -(r.p_low or 0), r.cluster_id))
@@ -610,10 +647,14 @@ def score_build(data: BuildData, cfg: Mapping | None = None, *, prior: st.Prior 
         "q_gray": round(q_gray, 6), "q_gray_counts": list(data.q_gray_counts),
         "q_accept_unmerged": cfg["q_accept_unmerged"], "q_judged_same": cfg["q_judged_same"],
         "pessimistic_n0": cfg["pessimistic_n0"], "pessimistic_level": cfg["pessimistic_level"],
-        "min_listings": cfg["min_listings"], "evidence_source": data.source, "evidence_build": data.source_build,
+        "min_listings": cfg["min_listings"], "lfdr_max": cfg.get("lfdr_max", 1.0),
+        "price_min_cop": cfg["price_min_cop"], "margin_max_plausible": cfg["margin_max_plausible"],
+        "q_gray_source": data.q_gray_source,
+        "evidence_source": data.source, "evidence_build": data.source_build,
         "prior": prior.as_dict(), "smax": smax,
     }
-    fdr_info = {"alpha": fdr.alpha, "set_fdr": round(fdr.fdr, 6), "n_selected": fdr.n_selected,
+    fdr_info = {"alpha": fdr.alpha, "lfdr_max": cfg.get("lfdr_max", 1.0), "set_fdr": round(fdr.fdr, 6),
+                "n_selected": fdr.n_selected,
                 "p_cutoff": _r(fdr.p_cutoff), "n_eligible": len(elig_rows)}
     for r in rows:
         ev = r.evidence

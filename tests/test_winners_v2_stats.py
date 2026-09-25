@@ -217,6 +217,14 @@ def test_bayes_fdr_select_hand_example():
     assert sel.p_cutoff == pytest.approx(0.8)
 
 
+def test_bayes_fdr_select_local_cap():
+    # same example; lfdr_max = 0.15 also drops p = 0.8 (lfdr 0.2): prefix of 3, mean lfdr 0.0533
+    sel = st.bayes_fdr_select([0.8, 0.5, 0.99, 0.9, 0.95], alpha=0.10, lfdr_max=0.15)
+    assert sel.selected.tolist() == [False, False, True, True, True]
+    assert sel.fdr == pytest.approx(0.16 / 3)
+    assert sel.p_cutoff == pytest.approx(0.9)
+
+
 def test_bayes_fdr_select_empty_and_strict():
     assert st.bayes_fdr_select([], 0.1).n_selected == 0
     sel = st.bayes_fdr_select([0.5, 0.6], alpha=0.1)
@@ -232,21 +240,36 @@ def test_margin_est_median_of_clipped_fractions():
     assert st.margin_est([]) is None
 
 
+def test_margin_est_plausibility_filter():
+    # sale 1 COP (placeholder) and sale < 10 % of suggested are dropped; sugg < sale stays as 0
+    members = [(1, 127000), (5000, 100000), (20000, 50000), (60000, 50000)]
+    assert st.margin_est(members) == pytest.approx((0.95 + 0.6) / 2)  # median(0.99999, 0.95, 0.6, 0)
+    assert st.margin_est(members, min_price=1000, max_margin=0.90) == pytest.approx(0.3)  # median(0.6, 0)
+    assert st.margin_est([(1, 127000)], min_price=1000) is None
+
+
 def test_wilson_like_rank_key_is_primarily_the_lower_bound():
     hi_p_low_margin = st.wilson_like_rank_key(0.97, margin=0.0, in_stock=False)
     lo_p_high_margin = st.wilson_like_rank_key(0.94, margin=1.0, in_stock=True)
     assert hi_p_low_margin > lo_p_high_margin
-    # inside the same 0.05 bucket the margin decides, then stock
-    assert st.wilson_like_rank_key(0.96, 0.6, False) > st.wilson_like_rank_key(0.99, 0.3, False)
-    assert st.wilson_like_rank_key(0.96, 0.3, True) > st.wilson_like_rank_key(0.96, 0.3, False)
+    # 0.965 (risk 3.5 %) never ties with 0.9986 (risk 0.14 %)
+    assert st.wilson_like_rank_key(0.9986, 0.0, False) > st.wilson_like_rank_key(0.965, 0.7, True)
+    # inside the same bucket [0.99, 0.995) the margin decides, then stock
+    assert st.wilson_like_rank_key(0.991, 0.6, False) > st.wilson_like_rank_key(0.994, 0.3, False)
+    assert st.wilson_like_rank_key(0.991, 0.3, True) > st.wilson_like_rank_key(0.991, 0.3, False)
+    # margins above the 0.70 cap do not beat each other
+    assert st.wilson_like_rank_key(0.991, 0.9, False) == st.wilson_like_rank_key(0.991, 0.7, False)
     assert 0.0 <= st.wilson_like_rank_key(1.0, 1.0, True) < 1.0
     assert st.wilson_like_rank_key(0.0, None, None) == 0.0
+    # hand value: bucket [0.95, 0.98), tie = 0.8 * 0.35/0.70 + 0.2 = 0.6 -> 0.95 + 0.999*0.03*0.6
+    assert st.wilson_like_rank_key(0.96, 0.35, True) == pytest.approx(0.95 + 0.999 * 0.03 * 0.6)
 
 
 @pytest.mark.parametrize(
     "kw, status",
     [
         (dict(k=1, has_candidate_data=False), "UNVERIFIED"),
+        (dict(k=1, has_candidate_data=False, n_pending_gray=2), "PENDING"),
         (dict(k=1, has_candidate_data=True), "VERIFIED"),
         (dict(k=2, has_candidate_data=True, n_pending_gray=3), "PENDING"),
         (dict(k=2, has_candidate_data=True, n_judged_same_suppliers=1), "REJECTED"),

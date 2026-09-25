@@ -7,7 +7,7 @@ Synthetic build ``wv2-test`` (suppliers 1..9):
 * C  – s1 + s5, pair judged SAME with s6                     -> REJECTED
 * D  – s2 + s3 + s4                                          -> not eligible (3 suppliers)
 * E  – only an inactive listing                              -> 0 suppliers
-* F  – singleton (s8) whose stored n_suppliers (5) is wrong  -> recount mismatch logged
+* F  – text-only singleton (s8) whose stored n_suppliers (5) is wrong -> mismatch logged, UNVERIFIED
 
 ``pair_decisions`` / ``pair_judgments`` live on other branches: the tests that
 need them create the tables with raw DDL inside the test transaction.
@@ -89,6 +89,10 @@ def build():
         "E": _cluster("E inactivo", [10]),
         "F": _cluster("F mal contado", [11], stored=5),
     }
+    from saturation_engine.models import ProductEmbedding
+
+    for pid in (1, 2, 3, 5, 6):  # A, B, C have images; F (11) is text-only
+        ProductEmbedding.objects.create(product_id=pid, embedding_visual=[0.0] * 1151 + [1.0])
     _pair(2, 20, visual_cos=0.85, title_cos_minilm=0.5)  # GRAY
     _pair(5, 21, visual_cos=0.88, title_cos_minilm=0.5)  # GRAY, judged SAME below
     _pair(1, 3, visual_cos=0.60, title_cos_minilm=0.3)  # REJECT
@@ -130,6 +134,7 @@ def test_fallback_path_statuses_candidates_and_persist(build):
     r = _by_title(res)
     assert {k: r[k].k for k in "ABCDEF"} == {"A": 1, "B": 2, "C": 2, "D": 3, "E": 0, "F": 1}
     assert r["A"].status == "VERIFIED" and r["A"].evidence.n_external_pairs == 0
+    assert r["F"].status == "UNVERIFIED"  # no visual embedding: the duplicate search is nearly blind
     assert r["B"].status == "PENDING" and r["B"].evidence.n_gray_pending == 1
     assert r["C"].status == "REJECTED" and not r["C"].eligible
     assert not r["D"].eligible and r["D"].ineligible_reason.startswith("3 proveedores")
@@ -175,6 +180,30 @@ def test_decisions_path_uses_bands_and_judge(build):
     assert r["A"].status == "VERIFIED" and r["A"].evidence.n_gray_judged == 1
 
 
+def test_decisions_without_judged_pairs_estimate_q_from_pair_judgments(build):
+    _pair_decisions([(2, 20, "GRAY", "GRAY", "GRAY_VISUAL", None), (5, 21, "GRAY", "GRAY", "GRAY_VISUAL", None)])
+    _pair_judgments([(2, 20, "DIFFERENT_MODEL", False), (5, 21, "VARIANT", True), (1, 3, "SAME", True)])
+    data = load_build(BUILD, prior_source="title_core")
+    assert data.q_gray_counts == (1, 1)  # (1, 3) is not a GRAY pair of the decisions build
+    assert data.q_gray_source.startswith("pair_judgments")
+    r = _by_title(score_build(data, wconfig.WINNERS_V1))
+    assert r["C"].status == "PENDING"  # pair_judgments never overrides the decisions build's verdicts
+
+
+def test_placeholder_price_is_not_eligible(build):
+    _product(30, 9, sale=1, sugg=127000)
+    _cluster("G precio 1 COP", [30])
+    r = _by_title(score_build(load_build(BUILD, prior_source="title_core"), wconfig.WINNERS_V1))
+    assert not r["G"].eligible and r["G"].ineligible_reason.startswith("precio de venta no plausible")
+    assert r["G"].margin is None
+
+
+def test_local_fdr_cap_limits_candidates(build):
+    data = load_build(BUILD, prior_source="title_core")
+    strict = score_build(data, wconfig.merged(lfdr_max=0.0))
+    assert not any(r.is_candidate for r in strict.rows if (r.p_low or 0.0) < 1.0)
+
+
 def test_rho_mode_and_pi_lower_p_low(build):
     data = load_build(BUILD, prior_source="title_core")
     base_res = score_build(data, wconfig.WINNERS_V1)
@@ -183,18 +212,16 @@ def test_rho_mode_and_pi_lower_p_low(build):
     # pure sampling effect: same prior, fewer suppliers seen (R04 §2.2). Refitting the prior at
     # the new pi is also supported (score_build(..., prior=None)) and can absorb the effect.
     low_pi = _by_title(score_build(data, wconfig.merged(pi=0.3), prior=base_res.prior))
-    assert rho["B"].rho == pytest.approx(0.60 - 0.17)  # text-only base, every gray pair unresolved
+    assert rho["B"].rho == pytest.approx(0.88 - 0.17)  # visual base, every gray pair unresolved
     assert rho["B"].evidence.units and not rho["B"].breakdown["pending"]["units"] == []
     assert low_pi["A"].p_low < base["A"].p_low
 
 
 def test_visual_embedding_sets_visual_recall(build):
-    from saturation_engine.models import ProductEmbedding
-
-    ProductEmbedding.objects.create(product_id=1, embedding_visual=[0.0] * 1151 + [1.0])
     r = _by_title(score_build(load_build(BUILD, prior_source="title_core"), wconfig.WINNERS_V1))
-    assert r["A"].has_visual and r["A"].rho == pytest.approx(0.92)
-    assert not r["F"].has_visual and r["F"].rho == pytest.approx(0.60)
+    assert r["A"].has_visual and r["A"].rho == pytest.approx(0.88)
+    assert not r["F"].has_visual and r["F"].rho == pytest.approx(0.18)
+    assert r["F"].p_low < r["A"].p_low  # same k = 1, lower recall
 
 
 def test_command_dry_run_and_write(build, capsys):

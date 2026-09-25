@@ -1,0 +1,500 @@
+"""Numbers for docs/evidencia/*-winners-v2.md (plan-v2 phase 4), computed from mse_dev.
+
+    py scripts/winners_report.py --build cv2.1 --out docs/evidencia/2026-09-25-winners-v2.md
+
+Re-runs the winners v2 model (``services/winners_v2``) over the PRODUCT clusters
+of the build with the default parameters, checks it against the persisted
+``winners_v2`` rows, and writes a Spanish Markdown report: fitted prior,
+distributions of n_suppliers and P(S<=2), candidates at alpha 0.05/0.10/0.20,
+top-50, comparison against the naive rule (n_suppliers <= 2), dropped
+examples with their unresolved candidate pairs, and a sensitivity analysis
+to rho, lambda, q and pi. Every figure comes from this script.
+"""
+
+from __future__ import annotations
+
+import argparse
+import os
+import statistics
+import sys
+import time
+from collections import Counter
+from datetime import datetime
+from pathlib import Path
+
+import numpy as np
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
+os.environ.setdefault("DJANGO_SETTINGS_MODULE", "config.settings")
+
+import django  # noqa: E402
+
+django.setup()
+
+from django.db import connection  # noqa: E402
+
+from saturation_engine.models import WinnerV2  # noqa: E402
+from saturation_engine.services.winners_v2 import config as wconfig  # noqa: E402
+from saturation_engine.services.winners_v2 import stats as st  # noqa: E402
+from saturation_engine.services.winners_v2.evidence import KIND_ACCEPT, KIND_GRAY, KIND_JUDGED_SAME  # noqa: E402
+from saturation_engine.services.winners_v2.scoring import load_build, score_build  # noqa: E402
+
+
+# ── formatting helpers ────────────────────────────────────────────────────────
+def md(x) -> str:
+    return str(x if x is not None else "—").replace("|", "\\|").replace("\n", " ").strip()
+
+
+def n(x) -> str:
+    return f"{x:,}" if isinstance(x, int) else md(x)
+
+
+def pct(a, b) -> str:
+    return f"{a:,} ({100 * a / b:.1f} %)" if b else f"{a:,}"
+
+
+def f3(x) -> str:
+    return "—" if x is None else f"{x:.3f}"
+
+
+def f4(x) -> str:
+    return "—" if x is None else f"{x:.4f}"
+
+
+def money(x) -> str:
+    return "—" if x is None else f"{x:,.0f}"
+
+
+def table(header: list[str], rows: list[list]) -> str:
+    out = ["| " + " | ".join(header) + " |", "|" + "|".join("---" for _ in header) + "|"]
+    out += ["| " + " | ".join(md(c) for c in r) + " |" for r in rows]
+    return "\n".join(out)
+
+
+def q(sql: str, params=None):
+    with connection.cursor() as cur:
+        cur.execute(sql, params or [])
+        return cur.fetchall()
+
+
+def table_exists(name: str) -> bool:
+    return bool(q("SELECT to_regclass(%s) IS NOT NULL", [name])[0][0])
+
+
+# ── sections ──────────────────────────────────────────────────────────────────
+def prior_section(res, data) -> str:
+    pr = res.prior
+    fp = pr.fit_params
+    counts = data.prior_counts
+    N = len(counts)
+    smax = int(fp.get("smax") or st.support_size(max(counts), pr, fp.get("pi", 1.0)))
+    pmf = pr.pmf(smax)
+    obs = Counter(counts)
+    seen = 1.0 - (1.0 - fp.get("pi", 1.0)) ** np.arange(smax + 1)
+    z = float(pmf @ seen)
+    rows = []
+    for k in [1, 2, 3, 4, 5]:
+        L = st._likelihood(k, float(fp["rho"]), float(fp["lam"]), float(fp["pi"]), smax)
+        exp = N * float(pmf @ L) / z
+        rows.append([k, n(obs.get(k, 0)), f"{exp:,.1f}"])
+    tail_obs = sum(v for k, v in obs.items() if k >= 6)
+    tail_exp = N - sum(float(r[2].replace(",", "")) for r in rows)
+    rows.append(["≥ 6", n(tail_obs), f"{tail_exp:,.1f}"])
+    cov = st.good_turing_coverage(counts)
+    ch = st.chao1(counts)
+    return "\n".join([
+        "## 1. Prior empírico-Bayes de S (número real de proveedores)",
+        "",
+        f"Forma: `S = 1 + Y`, `Y ~ BinNeg(r, μ)` (mezcla Gamma–Poisson, research 04 §2.2). Ajuste por **máxima "
+        f"verosimilitud marginal** sobre los conteos observados, deconvolucionando el error de clustering y el "
+        f"muestreo (`fit_prior`, método `{pr.method}`). Conteos usados: **{data.prior_source}** "
+        f"({'clústeres PRODUCT del build' if data.prior_source == 'build' else 'grupos de title_core exacto del catálogo, porque el build tiene menos de 200 clústeres'}).",
+        "",
+        table(["parámetro", "valor"], [
+            ["r", f4(pr.r)], ["μ", f4(pr.mu)], ["E[S]", f4(pr.mean())],
+            ["Var[S]", f4(pr.mu + pr.mu ** 2 / pr.r)],
+            ["P(S = 1)", f4(pmf[1])], ["P(S = 2)", f4(pmf[2])], ["P(S ≥ 3)", f4(1 - pmf[1] - pmf[2])],
+            ["n (conteos)", n(pr.n_obs)], ["ρ̄ usado en la deconvolución", f3(fp["rho"])],
+            ["λ usado", f4(fp["lam"])], ["π", f3(fp["pi"])], ["log-verosimilitud", f"{pr.loglik:,.2f}"],
+            ["convergió", fp.get("converged")],
+        ]),
+        "",
+        "Ajuste: frecuencia observada de `k` frente a la esperada por el modelo (prior → muestreo → error de clustering):",
+        "",
+        table(["k observado", "clústeres", "esperados por el modelo"], rows),
+        "",
+        f"Cobertura muestral de Good–Turing / Chao–Jost sobre estos conteos: **Ĉ = {f4(cov)}**; Chao1 = "
+        f"{'—' if ch is None else f'{ch:,.0f}'} productos (observados {N:,}). Con `f1` dominante, Ĉ baja no significa "
+        "que falten proveedores de *estos* productos: mide la probabilidad de que un listado nuevo sea de un "
+        "producto ya visto. La cobertura externa del catálogo de Dropi (π) sigue desconocida (D-008).",
+    ])
+
+
+def dist_section(res, data) -> str:
+    rows = res.rows
+    tiers = Counter(r.tier for r in rows)
+    order = ["NONE", "UNIQUE", "LOW", "MEDIUM", "HIGH", "SATURATED"]
+    rng = {"NONE": "0", "UNIQUE": "1", "LOW": "2", "MEDIUM": "3–5", "HIGH": "6–10", "SATURATED": "> 10"}
+    N = len(rows)
+    ks = [r.k for r in rows]
+    mism = data.recount_mismatches
+    lines = [
+        "## 2. Distribución de proveedores distintos por clúster PRODUCT",
+        "",
+        "Recuento con `saturation_metrics.distinct_active_suppliers` (proveedores distintos con listados activos "
+        "`PRODUCT`), no el valor almacenado.",
+        "",
+        table(["tier", "proveedores", "clústeres"], [[t, rng[t], pct(tiers.get(t, 0), N)] for t in order]),
+        "",
+        f"Media {statistics.fmean(ks):.3f}; máximo {max(ks)}; clústeres con 1 proveedor {ks.count(1):,}, "
+        f"con 2 {ks.count(2):,}.",
+        "",
+        f"Discrepancias entre `clusters_v2.n_suppliers` y el recuento: **{len(mism)}**.",
+    ]
+    if mism:
+        lines += ["", table(["cluster_id", "almacenado", "recuento"],
+                            [[m["cluster_id"], m["stored"], m["recount"]] for m in mism[:15]])]
+    return "\n".join(lines)
+
+
+def evidence_section(res, data) -> str:
+    naive = [r for r in res.rows if 1 <= r.k <= 2]
+    Nn = len(naive)
+    units = [len(r.evidence.units) for r in naive]
+    bins = [(0, 0), (1, 1), (2, 5), (6, 20), (21, 10 ** 9)]
+    ub = [[f"{a}" if a == b else (f"{a}–{b}" if b < 10 ** 9 else f"> {a - 1}"),
+           pct(sum(1 for u in units if a <= u <= b), Nn)] for a, b in bins]
+    kinds = Counter(u.kind for r in naive for u in r.evidence.units)
+    frag = sum(1 for r in naive for u in r.evidence.units if u.size >= 2)
+    gray_pairs = sum(r.evidence.n_gray_pairs for r in naive)
+    gray_judged = sum(r.evidence.n_gray_judged for r in naive)
+    gray_pend = sum(r.evidence.n_gray_pending for r in naive)
+    vis = sum(1 for r in naive if r.has_visual)
+    stock = sum(1 for r in naive if r.in_stock)
+    marg = [r.margin for r in naive if r.margin is not None]
+    s_, d_ = data.q_gray_counts
+    lines = [
+        "## 3. Evidencia alrededor de los clústeres con ≤ 2 proveedores",
+        "",
+        f"Fuente de pares: **{data.source}**" + (f" (build `{data.source_build}`)" if data.source_build else "") + ".",
+        f"`q_gray` = P(duplicado | par gris sin juzgar) = Beta(3, 17) actualizada con los pares grises juzgados "
+        f"({s_} SAME/VARIANT, {d_} DIFFERENT) = **{f4(res.q_gray)}**; aceptado sin fusionar q = "
+        f"{res.cfg['q_accept_unmerged']}; juzgado SAME sin fusionar q = {res.cfg['q_judged_same']}.",
+        "",
+        table(["concepto", "valor"], [
+            ["clústeres con 1–2 proveedores («ganadores ingenuos»)", n(Nn)],
+            ["pares grises entre proveedores que los tocan", n(gray_pairs)],
+            ["… juzgados", pct(gray_judged, gray_pairs)],
+            ["… pendientes (sin juez o juez inseguro)", pct(gray_pend, gray_pairs)],
+            ["unidades pendientes: gris sin juzgar", n(kinds.get(KIND_GRAY, 0))],
+            ["unidades pendientes: aceptado sin fusionar", n(kinds.get(KIND_ACCEPT, 0))],
+            ["unidades pendientes: juzgado SAME sin fusionar", n(kinds.get(KIND_JUDGED_SAME, 0))],
+            ["unidades que son otro clúster con ≥ 2 proveedores nuevos (fragmento)", n(frag)],
+            ["con embedding visual (ρ = 0.92; si no, ρ = 0.60)", pct(vis, Nn)],
+            ["con stock > 0", pct(stock, Nn)],
+            ["con margen calculable", pct(len(marg), Nn)],
+            ["margen mediano", f3(statistics.median(marg)) if marg else "—"],
+        ]),
+        "",
+        "Unidades pendientes por clúster (cada una: otro clúster o proveedor sin resolver que podría ser el mismo producto):",
+        "",
+        table(["unidades", "clústeres"], ub),
+    ]
+    band_rows = judge_rates_by_band(data)
+    if band_rows:
+        lines += ["", "Tasa de SAME/VARIANT del juez por banda visual (pares entre proveedores juzgados):", "",
+                  table(["visual_cos", "juzgados", "SAME/VARIANT", "tasa"], band_rows)]
+    return "\n".join(lines)
+
+
+def judge_rates_by_band(data) -> list[list]:
+    edges = [0.0, 0.783, 0.85, 0.90, 0.953, 1.01]
+    labels = ["< 0.783", "0.783–0.85", "0.85–0.90", "0.90–0.953", "≥ 0.953", "sin visual"]
+    if data.source == "pair_decisions" and data.source_build:
+        rows = q("""SELECT width_bucket(cp.visual_cos, %s::float8[]) b, COUNT(*),
+                           COUNT(*) FILTER (WHERE upper(d.judge_relation) IN ('SAME','VARIANT'))
+                    FROM pair_decisions d LEFT JOIN candidate_pairs cp USING (pid_a, pid_b)
+                    WHERE d.build_version = %s AND NOT d.same_supplier AND d.judge_relation IS NOT NULL
+                      AND upper(d.judge_relation) <> 'UNSURE'
+                    GROUP BY 1 ORDER BY 1""", [edges, data.source_build])
+    elif table_exists("pair_judgments") and table_exists("candidate_pairs"):
+        rows = q("""WITH j AS (SELECT pid_a, pid_b, bool_or(same_product) s FROM pair_judgments GROUP BY 1, 2)
+                    SELECT width_bucket(cp.visual_cos, %s::float8[]) b, COUNT(*), COUNT(*) FILTER (WHERE j.s)
+                    FROM j JOIN candidate_pairs cp USING (pid_a, pid_b) WHERE NOT cp.same_supplier
+                    GROUP BY 1 ORDER BY 1""", [edges])
+    else:
+        return []
+    out = []
+    for b, tot, same in rows:
+        lab = labels[5] if b is None else labels[min(int(b), 5) - 1]
+        out.append([lab, n(int(tot)), n(int(same)), f"{same / tot:.3f}" if tot else "—"])
+    return out
+
+
+def plow_section(res) -> str:
+    edges = [0, 0.1, 0.5, 0.8, 0.9, 0.95, 0.99, 1.0000001]
+    labs = ["[0, 0.1)", "[0.1, 0.5)", "[0.5, 0.8)", "[0.8, 0.9)", "[0.9, 0.95)", "[0.95, 0.99)", "[0.99, 1]"]
+    rows = []
+    for k in (1, 2):
+        ps = [r.p_low for r in res.rows if r.k == k]
+        lbs = [r.p_low_lb for r in res.rows if r.k == k]
+        h = np.histogram(ps, bins=edges)[0] if ps else [0] * 7
+        hl = np.histogram(lbs, bins=edges)[0] if lbs else [0] * 7
+        for i, lab in enumerate(labs):
+            rows.append([k, lab, n(int(h[i])), n(int(hl[i]))])
+    k3 = [r.p_low for r in res.rows if r.k >= 3]
+    return "\n".join([
+        "## 4. Distribución de P(S ≤ 2)",
+        "",
+        "`p_low` = probabilidad posterior con los parámetros nominales; `p_low_lb` = cota conservadora "
+        "(ρ y q en su percentil 10/90 desfavorable de una Beta con 30 pseudo-observaciones, λ = 0).",
+        "",
+        table(["k", "intervalo", "clústeres (p_low)", "clústeres (p_low_lb)"], rows),
+        "",
+        f"Clústeres con ≥ 3 proveedores: {len(k3):,}; su `p_low` máximo es {f4(max(k3)) if k3 else '—'} "
+        "(solo puede venir de intrusos, λ).",
+    ])
+
+
+def candidates_section(res, data, alphas=(0.05, 0.10, 0.20)) -> tuple[str, dict]:
+    rows, sel = [], {}
+    for a in alphas:
+        r = score_build(data, {**res.cfg, "alpha": a}, prior=res.prior) if a != res.cfg["alpha"] else res
+        c = [x for x in r.rows if x.is_candidate]
+        sel[a] = r
+        byk = Counter(x.k for x in c)
+        bys = Counter(x.status for x in c)
+        rows.append([a, n(len(c)), f4(r.fdr.fdr), f4(r.fdr.p_cutoff), n(byk.get(1, 0)), n(byk.get(2, 0)),
+                     ", ".join(f"{k} {v}" for k, v in sorted(bys.items())) or "—"])
+    return "\n".join([
+        "## 5. Candidatos por nivel de FDR bayesiana",
+        "",
+        "Elegibles: 1–2 proveedores, ≥ `min_listings` listados vendibles, estado ≠ REJECTED. Se ordenan por "
+        "`p_low` y se toma el mayor prefijo cuyo promedio de `1 − p_low` (FDR bayesiana esperada) sea ≤ α "
+        "(research 04 §2.3).",
+        "",
+        table(["α", "candidatos", "FDR esperada del conjunto", "p_low mínimo", "con 1 proveedor",
+               "con 2 proveedores", "estado"], rows),
+    ]), sel
+
+
+def top_section(res, top=50) -> str:
+    c = sorted((r for r in res.rows if r.is_candidate), key=lambda r: r.rank)[:top]
+    rows = [[r.rank, r.cluster_id, (r.canonical_title or "")[:70], r.k, f4(r.p_low), f4(r.p_low_lb),
+             int(r.s_upper90), f3(r.margin), r.status, f"{money(r.price_min)} – {money(r.price_max)}",
+             f4(r.winner_score)] for r in c]
+    return "\n".join([
+        f"## 6. Top-{top} ganadores v2 (α = {res.cfg['alpha']})",
+        "",
+        "Orden = `winner_score` = cota conservadora en cubetas de 0.05, desempate por margen (0.8) y stock (0.2).",
+        "",
+        table(["rank", "cluster", "título canónico", "prov.", "p_low", "p_low_lb", "S₉₀", "margen", "estado",
+               "precio (COP)", "score"], rows) if rows else "_Sin candidatos._",
+    ])
+
+
+def _no_pending_p(r, res):
+    smax = st.support_size(r.k + 1, res.prior, res.cfg["pi"])
+    return st.p_low_saturation(st.posterior_s(r.k, res.prior, r.rho, r.lam, res.cfg["pi"], smax=smax))
+
+
+def _full_recall_p(r, res):
+    smax = st.support_size(r.k + 1, res.prior, res.cfg["pi"])
+    return st.p_low_saturation(st.posterior_s(r.k, res.prior, res.cfg["rho_visual"], r.lam, res.cfg["pi"], smax=smax))
+
+
+def drop_reasons(res):
+    cutoff = res.fdr.p_cutoff if res.fdr.p_cutoff is not None else 1.0
+    out = []
+    for r in res.rows:
+        if not 1 <= r.k <= 2 or r.is_candidate:
+            continue
+        if r.status == "REJECTED":
+            why = "el juez confirmó duplicados (REJECTED)"
+        elif r.ineligible_reason:
+            why = r.ineligible_reason
+        else:
+            p0 = _no_pending_p(r, res)
+            if r.evidence.units and p0 >= cutoff:
+                kinds = {u.kind for u in r.evidence.units}
+                if any(u.size >= 2 for u in r.evidence.units):
+                    why = "pares sin resolver con un clúster de ≥ 2 proveedores (posible fragmento)"
+                elif KIND_ACCEPT in kinds or KIND_JUDGED_SAME in kinds:
+                    why = "pares aceptados sin fusionar"
+                else:
+                    why = "pares grises sin juzgar"
+            elif not r.has_visual and _full_recall_p(r, res) >= cutoff:
+                why = "baja cobertura de recuperación (sin embedding visual, ρ = 0.60)"
+            else:
+                why = f"{r.k} proveedores: el prior y ρ no alcanzan el corte"
+        out.append((r, why))
+    return out
+
+
+def naive_section(res, examples=10) -> str:
+    naive = [r for r in res.rows if 1 <= r.k <= 2]
+    kept = [r for r in naive if r.is_candidate]
+    dropped = drop_reasons(res)
+    reasons = Counter(w for _, w in dropped)
+    by_k = Counter((r.k, w) for r, w in dropped)
+    rows = [[w, n(c), n(by_k.get((1, w), 0)), n(by_k.get((2, w), 0))] for w, c in reasons.most_common()]
+    lines = [
+        "## 7. Regla ingenua (≤ 2 proveedores, sin incertidumbre) frente a v2",
+        "",
+        f"Ganadores ingenuos: **{len(naive):,}** clústeres con 1–2 proveedores. Candidatos v2 (α = "
+        f"{res.cfg['alpha']}): **{len(kept):,}**. Descartados: **{len(dropped):,}** "
+        f"({100 * len(dropped) / max(len(naive), 1):.1f} %).",
+        "",
+        "Motivo del descarte (atribución contrafactual al mismo corte de `p_low`: ¿pasaría sin los pares pendientes? "
+        "¿pasaría con ρ visual?):",
+        "",
+        table(["motivo", "descartados", "con 1 proveedor", "con 2 proveedores"], rows) if rows else "_Ninguno._",
+    ]
+    ex = sorted(
+        ((r, w) for r, w in dropped if r.evidence.units),
+        key=lambda t: (-_no_pending_p(t[0], res), -(t[0].margin or 0), t[0].cluster_id),
+    )[:examples]
+    if ex:
+        pids = set()
+        for r, _ in ex:
+            pids |= {u.best_pair.member_pid for u in r.evidence.units[:3]} | {u.best_pair.other_pid for u in r.evidence.units[:3]}
+        info = {int(pid): (t, sup, name, price) for pid, t, sup, name, price in q(
+            """SELECT p.product_id, p.title, p.supplier_id, COALESCE(s.store_name, s.name), p.sale_price
+               FROM products p LEFT JOIN suppliers s ON s.supplier_id = p.supplier_id
+               WHERE p.product_id = ANY(%s)""", [sorted(pids)])}
+        lines += ["", f"### {len(ex)} ejemplos de ganadores ingenuos descartados", "",
+                  "Los más «seguros» sin los pares pendientes (mayor `p_low` si se ignoraran). Se muestran hasta 3 "
+                  "unidades pendientes por clúster: miembro ↔ listado de otro proveedor."]
+        for r, w in ex:
+            lines += ["", f"**Clúster {r.cluster_id} — {md(r.canonical_title)}** · {r.k} proveedor(es) · "
+                          f"p_low {f4(r.p_low)} (sin pendientes: {f4(_no_pending_p(r, res))}) · {r.status} · "
+                          f"{len(r.evidence.units)} unidades pendientes · motivo: {w}", ""]
+            prow = []
+            for u in r.evidence.units[:3]:
+                a, b = u.best_pair.member_pid, u.best_pair.other_pid
+                ia, ib = info.get(a, ("?", None, None, None)), info.get(b, ("?", None, None, None))
+                prow.append([f"#{a} {ia[0][:45]}", f"{ia[2] or ia[1]}", f"#{b} {ib[0][:45]}", f"{ib[2] or ib[1]}",
+                             money(None if ib[3] is None else float(ib[3])), f3(u.best_pair.visual_cos),
+                             f3(u.best_pair.title_cos), u.best_pair.band, u.kind, u.size, f3(u.q)])
+            lines.append(table(["miembro", "proveedor", "candidato", "proveedor", "precio", "visual_cos", "title_cos",
+                                "banda", "tipo", "prov. nuevos", "q"], prow))
+    return "\n".join(lines)
+
+
+def sensitivity_section(res, data) -> str:
+    base_prior = res.prior
+    naive_ids = {r.cluster_id for r in res.rows if 1 <= r.k <= 2}
+    grid = [
+        ("base", {}, "fijo"),
+        ("modelo «rho» del encargo (sin unidades pendientes)", {"error_model": "rho"}, "fijo"),
+        ("ρ bajo (0.80 visual / 0.45 texto)", {"rho_visual": 0.80, "rho_text_only": 0.45}, "fijo"),
+        ("ρ alto (0.98 / 0.75)", {"rho_visual": 0.98, "rho_text_only": 0.75}, "fijo"),
+        ("q_gray × 0.5", {"q_gray_scale": 0.5}, "fijo"),
+        ("q_gray × 2", {"q_gray_scale": 2.0}, "fijo"),
+        ("q aceptado sin fusionar 0.3", {"q_accept_unmerged": 0.3}, "fijo"),
+        ("q aceptado sin fusionar 0.7", {"q_accept_unmerged": 0.7}, "fijo"),
+        ("intrusos: tasa 0 (λ = 0)", {"intruder_rate": 0.0}, "fijo"),
+        ("intrusos: tasa 0.25", {"intruder_rate": 0.25}, "fijo"),
+        ("λ = 0.05 constante (encargo)", {"lam": 0.05}, "fijo"),
+        ("π = 0.9", {"pi": 0.9}, "fijo"),
+        ("π = 0.5", {"pi": 0.5}, "fijo"),
+        ("π = 0.25", {"pi": 0.25}, "fijo"),
+        ("π = 0.5, prior re-ajustado", {"pi": 0.5}, "re-ajustado"),
+        ("π = 0.25, prior re-ajustado", {"pi": 0.25}, "re-ajustado"),
+    ]
+    rows = []
+    t0 = time.monotonic()
+    for label, over, prior_mode in grid:
+        cfg = {**res.cfg, **over}
+        r = res if not over else score_build(data, cfg, prior=None if prior_mode == "re-ajustado" else base_prior)
+        naive = [x for x in r.rows if x.cluster_id in naive_ids]
+        cand = sum(1 for x in r.rows if x.is_candidate)
+        rows.append([label, prior_mode, n(cand), f4(statistics.fmean([x.p_low for x in naive])) if naive else "—",
+                     n(sum(1 for x in naive if x.p_low >= 0.9)), f4(r.fdr.p_cutoff)])
+    return "\n".join([
+        "## 8. Sensibilidad del número de candidatos (α = 0.10)",
+        "",
+        "Cada fila cambia un parámetro y deja el resto en su valor por defecto. «Prior fijo» = el prior ajustado en "
+        "la corrida base (aísla el efecto del parámetro); «re-ajustado» = empírico-Bayes consistente con el nuevo π.",
+        "",
+        table(["variante", "prior", "candidatos", "p_low medio (≤ 2 prov.)", "p_low ≥ 0.9", "p_low mínimo elegido"],
+              rows),
+        "",
+        f"({time.monotonic() - t0:.0f} s para {len(grid)} corridas.)",
+    ])
+
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("--build", required=True)
+    ap.add_argument("--out", required=True)
+    ap.add_argument("--alpha", type=float, default=0.10)
+    ap.add_argument("--pi", type=float, default=1.0)
+    ap.add_argument("--decisions-build", default=None)
+    ap.add_argument("--prior-source", default="auto", choices=["auto", "build", "title_core"])
+    ap.add_argument("--top", type=int, default=50)
+    ap.add_argument("--examples", type=int, default=10)
+    args = ap.parse_args()
+
+    cfg = wconfig.merged(alpha=args.alpha, pi=args.pi)
+    t0 = time.monotonic()
+    data = load_build(args.build, decisions_build=args.decisions_build, cfg=cfg, prior_source=args.prior_source,
+                      progress=lambda m: print(" ", m, flush=True))
+    t1 = time.monotonic()
+    res = score_build(data, cfg)
+    t2 = time.monotonic()
+    persisted = WinnerV2.objects.filter(cluster__build_version=args.build)
+    p_total = persisted.count()
+    p_cand = persisted.filter(is_candidate=True).count()
+    model_cand = sum(1 for r in res.rows if r.is_candidate)
+    s = res.summary()
+
+    parts = [
+        f"# Evidencia — Ganadores v2 (build `{args.build}`)",
+        "",
+        f"- Generado: {datetime.now().strftime('%Y-%m-%d %H:%M')} (hora local) por "
+        f"`py scripts/winners_report.py --build {args.build} --out {args.out}`. Agente: `agente-ganadores`, "
+        "rama `feat/winners-v2`.",
+        "- Modelo y fórmulas: [`docs/winners-v2.md`](../winners-v2.md); decisiones D-070…D-079 y hallazgos "
+        "H-070…H-079 en `docs/bitacora/`.",
+        "- **Procedencia de las cifras:** las secciones 0–8 son la salida literal de este script (SQL sobre "
+        "`mse_dev` + el modelo de `saturation_engine/services/winners_v2`). Nada está escrito a mano.",
+        "",
+        "## 0. Corrida",
+        "",
+        table(["concepto", "valor"], [
+            ["clústeres PRODUCT", n(s["clusters"])],
+            ["con ≥ 1 proveedor vendible", n(s["with_suppliers"])],
+            ["con 1–2 proveedores (regla ingenua)", n(s["naive_winners"])],
+            ["elegibles (1–2 prov., no REJECTED, listados suficientes)", n(s["eligible"])],
+            [f"candidatos v2 (α = {args.alpha}, π = {args.pi})", n(model_cand)],
+            ["FDR bayesiana esperada del conjunto", f4(s["fdr"])],
+            ["estados", ", ".join(f"{k} {v:,}" for k, v in s["status"].items())],
+            ["fuente de pares", f"{s['source']} ({s['source_build'] or '—'})"],
+            ["λ (intrusos por clúster)", f4(res.rows[0].breakdown["params"]["lam"]) if res.rows else "—"],
+            ["`winners_v2` persistidos para el build", f"{p_total:,} filas, {p_cand:,} candidatos "
+             f"({'coincide' if p_cand == model_cand and p_total == len(res.rows) else 'NO coincide: re-ejecutar score_winners_v2'})"],
+            ["tiempo carga / puntuación", f"{t1 - t0:.1f} s / {t2 - t1:.1f} s"],
+        ]),
+        "",
+        prior_section(res, data),
+        "",
+        dist_section(res, data),
+        "",
+        evidence_section(res, data),
+        "",
+        plow_section(res),
+        "",
+    ]
+    cand_md, _ = candidates_section(res, data)
+    parts += [cand_md, "", top_section(res, args.top), "", naive_section(res, args.examples), "",
+              sensitivity_section(res, data), ""]
+    out = Path(args.out)
+    out.parent.mkdir(parents=True, exist_ok=True)
+    out.write_text("\n".join(parts), encoding="utf-8")
+    print(f"wrote {out} in {time.monotonic() - t0:.0f} s")
+
+
+if __name__ == "__main__":
+    main()
