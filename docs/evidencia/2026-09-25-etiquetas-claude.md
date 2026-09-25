@@ -171,3 +171,13 @@ El orquestador añade una fila por lote (comandos exactos en [etiquetas-claude.m
 - La UI no muestra todavía `claude_label` ni los conteos de Claude (no se tocó `frontend/`); la API ya los entrega.
 - Reentrenar `ps2` y reconstruir con las etiquetas: después de importar lotes y medir el acuerdo (D-194).
 - El umbral de D-194 para retirar la fuente CLAUDE es una propuesta, no una medición.
+
+### Lote `b01` (2026-09-25 08:13 → 08:25)
+
+- Exportación: `py scripts/export_review_pairs.py --batch-id b01 --queues winners,random,gray --per-queue 100 --seed 1` (build `cv2.3`; 300 pares; 1,215 fotos, 29 fallidas por 403 del CDN).
+- Anotación: 4 anotadores en paralelo (subagentes Claude Opus 5.5 bajo el protocolo del orquestador Fable 5.1, `protocolo-anotador.md`), 75 pares cada uno, mirando todas las fotos y sin ver `signals` ni `context`. Archivos `labels-part1..4.csv` → `labels.csv`.
+- Importación: 300 creadas, 0 rechazadas (`import_claude_labels.py`, fuente CLAUDE, `labeled_by = claude-fable-5.1`).
+- Resultado ([acuerdo-b01.md](etiquetas-claude/acuerdo-b01.md)): 257 DIFFERENT, 24 SAME, 12 VARIANT, 7 UNSURE; confianza alta 248. Por cola: `random` 3 positivos/100; `gray` 8/100; `winner_neighbor` 8/75; `intra` (pares dentro de candidatos de 2 proveedores) 17 positivos y **7 DIFFERENT de 25** (fusiones dudosas dentro de candidatos a ganador).
+- Contra el scorer `ps1`: 100 % de acuerdo en las 123 bandas decididas, pero 175/300 quedan GRAY y el `p_same` medio de los SAME es 0.238 (el scorer subestima los positivos verdaderos).
+- Contra `cv2.3`: 94.1 % en las 153 bandas decididas; **9 pares DIFFERENT aceptados por reglas** (4 `TITLE_EXACT` con títulos genéricos de cajas de reloj y bolsas de polvo, 2 `TEXT_ONLY` ≥ 0.96 sin imagen, 1 `PHASH` de plantilla de marca, 2 `VISUAL_TITLE` de modelos/generaciones distintas) y 15 SAME + 3 VARIANT sin fusionar (GRAY).
+- Hallazgos de los anotadores: H-212 (cuentas duplicadas de proveedor), H-213 (ruido de datos).

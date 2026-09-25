@@ -1,0 +1,301 @@
+pair_id,pid_a,pid_b,label,confidence,reason
+949629-1833324,949629,1833324,DIFFERENT,alta,A es estuche de escarcha/confeti para uñas; B es pinza/clip transparente de polygel
+950318-1833324,950318,1833324,DIFFERENT,alta,A son sobres de apliques/pedrería para uñas; B es clip transparente de polygel
+1462064-1650570,1462064,1650570,DIFFERENT,alta,A rejilla plana de silicona con borde; B canastilla verde con figura de cactus set x2
+723011-2150372,723011,2150372,DIFFERENT,alta,A cepillo de silicona con dispensador para bañar mascotas; B es shampoo líquido para brochas
+427242-2073866,427242,2073866,DIFFERENT,media,sin foto en lado B; A es protector de almohada 50x70; B son almohadas rellenas duo (no protector)
+149282-1751566,149282,1751566,DIFFERENT,media,A guante de hilaza blanco liso; B guante naranja con puntos de PVC antideslizantes
+1663815-1751566,1663815,1751566,DIFFERENT,alta,A guante de PVC rugoso para pelar papas; B guante de tela con puntos para trabajo
+401842-1870995,401842,1870995,DIFFERENT,alta,A un collar con medalla eclipse plateada; B duo de collares sol dorado y luna con circones
+1217167-1625449,1217167,1625449,DIFFERENT,media,A lámina PVC mármol negro 30x60; B azulejo adhesivo blanco 30x30; otra medida y acabado
+921041-1990679,921041,1990679,UNSURE,media,sin foto en lado B; A mascarilla Lavdik argán 50 ml; B Magic Hair curly sin imagen para comparar
+783326-1453554,783326,1453554,DIFFERENT,alta,A soporte triangular de esquina con malla para residuos; B aro colgante para bolsa de basura con tapa
+783326-2105611,783326,2105611,DIFFERENT,alta,A soporte triangular con malla desechable; B canastilla escurridora rígida cuello de cisne ESDR-015
+84186-1970256,84186,1970256,DIFFERENT,alta,A pijama top y short estampado Mickey; B top tejido acanalado sin mangas liso
+1412326-1970256,1412326,1970256,DIFFERENT,alta,A blusa corsé de encaje blanca con manga; B top tejido acanalado sin mangas
+212028-1329230,212028,1329230,DIFFERENT,alta,A gafas ojo de gato blancas lente amarillo; B gafas ovaladas infladas tipo máscara
+579556-1329230,579556,1329230,DIFFERENT,media,A gafas envolventes ovaladas de patilla ancha; B gafas infladas de marco continuo; otra montura
+643576-882318,643576,882318,SAME,alta,mismo vape Hyde Rebel Pro 5000 puff; misma carcasa con puntos y boquilla; solo cambian sabores
+50821-1644077,50821,1644077,DIFFERENT,alta,A caja/huacal plegable calada rígida; B bandeja colgante extensible para nevera
+1410374-2139204,1410374,2139204,DIFFERENT,alta,A set margarita de circones con hojas verdes; B set flor esmaltada de pétalos anchos
+1837688-1891177,1837688,1891177,DIFFERENT,alta,A cable splitter jack 3.5 mm a mic y audífono; B adaptador HDMI a micro HDMI
+1044469-1837688,1044469,1837688,DIFFERENT,alta,A adaptador Lightning a jack 3.5 mm; B cable splitter 3.5 mm a mic y audífono
+198082-2137177,198082,2137177,DIFFERENT,alta,A candongas con perla grande; B aretes de tres cristales con cadenas colgantes
+1878997-1944064,1878997,1944064,DIFFERENT,alta,A linterna mini de tres LED compacta; B linterna táctica alargada con zoom tipo T6
+1944064-2139535,1944064,2139535,UNSURE,media,sin foto en lado B y descripción de relleno xxxx; A linterna táctica con zoom
+783232-1752413,783232,1752413,DIFFERENT,alta,A caja dispensadora de papel higiénico de pared; B exprimidor giratorio de tubos
+659297-1752413,659297,1752413,DIFFERENT,alta,A exprimidor de cítricos metálico de palanca; B exprimidor de tubos de pasta dental
+1752413-2151611,1752413,2151611,SAME,alta,mismo exprimidor de tubos rojo con palanca giratoria; mismo molde
+914747-2109105,914747,2109105,DIFFERENT,alta,A Vidvie HS646 jack 3.5 mm; B Reshurk RE-084 conector tipo C; otro modelo
+193361-1688324,193361,1688324,SAME,media,misma crema Beevana Ultra Strength Arthritis bee venom; A foto render; título B con 4 ambiguo
+193361-1849807,193361,1849807,SAME,media,sin foto en lado B; descripción B dice Beevana Ultra Strength igual que el frasco de A
+1476823-2137177,1476823,2137177,DIFFERENT,alta,A aretes colgantes de cono con circones; B aretes de tres cristales con cadenas
+546914-1687759,546914,1687759,DIFFERENT,alta,A dije de ángel orando envuelto en alas; B llamador de ángel jaula corazón con esfera
+546914-1688765,546914,1688765,DIFFERENT,alta,A dije de ángel orando con alas; B llamador de ángel jaula tipo vasija con esfera roja
+546914-1688274,546914,1688274,DIFFERENT,alta,A dije figura de ángel orando; B llamador de ángel jaula redonda con alas y esfera
+568414-1930872,568414,1930872,DIFFERENT,alta,A kit 31 en 1 de puntas de precisión; B un solo mini destornillador doble punta
+303258-2107172,303258,2107172,SAME,media,misma trampa adhesiva tipo libro verde con pegante amarillo; cambia la marca impresa
+1913389-1931733,1913389,1931733,DIFFERENT,alta,misma marca Fitovit pero A citratos de potasio y magnesio; B bebida energizante Photenx
+882110-918842,882110,918842,DIFFERENT,alta,A gafas ojo de gato adulto con recorte; B gafas infantiles Hello Kitty con moño
+882110-1880597,882110,1880597,DIFFERENT,alta,A gafas ojo de gato para persona; B gafas redondas metálicas para mascota
+212028-882110,212028,882110,DIFFERENT,alta,A ojo de gato fina blanca lente amarillo; B ojo de gato grande negra con recorte superior
+2110868-2136785,2110868,2136785,DIFFERENT,alta,A crema depilatoria EELHOE; B crema blanqueadora Face&Body; otra función
+253017-2110868,253017,2110868,DIFFERENT,alta,A borrador de vello de cristal nano; B crema depilatoria EELHOE en tubo
+971644-1847371,971644,1847371,DIFFERENT,alta,A dispensador de jabón con esponja y bandeja; B esponja comprimida de celulosa con figuras
+1039279-1565889,1039279,1565889,SAME,alta,mismos audífonos NIA 502 blancos jack 3.5 mm; misma caja ControlTalk en ambos
+1864448-2107120,1864448,2107120,DIFFERENT,alta,A sombrilla parasol para parabrisas de carro 130 cm; B paraguas personal mini plegable
+351306-2107120,351306,2107120,DIFFERENT,media,ambos mini paraguas de mango bola; A estuche píldora bicolor; B estuche rígido ovalado negro
+707211-2107120,707211,2107120,DIFFERENT,media,A mini sombrilla plana con tope cuadrado y estuche con cremallera; B mango bola y etiqueta amarilla
+31333-1899638,31333,1899638,DIFFERENT,alta,A cortador/triturador cilíndrico de pastillas; B pastillero organizador rectangular
+1669222-2071696,1669222,2071696,VARIANT,alta,mismo NH Advance vitamina C + zinc 30 tabletas; B es pack x2
+1818237-2131140,1818237,2131140,DIFFERENT,alta,A gafas deportivas polarizadas espejadas; B gafas de visión nocturna sobrepuestas amarillas
+96468-1624125,96468,1624125,DIFFERENT,alta,A mini sopletes encendedores tipo antorcha; B encendedor largo de estufa Floppi con recarga de gas
+47978-70411,47978,70411,DIFFERENT,alta,A mascarilla facial dorada de colágeno; B chupo de silicona para ejercitar y adelgazar rostro
+1565538-2091396,1565538,2091396,DIFFERENT,alta,misma marca Nicor pero A barra primer de poros con corazones; B barra hidratante antiarrugas rosa
+1594335-2042196,1594335,2042196,DIFFERENT,media,A caja x12 Klipp gel con repuesto ámbar; B esfero genérico con código de barras en el cuerpo
+1500659-1620392,1500659,1620392,SAME,alta,mismo frasco 15 Day Cleanse Mila Mi Amor 30 cápsulas; ambos por unidad
+904827-2113572,904827,2113572,DIFFERENT,alta,A tanga brasilera algodón con encaje pack x3; B pack x5 panty de encaje completo otro corte
+904827-907774,904827,907774,DIFFERENT,media,A tangas brasileras; B foto de bralettes de encaje; precio 100 y descripción de pañitos
+1408382-1670906,1408382,1670906,DIFFERENT,alta,A cartas Uno H2O transparentes; B juego de cartas Fase 1 otro juego
+724630-1963014,724630,1963014,DIFFERENT,alta,A esencia capilar West&Month en tubo roll-on 20 ml; B gotero anticaída genérico en frasco ámbar
+443204-1003093,443204,1003093,DIFFERENT,alta,A gafas de soldar fotosensibles solares TX-012; B gafas de soldar redondas abatibles clásicas x2
+1003093-1501261,1003093,1501261,DIFFERENT,alta,A gafas de soldar redondas abatibles; B gafas de sol infantiles Solkids
+97062-305687,97062,305687,DIFFERENT,alta,A tabla de picar plana estampada flamencos 30x20; B tabla plegable con platón de silicona
+97062-2116846,97062,2116846,DIFFERENT,alta,A tabla estampada flamencos; B tabla negra doble cara descongeladora con borde verde
+1017465-1433798,1017465,1433798,DIFFERENT,alta,A biberón cuchara dispensadora 90 ml; B cuchara doble cabeza silicona y raspador de fruta
+349571-1990004,349571,1990004,DIFFERENT,media,sin foto en lado B; A spray Maccallure Fit Me Pro 100 ml; B otra marca Lula aroma pepino
+1909531-2003169,1909531,2003169,DIFFERENT,alta,A tendedero retráctil redondo cromado; B cierrapuertas automático cuadrado con cable
+1345713-1821800,1345713,1821800,DIFFERENT,alta,A soporte de mentón para casco con clip de celular; B base hebilla de liberación rápida GoPro
+1596958-1843216,1596958,1843216,DIFFERENT,alta,A gafas plegables cuadradas translúcidas; B gafas rectangulares Moikkan polarizadas
+1363131-1496522,1363131,1496522,DIFFERENT,baja,mismo gorro acolchado de doble rollo; título A es combo + rodillera; fotos A solo muestran gorro
+1363131-1908915,1363131,1908915,DIFFERENT,baja,mismo gorro protector de doble rollo con estampado; título A es combo + rodillera y B solo gorro
+1859884-2000696,1859884,2000696,DIFFERENT,alta,A triqui de madera con fichas X/O; B triqui electrónico Giiker 3 en 1
+502454-1565266,502454,1565266,DIFFERENT,media,misma familia de cubo de bolitas giratorio; A forma de lata; B forma de pulpo con tentáculos
+429365-502454,429365,502454,DIFFERENT,media,misma familia de juguete de bolitas giratorio; A esfera Mickey con anillos; B cilindro tipo lata
+31377-306290,31377,306290,DIFFERENT,alta,A esponjas redondas de silicona para lavar platos x3; B alfombrilla exfoliante de ducha con ventosas
+306290-716440,306290,716440,DIFFERENT,alta,A alfombrilla exfoliante de silicona para espalda y pies; B cepillo CZS-1 con dispensador de champú
+2074309-2126398,2074309,2126398,DIFFERENT,alta,misma marca Oxylaky y frasco gotero pero A es regulador de ánimo (verde) y B articulaciones (lila); otra fórmula
+1616589-2031612,1616589,2031612,SAME,alta,mismo empaque Col-Nclin 450 g con pitaya papaya piña; cambia solo la foto
+1738817-1738819,1738817,1738819,SAME,alta,misma bolsa QB semilla de aguacate aguaje 450 g; foto idéntica
+1920751-1938470,1920751,1938470,VARIANT,alta,mismo frasco Betaglucanos Ganoderma Greensofg 100 und; A x1 y B pack x3
+1938462-1938470,1938462,1938470,VARIANT,alta,mismo frasco Betaglucanos Ganoderma Greensofg 100 und; A pack x2 y B pack x3
+1684659-2027259,1684659,2027259,SAME,alta,mismo llavero quita motas verde translúcido con correa de cuero y sello dorado
+1824581-1824808,1824581,1824808,VARIANT,alta,mismo reloj G-FRC Sport pantalla holográfica WR 50M; A rosado y B blanco
+1824634-1824808,1824634,1824808,DIFFERENT,alta,A caja cuadrada transparente WR 5ATM; B caja tonel con pantalla holográfica; otro modelo
+1824740-1824808,1824740,1824808,DIFFERENT,alta,A caja tonel transparente con 4 botones WR 3ATM; B modelo G-FRC Sport holográfico; otro modelo
+1824746-1824808,1824746,1824808,DIFFERENT,alta,A caja tonel negra transparente WR 3ATM; B modelo G-FRC Sport holográfico blanco; otro modelo
+2162762-2162909,2162762,2162909,SAME,alta,mismo gotero Inspira Men 30 ml; mismas piezas gráficas en ambos lados
+1869229-1869236,1869229,1869236,SAME,alta,misma caja verde Tablero Cognitivo Letras Mayúsculas con fichas y marcador
+1931826-2085735,1931826,2085735,DIFFERENT,alta,A bolsas de polvo Peach Mango con sobres x3; B frasco de 60 cápsulas de yerba mate; otro formato
+2140773-2140836,2140773,2140836,VARIANT,alta,mismas láminas de espejo acrílico dorado autoadhesivo; A x20 y B x10 unidades
+1849490-1849498,1849490,1849498,VARIANT,media,misma palanca de cambios doble IPBK; A muestra varios colores y B solo la roja
+1749143-1884570,1749143,1884570,VARIANT,alta,mismo frasco Castaño de Indias 600 mg 100 softgels; A x1 y B pack x3
+1163562-1183017,1163562,1183017,SAME,alta,misma caja Bella Cosmetics 24 uñas con fotos idénticas; diseños surtidos
+1892092-2003991,1892092,2003991,DIFFERENT,alta,A Homeline vinilo azul 1.50x2.00 ref 604; B Naonao PEVA estampada 180x180; otro producto
+2105948-2105968,2105948,2105968,SAME,media,sin foto en lado B; título idéntico L-isoleucina leucina valina 400 g del mismo fabricante Natural Health
+678233-878167,678233,878167,DIFFERENT,alta,A pipeta Floppi cuadrada pequeña 18 ml; B aerosol Floppi alargado universal; otro formato
+2095865-2096244,2095865,2096244,VARIANT,media,sin foto en lado A; mismo cuadro dólar 120x50 cm con igual descripción; cambia la paleta verde-intenso vs verde-morado
+1650613-1875200,1650613,1875200,UNSURE,media,ambas fotos son solo el logo Alma Verde; A título PRIV genérico y B SuperMagnesio x2
+1825878-1829158,1825878,1829158,VARIANT,alta,mismo gotero Breatify cuidado oral 30 ml; A x1 y B pack x3
+1967713-1967723,1967713,1967723,SAME,alta,misma foto de 3 potes Old School Creatine 300 g; ambos x3 unidades
+1904802-1935038,1904802,1935038,SAME,alta,mismo lápiz Katelia Touch Up 4 en 1 rosado; mismas fotos
+1025270-1745209,1025270,1745209,DIFFERENT,alta,A frasco Tommy Girl; B Jean Paul Gaultier Le Beau Le Parfum; otra fragancia
+1983888-2127573,1983888,2127573,DIFFERENT,alta,sin foto en lado A; A suplemento Pretant de Vitalcom y B sandalia de plataforma beige; otro objeto
+10062-654745,10062,654745,DIFFERENT,alta,A linterna táctica con zoom en estuche; B luz solar LED de suelo con estaca; otro producto
+410053-1290578,410053,1290578,DIFFERENT,alta,A gorro navideño de Papá Noel; B máscara de conejo tornasol con luces; otro producto
+1850610-1972142,1850610,1972142,DIFFERENT,alta,A combo Santal 33 Valentino Amethyst Bharara; B combo Xerjoff Orientica 212 VIP Black; otros perfumes
+990149-1475283,990149,1475283,DIFFERENT,alta,A máquina cortadora de pelo VGR con base; B cepillo quita pelos de mascota FurWizard; otro producto
+1915877-1964437,1915877,1964437,DIFFERENT,alta,A escurridor de loza metálico fijo de 3 niveles; B carrito plegable de canastas con ruedas; otro producto
+1122837-2028826,1122837,2028826,DIFFERENT,alta,A estante para microondas 48x49 cm; B esquinero triangular de 2 niveles 34 cm; otro producto
+800380-1838560,800380,1838560,DIFFERENT,alta,A trapero plano con balde plegable; B basurero plegable colgante 8 L; otro producto
+863838-2127515,863838,2127515,DIFFERENT,media,misma familia de zapatero con forro gris pero A tiene 10 niveles y B unos 8; otra clase de tamaño
+698072-1723298,698072,1723298,DIFFERENT,alta,A cera quita rayones para auto; B lubricante íntimo en sachet sabor fresa; otro producto
+658168-1143728,658168,1143728,DIFFERENT,alta,A gafas lupa Mighty Sight con LED; B lámpara LED de madera con base magnética; otro producto
+374706-2134581,374706,2134581,DIFFERENT,alta,A Nicer Dicer verde clásico; B picatodo gris con tapa abatible y otras cuchillas; otro modelo
+1992687-1997564,1992687,1997564,DIFFERENT,alta,A bolso cámara negro con strass y logo triangular; B bolso ovalado estampado serpiente; otro modelo
+304772-1215250,304772,1215250,DIFFERENT,alta,A muñeca con vestido de novia y velo; B muñeca en caja con castillo y corona; otro producto
+455754-741670,455754,741670,DIFFERENT,alta,A dispensador de huevos rodante para nevera; B dispensador giratorio de granos de pared 6 espacios; otro producto
+1388887-1653232,1388887,1653232,DIFFERENT,alta,A rejilla tragante de aluminio para desagüe; B pala redonda #4 Bellota; otro producto
+667743-1872690,667743,1872690,DIFFERENT,alta,A limpiador dental eléctrico rosado; B set de cepillos para teteros con base de dinosaurio; otro producto
+1804851-1978542,1804851,1978542,DIFFERENT,alta,A gramera de bolsillo con plato de acero; B báscula de cocina SH-150 con bowl; otro modelo
+685182-1678726,685182,1678726,DIFFERENT,alta,A cinta butil impermeable en rollo; B panel adhesivo de pared imitación madera; otro producto
+1629538-1845832,1629538,1845832,DIFFERENT,alta,A nebulizador de malla portátil con mascarilla; B irrigador bucal recargable; otro producto
+99622-2081996,99622,2081996,DIFFERENT,alta,A audífonos F9 con pantalla LED; B combo bolso antirrobo más audífonos M10; combo y otro modelo
+731650-1776953,731650,1776953,SAME,media,mismo audífono de diadema P9 clon de AirPods Max; A muestra caja P9 Plus que podría ser otra versión
+1834196-2162908,1834196,2162908,DIFFERENT,alta,A kit probador de compresión y fugas en maletín; B kit de cilindro para moto BWS; otro producto
+294882-1882705,294882,1882705,DIFFERENT,alta,A linterna llavero COB recargable; B pastillas Vi King de maca en bolsa roja; otro producto
+1683182-1894395,1683182,1894395,DIFFERENT,alta,A gorro de gel frío/calor para migraña; B banda de tela con audífonos Bluetooth; otro producto
+1838560-2086091,1838560,2086091,DIFFERENT,alta,A basurero plegable colgante; B tabla de picar plegable con colador 3 en 1; otro producto
+884988-1655304,884988,1655304,DIFFERENT,alta,A linterna táctica mini con COB lateral; B lámpara de luna 16 colores con control; otro producto
+135512-2135467,135512,2135467,DIFFERENT,alta,A máquina de motilar Werhl 8598; B afeitadora de láminas VGR V-308; otro producto
+2021881-2142604,2021881,2142604,DIFFERENT,alta,A banda de pedal con manija para abdomen; B correa de yoga aérea para puerta; otro producto
+1573623-1997745,1573623,1997745,DIFFERENT,alta,A micrófono karaoke Q7 con parlante integrado; B set Stitch de parlante con micrófono aparte; otro producto
+824241-1114687,824241,1114687,DIFFERENT,alta,A manguera neón LED de un color; B tira RGB 5050 con control por app; otro producto
+136724-864071,136724,864071,DIFFERENT,alta,misma marca Remington pero A Shine Therapy aguacate verde y B Keratin Therapy dorada; otro modelo
+1922678-2137312,1922678,2137312,DIFFERENT,alta,A kit de 5 ejercitadores de mano; B kit capilar con cepillo y atomizador; otro producto
+570200-1550339,570200,1550339,DIFFERENT,alta,A bombillo de 4 aspas RGB con parlante; B audífonos gamer TWS blancos; otro producto
+669666-2076465,669666,2076465,DIFFERENT,alta,A licuadora portátil tipo vaso rosada; B fundas portacanilleras de fútbol; otro producto
+437119-2139027,437119,2139027,DIFFERENT,alta,fotos de A muestran sérum Hismile V34 pese al título Smilekit; B tiras blanqueadoras Smilekit; otro producto
+918021-1942924,918021,1942924,DIFFERENT,alta,A calentador de cera roll-on con cartucho; B depilador IPL de luz pulsada; otro producto
+757392-1772000,757392,1772000,DIFFERENT,alta,A dispensador giratorio de granos de 4 depósitos; B organizador rodante de huevos 4 niveles; otro producto
+1655833-2158123,1655833,2158123,DIFFERENT,alta,A mini ventilador de mesa DianDi con aspas; B soplador turbo de aire compacto; otro producto
+1981959-2009166,1981959,2009166,DIFFERENT,alta,A hervidor eléctrico de huevos de 2 pisos; B vibrador Swan con app; otro producto
+1865950-1953463,1865950,1953463,DIFFERENT,alta,A surtido de maquillaje adulto con agua de rosas y paleta; B estuche infantil Hello Kitty; otro producto
+340746-2152760,340746,2152760,DIFFERENT,alta,A extensor de grifo giratorio 720 cromado; B filtro purificador de carbón para grifo; otro producto
+1595523-2094444,1595523,2094444,DIFFERENT,alta,A celular de juguete Kuromi con carcasa; B par de celulares infantiles con videollamada x2; otro producto
+1123603-1283074,1123603,1283074,DIFFERENT,alta,A chaqueta acolchada de hombre con capota; B sandalia de plataforma con amarre SR6801; otro producto
+1336409-2086734,1336409,2086734,DIFFERENT,alta,A mini bolso de pana beige; B sartén granito con tapa de vidrio; otro producto
+1048707-1867297,1048707,1867297,DIFFERENT,alta,foto de A es un doppler fetal JSL-T501 pese al título reloj; B reloj de dama con correa imantada; otro producto
+374717-1448645,374717,1448645,DIFFERENT,alta,A hervidor eléctrico plegable de silicona; B ventilador plegable de mesa; otro producto
+924883-1842380,924883,1842380,DIFFERENT,alta,A mini selladora manual de bolsas; B bolsas para empacadora al vacío sin máquina; accesorio vs producto
+253496-1085861,253496,1085861,DIFFERENT,alta,A faja correctora de papada facial; B férula correctora de juanete; otro producto
+1882781-1967801,1882781,1967801,DIFFERENT,alta,conjunto deportivo de licra estampado vs organizador acrílico giratorio de maquillaje
+1517715-2018355,1517715,2018355,UNSURE,media,B es foto placeholder (X roja) y título PRIVADO; no se puede ver el producto
+273685-2150615,273685,2150615,DIFFERENT,alta,mini parche EMS mariposa para cuello vs entrenador EMS de glúteos en forma de U
+676120-2131584,676120,2131584,DIFFERENT,alta,set de 6 cuchillos Zepter + afilador vs mandolina picadora de verduras roja
+1720175-2113602,1720175,2113602,DIFFERENT,alta,hervidor eléctrico plegable de silicona vs mini lavadora plegable 9L
+900171-1100523,900171,1100523,DIFFERENT,alta,almohada en U para mascotas vs abrigo peluche de mujer
+1664280-2141317,1664280,2141317,DIFFERENT,alta,bebida Shilajit 125 ml x2 vs shampoo cubre canas x4 de 1000 mL; B sin foto pero texto inequívoco
+1991200-2104732,1991200,2104732,DIFFERENT,alta,látigo de cuero vs almohada cervical masajeadora eléctrica
+212433-260172,212433,260172,DIFFERENT,media,ambos encrespadores eléctricos; A cuerpo con indicadores LED y tapa; B otro cuerpo con pantalla digital
+1629859-1907418,1629859,1907418,DIFFERENT,alta,audífonos de clip abierto con estuche con pantalla vs audífonos in-ear de otro diseño
+1790399-1826176,1790399,1826176,DIFFERENT,alta,combo Yara + Light Blue + perfumero vs perfume Sauvage Dior suelto
+1984637-2086679,1984637,2086679,DIFFERENT,alta,cortadora Kemei KM-5083 con base vs trimmer New Nova NS-216
+1936657-1950998,1936657,1950998,DIFFERENT,alta,taladro verde 20V genérico vs taladro turquesa tipo Makita 21V sin escobillas; otro modelo y maletín
+798777-1591034,798777,1591034,DIFFERENT,media,foto A humidificador en forma de lata; B humidificador cilíndrico H2O con luz RGB
+1636753-2087315,1636753,2087315,DIFFERENT,alta,A foto genérica pero texto dice bandas elásticas x5 + báscula; B set de ollas Alfusa
+932090-1906768,932090,1906768,DIFFERENT,media,ambos masajeadores EMS de pies; A plegable con silueta de pies; B alfombra rectangular con control redondo
+690763-1276914,690763,1276914,DIFFERENT,alta,alfombra escurridora de platos con rejilla vs tapete de baño de diatomita ovalado
+1765343-2113983,1765343,2113983,DIFFERENT,media,A caminador mecedora con bandeja; B fotos son dibujos genéricos y texto describe coche de paseo
+374706-1889131,374706,1889131,DIFFERENT,alta,picador manual tipo Nicer Dicer verde vs picadora eléctrica Sokany 2 L
+129589-304580,129589,304580,DIFFERENT,alta,corral plegable de tela para mascotas vs comedero plástico redondo
+763199-2141698,763199,2141698,DIFFERENT,alta,tenis réplica Adidas de rayas vs tenis réplica Lacoste con V gris; otro modelo
+1072430-2158955,1072430,2158955,UNSURE,media,sin foto en lado A (403); A botella térmica LED 500 ml; B vaso café con tapa digital; no verificable
+1975099-2095983,1975099,2095983,DIFFERENT,alta,batidor manual de resorte vs kit Kemei KM-8551 de 3 máquinas de barbería
+2119546-2140591,2119546,2140591,DIFFERENT,alta,mochila de viaje grande con compartimento de zapatos vs bolso pechera antirrobo con candado
+447478-1641995,447478,1641995,DIFFERENT,alta,jogger de jean rígido roto vs tenis tipo Converse de plataforma
+850729-1880357,850729,1880357,DIFFERENT,alta,esposas con peluche y dados vs masajeador facial de cuello con luz LED
+888718-2090586,888718,2090586,DIFFERENT,alta,kit 3 bandas de tela para cadera vs set 5 minibandas de látex
+1832973-2116532,1832973,2116532,DIFFERENT,alta,dispensador de masa para cupcakes 4 tazas vs atomizador de aceite de vidrio 100 ml
+721661-1444129,721661,1444129,SAME,alta,mismo intercomunicador BT12 para casco; misma unidad con botones + - y audífonos de espuma
+1936032-1990456,1936032,1990456,DIFFERENT,alta,plumilla limpiaparabrisas 20 pulgadas vs esmalte de uñas; B sin foto pero texto inequívoco
+1987124-2089259,1987124,2089259,DIFFERENT,alta,ejercitador de piso pélvico con contador vs alfombra EMS para pies
+894628-1947851,894628,1947851,DIFFERENT,alta,escurridor de platos de 2 niveles vs reloj réplica Tissot
+1226717-1649699,1226717,1649699,DIFFERENT,alta,diadema inalámbrica con orejas de gato vs diadema gamer con luz LED y micrófono
+455754-613052,455754,613052,DIFFERENT,alta,dispensador de huevos para nevera vs dispensador de jabón con esponja
+163224-1851738,163224,1851738,DIFFERENT,alta,triturador de ajo manual curvo vs batidora de mano eléctrica
+79389-155486,79389,155486,DIFFERENT,alta,ganchos organizadores de ropa x5 vs minibandas elásticas de látex x5
+1710078-1878649,1710078,1878649,DIFFERENT,alta,humidificador cápsula espacial con astronauta vs humidificador jarrón efecto madera
+369198-2149429,369198,2149429,DIFFERENT,alta,diadema bluetooth vs parlante portátil grande tipo Boombox
+1683435-1760283,1683435,1760283,DIFFERENT,alta,mini motosierra inalámbrica 48V vs licuadora personal Shake n Take
+1646116-1974051,1646116,1974051,DIFFERENT,alta,plancha de cabello Remington aguacate vs buzo con capota Alan Walker
+2116435-2161693,2116435,2161693,DIFFERENT,alta,tenis réplica Adidas Guo Chao de hombre vs tenis réplica Vans de dama blanco rosado
+537022-1674353,537022,1674353,DIFFERENT,alta,body manga larga cuello alto vs traje de baño entero escote en V
+1836344-2096948,1836344,2096948,DIFFERENT,alta,combo de 8 perfumes árabes vs promo de 4 perfumes distintos + perfumero
+1475812-2160890,1475812,2160890,DIFFERENT,alta,aspiradora de mano recargable vs soplador turbo Violent 48V con batería
+1827351-1941151,1827351,1941151,DIFFERENT,alta,tenis blancos tipo Polo vs reloj réplica Hublot
+585170-1512982,585170,1512982,UNSURE,media,sin foto en lado B; A dice AirPods 2da gen pero foto es estuche tipo Pro 2; no verificable
+1689299-2023134,1689299,2023134,DIFFERENT,alta,pantalón de dril de hombre vs edredón queen con ovejero
+1914158-2060925,1914158,2060925,DIFFERENT,media,ambas cámaras IP de 2 lentes; A gris con sirena roja y azul; B blanca sin sirena y otro frente
+636241-1300314,636241,1300314,DIFFERENT,alta,ventilador de cuello tipo diadema vs enfriador de aire cubo Arctic Air
+452306-1890359,452306,1890359,VARIANT,media,mismo dispensador USB de botellón con pico de acero; colores invertidos blanco/negro
+1474479-1681930,1474479,1681930,DIFFERENT,media,ambos astronautas proyector con parlante; B MXS-003 con orejas redondas y lente de luna arriba; A otro casco
+1379522-1723875,1379522,1723875,DIFFERENT,alta,electroestimulador TENS con pantalla y chanclas vs kit chaleco reductor + masajeador mariposa
+788716-1613071,788716,1613071,DIFFERENT,media,ambos tapetes EMS de pies; A forma ovalada de dos lóbulos; B cuadrado (título lo dice)
+1461351-2164163,1461351,2164163,DIFFERENT,alta,tenis blanco con franjas verdes tipo Samba vs tenis de lona plataforma con parches tipo Converse
+1694577-1930758,1694577,1930758,DIFFERENT,alta,combos de 4 perfumes distintos; solo coincide Khamrah; resto Bharara/Thank u next vs 212/Yara/Orientica
+648496-1965062,648496,1965062,DIFFERENT,alta,mini waflera de corazón vs máquina para 7 mini donas
+1742226-1962202,1742226,1962202,VARIANT,media,mismo tapete inflable de agua para bebé rectangular; cambia el estampado marino; B g1 es foto de reloj errada
+2066126-2125726,2066126,2125726,DIFFERENT,alta,zapato réplica Timberland de hombre vs tenis réplica Adidas de dama dorado
+711560-790148,711560,790148,DIFFERENT,media,AirPods Pro 1ra generación vs AirPods Pro 2da generación; otra generación según título y caja
+922536-2156781,922536,2156781,DIFFERENT,alta,tensiómetro de brazo con brazalete vs tensiómetro de muñeca negro
+339439-1972251,339439,1972251,DIFFERENT,alta,masajeador de cuello cuerpo ovalado con botón vs masajeador 3 en 1 con anillo dorado y cabezales
+223147-518801,223147,518801,UNSURE,baja,A dice barbera 3 en 1 (¿kit?) a 40k pero foto solo muestra T9 Buda; B patillera T9 negra/dragón suelta a 12k
+1941849-2084425,1941849,2084425,DIFFERENT,alta,bomba dispensadora para botellón vs jabonera automática con sensor
+255540-1224196,255540,1224196,DIFFERENT,alta,lámpara solar de pared 100 LED vs lámpara solar tipo cámara con 7 focos y control
+902621-1922015,902621,1922015,DIFFERENT,alta,kit de 4 perfumes (Invictus/1 Million/212 Black) vs promo de 5 perfumes distintos + perfumero
+667250-1011494,667250,1011494,DIFFERENT,alta,escurridor de platos sobre lavaplatos 65 cm vs bandeja de silicona para grifo
+164649-1921692,164649,1921692,DIFFERENT,alta,lima eléctrica de uñas para mascotas vs kit de peluquería con máquina y tijeras
+908212-1862319,908212,1862319,DIFFERENT,alta,molde bazuca para sushi vs dispensador de rollos de cocina con especiero
+431484-775780,431484,775780,DIFFERENT,media,ambos smartwatch clon de Apple Watch; referencia T500 vs X7 FitPro; otro modelo
+1720420-2164839,1720420,2164839,DIFFERENT,alta,zapatero abierto de tubos 6 niveles vs zapatero con cajones translúcidos y laterales de tela
+1552974-2120868,1552974,2120868,DIFFERENT,alta,kit de 3 bandas cortas con tobilleras vs set de 11 piezas con 5 tubos largos y manijas
+732695-1537880,732695,1537880,DIFFERENT,alta,ventilador triple para carro vs ventilador recargable con pinza
+2023801-2134177,2023801,2134177,DIFFERENT,media,ambos combos aguacate con el mismo cepillo secador; A trae rizador de un tubo; B trae ondulador de 3 tubos
+2077367-2134731,2077367,2134731,DIFFERENT,media,misma línea Moschino de oso pero otra fragancia; Toy 2 Bubble Gum EDT rosado vs Toy Boy EDP negro
+999437-1751166,999437,1751166,DIFFERENT,alta,combos de perfumes distintos; solo coincide Le Beau; Ombre Nomade/Club de Nuit vs Born in Roma/Mon Paris
+1069753-1874410,1069753,1874410,DIFFERENT,alta,A es cojín de gel en panal para asiento; B es almohada cervical de espuma con gel para dormir
+2021131-2135761,2021131,2135761,DIFFERENT,alta,A es linterna de mano con zoom y luz lateral; B es linterna frontal de cabeza con doble LED y banda
+1337801-1723383,1337801,1723383,DIFFERENT,alta,mismo limpiador eléctrico de brochas pero B es combo con mascarilla Green Mask Stick; combo vs suelto
+1646075-2084883,1646075,2084883,DIFFERENT,media,A es cámara PTZ blanca de un lente con 2 antenas; B es cámara negra de tres lentes
+1894244-1920838,1894244,1920838,DIFFERENT,media,sin foto en lado A; texto A afilador + cuchillo + pelador vs B juego de 6 piezas con 4 cuchillos
+156706-2021177,156706,2021177,SAME,alta,misma afeitadora Geemy GM-566 3 en 1 azul; misma caja y cabezales; modelo GM566 en ambos
+659579-2064893,659579,2064893,DIFFERENT,alta,A es mini proyector cubo blanco y amarillo; B es proyector cilíndrico giratorio tipo HY300
+915412-1714607,915412,1714607,DIFFERENT,alta,A es lima eléctrica de uñas para mascota; B es máquina de motilar con peines y kit
+717514-2051513,717514,2051513,DIFFERENT,alta,A es set de 12 utensilios de silicona con mango de madera; B es juego de 6 cuchillos con tijera
+1158053-1934977,1158053,1934977,DIFFERENT,alta,A es masajeador de cabeza de garras con bolas; B es cepillo de silicona para lavar el cabello
+218977-667155,218977,667155,DIFFERENT,alta,A es cepillo quitapelos de paleta con base autolimpiante; B es rodillo de cámara con tapa tipo ChomChom
+6967-2125368,6967,2125368,DIFFERENT,alta,A es par de fajas de brazo de neopreno; B es camiseta chaleco de neopreno de torso
+1684993-2130413,1684993,2130413,DIFFERENT,alta,A es tenis tipo New Balance con N lateral; B es tenis tipo Adidas blanco rosa de otro diseño
+763199-2097375,763199,2097375,DIFFERENT,alta,A es Adidas de suela maxi para caballero; B es Adidas Bounce de dama con otra suela y corte
+1894463-2020491,1894463,2020491,SAME,media,mismo parlante réplica JBL Xtreme 4 con correa; B muestra varios colores; mismo cuerpo y logo
+413050-1967597,413050,1967597,DIFFERENT,media,misma tela algodón perchado pero A es pantaloneta de hombre larga y B short de dama corto
+217873-1840785,217873,1840785,DIFFERENT,alta,A es lámpara solar de poste 200W con panel aparte; B es pack x4 lámparas de pared con panel integrado
+1834173-2025909,1834173,2025909,DIFFERENT,alta,combo de 3 perfumes (Le Beau; Sauvage; Ombre Nomade) vs combo de 5 perfumes distintos (212; Eros...)
+1824909-1874850,1824909,1874850,DIFFERENT,alta,A es chaqueta torera de cuero sintético; B es conjunto de falda y chaqueta en bengalina
+342738-1922742,342738,1922742,VARIANT,media,mismo perfume Bleu de Chanel 100 ml; foto A es EDT y B es EDP; cambia la concentración
+1712502-1829026,1712502,1829026,DIFFERENT,media,soportes giratorios 360 con bandeja distinta: A esquinas redondeadas y 1 hueco; B rectangular con 2 huecos
+1961967-2109366,1961967,2109366,DIFFERENT,alta,A es destornillador naranja 4.8V clásico de 45 piezas; B es modelo negro con gatillo rojo y carga USB
+636057-1889829,636057,1889829,DIFFERENT,alta,A es ventilador de pie plegable telescópico; B es mini enfriador vertical con asa y agua
+1548770-1815253,1548770,1815253,DIFFERENT,alta,A son mini parlantes cubo USB genéricos; B son parlantes Genius SP-HF180 de madera rectangulares
+662176-2093102,662176,2093102,DIFFERENT,alta,A es patillera VGR V-071 plateada suelta; B es kit VGR V-668 de 3 máquinas en maletín
+723671-1665794,723671,1665794,DIFFERENT,alta,A es parlante tipo JBL Charge 5 cilíndrico; B es JBL Wind 3 para manubrio de bicicleta
+2064734-2144714,2064734,2144714,DIFFERENT,alta,A es proyector S23 con aro naranja y base plana; B es HY300 con rejilla negra y base redonda
+273115-2105855,273115,2105855,DIFFERENT,alta,A es masajeador cervical rígido en U con electrodos; B es chal masajeador de hombros con correas
+625687-2048257,625687,2048257,DIFFERENT,alta,A es compresor inflador digital de llantas; B es aspiradora de mano para carro
+774227-2125458,774227,2125458,DIFFERENT,alta,A es reloj Curren 9012 de brazalete metálico; B es set de reloj con correa de cuero y pulsera de pedrería
+1139129-2129548,1139129,2129548,DIFFERENT,alta,A es tapete EMS para pies; B es parche EMS mariposa para cuello y espalda
+1686800-1953236,1686800,1953236,SAME,alta,mismo perfume Montale Starry Nights 100 ml; mismo frasco degradado y caja dorada
+53382-2104698,53382,2104698,DIFFERENT,alta,A es bota Caterpillar 014 negra de cuero con puntera; B es bota tipo CAT azul de otro corte y suela
+2025574-2096378,2025574,2096378,DIFFERENT,alta,A es aspiradora tipo pistola con mango en ángulo; B es aspiradora cilíndrica recta tipo linterna
+921746-1426569,921746,1426569,SAME,alta,mismo estante de 2 niveles sobre inodoro con tubos y ventosas; B usa la misma foto que A
+1817317-2060936,1817317,2060936,DIFFERENT,alta,A es cámara bombillo E27; B es monitor de bebé con orejas de gato y pantalla
+1332858-1829265,1332858,1829265,DIFFERENT,alta,A es set negro de 6 piezas (4 cuchillos; tijera; pelador); B es set pastel de 7 con tabla y base
+90677-1967597,90677,1967597,DIFFERENT,media,misma tela algodón perchado pero A es pantaloneta de hombre larga y B short de dama corto
+1951202-2040113,1951202,2040113,DIFFERENT,alta,A es organizador de lavandería con 4 bolsas; B es closet armario metálico de 3 cuerpos
+374152-1125063,374152,1125063,DIFFERENT,alta,A es rastrillo deslanador de cuchillas; B es cepillo de vapor amarillo para gatos
+73799-1342856,73799,1342856,DIFFERENT,alta,A es juguete cepillo dental mordedor suelto; B es combo de bebedero; lanza pelotas; nudo y cepillo
+1034255-1972664,1034255,1972664,DIFFERENT,alta,A es electroestimulador TENS de consola con electrodos y pantuflas; B es par de parches EMS mariposa
+419391-1888509,419391,1888509,SAME,alta,mismo kit limpiador 7 en 1 blanco con cepillo; spray; lápiz y aro extractor de teclas
+2096192-2129699,2096192,2129699,DIFFERENT,alta,A es hervidor Sokany redondo de acero con interruptor; B es cocedor rectangular digital con pantalla
+90797-1843066,90797,1843066,DIFFERENT,media,mismo estilo jogger perchado pero A es talla niño y B de caballero; otro usuario y otro proveedor
+4130-1678354,4130,1678354,DIFFERENT,alta,A es luz solar tipo cámara JD-2178T con sensor; B es reflector GD-755 50W con panel aparte
+1572690-2161246,1572690,2161246,DIFFERENT,alta,A es tobillera de compresión con banda cruzada; B son plantillas ortopédicas de gel
+140853-1872506,140853,1872506,DIFFERENT,alta,combo cepillo One Step + mini plancha vs combo espátula peeling + humidificador facial
+260000-974288,260000,974288,DIFFERENT,alta,A es cámara robótica PTZ de 3 antenas; B es cámara domo de 1 antena de otro molde
+1974504-2045018,1974504,2045018,DIFFERENT,alta,A es patillera Geemy 2 en 1 negra nariz y oído; B es kit Geemy GM-3074 4 en 1 rosado femenino
+592739-1827926,592739,1827926,DIFFERENT,alta,A es lámpara solar de pared tipo calle con control; B es barra LED recargable para closet con sensor
+1898594-2116435,1898594,2116435,DIFFERENT,alta,A es tenis Adidas Boston con suela boost; B es Adidas Guo Chao con otro diseño lateral y suela
+1577458-1614171,1577458,1614171,DIFFERENT,alta,combo de 3 perfumes (Acqua di Gio; Scandal; Valentino) vs combo de 6 perfumes distintos + perfumero
+1913375-2075149,1913375,2075149,SAME,media,mismo set x2 de tapetes absorbentes Happiness largo y corto; descripción A habla de otro diseño ovalado
+374152-996629,374152,996629,DIFFERENT,alta,A es rastrillo deslanador de cuchillas; B es kit de máquina cortadora de pelo para mascotas
+867999-1424412,867999,1424412,DIFFERENT,alta,A es tenis Adidas retro ref 2-054; B es Adidas chunky beige con detalles dorados
+1000506-1254374,1000506,1254374,DIFFERENT,media,ambos protectores de antepié pero A es almohadilla forrada en tela y B de silicona gel; foto principal A vacía
+1859916-1901041,1859916,1901041,DIFFERENT,alta,A es cinturón térmico para cólicos; B es cangurera deportiva elástica para correr
+1144351-1894395,1144351,1894395,DIFFERENT,alta,A es linterna frontal de banda COB; B es banda de tela con audífonos Bluetooth
+1973370-2081833,1973370,2081833,DIFFERENT,alta,A es juego de 10 copas + ratchet de 12 piezas; B es maletín de 37 piezas con llaves mixtas
+599338-1729104,599338,1729104,DIFFERENT,alta,A es taladro tipo DeWalt 24V en maletín negro; B es kit 48V con adaptador para polichar en maletín amarillo
+1747823-2150519,1747823,2150519,DIFFERENT,alta,A es cámara espía de módulo con cinta flexible; B es cámara domo PTZ de exterior con 4 antenas
+1749441-2011112,1749441,2011112,DIFFERENT,alta,combo Erba Pura + Club de Nuit + Khamrah vs combo Royal Amber + Shaheen + Bade'e al Oud; perfumes distintos
+395588-1873517,395588,1873517,DIFFERENT,alta,A es cargador Asus 19V con adaptador y cable; B es solo cable de poder C13 para olla o PC
+1719332-1832687,1719332,1832687,DIFFERENT,alta,A es tenis CAT Falcon bajo; B es bota tipo Timberland C806 negro mostaza de caña alta
+426856-1171859,426856,1171859,DIFFERENT,alta,A es muñeca hada con alas en blíster; B es set de muñeca con vestidos; corona; mascota y esquís
+1686286-1944073,1686286,1944073,DIFFERENT,alta,combo 9PM + Yara + Bade'e al Oud + Club de Nuit vs combo Ombre Nomade + Asad + Amber Oud + Khamrah
+2103769-2143069,2103769,2143069,DIFFERENT,alta,A es kit de herramientas mecánicas de 27 piezas; B es kit de jardinería de 10 piezas
+163619-1828358,163619,1828358,DIFFERENT,alta,A es extensor plástico flexible para grifo; B es aireador metálico giratorio 720
+1731902-1905012,1731902,1905012,DIFFERENT,media,A es plancha Remington aguacate suelta; B se titula combo cepillo secador + plancha aunque la foto solo muestra plancha
+86764-2117949,86764,2117949,DIFFERENT,alta,A es reloj DIY 3D de números sueltos en círculo; B es reloj acrílico ZH001 con números grandes agrupados
+2028152-2106388,2028152,2106388,DIFFERENT,alta,A es collar Abrazo Eterno con su caja; B es paquete de 12 cajas de joyería vacías
+1889190-2135084,1889190,2135084,DIFFERENT,alta,A es bota Timberland dama de caña alta negra y rosa; B es Timberland baja tipo tenis de otro diseño
+1723662-2075029,1723662,2075029,DIFFERENT,alta,combo Invictus Parfum + Layton + Alexandria vs combo Le Male Elixir + Valentino + Club de Nuit
+788716-1570015,788716,1570015,DIFFERENT,alta,A es tapete EMS para pies ovalado; B es parche EMS mariposa para cuello y espalda

@@ -1,0 +1,76 @@
+pair_id,pid_a,pid_b,label,confidence,reason
+949629-1833324,949629,1833324,DIFFERENT,alta,A es estuche de escarcha/confeti para uñas; B es pinza/clip transparente de polygel
+950318-1833324,950318,1833324,DIFFERENT,alta,A son sobres de apliques/pedrería para uñas; B es clip transparente de polygel
+1462064-1650570,1462064,1650570,DIFFERENT,alta,A rejilla plana de silicona con borde; B canastilla verde con figura de cactus set x2
+723011-2150372,723011,2150372,DIFFERENT,alta,A cepillo de silicona con dispensador para bañar mascotas; B es shampoo líquido para brochas
+427242-2073866,427242,2073866,DIFFERENT,media,sin foto en lado B; A es protector de almohada 50x70; B son almohadas rellenas duo (no protector)
+149282-1751566,149282,1751566,DIFFERENT,media,A guante de hilaza blanco liso; B guante naranja con puntos de PVC antideslizantes
+1663815-1751566,1663815,1751566,DIFFERENT,alta,A guante de PVC rugoso para pelar papas; B guante de tela con puntos para trabajo
+401842-1870995,401842,1870995,DIFFERENT,alta,A un collar con medalla eclipse plateada; B duo de collares sol dorado y luna con circones
+1217167-1625449,1217167,1625449,DIFFERENT,media,A lámina PVC mármol negro 30x60; B azulejo adhesivo blanco 30x30; otra medida y acabado
+921041-1990679,921041,1990679,UNSURE,media,sin foto en lado B; A mascarilla Lavdik argán 50 ml; B Magic Hair curly sin imagen para comparar
+783326-1453554,783326,1453554,DIFFERENT,alta,A soporte triangular de esquina con malla para residuos; B aro colgante para bolsa de basura con tapa
+783326-2105611,783326,2105611,DIFFERENT,alta,A soporte triangular con malla desechable; B canastilla escurridora rígida cuello de cisne ESDR-015
+84186-1970256,84186,1970256,DIFFERENT,alta,A pijama top y short estampado Mickey; B top tejido acanalado sin mangas liso
+1412326-1970256,1412326,1970256,DIFFERENT,alta,A blusa corsé de encaje blanca con manga; B top tejido acanalado sin mangas
+212028-1329230,212028,1329230,DIFFERENT,alta,A gafas ojo de gato blancas lente amarillo; B gafas ovaladas infladas tipo máscara
+579556-1329230,579556,1329230,DIFFERENT,media,A gafas envolventes ovaladas de patilla ancha; B gafas infladas de marco continuo; otra montura
+643576-882318,643576,882318,SAME,alta,mismo vape Hyde Rebel Pro 5000 puff; misma carcasa con puntos y boquilla; solo cambian sabores
+50821-1644077,50821,1644077,DIFFERENT,alta,A caja/huacal plegable calada rígida; B bandeja colgante extensible para nevera
+1410374-2139204,1410374,2139204,DIFFERENT,alta,A set margarita de circones con hojas verdes; B set flor esmaltada de pétalos anchos
+1837688-1891177,1837688,1891177,DIFFERENT,alta,A cable splitter jack 3.5 mm a mic y audífono; B adaptador HDMI a micro HDMI
+1044469-1837688,1044469,1837688,DIFFERENT,alta,A adaptador Lightning a jack 3.5 mm; B cable splitter 3.5 mm a mic y audífono
+198082-2137177,198082,2137177,DIFFERENT,alta,A candongas con perla grande; B aretes de tres cristales con cadenas colgantes
+1878997-1944064,1878997,1944064,DIFFERENT,alta,A linterna mini de tres LED compacta; B linterna táctica alargada con zoom tipo T6
+1944064-2139535,1944064,2139535,UNSURE,media,sin foto en lado B y descripción de relleno xxxx; A linterna táctica con zoom
+783232-1752413,783232,1752413,DIFFERENT,alta,A caja dispensadora de papel higiénico de pared; B exprimidor giratorio de tubos
+659297-1752413,659297,1752413,DIFFERENT,alta,A exprimidor de cítricos metálico de palanca; B exprimidor de tubos de pasta dental
+1752413-2151611,1752413,2151611,SAME,alta,mismo exprimidor de tubos rojo con palanca giratoria; mismo molde
+914747-2109105,914747,2109105,DIFFERENT,alta,A Vidvie HS646 jack 3.5 mm; B Reshurk RE-084 conector tipo C; otro modelo
+193361-1688324,193361,1688324,SAME,media,misma crema Beevana Ultra Strength Arthritis bee venom; A foto render; título B con 4 ambiguo
+193361-1849807,193361,1849807,SAME,media,sin foto en lado B; descripción B dice Beevana Ultra Strength igual que el frasco de A
+1476823-2137177,1476823,2137177,DIFFERENT,alta,A aretes colgantes de cono con circones; B aretes de tres cristales con cadenas
+546914-1687759,546914,1687759,DIFFERENT,alta,A dije de ángel orando envuelto en alas; B llamador de ángel jaula corazón con esfera
+546914-1688765,546914,1688765,DIFFERENT,alta,A dije de ángel orando con alas; B llamador de ángel jaula tipo vasija con esfera roja
+546914-1688274,546914,1688274,DIFFERENT,alta,A dije figura de ángel orando; B llamador de ángel jaula redonda con alas y esfera
+568414-1930872,568414,1930872,DIFFERENT,alta,A kit 31 en 1 de puntas de precisión; B un solo mini destornillador doble punta
+303258-2107172,303258,2107172,SAME,media,misma trampa adhesiva tipo libro verde con pegante amarillo; cambia la marca impresa
+1913389-1931733,1913389,1931733,DIFFERENT,alta,misma marca Fitovit pero A citratos de potasio y magnesio; B bebida energizante Photenx
+882110-918842,882110,918842,DIFFERENT,alta,A gafas ojo de gato adulto con recorte; B gafas infantiles Hello Kitty con moño
+882110-1880597,882110,1880597,DIFFERENT,alta,A gafas ojo de gato para persona; B gafas redondas metálicas para mascota
+212028-882110,212028,882110,DIFFERENT,alta,A ojo de gato fina blanca lente amarillo; B ojo de gato grande negra con recorte superior
+2110868-2136785,2110868,2136785,DIFFERENT,alta,A crema depilatoria EELHOE; B crema blanqueadora Face&Body; otra función
+253017-2110868,253017,2110868,DIFFERENT,alta,A borrador de vello de cristal nano; B crema depilatoria EELHOE en tubo
+971644-1847371,971644,1847371,DIFFERENT,alta,A dispensador de jabón con esponja y bandeja; B esponja comprimida de celulosa con figuras
+1039279-1565889,1039279,1565889,SAME,alta,mismos audífonos NIA 502 blancos jack 3.5 mm; misma caja ControlTalk en ambos
+1864448-2107120,1864448,2107120,DIFFERENT,alta,A sombrilla parasol para parabrisas de carro 130 cm; B paraguas personal mini plegable
+351306-2107120,351306,2107120,DIFFERENT,media,ambos mini paraguas de mango bola; A estuche píldora bicolor; B estuche rígido ovalado negro
+707211-2107120,707211,2107120,DIFFERENT,media,A mini sombrilla plana con tope cuadrado y estuche con cremallera; B mango bola y etiqueta amarilla
+31333-1899638,31333,1899638,DIFFERENT,alta,A cortador/triturador cilíndrico de pastillas; B pastillero organizador rectangular
+1669222-2071696,1669222,2071696,VARIANT,alta,mismo NH Advance vitamina C + zinc 30 tabletas; B es pack x2
+1818237-2131140,1818237,2131140,DIFFERENT,alta,A gafas deportivas polarizadas espejadas; B gafas de visión nocturna sobrepuestas amarillas
+96468-1624125,96468,1624125,DIFFERENT,alta,A mini sopletes encendedores tipo antorcha; B encendedor largo de estufa Floppi con recarga de gas
+47978-70411,47978,70411,DIFFERENT,alta,A mascarilla facial dorada de colágeno; B chupo de silicona para ejercitar y adelgazar rostro
+1565538-2091396,1565538,2091396,DIFFERENT,alta,misma marca Nicor pero A barra primer de poros con corazones; B barra hidratante antiarrugas rosa
+1594335-2042196,1594335,2042196,DIFFERENT,media,A caja x12 Klipp gel con repuesto ámbar; B esfero genérico con código de barras en el cuerpo
+1500659-1620392,1500659,1620392,SAME,alta,mismo frasco 15 Day Cleanse Mila Mi Amor 30 cápsulas; ambos por unidad
+904827-2113572,904827,2113572,DIFFERENT,alta,A tanga brasilera algodón con encaje pack x3; B pack x5 panty de encaje completo otro corte
+904827-907774,904827,907774,DIFFERENT,media,A tangas brasileras; B foto de bralettes de encaje; precio 100 y descripción de pañitos
+1408382-1670906,1408382,1670906,DIFFERENT,alta,A cartas Uno H2O transparentes; B juego de cartas Fase 1 otro juego
+724630-1963014,724630,1963014,DIFFERENT,alta,A esencia capilar West&Month en tubo roll-on 20 ml; B gotero anticaída genérico en frasco ámbar
+443204-1003093,443204,1003093,DIFFERENT,alta,A gafas de soldar fotosensibles solares TX-012; B gafas de soldar redondas abatibles clásicas x2
+1003093-1501261,1003093,1501261,DIFFERENT,alta,A gafas de soldar redondas abatibles; B gafas de sol infantiles Solkids
+97062-305687,97062,305687,DIFFERENT,alta,A tabla de picar plana estampada flamencos 30x20; B tabla plegable con platón de silicona
+97062-2116846,97062,2116846,DIFFERENT,alta,A tabla estampada flamencos; B tabla negra doble cara descongeladora con borde verde
+1017465-1433798,1017465,1433798,DIFFERENT,alta,A biberón cuchara dispensadora 90 ml; B cuchara doble cabeza silicona y raspador de fruta
+349571-1990004,349571,1990004,DIFFERENT,media,sin foto en lado B; A spray Maccallure Fit Me Pro 100 ml; B otra marca Lula aroma pepino
+1909531-2003169,1909531,2003169,DIFFERENT,alta,A tendedero retráctil redondo cromado; B cierrapuertas automático cuadrado con cable
+1345713-1821800,1345713,1821800,DIFFERENT,alta,A soporte de mentón para casco con clip de celular; B base hebilla de liberación rápida GoPro
+1596958-1843216,1596958,1843216,DIFFERENT,alta,A gafas plegables cuadradas translúcidas; B gafas rectangulares Moikkan polarizadas
+1363131-1496522,1363131,1496522,DIFFERENT,baja,mismo gorro acolchado de doble rollo; título A es combo + rodillera; fotos A solo muestran gorro
+1363131-1908915,1363131,1908915,DIFFERENT,baja,mismo gorro protector de doble rollo con estampado; título A es combo + rodillera y B solo gorro
+1859884-2000696,1859884,2000696,DIFFERENT,alta,A triqui de madera con fichas X/O; B triqui electrónico Giiker 3 en 1
+502454-1565266,502454,1565266,DIFFERENT,media,misma familia de cubo de bolitas giratorio; A forma de lata; B forma de pulpo con tentáculos
+429365-502454,429365,502454,DIFFERENT,media,misma familia de juguete de bolitas giratorio; A esfera Mickey con anillos; B cilindro tipo lata
+31377-306290,31377,306290,DIFFERENT,alta,A esponjas redondas de silicona para lavar platos x3; B alfombrilla exfoliante de ducha con ventosas
+306290-716440,306290,716440,DIFFERENT,alta,A alfombrilla exfoliante de silicona para espalda y pies; B cepillo CZS-1 con dispensador de champú

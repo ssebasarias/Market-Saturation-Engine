@@ -1,0 +1,76 @@
+pair_id,pid_a,pid_b,label,confidence,reason
+1882781-1967801,1882781,1967801,DIFFERENT,alta,conjunto deportivo de licra estampado vs organizador acrílico giratorio de maquillaje
+1517715-2018355,1517715,2018355,UNSURE,media,B es foto placeholder (X roja) y título PRIVADO; no se puede ver el producto
+273685-2150615,273685,2150615,DIFFERENT,alta,mini parche EMS mariposa para cuello vs entrenador EMS de glúteos en forma de U
+676120-2131584,676120,2131584,DIFFERENT,alta,set de 6 cuchillos Zepter + afilador vs mandolina picadora de verduras roja
+1720175-2113602,1720175,2113602,DIFFERENT,alta,hervidor eléctrico plegable de silicona vs mini lavadora plegable 9L
+900171-1100523,900171,1100523,DIFFERENT,alta,almohada en U para mascotas vs abrigo peluche de mujer
+1664280-2141317,1664280,2141317,DIFFERENT,alta,bebida Shilajit 125 ml x2 vs shampoo cubre canas x4 de 1000 mL; B sin foto pero texto inequívoco
+1991200-2104732,1991200,2104732,DIFFERENT,alta,látigo de cuero vs almohada cervical masajeadora eléctrica
+212433-260172,212433,260172,DIFFERENT,media,ambos encrespadores eléctricos; A cuerpo con indicadores LED y tapa; B otro cuerpo con pantalla digital
+1629859-1907418,1629859,1907418,DIFFERENT,alta,audífonos de clip abierto con estuche con pantalla vs audífonos in-ear de otro diseño
+1790399-1826176,1790399,1826176,DIFFERENT,alta,combo Yara + Light Blue + perfumero vs perfume Sauvage Dior suelto
+1984637-2086679,1984637,2086679,DIFFERENT,alta,cortadora Kemei KM-5083 con base vs trimmer New Nova NS-216
+1936657-1950998,1936657,1950998,DIFFERENT,alta,taladro verde 20V genérico vs taladro turquesa tipo Makita 21V sin escobillas; otro modelo y maletín
+798777-1591034,798777,1591034,DIFFERENT,media,foto A humidificador en forma de lata; B humidificador cilíndrico H2O con luz RGB
+1636753-2087315,1636753,2087315,DIFFERENT,alta,A foto genérica pero texto dice bandas elásticas x5 + báscula; B set de ollas Alfusa
+932090-1906768,932090,1906768,DIFFERENT,media,ambos masajeadores EMS de pies; A plegable con silueta de pies; B alfombra rectangular con control redondo
+690763-1276914,690763,1276914,DIFFERENT,alta,alfombra escurridora de platos con rejilla vs tapete de baño de diatomita ovalado
+1765343-2113983,1765343,2113983,DIFFERENT,media,A caminador mecedora con bandeja; B fotos son dibujos genéricos y texto describe coche de paseo
+374706-1889131,374706,1889131,DIFFERENT,alta,picador manual tipo Nicer Dicer verde vs picadora eléctrica Sokany 2 L
+129589-304580,129589,304580,DIFFERENT,alta,corral plegable de tela para mascotas vs comedero plástico redondo
+763199-2141698,763199,2141698,DIFFERENT,alta,tenis réplica Adidas de rayas vs tenis réplica Lacoste con V gris; otro modelo
+1072430-2158955,1072430,2158955,UNSURE,media,sin foto en lado A (403); A botella térmica LED 500 ml; B vaso café con tapa digital; no verificable
+1975099-2095983,1975099,2095983,DIFFERENT,alta,batidor manual de resorte vs kit Kemei KM-8551 de 3 máquinas de barbería
+2119546-2140591,2119546,2140591,DIFFERENT,alta,mochila de viaje grande con compartimento de zapatos vs bolso pechera antirrobo con candado
+447478-1641995,447478,1641995,DIFFERENT,alta,jogger de jean rígido roto vs tenis tipo Converse de plataforma
+850729-1880357,850729,1880357,DIFFERENT,alta,esposas con peluche y dados vs masajeador facial de cuello con luz LED
+888718-2090586,888718,2090586,DIFFERENT,alta,kit 3 bandas de tela para cadera vs set 5 minibandas de látex
+1832973-2116532,1832973,2116532,DIFFERENT,alta,dispensador de masa para cupcakes 4 tazas vs atomizador de aceite de vidrio 100 ml
+721661-1444129,721661,1444129,SAME,alta,mismo intercomunicador BT12 para casco; misma unidad con botones + - y audífonos de espuma
+1936032-1990456,1936032,1990456,DIFFERENT,alta,plumilla limpiaparabrisas 20 pulgadas vs esmalte de uñas; B sin foto pero texto inequívoco
+1987124-2089259,1987124,2089259,DIFFERENT,alta,ejercitador de piso pélvico con contador vs alfombra EMS para pies
+894628-1947851,894628,1947851,DIFFERENT,alta,escurridor de platos de 2 niveles vs reloj réplica Tissot
+1226717-1649699,1226717,1649699,DIFFERENT,alta,diadema inalámbrica con orejas de gato vs diadema gamer con luz LED y micrófono
+455754-613052,455754,613052,DIFFERENT,alta,dispensador de huevos para nevera vs dispensador de jabón con esponja
+163224-1851738,163224,1851738,DIFFERENT,alta,triturador de ajo manual curvo vs batidora de mano eléctrica
+79389-155486,79389,155486,DIFFERENT,alta,ganchos organizadores de ropa x5 vs minibandas elásticas de látex x5
+1710078-1878649,1710078,1878649,DIFFERENT,alta,humidificador cápsula espacial con astronauta vs humidificador jarrón efecto madera
+369198-2149429,369198,2149429,DIFFERENT,alta,diadema bluetooth vs parlante portátil grande tipo Boombox
+1683435-1760283,1683435,1760283,DIFFERENT,alta,mini motosierra inalámbrica 48V vs licuadora personal Shake n Take
+1646116-1974051,1646116,1974051,DIFFERENT,alta,plancha de cabello Remington aguacate vs buzo con capota Alan Walker
+2116435-2161693,2116435,2161693,DIFFERENT,alta,tenis réplica Adidas Guo Chao de hombre vs tenis réplica Vans de dama blanco rosado
+537022-1674353,537022,1674353,DIFFERENT,alta,body manga larga cuello alto vs traje de baño entero escote en V
+1836344-2096948,1836344,2096948,DIFFERENT,alta,combo de 8 perfumes árabes vs promo de 4 perfumes distintos + perfumero
+1475812-2160890,1475812,2160890,DIFFERENT,alta,aspiradora de mano recargable vs soplador turbo Violent 48V con batería
+1827351-1941151,1827351,1941151,DIFFERENT,alta,tenis blancos tipo Polo vs reloj réplica Hublot
+585170-1512982,585170,1512982,UNSURE,media,sin foto en lado B; A dice AirPods 2da gen pero foto es estuche tipo Pro 2; no verificable
+1689299-2023134,1689299,2023134,DIFFERENT,alta,pantalón de dril de hombre vs edredón queen con ovejero
+1914158-2060925,1914158,2060925,DIFFERENT,media,ambas cámaras IP de 2 lentes; A gris con sirena roja y azul; B blanca sin sirena y otro frente
+636241-1300314,636241,1300314,DIFFERENT,alta,ventilador de cuello tipo diadema vs enfriador de aire cubo Arctic Air
+452306-1890359,452306,1890359,VARIANT,media,mismo dispensador USB de botellón con pico de acero; colores invertidos blanco/negro
+1474479-1681930,1474479,1681930,DIFFERENT,media,ambos astronautas proyector con parlante; B MXS-003 con orejas redondas y lente de luna arriba; A otro casco
+1379522-1723875,1379522,1723875,DIFFERENT,alta,electroestimulador TENS con pantalla y chanclas vs kit chaleco reductor + masajeador mariposa
+788716-1613071,788716,1613071,DIFFERENT,media,ambos tapetes EMS de pies; A forma ovalada de dos lóbulos; B cuadrado (título lo dice)
+1461351-2164163,1461351,2164163,DIFFERENT,alta,tenis blanco con franjas verdes tipo Samba vs tenis de lona plataforma con parches tipo Converse
+1694577-1930758,1694577,1930758,DIFFERENT,alta,combos de 4 perfumes distintos; solo coincide Khamrah; resto Bharara/Thank u next vs 212/Yara/Orientica
+648496-1965062,648496,1965062,DIFFERENT,alta,mini waflera de corazón vs máquina para 7 mini donas
+1742226-1962202,1742226,1962202,VARIANT,media,mismo tapete inflable de agua para bebé rectangular; cambia el estampado marino; B g1 es foto de reloj errada
+2066126-2125726,2066126,2125726,DIFFERENT,alta,zapato réplica Timberland de hombre vs tenis réplica Adidas de dama dorado
+711560-790148,711560,790148,DIFFERENT,media,AirPods Pro 1ra generación vs AirPods Pro 2da generación; otra generación según título y caja
+922536-2156781,922536,2156781,DIFFERENT,alta,tensiómetro de brazo con brazalete vs tensiómetro de muñeca negro
+339439-1972251,339439,1972251,DIFFERENT,alta,masajeador de cuello cuerpo ovalado con botón vs masajeador 3 en 1 con anillo dorado y cabezales
+223147-518801,223147,518801,UNSURE,baja,A dice barbera 3 en 1 (¿kit?) a 40k pero foto solo muestra T9 Buda; B patillera T9 negra/dragón suelta a 12k
+1941849-2084425,1941849,2084425,DIFFERENT,alta,bomba dispensadora para botellón vs jabonera automática con sensor
+255540-1224196,255540,1224196,DIFFERENT,alta,lámpara solar de pared 100 LED vs lámpara solar tipo cámara con 7 focos y control
+902621-1922015,902621,1922015,DIFFERENT,alta,kit de 4 perfumes (Invictus/1 Million/212 Black) vs promo de 5 perfumes distintos + perfumero
+667250-1011494,667250,1011494,DIFFERENT,alta,escurridor de platos sobre lavaplatos 65 cm vs bandeja de silicona para grifo
+164649-1921692,164649,1921692,DIFFERENT,alta,lima eléctrica de uñas para mascotas vs kit de peluquería con máquina y tijeras
+908212-1862319,908212,1862319,DIFFERENT,alta,molde bazuca para sushi vs dispensador de rollos de cocina con especiero
+431484-775780,431484,775780,DIFFERENT,media,ambos smartwatch clon de Apple Watch; referencia T500 vs X7 FitPro; otro modelo
+1720420-2164839,1720420,2164839,DIFFERENT,alta,zapatero abierto de tubos 6 niveles vs zapatero con cajones translúcidos y laterales de tela
+1552974-2120868,1552974,2120868,DIFFERENT,alta,kit de 3 bandas cortas con tobilleras vs set de 11 piezas con 5 tubos largos y manijas
+732695-1537880,732695,1537880,DIFFERENT,alta,ventilador triple para carro vs ventilador recargable con pinza
+2023801-2134177,2023801,2134177,DIFFERENT,media,ambos combos aguacate con el mismo cepillo secador; A trae rizador de un tubo; B trae ondulador de 3 tubos
+2077367-2134731,2077367,2134731,DIFFERENT,media,misma línea Moschino de oso pero otra fragancia; Toy 2 Bubble Gum EDT rosado vs Toy Boy EDP negro
+999437-1751166,999437,1751166,DIFFERENT,alta,combos de perfumes distintos; solo coincide Le Beau; Ombre Nomade/Club de Nuit vs Born in Roma/Mon Paris

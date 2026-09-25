@@ -1,0 +1,76 @@
+pair_id,pid_a,pid_b,label,confidence,reason
+2074309-2126398,2074309,2126398,DIFFERENT,alta,misma marca Oxylaky y frasco gotero pero A es regulador de ánimo (verde) y B articulaciones (lila); otra fórmula
+1616589-2031612,1616589,2031612,SAME,alta,mismo empaque Col-Nclin 450 g con pitaya papaya piña; cambia solo la foto
+1738817-1738819,1738817,1738819,SAME,alta,misma bolsa QB semilla de aguacate aguaje 450 g; foto idéntica
+1920751-1938470,1920751,1938470,VARIANT,alta,mismo frasco Betaglucanos Ganoderma Greensofg 100 und; A x1 y B pack x3
+1938462-1938470,1938462,1938470,VARIANT,alta,mismo frasco Betaglucanos Ganoderma Greensofg 100 und; A pack x2 y B pack x3
+1684659-2027259,1684659,2027259,SAME,alta,mismo llavero quita motas verde translúcido con correa de cuero y sello dorado
+1824581-1824808,1824581,1824808,VARIANT,alta,mismo reloj G-FRC Sport pantalla holográfica WR 50M; A rosado y B blanco
+1824634-1824808,1824634,1824808,DIFFERENT,alta,A caja cuadrada transparente WR 5ATM; B caja tonel con pantalla holográfica; otro modelo
+1824740-1824808,1824740,1824808,DIFFERENT,alta,A caja tonel transparente con 4 botones WR 3ATM; B modelo G-FRC Sport holográfico; otro modelo
+1824746-1824808,1824746,1824808,DIFFERENT,alta,A caja tonel negra transparente WR 3ATM; B modelo G-FRC Sport holográfico blanco; otro modelo
+2162762-2162909,2162762,2162909,SAME,alta,mismo gotero Inspira Men 30 ml; mismas piezas gráficas en ambos lados
+1869229-1869236,1869229,1869236,SAME,alta,misma caja verde Tablero Cognitivo Letras Mayúsculas con fichas y marcador
+1931826-2085735,1931826,2085735,DIFFERENT,alta,A bolsas de polvo Peach Mango con sobres x3; B frasco de 60 cápsulas de yerba mate; otro formato
+2140773-2140836,2140773,2140836,VARIANT,alta,mismas láminas de espejo acrílico dorado autoadhesivo; A x20 y B x10 unidades
+1849490-1849498,1849490,1849498,VARIANT,media,misma palanca de cambios doble IPBK; A muestra varios colores y B solo la roja
+1749143-1884570,1749143,1884570,VARIANT,alta,mismo frasco Castaño de Indias 600 mg 100 softgels; A x1 y B pack x3
+1163562-1183017,1163562,1183017,SAME,alta,misma caja Bella Cosmetics 24 uñas con fotos idénticas; diseños surtidos
+1892092-2003991,1892092,2003991,DIFFERENT,alta,A Homeline vinilo azul 1.50x2.00 ref 604; B Naonao PEVA estampada 180x180; otro producto
+2105948-2105968,2105948,2105968,SAME,media,sin foto en lado B; título idéntico L-isoleucina leucina valina 400 g del mismo fabricante Natural Health
+678233-878167,678233,878167,DIFFERENT,alta,A pipeta Floppi cuadrada pequeña 18 ml; B aerosol Floppi alargado universal; otro formato
+2095865-2096244,2095865,2096244,VARIANT,media,sin foto en lado A; mismo cuadro dólar 120x50 cm con igual descripción; cambia la paleta verde-intenso vs verde-morado
+1650613-1875200,1650613,1875200,UNSURE,media,ambas fotos son solo el logo Alma Verde; A título PRIV genérico y B SuperMagnesio x2
+1825878-1829158,1825878,1829158,VARIANT,alta,mismo gotero Breatify cuidado oral 30 ml; A x1 y B pack x3
+1967713-1967723,1967713,1967723,SAME,alta,misma foto de 3 potes Old School Creatine 300 g; ambos x3 unidades
+1904802-1935038,1904802,1935038,SAME,alta,mismo lápiz Katelia Touch Up 4 en 1 rosado; mismas fotos
+1025270-1745209,1025270,1745209,DIFFERENT,alta,A frasco Tommy Girl; B Jean Paul Gaultier Le Beau Le Parfum; otra fragancia
+1983888-2127573,1983888,2127573,DIFFERENT,alta,sin foto en lado A; A suplemento Pretant de Vitalcom y B sandalia de plataforma beige; otro objeto
+10062-654745,10062,654745,DIFFERENT,alta,A linterna táctica con zoom en estuche; B luz solar LED de suelo con estaca; otro producto
+410053-1290578,410053,1290578,DIFFERENT,alta,A gorro navideño de Papá Noel; B máscara de conejo tornasol con luces; otro producto
+1850610-1972142,1850610,1972142,DIFFERENT,alta,A combo Santal 33 Valentino Amethyst Bharara; B combo Xerjoff Orientica 212 VIP Black; otros perfumes
+990149-1475283,990149,1475283,DIFFERENT,alta,A máquina cortadora de pelo VGR con base; B cepillo quita pelos de mascota FurWizard; otro producto
+1915877-1964437,1915877,1964437,DIFFERENT,alta,A escurridor de loza metálico fijo de 3 niveles; B carrito plegable de canastas con ruedas; otro producto
+1122837-2028826,1122837,2028826,DIFFERENT,alta,A estante para microondas 48x49 cm; B esquinero triangular de 2 niveles 34 cm; otro producto
+800380-1838560,800380,1838560,DIFFERENT,alta,A trapero plano con balde plegable; B basurero plegable colgante 8 L; otro producto
+863838-2127515,863838,2127515,DIFFERENT,media,misma familia de zapatero con forro gris pero A tiene 10 niveles y B unos 8; otra clase de tamaño
+698072-1723298,698072,1723298,DIFFERENT,alta,A cera quita rayones para auto; B lubricante íntimo en sachet sabor fresa; otro producto
+658168-1143728,658168,1143728,DIFFERENT,alta,A gafas lupa Mighty Sight con LED; B lámpara LED de madera con base magnética; otro producto
+374706-2134581,374706,2134581,DIFFERENT,alta,A Nicer Dicer verde clásico; B picatodo gris con tapa abatible y otras cuchillas; otro modelo
+1992687-1997564,1992687,1997564,DIFFERENT,alta,A bolso cámara negro con strass y logo triangular; B bolso ovalado estampado serpiente; otro modelo
+304772-1215250,304772,1215250,DIFFERENT,alta,A muñeca con vestido de novia y velo; B muñeca en caja con castillo y corona; otro producto
+455754-741670,455754,741670,DIFFERENT,alta,A dispensador de huevos rodante para nevera; B dispensador giratorio de granos de pared 6 espacios; otro producto
+1388887-1653232,1388887,1653232,DIFFERENT,alta,A rejilla tragante de aluminio para desagüe; B pala redonda #4 Bellota; otro producto
+667743-1872690,667743,1872690,DIFFERENT,alta,A limpiador dental eléctrico rosado; B set de cepillos para teteros con base de dinosaurio; otro producto
+1804851-1978542,1804851,1978542,DIFFERENT,alta,A gramera de bolsillo con plato de acero; B báscula de cocina SH-150 con bowl; otro modelo
+685182-1678726,685182,1678726,DIFFERENT,alta,A cinta butil impermeable en rollo; B panel adhesivo de pared imitación madera; otro producto
+1629538-1845832,1629538,1845832,DIFFERENT,alta,A nebulizador de malla portátil con mascarilla; B irrigador bucal recargable; otro producto
+99622-2081996,99622,2081996,DIFFERENT,alta,A audífonos F9 con pantalla LED; B combo bolso antirrobo más audífonos M10; combo y otro modelo
+731650-1776953,731650,1776953,SAME,media,mismo audífono de diadema P9 clon de AirPods Max; A muestra caja P9 Plus que podría ser otra versión
+1834196-2162908,1834196,2162908,DIFFERENT,alta,A kit probador de compresión y fugas en maletín; B kit de cilindro para moto BWS; otro producto
+294882-1882705,294882,1882705,DIFFERENT,alta,A linterna llavero COB recargable; B pastillas Vi King de maca en bolsa roja; otro producto
+1683182-1894395,1683182,1894395,DIFFERENT,alta,A gorro de gel frío/calor para migraña; B banda de tela con audífonos Bluetooth; otro producto
+1838560-2086091,1838560,2086091,DIFFERENT,alta,A basurero plegable colgante; B tabla de picar plegable con colador 3 en 1; otro producto
+884988-1655304,884988,1655304,DIFFERENT,alta,A linterna táctica mini con COB lateral; B lámpara de luna 16 colores con control; otro producto
+135512-2135467,135512,2135467,DIFFERENT,alta,A máquina de motilar Werhl 8598; B afeitadora de láminas VGR V-308; otro producto
+2021881-2142604,2021881,2142604,DIFFERENT,alta,A banda de pedal con manija para abdomen; B correa de yoga aérea para puerta; otro producto
+1573623-1997745,1573623,1997745,DIFFERENT,alta,A micrófono karaoke Q7 con parlante integrado; B set Stitch de parlante con micrófono aparte; otro producto
+824241-1114687,824241,1114687,DIFFERENT,alta,A manguera neón LED de un color; B tira RGB 5050 con control por app; otro producto
+136724-864071,136724,864071,DIFFERENT,alta,misma marca Remington pero A Shine Therapy aguacate verde y B Keratin Therapy dorada; otro modelo
+1922678-2137312,1922678,2137312,DIFFERENT,alta,A kit de 5 ejercitadores de mano; B kit capilar con cepillo y atomizador; otro producto
+570200-1550339,570200,1550339,DIFFERENT,alta,A bombillo de 4 aspas RGB con parlante; B audífonos gamer TWS blancos; otro producto
+669666-2076465,669666,2076465,DIFFERENT,alta,A licuadora portátil tipo vaso rosada; B fundas portacanilleras de fútbol; otro producto
+437119-2139027,437119,2139027,DIFFERENT,alta,fotos de A muestran sérum Hismile V34 pese al título Smilekit; B tiras blanqueadoras Smilekit; otro producto
+918021-1942924,918021,1942924,DIFFERENT,alta,A calentador de cera roll-on con cartucho; B depilador IPL de luz pulsada; otro producto
+757392-1772000,757392,1772000,DIFFERENT,alta,A dispensador giratorio de granos de 4 depósitos; B organizador rodante de huevos 4 niveles; otro producto
+1655833-2158123,1655833,2158123,DIFFERENT,alta,A mini ventilador de mesa DianDi con aspas; B soplador turbo de aire compacto; otro producto
+1981959-2009166,1981959,2009166,DIFFERENT,alta,A hervidor eléctrico de huevos de 2 pisos; B vibrador Swan con app; otro producto
+1865950-1953463,1865950,1953463,DIFFERENT,alta,A surtido de maquillaje adulto con agua de rosas y paleta; B estuche infantil Hello Kitty; otro producto
+340746-2152760,340746,2152760,DIFFERENT,alta,A extensor de grifo giratorio 720 cromado; B filtro purificador de carbón para grifo; otro producto
+1595523-2094444,1595523,2094444,DIFFERENT,alta,A celular de juguete Kuromi con carcasa; B par de celulares infantiles con videollamada x2; otro producto
+1123603-1283074,1123603,1283074,DIFFERENT,alta,A chaqueta acolchada de hombre con capota; B sandalia de plataforma con amarre SR6801; otro producto
+1336409-2086734,1336409,2086734,DIFFERENT,alta,A mini bolso de pana beige; B sartén granito con tapa de vidrio; otro producto
+1048707-1867297,1048707,1867297,DIFFERENT,alta,foto de A es un doppler fetal JSL-T501 pese al título reloj; B reloj de dama con correa imantada; otro producto
+374717-1448645,374717,1448645,DIFFERENT,alta,A hervidor eléctrico plegable de silicona; B ventilador plegable de mesa; otro producto
+924883-1842380,924883,1842380,DIFFERENT,alta,A mini selladora manual de bolsas; B bolsas para empacadora al vacío sin máquina; accesorio vs producto
+253496-1085861,253496,1085861,DIFFERENT,alta,A faja correctora de papada facial; B férula correctora de juanete; otro producto
