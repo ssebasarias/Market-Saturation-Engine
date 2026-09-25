@@ -61,7 +61,7 @@ K̃           = k + D,   D = Σ_j tamaño_j · Bernoulli(q_j) pares pendientes  
 | `winner_score` | clave de orden, explicada en la §5 |
 | `is_candidate`, `rank` | selección por FDR bayesiana (§4); `rank` va de 1 a N entre los candidatos |
 | `verification_status`, `verification_log` | §3 |
-| `breakdown` | todos los componentes y todos los parámetros usados (`params`), el prior, las unidades pendientes (hasta 10), la FDR y el desglose del puntaje |
+| `breakdown` | todos los componentes y todos los parámetros usados (`params`), el prior, las unidades pendientes (hasta 10), la FDR, el desglose del puntaje y `family`: el clúster FAMILY y sus proveedores distintos, que son una cota superior de la saturación **dentro del concepto**. Es contexto, no una restricción del posterior: las familias parten productos reales (H-068), y el 68 % de los clústeres PRODUCT no tiene familia |
 
 `ClusterV2.competition_tier` se actualiza desde el recuento con `saturation_metrics.competition_tier`. `ClusterV2.n_suppliers` y `n_suppliers_verified` pertenecen al clusterizador y no se tocan.
 
@@ -118,7 +118,7 @@ El orden sigue el principio de ordenar por la cota y no por la media (Miller, ci
 | `ρ` visual | 0.88 | recall del carril visual sobre positivos plata (0.922, evidencia de recuperación §9) × 95 % de los duplicados por encima del borde de rechazo 0.783 (estudio de similitud §5.4) |
 | `ρ` solo-texto | 0.18 | de 3,897 duplicados entre proveedores definidos por imagen, un carril de título recupera el 71.1 %, pero solo el 18.3 % pasa la regla de banda sin visual (título ≥ 0.867 o Jaccard ≥ 0.81) (H-072) |
 | `λ` | `0.10 · media(k − 1)` | el 10 % de los proveedores enlazados son intrusos (1 − precisión del enlace aceptado). Así, `P(par falso \| k = 2) ≈ 0.10`. La constante 0.05 del encargo es incompatible con los datos (H-071, D-072). `λ = 0` en clústeres cuyos otros proveedores entraron todos por el juez o por un humano |
-| `q` gris | Beta(2, 18) por tramo de fused (< 0.75 / ≥ 0.75), actualizada con los pares grises juzgados | pares grises juzgados: fused < 0.75 → casi nunca SAME; ≥ 0.75 → ≈ 9 % (H-076) |
+| `q` gris | Beta(2, 18) por tramo: sin foto / con foto y fused < 0.75 / con foto y fused ≥ 0.75. Se actualiza con los pares grises juzgados de cada tramo, con el número de SAME **dividido por la sensibilidad del juez (0.5)** | el juez de texto dice «mismo» al 60–70 % de los pares de título idéntico y al 20–40 % de la banda visual ≥ 0.95 (benchmark del juez §6, §8b). Su tasa cruda subestima los duplicados. No se resta su tasa de falso «mismo» (5–10 %), lo que es conservador. El 80 % de los pares juzgados no tiene foto (H-066), así que un `q` único describiría otros pares (H-076) |
 | `q` aceptado sin fusionar | Beta(5, 5), actualizada con los pares ACCEPT juzgados (≈ 0.5) | T9b: precisión de visual ≥ 0.95 con prior 2 % = 0.656 |
 | `q` juzgado SAME sin fusionar | 0.9 | precisión del juez; no es 1 porque son modelos locales pequeños |
 | prior | MLE marginal sobre el **estrato visual** del build (≥ 200 clústeres); si el build es menor, sobre los grupos de `title_core` exacto (D-039) | D-071 |
@@ -148,7 +148,7 @@ py -m pytest -q tests/test_winners_v2_stats.py tests/test_winners_v2_evidence.py
 
 El reporte fija `q` a la de la corrida persistida: `pair_judgments` crece mientras trabajan los jueces, y el reporte tiene que describir exactamente lo que escribió el comando. Su §9 cuenta cuántos pares grises hay que juzgar para verificar los N mejores candidatos PENDING. `--queue-out` escribe esa cola en orden de valor: es la entrada recomendada para el juez (H-079).
 
-El comando necesita que existan clústeres PRODUCT del build. `pair_decisions` se lee con `build_version` igual al build de clústeres; si ese build no tiene filas, se usa el más reciente (o el indicado en `--decisions-build`). Tiempos en `cv2.1-nj`: carga ≈ 27 s, puntuación ≈ 9 s, escritura ≈ 11–40 s. El reporte, con 20 corridas de sensibilidad, tarda ≈ 5 min.
+**Después de cada `build_clusters_v2 --rebuild` hay que volver a ejecutar `score_winners_v2`.** El rebuild borra los clústeres y, en cascada, sus filas de `winners_v2`; el comando tarda ≈ 45 s. El comando necesita que existan clústeres PRODUCT del build. `pair_decisions` se lee con `build_version` igual al build de clústeres; si ese build no tiene filas, se usa el más reciente (o el indicado en `--decisions-build`). Tiempos en `cv2.1-nj`: carga ≈ 27 s, puntuación ≈ 9 s, escritura ≈ 11–40 s. El reporte, con 20 corridas de sensibilidad, tarda ≈ 5 min.
 
 ## 9. Limitaciones
 
@@ -159,3 +159,4 @@ El comando necesita que existan clústeres PRODUCT del build. `pair_decisions` s
 5. **Sin prueba de estabilidad** τ ± δ (R04 §6.3) ni distancia al clúster vecino. Parte de ese papel lo cumplen las unidades «aceptado sin fusionar».
 6. **Sin demanda.** El orden dentro de cada cubeta usa margen y stock, nunca el número de listados. La oportunidad de R04 §4.3 (`p_gan × P(demanda) × margen`) queda para cuando existan series de stock.
 7. **Precios del proveedor.** El precio sugerido lo fija el proveedor. Los márgenes > 0.70 se tratan como iguales al desempatar, y los > 0.90 se descartan.
+8. **Parecidos rechazados por precio.** La regla PRICE_GAP (ratio < 0.25) del clusterizador rechaza 14,875 pares que por sus señales serían grises o aceptados. Tocan a 5,636 ganadores ingenuos. Una muestra de 14 con visual ≥ 0.85 son casi todos productos distintos de la misma categoría: botas Caterpillar frente a una bota genérica, perfume frente a atomizador, combo de lámpara frente a lámpara, parlantes de modelos distintos. Se tratan como resueltos; su error residual queda en `ρ`.

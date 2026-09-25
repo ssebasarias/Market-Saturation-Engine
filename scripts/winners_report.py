@@ -175,8 +175,9 @@ def evidence_section(res, data) -> str:
     stock = sum(1 for r in naive if r.in_stock)
     marg = [r.margin for r in naive if r.margin is not None]
     qc = res.rows[0].breakdown["params"]["q_judged_counts"] if res.rows else {"gray_tiers": [], "accept": [0, 0]}
-    edges = list(res.cfg["q_gray_fused_edges"])
-    tier_lab = ([f"fused < {edges[0]}"] + [f"fused ≥ {e}" for e in edges]) if edges else ["todas"]
+    params = res.rows[0].breakdown["params"] if res.rows else {}
+    tier_lab = params.get("q_gray_tier_labels") or [f"tramo {i}" for i in range(len(res.q_gray))]
+    sens = params.get("judge_sensitivity")
     qrows = [[f"gris sin juzgar, {lab}", f"Beta{tuple(res.cfg['q_gray_prior'])}", f"{c[0]} / {c[1]}", f4(q)]
              for lab, c, q in zip(tier_lab, qc["gray_tiers"], res.q_gray)]
     qrows.append(["aceptado por reglas pero sin fusionar", f"Beta{tuple(res.cfg['q_accept_prior'])}",
@@ -190,6 +191,11 @@ def evidence_section(res, data) -> str:
         f"juzgados; fuente: {res.rows[0].breakdown['params']['q_gray_source'] if res.rows else data.q_gray_source}):",
         "",
         table(["unidad pendiente", "prior", "juzgados SAME / DIFFERENT", "q"], qrows),
+        "",
+        (f"En los tramos grises, el número de SAME se divide por la sensibilidad del juez ({sens}) antes de "
+         "actualizar la Beta (el juez de texto dice «mismo» al 60–70 % de los pares de título idéntico y al "
+         "20–40 % de la banda visual ≥ 0.95); no se resta su tasa de falso «mismo»." if sens and sens != 1.0 else
+         "Sin corrección por la sensibilidad del juez."),
         "",
         table(["concepto", "valor"], [
             ["clústeres con 1–2 proveedores («ganadores ingenuos»)", n(Nn)],
@@ -214,7 +220,7 @@ def evidence_section(res, data) -> str:
     if band_rows:
         lines += ["", "Pares juzgados usados para estimar `q` (tasa de SAME/VARIANT por banda previa al juez y "
                   "score fusionado 0.6·visual + 0.4·título):", "",
-                  table(["banda previa", "fused", "juzgados", "SAME/VARIANT", "tasa"], band_rows)]
+                  table(["banda previa", "con foto", "fused", "juzgados", "SAME/VARIANT", "tasa"], band_rows)]
     return "\n".join(lines)
 
 
@@ -222,18 +228,20 @@ def judge_rates_by_band(data) -> list[list]:
     """SAME rate of the judged pairs used for q, by band before the judge and fused bin."""
     edges = [0.0, 0.6, 0.7, 0.75, 0.8, 0.85, 0.9, 10.0]
     labs = ["< 0.6", "0.6–0.7", "0.7–0.75", "0.75–0.8", "0.8–0.85", "0.85–0.9", "≥ 0.9"]
-    agg: dict[tuple[str, str], list[int]] = {}
-    for bi, fz, v in data.judged_samples:
+    agg: dict[tuple[str, str, str], list[int]] = {}
+    for row in data.judged_samples:
+        bi, fz, v = row[0], row[1], row[2]
+        photo = "sí" if (row[3] if len(row) > 3 else True) else "no"
         if fz is None:
             lab = "sin fused"
         else:
             lab = labs[max(0, min(len(labs) - 1, int(np.searchsorted(edges, fz, side="right")) - 1))]
-        c = agg.setdefault((bi, lab), [0, 0])
+        c = agg.setdefault((bi, photo, lab), [0, 0])
         c[0] += 1
         c[1] += v == "SAME"
     order = {lab: i for i, lab in enumerate(labs + ["sin fused"])}
-    return [[bi, lab, n(tot), n(same), f"{same / tot:.3f}"]
-            for (bi, lab), (tot, same) in sorted(agg.items(), key=lambda kv: (kv[0][0], order[kv[0][1]]))]
+    return [[bi, photo, lab, n(tot), n(same), f"{same / tot:.3f}"]
+            for (bi, photo, lab), (tot, same) in sorted(agg.items(), key=lambda kv: (kv[0][0], kv[0][1], order[kv[0][2]]))]
 
 
 def plow_section(res) -> str:
