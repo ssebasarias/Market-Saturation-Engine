@@ -129,7 +129,7 @@ def load_product_extras(pids: Iterable[int]) -> dict[int, dict]:
 def product_image_urls(brief: Mapping, gallery: int = GALLERY_IMAGES) -> list[tuple[str, str]]:
     """``(nombre, url)`` de un producto: ``main`` y hasta ``gallery`` fotos de galería distintas (``g1``, ``g2``).
 
-    La principal suele repetirse en la galería con otra codificación (``%20`` frente a un espacio): se
+    La principal puede repetirse en la galería con otra codificación (``%20`` frente a un espacio): se
     comparan las URLs decodificadas para no mandar la misma foto dos veces.
     """
     from urllib.parse import unquote
