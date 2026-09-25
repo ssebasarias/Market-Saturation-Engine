@@ -451,6 +451,19 @@ class PairLabelPostTests(V2Base):
         lab = PairLabel.objects.get()
         assert (lab.pid_a, lab.pid_b, lab.label) == (3, 7, "SAME")
 
+    def test_origin_is_recorded_in_notes_and_stats(self):
+        r = self.client.post(self.url, {"pid_a": 1, "pid_b": 2, "label": "SAME", "origin": "candidate_pairs:gray",
+                                        "notes": "misma foto"}, format="json")
+        assert r.status_code == 201 and r.json()["notes"] == "[origen=candidate_pairs:gray] misma foto"
+        self.client.post(self.url, {"pid_a": 4, "pid_b": 5, "label": "VARIANT", "origin": "clusters_v2:intra"},
+                         format="json")
+        self.client.post(self.url, {"pid_a": 3, "pid_b": 7, "label": "DIFFERENT"}, format="json")
+        s = self.client.get("/api/v2/review/stats/").json()
+        assert s["by_origin"] == {"candidate_pairs:gray": 1, "clusters_v2:intra": 1, "desconocido": 1}
+        bad = self.client.post(self.url, {"pid_a": 1, "pid_b": 2, "label": "SAME", "origin": "DROP TABLE;"},
+                               format="json")
+        assert bad.status_code == 400
+
     def test_relabel_updates(self):
         self.client.post(self.url, {"pid_a": 3, "pid_b": 7, "label": "SAME"}, format="json")
         r = self.client.post(self.url, {"pid_a": 7, "pid_b": 3, "label": "VARIANT"}, format="json")

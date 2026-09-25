@@ -159,7 +159,7 @@ export default function PairReview() {
     setSession((n) => n + 1)
     setLast({ key: p.key, code })
     flash(code === 'DIFFERENT' ? 'reject' : 'match', `✓ ${LABEL_SHORT[code]} · #${p.pid_a} ↔ #${p.pid_b}`)
-    postPairLabel({ pid_a: p.pid_a, pid_b: p.pid_b, label: code, notes: notes || null, labeled_by: labeledBy || null })
+    postPairLabel({ pid_a: p.pid_a, pid_b: p.pid_b, label: code, notes: notes || null, labeled_by: labeledBy || null, origin: p.origin })
       .then(refreshStats)
       .catch((e) => {
         doneRef.current.delete(p.key)

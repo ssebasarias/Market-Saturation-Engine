@@ -7,6 +7,8 @@ tests depend on names, not on whatever a query happened to return.
 
 from __future__ import annotations
 
+import re
+
 from rest_framework import serializers
 
 from saturation_engine.models import PairLabel, Product, WinnerV2
@@ -221,6 +223,9 @@ class PairLabelInputSerializer(serializers.Serializer):
     label = serializers.ChoiceField(choices=[c for c, _ in PairLabel.LABEL_CHOICES])
     notes = serializers.CharField(required=False, allow_blank=True, allow_null=True, max_length=4000)
     labeled_by = serializers.CharField(required=False, allow_blank=True, allow_null=True, max_length=128)
+    # Queue the pair came from (e.g. "candidate_pairs:gray"). PairLabel has no column for it yet,
+    # so it is stored as a parseable "[origen=...]" prefix of `notes` (D-116).
+    origin = serializers.RegexField(r"^[a-z0-9_:.-]{1,64}$", required=False, allow_blank=True, allow_null=True)
 
     def validate(self, attrs):
         a, b = attrs["pid_a"], attrs["pid_b"]
@@ -232,12 +237,20 @@ class PairLabelInputSerializer(serializers.Serializer):
             raise serializers.ValidationError({"pid_a": f"Producto(s) inexistente(s): {missing}"})
         attrs["pid_a"], attrs["pid_b"] = min(a, b), max(a, b)
         attrs["labeled_by"] = (attrs.get("labeled_by") or "").strip() or DEFAULT_LABELED_BY
-        attrs["notes"] = (attrs.get("notes") or "").strip() or None
+        notes = (attrs.get("notes") or "").strip()
+        origin = (attrs.pop("origin", None) or "").strip()
+        if origin:
+            notes = f"{ORIGIN_PREFIX}{origin}] {notes}".strip()
+        attrs["notes"] = notes or None
         return attrs
 
 
 #: ``labeled_by`` used when the client sends none. A non-NULL default keeps the
 #: ``pair_labels_uniq`` constraint effective (PostgreSQL treats NULLs as distinct) — D-114.
 DEFAULT_LABELED_BY = "dueño"
+
+#: Prefix of `PairLabel.notes` that records the review queue (see PairLabelInputSerializer.origin).
+ORIGIN_PREFIX = "[origen="
+ORIGIN_RE = re.compile(r"^\[origen=([a-z0-9_:.-]+)\]")
 
 WINNER_STATUSES = [c for c, _ in WinnerV2.STATUS_CHOICES]

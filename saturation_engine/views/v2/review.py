@@ -38,7 +38,7 @@ from .common import (
     split_param,
 )
 from .evidence import judgments_for_pairs, signals_for_pairs
-from .serializers import PairLabelInputSerializer, PairLabelSerializer, ReviewPairSerializer
+from .serializers import ORIGIN_RE, PairLabelInputSerializer, PairLabelSerializer, ReviewPairSerializer
 
 STRATEGIES = ("gray", "winners", "random")
 DEFAULT_BAND = (0.80, 0.95)
@@ -410,6 +410,11 @@ class ReviewStatsView(APIView):
             human.values("labeled_by").annotate(n=Count("id"), last=Max("created_at")).order_by("-n")
         )
         agg = human.aggregate(last=Max("created_at"))
+        by_origin: dict[str, int] = {}
+        for notes in human.values_list("notes", flat=True):
+            m = ORIGIN_RE.match(notes or "")
+            key = m.group(1) if m else "desconocido"
+            by_origin[key] = by_origin.get(key, 0) + 1
         decisive = by_label[PairLabel.LABEL_SAME] + by_label[PairLabel.LABEL_VARIANT] + by_label[PairLabel.LABEL_DIFFERENT]
         return Response(
             {
@@ -418,6 +423,7 @@ class ReviewStatsView(APIView):
                 "by_label": by_label,
                 "by_source": by_source,
                 "by_labeled_by": by_labeler,
+                "by_origin": by_origin,
                 "eval_ready": decisive,
                 "positives": by_label[PairLabel.LABEL_SAME] + by_label[PairLabel.LABEL_VARIANT],
                 "negatives": by_label[PairLabel.LABEL_DIFFERENT],
