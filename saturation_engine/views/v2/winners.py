@@ -40,6 +40,9 @@ ORDERINGS = {
     "suppliers": (F("n_suppliers").asc(nulls_last=True), F("winner_score").desc(nulls_last=True)),
     "margin": (F("margin_est").desc(nulls_last=True), F("winner_score").desc(nulls_last=True)),
     "price": (F("cluster__price_median").asc(nulls_last=True), F("winner_score").desc(nulls_last=True)),
+    # ranking-v2 (D-230): rank among the deliverable candidates; rows without rank_v2 go last
+    "rank_v2": (F("rank_v2").asc(nulls_last=True), F("winner_score_v2").desc(nulls_last=True)),
+    "score_v2": (F("winner_score_v2").desc(nulls_last=True), F("rank_v2").asc(nulls_last=True)),
 }
 
 
@@ -152,6 +155,16 @@ class WinnersV2View(APIView):
         elif candidate in ("0", "false", "no"):
             qs = qs.filter(is_candidate=False)
 
+        # ranking-v2 value gate (D-230): 1 = deliverable candidates; 0 = ranked but not deliverable. A build never
+        # ranked with ranking-v2 has is_deliverable NULL: ?deliverable=1 returns nothing (meta.ranking says why).
+        deliverable = (params.get("deliverable") or "").strip().lower()
+        if deliverable in ("1", "true", "yes"):
+            qs = qs.filter(is_deliverable=True)
+        elif deliverable in ("0", "false", "no"):
+            qs = qs.filter(is_deliverable=False)
+        elif deliverable:
+            errors["deliverable"] = "Use 1 o 0."
+
         ordering = (params.get("ordering") or "score").strip()
         key = ordering.lstrip("-")
         if key not in ORDERINGS:
@@ -163,7 +176,9 @@ class WinnersV2View(APIView):
             order = (_flip(order[0]), *order[1:])
         qs = qs.order_by(*order, "id")
 
-        paginator = V2Pagination(meta={"build_version": build, "ordering": ordering})
+        ranking = (WinnerV2.objects.filter(build_version=build, ranking_version__isnull=False)
+                   .values_list("ranking_version", flat=True).first() if build else None)
+        paginator = V2Pagination(meta={"build_version": build, "ordering": ordering, "ranking_version": ranking})
         page = paginator.paginate_queryset(qs, request, view=self)
         data = WinnerCardSerializer(winner_cards(page, ot), many=True).data
         return paginator.get_paginated_response(data)
