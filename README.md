@@ -6,7 +6,8 @@
 > **≤ 2 proveedores**, diciendo cuánta confianza merece esa afirmación.
 
 **Estado:** pipeline **v2** en la rama `desarrollo` (construido la noche del 2026-09-24/25). `main` sigue con el
-v1 y solo recibe lo que el dueño apruebe (D-001). Foto del sistema: [docs/bitacora/estado-actual.md](docs/bitacora/estado-actual.md).
+v1 y solo recibe lo que el dueño apruebe (D-001). Foto del sistema: [docs/bitacora/estado-actual.md](docs/bitacora/estado-actual.md);
+resumen de la noche para el dueño: [docs/bitacora/informe-noche-2026-09-25.md](docs/bitacora/informe-noche-2026-09-25.md).
 
 Toda cifra de este README cita su fuente: un archivo de [`docs/evidencia/`](docs/evidencia/) o un ID de la
 bitácora (`H-NNN` = hallazgo en [hallazgos.md](docs/bitacora/hallazgos.md), `D-NNN` = decisión en
@@ -210,8 +211,8 @@ La API y la UI v1 (`/api/gold-mine/`, `/gold-mine`, `/lab`…) siguen funcionand
 
 Capturas de la verificación de la UI v2 (Playwright, 1280×900). Muestran el build de demostración: productos
 reales, pero P(S≤2), S₉₀ y la bitácora son **ilustrativos** (D-119). Puntuados con el modelo real, esos
-«ganadores» del demo resultan ser productos saturados (0 de 8 pasan a candidato, H-077). No hay capturas de la
-UI con el build `cv2.1`.
+«ganadores» del demo resultan ser productos saturados (0 de 8 pasan a candidato, H-077). Las capturas con el build
+real `cv2.1` están en la rama `docs/ui-evidence`, pendiente de fusión ([estado-actual](docs/bitacora/estado-actual.md)).
 
 | Ganadores v2 | Detalle del clúster |
 |---|---|
@@ -264,6 +265,7 @@ que los competidores se contaban por listados (H-011).
 | [docs/bitacora/README.md](docs/bitacora/README.md) | cómo usar la bitácora, rangos de IDs, cómo continuar una sesión |
 | [docs/bitacora/plan-v2.md](docs/bitacora/plan-v2.md) | plan maestro v2 |
 | [docs/bitacora/estado-actual.md](docs/bitacora/estado-actual.md) | foto del estado del sistema |
+| [docs/bitacora/informe-noche-2026-09-25.md](docs/bitacora/informe-noche-2026-09-25.md) | informe de la noche v2 para el dueño: resultados, bloqueos, qué revisar |
 | [docs/bitacora/decisiones.md](docs/bitacora/decisiones.md) | decisiones D-NNN |
 | [docs/bitacora/hallazgos.md](docs/bitacora/hallazgos.md) | hallazgos H-NNN |
 | [docs/bitacora/cronologia.md](docs/bitacora/cronologia.md) | línea de tiempo |

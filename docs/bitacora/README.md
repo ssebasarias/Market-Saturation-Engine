@@ -12,6 +12,7 @@ sobreviva entre sesiones.
 | [estado-actual.md](estado-actual.md) | Foto del estado del sistema: qué funciona, qué no, qué está a medias. Se sobreescribe. |
 | [hallazgos.md](hallazgos.md) | Hallazgos técnicos (bugs, causas raíz, números medidos) que sustentan las decisiones. |
 | [plan-v2.md](plan-v2.md) | Plan maestro del pipeline v2: fases, ramas, presupuesto de GPU, criterios de éxito. |
+| [informe-noche-2026-09-25.md](informe-noche-2026-09-25.md) | Informe de la noche v2 para el dueño: qué se construyó, resultados, bloqueos y qué revisar. |
 
 Convenciones:
 - Fechas en formato `YYYY-MM-DD HH:MM` (hora local de la máquina).
@@ -54,7 +55,8 @@ Guía para una sesión nueva, humana o agente, que retoma el proyecto.
 ### 1. Orden de lectura
 
 1. [README.md](../../README.md): qué hace el motor v2 y qué **no** está verificado.
-2. [estado-actual.md](estado-actual.md): qué está fusionado, qué está en curso, qué está bloqueado.
+2. [estado-actual.md](estado-actual.md): qué está fusionado, qué está en curso, qué está bloqueado; y el
+   [informe de la noche](informe-noche-2026-09-25.md) si viene de la sesión del 2026-09-24/25.
 3. [plan-v2.md](plan-v2.md): por qué v2 y en qué fase va cada cosa.
 4. [architecture-v2.md](../architecture-v2.md) y [runbook-v2.md](../runbook-v2.md): cómo encaja y cómo se ejecuta.
 5. Las decisiones **vigentes** que toquen su tarea ([decisiones.md](decisiones.md); busque el tema, no lea en orden:
