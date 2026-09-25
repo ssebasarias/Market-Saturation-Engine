@@ -51,7 +51,8 @@ estaban en D-012 (H-145).
 | agente-etiquetas (fuente `CLAUDE` en `pair_labels`, lotes para el anotador) † | H-220…H-229 | D-190…D-199 | [etiquetas-claude.md](../etiquetas-claude.md) |
 | orquestador-día (sesión diurna 2026-09-25: scraping, etiquetas, validación) † | H-210…H-219 | D-180…D-189 | [informe-dia-2026-09-25.md](informe-dia-2026-09-25.md) |
 | agente-scraper-profundo (modo `deep` del scraper, repo DropTools) † | H-230…H-239 | D-020…D-029 | [evidencia](../evidencia/2026-09-25-scraper-deep.md) |
-| **libres** | **H-155…H-159, H-177…H-179, H-240 en adelante** | **D-090…D-099, D-135…D-139, D-166…D-169, D-210 en adelante** | — |
+| agente-calibracion (calibración con las 600 etiquetas CLAUDE: precisión por regla, `ps2`, `bands-v2`, proveedores duplicados) † | H-240…H-249 | D-210…D-219 | [evidencia](../evidencia/2026-09-25-calibracion-etiquetas.md) |
+| **libres** | **H-155…H-159, H-177…H-179, H-250 en adelante** | **D-090…D-099, D-135…D-139, D-166…D-169, D-220 en adelante** | — |
 
 Una sesión nueva pide un rango libre al orquestador (o al dueño) y lo anota en esta tabla **antes** de escribir
 el primer ID. Si dos entradas comparten ID por error (ya pasó con H-003, ver H-146), no se renumera la antigua: se
