@@ -39,3 +39,4 @@
 | 2026-09-25 00:26 | agente-ui | UI v2 en español (Ganadores v2, detalle, Familias, Revisión de pares, Resumen v2) verificada con Playwright MCP a 1280×900; curl de todos los endpoints; fix de `store_name = 'null'` (H-113); etiquetas de prueba borradas. | commits `cb96ad6`, `57578ad` · [evidencia](../evidencia/2026-09-25-ui-v2.md) |
 | 2026-09-25 00:29 | agente-ui | Origen de cada etiqueta como prefijo `[origen=…]` (D-116, H-115); `py -m pytest -q`: 262 passed. Hallazgo H-110: los 8 «ganadores» por `title_core` exacto tienen 3–20 proveedores candidatos más con similitud ≥ 0.90. | commit `a841f76` · [evidencia §6](../evidencia/2026-09-25-ui-v2.md) |
 | 2026-09-25 00:40 | agente-ui | `docs/ui-v2.md`, evidencia y bitácora (H-110…H-119, D-110…D-119). | este commit |
+| 2026-09-25 02:05 | orquestador | Fusionada `feat/ui-v2` en `desarrollo` (bab9fe1). Migración 0011: `pair_labels.origin` y `updated_at` (pedidos por agente-ui). | `docs/evidencia/2026-09-25-ui-v2.md` |

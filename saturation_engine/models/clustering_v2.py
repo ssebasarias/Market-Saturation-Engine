@@ -151,8 +151,12 @@ class PairLabel(models.Model):
     label = models.CharField(max_length=16, choices=LABEL_CHOICES)
     source = models.CharField(max_length=16, default=SOURCE_HUMAN)
     labeled_by = models.CharField(max_length=128, null=True, blank=True)
+    # Cola de revisión de la que salió el par (gray | winners | random | csv ...): solo
+    # las etiquetas de la cola `random` dan tasas sin sesgo de selección.
+    origin = models.CharField(max_length=64, null=True, blank=True, db_index=True)
     notes = models.TextField(null=True, blank=True)
     created_at = models.DateTimeField(auto_now_add=True)
+    updated_at = models.DateTimeField(auto_now=True)
 
     class Meta:
         db_table = "pair_labels"
