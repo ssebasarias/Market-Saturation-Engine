@@ -6,6 +6,8 @@ reservados por actor para evitar choques al fusionar ramas:
 agente-similitud · `H-050…H-059` agente-clasificador · `H-060…H-069`
 agente-clusterizador · `H-070…H-079` agente-ganadores · `H-080…` libres.
 
+> Tabla vigente de rangos por actor (amplía y corrige esta cabecera; D-132): [README de la bitácora](README.md#rangos-de-ids-por-actor).
+
 ## H-001 · 2026-09-24 · El clasificador nunca pobló `taxonomy_concept`
 - `select taxonomy_concept, count(*) from products group by 1` → 3000 filas con concepto vacío (seed) y 25,958 (dataset DropTools).
 - Implicación: no existe bloqueo por concepto real; el clusterizador Decider ignora la taxonomía.
@@ -652,6 +654,55 @@ Tamaño máximo de clúster según el método (T12):
 - Rendimiento: la cola `gray` (seq scan de 414 MB) tarda 150–340 ms y no falta ningún índice (ver EXPLAIN en la evidencia).
 - Hay notas menores de consistencia. Detalle en [revisión §H-139](../evidencia/2026-09-25-code-review-1.md).
 
+<!-- agente-docs: H-140 … H-149. Evidencia: docs/evidencia/2026-09-25-docs-v2.md -->
+
+## H-140 · 2026-09-25 · [Docs] `.env.example` y `docker-compose.yml` siguen describiendo el v1
+- `.env.example` trae `POSTGRES_PORT=5432`, `POSTGRES_DB=mse_db`, `POSTGRES_PASSWORD=change_me` (el contenedor usa `mse_secret`), `IMAGE_CDN_BASE=https://cdn.example.com/` y `CLASSIFIER_OLLAMA_MODEL`/`CLUSTERIZER_OLLAMA_MODEL=llama3.2`. No lista `MSE_DB_PORT`, `DEMO_OPEN_API`, `DJANGO_DEBUG`, `JUDGE_*`, `CSRF_TRUSTED_ORIGINS` ni `MSE_TEST_DB_NAME`; el `.env` local sí tiene las tres primeras (solo se leyeron los nombres de las variables, no los valores).
+- El comentario de cabecera de `docker-compose.yml` sigue diciendo `ollama pull llama3.2`; el v2 necesita `qwen3:8b` y `bge-m3`.
+- Implicación: quien copie la plantilla sin más se conecta a 5432 (el conflicto de H-016) con la contraseña equivocada. Mitigación en docs: tabla de variables en `docs/runbook-v2.md` §2.1. Cambiar la plantilla es código de configuración, fuera del alcance de esta rama (D-133).
+
+## H-141 · 2026-09-25 · [Docs] Numeración de migraciones: `0006` no existe y la migración de la revisión cambió de nombre
+- `0006` quedó reservada por el agente de concepto para una fusión (D-059) y ninguna fusión la usó: la cadena salta de 0005 a 0007.
+- La migración de datos de la revisión se escribió como `0014_review_backfill_label_origin` y se renumeró a `0016_…` al fusionar (commit `0bf2f47`), porque `0014` ya era `0014_merge_0007_0013`. D-123, H-123, la cronología de las 01:29 y la evidencia de la revisión (§«Resultado», H-123, H-139, «Cómo reproducir») siguen diciendo 0014. Se corrigió `docs/ui-v2.md`; la bitácora y la evidencia no se reescriben (son históricas).
+- En `mse_dev` están aplicadas las 16 migraciones 0001…0017 (consulta a `django_migrations`, 02:37; por orden de `id`, `0015_pair_decisions` quedó registrada antes que `0014_merge_0007_0013`). Evidencia: [docs-v2 §1](../evidencia/2026-09-25-docs-v2.md).
+
+## H-142 · 2026-09-25 · [Docs] No hay evidencia de un arranque del v2 desde un clon limpio
+- Todas las fases corrieron sobre `mse_dev`, creada con `pg_dump -s` + filas de `django_migrations` copiadas (D-006). Nadie ejecutó `createdb` + `migrate` 0001…0017 sobre una BD vacía + importación + pipeline completo.
+- El camino de `docs/runbook-v2.md` §2 se reconstruye a partir de D-006, D-007, el script de importación y los comandos de cada fase, y se marca como no probado. El script de importación no es transaccional ni reajusta secuencias (H-139, H-087).
+- Recomendación: una prueba de humo desde un clon limpio (BD vacía, muestra pequeña) antes de proponer `desarrollo` para `main` (D-134).
+
+## H-143 · 2026-09-25 · [Docs] La secuencia de refresco de datos omite el vectorizer, y el vectorizer no se ejecutó en el v2
+- Los 19,407 embeddings visuales de `mse_dev` se importaron de DropTools (H-004); `unified_product_winner --stage vectorizer` no se ejecutó esta noche y su tiempo no está medido.
+- La secuencia de refresco del plan (loader → higiene → hashes → títulos → pares → clústeres → ganadores → concepto) no lo incluye: los productos nuevos quedarían sin embedding visual, en el camino solo-texto, con recall de duplicados ≈ 0.4–0.6 (H-102), y saldrían `UNVERIFIED`.
+- Mitigación en docs: paso 1b en `docs/runbook-v2.md` §3 (D-134).
+
+## H-144 · 2026-09-25 · [Docs] Todavía no hay ninguna etiqueta humana: `pair_labels` está vacía
+- `SELECT source, labeled_by, count(*) FROM pair_labels GROUP BY 1,2` → 0 filas (`mse_dev`, 02:37).
+- Implicación: no existe gold set. Los umbrales vienen de etiquetas gratuitas (D-014), el acuerdo del juez con humanos no se ha medido (solo entre modelos, H-094) y no hay B-cubed. La pantalla «Revisión de pares» está lista (D-113…D-115); es el siguiente paso del dueño. Evidencia: [docs-v2 §2](../evidencia/2026-09-25-docs-v2.md).
+
+## H-145 · 2026-09-25 · [Docs] Los rangos de IDs asignados después de D-012 no estaban registrados
+- D-012 reparte hasta H-099 / D-089. Después se usaron H-100…H-109 y D-100…D-109 (recuperación), H-110…H-119 y D-110…D-119 (UI) y H-120…H-139 y D-120…D-125 (revisión) sin anotarlos en ningún sitio.
+- La cabecera de `hallazgos.md` contradice a D-012: llama «agente-clasificador» al rango H-050…H-059 (D-012: concepto) y declara «H-080… libres» (D-012: hashes y juez).
+- Corrección: tabla de rangos en `docs/bitacora/README.md`, que pasa a ser la fuente de verdad (D-132).
+
+## H-146 · 2026-09-25 · [Docs] IDs y filas duplicados en la bitácora
+- `H-003` aparece dos veces en `hallazgos.md`: la primera con la medición (683 de 3000 productos con membresía) y la segunda como un esbozo «pendiente de medir» que quedó obsoleto. Vale la primera.
+- En `cronologia.md` la fila «2026-09-25 02:20 · orquestador · Fusionada `feat/retrieval-v2`…» está dos veces, idéntica: `merge=union` conserva las líneas añadidas por ambos lados aunque sean iguales.
+- No se renumera ni se borra nada (la bitácora es histórica); `docs/bitacora/README.md` §3 pide revisar duplicados tras cada fusión.
+
+## H-147 · 2026-09-25 · [Docs] `hygiene.md` recomendaba embeber `title_core + description_clean`, al revés de lo adoptado
+- §1.4 y §6.1 de `docs/hygiene.md` (escritos antes del estudio de similitud) piden embeber `title_core + description_clean`. El estudio mostró que quitar códigos no mejora el AUC y fusiona modelos distintos (H-049), y el v2 embebe `title_clean` sin descripción (D-014, D-042, D-100).
+- Se añadió una nota en `hygiene.md` en ambos lugares; el texto original se conserva.
+
+## H-148 · 2026-09-25 · [Docs] Cobertura de concepto al documentar: 78 de 25,958 productos (0.3 %)
+- `product_concepts` a las 02:37: 56 `LLM`, 4 `PROPAGATED_TITLE`, 18 `PROPAGATED_KNN` = 78 filas; `concepts` = 47. Es la muestra de validación de la fase 1 (evidencia de concepto §8–§9): la pasada priorizada sobre candidatos a ganador de D-016 todavía no había escrito filas.
+- Implicación: el nivel FAMILY de los builds `cv2.1-nj` y `cv2.1` se forma casi solo por similitud de título (D-016), y el filtro por dominio de la UI apenas tiene datos. Evidencia: [docs-v2 §2](../evidencia/2026-09-25-docs-v2.md).
+- Actualización 03:23: 1,780 filas (993 `LLM`, 775 `PROPAGATED_TITLE`, 12 `PROPAGATED_KNN`; 6.9 % del catálogo) con la corrida priorizada de D-016 que el orquestador inició a las 02:49. Los builds `cv2.1-nj` y `cv2.1` (02:40) no la usan: hace falta un build nuevo (evidencia docs-v2 §4).
+
+## H-149 · 2026-09-25 · [Docs] El build que muestra la UI depende del orden de escritura, no de cuál tiene juez
+- D-111 elige el build de clústeres con el `created_at` más reciente que no sea `demo`. En `mse_dev` (03:23): `cv2.1-nj` escrito 07:40:02–07:40:04 UTC y `cv2.1` 07:40:46–07:40:48 UTC (02:40 hora local), así que hoy la UI muestra `cv2.1`, el build con juez que consume la fase 4 (D-068).
+- Si alguien reconstruye `cv2.1-nj` (por ejemplo, para comparar) después de `cv2.1`, la UI pasa a mostrar el build sin juez sin ningún aviso, y `score_winners_v2` también tendría que re-ejecutarse sobre él (el `--rebuild` borra `winners_v2` en cascada, D-079).
+- Mitigación en docs: aviso en `docs/architecture-v2.md` §5 y `docs/runbook-v2.md` §2.4. Encaja con la propuesta D-125 (registro de builds con estado): convendría además marcar qué build es el «publicado». Evidencia: [docs-v2 §4](../evidencia/2026-09-25-docs-v2.md).
 <!-- agente-cluster: H-060 … H-069 (fase 3, rama feat/cluster-v2). Evidencia: docs/evidencia/2026-09-25-cluster-v2.md -->
 
 ## H-060 · 2026-09-25 · Bandas: 1.6 % ACCEPT, 22.8 % GRAY, 75.6 % REJECT; la zona gris es 14 veces lo aceptado

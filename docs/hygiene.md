@@ -112,6 +112,11 @@ fusionar listings sin relación.
 **Es la clave que debe compararse o embeberse para la identidad de producto**
 (el vectorizer debería embeber `title_core + description_clean`, no `title | HTML`).
 
+> **Nota posterior (v2, H-147):** esta recomendación quedó superada. El estudio de similitud mostró que quitar
+> códigos no mejora el emparejamiento y fusiona modelos distintos (H-049), así que el v2 embebe **`title_clean`**
+> (conserva `F9`, `W26`, `Nf5062`) en `product_title_embeddings` y usa `title_core` solo para el carril exacto y el
+> Jaccard (D-014, D-042, D-100). La descripción no se embebe. Ver [retrieval-v2.md](retrieval-v2.md) §1.
+
 ### 1.5 Limitaciones conocidas (medidas en el reporte)
 - Quitar códigos fusiona modelos distintos con el mismo título genérico: «PARLANTE BLUETOOTH
   D2146-B», «Parlante Bluetooth Gts-1372» y «… MY571BT Verde Militar» comparten
@@ -224,7 +229,7 @@ py -m pytest -q                                     # tests puros + tests de BD 
 
 ## 6. Próximos pasos sugeridos
 1. Vectorizer: embeber `title_core + ' | ' + description_clean` y recalcular los 25,958
-   embeddings de texto (H-032).
+   embeddings de texto (H-032). *Superado:* el v2 embebe `title_clean` en una tabla nueva (D-100, H-147).
 2. Clusterizer / Decider: excluir `listing_kind <> 'PRODUCT'`, usar `weight_kg_norm` /
    `volume_cm3_norm` con `NULL` = sin evidencia, y `title_core` como carril de bloqueo.
 3. Winner scoring: `total_competitors` = `distinct_active_suppliers_by_cluster`,

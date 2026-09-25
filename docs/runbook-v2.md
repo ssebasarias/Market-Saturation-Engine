@@ -1,0 +1,281 @@
+# Runbook del pipeline v2
+
+Pasos concretos para (1) llegar desde un clon limpio a una lista de ganadores v2, (2) refrescar los datos cuando
+el dueño vuelva a correr el scraper de DropTools, (3) etiquetar pares, (4) volver a correr el juez y
+(5) resolver los problemas que ya aparecieron. La arquitectura está en [architecture-v2.md](architecture-v2.md).
+
+Convenciones:
+
+- Windows con Git Bash o PowerShell. Python se invoca siempre como **`py`** (nunca `python`); la sesión de
+  desarrollo usó Python 3.14.2 ([cronología](bitacora/cronologia.md), 22:15).
+- Todos los comandos se ejecutan desde la raíz del repositorio. `py manage.py X` = comando de Django.
+- Los tiempos son los **medidos** esta noche en la máquina de desarrollo (RTX 4060 Laptop 8 GB, BD `mse_dev`
+  con 25,958 productos), con la fuente al lado. Donde no hay medición se dice.
+- Varios tiempos se midieron con la GPU **compartida** entre agentes; con la GPU dedicada son menores.
+
+---
+
+## 1. Requisitos
+
+| Pieza | Para qué | Nota |
+|---|---|---|
+| Docker Desktop | PostgreSQL 17 + pgvector (`pgvector/pgvector:pg17`) | contenedor `market-saturation-engine-db-1` |
+| Python (`py`) + `pip install -r requirements.txt` | Django, workers, scripts | también `imagehash`, `aiohttp`, `pytest`, `pytest-django` (instalados esta noche, [cronología](bitacora/cronologia.md) 22:30) |
+| Ollama local | juez (qwen3:8b), concepto (qwen3:8b / gemma3:4b), bge-m3 | `ollama pull qwen3:8b`, `ollama pull bge-m3`; opcionales `gemma3:4b`, `qwen2.5vl:7b` |
+| GPU NVIDIA (8 GB bastan) | Ollama y, si hay CUDA en torch, MiniLM/SigLIP | sin GPU todo funciona salvo que el juez y el concepto serán muy lentos (no medido en CPU) |
+| Node 20 + `npm install` en `frontend/` | UI v2 | Vite en el puerto 5174 |
+
+---
+
+## 2. De un clon limpio a una lista de ganadores
+
+> **Aviso de honestidad (H-142):** esta secuencia completa **no se ejecutó de principio a fin desde un clon
+> limpio** esta noche. Cada paso sí se ejecutó sobre `mse_dev` y tiene evidencia; el orden y los comandos de
+> preparación de la BD (§2.2) se reconstruyen a partir de D-006, D-007 y el script de importación.
+
+### 2.1 Clonar y configurar `.env`
+
+```bash
+git clone <repo> market-saturation-engine && cd market-saturation-engine
+git checkout desarrollo
+cp .env.example .env
+```
+
+`config/settings.py` carga `.env` con python-dotenv; las variables reales del entorno ganan (D-037). Además de
+lo que trae `.env.example`, el v2 necesita estas variables (`.env.example` todavía no las lista, H-140):
+
+| Variable | Valor usado esta noche | Por qué |
+|---|---|---|
+| `MSE_DB_PORT` | `5434` | puerto del host para el contenedor; 5432 lo ocupa un PostgreSQL nativo de Windows (H-016, D-007) |
+| `POSTGRES_PORT` | `5434` | el mismo puerto, para Django y los scripts |
+| `POSTGRES_DB` | `mse_dev` | BD de desarrollo con los 26k (D-006); `mse_db` guarda el seed de 3k |
+| `POSTGRES_PASSWORD` | la de `docker-compose.yml` (`mse_secret`) | `.env.example` trae `change_me` |
+| `IMAGE_CDN_BASE` | `https://d39ru7awumhhs2.cloudfront.net/` | CDN real de las imágenes (D-005) |
+| `OLLAMA_BASE_URL` | `http://localhost:11434` | juez y concepto |
+| `DEMO_OPEN_API` | `1` **solo en local** | abre la API v2 sin login; nunca en una red compartida (H-137) |
+| `DJANGO_DEBUG` | `1` en local | — |
+| `JUDGE_PROMPT_VERSION` | sin definir (= `pj-v1`) | el clusterizador pide `pj-v2` para candidatos a ganador por su cuenta (D-017) |
+| `CSRF_TRUSTED_ORIGINS` | sin definir | por defecto incluye Vite 5173 y 5174 (D-122) |
+
+### 2.2 Base de datos
+
+```bash
+docker compose up -d db                       # usa ${MSE_DB_PORT:-5432} como puerto del host
+docker exec market-saturation-engine-db-1 createdb -U mse_admin mse_dev
+py manage.py migrate                          # 0001 … 0017; activa pgvector
+py manage.py showmigrations saturation_engine # deben salir todas con [X]
+```
+
+El primer arranque del contenedor carga el seed de 3k en `mse_db` automáticamente (volumen vacío). El pipeline v2
+se desarrolló sobre `mse_dev` con los 25,958 productos de DropTools.
+
+**Cargar los datos.** Dos caminos:
+
+1. **Dataset de DropTools** (necesita el contenedor `droptools_db` del dueño):
+   ```bash
+   DST_DB=mse_dev bash scripts/import_droptools_dataset.sh
+   ```
+   Copia `suppliers`, `warehouses`, `products`, `product_images` y los embeddings (SigLIP y texto), sin
+   clústeres. Se niega si la BD destino ya tiene productos. Resultado esta noche: 25,958 productos, 3,574
+   proveedores, 63,700 imágenes, 19,407 embeddings visuales ([salida](evidencia/2026-09-24-import-droptools.txt)).
+   No hay tiempo registrado. El script **no** reajusta las secuencias (H-139); hágalo después:
+   ```sql
+   SELECT setval('product_images_id_seq', (SELECT max(id) FROM product_images));
+   ```
+   (sin esto el loader falla al insertar imágenes nuevas, H-087).
+2. **Datos nuevos del scraper**: ver §3.
+
+### 2.3 Pipeline, en orden
+
+| # | Comando | Tiempo medido | Fuente |
+|---|---|---|---|
+| 1 | `py manage.py normalize_products` | 40.6 s (1.ª corrida) y 62.9 s (final), 25,958 filas | [higiene §2](evidencia/2026-09-24-higiene.md) |
+| 2 | `py manage.py compute_image_hashes` | 47.7 min para 63,700 imágenes (22.3 img/s, depende de la red y del CDN) | [hashes §2](evidencia/2026-09-24-image-hashes.md) |
+| 3 | `py manage.py embed_titles` | MiniLM 77.1 s (CPU) + bge-m3 828.4 s (GPU compartida, 29.9 textos/s) | [recuperación §0](evidencia/2026-09-25-retrieval-v2.md), H-100 |
+| 4 | `py manage.py build_candidate_pairs --rebuild` | 71.6 s (59 s de cálculo + 12.6 s de `COPY`), 746,806 pares | [recuperación §0](evidencia/2026-09-25-retrieval-v2.md) |
+| 5 | `py manage.py enrich_candidate_pairs --visual-max-img --phash` | 42 s | [recuperación §0](evidencia/2026-09-25-retrieval-v2.md) |
+| 6 | `py manage.py build_clusters_v2 --build cv2.1-nj --no-judge` | 48 s (14 s de cálculo + 20 s de escritura) | [clustering §0](evidencia/2026-09-25-cluster-v2.md) |
+| 7 | `py manage.py build_clusters_v2 --build cv2.1 --judge-budget-minutes 45` | 2,750 s (juez 2,709 s; 235 pares juzgados, GPU compartida) | [clustering §0, §2](evidencia/2026-09-25-cluster-v2.md) |
+| 7b | `py manage.py build_clusters_v2 --build cv2.1 --judge-cache-only --rebuild` (opcional) | 34 s, sin GPU: reconstruye el build con los veredictos cacheados | [clustering §0](evidencia/2026-09-25-cluster-v2.md) |
+| 8 | `py manage.py score_winners_v2 --build cv2.1` | ≈ 45 s (carga 23.8 s + puntuación 8.9 s + escritura) | [ganadores §0](evidencia/2026-09-25-winners-v2.md), [winners-v2.md](winners-v2.md) §8 |
+| 9 | `py scripts/winners_report.py --build cv2.1 --out docs/evidencia/AAAA-MM-DD-winners-v2.md --compare-build cv2.1-nj --queue-out docs/evidencia/winners-v2/cola-juez-cv2.1.csv` | ≈ 5 min según [winners-v2.md](winners-v2.md) §8; sus 18 corridas de sensibilidad tardaron 238 s | [ganadores §8](evidencia/2026-09-25-winners-v2.md) |
+| 10 | `py manage.py extract_concepts --only-missing --model qwen3:8b --ids-file <candidatos.txt> --max-minutes 60 --unload-others` (opcional) | 1,645 productos/h con la GPU dedicada; los 24,924 grupos completos ≈ 15.1 h | H-052, H-058 |
+| 11 | `py manage.py canonicalize_concepts` y `py manage.py propagate_concepts` (opcional) | sin medición a escala (la muestra fue de 60 productos) | [concepto §8–§9](evidencia/2026-09-24-concept-v2.md) |
+
+Notas:
+
+- **Pasos 1–5 sin GPU** salvo bge-m3 (paso 3). Si Ollama no responde, `embed_titles` deja MiniLM escrito y se
+  completa después con `embed_titles --only-missing` (D-108).
+- **Pasos 6–7**: el build sin juez (`-nj`) es la línea base barata; el build con juez usa `qwen3:8b` y `pj-v2`
+  solo en pares grises que tocan clústeres con ≤ 2 proveedores (D-015, D-017). Libere la GPU antes (§6).
+- **Paso 8** necesita clústeres PRODUCT del build y lee `pair_decisions` del mismo build. **Después de cada
+  `build_clusters_v2 --rebuild` hay que repetirlo**: el rebuild borra en cascada las filas de `winners_v2` de ese
+  build ([winners-v2.md](winners-v2.md) §8, D-079).
+- **Pasos 10–11** no hacen falta para tener ganadores: sin conceptos, el nivel FAMILY se forma por similitud de
+  título (D-016). Van después porque el `--ids-file` (un `product_id` por línea) se arma con los productos de los
+  clústeres candidatos del paso 8, que es lo que D-016 prioriza. Para que las familias usen los conceptos nuevos,
+  repita los pasos 6–9 con un `--build` nuevo.
+- Cada `--build` es independiente: puede tener `cv2.1-nj` y `cv2.1` a la vez y compararlos. `--rebuild` borra
+  solo las filas de ese build (nunca `demo`).
+
+### 2.4 Ver los resultados
+
+```bash
+py manage.py runserver 0.0.0.0:8011          # API (con DEMO_OPEN_API=1 en local)
+cd frontend && npm install && npm run dev    # UI en http://localhost:5174 (proxy /api → 8011)
+```
+
+- `http://localhost:5174/v2/ganadores`: tarjetas con proveedores distintos, P(S≤2), S₉₀ y estado de verificación.
+- `http://localhost:5174/v2/familias`, `/v2/revision` y la fila «Resumen v2» en `/overview`.
+- La API muestra el build más reciente que no sea `demo` (D-111); `?build=cv2.1-nj` fuerza otro. «Más reciente»
+  es el último escrito: si reconstruye `cv2.1-nj` después de `cv2.1`, la UI mostrará el build sin juez; use
+  `?build=cv2.1` o reconstruya `cv2.1` al final (H-149).
+- Sin un build real, `py manage.py seed_v2_demo` crea un build `demo` ilustrativo con productos reales
+  (`--clear` lo borra); la UI avisa cuando muestra el demo (D-119).
+- `runserver 0.0.0.0` expone la API a la red local; con `DEMO_OPEN_API=1` eso incluye escrituras (H-137). En
+  una red que no sea la suya use `runserver 127.0.0.1:8011` y arranque Vite con
+  `VITE_API_TARGET=http://127.0.0.1:8011` (el proxy apunta a `localhost:8011`, que Node puede resolver a IPv6);
+  esta variante no se probó.
+
+### 2.5 Tests
+
+```bash
+py -m pytest -q
+```
+
+Crean una BD de pruebas propia por checkout (`test_mse_<hash de la ruta>`, D-121; `MSE_TEST_DB_NAME` la fija) y
+se saltan los de BD si PostgreSQL no responde (D-038). Tras la revisión de código: 458 tests en verde
+([revisión](evidencia/2026-09-25-code-review-1.md)); con clustering: 624 ([clustering §13](evidencia/2026-09-25-cluster-v2.md));
+con ganadores, tras fusionar `desarrollo`: 703 ([cronología](bitacora/cronologia.md), 03:00).
+
+---
+
+## 3. Refrescar los datos tras correr el scraper de DropTools
+
+El login a Dropi está bloqueado en las sesiones de agente (H-019, D-008): el scraper lo ejecuta el dueño.
+
+```bash
+# 0) El dueño corre el scraper de DropTools con la salida en este repo:
+#    RAW_DIR=<ruta>/market-saturation-engine/raw_data   (archivos raw_products_*.jsonl)
+# 1) Carga (un ciclo y sale); lee RAW_DIR/*.jsonl y los archiva en RAW_DIR/processed/
+RAW_DIR=<ruta>/raw_data py manage.py unified_product_winner --stage loader --one-cycle
+# 1b) Embedding visual de los productos nuevos (worker v1; ver la nota)
+py manage.py unified_product_winner --stage vectorizer --one-cycle
+# 2) Higiene solo de las filas nuevas o con otra versión de reglas
+py manage.py normalize_products --only-missing
+# 3) Hashes de las imágenes nuevas
+py manage.py compute_image_hashes --only-missing
+# 4) Embeddings de título nuevos o cuyo title_clean cambió
+py manage.py embed_titles --only-missing
+# 5) Pares candidatos: siempre completo (un solo build en la tabla)
+py manage.py build_candidate_pairs --rebuild
+py manage.py enrich_candidate_pairs --visual-max-img --phash
+# 6) Clústeres y ganadores con un build NUEVO (no pise el anterior para poder comparar)
+py manage.py build_clusters_v2 --build cv2.2-nj --no-judge
+py manage.py build_clusters_v2 --build cv2.2 --judge-budget-minutes 45
+py manage.py score_winners_v2 --build cv2.2
+# 7) Conceptos de los productos nuevos, en ventanas; reanuda solo
+py manage.py extract_concepts --only-missing --model qwen3:8b --max-minutes 480 --unload-others
+py manage.py canonicalize_concepts
+py manage.py propagate_concepts
+```
+
+Notas del refresco:
+
+- **Antes del paso 1**, compruebe la secuencia de `product_images` (§2.2, H-087).
+- **Paso 1b (vectorizer).** La secuencia de refresco del plan no lo menciona (H-143), pero sin él los productos
+  nuevos no tienen embedding visual: quedan en el camino solo-texto, cuyo recall de duplicados es ≈ 18 %
+  (H-072) y salen `UNVERIFIED`. El vectorizer v1 **no se ejecutó esta
+  noche** (los 19,407 embeddings visuales se importaron de DropTools), así que su tiempo no está medido.
+- El **paso 5** reemplaza todos los pares (`TRUNCATE` + `COPY`). Mientras corre, la cola de revisión de la API
+  queda bloqueada (H-135).
+- El **paso 7** puede ir antes del 6 si hay tiempo de GPU: así las familias del build nuevo ya usan los
+  conceptos. Con la GPU compartida el reloj se multiplica ×4 a ×8 (H-058).
+- La cobertura del scrape (qué fracción del catálogo de Dropi se ve) sigue siendo desconocida; los `p_low`
+  describen la saturación **dentro de lo scrapeado** ([winners-v2.md](winners-v2.md) §9).
+
+---
+
+## 4. Etiquetar pares en la UI
+
+1. Abra `http://localhost:5174/v2/revision`.
+2. Elija la cola:
+   - **`winners`**: primero los vecinos de otros proveedores **fuera** de cada clúster ganador (¿duplicado no
+     encontrado?) y después pares internos (¿la fusión es correcta?). Es la cola que más mueve la lista de
+     ganadores (D-113, H-110).
+   - **`gray`**: pares entre proveedores con `visual_cos` ∈ [0.80, 0.95), en orden pseudoaleatorio estable.
+   - **`random`**: muestra uniforme; es la única que estima tasas sin sesgo (D-115).
+3. Teclas: **1** mismo · **2** variante · **3** distinto · **4** no sé · **→** siguiente. Los atajos no actúan
+   mientras se escribe en un campo ni se repiten al mantener la tecla (H-133).
+4. Cada etiqueta es una fila de **`pair_labels`** con `source='HUMAN'`, `labeled_by` (por defecto `"dueño"`,
+   D-114), `origin` = la cola (`candidate_pairs:gray`, …; D-123) y `notes` opcional. Re-etiquetar el mismo par
+   actualiza la fila.
+5. Conteos: `GET /api/v2/review/stats/` (`by_label`, `by_origin`, `eval_ready`…).
+
+Qué pasa después con las etiquetas:
+
+- El **siguiente `build_clusters_v2`** las usa: SAME/VARIANT ⇒ arista aceptada (`HUMAN`), DIFFERENT ⇒ veto
+  ([cluster-v2.md](cluster-v2.md) §2).
+- **`score_winners_v2`** las cuenta al verificar: un SAME con otro proveedor puede llevar un ganador a ≥ 3
+  proveedores y marcarlo `REJECTED` ([winners-v2.md](winners-v2.md) §3).
+- Son la semilla del **gold set** que todavía no existe (H-144): con ~300–500 pares se pueden calibrar las
+  bandas, medir al juez y calcular B-cubed (research 01 §1, research 02 §3).
+
+---
+
+## 5. Volver a correr el juez
+
+El juez no tiene comando propio: lo invoca el clusterizador sobre la zona gris priorizada.
+
+```bash
+# 0) GPU libre para un solo modelo (ver §6): descargue gemma3/qwen2.5vl si están cargados
+# 1) Build con juez: pares grises que tocan clústeres con ≤ 2 proveedores, por fused descendente
+py manage.py build_clusters_v2 --build cv2.1 --rebuild --judge-budget-minutes 45
+#    --judge-max-pairs N         tope de pares
+#    --judge-cache-only          solo aplica veredictos ya cacheados (sin GPU)
+#    --judge-classes a,b         incluye también la clase b (resto de la zona gris)
+#    --vision                    escala a qwen2.5vl:7b los dudosos de clase a (desactivado por defecto, D-015)
+# 2) Puntúe ganadores otra vez sobre ese build
+py manage.py score_winners_v2 --build cv2.1 --rebuild
+```
+
+- El prompt `pj-v2` se usa en esta pasada (D-017). Fuera de ella el valor por defecto es `pj-v1`
+  (`JUDGE_PROMPT_VERSION`, D-089). Las versiones no comparten caché.
+- La caché (`pair_judgments`) hace que una segunda pasada solo pague los pares nuevos; los fallos no se cachean.
+- Política de veredictos (D-015): SAME/VARIANT ⇒ aceptar; DIFFERENT_MODEL con confianza ≥ 0.8 ⇒ rechazar con
+  veto; cualquier otro «distinto», UNSURE o fallo ⇒ sigue gris (no rechaza ni verifica).
+- **Qué pares juzgar primero:** `scripts/winners_report.py --queue-out …` escribe la cola de pares grises
+  ordenada por valor de información para verificar los N mejores candidatos `PENDING`
+  ([winners-v2.md](winners-v2.md) §8). En `cv2.1`: los 100 / 1,000 primeros cuestan 92 / 1,099 juicios
+  (≈ 18 min / 3.5 h) y todos los `PENDING`, 20,759 (≈ 66 h); la cola ya calculada está en
+  `docs/evidencia/winners-v2/cola-juez-cv2.1.csv` (H-079). Hoy el clusterizador ordena la zona gris por `fused`,
+  no por esa cola (D-069 propone una cola mixta).
+- Costo de referencia: qwen3:8b ≈ 13.35 s de cómputo por par, 3.71 GPU·h por 1,000 pares (H-096). En el build
+  `cv2.1`, 45 min juzgaron 235 pares (11.53 s de reloj por par); juzgar toda la clase `a` (149,453 pares)
+  costaría ≈ 477 h de GPU (H-067).
+- `--judge-cache-only --rebuild` reconstruye un build con juez sin GPU a partir de `pair_judgments` (34 s), por
+  ejemplo después de cambiar una regla que no afecta a qué pares se juzgan ([cluster-v2.md](cluster-v2.md) §3).
+- Para medir un prompt nuevo: `py scripts/judge_benchmark.py run --configs text:qwen3:8b@pj-vN …` y
+  `… report` ([benchmark §1](evidencia/2026-09-24-judge-benchmark.md)); cualquier cambio de texto del prompt exige
+  una `prompt_version` nueva (D-087).
+
+---
+
+## 6. Problemas conocidos
+
+| Síntoma | Causa | Solución | Ref. |
+|---|---|---|---|
+| Django: `password authentication failed` aunque la contraseña es correcta | un PostgreSQL 17 nativo de Windows escucha en 5432 y responde antes que el contenedor | `MSE_DB_PORT=5434` y `POSTGRES_PORT=5434` en `.env`; no hace falta tocar el servicio nativo | H-016, D-007 |
+| `UnicodeEncodeError: 'charmap' codec…` al redirigir la salida de un comando o script | en Windows la salida redirigida usa cp1252 | ya corregido en `manage.py` y los scripts; para scripts viejos o de otras ramas: `PYTHONIOENCODING=utf-8` | H-124, D-124 |
+| `extract_concepts` o el juez esperan minutos sin respuesta; el log de Ollama dice `evicting` | otro modelo ocupa la VRAM y su `keep_alive` se renueva con cada uso | agrupar trabajos por modelo; `extract_concepts --unload-others`; o descargar a mano: `curl http://localhost:11434/api/generate -d '{"model":"gemma3:4b","keep_alive":0}'` | H-054, D-056 |
+| `embed_titles` no avanza con bge-m3 | la GPU está ocupada por un LLM | se detiene sin error dejando MiniLM escrito; repetir `embed_titles --only-missing` con la GPU libre | H-100, D-108 |
+| El loader falla con `duplicate key value … product_images_pkey` | `product_images_id_seq` quedó en 1 tras la importación con `\copy` | `SELECT setval('product_images_id_seq', (SELECT max(id) FROM product_images));` | H-087 |
+| `migrate` falla con `duplicate key … django_migrations … id=1` | `django_migrations_id_seq` desincronizada (BD creada con `pg_dump -s` + filas copiadas) | `SELECT setval('django_migrations_id_seq', (SELECT max(id) FROM django_migrations));` y repetir `migrate` | H-087 |
+| `compute_image_hashes` reporta `http_403` | la clave ya no existe en S3 (1,544 imágenes) o tiene `#`/`%` sin codificar | las primeras no tienen arreglo; las segundas ya se codifican (`resolve_image_url`) | H-080, H-081 |
+| El POST de etiquetas devuelve 403 con sesión de Django | faltaba `X-CSRFToken` / origen de Vite no confiable | corregido; si sirve la UI desde otro origen, añádalo a `CSRF_TRUSTED_ORIGINS` | H-134, D-122 |
+| El POST de etiquetas devuelve 415 | se envió un formulario en vez de JSON | enviar `Content-Type: application/json` | H-122 |
+| La UI muestra el build `demo` | no hay otro build de clústeres | correr los pasos 6–8 de §2.3 o pasar `?build=` | D-111, D-119 |
+| La cola de revisión o el resumen tardan o se bloquean | un `build_candidate_pairs --rebuild` en curso (TRUNCATE + COPY) | esperar a que termine; no abrir la UI durante builds | H-135 |
+| `build_candidate_pairs` se queda sin memoria | kNN en bloques demasiado grandes | `--chunk 1024` (≈ 100 MB por bloque) | [recuperación §0](evidencia/2026-09-25-retrieval-v2.md) |
+| `curl http://localhost:8011/...` tarda ~0.2 s de más | resolución IPv6→IPv4 en Windows | usar `127.0.0.1` | [UI §3](evidencia/2026-09-25-ui-v2.md) |
+| Dos `pytest` en worktrees distintos se borran la BD de pruebas | nombre de BD compartido (antes de D-121) | ya corregido: una BD por checkout | H-130 |

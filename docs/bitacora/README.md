@@ -8,9 +8,11 @@ sobreviva entre sesiones.
 | Archivo | Qué contiene |
 |---|---|
 | [cronologia.md](cronologia.md) | Línea de tiempo: qué se hizo, cuándo, por quién (agente/rol), con enlace a la evidencia. |
-| [decisiones.md](decisiones.md) | Registro de decisiones (estilo ADR): contexto, opciones, decisión, evidencia, estado (vigente / revertida). |
+| [decisiones.md](decisiones.md) | Registro de decisiones (estilo ADR): contexto, opciones, decisión, evidencia, estado (vigente / propuesta / revertida). |
 | [estado-actual.md](estado-actual.md) | Foto del estado del sistema: qué funciona, qué no, qué está a medias. Se sobreescribe. |
 | [hallazgos.md](hallazgos.md) | Hallazgos técnicos (bugs, causas raíz, números medidos) que sustentan las decisiones. |
+| [plan-v2.md](plan-v2.md) | Plan maestro del pipeline v2: fases, ramas, presupuesto de GPU, criterios de éxito. |
+| [informe-noche-2026-09-25.md](informe-noche-2026-09-25.md) | Informe de la noche v2 para el dueño: qué se construyó, resultados, bloqueos y qué revisar. |
 
 Convenciones:
 - Fechas en formato `YYYY-MM-DD HH:MM` (hora local de la máquina).
@@ -18,3 +20,114 @@ Convenciones:
   (salida de tests, métricas, capturas, consultas SQL).
 - Toda decisión tiene un ID `D-NNN`; todo hallazgo un ID `H-NNN`.
 - Rama de trabajo: `desarrollo`. `main` solo recibe lo que el dueño apruebe.
+
+## Rangos de IDs por actor
+
+Cada actor escribe solo en su rango, para que dos ramas nunca creen el mismo ID al fusionar. Los rangos
+originales los fijó D-012; los de las filas marcadas con † se asignaron después, al lanzar esas fases, y no
+estaban en D-012 (H-145).
+
+| Actor | Hallazgos | Decisiones | Documento de fase |
+|---|---|---|---|
+| orquestador | H-001…H-029 | D-001…D-019 | [plan-v2.md](plan-v2.md) |
+| scraper (sin uso: login bloqueado, D-008) | — | D-020…D-029 | [scraping-technique.md](../scraping-technique.md) |
+| agente-higiene | H-030…H-039 | D-030…D-039 | [hygiene.md](../hygiene.md) |
+| agente-similitud | H-040…H-049 | D-040…D-044 | [evidencia](../evidencia/2026-09-24-similarity-study.md) |
+| agente-hashes | H-080…H-089 | D-045…D-049 | [image-hashes.md](../image-hashes.md) |
+| agente-concepto | H-050…H-059 | D-050…D-059 | [concept-v2.md](../concept-v2.md) |
+| agente-cluster | H-060…H-069 | D-060…D-069 | [cluster-v2.md](../cluster-v2.md) |
+| agente-ganadores | H-070…H-079 | D-070…D-079 | [winners-v2.md](../winners-v2.md) |
+| agente-juez | H-090…H-099 | D-080…D-089 | [pair-judge.md](../pair-judge.md) |
+| agente-recuperacion † | H-100…H-109 | D-100…D-109 | [retrieval-v2.md](../retrieval-v2.md) |
+| agente-ui † | H-110…H-119 | D-110…D-119 | [ui-v2.md](../ui-v2.md) |
+| agente-revision (revisión de código 1) † | H-120…H-139 | D-120…D-129 | [evidencia](../evidencia/2026-09-25-code-review-1.md) |
+| agente-docs † | H-140…H-149 | D-130…D-134 | [architecture-v2.md](../architecture-v2.md), [runbook-v2.md](../runbook-v2.md) |
+| **libres** | **H-150 en adelante** | **D-090…D-099, D-135 en adelante** | — |
+
+Una sesión nueva pide un rango libre al orquestador (o al dueño) y lo anota en esta tabla **antes** de escribir
+el primer ID. Si dos entradas comparten ID por error (ya pasó con H-003, ver H-146), no se renumera la antigua: se
+añade una nota en la nueva.
+
+## Cómo continuar
+
+Guía para una sesión nueva, humana o agente, que retoma el proyecto.
+
+### 1. Orden de lectura
+
+1. [README.md](../../README.md): qué hace el motor v2 y qué **no** está verificado.
+2. [estado-actual.md](estado-actual.md): qué está fusionado, qué está en curso, qué está bloqueado; y el
+   [informe de la noche](informe-noche-2026-09-25.md) si viene de la sesión del 2026-09-24/25.
+3. [plan-v2.md](plan-v2.md): por qué v2 y en qué fase va cada cosa.
+4. [architecture-v2.md](../architecture-v2.md) y [runbook-v2.md](../runbook-v2.md): cómo encaja y cómo se ejecuta.
+5. Las decisiones **vigentes** que toquen su tarea ([decisiones.md](decisiones.md); busque el tema, no lea en orden:
+   las propuestas de un agente las adopta o no el orquestador en un `D-0NN` posterior, p. ej. D-014 adopta
+   D-040…D-044).
+6. Los hallazgos citados por esas decisiones ([hallazgos.md](hallazgos.md)) y la evidencia que citan.
+7. El documento de la fase que va a tocar y su evidencia.
+8. Las últimas filas de [cronologia.md](cronologia.md). Ojo: las horas escritas por el orquestador entre
+   «2026-09-24 23:00» y «2026-09-25 02:35» son **estimadas** y van ~1 h 45 min adelantadas; la fila de las 00:50
+   lo corrige. Desde entonces se usa la hora real de `date`.
+
+### 2. Política de ramas
+
+- **`main` es intocable** (D-001): solo el dueño decide qué sube.
+- **`desarrollo` es la rama de integración.** Nadie trabaja directamente en ella salvo el orquestador al fusionar.
+- Cada tarea vive en su rama desde `desarrollo`: `feat/<fase>`, `fix/<tema>`, `docs/<tema>`, y en su propio
+  **worktree** hermano del repositorio:
+  ```bash
+  git -C market-saturation-engine worktree add ../mse-wt-<nombre> -b feat/<nombre> desarrollo
+  cp market-saturation-engine/.env ../mse-wt-<nombre>/.env     # .env no está en git
+  ```
+- Commits pequeños con prefijo (`feat(...)`, `fix(...)`, `docs(...)`, `test(...)`, `chore(...)`) y la línea
+  `Co-Authored-By` que indique la sesión.
+- Un agente **no fusiona** en `desarrollo`: deja su rama lista y el orquestador fusiona.
+
+### 3. Fusionar un worktree
+
+En el worktree, antes de dar la rama por terminada:
+
+```bash
+git merge desarrollo                                        # traer lo último de desarrollo
+py manage.py migrate                                        # si llegaron migraciones nuevas
+py -m pytest -q                                             # BD de pruebas propia por checkout (D-121)
+```
+
+- `cronologia.md`, `decisiones.md` y `hallazgos.md` usan **`merge=union`** (`.gitattributes`): git conserva las
+  líneas de ambos lados sin conflicto. Después de fusionar, revise que no haya filas duplicadas ni una tabla
+  partida: la unión también duplica líneas idénticas (H-146).
+- `estado-actual.md` **no** es de unión: lo sobreescribe el orquestador; en un conflicto, gana la versión de
+  `desarrollo`.
+- El orquestador fusiona con `git merge --no-ff <rama>` en `desarrollo`, corre los tests y registra la fusión en
+  la cronología. Luego: `git worktree remove ../mse-wt-<nombre>`.
+
+### 4. Migraciones y migraciones de fusión
+
+- Numere **después** de la última hoja de `desarrollo` (hoy `0017_merge_0015_0016`).
+- Si su rama y otra crearon migraciones en paralelo, al fusionar habrá dos hojas: el orquestador añade una
+  `NNNN_merge_A_B` sin operaciones (`py manage.py makemigrations --merge`) o renumera la migración de datos (así se
+  hizo con la de la revisión, que pasó de 0014 a 0016; H-141).
+- `mse_dev` es compartida: aplique solo **sus** migraciones con `py manage.py migrate saturation_engine <NNNN>` y
+  anótelo en la evidencia. Si `migrate` falla por secuencias, ver el
+  [runbook §6](../runbook-v2.md#6-problemas-conocidos) (H-087).
+- La cadena completa y por qué existe cada fusión: [architecture-v2.md §6](../architecture-v2.md#6-cadena-de-migraciones).
+
+### 5. Reglas de evidencia
+
+1. **Ninguna cifra sin fuente.** Todo número de un documento sale de un archivo de `docs/evidencia/` (salida de
+   un comando, un script de reporte, una consulta SQL) o de un hallazgo que la cite.
+2. Nombre: `docs/evidencia/AAAA-MM-DD-<tema>.md`, con fecha real, rama, BD, comandos exactos y commit. Los datos
+   crudos van en `docs/evidencia/<tema>/`.
+3. Las tablas las genera un script (`scripts/*_report.py`), no se copian a mano; si algo se escribió a mano, se
+   dice.
+4. Distinga **vigente** de **propuesta**: una decisión de un agente es propuesta hasta que el orquestador la adopte.
+5. Lo que no se pudo medir se dice («no medido», «pendiente de evidencia»), nunca se estima en silencio.
+6. Cronología: una fila por hito, con la hora de `date` y el enlace a la evidencia.
+7. Credenciales: nunca en el repositorio, la bitácora ni los logs (D-003).
+
+### 6. Recursos compartidos
+
+- **BD `mse_dev`** (docker `market-saturation-engine-db-1`, puerto 5434): la usan todos los agentes a la vez.
+  Solo lectura salvo las tablas de su fase; nunca `TRUNCATE` ni borrados masivos fuera de su build.
+- **GPU**: un solo modelo de Ollama a la vez; agrupe su trabajo por modelo y respete el orden de prioridad de
+  D-016 ([architecture-v2.md §8](../architecture-v2.md#8-modelos-locales-y-uso-de-la-gpu)).
+- **Login a Dropi**: bloqueado para agentes (H-019, D-008); lo ejecuta el dueño.
