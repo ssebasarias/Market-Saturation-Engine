@@ -1101,3 +1101,10 @@ Tamaño máximo de clúster según el método (T12):
 - `extract_concepts --only-missing --model qwen3:8b --ids-file datasets/concept_priority_ids.txt --max-minutes 240 --unload-others` (miembros de clústeres con ≥2 proveedores, 6,337 ids): 5,547 grupos de título → 6,307 productos escritos (5,547 LLM + 760 propagados por título), 0 fallos de JSON, 1,952 productos/h (2.1 s/grupo, 66 tokens de salida), 3 h 14 min, parada "completo" a las 06:04. 135 fichas "sin identificar", 48 `no_producto`.
 - Evidencia: `docs/evidencia/concept-v2/run-night-2026-09-25-metrics.json` y `…-tail.txt`.
 - Implicación: con la GPU dedicada, cubrir los 25,958 productos cuesta ≈ 10 h más (no 15 h como se estimó con contención); cabe en dos ventanas diurnas.
+
+## H-022 · 2026-09-25 · Post-corrida de concepto: canonicalización y propagación
+- `extract_concepts --retry-failed --max-minutes 10`: 340 grupos más (549 productos), 0 fallos, 3,294 productos/h con la GPU libre.
+- `canonicalize_concepts`: 4,193 cadenas (dominio, concepto) → 3,473 conceptos canónicos (547 fusiones, −17.2 %); 6,788 de 6,979 fichas con `concept_key`; 191 "sin identificar" sin clave; 63 llamadas a bge-m3 (46 s).
+- `propagate_concepts --evaluate` (validación sobre 6,786 semillas): asigna solo el 9.1 % (620) con umbrales conservadores; precisión de dominio 89.7 %, de concepto 54.5 % → la propagación kNN por título NO sirve para asignar el concepto fino; sí para el dominio. Motivos de no asignación: similitud baja 3,064, sin vecinos 2,241, desacuerdo 769.
+- Estado de `product_concepts` a las 06:23: LLM 5,943, propagadas por título 1,034, kNN 2; `concepts`: 3,476.
+- Implicación: la cobertura fina de concepto debe venir del LLM (≈10 h de GPU para el resto del catálogo); la propagación queda para dominio. Evidencia: log de la cadena (scratchpad) resumido aquí; métricas en `docs/evidencia/concept-v2/run-night-2026-09-25-metrics.json`.
