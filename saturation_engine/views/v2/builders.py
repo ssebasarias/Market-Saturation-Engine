@@ -69,6 +69,20 @@ def _n_verified(c: ClusterV2, w: WinnerV2 | None) -> int | None:
     return c.n_suppliers_verified if c.n_suppliers_verified is not None else verified_suppliers(w)
 
 
+def verification_entries(log) -> list[dict]:
+    """The steps of a verification log that the UI can render: objects only.
+
+    ``ClusterDrawer``'s ``LogEntry`` reads ``e.verdict``; a ``null`` entry (or a JSON ``null``
+    log wrapped as ``[null]``) threw and, without an ErrorBoundary, blanked the whole app
+    (review 2, H-186).
+    """
+    if isinstance(log, dict):
+        return [log]
+    if not isinstance(log, list):
+        return []
+    return [e for e in log if isinstance(e, dict)]
+
+
 def winner_mini(w: WinnerV2 | None) -> dict | None:
     if w is None:
         return None
@@ -91,7 +105,7 @@ def winner_detail(w: WinnerV2 | None) -> dict | None:
         "n_suppliers": w.n_suppliers,
         "margin_est": w.margin_est,
         "breakdown": w.breakdown if isinstance(w.breakdown, dict) else {"value": w.breakdown},
-        "verification_log": w.verification_log if isinstance(w.verification_log, list) else [w.verification_log],
+        "verification_log": verification_entries(w.verification_log),
         "build_version": w.build_version,
     }
 

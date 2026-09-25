@@ -863,3 +863,46 @@ class CsrfSessionTests(V2Base):
             r = client.post(url, body, format="json", HTTP_X_CSRFTOKEN=secret, **ui)
         assert r.status_code == 201, r.content
         assert PairLabel.objects.count() == 1
+
+
+# ── review 2: robustness of the v2 API (H-186) ────────────────────────────────
+@pytest.mark.django_db
+class Review2ApiRobustnessTests(V2Base):
+    def test_overview_tolerates_a_status_outside_the_choices(self):
+        # a status written by another branch / an older scorer must not turn the overview into a 500
+        WinnerV2.objects.filter(pk=self.w_f9.pk).update(verification_status="LEGACY")
+        r = self.client.get("/api/v2/overview/")
+        assert r.status_code == 200, r.content[:300]
+        assert r.json()["winners"]["by_status"]["LEGACY"] == 1
+
+    def test_concept_search_treats_like_wildcards_literally(self):
+        from saturation_engine.views.v2.common import OptionalTables, concept_keys_matching
+
+        self.enterContext(concept_tables([("mascotas/aseo", "Aseo de mascotas"), ("hogar/100pct", "Algodón 100%")],
+                                         []))
+        ot = OptionalTables()
+        assert concept_keys_matching(ot, "_") == []  # '_' matched every name
+        assert concept_keys_matching(ot, "%") == ["hogar/100pct"]  # only the name holding a literal '%'
+        assert concept_keys_matching(ot, "aseo") == ["mascotas/aseo"]
+
+    def test_verification_log_drops_entries_that_are_not_objects(self):
+        # the drawer's LogEntry reads e.verdict: a null entry blanked the whole UI (no ErrorBoundary)
+        WinnerV2.objects.filter(pk=self.w_brush.pk).update(
+            verification_log=[None, "texto", {"step": "result", "status": "VERIFIED"}])
+        d = self.client.get(f"/api/v2/clusters/{self.c_brush.pk}/").json()
+        assert d["winner_detail"]["verification_log"] == [{"step": "result", "status": "VERIFIED"}]
+        WinnerV2.objects.filter(pk=self.w_brush.pk).update(verification_log={"step": "result"})
+        d = self.client.get(f"/api/v2/clusters/{self.c_brush.pk}/").json()
+        assert d["winner_detail"]["verification_log"] == [{"step": "result"}]
+
+    def test_family_detail_keeps_candidates_when_children_are_truncated(self):
+        from saturation_engine.views.v2 import clusters as clusters_view
+
+        fam = mk_cluster(ClusterV2.LEVEL_FAMILY, "Familia grande", [self.P[7], self.P[8]])
+        plain = mk_cluster(ClusterV2.LEVEL_PRODUCT, "Sin puntuar", [self.P[7]], parent=fam)  # lower id
+        cand = mk_cluster(ClusterV2.LEVEL_PRODUCT, "Candidato", [self.P[8]], parent=fam)
+        mk_winner(cand, "VERIFIED", 0.95, 0.9, 7)
+        with mock.patch.object(clusters_view, "MAX_CHILDREN_DETAIL", 1):
+            d = self.client.get(f"/api/v2/clusters/{fam.pk}/").json()
+        assert d["n_children"] == 2
+        assert [c["cluster_id"] for c in d["children"]] == [cand.pk], f"sliced before ordering; plain={plain.pk}"

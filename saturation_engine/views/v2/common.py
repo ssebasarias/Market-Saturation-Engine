@@ -242,8 +242,11 @@ def concept_names(ot: OptionalTables, keys: Iterable[str | None]) -> dict[str, s
 def concept_keys_matching(ot: OptionalTables, q: str) -> list[str]:
     if not q or not ot.has("concepts", "concept_key", "nombre_canonico"):
         return []
+    # '%' and '_' typed in the search box are literal characters, not LIKE wildcards: '_' used
+    # to match every concept and OR 500 unrelated keys into the results (review 2, H-186)
     rows = fetch_dicts(
-        "SELECT concept_key FROM concepts WHERE nombre_canonico ILIKE %s LIMIT 500", [f"%{q}%"]
+        "SELECT concept_key FROM concepts WHERE nombre_canonico ILIKE %s LIMIT 500",
+        [f"%{connection.ops.prep_for_like_query(q)}%"],
     )
     return [r["concept_key"] for r in rows]
 
