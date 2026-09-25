@@ -29,3 +29,4 @@ from .market_intelligence import (  # noqa: F401
 from .decider import DeciderModelVersion  # noqa: F401
 from .eval import WinnerProductsEvalPair, WinnerProductsEvalReport  # noqa: F401
 
+from .image_hash import ImageHash  # noqa: F401
