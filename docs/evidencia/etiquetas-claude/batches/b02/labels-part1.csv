@@ -19,3 +19,33 @@ pair_id,pid_a,pid_b,label,confidence,reason
 1596958-1843291,1596958,1843291,DIFFERENT,alta,A gafas plegables de montura redonda; B gafas rectangulares Moikkan TR90 no plegables
 576997-1880644,576997,1880644,DIFFERENT,alta,A manilla plana de cuero estampado a cuadros; B brazalete doble de cuero trenzado negro
 1372197-1856829,1372197,1856829,DIFFERENT,alta,A gafas de lectura sin montura al aire; B gafas de lectura de montura redonda completa
+1902038-2003116,1902038,2003116,DIFFERENT,alta,A mochila infantil de felpa con animales; B mochila tanque con pistola de agua
+661109-2012759,661109,2012759,DIFFERENT,media,mismo concepto aceite de jengibre 7 Days; A marca Eelhoe caja amarilla; B marca Jaysuing caja verde
+1940371-2145357,1940371,2145357,VARIANT,media,mismo perfilador de cejas desechable con muesca en el mango; A unidad suelta; B set x3 Tinkle
+403146-1983162,403146,1983162,DIFFERENT,media,A parches Hyllis beige de forma anatómica x10; B otra caja sin marca con parches negros rectangulares
+1914959-1983162,1914959,1983162,DIFFERENT,alta,A parches Tiger Pain Hanel x8 en caja negra; B caja blanca de parches para cuello de otra marca
+649370-2068894,649370,2068894,DIFFERENT,alta,A gel para cicatrices Nuvaderma; B parches Eelhoe para verrugas y lunares
+1966015-2017941,1966015,2017941,DIFFERENT,alta,A combo DHT Blocker 60 cápsulas + tónico gotero 15 ml; B solo el frasco DHT Blocker x60
+2093931-2152922,2093931,2152922,SAME,alta,mismo frasco Forge Skin bálsamo facial de sebo para hombre 50 g
+1502279-1814488,1502279,1814488,DIFFERENT,alta,A cable Esenses micro USB plano 1 m; B cable Tranyoo T-S14V micro USB 1.5 m con conector estriado
+79859-1814488,79859,1814488,DIFFERENT,alta,A cable Harvic negro y azul; B cable Tranyoo T-S14V blanco micro USB
+925740-2151084,925740,2151084,DIFFERENT,media,misma marca Bioaqua pero otra línea; A mascarilla Acne Removal blanca; B mascarilla de durazno rosada
+925740-1686441,925740,1686441,DIFFERENT,alta,A mascarilla facial Bioaqua antiacné; B mascarilla de colágeno para labios Bioaqua
+1972511-2129909,1972511,2129909,SAME,alta,mismo frasco Toplux Blood Sugar Complex 60 cápsulas con la misma etiqueta roja
+1940961-2036227,1940961,2036227,UNSURE,media,A sin fotos; texto de termo osito con correa y stickers compatible con B pero no inequívoco
+835884-1893856,835884,1893856,DIFFERENT,alta,A molde de silicona de 6 corazones pequeños; B molde de torta de un solo corazón grande
+207518-2076673,207518,2076673,VARIANT,media,mismo protector de teclado de silicona transparente universal; A 15 pulgadas y B 14 pulgadas
+256948-725761,256948,725761,SAME,alta,mismos guantes Hot Hands rojos de silicona en la misma caja set de 2
+1879474-2075854,1879474,2075854,DIFFERENT,alta,A combo Shilajit Gold con frasco y gomas y crema y jarabe; B solo bolsa de 15 sachets de shilajit
+1139068-1139247,1139068,1139247,DIFFERENT,alta,A collar calmante de feromonas morado; B collar antipulgas rosado
+116291-1639266,116291,1639266,DIFFERENT,alta,A palo selfie para mascotas que se sujeta al celular; B gorra para mascota
+945510-2017270,945510,2017270,DIFFERENT,alta,A hub USB de 7 puertos con luz azul; B hub USB de 4 puertos
+1596958-1843303,1596958,1843303,DIFFERENT,alta,A gafas plegables de montura redonda; B gafas Moikkan metálicas tipo aviador hexagonal
+700776-1452341,700776,1452341,DIFFERENT,alta,A pelador de verduras en espiral tipo tajalápiz; B rebanador de aguacate 3 en 1
+2099540-2111474,2099540,2111474,UNSURE,media,B sin fotos (403); texto indica otra marca Somma vs Zupi y otra fórmula pero no se puede confirmar
+931367-1976325,931367,1976325,DIFFERENT,alta,A ganchos adhesivos en forma de pulgar x10; B correas de silicona para enrollar cables
+1845040-2105916,1845040,2105916,DIFFERENT,alta,A vinilo adhesivo delgado mármol blanco 2 m; B lámina PE 1.20x2.40 de 2.4 mm mármol turquesa
+1685311-1907923,1685311,1907923,DIFFERENT,alta,A colágeno marino PureLab 1100 g; B colágeno SH-1000 Natubelife 900 g
+1725199-1966853,1725199,1966853,DIFFERENT,alta,A sérum Bioaqua Pure Skin antiacné x2; B sérum Bioaqua de retinol morado
+493586-1971668,493586,1971668,DIFFERENT,alta,A collar planeta de cristal en esfera; B collar luna creciente con piedra que brilla en la oscuridad
+1649375-1740097,1649375,1740097,SAME,alta,mismo blíster Sani Sticks de 12 barras azules para desagüe

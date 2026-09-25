@@ -9,3 +9,43 @@ pair_id,pid_a,pid_b,label,confidence,reason
 1007764-1690837,1007764,1690837,DIFFERENT,alta,A licuadora portátil de vaso clásico; B licuadora plegable tipo acordeón
 1331791-2106399,1331791,2106399,DIFFERENT,alta,A cadena delgada tipo serpiente; B pulsera ancha de malla tejida
 1756689-1867296,1756689,1867296,DIFFERENT,alta,A cepillo secador redondo one step; B plancha alisadora con cepillo
+1723995-2117794,1723995,2117794,DIFFERENT,alta,A parrilla de contacto Sokany SK-204 con tapa; B plancha raclette con 8 sartenes; otro aparato
+1424635-2161907,1424635,2161907,DIFFERENT,alta,A bolso de mano viajero con compartimento de zapatos; B mochila de viaje de compresión al vacío
+1869759-1922584,1869759,1922584,SAME,media,mismo frasco robot Phantom y caja; A dice 150 ml pero la caja y 3.4 fl oz indican 100 ml
+1546381-1591555,1546381,1591555,SAME,alta,misma foto de la nutria de peluche que respira en 3 colores; A añade foto de otros animales de la línea
+258151-1684375,258151,1684375,SAME,media,B sin fotos pero su descripción nombra Arctic Air Ultra; A muestra el Arctic Air Ultra; precio similar
+1873442-1884915,1873442,1884915,DIFFERENT,alta,A cinturón térmico abdominal para cólicos; B hombrera térmica; otra zona y forma
+1859317-2128087,1859317,2128087,UNSURE,media,B sin fotos; A bota café estilo CAT 3-115 y B bota de seguridad Caterpillar 1372 con puntera
+906919-1618823,906919,1618823,DIFFERENT,alta,A afeitadora de viaje VGR V-341 de 2 cabezales; B combo de 2 máquinas de corte VGR 280 + 331
+211828-2051423,211828,2051423,SAME,media,mismo soporte articulado de brazo doble y placa en X; rango 32-55 vs 14-55 es solo texto
+582021-1891812,582021,1891812,DIFFERENT,alta,A luminaria solar de calle 400W con panel; B lámpara solar de pared pequeña pack x4
+328907-1102415,328907,1102415,DIFFERENT,alta,A cepillo infantil en forma de U; B cepillo sónico X-3 de cabezal convencional
+443112-830189,443112,830189,SAME,alta,misma rodillera negra con líneas verdes y dos correas cruzadas tipo Jingba
+1843638-2000988,1843638,2000988,SAME,alta,mismo scooter 5 en 1 con cabeza de mariquita; asiento y barra de empuje; cambian colores
+730872-1930136,730872,1930136,DIFFERENT,media,ambas básculas bluetooth pero A tiene líneas curvas e instrucciones impresas; B 4 electrodos lisos
+1003234-1848754,1003234,1848754,DIFFERENT,media,A gimnasio con piano naranja y arco de lunares; B piano rosa y arco arcoíris; otro modelo
+911221-1908522,911221,1908522,DIFFERENT,alta,A cepillo eléctrico de limpieza; B picadora de verduras eléctrica 4 en 1
+469589-911417,469589,911417,SAME,media,mismo set x6 de cestas de silicona con orejas; medidas casi iguales; cambia el grabado del fondo
+1344549-1899638,1344549,1899638,DIFFERENT,alta,A especiero de 4 frascos con bandeja; B pastillero semanal portátil
+511195-2107050,511195,2107050,DIFFERENT,alta,A proyector astronauta blanco; B astronauta con traje de dinosaurio verde y cola; otro modelo
+1589077-1713720,1589077,1713720,DIFFERENT,alta,A audífonos de conducción ósea con banda; B audífonos TWS con estuche de pantalla LED
+1412301-2129917,1412301,2129917,DIFFERENT,alta,A estante de 2 pisos para microondas en cocina; B mueble de baño alto sobre el sanitario
+2134659-2161007,2134659,2161007,DIFFERENT,alta,A aspiradora de carro blanca con cable al encendedor; B aspiradora pistola 24V a batería MDHL
+1712529-1737149,1712529,1737149,SAME,alta,mismo set Miracle Blade World Class de 13 piezas; misma caja y piezas
+120710-1908319,120710,1908319,DIFFERENT,alta,A cepillo autolimpiable redondo naranja y verde; B set de cepillos rectangulares azules
+826388-1447086,826388,1447086,DIFFERENT,alta,A almohada memory contorno clásica; B almohada ergonómica 3D forma mariposa con panel gris
+253017-1773619,253017,1773619,DIFFERENT,alta,A borrador de vello de cristal sin motor; B mini afeitadora eléctrica de cabezal redondo
+1811963-2103201,1811963,2103201,DIFFERENT,alta,A tenis Tommy Hilfiger lisos; B zapato plataforma Coach con monograma; otro modelo y marca
+922536-1843602,922536,1843602,DIFFERENT,alta,A tensiómetro de brazo; B oxímetro de dedo; otro aparato
+1817317-2100343,1817317,2100343,DIFFERENT,alta,A cámara en bombillo E27; B cámara robótica de 3 antenas de mesa
+1973335-2073377,1973335,2073377,DIFFERENT,alta,A proyector astronauta sentado; B lámpara de pared redonda con figura de astronauta
+1092719-2134185,1092719,2134185,DIFFERENT,alta,A cepillo secador aguacate suelto; B combo cepillo aguacate + ondulador triple sirena
+1747313-2030247,1747313,2030247,DIFFERENT,alta,A conjunto adidas camiseta raglan y jogger; B solo pantalón bota recta piel de durazno
+1848495-2105855,1848495,2105855,DIFFERENT,alta,A pistola masajeadora mini; B masajeador de cuello y hombros tipo chal con calor
+210488-273685,210488,273685,DIFFERENT,alta,A masajeador de cuello en U con electrodos; B mini parche EMS tipo mariposa
+826388-1920197,826388,1920197,DIFFERENT,alta,A almohada memory contorno suelta; B combo almohada de gel + almohada de piernas
+2847-1959557,2847,1959557,DIFFERENT,alta,A rizadora en espiral; B plancha alisadora Nano Titanium; otro aparato
+1695247-1729876,1695247,1729876,DIFFERENT,alta,A set 19 utensilios de silicona con base y cuchillos; B juego de cubiertos dorados 24 piezas
+70696-2152652,70696,2152652,DIFFERENT,alta,A masajeador de cuello en U HX5880; B pistola masajeadora plateada; título B dice facial
+407680-1840444,407680,1840444,DIFFERENT,alta,A adaptador HDMI a VGA con audio; B adaptador USB-C a HDMI; otra conexión
+651917-2033508,651917,2033508,DIFFERENT,alta,A tabla de push up plegable con colores; B rueda abdominal; otro implemento

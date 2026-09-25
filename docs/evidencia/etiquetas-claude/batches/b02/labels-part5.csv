@@ -9,3 +9,43 @@ pair_id,pid_a,pid_b,label,confidence,reason
 1688954-1750036,1688954,1750036,DIFFERENT,alta,A atornillador naranja tipo pistola rígido; B atornillador negro y rojo plegable con otro kit
 1404112-1940187,1404112,1940187,DIFFERENT,alta,A perfume Thank U Next frasco corazón; B perfume Cloud Pink frasco nube
 1404246-1714268,1404246,1714268,DIFFERENT,alta,A mandolina vertical de presión; B picador tipo tabla con cajón y 4 recipientes
+1817174-2056021,1817174,2056021,DIFFERENT,alta,A tenis estilo Puma con franja dorada; B tenis estilo Reebok con cordones y suela distinta
+1518618-2104698,1518618,2104698,DIFFERENT,alta,A bota CAT clásica con cuello negro y suela crema; B bota tipo senderismo azul con cuello gris
+1984417-2030093,1984417,2030093,DIFFERENT,alta,A enterizo largo con escote lateral; B pantalón bota campana suelto
+1142841-1604351,1142841,1604351,DIFFERENT,alta,A morral/maletín T60 con estampado T60; B bolso duffel ovalado con bolsillos frontales
+90815-1968880,90815,1968880,DIFFERENT,alta,A jogger largo de niño; B short corto de dama
+2100866-2141268,2100866,2141268,VARIANT,media,misma bolsa beige LUNCH BOX con 4 recipientes; tapas de A con asa y B planas; A solo 1 foto pequeña
+1638173-2136393,1638173,2136393,DIFFERENT,alta,A inclinómetro digital HW300 con pantalla; B nivel láser con cinta métrica y trípode
+392973-1589077,392973,1589077,DIFFERENT,alta,A audífonos TWS con estuche y pantalla; B audífonos de conducción ósea con banda
+1922735-2124802,1922735,2124802,DIFFERENT,alta,A combo de 5 perfumes distintos; B combo de 4 perfumes Khamrah Asad Valentino Scandal
+1247757-1274928,1247757,1274928,DIFFERENT,alta,A esquinero de tubo telescópico con 4 bandejas; B canasta metálica en L adhesiva
+1424412-2085181,1424412,2085181,DIFFERENT,alta,A tenis estilo Adidas con paneles dorados y suela negra; B deportivo suela alta con otro corte y suela
+1648336-2092816,1648336,2092816,DIFFERENT,alta,A tenis blanco de plataforma con cordones; B sandalia plana con tiras y hebillas
+803718-1743508,803718,1743508,DIFFERENT,alta,A Boss Bottled Tonic frasco azul; B Hugo Energise frasco coctelera rosado
+1582748-2117694,1582748,2117694,DIFFERENT,alta,A atornillador recargable con kit de 47 piezas; B combo taladro azul + alicate 5 en 1
+2847-488515,2847,488515,VARIANT,alta,mismo rizador espiral con punta blanca y botón redondo; cambia el color azul vs morado
+1102375-1951601,1102375,1951601,DIFFERENT,alta,A parlante astronauta levitando sobre luna con aro; B lámpara de escritorio astronauta con cuello flexible
+1974094-2056281,1974094,2056281,DIFFERENT,alta,A patillera verde oscuro con pantalla 99; B Kemei dorada con base y peines
+1060922-1842786,1060922,1842786,DIFFERENT,alta,A tenis estilo New Balance 530; B tenis estilo Nike negro de otro diseño
+1822591-2051003,1822591,2051003,DIFFERENT,alta,A inflador inalámbrico con batería y pantalla digital; B mini compresor 12V con manómetro análogo
+862746-1587515,862746,1587515,DIFFERENT,alta,A rizador en espiral; B mini plancha alisadora de viaje
+2040045-2051621,2040045,2051621,DIFFERENT,alta,A zapatero de pie de 6 niveles en tubo metálico; B zapatero colgante para puerta
+1805019-2105053,1805019,2105053,DIFFERENT,alta,A forro elástico para sofá de 3-4 puestos; B forro para silla de comedor
+56866-2161850,56866,2161850,DIFFERENT,alta,A gancho giratorio 360 de 6 brazos con adhesivo; B barra de ganchos que se engancha bajo el estante
+91352-1968880,91352,1968880,VARIANT,alta,mismo short de algodón perchado con cordón y misma foto en gancho; cambia color y talla
+91312-1967997,91312,1967997,VARIANT,alta,mismo short de algodón perchado con cordón y misma foto en gancho; cambia el color
+1793912-2109366,1793912,2109366,DIFFERENT,alta,A atornillador naranja tipo pistola con puntas; B atornillador negro plegable Wobbor con estuche
+2029200-2074777,2029200,2074777,DIFFERENT,alta,A combo de 3 perfumes Sauvage + Ombre Nomade + Valentino; B Sauvage Parfum suelto
+786237-2095617,786237,2095617,DIFFERENT,alta,A molinillo eléctrico de granos de acero; B licuadora de vaso con molino aparte
+311120-1560207,311120,1560207,DIFFERENT,media,A 360 Perry Ellis clásico frasco transparente; B 360 Red frasco rojo; otra fragancia
+1572808-1975941,1572808,1975941,DIFFERENT,alta,A kit trimmer vintage dorado T9 + afeitadora; B patillera cromada con pantalla LCD
+1367103-1944073,1367103,1944073,DIFFERENT,alta,combos de perfumes distintos; A Club de Nuit + Bharara + Asad + 9PM; B Ombre Nomade + Amber + Asad + Khamrah
+707214-1707784,707214,1707784,SAME,alta,mismo bolso plegable expandible con parche de marca y banda para maleta; mismas fotos de uso
+342584-1726086,342584,1726086,DIFFERENT,alta,A lámpara solar de pared con sensor y panel integrado; B reflector LED 300W con panel solar aparte
+1654362-2091406,1654362,2091406,SAME,media,mismo clon AirPods Pro 2da generación con ANC; A solo 1 foto con caja
+1974094-1986593,1974094,1986593,DIFFERENT,alta,A patillera verde oscuro con pantalla 99; B Kemei KM-1999+PG dorada
+1828308-2086555,1828308,2086555,SAME,alta,mismo molde de pistola de pintura turquesa con vaso blanco; ambos con 2 baterías cargador y embudo
+1664104-2018992,1664104,2018992,DIFFERENT,alta,A torso masculino Tommy; B torso transexual Rupol con senos y otro diseño
+385420-2154462,385420,2154462,DIFFERENT,alta,A reloj T92 con audífonos integrados; B reloj KM101 GPS AMOLED sin audífonos
+906650-1072369,906650,1072369,DIFFERENT,alta,A canasta metálica esquinera adhesiva; B esquinero de tubo telescópico con 4 bandejas
+1476273-2107032,1476273,2107032,DIFFERENT,alta,A corrector de postura de espalda; B hombrera para manguito rotador
