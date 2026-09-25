@@ -134,8 +134,8 @@ Tests: `py -m pytest -q`.
 ## API v2 y páginas de la UI
 
 Todo bajo `/api/v2/` (paquete `saturation_engine/views/v2/`), solo lectura salvo las etiquetas, con permiso
-`IsAdminRole` (`DEMO_OPEN_API=1` lo abre en local) y un build a la vez (`?build=`; por defecto el más reciente que
-no sea `demo`, D-111). Detalle de parámetros y respuestas: [docs/ui-v2.md](docs/ui-v2.md).
+`IsAdminRole` (`DEMO_OPEN_API=1` lo abre en local) y un build a la vez (`?build=`; por defecto el build publicado con
+`py manage.py publish_build`, D-170). Detalle de parámetros y respuestas: [docs/ui-v2.md](docs/ui-v2.md).
 
 | Método y ruta | Devuelve |
 |---|---|
@@ -306,7 +306,7 @@ saturation_engine/
 │                           # build_clusters_v2, score_winners_v2, seed_v2_demo, unified_product_winner (v1)…
 ├── views/v2/               # API v2 (/api/v2/)
 ├── workers/                # etapas v1: loader, vectorizer, classifier, clusterizer, scorers
-└── migrations/             # 0001 … 0021 (ver docs/architecture-v2.md §6)
+└── migrations/             # 0001 … 0022 (ver docs/architecture-v2.md §6)
 frontend/src/views/v2/      # UI v2 en español
 scripts/                    # reportes de evidencia, benchmark del juez, importación del dataset
 tests/                      # pytest + pytest-django

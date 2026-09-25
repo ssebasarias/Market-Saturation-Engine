@@ -7,9 +7,14 @@ lista) u otra versión del prompt es otra fila. Solo se guardan veredictos con
 JSON válido; los fallos (JSON inválido, imagen no disponible, Ollama caído)
 nunca se cachean (lección de la auditoría §3.4).
 
-`input_hash` resume el texto/URLs enviados al modelo: si la publicación cambia
-(título, precio, imagen), el veredicto guardado se considera obsoleto y se
-vuelve a juzgar.
+`input_hash` (D-171, H-193) es el SHA-1 de las dos `ListingView` (en orden de pid)
+más `prompt_version`, `mode` y `model` (`pair_judge.judge_input_hash`). Si la
+publicación cambia (título, precio, descripción, imagen...), el hash deja de
+coincidir y el veredicto guardado se considera obsoleto: `judge_pair` /
+`judge_listwise` vuelven a juzgar y sobrescriben la fila, y el clusterizador no lo
+aplica desde la caché. NULL = procedencia desconocida (fila anterior a la
+migración 0022 cuyo producto cambió, o que no se pudo verificar): cuenta como
+obsoleto.
 """
 
 from django.db import models
@@ -50,7 +55,7 @@ class PairJudgment(models.Model):
 
     latency_s = models.FloatField(null=True, blank=True)
     output_tokens = models.IntegerField(null=True, blank=True)
-    input_hash = models.CharField(max_length=40, blank=True, default="")
+    input_hash = models.CharField(max_length=40, null=True, blank=True, default=None)
     created_at = models.DateTimeField(auto_now_add=True)
 
     class Meta:

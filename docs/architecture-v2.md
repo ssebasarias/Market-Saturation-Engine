@@ -247,15 +247,17 @@ Cada etapa etiqueta lo que escribe para que dos corridas puedan compararse y la 
 | Higiene | `products.hygiene_version` | `h1` | cambiar una regla obliga a subir `HYGIENE_VERSION` y re-ejecutar `normalize_products --only-missing` (D-030) |
 | Embeddings de título | `product_title_embeddings.model_versions`, `text_used` | MiniLM + bge-m3 sobre `title_clean` | `embed_titles --only-missing` recalcula las filas cuyo `title_clean` cambió (D-108) |
 | Recuperación | `candidate_pairs.build_version` | `rv2.1` | **un solo build en la tabla**: `--rebuild` hace `TRUNCATE` en la misma transacción que el `COPY` (D-107); sin `--rebuild` el comando se niega |
-| Juez | clave de caché `(pid_a, pid_b, mode, model, prompt_version)` + `input_hash` | `pj-v1` por defecto; `pj-v2` para candidatos a ganador | no hay build: versiones de prompt distintas nunca mezclan caché (D-087, D-089, D-017) |
+| Scorer por pares | `pair_scores.model_version` + procedencia `pairs_build_version`, `features_hash`, `model_sha1` | `ps1` sobre `rv2.1` | el clusterizador y ganadores avisan si leen puntuaciones de otro build de pares o sin procedencia; se re-puntúa con `score_candidate_pairs` (D-164, D-172) |
+| Juez | clave de caché `(pid_a, pid_b, mode, model, prompt_version)` + `input_hash` | `pj-v1` por defecto; `pj-v2` para candidatos a ganador | no hay build: versiones de prompt distintas nunca mezclan caché (D-087, D-089, D-017); un veredicto cuyo `input_hash` (las dos publicaciones + versión + modo + modelo) ya no coincide con los listados actuales no se reutiliza, ni en el juez ni en el clusterizador (H-193, D-171) |
 | Concepto | `product_concepts.prompt_version`, `model`, `source` | `concept-v2.4`, `qwen3:8b` | `--only-missing` reutiliza las fichas LLM y reemplaza las kNN (D-056) |
-| Clustering | `.build_version` de `clusters_v2`, `cluster_membership_v2` y `pair_decisions` | `cv2.1-nj` (sin juez), `cv2.1` (con juez), `demo` | **varios builds conviven**; `build_clusters_v2 --rebuild` borra solo las filas de su build y nunca `demo`, y **en cascada** las filas de `winners_v2` de ese build (hay que volver a correr `score_winners_v2`) |
+| Clustering | `.build_version` de `clusters_v2`, `cluster_membership_v2` y `pair_decisions`; estado en `build_registry` | `cv2.1-nj`, `cv2.1`, `cv2.2` (publicado), `demo` | **varios builds conviven**; `build_clusters_v2 --rebuild` borra solo las filas de su build y nunca `demo`, y **en cascada** las filas de `winners_v2` de ese build (hay que volver a correr `score_winners_v2`). `build_registry`: `building` → `ready` (o `failed`); `publish_build` publica uno por vez (D-170) |
 | Ganadores | `winners_v2.build_version`; config `WINNERS_V1` | `wv2.1` | la API filtra ganadores por el build **de su clúster**, no por el suyo (D-117) |
-| API | `?build=` | el más reciente que no sea `demo` (D-111) | el demo solo se muestra si no hay otro build. «Más reciente» es por `created_at`: hoy gana `cv2.1` porque se escribió unos 40 s después de `cv2.1-nj` (02:40:46 frente a 02:40:04, hora local); si se reconstruye `cv2.1-nj`, la UI pasa a mostrar el build sin juez (H-149) |
+| API | `?build=` | el build **publicado** (`publish_build`, D-170); sin él, el `ready` más reciente con ganadores | nunca un build `building` o `failed` (H-135); reconstruir otro build ya no cambia lo que muestra la UI (H-149). El demo solo se muestra si no hay otro build. Reemplaza la regla «el más reciente» de D-111 |
 
-Advertencia (H-135, propuesta D-125): la publicación de builds **no es atómica**. Un `--rebuild` de
-`candidate_pairs` bloquea las lecturas de la API durante el `COPY`, y `latest_build()` puede elegir un build de
-clústeres a medio escribir. Mientras D-125 no se implemente, no use la UI durante un build.
+La publicación de builds de clústeres es explícita y atómica desde `fix/hardening-1` (D-125 implementada como
+D-170; [evidencia](evidencia/2026-09-25-hardening-1.md)). Sigue abierta la otra mitad de H-135: un `--rebuild` de
+`candidate_pairs` bloquea las lecturas de la API durante el `COPY` (≈ 13 s); no abra la cola de revisión durante
+ese paso.
 
 ---
 
@@ -287,6 +289,7 @@ común; el orquestador añadió **migraciones de fusión** (sin operaciones) al 
 | `0019_review_indexes` | 0017 | índices parciales de la cola `winners` (`CREATE INDEX CONCURRENTLY`, no atómica) | `fix/ui-v2-defects` |
 | `0020_merge_0018_0019` | 0018, 0019 | fusión | orquestador |
 | `0021_pair_decisions_scorer` | 0020 | `pair_decisions.band_source`, `p_same`, `scorer_version` (D-147) | `feat/cluster-scorer-integration` |
+| `0022_hardening` | 0021 | `build_registry` (registra los builds existentes y publica el que mostraba la API); `pair_scores.pairs_build_version`, `features_hash`, `model_sha1` (rellena `pairs_build_version` donde es demostrable); `pair_judgments.input_hash` nullable y reescrito con la definición `ih2` (D-170…D-172) | `fix/hardening-1` |
 
 ```mermaid
 flowchart LR
@@ -315,11 +318,12 @@ flowchart LR
     m18 --> m20[0020 fusión]
     m19 --> m20
     m20 --> m21[0021]
+    m21 --> m22[0022]
 ```
 
 Reglas para quien añada una migración (ver también [bitacora/README.md](bitacora/README.md#cómo-continuar)):
 
-1. Una rama nueva parte de `desarrollo` y numera **después** de la última hoja (hoy `0021`).
+1. Una rama nueva parte de `desarrollo` y numera **después** de la última hoja (hoy `0022`).
 2. Si dos ramas crean el mismo número o dos hojas, la que se fusiona segunda se renumera, o se añade una
    `NNNN_merge_A_B` sin operaciones (`py manage.py makemigrations --merge`).
 3. En `mse_dev` hubo secuencias desincronizadas tras la importación (`django_migrations_id_seq`,

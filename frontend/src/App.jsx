@@ -6,6 +6,7 @@ import MatchLab from './views/MatchLab.jsx'
 import WinnersV2 from './views/v2/WinnersV2.jsx'
 import Families from './views/v2/Families.jsx'
 import PairReview from './views/v2/PairReview.jsx'
+import BuildPill from './views/v2/BuildPill.jsx'
 import './views/v2/v2.css'
 
 export default function App() {
@@ -26,6 +27,7 @@ export default function App() {
           <NavLink to="/v2/revision"><Columns2 size={15} style={{ verticalAlign: '-2px', marginRight: 6 }} />Revisión de pares</NavLink>
         </div>
         <span className="nav-spacer" />
+        <BuildPill />
         <span className="nav-pill"><span className="dot" />live · real data</span>
       </nav>
       <Routes>

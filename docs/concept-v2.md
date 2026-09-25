@@ -126,8 +126,12 @@ py manage.py compare_concepts --b gemma.csv --label-a qwen3 --label-b gemma3 --o
 - **Canonización:**
   - Embebe cada par (`dominio_uso`, `concepto`) con bge-m3. Usa lotes de 64 y caché en `datasets/cache/concept_bge_m3.npy`.
   - Agrupa con aglomerativo de enlace promedio y coseno ≥ 0,90 **dentro de cada dominio**. Así "peluche térmico" (salud) nunca se fusiona con "peluche de juguete" (juguetes).
-  - La clave es `dominio|slug` de la cadena más frecuente del grupo.
-  - Es idempotente. Los conceptos que se quedan sin productos pasan a `n_products=0`, o se borran con `--prune`.
+  - La clave es `dominio|slug` de la cadena más frecuente del grupo, **salvo** que el grupo herede la clave de un
+    concepto existente de su dominio cuyos alias cubran ≥ 50 % de sus fichas: entonces conserva esa clave (y su
+    nombre, si sigue siendo una de sus cadenas) aunque cambie la cadena más frecuente (H-196, D-173).
+    `--fresh-keys` vuelve al comportamiento anterior; la salida cuenta `claves_conservadas`.
+  - Es idempotente y no depende del orden de las filas. Los conceptos que se quedan sin productos pasan a
+    `n_products=0`, o se borran con `--prune`.
   - "sin identificar" y `no_clasificado` nunca se canonizan: son candidatos para una pasada con VLM.
 - **Propagación:**
   - Solo desde semillas `LLM` o `PROPAGATED_TITLE` que ya tengan `concept_key`. Nunca desde otras propagaciones kNN, para no encadenar errores.

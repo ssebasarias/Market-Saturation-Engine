@@ -9,10 +9,15 @@ then uses ``q = p_same`` for each pending gray pair and ``1 − Π(1 − p)`` pe
 It runs between ``scoring.load_build`` and ``scoring.score_build`` (command
 ``score_winners_v2`` and ``scripts/winners_report.py``), so ``score_build`` stays pure
 and ``load_build`` untouched. Read-only; the table is optional (``to_regclass``, D-112).
+
+Provenance (D-164, D-172): rows computed on another ``candidate_pairs`` build than the one now
+in the table, or without provenance, are counted (``n_rows_other_pairs_build`` /
+``n_rows_unknown_pairs_build``) and logged as a warning; they are still used.
 """
 
 from __future__ import annotations
 
+import logging
 from collections.abc import Mapping
 from dataclasses import replace
 
@@ -21,6 +26,8 @@ from django.db import connection
 
 from .config import WINNERS_V1
 from .evidence import GRAY
+
+log = logging.getLogger(__name__)
 
 
 def _table_exists(name: str) -> bool:
@@ -31,20 +38,27 @@ def _table_exists(name: str) -> bool:
 
 def load_pair_scores(model_version: str, features_version: str | None = None) -> tuple[np.ndarray, dict]:
     """``(array [n, 3] of pid_a, pid_b, p_same, info)`` for one scorer version."""
+    from saturation_engine.services.pair_scorer import provenance
+
     info = {"model_version": model_version, "features_version_expected": features_version,
             "available": _table_exists("pair_scores"), "n_rows": 0, "n_rows_other_features": 0}
     if not info["available"]:
         return np.zeros((0, 3)), info
+    has_prov = provenance.available()
+    prov_col = "pairs_build_version" if has_prov else "NULL::text"
     with connection.cursor() as cur:
         cur.execute(
-            "SELECT pid_a, pid_b, p_same, (%s::text IS NULL OR features_version = %s::text) "
+            f"SELECT pid_a, pid_b, p_same, (%s::text IS NULL OR features_version = %s::text), {prov_col} "
             "FROM pair_scores WHERE model_version = %s",
             [features_version, features_version, model_version],
         )
         rows = cur.fetchall()
     info["n_rows"] = len(rows)
-    ok = [(a, b, p) for a, b, p, good in rows if good]
+    ok = [(a, b, p) for a, b, p, good, _ in rows if good]
     info["n_rows_other_features"] = len(rows) - len(ok)
+    info["provenance_available"] = has_prov
+    if has_prov:
+        info.update(provenance.summarize([pb for *_, good, pb in rows if good], provenance.current_pairs_builds()))
     arr = np.array(ok, dtype=np.float64).reshape(-1, 3)
     return arr, info
 
@@ -82,6 +96,12 @@ def attach_pair_scores(data, cfg: Mapping | None = None, scores: np.ndarray | No
     if scores is None:
         scores, linfo = load_pair_scores(c["pair_scores_version"], c.get("pair_scores_features_version"))
         info.update(linfo)
+        from saturation_engine.services.pair_scorer.provenance import warning_text
+
+        warn = warning_text(linfo, c.get("pair_scores_version"))
+        if warn:  # D-164: never silent
+            log.warning(warn)
+            info["provenance_warning"] = warn
     else:
         info.update({"available": True, "n_rows": int(len(scores)), "n_rows_other_features": 0})
     flat = [(ci, j, p.member_pid, p.other_pid) for ci, cl in enumerate(data.clusters) for j, p in enumerate(cl.pairs)]

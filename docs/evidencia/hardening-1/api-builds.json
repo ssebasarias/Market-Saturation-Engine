@@ -1,0 +1,58 @@
+{
+ "current": {
+  "build_version": "cv2.2",
+  "selection": "published",
+  "status": "published",
+  "has_winners": true,
+  "published_at": "2026-09-25T10:48:42.748085Z",
+  "finished_at": "2026-09-25T10:14:14.987718Z",
+  "winners_scored_at": null
+ },
+ "published": "cv2.2",
+ "builds": [
+  {
+   "build_version": "cv2.2",
+   "n_clusters": 25205,
+   "last_created_at": "2026-09-25T10:14:14.987718Z",
+   "is_demo": false,
+   "status": "published",
+   "has_winners": true,
+   "published_at": "2026-09-25T10:48:42.748085Z",
+   "finished_at": "2026-09-25T10:14:14.987718Z",
+   "winners_scored_at": null
+  },
+  {
+   "build_version": "cv2.1",
+   "n_clusters": 24214,
+   "last_created_at": "2026-09-25T07:40:48.435781Z",
+   "is_demo": false,
+   "status": "ready",
+   "has_winners": true,
+   "published_at": null,
+   "finished_at": "2026-09-25T07:40:48.435781Z",
+   "winners_scored_at": null
+  },
+  {
+   "build_version": "cv2.1-nj",
+   "n_clusters": 24220,
+   "last_created_at": "2026-09-25T07:40:04.642334Z",
+   "is_demo": false,
+   "status": "ready",
+   "has_winners": true,
+   "published_at": null,
+   "finished_at": "2026-09-25T07:40:04.642334Z",
+   "winners_scored_at": null
+  },
+  {
+   "build_version": "demo",
+   "n_clusters": 21,
+   "last_created_at": "2026-09-25T05:11:18.479749Z",
+   "is_demo": true,
+   "status": null,
+   "has_winners": true,
+   "published_at": null,
+   "finished_at": null,
+   "winners_scored_at": null
+  }
+ ]
+}

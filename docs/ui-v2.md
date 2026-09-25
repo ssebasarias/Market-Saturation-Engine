@@ -38,8 +38,11 @@ cd frontend && npm run dev           # UI en http://localhost:5174 (proxy /api �
 
 ## Principios de la API
 
-1. **Un build a la vez.** Todas las tablas v2 llevan `build_version`. Por defecto se muestra el build más reciente
-   que **no** sea `demo`; el demo solo aparece si no hay otro (D-111). Cualquier endpoint acepta `?build=<versión>`.
+1. **Un build a la vez.** Todas las tablas v2 llevan `build_version`. Por defecto se muestra el build
+   **publicado** en `build_registry` (`py manage.py publish_build --build <b>`, D-170). Si no hay ninguno, el build
+   `ready` (o sin registro) más reciente **con ganadores**; después, el más reciente sin ganadores; el demo solo si
+   no hay otro. Un build `building` (se está escribiendo) o `failed` **nunca** es el de por defecto (H-135, H-149).
+   Reemplaza la regla «el más reciente» de D-111. Cualquier endpoint acepta `?build=<versión>`.
    Los ganadores se filtran por el build **de su clúster**, no por `WinnerV2.build_version` (D-117).
 2. **Tablas opcionales sin romper nada.** `candidate_pairs`, `pair_judgments`, `product_concepts` y `concepts` las
    producen otras ramas. Se leen con SQL crudo tras comprobar `to_regclass(...)` y las columnas en
@@ -57,13 +60,27 @@ cd frontend && npm run dev           # UI en http://localhost:5174 (proxy /api �
 
 | Método y ruta | Qué devuelve |
 |---|---|
-| `GET /api/v2/overview/` | Conteos: listados y vendibles, proveedores, clústeres por nivel, distribución de tiers (nivel PRODUCT), `winners` (`total` y `by_status` = clústeres puntuados; `candidates` y `candidates_by_status` = ganadores), builds, dominios (`n_winners` = candidatos), cobertura de concepto, pares candidatos, juicios, etiquetas |
+| `GET /api/v2/overview/` | Conteos: listados y vendibles, proveedores, clústeres por nivel, distribución de tiers (nivel PRODUCT), `winners` (`total` y `by_status` = clústeres puntuados; `candidates` y `candidates_by_status` = ganadores), `build` (el build mostrado y su estado, ver abajo), `published_build`, `builds` (cada uno con `status`, `has_winners`, `published_at`), dominios (`n_winners` = candidatos), cobertura de concepto, pares candidatos, juicios, etiquetas |
+| `GET /api/v2/builds/` | El build por defecto (`current`), el publicado (`published`) y todos los builds con su estado; barato (≈ 40 ms), lo lee la cabecera de la UI |
 | `GET /api/v2/winners/` | Tarjetas de ganadores (paginadas) |
 | `GET /api/v2/clusters/{id}/` | Detalle de un clúster PRODUCT o FAMILY con miembros, padre/hijos, ganador y evidencia |
 | `GET /api/v2/families/` | Familias con el resumen de sus clústeres PRODUCT (paginadas) |
 | `GET /api/v2/review/pairs/` | Cola de pares para etiquetar |
 | `POST /api/v2/review/pairs/` | Guarda una etiqueta humana |
 | `GET /api/v2/review/stats/` | Conteos de etiquetas |
+
+### `GET /api/v2/builds/` y el bloque `build` del overview (D-170)
+`current` (y `build` en el overview) = `{build_version, selection, status, has_winners, published_at, finished_at,
+winners_scored_at}`:
+
+- `selection`: `published` · `latest_ready_with_winners` (no hay build publicado) · `latest_ready` (ni publicado ni
+  con ganadores) · `demo` · `requested` (`?build=`) · `none`;
+- `status`: `published` · `ready` · `building` · `failed` · `null` (build sin fila en `build_registry`: escrito antes
+  de la migración 0022 o por código viejo; cuenta como `ready`).
+
+Ejemplo real sobre `mse_dev` (2026-09-25 05:49, tras la migración 0022):
+`{"current": {"build_version": "cv2.2", "selection": "published", "status": "published", …}, "published": "cv2.2"}`
+([evidencia](evidencia/hardening-1/api-builds.json)).
 
 ### `GET /api/v2/winners/`
 Parámetros: `status` (UNVERIFIED, PENDING, VERIFIED, REJECTED; admite lista separada por comas),
@@ -126,8 +143,9 @@ Parámetros: `q` (familia o cualquiera de sus productos), `dominio`, `ordering` 
 rango de precio y `children` (hasta 50: candidatos primero por rank, luego el resto por puntaje).
 
 ### `GET /api/v2/review/pairs/`
-Parámetros: `strategy` = `gray` (defecto) · `winners` · `random`; `limit` (1–100, defecto 20); `skip` (pares ya
-vistos en la sesión, `a-b,c-d`, hasta 500); `vmin`/`vmax` (banda de `gray`, defecto [0.80, 0.95));
+Parámetros: `strategy` = `gray` (defecto) · `winners` · `random`; `limit` (1–100, defecto 20); `skip` (pares que el
+cliente quiere excluir, `a-b,c-d`, hasta 500; la UI manda hasta 300: los omitidos, los que esperan su POST y los que
+ya tiene en cola; los etiquetados los excluye el servidor, H-195); `vmin`/`vmax` (banda de `gray`, defecto [0.80, 0.95));
 `include_judged=1` (solo `winners`); `build`.
 
 | Estrategia | Pares | Orden |
@@ -172,7 +190,8 @@ negatives, last_labeled_at`.
 
 | Ruta | Página | Qué permite |
 |---|---|---|
-| `/overview` | **Resumen v2** (fila nueva arriba) | listados vendibles, «Clústeres de producto» (familias y puntuados), «Ganadores v2 (candidatos)» con sus estados, cobertura de concepto, pares candidatos/juicios/etiquetas, barra de tiers, build activo |
+| (cabecera) | **Build activo** | píldora «build cv2.2 · publicado» (verde); ámbar si el build mostrado no está publicado («listo, sin publicar», «sin registro»), roja si está `building`/`failed` (solo con `?build=`); el `title` explica por qué se eligió (D-170). Se ve desde 1250 px de ancho |
+| `/overview` | **Resumen v2** (fila nueva arriba) | listados vendibles, «Clústeres de producto» (familias y puntuados), «Ganadores v2 (candidatos)» con sus estados, cobertura de concepto, pares candidatos/juicios/etiquetas, barra de tiers, build activo y su estado |
 | `/v2/ganadores` | **Ganadores v2** | por defecto solo candidatos; «ver todos los clústeres» muestra el resto. Tarjetas con imagen, «candidato» + `#rank`, tier, «N proveedores» (→ N tras verificar), estado (solo candidatos y clústeres de ≤ 2 proveedores; VERIFIED dice «(juez)», «(scorer)», «(juez + scorer)» o «(sin pares dudosos)»), barra P(S≤2) con S₉₀, rango de precio, margen, dominio/concepto; filtros estado/«Resueltos por»/competencia/dominio/búsqueda; orden puntaje/P(S≤2)/rank/…; clic → panel de detalle |
 | (panel) | **Detalle del clúster** | «candidato #rank», estado guardado en «Proveedores» (p. ej. «verificado»), miembros con método de unión, familia padre / productos hijos navegables, posibles duplicados fuera del clúster, señales y veredictos entre miembros (oculto en clústeres de un listado), etiquetas, bitácora de verificación, desglose del puntaje |
 | `/v2/familias` | **Familias** | lista desplegable familia → clústeres producto → listados (miniatura, proveedor, precio, `join_method`); «N candidatos» por familia; orden «Más candidatos» |
@@ -182,10 +201,24 @@ Todos los números de la UI v2 (y los KPI v1 del Overview) usan `toLocaleString(
 «0,92»; los plurales se concuerdan («1 listado») (D-154).
 
 La barra de acciones de la revisión es fija abajo y todo cabe en 1280×900. Los atajos no actúan mientras se escribe
-en un campo ni se repiten al mantener la tecla (H-133). La cola precarga las imágenes de los dos pares siguientes y pide más pares cuando quedan ≤3, enviando
-los ya vistos en `skip`. Cada petición lleva un `AbortController`: cambiar de estrategia o desmontar la página cancela
+en un campo ni se repiten al mantener la tecla (H-133). La cola precarga las imágenes de los dos pares siguientes y pide
+más pares cuando quedan ≤3. Cada petición lleva un `AbortController`: cambiar de estrategia o desmontar la página cancela
 la anterior, así que el doble montaje de `React.StrictMode` en desarrollo ya no duplica la espera (H-150). El nombre del etiquetador y la estrategia se recuerdan en `localStorage`. Si el POST falla,
 el par vuelve al frente de la cola y se avisa.
+
+Robustez de la cola (H-195, `frontend/src/views/v2/reviewQueue.js`, probado con `npm test`):
+
+- `skip` lleva solo lo que el servidor no puede excluir: pares omitidos con **→**, etiquetas cuyo POST no ha llegado y
+  pares ya en cola. Antes también llevaba los etiquetados y el tope de 300 se llenaba con ellos; la cola se daba
+  por agotada con miles de pares disponibles.
+- «No quedan pares» solo aparece si el servidor responde **vacío**. Si responde solo con pares ya vistos (se omitieron
+  más de los que caben en `skip`), la página dice «Se alcanzó el límite de pares omitidos, recarga» y el botón
+  «Recargar» vacía la lista de omitidos ([captura](evidencia/hardening-1/ui-revision-limite-omitidos.png)).
+- Sin un par visible (cola vacía, cargando, error o límite de omitidos) no hay escucha de teclado: 1–4 y → no hacen
+  nada. El segundo clic de un doble clic se ignora (etiquetaría el par siguiente sin verlo).
+- Una respuesta vieja nunca pisa a una nueva: las estadísticas usan un número de petición; Ganadores, Familias y el
+  panel de detalle cancelan la petición anterior (`AbortController`), así que el 404 de la página N con filtros
+  nuevos ya no reemplaza los resultados.
 
 ## Cómo las etiquetas alimentan el conjunto de evaluación
 
@@ -231,3 +264,5 @@ es el demo.
   (contrato estable); la UI siempre distingue candidato de clúster.
 - La banda `gray` usa `visual_cos`; los pares sin embedding visual (≈36 % de `candidate_pairs`) nunca entran en ella (H-112).
 - La API no expone todavía las tarjetas de concepto de `product_concepts` por producto (solo la cobertura).
+- Los conteos por dominio del filtro de Ganadores siguen siendo de candidatos aunque se marque «ver todos los
+  clústeres» (resto menor de H-195).

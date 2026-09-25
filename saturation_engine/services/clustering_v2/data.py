@@ -191,41 +191,59 @@ def match_pair_scores(pt: PairTable, pid_a: np.ndarray, pid_b: np.ndarray, p_sam
 
 
 def load_pair_scores(pt: PairTable, model_version: str, features_version: str | None = None,
-                     chunk: int = 200_000) -> tuple[np.ndarray, dict]:
+                     chunk: int = 200_000, pairs_build: str | None = None) -> tuple[np.ndarray, dict]:
     """``pair_scores.p_same`` of one scorer version aligned to ``pt`` (D-145 (5)).
 
     Rows whose ``features_version`` differs from ``features_version`` (when given) are ignored and
     counted: a score computed from other features is not the calibrated probability of this
     version. Missing table / version -> all NaN and the reason in the info dict.
+
+    Provenance (D-164, D-172): among the matched rows, those computed on another
+    ``candidate_pairs`` build (``pairs_build_version``) or without provenance are counted
+    (``n_rows_other_pairs_build`` / ``n_rows_unknown_pairs_build``) for a warning; they are used.
     """
+    from saturation_engine.services.pair_scorer import provenance
+
     info: dict = {"model_version": model_version, "features_version_expected": features_version,
                   "available": table_exists("pair_scores"), "n_rows": 0, "n_rows_other_features": 0,
                   "n_matched": 0}
     if not info["available"] or not len(pt):
         return np.full(len(pt), np.nan), info
+    has_prov = provenance.available()
+    prov_col = "pairs_build_version" if has_prov else "NULL::text"
     raw = _raw_connection()
     import psycopg
 
     parts: list[np.ndarray] = []
+    builds: list[str | None] = []
     with psycopg.Cursor(raw) as cur:
         cur.execute(
             "SELECT pid_a::float8, pid_b::float8, p_same::float8, "
-            "(CASE WHEN %s::text IS NULL OR features_version = %s::text THEN 1 ELSE 0 END)::float8 "
-            "FROM pair_scores WHERE model_version = %s",
+            "(CASE WHEN %s::text IS NULL OR features_version = %s::text THEN 1 ELSE 0 END)::float8, "
+            f"{prov_col} FROM pair_scores WHERE model_version = %s",
             [features_version, features_version, model_version],
         )
         while True:
             rows = cur.fetchmany(chunk)
             if not rows:
                 break
-            parts.append(np.array(rows, dtype=np.float64))
+            parts.append(np.array([r[:4] for r in rows], dtype=np.float64))
+            builds.extend(r[4] for r in rows)
     arr = np.concatenate(parts) if parts else np.zeros((0, 4), dtype=np.float64)
     info["n_rows"] = int(len(arr))
     ok = arr[:, 3] > 0.5
     info["n_rows_other_features"] = int((~ok).sum())
     arr = arr[ok]
+    builds_ok = [b for b, keep in zip(builds, ok.tolist()) if keep]
     p = match_pair_scores(pt, arr[:, 0].astype(np.int64), arr[:, 1].astype(np.int64), arr[:, 2])
     info["n_matched"] = int((~np.isnan(p)).sum())
+    info["provenance_available"] = has_prov
+    if has_prov:
+        # which rows were matched: align a row index the same way as p_same
+        pos = match_pair_scores(pt, arr[:, 0].astype(np.int64), arr[:, 1].astype(np.int64),
+                                np.arange(len(arr), dtype=np.float64))
+        used = [builds_ok[int(i)] for i in pos[~np.isnan(pos)].tolist()]
+        info.update(provenance.summarize(used, provenance.current_pairs_builds(pairs_build)))
     return p, info
 
 
@@ -250,13 +268,13 @@ def load_human_labels() -> dict[tuple[int, int], str]:
 
 
 def load_judgment_rows() -> list[dict]:
-    """All rows of ``pair_judgments`` (any model / mode / prompt) — the judge cache."""
+    """All rows of ``pair_judgments`` (any model / mode / prompt) — the judge cache (with ``input_hash``)."""
     if not table_exists("pair_judgments"):
         return []
     with connection.cursor() as cur:
         cur.execute(
             "SELECT pid_a, pid_b, mode, model, prompt_version, relation, confidence, evidence, latency_s, "
-            "EXTRACT(EPOCH FROM created_at) FROM pair_judgments"
+            "EXTRACT(EPOCH FROM created_at), input_hash FROM pair_judgments ORDER BY id"
         )
         rows = cur.fetchall()
     out = []
@@ -271,8 +289,40 @@ def load_judgment_rows() -> list[dict]:
                 ev = {}
         out.append({"pid_a": r[0], "pid_b": r[1], "mode": r[2], "model": r[3], "prompt_version": r[4],
                     "relation": r[5], "confidence": r[6], "evidence": ev or {}, "latency_s": r[8],
-                    "created_ts": float(r[9] or 0.0)})
+                    "created_ts": float(r[9] or 0.0), "input_hash": r[10] or None})
     return out
+
+
+def fresh_judgment_rows(rows: list[dict]) -> tuple[list[dict], dict]:
+    """Keep the cached verdicts whose ``input_hash`` matches the listings as they are now (H-193).
+
+    The hash is recomputed from the current products (``pair_judge.judge_input_hash`` over the two
+    ``ListingView`` + prompt version + mode + model, D-171). A row without hash (NULL: written
+    before migration 0022 and not verifiable) or with another hash (a title, price, description,
+    image... changed after the verdict) is dropped: the pair stays GRAY and a live run asks the
+    judge again, which overwrites the row. Returns ``(fresh_rows, counters)``.
+    """
+    info = {"n_checked": len(rows), "n_fresh": 0, "n_stale": 0, "n_no_hash": 0, "n_product_missing": 0}
+    if not rows:
+        return [], info
+    from saturation_engine.services import pair_judge as pj
+
+    views = pj.listing_views({int(r["pid_a"]) for r in rows} | {int(r["pid_b"]) for r in rows})
+    fresh: list[dict] = []
+    for r in rows:
+        if not r.get("input_hash"):
+            info["n_no_hash"] += 1
+            continue
+        va, vb = views.get(int(r["pid_a"])), views.get(int(r["pid_b"]))
+        if va is None or vb is None:
+            info["n_product_missing"] += 1
+            continue
+        if pj.judge_input_hash(va, vb, r["prompt_version"], r["mode"], r["model"]) != r["input_hash"]:
+            info["n_stale"] += 1
+            continue
+        fresh.append(r)
+    info["n_fresh"] = len(fresh)
+    return fresh, info
 
 
 @dataclass

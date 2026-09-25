@@ -1,8 +1,11 @@
 """Shared helpers for the v2 read API (`/api/v2/`).
 
 * **Build selection.** Every v2 table carries a ``build_version``. The API shows
-  one build at a time: ``?build=`` if given, otherwise the most recent build that
-  is *not* the demo seed (``build_version='demo'``), otherwise the demo (D-111).
+  one build at a time: ``?build=`` if given, otherwise (D-125, D-170, replaces the
+  "most recent" rule of D-111) the **published** build of ``build_registry``; without
+  one, the most recent ``ready`` (or unregistered) build with winners, then the most
+  recent one without winners, then the demo seed. A ``building`` or ``failed`` build
+  is never the default (:func:`select_default_build`).
 * **Optional tables.** ``candidate_pairs``, ``pair_judgments``, ``product_concepts``
   and ``concepts`` are produced by other branches. They are read only with raw SQL
   after checking ``to_regclass`` and ``information_schema.columns``, so a missing
@@ -24,6 +27,7 @@ from django.db import connection, transaction
 from django.db.models import Count, Max
 
 from saturation_engine.models import ClusterMembershipV2, ClusterV2, WinnerV2
+from saturation_engine.services import build_registry
 from saturation_engine.services.saturation_metrics import (
     COMPETITION_TIER_CUTPOINTS,
     NO_COMPETITION_TIER,
@@ -263,11 +267,95 @@ def list_builds() -> list[dict]:
     return list(rows)
 
 
-def latest_build() -> str | None:
+STATUS_PUBLISHED = "published"
+HIDDEN_STATUSES = ("building", "failed")
+
+
+def _builds_with_winners(names: list[str]) -> set[str]:
+    """Which of ``names`` have at least one ``WinnerV2`` row (one index probe per build)."""
+    if not names:
+        return set()
+    rows = fetch_dicts(
+        "SELECT b AS build_version FROM unnest(%s::text[]) AS b "
+        "WHERE EXISTS (SELECT 1 FROM winners_v2 w WHERE w.build_version = b)",
+        [names],
+    )
+    return {r["build_version"] for r in rows}
+
+
+def build_catalog() -> list[dict]:
+    """Every ``clusters_v2`` build, newest first, with its registry status and whether it has winners.
+
+    ``status`` is ``None`` for a build with no ``build_registry`` row (written before migration
+    0022, by older code, or the demo seed): it is treated like ``ready``.
+    """
     builds = list_builds()
-    real = [b for b in builds if b["build_version"] != DEMO_BUILD]
-    chosen = real or builds
-    return chosen[0]["build_version"] if chosen else None
+    reg = build_registry.registry_map()
+    with_w = _builds_with_winners([b["build_version"] for b in builds])
+    out = []
+    for b in builds:
+        r = reg.get(b["build_version"]) or {}
+        out.append({
+            **b,
+            "status": r.get("status"),
+            "has_winners": b["build_version"] in with_w,
+            "started_at": r.get("started_at"),
+            "finished_at": r.get("finished_at"),
+            "published_at": r.get("published_at"),
+            "winners_scored_at": ((r.get("summary") or {}).get("winners") or {}).get("scored_at"),
+            "is_demo": b["build_version"] == DEMO_BUILD,
+        })
+    return out
+
+
+def select_default_build(catalog: list[dict]) -> tuple[str | None, str]:
+    """``(build_version, why)``: published > latest ready with winners > latest ready > demo. Pure.
+
+    ``why`` is ``published``, ``latest_ready_with_winners``, ``latest_ready``, ``demo`` or ``none``.
+    A ``building``/``failed`` build is never chosen (H-135): the API must not show a build that is
+    being written or that crashed, and a rebuild must not switch the UI silently (H-149).
+    """
+    visible = [b for b in catalog if b.get("status") not in HIDDEN_STATUSES]
+    for b in visible:
+        if b.get("status") == STATUS_PUBLISHED:
+            return b["build_version"], "published"
+    real = [b for b in visible if b["build_version"] != DEMO_BUILD]
+    for b in real:
+        if b.get("has_winners"):
+            return b["build_version"], "latest_ready_with_winners"
+    if real:
+        return real[0]["build_version"], "latest_ready"
+    if any(b["build_version"] == DEMO_BUILD for b in visible):
+        return DEMO_BUILD, "demo"
+    return None, "none"
+
+
+def latest_build() -> str | None:
+    """The default build of the API (name kept for the callers; see :func:`select_default_build`)."""
+    return select_default_build(build_catalog())[0]
+
+
+def resolve_build_info(request) -> dict:
+    """The build a request reads plus its status: ``{build_version, selection, status, ..., catalog}``."""
+    catalog = build_catalog()
+    requested = (request.query_params.get("build") or "").strip()
+    if requested:
+        build, why = requested, "requested"
+    else:
+        build, why = select_default_build(catalog)
+    entry = next((b for b in catalog if b["build_version"] == build), {})
+    published = next((b["build_version"] for b in catalog if b.get("status") == STATUS_PUBLISHED), None)
+    return {
+        "build_version": build,
+        "selection": why,
+        "status": entry.get("status"),
+        "has_winners": entry.get("has_winners"),
+        "published_at": entry.get("published_at"),
+        "finished_at": entry.get("finished_at"),
+        "winners_scored_at": entry.get("winners_scored_at"),
+        "published_build": published,
+        "catalog": catalog,
+    }
 
 
 def resolve_build(request) -> str | None:

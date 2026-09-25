@@ -132,9 +132,18 @@ def run_build(opts: BuildOptions, progress: Callable[[str], None] | None = None,
         trusted = list(acfg.get("trusted_models") or [acfg["text_model"]])
         if acfg.get("vision") and acfg["vision_model"] not in trusted:
             trusted.append(acfg["vision_model"])
-        best = arb.best_cached(rows, trusted_models=trusted, allow_vision=bool(acfg.get("vision")),
-                               trusted_prompts=acfg.get("trusted_prompt_versions"))
         idx = pt.index()
+        # only verdicts on pairs of this build are checked; a verdict given on other listing text
+        # (input_hash, H-193 / D-171) never decides a pair, another fresh row of the pair still can
+        in_build = [r for r in rows if (int(r["pid_a"]), int(r["pid_b"])) in idx]
+        fresh, hinfo = data.fresh_judgment_rows(in_build)
+        judge_info["cache_input_hash"] = hinfo
+        if hinfo["n_stale"] or hinfo["n_no_hash"] or hinfo["n_product_missing"]:
+            say(f"[juez] caché: {hinfo['n_stale']} veredictos obsoletos (el listado cambió), "
+                f"{hinfo['n_no_hash']} sin input_hash y {hinfo['n_product_missing']} sin producto: no se aplican "
+                f"(de {hinfo['n_checked']} sobre pares del build)")
+        best = arb.best_cached(fresh, trusted_models=trusted, allow_vision=bool(acfg.get("vision")),
+                               trusted_prompts=acfg.get("trusted_prompt_versions"))
         cached = {}
         for key, out in best.items():
             k = idx.get(key)
@@ -200,8 +209,15 @@ def run_build(opts: BuildOptions, progress: Callable[[str], None] | None = None,
     scorer_info: dict = {"enabled": bool(scfg.get("enabled")), "model_version": scfg.get("model_version"),
                          "accept": scfg.get("accept"), "reject": scfg.get("reject")}
     if scorer_info["enabled"]:
-        p_same, sinfo = data.load_pair_scores(pt, scfg["model_version"], scfg.get("features_version"))
+        p_same, sinfo = data.load_pair_scores(pt, scfg["model_version"], scfg.get("features_version"),
+                                              pairs_build=opts.pairs_build)
         scorer_info.update(sinfo)
+        from saturation_engine.services.pair_scorer.provenance import warning_text
+
+        prov_warn = warning_text(sinfo, scfg["model_version"])
+        if prov_warn:  # D-164: scores of another candidate_pairs build are used, but never silently
+            log.warning(prov_warn)
+            say(f"[scorer] AVISO: {prov_warn}")
         if sinfo["n_rows_other_features"]:
             say(f"[scorer] AVISO: {sinfo['n_rows_other_features']:,} filas de pair_scores {scfg['model_version']} "
                 f"con features_version distinta de {scfg.get('features_version')!r}: ignoradas")

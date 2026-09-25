@@ -49,9 +49,14 @@ export default function ClusterDrawer({ clusterId, onClose }) {
 
   useEffect(() => setId(clusterId), [clusterId])
   useEffect(() => {
-    if (!id) return
+    if (!id) return undefined
     setD(null); setErr(null)
-    fetchClusterV2(id).then(setD).catch((e) => setErr(String(e)))
+    // opening B while A still loads: A's answer must not appear under B (H-195)
+    const ctrl = new AbortController()
+    fetchClusterV2(id, { signal: ctrl.signal })
+      .then((x) => { if (!ctrl.signal.aborted) setD(x) })
+      .catch((e) => { if (!ctrl.signal.aborted && e?.name !== 'AbortError') setErr(String(e)) })
+    return () => ctrl.abort()
   }, [id])
   useEffect(() => {
     const onKey = (e) => { if (e.key === 'Escape') onClose() }

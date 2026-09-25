@@ -3,6 +3,7 @@ import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { fetchOverviewV2 } from '../../api.js'
 import { TIERS, TIER_LABEL, fmtN, pctRaw } from './shared.jsx'
+import { buildBadge } from './buildStatus.js'
 
 export default function ResumenV2() {
   const [o, setO] = useState(null)
@@ -22,7 +23,7 @@ export default function ResumenV2() {
     <div className="panel v2-resumen">
       <div className="v2-resumen-head">
         <h3>Resumen v2</h3>
-        <span className="count-pill">build <b>{o.build_version || '—'}</b>{o.is_demo && ' · demostración'}</span>
+        <span className="count-pill" title={buildBadge(o.build)?.title}>build <b>{o.build_version || '—'}</b>{o.build?.status ? ` · ${buildBadge(o.build).label}` : (o.is_demo ? ' · demostración' : '')}</span>
         <span className="nav-spacer" />
         <Link className="v2-link" to="/v2/ganadores">Ganadores v2 →</Link>
         <Link className="v2-link" to="/v2/familias">Familias →</Link>

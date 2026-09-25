@@ -94,6 +94,26 @@ def _run(*args):
     return out.getvalue()
 
 
+def _judgment(pid_a, pid_b, mode, model, prompt_version, *, stale=False, no_hash=False, **fields):
+    """A cached ``pair_judgments`` row whose ``input_hash`` matches the current products (H-193).
+
+    ``stale`` stores the hash of other listing text (the product changed after the verdict);
+    ``no_hash`` stores NULL (a row written before migration 0022 that could not be verified).
+    """
+    from saturation_engine.models import PairJudgment
+    from saturation_engine.services import pair_judge as pj
+
+    views = pj.listing_views([pid_a, pid_b])
+    va, vb = views[pid_a], views[pid_b]
+    if stale:
+        from dataclasses import replace
+
+        vb = replace(vb, title=vb.title + " (versión anterior)")
+    h = None if no_hash else pj.judge_input_hash(va, vb, prompt_version, mode, model)
+    return PairJudgment.objects.create(pid_a=pid_a, pid_b=pid_b, mode=mode, model=model,
+                                       prompt_version=prompt_version, input_hash=h, **fields)
+
+
 def _clusters(build):
     from saturation_engine.models import ClusterMembershipV2
 
@@ -224,13 +244,11 @@ def test_cached_judgment_used_and_human_label_veto(world):
     from saturation_engine.models import PairJudgment, PairLabel
 
     # a trusted cached verdict (qwen3:8b) accepts 9-10; a gemma verdict is ignored
-    PairJudgment.objects.create(pid_a=9, pid_b=10, mode="text", model="qwen3:8b", prompt_version="pj-v2",
-                                same_product=True, confidence=0.9, relation="SAME")
+    _judgment(9, 10, "text", "qwen3:8b", "pj-v2", same_product=True, confidence=0.9, relation="SAME")
     # a pj-v1 verdict (biased prompt) is not reused even from qwen3:8b
-    PairJudgment.objects.create(pid_a=6, pid_b=8, mode="text", model="qwen3:8b", prompt_version="pj-v1",
-                                same_product=True, confidence=0.9, relation="SAME")
-    PairJudgment.objects.create(pid_a=9, pid_b=10, mode="listwise", model="gemma3:4b", prompt_version="pjl-v1",
-                                same_product=False, confidence=0.9, relation="DIFFERENT_MODEL")
+    _judgment(6, 8, "text", "qwen3:8b", "pj-v1", same_product=True, confidence=0.9, relation="SAME")
+    _judgment(9, 10, "listwise", "gemma3:4b", "pjl-v1", same_product=False, confidence=0.9,
+              relation="DIFFERENT_MODEL")
     # a human says 1-2 are different -> veto: 1 and 2 never share a cluster
     PairLabel.objects.create(pid_a=1, pid_b=2, label="DIFFERENT", source="HUMAN", labeled_by="owner")
     res = run_build(BuildOptions(build_version="t5", use_judge=True, judge_cache_only=True),
@@ -242,6 +260,40 @@ def test_cached_judgment_used_and_human_label_veto(world):
     assert res.summary["judge"]["cache_applied"] == {"accept": 1}
     k = res.pairs.index()[(1, 2)]
     assert res.decisions.reason[k] == "HUMAN_DIFFERENT" and res.decisions.veto[k]
+
+
+@pytest.mark.django_db
+def test_cached_verdict_of_a_changed_listing_is_not_applied(world):
+    """H-193: the clusterizer applied cached verdicts without checking ``input_hash``. A verdict
+    given on other listing text (or with no hash) must not decide the pair; the next valid row
+    of the same pair still can."""
+    from saturation_engine.models import Product
+
+    _judgment(9, 10, "text", "qwen3:8b", "pj-v2", stale=True, same_product=True, confidence=0.95, relation="SAME")
+    res = run_build(BuildOptions(build_version="h1", use_judge=True, judge_cache_only=True), progress=lambda m: None)
+    n9, n10 = res.catalog.node_of([9, 10])
+    assert res.clusters.labels[n9] != res.clusters.labels[n10]
+    assert res.summary["judge"]["cache_applied"] == {}
+    h = res.summary["judge"]["cache_input_hash"]
+    assert (h["n_checked"], h["n_fresh"], h["n_stale"], h["n_no_hash"]) == (1, 0, 1, 0)
+
+    # a verdict without hash (pre-0022, unverifiable) is not applied either
+    from saturation_engine.models import PairJudgment
+
+    PairJudgment.objects.all().delete()
+    _judgment(9, 10, "text", "qwen3:8b", "pj-v2", no_hash=True, same_product=True, confidence=0.95, relation="SAME")
+    res = run_build(BuildOptions(build_version="h2", use_judge=True, judge_cache_only=True), progress=lambda m: None)
+    assert res.summary["judge"]["cache_input_hash"]["n_no_hash"] == 1
+    assert res.summary["judge"]["cache_applied"] == {}
+
+    # a verdict that was fresh when stored goes stale when the listing changes afterwards
+    PairJudgment.objects.all().delete()
+    _judgment(9, 10, "text", "qwen3:8b", "pj-v2", same_product=True, confidence=0.95, relation="SAME")
+    Product.objects.filter(pk=10).update(title="Audifonos Inalambricos F9 Pro MAX")  # changed after the verdict
+    res = run_build(BuildOptions(build_version="h3", use_judge=True, judge_cache_only=True), progress=lambda m: None)
+    assert res.summary["judge"]["cache_input_hash"]["n_stale"] == 1
+    n9, n10 = res.catalog.node_of([9, 10])
+    assert res.clusters.labels[n9] != res.clusters.labels[n10]
 
 
 @pytest.mark.django_db
@@ -259,16 +311,38 @@ def test_no_judge_when_pair_judge_import_fails(world, monkeypatch):
 
 
 # --------------------------------------------------------------------------- calibrated scorer (D-147)
-def _scores(rows, version="ps1", features="psf-v1"):
+def _scores(rows, version="ps1", features="psf-v1", pairs_build="rv2.1"):
     from django.utils import timezone
 
     from saturation_engine.models import PairScore
 
     now = timezone.now()
     PairScore.objects.bulk_create([
-        PairScore(pid_a=a, pid_b=b_, p_same=p, model_version=version, features_version=features, scored_at=now)
+        PairScore(pid_a=a, pid_b=b_, p_same=p, model_version=version, features_version=features, scored_at=now,
+                  pairs_build_version=pairs_build)
         for a, b_, p in rows
     ])
+
+
+@pytest.mark.django_db
+def test_scorer_warns_when_scores_come_from_another_pairs_build(world):
+    """D-164 / H-190: pair_scores computed on another candidate_pairs build are still applied (the
+    policy does not change), but the build counts and prints them so the owner re-scores."""
+    _scores([(9, 10, 0.95)], pairs_build="rv2.0")
+    _scores([(6, 8, 0.5)], pairs_build=None)  # written before migration 0022: origin unknown
+    text = _run("--build", "pv1", "--no-judge")
+    res = run_build(BuildOptions(build_version="pv2", use_judge=False), progress=lambda m: None)
+    sc = res.summary["scorer"]
+    assert sc["pairs_builds_current"] == ["rv2.1"]
+    assert (sc["n_rows_other_pairs_build"], sc["n_rows_unknown_pairs_build"]) == (1, 1)
+    assert sc["pairs_builds_of_scores"] == {"rv2.0": 1, "NULL": 1}
+    assert sc["applied"]["accept"] == 1  # still applied: a warning, not a silent rejection
+    assert "AVISO" in text and "rv2.0" in text
+    from saturation_engine.models import PairScore
+
+    PairScore.objects.update(pairs_build_version="rv2.1")
+    res = run_build(BuildOptions(build_version="pv3", use_judge=False), progress=lambda m: None)
+    assert (res.summary["scorer"]["n_rows_other_pairs_build"], res.summary["scorer"]["n_rows_unknown_pairs_build"]) == (0, 0)
 
 
 @pytest.mark.django_db
@@ -324,9 +398,8 @@ def test_scorer_ignores_rows_of_other_features_and_judge_keeps_precedence(world)
 
     PairScore.objects.all().delete()
     _scores([(9, 10, 0.99)])
-    PairJudgment.objects.create(pid_a=9, pid_b=10, mode="text", model="qwen3:8b", prompt_version="pj-v2",
-                                same_product=False, confidence=0.9, relation="DIFFERENT_MODEL",
-                                evidence={"conflicto": "modelo F9 vs F9 Pro"})
+    _judgment(9, 10, "text", "qwen3:8b", "pj-v2", same_product=False, confidence=0.9, relation="DIFFERENT_MODEL",
+              evidence={"conflicto": "modelo F9 vs F9 Pro"})
     res = run_build(BuildOptions(build_version="s5", use_judge=True, judge_cache_only=True), progress=lambda m: None)
     k = res.pairs.index()[(9, 10)]
     d = res.decisions
@@ -383,3 +456,67 @@ def test_rebuild_reports_the_winners_it_cascades(world):
     assert "score_winners_v2" in text and "'winners_v2': 2" in text, text[-800:]
     assert f"'clusters': {n_clusters}" in text  # no longer inflated by the cascade
     assert not WinnerV2.objects.filter(build_version="t3").exists()
+
+
+# --------------------------------------------------------------------------- build registry (D-125 / D-170)
+@pytest.mark.django_db
+def test_build_is_registered_building_then_ready_and_dry_run_registers_nothing(world, monkeypatch):
+    from saturation_engine.models import BuildRegistry
+    from saturation_engine.services import build_registry
+
+    seen = []
+    real = build_registry.mark_ready
+
+    def spy(build_version, summary=None):
+        seen.append(BuildRegistry.objects.get(pk=build_version).status)  # status while the build ran
+        return real(build_version, summary)
+
+    monkeypatch.setattr(build_registry, "mark_ready", spy)
+    _run("--build", "reg1", "--no-judge", "--dry-run")
+    assert not BuildRegistry.objects.filter(pk="reg1").exists()
+    _run("--build", "reg1", "--no-judge")
+    row = BuildRegistry.objects.get(pk="reg1")
+    assert seen == ["building"] and row.status == "ready" and row.kind == "clusters"
+    assert row.started_at <= row.finished_at
+    c = row.summary["clusters"]
+    assert c["PRODUCT"] == c["written"]["products"] and c["FAMILY"] == c["written"]["families"]
+    assert c["winners"] == 0 and c["pairs_build"] == "all" and c["consistency"]["n_suppliers_mismatches"] == 0
+
+
+@pytest.mark.django_db
+def test_a_failed_build_is_registered_failed_and_hidden(world, monkeypatch):
+    from saturation_engine.models import BuildRegistry
+    from saturation_engine.services.clustering_v2 import persist
+
+    def boom(*a, **k):
+        raise RuntimeError("disco lleno")
+
+    monkeypatch.setattr(persist, "persist_build", boom)
+    with pytest.raises(RuntimeError):
+        _run("--build", "reg2", "--no-judge")
+    row = BuildRegistry.objects.get(pk="reg2")
+    assert row.status == "failed" and "disco lleno" in row.notes and row.finished_at is not None
+
+
+@pytest.mark.django_db
+def test_rebuilding_the_published_build_warns_and_leaves_it_ready(world):
+    from saturation_engine.models import BuildRegistry, ClusterV2, WinnerV2
+    from saturation_engine.services import build_registry
+
+    _run("--build", "reg3", "--no-judge")
+    c = ClusterV2.objects.filter(build_version="reg3", level="PRODUCT").first()
+    WinnerV2.objects.create(cluster=c, n_suppliers=1, winner_score=0.5, verification_status="VERIFIED",
+                            build_version="reg3")
+    build_registry.publish("reg3")
+    text = _run("--build", "reg3", "--no-judge", "--rebuild")
+    assert "AVISO" in text and "publish_build" in text
+    assert BuildRegistry.objects.get(pk="reg3").status == "ready"
+
+
+@pytest.mark.django_db
+def test_build_runs_without_the_registry_table(world):
+    from tests.optional_tables import tables_hidden
+
+    with tables_hidden("build_registry"):
+        text = _run("--build", "reg4", "--no-judge")
+    assert "resumen" in text

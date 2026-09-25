@@ -362,3 +362,34 @@ def test_propagate_never_overwrites_a_card_written_while_it_ran(fake_embed, tmp_
     out = _run("propagate_concepts", "--cache", str(tmp_path / "t.npy"), "--min-sim", "0.80", "--floor", "0.5")
     card = ProductConcept.objects.get(product_id=20)
     assert card.source == "LLM" and card.concepto == "cama para perro", out
+
+
+def test_canonicalize_keeps_existing_keys_when_frequencies_change(fake_embed, tmp_path):
+    """H-196: two more 'peluche juguete' cards used to move the key to ...|peluche-juguete and orphan
+    ...|peluche-de-juguete (clusters_v2.concept_key is a text copy). The key now stays; --fresh-keys
+    restores the old behaviour."""
+    _seed_cards()
+    cache = str(tmp_path / "c.npy")
+    _run("canonicalize_concepts", "--cache", cache, "--threshold", "0.60")
+    for pid in (40, 41, 42):
+        _mk(pid, f"Peluche juguete {pid}")
+        ProductConcept.objects.create(product_id=pid, dominio_uso="juguetes_juegos", concepto="peluche juguete",
+                                      source="LLM", tipo_objeto="peluche", model="m", prompt_version="v")
+    out = _run("canonicalize_concepts", "--cache", cache, "--threshold", "0.60")
+    toy = Concept.objects.get(concept_key="juguetes_juegos|peluche-de-juguete")
+    assert toy.n_products == 6 and toy.nombre_canonico == "peluche de juguete"
+    assert not Concept.objects.filter(concept_key="juguetes_juegos|peluche-juguete").exists()
+    assert ProductConcept.objects.get(product_id=42).concept_key_id == "juguetes_juegos|peluche-de-juguete"
+    assert "claves_conservadas=1" in out
+    _run("canonicalize_concepts", "--cache", cache, "--threshold", "0.60", "--fresh-keys")
+    assert ProductConcept.objects.get(product_id=42).concept_key_id == "juguetes_juegos|peluche-juguete"
+
+
+def test_extract_groups_are_built_in_product_id_order():
+    """H-197: --order random --seed shuffled groups built from an unordered query."""
+    from saturation_engine.management.commands.extract_concepts import Command
+
+    for pid, title in ((30, "Zeta termo"), (10, "Alfa lampara"), (20, "Beta cojin")):
+        _mk(pid, title)
+    groups = Command()._load_groups(None)
+    assert [members[0] for members in groups.values()] == [10, 20, 30]
