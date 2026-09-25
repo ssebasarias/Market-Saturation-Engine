@@ -197,9 +197,14 @@ py manage.py build_supplier_groups --version sg-v1
 py manage.py build_clusters_v2 --build cv2.2-nj --no-judge --bands bands-v2vt --scorer-version ps2 --supplier-identity sg-v1
 py manage.py build_clusters_v2 --build cv2.2 --judge-budget-minutes 45 --bands bands-v2vt --scorer-version ps2 --supplier-identity sg-v1
 py manage.py score_winners_v2 --build cv2.2 --pair-scores-version ps2   # cuenta con la identidad que registró el build
+#     ranking-v2 (propuesta D-230…D-235): además la compuerta de valor y rank_v2 (--ranking ranking-v1 es el defecto)
+py manage.py score_winners_v2 --build cv2.2 --pair-scores-version ps2 --ranking ranking-v2
 # 6b) Revisar y publicar: hasta aquí la UI sigue mostrando el build publicado anterior (D-170)
+py scripts/ranking_report.py --build cv2.2 --all-builds --out docs/evidencia/ranking-v2/informe-cv2.2.md
 py manage.py publish_build --list
 py manage.py publish_build --build cv2.2
+# 6c) Lista para el dropshipper tester (CSV + MD + hoja de etiquetado; solo lectura)
+py scripts/export_winners_for_tester.py --build cv2.2 --top 100 --deliverable-only --out docs/evidencia/tester/cv2.2/
 # 7) Conceptos de los productos nuevos, en ventanas; reanuda solo
 py manage.py extract_concepts --only-missing --model qwen3:8b --max-minutes 480 --unload-others
 py manage.py canonicalize_concepts
@@ -219,6 +224,12 @@ Notas del refresco:
   conceptos. Con la GPU compartida el reloj se multiplica ×4 a ×8 (H-058).
 - La cobertura del scrape (qué fracción del catálogo de Dropi se ve) sigue siendo desconocida; los `p_low`
   describen la saturación **dentro de lo scrapeado** ([winners-v2.md](winners-v2.md) §9).
+- **ranking-v2 en un build ya publicado** (sin repuntuar, sin tocar `rank`, `winner_score`, `is_candidate` ni
+  `verification_status`): `py manage.py score_winners_v2 --build cv2.3 --ranking ranking-v2 --ranking-only`
+  (≈ 30 s en `cv2.3`: lectura 4 s, escritura 28 s). Lee los listados **de hoy**: repítalo tras refrescar el catálogo o los hashes, porque la regla de
+  la foto y los precios cambian ([winners-v2.md](winners-v2.md) §12.6). Una repuntuación con `ranking-v1` (defecto)
+  deja esas columnas en `NULL`. Antes del paso 6, el paso 2 (higiene) debe haber clasificado los listados: el comando
+  avisa si hay candidatos sin `hygiene_version`.
 
 ---
 

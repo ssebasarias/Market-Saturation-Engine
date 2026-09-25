@@ -346,6 +346,38 @@ class WinnersV2Tests(V2Base):
         assert self.ids("/api/v2/winners/?ordering=-score") == [self.c_f9.pk, self.c_fountain.pk, self.c_brush.pk]
         assert self.ids("/api/v2/winners/?ordering=suppliers")[0] == self.c_fountain.pk
 
+    def test_ranking_v2_fields_filter_and_ordering(self):
+        # D-230: before ranking-v2 the columns are NULL and ?deliverable=1 returns nothing
+        d = self.client.get("/api/v2/winners/").json()
+        assert d["ranking_version"] is None
+        card = d["results"][0]
+        assert card["is_deliverable"] is None and card["rank_v2"] is None and card["gate_failed"] == []
+        assert self.ids("/api/v2/winners/?deliverable=1") == []
+        gate = {"passed": False, "failed": ["precio_bajo", "titulo_generico"], "values": {"sale_price": 5000}}
+        WinnerV2.objects.filter(pk=self.w_brush.pk).update(
+            is_deliverable=False, winner_score_v2=5.3, rank_v2=None, ranking_version="ranking-v2",
+            ranking_breakdown={"version": "ranking-v2", "candidate": True, "gate": gate})
+        WinnerV2.objects.filter(pk=self.w_fountain.pk).update(
+            is_deliverable=True, winner_score_v2=4.51, rank_v2=1, ranking_version="ranking-v2",
+            ranking_breakdown={"version": "ranking-v2", "candidate": True, "gate": {"passed": True, "failed": []}})
+        WinnerV2.objects.filter(pk=self.w_f9.pk).update(
+            is_deliverable=False, ranking_version="ranking-v2", ranking_breakdown={"candidate": False})
+        d = self.client.get("/api/v2/winners/?deliverable=1").json()
+        assert [c["cluster_id"] for c in d["results"]] == [self.c_fountain.pk] and d["ranking_version"] == "ranking-v2"
+        assert self.ids("/api/v2/winners/?deliverable=0") == [self.c_brush.pk, self.c_f9.pk]
+        # rank_v2 first (NULLs last), then winner_score_v2
+        assert self.ids("/api/v2/winners/?ordering=rank_v2") == [self.c_fountain.pk, self.c_brush.pk, self.c_f9.pk]
+        assert self.ids("/api/v2/winners/?ordering=score_v2") == [self.c_brush.pk, self.c_fountain.pk, self.c_f9.pk]
+        cards = {c["cluster_id"]: c for c in self.client.get("/api/v2/winners/").json()["results"]}
+        assert cards[self.c_brush.pk]["gate_failed"] == ["precio_bajo", "titulo_generico"]
+        assert cards[self.c_fountain.pk]["rank_v2"] == 1 and cards[self.c_fountain.pk]["winner_score_v2"] == 4.51
+        assert cards[self.c_fountain.pk]["is_deliverable"] is True
+        assert cards[self.c_fountain.pk]["rank"] == self.w_fountain.rank  # v1 rank untouched
+        det = self.client.get(f"/api/v2/clusters/{self.c_brush.pk}/").json()["winner_detail"]
+        assert det["ranking"]["version"] == "ranking-v2" and det["ranking"]["breakdown"]["gate"]["failed"][0] == "precio_bajo"
+        assert det["is_deliverable"] is False
+        assert self.client.get("/api/v2/winners/?deliverable=maybe").status_code == 400
+
     def test_invalid_params_are_400(self):
         for qs in ("status=FOO", "tier=HUGE", "min_p=abc", "min_p=1.5", "ordering=bogus"):
             r = self.client.get(f"/api/v2/winners/?{qs}")

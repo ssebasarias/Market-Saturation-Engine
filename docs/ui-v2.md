@@ -89,12 +89,26 @@ Parámetros: `status` (UNVERIFIED, PENDING, VERIFIED, REJECTED; admite lista sep
 cortes de `services/saturation_metrics.py`), `dominio`, `q`, `min_p` (0–1, sobre P(S≤2)), `candidate=1|0`
 (sin el parámetro, la API devuelve todos los clústeres puntuados; la UI envía `candidate=1` por defecto),
 `basis` (`judge`, `scorer`, `mixed`, `none`; lista separada por comas; ver abajo),
-`ordering` = `score` (defecto) · `p_low` · `rank` · `suppliers` · `margin` · `price` (prefijo `-` invierte), `build`.
+`deliverable=1|0` (compuerta de valor de ranking-v2, ver abajo; otro valor → 400),
+`ordering` = `score` (defecto) · `p_low` · `rank` · `suppliers` · `margin` · `price` · `rank_v2` · `score_v2` (prefijo
+`-` invierte), `build`.
 
 Cada tarjeta: `winner_id, cluster_id, canonical_title, image, n_suppliers, n_suppliers_verified, competition_tier,
 p_low_saturation, s_upper90, verification_status, verification_basis, price_min, price_median, price_max, margin_est,
 winner_score, rank, is_candidate, dominio_uso, concept_key, concept_name, n_listings, supplier_names (≤3), family_id, family_title,
-build_version, n_accounts, supplier_identity_version`.
+build_version, n_accounts, supplier_identity_version, is_deliverable, winner_score_v2, rank_v2, ranking_version,
+gate_failed`. La página trae además `ranking_version` (la de las filas del build; `null` si no se ordenó con ranking-v2).
+
+**ranking-v2: compuerta de valor y orden (D-230…D-235, propuesta; [winners-v2.md §12](winners-v2.md)).** Con
+`score_winners_v2 --ranking ranking-v2` (o `--ranking-only` sobre un build ya puntuado) cada candidato lleva
+`is_deliverable` (pasa la compuerta: precio del proveedor ≥ 17,000 COP, margen relativo ≥ 0.20 con sugerido plausible,
+stock > 0, título con ≥ 2 palabras informativas, foto válida, listado `PRODUCT`), `winner_score_v2` (orden
+lexicográfico: banda de riesgo P(S≤2) > margen acotado > señales de producto establecido) y `rank_v2` (1…M entre los
+entregables); `gate_failed` lista las reglas que lo excluyen (`precio_bajo`, `margen_bajo`, `margen_desconocido`,
+`sin_stock`, `titulo_generico`, `sin_foto`, `listing_kind`). Los no candidatos llevan `is_deliverable = false`. En un
+build no ordenado con ranking-v2 las cinco son `null`/`[]` y `?deliverable=1` devuelve 0 filas. `rank`, `winner_score`,
+`is_candidate` y `verification_status` siguen siendo los de v1. `?deliverable=1&ordering=rank_v2` es la lista
+«Entregables»; `ordering=rank_v2` pone al final las filas sin `rank_v2`.
 
 **Identidades de proveedor (D-221, D-223).** Desde la migración 0023, `n_suppliers` cuenta **identidades** de proveedor
 (cuentas de Dropi del mismo negocio agrupadas en `supplier_groups`, [supplier-identity.md](supplier-identity.md)) cuando
@@ -133,8 +147,10 @@ frase completa se busca en `concepts.nombre_canonico` (D-154).
 Campos de resumen (incluidos `n_accounts` y `supplier_identity_version`) + `coherence_mean/min`,
 `representative_product_id`, `parent` (si es PRODUCT), `children` y `n_children` (si es FAMILY), `members` (hasta 300:
 producto, proveedor, `group_id`, precio, imagen, galería ≤3, `join_method`, `join_confidence`), `winner_detail`
-(incluye `n_accounts`, `verification_basis`, `breakdown` y `verification_log`; el log solo trae entradas que son
-objetos) y `evidence`:
+(incluye `n_accounts`, `verification_basis`, `breakdown`, `verification_log`, `is_deliverable`, `rank_v2` y `ranking`
+= `{version, is_deliverable, winner_score_v2, rank_v2, breakdown}` con las reglas de la compuerta que fallaron, los
+valores que miró y los términos del orden, o `null` sin ranking-v2; el log solo trae entradas que son objetos) y
+`evidence`:
 
 - `members[].group_id` = la identidad de proveedor de la cuenta del listado (`supplier_groups.group_id`; la propia
   `supplier_id` si la cuenta no tiene fila, p. ej. llegó después de `build_supplier_groups`). Dos listados con el mismo
@@ -219,7 +235,7 @@ Además (D-192):
 |---|---|---|
 | (cabecera) | **Build activo** | píldora «build cv2.2 · publicado» (verde); ámbar si el build mostrado no está publicado («listo, sin publicar», «sin registro»), roja si está `building`/`failed` (solo con `?build=`); el `title` explica por qué se eligió (D-170). Se ve desde 1250 px de ancho |
 | `/overview` | **Resumen v2** (fila nueva arriba) | listados vendibles, «Clústeres de producto» (familias y puntuados), «Ganadores v2 (candidatos)» con sus estados, cobertura de concepto, pares candidatos/juicios/etiquetas, barra de tiers, build activo y su estado |
-| `/v2/ganadores` | **Ganadores v2** | por defecto solo candidatos; «ver todos los clústeres» muestra el resto. Tarjetas con imagen, «candidato» + `#rank`, tier, «N proveedores» (→ N tras verificar), estado (solo candidatos y clústeres de ≤ 2 proveedores; VERIFIED dice «(juez)», «(scorer)», «(juez + scorer)» o «(sin pares dudosos)»), barra P(S≤2) con S₉₀, rango de precio, margen, dominio/concepto; filtros estado/«Resueltos por»/competencia/dominio/búsqueda; orden puntaje/P(S≤2)/rank/…; clic → panel de detalle |
+| `/v2/ganadores` | **Ganadores v2** | por defecto solo candidatos; «ver todos los clústeres» muestra el resto. Tarjetas con imagen, «candidato» + `#rank`, tier, «N proveedores» (→ N tras verificar), estado (solo candidatos y clústeres de ≤ 2 proveedores; VERIFIED dice «(juez)», «(scorer)», «(juez + scorer)» o «(sin pares dudosos)»), barra P(S≤2) con S₉₀, rango de precio, margen, dominio/concepto; filtros estado/«Resueltos por»/competencia/dominio/búsqueda; orden puntaje/P(S≤2)/rank/…/«Ranking v2 (valor)»; casilla «entregables» (solo los que pasan la compuerta de ranking-v2, pasa a orden `rank_v2`) y chips «entregable · v2 #N» / «excluido: <reglas>» (D-234); clic → panel de detalle |
 | (panel) | **Detalle del clúster** | «candidato #rank», estado guardado en «Proveedores» (p. ej. «verificado»), miembros con método de unión, familia padre / productos hijos navegables, posibles duplicados fuera del clúster, señales y veredictos entre miembros (oculto en clústeres de un listado), etiquetas, bitácora de verificación, desglose del puntaje |
 | `/v2/familias` | **Familias** | lista desplegable familia → clústeres producto → listados (miniatura, proveedor, precio, `join_method`); «N candidatos» por familia; orden «Más candidatos» |
 | `/v2/revision` | **Revisión de pares** | dos productos lado a lado (imagen grande + galería), señales, banda/prioridad del par y veredictos del juez; «candidato #rank» en el lado que es el clúster candidato; teclas **1** mismo · **2** variante · **3** distinto · **4** no sé · **→** siguiente; selector de estrategia, «incluir juzgados» (cola Ganadores), contador de sesión y totales, nota opcional |

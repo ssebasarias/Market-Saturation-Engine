@@ -131,6 +131,28 @@ def winner_mini(w: WinnerV2 | None) -> dict | None:
         "s_upper90": w.s_upper90,
         "rank": w.rank,
         "is_candidate": bool(w.is_candidate),
+        "is_deliverable": w.is_deliverable,
+        "rank_v2": w.rank_v2,
+    }
+
+
+def gate_failed(w: WinnerV2 | None) -> list[str]:
+    """Rules of the ranking-v2 value gate that excluded the winner (``ranking_breakdown.gate.failed``; [] if none)."""
+    rb = w.ranking_breakdown if w is not None and isinstance(w.ranking_breakdown, dict) else {}
+    failed = (rb.get("gate") or {}).get("failed") or []
+    return [str(x) for x in failed]
+
+
+def winner_ranking(w: WinnerV2 | None) -> dict | None:
+    """ranking-v2 block of the winner detail (None when the build was not ranked with ranking-v2)."""
+    if w is None or w.ranking_version is None:
+        return None
+    return {
+        "version": w.ranking_version,
+        "is_deliverable": w.is_deliverable,
+        "winner_score_v2": w.winner_score_v2,
+        "rank_v2": w.rank_v2,
+        "breakdown": w.ranking_breakdown if isinstance(w.ranking_breakdown, dict) else None,
     }
 
 
@@ -165,6 +187,7 @@ def winner_detail(w: WinnerV2 | None) -> dict | None:
         "breakdown": w.breakdown if isinstance(w.breakdown, dict) else {"value": w.breakdown},
         "verification_log": verification_entries(w.verification_log),
         "build_version": w.build_version,
+        "ranking": winner_ranking(w),
     }
 
 
@@ -253,6 +276,11 @@ def winner_cards(winners: Sequence[WinnerV2], ot: OptionalTables) -> list[dict]:
                 "winner_score": float(w.winner_score or 0.0),
                 "rank": w.rank,
                 "is_candidate": bool(w.is_candidate),
+                "is_deliverable": w.is_deliverable,
+                "winner_score_v2": w.winner_score_v2,
+                "rank_v2": w.rank_v2,
+                "ranking_version": w.ranking_version,
+                "gate_failed": gate_failed(w),
                 "dominio_uso": c.dominio_uso,
                 "concept_key": c.concept_key,
                 "concept_name": s["concept_name"],

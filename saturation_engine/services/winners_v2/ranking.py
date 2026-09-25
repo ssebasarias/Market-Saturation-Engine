@@ -1,0 +1,589 @@
+"""ranking-v2: value gate (``is_deliverable``) and value-aware order (``winner_score_v2``, ``rank_v2``).
+
+Proposal of the agente-ranking (D-230…D-239, H-260…H-269; ``docs/winners-v2.md`` §12). The saturation model is not
+touched: ``p_low_saturation`` (P(S ≤ 2 | data), S counted in supplier identities, D-221), ``is_candidate`` (Bayesian
+FDR) and the v1 ``rank`` / ``winner_score`` stay as ``score_winners_v2`` wrote them. ranking-v2 adds, for the
+candidates of a build:
+
+1. **Value gate** (``value_gate``): a candidate is *deliverable* to a dropshipper unless one rule excludes it — not a
+   ``PRODUCT`` listing, supplier price below ``sale_price_min_cop``, relative margin below ``margin_rel_min``, zero stock
+   in every listing, a generic title (≤ ``generic_title_max_tokens`` informative words) or no valid photo. Every rule
+   that fired is recorded (``ranking_breakdown.gate.failed``), not only the first.
+2. **Order** (``order_key``): lexicographic, encoded in one float so the API can sort on it:
+
+   ``winner_score_v2 = band + margin_bucket / 10 + established / 100 + margin_fraction / 10**4``
+
+   * ``band`` (1…5): risk band of ``lfdr = 1 − p_low`` on the 1-2-5 series (≤ 0.01, 0.02, 0.05, 0.10, 0.20).
+     Saturation stays first: a candidate of a safer band always ranks above one of a riskier band.
+   * ``margin_bucket`` (0…``len(edges)``): the bounded absolute margin per sale, in doubling buckets of COP. The
+     suggested price is the supplier's; it is trusted only up to ``markup_cap`` × the supplier price (p95 of the
+     catalogue's suggested/sale ratio), and the margin is capped at the last edge.
+   * ``established`` (0…4): signals of an established listing — VARIABLE with ≥ ``min_variations`` variations,
+     supplier ``user_verified``, ≥ ``min_photos`` photos, stock ≥ ``min_stock_units``.
+   * ``margin_fraction`` ∈ [0, 1): the bounded margin inside the cap, so two candidates of the same bucket and
+     signals are still ordered by value.
+   * Ties (same score): ``p_low`` descending, then the oldest ``product_id`` of the cluster first (it has survived
+     longer in the catalogue; the id grows with time), then ``cluster_id``. Recorded in
+     ``ranking_breakdown.order.tie_break`` — never in the score.
+
+``ranking-v1`` is the current behaviour (no gate, v1 ``rank``); with it ``score_winners_v2`` leaves the new columns
+NULL. Everything here is pure except ``load_value_features`` (SQL) and ``persist_ranking`` (writes only the new
+columns).
+"""
+
+from __future__ import annotations
+
+import copy
+import re
+import statistics
+import unicodedata
+from collections.abc import Iterable, Mapping, Sequence
+from dataclasses import dataclass, field
+
+from django.db import connection, transaction
+
+from saturation_engine.services import supplier_identity as si
+from saturation_engine.services.image_urls import resolve_image_url
+from saturation_engine.services.saturation_metrics import ELIGIBLE_LISTING_KINDS
+
+from . import stats as st
+
+RANKING_V1 = "ranking-v1"
+RANKING_V2 = "ranking-v2"
+
+#: Gate and order parameters. Every number is justified in docs/winners-v2.md §12 with the figures of
+#: docs/evidencia/2026-09-25-ranking-v2.md (``scripts/ranking_report.py``).
+RANKINGS: dict[str, dict | None] = {
+    RANKING_V1: None,
+    RANKING_V2: {
+        "version": RANKING_V2,
+        "gate": {
+            # Only real products (hygiene listing_kind, docs/hygiene.md). Candidates are PRODUCT by construction
+            # (ELIGIBLE_LISTING_KINDS); the rule also checks the representative listing.
+            "listing_kinds": list(ELIGIBLE_LISTING_KINDS),
+            # Supplier price (cluster median of the sellable listings): p20 of the cv2.3 candidates = 17,000 COP
+            # (H-261). The v1 top-50 has a median of 7,250 COP.
+            "sale_price_min_cop": 17000.0,
+            # (suggested − sale) / suggested, median of the listings (the v1 margin_est): 0.20 = markup 1.25, the p25
+            # of suggested/sale over the catalogue's active PRODUCT listings (H-261). Without a plausible suggested
+            # price the margin is unknown and the candidate is excluded too (reason margen_desconocido).
+            "margin_rel_min": 0.20,
+            # Zero stock in every listing = nothing to sell today.
+            "require_stock": True,
+            # A title with ≤ 1 informative word ("chupo", "navidad 405", "ref857", "promo 695 x 3") does not say
+            # what the product is. The brief proposed ≤ 2; in cv2.3 that leaves 1,551 fewer deliverables (report of
+            # 11:19), and the seeded sample of them is mostly specific products ("cepillo exfoliante", "ventilador
+            # pedestal 10"), H-262 / D-232.
+            "generic_title_max_tokens": 1,
+            # At least one listing with a resolvable main photo that did not fail to download everywhere.
+            "require_photo": True,
+        },
+        "order": {
+            # lfdr = 1 − p_low: bands on the 1-2-5 series; the FDR selection caps candidates at lfdr ≤ 0.20.
+            "lfdr_edges": [0.01, 0.02, 0.05, 0.10, 0.20],
+            # Suggested price trusted up to markup_cap × supplier price: p95 of suggested/sale over the active
+            # PRODUCT listings of the catalogue (3.21, H-260); the v1 top-50 is at 7–10×.
+            "markup_cap": 3.2,
+            # Doubling buckets of the bounded absolute margin (COP per sale); the last edge is the cap = p95 of the
+            # bounded margin of the cv2.3 candidates (80,000 COP, H-260).
+            "margin_edges_cop": [5000.0, 10000.0, 20000.0, 40000.0, 80000.0],
+            # Established-listing signals (each 0/1). Supplier plan is not one: 98 % of the candidates' suppliers are
+            # "SUPPLIER PREMIUM" (H-263). min_stock_units = median stock of the candidates (104 → 100).
+            "min_variations": 2,
+            "min_photos": 3,
+            "min_stock_units": 100,
+        },
+    },
+}
+
+REASON_KIND = "listing_kind"
+REASON_PRICE = "precio_bajo"
+REASON_MARGIN = "margen_bajo"
+REASON_MARGIN_UNKNOWN = "margen_desconocido"
+REASON_STOCK = "sin_stock"
+REASON_GENERIC = "titulo_generico"
+REASON_PHOTO = "sin_foto"
+GATE_REASONS = (REASON_KIND, REASON_PRICE, REASON_MARGIN, REASON_MARGIN_UNKNOWN, REASON_STOCK, REASON_GENERIC,
+                REASON_PHOTO)
+REASON_LABELS = {
+    REASON_KIND: "listado que no es PRODUCT",
+    REASON_PRICE: "precio del proveedor bajo",
+    REASON_MARGIN: "margen relativo bajo",
+    REASON_MARGIN_UNKNOWN: "sin precio sugerido plausible",
+    REASON_STOCK: "sin stock en ningún listado",
+    REASON_GENERIC: "título genérico",
+    REASON_PHOTO: "sin foto válida",
+}
+
+PHOTO_OK = "ok"            # a listing has an image hash OK today, or a visual embedding and no failed download
+PHOTO_UNCHECKED = "unchecked"  # a resolvable URL, never downloaded by the pipeline
+PHOTO_BROKEN = "broken"    # every downloaded image of every listing failed (DOWNLOAD_ERROR / DECODE_ERROR)
+PHOTO_NONE = "none"        # no URL at all
+
+
+def get_ranking(name: str | None) -> dict | None:
+    """Deep copy of a ranking config (``None`` for ranking-v1); ``ValueError`` on an unknown name."""
+    key = (name or RANKING_V1).strip()
+    if key not in RANKINGS:
+        raise ValueError(f"ranking desconocido {name!r}; use {sorted(RANKINGS)}")
+    cfg = RANKINGS[key]
+    return None if cfg is None else copy.deepcopy(cfg)
+
+
+# ── title genericity ─────────────────────────────────────────────────────────
+#: Function words, units and marketing words that carry no product identity.
+UNINFORMATIVE = frozenset("""
+de del la las el los lo en y e o u a al un una unos unas uno su sus tu tus mi mis para por con sin que se como
+mas muy tipo x the and for with of to in on by
+super nuevo nueva nuevos nuevas original originales premium oferta ofertas promo promocion calidad alta mejor
+excelente hermoso hermosa lindo linda bonito bonita producto productos articulo unidad unidades und unds uds pcs
+pzs pieza piezas pack referencia ref generico generica importado importada envio gratis
+mts mt cms cm mm ml grs gr kg lts lt cc oz mah
+""".split())
+_TOKEN_RE = re.compile(r"[a-z0-9ñ]+")
+
+
+def fold(text: str | None) -> str:
+    """Lowercase without accents (ñ kept)."""
+    s = unicodedata.normalize("NFKD", (text or "").lower().replace("ñ", "\x00"))
+    return "".join(ch for ch in s if not unicodedata.combining(ch)).replace("\x00", "ñ")
+
+
+def informative_tokens(title: str | None) -> list[str]:
+    """Distinct informative words of a title, in order: ≥ 3 characters, ≥ 2 letters, not in ``UNINFORMATIVE``."""
+    out: list[str] = []
+    for tok in _TOKEN_RE.findall(fold(title)):
+        if len(tok) < 3 or sum(ch.isalpha() for ch in tok) < 2 or tok in UNINFORMATIVE or tok in out:
+            continue
+        out.append(tok)
+    return out
+
+
+# ── per-listing and per-cluster features ─────────────────────────────────────
+@dataclass(frozen=True)
+class Listing:
+    product_id: int
+    supplier_id: int | None
+    is_active: bool
+    listing_kind: str
+    sale_price: float | None
+    suggested_price: float | None
+    product_type: str | None
+    n_variations: int
+    stock: float
+    n_photos: int  # product_images rows (≥ 1 when only the main URL is known)
+    image_url: str | None  # resolved main photo (image_urls.resolve_image_url, H-216 / D-184)
+    photo_ok: bool  # an image hash OK today, or a visual embedding and no failed download
+    photo_failed: bool  # every hashed image of the listing failed (even with an old visual embedding)
+    supplier_verified: bool
+    supplier_plan: str | None
+    title: str | None = None
+    identity: int | None = None  # supplier identity (supplier_groups.group_id); None = the account itself
+    hygiene_version: str | None = "h1"  # None = listing_kind never classified (normalize_products)
+
+    @property
+    def eligible(self) -> bool:
+        return bool(self.is_active) and self.listing_kind in ELIGIBLE_LISTING_KINDS and self.supplier_id is not None
+
+
+@dataclass
+class ValueFeatures:
+    cluster_id: int
+    canonical_title: str | None
+    representative_product_id: int | None
+    listings: list[Listing] = field(default_factory=list)
+    representative_kind: str | None = None
+    representative_title_core: str | None = None
+    has_concept: bool | None = None  # product_concepts row for the representative (None = table absent)
+    concept_sellable: bool | None = None  # product_concepts.es_producto_vendible
+
+    # derived (``finalize``)
+    n_listings: int = 0
+    sale_price: float | None = None
+    suggested_price: float | None = None
+    margin_rel: float | None = None
+    margin_abs: float | None = None  # raw: median(suggested − sale)
+    margin_bounded: float | None = None  # median(min(suggested, markup_cap·sale) − sale)
+    markup: float | None = None  # median suggested / sale
+    stock_total: float = 0.0
+    product_types: tuple = ()
+    max_variations: int = 0
+    max_photos: int = 0
+    any_verified: bool = False
+    plans: tuple = ()
+    photo_status: str = PHOTO_NONE
+    image_url: str | None = None
+    image_product_id: int | None = None
+    title_tokens: list = field(default_factory=list)
+    min_product_id: int | None = None
+    n_accounts: int = 0  # distinct supplier_id of the sellable listings
+    n_identities: int = 0  # distinct supplier identities (= accounts without supplier_groups)
+    representative: "Listing | None" = None  # the representative listing if sellable, else the oldest sellable one
+
+    @property
+    def eligible_listings(self) -> list[Listing]:
+        return [x for x in self.listings if x.eligible]
+
+    def finalize(self, cfg: Mapping | None = None, price_min_cop: float = 1000.0,
+                 margin_max_plausible: float = 0.90) -> "ValueFeatures":
+        """Compute the cluster-level values from the listings (sellable ones; all of them if none is sellable)."""
+        order = (cfg or RANKINGS[RANKING_V2])["order"]
+        cap = float(order["markup_cap"])
+        base = self.eligible_listings or self.listings
+        self.n_listings = len(self.eligible_listings)
+        sales = [x.sale_price for x in base if x.sale_price and x.sale_price >= price_min_cop]
+        suggs = [x.suggested_price for x in base if x.suggested_price and x.suggested_price >= price_min_cop]
+        self.sale_price = float(statistics.median(sales)) if sales else None
+        self.suggested_price = float(statistics.median(suggs)) if suggs else None
+        self.margin_rel = st.margin_est(((x.sale_price, x.suggested_price) for x in base),
+                                        min_price=price_min_cop, max_margin=margin_max_plausible)
+        raw, bounded, ratio = [], [], []
+        for x in base:
+            s, g = x.sale_price, x.suggested_price
+            if not s or not g or s < price_min_cop or g < price_min_cop:
+                continue
+            raw.append(max(0.0, g - s))
+            bounded.append(max(0.0, min(g, cap * s) - s))
+            ratio.append(g / s)
+        self.margin_abs = float(statistics.median(raw)) if raw else None
+        self.margin_bounded = float(statistics.median(bounded)) if bounded else None
+        self.markup = float(statistics.median(ratio)) if ratio else None
+        self.stock_total = float(sum(max(0.0, x.stock) for x in base))
+        self.product_types = tuple(sorted({x.product_type or "?" for x in base}))
+        self.max_variations = max((x.n_variations for x in base), default=0)
+        self.max_photos = max((x.n_photos for x in base), default=0)
+        self.any_verified = any(x.supplier_verified for x in base)
+        self.plans = tuple(sorted({x.supplier_plan or "?" for x in base}))
+        # photo: the representative first, then the others in product order
+        ordered = sorted(base, key=lambda x: (x.product_id != self.representative_product_id, x.product_id))
+        with_url = [x for x in ordered if x.image_url]
+        if any(x.photo_ok for x in with_url):
+            self.photo_status = PHOTO_OK
+        elif with_url and all(x.photo_failed for x in with_url):
+            self.photo_status = PHOTO_BROKEN
+        elif with_url:
+            self.photo_status = PHOTO_UNCHECKED
+        else:
+            self.photo_status = PHOTO_NONE
+        best = next((x for x in with_url if x.photo_ok), None) or next(
+            (x for x in with_url if not x.photo_failed), None)
+        self.image_url = best.image_url if best else None
+        self.image_product_id = best.product_id if best else None
+        self.title_tokens = informative_tokens(self.representative_title_core or self.canonical_title)
+        if len(self.title_tokens) < len(informative_tokens(self.canonical_title)):
+            # title_core drops colour/size/quantity words; the canonical title may keep a real word it dropped
+            self.title_tokens = informative_tokens(self.canonical_title)
+        self.min_product_id = min((x.product_id for x in base), default=None)
+        sellable = self.eligible_listings
+        self.n_accounts = len({x.supplier_id for x in sellable})
+        self.n_identities = len({x.supplier_id if x.identity is None else x.identity for x in sellable})
+        self.representative = next((x for x in ordered if x.product_id == self.representative_product_id), None) or (
+            ordered[0] if ordered else None)
+        return self
+
+
+# ── gate ─────────────────────────────────────────────────────────────────────
+def value_gate(f: ValueFeatures, cfg: Mapping) -> list[str]:
+    """Reasons (``GATE_REASONS`` order) that exclude ``f`` from the deliverable list; ``[]`` = passes."""
+    g = cfg["gate"]
+    out: list[str] = []
+    kinds = set(g["listing_kinds"])
+    if not f.eligible_listings or (f.representative_kind is not None and f.representative_kind not in kinds):
+        out.append(REASON_KIND)
+    if f.sale_price is None or f.sale_price < float(g["sale_price_min_cop"]):
+        out.append(REASON_PRICE)
+    if f.margin_rel is None:
+        out.append(REASON_MARGIN_UNKNOWN)
+    elif f.margin_rel < float(g["margin_rel_min"]):
+        out.append(REASON_MARGIN)
+    if g.get("require_stock") and f.stock_total <= 0:
+        out.append(REASON_STOCK)
+    if len(f.title_tokens) <= int(g["generic_title_max_tokens"]):
+        out.append(REASON_GENERIC)
+    if g.get("require_photo") and f.photo_status in (PHOTO_NONE, PHOTO_BROKEN):
+        out.append(REASON_PHOTO)
+    return out
+
+
+# ── order ────────────────────────────────────────────────────────────────────
+def lfdr_band(p_low: float | None, edges: Sequence[float]) -> int:
+    """``len(edges)`` for the safest band (lfdr ≤ edges[0]) … 1 for the last; 0 beyond the last edge / unknown."""
+    if p_low is None:
+        return 0
+    lfdr = 1.0 - float(p_low)
+    for i, e in enumerate(edges):
+        if lfdr <= float(e) + 1e-12:
+            return len(edges) - i
+    return 0
+
+
+def margin_bucket(margin: float | None, edges: Sequence[float]) -> int:
+    """Number of edges the bounded margin reaches (0 below the first edge, ``len(edges)`` at the cap)."""
+    if margin is None:
+        return 0
+    return sum(1 for e in edges if margin >= float(e))
+
+
+def established_signals(f: ValueFeatures, order: Mapping) -> dict[str, bool]:
+    return {
+        "variable": "VARIABLE" in f.product_types and f.max_variations >= int(order["min_variations"]),
+        "verified_supplier": bool(f.any_verified),
+        "photos": f.max_photos >= int(order["min_photos"]),
+        "stock": f.stock_total >= float(order["min_stock_units"]),
+    }
+
+
+def order_key(p_low: float | None, f: ValueFeatures, cfg: Mapping) -> tuple[float, dict]:
+    """(``winner_score_v2``, parts) — see the module docstring."""
+    order = cfg["order"]
+    edges = [float(e) for e in order["margin_edges_cop"]]
+    band = lfdr_band(p_low, order["lfdr_edges"])
+    bucket = margin_bucket(f.margin_bounded, edges)
+    signals = established_signals(f, order)
+    n_est = sum(signals.values())
+    cap = edges[-1]
+    frac = 0.0 if f.margin_bounded is None else min(max(f.margin_bounded, 0.0), cap) / cap
+    frac = min(frac, 0.999999)  # stays below the next established step
+    score = band + bucket / 10.0 + n_est / 100.0 + frac / 10**4
+    parts = {
+        "formula": "band + margin_bucket/10 + established/100 + margin_fraction/10^4",
+        "band": band, "lfdr": None if p_low is None else round(1.0 - float(p_low), 6),
+        "margin_bounded": None if f.margin_bounded is None else round(f.margin_bounded, 2),
+        "margin_bucket": bucket, "margin_fraction": round(frac, 6),
+        "established": n_est, "signals": signals,
+    }
+    return round(score, 9), parts
+
+
+# ── build-level ranking (pure) ───────────────────────────────────────────────
+@dataclass(frozen=True)
+class RankInput:
+    cluster_id: int
+    is_candidate: bool
+    p_low: float | None
+
+
+@dataclass
+class RankRow:
+    cluster_id: int
+    is_deliverable: bool
+    winner_score_v2: float | None
+    rank_v2: int | None
+    breakdown: dict
+
+
+def rank_build(inputs: Iterable[RankInput], features: Mapping[int, ValueFeatures], cfg: Mapping) -> list[RankRow]:
+    """Gate + order for every input row.
+
+    Non-candidates: ``is_deliverable = False`` and no score. Candidates: gate, ``winner_score_v2`` for all of them
+    (so an excluded candidate can still be inspected) and ``rank_v2`` = 1…M over the deliverable ones by
+    (−score, −p_low, oldest product_id, cluster_id).
+    """
+    rows: list[RankRow] = []
+    ranked: list[tuple[float, float, int, int, RankRow]] = []
+    for inp in inputs:
+        if not inp.is_candidate:
+            rows.append(RankRow(inp.cluster_id, False, None, None,
+                                {"version": cfg["version"], "candidate": False}))
+            continue
+        f = features.get(inp.cluster_id)
+        if f is None:  # no members loaded: nothing to deliver
+            rows.append(RankRow(inp.cluster_id, False, None, None,
+                                {"version": cfg["version"], "candidate": True,
+                                 "gate": {"passed": False, "failed": [REASON_KIND]}}))
+            continue
+        failed = value_gate(f, cfg)
+        score, parts = order_key(inp.p_low, f, cfg)
+        row = RankRow(inp.cluster_id, not failed, score, None, {
+            "version": cfg["version"], "candidate": True,
+            "gate": {"passed": not failed, "failed": failed, "values": gate_values(f)},
+            "order": parts,
+        })
+        rows.append(row)
+        if not failed:
+            ranked.append((-score, -(inp.p_low or 0.0), f.min_product_id or 0, inp.cluster_id, row))
+    ranked.sort(key=lambda t: t[:4])
+    prev_score = None
+    for i, (_neg, neg_p, pid, _cid, row) in enumerate(ranked, 1):
+        row.rank_v2 = i
+        if prev_score is not None and row.winner_score_v2 == prev_score:
+            row.breakdown["order"]["tie_break"] = {"by": "p_low desc, product_id asc", "p_low": round(-neg_p, 6),
+                                                   "product_id": pid}
+        prev_score = row.winner_score_v2
+    return rows
+
+
+def gate_values(f: ValueFeatures) -> dict:
+    """The values the gate looked at (for ``ranking_breakdown`` and the reports)."""
+    return {
+        "sale_price": None if f.sale_price is None else round(f.sale_price, 2),
+        "suggested_price": None if f.suggested_price is None else round(f.suggested_price, 2),
+        "margin_rel": None if f.margin_rel is None else round(f.margin_rel, 4),
+        "margin_abs": None if f.margin_abs is None else round(f.margin_abs, 2),
+        "markup": None if f.markup is None else round(f.markup, 3),
+        "stock_total": f.stock_total,
+        "title_tokens": f.title_tokens,
+        "photo_status": f.photo_status,
+        "image_url": f.image_url,
+        "representative_kind": f.representative_kind,
+        "product_types": list(f.product_types),
+        "max_variations": f.max_variations,
+        "max_photos": f.max_photos,
+        "supplier_verified": f.any_verified,
+        "n_listings": f.n_listings,
+    }
+
+
+# ── SQL ──────────────────────────────────────────────────────────────────────
+def _table_exists(name: str) -> bool:
+    with connection.cursor() as cur:
+        cur.execute("SELECT to_regclass(%s) IS NOT NULL", [name])
+        return bool(cur.fetchone()[0])
+
+
+def _rows(sql: str, params: list | None = None) -> list[tuple]:
+    with connection.cursor() as cur:
+        cur.execute(sql, params or [])
+        return cur.fetchall()
+
+
+def _f(x) -> float | None:
+    return None if x is None else float(x)
+
+
+_STOCK_SQL = r"""
+    (SELECT COALESCE(SUM(CASE WHEN (w->>'stock') ~ '^-?[0-9]+(\.[0-9]+)?$' THEN (w->>'stock')::numeric ELSE 0 END), 0)
+       FROM jsonb_array_elements(CASE WHEN jsonb_typeof(p.raw_data->'warehouse_product') = 'array'
+                                      THEN p.raw_data->'warehouse_product' ELSE '[]'::jsonb END) w)
+  + (SELECT COALESCE(SUM(CASE WHEN (v->>'stock') ~ '^-?[0-9]+(\.[0-9]+)?$' THEN (v->>'stock')::numeric ELSE 0 END), 0)
+       FROM jsonb_array_elements(CASE WHEN jsonb_typeof(p.raw_data->'variations') = 'array'
+                                      THEN p.raw_data->'variations' ELSE '[]'::jsonb END) v)
+"""
+
+
+def _main_url(url_image_s3: str | None, gallery) -> str | None:
+    raw = (url_image_s3 or "").strip()
+    if not raw and isinstance(gallery, list):
+        for g in gallery:
+            if isinstance(g, dict) and (g.get("urlS3") or g.get("url")):
+                raw = str(g.get("urlS3") or g.get("url")).strip()
+                break
+    return resolve_image_url(raw) if raw else None
+
+
+def load_value_features(build: str, cluster_ids: Sequence[int] | None = None, cfg: Mapping | None = None,
+                        *, price_min_cop: float = 1000.0, margin_max_plausible: float = 0.90,
+                        identity_version: str | None = "auto") -> dict[int, ValueFeatures]:
+    """``{cluster_id: ValueFeatures}`` for the PRODUCT clusters of ``build`` (only ``cluster_ids`` if given).
+
+    Read-only. Stock = ``warehouse_product[].stock`` + ``variations[].stock`` of ``raw_data`` (the rule of the v1
+    score); photos = ``product_images`` rows; photo validity from ``product_embeddings`` and ``image_hashes``;
+    identities from ``supplier_groups`` (``identity_version`` as in ``supplier_identity.resolve_version``; only to
+    report accounts vs identities, the gate and the order do not use them).
+    """
+    cfg = cfg or RANKINGS[RANKING_V2]
+    group_of = si.load_group_map(si.resolve_version(identity_version))
+    where_ids, params = "", [build]
+    if cluster_ids is not None:
+        where_ids = "AND c.cluster_id = ANY(%s)"
+        params.append(list(cluster_ids))
+    feats: dict[int, ValueFeatures] = {}
+    has_pc = _table_exists("product_concepts")
+    concept_sql = ("LEFT JOIN product_concepts pc ON pc.product_id = c.representative_product_id" if has_pc else "")
+    concept_cols = ("pc.product_id IS NOT NULL, pc.es_producto_vendible" if has_pc else "NULL, NULL")
+    for cid, title, rep, kind, core, has_c, sellable in _rows(
+        f"""SELECT c.cluster_id, c.canonical_title, c.representative_product_id, rp.listing_kind, rp.title_core,
+                   {concept_cols}
+            FROM clusters_v2 c LEFT JOIN products rp ON rp.product_id = c.representative_product_id
+            {concept_sql}
+            WHERE c.build_version = %s AND c.level = 'PRODUCT' {where_ids}""",
+        params,
+    ):
+        feats[int(cid)] = ValueFeatures(
+            cluster_id=int(cid), canonical_title=title,
+            representative_product_id=None if rep is None else int(rep), representative_kind=kind,
+            representative_title_core=core, has_concept=None if not has_pc else bool(has_c),
+            concept_sellable=None if sellable is None else bool(sellable))
+    has_pe = _table_exists("product_embeddings")
+    has_ih = _table_exists("image_hashes")
+    visual = ("EXISTS (SELECT 1 FROM product_embeddings e WHERE e.product_id = p.product_id "
+              "AND e.embedding_visual IS NOT NULL)" if has_pe else "FALSE")
+    hashes = ("LEFT JOIN (SELECT product_id, COUNT(*) FILTER (WHERE status = 'OK') AS ok, "
+              "COUNT(*) FILTER (WHERE status <> 'OK') AS bad FROM image_hashes GROUP BY product_id) h "
+              "ON h.product_id = p.product_id" if has_ih else "")
+    hash_cols = "COALESCE(h.ok, 0), COALESCE(h.bad, 0)" if has_ih else "0, 0"
+    # a photo that downloaded today (hash OK), the main one first: shown instead of a main URL that may be gone
+    ok_url = ("(SELECT i.url FROM product_images i JOIN image_hashes hh ON hh.image_id = i.id "
+              "WHERE i.product_id = p.product_id AND hh.status = 'OK' ORDER BY i.is_main DESC, i.position LIMIT 1)"
+              if has_ih else "NULL")
+    rows = _rows(
+        f"""SELECT m.cluster_id, p.product_id, p.supplier_id, p.is_active, p.listing_kind, p.sale_price,
+                   p.suggested_price, p.product_type,
+                   CASE WHEN jsonb_typeof(p.raw_data->'variations') = 'array'
+                        THEN jsonb_array_length(p.raw_data->'variations') ELSE 0 END,
+                   {_STOCK_SQL},
+                   COALESCE(pi.n, 0), p.url_image_s3, p.raw_data->'gallery', {visual}, {hash_cols},
+                   COALESCE(s.user_verified, FALSE), s.plan_name, p.title, p.hygiene_version, {ok_url}
+            FROM cluster_membership_v2 m
+            JOIN clusters_v2 c ON c.cluster_id = m.cluster_id
+            JOIN products p ON p.product_id = m.product_id
+            LEFT JOIN suppliers s ON s.supplier_id = p.supplier_id
+            LEFT JOIN (SELECT product_id, COUNT(*) AS n FROM product_images GROUP BY product_id) pi
+                   ON pi.product_id = p.product_id
+            {hashes}
+            WHERE c.build_version = %s AND c.level = 'PRODUCT' AND m.level = 'PRODUCT' {where_ids}
+            ORDER BY m.cluster_id, p.product_id""",
+        params,
+    )
+    for (cid, pid, sup, active, kind, sale, sugg, ptype, nvar, stock, nimg, url, gallery, vis, h_ok, h_bad,
+         verified, plan, ptitle, hyg, good_url) in rows:
+        f = feats.get(int(cid))
+        if f is None:
+            continue
+        image = resolve_image_url(good_url) if good_url else _main_url(url, gallery)
+        f.listings.append(Listing(
+            product_id=int(pid), supplier_id=None if sup is None else int(sup), is_active=bool(active),
+            listing_kind=kind, sale_price=_f(sale), suggested_price=_f(sugg), product_type=ptype,
+            n_variations=int(nvar or 0), stock=float(stock or 0), n_photos=max(int(nimg or 0), 1 if image else 0),
+            # today's downloads (image_hashes) outrank an old visual embedding: 2 of the first 100 deliverables of
+            # cv2.3 had an embedding but http_403 on every image (H-266)
+            image_url=image, photo_ok=int(h_ok or 0) > 0 or (bool(vis) and int(h_bad or 0) == 0),
+            photo_failed=int(h_ok or 0) == 0 and int(h_bad or 0) > 0,
+            supplier_verified=bool(verified), supplier_plan=plan, title=ptitle,
+            identity=si.identity_of(group_of, sup), hygiene_version=hyg))
+    for f in feats.values():
+        f.finalize(cfg, price_min_cop=price_min_cop, margin_max_plausible=margin_max_plausible)
+    return feats
+
+
+# ── persistence (only the ranking-v2 columns) ────────────────────────────────
+RANKING_FIELDS = ["is_deliverable", "winner_score_v2", "rank_v2", "ranking_version", "ranking_breakdown"]
+
+
+def persist_ranking(build: str, rows: Sequence[RankRow], version: str, *, batch_size: int = 1000) -> dict:
+    """Write ``RANKING_FIELDS`` of the build's ``WinnerV2`` rows; nothing else (not even ``updated_at``)."""
+    from saturation_engine.models import WinnerV2
+
+    by_cluster = {r.cluster_id: r for r in rows}
+    with transaction.atomic():
+        objs = list(WinnerV2.objects.filter(cluster__build_version=build, cluster_id__in=list(by_cluster))
+                    .only("id", "cluster_id", *RANKING_FIELDS))
+        for w in objs:
+            r = by_cluster[w.cluster_id]
+            w.is_deliverable = r.is_deliverable
+            w.winner_score_v2 = r.winner_score_v2
+            w.rank_v2 = r.rank_v2
+            w.ranking_version = version
+            w.ranking_breakdown = r.breakdown
+        WinnerV2.objects.bulk_update(objs, RANKING_FIELDS, batch_size=batch_size)
+    return {"updated": len(objs), "deliverable": sum(1 for r in rows if r.is_deliverable),
+            "missing_rows": len(by_cluster) - len(objs)}
+
+
+def clear_ranking(build: str) -> int:
+    """NULL the ranking columns of a build (a ranking-v1 rescore invalidates them)."""
+    from saturation_engine.models import WinnerV2
+
+    return WinnerV2.objects.filter(build_version=build).exclude(ranking_version=None).update(
+        **{f: None for f in RANKING_FIELDS})
+

@@ -47,6 +47,9 @@ class WinnerMiniSerializer(serializers.Serializer):
     s_upper90 = serializers.FloatField(allow_null=True)
     rank = serializers.IntegerField(allow_null=True)
     is_candidate = serializers.BooleanField()
+    # ranking-v2 (D-230; NULL = the build was not ranked with ranking-v2)
+    is_deliverable = serializers.BooleanField(allow_null=True, required=False)
+    rank_v2 = serializers.IntegerField(allow_null=True, required=False)
 
 
 class WinnerDetailSerializer(WinnerMiniSerializer):
@@ -54,6 +57,8 @@ class WinnerDetailSerializer(WinnerMiniSerializer):
     n_accounts = serializers.IntegerField(allow_null=True, required=False)
     margin_est = serializers.FloatField(allow_null=True)
     breakdown = serializers.DictField()
+    # ranking-v2: {version, is_deliverable, winner_score_v2, rank_v2, breakdown (gate + order)}; None if not ranked
+    ranking = serializers.DictField(allow_null=True, required=False)
     verification_log = serializers.ListField(child=serializers.JSONField())
     build_version = serializers.CharField()
 
@@ -103,6 +108,12 @@ class WinnerCardSerializer(serializers.Serializer):
     winner_score = serializers.FloatField()
     rank = serializers.IntegerField(allow_null=True)
     is_candidate = serializers.BooleanField()
+    # ranking-v2 (D-230): value gate and order; all NULL when the build was not ranked with ranking-v2
+    is_deliverable = serializers.BooleanField(allow_null=True)
+    winner_score_v2 = serializers.FloatField(allow_null=True)
+    rank_v2 = serializers.IntegerField(allow_null=True)
+    ranking_version = serializers.CharField(allow_null=True)
+    gate_failed = serializers.ListField(child=serializers.CharField())  # rules of the value gate that excluded it
     dominio_uso = serializers.CharField(allow_null=True)
     concept_key = serializers.CharField(allow_null=True)
     concept_name = serializers.CharField(allow_null=True)

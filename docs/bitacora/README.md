@@ -54,7 +54,8 @@ estaban en D-012 (H-145).
 | agente-cdn † (URLs de imagen con el dominio de relleno del loader; IDs cedidos del rango del orquestador-día) | H-216 | D-184 | [evidencia](../evidencia/2026-09-25-image-cdn.md) |
 | agente-calibracion (calibración con las 600 etiquetas CLAUDE: precisión por regla, `ps2`, `bands-v2`, proveedores duplicados) † | H-240…H-249 | D-210…D-219 | [evidencia](../evidencia/2026-09-25-calibracion-etiquetas.md) |
 | agente-proveedores (identidad de proveedor `sg-v1` materializada, conteo de identidades en clústeres y ganadores, `bands-v2vt`) † | H-250…H-259 | D-220…D-229 | [supplier-identity.md](../supplier-identity.md), [evidencia](../evidencia/2026-09-25-supplier-identity.md) |
-| **libres** | **H-155…H-159, H-177…H-179, H-260 en adelante** | **D-090…D-099, D-135…D-139, D-166…D-169, D-230 en adelante** | — |
+| agente-ranking (compuerta de valor `ranking-v2`, `is_deliverable`/`rank_v2`, exportación para el tester) † | H-260…H-269 | D-230…D-239 | [winners-v2.md §12](../winners-v2.md), [evidencia](../evidencia/2026-09-25-ranking-v2.md) |
+| **libres** | **H-155…H-159, H-177…H-179, H-270 en adelante** | **D-090…D-099, D-135…D-139, D-166…D-169, D-240 en adelante** | — |
 
 Una sesión nueva pide un rango libre al orquestador (o al dueño) y lo anota en esta tabla **antes** de escribir
 el primer ID. Si dos entradas comparten ID por error (ya pasó con H-003, ver H-146), no se renumera la antigua: se

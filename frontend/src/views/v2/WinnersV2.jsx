@@ -17,6 +17,7 @@ const ORDERINGS = [
   ['rank', 'Rank'],
   ['suppliers', 'Menos proveedores'],
   ['margin', 'Margen'],
+  ['rank_v2', 'Ranking v2 (valor)'],
 ]
 
 function WinnerCard({ w, onOpen }) {
@@ -43,6 +44,16 @@ function WinnerCard({ w, onOpen }) {
             {verified != null && verified !== w.n_suppliers && <b className="v2-warn" title="proveedores tras la verificación"> → {fmtN(verified)}</b>}
           </span>
           {showStatus(w, w.n_suppliers) && <StatusBadge status={w.verification_status} basis={w.verification_basis} />}
+          {w.is_deliverable && (
+            <span className="chip" title="Pasa la compuerta de valor de ranking-v2 (precio, margen, stock, título, foto)">
+              entregable{w.rank_v2 != null ? ` · v2 #${fmtN(w.rank_v2)}` : ''}
+            </span>
+          )}
+          {w.is_candidate && w.is_deliverable === false && (w.gate_failed || []).length > 0 && (
+            <span className="chip v2-muted" title="Reglas de la compuerta de valor (ranking-v2) que lo excluyen">
+              excluido: {w.gate_failed.join(', ')}
+            </span>
+          )}
         </div>
         <PBar p={w.p_low_saturation} upper={w.s_upper90} />
         <div className="meta">
@@ -68,6 +79,7 @@ export default function WinnersV2() {
   const [dominio, setDominio] = useState('')
   const [ordering, setOrdering] = useState('score')
   const [candidate, setCandidate] = useState(true) // default: winners = candidates only (H-151)
+  const [deliverable, setDeliverable] = useState(false) // ranking-v2 value gate (D-230)
   const [page, setPage] = useState(1)
   const [data, setData] = useState(null)
   const [err, setErr] = useState(null)
@@ -76,18 +88,18 @@ export default function WinnersV2() {
   const dq = useDebounced(q)
 
   useEffect(() => { fetchOverviewV2().then(setOv).catch(() => setOv(null)) }, [])
-  useEffect(() => { setPage(1) }, [dq, status, basis, tier, dominio, ordering, candidate])
+  useEffect(() => { setPage(1) }, [dq, status, basis, tier, dominio, ordering, candidate, deliverable])
   useEffect(() => {
     // Cancel the previous request: a slower answer (or the 404 of page N with new filters, before the
     // page resets to 1) must not overwrite the newer one (H-195).
     const ctrl = new AbortController()
     setLoading(true)
-    fetchWinnersV2({ q: dq, status, basis, tier, dominio, ordering, candidate, page }, { signal: ctrl.signal })
+    fetchWinnersV2({ q: dq, status, basis, tier, dominio, ordering, candidate, deliverable, page }, { signal: ctrl.signal })
       .then((d) => { if (!ctrl.signal.aborted) { setData(d); setErr(null) } })
       .catch((e) => { if (!ctrl.signal.aborted && e?.name !== 'AbortError') setErr(String(e)) })
       .finally(() => { if (!ctrl.signal.aborted) setLoading(false) })
     return () => ctrl.abort()
-  }, [dq, status, basis, tier, dominio, ordering, candidate, page])
+  }, [dq, status, basis, tier, dominio, ordering, candidate, deliverable, page])
 
   const byStatus = (candidate ? ov?.winners?.candidates_by_status : ov?.winners?.by_status) || {}
   const noun = candidate ? ['ganador', 'ganadores'] : ['clúster', 'clústeres']
@@ -134,6 +146,9 @@ export default function WinnersV2() {
         </select>
         <label className="v2-check" title="Por defecto solo se listan los ganadores candidatos">
           <input type="checkbox" checked={!candidate} onChange={(e) => setCandidate(!e.target.checked)} />ver todos los clústeres</label>
+        <label className="v2-check" title="Solo los candidatos que pasan la compuerta de valor de ranking-v2, en orden rank_v2 (vacío si el build no se ordenó con ranking-v2)">
+          <input type="checkbox" checked={deliverable}
+            onChange={(e) => { setDeliverable(e.target.checked); if (e.target.checked) setOrdering('rank_v2') }} />entregables</label>
         <span className="nav-spacer" />
         {data && <span className="count-pill"><Trophy size={13} style={{ verticalAlign: '-2px' }} /> <b>{fmtN(data.count)}</b> {data.count === 1 ? noun[0] : noun[1]} · build <b>{data.build_version || '—'}</b></span>}
       </div>

@@ -1304,3 +1304,70 @@ Formato: **ID · Fecha · Título** → Contexto / Opciones / Decisión / Eviden
   de hoy conviene `--only-missing` y, después, `--retry-errors` (los 9,004 errores de DNS de hoy).
 - **Estado:** implementada en `fix/image-cdn-placeholder` (agente-cdn), pendiente de fusión por el orquestador.
   Evidencia: `docs/evidencia/2026-09-25-image-cdn.md`.
+
+<!-- agente-ranking: D-230 … D-235 (compuerta de valor ranking-v2, orden rank_v2, API/UI, exportación para el tester; rama feat/ranking-v2). Evidencia: docs/evidencia/2026-09-25-ranking-v2.md -->
+
+## D-230 · 2026-09-25 · ranking-v2 como capa aparte: columnas nuevas, `--ranking` y `--ranking-only`; v1 intacto
+- **Contexto:** H-214, H-260: la lista de ganadores está dominada por artículos triviales; hay que cambiarlo sin tocar
+  la definición de saturación ni los builds ya publicados.
+- **Decisión:** migración `0024_winner_ranking_v2` con `winners_v2.is_deliverable`, `winner_score_v2`, `rank_v2`,
+  `ranking_version` y `ranking_breakdown` (nulas) e índice parcial `(build_version, rank_v2) WHERE is_deliverable`.
+  `RANKINGS` en `services/winners_v2/ranking.py`: `ranking-v1` (el comportamiento actual, defecto) y `ranking-v2`.
+  `score_winners_v2 --ranking ranking-v2` puntúa como siempre y además escribe las cinco columnas; con `ranking-v1` una
+  repuntuación las deja en `NULL` (describirían otra puntuación). `--ranking-only` no repuntúa: lee `is_candidate` y
+  `p_low_saturation` guardados y escribe solo las cinco columnas (ni `updated_at`). La explicación de la compuerta va en
+  `ranking_breakdown` y no en `breakdown`, para no reescribir el `breakdown` de un build publicado.
+- **Alternativas descartadas:** cambiar `winner_score` (rompe la reproducibilidad de los builds anteriores y mezcla
+  saturación con valor); guardar la compuerta en `breakdown` (obliga a reescribir una columna v1).
+- **Evidencia:** huella md5 de las columnas v1 de `cv2.3` idéntica antes y después ([evidencia §3](../evidencia/2026-09-25-ranking-v2.md));
+  `tests/test_winners_v2_ranking.py::test_ranking_only_touches_only_the_new_columns`.
+- **Estado:** propuesta (implementada en `feat/ranking-v2`; migración aplicada en `mse_dev`; columnas escritas solo en `cv2.3`).
+
+## D-231 · 2026-09-25 · Compuerta de valor: `PRODUCT`, precio ≥ 17,000, margen ≥ 0.20 con sugerido plausible, stock > 0, foto válida
+- **Decisión:** un candidato es entregable si ninguna regla lo excluye y se guardan todas las que fallan:
+  listado representativo `PRODUCT`; precio del proveedor (mediana de los listados vendibles) ≥ 17,000 COP (p20 de los
+  candidatos de `cv2.3`); margen relativo (`margin_est`) ≥ 0.20 (= sugerido 1.25 × venta, p25 del catálogo) y, si no hay
+  sugerido plausible, `margen_desconocido`; stock total > 0; título con ≥ 2 palabras informativas (D-232); alguna foto
+  resoluble cuyas descargas de hoy no fallaron todas (H-266).
+- **Evidencia:** H-261, H-262, H-266; sensibilidad en el [informe §4.1](../evidencia/ranking-v2/informe-cv2.3.md).
+- **Estado:** propuesta.
+
+## D-232 · 2026-09-25 · Título genérico = ≤ 1 palabra informativa (el encargo decía ≤ 2)
+- **Contexto:** H-262. Con ≤ 2 salen 1,551 entregables más, en su mayoría productos concretos; los triviales de dos
+  palabras ya los excluye el precio.
+- **Decisión:** `generic_title_max_tokens = 1`, configurable. Palabra informativa: ≥ 3 caracteres, ≥ 2 letras, fuera de
+  `ranking.UNINFORMATIVE` (palabras funcionales, unidades, marketing), sin repetir.
+- **Estado:** propuesta; el orquestador puede volver a 2 cambiando un número.
+
+## D-233 · 2026-09-25 · Orden `winner_score_v2` lexicográfico: banda de riesgo > margen acotado > señales > margen
+- **Decisión:** `winner_score_v2 = banda + cubeta_margen/10 + señales/100 + fracción_margen/10⁴`;
+  banda 5…1 = lfdr ≤ 0.01/0.02/0.05/0.10/0.20; margen acotado = mediana de `min(sugerido, 3.2 × venta) − venta` (3.2 = p95
+  del catálogo) en cubetas que se duplican de 5,000 a 80,000 COP (80,000 = p95 de los candidatos, tope); señales de
+  producto establecido (VARIABLE con ≥ 2 variaciones, `user_verified`, ≥ 3 fotos, stock ≥ 100 = mediana); fracción del
+  margen dentro del tope. `rank_v2` = 1…M entre los entregables; empates por P(S ≤ 2) y el `product_id` más antiguo
+  (solo desempate, registrado en `ranking_breakdown.order.tie_break`). El plan del proveedor no se usa (H-263).
+- **Por qué sin pesos:** cada nivel solo cuenta cuando los anteriores empatan y los cortes salen de percentiles medidos;
+  no hay constantes que ajustar a ojo. La saturación va primero porque es la regla del dueño.
+- **Evidencia:** H-260, H-263, H-267; [winners-v2 §12.3](../winners-v2.md).
+- **Estado:** propuesta.
+
+## D-234 · 2026-09-25 · Contrato de API y UI de ranking-v2
+- **Decisión:** `/api/v2/winners/?deliverable=1|0` (otro valor → 400) y `ordering=rank_v2|score_v2` (nulos al final);
+  tarjetas con `is_deliverable`, `winner_score_v2`, `rank_v2`, `ranking_version`, `gate_failed`; `meta.ranking_version`;
+  `winner_detail.ranking` = `{version, is_deliverable, winner_score_v2, rank_v2, breakdown}`; `winner` mini con
+  `is_deliverable` y `rank_v2`. UI: casilla «entregables» (cambia al orden `rank_v2`), orden «Ranking v2 (valor)», chips
+  «entregable · v2 #N» y «excluido: <reglas>».
+- **Evidencia:** `tests/test_api_v2.py::WinnersV2Tests::test_ranking_v2_fields_filter_and_ordering`; `vite build` y `npm test`.
+- **Estado:** propuesta (implementada).
+
+## D-235 · 2026-09-25 · Exportación para el dropshipper tester
+- **Decisión:** `scripts/export_winners_for_tester.py --build <b> --top N [--deliverable-only] --out <dir>` escribe
+  `ganadores.csv` (UTF-8 con BOM), `ganadores.md` y `hoja-de-etiquetado.md` (10 instrucciones: `ganador` / `no ganador`
+  / `duda` + por qué). Con `--deliverable-only`, los entregables por `rank_v2`; sin él, todos los candidatos por
+  `winner_score_v2`, con los excluidos marcados (grupo de control). Si el build no tiene las columnas escritas, se calculan
+  en memoria y el encabezado lo dice. Sin datos personales de terceros: solo el título (con correos y series de ≥ 7
+  dígitos enmascarados), precios, conteos de proveedores y cuentas, foto y enlace a Dropi
+  (`https://app.dropi.co/dashboard/product-details/<product_id>/<slug>`).
+- **Evidencia:** [tester/cv2.3/](../evidencia/tester/cv2.3/ganadores.md) (prueba; `cv2.3` no se entrega, H-214); 100/100 fotos
+  con `HEAD` 200.
+- **Estado:** propuesta (implementada).
