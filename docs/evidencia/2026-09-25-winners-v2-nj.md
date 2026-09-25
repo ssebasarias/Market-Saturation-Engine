@@ -1,8 +1,8 @@
 # Evidencia — Ganadores v2 (build `cv2.1-nj`)
 
-- Generado: 2026-09-25 01:34 (hora local) por `py scripts/winners_report.py --build cv2.1-nj --out docs/evidencia/2026-09-25-winners-v2-nj.md`. Agente: `agente-ganadores`, rama `feat/winners-v2`.
+- Generado: 2026-09-25 01:55 (hora local) por `py scripts/winners_report.py --build cv2.1-nj --out docs/evidencia/2026-09-25-winners-v2-nj.md`. Agente: `agente-ganadores`, rama `feat/winners-v2`.
 - Modelo y fórmulas: [`docs/winners-v2.md`](../winners-v2.md); decisiones D-070…D-079 y hallazgos H-070…H-079 en `docs/bitacora/`.
-- **Procedencia de las cifras:** las secciones 0–8 son la salida literal de este script (SQL sobre `mse_dev` + el modelo de `saturation_engine/services/winners_v2`). Nada está escrito a mano.
+- **Procedencia de las cifras:** las secciones 0–9 (y 10, si existe) son la salida literal de este script (SQL sobre `mse_dev` + el modelo de `saturation_engine/services/winners_v2`). Nada está escrito a mano; la sección final («Lectura») sí, desde `docs/evidencia/winners-v2-notas-nj.md`.
 
 ## 0. Corrida
 
@@ -13,12 +13,13 @@
 | con 1–2 proveedores (regla ingenua) | 20,824 |
 | elegibles (1–2 prov., no REJECTED, listados suficientes) | 20,786 |
 | candidatos v2 (α = 0.1, π = 1.0) | 13,742 |
-| FDR bayesiana esperada del conjunto | 0.0365 |
+| FDR bayesiana esperada del conjunto | 0.0364 |
 | estados | PENDING 13,218, UNVERIFIED 3,617, VERIFIED 4,635 |
 | fuente de pares | pair_decisions (cv2.1-nj) |
 | λ (intrusos por clúster) | 0.0213 |
-| `winners_v2` persistidos para el build | 21,470 filas, 14,226 candidatos (NO coincide: re-ejecutar score_winners_v2) |
-| tiempo carga / puntuación | 29.3 s / 9.6 s |
+| `winners_v2` persistidos para el build | 21,470 filas, 13,742 candidatos (coincide) |
+| tiempo carga / puntuación | 26.6 s / 8.6 s |
+| parámetros `q` | q fijada a la de la corrida persistida de `score_winners_v2` |
 
 ## 1. Prior empírico-Bayes de S (número real de proveedores)
 
@@ -78,7 +79,7 @@ Probabilidad `q` de que una unidad pendiente sea un duplicado real (media poster
 | unidad pendiente | prior | juzgados SAME / DIFFERENT | q |
 |---|---|---|---|
 | gris sin juzgar, fused < 0.75 | Beta(2.0, 18.0) | 1 / 28 | 0.0612 |
-| gris sin juzgar, fused ≥ 0.75 | Beta(2.0, 18.0) | 17 / 119 | 0.1218 |
+| gris sin juzgar, fused ≥ 0.75 | Beta(2.0, 18.0) | 28 / 199 | 0.1215 |
 | aceptado por reglas pero sin fusionar | Beta(5.0, 5.0) | 23 / 22 | 0.5091 |
 | juzgado SAME pero sin fusionar | precisión del juez | — | 0.9000 |
 
@@ -119,10 +120,10 @@ Pares juzgados usados para estimar `q` (tasa de SAME/VARIANT por banda previa al
 | GRAY | < 0.6 | 4 | 0 | 0.000 |
 | GRAY | 0.6–0.7 | 12 | 0 | 0.000 |
 | GRAY | 0.7–0.75 | 13 | 1 | 0.077 |
-| GRAY | 0.75–0.8 | 24 | 5 | 0.208 |
-| GRAY | 0.8–0.85 | 25 | 1 | 0.040 |
-| GRAY | 0.85–0.9 | 31 | 2 | 0.065 |
-| GRAY | ≥ 0.9 | 56 | 9 | 0.161 |
+| GRAY | 0.75–0.8 | 29 | 5 | 0.172 |
+| GRAY | 0.8–0.85 | 38 | 1 | 0.026 |
+| GRAY | 0.85–0.9 | 46 | 3 | 0.065 |
+| GRAY | ≥ 0.9 | 111 | 18 | 0.162 |
 | REJECT | 0.6–0.7 | 1 | 0 | 0.000 |
 | REJECT | 0.7–0.75 | 1 | 0 | 0.000 |
 
@@ -132,22 +133,22 @@ Pares juzgados usados para estimar `q` (tasa de SAME/VARIANT por banda previa al
 
 | k | intervalo | clústeres (p_low) | clústeres (p_low_lb) |
 |---|---|---|---|
-| 1 | [0, 0.1) | 588 | 2,003 |
-| 1 | [0.1, 0.5) | 2,356 | 2,637 |
-| 1 | [0.5, 0.8) | 2,340 | 2,755 |
+| 1 | [0, 0.1) | 584 | 2,002 |
+| 1 | [0.1, 0.5) | 2,356 | 2,603 |
+| 1 | [0.5, 0.8) | 2,344 | 2,790 |
 | 1 | [0.8, 0.9) | 1,725 | 1,356 |
 | 1 | [0.9, 0.95) | 1,471 | 495 |
 | 1 | [0.95, 0.99) | 4,679 | 5,120 |
 | 1 | [0.99, 1] | 5,730 | 4,523 |
-| 2 | [0, 0.1) | 889 | 1,252 |
-| 2 | [0.1, 0.5) | 597 | 417 |
+| 2 | [0, 0.1) | 886 | 1,251 |
+| 2 | [0.1, 0.5) | 600 | 418 |
 | 2 | [0.5, 0.8) | 278 | 177 |
 | 2 | [0.8, 0.9) | 82 | 89 |
 | 2 | [0.9, 0.95) | 89 | 0 |
 | 2 | [0.95, 0.99) | 0 | 0 |
 | 2 | [0.99, 1] | 0 | 0 |
 
-Clústeres con ≥ 3 proveedores: 646; su `p_low` máximo es 0.1366 (solo puede venir de intrusos, λ).
+Clústeres con ≥ 3 proveedores: 646; su `p_low` máximo es 0.1367 (solo puede venir de intrusos, λ).
 
 ## 5. Candidatos por nivel de FDR bayesiana
 
@@ -156,11 +157,11 @@ Elegibles: 1–2 proveedores, ≥ `min_listings` listados vendibles, precio plau
 | α | tope local | candidatos | FDR esperada del conjunto | p_low mínimo | con 1 proveedor | con 2 proveedores | estado |
 |---|---|---|---|---|---|---|---|
 | 0.05 | 2·α | 11,937 | 0.0201 | 0.9005 | 11,848 | 89 | PENDING 3,762, UNVERIFIED 3,573, VERIFIED 4,602 |
-| 0.05 | sin tope (FDR pura) | 14,720 | 0.0500 | 0.7204 | 14,459 | 261 | PENDING 6,528, UNVERIFIED 3,590, VERIFIED 4,602 |
-| 0.1 | 2·α | 13,742 | 0.0365 | 0.8002 | 13,571 | 171 | PENDING 5,566, UNVERIFIED 3,574, VERIFIED 4,602 |
-| 0.1 | sin tope (FDR pura) | 16,974 | 0.1000 | 0.4163 | 16,439 | 535 | PENDING 8,753, UNVERIFIED 3,606, VERIFIED 4,615 |
-| 0.2 | 2·α | 15,692 | 0.0678 | 0.6005 | 15,326 | 366 | PENDING 7,495, UNVERIFIED 3,595, VERIFIED 4,602 |
-| 0.2 | sin tope (FDR pura) | 19,880 | 0.2000 | 0.0437 | 18,603 | 1,277 | PENDING 11,655, UNVERIFIED 3,608, VERIFIED 4,617 |
+| 0.05 | sin tope (FDR pura) | 14,724 | 0.0500 | 0.7204 | 14,461 | 263 | PENDING 6,530, UNVERIFIED 3,592, VERIFIED 4,602 |
+| 0.1 | 2·α | 13,742 | 0.0364 | 0.8004 | 13,571 | 171 | PENDING 5,566, UNVERIFIED 3,574, VERIFIED 4,602 |
+| 0.1 | sin tope (FDR pura) | 16,978 | 0.1000 | 0.4163 | 16,442 | 536 | PENDING 8,757, UNVERIFIED 3,606, VERIFIED 4,615 |
+| 0.2 | 2·α | 15,694 | 0.0677 | 0.6001 | 15,328 | 366 | PENDING 7,497, UNVERIFIED 3,595, VERIFIED 4,602 |
+| 0.2 | sin tope (FDR pura) | 19,883 | 0.2000 | 0.0436 | 18,605 | 1,278 | PENDING 11,658, UNVERIFIED 3,608, VERIFIED 4,617 |
 
 ## 6. Top-50 ganadores v2 (α = 0.1)
 
@@ -237,23 +238,23 @@ Motivo del descarte (atribución contrafactual al mismo corte de `p_low`: ¿pasa
 
 Los más «seguros» sin los pares pendientes (mayor `p_low` si se ignoraran). Se muestran hasta 3 unidades pendientes por clúster: miembro ↔ listado de otro proveedor.
 
-**Clúster 34098 — cuencos plegables para mascotas 350 ml** · 1 proveedor(es) · p_low 0.4603 (sin pendientes: 0.9995) · PENDING · 17 unidades pendientes · motivo: pares sin resolver con un clúster de ≥ 2 proveedores (posible fragmento)
+**Clúster 34098 — cuencos plegables para mascotas 350 ml** · 1 proveedor(es) · p_low 0.4609 (sin pendientes: 0.9995) · PENDING · 17 unidades pendientes · motivo: pares sin resolver con un clúster de ≥ 2 proveedores (posible fragmento)
 
 | miembro | proveedor | candidato | proveedor | precio | visual_cos | title_cos | banda | tipo | prov. nuevos | q |
 |---|---|---|---|---|---|---|---|---|---|---|
-| #1207710 cuencos plegables para mascotas 350 ML | Acuna | #79820 Bebedero Agua Portatil Mascotas PET0015 | Cómpralo En Casa | 13,680 | 0.857 | 0.663 | GRAY | gray_pending | 4 | 0.122 |
+| #1207710 cuencos plegables para mascotas 350 ML | Acuna | #79820 Bebedero Agua Portatil Mascotas PET0015 | Cómpralo En Casa | 13,680 | 0.857 | 0.663 | GRAY | gray_pending | 4 | 0.121 |
 | #1207710 cuencos plegables para mascotas 350 ML | Acuna | #763682 Tapas Silicona Ollas Recipientes 6U H163 | HCO HERRAMIENTAS Y HOGAR | 9,000 | 0.786 | 0.295 | GRAY | gray_pending | 3 | 0.061 |
 | #1207710 cuencos plegables para mascotas 350 ML | Acuna | #86346 Termo Bebedero Agua Portátil Aqua Dog | 5935 | 14,300 | 0.849 | 0.490 | GRAY | gray_pending | 1 | 0.061 |
 
-**Clúster 40463 — shilajit original con invima** · 1 proveedor(es) · p_low 0.4066 (sin pendientes: 0.9995) · PENDING · 15 unidades pendientes · motivo: pares sin resolver con un clúster de ≥ 2 proveedores (posible fragmento)
+**Clúster 40463 — shilajit original con invima** · 1 proveedor(es) · p_low 0.4078 (sin pendientes: 0.9995) · PENDING · 15 unidades pendientes · motivo: pares sin resolver con un clúster de ≥ 2 proveedores (posible fragmento)
 
 | miembro | proveedor | candidato | proveedor | precio | visual_cos | title_cos | banda | tipo | prov. nuevos | q |
 |---|---|---|---|---|---|---|---|---|---|---|
-| #1876926 Shilajit Original con Invima | Rossy cosmetics | #1214314 Shilajit Original Con Invima Promo X2und | Sex Love Potion | 65,000 | 0.880 | 0.829 | GRAY | gray_pending | 1 | 0.122 |
-| #1876926 Shilajit Original con Invima | Rossy cosmetics | #1664280 Combo Shilajit x2 | Resveratrol Colombia | 50,000 | 0.880 | 0.779 | GRAY | gray_pending | 2 | 0.122 |
-| #1876926 Shilajit Original con Invima | Rossy cosmetics | #1316141 Shilajit Softgels X 30 | Distribuidora Suple UP | 30,000 | 0.856 | 0.635 | GRAY | gray_pending | 2 | 0.122 |
+| #1876926 Shilajit Original con Invima | Rossy cosmetics | #1214314 Shilajit Original Con Invima Promo X2und | Sex Love Potion | 65,000 | 0.880 | 0.829 | GRAY | gray_pending | 1 | 0.121 |
+| #1876926 Shilajit Original con Invima | Rossy cosmetics | #1664280 Combo Shilajit x2 | Resveratrol Colombia | 50,000 | 0.880 | 0.779 | GRAY | gray_pending | 2 | 0.121 |
+| #1876926 Shilajit Original con Invima | Rossy cosmetics | #1316141 Shilajit Softgels X 30 | Distribuidora Suple UP | 30,000 | 0.856 | 0.635 | GRAY | gray_pending | 2 | 0.121 |
 
-**Clúster 35269 — rejilla sifon lavaplatos en silicona** · 1 proveedor(es) · p_low 0.7402 (sin pendientes: 0.9995) · PENDING · 8 unidades pendientes · motivo: pares sin resolver con un clúster de ≥ 2 proveedores (posible fragmento)
+**Clúster 35269 — rejilla sifon lavaplatos en silicona** · 1 proveedor(es) · p_low 0.7406 (sin pendientes: 0.9995) · PENDING · 8 unidades pendientes · motivo: pares sin resolver con un clúster de ≥ 2 proveedores (posible fragmento)
 
 | miembro | proveedor | candidato | proveedor | precio | visual_cos | title_cos | banda | tipo | prov. nuevos | q |
 |---|---|---|---|---|---|---|---|---|---|---|
@@ -261,12 +262,12 @@ Los más «seguros» sin los pares pendientes (mayor `p_low` si se ignoraran). S
 | #1462064 Rejilla Sifon Lavaplatos En Silicona | INOTEK | #209912 Filtro Atrapa Pelusa Para Lavadora | 8705 | 9,100 | 0.799 | 0.425 | GRAY | gray_pending | 2 | 0.061 |
 | #1462064 Rejilla Sifon Lavaplatos En Silicona | INOTEK | #783326 Recogedor De Desechos Para Lava Loza | CELUCLOCK | 8,000 | 0.797 | 0.548 | GRAY | gray_pending | 1 | 0.061 |
 
-**Clúster 30138 — soporte de pared korintio para bicicleta** · 1 proveedor(es) · p_low 0.4698 (sin pendientes: 0.9995) · PENDING · 2 unidades pendientes · motivo: pares sin resolver con un clúster de ≥ 2 proveedores (posible fragmento)
+**Clúster 30138 — soporte de pared korintio para bicicleta** · 1 proveedor(es) · p_low 0.4700 (sin pendientes: 0.9995) · PENDING · 2 unidades pendientes · motivo: pares sin resolver con un clúster de ≥ 2 proveedores (posible fragmento)
 
 | miembro | proveedor | candidato | proveedor | precio | visual_cos | title_cos | banda | tipo | prov. nuevos | q |
 |---|---|---|---|---|---|---|---|---|---|---|
 | #547007 Soporte de Pared Korintio para Bicicleta | korintio | #1737733 Soporte De Pared Para Bicicleta | KIDSHOP | 12,500 | 0.788 | 0.967 | ACCEPT | accept_unmerged | 2 | 0.509 |
-| #547007 Soporte de Pared Korintio para Bicicleta | korintio | #1851363 Soporte Pared Bicicleta | Denuevoo | 18,000 | 0.788 | 0.845 | GRAY | gray_pending | 2 | 0.122 |
+| #547007 Soporte de Pared Korintio para Bicicleta | korintio | #1851363 Soporte Pared Bicicleta | Denuevoo | 18,000 | 0.788 | 0.845 | GRAY | gray_pending | 2 | 0.121 |
 
 **Clúster 34389 — closet360 gancho de madera perchero** · 1 proveedor(es) · p_low 0.6687 (sin pendientes: 0.9995) · PENDING · 17 unidades pendientes · motivo: pares sin resolver con un clúster de ≥ 2 proveedores (posible fragmento)
 
@@ -282,7 +283,7 @@ Los más «seguros» sin los pares pendientes (mayor `p_low` si se ignoraran). S
 |---|---|---|---|---|---|---|---|---|---|---|
 | #1815566 RODILLERA DE GATEO PARA BEBÉ | Baby Panda Store Cúcuta | #303261 Rodilleras De Bebé Con Anti deslizante | Directo a casa | 6,500 | 0.787 | 0.919 | ACCEPT | accept_unmerged | 2 | 0.509 |
 
-**Clúster 39730 — crystalmop mini trapero plegable** · 1 proveedor(es) · p_low 0.6365 (sin pendientes: 0.9995) · PENDING · 13 unidades pendientes · motivo: pares sin resolver con un clúster de ≥ 2 proveedores (posible fragmento)
+**Clúster 39730 — crystalmop mini trapero plegable** · 1 proveedor(es) · p_low 0.6368 (sin pendientes: 0.9995) · PENDING · 13 unidades pendientes · motivo: pares sin resolver con un clúster de ≥ 2 proveedores (posible fragmento)
 
 | miembro | proveedor | candidato | proveedor | precio | visual_cos | title_cos | banda | tipo | prov. nuevos | q |
 |---|---|---|---|---|---|---|---|---|---|---|
@@ -290,15 +291,15 @@ Los más «seguros» sin los pares pendientes (mayor `p_low` si se ignoraran). S
 | #1851245 CrystalMop® MINI TRAPERO PLEGABLE | IMPOWINNER | #2092066 CEPILLO ELÉCTRICO MAGIC 5 EN 1 | 5935 | 20,000 | 0.791 | 0.417 | GRAY | gray_pending | 3 | 0.061 |
 | #1851245 CrystalMop® MINI TRAPERO PLEGABLE | IMPOWINNER | #787301 Magic Brush Cepillo Limpieza Eléctrico 5 | 34004 | 16,500 | 0.791 | 0.372 | GRAY | gray_pending | 4 | 0.061 |
 
-**Clúster 33777 — clip nasal x 4 + 30 repuestos** · 1 proveedor(es) · p_low 0.7182 (sin pendientes: 0.9995) · PENDING · 6 unidades pendientes · motivo: pares sin resolver con un clúster de ≥ 2 proveedores (posible fragmento)
+**Clúster 33777 — clip nasal x 4 + 30 repuestos** · 1 proveedor(es) · p_low 0.7188 (sin pendientes: 0.9995) · PENDING · 6 unidades pendientes · motivo: pares sin resolver con un clúster de ≥ 2 proveedores (posible fragmento)
 
 | miembro | proveedor | candidato | proveedor | precio | visual_cos | title_cos | banda | tipo | prov. nuevos | q |
 |---|---|---|---|---|---|---|---|---|---|---|
-| #1134661 CLIP NASAL X 4 + 30 REPUESTOS | bere | #1903895 Kit De 4 Pinzas Nasales Imán Magnéticas | Alanashop | 22,900 | 0.830 | 0.634 | GRAY | gray_pending | 2 | 0.122 |
-| #1134661 CLIP NASAL X 4 + 30 REPUESTOS | bere | #2137736 30 Dilatador Nasal antirronquido iman | impor house | 11,000 | 0.798 | 0.715 | GRAY | gray_pending | 2 | 0.122 |
+| #1134661 CLIP NASAL X 4 + 30 REPUESTOS | bere | #1903895 Kit De 4 Pinzas Nasales Imán Magnéticas | Alanashop | 22,900 | 0.830 | 0.634 | GRAY | gray_pending | 2 | 0.121 |
+| #1134661 CLIP NASAL X 4 + 30 REPUESTOS | bere | #2137736 30 Dilatador Nasal antirronquido iman | impor house | 11,000 | 0.798 | 0.715 | GRAY | gray_pending | 2 | 0.121 |
 | #1134661 CLIP NASAL X 4 + 30 REPUESTOS | bere | #1892423 KIT DE DILATADORES NASALES DEPORTIVOS | TV MARKET ONLINE | 13,000 | 0.811 | 0.635 | GRAY | gray_pending | 1 | 0.061 |
 
-**Clúster 31536 — recogedor de desechos para lava loza** · 1 proveedor(es) · p_low 0.7694 (sin pendientes: 0.9995) · PENDING · 10 unidades pendientes · motivo: pares sin resolver con un clúster de ≥ 2 proveedores (posible fragmento)
+**Clúster 31536 — recogedor de desechos para lava loza** · 1 proveedor(es) · p_low 0.7695 (sin pendientes: 0.9995) · PENDING · 10 unidades pendientes · motivo: pares sin resolver con un clúster de ≥ 2 proveedores (posible fragmento)
 
 | miembro | proveedor | candidato | proveedor | precio | visual_cos | title_cos | banda | tipo | prov. nuevos | q |
 |---|---|---|---|---|---|---|---|---|---|---|
@@ -306,13 +307,13 @@ Los más «seguros» sin los pares pendientes (mayor `p_low` si se ignoraran). S
 | #783326 Recogedor De Desechos Para Lava Loza | CELUCLOCK | #1097720 Caneca Basurero Plegable | APOLO SAS | 20,000 | 0.802 | 0.298 | GRAY | gray_pending | 5 | 0.061 |
 | #783326 Recogedor De Desechos Para Lava Loza | CELUCLOCK | #591261 ESCURRIDOR RETRACTIL EXPANDIBLE | Oh Homie | 29,000 | 0.805 | 0.145 | GRAY | gray_pending | 1 | 0.061 |
 
-**Clúster 33606 — mini batidor portatil** · 1 proveedor(es) · p_low 0.1953 (sin pendientes: 0.9995) · PENDING · 25 unidades pendientes · motivo: pares sin resolver con un clúster de ≥ 2 proveedores (posible fragmento)
+**Clúster 33606 — mini batidor portatil** · 1 proveedor(es) · p_low 0.1959 (sin pendientes: 0.9995) · PENDING · 25 unidades pendientes · motivo: pares sin resolver con un clúster de ≥ 2 proveedores (posible fragmento)
 
 | miembro | proveedor | candidato | proveedor | precio | visual_cos | title_cos | banda | tipo | prov. nuevos | q |
 |---|---|---|---|---|---|---|---|---|---|---|
-| #1089824 Mini Batidor portatil | Triple Clean | #73990 Mini Batidora | Fiore Vital | 20,000 | 0.901 | 0.852 | GRAY | gray_pending | 2 | 0.122 |
+| #1089824 Mini Batidor portatil | Triple Clean | #73990 Mini Batidora | Fiore Vital | 20,000 | 0.901 | 0.852 | GRAY | gray_pending | 2 | 0.121 |
 | #1089824 Mini Batidor portatil | Triple Clean | #120371 BATIDOR 2 EN 1 | 22627 | 31,900 | 0.921 | 0.415 | GRAY | gray_pending | 2 | 0.061 |
-| #1089824 Mini Batidor portatil | Triple Clean | #1917971 MINI LICUADORA PORTATIL | tlovend | 20,000 | 0.773 | 0.970 | GRAY | gray_pending | 7 | 0.122 |
+| #1089824 Mini Batidor portatil | Triple Clean | #1917971 MINI LICUADORA PORTATIL | tlovend | 20,000 | 0.773 | 0.970 | GRAY | gray_pending | 7 | 0.121 |
 
 ## 8. Sensibilidad del número de candidatos (α = 0.10)
 
@@ -320,23 +321,57 @@ Cada fila cambia un parámetro y deja el resto en su valor por defecto. «Prior 
 
 | variante | prior | candidatos | p_low medio (≤ 2 prov.) | p_low ≥ 0.9 | p_low mínimo elegido |
 |---|---|---|---|---|---|
-| base | fijo | 13,742 | 0.7661 | 11,969 | 0.8002 |
+| base | fijo | 13,742 | 0.7662 | 11,969 | 0.8004 |
 | modelo «rho» del encargo (sin unidades pendientes) | fijo | 20,764 | 0.9785 | 18,982 | 0.8089 |
-| ρ bajo (0.80 visual / 0.45 texto) | fijo | 13,700 | 0.7661 | 11,865 | 0.8010 |
-| ρ alto (0.98 / 0.75) | fijo | 13,925 | 0.7779 | 12,095 | 0.8001 |
-| q_gray × 0.5 | fijo | 15,611 | 0.8323 | 13,793 | 0.8000 |
-| q_gray × 2 | fijo | 11,756 | 0.6836 | 10,802 | 0.8046 |
-| q aceptado sin fusionar 0.3 | fijo | 13,747 | 0.7737 | 11,977 | 0.8002 |
-| q aceptado sin fusionar 0.8 | fijo | 13,736 | 0.7571 | 11,968 | 0.8002 |
-| q gris único (sin tiers de fused) | fijo | 13,109 | 0.7327 | 11,103 | 0.8014 |
-| FDR pura (sin tope local) | fijo | 16,974 | 0.7661 | 11,969 | 0.4163 |
-| intrusos: tasa 0 (λ = 0) | fijo | 13,600 | 0.7579 | 11,763 | 0.8001 |
-| intrusos: tasa 0.25 | fijo | 14,056 | 0.7766 | 12,333 | 0.8000 |
-| λ = 0.05 constante (encargo) | fijo | 14,027 | 0.7756 | 12,232 | 0.8002 |
-| π = 0.9 | fijo | 13,541 | 0.7580 | 11,711 | 0.8005 |
-| π = 0.5 | fijo | 12,700 | 0.7186 | 10,543 | 0.8001 |
-| π = 0.25 | fijo | 12,060 | 0.6911 | 8,819 | 0.8001 |
-| π = 0.5, prior re-ajustado | re-ajustado | 11,493 | 0.6786 | 5,237 | 0.8070 |
-| π = 0.25, prior re-ajustado | re-ajustado | 0 | 0.5643 | 0 | — |
+| ρ bajo (0.80 visual / 0.45 texto) | fijo | 13,700 | 0.7662 | 11,865 | 0.8012 |
+| ρ alto (0.98 / 0.75) | fijo | 13,928 | 0.7780 | 12,105 | 0.8001 |
+| q_gray × 0.5 | fijo | 15,613 | 0.8324 | 13,794 | 0.8000 |
+| q_gray × 2 | fijo | 11,756 | 0.6838 | 10,802 | 0.8046 |
+| q aceptado sin fusionar 0.3 | fijo | 13,747 | 0.7738 | 11,977 | 0.8004 |
+| q aceptado sin fusionar 0.8 | fijo | 13,736 | 0.7573 | 11,968 | 0.8004 |
+| q gris único (sin tiers de fused, re-estimada) | fijo | 13,015 | 0.7308 | 11,103 | 0.8005 |
+| FDR pura (sin tope local) | fijo | 16,978 | 0.7662 | 11,969 | 0.4163 |
+| intrusos: tasa 0 (λ = 0) | fijo | 13,600 | 0.7581 | 11,763 | 0.8005 |
+| intrusos: tasa 0.25 | fijo | 14,056 | 0.7768 | 12,333 | 0.8001 |
+| λ = 0.05 constante (encargo) | fijo | 14,028 | 0.7758 | 12,232 | 0.8002 |
+| π = 0.9 | fijo | 13,543 | 0.7582 | 11,711 | 0.8001 |
+| π = 0.5 | fijo | 12,700 | 0.7187 | 10,543 | 0.8005 |
+| π = 0.25 | fijo | 12,099 | 0.6912 | 8,819 | 0.8002 |
+| π = 0.5, prior re-ajustado | re-ajustado | 11,493 | 0.6787 | 5,237 | 0.8073 |
+| π = 0.25, prior re-ajustado | re-ajustado | 0 | 0.5644 | 0 | — |
 
-(259 s para 18 corridas.)
+(224 s para 18 corridas.)
+
+## 9. Cola de verificación para el juez (valor de la información)
+
+Pares grises distintos, sin juzgar, que habría que juzgar para verificar los candidatos PENDING (en orden de `rank`) o para recuperar ganadores ingenuos descartados por pares sin resolver (en orden de `p_low` sin pendientes). Solo cuentan los pares que podrían añadir un proveedor.
+
+| candidatos PENDING | pares grises a juzgar |
+|---|---|
+| primeros 50 | 48 |
+| primeros 100 | 92 |
+| primeros 500 | 459 |
+| primeros 1,000 | 991 |
+| primeros 5,000 | 11,918 |
+| todos (5,566) | 14,197 |
+
+| descartados recuperables | pares grises a juzgar |
+|---|---|
+| primeros 50 | 1,241 |
+| primeros 100 | 2,677 |
+| primeros 500 | 12,872 |
+| primeros 1,000 | 25,728 |
+| primeros 5,000 | 100,647 |
+| todos (6,945) | 134,061 |
+
+Cola en orden de prioridad (primeros 20,000 pares; cubre primero todos los candidatos PENDING): `docs/evidencia/winners-v2/cola-juez-cv2.1-nj.csv`.
+
+## Lectura (escrita a mano por el agente-ganadores)
+
+1. **La regla ingenua no sirve como lista de ganadores.** En `cv2.1-nj`, el 97 % de los clústeres PRODUCT tiene 1–2 proveedores. La v1 los habría marcado a todos (auditoría §5). v2 retira a un tercio (H-070). Casi todos los descartes, 6,972 de 7,082, tienen **parecidos de otros proveedores sin resolver**. La mayoría de esos parecidos pertenece a clústeres que aportarían ≥ 2 proveedores de golpe: fragmentos de productos saturados, el caso H-018. El modelo lo ve porque cada unidad pendiente suma **todos** los proveedores de su clúster.
+2. **Build sin juez.** Ningún par gris está juzgado. Por eso 13,218 clústeres están PENDING y los VERIFIED (4,635) son solo los que no tienen ningún parecido dudoso de otro proveedor. Aquí VERIFIED no significa que un juez lo confirmara. Entre los candidatos, 5,566 son PENDING: su `p_low` ya descuenta la probabilidad de que los parecidos sean duplicados (`q` ≈ 0.06–0.12), pero el juez puede cambiarla mucho. Deberían ser la primera cola del juez (prioridad «a» del clusterizador).
+3. **Sin imagen, «único» no significa único.** Los 3,574 candidatos UNVERIFIED no tienen embedding visual. Sin imagen, el pipeline solo ve el 18 % de los duplicados reales (H-072). Su `p_low` ≈ 0.97 se apoya en el prior: el 85 % de los productos del catálogo tiene un solo proveedor. Hay que tratarlos como hipótesis hasta verificarlos con la sonda de búsqueda en Dropi (D-009).
+4. **El top-50 son productos sin ningún parecido dudoso** (VERIFIED, `p_low` 0.9995, `S₉₀` = 1), ordenados por margen hasta 0.70. Es la lista más defendible **dentro de la foto scrapeada**. No dice nada de la demanda (H-075) ni del resto de Dropi (π desconocido).
+5. **Qué mueve la lista** (§8): `q` (lo que el juez resuelva) y π (la cobertura externa). `ρ` y `λ` apenas la mueven. El atajo del encargo (`ρ` según la fracción de grises, sin unidades explícitas) conservaría 20,764 de 20,824 ganadores ingenuos: sin la evidencia concreta de cada clúster, el modelo no distingue.
+6. **Cola del juez** (§9): verificar los 1,000 primeros candidatos PENDING cuesta 991 juicios (≈ 1.5 h al ritmo medido del juez del clusterizador, ≈ 0.18 pares/s), y los 5,566 cuestan 14,197. La cola priorizada está en `docs/evidencia/winners-v2/cola-juez-cv2.1-nj.csv` (H-079).
+7. **Siguiente paso:** repetir `score_winners_v2` sobre el build con juez (`cv2.1`) y comparar. El número de PENDING debería bajar y los REJECTED deberían aparecer. La comparación está en `docs/evidencia/2026-09-25-winners-v2.md`.

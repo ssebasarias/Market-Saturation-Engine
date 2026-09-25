@@ -379,9 +379,9 @@ Tamaño máximo de clúster según el método (T12):
 - Se excluyen (D-078): los listados de < 1,000 COP no son elegibles; los márgenes > 0.90 no cuentan; al desempatar, el margen se recorta en 0.70.
 
 ## H-074 · 2026-09-25 · La FDR bayesiana pura de conjunto admite candidatos que probablemente son falsos
-- En `cv2.1-nj`, con α = 0.10 y sin tope local, el conjunto de 16,974 candidatos tiene FDR esperada 0.100, pero su `p_low` mínimo es **0.416**. Miles de clústeres casi seguros arrastran a otros con 58 % de probabilidad de ser falsos ganadores.
+- En `cv2.1-nj`, con α = 0.10 y sin tope local, el conjunto de 16,978 candidatos tiene FDR esperada 0.100, pero su `p_low` mínimo es **0.416**. Miles de clústeres casi seguros arrastran a otros con 58 % de probabilidad de ser falsos ganadores.
 - Con α = 0.20 el mínimo baja a 0.044.
-- Con el tope `lfdr ≤ 2α` (D-076), los candidatos son 11,937 / 13,742 / 15,692 con α = 0.05 / 0.10 / 0.20; los `p_low` mínimos son 0.90 / 0.80 / 0.60 y las FDR del conjunto 0.020 / 0.037 / 0.068.
+- Con el tope `lfdr ≤ 2α` (D-076), los candidatos son 11,937 / 13,742 / 15,694 con α = 0.05 / 0.10 / 0.20; los `p_low` mínimos son 0.90 / 0.80 / 0.60 y las FDR del conjunto 0.020 / 0.036 / 0.068.
 
 ## H-075 · 2026-09-25 · No hay proxy de demanda en la foto actual
 - `product_stock_log` tiene 0 filas.
@@ -392,11 +392,11 @@ Tamaño máximo de clúster según el método (T12):
 ## H-076 · 2026-09-25 · El juez casi nunca iguala pares grises de score fusionado bajo
 - Pares entre proveedores de `cv2.1-nj` juzgados en `pair_judgments` (juez del agente-juez), por banda previa y score fusionado (0.6·visual + 0.4·título):
   - GRAY con fused < 0.75: 1 SAME de 29.
-  - GRAY con fused ≥ 0.75: 17 de 136.
+  - GRAY con fused ≥ 0.75: 28 de 227.
   - ACCEPT: 23 de 45 (≥ 0.9: 18 de 24).
 - Con priors Beta(2, 18) y Beta(5, 5), resulta `q` = 0.061 / 0.122 para los grises por tramo y 0.509 para los aceptados sin fusionar (D-074).
-- Un `q` gris único empeora el modelo: 13,109 candidatos frente a 13,742, con el riesgo repartido igual entre parecidos lejanos y cercanos.
-- La muestra sigue creciendo mientras el agente-juez trabaja, y aún no hay etiquetas humanas (`pair_labels` vacío).
+- Un `q` gris único empeora el modelo: 13,015 candidatos frente a 13,742, con el riesgo repartido igual entre parecidos lejanos y cercanos.
+- La muestra sigue creciendo mientras el agente-juez trabaja, y aún no hay etiquetas humanas (`pair_labels` vacío). Cada corrida guarda en `breakdown.params` la `q` y los conteos que usó, y el reporte los fija para describir exactamente lo persistido.
 
 ## H-077 · 2026-09-25 · Los «ganadores» del build demo son productos saturados
 - En el build `demo` (grupos de `title_core` exacto de productos populares), los 8 clústeres con ≤ 2 proveedores obtienen `p_low` ≤ 0.135 y ninguno pasa a candidato.
@@ -405,9 +405,17 @@ Tamaño máximo de clúster según el método (T12):
 
 ## H-078 · 2026-09-25 · El número de candidatos depende sobre todo de `q` y de π, poco de `ρ` y `λ`
 - Sensibilidad en `cv2.1-nj` (α = 0.10, prior fijo; base 13,742):
-  - `q_gray` × 0.5 → 15,611 candidatos; × 2 → 11,756.
-  - π = 0.9 → 13,541; 0.5 → 12,700; 0.25 → 12,060. Con el prior re-ajustado: π = 0.5 → 11,493; π = 0.25 → 0.
-  - `ρ` 0.80 / 0.98 → 13,700 / 13,925.
-  - λ = 0 / tasa 0.25 / 0.05 constante → 13,600 / 14,056 / 14,027.
+  - `q_gray` × 0.5 → 15,613 candidatos; × 2 → 11,756.
+  - π = 0.9 → 13,543; 0.5 → 12,700; 0.25 → 12,099. Con el prior re-ajustado: π = 0.5 → 11,493; π = 0.25 → 0.
+  - `ρ` 0.80 / 0.98 → 13,700 / 13,928.
+  - λ = 0 / tasa 0.25 / 0.05 constante → 13,600 / 14,056 / 14,028.
 - El atajo del encargo (`ρ` según la fracción de grises sin resolver, sin unidades explícitas) daría **20,764**: casi todos los ganadores ingenuos. Con `k = 1`, perder 2 proveedores cuesta `(1 − ρ)²`, y el prior hace el resto.
 - Por lo tanto, el juez (que resuelve los grises) y la cobertura externa (π) son lo que más mueve la lista.
+
+## H-079 · 2026-09-25 · Verificar todos los candidatos no cabe en el presupuesto del juez; la cola priorizada sí
+- El juez del clusterizador (qwen3:8b, por listas) juzgó 134 pares en 743 s: ≈ 0.18 pares/s (`docs/evidencia/cluster-v2/run-cv2.1-pj-v1-detenida.txt`, rama `feat/cluster-v2`). Su cola de prioridad «a» (pares grises que tocan clústeres con ≤ 2 proveedores) tiene 139,094 pares, unos 9 días de GPU.
+- Contando solo los pares grises sin juzgar que podrían añadir un proveedor:
+  - verificar los 100 / 1,000 primeros candidatos PENDING cuesta 92 / 991 juicios (≈ 9 min / 1.5 h), y los 5,566 cuesta 14,197;
+  - recuperar los ganadores ingenuos descartados por pares sin resolver cuesta 134,061.
+- `scripts/winners_report.py --queue-out` escribe la cola en orden de valor (primero los candidatos por `rank`, dentro de cada uno el par más fuerte): `docs/evidencia/winners-v2/cola-juez-cv2.1-nj.csv` (20,000 pares).
+- Propuesta para el orquestador: que el juez consuma esta cola en lugar de la prioridad «a» completa.
