@@ -174,14 +174,17 @@ FALLBACK_TITLE_MIN = 0.867
 GENERIC_ROUNDS = 3
 
 
-def _not_judged(ot: OptionalTables, a: str, b: str) -> str:
+def _judged_keys(ot: OptionalTables) -> list[tuple[int, int]]:
+    """Pairs with a confident judge verdict. They join the ``skip`` list: as a NOT EXISTS the
+    anti-join estimate made PostgreSQL drop the early-stopping rank walk (287 ms vs 8 ms)."""
     if not ot.has("pair_judgments", "pid_a", "pid_b", "confidence", "relation"):
-        return "TRUE"
-    return (
-        "NOT EXISTS (SELECT 1 FROM pair_judgments j WHERE "
-        f"j.pid_a = LEAST({a}, {b}) AND j.pid_b = GREATEST({a}, {b}) "
-        f"AND j.confidence >= {JUDGED_CONFIDENCE} AND j.relation <> 'UNSURE')"
+        return []
+    rows = fetch_dicts(
+        "SELECT DISTINCT LEAST(pid_a, pid_b) AS a, GREATEST(pid_a, pid_b) AS b FROM pair_judgments "
+        "WHERE confidence >= %s AND relation <> 'UNSURE'",
+        [JUDGED_CONFIDENCE],
     )
+    return [(int(r["a"]), int(r["b"])) for r in rows]
 
 
 def _not_generic(a: str, b: str) -> str:
@@ -337,10 +340,9 @@ def winner_pairs(
         source = "title_core"
     has_pd = ot.has("pair_decisions", "pid_a", "pid_b", "fused", "build_version")
     # Each filter placeholder pair "%s" in order: skip (2 arrays), generic photos (2 arrays).
-    filters = " AND ".join(
-        [_not_labeled("{a}", "{b}"), _not_skipped("{a}", "{b}"), _not_generic("{a}", "{b}")]
-        + ([] if include_judged else [_not_judged(ot, "{a}", "{b}")])
-    )
+    filters = " AND ".join([_not_labeled("{a}", "{b}"), _not_skipped("{a}", "{b}"), _not_generic("{a}", "{b}")])
+    if not include_judged:
+        skip = [*skip, *_judged_keys(ot)]
     fetch = limit + 20  # headroom for the photo filter and the pairs seen from both sides
     generic: set[int] = set()
     checked: set[int] = set()
