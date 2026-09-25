@@ -11,7 +11,10 @@ Generative model (all layers are documented in ``docs/winners-v2.md``)::
     S            ~ 1 + NegBin(r, mu)                        prior, empirical Bayes (R04 §2.2)
     K | S        ~ Binomial(S, pi)            (K >= 1)       sampling of the catalogue (R04 §2.2)
     K~ | K       = 1 + Binomial(K - 1, rho) + Poisson(lam)   clustering error (R04 §6.2)
-    k            = K~ + D,   D = sum_j size_j * Bernoulli(q_j)   pending candidates
+    K~           = k + D,   D = sum_j size_j * Bernoulli(q_j)   pending candidates
+
+(``k`` = suppliers observed in the cluster; ``K~`` = the linked count once the
+pending true duplicates are counted.)
 
 * ``pi``  – fraction of the catalogue that was scraped (1.0 = "saturation inside
   the snapshot"; the external coverage of Dropi is unknown until the scraper

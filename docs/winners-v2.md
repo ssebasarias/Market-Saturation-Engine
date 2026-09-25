@@ -30,7 +30,8 @@ Contar listados en vez de proveedores fue la causa raíz nº 7 de la auditoría,
 S            ~ 1 + BinNeg(r, μ)                          prior empírico-Bayes           (R04 §2.2)
 K | S        ~ Binomial(S, π),  K ≥ 1                     muestreo del catálogo          (R04 §2.2)
 K̃ | K       = 1 + Binomial(K − 1, ρ) + Poisson(λ)        error de clustering, «ancla»   (R04 §6.2)
-k            = K̃ + D,   D = Σ_j tamaño_j · Bernoulli(q_j) pares pendientes             (R04 §6.3)
+# k = proveedores observados en el clúster; K̃ = los que tendría si se fusionaran los duplicados pendientes
+K̃           = k + D,   D = Σ_j tamaño_j · Bernoulli(q_j) pares pendientes             (R04 §6.3)
 ```
 
 - **Ancla.** Un clúster siempre contiene al menos un proveedor real de su propio producto. Por eso pueden perderse los `K − 1` restantes, no todos. Es la lectura por ítem del recall B-cubed con el que R04 §6.2 estima `ρ`. La fórmula literal `Binom(K, ρ)` permitiría explicar un clúster de un solo proveedor como si estuviera formado solo por intrusos.
