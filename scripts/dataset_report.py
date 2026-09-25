@@ -578,6 +578,9 @@ def section_variants(ctx: dict) -> str:
     combo_nonempty = q1(f"SELECT count(*) FROM products WHERE {jlen('combo_combinations')} > 0")
     raw_combo = q1(f"SELECT count(*) FROM products WHERE {jlen(raw_combo_expr)} > 0")
     raw_var = q1(f"SELECT count(*) FROM products WHERE {jlen(raw_var_expr)} > 0")
+    raw_var_only = q1(
+        f"SELECT count(*) FROM products WHERE {jlen(raw_var_expr)} > 0 AND {jlen('variations')} = 0"
+    )
     sig = q(
         """SELECT count(*) FILTER (WHERE (title_signals->>'is_combo')::boolean),
                   count(*) FILTER (WHERE title_signals->>'quantity' IS NOT NULL),
@@ -591,6 +594,7 @@ def section_variants(ctx: dict) -> str:
     rows += [
         ["`variations` no vacío (columna)", fmt_int(var_nonempty), pct(var_nonempty, total)],
         ["`raw_data.variations` no vacío", fmt_int(raw_var), pct(raw_var, total)],
+        ["… pero la columna `variations` vacía (variantes perdidas al cargar)", fmt_int(raw_var_only), pct(raw_var_only, total)],
         ["`combo_combinations` no vacío (columna)", fmt_int(combo_nonempty), pct(combo_nonempty, total)],
         ["`raw_data.combo_combinations` no vacío", fmt_int(raw_combo), pct(raw_combo, total)],
         ["Título indica combo/kit/set/pack o «+» (`is_combo`)", fmt_int(sig[0]), pct(sig[0], total)],
