@@ -1393,3 +1393,32 @@ Tamaño máximo de clúster según el método (T12):
   suplemento, de 58,000–500,000 COP, todos en la banda 5 con margen acotado ≥ 80,000 y 3–4 señales de producto establecido.
 - Las columnas v1 de `cv2.3` no cambiaron (huella md5 idéntica antes y después).
 - Evidencia: [evidencia §3, §5](../evidencia/2026-09-25-ranking-v2.md), [winners-v2 §12.5](../winners-v2.md).
+
+<!-- agente-refresco: H-270 … H-279 (refresco del pipeline sobre el catálogo ampliado, build cv2.5). Evidencia: docs/evidencia/2026-09-25-refresco-cv2.5.md -->
+
+## H-270 · 2026-09-25 · [Refresco] El vectorizador de hoy corre en la CPU: ≈ 0.23 productos/s y re-vectoriza los 19,362 embeddings `fp16` existentes (Alto: bloquea `cv2.5`)
+- `py` (Python 3.14.2 global) tiene `torch 2.10.0+cpu`; el log del vectorizador lanzado a las 12:06 dice «CUDA no disponible — usando CPU» y carga SigLIP en `float32`.
+- Ciclos de 47–49 productos en 154–220 s (0.3 img/s).
+- `model_version` incluye el tipo de dato (`siglip-so400m-patch14-384-fp32-v1` en CPU, `…-fp16-v1` en GPU) y la selección de pendientes exige la misma versión: para el proceso en CPU los ≈ 72,000 productos activos con foto están pendientes, también los 19,362 con embedding `fp16` importado (≈ 87 h). A las 12:20: 147 filas `fp32`, 45 de ellas en lugar de un `fp16`.
+- El proceso ocupa 9.63 GB privados; a las 12:22 quedaban 0.2 GB de RAM física y 1.5 GB comprometibles libres (un `import torch` en otro proceso falló por memoria, OpenBLAS).
+- El venv de DropTools (Python 3.14.2, `torch 2.12.0.dev+cu128`) ve la GPU e importa el vectorizador de MSE; le faltan `imagehash` (solo lo piden las comprobaciones de sistema) y `sentence_transformers` (pase de texto v1). Propuesta de relanzamiento: D-242.
+- Evidencia: [refresco §3](../evidencia/2026-09-25-refresco-cv2.5.md).
+
+## H-271 · 2026-09-25 · [Refresco] Con el loader en marcha, un build de clústeres mete como clústeres de un listado los productos cargados después de los embeddings y los pares
+- `build_clusters_v2` toma como universo todos los listados activos al correr (`clustering_v2/data.load_catalog`); los cargados después del vectorizador, `embed_titles` o `build_candidate_pairs` no tienen visual ni pares y salen con k = 1, `UNVERIFIED` y casi siempre candidatos.
+- En `cv2.4-lab` (SQL 12:10): 12,421 de 35,147 clústeres PRODUCT son solo de productos de hoy; 15,229 candidatos `UNVERIFIED` (2,701 en `cv2.3`); 93.3 % de clústeres de un listado (85.3 % en `cv2.3`).
+- El loader cargó 9,580 / 14,177 / 13,187 / 10,804 productos en las horas 08–11: entre el fin del vectorizador y el build entrarían del orden de 10,000 por hora de separación.
+- Arreglo propuesto: `--created-before` (D-240, rama `fix/refresco-corte-catalogo`).
+- Evidencia: [refresco §4](../evidencia/2026-09-25-refresco-cv2.5.md).
+
+## H-272 · 2026-09-25 · [Refresco] El build de pares siempre se llama `rv2.1`: la procedencia de `pair_scores` no distingue un rebuild de otro
+- `build_candidate_pairs` escribe `build_version` desde la constante `services/retrieval.BUILD_VERSION = "rv2.1"` y no tiene opción para cambiarla; `score_candidate_pairs --pairs-build` y `train_pair_scorer --pairs-build` tienen `rv2.1` por defecto.
+- Tras un `--rebuild`, las filas de una versión del scorer que no se re-puntúe (p. ej. `ps1`) siguen con `pairs_build_version = 'rv2.1'` y el aviso de D-164/D-172 no salta aunque describan pares viejos.
+- Evidencia: [refresco §5](../evidencia/2026-09-25-refresco-cv2.5.md).
+
+## H-273 · 2026-09-25 · [Refresco] Paso 0 del refresco medido sobre 73,034 productos
+- `normalize_products --only-missing`: 10,048 filas en 28 s (405 filas/s).
+- `compute_image_hashes --only-missing`: 12,490 imágenes en 557 s (22.5 img/s), 25 errores de descarga; `--retry-errors`: 1,602 imágenes en 232 s, 31 recuperadas, 1,497 `http_403`.
+- `canonicalize_concepts`: 653 s; 10,722 cadenas → 9,175 conceptos; 15,853 de 16,909 fichas con concepto.
+- `build_supplier_groups --version sg-v1`: 4 s; 5,680 cuentas → 5,551 identidades, 110 grupos, 129 cuentas sobrantes.
+- Evidencia: [refresco §2](../evidencia/2026-09-25-refresco-cv2.5.md).

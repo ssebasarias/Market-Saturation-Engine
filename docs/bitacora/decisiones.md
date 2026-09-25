@@ -1376,3 +1376,23 @@ Formato: **ID · Fecha · Título** → Contexto / Opciones / Decisión / Eviden
 - **Contexto:** H-214 (los primeros candidatos de `cv2.3` son listados únicos y triviales) y el informe del agente-ranking (`docs/evidencia/2026-09-25-ranking-v2.md`, D-230…D-235, H-260…H-267): el orden v1 lo decide el término de margen relativo porque P(S ≤ 2) está en su techo para miles de candidatos, y eso premia artículos baratos con sugeridos inflados (top-50 v1: precio mediano 7,250 COP, sugerido/venta 7.1×).
 - **Decisión:** se adoptan D-230…D-235 como vigentes: compuerta (`is_deliverable`: precio ≥ 17,000 COP, margen relativo ≥ 0.20 con sugerido plausible ≤ 3.2× venta, stock > 0 en algún listado, título con ≥ 2 palabras informativas, foto válida, `listing_kind = PRODUCT`) y orden v2 (banda de riesgo 1 − P(S ≤ 2) → margen absoluto acotado → señales de producto establecido → margen → antigüedad). `score_winners_v2 --ranking ranking-v2` en todos los builds nuevos; la lista para el tester sale de `scripts/export_winners_for_tester.py --deliverable-only`. Pendiente (H-264): marcar réplicas de marca y artículos para adultos en la exportación para que el tester los juzgue con ese contexto; no se filtran todavía.
 - **Estado:** vigente. Fusionado en `desarrollo` (`331955f`). Migración 0024 aplicada en `mse_dev`.
+
+<!-- agente-refresco: D-240 … D-249 (refresco del pipeline, build cv2.5). Evidencia: docs/evidencia/2026-09-25-refresco-cv2.5.md -->
+
+## D-240 · 2026-09-25 · `build_clusters_v2 --created-before`: el build se hace sobre una foto fija del catálogo
+- **Contexto:** H-271. El loader carga ≈ 10,000–14,000 productos por hora mientras corre la cadena de refresco; lo que llega después de los embeddings y los pares entra al build como clústeres de un listado sin verificar.
+- **Decisión:** opción `--created-before <ISO con zona>` en `build_clusters_v2`: el universo son los listados activos vendibles con `products.created_at <= corte`; el resumen la guarda en `options.created_before`; una fecha sin zona es error (el `TIME_ZONE` del proyecto es UTC). El corte de `cv2.5` es la hora de la última línea «No hay pendientes» del vectorizador. Sin la opción, nada cambia.
+- **Alternativas descartadas:** pausar el loader (proceso de otro actor; la pasada `deep` sigue escribiendo `jsonl`); filtrar por «tiene embedding» (dejaría fuera productos sin foto válida que sí se procesaron).
+- **Evidencia:** H-271; `tests/test_cluster_v2_created_before.py` (3 tests; 20 en verde con `tests/test_cluster_v2_db.py`).
+- **Estado:** propuesta, implementada en `fix/refresco-corte-catalogo` (`faa163f`, worktree `../mse-wt-refresco`), sin fusionar.
+
+## D-241 · 2026-09-25 · El build de pares del refresco conserva el nombre `rv2.1`
+- **Contexto:** el encargo pedía un build de pares `rv2.2`; `build_candidate_pairs` no tiene opción de versión (H-272).
+- **Decisión:** se respeta el mecanismo existente: el rebuild escribe `rv2.1` y `ps2` se puntúa con `--pairs-build rv2.1`. La procedencia de `ps2` se comprueba con `scored_at` posterior a `candidate_pairs.created_at` y con el número de filas. Añadir `--build-version` a `build_candidate_pairs` (y cambiar los defectos de `score_candidate_pairs`, `train_pair_scorer` y los scripts de calibración) queda como propuesta para otra rama.
+- **Estado:** propuesta (así se ejecuta este refresco; la adopta o no el orquestador).
+
+## D-242 · 2026-09-25 · (propuesta) Relanzar el vectorizador en la GPU con el venv de DropTools
+- **Contexto:** H-270. El `py` global no tiene CUDA; el venv de DropTools sí (`torch 2.12.0.dev+cu128`) y puede ejecutar el vectorizador de MSE.
+- **Propuesta:** detener el vectorizador en CPU y relanzarlo desde la raíz de MSE con `C:/Users/guerr/Documents/DropTools/venv/Scripts/python.exe manage.py unified_product_winner --stage vectorizer --skip-checks`, con `VECTORIZER_TEXT_PER_CYCLE=0` (el pase de texto v1 necesita `sentence_transformers`) y `VECTORIZER_COMPILE=false`, añadiendo al mismo log. En GPU la versión es `fp16`, la de los 19,362 embeddings existentes. Probar antes con `--one-cycle`. La alternativa duradera es instalar un `torch` con CUDA en el `py` global (decisión del dueño: cambia el entorno de todos los procesos).
+- **Por qué no se ejecutó:** el clasificador de permisos denegó al agente detener el proceso del orquestador (12:24).
+- **Estado:** propuesta; la decide el orquestador o el dueño.
