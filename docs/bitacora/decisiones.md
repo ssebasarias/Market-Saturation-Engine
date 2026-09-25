@@ -123,3 +123,9 @@ Formato: **ID · Fecha · Título** → Contexto / Opciones / Decisión / Eviden
 - **Decisión:** el reporte mide grupos de `title_core` idéntico con ≥ 2 proveedores distintos (universo: activos, PRODUCT). Se presenta como **estimación conservadora**: no ve duplicados con títulos distintos y puede fusionar modelos distintos con título genérico. No sustituye la identidad por imagen + embeddings.
 - **Evidencia:** reporte §7 (H-035).
 - **Estado:** vigente.
+
+## D-013 · 2026-09-25 · Esquema de salida v2: `clusters_v2`, `cluster_membership_v2`, `winners_v2`, `pair_labels`
+- **Contexto:** los clústeres v1 (`unique_product_clusters`) mezclan conteo de listados, tiers nunca calculados y persistencia que corrompe contadores (H-011, H-012). Los agentes de clustering, ganadores y UI necesitan un contrato común desde ya para trabajar en paralelo.
+- **Decisión:** el orquestador define los modelos en `saturation_engine/models/clustering_v2.py` (migración `0009_clusters_v2`, depende de 0003): `ClusterV2` con dos niveles (FAMILY ⊇ PRODUCT), `n_suppliers` = proveedores distintos activos con listados vendibles, `n_suppliers_verified`, coherencia, tier; `ClusterMembershipV2` con `join_method` (AUTO_ACCEPT, JUDGE_TEXT, JUDGE_VISION, TITLE_EXACT, PHASH, HUMAN, SINGLETON, PROPAGATED) y confianza; `WinnerV2` con `p_low_saturation` (P(S≤2)), `s_upper90`, `verification_status` (UNVERIFIED/PENDING/VERIFIED/REJECTED) y bitácora de verificación; `PairLabel` para etiquetas humanas/LLM (semilla del conjunto de evaluación). `concept_key` es cadena (no FK) porque `Concept` vive en otra rama.
+- **Consecuencia:** v1 no se toca; la UI v2 lee estas tablas; el clusterizador v2 escribe con `build_version` para poder comparar corridas.
+- **Estado:** vigente.

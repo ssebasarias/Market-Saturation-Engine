@@ -1,0 +1,168 @@
+"""
+Modelos del pipeline v2 ("Recuperar → Emparejar → Escalar → Verificar").
+
+Dos niveles de agrupación:
+  * FAMILY  — concepto/línea de producto (p. ej. "peluche de juguete"): agrupa
+              clústeres PRODUCT que comparten función y tipo de objeto.
+  * PRODUCT — mismo artículo físico vendido por distintos proveedores; las
+              variantes (color, talla, personaje, cantidad) pertenecen al mismo
+              clúster PRODUCT.
+
+La saturación se mide en el nivel PRODUCT como número de proveedores distintos
+activos con listados vendibles (`listing_kind = PRODUCT`). Ver
+`docs/bitacora/plan-v2.md` y la decisión D-013.
+"""
+
+from django.db import models
+
+from .product import Product
+
+
+class ClusterV2(models.Model):
+    LEVEL_PRODUCT = "PRODUCT"
+    LEVEL_FAMILY = "FAMILY"
+    LEVEL_CHOICES = [(LEVEL_PRODUCT, "Producto"), (LEVEL_FAMILY, "Familia")]
+
+    cluster_id = models.BigAutoField(primary_key=True)
+    level = models.CharField(max_length=16, choices=LEVEL_CHOICES, db_index=True)
+    # Clúster PRODUCT → su FAMILY. Nulo para FAMILY o mientras no se asigne.
+    parent = models.ForeignKey(
+        "self", null=True, blank=True, on_delete=models.SET_NULL, related_name="children"
+    )
+    # Clave de concepto (Concept.concept_key). Cadena, no FK: el modelo Concept vive en
+    # otra rama y se fusiona después; la integridad la valida el clusterizador.
+    concept_key = models.CharField(max_length=255, null=True, blank=True, db_index=True)
+    dominio_uso = models.CharField(max_length=64, null=True, blank=True, db_index=True)
+    canonical_title = models.TextField(null=True, blank=True)
+    representative_product = models.ForeignKey(
+        Product, null=True, blank=True, on_delete=models.SET_NULL, related_name="+"
+    )
+
+    n_listings = models.IntegerField(default=0)
+    # Proveedores distintos con listados activos de tipo PRODUCT.
+    n_suppliers = models.IntegerField(default=0, db_index=True)
+    # Proveedores distintos tras verificar con el juez los pares dudosos (nulo = sin verificar).
+    n_suppliers_verified = models.IntegerField(null=True, blank=True)
+    price_min = models.DecimalField(max_digits=12, decimal_places=2, null=True, blank=True)
+    price_median = models.DecimalField(max_digits=12, decimal_places=2, null=True, blank=True)
+    price_max = models.DecimalField(max_digits=12, decimal_places=2, null=True, blank=True)
+    # Coherencia interna: similitud fusionada media / mínima entre miembros (0-1).
+    coherence_mean = models.FloatField(null=True, blank=True)
+    coherence_min = models.FloatField(null=True, blank=True)
+    competition_tier = models.CharField(max_length=16, null=True, blank=True, db_index=True)
+
+    build_version = models.CharField(max_length=32, db_index=True)
+    created_at = models.DateTimeField(auto_now_add=True)
+    updated_at = models.DateTimeField(auto_now=True)
+
+    class Meta:
+        db_table = "clusters_v2"
+        indexes = [
+            models.Index(fields=["level", "n_suppliers"], name="clv2_level_nsup_idx"),
+            models.Index(fields=["level", "build_version"], name="clv2_level_build_idx"),
+        ]
+
+    def __str__(self) -> str:  # pragma: no cover - trivial
+        return f"ClusterV2#{self.cluster_id}[{self.level}] {self.canonical_title or ''}"
+
+
+class ClusterMembershipV2(models.Model):
+    JOIN_AUTO_ACCEPT = "AUTO_ACCEPT"      # score fusionado por encima de la banda de aceptación
+    JOIN_JUDGE_TEXT = "JUDGE_TEXT"        # aceptado por el juez LLM (texto)
+    JOIN_JUDGE_VISION = "JUDGE_VISION"    # aceptado por el juez VLM (imágenes)
+    JOIN_TITLE_EXACT = "TITLE_EXACT"      # title_core idéntico entre proveedores
+    JOIN_PHASH = "PHASH"                  # misma foto (hash perceptual)
+    JOIN_HUMAN = "HUMAN"                  # etiqueta humana
+    JOIN_SINGLETON = "SINGLETON"          # sin pares aceptados
+    JOIN_PROPAGATED = "PROPAGATED"        # asignado por pertenencia de su clúster PRODUCT a una FAMILY
+
+    product = models.ForeignKey(Product, on_delete=models.CASCADE, related_name="memberships_v2")
+    cluster = models.ForeignKey(ClusterV2, on_delete=models.CASCADE, related_name="memberships")
+    level = models.CharField(max_length=16, db_index=True)
+    join_method = models.CharField(max_length=32)
+    join_confidence = models.FloatField(null=True, blank=True)
+    build_version = models.CharField(max_length=32, db_index=True)
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        db_table = "cluster_membership_v2"
+        constraints = [
+            models.UniqueConstraint(
+                fields=["product", "level", "build_version"], name="cmv2_product_level_build_uniq"
+            ),
+        ]
+        indexes = [models.Index(fields=["cluster", "level"], name="cmv2_cluster_level_idx")]
+
+
+class WinnerV2(models.Model):
+    STATUS_UNVERIFIED = "UNVERIFIED"   # conteo sin verificar por el juez
+    STATUS_PENDING = "PENDING"         # pares dudosos encolados al juez / revisión humana
+    STATUS_VERIFIED = "VERIFIED"       # duplicados candidatos revisados; conteo confirmado
+    STATUS_REJECTED = "REJECTED"       # la verificación encontró más proveedores: ya no es ganador
+    STATUS_CHOICES = [
+        (STATUS_UNVERIFIED, "Sin verificar"),
+        (STATUS_PENDING, "Pendiente"),
+        (STATUS_VERIFIED, "Verificado"),
+        (STATUS_REJECTED, "Rechazado"),
+    ]
+
+    cluster = models.OneToOneField(ClusterV2, on_delete=models.CASCADE, related_name="winner")
+    n_suppliers = models.IntegerField()
+    # Probabilidad posterior de que el número real de proveedores sea ≤ 2 (research 04 §2).
+    p_low_saturation = models.FloatField(null=True, blank=True)
+    # Cota superior al 90 % del número de proveedores.
+    s_upper90 = models.FloatField(null=True, blank=True)
+    margin_est = models.FloatField(null=True, blank=True)
+    winner_score = models.FloatField(default=0.0, db_index=True)
+    breakdown = models.JSONField(default=dict, blank=True)
+    is_candidate = models.BooleanField(default=False, db_index=True)
+    rank = models.IntegerField(null=True, blank=True)
+    verification_status = models.CharField(
+        max_length=16, choices=STATUS_CHOICES, default=STATUS_UNVERIFIED, db_index=True
+    )
+    # Bitácora de la verificación: pares juzgados, veredictos, nuevos proveedores hallados.
+    verification_log = models.JSONField(default=list, blank=True)
+    build_version = models.CharField(max_length=32, db_index=True)
+    created_at = models.DateTimeField(auto_now_add=True)
+    updated_at = models.DateTimeField(auto_now=True)
+
+    class Meta:
+        db_table = "winners_v2"
+
+
+class PairLabel(models.Model):
+    """Etiqueta (humana o de modelo) sobre un par de listados: base del conjunto de evaluación."""
+
+    LABEL_SAME = "SAME"
+    LABEL_VARIANT = "VARIANT"
+    LABEL_DIFFERENT = "DIFFERENT"
+    LABEL_UNSURE = "UNSURE"
+    LABEL_CHOICES = [
+        (LABEL_SAME, "Mismo producto"),
+        (LABEL_VARIANT, "Variante del mismo producto"),
+        (LABEL_DIFFERENT, "Producto distinto"),
+        (LABEL_UNSURE, "No estoy seguro"),
+    ]
+    SOURCE_HUMAN = "HUMAN"
+    SOURCE_LLM = "LLM"
+
+    pid_a = models.BigIntegerField(db_index=True)
+    pid_b = models.BigIntegerField(db_index=True)
+    label = models.CharField(max_length=16, choices=LABEL_CHOICES)
+    source = models.CharField(max_length=16, default=SOURCE_HUMAN)
+    labeled_by = models.CharField(max_length=128, null=True, blank=True)
+    notes = models.TextField(null=True, blank=True)
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        db_table = "pair_labels"
+        constraints = [
+            models.UniqueConstraint(
+                fields=["pid_a", "pid_b", "source", "labeled_by"], name="pair_labels_uniq"
+            ),
+        ]
+
+    def save(self, *args, **kwargs):
+        if self.pid_a > self.pid_b:
+            self.pid_a, self.pid_b = self.pid_b, self.pid_a
+        super().save(*args, **kwargs)

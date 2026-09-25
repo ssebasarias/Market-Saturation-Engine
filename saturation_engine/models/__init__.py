@@ -27,5 +27,11 @@ from .market_intelligence import (  # noqa: F401
     MarketIntelligenceLog,
 )
 from .decider import DeciderModelVersion  # noqa: F401
+from .clustering_v2 import (  # noqa: F401
+    ClusterMembershipV2,
+    ClusterV2,
+    PairLabel,
+    WinnerV2,
+)
 from .eval import WinnerProductsEvalPair, WinnerProductsEvalReport  # noqa: F401
 
