@@ -1,0 +1,871 @@
+"""Score a PRODUCT-cluster build: load (SQL) → score (pure) → persist (``WinnerV2``).
+
+``load_build`` reads everything the model needs in a handful of queries:
+
+* members of every PRODUCT cluster of the build (supplier, active, listing
+  kind, prices, stock from ``raw_data``, visual embedding present, join method);
+* the recount of distinct active sellable suppliers per cluster with
+  ``saturation_metrics.distinct_active_suppliers`` (the stored ``n_suppliers``
+  is not trusted blindly: discrepancies are logged);
+* the cross-supplier candidate pairs that touch the members, with their band
+  and verdict: from ``pair_decisions`` (clusterizer v2, judge folded in) when
+  it has rows, otherwise ``candidate_pairs`` + the D-041 fallback bands +
+  ``pair_judgments`` (gray pairs) + human ``pair_labels`` (any pair).
+  Optional tables are read with raw SQL behind ``to_regclass`` (D-112).
+
+``score_build`` is pure over the loaded ``BuildData`` so the report can rerun
+it for the sensitivity analysis without touching the database.
+"""
+
+from __future__ import annotations
+
+import logging
+import statistics
+from collections import Counter, defaultdict
+from collections.abc import Callable, Mapping
+from dataclasses import dataclass, field
+from datetime import datetime, timezone as dt_tz
+
+from django.db import connection, transaction
+from django.utils import timezone
+
+from saturation_engine.models import ClusterV2, WinnerV2
+from saturation_engine.services.saturation_metrics import (
+    ELIGIBLE_LISTING_KINDS,
+    competition_tier,
+    distinct_active_suppliers,
+)
+
+from . import stats as st
+from .config import WINNERS_V1
+from .evidence import (
+    ACCEPT,
+    DIFFERENT,
+    GRAY,
+    REJECT,
+    SAME,
+    ClusterEvidence,
+    PairEvidence,
+    classify_band,
+    fused_score,
+    gray_tier,
+    q_gray_estimate,
+    summarize_cluster,
+    verdict_from_relation,
+)
+
+log = logging.getLogger(__name__)
+
+SOURCE_DECISIONS = "pair_decisions"
+SOURCE_FALLBACK = "candidate_pairs+D-041"
+SOURCE_NONE = "none"
+
+
+# ── data holders ──────────────────────────────────────────────────────────────
+@dataclass(frozen=True)
+class Member:
+    product_id: int
+    supplier_id: int | None
+    is_active: bool
+    listing_kind: str
+    sale_price: float | None
+    suggested_price: float | None
+    stock: float
+    has_visual: bool
+    join_method: str | None
+
+    @property
+    def eligible(self) -> bool:
+        return bool(self.is_active) and self.listing_kind in ELIGIBLE_LISTING_KINDS and self.supplier_id is not None
+
+
+@dataclass
+class ClusterRow:
+    cluster_id: int
+    canonical_title: str | None
+    representative_product_id: int | None
+    n_suppliers_stored: int
+    n_listings_stored: int
+    members: list[Member] = field(default_factory=list)
+    k: int = 0  # recount (distinct_active_suppliers)
+    pairs: list[PairEvidence] = field(default_factory=list)
+    price_min: float | None = None
+    price_max: float | None = None
+    family_id: int | None = None
+
+    @property
+    def eligible_members(self) -> list[Member]:
+        return [m for m in self.members if m.eligible]
+
+    @property
+    def suppliers(self) -> frozenset:
+        return frozenset(m.supplier_id for m in self.eligible_members)
+
+
+@dataclass
+class BuildData:
+    build: str
+    clusters: list[ClusterRow]
+    cluster_of: dict[int, int]  # product_id -> PRODUCT cluster of this build
+    unit_suppliers: dict[int, frozenset]  # cluster_id -> eligible suppliers
+    source: str  # SOURCE_DECISIONS / SOURCE_FALLBACK / SOURCE_NONE
+    source_build: str | None
+    q_gray_counts: tuple[int, int]  # judged gray pairs: (SAME, DIFFERENT)
+    q_gray_source: str
+    prior_counts: list[int]
+    prior_source: str
+    prior_visual_only: bool = False
+    judged_samples: list = field(default_factory=list)  # (band before the judge, fused, SAME/DIFFERENT, has_visual)
+    family_suppliers: dict = field(default_factory=dict)  # FAMILY cluster_id -> distinct suppliers of its products
+    recount_mismatches: list[dict] = field(default_factory=list)
+    loaded_at: str = ""
+
+    @property
+    def has_candidate_data(self) -> bool:
+        return self.source != SOURCE_NONE
+
+    def unit_of(self, pid: int, supplier: int) -> tuple[tuple, frozenset]:
+        cid = self.cluster_of.get(pid)
+        if cid is not None:
+            sups = self.unit_suppliers.get(cid) or frozenset({supplier})
+            return ("cluster", cid), sups
+        return ("supplier", supplier), frozenset({supplier})
+
+
+@dataclass
+class ClusterScore:
+    cluster_id: int
+    canonical_title: str | None
+    k: int
+    k_stored: int
+    n_listings_eligible: int
+    has_visual: bool
+    rho: float
+    lam: float
+    evidence: ClusterEvidence
+    p_low: float | None
+    p_low_lb: float | None
+    s_upper90: float | None
+    e_s: float | None
+    margin: float | None
+    in_stock: bool
+    status: str
+    eligible: bool
+    ineligible_reason: str | None
+    winner_score: float = 0.0
+    is_candidate: bool = False
+    rank: int | None = None
+    tier: str = "NONE"
+    breakdown: dict = field(default_factory=dict)
+    log: list = field(default_factory=list)
+    price_min: float | None = None
+    price_max: float | None = None
+
+
+@dataclass
+class BuildScore:
+    build: str
+    cfg: dict
+    prior: st.Prior
+    q_gray: list[float]  # per fused tier
+    q_accept: float
+    fdr: st.FdrSelection
+    rows: list[ClusterScore]
+    data: BuildData
+    lfdr_max: float = 1.0
+
+    def summary(self) -> dict:
+        rows = self.rows
+        by_status = Counter(r.status for r in rows)
+        naive = [r for r in rows if 1 <= r.k <= self.cfg["winner_threshold"]]
+        return {
+            "build": self.build,
+            "clusters": len(rows),
+            "with_suppliers": sum(1 for r in rows if r.k >= 1),
+            "naive_winners": len(naive),
+            "eligible": sum(1 for r in rows if r.eligible),
+            "candidates": sum(1 for r in rows if r.is_candidate),
+            "fdr": round(self.fdr.fdr, 6),
+            "p_cutoff": self.fdr.p_cutoff,
+            "status": dict(sorted(by_status.items())),
+            "prior": self.prior.as_dict(),
+            "q_gray_tiers": [round(q, 6) for q in self.q_gray],
+            "q_gray_fused_edges": list(self.cfg["q_gray_fused_edges"]),
+            "q_accept_unmerged": round(self.q_accept, 6),
+            "q_source": self.data.q_gray_source,
+            "lfdr_max": self.lfdr_max,
+            "source": self.data.source,
+            "source_build": self.data.source_build,
+            "recount_mismatches": len(self.data.recount_mismatches),
+        }
+
+
+# ── SQL helpers ───────────────────────────────────────────────────────────────
+def _table_exists(name: str) -> bool:
+    with connection.cursor() as cur:
+        cur.execute("SELECT to_regclass(%s) IS NOT NULL", [name])
+        return bool(cur.fetchone()[0])
+
+
+def _columns(name: str) -> set[str]:
+    with connection.cursor() as cur:
+        cur.execute(
+            "SELECT column_name FROM information_schema.columns "
+            "WHERE table_schema = current_schema() AND table_name = %s",
+            [name],
+        )
+        return {r[0] for r in cur.fetchall()}
+
+
+def _rows(sql: str, params: list | None = None) -> list[tuple]:
+    with connection.cursor() as cur:
+        cur.execute(sql, params or [])
+        return cur.fetchall()
+
+
+def _f(x) -> float | None:
+    return None if x is None else float(x)
+
+
+_STOCK_SQL = r"""
+    (SELECT COALESCE(SUM(CASE WHEN (w->>'stock') ~ '^-?[0-9]+(\.[0-9]+)?$' THEN (w->>'stock')::numeric ELSE 0 END), 0)
+       FROM jsonb_array_elements(CASE WHEN jsonb_typeof(p.raw_data->'warehouse_product') = 'array'
+                                      THEN p.raw_data->'warehouse_product' ELSE '[]'::jsonb END) w)
+  + (SELECT COALESCE(SUM(CASE WHEN (v->>'stock') ~ '^-?[0-9]+(\.[0-9]+)?$' THEN (v->>'stock')::numeric ELSE 0 END), 0)
+       FROM jsonb_array_elements(CASE WHEN jsonb_typeof(p.raw_data->'variations') = 'array'
+                                      THEN p.raw_data->'variations' ELSE '[]'::jsonb END) v)
+"""
+
+
+def _decisions_source_build(build: str, requested: str | None) -> str | None:
+    if not _table_exists("pair_decisions"):
+        return None
+    if requested:
+        n = _rows("SELECT COUNT(*) FROM pair_decisions WHERE build_version = %s", [requested])[0][0]
+        return requested if n else None
+    if _rows("SELECT EXISTS (SELECT 1 FROM pair_decisions WHERE build_version = %s)", [build])[0][0]:
+        return build
+    r = _rows("SELECT build_version FROM pair_decisions GROUP BY 1 ORDER BY MAX(created_at) DESC LIMIT 1")
+    return r[0][0] if r else None
+
+
+def _majority(verdicts: list[str | None]) -> str | None:
+    vs = [v for v in verdicts if v in (SAME, DIFFERENT)]
+    if not vs:
+        return None
+    n_same = sum(1 for v in vs if v == SAME)
+    return SAME if n_same * 2 >= len(vs) else DIFFERENT  # tie -> SAME (conservative: possible duplicate)
+
+
+def _judge_verdicts(pids: list[int] | None, cfg: Mapping) -> dict[tuple[int, int], str | None]:
+    """Latest verdict per (pair, model) from ``pair_judgments``; majority over models."""
+    if not _table_exists("pair_judgments"):
+        return {}
+    cols = _columns("pair_judgments")
+    rel = "relation" if "relation" in cols else "NULL"
+    same = "same_product" if "same_product" in cols else "NULL"
+    model = "model" if "model" in cols else "''"
+    order = "created_at" if "created_at" in cols else "id"
+    where, params = "", []
+    if pids is not None:
+        where, params = "WHERE pid_a = ANY(%s) OR pid_b = ANY(%s)", [pids, pids]
+    rows = _rows(
+        f"""SELECT DISTINCT ON (pid_a, pid_b, {model}) pid_a, pid_b, {rel}, {same}
+            FROM pair_judgments {where} ORDER BY pid_a, pid_b, {model}, {order} DESC""",
+        params,
+    )
+    per: dict[tuple[int, int], list] = defaultdict(list)
+    for a, b, r, s in rows:
+        v = verdict_from_relation(r, cfg)
+        if v is None and r is None and s is not None:
+            v = verdict_from_relation(bool(s), cfg)
+        per[(int(a), int(b))].append(v)
+    return {k: _majority(v) for k, v in per.items()}
+
+
+def _human_verdicts(pids: list[int] | None) -> dict[tuple[int, int], str | None]:
+    if not _table_exists("pair_labels"):
+        return {}
+    where, params = "WHERE source = 'HUMAN'", []
+    if pids is not None:
+        where += " AND (pid_a = ANY(%s) OR pid_b = ANY(%s))"
+        params = [pids, pids]
+    per: dict[tuple[int, int], list] = defaultdict(list)
+    for a, b, lab in _rows(f"SELECT pid_a, pid_b, label FROM pair_labels {where}", params):
+        per[(int(a), int(b))].append({"SAME": SAME, "VARIANT": SAME, "DIFFERENT": DIFFERENT}.get(lab))
+    return {k: _majority(v) for k, v in per.items()}
+
+
+def _fold(band0: str, human: str | None, judge: str | None) -> tuple[str, str | None]:
+    """Final band + verdict: a human label decides any pair; the judge only gray ones."""
+    if human in (SAME, DIFFERENT):
+        return (ACCEPT if human == SAME else REJECT), human
+    if band0 == GRAY and judge in (SAME, DIFFERENT):
+        return (ACCEPT if judge == SAME else REJECT), judge
+    return band0, None
+
+
+_DECISION_SAME = {"JUDGE_SAME", "HUMAN_SAME"}
+_DECISION_DIFF = {"JUDGE_DIFFERENT", "HUMAN_DIFFERENT"}
+
+
+def _decision_verdict(band: str, band_initial: str, reason: str | None) -> str | None:
+    if reason in _DECISION_SAME:
+        return SAME
+    if reason in _DECISION_DIFF:
+        return DIFFERENT
+    if band_initial == GRAY and band != GRAY:  # the judge moved it (unknown reason name)
+        return SAME if band == ACCEPT else DIFFERENT
+    return None
+
+
+# ── loading ───────────────────────────────────────────────────────────────────
+def load_build(
+    build: str,
+    *,
+    decisions_build: str | None = None,
+    cfg: Mapping | None = None,
+    prior_source: str = "auto",
+    progress: Callable[[str], None] | None = None,
+) -> BuildData:
+    """Load the PRODUCT clusters of ``build`` and all the evidence around them."""
+    cfg = cfg or WINNERS_V1
+    say = progress or (lambda msg: log.info(msg))
+
+    clusters: dict[int, ClusterRow] = {}
+    for c in ClusterV2.objects.filter(build_version=build, level=ClusterV2.LEVEL_PRODUCT).order_by("cluster_id").values(
+        "cluster_id", "canonical_title", "representative_product_id", "n_suppliers", "n_listings", "parent_id"
+    ):
+        clusters[c["cluster_id"]] = ClusterRow(
+            cluster_id=c["cluster_id"],
+            canonical_title=c["canonical_title"],
+            representative_product_id=c["representative_product_id"],
+            n_suppliers_stored=int(c["n_suppliers"] or 0),
+            n_listings_stored=int(c["n_listings"] or 0),
+            family_id=c["parent_id"],
+        )
+    say(f"{len(clusters)} PRODUCT clusters in build {build!r}")
+    has_pe = _table_exists("product_embeddings")
+    visual_sql = (
+        "EXISTS (SELECT 1 FROM product_embeddings e WHERE e.product_id = p.product_id AND e.embedding_visual IS NOT NULL)"
+        if has_pe else "FALSE"
+    )
+    rows = _rows(
+        f"""SELECT m.cluster_id, p.product_id, p.supplier_id, p.is_active, p.listing_kind,
+                   p.sale_price, p.suggested_price, {_STOCK_SQL} AS stock, {visual_sql} AS has_visual,
+                   m.join_method
+            FROM cluster_membership_v2 m
+            JOIN clusters_v2 c ON c.cluster_id = m.cluster_id
+            JOIN products p ON p.product_id = m.product_id
+            WHERE c.build_version = %s AND c.level = 'PRODUCT' AND m.level = 'PRODUCT'
+            ORDER BY m.cluster_id, p.product_id""",
+        [build],
+    )
+    cluster_of: dict[int, int] = {}
+    for cid, pid, sup, active, kind, sale, sugg, stock, vis, join in rows:
+        c = clusters.get(cid)
+        if c is None:
+            continue
+        c.members.append(Member(int(pid), None if sup is None else int(sup), bool(active), kind,
+                                _f(sale), _f(sugg), float(stock or 0), bool(vis), join))
+        cluster_of[int(pid)] = cid
+    say(f"{len(rows)} PRODUCT memberships loaded")
+
+    mismatches = []
+    for c in clusters.values():
+        c.k = distinct_active_suppliers([m.product_id for m in c.members])
+        if c.k != c.n_suppliers_stored:
+            mismatches.append({"cluster_id": c.cluster_id, "stored": c.n_suppliers_stored, "recount": c.k})
+        prices = [m.sale_price for m in c.eligible_members if m.sale_price]
+        c.price_min, c.price_max = (min(prices), max(prices)) if prices else (None, None)
+    if mismatches:
+        say(f"WARNING: {len(mismatches)} clusters whose stored n_suppliers differs from the recount")
+    unit_suppliers = {cid: c.suppliers for cid, c in clusters.items()}
+    fam: dict[int, set] = defaultdict(set)
+    for c in clusters.values():
+        if c.family_id is not None:
+            fam[c.family_id] |= set(c.suppliers)
+    family_suppliers = {fid: len(sups) for fid, sups in fam.items()}
+
+    sellable = {
+        int(pid): int(sup)
+        for pid, sup in _rows(
+            "SELECT product_id, supplier_id FROM products WHERE is_active AND listing_kind = ANY(%s) "
+            "AND supplier_id IS NOT NULL",
+            [list(ELIGIBLE_LISTING_KINDS)],
+        )
+    }
+    member_pids = sorted(cluster_of)
+    src_build = _decisions_source_build(build, decisions_build)
+    has_cp = _table_exists("candidate_pairs")
+    pairs_raw: list[tuple] = []  # (a, b, band, was_gray, verdict, reason, visual, title, fused)
+    judged: list[tuple] = []  # (band before the judge, fused, SAME/DIFFERENT, has_visual)
+    q_sources: list[str] = []
+    if src_build is not None:
+        source = SOURCE_DECISIONS
+        join_cp = (
+            "LEFT JOIN candidate_pairs cp ON cp.pid_a = d.pid_a AND cp.pid_b = d.pid_b" if has_cp else ""
+        )
+        sig = "cp.visual_cos, cp.title_cos_minilm" if has_cp else "NULL, NULL"
+        for a, b, band, bi, reason, vis, ttl, fz in _rows(
+            f"""SELECT d.pid_a, d.pid_b, d.band, d.band_initial, d.reason, {sig}, d.fused
+                FROM pair_decisions d {join_cp}
+                WHERE d.build_version = %s AND NOT d.same_supplier AND d.band <> 'SAME_SUPPLIER'
+                  AND (d.band <> 'REJECT' OR d.band_initial = 'GRAY' OR d.reason LIKE 'HUMAN%%')
+                  AND (d.pid_a = ANY(%s) OR d.pid_b = ANY(%s))""",
+            [src_build, member_pids, member_pids],
+        ):
+            verdict = _decision_verdict(band, bi, reason)
+            fz = _f(fz) if fz is not None else fused_score(vis, ttl)
+            pairs_raw.append((int(a), int(b), band, bi == GRAY, verdict, reason, _f(vis), _f(ttl), fz))
+        # judged samples for q: the decisions build's own judge verdicts ...
+        seen_j: set[tuple[int, int]] = set()
+        vis_sel = "cp.visual_cos IS NOT NULL" if has_cp else "FALSE"
+        for a, b, bi, fz, rel, hv in _rows(
+            f"""SELECT d.pid_a, d.pid_b, d.band_initial, d.fused, d.judge_relation, {vis_sel}
+                FROM pair_decisions d {join_cp}
+                WHERE d.build_version = %s AND NOT d.same_supplier AND d.judge_relation IS NOT NULL""",
+            [src_build],
+        ):
+            v = verdict_from_relation(rel, cfg)
+            if v is not None:
+                judged.append((bi, _f(fz), v, bool(hv)))
+                seen_j.add((int(a), int(b)))
+        if judged:
+            q_sources.append(f"pair_decisions:{src_build}")
+        # ... plus pair_judgments on the build's pairs that its judge did not see
+        judge = {k: v for k, v in _judge_verdicts(None, cfg).items() if v is not None and k not in seen_j}
+        if judge:
+            keys = list(judge)
+            n0 = len(judged)
+            for a, b, bi, fz, hv in _rows(
+                f"""SELECT d.pid_a, d.pid_b, d.band_initial, d.fused, {vis_sel} FROM pair_decisions d
+                   JOIN unnest(%s::bigint[], %s::bigint[]) AS k(a, b) ON d.pid_a = k.a AND d.pid_b = k.b
+                   {join_cp}
+                   WHERE d.build_version = %s AND NOT d.same_supplier""",
+                [[k[0] for k in keys], [k[1] for k in keys], src_build],
+            ):
+                judged.append((bi, _f(fz), judge[(int(a), int(b))], bool(hv)))
+            if len(judged) > n0:
+                q_sources.append(f"pair_judgments sobre pares de {src_build}")
+    elif has_cp:
+        source = SOURCE_FALLBACK
+        b = cfg["bands"]
+        vis_floor = min(b["title_exact_visual_min"], b["phash_visual_min"], b["gray_visual_min"])
+        judge = _judge_verdicts(None, cfg)
+        human = _human_verdicts(member_pids)
+        seen: set[tuple[int, int]] = set()
+        for a, bb, vis, ttl, jac, ph, pr, tce in _rows(
+            """SELECT pid_a, pid_b, visual_cos, title_cos_minilm, token_jaccard, phash_min_hamming,
+                      price_ratio, title_core_equal
+               FROM candidate_pairs
+               WHERE NOT same_supplier AND (pid_a = ANY(%s) OR pid_b = ANY(%s))
+                 AND NOT (visual_cos IS NOT NULL AND visual_cos < %s
+                          AND title_cos_minilm IS NOT NULL AND title_cos_minilm < %s)""",
+            [member_pids, member_pids, vis_floor, b["reject_title_below"]],
+        ):
+            key = (int(a), int(bb))
+            seen.add(key)
+            band0, reason = classify_band(vis, ttl, jac, ph, pr, bool(tce), cfg)
+            band, verdict = _fold(band0, human.get(key), judge.get(key))
+            pairs_raw.append((key[0], key[1], band, band0 == GRAY, verdict, reason, _f(vis), _f(ttl),
+                              fused_score(vis, ttl)))
+        for key, hv in human.items():  # labelled pairs outside the prefilter
+            if key not in seen and hv is not None:
+                pairs_raw.append((key[0], key[1], ACCEPT if hv == SAME else REJECT, False, hv, "HUMAN",
+                                  None, None, None))
+        if judge:  # judged samples: every judged pair with the fallback band it would get
+            keys = list(judge)
+            for a, bb, vis, ttl, jac, ph, pr, tce in _rows(
+                """SELECT cp.pid_a, cp.pid_b, visual_cos, title_cos_minilm, token_jaccard, phash_min_hamming,
+                          price_ratio, title_core_equal
+                   FROM candidate_pairs cp
+                   JOIN unnest(%s::bigint[], %s::bigint[]) AS k(a, b) ON cp.pid_a = k.a AND cp.pid_b = k.b
+                   WHERE NOT cp.same_supplier""",
+                [[k[0] for k in keys], [k[1] for k in keys]],
+            ):
+                v = judge.get((int(a), int(bb)))
+                if v is not None:
+                    judged.append((classify_band(vis, ttl, jac, ph, pr, bool(tce), cfg)[0], fused_score(vis, ttl), v,
+                                   vis is not None))
+            if judged:
+                q_sources.append("pair_judgments (bandas D-041)")
+    else:
+        source = SOURCE_NONE
+
+    q_same = sum(1 for bi, _, v, _h in judged if bi == GRAY and v == SAME)
+    q_diff = sum(1 for bi, _, v, _h in judged if bi == GRAY and v == DIFFERENT)
+    q_src = " + ".join(q_sources) if q_sources else "solo los priors Beta (sin pares juzgados)"
+    for a, b, band, was_gray, verdict, reason, vis, ttl, fz in pairs_raw:
+        for inside, other in ((a, b), (b, a)):
+            cid = cluster_of.get(inside)
+            if cid is None or cluster_of.get(other) == cid:
+                continue
+            other_sup = sellable.get(other)
+            if other_sup is None:
+                continue
+            clusters[cid].pairs.append(
+                PairEvidence(inside, other, other_sup, band, was_gray, verdict, vis, ttl, reason, fz))
+    say(f"{len(pairs_raw)} candidate pairs from {source} ({src_build or '-'}); "
+        f"{len(judged)} judged pairs for q (gray SAME={q_same} DIFFERENT={q_diff})")
+
+    counts = [c.k for c in clusters.values() if c.k >= 1]
+    visual_counts = [c.k for c in clusters.values()
+                     if c.k >= 1 and any(m.has_visual for m in c.eligible_members)]
+    use_title = prior_source == "title_core" or (prior_source == "auto" and len(counts) < cfg["prior_min_clusters"])
+    visual_only = False
+    if use_title:
+        counts = [
+            int(n)
+            for (n,) in _rows(
+                """SELECT COUNT(DISTINCT supplier_id) FROM products
+                   WHERE is_active AND listing_kind = ANY(%s) AND supplier_id IS NOT NULL
+                     AND title_core IS NOT NULL AND title_core <> '' GROUP BY title_core""",
+                [list(ELIGIBLE_LISTING_KINDS)],
+            )
+        ]
+        psrc = "title_core"
+    elif len(visual_counts) >= cfg["prior_min_clusters"]:
+        counts, psrc, visual_only = visual_counts, "build (estrato con embedding visual)", True
+    else:
+        psrc = "build"
+    return BuildData(
+        build=build,
+        clusters=list(clusters.values()),
+        cluster_of=cluster_of,
+        unit_suppliers=unit_suppliers,
+        source=source,
+        source_build=src_build,
+        q_gray_counts=(int(q_same), int(q_diff)),
+        q_gray_source=q_src,
+        judged_samples=judged,
+        prior_counts=counts,
+        prior_source=psrc,
+        prior_visual_only=visual_only,
+        family_suppliers=family_suppliers,
+        recount_mismatches=mismatches,
+        loaded_at=datetime.now(dt_tz.utc).isoformat(timespec="seconds"),
+    )
+
+
+# ── scoring (pure over BuildData) ─────────────────────────────────────────────
+def effective_lfdr_max(cfg: Mapping) -> float:
+    """Local cap on each candidate's lfdr: ``cfg["lfdr_max"]`` or ``2·alpha`` (capped at 1)."""
+    v = cfg.get("lfdr_max")
+    return float(min(1.0, 2.0 * float(cfg["alpha"]) if v is None else float(v)))
+
+
+def gray_tier_labels(edges) -> list[str]:
+    edges = list(edges)
+    if not edges:
+        return ["sin foto", "con foto"]
+    labs = [f"con foto, fused < {edges[0]}"] + [f"con foto, fused ≥ {e}" for e in edges]
+    return ["sin foto"] + labs
+
+
+def estimate_q(judged, cfg: Mapping) -> tuple[list[float], float, dict]:
+    """Probabilities that a pending unit is a true duplicate, from judged pairs.
+
+    * gray, per tier (``gray_tier``: without photo / with photo by fused-score tier):
+      Beta ``q_gray_prior`` updated with the judged pairs whose band before the judge
+      was GRAY, with the SAME count divided by ``judge_sensitivity`` (the judge misses
+      duplicates; its false "same" rate is not subtracted, D-074);
+    * accepted but unmerged: Beta ``q_accept_prior`` updated with the judged
+      ACCEPT-band pairs (``q_accept_unmerged`` when there are none).
+    Overrides for the sensitivity analysis: ``q_gray_override`` / ``q_gray_scale``,
+    ``q_accept_override``; ``q_gray_tiers_override`` / ``q_counts_override`` pin the
+    values of a persisted run (the judged-pair tables grow while other agents work).
+    ``judged`` rows are ``(band before the judge, fused, SAME/DIFFERENT[, has_visual])``.
+    """
+    edges = list(cfg["q_gray_fused_edges"])
+    sens = float(cfg.get("judge_sensitivity") or 1.0)
+    n_tiers = len(edges) + 2
+    counts = {"gray_tiers": [], "accept": [0, 0], "judge_sensitivity": sens}
+    samples = [(r[0], r[1], r[2], (r[3] if len(r) > 3 else True)) for r in judged]
+    tiers = []
+    for t in range(n_tiers):
+        ns = sum(1 for bi, fz, v, hv in samples if bi == GRAY and gray_tier(hv, fz, edges) == t and v == SAME)
+        nd = sum(1 for bi, fz, v, hv in samples if bi == GRAY and gray_tier(hv, fz, edges) == t and v == DIFFERENT)
+        counts["gray_tiers"].append([ns, nd])
+        n_same = min(ns / sens, ns + nd)
+        if cfg.get("q_gray_override") is None:
+            q = q_gray_estimate(n_same, ns + nd - n_same, cfg)
+        else:
+            q = float(cfg["q_gray_override"])
+        tiers.append(min(1.0, q * float(cfg.get("q_gray_scale", 1.0))))
+    pinned = cfg.get("q_gray_tiers_override")
+    if pinned is not None and len(pinned) == len(tiers):  # reproduce a persisted run exactly
+        tiers = [min(1.0, float(q) * float(cfg.get("q_gray_scale", 1.0))) for q in pinned]
+    ns = sum(1 for bi, _, v, _h in samples if bi == ACCEPT and v == SAME)
+    nd = sum(1 for bi, _, v, _h in samples if bi == ACCEPT and v == DIFFERENT)
+    counts["accept"] = [ns, nd]
+    if cfg.get("q_counts_override") is not None:
+        counts = cfg["q_counts_override"]
+    if cfg.get("q_accept_override") is not None:
+        qa = float(cfg["q_accept_override"])
+    elif ns + nd:
+        qa = q_gray_estimate(ns, nd, cfg, prior_key="q_accept_prior")
+    else:
+        qa = float(cfg["q_accept_unmerged"])
+    return tiers, qa, counts
+
+
+def derive_lam(counts, cfg: Mapping) -> float:
+    """Expected intruders per cluster: ``cfg["lam"]`` if forced, else
+    ``intruder_rate · mean(k - 1)`` over ``counts`` (see config / D-072)."""
+    if cfg.get("lam") is not None:
+        return float(cfg["lam"])
+    ks = [int(k) for k in counts if k and int(k) >= 1]
+    if not ks:
+        return 0.0
+    return float(cfg["intruder_rate"]) * float(statistics.fmean(ks) - 1.0)
+
+
+def _judge_verified(c: ClusterRow, cfg: Mapping) -> bool:
+    """Every supplier other than the representative's joined through the judge or a human."""
+    elig = c.eligible_members
+    if len({m.supplier_id for m in elig}) < 2:
+        return False
+    rep_sup = next((m.supplier_id for m in elig if m.product_id == c.representative_product_id), elig[0].supplier_id)
+    methods = set(cfg["judge_join_methods"])
+    by_sup: dict[int, set] = defaultdict(set)
+    for m in elig:
+        by_sup[m.supplier_id].add(m.join_method)
+    return all(by_sup[s] & methods for s in by_sup if s != rep_sup)
+
+
+def _r(x, n=6):
+    return None if x is None else round(float(x), n)
+
+
+def score_build(data: BuildData, cfg: Mapping | None = None, *, prior: st.Prior | None = None) -> BuildScore:
+    """Score every PRODUCT cluster of ``data`` (see ``stats`` for the model)."""
+    cfg = dict(cfg or WINNERS_V1)
+    pi = float(cfg["pi"])
+    thr = int(cfg["winner_threshold"])
+    q_tiers, q_accept, q_counts = estimate_q(data.judged_samples, cfg)
+    edges = list(cfg["q_gray_fused_edges"])
+
+    def q_gray(p: PairEvidence) -> float:
+        return q_tiers[gray_tier(p.visual_cos is not None, p.fused, edges)]
+
+    lfdr_max = effective_lfdr_max(cfg)
+    explicit = cfg["error_model"] == "explicit"
+    if cfg["error_model"] not in ("explicit", "rho"):
+        raise ValueError("error_model must be 'explicit' or 'rho'")
+
+    counts = data.prior_counts or [c.k for c in data.clusters if c.k >= 1]
+    lam_base = derive_lam(counts, cfg)
+    prep = []
+    for c in data.clusters:
+        elig = c.eligible_members
+        has_visual = any(m.has_visual for m in elig)
+        evid = summarize_cluster(c.suppliers, c.pairs, data.unit_of, q_gray, cfg, q_accept=q_accept)
+        rho_base = cfg["rho_visual"] if has_visual else cfg["rho_text_only"]
+        if explicit:
+            rho, pq, ps = rho_base, evid.pending_q, evid.pending_size
+        else:
+            f = evid.n_gray_pending / evid.n_gray_pairs if evid.n_gray_pairs else 0.0
+            rho, pq, ps = round(max(cfg["rho_min"], rho_base - cfg["rho_gray_delta"] * f), 3), [], []
+        lam = cfg["lam_judge_verified"] if _judge_verified(c, cfg) else lam_base
+        prep.append((c, elig, has_visual, evid, float(rho), float(lam), pq, ps))
+
+    if prior is None:
+        rhos = [p[4] for p in prep if p[0].k >= 1 and (p[2] or not data.prior_visual_only)] or [cfg["rho_visual"]]
+        prior = st.fit_prior(counts, rho=float(statistics.fmean(rhos)), lam=lam_base, pi=pi)
+        prior = st.Prior(r=prior.r, mu=prior.mu, method=prior.method, n_obs=prior.n_obs, loglik=prior.loglik,
+                         fit_params={**prior.fit_params, "counts_source": data.prior_source})
+    k_max = max([p[0].k + sum(p[7]) for p in prep] + [thr + 1])
+    smax = st.support_size(k_max, prior, pi)
+
+    rows: list[ClusterScore] = []
+    now = timezone.now().isoformat(timespec="seconds")
+    for c, elig, has_visual, evid, rho, lam, pq, ps in prep:
+        k = c.k
+        status = st.verification_status(k, data.has_candidate_data and has_visual, evid.n_gray_pending,
+                                        len(evid.judged_same_suppliers))
+        margin = st.margin_est(((m.sale_price, m.suggested_price) for m in elig),
+                               min_price=cfg["price_min_cop"], max_margin=cfg["margin_max_plausible"])
+        in_stock = any(m.stock > 0 for m in elig)
+        if k >= 1:
+            post = st.posterior_s(k, prior, rho, lam, pi, pending_q=pq, pending_size=ps, smax=smax)
+            p_low = st.p_low_saturation(post, thr)
+            s_up = float(st.s_upper(post, 0.90))
+            e_s = post.mean()
+            p_lb = st.p_low_lower_bound(k, prior, rho, lam, pi, pending_q=pq, pending_size=ps,
+                                        n0=cfg["pessimistic_n0"], level=cfg["pessimistic_level"], smax=smax)
+        else:
+            p_low = p_lb = s_up = e_s = None
+        reason = None
+        if k < 1:
+            reason = "sin listados vendibles activos"
+        elif len(elig) < cfg["min_listings"]:
+            reason = f"menos de {cfg['min_listings']} listados vendibles"
+        elif k > thr:
+            reason = f"{k} proveedores (> {thr})"
+        elif status == WinnerV2.STATUS_REJECTED:
+            reason = "el juez confirmó duplicados de otros proveedores"
+        elif not any((m.sale_price or 0) >= cfg["price_min_cop"] for m in elig):
+            reason = f"precio de venta no plausible (< {cfg['price_min_cop']:,.0f} COP)"
+        score, score_parts = st.winner_score(p_lb or 0.0, margin, in_stock)
+        rows.append(
+            ClusterScore(
+                cluster_id=c.cluster_id, canonical_title=c.canonical_title, k=k, k_stored=c.n_suppliers_stored,
+                n_listings_eligible=len(elig), has_visual=has_visual, rho=rho, lam=lam, evidence=evid,
+                p_low=p_low, p_low_lb=p_lb, s_upper90=s_up, e_s=e_s, margin=margin, in_stock=in_stock,
+                status=status, eligible=reason is None, ineligible_reason=reason, winner_score=score,
+                tier=competition_tier(k), price_min=c.price_min, price_max=c.price_max,
+            )
+        )
+        rows[-1].breakdown = {"score": score_parts}  # completed after the FDR step
+
+    elig_rows = [r for r in rows if r.eligible]
+    fdr = st.bayes_fdr_select([r.p_low for r in elig_rows], alpha=float(cfg["alpha"]),
+                              lfdr_max=lfdr_max)
+    for r, sel in zip(elig_rows, fdr.selected):
+        r.is_candidate = bool(sel)
+    cands = sorted((r for r in rows if r.is_candidate), key=lambda r: (-r.winner_score, -(r.p_low or 0), r.cluster_id))
+    for i, r in enumerate(cands, 1):
+        r.rank = i
+    for r, c in zip(rows, data.clusters):
+        r.log = _verification_log(r, c, data, now, fdr.p_cutoff)
+
+    params = {
+        "version": cfg["version"], "error_model": cfg["error_model"], "pi": pi, "alpha": cfg["alpha"],
+        "rho_visual": cfg["rho_visual"], "rho_text_only": cfg["rho_text_only"], "lam": round(lam_base, 6),
+        "lam_forced": cfg["lam"] is not None, "intruder_rate": cfg["intruder_rate"],
+        "q_gray_tiers": [round(q, 6) for q in q_tiers], "q_gray_fused_edges": edges,
+        "q_gray_tier_labels": gray_tier_labels(edges), "judge_sensitivity": cfg.get("judge_sensitivity"),
+        "q_accept_unmerged": round(q_accept, 6), "q_judged_counts": q_counts,
+        "q_judged_same": cfg["q_judged_same"],
+        "pessimistic_n0": cfg["pessimistic_n0"], "pessimistic_level": cfg["pessimistic_level"],
+        "min_listings": cfg["min_listings"], "lfdr_max": lfdr_max,
+        "price_min_cop": cfg["price_min_cop"], "margin_max_plausible": cfg["margin_max_plausible"],
+        "q_gray_source": cfg.get("q_source_override") or data.q_gray_source,
+        "evidence_source": data.source, "evidence_build": data.source_build,
+        "prior": prior.as_dict(), "smax": smax,
+    }
+    fdr_info = {"alpha": fdr.alpha, "lfdr_max": lfdr_max, "set_fdr": round(fdr.fdr, 6),
+                "n_selected": fdr.n_selected,
+                "p_cutoff": _r(fdr.p_cutoff), "n_eligible": len(elig_rows)}
+    by_id = {c.cluster_id: c for c in data.clusters}
+    for r in rows:
+        ev = r.evidence
+        r.breakdown = {
+            "model": "winners-v2",
+            "n_suppliers": r.k,
+            "n_suppliers_stored": r.k_stored,
+            "n_listings_eligible": r.n_listings_eligible,
+            "p_low": _r(r.p_low),
+            "p_low_lb": _r(r.p_low_lb),
+            "s_upper90": r.s_upper90,
+            "e_s": _r(r.e_s, 4),
+            "rho": r.rho,
+            "lam": r.lam,
+            "has_visual": r.has_visual,
+            # Upper bound of S inside the snapshot IF every duplicate fell in the same FAMILY
+            # (concept); families split real products (H-068), so it is context, not a constraint.
+            "family": {"cluster_id": fam_id, "n_suppliers": data.family_suppliers.get(fam_id)}
+            if (fam_id := by_id[r.cluster_id].family_id) is not None else None,
+            "pending": {
+                **ev.counts(),
+                "units": [
+                    {"key": f"{u.key[0]}:{u.key[1]}", "kind": u.kind, "q": _r(u.q, 4), "new_suppliers": u.size,
+                     "pair": [u.best_pair.member_pid, u.best_pair.other_pid],
+                     "visual_cos": _r(u.best_pair.visual_cos, 4)}
+                    for u in ev.units[:10]
+                ],
+            },
+            "margin": _r(r.margin),
+            "in_stock": r.in_stock,
+            "status": r.status,
+            "eligible": r.eligible,
+            "ineligible_reason": r.ineligible_reason,
+            "fdr": {**fdr_info, "selected": r.is_candidate},
+            "score": r.breakdown["score"],
+            "params": params,
+        }
+    return BuildScore(build=data.build, cfg=cfg, prior=prior, q_gray=q_tiers, q_accept=q_accept, fdr=fdr,
+                      rows=rows, data=data, lfdr_max=lfdr_max)
+
+
+def _outcome(r: ClusterScore, p_cutoff: float | None) -> str:
+    if r.is_candidate:
+        return f"candidato (rank {r.rank}); P(S ≤ 2) = {r.p_low:.3f}"
+    if r.ineligible_reason:
+        return f"no elegible: {r.ineligible_reason}"
+    cut = "sin candidatos" if p_cutoff is None else f"corte {p_cutoff:.3f}"
+    return f"no seleccionado: P(S ≤ 2) = {r.p_low:.3f} ({cut})"
+
+
+def _verification_log(r: ClusterScore, c: ClusterRow, data: BuildData, now: str,
+                      p_cutoff: float | None = None) -> list[dict]:
+    ev = r.evidence
+    out = [{
+        "step": "recount", "at": now,
+        "detail": f"{r.k} proveedores distintos activos con listados vendibles (almacenado: {r.k_stored})",
+        "n_suppliers": r.k, "n_suppliers_stored": r.k_stored,
+    }]
+    if not data.has_candidate_data:
+        out.append({"step": "candidates", "at": now, "detail": "sin tablas de pares candidatos: no se pudo verificar"})
+    else:
+        out.append({
+            "step": "candidates", "at": now, "source": data.source, "source_build": data.source_build,
+            "detail": (f"{ev.n_gray_pairs} pares grises con otros proveedores ({ev.n_gray_judged} juzgados, "
+                       f"{ev.n_gray_pending} pendientes); {ev.n_accept_unmerged_pairs} aceptados sin fusionar; "
+                       f"{len(ev.units)} unidades pendientes"),
+            **ev.counts(),
+        })
+        for p in ev.examples:
+            e = {"step": "judge" if p.verdict else "pending", "at": now, **p.as_log()}
+            out.append(e)
+    res = {"step": "result", "at": now, "status": r.status, "detail": _outcome(r, p_cutoff),
+           "p_low": _r(r.p_low, 4), "is_candidate": r.is_candidate}
+    if r.status in (WinnerV2.STATUS_VERIFIED, WinnerV2.STATUS_REJECTED):
+        res["n_suppliers_verified"] = r.k + len(ev.judged_same_suppliers)
+    out.append(res)
+    return out
+
+
+# ── persistence ───────────────────────────────────────────────────────────────
+WINNER_FIELDS = ["n_suppliers", "p_low_saturation", "s_upper90", "margin_est", "winner_score", "breakdown",
+                 "is_candidate", "rank", "verification_status", "verification_log", "build_version", "updated_at"]
+
+
+def persist(result: BuildScore, *, rebuild: bool = False, batch_size: int = 1000) -> dict:
+    """Upsert one ``WinnerV2`` per PRODUCT cluster and the cluster's ``competition_tier``. Idempotent."""
+    ids = [r.cluster_id for r in result.rows]
+    now = timezone.now()
+    created = updated = deleted = tiers = 0
+    with transaction.atomic():
+        if rebuild:
+            deleted = WinnerV2.objects.filter(cluster_id__in=ids).delete()[0]
+        existing = {w.cluster_id: w for w in WinnerV2.objects.filter(cluster_id__in=ids)}
+        new, upd = [], []
+        for r in result.rows:
+            vals = dict(
+                n_suppliers=r.k, p_low_saturation=_r(r.p_low), s_upper90=r.s_upper90, margin_est=_r(r.margin),
+                winner_score=round(float(r.winner_score), 6), breakdown=r.breakdown, is_candidate=r.is_candidate,
+                rank=r.rank, verification_status=r.status, verification_log=r.log, build_version=result.build,
+                updated_at=now,
+            )
+            w = existing.get(r.cluster_id)
+            if w is None:
+                new.append(WinnerV2(cluster_id=r.cluster_id, **vals))
+            else:
+                for k, v in vals.items():
+                    setattr(w, k, v)
+                upd.append(w)
+        WinnerV2.objects.bulk_create(new, batch_size=batch_size)
+        WinnerV2.objects.bulk_update(upd, WINNER_FIELDS, batch_size=batch_size)
+        created, updated = len(new), len(upd)
+        tier_of = {r.cluster_id: r.tier for r in result.rows}
+        changed = []
+        for c in ClusterV2.objects.filter(cluster_id__in=ids).only("cluster_id", "competition_tier"):
+            if c.competition_tier != tier_of[c.cluster_id]:
+                c.competition_tier = tier_of[c.cluster_id]
+                c.updated_at = now
+                changed.append(c)
+        ClusterV2.objects.bulk_update(changed, ["competition_tier", "updated_at"], batch_size=batch_size)
+        tiers = len(changed)
+    return {"created": created, "updated": updated, "deleted": deleted, "tiers_changed": tiers}
