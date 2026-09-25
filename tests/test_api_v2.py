@@ -307,6 +307,12 @@ class ClusterDetailTests(V2Base):
     def test_404(self):
         assert self.client.get("/api/v2/clusters/999999/").status_code == 404
 
+    def test_literal_null_store_name_falls_back_to_name(self):
+        Supplier.objects.filter(supplier_id=105).update(store_name="null", name="Edgar")
+        d = self.client.get(f"/api/v2/clusters/{self.c_f9.pk}/").json()
+        assert next(m for m in d["members"] if m["id"] == 6)["supplier"] == "Edgar"
+        assert "Edgar" in d["supplier_names"] and "null" not in d["supplier_names"]
+
     def test_evidence_from_optional_tables(self):
         create_candidate_pairs([(1, 2, 0.97, 0.9), (2, 8, 0.93, 0.7), (1, 8, 0.88, 0.6), (3, 7, 0.86, 1.0)])
         create_pair_judgments([(1, 2, True, 0.9, "SAME")])

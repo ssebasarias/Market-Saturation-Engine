@@ -57,6 +57,13 @@ SIGNAL_COLUMNS: tuple[str, ...] = (
 #: Similarity columns used to rank "how strong is this candidate pair".
 STRENGTH_COLUMNS: tuple[str, ...] = ("visual_cos", "visual_max_img", "title_cos_minilm", "title_cos_bge")
 
+#: Display name of a supplier. ~29 % of ``suppliers.store_name`` hold the literal
+#: string 'null' (H-113), so fall back to ``name`` for empty / 'null' / 'none'.
+SUPPLIER_NAME_SQL = (
+    "COALESCE(NULLIF(CASE WHEN lower(trim(s.store_name)) IN ('null', 'none') THEN '' ELSE s.store_name END, ''), "
+    "NULLIF(CASE WHEN lower(trim(s.name)) IN ('null', 'none') THEN '' ELSE s.name END, ''))"
+)
+
 JUDGMENT_COLUMNS: tuple[str, ...] = (
     "mode",
     "model",
@@ -296,9 +303,9 @@ def product_briefs(pids: Iterable[int], *, gallery: int = 0) -> dict[int, dict]:
     if not ids:
         return {}
     rows = fetch_dicts(
-        """
+        f"""
         SELECT p.product_id, p.title, p.title_core, p.sale_price, p.suggested_price,
-               p.supplier_id, COALESCE(NULLIF(s.store_name, ''), s.name) AS supplier_name,
+               p.supplier_id, {SUPPLIER_NAME_SQL} AS supplier_name,
                p.url_image_s3,
                CASE WHEN jsonb_typeof(p.raw_data -> 'gallery') = 'array'
                     THEN p.raw_data -> 'gallery' END AS raw_gallery,
@@ -348,9 +355,9 @@ def cluster_suppliers(cluster_ids: Iterable[int]) -> dict[int, dict]:
     if not ids:
         return {}
     rows = fetch_dicts(
-        """
+        f"""
         SELECT m.cluster_id, p.supplier_id,
-               COALESCE(NULLIF(s.store_name, ''), s.name) AS supplier_name,
+               {SUPPLIER_NAME_SQL} AS supplier_name,
                p.url_image_s3
         FROM cluster_membership_v2 m
         JOIN products p ON p.product_id = m.product_id
