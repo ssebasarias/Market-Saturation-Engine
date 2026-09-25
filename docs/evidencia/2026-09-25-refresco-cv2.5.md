@@ -3,7 +3,7 @@
 - **Actor:** agente-refresco (IDs H-270…H-279, D-240…D-249). Rama `desarrollo` (checkout principal), BD `mse_dev`
   (docker `market-saturation-engine-db-1`, puerto 5434). Arreglo de código aparte en `fix/refresco-corte-catalogo`
   (worktree `../mse-wt-refresco`, commit `faa163f`, sin fusionar).
-- **Estado: BLOQUEADO en el paso 1 (12:25).** El vectorizador visual que debía correr en la GPU corre en la **CPU**
+- **Estado: BLOQUEADO en el paso 1 (12:31; paso 0 completo).** El vectorizador visual que debía correr en la GPU corre en la **CPU**
   (H-270): ≈ 0.23 productos/s y re-vectoriza también los 19,362 productos que ya tenían embedding. Sin embeddings visuales
   de los productos nuevos no tiene sentido construir pares, puntuarlos ni armar `cv2.5`. No se ejecutaron los pasos 1–9.
 - Horas locales de `date` (UTC−5). Los tiempos de cada paso salen de `raw_data/logs/refresco-tiempos.log` (fuera de git);
@@ -37,7 +37,7 @@ Ritmo del loader (productos por hora de `created_at`, hora local): 08 h 9,580 ·
 | hashes nuevos | `py manage.py compute_image_hashes --only-missing` | 11:51:24 | 12:00:41 | 557 s | 12,490 imágenes, 22.5 img/s: ok 12,462, descarga 25 (`http_403` 15, `too_large` 10), decodificación 3; 0 con el dominio de relleno |
 | hashes, reintento | `py manage.py compute_image_hashes --retry-errors` | 12:00:50 | 12:04:42 | 232 s | 1,602 imágenes (46 con el dominio de relleno, resuelto al leer): ok 31, `http_403` 1,497, `too_large` 40, decodificación 22, `timeout` 12 |
 | conceptos canónicos | `py manage.py canonicalize_concepts` | 11:52:14 | 12:03:07 | 653 s | 10,722 cadenas → 9,175 conceptos (1,164 fusionados, −14.4 %), 5,745 nuevos; 15,853 de 16,909 fichas con concepto; 1,056 sin identificar; 99 llamadas a bge-m3 (119.4 s) |
-| propagación | `py manage.py propagate_concepts` | 12:03:19 | en curso a las 12:25 | — | embebe con bge-m3 los títulos que faltan en `datasets/cache/title_bge_m3.npy`; resultado en `raw_data/logs/refresco-propagate-1204.log` |
+| propagación | `py manage.py propagate_concepts` | 12:03:19 | 12:30:21 | 1,622 s | 15,853 semillas, 59,158 objetivos: 2,065 asignados (3.5 %); sin asignar 57,093 (sin vecinos 39,220, similitud baja 14,667, desacuerdo 3,016, top-1 discrepa 190); bge-m3: 991 llamadas, 1,536 s (con la GPU libre: el vectorizador corre en CPU) |
 | identidad de proveedor | `py manage.py build_supplier_groups --version sg-v1 --report-out docs/evidencia/refresco/supplier-groups-cv2.5.md --json-out docs/evidencia/refresco/supplier-groups-cv2.5.json` | 12:03:25 | 12:03:29 | 4 s | 5,680 cuentas → 5,551 identidades; 110 grupos de ≥ 2 cuentas (239 cuentas, 129 sobrantes); filas nuevas 875, cambiadas 2 |
 
 `build_supplier_groups` se debe repetir justo antes de `build_clusters_v2` (el loader crea cuentas; runbook §2.3 nota 5c):

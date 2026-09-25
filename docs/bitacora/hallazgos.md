@@ -1421,4 +1421,5 @@ Tamaño máximo de clúster según el método (T12):
 - `compute_image_hashes --only-missing`: 12,490 imágenes en 557 s (22.5 img/s), 25 errores de descarga; `--retry-errors`: 1,602 imágenes en 232 s, 31 recuperadas, 1,497 `http_403`.
 - `canonicalize_concepts`: 653 s; 10,722 cadenas → 9,175 conceptos; 15,853 de 16,909 fichas con concepto.
 - `build_supplier_groups --version sg-v1`: 4 s; 5,680 cuentas → 5,551 identidades, 110 grupos, 129 cuentas sobrantes.
+- `propagate_concepts`: 1,622 s (bge-m3 1,536 s, 991 llamadas); de 59,158 productos sin ficha asigna 2,065 (3.5 %): 39,220 no tienen vecinos semilla ≥ 0.80 y 14,667 no llegan a 0.92. Con el catálogo ampliado la propagación por título cubre poco: los conceptos de los nuevos necesitan `extract_concepts`.
 - Evidencia: [refresco §2](../evidencia/2026-09-25-refresco-cv2.5.md).
