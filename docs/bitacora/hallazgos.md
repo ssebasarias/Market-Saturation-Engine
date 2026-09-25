@@ -408,3 +408,97 @@ Tamaño máximo de clúster según el método (T12):
 ## H-099 · 2026-09-25 · [Juez] Descargas de imágenes: 74/75 disponibles; los fallos no se cachean
 - En la muestra de visión, 1 de 75 imágenes principales no se pudo descargar. El juez devuelve `UNSURE` con `error = imagen_no_disponible`, sin llamar al modelo y sin guardar en la caché.
 - Evidencia: reporte §3 (`img_fail`).
+
+## H-120 · 2026-09-25 · [Revisión] `enrich_candidate_pairs` escribía señales en pares ajenos si corría junto a un `--rebuild` (Alto, corregido)
+- `update_pair_column` actualizaba por `id`, pero `write_candidate_pairs` hace `TRUNCATE … RESTART IDENTITY`, así que un rebuild confirmado a mitad del cálculo reasigna los ids 1..N a otros pares.
+- Prueba: con el código viejo se escriben 3 filas, 2 en pares equivocados. Ahora el `UPDATE` exige también `pid_a`/`pid_b` (D-120).
+- Evidencia: [revisión §H-120](../evidencia/2026-09-25-code-review-1.md) · commit `3ef1d50`.
+
+## H-121 · 2026-09-25 · [Revisión] Juez en modo lista: con `n = 0..k-1` cada veredicto va a la candidata siguiente (Medio, corregido)
+- El esquema fija la cantidad y el orden de las entradas, no el valor de `n`, y el código indexaba por `n`. Ahora se usa `n` solo si es 1..k único; con 0..k-1 se desplaza y, si no, se usa la posición.
+- Evidencia: 3 pruebas en `tests/test_pair_judge.py` · commit `97831f8`.
+
+## H-122 · 2026-09-25 · [Revisión] Con `DEMO_OPEN_API=1` un formulario de otro sitio podía crear etiquetas (Medio, corregido)
+- Sin sesión DRF no aplica CSRF, y el POST aceptaba urlencoded/multipart. Ahora `parser_classes = [JSONParser]`: formulario → 415 (D-122).
+- Evidencia: `PairLabelPostTests.test_form_encoded_post_is_rejected` · commit `a8aa877`.
+
+## H-123 · 2026-09-25 · [Revisión] `PairLabel.origin` (0011) existía pero nunca se escribía (Medio, corregido)
+- La cola quedaba solo como prefijo de `notes` y los docs decían «hasta que exista la columna». La API ahora llena `origin`, `stats` la lee y la migración 0014 rellena las etiquetas anteriores (D-123).
+- Evidencia: `test_origin_is_stored_in_its_column`, `test_migration_0014_backfills_origin_from_notes_prefix` · commit `a8aa877`.
+
+## H-124 · 2026-09-25 · [Revisión] Con la salida redirigida (cp1252) comandos y scripts morían con `UnicodeEncodeError` (Alto, corregido)
+- Casos:
+  - `compute_image_hashes` imprime `⚠` cuando el CDN limita;
+  - `image_duplicates_report` saca el reporte Markdown por stdout;
+  - `judge_benchmark` imprime `≥ × →` antes de escribir `pairs.csv`;
+  - `retrieval_report` falla en modo stdout.
+- En Windows toda tarea en segundo plano usa cp1252. Ahora `manage.py` y los dos scripts escriben en UTF-8 (D-124).
+- Evidencia: `tests/test_console_encoding.py` · commit `6d4624a`.
+
+## H-125 · 2026-09-25 · [Revisión] Un precio `NaN` hacía caer `normalize_products`; un peso `NaN` se guardaría (Bajo, corregido)
+- `Decimal('NaN') <= 100` lanza `InvalidOperation`. Los valores no finitos ahora cuentan como desconocidos. `mse_dev`: 0 filas afectadas.
+- Evidencia: commit `4b003ef`.
+
+## H-126 · 2026-09-25 · [Revisión] La cola `winners` ofrecía pares intra-clúster con listados no vendibles (Medio, corregido)
+- Los docs prometen excluirlos en todas las colas. Hoy afecta a 0 pares: todos los listados de `mse_dev` están activos.
+- Evidencia: `test_winners_intra_pairs_skip_inactive_members` · commit `a8aa877`.
+
+## H-127 · 2026-09-25 · [Revisión] `outside_candidates` mostraba listados inactivos o `SHIPPING_FEE` como duplicados no encontrados (Medio, corregido)
+- Contradice D-013 (solo cuentan los listados activos de tipo PRODUCT) y puede inducir el rechazo de un ganador.
+- Evidencia: `test_outside_candidates_ignore_inactive_and_non_product_listings` · commit `a8aa877`.
+
+## H-128 · 2026-09-25 · [Revisión] `?skip=` con ids fuera de `bigint` devolvía 500 (Bajo, corregido)
+- Evidencia: `test_skip_with_out_of_range_ids_is_ignored_not_a_500` · commit `a8aa877`.
+
+## H-129 · 2026-09-25 · [Revisión] `build_candidate_pairs` se negaba después de calcular; índice -1 envuelto (Bajo, corregido)
+- La negativa a escribir sobre una tabla con filas ahora llega antes del cálculo.
+- `row_cosines` y `group_reduce_pairs` convertían el índice -1 en el último ítem, lo que afectaba la sonda de `retrieval_report`. Ahora dan `NaN`.
+- Evidencia: commit `a3e260e`.
+
+## H-130 · 2026-09-25 · [Revisión] La BD de pruebas se compartía entre worktrees y su nombre dependía del orden de colección (Medio, corregido)
+- Era `test_mse_hashes` o `test_mse_dev` según qué test de BD se recogiera primero. Dos `pytest` concurrentes se borraban la BD entre sí.
+- Ahora es `test_mse_<hash del checkout>`, sobrescribible con `MSE_TEST_DB_NAME` (D-121).
+- Evidencia: `tests/test_test_database.py` · commit `a5d0b66`.
+
+## H-131 · 2026-09-25 · [Revisión] `similarity_study.py --refresh` reutilizaba la caché kNN de otra instantánea (Alto, corregido)
+- La caché se nombraba solo por el tag, y sus índices de fila apuntaban a otros productos. Ahora el nombre lleva una huella de los datos.
+- Evidencia: `tests/test_similarity_study_cache.py` · commit `db21d07`.
+
+## H-132 · 2026-09-25 · [Revisión] Los vectores de prueba de retrieval dependían de `hash()` aleatorio por proceso (Bajo, corregido)
+- Evidencia: commit `c8e6475`.
+
+## H-133 · 2026-09-25 · [Revisión] Revisión de pares: tecla mantenida o Espacio/Enter tras un clic etiquetaban pares no vistos (Medio, corregido)
+- Evidencia: commit `4955d22` (sintaxis verificada con esbuild; la UI no se ejecutó).
+
+## H-134 · 2026-09-25 · [Revisión] El POST de etiquetas daba 403 con una sesión de Django (Alto, corregido)
+- Faltaba `X-CSRFToken`, y el proxy de Vite deja `Origin: http://localhost:5174`, que Django no aceptaba como origen de confianza.
+- Ahora `api.js` envía el token y `CSRF_TRUSTED_ORIGINS` incluye 5173 y 5174 (D-122).
+- Evidencia: `CsrfSessionTests` · commit `c972c53`.
+
+## H-135 · 2026-09-25 · [Revisión] Publicación no atómica de builds (Medio, recomendación)
+- El `TRUNCATE` del rebuild bloquea las lecturas de `candidate_pairs` en la API durante el `COPY`.
+- `latest_build()` puede elegir un build de clústeres a medio escribir.
+- Propuesta: tabla de staging + `RENAME`, y un registro de builds con estado (D-125).
+
+## H-136 · 2026-09-25 · [Revisión] `pair_labels` sin `CHECK (pid_a < pid_b)` (Medio, recomendación)
+- El orden depende de `save()`, que `bulk_create`/`update()` se saltan, y las colas comparan con `LEAST`/`GREATEST`. Conviene añadir la restricción cuando las ramas que escriben etiquetas lo confirmen.
+
+## H-137 · 2026-09-25 · [Revisión] Modo demo expuesto a la LAN (Medio, recomendación)
+- Factores: `DEMO_OPEN_API`, `ALLOWED_HOSTS='*'`, `DEBUG` por defecto y `runserver 0.0.0.0` en los docs.
+- Deja abiertas la lectura y las escrituras de la API v2 y de la v1 (`winner-pipeline/start|pause`, `cluster-audit/decide`).
+
+## H-138 · 2026-09-25 · [Revisión] Robustez de la UI v2 (Medio, recomendación)
+- Problemas:
+  - atajos activos sobre una cola oculta tras un error;
+  - «No quedan pares» falso por `SKIP_CAP = 300`;
+  - respuestas viejas que pisan a las nuevas (sin `AbortController`);
+  - `null` en `verification_log` deja la pantalla en blanco;
+  - deriva UI ↔ docs (orden `price`, `min_p`, selector de build, tope de `skip`).
+- Evidencia: [revisión §H-138](../evidencia/2026-09-25-code-review-1.md).
+
+## H-139 · 2026-09-25 · [Revisión] Scripts de evidencia y observaciones menores (Medio/Bajo, recomendación)
+- `judge_benchmark` reanuda por `(pair_id, config)` e ignora la versión de prompt y los pids.
+- `similarity_study` tiene sesgo de selección de reglas, un IC que supone independencia y un histograma que descarta cos > 1.
+- `import_droptools_dataset.sh` no es transaccional ni hace `setval`.
+- Rendimiento: la cola `gray` (seq scan de 414 MB) tarda 150–340 ms y no falta ningún índice (ver EXPLAIN en la evidencia).
+- Hay notas menores de consistencia. Detalle en [revisión §H-139](../evidencia/2026-09-25-code-review-1.md).
