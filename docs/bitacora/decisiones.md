@@ -184,3 +184,9 @@ Formato: **ID · Fecha · Título** → Contexto / Opciones / Decisión / Eviden
   - Etiquetar `docs/evidencia/similarity-study/review_pairs.csv` (120 pares en 4 bandas visuales) con VLM y/o humano antes de congelar umbrales.
   - Volver a correr `scripts/similarity_study.py` como prueba de regresión.
 - **Estado:** propuesta.
+
+## D-014 · 2026-09-25 · Se adoptan las propuestas del estudio de similitud (D-040…D-044) con dos ajustes
+- **Contexto:** `docs/evidencia/2026-09-24-similarity-study.md` (H-040…H-049): fusión 0.6·visual + 0.4·título AUC 0.986; componentes conexas encadenan hasta 2,039 productos; average-linkage sobre la fusión con cannot-link suave de mismo proveedor limita a 19; zona gris visual [0.783, 0.953) con ~121k pares entre proveedores sin resolver por título.
+- **Decisión:** el clusterizador v2 usa average-linkage sobre la fusión con corte 0.85 (0.88 estricto) y cannot-link suave entre listados del mismo proveedor (D-040); bandas por pares según D-041; embedding de título sobre `title_clean` conservando códigos (D-042; `title_core` solo para el carril exacto y el Jaccard); pHash solo como señal de aceptación (D-043); conteo de proveedores distintos (D-044).
+- **Ajustes:** (1) el pHash ya se está calculando para las 63,700 imágenes en `feat/image-hashes` (no dentro del vectorizador, para no bloquear); (2) el árbitro de la zona gris se prioriza por impacto: primero los pares que tocan clústeres con ≤2 proveedores (candidatos a ganador), luego el resto según presupuesto de GPU. Los umbrales se congelan solo cuando el dueño etiquete `review_pairs.csv` (120 pares) o la pantalla "Revisión de pares".
+- **Estado:** vigente.
