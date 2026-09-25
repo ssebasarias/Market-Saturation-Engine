@@ -3,9 +3,11 @@
 from __future__ import annotations
 
 import asyncio
+import random
 from contextlib import asynccontextmanager
 
 from aiohttp import web
+from PIL import Image
 
 from saturation_engine.services import image_hashing as ih
 
@@ -105,3 +107,33 @@ def test_fetch_and_hash_outcomes(make_image, to_bytes):
     assert out[11].status == ih.STATUS_DECODE_ERROR and out[11].bytes > 0
     assert out[12].status == ih.STATUS_DOWNLOAD_ERROR and out[12].error == "http_404"
     assert out[13].status == ih.STATUS_DOWNLOAD_ERROR and out[13].error == "no_url"
+
+
+def test_fetch_reads_the_whole_streamed_body(make_image, to_bytes):
+    """Regression: StreamReader.read(n) returns only what is buffered."""
+    noise = random.Random(8).randbytes(600 * 600 * 3)
+    big = to_bytes(Image.frombytes("RGB", (600, 600), noise), "PNG")  # incompressible
+    assert len(big) > 500_000
+
+    async def streamed(request, n):
+        resp = web.StreamResponse(headers={"Content-Type": "image/png"})
+        await resp.prepare(request)
+        for i in range(0, len(big), 65_536):
+            await resp.write(big[i : i + 65_536])
+            await asyncio.sleep(0.005)
+        await resp.write_eof()
+        return resp
+
+    async def run():
+        async with serve({"/big.png": streamed}) as (base, _):
+            async with ih.ImageFetcher(concurrency=2, timeout_s=10, retries=0, max_rps=0) as f:
+                ok = await f.fetch(1, base + "/big.png")
+            async with ih.ImageFetcher(
+                concurrency=2, timeout_s=10, retries=0, max_rps=0, max_bytes=100_000
+            ) as f:
+                too_big = await f.fetch(2, base + "/big.png")
+            return ok, too_big
+
+    ok, too_big = asyncio.run(run())
+    assert ok.content == big
+    assert too_big.content is None and too_big.error == "too_large"

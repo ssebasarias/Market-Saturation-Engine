@@ -210,6 +210,9 @@ class RateLimiter:
     def pause(self, seconds: float) -> None:
         self._next = max(self._next, time.monotonic() + seconds)
 
+    def set_rate(self, max_rps: float) -> None:
+        self._interval = 1.0 / max_rps if max_rps and max_rps > 0 else 0.0
+
 
 @dataclass
 class FetchResult:
@@ -243,6 +246,7 @@ class ImageFetcher:
         max_bytes: int = 30 * 1024 * 1024,
     ) -> None:
         self.concurrency = concurrency
+        self.max_rps = max_rps
         self.timeout_s = timeout_s
         self.retries = retries
         self.backoff_base_s = backoff_base_s
@@ -270,6 +274,12 @@ class ImageFetcher:
             await self._session.close()
             self._session = None
 
+    def slow_down(self, factor: float = 2.0) -> None:
+        """Divide the req/s cap by ``factor`` (called when the CDN pushes back)."""
+        if self.max_rps and self.max_rps > 0:
+            self.max_rps = max(1.0, self.max_rps / factor)
+            self._limiter.set_rate(self.max_rps)
+
     async def fetch(self, key: Any, url: str | None) -> FetchResult:
         if not url:
             return FetchResult(key, url, None, error="no_url")
@@ -288,11 +298,16 @@ class ImageFetcher:
                     async with self._session.get(target) as resp:
                         result.status = resp.status
                         if resp.status == 200:
-                            body = await resp.content.read(self.max_bytes + 1)
-                            if len(body) > self.max_bytes:
-                                result.error = "too_large"
-                                return result
-                            result.content = body
+                            # Read to EOF: StreamReader.read(n) would return
+                            # only what is buffered (truncated images).
+                            parts, total = [], 0
+                            async for part in resp.content.iter_chunked(1 << 16):
+                                total += len(part)
+                                if total > self.max_bytes:
+                                    result.error = "too_large"
+                                    return result
+                                parts.append(part)
+                            result.content = b"".join(parts)
                             result.error = None
                             return result
                         result.error = f"http_{resp.status}"

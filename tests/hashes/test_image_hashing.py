@@ -191,3 +191,11 @@ def test_rate_limiter_pause_delays_next_acquire():
         return time.perf_counter() - t0
 
     assert asyncio.run(run()) >= 0.25
+
+
+def test_fetcher_slow_down_halves_rate():
+    f = ih.ImageFetcher(max_rps=20)
+    f.slow_down(2)
+    assert f.max_rps == 10
+    f.slow_down(100)
+    assert f.max_rps == 1.0
