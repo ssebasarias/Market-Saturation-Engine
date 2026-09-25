@@ -47,6 +47,8 @@ from .evidence import (
     ClusterEvidence,
     PairEvidence,
     classify_band,
+    fused_score,
+    fused_tier,
     q_gray_estimate,
     summarize_cluster,
     verdict_from_relation,
@@ -112,6 +114,7 @@ class BuildData:
     prior_counts: list[int]
     prior_source: str
     prior_visual_only: bool = False
+    judged_samples: list = field(default_factory=list)  # (band before the judge, fused, SAME/DIFFERENT)
     recount_mismatches: list[dict] = field(default_factory=list)
     loaded_at: str = ""
 
@@ -162,10 +165,12 @@ class BuildScore:
     build: str
     cfg: dict
     prior: st.Prior
-    q_gray: float
+    q_gray: list[float]  # per fused tier
+    q_accept: float
     fdr: st.FdrSelection
     rows: list[ClusterScore]
     data: BuildData
+    lfdr_max: float = 1.0
 
     def summary(self) -> dict:
         rows = self.rows
@@ -182,7 +187,11 @@ class BuildScore:
             "p_cutoff": self.fdr.p_cutoff,
             "status": dict(sorted(by_status.items())),
             "prior": self.prior.as_dict(),
-            "q_gray": round(self.q_gray, 6),
+            "q_gray_tiers": [round(q, 6) for q in self.q_gray],
+            "q_gray_fused_edges": list(self.cfg["q_gray_fused_edges"]),
+            "q_accept_unmerged": round(self.q_accept, 6),
+            "q_source": self.data.q_gray_source,
+            "lfdr_max": self.lfdr_max,
             "source": self.data.source,
             "source_build": self.data.source_build,
             "recount_mismatches": len(self.data.recount_mismatches),
@@ -381,17 +390,17 @@ def load_build(
     member_pids = sorted(cluster_of)
     src_build = _decisions_source_build(build, decisions_build)
     has_cp = _table_exists("candidate_pairs")
-    pairs_raw: list[tuple[int, int, str, bool, str | None, str | None, float | None, float | None]] = []
-    q_same = q_diff = 0
-    q_src = "prior Beta(3, 17)"
+    pairs_raw: list[tuple] = []  # (a, b, band, was_gray, verdict, reason, visual, title, fused)
+    judged: list[tuple[str, float | None, str]] = []  # (band before the judge, fused, SAME/DIFFERENT)
+    q_sources: list[str] = []
     if src_build is not None:
         source = SOURCE_DECISIONS
         join_cp = (
             "LEFT JOIN candidate_pairs cp ON cp.pid_a = d.pid_a AND cp.pid_b = d.pid_b" if has_cp else ""
         )
         sig = "cp.visual_cos, cp.title_cos_minilm" if has_cp else "NULL, NULL"
-        for a, b, band, bi, reason, vis, ttl in _rows(
-            f"""SELECT d.pid_a, d.pid_b, d.band, d.band_initial, d.reason, {sig}
+        for a, b, band, bi, reason, vis, ttl, fz in _rows(
+            f"""SELECT d.pid_a, d.pid_b, d.band, d.band_initial, d.reason, {sig}, d.fused
                 FROM pair_decisions d {join_cp}
                 WHERE d.build_version = %s AND NOT d.same_supplier AND d.band <> 'SAME_SUPPLIER'
                   AND (d.band <> 'REJECT' OR d.band_initial = 'GRAY' OR d.reason LIKE 'HUMAN%%')
@@ -399,31 +408,35 @@ def load_build(
             [src_build, member_pids, member_pids],
         ):
             verdict = _decision_verdict(band, bi, reason)
-            pairs_raw.append((int(a), int(b), band, bi == GRAY, verdict, reason, _f(vis), _f(ttl)))
-        same_rel, diff_rel = list(cfg["judge_same_relations"]), list(cfg["judge_different_relations"])
-        q_same, q_diff = _rows(
-            """SELECT COUNT(*) FILTER (WHERE upper(judge_relation) = ANY(%s)),
-                      COUNT(*) FILTER (WHERE upper(judge_relation) = ANY(%s))
-               FROM pair_decisions WHERE build_version = %s AND NOT same_supplier AND band_initial = 'GRAY'""",
-            [same_rel, diff_rel, src_build],
-        )[0]
-        q_src = f"pair_decisions:{src_build}"
-        if q_same + q_diff == 0:
-            judge = _judge_verdicts(None, cfg)
-            if judge:
-                keys = list(judge)
-                gray = {
-                    (int(a), int(bb))
-                    for a, bb in _rows(
-                        """SELECT d.pid_a, d.pid_b FROM pair_decisions d
-                           JOIN unnest(%s::bigint[], %s::bigint[]) AS k(a, b) ON d.pid_a = k.a AND d.pid_b = k.b
-                           WHERE d.build_version = %s AND d.band_initial = 'GRAY' AND NOT d.same_supplier""",
-                        [[k[0] for k in keys], [k[1] for k in keys], src_build],
-                    )
-                }
-                q_same = sum(1 for k in gray if judge[k] == SAME)
-                q_diff = sum(1 for k in gray if judge[k] == DIFFERENT)
-                q_src = f"pair_judgments sobre pares GRAY de {src_build}"
+            fz = _f(fz) if fz is not None else fused_score(vis, ttl)
+            pairs_raw.append((int(a), int(b), band, bi == GRAY, verdict, reason, _f(vis), _f(ttl), fz))
+        # judged samples for q: the decisions build's own judge verdicts ...
+        seen_j: set[tuple[int, int]] = set()
+        for a, b, bi, fz, rel in _rows(
+            """SELECT pid_a, pid_b, band_initial, fused, judge_relation FROM pair_decisions
+               WHERE build_version = %s AND NOT same_supplier AND judge_relation IS NOT NULL""",
+            [src_build],
+        ):
+            v = verdict_from_relation(rel, cfg)
+            if v is not None:
+                judged.append((bi, _f(fz), v))
+                seen_j.add((int(a), int(b)))
+        if judged:
+            q_sources.append(f"pair_decisions:{src_build}")
+        # ... plus pair_judgments on the build's pairs that its judge did not see
+        judge = {k: v for k, v in _judge_verdicts(None, cfg).items() if v is not None and k not in seen_j}
+        if judge:
+            keys = list(judge)
+            n0 = len(judged)
+            for a, b, bi, fz in _rows(
+                """SELECT d.pid_a, d.pid_b, d.band_initial, d.fused FROM pair_decisions d
+                   JOIN unnest(%s::bigint[], %s::bigint[]) AS k(a, b) ON d.pid_a = k.a AND d.pid_b = k.b
+                   WHERE d.build_version = %s AND NOT d.same_supplier""",
+                [[k[0] for k in keys], [k[1] for k in keys], src_build],
+            ):
+                judged.append((bi, _f(fz), judge[(int(a), int(b))]))
+            if len(judged) > n0:
+                q_sources.append(f"pair_judgments sobre pares de {src_build}")
     elif has_cp:
         source = SOURCE_FALLBACK
         b = cfg["bands"]
@@ -444,38 +457,34 @@ def load_build(
             seen.add(key)
             band0, reason = classify_band(vis, ttl, jac, ph, pr, bool(tce), cfg)
             band, verdict = _fold(band0, human.get(key), judge.get(key))
-            pairs_raw.append((key[0], key[1], band, band0 == GRAY, verdict, reason, _f(vis), _f(ttl)))
+            pairs_raw.append((key[0], key[1], band, band0 == GRAY, verdict, reason, _f(vis), _f(ttl),
+                              fused_score(vis, ttl)))
         for key, hv in human.items():  # labelled pairs outside the prefilter
             if key not in seen and hv is not None:
-                pairs_raw.append((key[0], key[1], ACCEPT if hv == SAME else REJECT, False, hv, "HUMAN", None, None))
-        # q_gray: every judged pair that the fallback bands call GRAY
-        if judge:
+                pairs_raw.append((key[0], key[1], ACCEPT if hv == SAME else REJECT, False, hv, "HUMAN",
+                                  None, None, None))
+        if judge:  # judged samples: every judged pair with the fallback band it would get
             keys = list(judge)
-            sig = {
-                (int(a), int(bb)): (vis, ttl, jac, ph, pr, tce)
-                for a, bb, vis, ttl, jac, ph, pr, tce in _rows(
-                    """SELECT cp.pid_a, cp.pid_b, visual_cos, title_cos_minilm, token_jaccard, phash_min_hamming,
-                              price_ratio, title_core_equal
-                       FROM candidate_pairs cp
-                       JOIN unnest(%s::bigint[], %s::bigint[]) AS k(a, b) ON cp.pid_a = k.a AND cp.pid_b = k.b
-                       WHERE NOT cp.same_supplier""",
-                    [[k[0] for k in keys], [k[1] for k in keys]],
-                )
-            }
-            for key, v in judge.items():
-                s = sig.get(key)
-                if s is None or v is None:
-                    continue
-                if classify_band(*s[:5], bool(s[5]), cfg)[0] == GRAY:
-                    q_same += v == SAME
-                    q_diff += v == DIFFERENT
-            q_src = "pair_judgments sobre pares GRAY (bandas D-041)"
+            for a, bb, vis, ttl, jac, ph, pr, tce in _rows(
+                """SELECT cp.pid_a, cp.pid_b, visual_cos, title_cos_minilm, token_jaccard, phash_min_hamming,
+                          price_ratio, title_core_equal
+                   FROM candidate_pairs cp
+                   JOIN unnest(%s::bigint[], %s::bigint[]) AS k(a, b) ON cp.pid_a = k.a AND cp.pid_b = k.b
+                   WHERE NOT cp.same_supplier""",
+                [[k[0] for k in keys], [k[1] for k in keys]],
+            ):
+                v = judge.get((int(a), int(bb)))
+                if v is not None:
+                    judged.append((classify_band(vis, ttl, jac, ph, pr, bool(tce), cfg)[0], fused_score(vis, ttl), v))
+            if judged:
+                q_sources.append("pair_judgments (bandas D-041)")
     else:
         source = SOURCE_NONE
 
-    if q_same + q_diff == 0:
-        q_src = "prior Beta(3, 17) (sin pares grises juzgados)"
-    for a, b, band, was_gray, verdict, reason, vis, ttl in pairs_raw:
+    q_same = sum(1 for bi, _, v in judged if bi == GRAY and v == SAME)
+    q_diff = sum(1 for bi, _, v in judged if bi == GRAY and v == DIFFERENT)
+    q_src = " + ".join(q_sources) if q_sources else "solo los priors Beta (sin pares juzgados)"
+    for a, b, band, was_gray, verdict, reason, vis, ttl, fz in pairs_raw:
         for inside, other in ((a, b), (b, a)):
             cid = cluster_of.get(inside)
             if cid is None or cluster_of.get(other) == cid:
@@ -483,8 +492,10 @@ def load_build(
             other_sup = sellable.get(other)
             if other_sup is None:
                 continue
-            clusters[cid].pairs.append(PairEvidence(inside, other, other_sup, band, was_gray, verdict, vis, ttl, reason))
-    say(f"{len(pairs_raw)} candidate pairs from {source} ({src_build or '-'}); judged gray SAME={q_same} DIFFERENT={q_diff}")
+            clusters[cid].pairs.append(
+                PairEvidence(inside, other, other_sup, band, was_gray, verdict, vis, ttl, reason, fz))
+    say(f"{len(pairs_raw)} candidate pairs from {source} ({src_build or '-'}); "
+        f"{len(judged)} judged pairs for q (gray SAME={q_same} DIFFERENT={q_diff})")
 
     counts = [c.k for c in clusters.values() if c.k >= 1]
     visual_counts = [c.k for c in clusters.values()
@@ -515,6 +526,7 @@ def load_build(
         source_build=src_build,
         q_gray_counts=(int(q_same), int(q_diff)),
         q_gray_source=q_src,
+        judged_samples=judged,
         prior_counts=counts,
         prior_source=psrc,
         prior_visual_only=visual_only,
@@ -524,6 +536,44 @@ def load_build(
 
 
 # ── scoring (pure over BuildData) ─────────────────────────────────────────────
+def effective_lfdr_max(cfg: Mapping) -> float:
+    """Local cap on each candidate's lfdr: ``cfg["lfdr_max"]`` or ``2·alpha`` (capped at 1)."""
+    v = cfg.get("lfdr_max")
+    return float(min(1.0, 2.0 * float(cfg["alpha"]) if v is None else float(v)))
+
+
+def estimate_q(judged, cfg: Mapping) -> tuple[list[float], float, dict]:
+    """Probabilities that a pending unit is a true duplicate, from judged pairs.
+
+    * gray, per tier of the fused score (``q_gray_fused_edges``): Beta
+      ``q_gray_prior`` updated with the judged pairs whose band before the judge
+      was GRAY and whose fused score falls in the tier;
+    * accepted but unmerged: Beta ``q_accept_prior`` updated with the judged
+      ACCEPT-band pairs (``q_accept_unmerged`` when there are none).
+    Overrides for the sensitivity analysis: ``q_gray_override`` / ``q_gray_scale``,
+    ``q_accept_override``.
+    """
+    edges = list(cfg["q_gray_fused_edges"])
+    counts = {"gray_tiers": [], "accept": [0, 0]}
+    tiers = []
+    for t in range(len(edges) + 1):
+        ns = sum(1 for bi, fz, v in judged if bi == GRAY and fused_tier(fz, edges) == t and v == SAME)
+        nd = sum(1 for bi, fz, v in judged if bi == GRAY and fused_tier(fz, edges) == t and v == DIFFERENT)
+        counts["gray_tiers"].append([ns, nd])
+        q = q_gray_estimate(ns, nd, cfg) if cfg.get("q_gray_override") is None else float(cfg["q_gray_override"])
+        tiers.append(min(1.0, q * float(cfg.get("q_gray_scale", 1.0))))
+    ns = sum(1 for bi, _, v in judged if bi == ACCEPT and v == SAME)
+    nd = sum(1 for bi, _, v in judged if bi == ACCEPT and v == DIFFERENT)
+    counts["accept"] = [ns, nd]
+    if cfg.get("q_accept_override") is not None:
+        qa = float(cfg["q_accept_override"])
+    elif ns + nd:
+        qa = q_gray_estimate(ns, nd, cfg, prior_key="q_accept_prior")
+    else:
+        qa = float(cfg["q_accept_unmerged"])
+    return tiers, qa, counts
+
+
 def derive_lam(counts, cfg: Mapping) -> float:
     """Expected intruders per cluster: ``cfg["lam"]`` if forced, else
     ``intruder_rate · mean(k - 1)`` over ``counts`` (see config / D-072)."""
@@ -557,10 +607,13 @@ def score_build(data: BuildData, cfg: Mapping | None = None, *, prior: st.Prior 
     cfg = dict(cfg or WINNERS_V1)
     pi = float(cfg["pi"])
     thr = int(cfg["winner_threshold"])
-    q_gray = cfg.get("q_gray_override")
-    if q_gray is None:
-        q_gray = q_gray_estimate(*data.q_gray_counts, cfg)
-    q_gray = min(1.0, float(q_gray) * float(cfg.get("q_gray_scale", 1.0)))
+    q_tiers, q_accept, q_counts = estimate_q(data.judged_samples, cfg)
+    edges = list(cfg["q_gray_fused_edges"])
+
+    def q_gray(p: PairEvidence) -> float:
+        return q_tiers[fused_tier(p.fused, edges)]
+
+    lfdr_max = effective_lfdr_max(cfg)
     explicit = cfg["error_model"] == "explicit"
     if cfg["error_model"] not in ("explicit", "rho"):
         raise ValueError("error_model must be 'explicit' or 'rho'")
@@ -571,7 +624,7 @@ def score_build(data: BuildData, cfg: Mapping | None = None, *, prior: st.Prior 
     for c in data.clusters:
         elig = c.eligible_members
         has_visual = any(m.has_visual for m in elig)
-        evid = summarize_cluster(c.suppliers, c.pairs, data.unit_of, q_gray, cfg)
+        evid = summarize_cluster(c.suppliers, c.pairs, data.unit_of, q_gray, cfg, q_accept=q_accept)
         rho_base = cfg["rho_visual"] if has_visual else cfg["rho_text_only"]
         if explicit:
             rho, pq, ps = rho_base, evid.pending_q, evid.pending_size
@@ -633,7 +686,7 @@ def score_build(data: BuildData, cfg: Mapping | None = None, *, prior: st.Prior 
 
     elig_rows = [r for r in rows if r.eligible]
     fdr = st.bayes_fdr_select([r.p_low for r in elig_rows], alpha=float(cfg["alpha"]),
-                              lfdr_max=float(cfg.get("lfdr_max", 1.0)))
+                              lfdr_max=lfdr_max)
     for r, sel in zip(elig_rows, fdr.selected):
         r.is_candidate = bool(sel)
     cands = sorted((r for r in rows if r.is_candidate), key=lambda r: (-r.winner_score, -(r.p_low or 0), r.cluster_id))
@@ -644,16 +697,17 @@ def score_build(data: BuildData, cfg: Mapping | None = None, *, prior: st.Prior 
         "version": cfg["version"], "error_model": cfg["error_model"], "pi": pi, "alpha": cfg["alpha"],
         "rho_visual": cfg["rho_visual"], "rho_text_only": cfg["rho_text_only"], "lam": round(lam_base, 6),
         "lam_forced": cfg["lam"] is not None, "intruder_rate": cfg["intruder_rate"],
-        "q_gray": round(q_gray, 6), "q_gray_counts": list(data.q_gray_counts),
-        "q_accept_unmerged": cfg["q_accept_unmerged"], "q_judged_same": cfg["q_judged_same"],
+        "q_gray_tiers": [round(q, 6) for q in q_tiers], "q_gray_fused_edges": edges,
+        "q_accept_unmerged": round(q_accept, 6), "q_judged_counts": q_counts,
+        "q_judged_same": cfg["q_judged_same"],
         "pessimistic_n0": cfg["pessimistic_n0"], "pessimistic_level": cfg["pessimistic_level"],
-        "min_listings": cfg["min_listings"], "lfdr_max": cfg.get("lfdr_max", 1.0),
+        "min_listings": cfg["min_listings"], "lfdr_max": lfdr_max,
         "price_min_cop": cfg["price_min_cop"], "margin_max_plausible": cfg["margin_max_plausible"],
         "q_gray_source": data.q_gray_source,
         "evidence_source": data.source, "evidence_build": data.source_build,
         "prior": prior.as_dict(), "smax": smax,
     }
-    fdr_info = {"alpha": fdr.alpha, "lfdr_max": cfg.get("lfdr_max", 1.0), "set_fdr": round(fdr.fdr, 6),
+    fdr_info = {"alpha": fdr.alpha, "lfdr_max": lfdr_max, "set_fdr": round(fdr.fdr, 6),
                 "n_selected": fdr.n_selected,
                 "p_cutoff": _r(fdr.p_cutoff), "n_eligible": len(elig_rows)}
     for r in rows:
@@ -688,7 +742,8 @@ def score_build(data: BuildData, cfg: Mapping | None = None, *, prior: st.Prior 
             "score": r.breakdown["score"],
             "params": params,
         }
-    return BuildScore(build=data.build, cfg=cfg, prior=prior, q_gray=q_gray, fdr=fdr, rows=rows, data=data)
+    return BuildScore(build=data.build, cfg=cfg, prior=prior, q_gray=q_tiers, q_accept=q_accept, fdr=fdr,
+                      rows=rows, data=data, lfdr_max=lfdr_max)
 
 
 def _verification_log(r: ClusterScore, c: ClusterRow, data: BuildData, now: str) -> list[dict]:

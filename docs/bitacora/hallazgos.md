@@ -351,3 +351,63 @@ Tamaño máximo de clúster según el método (T12):
 ## H-109 · 2026-09-25 · Hubs de texto e imágenes plantilla de un proveedor
 - «Gaban paño PARIS» (proveedor 86288) tiene 548 pares, 547 de MiniLM y 0 visuales: aparece en el top-50 de muchos títulos genéricos de ropa. Solo el 58.0 % de las aristas MiniLM son mutuas, frente al 75.3 % de las visuales: `mutual_*` y `lane_ranks` sirven para descontar hubs.
 - El proveedor 32448 («cuadrosymas») reutiliza dos imágenes plantilla en 84 productos cada una (hash exacto); quedan fuera del carril pHash por el filtro de > 50 productos (D-104).
+
+<!-- agente-ganadores: H-070 … H-079. Evidencia: docs/evidencia/2026-09-25-winners-v2-nj.md (build sin juez) y docs/evidencia/2026-09-25-winners-v2.md (build con juez) -->
+
+## H-070 · 2026-09-25 · La regla ingenua marca como ganador al 97 % de los clústeres; v2 retira a un tercio, casi todos por parecidos sin resolver
+- Build `cv2.1-nj` (sin juez): 21,470 clústeres PRODUCT, de los cuales **20,824 (97.0 %) tienen 1–2 proveedores**.
+- Con P(S ≤ 2), FDR bayesiana α = 0.10 y tope local, quedan **13,742 candidatos** (FDR esperada del conjunto 0.037) y se descartan **7,082 (34.0 %)**.
+- De los descartes, 6,718 tienen parecidos sin resolver con un clúster que aportaría ≥ 2 proveedores (fragmento de un producto saturado, el caso H-018), 194 tienen solo pares grises sin juzgar y 60 tienen pares aceptados por las reglas que quedaron sin fusionar. En total, **6,972 (98.4 %) caen por pares sin resolver**; 72 por baja cobertura sin imagen y 38 por precio no plausible.
+- Sin juez, ningún par gris está juzgado: 228,103 pares grises tocan a los ganadores ingenuos. 13,218 clústeres quedan PENDING, 3,617 UNVERIFIED (sin imagen) y 4,635 VERIFIED (ningún parecido dudoso).
+- Evidencia: `docs/evidencia/2026-09-25-winners-v2-nj.md` §0, §3, §7.
+
+## H-071 · 2026-09-25 · Un λ constante de 0.05 intrusos por clúster es incompatible con los datos
+- En los 24,152 grupos de `title_core` exacto, la media de `k − 1` es 0.045: ni sumando todos los proveedores extra se llega a 0.05 por clúster.
+- Con `λ = 0.05`, la deconvolución del prior degenera (`r = 0.001`, `μ = 0.011`) y el posterior diría que la mayoría de los clústeres de 2 proveedores son 1 proveedor más un intruso.
+- Con `λ = 0.10 · media(k − 1)` (D-072), el prior de `title_core` queda en `r = 0.060`, `μ = 0.046`, y el del estrato visual de `cv2.1-nj` en `r = 0.276`, `μ = 0.218`, `P(S ≥ 3) = 0.045`. Las frecuencias esperadas coinciden con las observadas (k = 1: 13,782 frente a 13,785 esperados; k = 2: 1,863 frente a 1,852; k = 3: 439 frente a 443).
+
+## H-072 · 2026-09-25 · Sin imagen, el pipeline ve el 18 % de los duplicados reales
+- De 3,897 pares entre proveedores definidos por imagen (visual ≥ 0.953, o pHash ≤ 4 con visual ≥ 0.783), un carril de título recupera el 71.1 %. Sin embargo, solo el **18.3 %** pasa la regla de banda sin visual (título ≥ 0.867 o Jaccard ≥ 0.81). El resto se rechazaría automáticamente (`NO_VISUAL_LOW_TITLE`).
+- Solo el 8.2 % llega al umbral de aceptación solo-texto (título ≥ 0.95 o Jaccard ≥ 0.81).
+- Consecuencia: para los 5,179 clústeres ingenuos sin embedding visual (24.9 %), «no se encontraron duplicados» casi no informa. Pasan a `UNVERIFIED` con `ρ = 0.18` (D-073), y su `p_low` (≈ 0.97 con k = 1) se apoya casi solo en el prior.
+- Con imagen, el `ρ` efectivo es 0.922 × 0.95 ≈ 0.88. En los 942 pares con `title_core` idéntico, el visual ≥ 0.783 es solo el 75.9 %, pero ese conjunto mezcla modelos distintos con título genérico (H-103).
+
+## H-073 · 2026-09-25 · Precios placeholder: falsos «únicos verificados» con margen 100 %
+- 48 listados activos `PRODUCT` venden por menos de 1,000 COP; varios, a 1 COP con precio sugerido de 127,000 COP.
+- Con esos precios, la regla PRICE_GAP (ratio < 0.25) del clusterizador rechaza todos sus parecidos, así que el listado parecía único, VERIFIED y con margen 1.0. Ocupaba el top de la primera corrida («ANILLO», 1 COP).
+- Además, 97 listados tienen margen bruto > 0.90 y 1,115 (4.5 % de los 24,854 con ambos precios) > 0.70.
+- Se excluyen (D-078): los listados de < 1,000 COP no son elegibles; los márgenes > 0.90 no cuentan; al desempatar, el margen se recorta en 0.70.
+
+## H-074 · 2026-09-25 · La FDR bayesiana pura de conjunto admite candidatos que probablemente son falsos
+- En `cv2.1-nj`, con α = 0.10 y sin tope local, el conjunto de 16,974 candidatos tiene FDR esperada 0.100, pero su `p_low` mínimo es **0.416**. Miles de clústeres casi seguros arrastran a otros con 58 % de probabilidad de ser falsos ganadores.
+- Con α = 0.20 el mínimo baja a 0.044.
+- Con el tope `lfdr ≤ 2α` (D-076), los candidatos son 11,937 / 13,742 / 15,692 con α = 0.05 / 0.10 / 0.20; los `p_low` mínimos son 0.90 / 0.80 / 0.60 y las FDR del conjunto 0.020 / 0.037 / 0.068.
+
+## H-075 · 2026-09-25 · No hay proxy de demanda en la foto actual
+- `product_stock_log` tiene 0 filas.
+- Tienen stock > 0 el 100 % de los 21,336 listados SIMPLE activos (`raw_data.warehouse_product`) y 4,564 de los 4,568 VARIABLE (`raw_data.variations`). Una sola foto del stock no distingue productos: el catálogo solo lista productos con existencias.
+- El número de listados entre proveedores no es demanda y no se usa.
+- El `winner_score` desempata solo por margen y disponibilidad (D-077). La velocidad de venta (R04 §4.3) requiere al menos dos scrapes.
+
+## H-076 · 2026-09-25 · El juez casi nunca iguala pares grises de score fusionado bajo
+- Pares entre proveedores de `cv2.1-nj` juzgados en `pair_judgments` (juez del agente-juez), por banda previa y score fusionado (0.6·visual + 0.4·título):
+  - GRAY con fused < 0.75: 1 SAME de 29.
+  - GRAY con fused ≥ 0.75: 17 de 136.
+  - ACCEPT: 23 de 45 (≥ 0.9: 18 de 24).
+- Con priors Beta(2, 18) y Beta(5, 5), resulta `q` = 0.061 / 0.122 para los grises por tramo y 0.509 para los aceptados sin fusionar (D-074).
+- Un `q` gris único empeora el modelo: 13,109 candidatos frente a 13,742, con el riesgo repartido igual entre parecidos lejanos y cercanos.
+- La muestra sigue creciendo mientras el agente-juez trabaja, y aún no hay etiquetas humanas (`pair_labels` vacío).
+
+## H-077 · 2026-09-25 · Los «ganadores» del build demo son productos saturados
+- En el build `demo` (grupos de `title_core` exacto de productos populares), los 8 clústeres con ≤ 2 proveedores obtienen `p_low` ≤ 0.135 y ninguno pasa a candidato.
+- Ejemplo: «Proyector Astronauta con bluetooth» tiene 2 proveedores por título, pero 5 unidades **aceptadas** por las reglas y sin fusionar y 36 unidades grises (evidencia: `pair_decisions` de `cv2.1-nj`): `p_low` = 0.001, `S₉₀` = 11. El estudio de similitud lo cuenta con 19 proveedores (C10).
+- Confirma H-105: el título exacto subestima la competencia.
+
+## H-078 · 2026-09-25 · El número de candidatos depende sobre todo de `q` y de π, poco de `ρ` y `λ`
+- Sensibilidad en `cv2.1-nj` (α = 0.10, prior fijo; base 13,742):
+  - `q_gray` × 0.5 → 15,611 candidatos; × 2 → 11,756.
+  - π = 0.9 → 13,541; 0.5 → 12,700; 0.25 → 12,060. Con el prior re-ajustado: π = 0.5 → 11,493; π = 0.25 → 0.
+  - `ρ` 0.80 / 0.98 → 13,700 / 13,925.
+  - λ = 0 / tasa 0.25 / 0.05 constante → 13,600 / 14,056 / 14,027.
+- El atajo del encargo (`ρ` según la fracción de grises sin resolver, sin unidades explícitas) daría **20,764**: casi todos los ganadores ingenuos. Con `k = 1`, perder 2 proveedores cuesta `(1 − ρ)²`, y el prior hace el resto.
+- Por lo tanto, el juez (que resuelve los grises) y la cobertura externa (π) son lo que más mueve la lista.

@@ -38,6 +38,8 @@ class Command(BaseCommand):
         parser.add_argument("--lam", type=float, default=None,
                             help="force a constant expected number of intruder suppliers per cluster "
                                  "(default: intruder_rate * mean(k - 1))")
+        parser.add_argument("--lfdr-max", type=float, default=None,
+                            help="cap on each candidate's local fdr 1 - p_low (default 2*alpha; 1.0 = pure FDR)")
         parser.add_argument("--error-model", choices=["explicit", "rho"], default=None,
                             help="explicit pending units (default) or the rho-only shortcut")
         parser.add_argument("--decisions-build", default=None,
@@ -53,7 +55,8 @@ class Command(BaseCommand):
         if not ClusterV2.objects.filter(build_version=build, level=ClusterV2.LEVEL_PRODUCT).exists():
             raise CommandError(f"no PRODUCT clusters with build_version={build!r}")
         cfg = wconfig.merged(alpha=opts["alpha"], pi=opts["pi"], min_listings=opts["min_listings"],
-                             error_model=opts["error_model"], lam=opts["lam"])
+                             error_model=opts["error_model"], lam=opts["lam"],
+                             lfdr_max=opts["lfdr_max"])
         if not 0.0 < cfg["pi"] <= 1.0:
             raise CommandError("--pi must be in (0, 1]")
         if not 0.0 < cfg["alpha"] < 1.0:

@@ -114,7 +114,8 @@ def _pair_decisions(rows, build=BUILD):
         cur.execute("""CREATE TABLE IF NOT EXISTS pair_decisions (
             id bigserial PRIMARY KEY, pid_a bigint NOT NULL, pid_b bigint NOT NULL, supplier_a bigint, supplier_b bigint,
             same_supplier boolean NOT NULL DEFAULT false, band varchar(16) NOT NULL, band_initial varchar(16) NOT NULL,
-            reason varchar(32) NOT NULL, judge_relation varchar(20), build_version varchar(32) NOT NULL,
+            reason varchar(32) NOT NULL, fused double precision, judge_relation varchar(20),
+            build_version varchar(32) NOT NULL,
             created_at timestamptz NOT NULL DEFAULT now())""")
         for a, b, band, bi, reason, rel in rows:
             cur.execute("INSERT INTO pair_decisions (pid_a, pid_b, band, band_initial, reason, judge_relation, "

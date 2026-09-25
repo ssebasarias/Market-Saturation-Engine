@@ -130,6 +130,14 @@ class PairEvidence:
     visual_cos: float | None = None
     title_cos: float | None = None
     reason: str | None = None
+    fused: float | None = None  # 0.6·visual + 0.4·title (title alone without visual), as the clusterizer
+
+    @property
+    def strength(self) -> float:
+        for x in (self.fused, self.visual_cos, self.title_cos):
+            if x is not None:
+                return float(x)
+        return 0.0
 
     def as_log(self) -> dict:
         return {
@@ -140,6 +148,7 @@ class PairEvidence:
             "verdict": self.verdict or ("QUEUED" if self.band == GRAY else None),
             "visual_cos": None if self.visual_cos is None else round(self.visual_cos, 4),
             "title_cos": None if self.title_cos is None else round(self.title_cos, 4),
+            "fused": None if self.fused is None else round(self.fused, 4),
             "reason": self.reason,
         }
 
@@ -211,9 +220,10 @@ def summarize_cluster(
     cluster_suppliers: Iterable[int],
     pairs: Iterable[PairEvidence],
     unit_of: Callable[[int, int], tuple[tuple, frozenset]],
-    q_gray: float,
+    q_gray: float | Callable[[PairEvidence], float],
     cfg: Mapping | None = None,
     max_examples: int = 5,
+    q_accept: float | None = None,
 ) -> ClusterEvidence:
     """Aggregate the external pairs of one cluster into pending units and counts.
 
@@ -223,10 +233,20 @@ def summarize_cluster(
     H-018 "fragment of a saturated product" case) or
     ``(("supplier", sid), {sid})``. Per unit the strongest evidence wins:
     judged SAME (q = ``q_judged_same``) > accepted but unmerged
-    (``q_accept_unmerged``) > gray not judged (``q_gray``) > resolved (dropped).
+    (``q_accept``, default ``cfg["q_accept_unmerged"]``) > gray not judged
+    (``q_gray``, a number or a function of the pair, e.g. tiers of the fused
+    score) > resolved (dropped). Inside a kind, the strongest pair (fused score)
+    represents the unit.
     """
     c = cfg or WINNERS_V1
-    q_of = {KIND_JUDGED_SAME: c["q_judged_same"], KIND_ACCEPT: c["q_accept_unmerged"], KIND_GRAY: q_gray}
+    qa = c["q_accept_unmerged"] if q_accept is None else q_accept
+    q_fixed = {KIND_JUDGED_SAME: c["q_judged_same"], KIND_ACCEPT: qa}
+
+    def q_of(kind: str, p: PairEvidence) -> float:
+        if kind == KIND_GRAY:
+            return float(q_gray(p) if callable(q_gray) else q_gray)
+        return float(q_fixed[kind])
+
     own = frozenset(int(s) for s in cluster_suppliers)
     ev = ClusterEvidence()
     best: dict[tuple, tuple[str, PairEvidence, frozenset]] = {}
@@ -253,16 +273,16 @@ def summarize_cluster(
             judged_same |= new
         if kind is None:
             if p.verdict == DIFFERENT:
-                interesting.append((0, -(p.visual_cos or 0.0), p))
+                interesting.append((0, -p.strength, p))
             continue
-        interesting.append((_KIND_RANK[kind], p.visual_cos or 0.0, p))
+        interesting.append((_KIND_RANK[kind], p.strength, p))
         cur = best.get(key)
         if cur is None or _KIND_RANK[kind] > _KIND_RANK[cur[0]] or (
-            _KIND_RANK[kind] == _KIND_RANK[cur[0]] and (p.visual_cos or 0.0) > (cur[1].visual_cos or 0.0)
+            _KIND_RANK[kind] == _KIND_RANK[cur[0]] and p.strength > cur[1].strength
         ):
             best[key] = (kind, p, new)
     ev.units = [
-        PendingUnit(key=k, new_suppliers=new, kind=kind, q=float(q_of[kind]), best_pair=p)
+        PendingUnit(key=k, new_suppliers=new, kind=kind, q=q_of(kind, p), best_pair=p)
         for k, (kind, p, new) in sorted(best.items(), key=lambda kv: (-_KIND_RANK[kv[1][0]], str(kv[0])))
     ]
     ev.judged_same_suppliers = frozenset(judged_same)
@@ -271,8 +291,26 @@ def summarize_cluster(
     return ev
 
 
-def q_gray_estimate(n_same: int, n_different: int, cfg: Mapping | None = None) -> float:
-    """Posterior mean of P(duplicate | gray pair) with a ``Beta(a, b)`` prior
-    updated by the judged gray pairs: ``(a + n_same) / (a + b + n_same + n_different)``."""
-    a, b = (cfg or WINNERS_V1)["q_gray_prior"]
+def q_gray_estimate(n_same: int, n_different: int, cfg: Mapping | None = None,
+                    prior_key: str = "q_gray_prior") -> float:
+    """Posterior mean of P(duplicate | pair) with a ``Beta(a, b)`` prior updated by
+    judged pairs: ``(a + n_same) / (a + b + n_same + n_different)``."""
+    a, b = (cfg or WINNERS_V1)[prior_key]
     return float((a + n_same) / (a + b + n_same + n_different))
+
+
+def fused_score(visual_cos, title_cos, w_visual: float = 0.6, w_title: float = 0.4) -> float | None:
+    """The clusterizer's fused score: ``0.6·visual + 0.4·title``; title alone without visual."""
+    v, t = _f(visual_cos), _f(title_cos)
+    if v is None:
+        return t
+    if t is None:
+        return None
+    return w_visual * v + w_title * t
+
+
+def fused_tier(fused: float | None, edges) -> int:
+    """Index of the fused-score tier (``None`` → tier 0, the weakest)."""
+    if fused is None:
+        return 0
+    return sum(1 for e in edges if fused >= e)

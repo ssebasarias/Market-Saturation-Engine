@@ -109,7 +109,8 @@ def prior_section(res, data) -> str:
         f"Forma: `S = 1 + Y`, `Y ~ BinNeg(r, μ)` (mezcla Gamma–Poisson, research 04 §2.2). Ajuste por **máxima "
         f"verosimilitud marginal** sobre los conteos observados, deconvolucionando el error de clustering y el "
         f"muestreo (`fit_prior`, método `{pr.method}`). Conteos usados: **{data.prior_source}** "
-        f"({'clústeres PRODUCT del build' if data.prior_source == 'build' else 'grupos de title_core exacto del catálogo, porque el build tiene menos de 200 clústeres'}).",
+        f"({'clústeres PRODUCT del build; con estrato visual, solo los que tienen embedding visual, donde ρ es alto y la deconvolución está bien identificada' if data.prior_source.startswith('build') else 'grupos de title_core exacto del catálogo, porque el build tiene menos de 200 clústeres'}). "
+        "El prior ajustado se aplica a todos los clústeres.",
         "",
         table(["parámetro", "valor"], [
             ["r", f4(pr.r)], ["μ", f4(pr.mu)], ["E[S]", f4(pr.mean())],
@@ -173,14 +174,22 @@ def evidence_section(res, data) -> str:
     vis = sum(1 for r in naive if r.has_visual)
     stock = sum(1 for r in naive if r.in_stock)
     marg = [r.margin for r in naive if r.margin is not None]
-    s_, d_ = data.q_gray_counts
+    qc = res.rows[0].breakdown["params"]["q_judged_counts"] if res.rows else {"gray_tiers": [], "accept": [0, 0]}
+    edges = list(res.cfg["q_gray_fused_edges"])
+    tier_lab = ([f"fused < {edges[0]}"] + [f"fused ≥ {e}" for e in edges]) if edges else ["todas"]
+    qrows = [[f"gris sin juzgar, {lab}", f"Beta{tuple(res.cfg['q_gray_prior'])}", f"{c[0]} / {c[1]}", f4(q)]
+             for lab, c, q in zip(tier_lab, qc["gray_tiers"], res.q_gray)]
+    qrows.append(["aceptado por reglas pero sin fusionar", f"Beta{tuple(res.cfg['q_accept_prior'])}",
+                  f"{qc['accept'][0]} / {qc['accept'][1]}", f4(res.q_accept)])
+    qrows.append(["juzgado SAME pero sin fusionar", "precisión del juez", "—", f4(res.cfg["q_judged_same"])])
     lines = [
         "## 3. Evidencia alrededor de los clústeres con ≤ 2 proveedores",
         "",
         f"Fuente de pares: **{data.source}**" + (f" (build `{data.source_build}`)" if data.source_build else "") + ".",
-        f"`q_gray` = P(duplicado | par gris sin juzgar) = Beta(3, 17) actualizada con los pares grises juzgados "
-        f"({s_} SAME/VARIANT, {d_} DIFFERENT) = **{f4(res.q_gray)}**; aceptado sin fusionar q = "
-        f"{res.cfg['q_accept_unmerged']}; juzgado SAME sin fusionar q = {res.cfg['q_judged_same']}.",
+        f"Probabilidad `q` de que una unidad pendiente sea un duplicado real (media posterior Beta con los pares "
+        f"juzgados; fuente: {data.q_gray_source}):",
+        "",
+        table(["unidad pendiente", "prior", "juzgados SAME / DIFFERENT", "q"], qrows),
         "",
         table(["concepto", "valor"], [
             ["clústeres con 1–2 proveedores («ganadores ingenuos»)", n(Nn)],
@@ -191,7 +200,7 @@ def evidence_section(res, data) -> str:
             ["unidades pendientes: aceptado sin fusionar", n(kinds.get(KIND_ACCEPT, 0))],
             ["unidades pendientes: juzgado SAME sin fusionar", n(kinds.get(KIND_JUDGED_SAME, 0))],
             ["unidades que son otro clúster con ≥ 2 proveedores nuevos (fragmento)", n(frag)],
-            ["con embedding visual (ρ = 0.92; si no, ρ = 0.60)", pct(vis, Nn)],
+            [f"con embedding visual (ρ = {res.cfg['rho_visual']}; si no, ρ = {res.cfg['rho_text_only']})", pct(vis, Nn)],
             ["con stock > 0", pct(stock, Nn)],
             ["con margen calculable", pct(len(marg), Nn)],
             ["margen mediano", f3(statistics.median(marg)) if marg else "—"],
@@ -203,33 +212,28 @@ def evidence_section(res, data) -> str:
     ]
     band_rows = judge_rates_by_band(data)
     if band_rows:
-        lines += ["", "Tasa de SAME/VARIANT del juez por banda visual (pares entre proveedores juzgados):", "",
-                  table(["visual_cos", "juzgados", "SAME/VARIANT", "tasa"], band_rows)]
+        lines += ["", "Pares juzgados usados para estimar `q` (tasa de SAME/VARIANT por banda previa al juez y "
+                  "score fusionado 0.6·visual + 0.4·título):", "",
+                  table(["banda previa", "fused", "juzgados", "SAME/VARIANT", "tasa"], band_rows)]
     return "\n".join(lines)
 
 
 def judge_rates_by_band(data) -> list[list]:
-    edges = [0.0, 0.783, 0.85, 0.90, 0.953, 1.01]
-    labels = ["< 0.783", "0.783–0.85", "0.85–0.90", "0.90–0.953", "≥ 0.953", "sin visual"]
-    if data.source == "pair_decisions" and data.source_build:
-        rows = q("""SELECT width_bucket(cp.visual_cos, %s::float8[]) b, COUNT(*),
-                           COUNT(*) FILTER (WHERE upper(d.judge_relation) IN ('SAME','VARIANT'))
-                    FROM pair_decisions d LEFT JOIN candidate_pairs cp USING (pid_a, pid_b)
-                    WHERE d.build_version = %s AND NOT d.same_supplier AND d.judge_relation IS NOT NULL
-                      AND upper(d.judge_relation) <> 'UNSURE'
-                    GROUP BY 1 ORDER BY 1""", [edges, data.source_build])
-    elif table_exists("pair_judgments") and table_exists("candidate_pairs"):
-        rows = q("""WITH j AS (SELECT pid_a, pid_b, bool_or(same_product) s FROM pair_judgments GROUP BY 1, 2)
-                    SELECT width_bucket(cp.visual_cos, %s::float8[]) b, COUNT(*), COUNT(*) FILTER (WHERE j.s)
-                    FROM j JOIN candidate_pairs cp USING (pid_a, pid_b) WHERE NOT cp.same_supplier
-                    GROUP BY 1 ORDER BY 1""", [edges])
-    else:
-        return []
-    out = []
-    for b, tot, same in rows:
-        lab = labels[5] if b is None else labels[min(int(b), 5) - 1]
-        out.append([lab, n(int(tot)), n(int(same)), f"{same / tot:.3f}" if tot else "—"])
-    return out
+    """SAME rate of the judged pairs used for q, by band before the judge and fused bin."""
+    edges = [0.0, 0.6, 0.7, 0.75, 0.8, 0.85, 0.9, 10.0]
+    labs = ["< 0.6", "0.6–0.7", "0.7–0.75", "0.75–0.8", "0.8–0.85", "0.85–0.9", "≥ 0.9"]
+    agg: dict[tuple[str, str], list[int]] = {}
+    for bi, fz, v in data.judged_samples:
+        if fz is None:
+            lab = "sin fused"
+        else:
+            lab = labs[max(0, min(len(labs) - 1, int(np.searchsorted(edges, fz, side="right")) - 1))]
+        c = agg.setdefault((bi, lab), [0, 0])
+        c[0] += 1
+        c[1] += v == "SAME"
+    order = {lab: i for i, lab in enumerate(labs + ["sin fused"])}
+    return [[bi, lab, n(tot), n(same), f"{same / tot:.3f}"]
+            for (bi, lab), (tot, same) in sorted(agg.items(), key=lambda kv: (kv[0][0], order[kv[0][1]]))]
 
 
 def plow_section(res) -> str:
@@ -260,21 +264,25 @@ def plow_section(res) -> str:
 def candidates_section(res, data, alphas=(0.05, 0.10, 0.20)) -> tuple[str, dict]:
     rows, sel = [], {}
     for a in alphas:
-        r = score_build(data, {**res.cfg, "alpha": a}, prior=res.prior) if a != res.cfg["alpha"] else res
-        c = [x for x in r.rows if x.is_candidate]
-        sel[a] = r
-        byk = Counter(x.k for x in c)
-        bys = Counter(x.status for x in c)
-        rows.append([a, n(len(c)), f4(r.fdr.fdr), f4(r.fdr.p_cutoff), n(byk.get(1, 0)), n(byk.get(2, 0)),
-                     ", ".join(f"{k} {v}" for k, v in sorted(bys.items())) or "—"])
+        for cap_label, cap in (("2·α", None), ("sin tope (FDR pura)", 1.0)):
+            cfg = {**res.cfg, "alpha": a, "lfdr_max": cap}
+            same = a == res.cfg["alpha"] and cap == res.cfg.get("lfdr_max")
+            r = res if same else score_build(data, cfg, prior=res.prior)
+            c = [x for x in r.rows if x.is_candidate]
+            sel[(a, cap_label)] = r
+            byk = Counter(x.k for x in c)
+            bys = Counter(x.status for x in c)
+            rows.append([a, cap_label, n(len(c)), f4(r.fdr.fdr), f4(r.fdr.p_cutoff), n(byk.get(1, 0)),
+                         n(byk.get(2, 0)), ", ".join(f"{k} {v:,}" for k, v in sorted(bys.items())) or "—"])
     return "\n".join([
         "## 5. Candidatos por nivel de FDR bayesiana",
         "",
-        "Elegibles: 1–2 proveedores, ≥ `min_listings` listados vendibles, estado ≠ REJECTED. Se ordenan por "
-        "`p_low` y se toma el mayor prefijo cuyo promedio de `1 − p_low` (FDR bayesiana esperada) sea ≤ α "
-        "(research 04 §2.3).",
+        "Elegibles: 1–2 proveedores, ≥ `min_listings` listados vendibles, precio plausible, estado ≠ REJECTED. Se "
+        "ordenan por `p_low` y se toma el mayor prefijo cuyo promedio de `1 − p_low` (FDR bayesiana esperada) sea "
+        "≤ α (research 04 §2.3). Por defecto, además, cada candidato debe tener `1 − p_low ≤ 2·α` (tope local, "
+        "Efron 2010: fdr local ≤ 0.2 con α = 0.10); la fila «sin tope» es la regla literal del encargo.",
         "",
-        table(["α", "candidatos", "FDR esperada del conjunto", "p_low mínimo", "con 1 proveedor",
+        table(["α", "tope local", "candidatos", "FDR esperada del conjunto", "p_low mínimo", "con 1 proveedor",
                "con 2 proveedores", "estado"], rows),
     ]), sel
 
@@ -287,7 +295,9 @@ def top_section(res, top=50) -> str:
     return "\n".join([
         f"## 6. Top-{top} ganadores v2 (α = {res.cfg['alpha']})",
         "",
-        "Orden = `winner_score` = cota conservadora en cubetas de 0.05, desempate por margen (0.8) y stock (0.2).",
+        "Orden = `winner_score`: la cota conservadora `p_low_lb` cae en una cubeta de la serie 1-2-5 de riesgo "
+        "(0.5, 0.8, 0.9, 0.95, 0.98, 0.99, 0.995, 0.998, 0.999); dentro de la cubeta desempatan el margen "
+        "(peso 0.8, recortado en 0.70) y el stock (0.2).",
         "",
         table(["rank", "cluster", "título canónico", "prov.", "p_low", "p_low_lb", "S₉₀", "margen", "estado",
                "precio (COP)", "score"], rows) if rows else "_Sin candidatos._",
@@ -325,7 +335,7 @@ def drop_reasons(res):
                 else:
                     why = "pares grises sin juzgar"
             elif not r.has_visual and _full_recall_p(r, res) >= cutoff:
-                why = "baja cobertura de recuperación (sin embedding visual, ρ = 0.60)"
+                why = f"baja cobertura de recuperación (sin embedding visual, ρ = {res.cfg['rho_text_only']})"
             else:
                 why = f"{r.k} proveedores: el prior y ρ no alcanzan el corte"
         out.append((r, why))
@@ -392,8 +402,10 @@ def sensitivity_section(res, data) -> str:
         ("ρ alto (0.98 / 0.75)", {"rho_visual": 0.98, "rho_text_only": 0.75}, "fijo"),
         ("q_gray × 0.5", {"q_gray_scale": 0.5}, "fijo"),
         ("q_gray × 2", {"q_gray_scale": 2.0}, "fijo"),
-        ("q aceptado sin fusionar 0.3", {"q_accept_unmerged": 0.3}, "fijo"),
-        ("q aceptado sin fusionar 0.7", {"q_accept_unmerged": 0.7}, "fijo"),
+        ("q aceptado sin fusionar 0.3", {"q_accept_override": 0.3}, "fijo"),
+        ("q aceptado sin fusionar 0.8", {"q_accept_override": 0.8}, "fijo"),
+        ("q gris único (sin tiers de fused)", {"q_gray_fused_edges": []}, "fijo"),
+        ("FDR pura (sin tope local)", {"lfdr_max": 1.0}, "fijo"),
         ("intrusos: tasa 0 (λ = 0)", {"intruder_rate": 0.0}, "fijo"),
         ("intrusos: tasa 0.25", {"intruder_rate": 0.25}, "fijo"),
         ("λ = 0.05 constante (encargo)", {"lam": 0.05}, "fijo"),
@@ -435,6 +447,7 @@ def main():
     ap.add_argument("--prior-source", default="auto", choices=["auto", "build", "title_core"])
     ap.add_argument("--top", type=int, default=50)
     ap.add_argument("--examples", type=int, default=10)
+    ap.add_argument("--notes", default=None, help="Markdown file appended verbatim as the hand-written reading")
     args = ap.parse_args()
 
     cfg = wconfig.merged(alpha=args.alpha, pi=args.pi)
@@ -459,7 +472,8 @@ def main():
         "- Modelo y fórmulas: [`docs/winners-v2.md`](../winners-v2.md); decisiones D-070…D-079 y hallazgos "
         "H-070…H-079 en `docs/bitacora/`.",
         "- **Procedencia de las cifras:** las secciones 0–8 son la salida literal de este script (SQL sobre "
-        "`mse_dev` + el modelo de `saturation_engine/services/winners_v2`). Nada está escrito a mano.",
+        "`mse_dev` + el modelo de `saturation_engine/services/winners_v2`). Nada está escrito a mano"
+        + (f"; la sección final («Lectura») sí, desde `{args.notes}`." if args.notes else "."),
         "",
         "## 0. Corrida",
         "",
@@ -490,6 +504,8 @@ def main():
     cand_md, _ = candidates_section(res, data)
     parts += [cand_md, "", top_section(res, args.top), "", naive_section(res, args.examples), "",
               sensitivity_section(res, data), ""]
+    if args.notes:
+        parts += [Path(args.notes).read_text(encoding="utf-8").rstrip(), ""]
     out = Path(args.out)
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text("\n".join(parts), encoding="utf-8")

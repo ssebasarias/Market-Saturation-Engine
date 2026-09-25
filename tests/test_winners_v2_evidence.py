@@ -44,9 +44,26 @@ def test_verdict_from_relation(rel, out):
 
 
 def test_q_gray_estimate_beta_update():
-    # Beta(3, 17) + 7 SAME / 100 DIFFERENT -> (3 + 7) / (20 + 107)
-    assert ev.q_gray_estimate(7, 100) == pytest.approx(10 / 127)
-    assert ev.q_gray_estimate(0, 0) == pytest.approx(0.15)
+    # Beta(2, 18) + 7 SAME / 100 DIFFERENT -> (2 + 7) / (20 + 107)
+    assert ev.q_gray_estimate(7, 100) == pytest.approx(9 / 127)
+    assert ev.q_gray_estimate(0, 0) == pytest.approx(0.10)
+    # accept prior Beta(5, 5) + 28 / 17 -> 33 / 55
+    assert ev.q_gray_estimate(28, 17, prior_key="q_accept_prior") == pytest.approx(0.6)
+
+
+def test_fused_score_and_tier():
+    assert ev.fused_score(0.9, 0.5) == pytest.approx(0.74)  # 0.6*0.9 + 0.4*0.5
+    assert ev.fused_score(None, 0.8) == pytest.approx(0.8)  # no visual: title alone
+    assert ev.fused_score(0.9, None) is None
+    assert [ev.fused_tier(x, [0.75]) for x in (None, 0.5, 0.75, 0.9)] == [0, 0, 1, 1]
+
+
+def test_summarize_cluster_q_function_and_strength():
+    weak = ev.PairEvidence(1, 100, 20, "GRAY", True, fused=0.60)
+    strong = ev.PairEvidence(1, 101, 20, "GRAY", True, fused=0.80)
+    out = ev.summarize_cluster({10}, [weak, strong], _units({}), q_gray=lambda p: 0.2 if p.fused >= 0.75 else 0.05)
+    (u,) = out.units  # both pairs reach supplier 20: one unit, represented by the strongest pair
+    assert u.best_pair.other_pid == 101 and u.q == pytest.approx(0.2)
 
 
 def _pair(other, sup, band, was_gray=None, verdict=None, vis=0.9):

@@ -49,15 +49,21 @@ WINNERS_V1: dict = {
     "lam_judge_verified": 0.0,
     "judge_join_methods": ["JUDGE_TEXT", "JUDGE_VISION", "HUMAN"],
     # ── pending candidate units ────────────────────────────────────────────
-    # q_gray = P(duplicate | gray pair, not judged): Beta(3, 17) prior (mean 0.15)
-    # updated with the judged gray pairs of the decisions source (SAME/VARIANT vs DIFFERENT).
-    "q_gray_prior": [3.0, 17.0],
-    # Sensitivity knobs: force q_gray (None = estimate) and scale it.
+    # q_gray = P(duplicate | gray pair, not judged), per tier of the fused score
+    # (0.6·visual + 0.4·title): Beta(2, 18) prior (mean 0.10, the judge's overall gray rate
+    # weighted as 20 pairs) updated with the judged gray pairs of each tier. Judged gray
+    # pairs of cv2.1-nj: fused < 0.75 -> 0/27 SAME; >= 0.75 -> 8/84 (D-07x).
+    "q_gray_prior": [2.0, 18.0],
+    "q_gray_fused_edges": [0.75],
+    # Sensitivity knobs: force q_gray / q_accept (None = estimate) and scale q_gray.
     "q_gray_override": None,
     "q_gray_scale": 1.0,
+    "q_accept_override": None,
     # Accepted by the pair rules but left in another cluster by average-linkage:
-    # precision of visual >= 0.95 with a 2 % prior is 0.656 (similarity study T9b) and
-    # the judge said SAME in 45 % of the pairs with visual >= 0.953 -> 0.5.
+    # Beta(5, 5) prior (mean 0.5: precision of visual >= 0.95 with a 2 % prior is 0.656,
+    # similarity study T9b) updated with judged ACCEPT-band pairs (pair_judgments:
+    # 28/45 SAME). q_accept_unmerged is the value without judged pairs.
+    "q_accept_prior": [5.0, 5.0],
     "q_accept_unmerged": 0.5,
     # Judged SAME/VARIANT but not merged: judge precision (not 1.0: small local models).
     "q_judged_same": 0.9,
@@ -66,9 +72,10 @@ WINNERS_V1: dict = {
     "pessimistic_level": 0.10,
     # ── selection ──────────────────────────────────────────────────────────
     "alpha": 0.10,
-    # Local cap: a flagged candidate must itself have lfdr = 1 - p_low <= 0.2 (Efron 2010's
-    # reporting threshold). 1.0 = pure set-level Bayesian FDR (the brief's literal rule).
-    "lfdr_max": 0.2,
+    # Local cap: a flagged candidate must itself have lfdr = 1 - p_low <= lfdr_max.
+    # None = 2·alpha (0.2 at alpha 0.10, Efron 2010's reporting threshold), so alpha keeps
+    # its meaning; 1.0 = pure set-level Bayesian FDR (the brief's literal rule).
+    "lfdr_max": None,
     "min_listings": 1,
     # Price plausibility (D-07x): sale/suggested below 1,000 COP are placeholders (1 COP
     # listings exist); a raw margin > 0.90 (sale < 10 % of the suggested price) is not

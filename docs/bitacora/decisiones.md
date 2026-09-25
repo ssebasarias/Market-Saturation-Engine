@@ -317,3 +317,78 @@ Formato: **ID · Fecha · Título** → Contexto / Opciones / Decisión / Eviden
 - **Contexto:** H-104: aun con el filtro de imágenes genéricas, 325 de 1,338 pares entre proveedores con pHash ≤ 4 tienen `visual_cos < 0.783`, y la muestra revisada son productos distintos.
 - **Propuesta:** en la regla de aceptación de D-041, sustituir «pHash ≤ 4» por «pHash ≤ 4 y `visual_cos ≥ 0.783`». Los pares pHash ≤ 4 con visual bajo van al juez.
 - **Estado:** propuesta (decide el orquestador / fase 3).
+
+<!-- agente-ganadores: D-070 … D-079. Diseño: docs/winners-v2.md; evidencia: docs/evidencia/2026-09-25-winners-v2*.md -->
+
+## D-070 · 2026-09-25 · Modelo de saturación: prior → muestreo π → error de clustering «ancla» → unidades pendientes explícitas
+- **Contexto:** auditoría §5 (todo clúster de un listado era candidato; listados en vez de proveedores; sin incertidumbre); R04 §2 y §6; H-105 (1 de cada 3 productos «únicos por título» tiene un gemelo visual de otro proveedor).
+- **Opciones:** (a) regla ingenua `n_suppliers ≤ 2`; (b) `K̃ = Binom(K, ρ) + Poisson(λ)` con `ρ` según la fracción de pares grises sin resolver (atajo del encargo); (c) (b) con ancla y con las unidades pendientes concretas del clúster como mezcla.
+- **Decisión:** (c). Se usa `K̃ = 1 + Binom(K − 1, ρ) + Poisson(λ)`: un clúster siempre contiene al menos un proveedor de su propio producto (lectura por ítem del recall B-cubed de R04 §6.2). Cada par gris sin juzgar, par aceptado sin fusionar o par juzgado igual sin fusionar es una unidad (otro clúster o proveedor) con probabilidad `q_j`; si es un duplicado real añade **todos** sus proveedores nuevos. Así, un fragmento de un clúster saturado cuenta como tal. `P(S | datos) = Σ_d P(D=d) · P(S | K̃ = k + d)`, con enumeración exacta. `π = 1` por defecto («dentro de la foto»), configurable con `--pi`. El modo (b) queda como `--error-model rho` y como fila de la sensibilidad.
+- **Evidencia:** tests con números calculados a mano (tabla de R04 §2.2 reproducida); sensibilidad en la evidencia §8: con (b), casi todos los ganadores ingenuos siguen pasando.
+- **Estado:** vigente.
+
+## D-071 · 2026-09-25 · Prior Binomial Negativa por MLE marginal deconvolucionada, sobre el estrato con imagen
+- **Contexto:** R04 §2.3 pide un prior empírico-Bayes ajustado sobre los `k` observados, condicionado a `k ≥ 1`.
+- **Decisión:** `S = 1 + BinNeg(r, μ)`, ajustada por máxima verosimilitud de la **marginal** de `k` bajo el modelo completo (prior → π → `ρ̄`, `λ`), con Nelder–Mead en escala log y arranque por momentos (fórmula cerrada también disponible, `method="moments"`). Los conteos son los clústeres PRODUCT del build **con embedding visual**: `ρ` alto, deconvolución bien identificada. Los clústeres solo-texto tienen conteos deprimidos por `ρ = 0.18` y sesgarían el prior. El prior se aplica a todos los clústeres. Con un build de menos de 200 clústeres (el demo), el ajuste usa los grupos de `title_core` exacto del catálogo (D-039).
+- **Evidencia:** en la evidencia §1, las frecuencias esperadas por el modelo coinciden con las observadas para k = 1…5.
+- **Estado:** vigente; re-ajustar con los S de las sondas cuando existan (R04 §5).
+
+## D-072 · 2026-09-25 · Intrusos: `λ = 0.10 · media(k − 1)` en vez de 0.05 constante
+- **Contexto:** H-071. Con `λ = 0.05` por clúster, la deconvolución del prior degenera (`r → 0.001`) y el modelo concluiría que la mayoría de los clústeres de 2 proveedores son 1 proveedor más un intruso. La media de `k − 1` en los grupos de title_core es 0.045, menor que 0.05.
+- **Decisión:** `λ = ε · media(k − 1)`, con `ε = 0.10` = 1 − precisión de un enlace aceptado (fusionado ≥ 0.90 → 0.876 con prior 2 %, T9b). Así, `P(par falso | k = 2) ≈ ε`, que es lo que significa la precisión. `λ = 0` si todos los demás proveedores entraron por el juez o por un humano (encargo). `--lam` fuerza una constante.
+- **Estado:** vigente.
+
+## D-073 · 2026-09-25 · `ρ` medido con los datos: 0.88 con imagen, 0.18 solo-texto; sin imagen el estado es UNVERIFIED
+- **Contexto:** H-072. El encargo sugería 0.92 / 0.75.
+- **Decisión:** `ρ` es la probabilidad de que un duplicado real se recupere **y** no se rechace automáticamente, es decir, de que acabe fusionado o pendiente. Con imagen: 0.922 × 0.95 = 0.88. Solo-texto: 0.18, medido sobre 3,897 duplicados definidos por imagen. Un clúster sin ningún miembro con embedding visual y sin pendientes queda **UNVERIFIED**, no VERIFIED, porque la búsqueda de duplicados no pudo examinarlo.
+- **Estado:** vigente; re-medir cuando existan etiquetas humanas.
+
+## D-074 · 2026-09-25 · Probabilidad `q` de las unidades pendientes, estimada con los pares juzgados
+- **Decisión:**
+  - Gris sin juzgar: Beta(2, 18) por tramo del score fusionado (`< 0.75` / `≥ 0.75`), actualizada con los pares grises juzgados (`pair_decisions`; si el build no tiene juez, `pair_judgments` sobre sus pares).
+  - Aceptado por reglas pero sin fusionar: Beta(5, 5), actualizada con los pares ACCEPT juzgados.
+  - Juzgado SAME/VARIANT sin fusionar: 0.9.
+  - Juzgado DIFFERENT: resuelto (su error residual queda en `ρ`).
+  - Unidad = el clúster PRODUCT del mismo build al que pertenece el otro listado (con todos sus proveedores nuevos) o, si no tiene clúster, su proveedor. La representa su par más fuerte.
+- **Evidencia:** H-076.
+- **Estado:** vigente.
+
+## D-075 · 2026-09-25 · Reglas del estado de verificación
+- **Decisión:** se aplica la primera que se cumpla.
+  1. `REJECTED`: duplicados juzgados llevan un clúster de ≤ 2 a ≥ 3 proveedores.
+  2. `PENDING`: quedan pares grises entre proveedores sin juzgar (o el juez no estuvo seguro).
+  3. `UNVERIFIED`: no hay tablas de pares, o el clúster no tiene imagen.
+  4. `VERIFIED`: todos los pares grises juzgados, o ninguno.
+
+  Solo cuentan los pares que podrían añadir un proveedor. `verification_log` usa el formato que ya muestra la UI (`step`, `detail`, `pid_a`, `pid_b`, `verdict`, `n_suppliers_verified`).
+- **Estado:** vigente.
+
+## D-076 · 2026-09-25 · Candidatos: FDR bayesiana α = 0.10 más tope local `lfdr ≤ 2α`
+- **Contexto:** H-074. La FDR pura de conjunto admitió en `cv2.1-nj` clústeres con `p_low = 0.38`, arrastrados por miles de casi seguros, y la UI puede ordenar los candidatos por margen o precio.
+- **Decisión:** `is_candidate` = elegible (1–2 proveedores, listados suficientes, precio plausible, estado ≠ REJECTED), dentro del mayor prefijo con media de `1 − p_low ≤ α` y con `1 − p_low ≤ 2α` para cada candidato. Con α = 0.10 son 0.2, el umbral de reporte de Efron (2010). Recortar el prefijo mantiene la FDR del conjunto ≤ α. `--lfdr-max 1.0` da la regla literal del encargo.
+- **Estado:** vigente.
+
+## D-077 · 2026-09-25 · Orden por cota conservadora en cubetas de riesgo 1-2-5; desempate por margen (recortado) y stock; sin demanda
+- **Decisión:**
+  - `p_low_lb` es el posterior con `ρ` en el percentil 10 y cada `q` en el percentil 90 (Beta con 30 pseudo-observaciones), con `λ = 0`.
+  - `winner_score = lo + 0.999·(hi − lo)·(0.8·min(margen, 0.70)/0.70 + 0.2·hay_stock)`, donde `[lo, hi)` es la cubeta de `p_low_lb` en la serie 0.5, 0.8, 0.9, 0.95, 0.98, 0.99, 0.995, 0.998, 0.999.
+  - `rank` va de 1 a N entre los candidatos por `winner_score`, y luego por `p_low`.
+  - Nunca se usa el número de listados como demanda. No hay proxy de demanda (H-075).
+- **Por qué:** con cubetas fijas de 0.05, un riesgo de 3.5 % empataba con uno de 0.14 % y el margen decidía. Con margen sin recortar, los precios sugeridos inflados (≥ 0.85, 1 % de los listados) ocupaban el top.
+- **Estado:** vigente.
+
+## D-078 · 2026-09-25 · Plausibilidad de precios
+- **Decisión:**
+  - `margin_est` descarta los precios de venta o sugeridos < 1,000 COP y los márgenes brutos > 0.90.
+  - Un clúster cuyos listados vendibles están todos por debajo de 1,000 COP no es elegible: la regla PRICE_GAP le rechaza todos los parecidos y parece único por construcción.
+- **Evidencia:** H-073.
+- **Estado:** vigente.
+
+## D-079 · 2026-09-25 · Persistencia de `winners_v2`
+- **Decisión:**
+  - Hay una fila por clúster PRODUCT del build (no solo por candidato), con upsert idempotente (`bulk_update` de las existentes). `--rebuild` borra antes las del build.
+  - `WinnerV2.build_version` = build del clúster.
+  - `ClusterV2.competition_tier` se recalcula desde el recuento.
+  - `ClusterV2.n_suppliers` / `n_suppliers_verified` no se tocan: son del clusterizador. Las diferencias de recuento se registran en `breakdown` y en la evidencia.
+  - `breakdown.params` guarda todos los parámetros efectivos, el prior y la versión del modelo (`wv2.1`).
+- **Estado:** vigente.
