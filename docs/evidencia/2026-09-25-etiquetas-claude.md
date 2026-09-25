@@ -145,6 +145,20 @@ exit=0
 pares `rv2.1`; las cinco secciones salen vacías y lo dicen («No hay etiquetas HUMAN ni CLAUDE en `pair_labels`: no hay
 nada que medir»).
 
+## 6b. API contra `mse_dev` (solo GET)
+
+`DEMO_OPEN_API=1 py manage.py shell -c "…"` con `rest_framework.test.APIClient` (sin crear usuarios):
+
+```
+/api/v2/review/pairs/?strategy=winners&limit=5 200 0.20s 5 [('949629-1833324', None), ('950318-1833324', None), ('1462064-1650570', None)]
+/api/v2/review/pairs/?strategy=gray&limit=5 200 0.16s 5 [('1474479-1681930', None), ('1379522-1723875', None), ('788716-1613071', None)]
+/api/v2/review/stats/ 200 0.01s {'total': 0, 'human': 0, 'claude': 0, 'human_vs_claude': {'pairs_both': 0, 'decisive_both': 0, 'agree_binary': 0, 'agree_exact': 0}}
+/api/v2/overview/ 200 1.52s {'total': 0, 'human': 0, 'claude': 0}
+```
+
+Cada par trae `claude_label` (`None`: aún no hay etiquetas de Claude); las colas responden en el mismo orden de
+magnitud que antes del cambio (0.11–0.14 s por curl en `cv2.1`, D-150; aquí 0.16–0.20 s en proceso, sin calentar).
+
 ## 7. Lotes
 
 El orquestador añade una fila por lote (comandos exactos en [etiquetas-claude.md §2](../etiquetas-claude.md#2-flujo)).
