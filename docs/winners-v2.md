@@ -141,9 +141,11 @@ py manage.py score_winners_v2 --build cv2.1                  # escribe winners_v
 py manage.py score_winners_v2 --build cv2.1 --alpha 0.10 --pi 1.0 --min-listings 1 --rebuild
 py manage.py score_winners_v2 --build cv2.1 --dry-run --json-out resumen.json
 #   --error-model {explicit,rho} --lam 0.05 --lfdr-max 1.0 --decisions-build cv2.1-nj --prior-source {auto,build,title_core}
-py scripts/winners_report.py --build cv2.1 --out docs/evidencia/2026-09-25-winners-v2.md
+py scripts/winners_report.py --build cv2.1 --out docs/evidencia/2026-09-25-winners-v2.md     --compare-build cv2.1-nj --queue-out docs/evidencia/winners-v2/cola-juez-cv2.1.csv [--notes notas.md] [--no-pin]
 py -m pytest -q tests/test_winners_v2_stats.py tests/test_winners_v2_evidence.py tests/test_winners_v2_db.py
 ```
+
+El reporte fija `q` a la de la corrida persistida: `pair_judgments` crece mientras trabajan los jueces, y el reporte tiene que describir exactamente lo que escribió el comando. Su §9 cuenta cuántos pares grises hay que juzgar para verificar los N mejores candidatos PENDING. `--queue-out` escribe esa cola en orden de valor: es la entrada recomendada para el juez (H-079).
 
 El comando necesita que existan clústeres PRODUCT del build. `pair_decisions` se lee con `build_version` igual al build de clústeres; si ese build no tiene filas, se usa el más reciente (o el indicado en `--decisions-build`). Tiempos en `cv2.1-nj`: carga ≈ 27 s, puntuación ≈ 9 s, escritura ≈ 11–40 s. El reporte, con 20 corridas de sensibilidad, tarda ≈ 5 min.
 
