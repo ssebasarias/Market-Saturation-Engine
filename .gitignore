@@ -36,3 +36,6 @@ logs/
 # Node (frontend)
 node_modules/
 frontend/dist/
+
+# Caché del estudio de similitud (scripts/similarity_study.py)
+docs/evidencia/similarity-study/cache/
