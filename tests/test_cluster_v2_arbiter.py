@@ -288,3 +288,27 @@ def test_best_cached_filters_untrusted_models():
     assert ar.best_cached(rows, trusted_models=["qwen3:8b"]) == {}
     got = ar.best_cached(rows, trusted_models=["gemma3:4b"])
     assert got[(1, 2)].prompt_version == "pj-v1"
+
+
+def test_backend_passes_listwise_token_budget(monkeypatch):
+    from saturation_engine.services import pair_judge
+
+    seen = {}
+
+    class V:
+        def __init__(self, c):
+            self.relation, self.confidence, self.model, self.mode = "SAME", 0.9, "qwen3:8b", "listwise"
+            self.relation_raw, self.guard, self.cached, self.latency_s = "SAME", None, False, 1.0
+            self.error, self.json_ok, self.prompt_version = None, True, "pjl-v1"
+
+    def fake_listwise(target, candidates, model=None, **kw):
+        seen.update(kw, model=model)
+        return [V(c) for c in candidates]
+
+    monkeypatch.setattr(pair_judge, "judge_listwise", fake_listwise)
+    be = ar.make_backend(merged(ARBITER_V1))
+    outs = be.listwise(1, [2, 3, 4])
+    assert [o.relation for o in outs] == ["SAME"] * 3
+    assert seen["model"] == "qwen3:8b"
+    assert seen["num_predict"] == 300 + 230 * 3
+    assert be.supports_listwise  # pj-v1 / pjl-v1

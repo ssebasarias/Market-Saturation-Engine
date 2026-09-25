@@ -197,7 +197,8 @@ def outcome_from_verdict(v) -> JudgeOutcome:
 class PairJudgeBackend:
     """Adapter over ``saturation_engine.services.pair_judge`` (feat/pair-judge)."""
 
-    def __init__(self, text_model: str, vision_model: str, listwise: str | bool = "auto"):
+    def __init__(self, text_model: str, vision_model: str, listwise: str | bool = "auto",
+                 listwise_tokens: tuple[int, int] = (300, 230), listwise_timeout: float = 420.0):
         try:
             from saturation_engine.services import ollama_llm, pair_judge  # noqa: F401
         except Exception as exc:  # ImportError, or the model/migration is missing
@@ -206,6 +207,10 @@ class PairJudgeBackend:
         self._errors = (ollama_llm.OllamaError,)
         self.text_model = text_model
         self.vision_model = vision_model
+        # qwen3:8b writes ~180 tokens per candidate; pair_judge's default budget (200 + 130·k)
+        # truncates the JSON of 5+ candidates -> every verdict of the batch fails (D-066)
+        self.listwise_tokens = listwise_tokens
+        self.listwise_timeout = listwise_timeout
         self.prompt_version = getattr(pair_judge, "PROMPT_VERSION", None)
         self.listwise_prompt_version = getattr(pair_judge, "LISTWISE_PROMPT_VERSION", None)
         if listwise == "auto":
@@ -217,7 +222,9 @@ class PairJudgeBackend:
 
     def listwise(self, target: int, candidates: list[int]) -> list[JudgeOutcome]:
         try:
-            vs = self._pj.judge_listwise(target, candidates, model=self.text_model)
+            base, per = self.listwise_tokens
+            vs = self._pj.judge_listwise(target, candidates, model=self.text_model,
+                                         num_predict=base + per * len(candidates), timeout=self.listwise_timeout)
         except self._errors as exc:
             raise JudgeUnavailable(str(exc)) from exc
         return [outcome_from_verdict(v) for v in vs]
@@ -237,7 +244,8 @@ def _prompt_gen(version: str | None) -> str:
 
 
 def make_backend(cfg: Mapping = ARBITER_V1) -> PairJudgeBackend:
-    return PairJudgeBackend(cfg["text_model"], cfg["vision_model"], cfg.get("listwise", "auto"))
+    return PairJudgeBackend(cfg["text_model"], cfg["vision_model"], cfg.get("listwise", "auto"),
+                            listwise_tokens=tuple(cfg.get("listwise_num_predict", (300, 230))))
 
 
 # =============================================================================
@@ -293,6 +301,7 @@ class ArbiterStats:
     relations_text: Counter = field(default_factory=Counter)
     relations_vision: Counter = field(default_factory=Counter)
     relations_final: Counter = field(default_factory=Counter)
+    json_errors: Counter = field(default_factory=Counter)
     by_class: Counter = field(default_factory=Counter)
     stopped: str = "exhausted"
     vision_stopped: str = "exhausted"
@@ -320,6 +329,7 @@ class ArbiterStats:
                               "p50": pct(self.vision_call_s, 50), "p90": pct(self.vision_call_s, 90)},
             "relations_text": dict(self.relations_text), "relations_vision": dict(self.relations_vision),
             "relations_final": dict(self.relations_final), "by_class": dict(self.by_class),
+            "json_errors": dict(self.json_errors),
             "stopped": self.stopped, "vision_stopped": self.vision_stopped,
             "elapsed_s": round(self.elapsed_s, 1), "text_elapsed_s": round(self.text_elapsed_s, 1),
             "vision_elapsed_s": round(self.vision_elapsed_s, 1), "errors": self.errors[:10],
@@ -407,6 +417,8 @@ def run_arbiter(
             st.n_text_pairs += 1
             st.n_cached_hits += int(out.cached)
             st.relations_text[out.relation if out.json_ok else "FAILED"] += 1
+            if not out.json_ok:
+                st.json_errors[(out.error or "?").split(":")[0][:60]] += 1
             st.by_class[batch.prio] += 1
             verdicts[k] = out
             if use_vision and batch.prio == "a" and needs_escalation(out, cfg):

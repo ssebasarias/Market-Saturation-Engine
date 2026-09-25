@@ -85,6 +85,8 @@ ARBITER_V1: dict = {
     "vision": False,  # D-015 (4): vision escalation off by default (pj-v1 vision did not discriminate)
     "listwise": "auto",  # listwise only when the listwise prompt matches the pair prompt generation
     "max_per_prompt": 8,
+    # num_predict of a listwise prompt = base + per_candidate * k (qwen3:8b needs ~180/candidate)
+    "listwise_num_predict": [300, 230],
     # verdict -> band (D-015 (2)): SAME/VARIANT -> ACCEPT; DIFFERENT_MODEL with confidence
     # >= 0.8 -> REJECT (veto); any other "different" or UNSURE stays GRAY
     "accept_relations": ["SAME", "VARIANT"],
