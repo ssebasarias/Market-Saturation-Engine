@@ -1,0 +1,254 @@
+{
+  "request": "GET /api/v2/clusters/10/",
+  "body": null,
+  "status": 200,
+  "time_s": 0.280033,
+  "response": {
+    "cluster_id": 10,
+    "level": "PRODUCT",
+    "canonical_title": "Cepillo Masajeador Capilar Crecimiento",
+    "image": "https://d39ru7awumhhs2.cloudfront.net/colombia/products/1953669/1759937011528164079_24707803072144614_3164214681503712588_n.jpg",
+    "n_listings": 2,
+    "n_suppliers": 2,
+    "n_suppliers_verified": 2,
+    "competition_tier": "LOW",
+    "price_min": 22000.0,
+    "price_median": 31000.0,
+    "price_max": 40000.0,
+    "dominio_uso": "belleza_cuidado_personal",
+    "concept_key": "belleza_cuidado_personal/cabello",
+    "concept_name": null,
+    "supplier_names": [
+      "TEOS SHOP BOGOTA",
+      "MALU EXPRESS"
+    ],
+    "build_version": "demo",
+    "winner": {
+      "winner_id": 5,
+      "verification_status": "VERIFIED",
+      "winner_score": 0.771,
+      "p_low_saturation": 0.73,
+      "s_upper90": 2.6,
+      "rank": 1,
+      "is_candidate": true
+    },
+    "coherence_mean": 0.9576,
+    "coherence_min": 0.9576,
+    "representative_product_id": 1953669,
+    "parent": {
+      "cluster_id": 9,
+      "level": "FAMILY",
+      "canonical_title": "Cuidado del cabello",
+      "image": "https://d39ru7awumhhs2.cloudfront.net/colombia/products/1953669/1759937011528164079_24707803072144614_3164214681503712588_n.jpg",
+      "n_listings": 7,
+      "n_suppliers": 7,
+      "n_suppliers_verified": null,
+      "competition_tier": null,
+      "price_min": 22000.0,
+      "price_median": 28000.0,
+      "price_max": 60000.0,
+      "dominio_uso": "belleza_cuidado_personal",
+      "concept_key": "belleza_cuidado_personal/cabello",
+      "concept_name": null,
+      "supplier_names": [
+        "AMERCAR",
+        "ADMA",
+        "… 1 más"
+      ],
+      "build_version": "demo",
+      "winner": null
+    },
+    "children": [],
+    "n_children": 0,
+    "members": [
+      {
+        "id": 2133503,
+        "title": "Cepillo Masajeador Capilar Crecimiento",
+        "title_core": "cepillo masajeador capilar crecimiento",
+        "price": 22000.0,
+        "suggested_price": 40000.0,
+        "supplier_id": 64657,
+        "supplier": "MALU EXPRESS",
+        "image": "https://d39ru7awumhhs2.cloudfront.net/colombia/products/2133503/1776716988cepillo vapor.webp",
+        "gallery": [
+          "https://d39ru7awumhhs2.cloudfront.net/colombia/products/2133503/1776716988cepillo vapor 2.webp",
+          "https://d39ru7awumhhs2.cloudfront.net/colombia/products/2133503/1776716988cepillo vapor 3.webp"
+        ],
+        "listing_kind": "PRODUCT",
+        "is_active": true,
+        "join_method": "PHASH",
+        "join_confidence": 0.98,
+        "level": "PRODUCT"
+      },
+      {
+        "id": 1953669,
+        "title": "Cepillo Masajeador Capilar Crecimiento",
+        "title_core": "cepillo masajeador capilar crecimiento",
+        "price": 40000.0,
+        "suggested_price": 75000.0,
+        "supplier_id": 600071,
+        "supplier": "TEOS SHOP BOGOTA",
+        "image": "https://d39ru7awumhhs2.cloudfront.net/colombia/products/1953669/1759937011528164079_24707803072144614_3164214681503712588_n.jpg",
+        "gallery": [
+          "https://d39ru7awumhhs2.cloudfront.net/colombia/products/1953669/1759937011527110085_1442014777042914_6947177547291432798_n.jpg",
+          "https://d39ru7awumhhs2.cloudfront.net/colombia/products/1953669/1759937011527619211_1790538641574789_3302105932901272148_n.jpg",
+          "… 1 más"
+        ],
+        "listing_kind": "PRODUCT",
+        "is_active": true,
+        "join_method": "TITLE_EXACT",
+        "join_confidence": 1.0,
+        "level": "PRODUCT"
+      }
+    ],
+    "n_members": 2,
+    "winner_detail": {
+      "winner_id": 5,
+      "verification_status": "VERIFIED",
+      "winner_score": 0.771,
+      "p_low_saturation": 0.73,
+      "s_upper90": 2.6,
+      "rank": 1,
+      "is_candidate": true,
+      "n_suppliers": 2,
+      "margin_est": 0.847,
+      "breakdown": {
+        "demo": true,
+        "formula": "0.65·P(S≤2) + 0.35·margen",
+        "weights": {
+          "margin": 0.35,
+          "p_low_saturation": 0.65
+        },
+        "margin_est": 0.847,
+        "p_low_saturation": 0.73
+      },
+      "verification_log": [
+        {
+          "at": "2026-09-25T04:41:18.129000+00:00",
+          "demo": true,
+          "step": "retrieval",
+          "detail": "3 vecinos candidatos de otros proveedores revisados",
+          "n_candidates": 3
+        },
+        {
+          "at": "2026-09-25T04:51:18.129000+00:00",
+          "demo": true,
+          "step": "judge",
+          "model": "qwen2.5vl:7b",
+          "pid_a": 1953669,
+          "pid_b": 2051502,
+          "verdict": "DIFFERENT",
+          "strength": 0.966,
+          "confidence": 0.82
+        },
+        "… 3 más"
+      ],
+      "build_version": "demo"
+    },
+    "evidence": {
+      "available": {
+        "candidate_pairs": true,
+        "pair_judgments": true
+      },
+      "pair_signals": [
+        {
+          "visual_cos": 0.95758455991745,
+          "visual_max_img": 0.9636895060539246,
+          "title_cos_minilm": 1.0,
+          "title_cos_bge": 1.000000238418579,
+          "title_core_equal": true,
+          "token_jaccard": 1.0,
+          "price_ratio": 0.55,
+          "phash_min_hamming": 0,
+          "same_supplier": false,
+          "lanes": [
+            "phash",
+            "title_core_exact",
+            "… 3 más"
+          ],
+          "mutual_visual": true,
+          "mutual_title": true,
+          "pid_a": 1953669,
+          "pid_b": 2133503
+        }
+      ],
+      "judgments": [],
+      "labels": [],
+      "outside_candidates": [
+        {
+          "member_id": 2133503,
+          "product": {
+            "id": 2081803,
+            "title": "CEPILLO MASAJEADOR CON VAPOR",
+            "title_core": "cepillo masajeador con vapor",
+            "price": 23500.0,
+            "suggested_price": 35000.0,
+            "supplier_id": 69935,
+            "supplier": "G-MASS SAS",
+            "image": "https://d39ru7awumhhs2.cloudfront.net/colombia/products/2081803/1770847058gggggggg.png",
+            "gallery": [],
+            "listing_kind": "PRODUCT",
+            "is_active": true
+          },
+          "other_cluster_id": null,
+          "other_cluster_title": null,
+          "strength": 0.9821610450744629,
+          "signals": {
+            "visual_cos": 0.9166936278343201,
+            "visual_max_img": 0.9821610450744629,
+            "title_cos_minilm": 0.5277591943740845,
+            "title_cos_bge": 0.72703617811203,
+            "title_core_equal": false,
+            "token_jaccard": 0.3333333432674408,
+            "price_ratio": 0.9361702127659575,
+            "phash_min_hamming": 12,
+            "same_supplier": false,
+            "lanes": [
+              "title_knn_bge",
+              "visual_knn"
+            ],
+            "mutual_visual": true,
+            "mutual_title": true
+          }
+        },
+        {
+          "member_id": 1953669,
+          "product": {
+            "id": 2051502,
+            "title": "Cepillo masajeador vapor",
+            "title_core": "cepillo masajeador vapor",
+            "price": 27000.0,
+            "suggested_price": 27000.0,
+            "supplier_id": 432393,
+            "supplier": "Jm tecnologia",
+            "image": "https://d39ru7awumhhs2.cloudfront.net/colombia/products/2051502/1769407157IMG_3394.jpeg",
+            "gallery": [],
+            "listing_kind": "PRODUCT",
+            "is_active": true
+          },
+          "other_cluster_id": null,
+          "other_cluster_title": null,
+          "strength": 0.9736084342002869,
+          "signals": {
+            "visual_cos": 0.9659629464149475,
+            "visual_max_img": 0.9736084342002869,
+            "title_cos_minilm": 0.4999791383743286,
+            "title_cos_bge": 0.7565872669219971,
+            "title_core_equal": false,
+            "token_jaccard": 0.4000000059604645,
+            "price_ratio": 0.675,
+            "phash_min_hamming": 8,
+            "same_supplier": false,
+            "lanes": [
+              "title_knn_bge",
+              "visual_knn"
+            ],
+            "mutual_visual": true,
+            "mutual_title": true
+          }
+        },
+        "… 10 más"
+      ]
+    }
+  }
+}

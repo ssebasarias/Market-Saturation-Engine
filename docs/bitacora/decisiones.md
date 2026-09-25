@@ -129,3 +129,52 @@ Formato: **ID · Fecha · Título** → Contexto / Opciones / Decisión / Eviden
 - **Decisión:** el orquestador define los modelos en `saturation_engine/models/clustering_v2.py` (migración `0009_clusters_v2`, depende de 0003): `ClusterV2` con dos niveles (FAMILY ⊇ PRODUCT), `n_suppliers` = proveedores distintos activos con listados vendibles, `n_suppliers_verified`, coherencia, tier; `ClusterMembershipV2` con `join_method` (AUTO_ACCEPT, JUDGE_TEXT, JUDGE_VISION, TITLE_EXACT, PHASH, HUMAN, SINGLETON, PROPAGATED) y confianza; `WinnerV2` con `p_low_saturation` (P(S≤2)), `s_upper90`, `verification_status` (UNVERIFIED/PENDING/VERIFIED/REJECTED) y bitácora de verificación; `PairLabel` para etiquetas humanas/LLM (semilla del conjunto de evaluación). `concept_key` es cadena (no FK) porque `Concept` vive en otra rama.
 - **Consecuencia:** v1 no se toca; la UI v2 lee estas tablas; el clusterizador v2 escribe con `build_version` para poder comparar corridas.
 - **Estado:** vigente.
+
+## D-110 · 2026-09-25 · API v2 como paquete aparte bajo `/api/v2/`, solo lectura salvo etiquetas
+- **Contexto:** fase 5 del plan v2; la API v1 lee `unique_product_clusters` y no se toca.
+- **Decisión:** paquete `saturation_engine/views/v2/` montado en `/api/v2/` (overview, winners, clusters/{id}, families, review/pairs GET/POST, review/stats); serializers DRF con campos explícitos; paginación de 24; `IsAdminRole` en todo v2 (superficie del dueño; exponerlo a clientes se decide después); errores de parámetros → 400 por parámetro.
+- **Evidencia:** [evidencia](../evidencia/2026-09-25-ui-v2.md) §3, `tests/test_api_v2.py`.
+- **Estado:** vigente.
+
+## D-111 · 2026-09-25 · Build por defecto = el más reciente que no sea `demo`
+- **Decisión:** la API muestra un build a la vez: `?build=` si se pide; si no, el de `created_at` más reciente distinto de `demo`; el demo solo si no hay otro. Así el demo puede quedarse en la BD y el build real del clusterizador v2 lo reemplaza en la UI sin tocar nada.
+- **Evidencia:** test `test_counts_and_default_build_prefers_non_demo`.
+- **Estado:** vigente.
+
+## D-112 · 2026-09-25 · Tablas de otras ramas: SQL crudo tras `to_regclass` + lista blanca de columnas, por petición
+- **Contexto:** `candidate_pairs`, `pair_judgments`, `product_concepts`, `concepts` no están en `desarrollo` y cambian en caliente (H-117).
+- **Decisión:** `OptionalTables` comprueba existencia y columnas en cada petición; los SELECT se arman solo con columnas de una lista blanca fija (`NULL AS col` si falta); si falta la tabla, los campos salen vacíos y un bloque `available` lo indica; la cola de revisión cae a pares de `title_core` idéntico.
+- **Evidencia:** tests `test_optional_tables_missing_degrade`, `test_evidence_with_partial_candidate_pairs_columns`, `test_fallback_title_core_when_candidate_pairs_missing`.
+- **Estado:** vigente hasta que esas tablas se fusionen con sus modelos.
+
+## D-113 · 2026-09-25 · Colas de revisión: `gray`, `winners`, `random`
+- **Decisión:** `gray` = pares entre proveedores distintos con `visual_cos` ∈ [0.80, 0.95) en orden pseudoaleatorio estable (`md5` del par); `winners` = ¾ vecinos de otros proveedores **fuera** de clústeres ganadores (más fuertes primero) + ≥ ¼ pares internos; `random` = muestra uniforme (`TABLESAMPLE SYSTEM (5)` con respaldo a escaneo completo). Siempre se excluyen pares con etiqueta humana, del mismo proveedor o no vendibles, y los `skip` que manda el cliente.
+- **Por qué:** H-110 (el error caro es el duplicado no encontrado) y H-111 (la zona gris no se puede revisar entera).
+- **Estado:** vigente.
+
+## D-114 · 2026-09-25 · Escritura de etiquetas humanas
+- **Decisión:** `POST /api/v2/review/pairs/` normaliza `pid_a < pid_b`, valida productos existentes y distintos, `labeled_by` por defecto `"dueño"` (H-114) y hace `update_or_create` por (par, `HUMAN`, `labeled_by`): 201 al crear, 200 al re-etiquetar.
+- **Estado:** vigente.
+
+## D-115 · 2026-09-25 · Semántica de las etiquetas para el conjunto de evaluación
+- **Decisión:** `SAME` y `VARIANT` = positivo a nivel PRODUCT (las variantes van en el mismo clúster, D-013); `DIFFERENT` = negativo; `UNSURE` se excluye de las métricas. Las métricas se ponderan por cola de origen (solo `random` estima tasas sin sesgo).
+- **Evidencia:** `docs/ui-v2.md` §«Cómo las etiquetas alimentan el conjunto de evaluación».
+- **Estado:** vigente.
+
+## D-116 · 2026-09-25 · Origen de la etiqueta como prefijo `[origen=…]` de `notes` (sin migración)
+- **Contexto:** H-115; el agente UI no puede crear migraciones.
+- **Decisión:** el POST acepta `origin` (regex `[a-z0-9_:.-]{1,64}`) y lo guarda como prefijo `[origen=<cola>] ` de `notes`; `review/stats` devuelve `by_origin`. Cuando exista la columna, una migración de datos puede extraerlo con la misma regex.
+- **Estado:** provisional (pedido al orquestador: columna `PairLabel.origin` + `updated_at`).
+
+## D-117 · 2026-09-25 · Ganadores filtrados por el build de su clúster; tier derivado si falta
+- **Decisión:** `winners` y `overview` filtran `WinnerV2` por `cluster.build_version` (no por `WinnerV2.build_version`, H-118). Si `competition_tier` es NULL se deriva de `n_suppliers` con los cortes de `saturation_metrics.COMPETITION_TIER_CUTPOINTS` (D-035), también al filtrar por tier.
+- **Estado:** vigente.
+
+## D-118 · 2026-09-25 · `margin_est` se interpreta como fracción
+- **Decisión:** 0.35 = 35 %; la UI multiplica por 100 si |valor| ≤ 5 y si no lo muestra tal cual. La fase 4 debe escribir fracciones.
+- **Estado:** vigente hasta que D-013 fije la unidad.
+
+## D-119 · 2026-09-25 · Build de demostración y límites de la UI v2
+- **Decisión:** `seed_v2_demo` crea el build `demo` solo con productos reales: familias temáticas fijas, clústeres PRODUCT = grupos exactos de `title_core` entre proveedores, `join_method` derivado de señales reales, P(S≤2)/S₉₀/puntaje/bitácora ilustrativos y marcados `"demo": true`; `--clear` borra únicamente `build_version='demo'`. La UI v2 es en español, sin dependencias nuevas (fetch + CSS con las variables existentes, `frontend/src/views/v2/v2.css`). Las etiquetas de prueba del agente (`labeled_by='agente-ui-prueba'`) se borran tras verificar.
+- **Evidencia:** [evidencia](../evidencia/2026-09-25-ui-v2.md) §2, §4.
+- **Estado:** vigente.

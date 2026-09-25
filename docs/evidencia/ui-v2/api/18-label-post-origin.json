@@ -1,0 +1,25 @@
+{
+  "request": "POST /api/v2/review/pairs/ (Django test client, BD mse_dev)",
+  "body": {
+    "pid_a": 422757,
+    "pid_b": 2149295,
+    "label": "UNSURE",
+    "origin": "candidate_pairs:random",
+    "labeled_by": "agente-ui-prueba"
+  },
+  "status": 201,
+  "response": {
+    "id": 5,
+    "pid_a": 422757,
+    "pid_b": 2149295,
+    "label": "UNSURE",
+    "source": "HUMAN",
+    "labeled_by": "agente-ui-prueba",
+    "notes": "[origen=candidate_pairs:random]",
+    "created_at": "2026-09-25T05:29:27.459351Z",
+    "created": true
+  },
+  "stats_by_origin": {
+    "candidate_pairs:random": 1
+  }
+}

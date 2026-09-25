@@ -1,0 +1,23 @@
+{
+  "request": "POST /api/v2/review/pairs/",
+  "body": {
+    "pid_a": 1613071,
+    "pid_b": 788716,
+    "label": "UNSURE",
+    "notes": "prueba de evidencia",
+    "labeled_by": "agente-ui-prueba"
+  },
+  "status": 201,
+  "time_s": 0.230875,
+  "response": {
+    "id": 4,
+    "pid_a": 788716,
+    "pid_b": 1613071,
+    "label": "UNSURE",
+    "source": "HUMAN",
+    "labeled_by": "agente-ui-prueba",
+    "notes": "prueba de evidencia",
+    "created_at": "2026-09-25T05:26:34.029560Z",
+    "created": true
+  }
+}

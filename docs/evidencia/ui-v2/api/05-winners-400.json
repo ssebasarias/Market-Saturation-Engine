@@ -1,0 +1,10 @@
+{
+  "request": "GET /api/v2/winners/?status=FOO&min_p=2",
+  "body": null,
+  "status": 400,
+  "time_s": 0.239396,
+  "response": {
+    "status": "Valores inválidos ['FOO']; use ['UNVERIFIED', 'PENDING', 'VERIFIED', 'REJECTED'].",
+    "min_p": "Debe ser un número entre 0 y 1."
+  }
+}

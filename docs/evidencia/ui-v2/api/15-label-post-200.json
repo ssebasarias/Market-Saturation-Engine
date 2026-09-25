@@ -1,0 +1,22 @@
+{
+  "request": "POST /api/v2/review/pairs/",
+  "body": {
+    "pid_a": 788716,
+    "pid_b": 1613071,
+    "label": "DIFFERENT",
+    "labeled_by": "agente-ui-prueba"
+  },
+  "status": 200,
+  "time_s": 0.227678,
+  "response": {
+    "id": 4,
+    "pid_a": 788716,
+    "pid_b": 1613071,
+    "label": "DIFFERENT",
+    "source": "HUMAN",
+    "labeled_by": "agente-ui-prueba",
+    "notes": null,
+    "created_at": "2026-09-25T05:26:34.029560Z",
+    "created": false
+  }
+}

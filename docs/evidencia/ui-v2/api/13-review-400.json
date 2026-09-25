@@ -1,0 +1,9 @@
+{
+  "request": "GET /api/v2/review/pairs/?strategy=nope",
+  "body": null,
+  "status": 400,
+  "time_s": 0.210306,
+  "response": {
+    "strategy": "Valor inválido 'nope'; use ['gray', 'winners', 'random']."
+  }
+}

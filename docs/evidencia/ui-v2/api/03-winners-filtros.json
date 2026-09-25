@@ -1,0 +1,79 @@
+{
+  "request": "GET /api/v2/winners/?status=VERIFIED,PENDING&tier=LOW&ordering=p_low&min_p=0.5",
+  "body": null,
+  "status": 200,
+  "time_s": 0.243047,
+  "response": {
+    "count": 4,
+    "page": 1,
+    "num_pages": 1,
+    "page_size": 24,
+    "next": null,
+    "previous": null,
+    "build_version": "demo",
+    "ordering": "p_low",
+    "results": [
+      {
+        "winner_id": 5,
+        "cluster_id": 10,
+        "canonical_title": "Cepillo Masajeador Capilar Crecimiento",
+        "image": "https://d39ru7awumhhs2.cloudfront.net/colombia/products/1953669/1759937011528164079_24707803072144614_3164214681503712588_n.jpg",
+        "n_suppliers": 2,
+        "n_suppliers_verified": 2,
+        "competition_tier": "LOW",
+        "p_low_saturation": 0.73,
+        "s_upper90": 2.6,
+        "verification_status": "VERIFIED",
+        "price_min": 22000.0,
+        "price_median": 31000.0,
+        "price_max": 40000.0,
+        "margin_est": 0.847,
+        "winner_score": 0.771,
+        "rank": 1,
+        "is_candidate": true,
+        "dominio_uso": "belleza_cuidado_personal",
+        "concept_key": "belleza_cuidado_personal/cabello",
+        "concept_name": null,
+        "n_listings": 2,
+        "supplier_names": [
+          "TEOS SHOP BOGOTA",
+          "MALU EXPRESS"
+        ],
+        "family_id": 9,
+        "family_title": "Cuidado del cabello",
+        "build_version": "demo"
+      },
+      {
+        "winner_id": 1,
+        "cluster_id": 2,
+        "canonical_title": "Proyector Astronauta con bluetooth",
+        "image": "https://d39ru7awumhhs2.cloudfront.net/colombia/products/882851/1716494178D_NQ_NP_2X_857171-MCO72039568648_102023-F.webp",
+        "n_suppliers": 2,
+        "n_suppliers_verified": 2,
+        "competition_tier": "LOW",
+        "p_low_saturation": 0.73,
+        "s_upper90": 2.6,
+        "verification_status": "VERIFIED",
+        "price_min": 41000.0,
+        "price_median": 41450.0,
+        "price_max": 41900.0,
+        "margin_est": 0.538,
+        "winner_score": 0.6628,
+        "rank": 5,
+        "is_candidate": true,
+        "dominio_uso": "iluminacion",
+        "concept_key": "iluminacion/luz_decorativa",
+        "concept_name": null,
+        "n_listings": 2,
+        "supplier_names": [
+          "Ventas colombia",
+          "Fluxon"
+        ],
+        "family_id": 1,
+        "family_title": "Proyectores y luces decorativas",
+        "build_version": "demo"
+      },
+      "… 2 más"
+    ]
+  }
+}

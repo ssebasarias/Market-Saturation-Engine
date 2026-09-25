@@ -1,0 +1,82 @@
+{
+  "request": "GET /api/v2/overview/",
+  "body": null,
+  "status": 200,
+  "time_s": 0.404493,
+  "response": {
+    "build_version": "demo",
+    "is_demo": true,
+    "builds": [
+      {
+        "build_version": "demo",
+        "n_clusters": 21,
+        "last_created_at": "2026-09-25T05:11:18.479749Z",
+        "is_demo": true
+      }
+    ],
+    "products": {
+      "total": 25958,
+      "sellable": 25904
+    },
+    "suppliers": {
+      "total": 3574,
+      "with_sellable": 3554
+    },
+    "clusters": {
+      "PRODUCT": 15,
+      "FAMILY": 6,
+      "product_without_family": 0
+    },
+    "tiers": {
+      "NONE": 0,
+      "UNIQUE": 1,
+      "LOW": 7,
+      "MEDIUM": 6,
+      "HIGH": 1,
+      "SATURATED": 0
+    },
+    "winners": {
+      "total": 8,
+      "candidates": 7,
+      "by_status": {
+        "UNVERIFIED": 2,
+        "PENDING": 2,
+        "VERIFIED": 3,
+        "REJECTED": 1
+      }
+    },
+    "dominios": [
+      {
+        "dominio_uso": "hogar_cocina",
+        "n": 3,
+        "n_winners": 2
+      },
+      {
+        "dominio_uso": "iluminacion",
+        "n": 3,
+        "n_winners": 2
+      },
+      "… 4 más"
+    ],
+    "concepts": {
+      "available": true,
+      "products_with_card": 60,
+      "products_with_concept": 0,
+      "coverage_pct": 0.0,
+      "sellable_by_llm": 57,
+      "n_concepts": 0
+    },
+    "candidate_pairs": {
+      "available": true,
+      "count": 747711
+    },
+    "pair_judgments": {
+      "available": true,
+      "count": 254
+    },
+    "labels": {
+      "total": 3,
+      "human": 3
+    }
+  }
+}

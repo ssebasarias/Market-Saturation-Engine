@@ -1,0 +1,79 @@
+{
+  "request": "GET /api/v2/winners/",
+  "body": null,
+  "status": 200,
+  "time_s": 0.260562,
+  "response": {
+    "count": 8,
+    "page": 1,
+    "num_pages": 1,
+    "page_size": 24,
+    "next": null,
+    "previous": null,
+    "build_version": "demo",
+    "ordering": "score",
+    "results": [
+      {
+        "winner_id": 5,
+        "cluster_id": 10,
+        "canonical_title": "Cepillo Masajeador Capilar Crecimiento",
+        "image": "https://d39ru7awumhhs2.cloudfront.net/colombia/products/1953669/1759937011528164079_24707803072144614_3164214681503712588_n.jpg",
+        "n_suppliers": 2,
+        "n_suppliers_verified": 2,
+        "competition_tier": "LOW",
+        "p_low_saturation": 0.73,
+        "s_upper90": 2.6,
+        "verification_status": "VERIFIED",
+        "price_min": 22000.0,
+        "price_median": 31000.0,
+        "price_max": 40000.0,
+        "margin_est": 0.847,
+        "winner_score": 0.771,
+        "rank": 1,
+        "is_candidate": true,
+        "dominio_uso": "belleza_cuidado_personal",
+        "concept_key": "belleza_cuidado_personal/cabello",
+        "concept_name": null,
+        "n_listings": 2,
+        "supplier_names": [
+          "TEOS SHOP BOGOTA",
+          "MALU EXPRESS"
+        ],
+        "family_id": 9,
+        "family_title": "Cuidado del cabello",
+        "build_version": "demo"
+      },
+      {
+        "winner_id": 3,
+        "cluster_id": 6,
+        "canonical_title": "CEPILLO VAPOR MASCOTAS",
+        "image": "https://d39ru7awumhhs2.cloudfront.net/colombia/products/1676132/1757631399123.jpg",
+        "n_suppliers": 2,
+        "n_suppliers_verified": null,
+        "competition_tier": "LOW",
+        "p_low_saturation": 0.6,
+        "s_upper90": 3.4,
+        "verification_status": "PENDING",
+        "price_min": 5000.0,
+        "price_median": 6250.0,
+        "price_max": 7500.0,
+        "margin_est": 1.167,
+        "winner_score": 0.74,
+        "rank": 2,
+        "is_candidate": true,
+        "dominio_uso": "mascotas",
+        "concept_key": "mascotas/aseo_y_paseo",
+        "concept_name": null,
+        "n_listings": 2,
+        "supplier_names": [
+          "Orion",
+          "UniversalesCol"
+        ],
+        "family_id": 5,
+        "family_title": "Accesorios para mascotas",
+        "build_version": "demo"
+      },
+      "… 6 más"
+    ]
+  }
+}
