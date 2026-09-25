@@ -124,7 +124,7 @@ negatives, last_labeled_at`.
 | `/v2/revision` | **Revisión de pares** | dos productos lado a lado (imagen grande + galería), señales y veredictos del juez; teclas **1** mismo · **2** variante · **3** distinto · **4** no sé · **→** siguiente; selector de estrategia, contador de sesión y totales, nota opcional |
 
 La barra de acciones de la revisión es fija abajo y todo cabe en 1280×900. Los atajos no actúan mientras se escribe
-en un campo. La cola precarga las imágenes de los dos pares siguientes y pide más pares cuando quedan ≤3, enviando
+en un campo ni se repiten al mantener la tecla (H-133). La cola precarga las imágenes de los dos pares siguientes y pide más pares cuando quedan ≤3, enviando
 los ya vistos en `skip`. El nombre del etiquetador y la estrategia se recuerdan en `localStorage`. Si el POST falla,
 el par vuelve al frente de la cola y se avisa.
 
