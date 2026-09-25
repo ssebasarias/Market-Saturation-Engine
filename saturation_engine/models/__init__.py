@@ -42,3 +42,4 @@ from .concept import Concept, ProductConcept  # noqa: F401
 from .pair_decision import PairDecision  # noqa: F401
 from .pair_score import PairScore  # noqa: F401
 from .build_registry import BuildRegistry  # noqa: F401
+from .supplier_identity import SupplierGroup  # noqa: F401

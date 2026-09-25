@@ -83,3 +83,119 @@ def test_hub_keys_do_not_link():
     assert g.counts["multi_groups"] == 0
     assert g.hubs["phone"] == {"3001112233": 6}
     assert set(g.members()) == {1, 2, 3, 4, 5, 6}
+
+
+# ── sg-v1 materializada (D-220): exclusiones, persona genérica, determinismo, transitividad ──────────────────
+@pytest.mark.parametrize("raw,norm", [
+    ("https://app.dropi.co/auth/register?afl=4286", ""),  # afiliado de Dropi: la propia cuenta, no una tienda
+    ("https://app.seventyblock.com/auth/register?afl=418066", ""),
+    ("https://otra.plataforma.co/auth/register?afl=1", ""),
+    ("https://nasebinternational.dropi.co", "nasebinternational.dropi.co"),  # tienda propia en un subdominio
+    ("https://admin.shopify.com/store/extractos-magicos-2", "admin.shopify.com/store/extractos-magicos-2"),
+    ("https://admin.shopify.com/", ""),
+    ("https://linktr.ee/bozzperfumes", "linktr.ee/bozzperfumes"),
+    ("https://www.instagram.com/kersoncouture?igsh=MTc0OG1x&utm_source=qr", "instagram.com/kersoncouture"),
+    ("ww.accesorioslachic.com", "accesorioslachic.com"),
+    ("Dhstore", ""),
+    ("3332876577", ""),
+])
+def test_normalize_url_exclusions_and_platforms(raw, norm):
+    assert si.normalize_url(raw) == norm
+
+
+@pytest.mark.parametrize("raw,norm,generic", [
+    ("JUAN", "juan", True),
+    ("Juan Carlos", "juan carlos", True),  # solo nombres de pila comunes
+    ("Helmunt", "helmunt", False),
+    ("Importadora", "", True),  # razón social en el campo de persona
+    ("Roman S.A.S", "roman", False),
+    (None, "", True),
+])
+def test_person_normalization_and_generic(raw, norm, generic):
+    p = si.normalize_person(raw)
+    assert p == norm
+    assert si.generic_person(p) is generic
+
+
+def test_generic_person_by_frequency():
+    freq = {"helmunt": 11, "yan": 3}
+    assert si.generic_person("helmunt", freq, 10) and not si.generic_person("yan", freq, 10)
+
+
+@pytest.mark.parametrize("norm,ok", [("novedades", False), ("belleza", False), ("belleza pro", True),
+                                     ("gravifly", True), ("", False)])
+def test_distinctive_name(norm, ok):
+    assert si.distinctive_name(norm) is ok
+
+
+def test_excluded_url_never_links():
+    recs = [rec(i, f"Tienda {i}x", f"P{i}", None, url=f"https://app.dropi.co/auth/register?afl={i}")
+            for i in range(1, 4)]
+    recs += [rec(10, "A", "p", None, url="https://app.dropi.co/"), rec(11, "B", "q", None, url="app.dropi.co")]
+    g = si.group_suppliers(recs)
+    assert g.counts["multi_groups"] == 0
+    assert g.hubs["url"] == {}  # excluded before counting, not a hub
+
+
+def test_generic_first_name_does_not_support_a_name_link():
+    recs = [
+        rec(1, "Casa Luna Import", "JUAN", None, cities=["CALI"]),
+        rec(2, "Casa Luna", "Juan", None, cities=["PASTO"]),  # same name, generic person, no common city
+        rec(3, "Casa Luna", "Helmunt", None, cities=["TUNJA"]),
+        rec(4, "Casa Luna", "helmunt", None, cities=["NEIVA"]),  # specific person -> name_person
+    ]
+    g = si.group_suppliers(recs)
+    assert g.group_of[3] == g.group_of[4] == 3
+    assert g.group_of[1] == 1 and g.group_of[2] == 2
+    assert [x[2] for x in g.links] == ["name_person"]
+    assert g.excluded.get("name_links_generic_person", 0) >= 1
+
+
+def test_generic_single_word_store_name_needs_more_than_a_city():
+    recs = [rec(1, "Novedades", "Anlly", None, cities=["CALI"]), rec(2, "NOVEDADES", "Christian", None, cities=["CALI"]),
+            rec(3, "Novedades Pepe", "Ana", None, cities=["CALI"]), rec(4, "novedades pepe", "Luis", None, cities=["CALI"])]
+    g = si.group_suppliers(recs)
+    assert g.group_of[1] != g.group_of[2]  # a single generic word + a city is not an identity
+    assert g.group_of[3] == g.group_of[4] == 3  # two words: name + city links
+    assert g.excluded["name_links_generic_store_name"] == 1
+
+
+def test_transitive_phone_then_url_is_one_group_with_min_id():
+    recs = [rec(30, "Alfa", "Uno", "3001234567"), rec(12, "Beta", "Dos", "300 123 4567", url="https://beta.co/"),
+            rec(25, "Gama", "Tres", None, url="www.beta.co")]
+    g = si.group_suppliers(recs)
+    assert {g.group_of[s] for s in (30, 12, 25)} == {12}
+    rows = {r["supplier_id"]: r for r in si.identity_rows(g)}
+    assert rows[30]["reason"] == "phone" and rows[30]["evidence"]["key"] == "3001234567"
+    assert rows[12]["reason"] == "phone"  # its strongest link (it also has the url one)
+    assert rows[25]["reason"] == "url" and rows[25]["evidence"] == {
+        "key": "beta.co", "with": 12, "links": [["url", "beta.co", 12]], "n_links": 1}
+    assert all(r["group_id"] == 12 for r in rows.values())
+
+
+def test_identity_rows_singletons_and_determinism():
+    import random
+
+    recs = [
+        rec(5076, "GRAVIFLY", "ANDREW", "3243085388", cities=["LA UNION"]),
+        rec(167740, "GRAVIFLY", "Andrew", "3243085388", cities=["LA UNION"]),
+        rec(207761, "Gravifly", "Andrew", None, cities=["LA UNION"]),
+        rec(9, "Sola", "Maria", None),
+        rec(20, "A", "x", None, url="https://www.tienda-x.com/"),
+        rec(21, "B", "y", None, url="tienda-x.com"),
+    ]
+    base = si.identity_rows(si.group_suppliers(recs))
+    for seed in range(5):
+        shuffled = recs[:]
+        random.Random(seed).shuffle(shuffled)
+        assert si.identity_rows(si.group_suppliers(shuffled)) == base
+    rows = {r["supplier_id"]: r for r in base}
+    assert rows[9] == {"supplier_id": 9, "group_id": 9, "reason": "self", "evidence": {}}
+    assert rows[207761]["group_id"] == 5076 and rows[207761]["reason"] == "name_person"
+    assert rows[20]["reason"] == rows[21]["reason"] == "url"
+
+
+def test_mask_phone_and_key():
+    assert si.mask_phone("+57 324 308 5388") == "···5388"
+    assert si.mask_key("phone", "3243085388") == "···5388"
+    assert si.mask_key("url", "beta.co") == "beta.co"
