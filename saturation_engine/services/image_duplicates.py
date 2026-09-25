@@ -1,0 +1,349 @@
+"""Cross-supplier duplicate photos from perceptual hashes (``image_hashes``).
+
+Two products whose images share a pHash (Hamming ≤ ``max_hamming``) and that
+belong to *different* suppliers are almost certainly the same item re-listed:
+free positive labels for calibration (research 01 §6) and a retrieval channel
+for plan v2 (fase 2). Same-supplier pairs are returned only on request, for
+diagnostics (variants / re-publications).
+
+Algorithm
+---------
+* **Exact** matches: SQL self-join on ``phash`` (index-backed).
+* **Near** matches: pigeonhole multi-index search in numpy. The 64 bits are
+  split into ``max_hamming + 1`` contiguous segments; two hashes within
+  distance ``k`` must agree exactly on at least one segment, so bucketing by
+  each segment and comparing only inside buckets is *exact* (no misses), unlike
+  blocking on a single 16-bit prefix.
+* **Placeholders** (the same picture in more than ``placeholder_max_products``
+  products — "sin imagen", shipping banners, size charts) are excluded; list
+  them with :func:`find_placeholder_hashes`.
+"""
+
+from __future__ import annotations
+
+from dataclasses import dataclass
+from typing import Iterable, Sequence
+
+import numpy as np
+
+from saturation_engine.services.image_hashing import hamming, hex_to_int64
+
+DEFAULT_MAX_HAMMING = 4
+DEFAULT_PLACEHOLDER_MAX_PRODUCTS = 50
+_BLOCK = 512
+
+
+@dataclass(frozen=True)
+class HashRow:
+    image_id: int
+    product_id: int
+    supplier_id: int | None
+    phash_int: int
+    dhash: str | None = None
+
+
+@dataclass(frozen=True)
+class PairHit:
+    product_a: int  # always product_a < product_b
+    product_b: int
+    supplier_a: int | None
+    supplier_b: int | None
+    image_a: int  # image of product_a in the closest image pair
+    image_b: int
+    hamming: int  # min pHash distance over all image pairs
+    dhash_hamming: int | None  # dHash distance of that closest pair
+    n_image_pairs: int  # image pairs within the threshold
+    same_supplier: bool
+
+
+@dataclass(frozen=True)
+class PlaceholderHash:
+    phash: str
+    n_products: int
+    n_suppliers: int
+    n_images: int
+    sample_image_id: int
+    sample_url: str
+
+
+# ───────────────────────────── pure pass ─────────────────────────────
+
+
+def _segments(max_hamming: int) -> list[tuple[int, int]]:
+    """(shift, width) of ``max_hamming + 1`` contiguous segments of 64 bits."""
+    m = max_hamming + 1
+    widths = [64 // m + (1 if i < 64 % m else 0) for i in range(m)]
+    out, shift = [], 0
+    for w in widths:
+        out.append((shift, w))
+        shift += w
+    return out
+
+
+def _as_uint64(values: Iterable[int]) -> np.ndarray:
+    return np.array([v & 0xFFFFFFFFFFFFFFFF for v in values], dtype=np.uint64)
+
+
+def _candidate_image_pairs(h: np.ndarray, max_hamming: int) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
+    """All index pairs (i < j) with popcount(h[i] ^ h[j]) ≤ max_hamming."""
+    n = len(h)
+    empty = (np.empty(0, np.int64), np.empty(0, np.int64), np.empty(0, np.uint8))
+    if n < 2:
+        return empty
+    parts_i, parts_j, parts_d = [], [], []
+    for shift, width in _segments(max_hamming):
+        key = (h >> np.uint64(shift)) & np.uint64((1 << width) - 1)
+        order = np.argsort(key, kind="stable")
+        ks = key[order]
+        cuts = np.flatnonzero(ks[1:] != ks[:-1]) + 1
+        starts = np.concatenate(([0], cuts))
+        ends = np.concatenate((cuts, [n]))
+        multi = (ends - starts) > 1
+        for s, e in zip(starts[multi], ends[multi]):
+            idx = order[s:e]
+            hv = h[idx]
+            for b0 in range(0, len(idx), _BLOCK):
+                blk = idx[b0 : b0 + _BLOCK]
+                d = np.bitwise_count(hv[b0 : b0 + _BLOCK, None] ^ hv[None, :])
+                ii, jj = np.nonzero(d <= max_hamming)
+                a, b = blk[ii], idx[jj]
+                keep = a < b
+                if keep.any():
+                    parts_i.append(a[keep])
+                    parts_j.append(b[keep])
+                    parts_d.append(d[ii, jj][keep])
+    if not parts_i:
+        return empty
+    i = np.concatenate(parts_i).astype(np.int64)
+    j = np.concatenate(parts_j).astype(np.int64)
+    d = np.concatenate(parts_d)
+    _, first = np.unique(i * n + j, return_index=True)
+    return i[first], j[first], d[first]
+
+
+def _classify(sa, sb) -> bool | None:
+    """True = same supplier, False = different, None = unknown supplier."""
+    if sa is None or sb is None:
+        return None
+    return sa == sb
+
+
+def _aggregate(
+    candidates: Iterable[tuple[HashRow, HashRow, int]],
+    include_same_supplier: bool,
+) -> list[PairHit]:
+    """Image pairs → one PairHit per product pair (closest image pair wins)."""
+    best: dict[tuple[int, int], tuple] = {}
+    counts: dict[tuple[int, int], int] = {}
+    for ra, rb, d in candidates:
+        if ra.product_id == rb.product_id:
+            continue
+        same = _classify(ra.supplier_id, rb.supplier_id)
+        if same is None or (same and not include_same_supplier):
+            continue
+        if ra.product_id > rb.product_id:
+            ra, rb = rb, ra
+        key = (ra.product_id, rb.product_id)
+        dd = hamming(ra.dhash, rb.dhash) if ra.dhash and rb.dhash and len(ra.dhash) == len(rb.dhash) else None
+        rank = (int(d), 99 if dd is None else dd, ra.image_id, rb.image_id)
+        counts[key] = counts.get(key, 0) + 1
+        if key not in best or rank < best[key][0]:
+            best[key] = (rank, ra, rb, dd, same)
+    hits = [
+        PairHit(
+            product_a=ra.product_id,
+            product_b=rb.product_id,
+            supplier_a=ra.supplier_id,
+            supplier_b=rb.supplier_id,
+            image_a=ra.image_id,
+            image_b=rb.image_id,
+            hamming=rank[0],
+            dhash_hamming=dd,
+            n_image_pairs=counts[key],
+            same_supplier=bool(same),
+        )
+        for key, (rank, ra, rb, dd, same) in best.items()
+    ]
+    hits.sort(key=lambda h: (h.hamming, h.product_a, h.product_b))
+    return hits
+
+
+def near_duplicate_pairs(
+    rows: Sequence[HashRow],
+    *,
+    max_hamming: int = DEFAULT_MAX_HAMMING,
+    exclude_phash_ints: Iterable[int] = (),
+    include_same_supplier: bool = False,
+) -> list[PairHit]:
+    """Product pairs with some image pair at pHash distance ≤ ``max_hamming``."""
+    excluded = set(exclude_phash_ints)
+    rows = [r for r in rows if r.phash_int is not None and r.phash_int not in excluded]
+    h = _as_uint64(r.phash_int for r in rows)
+    i, j, d = _candidate_image_pairs(h, max_hamming)
+    return _aggregate(
+        ((rows[a], rows[b], dist) for a, b, dist in zip(i.tolist(), j.tolist(), d.tolist())),
+        include_same_supplier,
+    )
+
+
+def nearest_cross_supplier_hamming(
+    rows: Sequence[HashRow],
+    *,
+    exclude_phash_ints: Iterable[int] = (),
+    block: int = 128,
+    same_supplier: bool = False,
+) -> dict[int, int]:
+    """product_id → pHash distance to its nearest image of another supplier.
+
+    Brute force in numpy (n² popcounts in blocks); ~1 min for 60k images.
+    With ``same_supplier=True`` the neighbour must be another product of the
+    *same* supplier instead (null distribution for calibration).
+    Products without any eligible neighbour are omitted.
+    """
+    excluded = set(exclude_phash_ints)
+    rows = [r for r in rows if r.phash_int is not None and r.phash_int not in excluded and r.supplier_id is not None]
+    if not rows:
+        return {}
+    h = _as_uint64(r.phash_int for r in rows)
+    sup = np.array([r.supplier_id for r in rows], dtype=np.int64)
+    prod = np.array([r.product_id for r in rows], dtype=np.int64)
+    img_nn = np.full(len(rows), 255, dtype=np.int16)
+    for b0 in range(0, len(rows), block):
+        sl = slice(b0, b0 + block)
+        d = np.bitwise_count(h[sl, None] ^ h[None, :]).astype(np.int16)
+        same_sup = sup[sl, None] == sup[None, :]
+        invalid = (~same_sup) if same_supplier else same_sup
+        invalid |= prod[sl, None] == prod[None, :]
+        d[invalid] = 255
+        img_nn[sl] = d.min(axis=1)
+    out: dict[int, int] = {}
+    for p, v in zip(prod.tolist(), img_nn.tolist()):
+        if v <= 64 and v < out.get(p, 255):
+            out[p] = v
+    return out
+
+
+# ───────────────────────────── SQL helpers ─────────────────────────────
+
+_ROWS_SQL = """
+    SELECT ih.image_id, ih.product_id, p.supplier_id, ih.phash_int, ih.dhash
+    FROM image_hashes ih
+    JOIN products p ON p.product_id = ih.product_id
+    WHERE ih.status = 'OK' AND ih.phash_int IS NOT NULL {active}
+"""
+
+
+def load_hash_rows(*, active_only: bool = False) -> list[HashRow]:
+    from django.db import connection
+
+    with connection.cursor() as cur:
+        cur.execute(_ROWS_SQL.format(active="AND p.is_active" if active_only else ""))
+        return [HashRow(*r) for r in cur.fetchall()]
+
+
+def find_placeholder_hashes(
+    max_products: int = DEFAULT_PLACEHOLDER_MAX_PRODUCTS,
+) -> list[PlaceholderHash]:
+    """pHashes shared by more than ``max_products`` distinct products."""
+    from django.db import connection
+
+    sql = """
+        SELECT ih.phash,
+               count(DISTINCT ih.product_id) AS n_products,
+               count(DISTINCT p.supplier_id) AS n_suppliers,
+               count(*) AS n_images,
+               min(ih.image_id) AS sample_image_id
+        FROM image_hashes ih
+        JOIN products p ON p.product_id = ih.product_id
+        WHERE ih.status = 'OK' AND ih.phash IS NOT NULL
+        GROUP BY ih.phash
+        HAVING count(DISTINCT ih.product_id) > %s
+        ORDER BY n_products DESC, ih.phash
+    """
+    with connection.cursor() as cur:
+        cur.execute(sql, [max_products])
+        rows = cur.fetchall()
+        urls: dict[int, str] = {}
+        if rows:
+            cur.execute(
+                "SELECT id, url FROM product_images WHERE id = ANY(%s)", [[r[4] for r in rows]]
+            )
+            urls = dict(cur.fetchall())
+    return [PlaceholderHash(r[0], r[1], r[2], r[3], r[4], urls.get(r[4], "")) for r in rows]
+
+
+def exact_phash_pairs(
+    *,
+    max_products_per_hash: int | None = DEFAULT_PLACEHOLDER_MAX_PRODUCTS,
+    include_same_supplier: bool = False,
+    active_only: bool = False,
+) -> list[PairHit]:
+    """Product pairs sharing an identical pHash (SQL self-join on ``phash``).
+
+    Hashes present in more than ``max_products_per_hash`` products are treated
+    as placeholders and skipped (``None`` disables the filter).
+    """
+    from django.db import connection
+
+    active = "AND p.is_active" if active_only else ""
+    having = "HAVING count(DISTINCT product_id) BETWEEN 2 AND %(maxp)s" if max_products_per_hash else "HAVING count(DISTINCT product_id) >= 2"
+    same = "" if include_same_supplier else "AND a.supplier_id <> b.supplier_id"
+    sql = f"""
+        WITH h AS (
+            SELECT ih.image_id, ih.product_id, p.supplier_id, ih.phash, ih.phash_int, ih.dhash
+            FROM image_hashes ih
+            JOIN products p ON p.product_id = ih.product_id
+            WHERE ih.status = 'OK' AND ih.phash IS NOT NULL
+              AND p.supplier_id IS NOT NULL {active}
+        ), shared AS (
+            SELECT phash FROM h GROUP BY phash {having}
+        )
+        SELECT a.image_id, a.product_id, a.supplier_id, a.phash_int, a.dhash,
+               b.image_id, b.product_id, b.supplier_id, b.phash_int, b.dhash
+        FROM shared s
+        JOIN h a ON a.phash = s.phash
+        JOIN h b ON b.phash = s.phash AND a.product_id < b.product_id {same}
+    """
+    with connection.cursor() as cur:
+        cur.execute(sql, {"maxp": max_products_per_hash})
+        pairs = [(HashRow(*r[:5]), HashRow(*r[5:]), 0) for r in cur.fetchall()]
+    return _aggregate(pairs, include_same_supplier)
+
+
+def find_cross_supplier_duplicates(
+    max_hamming: int = DEFAULT_MAX_HAMMING,
+    *,
+    include_same_supplier: bool = False,
+    placeholder_max_products: int | None = DEFAULT_PLACEHOLDER_MAX_PRODUCTS,
+    active_only: bool = False,
+) -> list[PairHit]:
+    """Product pairs from different suppliers whose photos match.
+
+    ``hamming`` is the minimal pHash distance over any image pair. Exact
+    matches come from SQL; ``max_hamming > 0`` adds the multi-index pass.
+    ``include_same_supplier=True`` also returns same-supplier pairs
+    (``same_supplier=True``) for diagnostics.
+    """
+    merged: dict[tuple[int, int], PairHit] = {
+        (h.product_a, h.product_b): h
+        for h in exact_phash_pairs(
+            max_products_per_hash=placeholder_max_products,
+            include_same_supplier=include_same_supplier,
+            active_only=active_only,
+        )
+    }
+    if max_hamming > 0:
+        excluded: set[int] = set()
+        if placeholder_max_products:
+            excluded = {hex_to_int64(p.phash) for p in find_placeholder_hashes(placeholder_max_products)}
+        near = near_duplicate_pairs(
+            load_hash_rows(active_only=active_only),
+            max_hamming=max_hamming,
+            exclude_phash_ints=excluded,
+            include_same_supplier=include_same_supplier,
+        )
+        for h in near:
+            key = (h.product_a, h.product_b)
+            if key not in merged or h.hamming < merged[key].hamming:
+                merged[key] = h
+    return sorted(merged.values(), key=lambda h: (h.hamming, h.product_a, h.product_b))
