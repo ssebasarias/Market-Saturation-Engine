@@ -1371,3 +1371,8 @@ Formato: **ID · Fecha · Título** → Contexto / Opciones / Decisión / Eviden
 - **Evidencia:** [tester/cv2.3/](../evidencia/tester/cv2.3/ganadores.md) (prueba; `cv2.3` no se entrega, H-214); 100/100 fotos
   con `HEAD` 200.
 - **Estado:** propuesta (implementada).
+
+## D-185 · 2026-09-25 · Se adopta `ranking-v2` (compuerta de valor + orden lexicográfico) para la lista entregable; `is_candidate` y la saturación no cambian
+- **Contexto:** H-214 (los primeros candidatos de `cv2.3` son listados únicos y triviales) y el informe del agente-ranking (`docs/evidencia/2026-09-25-ranking-v2.md`, D-230…D-235, H-260…H-267): el orden v1 lo decide el término de margen relativo porque P(S ≤ 2) está en su techo para miles de candidatos, y eso premia artículos baratos con sugeridos inflados (top-50 v1: precio mediano 7,250 COP, sugerido/venta 7.1×).
+- **Decisión:** se adoptan D-230…D-235 como vigentes: compuerta (`is_deliverable`: precio ≥ 17,000 COP, margen relativo ≥ 0.20 con sugerido plausible ≤ 3.2× venta, stock > 0 en algún listado, título con ≥ 2 palabras informativas, foto válida, `listing_kind = PRODUCT`) y orden v2 (banda de riesgo 1 − P(S ≤ 2) → margen absoluto acotado → señales de producto establecido → margen → antigüedad). `score_winners_v2 --ranking ranking-v2` en todos los builds nuevos; la lista para el tester sale de `scripts/export_winners_for_tester.py --deliverable-only`. Pendiente (H-264): marcar réplicas de marca y artículos para adultos en la exportación para que el tester los juzgue con ese contexto; no se filtran todavía.
+- **Estado:** vigente. Fusionado en `desarrollo` (`331955f`). Migración 0024 aplicada en `mse_dev`.
