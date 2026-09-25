@@ -10,8 +10,8 @@ Fase 3 del plan v2 (`docs/bitacora/plan-v2.md`). Convierte los pares candidatos 
 - Código: `saturation_engine/services/clustering_v2/` (`config.py`, `bands.py`, `arbiter.py`,
   `agglomerative.py`, `products.py`, `families.py`, `data.py`, `persist.py`, `pipeline.py`).
 - Comando: `py manage.py build_clusters_v2`.
-- Tablas: `clusters_v2`, `cluster_membership_v2` (esquema del orquestador, D-013, sin cambios) y
-  `pair_decisions` (nueva, migración `0015_pair_decisions`).
+- Tablas: `clusters_v2`, `cluster_membership_v2` (esquema del orquestador, D-013; `0023` añade `n_accounts` y
+  `supplier_identity_version`, §11) y `pair_decisions` (nueva, migración `0015_pair_decisions`).
 - Evidencia: [`docs/evidencia/2026-09-25-cluster-v2.md`](evidencia/2026-09-25-cluster-v2.md) y
   tablas generadas en `docs/evidencia/cluster-v2/` (`scripts/cluster_v2_report.py`).
 - Decisiones D-060…D-069 y hallazgos H-060…H-069 en `docs/bitacora/`.
@@ -159,8 +159,16 @@ Opciones: `--no-judge`, `--judge-cache-only` (solo veredictos cacheados), `--jud
 `--judge-max-pairs`, `--judge-text-model`, `--judge-vision-model`, `--vision`, `--judge-classes a,b`,
 `--cut`, `--family-cut`, `--no-families`, `--no-variants`, `--limit-products N` (humo),
 `--pairs-build rv2.1`, `--rebuild` (borra **solo** las filas de ese build; nunca `demo`),
-`--dry-run`, `--summary-json`, `--merge-log`. En Windows, `PYTHONIOENCODING=utf-8` si la consola
-no es UTF-8.
+`--dry-run`, `--summary-json`, `--merge-log`, `--bands bands-v1|bands-v2|bands-v2vt` (§10),
+`--scorer-version ps1|ps2` (§9), `--no-labels`, `--supplier-identity auto|none|sg-v1` (§11). En Windows,
+`PYTHONIOENCODING=utf-8` si la consola no es UTF-8.
+
+Build con lo adoptado en D-183 (bandas `bands-v2vt`, scorer `ps2` + `psb-v2`, identidades `sg-v1`):
+
+```bash
+py manage.py build_supplier_groups --version sg-v1            # antes de cada build (el loader crea cuentas)
+py manage.py build_clusters_v2 --build cv2.5 --judge-cache-only --bands bands-v2vt --scorer-version ps2     --supplier-identity sg-v1 --summary-json docs/evidencia/cluster-v2/summary-cv2.5.json
+```
 
 ## 8. Limitaciones
 
@@ -223,7 +231,23 @@ py scripts/cluster_scorer_report.py --before cv2.1 --after cv2.2         # tabla
 - Los 133 ACCEPT comparten p = 0.922, el último bloque de la isotónica, y el average-linkage solo fusiona 39.
 - Con `--no-scorer`, el mismo código reproduce `cv2.1` a nivel PRODUCT.
 
-## 10. `bands-v2` — **propuesta** (agente-calibracion, D-210; vigente solo si el orquestador la adopta)
+## 10. Configuraciones de bandas: `bands-v2vt` (**vigente**, D-183), `bands-v2` (propuesta), `bands-v1` (anterior)
+
+| `--bands` | estado | qué es |
+|---|---|---|
+| `bands-v2vt` | **vigente** (D-183; config D-222) | las guardas de `bands-v2` con `VISUAL_TITLE` **activa**: la opción intermedia (precisión de co-agrupación 31/35 = 88.6 %, recobrado 32.6 % sobre las etiquetas CLAUDE en la réplica de laboratorio, [builds-lab.md](evidencia/calibracion/builds-lab.md)) mientras no se recalibre la `q` de ganadores (D-216) |
+| `bands-v2` | propuesta (D-210) | guardas + `VISUAL_TITLE` apagada (con `ps2 · psb-v2`: 22/23 = 95.7 %, recobrado 23.2 %, misma fuente) |
+| `bands-v1` | anterior; **sigue siendo el defecto** del comando para reproducir los builds `cv2.1`…`cv2.3` | reglas D-041 + D-109 |
+
+`BANDS_V2VT` (`config.py`) = `BANDS_V2` con `visual_title_enabled = True` y `version = "bands-v2vt"`; nada más
+(`tests/test_bands_v2vt.py`). La guarda de códigos de modelo también detiene `VISUAL_TITLE`. Consecuencia conocida:
+un par con `title_core` igual y visual entre 0.783 y 0.80 que la guarda de `TITLE_EXACT` deja en GRAY puede entrar por
+`VISUAL_TITLE` si el título MiniLM llega a 0.867 (el falso «YERBA MAGIC X3» frente a «YERBA MAGIC», H-240): es el
+coste de la opción intermedia. El defecto del comando no cambia (D-222): el orquestador pasa `--bands bands-v2vt`.
+
+El resto de esta sección describe las guardas de `bands-v2` (comunes a `bands-v2vt`).
+
+### 10.1 `bands-v2` — propuesta del agente-calibracion (D-210)
 
 Medida con las 600 etiquetas CLAUDE ([evidencia](evidencia/2026-09-25-calibracion-etiquetas.md)): en `cv2.3`, 20 de los
 63 pares etiquetados que las bandas aceptaron son DIFFERENT. `BANDS_V2` (`config.py`) = `BANDS_V1` más estas guardas; lo
@@ -262,3 +286,25 @@ que una guarda detiene queda **GRAY** con motivo propio (lo decide el scorer o e
 - **Riesgo antes de adoptarla (D-216):** apagar `VISUAL_TITLE` y las demás guardas manda ~6,400 pares aceptados a GRAY;
   con `p_same` subconfiado (H-243) los ganadores los cuentan poco y los candidatos pendientes crecen (+1,392 productos del
   universo de `cv2.3` en candidatos de `cv2.4-lab`). Recalibrar la `q` de ganadores va con la adopción.
+
+## 11. Identidad de proveedor (`--supplier-identity`, `sg-v1`; D-183 (4), D-221)
+
+Detalle en [supplier-identity.md](supplier-identity.md). Con `supplier_groups` construida
+(`py manage.py build_supplier_groups --version sg-v1`), el build cuenta **identidades de proveedor**: las cuentas de
+Dropi del mismo negocio (mismo teléfono, misma URL de tienda o mismo nombre + persona/ciudad) son un proveedor.
+
+- `--supplier-identity auto` (defecto): `sg-v1` si la tabla tiene filas de esa versión, si no cuentas; `none`: cuentas
+  (comportamiento anterior); `sg-v1`: exigida (sin filas, el comando falla antes de registrar el build).
+- Cuentan identidades: `n_suppliers` (PRODUCT y FAMILY), `n_suppliers_verified` (D-067, en identidades),
+  `competition_tier`, `clusters_le2_suppliers` del resumen y la clase de prioridad del juez (`a` = toca un clúster de
+  ≤ 2 identidades). `clusters_v2.n_accounts` = cuentas; `clusters_v2.supplier_identity_version` = la versión (NULL =
+  cuentas).
+- **No cambian**: las bandas, `same_supplier` de los pares, las aristas `SAME_SUPPLIER` y el paso de variantes (son por
+  cuenta). Dos cuentas de una identidad que venden lo mismo siguen necesitando un par aceptado para quedar en el mismo
+  clúster; si quedan juntas, cuentan una vez.
+- Resumen del build: bloque `supplier_identity` (versión, filas, cuentas agrupadas, hora de construcción, cuentas e
+  identidades del universo) y en `clusters` `clusters_fewer_identities_than_accounts` y `clusters_le2_only_by_identity`.
+  La verificación SQL (`consistency`) recuenta en la misma unidad (`n_suppliers_mismatches`, `n_accounts_mismatches`).
+- Medido en seco sobre `mse_dev` (09:55, `--bands bands-v2vt --scorer-version ps2 --judge-cache-only`, 48,893
+  listados): 97 clústeres con menos identidades que cuentas, 16 de ellos pasan a ≤ 2 proveedores
+  ([evidencia](evidencia/2026-09-25-supplier-identity.md), H-252).
