@@ -37,3 +37,6 @@ logs/
 node_modules/
 frontend/dist/
 .playwright-mcp/
+
+# Caché del estudio de similitud (scripts/similarity_study.py)
+docs/evidencia/similarity-study/cache/
