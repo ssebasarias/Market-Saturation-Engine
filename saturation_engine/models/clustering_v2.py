@@ -134,6 +134,20 @@ class WinnerV2(models.Model):
     created_at = models.DateTimeField(auto_now_add=True)
     updated_at = models.DateTimeField(auto_now=True)
 
+    # ── ranking-v2 (compuerta de valor y orden, D-230…D-239; docs/winners-v2.md §12) ──────────────────────────
+    # Nulos = el build no se ordenó con ranking-v2 (``score_winners_v2 --ranking ranking-v2``). No cambian la
+    # saturación: ``is_candidate``, ``rank`` y ``winner_score`` siguen siendo los de v1.
+    # Candidato que pasa la compuerta de valor (False para los no candidatos y los excluidos).
+    is_deliverable = models.BooleanField(null=True, blank=True)
+    # Clave lexicográfica: banda de riesgo + cubeta de margen/10 + señales de producto establecido/100 + margen/10^4.
+    winner_score_v2 = models.FloatField(null=True, blank=True)
+    # 1…M entre los entregables por winner_score_v2 (desempate: p_low, product_id más antiguo, cluster_id).
+    rank_v2 = models.IntegerField(null=True, blank=True)
+    # Configuración que escribió las tres columnas anteriores (``ranking-v2``).
+    ranking_version = models.CharField(max_length=16, null=True, blank=True)
+    # Qué reglas de la compuerta fallaron, los valores que miró y los términos del orden.
+    ranking_breakdown = models.JSONField(null=True, blank=True)
+
     class Meta:
         db_table = "winners_v2"
         indexes = [
@@ -141,6 +155,11 @@ class WinnerV2(models.Model):
             models.Index(
                 fields=["build_version", "rank"], name="winners_v2_cand_rank_idx",
                 condition=models.Q(is_candidate=True),
+            ),
+            # Deliverable candidates of a build in rank_v2 order (``?deliverable=1&ordering=rank_v2``).
+            models.Index(
+                fields=["build_version", "rank_v2"], name="winners_v2_deliv_rank_idx",
+                condition=models.Q(is_deliverable=True),
             ),
         ]
 
