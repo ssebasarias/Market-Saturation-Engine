@@ -383,10 +383,17 @@ def main() -> int:
     persisted = sum(1 for v in wins.values() if v[7] is not None)
     L += ["## 8. Columnas persistidas", ""]
     if persisted:
-        mism = sum(1 for c, r in ranked.items() if (wins[c][6], wins[c][7]) != (r.rank_v2, r.is_deliverable))
-        L += [f"El build tiene `is_deliverable` escrito en {persisted:,} filas de `winners_v2`; `rank_v2` / "
-              f"`is_deliverable` difieren del cálculo de este informe en {mism:,} candidatos (los listados cambian "
-              "mientras corre el loader).", ""]
+        d_deliv = sum(1 for c, r in ranked.items() if wins[c][7] != r.is_deliverable)
+        both = [(wins[c][6], r.rank_v2) for c, r in ranked.items() if wins[c][6] is not None and r.rank_v2 is not None]
+        d_rank = [abs(a - b) for a, b in both if a != b]
+        top_p = {c for c, r in ranked.items() if wins[c][6] is not None and wins[c][6] <= 100}
+        top_m = {c for c, r in ranked.items() if r.rank_v2 is not None and r.rank_v2 <= 100}
+        L += [f"El build tiene las columnas de ranking-v2 escritas en {persisted:,} filas de `winners_v2`. Frente al "
+              f"cálculo de este informe (listados de este momento): `is_deliverable` difiere en {d_deliv:,} "
+              f"candidatos; `rank_v2` difiere en {len(d_rank):,} de {len(both):,} entregables en ambos"
+              f"{f' (máx. |Δ| = {max(d_rank):,}; un cambio arriba desplaza a todos los de abajo)' if d_rank else ''}; "
+              f"el top-100 persistido y el recalculado comparten {len(top_p & top_m)} de 100. El loader y los hashes "
+              "cambian `products` / `image_hashes` mientras tanto (H-265).", ""]
     else:
         L += ["El build no tiene columnas de ranking-v2 escritas (`score_winners_v2 --ranking ranking-v2`).", ""]
     if args.all_builds:
