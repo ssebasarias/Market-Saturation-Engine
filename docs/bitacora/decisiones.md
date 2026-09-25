@@ -1026,3 +1026,8 @@ Formato: **ID · Fecha · Título** → Contexto / Opciones / Decisión / Eviden
   - la lógica pura de la UI se prueba con `npm test` (`node --test`, sin dependencias).
 - **Evidencia:** [hardening-1 §4](../evidencia/2026-09-25-hardening-1.md).
 - **Estado:** vigente en `fix/hardening-1`.
+
+## D-180 · 2026-09-25 · El scraper de DropTools se ejecuta desde esta sesión (supera D-008) y se añade un modo profundo por API
+- **Contexto:** el dueño pidió hoy explícitamente scraping continuo del catálogo; el clasificador de permisos permitió ejecutar el scraper existente de DropTools (`unified_product_winner --stage scraper`) con `RAW_DIR` apuntando a `raw_data/` de este repo. H-210 explica por qué el modo actual rinde ~100 productos por login.
+- **Decisión:** (1) el scraper vive en DropTools (rama `feat/scraper-catalog-deep`, worktree `../DropTools-wt-scraper`); este repo solo consume `raw_data/*.jsonl` con el loader en daemon. (2) Modo profundo: un login, paginación de `v4/index` por `startData/pageSize` con `page.evaluate(fetch)`, esperas 3.5-7.5 s entre páginas, pausas largas cada 12-20 páginas, backoff en 429, sin enriquecimiento por defecto, publicación atómica por tramos y estado reanudable. (3) El enriquecimiento de detalle se hará después y solo para candidatos. (4) La cuenta es la admin de DropTools (id 2); ningún secreto en logs ni bitácora (D-003).
+- **Estado:** vigente. D-008 pasa a «superada».

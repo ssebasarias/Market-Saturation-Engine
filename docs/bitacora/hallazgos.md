@@ -1108,3 +1108,9 @@ Tamaño máximo de clúster según el método (T12):
 - `propagate_concepts --evaluate` (validación sobre 6,786 semillas): asigna solo el 9.1 % (620) con umbrales conservadores; precisión de dominio 89.7 %, de concepto 54.5 % → la propagación kNN por título NO sirve para asignar el concepto fino; sí para el dominio. Motivos de no asignación: similitud baja 3,064, sin vecinos 2,241, desacuerdo 769.
 - Estado de `product_concepts` a las 06:23: LLM 5,943, propagadas por título 1,034, kNN 2; `concepts`: 3,476.
 - Implicación: la cobertura fina de concepto debe venir del LLM (≈10 h de GPU para el resto del catálogo); la propagación queda para dominio. Evidencia: log de la cadena (scratchpad) resumido aquí; métricas en `docs/evidencia/concept-v2/run-night-2026-09-25-metrics.json`.
+
+## H-210 · 2026-09-25 · Dropi limita por tasa tanto el índice del catálogo como el detalle; por eso cada pasada del scraper se corta en 3-4 páginas
+- En los logs de red de DropTools (mayo 2026): `POST /api/products/v4/index` 189×200 y 35×429; `GET /api/products/productlist/v1/show` 680×429. Cuerpo del 429: «Rate limit exceeded». En junio (daemon Docker) cada pasada capturó 50-107 productos y se necesitaron 231 pasadas (231 logins) para 15,116 productos en un día.
+- Hoy (validación 07:33, concurrencia de detalle 3 y proveedor 2): 94 productos en 3.5 min con 429 en el detalle desde la segunda página.
+- Del código público de Dropi (bundle Angular): el cuerpo del índice usa `startData` (offset) y `pageSize` (30-50), más `keywords`, `country`, `privated_product`, `userVerified`, `favorite`, `with_collection`, `get_stock`, `no_count` (true = no devuelve el total) y `search_type: "simple"`. Es paginable por API sin DOM.
+- Consecuencia: la cobertura total del catálogo se logra paginando el índice por API con un solo login, ritmo humano y sin enriquecer (≈ 1 petición por 50 productos frente a ≈ 50 por 50 con detalle). Ver D-180.
