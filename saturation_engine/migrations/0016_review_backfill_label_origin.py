@@ -15,7 +15,7 @@ WHERE origin IS NULL AND notes ~ '^\[origen=[a-z0-9_:.-]+\]'
 class Migration(migrations.Migration):
 
     dependencies = [
-        ("saturation_engine", "0013_merge_0005_0012"),
+        ("saturation_engine", "0014_merge_0007_0013"),
     ]
 
     operations = [
