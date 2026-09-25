@@ -6,10 +6,12 @@ The endpoints the review UIs depend on:
   - Cluster Audit  (Tinder-style same/different review → trains the model)
   - Eval Annotation (builds the honest evaluation set)
   - Winner Pipeline (status / control)
+  - API v2 (`/api/v2/`): winners v2, families, cluster detail, pair review
+    (see `saturation_engine/views/v2/urls.py` and `docs/ui-v2.md`)
 """
 
 from django.contrib import admin
-from django.urls import path
+from django.urls import include, path
 
 from saturation_engine.views import (
     ClusterAuditDecideView,
@@ -48,4 +50,7 @@ urlpatterns = [
     path("api/winner-pipeline/summary/", WinnerPipelineSummaryView.as_view()),
     path("api/winner-pipeline/start/", WinnerPipelineStartView.as_view()),
     path("api/winner-pipeline/pause/", WinnerPipelinePauseView.as_view()),
+
+    # API v2 — two-level clusters, distinct-supplier saturation, pair review
+    path("api/v2/", include("saturation_engine.views.v2.urls")),
 ]

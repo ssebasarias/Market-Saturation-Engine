@@ -1,0 +1,243 @@
+"""Explicit-field serializers for the v2 API.
+
+The views assemble plain dicts (model rows + bulk SQL lookups); these
+serializers fix the public contract field by field so the React UI and the
+tests depend on names, not on whatever a query happened to return.
+"""
+
+from __future__ import annotations
+
+from rest_framework import serializers
+
+from saturation_engine.models import PairLabel, Product, WinnerV2
+
+
+# ── products / members ────────────────────────────────────────────────────────
+class ProductBriefSerializer(serializers.Serializer):
+    id = serializers.IntegerField()
+    title = serializers.CharField(allow_blank=True)
+    title_core = serializers.CharField(allow_null=True, allow_blank=True)
+    price = serializers.FloatField(allow_null=True)
+    suggested_price = serializers.FloatField(allow_null=True)
+    supplier_id = serializers.IntegerField(allow_null=True)
+    supplier = serializers.CharField(allow_blank=True)
+    image = serializers.CharField(allow_null=True)
+    gallery = serializers.ListField(child=serializers.CharField())
+    listing_kind = serializers.CharField(allow_null=True)
+    is_active = serializers.BooleanField()
+
+
+class MemberSerializer(ProductBriefSerializer):
+    join_method = serializers.CharField()
+    join_confidence = serializers.FloatField(allow_null=True)
+    level = serializers.CharField()
+
+
+# ── winners / clusters ────────────────────────────────────────────────────────
+class WinnerMiniSerializer(serializers.Serializer):
+    winner_id = serializers.IntegerField()
+    verification_status = serializers.CharField()
+    winner_score = serializers.FloatField()
+    p_low_saturation = serializers.FloatField(allow_null=True)
+    s_upper90 = serializers.FloatField(allow_null=True)
+    rank = serializers.IntegerField(allow_null=True)
+    is_candidate = serializers.BooleanField()
+
+
+class WinnerDetailSerializer(WinnerMiniSerializer):
+    n_suppliers = serializers.IntegerField()
+    margin_est = serializers.FloatField(allow_null=True)
+    breakdown = serializers.DictField()
+    verification_log = serializers.ListField(child=serializers.JSONField())
+    build_version = serializers.CharField()
+
+
+class ClusterSummarySerializer(serializers.Serializer):
+    cluster_id = serializers.IntegerField()
+    level = serializers.CharField()
+    canonical_title = serializers.CharField(allow_null=True, allow_blank=True)
+    image = serializers.CharField(allow_null=True)
+    n_listings = serializers.IntegerField()
+    n_suppliers = serializers.IntegerField()
+    n_suppliers_verified = serializers.IntegerField(allow_null=True)
+    competition_tier = serializers.CharField(allow_null=True)
+    price_min = serializers.FloatField(allow_null=True)
+    price_median = serializers.FloatField(allow_null=True)
+    price_max = serializers.FloatField(allow_null=True)
+    dominio_uso = serializers.CharField(allow_null=True)
+    concept_key = serializers.CharField(allow_null=True)
+    concept_name = serializers.CharField(allow_null=True)
+    supplier_names = serializers.ListField(child=serializers.CharField())
+    build_version = serializers.CharField()
+    winner = WinnerMiniSerializer(allow_null=True)
+
+
+class WinnerCardSerializer(serializers.Serializer):
+    winner_id = serializers.IntegerField()
+    cluster_id = serializers.IntegerField()
+    canonical_title = serializers.CharField(allow_null=True, allow_blank=True)
+    image = serializers.CharField(allow_null=True)
+    n_suppliers = serializers.IntegerField()
+    n_suppliers_verified = serializers.IntegerField(allow_null=True)
+    competition_tier = serializers.CharField(allow_null=True)
+    p_low_saturation = serializers.FloatField(allow_null=True)
+    s_upper90 = serializers.FloatField(allow_null=True)
+    verification_status = serializers.CharField()
+    price_min = serializers.FloatField(allow_null=True)
+    price_median = serializers.FloatField(allow_null=True)
+    price_max = serializers.FloatField(allow_null=True)
+    margin_est = serializers.FloatField(allow_null=True)
+    winner_score = serializers.FloatField()
+    rank = serializers.IntegerField(allow_null=True)
+    is_candidate = serializers.BooleanField()
+    dominio_uso = serializers.CharField(allow_null=True)
+    concept_key = serializers.CharField(allow_null=True)
+    concept_name = serializers.CharField(allow_null=True)
+    n_listings = serializers.IntegerField()
+    supplier_names = serializers.ListField(child=serializers.CharField())
+    family_id = serializers.IntegerField(allow_null=True)
+    family_title = serializers.CharField(allow_null=True, allow_blank=True)
+    build_version = serializers.CharField()
+
+
+# ── evidence ──────────────────────────────────────────────────────────────────
+class SignalsSerializer(serializers.Serializer):
+    visual_cos = serializers.FloatField(allow_null=True)
+    visual_max_img = serializers.FloatField(allow_null=True)
+    title_cos_minilm = serializers.FloatField(allow_null=True)
+    title_cos_bge = serializers.FloatField(allow_null=True)
+    title_core_equal = serializers.BooleanField(allow_null=True)
+    token_jaccard = serializers.FloatField(allow_null=True)
+    price_ratio = serializers.FloatField(allow_null=True)
+    phash_min_hamming = serializers.IntegerField(allow_null=True)
+    same_supplier = serializers.BooleanField(allow_null=True)
+    lanes = serializers.JSONField(allow_null=True)
+    mutual_visual = serializers.BooleanField(allow_null=True)
+    mutual_title = serializers.BooleanField(allow_null=True)
+
+
+class PairSignalsSerializer(SignalsSerializer):
+    pid_a = serializers.IntegerField()
+    pid_b = serializers.IntegerField()
+
+
+class JudgmentSerializer(serializers.Serializer):
+    pid_a = serializers.IntegerField()
+    pid_b = serializers.IntegerField()
+    mode = serializers.CharField(allow_null=True)
+    model = serializers.CharField(allow_null=True)
+    same_product = serializers.BooleanField(allow_null=True)
+    confidence = serializers.FloatField(allow_null=True)
+    relation = serializers.CharField(allow_null=True)
+    reasoning = serializers.CharField(allow_null=True, allow_blank=True)
+    created_at = serializers.DateTimeField(allow_null=True)
+
+
+class PairLabelSerializer(serializers.Serializer):
+    id = serializers.IntegerField()
+    pid_a = serializers.IntegerField()
+    pid_b = serializers.IntegerField()
+    label = serializers.CharField()
+    source = serializers.CharField()
+    labeled_by = serializers.CharField(allow_null=True)
+    notes = serializers.CharField(allow_null=True, allow_blank=True)
+    created_at = serializers.DateTimeField()
+
+
+class OutsideCandidateSerializer(serializers.Serializer):
+    member_id = serializers.IntegerField()
+    product = ProductBriefSerializer()
+    other_cluster_id = serializers.IntegerField(allow_null=True)
+    other_cluster_title = serializers.CharField(allow_null=True, allow_blank=True)
+    strength = serializers.FloatField()
+    signals = SignalsSerializer()
+
+
+class EvidenceSerializer(serializers.Serializer):
+    available = serializers.DictField(child=serializers.BooleanField())
+    pair_signals = PairSignalsSerializer(many=True)
+    judgments = JudgmentSerializer(many=True)
+    labels = PairLabelSerializer(many=True)
+    outside_candidates = OutsideCandidateSerializer(many=True)
+
+
+class ClusterDetailSerializer(ClusterSummarySerializer):
+    coherence_mean = serializers.FloatField(allow_null=True)
+    coherence_min = serializers.FloatField(allow_null=True)
+    representative_product_id = serializers.IntegerField(allow_null=True)
+    parent = ClusterSummarySerializer(allow_null=True)
+    children = ClusterSummarySerializer(many=True)
+    n_children = serializers.IntegerField()
+    members = MemberSerializer(many=True)
+    n_members = serializers.IntegerField()
+    winner_detail = WinnerDetailSerializer(allow_null=True)
+    evidence = EvidenceSerializer()
+
+
+class FamilySerializer(serializers.Serializer):
+    cluster_id = serializers.IntegerField()
+    canonical_title = serializers.CharField(allow_null=True, allow_blank=True)
+    image = serializers.CharField(allow_null=True)
+    dominio_uso = serializers.CharField(allow_null=True)
+    concept_key = serializers.CharField(allow_null=True)
+    concept_name = serializers.CharField(allow_null=True)
+    n_listings = serializers.IntegerField()
+    n_products = serializers.IntegerField()
+    total_suppliers = serializers.IntegerField()
+    winners_inside = serializers.IntegerField()
+    candidates_inside = serializers.IntegerField()
+    price_min = serializers.FloatField(allow_null=True)
+    price_max = serializers.FloatField(allow_null=True)
+    children = ClusterSummarySerializer(many=True)
+    children_truncated = serializers.BooleanField()
+    build_version = serializers.CharField()
+
+
+# ── review ────────────────────────────────────────────────────────────────────
+class ReviewContextSerializer(serializers.Serializer):
+    cluster_a = serializers.IntegerField(allow_null=True)
+    cluster_b = serializers.IntegerField(allow_null=True)
+    same_cluster = serializers.BooleanField()
+    winner_cluster_id = serializers.IntegerField(allow_null=True)
+    winner_cluster_title = serializers.CharField(allow_null=True, allow_blank=True)
+    relation = serializers.CharField(allow_null=True)
+
+
+class ReviewPairSerializer(serializers.Serializer):
+    key = serializers.CharField()
+    pid_a = serializers.IntegerField()
+    pid_b = serializers.IntegerField()
+    origin = serializers.CharField()
+    a = ProductBriefSerializer()
+    b = ProductBriefSerializer()
+    signals = SignalsSerializer(allow_null=True)
+    judgments = JudgmentSerializer(many=True)
+    context = ReviewContextSerializer()
+
+
+class PairLabelInputSerializer(serializers.Serializer):
+    pid_a = serializers.IntegerField(min_value=1)
+    pid_b = serializers.IntegerField(min_value=1)
+    label = serializers.ChoiceField(choices=[c for c, _ in PairLabel.LABEL_CHOICES])
+    notes = serializers.CharField(required=False, allow_blank=True, allow_null=True, max_length=4000)
+    labeled_by = serializers.CharField(required=False, allow_blank=True, allow_null=True, max_length=128)
+
+    def validate(self, attrs):
+        a, b = attrs["pid_a"], attrs["pid_b"]
+        if a == b:
+            raise serializers.ValidationError({"pid_b": "pid_a y pid_b deben ser productos distintos."})
+        found = set(Product.objects.filter(product_id__in=[a, b]).values_list("product_id", flat=True))
+        missing = sorted({a, b} - found)
+        if missing:
+            raise serializers.ValidationError({"pid_a": f"Producto(s) inexistente(s): {missing}"})
+        attrs["pid_a"], attrs["pid_b"] = min(a, b), max(a, b)
+        attrs["labeled_by"] = (attrs.get("labeled_by") or "").strip() or DEFAULT_LABELED_BY
+        attrs["notes"] = (attrs.get("notes") or "").strip() or None
+        return attrs
+
+
+#: ``labeled_by`` used when the client sends none. A non-NULL default keeps the
+#: ``pair_labels_uniq`` constraint effective (PostgreSQL treats NULLs as distinct) — D-114.
+DEFAULT_LABELED_BY = "dueño"
+
+WINNER_STATUSES = [c for c, _ in WinnerV2.STATUS_CHOICES]

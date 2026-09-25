@@ -1,0 +1,514 @@
+"""API v2 (`/api/v2/`): status codes, filters, label validation and graceful degradation.
+
+The optional tables (`candidate_pairs`, `pair_judgments`, `product_concepts`,
+`concepts`) do not exist in the test database (their migrations live on other
+branches). Tests that need them create them with raw DDL inside the test
+transaction, so they are rolled back afterwards.
+"""
+
+from __future__ import annotations
+
+import os
+from decimal import Decimal
+from unittest import mock
+
+import pytest
+from django.contrib.auth import get_user_model
+from django.db import connection
+from rest_framework.test import APITestCase
+
+from saturation_engine.models import ClusterMembershipV2, ClusterV2, PairLabel, Product, WinnerV2
+from saturation_engine.models.warehouse import Supplier
+
+BUILD = "cv2-test"
+
+
+# ── fixtures helpers ──────────────────────────────────────────────────────────
+def mk_product(pid, supplier, title, core, price=10000, suggested=20000, image=True, kind="PRODUCT"):
+    return Product.objects.create(
+        product_id=pid,
+        supplier=supplier,
+        title=title,
+        title_core=core,
+        sale_price=Decimal(price),
+        suggested_price=Decimal(suggested),
+        url_image_s3=f"https://cdn.example/{pid}.jpg" if image else None,
+        raw_data={"gallery": [{"urlS3": f"colombia/products/{pid}/main.jpg"}]},
+        listing_kind=kind,
+    )
+
+
+def mk_cluster(level, title, members, *, parent=None, build=BUILD, dominio="mascotas", tier="auto",
+               concept_key="mascotas/aseo"):
+    n_sup = len({p.supplier_id for p in members})
+    c = ClusterV2.objects.create(
+        level=level,
+        parent=parent,
+        canonical_title=title,
+        dominio_uso=dominio,
+        concept_key=concept_key,
+        representative_product=members[0] if members else None,
+        n_listings=len(members),
+        n_suppliers=n_sup,
+        price_min=Decimal("10000"),
+        price_median=Decimal("15000"),
+        price_max=Decimal("20000"),
+        competition_tier=({1: "UNIQUE", 2: "LOW"}.get(n_sup, "MEDIUM") if tier == "auto" else tier)
+        if level == ClusterV2.LEVEL_PRODUCT else None,
+        build_version=build,
+    )
+    for i, p in enumerate(members):
+        ClusterMembershipV2.objects.create(
+            product=p, cluster=c, level=level,
+            join_method="TITLE_EXACT" if level == ClusterV2.LEVEL_PRODUCT else "PROPAGATED",
+            join_confidence=1.0 - i * 0.05 if level == ClusterV2.LEVEL_PRODUCT else None,
+            build_version=build,
+        )
+    return c
+
+
+def mk_winner(cluster, status, p, score, rank, candidate=True):
+    return WinnerV2.objects.create(
+        cluster=cluster, n_suppliers=cluster.n_suppliers, p_low_saturation=p, s_upper90=cluster.n_suppliers + 1.5,
+        margin_est=0.5, winner_score=score, rank=rank, is_candidate=candidate, verification_status=status,
+        verification_log=[{"step": "judge", "verdict": "DIFFERENT"}], breakdown={"p": p}, build_version=BUILD,
+    )
+
+
+CP_DDL = """
+CREATE TABLE candidate_pairs (
+    id bigserial PRIMARY KEY, pid_a bigint NOT NULL, pid_b bigint NOT NULL,
+    supplier_a bigint, supplier_b bigint, same_supplier boolean DEFAULT false,
+    visual_cos double precision, visual_max_img double precision,
+    title_cos_minilm double precision, title_cos_bge double precision,
+    title_core_equal boolean DEFAULT false, token_jaccard double precision,
+    price_ratio double precision, phash_min_hamming integer, lanes jsonb DEFAULT '[]'::jsonb,
+    mutual_visual boolean DEFAULT false, mutual_title boolean DEFAULT false
+)"""
+
+PJ_DDL = """
+CREATE TABLE pair_judgments (
+    id bigserial PRIMARY KEY, pid_a bigint, pid_b bigint, mode varchar(16), model varchar(64),
+    same_product boolean, confidence double precision, relation varchar(32), reasoning text,
+    created_at timestamptz DEFAULT now()
+)"""
+
+
+def create_candidate_pairs(rows, ddl=CP_DDL):
+    with connection.cursor() as cur:
+        cur.execute(ddl)
+        for a, b, vis, title in rows:
+            a, b = min(a, b), max(a, b)
+            cur.execute(
+                "INSERT INTO candidate_pairs (pid_a, pid_b, visual_cos, title_cos_minilm, lanes) "
+                "VALUES (%s, %s, %s, %s, '[\"visual_knn\"]'::jsonb)",
+                [a, b, vis, title],
+            )
+
+
+def create_pair_judgments(rows):
+    with connection.cursor() as cur:
+        cur.execute(PJ_DDL)
+        for a, b, same, conf, rel in rows:
+            cur.execute(
+                "INSERT INTO pair_judgments (pid_a, pid_b, mode, model, same_product, confidence, relation, reasoning) "
+                "VALUES (%s, %s, 'text', 'gemma3:4b', %s, %s, %s, 'prueba')",
+                [min(a, b), max(a, b), same, conf, rel],
+            )
+
+
+class V2Base(APITestCase):
+    """Two families' worth of data in build ``cv2-test`` plus an older-looking demo build."""
+
+    @classmethod
+    def setUpTestData(cls):
+        s = [Supplier.objects.create(supplier_id=100 + i, store_name=f"Tienda {i}") for i in range(6)]
+        cls.s = s
+        P = {}
+        P[1] = mk_product(1, s[0], "Cepillo vapor mascotas", "cepillo vapor mascotas", 7500, 15000)
+        P[2] = mk_product(2, s[1], "CEPILLO VAPOR MASCOTAS gris", "cepillo vapor mascotas", 5000, 12000)
+        P[3] = mk_product(3, s[2], "Fuente de agua para mascotas", "fuente de agua para mascotas", 30000, 45000)
+        P[4] = mk_product(4, s[3], "Audífonos F9", "audifonos f9", 20000, 35000)
+        P[5] = mk_product(5, s[4], "AUDIFONOS F9 negro", "audifonos f9", 21000, 36000)
+        P[6] = mk_product(6, s[5], "Audifonos F9 pro", "audifonos f9", 22000, 30000)
+        # Not clustered: same title_core as #3 from another supplier (fallback pairs) and a neighbour.
+        P[7] = mk_product(7, s[4], "Fuente agua mascotas", "fuente de agua para mascotas", 31000, 44000)
+        P[8] = mk_product(8, s[3], "Cepillo a vapor para gatos", "cepillo a vapor para gatos", 8000, 16000)
+        cls.P = P
+
+        cls.fam_pets = mk_cluster(ClusterV2.LEVEL_FAMILY, "Accesorios para mascotas", [P[1], P[2], P[3]])
+        cls.c_brush = mk_cluster(ClusterV2.LEVEL_PRODUCT, "Cepillo vapor mascotas", [P[1], P[2]], parent=cls.fam_pets)
+        cls.c_fountain = mk_cluster(ClusterV2.LEVEL_PRODUCT, "Fuente de agua", [P[3]], parent=cls.fam_pets)
+        cls.fam_audio = mk_cluster(ClusterV2.LEVEL_FAMILY, "Audífonos", [P[4], P[5], P[6]],
+                                   dominio="audio_video", concept_key="audio_video/audifonos")
+        cls.c_f9 = mk_cluster(ClusterV2.LEVEL_PRODUCT, "Audífonos F9", [P[4], P[5], P[6]], parent=cls.fam_audio,
+                              dominio="audio_video", concept_key="audio_video/audifonos", tier=None)
+
+        cls.w_brush = mk_winner(cls.c_brush, "VERIFIED", 0.73, 0.70, 1)
+        cls.w_fountain = mk_winner(cls.c_fountain, "PENDING", 0.90, 0.60, 2)
+        cls.w_f9 = mk_winner(cls.c_f9, "REJECTED", 0.10, 0.20, None, candidate=False)
+
+        # Demo build created *after* the real one: the API must still default to the real build.
+        cls.demo = mk_cluster(ClusterV2.LEVEL_PRODUCT, "Demo", [P[8]], build="demo")
+        WinnerV2.objects.create(cluster=cls.demo, n_suppliers=1, winner_score=0.99, verification_status="VERIFIED",
+                                build_version="demo")
+
+        cls.staff = get_user_model().objects.create_user("owner", password="x", is_staff=True)
+
+    def setUp(self):
+        self.client.force_authenticate(self.staff)
+
+
+# ── overview ──────────────────────────────────────────────────────────────────
+@pytest.mark.django_db
+class OverviewV2Tests(V2Base):
+    def test_counts_and_default_build_prefers_non_demo(self):
+        r = self.client.get("/api/v2/overview/")
+        assert r.status_code == 200
+        d = r.json()
+        assert d["build_version"] == BUILD and d["is_demo"] is False
+        assert {b["build_version"] for b in d["builds"]} == {BUILD, "demo"}
+        assert d["clusters"] == {"PRODUCT": 3, "FAMILY": 2, "product_without_family": 0}
+        # c_f9 has competition_tier NULL → derived from n_suppliers=3 → MEDIUM
+        assert d["tiers"]["LOW"] == 1 and d["tiers"]["UNIQUE"] == 1 and d["tiers"]["MEDIUM"] == 1
+        assert d["winners"]["by_status"] == {"UNVERIFIED": 0, "PENDING": 1, "VERIFIED": 1, "REJECTED": 1}
+        assert d["winners"]["candidates"] == 2
+        assert d["products"]["total"] == 8 and d["products"]["sellable"] == 8
+        assert d["suppliers"]["with_sellable"] == 6
+
+    def test_optional_tables_missing_degrade(self):
+        d = self.client.get("/api/v2/overview/").json()
+        assert d["candidate_pairs"] == {"available": False, "count": None}
+        assert d["pair_judgments"] == {"available": False, "count": None}
+        assert d["concepts"]["available"] is False and d["concepts"]["coverage_pct"] is None
+
+    def test_optional_tables_present(self):
+        create_candidate_pairs([(1, 2, 0.9, 0.8), (3, 7, 0.85, 0.9)])
+        with connection.cursor() as cur:
+            cur.execute("CREATE TABLE product_concepts (product_id bigint PRIMARY KEY, concept_key varchar(255), "
+                        "es_producto_vendible boolean)")
+            cur.execute("INSERT INTO product_concepts VALUES (1, 'mascotas/aseo', true), (2, NULL, true)")
+            cur.execute("CREATE TABLE concepts (concept_key varchar(255) PRIMARY KEY, nombre_canonico varchar(255))")
+            cur.execute("INSERT INTO concepts VALUES ('mascotas/aseo', 'Aseo de mascotas')")
+        d = self.client.get("/api/v2/overview/").json()
+        assert d["candidate_pairs"] == {"available": True, "count": 2}
+        assert d["concepts"]["products_with_card"] == 2
+        assert d["concepts"]["products_with_concept"] == 1
+        assert d["concepts"]["coverage_pct"] == 12.5
+        assert d["concepts"]["sellable_by_llm"] == 2 and d["concepts"]["n_concepts"] == 1
+        # concept names flow into cards
+        card = self.client.get("/api/v2/winners/?q=cepillo").json()["results"][0]
+        assert card["concept_name"] == "Aseo de mascotas"
+
+    def test_build_param(self):
+        d = self.client.get("/api/v2/overview/?build=demo").json()
+        assert d["build_version"] == "demo" and d["is_demo"] is True
+        assert d["clusters"]["PRODUCT"] == 1
+
+    def test_requires_admin_when_demo_api_closed(self):
+        self.client.force_authenticate(None)
+        with mock.patch.dict(os.environ, {"DEMO_OPEN_API": "0"}):
+            assert self.client.get("/api/v2/overview/").status_code == 403
+            assert self.client.post("/api/v2/review/pairs/", {}, format="json").status_code == 403
+
+
+@pytest.mark.django_db
+class OverviewEmptyTests(APITestCase):
+    def test_empty_database(self):
+        with mock.patch.dict(os.environ, {"DEMO_OPEN_API": "1"}):
+            d = self.client.get("/api/v2/overview/").json()
+            assert d["build_version"] is None
+            assert d["clusters"]["PRODUCT"] == 0 and d["winners"]["total"] == 0
+            r = self.client.get("/api/v2/winners/")
+            assert r.status_code == 200 and r.json()["count"] == 0
+            assert self.client.get("/api/v2/families/").json()["count"] == 0
+
+
+# ── winners ───────────────────────────────────────────────────────────────────
+@pytest.mark.django_db
+class WinnersV2Tests(V2Base):
+    def ids(self, url):
+        r = self.client.get(url)
+        assert r.status_code == 200, r.content
+        return [c["cluster_id"] for c in r.json()["results"]]
+
+    def test_card_fields_and_default_order(self):
+        r = self.client.get("/api/v2/winners/")
+        d = r.json()
+        assert d["count"] == 3 and d["page_size"] == 24 and d["build_version"] == BUILD
+        assert [c["cluster_id"] for c in d["results"]] == [self.c_brush.pk, self.c_fountain.pk, self.c_f9.pk]
+        card = d["results"][0]
+        assert card["canonical_title"] == "Cepillo vapor mascotas"
+        assert card["image"] == "https://cdn.example/1.jpg"
+        assert card["n_suppliers"] == 2 and card["competition_tier"] == "LOW"
+        assert card["verification_status"] == "VERIFIED" and card["p_low_saturation"] == 0.73
+        assert card["price_min"] == 10000.0 and card["price_max"] == 20000.0
+        assert card["supplier_names"] == ["Tienda 0", "Tienda 1"]
+        assert card["family_id"] == self.fam_pets.pk and card["family_title"] == "Accesorios para mascotas"
+        assert card["n_listings"] == 2 and card["dominio_uso"] == "mascotas"
+        assert card["concept_name"] is None  # no concepts table
+
+    def test_filters(self):
+        assert self.ids("/api/v2/winners/?status=VERIFIED") == [self.c_brush.pk]
+        assert self.ids("/api/v2/winners/?status=pending,verified") == [self.c_brush.pk, self.c_fountain.pk]
+        assert self.ids("/api/v2/winners/?tier=UNIQUE") == [self.c_fountain.pk]
+        assert self.ids("/api/v2/winners/?tier=MEDIUM") == [self.c_f9.pk]  # derived tier (NULL column)
+        assert self.ids("/api/v2/winners/?dominio=audio_video") == [self.c_f9.pk]
+        assert self.ids("/api/v2/winners/?q=Audífonos") == [self.c_f9.pk]
+        assert self.ids("/api/v2/winners/?q=AUDIFONOS") == [self.c_f9.pk]  # accent-folded title_core
+        assert self.ids("/api/v2/winners/?min_p=0.8") == [self.c_fountain.pk]
+        assert self.ids("/api/v2/winners/?candidate=1") == [self.c_brush.pk, self.c_fountain.pk]
+        assert self.ids("/api/v2/winners/?build=demo") == [self.demo.pk]
+
+    def test_ordering(self):
+        assert self.ids("/api/v2/winners/?ordering=p_low") == [self.c_fountain.pk, self.c_brush.pk, self.c_f9.pk]
+        assert self.ids("/api/v2/winners/?ordering=rank") == [self.c_brush.pk, self.c_fountain.pk, self.c_f9.pk]
+        assert self.ids("/api/v2/winners/?ordering=-score") == [self.c_f9.pk, self.c_fountain.pk, self.c_brush.pk]
+        assert self.ids("/api/v2/winners/?ordering=suppliers")[0] == self.c_fountain.pk
+
+    def test_invalid_params_are_400(self):
+        for qs in ("status=FOO", "tier=HUGE", "min_p=abc", "min_p=1.5", "ordering=bogus"):
+            r = self.client.get(f"/api/v2/winners/?{qs}")
+            assert r.status_code == 400, qs
+            assert qs.split("=")[0] in r.json()
+
+    def test_pagination(self):
+        d = self.client.get("/api/v2/winners/?page_size=2").json()
+        assert d["num_pages"] == 2 and len(d["results"]) == 2 and d["next"]
+        d2 = self.client.get("/api/v2/winners/?page_size=2&page=2").json()
+        assert len(d2["results"]) == 1 and d2["previous"]
+        assert self.client.get("/api/v2/winners/?page=9").status_code == 404
+
+
+# ── cluster detail & families ─────────────────────────────────────────────────
+@pytest.mark.django_db
+class ClusterDetailTests(V2Base):
+    def test_product_cluster_detail_without_optional_tables(self):
+        r = self.client.get(f"/api/v2/clusters/{self.c_brush.pk}/")
+        assert r.status_code == 200
+        d = r.json()
+        assert d["level"] == "PRODUCT" and d["n_members"] == 2
+        assert {m["id"] for m in d["members"]} == {1, 2}
+        m1 = next(m for m in d["members"] if m["id"] == 1)
+        assert m1["join_method"] == "TITLE_EXACT" and m1["supplier"] == "Tienda 0" and m1["price"] == 7500.0
+        assert d["parent"]["cluster_id"] == self.fam_pets.pk and d["children"] == []
+        assert d["winner_detail"]["verification_status"] == "VERIFIED"
+        assert d["winner_detail"]["verification_log"] == [{"step": "judge", "verdict": "DIFFERENT"}]
+        ev = d["evidence"]
+        assert ev["available"] == {"candidate_pairs": False, "pair_judgments": False}
+        assert ev["pair_signals"] == [] and ev["judgments"] == [] and ev["outside_candidates"] == []
+
+    def test_family_detail_lists_children(self):
+        d = self.client.get(f"/api/v2/clusters/{self.fam_pets.pk}/").json()
+        assert d["level"] == "FAMILY" and d["parent"] is None and d["n_children"] == 2
+        assert {c["cluster_id"] for c in d["children"]} == {self.c_brush.pk, self.c_fountain.pk}
+        assert all(m["join_method"] == "PROPAGATED" for m in d["members"])
+
+    def test_404(self):
+        assert self.client.get("/api/v2/clusters/999999/").status_code == 404
+
+    def test_evidence_from_optional_tables(self):
+        create_candidate_pairs([(1, 2, 0.97, 0.9), (2, 8, 0.93, 0.7), (1, 8, 0.88, 0.6), (3, 7, 0.86, 1.0)])
+        create_pair_judgments([(1, 2, True, 0.9, "SAME")])
+        PairLabel.objects.create(pid_a=1, pid_b=2, label="SAME", labeled_by="dueño")
+        d = self.client.get(f"/api/v2/clusters/{self.c_brush.pk}/").json()
+        ev = d["evidence"]
+        assert ev["available"] == {"candidate_pairs": True, "pair_judgments": True}
+        assert [(s["pid_a"], s["pid_b"], s["visual_cos"]) for s in ev["pair_signals"]] == [(1, 2, 0.97)]
+        assert ev["pair_signals"][0]["lanes"] == ["visual_knn"]
+        assert ev["judgments"][0]["relation"] == "SAME" and ev["judgments"][0]["same_product"] is True
+        assert ev["labels"][0]["label"] == "SAME"
+        # product 8 is reached from both members → listed once, strongest link first
+        assert [o["product"]["id"] for o in ev["outside_candidates"]] == [8]
+        assert ev["outside_candidates"][0]["member_id"] == 2
+        assert ev["outside_candidates"][0]["strength"] == pytest.approx(0.93)
+
+    def test_evidence_with_partial_candidate_pairs_columns(self):
+        with connection.cursor() as cur:
+            cur.execute("CREATE TABLE candidate_pairs (pid_a bigint, pid_b bigint, visual_cos double precision)")
+            cur.execute("INSERT INTO candidate_pairs VALUES (1, 2, 0.91)")
+        d = self.client.get(f"/api/v2/clusters/{self.c_brush.pk}/").json()
+        sig = d["evidence"]["pair_signals"][0]
+        assert sig["visual_cos"] == 0.91 and sig["title_cos_minilm"] is None and sig["lanes"] is None
+
+
+@pytest.mark.django_db
+class FamiliesV2Tests(V2Base):
+    def test_families_with_children_summary(self):
+        d = self.client.get("/api/v2/families/").json()
+        assert d["count"] == 2 and d["build_version"] == BUILD
+        pets = next(f for f in d["results"] if f["cluster_id"] == self.fam_pets.pk)
+        assert pets["n_products"] == 2 and pets["total_suppliers"] == 3 and pets["n_listings"] == 3
+        assert pets["winners_inside"] == 2 and pets["candidates_inside"] == 2
+        assert [c["cluster_id"] for c in pets["children"]] == [self.c_brush.pk, self.c_fountain.pk]
+        assert pets["children"][0]["winner"]["verification_status"] == "VERIFIED"
+        assert pets["children_truncated"] is False
+
+    def test_filters_and_ordering(self):
+        d = self.client.get("/api/v2/families/?q=fuente").json()
+        assert [f["cluster_id"] for f in d["results"]] == [self.fam_pets.pk]
+        d = self.client.get("/api/v2/families/?dominio=audio_video").json()
+        assert [f["cluster_id"] for f in d["results"]] == [self.fam_audio.pk]
+        d = self.client.get("/api/v2/families/?ordering=title").json()
+        assert [f["canonical_title"] for f in d["results"]] == ["Accesorios para mascotas", "Audífonos"]
+        assert self.client.get("/api/v2/families/?ordering=nope").status_code == 400
+
+
+# ── review ────────────────────────────────────────────────────────────────────
+@pytest.mark.django_db
+class ReviewPairsTests(V2Base):
+    def get(self, qs=""):
+        r = self.client.get(f"/api/v2/review/pairs/?{qs}")
+        assert r.status_code == 200, r.content
+        return r.json()
+
+    def test_fallback_title_core_when_candidate_pairs_missing(self):
+        d = self.get("strategy=gray")
+        assert d["source"] == "title_core" and d["fallback"] is True and d["note"]
+        keys = {p["key"] for p in d["pairs"]}
+        # cross-supplier exact title_core pairs only
+        assert keys == {"1-2", "3-7", "4-5", "4-6", "5-6"}
+        p = next(p for p in d["pairs"] if p["key"] == "1-2")
+        assert p["a"]["supplier"] == "Tienda 0" and p["b"]["supplier"] == "Tienda 1"
+        # gallery falls back to raw_data.gallery[].urlS3 on the CDN when product_images is empty
+        assert len(p["a"]["gallery"]) == 1 and p["a"]["gallery"][0].endswith("/colombia/products/1/main.jpg")
+        assert p["signals"] is None and p["judgments"] == []
+        assert p["context"]["same_cluster"] is True and p["context"]["cluster_a"] == self.c_brush.pk
+
+    def test_gray_band_excludes_labeled_same_supplier_and_skipped(self):
+        create_candidate_pairs([
+            (1, 2, 0.90, 0.9),   # in band
+            (3, 7, 0.85, 1.0),   # in band
+            (1, 8, 0.96, 0.6),   # above band
+            (4, 5, 0.70, 0.9),   # below band
+            (5, 7, 0.88, 0.5),   # same supplier (Tienda 4) → excluded
+            (2, 6, 0.81, 0.4),   # in band
+        ])
+        d = self.get("strategy=gray&limit=10")
+        assert d["source"] == "candidate_pairs" and d["fallback"] is False and d["band"] == [0.8, 0.95]
+        assert {p["key"] for p in d["pairs"]} == {"1-2", "3-7", "2-6"}
+        assert next(p for p in d["pairs"] if p["key"] == "1-2")["signals"]["visual_cos"] == 0.90
+        PairLabel.objects.create(pid_a=1, pid_b=2, label="SAME", labeled_by="dueño")
+        d = self.get("strategy=gray&limit=10&skip=6-2")
+        assert {p["key"] for p in d["pairs"]} == {"3-7"}
+        d = self.get("strategy=gray&vmin=0.95&vmax=1")
+        assert {p["key"] for p in d["pairs"]} == {"1-8"}
+
+    def test_gray_order_is_stable(self):
+        create_candidate_pairs([(1, 2, 0.90, 0.9), (3, 7, 0.85, 1.0), (2, 6, 0.81, 0.4)])
+        assert [p["key"] for p in self.get("limit=3")["pairs"]] == [p["key"] for p in self.get("limit=3")["pairs"]]
+
+    def test_random_strategy(self):
+        create_candidate_pairs([(1, 2, 0.90, 0.9), (3, 7, 0.50, 1.0)])
+        d = self.get("strategy=random&limit=5")
+        assert d["source"] == "candidate_pairs" and {p["key"] for p in d["pairs"]} == {"1-2", "3-7"}
+
+    def test_winners_strategy_with_candidate_pairs(self):
+        create_candidate_pairs([(1, 8, 0.93, 0.8), (3, 7, 0.99, 1.0), (1, 2, 0.97, 0.9), (4, 8, 0.2, 0.1)])
+        create_pair_judgments([(3, 7, True, 0.8, "SAME")])
+        d = self.get("strategy=winners&limit=10")
+        assert d["source"] == "candidate_pairs"
+        by_key = {p["key"]: p for p in d["pairs"]}
+        # outside neighbours of winner members (1→8, 3→7, 4→8), then the intra-cluster pairs
+        assert by_key["3-7"]["context"]["relation"] == "outside_neighbor"
+        assert by_key["3-7"]["context"]["winner_cluster_id"] == self.c_fountain.pk
+        assert by_key["3-7"]["judgments"][0]["relation"] == "SAME"
+        assert by_key["1-2"]["context"]["relation"] == "intra_cluster"
+        assert {"4-5", "4-6", "5-6"} <= set(by_key)
+        assert d["pairs"][0]["key"] == "3-7"  # strongest outside link first
+
+    def test_winners_strategy_without_candidate_pairs(self):
+        d = self.get("strategy=winners")
+        assert d["source"] == "title_core" and d["fallback"] is True
+        keys = {p["key"] for p in d["pairs"]}
+        assert "3-7" in keys and "1-2" in keys
+
+    def test_winners_strategy_without_winners(self):
+        d = self.get("strategy=winners&build=nonexistent")
+        assert d["pairs"] == [] and d["note"]
+
+    def test_invalid_params(self):
+        for qs in ("strategy=nope", "limit=0", "limit=101", "limit=x", "vmin=0.9&vmax=0.5"):
+            assert self.client.get(f"/api/v2/review/pairs/?{qs}").status_code == 400, qs
+
+
+@pytest.mark.django_db
+class PairLabelPostTests(V2Base):
+    url = "/api/v2/review/pairs/"
+
+    def test_create_normalizes_order_and_defaults_labeler(self):
+        r = self.client.post(self.url, {"pid_a": 7, "pid_b": 3, "label": "SAME", "notes": " misma foto "}, format="json")
+        assert r.status_code == 201, r.content
+        d = r.json()
+        assert (d["pid_a"], d["pid_b"]) == (3, 7) and d["created"] is True
+        assert d["source"] == "HUMAN" and d["labeled_by"] == "dueño" and d["notes"] == "misma foto"
+        lab = PairLabel.objects.get()
+        assert (lab.pid_a, lab.pid_b, lab.label) == (3, 7, "SAME")
+
+    def test_relabel_updates(self):
+        self.client.post(self.url, {"pid_a": 3, "pid_b": 7, "label": "SAME"}, format="json")
+        r = self.client.post(self.url, {"pid_a": 7, "pid_b": 3, "label": "VARIANT"}, format="json")
+        assert r.status_code == 200 and r.json()["created"] is False
+        assert PairLabel.objects.count() == 1 and PairLabel.objects.get().label == "VARIANT"
+        r = self.client.post(self.url, {"pid_a": 3, "pid_b": 7, "label": "DIFFERENT", "labeled_by": "ana"},
+                             format="json")
+        assert r.status_code == 201 and PairLabel.objects.count() == 2
+
+    def test_validation(self):
+        bad = [
+            {},
+            {"pid_a": 1, "pid_b": 2},
+            {"pid_a": 1, "pid_b": 2, "label": "MAYBE"},
+            {"pid_a": 1, "pid_b": 1, "label": "SAME"},
+            {"pid_a": 1, "pid_b": 424242, "label": "SAME"},
+            {"pid_a": "x", "pid_b": 2, "label": "SAME"},
+            {"pid_a": 1, "pid_b": 2, "label": "SAME", "labeled_by": "x" * 200},
+        ]
+        for body in bad:
+            r = self.client.post(self.url, body, format="json")
+            assert r.status_code == 400, body
+        assert PairLabel.objects.count() == 0
+
+    def test_labeled_pair_leaves_the_queue_and_stats(self):
+        before = {p["key"] for p in self.client.get(f"{self.url}?strategy=gray").json()["pairs"]}
+        assert "1-2" in before
+        for pid_b, label in ((2, "SAME"),):
+            self.client.post(self.url, {"pid_a": 1, "pid_b": pid_b, "label": label}, format="json")
+        self.client.post(self.url, {"pid_a": 4, "pid_b": 5, "label": "VARIANT"}, format="json")
+        self.client.post(self.url, {"pid_a": 3, "pid_b": 7, "label": "DIFFERENT"}, format="json")
+        self.client.post(self.url, {"pid_a": 5, "pid_b": 6, "label": "UNSURE"}, format="json")
+        after = {p["key"] for p in self.client.get(f"{self.url}?strategy=gray").json()["pairs"]}
+        assert after == before - {"1-2", "4-5", "3-7", "5-6"}
+        s = self.client.get("/api/v2/review/stats/").json()
+        assert s["human"] == 4 and s["by_label"] == {"SAME": 1, "VARIANT": 1, "DIFFERENT": 1, "UNSURE": 1}
+        assert s["eval_ready"] == 3 and s["positives"] == 2 and s["negatives"] == 1
+        assert s["by_labeled_by"][0]["labeled_by"] == "dueño" and s["last_labeled_at"]
+
+
+# ── seed command ──────────────────────────────────────────────────────────────
+@pytest.mark.django_db
+class SeedDemoCommandTests(V2Base):
+    def test_seed_and_clear_only_touch_demo(self):
+        from io import StringIO
+
+        from django.core.management import call_command
+
+        out = StringIO()
+        call_command("seed_v2_demo", stdout=out)
+        demo = ClusterV2.objects.filter(build_version="demo")
+        assert demo.filter(level="PRODUCT").exists() and demo.filter(level="FAMILY").exists()
+        # every seeded PRODUCT cluster is an exact title_core group of real products
+        for c in demo.filter(level="PRODUCT"):
+            cores = set(ClusterMembershipV2.objects.filter(cluster=c).values_list("product__title_core", flat=True))
+            assert len(cores) == 1
+            assert c.n_suppliers == len(set(
+                ClusterMembershipV2.objects.filter(cluster=c).values_list("product__supplier_id", flat=True)))
+        statuses = set(WinnerV2.objects.filter(build_version="demo").values_list("verification_status", flat=True))
+        assert len(statuses) >= 2
+        assert ClusterV2.objects.filter(build_version=BUILD).count() == 5  # untouched
+
+        call_command("seed_v2_demo", "--clear", stdout=out)
+        assert not ClusterV2.objects.filter(build_version="demo").exists()
+        assert not ClusterMembershipV2.objects.filter(build_version="demo").exists()
+        assert ClusterV2.objects.filter(build_version=BUILD).count() == 5
+        assert WinnerV2.objects.filter(cluster__build_version=BUILD).count() == 3

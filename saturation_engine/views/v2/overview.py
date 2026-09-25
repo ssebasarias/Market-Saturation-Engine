@@ -1,0 +1,116 @@
+"""GET /api/v2/overview/ — headline counts for the v2 pipeline."""
+
+from __future__ import annotations
+
+from django.db.models import Count, Q
+from rest_framework.response import Response
+from rest_framework.views import APIView
+
+from saturation_engine._compat.permissions import IsAdminRole
+from saturation_engine.models import ClusterV2, PairLabel, Product, WinnerV2
+from saturation_engine.models.warehouse import Supplier
+from saturation_engine.services.saturation_metrics import ELIGIBLE_LISTING_KINDS, competition_tier
+
+from .common import DEMO_BUILD, TIER_ORDER, OptionalTables, fetch_scalar, list_builds, resolve_build
+
+
+def _optional_count(ot: OptionalTables, table: str) -> dict:
+    if not ot.columns(table):
+        return {"available": False, "count": None}
+    return {"available": True, "count": int(fetch_scalar(f"SELECT COUNT(*) FROM {table}") or 0)}
+
+
+class OverviewV2View(APIView):
+    permission_classes = [IsAdminRole]
+
+    def get(self, request):
+        ot = OptionalTables()
+        build = resolve_build(request)
+
+        total = Product.objects.count()
+        sellable_qs = Product.objects.filter(is_active=True, listing_kind__in=ELIGIBLE_LISTING_KINDS)
+        sellable = sellable_qs.count()
+        suppliers_with_sellable = (
+            sellable_qs.exclude(supplier_id=None).values("supplier_id").distinct().count()
+        )
+
+        clusters = ClusterV2.objects.filter(build_version=build) if build else ClusterV2.objects.none()
+        by_level = {r["level"]: r["n"] for r in clusters.values("level").annotate(n=Count("cluster_id"))}
+        product_clusters = clusters.filter(level=ClusterV2.LEVEL_PRODUCT)
+
+        tiers = {t: 0 for t in TIER_ORDER}
+        for r in product_clusters.values("competition_tier", "n_suppliers").annotate(n=Count("cluster_id")):
+            tier = r["competition_tier"] or competition_tier(r["n_suppliers"])
+            tiers[tier] = tiers.get(tier, 0) + r["n"]
+
+        winners = WinnerV2.objects.filter(cluster__build_version=build) if build else WinnerV2.objects.none()
+        by_status = {c: 0 for c, _ in WinnerV2.STATUS_CHOICES}
+        for r in winners.values("verification_status").annotate(n=Count("id")):
+            by_status[r["verification_status"]] = r["n"]
+
+        dominios = list(
+            product_clusters.exclude(dominio_uso=None)
+            .values("dominio_uso")
+            .annotate(n=Count("cluster_id"), n_winners=Count("winner"))
+            .order_by("-n", "dominio_uso")
+        )
+
+        concepts = {"available": False, "products_with_card": None, "products_with_concept": None,
+                    "coverage_pct": None, "sellable_by_llm": None, "n_concepts": None}
+        if ot.has("product_concepts", "product_id"):
+            pc_cols = ot.columns("product_concepts")
+            with_card = int(fetch_scalar("SELECT COUNT(*) FROM product_concepts") or 0)
+            key_col = "concept_key" if "concept_key" in pc_cols else ("concepto" if "concepto" in pc_cols else None)
+            with_concept = (
+                int(fetch_scalar(f"SELECT COUNT(*) FROM product_concepts WHERE {key_col} IS NOT NULL") or 0)
+                if key_col else 0
+            )
+            concepts.update(
+                available=True,
+                products_with_card=with_card,
+                products_with_concept=with_concept,
+                coverage_pct=round(100.0 * with_concept / total, 2) if total else 0.0,
+            )
+            if "es_producto_vendible" in pc_cols:
+                concepts["sellable_by_llm"] = int(
+                    fetch_scalar("SELECT COUNT(*) FROM product_concepts WHERE es_producto_vendible") or 0
+                )
+        if ot.columns("concepts"):
+            concepts["n_concepts"] = int(fetch_scalar("SELECT COUNT(*) FROM concepts") or 0)
+
+        labels = PairLabel.objects.aggregate(
+            total=Count("id"),
+            human=Count("id", filter=Q(source=PairLabel.SOURCE_HUMAN)),
+        )
+
+        builds = [
+            {"build_version": b["build_version"], "n_clusters": b["n_clusters"],
+             "last_created_at": b["last_created_at"], "is_demo": b["build_version"] == DEMO_BUILD}
+            for b in list_builds()
+        ]
+
+        return Response(
+            {
+                "build_version": build,
+                "is_demo": build == DEMO_BUILD,
+                "builds": builds,
+                "products": {"total": total, "sellable": sellable},
+                "suppliers": {"total": Supplier.objects.count(), "with_sellable": suppliers_with_sellable},
+                "clusters": {
+                    "PRODUCT": by_level.get(ClusterV2.LEVEL_PRODUCT, 0),
+                    "FAMILY": by_level.get(ClusterV2.LEVEL_FAMILY, 0),
+                    "product_without_family": product_clusters.filter(parent=None).count(),
+                },
+                "tiers": tiers,
+                "winners": {
+                    "total": sum(by_status.values()),
+                    "candidates": winners.filter(is_candidate=True).count(),
+                    "by_status": by_status,
+                },
+                "dominios": dominios,
+                "concepts": concepts,
+                "candidate_pairs": _optional_count(ot, "candidate_pairs"),
+                "pair_judgments": _optional_count(ot, "pair_judgments"),
+                "labels": {"total": labels["total"], "human": labels["human"]},
+            }
+        )
