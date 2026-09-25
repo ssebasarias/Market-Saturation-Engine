@@ -880,6 +880,38 @@ def _listwise_pair_hash(target: ListingView, cand: ListingView) -> str:
     return _input_hash(LISTWISE_SYSTEM, target.to_prompt(), cand.to_prompt())
 
 
+def _entries_by_candidate(entries: Any, k: int) -> dict[int, dict]:
+    """``{1-based candidate position: entry}`` of a listwise answer.
+
+    The model-typed ``n`` is trusted only when it is a unique 1..k numbering
+    (entries may be missing: those candidates get ``falta_candidata``). A
+    0-based numbering (0..k-1) is shifted; duplicated, out-of-range or
+    non-numeric ``n`` fall back to the entry position, which the grammar fixes
+    (``minItems = maxItems = k``, in order). Before this, ``n = 0..k-1`` moved
+    every verdict onto the next candidate without any error (review H-121).
+    """
+    if not isinstance(entries, list):
+        return {}
+    items = [(pos, e) for pos, e in enumerate(entries, 1) if isinstance(e, dict)]
+    ns: list[int] = []
+    for _, e in items:
+        n = e.get("n")
+        if isinstance(n, bool) or not isinstance(n, (int, float, str)):
+            ns = []
+            break
+        try:
+            ns.append(int(n))
+        except (TypeError, ValueError):
+            ns = []
+            break
+    if ns and len(set(ns)) == len(ns):
+        if all(1 <= n <= k for n in ns):
+            return {n: e for n, (_, e) in zip(ns, items)}
+        if all(0 <= n < k for n in ns):
+            return {n + 1: e for n, (_, e) in zip(ns, items)}
+    return {pos: e for pos, e in items if pos <= k}
+
+
 def judge_listwise(
     target: Any,
     candidates: Iterable[Any],
@@ -939,16 +971,7 @@ def judge_listwise(
         data = data if isinstance(data, dict) else None
         target_attrs = _clean_attrs(_first_key(data, ("atributos_objetivo", "atributos_t"))) if data else {}
         entries = _first_key(data, ("candidatas", "candidatos", "candidates")) if data else None
-        by_n: dict[int, dict] = {}
-        if isinstance(entries, list):
-            for pos, e in enumerate(entries, 1):
-                if not isinstance(e, dict):
-                    continue
-                try:
-                    n = int(e.get("n", pos))
-                except (TypeError, ValueError):
-                    n = pos
-                by_n.setdefault(n, e)
+        by_n = _entries_by_candidate(entries, len(chunk))
         tokens = None
         if res.output_tokens:
             tokens = int(round(res.output_tokens / len(chunk)))
