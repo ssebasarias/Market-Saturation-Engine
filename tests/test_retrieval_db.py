@@ -329,3 +329,18 @@ def test_update_pair_column_skips_ids_reissued_by_a_rebuild(catalog, monkeypatch
         if p.visual_max_img is not None:
             assert stale.get(p.id) == (p.pid_a, p.pid_b)
     assert not CandidatePair.objects.filter(id__in=moved, visual_max_img__isnull=False).exists()
+
+
+@pytest.mark.django_db
+def test_build_refuses_non_empty_table_before_computing(catalog, monkeypatch):
+    from saturation_engine.models import CandidatePair
+
+    CandidatePair.objects.create(pid_a=101, pid_b=102, build_version="old")
+
+    def boom(*a, **k):
+        raise AssertionError("the build must not be computed when it cannot be written")
+
+    monkeypatch.setattr(r, "build_candidate_pairs", boom)
+    with pytest.raises(CommandError, match="--rebuild"):
+        call_command("build_candidate_pairs", stdout=StringIO())
+    assert CandidatePair.objects.count() == 1

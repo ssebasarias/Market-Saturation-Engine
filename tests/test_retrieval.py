@@ -229,6 +229,22 @@ def test_row_cosines_with_missing_rows():
     assert math.isnan(out[3])
 
 
+def test_row_cosines_item_minus_one_is_nan_not_the_last_item():
+    # rows_for() returns -1 for products outside the universe (retrieval_report probe):
+    # numpy indexing would wrap -1 to the last item and report its cosine.
+    m = _unit([[1, 0], [0, 1], [1, 0]])
+    row_of = np.array([0, 1, 2])
+    out = r.row_cosines(m, row_of, np.array([-1, 0]), np.array([0, -1]))
+    assert math.isnan(out[0]) and math.isnan(out[1])
+
+
+def test_group_reduce_pairs_unknown_entity_is_nan():
+    items = _unit([[1, 0], [1, 0]])
+    out = r.group_reduce_pairs(np.array([-1, 0]), np.array([0, 1]), np.array([0, 1]), np.array([1, 1]),
+                               items, r.cosine_block, reduce="max")
+    assert math.isnan(out[0]) and out[1] == pytest.approx(1.0)
+
+
 # ---------------------------------------------------------------- per-item reductions (galleries)
 def test_group_reduce_pairs_max_cosine_over_image_pairs():
     # product 0 has image rows 0,1; product 1 row 2; product 2 rows 3,4; product 3 none

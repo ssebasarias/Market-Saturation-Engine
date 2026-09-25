@@ -452,11 +452,16 @@ def price_ratio(pa, pb) -> np.ndarray:
 
 
 def row_cosines(matrix, row_of, ia, ib, chunk: int = 50_000) -> np.ndarray:
-    """Cosine between items ``ia[i]`` and ``ib[i]`` through ``row_of`` (-1 = no vector -> NaN)."""
+    """Cosine between items ``ia[i]`` and ``ib[i]`` through ``row_of`` (-1 = no vector -> NaN).
+
+    An item index of -1 (``Universe.rows_for`` of a product outside the
+    universe) is also NaN; numpy would otherwise wrap it to the *last* item.
+    """
     ia = np.asarray(ia, dtype=np.int64)
     ib = np.asarray(ib, dtype=np.int64)
-    ra = np.asarray(row_of)[ia]
-    rb = np.asarray(row_of)[ib]
+    row_of = np.asarray(row_of)
+    ra = np.where(ia >= 0, row_of[ia], -1) if len(row_of) else np.full(len(ia), -1)
+    rb = np.where(ib >= 0, row_of[ib], -1) if len(row_of) else np.full(len(ib), -1)
     out = np.full(len(ia), np.nan, dtype=np.float32)
     ok = np.flatnonzero((ra >= 0) & (rb >= 0))
     for s in range(0, len(ok), chunk):
@@ -486,7 +491,8 @@ def group_reduce_pairs(
     start = np.asarray(item_start, dtype=np.int64)
     count = np.asarray(item_count, dtype=np.int64)
     out = np.full(len(pa), np.nan, dtype=np.float64)
-    ok = np.flatnonzero((count[pa] > 0) & (count[pb] > 0))
+    valid = (pa >= 0) & (pb >= 0)  # -1 = entity unknown (would wrap to the last one)
+    ok = np.flatnonzero(valid & (count[np.where(valid, pa, 0)] > 0) & (count[np.where(valid, pb, 0)] > 0))
     if len(ok) == 0:
         return out
     order = ok[np.argsort(pa[ok], kind="stable")]
