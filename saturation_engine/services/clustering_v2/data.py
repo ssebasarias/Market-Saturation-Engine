@@ -191,41 +191,59 @@ def match_pair_scores(pt: PairTable, pid_a: np.ndarray, pid_b: np.ndarray, p_sam
 
 
 def load_pair_scores(pt: PairTable, model_version: str, features_version: str | None = None,
-                     chunk: int = 200_000) -> tuple[np.ndarray, dict]:
+                     chunk: int = 200_000, pairs_build: str | None = None) -> tuple[np.ndarray, dict]:
     """``pair_scores.p_same`` of one scorer version aligned to ``pt`` (D-145 (5)).
 
     Rows whose ``features_version`` differs from ``features_version`` (when given) are ignored and
     counted: a score computed from other features is not the calibrated probability of this
     version. Missing table / version -> all NaN and the reason in the info dict.
+
+    Provenance (D-164, D-172): among the matched rows, those computed on another
+    ``candidate_pairs`` build (``pairs_build_version``) or without provenance are counted
+    (``n_rows_other_pairs_build`` / ``n_rows_unknown_pairs_build``) for a warning; they are used.
     """
+    from saturation_engine.services.pair_scorer import provenance
+
     info: dict = {"model_version": model_version, "features_version_expected": features_version,
                   "available": table_exists("pair_scores"), "n_rows": 0, "n_rows_other_features": 0,
                   "n_matched": 0}
     if not info["available"] or not len(pt):
         return np.full(len(pt), np.nan), info
+    has_prov = provenance.available()
+    prov_col = "pairs_build_version" if has_prov else "NULL::text"
     raw = _raw_connection()
     import psycopg
 
     parts: list[np.ndarray] = []
+    builds: list[str | None] = []
     with psycopg.Cursor(raw) as cur:
         cur.execute(
             "SELECT pid_a::float8, pid_b::float8, p_same::float8, "
-            "(CASE WHEN %s::text IS NULL OR features_version = %s::text THEN 1 ELSE 0 END)::float8 "
-            "FROM pair_scores WHERE model_version = %s",
+            "(CASE WHEN %s::text IS NULL OR features_version = %s::text THEN 1 ELSE 0 END)::float8, "
+            f"{prov_col} FROM pair_scores WHERE model_version = %s",
             [features_version, features_version, model_version],
         )
         while True:
             rows = cur.fetchmany(chunk)
             if not rows:
                 break
-            parts.append(np.array(rows, dtype=np.float64))
+            parts.append(np.array([r[:4] for r in rows], dtype=np.float64))
+            builds.extend(r[4] for r in rows)
     arr = np.concatenate(parts) if parts else np.zeros((0, 4), dtype=np.float64)
     info["n_rows"] = int(len(arr))
     ok = arr[:, 3] > 0.5
     info["n_rows_other_features"] = int((~ok).sum())
     arr = arr[ok]
+    builds_ok = [b for b, keep in zip(builds, ok.tolist()) if keep]
     p = match_pair_scores(pt, arr[:, 0].astype(np.int64), arr[:, 1].astype(np.int64), arr[:, 2])
     info["n_matched"] = int((~np.isnan(p)).sum())
+    info["provenance_available"] = has_prov
+    if has_prov:
+        # which rows were matched: align a row index the same way as p_same
+        pos = match_pair_scores(pt, arr[:, 0].astype(np.int64), arr[:, 1].astype(np.int64),
+                                np.arange(len(arr), dtype=np.float64))
+        used = [builds_ok[int(i)] for i in pos[~np.isnan(pos)].tolist()]
+        info.update(provenance.summarize(used, provenance.current_pairs_builds(pairs_build)))
     return p, info
 
 

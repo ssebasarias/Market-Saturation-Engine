@@ -8,6 +8,13 @@ committed manifest ``docs/evidencia/pair-scorer/manifest-<version>.json``.
 
 Written only by ``manage.py score_candidate_pairs --version <v>`` (bulk COPY, idempotent per
 version: the rows of that version are replaced in one transaction).
+
+Provenance (D-164, D-172; migration 0022): ``pairs_build_version`` is the ``candidate_pairs``
+build the pair was read from, ``features_hash`` the SHA-1 (16 hex) of the exact feature vector
+the model scored and ``model_sha1`` the SHA-1 of the scorer files (``model.txt`` + ``scoring.json``).
+NULL = row written before 0022 whose origin could not be proven. The clustering scorer band and
+winners warn (log + summary counter) when ``pairs_build_version`` is not the current build of
+``candidate_pairs``: re-score with ``score_candidate_pairs --version <v>``.
 """
 
 from django.db import models
@@ -22,6 +29,9 @@ class PairScore(models.Model):
     model_version = models.CharField(max_length=32, db_index=True)
     features_version = models.CharField(max_length=32)
     scored_at = models.DateTimeField()
+    pairs_build_version = models.CharField(max_length=32, null=True, blank=True)
+    features_hash = models.CharField(max_length=16, null=True, blank=True)
+    model_sha1 = models.CharField(max_length=40, null=True, blank=True)
 
     class Meta:
         db_table = "pair_scores"

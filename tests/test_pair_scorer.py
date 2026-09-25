@@ -386,3 +386,33 @@ def test_model_config_is_small_and_constraints_align():
     assert mc[F.MODEL_FEATURES_V1.index("visual_cos")] == 1
     assert mc[F.MODEL_FEATURES_V1.index("phash_min_hamming")] == -1
     assert "same_dominio" not in F.MODEL_FEATURES_V1
+
+
+# =============================================================================
+# Provenance of pair_scores (D-164, D-172)
+# =============================================================================
+def test_features_hashes_are_deterministic_per_row_and_nan_canonical():
+    from saturation_engine.services.pair_scorer.predict import features_hashes
+
+    X = pd.DataFrame({"a": np.array([0.5, 0.5, np.nan, 0.25], dtype=np.float32),
+                      "b": np.array([1.0, 1.0, 2.0, 2.0], dtype=np.float32)})
+    h = features_hashes(X)
+    assert len(h) == 4 and all(len(x) == 16 for x in h)
+    assert h[0] == h[1] and h[0] != h[3] and h[2] != h[3]
+    # a NaN with another bit pattern (payload) is the same missing value
+    other_nan = np.array([0x7FC00001], dtype=np.uint32).view(np.float32)[0]
+    X2 = X.copy()
+    X2.loc[2, "a"] = other_nan
+    assert features_hashes(X2)[2] == h[2]
+    assert features_hashes(X[["b", "a"]]) != h  # column order is part of the model input
+
+
+def test_model_fingerprint_covers_model_and_scoring(tmp_path):
+    from saturation_engine.services.pair_scorer.predict import model_fingerprint
+
+    (tmp_path / "model.txt").write_text("tree 1", encoding="utf-8")
+    (tmp_path / "scoring.json").write_text("{}", encoding="utf-8")
+    f1 = model_fingerprint(tmp_path)
+    assert len(f1) == 40
+    (tmp_path / "scoring.json").write_text('{"bands": 1}', encoding="utf-8")
+    assert model_fingerprint(tmp_path) != f1

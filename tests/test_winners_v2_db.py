@@ -340,14 +340,33 @@ def test_decisions_of_another_build_are_used_only_with_a_warning(build):
 
 
 # --------------------------------------------------------------------------- pair scores (D-148)
-def _scores(rows, version="ps1", features="psf-v1"):
+def _scores(rows, version="ps1", features="psf-v1", pairs_build="rv-test"):
     from django.utils import timezone
 
     from saturation_engine.models import PairScore
 
     now = timezone.now()
     PairScore.objects.bulk_create([PairScore(pid_a=min(a, b), pid_b=max(a, b), p_same=p, model_version=version,
-                                             features_version=features, scored_at=now) for a, b, p in rows])
+                                             features_version=features, scored_at=now,
+                                             pairs_build_version=pairs_build) for a, b, p in rows])
+
+
+def test_pair_scores_of_another_pairs_build_are_counted_and_warned(build, capsys):
+    """D-164 / H-190: winners read p_same whatever candidate_pairs build it came from; now the rows
+    of another build (or of unknown origin) are counted in the summary and a WARNING is printed."""
+    from saturation_engine.services.winners_v2.pair_scores import attach_pair_scores
+
+    _pair_decisions([(2, 20, "GRAY", "GRAY", "GRAY_VISUAL", None)])
+    _scores([(2, 20, 0.003)], pairs_build="rv-old")
+    _scores([(5, 21, 0.2)], pairs_build=None)
+    data = load_build(BUILD, prior_source="title_core")
+    info = attach_pair_scores(data, wconfig.WINNERS_V1)
+    assert info["pairs_builds_current"] == ["rv-test"]
+    assert (info["n_rows_other_pairs_build"], info["n_rows_unknown_pairs_build"]) == (1, 1)
+    assert info["n_with_score"] == 1  # the rv-old score of 2-20 is still used: a warning, not a rejection
+    call_command("score_winners_v2", "--build", BUILD, "--dry-run", "--prior-source", "title_core")
+    out = capsys.readouterr().out
+    assert "WARNING" in out and "rv-old" in out and "score_candidate_pairs" in out
 
 
 def test_pair_scores_give_q_and_scorer_rejects_resolve(build):

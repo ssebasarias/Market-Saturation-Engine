@@ -311,16 +311,38 @@ def test_no_judge_when_pair_judge_import_fails(world, monkeypatch):
 
 
 # --------------------------------------------------------------------------- calibrated scorer (D-147)
-def _scores(rows, version="ps1", features="psf-v1"):
+def _scores(rows, version="ps1", features="psf-v1", pairs_build="rv2.1"):
     from django.utils import timezone
 
     from saturation_engine.models import PairScore
 
     now = timezone.now()
     PairScore.objects.bulk_create([
-        PairScore(pid_a=a, pid_b=b_, p_same=p, model_version=version, features_version=features, scored_at=now)
+        PairScore(pid_a=a, pid_b=b_, p_same=p, model_version=version, features_version=features, scored_at=now,
+                  pairs_build_version=pairs_build)
         for a, b_, p in rows
     ])
+
+
+@pytest.mark.django_db
+def test_scorer_warns_when_scores_come_from_another_pairs_build(world):
+    """D-164 / H-190: pair_scores computed on another candidate_pairs build are still applied (the
+    policy does not change), but the build counts and prints them so the owner re-scores."""
+    _scores([(9, 10, 0.95)], pairs_build="rv2.0")
+    _scores([(6, 8, 0.5)], pairs_build=None)  # written before migration 0022: origin unknown
+    text = _run("--build", "pv1", "--no-judge")
+    res = run_build(BuildOptions(build_version="pv2", use_judge=False), progress=lambda m: None)
+    sc = res.summary["scorer"]
+    assert sc["pairs_builds_current"] == ["rv2.1"]
+    assert (sc["n_rows_other_pairs_build"], sc["n_rows_unknown_pairs_build"]) == (1, 1)
+    assert sc["pairs_builds_of_scores"] == {"rv2.0": 1, "NULL": 1}
+    assert sc["applied"]["accept"] == 1  # still applied: a warning, not a silent rejection
+    assert "AVISO" in text and "rv2.0" in text
+    from saturation_engine.models import PairScore
+
+    PairScore.objects.update(pairs_build_version="rv2.1")
+    res = run_build(BuildOptions(build_version="pv3", use_judge=False), progress=lambda m: None)
+    assert (res.summary["scorer"]["n_rows_other_pairs_build"], res.summary["scorer"]["n_rows_unknown_pairs_build"]) == (0, 0)
 
 
 @pytest.mark.django_db

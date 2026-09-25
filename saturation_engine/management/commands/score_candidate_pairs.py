@@ -4,7 +4,9 @@
     py manage.py score_candidate_pairs --version ps1 --dry-run --summary-json out.json
 
 Idempotent per version: the ``pair_scores`` rows of ``--version`` are replaced (one
-transaction, COPY). ``candidate_pairs`` is only read. See docs/pair-scorer-v2.md.
+transaction, COPY). ``candidate_pairs`` is only read. Every row records its provenance
+(D-164, D-172): ``pairs_build_version`` (``--pairs-build``), ``features_hash`` and
+``model_sha1``. See docs/pair-scorer-v2.md.
 """
 
 from __future__ import annotations
@@ -57,6 +59,7 @@ class Command(BaseCommand):
         b = scorer.bands
         summary = {
             "version": version, "features_version": scorer.features_version, "pairs_build": opts["pairs_build"],
+            "model_sha1": scorer.model_sha1,
             "n_scored": int(len(scores)), "n_visual": int(hv.sum()), "n_no_visual": int((~hv).sum()),
             "pi_target": scorer.pi_target, "bands": b,
             "p_quantiles": {f"q{int(q * 1000):03d}": float(np.quantile(p, q)) for q in
@@ -70,7 +73,8 @@ class Command(BaseCommand):
         say(f"p_same: mediana {summary['p_quantiles'].get('q500', float('nan')):.5f}; suma {summary['sum_p']:.1f}; "
             f"bandas nominales {summary['bands_nominal']}; con rechazo por FNR {summary['bands_fnr']}")
         if not opts["dry_run"]:
-            w = P.write_pair_scores(scores, version, scorer.features_version, progress=say)
+            w = P.write_pair_scores(scores, version, scorer.features_version, progress=say,
+                                    pairs_build_version=opts["pairs_build"], model_sha1=scorer.model_sha1)
             summary["write"] = w
             say(f"pair_scores: {w['written']:,} filas escritas ({w['deleted']:,} reemplazadas) en {w['seconds']} s")
         summary["seconds"] = round(time.perf_counter() - t0, 1)

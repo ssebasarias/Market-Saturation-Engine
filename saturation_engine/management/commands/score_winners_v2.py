@@ -83,6 +83,8 @@ class Command(BaseCommand):
                 f"{ps_info.get('n_gray_pending_with_score', 0):,}/{ps_info.get('n_gray_pending', 0):,} with p_same"
                 + (f"; {ps_info['n_rows_other_features']:,} rows of another features_version ignored"
                    if ps_info.get("n_rows_other_features") else ""))
+            if ps_info.get("provenance_warning"):
+                self.stdout.write(self.style.WARNING(f"  WARNING {ps_info['provenance_warning']}"))
         t1 = time.monotonic()
         result = score_build(data, cfg)
         t2 = time.monotonic()
