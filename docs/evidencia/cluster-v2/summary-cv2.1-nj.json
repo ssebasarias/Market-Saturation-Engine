@@ -29,6 +29,8 @@
       "price_ratio_min": 0.25,
       "price_floor": 1000.0,
       "no_visual_gray_title_min": 0.867,
+      "no_visual_gray_jaccard_min": 0.5,
+      "no_visual_gray_bge_min": 0.8,
       "accept_weight_floor": {
         "AUTO_ACCEPT": 0.88,
         "PHASH": 0.88,
@@ -65,9 +67,14 @@
       "version": "arbiter-v1",
       "text_model": "qwen3:8b",
       "vision_model": "qwen2.5vl:7b",
+      "prompt_version": "pj-v2",
       "vision": false,
       "listwise": "auto",
       "max_per_prompt": 8,
+      "listwise_num_predict": [
+        300,
+        230
+      ],
       "accept_relations": [
         "SAME",
         "VARIANT"
@@ -76,8 +83,12 @@
         "DIFFERENT_MODEL"
       ],
       "reject_min_confidence": 0.8,
+      "reject_requires_conflict": true,
       "trusted_models": [
         "qwen3:8b"
+      ],
+      "trusted_prompt_versions": [
+        "pj-v2"
       ],
       "judge_classes": [
         "a"
@@ -100,33 +111,33 @@
   },
   "bands_initial": {
     "band": {
-      "GRAY": 148679,
-      "REJECT": 541506,
+      "GRAY": 159711,
+      "REJECT": 530474,
       "ACCEPT": 11360,
       "SAME_SUPPLIER": 45261
     },
     "cross_supplier_band": {
-      "GRAY": 148679,
-      "REJECT": 541506,
+      "GRAY": 159711,
+      "REJECT": 530474,
       "ACCEPT": 11360
     },
     "reason": {
       "GRAY_VISUAL": 138787,
-      "NO_VISUAL_LOW_TITLE": 201641,
+      "NO_VISUAL_LOW_TITLE": 190609,
       "PRICE_GAP": 111380,
       "LOW_SIGNAL": 228485,
       "VISUAL_TITLE": 4585,
+      "GRAY_NO_VISUAL": 20924,
       "SAME_SUPPLIER": 45261,
       "TITLE_EXACT": 1855,
-      "GRAY_NO_VISUAL": 9892,
       "VISUAL_HIGH": 2791,
       "PHASH": 855,
       "TEXT_ONLY": 1246,
       "VISUAL_JACCARD": 28
     },
     "band_initial": {
-      "GRAY": 148679,
-      "REJECT": 541506,
+      "GRAY": 159711,
+      "REJECT": 530474,
       "ACCEPT": 11360,
       "SAME_SUPPLIER": 45261
     },
@@ -136,33 +147,33 @@
   },
   "bands_final": {
     "band": {
-      "GRAY": 148679,
-      "REJECT": 541506,
+      "GRAY": 159711,
+      "REJECT": 530474,
       "ACCEPT": 11360,
       "SAME_SUPPLIER": 45261
     },
     "cross_supplier_band": {
-      "GRAY": 148679,
-      "REJECT": 541506,
+      "GRAY": 159711,
+      "REJECT": 530474,
       "ACCEPT": 11360
     },
     "reason": {
       "GRAY_VISUAL": 138787,
-      "NO_VISUAL_LOW_TITLE": 201641,
+      "NO_VISUAL_LOW_TITLE": 190609,
       "PRICE_GAP": 111380,
       "LOW_SIGNAL": 228485,
       "VISUAL_TITLE": 4585,
+      "GRAY_NO_VISUAL": 20924,
       "SAME_SUPPLIER": 45261,
       "TITLE_EXACT": 1855,
-      "GRAY_NO_VISUAL": 9892,
       "VISUAL_HIGH": 2791,
       "PHASH": 855,
       "TEXT_ONLY": 1246,
       "VISUAL_JACCARD": 28
     },
     "band_initial": {
-      "GRAY": 148679,
-      "REJECT": 541506,
+      "GRAY": 159711,
+      "REJECT": 530474,
       "ACCEPT": 11360,
       "SAME_SUPPLIER": 45261
     },
@@ -174,10 +185,10 @@
     "n_clusters": 21470,
     "clusters_le2": 20824,
     "gray_queue": {
-      "a": 139176,
-      "b": 9503,
-      "a_gain": 138945,
-      "same_cluster": 98
+      "a": 149453,
+      "b": 10258,
+      "a_gain": 149164,
+      "same_cluster": 102
     },
     "partition": {
       "n_edges_accept": 11360,
@@ -251,8 +262,10 @@
     "coherence_mean_median": 0.912676242987315,
     "coherence_min_p10": 0.7766635656356811,
     "clusters_le2_suppliers": 20824,
-    "clusters_le2_with_pending_gray": 12573,
+    "clusters_le2_with_pending_gray": 13984,
     "n_verified": 0,
+    "clusters_with_judged_pairs": 0,
+    "clusters_without_pending_gray": 6841,
     "partition": {
       "n_edges_accept": 11360,
       "n_edges_same_supplier": 45261,
@@ -283,16 +296,16 @@
     "n_products_with_concept": 66
   },
   "timings_s": {
-    "load_catalog": 1.23,
-    "load_pairs": 7.32,
-    "bands": 0.71,
-    "first_pass": 0.92,
+    "load_catalog": 0.76,
+    "load_pairs": 4.38,
+    "bands": 0.66,
+    "first_pass": 1.04,
     "judge": 0.0,
-    "cluster": 0.91,
-    "families": 11.49,
-    "total": 22.87,
-    "persist": 26.35,
-    "command_total": 49.37
+    "cluster": 1.08,
+    "families": 8.93,
+    "total": 17.14,
+    "persist": 30.99,
+    "command_total": 48.42
   },
   "written": {
     "families": 2750,
@@ -301,7 +314,7 @@
     "pair_decisions": 746806,
     "deleted": {
       "memberships": 35303,
-      "clusters": 24220,
+      "clusters": 45690,
       "pair_decisions": 746806
     }
   },

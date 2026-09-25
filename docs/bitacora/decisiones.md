@@ -483,7 +483,7 @@ Formato: **ID · Fecha · Título** → Contexto / Opciones / Decisión / Eviden
 
 ## D-060 · 2026-09-25 · Bandas por par `BANDS_V1`: D-041 + D-109 + camino sin visual de D-040 + veto de precio ×4
 - **Contexto:** la fase 3 debe decidir 746,806 pares (701,545 entre proveedores) con señales baratas y dejar para el juez solo la zona gris.
-- **Decisión:** `fused = 0.6·visual + 0.4·título MiniLM` (sin visual: título, marcado `no_visual`). Orden: mismo proveedor → `SAME_SUPPLIER`; `price_ratio < 0.25` con `title_core` distinto → `REJECT/PRICE_GAP` (salvo que el precio menor sea < 1,000 COP, un marcador de posición, H-038); ACCEPT si `title_core` igual y visual ≥ 0.70, pHash ≤ 4 **y** visual ≥ 0.783 (D-109), visual ≥ 0.953, o visual en [0.783, 0.953) con título ≥ 0.867 o Jaccard ≥ 0.81; sin visual, ACCEPT con título ≥ 0.95 o Jaccard ≥ 0.81 (D-040); REJECT si visual < 0.783 y título < 0.95, o sin visual y título < 0.867; el resto `GRAY`. Etiquetas humanas mandan (DIFFERENT = veto). Todo en `services/clustering_v2/config.py`.
+- **Decisión:** `fused = 0.6·visual + 0.4·título MiniLM` (sin visual: título, marcado `no_visual`). Orden: mismo proveedor → `SAME_SUPPLIER`; `price_ratio < 0.25` con `title_core` distinto → `REJECT/PRICE_GAP` (salvo que el precio menor sea < 1,000 COP, un marcador de posición, H-038); ACCEPT si `title_core` igual y visual ≥ 0.70, pHash ≤ 4 **y** visual ≥ 0.783 (D-109), visual ≥ 0.953, o visual en [0.783, 0.953) con título ≥ 0.867 o Jaccard ≥ 0.81; sin visual, ACCEPT con título ≥ 0.95 o Jaccard ≥ 0.81 (D-040); REJECT si visual < 0.783 y título < 0.95, o sin visual con título < 0.867, Jaccard < 0.5 y bge-m3 < 0.80 (D-069); el resto `GRAY`. Etiquetas humanas mandan (DIFFERENT = veto). Todo en `services/clustering_v2/config.py`.
 - **Evidencia:** evidencia §1 (bandas); solo 378 de los 111,380 `PRICE_GAP` habrían sido ACCEPT por señales.
 - **Estado:** vigente.
 
@@ -513,10 +513,11 @@ Formato: **ID · Fecha · Título** → Contexto / Opciones / Decisión / Eviden
 
 ## D-066 · 2026-09-25 · Árbitro según D-015: qwen3:8b texto, solo clase a por `fused`, listwise ≤ 8, visión apagada
 - **Decisión:** primera pasada solo-ACCEPT → clases (`a` = toca un clúster con ≤ 2 proveedores); se juzga la clase `a` por `fused` descendente, agrupando hasta 8 candidatas por objetivo (`judge_listwise`, `pjl-v1`) o `judge_pair` si hay una; listwise solo si el prompt de lista es de la misma generación que el de pares. Veredicto → banda: SAME/VARIANT ⇒ ACCEPT; DIFFERENT_MODEL ≥ 0.8 ⇒ REJECT con veto; lo demás sigue GRAY. Caché: se reusan los veredictos de `pair_judgments` solo de `qwen3:8b` (gemma3:4b excluido). Escalado a visión solo con `--vision`, en una segunda fase. Si `pair_judge` no importa, el build sigue como `--no-judge`.
+- **Ajuste D-017:** la pasada usa `prompt_version = "pj-v2"` con las señales de `candidate_pairs` (`visual_cos`, `phash_min`); como no existe `pjl-v2`, se juzga par a par (las candidatas de un objetivo siguen juntas en la cola); un REJECT de `pj-v2` exige además conflicto concreto; la caché solo reusa `qwen3:8b` + `pj-v2`; `num_predict` del modo lista = 300 + 230·k (H-065).
 - **Estado:** vigente.
 
-## D-067 · 2026-09-25 · `n_suppliers_verified` = `n_suppliers` solo si el build tuvo juez y no queda ningún par gris que pueda añadir un proveedor
-- **Decisión:** en builds con juez, un clúster PRODUCT sin pares `GRAY` entre proveedores que toquen a un proveedor ajeno queda con `n_suppliers_verified = n_suppliers`; si queda alguno, `NULL`. En el build sin juez siempre `NULL`.
+## D-067 · 2026-09-25 · `n_suppliers_verified` = `n_suppliers` solo si el juez miró ≥ 1 par del clúster y no queda ninguno gris pendiente
+- **Decisión:** en builds con juez, un clúster PRODUCT tiene `n_suppliers_verified = n_suppliers` solo si el juez dio veredicto sobre al menos uno de sus pares entre proveedores y no queda ningún par `GRAY` que pueda añadirle un proveedor nuevo; si no, `NULL`. En el build sin juez siempre `NULL`. La primera versión (sin exigir veredicto) marcaba 8,252 clústeres con ≤ 2 proveedores como «verificados» solo porque sus pares eran REJECT por señales débiles: se corrigió y `cv2.1` se reconstruyó desde la caché del juez (1 clúster verificado).
 - **Estado:** vigente.
 
 ## D-068 · 2026-09-25 · Builds `cv2.1-nj` (línea base sin juez) y `cv2.1` (con juez, el que consume la fase 4)
@@ -603,3 +604,9 @@ Formato: **ID · Fecha · Título** → Contexto / Opciones / Decisión / Eviden
   - `candidate_pairs` se construye en una tabla de staging y se publica con `RENAME` en una transacción corta.
   - Los builds de clústeres v2 se registran con `status` (`BUILDING`/`COMPLETE`), y la API solo elige builds `COMPLETE`.
 - **Estado:** propuesta, para `feat/cluster-v2` y el orquestador.
+
+## D-069 · 2026-09-25 · Pares sin foto: GRAY con Jaccard ≥ 0.5 o bge-m3 ≥ 0.80; próxima cola del juez mixta — **propuesta** en su 2.ª parte
+- **Contexto:** H-069 (MiniLM subestima títulos cortos) y H-066 (con `fused` descendente el juez solo ve pares sin foto).
+- **Decisión (vigente):** un par sin visual es `GRAY` si MiniLM ≥ 0.867, Jaccard ≥ 0.5 o bge-m3 ≥ 0.80; si no, `REJECT/NO_VISUAL_LOW_TITLE` (`BANDS_V1.no_visual_gray_*`).
+- **Propuesta (decide el orquestador):** repartir el presupuesto del juez entre pares sin foto (texto) y pares con foto dudosa (visual en [0.85, 0.953) con título medio), p. ej. 50/50, o priorizar por una P(mismo) calibrada en vez de `fused`; y usar el nivel FAMILY y los pares GRAY pendientes (`pair_decisions`) como cota superior de proveedores en la fase 4.
+- **Estado:** vigente / propuesta.
