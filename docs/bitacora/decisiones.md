@@ -478,3 +478,9 @@ Formato: **ID · Fecha · Título** → Contexto / Opciones / Decisión / Eviden
 - Los tests de concepto crean `test_mse_dev_concept`, con sufijo propio, para no chocar con sesiones pytest de otras ramas, que destruyen `test_mse_dev` al empezar.
 - `pytest.ini`, `tests/__init__.py` y `tests/conftest.py` son byte a byte los de `feat/data-hygiene` (726ac7e), para fusionar sin conflictos.
 - **Estado:** vigente.
+
+## D-016 · 2026-09-25 · Presupuesto de GPU de la noche: verificación de ganadores antes que cobertura de concepto
+- **Contexto:** la GPU (una RTX 4060 con Ollama) es el cuello de botella. Concepto v2 completo cuesta ≈15 h con qwen3:8b (H-05x); el juez cuesta ≈3.7 GPU·h por 1,000 pares (H-09x). Ambos son secuenciales en la misma GPU y los cambios de modelo bloquean.
+- **Decisión:** orden de uso de la GPU: (1) medición de `pj-v2` (≤40 min); (2) juez de zona gris solo sobre pares que tocan clústeres con ≤2 proveedores (≤45 min, D-015); (3) extracción de concepto con `qwen3:8b` priorizada por `--ids-file` = productos de clústeres candidatos a ganador (hasta agotar la ventana antes de que despierte el dueño); (4) canonicalización y propagación kNN. La cobertura total de concepto queda como tarea de día (puede correr en background con `--max-minutes` en ventanas sucesivas; el comando reanuda solo).
+- **Consecuencia:** el nivel FAMILY de los clústeres sin concepto se forma por corte laxo de similitud de título (D-013/fase 3), y se refinará cuando el concepto cubra el catálogo.
+- **Estado:** vigente.
