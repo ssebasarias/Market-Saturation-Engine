@@ -21,8 +21,7 @@ import unicodedata
 DOMINIOS: list[tuple[str, str, str]] = [
     ("salud_bienestar", "Salud y bienestar",
      "alivio de dolor y cólicos, terapia de calor o frío, masajeadores, ortopedia, "
-     "cuidado médico, relajación, ansiedad y sueño (incluye peluches relajantes, antiestrés "
-     "o que respiran)"),
+     "cuidado médico, relajación, ansiedad y sueño"),
     ("belleza_cuidado_personal", "Belleza y cuidado personal",
      "cabello (secadores, planchas, cepillos secadores), maquillaje, cuidado de la piel, "
      "uñas, depilación, afeitado, perfumes, higiene personal"),

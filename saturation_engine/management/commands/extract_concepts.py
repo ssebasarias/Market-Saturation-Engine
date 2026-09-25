@@ -6,9 +6,9 @@ with the longest description); its answer is stored as ``source=LLM`` for the
 representative and copied as ``source=PROPAGATED_TITLE`` to the other members.
 
 Resumable and idempotent:
-* ``--only-missing`` skips products that already have a card; a group whose
-  missing members have a sibling with a good card is completed *without* an LLM
-  call.
+* ``--only-missing`` skips products that already have an LLM or title-propagated
+  card (kNN-propagated cards are upgraded by the LLM); a group whose missing
+  members have a sibling with a good card is completed *without* an LLM call.
 * Failures are stored (``dominio_uso=no_clasificado`` + reason in ``raw_json``)
   so they never block the queue; ``--retry-failed`` re-processes them.
 * ``--max-minutes`` stops cleanly between batches; ``--limit`` caps LLM groups.
@@ -225,6 +225,8 @@ class Command(BaseCommand):
         def is_done(pid: int) -> bool:
             if pid not in existing:
                 return False
+            if existing[pid][1] == ProductConcept.Source.PROPAGATED_KNN:
+                return False  # an LLM card always supersedes a kNN guess
             return not (opts["retry_failed"] and existing[pid][0] == DOMINIO_FALLBACK)
 
         def is_good(pid: int) -> bool:

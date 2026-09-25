@@ -47,7 +47,7 @@ from saturation_engine.services.concept_taxonomy import (
 )
 from saturation_engine.services.concept_text import format_variations, product_categories, strip_html
 
-PROMPT_VERSION = "concept-v2.3"
+PROMPT_VERSION = "concept-v2.4"
 DEFAULT_MODEL = "qwen3:8b"
 DEFAULT_TIMEOUT_S = 180
 DEFAULT_NUM_PREDICT = 250
@@ -182,7 +182,7 @@ Campos (claves cortas):
 - motivo: solo cuando vendible = false: por qué no es un producto.
 
 Reglas:
-1. La FUNCIÓN separa conceptos: un peluche térmico para cólicos (salud_bienestar) no es un peluche de juguete (juguetes_juegos), ni un juguete de peluche para perro (mascotas), ni una mochila de peluche (bolsos_accesorios_moda). La FORMA no es el usuario: un "peluche de perro" (con forma de perro, para abrazar) es un juguete; solo es mascotas si es PARA el animal ("para perro", "para mascotas", "que tu perro muerda").
+1. La FUNCIÓN separa conceptos: un peluche térmico para cólicos (salud_bienestar) no es un peluche de juguete (juguetes_juegos), ni un juguete de peluche para perro (mascotas), ni una mochila de peluche (bolsos_accesorios_moda).
 2. Las VARIANTES no separan conceptos: un oso, un conejo y una jirafa de peluche para jugar son el mismo concepto "peluche de juguete"; una camiseta negra talla M y una blanca talla L son "camiseta básica". Personajes con licencia (Stitch, Labubu, Baby Yoda, Mickey) y formas (oso, astronauta, unicornio) van en variante.personaje, nunca en el concepto.
 3. En el concepto conserva solo lo que cambia para qué se compra: térmico, que respira, antiestrés, recargable, para perro, para cólicos, inalámbrico.
 4. Usa título, categorías, descripción y variantes. Si se contradicen, manda el título. Las categorías del marketplace son ruidosas: úsalas solo como pista. Ignora en la descripción los textos de garantía, envío, stock o políticas: no dicen qué es el producto.
@@ -249,6 +249,13 @@ FEW_SHOT_EXAMPLES: list[FewShot] = [
                      ""),
         _ans("peluche", "juguete suave para jugar y abrazar", "ninos", "juguetes_juegos",
              "peluche de juguete", talla="30 cm", personaje="jirafa"),
+    ),
+    FewShot(
+        ProductInput(0, "Peluche Gigante Gato Dormilón 1 m", 120000, ["Jugueteria", "Piñateria"],
+                     "Peluche gigante y suave con forma de gato, ideal para regalar y decorar la "
+                     "habitación.", ""),
+        _ans("peluche", "juguete suave para abrazar y regalar", "general", "juguetes_juegos",
+             "peluche de juguete", talla="1 m", personaje="gato"),
     ),
     FewShot(
         ProductInput(0, "Juguete Peluche Hueso Con Chillón Para Perro", 15000, ["Mascotas"],

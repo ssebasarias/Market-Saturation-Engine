@@ -153,6 +153,16 @@ def test_extract_limit_order_and_only_missing_resume(fake_llm):
     assert c4.source == "PROPAGATED_TITLE" and c4.concepto == "peluche de juguete"
 
 
+def test_extract_only_missing_upgrades_knn_cards(fake_llm):
+    _mk(1, "Peluche Oso")
+    ProductConcept.objects.create(product_id=1, dominio_uso="juguetes_juegos", concepto="x",
+                                  source="PROPAGATED_KNN")
+    _run("extract_concepts", "--only-missing")
+    assert fake_llm["ex"].seen == ["Peluche Oso"]
+    card = ProductConcept.objects.get(product_id=1)
+    assert card.source == "LLM" and card.concepto == "peluche de juguete"
+
+
 def test_extract_failures_are_stored_and_retryable(fake_llm):
     _mk(1, "Cosa rara")
     fake_llm["fail"] = {"Cosa rara"}
