@@ -226,6 +226,8 @@ class OverviewV2Tests(V2Base):
         assert d["tiers"]["LOW"] == 1 and d["tiers"]["UNIQUE"] == 1 and d["tiers"]["MEDIUM"] == 1
         assert d["winners"]["by_status"] == {"UNVERIFIED": 0, "PENDING": 1, "VERIFIED": 1, "REJECTED": 1}
         assert d["winners"]["candidates"] == 2
+        # H-151: a winner is a candidate; the F9 row (REJECTED) is a scored cluster, not a winner
+        assert d["winners"]["candidates_by_status"] == {"UNVERIFIED": 0, "PENDING": 1, "VERIFIED": 1, "REJECTED": 0}
         assert d["products"]["total"] == 8 and d["products"]["sellable"] == 8
         assert d["suppliers"]["with_sellable"] == 6
 
@@ -313,6 +315,29 @@ class WinnersV2Tests(V2Base):
         assert self.ids("/api/v2/winners/?min_p=0.8") == [self.c_fountain.pk]
         assert self.ids("/api/v2/winners/?candidate=1") == [self.c_brush.pk, self.c_fountain.pk]
         assert self.ids("/api/v2/winners/?build=demo") == [self.demo.pk]
+
+    def test_search_is_word_order_insensitive(self):
+        # H-154: every word must match, in any order (it used to be one icontains on the phrase)
+        assert self.ids("/api/v2/winners/?q=vapor%20cepillo") == [self.c_brush.pk]
+        assert self.ids("/api/v2/winners/?q=cepillo%20vapor") == [self.c_brush.pk]
+        assert self.ids("/api/v2/winners/?q=mascotas%20vapor%20cepillo") == [self.c_brush.pk]
+        assert self.ids("/api/v2/winners/?q=f9%20AUDIFONOS") == [self.c_f9.pk]  # folded title_core per word
+        assert self.ids("/api/v2/winners/?q=cepillo%20audifonos") == []
+
+    def test_verified_suppliers_fall_back_to_the_verification_log(self):
+        # H-154: ClusterV2.n_suppliers_verified is NULL in almost every cluster of cv2.1
+        WinnerV2.objects.filter(pk=self.w_brush.pk).update(verification_log=[
+            {"step": "recount", "n_suppliers": 2},
+            {"step": "result", "status": "VERIFIED", "n_suppliers_verified": 2},
+        ])
+        WinnerV2.objects.filter(pk=self.w_fountain.pk).update(verification_log=[{"step": "result", "status": "PENDING"}])
+        cards = {c["cluster_id"]: c for c in self.client.get("/api/v2/winners/").json()["results"]}
+        assert cards[self.c_brush.pk]["n_suppliers_verified"] == 2
+        assert cards[self.c_fountain.pk]["n_suppliers_verified"] is None
+        d = self.client.get(f"/api/v2/clusters/{self.c_brush.pk}/").json()
+        assert d["n_suppliers_verified"] == 2 and d["winner_detail"]["verification_status"] == "VERIFIED"
+        ClusterV2.objects.filter(pk=self.c_brush.pk).update(n_suppliers_verified=3)  # the clusterizer's value wins
+        assert self.client.get(f"/api/v2/clusters/{self.c_brush.pk}/").json()["n_suppliers_verified"] == 3
 
     def test_ordering(self):
         assert self.ids("/api/v2/winners/?ordering=p_low") == [self.c_fountain.pk, self.c_brush.pk, self.c_f9.pk]
@@ -428,6 +453,28 @@ class FamiliesV2Tests(V2Base):
         d = self.client.get("/api/v2/families/?ordering=title").json()
         assert [f["canonical_title"] for f in d["results"]] == ["Accesorios para mascotas", "Audífonos"]
         assert self.client.get("/api/v2/families/?ordering=nope").status_code == 400
+
+    def test_search_words_in_any_order(self):
+        ids = lambda q: [f["cluster_id"] for f in self.client.get(f"/api/v2/families/?q={q}").json()["results"]]
+        assert ids("agua%20fuente") == ids("fuente%20agua") == [self.fam_pets.pk]
+        assert ids("f9%20audifonos") == [self.fam_audio.pk]
+        assert ids("fuente%20audifonos") == []
+
+    def test_candidates_first_and_winners_ordering_counts_candidates(self):
+        # H-151: a family whose only scored child is not a candidate has 0 winners
+        extra = mk_product(30, self.s[0], "Fuente grande", "fuente grande")
+        fam = mk_cluster(ClusterV2.LEVEL_FAMILY, "Fuentes", [extra])
+        c = mk_cluster(ClusterV2.LEVEL_PRODUCT, "Fuente grande", [extra], parent=fam)
+        mk_winner(c, "PENDING", 0.2, 0.9, None, candidate=False)
+        d = self.client.get("/api/v2/families/?ordering=winners").json()
+        assert [f["cluster_id"] for f in d["results"]][0] == self.fam_pets.pk
+        by_id = {f["cluster_id"]: f for f in d["results"]}
+        assert by_id[fam.pk]["winners_inside"] == 1 and by_id[fam.pk]["candidates_inside"] == 0
+        # inside a family, candidates come first by rank even when a non-candidate scores higher
+        WinnerV2.objects.filter(pk=self.w_brush.pk).update(rank=2, winner_score=0.1)
+        WinnerV2.objects.filter(pk=self.w_fountain.pk).update(rank=1)
+        pets = next(f for f in self.client.get("/api/v2/families/").json()["results"] if f["cluster_id"] == self.fam_pets.pk)
+        assert [k["cluster_id"] for k in pets["children"]] == [self.c_fountain.pk, self.c_brush.pk]
 
 
 # ── review ────────────────────────────────────────────────────────────────────

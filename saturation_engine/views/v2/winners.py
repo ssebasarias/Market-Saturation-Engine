@@ -16,6 +16,7 @@ from .common import (
     concept_keys_matching,
     fold,
     resolve_build,
+    search_words,
     split_param,
     tier_supplier_range,
 )
@@ -82,13 +83,17 @@ class WinnersV2View(APIView):
 
         q = (params.get("q") or "").strip()
         if q:
-            folded = fold(q)
-            text_q = (
-                Q(cluster__canonical_title__icontains=q)
-                | Q(cluster__concept_key__icontains=folded)
-                | Q(cluster__representative_product__title_core__icontains=folded)
-                | Q(cluster__representative_product__title__icontains=q)
-            )
+            # Every word must match (in any order) the title, the concept key or the
+            # representative listing: "astronauta proyector" == "proyector astronauta" (H-154).
+            text_q = Q()
+            for word in search_words(q):
+                folded = fold(word)
+                text_q &= (
+                    Q(cluster__canonical_title__icontains=word)
+                    | Q(cluster__concept_key__icontains=folded)
+                    | Q(cluster__representative_product__title_core__icontains=folded)
+                    | Q(cluster__representative_product__title__icontains=word)
+                )
             keys = concept_keys_matching(ot, q)
             if keys:
                 text_q |= Q(cluster__concept_key__in=keys)

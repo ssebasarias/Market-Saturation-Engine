@@ -88,6 +88,19 @@ def fold(text: str | None) -> str:
     return "".join(ch for ch in norm if not unicodedata.combining(ch)).lower().strip()
 
 
+#: At most this many words of ``?q=`` are ANDed (a pasted paragraph must not build a huge query).
+MAX_SEARCH_WORDS = 8
+
+
+def search_words(q: str | None) -> list[str]:
+    """Words of a search box, in order, without duplicates (H-154: the order must not matter)."""
+    out: list[str] = []
+    for w in (q or "").split():
+        if w and w.lower() not in (x.lower() for x in out):
+            out.append(w)
+    return out[:MAX_SEARCH_WORDS]
+
+
 def to_float(value) -> float | None:
     if value is None:
         return None

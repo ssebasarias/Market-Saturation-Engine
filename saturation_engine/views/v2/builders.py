@@ -46,6 +46,29 @@ class V2Pagination(PageNumberPagination):
         )
 
 
+def verified_suppliers(w: WinnerV2 | None) -> int | None:
+    """``n_suppliers_verified`` of the last ``result`` step of the verification log.
+
+    ``score_winners_v2`` writes it for VERIFIED and REJECTED clusters; the clusterizer's
+    ``ClusterV2.n_suppliers_verified`` is NULL in almost every cluster (H-154).
+    """
+    log = w.verification_log if w is not None else None
+    if not isinstance(log, list):
+        return None
+    for e in reversed(log):
+        if isinstance(e, dict) and e.get("step") == "result":
+            v = e.get("n_suppliers_verified")
+            try:
+                return None if v is None else int(v)
+            except (TypeError, ValueError):
+                return None
+    return None
+
+
+def _n_verified(c: ClusterV2, w: WinnerV2 | None) -> int | None:
+    return c.n_suppliers_verified if c.n_suppliers_verified is not None else verified_suppliers(w)
+
+
 def winner_mini(w: WinnerV2 | None) -> dict | None:
     if w is None:
         return None
@@ -104,7 +127,7 @@ def cluster_summaries(
                 "image": image,
                 "n_listings": c.n_listings or 0,
                 "n_suppliers": c.n_suppliers or 0,
-                "n_suppliers_verified": c.n_suppliers_verified,
+                "n_suppliers_verified": _n_verified(c, wins.get(c.cluster_id)),
                 "competition_tier": tier_for(c),
                 "price_min": to_float(c.price_min),
                 "price_median": to_float(c.price_median),
@@ -141,7 +164,7 @@ def winner_cards(winners: Sequence[WinnerV2], ot: OptionalTables) -> list[dict]:
                 "canonical_title": c.canonical_title,
                 "image": s["image"],
                 "n_suppliers": w.n_suppliers,
-                "n_suppliers_verified": c.n_suppliers_verified,
+                "n_suppliers_verified": _n_verified(c, w),
                 "competition_tier": s["competition_tier"],
                 "p_low_saturation": w.p_low_saturation,
                 "s_upper90": w.s_upper90,
