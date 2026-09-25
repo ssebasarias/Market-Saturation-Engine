@@ -652,7 +652,7 @@ def test_migration_0014_backfills_origin_from_notes_prefix():
     """H-123: labels saved before the API filled PairLabel.origin get it from their notes prefix."""
     import importlib
 
-    mig = importlib.import_module("saturation_engine.migrations.0014_review_backfill_label_origin")
+    mig = importlib.import_module("saturation_engine.migrations.0016_review_backfill_label_origin")
     old = PairLabel.objects.create(pid_a=1, pid_b=2, label="SAME", labeled_by="a",
                                    notes="[origen=candidate_pairs:gray] misma foto")
     kept = PairLabel.objects.create(pid_a=1, pid_b=3, label="SAME", labeled_by="a",
