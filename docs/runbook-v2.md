@@ -94,23 +94,24 @@ se desarrolló sobre `mse_dev` con los 25,958 productos de DropTools.
 | 3 | `py manage.py embed_titles` | MiniLM 77.1 s (CPU) + bge-m3 828.4 s (GPU compartida, 29.9 textos/s) | [recuperación §0](evidencia/2026-09-25-retrieval-v2.md), H-100 |
 | 4 | `py manage.py build_candidate_pairs --rebuild` | 71.6 s (59 s de cálculo + 12.6 s de `COPY`), 746,806 pares | [recuperación §0](evidencia/2026-09-25-retrieval-v2.md) |
 | 5 | `py manage.py enrich_candidate_pairs --visual-max-img --phash` | 42 s | [recuperación §0](evidencia/2026-09-25-retrieval-v2.md) |
-| 6 | `py manage.py extract_concepts --only-missing --model qwen3:8b --ids-file <candidatos.txt> --max-minutes 60 --unload-others` | 1,645 productos/h con la GPU dedicada; los 24,924 grupos completos ≈ 15.1 h | H-052, H-058 |
-| 7 | `py manage.py canonicalize_concepts` y `py manage.py propagate_concepts` | sin medición a escala (la muestra fue de 60 productos) | [concepto §8–§9](evidencia/2026-09-24-concept-v2.md) |
-| 8 | `py manage.py build_clusters_v2 --build cv2.1-nj --no-judge` | ver [evidencia de clustering](evidencia/2026-09-25-cluster-v2.md) | [cluster-v2.md](cluster-v2.md) §7 |
-| 9 | `py manage.py build_clusters_v2 --build cv2.1 --judge-budget-minutes 45` | presupuesto de juez de 45 min (D-015) | [cluster-v2.md](cluster-v2.md) §7 |
-| 10 | `py manage.py score_winners_v2 --build cv2.1` | ver [evidencia de ganadores](evidencia/2026-09-25-winners-v2.md) | [winners-v2.md](winners-v2.md) §8 |
-| 11 | `py scripts/winners_report.py --build cv2.1 --out docs/evidencia/AAAA-MM-DD-winners-v2.md --compare-build cv2.1-nj --queue-out docs/evidencia/winners-v2/cola-juez-cv2.1.csv` | ver la evidencia de ganadores | [winners-v2.md](winners-v2.md) §8 |
+| 6 | `py manage.py build_clusters_v2 --build cv2.1-nj --no-judge` | ver [evidencia de clustering](evidencia/2026-09-25-cluster-v2.md) | [cluster-v2.md](cluster-v2.md) §7 |
+| 7 | `py manage.py build_clusters_v2 --build cv2.1 --judge-budget-minutes 45` | presupuesto de juez de 45 min (D-015) | [cluster-v2.md](cluster-v2.md) §7 |
+| 8 | `py manage.py score_winners_v2 --build cv2.1` | ver [evidencia de ganadores](evidencia/2026-09-25-winners-v2.md) | [winners-v2.md](winners-v2.md) §8 |
+| 9 | `py scripts/winners_report.py --build cv2.1 --out docs/evidencia/AAAA-MM-DD-winners-v2.md --compare-build cv2.1-nj --queue-out docs/evidencia/winners-v2/cola-juez-cv2.1.csv` | ver la evidencia de ganadores | [winners-v2.md](winners-v2.md) §8 |
+| 10 | `py manage.py extract_concepts --only-missing --model qwen3:8b --ids-file <candidatos.txt> --max-minutes 60 --unload-others` (opcional) | 1,645 productos/h con la GPU dedicada; los 24,924 grupos completos ≈ 15.1 h | H-052, H-058 |
+| 11 | `py manage.py canonicalize_concepts` y `py manage.py propagate_concepts` (opcional) | sin medición a escala (la muestra fue de 60 productos) | [concepto §8–§9](evidencia/2026-09-24-concept-v2.md) |
 
 Notas:
 
 - **Pasos 1–5 sin GPU** salvo bge-m3 (paso 3). Si Ollama no responde, `embed_titles` deja MiniLM escrito y se
   completa después con `embed_titles --only-missing` (D-108).
-- **Paso 6** es opcional para tener ganadores: sin conceptos, el nivel FAMILY se forma por similitud de título
-  (D-016). El `--ids-file` con los productos de clústeres candidatos a ganador da prioridad a lo que importa.
-  Si se quiere que las familias usen los conceptos nuevos, repita los pasos 8–10 con un `--build` nuevo.
-- **Pasos 8–9**: el build sin juez (`-nj`) es la línea base barata; el build con juez usa `qwen3:8b` y `pj-v2`
+- **Pasos 6–7**: el build sin juez (`-nj`) es la línea base barata; el build con juez usa `qwen3:8b` y `pj-v2`
   solo en pares grises que tocan clústeres con ≤ 2 proveedores (D-015, D-017). Libere la GPU antes (§6).
-- **Paso 10** necesita clústeres PRODUCT del build y lee `pair_decisions` del mismo build.
+- **Paso 8** necesita clústeres PRODUCT del build y lee `pair_decisions` del mismo build.
+- **Pasos 10–11** no hacen falta para tener ganadores: sin conceptos, el nivel FAMILY se forma por similitud de
+  título (D-016). Van después porque el `--ids-file` (un `product_id` por línea) se arma con los productos de los
+  clústeres candidatos del paso 8, que es lo que D-016 prioriza. Para que las familias usen los conceptos nuevos,
+  repita los pasos 6–9 con un `--build` nuevo.
 - Cada `--build` es independiente: puede tener `cv2.1-nj` y `cv2.1` a la vez y compararlos. `--rebuild` borra
   solo las filas de ese build (nunca `demo`).
 
@@ -261,7 +262,7 @@ py manage.py score_winners_v2 --build cv2.1 --rebuild
 | `compute_image_hashes` reporta `http_403` | la clave ya no existe en S3 (1,544 imágenes) o tiene `#`/`%` sin codificar | las primeras no tienen arreglo; las segundas ya se codifican (`resolve_image_url`) | H-080, H-081 |
 | El POST de etiquetas devuelve 403 con sesión de Django | faltaba `X-CSRFToken` / origen de Vite no confiable | corregido; si sirve la UI desde otro origen, añádalo a `CSRF_TRUSTED_ORIGINS` | H-134, D-122 |
 | El POST de etiquetas devuelve 415 | se envió un formulario en vez de JSON | enviar `Content-Type: application/json` | H-122 |
-| La UI muestra el build `demo` | no hay otro build de clústeres | correr los pasos 8–10 de §2.3 o pasar `?build=` | D-111, D-119 |
+| La UI muestra el build `demo` | no hay otro build de clústeres | correr los pasos 6–8 de §2.3 o pasar `?build=` | D-111, D-119 |
 | La cola de revisión o el resumen tardan o se bloquean | un `build_candidate_pairs --rebuild` en curso (TRUNCATE + COPY) | esperar a que termine; no abrir la UI durante builds | H-135 |
 | `build_candidate_pairs` se queda sin memoria | kNN en bloques demasiado grandes | `--chunk 1024` (≈ 100 MB por bloque) | [recuperación §0](evidencia/2026-09-25-retrieval-v2.md) |
 | `curl http://localhost:8011/...` tarda ~0.2 s de más | resolución IPv6→IPv4 en Windows | usar `127.0.0.1` | [UI §3](evidencia/2026-09-25-ui-v2.md) |
