@@ -115,7 +115,7 @@ REASON_LABELS = {
     REASON_PHOTO: "sin foto válida",
 }
 
-PHOTO_OK = "ok"            # a listing has a visual embedding or a hash computed from a downloaded image
+PHOTO_OK = "ok"            # a listing has an image hash OK today, or a visual embedding and no failed download
 PHOTO_UNCHECKED = "unchecked"  # a resolvable URL, never downloaded by the pipeline
 PHOTO_BROKEN = "broken"    # every downloaded image of every listing failed (DOWNLOAD_ERROR / DECODE_ERROR)
 PHOTO_NONE = "none"        # no URL at all
@@ -173,8 +173,8 @@ class Listing:
     stock: float
     n_photos: int  # product_images rows (≥ 1 when only the main URL is known)
     image_url: str | None  # resolved main photo (image_urls.resolve_image_url, H-216 / D-184)
-    photo_ok: bool  # visual embedding or at least one image hash OK
-    photo_failed: bool  # every hashed image of the listing failed
+    photo_ok: bool  # an image hash OK today, or a visual embedding and no failed download
+    photo_failed: bool  # every hashed image of the listing failed (even with an old visual embedding)
     supplier_verified: bool
     supplier_plan: str | None
     title: str | None = None
@@ -512,6 +512,10 @@ def load_value_features(build: str, cluster_ids: Sequence[int] | None = None, cf
               "COUNT(*) FILTER (WHERE status <> 'OK') AS bad FROM image_hashes GROUP BY product_id) h "
               "ON h.product_id = p.product_id" if has_ih else "")
     hash_cols = "COALESCE(h.ok, 0), COALESCE(h.bad, 0)" if has_ih else "0, 0"
+    # a photo that downloaded today (hash OK), the main one first: shown instead of a main URL that may be gone
+    ok_url = ("(SELECT i.url FROM product_images i JOIN image_hashes hh ON hh.image_id = i.id "
+              "WHERE i.product_id = p.product_id AND hh.status = 'OK' ORDER BY i.is_main DESC, i.position LIMIT 1)"
+              if has_ih else "NULL")
     rows = _rows(
         f"""SELECT m.cluster_id, p.product_id, p.supplier_id, p.is_active, p.listing_kind, p.sale_price,
                    p.suggested_price, p.product_type,
@@ -519,7 +523,7 @@ def load_value_features(build: str, cluster_ids: Sequence[int] | None = None, cf
                         THEN jsonb_array_length(p.raw_data->'variations') ELSE 0 END,
                    {_STOCK_SQL},
                    COALESCE(pi.n, 0), p.url_image_s3, p.raw_data->'gallery', {visual}, {hash_cols},
-                   COALESCE(s.user_verified, FALSE), s.plan_name, p.title, p.hygiene_version
+                   COALESCE(s.user_verified, FALSE), s.plan_name, p.title, p.hygiene_version, {ok_url}
             FROM cluster_membership_v2 m
             JOIN clusters_v2 c ON c.cluster_id = m.cluster_id
             JOIN products p ON p.product_id = m.product_id
@@ -532,17 +536,19 @@ def load_value_features(build: str, cluster_ids: Sequence[int] | None = None, cf
         params,
     )
     for (cid, pid, sup, active, kind, sale, sugg, ptype, nvar, stock, nimg, url, gallery, vis, h_ok, h_bad,
-         verified, plan, ptitle, hyg) in rows:
+         verified, plan, ptitle, hyg, good_url) in rows:
         f = feats.get(int(cid))
         if f is None:
             continue
-        image = _main_url(url, gallery)
+        image = resolve_image_url(good_url) if good_url else _main_url(url, gallery)
         f.listings.append(Listing(
             product_id=int(pid), supplier_id=None if sup is None else int(sup), is_active=bool(active),
             listing_kind=kind, sale_price=_f(sale), suggested_price=_f(sugg), product_type=ptype,
             n_variations=int(nvar or 0), stock=float(stock or 0), n_photos=max(int(nimg or 0), 1 if image else 0),
-            image_url=image, photo_ok=bool(vis) or int(h_ok or 0) > 0,
-            photo_failed=int(h_ok or 0) == 0 and int(h_bad or 0) > 0 and not bool(vis),
+            # today's downloads (image_hashes) outrank an old visual embedding: 2 of the first 100 deliverables of
+            # cv2.3 had an embedding but http_403 on every image (H-266)
+            image_url=image, photo_ok=int(h_ok or 0) > 0 or (bool(vis) and int(h_bad or 0) == 0),
+            photo_failed=int(h_ok or 0) == 0 and int(h_bad or 0) > 0,
             supplier_verified=bool(verified), supplier_plan=plan, title=ptitle,
             identity=si.identity_of(group_of, sup), hygiene_version=hyg))
     for f in feats.values():

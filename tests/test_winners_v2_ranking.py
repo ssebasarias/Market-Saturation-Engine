@@ -252,6 +252,26 @@ def test_load_value_features_from_the_database(build):
     assert fs[build["F"].cluster_id].n_accounts == 3
 
 
+def test_photo_evidence_of_today_beats_an_old_embedding(build):
+    from saturation_engine.models import ImageHash, ProductEmbedding
+
+    # A: the main photo fails today but a gallery image downloads -> ok, and that image is the one shown
+    imgs = list(ProductImage.objects.filter(product_id=101).order_by("position"))
+    ImageHash.objects.create(image=imgs[0], product_id=101, status="DOWNLOAD_ERROR", error="http_403")
+    ImageHash.objects.create(image=imgs[2], product_id=101, status="OK", phash="0123456789abcdef", bytes=10)
+    # D: an old visual embedding, but every image fails today -> broken (H-266)
+    ProductEmbedding.objects.create(product_id=104, embedding_visual=[0.0] * 1151 + [1.0])
+    img = ProductImage.objects.create(product_id=104, url="colombia/products/104/x (3).png", position=0, is_main=True)
+    ImageHash.objects.create(image=img, product_id=104, status="DOWNLOAD_ERROR", error="http_403")
+    # C: an embedding and no failed download -> ok
+    ProductEmbedding.objects.create(product_id=103, embedding_visual=[0.0] * 1151 + [1.0])
+    fs = rk.load_value_features(BUILD, cfg=CFG)
+    a, c, d = (fs[build[k].cluster_id] for k in "ACD")
+    assert a.photo_status == rk.PHOTO_OK and a.image_url.endswith("/colombia/products/101/2.jpg")
+    assert d.photo_status == rk.PHOTO_BROKEN and rk.REASON_PHOTO in rk.value_gate(d, CFG)
+    assert c.photo_status == rk.PHOTO_OK
+
+
 def test_command_ranking_v2_writes_the_new_columns(build):
     _score(ranking="ranking-v2")
     w = {x.cluster_id: x for x in WinnerV2.objects.filter(build_version=BUILD)}
