@@ -1,0 +1,98 @@
+{
+  "type": "object",
+  "properties": {
+    "tipo": {
+      "type": "string"
+    },
+    "funcion": {
+      "type": "string"
+    },
+    "usuario": {
+      "type": "string",
+      "enum": [
+        "ninos",
+        "bebes",
+        "adultos",
+        "mujeres",
+        "hombres",
+        "mascotas",
+        "general"
+      ]
+    },
+    "dominio": {
+      "type": "string",
+      "enum": [
+        "salud_bienestar",
+        "belleza_cuidado_personal",
+        "hogar_cocina",
+        "decoracion",
+        "iluminacion",
+        "limpieza_organizacion",
+        "herramientas_ferreteria",
+        "electronica_accesorios",
+        "audio_video",
+        "celulares_accesorios",
+        "computacion_oficina",
+        "juguetes_juegos",
+        "bebes_maternidad",
+        "mascotas",
+        "deportes_fitness",
+        "ropa_calzado",
+        "bolsos_accesorios_moda",
+        "joyeria_relojes",
+        "automotriz_motos",
+        "jardin_exterior",
+        "papeleria_arte",
+        "fiestas_eventos",
+        "bienestar_sexual",
+        "alimentos_suplementos",
+        "no_producto"
+      ]
+    },
+    "concepto": {
+      "type": "string"
+    },
+    "variante": {
+      "type": "object",
+      "properties": {
+        "color": {
+          "type": "string"
+        },
+        "talla": {
+          "type": "string"
+        },
+        "personaje": {
+          "type": "string"
+        },
+        "cantidad": {
+          "type": "string"
+        },
+        "otro": {
+          "type": "string"
+        }
+      }
+    },
+    "combo": {
+      "type": "boolean"
+    },
+    "vendible": {
+      "type": "boolean"
+    },
+    "marca": {
+      "type": "string"
+    },
+    "motivo": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "tipo",
+    "funcion",
+    "usuario",
+    "dominio",
+    "concepto",
+    "variante",
+    "combo",
+    "vendible"
+  ]
+}

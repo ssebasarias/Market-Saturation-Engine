@@ -1,0 +1,42 @@
+[canonicalize] cadenas=50 conceptos=47 (fusionados=3, reducción=6.0%) nuevos=0 fichas_reenlazadas=0 fichas_con_concepto=58/60 sin_identificar=2 huérfanos=0 embed_llamadas=0 embed_s=0.0
+Top 40 conceptos:
+       5  juguetes_juegos|peluche-de-juguete
+       2  belleza_cuidado_personal|cepillo-secador-para-cabello
+       2  bolsos_accesorios_moda|mochila-de-peluche  <- mochila de peluche infantil
+       2  iluminacion|proyector-de-estrellas
+       2  juguetes_juegos|peluche-de-muneco-baby-yoda
+       2  mascotas|peluche-de-perra  <- peluche de perro
+       2  no_producto|cobro-de-envio
+       2  salud_bienestar|peluche-para-aliviar-ansiedad  <- peluche relajante para ansiedad
+       1  audio_video|audifonos
+       1  automotriz_motos|antilluvia-para-retrovisor
+       1  bebes_maternidad|sonajero-de-estimulacion
+       1  belleza_cuidado_personal|cepillo-secador-3-en-1
+       1  belleza_cuidado_personal|rizadora-para-cabello
+       1  bienestar_sexual|esposas-de-peluche
+       1  bienestar_sexual|juguete-sexual
+       1  bolsos_accesorios_moda|bolso-de-peluche
+       1  bolsos_accesorios_moda|cosmetiquera-de-peluche
+       1  decoracion|planta-artificial-de-palmas
+       1  decoracion|ramo-de-peluche-y-flor
+       1  deportes_fitness|escalera-de-entrenamiento-para-ninos
+       1  electronica_accesorios|combo-audifonos-peluche
+       1  electronica_accesorios|combo-reloj-inteligente-audifonos-inalambricos
+       1  electronica_accesorios|gafas-de-realidad-virtual
+       1  fiestas_eventos|mascara-de-peluche-para-halloween
+       1  herramientas_ferreteria|guadana-para-jardin
+       1  hogar_cocina|alfombra-de-peluche-para-cama
+       1  hogar_cocina|bascula-digital-inteligente
+       1  hogar_cocina|desgranador-de-maiz
+       1  hogar_cocina|tapete-antideslizante-para-bano
+       1  hogar_cocina|termo-de-peluche
+       1  iluminacion|proyector-de-galaxias
+       1  iluminacion|proyector-de-luz-estelar
+       1  jardin_exterior|carpa-de-juego-para-ninos
+       1  juguetes_juegos|peluche-calmante
+       1  limpieza_organizacion|sopladora-portatil-recargable
+       1  mascotas|dona-de-peluche-para-mascotas
+       1  mascotas|gorrita-para-mascota
+       1  mascotas|peluche-para-mascotas
+       1  papeleria_arte|lienzo-artistico-formato-35x40
+       1  ropa_calzado|jogger-basico

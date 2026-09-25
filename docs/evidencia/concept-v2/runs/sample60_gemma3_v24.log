@@ -1,0 +1,5 @@
+[plan] productos=60 grupos=56 ya_hechos=0 completables_sin_llm=0 grupos_llm=56 productos_llm=60 tamaños={1: 52, 2: 4}
+[gpu] modelos descargados: ['qwen2.5vl:7b']
+[warmup] modelo gemma3:4b listo en 7.2s
+[final] grupos 56/56 productos=60 ok=56 fallos=0 json_fail_1er_intento=0.0% 3276 prod/h 3058 grupos/h (1.18 s/grupo, 57.6 tok)
+METRICS {"groups_llm": 56, "groups_total": 56, "products_written": 60, "propagated_title": 4, "ok": 56, "failed": 0, "json_fail_first_attempt_rate": 0.0, "final_fail_rate": 0.0, "batch_fallbacks": 0, "transport_fail_not_stored": 0, "sin_identificar": 1, "no_producto": 3, "errors": {}, "elapsed_s": 65.9, "groups_per_h": 3057.7, "products_per_h": 3276.1, "avg_s_per_group": 1.18, "avg_eval_tokens": 57.6, "avg_compute_s_per_group": 1.135, "compute_groups_per_h": 3170.8, "stop": "completo", "model": "gemma3:4b", "batch_size": 1, "prompt_version": "concept-v2.4"}

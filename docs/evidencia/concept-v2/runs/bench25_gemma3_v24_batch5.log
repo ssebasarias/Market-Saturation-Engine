@@ -1,0 +1,4 @@
+[plan] productos=25 grupos=25 ya_hechos=0 completables_sin_llm=0 grupos_llm=25 productos_llm=25 tamaños={1: 25}
+[warmup] modelo gemma3:4b listo en 0.2s
+[final] grupos 25/25 productos=25 ok=25 fallos=0 json_fail_1er_intento=0.0% 3184 prod/h 3184 grupos/h (1.13 s/grupo, 58.4 tok)
+METRICS {"groups_llm": 25, "groups_total": 25, "products_written": 25, "propagated_title": 0, "ok": 25, "failed": 0, "json_fail_first_attempt_rate": 0.0, "final_fail_rate": 0.0, "batch_fallbacks": 0, "transport_fail_not_stored": 0, "sin_identificar": 1, "no_producto": 3, "errors": {}, "elapsed_s": 28.3, "groups_per_h": 3184.5, "products_per_h": 3184.5, "avg_s_per_group": 1.13, "avg_eval_tokens": 58.4, "avg_compute_s_per_group": 1.12, "compute_groups_per_h": 3213.1, "stop": "completo", "model": "gemma3:4b", "batch_size": 5, "prompt_version": "concept-v2.4"}

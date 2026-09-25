@@ -408,3 +408,74 @@ Tamaño máximo de clúster según el método (T12):
 ## H-099 · 2026-09-25 · [Juez] Descargas de imágenes: 74/75 disponibles; los fallos no se cachean
 - En la muestra de visión, 1 de 75 imágenes principales no se pudo descargar. El juez devuelve `UNSURE` con `error = imagen_no_disponible`, sin llamar al modelo y sin guardar en la caché.
 - Evidencia: reporte §3 (`img_fail`).
+
+## H-050 · 2026-09-25 · [Concepto v2] El extractor con JSON Schema separa por función y no falla el JSON
+- Cerca de 560 respuestas de qwen3:8b y gemma3:4b (430 con log y el resto en experimentos): **0 JSON inválidos, 0 reintentos y 0 fallos finales**, con el esquema en `format` y `think:false`. El v1 había guardado 0 fichas de 3000 (H-013, H-020).
+- qwen3:8b con el prompt `concept-v2.4`, sobre 60 productos reales (56 grupos de título):
+  - dominio correcto en 52/60 (87 %) en modo estricto y 56/60 (93 %) en modo aceptable, contra el oro del agente (que el dueño no ha validado);
+  - térmicos para cólicos → salud: 3/3; peluches para mascotas → mascotas: 2/2; bolsos de peluche → bolsos: 4/4; relajantes → salud: 4/5; envío prioritario → `no_producto`: 2/2; `COMBO W26 + AIRPODS` → `es_combo`.
+- Evidencia: `docs/evidencia/2026-09-24-concept-v2.md` §4.2 y §6.1; `docs/evidencia/concept-v2/runs/`.
+
+## H-051 · 2026-09-24 · Agrupar por título idéntico ahorra poco: 25.958 productos → 24.924 grupos
+- Con `dedup_key` (NFKC, minúsculas, sin tildes ni puntuación) quedan 24.924 grupos: 24.109 de un solo producto y 815 de varios, que suman 1.849 productos. Los más grandes: "lencería fina sensual y erótica" ×21, "envío prioritario" ×16 (ya unido con "envio"), "rompecabeza didáctico…" ×9, "vitamix" ×9.
+- Una clave agresiva (sin colores, tallas ni números) da 23.838 grupos, apenas 4 % menos, y mezcla títulos genéricos ("navidad" ×42, "perro" ×12).
+- El título de Dropi viene **truncado a 40 caracteres**: 4.029 títulos (15,5 %) miden exactamente 40 y ninguno más. 8.002 productos (30,8 %) no traen descripción y 6.778 (26 %) mencionan "garantía", casi siempre como texto de relleno.
+- Implicación: el costo real son ~24,9 k llamadas al LLM (H-058).
+- Evidencia: `docs/evidencia/concept-v2/runs/plan_full_db.log`.
+
+## H-052 · 2026-09-24 · Lo que cuesta es la generación: claves cortas y sin `null` duplican el rendimiento
+- Mismos 25 productos con gemma3:4b y la GPU sin otros clientes:
+  - v2.0 (claves largas y `null` explícitos): 129,5 tokens generados por producto; 1.252 productos/h (2,87 s).
+  - v2.1 (claves cortas, opcionales omitidas y ejemplos en JSON compacto): 57,2 tokens; **2.414 productos/h** (1,49 s), ×1,93.
+- Con v2.4 y la GPU dedicada: qwen3:8b 65,8 tokens → 1.645 productos/h (genera a 33 tokens/s); gemma3:4b 55,6 tokens → 3.216 productos/h.
+- El prompt ocupa ~3.500 tokens (sistema y 10 ejemplos). Con el prefijo en caché se evalúa en ~0,13 s.
+- Evidencia: `docs/evidencia/concept-v2/runs/promptexp_*.csv` y `bench25_*_v24_*.log`.
+
+## H-053 · 2026-09-25 · Mandar 5 productos por prompt no acelera con la GPU dedicada y empeora la consistencia
+- v2.4 con la GPU dedicada: qwen3 pasa de 1.645 a 1.688 productos/h (+2,6 %) y gemma3 de 3.216 a 3.184 (−1 %).
+- Solo rindió con contención (gemma3 v2.2: 1,17 frente a 1,44 s de GPU por producto). Cuando otro cliente intercala peticiones se pierde la caché del prefijo, y el lote reparte la reevaluación del prompt entre 5 productos.
+- Calidad (gemma3 v2.1): el concepto de los lotes coincidió con el del modo individual solo en 11 de 25 casos, y se cuelan personajes en el concepto ("mochila de peluche stitch", "muñeco baby yoda").
+- Evidencia: `docs/evidencia/2026-09-24-concept-v2.md` §4.3.
+
+## H-054 · 2026-09-24 · Ollama puede bloquear un cambio de modelo hasta que vence el `keep_alive` del modelo cargado
+- 23:27:26: el log de Ollama registra "model predicted to exceed available memory, evicting". qwen3:8b necesitaba 5,7 GiB con `num_ctx` 6144 y había 4,1 GiB libres con gemma3:4b cargado.
+- En los 30 minutos siguientes otro cliente (`judge_benchmark`, con gemma3) obtuvo ~60 respuestas por la vía rápida mientras la petición de qwen3 de esta rama esperaba. El precalentamiento de `extract_concepts` agotó 3 × 180 s y detuve la corrida a mano.
+- Cuando gemma3 quedó ocioso (23:57:20), la carga siguió bloqueada: cada uso renueva el `keep_alive` (30 min) y el desalojo espera a que venza. Se destrabó a las 23:59:09 con `POST /api/generate {"model":"gemma3:4b","keep_alive":0}`, y qwen3 cargó en ~5 s.
+- Implicaciones para la corrida masiva:
+  - un solo modelo en la GPU;
+  - el mismo `num_ctx` (6144) en todos los clientes (el juez ya lo alineó);
+  - descargar los demás modelos antes de empezar (`--unload-others`);
+  - un precalentamiento de 1 intento que aborte con un mensaje claro.
+- Además, con contención el reloj se multiplica ×4 a ×8 (tabla §4.2 de la evidencia).
+- Evidencia: `%LOCALAPPDATA%/Ollama/server.log` (fuera del repo); `docs/evidencia/2026-09-24-concept-v2.md` §4.4.
+
+## H-055 · 2026-09-25 · qwen3 une las variantes de peluche en un solo concepto; gemma3 no. Queda el caso forma frente a usuario
+- De 9 peluches de juguete, comparten "peluche de juguete" (con el animal en `variante.personaje`): qwen3 v2.2 **7/9**, qwen3 v2.4 5/9, gemma3 v2.2 3/9 y gemma3 v2.4 **2/9**. gemma3 escribe "peluche de oso", "peluche de gorila" o "peluche de conejo reversible". Confirma lo que research 03 vio con 5 títulos.
+- El error que queda en qwen3: "Peluche de perro con hueso 1m" y "Peluche de perra con vestido 1.40m" (peluches gigantes para personas, 110–140 mil COP) → **mascotas**. La forma se confunde con el usuario. Una frase en el prompt citando "peluche de perro" (v2.3) no lo arregló e hizo que qwen3 copiara "peluche de <animal>" en otros conceptos (7/9 → 4/9); en v2.4 se reemplazó por un ejemplo fijo ("Peluche Gigante Gato 1 m" → juguete).
+- Los nombres de concepto son sensibles al prompt. El mismo par Baby Yoda pasó de "peluche de juguete" (v2.2) a "peluche de muñeco baby yoda" (v2.3 y v2.4).
+- gemma3 marcó como `no_producto` dos productos reales: "DI Peluche Elefante Relajante", cuya descripción es solo garantía, y "Esposas Metalicas Peluche…".
+- Acuerdo qwen3/gemma3 en v2.4: dominio 76,7 % (κ 0,746); concepto con coseno ≥ 0,85: 55 %; ambos a la vez: 45 %.
+- Evidencia: `docs/evidencia/2026-09-24-concept-v2.md` §6 y §7; `docs/evidencia/concept-v2/review_sample.csv`.
+
+## H-056 · 2026-09-25 · Canonizar con coseno ≥ 0,90 fusiona poco; los sinónimos reales quedan entre 0,85 y 0,90
+- Con 50 cadenas (dominio + concepto) de la muestra salen 47 conceptos: solo 3 fusiones ("mochila de peluche infantil" → "mochila de peluche", "peluche de perro" → "peluche de perra", "peluche relajante para ansiedad" → "peluche para aliviar ansiedad"). Es idempotente: la segunda corrida da 0 nuevos y 0 reenlazados.
+- Sin fusionar entre 0,85 y 0,90 quedan sinónimos: "proyector de galaxias" y "proyector de estrellas" (0,884), "peluche relajante" y "peluche relajante para ansiedad" (0,872), "proyector de luz estelar" y "proyector de estrellas" (0,871).
+- Por debajo de 0,85 aparecen pares que no deben unirse: "bolso de peluche" y "mochila de peluche" (0,840), "almohadilla térmica" y "bolsa térmica para cólicos" (0,797).
+- Recomendación: recalibrar a ~0,87 con la corrida completa.
+- Evidencia: `docs/evidencia/concept-v2/runs/canonicalize*.log`; `docs/evidencia/2026-09-24-concept-v2.md` §8.
+
+## H-057 · 2026-09-25 · bge-m3 distingue mayúsculas: hay que normalizar el título antes de propagar
+- "ENVIO PRIORITARIO" frente a "envio prioritario": 0,871. "CEPILLO SECADOR ONE STEP" frente a "Cepillo secador one step": 0,907. Ambos quedan bajo el umbral de 0,92 aunque son el mismo texto. Con títulos en NFKC y minúsculas, los productos asignados pasaron de 7 a **18 de 66**, todos correctos al revisarlos a mano (15 con el mismo texto en otra grafía y 3 casi idénticos).
+- Un 2/3 (0,667) no pasaba `--min-agreement 0.67`; ahora el acuerdo se redondea a 2 decimales.
+- El veto funciona: "Peluche stitch" tenía como vecino más cercano "Bolso Peluche Stitch" (0,875) y quedó sin asignar.
+- Leave-one-out sobre 58 semillas diversas: cobertura 1/58. No sirve para estimar la precisión a escala; hay que repetirlo tras la corrida masiva.
+- Evidencia: `docs/evidencia/concept-v2/runs/propagate*.log`.
+
+## H-058 · 2026-09-25 · Costo de los 26k: ~15 h de GPU dedicada con qwen3:8b, ~7,8 h con gemma3:4b
+- 24.924 grupos (24.868 pendientes tras la muestra). Tasa medida con v2.4, uno por llamada y la GPU dedicada: qwen3:8b 1.645–1.674 grupos/h (≈ 15,1 h); gemma3:4b 3.216–3.276 grupos/h (≈ 7,8 h). Los lotes no cambian estas cifras (H-053).
+- Con contención (otro agente usando Ollama) el reloj se multiplica ×4 a ×8.
+- Evidencia: `docs/evidencia/2026-09-24-concept-v2.md` §5.
+
+## H-059 · 2026-09-25 · La muestra de validación también fue de ajuste
+- El prompt se ajustó (v2.2 → v2.4) mirando esos 60 productos, y dos ejemplos fijos son casi iguales a productos de la muestra ("ENVIO PRIORITARIO", "COMBO W26…"). Las cifras de §6 son optimistas.
+- Falta una muestra de control revisada por el dueño (~300–385 productos, research 03) antes de dar por buenos los porcentajes.
