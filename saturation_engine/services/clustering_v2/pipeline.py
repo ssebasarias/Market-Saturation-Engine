@@ -1,4 +1,4 @@
-"""End-to-end clustering v2 build: load -> bands -> judge -> average-linkage -> families -> persist."""
+"""End-to-end clustering v2 build: load -> bands -> judge -> scorer -> average-linkage -> families -> persist."""
 
 from __future__ import annotations
 
@@ -13,7 +13,7 @@ import numpy as np
 from . import arbiter as arb
 from . import bands as bd
 from . import data
-from .config import ARBITER_V1, BANDS_V1, CLUSTER_V1, FAMILY_V1, merged
+from .config import ARBITER_V1, BANDS_V1, CLUSTER_V1, FAMILY_V1, SCORER_V1, merged
 from .families import FamilyResult, build_families
 from .products import Graph, cluster_products, cluster_summary, describe_clusters
 
@@ -39,6 +39,7 @@ class BuildOptions:
     cluster_cfg: dict = field(default_factory=lambda: dict(CLUSTER_V1))
     family_cfg: dict = field(default_factory=lambda: dict(FAMILY_V1))
     arbiter_cfg: dict = field(default_factory=lambda: dict(ARBITER_V1))
+    scorer_cfg: dict = field(default_factory=lambda: dict(SCORER_V1))
 
     def resolved(self) -> "BuildOptions":
         self.cluster_cfg = merged(self.cluster_cfg, cut=self.cut)
@@ -192,6 +193,32 @@ def run_build(opts: BuildOptions, progress: Callable[[str], None] | None = None,
                 f"(parada: {st.stopped}/{st.vision_stopped}); cambios {dict(ch)}")
     mark("judge")
 
+    # 5b) calibrated pair scorer on what is still GRAY (D-145 / D-147): rules, human labels and
+    #     judge verdicts keep precedence; p >= accept -> ACCEPT (SCORER), p < reject -> REJECT
+    #     (no veto). p_same is recorded for every scored pair (pair_decisions.p_same).
+    scfg = opts.scorer_cfg or {}
+    scorer_info: dict = {"enabled": bool(scfg.get("enabled")), "model_version": scfg.get("model_version"),
+                         "accept": scfg.get("accept"), "reject": scfg.get("reject")}
+    if scorer_info["enabled"]:
+        p_same, sinfo = data.load_pair_scores(pt, scfg["model_version"], scfg.get("features_version"))
+        scorer_info.update(sinfo)
+        if sinfo["n_rows_other_features"]:
+            say(f"[scorer] AVISO: {sinfo['n_rows_other_features']:,} filas de pair_scores {scfg['model_version']} "
+                f"con features_version distinta de {scfg.get('features_version')!r}: ignoradas")
+        if sinfo["n_matched"]:
+            ch = bd.apply_scorer(d, p_same, scfg)
+            scorer_info["applied"] = dict(ch)
+            say(f"[scorer] {scfg['model_version']}: {sinfo['n_matched']:,} pares con p_same; grises "
+                f"{ch['gray_before']:,} -> ACCEPT {ch['accept']:,}, REJECT {ch['reject']:,}, siguen GRAY "
+                f"{ch['gray_after']:,} ({ch['gray_without_score']:,} sin puntuación)")
+        else:
+            scorer_info["applied"] = None
+            say(f"[scorer] sin filas de pair_scores para {scfg['model_version']!r} "
+                f"({'tabla ausente' if not sinfo['available'] else 'versión vacía'}); se sigue sin scorer")
+    else:
+        say("[scorer] desactivado (--no-scorer)")
+    mark("scorer")
+
     # 6) final clustering ----------------------------------------------------------------------
     part = cluster_products(cat, pt, d, g, opts.cluster_cfg)
     verified = bool(opts.use_judge)
@@ -219,15 +246,17 @@ def run_build(opts: BuildOptions, progress: Callable[[str], None] | None = None,
             "use_judge": opts.use_judge, "judge_budget_minutes": opts.judge_budget_minutes,
             "judge_max_pairs": opts.judge_max_pairs, "judge_cache_only": opts.judge_cache_only,
             "vision": opts.vision, "vision_share": opts.vision_share, "limit_products": opts.limit_products,
+            "scorer": scorer_info["enabled"], "scorer_version": scfg.get("model_version"),
         },
         "config": {"bands": opts.bands_cfg, "cluster": opts.cluster_cfg, "family": opts.family_cfg,
-                   "arbiter": opts.arbiter_cfg},
+                   "arbiter": opts.arbiter_cfg, "scorer": scfg},
         "universe": {"n_products": len(cat), "n_with_visual": int(cat.has_visual.sum()), **pinfo,
                      "n_pairs": len(pt), "n_human_labels": len(labels_h)},
         "bands_initial": bands0,
         "bands_final": bands1,
         "first_pass": first,
         "judge": judge_info,
+        "scorer": scorer_info,
         "clusters": cluster_summary(pc, cat, part),
         "families": fam.stats,
         "timings_s": marks,

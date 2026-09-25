@@ -6,7 +6,9 @@ Every candidate pair gets a fused score and one of four bands:
   the D-040 no-visual text path, a human SAME/VARIANT label or a judge SAME/VARIANT;
 * ``REJECT`` – low signals, a x4 price gap (unless ``title_core`` is equal), a human
   DIFFERENT label or a judge DIFFERENT / DIFFERENT_MODEL (the last two are *vetoes*);
-* ``GRAY``   – everything else (goes to the judge by priority);
+* ``GRAY``   – everything else (goes to the judge by priority). What is still GRAY after
+  the judge and the human labels is decided by the calibrated pair scorer when it is
+  sure (``apply_scorer``, D-145/D-147: ``SCORER_ACCEPT`` / ``SCORER_REJECT``, no veto);
 * ``SAME_SUPPLIER`` – both listings from the same supplier: never a competitor match,
   kept as a soft edge so variants can be co-clustered.
 
@@ -30,6 +32,12 @@ BANDS = (ACCEPT, REJECT, GRAY, SAME_SUPPLIER)
 # join methods (ClusterMembershipV2.JOIN_*)
 J_AUTO, J_PHASH, J_TITLE = "AUTO_ACCEPT", "PHASH", "TITLE_EXACT"
 J_JUDGE_TEXT, J_JUDGE_VISION, J_HUMAN = "JUDGE_TEXT", "JUDGE_VISION", "HUMAN"
+J_SCORER = "SCORER"  # GRAY pair accepted by the calibrated pair scorer (D-145/D-147)
+
+# what decided the final band of a pair (pair_decisions.band_source; None = still GRAY)
+SRC_RULES, SRC_HUMAN, SRC_JUDGE, SRC_SCORER = "RULES", "HUMAN", "JUDGE", "SCORER"
+R_SCORER_ACCEPT, R_SCORER_REJECT = "SCORER_ACCEPT", "SCORER_REJECT"
+SCORER_REASONS = frozenset({R_SCORER_ACCEPT, R_SCORER_REJECT})
 
 SAME_RELATIONS = frozenset({"SAME", "VARIANT"})
 DIFFERENT_RELATIONS = frozenset({"DIFFERENT", "DIFFERENT_MODEL"})
@@ -179,16 +187,23 @@ class Decisions:
     judge_mode: np.ndarray = None
     judge_cached: np.ndarray = None
     judge_prompt_version: np.ndarray = None
+    band_source: np.ndarray = None  # object: RULES | HUMAN | JUDGE | SCORER; None = GRAY (undecided)
+    p_same: np.ndarray = None  # float64: calibrated P(same product) of pair_scores (NaN = no score)
+    scorer_version: np.ndarray = None  # object: pair_scores.model_version of p_same (None = no score)
     cfg: dict = field(default_factory=dict)
 
     def __post_init__(self):
         n = len(self.band)
         for name in ("judge_priority", "judge_relation", "judge_relation_raw", "judge_model", "judge_mode",
-                     "judge_cached", "judge_prompt_version"):
+                     "judge_cached", "judge_prompt_version", "scorer_version"):
             if getattr(self, name) is None:
                 setattr(self, name, np.full(n, None, dtype=object))
-        if self.judge_confidence is None:
-            self.judge_confidence = np.full(n, np.nan)
+        if self.band_source is None:
+            self.band_source = np.full(n, None, dtype=object)
+            self.band_source[np.asarray(self.band) != GRAY] = SRC_RULES
+        for name in ("judge_confidence", "p_same"):
+            if getattr(self, name) is None:
+                setattr(self, name, np.full(n, np.nan))
 
     def __len__(self) -> int:
         return len(self.band)
@@ -305,11 +320,13 @@ def _apply_human(d: Decisions, pt: PairTable, labels: Mapping[tuple[int, int], s
             continue
         if lab in HUMAN_DIFFERENT_LABELS:
             d.band[k], d.reason[k], d.join_method[k], d.veto[k] = REJECT, "HUMAN_DIFFERENT", None, True
+            d.band_source[k] = SRC_HUMAN
         elif lab in HUMAN_SAME_LABELS:
             if d.same_supplier[k]:
                 d.band[k], d.reason[k], d.join_method[k] = SAME_SUPPLIER, "HUMAN_VARIANT", None
             else:
                 d.band[k], d.reason[k], d.join_method[k] = ACCEPT, "HUMAN_SAME", J_HUMAN
+            d.band_source[k] = SRC_HUMAN
         # UNSURE labels are ignored
 
 
@@ -381,14 +398,66 @@ def apply_verdicts(d: Decisions, verdicts: Mapping[int, JudgeOutcome],
         d.band[k], d.reason[k] = band, reason
         if band == ACCEPT:
             d.join_method[k] = J_JUDGE_VISION if v.mode == "vision" else J_JUDGE_TEXT
+            d.band_source[k] = SRC_JUDGE
             changes["accept"] += 1
         elif band == REJECT:
             d.join_method[k] = None
+            d.band_source[k] = SRC_JUDGE
             changes["reject"] += 1
         else:
             changes[reason.lower().replace("judge_", "")] += 1
     recompute_weights(d)
     return changes
+
+
+def scorer_band(p_same, accept_at: float, reject_below: float) -> np.ndarray:
+    """Band the calibrated scorer alone gives: ACCEPT if ``p >= accept_at``, REJECT if
+    ``p < reject_below``, GRAY in between and None without a score (NaN)."""
+    p = np.asarray(p_same, dtype=np.float64)
+    out = np.full(len(p), None, dtype=object)
+    has = ~np.isnan(p)
+    out[has] = GRAY
+    out[has & (np.nan_to_num(p, nan=-1.0) >= accept_at)] = ACCEPT
+    out[has & (np.nan_to_num(p, nan=2.0) < reject_below)] = REJECT
+    return out
+
+
+def apply_scorer(d: Decisions, p_same, cfg: Mapping) -> Counter:
+    """Fold the calibrated P(same product) of ``pair_scores`` into the decisions (D-145/D-147).
+
+    ``p_same`` is recorded for every pair that has a score, but only the cross-supplier pairs
+    that are still GRAY after the rules, the human labels and the judge change band (those keep
+    precedence): ``p >= cfg["accept"]`` -> ACCEPT (``SCORER_ACCEPT``, ``join_method = SCORER``,
+    weight ``max(fused, accept_weight_floor["SCORER"])``); ``p < cfg["reject"]`` -> REJECT
+    (``SCORER_REJECT``) **without veto**; the rest stays GRAY. ``band_initial`` is not touched
+    (it keeps the band of the signals), so a build can still be audited against the rules.
+    """
+    p = np.asarray(p_same, dtype=np.float64)
+    if len(p) != len(d):
+        raise ValueError(f"p_same has {len(p)} values for {len(d)} pairs")
+    accept_at, reject_below = float(cfg["accept"]), float(cfg["reject"])
+    if not reject_below < accept_at:
+        raise ValueError(f"scorer bands need reject < accept (got {reject_below} / {accept_at})")
+    has = ~np.isnan(p)
+    d.p_same = p.copy()
+    d.scorer_version = np.full(len(p), None, dtype=object)
+    d.scorer_version[has] = cfg.get("model_version")
+    gray = (d.band == GRAY) & ~d.same_supplier
+    sb = scorer_band(p, accept_at, reject_below)
+    acc = gray & (sb == ACCEPT)
+    rej = gray & (sb == REJECT)
+    d.band[acc], d.reason[acc], d.join_method[acc], d.band_source[acc] = ACCEPT, R_SCORER_ACCEPT, J_SCORER, SRC_SCORER
+    d.band[rej], d.reason[rej], d.band_source[rej] = REJECT, R_SCORER_REJECT, SRC_SCORER
+    d.join_method[rej] = None
+    recompute_weights(d)  # SCORER_REJECT is not in veto_reasons: no cannot-link
+    return Counter({
+        "gray_before": int(gray.sum()),
+        "gray_with_score": int((gray & has).sum()),
+        "accept": int(acc.sum()),
+        "reject": int(rej.sum()),
+        "gray_after": int((gray & ~acc & ~rej).sum()),
+        "gray_without_score": int((gray & ~has).sum()),
+    })
 
 
 def band_counts(d: Decisions) -> dict:
@@ -398,9 +467,12 @@ def band_counts(d: Decisions) -> dict:
         "cross_supplier_band": dict(Counter(d.band[cross].tolist())),
         "reason": dict(Counter(d.reason.tolist())),
         "band_initial": dict(Counter(d.band_initial.tolist())),
+        "band_source_cross_supplier": {("NONE" if k is None else str(k)): v
+                                       for k, v in Counter(d.band_source[cross].tolist()).items()},
         "n_pairs": int(len(d)),
         "n_cross_supplier": int(cross.sum()),
         "n_veto": int(d.veto.sum()),
+        "n_with_p_same": int((~np.isnan(d.p_same)).sum()),
     }
 
 
