@@ -29,16 +29,19 @@ evaluación») y de las relaciones del juez ([pair-judge.md](pair-judge.md)). La
 | Etiqueta | Cuándo | Equivale en el juez |
 |---|---|---|
 | `SAME` | El mismo artículo físico: mismo tipo, modelo, forma, función y capacidad. Cambian título, fotos, fondo, precio o proveedor. | `SAME` |
-| `VARIANT` | La misma línea de producto; solo cambia color, talla, estampado, personaje/animal, sabor/aroma o el número de unidades del mismo artículo (x1 frente a x2). Va al mismo clúster PRODUCT (D-013). | `VARIANT` |
-| `DIFFERENT` | Otro tipo de objeto, otra función u otro usuario, **o** el mismo tipo con otro modelo: otra referencia («T500» frente a «T800»), otra capacidad o clase de tamaño, otro mecanismo, o un combo/kit frente al artículo suelto. | `DIFFERENT` y `DIFFERENT_MODEL` |
+| `VARIANT` | La misma línea de producto; solo cambia color, talla, estampado, personaje/animal, sabor/aroma, el número de unidades del mismo artículo (x1 frente a x2) o la **cantidad de un consumible** (30 ml frente a 60 ml, 450 g frente a 1 kg de la misma fórmula). Va al mismo clúster PRODUCT (D-013). | `VARIANT` |
+| `DIFFERENT` | Otro tipo de objeto, otra función u otro usuario, **o** el mismo tipo con otro modelo: otra referencia («T500» frente a «T800»), otro **tamaño de un bien duradero que cambia el uso** (olla 3 L frente a 10 L, regleta 60 cm frente a 120 cm, zapatero de 8 frente a 10 niveles), otro mecanismo, o un combo/kit frente al artículo suelto. | `DIFFERENT` y `DIFFERENT_MODEL` |
 | `UNSURE` | La información no alcanza: foto genérica o de marcador (logo, «PRIVADO»), fotos que no dejan ver el modelo, títulos genéricos sin fotos útiles. **La duda va a UNSURE** (regla 1 del juez). | `UNSURE` |
 
 Reglas de desempate:
 
 1. **Mandan las fotos; el título confirma.** Un título distinto con la misma foto de catálogo suele ser `SAME`, salvo
    que el título diga otra capacidad, otro modelo o un combo.
-2. Una diferencia **concreta** (60 W frente a 200 W, 1 L frente a 2 L, 3 piezas frente a 1) hace `DIFFERENT`; «se ve
-   parecido» no basta para `SAME`.
+2. Una diferencia **concreta** de modelo o de uso (60 W frente a 200 W, termo de 1 L frente a 2 L, set de 3 piezas frente
+   a 1) hace `DIFFERENT`; «se ve parecido» no basta para `SAME`. La **capacidad** se decide así (D-215, igual que
+   [protocolo-anotador.md](evidencia/etiquetas-claude/protocolo-anotador.md)): cantidad de un consumible o tamaño del
+   pack (ml, g, unidades: champú 400 ml frente a 1 L, x1 frente a x3) → `VARIANT`; tamaño de un bien duradero que
+   cambia el uso (olla 3 L frente a 10 L, regleta 60 frente a 120 cm) → `DIFFERENT`.
 3. Precio muy distinto (×4 o más) es un indicio de otro modelo o de un combo, no una prueba.
 4. Las señales del lote (`visual_cos`, `title_cos`, `fused`, `band`) son contexto: **no** se etiqueta por el número.
 5. Confianza: `alta` = cualquier dropshipper diría lo mismo; `media` = hay un detalle que no se ve bien; `baja` = casi
