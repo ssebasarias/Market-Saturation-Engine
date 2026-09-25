@@ -318,3 +318,65 @@ Formato: **ID · Fecha · Título** → Contexto / Opciones / Decisión / Eviden
 - **Contexto:** H-104: aun con el filtro de imágenes genéricas, 325 de 1,338 pares entre proveedores con pHash ≤ 4 tienen `visual_cos < 0.783`, y la muestra revisada son productos distintos.
 - **Propuesta:** en la regla de aceptación de D-041, sustituir «pHash ≤ 4» por «pHash ≤ 4 y `visual_cos ≥ 0.783`». Los pares pHash ≤ 4 con visual bajo van al juez.
 - **Estado:** propuesta (decide el orquestador / fase 3).
+## D-080 · 2026-09-25 · Interfaz única del juez: `services/pair_judge.py` + caché `pair_judgments` (propuesta)
+- **Contexto:** el árbitro viejo era solo texto, tenía un prompt contradictorio, ignoraba la confianza y cacheaba los fallos (auditoría §3.4; H-010).
+- **Decisión (propuesta):** todo juicio LLM/VLM de pares pasa por `judge_pair` / `judge_listwise`, con:
+  - relación de 5 clases y `same_product = SAME|VARIANT`;
+  - prompt versionado (`pj-v1`, lista `pjl-v1`) y esquema JSON acotado;
+  - caché `pair_judgments` (pid_a < pid_b; clave única con modo, modelo y versión; hash de entrada para invalidar);
+  - fallos (JSON inválido, imagen ausente) nunca cacheados; errores de infraestructura como excepción, nunca como «no match».
+- **Evidencia:** `docs/pair-judge.md`; 86 tests; 0 JSON inválidos en 360 juicios (H-090).
+- **Estado:** propuesta (implementada en `feat/pair-judge`, migración `0005_pair_judgments`).
+
+## D-081 · 2026-09-25 · gemma3:4b fuera del rol de juez de pares (propuesta)
+- **Contexto:** H-091. Sin regla es liberal (65 % «mismo» en negativos duros); con la regla completa su lista de comprobación colapsa y lo vuelve todo «distinto».
+- **Decisión (propuesta):** gemma3:4b sigue para extracción masiva (D-011) y como pre-filtro barato, no como juez que decida un match.
+- **Estado:** propuesta.
+
+## D-082 · 2026-09-25 · Regla de coherencia: pasar a modo «ligero» en la próxima versión (propuesta)
+- **Contexto:** H-091/H-092. La regla completa (modelo, capacidad o combo en «no» ⇒ DIFFERENT_MODEL) cambió 99/160 veredictos de gemma3 y 4/160 de qwen3. Los campos `mismo_modelo` y `misma_capacidad` no son fiables en modelos de 4–8B. El modo ligero (solo tipo o función en «no» ⇒ DIFFERENT) no cambió ningún veredicto crudo.
+- **Decisión (propuesta):** en la versión siguiente del juez (`pj-v2`), aplicar solo la regla ligera y conservar la decisión cruda. Mientras tanto, los consumidores leen `relation_raw` y `comparison` de `pair_judgments.evidence` si necesitan otra política.
+- **Estado:** propuesta (requiere nueva `prompt_version` para no mezclar cachés).
+
+## D-083 · 2026-09-25 · Prompt `pj-v2`: la duda va a UNSURE y se usan las señales ya calculadas (propuesta, sin medir)
+- **Contexto:** H-092/H-093. `pj-v1` nunca produce UNSURE y resuelve la duda como DIFFERENT_MODEL, que es el error caro para ganadores (H-018). El juez de texto no sabe que las fotos son casi idénticas.
+- **Decisión (propuesta):**
+  1. Regla 2: si solo coincide la categoría general, responder UNSURE.
+  2. DIFFERENT_MODEL/DIFFERENT exigen una diferencia concreta visible en ambas publicaciones (referencia, capacidad, piezas, función, usuario).
+  3. Añadir a «DATOS CALCULADOS» el coseno visual SigLIP y la distancia pHash del par.
+  4. Regla de coherencia ligera (D-082).
+  5. Quitar `solo_variantes` (95.6 % «no» en qwen3).
+  6. Validar con la hoja de revisión humana antes de adoptarlo.
+- **Estado:** propuesta; no se midió esta noche porque el orquestador pidió liberar la GPU.
+
+## D-084 · 2026-09-25 · Modelo y modo por banda de similitud visual (propuesta)
+- **Contexto:** reporte del benchmark §4–§7 y §11. Todas las configuraciones de `pj-v1` se inclinan a «distinto» y ninguna emite UNSURE (H-092). La visión no aportó discriminación (H-097).
+- **Decisión (propuesta):**
+  - **≥ 0.95:** aceptar primero por evidencia determinista (pHash casi idéntico, `title_core` idéntico). El resto va a qwen3:8b texto con `pj-v2`. Un DIFFERENT_* sin conflicto concreto no rechaza.
+  - **0.85–0.95:** qwen3:8b texto como juez de la zona gris. Para ganadores, solo rechaza con un conflicto concreto.
+  - **0.80–0.85:** sin juez por defecto (rechazo), salvo señales de texto fuertes.
+  - **Candidatos a ganador:** consenso qwen3:8b texto + qwen2.5vl:7b visión, y los desacuerdos van a revisión humana.
+  - **gemma3:4b:** nunca decide un match.
+- **Costo por 1.000 pares:** 3.71 GPU·h (qwen3 texto), 4.64 GPU·h (qwen2.5vl visión), 8.35 GPU·h (consenso); 0.220 / 0.268 / 0.488 kWh.
+- **Estado:** propuesta. Muestra de visión chica (39 pares).
+
+## D-085 · 2026-09-25 · Etiquetas plata = consenso de dos configuraciones; los desacuerdos van a revisión humana (propuesta)
+- **Contexto:** κ entre modelos < 0.7 (H-094); DoorDash etiqueta con consenso de dos VLM (research 01 §4).
+- **Decisión (propuesta):**
+  - Un par entra como etiqueta plata solo si qwen3:8b (texto) y qwen2.5vl:7b (visión) coinciden en `same_product`.
+  - Los desacuerdos van a la hoja de revisión del dueño (fase 6 del plan). Los 15 del reporte §9 son la semilla.
+  - Ninguna etiqueta del juez entrena al Decider sin pasar por este filtro.
+- **Estado:** propuesta.
+
+## D-086 · 2026-09-25 · Uso compartido de la GPU: mismo `num_ctx` y trabajos agrupados por modelo (propuesta)
+- **Contexto:** H-098; solo cabe un modelo en la RTX 4060.
+- **Decisión (propuesta):**
+  - `JUDGE_NUM_CTX = 6144`, igual que concept-v2.
+  - Los trabajos del juez se agrupan por modelo (todos los pares de texto, luego todos los de visión), no se intercalan.
+  - Los benchmarks reportan `compute_s` además del tiempo de pared.
+- **Estado:** propuesta (el `num_ctx` ya está implementado).
+
+## D-087 · 2026-09-25 · Versión de prompt vigente: `pj-v1` / `pjl-v1`; la próxima, `pj-v2` (propuesta)
+- `pj-v1`: el prompt medido en este benchmark (regla de coherencia completa). Los veredictos en `pair_judgments` de mse_dev llevan esa versión.
+- `pj-v2` (D-083) cambia las reglas y la política de la regla de coherencia. Debe usar otra versión para que la caché no mezcle criterios.
+- **Estado:** propuesta.
