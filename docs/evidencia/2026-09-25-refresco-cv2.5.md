@@ -98,6 +98,30 @@ El proceso en GPU las sobrescribe: su selección de pendientes exige una fila `f
 `image_embeddings` **sin filtrar por `model_version`** (`services/retrieval.py`, consultas de `embedding_visual`), así que
 si quedaran filas `fp32` mezclaría versiones: se cuentan justo antes del paso 2 (§8).
 
+**Filas `fp32` a las 13:01 (SQL por TCP):** 0 en `product_embeddings` y 0 en `image_embeddings`; `fp16`: 27,987 filas de
+producto. El proceso en GPU ya sobrescribió las 289 + 397 filas de la corrida en CPU, así que `build_candidate_pairs` no
+mezclará versiones (se vuelve a contar antes del paso 2).
+
+**Ritmo y espera (13:01).** 86,774 productos; 52,593 activos con foto y sin embedding `fp16`. El vectorizador escribió
+8,621 embeddings en 28 min (≈ 18,500/h) mientras el loader cargó ≈ 13,700 productos en 70 min (≈ 11,700/h): el atraso
+baja ≈ 7,000/h, así que «No hay pendientes» llegaría hacia las 20:30 si ambos ritmos se mantienen (estimación, no
+medición). El vectorizador toma los pendientes por `product_id` ascendente y el `product_id` es el de Dropi, no el orden
+de carga: cada ciclo toma los 50 pendientes de menor `product_id`, también los recién cargados, así que los productos
+anteriores a un corte con `product_id` alto esperan casi tanto como la cola entera. Por eso se espera la línea.
+
+**Ritmo a las 13:33 (SQL).** 92,838 productos; 37,126 embeddings `fp16`; 49,541 pendientes. En 31 min el vectorizador
+escribió 9,139 (≈ 17,700/h), el loader cargó 6,064 (≈ 11,700/h) y el atraso bajó 3,052 (≈ 5,900/h): **a este ritmo
+«No hay pendientes» llega hacia las 21:30–22:30** (≈ 8.4 h), casi con el fin de la pasada `deep` (≈ 22:00–23:00), y no
+en ≈ 2 h. Los ciclos tardan 7–15 s para ≈ 48 imágenes (3–7 img/s), así que el límite parece la descarga, no la GPU.
+Opciones que acortarían la espera (las decide el orquestador; el agente no toca procesos ajenos): pausar el loader
+hasta que el vectorizador alcance la cola (≈ 2.8 h para 49,541 a 17,700/h; los `jsonl` esperan en `raw_data/`), o
+relanzar el vectorizador con más productos por ciclo (`VECTORIZER_PRODUCTS_PER_CYCLE`, defecto 50; no medido).
+
+**Adelantado sin GPU mientras tanto:** `normalize_products --only-missing` (12:34, 8,129 filas, 21 s; 13:34, 11,675
+filas, 21 s), `compute_image_hashes --only-missing` (12:34–12:40: 8,175 imágenes, 361 s, 6 `MemoryError` de
+decodificación) y la parte MiniLM de `embed_titles` (`--only-missing --skip-bge`, 13:34–13:37: 66,880 títulos,
+60,837 textos distintos, 199 s en CPU). La parte bge-m3 (Ollama, GPU) espera al vectorizador.
+
 ### 3b. Memoria comprometida agotada (H-274, 12:35)
 
 Con el vectorizador en GPU en marcha, `embed_titles --only-missing --skip-bge` (lanzado para adelantar la parte de CPU)
