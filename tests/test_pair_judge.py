@@ -591,3 +591,133 @@ def test_v2_cache_is_separate_and_keeps_conflict_and_signals():
                                       ("1 L vs 5 L", True), ("combo con reloj", True)])
 def test_has_concrete_conflict(value, ok):
     assert pj.has_concrete_conflict(value) is ok
+
+
+# --------------------------------------------------------------------------- #
+# input_hash (H-193, D-171): dos ListingView + prompt_version + modo + modelo
+# --------------------------------------------------------------------------- #
+def test_judge_input_hash_is_order_free_and_covers_listings_version_mode_and_model():
+    a, b = lv(1), lv(2, "Termo 1 litro")
+    h = pj.judge_input_hash(a, b, "pj-v2", "text", "qwen3:8b")
+    assert len(h) == 40 and h == pj.judge_input_hash(b, a, "pj-v2", "text", "qwen3:8b")
+    assert h != pj.judge_input_hash(a, lv(2, "Termo 5 litros"), "pj-v2", "text", "qwen3:8b")
+    assert h != pj.judge_input_hash(a, lv(2, "Termo 1 litro", price=31000), "pj-v2", "text", "qwen3:8b")
+    assert h != pj.judge_input_hash(a, lv(2, "Termo 1 litro", image="https://x/otra.jpg"), "pj-v2", "text",
+                                    "qwen3:8b")
+    assert h != pj.judge_input_hash(a, b, "pj-v1", "text", "qwen3:8b")
+    assert h != pj.judge_input_hash(a, b, "pj-v2", "vision", "qwen3:8b")
+    assert h != pj.judge_input_hash(a, b, "pj-v2", "text", "gemma3:4b")
+
+
+@pytest.mark.django_db
+def test_cache_stores_the_input_hash_and_a_row_without_hash_is_rejudged_and_overwritten():
+    llm = FakeLLM(pair_answer("SAME", 0.9), pair_answer("DIFFERENT_MODEL", 0.7))
+    pj.judge_pair(lv(1), lv(2), model="qwen3:8b", llm=llm)
+    row = PairJudgment.objects.get()
+    assert row.input_hash == pj.judge_input_hash(lv(1), lv(2), pj.PROMPT_VERSION, "text", "qwen3:8b")
+    first_created = row.created_at
+    PairJudgment.objects.update(input_hash=None)  # procedencia desconocida (fila anterior a 0022)
+    v = pj.judge_pair(lv(1), lv(2), model="qwen3:8b", llm=llm)
+    assert not v.cached and v.relation == "DIFFERENT_MODEL" and len(llm.calls) == 2
+    row = PairJudgment.objects.get()
+    assert row.relation == "DIFFERENT_MODEL" and row.input_hash is not None
+    assert row.created_at >= first_created  # un re-juicio es un juicio nuevo (H-139)
+
+
+@pytest.mark.django_db
+def test_listwise_cache_rejudges_a_candidate_whose_listing_changed():
+    llm = FakeLLM(list_answer({1: "SAME", 2: "DIFFERENT"}), list_answer({1: "VARIANT"}))
+    pj.judge_listwise(lv(100), [lv(5), lv(6)], llm=llm)
+    out = pj.judge_listwise(lv(100), [lv(5), lv(6, "Termo de acero 2 litros")], llm=llm)
+    assert [v.cached for v in out] == [True, False] and out[1].relation == "VARIANT"
+    row = PairJudgment.objects.get(pid_a=6, pid_b=100)
+    assert row.relation == "VARIANT"
+    assert row.input_hash == pj.judge_input_hash(lv(100), lv(6, "Termo de acero 2 litros"), "pjl-v1", "listwise",
+                                                 pj.DEFAULT_TEXT_MODEL)
+
+
+def _mk_product(pid, title, supplier=None):
+    from saturation_engine.models.warehouse import Supplier
+
+    s, _ = Supplier.objects.get_or_create(supplier_id=supplier or pid)
+    return Product.objects.create(product_id=pid, supplier=s, title=title, sale_price=Decimal(30000),
+                                  url_image_s3=f"img/{pid}.jpg", listing_kind="PRODUCT")
+
+
+def _legacy_row(a, b, *, mode="text", model="qwen3:8b", version="pj-v1", signals=None, relation="SAME"):
+    """A pair_judgments row as written before 0022 (legacy hash of system + prompt + urls)."""
+    va, vb = pj.listing_views([a, b])[a], pj.listing_views([a, b])[b]
+    if mode == "listwise":
+        h = pj._input_hash(pj.LISTWISE_SYSTEM, va.to_prompt(), vb.to_prompt())
+    elif pj.is_v2(version):
+        system, prompt = pj.build_pair_prompt_v2(va, vb, signals, vision=mode == "vision")
+        h = pj._input_hash(system, prompt, va.image_url if mode == "vision" else "",
+                           vb.image_url if mode == "vision" else "")
+    else:
+        system, prompt = pj.build_pair_prompt(va, vb, vision=mode == "vision")
+        h = pj._input_hash(system, prompt, va.image_url if mode == "vision" else "",
+                           vb.image_url if mode == "vision" else "")
+    return PairJudgment.objects.create(
+        pid_a=a, pid_b=b, mode=mode, model=model, prompt_version=version, same_product=True, confidence=0.9,
+        relation=relation, evidence={"senales": signals or {}}, input_hash=h)
+
+
+@pytest.mark.django_db
+def test_backfill_rewrites_verified_legacy_hashes_and_nulls_changed_products():
+    for pid, title in ((1, "Termo 1 litro"), (2, "Termo motivacional 1 litro"), (3, "Termo 2 litros"),
+                       (4, "Lámpara luna"), (5, "Lámpara luna 3D")):
+        _mk_product(pid, title)
+    sig = {"visual_cos": 0.91, "phash_min": 6, "title_jaccard": 0.5}
+    r_text = _legacy_row(1, 2)
+    r_v2 = _legacy_row(1, 3, version="pj-v2", signals=sig)
+    r_list = _legacy_row(4, 5, mode="listwise", model="qwen3:8b", version="pjl-v1")
+    r_changed = _legacy_row(2, 3)
+    r_unknown = PairJudgment.objects.create(pid_a=3, pid_b=4, mode="text", model="qwen3:8b", prompt_version="pj-v1",
+                                            same_product=False, confidence=0.9, relation="DIFFERENT", input_hash="")
+    Product.objects.filter(pk=3).update(title="Termo 3 litros")  # 3 cambió después de sus juicios
+
+    dry = pj.backfill_input_hashes(dry_run=True)
+    assert PairJudgment.objects.get(pk=r_text.pk).input_hash == r_text.input_hash  # dry run: nada escrito
+    stats = pj.backfill_input_hashes()
+    assert dry == stats
+    assert stats["verified"] == 2 and stats["unverified"] == 3 and stats["updated"] == 5
+
+    views = pj.listing_views([1, 2, 3, 4, 5])
+    assert PairJudgment.objects.get(pk=r_text.pk).input_hash == pj.judge_input_hash(
+        views[1], views[2], "pj-v1", "text", "qwen3:8b")
+    assert PairJudgment.objects.get(pk=r_list.pk).input_hash == pj.judge_input_hash(
+        views[4], views[5], "pjl-v1", "listwise", "qwen3:8b")
+    # el producto 3 cambió: su veredicto queda sin hash y se volverá a juzgar
+    assert PairJudgment.objects.get(pk=r_v2.pk).input_hash is None
+    assert PairJudgment.objects.get(pk=r_changed.pk).input_hash is None
+    assert PairJudgment.objects.get(pk=r_unknown.pk).input_hash is None
+    again = pj.backfill_input_hashes()  # idempotente
+    assert again["already_current"] == 2 and again["updated"] == 0
+
+
+@pytest.mark.django_db
+def test_backfill_verifies_pj_v2_with_the_stored_signals():
+    _mk_product(1, "Termo 1 litro")
+    _mk_product(3, "Termo 2 litros")
+    r = _legacy_row(1, 3, version="pj-v2", signals={"visual_cos": 0.91, "phash_min": 6, "title_jaccard": 0.5})
+    assert pj.backfill_input_hashes()["verified"] == 1
+    assert PairJudgment.objects.get(pk=r.pk).input_hash is not None
+
+
+@pytest.mark.django_db
+def test_migration_0022_backfill_runs_with_the_historical_models():
+    """The RunPython of 0022 passes the historical PairJudgment/Product models to the backfill."""
+    import importlib
+
+    from django.db import connection
+    from django.db.migrations.executor import MigrationExecutor
+
+    _mk_product(1, "Termo 1 litro")
+    _mk_product(2, "Termo motivacional 1 litro")
+    r = _legacy_row(1, 2)
+    state = MigrationExecutor(connection).loader.project_state(("saturation_engine", "0022_hardening"))
+    mig = importlib.import_module("saturation_engine.migrations.0022_hardening")
+    mig.backfill_judge_hashes(state.apps, None)
+    views = pj.listing_views([1, 2])
+    assert PairJudgment.objects.get(pk=r.pk).input_hash == pj.judge_input_hash(
+        views[1], views[2], "pj-v1", "text", "qwen3:8b")

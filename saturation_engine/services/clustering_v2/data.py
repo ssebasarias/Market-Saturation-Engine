@@ -250,13 +250,13 @@ def load_human_labels() -> dict[tuple[int, int], str]:
 
 
 def load_judgment_rows() -> list[dict]:
-    """All rows of ``pair_judgments`` (any model / mode / prompt) — the judge cache."""
+    """All rows of ``pair_judgments`` (any model / mode / prompt) — the judge cache (with ``input_hash``)."""
     if not table_exists("pair_judgments"):
         return []
     with connection.cursor() as cur:
         cur.execute(
             "SELECT pid_a, pid_b, mode, model, prompt_version, relation, confidence, evidence, latency_s, "
-            "EXTRACT(EPOCH FROM created_at) FROM pair_judgments"
+            "EXTRACT(EPOCH FROM created_at), input_hash FROM pair_judgments ORDER BY id"
         )
         rows = cur.fetchall()
     out = []
@@ -271,8 +271,40 @@ def load_judgment_rows() -> list[dict]:
                 ev = {}
         out.append({"pid_a": r[0], "pid_b": r[1], "mode": r[2], "model": r[3], "prompt_version": r[4],
                     "relation": r[5], "confidence": r[6], "evidence": ev or {}, "latency_s": r[8],
-                    "created_ts": float(r[9] or 0.0)})
+                    "created_ts": float(r[9] or 0.0), "input_hash": r[10] or None})
     return out
+
+
+def fresh_judgment_rows(rows: list[dict]) -> tuple[list[dict], dict]:
+    """Keep the cached verdicts whose ``input_hash`` matches the listings as they are now (H-193).
+
+    The hash is recomputed from the current products (``pair_judge.judge_input_hash`` over the two
+    ``ListingView`` + prompt version + mode + model, D-171). A row without hash (NULL: written
+    before migration 0022 and not verifiable) or with another hash (a title, price, description,
+    image... changed after the verdict) is dropped: the pair stays GRAY and a live run asks the
+    judge again, which overwrites the row. Returns ``(fresh_rows, counters)``.
+    """
+    info = {"n_checked": len(rows), "n_fresh": 0, "n_stale": 0, "n_no_hash": 0, "n_product_missing": 0}
+    if not rows:
+        return [], info
+    from saturation_engine.services import pair_judge as pj
+
+    views = pj.listing_views({int(r["pid_a"]) for r in rows} | {int(r["pid_b"]) for r in rows})
+    fresh: list[dict] = []
+    for r in rows:
+        if not r.get("input_hash"):
+            info["n_no_hash"] += 1
+            continue
+        va, vb = views.get(int(r["pid_a"])), views.get(int(r["pid_b"]))
+        if va is None or vb is None:
+            info["n_product_missing"] += 1
+            continue
+        if pj.judge_input_hash(va, vb, r["prompt_version"], r["mode"], r["model"]) != r["input_hash"]:
+            info["n_stale"] += 1
+            continue
+        fresh.append(r)
+    info["n_fresh"] = len(fresh)
+    return fresh, info
 
 
 @dataclass

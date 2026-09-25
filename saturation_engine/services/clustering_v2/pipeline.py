@@ -132,9 +132,18 @@ def run_build(opts: BuildOptions, progress: Callable[[str], None] | None = None,
         trusted = list(acfg.get("trusted_models") or [acfg["text_model"]])
         if acfg.get("vision") and acfg["vision_model"] not in trusted:
             trusted.append(acfg["vision_model"])
-        best = arb.best_cached(rows, trusted_models=trusted, allow_vision=bool(acfg.get("vision")),
-                               trusted_prompts=acfg.get("trusted_prompt_versions"))
         idx = pt.index()
+        # only verdicts on pairs of this build are checked; a verdict given on other listing text
+        # (input_hash, H-193 / D-171) never decides a pair, another fresh row of the pair still can
+        in_build = [r for r in rows if (int(r["pid_a"]), int(r["pid_b"])) in idx]
+        fresh, hinfo = data.fresh_judgment_rows(in_build)
+        judge_info["cache_input_hash"] = hinfo
+        if hinfo["n_stale"] or hinfo["n_no_hash"] or hinfo["n_product_missing"]:
+            say(f"[juez] caché: {hinfo['n_stale']} veredictos obsoletos (el listado cambió), "
+                f"{hinfo['n_no_hash']} sin input_hash y {hinfo['n_product_missing']} sin producto: no se aplican "
+                f"(de {hinfo['n_checked']} sobre pares del build)")
+        best = arb.best_cached(fresh, trusted_models=trusted, allow_vision=bool(acfg.get("vision")),
+                               trusted_prompts=acfg.get("trusted_prompt_versions"))
         cached = {}
         for key, out in best.items():
             k = idx.get(key)

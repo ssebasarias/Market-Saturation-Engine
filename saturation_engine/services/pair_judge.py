@@ -26,8 +26,10 @@ NO. Diseño (docs/research/01 §2.2, §4; 02 §3, §5; auditoría §3.4):
 - **Modo lista** (`judge_listwise`): objetivo + hasta 8 candidatas en un prompt
   (ComEM: "select" > "match" en modelos de 7–8B).
 - **Caché** en `pair_judgments` (pid_a < pid_b, modo, modelo, versión de
-  prompt). Los fallos nunca se cachean; si la publicación cambia (hash de la
-  entrada) el veredicto se recalcula.
+  prompt). Los fallos nunca se cachean; si la publicación cambia, el
+  `input_hash` (las dos `ListingView` + versión + modo + modelo,
+  `judge_input_hash`, H-193/D-171) deja de coincidir y el veredicto se vuelve a
+  pedir y se sobrescribe. Una fila sin hash (NULL) cuenta como obsoleta.
 - La confianza es la verbalizada por el modelo: NO está calibrada.
 
 Errores de infraestructura (Ollama caído, modelo ausente) se propagan como
@@ -39,6 +41,7 @@ from __future__ import annotations
 import hashlib
 import html as html_lib
 import io
+import json
 import logging
 import os
 import re
@@ -895,11 +898,97 @@ def load_image(url: str) -> bytes:
 # Caché en BD
 # =========================================================================== #
 def _input_hash(*parts: Any) -> str:
+    """Hash anterior a la migración 0022 (system + prompt + URLs): solo sirve para verificar filas viejas."""
     h = hashlib.sha1()
     for p in parts:
         h.update(str(p).encode("utf-8"))
         h.update(b"\x1f")
     return h.hexdigest()
+
+
+#: Versión de la definición de ``pair_judgments.input_hash`` (D-171). Cambiarla invalida la caché.
+INPUT_HASH_VERSION = "ih2"
+
+
+def judge_input_hash(a: ListingView, b: ListingView, prompt_version: str, mode: str, model: str) -> str:
+    """SHA-1 de lo que el juez ve de un par: las dos ``ListingView`` (en orden de pid) + versión + modo + modelo.
+
+    Es lo que ``_cache_get`` y el clusterizador comparan antes de reutilizar un veredicto (H-193):
+    si cambia el título, la descripción, el precio, las variaciones, las medidas o la imagen de
+    cualquiera de los dos listados, el veredicto guardado ya no vale. No depende de la plantilla
+    del prompt (esa la fija ``prompt_version``) ni de las señales de ``candidate_pairs``.
+    """
+    first, second = (a, b) if a.product_id <= b.product_id else (b, a)
+    payload = json.dumps(
+        {"h": INPUT_HASH_VERSION, "a": asdict(first), "b": asdict(second), "prompt_version": prompt_version,
+         "mode": mode, "model": model},
+        sort_keys=True, ensure_ascii=False, default=str, separators=(",", ":"),
+    )
+    return hashlib.sha1(payload.encode("utf-8")).hexdigest()
+
+
+def _legacy_input_hashes(mode: str, prompt_version: str, first: ListingView, second: ListingView,
+                         signals: dict | None) -> set[str]:
+    """Los hashes que el código anterior a 0022 habría guardado para estos listados (ambas orientaciones en lista)."""
+    if mode == MODE_LISTWISE:
+        return {_input_hash(LISTWISE_SYSTEM, first.to_prompt(), second.to_prompt()),
+                _input_hash(LISTWISE_SYSTEM, second.to_prompt(), first.to_prompt())}
+    vision = mode == "vision"
+    if is_v2(prompt_version):
+        system, prompt = build_pair_prompt_v2(first, second, signals or {}, vision=vision)
+    else:
+        system, prompt = build_pair_prompt(first, second, vision=vision)
+    return {_input_hash(system, prompt, first.image_url if vision else "", second.image_url if vision else "")}
+
+
+def backfill_input_hashes(judgment_model=None, product_model=None, *, dry_run: bool = False) -> dict:
+    """Reescribe ``pair_judgments.input_hash`` con la definición ``ih2`` (migración 0022, D-171).
+
+    Una fila recibe el hash nuevo solo si su hash viejo se reproduce con los productos **actuales**
+    (el listado no cambió desde el juicio; para pj-v2 con las señales guardadas en
+    ``evidence.senales``). Si no se reproduce (el producto cambió, falta, el hash estaba vacío o la
+    plantilla del prompt cambió), queda NULL y el par se vuelve a juzgar la próxima vez. Idempotente:
+    una fila que ya tiene el hash ``ih2`` correcto no se toca. ``judgment_model``/``product_model``
+    permiten pasar los modelos históricos desde una migración.
+    """
+    if judgment_model is None or product_model is None:
+        from saturation_engine.models import PairJudgment, Product
+
+        judgment_model = judgment_model or PairJudgment
+        product_model = product_model or Product
+    rows = list(judgment_model.objects.order_by("id").values(
+        "id", "pid_a", "pid_b", "mode", "model", "prompt_version", "evidence", "input_hash"))
+    pids = {int(r["pid_a"]) for r in rows} | {int(r["pid_b"]) for r in rows}
+    views = {pid: ListingView.from_product(p) for pid, p in product_model.objects.in_bulk(list(pids)).items()}
+    stats = {"rows": len(rows), "verified": 0, "already_current": 0, "unverified": 0, "product_missing": 0,
+             "updated": 0}
+    updates: list[tuple[int, str | None]] = []
+    for r in rows:
+        va, vb = views.get(int(r["pid_a"])), views.get(int(r["pid_b"]))
+        old = r["input_hash"] or None
+        if va is None or vb is None:
+            stats["product_missing"] += 1
+            stats["unverified"] += 1
+            new = None
+        else:
+            current = judge_input_hash(va, vb, r["prompt_version"], r["mode"], r["model"])
+            ev = r["evidence"] if isinstance(r["evidence"], dict) else {}
+            if old == current:
+                stats["already_current"] += 1
+                new = current
+            elif old and old in _legacy_input_hashes(r["mode"], r["prompt_version"], va, vb, ev.get("senales")):
+                stats["verified"] += 1
+                new = current
+            else:
+                stats["unverified"] += 1
+                new = None
+        if new != r["input_hash"]:
+            updates.append((r["id"], new))
+    stats["updated"] = len(updates)
+    if not dry_run:
+        for pk, new in updates:
+            judgment_model.objects.filter(pk=pk).update(input_hash=new)
+    return stats
 
 
 def _cache_get(pid_a: int, pid_b: int, mode: str, model: str, version: str, ihash: str) -> Verdict | None:
@@ -914,7 +1003,8 @@ def _cache_get(pid_a: int, pid_b: int, mode: str, model: str, version: str, ihas
     except DatabaseError as exc:
         log.warning("pair_judgments no disponible (¿migración 0005 sin aplicar?): %s", exc)
         return None
-    if row is None or (ihash and row.input_hash and row.input_hash != ihash):
+    # sin hash (NULL: procedencia desconocida) o con otro hash = obsoleto: se vuelve a juzgar (H-193)
+    if row is None or not row.input_hash or row.input_hash != ihash:
         return None
     ev = row.evidence or {}
     return Verdict(
@@ -932,6 +1022,7 @@ def _cache_get(pid_a: int, pid_b: int, mode: str, model: str, version: str, ihas
 def _cache_put(v: Verdict, ihash: str) -> None:
     """Guarda un veredicto ya orientado canónicamente (pid_a < pid_b)."""
     from django.db import DatabaseError
+    from django.utils import timezone
 
     from saturation_engine.models import PairJudgment
 
@@ -949,6 +1040,8 @@ def _cache_put(v: Verdict, ihash: str) -> None:
                     "conflicto": v.conflict, "senales": v.signals,
                 },
                 "latency_s": v.latency_s, "output_tokens": v.output_tokens, "input_hash": ihash,
+                # un re-juicio sobrescribe la fila: su fecha es la del juicio nuevo (H-139, «created_at viejo»)
+                "created_at": timezone.now(),
             },
         )
     except DatabaseError as exc:
@@ -1005,7 +1098,7 @@ def judge_pair(
     else:
         signals = {}
         system, prompt = build_pair_prompt(first, second, vision=vision)
-    ihash = _input_hash(system, prompt, first.image_url if vision else "", second.image_url if vision else "")
+    ihash = judge_input_hash(first, second, version, mode, model)
 
     if use_cache:
         hit = _cache_get(first.product_id, second.product_id, mode, model, version, ihash)
@@ -1076,10 +1169,6 @@ def judge_pair(
     return _flip(v) if swapped else v
 
 
-def _listwise_pair_hash(target: ListingView, cand: ListingView) -> str:
-    return _input_hash(LISTWISE_SYSTEM, target.to_prompt(), cand.to_prompt())
-
-
 def _entries_by_candidate(entries: Any, k: int) -> dict[int, dict]:
     """``{1-based candidate position: entry}`` of a listwise answer.
 
@@ -1146,7 +1235,7 @@ def judge_listwise(
     hashes: dict[int, str] = {}
     pending: list[ListingView] = []
     for c in cands:
-        hashes[c.product_id] = _listwise_pair_hash(t, c)
+        hashes[c.product_id] = judge_input_hash(t, c, version, MODE_LISTWISE, model)
         if use_cache:
             lo, hi = sorted((t.product_id, c.product_id))
             hit = _cache_get(lo, hi, MODE_LISTWISE, model, version, hashes[c.product_id])
