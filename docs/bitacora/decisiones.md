@@ -190,3 +190,33 @@ Formato: **ID · Fecha · Título** → Contexto / Opciones / Decisión / Eviden
 - **Decisión:** el clusterizador v2 usa average-linkage sobre la fusión con corte 0.85 (0.88 estricto) y cannot-link suave entre listados del mismo proveedor (D-040); bandas por pares según D-041; embedding de título sobre `title_clean` conservando códigos (D-042; `title_core` solo para el carril exacto y el Jaccard); pHash solo como señal de aceptación (D-043); conteo de proveedores distintos (D-044).
 - **Ajustes:** (1) el pHash ya se está calculando para las 63,700 imágenes en `feat/image-hashes` (no dentro del vectorizador, para no bloquear); (2) el árbitro de la zona gris se prioriza por impacto: primero los pares que tocan clústeres con ≤2 proveedores (candidatos a ganador), luego el resto según presupuesto de GPU. Los umbrales se congelan solo cuando el dueño etiquete `review_pairs.csv` (120 pares) o la pantalla "Revisión de pares".
 - **Estado:** vigente.
+
+## D-045 · 2026-09-24 · Tabla `image_hashes`: una fila por imagen con pHash/dHash/aHash 8×8
+- **Contexto:** research 01 §5 recomienda pHash/dHash como señal barata de "misma foto re-subida"; plan v2 fase 0c.
+- **Opciones:** (a) columnas en `product_images`; (b) tabla aparte por imagen; (c) solo la imagen principal.
+- **Decisión:** (b) `image_hashes` (PK = `image_id`, FK redundante `product_id`, `phash`/`dhash` indexados, `phash_int` bigint para XOR+popcount en SQL, `width`/`height`/`bytes`, `status`+`error`, `computed_at`), para todas las imágenes de la galería, con `imagehash` 4.3.2. No se tocan tablas de otras ramas; los bytes no se guardan. Migración `0004_image_hashes` dependiente solo de `0002_initial` (el orquestador añade la migración de fusión con `0003_hygiene_fields`).
+- **Evidencia:** `docs/evidencia/2026-09-24-image-hashes.md`. **Estado:** vigente.
+
+## D-046 · 2026-09-24 · Umbrales de uso del hash de imagen
+- **Contexto:** H-082…H-085. pHash idéntico no garantiza el mismo producto: la mitad de los idénticos entre proveedores son fotos genéricas.
+- **Decisión:**
+  - Etiqueta positiva libre: `free_positive_pairs(max_hamming=2)` → 747 pares, 95 % de precisión visual (19/20 a d=0 y a d=2).
+  - Candidato fuerte / feature del Decider: distancia ≤ 4 sin fondo plano ni genérica (939 pares); a d=4 hay variantes de color (pHash no ve el color).
+  - Features por par: `min_hamming`, `n_image_pairs`, `low_information`. Nunca usar como match fotos de fondo plano ni distancias ≥ 6.
+- **Estado:** vigente; revisar con el gold set del juez (fase 0d).
+
+## D-047 · 2026-09-24 · Tres filtros de fotos genéricas, aplicados por imagen antes de emparejar
+- **Contexto:** H-083, H-086. El umbral de > 50 productos solo atrapa 2 hashes.
+- **Decisión:** (1) placeholders: pHash en > 50 productos (siempre excluidos); (2) fondo plano: aHash con `|unos − 32| ≥ 13`; (3) genérica: la foto aparece a ≤ 4 bits en ≥ 6 productos cuyos títulos no comparten palabras (< 50 % de pares). Los filtros quitan imágenes, no productos: un par puede seguir emparejado por otra foto. Las familias grandes con títulos coherentes (un producto viral re-publicado por muchos proveedores) se conservan, porque son justo la señal de saturación.
+- **Estado:** vigente.
+
+## D-048 · 2026-09-24 · Codificar la clave S3 completa al descargar imágenes
+- **Contexto:** H-081. `product_images.url` es la clave cruda; `#` y `%` rompen la URL.
+- **Decisión:** `resolve_image_url()` (en `services/image_hashing.py`) aplica `quote(key, safe="/")` a la parte posterior al CDN (y antepone `IMAGE_CDN_BASE` a las rutas relativas, como el loader). Se recomienda que el vectorizer use la misma función; no se cambió en esta rama para no pisar otros trabajos. No aplicar a `url_image_s3`, que ya viene codificada.
+- **Estado:** vigente (adopción en el vectorizer pendiente).
+
+## D-049 · 2026-09-24 · Búsqueda multi-índice por palomar y descarga cortés
+- **Contexto:** hacían falta los casi-duplicados (≤ 4 bits) entre 62k hashes sin perder pares y sin castigar el CDN.
+- **Opciones:** bloqueo por los primeros 16 bits (pierde los pares que difieren ahí), BK-tree (lento en Python), multi-índice.
+- **Decisión:** multi-índice exacto en numpy: 64 bits en `max_hamming + 1` segmentos; dos hashes a ≤ k bits coinciden en al menos un segmento (verificado contra fuerza bruta en tests; 1.2 s a d ≤ 4, 6.8 s a d ≤ 10). Descarga: 16 conexiones, tope global de 25 req/s, 2 reintentos con backoff, el tope se divide a la mitad ante 429/503, una descarga por URL distinta, hash en memoria.
+- **Estado:** vigente.

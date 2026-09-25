@@ -223,3 +223,42 @@ Tamaño máximo de clúster según el método (T12):
   - Quitarlos fusiona modelos distintos: «Naviforce Nf5062» y «Nf9258» quedan con coseno 1.000 (`proxies_casos_limite.md`).
 - **Jaccard de tokens del título:** es la mejor señal textual, con AUC E2 0.962 (T7).
   - Con Jaccard ≥ 0.81 el FPR es 0 y el recall 0.508 (T8.E2.jac), así que sirve como evidencia de alta precisión.
+## H-080 · 2026-09-24 · [Hashes] 97.5 % de las imágenes de galería hasheadas en 48 min; 1,544 ya no existen en S3
+- `compute_image_hashes` sobre las 63,700 filas de `product_images` (62,971 URLs distintas): 62,120 OK, 1,565 `DOWNLOAD_ERROR`, 15 `DECODE_ERROR`, en 2,861 s (22.3 img/s; principales primero: 30,295 en 23.5 min). Cero respuestas 429/503 con 16 conexiones y tope de 25 req/s.
+- Errores: 1,544 `http_403` (clave borrada en S3: CloudFront responde `AccessDenied` con cualquier codificación), 21 > 30 MB (19 GIF que son videos, 2 PNG), 10 HEIC, 2 MP4, 1 PDF, 1 HTML, 1 JPEG truncado.
+- 19,172 de 25,958 productos (73.9 %) tienen al menos un hash OK. Evidencia: `docs/evidencia/2026-09-24-image-hashes.md` §2–§3.
+
+## H-081 · 2026-09-24 · [Hashes] `product_images.url` guarda la clave S3 cruda; 13 URLs con `#` o `%` dan 403 sin codificar
+- 29,234 URLs con espacios, 10,143 con paréntesis, 2,624 no ASCII, 17 con `%`, `#` o `?`. Espacios, paréntesis y `Ñ` funcionan con `requests`/aiohttp; las 10 claves con `#` (se toma como fragmento) y 3 con `%` (se toma como escape) dan 403 salvo que se codifique la clave completa (`quote(key, safe="/")`). `url_image_s3` en cambio ya viene codificada (`%20`).
+- Corrección: la primera hipótesis ("los paréntesis dan 403") era falsa; la sonda había leído la lista de URLs como cp1252. Evidencia: §9.
+
+## H-082 · 2026-09-24 · [Hashes] 1,074 pares de productos de proveedores distintos con pHash idéntico; 1,860 a distancia ≤ 4
+- Sin filtros (solo excluyendo 2 placeholders): 1,860 pares entre proveedores (1,074 idénticos), 1,804 productos en al menos un par (974 con pHash idéntico), 618 proveedores. Mismo proveedor: 4,826 pares (3,735 idénticos) → re-publicaciones y variantes.
+- Tras quitar fotos de fondo plano y genéricas (H-083): **939 pares (522 / 225 / 192 a distancia 0 / 2 / 4), 1,387 productos, 509 proveedores**, componentes de ≤ 11 productos. Son etiquetas positivas libres para calibrar el Decider. Evidencia: §5.
+
+## H-083 · 2026-09-24 · [Hashes] Casi la mitad de los pHash idénticos entre proveedores son fotos genéricas
+- Inspección visual (75 pares sin filtro): d=0 con foto informativa 14/15 misma foto; d=2 8/15 (5 son el banner "PRODUCTO PRIVADO — Life & Natura" de las cuentas 281764/205052); d=4 11/15 + 3 variantes de color; fotos de fondo plano 0/30 (negras `OIP.webp`, blancas, "PRIVADO", objeto delgado sobre blanco).
+- Señal que las separa: aHash desbalanceado (`|unos − 32| ≥ 13`) — 6,510 imágenes (10.5 %). Concordancia de títulos a d=0: 80 % con foto informativa frente a 35 % con fondo plano (línea base aleatoria 1.3 %).
+- Tras los filtros (fondo plano + genéricas), 60 pares: d=0 19/20, d=2 19/20, d=4 15/20 misma foto + 3/20 variante de color. Error residual: plantillas de marca y logos en familias de < 6 productos. Evidencia: §7.
+
+## H-084 · 2026-09-24 · [Hashes] El pHash de `imagehash` siempre tiene 32 unos: las distancias son pares
+- `phash` compara cada coeficiente DCT con la mediana de los 64, así que todos los hashes tienen 32 bits en 1 (62,115 de 62,120; los 5 restantes son imágenes uniformes, p. ej. `8000000000000000`). La distancia entre dos hashes es siempre par: los umbrales útiles son 0, 2, 4 y 6; "≤ 4" significa "≤ 2 intercambios de bits".
+
+## H-085 · 2026-09-24 · [Hashes] La concordancia de títulos cae de 73–82 % (d ≤ 4) a 6 % (d = 10): el corte natural es 4
+- Pares entre proveedores con foto informativa: d=0 80 %, d=2 73 %, d=4 82 %, d=6 54 %, d=8 22 %, d=10 6 % comparten al menos una palabra del título; la línea base con pares aleatorios es 1.3 %.
+- Vecino más cercano de otro proveedor por producto: pico en 0 (5.1 %), cola en 2–4 (4.3 %) y la masa del fondo en 10–15 bits (71 %). La columna "mismo proveedor" no sirve como nula (menos candidatos). Evidencia: §5.2 y §6.
+
+## H-086 · 2026-09-24 · [Hashes] Placeholders: el umbral "> 50 productos" solo atrapa 2 hashes
+- Solo 2 pHash superan 50 productos (84 cada uno, proveedor 32448: foto de caja y de medidas de 85 lienzos). Otros 17 están entre 11 y 50 productos: fotos negras `OIP.webp` (29 y 26 productos, 2 proveedores), imagen uniforme `8000000000000000` (17 productos, 7 proveedores), banner "PRIVADO" (11, 2), fichas de un solo proveedor.
+- Se añadió la regla de imagen genérica (familia ≥ 6 productos con títulos incoherentes): 469 imágenes de 321 productos. Evidencia: §4.
+
+## H-087 · 2026-09-24 · [Hashes] Secuencias desincronizadas en `mse_dev` y `.gitignore` que ocultaba modelos nuevos
+- `django_migrations_id_seq` estaba en 1 con 20 filas: `migrate` creó `image_hashes` pero falló al registrar la migración (`duplicate key … id=1`). Se reparó con `setval(…, max(id))`, se borró la tabla vacía y se re-aplicó `0004_image_hashes`.
+- `product_images_id_seq` también está en 1 (máx. id 66,661): el loader fallará al insertar imágenes nuevas. **No se tocó**; lo debe arreglar quien importe o cargue datos (probablemente pase lo mismo en otras tablas importadas).
+- El patrón `models/` de `.gitignore` ignoraba cualquier archivo nuevo en `saturation_engine/models/`; se ancló a `/models/` en esta rama.
+
+## H-088 · 2026-09-24 · [Hashes] 6,409 productos (24.7 %) no tienen filas en `product_images`
+- De ellos, 6,109 tienen galería en `raw_data` y `url_image_s3`, y ninguno tiene embedding visual. Son invisibles para el pipeline visual y para los hashes. Hay que rellenar `product_images` desde `raw_data.gallery` (loader/higiene) y luego correr `compute_image_hashes --only-missing`.
+
+## H-089 · 2026-09-24 · [Hashes] 7.3 % de las imágenes son copias de fotos de MercadoLibre
+- 4,662 URLs contienen el patrón `D_NQ_NP_…-MCO/MLA/MLU<id>_<mmaaaa>` (foto descargada de MercadoLibre). 75 IDs de foto de MercadoLibre se repiten entre productos de proveedores distintos (156 productos): señal barata de "misma foto de origen", complementaria al hash.
