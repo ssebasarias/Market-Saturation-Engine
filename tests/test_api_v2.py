@@ -664,3 +664,30 @@ def test_migration_0014_backfills_origin_from_notes_prefix():
     for lab in (old, kept, plain):
         lab.refresh_from_db()
     assert (old.origin, kept.origin, plain.origin) == ("candidate_pairs:gray", "random", None)
+
+
+@pytest.mark.django_db
+class QueryCountTests(V2Base):
+    """Review: list endpoints must not issue queries per row (no N+1)."""
+
+    def _count(self, url):
+        from django.test.utils import CaptureQueriesContext
+
+        with CaptureQueriesContext(connection) as ctx:
+            r = self.client.get(url)
+        assert r.status_code == 200, r.content
+        return len(ctx.captured_queries)
+
+    def test_list_endpoints_query_count_does_not_grow_with_rows(self):
+        urls = ["/api/v2/winners/", "/api/v2/families/", "/api/v2/overview/",
+                "/api/v2/review/pairs/?strategy=winners&limit=50"]
+        before = {u: self._count(u) for u in urls}
+        extra = [Supplier.objects.create(supplier_id=200 + i, store_name=f"Extra {i}") for i in range(4)]
+        for i in range(4):
+            a = mk_product(900 + 2 * i, extra[i], f"Extra {i}", f"extra {i}")
+            b = mk_product(901 + 2 * i, extra[(i + 1) % 4], f"Extra {i} b", f"extra {i}")
+            fam = mk_cluster(ClusterV2.LEVEL_FAMILY, f"Familia extra {i}", [a, b])
+            c = mk_cluster(ClusterV2.LEVEL_PRODUCT, f"Extra {i}", [a, b], parent=fam)
+            mk_winner(c, "UNVERIFIED", 0.5, 0.4, 10 + i)
+        after = {u: self._count(u) for u in urls}
+        assert after == before
