@@ -1,0 +1,94 @@
+"""Score the PRODUCT clusters of a v2 build and upsert ``WinnerV2`` (plan-v2 phase 4).
+
+    py manage.py score_winners_v2 --build cv2.1
+    py manage.py score_winners_v2 --build cv2.1 --alpha 0.10 --pi 1.0 --min-listings 1 --rebuild
+    py manage.py score_winners_v2 --build demo --dry-run --json-out summary.json
+
+For every PRODUCT cluster: recount distinct active sellable suppliers
+(``saturation_metrics.distinct_active_suppliers``), margin, posterior of the
+true supplier count, ``p_low_saturation`` = P(S <= 2), ``s_upper90``,
+conservative bound, ``winner_score``, verification status, Bayesian-FDR
+``is_candidate`` (at ``--alpha``, only clusters with <= 2 suppliers, sellable,
+not REJECTED), ``rank`` among candidates and ``ClusterV2.competition_tier``.
+Idempotent: one ``WinnerV2`` per cluster, updated in place (``--rebuild``
+deletes the build's rows first). See ``docs/winners-v2.md``.
+"""
+
+from __future__ import annotations
+
+import json
+import time
+
+from django.core.management.base import BaseCommand, CommandError
+
+from saturation_engine.models import ClusterV2
+from saturation_engine.services.winners_v2 import config as wconfig
+from saturation_engine.services.winners_v2.scoring import load_build, persist, score_build
+
+
+class Command(BaseCommand):
+    help = "Bayesian winner scoring v2 for the PRODUCT clusters of a build (writes WinnerV2)."
+
+    def add_arguments(self, parser):
+        parser.add_argument("--build", required=True, help="clusters_v2.build_version to score")
+        parser.add_argument("--alpha", type=float, default=None, help="Bayesian FDR level (default 0.10)")
+        parser.add_argument("--pi", type=float, default=None,
+                            help="sampling fraction of the Dropi catalogue (default 1.0 = inside the snapshot)")
+        parser.add_argument("--min-listings", type=int, default=None, help="minimum sellable listings (default 1)")
+        parser.add_argument("--lam", type=float, default=None,
+                            help="force a constant expected number of intruder suppliers per cluster "
+                                 "(default: intruder_rate * mean(k - 1))")
+        parser.add_argument("--lfdr-max", type=float, default=None,
+                            help="cap on each candidate's local fdr 1 - p_low (default 2*alpha; 1.0 = pure FDR)")
+        parser.add_argument("--error-model", choices=["explicit", "rho"], default=None,
+                            help="explicit pending units (default) or the rho-only shortcut")
+        parser.add_argument("--decisions-build", default=None,
+                            help="pair_decisions.build_version to read (default: same build, else the latest)")
+        parser.add_argument("--prior-source", choices=["auto", "build", "title_core"], default="auto",
+                            help="counts used to fit the prior (auto: the build if it has >= 200 clusters)")
+        parser.add_argument("--rebuild", action="store_true", help="delete the build's WinnerV2 rows first")
+        parser.add_argument("--dry-run", action="store_true", help="score and print, do not write")
+        parser.add_argument("--json-out", default=None, help="write the run summary as JSON here")
+
+    def handle(self, *args, **opts):
+        build = opts["build"]
+        if not ClusterV2.objects.filter(build_version=build, level=ClusterV2.LEVEL_PRODUCT).exists():
+            raise CommandError(f"no PRODUCT clusters with build_version={build!r}")
+        cfg = wconfig.merged(alpha=opts["alpha"], pi=opts["pi"], min_listings=opts["min_listings"],
+                             error_model=opts["error_model"], lam=opts["lam"],
+                             lfdr_max=opts["lfdr_max"])
+        if not 0.0 < cfg["pi"] <= 1.0:
+            raise CommandError("--pi must be in (0, 1]")
+        if not 0.0 < cfg["alpha"] < 1.0:
+            raise CommandError("--alpha must be in (0, 1)")
+
+        t0 = time.monotonic()
+        data = load_build(build, decisions_build=opts["decisions_build"], cfg=cfg,
+                          prior_source=opts["prior_source"], progress=lambda m: self.stdout.write(f"  {m}"))
+        t1 = time.monotonic()
+        result = score_build(data, cfg)
+        t2 = time.monotonic()
+        summary = result.summary()
+        summary["timing_s"] = {"load": round(t1 - t0, 2), "score": round(t2 - t1, 2)}
+        for m in data.recount_mismatches[:20]:
+            self.stdout.write(self.style.WARNING(
+                f"  recount cluster {m['cluster_id']}: stored {m['stored']} -> {m['recount']}"))
+        if opts["dry_run"]:
+            summary["written"] = None
+        else:
+            summary["written"] = persist(result, rebuild=opts["rebuild"])
+            summary["timing_s"]["persist"] = round(time.monotonic() - t2, 2)
+        top = sorted((r for r in result.rows if r.is_candidate), key=lambda r: r.rank)[:10]
+        summary["top10"] = [
+            {"rank": r.rank, "cluster_id": r.cluster_id, "title": r.canonical_title, "n_suppliers": r.k,
+             "p_low": round(r.p_low, 4), "p_low_lb": round(r.p_low_lb, 4), "status": r.status,
+             "margin": None if r.margin is None else round(r.margin, 3), "score": round(r.winner_score, 4)}
+            for r in top
+        ]
+        self.stdout.write(json.dumps(summary, ensure_ascii=False, indent=2, default=str))
+        if opts["json_out"]:
+            with open(opts["json_out"], "w", encoding="utf-8") as fh:
+                json.dump(summary, fh, ensure_ascii=False, indent=2, default=str)
+        self.stdout.write(self.style.SUCCESS(
+            f"build {build}: {summary['candidates']} candidates of {summary['naive_winners']} clusters with "
+            f"<= 2 suppliers (alpha {cfg['alpha']}, pi {cfg['pi']}, set FDR {summary['fdr']})"))
