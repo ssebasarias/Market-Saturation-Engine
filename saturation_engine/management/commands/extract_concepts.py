@@ -260,8 +260,9 @@ class Command(BaseCommand):
             f"productos_llm={sum(len(m) for _, m in llm_groups)} tamaños={dict(sorted(sizes.items()))}"
         )
         if opts["plan"]:
-            for rate in (900, 1100, 1800):
-                self.stdout.write(f"[plan] a {rate} llamadas/h -> {len(llm_groups) / rate:.1f} h")
+            # measured on a dedicated GPU (RTX 4060 Laptop, prompt concept-v2.4, 1 product per call)
+            for label, rate in (("qwen3:8b", 1650), ("gemma3:4b", 3200)):
+                self.stdout.write(f"[plan] {label} ~{rate} grupos/h -> {len(llm_groups) / rate:.1f} h de GPU dedicada")
             return
 
         for donor, todo in resume_groups:

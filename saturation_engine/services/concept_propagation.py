@@ -7,7 +7,7 @@ title). A label is copied only when all of these hold:
 1. at least one neighbour has cosine >= ``floor`` (otherwise ``sin_vecinos``);
 2. the best neighbour has cosine >= ``min_sim`` (``similitud_baja``);
 3. the majority label covers >= ``min_agreement`` of the neighbours above the
-   floor (``desacuerdo``);
+   floor (``desacuerdo``); the share is rounded to 2 decimals, so 2 of 3 = 0.67;
 4. the single most similar neighbour carries the majority label
    (``top1_discrepa``) — a lone look-alike with a different function vetoes.
 
@@ -81,7 +81,7 @@ def knn_vote(
             agreement = counts[majority] / len(neigh)
             if best_sim < min_sim:
                 reason, label = "similitud_baja", None
-            elif agreement < min_agreement:
+            elif round(agreement, 2) < min_agreement:
                 reason, label = "desacuerdo", None
             elif seed_labels[best_j] != majority:
                 reason, label = "top1_discrepa", None

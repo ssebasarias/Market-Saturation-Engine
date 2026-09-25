@@ -16,11 +16,12 @@ precision without writing anything.
 
 from __future__ import annotations
 
+import unicodedata
 from collections import Counter
 
 from django.core.management.base import BaseCommand
 from django.db import transaction
-from django.db.models import Count
+from django.db.models import Count, Q
 
 from saturation_engine.models import Concept, Product, ProductConcept
 from saturation_engine.services.concept_embeddings import (
@@ -47,7 +48,14 @@ def make_embedder(model: str, batch_size: int) -> OllamaEmbedder:
 
 
 def _title_text(title: str | None) -> str:
-    return " ".join((title or "").split()) or "(sin título)"
+    """Text embedded for a title: NFKC + casefold + single spaces.
+
+    bge-m3 is case-sensitive: "ENVIO PRIORITARIO" vs "envio prioritario" scored
+    0.871 and "CEPILLO SECADOR ONE STEP" vs "Cepillo secador one step" 0.907
+    (H-057), below the 0.92 bar although they are the same listing text.
+    """
+    text = unicodedata.normalize("NFKC", title or "").casefold()
+    return " ".join(text.split()) or "(sin título)"
 
 
 class Command(BaseCommand):
@@ -65,6 +73,8 @@ class Command(BaseCommand):
         parser.add_argument("--embed-batch", type=int, default=DEFAULT_EMBED_BATCH)
         parser.add_argument("--cache", type=str, default=DEFAULT_CACHE)
         parser.add_argument("--dry-run", action="store_true")
+        parser.add_argument("--replace-knn", action="store_true",
+                            help="vuelve a votar las fichas PROPAGATED_KNN existentes (y borra las que ya no pasan)")
         parser.add_argument("--evaluate", action="store_true",
                             help="leave-one-out sobre las semillas; no escribe")
         parser.add_argument("--show", type=int, default=20, help="ejemplos a imprimir")
@@ -98,7 +108,12 @@ class Command(BaseCommand):
             self._evaluate(seeds, seed_vecs, seed_labels, opts)
             return
 
-        targets_qs = Product.objects.filter(concept_card__isnull=True).order_by("product_id")
+        targets_qs = Product.objects.filter(concept_card__isnull=True)
+        if opts["replace_knn"]:
+            targets_qs = Product.objects.filter(
+                Q(concept_card__isnull=True) | Q(concept_card__source=ProductConcept.Source.PROPAGATED_KNN)
+            )
+        targets_qs = targets_qs.order_by("product_id")
         if opts["ids_file"]:
             targets_qs = targets_qs.filter(product_id__in=read_ids_file(opts["ids_file"]))
         targets = list(targets_qs.values_list("product_id", "title"))
@@ -117,8 +132,16 @@ class Command(BaseCommand):
         reasons = Counter(v.reason for v in votes)
         assigned = [(t, v) for t, v in zip(targets, votes) if v.label is not None]
 
-        if assigned and not opts["dry_run"]:
-            self._write(assigned, seeds, opts)
+        if not opts["dry_run"]:
+            if assigned:
+                self._write(assigned, seeds, opts)
+            if opts["replace_knn"]:
+                stale = [pid for (pid, _), v in zip(targets, votes) if v.label is None]
+                removed, _ = ProductConcept.objects.filter(
+                    product_id__in=stale, source=ProductConcept.Source.PROPAGATED_KNN
+                ).delete()
+                if removed:
+                    self.stdout.write(f"[replace-knn] {removed} fichas kNN que ya no pasan fueron borradas")
 
         self.stdout.write(
             f"[propagate] semillas={len(seeds)} objetivos={len(targets)} asignados={len(assigned)} "

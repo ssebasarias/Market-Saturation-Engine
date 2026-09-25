@@ -147,6 +147,14 @@ def test_knn_vote_requires_top1_in_majority():
     assert vote.label is None and vote.reason == "top1_discrepa"
 
 
+def test_knn_vote_two_of_three_meets_067():
+    seeds = np.stack([_unit(1, 0, 0), _unit(1, 0.01, 0), _unit(1, 0.3, 0)])
+    labels = ["A", "A", "B"]
+    (vote,) = knn_vote(np.stack([_unit(1, 0, 0)]), seeds, labels, k=10, min_sim=0.92,
+                       min_agreement=0.67, floor=0.80)
+    assert vote.label == "A" and vote.agreement == pytest.approx(2 / 3)
+
+
 def test_knn_vote_excludes_masked_neighbours():
     seeds = np.stack([_unit(1, 0, 0), _unit(1, 0.02, 0)])
     labels = ["A", "B"]

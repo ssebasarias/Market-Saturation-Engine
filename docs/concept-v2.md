@@ -47,9 +47,9 @@ Cada dominio lleva una descripción de qué entra en él y esa descripción va e
 ## 4. Extractor (`services/concept_extractor.py`)
 
 - **Ollama `/api/chat`** con `format` = JSON Schema. Parámetros: `think:false` (qwen3), `temperature:0`, `num_predict:250`, `num_ctx:6144`, `keep_alive:"30m"` y timeout de 180 s. La carga en frío de qwen3:8b tarda ~28 s.
-- **Prompt en español** (versión vigente `concept-v2.2`):
+- **Prompt en español** (versión vigente `concept-v2.4`):
   - Reglas explícitas: la función separa conceptos, las variantes no, los personajes y formas van a `variante.personaje`, se ignora el texto de garantía o envío, y "sin identificar" en lugar de inventar.
-  - **9 ejemplos fijos** como turnos de chat: peluche térmico → salud; oso teddy y jirafa → el mismo "peluche de juguete"; peluche para perro → mascotas; mochila de peluche → bolsos; "COMBO W26 PRO MAX + AIRPODS" → combo; "ENVIO PRIORITARIO" → no_producto; código críptico → "sin identificar"; camiseta con color y talla.
+  - **10 ejemplos fijos** como turnos de chat: peluche térmico → salud; oso teddy, jirafa y peluche gigante de gato → el mismo "peluche de juguete"; peluche para perro → mascotas; mochila de peluche → bolsos; "COMBO W26 PRO MAX + AIRPODS" → combo; "ENVIO PRIORITARIO" → no_producto; código críptico → "sin identificar"; camiseta con color y talla.
   - La parte estática va primero y no cambia entre llamadas, así Ollama reutiliza la caché del prefijo.
 - **Entrada:**
   - título;
@@ -91,6 +91,7 @@ py manage.py canonicalize_concepts
 
 # propagar a productos sin ficha por vecinos de título concordantes
 py manage.py propagate_concepts --min-sim 0.92 --min-agreement 0.67
+py manage.py propagate_concepts --replace-knn       # vuelve a votar las fichas kNN existentes
 py manage.py propagate_concepts --evaluate          # precisión leave-one-out, no escribe
 
 # acuerdo entre modelos + hoja de revisión para el dueño
@@ -130,6 +131,7 @@ py manage.py compare_concepts --b gemma.csv --label-a qwen3 --label-b gemma3 --o
   - "sin identificar" y `no_clasificado` nunca se canonizan: son candidatos para una pasada con VLM.
 - **Propagación:**
   - Solo desde semillas `LLM` o `PROPAGATED_TITLE` que ya tengan `concept_key`. Nunca desde otras propagaciones kNN, para no encadenar errores.
+  - El título se embebe en NFKC y minúsculas, porque bge-m3 distingue mayúsculas: "ENVIO PRIORITARIO" frente a "envio prioritario" da 0,871 (H-057).
   - Por cada producto sin ficha se toman los 10 vecinos de título más cercanos (bge-m3, caché en `datasets/cache/title_bge_m3.npy`).
   - Se asigna solo si se cumplen tres condiciones:
     - el mejor vecino tiene coseno ≥ 0,92;
@@ -143,3 +145,20 @@ py manage.py compare_concepts --b gemma.csv --label-a qwen3 --label-b gemma3 --o
 - La agrupación por título idéntico ahorra poco en este catálogo: 25.958 productos → **24.924 grupos** (H-051). El costo real depende de la velocidad del modelo y de la propagación kNN.
 - `dominio_uso` es plano. El mapeo a la Google Product Taxonomy (research 03 §1) queda para después y se haría **por concepto** (cientos), no por aviso.
 - Varios ejemplos fijos son casi iguales a productos de la muestra de validación ("ENVIO PRIORITARIO", "COMBO W26…"). En esos casos el acierto no prueba generalización; la evidencia lo marca.
+
+## 8. Corrida masiva recomendada (D-055, H-058)
+
+Requisito: la GPU queda para un solo modelo durante la corrida. Si otro agente usa Ollama a la vez, el tiempo de reloj se multiplica ×4 a ×8 y los cambios de modelo pueden bloquearse (H-054).
+
+```bash
+# ventana 1 y siguientes, con el mismo comando: reanuda solo
+py manage.py extract_concepts --only-missing --model qwen3:8b --order groups     --max-minutes 480 --unload-others --progress-every 50
+# al terminar todos los grupos (~15 h de GPU dedicada para 24.9k grupos):
+py manage.py extract_concepts --retry-failed --model qwen3:8b
+py manage.py canonicalize_concepts                  # recalibrar --threshold (~0.87) con compare/evaluate
+py manage.py propagate_concepts --evaluate          # precisión de kNN a escala
+```
+
+- Una sola noche con cobertura total: `--model gemma3:4b` (~7,8 h). Calidad menor: une peor las variantes y marca algunos `no_producto` falsos (H-055).
+- Para dar prioridad a los candidatos a ganador, pasar `--ids-file` con sus `product_id` antes de la corrida general.
+- Para reiniciar la muestra de validación: `DELETE FROM product_concepts;` (60 fichas LLM/título y 18 kNN) y `DELETE FROM concepts;`. No es necesario, porque `--only-missing` reutiliza las fichas LLM y reemplaza las kNN.

@@ -66,3 +66,96 @@ Formato: **ID · Fecha · Título** → Contexto / Opciones / Decisión / Eviden
 ## D-012 · 2026-09-24 · Rangos de IDs por actor en la bitácora
 - Hallazgos: H-001…029 orquestador, H-030…039 higiene, H-040…049 similitud, H-050…059 concepto, H-060…069 clúster, H-070…079 ganadores, H-080…089 hashes, H-090…099 juez. Decisiones: D-001…019 orquestador, D-020…029 scraper, D-030…039 higiene, D-040…044 similitud, D-045…049 hashes, D-050…059 concepto, D-060…069 clúster, D-070…079 ganadores, D-080…089 juez.
 - **Estado:** vigente.
+
+## D-050 · 2026-09-24 · Ficha de concepto con dominio de uso de lista cerrada (25) y nunca adivinar
+- **Contexto:** H-013/H-020. El clasificador v1 producía texto libre en inglés, sin vocabulario, y no guardaba nada si fallaba. El encargo pide separar por **función** (peluche térmico ≠ peluche de juguete ≠ peluche para perro) y unir variantes.
+- **Opciones:** (a) clasificar el título en una taxonomía profunda (GPT/GS1); (b) ficha plana {tipo, función, usuario, dominio de uso, concepto, variantes}; (c) solo embeddings.
+- **Decisión:** (b), según research 03 §3/§5.
+  - `dominio_uso` sale de una lista fija de 25 dominios en español (`services/concept_taxonomy.py`), impuesta por `enum` en el JSON Schema. La lista incluye `fiestas_eventos`, `bienestar_sexual` y `no_producto`, que en la prueba de research 03 faltaban.
+  - `no_clasificado` solo se usa al guardar, cuando la respuesta no valida; el LLM nunca lo ve.
+  - La conversión de respuestas libres acepta únicamente alias inequívocos.
+  - `usuario_objetivo` también usa `enum` (7 valores), que es más barato y consistente que el texto libre.
+- **Evidencia:** `docs/evidencia/2026-09-24-concept-v2.md` §2; H-050.
+- **Estado:** vigente.
+
+## D-051 · 2026-09-24 · Salida del LLM con claves cortas y opcionales omitidas (prompt vigente `concept-v2.4`)
+- **Contexto:** la generación domina la latencia (H-052). Con claves largas y `null` explícitos (v2.0), cada producto costaba ~130 tokens.
+- **Decisión:**
+  - El LLM responde `tipo, funcion, usuario, dominio, concepto, variante{…}, combo, vendible, [marca], [motivo]`.
+  - Omite las claves vacías y los ejemplos van en JSON compacto.
+  - `result_from_obj` traduce las claves a los campos de `ProductConcept` y acepta también las claves largas.
+  - Los campos del modelo de datos son los del encargo.
+- **Evidencia:** H-052 (×1,93 productos/h en gemma3:4b).
+- **Estado:** vigente.
+
+## D-052 · 2026-09-24 · La forma o el personaje nunca entran al concepto, tampoco "astronauta"
+- **Contexto:** el encargo cita "proyector de estrellas astronauta" como ejemplo de concepto, pero también exige que oso, conejo y jirafa sean el mismo concepto. El plan v2 (principio 4) define la familia como función + tipo de objeto, **sin** atributos de variante. Research 02 §2 separa tres niveles: concepto → línea de producto → SKU. H-018 advierte que el error caro es fragmentar.
+- **Decisión:**
+  - El concepto es grueso y prioriza el recall: forma, animal y personaje, con licencia o no, van siempre a `variante.personaje`.
+  - "Proyector Astronauta" queda como `proyector de estrellas`, sin el personaje en el concepto.
+  - Separar el astronauta de la tortuga le toca al nivel producto (fase 3, imagen + juez), que nunca cruza conceptos.
+- **Estado:** vigente. Es un desvío consciente del ejemplo del encargo. Si el dueño quiere conceptos más finos, basta cambiar la regla 2 del prompt.
+
+## D-053 · 2026-09-24 · Agrupación por título conservadora (`dedup_key`) y local
+- **Decisión:**
+  - `dedup_key` = NFKC + minúsculas + sin tildes + sin puntuación + espacios colapsados. Plegar las tildes une "envío"/"envio".
+  - Color, talla y números se **conservan**, porque el grupo copia `atributos_variante` del representante.
+  - La clave agresiva (sin colores, tallas ni números) se descarta: apenas baja de 24.924 a 23.838 grupos y mezcla títulos genéricos.
+  - Representante del grupo: el miembro con la descripción más larga.
+  - El orquestador la cambiará por el normalizador compartido de `feat/data-hygiene`.
+- **Evidencia:** H-051.
+- **Estado:** vigente (provisional hasta la fusión con higiene).
+
+## D-054 · 2026-09-25 · Un producto por llamada por defecto (`--batch-size 1`); lotes de hasta 5 solo como opción
+- **Contexto:** el encargo pide medir si 5 productos por prompt es más rápido por producto (25 productos, en vivo).
+- **Decisión:** modo individual. Con la GPU dedicada el lote da +2,6 % (qwen3) y −1 % (gemma3), y en gemma3 la consistencia del concepto baja (11/25 idénticos al modo individual). El modo lote queda disponible, con recaída al modo individual para los ítems rotos.
+- **Evidencia:** H-053; `docs/evidencia/2026-09-24-concept-v2.md` §4.3.
+- **Estado:** vigente.
+
+## D-055 · 2026-09-25 · Modelo por defecto `qwen3:8b` para la corrida masiva; gemma3:4b solo si hay que terminar en una noche
+- **Contexto:** el plan v2 (D-011) proponía gemma3:4b para la extracción masiva por velocidad. La validación muestra otra cosa:
+  - qwen3 une variantes (5–7/9 peluches de juguete con el mismo concepto, frente a 2–3/9 de gemma3);
+  - qwen3 acierta más dominios (87/93 % frente a 83/88 %);
+  - gemma3 comete errores de `no_producto` sobre productos reales, que los sacarían del conteo de competidores.
+- **Costo:** qwen3 ≈ 15,1 h de GPU dedicada para los 24.924 grupos (dos ventanas con `--max-minutes` y `--only-missing`); gemma3 ≈ 7,8 h.
+- **Decisión:** `qwen3:8b`, un producto por llamada, `--order groups`. Si el orquestador necesita cobertura total en una sola noche, usar gemma3:4b y luego reprocesar con qwen3 por prioridad (`--ids-file` con los candidatos a ganador).
+- **Modifica:** D-011 (solo en la parte de la extracción de conceptos).
+- **Estado:** vigente.
+
+## D-056 · 2026-09-24 · Qué se guarda cuando algo falla
+- **Decisión:**
+  - Respuesta que no valida (parse o schema, tras 1 reintento con temperatura 0,3): se guarda `no_clasificado` con el motivo en `raw_json._meta.error`. Así nunca bloquea la cola, que era la inanición del v1 (H-013), y se reprocesa con `--retry-failed`.
+  - Error de transporte (timeout, Ollama caído, HTTP): **no** se guarda. Tras 3 seguidos la corrida aborta y los grupos quedan para `--only-missing`.
+  - El precalentamiento hace 1 intento: si el modelo no carga en 180 s, el comando termina con un mensaje (H-054).
+  - `--unload-others` (opcional) descarga los demás modelos antes de empezar.
+  - Las fichas `PROPAGATED_KNN` las reemplaza el LLM en `--only-missing`.
+- **Estado:** vigente.
+
+## D-057 · 2026-09-24 · Centinela "sin identificar" para avisos crípticos
+- **Contexto:** con título en clave y sin descripción ("A053"), gemma3 inventó "camiseta básica" (prompt v2.1).
+- **Decisión:**
+  - La regla 6 y un ejemplo fijo ("REF B-217") piden `concepto = "sin identificar"`, con el dominio más probable según las categorías.
+  - v2.3 restringió el centinela a títulos que no nombran ningún objeto: qwen3 había marcado "JOGGER HOMBRE AZUL REY XL".
+  - Esas fichas no se canonizan ni sirven de semilla. Son candidatas a una pasada con VLM (research 03, recomendación 8).
+- **Estado:** vigente.
+
+## D-058 · 2026-09-25 · Canonización por dominio y propagación kNN conservadora
+- **Canonización:**
+  - Embeddings bge-m3 (`/api/embed`, lotes de 64, caché en `datasets/cache/concept_bge_m3.npy`) de cada cadena `concepto`.
+  - Aglomerativo de enlace promedio con coseno ≥ 0,90, dentro de cada dominio.
+  - La clave es `dominio|slug` de la cadena más frecuente.
+  - `Concept.embedding` = centroide ponderado. Es idempotente; los huérfanos quedan con `n_products=0` (`--prune` los borra).
+- **Propagación:**
+  - Solo desde semillas `LLM` o `PROPAGATED_TITLE` con `concept_key`, nunca desde otras propagaciones kNN.
+  - El título se embebe en NFKC y minúsculas (H-057), con caché en `datasets/cache/title_bge_m3.npy`.
+  - Toma los 10 vecinos más cercanos y cuenta solo los que tienen coseno ≥ 0,80.
+  - Asigna si el mejor vecino tiene coseno ≥ 0,92, la mayoría llega a ≥ 0,67 (redondeado; 2/3 pasa) y el vecino más parecido está en esa mayoría (veto top-1).
+  - `--evaluate` mide cobertura y precisión con leave-one-out; `--replace-knn` vuelve a votar las fichas kNN.
+- **Evidencia:** H-056, H-057.
+- **Estado:** vigente. Los umbrales hay que recalibrarlos a escala; se sugiere ~0,87 para la canonización.
+
+## D-059 · 2026-09-24 · Migración `0007_product_concepts` aplicada en `mse_dev`; BD de pruebas propia
+- `0007` depende solo de `0002_initial`: `0006` queda reservada para la migración de fusión. Se aplicó con `migrate saturation_engine 0007_product_concepts`, que convive con `0003_hygiene_fields` y `0004_image_hashes`, ya aplicadas por otras ramas.
+- Los tests de concepto crean `test_mse_dev_concept`, con sufijo propio, para no chocar con sesiones pytest de otras ramas, que destruyen `test_mse_dev` al empezar.
+- `pytest.ini`, `tests/__init__.py` y `tests/conftest.py` son byte a byte los de `feat/data-hygiene` (726ac7e), para fusionar sin conflictos.
+- **Estado:** vigente.

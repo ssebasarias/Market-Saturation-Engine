@@ -1,0 +1,9 @@
+[plan] productos=60 grupos=56 ya_hechos=0 completables_sin_llm=0 grupos_llm=56 productos_llm=60 tamaños={1: 52, 2: 4}
+[warmup] modelo qwen3:8b listo en 81.8s
+[progreso] grupos 10/56 productos=14 ok=10 fallos=0 json_fail_1er_intento=0.0% 351 prod/h 251 grupos/h (14.37 s/grupo, 66.6 tok)
+[progreso] grupos 20/56 productos=24 ok=20 fallos=0 json_fail_1er_intento=0.0% 305 prod/h 254 grupos/h (14.18 s/grupo, 65.9 tok)
+[progreso] grupos 30/56 productos=34 ok=30 fallos=0 json_fail_1er_intento=0.0% 274 prod/h 242 grupos/h (14.88 s/grupo, 66.3 tok)
+[progreso] grupos 40/56 productos=44 ok=40 fallos=0 json_fail_1er_intento=0.0% 240 prod/h 218 grupos/h (16.5 s/grupo, 66.0 tok)
+[progreso] grupos 50/56 productos=54 ok=50 fallos=0 json_fail_1er_intento=0.0% 220 prod/h 204 grupos/h (17.66 s/grupo, 66.1 tok)
+[final] grupos 56/56 productos=60 ok=56 fallos=0 json_fail_1er_intento=0.0% 213 prod/h 198 grupos/h (18.13 s/grupo, 66.4 tok)
+METRICS {"groups_llm": 56, "groups_total": 56, "products_written": 60, "propagated_title": 4, "ok": 56, "failed": 0, "json_fail_first_attempt_rate": 0.0, "final_fail_rate": 0.0, "batch_fallbacks": 0, "transport_fail_not_stored": 0, "sin_identificar": 3, "no_producto": 2, "errors": {}, "elapsed_s": 1015.4, "groups_per_h": 198.5, "products_per_h": 212.7, "avg_s_per_group": 18.13, "avg_eval_tokens": 66.4, "avg_compute_s_per_group": 2.739, "compute_groups_per_h": 1314.3, "stop": "completo", "model": "qwen3:8b", "batch_size": 1, "prompt_version": "concept-v2.2"}

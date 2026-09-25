@@ -303,6 +303,27 @@ def test_propagate_assigns_only_confident_neighbours(fake_embed, tmp_path):
     assert "[evaluate]" in ev
 
 
+def test_propagate_title_text_is_case_insensitive():
+    from saturation_engine.management.commands.propagate_concepts import _title_text
+
+    assert _title_text("ENVIO  PRIORITARIO") == _title_text("envio prioritario") == "envio prioritario"
+    assert _title_text(None) == "(sin título)"
+
+
+def test_propagate_replace_knn_revotes_and_drops_stale(fake_embed, tmp_path):
+    _seed_cards()
+    _run("canonicalize_concepts", "--cache", str(tmp_path / "c.npy"), "--threshold", "0.60")
+    _mk(30, "Taladro percutor")
+    ProductConcept.objects.create(product_id=30, dominio_uso="juguetes_juegos", concepto="peluche de juguete",
+                                  source="PROPAGATED_KNN", concept_key_id="juguetes_juegos|peluche-de-juguete")
+    cache = str(tmp_path / "t.npy")
+    _run("propagate_concepts", "--cache", cache, "--min-sim", "0.80", "--floor", "0.5")
+    assert ProductConcept.objects.filter(product_id=30).exists()  # untouched without the flag
+    out = _run("propagate_concepts", "--cache", cache, "--min-sim", "0.80", "--floor", "0.5", "--replace-knn")
+    assert not ProductConcept.objects.filter(product_id=30).exists()
+    assert "[replace-knn] 1" in out
+
+
 def test_compare_concepts_agreement_and_review_sheet(fake_embed, tmp_path):
     _seed_cards()
     other = tmp_path / "gemma.csv"
