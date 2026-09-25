@@ -123,14 +123,18 @@ dicen cuántas cuentas hay detrás y con qué versión.
 
 - **Falsos positivos posibles por nombre + ciudad.** Un nombre de marca revendido por tiendas distintas de la misma
   ciudad se une: «Sokany Bogota», «SOKANY», «Sokany» (tres teléfonos distintos; dos comparten persona, la tercera entra
-  solo por ciudad). `name_city` explica 27 cuentas de 238. Si un grupo resulta falso, la solución es una regla nueva
+  solo por ciudad). `name_city` es el `reason` de 27 de las 236 cuentas agrupadas. Si un grupo resulta falso, la solución es una regla nueva
   (versión `sg-v2`) o una lista de excepciones, no editar filas a mano (la próxima corrida las reescribe).
 - **Teléfonos distintos no vetan**: «LIFE & NATURA» (205052, 281694) tiene dos teléfonos y los anotadores confirmaron
   que es una sola empresa (H-212).
-- **Falsos negativos**: 43 % de las cuentas no tiene teléfono válido y 95 % no tiene URL útil; dos cuentas del mismo
+- **Falsos negativos**: 43.5 % de las cuentas no tiene teléfono válido y 94.8 % no tiene URL útil; dos cuentas del mismo
   negocio con nombres distintos y sin teléfono no se unen. Las bodegas compartidas no se usan (agencias logísticas).
+- **Falsos negativos por la persona genérica**: «MODA LANDAZURY» 14341 (persona «Victor», sin ciudad) ya no se une a
+  1381 como en la medición de la calibración, ni las dos cuentas «Ofertix» (persona «Fernando», compartida por más de 10
+  cuentas); a cambio se separan «Novedades», «La Bodega», «Chic» y «Shopping» (nombres genéricos). Comparación completa:
+  [compare-calibracion.md](evidencia/supplier-identity/compare-calibracion.md).
 - **Una versión a la vez**: el `group_id` que muestra la API es el de las filas actuales, aunque el build se haya
   contado con una construcción anterior de la misma versión (el loader añade cuentas; la verificación SQL y el
   recuento de ganadores avisan si el conteo guardado ya no coincide).
 - **Umbrales sin etiquetas**: los topes (4 cuentas por clave, 10 por persona) y las listas de palabras salen de la
-  inspección de los datos de hoy (4,751 cuentas), no de un conjunto etiquetado de pares de cuentas.
+  inspección de los datos de hoy (4,805 cuentas), no de un conjunto etiquetado de pares de cuentas.

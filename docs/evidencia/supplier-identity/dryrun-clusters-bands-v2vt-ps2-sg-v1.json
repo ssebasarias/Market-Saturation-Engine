@@ -17,13 +17,13 @@
   },
   "supplier_identity": {
     "version": "sg-v1",
-    "accounts_in_universe": 4752,
-    "identities_in_universe": 4624,
-    "accounts_grouped_in_universe": 238,
-    "rows": 4751,
-    "accounts_grouped": 238,
-    "identities": 4623,
-    "built_at": "2026-09-25T14:52:02+00:00"
+    "accounts_in_universe": 4779,
+    "identities_in_universe": 4652,
+    "accounts_grouped_in_universe": 236,
+    "rows": 4805,
+    "accounts_grouped": 236,
+    "identities": 4678,
+    "built_at": "2026-09-25T14:59:59+00:00"
   },
   "config": {
     "bands": {
@@ -134,7 +134,7 @@
     }
   },
   "universe": {
-    "n_products": 48893,
+    "n_products": 49725,
     "n_with_visual": 19373,
     "n_loaded": 746806,
     "n_in_universe": 746806,
@@ -251,8 +251,8 @@
     "n_with_p_same": 701545
   },
   "first_pass": {
-    "n_clusters": 45039,
-    "clusters_le2": 44517,
+    "n_clusters": 45871,
+    "clusters_le2": 45349,
     "gray_queue": {
       "a": 153013,
       "b": 8409,
@@ -277,8 +277,8 @@
     "cache_only": true,
     "cache_input_hash": {
       "n_checked": 836,
-      "n_fresh": 737,
-      "n_stale": 99,
+      "n_fresh": 735,
+      "n_stale": 101,
       "n_no_hash": 0,
       "n_product_missing": 0
     },
@@ -325,9 +325,9 @@
     }
   },
   "clusters": {
-    "n_products": 48893,
-    "n_clusters": 44932,
-    "n_singletons": 42108,
+    "n_products": 49725,
+    "n_clusters": 45764,
+    "n_singletons": 42940,
     "n_multi_member": 2824,
     "n_multi_supplier": 2212,
     "products_in_multi_supplier": 5397,
@@ -335,7 +335,7 @@
     "p99_size_multi": 6.0,
     "max_suppliers": 9,
     "size_hist": {
-      "1": 42108,
+      "1": 42940,
       "2": 2085,
       "3": 508,
       "4-5": 189,
@@ -348,7 +348,7 @@
     },
     "suppliers_hist": {
       "0": 0,
-      "1": 42720,
+      "1": 43552,
       "2": 1660,
       "3-5": 519,
       "6-10": 33,
@@ -357,13 +357,13 @@
     },
     "tier_clusters": {
       "LOW": 1660,
-      "UNIQUE": 42720,
+      "UNIQUE": 43552,
       "MEDIUM": 519,
       "HIGH": 33
     },
     "tier_products": {
       "LOW": 3409,
-      "UNIQUE": 43496,
+      "UNIQUE": 44328,
       "MEDIUM": 1766,
       "HIGH": 222
     },
@@ -371,7 +371,7 @@
     "listings_per_supplier_multi": 1.294,
     "join_methods_nodes": {
       "AUTO_ACCEPT": 3289,
-      "SINGLETON": 42108,
+      "SINGLETON": 42940,
       "SCORER": 230,
       "TITLE_EXACT": 1300,
       "PHASH": 499,
@@ -381,14 +381,14 @@
     },
     "coherence_mean_median": 0.8975127935409546,
     "coherence_min_p10": 0.7608353519439698,
-    "clusters_le2_suppliers": 44380,
+    "clusters_le2_suppliers": 45212,
     "supplier_identity_version": "sg-v1",
     "clusters_fewer_identities_than_accounts": 97,
     "clusters_le2_only_by_identity": 16,
     "clusters_le2_with_pending_gray": 13395,
     "n_verified": 7,
     "clusters_with_judged_pairs": 213,
-    "clusters_without_pending_gray": 30987,
+    "clusters_without_pending_gray": 31819,
     "partition": {
       "n_edges_accept": 9941,
       "n_edges_same_supplier": 41398,
@@ -406,15 +406,15 @@
     "skipped": true
   },
   "timings_s": {
-    "load_catalog": 0.28,
-    "load_pairs": 2.53,
-    "context": 1.06,
-    "bands": 1.15,
-    "first_pass": 0.89,
+    "load_catalog": 0.49,
+    "load_pairs": 2.57,
+    "context": 1.12,
+    "bands": 1.16,
+    "first_pass": 0.91,
     "judge": 0.74,
-    "scorer": 2.0,
-    "cluster": 1.42,
-    "total": 10.26,
-    "command_total": 10.31
+    "scorer": 2.77,
+    "cluster": 1.52,
+    "total": 11.51,
+    "command_total": 11.57
   }
 }

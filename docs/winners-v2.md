@@ -259,9 +259,9 @@ usó, `score_winners_v2` cuenta **identidades**:
 - El control de recuento compara `n_suppliers` guardado con la misma unidad que registró el build (identidades de su
   versión, o cuentas).
 
-**Efecto medido en `cv2.3`** (solo lectura, `scripts/supplier_identity_report.py`, 09:54; la config por defecto):
+**Efecto medido en `cv2.3`** (solo lectura, `scripts/supplier_identity_report.py`, 10:01; la config por defecto):
 candidatos 16,961 → **17,037** (entran 78, salen 2); 74 clústeres de 2 cuentas son 1 identidad y sus 40 candidatos
-siguen siéndolo con P(S ≤ 2) media 0.915 → 0.992 (suben del rango ≈ 13,500 al de 50–4,300); 22 clústeres de 3 cuentas
+siguen siéndolo con P(S ≤ 2) media 0.915 → 0.992 (los 15 primeros pasan de los puestos 13,540–14,372 a 50–4,273); 22 clústeres de 3 cuentas
 pasan a ≤ 2 identidades; 55 candidatos entran sin cambiar `k` porque desaparecen unidades pendientes hacia la misma
 identidad; VERIFIED 5,826 → 5,877. Detalle: [evidencia](evidencia/2026-09-25-supplier-identity.md), H-252.
 

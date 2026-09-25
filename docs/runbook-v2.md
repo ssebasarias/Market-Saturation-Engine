@@ -95,7 +95,7 @@ se desarrolló sobre `mse_dev` con los 25,958 productos de DropTools.
 | 4 | `py manage.py build_candidate_pairs --rebuild` | 71.6 s (59 s de cálculo + 12.6 s de `COPY`), 746,806 pares | [recuperación §0](evidencia/2026-09-25-retrieval-v2.md) |
 | 5 | `py manage.py enrich_candidate_pairs --visual-max-img --phash` | 42 s | [recuperación §0](evidencia/2026-09-25-retrieval-v2.md) |
 | 5b | `py manage.py train_pair_scorer --version ps1` (una vez) y `py manage.py score_candidate_pairs --version ps1` | ~25 s + ~20 s en CPU, 701,545 filas en `pair_scores` | [pair-scorer-v2.md](pair-scorer-v2.md) |
-| 5c | `py manage.py build_supplier_groups --version sg-v1` | ≈ 2 s (4,751 cuentas, 110 grupos); idempotente | [supplier-identity.md](supplier-identity.md), [evidencia](evidencia/2026-09-25-supplier-identity.md) |
+| 5c | `py manage.py build_supplier_groups --version sg-v1` | ≈ 2 s (4,805 cuentas, 109 grupos); idempotente | [supplier-identity.md](supplier-identity.md), [evidencia](evidencia/2026-09-25-supplier-identity.md) |
 | 6 | `py manage.py build_clusters_v2 --build cv2.1-nj --no-judge` | 48 s (14 s de cálculo + 20 s de escritura) | [clustering §0](evidencia/2026-09-25-cluster-v2.md) |
 | 7 | `py manage.py build_clusters_v2 --build cv2.1 --judge-budget-minutes 45` | 2,750 s (juez 2,709 s; 235 pares juzgados, GPU compartida) | [clustering §0, §2](evidencia/2026-09-25-cluster-v2.md) |
 | 7b | `py manage.py build_clusters_v2 --build cv2.1 --judge-cache-only --rebuild` (opcional) | 34 s, sin GPU: reconstruye el build con los veredictos cacheados | [clustering §0](evidencia/2026-09-25-cluster-v2.md) |

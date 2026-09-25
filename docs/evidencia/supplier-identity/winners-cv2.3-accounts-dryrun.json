@@ -50,8 +50,8 @@
   "clusters_fewer_identities": 0,
   "candidates_with_more_accounts": 0,
   "timing_s": {
-    "load": 19.42,
-    "score": 6.36
+    "load": 14.77,
+    "score": 5.92
   },
   "pair_scores": {
     "enabled": true,

@@ -1,0 +1,28 @@
+[    0.2s] [carga] universo: 49,725 listings activos vendibles (19,373 con visual); 0.21 s
+[    0.2s] [carga] identidad de proveedor: ninguna (se cuentan cuentas)
+[    2.7s] [carga] candidate_pairs: 746,806 leídos, 746,806 dentro del universo; 2.51 s
+[    3.0s] [carga] etiquetas de confianza: 600 {'CLAUDE': 600}
+[    3.9s] [bandas] contexto de catálogo (bands-v2vt): 55,900 pares con title_core genérico, 23,521 con códigos de modelo distintos, 737,191 con foto en los dos lados; 1.13 s
+[    5.0s] [bandas] {'GRAY': 161422, 'REJECT': 530875, 'ACCEPT': 9248} (entre proveedores); 1.16 s
+[    5.8s] [1.a pasada] 45,871 clústeres, 45,333 con <=2 proveedores; cola gris {'a': 152757, 'b': 8665, 'a_gain': 152648, 'same_cluster': 89}; 0.76 s
+[    6.3s] [juez] caché: 101 veredictos obsoletos (el listado cambió), 0 sin input_hash y 0 sin producto: no se aplican (de 836 sobre pares del build)
+[    6.4s] [juez] caché pair_judgments: 848 filas, 223 veredictos de confianza sobre pares grises {'weak_different': 117, 'reject': 67, 'accept': 18, 'unsure': 21}
+[    8.4s] [scorer] ps2: 701,545 pares con p_same; grises 161,337 -> ACCEPT 675, REJECT 64,602, siguen GRAY 96,060 (0 sin puntuación)
+[    9.8s] [clúster] 45,764 clústeres PRODUCT; 1.46 s
+
+=== build_clusters_v2 dryrun-none — resumen ===
+universo: 49,725 listings; pares: 746,806
+bandas: bands-v2vt; etiquetas de confianza: sí
+bandas iniciales (entre proveedores): {'GRAY': 161422, 'REJECT': 530875, 'ACCEPT': 9248}
+bandas finales (entre proveedores):   {'REJECT': 595544, 'GRAY': 96060, 'ACCEPT': 9941}
+juez: sin llamadas en vivo (solo caché); caché {'weak_different': 117, 'reject': 67, 'accept': 18, 'unsure': 21}
+scorer ps2 (ACCEPT p >= 0.5, REJECT p < 0.005): 701,545 pares con p_same; grises 161,337 -> ACCEPT 675, REJECT 64,602, siguen GRAY 96,060
+clústeres PRODUCT: 45,764 (42,940 singletons, 2,289 con >=2 proveedores cubriendo 5,556 productos)
+tamaño: máx 12, p99 (multi) 6.0; hist {'1': 42940, '2': 2085, '3': 508, '4-5': 189, '6-10': 41, '11-20': 1, '21-50': 0, '51-100': 0, '101-200': 0, '>200': 0}
+identidad de proveedor: ninguna (n_suppliers = cuentas)
+proveedores: máx 9; hist {'0': 0, '1': 43475, '2': 1721, '3-5': 534, '6-10': 34, '11-20': 0, '>20': 0}
+tiers (clústeres): {'LOW': 1721, 'UNIQUE': 43475, 'MEDIUM': 534, 'HIGH': 34}
+pureza (multi): 0.7797; listados/proveedor 1.262
+variantes mismo proveedor: 102 adjuntadas, 1229 agrupadas; vetos bloqueados 0; componente conexa ACCEPT máx 196
+tiempos (s): {'load_catalog': 0.21, 'load_pairs': 2.51, 'context': 1.13, 'bands': 1.16, 'first_pass': 0.76, 'judge': 0.7, 'scorer': 1.91, 'cluster': 1.46, 'total': 10.04, 'command_total': 10.08}
+[   10.1s] resumen -> docs\evidencia\supplier-identity\dryrun-clusters-bands-v2vt-ps2-none.json

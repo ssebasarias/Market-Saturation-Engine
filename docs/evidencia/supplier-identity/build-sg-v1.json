@@ -10,16 +10,16 @@
     "max_name_share": 4,
     "max_person_share": 10
   },
-  "generated": "2026-09-25T09:52:03",
+  "generated": "2026-09-25T10:00:00",
   "counts": {
-    "suppliers": 4751,
-    "groups": 4623,
-    "multi_groups": 110,
-    "accounts_in_multi": 238,
-    "redundant_accounts": 128,
+    "suppliers": 4805,
+    "groups": 4678,
+    "multi_groups": 109,
+    "accounts_in_multi": 236,
+    "redundant_accounts": 127,
     "links_by_kind": {
       "phone": 117,
-      "url": 3,
+      "url": 2,
       "name_person": 19,
       "name_city": 34,
       "name": 0
@@ -27,9 +27,8 @@
   },
   "reasons": {
     "name_person": 17,
-    "self": 4513,
+    "self": 4569,
     "phone": 192,
-    "url": 2,
     "name_city": 27
   },
   "hubs": {
@@ -43,19 +42,19 @@
     "name_links_generic_store_name": 5
   },
   "written": {
-    "new": 4751,
-    "changed": 0,
-    "unchanged": 0,
+    "new": 54,
+    "changed": 2,
+    "unchanged": 4749,
     "removed": 0
   },
   "coverage": {
     "phone": 2715,
     "url": 249,
-    "name": 3280,
-    "name_distinctive": 3238,
+    "name": 3304,
+    "name_distinctive": 3262,
     "city": 3020,
-    "person": 4697,
-    "person_specific": 2616
+    "person": 4750,
+    "person_specific": 2645
   },
   "impact": {
     "build": "cv2.3",

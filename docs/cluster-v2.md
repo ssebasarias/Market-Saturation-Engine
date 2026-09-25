@@ -305,6 +305,7 @@ Dropi del mismo negocio (mismo teléfono, misma URL de tienda o mismo nombre + p
 - Resumen del build: bloque `supplier_identity` (versión, filas, cuentas agrupadas, hora de construcción, cuentas e
   identidades del universo) y en `clusters` `clusters_fewer_identities_than_accounts` y `clusters_le2_only_by_identity`.
   La verificación SQL (`consistency`) recuenta en la misma unidad (`n_suppliers_mismatches`, `n_accounts_mismatches`).
-- Medido en seco sobre `mse_dev` (09:55, `--bands bands-v2vt --scorer-version ps2 --judge-cache-only`, 48,893
-  listados): 97 clústeres con menos identidades que cuentas, 16 de ellos pasan a ≤ 2 proveedores
-  ([evidencia](evidencia/2026-09-25-supplier-identity.md), H-252).
+- Medido en seco sobre `mse_dev` (10:01–10:02, `--bands bands-v2vt --scorer-version ps2 --judge-cache-only
+  --no-families`, 49,725 listados): la partición es la misma con y sin identidad (45,764 clústeres); 97 clústeres
+  tienen menos identidades que cuentas y 16 pasan a ≤ 2 proveedores; la cola gris de clase `a` pasa de 152,757 a
+  153,013 pares ([evidencia](evidencia/2026-09-25-supplier-identity.md), H-252).

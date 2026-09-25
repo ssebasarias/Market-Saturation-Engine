@@ -2,5 +2,5 @@
 
 | filas nuevas | cambiadas | sin cambios | borradas |
 |---:|---:|---:|---:|
-| 0 | 0 | 4,751 | 0 |
-sg-v1: 4,751 cuentas -> 4,623 identidades; 110 grupos con >= 2 cuentas (238 cuentas, 128 sobrantes); filas {'new': 0, 'changed': 0, 'unchanged': 4751, 'removed': 0}
+| 0 | 0 | 4,805 | 0 |
+sg-v1: 4,805 cuentas -> 4,678 identidades; 109 grupos con >= 2 cuentas (236 cuentas, 127 sobrantes); filas {'new': 0, 'changed': 0, 'unchanged': 4805, 'removed': 0}
