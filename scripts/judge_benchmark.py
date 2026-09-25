@@ -1076,6 +1076,11 @@ def cmd_report(args) -> None:
 
 
 def main() -> None:
+    for stream in (sys.stdout, sys.stderr):  # cp1252 when redirected on Windows: '≥', '→', '×' (H-124)
+        try:
+            stream.reconfigure(encoding="utf-8", errors="replace")
+        except (AttributeError, ValueError):
+            pass
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = ap.add_subparsers(dest="cmd", required=True)
     s = sub.add_parser("sample")

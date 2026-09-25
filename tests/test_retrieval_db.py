@@ -8,6 +8,7 @@ transaction) and hashes are inserted through the ORM.
 from __future__ import annotations
 
 import urllib.error
+import zlib
 from decimal import Decimal
 from io import StringIO
 
@@ -49,10 +50,16 @@ class FakeBge:
         return {"model": "fake-bge", "input": "title_clean", "digest": None}
 
 
+def _seed(text: str) -> int:
+    # zlib.crc32, not hash(): str hashes change per process (PYTHONHASHSEED), so the
+    # fixture vectors -- and any tie between neighbours -- changed from run to run.
+    return zlib.crc32(text.encode("utf-8"))
+
+
 def _text_vec(text: str, dim: int) -> np.ndarray:
     # texts sharing their first word are close (cos ~0.9), others ~random
-    base = np.random.default_rng(abs(hash(text.split()[0])) % 2**32).normal(size=dim)
-    noise = np.random.default_rng(abs(hash(text)) % 2**32).normal(size=dim)
+    base = np.random.default_rng(_seed(text.split()[0])).normal(size=dim)
+    noise = np.random.default_rng(_seed(text)).normal(size=dim)
     v = base + 0.3 * noise
     return (v / np.linalg.norm(v)).astype(np.float32)
 
@@ -297,3 +304,50 @@ def test_enrich_visual_max_img_and_phash(catalog, monkeypatch):
                  "--title-min", "0.99", stdout=StringIO())
     p = _pairs()[(101, 102)]
     assert "phash" in p.lanes and p.phash_min_hamming == 1
+
+
+@pytest.mark.django_db
+def test_update_pair_column_skips_ids_reissued_by_a_rebuild(catalog, monkeypatch):
+    """H-120: enrich loads (id, pid_a, pid_b), computes for minutes, then UPDATEs by id.
+    A rebuild committed in between (TRUNCATE ... RESTART IDENTITY) hands the same ids
+    to other pairs; the values must not land on those pairs."""
+    from django.db import connection
+
+    from saturation_engine.models import CandidatePair
+
+    _embed(monkeypatch)
+    with connection.cursor() as cur:  # sequences survive the rollback of earlier tests
+        cur.execute("TRUNCATE candidate_pairs RESTART IDENTITY")
+    call_command("build_candidate_pairs", "--visual-min", "0.5", "--title-min", "0.5", stdout=StringIO())
+    ids, pa, pb = r.load_pairs()
+    stale = {int(i): (int(a), int(b)) for i, a, b in zip(ids, pa, pb)}
+    # concurrent rebuild with another pair set: ids restart at 1
+    call_command("build_candidate_pairs", "--rebuild", "--no-same-supplier", "--visual-min", "0.5",
+                 "--title-min", "0.5", stdout=StringIO())
+    now = {p.id: (p.pid_a, p.pid_b) for p in CandidatePair.objects.all()}
+    moved = [i for i in stale if i in now and now[i] != stale[i]]
+    kept = [i for i in stale if now.get(i) == stale[i]]
+    assert moved, "precondition: the rebuild re-issued some ids to other pairs"
+
+    n = r.update_pair_column("visual_max_img", ids, np.full(len(ids), 0.25), "real", pa, pb)
+
+    assert n == len(kept)
+    for p in CandidatePair.objects.all():
+        if p.visual_max_img is not None:
+            assert stale.get(p.id) == (p.pid_a, p.pid_b)
+    assert not CandidatePair.objects.filter(id__in=moved, visual_max_img__isnull=False).exists()
+
+
+@pytest.mark.django_db
+def test_build_refuses_non_empty_table_before_computing(catalog, monkeypatch):
+    from saturation_engine.models import CandidatePair
+
+    CandidatePair.objects.create(pid_a=101, pid_b=102, build_version="old")
+
+    def boom(*a, **k):
+        raise AssertionError("the build must not be computed when it cannot be written")
+
+    monkeypatch.setattr(r, "build_candidate_pairs", boom)
+    with pytest.raises(CommandError, match="--rebuild"):
+        call_command("build_candidate_pairs", stdout=StringIO())
+    assert CandidatePair.objects.count() == 1

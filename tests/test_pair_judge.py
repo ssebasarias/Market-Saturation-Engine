@@ -466,6 +466,29 @@ def test_listwise_missing_candidate_is_unsure():
     assert out[1].relation == "UNSURE" and not out[1].json_ok
 
 
+def test_listwise_zero_based_numbering_is_not_shifted_onto_the_next_candidate():
+    """H-121: n = 0..k-1 used to give candidate 1 the verdict of candidate 2 and so on."""
+    llm = FakeLLM(list_answer({0: "SAME", 1: "DIFFERENT", 2: "VARIANT"}))
+    out = pj.judge_listwise(lv(100), [lv(5), lv(6), lv(7)], llm=llm, use_cache=False)
+    assert [v.relation for v in out] == ["SAME", "DIFFERENT", "VARIANT"]
+    assert all(v.json_ok for v in out)
+
+
+def test_listwise_duplicated_numbering_falls_back_to_position():
+    ans = list_answer({1: "SAME", 2: "DIFFERENT", 3: "VARIANT"})
+    for e in ans["candidatas"]:
+        e["n"] = 1
+    out = pj.judge_listwise(lv(100), [lv(5), lv(6), lv(7)], llm=FakeLLM(ans), use_cache=False)
+    assert [v.relation for v in out] == ["SAME", "DIFFERENT", "VARIANT"]
+
+
+def test_listwise_explicit_numbering_with_a_gap_keeps_the_gap():
+    out = pj.judge_listwise(lv(100), [lv(5), lv(6), lv(7)], llm=FakeLLM(list_answer({1: "SAME", 3: "VARIANT"})),
+                            use_cache=False)
+    assert [v.relation for v in out] == ["SAME", "UNSURE", "VARIANT"]
+    assert out[1].error == "falta_candidata"
+
+
 def test_listwise_chunks_more_than_eight():
     llm = FakeLLM(list_answer({n: "DIFFERENT" for n in range(1, 9)}), list_answer({1: "SAME", 2: "SAME"}))
     cands = [lv(i) for i in range(1, 11)]

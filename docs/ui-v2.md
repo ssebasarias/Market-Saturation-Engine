@@ -32,6 +32,8 @@ cd frontend && npm run dev           # UI en http://localhost:5174 (proxy /api �
    `null`/vacíos y un bloque `available` lo dice (D-112).
 3. **Solo lectura, salvo etiquetas.** El único POST crea/actualiza `PairLabel` con `source=HUMAN`.
 4. **Permisos:** `IsAdminRole` en todo `/api/v2/` (superficie del dueño; `DEMO_OPEN_API=1` la abre en local) (D-110).
+   Con una sesión de Django (p. ej. tras entrar a `/admin`) DRF exige CSRF: la UI envía `X-CSRFToken` (cookie
+   `csrftoken`) y `CSRF_TRUSTED_ORIGINS` incluye los orígenes de Vite 5173/5174 (H-134).
 5. **Paginación:** 24 por página (`?page=`, `?page_size=` hasta 96). Respuesta: `count, page, num_pages, page_size,
    next, previous, build_version, ordering, results`.
 6. **Errores de parámetros → 400** con un mensaje por parámetro (`{"status": "Valores inválidos …"}`).
@@ -70,7 +72,7 @@ Campos de resumen + `coherence_mean/min`, `representative_product_id`, `parent` 
 - `pair_signals`: señales de `candidate_pairs` entre miembros (visual, título MiniLM/BGE, pHash, razón de precio, carriles).
 - `judgments`: veredictos del juez (`pair_judgments`) entre miembros.
 - `labels`: etiquetas humanas/LLM entre miembros.
-- `outside_candidates` (solo PRODUCT): los 12 productos **de otros proveedores fuera del clúster** más parecidos a
+- `outside_candidates` (solo PRODUCT): los 12 productos **activos y vendibles de otros proveedores fuera del clúster** (H-127) más parecidos a
   algún miembro, uno por producto, con su clúster actual. Son los posibles duplicados no encontrados: el error caro de
   un ganador (plan v2, principio 1).
 - `available`: si existen `candidate_pairs` y `pair_judgments`.
@@ -97,14 +99,17 @@ dos productos (título, precio, proveedor, imagen principal, galería ≤3, `tit
 `origin` (cola de la que salió) y `context` (clúster de cada lado, si comparten clúster, ganador involucrado).
 
 ### `POST /api/v2/review/pairs/`
-Cuerpo: `{pid_a, pid_b, label: SAME|VARIANT|DIFFERENT|UNSURE, notes?, labeled_by?, origin?}`.
+Cuerpo JSON (`Content-Type: application/json`; un formulario urlencoded/multipart → **415**, H-122):
+`{pid_a, pid_b, label: SAME|VARIANT|DIFFERENT|UNSURE, notes?, labeled_by?, origin?}`.
 
 - Los ids se normalizan (`pid_a < pid_b`); `pid_a == pid_b`, productos inexistentes, etiquetas desconocidas o
   `labeled_by` > 128 caracteres → **400**.
 - `labeled_by` por defecto `"dueño"` (con NULL la restricción única no deduplica en PostgreSQL) (D-114).
 - Misma persona + mismo par → **actualiza** (200, `created: false`); nuevo → **201**.
-- `origin` (p. ej. `candidate_pairs:gray`) se guarda como prefijo `[origen=…]` de `notes` hasta que `PairLabel`
-  tenga una columna propia (D-116).
+- `origin` (p. ej. `candidate_pairs:gray`) se guarda en la columna `PairLabel.origin` (migración 0011; la 0014
+  rellena las etiquetas anteriores desde `notes`) y, por compatibilidad, también como prefijo `[origen=…]` de
+  `notes` (D-116, H-123). Reetiquetar sin `origin` conserva la cola original. `review/stats` lee la columna y, si
+  está vacía, el prefijo.
 
 ### `GET /api/v2/review/stats/`
 `total, human, by_label, by_source, by_labeled_by, by_origin, eval_ready (SAME+VARIANT+DIFFERENT), positives,
@@ -121,13 +126,13 @@ negatives, last_labeled_at`.
 | `/v2/revision` | **Revisión de pares** | dos productos lado a lado (imagen grande + galería), señales y veredictos del juez; teclas **1** mismo · **2** variante · **3** distinto · **4** no sé · **→** siguiente; selector de estrategia, contador de sesión y totales, nota opcional |
 
 La barra de acciones de la revisión es fija abajo y todo cabe en 1280×900. Los atajos no actúan mientras se escribe
-en un campo. La cola precarga las imágenes de los dos pares siguientes y pide más pares cuando quedan ≤3, enviando
+en un campo ni se repiten al mantener la tecla (H-133). La cola precarga las imágenes de los dos pares siguientes y pide más pares cuando quedan ≤3, enviando
 los ya vistos en `skip`. El nombre del etiquetador y la estrategia se recuerdan en `localStorage`. Si el POST falla,
 el par vuelve al frente de la cola y se avisa.
 
 ## Cómo las etiquetas alimentan el conjunto de evaluación
 
-Cada etiqueta es una fila de `pair_labels` (`source='HUMAN'`, `labeled_by`, `notes` con `[origen=…]`).
+Cada etiqueta es una fila de `pair_labels` (`source='HUMAN'`, `labeled_by`, `origin`, `notes` con `[origen=…]`).
 
 | Etiqueta | Significado | Uso en evaluación |
 |---|---|---|
@@ -159,7 +164,8 @@ si pHash ≤ 4, `AUTO_ACCEPT` si visual ≥ 0.95, `JUDGE_TEXT` si el juez dijo �
 es el demo.
 
 ## Limitaciones conocidas
-- `PairLabel` no tiene columna de origen ni `updated_at` (ver D-116 y el informe final).
+- ~~`PairLabel` no tiene columna de origen ni `updated_at`~~: resuelto por la migración 0011 y la revisión
+  (H-123): la API llena `origin`.
 - `outside_candidates` y la cola `winners` dependen de `candidate_pairs`; sin esa tabla solo se usan `title_core` idénticos.
 - La banda `gray` usa `visual_cos`; los pares sin embedding visual (≈36 % de `candidate_pairs`) nunca entran en ella (H-112).
 - La API no expone todavía las tarjetas de concepto de `product_concepts` por producto (solo la cobertura).

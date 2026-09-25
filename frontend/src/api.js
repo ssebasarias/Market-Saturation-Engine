@@ -7,10 +7,19 @@ async function get(path) {
   return res.json()
 }
 
+// Django's CSRF cookie (set by any Django page, e.g. /admin). With a session cookie DRF
+// enforces CSRF, and a POST without this header was rejected with 403 (H-134).
+function csrfToken() {
+  const m = document.cookie.match(/(?:^|;\s*)csrftoken=([^;]+)/)
+  return m ? decodeURIComponent(m[1]) : null
+}
+
 async function post(path, body) {
+  const token = csrfToken()
   const res = await fetch(BASE + path, {
     method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
+    credentials: 'same-origin',
+    headers: { 'Content-Type': 'application/json', ...(token ? { 'X-CSRFToken': token } : {}) },
     body: JSON.stringify(body),
   })
   if (!res.ok) {

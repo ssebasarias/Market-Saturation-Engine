@@ -23,6 +23,7 @@ from itertools import combinations
 
 from django.db.models import Count, F, Max
 from rest_framework import status
+from rest_framework.parsers import JSONParser
 from rest_framework.response import Response
 from rest_framework.views import APIView
 
@@ -45,6 +46,8 @@ STRATEGIES = ("gray", "winners", "random")
 DEFAULT_BAND = (0.80, 0.95)
 MAX_LIMIT = 100
 MAX_SKIP = 500
+#: product ids are PostgreSQL bigints; larger values made ``%s::bigint[]`` fail with a 500.
+MAX_PID = 2**63 - 1
 
 
 def _not_labeled(a: str, b: str) -> str:
@@ -75,9 +78,11 @@ def parse_skip(raw: str | None) -> list[tuple[int, int]]:
         sep = "-" if "-" in token else ":"
         a, _, b = token.partition(sep)
         try:
-            out.append(pair_key(int(a), int(b)))
+            key = pair_key(int(a), int(b))
         except ValueError:
             continue
+        if 1 <= key[0] and key[1] <= MAX_PID:
+            out.append(key)
     return out
 
 
@@ -187,15 +192,21 @@ def winner_pairs(ot: OptionalTables, build: str | None, limit: int, skip) -> tup
     priority = {w.cluster_id: i for i, w in enumerate(winners)}
     pids = sorted(member_of)
 
-    # Intra-cluster cross-supplier pairs (does the merge hold?).
-    supplier = dict(Product.objects.filter(product_id__in=pids).values_list("product_id", "supplier_id"))
+    # Intra-cluster cross-supplier pairs (does the merge hold?). Only active PRODUCT
+    # listings, like every other queue: memberships may still hold listings that were
+    # deactivated or reclassified after clustering (review H-126).
+    supplier = dict(
+        Product.objects.filter(product_id__in=pids, is_active=True, listing_kind="PRODUCT")
+        .values_list("product_id", "supplier_id")
+    )
     by_cluster: dict[int, list[int]] = {}
     for pid, cid in member_of.items():
-        by_cluster.setdefault(cid, []).append(pid)
+        if pid in supplier:
+            by_cluster.setdefault(cid, []).append(pid)
     intra_keys = []
     for cid in sorted(by_cluster, key=lambda c: priority.get(c, 1e9)):
         for a, b in combinations(sorted(by_cluster[cid]), 2):
-            if supplier.get(a) != supplier.get(b):
+            if supplier[a] is not None and supplier[b] is not None and supplier[a] != supplier[b]:
                 intra_keys.append((pair_key(a, b), cid))
     excluded = _labeled_or_skipped({k for k, _ in intra_keys}, skip)
     intra = [
@@ -313,13 +324,26 @@ def _label_payload(lab: PairLabel) -> dict:
         "label": lab.label,
         "source": lab.source,
         "labeled_by": lab.labeled_by,
+        "origin": lab.origin,
         "notes": lab.notes,
         "created_at": lab.created_at,
     }
 
 
+def label_origin(origin: str | None, notes: str | None) -> str:
+    """Queue of a label: the ``origin`` column (migration 0011), else the legacy ``[origen=...]`` notes prefix."""
+    if origin:
+        return origin
+    m = ORIGIN_RE.match(notes or "")
+    return m.group(1) if m else "desconocido"
+
+
 class ReviewPairsView(APIView):
     permission_classes = [IsAdminRole]
+    # JSON only: with DEMO_OPEN_API=1 there is no session, hence no CSRF check, and a
+    # cross-site <form> POST (urlencoded / multipart) could write labels. A JSON body
+    # needs a CORS preflight, which CORS_ALLOWED_ORIGINS refuses (review H-122).
+    parser_classes = [JSONParser]
 
     def get(self, request):
         params = request.query_params
@@ -387,12 +411,15 @@ class ReviewPairsView(APIView):
         ser = PairLabelInputSerializer(data=request.data)
         ser.is_valid(raise_exception=True)
         v = ser.validated_data
+        defaults = {"label": v["label"], "notes": v["notes"]}
+        if v.get("origin"):  # a relabel without origin keeps the queue of the first label
+            defaults["origin"] = v["origin"]
         label, created = PairLabel.objects.update_or_create(
             pid_a=v["pid_a"],
             pid_b=v["pid_b"],
             source=PairLabel.SOURCE_HUMAN,
             labeled_by=v["labeled_by"],
-            defaults={"label": v["label"], "notes": v["notes"]},
+            defaults=defaults,
         )
         body = {**PairLabelSerializer(_label_payload(label)).data, "created": created}
         return Response(body, status=status.HTTP_201_CREATED if created else status.HTTP_200_OK)
@@ -412,9 +439,8 @@ class ReviewStatsView(APIView):
         )
         agg = human.aggregate(last=Max("created_at"))
         by_origin: dict[str, int] = {}
-        for notes in human.values_list("notes", flat=True):
-            m = ORIGIN_RE.match(notes or "")
-            key = m.group(1) if m else "desconocido"
+        for origin, notes in human.values_list("origin", "notes"):
+            key = label_origin(origin, notes)
             by_origin[key] = by_origin.get(key, 0) + 1
         decisive = by_label[PairLabel.LABEL_SAME] + by_label[PairLabel.LABEL_VARIANT] + by_label[PairLabel.LABEL_DIFFERENT]
         return Response(

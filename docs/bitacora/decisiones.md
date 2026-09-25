@@ -519,3 +519,44 @@ Formato: **ID · Fecha · Título** → Contexto / Opciones / Decisión / Eviden
 - **Contexto:** medición de `pj-v2` (D-088/D-089): 70 % "mismo" en títulos idénticos (vs 60 %), 10 % en negativos duros, 40 % en banda ≥0.95 (vs 20 %), UNSURE 3 %, +6.8 % de cómputo. No alcanza el objetivo del 90 %, pero para candidatos a ganador el recall pesa más.
 - **Decisión:** el clusterizador v2 llama al juez con `prompt_version="pj-v2"` (variable `JUDGE_PROMPT_VERSION`) en la pasada priorizada sobre clústeres con ≤2 proveedores; en cualquier otro uso queda `pj-v1`. Se mantiene D-015: un "distinto" sin conflicto concreto no rechaza. La verificación completa de ganadores requiere la hoja de revisión humana (pantalla "Revisión de pares") o un modelo mayor.
 - **Estado:** vigente.
+## D-120 · 2026-09-25 · Las escrituras de enriquecimiento verifican la identidad del par, no solo el `id`
+- **Contexto:** H-120. `write_candidate_pairs` reinicia la identidad en cada `--rebuild`.
+- **Decisión:** todo `UPDATE` masivo de `candidate_pairs` desde un cálculo previo casa `id` + `pid_a` + `pid_b`. Un rebuild intermedio deja esos valores sin escribir; se recuperan con otro `enrich --only-missing`.
+- **Estado:** vigente (revisión, `fix/review-1`).
+
+## D-121 · 2026-09-25 · Una base de datos de pruebas por checkout
+- **Contexto:** H-130. Varios agentes corren `pytest` a la vez contra el mismo PostgreSQL.
+- **Decisión:** `tests/conftest.py` usa `test_mse_<sha1 de la ruta del checkout>[:10]`. `MSE_TEST_DB_NAME` la fija, y ningún subpaquete de tests redefine el nombre.
+- **Estado:** vigente.
+
+## D-122 · 2026-09-25 · Escrituras de la API v2: solo JSON, y CSRF cuando hay sesión
+- **Contexto:** H-122 y H-134.
+- **Decisión:**
+  - El POST de etiquetas acepta solo `application/json`.
+  - La UI envía `X-CSRFToken` (cookie `csrftoken`).
+  - `CSRF_TRUSTED_ORIGINS` (variable de entorno) incluye por defecto los orígenes de Vite 5173 y 5174.
+  - `DEMO_OPEN_API` sigue siendo solo para uso local (ver H-137).
+- **Estado:** vigente.
+
+## D-123 · 2026-09-25 · `PairLabel.origin` es la fuente de la cola de revisión (cierra D-116)
+- **Decisión:**
+  - La API escribe la columna.
+  - El prefijo `[origen=…]` de `notes` se mantiene por compatibilidad y solo sirve de respaldo en `review/stats`.
+  - La migración 0014 rellena las etiquetas anteriores.
+  - Reetiquetar sin `origin` conserva la cola original.
+- **Estado:** vigente.
+
+## D-124 · 2026-09-25 · La salida de comandos y scripts es UTF-8
+- **Contexto:** H-124.
+- **Decisión:**
+  - `manage.py` reconfigura stdout/stderr a UTF-8 si no lo son.
+  - Todo script que imprima símbolos o títulos hace lo mismo al arrancar.
+  - Los archivos se abren siempre con `encoding="utf-8"`.
+- **Estado:** vigente.
+
+## D-125 · 2026-09-25 · Publicar builds de forma atómica (propuesta)
+- **Contexto:** H-135.
+- **Decisión (propuesta):**
+  - `candidate_pairs` se construye en una tabla de staging y se publica con `RENAME` en una transacción corta.
+  - Los builds de clústeres v2 se registran con `status` (`BUILDING`/`COMPLETE`), y la API solo elige builds `COMPLETE`.
+- **Estado:** propuesta, para `feat/cluster-v2` y el orquestador.
