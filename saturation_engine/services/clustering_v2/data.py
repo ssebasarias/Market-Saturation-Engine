@@ -14,6 +14,7 @@ from dataclasses import dataclass
 import numpy as np
 from django.db import connection
 
+from saturation_engine.services import labels_common
 from saturation_engine.services.saturation_metrics import ELIGIBLE_LISTING_KINDS
 
 from .bands import PairTable
@@ -250,21 +251,19 @@ def load_pair_scores(pt: PairTable, model_version: str, features_version: str | 
 # =============================================================================
 # Human labels, cached judge verdicts, concepts, bge vectors
 # =============================================================================
+def load_trusted_labels() -> dict[tuple[int, int], tuple[str, str]]:
+    """``{(a, b): (etiqueta, fuente)}`` de ``pair_labels`` con las fuentes de confianza HUMAN y CLAUDE.
+
+    Precedencia HUMAN > CLAUDE (no «la más reciente»); dentro de cada fuente, la etiqueta más
+    reciente del par; UNSURE no tapa una etiqueta decisiva de la otra fuente (D-190, D-191).
+    """
+    return labels_common.load_trusted_labels()
+
+
 def load_human_labels() -> dict[tuple[int, int], str]:
-    """Latest HUMAN label per pair from ``pair_labels`` (UNSURE kept; bands ignore it)."""
-    if not table_exists("pair_labels"):
-        return {}
-    with connection.cursor() as cur:
-        cur.execute(
-            """
-            SELECT DISTINCT ON (LEAST(pid_a, pid_b), GREATEST(pid_a, pid_b))
-                   LEAST(pid_a, pid_b), GREATEST(pid_a, pid_b), upper(label)
-            FROM pair_labels
-            WHERE source = 'HUMAN' AND pid_a <> pid_b
-            ORDER BY LEAST(pid_a, pid_b), GREATEST(pid_a, pid_b), COALESCE(updated_at, created_at) DESC, id DESC
-            """
-        )
-        return {(int(a), int(b)): lab for a, b, lab in cur.fetchall()}
+    """Etiqueta de confianza por par (HUMAN > CLAUDE, :func:`load_trusted_labels`); UNSURE se conserva
+    si ninguna fuente decide (las bandas la ignoran). El nombre se mantiene por compatibilidad."""
+    return {k: lab for k, (lab, _src) in load_trusted_labels().items()}
 
 
 def load_judgment_rows() -> list[dict]:

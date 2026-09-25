@@ -88,13 +88,17 @@ def run_build(opts: BuildOptions, progress: Callable[[str], None] | None = None,
     pt, pinfo = data.load_pair_table(cat, build_version=opts.pairs_build)
     say(f"[carga] candidate_pairs: {pinfo['n_loaded']:,} leídos, {pinfo['n_in_universe']:,} dentro del universo; "
         f"{mark('load_pairs')} s")
-    labels_h = data.load_human_labels()
+    # trusted labels: HUMAN > CLAUDE (D-190, D-191); the source only feeds band_source
+    labels_src = data.load_trusted_labels()
+    labels_h = {k: lab for k, (lab, _src) in labels_src.items()}
     sup_of = {int(p): int(s) for p, s in zip(cat.pids.tolist(), cat.suppliers.tolist())}
     if labels_h:
         in_uni = {k: v for k, v in labels_h.items() if k[0] in sup_of and k[1] in sup_of}
         pt = bd.add_label_only_pairs(pt, in_uni, sup_of)
         labels_h = in_uni
-    say(f"[carga] etiquetas humanas: {len(labels_h)}")
+    label_src = {k: labels_src[k][1] for k in labels_h}
+    labels_by_source = dict(sorted(Counter(label_src.values()).items()))
+    say(f"[carga] etiquetas de confianza: {len(labels_h)} {labels_by_source}")
 
     # 2) bands -------------------------------------------------------------------------------
     na, nb = cat.node_of(pt.pid_a), cat.node_of(pt.pid_b)
@@ -102,7 +106,7 @@ def run_build(opts: BuildOptions, progress: Callable[[str], None] | None = None,
     pb = np.where(nb >= 0, cat.price[np.clip(nb, 0, None)], np.nan) if len(cat) else np.full(len(pt), np.nan)
     with np.errstate(invalid="ignore"):
         pt.price_lo = np.fmin(pa, pb)
-    d = bd.classify_pairs(pt, opts.bands_cfg, human_labels=labels_h or None)
+    d = bd.classify_pairs(pt, opts.bands_cfg, human_labels=labels_h or None, label_sources=label_src)
     bands0 = bd.band_counts(d)
     say(f"[bandas] {bands0['cross_supplier_band']} (entre proveedores); {mark('bands')} s")
 
@@ -267,7 +271,8 @@ def run_build(opts: BuildOptions, progress: Callable[[str], None] | None = None,
         "config": {"bands": opts.bands_cfg, "cluster": opts.cluster_cfg, "family": opts.family_cfg,
                    "arbiter": opts.arbiter_cfg, "scorer": scfg},
         "universe": {"n_products": len(cat), "n_with_visual": int(cat.has_visual.sum()), **pinfo,
-                     "n_pairs": len(pt), "n_human_labels": len(labels_h)},
+                     "n_pairs": len(pt), "n_human_labels": len(labels_h),
+                     "labels_by_source": labels_by_source},
         "bands_initial": bands0,
         "bands_final": bands1,
         "first_pass": first,

@@ -140,7 +140,7 @@ class WinnerV2(models.Model):
 
 
 class PairLabel(models.Model):
-    """Etiqueta (humana o de modelo) sobre un par de listados: base del conjunto de evaluación."""
+    """Etiqueta (humana, de Claude o de modelo) sobre un par de listados: base del conjunto de evaluación."""
 
     LABEL_SAME = "SAME"
     LABEL_VARIANT = "VARIANT"
@@ -153,6 +153,10 @@ class PairLabel(models.Model):
         (LABEL_UNSURE, "No estoy seguro"),
     ]
     SOURCE_HUMAN = "HUMAN"
+    #: Claude como anotador (scripts/import_claude_labels.py). Verdad-terreno de confianza como HUMAN,
+    #: pero HUMAN gana si el par tiene las dos; la cola de revisión no excluye estos pares (D-190…D-192).
+    #: Las fuentes de confianza y su orden: ``services.labels_common.TRUSTED_LABEL_SOURCES``.
+    SOURCE_CLAUDE = "CLAUDE"
     SOURCE_LLM = "LLM"
 
     pid_a = models.BigIntegerField(db_index=True)

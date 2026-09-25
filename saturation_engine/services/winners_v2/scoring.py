@@ -10,7 +10,7 @@
 * the cross-supplier candidate pairs that touch the members, with their band
   and verdict: from ``pair_decisions`` (clusterizer v2, judge folded in) when
   it has rows, otherwise ``candidate_pairs`` + the D-041 fallback bands +
-  ``pair_judgments`` (gray pairs) + human ``pair_labels`` (any pair).
+  ``pair_judgments`` (gray pairs) + trusted ``pair_labels`` (any pair; HUMAN > CLAUDE, D-191).
   Optional tables are read with raw SQL behind ``to_regclass`` (D-112).
 
 ``score_build`` is pure over the loaded ``BuildData`` so the report can rerun
@@ -30,6 +30,7 @@ from django.db import connection, transaction
 from django.utils import timezone
 
 from saturation_engine.models import ClusterV2, WinnerV2
+from saturation_engine.services import labels_common
 from saturation_engine.services.saturation_metrics import (
     ELIGIBLE_LISTING_KINDS,
     competition_tier,
@@ -286,16 +287,29 @@ def _judge_verdicts(pids: list[int] | None, cfg: Mapping) -> dict[tuple[int, int
 
 
 def _human_verdicts(pids: list[int] | None) -> dict[tuple[int, int], str | None]:
+    """Verdict of the trusted labels per pair: majority within a source, then HUMAN > CLAUDE.
+
+    A source whose majority is undecided (only UNSURE) does not hide the next source (D-190, D-191).
+    """
     if not _table_exists("pair_labels"):
         return {}
-    where, params = "WHERE source = 'HUMAN'", []
+    where = f"WHERE source IN ({labels_common.sql_source_list(labels_common.TRUSTED_LABEL_SOURCES)})"
+    params: list = []
     if pids is not None:
         where += " AND (pid_a = ANY(%s) OR pid_b = ANY(%s))"
         params = [pids, pids]
-    per: dict[tuple[int, int], list] = defaultdict(list)
-    for a, b, lab in _rows(f"SELECT pid_a, pid_b, label FROM pair_labels {where}", params):
-        per[(int(a), int(b))].append({"SAME": SAME, "VARIANT": SAME, "DIFFERENT": DIFFERENT}.get(lab))
-    return {k: _majority(v) for k, v in per.items()}
+    per: dict[tuple[int, int], dict[str, list]] = defaultdict(lambda: defaultdict(list))
+    for a, b, src, lab in _rows(f"SELECT pid_a, pid_b, source, upper(label) FROM pair_labels {where}", params):
+        a, b = int(a), int(b)
+        key = (a, b) if a < b else (b, a)
+        per[key][src].append({"SAME": SAME, "VARIANT": SAME, "DIFFERENT": DIFFERENT}.get(lab))
+    out: dict[tuple[int, int], str | None] = {}
+    for key, by_src in per.items():
+        picked = labels_common.pick_by_precedence(
+            {src: _majority(v) for src, v in by_src.items()}, decisive=lambda v: v in (SAME, DIFFERENT)
+        )
+        out[key] = picked[0] if picked else None
+    return out
 
 
 def _fold(band0: str, human: str | None, judge: str | None) -> tuple[str, str | None]:

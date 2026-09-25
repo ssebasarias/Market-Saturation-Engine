@@ -8,7 +8,8 @@ POSITIVE
   * ``pos_title``  (b) cross-supplier pairs with identical ``title_core`` and ``visual_cos >= 0.70``;
   * ``pos_judge``  (c) the pair's latest trusted judge verdict (qwen3:8b, pj-v1/pjl-v1/pj-v2)
     is SAME/VARIANT with confidence >= 0.7;
-  * ``pos_human``  (d) human SAME/VARIANT in ``pair_labels``.
+  * ``pos_human``  (d) trusted SAME/VARIANT in ``pair_labels``: HUMAN or CLAUDE, HUMAN wins when a pair
+    has both (``labels_common``, D-190/D-191); ``stats['human_label_counts']['by_source']`` splits them.
 
 NEGATIVE
   * ``neg_same_cat`` (a) same-supplier pairs with different ``title_core`` and disjoint Dropi
@@ -19,10 +20,10 @@ NEGATIVE
     capped at ``clear_neg_cap_ratio`` x (number of positives) so they cannot dominate;
   * ``neg_judge``    (c) latest pj-v2 verdict DIFFERENT_MODEL with confidence >= 0.8 and a concrete
     conflict (the D-015 veto);
-  * ``neg_human``    (d) human DIFFERENT.
+  * ``neg_human``    (d) trusted DIFFERENT (HUMAN > CLAUDE, as ``pos_human``).
 
-A pair with a positive AND a negative source is dropped (counted as a conflict) unless a human
-label decides it. Only pairs present in ``candidate_pairs`` are labelled: the scorer only ever
+A pair with a positive AND a negative source is dropped (counted as a conflict) unless a trusted
+(human or Claude) label decides it. Only pairs present in ``candidate_pairs`` are labelled: the scorer only ever
 sees those, and their features come from the same build.
 
 Anti-leakage (E2 scheme of the similarity study, D-141): the features that are a deterministic
@@ -137,11 +138,14 @@ def build_labels(
     judgments: Iterable[Mapping] = (),
     human: Mapping[tuple[int, int], str] | None = None,
     cfg: Mapping = LABELS_V1,
+    human_sources: Mapping[tuple[int, int], str] | None = None,
 ) -> LabelSet:
     """Label the pairs of ``pairs`` (a ``features.PAIR_COLUMNS`` frame) from every source.
 
     ``phash_pairs``: columns ``pid_a``, ``pid_b``, ``hamming`` (cross-supplier photo matches).
-    ``human``: {(pid_a, pid_b): "SAME" | "VARIANT" | "DIFFERENT" | "UNSURE"}.
+    ``human``: {(pid_a, pid_b): "SAME" | "VARIANT" | "DIFFERENT" | "UNSURE"}: the trusted label of each
+    pair (HUMAN > CLAUDE, ``load_trusted_labels``). ``human_sources``: {(pid_a, pid_b): "HUMAN" | "CLAUDE"}
+    of those labels, only for the counts (default HUMAN).
     """
     n = len(pairs)
     pa = pairs["pid_a"].to_numpy(dtype=np.int64)
@@ -209,21 +213,28 @@ def build_labels(
     # (d) human
     human_y = np.full(n, -1, dtype=np.int8)
     hc = Counter()
+    by_src: dict[str, Counter] = {}
+    src_of = {((a, b) if a < b else (b, a)): s for (a, b), s in (human_sources or {}).items()}
     for (a, b), lab in (human or {}).items():
         lab = str(lab).upper()
         row = int(locate(pair_keys([a], [b]))[0])
         if row < 0:
             hc["not_in_candidates"] += 1
             continue
+        who = by_src.setdefault(src_of.get((a, b) if a < b else (b, a), "HUMAN"), Counter())
         if lab in ("SAME", "VARIANT") and cross[row]:
             src[POS_HUMAN][row] = True
             human_y[row] = 1
+            who["pos"] += 1
         elif lab == "DIFFERENT":
             src[NEG_HUMAN][row] = True
             human_y[row] = 0
+            who["neg"] += 1
         else:
             hc[f"ignored_{lab.lower()}"] += 1
-    stats["human_label_counts"] = {"pos": int(src[POS_HUMAN].sum()), "neg": int(src[NEG_HUMAN].sum()), **hc}
+    stats["human_label_counts"] = {"pos": int(src[POS_HUMAN].sum()), "neg": int(src[NEG_HUMAN].sum()), **hc,
+                                   "by_source": {k: {"pos": v["pos"], "neg": v["neg"]}
+                                                 for k, v in sorted(by_src.items())}}
 
     # NEGATIVE (a): same supplier, different title_core, disjoint categories
     cand = np.flatnonzero(same & ~tce)
@@ -426,6 +437,14 @@ def load_judgments() -> list[dict]:
 
 
 def load_human_labels() -> dict[tuple[int, int], str]:
+    """Trusted label per pair (HUMAN > CLAUDE): same loader as the clusterizer."""
     from saturation_engine.services.clustering_v2.data import load_human_labels as _load
+
+    return _load()
+
+
+def load_trusted_labels() -> dict[tuple[int, int], tuple[str, str]]:
+    """``{(a, b): (label, source)}`` with HUMAN > CLAUDE (``labels_common``, D-190/D-191)."""
+    from saturation_engine.services.labels_common import load_trusted_labels as _load
 
     return _load()

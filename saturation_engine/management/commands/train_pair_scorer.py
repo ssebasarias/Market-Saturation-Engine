@@ -15,6 +15,7 @@ from __future__ import annotations
 import json
 import logging
 import time
+from collections import Counter
 from pathlib import Path
 
 from django.conf import settings
@@ -69,12 +70,16 @@ class Command(BaseCommand):
             f"({int((~pairs['same_supplier']).sum()):,} entre proveedores); productos {len(products):,}")
         phash = L.load_phash_pairs(LABELS_V1["phash_max_hamming"])
         judgments = L.load_judgments()
-        human = L.load_human_labels()
+        # trusted labels (HUMAN > CLAUDE, D-190/D-191): both feed pos_human / neg_human
+        trusted = L.load_trusted_labels()
+        human = {k: lab for k, (lab, _src) in trusted.items()}
+        human_src = {k: src for k, (_lab, src) in trusted.items()}
+        by_src = dict(sorted(Counter(human_src.values()).items()))
         say(f"pares pHash (<= {LABELS_V1['phash_max_hamming']}) {len(phash):,}; veredictos del juez {len(judgments):,}; "
-            f"etiquetas humanas {len(human):,}")
+            f"etiquetas de confianza {len(human):,} {by_src}")
         X = F.build_features(pairs, products)
         say(f"features {F.FEATURES_VERSION}: {X.shape}")
-        ls = L.build_labels(pairs, products, phash, judgments, human)
+        ls = L.build_labels(pairs, products, phash, judgments, human, human_sources=human_src)
         st = ls.stats
         say(f"etiquetas: {st['n_labels']:,} ({st['n_pos']:,} positivas, {st['n_neg']:,} negativas); "
             f"por fuente {st['by_source_any']}; conflictos descartados {st['conflicts_dropped']}")
