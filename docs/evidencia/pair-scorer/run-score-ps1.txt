@@ -1,0 +1,9 @@
+[   5.2s] 746,806 pares en rv2.1; puntuando los entre proveedores con ps1
+[   7.1s] p_same: mediana 0.00132; suma 8072.8; bandas nominales {'ACCEPT': 1607, 'GRAY': 20529, 'REJECT': 679409}; con rechazo por FNR {'ACCEPT': 1607, 'GRAY': 152070, 'REJECT': 547868}
+[   8.3s] borradas 701,545 filas previas de ps1
+[  15.6s] pair_scores: 701,545 filas escritas (701,545 reemplazadas) en 8.5 s
+[  15.6s] resumen -> docs/evidencia/pair-scorer/score-ps1.json
+
+real	0m19.043s
+user	0m0.015s
+sys	0m0.077s

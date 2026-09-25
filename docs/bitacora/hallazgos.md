@@ -705,3 +705,53 @@ Tamaño máximo de clúster según el método (T12):
 - Sin foto, la regla inicial rechazaba todo par con MiniLM < 0.867; ese par (Jaccard 0.67, bge-m3 0.93) salía REJECT y el listing quedaba como UNIQUE «sin dudas». Un REJECT oculta un competidor posible a la fase de ganadores (H-018).
 - 11,032 pares sin visual tenían Jaccard ≥ 0.5 o bge-m3 ≥ 0.80 con MiniLM < 0.867: ahora son GRAY (`GRAY_NO_VISUAL` 9,892 → 20,924; D-069). No cambia ningún clúster, sí la cola del juez y las cotas de la fase 4.
 - Evidencia: consulta sobre `pair_decisions`/`candidate_pairs` (evidencia §1, §7).
+
+## H-160 · 2026-09-25 · [Scorer] Las etiquetas libres dan 1,492 positivas y 3,409 negativas; solo 31 positivas no tienen foto
+- Positivas: 743 pHash ≤ 2 sin fotos genéricas, 840 `title_core` idéntico con visual ≥ 0.70, 40 del juez (qwen3:8b ≥ 0.7). Negativas: 1,834 del mismo proveedor con categorías disjuntas (de 4,339, tope 200 por proveedor), 1,492 claras (de 11,178, tope = nº de positivas), 83 del juez (pj-v2 DIFFERENT_MODEL ≥ 0.8 con conflicto). `pair_labels` está vacía: 0 humanas. 2 conflictos (título idéntico que el juez llama «otro modelo») descartados.
+- Los 1,013 pares entre proveedores con `title_core` idéntico pero sin visual no son etiquetables (con el título enmascarado no les queda señal). El régimen sin foto (37 % de los pares entre proveedores) tiene 31 positivas reales (22 del juez, 9 de pHash).
+- Evidencia: [../evidencia/2026-09-25-pair-scorer-v2.md](../evidencia/2026-09-25-pair-scorer-v2.md) §1; [../evidencia/pair-scorer/tablas-ps1.md](../evidencia/pair-scorer/tablas-ps1.md) §1.
+
+## H-161 · 2026-09-25 · [Scorer] El NaN delata a la positiva: sin enmascarar o con enmascarado ingenuo la AUC es 0.999 y generaliza peor
+- Mismo CV agrupado: sin enmascarar ROC-AUC 0.9987 ± 0.0014; enmascarando solo las positivas 0.9975 ± 0.0016 (el NaN del título solo aparece en positivas); enmascarado balanceado por patrón (ps1) **0.9630 ± 0.0101**. Sobre las 123 etiquetas del juez, fuera de fold: 0.791 / 0.781 frente a **0.855** con ps1: los atajos inflan la AUC y empeoran la generalización a pares de la zona gris.
+- Equilibrar cada grupo por separado no basta: las positivas casi nunca quedan sin enmascarar (solo las del juez, 2.2 %), así que «nada enmascarado» seguía significando «negativa»; y `n_lanes` contado con los carriles `title_core_exact` y `phash` estaba en los dos grupos (en una corrida exploratoria fue la segunda feature). Ahora: patrón conjunto sacado de las positivas de cada estrato y `n_lanes` = carriles kNN.
+- Evidencia: [../evidencia/2026-09-25-pair-scorer-v2.md](../evidencia/2026-09-25-pair-scorer-v2.md) §2–§3; [../evidencia/pair-scorer/tablas-ps1.md](../evidencia/pair-scorer/tablas-ps1.md) §3.
+
+## H-162 · 2026-09-25 · [Scorer] Los negativos del mismo proveedor traen atajos: su rango viene de otra lista y repiten la caja
+- `candidate_pairs.rank_visual` de un par del mismo proveedor es su posición en la lista del propio proveedor (k = 10: presente en 0.368, media 3.94, máximo 10); entre proveedores la lista es de k = 50 (media 16.09). Recalculado «como si fuera entre proveedores» queda presente en 0.416, media 4.09, máximo 50. Con los rangos crudos la AUC sube a 0.9675 (atajo).
+- «Volumen igual» aparece en el 8.8 % de los negativos del mismo proveedor frente al 1.3 % de las positivas por título: sin restricción, el modelo aprende «misma caja → producto distinto». Se añadió monotonía +1 en peso y volumen (el mismo artículo pesa y mide lo mismo).
+- Evidencia: [../evidencia/pair-scorer/tablas-ps1.md](../evidencia/pair-scorer/tablas-ps1.md) §1 («Sesgos de cada fuente»), §3.
+
+## H-163 · 2026-09-25 · [Scorer] Un proveedor era la mitad de los negativos duros y 132 negativos compartían la foto
+- De los 4,339 pares del mismo proveedor con categorías disjuntas (tras excluir misma foto), 2,507 son del proveedor 192984. Tope 200 por proveedor → 1,834 pares de 222 proveedores.
+- 132 de los 4,471 pares con categorías disjuntas tenían la misma foto (pHash ≤ 4 o visual ≥ 0.97): fotos plantilla o re-publicaciones (research 01 §6). Con ellos, en una corrida exploratoria, el tramo superior de la isotónica tenía ~10 % de negativos y ningún par llegaba a p ≥ 0.90; sin ellos el tramo [0.9, 1] calibra 0.976 predicho frente a 0.972 observado.
+- Evidencia: [../evidencia/pair-scorer/tablas-ps1.md](../evidencia/pair-scorer/tablas-ps1.md) §1 (embudo) y §4.1.
+
+## H-164 · 2026-09-25 · [Scorer] `has_visual` sería un sustituto de la etiqueta: 98 % de las positivas tienen foto frente a 68 % de los negativos del mismo proveedor
+- Las fuentes positivas necesitan foto (pHash, `title_core` + visual). Pesos balanceados dentro de cada estrato con/sin foto + 896 copias sin foto de filas que conservan el título (el título de pares con la misma foto enseña el régimen de texto, idea E2). AUC sin foto 0.956 ± 0.054 (5 folds, pocas positivas).
+- Llevando cada estrato a su propia mezcla de etiquetas (con foto 0.3465, sin foto 0.0453), la ECE es 0.023 y 0.026: el cociente de verosimilitud vale en ambos estratos y el prior se cambia por estrato.
+- Evidencia: [../evidencia/2026-09-25-pair-scorer-v2.md](../evidencia/2026-09-25-pair-scorer-v2.md) §2 y §4; [../evidencia/pair-scorer/tablas-ps1.md](../evidencia/pair-scorer/tablas-ps1.md) §4.1.
+
+## H-165 · 2026-09-25 · [Scorer] `same_dominio` es un atajo por la cobertura no aleatoria del concepto
+- El concepto está en ambos lados en el 56.5 % de las positivas por título y el 27.5 % de las de pHash, frente al 3.3 % de los negativos del mismo proveedor y el 4.3 % de los pares entre proveedores: el concepto se extrajo primero para los miembros de clústeres con ≥ 2 proveedores (D-016). Con la feature la AUC sube de 0.9630 a 0.9706 por selección. Queda fuera de ps1 hasta que el concepto cubra el catálogo.
+- Evidencia: [../evidencia/pair-scorer/tablas-ps1.md](../evidencia/pair-scorer/tablas-ps1.md) §1 y §3.
+
+## H-166 · 2026-09-25 · [Scorer] El prior de «mismo producto» entre los pares candidatos no es identificable con etiquetas libres
+- EM de Saerens: 1.09 % con foto y 0 sin foto (colapsa: los negativos etiquetados son más difíciles que los de la población). MPE en la cola alta: 3.07 % / 1.68 %. Ancla de reglas (ACCEPT de `BANDS_V1` / pares): 2.05 % (9,101 de 443,547) / 0.88 % (2,259 de 257,998), elegida.
+- La zona gris que queda con el rechazo por FNR va de 28,373 rechazos (π × 2) a 109,185 (π del EM): factor ~3. Hacen falta etiquetas humanas aleatorias para fijarlo.
+- Evidencia: [../evidencia/2026-09-25-pair-scorer-v2.md](../evidencia/2026-09-25-pair-scorer-v2.md) §4 y §6; [../evidencia/pair-scorer/tablas-ps1.md](../evidencia/pair-scorer/tablas-ps1.md) §4.2 y §9.
+
+## H-167 · 2026-09-25 · [Scorer] La zona gris de cv2.1 baja de 159,617 a 74,604 pares con un rechazo que conserva el recall
+- Sobre los 159,617 GRAY de `cv2.1`: 133 pasan a ACCEPT (p ≥ 0.90; FPR en negativos duros 0.05 % fuera de fold), 84,880 a REJECT con p < 0.00378 (umbral con ≤ 2 % de las positivas debajo) y 74,604 siguen GRAY (−53 %); los rechazados suman Σ p = 217.8 duplicados esperados.
+- El umbral nominal p < 0.05 dejaría 14,237 GRAY (−91 %) pero rechaza el 25.5 % de las positivas etiquetadas, 7 de los 12 pares SAME del juez en `cv2.1` y Σ p = 1,317 duplicados esperados: contradice «recall primero» (plan v2).
+- Juzgar lo que queda cuesta ≈ 239 h de GPU (74,604 × 11.53 s) frente a ≈ 46 h con el umbral nominal.
+- Evidencia: [../evidencia/2026-09-25-pair-scorer-v2.md](../evidencia/2026-09-25-pair-scorer-v2.md) §5–§6; [../evidencia/pair-scorer/tablas-ps1.md](../evidencia/pair-scorer/tablas-ps1.md) §5 y §9.
+
+## H-168 · 2026-09-25 · [Scorer] ps1 desconfía de un tercio de los ACCEPT por reglas, sobre todo VISUAL_TITLE y TEXT_ONLY
+- De 11,360 ACCEPT de `BANDS_V1`, 4,002 tienen p < 0.05 (554 con p < 0.00378): VISUAL_TITLE 2,664 de 4,585, TEXT_ONLY 715 de 1,246, TITLE_EXACT 535 de 1,855; VISUAL_HIGH solo 8 de 2,791. Ningún REJECT por reglas llega a ACCEPT.
+- En la muestra hay aciertos de ps1 («morral 2533» ↔ «morral 219»; «picador» ↔ «rallador de verduras») y dudas («cafetera expreso 6 tazas» ↔ «cafetera italiana 6 tazas»). ps1 aprende el valor del título solo de pares con la misma foto (enmascarado E2), por eso pesa menos «foto parecida + título igual» que las reglas. Sin etiquetas humanas no se sabe quién acierta.
+- Evidencia: [../evidencia/2026-09-25-pair-scorer-v2.md](../evidencia/2026-09-25-pair-scorer-v2.md) §6 y §10; [../evidencia/pair-scorer/tablas-ps1.md](../evidencia/pair-scorer/tablas-ps1.md) §8 y §10.
+
+## H-169 · 2026-09-25 · [Scorer] Candidatos a ganador: 5,175 proveedores extra esperados en 13,974 clústeres con pendientes
+- De 20,815 clústeres PRODUCT de `cv2.1` con ≤ 2 proveedores, 13,974 tienen pares GRAY que añadirían un proveedor. Σ p = 5,356 (ingenuo) y 5,175 contando cada proveedor nuevo una vez (Σ 1 − Π(1 − p)). 1,456 clústeres tienen E ≥ 1 y 934 llegan a n + E ≥ 3; 7,575 tienen P(ningún proveedor extra) ≥ 0.9; 151 ganarían un proveedor por un ACCEPT de ps1.
+- Control con el juez: el modelo entrenado sin etiquetas del juez separa SAME/VARIANT de DIFFERENT_MODEL con ROC-AUC 0.865 (n = 170; p media 0.306 SAME, 0.598 VARIANT, 0.098 DIFFERENT_MODEL).
+- Evidencia: [../evidencia/2026-09-25-pair-scorer-v2.md](../evidencia/2026-09-25-pair-scorer-v2.md) §7 y §9; [../evidencia/pair-scorer/tablas-ps1.md](../evidencia/pair-scorer/tablas-ps1.md) §7 y §11.

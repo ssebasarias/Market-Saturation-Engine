@@ -1,0 +1,48 @@
+{
+ "version": "ps1",
+ "features_version": "psf-v1",
+ "pairs_build": "rv2.1",
+ "n_scored": 701545,
+ "n_visual": 443547,
+ "n_no_visual": 257998,
+ "pi_target": {
+  "visual": 0.02051868234933389,
+  "no_visual": 0.008755881828541307
+ },
+ "bands": {
+  "version": "psb-v1",
+  "accept_at": 0.9,
+  "reject_below": 0.05,
+  "reject_below_fnr": 0.0037768818386700776,
+  "max_fpr": 0.01,
+  "max_fnr": 0.02
+ },
+ "p_quantiles": {
+  "q100": 1.5715110388853895e-05,
+  "q250": 0.00027437296535484407,
+  "q500": 0.0013207168972365043,
+  "q750": 0.0032422801838093264,
+  "q900": 0.013025772778173962,
+  "q990": 0.2801258638526918,
+  "q999": 0.9220111311587961
+ },
+ "sum_p": 8072.754720570221,
+ "sum_p_visual": 7023.709550710826,
+ "sum_p_no_visual": 1049.0451698593954,
+ "bands_nominal": {
+  "ACCEPT": 1607,
+  "GRAY": 20529,
+  "REJECT": 679409
+ },
+ "bands_fnr": {
+  "ACCEPT": 1607,
+  "GRAY": 152070,
+  "REJECT": 547868
+ },
+ "write": {
+  "deleted": 701545,
+  "written": 701545,
+  "seconds": 8.5
+ },
+ "seconds": 15.6
+}

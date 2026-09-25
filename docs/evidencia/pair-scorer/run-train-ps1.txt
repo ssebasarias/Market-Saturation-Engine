@@ -1,0 +1,22 @@
+[    5.8s] candidate_pairs rv2.1: 746,806 pares (701,545 entre proveedores); productos 25,958
+[    7.2s] pares pHash (<= 2) 747; veredictos del juez 848; etiquetas humanas 0
+[    7.9s] features psf-v1: (746806, 19)
+[    8.0s] etiquetas: 4,901 (1,492 positivas, 3,409 negativas); por fuente {'pos_human': 0, 'pos_judge': 40, 'pos_phash': 743, 'pos_title': 840, 'neg_human': 0, 'neg_judge': 83, 'neg_same_cat': 1834, 'neg_clear': 1492}; conflictos descartados 2
+[    8.0s] folds: {'products': 5731, 'products_in_several_folds': 0, 'fold_sizes': {0: 981, 1: 980, 2: 980, 3: 980, 4: 980}}
+[    9.1s] cv main: auc 0.9630±0.0101 auc_hard 0.9344 ece 0.0291 (n=4901, aug=896)
+[    9.9s] cv no_mask: auc 0.9987±0.0014 auc_hard 0.9978 ece 0.0074 (n=4901, aug=2108)
+[   10.8s] cv naive_mask: auc 0.9975±0.0016 auc_hard 0.9956 ece 0.0115 (n=4901, aug=1688)
+[   11.6s] cv no_visual_dropout: auc 0.9722±0.0091 auc_hard 0.9504 ece 0.0280 (n=4901, aug=0)
+[   12.6s] cv with_same_dominio: auc 0.9706±0.0093 auc_hard 0.9483 ece 0.0286 (n=4901, aug=896)
+[   13.6s] cv raw_same_supplier_ranks: auc 0.9675±0.0094 auc_hard 0.9424 ece 0.0296 (n=4901, aug=896)
+[   14.4s] cv no_monotone: auc 0.9706±0.0101 auc_hard 0.9479 ece 0.0266 (n=4901, aug=896)
+[   15.3s] cv no_judge_labels: auc 0.9680±0.0091 auc_hard 0.9421 ece 0.0292 (n=4785, aug=879)
+[   19.3s] pi_L=0.3044 pi_T={'visual': {'pi': 0.02052, 'em': 0.0109, 'mpe': 0.03073, 'rules_anchor': 0.02052}, 'no_visual': {'pi': 0.00876, 'em': 0.0, 'mpe': 0.01684, 'rules_anchor': 0.00876}}
+[   20.6s] CV main: ROC-AUC 0.9630 ± 0.0101; PR-AUC 0.9225; Brier 0.0728; ECE 0.0291
+[   20.6s] bandas: ACCEPT p >= 0.9000 (FPR duros 0.0005, recall 0.248); REJECT p < 0.05 (FNR 0.255) o p < 0.00378 (FNR 0.019)
+[   20.6s] manifiesto -> C:\Users\guerr\Documents\mse-wt-scorer\docs\evidencia\pair-scorer\manifest-ps1.json
+[   20.6s] artefactos -> C:\Users\guerr\Documents\mse-wt-scorer\models\pair_scorer\ps1 (12.6 s de entrenamiento)
+
+real	0m24.811s
+user	0m0.000s
+sys	0m0.047s
