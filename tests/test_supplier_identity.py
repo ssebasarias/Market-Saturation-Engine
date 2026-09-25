@@ -94,6 +94,12 @@ def test_hub_keys_do_not_link():
     ("https://admin.shopify.com/store/extractos-magicos-2", "admin.shopify.com/store/extractos-magicos-2"),
     ("https://admin.shopify.com/", ""),
     ("https://linktr.ee/bozzperfumes", "linktr.ee/bozzperfumes"),
+    # wa.me/message/<code>: the code identifies the account, "message" alone does not (a false link found in mse_dev)
+    ("https://wa.me/message/F4Z7X4MLM6CTJ1", "wa.me/message/f4z7x4mlm6ctj1"),
+    ("https://wa.me/message/", ""),
+    ("https://wa.me/573001234567", "wa.me/573001234567"),
+    ("https://app.rocketfy.co/perfil/monkeystoreonline/productos", "app.rocketfy.co/perfil/monkeystoreonline"),
+    ("https://drive.google.com/drive/folders/1rp9a_oRPF?usp=sharing", "drive.google.com/drive/folders/1rp9a_orpf"),
     ("https://www.instagram.com/kersoncouture?igsh=MTc0OG1x&utm_source=qr", "instagram.com/kersoncouture"),
     ("ww.accesorioslachic.com", "accesorioslachic.com"),
     ("Dhstore", ""),

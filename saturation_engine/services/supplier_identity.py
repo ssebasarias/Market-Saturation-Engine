@@ -67,17 +67,19 @@ johan juliana manuel alexander fernando ricardo javier mario pedro nelson hector
 
 PLACEHOLDER_TEXT = frozenset({"", "null", "none", "undefined", "n a", "na", "sin nombre", "no aplica", "-", "."})
 
-#: hosts donde la ruta identifica la cuenta: número de segmentos de ruta que forman la clave
-PATH_HOSTS: dict[str, int] = {
-    "facebook.com": 1, "m.facebook.com": 1, "web.facebook.com": 1, "instagram.com": 1, "tiktok.com": 1,
-    "twitter.com": 1, "x.com": 1, "youtube.com": 1, "wa.me": 1, "api.whatsapp.com": 1,
-    "linktr.ee": 1, "linkr.bio": 1, "beacons.ai": 1, "bit.ly": 1,
-    "admin.shopify.com": 2,  # admin.shopify.com/store/<tienda>
-    "app.rocketfy.co": 2,  # app.rocketfy.co/perfil/<tienda>
-    "drive.google.com": 3,  # drive.google.com/drive/folders/<id>
-}
+#: hosts donde la ruta identifica la cuenta (redes sociales, enlaces de WhatsApp, agregadores, plataformas): la clave
+#: es host + la ruta hasta el primer segmento que no es genérico (``PATH_GENERIC_SEGMENTS``)
+PATH_HOSTS = frozenset({
+    "facebook.com", "m.facebook.com", "web.facebook.com", "instagram.com", "tiktok.com", "twitter.com", "x.com",
+    "youtube.com", "wa.me", "api.whatsapp.com", "linktr.ee", "linkr.bio", "beacons.ai", "bit.ly",
+    "admin.shopify.com", "app.rocketfy.co", "drive.google.com",
+})
+#: segmentos de ruta que no identifican nada por sí solos: ``wa.me/message/<código>``, ``admin.shopify.com/store/<x>``,
+#: ``app.rocketfy.co/perfil/<x>``, ``drive.google.com/drive/folders/<id>``, ``youtube.com/channel/<id>``
+PATH_GENERIC_SEGMENTS = frozenset({"message", "qr", "store", "perfil", "profile", "drive", "folders", "channel", "c",
+                                   "user", "u", "pages", "share", "send"})
 #: compatibilidad con la medición de la calibración (``scripts/supplier_duplicates_report.py``)
-SOCIAL_HOSTS = frozenset(PATH_HOSTS)
+SOCIAL_HOSTS = PATH_HOSTS
 
 #: URLs que no identifican una tienda: el enlace de registro de afiliado de Dropi (``app.dropi.co/auth/register?afl=N``;
 #: 64 de las 67 cuentas con ``app.dropi.co`` ponen su propio id en ``afl``) y el de plataformas marca blanca iguales
@@ -166,15 +168,15 @@ def normalize_url(url: str | None) -> str:
     path = rest.split("?")[0]
     if host in URL_EXCLUDED_HOSTS or any(m in "/" + path for m in URL_EXCLUDED_PATH_MARKERS):
         return ""
-    n_seg = PATH_HOSTS.get(host)
-    if n_seg:
+    if host in PATH_HOSTS:
         if "profile.php" in rest:  # facebook.com/profile.php?id=N
             m = re.search(r"id=(\d+)", rest)
             return f"{host}/profile/{m.group(1)}" if m else ""
         segs = [s for s in path.strip("/").split("/") if s]
-        if len(segs) < n_seg:
-            return ""
-        return f"{host}/{'/'.join(segs[:n_seg])}"
+        for i, s in enumerate(segs):
+            if s not in PATH_GENERIC_SEGMENTS:
+                return f"{host}/{'/'.join(segs[:i + 1])}"
+        return ""  # only generic segments (wa.me/message/, admin.shopify.com/store/): identifies nothing
     return host
 
 
