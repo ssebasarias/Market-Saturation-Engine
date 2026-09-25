@@ -496,6 +496,27 @@ def _ns_to_s(value: Any) -> float:
         return 0.0
 
 
+def items_by_position(items: Any, k: int) -> dict[int, Any]:
+    """``{1-based product position: item}`` of a batch answer.
+
+    The model-typed ``n`` is trusted only when it is a unique numbering 1..k (items may be
+    missing: those products fall back to a single call); a 0-based numbering 0..k-1 is
+    shifted; duplicated, out-of-range or non-integer ``n`` fall back to the item position,
+    which the grammar fixes (``minItems = maxItems = k``, in order). Before this, ``n = 0..k-1``
+    gave every product the next product's card without any error — the same defect as the
+    listwise judge (review H-121; review 2, H-183).
+    """
+    if not isinstance(items, list):
+        return {}
+    ns = [it.get("n") if isinstance(it, dict) else None for it in items]
+    if ns and all(isinstance(n, int) and not isinstance(n, bool) for n in ns) and len(set(ns)) == len(ns):
+        if all(1 <= n <= k for n in ns):
+            return {n: it for n, it in zip(ns, items)}
+        if all(0 <= n < k for n in ns):
+            return {n + 1: it for n, it in zip(ns, items)}
+    return {pos: it for pos, it in enumerate(items, 1) if pos <= k}
+
+
 class ConceptExtractor:
     """Ollama ``/api/chat`` client for concept cards (single and batched)."""
 
@@ -681,10 +702,7 @@ class ConceptExtractor:
         items = obj.get("items") if isinstance(obj, dict) else None
         batch_error = None if isinstance(items, list) else "parse"
         items = items if isinstance(items, list) else []
-        by_n: dict[int, Any] = {}
-        for item in items:
-            if isinstance(item, dict) and isinstance(item.get("n"), int) and item["n"] not in by_n:
-                by_n[item["n"]] = item
+        by_n = items_by_position(items, k)
         share = {
             "eval_count": round(stats.get("eval_count", 0) / k, 1),
             "prompt_eval_count": round(stats.get("prompt_eval_count", 0) / k, 1),
@@ -696,8 +714,6 @@ class ConceptExtractor:
         results: list[ConceptResult] = []
         for idx, product in enumerate(products, 1):
             item = by_n.get(idx)
-            if item is None and len(by_n) != len(items) and idx - 1 < len(items):
-                item = items[idx - 1]
             if isinstance(item, dict):
                 answer = {key: value for key, value in item.items() if key != "n"}
                 result = result_from_obj(answer, self.model)
