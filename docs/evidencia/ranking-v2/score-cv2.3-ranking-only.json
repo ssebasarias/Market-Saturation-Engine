@@ -1,0 +1,147 @@
+{
+  "build": "cv2.3",
+  "mode": "ranking-only",
+  "ranking": {
+    "version": "ranking-v2",
+    "candidates": 16961,
+    "deliverable": 9182,
+    "excluded_by": {
+      "margen_bajo": 3445,
+      "margen_desconocido": 894,
+      "precio_bajo": 3275,
+      "sin_foto": 466,
+      "sin_stock": 3,
+      "titulo_generico": 952
+    },
+    "excluded_only_by": {
+      "margen_bajo": 2668,
+      "margen_desconocido": 680,
+      "precio_bajo": 2550,
+      "sin_foto": 187,
+      "titulo_generico": 556
+    },
+    "gate": {
+      "listing_kinds": [
+        "PRODUCT"
+      ],
+      "sale_price_min_cop": 17000.0,
+      "margin_rel_min": 0.2,
+      "require_stock": true,
+      "generic_title_max_tokens": 1,
+      "require_photo": true
+    },
+    "order": {
+      "lfdr_edges": [
+        0.01,
+        0.02,
+        0.05,
+        0.1,
+        0.2
+      ],
+      "markup_cap": 3.2,
+      "margin_edges_cop": [
+        5000.0,
+        10000.0,
+        20000.0,
+        40000.0,
+        80000.0
+      ],
+      "min_variations": 2,
+      "min_photos": 3,
+      "min_stock_units": 100
+    },
+    "top10": [
+      {
+        "rank_v2": 1,
+        "cluster_id": 202170,
+        "winner_score_v2": 5.5401,
+        "sale_price": 62000.0,
+        "margin_bounded": 97900.0,
+        "established": 4
+      },
+      {
+        "rank_v2": 2,
+        "cluster_id": 211673,
+        "winner_score_v2": 5.5401,
+        "sale_price": 78000.0,
+        "margin_bounded": 82000.0,
+        "established": 4
+      },
+      {
+        "rank_v2": 3,
+        "cluster_id": 209011,
+        "winner_score_v2": 5.5401,
+        "sale_price": 68000.0,
+        "margin_bounded": 132000.0,
+        "established": 4
+      },
+      {
+        "rank_v2": 4,
+        "cluster_id": 199728,
+        "winner_score_v2": 5.5301,
+        "sale_price": 67600.0,
+        "margin_bounded": 106400.0,
+        "established": 3
+      },
+      {
+        "rank_v2": 5,
+        "cluster_id": 200027,
+        "winner_score_v2": 5.5301,
+        "sale_price": 65000.0,
+        "margin_bounded": 85000.0,
+        "established": 3
+      },
+      {
+        "rank_v2": 6,
+        "cluster_id": 201687,
+        "winner_score_v2": 5.5301,
+        "sale_price": 500000.0,
+        "margin_bounded": 125000.0,
+        "established": 3
+      },
+      {
+        "rank_v2": 7,
+        "cluster_id": 201880,
+        "winner_score_v2": 5.5301,
+        "sale_price": 75000.0,
+        "margin_bounded": 84900.0,
+        "established": 3
+      },
+      {
+        "rank_v2": 8,
+        "cluster_id": 201985,
+        "winner_score_v2": 5.5301,
+        "sale_price": 90000.0,
+        "margin_bounded": 90000.0,
+        "established": 3
+      },
+      {
+        "rank_v2": 9,
+        "cluster_id": 202501,
+        "winner_score_v2": 5.5301,
+        "sale_price": 58000.0,
+        "margin_bounded": 81900.0,
+        "established": 3
+      },
+      {
+        "rank_v2": 10,
+        "cluster_id": 202567,
+        "winner_score_v2": 5.5301,
+        "sale_price": 190000.0,
+        "margin_bounded": 90000.0,
+        "established": 3
+      }
+    ]
+  },
+  "timing_s": {
+    "rank": 3.94,
+    "persist": 27.85
+  },
+  "written": {
+    "ranking": {
+      "updated": 21436,
+      "deliverable": 9182,
+      "missing_rows": 0
+    }
+  }
+}

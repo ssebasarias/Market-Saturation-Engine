@@ -1325,3 +1325,71 @@ Tamaño máximo de clúster según el método (T12):
   como otro proveedor hasta la siguiente corrida. Por eso `build_supplier_groups` es el paso 5c del runbook, justo antes
   de `build_clusters_v2`, y el resumen del build guarda la hora de construcción de la tabla (`supplier_identity.built_at`).
 - Evidencia: [evidencia §0](../evidencia/2026-09-25-supplier-identity.md).
+
+<!-- agente-ranking: H-260 … H-267 (compuerta de valor ranking-v2, orden rank_v2, exportación para el tester; rama feat/ranking-v2). Evidencia: docs/evidencia/2026-09-25-ranking-v2.md -->
+
+## H-260 · 2026-09-25 · [Ranking] El orden v1 de `cv2.3` lo decide el margen relativo y premia sugeridos inflados de artículos baratos
+- Con `P(S ≤ 2)` en su techo (0.9995) para miles de candidatos, el término `0.02 · margen` del `winner_score` (§5 de
+  winners-v2) decide el orden. El margen relativo más alto lo tienen artículos de 1,000–10,000 COP con un sugerido de
+  6–10 × el precio del proveedor: en el top-50 de `cv2.3`, sugerido / venta p50 = 7.14 (todos los candidatos 1.56); los 50
+  están por encima del p95 del catálogo (3.21) y 47 por encima del p99 (5.23); precio p50 = 7,250 COP (todos 39,600).
+- En señales del listado no son peores que el «grupo de valor» (precio ≥ 30,000 y margen ≥ 0.40): VARIABLE 38 % frente a
+  28 %, ≥ 3 fotos 66 % frente a 42 %, VERIFIED 94 % frente a 30 %. Les falta valor por venta: margen acotado p50 15,950
+  frente a 50,000 COP. Solo 8 de 50 pasan la compuerta de ranking-v2.
+- Evidencia: [informe §2–§3](../evidencia/ranking-v2/informe-cv2.3.md).
+
+## H-261 · 2026-09-25 · [Ranking] Dónde cortar precio y margen: p20 del precio de los candidatos y p25 del cociente del catálogo
+- Precio del proveedor de los candidatos de `cv2.3`: p10 = 11,900, **p20 = 17,000**, p50 = 39,600 COP. Cociente sugerido /
+  venta en 62,632 listados activos `PRODUCT` del catálogo (11:19): p5 = 1.00, p10 = 1.08, **p25 = 1.251** (margen 0.20),
+  p50 = 1.56, p95 = 3.21, p99 = 5.23.
+- 894 candidatos (5.3 %) no tienen un sugerido plausible (≥ 1,000 COP y margen ≤ 0.90): su margen es desconocido, no
+  bajo; 3,446 (20.3 %) tienen margen < 0.20. Stock total 0: 3 candidatos (confirma H-075).
+- Evidencia: [informe §1–§2, §4.1](../evidencia/ranking-v2/informe-cv2.3.md).
+
+## H-262 · 2026-09-25 · [Ranking] «≤ 2 palabras informativas» no significa «genérico»; «≤ 1» sí
+- Con `generic_title_max_tokens = 2` (el encargo) la regla de título excluye 3,767 candidatos y deja 7,631 entregables
+  (1,551 menos que con 1); la muestra con semilla de los que solo esa regla excluiría con 2 palabras es sobre todo de
+  productos concretos («cepillo exfoliante», «set limpiador 7 en 1», «ventilador pedestal 10», «audífonos gamer m90»). Con 0–1
+  palabras quedan códigos y palabras sueltas («ref 1043», «t525», «cristo 37», «flores 89», «papas»), aunque también algún
+  producto real («mancuernas de 20 kg», «pantuflas»).
+- Los artículos triviales de dos palabras («pin uñas», «cable auxiliar») los excluye el precio, no el título.
+- Evidencia: [informe §4.1–§4.2](../evidencia/ranking-v2/informe-cv2.3.md) (lectura a mano de la muestra).
+
+## H-263 · 2026-09-25 · [Ranking] El plan del proveedor no distingue nada: 97.5 % «SUPPLIER PREMIUM»
+- 5,290 de 5,425 proveedores (11:19) y el 98.0 % de los candidatos de `cv2.3` tienen plan «SUPPLIER PREMIUM». `user_verified` sí
+  separa: 242 proveedores, 17.8 % de los candidatos. ranking-v2 usa `user_verified` y no el plan.
+- Evidencia: [informe §1–§2](../evidencia/ranking-v2/informe-cv2.3.md).
+
+## H-264 · 2026-09-25 · [Ranking] Arriba de ranking-v2 aparecen réplicas de marca y productos con restricciones de anuncios
+- En el top-50 de `rank_v2` de `cv2.3`: «reloj rolex daytona», «reloj cartier esqueleto», «polo lacoste», «camiseta polo
+  ralph lauren», «nike air», «jeans diesel», «combo reloj casio edifice», y juguetes sexuales («vibrador conejo»,
+  «estimulador hitachi»). Ni la compuerta ni el orden lo ven; para un dropshipper pueden ser inviables (reclamaciones de
+  marca, políticas de anuncios). El tester lo dirá (la hoja de etiquetado lo pide en el comentario); si se confirma, una
+  regla de marcas / categorías restringidas es el siguiente paso.
+- Evidencia: [informe §7](../evidencia/ranking-v2/informe-cv2.3.md), [tester/cv2.3/ganadores.md](../evidencia/tester/cv2.3/ganadores.md).
+
+## H-265 · 2026-09-25 · [Ranking] ranking-v2 lee los listados de hoy: la compuerta deriva mientras corren el loader y los hashes
+- La compuerta usa precios, stock y fotos de `products` / `image_hashes` en el momento de correr, no los del build. Sobre
+  los mismos 16,961 candidatos de `cv2.3`: 9,231 entregables a las 10:52 y 9,265 a las 10:57 (`sin_foto` 314 → 257); en
+  `cv2.4-lab`, `sin_foto` pasó de 4,141 (10:52) a 676 (11:11, ya con la regla de H-266) mientras
+  `compute_image_hashes --retry-errors` resolvía los errores de H-216. Un cambio cerca de la cabeza desplaza el `rank_v2`
+  de todos los de abajo: el informe §8 compara lo persistido con lo recalculado (`is_deliverable`, `rank_v2`, top-100).
+- `ranking_breakdown.gate.values` guarda lo que se usó; `--ranking-only` se repite tras cada refresco.
+- Evidencia: [borrador 10:52](../evidencia/ranking-v2/informe-cv2.3-1052-borrador.md), [informe](../evidencia/ranking-v2/informe-cv2.3.md) §4, §8, §9.
+
+## H-266 · 2026-09-25 · [Ranking] Un embedding visual antiguo no prueba que la foto exista hoy
+- En la primera exportación (10:57) 2 de las 100 fotos respondían 403 (listados 670711 y 2117344): tenían embedding
+  visual (importado de DropTools) pero todas sus imágenes dan `http_403` en `image_hashes` hoy, también con la clave
+  codificada entera (H-220). La regla daba por buena la foto por el embedding.
+- Corregido (`873780a`): la foto vale si alguna imagen descargó hoy (hash OK) o si hay embedding **y** ninguna descarga
+  falló; se muestra la primera imagen que descargó. `sin_foto` de `cv2.3` 257 → 466; entregables 9,265 → 9,184; las 100
+  fotos de la exportación responden 200.
+- Evidencia: [fotos-head-cv2.3.txt](../evidencia/ranking-v2/fotos-head-cv2.3.txt), [evidencia §3, §6](../evidencia/2026-09-25-ranking-v2.md).
+
+## H-267 · 2026-09-25 · [Ranking] Resultado en `cv2.3`: 9,182 entregables de 16,961 y un top casi sin coincidencias con v1
+- Compuerta (escritura de las 11:19): excluye `precio_bajo` 3,275, `margen_bajo` 3,445, `margen_desconocido` 894,
+  `titulo_generico` 952, `sin_foto` 466, `sin_stock` 3, `listing_kind` 0 (con solapes); pasan 9,182 (54.1 %). Top-50 v1 y v2 comparten 2
+  clústeres. Los 10 primeros de v2 son relojes (5), tenis, un combo camiseta + balón, un asador, un vibrador y un
+  suplemento, de 58,000–500,000 COP, todos en la banda 5 con margen acotado ≥ 80,000 y 3–4 señales de producto establecido.
+- Las columnas v1 de `cv2.3` no cambiaron (huella md5 idéntica antes y después).
+- Evidencia: [evidencia §3, §5](../evidencia/2026-09-25-ranking-v2.md), [winners-v2 §12.5](../winners-v2.md).

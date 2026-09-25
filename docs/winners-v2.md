@@ -7,7 +7,7 @@ Fase 4 del plan v2 (`docs/bitacora/plan-v2.md`). Reemplaza el puntaje de ganador
   - `saturation_engine/management/commands/score_winners_v2.py`.
   - `scripts/winners_report.py`.
 - **Especificación:** `docs/research/04-estadistica-de-saturacion-y-criterio-de-ganador.md` (en adelante, R04).
-- **Decisiones y hallazgos:** D-070…D-079 y H-070…H-079 en `docs/bitacora/`.
+- **Decisiones y hallazgos:** D-070…D-079 y H-070…H-079 en `docs/bitacora/`; ranking-v2 (propuesta, §12): D-230…D-235 y H-260…H-267.
 - **Evidencia con cifras:**
   - `docs/evidencia/2026-09-25-winners-v2-nj.md` (build sin juez `cv2.1-nj`).
   - `docs/evidencia/2026-09-25-winners-v2.md` (build final con juez `cv2.1`, con comparación frente a `cv2.1-nj`).
@@ -107,7 +107,8 @@ Solo se cuentan los pares que podrían **añadir** un proveedor. Un par con un l
 ## 5. Orden: `winner_score` (versión `wv2.2`, D-153)
 
 `winner_score` ordena a los candidatos: `rank` = 1…N por `winner_score` descendente. La selección
-(`is_candidate`, §4) no depende de él.
+(`is_candidate`, §4) no depende de él. En `cv2.3` este orden lo decide el término de margen relativo y premia sugeridos
+inflados (H-260); la propuesta ranking-v2 (§12) añade una compuerta de valor y un segundo orden (`rank_v2`) sin tocarlo.
 
 1. **Base: `p_low`** (`p_low_saturation`, P(S ≤ 2 | datos)).
 2. **Bonificaciones pequeñas y acotadas**, que solo reordenan clústeres cuyo `p_low` difiere en menos de 0.046:
@@ -267,3 +268,141 @@ identidad; VERIFIED 5,826 → 5,877. Detalle: [evidencia](evidencia/2026-09-25-s
 
 Límite: una identidad unida por nombre + ciudad puede ser falsa (marcas revendidas, «Sokany»); el ganador que sube
 por una identidad así debe mirarse en el detalle (`group_id` por listado, [ui-v2.md](ui-v2.md)).
+
+## 12. ranking-v2 y compuerta de valor (**propuesta**, D-230…D-235)
+
+Propuesta del agente-ranking; queda como **propuesta** hasta que el orquestador la adopte. No cambia la definición de
+saturación (≤ 2 identidades de proveedor), ni `p_low_saturation`, `is_candidate`, `rank`, `winner_score` o
+`verification_status`: añade una compuerta y un segundo orden sobre los candidatos. Código:
+`saturation_engine/services/winners_v2/ranking.py`; comando `score_winners_v2 --ranking ranking-v2 [--ranking-only]`;
+informe `scripts/ranking_report.py`; exportación `scripts/export_winners_for_tester.py`. Evidencia:
+[2026-09-25-ranking-v2.md](evidencia/2026-09-25-ranking-v2.md) e [informe sobre `cv2.3`](evidencia/ranking-v2/informe-cv2.3.md).
+
+### 12.1 El problema (H-214, H-260)
+
+En `cv2.3` los 50 primeros candidatos por `rank` son artículos baratos (precio del proveedor p50 = 7,250 COP frente a
+39,600 de todos los candidatos) con un precio sugerido inflado (sugerido / venta p50 = 7.14; los 50 están por encima del
+p95 del catálogo, 3.21, y 47 por encima del p99, 5.23). La causa está en §5: con `P(S ≤ 2)` en su techo (0.9995) para
+miles de candidatos, el término `0.02 · margen` decide el orden, y el margen **relativo** más alto lo tienen los
+artículos de 1,000–10,000 COP con un sugerido de 6–10 ×. Solo 8 de esos 50 pasan la compuerta de abajo. En señales del
+listado (VARIABLE, fotos, VERIFIED) no son peores que el «grupo de valor» (precio ≥ 30,000 y margen ≥ 0.40): lo que les
+falta es valor por venta.
+
+### 12.2 Compuerta de valor (`value_gate`, D-231, D-232)
+
+Un candidato es **entregable** (`is_deliverable`) si ninguna regla lo excluye; `ranking_breakdown.gate.failed` guarda
+**todas** las que fallan. Umbrales en `RANKINGS["ranking-v2"]["gate"]`. Cifras de `cv2.3` (16,961 candidatos,
+escritura de las 11:19, [JSON](evidencia/ranking-v2/score-cv2.3-ranking-only.json)):
+
+| regla (`gate.failed`) | umbral | justificación | excluye (solo ella) |
+|---|---|---|---:|
+| `listing_kind` | listado representativo `PRODUCT` y ≥ 1 listado vendible | higiene (docs/hygiene.md); los candidatos ya son `PRODUCT` por construcción: es una guarda | 0 (0) |
+| `precio_bajo` | precio del proveedor (mediana de los listados vendibles) ≥ **17,000 COP** | p20 del precio de los candidatos de `cv2.3` (el ejemplo del encargo) | 3,275 (2,550) |
+| `margen_bajo` | (sugerido − venta) / sugerido (`margin_est`) ≥ **0.20** | 0.20 = sugerido 1.25 × venta, el p25 del cociente en el catálogo (1.251): se excluye el cuartil inferior | 3,445 (2,668) |
+| `margen_desconocido` | hay un sugerido plausible (≥ 1,000 COP y margen ≤ 0.90) | sin sugerido no hay margen que mostrar al tester | 894 (680) |
+| `sin_stock` | stock total > 0 (`warehouse_product[].stock` + `variations[].stock`) | nada que vender hoy; casi nunca ocurre (H-075) | 3 (0) |
+| `titulo_generico` | ≥ **2** palabras informativas (≤ 1 es genérico) | D-232: con el «≤ 2» del encargo habría 1,551 entregables menos, en su mayoría productos concretos («cepillo exfoliante», «ventilador pedestal 10»; muestra del informe §4.2) | 952 (556) |
+| `sin_foto` | algún listado con foto resoluble (`image_urls.resolve_image_url`) cuyas descargas de hoy no fallaron todas | una foto rota o ausente no se puede evaluar; las descargas de hoy (`image_hashes`) pesan más que un embedding visual antiguo (H-266) | 466 (187) |
+
+**Entregables en `cv2.3`: 9,182 de 16,961 (54.1 %).** Palabra informativa: ≥ 3 caracteres, ≥ 2 letras, no está en
+`ranking.UNINFORMATIVE` (palabras funcionales, unidades y marketing: «super», «nuevo», «original», «promo»…), sin
+repetir; sobre el `title_core` del listado representativo o el título canónico si da más. Foto: `ok` (un hash OK hoy,
+o embedding visual sin descargas fallidas), `unchecked` (URL resoluble nunca descargada: pasa), `broken` (todas las
+descargas de hoy fallaron, aunque haya embedding) o `none`. La foto mostrada es la primera que descargó bien (la
+principal primero); si no hay, la principal resuelta.
+Sensibilidad de cada umbral: [informe §4.1](evidencia/ranking-v2/informe-cv2.3.md).
+
+### 12.3 Orden `winner_score_v2` (D-233)
+
+Lexicográfico, codificado en un número para que la API pueda ordenar:
+
+```
+winner_score_v2 = banda + cubeta_margen / 10 + señales / 100 + fracción_margen / 10⁴
+rank_v2 = 1…M entre los entregables por (−winner_score_v2, −P(S≤2), product_id más antiguo, cluster_id)
+```
+
+| nivel | valores | qué es y por qué |
+|---|---|---|
+| (i) `banda` | 5…1 | riesgo de saturación: lfdr = 1 − P(S ≤ 2) ≤ 0.01, 0.02, 0.05, 0.10, 0.20 (serie 1-2-5; la FDR ya limita a lfdr ≤ 0.20). Va **primero**: la regla del dueño es la saturación, y un candidato de una banda más segura siempre queda delante. Dentro de una banda el riesgo difiere en menos de un factor 2-2.5, que no justifica anteponerlo al valor |
+| (ii) `cubeta_margen` | 0…5 | margen **absoluto acotado** por venta: mediana de `min(sugerido, 3.2 × venta) − venta`. 3.2 = p95 del cociente sugerido / venta del catálogo: el sugerido lo pone el proveedor y por encima de ese cociente no se cree. Cubetas que se duplican: ≥ 5,000 · 10,000 · 20,000 · 40,000 · 80,000 COP; 80,000 = p95 del margen acotado de los candidatos, el tope. Duplicar el margen es una diferencia que un dropshipper nota; dentro de un factor 2 deciden las señales |
+| (iii) `señales` | 0…4 | producto establecido, una por señal: VARIABLE con ≥ 2 variaciones; proveedor `user_verified`; ≥ 3 fotos (`product_images`); stock total ≥ 100 (la mediana de los candidatos, 104). El plan del proveedor **no** es señal: 97.5 % de los proveedores y 98 % de los candidatos son «SUPPLIER PREMIUM» (H-263). «stock > 0» ya lo exige la compuerta |
+| (iv) `fracción_margen` | [0, 1) | margen acotado / 80,000 (≤ 0.999999): entre dos candidatos de la misma banda, cubeta y señales, el de más margen |
+| desempate | — | P(S ≤ 2) (continuo) y luego el `product_id` más antiguo del clúster (el id crece con el tiempo: el listado que lleva más tiempo activo), `cluster_id`. Se registra en `ranking_breakdown.order.tie_break`, nunca en el puntaje |
+
+No hay pesos: cada nivel solo cuenta cuando los anteriores empatan, y los cortes salen de percentiles medidos (catálogo
+o candidatos) o de la serie 1-2-5 / ×2. Consecuencia buscada: un candidato de la banda 4 con un margen enorme queda
+detrás de cualquiera de la banda 5; una réplica barata con un sugerido de 10 × ya no sube, porque su margen se acota a
+2.2 × su precio.
+
+### 12.4 Persistencia, comando y API (D-230, D-234)
+
+- Migración `0024_winner_ranking_v2`: `winners_v2.is_deliverable`, `winner_score_v2`, `rank_v2`, `ranking_version`,
+  `ranking_breakdown` (todas nulas = el build no se ordenó con ranking-v2) e índice parcial
+  `(build_version, rank_v2) WHERE is_deliverable`.
+- `score_winners_v2 --ranking ranking-v1` (defecto): el comportamiento de siempre; tras una repuntuación las columnas
+  nuevas quedan en `NULL` (describirían otra puntuación). `--ranking ranking-v2`: además calcula y escribe las cinco.
+  `--ranking-only` (con `ranking-v2`): **no repuntúa**; lee `is_candidate` y `p_low_saturation` de las filas guardadas y
+  escribe solo las cinco columnas (ni `updated_at`): así se ordenó `cv2.3`, publicado, sin tocar su v1 (huella md5 de las
+  columnas v1 idéntica antes y después, evidencia §3).
+- `ranking_breakdown`: `version`, `candidate`, `gate` (`passed`, `failed`, `values`: precio, sugerido, márgenes,
+  cociente, stock, palabras del título, estado y URL de la foto, tipos, variaciones, fotos, verificado, listados) y
+  `order` (fórmula, banda, lfdr, margen acotado, cubeta, fracción, señales y, si aplica, `tie_break`). Va en su propia
+  columna para no reescribir `breakdown` de un build publicado.
+- API: `/api/v2/winners/?deliverable=1|0` y `ordering=rank_v2|score_v2`; tarjetas con `is_deliverable`,
+  `winner_score_v2`, `rank_v2`, `ranking_version`, `gate_failed`; el detalle trae el bloque `ranking`
+  ([ui-v2.md](ui-v2.md)). UI: casilla «entregables» y orden «Ranking v2 (valor)».
+
+### 12.5 Resultado en `cv2.3` (H-267)
+
+Top-10 antes y después (copiado de las §6–§7 del [informe](evidencia/ranking-v2/informe-cv2.3.md), 11:19; precios en
+COP del proveedor / sugerido; todos tienen 1 proveedor y 1 cuenta):
+
+| # | v1 (`rank`) | precio / sugerido | v2 (`rank_v2`) | precio / sugerido |
+|---:|---|---|---|---|
+| 1 | pin de uñas | 2,500 / 25,000 | reloj joefox metálico hombre | 62,000 / 159,900 |
+| 2 | power sex | 4,000 / 40,000 | nike air | 78,000 / 160,000 |
+| 3 | control remoto smart tv curvo | 6,900 / 59,900 | camiseta centen + balón fut | 68,000 / 200,000 |
+| 4 | royal-winter-cap | 10,000 / 89,900 | vibrador conejo recargable | 67,600 / 174,000 |
+| 5 | super removedor de uñas | 1,000 / 10,000 | lipoblue boost | 65,000 / 150,000 |
+| 6 | esfero encauchetado dinosaurio | 2,500 / 23,000 | asador tipo barril acero inox | 500,000 / 625,000 |
+| 7 | calzado zapato ortopédico versalles | 64,900 / 640,900 | reloj joefox rin giratorio | 75,000 / 159,900 |
+| 8 | reloj pulsera tipo joya en estuche | 17,000 / 79,900 | reloj reward metal cronógrafo | 90,000 / 180,000 |
+| 9 | malla metálica pajarito 1/2 x 30 m | 20,000 / 200,000 | k5 reloj matrix + linterna | 58,000 / 139,900 |
+| 10 | billetera cuero castell trama | 38,000 / 135,600 | smarth g force | 190,000 / 280,000 |
+
+Los 10 de v2 están en la banda 5 y la cubeta 5 con 3–4 señales. Solo 2 clústeres coinciden entre los top-50. El
+top-100 entregable, con foto, enlace a Dropi y columnas para el veredicto, está en
+[tester/cv2.3/ganadores.md](evidencia/tester/cv2.3/ganadores.md); sus 100 fotos respondieron 200 a un `HEAD` a las 11:21
+([lista](evidencia/ranking-v2/fotos-head-cv2.3.txt)). Es una **prueba del script**: `cv2.3` no se entrega al tester
+(H-214).
+
+### 12.6 Limitaciones
+
+1. **Lee los listados de hoy.** Precio, stock, fotos y hashes salen de `products` / `image_hashes` en el momento de
+   correr, no de la foto del build: entre las 10:52 ([borrador](evidencia/ranking-v2/informe-cv2.3-1052-borrador.md)) y
+   las 10:57 (primera escritura) los entregables de `cv2.3` pasaron de 9,231 a 9,265 y `sin_foto` de 314 a 257 mientras
+   corrían el loader y los hashes (H-265); con la regla de foto corregida (H-266), las escrituras de las 11:10 y las 11:19
+   dejan 9,184 y 9,182. `ranking_breakdown.gate.values` guarda lo que
+   se usó. Repetir `--ranking-only` tras cada refresco.
+2. **No hay demanda.** El orden sigue sin ventas ni series de stock (§9.6); «señales de producto establecido» son
+   indicios de inversión del proveedor, no de ventas.
+3. **Réplicas de marca y productos con restricciones de anuncios** (relojes «Rolex», «Cartier», polos «Lacoste», juguetes
+   sexuales) llegan arriba (H-264): la compuerta no los detecta y pueden ser inviables para pautar. El tester lo dirá; una
+   regla de marcas es el siguiente paso si se confirma.
+4. **El sugerido lo pone el proveedor.** El margen acotado corta el sugerido a 3.2 × el precio, pero no detecta un sugerido
+   bajo que el dropshipper puede superar: un listado con margen sugerido < 0.20 queda fuera aunque se pueda vender más caro.
+5. **Título genérico** es una heurística léxica: «creatina», «batidora» (1 palabra) quedan fuera y «cable auxiliar»
+   (2 palabras) pasa esta regla (lo excluye el precio).
+6. **π ≈ 0.11** (H-214): la compuerta no arregla que `cv2.3` se construyó sobre el 11 % del catálogo; la lista útil es la
+   del build sobre el catálogo completo.
+
+### 12.7 Cómo re-ejecutar
+
+```bash
+py manage.py migrate saturation_engine 0024
+py manage.py score_winners_v2 --build cv2.3 --ranking ranking-v2 --ranking-only [--dry-run] [--json-out r.json]
+py manage.py score_winners_v2 --build cv2.5 --ranking ranking-v2          # build nuevo: v1 + ranking-v2
+py scripts/ranking_report.py --build cv2.3 --top 50 --all-builds --out docs/evidencia/ranking-v2/informe-cv2.3.md
+py scripts/export_winners_for_tester.py --build cv2.3 --top 100 --deliverable-only --out docs/evidencia/tester/cv2.3/
+py -m pytest -q tests/test_winners_v2_ranking.py tests/test_api_v2.py
+```

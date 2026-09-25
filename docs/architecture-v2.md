@@ -210,7 +210,7 @@ Contrato común definido por el orquestador (D-013) para que clusterizador, gana
 |---|---|---|---|
 | `clusters_v2` | `level` (`PRODUCT` / `FAMILY`), `parent` (PRODUCT → FAMILY), `concept_key` (cadena, no FK), `dominio_uso`, `canonical_title`, `representative_product`, `n_listings`, `n_suppliers` (proveedores distintos activos con listados `PRODUCT`; identidades de proveedor desde `0023` si el build las usó), `n_suppliers_verified`, `n_accounts` y `supplier_identity_version` (`0023`, D-221), precios mín/mediana/máx, `coherence_mean/min`, `competition_tier`, `build_version` | `build_clusters_v2` (el tier lo actualiza `score_winners_v2`) | API, ganadores |
 | `cluster_membership_v2` | `product`, `cluster`, `level`, `join_method` (`AUTO_ACCEPT`, `JUDGE_TEXT`, `JUDGE_VISION`, `TITLE_EXACT`, `PHASH`, `HUMAN`, `SINGLETON`, `PROPAGATED`, y `SAME_SUPPLIER` para variantes del mismo proveedor), `join_confidence`, `build_version` | `build_clusters_v2` | API |
-| `winners_v2` | `cluster` (1-a-1), `n_suppliers`, `p_low_saturation` = P(S≤2), `s_upper90`, `margin_est` (**fracción**, D-118), `winner_score`, `breakdown` (todos los parámetros usados), `is_candidate`, `rank`, `verification_status` (`UNVERIFIED` / `PENDING` / `VERIFIED` / `REJECTED`), `verification_log`, `build_version` | `score_winners_v2` | API |
+| `winners_v2` | `cluster` (1-a-1), `n_suppliers`, `p_low_saturation` = P(S≤2), `s_upper90`, `margin_est` (**fracción**, D-118), `winner_score`, `breakdown` (todos los parámetros usados), `is_candidate`, `rank`, `verification_status` (`UNVERIFIED` / `PENDING` / `VERIFIED` / `REJECTED`), `verification_log`, `build_version`; desde `0024` (ranking-v2, propuesta D-230): `is_deliverable`, `winner_score_v2`, `rank_v2`, `ranking_version`, `ranking_breakdown` (nulas si el build no se ordenó con ranking-v2) | `score_winners_v2` (`--ranking ranking-v2`, `--ranking-only`) | API |
 | `pair_labels` | `pid_a`, `pid_b`, `label` (`SAME`, `VARIANT`, `DIFFERENT`, `UNSURE`), `source` (`HUMAN` / `CLAUDE` / `LLM`; de confianza HUMAN > CLAUDE, D-190/D-191), `labeled_by` (por defecto `"dueño"`), `origin` (cola de revisión), `notes`, `created_at`, `updated_at` | `POST /api/v2/review/pairs/` | clusterizador, ganadores, evaluación |
 
 `SAME` y `VARIANT` son positivos a nivel PRODUCT; `DIFFERENT` es negativo; `UNSURE` se excluye (D-115).
@@ -301,6 +301,7 @@ común; el orquestador añadió **migraciones de fusión** (sin operaciones) al 
 | `0021_pair_decisions_scorer` | 0020 | `pair_decisions.band_source`, `p_same`, `scorer_version` (D-147) | `feat/cluster-scorer-integration` |
 | `0022_hardening` | 0021 | `build_registry` (registra los builds existentes y publica el que mostraba la API); `pair_scores.pairs_build_version`, `features_hash`, `model_sha1` (rellena `pairs_build_version` donde es demostrable); `pair_judgments.input_hash` nullable y reescrito con la definición `ih2` (D-170…D-172) | `fix/hardening-1` |
 | `0023_supplier_identity` | 0022 | `supplier_groups` (identidad de proveedor por cuenta, `sg-v1`; la llena `build_supplier_groups`) y `clusters_v2.n_accounts`, `supplier_identity_version` (nullable, sin reescribir la tabla; `lock_timeout` 15 s) (D-220, D-221) | `feat/supplier-identity` |
+| `0024_winner_ranking_v2` | 0023 | `winners_v2.is_deliverable`, `winner_score_v2`, `rank_v2`, `ranking_version`, `ranking_breakdown` (nullable, sin reescribir la tabla; `lock_timeout` 15 s) e índice parcial `(build_version, rank_v2) WHERE is_deliverable` (D-230) | `feat/ranking-v2` |
 
 ```mermaid
 flowchart LR
@@ -331,12 +332,13 @@ flowchart LR
     m20 --> m21[0021]
     m21 --> m22[0022]
     m22 --> m23[0023]
+    m23 --> m24[0024]
 ```
 
 Reglas para quien añada una migración (ver también [bitacora/README.md](bitacora/README.md#cómo-continuar)):
 
 1. Una rama nueva parte de `desarrollo` y numera **después** de la última hoja (hoy `0023`, al fusionar
-   `feat/supplier-identity`).
+   `feat/supplier-identity`; `0024` al fusionar `feat/ranking-v2`).
 2. Si dos ramas crean el mismo número o dos hojas, la que se fusiona segunda se renumera, o se añade una
    `NNNN_merge_A_B` sin operaciones (`py manage.py makemigrations --merge`).
 3. En `mse_dev` hubo secuencias desincronizadas tras la importación (`django_migrations_id_seq`,
