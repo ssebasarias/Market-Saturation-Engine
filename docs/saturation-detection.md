@@ -1,5 +1,30 @@
 # Market Saturation Detection
 
+> **Documento del pipeline v1 (histórico).** El pipeline vigente es v2: ver [architecture-v2.md](architecture-v2.md). El contenido original en inglés se conserva sin cambios debajo de la sección «Qué cambió en v2 y por qué».
+
+## Qué cambió en v2 y por qué
+
+La técnica de esta página tenía tres fallos que la [auditoría del pipeline v1](evidencia/2026-09-24-auditoria-pipeline.md) midió sobre el seed:
+
+- **Contaba listados, no proveedores:** `total_competitors = len(member_ids)`; el clúster #232 tenía 52
+  «competidores» que eran tallas y colores de 4 proveedores (H-011).
+- **El umbral de candidato aceptaba cualquier clúster de un listado:** con n = 1 y margen 0, `winner_score` = 0.56
+  ≥ 0.55; 153 de los 218 candidatos eran pares indecisos guardados como clústeres de un listado (H-006, H-007).
+- **No expresaba incertidumbre:** un concepto visto con 1 proveedor en una muestra tiene solo 31–49 % de
+  probabilidad de tener realmente ≤ 2 (H-017, [research 04](research/04-estadistica-de-saturacion-y-criterio-de-ganador.md)).
+
+En el v2 la saturación se mide así ([winners-v2.md](winners-v2.md)):
+
+- competidores = **proveedores distintos** con listados activos de tipo `PRODUCT` (D-035);
+- `p_low_saturation` = P(S≤2 | datos), con un modelo empírico-Bayes que propaga el error del clustering y los
+  pares sin resolver; `s_upper90` = cota superior creíble del 90 %;
+- los candidatos se eligen por **FDR bayesiana** y cada uno lleva un estado `VERIFIED` / `PENDING` /
+  `UNVERIFIED` / `REJECTED`;
+- el filtro de saturación del loader quedó desactivado (D-005) para no descartar datos antes de clusterizar;
+- `market_opportunity_score` no se usa en v2: no hay señal de demanda medida.
+
+---
+
 > The crown-jewel technique of this engine: turning "how many people already sell this thing"
 > into a quantitative, auditable signal that drives product discovery.
 

@@ -106,8 +106,9 @@ Cuerpo JSON (`Content-Type: application/json`; un formulario urlencoded/multipar
   `labeled_by` > 128 caracteres → **400**.
 - `labeled_by` por defecto `"dueño"` (con NULL la restricción única no deduplica en PostgreSQL) (D-114).
 - Misma persona + mismo par → **actualiza** (200, `created: false`); nuevo → **201**.
-- `origin` (p. ej. `candidate_pairs:gray`) se guarda en la columna `PairLabel.origin` (migración 0011; la 0014
-  rellena las etiquetas anteriores desde `notes`) y, por compatibilidad, también como prefijo `[origen=…]` de
+- `origin` (p. ej. `candidate_pairs:gray`) se guarda en la columna `PairLabel.origin` (migración 0011; la
+  `0016_review_backfill_label_origin`, que en la revisión se llamaba 0014 (H-141), rellena las etiquetas anteriores
+  desde `notes`) y, por compatibilidad, también como prefijo `[origen=…]` de
   `notes` (D-116, H-123). Reetiquetar sin `origin` conserva la cola original. `review/stats` lee la columna y, si
   está vacía, el prefijo.
 

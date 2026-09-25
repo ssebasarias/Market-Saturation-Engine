@@ -1,5 +1,26 @@
 # Architecture
 
+> **Documento del pipeline v1 (histórico).** El pipeline vigente es v2: ver [architecture-v2.md](architecture-v2.md). El contenido original en inglés se conserva sin cambios debajo de la sección «Qué cambió en v2 y por qué».
+
+## Qué cambió en v2 y por qué
+
+La [auditoría del pipeline v1](evidencia/2026-09-24-auditoria-pipeline.md) (hallazgos H-006…H-015 en [bitacora/hallazgos.md](bitacora/hallazgos.md))
+mostró que la arquitectura de esta página falla por diseño, no por falta de datos. El v2 conserva la carga y el
+vectorizer, y reemplaza todo lo que va del clasificador a los scorers:
+
+| v1 (esta página) | v2 | Por qué |
+|---|---|---|
+| Clasificador LLM de texto libre antes de clusterizar | Ficha de concepto con dominio de lista cerrada, canonizada y propagada ([concept-v2.md](concept-v2.md)) | el clasificador nunca guardó un concepto (H-001, H-013, H-020) |
+| Blocking de 7 carriles con tope aleatorio y texto con HTML | Recuperación por carriles con kNN exacto y embeddings de título limpios ([retrieval-v2.md](retrieval-v2.md)) | ruido y recall perdido (H-014, H-032, H-041) |
+| Decider LightGBM + componentes conexas | Bandas calibradas + juez LLM en la zona gris + average-linkage con vetos ([cluster-v2.md](cluster-v2.md)) | Decider entrenado con 111 filas circulares (H-008); encadenamiento (H-010, H-046) |
+| `unique_product_clusters` de un nivel, con contadores que se corrompen | `clusters_v2` en dos niveles (FAMILY ⊇ PRODUCT) con `build_version` (D-013) | H-011, H-012 |
+| `winner_score` = saturación × margen | P(S≤2), S₉₀, FDR y estado de verificación ([winners-v2.md](winners-v2.md)) | todo clúster de un listado salía candidato (H-006, H-007) |
+| Filtro de saturación en el loader | desactivado (D-005): no se descarta nada antes de clusterizar | hacía permanente la saturación falsa (auditoría §1) |
+
+Arquitectura vigente: [architecture-v2.md](architecture-v2.md) · cómo ejecutarla: [runbook-v2.md](runbook-v2.md).
+
+---
+
 This document gives the system-level view: components, data flow, the schema,
 and the concurrency model. For the two headline techniques see
 [saturation-detection.md](saturation-detection.md) and

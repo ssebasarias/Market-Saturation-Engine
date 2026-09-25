@@ -560,3 +560,37 @@ Formato: **ID · Fecha · Título** → Contexto / Opciones / Decisión / Eviden
   - `candidate_pairs` se construye en una tabla de staging y se publica con `RENAME` en una transacción corta.
   - Los builds de clústeres v2 se registran con `status` (`BUILDING`/`COMPLETE`), y la API solo elige builds `COMPLETE`.
 - **Estado:** propuesta, para `feat/cluster-v2` y el orquestador.
+
+<!-- agente-docs: D-130 … D-134. Evidencia: docs/evidencia/2026-09-25-docs-v2.md -->
+
+## D-130 · 2026-09-25 · Documentación del v2 en español, con dos puertas de entrada; los docs v1 se conservan como históricos
+- **Contexto:** el README y `architecture.md`, `data-flow.md`, `saturation-detection.md` y `the-decider.md` describían el v1, en inglés, incluido lo que la auditoría demostró roto (H-015). Una sesión nueva no podía entender el v2 sin leer toda la bitácora.
+- **Decisión:**
+  - `README.md` se reescribe en español: qué hace el v2, inicio rápido, API y páginas, sección de honestidad (verificado / no verificado) e índice de toda la documentación. Las capturas v1 se conservan marcadas «pipeline v1 (histórico)».
+  - `docs/architecture-v2.md` (componentes, flujo, tablas, builds, migraciones, modelos) y `docs/runbook-v2.md` (ejecución, refresco, etiquetado, juez, problemas) son las dos puertas de entrada.
+  - Los cuatro docs v1 no se borran: llevan un aviso «Documento del pipeline v1 (histórico)» y una sección «Qué cambió en v2 y por qué» con enlaces a la auditoría.
+- **Estado:** vigente.
+
+## D-131 · 2026-09-25 · Toda cifra de la documentación cita su evidencia; los enlaces se comprueban con un script
+- **Decisión:**
+  - Cada número de un documento lleva al lado el archivo de `docs/evidencia/` o el ID `H-`/`D-` de donde sale. Lo no medido se dice («no medido»); una sección cuya evidencia final aún no existe se marca «pendiente de evidencia final».
+  - Antes de confirmar cambios de documentación: `py docs/evidencia/docs-v2/check_links.py` (enlaces relativos y anclas al estilo GitHub; sale con 1 si hay rotos).
+- **Evidencia:** [docs-v2 §3](../evidencia/2026-09-25-docs-v2.md).
+- **Estado:** vigente.
+
+## D-132 · 2026-09-25 · La tabla de rangos de IDs de `docs/bitacora/README.md` es la fuente de verdad
+- **Contexto:** H-145 (rangos usados fuera de D-012 sin registrar; cabecera de `hallazgos.md` contradictoria) y H-146 (ID duplicado).
+- **Decisión:** la tabla de `docs/bitacora/README.md` amplía D-012 con los rangos asignados después y con los libres (H-150 en adelante; D-090…D-099 y D-135 en adelante). Una sesión nueva anota su rango allí antes de escribir el primer ID. Los duplicados históricos no se renumeran.
+- **Estado:** vigente.
+
+## D-133 · 2026-09-25 · Actualizar `.env.example` y el comentario de `docker-compose.yml` para el v2 — **propuesta**
+- **Contexto:** H-140.
+- **Propuesta:** que la plantilla incluya `MSE_DB_PORT`, `DEMO_OPEN_API` (comentada, solo local), `DJANGO_DEBUG`, `JUDGE_TEXT_MODEL`, `JUDGE_PROMPT_VERSION`, `JUDGE_NUM_CTX`, `CSRF_TRUSTED_ORIGINS` y `MSE_TEST_DB_NAME`, con la contraseña del contenedor y el CDN real; y que `docker-compose.yml` sugiera `ollama pull qwen3:8b` y `ollama pull bge-m3`. Es un cambio de configuración, fuera del alcance de la rama de documentación; mientras tanto `docs/runbook-v2.md` §2.1 lista las variables.
+- **Estado:** propuesta (decide el orquestador).
+
+## D-134 · 2026-09-25 · Refresco con vectorizer y prueba de humo desde un clon limpio — **propuesta**
+- **Contexto:** H-142 y H-143.
+- **Propuesta:**
+  1. El refresco de datos incluye `unified_product_winner --stage vectorizer --one-cycle` después del loader (así lo documenta ya `docs/runbook-v2.md` §3, paso 1b), y se mide su tiempo la primera vez.
+  2. Antes de proponer `desarrollo` para `main`, una prueba de humo desde un clon limpio: BD vacía, `migrate` 0001…0017, importación de una muestra y pipeline completo con un build de prueba, con su evidencia.
+- **Estado:** propuesta (decide el orquestador).

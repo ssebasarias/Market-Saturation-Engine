@@ -1,5 +1,29 @@
 # Data Flow — The Journey of One Product
 
+> **Documento del pipeline v1 (histórico).** El pipeline vigente es v2: ver [architecture-v2.md](architecture-v2.md). El contenido original en inglés se conserva sin cambios debajo de la sección «Qué cambió en v2 y por qué».
+
+## Qué cambió en v2 y por qué
+
+El recorrido de un producto que describe esta página ya no es el vigente. La [auditoría del pipeline
+v1](evidencia/2026-09-24-auditoria-pipeline.md) encontró que, en ese recorrido, un par que el Decider no sabía decidir terminaba como un clúster de un
+listado y la fórmula de ganador lo marcaba como candidato (H-006, H-007), y que los competidores se contaban por
+listados (H-011). En el v2 un producto recorre:
+
+1. **Carga** (igual que en el v1) y **vectorizer** (SigLIP, igual que en el v1).
+2. **Higiene** (`normalize_products`): `title_clean`, `title_core`, `listing_kind`, físico normalizado ([hygiene.md](hygiene.md)).
+3. **Hashes de imagen** (`compute_image_hashes` → `image_hashes`) y **embeddings de título** (`embed_titles` →
+   `product_title_embeddings`) ([image-hashes.md](image-hashes.md), [retrieval-v2.md](retrieval-v2.md)).
+4. **Pares candidatos** (`build_candidate_pairs` → `candidate_pairs`) con todas las señales por par.
+5. **Clustering v2** (`build_clusters_v2` → `pair_decisions`, `clusters_v2`, `cluster_membership_v2`), con el
+   juez LLM en la zona gris ([cluster-v2.md](cluster-v2.md), [pair-judge.md](pair-judge.md)).
+6. **Ganadores v2** (`score_winners_v2` → `winners_v2`): proveedores distintos, P(S≤2), estado de verificación
+   ([winners-v2.md](winners-v2.md)).
+7. **API v2** (`/api/v2/`) y **UI v2** (`/v2/ganadores`, `/v2/familias`, `/v2/revision`) ([ui-v2.md](ui-v2.md)).
+
+Diagrama y tablas: [architecture-v2.md](architecture-v2.md) §3–§4.
+
+---
+
 This document follows a **single product record** from the moment it is ingested
 until it surfaces as a ranked "winner" on the Gold Mine dashboard. For every
 step it names the **file(s)** that do the work and the **database table(s)** the

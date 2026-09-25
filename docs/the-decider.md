@@ -1,5 +1,30 @@
 # The Decider — Cross-Supplier Duplicate Detection
 
+> **Documento del pipeline v1 (histórico).** El pipeline vigente es v2: ver [architecture-v2.md](architecture-v2.md). El contenido original en inglés se conserva sin cambios debajo de la sección «Qué cambió en v2 y por qué».
+
+## Qué cambió en v2 y por qué
+
+El pipeline v2 **no usa el Decider**. La [auditoría del pipeline v1](evidencia/2026-09-24-auditoria-pipeline.md) encontró:
+
+- **Datos de entrenamiento degenerados:** 111 filas; los 75 negativos anclados en el producto 232; los rasgos de
+  texto y por imagen en 0; el modelo aprendió «visual > 0.73 ⇒ match» (H-008).
+- **Fuga de etiqueta:** `title_lexical_similarity` = 50.8 % de la ganancia; el modelo sin título rendía mejor
+  pero se servía el completo (H-008).
+- **Placeholders físicos como señal fuerte:** peso 1.00 en el 92 % del seed; `_ratio_min_max` daba 1.0 cuando
+  ambos valores eran 0 (H-009, H-030).
+- **Nunca se evaluó contra verdad de campo** y las componentes conexas encadenaban categorías (H-010, H-015).
+
+En su lugar, el v2 usa ([cluster-v2.md](cluster-v2.md)):
+
+- **bandas por par** con umbrales calibrados sobre etiquetas gratuitas en el
+  [estudio de similitud](evidencia/2026-09-24-similarity-study.md) (D-014, D-041);
+- un **juez LLM** (`qwen3:8b`) solo en la zona gris que toca candidatos a ganador ([pair-judge.md](pair-judge.md), D-015, D-017);
+- **average-linkage con vetos**, nunca componentes conexas (D-040).
+
+Queda pendiente reentrenar un modelo por pares cuando exista un gold set humano (research 01 §1, recomendaciones 2 y 12).
+
+---
+
 > A LightGBM pairwise classifier that decides whether two product listings refer
 > to the **same underlying physical product**, used to cluster near-duplicate
 > listings that different suppliers publish across the marketplace.
