@@ -170,7 +170,7 @@ La API y la UI v1 (`/api/gold-mine/`, `/gold-mine`, `/lab`…) siguen funcionand
 | La señal visual separa bien (AUC 0.975); el vector de texto v1 no (0.747, por el HTML); las componentes conexas encadenan hasta 2,039 productos y el average-linkage lo acota | [estudio de similitud](docs/evidencia/2026-09-24-similarity-study.md), H-041, H-043, H-046, H-047 |
 | 62,120 de 63,700 imágenes con hash perceptual; 939 pares de misma foto entre proveedores tras filtrar genéricas | [hashes](docs/evidencia/2026-09-24-image-hashes.md), H-080, H-082 |
 | 746,806 pares candidatos; 1 de cada 3 productos «únicos por título» con embedding visual tiene un gemelo visual ≥ 0.90 de otro proveedor | [recuperación](docs/evidencia/2026-09-25-retrieval-v2.md), H-101, H-105 |
-| El juez devuelve JSON válido siempre (0 inválidos en 359 juicios) y su costo está medido | [benchmark del juez](docs/evidencia/2026-09-24-judge-benchmark.md), H-090, H-096 |
+| El juez devuelve JSON válido en el benchmark (0 inválidos en 359 veredictos; en modo lista hubo truncados, corregido en H-065) (0 inválidos en 359 juicios) y su costo está medido | [benchmark del juez](docs/evidencia/2026-09-24-judge-benchmark.md), H-090, H-096 |
 | El extractor de concepto separa por función en la muestra (dominio correcto 87 % estricto / 93 % aceptable en 60 productos) | [concepto](docs/evidencia/2026-09-24-concept-v2.md), H-050 |
 | API y UI v2 responden y se ven como se describe | [UI v2](docs/evidencia/2026-09-25-ui-v2.md) §3–§4 |
 | 15 defectos de la revisión de código corregidos, cada uno con una prueba que fallaba antes (458 tests en verde tras la revisión; 703 en la rama de ganadores tras fusionar `desarrollo`) | [revisión 1](docs/evidencia/2026-09-25-code-review-1.md), [cronología](docs/bitacora/cronologia.md) 03:00 |
@@ -212,7 +212,7 @@ La API y la UI v1 (`/api/gold-mine/`, `/gold-mine`, `/lab`…) siguen funcionand
 Capturas de la verificación de la UI v2 (Playwright, 1280×900). Muestran el build de demostración: productos
 reales, pero P(S≤2), S₉₀ y la bitácora son **ilustrativos** (D-119). Puntuados con el modelo real, esos
 «ganadores» del demo resultan ser productos saturados (0 de 8 pasan a candidato, H-077). Las capturas con el build
-real `cv2.1` están en la rama `docs/ui-evidence`, pendiente de fusión ([estado-actual](docs/bitacora/estado-actual.md)).
+real `cv2.1` están en `docs/evidencia/ui-v2/real-*.png` (fusionadas a las 03:39; la UI muestra ahora el build `cv2.2`).
 
 | Ganadores v2 | Detalle del clúster |
 |---|---|
