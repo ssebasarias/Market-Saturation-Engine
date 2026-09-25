@@ -598,6 +598,19 @@ def cmd_run(args) -> None:
     pairs = read_csv(PAIRS_CSV)
     if not pairs:
         raise SystemExit("No hay pairs.csv: corre `sample` primero")
+    if args.groups:
+        wanted = {g.strip() for g in args.groups.split(",") if g.strip()}
+        pairs = [p for p in pairs if p["group"] in wanted]
+    if args.per_group:
+        subset = []
+        for g in GROUP_ORDER:
+            ps = [p for p in pairs if p["group"] == g]  # dentro de banda: orden por coseno ascendente
+            if len(ps) > args.per_group:
+                idx = sorted({int(round(i)) for i in np.linspace(0, len(ps) - 1, args.per_group)})
+                ps = [ps[i] for i in idx]
+            subset.extend(ps)
+        pairs = subset
+        log(f"Submuestra: {len(pairs)} pares ({args.per_group} por grupo, espaciados por coseno)")
     configs = [c.strip() for c in args.configs.split(",") if c.strip()]
     listwise = [c.strip() for c in (args.listwise or "").split(",") if c.strip()]
     for c in configs + listwise:
@@ -856,6 +869,62 @@ def cmd_report(args) -> None:
         motives = Counter(r["guard"] for r in rows).most_common(3)
         w(f"| `{c}` | {len(rows)} | " + "; ".join(f"{m} ({k})" for m, k in motives) + " |")
     w("")
+    w("Distribución de la lista de comprobación (`comparacion`) por configuración, % de veredictos válidos"
+      " (si / no / desconocido). Una columna casi siempre en «no» indica que el modelo no usa el campo con"
+      " sentido y la regla que depende de él no es fiable para ese modelo.")
+    w("")
+    ck_keys = ["mismo_tipo", "misma_funcion", "mismo_modelo", "misma_capacidad", "combo_vs_suelto", "solo_variantes"]
+    w("| Config | " + " | ".join(ck_keys) + " |")
+    w("|---|" + "---|" * len(ck_keys))
+    for c in configs:
+        rows = [r for (pid, cc), r in res.items() if cc == c and r["status"] == "ok"]
+        comps = [json.loads(r["comparison"] or "{}") for r in rows]
+        cells = []
+        for k in ck_keys:
+            vals = Counter(str(cp.get(k, "")).lower() for cp in comps)
+            cells.append(" / ".join(pct(vals.get(v, 0), len(comps)) for v in ("si", "no", "desconocido")))
+        w(f"| `{c}` | " + " | ".join(cells) + " |")
+    w("")
+    insuf = re.compile(r"(no hay (suficiente|informaci)|informaci[oó]n insuficiente|no se puede (determinar|confirmar)"
+                       r"|no es posible (determinar|confirmar)|falta informaci)", re.IGNORECASE)
+    w("«UNSURE encubierto»: veredictos cuyo razonamiento admite falta de información (regex: «no hay suficiente»,"
+      " «información insuficiente», «no se puede determinar/confirmar»…) pero cuya relación NO es UNSURE.")
+    w("")
+    w("| Config | Veredictos válidos | Razonamiento «sin información» | …con DIFFERENT_MODEL/DIFFERENT | …con SAME/VARIANT | UNSURE emitidos |")
+    w("|---|---|---|---|---|---|")
+    for c in configs:
+        rows = [r for (pid, cc), r in res.items() if cc == c and r["status"] == "ok"]
+        hits = [r for r in rows if insuf.search(r["reasoning"] or "")]
+        w(f"| `{c}` | {len(rows)} | {len(hits)} | "
+          f"{sum(1 for r in hits if r['relation'] in ('DIFFERENT_MODEL', 'DIFFERENT'))} | "
+          f"{sum(1 for r in hits if r['relation'] in ('SAME', 'VARIANT'))} | "
+          f"{sum(1 for r in rows if r['relation'] == 'UNSURE')} |")
+    w("")
+    w("Políticas alternativas calculadas **offline** con la decisión cruda y la comparación guardadas (no hace"
+      " falta re-ejecutar el modelo): *cruda* = sin regla; *completa* = regla `pj-v1` (tipo/función → DIFFERENT;"
+      " modelo/capacidad/combo → DIFFERENT_MODEL); *ligera* = solo tipo o función en «no». Celda: % «mismo» en"
+      " bandas 0.80–0.95 / en banda 0.95–1.0 / acuerdo con etiquetas libres (3 grupos juntos).")
+    w("")
+    w("| Config | cruda | completa | ligera |")
+    w("|---|---|---|---|")
+    for c in configs:
+        rows = [r for (pid, cc), r in res.items() if cc == c and r["status"] == "ok"]
+        cells = []
+        for pol in ("cruda", "completa", "ligera"):
+            def same(r, pol=pol):
+                if pol == "completa":
+                    return int(r["same_product"])
+                raw = int(r["same_product_raw"] or 0)
+                if pol == "cruda" or not raw:
+                    return raw
+                cp = json.loads(r["comparison"] or "{}")
+                return 0 if ("no" in (str(cp.get("mismo_tipo", "")).lower(), str(cp.get("misma_funcion", "")).lower())) else 1
+            low = [same(r) for r in rows if r["group"] in ("v080-085", "v085-090", "v090-095")]
+            high = [same(r) for r in rows if r["group"] == "v095-100"]
+            free = [int(same(r) == int(FREE_GROUPS[r["group"]])) for r in rows if r["group"] in FREE_GROUPS]
+            cells.append(f"{pct(sum(low), len(low))} / {pct(sum(high), len(high))} / {pct(sum(free), len(free))}")
+        w(f"| `{c}` | " + " | ".join(cells) + " |")
+    w("")
 
     # ---- 8. Modo lista
     if lw:
@@ -960,6 +1029,8 @@ def main() -> None:
     r.add_argument("--listwise", default="", help="configs text:<modelo> para el experimento de lista")
     r.add_argument("--listwise-n", type=int, default=20)
     r.add_argument("--no-report", action="store_true")
+    r.add_argument("--groups", default="", help="solo estos grupos (coma), p. ej. v080-085,v085-090")
+    r.add_argument("--per-group", type=int, default=0, help="máximo de pares por grupo (espaciados por coseno)")
     sub.add_parser("report")
     args = ap.parse_args()
     {"sample": cmd_sample, "run": cmd_run, "report": cmd_report}[args.cmd](args)
