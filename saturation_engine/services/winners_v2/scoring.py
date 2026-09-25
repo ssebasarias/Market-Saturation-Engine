@@ -682,7 +682,6 @@ def score_build(data: BuildData, cfg: Mapping | None = None, *, prior: st.Prior 
             )
         )
         rows[-1].breakdown = {"score": score_parts}  # completed after the FDR step
-        rows[-1].log = _verification_log(rows[-1], c, data, now)
 
     elig_rows = [r for r in rows if r.eligible]
     fdr = st.bayes_fdr_select([r.p_low for r in elig_rows], alpha=float(cfg["alpha"]),
@@ -692,6 +691,8 @@ def score_build(data: BuildData, cfg: Mapping | None = None, *, prior: st.Prior 
     cands = sorted((r for r in rows if r.is_candidate), key=lambda r: (-r.winner_score, -(r.p_low or 0), r.cluster_id))
     for i, r in enumerate(cands, 1):
         r.rank = i
+    for r, c in zip(rows, data.clusters):
+        r.log = _verification_log(r, c, data, now, fdr.p_cutoff)
 
     params = {
         "version": cfg["version"], "error_model": cfg["error_model"], "pi": pi, "alpha": cfg["alpha"],
@@ -746,7 +747,17 @@ def score_build(data: BuildData, cfg: Mapping | None = None, *, prior: st.Prior 
                       rows=rows, data=data, lfdr_max=lfdr_max)
 
 
-def _verification_log(r: ClusterScore, c: ClusterRow, data: BuildData, now: str) -> list[dict]:
+def _outcome(r: ClusterScore, p_cutoff: float | None) -> str:
+    if r.is_candidate:
+        return f"candidato (rank {r.rank}); P(S ≤ 2) = {r.p_low:.3f}"
+    if r.ineligible_reason:
+        return f"no elegible: {r.ineligible_reason}"
+    cut = "sin candidatos" if p_cutoff is None else f"corte {p_cutoff:.3f}"
+    return f"no seleccionado: P(S ≤ 2) = {r.p_low:.3f} ({cut})"
+
+
+def _verification_log(r: ClusterScore, c: ClusterRow, data: BuildData, now: str,
+                      p_cutoff: float | None = None) -> list[dict]:
     ev = r.evidence
     out = [{
         "step": "recount", "at": now,
@@ -766,7 +777,8 @@ def _verification_log(r: ClusterScore, c: ClusterRow, data: BuildData, now: str)
         for p in ev.examples:
             e = {"step": "judge" if p.verdict else "pending", "at": now, **p.as_log()}
             out.append(e)
-    res = {"step": "result", "at": now, "status": r.status, "detail": r.ineligible_reason or "candidato evaluable"}
+    res = {"step": "result", "at": now, "status": r.status, "detail": _outcome(r, p_cutoff),
+           "p_low": _r(r.p_low, 4), "is_candidate": r.is_candidate}
     if r.status in (WinnerV2.STATUS_VERIFIED, WinnerV2.STATUS_REJECTED):
         res["n_suppliers_verified"] = r.k + len(ev.judged_same_suppliers)
     out.append(res)

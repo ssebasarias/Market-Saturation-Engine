@@ -153,6 +153,8 @@ def test_fallback_path_statuses_candidates_and_persist(build):
     assert w.breakdown["params"]["evidence_source"] == SOURCE_FALLBACK
     assert w.breakdown["score"]["margin"] == pytest.approx(0.6)
     assert [e["step"] for e in w.verification_log][0] == "recount"
+    assert w.verification_log[-1]["detail"].startswith("candidato (rank 1)")
+    assert WinnerV2.objects.get(cluster=build["D"]).verification_log[-1]["detail"].startswith("no elegible: 3 proveedores")
     assert WinnerV2.objects.get(cluster=build["C"]).verification_log[-1]["n_suppliers_verified"] == 3
     assert ClusterV2.objects.get(pk=build["D"].pk).competition_tier == "MEDIUM"
     assert ClusterV2.objects.get(pk=build["F"].pk).competition_tier == "UNIQUE"
