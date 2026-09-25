@@ -1,0 +1,76 @@
+{
+  "build_version": "cv2.1",
+  "is_demo": false,
+  "builds": [
+    {
+      "build_version": "cv2.1",
+      "n_clusters": 24214,
+      "last_created_at": "2026-09-25T07:40:48.435781Z",
+      "is_demo": false
+    },
+    {
+      "build_version": "cv2.1-nj",
+      "n_clusters": 24220,
+      "last_created_at": "2026-09-25T07:40:04.642334Z",
+      "is_demo": false
+    },
+    {
+      "build_version": "demo",
+      "n_clusters": 21,
+      "last_created_at": "2026-09-25T05:11:18.479749Z",
+      "is_demo": true
+    }
+  ],
+  "products": {
+    "total": 25958,
+    "sellable": 25904
+  },
+  "suppliers": {
+    "total": 3574,
+    "with_sellable": 3554
+  },
+  "clusters": {
+    "PRODUCT": 21464,
+    "FAMILY": 2750,
+    "product_without_family": 14598
+  },
+  "tiers": {
+    "NONE": 0,
+    "UNIQUE": 18881,
+    "LOW": 1934,
+    "MEDIUM": 621,
+    "HIGH": 28,
+    "SATURATED": 0
+  },
+  "winners": {
+    "total": 21464,
+    "candidates": 13427,
+    "by_status": {
+      "UNVERIFIED": 2496,
+      "PENDING": 14619,
+      "VERIFIED": 4346,
+      "REJECTED": 3
+    }
+  },
+  "dominios": [],
+  "concepts": {
+    "available": true,
+    "products_with_card": 1835,
+    "products_with_concept": 81,
+    "coverage_pct": 0.31,
+    "sellable_by_llm": 1811,
+    "n_concepts": 47
+  },
+  "candidate_pairs": {
+    "available": true,
+    "count": 746806
+  },
+  "pair_judgments": {
+    "available": true,
+    "count": 848
+  },
+  "labels": {
+    "total": 0,
+    "human": 0
+  }
+}

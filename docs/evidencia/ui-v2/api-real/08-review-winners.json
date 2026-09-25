@@ -1,0 +1,61 @@
+{
+  "strategy": "winners",
+  "source": "candidate_pairs",
+  "fallback": false,
+  "band": null,
+  "limit": 5,
+  "count": 5,
+  "build_version": "cv2.1",
+  "available": {
+    "candidate_pairs": true,
+    "pair_judgments": true
+  },
+  "note": null,
+  "pairs": [
+    {
+      "key": "140853-589323",
+      "pid_a": 140853,
+      "pid_b": 589323,
+      "origin": "candidate_pairs:winner_neighbor",
+      "a": {
+        "id": 140853,
+        "title": "ONE STEP  + MINI PLANCHA",
+        "title_core": "one step + mini plancha",
+        "price": 42999.0,
+        "suggested_price": 80900.0,
+        "supplier_id": 5935,
+        "supplier": "GGP",
+        "image": "https://d39ru7awumhhs2.cloudfront.net/colombia/products/140853/17014797460E3E4BB5-2A42-4CDA-AF0E-6B5E0323840F.webp",
+        "gallery": [
+          "https://d39ru7awumhhs2.cloudfront.net/colombia/products/140853/17014797466D842A92-DCC6-4525-B820-AEE4626DA258.webp"
+        ],
+        "listing_kind": "PRODUCT",
+        "is_active": true
+      },
+      "b": {
+        "id": 589323,
+        "title": "Plancha Mini Viajera Para Cabello Cerámi",
+        "title_core": "plancha mini viajera para cabello cerami",
+        "price": 29900.0,
+        "suggested_price": 19900.0,
+        "supplier_id": 52203,
+        "supplier": "ANDRES",
+        "image": "https://d39ru7awumhhs2.cloudfront.net/colombia/products/589323/1704859484Diseño sin título - 2024-01-09T224244.807.png",
+        "gallery": [
+          "https://d39ru7awumhhs2.cloudfront.net/colombia/products/589323/1704859484Diseño sin título - 2024-01-09T224655.893.png",
+          "https://d39ru7awumhhs2.cloudfront.net/colombia/products/589323/1704859485Diseño sin título - 2024-01-09T224405.589.png"
+        ],
+        "listing_kind": "PRODUCT",
+        "is_active": true
+      },
+      "signals": {
+        "visual_cos": 0.9248136281967163,
+        "visual_max_img": 1.0000004768371582,
+        "title_cos_minilm": 0.31209927797317505,
+        "title_cos_bge": 0.5900772213935852,
+        "title_core_equal": false,
+        "token_jaccard": 0.2222222238779068,
+        "price_ratio": 0.6953650084885695,
+        "phash_min_hamming": 0,
+        "same_supplier": false,
+… [recortado: primeras 60 de 327 líneas; respuesta completa 8,162 bytes]

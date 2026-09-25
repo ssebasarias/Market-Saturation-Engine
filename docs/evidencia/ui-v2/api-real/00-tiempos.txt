@@ -1,0 +1,39 @@
+# curl -s -o <archivo> -w '%{http_code} %{time_total} %{size_download}' http://127.0.0.1:8011<ruta>
+# 3 ejecuciones seguidas por endpoint · 2026-09-25 03:24–03:27 (hora local) · runserver 0.0.0.0:8011 (--noreload) · build cv2.1
+# archivo | HTTP s bytes (1.ª) | (2.ª) | (3.ª)
+01-overview | 200 0.246434 1034 | 200 0.244346 1034 | 200 0.237131 1034
+02-winners-verified-rank | 200 0.102621 16206 | 200 0.090546 16206 | 200 0.090930 16206
+03-winners-tier-low | 200 0.110997 16740 | 200 0.086662 16740 | 200 0.071015 16740
+04-families | 200 0.333070 169966 | 200 0.209671 169966 | 200 0.161034 169966
+05-cluster-rank1-123882 | 200 0.078508 4440 | 200 0.076777 4440 | 200 0.070276 4440
+06-cluster-high-128095 | 200 0.106594 26722 | 200 0.067687 26722 | 200 0.086772 26722
+07-cluster-astronauta-126849 | 200 0.121847 37742 | 200 0.093796 37742 | 200 0.077988 37742
+08-review-winners | 200 19.821344 8162 | 200 17.119362 8162 | 200 18.016625 8162
+09-review-stats | 200 0.047247 195 | 200 0.030081 195 | 200 0.029383 195
+10-winners-q-astronauta | 200 0.193086 3677 | 200 0.195672 3677 | 200 0.202147 3677
+
+# Rutas
+# 01 /api/v2/overview/
+# 02 /api/v2/winners/?status=VERIFIED&ordering=rank&page_size=24
+# 03 /api/v2/winners/?tier=LOW
+# 04 /api/v2/families/
+# 05 /api/v2/clusters/123882/   (ganador rank 1)
+# 06 /api/v2/clusters/128095/   (select cluster_id from clusters_v2 where build_version='cv2.1' and level='PRODUCT' and n_suppliers>=6 limit 1 → HIGH, 6 proveedores)
+# 07 /api/v2/clusters/126849/   (proyector astronauta, HIGH, 9 proveedores)
+# 08 /api/v2/review/pairs/?strategy=winners&limit=5
+# 09 /api/v2/review/stats/
+# 10 /api/v2/winners/?q=proyector%20astronauta
+
+# Comparación de colas de revisión (una ejecución cada una, 03:27)
+/api/v2/review/pairs/?strategy=winners&limit=20 -> 200 16.275612 32332
+/api/v2/review/pairs/?strategy=gray&limit=20    -> 200 0.686264 34741
+/api/v2/review/pairs/?strategy=random&limit=20  -> 200 0.221050 31712
+/api/v2/review/pairs/?strategy=winners&limit=1  -> 200 18.317493 1961
+
+# Desglose con py manage.py shell (solo lectura), 03:34
+# _winner_members('cv2.1'): 21464 filas WinnerV2, 25904 pids miembro, 4.41 s
+# winner_pairs(limit=5) total: 16.0 s (fuente candidate_pairs)
+
+# Desde la UI (performance.getEntriesByType('resource'), /v2/revision con estrategia Ganadores, 03:32)
+# GET /api/v2/review/pairs/?strategy=winners&limit=20  16151 ms  (1.ª petición, descartada por reqId)
+# GET /api/v2/review/pairs/?strategy=winners&limit=20  31883 ms  (2.ª petición, la que se muestra; React.StrictMode monta el efecto dos veces en dev)
