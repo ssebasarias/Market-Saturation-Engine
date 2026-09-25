@@ -1,0 +1,267 @@
+"""Database loaders for clustering v2 (read-only; raw SQL, numpy arrays).
+
+Tables owned by other branches (``pair_judgments`` from ``feat/pair-judge``,
+``product_concepts``/``concepts`` from ``feat/concept-v2``) are read with raw SQL
+guarded by ``to_regclass`` (same convention as D-104 / D-112): if a table is
+missing the loader returns nothing and the pipeline degrades gracefully.
+"""
+
+from __future__ import annotations
+
+import logging
+from dataclasses import dataclass
+
+import numpy as np
+from django.db import connection
+
+from saturation_engine.services.saturation_metrics import ELIGIBLE_LISTING_KINDS
+
+from .bands import PairTable
+
+log = logging.getLogger(__name__)
+
+
+def table_exists(name: str) -> bool:
+    with connection.cursor() as cur:
+        cur.execute("SELECT to_regclass(%s) IS NOT NULL", [name])
+        return bool(cur.fetchone()[0])
+
+
+def _raw_connection():
+    connection.ensure_connection()
+    return connection.connection
+
+
+# =============================================================================
+# Catalog (the node universe)
+# =============================================================================
+@dataclass
+class Catalog:
+    """Active, sellable listings (``is_active`` and ``listing_kind`` in ELIGIBLE_LISTING_KINDS),
+    sorted by product_id; the row index is the graph node id."""
+
+    pids: np.ndarray  # int64 sorted
+    suppliers: np.ndarray  # int64, -1 = NULL
+    title: np.ndarray  # object
+    title_clean: np.ndarray
+    title_core: np.ndarray
+    price: np.ndarray  # float64, NaN = NULL / <= 0
+    has_image_url: np.ndarray  # bool
+    has_visual: np.ndarray  # bool
+    n_images: np.ndarray  # int64
+    sellable: np.ndarray  # bool (always True for the default universe)
+
+    def __len__(self) -> int:
+        return len(self.pids)
+
+    def node_of(self, ids) -> np.ndarray:
+        ids = np.asarray(ids, dtype=np.int64)
+        if len(self.pids) == 0:
+            return np.full(len(ids), -1, dtype=np.int64)
+        pos = np.searchsorted(self.pids, ids)
+        pos = np.clip(pos, 0, len(self.pids) - 1)
+        return np.where(self.pids[pos] == ids, pos, -1).astype(np.int64)
+
+    @classmethod
+    def from_records(cls, rows: list[dict]) -> "Catalog":
+        rows = sorted(rows, key=lambda r: r["product_id"])
+
+        def col(key, default=None):
+            return [r.get(key, default) for r in rows]
+
+        price = np.array([np.nan if (p is None or float(p) <= 0) else float(p) for p in col("price")], dtype=float)
+        return cls(
+            pids=np.array(col("product_id"), dtype=np.int64),
+            suppliers=np.array([-1 if s is None else int(s) for s in col("supplier_id")], dtype=np.int64),
+            title=np.array([t or "" for t in col("title", "")], dtype=object),
+            title_clean=np.array([t or r.get("title") or "" for t, r in zip(col("title_clean"), rows)], dtype=object),
+            title_core=np.array([t or "" for t in col("title_core", "")], dtype=object),
+            price=price,
+            has_image_url=np.array([bool(x) for x in col("has_image_url", True)], dtype=bool),
+            has_visual=np.array([bool(x) for x in col("has_visual", True)], dtype=bool),
+            n_images=np.array([int(x or 0) for x in col("n_images", 1)], dtype=np.int64),
+            sellable=np.ones(len(rows), dtype=bool),
+        )
+
+
+def load_catalog(limit: int | None = None) -> Catalog:
+    lim = f"LIMIT {int(limit)}" if limit else ""
+    sql = f"""
+        SELECT p.product_id, p.supplier_id, COALESCE(p.title, ''), COALESCE(p.title_clean, p.title, ''),
+               COALESCE(p.title_core, ''),
+               CASE WHEN p.sale_price > 0 THEN p.sale_price::float8 END,
+               (p.url_image_s3 IS NOT NULL AND p.url_image_s3 <> ''),
+               (e.embedding_visual IS NOT NULL),
+               COALESCE(i.n, 0)
+        FROM products p
+        LEFT JOIN product_embeddings e ON e.product_id = p.product_id
+        LEFT JOIN (SELECT product_id, count(*) AS n FROM product_images GROUP BY product_id) i
+               ON i.product_id = p.product_id
+        WHERE p.is_active AND p.listing_kind = ANY(%s)
+        ORDER BY p.product_id {lim}
+    """
+    with connection.cursor() as cur:
+        cur.execute(sql, [list(ELIGIBLE_LISTING_KINDS)])
+        rows = cur.fetchall()
+    return Catalog(
+        pids=np.array([r[0] for r in rows], dtype=np.int64),
+        suppliers=np.array([-1 if r[1] is None else r[1] for r in rows], dtype=np.int64),
+        title=np.array([r[2] for r in rows], dtype=object),
+        title_clean=np.array([r[3] for r in rows], dtype=object),
+        title_core=np.array([r[4] for r in rows], dtype=object),
+        price=np.array([np.nan if r[5] is None else r[5] for r in rows], dtype=np.float64),
+        has_image_url=np.array([bool(r[6]) for r in rows], dtype=bool),
+        has_visual=np.array([bool(r[7]) for r in rows], dtype=bool),
+        n_images=np.array([int(r[8]) for r in rows], dtype=np.int64),
+        sellable=np.ones(len(rows), dtype=bool),
+    )
+
+
+# =============================================================================
+# Candidate pairs
+# =============================================================================
+_PAIR_COLS = (
+    "pid_a", "pid_b", "COALESCE(supplier_a, -1)", "COALESCE(supplier_b, -1)", "same_supplier::int",
+    "COALESCE(visual_cos, 'NaN')", "COALESCE(title_cos_minilm, 'NaN')", "COALESCE(title_cos_bge, 'NaN')",
+    "title_core_equal::int", "COALESCE(token_jaccard, 'NaN')", "COALESCE(price_ratio, 'NaN')",
+    "COALESCE(phash_min_hamming::float8, 'NaN')",
+)
+
+
+def load_pair_table(catalog: Catalog | None = None, build_version: str | None = None,
+                    chunk: int = 100_000) -> tuple[PairTable, dict]:
+    """All ``candidate_pairs`` (optionally of one build) whose both ends are in the catalog."""
+    where = []
+    params: list = []
+    if build_version:
+        where.append("build_version = %s")
+        params.append(build_version)
+    sql = (f"SELECT {', '.join(c + '::float8' for c in _PAIR_COLS)} FROM candidate_pairs "
+           + (("WHERE " + " AND ".join(where)) if where else "") + " ORDER BY pid_a, pid_b")
+    parts: list[np.ndarray] = []
+    raw = _raw_connection()
+    import psycopg
+
+    with psycopg.Cursor(raw) as cur:
+        cur.execute(sql, params or None)
+        while True:
+            rows = cur.fetchmany(chunk)
+            if not rows:
+                break
+            parts.append(np.array(rows, dtype=np.float64))
+    arr = np.concatenate(parts) if parts else np.zeros((0, len(_PAIR_COLS)), dtype=np.float64)
+    del parts
+    info = {"n_loaded": int(len(arr))}
+    if catalog is not None and len(arr):
+        keep = (catalog.node_of(arr[:, 0].astype(np.int64)) >= 0) & (catalog.node_of(arr[:, 1].astype(np.int64)) >= 0)
+        arr = arr[keep]
+    info["n_in_universe"] = int(len(arr))
+    pt = PairTable(
+        pid_a=arr[:, 0].astype(np.int64), pid_b=arr[:, 1].astype(np.int64),
+        supplier_a=arr[:, 2].astype(np.int64), supplier_b=arr[:, 3].astype(np.int64),
+        same_supplier=arr[:, 4] > 0.5,
+        visual_cos=arr[:, 5].copy(), title_cos_minilm=arr[:, 6].copy(), title_cos_bge=arr[:, 7].copy(),
+        title_core_equal=arr[:, 8] > 0.5, token_jaccard=arr[:, 9].copy(), price_ratio=arr[:, 10].copy(),
+        phash_min_hamming=arr[:, 11].copy(),
+    )
+    return pt, info
+
+
+# =============================================================================
+# Human labels, cached judge verdicts, concepts, bge vectors
+# =============================================================================
+def load_human_labels() -> dict[tuple[int, int], str]:
+    """Latest HUMAN label per pair from ``pair_labels`` (UNSURE kept; bands ignore it)."""
+    if not table_exists("pair_labels"):
+        return {}
+    with connection.cursor() as cur:
+        cur.execute(
+            """
+            SELECT DISTINCT ON (LEAST(pid_a, pid_b), GREATEST(pid_a, pid_b))
+                   LEAST(pid_a, pid_b), GREATEST(pid_a, pid_b), upper(label)
+            FROM pair_labels
+            WHERE source = 'HUMAN' AND pid_a <> pid_b
+            ORDER BY LEAST(pid_a, pid_b), GREATEST(pid_a, pid_b), COALESCE(updated_at, created_at) DESC, id DESC
+            """
+        )
+        return {(int(a), int(b)): lab for a, b, lab in cur.fetchall()}
+
+
+def load_judgment_rows() -> list[dict]:
+    """All rows of ``pair_judgments`` (any model / mode / prompt) — the judge cache."""
+    if not table_exists("pair_judgments"):
+        return []
+    with connection.cursor() as cur:
+        cur.execute(
+            "SELECT pid_a, pid_b, mode, model, prompt_version, relation, confidence, evidence, latency_s, "
+            "EXTRACT(EPOCH FROM created_at) FROM pair_judgments"
+        )
+        rows = cur.fetchall()
+    out = []
+    for r in rows:
+        ev = r[7]
+        if isinstance(ev, str):
+            import json
+
+            try:
+                ev = json.loads(ev)
+            except ValueError:
+                ev = {}
+        out.append({"pid_a": r[0], "pid_b": r[1], "mode": r[2], "model": r[3], "prompt_version": r[4],
+                    "relation": r[5], "confidence": r[6], "evidence": ev or {}, "latency_s": r[8],
+                    "created_ts": float(r[9] or 0.0)})
+    return out
+
+
+@dataclass
+class ConceptInfo:
+    key: str  # grouping key: real concept_key or "dominio:concepto"
+    real_key: str | None  # concepts.concept_key when it exists
+    dominio_uso: str | None
+    name: str | None
+
+
+def load_concepts(pids: np.ndarray) -> dict[int, ConceptInfo]:
+    """Concept of each product from ``product_concepts`` (feat/concept-v2), if the table exists."""
+    if not table_exists("product_concepts"):
+        return {}
+    has_concepts = table_exists("concepts")
+    join = "LEFT JOIN concepts c ON c.concept_key = pc.concept_key" if has_concepts else ""
+    canon = "c.nombre_canonico" if has_concepts else "NULL"
+    real = "c.concept_key" if has_concepts else "NULL"
+    with connection.cursor() as cur:
+        cur.execute(
+            f"""
+            SELECT pc.product_id, {real}, pc.dominio_uso, COALESCE({canon}, pc.concepto)
+            FROM product_concepts pc {join}
+            WHERE pc.product_id = ANY(%s) AND COALESCE(pc.es_producto_vendible, true)
+            """,
+            [[int(x) for x in pids]],
+        )
+        rows = cur.fetchall()
+    out = {}
+    for pid, real_key, dom, name in rows:
+        name = (name or "").strip().lower() or None
+        if real_key:
+            key = str(real_key)
+        elif name:
+            key = f"{dom or '?'}:{name}"
+        else:
+            continue
+        out[int(pid)] = ConceptInfo(key=key, real_key=real_key, dominio_uso=dom, name=name)
+    return out
+
+
+def load_bge(pids: np.ndarray) -> tuple[np.ndarray, np.ndarray]:
+    """bge-m3 title vectors of ``pids`` (L2-normalised) -> (ids, matrix)."""
+    from saturation_engine.services.retrieval import fetch_vectors, l2_normalize
+
+    if not len(pids) or not table_exists("product_title_embeddings"):
+        return np.zeros(0, dtype=np.int64), np.zeros((0, 1024), dtype=np.float32)
+    ids, mat = fetch_vectors(
+        "SELECT product_id, emb_bge FROM product_title_embeddings "
+        "WHERE emb_bge IS NOT NULL AND product_id = ANY(%s) ORDER BY product_id",
+        [[int(x) for x in pids]],
+        1024,
+    )
+    return ids, l2_normalize(mat) if len(ids) else mat
