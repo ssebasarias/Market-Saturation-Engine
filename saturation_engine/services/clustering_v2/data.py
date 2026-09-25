@@ -96,8 +96,14 @@ class Catalog:
         )
 
 
-def load_catalog(limit: int | None = None) -> Catalog:
+def load_catalog(limit: int | None = None, created_before=None) -> Catalog:
+    """Active sellable listings; ``created_before`` (aware datetime) keeps only the listings loaded up to
+    that instant, so a build over a catalogue that the loader keeps growing is a consistent snapshot: the
+    listings loaded after the visual embeddings, title embeddings and ``candidate_pairs`` would otherwise
+    enter as unpaired singletons without visual (H-270, D-240)."""
     lim = f"LIMIT {int(limit)}" if limit else ""
+    cutoff = "AND p.created_at <= %s" if created_before is not None else ""
+    params: list = [list(ELIGIBLE_LISTING_KINDS)] + ([created_before] if created_before is not None else [])
     sql = f"""
         SELECT p.product_id, p.supplier_id, COALESCE(p.title, ''), COALESCE(p.title_clean, p.title, ''),
                COALESCE(p.title_core, ''),
@@ -109,11 +115,11 @@ def load_catalog(limit: int | None = None) -> Catalog:
         LEFT JOIN product_embeddings e ON e.product_id = p.product_id
         LEFT JOIN (SELECT product_id, count(*) AS n FROM product_images GROUP BY product_id) i
                ON i.product_id = p.product_id
-        WHERE p.is_active AND p.listing_kind = ANY(%s)
+        WHERE p.is_active AND p.listing_kind = ANY(%s) {cutoff}
         ORDER BY p.product_id {lim}
     """
     with connection.cursor() as cur:
-        cur.execute(sql, [list(ELIGIBLE_LISTING_KINDS)])
+        cur.execute(sql, params)
         rows = cur.fetchall()
     return Catalog(
         pids=np.array([r[0] for r in rows], dtype=np.int64),

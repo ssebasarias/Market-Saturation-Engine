@@ -160,7 +160,10 @@ Opciones: `--no-judge`, `--judge-cache-only` (solo veredictos cacheados), `--jud
 `--cut`, `--family-cut`, `--no-families`, `--no-variants`, `--limit-products N` (humo),
 `--pairs-build rv2.1`, `--rebuild` (borra **solo** las filas de ese build; nunca `demo`),
 `--dry-run`, `--summary-json`, `--merge-log`, `--bands bands-v1|bands-v2|bands-v2vt` (§10),
-`--scorer-version ps1|ps2` (§9), `--no-labels`, `--supplier-identity auto|none|sg-v1` (§11). En Windows,
+`--scorer-version ps1|ps2` (§9), `--no-labels`, `--supplier-identity auto|none|sg-v1` (§11),
+`--created-before 2026-09-25T13:05:00-05:00` (foto del catálogo: solo listados con `products.created_at` hasta ese
+instante; con el loader en marcha, los que llegan después no tienen embeddings ni pares y entrarían como
+clústeres de un listado sin verificar; H-270, D-240; exige zona horaria). En Windows,
 `PYTHONIOENCODING=utf-8` si la consola no es UTF-8.
 
 Build con lo adoptado en D-183 (bandas `bands-v2vt`, scorer `ps2` + `psb-v2`, identidades `sg-v1`):
