@@ -1,24 +1,22 @@
 # Estado actual (se sobreescribe)
 
-**Última actualización:** 2026-09-25 02:35 — orquestador
+**Última actualización:** 2026-09-25 03:35 (hora real) — orquestador. Resumen completo en [informe-noche-2026-09-25.md](informe-noche-2026-09-25.md).
 
-## Datos
-- BD de desarrollo `mse_dev` (docker `market-saturation-engine-db-1`, puerto host 5434): 25,958 productos reales de Dropi, 3,574 proveedores; normalizados (higiene h1); 62,120 hashes de imagen; embeddings de título MiniLM + bge-m3 sobre `title_clean`; 746,806 pares candidatos (`candidate_pairs`, build rv2.1).
-- `mse_db` conserva el seed de 3k del repo.
+## Datos (`mse_dev`, docker `market-saturation-engine-db-1`, puerto 5434)
+- 25,958 productos reales de Dropi (mayo–junio 2026), 3,574 proveedores; normalizados (h1); 62,120 hashes de imagen; embeddings de título MiniLM + bge-m3; 746,806 pares candidatos (rv2.1); 962 juicios LLM cacheados; clústeres build `cv2.1` (21,464 PRODUCT / 2,750 FAMILY); `winners_v2` puntuado para `cv2.1` y `cv2.1-nj`; conceptos: corrida priorizada en curso.
 
-## Fusionado en `desarrollo` (con evidencia)
-- Fase 0 higiene (`docs/evidencia/2026-09-24-higiene.md`, `…-dataset-report.md`), 0b estudio de similitud (`…-similarity-study.md`), 0c hashes (`…-image-hashes.md`), fase 2 recuperación (`…-retrieval-v2.md`), fase 5 API+UI v2 (`…-ui-v2.md`), esquema v2 (D-013) y migraciones 0003, 0004, 0008, 0009, 0010, 0011, 0012.
-- Suite: 341 tests (14 fallos de fixtures entre ramas en reparación por agente).
+## Fusionado en `desarrollo` (703 tests en verde)
+Higiene · estudio de similitud · hashes · recuperación v2 · esquema v2 · API+UI v2 · juez (pj-v1/pj-v2) · concepto v2 · clustering v2 · ganadores v2 · revisión de código 1. Migraciones 0001…0017 (con migraciones de merge).
 
-## En curso (agentes, ramas)
-- `feat/pair-judge` (juez LLM/VLM; benchmark casi listo).
-- `feat/concept-v2` (extracción de concepto; corrida masiva pendiente de GPU).
-- `fix/tests-after-merge` (reconciliación de fixtures).
-- `feat/cluster-v2` (fase 3: bandas → juez priorizado → aglomerativo con vetos → clústeres PRODUCT/FAMILY, build cv2.1).
-- `feat/winners-v2` (fase 4: proveedores distintos, P(S≤2) empírico-Bayes, FDR, verificación).
+## En curso
+- `extract_concepts` priorizado (GPU) → al terminar: `canonicalize_concepts` + `propagate_concepts --evaluate` (encadenado en background).
+- `docs/v2` (README, arquitectura v2, runbook) y `docs/ui-evidence` (capturas con datos reales) por fusionar.
 
-## Bloqueado
-- Login/scraping de Dropi (H-019, D-008): requiere acción del dueño.
+## Bloqueado (acción del dueño)
+- Login/scraping/sonda de búsqueda en Dropi (H-019, D-008; informe §5).
 
-## Siguiente
-- Fusionar juez y concepto; corrida masiva de concepto con presupuesto de GPU; correr clustering cv2.1 + juez; puntuar ganadores; auditoría de código final; informe para el dueño.
+## Siguiente sesión
+1. Fusionar `docs/v2` y `docs/ui-evidence` si quedaron pendientes; revisar `git worktree list`.
+2. Correr el scraper (informe §5) → loader → runbook v2 → nuevo build de clústeres/ganadores.
+3. Etiquetar pares en la UI; calibrar; medir juez y B-cubed.
+4. Completar cobertura de concepto en ventanas diurnas.
