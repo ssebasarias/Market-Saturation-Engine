@@ -399,6 +399,12 @@ def load_build(
     }
     member_pids = sorted(cluster_of)
     src_build = _decisions_source_build(build, decisions_build)
+    if src_build is not None and src_build != build and not decisions_build:
+        # Not an error (the demo build has no decisions of its own), but never silent: after a
+        # crash between the clusters and the decisions of a build, its winners would be scored
+        # with another build's bands and verdicts (review 2, H-189).
+        say(f"WARNING: pair_decisions has no rows for build {build!r}; using those of {src_build!r} "
+            f"(pass --decisions-build to choose explicitly)")
     has_cp = _table_exists("candidate_pairs")
     paired_pids: frozenset | None = None
     if has_cp:
