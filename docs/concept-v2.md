@@ -161,4 +161,4 @@ py manage.py propagate_concepts --evaluate          # precisión de kNN a escala
 
 - Una sola noche con cobertura total: `--model gemma3:4b` (~7,8 h). Calidad menor: une peor las variantes y marca algunos `no_producto` falsos (H-055).
 - Para dar prioridad a los candidatos a ganador, pasar `--ids-file` con sus `product_id` antes de la corrida general.
-- Para reiniciar la muestra de validación: `DELETE FROM product_concepts;` (60 fichas LLM/título y 18 kNN) y `DELETE FROM concepts;`. No es necesario, porque `--only-missing` reutiliza las fichas LLM y reemplaza las kNN.
+- **No** reinicie `product_concepts` con un `DELETE` sin filtro: la tabla ya guarda miles de fichas LLM de horas de GPU (4,066 filas a las 04:40 del 2026-09-25). Para repetir una muestra, borre solo sus ids (`DELETE FROM product_concepts WHERE product_id IN (...)`) o use `--csv-out`, que no toca la tabla. `--only-missing` reutiliza las fichas LLM y reemplaza las kNN (H-199).

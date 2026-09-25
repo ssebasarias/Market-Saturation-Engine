@@ -283,6 +283,10 @@ común; el orquestador añadió **migraciones de fusión** (sin operaciones) al 
 | `0015_pair_decisions` | 0014 | `pair_decisions` | `feat/cluster-v2` |
 | `0016_review_backfill_label_origin` | 0014 | solo datos: copia la cola `[origen=…]` de `notes` a `pair_labels.origin` (idempotente). En la revisión se llamaba `0014_review_backfill_label_origin`; se renumeró al fusionar (H-141) | `fix/review-1` |
 | `0017_merge_0015_0016` | 0015, 0016 | fusión | `feat/cluster-v2` |
+| `0018_pair_scores` | 0017 | `pair_scores` (scorer por pares ps1) | `feat/pair-scorer-v2` |
+| `0019_review_indexes` | 0017 | índices parciales de la cola `winners` (`CREATE INDEX CONCURRENTLY`, no atómica) | `fix/ui-v2-defects` |
+| `0020_merge_0018_0019` | 0018, 0019 | fusión | orquestador |
+| `0021_pair_decisions_scorer` | 0020 | `pair_decisions.band_source`, `p_same`, `scorer_version` (D-147) | `feat/cluster-scorer-integration` |
 
 ```mermaid
 flowchart LR
@@ -306,11 +310,16 @@ flowchart LR
     m14 --> m16[0016]
     m15 --> m17[0017 fusión]
     m16 --> m17
+    m17 --> m18[0018]
+    m17 --> m19[0019]
+    m18 --> m20[0020 fusión]
+    m19 --> m20
+    m20 --> m21[0021]
 ```
 
 Reglas para quien añada una migración (ver también [bitacora/README.md](bitacora/README.md#cómo-continuar)):
 
-1. Una rama nueva parte de `desarrollo` y numera **después** de la última hoja (hoy `0017`).
+1. Una rama nueva parte de `desarrollo` y numera **después** de la última hoja (hoy `0021`).
 2. Si dos ramas crean el mismo número o dos hojas, la que se fusiona segunda se renumera, o se añade una
    `NNNN_merge_A_B` sin operaciones (`py manage.py makemigrations --merge`).
 3. En `mse_dev` hubo secuencias desincronizadas tras la importación (`django_migrations_id_seq`,

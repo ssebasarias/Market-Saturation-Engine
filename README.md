@@ -306,7 +306,7 @@ saturation_engine/
 │                           # build_clusters_v2, score_winners_v2, seed_v2_demo, unified_product_winner (v1)…
 ├── views/v2/               # API v2 (/api/v2/)
 ├── workers/                # etapas v1: loader, vectorizer, classifier, clusterizer, scorers
-└── migrations/             # 0001 … 0017 (ver docs/architecture-v2.md §6)
+└── migrations/             # 0001 … 0021 (ver docs/architecture-v2.md §6)
 frontend/src/views/v2/      # UI v2 en español
 scripts/                    # reportes de evidencia, benchmark del juez, importación del dataset
 tests/                      # pytest + pytest-django

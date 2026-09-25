@@ -15,9 +15,11 @@ Da a cada par candidato entre proveedores (`candidate_pairs`) una **probabilidad
 ## Cómo se ejecuta
 
 ```bash
-py manage.py migrate saturation_engine 0018            # tabla pair_scores (una vez)
+py manage.py migrate                                   # incluye 0018_pair_scores (no use `migrate saturation_engine 0018`: desaplica las migraciones posteriores)
 py manage.py train_pair_scorer --version ps1            # ~25 s en CPU; --force para re-entrenar
 py manage.py score_candidate_pairs --version ps1        # ~20 s; reemplaza las filas de ps1 (idempotente)
+# Repetir score_candidate_pairs tras cada build_candidate_pairs --rebuild y tras train_pair_scorer --force:
+# pair_scores no guarda ni el build de pares ni una huella del modelo (H-190, D-164).
 py scripts/pair_scorer_report.py --version ps1 --build cv2.1   # tablas de evidencia
 ```
 
