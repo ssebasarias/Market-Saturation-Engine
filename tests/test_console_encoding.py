@@ -13,6 +13,8 @@ import subprocess
 import sys
 from pathlib import Path
 
+import pytest
+
 ROOT = Path(__file__).resolve().parents[1]
 TEXT = "≥ → ⚠ \U0001f680 ñ"
 
@@ -59,3 +61,33 @@ def test_manage_py_flushes_each_line_when_stdout_is_redirected():
         proc.wait(timeout=60)
         proc.stdout.close()
     assert proc.returncode == 0
+
+
+def test_concept_score_script_prints_emoji_titles_when_redirected(tmp_path):
+    """Review 2 (H-181): the standalone scripts do not go through manage.py; concept_v2_score.py
+    prints product titles (emojis are common in Dropi titles) and died with UnicodeEncodeError
+    when its output was redirected (cp1252)."""
+    gold = tmp_path / "gold.csv"
+    gold.write_text("product_id,grupo,dominio_estricto,dominios_aceptables,nota\n1,otro,belleza_cuidado_personal,"
+                    "belleza_cuidado_personal,\n", encoding="utf-8")
+    run = tmp_path / "run.csv"
+    run.write_text("product_id,title,dominio_uso,concepto\n1,Labial mate \U0001f484 ≥ 24h,hogar_cocina,labial\n",
+                   encoding="utf-8")
+    env = {k: v for k, v in os.environ.items() if k not in ("PYTHONIOENCODING", "PYTHONUTF8")}
+    proc = subprocess.run([sys.executable, "scripts/concept_v2_score.py", str(run), "--gold", str(gold)],
+                          cwd=ROOT, env=env, capture_output=True, timeout=120)
+    assert proc.returncode == 0, proc.stderr.decode("utf-8", "replace")[-1500:]
+    assert "Labial mate \U0001f484 ≥ 24h" in proc.stdout.decode("utf-8")
+
+
+@pytest.mark.parametrize("script", ["cluster_v2_sweep.py", "cluster_v2_report.py", "concept_v2_score.py"])
+def test_scripts_that_print_symbols_set_up_utf8_stdio(script):
+    """cluster_v2_sweep prints '≥' table headers and cluster_v2_report '≥ ↔ →' without --out;
+    both need the database, so this checks that main() starts with utf8_stdio()."""
+    import ast
+
+    tree = ast.parse((ROOT / "scripts" / script).read_text(encoding="utf-8"))
+    main = next(n for n in tree.body if isinstance(n, ast.FunctionDef) and n.name == "main")
+    first = main.body[0]
+    assert isinstance(first, ast.Expr) and isinstance(first.value, ast.Call)
+    assert getattr(first.value.func, "id", None) == "utf8_stdio"

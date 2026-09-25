@@ -14,6 +14,8 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
+from saturation_engine.console import utf8_stdio  # noqa: E402
+
 os.environ.setdefault("DJANGO_SETTINGS_MODULE", "config.settings")
 
 import django  # noqa: E402
@@ -32,6 +34,7 @@ from saturation_engine.services.clustering_v2.products import (  # noqa: E402
 
 
 def main() -> None:
+    utf8_stdio()  # prints '≥' table headers: cp1252 when redirected (H-181)
     ap = argparse.ArgumentParser()
     ap.add_argument("--product-cuts", type=float, nargs="*", default=[0.80, 0.85, 0.88])
     ap.add_argument("--family-cuts", type=float, nargs="*", default=[0.70, 0.75, 0.80])

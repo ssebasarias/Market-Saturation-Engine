@@ -19,6 +19,8 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
+from saturation_engine.console import utf8_stdio  # noqa: E402
+
 os.environ.setdefault("DJANGO_SETTINGS_MODULE", "config.settings")
 
 import django  # noqa: E402
@@ -414,6 +416,7 @@ def sec_chaining(build: str) -> None:
 
 
 def main() -> None:
+    utf8_stdio()  # without --out the report ('≥ ↔ →') goes to stdout (H-181)
     ap = argparse.ArgumentParser()
     ap.add_argument("--before", default="cv2.1-nj")
     ap.add_argument("--after", default="cv2.1")
