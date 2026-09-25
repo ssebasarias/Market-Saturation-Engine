@@ -283,21 +283,27 @@ def posterior_s(
     d_pmf = extra_suppliers_pmf(pending_q, pending_size)
     if smax is None:
         smax = support_size(k + d_pmf.size - 1, prior, pi)
-    pri = _prior_pmf(prior, int(smax))
     mix = np.zeros(smax + 1)
     for d, wd in enumerate(d_pmf):
         if wd < 1e-12:
             continue
-        kt = min(k + d, smax)
-        un = pri * _likelihood(kt, float(rho), float(lam), float(pi), int(smax))
-        z = un.sum()
-        if z <= _TINY:  # observation impossible under the prior support: all mass at the top
-            un = np.zeros(smax + 1)
-            un[kt] = 1.0
-            z = 1.0
-        mix += wd * un / z
+        mix += wd * _single_posterior(min(k + d, smax), float(rho), float(lam), float(pi), int(smax), prior)
     mix /= mix.sum()
     return Posterior(mix)
+
+
+@lru_cache(maxsize=8192)
+def _single_posterior(kt: int, rho: float, lam: float, pi: float, smax: int, prior: Prior) -> np.ndarray:
+    """Normalised ``P(S | K~ = kt)`` (cached: clusters share few distinct keys)."""
+    un = _prior_pmf(prior, smax) * _likelihood(kt, rho, lam, pi, smax)
+    z = un.sum()
+    if z <= _TINY:  # observation impossible under the prior support: all mass at kt
+        un = np.zeros(smax + 1)
+        un[kt] = 1.0
+        z = 1.0
+    out = un / z
+    out.setflags(write=False)
+    return out
 
 
 def p_low_saturation(post: Posterior, threshold: int = 2) -> float:
@@ -321,12 +327,14 @@ def pessimistic_parameters(rho: float, q: Sequence[float], n0: float = 30.0,
     ``1 - level`` quantile (``q``, higher is worse). Rates of exactly 0 or 1 stay.
     """
 
-    def qb(x: float, lv: float) -> float:
-        if x <= 0.0 or x >= 1.0:
-            return float(x)
-        return float(sps.beta.ppf(lv, x * n0, (1.0 - x) * n0))
+    return _beta_q(float(rho), float(n0), float(level)), [_beta_q(float(x), float(n0), 1.0 - level) for x in q]
 
-    return qb(rho, level), [qb(x, 1.0 - level) for x in q]
+
+@lru_cache(maxsize=4096)
+def _beta_q(x: float, n0: float, lv: float) -> float:
+    if x <= 0.0 or x >= 1.0:
+        return float(x)
+    return float(sps.beta.ppf(lv, x * n0, (1.0 - x) * n0))
 
 
 def p_low_lower_bound(

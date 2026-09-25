@@ -1,0 +1,93 @@
+"""Every tunable parameter of winners v2 in one dict (decisions D-070…D-079).
+
+Sources are cited next to each value; ``docs/winners-v2.md`` explains them.
+``score_winners_v2`` accepts overrides on the command line and copies the
+effective values into every ``WinnerV2.breakdown["params"]``.
+"""
+
+from __future__ import annotations
+
+import copy
+
+WINNERS_V1: dict = {
+    "version": "wv2.1",
+    # ── sampling layer ─────────────────────────────────────────────────────
+    # pi = fraction of the Dropi catalogue in the snapshot. 1.0 = "saturation
+    # inside the scraped snapshot": the external coverage is unknown until the
+    # scraper runs again (D-008). R04 §2.2 shows what pi < 1 does (0.115 -> P(S<=2|k=1) = 0.31).
+    "pi": 1.0,
+    # ── clustering-error layer ─────────────────────────────────────────────
+    # "explicit": rho = recall of retrieval (duplicates never retrieved), and the
+    #             retrieved-but-unresolved candidates enter as pending units (q_j).
+    # "rho":      spec shortcut without pending units: rho drops from rho_base to
+    #             rho_base - rho_gray_delta with the fraction of unresolved gray pairs.
+    "error_model": "explicit",
+    # Visual lane recall of the silver positives at visual_min 0.78 (retrieval evidence §9: 0.922).
+    "rho_visual": 0.92,
+    # Title-only recall ceiling for products without a visual embedding (H-102: ≈0.5–0.6;
+    # bge-m3 0.627 at 0.65, MiniLM 0.406 at 0.70).
+    "rho_text_only": 0.60,
+    # "rho" mode: 0.92 -> 0.75 when every gray pair of the cluster is unresolved (orchestrator brief).
+    "rho_gray_delta": 0.17,
+    # Expected intruder suppliers per cluster. None = derived from the data:
+    #   lam = intruder_rate * mean(k - 1)   over the counts used for the prior,
+    # i.e. a fraction `intruder_rate` of all linked (non-anchor) suppliers are wrong,
+    # which makes P(false pair | k = 2) ≈ intruder_rate. The brief's constant 0.05 is
+    # incompatible with the data (mean(k - 1) = 0.045 over the title_core groups: the
+    # deconvolved prior degenerates, D-072). A number forces a constant lam.
+    "lam": None,
+    # 1 - precision of an accepted link (fused >= 0.90 has precision 0.876 with a 2 %
+    # prior, similarity study T9b; the D-041 accept band ≈ 0.9).
+    "intruder_rate": 0.10,
+    # 0 when every other supplier joined through the judge or a human (orchestrator brief).
+    "lam_judge_verified": 0.0,
+    "judge_join_methods": ["JUDGE_TEXT", "JUDGE_VISION", "HUMAN"],
+    # ── pending candidate units ────────────────────────────────────────────
+    # q_gray = P(duplicate | gray pair, not judged): Beta(3, 17) prior (mean 0.15)
+    # updated with the judged gray pairs of the decisions source (SAME/VARIANT vs DIFFERENT).
+    "q_gray_prior": [3.0, 17.0],
+    # Accepted by the pair rules but left in another cluster by average-linkage:
+    # precision of visual >= 0.95 with a 2 % prior is 0.656 (similarity study T9b) and
+    # the judge said SAME in 45 % of the pairs with visual >= 0.953 -> 0.5.
+    "q_accept_unmerged": 0.5,
+    # Judged SAME/VARIANT but not merged: judge precision (not 1.0: small local models).
+    "q_judged_same": 0.9,
+    # ── conservative bound ─────────────────────────────────────────────────
+    "pessimistic_n0": 30.0,
+    "pessimistic_level": 0.10,
+    # ── selection ──────────────────────────────────────────────────────────
+    "alpha": 0.10,
+    "min_listings": 1,
+    "winner_threshold": 2,
+    # Clusters needed to fit the prior on the build itself; smaller builds (the
+    # 15-cluster demo) fit it on the exact title_core groups of the catalogue (D-039).
+    "prior_min_clusters": 200,
+    # ── fallback bands (only when pair_decisions has no rows) ─────────────
+    # Mirror of the clusterizer's BANDS_V1 (D-041 + D-109 + D-040 no-visual path).
+    "bands": {
+        "visual_accept": 0.953,
+        "phash_accept_max": 4,
+        "phash_visual_min": 0.783,
+        "title_exact_visual_min": 0.70,
+        "gray_visual_min": 0.783,
+        "title_accept": 0.867,
+        "jaccard_accept": 0.81,
+        "text_only_title_accept": 0.95,
+        "text_only_jaccard_accept": 0.81,
+        "reject_visual_below": 0.783,
+        "reject_title_below": 0.95,
+        "price_ratio_min": 0.25,
+        "no_visual_gray_title_min": 0.867,
+    },
+    "judge_same_relations": ["SAME", "VARIANT"],
+    "judge_different_relations": ["DIFFERENT", "DIFFERENT_MODEL"],
+}
+
+
+def merged(base: dict = WINNERS_V1, **overrides) -> dict:
+    """Deep copy with top-level overrides (``None`` values are ignored)."""
+    out = copy.deepcopy(base)
+    for k, v in overrides.items():
+        if v is not None:
+            out[k] = v
+    return out

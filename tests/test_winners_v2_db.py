@@ -1,0 +1,212 @@
+"""DB tests for winners v2: load a synthetic build, score it, persist WinnerV2.
+
+Synthetic build ``wv2-test`` (suppliers 1..9):
+
+* A  – singleton (s1), no external pairs                    -> VERIFIED, candidate
+* B  – s2 + s3, one GRAY pair to an unclustered s7 listing   -> PENDING
+* C  – s1 + s5, pair judged SAME with s6                     -> REJECTED
+* D  – s2 + s3 + s4                                          -> not eligible (3 suppliers)
+* E  – only an inactive listing                              -> 0 suppliers
+* F  – singleton (s8) whose stored n_suppliers (5) is wrong  -> recount mismatch logged
+
+``pair_decisions`` / ``pair_judgments`` live on other branches: the tests that
+need them create the tables with raw DDL inside the test transaction.
+"""
+
+from __future__ import annotations
+
+from decimal import Decimal
+
+import pytest
+from django.core.management import call_command
+from django.db import connection
+
+from saturation_engine.models import CandidatePair, ClusterMembershipV2, ClusterV2, Product, WinnerV2
+from saturation_engine.models.warehouse import Supplier
+from saturation_engine.services.winners_v2 import config as wconfig
+from saturation_engine.services.winners_v2.scoring import (
+    SOURCE_DECISIONS,
+    SOURCE_FALLBACK,
+    load_build,
+    persist,
+    score_build,
+)
+
+BUILD = "wv2-test"
+pytestmark = pytest.mark.django_db
+
+
+def _product(pid, sup, active=True, sale=10000, sugg=20000, core=None):
+    return Product.objects.create(
+        product_id=pid, supplier_id=sup, title=f"producto {pid}", title_core=core or f"core {pid}",
+        is_active=active, listing_kind="PRODUCT", sale_price=Decimal(sale), suggested_price=Decimal(sugg),
+        raw_data={"warehouse_product": [{"stock": 5}]},
+    )
+
+
+def _cluster(title, pids, stored=None):
+    members = [Product.objects.get(pk=p) for p in pids]
+    c = ClusterV2.objects.create(
+        level=ClusterV2.LEVEL_PRODUCT, canonical_title=title, representative_product=members[0],
+        n_listings=len(members),
+        n_suppliers=stored if stored is not None else len({m.supplier_id for m in members if m.is_active}),
+        build_version=BUILD,
+    )
+    for m in members:
+        ClusterMembershipV2.objects.create(product=m, cluster=c, level=ClusterV2.LEVEL_PRODUCT,
+                                           join_method="AUTO_ACCEPT", build_version=BUILD)
+    return c
+
+
+def _pair(a, b, **signals):
+    a, b = min(a, b), max(a, b)
+    sa, sb = Product.objects.get(pk=a).supplier_id, Product.objects.get(pk=b).supplier_id
+    return CandidatePair.objects.create(pid_a=a, pid_b=b, supplier_a=sa, supplier_b=sb,
+                                        same_supplier=sa == sb, build_version="rv-test", **signals)
+
+
+@pytest.fixture
+def build():
+    for s in range(1, 10):
+        Supplier.objects.create(supplier_id=s)
+    _product(1, 1, sale=10000, sugg=25000)
+    _product(2, 2)
+    _product(3, 3)
+    _product(5, 1)
+    _product(6, 5)
+    _product(7, 2)
+    _product(8, 3)
+    _product(9, 4)
+    _product(10, 9, active=False)
+    _product(11, 8)
+    _product(20, 7)  # unclustered, lookalike of B
+    _product(21, 6)  # unclustered, judged duplicate of C
+    cl = {
+        "A": _cluster("A único", [1]),
+        "B": _cluster("B dos", [2, 3]),
+        "C": _cluster("C dos", [5, 6]),
+        "D": _cluster("D tres", [7, 8, 9]),
+        "E": _cluster("E inactivo", [10]),
+        "F": _cluster("F mal contado", [11], stored=5),
+    }
+    _pair(2, 20, visual_cos=0.85, title_cos_minilm=0.5)  # GRAY
+    _pair(5, 21, visual_cos=0.88, title_cos_minilm=0.5)  # GRAY, judged SAME below
+    _pair(1, 3, visual_cos=0.60, title_cos_minilm=0.3)  # REJECT
+    return cl
+
+
+def _pair_judgments(rows):
+    with connection.cursor() as cur:
+        cur.execute("""CREATE TABLE IF NOT EXISTS pair_judgments (
+            id bigserial PRIMARY KEY, pid_a bigint, pid_b bigint, mode varchar(16), model varchar(64),
+            same_product boolean, confidence double precision, relation varchar(20), created_at timestamptz DEFAULT now())""")
+        for a, b, rel, same in rows:
+            cur.execute("INSERT INTO pair_judgments (pid_a, pid_b, mode, model, same_product, relation) "
+                        "VALUES (%s, %s, 'text', 'gemma3:4b', %s, %s)", [a, b, same, rel])
+
+
+def _pair_decisions(rows, build=BUILD):
+    with connection.cursor() as cur:
+        cur.execute("""CREATE TABLE IF NOT EXISTS pair_decisions (
+            id bigserial PRIMARY KEY, pid_a bigint NOT NULL, pid_b bigint NOT NULL, supplier_a bigint, supplier_b bigint,
+            same_supplier boolean NOT NULL DEFAULT false, band varchar(16) NOT NULL, band_initial varchar(16) NOT NULL,
+            reason varchar(32) NOT NULL, judge_relation varchar(20), build_version varchar(32) NOT NULL,
+            created_at timestamptz NOT NULL DEFAULT now())""")
+        for a, b, band, bi, reason, rel in rows:
+            cur.execute("INSERT INTO pair_decisions (pid_a, pid_b, band, band_initial, reason, judge_relation, "
+                        "build_version) VALUES (%s, %s, %s, %s, %s, %s, %s)", [a, b, band, bi, reason, rel, build])
+
+
+def _by_title(result):
+    return {r.canonical_title[0]: r for r in result.rows}
+
+
+def test_fallback_path_statuses_candidates_and_persist(build):
+    _pair_judgments([(5, 21, "SAME", True), (1, 999, "DIFFERENT", False)])
+    data = load_build(BUILD, prior_source="title_core")
+    assert data.source == SOURCE_FALLBACK
+    assert [m["cluster_id"] for m in data.recount_mismatches] == [build["F"].cluster_id]
+    res = score_build(data, wconfig.WINNERS_V1)
+    r = _by_title(res)
+    assert {k: r[k].k for k in "ABCDEF"} == {"A": 1, "B": 2, "C": 2, "D": 3, "E": 0, "F": 1}
+    assert r["A"].status == "VERIFIED" and r["A"].evidence.n_external_pairs == 0
+    assert r["B"].status == "PENDING" and r["B"].evidence.n_gray_pending == 1
+    assert r["C"].status == "REJECTED" and not r["C"].eligible
+    assert not r["D"].eligible and r["D"].ineligible_reason.startswith("3 proveedores")
+    assert r["E"].p_low is None and not r["E"].eligible
+    assert r["A"].margin == pytest.approx(0.6)  # (25000 - 10000) / 25000
+    assert r["A"].p_low > r["B"].p_low  # a pending lookalike and a second supplier cost probability
+    assert r["A"].p_low_lb <= r["A"].p_low
+    assert r["A"].is_candidate and r["A"].rank == 1
+    assert r["D"].tier == "MEDIUM" and r["A"].tier == "UNIQUE"
+
+    out = persist(res)
+    assert out["created"] == 6
+    w = WinnerV2.objects.get(cluster=build["A"])
+    assert w.verification_status == "VERIFIED" and w.is_candidate and w.rank == 1
+    assert w.breakdown["params"]["evidence_source"] == SOURCE_FALLBACK
+    assert w.breakdown["score"]["margin"] == pytest.approx(0.6)
+    assert [e["step"] for e in w.verification_log][0] == "recount"
+    assert WinnerV2.objects.get(cluster=build["C"]).verification_log[-1]["n_suppliers_verified"] == 3
+    assert ClusterV2.objects.get(pk=build["D"].pk).competition_tier == "MEDIUM"
+    assert ClusterV2.objects.get(pk=build["F"].pk).competition_tier == "UNIQUE"
+
+    # idempotent: a second run updates in place
+    again = persist(score_build(load_build(BUILD, prior_source="title_core"), wconfig.WINNERS_V1))
+    assert again["created"] == 0 and again["updated"] == 6
+    assert WinnerV2.objects.filter(cluster__build_version=BUILD).count() == 6
+    rebuilt = persist(score_build(load_build(BUILD, prior_source="title_core"), wconfig.WINNERS_V1), rebuild=True)
+    assert rebuilt["deleted"] == 6 and rebuilt["created"] == 6
+
+
+def test_decisions_path_uses_bands_and_judge(build):
+    _pair_decisions([
+        (2, 20, "GRAY", "GRAY", "JUDGE_UNSURE", "UNSURE"),  # still pending
+        (5, 21, "ACCEPT", "GRAY", "JUDGE_SAME", "SAME"),  # judged duplicate, not merged
+        (1, 3, "GRAY", "GRAY", "JUDGE_DIFFERENT", None),  # odd row: reason decides -> DIFFERENT
+        (4000, 4001, "REJECT", "GRAY", "JUDGE_DIFFERENT", "DIFFERENT_MODEL"),  # only for q_gray
+    ])
+    data = load_build(BUILD, prior_source="title_core")
+    assert data.source == SOURCE_DECISIONS and data.source_build == BUILD
+    assert data.q_gray_counts == (1, 1)
+    r = _by_title(score_build(data, wconfig.WINNERS_V1))
+    assert r["B"].status == "PENDING"
+    assert r["C"].status == "REJECTED"
+    assert r["A"].status == "VERIFIED" and r["A"].evidence.n_gray_judged == 1
+
+
+def test_rho_mode_and_pi_lower_p_low(build):
+    data = load_build(BUILD, prior_source="title_core")
+    base_res = score_build(data, wconfig.WINNERS_V1)
+    base = _by_title(base_res)
+    rho = _by_title(score_build(data, wconfig.merged(error_model="rho")))
+    # pure sampling effect: same prior, fewer suppliers seen (R04 §2.2). Refitting the prior at
+    # the new pi is also supported (score_build(..., prior=None)) and can absorb the effect.
+    low_pi = _by_title(score_build(data, wconfig.merged(pi=0.3), prior=base_res.prior))
+    assert rho["B"].rho == pytest.approx(0.60 - 0.17)  # text-only base, every gray pair unresolved
+    assert rho["B"].evidence.units and not rho["B"].breakdown["pending"]["units"] == []
+    assert low_pi["A"].p_low < base["A"].p_low
+
+
+def test_visual_embedding_sets_visual_recall(build):
+    from saturation_engine.models import ProductEmbedding
+
+    ProductEmbedding.objects.create(product_id=1, embedding_visual=[0.0] * 1151 + [1.0])
+    r = _by_title(score_build(load_build(BUILD, prior_source="title_core"), wconfig.WINNERS_V1))
+    assert r["A"].has_visual and r["A"].rho == pytest.approx(0.92)
+    assert not r["F"].has_visual and r["F"].rho == pytest.approx(0.60)
+
+
+def test_command_dry_run_and_write(build, capsys):
+    call_command("score_winners_v2", "--build", BUILD, "--dry-run", "--prior-source", "title_core")
+    assert WinnerV2.objects.filter(cluster__build_version=BUILD).count() == 0
+    call_command("score_winners_v2", "--build", BUILD, "--alpha", "0.2", "--prior-source", "title_core")
+    assert WinnerV2.objects.filter(cluster__build_version=BUILD).count() == 6
+    assert "candidates" in capsys.readouterr().out
+
+
+def test_command_unknown_build():
+    from django.core.management.base import CommandError
+
+    with pytest.raises(CommandError):
+        call_command("score_winners_v2", "--build", "no-existe")
