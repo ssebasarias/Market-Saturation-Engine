@@ -630,6 +630,9 @@ Tamaño máximo de clúster según el método (T12):
 - El `TRUNCATE` del rebuild bloquea las lecturas de `candidate_pairs` en la API durante el `COPY`.
 - `latest_build()` puede elegir un build de clústeres a medio escribir.
 - Propuesta: tabla de staging + `RENAME`, y un registro de builds con estado (D-125).
+- **Corregido** para los builds de clústeres (`fix/hardening-1`, `26385f7`): `build_registry` + `publish_build`; la API
+  nunca elige un build `building`/`failed` (D-170, [evidencia](../evidencia/2026-09-25-hardening-1.md) §1). Sigue abierto el bloqueo de lecturas de
+  `candidate_pairs` durante su `--rebuild`.
 
 ## H-136 · 2026-09-25 · [Revisión] `pair_labels` sin `CHECK (pid_a < pid_b)` (Medio, recomendación)
 - El orden depende de `save()`, que `bulk_create`/`update()` se saltan, y las colas comparan con `LEAST`/`GREATEST`. Conviene añadir la restricción cuando las ramas que escriben etiquetas lo confirmen.
@@ -653,6 +656,7 @@ Tamaño máximo de clúster según el método (T12):
 - `import_droptools_dataset.sh` no es transaccional ni hace `setval`.
 - Rendimiento: la cola `gray` (seq scan de 414 MB) tarda 150–340 ms y no falta ningún índice (ver EXPLAIN en la evidencia).
 - Hay notas menores de consistencia. Detalle en [revisión §H-139](../evidencia/2026-09-25-code-review-1.md).
+- **Corregido en parte** (`fix/hardening-1`, `af3181e`): un re-juicio del juez actualiza `created_at` (antes conservaba el viejo).
 
 <!-- agente-docs: H-140 … H-149. Evidencia: docs/evidencia/2026-09-25-docs-v2.md -->
 
@@ -703,6 +707,8 @@ Tamaño máximo de clúster según el método (T12):
 - D-111 elige el build de clústeres con el `created_at` más reciente que no sea `demo`. En `mse_dev` (03:23): `cv2.1-nj` escrito 07:40:02–07:40:04 UTC y `cv2.1` 07:40:46–07:40:48 UTC (02:40 hora local), así que hoy la UI muestra `cv2.1`, el build con juez que consume la fase 4 (D-068).
 - Si alguien reconstruye `cv2.1-nj` (por ejemplo, para comparar) después de `cv2.1`, la UI pasa a mostrar el build sin juez sin ningún aviso, y `score_winners_v2` también tendría que re-ejecutarse sobre él (el `--rebuild` borra `winners_v2` en cascada, D-079).
 - Mitigación en docs: aviso en `docs/architecture-v2.md` §5 y `docs/runbook-v2.md` §2.4. Encaja con la propuesta D-125 (registro de builds con estado): convendría además marcar qué build es el «publicado». Evidencia: [docs-v2 §4](../evidencia/2026-09-25-docs-v2.md).
+- **Corregido** (`fix/hardening-1`, `26385f7`): la API muestra el build **publicado** (`publish_build`); reconstruir otro
+  build ya no cambia la UI, y la cabecera dice qué build se ve y si está publicado (D-170, [evidencia](../evidencia/2026-09-25-hardening-1.md) §1).
 <!-- agente-ui-evidencia: H-150 … H-154 (UI/API v2 sobre el build real cv2.1). Evidencia: docs/evidencia/2026-09-25-ui-v2-datos-reales.md -->
 
 ## H-150 · 2026-09-25 · [UI real] La cola `winners` de la revisión de pares tarda 16–20 s en `cv2.1` (Alto, abierto)
@@ -1009,6 +1015,8 @@ Tamaño máximo de clúster según el método (T12):
   note. El runbook no mencionaba el scorer.
 - **Corregido en docs** (`8b99855`): paso 5b del runbook y re-puntuado tras cada rebuild.
 - Las columnas de procedencia son la propuesta D-164.
+- **Corregido** (`fix/hardening-1`, `592d0a9`): `pairs_build_version`, `features_hash` y `model_sha1`; el clusterizador y
+  ganadores avisan si leen puntuaciones de otro build de pares (D-172, [evidencia](../evidencia/2026-09-25-hardening-1.md) §3).
 
 ## H-191 · 2026-09-25 · [Revisión 2] `n_suppliers_verified` (D-067) ignora los ACCEPT sin fusionar (Medio, recomendación)
 - `clustering_v2/products.py:185`: #152897 y #164256 de `cv2.2` salen «verificados» con aceptaciones hacia
@@ -1023,6 +1031,9 @@ Tamaño máximo de clúster según el método (T12):
 - Afecta a `clustering_v2/data.py` (`load_judgment_rows`) y a `arbiter.best_cached`; `pair_judge._cache_get` sí lo
   comprueba.
 - Hoy es latente: ningún producto se actualizó después de su juicio.
+- **Corregido** (`fix/hardening-1`, `af3181e`): hash de las dos publicaciones + versión + modo + modelo, validado en el
+  juez y en el clusterizador; sin hash = obsoleto. En `mse_dev`, 848 de 848 veredictos verificados (D-171,
+  [evidencia](../evidencia/2026-09-25-hardening-1.md) §2).
 
 ## H-194 · 2026-09-25 · [Revisión 2] `build_clusters_v2 --rebuild` borra en cascada los `winners_v2` del build sin avisar (Medio, corregido)
 - Además los sumaba a «clusters», y la comprobación previa no los listaba.
@@ -1037,10 +1048,15 @@ Tamaño máximo de clúster según el método (T12):
   - doble clic;
   - conteos por dominio.
 - [Revisión 2 §H-195](../evidencia/2026-09-25-code-review-2.md).
+- **Corregido** (`fix/hardening-1`, `d512b17`): `skip` sin etiquetados, estado «límite de pares omitidos», sin atajos
+  sin par visible, doble clic ignorado, respuestas viejas descartadas en Revisión, Ganadores, Familias y el panel
+  (D-174, [evidencia](../evidencia/2026-09-25-hardening-1.md) §4). Queda: los conteos por dominio con «ver todos».
 
 ## H-196 · 2026-09-25 · [Revisión 2] Las claves canónicas de concepto cambian entre corridas de `canonicalize` (Medio, recomendación)
 - El nombre elegido es el más frecuente, así que con dos fichas más `…|peluche-de-juguete` pasa a
   `…|peluche-juguete`. `clusters_v2.concept_key` es una copia en texto que queda desactualizada.
+- **Corregido** (`fix/hardening-1`, `a7fd5c7`): el grupo conserva la clave existente si sus alias cubren ≥ 50 % de sus
+  fichas; entrada ordenada; `--fresh-keys` para renombrar (D-173, [evidencia](../evidencia/2026-09-25-hardening-1.md) §5). No se corrió en `mse_dev`.
 
 ## H-197 · 2026-09-25 · [Revisión 2] Robustez menor del pipeline de concepto (Bajo, recomendación)
 - Puntos principales:
@@ -1051,6 +1067,8 @@ Tamaño máximo de clúster según el método (T12):
   - los abortos por fallos de transporte son lentos;
   - el orden de `--order random` y de las semillas de propagate no es determinista.
 - Lista completa en la evidencia.
+- **Corregido en parte** (`fix/hardening-1`, `a7fd5c7`): el orden de `extract_concepts` y el desempate de `knn_vote` son
+  deterministas (D-173). El resto de la lista sigue como recomendación.
 
 ## H-198 · 2026-09-25 · [Revisión 2] Rendimiento, memoria, índices redundantes y deriva menor (Bajo, recomendación)
 - Rendimiento y memoria:
@@ -1064,9 +1082,17 @@ Tamaño máximo de clúster según el método (T12):
   - las bandas de respaldo de ganadores no son espejo de BANDS_V1;
   - docstrings desfasados.
 - La API sigue en ≤ 0.72 s.
+- **Corregido en parte** (`fix/hardening-1`, `26385f7`): `build_clusters_v2` valida el largo de `--build` (≤ 32) antes del juez.
 
 ## H-199 · 2026-09-25 · [Revisión 2] Comandos destructivos en la documentación (Alto, corregido)
 - `pair-scorer-v2.md:18`: `migrate saturation_engine 0018` hoy desaplica `0021`, lo que borra `band_source`,
   `p_same` y `scorer_version` de 1.5 M filas de `pair_decisions`.
 - `concept-v2.md:164`: `DELETE FROM product_concepts;` borraría 4,066 fichas.
 - **Corregido** (`8b99855`); además, la cadena de migraciones se documentó hasta 0021.
+
+<!-- agente-hardening: H-200 … H-209 (hardening 1). Evidencia: docs/evidencia/2026-09-25-hardening-1.md -->
+
+## H-200 · 2026-09-25 · [Hardening] `cluster-v2.md` §9 mandaba `migrate saturation_engine 0021`, que desaplica 0022 (Alto en docs, corregido)
+- Con la migración `0022_hardening` aplicada, ese comando borraría `build_registry` y la procedencia de `pair_scores`
+  (misma clase que H-199).
+- **Corregido** (commit de docs de `fix/hardening-1`): `migrate` sin destino, más el paso `publish_build`.

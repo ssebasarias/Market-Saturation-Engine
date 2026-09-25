@@ -229,7 +229,8 @@ Formato: **ID · Fecha · Título** → Contexto / Opciones / Decisión / Eviden
 ## D-111 · 2026-09-25 · Build por defecto = el más reciente que no sea `demo`
 - **Decisión:** la API muestra un build a la vez: `?build=` si se pide; si no, el de `created_at` más reciente distinto de `demo`; el demo solo si no hay otro. Así el demo puede quedarse en la BD y el build real del clusterizador v2 lo reemplaza en la UI sin tocar nada.
 - **Evidencia:** test `test_counts_and_default_build_prefers_non_demo`.
-- **Estado:** vigente.
+- **Estado:** vigente hasta `fix/hardening-1`; allí la reemplaza D-170 (build publicado; «el más reciente» queda
+  solo como respaldo entre builds `ready` con ganadores).
 
 ## D-112 · 2026-09-25 · Tablas de otras ramas: SQL crudo tras `to_regclass` + lista blanca de columnas, por petición
 - **Contexto:** `candidate_pairs`, `pair_judgments`, `product_concepts`, `concepts` no están en `desarrollo` y cambian en caliente (H-117).
@@ -674,12 +675,14 @@ Formato: **ID · Fecha · Título** → Contexto / Opciones / Decisión / Eviden
   - Los archivos se abren siempre con `encoding="utf-8"`.
 - **Estado:** vigente.
 
-## D-125 · 2026-09-25 · Publicar builds de forma atómica (propuesta)
+## D-125 · 2026-09-25 · Publicar builds de forma atómica (vigente para los clústeres, implementada como D-170)
 - **Contexto:** H-135.
 - **Decisión (propuesta):**
   - `candidate_pairs` se construye en una tabla de staging y se publica con `RENAME` en una transacción corta.
   - Los builds de clústeres v2 se registran con `status` (`BUILDING`/`COMPLETE`), y la API solo elige builds `COMPLETE`.
-- **Estado:** propuesta, para `feat/cluster-v2` y el orquestador.
+- **Estado:** **vigente (implementada)** para los builds de clústeres en `fix/hardening-1`: registro con estado y
+  publicación explícita (D-170, [evidencia](../evidencia/2026-09-25-hardening-1.md)). La parte de `candidate_pairs` (staging + `RENAME`) sigue
+  propuesta: el `TRUNCATE` + `COPY` todavía bloquea las lecturas ≈ 13 s (H-135).
 
 <!-- agente-docs: D-130 … D-134. Evidencia: docs/evidencia/2026-09-25-docs-v2.md -->
 
@@ -926,7 +929,7 @@ Formato: **ID · Fecha · Título** → Contexto / Opciones / Decisión / Eviden
   En `cv2.2` (wv2.3, `q = p_same`) no cambia: 16,961.
 - **Estado:** propuesta; decide el orquestador.
 
-## D-164 · 2026-09-25 · Procedencia de `pair_scores` y re-puntuado tras cada rebuild de pares — **propuesta** (la parte del runbook es vigente)
+## D-164 · 2026-09-25 · Procedencia de `pair_scores` y re-puntuado tras cada rebuild de pares — **vigente (implementada)**
 - **Contexto:** H-190.
 - **Decisión:**
   - **Vigente.** El runbook re-puntúa (`score_candidate_pairs --version ps1`) tras cada
@@ -936,7 +939,10 @@ Formato: **ID · Fecha · Título** → Contexto / Opciones / Decisión / Eviden
       `scoring.json`) a `pair_scores`.
     - `load_pair_scores` y `attach_pair_scores` rechazarían filas de otro build de pares o de otro modelo, igual que
       ya hacen con `features_version` (D-145 (5)).
-- **Estado:** runbook vigente; columnas, propuesta.
+- **Estado:** **vigente (implementada)** en `fix/hardening-1` (D-172): columnas `pairs_build_version`,
+  `features_hash` y `model_sha1` (el `model_sha1` propuesto aquí), llenadas por `score_candidate_pairs`. A diferencia
+  de la propuesta, los lectores **avisan** (log + contadores del resumen) en vez de rechazar las filas de otro build
+  ([evidencia](../evidencia/2026-09-25-hardening-1.md) §3).
 
 ## D-165 · 2026-09-25 · «sin identificar» y el dominio de respaldo nunca son concepto para el clustering
 - **Contexto:** H-182. `canonicalize_concepts` ya los deja sin `concept_key`, pero `load_concepts` les rearmaba una
@@ -946,3 +952,77 @@ Formato: **ID · Fecha · Título** → Contexto / Opciones / Decisión / Eviden
 - **Acción pendiente:** reconstruir `cv2.2` (`--judge-cache-only --rebuild`) y volver a puntuar sus ganadores para
   quitar sus 12 familias «sin identificar».
 - **Estado:** vigente en `fix/review-2`.
+
+<!-- agente-hardening: D-170 … D-174 (hardening 1: recomendaciones abiertas de las revisiones 1 y 2). Evidencia: docs/evidencia/2026-09-25-hardening-1.md -->
+
+## D-170 · 2026-09-25 · Registro de builds con estado y publicación explícita; la API muestra el build publicado
+- **Contexto:** D-125, H-135, H-149. La API elegía el build con el `created_at` más reciente (D-111): uno a medio
+  puntuar o reconstruido para comparar pasaba a la UI sin aviso.
+- **Decisión:**
+  - tabla `build_registry` (`building` · `ready` · `published` · `failed`; como mucho un `published` por `kind`,
+    índice único parcial);
+  - `build_clusters_v2` confirma `building` antes del trabajo y `ready` al final (`failed` si cae); reconstruir el
+    build publicado lo despublica y lo avisa; `score_winners_v2` anota los ganadores en `summary`;
+  - `py manage.py publish_build --build <b>` publica y despublica el anterior en una transacción; se niega (salvo
+    `--force`) con un build `building`/`failed`, sin ganadores o `demo`; registra un build sin fila;
+  - build por defecto de la API: publicado → `ready` (o sin registro) más reciente con ganadores → más reciente →
+    `demo`; nunca `building`/`failed`. Reemplaza D-111. Se expone en el overview (`build`, `published_build`),
+    en `GET /api/v2/builds/` y en la cabecera de la UI;
+  - la migración 0022 registra los builds existentes como `ready` y publica el que mostraba la API (`cv2.2`).
+- **Consecuencia:** la cadena de fondo deja `cv2.3` sin publicar; la UI lo mostrará tras
+  `py manage.py publish_build --build cv2.3`.
+- **Evidencia:** [hardening-1 §1](../evidencia/2026-09-25-hardening-1.md).
+- **Estado:** vigente en `fix/hardening-1`.
+
+## D-171 · 2026-09-25 · `input_hash` del juez: las dos publicaciones + versión + modo + modelo; sin hash = obsoleto
+- **Contexto:** H-193. El clusterizador reutilizaba veredictos sin mirar `input_hash`, y el juez aceptaba filas con
+  hash vacío.
+- **Decisión:**
+  - `input_hash = judge_input_hash(a, b, prompt_version, mode, model)`: SHA-1 de las dos `ListingView` completas en
+    orden de pid, versión `ih2`; no incluye la plantilla (la fija `prompt_version`) ni las señales de
+    `candidate_pairs`;
+  - el juez vuelve a juzgar y sobrescribe (con `created_at` nuevo) si el hash falta o no coincide; el clusterizador
+    descarta esos veredictos antes de elegir el mejor por par, también con `--judge-cache-only`, y los cuenta;
+  - migración 0022: una fila recibe el hash nuevo solo si su hash viejo se reproduce con los productos actuales; si
+    no, NULL (se vuelve a juzgar). En `mse_dev`: 848 de 848 verificadas.
+- **Evidencia:** [hardening-1 §2](../evidencia/2026-09-25-hardening-1.md).
+- **Estado:** vigente en `fix/hardening-1`.
+
+## D-172 · 2026-09-25 · Procedencia de `pair_scores`: se registra y se avisa, no se rechaza
+- **Contexto:** D-164, H-190.
+- **Decisión:**
+  - `pairs_build_version`, `features_hash` (SHA-1 del vector de features que vio el modelo) y `model_sha1`
+    (`model.txt` + `scoring.json`), nulas, llenadas por `score_candidate_pairs`;
+  - la banda del scorer del clusterizador y la `q = p_same` de ganadores cuentan las filas de otro build de
+    `candidate_pairs` o sin procedencia y avisan (log + resumen) nombrando `score_candidate_pairs`; **no** las
+    descartan: rechazarlas apagaría el scorer en silencio tras un rebuild con los mismos pares, y la corrección es
+    re-puntuar;
+  - la migración 0022 rellena `pairs_build_version` solo donde es demostrable (en `mse_dev`: 701,545 filas →
+    `rv2.1`).
+- **Evidencia:** [hardening-1 §3](../evidencia/2026-09-25-hardening-1.md).
+- **Estado:** vigente en `fix/hardening-1`.
+
+## D-173 · 2026-09-25 · Claves canónicas de concepto estables entre corridas
+- **Contexto:** H-196 y los puntos de orden de H-197.
+- **Decisión:**
+  - `cluster_concepts` ordena su entrada; con los conceptos existentes, un grupo conserva la clave del concepto de
+    su dominio cuyos alias cubren ≥ 50 % de sus fichas (cadenas ponderadas por `n_products`), una clave por grupo
+    (el que comparte más fichas), y conserva el nombre viejo mientras siga siendo una de sus cadenas;
+    `canonicalize_concepts --fresh-keys` recupera la clave de la cadena más frecuente;
+  - `knn_vote` desempata por índice de semilla; `extract_concepts` agrupa en orden de `product_id`.
+- **Nota:** no se corrió contra `mse_dev`; aplica en la próxima `canonicalize_concepts` tras fusionar.
+- **Evidencia:** [hardening-1 §5](../evidencia/2026-09-25-hardening-1.md).
+- **Estado:** vigente en `fix/hardening-1`.
+
+## D-174 · 2026-09-25 · Cola de revisión: qué va en `skip`, cuándo está agotada y cuándo actúan los atajos
+- **Contexto:** H-195 (restos de H-138).
+- **Decisión:**
+  - `skip` lleva solo omitidos, POST pendientes y pares en cola (tope 300 en la UI, 500 en la API); los etiquetados
+    los excluye el servidor;
+  - «No quedan pares» solo con una respuesta vacía; una respuesta de pares ya vistos es «límite de pares omitidos»
+    y se ofrece recargar;
+  - sin un par visible no hay escucha de teclado; el segundo clic de un doble clic no etiqueta;
+  - toda vista v2 descarta respuestas viejas (número de petición o `AbortController`);
+  - la lógica pura de la UI se prueba con `npm test` (`node --test`, sin dependencias).
+- **Evidencia:** [hardening-1 §4](../evidencia/2026-09-25-hardening-1.md).
+- **Estado:** vigente en `fix/hardening-1`.

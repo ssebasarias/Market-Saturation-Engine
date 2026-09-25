@@ -62,7 +62,7 @@ lo que trae `.env.example`, el v2 necesita estas variables (`.env.example` todav
 ```bash
 docker compose up -d db                       # usa ${MSE_DB_PORT:-5432} como puerto del host
 docker exec market-saturation-engine-db-1 createdb -U mse_admin mse_dev
-py manage.py migrate                          # 0001 … 0021; activa pgvector
+py manage.py migrate                          # 0001 … 0022; activa pgvector
 py manage.py showmigrations saturation_engine # deben salir todas con [X]
 ```
 
@@ -99,6 +99,7 @@ se desarrolló sobre `mse_dev` con los 25,958 productos de DropTools.
 | 7 | `py manage.py build_clusters_v2 --build cv2.1 --judge-budget-minutes 45` | 2,750 s (juez 2,709 s; 235 pares juzgados, GPU compartida) | [clustering §0, §2](evidencia/2026-09-25-cluster-v2.md) |
 | 7b | `py manage.py build_clusters_v2 --build cv2.1 --judge-cache-only --rebuild` (opcional) | 34 s, sin GPU: reconstruye el build con los veredictos cacheados | [clustering §0](evidencia/2026-09-25-cluster-v2.md) |
 | 8 | `py manage.py score_winners_v2 --build cv2.1` | ≈ 45 s (carga 23.8 s + puntuación 8.9 s + escritura) | [ganadores §0](evidencia/2026-09-25-winners-v2.md), [winners-v2.md](winners-v2.md) §8 |
+| 8b | `py manage.py publish_build --build cv2.1` | < 1 s: publica el build (el que la API y la UI muestran por defecto) y despublica el anterior | [hardening-1 §1](evidencia/2026-09-25-hardening-1.md), D-170 |
 | 9 | `py scripts/winners_report.py --build cv2.1 --out docs/evidencia/AAAA-MM-DD-winners-v2.md --compare-build cv2.1-nj --queue-out docs/evidencia/winners-v2/cola-juez-cv2.1.csv` | ≈ 5 min según [winners-v2.md](winners-v2.md) §8; sus 18 corridas de sensibilidad tardaron 238 s | [ganadores §8](evidencia/2026-09-25-winners-v2.md) |
 | 10 | `py manage.py extract_concepts --only-missing --model qwen3:8b --ids-file <candidatos.txt> --max-minutes 60 --unload-others` (opcional) | 1,645 productos/h con la GPU dedicada; los 24,924 grupos completos ≈ 15.1 h | H-052, H-058 |
 | 11 | `py manage.py canonicalize_concepts` y `py manage.py propagate_concepts` (opcional) | sin medición a escala (la muestra fue de 60 productos) | [concepto §8–§9](evidencia/2026-09-24-concept-v2.md) |
@@ -112,6 +113,11 @@ Notas:
 - **Paso 8** necesita clústeres PRODUCT del build y lee `pair_decisions` del mismo build. **Después de cada
   `build_clusters_v2 --rebuild` hay que repetirlo**: el rebuild borra en cascada las filas de `winners_v2` de ese
   build ([winners-v2.md](winners-v2.md) §8, D-079).
+- **Paso 8b (publicar).** `build_clusters_v2` registra el build en `build_registry` como `building` al empezar y
+  `ready` al terminar (`failed` si cae); `score_winners_v2` anota los ganadores en su `summary`. Ninguno de los dos
+  publica: la UI sigue mostrando el build publicado hasta que usted corre `publish_build`. Reconstruir el build
+  publicado lo despublica (avisa): repita los pasos 8 y 8b. `publish_build --list` muestra el estado de cada build
+  y cuál muestra la API; se niega a publicar un build `building`/`failed` o sin ganadores (salvo `--force`).
 - **Pasos 10–11** no hacen falta para tener ganadores: sin conceptos, el nivel FAMILY se forma por similitud de
   título (D-016). Van después porque el `--ids-file` (un `product_id` por línea) se arma con los productos de los
   clústeres candidatos del paso 8, que es lo que D-016 prioriza. Para que las familias usen los conceptos nuevos,
@@ -128,9 +134,9 @@ cd frontend && npm install && npm run dev    # UI en http://localhost:5174 (prox
 
 - `http://localhost:5174/v2/ganadores`: tarjetas con proveedores distintos, P(S≤2), S₉₀ y estado de verificación.
 - `http://localhost:5174/v2/familias`, `/v2/revision` y la fila «Resumen v2» en `/overview`.
-- La API muestra el build más reciente que no sea `demo` (D-111); `?build=cv2.1-nj` fuerza otro. «Más reciente»
-  es el último escrito: si reconstruye `cv2.1-nj` después de `cv2.1`, la UI mostrará el build sin juez; use
-  `?build=cv2.1` o reconstruya `cv2.1` al final (H-149).
+- La API muestra el build **publicado** (paso 8b, D-170); la cabecera de la UI dice cuál y si está publicado. Sin
+  build publicado, muestra el build `ready` más reciente con ganadores, y nunca uno que se está escribiendo o que
+  falló (H-135). Reconstruir otro build ya no cambia lo que ve la UI (H-149). `?build=cv2.1-nj` fuerza otro.
 - Sin un build real, `py manage.py seed_v2_demo` crea un build `demo` ilustrativo con productos reales
   (`--clear` lo borra); la UI avisa cuando muestra el demo (D-119).
 - `runserver 0.0.0.0` expone la API a la red local; con `DEMO_OPEN_API=1` eso incluye escrituras (H-137). En
@@ -147,7 +153,9 @@ py -m pytest -q
 Crean una BD de pruebas propia por checkout (`test_mse_<hash de la ruta>`, D-121; `MSE_TEST_DB_NAME` la fija) y
 se saltan los de BD si PostgreSQL no responde (D-038). Tras la revisión de código: 458 tests en verde
 ([revisión](evidencia/2026-09-25-code-review-1.md)); con clustering: 624 ([clustering §13](evidencia/2026-09-25-cluster-v2.md));
-con ganadores, tras fusionar `desarrollo`: 703 ([cronología](bitacora/cronologia.md), 03:00).
+con ganadores, tras fusionar `desarrollo`: 703 ([cronología](bitacora/cronologia.md), 03:00); tras la revisión 2:
+789; tras hardening-1: 827 y 9 de frontend con `cd frontend && npm test`
+([hardening-1](evidencia/2026-09-25-hardening-1.md)).
 
 ---
 
@@ -171,13 +179,17 @@ py manage.py embed_titles --only-missing
 # 5) Pares candidatos: siempre completo (un solo build en la tabla)
 py manage.py build_candidate_pairs --rebuild
 py manage.py enrich_candidate_pairs --visual-max-img --phash
-# 5b) Re-puntuar los pares nuevos: pair_scores no guarda de qué build de pares salió, así que tras
-#     cada rebuild las filas de ps1 describen los pares viejos hasta repetir este paso (H-190)
-py manage.py score_candidate_pairs --version ps1
+# 5b) Re-puntuar los pares nuevos: tras cada rebuild las filas de ps1 describen los pares viejos hasta
+#     repetir este paso. Cada fila guarda su procedencia (pairs_build_version, features_hash, model_sha1);
+#     el clusterizador y ganadores avisan si leen puntuaciones de otro build de pares (D-164, D-172)
+py manage.py score_candidate_pairs --version ps1 --pairs-build rv2.2
 # 6) Clústeres y ganadores con un build NUEVO (no pise el anterior para poder comparar)
 py manage.py build_clusters_v2 --build cv2.2-nj --no-judge
 py manage.py build_clusters_v2 --build cv2.2 --judge-budget-minutes 45
 py manage.py score_winners_v2 --build cv2.2
+# 6b) Revisar y publicar: hasta aquí la UI sigue mostrando el build publicado anterior (D-170)
+py manage.py publish_build --list
+py manage.py publish_build --build cv2.2
 # 7) Conceptos de los productos nuevos, en ventanas; reanuda solo
 py manage.py extract_concepts --only-missing --model qwen3:8b --max-minutes 480 --unload-others
 py manage.py canonicalize_concepts
@@ -192,7 +204,7 @@ Notas del refresco:
   (H-072) y salen `UNVERIFIED`. El vectorizer v1 **no se ejecutó esta
   noche** (los 19,407 embeddings visuales se importaron de DropTools), así que su tiempo no está medido.
 - El **paso 5** reemplaza todos los pares (`TRUNCATE` + `COPY`). Mientras corre, la cola de revisión de la API
-  queda bloqueada (H-135).
+  queda bloqueada (H-135: esta parte sigue abierta; la publicación de builds de clústeres ya es atómica, D-170).
 - El **paso 7** puede ir antes del 6 si hay tiempo de GPU: así las familias del build nuevo ya usan los
   conceptos. Con la GPU compartida el reloj se multiplica ×4 a ×8 (H-058).
 - La cobertura del scrape (qué fracción del catálogo de Dropi se ve) sigue siendo desconocida; los `p_low`
@@ -241,11 +253,16 @@ py manage.py build_clusters_v2 --build cv2.1 --rebuild --judge-budget-minutes 45
 #    --vision                    escala a qwen2.5vl:7b los dudosos de clase a (desactivado por defecto, D-015)
 # 2) Puntúe ganadores otra vez sobre ese build
 py manage.py score_winners_v2 --build cv2.1 --rebuild
+# 3) Si era el build publicado, el rebuild lo despublicó: publíquelo de nuevo (D-170)
+py manage.py publish_build --build cv2.1
 ```
 
 - El prompt `pj-v2` se usa en esta pasada (D-017). Fuera de ella el valor por defecto es `pj-v1`
   (`JUDGE_PROMPT_VERSION`, D-089). Las versiones no comparten caché.
 - La caché (`pair_judgments`) hace que una segunda pasada solo pague los pares nuevos; los fallos no se cachean.
+  Cada veredicto guarda `input_hash` (las dos publicaciones + versión de prompt + modo + modelo, D-171): si un
+  listado cambió después del juicio, el veredicto no se aplica (tampoco con `--judge-cache-only`; el resumen lo
+  cuenta en `judge.cache_input_hash`) y una pasada con GPU lo vuelve a pedir y sobrescribe la fila (H-193).
 - Política de veredictos (D-015): SAME/VARIANT ⇒ aceptar; DIFFERENT_MODEL con confianza ≥ 0.8 ⇒ rechazar con
   veto; cualquier otro «distinto», UNSURE o fallo ⇒ sigue gris (no rechaza ni verifica).
 - **Qué pares juzgar primero:** `scripts/winners_report.py --queue-out …` escribe la cola de pares grises
@@ -280,6 +297,10 @@ py manage.py score_winners_v2 --build cv2.1 --rebuild
 | El POST de etiquetas devuelve 415 | se envió un formulario en vez de JSON | enviar `Content-Type: application/json` | H-122 |
 | La UI muestra el build `demo` | no hay otro build de clústeres | correr los pasos 6–8 de §2.3 o pasar `?build=` | D-111, D-119 |
 | La cola de revisión o el resumen tardan o se bloquean | un `build_candidate_pairs --rebuild` en curso (TRUNCATE + COPY) | esperar a que termine; no abrir la UI durante builds | H-135 |
+| La UI sigue mostrando el build anterior tras construir y puntuar uno nuevo | la API muestra el build **publicado** | `py manage.py publish_build --build <nuevo>` (`--list` para ver el estado) | D-170 |
+| `publish_build` se niega: «no tiene ganadores puntuados» o «está 'building'» | falta `score_winners_v2`, o el build cayó / sigue escribiéndose | puntuar primero; si el build quedó `building` por un kill, reconstruirlo con `--rebuild` | D-170 |
+| `[scorer] AVISO: … filas calculadas sobre otro build de candidate_pairs` (o «sin procedencia») | `pair_scores` no se re-puntuó tras `build_candidate_pairs --rebuild` | `py manage.py score_candidate_pairs --version ps1 --pairs-build <build de pares>` | D-164, D-172 |
+| `[juez] caché: N veredictos obsoletos (el listado cambió)` | título, precio, descripción o imagen de un listado cambiaron tras su juicio | es lo esperado: esos pares siguen grises; una pasada con juez los vuelve a pedir | H-193, D-171 |
 | `build_candidate_pairs` se queda sin memoria | kNN en bloques demasiado grandes | `--chunk 1024` (≈ 100 MB por bloque) | [recuperación §0](evidencia/2026-09-25-retrieval-v2.md) |
 | `curl http://localhost:8011/...` tarda ~0.2 s de más | resolución IPv6→IPv4 en Windows | usar `127.0.0.1` | [UI §3](evidencia/2026-09-25-ui-v2.md) |
 | Dos `pytest` en worktrees distintos se borran la BD de pruebas | nombre de BD compartido (antes de D-121) | ya corregido: una BD por checkout | H-130 |

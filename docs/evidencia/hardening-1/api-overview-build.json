@@ -1,0 +1,49 @@
+{
+ "build_version": "cv2.2",
+ "is_demo": false,
+ "build": {
+  "build_version": "cv2.2",
+  "selection": "published",
+  "status": "published",
+  "has_winners": true,
+  "published_at": "2026-09-25T10:48:42.748085Z",
+  "finished_at": "2026-09-25T10:14:14.987718Z",
+  "winners_scored_at": null
+ },
+ "published_build": "cv2.2",
+ "builds": [
+  {
+   "build_version": "cv2.2",
+   "status": "published",
+   "has_winners": true,
+   "published_at": "2026-09-25T10:48:42.748085Z"
+  },
+  {
+   "build_version": "cv2.1",
+   "status": "ready",
+   "has_winners": true,
+   "published_at": null
+  },
+  {
+   "build_version": "cv2.1-nj",
+   "status": "ready",
+   "has_winners": true,
+   "published_at": null
+  },
+  {
+   "build_version": "demo",
+   "status": null,
+   "has_winners": true,
+   "published_at": null
+  }
+ ],
+ "clusters": {
+  "PRODUCT": 21436,
+  "FAMILY": 3769,
+  "product_without_family": 13602
+ },
+ "winners": {
+  "total": 21436,
+  "candidates": 16961
+ }
+}

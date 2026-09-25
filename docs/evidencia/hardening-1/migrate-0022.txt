@@ -1,0 +1,14 @@
+Fri Sep 25 05:48:04 HPS 2026
+Operations to perform:
+  Target specific migration: 0022_hardening, from saturation_engine
+Running migrations:
+  Applying saturation_engine.0022_hardening...
+    pair_judgments.input_hash (ih2): {'rows': 848, 'verified': 848, 'already_current': 0, 'unverified': 0, 'product_missing': 0, 'updated': 848}
+
+    build_registry: 3 builds registrados; publicado: cv2.2
+ OK
+
+real	0m38.879s
+user	0m0.000s
+sys	0m0.015s
+Fri Sep 25 05:48:43 HPS 2026

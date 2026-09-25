@@ -47,7 +47,8 @@ estaban en D-012 (H-145).
 | agente-scorer (Decider v2, `ps1`) † | H-160…H-169 | D-140…D-146 | [pair-scorer-v2.md](../pair-scorer-v2.md) |
 | agente-cv22 (scorer en clustering y ganadores, build `cv2.2`) † | H-170…H-176 | D-147…D-149 | [cluster-v2.md §9](../cluster-v2.md), [winners-v2.md §10](../winners-v2.md) |
 | agente-revision2 (revisión de código 2) † | H-180…H-199 | D-160…D-165 | [evidencia](../evidencia/2026-09-25-code-review-2.md) |
-| **libres** | **H-155…H-159, H-177…H-179, H-200 en adelante** | **D-090…D-099, D-135…D-139, D-166 en adelante** | — |
+| agente-hardening (recomendaciones de las revisiones 1 y 2) † | H-200…H-209 | D-170…D-179 | [evidencia](../evidencia/2026-09-25-hardening-1.md) |
+| **libres** | **H-155…H-159, H-177…H-179, H-210 en adelante** | **D-090…D-099, D-135…D-139, D-166…D-169, D-180 en adelante** | — |
 
 Una sesión nueva pide un rango libre al orquestador (o al dueño) y lo anota en esta tabla **antes** de escribir
 el primer ID. Si dos entradas comparten ID por error (ya pasó con H-003, ver H-146), no se renumera la antigua: se
@@ -107,7 +108,7 @@ py -m pytest -q                                             # BD de pruebas prop
 
 ### 4. Migraciones y migraciones de fusión
 
-- Numere **después** de la última hoja de `desarrollo` (hoy `0017_merge_0015_0016`).
+- Numere **después** de la última hoja de `desarrollo` (hoy `0022_hardening`, al fusionar `fix/hardening-1`).
 - Si su rama y otra crearon migraciones en paralelo, al fusionar habrá dos hojas: el orquestador añade una
   `NNNN_merge_A_B` sin operaciones (`py manage.py makemigrations --merge`) o renumera la migración de datos (así se
   hizo con la de la revisión, que pasó de 0014 a 0016; H-141).

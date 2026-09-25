@@ -18,8 +18,10 @@ Da a cada par candidato entre proveedores (`candidate_pairs`) una **probabilidad
 py manage.py migrate                                   # incluye 0018_pair_scores (no use `migrate saturation_engine 0018`: desaplica las migraciones posteriores)
 py manage.py train_pair_scorer --version ps1            # ~25 s en CPU; --force para re-entrenar
 py manage.py score_candidate_pairs --version ps1        # ~20 s; reemplaza las filas de ps1 (idempotente)
-# Repetir score_candidate_pairs tras cada build_candidate_pairs --rebuild y tras train_pair_scorer --force:
-# pair_scores no guarda ni el build de pares ni una huella del modelo (H-190, D-164).
+# Repetir score_candidate_pairs tras cada build_candidate_pairs --rebuild y tras train_pair_scorer --force.
+# Cada fila guarda su procedencia (migración 0022): pairs_build_version (--pairs-build), features_hash
+# (SHA-1 del vector de features que vio el modelo) y model_sha1 (model.txt + scoring.json). El clusterizador
+# y ganadores avisan si leen filas de otro build de pares o sin procedencia; no las descartan (D-164, D-172).
 py scripts/pair_scorer_report.py --version ps1 --build cv2.1   # tablas de evidencia
 ```
 

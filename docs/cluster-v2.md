@@ -80,7 +80,10 @@ piso, la mitad de los `VISUAL_HIGH` tienen `fused` < 0.85 porque sus títulos di
 6. **Caché**: antes de llamar al modelo se registran todos los veredictos de `pair_judgments` de
    confianza (`trusted_models` = `qwen3:8b`, `trusted_prompt_versions` = `pj-v2`) y cambian de banda los
    que la política convierte en ACCEPT o REJECT. El propio juez cachea cada veredicto nuevo, así que
-   `--judge-cache-only` reconstruye un build con juez sin GPU (así se reconstruyó `cv2.1`).
+   `--judge-cache-only` reconstruye un build con juez sin GPU (así se reconstruyó `cv2.1`). Un veredicto
+   cacheado solo se aplica si su `input_hash` coincide con el de los listados **actuales** (las dos
+   publicaciones + versión de prompt + modo + modelo); los obsoletos o sin hash no se aplican y se cuentan en
+   `summary.judge.cache_input_hash` (H-193, D-171).
 7. **Presupuesto**: `--judge-budget-minutes` (reloj de pared) y `--judge-max-pairs`; tres fallos de
    infraestructura seguidos detienen el juez y el build sigue con lo decidido. Si
    `saturation_engine.services.pair_judge` no se puede importar, el build corre como `--no-judge`.
@@ -202,10 +205,11 @@ Reglas, juez y humanos conservan la precedencia: el scorer nunca cambia un ACCEP
   cola por ganancia esperada (`p × proveedores nuevos`, D-145 (3)) queda propuesto en D-149.
 
 ```bash
-py manage.py migrate saturation_engine 0021_pair_decisions_scorer
+py manage.py migrate    # sin destino: «migrate saturation_engine 0021…» desaplicaría 0022 (H-200)
 py manage.py build_clusters_v2 --build cv2.2 --judge-cache-only --rebuild \
     --summary-json docs/evidencia/cluster-v2/summary-cv2.2.json          # ≈ 53 s, sin GPU
 py manage.py score_winners_v2 --build cv2.2                             # siempre después de un --rebuild
+py manage.py publish_build --build cv2.2                                 # la UI muestra el build publicado (D-170)
 py scripts/cluster_scorer_report.py --before cv2.1 --after cv2.2         # tablas-scorer-cv2.2.md
 ```
 

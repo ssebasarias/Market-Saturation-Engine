@@ -1,0 +1,17 @@
+ build_version |   kind   |  status   |          finished_at          |         published_at          |                                 clusters                                  |                                         notes                                          
+---------------+----------+-----------+-------------------------------+-------------------------------+---------------------------------------------------------------------------+----------------------------------------------------------------------------------------
+ cv2.1-nj      | clusters | ready     | 2026-09-25 07:40:04.642334+00 |                               | {"FAMILY": 2750, "PRODUCT": 21470, "winners": 21470, "candidates": 13290} | registrado por la migración 0022 (build anterior al registro)
+ cv2.1         | clusters | ready     | 2026-09-25 07:40:48.435781+00 |                               | {"FAMILY": 2750, "PRODUCT": 21464, "winners": 21464, "candidates": 13427} | registrado por la migración 0022 (build anterior al registro)
+ cv2.2         | clusters | published | 2026-09-25 10:14:14.987718+00 | 2026-09-25 10:48:42.748085+00 | {"FAMILY": 3769, "PRODUCT": 21436, "winners": 21436, "candidates": 16961} | registrado y publicado por la migración 0022: era el build que mostraba la API (D-111)
+(3 rows)
+
+ model_version | pairs_build_version | count  | fh | ms 
+---------------+---------------------+--------+----+----
+ ps1           | rv2.1               | 701545 |  0 |  0
+(1 row)
+
+ count | count 
+-------+-------
+   848 |   848
+(1 row)
+
