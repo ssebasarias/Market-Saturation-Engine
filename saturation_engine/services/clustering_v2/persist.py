@@ -14,7 +14,7 @@ import numpy as np
 from django.db import connection, transaction
 from django.utils import timezone
 
-from saturation_engine.models import ClusterMembershipV2, ClusterV2, PairDecision
+from saturation_engine.models import ClusterMembershipV2, ClusterV2, PairDecision, WinnerV2
 from saturation_engine.services.saturation_metrics import competition_tier
 
 from .bands import Decisions, PairTable
@@ -45,17 +45,22 @@ def build_rows_exist(build_version: str) -> dict:
         "clusters": ClusterV2.objects.filter(build_version=build_version).count(),
         "memberships": ClusterMembershipV2.objects.filter(build_version=build_version).count(),
         "pair_decisions": PairDecision.objects.filter(build_version=build_version).count(),
+        # WinnerV2.cluster cascades: a --rebuild deletes the build's scored winners too (H-194)
+        "winners_v2": WinnerV2.objects.filter(cluster__build_version=build_version).count(),
     }
 
 
 def delete_build(build_version: str) -> dict:
     if build_version == "demo":
         raise ValueError("refusing to delete the demo build")
+    # the winners first and on their own: the cascade from clusters_v2 used to delete them silently
+    # and delete()[0] counted them as "clusters" (review 2, H-194)
+    n_w = WinnerV2.objects.filter(cluster__build_version=build_version).delete()[0]
     n_m = ClusterMembershipV2.objects.filter(build_version=build_version).delete()[0]
     ClusterV2.objects.filter(build_version=build_version).update(parent=None)
     n_c = ClusterV2.objects.filter(build_version=build_version).delete()[0]
     n_p = PairDecision.objects.filter(build_version=build_version).delete()[0]
-    return {"memberships": n_m, "clusters": n_c, "pair_decisions": n_p}
+    return {"memberships": n_m, "clusters": n_c, "pair_decisions": n_p, "winners_v2": n_w}
 
 
 _PD_COLS = (
@@ -116,6 +121,9 @@ def persist_build(
                 raise BuildExists(f"build {build_version!r} already has rows {existing}; use --rebuild")
             deleted = delete_build(build_version)
             say(f"--rebuild: borradas filas del build {build_version}: {deleted}")
+            if deleted.get("winners_v2"):
+                say(f"AVISO: se borraron {deleted['winners_v2']:,} filas winners_v2 del build {build_version}; "
+                    f"vuelva a correr score_winners_v2 --build {build_version}")
 
         # ---------------- FAMILY rows
         fam_objs = []

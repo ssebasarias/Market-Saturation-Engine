@@ -361,3 +361,25 @@ def test_placeholder_concepts_never_group_families():
     assert set(got) == {9004, 9005}
     assert got[9004].key == "ropa_calzado|tobillera"
     assert got[9005].key == "ropa_calzado:zapato deportivo"  # a real, not yet canonicalised concept still groups
+
+
+@pytest.mark.django_db
+def test_rebuild_reports_the_winners_it_cascades(world):
+    """Review 2 (H-194): WinnerV2.cluster cascades, so --rebuild silently deleted the build's
+    winners_v2 rows and counted them as 'clusters'; the pre-check did not mention them."""
+    from saturation_engine.models import ClusterV2, WinnerV2
+    from saturation_engine.services.clustering_v2 import persist
+
+    _run("--build", "t3", "--no-judge")
+    product = ClusterV2.objects.filter(build_version="t3", level="PRODUCT")
+    n_clusters = ClusterV2.objects.filter(build_version="t3").count()
+    for c in product[:2]:
+        WinnerV2.objects.create(cluster=c, n_suppliers=1, winner_score=0.5, verification_status="VERIFIED",
+                                build_version="t3")
+    assert persist.build_rows_exist("t3")["winners_v2"] == 2
+    with pytest.raises(CommandError, match="winners_v2"):
+        _run("--build", "t3", "--no-judge")
+    text = _run("--build", "t3", "--no-judge", "--rebuild")
+    assert "score_winners_v2" in text and "'winners_v2': 2" in text, text[-800:]
+    assert f"'clusters': {n_clusters}" in text  # no longer inflated by the cascade
+    assert not WinnerV2.objects.filter(build_version="t3").exists()
