@@ -930,3 +930,143 @@ Tamaño máximo de clúster según el método (T12):
   pasaba en `cv2.1` (ranks 411 y 9). No es un falso ganador, pero duplica una entrada de la lista.
 - Evidencia: [../evidencia/2026-09-25-cluster-v2-cv22.md](../evidencia/2026-09-25-cluster-v2-cv22.md) §5;
   [../evidencia/cluster-v2/tablas-scorer-cv2.2.md](../evidencia/cluster-v2/tablas-scorer-cv2.2.md) §7.
+
+<!-- agente-revision2: H-180 … H-199 (revisión de código 2, rama fix/review-2). Evidencia: docs/evidencia/2026-09-25-code-review-2.md -->
+
+## H-180 · 2026-09-25 · [Revisión 2] Los comandos en segundo plano no muestran progreso hasta terminar (Medio, corregido)
+- Cuando la salida va a un archivo o una tubería, Python usa búfer por bloques y `self.stdout.write` de Django no hace
+  `flush`. El log de `extract_concepts --progress-every 50` (lanzado a las 02:49) seguía en 0 bytes a las 04:33.
+- **Corregido** (`3fa38eb`, D-160): `utf8_stdio()` pasa los flujos no interactivos a búfer por líneas. Los jobs ya
+  lanzados siguen con el código viejo. [Revisión 2 §H-180](../evidencia/2026-09-25-code-review-2.md).
+
+## H-181 · 2026-09-25 · [Revisión 2] Scripts de evidencia que mueren con cp1252 (Bajo, corregido)
+- Estos scripts no pasan por `manage.py`:
+  - `cluster_v2_sweep.py` imprime «≥»;
+  - `cluster_v2_report.py` sin `--out` imprime «≥ ↔ →»;
+  - `concept_v2_score.py` imprime títulos con emojis.
+- **Corregido** (`781679c`): `saturation_engine/console.utf8_stdio()` al empezar `main()`.
+
+## H-182 · 2026-09-25 · [Revisión 2] «sin identificar» funciona como concepto y agrupa familias sin relación (Alto, corregido)
+- `clustering_v2/data.py:310` rearma la clave `dominio:sin identificar` para las fichas que `canonicalize_concepts`
+  deja sin `concept_key`, y `build_families` agrupa por esa clave.
+- Resultado en `cv2.2`: 12 familias «sin identificar». La mayor, #146192, junta 23 listados de 23 proveedores
+  (tobillera, «Deportivo Amparo», «PUMA»…).
+- **Corregido** (`21a4997`, D-165): esas fichas y el dominio de respaldo no tienen concepto para el clustering. Hay
+  que reconstruir `cv2.2` para que desaparezcan esas familias.
+
+## H-183 · 2026-09-25 · [Revisión 2] Extracción de concepto por lotes: con n = 0..k-1 cada producto recibe la ficha del siguiente (Medio, corregido)
+- `concept_extractor.py:684-700` confiaba en cualquier `n` distinto y `batch_fallback` quedaba en `False`. Es el
+  defecto H-121 del juez por lista.
+- **Corregido** (`cada24a`, D-162): `items_by_position()`.
+
+## H-184 · 2026-09-25 · [Revisión 2] `propagate_concepts` pisa una ficha LLM guardada mientras corre (Medio, corregido)
+- Los objetivos se eligen antes de embeber, y `_write` hacía `update_or_create` sin mirar la fuente. Si
+  `extract_concepts` guardaba una ficha LLM en ese intervalo, quedaba reemplazada por `PROPAGATED_KNN`.
+- **Corregido** (`55065e4`, D-161): `UPDATE` condicionado a kNN o `INSERT … ON CONFLICT DO NOTHING`.
+
+## H-185 · 2026-09-25 · [Revisión 2] Caché de embeddings: dos escrituras intercaladas sirven vectores ajenos; ignora el modelo (Medio, corregido)
+- `.npy` y `.keys.json` se escribían por separado y solo se comparaba su largo. `--embed-model` reutilizaba los
+  vectores de bge-m3.
+- **Corregido** (`05b6b6a`, D-161):
+  - las escrituras son atómicas (`os.replace`);
+  - el archivo de claves guarda el SHA-1 de la matriz y el modelo, y si no cuadran la caché se descarta;
+  - el formato antiguo se sigue leyendo.
+
+## H-186 · 2026-09-25 · [Revisión 2] Robustez de la API v2 (Bajo, corregido)
+- Cuatro defectos:
+  - un estado desconocido da `KeyError` y 500 en `/overview/`;
+  - `%` y `_` actúan como comodines en la búsqueda de conceptos: `_` encontraba todos;
+  - una entrada `null` en `verification_log` deja la UI en blanco;
+  - los hijos de una familia se recortaban a 200 antes de ordenarse.
+- **Corregido** (`f272fee`), con una prueba por punto.
+
+## H-187 · 2026-09-25 · [Revisión 2] Revisión de pares: los atajos etiquetan un par oculto tras la vista de error (Medio, corregido)
+- Es el primer punto pendiente de H-138: con la vista de error visible, 1–4 y → seguían actuando sobre `queue[0]`.
+- **Corregido** (`746e155`): con un error visible, los atajos y los botones no hacen nada. Comprobado con esbuild.
+
+## H-188 · 2026-09-25 · [Revisión 2] La `q` por tramo de ganadores usa veredictos que D-015/ARBITER_V1 no aceptan (Medio, recomendación)
+- Qué entra en `q` sin que D-015/ARBITER_V1 lo acepte:
+  - los 125 `JUDGE_WEAK_DIFFERENT` del build;
+  - los `pair_judgments` de gemma3:4b, visión y pj-v1/pjl-v1;
+  - la mayoría entre modelos, con los empates resueltos como SAME.
+- Candidatos de `cv2.1` (wv2.2) según los veredictos usados para `q`:
+
+  | veredictos | candidatos |
+  |---|---|
+  | actual | 13,427 |
+  | solo los del build | 12,533 |
+  | solo decisivos | 10,995 |
+
+- En `cv2.2` (wv2.3, `q = p_same`) no cambia: 16,961 en los tres casos.
+- Propuesta D-163. [Revisión 2 §H-188](../evidencia/2026-09-25-code-review-2.md).
+
+## H-189 · 2026-09-25 · [Revisión 2] Ganadores con las `pair_decisions` de otro build, en silencio (Bajo, corregido)
+- `_decisions_source_build` tomaba las decisiones del último build cuando el build puntuado no tenía propias.
+- **Corregido** (`1ce9473`): imprime un `WARNING`, salvo que se pase `--decisions-build`.
+
+## H-190 · 2026-09-25 · [Revisión 2] `pair_scores` no registra de qué build de pares ni de qué modelo salió (Medio, en parte)
+- Tras `build_candidate_pairs --rebuild` o `train_pair_scorer --force`, las filas `ps1` quedan viejas sin que se
+  note. El runbook no mencionaba el scorer.
+- **Corregido en docs** (`8b99855`): paso 5b del runbook y re-puntuado tras cada rebuild.
+- Las columnas de procedencia son la propuesta D-164.
+
+## H-191 · 2026-09-25 · [Revisión 2] `n_suppliers_verified` (D-067) ignora los ACCEPT sin fusionar (Medio, recomendación)
+- `clustering_v2/products.py:185`: #152897 y #164256 de `cv2.2` salen «verificados» con aceptaciones hacia
+  proveedores nuevos que ganadores cuenta como pendientes.
+- Cambiarlo toca la definición literal de D-067; lo decide el orquestador.
+
+## H-192 · 2026-09-25 · [Revisión 2] El paso de variantes puede juntar un par vetado por el juez o un humano (Medio, corregido)
+- `agglomerative.py:272-295` no actualizaba `members_of` tras cada unión. Hoy hay 0 casos en `cv2.1` y `cv2.2`.
+- **Corregido** (`2d10ae2`).
+
+## H-193 · 2026-09-25 · [Revisión 2] Los veredictos cacheados del juez se reutilizan sin comprobar `input_hash` (Medio, recomendación)
+- Afecta a `clustering_v2/data.py` (`load_judgment_rows`) y a `arbiter.best_cached`; `pair_judge._cache_get` sí lo
+  comprueba.
+- Hoy es latente: ningún producto se actualizó después de su juicio.
+
+## H-194 · 2026-09-25 · [Revisión 2] `build_clusters_v2 --rebuild` borra en cascada los `winners_v2` del build sin avisar (Medio, corregido)
+- Además los sumaba a «clusters», y la comprobación previa no los listaba.
+- **Corregido** (`a06dc1c`): se cuentan aparte y se avisa de volver a correr `score_winners_v2`.
+
+## H-195 · 2026-09-25 · [Revisión 2] UI v2: restos de H-138 (Medio, recomendación)
+- Pendientes:
+  - respuestas viejas en Ganadores, Familias y el panel de detalle (sin `AbortController`), y un 404 al cambiar un
+    filtro en la página N;
+  - «No quedan pares» falso: `SKIP_CAP = 300` incluye los pares ya etiquetados. En la simulación, la cola se da por
+    agotada en el paso 317 con 4,683 pares disponibles;
+  - doble clic;
+  - conteos por dominio.
+- [Revisión 2 §H-195](../evidencia/2026-09-25-code-review-2.md).
+
+## H-196 · 2026-09-25 · [Revisión 2] Las claves canónicas de concepto cambian entre corridas de `canonicalize` (Medio, recomendación)
+- El nombre elegido es el más frecuente, así que con dos fichas más `…|peluche-de-juguete` pasa a
+  `…|peluche-juguete`. `clusters_v2.concept_key` es una copia en texto que queda desactualizada.
+
+## H-197 · 2026-09-25 · [Revisión 2] Robustez menor del pipeline de concepto (Bajo, recomendación)
+- Puntos principales:
+  - `--only-missing` no rehace versiones viejas;
+  - `n_products` queda desactualizado;
+  - la coerción de dominio adivina por la primera palabra;
+  - `--unload-others` también descarga bge-m3;
+  - los abortos por fallos de transporte son lentos;
+  - el orden de `--order random` y de las semillas de propagate no es determinista.
+- Lista completa en la evidencia.
+
+## H-198 · 2026-09-25 · [Revisión 2] Rendimiento, memoria, índices redundantes y deriva menor (Bajo, recomendación)
+- Rendimiento y memoria:
+  - cursores de cliente que no transmiten por partes (pico de 513 MB);
+  - la consulta de evidencia de ganadores tarda 5.3 s por un `ANY` redundante;
+  - índices duplicados en `pair_decisions` y `pair_scores`.
+- Juez y clustering latente:
+  - el juez del clustering no tiene timeout propio;
+  - `max_size` parte un mismo concepto en varias familias.
+- Deriva:
+  - las bandas de respaldo de ganadores no son espejo de BANDS_V1;
+  - docstrings desfasados.
+- La API sigue en ≤ 0.72 s.
+
+## H-199 · 2026-09-25 · [Revisión 2] Comandos destructivos en la documentación (Alto, corregido)
+- `pair-scorer-v2.md:18`: `migrate saturation_engine 0018` hoy desaplica `0021`, lo que borra `band_source`,
+  `p_same` y `scorer_version` de 1.5 M filas de `pair_decisions`.
+- `concept-v2.md:164`: `DELETE FROM product_concepts;` borraría 4,066 fichas.
+- **Corregido** (`8b99855`); además, la cadena de migraciones se documentó hasta 0021.
