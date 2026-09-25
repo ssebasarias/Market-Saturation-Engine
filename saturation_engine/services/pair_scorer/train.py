@@ -435,6 +435,7 @@ def train_scorer(version: str, pairs: pd.DataFrame, X: pd.DataFrame, labels_fram
 
     manifest = {
         "version": version,
+        "diagnostics": source_diagnostics(pairs, X, lab_all),
         "features_version": FEATURES_VERSION,
         "created_at": time.strftime("%Y-%m-%dT%H:%M:%S%z"),
         "labels": {k: v for k, v in label_stats.items()},
@@ -454,7 +455,7 @@ def train_scorer(version: str, pairs: pd.DataFrame, X: pd.DataFrame, labels_fram
                 "no_visual": cal.reliability_table(main.oof_cal[~hv_lab], y[~hv_lab]).to_dict(orient="records"),
             },
             # the isotonic encodes the pooled mix pi_L; inside each stratum the labelled mix differs
-            # (31 of 681 rows without photo are positive), so the likelihood ratio is checked after
+            # (e.g. 31 positives among the rows without photo), so the likelihood ratio is checked after
             # moving each stratum to its own labelled prior
             "reliability_oof_stratum_prior": {
                 key: {"pi_stratum": float(y[m].mean()) if m.any() else None,
@@ -474,6 +475,44 @@ def train_scorer(version: str, pairs: pd.DataFrame, X: pd.DataFrame, labels_fram
     if out_dir is not None:
         save_artifacts(out_dir, final, iso, manifest, lab_all, main, p_t_oof)
     return manifest
+
+
+def source_diagnostics(pairs: pd.DataFrame, X: pd.DataFrame, lab: pd.DataFrame) -> dict:
+    """Artefacts of the label sources (H-162, H-164, H-165): per source, the share of rows with a
+    photo, with a concept on both sides, with equal weight / volume; and the ranks of the
+    same-supplier pairs as stored (own-supplier list) and as recomputed among other suppliers."""
+    idx = lab["pair_idx"].to_numpy()
+    Xl = X.iloc[idx]
+    out: dict = {"by_source": {}}
+    for s_name in sorted(lab["source"].unique()):
+        m = (lab["source"] == s_name).to_numpy()
+        sub = Xl[m]
+        row = {"n": int(m.sum()), "has_visual": float((sub["has_visual"] > 0.5).mean()),
+               "same_dominio_known": float(sub["same_dominio"].notna().mean())}
+        for c in ("volume_ratio", "weight_ratio", "price_ratio"):
+            v = sub[c].to_numpy(dtype=np.float64)
+            row[f"{c}_known"] = float(np.isfinite(v).mean())
+            row[f"{c}_eq1"] = float((np.nan_to_num(v, nan=0.0) >= 0.999).mean())
+        out["by_source"][s_name] = row
+    cross = ~pairs["same_supplier"].to_numpy(dtype=bool)
+    out["cross_supplier_pairs"] = {
+        "has_visual": float((X.loc[cross, "has_visual"] > 0.5).mean()),
+        "same_dominio_known": float(X.loc[cross, "same_dominio"].notna().mean()),
+        "volume_ratio_known": float(X.loc[cross, "volume_ratio"].notna().mean()),
+        "weight_ratio_known": float(X.loc[cross, "weight_ratio"].notna().mean()),
+    }
+    same = ~cross
+    raw_rv = pairs.loc[same, "rank_visual"].to_numpy(dtype=np.float64)
+    new_rv = X.loc[same, "rank_visual"].to_numpy(dtype=np.float64)
+    out["same_supplier_rank_visual"] = {
+        "n": int(same.sum()),
+        "stored_present": float(np.isfinite(raw_rv).mean()), "stored_mean": float(np.nanmean(raw_rv)),
+        "stored_max": float(np.nanmax(raw_rv)),
+        "recomputed_present": float(np.isfinite(new_rv).mean()), "recomputed_mean": float(np.nanmean(new_rv)),
+        "recomputed_max": float(np.nanmax(new_rv)),
+        "cross_supplier_mean": float(np.nanmean(X.loc[cross, "rank_visual"].to_numpy(dtype=np.float64))),
+    }
+    return out
 
 
 def _quantiles_by_source(p, source) -> dict:

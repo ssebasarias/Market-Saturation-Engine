@@ -119,6 +119,24 @@ def section_training(man: dict) -> None:
       f"Conflictos: `{json.dumps(lab.get('conflict_combos', {}))}`.")
     w()
 
+    dg = man.get("diagnostics")
+    if dg:
+        w("Sesgos de cada fuente (proporción de filas):")
+        w()
+        rows = [[s_name, v["n"], v["has_visual"], v["same_dominio_known"], v["volume_ratio_known"], v["volume_ratio_eq1"],
+                 v["weight_ratio_eq1"], v["price_ratio_eq1"]] for s_name, v in dg["by_source"].items()]
+        cp = dg["cross_supplier_pairs"]
+        rows.append(["(todos los pares entre proveedores)", lab["cross_supplier_pairs"], cp["has_visual"],
+                     cp["same_dominio_known"], cp["volume_ratio_known"], None, None, None])
+        table(["fuente", "n", "con foto", "concepto en ambos", "volumen conocido", "volumen igual", "peso igual",
+               "precio igual"], rows)
+        r = dg["same_supplier_rank_visual"]
+        w(f"Rango visual de los {r['n']:,} pares del mismo proveedor: guardado en `candidate_pairs` (lista propia del "
+          f"proveedor, k = 10) presente en {r['stored_present']:.3f}, media {r['stored_mean']:.2f}, máximo "
+          f"{r['stored_max']:.0f}; recalculado entre otros proveedores (k = 50) presente en {r['recomputed_present']:.3f}, "
+          f"media {r['recomputed_mean']:.2f}, máximo {r['recomputed_max']:.0f}; media de los pares entre proveedores "
+          f"{r['cross_supplier_mean']:.2f}.")
+        w()
     w("## 2. Folds (GroupKFold por componente conexa del grafo de pares etiquetados)")
     w()
     f = man["folds"]
