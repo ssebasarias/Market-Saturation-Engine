@@ -90,7 +90,7 @@ vistos en la sesión, `a-b,c-d`, hasta 500); `vmin`/`vmax` (banda de `gray`, def
 | `gray` | `candidate_pairs` entre proveedores distintos con `visual_cos` ∈ [0.80, 0.95) | pseudoaleatorio estable (`md5` del par): recargar muestra el mismo siguiente par |
 | `winners` | pares que tocan clústeres ganadores: ¾ vecinos **fuera** del clúster (¿duplicado no encontrado?) por similitud descendente, ≥¼ pares **dentro** (¿la fusión es correcta?) | fuerza de la señal / prioridad del ganador |
 | `random` | cualquier par candidato entre proveedores distintos | aleatorio (`TABLESAMPLE` + respaldo) |
-| sin `candidate_pairs` | pares con `title_core` idéntico entre proveedores (`winners` conserva los pares internos) | `fallback: true` y `note` |
+| sin `candidate_pairs`, o la tabla está vacía | pares con `title_core` idéntico entre proveedores (`winners` conserva los pares internos) | `fallback: true` y `note` |
 
 Siempre se excluyen pares con etiqueta humana, pares del mismo proveedor y listados no vendibles. Cada par trae los
 dos productos (título, precio, proveedor, imagen principal, galería ≤3, `title_core`), `signals`, `judgments`,

@@ -37,4 +37,5 @@ from .eval import WinnerProductsEvalPair, WinnerProductsEvalReport  # noqa: F401
 
 from .image_hash import ImageHash  # noqa: F401
 from .retrieval import CandidatePair, ProductTitleEmbedding  # noqa: F401
+from .judge import PairJudgment  # noqa: F401
 from .pair_decision import PairDecision  # noqa: F401

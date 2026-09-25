@@ -351,3 +351,60 @@ Tamaño máximo de clúster según el método (T12):
 ## H-109 · 2026-09-25 · Hubs de texto e imágenes plantilla de un proveedor
 - «Gaban paño PARIS» (proveedor 86288) tiene 548 pares, 547 de MiniLM y 0 visuales: aparece en el top-50 de muchos títulos genéricos de ropa. Solo el 58.0 % de las aristas MiniLM son mutuas, frente al 75.3 % de las visuales: `mutual_*` y `lane_ranks` sirven para descontar hubs.
 - El proveedor 32448 («cuadrosymas») reutiliza dos imágenes plantilla en 84 productos cada una (hash exacto); quedan fuera del carril pHash por el filtro de > 50 productos (D-104).
+## H-090 · 2026-09-25 · [Juez] Con esquema JSON en `format`, 0 respuestas inválidas
+- 0 JSON inválidos en 359 juicios con modelo (160 gemma3:4b texto, 160 qwen3:8b texto, 39 qwen2.5vl:7b visión; el par 40 no llegó al modelo por una imagen no descargable). Ollama respeta el orden de propiedades del esquema (atributos → comparación → razonamiento → decisión) y hace cumplir `maxLength`/`maxItems` en la gramática, que acotan la salida (~350–380 tokens).
+- El parseo tolerante (texto extra, claves ausentes → `UNSURE`) queda como red de seguridad; en este benchmark no hizo falta.
+- Evidencia: `docs/evidencia/2026-09-24-judge-benchmark.md` §3.
+
+## H-091 · 2026-09-25 · [Juez] gemma3:4b no sirve como juez de pares: liberal sin regla, lista de comprobación colapsada
+- Decisión cruda: 64 % «mismo» en 0.80–0.85, 64 % en 0.85–0.90, 80 % en 0.90–0.95, 88 % en 0.95–1.0, y **65 % en los negativos duros** (mismo proveedor, título distinto; se espera «distinto»).
+- La lista de comprobación colapsa: `mismo_modelo = "no"` en el 85 % de los veredictos aunque diga SAME. Con la regla de coherencia completa todo baja a DIFFERENT_MODEL (0–4 % «mismo» en 0.80–0.95): la regla no arregla el modelo, solo invierte el sesgo.
+- Evidencia: reporte §4, §6, §7.
+
+## H-092 · 2026-09-25 · [Juez] qwen3:8b con `pj-v1` es extremadamente conservador y nunca dice UNSURE
+- 4 % / 0 % / 0 % «mismo» en las bandas 0.80–0.85 / 0.85–0.90 / 0.90–0.95 y 20 % en 0.95–1.0. Acierta el 95 % de los negativos duros, pero solo el 60 % de los pares con título idéntico entre proveedores.
+- Ni gemma3 ni qwen3 usaron `UNSURE` (0/320): la regla 2 del prompt («título genérico… responde UNSURE o DIFFERENT_MODEL») y la falta de números de modelo en Dropi empujan todo lo dudoso a DIFFERENT_MODEL.
+- Consecuencia: un «no» del juez de texto no prueba que no haya competidor. Es el error caro para ganadores (H-018): fabrica ganadores por fragmentación.
+- Evidencia: reporte §4, §6.
+
+## H-093 · 2026-09-25 · [Juez] En la banda visual ≥ 0.95 el juez de texto no ve la evidencia que creó el candidato
+- En 0.95–1.0, los jueces de texto dicen «mismo» solo en el 20–24 % de los pares. Los títulos difieren («Tetera plegable» vs «Tetera calentador plegable hervidor», «Bombillos» vs «Bombillo Led Recargable»), y el prompt de texto no sabe que las fotos son casi idénticas.
+- Es el grupo con más desacuerdo entre configuraciones: 77.8 % de pares con las tres de acuerdo, frente a 100 % en las bandas bajas.
+- Evidencia: reporte §4, §5, §9.
+
+## H-094 · 2026-09-25 · [Juez] Acuerdo entre modelos: κ = 0.53 final, 0.12 crudo
+- gemma3:4b vs qwen3:8b (texto, 160 pares): κ = 0.53 con la regla, 0.12 sin ella; 88.8 % de acuerdo final, sobre todo porque ambos dicen «distinto» casi siempre.
+- research 02 §3 pide κ ≥ 0.7 frente a humanos para usar un LLM como juez: ninguna configuración de texto lo alcanza entre modelos, así que sus veredictos no deben entrar como etiquetas sin consenso o revisión.
+- Evidencia: reporte §5.
+
+## H-095 · 2026-09-25 · [Juez] «Mismo proveedor + título casi idéntico» es una etiqueta débil: mezcla variantes y modelos distintos
+- El grupo incluye variantes reales (pantalón S/XL, Astaxanthin x2/x3) y modelos distintos (Reloj Curren 8482 vs 8490, teclado AOAS 808 vs M700). Acuerdo con «mismo»: 5 % gemma3 final, 75 % crudo, 15 % qwen3.
+- El principio 3 del plan v2 («mismo proveedor y título casi idéntico = variante») necesita una salvedad: si difiere un token alfanumérico de modelo, no es variante.
+- Evidencia: `docs/evidencia/judge-benchmark/pairs.csv` (grupo `mismo_prov_casi_identico`), reporte §6.
+
+## H-096 · 2026-09-25 · [Juez] Costo medido por 1.000 pares (cómputo Ollama, RTX 4060)
+- gemma3:4b texto: 9.13 s/par de cómputo (p90 11.29): 2.54 GPU·h y 0.141 kWh por 1.000 pares.
+- qwen3:8b texto: 13.35 s/par (p90 18.35): 3.71 GPU·h y 0.220 kWh.
+- qwen2.5vl:7b visión: ver H-097.
+- Tiempo de pared real con otros agentes usando Ollama: 10.3 s y 16.8 s (+13 % y +26 %).
+- Evidencia: reporte §3; `runs.json` (potencia media 55.6 W y 59.2 W).
+
+## H-097 · 2026-09-25 · [Juez] Visión qwen2.5vl:7b (40 pares, 10 por banda)
+- 40 pares (10 por banda visual; 39 válidos, 1 con imagen no descargable), por instrucción del orquestador.
+- Costo: 16.72 s de cómputo por par (p90 17.66), con 3,539 tokens de entrada (dos imágenes ≤ 512 px) y 403 de salida: 4.64 GPU·h y 0.268 kWh por 1.000 pares.
+- «Mismo»: 0 % en 0.80–0.95 y 11.1 % en ≥ 0.95 (crudo: 20–30 % y 22.2 %).
+- La lista de comprobación colapsa aún más que en gemma3: `mismo_modelo` «no» en el 97.4 % y `mismo_tipo` «no» en el 41 %. La regla de coherencia cambió 9 de 39 veredictos.
+- κ ≈ 0 frente a los jueces de texto: casi todo sale «distinto».
+- Violó la regla del combo: dijo SAME a «Hidrolavadora inalámbrica 48 V» frente a «Combo compresor + hidrolavadora».
+- Con `pj-v1`, el modo visión no aportó discriminación. La muestra es chica y no cubre los grupos de etiquetas libres.
+- Evidencia: reporte §3–§7.
+
+## H-098 · 2026-09-25 · [Juez] Compartir Ollama entre agentes: mismo `num_ctx`, sin recargas, pero en cola
+- El extractor de conceptos usa `num_ctx = 6144`. El juez usa el mismo (`JUDGE_NUM_CTX`), y hubo 1 recarga en 360 llamadas.
+- Las peticiones se serializan: en la corrida de qwen3:8b, el tiempo de pared llegó a 29 s/par, con 11.7 s de cómputo, mientras `extract_concepts` corría en paralelo.
+- `compute_s` (prompt_eval + eval de Ollama) es la métrica robusta a la contención.
+- Evidencia: reporte §3 (columnas pared/cómputo/recargas).
+
+## H-099 · 2026-09-25 · [Juez] Descargas de imágenes: 74/75 disponibles; los fallos no se cachean
+- En la muestra de visión, 1 de 75 imágenes principales no se pudo descargar. El juez devuelve `UNSURE` con `error = imagen_no_disponible`, sin llamar al modelo y sin guardar en la caché.
+- Evidencia: reporte §3 (`img_fail`).

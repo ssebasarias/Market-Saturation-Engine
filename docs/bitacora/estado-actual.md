@@ -1,27 +1,24 @@
 # Estado actual (se sobreescribe)
 
-**Última actualización:** 2026-09-24 23:20 — orquestador
+**Última actualización:** 2026-09-25 02:35 — orquestador
 
 ## Datos
-- BD de desarrollo `mse_dev` (docker `market-saturation-engine-db-1`, puerto host 5434): 25,958 productos reales de Dropi (mayo–junio 2026), 3,574 proveedores, 25,958 embeddings de texto, 19,407 embeddings visuales, 45,499 embeddings por imagen, 63,700 imágenes. 0 clústeres, 0 conceptos (se reconstruyen en v2).
+- BD de desarrollo `mse_dev` (docker `market-saturation-engine-db-1`, puerto host 5434): 25,958 productos reales de Dropi, 3,574 proveedores; normalizados (higiene h1); 62,120 hashes de imagen; embeddings de título MiniLM + bge-m3 sobre `title_clean`; 746,806 pares candidatos (`candidate_pairs`, build rv2.1).
 - `mse_db` conserva el seed de 3k del repo.
 
-## Funciona (con evidencia)
-- Importación DropTools → MSE (`docs/evidencia/2026-09-24-import-droptools.txt`).
-- Django en el host contra `mse_dev` (`.env` cargado por `settings.py`; puerto 5434).
-- Loader en modo `--one-cycle`.
-- Ollama local con gemma3:4b, qwen3:8b, qwen2.5vl:7b (benchmark en `plan-v2.md`).
-
-## No funciona / bloqueado
-- Pipeline v1 (clasificador, clusterizador, ganadores): diagnosticado como roto por diseño (H-006…H-015); se reemplaza por v2.
-- Login/scraping de Dropi: bloqueado por el clasificador de permisos del entorno en esta sesión (H-019, D-008). Requiere acción del dueño.
+## Fusionado en `desarrollo` (con evidencia)
+- Fase 0 higiene (`docs/evidencia/2026-09-24-higiene.md`, `…-dataset-report.md`), 0b estudio de similitud (`…-similarity-study.md`), 0c hashes (`…-image-hashes.md`), fase 2 recuperación (`…-retrieval-v2.md`), fase 5 API+UI v2 (`…-ui-v2.md`), esquema v2 (D-013) y migraciones 0003, 0004, 0008, 0009, 0010, 0011, 0012.
+- Suite: 341 tests (14 fallos de fixtures entre ramas en reparación por agente).
 
 ## En curso (agentes, ramas)
-- Investigación 03 (clasificación/concepto de producto) → `docs/research/03-…md`.
-- `feat/data-hygiene` (higiene: títulos, físico, listing_kind, reporte del dataset).
-- `feat/similarity-study` (calibración de umbrales, zona gris, encadenamiento).
-- `feat/image-hashes` (pHash/dHash de 63k imágenes; pares idénticos entre proveedores).
-- `feat/pair-judge` (juez LLM/VLM + benchmark de acuerdo).
+- `feat/pair-judge` (juez LLM/VLM; benchmark casi listo).
+- `feat/concept-v2` (extracción de concepto; corrida masiva pendiente de GPU).
+- `fix/tests-after-merge` (reconciliación de fixtures).
+- `feat/cluster-v2` (fase 3: bandas → juez priorizado → aglomerativo con vetos → clústeres PRODUCT/FAMILY, build cv2.1).
+- `feat/winners-v2` (fase 4: proveedores distintos, P(S≤2) empírico-Bayes, FDR, verificación).
+
+## Bloqueado
+- Login/scraping de Dropi (H-019, D-008): requiere acción del dueño.
 
 ## Siguiente
-- Fusionar 0/0b/0c/0d en `desarrollo` (migración de merge), lanzar concepto v2, recuperación v2, clustering v2, ganadores v2, UI v2 (ver `plan-v2.md`).
+- Fusionar juez y concepto; corrida masiva de concepto con presupuesto de GPU; correr clustering cv2.1 + juez; puntuar ganadores; auditoría de código final; informe para el dueño.
