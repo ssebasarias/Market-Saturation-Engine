@@ -305,3 +305,49 @@ Tamaño máximo de clúster según el método (T12):
 ## H-119 · 2026-09-25 · [UI v2] `title_core` exacto junta tamaños distintos por debajo del veto de precio ×3
 - «Fuente de agua para mascotas»: 3 proveedores con precios 45,000 / 73,000 / 131,950 COP (razón 0.34); el más caro es la versión de 2.4 L. La razón max/min (2.93) no alcanza el veto «precio ratio > 3» del plan v2 (principio 3).
 - Implicación: la capacidad/tamaño debe ser atributo de variante o veto propio; la vista Familias lo hace visible con el rango de precio por clúster.
+
+<!-- agente-recuperacion: H-100 … H-109. Evidencia: docs/evidencia/2026-09-25-retrieval-v2.md -->
+
+## H-100 · 2026-09-25 · Con la GPU ocupada por LLMs de otros agentes, Ollama no sirve bge-m3 o lo sirve a 30 textos/s
+- 1.er intento (23:44): ninguna respuesta de `/api/embed` en ~7 min mientras `gemma3:4b` / `qwen3:8b` ocupaban la GPU; una sonda `curl -m 60` también expiró. Se detuvo el proceso; MiniLM ya estaba guardado.
+- 2.º intento (00:06): 24,765 textos distintos en 828.4 s = **29.9 textos/s**, 0 reintentos, con `qwen3:8b` al 97 % de GPU (la investigación 03 midió ≈ 72 títulos/s con la GPU libre).
+- Implicación: bge-m3 es el 81 % de los ≈ 17 min de la canalización; todo lo que dependa de Ollama necesita reintentos, `--only-missing` y un orden de ejecución que no bloquee (D-108).
+
+## H-101 · 2026-09-25 · La recuperación v2 produce 746,806 pares, con cobertura casi total
+- 701,545 entre proveedores (93.9 %) y 45,261 del mismo proveedor. Pares por producto: mediana 46, p90 124, p99 228, máx. 548.
+- Solo 563 de 25,904 productos (2.2 %) quedan sin candidato de otro proveedor: 368 de 19,373 con visual (1.9 %) y 195 de 6,531 sin visual (3.0 %).
+- Tamaño por carril: visual 184,871 · MiniLM 409,943 · bge-m3 308,393 · `title_core_exact` 3,722 · pHash 5,706. Construcción 71.6 s + enriquecimiento 42 s.
+
+## H-102 · 2026-09-25 · Los títulos del mismo producto se parecen poco: el carril de título tiene recall ≈ 0.4–0.6
+- Positivos plata independientes del texto (4,227 pares entre proveedores con `visual_cos ≥ 0.953` o pHash ≤ 4): coseno de título mediano **0.641 (MiniLM)** y **0.705 (bge-m3)**; p25 0.453 / 0.594.
+- Recall de los carriles de título sobre esos positivos: MiniLM 0.406 a 0.70; bge-m3 0.627 a 0.65; visual 0.922 a 0.78.
+- Implicación: la identidad descansa en la imagen; los 6,531 productos sin embedding visual (H-036) tienen un techo de recall ≈ 0.5–0.6 y necesitan vectorizar sus imágenes antes de declararlos ganadores.
+
+## H-103 · 2026-09-25 · Título idéntico no es foto idéntica; el carril visual confirma el 80 % de los grupos comprobables
+- De los 846 grupos de `title_core` exacto entre proveedores, bge-m3 encuentra 846 (100 %), MiniLM 829 (98.0 %) y el visual 423; solo 527 grupos tienen algún par con visual en ambos lados → **80.3 %** (76.2 % a nivel de par, 718 / 942).
+- Coseno visual de los pares con el mismo `title_core`: mediana 0.875, p25 0.788, p10 0.696 → una parte de los grupos exactos son modelos distintos con título genérico (limitación ya descrita en `docs/hygiene.md` §1.5).
+
+## H-104 · 2026-09-25 · pHash ≤ 4 no es un positivo casi seguro sin filtrar imágenes genéricas y sin el visual
+- Sin filtro: 1,855 pares entre proveedores con pHash ≤ 4, de los que 526 tenían `visual_cos < 0.6` y 241 en [0.6, 0.783) (41 %). Las imágenes coincidentes de los 526 pesaban 2,132 bytes de mediana; tres hashes explicaban 367 de 620 parejas: `aba45c6d3d386293` (240 B, 29 productos), `ddf2f6c8b084a155` (2,132 B, 26 productos) y `8000000000000000` (imagen plana, 17 productos de 7 proveedores).
+- Con el filtro de imágenes genéricas (D-104; 428 hashes descartados): 1,338 pares, de los que 224 siguen < 0.6 y 101 en [0.6, 0.783). Una muestra de 12 de los 224 son todos productos distintos (champú / body splash, Sikaflex / monocontrol…): colisiones de pHash entre fotos de composición parecida.
+- Implicación para D-041/D-043: «pHash ≤ 4 ⇒ aceptar» debe exigir además `visual_cos ≥ 0.783` (propuesta D-109).
+
+## H-105 · 2026-09-25 · El riesgo H-018 medido: 1 de cada 3 productos «únicos por título» tiene un gemelo visual de otro proveedor
+- 23,797 productos tienen un `title_core` con un solo proveedor. De los 17,809 con visual, **5,834 (32.8 %)** tienen un candidato de otro proveedor con `visual_cos ≥ 0.90` y 2,159 (12.1 %) con ≥ 0.953.
+- Aplicando la regla de aceptación D-041 a los candidatos de proveedores nuevos: 4,895 (20.6 %) tendrían al menos uno aceptado y **2,757 (11.6 %) pasarían a ≥ 3 proveedores**. En grupos de 2 proveedores: 499 de 1,489 (33.5 %).
+- En total 3,256 de 25,286 productos UNIQUE/LOW por título (12.9 %) dejarían de serlo; con `visual ≥ 0.90` como cota superior serían 4,630 (18.3 %). Son falsos ganadores que la v1 no podía ver.
+
+## H-106 · 2026-09-25 · bge-m3 recupera mejor que MiniLM a igual volumen, pero su escala de coseno es más baja
+- Vecino nº 1 entre proveedores: mediana 0.776 (bge-m3) frente a 0.844 (MiniLM). A 0.70 bge-m3 solo da 127,428 pares (recall 0.513); a 0.65, 284,768 pares con recall 0.627, frente a 389,093 pares y 0.406 de MiniLM a 0.70.
+- Por eso el carril bge-m3 usa 0.65 (D-103). Un mismo umbral nominal no significa lo mismo en dos modelos.
+
+## H-107 · 2026-09-25 · Los carriles son complementarios (unión al estilo Shopee)
+- Pares que solo encuentra un carril: visual 69.6 %, MiniLM 72.5 %, bge-m3 58.7 %, pHash 41.3 %, `title_core_exact` 2.8 %.
+- Entre proveedores, V∩M = 27,788 y V∩B = 40,798 frente a 168,225 visuales: imagen y título encuentran casi siempre pares distintos. `title_core_exact` queda cubierto por bge-m3 en el 99.7 % de sus pares.
+
+## H-108 · 2026-09-25 · `visual_max_img` casi no se separa del centroide
+- En los 443,547 pares entre proveedores con ambos: p50 0.704 frente a 0.706, p90 0.849 frente a 0.851, p99 0.949 frente a 0.948. Coherente con el AUC del estudio de similitud (0.969 frente a 0.975). Se guarda porque es barato (26.8 s) y ayuda cuando solo una foto de la galería coincide.
+
+## H-109 · 2026-09-25 · Hubs de texto e imágenes plantilla de un proveedor
+- «Gaban paño PARIS» (proveedor 86288) tiene 548 pares, 547 de MiniLM y 0 visuales: aparece en el top-50 de muchos títulos genéricos de ropa. Solo el 58.0 % de las aristas MiniLM son mutuas, frente al 75.3 % de las visuales: `mutual_*` y `lane_ranks` sirven para descontar hubs.
+- El proveedor 32448 («cuadrosymas») reutiliza dos imágenes plantilla en 84 productos cada una (hash exacto); quedan fuera del carril pHash por el filtro de > 50 productos (D-104).

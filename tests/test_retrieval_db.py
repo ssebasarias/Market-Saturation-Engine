@@ -1,0 +1,279 @@
+"""DB tests for retrieval v2: embed_titles, build_candidate_pairs, enrich_candidate_pairs."""
+
+from __future__ import annotations
+
+import urllib.error
+from decimal import Decimal
+from io import StringIO
+
+import numpy as np
+import pytest
+from django.core.management import call_command
+from django.core.management.base import CommandError
+from django.db import connection
+
+from saturation_engine.services import retrieval as r
+from saturation_engine.services import title_embeddings as te
+
+
+# ----------------------------------------------------------------------------- fakes
+class FakeMiniLM:
+    """Deterministic 384-d vectors: same text -> same vector; 'twin' texts share a base."""
+
+    calls = 0
+
+    def encode(self, texts, batch_size=256):
+        FakeMiniLM.calls += 1
+        return np.stack([_text_vec(t, 384) for t in texts])
+
+    def info(self):
+        return {"model": "fake-minilm", "device": "cpu"}
+
+
+class FakeBge:
+    def __init__(self, fail=False):
+        self.fail = fail
+        self.retries_used = 0
+
+    def embed(self, texts):
+        if self.fail:
+            raise te.OllamaUnavailable("down")
+        return np.stack([_text_vec(t, 1024) for t in texts])
+
+    def info(self):
+        return {"model": "fake-bge", "input": "title_clean", "digest": None}
+
+
+def _text_vec(text: str, dim: int) -> np.ndarray:
+    # texts sharing their first word are close (cos ~0.9), others ~random
+    base = np.random.default_rng(abs(hash(text.split()[0])) % 2**32).normal(size=dim)
+    noise = np.random.default_rng(abs(hash(text)) % 2**32).normal(size=dim)
+    v = base + 0.3 * noise
+    return (v / np.linalg.norm(v)).astype(np.float32)
+
+
+def _unit(v):
+    v = np.asarray(v, dtype=np.float32)
+    return v / np.linalg.norm(v)
+
+
+# ----------------------------------------------------------------------------- fixtures
+@pytest.fixture
+def catalog(db):
+    """6 listings: 101/102 same product (suppliers 1 and 2), 103 a variant of 101
+    (supplier 1), 104 unrelated (supplier 3), 105 a shipping fee identical to 101,
+    106 has no visual embedding but the same title_core as 104."""
+    from saturation_engine.models import Product, ProductEmbedding, ProductImage, ImageEmbedding
+    from saturation_engine.models.warehouse import Supplier
+
+    sups = {i: Supplier.objects.create(supplier_id=i) for i in (1, 2, 3)}
+    spec = [
+        (101, 1, "Organizador de huevos x2", "organizador de huevos x2", "organizador de huevos", 20000, "PRODUCT"),
+        (102, 2, "ORGANIZADOR DE HUEVOS", "organizador de huevos", "organizador de huevos", 25000, "PRODUCT"),
+        (103, 1, "Organizador de huevos negro", "organizador de huevos negro", "organizador de huevos", 20000, "PRODUCT"),
+        (104, 3, "Lampara luna", "lampara luna", "lampara luna", 50000, "PRODUCT"),
+        (105, 3, "ENVIO PRIORITARIO", "envio prioritario", "envio prioritario", 1, "SHIPPING_FEE"),
+        (106, 2, "Lampara Luna 3D", "lampara luna 3d", "lampara luna", None, "PRODUCT"),
+    ]
+    for pid, sup, title, clean, core, price, kind in spec:
+        Product.objects.create(
+            product_id=pid, supplier=sups[sup], title=title, title_clean=clean, title_core=core,
+            sale_price=None if price is None else Decimal(price), listing_kind=kind,
+        )
+    rng = np.random.default_rng(7)
+    egg = rng.normal(size=1152)
+    lamp = rng.normal(size=1152)
+    vis = {
+        101: _unit(egg + 0.05 * rng.normal(size=1152)),
+        102: _unit(egg + 0.05 * rng.normal(size=1152)),
+        103: _unit(egg + 0.30 * rng.normal(size=1152)),
+        104: _unit(lamp),
+        105: _unit(egg + 0.01 * rng.normal(size=1152)),
+    }
+    for pid, v in vis.items():
+        ProductEmbedding.objects.create(product_id=pid, embedding_visual=v, images_used=1)
+    # galleries: 101 has 2 images (one identical to 102's), 102 has 1
+    same_photo = _unit(rng.normal(size=1152))
+    gallery = {101: [same_photo, _unit(rng.normal(size=1152))], 102: [same_photo], 104: [_unit(lamp)]}
+    img_ids = {}
+    for pid, vecs in gallery.items():
+        for pos, v in enumerate(vecs):
+            img = ProductImage.objects.create(product_id=pid, url=f"u{pid}-{pos}", position=pos, is_main=pos == 0)
+            ImageEmbedding.objects.create(image=img, product_id=pid, embedding_visual=v)
+            img_ids[(pid, pos)] = img.id
+    return img_ids
+
+
+def _embed(monkeypatch, fail_bge=False, *extra):
+    from saturation_engine.management.commands import embed_titles as cmd
+
+    monkeypatch.setattr(cmd, "get_minilm_encoder", lambda: FakeMiniLM())
+    monkeypatch.setattr(cmd, "get_bge_embedder", lambda *a, **k: FakeBge(fail=fail_bge))
+    out = StringIO()
+    call_command("embed_titles", *extra, stdout=out, stderr=StringIO())
+    return out.getvalue()
+
+
+def _pairs():
+    from saturation_engine.models import CandidatePair
+
+    return {(p.pid_a, p.pid_b): p for p in CandidatePair.objects.all()}
+
+
+# ----------------------------------------------------------------------------- embed_titles
+@pytest.mark.django_db
+def test_embed_titles_minilm_and_bge(catalog, monkeypatch):
+    from saturation_engine.models import ProductTitleEmbedding
+
+    _embed(monkeypatch)
+    rows = {e.product_id: e for e in ProductTitleEmbedding.objects.all()}
+    assert set(rows) == {101, 102, 103, 104, 105, 106}
+    e = rows[101]
+    assert e.text_used == "organizador de huevos x2"  # title_clean (keeps codes/quantities)
+    assert e.text_used_bge == "organizador de huevos x2"
+    assert len(e.emb_minilm) == 384 and len(e.emb_bge) == 1024
+    assert abs(np.linalg.norm(e.emb_minilm) - 1) < 1e-5
+    assert e.model_versions["minilm"]["model"] == "fake-minilm"
+    assert e.model_versions["bge"]["model"] == "fake-bge"
+    assert e.model_versions["minilm"]["input"] == "title_clean"
+    # identical title_clean -> identical MiniLM vector; title_core is not embedded
+    np.testing.assert_allclose(rows[104].emb_minilm, _text_vec("lampara luna", 384), rtol=1e-5)
+    assert not np.allclose(rows[101].emb_minilm, rows[102].emb_minilm)
+
+
+@pytest.mark.django_db
+def test_embed_titles_only_missing_skips_done_rows_and_bge_failure_is_tolerated(catalog, monkeypatch):
+    from saturation_engine.models import Product, ProductTitleEmbedding
+
+    out = _embed(monkeypatch, True)  # bge down
+    assert "'bge_failed': True" in out
+    assert ProductTitleEmbedding.objects.count() == 6
+    assert ProductTitleEmbedding.objects.filter(emb_bge__isnull=True).count() == 6
+
+    FakeMiniLM.calls = 0
+    Product.objects.filter(product_id=104).update(title_clean="lampara lunar")
+    out = _embed(monkeypatch, False, "--only-missing")
+    assert "'minilm_todo': 1" in out  # only the row whose title_clean changed
+    assert "'bge_todo': 6" in out
+    assert ProductTitleEmbedding.objects.filter(emb_bge__isnull=True).count() == 0
+    assert ProductTitleEmbedding.objects.get(product_id=104).text_used == "lampara lunar"
+    assert ProductTitleEmbedding.objects.get(product_id=104).text_used_bge == "lampara lunar"
+    # model_versions keeps both keys after partial updates
+    assert set(ProductTitleEmbedding.objects.get(product_id=101).model_versions) == {"minilm", "bge"}
+
+
+def test_ollama_embedder_retries_with_backoff_then_succeeds():
+    sleeps = []
+    emb = te.OllamaEmbedder(base_url="http://x", max_retries=3, backoff=1.0, sleep=sleeps.append)
+    calls = {"n": 0}
+
+    def fake_post(path, payload):
+        calls["n"] += 1
+        if calls["n"] < 3:
+            raise urllib.error.URLError("busy")
+        return {"embeddings": [[3.0, 4.0]] * len(payload["input"])}
+
+    emb._post = fake_post
+    out = emb.embed(["a", "b"])
+    assert sleeps == [1.0, 2.0]
+    np.testing.assert_allclose(out, [[0.6, 0.8], [0.6, 0.8]], rtol=1e-6)
+
+
+def test_ollama_embedder_gives_up():
+    emb = te.OllamaEmbedder(base_url="http://x", max_retries=2, backoff=0.0, sleep=lambda s: None)
+
+    def boom(path, payload):
+        raise TimeoutError("slow")
+
+    emb._post = boom
+    with pytest.raises(te.OllamaUnavailable):
+        emb.embed(["a"])
+
+
+# ----------------------------------------------------------------------------- build
+@pytest.mark.django_db
+def test_build_candidate_pairs_end_to_end(catalog, monkeypatch):
+    _embed(monkeypatch)
+    out = StringIO()
+    call_command(
+        "build_candidate_pairs", "--k-visual", "5", "--k-title", "5", "--visual-min", "0.5",
+        "--title-min", "0.5", stdout=out,
+    )
+    pairs = _pairs()
+    assert all(a < b for a, b in pairs)
+    assert not any(105 in k for k in pairs)  # shipping fee excluded (only sellable)
+
+    p = pairs[(101, 102)]
+    assert not p.same_supplier and p.supplier_a == 1 and p.supplier_b == 2
+    assert "visual_knn" in p.lanes and "title_core_exact" in p.lanes
+    assert "title_knn_minilm" in p.lanes and "title_knn_bge" in p.lanes
+    assert p.lanes == sorted(p.lanes)
+    assert p.visual_cos > 0.95
+    assert p.title_core_equal and p.token_jaccard == 1.0
+    assert 0.8 < p.title_cos_minilm < 0.999  # title_clean differs ("x2")
+    assert p.price_ratio == pytest.approx(0.8)
+    assert p.mutual_visual and p.rank_visual == 1
+    assert p.mutual_title and p.rank_title == 1
+    assert p.lane_ranks["visual_knn"] == [1, 1]
+    assert p.visual_max_img is None and p.phash_min_hamming is None
+    assert p.build_version == r.BUILD_VERSION
+
+    v = pairs[(101, 103)]  # same-supplier variant: kept and flagged
+    assert v.same_supplier and "visual_knn" in v.lanes
+
+    q = pairs[(104, 106)]  # exact title_core, 106 has no visual embedding and no price
+    assert "title_core_exact" in q.lanes
+    assert q.visual_cos is None and q.price_ratio is None and q.rank_visual is None
+
+    # a second build without --rebuild refuses; with --rebuild replaces
+    with pytest.raises(CommandError):
+        call_command("build_candidate_pairs", stdout=StringIO())
+    call_command("build_candidate_pairs", "--rebuild", "--no-same-supplier", "--visual-min", "0.5",
+                 "--title-min", "0.5", stdout=StringIO())
+    pairs = _pairs()
+    assert (101, 102) in pairs and not any(p.same_supplier for p in pairs.values())
+
+
+@pytest.mark.django_db
+def test_build_python_api_signature_and_no_hash_table(catalog, monkeypatch):
+    _embed(monkeypatch)
+    assert not r.image_hashes_available()
+    res = r.build_candidate_pairs(k_visual=3, k_title=3, visual_min=0.5, title_min=0.5)
+    assert "phash" not in res.stats["lane_pairs"]
+    assert res.stats["universe"] == 5
+    assert len(res.merged) == len(res.signals["visual_cos"])
+
+
+# ----------------------------------------------------------------------------- enrich
+@pytest.mark.django_db
+def test_enrich_visual_max_img_and_phash(catalog, monkeypatch):
+    _embed(monkeypatch)
+    call_command("build_candidate_pairs", "--visual-min", "0.5", "--title-min", "0.5", stdout=StringIO())
+    # optional image_hashes table (created by feat/image-hashes; here ad hoc, rolled back)
+    with connection.cursor() as cur:
+        cur.execute(
+            "CREATE TABLE image_hashes (image_id bigint PRIMARY KEY, product_id bigint, "
+            "phash_int bigint, status varchar(20), bytes integer)"
+        )
+        cur.execute(
+            "INSERT INTO image_hashes VALUES (%s, 101, %s, 'OK', 50000), (%s, 101, %s, 'OK', 50000), "
+            "(%s, 102, %s, 'OK', 50000), (900001, 104, %s, 'OK', 50000), (900002, 104, %s, 'OK', 800), "
+            "(900003, 106, %s, 'OK', 50000), (900004, 106, %s, 'OK', 800)",
+            [catalog[(101, 0)], 0x0F0F0F0F0F0F0F0B, catalog[(101, 1)], 0x123456789ABCDEF0,
+             catalog[(102, 0)], 0x0F0F0F0F0F0F0F03,
+             # 104 and 106 share only generic images: a blank one (degenerate hash) and a tiny placeholder
+             -(2**63), 0x00FF00FF00FF1234, -(2**63), 0x00FF00FF00FF1234],
+        )
+    out = StringIO()
+    call_command("enrich_candidate_pairs", "--visual-max-img", "--phash", stdout=out)
+    pairs = _pairs()
+    p = pairs[(101, 102)]
+    assert p.visual_max_img == pytest.approx(1.0, abs=1e-5)  # shared photo
+    assert p.phash_min_hamming == 1
+    assert pairs[(101, 103)].visual_max_img is None  # 103 has no gallery embeddings
+    assert pairs[(104, 106)].phash_min_hamming is None  # only generic images in common
+    # the phash lane now finds the pair on a rebuild
+    call_command("build_candidate_pairs", "--rebuild", "--phash-max", "2", "--visual-min", "0.99",
+                 "--title-min", "0.99", stdout=StringIO())
+    p = _pairs()[(101, 102)]
+    assert "phash" in p.lanes and p.phash_min_hamming == 1

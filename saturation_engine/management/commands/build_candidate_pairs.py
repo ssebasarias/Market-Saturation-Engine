@@ -1,0 +1,76 @@
+"""Build ``candidate_pairs`` (retrieval v2, plan-v2 phase 2).
+
+    py manage.py build_candidate_pairs [--k-visual 50] [--k-title 50] [--k-same 10]
+        [--visual-min 0.78] [--title-min 0.70] [--title-min-bge 0.65]
+        [--phash-max 6] [--phash-hub-max 50] [--no-same-supplier] [--all-listings]
+        [--rebuild] [--limit N] [--chunk 2048] [--stats-json PATH]
+
+Union of lanes (visual kNN, MiniLM title kNN, bge-m3 title kNN, exact
+title_core, pHash) over active sellable listings, with every raw pair signal.
+Written with COPY in one transaction; ``--rebuild`` replaces the table.
+Then run ``enrich_candidate_pairs --visual-max-img --phash``.
+"""
+
+from __future__ import annotations
+
+import json
+import logging
+import time
+
+from django.core.management.base import BaseCommand, CommandError
+
+from saturation_engine.services import retrieval as r
+
+
+class Command(BaseCommand):
+    help = "Generate candidate pairs from visual/title kNN, exact title_core and pHash lanes."
+
+    def add_arguments(self, parser):
+        parser.add_argument("--k-visual", type=int, default=50)
+        parser.add_argument("--k-title", type=int, default=50)
+        parser.add_argument("--k-same", type=int, default=10, help="same-supplier neighbours per product")
+        parser.add_argument("--visual-min", type=float, default=0.78,
+                            help="0.78 keeps the whole visual grey zone [0.783, 0.953) (D-041)")
+        parser.add_argument("--title-min", type=float, default=0.70)
+        parser.add_argument("--title-min-bge", type=float, default=0.65,
+                            help="bge-m3 lane minimum (its cosine scale is lower than MiniLM, D-103)")
+        parser.add_argument("--phash-max", type=int, default=6)
+        parser.add_argument("--phash-hub-max", type=int, default=50)
+        parser.add_argument("--no-same-supplier", action="store_true")
+        parser.add_argument("--all-listings", action="store_true", help="include non-sellable listings")
+        parser.add_argument("--rebuild", action="store_true", help="TRUNCATE candidate_pairs first")
+        parser.add_argument("--limit", type=int, default=None, help="only the first N products (tests)")
+        parser.add_argument("--chunk", type=int, default=2048)
+        parser.add_argument("--stats-json", default=None, help="write build stats/timings to this file")
+
+    def log(self, msg: str):
+        self.stdout.write(msg)
+        self.stdout.flush()
+
+    def handle(self, *args, **o):
+        logging.getLogger("saturation_engine.services.retrieval").setLevel(logging.INFO)
+        t0 = time.perf_counter()
+        res = r.build_candidate_pairs(
+            k_visual=o["k_visual"], k_title=o["k_title"], visual_min=o["visual_min"],
+            title_min=o["title_min"], include_same_supplier=not o["no_same_supplier"],
+            only_sellable=not o["all_listings"], k_same=o["k_same"], title_min_bge=o["title_min_bge"],
+            phash_max=o["phash_max"], phash_hub_max=o["phash_hub_max"], limit=o["limit"],
+            chunk=o["chunk"],
+        )
+        for name, secs in res.timings.items():
+            self.log(f"  {name}: {secs}s")
+        self.log(f"universe={res.stats['universe']} lanes={res.stats['lane_pairs']} pairs={len(res.merged)}")
+        t = time.perf_counter()
+        try:
+            n = r.write_candidate_pairs(
+                res, rebuild=o["rebuild"], progress=lambda k: self.log(f"  copy {k} rows ({time.perf_counter() - t:.1f}s)")
+            )
+        except RuntimeError as exc:
+            raise CommandError(str(exc))
+        res.timings["write"] = round(time.perf_counter() - t, 2)
+        res.timings["total"] = round(time.perf_counter() - t0, 2)
+        self.log(f"written {n} pairs in {res.timings['write']}s; total {res.timings['total']}s")
+        if o["stats_json"]:
+            payload = {"stats": res.stats, "timings": res.timings, "build_version": r.BUILD_VERSION}
+            with open(o["stats_json"], "w", encoding="utf-8") as fh:
+                json.dump(payload, fh, indent=2, default=str)
