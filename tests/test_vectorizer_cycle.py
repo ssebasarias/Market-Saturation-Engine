@@ -124,16 +124,42 @@ def _products(cycle: int, n: int = 12) -> list[dict]:
     return out
 
 
-def _alive(cls) -> int:
-    return sum(1 for o in gc.get_objects() if isinstance(o, cls))
+class _Tracker:
+    """Weak references to every image the downloader opens or converts and every event loop created.
 
+    (``gc.get_objects()`` would also work, but it builds a list of every object of the test process:
+    MemoryError in a full run on this machine.)"""
 
-def _baseline_images() -> int:
-    # PIL plugins keep module-level images (PalmImagePlugin's 1x256 palette prototype): import them first
-    Image.open(io.BytesIO(BODIES["ok"][0])).close()
-    Image.init()
-    gc.collect()
-    return _alive(Image.Image)
+    def __init__(self, monkeypatch):
+        import weakref
+
+        self.images: list = []
+        self.loops: list = []
+        real_open, real_convert = Image.open, Image.Image.convert
+        real_new_loop = asyncio.events.new_event_loop
+
+        def open_(*a, **k):
+            im = real_open(*a, **k)
+            self.images.append(weakref.ref(im))
+            return im
+
+        def convert(im, *a, **k):
+            out = real_convert(im, *a, **k)
+            self.images.append(weakref.ref(out))
+            return out
+
+        def new_loop():
+            loop = real_new_loop()
+            self.loops.append(weakref.ref(loop))
+            return loop
+
+        monkeypatch.setattr(dl.Image, "open", open_)
+        monkeypatch.setattr(Image.Image, "convert", convert)
+        monkeypatch.setattr(asyncio.events, "new_event_loop", new_loop)
+
+    def alive_images(self) -> int:
+        gc.collect()
+        return sum(1 for r in self.images if r() is not None)
 
 
 # ----------------------------------------------------------------------------- memoria (H-218)
@@ -148,9 +174,9 @@ def test_module_imports_without_torch_or_transformers():
     assert out.stdout.split()[-3:] == ["0", "0", "1"], out.stderr[-2000:]
 
 
-def test_cycles_release_images_and_event_loops(fake_net):
+def test_cycles_release_images_and_event_loops(fake_net, monkeypatch):
     gen, writer = FakeGenerator(), FakeWriter()
-    base = _baseline_images()
+    track = _Tracker(monkeypatch)
     runner = vec.CycleRunner()
     try:
         processed = 0
@@ -160,15 +186,15 @@ def test_cycles_release_images_and_event_loops(fake_net):
             processed += res["products_processed"]
             assert res["downloader_stats"]["downloads_total"] > 0
             if c % 10 == 0:
-                assert _alive(Image.Image) == base  # pixel buffers are not retained across cycles
-                assert _alive(asyncio.AbstractEventLoop) <= 1  # one loop for the whole process
+                assert len(track.images) > 0 and track.alive_images() == 0  # no pixels retained across cycles
         assert processed > 0 and writer.centroids == processed
+        assert len(track.loops) == 1  # one event loop for the whole process (was one per cycle, H-218)
     finally:
         runner.close()
 
 
-def test_download_closes_sources_and_thumbnails(fake_net):
-    base = _baseline_images()
+def test_download_closes_sources_and_thumbnails(fake_net, monkeypatch):
+    track = _Tracker(monkeypatch)
 
     async def run():
         async with dl.ImageDownloader(min_image_px=200) as d:
@@ -177,12 +203,10 @@ def test_download_closes_sources_and_thumbnails(fake_net):
 
     res = asyncio.run(run())
     assert [r.reason for r in res] == [None, "too_small_90x90", "parse_error", "http_404"]
-    gc.collect()
-    assert _alive(Image.Image) == base + 1  # only the RGB copy that is returned
+    assert track.alive_images() == 1  # only the RGB copy that is returned (sources and thumbnail freed)
     vec._close_images(res)
     del res
-    gc.collect()
-    assert _alive(Image.Image) == base
+    assert track.alive_images() == 0
 
 
 def test_release_cycle_memory_without_cuda():
