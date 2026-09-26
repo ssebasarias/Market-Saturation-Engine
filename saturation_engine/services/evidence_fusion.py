@@ -267,10 +267,11 @@ def wilson(k: int, n: int, z: float = 1.96) -> tuple[float, float]:
 
 def threshold_at_precision(y, score, target: float = 0.95, min_tp: int = 1) -> float:
     """Menor umbral ``t`` con precisión(score ≥ t) ≥ ``target`` sobre las etiquetas decisivas (máximo recobrado
-    con esa precisión); ``inf`` si ninguno la alcanza con al menos ``min_tp`` positivos."""
+    con esa precisión); ``inf`` si ninguno la alcanza con al menos ``min_tp`` positivos. Un ``score`` de +inf es una
+    aceptación forzada (siempre dentro); NaN = sin puntuación (nunca dentro)."""
     y = np.asarray(y)
     s = np.asarray(score, dtype=np.float64)
-    ok = (y >= 0) & np.isfinite(s)
+    ok = (y >= 0) & ~np.isnan(s)
     y, s = y[ok], s[ok]
     if not len(s):
         return float("inf")
@@ -302,7 +303,7 @@ def reject_threshold_at_fnr(y, score, max_fnr: float = 0.02) -> float:
 def operating_point(y, score, t: float) -> dict:
     y = np.asarray(y)
     s = np.asarray(score, dtype=np.float64)
-    acc = np.nan_to_num(s, nan=-np.inf) >= t
+    acc = np.nan_to_num(s, nan=-np.inf, posinf=np.inf, neginf=-np.inf) >= t
     tp, fp = int((acc & (y == 1)).sum()), int((acc & (y == 0)).sum())
     pos = int((y == 1).sum())
     lo, hi = wilson(tp, tp + fp)
@@ -315,7 +316,7 @@ def pr_curve(y, score) -> list[dict]:
     """Precisión y recobrado en cada umbral distinto (de mayor a menor)."""
     y = np.asarray(y)
     s = np.asarray(score, dtype=np.float64)
-    ok = (y >= 0) & np.isfinite(s)
+    ok = (y >= 0) & ~np.isnan(s)
     y, s = y[ok], s[ok]
     order = np.argsort(-s, kind="stable")
     ys, ss = y[order], s[order]

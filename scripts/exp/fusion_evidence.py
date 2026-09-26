@@ -118,7 +118,8 @@ def add_sources(df: pd.DataFrame, group_map: dict) -> pd.DataFrame:
         r = np.where(inc, r, None).astype(object)
         df[f"band_{name}"] = b
         df[f"reason_{name}"] = r
-    df["rgroup"] = [ef.reason_group(b, r) for b, r in zip(df["band_v2vt"], df["reason_v2vt"])]
+    df["rgroup"] = [ef.reason_group(None if pd.isna(b) else b, None if pd.isna(r) else r)
+                    for b, r in zip(df["band_v2vt"], df["reason_v2vt"])]
     sa = pd.to_numeric(df["supplier_id_a"], errors="coerce")
     sb = pd.to_numeric(df["supplier_id_b"], errors="coerce")
     ia = [None if pd.isna(x) else group_map.get(int(x), int(x)) for x in sa]
@@ -176,13 +177,25 @@ def sample_unlabeled(build: str, n_total: int, cat, group_map: dict, exclude: se
 
 # ── combiners ────────────────────────────────────────────────────────────────
 def ds_sources(df: pd.DataFrame) -> list[list]:
+    """Votes of the latent-class model: rule reason and ps2 bin (identity left out: its weight is not stable
+    across folds, see the ablation)."""
     z = ef.logit(df["p_src"].to_numpy(dtype=np.float64))
     z = np.where(np.isfinite(df["p_src"].to_numpy(dtype=np.float64)), z, np.nan)
-    return [df["rgroup"].tolist(), ef.discretize(z, PS2_BINS), [f"id{x}" for x in df["same_identity"]]]
+    return [df["rgroup"].tolist(), ef.discretize(z, PS2_BINS)]
+
+
+#: rule reasons kept as ACCEPT by the hybrid decisions (measured ≥ 90 % or unmeasured high-signal rules of bands-v2):
+#: everything bands-v2vt accepts except VISUAL_TITLE (72 % measured)
+PRECISE_RULES = ("TITLE_EXACT", "PHASH", "VISUAL_HIGH", "VISUAL_JACCARD", "TEXT_ONLY")
+
+
+def forced_accept(df: pd.DataFrame) -> np.ndarray:
+    return (df["band_v2vt"].to_numpy(dtype=object) == bd.ACCEPT) & df["reason_v2vt"].isin(PRECISE_RULES).to_numpy()
 
 
 def make_models(unl: pd.DataFrame):
-    """name -> (fit(train_df) -> predictor(test_df) -> scores)."""
+    """name -> (fit(train_df) -> predictor(test_df) -> scores). ``híbrido`` = the precise rules of bands-v2 stay
+    ACCEPT (score +inf) and the rest (VISUAL_TITLE and GRAY) is decided by the score."""
     su = ds_sources(unl)
     wu = unl["weight"].to_numpy(dtype=np.float64)
 
@@ -205,13 +218,22 @@ def make_models(unl: pd.DataFrame):
     def scorer_only(tr):
         return lambda te: te["p_src"].to_numpy(dtype=np.float64)
 
+    def hybrid(fit):
+        def fit_h(tr):
+            pred = fit(tr)
+            return lambda te: np.where(forced_accept(te), np.inf, pred(te))
+        return fit_h
+
     return {
         "ps2 solo (p_same)": scorer_only,
-        "LR: regla + ps2 + identidad": lr(),
-        "LR + interacción ps2 × banda": lr(interactions=True),
-        "LR sin identidad": lr(identity=False),
+        "LR: regla + ps2": lr(identity=False),
+        "LR + interacción ps2 × banda": lr(interactions=True, identity=False),
+        "LR + identidad (ablación)": lr(identity=True),
         "Dawid–Skene (1× sin etiqueta)": ds(1.0),
-        "Dawid–Skene (10× sin etiqueta)": ds(10.0),
+        "híbrido: reglas precisas + ps2 (umbral anidado)": hybrid(scorer_only),
+        "híbrido: reglas precisas + LR": hybrid(lr(identity=False)),
+        "híbrido: reglas precisas + LR interacción": hybrid(lr(interactions=True, identity=False)),
+        "híbrido: reglas precisas + Dawid–Skene": hybrid(ds(1.0)),
     }
 
 
@@ -246,7 +268,7 @@ def cross_val(df: pd.DataFrame, folds: np.ndarray, fit, target=0.95, max_fnr=0.0
 
 
 def decide(score, t_acc, t_rej, same_supplier) -> np.ndarray:
-    s = np.nan_to_num(np.asarray(score, dtype=np.float64), nan=-np.inf)
+    s = np.nan_to_num(np.asarray(score, dtype=np.float64), nan=-np.inf, posinf=np.inf, neginf=-np.inf)
     band = np.where(s >= t_acc, bd.ACCEPT, np.where(s < t_rej, bd.REJECT, bd.GRAY)).astype(object)
     band[np.asarray(same_supplier, dtype=bool)] = bd.SAME_SUPPLIER
     return band
@@ -323,7 +345,7 @@ def main() -> int:
             [df["pid_a"].tolist(), df["pid_b"].tolist()])[0][0]
 
     # recomputed rules vs the build's band_initial
-    has_d = df["d_band_initial"].notna().to_numpy()
+    has_d = df["d_band_initial"].notna().to_numpy() & df["in_candidates"].fillna(False).to_numpy(dtype=bool)
     rule_like = has_d & ~df["d_reason"].isin(["HUMAN_SAME", "HUMAN_DIFFERENT", "SCORER_ACCEPT", "SCORER_REJECT",
                                               "JUDGE_SAME", "JUDGE_DIFFERENT"]).to_numpy()
     agree_band = int((df.loc[has_d, "band_v2vt"].to_numpy(dtype=object) == df.loc[has_d, "d_band_initial"].to_numpy(dtype=object)).sum())
@@ -347,20 +369,24 @@ def main() -> int:
         d2 = df.copy()
         d2["p_src"] = p
         for mname, fit in (("solo", lambda tr: (lambda te: te["p_src"].to_numpy(dtype=np.float64))),
-                           ("LR: regla + scorer + identidad", make_models(unl)["LR: regla + ps2 + identidad"])):
+                           ("LR: regla + scorer", make_models(unl)["LR: regla + ps2"]),
+                           ("híbrido: reglas precisas + LR", make_models(unl)["híbrido: reglas precisas + LR"])):
             oof, ta, trj, pf = cross_val(d2, folds, fit)
             key = f"{name} · {mname}"
             results[key] = {"oof": oof, "t_acc": ta, "t_rej": trj, "per_fold": pf}
             say(f"{key}: AUC {ef.auc(y, oof):.4f}")
 
     # final LR model on every label (deployment proposal) + population sample
-    main_name = "LR: regla + ps2 + identidad"
+    main_name = "LR: regla + ps2"
     fin = models[main_name](df)
     oof_main = results[main_name]["oof"]
     t_star = ef.threshold_at_precision(y, oof_main, 0.95)
     t_rej_star = ef.reject_threshold_at_fnr(y, oof_main, 0.02)
-    final_lr = ef.StackedFusion().fit(df["rgroup"].tolist(), df["p_src"].to_numpy(dtype=np.float64), y,
-                                      df["same_identity"].to_numpy(), df["band_v2vt"].to_numpy(dtype=object))
+    final_lr = ef.StackedFusion(use_identity=False).fit(df["rgroup"].tolist(), df["p_src"].to_numpy(dtype=np.float64),
+                                                        y, df["same_identity"].to_numpy(),
+                                                        df["band_v2vt"].to_numpy(dtype=object))
+    hyb_name = "híbrido: reglas precisas + LR"
+    t_hyb = ef.threshold_at_precision(y, results[hyb_name]["oof"], 0.95) if hyb_name in results else float("nan")
     ds_final = ef.dawid_skene(ds_sources(df), y, ds_sources(unl), unl["weight"].to_numpy(dtype=np.float64),
                               unl_total_weight=float((y >= 0).sum()))
     pu = fin(unl)
@@ -375,6 +401,7 @@ def main() -> int:
     w("- Comando: `py scripts/exp/fusion_evidence.py --build " + args.build + f" --sample {args.sample} --out {args.out}"
       + (f" --pairs-csv {args.pairs_csv}" if args.pairs_csv else "")
       + (f" --curves-csv {args.curves_csv}" if args.curves_csv else "")
+      + (f" --json-out {args.json_out}" if args.json_out else "")
       + "".join(f" --extra-scorer {s}" for s in args.extra_scorer) + "`")
     w(f"- Etiquetas: {len(df)} pares ({int((y == 1).sum())} positivos SAME/VARIANT, {int((y == 0).sum())} DIFFERENT, "
       f"{int((y < 0).sum())} UNSURE). Por cola: " + ", ".join(f"`{k}` {v}" for k, v in Counter(origin).most_common())
@@ -383,7 +410,8 @@ def main() -> int:
       + " (oof-600 = `p_ps2-w1` de `scorer-cv-oof.csv`, entrenado sin el par; guardado = `pair_scores` `ps2`, que no "
         "vio b03; sin = el par no está en `candidate_pairs`).")
     w(f"- Reglas `bands-v2vt` recalculadas con el catálogo al corte {CUT}: la banda coincide con `band_initial` de "
-      f"`{args.build}` en {agree_band}/{int(has_d.sum())} pares con decisión; el motivo, en {agree_reason}/{int(rule_like.sum())} "
+      f"`{args.build}` en {agree_band}/{int(has_d.sum())} pares con decisión y señales (los etiquetados que la recuperación "
+      f"no produjo entran en el build con señales nulas y no tienen banda de reglas); el motivo, en {agree_reason}/{int(rule_like.sum())} "
       "de los que conservan motivo de regla.")
     w(f"- Juez: {jl} veredictos de `pair_judgments` sobre los 900 pares etiquetados → la fuente «juez» **no puede "
       f"medirse** y no entra en los combinadores; en la muestra sin etiqueta hay {unl.attrs['n_judged']} pares juzgados.")
@@ -434,6 +462,18 @@ def main() -> int:
             rows.append([name, sname, ef.auc(y[m], r["oof"][m]), t, f"{op['tp']}/{op['tp'] + op['fp']}",
                          op["recall"]])
     table(["combinador", "subconjunto", "AUC", "umbral (oráculo)", "TP / ACCEPT", "recobrado"], rows)
+    base_wi = outcome(y[subsets["winners + intra"]], base["bands-v2vt + ps2 (vigente)"][subsets["winners + intra"]])
+    target_b = base_wi["prec_ok"]
+    w(f"Con la **precisión de la base** en `winners + intra` ({target_b:.3f}), recobrado del oráculo de cada combinador "
+      f"(base: {base_wi['recall']:.3f}):")
+    w()
+    rows = []
+    for name, r in results.items():
+        m = subsets["winners + intra"]
+        t = ef.threshold_at_precision(y[m], r["oof"][m], target_b - 1e-9)
+        op = ef.operating_point(y[m], r["oof"][m], t)
+        rows.append([name, t, f"{op['tp']}/{op['tp'] + op['fp']}", op["recall"]])
+    table(["combinador", "umbral", "TP / ACCEPT", "recobrado"], rows)
 
     w("## 4. Umbral único elegido de forma anidada (criterio de éxito)")
     w()
@@ -488,6 +528,7 @@ def main() -> int:
     op = ef.operating_point(y, oof_main, t_star)
     w(f"- Umbral de ACCEPT con precisión ≥ 95 % sobre el OOF de las 900: **P ≥ {t_star:.3f}** "
       f"({op['tp']}/{op['tp'] + op['fp']}, recobrado {op['recall']:.3f}); REJECT (FNR ≤ 2 %): **P < {t_rej_star:.4f}**.")
+    w(f"- Híbrido (reglas precisas de bands-v2 + LR): umbral con precisión ≥ 95 % sobre su OOF: **P ≥ {t_hyb:.3f}**.")
     w(f"- Dawid–Skene final: prior poblacional P(mismo) = {ds_final.prior:.4f} ({ds_final.iterations} iteraciones).")
     w()
 
@@ -497,13 +538,23 @@ def main() -> int:
     wu = unl["weight"].to_numpy(dtype=np.float64)
     cur = unl["d_band"].to_numpy(dtype=object)
     fused = decide(pu, t_star, t_rej_star, same_u)
+    fused_h = decide(np.where(forced_accept(unl), np.inf, pu), t_hyb, t_rej_star, same_u)
     rows = []
     for b_cur in (bd.ACCEPT, bd.GRAY, bd.REJECT):
         mc = cur == b_cur
+        ps2u = np.nan_to_num(unl["p_src"].to_numpy(dtype=np.float64), nan=0.0)
         rows.append([b_cur, int(wu[mc].sum())] + [int(wu[mc & (fused == b)].sum()) for b in (bd.ACCEPT, bd.GRAY, bd.REJECT)]
-                    + [float((wu[mc] * pu[mc]).sum())])
+                    + [float((wu[mc] * pu[mc]).sum()), float((wu[mc] * ps2u[mc]).sum()),
+                       float((wu[mc] * unl["p_ds"].to_numpy(dtype=np.float64)[mc]).sum())])
     table(["banda final en el build", "pares (estimados)", "→ ACCEPT fusión", "→ GRAY fusión", "→ REJECT fusión",
-           "Σ P(mismo) (duplicados esperados)"], rows)
+           "Σ P LR (duplicados esperados)", "Σ p_same ps2", "Σ P Dawid–Skene"], rows)
+    rows = []
+    for b_cur in (bd.ACCEPT, bd.GRAY, bd.REJECT):
+        mc = cur == b_cur
+        rows.append([b_cur, int(wu[mc].sum())] + [int(wu[mc & (fused_h == b)].sum()) for b in (bd.ACCEPT, bd.GRAY, bd.REJECT)])
+    w(f"Híbrido (reglas precisas + LR ≥ {t_hyb:.3f}):")
+    w()
+    table(["banda final en el build", "pares (estimados)", "→ ACCEPT híbrido", "→ GRAY híbrido", "→ REJECT híbrido"], rows)
     rows = []
     for g, sub in unl.groupby("rgroup"):
         ww = sub["weight"].to_numpy(dtype=np.float64)
@@ -538,7 +589,8 @@ def main() -> int:
         pd.DataFrame(recs).to_csv(args.curves_csv, index=False)
     if args.json_out:
         Path(args.json_out).write_text(json.dumps({
-            "t_star": t_star, "t_rej_star": t_rej_star, "coefficients": co, "ds_prior": ds_final.prior,
+            "t_star": t_star, "t_rej_star": t_rej_star, "t_hybrid": t_hyb, "coefficients": co,
+            "ds_prior": ds_final.prior,
             "auc": {k: ef.auc(y, r["oof"]) for k, r in results.items()},
             "nested": {k: {s: outcome(y[m_], decisions[k][m_]) for s, m_ in subsets.items()} for k in decisions},
         }, ensure_ascii=False, indent=1, default=str), encoding="utf-8")

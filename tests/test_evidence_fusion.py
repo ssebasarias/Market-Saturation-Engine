@@ -31,6 +31,20 @@ def test_threshold_at_precision_takes_the_largest_recall():
     assert ef.threshold_at_precision(np.array([1, 0, 1]), np.array([0.5, 0.5, 0.9]), 0.9) == 0.9
 
 
+def test_forced_accepts_are_always_inside():
+    # two forced ACCEPTs (+inf, one wrong), then scores
+    y = np.array([1, 0, 1, 1, 0, 1])
+    s = np.array([np.inf, np.inf, 0.9, 0.8, 0.7, np.nan])
+    t = ef.threshold_at_precision(y, s, 0.75)
+    assert t == 0.8  # (1 + 2) / 4 = 0.75
+    op = ef.operating_point(y, s, t)
+    assert (op["tp"], op["fp"]) == (3, 1)
+    # only the forced ones reach the target: the threshold is +inf and they are still accepted
+    t2 = ef.threshold_at_precision(np.array([1, 1, 0, 0]), np.array([np.inf, np.inf, 0.9, 0.8]), 0.95)
+    assert t2 == math.inf and ef.operating_point(np.array([1, 1, 0, 0]), np.array([np.inf, np.inf, 0.9, 0.8]), t2)["tp"] == 2
+    assert len(ef.pr_curve(y, s)) == 4  # the NaN is out, the forced ones in
+
+
 def test_reject_threshold_at_fnr():
     y = np.array([1] * 10 + [0] * 5)
     s = np.r_[np.linspace(0.1, 1.0, 10), np.zeros(5)]
