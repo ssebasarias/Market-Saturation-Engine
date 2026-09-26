@@ -57,7 +57,8 @@ estaban en D-012 (H-145).
 | agente-ranking (compuerta de valor `ranking-v2`, `is_deliverable`/`rank_v2`, exportación para el tester) † | H-260…H-269 | D-230…D-239 | [winners-v2.md §12](../winners-v2.md), [evidencia](../evidencia/2026-09-25-ranking-v2.md) |
 | agente-refresco (refresco del pipeline sobre el catálogo ampliado: pares, `ps2`, build `cv2.5`, ganadores, publicación) † | H-270…H-279 | D-240…D-249 | [evidencia](../evidencia/2026-09-25-refresco-cv2.5.md) |
 | agente-investigacion † (revisión bibliográfica 05: pasos entre el clasificador y el clusterizador) | H-280…H-289 | D-250…D-259 | [research 05](../research/05-revision-bibliografica-2026-09-25.md) |
-| **libres** | **H-155…H-159, H-177…H-179, H-290 en adelante** | **D-090…D-099, D-135…D-139, D-166…D-169, D-260 en adelante** | — |
+| agente-arquitectura † (auditoría 2 del pipeline con datos de `cv2.5`: flujo del dato, vecino visual frente a mismo producto, pasos faltantes y plan de experimentos; rama `docs/auditoria-pipeline-2`) | H-310…H-319 | D-280…D-289 | [evidencia](../evidencia/2026-09-25-auditoria-pipeline-2.md) |
+| **libres** | **H-155…H-159, H-177…H-179, H-290…H-309, H-320 en adelante** | **D-090…D-099, D-135…D-139, D-166…D-169, D-260…D-279, D-290 en adelante** | — |
 
 Una sesión nueva pide un rango libre al orquestador (o al dueño) y lo anota en esta tabla **antes** de escribir
 el primer ID. Si dos entradas comparten ID por error (ya pasó con H-003, ver H-146), no se renumera la antigua: se
