@@ -316,18 +316,12 @@ def attach_context(pt: PairTable, pids: np.ndarray, titles: np.ndarray, title_co
     for r in np.flatnonzero(known):
         conflict[r] = codes_conflict(codes(int(na[r])), codes(int(nb[r])))
     pt.model_conflict = conflict
-    # bands-v3: pack / quantity words in either raw title (D-330)
-    pack_cache: dict[int, bool] = {}
-
-    def pack(k: int) -> bool:
-        if k not in pack_cache:
-            pack_cache[k] = pack_signal(titles[k])
-        return pack_cache[k]
-
-    packs = np.zeros(n, dtype=bool)
-    for r in np.flatnonzero(known):
-        packs[r] = pack(int(na[r])) or pack(int(nb[r]))
-    pt.pack_signal = packs
+    # bands-v3: pack / quantity words in either raw title (D-330); one regex pass per catalog listing, not per pair
+    if len(pids):
+        node_pack = np.array([pack_signal(tt) for tt in titles], dtype=bool)
+        pt.pack_signal = known & (node_pack[ca] | node_pack[cb])
+    else:
+        pt.pack_signal = np.zeros(n, dtype=bool)
     if placeholder_image is not None:
         ph = np.asarray(placeholder_image, dtype=bool)
         either = (ph[ca] | ph[cb]) if len(pids) else np.zeros(n, dtype=bool)
