@@ -1,0 +1,51 @@
+pair_id,pid_a,pid_b,label,confidence,reason
+1685109-1944869,1685109,1944869,VARIANT,baja,misma marca de gomitas borojó y chontaduro; B es la línea Gold frasco dorado 60 und (180 g) vs 30 und
+1685109-1944966,1685109,1944966,VARIANT,baja,misma marca de gomitas borojó y chontaduro; B es la línea Gold frasco dorado 60 und (180 g) vs 30 und
+1685109-2011424,1685109,2011424,VARIANT,media,mismo frasco negro 90 g misma marca; A con borojó y chontaduro vs B sabor tradicional
+1685109-1876926,1685109,1876926,DIFFERENT,alta,A gomitas masticables; B shilajit en pasta frasco ancho con arándano guaraná y noni
+1684374-1944869,1684374,1944869,VARIANT,baja,misma marca de gomitas borojó y chontaduro; B es la línea Gold frasco dorado 60 und (180 g) vs 30 und
+1684374-1944966,1684374,1944966,VARIANT,baja,misma marca de gomitas borojó y chontaduro; B es la línea Gold frasco dorado 60 und (180 g) vs 30 und
+1685109-2142658,1685109,2142658,SAME,media,mismo frasco negro 90 g gomitas borojó y chontaduro; B solo añade infografía y dice premios
+1685109-1686512,1685109,1686512,DIFFERENT,alta,A gomitas 90 g; B combo de shilajit Gold en pasta con obsequios
+1882606-1904458,1882606,1904458,DIFFERENT,alta,mismo shilajit ashwagandha pero combos distintos: A con serum +E y B con proteína vegana
+1884964-1904458,1884964,1904458,DIFFERENT,alta,mismo shilajit ashwagandha pero combos distintos: A con serum +E y B con proteína vegana
+1885368-1904458,1885368,1904458,DIFFERENT,alta,mismo shilajit ashwagandha pero combos distintos: A con serum +E y B con proteína vegana
+1904458-1904478,1904458,1904478,DIFFERENT,alta,A frasco shilajit ashwagandha; B frasco Lions Mane + ashwagandha; ambos con proteína vegana
+1884843-1904638,1884843,1904638,DIFFERENT,alta,mismo shilajit ashwagandha pero combos distintos: A con serum +E y B con proteína vegana
+1884964-1904638,1884964,1904638,DIFFERENT,alta,mismo shilajit ashwagandha pero combos distintos: A con serum +E y B con proteína vegana
+1885368-1904638,1885368,1904638,DIFFERENT,alta,mismo shilajit ashwagandha pero combos distintos: A con serum +E y B con proteína vegana
+1904437-1904638,1904437,1904638,DIFFERENT,alta,A foto Lions Mane + creatina (título dice vegan); B shilajit ashwagandha + proteína vegana
+1901834-1904458,1901834,1904458,DIFFERENT,alta,A combo x2 frascos + 2 magnesio; B un frasco + proteína vegana
+1882606-1904456,1882606,1904456,DIFFERENT,alta,mismo shilajit ashwagandha pero combos distintos: A con serum +E y B con creatina protein
+1884964-1904456,1884964,1904456,DIFFERENT,alta,mismo shilajit ashwagandha pero combos distintos: A con serum +E y B con creatina protein
+1885368-1904456,1885368,1904456,DIFFERENT,alta,mismo shilajit ashwagandha pero combos distintos: A con serum +E y B con creatina protein
+1904456-1904478,1904456,1904478,DIFFERENT,alta,A shilajit ashwagandha + creatina; B frasco Lions Mane + proteína vegana
+1901834-1904638,1901834,1904638,DIFFERENT,alta,A combo x2 frascos + 2 magnesio; B un frasco + proteína vegana
+1901834-1904456,1901834,1904456,DIFFERENT,alta,A combo x2 frascos + 2 magnesio; B un frasco + creatina protein
+1904458-1966170,1904458,1966170,DIFFERENT,alta,A shilajit ashwagandha + proteína vegana; B combo con shilajit Gold en pasta y obsequios
+1904638-1966170,1904638,1966170,DIFFERENT,alta,A shilajit ashwagandha + proteína vegana; B combo con shilajit Gold en pasta y obsequios
+1904456-1966170,1904456,1966170,DIFFERENT,alta,A shilajit ashwagandha + creatina; B combo con shilajit Gold en pasta y obsequios
+1904456-1904481,1904456,1904481,DIFFERENT,alta,ambos traen creatina pero A con shilajit ashwagandha y B con magnesio triple complex
+1926626-1926630,1926626,1926630,SAME,alta,mismo tarro IQ Biology biotina 30000 mcg; mismo render con distinto fondo
+1926626-2088401,1926626,2088401,SAME,alta,mismo tarro IQ Biology biotina 30000 mcg; misma foto
+981596-1848965,981596,1848965,DIFFERENT,media,ambas tintas en forma de paleta pero A Magic con tapa de orejas y B Romantic con palito
+1026844-1616448,1026844,1616448,DIFFERENT,media,A tangas estampadas con broches laterales; B tangas negras lisas de tiras finas (título privadoo)
+1900022-1900055,1900022,1900055,DIFFERENT,media,mismo frasco URO 60 gomitas; B es combo con obsequio (sobres en la foto) vs frasco solo
+1900022-1900071,1900022,1900071,DIFFERENT,media,mismo frasco URO 60 gomitas; B es combo con obsequio (sobres en la foto) vs frasco solo
+1840279-1945272,1840279,1945272,DIFFERENT,alta,A combo Nitric Oxide + Nitroxs; B solo frasco Nitroxs x60
+1840279-1945273,1840279,1945273,DIFFERENT,alta,A combo Nitric Oxide + Nitroxs; B solo frasco Nitroxs x60
+1825468-2009666,1825468,2009666,DIFFERENT,alta,A frasco líquido dilatador Exxtreme 20 ml; B plug anal metálico con joya
+1825452-2009666,1825452,2009666,DIFFERENT,alta,A frasco spray dilatador Exxtreme 60 ml; B plug anal metálico con joya
+921701-1944716,921701,1944716,SAME,media,cable UTP cat6 azul de 10 m con RJ45; producto genérico con la misma especificación
+2224281-2234073,2224281,2234073,DIFFERENT,alta,A Euforia lubricante en crema blister; B crema Anal Eze rosada otra marca
+783442-1926390,783442,1926390,DIFFERENT,alta,A pinza plástica negra 4 pulgadas; B abrazadera metálica de resorte 6 pulgadas
+13345-954180,13345,954180,DIFFERENT,alta,A sobres Like Supernail de piedritas de un color x3; B sobres morados con dijes mixtos para uñas
+13346-954180,13346,954180,DIFFERENT,alta,A display de sobres Like Supernail de piedras blancas; B sobres morados con dijes mixtos
+1884946-1904437,1884946,1904437,DIFFERENT,alta,mismo Lions Mane ashwagandha pero combos distintos: A con serum +E y B con creatina
+1884946-1904478,1884946,1904478,DIFFERENT,alta,mismo Lions Mane ashwagandha pero combos distintos: A con serum +E y B con proteína vegana
+1722665-1904478,1722665,1904478,DIFFERENT,alta,mismo Lions Mane ashwagandha pero combos distintos: A con magnesio y B con proteína vegana
+1877692-1904437,1877692,1904437,DIFFERENT,alta,mismo Lions Mane ashwagandha pero combos distintos: A con magnesio y B con creatina
+1904437-1904481,1904437,1904481,DIFFERENT,alta,ambos con creatina pero A con Lions Mane ashwagandha y B con magnesio triple complex
+579556-644300,579556,644300,DIFFERENT,alta,A gafas ovaladas envolventes; B gafas blancas angulares estilo Y2K; otro diseño
+1847130-1862984,1847130,1862984,DIFFERENT,media,misma marca Satoomi pero A resina negra 500 mg y B Gold energy complex 600 mg
+1847126-1862945,1847126,1862945,DIFFERENT,media,misma marca Satoomi pero A Gold 600 mg frasco dorado y B resina negra 500 mg
