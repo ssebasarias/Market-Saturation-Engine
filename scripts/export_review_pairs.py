@@ -138,8 +138,10 @@ def main(argv=None) -> int:
     batch_dir = out_dir / args.batch_id
     cache_dir = (args.cache_dir if args.cache_dir.is_absolute() else Path.cwd() / args.cache_dir).resolve()
     skip_exported = set() if args.no_skip_exported else cl.exported_pair_keys(out_dir, exclude_batch=args.batch_id)
-    say(f"build {build}; colas {args.queue_list} × {args.per_queue}; excluye etiquetas {list(args.excluded)}; "
-        f"pares de otros lotes excluidos: {len(skip_exported)}")
+    verif_note = (f" (verif: top {args.verif.top}, ≤ {args.verif.per_candidate} por candidato, ≤ {args.verif.total})"
+                  if "verif" in args.queue_list else "")
+    say(f"build {build}; colas {args.queue_list} × {args.per_queue}{verif_note}; excluye etiquetas "
+        f"{list(args.excluded)}; pares de otros lotes excluidos: {len(skip_exported)}")
 
     ot = OptionalTables()
     skip = sorted(skip_exported)
