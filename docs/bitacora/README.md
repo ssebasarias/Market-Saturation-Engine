@@ -61,6 +61,7 @@ estaban en D-012 (H-145).
 | agente-arquitectura † (auditoría 2 del pipeline con `cv2.5`, pasos faltantes; rama `docs/auditoria-pipeline-2`) | H-310…H-319 | D-280…D-289 | [evidencia](../evidencia/2026-09-25-auditoria-pipeline-2.md) |
 | agente-ingenieria † (enriquecimiento dentro de los pares, informes con el scorer del build, fuga del vectorizador; rama `fix/refresco-2`) | H-320…H-329 | D-290…D-299 | [evidencia](../evidencia/2026-09-26-ingenieria-refresco-2.md) |
 | agente-ps3 † (scorer `ps3` con 900 etiquetas, umbrales `psb-v3`) | H-330…H-339 | D-300…D-309 | [evidencia](../evidencia/2026-09-26-scorer-ps3.md) |
+| agente-bandas † (`bands-v3`: `PRICE_GAP` con paquetes y fotos marcador; compuerta `sin_foto` de `ranking-v2m`; rama `feat/bands-v3`) | H-360…H-369 | D-330…D-339 | [evidencia](../evidencia/2026-09-26-bands-v3.md) |
 | **libres** | **H-155…H-159, H-177…H-179, H-340 en adelante** | **D-090…D-099, D-135…D-139, D-166…D-169, D-310 en adelante** | — |
 
 Una sesión nueva pide un rango libre al orquestador (o al dueño) y lo anota en esta tabla **antes** de escribir
