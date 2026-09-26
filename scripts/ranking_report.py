@@ -26,9 +26,9 @@ import subprocess
 import sys
 import time
 from collections import Counter
-from dataclasses import dataclass
 from datetime import datetime
 from pathlib import Path
+from typing import NamedTuple
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
@@ -134,9 +134,9 @@ def catalogue_reference() -> dict:
 RANKING_CHOICES = (rk.RANKING_V1, rk.RANKING_V2, rk.RANKING_V2M)
 
 
-@dataclass(frozen=True)
-class RankingChoice:
-    """Which gate the report computes and why (H-375)."""
+class RankingChoice(NamedTuple):
+    """Which gate the report computes and why (H-375). A NamedTuple, not a dataclass: the tests load this script with
+    ``spec_from_file_location`` and a dataclass needs its module in ``sys.modules``."""
 
     requested: str          # --ranking, or the registered one, or ranking-v1 when the build has none
     gate: str               # the config actually computed (ranking-v1 has no gate → ranking-v2 as the reference)
