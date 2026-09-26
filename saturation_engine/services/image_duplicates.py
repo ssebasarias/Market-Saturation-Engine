@@ -504,12 +504,183 @@ def free_positive_pairs(max_hamming: int = DEFAULT_MAX_HAMMING, **kwargs) -> lis
     return find_cross_supplier_duplicates(max_hamming, **kwargs)
 
 
-# ─────────────────── placeholder main images (review queue, H-152) ───────────────────
+# ─────────────────── placeholder main images (review queue H-152, bands-v3 / ranking D-331…D-333) ───────────────────
 
 #: Dropi's "private listing" banner is uploaded as ``…PRIVADO.png`` (H-152).
 PLACEHOLDER_URL_SUFFIX = "privado.png"
+#: Known placeholder files, by the words of the uploaded file name (H-317, D-331). Dropi keeps the name the supplier
+#: uploaded ("…/1756841433PRIVADO.png", "…/1759852000Imagen-no-disponible.png", "…/1702941612Shopify-Logo.png"): in the
+#: active catalogue of 2026-09-25, 374 main photos are named "…privado…" (banner of a private listing; 140 of them
+#: exactly ``PRIVADO.png``), ~540 "…logo…" (a shop logo instead of the product), 22 "…shopify…" and 24 "…no
+#: disponible…" (docs/evidencia/2026-09-26-bands-v3.md §2). The words are matched on the file name only (not the
+#: host), lower case, without accents, with every non-alphanumeric run turned into a space ("senal_privado_en" and
+#: "img privado (2)" match; "catalogo", "disponibles" do not).
+PLACEHOLDER_FILENAME_RE = re.compile(
+    r"\b(?:privad[oa]s?|logo\w*|shopify|no ?disponible|sin ?imagen|no ?image|placeholder|image not found)\b"
+)
+#: pHash (hex, ``image_hashes.phash``) of known placeholder pictures on main photos (H-317, D-331), checked by eye:
+#: the "PRODUCTO PRIVADO · Mercado Corato" banners (two files, 4 + 2 listings, fewer than ``GENERIC_MIN_PRODUCTS``
+#: and with coherent titles, so the shared-hash rule misses them) and the red "IMAGEN NO DISPONIBLE" circle (9
+#: listings, also uploaded as "no disponible.png").
+KNOWN_PLACEHOLDER_PHASHES: frozenset[str] = frozenset({
+    "bb06c1ec1c1b4df1",  # PRODUCTO PRIVADO · Mercado Corato (candado), 1914424, 1875112, 2147293…
+    "bac7c1cc3c1acf30",  # PRODUCTO PRIVADO · Mercado Corato (escudo), 1763028…
+    "ae98fd673091c21e",  # IMAGEN NO DISPONIBLE (círculo rojo), 1817367, 2093755…
+})
 #: A main image under 3 KB is an icon or a blank frame, not a product photo.
 PLACEHOLDER_MAX_BYTES = 3000
+#: The title coherence of a very large pHash family is computed on a deterministic sample of this many products
+#: (``title_coherence`` enumerates every title pair: a hub shared by thousands of listings would not fit in memory).
+PLACEHOLDER_COHERENCE_SAMPLE = 200
+
+#: Why a main image is a placeholder (value of :func:`placeholder_main_images`).
+PH_URL = "url"  # file name of a placeholder (PRIVADO.png, Imagen-no-disponible, a logo…)
+PH_SMALL = "archivo_pequeno"  # file under PLACEHOLDER_MAX_BYTES
+PH_KNOWN_HASH = "hash_conocido"  # pHash in KNOWN_PLACEHOLDER_PHASHES
+PH_SHARED = "hash_compartido"  # exact pHash shared by >= min_products products with incoherent titles
+
+
+def placeholder_filename(url: str | None) -> str:
+    """The words of the file name of an image URL: URL-decoded, lower case, no accents, the numeric upload prefix
+    of Dropi dropped and every non-alphanumeric run turned into a space ("…/1756841433Producto%20privado.png" ->
+    "producto privado png"). Pure."""
+    from urllib.parse import unquote
+
+    name = unquote((url or "").strip().rsplit("/", 1)[-1].split("?", 1)[0]).lower()
+    name = unicodedata.normalize("NFKD", name)
+    name = "".join(c for c in name if not unicodedata.combining(c))
+    name = re.sub(r"^\d+", "", name)
+    return re.sub(r"[^a-z0-9]+", " ", name).strip()
+
+
+def is_placeholder_url(url: str | None) -> bool:
+    """The image file name says it is not a product photo (``PLACEHOLDER_FILENAME_RE``: PRIVADO.png, "producto
+    privado", "Imagen-no-disponible", a logo, the Shopify logo). Pure."""
+    if (url or "").strip().lower().endswith(PLACEHOLDER_URL_SUFFIX):  # the H-152 rule, kept as is
+        return True
+    name = placeholder_filename(url)
+    return bool(name) and PLACEHOLDER_FILENAME_RE.search(name) is not None
+
+
+def _family_coherence(titles: Mapping[int, str], sample: int = PLACEHOLDER_COHERENCE_SAMPLE) -> float:
+    pids = sorted(titles)
+    if len(pids) > sample:
+        pids = sorted(random.Random(0).sample(pids, sample))
+    return title_coherence([titles[p] or "" for p in pids])
+
+
+def classify_main_images(
+    mains: Iterable[tuple],
+    shared_titles: Mapping[str, Mapping[int, str]],
+    *,
+    min_products: int = GENERIC_MIN_PRODUCTS,
+    max_title_coherence: float = GENERIC_MAX_TITLE_COHERENCE,
+    max_bytes: int = PLACEHOLDER_MAX_BYTES,
+    known_hashes: Iterable[str] = KNOWN_PLACEHOLDER_PHASHES,
+) -> dict[int, str]:
+    """``{product_id: reason}`` of the products whose main image is a placeholder. Pure (the SQL is in
+    :func:`placeholder_main_images`).
+
+    ``mains``: ``(product_id, url_image_s3, main_image_url, phash_hex, nbytes)`` per product (the main image is the
+    first ``product_images`` row by ``is_main DESC, position``; any of the last three may be None).
+    ``shared_titles``: ``{phash: {product_id: title}}`` for the pHashes of those main images; a pHash counts as a
+    placeholder when it has ``min_products`` or more products whose titles are incoherent (``title_coherence`` below
+    ``max_title_coherence``), the rule of :func:`find_generic_images` on exact matches. Reasons are checked in the
+    order URL, small file, known pHash, shared pHash (the first one wins).
+    """
+    known = {str(h).lower() for h in known_hashes}
+    generic_hash: dict[str, bool] = {}
+    out: dict[int, str] = {}
+    for pid, url_s3, url, phash, nbytes in mains:
+        pid = int(pid)
+        if is_placeholder_url(url_s3) or is_placeholder_url(url):
+            out[pid] = PH_URL
+        elif nbytes is not None and int(nbytes) < max_bytes:
+            out[pid] = PH_SMALL
+        elif phash and str(phash).lower() in known:
+            out[pid] = PH_KNOWN_HASH
+        elif phash:
+            if phash not in generic_hash:
+                titles = shared_titles.get(phash) or {}
+                generic_hash[phash] = (len(titles) >= min_products
+                                       and _family_coherence(titles) < max_title_coherence)
+            if generic_hash[phash]:
+                out[pid] = PH_SHARED
+    return out
+
+
+def placeholder_main_images(
+    product_ids: Iterable[int],
+    *,
+    min_products: int = GENERIC_MIN_PRODUCTS,
+    max_title_coherence: float = GENERIC_MAX_TITLE_COHERENCE,
+    max_bytes: int = PLACEHOLDER_MAX_BYTES,
+    chunk: int = 20000,
+) -> dict[int, str]:
+    """``{product_id: reason}`` for the subset of ``product_ids`` whose **main** photo is a placeholder (reasons
+    ``PH_*``; rule in :func:`classify_main_images`). Read-only; works for a request (a few ids) and for the whole
+    catalogue (bands-v3, ranking gate): three queries per ``chunk`` of ids, index-backed, only *exact* pHash matches
+    (Hamming 0), which is how Dropi's banners are reused (the same file uploaded again).
+
+    Returns an empty dict when ``image_hashes`` / ``product_images`` are missing (a product with only
+    ``url_image_s3`` is still checked by URL).
+    """
+    from django.db import connection
+
+    ids = sorted({int(p) for p in product_ids})
+    if not ids:
+        return {}
+    out: dict[int, str] = {}
+    with connection.cursor() as cur:
+        cur.execute("SELECT to_regclass('image_hashes') IS NOT NULL AND to_regclass('product_images') IS NOT NULL")
+        if not cur.fetchone()[0]:
+            return {}
+        for k in range(0, len(ids), chunk):
+            part = ids[k:k + chunk]
+            cur.execute(
+                """
+                SELECT p.product_id, p.url_image_s3, mi.url, mi.phash, mi.bytes
+                FROM products p
+                LEFT JOIN LATERAL (
+                    SELECT pi.url, ih.phash, ih.bytes
+                    FROM product_images pi
+                    LEFT JOIN image_hashes ih ON ih.image_id = pi.id AND ih.status = 'OK'
+                    WHERE pi.product_id = p.product_id
+                    ORDER BY pi.is_main DESC, pi.position
+                    LIMIT 1
+                ) mi ON TRUE
+                WHERE p.product_id = ANY(%s)
+                """,
+                [part],
+            )
+            mains = cur.fetchall()
+            hashes = sorted({r[3] for r in mains if r[3]})
+            shared: dict[str, dict[int, str]] = {}
+            if hashes:
+                # only the pHashes with enough products need their titles
+                cur.execute(
+                    """
+                    SELECT phash FROM image_hashes
+                    WHERE status = 'OK' AND phash = ANY(%s)
+                    GROUP BY phash HAVING COUNT(DISTINCT product_id) >= %s
+                    """,
+                    [hashes, int(min_products)],
+                )
+                big = sorted(r[0] for r in cur.fetchall())
+                if big:
+                    cur.execute(
+                        """
+                        SELECT ih.phash, ih.product_id, p.title
+                        FROM image_hashes ih JOIN products p ON p.product_id = ih.product_id
+                        WHERE ih.status = 'OK' AND ih.phash = ANY(%s)
+                        """,
+                        [big],
+                    )
+                    for phash, pid, title in cur.fetchall():
+                        shared.setdefault(phash, {})[int(pid)] = title or ""
+            out.update(classify_main_images(mains, shared, min_products=min_products,
+                                            max_title_coherence=max_title_coherence, max_bytes=max_bytes))
+    return out
 
 
 def generic_main_image_products(
@@ -519,72 +690,19 @@ def generic_main_image_products(
     max_title_coherence: float = GENERIC_MAX_TITLE_COHERENCE,
     max_bytes: int = PLACEHOLDER_MAX_BYTES,
 ) -> set[int]:
-    """The subset of ``product_ids`` whose **main** photo is generic or a placeholder.
+    """The subset of ``product_ids`` whose **main** photo is generic or a placeholder (review queue, H-152).
 
-    A cheap, index-backed variant of :func:`find_generic_images` for request
-    time (two queries for the given products, no pass over every hash): only
-    *exact* pHash matches (Hamming 0) are grouped, which is how Dropi's banners
-    are reused (the same file uploaded again). A main image counts as generic when
+    A main image counts as generic when (:func:`classify_main_images`)
 
-    * its pHash is shared by ``min_products`` or more products whose titles are
-      incoherent (:func:`title_coherence` below ``max_title_coherence``), the
-      same rule as :func:`find_generic_images`;
-    * the file is smaller than ``max_bytes``; or
-    * its URL ends in ``PRIVADO.png`` (``products.url_image_s3`` or the first
-      ``product_images`` row).
+    * its file name says it is not a product photo (``…PRIVADO.png``, "Imagen-no-disponible", a logo:
+      ``PLACEHOLDER_FILENAME_RE``);
+    * the file is smaller than ``max_bytes``;
+    * its pHash is a known placeholder (``KNOWN_PLACEHOLDER_PHASHES``); or
+    * its pHash is shared by ``min_products`` or more products whose titles are incoherent
+      (:func:`title_coherence` below ``max_title_coherence``), the same rule as :func:`find_generic_images`.
 
     The main photo is ``product_images`` ordered by ``is_main DESC, position``.
     Returns an empty set when ``image_hashes`` / ``product_images`` are missing.
     """
-    from django.db import connection
-
-    ids = sorted({int(p) for p in product_ids})
-    if not ids:
-        return set()
-    with connection.cursor() as cur:
-        cur.execute("SELECT to_regclass('image_hashes') IS NOT NULL AND to_regclass('product_images') IS NOT NULL")
-        if not cur.fetchone()[0]:
-            return set()
-        cur.execute(
-            """
-            SELECT p.product_id, p.url_image_s3, mi.url, mi.phash, mi.bytes
-            FROM products p
-            LEFT JOIN LATERAL (
-                SELECT pi.url, ih.phash, ih.bytes
-                FROM product_images pi
-                LEFT JOIN image_hashes ih ON ih.image_id = pi.id AND ih.status = 'OK'
-                WHERE pi.product_id = p.product_id
-                ORDER BY pi.is_main DESC, pi.position
-                LIMIT 1
-            ) mi ON TRUE
-            WHERE p.product_id = ANY(%s)
-            """,
-            [ids],
-        )
-        main = cur.fetchall()
-        out: set[int] = set()
-        by_hash: dict[str, list[int]] = {}
-        for pid, url_s3, url, phash, nbytes in main:
-            urls = ((url_s3 or "").strip().lower(), (url or "").strip().lower())
-            if any(u.endswith(PLACEHOLDER_URL_SUFFIX) for u in urls) or (nbytes is not None and nbytes < max_bytes):
-                out.add(int(pid))
-            elif phash:
-                by_hash.setdefault(phash, []).append(int(pid))
-        if by_hash:
-            cur.execute(
-                """
-                SELECT ih.phash, ih.product_id, p.title
-                FROM image_hashes ih JOIN products p ON p.product_id = ih.product_id
-                WHERE ih.status = 'OK' AND ih.phash = ANY(%s)
-                """,
-                [sorted(by_hash)],
-            )
-            groups: dict[str, dict[int, str]] = {}
-            for phash, pid, title in cur.fetchall():
-                groups.setdefault(phash, {})[int(pid)] = title or ""
-            for phash, titles in groups.items():
-                if len(titles) >= min_products and (
-                    title_coherence([titles[p] for p in sorted(titles)]) < max_title_coherence
-                ):
-                    out.update(by_hash.get(phash, []))
-    return out
+    return set(placeholder_main_images(product_ids, min_products=min_products,
+                                       max_title_coherence=max_title_coherence, max_bytes=max_bytes))
