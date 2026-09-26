@@ -174,6 +174,13 @@ El orquestador añade una fila por lote (comandos exactos en [etiquetas-claude.m
 - Lo que dicen los anotadores: los DIFFERENT de `VISUAL_TITLE` son casi siempre «misma familia, otro modelo» (lámparas solares, intercomunicadores, cámaras, reflector 500 W frente a 200 W, combo frente a componente); los SAME de `PRICE_GAP` son el mismo artículo con un precio absurdo en un lado (bolso antirrobo a 569k frente a 32k–40k; zapatero a 208k); 15 UNSURE son marcadores «PRODUCTO PRIVADO» en las dos fotos (H-392). Datos de contacto de negocio (WhatsApp) en varias descripciones; ningún par con el mismo `supplier_id` en los dos lados; cinco nombres comerciales con dos `supplier_id`.
 - Informe completo: [precision-reglas-cv2.7-b06.md](etiquetas-claude/precision-reglas-cv2.7-b06.md).
 
+### Lote `b07` (cola `rule:VISUAL_HIGH`; 2026-09-26 09:00 → 09:11)
+
+- Exportación: `export_review_pairs.py --batch-id b07 --build cv2.7 --per-queue 100 --queues rule:VISUAL_HIGH` (población 83,952 pares; 233 fotos, 0 fallidas). Anotación: 2 anotadores Opus (50 pares cada uno) con el brief de `b06` adaptado. Importadas 100 (0 rechazadas).
+- Resultado: **74 SAME, 13 VARIANT, 10 DIFFERENT, 3 UNSURE** (70 alta, 27 media, 3 baja). Acumulado b01…b07 = **1,954 etiquetas CLAUDE**. Precisión del ACCEPT `VISUAL_HIGH`: 87/97 = 90 % (H-393).
+- Anotadores: los fallos son «mismo diseño, otro tamaño o generación» y combo frente a componente; títulos engañosos frecuentes («Boss Orange» con foto de Boss In Motion, «Airpods segunda generación» con foto de Pro 2); mismo nombre comercial con dos `supplier_id` (Bogoclock/BOGOCLOCK, Perfumeria Mayorista); un proveedor marca 27 categorías en un producto; WhatsApp de bodega en una descripción.
+- Informe completo: [precision-reglas-cv2.7-b07.md](etiquetas-claude/precision-reglas-cv2.7-b07.md).
+
 ## 8. Pendiente
 
 - La UI no muestra todavía `claude_label` ni los conteos de Claude (no se tocó `frontend/`); la API ya los entrega.

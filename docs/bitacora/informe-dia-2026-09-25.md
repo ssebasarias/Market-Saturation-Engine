@@ -76,3 +76,5 @@
 - Cifra corregida: la base tiene 190,085 productos (no «≈ 205,000» como decía el borrador de las 06:45).
 
 - 09:02 **hallazgo importante del lote `b06`**: de las tres reglas automáticas medidas, la que descarta pares con poca señal acierta 96 % (bien), pero la que **fusiona** dos productos por «foto parecida y título parecido» acierta solo **43 %**: en el build actual eso son del orden de 80,000–130,000 fusiones falsas, que restan unicidad a candidatos reales. La regla que descarta «misma foto con precios muy distintos» acierta 64 %: falla sobre todo con perfumes originales frente a réplicas (misma foto, precio 4–7×) y con precios absurdos. Ya hay un agente ajustando las reglas (`bands-v4`) con estas 1,854 etiquetas; si mejora con datos, el build de la tarde (`cv2.8`) sale con las reglas nuevas. Nueva convención: original y réplica con la misma foto se etiquetan como productos distintos.
+
+- 09:11 lote `b07`: la otra regla de fusión automática («fotos casi idénticas») acierta 90 %: se mantiene. El foco queda en la regla de «foto parecida y título parecido» (43 %). Etiquetas acumuladas: 1,954.

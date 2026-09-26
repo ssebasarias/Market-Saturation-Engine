@@ -25,3 +25,7 @@ Muestra aleatoria por `md5(semilla:pid_a:pid_b)`, semilla `d314`. «población»
 | cola | origen | pares en el lote | población | abiertos | peso | filtros |
 |---|---|---:|---:|---:|---:|---|
 | rule:VISUAL_HIGH | `rule:visual_high` | 100 | 83,952 | 83,952 | 839.5 | — |
+
+## Resultado (09:11)
+
+Anotado por 2 anotadores Opus (partes de 50) e importado con `import_claude_labels.py --strict`: 100 etiquetas (74 SAME, 13 VARIANT, 10 DIFFERENT, 3 UNSURE). Precisión del ACCEPT `VISUAL_HIGH` 87/97 = 90 % (H-393); informe en `../../precision-reglas-cv2.7-b07.md`.
