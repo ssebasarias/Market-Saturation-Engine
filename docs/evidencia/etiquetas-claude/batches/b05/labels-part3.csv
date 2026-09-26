@@ -1,0 +1,60 @@
+pair_id,pid_a,pid_b,label,confidence,reason
+593960-1194350,593960,1194350,DIFFERENT,alta,A lámpara colgante de 3 anillos LED dorados; B lámpara infantil dino proyector de mesa
+593960-2184559,593960,2184559,DIFFERENT,alta,A lámpara colgante de anillos LED; B lámpara de mesa cabeza de ratón con portarretrato
+593960-2202093,593960,2202093,DIFFERENT,alta,A colgante de 3 anillos LED dorados; B colgante vintage campana negra con bombilla Edison
+593960-2083429,593960,2083429,DIFFERENT,alta,A colgante de anillos LED; B colgante industrial campana negra con bombilla Edison
+593960-1453145,593960,1453145,DIFFERENT,alta,A colgante de anillos LED; B farol de mesa tipo chimenea con llama
+224564-593960,224564,593960,DIFFERENT,alta,A jaula metálica dorada con bombilla; B colgante de 3 anillos LED dorados
+593960-1684349,593960,1684349,DIFFERENT,alta,A colgante de anillos LED; B lámpara de mesa en forma de árbol con luces
+593960-2188031,593960,2188031,DIFFERENT,alta,A colgante de 3 anillos LED; B colgante campana negra industrial (foto con 3 unidades)
+805501-2097842,805501,2097842,DIFFERENT,alta,A frasco de gomas té matcha Mattia; B combo cepillo secador y plancha de pelo aguacate
+805501-1879725,805501,1879725,DIFFERENT,alta,A gomas de té matcha; B combo de 3 juegos de sábanas
+192708-847970,192708,847970,DIFFERENT,alta,A políptico de 5 piezas con escena en paisaje; B lienzo único con otra pintura de la Sagrada Familia
+847970-2265553,847970,2265553,DIFFERENT,alta,A cuadro en lienzo Sagrada Familia; B pesebre en resina con ángel esculpido
+913853-1624272,913853,1624272,DIFFERENT,alta,A pulidor de uñas inalámbrico SML M7; B audífonos inalámbricos M60 tipo robot
+915510-2262072,915510,2262072,DIFFERENT,alta,A combo osito cariñosito + carpa infantil; B pala plegable táctica de camping
+915510-1654603,915510,1654603,DIFFERENT,alta,A combo osito cariñosito + carpa infantil; B combo de bastones de trekking
+1018145-2222069,1018145,2222069,DIFFERENT,alta,A bus de colección Atlético Nacional; B buso/suéter de moda; galería A muestra otro bus (G7 negro)
+1052717-2139692,1052717,2139692,UNSURE,media,foto A genérica de demo (tela gris y celular; dice 90% vs título 100%); B grilla de 10 colores; no se ve formato
+1052717-2128430,1052717,2128430,UNSURE,media,foto A genérica de demo (solo tela gris); B un panel negro con ojales; no se puede comparar modelo ni medidas
+1052717-2187739,1052717,2187739,UNSURE,media,foto A genérica de demo (solo tela gris); B 2 paneles negros con ojales y forro; sin medidas para comparar
+1052717-1840033,1052717,1840033,UNSURE,media,foto A genérica de demo (tela gris lisa); B 2 paños beige textura lino; sin medidas; A no muestra el modelo
+1052717-1840032,1052717,1840032,UNSURE,media,foto A genérica de demo (solo tela gris); B 2 paños negros con ojales; no se ve formato ni medidas de A
+1052717-1876769,1052717,1876769,UNSURE,media,foto A genérica de demo (solo tela gris); B cortina azul con ojales; A no muestra modelo
+1052717-2116681,1052717,2116681,UNSURE,media,foto A genérica de demo (solo tela); B 2 paños con presillas y abrazaderas 140x210; A no muestra formato
+1052717-2127561,1052717,2127561,UNSURE,media,foto A genérica de demo (solo tela gris); B 2 paños camel de bolsillo (sin ojales); A no muestra formato
+1052717-1840034,1052717,1840034,UNSURE,media,foto A genérica de demo (tela gris); B 2 paños gris textura lino con ojales; sin medidas para comparar
+1052717-2211986,1052717,2211986,UNSURE,media,foto A genérica de demo (solo tela gris); B panel negro con ojales (misma foto que 2128430 de Lencicol)
+1057842-2279581,1057842,2279581,DIFFERENT,media,A ropón ovejero unicolor rojo tipo edredón con fundas; B cobija ovejera estampada azul con círculos
+1057842-2099579,1057842,2099579,DIFFERENT,alta,A ropón ovejero de cama; B abrigo ovejero de mujer (prenda)
+1062672-1969240,1062672,1969240,DIFFERENT,alta,A combo bota + morral mostaza VLZ; B zapato bolichero de leopardo suelto
+351790-1062672,351790,1062672,DIFFERENT,alta,A combo bota Brahma negra de cuero + bolso de hombre; B combo dama bota + morral mostaza VLZ
+1062672-2190137,1062672,2190137,DIFFERENT,alta,A combo bota + morral mostaza VLZ; B combo zapatero plegable con kit de limpieza de zapatos
+933391-1062672,933391,1062672,DIFFERENT,alta,A tenis Vélez azul/café sueltos; B combo dama bota + morral mostaza (combo vs otro calzado)
+1062672-2151026,1062672,2151026,DIFFERENT,alta,A combo bota + morral mostaza de dama; B zapato-media para bebé
+1062672-2129949,1062672,2129949,DIFFERENT,alta,A combo bota + morral mostaza; B combo masajeador cervical y de pies EMS
+1062672-1832687,1062672,1832687,DIFFERENT,alta,A combo bota + morral mostaza VLZ; B tenis bota negro-mostaza estilo Timberland C806 suelto
+1062672-2089962,1062672,2089962,DIFFERENT,alta,A combo bota + morral mostaza; B protector de calzado para moto Stuntman
+1062672-1829082,1062672,1829082,DIFFERENT,alta,A combo bota + morral mostaza; B sandalia plana de cuerda caqui
+311071-1062672,311071,1062672,DIFFERENT,alta,A bota alta negra licrada con tacón; B combo bota corta mostaza + morral
+1062672-1637391,1062672,1637391,DIFFERENT,alta,A combo bota + morral mostaza; B compresa de gel frío/calor para pie
+1062672-2145362,1062672,2145362,DIFFERENT,alta,A combo bota + morral mostaza; B pulidor eléctrico de callos con lijas
+1121182-2222069,1121182,2222069,DIFFERENT,alta,A bus de colección Cootranshuila; B buso/suéter de moda; galería A repite foto genérica bus G7
+1023525-1244444,1023525,1244444,DIFFERENT,alta,A escalera de inodoro verde suelta; B combo escalera + tapete de agua (combo vs componente)
+1244444-2280335,1244444,2280335,DIFFERENT,alta,A combo escalera + tapete de agua; B escalera de inodoro azul/amarilla suelta de otro diseño
+1244444-1749281,1244444,1749281,DIFFERENT,alta,A combo escalera + tapete de agua; B escalera de inodoro morada suelta de otro diseño
+1275963-2176021,1275963,2176021,DIFFERENT,alta,A masajeador facial frío/calor + crema depilatoria; B combo cojín masajeador cervical + depilador
+1275963-1985095,1275963,1985095,DIFFERENT,alta,A masajeador frío/calor + crema depilatoria; B cepillo facial con rodillo en cajas rosadas
+1383691-1645099,1383691,1645099,DIFFERENT,alta,A combo peeling ultrasónico + rasurador 4 en 1; B solo el peeling ultrasónico (combo vs componente)
+1383691-2084281,1383691,2084281,DIFFERENT,alta,A combo peeling ultrasónico + rasurador; B cepillo limpiador facial de silicona
+1383691-2236088,1383691,2236088,DIFFERENT,alta,A combo peeling ultrasónico + rasurador; B cepillo limpiador facial de silicona azul
+1481549-2171689,1481549,2171689,DIFFERENT,alta,A combo organeta + tableta dino de dibujo; B combo teclado y mouse inalámbrico WB-900
+1481549-2224488,1481549,2224488,DIFFERENT,alta,A combo organeta musical + tableta dino de dibujo; B combo teclado de PC y mouse alámbrico
+1481549-1914151,1481549,1914151,DIFFERENT,alta,A combo organeta + tableta dino infantil; B combo teclado y mouse inalámbrico lila WB-216
+1481549-2060403,1481549,2060403,DIFFERENT,alta,A combo organeta + tableta dino infantil; B combo teclado y mouse inalámbrico lila WB-216
+1481549-2171656,1481549,2171656,DIFFERENT,alta,A combo organeta + tableta dino infantil; B combo teclado y mouse inalámbrico WB-900
+1481549-1656538,1481549,1656538,DIFFERENT,alta,A combo organeta + tableta dino infantil; B combo teclado ergonómico y mouse inalámbrico
+1481549-2244648,1481549,2244648,DIFFERENT,alta,A combo organeta + tableta dino infantil; B combo gamer teclado + mouse + diadema AOAS
+1481549-2076634,1481549,2076634,DIFFERENT,alta,A combo organeta + tableta dino; B combo Teclop diadema + reloj + audífonos (título dice teclado)
+1481549-1651012,1481549,1651012,DIFFERENT,alta,A combo organeta + tableta dino infantil; B combo teclado bluetooth + mouse azul cielo
+1481549-2265009,1481549,2265009,DIFFERENT,alta,A combo organeta + tableta dino infantil; B combo teclado de PC y mouse alámbrico negro

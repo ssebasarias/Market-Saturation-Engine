@@ -1,0 +1,49 @@
+{
+ "version": "ps2",
+ "features_version": "psf-v1",
+ "pairs_build": "rv2.2",
+ "model_sha1": "fccb9d051814b5fec540a0caea568f99625a42f5",
+ "n_scored": 10441913,
+ "n_visual": 8129533,
+ "n_no_visual": 2312380,
+ "pi_target": {
+  "visual": 0.02051868234933389,
+  "no_visual": 0.008755881828541307
+ },
+ "bands": {
+  "version": "psb-v1",
+  "accept_at": 0.9,
+  "reject_below": 0.05,
+  "reject_below_fnr": 0.005476104786016933,
+  "max_fpr": 0.01,
+  "max_fnr": 0.02
+ },
+ "p_quantiles": {
+  "q100": 1.5623664910379928e-05,
+  "q250": 1.5623664910379928e-05,
+  "q500": 0.0009593832254710487,
+  "q750": 0.00843165871485185,
+  "q900": 0.03292229191347537,
+  "q990": 0.44981527884642925,
+  "q999": 0.9081429620061363
+ },
+ "sum_p": 258796.8891427556,
+ "sum_p_visual": 245502.7904325297,
+ "sum_p_no_visual": 13294.098710225873,
+ "bands_nominal": {
+  "ACCEPT": 56473,
+  "GRAY": 822120,
+  "REJECT": 9563320
+ },
+ "bands_fnr": {
+  "ACCEPT": 56473,
+  "GRAY": 2957156,
+  "REJECT": 7428284
+ },
+ "write": {
+  "deleted": 7587298,
+  "written": 10441913,
+  "seconds": 235.9
+ },
+ "seconds": 489.8
+}

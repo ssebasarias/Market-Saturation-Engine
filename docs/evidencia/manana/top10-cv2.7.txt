@@ -1,0 +1,13 @@
+-- 0.0 s
+rank_v2 | cluster_id | rep | titulo | venta | sugerido | margen | identidades | cuentas | listados | p_low | estado | base | pares_claude
+1 | 473323 | 349276 | reloj kairos dama pulso en acero | 97580.0 | 225000.0 | 0.566 | 1 | 1 | 1 | 0.9782 | VERIFIED | claude | 12
+2 | 476360 | 426611 | reloj reward metal cronografo | 90000.0 | 180000.0 | 0.500 | 1 | 1 | 1 | 0.9782 | VERIFIED | none | 0
+3 | 479058 | 526259 | k5 reloj matrix + linterna y multiherram | 58000.0 | 139900.0 | 0.585 | 1 | 1 | 1 | 0.9782 | VERIFIED | none | 0
+4 | 479296 | 538171 | smarth g force | 190000.0 | 280000.0 | 0.321 | 1 | 1 | 1 | 0.9782 | VERIFIED | scorer | 0
+5 | 482409 | 651725 | bolso waterproof niños | 60000.0 | 210000.0 | 0.714 | 1 | 1 | 1 | 0.9782 | VERIFIED | none | 0
+6 | 501494 | 1394174 | camilla masaje profesional plegable | 359900.0 | 600000.0 | 0.400 | 1 | 1 | 1 | 0.9782 | VERIFIED | none | 0
+7 | 508832 | 1653953 | combo shilajit electric original | 40000.0 | 120000.0 | 0.667 | 1 | 1 | 1 | 0.9782 | VERIFIED | none | 0
+8 | 509824 | 1674764 | semi gaban formal grecia | 103000.0 | 185000.0 | 0.443 | 1 | 1 | 1 | 0.9782 | VERIFIED | none | 0
+9 | 522460 | 1865679 | reposabrazos ajustable giratorio 360 | 90000.0 | 180000.0 | 0.500 | 1 | 1 | 1 | 0.9782 | VERIFIED | claude | 12
+10 | 526584 | 1896649 | calzado enfermería fit 030 | 84000.0 | 180000.0 | 0.533 | 1 | 1 | 1 | 0.9782 | VERIFIED | none | 0
+-- 10 filas

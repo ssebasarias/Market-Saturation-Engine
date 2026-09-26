@@ -1,0 +1,9 @@
+== hashes: FIN priv_max_GB=1,44 ws_max_GB=0,46
+== titulos: FIN priv_max_GB=2,51 ws_max_GB=1,14
+== pares: FIN priv_max_GB=5,47 ws_max_GB=3,03
+== ps2: FIN priv_max_GB=10,82 ws_max_GB=3,57
+== dryrun: FIN priv_max_GB=10,72 ws_max_GB=3,78
+== clusters: FIN priv_max_GB=10,87 ws_max_GB=4,50
+== ganadores: FIN priv_max_GB=7,84 ws_max_GB=4,18
+== identidad-informe: FIN priv_max_GB=8,34 ws_max_GB=3,60
+== verif: FIN priv_max_GB=0,56 ws_max_GB=0,09

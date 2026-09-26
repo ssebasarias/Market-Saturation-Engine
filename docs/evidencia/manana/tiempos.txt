@@ -1,0 +1,51 @@
+=== agente-refresco-manana 2026-09-26 02:37:03 HEAD 5cd8584 ===
+START 1-higiene 2026-09-26 02:37:04 :: py manage.py normalize_products --only-missing
+END   1-higiene 2026-09-26 02:38:13 rc=0 dur=69s
+MEM 2-hashes 2026-09-26 02:38:26 AvailableMBytes=529 >= 400 (sin espera)
+START 2-hashes 2026-09-26 02:38:27 :: py manage.py compute_image_hashes --only-missing --limit 80000
+WAIT 3-titulos 2026-09-26 02:39:53 AvailableMBytes=257 < 400: espera hasta 600s
+WAITEND 3-titulos 2026-09-26 02:40:14 AvailableMBytes=409 tras 23s
+START 3-titulos 2026-09-26 02:40:14 :: py manage.py embed_titles --only-missing
+END   3-titulos 2026-09-26 02:53:19 rc=0 dur=785s
+START 4-identidad 2026-09-26 02:53:35 :: py manage.py build_supplier_groups --version sg-v1 --report-out docs/evidencia/manana/supplier-groups-cv2.7.md --json-out docs/evidencia/manana/supplier-groups-cv2.7.json
+END   4-identidad 2026-09-26 02:53:43 rc=0 dur=8s
+END   2-hashes 2026-09-26 03:16:09 rc=0 dur=2262s
+DISK 5-pares 2026-09-26 03:16:41 C: libre 13.79 GB
+MEM 5-pares 2026-09-26 03:16:42 AvailableMBytes=741 >= 400 (sin espera)
+START 5-pares 2026-09-26 03:16:43 :: py manage.py build_candidate_pairs --rebuild --chunk 1024 --build-version rv2.2 --stats-json docs/evidencia/manana/pairs-stats-rv2.2.json
+END   5-pares 2026-09-26 03:32:05 rc=0 dur=922s
+MEM 6-ps2 2026-09-26 03:32:44 AvailableMBytes=638 >= 400 (sin espera)
+START 6-ps2 2026-09-26 03:32:44 :: py manage.py score_candidate_pairs --version ps2 --pairs-build rv2.2 --summary-json docs/evidencia/manana/ps2-rv2.2.json
+END   6-ps2 2026-09-26 03:41:00 rc=0 dur=496s
+HEAD 5cd8584 docs(bitacora): D-192 (bands-v3 y ranking-v2m), fila del agente-bandas, D-190 deduplicado ; dbe4b27 (merge: feat/bands-v3) es ancestro
+MEM 7a-dryrun 2026-09-26 03:41:40 AvailableMBytes=426 >= 400 (sin espera)
+START 7a-dryrun 2026-09-26 03:41:41 :: py manage.py build_clusters_v2 --build cv2.7 --bands bands-v3 --dry-run --scorer-version ps2 --supplier-identity sg-v1 --created-before 2026-09-25T23:45:00-05:00 --pairs-build rv2.2 --judge-cache-only --summary-json docs/evidencia/manana/summary-cv2.7-dryrun.json
+END   7a-dryrun 2026-09-26 03:49:30 rc=0 dur=469s
+GPU 7-clusters 2026-09-26 03:50:11 1041 MiB, 6917 MiB ollama_ps={"models":[]}
+MEM 7-clusters 2026-09-26 03:50:16 AvailableMBytes=1234 >= 400 (sin espera)
+START 7-clusters 2026-09-26 03:50:17 :: py manage.py build_clusters_v2 --build cv2.7 --bands bands-v3 --scorer-version ps2 --supplier-identity sg-v1 --created-before 2026-09-25T23:45:00-05:00 --pairs-build rv2.2 --judge-budget-minutes 60 --summary-json docs/evidencia/manana/summary-cv2.7.json
+UNLOAD qwen3:8b 2026-09-26 04:53:16 tras la fase del juez: {"model":"qwen3:8b","created_at":"2026-09-26T09:53:16.4792038Z","response":"","done":true,"done_reason":"unload"}
+END   7-clusters 2026-09-26 05:01:51 rc=0 dur=4295s
+PI 8-ganadores 2026-09-26 05:02:13 pi = 167740 / 243200 = 0.68972 -> --pi 0.6897 (universo de build_clusters_v2 cv2.7 = SQL vendibles activos created_at < T)
+MEM 8-ganadores 2026-09-26 05:02:24 AvailableMBytes=868 >= 400 (sin espera)
+START 8-ganadores 2026-09-26 05:02:24 :: py manage.py score_winners_v2 --build cv2.7 --pair-scores-version ps2 --ranking ranking-v2m --pi 0.6897 --q-logit-shift 1.73 --json-out docs/evidencia/manana/winners-cv2.7.json
+END   8-ganadores 2026-09-26 05:25:27 rc=0 dur=1383s
+START 9a-informe-ranking 2026-09-26 05:25:54 :: py scripts/ranking_report.py --build cv2.7 --top 50 --out docs/evidencia/ranking-v2/informe-cv2.7.md
+END   9a-informe-ranking 2026-09-26 05:26:22 rc=0 dur=28s
+START 9b-informe-acuerdo 2026-09-26 05:26:23 :: py scripts/label_agreement_report.py --build cv2.7 --scorer-version ps2 --out docs/evidencia/etiquetas-claude/acuerdo-cv2.7.md
+END   9b-informe-acuerdo 2026-09-26 05:26:39 rc=0 dur=16s
+MEM 9c-informe-identidad 2026-09-26 05:26:52 AvailableMBytes=612 >= 400 (sin espera)
+START 9c-informe-identidad 2026-09-26 05:26:52 :: timeout 1200 py scripts/supplier_identity_report.py --build cv2.7 --version sg-v1 --pair-scores-version ps2 --out docs/evidencia/manana/identidad-cv2.7.md
+END   9c-informe-identidad 2026-09-26 05:46:53 rc=124 dur=1201s
+START 9d-captura-recaptura 2026-09-26 05:47:14 :: py scripts/exp/capture_recapture.py --raw-dir raw_data --out docs/evidencia/manana/captura-recaptura.md --json-out docs/evidencia/manana/captura-recaptura.json
+END   9d-captura-recaptura 2026-09-26 05:47:24 rc=0 dur=10s
+START 10a-tester 2026-09-26 05:47:36 :: py scripts/export_winners_for_tester.py --build cv2.7 --top 100 --deliverable-only --out docs/evidencia/tester/cv2.7/
+END   10a-tester 2026-09-26 05:48:25 rc=0 dur=49s
+WAIT 10b-verif-b05 2026-09-26 05:49:35 AvailableMBytes=352 < 400: espera hasta 600s
+WAITEND 10b-verif-b05 2026-09-26 05:53:49 AvailableMBytes=412 tras 258s
+START 10b-verif-b05 2026-09-26 05:53:50 :: py scripts/export_review_pairs.py --batch-id b05 --queues verif --build cv2.7 --top 100 --cache-dir C:/Users/guerr/Documents/market-saturation-engine/raw_data/label_cache
+END   10b-verif-b05 2026-09-26 05:57:15 rc=0 dur=205s
+START 11a-pytest-api 2026-09-26 05:57:32 :: py -m pytest -q tests/test_api_v2.py
+END   11a-pytest-api 2026-09-26 05:57:48 rc=0 dur=16s
+START 11b-publicar 2026-09-26 05:59:20 :: py manage.py publish_build --build cv2.7 --notes agente-refresco-manana: corte T=2026-09-25T23:45-05:00 (--created-before), pares rv2.2 con enriquecimiento, ps2 psb-v2, bands-v3 (D-192), sg-v1, juez en vivo qwen3:8b pj-v2 60 min (346 pares), wv2.4 con 1,262 etiquetas CLAUDE, ranking-v2m, pi 0.6897, q-logit-shift 1.73
+END   11b-publicar 2026-09-26 05:59:25 rc=0 dur=5s

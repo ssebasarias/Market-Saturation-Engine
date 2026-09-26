@@ -1,0 +1,11 @@
+build          estado        clústeres ganadores  publicado
+cv2.7          ready           141,166        sí  -
+cv2.5          published        96,277        sí  2026-09-26 02:43:06.369908+00:00  <- API por defecto
+cv2.4-lab      ready            42,547        sí  -
+cv2.4-lab-v1   ready            38,660        sí  -
+cv2.3          ready            25,320        sí  2026-09-25 11:32:36.366912+00:00
+cv2.2          ready            25,205        sí  2026-09-25 10:48:42.748085+00:00
+cv2.1          ready            24,214        sí  -
+cv2.1-nj       ready            24,220        sí  -
+demo           sin registro         21        sí  -
+selección por defecto: cv2.5 (published)

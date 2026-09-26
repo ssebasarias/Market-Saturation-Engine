@@ -1,0 +1,57 @@
+pair_id,pid_a,pid_b,label,confidence,reason
+1894623-1901091,1894623,1901091,DIFFERENT,media,A conjunto negro con estampado de máscara; B conjunto blanco estilo Amiri; otro diseño y otra marca
+1894623-2205412,1894623,2205412,DIFFERENT,media,B conjunto gris tie-dye con estampado de mano; A negro con máscara; otro diseño
+1202438-1894623,1202438,1894623,DIFFERENT,media,A camiseta blanca Don't be anyone + short verde; B conjunto negro con máscara; otro diseño
+14506-1894623,14506,1894623,DIFFERENT,media,A foto logo Urban House (genérica); pero A es camiseta sola y B conjunto camiseta+short
+544370-1894623,544370,1894623,DIFFERENT,alta,A camiseta oversize de mujer con Pantera Rosa; B conjunto camiseta+short con máscara
+668682-1894623,668682,1894623,DIFFERENT,alta,A camiseta blanca lisa sola; B conjunto negro camiseta+short estampado
+1205437-1896224,1205437,1896224,DIFFERENT,alta,A carrito de juguete con luces; B apoyabrazos de consola para carro
+432878-1896224,432878,1896224,DIFFERENT,alta,A pista de carros de juguete con control; B apoyabrazos de consola para carro
+1896224-2129639,1896224,2129639,DIFFERENT,alta,A apoyabrazos de consola; B panel LED matricial flexible
+707130-1896224,707130,1896224,DIFFERENT,alta,A kit de bombillos LED para farola; B apoyabrazos de consola para carro
+1896224-2100370,1896224,2100370,DIFFERENT,alta,A apoyabrazos de consola para carro; B lámpara de trabajo flexible para capó
+1896224-1942845,1896224,1942845,DIFFERENT,alta,A apoyabrazos de consola; B pista de carros de juguete neón
+409738-1896224,409738,1896224,DIFFERENT,alta,A carrito de juguete loco con luces; B apoyabrazos de consola para carro
+1428302-1896224,1428302,1896224,DIFFERENT,alta,A carro de juguete deportivo con luces; B apoyabrazos de consola para carro
+1856903-1896224,1856903,1896224,DIFFERENT,alta,A mano LED de señales con control; B apoyabrazos de consola para carro
+315222-1896224,315222,1896224,DIFFERENT,alta,A barra LED de compuerta trasera; B apoyabrazos de consola para carro
+112131-1896224,112131,1896224,DIFFERENT,alta,A proyector USB de estrellas para techo; B apoyabrazos de consola para carro
+1540483-1896224,1540483,1896224,DIFFERENT,alta,A carro RC Mario Kart; B apoyabrazos de consola para carro
+1896233-2179803,1896233,2179803,DIFFERENT,alta,A apoyabrazos de consola deslizable; B cargador de carro con cables retráctiles
+1735472-1896233,1735472,1896233,DIFFERENT,alta,A reposacabezas lateral ajustable; B apoyabrazos de consola deslizable
+1847736-1896233,1847736,1896233,DIFFERENT,alta,A trapero plano con escurridor; B apoyabrazos de consola para carro
+1896233-2187183,1896233,2187183,DIFFERENT,alta,A apoyabrazos de consola; B trapero plano con escurridor
+1038015-1896233,1038015,1896233,DIFFERENT,alta,A coche de bebé plegable; B apoyabrazos de consola para carro
+1888436-1896233,1888436,1896233,DIFFERENT,alta,A cobertor/funda exterior para carro; B apoyabrazos de consola
+1887284-1896233,1887284,1896233,DIFFERENT,alta,A kit cojín lumbar y cervical; B apoyabrazos de consola para carro
+1896233-2233740,1896233,2233740,DIFFERENT,alta,A apoyabrazos de consola; B soporte de celular con pinza para tablero
+1896233-2115366,1896233,2115366,DIFFERENT,media,B foto marcador PRIVADO; pero el título dice alfombrillas de coche frente a apoyabrazos de consola
+1896233-2126447,1896233,2126447,DIFFERENT,alta,A apoyabrazos de consola; B coche moisés de bebé con portabebé
+1896233-2225483,1896233,2225483,DIFFERENT,alta,A apoyabrazos de consola; B carro portamanguera de jardín
+1896233-2102518,1896233,2102518,DIFFERENT,alta,A apoyabrazos de consola; B coche moisés de bebé Kidilo
+1884087-1901027,1884087,1901027,DIFFERENT,media,ambas impresoras térmicas A4 portátiles; A con tapa gris y botón azul; B toda blanca con franja LED arcoíris
+1901027-2061022,1901027,2061022,DIFFERENT,alta,A impresora térmica A4 portátil; B pack de 5 rollos de papel térmico (insumo)
+1901027-2261855,1901027,2261855,DIFFERENT,alta,A impresora A4 blanca con franja LED; B impresora A4 negra marca Netum; otro modelo
+1901027-2266901,1901027,2266901,DIFFERENT,alta,A impresora térmica A4 portátil; B impresora de recibos 58 mm de rollo
+1901027-2076990,1901027,2076990,DIFFERENT,alta,A impresora térmica A4 portátil; B impresora de recibos PT-210 naranja
+355995-1901027,355995,1901027,DIFFERENT,alta,A impresora POS de escritorio Xprinter 80 mm; B impresora térmica A4 portátil
+1901027-1986414,1901027,1986414,DIFFERENT,alta,A impresora térmica A4 portátil; B impresora de recibos Goojprt PT-210
+1654824-1901027,1654824,1901027,DIFFERENT,alta,A impresora de recibos PT-210 naranja; B impresora térmica A4 portátil
+1580031-1901027,1580031,1901027,DIFFERENT,alta,A mini impresora de gatito para notas; B impresora térmica A4 portátil
+1901027-2114209,1901027,2114209,DIFFERENT,alta,A impresora térmica A4 portátil; B impresora de recibos PT-210 58 mm
+105302-1901027,105302,1901027,DIFFERENT,alta,A impresora POS de escritorio 58 mm; B impresora térmica A4 portátil
+1878766-1910231,1878766,1910231,DIFFERENT,alta,A anillo solitario corazón con halo; B anillo de grado con corazón y texto GRADO
+1910231-2055418,1910231,2055418,DIFFERENT,alta,A anillo de grado con piedra corazón; B anillo dorado liso con corazón pequeño
+1910231-2055339,1910231,2055339,DIFFERENT,alta,A anillo de grado con piedra corazón; B anillo fino con trébol de corazones
+679848-1912039,679848,1912039,DIFFERENT,media,A kit 1000 Nm en maletín amarillo con copas; B 680 Nm en estuche negro cerrado; otro torque
+1912039-2199537,1912039,2199537,DIFFERENT,media,A solo muestra estuche negro cerrado; títulos 680 Nm frente a 350 Nm; otro modelo
+1912039-2076324,1912039,2076324,DIFFERENT,baja,A solo estuche negro con placa DeWalt; B HE-306 en estuche tipo TSTAK con broches amarillos
+1912039-1967212,1912039,1967212,UNSURE,baja,A solo muestra el estuche negro cerrado; B kit 128V en estuche negro; no se ve la herramienta de A
+1912039-1966581,1912039,1966581,DIFFERENT,media,A 680 Nm en estuche negro cerrado; B 320 Nm en estuche gris; otro torque
+1912039-1975001,1912039,1975001,DIFFERENT,baja,A solo estuche negro cerrado con placa; B atornillador compacto en estuche gris; estuche distinto
+828461-1912039,828461,1912039,DIFFERENT,baja,B solo estuche cerrado con placa naranja; el estuche de A lleva letras amarillas sin placa; otro kit
+394708-1912039,394708,1912039,DIFFERENT,alta,A puntas de repuesto para cautín; B pistola de impacto inalámbrica
+1733602-1912039,1733602,1912039,DIFFERENT,alta,A pistola manual de clavos para concreto; B pistola de impacto inalámbrica DW
+1912039-2076316,1912039,2076316,DIFFERENT,alta,A estuche negro DeWalt; B kit rojo estilo Milwaukee HE-303 en maletín rojo
+1912039-1987606,1912039,1987606,UNSURE,baja,A solo muestra el estuche negro cerrado; B kit 128V en estuche negro (foto Dropi Cup); no se ve la herramienta de A
+1912039-2189461,1912039,2189461,DIFFERENT,alta,A pistola de impacto inalámbrica; B pistola manual de clavos (punta)

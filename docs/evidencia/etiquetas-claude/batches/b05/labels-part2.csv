@@ -1,0 +1,60 @@
+pair_id,pid_a,pid_b,label,confidence,reason
+452569-2107365,452569,2107365,DIFFERENT,alta,dispensador de papel vs destapador de desagüe eléctrico; solo comparten el marco Dropi Cup
+452569-1689091,452569,1689091,DIFFERENT,alta,dispensador de papel vs rollo de papel adhesivo tipo mármol
+452569-2146411,452569,2146411,DIFFERENT,alta,dispensador de papel vs mug prensa de café
+452569-1652294,452569,1652294,DIFFERENT,alta,dispensador de papel vs perfumero atomizador de bolsillo
+4141-69933,4141,69933,UNSURE,media,A reloj clon cuadrado sin modelo; B solo muestra la caja W26+ sin el reloj; Serie 6 abarca varios clones
+69933-2203727,69933,2203727,DIFFERENT,media,B sin foto; título Y25 vs W26+ Serie 6: otra referencia; precio x3.9
+4151-69933,4151,69933,DIFFERENT,media,Serie 5 X7 vs Serie 6 W26+: otra referencia; B solo muestra la caja
+69933-863765,69933,863765,DIFFERENT,media,W26+ Serie 6 vs reloj Serie 8 de pantalla plana y botón lateral; otro modelo
+69933-2160024,69933,2160024,DIFFERENT,media,W26+ Serie 6 vs Serie 8 con corona de anillo rojo; otro modelo
+69933-2028714,69933,2028714,DIFFERENT,alta,W26+ Serie 6 vs reloj estilo Ultra con correa ocean; otro modelo
+69933-142544,69933,142544,DIFFERENT,media,W26+ Serie 6 vs W27 Pro (clon Serie 7 de bisel fino); otra referencia; precio x3.7
+83382-1987516,83382,1987516,DIFFERENT,alta,A con vivos blancos y franjas rojas en mangas; B biker liso con hombros acolchados
+83382-506608,83382,506608,DIFFERENT,alta,A negra con franjas en mangas; B piloto vinotinto con otros bolsillos
+83382-1755491,83382,1755491,DIFFERENT,alta,A con franjas en mangas y vivos; B bomber acolchada lisa cuello redondo
+83382-2197471,83382,2197471,DIFFERENT,alta,A chaqueta racer con franjas; B chaqueta aviador marrón oversize con correa
+83382-373379,83382,373379,DIFFERENT,alta,A chaqueta cuerotex hombre; B chaqueta de jean corta para mujer
+83382-1685713,83382,1685713,DIFFERENT,alta,A cuerotex negra con franjas; B chaqueta camuflada de mujer
+83382-1996085,83382,1996085,DIFFERENT,alta,A cuerotex con franjas; B rompevientos con capucha y parches
+83382-1903775,83382,1903775,DIFFERENT,alta,A cuerotex racer; B chaqueta beisbolera universitaria con número 48
+83382-373364,83382,373364,DIFFERENT,alta,A racer de hombre con franjas; B chaqueta corta de cuerina para mujer sin franjas
+83382-1061786,83382,1061786,DIFFERENT,alta,A racer con franjas en mangas; B chaqueta con capota gris y hebillas en cuello
+83382-2146812,83382,2146812,DIFFERENT,alta,A racer cuello mao con franjas; B chaqueta lisa de cuello camisero
+83382-375170,83382,375170,DIFFERENT,alta,A cuerotex de hombre; B chaqueta de jean corta para mujer
+83403-881970,83403,881970,DIFFERENT,alta,A cazadora gamuza camel con cuello de borrego; B chaqueta de jean con capota
+83403-1572179,83403,1572179,DIFFERENT,alta,A cazadora gamuza de hombre; B chaqueta biker beige para dama
+83403-2197471,83403,2197471,DIFFERENT,alta,A cazadora gamuza camel; B chaqueta aviador de cuero marrón con correa
+83403-1190734,83403,1190734,DIFFERENT,alta,A cazadora gamuza de hombre; B chaqueta corta azul rey para dama
+83403-2229337,83403,2229337,DIFFERENT,alta,A cazadora gamuza camel con borrego; B chaqueta negra de cuerina tipo biker
+83403-2185656,83403,2185656,DIFFERENT,alta,A cazadora gamuza de hombre; B chaqueta corta estampado de serpiente para mujer
+83403-1481180,83403,1481180,DIFFERENT,alta,A cazadora gamuza de hombre; B camisa-chaqueta leñador a cuadros para dama
+83403-597017,83403,597017,DIFFERENT,alta,A cazadora gamuza camel; B chaqueta acolchada con capota estilo North Face en colores
+83403-2216743,83403,2216743,DIFFERENT,alta,A cazadora gamuza de hombre; B chaqueta corta acolchada con capota de borrego para mujer
+83403-1853260,83403,1853260,DIFFERENT,alta,A cazadora gamuza de hombre; B rompevientos infantil estampado Stitch
+83403-1731597,83403,1731597,DIFFERENT,alta,A cazadora gamuza camel; B rompevientos con capota azul bicolor
+83403-1654792,83403,1654792,DIFFERENT,media,B foto marcador (candado); título norface brillante = chaqueta inflable vs cazadora de gamuza
+293526-2257912,293526,2257912,DIFFERENT,alta,A bolso neceser estampado de huellas; B máquina peluquera Geemy para mascotas
+293526-2146690,293526,2146690,DIFFERENT,alta,A bolso neceser para mascota; B corral octogonal plegable
+293526-2276050,293526,2276050,DIFFERENT,alta,A bolso neceser con huellas; B malla con varillas para mascota
+293526-918037,293526,918037,DIFFERENT,alta,A bolso neceser; B arnés con traílla estampada; kit vs componente
+293526-304630,293526,304630,DIFFERENT,alta,A bolso neceser; B comedero plegable de silicona con mosquetón
+293526-468466,293526,468466,DIFFERENT,alta,A bolso neceser estampado; B arnés camuflado por tallas
+293526-2263783,293526,2263783,DIFFERENT,alta,A bolso neceser; B cortapelo para mascotas QR-PET2505
+293526-1623492,293526,1623492,DIFFERENT,alta,A bolso neceser; B máquina peluquera Geemy GM-6063 en caja
+293526-2185075,293526,2185075,DIFFERENT,media,A solo muestra el bolso neceser; B kit de peluquería con máquina tijera y cortaúñas sin bolso
+293526-789383,293526,789383,DIFFERENT,alta,A bolso neceser; B fuente de agua para mascotas
+293526-863050,293526,863050,DIFFERENT,alta,A bolso neceser; B máquina cortapelo recargable dorada
+293526-1866598,293526,1866598,DIFFERENT,alta,A bolso neceser; B doble comedero plegable con tapete
+563029-1996828,563029,1996828,DIFFERENT,alta,A camión montable andadera morado 67 cm; B camión retroexcavadora de juguete pequeño
+563029-2279741,563029,2279741,DIFFERENT,alta,A camión montable andadera; B set camión con carritos de construcción en caja
+304926-563029,304926,563029,DIFFERENT,alta,A tractomula de juguete con contenedor Export; B camión montable andadera morado
+563029-1919223,563029,1919223,DIFFERENT,alta,A camión montable andadera; B tractomula contenedor a control remoto
+563029-1891966,563029,1891966,DIFFERENT,alta,A camión montable andadera; B carrito armable pequeño con herramientas
+563029-1869981,563029,1869981,DIFFERENT,alta,A camión montable de juguete; B porta placa de acero para tractocamión
+563029-849553,563029,849553,DIFFERENT,alta,A camión montable de juguete; B porta placa de acero Eagle/International para tractocamión
+563029-1919922,563029,1919922,DIFFERENT,alta,A camión montable andadera; B camión pista niñera triceratops con carritos
+415639-563029,415639,563029,DIFFERENT,alta,A carro jeep Stunt Car de juguete en caja; B camión montable andadera morado
+563029-1996719,563029,1996719,DIFFERENT,alta,A camión montable de juguete; B buzo cuello alto bordado Kenworth
+563029-1986243,563029,1986243,DIFFERENT,alta,A camión montable andadera; B set de vehículos de construcción armables
+563029-1919219,563029,1919219,DIFFERENT,alta,A camión montable andadera; B tractomula cisterna a control remoto

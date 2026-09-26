@@ -1,0 +1,60 @@
+pair_id,pid_a,pid_b,label,confidence,reason
+349276-2244251,349276,2244251,DIFFERENT,alta,A Kairos cronógrafo dama esfera nácar; B Orlando caballero esfera negra bicolor
+349276-826670,349276,826670,DIFFERENT,alta,A Kairos cronógrafo esfera nácar; B Q&Q analógico simple esfera negra
+349276-1376235,349276,1376235,DIFFERENT,alta,A Kairos cronógrafo redondo; B Curren 8444 caja octogonal esfera azul
+349276-826835,349276,826835,DIFFERENT,alta,A Kairos cronógrafo; B Q&Q dama dorado simple esfera negra sin subesferas
+349276-829911,349276,829911,DIFFERENT,alta,A Kairos cronógrafo dama; B Q&Q hombre dorado con día y fecha y bisel numerado
+349276-828695,349276,828695,DIFFERENT,alta,A Kairos cronógrafo nácar; B Q&Q dama plateado esfera blanca simple
+349276-828715,349276,828715,DIFFERENT,alta,A Kairos cronógrafo; B Q&Q plateado esfera negra con números verdes
+349276-2241272,349276,2241272,DIFFERENT,alta,A Kairos cronógrafo dama; B Q&Q caballero dorado esfera negra simple
+349276-1456136,349276,1456136,DIFFERENT,alta,A Kairos cronógrafo; B Curren 9087 dama con bisel de piedras y esfera nácar sin subesferas
+349276-389376,349276,389376,DIFFERENT,alta,A Kairos cronógrafo; B Q&Q Superior dorado con números romanos y pulso grabado
+349276-577121,349276,577121,DIFFERENT,alta,A Kairos cronógrafo dama nácar; B Curren 8391 hombre esfera esqueleto deportiva
+349276-1081573,349276,1081573,DIFFERENT,alta,A Kairos cronógrafo dama; B Nepic dorado grande estilo Invicta esfera azul
+651725-2137443,651725,2137443,DIFFERENT,alta,A mochila EVA impermeable con pines tipo jibbitz; B mochila tela con bolsillo astronauta
+651725-2226486,651725,2226486,DIFFERENT,alta,A mochila EVA con pines tipo jibbitz; B mochila tela A2503-106 con bolsillos de personaje
+651725-2043994,651725,2043994,DIFFERENT,alta,A mochila EVA con pines; B set escolar Spiderman de 3 piezas con lonchera
+1760288-1865679,1760288,1865679,DIFFERENT,alta,A sin fotos pero título inequívoco trapero escurridor 360; B reposabrazos de escritorio con abrazadera
+361415-1865679,361415,1865679,DIFFERENT,alta,A gimbal seguidor para celular; B reposabrazos de escritorio con abrazadera
+947804-1865679,947804,1865679,DIFFERENT,alta,A gancho giratorio adhesivo de pared; B reposabrazos de escritorio con abrazadera
+816265-1865679,816265,1865679,DIFFERENT,alta,A repuesto de mopa para trapero giratorio; B reposabrazos de escritorio
+914025-1865679,914025,1865679,DIFFERENT,alta,A trapero giratorio con balde y mopa; B reposabrazos de escritorio
+1413588-1865679,1413588,1865679,DIFFERENT,alta,A trapero giratorio con balde azul; B reposabrazos de escritorio
+1865679-1906582,1865679,1906582,DIFFERENT,alta,A reposabrazos de escritorio con abrazadera; B trapero giratorio con balde
+1046266-1865679,1046266,1865679,DIFFERENT,alta,A balde de trapero giratorio; B reposabrazos de escritorio
+1628172-1865679,1628172,1865679,DIFFERENT,alta,A trapero plano 42 cm autoescurrible; B reposabrazos de escritorio
+703417-1865679,703417,1865679,DIFFERENT,alta,A trapero giratorio cuadrado con balde; B reposabrazos de escritorio
+1822822-1865679,1822822,1865679,DIFFERENT,alta,A bandeja plana ovalada fija de extensión; B brazo articulado 360 con cazoleta curva
+851403-1231913,851403,1231913,DIFFERENT,alta,A bolso rígido con pompón y billetera; B bandolera acolchada con solapa y cierre metálico
+851403-914710,851403,914710,DIFFERENT,alta,A bolso rígido acolchado con pompón; B bolso tote negro liso con lazos laterales
+851403-914737,851403,914737,DIFFERENT,alta,A bolso rígido con pompón; B bandolera pequeña acolchada con cadena y broche H
+851403-1632272,851403,1632272,DIFFERENT,alta,A bolso de mano con pompón; B billetera portacelular vertical rosada
+851403-1123093,851403,1123093,DIFFERENT,alta,A bolso rígido acolchado con pompón; B bolso redondo a cuadros con placas y cadena
+851403-1992720,851403,1992720,DIFFERENT,alta,A bolso rígido de mano con pompón; B bolso fiestero negro con brillantes y asa de cordón
+851403-1997323,851403,1997323,DIFFERENT,alta,A bolso de mano acolchado; B bolso blanco estilo Diesel con logo D
+120141-1851089,120141,1851089,DIFFERENT,alta,A juego de sábanas estampadas 1.40; B cubrelecho acolchado unifaz liso
+367792-1610392,367792,1610392,DIFFERENT,media,A set sábanas blancas 300 hilos; B sábana de bambú 230 hilos gris satinada
+1610392-2221936,1610392,2221936,DIFFERENT,alta,A bambú 230 hilos 175k; B sábanas 800 hilos microfibra con ribete 27k (precio x6)
+1610372-2185447,1610372,2185447,DIFFERENT,media,A bambú 400 hilos gris satinada; B bambú 300 hilos sencilla blanca; otra calidad y foto
+1610392-2185447,1610392,2185447,DIFFERENT,media,A bambú 230 hilos gris; B bambú 300 hilos sencilla blanca; otro conteo de hilos y foto
+1610379-2185447,1610379,2185447,DIFFERENT,media,A bambú 230 hilos beige doble; B bambú 300 hilos sencilla; otro conteo de hilos y foto
+1610379-2185547,1610379,2185547,DIFFERENT,media,A bambú 230 hilos beige doble; B bambú 300 hilos king; otro conteo de hilos y foto
+470849-1610392,470849,1610392,DIFFERENT,alta,A combo sábanas microfibra rayadas + almohada; B sábana de bambú 230 hilos gris lisa
+470849-1610372,470849,1610372,DIFFERENT,alta,A combo sábanas microfibra + almohada firme; B sábana de bambú 400 hilos gris satinada
+452467-1760896,452467,1760896,UNSURE,media,B foto es solo el logo Joefox y título sin modelo; A es Joefox 1973G ana-digi
+452467-2259213,452467,2259213,DIFFERENT,alta,A Joefox 1973G ana-digi redondo; B Joefox 1981G digital rectangular tipo Tesla
+452467-637821,452467,637821,DIFFERENT,alta,A Joefox ana-digi hombre; B Seno dama esfera azul facetada con piedras
+452523-1760896,452523,1760896,UNSURE,media,B foto es solo el logo Joefox y título sin modelo; A es Joefox 1320G ana-digi amarillo
+452523-1882470,452523,1882470,DIFFERENT,alta,A Joefox 1320G ana-digi metálico; B Curren 8225 cronógrafo con correa de cuero ancha
+452523-664196,452523,664196,DIFFERENT,alta,A Joefox 1320G ana-digi; B Curren 8324 cronógrafo esfera blanca correa de cuero
+452523-2162091,452523,2162091,DIFFERENT,alta,A Joefox 1320G ana-digi; B Curren 8291 cronógrafo oro rosa correa de cuero
+903797-1619980,903797,1619980,DIFFERENT,media,B sin fotos pero título inequívoco: combo 2 relojes + 2 perfumes + 1 frente a 1 reloj + 1 perfume
+903797-1890070,903797,1890070,DIFFERENT,alta,A caja regalo 1 reloj + 1 perfume; B combo 5 perfumes + reloj plateado tipo submariner + atomizador
+903797-2226560,903797,2226560,DIFFERENT,alta,A caja de madera reloj correa de goma + perfume; B perfume 9PM Afnan + reloj de acero tipo Omega
+466657-903797,466657,903797,DIFFERENT,alta,A combo smartwatch + manilla + audífonos; B caja regalo reloj análogo + perfume
+1091733-2240498,1091733,2240498,DIFFERENT,alta,A colchoneta ortopédica verde plana; B cama iglú peluda de unicornio
+1091733-2105913,1091733,2105913,SAME,alta,misma colchoneta verde texturizada con borde almohada y etiqueta; misma sesión de fotos con corgi
+1836801-1986605,1836801,1986605,DIFFERENT,alta,A casco motocross con visera y sin gafas; B casco integral Xtrong Ranger con visor tornasol
+49985-1836801,49985,1836801,DIFFERENT,alta,A guaya candado de cable; B casco motocross
+452569-2150941,452569,2150941,DIFFERENT,alta,A dispensador de papel PF150; B dispensador doble de jabón líquido; solo comparten marco Dropi Cup
+452569-2155174,452569,2155174,DIFFERENT,alta,A dispensador de papel; B set de perfumes YSL y Club de Nuit titulado solo DROPI CUP

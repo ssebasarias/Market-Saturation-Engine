@@ -1,0 +1,12 @@
+-- 5.1 s
+build_version | filas | candidatos | entregables | ent_verified | ent_pending | ent_unverified | top100_base_claude
+cv2.5 | 78619 | 51298 | 24791 | 10109 | 14011 | 671 | 0
+cv2.7 | 116310 | 49803 | 22711 | 12581 | 9050 | 1080 | 19
+-- 2 filas
+base | entregables | en_top100
+none | 16664 | 62
+scorer | 5918 | 8
+claude | 72 | 19
+mixed | 55 | 11
+judge | 2 | 0
+-- 5 filas

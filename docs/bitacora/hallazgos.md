@@ -1868,3 +1868,37 @@ Tamaño máximo de clúster según el método (T12):
 - Nota operativa: a las 23:00, con 273 MB libres y ≈ 90,000 páginas/s, `docker exec … psql` no respondió en 15 min; psycopg directo
   al puerto 5434 respondía en milisegundos.
 - Evidencia: [evidencia §2 y §7](../evidencia/2026-09-26-bands-v3.md).
+
+<!-- agente-refresco-manana: H-370 … H-379 (cadena completa de la mañana del 2026-09-26, build cv2.7; checkout principal, sin cambios de código). Evidencia: docs/evidencia/2026-09-26-refresco-cv2.7.md -->
+
+## H-370 · 2026-09-26 · [Refresco] La cadena completa a 181k productos tarda 3 h 22 min con 60 min de juez; con el enriquecimiento dentro, los pares ya no son el cuello
+- Medido de 02:37 a 05:59 (corte T 23:45, universo de 167,740 listados): higiene 69 s (45,813 filas); hashes 2,262 s (42,502 imágenes, 18.8 img/s); títulos 785 s (bge-m3 65.3 textos/s); `sg-v1` 8 s; **pares `rv2.2` 922 s para 11,239,009 pares** con el enriquecimiento dentro (27 s; en `cv2.5`: 1,096 s + 4,104 s de `enrich_candidate_pairs` para 8.1 M, H-276); `ps2` 496 s (10.4 M filas); clústeres 4,295 s (juez 3,609 s; resto 686 s, de ellos 292 s de escritura de 9.9 M `pair_decisions`); ganadores 1,383 s (carga 534 s, 3.7 M grises pendientes).
+- Picos de memoria privada: pares 5.47 GB, `ps2` 10.82 GB, clústeres 10.87 GB (y 10.72 GB en `--dry-run`), ganadores 7.84 GB, informe de identidades ≥ 8.34 GB. Ningún paso cayó por memoria con un solo proceso pesado a la vez; `AvailableMBytes` 165–1,234 MB antes de cada paso.
+- Disco: 14.78 → 12.06 GB libres; BD 19 GB (`candidate_pairs` 3.6 GB, `pair_decisions` 5.3 GB, `pair_scores` 4.5 GB, `winners_v2` 1.6 GB).
+- Evidencia: [refresco cv2.7 §0, §11](../evidencia/2026-09-26-refresco-cv2.7.md), `docs/evidencia/manana/tiempos.txt`, `memoria-pasos.txt`.
+
+## H-371 · 2026-09-26 · [Refresco] `cv2.7` (π 0.6897, `q` +1.73) da menos candidatos que `cv2.5` con 57 % más universo: 49,803 / 22,711 entregables, 0 de 2 identidades; 70 del top-100 siguen
+- `cv2.5` (106,964 listados, π = 1): 51,298 candidatos, 24,791 entregables, 1,156 candidatos de 2 identidades, P(S ≤ 2) de la cabeza 0.9994. `cv2.7` (167,740 listados): **49,803 candidatos (−2.9 %), 22,711 entregables (−8.4 %), 0 de 2 identidades**, cabeza 0.9782; 76.5 % de clústeres de un listado (79.2 %).
+- De los 100 primeros entregables de `cv2.5`: 70 siguen en el top-100, 21 siguen entregables fuera (todos PENDING, P 0.80–0.955), 1 no entregable (`margen_bajo`), 8 dejan de ser candidatos (5 por las etiquetas de `b04`, 3 por P < 0.80). Cuánto de la caída a PENDING se debe al catálogo ampliado y cuánto a la `q` recalibrada: no medido.
+- `UNVERIFIED` sube de 1,915 a 3,076 candidatos, en proporción al camino solo texto del universo (6,999 → 13,162 listados sin embedding visual); no es el fallo del corte de H-271.
+- Evidencia: [refresco cv2.7 §5–§7](../evidencia/2026-09-26-refresco-cv2.7.md), [resumen SQL](../evidencia/manana/resumen-sql-cv2.7.txt), [top-100](../evidencia/manana/top100-cv2.5-en-cv2.7.txt).
+
+## H-372 · 2026-09-26 · [Juez] 60 min de juez en vivo deciden 346 pares de una cola de 2.2 millones; 547 de 766 veredictos en caché quedaron obsoletos
+- `qwen3:8b`, prompt `pj-v2`, sin visión, clase `a`: 346 pares en 3,609 s (10.42 s/par, p90 11.53, 0 fallos). La cola clase `a` de `cv2.7` tenía 2,204,077 pares (0.016 % juzgado). Relaciones: DIFFERENT_MODEL 167, SAME 73, UNSURE 45, DIFFERENT 42, VARIANT 19; cambios `reject` 108, `weak_different` 101, `accept` 92, `unsure` 45. Tras el juez y el scorer siguen GRAY 1,840,047 pares.
+- Caché: de 766 veredictos sobre pares del build, 547 obsoletos (el listado cambió desde el juicio) y 60 aplicados.
+- Consecuencia: a este ritmo el juez local no cubre la zona gris; sirve para la cabeza de la lista (cola por valor, D-253) o para verificar, no como decisor masivo.
+- Evidencia: [refresco cv2.7 §4.2](../evidencia/2026-09-26-refresco-cv2.7.md), [resumen del build](../evidencia/manana/summary-cv2.7.json) (`judge`).
+
+## H-373 · 2026-09-26 · [Informes] `supplier_identity_report.py` no termina en 20 min sobre `cv2.7` (167,740 listados)
+- Con `--pair-scores-version ps2`, cortado por `timeout 1200` (rc 124) a los 1,201 s tras cargar 3,059,562 pares de decisión; pico ≥ 8.34 GB privados. En `cv2.5` tardó 788 s (106,964 listados). El script puntúa el build dos veces en memoria (cuentas e identidades).
+- Sin informe de identidades para `cv2.7`; el build sí registra identidades (`sg-v1`: 7,341 cuentas → 7,209 identidades; 543 clústeres pasan a ≤ 2) y ganadores (375 candidatos con más cuentas que identidades).
+- Evidencia: [refresco cv2.7 §0, §9](../evidencia/2026-09-26-refresco-cv2.7.md).
+
+## H-374 · 2026-09-26 · [Recursos] Durante el juez en vivo, `llama-server` (qwen3:8b) retiene 6.8 GB de memoria privada del host además de la VRAM
+- 04:10: `llama-server` 6,804 MB privados, `build_clusters_v2` 7,138 MB, `vmmemWSL` 11,247 MB; memoria comprometida libre 5.2 GB de 62.8. La fase siguiente del build (scorer y familias) sube el proceso a 10.87 GB: con el modelo cargado habría quedado ≈ 1.5 GB comprometido libre.
+- Se descargó qwen3:8b (`keep_alive: 0`) en cuanto el log dijo `[juez] 346 pares texto …` (04:53:16); a las 04:59 quedaban 10.4 GB comprometidos libres.
+- Evidencia: [refresco cv2.7 §11](../evidencia/2026-09-26-refresco-cv2.7.md), `raw_data/logs/manana-tiempos.log` (línea UNLOAD).
+
+## H-375 · 2026-09-26 · [Informes] `ranking_report.py` recalcula con `ranking-v2` aunque el build se puntuó con `ranking-v2m`
+- Sobre `cv2.7` el informe cuenta 22,982 entregables (compuerta `ranking-v2` en memoria); los persistidos con `ranking-v2m` son 22,711. La diferencia (271) es la regla de la foto marcador de `ranking-v2m`. El script no tiene opción para elegir el ranking.
+- Evidencia: [informe](../evidencia/ranking-v2/informe-cv2.7.md) §2, [resumen de ganadores](../evidencia/manana/winners-cv2.7.json) (`ranking`).

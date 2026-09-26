@@ -1,0 +1,13 @@
+-- 13.6 s
+hora_local
+2026-09-26 03:16:17
+-- 1 filas
+productos_antes_t | vendibles_activos_antes_t | sin_higiene_antes_t | productos_despues_t | ultimo_antes_t
+167991 | 167740 | 0 | 13311 | 2026-09-26 04:10:10.884993+00:00
+-- 1 filas
+con_visual | fotos_sin_visual | sin_fotos | con_bge
+154578 | 7419 | 5743 | 167740
+-- 1 filas
+productos_antes_t_con_imagen_sin_hash | imagenes_antes_t_sin_hash
+0 | 0
+-- 1 filas

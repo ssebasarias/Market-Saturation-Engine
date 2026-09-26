@@ -1,0 +1,60 @@
+pair_id,pid_a,pid_b,label,confidence,reason
+371765-1481549,371765,1481549,DIFFERENT,alta,teclado de PC alámbrico USB frente a combo juguete de organeta y tableta dino
+1481549-2076628,1481549,2076628,DIFFERENT,alta,combo organeta y tableta dino infantil frente a combo teclado y mouse inalámbrico
+1566074-2156537,1566074,2156537,DIFFERENT,alta,cartera de corcho estampada frente a tenis Lacoste de dama
+1566074-2176271,1566074,2176271,DIFFERENT,alta,cartera de corcho estampada frente a tenis Nike de dama
+1566074-2091091,1566074,2091091,DIFFERENT,alta,cartera de corcho con solapa estampada frente a bolsos de cuero lisos con asa y logo G
+1566074-1890424,1566074,1890424,DIFFERENT,alta,cartera de corcho bandolera frente a morral acolchado blanco
+1566074-1643188,1566074,1643188,DIFFERENT,alta,cartera de corcho frente a buzo deportivo de dama
+740132-1566074,740132,1566074,DIFFERENT,alta,tenis Nike blancos de dama frente a cartera de corcho
+1566074-2108303,1566074,2108303,DIFFERENT,alta,cartera de corcho frente a botín de dama color miel
+1566074-1616474,1566074,1616474,DIFFERENT,alta,cartera de corcho frente a tenis Nike de dama
+1566074-2162198,1566074,2162198,DIFFERENT,alta,cartera de corcho estampada frente a tenis Asics beige
+1566074-1888433,1566074,1888433,DIFFERENT,alta,cartera de corcho estampada frente a bolso liso crema acolchado
+1190472-1566074,1190472,1566074,DIFFERENT,alta,blusa roja de dama frente a cartera de corcho
+1566074-2200283,1566074,2200283,DIFFERENT,alta,cartera de corcho estampada frente a bolsos con monograma estilo Fendi
+1623918-2128369,1623918,2128369,DIFFERENT,alta,tenis Balenciaga Cargo frente a conjunto de pantalón cargo y chaleco
+439053-1623918,439053,1623918,DIFFERENT,media,A es un listado de servicio de despacho con ilustración genérica y sin precio; B son tenis Balenciaga Cargo
+1623918-1686037,1623918,1686037,DIFFERENT,alta,Balenciaga Cargo gris y crema frente a otro tenis grueso blanco y negro con cinta Balenciaga
+273037-1645899,273037,1645899,DIFFERENT,alta,patillera VGR dorada tallada frente a patillera Babyliss Pro FlashFX negra
+1654586-1998362,1654586,1998362,DIFFERENT,media,misma idea de chaqueta con cuello ovejero pero A es de gamuza negra y B de jean con costuras de mezclilla
+1654586-2252105,1654586,2252105,DIFFERENT,alta,chaqueta de hombre en gamuza negra frente a chaqueta larga de jean de dama
+1654586-2259702,1654586,2259702,DIFFERENT,alta,chaqueta de hombre en gamuza negra frente a chaqueta de jean de dama forrada en peluche
+1654586-2085783,1654586,2085783,DIFFERENT,media,mismo corte con cuello ovejero pero A es gamuza negra y B jean azul con costuras de mezclilla
+1654586-2279437,1654586,2279437,DIFFERENT,alta,chaqueta de hombre en gamuza negra frente a chaqueta cuerotex café de dama
+1663024-2271430,1663024,2271430,DIFFERENT,alta,chaqueta de jean azul claro de dama frente a chaqueta aviadora cuerotex café
+1663024-1755491,1663024,1755491,DIFFERENT,alta,chaqueta de jean de dama frente a chaqueta cuerotex acolchada de hombre
+373364-1663024,373364,1663024,DIFFERENT,alta,chaqueta de cuerina negra frente a chaqueta de jean azul claro
+1663024-1903775,1663024,1903775,DIFFERENT,alta,chaqueta de jean de dama frente a chaqueta beisbolera universitaria
+1663024-2271701,1663024,2271701,DIFFERENT,alta,chaqueta de jean azul claro frente a chaquetas de paño con cuello peluche
+1024585-1685520,1024585,1685520,DIFFERENT,alta,spray para el frizz frente a combo de suplementos quemador y drenador
+1685520-2050969,1685520,2050969,DIFFERENT,alta,combo de suplementos Bye Bye Grasa frente a crema Adeus para la piel
+1685520-2157393,1685520,2157393,DIFFERENT,alta,combo de suplementos Bye Bye Grasa frente a crema Adeus para la piel
+1689564-2214626,1689564,2214626,DIFFERENT,alta,peluche grande de gata Marie frente a llaveros de peluche de Stitch
+1375197-1716439,1375197,1716439,DIFFERENT,alta,reloj Curren 8462 azul con correa de silicona frente a reloj SKMEI 2202 negro; otra marca y modelo
+1734627-2209446,1734627,2209446,DIFFERENT,alta,combo taladro más pulidora 68V en maletín frente a taladro suelto amarillo de otra marca
+1749687-2206478,1749687,2206478,DIFFERENT,alta,combo cepillo de luz más cortapuntas frente a solo el cepillo restaurador de vapor; combo vs componente
+1745025-1749687,1745025,1749687,DIFFERENT,alta,combo Remington alisadora y cepillo secador aguacate frente a combo cepillo de luz más cortapuntas
+925651-1749687,925651,1749687,DIFFERENT,alta,combo de cepillos quitapelo para mascotas frente a combo cepillo capilar de luz más cortapuntas
+1213325-1771649,1213325,1771649,UNSURE,media,B solo muestra el logo del proveedor y una caja de envío; A es un tríptico personalizado de Hello Kitty
+1773607-1893546,1773607,1893546,DIFFERENT,alta,combo masajeador facial más cepillo capilar frente a solo el cepillo capilar; combo vs componente
+1773607-2143127,1773607,2143127,DIFFERENT,alta,combo masajeador facial más cepillo de luz frente a otro cepillo capilar redondo suelto
+1773607-1848496,1773607,1848496,DIFFERENT,alta,combo masajeador facial más cepillo capilar frente a solo el cepillo de luz; combo vs componente
+1773607-1882901,1773607,1882901,DIFFERENT,alta,combo masajeador facial más cepillo de luz frente a un cepillo capilar negro suelto
+1773607-2239210,1773607,2239210,DIFFERENT,alta,combo masajeador facial más cepillo de luz frente a cepillo capilar redondo láser suelto
+1773607-2126143,1773607,2126143,DIFFERENT,alta,combo masajeador facial más cepillo de luz frente a cepillos exfoliantes de silicona
+1773607-1973100,1773607,1973100,DIFFERENT,alta,combo masajeador facial más cepillo de luz frente a combo cepillo alisador más minimasajeador
+1633929-1773607,1633929,1773607,DIFFERENT,alta,combo de cepillo de baño y kit dental para mascotas frente a combo de belleza capilar y facial
+1773607-2176021,1773607,2176021,DIFFERENT,alta,combo cepillo de luz más masajeador facial frente a combo cojín masajeador más depilador facial
+931086-1775493,931086,1775493,DIFFERENT,alta,compresor inalámbrico suelto frente a combo impermeable más compresor; combo vs componente
+917156-1863928,917156,1863928,DIFFERENT,alta,crema humectante Pura en tubo frente a combo perfume Najah más crema con feromonas
+1182699-1876898,1182699,1876898,DIFFERENT,media,combo parlante Charge 5 más reloj T900 frente a combo que además incluye bolso mini; otro combo
+1792632-1876898,1792632,1876898,DIFFERENT,media,mismo tipo de combo bolso más Charge 5 más reloj pero A trae reloj T500 cuadrado y B reloj T900 Ultra
+1876898-2159059,1876898,2159059,DIFFERENT,alta,combo bolso más Charge 5 más T900 frente a combo bolso más T900 más audífonos M25; otro combo
+1282708-1876898,1282708,1876898,DIFFERENT,alta,combo de 2 piezas bolso más T900 frente a combo de 3 piezas que añade parlante Charge 5
+1445320-1894623,1445320,1894623,DIFFERENT,media,A camiseta blanca con estampado de luna y columpio; B conjunto negro con estampado de pasamontañas
+1894623-2142221,1894623,2142221,DIFFERENT,media,A conjunto negro con estampado grande de pasamontañas; B conjunto negro liso con logo pequeño
+1805135-1894623,1805135,1894623,DIFFERENT,alta,conjuntos oversize infantiles de varios diseños frente a conjunto de adulto con estampado de pasamontañas
+1894623-2125727,1894623,2125727,DIFFERENT,media,A conjunto negro con estampado de pasamontañas; B conjunto negro liso con letrero pequeño y franja
+1203795-1894623,1203795,1894623,DIFFERENT,alta,A camiseta crema con franja y short a cuadros; B conjunto negro con estampado de pasamontañas
+1453789-1894623,1453789,1894623,DIFFERENT,alta,A camiseta crema Best Dad Ever con short negro; B conjunto negro con estampado de pasamontañas

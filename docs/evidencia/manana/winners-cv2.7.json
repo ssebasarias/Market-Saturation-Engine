@@ -1,0 +1,373 @@
+{
+  "build": "cv2.7",
+  "clusters": 116310,
+  "with_suppliers": 116310,
+  "naive_winners": 108913,
+  "eligible": 108512,
+  "candidates": 49803,
+  "fdr": 0.054644,
+  "p_cutoff": 0.8000152548051871,
+  "status": {
+    "PENDING": 84534,
+    "REJECTED": 49,
+    "UNVERIFIED": 3109,
+    "VERIFIED": 28618
+  },
+  "prior": {
+    "form": "1 + NegBin(r, mu)",
+    "method": "mle",
+    "n_obs": 106978,
+    "r": 0.143096,
+    "mu": 0.45966,
+    "mean_S": 1.45966,
+    "var_S": 1.936204,
+    "loglik": -78262.8309,
+    "fit_params": {
+      "rho": 0.88,
+      "lam": 0.03595692572304585,
+      "pi": 0.6897,
+      "smax": 192,
+      "converged": true,
+      "counts_source": "build (estrato con embedding visual)"
+    }
+  },
+  "q_gray_tiers": [
+    0.49505,
+    0.04,
+    0.168067
+  ],
+  "q_gray_fused_edges": [
+    0.75
+  ],
+  "q_accept_unmerged": 0.386667,
+  "q_source": "pair_decisions:cv2.7 + pair_judgments sobre pares de cv2.7",
+  "lfdr_max": 0.2,
+  "source": "pair_decisions",
+  "source_build": "cv2.7",
+  "recount_mismatches": 0,
+  "supplier_identity_version": "sg-v1",
+  "supplier_identity_source": "build",
+  "clusters_fewer_identities": 2104,
+  "candidates_with_more_accounts": 375,
+  "label_overlay": {
+    "enabled": true,
+    "labels": 1222,
+    "overridden": 0,
+    "added": 0,
+    "by_source": {
+      "CLAUDE": 1222
+    }
+  },
+  "candidates_by_basis": {
+    "PENDING:claude": 78,
+    "PENDING:judge": 2,
+    "PENDING:mixed": 94,
+    "PENDING:none": 9972,
+    "PENDING:scorer": 9086,
+    "UNVERIFIED:none": 2574,
+    "UNVERIFIED:scorer": 502,
+    "VERIFIED:claude": 76,
+    "VERIFIED:mixed": 32,
+    "VERIFIED:none": 23202,
+    "VERIFIED:scorer": 4185
+  },
+  "timing_s": {
+    "load": 534.1,
+    "score": 557.42,
+    "ranking": 22.46,
+    "persist": 269.27
+  },
+  "pair_scores": {
+    "enabled": true,
+    "model_version": "ps2",
+    "features_version_expected": "psf-v1",
+    "available": true,
+    "n_rows": 10441913,
+    "n_rows_other_features": 0,
+    "provenance_available": true,
+    "pairs_builds_current": [
+      "rv2.2"
+    ],
+    "pairs_builds_of_scores": {
+      "rv2.2": 10441913
+    },
+    "n_rows_other_pairs_build": 0,
+    "n_rows_unknown_pairs_build": 0,
+    "n_evidence_pairs": 5907412,
+    "n_with_score": 5907022,
+    "n_gray_pending": 3675862,
+    "n_gray_pending_with_score": 3675862
+  },
+  "model_version": "wv2.4",
+  "ranking": {
+    "version": "ranking-v2m",
+    "candidates": 49803,
+    "deliverable": 22711,
+    "excluded_by": {
+      "margen_bajo": 11040,
+      "margen_desconocido": 4745,
+      "precio_bajo": 11388,
+      "sin_foto": 1802,
+      "sin_stock": 4,
+      "titulo_generico": 3781
+    },
+    "excluded_only_by": {
+      "margen_bajo": 7698,
+      "margen_desconocido": 3560,
+      "precio_bajo": 8004,
+      "sin_foto": 653,
+      "titulo_generico": 2059
+    },
+    "photo_placeholder": {
+      "candidates_with_placeholder_listing": 577,
+      "candidates_all_placeholder": 551,
+      "counted_by_gate": true
+    },
+    "gate": {
+      "listing_kinds": [
+        "PRODUCT"
+      ],
+      "sale_price_min_cop": 17000.0,
+      "margin_rel_min": 0.2,
+      "require_stock": true,
+      "generic_title_max_tokens": 1,
+      "require_photo": true,
+      "exclude_placeholder_photo": true
+    },
+    "order": {
+      "lfdr_edges": [
+        0.01,
+        0.02,
+        0.05,
+        0.1,
+        0.2
+      ],
+      "markup_cap": 3.2,
+      "margin_edges_cop": [
+        5000.0,
+        10000.0,
+        20000.0,
+        40000.0,
+        80000.0
+      ],
+      "min_variations": 2,
+      "min_photos": 3,
+      "min_stock_units": 100
+    },
+    "top10": [
+      {
+        "rank_v2": 1,
+        "cluster_id": 473323,
+        "winner_score_v2": 3.5301,
+        "sale_price": 97580.0,
+        "margin_bounded": 127420.0,
+        "established": 3
+      },
+      {
+        "rank_v2": 2,
+        "cluster_id": 476360,
+        "winner_score_v2": 3.5301,
+        "sale_price": 90000.0,
+        "margin_bounded": 90000.0,
+        "established": 3
+      },
+      {
+        "rank_v2": 3,
+        "cluster_id": 479058,
+        "winner_score_v2": 3.5301,
+        "sale_price": 58000.0,
+        "margin_bounded": 81900.0,
+        "established": 3
+      },
+      {
+        "rank_v2": 4,
+        "cluster_id": 479296,
+        "winner_score_v2": 3.5301,
+        "sale_price": 190000.0,
+        "margin_bounded": 90000.0,
+        "established": 3
+      },
+      {
+        "rank_v2": 5,
+        "cluster_id": 482409,
+        "winner_score_v2": 3.5301,
+        "sale_price": 60000.0,
+        "margin_bounded": 132000.0,
+        "established": 3
+      },
+      {
+        "rank_v2": 6,
+        "cluster_id": 501494,
+        "winner_score_v2": 3.5301,
+        "sale_price": 359900.0,
+        "margin_bounded": 240100.0,
+        "established": 3
+      },
+      {
+        "rank_v2": 7,
+        "cluster_id": 508832,
+        "winner_score_v2": 3.5301,
+        "sale_price": 40000.0,
+        "margin_bounded": 80000.0,
+        "established": 3
+      },
+      {
+        "rank_v2": 8,
+        "cluster_id": 509824,
+        "winner_score_v2": 3.5301,
+        "sale_price": 103000.0,
+        "margin_bounded": 82000.0,
+        "established": 3
+      },
+      {
+        "rank_v2": 9,
+        "cluster_id": 522460,
+        "winner_score_v2": 3.5301,
+        "sale_price": 90000.0,
+        "margin_bounded": 90000.0,
+        "established": 3
+      },
+      {
+        "rank_v2": 10,
+        "cluster_id": 526584,
+        "winner_score_v2": 3.5301,
+        "sale_price": 84000.0,
+        "margin_bounded": 96000.0,
+        "established": 3
+      }
+    ],
+    "written": {
+      "updated": 116310,
+      "deliverable": 22711,
+      "missing_rows": 0
+    }
+  },
+  "written": {
+    "created": 116310,
+    "updated": 0,
+    "deleted": 0,
+    "tiers_changed": 0
+  },
+  "top10": [
+    {
+      "rank": 1,
+      "cluster_id": 483845,
+      "title": "prueba 4 duplicación",
+      "n_suppliers": 1,
+      "n_accounts": 1,
+      "p_low": 0.9782,
+      "p_low_lb": 0.9739,
+      "status": "VERIFIED",
+      "margin": 0.9,
+      "score": 1.0138
+    },
+    {
+      "rank": 2,
+      "cluster_id": 518043,
+      "title": "balinera koy koy dtj",
+      "n_suppliers": 1,
+      "n_accounts": 1,
+      "p_low": 0.9782,
+      "p_low_lb": 0.9739,
+      "status": "VERIFIED",
+      "margin": 0.84,
+      "score": 1.0127
+    },
+    {
+      "rank": 3,
+      "cluster_id": 502866,
+      "title": "caiman mini",
+      "n_suppliers": 1,
+      "n_accounts": 1,
+      "p_low": 0.9782,
+      "p_low_lb": 0.9739,
+      "status": "VERIFIED",
+      "margin": 0.818,
+      "score": 1.0124
+    },
+    {
+      "rank": 4,
+      "cluster_id": 492455,
+      "title": "pines de uñas",
+      "n_suppliers": 1,
+      "n_accounts": 1,
+      "p_low": 0.9782,
+      "p_low_lb": 0.9739,
+      "status": "VERIFIED",
+      "margin": 0.9,
+      "score": 1.0123
+    },
+    {
+      "rank": 5,
+      "cluster_id": 507419,
+      "title": "balinera pfi 6004 pfi dtj 50107109",
+      "n_suppliers": 1,
+      "n_accounts": 1,
+      "p_low": 0.9782,
+      "p_low_lb": 0.9739,
+      "status": "VERIFIED",
+      "margin": 0.817,
+      "score": 1.0123
+    },
+    {
+      "rank": 6,
+      "cluster_id": 504793,
+      "title": "audifonos manoslibres speed song sg 151",
+      "n_suppliers": 1,
+      "n_accounts": 2,
+      "p_low": 0.9782,
+      "p_low_lb": 0.9739,
+      "status": "VERIFIED",
+      "margin": 0.883,
+      "score": 1.0121
+    },
+    {
+      "rank": 7,
+      "cluster_id": 518446,
+      "title": "x6 unidad lubricante sexual caliente 5g",
+      "n_suppliers": 1,
+      "n_accounts": 1,
+      "p_low": 0.9782,
+      "p_low_lb": 0.9739,
+      "status": "VERIFIED",
+      "margin": 0.733,
+      "score": 1.0119
+    },
+    {
+      "rank": 8,
+      "cluster_id": 527512,
+      "title": "ashwagandha con proteina creatina",
+      "n_suppliers": 1,
+      "n_accounts": 4,
+      "p_low": 0.9782,
+      "p_low_lb": 0.9739,
+      "status": "VERIFIED",
+      "margin": 0.722,
+      "score": 1.0117
+    },
+    {
+      "rank": 9,
+      "cluster_id": 526987,
+      "title": "uro gomitas envase de 60 y obsequio",
+      "n_suppliers": 1,
+      "n_accounts": 4,
+      "p_low": 0.9782,
+      "p_low_lb": 0.9739,
+      "status": "VERIFIED",
+      "margin": 0.708,
+      "score": 1.0114
+    },
+    {
+      "rank": 10,
+      "cluster_id": 558470,
+      "title": "oro liquido capilar 60ml",
+      "n_suppliers": 1,
+      "n_accounts": 1,
+      "p_low": 0.9782,
+      "p_low_lb": 0.9739,
+      "status": "VERIFIED",
+      "margin": 0.825,
+      "score": 1.0112
+    }
+  ]
+}
