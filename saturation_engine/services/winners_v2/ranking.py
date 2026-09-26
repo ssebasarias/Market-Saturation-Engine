@@ -34,6 +34,7 @@ columns).
 from __future__ import annotations
 
 import copy
+import dataclasses
 import re
 import statistics
 import unicodedata
@@ -50,6 +51,8 @@ from . import stats as st
 
 RANKING_V1 = "ranking-v1"
 RANKING_V2 = "ranking-v2"
+#: ranking-v2 whose ``sin_foto`` rule also sees placeholder main photos (D-332): proposal of the agente-bandas
+RANKING_V2M = "ranking-v2m"
 
 #: Gate and order parameters. Every number is justified in docs/winners-v2.md §12 with the figures of
 #: docs/evidencia/2026-09-25-ranking-v2.md (``scripts/ranking_report.py``).
@@ -77,6 +80,9 @@ RANKINGS: dict[str, dict | None] = {
             "generic_title_max_tokens": 1,
             # At least one listing with a resolvable main photo that did not fail to download everywhere.
             "require_photo": True,
+            # ranking-v2m (D-332) turns this on: a listing whose main photo is a placeholder ("PRODUCTO PRIVADO",
+            # "imagen no disponible", a logo; image_duplicates.placeholder_main_images) has no valid photo
+            "exclude_placeholder_photo": False,
         },
         "order": {
             # lfdr = 1 − p_low: bands on the 1-2-5 series; the FDR selection caps candidates at lfdr ≤ 0.20.
@@ -119,6 +125,14 @@ PHOTO_OK = "ok"            # a listing has an image hash OK today, or a visual e
 PHOTO_UNCHECKED = "unchecked"  # a resolvable URL, never downloaded by the pipeline
 PHOTO_BROKEN = "broken"    # every downloaded image of every listing failed (DOWNLOAD_ERROR / DECODE_ERROR)
 PHOTO_NONE = "none"        # no URL at all
+PHOTO_PLACEHOLDER = "placeholder"  # every listing with a URL has a placeholder main photo (ranking-v2m, D-332)
+
+
+#: ranking-v2m (**proposal**, D-332): ranking-v2 with the placeholder photos seen by ``sin_foto``. 240 deliverables of
+#: ``cv2.5`` had a "PRODUCTO PRIVADO" / "imagen no disponible" / logo main photo (H-317); the gate did not see them.
+RANKINGS[RANKING_V2M] = copy.deepcopy(RANKINGS[RANKING_V2])
+RANKINGS[RANKING_V2M]["version"] = RANKING_V2M
+RANKINGS[RANKING_V2M]["gate"]["exclude_placeholder_photo"] = True
 
 
 def get_ranking(name: str | None) -> dict | None:
@@ -180,6 +194,9 @@ class Listing:
     title: str | None = None
     identity: int | None = None  # supplier identity (supplier_groups.group_id); None = the account itself
     hygiene_version: str | None = "h1"  # None = listing_kind never classified (normalize_products)
+    #: the main photo is a placeholder ("PRODUCTO PRIVADO", "imagen no disponible", a logo; D-332). Only read when
+    #: the gate has ``exclude_placeholder_photo``
+    photo_placeholder: bool = False
 
     @property
     def eligible(self) -> bool:
@@ -215,6 +232,7 @@ class ValueFeatures:
     image_url: str | None = None
     image_product_id: int | None = None
     title_tokens: list = field(default_factory=list)
+    n_photo_placeholders: int = 0  # listings (of ``base``) whose main photo is a placeholder (D-332)
     min_product_id: int | None = None
     n_accounts: int = 0  # distinct supplier_id of the sellable listings
     n_identities: int = 0  # distinct supplier identities (= accounts without supplier_groups)
@@ -254,15 +272,22 @@ class ValueFeatures:
         self.max_photos = max((x.n_photos for x in base), default=0)
         self.any_verified = any(x.supplier_verified for x in base)
         self.plans = tuple(sorted({x.supplier_plan or "?" for x in base}))
-        # photo: the representative first, then the others in product order
+        # photo: the representative first, then the others in product order. ranking-v2m (D-332): a placeholder main
+        # photo is not a photo; if every listing with a URL has one, the status is ``placeholder``
         ordered = sorted(base, key=lambda x: (x.product_id != self.representative_product_id, x.product_id))
-        with_url = [x for x in ordered if x.image_url]
+        gate = (cfg or RANKINGS[RANKING_V2]).get("gate") or {}
+        skip_placeholder = bool(gate.get("exclude_placeholder_photo"))
+        self.n_photo_placeholders = sum(1 for x in base if x.photo_placeholder)
+        all_with_url = [x for x in ordered if x.image_url]
+        with_url = [x for x in all_with_url if not (skip_placeholder and x.photo_placeholder)]
         if any(x.photo_ok for x in with_url):
             self.photo_status = PHOTO_OK
         elif with_url and all(x.photo_failed for x in with_url):
             self.photo_status = PHOTO_BROKEN
         elif with_url:
             self.photo_status = PHOTO_UNCHECKED
+        elif all_with_url:
+            self.photo_status = PHOTO_PLACEHOLDER
         else:
             self.photo_status = PHOTO_NONE
         best = next((x for x in with_url if x.photo_ok), None) or next(
@@ -300,7 +325,7 @@ def value_gate(f: ValueFeatures, cfg: Mapping) -> list[str]:
         out.append(REASON_STOCK)
     if len(f.title_tokens) <= int(g["generic_title_max_tokens"]):
         out.append(REASON_GENERIC)
-    if g.get("require_photo") and f.photo_status in (PHOTO_NONE, PHOTO_BROKEN):
+    if g.get("require_photo") and f.photo_status in (PHOTO_NONE, PHOTO_BROKEN, PHOTO_PLACEHOLDER):
         out.append(REASON_PHOTO)
     return out
 
@@ -424,6 +449,7 @@ def gate_values(f: ValueFeatures) -> dict:
         "stock_total": f.stock_total,
         "title_tokens": f.title_tokens,
         "photo_status": f.photo_status,
+        "photo_placeholders": f.n_photo_placeholders,
         "image_url": f.image_url,
         "representative_kind": f.representative_kind,
         "product_types": list(f.product_types),
@@ -551,6 +577,15 @@ def load_value_features(build: str, cluster_ids: Sequence[int] | None = None, cf
             photo_failed=int(h_ok or 0) == 0 and int(h_bad or 0) > 0,
             supplier_verified=bool(verified), supplier_plan=plan, title=ptitle,
             identity=si.identity_of(group_of, sup), hygiene_version=hyg))
+    if (cfg.get("gate") or {}).get("exclude_placeholder_photo"):
+        # ranking-v2m (D-332): the H-150/H-152 detection of the review queue, over the listings of these clusters
+        from saturation_engine.services.image_duplicates import placeholder_main_images
+
+        marked = placeholder_main_images({x.product_id for f in feats.values() for x in f.listings})
+        if marked:
+            for f in feats.values():
+                f.listings = [dataclasses.replace(x, photo_placeholder=True) if x.product_id in marked else x
+                              for x in f.listings]
     for f in feats.values():
         f.finalize(cfg, price_min_cop=price_min_cop, margin_max_plausible=margin_max_plausible)
     return feats
