@@ -1,0 +1,60 @@
+START normalize 2026-09-25 11:51:22 :: py manage.py normalize_products --only-missing
+START hashes-missing 2026-09-25 11:51:24 :: py manage.py compute_image_hashes --only-missing
+END   normalize 2026-09-25 11:51:50 rc=0 dur=28s
+START canonicalize 2026-09-25 11:52:14 :: py manage.py canonicalize_concepts
+END   hashes-missing 2026-09-25 12:00:41 rc=0 dur=557s
+START hashes-retry 2026-09-25 12:00:50 :: py manage.py compute_image_hashes --retry-errors
+END   canonicalize 2026-09-25 12:03:07 rc=0 dur=653s
+START propagate 2026-09-25 12:03:19 :: py manage.py propagate_concepts
+START supplier-groups-paso0 2026-09-25 12:03:25 :: py manage.py build_supplier_groups --version sg-v1 --report-out docs/evidencia/refresco/supplier-groups-cv2.5.md --json-out docs/evidencia/refresco/supplier-groups-cv2.5.json
+END   supplier-groups-paso0 2026-09-25 12:03:29 rc=0 dur=4s
+END   hashes-retry 2026-09-25 12:04:42 rc=0 dur=232s
+END   propagate 2026-09-25 12:30:21 rc=0 dur=1622s
+START normalize-2 2026-09-25 12:34:25 :: py manage.py normalize_products --only-missing
+END   normalize-2 2026-09-25 12:34:46 rc=0 dur=21s
+START hashes-missing-2 2026-09-25 12:34:52 :: py manage.py compute_image_hashes --only-missing
+START embed-titles-minilm 2026-09-25 12:34:54 :: py manage.py embed_titles --only-missing --skip-bge
+END   embed-titles-minilm 2026-09-25 12:35:02 rc=1 dur=8s
+END   hashes-missing-2 2026-09-25 12:40:55 rc=0 dur=363s
+START normalize-3 2026-09-25 13:33:39 :: py manage.py normalize_products --only-missing
+END   normalize-3 2026-09-25 13:34:00 rc=0 dur=21s
+START embed-titles-minilm-2 2026-09-25 13:34:00 :: py manage.py embed_titles --only-missing --skip-bge
+END   embed-titles-minilm-2 2026-09-25 13:37:25 rc=0 dur=205s
+START hashes-missing-3 2026-09-25 13:37:31 :: py manage.py compute_image_hashes --only-missing
+END   hashes-missing-3 2026-09-25 13:46:38 rc=0 dur=547s
+START normalize-4 2026-09-25 15:08:42 :: py manage.py normalize_products --only-missing
+END   normalize-4 2026-09-25 15:09:13 rc=0 dur=31s
+START hashes-missing-4 2026-09-25 15:09:19 :: py manage.py compute_image_hashes --only-missing
+START embed-titles-minilm-3 2026-09-25 15:09:25 :: py manage.py embed_titles --only-missing --skip-bge
+END   embed-titles-minilm-3 2026-09-25 15:10:49 rc=0 dur=84s
+END   hashes-missing-4 2026-09-25 15:20:14 rc=0 dur=655s
+START paso1-normalize 2026-09-25 18:15:30 :: py manage.py normalize_products --only-missing
+END   paso1-normalize 2026-09-25 18:16:13 rc=0 dur=43s
+START paso1-embed-titles 2026-09-25 18:16:19 :: py manage.py embed_titles --only-missing
+START paso1-hashes 2026-09-25 18:16:21 :: py manage.py compute_image_hashes --only-missing
+END   paso1-hashes 2026-09-25 18:33:22 rc=139 dur=1021s
+END   paso1-embed-titles 2026-09-25 18:40:28 rc=0 dur=1449s
+START paso1-hashes-reintento 2026-09-25 18:40:44 :: py manage.py compute_image_hashes --only-missing
+END   paso1-hashes-reintento 2026-09-25 18:58:02 rc=0 dur=1038s
+START paso2-build-pairs 2026-09-25 19:31:56 :: py manage.py build_candidate_pairs --rebuild --chunk 1024 --stats-json docs/evidencia/refresco/pairs-stats-cv2.5.json
+END   paso2-build-pairs 2026-09-25 19:50:12 rc=0 dur=1096s
+START paso2-enrich 2026-09-25 19:50:35 :: py manage.py enrich_candidate_pairs --visual-max-img --phash
+END   paso2-enrich 2026-09-25 20:58:59 rc=0 dur=4104s
+START paso3-score-ps2 2026-09-25 20:59:20 :: py manage.py score_candidate_pairs --version ps2 --pairs-build rv2.1 --summary-json docs/evidencia/refresco/score-ps2-cv2.5.json
+END   paso3-score-ps2 2026-09-25 21:06:25 rc=0 dur=425s
+START paso4-supplier-groups 2026-09-25 21:07:37 :: py manage.py build_supplier_groups --version sg-v1 --report-out docs/evidencia/refresco/supplier-groups-cv2.5.md --json-out docs/evidencia/refresco/supplier-groups-cv2.5.json
+END   paso4-supplier-groups 2026-09-25 21:07:47 rc=0 dur=10s
+START paso4-clusters 2026-09-25 21:07:56 :: py manage.py build_clusters_v2 --build cv2.5 --bands bands-v2vt --scorer-version ps2 --supplier-identity sg-v1 --judge-cache-only --created-before 2026-09-25T15:00:00-05:00 --summary-json docs/evidencia/cluster-v2/summary-cv2.5.json
+END   paso4-clusters 2026-09-25 21:16:02 rc=0 dur=486s
+START paso5-winners 2026-09-25 21:16:24 :: py manage.py score_winners_v2 --build cv2.5 --pair-scores-version ps2 --ranking ranking-v2 --json-out docs/evidencia/refresco/winners-cv2.5.json
+END   paso5-winners 2026-09-25 21:26:41 rc=0 dur=617s
+START paso6-ranking-report 2026-09-25 21:28:06 :: py scripts/ranking_report.py --build cv2.5 --top 50 --out docs/evidencia/ranking-v2/informe-cv2.5.md
+START paso7-export 2026-09-25 21:28:16 :: py scripts/export_winners_for_tester.py --build cv2.5 --top 100 --deliverable-only --out docs/evidencia/tester/cv2.5/
+END   paso6-ranking-report 2026-09-25 21:28:24 rc=0 dur=18s
+START paso6-label-agreement 2026-09-25 21:28:24 :: py scripts/label_agreement_report.py --build cv2.5 --scorer-version ps2 --out docs/evidencia/etiquetas-claude/acuerdo-cv2.5.md
+END   paso7-export 2026-09-25 21:28:29 rc=0 dur=12s
+END   paso6-label-agreement 2026-09-25 21:29:00 rc=0 dur=36s
+START paso6-identidad 2026-09-25 21:29:00 :: py scripts/supplier_identity_report.py --build cv2.5 --version sg-v1 --out docs/evidencia/refresco/identidad-cv2.5.md
+END   paso6-identidad 2026-09-25 21:42:08 rc=0 dur=788s
+START paso8-publish 2026-09-25 21:43:02 :: py manage.py publish_build --build cv2.5 --notes agente-refresco: foto con corte 2026-09-25T15:00-05:00 (--created-before), juez solo cache, bands-v2vt + ps2 + sg-v1 + ranking-v2
+END   paso8-publish 2026-09-25 21:43:06 rc=0 dur=4s

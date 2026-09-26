@@ -1,0 +1,42 @@
+== top-10 entregables de cv2.5 por rank_v2
+rank_v2 | titulo | precio | sugerido | margen | identidades | cuentas | listados | p_low | estado | rep
+1 | lipoblue boost | 65000.0 | 150000.0 | 0.567 | 1 | 1 | 1 | 0.9994 | VERIFIED | 109525
+2 | reloj kairos dama pulso en acero | 97580.0 | 225000.0 | 0.566 | 1 | 1 | 1 | 0.9994 | VERIFIED | 349276
+3 | reloj joefox bambu cuero estuch | 55000.0 | 170000.0 | 0.676 | 1 | 1 | 1 | 0.9994 | VERIFIED | 417984
+4 | reloj reward metal cronografo | 90000.0 | 180000.0 | 0.500 | 1 | 1 | 1 | 0.9994 | VERIFIED | 426611
+5 | 1320g reloj joefox ana-dig metalico | 62000.0 | 159900.0 | 0.612 | 1 | 1 | 1 | 0.9994 | VERIFIED | 452523
+6 | k5 reloj matrix + linterna y multiherram | 58000.0 | 139900.0 | 0.585 | 1 | 1 | 1 | 0.9994 | VERIFIED | 526259
+7 | smarth g force | 190000.0 | 280000.0 | 0.321 | 1 | 1 | 1 | 0.9994 | VERIFIED | 538171
+8 | 2 combo reloj + perfume | 105000.0 | 230000.0 | 0.543 | 1 | 1 | 1 | 0.9994 | VERIFIED | 903797
+9 | cepillo de dientes eléctrico sónico | 200000.0 | 290000.0 | 0.310 | 1 | 1 | 1 | 0.9994 | VERIFIED | 1092424
+10 | malumeta hoverboard 8.5 pulgadas | 624900.0 | 924950.0 | 0.323 | 1 | 1 | 2 | 0.9994 | VERIFIED | 1304765
+
+== ganadores (candidatos) de cv2.3: qué son en cv2.5 (por el producto representativo)
+destino | candidatos_old | entregables_old | con_mas_identidades
+sigue candidato | 12383 | 6422 | 351
+deja de serlo: otro motivo (FDR / lfdr) | 3956 | 2377 | 1442
+deja de serlo: > 2 identidades | 612 | 379 | 612
+deja de serlo: REJECTED | 10 | 4 | 5
+
+== de los que pasan a > 2 identidades: cuántos por proveedores nuevos (listados cargados hoy en el clúster nuevo)
+dejan_por_k | con_listados_de_hoy | eran_entregables
+612 | 609 | 379
+
+== top-10 v2 de cv2.3: su destino en cv2.5
+rank_old | titulo | old_k | new_k | new_cuentas | new_listados | cand | entregable | rank_new | estado
+1 | reloj joefox metalico hombre dig | 1 | 1 | 1 | 1 | True | True | 20 | PENDING
+2 | nike air | 1 | 2 | 2 | 3 | False | False |  | PENDING
+3 | camiseta centen + balon fut premium 5 | 1 | 2 | 2 | 2 | False | False |  | PENDING
+4 | vibrador conejo barry recargable | 1 | 1 | 1 | 1 | True | True | 28 | PENDING
+5 | lipoblue boost | 1 | 1 | 1 | 1 | True | True | 1 | VERIFIED
+6 | asador tipo barril pequeño en acero inox | 1 | 1 | 1 | 2 | True | True | 27 | PENDING
+7 | reloj joefox rin giratorio | 1 | 1 | 1 | 1 | True | True | 18 | PENDING
+8 | reloj reward metal cronografo | 1 | 1 | 1 | 1 | True | True | 4 | VERIFIED
+9 | k5 reloj matrix + linterna y multiherram | 1 | 1 | 1 | 1 | True | True | 6 | VERIFIED
+10 | smarth g force | 1 | 1 | 1 | 1 | True | True | 7 | VERIFIED
+
+== candidatos de cv2.3 que dejan de serlo en cv2.5 sin cambiar k: unidades pendientes y p_low
+mas_identidades | n | p_low_old | p_low_new | unidades_old | unidades_new | con_mas_unidades | unidad_hacia_listado_de_hoy
+False | 2519 | 0.934 | 0.512 | 5.30 | 17.33 | 2483 | 2507
+True | 1447 | 0.956 | 0.264 | 3.94 | 19.88 | 1428 | 1442
+

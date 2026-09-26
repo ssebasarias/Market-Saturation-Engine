@@ -1,0 +1,10 @@
+== pairs
+FIN priv_max_GB=6,59 ws_max_GB=4,96
+== enrich
+FIN priv_max_GB=2,89 ws_max_GB=2,31
+== score
+FIN priv_max_GB=7,40 ws_max_GB=3,66
+== clusters
+FIN priv_max_GB=6,49 ws_max_GB=3,60
+== winners
+FIN priv_max_GB=5,66 ws_max_GB=2,77

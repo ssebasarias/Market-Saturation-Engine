@@ -1396,3 +1396,24 @@ Formato: **ID · Fecha · Título** → Contexto / Opciones / Decisión / Eviden
 - **Propuesta:** detener el vectorizador en CPU y relanzarlo desde la raíz de MSE con `C:/Users/guerr/Documents/DropTools/venv/Scripts/python.exe manage.py unified_product_winner --stage vectorizer --skip-checks`, con `VECTORIZER_TEXT_PER_CYCLE=0` (el pase de texto v1 necesita `sentence_transformers`) y `VECTORIZER_COMPILE=false`, añadiendo al mismo log. En GPU la versión es `fp16`, la de los 19,362 embeddings existentes. Probar antes con `--one-cycle`. La alternativa duradera es instalar un `torch` con CUDA en el `py` global (decisión del dueño: cambia el entorno de todos los procesos).
 - **Por qué no se ejecutó:** el clasificador de permisos denegó al agente detener el proceso del orquestador (12:24).
 - **Estado:** propuesta; la decide el orquestador o el dueño.
+
+## D-243 · 2026-09-25 · `cv2.5` es una foto con corte T = 15:00 y juez solo caché (decisión del orquestador, registrada por el agente-refresco)
+- **Contexto:** H-275. La línea «No hay pendientes» del vectorizador no iba a llegar hoy (loader ≈ 15,000 productos/h, vectorizador ≈ 16,000–18,500/h) y la GPU seguía ocupada por SigLIP.
+- **Decisión (orquestador, mensajes de las 14:57, 15:30 y 18:58):** corte T = 2026-09-25T15:00:00-05:00 con `build_clusters_v2 --created-before`; esperar a que no quedaran productos anteriores a T sin embedding `fp16-v1`, con plazo final a las 19:30 (quedaban 1,534); `--judge-cache-only` en `cv2.5` (el juez en vivo irá en un build posterior esta noche); resto de opciones como D-183 (`bands-v2vt`, `ps2`, `sg-v1`) y `ranking-v2`.
+- **Estado:** aplicada en `cv2.5`.
+
+## D-244 · 2026-09-25 · Se publica `cv2.5`
+- **Contexto:** criterios del encargo: tests de API en verde, ganadores puntuados con `is_deliverable`, cifras sin absurdos.
+- **Decisión:** publicar (`publish_build --build cv2.5`, 21:43). `tests/test_api_v2.py` 64 en verde; 51,298 candidatos y 24,791 entregables; 79.2 % de clústeres de un listado (85.3 % en `cv2.3`); `UNVERIFIED` 1,915 (2,701 en `cv2.3`); verificación SQL sin discrepancias. `cv2.3` (π ≈ 0.11, H-214) queda despublicado.
+- **Límites que viajan con él:** sin juez en vivo (842,129 GRAY), foto con corte T, ≈ 6,700 listados solo texto (H-275), réplicas de marca sin marcar (H-264).
+- **Estado:** vigente (operativa); el orquestador puede publicar el build con juez que lo sustituya.
+
+## D-245 · 2026-09-25 · `build_candidate_pairs --chunk 1024` en el refresco
+- **Contexto:** H-274: memoria comprometida al límite con el vectorizador y Docker en marcha.
+- **Decisión:** bloques de 1,024 filas en el kNN (defecto 2,048; runbook §6). No cambia los pares, solo el pico de memoria de cada bloque (≈ 0.6 GB en vez de ≈ 1.2 GB con 145k productos). k y umbrales, los de siempre.
+- **Estado:** aplicada en el refresco.
+
+## D-246 · 2026-09-25 · (propuesta) Calcular `visual_max_img` y `phash_min_hamming` dentro de `build_candidate_pairs`
+- **Contexto:** H-276: el enriquecimiento tarda 68 min a 145k productos por dos `UPDATE` de 7 millones de filas, y duplica el tamaño de la tabla.
+- **Propuesta:** calcular ambas columnas en memoria antes del `COPY` (el cálculo de `visual_max_img` tarda 12 s) y dejar `enrich_candidate_pairs` para rellenar huecos; y, aparte, `--build-version` en `build_candidate_pairs` (D-241) y `--pair-scores-version` en `supplier_identity_report.py` (H-278).
+- **Estado:** propuesta; sin implementar.

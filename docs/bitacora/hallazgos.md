@@ -1438,3 +1438,32 @@ Tamaño máximo de clúster según el método (T12):
 ## H-218 · 2026-09-25 · El vectorizador en modo daemon pierde memoria (≈ 2 GB/h) y acaba agotando la RAM
 - Tras 5 h 50 min en GPU (12:33 → 18:23, ≈ 2,100 ciclos de 50 productos), el proceso tenía 10.9 GB de memoria privada (working set 0.5 GB: el resto paginado), la RAM libre del equipo era de 321 MB de 15.6 GB, los ciclos pasaron de 6 s a 13–21 s y aparecieron 23 `MemoryError` en lecturas SSL de las descargas (`raw_data/logs/vectorizer-20260925.log`, desde la línea 13,657). Las descargas seguían completándose, pero todo el equipo (loader, pasada del scraper, agentes) se ralentizó por el intercambio a disco.
 - Remedio operativo: reiniciar el daemon cada ≈ 2 h (reanuda solo: toma los productos sin embedding); mejora pendiente: liberar buffers de imagen y `torch.cuda.empty_cache()` por ciclo, o limitar el daemon a N ciclos y relanzarlo desde un bucle externo.
+
+## H-275 · 2026-09-25 · [Refresco] La espera del corte T = 15:00: el vectorizador no completa antes lo anterior al corte, y la foto de `cv2.5` queda con ≈ 6,700 listados solo texto
+- Pendientes con `created_at < T`, fila en `product_images` y sin embedding `fp16-v1`: 41,928 (14:57) → 27,807 (16:12) → 9,295 (18:15) → 1,534 (19:30, plazo final). Descenso de 65–230/min: el vectorizador toma los pendientes por `product_id` ascendente (el de Dropi) y los productos anteriores y posteriores al corte están entremezclados.
+- A las 19:31 (justo antes de los pares), de 106,964 listados vendibles anteriores a T: 99,965 con embedding visual, 1,451 con fotos y sin embedding, 5,548 sin ninguna fila en `product_images`; todos con embedding bge-m3. En el build (21:08): 100,233 con visual.
+- Evidencia: [refresco §4](../evidencia/2026-09-25-refresco-cv2.5.md), `docs/evidencia/refresco/espera-corte.txt`.
+
+## H-276 · 2026-09-25 · [Refresco] Pares a ≈ 145,000 productos: 8.1 millones en 18 min, y el enriquecimiento tarda 68 min por un `UPDATE` masivo
+- `build_candidate_pairs --rebuild --chunk 1024` sobre 145,456 productos (136,701 con visual): 8,133,187 pares (7,587,298 entre proveedores), 1,093 s (cálculo 951 s: visual 254, MiniLM 177, bge 225, pHash 185; `COPY` 141.5 s); memoria privada máxima 6.59 GB. En la noche: 25,958 productos, 746,806 pares, 71.6 s. Los pares por producto pasan de 28.8 a 55.9.
+- `enrich_candidate_pairs --visual-max-img --phash`: 4,104 s (42 s en la noche). `visual_max_img` calcula en 12.3 s y tarda 2,860 s en el `UPDATE candidate_pairs … FROM _cp_upd` de 7,468,140 filas; `phash_min_hamming` 1,241 s. La tabla pasa de 2.56 GB a 5.3 GB por las versiones muertas.
+- Consecuencia: a 240k el enriquecimiento (≈ 2 h) es el paso más lento de la cadena; calcular ambas columnas antes del `COPY` de `build_candidate_pairs` lo evitaría (propuesta, D-246).
+- Evidencia: [refresco §5](../evidencia/2026-09-25-refresco-cv2.5.md), `docs/evidencia/refresco/pairs-stats-cv2.5.json`.
+
+## H-277 · 2026-09-25 · [Refresco] `cv2.5` (foto con corte, juez solo caché): 51,298 candidatos y 24,791 entregables; 27 % de los candidatos de `cv2.3` deja de serlo por el catálogo ampliado
+- Universo 106,964 listados (π ≈ 0.45); 78,619 clústeres PRODUCT (79.2 % de un listado, 85.3 % en `cv2.3`), 17,658 familias; 842,129 pares siguen GRAY (juez: 99 veredictos cacheados aplicados, 460 obsoletos).
+- Candidatos 16,961 → 51,298; entregables 9,182 → 24,791; candidatos `UNVERIFIED` 2,701 → 1,915.
+- De los 16,961 candidatos de `cv2.3`, 4,578 dejan de serlo: 612 pasan a > 2 identidades (609 con listados cargados hoy en el clúster), 3,956 caen por la FDR con k ≤ 2 (P(S ≤ 2) media 0.934 → 0.512 con el mismo k; casi todos con unidades pendientes hacia listados de hoy), 10 REJECTED. 8 del top-10 v2 de `cv2.3` siguen entregables.
+- Top-10 v2 de `cv2.5`: 10 listados de 1 identidad / 1 cuenta, P(S ≤ 2) 0.9994, VERIFIED, banda 5 (lipoblue boost, relojes Kairos / Joefox / Reward, smarth g force, cepillo sónico, hoverboard…).
+- Evidencia: [refresco §7](../evidencia/2026-09-25-refresco-cv2.5.md).
+
+## H-278 · 2026-09-25 · [Refresco] Dos informes no usan el scorer del build: `supplier_identity_report.py` puntúa con `ps1` obsoleto y `label_agreement_report.py` rotula los umbrales de `psb-v1`
+- `scripts/supplier_identity_report.py` no tiene `--pair-scores-version` y usa la config por defecto (`pair_scores_version = ps1`); tras el rebuild de pares, las 701,545 filas de `ps1` describen los pares de la noche pero se llaman `rv2.1` como los nuevos (H-272), así que el aviso de procedencia no salta. Sus cifras absolutas en `cv2.5` (45,153 candidatos con identidades) no coinciden con el build escrito (51,298); la diferencia cuentas → identidades (+512) sí es comparable.
+- `scripts/label_agreement_report.py --scorer-version ps2` compara con los umbrales de `SCORER_V1` (0.9 / 0.00378) y así lo escribe, no con `psb-v2` (0.50 / 0.005).
+- Evidencia: [refresco §7.6](../evidencia/2026-09-25-refresco-cv2.5.md).
+
+## H-279 · 2026-09-25 · [Refresco] A esta escala la BD crece 8.5 GB por build y quedan 16 GB de disco; los pasos pesados necesitan 6–7 GB de memoria cada uno
+- BD `mse_dev`: 6.5 GB (19:31) → 15 GB (21:43): `candidate_pairs` 5.3 GB, `pair_decisions` 2.6 GB, `pair_scores` 2.3 GB, `winners_v2` 1.0 GB. Disco C: 16 GB libres (99 % usado).
+- Memoria privada máxima por paso: pares 6.59 GB, enriquecimiento 2.89 GB, `ps2` 7.40 GB, clústeres 6.49 GB, ganadores 5.66 GB. Con el vectorizador (9–10.6 GB) y Docker/WSL (9.4–11.5 GB) la memoria comprometida se agota: `compute_image_hashes` cayó con `rc=139` a las 18:33 (reintento correcto) y Git Bash no podía crear procesos.
+- A 240k: `candidate_pairs` ≈ 9 GB tras el enriquecimiento y ≈ 4 GB de `pair_decisions` por build; pasos de ≈ 11–12 GB que deben correr solos.
+- Evidencia: [refresco §9](../evidencia/2026-09-25-refresco-cv2.5.md), `docs/evidencia/refresco/memoria-pasos.txt`.

@@ -1,0 +1,346 @@
+{
+  "build": "cv2.5",
+  "clusters": 78619,
+  "with_suppliers": 78619,
+  "naive_winners": 74346,
+  "eligible": 74106,
+  "candidates": 51298,
+  "fdr": 0.027408,
+  "p_cutoff": 0.8000015169004513,
+  "status": {
+    "PENDING": 54758,
+    "REJECTED": 17,
+    "UNVERIFIED": 1929,
+    "VERIFIED": 21915
+  },
+  "prior": {
+    "form": "1 + NegBin(r, mu)",
+    "method": "mle",
+    "n_obs": 73533,
+    "r": 0.15978,
+    "mu": 0.30417,
+    "mean_S": 1.30417,
+    "var_S": 0.883214,
+    "loglik": -48330.6985,
+    "fit_params": {
+      "rho": 0.88,
+      "lam": 0.029883181700733008,
+      "pi": 1.0,
+      "smax": 132,
+      "converged": true,
+      "counts_source": "build (estrato con embedding visual)"
+    }
+  },
+  "q_gray_tiers": [
+    0.152778,
+    0.038462,
+    0.122449
+  ],
+  "q_gray_fused_edges": [
+    0.75
+  ],
+  "q_accept_unmerged": 0.413333,
+  "q_source": "pair_decisions:cv2.5 + pair_judgments sobre pares de cv2.5",
+  "lfdr_max": 0.2,
+  "source": "pair_decisions",
+  "source_build": "cv2.5",
+  "recount_mismatches": 0,
+  "supplier_identity_version": "sg-v1",
+  "supplier_identity_source": "build",
+  "clusters_fewer_identities": 1079,
+  "candidates_with_more_accounts": 414,
+  "timing_s": {
+    "load": 365.42,
+    "score": 57.02,
+    "ranking": 21.02,
+    "persist": 184.78
+  },
+  "pair_scores": {
+    "enabled": true,
+    "model_version": "ps2",
+    "features_version_expected": "psf-v1",
+    "available": true,
+    "n_rows": 7587298,
+    "n_rows_other_features": 0,
+    "provenance_available": true,
+    "pairs_builds_current": [
+      "rv2.1"
+    ],
+    "pairs_builds_of_scores": {
+      "rv2.1": 7587298
+    },
+    "n_rows_other_pairs_build": 0,
+    "n_rows_unknown_pairs_build": 0,
+    "n_evidence_pairs": 2722176,
+    "n_with_score": 2721840,
+    "n_gray_pending": 1682926,
+    "n_gray_pending_with_score": 1682926
+  },
+  "model_version": "wv2.3",
+  "ranking": {
+    "version": "ranking-v2",
+    "candidates": 51298,
+    "deliverable": 24791,
+    "excluded_by": {
+      "margen_bajo": 11662,
+      "margen_desconocido": 4524,
+      "precio_bajo": 10350,
+      "sin_foto": 1149,
+      "sin_stock": 8,
+      "titulo_generico": 3574
+    },
+    "excluded_only_by": {
+      "margen_bajo": 8709,
+      "margen_desconocido": 3563,
+      "precio_bajo": 7485,
+      "sin_foto": 419,
+      "sin_stock": 3,
+      "titulo_generico": 1913
+    },
+    "gate": {
+      "listing_kinds": [
+        "PRODUCT"
+      ],
+      "sale_price_min_cop": 17000.0,
+      "margin_rel_min": 0.2,
+      "require_stock": true,
+      "generic_title_max_tokens": 1,
+      "require_photo": true
+    },
+    "order": {
+      "lfdr_edges": [
+        0.01,
+        0.02,
+        0.05,
+        0.1,
+        0.2
+      ],
+      "markup_cap": 3.2,
+      "margin_edges_cop": [
+        5000.0,
+        10000.0,
+        20000.0,
+        40000.0,
+        80000.0
+      ],
+      "min_variations": 2,
+      "min_photos": 3,
+      "min_stock_units": 100
+    },
+    "top10": [
+      {
+        "rank_v2": 1,
+        "cluster_id": 362252,
+        "winner_score_v2": 5.5301,
+        "sale_price": 65000.0,
+        "margin_bounded": 85000.0,
+        "established": 3
+      },
+      {
+        "rank_v2": 2,
+        "cluster_id": 366707,
+        "winner_score_v2": 5.5301,
+        "sale_price": 97580.0,
+        "margin_bounded": 127420.0,
+        "established": 3
+      },
+      {
+        "rank_v2": 3,
+        "cluster_id": 368412,
+        "winner_score_v2": 5.5301,
+        "sale_price": 55000.0,
+        "margin_bounded": 115000.0,
+        "established": 3
+      },
+      {
+        "rank_v2": 4,
+        "cluster_id": 368770,
+        "winner_score_v2": 5.5301,
+        "sale_price": 90000.0,
+        "margin_bounded": 90000.0,
+        "established": 3
+      },
+      {
+        "rank_v2": 5,
+        "cluster_id": 369435,
+        "winner_score_v2": 5.5301,
+        "sale_price": 62000.0,
+        "margin_bounded": 97900.0,
+        "established": 3
+      },
+      {
+        "rank_v2": 6,
+        "cluster_id": 370590,
+        "winner_score_v2": 5.5301,
+        "sale_price": 58000.0,
+        "margin_bounded": 81900.0,
+        "established": 3
+      },
+      {
+        "rank_v2": 7,
+        "cluster_id": 370766,
+        "winner_score_v2": 5.5301,
+        "sale_price": 190000.0,
+        "margin_bounded": 90000.0,
+        "established": 3
+      },
+      {
+        "rank_v2": 8,
+        "cluster_id": 378203,
+        "winner_score_v2": 5.5301,
+        "sale_price": 105000.0,
+        "margin_bounded": 125000.0,
+        "established": 3
+      },
+      {
+        "rank_v2": 9,
+        "cluster_id": 381959,
+        "winner_score_v2": 5.5301,
+        "sale_price": 200000.0,
+        "margin_bounded": 90000.0,
+        "established": 3
+      },
+      {
+        "rank_v2": 10,
+        "cluster_id": 384341,
+        "winner_score_v2": 5.5301,
+        "sale_price": 624900.0,
+        "margin_bounded": 300050.0,
+        "established": 3
+      }
+    ],
+    "written": {
+      "updated": 78619,
+      "deliverable": 24791,
+      "missing_rows": 0
+    }
+  },
+  "written": {
+    "created": 78619,
+    "updated": 0,
+    "deleted": 0,
+    "tiers_changed": 0
+  },
+  "top10": [
+    {
+      "rank": 1,
+      "cluster_id": 373867,
+      "title": "prueba 2 duplicación",
+      "n_suppliers": 1,
+      "n_accounts": 1,
+      "p_low": 0.9994,
+      "p_low_lb": 0.9983,
+      "status": "VERIFIED",
+      "margin": 0.9,
+      "score": 1.0335
+    },
+    {
+      "rank": 2,
+      "cluster_id": 388328,
+      "title": "audifonos manoslibres speed song sg 151",
+      "n_suppliers": 1,
+      "n_accounts": 2,
+      "p_low": 0.9994,
+      "p_low_lb": 0.9983,
+      "status": "VERIFIED",
+      "margin": 0.883,
+      "score": 1.0332
+    },
+    {
+      "rank": 3,
+      "cluster_id": 392352,
+      "title": "shilajit gomas envase de 30 und",
+      "n_suppliers": 1,
+      "n_accounts": 2,
+      "p_low": 0.9994,
+      "p_low_lb": 0.9983,
+      "status": "VERIFIED",
+      "margin": 0.833,
+      "score": 1.0325
+    },
+    {
+      "rank": 4,
+      "cluster_id": 425839,
+      "title": "oro liquido capilar 60ml dropi cup",
+      "n_suppliers": 1,
+      "n_accounts": 1,
+      "p_low": 0.9994,
+      "p_low_lb": 0.9983,
+      "status": "VERIFIED",
+      "margin": 0.825,
+      "score": 1.0324
+    },
+    {
+      "rank": 5,
+      "cluster_id": 430152,
+      "title": "pulmosan hereda helix + propoleo 120ml",
+      "n_suppliers": 1,
+      "n_accounts": 2,
+      "p_low": 0.9994,
+      "p_low_lb": 0.9983,
+      "status": "VERIFIED",
+      "margin": 0.829,
+      "score": 1.032
+    },
+    {
+      "rank": 6,
+      "cluster_id": 412530,
+      "title": "concha vitafer bolsa",
+      "n_suppliers": 1,
+      "n_accounts": 1,
+      "p_low": 0.9994,
+      "p_low_lb": 0.9983,
+      "status": "VERIFIED",
+      "margin": 0.9,
+      "score": 1.0319
+    },
+    {
+      "rank": 7,
+      "cluster_id": 420488,
+      "title": "bestia negra megaoferta max",
+      "n_suppliers": 1,
+      "n_accounts": 1,
+      "p_low": 0.9994,
+      "p_low_lb": 0.9983,
+      "status": "VERIFIED",
+      "margin": 0.9,
+      "score": 1.0319
+    },
+    {
+      "rank": 8,
+      "cluster_id": 404336,
+      "title": "shilajit de ashwaganda y proteinavegan",
+      "n_suppliers": 1,
+      "n_accounts": 2,
+      "p_low": 0.9994,
+      "p_low_lb": 0.9983,
+      "status": "VERIFIED",
+      "margin": 0.722,
+      "score": 1.0318
+    },
+    {
+      "rank": 9,
+      "cluster_id": 434184,
+      "title": "retardante multi orgams crema",
+      "n_suppliers": 1,
+      "n_accounts": 1,
+      "p_low": 0.9994,
+      "p_low_lb": 0.9983,
+      "status": "VERIFIED",
+      "margin": 0.891,
+      "score": 1.0317
+    },
+    {
+      "rank": 10,
+      "cluster_id": 379729,
+      "title": "pin de uñas",
+      "n_suppliers": 1,
+      "n_accounts": 1,
+      "p_low": 0.9994,
+      "p_low_lb": 0.9983,
+      "status": "VERIFIED",
+      "margin": 0.9,
+      "score": 1.0316
+    }
+  ]
+}

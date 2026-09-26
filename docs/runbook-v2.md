@@ -175,8 +175,10 @@ El login a Dropi está bloqueado en las sesiones de agente (H-019, D-008): el sc
 #    RAW_DIR=<ruta>/market-saturation-engine/raw_data   (archivos raw_products_*.jsonl)
 # 1) Carga (un ciclo y sale); lee RAW_DIR/*.jsonl y los archiva en RAW_DIR/processed/
 RAW_DIR=<ruta>/raw_data py manage.py unified_product_winner --stage loader --one-cycle
-# 1b) Embedding visual de los productos nuevos (worker v1; ver la nota)
-py manage.py unified_product_winner --stage vectorizer --one-cycle
+# 1b) Embedding visual de los productos nuevos (worker v1; ver la nota). Con un torch con CUDA: el `py` global
+#     de esta máquina es solo CPU (H-270); el venv de DropTools sí tiene CUDA (D-242). Anote la hora de la
+#     última línea «No hay pendientes» (o fije un corte T, D-243): es el --created-before del paso 6
+PYTHONIOENCODING=utf-8 VECTORIZER_TEXT_PER_CYCLE=0 VECTORIZER_COMPILE=false   C:/Users/guerr/Documents/DropTools/venv/Scripts/python.exe manage.py unified_product_winner --stage vectorizer --skip-checks --one-cycle
 # 2) Higiene solo de las filas nuevas o con otra versión de reglas
 py manage.py normalize_products --only-missing
 # 3) Hashes de las imágenes nuevas
@@ -184,18 +186,23 @@ py manage.py compute_image_hashes --only-missing
 # 4) Embeddings de título nuevos o cuyo title_clean cambió
 py manage.py embed_titles --only-missing
 # 5) Pares candidatos: siempre completo (un solo build en la tabla)
-py manage.py build_candidate_pairs --rebuild
+py manage.py build_candidate_pairs --rebuild --chunk 1024 --stats-json docs/evidencia/refresco/pairs-stats.json
 py manage.py enrich_candidate_pairs --visual-max-img --phash
 # 5b) Re-puntuar los pares nuevos: tras cada rebuild las filas de ps1 describen los pares viejos hasta
 #     repetir este paso. Cada fila guarda su procedencia (pairs_build_version, features_hash, model_sha1);
 #     el clusterizador y ganadores avisan si leen puntuaciones de otro build de pares (D-164, D-172)
-py manage.py score_candidate_pairs --version ps1 --pairs-build rv2.2
+#     El build de pares se llama siempre rv2.1 (constante services/retrieval.BUILD_VERSION, D-241): la procedencia
+#     no distingue un rebuild de otro; compruebe scored_at > candidate_pairs.created_at y el conteo (H-272)
+py manage.py score_candidate_pairs --version ps2 --pairs-build rv2.1 --summary-json docs/evidencia/refresco/score-ps2.json
 # 5c) Identidad de proveedor: cuentas del mismo negocio -> un proveedor (D-221); justo antes de los clústeres
 py manage.py build_supplier_groups --version sg-v1
 # 6) Clústeres y ganadores con un build NUEVO (no pise el anterior para poder comparar);
 #    con lo adoptado en D-183: bandas bands-v2vt, scorer ps2 (psb-v2), identidades sg-v1
 py manage.py build_clusters_v2 --build cv2.2-nj --no-judge --bands bands-v2vt --scorer-version ps2 --supplier-identity sg-v1
 py manage.py build_clusters_v2 --build cv2.2 --judge-budget-minutes 45 --bands bands-v2vt --scorer-version ps2 --supplier-identity sg-v1
+#     Con el loader en marcha, fije la foto del catálogo (D-240, H-271): solo listados cargados hasta el corte, con zona.
+#     Sin GPU libre para el juez: --judge-cache-only (así se hizo cv2.5, D-243)
+py manage.py build_clusters_v2 --build cv2.5 --bands bands-v2vt --scorer-version ps2 --supplier-identity sg-v1     --judge-cache-only --created-before 2026-09-25T15:00:00-05:00 --summary-json docs/evidencia/cluster-v2/summary-cv2.5.json
 py manage.py score_winners_v2 --build cv2.2 --pair-scores-version ps2   # cuenta con la identidad que registró el build
 #     ranking-v2 (propuesta D-230…D-235): además la compuerta de valor y rank_v2 (--ranking ranking-v1 es el defecto)
 py manage.py score_winners_v2 --build cv2.2 --pair-scores-version ps2 --ranking ranking-v2
@@ -216,8 +223,19 @@ Notas del refresco:
 - **Antes del paso 1**, compruebe la secuencia de `product_images` (§2.2, H-087).
 - **Paso 1b (vectorizer).** La secuencia de refresco del plan no lo menciona (H-143), pero sin él los productos
   nuevos no tienen embedding visual: quedan en el camino solo-texto, cuyo recall de duplicados es ≈ 18 %
-  (H-072) y salen `UNVERIFIED`. El vectorizer v1 **no se ejecutó esta
-  noche** (los 19,407 embeddings visuales se importaron de DropTools), así que su tiempo no está medido.
+  (H-072) y salen `UNVERIFIED`. Medido el 2026-09-25 en GPU (venv de DropTools): ≈ 15,800–18,500 productos/h,
+  limitado por la descarga; en CPU ≈ 0.23 productos/s (inviable). `model_version` lleva el tipo de dato (`fp16` en GPU,
+  `fp32` en CPU): un proceso en CPU re-vectoriza todo lo que la GPU ya hizo, y `build_candidate_pairs` lee
+  `product_embeddings` sin filtrar por versión (H-270, [refresco §3](evidencia/2026-09-25-refresco-cv2.5.md)). En modo
+  daemon pierde memoria (H-218).
+- **Refresco medido a escala (2026-09-25, [evidencia](evidencia/2026-09-25-refresco-cv2.5.md) §0, §9):** con 145,456
+  productos, pares 1,093 s (8.1 M pares, pico 6.6 GB), `enrich_candidate_pairs` 4,104 s (el `UPDATE` masivo es el
+  cuello, H-276), `ps2` 425 s, `build_clusters_v2` sin juez en vivo 486 s (107k listados), `score_winners_v2` 617 s;
+  cadena tras el vectorizador ≈ 2 h 15 min. Los pasos pesados necesitan 6–7 GB de memoria cada uno: no los corra con
+  el vectorizador y Docker a la vez si la memoria comprometida está al límite (H-274, H-279), y vigile el disco (la
+  BD pasó de 6.5 a 15 GB).
+- **Informes tras el refresco (H-278):** `scripts/supplier_identity_report.py` puntúa con `ps1` (defecto) y, tras un
+  rebuild de pares, esas filas son de los pares viejos: sus cifras absolutas no son las del build.
 - El **paso 5** reemplaza todos los pares (`TRUNCATE` + `COPY`). Mientras corre, la cola de revisión de la API
   queda bloqueada (H-135: esta parte sigue abierta; la publicación de builds de clústeres ya es atómica, D-170).
 - El **paso 7** puede ir antes del 6 si hay tiempo de GPU: así las familias del build nuevo ya usan los
