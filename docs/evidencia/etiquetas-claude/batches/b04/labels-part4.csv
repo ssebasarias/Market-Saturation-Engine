@@ -1,0 +1,62 @@
+pair_id,pid_a,pid_b,label,confidence,reason
+293526-2026410,293526,2026410,DIFFERENT,alta,A neceser/bolso con estampado de huellas; B peluche de personaje para perro
+293526-2189649,293526,2189649,DIFFERENT,alta,A neceser/bolso canino estampado; B masajeador eléctrico para perros
+293526-1863688,293526,1863688,DIFFERENT,alta,A neceser/bolso canino; B cortaúñas con lima en blíster
+293526-2201449,293526,2201449,DIFFERENT,alta,A neceser/bolso canino; B máquina peluquera Geemy GM-1023
+293526-2147136,293526,2147136,DIFFERENT,alta,A neceser/bolso canino con huellas; B kit grooming con máquina recargable y accesorios
+116291-293526,116291,293526,DIFFERENT,alta,A palo selfie flexible para celular; B neceser/bolso canino estampado
+293526-1687451,293526,1687451,DIFFERENT,alta,A neceser/bolso canino; B pechera arnés naranja para perro
+293526-2246559,293526,2246559,DIFFERENT,alta,A neceser/bolso canino; B peluquera Gemei con peines y accesorios en maletín
+422909-563029,422909,563029,DIFFERENT,alta,A retroexcavadora de juguete de mano; B camión montable andadera lila PF960-2
+563029-1913936,563029,1913936,DIFFERENT,alta,A camión montable andadera lila; B camión nodriza verde con vehículos pequeños
+563029-1902243,563029,1902243,DIFFERENT,alta,A camión montable andadera lila; B tractomula verde con contenedor rojo de mano
+563029-1945332,563029,1945332,DIFFERENT,alta,A camión montable andadera lila; B set de camioncitos pequeños en caja
+388182-563029,388182,563029,DIFFERENT,alta,A set de 6 carritos de construcción a impulso; B camión montable andadera lila
+563029-1902277,563029,1902277,DIFFERENT,alta,A camión montable andadera lila; B tractomula portacarros roja y azul
+563029-1902271,563029,1902271,DIFFERENT,alta,A camión montable andadera lila; B tractomula portacarros con carritos
+563029-1902238,563029,1902238,DIFFERENT,alta,A camión montable andadera lila; B tractomula cisterna naranja y turquesa
+563029-1902280,563029,1902280,DIFFERENT,alta,A camión montable andadera lila; B tractomula portacarros con vehículos safari
+563029-1814563,563029,1814563,DIFFERENT,alta,A camión montable andadera lila; B set de 6 camiones de construcción amarillos
+422943-563029,422943,563029,DIFFERENT,alta,A set de 6 carritos de construcción a impulso; B camión montable andadera lila
+563029-1842567,563029,1842567,DIFFERENT,alta,A camión montable andadera lila; B camión excavadora amarillo en caja
+594600-2190675,594600,2190675,UNSURE,alta,foto A es captura de un panel de analítica (no el tenis); B sin fotos; títulos genéricos
+594600-2115970,594600,2115970,UNSURE,alta,foto A es captura de un panel de analítica; título TENIS PUMA genérico; B tenis Puma blanco
+594600-1734107,594600,1734107,UNSURE,alta,foto A es captura de un panel de analítica; título genérico; B tenis Puma crema
+594600-1500423,594600,1500423,UNSURE,alta,foto A es captura de un panel de analítica; título genérico; B tenis Puma negro y rojo
+594600-2092579,594600,2092579,UNSURE,media,foto A es captura de un panel de analítica; B otra marca (Dogliani) pero A no muestra modelo
+594600-1776093,594600,1776093,UNSURE,alta,foto A es captura de un panel de analítica; título genérico; B tenis Puma rojo dama
+594600-1841787,594600,1841787,UNSURE,media,foto A es captura de un panel de analítica; B tenis blanco con velcro sin marca Puma
+594600-2185375,594600,2185375,UNSURE,alta,foto A es captura de un panel de analítica; título genérico; B Puma cámara de aire negro
+594600-1986035,594600,1986035,UNSURE,alta,foto A es captura de un panel de analítica; título genérico; B Puma Ferrari negro
+594600-2114985,594600,2114985,UNSURE,alta,foto A es captura de un panel de analítica; título genérico; B Puma street 4 colores
+594600-986264,594600,986264,UNSURE,alta,foto A es captura de un panel de analítica; B mezcla modelos Jordan/Skechers
+594600-1652526,594600,1652526,UNSURE,alta,foto A es captura de un panel de analítica; título genérico; B Puma blanco clásico
+670768-1236427,670768,1236427,VARIANT,media,misma cama dona peluda antiestrés; A es talla XXL 120 cm y B talla sin indicar
+670711-1236427,670711,1236427,VARIANT,baja,A sin fotos (403) pero texto = cama dona antiestrés talla M igual a 670768; B cama dona
+314656-670768,314656,670768,VARIANT,media,misma cama dona peluda antiestrés gris/beige; B es la talla XXL
+314656-670711,314656,670711,VARIANT,baja,B sin fotos (403) pero texto = cama dona antiestrés talla M; A cama dona Comfy
+670768-1474781,670768,1474781,DIFFERENT,alta,A cama dona peluda; B silla plegable redonda con diseño de mariquita
+670711-1474781,670711,1474781,DIFFERENT,media,A sin fotos pero texto cama dona antiestrés; B silla plegable de mariquita
+805501-860862,805501,860862,DIFFERENT,alta,A frascos de té matcha Mattia; B combo billetera correa y llavero de cuero
+805501-2124490,805501,2124490,DIFFERENT,alta,A frascos de té matcha Mattia; B coche de bebé de tres llantas
+805501-1389471,805501,1389471,DIFFERENT,alta,A frascos de té matcha Mattia; B par de bisagras de mueble de 3 pulgadas
+805501-2133333,805501,2133333,DIFFERENT,alta,A frascos de té matcha Mattia; B enterizo de encaje vinotinto
+805501-1937212,805501,1937212,DIFFERENT,alta,A frascos de té matcha Mattia; B estuche de perfume Versace Eros 3 piezas
+820013-1375558,820013,1375558,DIFFERENT,alta,A peluche gigante del gato Lucifer; B bota/tenis CAT azul
+820013-1596273,820013,1596273,SAME,media,mismo peluche gato Lucifer (nariz rosa; oreja morada; ojos verdes; bozal punteado); B solo primer plano
+820013-2240934,820013,2240934,DIFFERENT,alta,A peluche gato Lucifer; B pala para arenero de gatos con soporte
+686004-820013,686004,820013,DIFFERENT,alta,A manta/cobija con estampado de gato; B peluche gato Lucifer
+820013-1863685,820013,1863685,DIFFERENT,alta,A peluche gato Lucifer; B rascador esquinero para gatos
+366148-820013,366148,820013,DIFFERENT,alta,A jeringa dispensadora de pastillas para mascotas; B peluche gato Lucifer
+820013-2144781,820013,2144781,DIFFERENT,alta,A peluche gato Lucifer; B pestañina Cat de maquillaje
+820013-1139267,820013,1139267,DIFFERENT,alta,A peluche gato Lucifer; B collar calmante de feromonas para gato
+820013-1862710,820013,1862710,DIFFERENT,alta,A peluche gato Lucifer; B arco rascador/masajeador para gato
+820013-1874501,820013,1874501,DIFFERENT,alta,A peluche gato Lucifer; B tenis deportivo verde menta
+820013-1507947,820013,1507947,DIFFERENT,alta,A peluche gato Lucifer; B diadema audífonos con orejas de gato
+612813-820013,612813,820013,SAME,media,mismo peluche Lucifer: vientre crema; patas blancas con almohadilla gris; bozal punteado; tamaño no confirmado
+847970-1996325,847970,1996325,DIFFERENT,alta,A cuadro lienzo de la Sagrada Familia; B figura/estatua de resina de la Sagrada Familia
+192707-847970,192707,847970,DIFFERENT,alta,A cuadro de 5 piezas estilo moderno; B lienzo único de pintura clásica
+750231-913853,750231,913853,DIFFERENT,alta,A patillera T99 dorada tipo Buda; B pulidor de uñas SML M7
+913853-1624274,913853,1624274,DIFFERENT,alta,A pulidor de uñas SML M7; B audífonos inalámbricos M60
+1057842-2086556,1057842,2086556,DIFFERENT,media,A cobija piel de durazno lisa unicolor; B cobija ovejera con textura trenzada en relieve
+1275963-1709213,1275963,1709213,DIFFERENT,alta,A combo masajeador frío/calor + crema depilatoria; B cepillo limpiador facial KIT010

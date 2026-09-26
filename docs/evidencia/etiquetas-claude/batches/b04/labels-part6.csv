@@ -1,0 +1,58 @@
+pair_id,pid_a,pid_b,label,confidence,reason
+1663024-1904326,1663024,1904326,DIFFERENT,media,B foto PRODUCTO PRIVADO; título B chaqueta beisbolera Oklahoma vs A chaqueta de jean licrada tipo Levis
+1716439-2189669,1716439,2189669,DIFFERENT,alta,A reloj SKMEI 2202 suelto; B combo con billetera; correa; bolso y otro reloj tipo G-Shock
+1718200-1747766,1718200,1747766,DIFFERENT,alta,A bicicleta de niña rin 16 con canasta; B bicicleta tipo moto rin 12
+1718200-2012222,1718200,2012222,DIFFERENT,alta,A bicicleta de niña rin 16 con pedales; B bicicleta de equilibrio sin pedales para bebé
+1734627-2160390,1734627,2160390,DIFFERENT,alta,A combo taladro + pulidora 68V naranja/negro; B solo taladro amarillo tipo DeWalt
+1567183-1734627,1567183,1734627,DIFFERENT,media,ambos combo taladro + pulidora 68V pero A kit amarillo McCraft y B kit naranja/negro con otro maletín
+1749687-2051502,1749687,2051502,DIFFERENT,alta,A combo cepillo vapor + quita horquilla; B solo el cepillo masajeador vapor
+1749687-2081803,1749687,2081803,DIFFERENT,alta,A combo cepillo vapor + quita horquilla; B solo cepillo masajeador vapor
+1749687-2216249,1749687,2216249,DIFFERENT,alta,A combo capilar cepillo + quita horquilla; B combo mascotas arenero + cepillo vapor
+1453122-1749687,1453122,1749687,DIFFERENT,alta,A combo Remington cepillo secador + plancha aguacate; B combo cepillo luz roja + quita horquilla
+1670858-1749687,1670858,1749687,DIFFERENT,alta,A combo ProNova ondulador triple + cepillo secador; B combo cepillo luz roja + quita horquilla
+1343437-1749687,1343437,1749687,DIFFERENT,alta,A combo cepillo secador + plancha aguacate; B combo cepillo luz roja + quita horquilla
+1749687-1771608,1749687,1771608,DIFFERENT,alta,A combo cepillo luz roja + quita horquilla; B combo cepillo secador + plancha aguacate
+1218819-1771649,1218819,1771649,UNSURE,media,B solo logo cuadrosymas y caja de envío; A tríptico diseño Cars; tamaño de A desconocido vs B 70x120 cm
+978387-1771649,978387,1771649,UNSURE,media,B solo logo cuadrosymas y caja de envío; A tríptico diseño Encanto sin medidas; no se puede comparar
+1773607-2217025,1773607,2217025,DIFFERENT,alta,A combo cepillo luz roja + masajeador facial; B solo cepillo capilar rojo redondo de otro diseño
+1773607-2173475,1773607,2173475,DIFFERENT,alta,A combo cepillo luz roja + masajeador facial; B solo cepillo capilar rojo redondo de otro diseño
+915542-1773607,915542,1773607,DIFFERENT,alta,A combo esponja de silicona + cepillo eléctrico rosado; B combo cepillo luz roja + masajeador facial
+1773607-2255718,1773607,2255718,DIFFERENT,alta,A combo cepillo luz roja + masajeador facial; B kit capilar de 4 piezas (cepillo; atomizador; aplicador)
+1773607-1852218,1773607,1852218,DIFFERENT,alta,A combo cepillo luz roja + masajeador facial; B cepillo de silicona para champú rosado
+1773607-2080007,1773607,2080007,DIFFERENT,alta,A combo cepillo luz roja + masajeador facial; B cepillo de silicona negro para champú
+1633761-1773607,1633761,1773607,DIFFERENT,alta,A combo esponja de silicona + cepillo eléctrico rosado; B combo cepillo luz roja + masajeador facial
+1773607-2020846,1773607,2020846,DIFFERENT,alta,A combo cepillo luz roja + masajeador facial; B combo cepillo alisador + mini masajeador
+1775493-1947192,1775493,1947192,DIFFERENT,alta,A combo impermeable + compresor inalámbrico; B solo el compresor inalámbrico
+1775493-1912189,1775493,1912189,DIFFERENT,alta,A combo impermeable + compresor inalámbrico; B compresor con cable de encendedor amarillo
+1815872-2054817,1815872,2054817,DIFFERENT,alta,A combo gramera vaso + portarrollos; B lonchera eléctrica rosada
+1815872-2200667,1815872,2200667,DIFFERENT,alta,A combo gramera vaso + portarrollos; B combo ondulador triple + plancha
+14069-1833993,14069,1833993,DIFFERENT,alta,A cortapelo dorado/negro clásico; B cortapelo azul con aspiración ref 2108
+1833993-2262801,1833993,2262801,DIFFERENT,alta,A cortapelo de mascota con aspiración; B oso de peluche gigante rosado
+323619-1833993,323619,1833993,DIFFERENT,alta,A cortapelo VGR V-660 transparente con peines; B cortapelo de mascota con aspiración 2108
+1645937-1833993,1645937,1833993,DIFFERENT,alta,A cortapelo VGR-919 dorado para personas; B cortapelo de mascota azul con aspiración 2108
+1653070-1833993,1653070,1833993,DIFFERENT,alta,A cortapelo VGR-919 dorado para personas; B cortapelo de mascota azul con aspiración 2108
+1833993-2008652,1833993,2008652,DIFFERENT,alta,A cortapelo de mascota con aspiración; B peluche Stitch roncador
+766065-1833993,766065,1833993,DIFFERENT,alta,A peluche Kuromi gigante; B cortapelo de mascota con aspiración
+1591779-1833993,1591779,1833993,DIFFERENT,alta,A peluche nutria para bebé con luz y música; B cortapelo de mascota con aspiración
+120518-1833993,120518,1833993,DIFFERENT,alta,A peluche dragón blanco (Furia Luminosa); B cortapelo de mascota con aspiración
+1833993-2214626,1833993,2214626,DIFFERENT,alta,A cortapelo de mascota con aspiración; B peluches llavero de Stitch
+1370923-1833993,1370923,1833993,DIFFERENT,alta,A kit cortapelo mascotas Geemy con cortaúñas y peines; B cortapelo azul con aspiración 2108
+1833993-2246559,1833993,2246559,DIFFERENT,alta,A cortapelo azul con aspiración 2108; B kit cortapelo Gemei rojo con cable y maletín
+1834456-1851166,1834456,1851166,DIFFERENT,alta,A combo sartén + organizador + canasta; B par de frascos destapa cañerías
+1834456-2140373,1834456,2140373,DIFFERENT,alta,A combo cocina sartén + organizador + canasta; B sandalia plana tipo Prada café
+1834456-2151205,1834456,2151205,DIFFERENT,alta,A combo cocina sartén + organizador + canasta; B tenis bota Nike LeBron negro/dorado
+1834456-1864269,1834456,1864269,UNSURE,media,B foto PRODUCTO PRIVADO de Life & Natura y título genérico combo 2; A combo de cocina
+1834456-1843539,1834456,1843539,DIFFERENT,alta,A combo cocina sartén + organizador + canasta; B combo 6 perfumes réplica + perfumeros
+1834456-2017696,1834456,2017696,DIFFERENT,alta,A combo cocina sartén + organizador + canasta; B 3x1 bolso + audífonos M90 + smartwatch T500
+1857302-2263009,1857302,2263009,VARIANT,media,mismo modelo Puma Palermo (puntera en T; suela goma; etiqueta dorada); B en blanco/gris/negro
+1637956-1857302,1637956,1857302,DIFFERENT,alta,A Puma Suede XL negra con suela blanca; B Puma Palermo negra con suela de goma
+1462473-1857302,1462473,1857302,DIFFERENT,alta,A Puma Suede clásica con suela blanca; B Puma Palermo negra con suela de goma
+1857302-1895406,1857302,1895406,DIFFERENT,alta,A Puma Palermo negra; B Puma retro runner blanca con suela gruesa
+1857302-2195287,1857302,2195287,DIFFERENT,alta,A Puma Palermo negra suela goma; B Puma Suede XL negra con estampado BMW y suela negra
+1857302-2196273,1857302,2196273,DIFFERENT,alta,A Puma Palermo negra suela goma; B Puma runner negra con suela naranja gruesa
+1857302-1895129,1857302,1895129,DIFFERENT,alta,A Puma Palermo negra; B tenis runner Nike blanco pese a título Puma retro
+1857302-2187492,1857302,2187492,DIFFERENT,alta,A tenis Puma Palermo; B llavero de zapatilla en miniatura
+1857302-2108317,1857302,2108317,DIFFERENT,alta,A Puma Palermo negra suela goma; B Puma runner roja de malla
+1857302-2263011,1857302,2263011,SAME,media,mismo Puma Palermo negro de gamuza con franja blanca y suela goma (desc. de A dice suede); B foto real
+1857302-2116227,1857302,2116227,DIFFERENT,media,B título Palermo pero foto modelo tipo Park Lifestyle con PUMA grande en lengüeta y suela gruesa
+1857302-2156648,1857302,2156648,VARIANT,media,mismo Puma Palermo (puntera en T de gamuza; etiqueta dorada; suela goma); B en blanco/gris/negro

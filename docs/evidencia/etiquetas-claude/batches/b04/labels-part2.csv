@@ -1,0 +1,62 @@
+pair_id,pid_a,pid_b,label,confidence,reason
+839359-1904702,839359,1904702,DIFFERENT,alta,Vaporfly Next% 3 de ruta vs Pegasus Trail 5 de trail; suela y caña distintas
+417523-1568533,417523,1568533,DIFFERENT,media,ambos relojes rin giratorio pero JR2088 Joefox vs G-Force; diseño de radios y marca distintos
+417523-658095,417523,658095,DIFFERENT,media,G-Force rin con radios en Y múltiple vs Joefox JR2088 de radios torcidos; otra marca y modelo
+417523-2040304,417523,2040304,DIFFERENT,media,render de rin de 5 radios dobles azul; no coincide con el rin torcido del JR2088 Joefox
+121110-1851089,121110,1851089,DIFFERENT,alta,juego de sábanas estampado vs cubrelecho acolchado unifaz; otro producto de cama
+452620-1835454,452620,1835454,DIFFERENT,alta,Joefox 1948DG metálico ana-digi vs Foxbox G10 de caucho deportivo; otro modelo
+452620-637821,452620,637821,DIFFERENT,alta,Joefox 1948DG ana-digi de hombre vs reloj de dama facetado oro rosa marca Seno
+452620-827019,452620,827019,DIFFERENT,alta,Q&Q analógico plateado sencillo vs Joefox 1948DG ana-digi deportivo
+452620-825709,452620,825709,DIFFERENT,alta,Q&Q analógico bicolor con fecha vs Joefox 1948DG ana-digi deportivo
+452620-829893,452620,829893,DIFFERENT,alta,Q&Q analógico dorado de vestir vs Joefox 1948DG ana-digi deportivo
+452620-830011,452620,830011,DIFFERENT,alta,Q&Q analógico esfera blanca de vestir vs Joefox 1948DG ana-digi deportivo
+452620-829945,452620,829945,DIFFERENT,alta,Q&Q analógico bicolor delgado vs Joefox 1948DG ana-digi deportivo
+452620-825557,452620,825557,DIFFERENT,alta,Q&Q analógico dorado con fecha vs Joefox 1948DG ana-digi deportivo
+452620-2219989,452620,2219989,DIFFERENT,alta,Poedagar estilo Nautilus oro rosa analógico vs Joefox 1948DG ana-digi deportivo
+452902-1835454,452902,1835454,DIFFERENT,alta,Joefox 1941BG metálico dorado ana-digi vs Foxbox G10 de caucho azul
+452902-637821,452902,637821,DIFFERENT,alta,Joefox 1941BG ana-digi de hombre vs reloj de dama facetado oro rosa Seno
+452902-827019,452902,827019,DIFFERENT,alta,Q&Q analógico plateado sencillo vs Joefox 1941BG ana-digi dorado
+452902-825709,452902,825709,DIFFERENT,alta,Q&Q analógico bicolor con fecha vs Joefox 1941BG ana-digi dorado
+452902-829893,452902,829893,DIFFERENT,alta,Q&Q analógico dorado de vestir vs Joefox 1941BG ana-digi con bisel numerado
+452902-830011,452902,830011,DIFFERENT,alta,Q&Q analógico esfera blanca vs Joefox 1941BG ana-digi dorado
+452902-829945,452902,829945,DIFFERENT,alta,Q&Q analógico bicolor delgado vs Joefox 1941BG ana-digi dorado
+452902-825557,452902,825557,DIFFERENT,alta,Q&Q analógico dorado con fecha vs Joefox 1941BG ana-digi con bisel numerado
+452902-2219989,452902,2219989,DIFFERENT,alta,Poedagar estilo Nautilus oro rosa vs Joefox 1941BG ana-digi dorado
+1836801-1999609,1836801,1999609,DIFFERENT,alta,casco motocross con gráfico de dientes vs HRO MX 330 doble propósito con visor; otro modelo
+1671178-1836801,1671178,1836801,DIFFERENT,alta,gorro balaclava para debajo del casco vs casco motocross; accesorio vs producto
+1836801-1967031,1836801,1967031,DIFFERENT,alta,bermuda jean biker con pedrería vs casco motocross; otro tipo de producto
+7430-1836801,7430,1836801,DIFFERENT,alta,biker de neopreno tipo faja vs casco motocross; otro tipo de producto
+1647457-1836801,1647457,1836801,DIFFERENT,alta,conjunto de ropa camiseta LOVE vs casco motocross; otro tipo de producto
+2124120-2141712,2124120,2141712,DIFFERENT,alta,colágeno Nutrición Celular frasco negro vs Extractos Mágicos con citrato de magnesio promo x3
+2141712-2149192,2141712,2149192,DIFFERENT,alta,Extractos Mágicos con citrato promo 2x3 vs Nasca Salud con cloruro de magnesio; otra marca
+1662803-1846807,1662803,1846807,DIFFERENT,media,jeans réplica Diesel ambos pero parche de cuero café vs parche negro y otro lavado; precio x2
+1662803-1846803,1662803,1846803,DIFFERENT,media,jean negro con parche negro plateado vs Diesel H8 con parche café; otra referencia; precio x2
+1200597-1985562,1200597,1985562,DIFFERENT,alta,bota alta de cuero con cremallera vs mocasín slip-on con suela de trekking
+1985562-2140433,1985562,2140433,DIFFERENT,alta,mocasín slip-on café vs tenis running negros tejidos
+712102-1985562,712102,1985562,DIFFERENT,alta,tenis blancos Cartelo con cordones vs mocasín slip-on café
+1943702-2048249,1943702,2048249,DIFFERENT,alta,billetera Castell con franja trama vs billetera Velez café con logo en relieve; otro diseño
+1136384-1943702,1136384,1943702,DIFFERENT,alta,tarjetero MagSafe para celular vs billetera bifold Castell de cuero
+308294-1961258,308294,1961258,DIFFERENT,alta,billetera negra con logo triangular vs Castell Forja negra con franja amarilla perforada
+395371-1486071,395371,1486071,DIFFERENT,alta,barril en acero inoxidable con asas de madera vs barril pintado negro con patas; otro fabricante
+395371-742181,395371,742181,DIFFERENT,media,ambos barril inox pero B marca Steak-Bite con rejillas de toro y asas planas; A asas cilíndricas
+395333-742181,395333,742181,DIFFERENT,media,barril mini inox 8 lb Búfalo vs barril inox Steak-Bite con rejillas de toro; otro fabricante
+75964-1820298,75964,1820298,DIFFERENT,media,conejo Barry de punta curva lisa vs conejo con cabeza realista; otro molde
+75964-863793,75964,863793,DIFFERENT,alta,vibrador conejo vs reloj Oulm de cuatro esferas; B g1 es imagen marcador
+75964-1858631,75964,1858631,DIFFERENT,alta,conejo Barry liso vs conejo realista con orejas y panel de botones; otro modelo
+1091733-1236001,1091733,1236001,DIFFERENT,alta,colchoneta ortopédica verde con almohada vs sofá peludo para mascota
+1091733-1671948,1091733,1671948,DIFFERENT,alta,colchoneta ortopédica para mascota vs protector acolchado para sofá
+1091733-1342856,1091733,1342856,DIFFERENT,alta,colchoneta ortopédica vs combo de comedero lanzapelotas y juguete de cuerda
+1091733-2279050,1091733,2279050,DIFFERENT,alta,colchoneta ortopédica vs cojín tipo sillón gris con corona
+1091733-2157776,1091733,2157776,DIFFERENT,alta,colchoneta ortopédica vs cama túnel peluda para gato
+851403-1366509,851403,1366509,DIFFERENT,alta,bolso acolchado con pompón y set de billetera vs bolso con pañuelo y cadena grabado; otro diseño
+851403-1738791,851403,1738791,DIFFERENT,alta,bolso de mano con pompón y set vs bandolera pequeña con solapa diagonal y barra dorada
+851403-2152167,851403,2152167,DIFFERENT,alta,bolso Glamora 20241 con pompón vs bolso Agata rosado acolchado en rombos
+851403-1932061,851403,1932061,DIFFERENT,alta,bolso Glamora 20241 vs bolso gris con solapa y herraje tipo LV
+641891-851403,641891,851403,DIFFERENT,alta,bandolera negra acolchada con cadena gruesa vs bolso Glamora 20241 con pompón y set
+851403-1644584,851403,1644584,DIFFERENT,alta,bolso de mano Glamora 20241 vs bolso portacelular vertical vinotinto
+851403-1632228,851403,1632228,DIFFERENT,alta,bolso de mano de cuero sintético vs maletín de viaje acolchado de nylon
+851403-2155288,851403,2155288,DIFFERENT,alta,bolso Glamora 20241 vs bolso Eva redondo azul con correa ancha
+851403-2218918,851403,2218918,DIFFERENT,alta,bolso Glamora 20241 vs billetera portacelular rosada con doble cremallera
+851403-2152204,851403,2152204,DIFFERENT,alta,bolso Glamora 20241 vs bolso Rebeca negro con hebillas café y correa tejida
+317755-851403,317755,851403,DIFFERENT,alta,morral negro de cuero con logo canguro vs bolso de mano Glamora 20241
+851403-1904540,851403,1904540,DIFFERENT,alta,bolso Glamora 20241 vs mini bolso de nylon azul con argolla; otro producto
