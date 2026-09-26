@@ -200,9 +200,12 @@ def main(argv: list[str] | None = None, fetch: Callable | None = None) -> int:
         outcome_of = hash_urls(todo, fetch, concurrency=args.concurrency, max_rps=args.max_rps)
         updates, stats = plan_updates(todo, outcome_of)
         written = apply_updates(updates) if args.apply else 0
+        by_crit = {why: dict(plan_updates([r for r in todo if r.why == why], outcome_of)[1])
+                   for why in sorted({r.why for r in todo})}
         summary["processed"] = {"rows": len(todo), "products": len({r.product_id for r in todo}), **stats,
                                 "written": written,
-                                "corrected_main_position": sum(1 for r, _ in updates if r.position == 0)}
+                                "corrected_main_position": sum(1 for r, _ in updates if r.position == 0),
+                                "by_criterion": by_crit}
         print(f"procesadas {len(todo):,} filas: {dict(stats)}; escritas {written:,}", flush=True)
     summary["seconds"] = round(time.perf_counter() - t0, 1)
     if args.json_out:
