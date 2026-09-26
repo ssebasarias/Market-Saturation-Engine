@@ -1,35 +1,29 @@
 # Estado actual (se sobreescribe)
 
-**Última actualización:** 2026-09-25 22:05 (hora real) — orquestador, segunda noche autónoma en curso (plan D-186). Informe de la mañana en preparación: `informe-dia-2026-09-25.md` (se entrega solo a petición del dueño).
+**Última actualización:** 2026-09-26 06:45 (hora real) — orquestador, cierre del build de la mañana. Informe para el dueño: [informe-dia-2026-09-25.md](informe-dia-2026-09-25.md) (se entrega cuando lo pida).
 
 ## Foto del sistema
-- **Build publicado: `cv2.7`** (2026-09-26 05:59, D-340): 167,740 listados vendibles cargados antes del corte 2026-09-25 23:45 (π = 0.6897 del catálogo de Dropi, N̂ ≈ 243,200). 11.2 M pares `rv2.2` (enriquecimiento dentro), `pair_scores` `ps2` (10.4 M), **`bands-v3`**, identidades `sg-v1` (7,341 cuentas → 7,209 identidades en el universo), juez **en vivo** 60 min (346 pares; 1.84 M pares siguen GRAY), ganadores `wv2.4` con 1,262 etiquetas CLAUDE, π 0.6897, `q` +1.73, **`ranking-v2m`**: 116,310 clústeres PRODUCT (76.5 % de un listado), 24,856 FAMILY, **49,803 candidatos, 22,711 entregables** (0 de 2 identidades). Lista para el tester: `docs/evidencia/tester/cv2.7/` (top-100 entregables; 91 VERIFIED; réplicas de marca y suplementos sin filtrar, H-264). Cola `verif` `b05` (292 pares) exportada, sin anotar. Evidencia: `docs/evidencia/2026-09-26-refresco-cv2.7.md`.
-- **Comparación con `cv2.5`** (corte 15:00, π = 1, ahora `ready`): con 57 % más universo, candidatos 51,298 → 49,803 y entregables 24,791 → 22,711; del top-100 de `cv2.5` siguen 70, 21 bajan a PENDING, 5 pierden la unicidad por `b04` (H-371).
-- **Etiquetas CLAUDE: 900** (b01, b02 sobre `cv2.3`; b03 sobre `cv2.5` con 104 positivos). `ps2` acierta 97 % de las bandas que decide; en `cv2.5` quedan 41 positivos etiquetados en GRAY (duplicados de candidatos sin fusionar). `ps3` en entrenamiento con las 900.
-- **Datos:** `mse_dev` ≈ 145,000 productos a las 22:00 y subiendo ≈ 15,000/h (pasada `deep` reanudada desde el offset 105,000 a las 13:56 tras un 400 transitorio; fin ≈ 23:00; después, segunda pasada completa desde 0 para recuperar el ≈ 20 % que el orden aleatorio omite, H-217). Loader daemon activo. Vectorizador GPU (Python del venv de DropTools) en ciclos de 90 min (fuga de memoria H-218), arranca cuando la RAM libre supera 2.5 GB. Hashes y embeddings de título al día hasta las 18:40.
-- **Restricciones de la máquina:** RAM 15.6 GB (la VM de Docker retiene ≈ 12 GB tras los builds; los pasos de pares/enriquecimiento paginan), **disco C: 15 GB libres** (la BD pasó de 6.5 a 15 GB; el build de 240k necesitará ≈ 8 GB más; H-279), GPU 8 GB (un solo modelo a la vez).
+- **Build publicado: `cv2.7`** (05:59; repuntuado a las 06:39 con la capa de 1,554 etiquetas): universo 167,740 listados vendibles cargados antes del corte 23:45 del 25 (π = 0.69 de un catálogo estimado en 243,200 ± 1,500); pares `rv2.2` 11.2 M (con enriquecimiento dentro, 15 min); `ps2`/`psb-v2`; `bands-v3`; identidades `sg-v1` (7,547 cuentas → 7,415 identidades); juez en vivo 346 pares (qwen3:8b `pj-v2`, 10.4 s/par) + caché; `ranking-v2m` con `q` recalibrada (+1.73 logit): 116,310 clústeres PRODUCT (76.5 % de un solo listado), 24,856 FAMILY, **49,802 candidatos, ≈ 22,700 entregables**, 0 candidatos con 2 identidades. Bases de verificación de candidatos: `claude` 118 VERIFIED + 88 PENDING, `mixed` 158, `scorer` 4,674, `none` 33,128 (VERIFIED) + 9,959 (PENDING), UNVERIFIED 3,074. Evidencia: `docs/evidencia/2026-09-26-refresco-cv2.7.md`, `manana/winners-cv2.7-b05.json`.
+- **Lista para el tester:** `docs/evidencia/tester/cv2.7/ganadores.md` (top-100 entregables, reexportada 06:39 con `b05`; 91 VERIFIED / 9 PENDING antes de `b05`) + `hoja-de-etiquetado.md`. Cabeza: reloj Kairos dama, reloj Reward cronógrafo, dispensador de papel «Dropi Cup» (título de campaña), reloj K5 + linterna, Smarth G-Force, bolso waterproof niños, bolso dama, combo reloj + perfume, camilla de masaje, sábana bambú 400 hilos… Réplicas de marca y suplementos sin filtrar (H-264).
+- **Etiquetas CLAUDE: 1,554** (b01–b03 colas `winners/gray/random`; b04 y b05 = verificación de los top-100 de `cv2.5` y `cv2.7`). Del top-100 de `cv2.5`, 5 perdieron la unicidad por `b04`; del top-100 de `cv2.7`, 1 por `b05` (colchoneta para mascotas). `ps3` no mejora a `ps2` (D-190).
+- **Datos:** `mse_dev` ≈ 205,000 productos a las 06:40. Primera pasada `deep` completa (23:05; 188k únicos en el día); **segunda pasada en curso** (reanudada 06:40 desde la página ≈ 822; fin ≈ 17:00; captura–recaptura: dos pasadas → ≈ 86 % del catálogo). Loader daemon activo. Vectorizador (código sin fuga, `--max-cycles 600`) activo para los productos posteriores al corte.
+- **Recursos:** RAM 15.6 GB con la VM de WSL reteniendo ≈ 12 GB (H-219): un solo proceso pesado a la vez; disco C: ≈ 12 GB libres, BD 19 GB (H-279).
 
-## Fusionado hoy en `desarrollo` (1,020+ tests en verde; migraciones hasta `0024`)
-`feat/claude-labels` · `feat/calibracion-etiquetas` (ps2, bands-v2, sg-v1 propuesta) · `feat/supplier-identity` (0023) · `fix/image-cdn-placeholder` (H-216) · `feat/ranking-v2` (0024) · `fix/refresco-corte-catalogo` (`--created-before`). Decisiones vigentes del día: D-180…D-186.
+## Fusionado en `desarrollo` (25→26 sep; 1,151 tests; migraciones hasta `0024`)
+`feat/claude-labels` · `feat/calibracion-etiquetas` · `feat/supplier-identity` · `fix/image-cdn-placeholder` · `feat/ranking-v2` · `fix/refresco-corte-catalogo` · `docs/claude-skills` (`.claude/`) · `docs/auditoria-pipeline-2` · `fix/refresco-2` · `feat/verif-queue` · `exp/fusion-psf2` · `feat/bands-v3`. Investigación `docs/research/05`. Decisiones vigentes de la sesión: D-180…D-193. Scraper `deep` en DropTools `feat/scraper-catalog-deep` (sin fusionar allí).
 
-## En curso (noche 25→26)
-| Qué | Quién | Rama / salida |
-|---|---|---|
-| Revisión bibliográfica con citas (`docs/research/05`) | agente-investigacion | `desarrollo` (solo docs) |
-| Auditoría 2 del pipeline: pasos que faltan, plan de experimentos | agente-arquitectura | `docs/auditoria-pipeline-2` (`../mse-wt-arq`) |
-| `.claude/` con skills, agentes y handoff | agente-skills | `docs/claude-skills` (`../mse-wt-skills`) |
-| Ingeniería: enriquecimiento dentro de `build_candidate_pairs` (D-246), informes con el scorer del build (H-278), fuga del vectorizador (H-218), prioridad por corte | agente-ingenieria | `fix/refresco-2` (`../mse-wt-ing`) |
-| Scorer `ps3` con 900 etiquetas, umbrales `psb-v3` | agente-ps3 | `desarrollo` (modelos + evidencia) |
-| Revisión de consistencia de la bitácora | revisor-bitacora (Sonnet) | `docs/evidencia/revisiones-bitacora/` |
+## En curso
+| Qué | Estado |
+|---|---|
+| Segunda pasada `deep` (DropTools worktree) | reanudada 06:40 desde el estado guardado |
+| Vectorizador GPU (rondas de 600 ciclos) | activo desde 06:41 |
+| Loader daemon | activo |
+| Sesión Dropi del MCP (Edge) | abierta en `/dashboard/search` (para sondas) |
 
-## Plan de la noche (GPU por ventanas)
-1. Vectorizador hasta alcanzar la cola de productos nuevos.
-2. Benchmark del juez (modelos/prompts de Ollama sobre las 900 etiquetas) y juez en vivo sobre la cola GRAY de candidatos.
-3. Conceptos solo para productos de clústeres candidatos.
-4. ≈ 05:30: build de la mañana con todo el catálogo cargado, `ps3` si mejora, juez cacheado y etiquetas; exportación para el tester; publicación si las cifras cuadran; informe de la mañana.
+## Siguiente (día 26)
+1. Revisión de bitácora 2 (revisor Sonnet); corregir H-375 (`ranking_report --ranking`), informe de identidades por muestras, H-365 (`image_hashes` desalineado), D-314 (lote de anotación estratificado por regla), D-283 (100 `PRICE_GAP`).
+2. Con GPU libre: E3 (juez con logprobs y doble orden) y E4 (reranker) sobre las 1,554 etiquetas; después, juez con presupuesto sobre candidatos.
+3. Cuando termine la segunda pasada: vectorizar lo nuevo y build `cv2.8` con π ≈ 0.86; entregar al tester y recoger su veredicto («Revisión de pares» mide el acuerdo humano–Claude).
 
 ## Pendientes del dueño
-- `UPDATE product_images SET url = replace(url, 'https://cdn.example.com/', 'https://d39ru7awumhhs2.cloudfront.net/') WHERE url LIKE 'https://cdn.example.com/%';` (D-184; los lectores ya resuelven el dominio al leer).
-- Reglas de permiso si quiere: fijar orden estable / acelerar la pasada `deep` (denegadas al agente hoy).
-- Etiquetar en «Revisión de pares» para medir el acuerdo humano–Claude (D-194).
-- Liberar disco en C: antes de builds de 240k (o mover la BD a otro disco).
+- `UPDATE product_images …` (D-184). `.wslconfig` con memoria acotada y reclamo automático (H-219). Disco. Permisos del scraper (orden estable / por proveedor / ritmo). Significado del «inventario privado». Etiquetar en «Revisión de pares».

@@ -1,6 +1,6 @@
 # Informe del día y la noche del 25 al 26 de septiembre de 2026 (para el dueño)
 
-> Borrador vivo: se actualiza en cada hito y se entrega cuando el dueño lo pida. Última actualización: 2026-09-26 04:10 (el build de la mañana `cv2.7` está en construcción; sus cifras se añaden al terminar).
+> Borrador vivo: se actualiza en cada hito y se entrega cuando el dueño lo pida. Última actualización: 2026-09-26 06:50 (build de la mañana `cv2.7` publicado y verificado).
 > Todo lo que se afirma tiene evidencia en `docs/evidencia/` o en la bitácora (`docs/bitacora/`). Lenguaje llano; los detalles técnicos están enlazados.
 
 ## 1. En una página
@@ -39,12 +39,12 @@
 |---|---|---|---|
 | Productos en la base | 25,958 | ≈ 200,000 (+ segunda pasada en curso) | logs del loader, `estado-actual.md` |
 | Catálogo real estimado | desconocido | 243,200 ± 1,500 | H-280, `05-anexo-mediciones` |
-| Cobertura del build | 11 % (`cv2.3`) | 45 % (`cv2.5`) → ≈ 66 % (`cv2.7`) | H-214, H-280, refresco |
-| Etiquetas de pares | 0 | 1,262 (CLAUDE) | `2026-09-25-etiquetas-claude.md` |
+| Cobertura del build | 11 % (`cv2.3`) | 45 % (`cv2.5`) → **69 % (`cv2.7`)** | H-214, H-280, refresco |
+| Etiquetas de pares | 0 | 1,554 (CLAUDE; 654 de ellas verifican los top-100 de `cv2.5` y `cv2.7`) | `2026-09-25-etiquetas-claude.md` |
 | Precisión de fusiones automáticas (pares difíciles) | 67 % | 96 % (`bands-v2vt`/`v3`) | calibración, bands-v3 |
-| Candidatos / entregables | 16,961 / — | 51,298 / 24,791 (`cv2.5`, π = 1) → `cv2.7` pendiente | refresco cv2.5 / cv2.7 |
-| Cuentas → identidades de proveedor | — | 5,680 → 5,551 (cv2.5); actualizado en cv2.7 | supplier-identity |
-| Tiempo pares + enriquecimiento | 86 min (cv2.5) | 15 min (cv2.7) | manana-tiempos |
+| Candidatos / entregables | 16,961 / — | 51,298 / 24,791 (`cv2.5`, π = 1) → **49,802 / ≈ 22,700 (`cv2.7`, π = 0.69, `q` recalibrada)** | refresco cv2.5 / cv2.7 |
+| Cuentas → identidades de proveedor | — | 7,547 → 7,415 (`cv2.7`) | supplier-identity, refresco cv2.7 |
+| Tiempo pares + enriquecimiento | 86 min (cv2.5) | 15 min (cv2.7, 11.2 M pares) | manana-tiempos |
 | Tests del proyecto | 827 | 1,151 | cronología |
 
 ## 6. Pendientes que necesitan tu decisión
@@ -58,4 +58,12 @@
 ## 7. Cronología de la noche
 - 21:43 `cv2.5` publicado · 21:52 plan D-186 · 22:03 lote b03 (900 etiquetas) · 22:25 `.claude/` · 22:30 revisión bibliográfica (35 fuentes) · 23:05 primera pasada completa (188k únicos en el día) · 23:09 segunda pasada (abortó por RAM, reanudada 00:00) · 23:45 ingeniería del refresco (pares 6× más rápidos, vectorizador sin fuga) · 23:52 cola de verificación y lote b04 (362 pares del top-100) · 00:02 `ps3` descartado con datos · 01:05 experimentos (π, `q`) · 02:36 `bands-v3` · 02:37 build de la mañana en marcha (pares 15 min, `ps2` 8 min, clústeres con juez desde 03:50) …
 
-_(Se completa con las cifras de `cv2.7`, la comparación con `cv2.5` y la lista final para el tester.)_
+- 05:59 **`cv2.7` publicado** (cadena de 3 h 22 min; juez en vivo 346 pares) · 05:57 cola `b05` (292 pares del nuevo top-100) · 06:04 `b05` anotada e importada (1 SAME, 16 UNSURE: solo 1 candidato pierde la unicidad) · 06:39 `cv2.7` repuntuado con 1,554 etiquetas y lista final para el tester · 06:40 segunda pasada y vectorizador reanudados.
+
+## 8. Resultado final de la mañana (`cv2.7`)
+- **Universo:** 167,740 productos vendibles (69 % del catálogo). **49,802 candidatos** y **≈ 22,700 entregables**; **ninguno con 2 proveedores** (con la cobertura real y la probabilidad recalibrada, «2 proveedores vistos» ya no alcanza la certeza exigida).
+- **Frente a `cv2.5`:** el universo creció 57 % y aun así los candidatos bajaron; 70 de los 100 primeros de `cv2.5` siguen en el top-100, 21 pasan a «pendiente» (ya no alcanzan la certeza), 8 dejan de ser candidatos: 5 porque la verificación con fotos encontró otro proveedor (LipoBlue, kit KR-718, cama antiestrés, peluche Lucifer, Puma Palermo) y 3 por la nueva certeza.
+- **Verificación de la cabeza:** los 100 primeros de `cv2.7` se revisaron con fotos (292 pares): 1 pierde la unicidad (colchoneta ortopédica para mascotas) y 16 pares quedaron sin decidir por fotos genéricas (cortina blackout, pistola de impacto solo con estuche). El tester verá en cada fila la base de verificación (`claude`, `mixed`, `scorer`, `none`).
+- **Top-10 entregable:** reloj Kairos dama (97,580 / 225,000), reloj Reward cronógrafo (90,000 / 180,000), dispensador de papel «Dropi Cup» (título de campaña, 40,000 / 200,000), reloj K5 + linterna (58,000 / 139,900), Smarth G-Force (190,000 / 280,000), bolso waterproof niños (60,000 / 210,000), bolso dama (67,000 / 150,000), combo reloj + perfume (105,000 / 230,000), camilla de masaje plegable (359,900 / 600,000), sábana bambú 400 hilos (175,430 / 303,900). Todos con 1 proveedor (1 cuenta) y P(≤ 2) = 0.978.
+- **Límites que debes saber:** el juez local decide solo ≈ 350 pares por hora (no escala a los 1.8 M de pares dudosos): por eso la verificación de la cabeza se hace con anotación; los 21 productos que pasaron a «pendiente» pueden volver cuando se verifiquen; el 31 % del catálogo no visto (segunda pasada en curso) puede traer proveedores nuevos para cualquier candidato; réplicas de marca y suplementos no se filtran (los juzgas tú o el tester).
+
