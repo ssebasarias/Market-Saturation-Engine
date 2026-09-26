@@ -10,6 +10,13 @@
 
 By default only rows where the column is still NULL are processed; ``--all``
 recomputes every row.
+
+Since D-246 ``build_candidate_pairs`` computes both columns before its COPY, so
+after a normal build this command has nothing to fill except pairs whose
+images arrived later. It stays as the alternative path: builds written with
+``--no-enrich`` or before D-246, and re-filling after new hashes/embeddings.
+It UPDATEs row by row through a staging table: at 7.5 M rows that took 68 min
+and doubled the table size (H-276).
 """
 
 from __future__ import annotations

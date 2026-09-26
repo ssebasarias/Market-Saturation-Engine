@@ -143,21 +143,24 @@ class ImageDownloader:
             self.downloads_failed += 1
             return DownloadResult(image_id, product_id, None, reason=reason)
 
-        # Parse a PIL.Image. RGB obligatorio para SigLIP.
+        # Parse a PIL.Image. RGB obligatorio para SigLIP. El original (y su BytesIO con los bytes crudos)
+        # se cierra al salir del with: solo sobrevive la copia RGB (H-218).
         try:
-            img = Image.open(io.BytesIO(raw)).convert("RGB")
+            with Image.open(io.BytesIO(raw)) as src:
+                img = src.convert("RGB")
         except Exception as exc:
             self.downloads_failed += 1
             logger.debug(f"[downloader] image_id={image_id} parse error: {exc}")
             return DownloadResult(image_id, product_id, None, reason="parse_error")
+        finally:
+            del raw
 
         # Filtro de tamaño mínimo.
         if img.width < self._min_px or img.height < self._min_px:
             self.skipped_too_small += 1
-            return DownloadResult(
-                image_id, product_id, None,
-                reason=f"too_small_{img.width}x{img.height}",
-            )
+            size = f"{img.width}x{img.height}"
+            img.close()
+            return DownloadResult(image_id, product_id, None, reason=f"too_small_{size}")
 
         return DownloadResult(image_id, product_id, img)
 

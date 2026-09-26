@@ -388,7 +388,7 @@ def test_pair_scores_give_q_and_scorer_rejects_resolve(build):
     assert u_off.q > 0.05  # the tier prior Beta(2, 18) without judged pairs
     assert r["B"].status == "PENDING" and r["B"].p_low > off["B"].p_low
     assert r["B"].breakdown["pending"]["pending_units_scored"] == 1
-    assert r["B"].breakdown["params"]["version"] == "wv2.3"
+    assert r["B"].breakdown["params"]["version"] == "wv2.4"
     # a SCORER_REJECT is resolved, not a judge verdict: C is VERIFIED, not judged
     assert off["C"].evidence.n_gray_judged == 0 and r["C"].evidence.n_gray_scored == 1
     assert r["C"].status == "VERIFIED" and r["C"].evidence.units == []
@@ -415,7 +415,7 @@ def test_command_pair_scores_flags(build, tmp_path):
                  "--json-out", str(out))
     s = json.loads(out.read_text(encoding="utf-8"))
     assert s["pair_scores"]["enabled"] and s["pair_scores"]["n_gray_pending_with_score"] == 1
-    assert s["model_version"] == "wv2.3"
+    assert s["model_version"] == "wv2.4"
     call_command("score_winners_v2", "--build", BUILD, "--dry-run", "--prior-source", "title_core",
                  "--no-pair-scores", "--json-out", str(out))
     assert json.loads(out.read_text(encoding="utf-8"))["pair_scores"] == {"enabled": False, "model_version": "ps1"}

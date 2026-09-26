@@ -397,11 +397,14 @@ def manifest_markdown(meta: Mapping, records: Sequence[Mapping], images: Sequenc
     ]
     for q in meta["queues"]:
         info = meta["queue_info"].get(q, {})
-        lines.append(f"| {q} | {meta['per_queue']} | {by_queue.get(q, 0)} | {info.get('source', '—')} | "
-                     f"{'sí' if info.get('fallback') else 'no'} |")
+        lines.append(f"| {q} | {info.get('requested', meta['per_queue'])} | {by_queue.get(q, 0)} | "
+                     f"{info.get('source', '—')} | {'sí' if info.get('fallback') else 'no'} |")
     lines += ["", "## Pares por origen (lo que se guarda en `pair_labels.origin`)", "",
               "| origen | pares |", "|---|---:|"]
     lines += [f"| `{o}` | {n} |" for o, n in sorted(by_origin.items())]
+    for q, info in meta["queue_info"].items():
+        if info.get("verif"):
+            lines += verif_manifest_lines(info["verif"], [r for r in records if r["queue"] == q])
     notes = [f"- {q}: {i['note']}" for q, i in meta["queue_info"].items() if i.get("note")]
     if notes:
         lines += ["", "## Notas de las colas", "", *notes]
@@ -414,6 +417,59 @@ def manifest_markdown(meta: Mapping, records: Sequence[Mapping], images: Sequenc
         lines += ["", "Pares con algún lado sin ninguna foto (etiquetar solo por texto o UNSURE): "
                   + ", ".join(f"`{k}`" for k in no_img[:40]) + (" …" if len(no_img) > 40 else "")]
     return "\n".join(lines) + "\n"
+
+
+def _md_cell(text) -> str:
+    return " ".join(str(text if text is not None else "—").replace("|", "/").split())
+
+
+def verif_manifest_lines(v: Mapping, records: Sequence[Mapping]) -> list[str]:
+    """Sección de la cola ``verif`` del manifiesto: candidatos, pares por origen y por candidato (D-320)."""
+    st = v.get("stats") or {}
+    opts = v.get("options") or {}
+    photos_both = sum(1 for r in records if r["a"]["image_paths"] and r["b"]["image_paths"])
+    per_cand: dict = {}
+    for r in records:
+        ctx = r.get("context") or {}
+        key = (ctx.get("winner_rank"), ctx.get("winner_cluster_id"))
+        row = per_cand.setdefault(key, {"title": ctx.get("winner_cluster_title"), "verif:top": 0, "verif:text": 0})
+        row[r["origin"]] = row.get(r["origin"], 0) + 1
+    by_origin = Counter(r["origin"] for r in records)
+    lines = [
+        "", "## Cola `verif` (verificación de la cabeza, D-282 / D-320)", "",
+        f"- Candidatos: **{v.get('n_candidates_found', 0)}** de los {v.get('n_candidates_requested', 0)} pedidos, "
+        f"orden `{v.get('order')}`; con al menos un par: **{len(per_cand)}**; sin ningún par que revisar: "
+        f"{int(v.get('n_candidates_found', 0)) - len(per_cand)}.",
+        f"- Pares: **{len(records)}** (`verif:top` {by_origin.get('verif:top', 0)}, `verif:text` "
+        f"{by_origin.get('verif:text', 0)}); con foto en los dos lados: {photos_both}.",
+        f"- Identidad de proveedor: `{v.get('identity_version') or 'cuentas'}`. Topes: {opts.get('per_candidate')} por "
+        f"candidato (texto ≤ {opts.get('text_k')}, uno por identidad), {opts.get('total')} en total; REJECT solo con "
+        f"visual o título ≥ {opts.get('strong_cos')}; kNN `{opts.get('text_model')}` con coseno ≥ {opts.get('text_min')} "
+        f"y visual < {opts.get('strong_cos')} o desconocido.",
+        f"- Candidatos recortados por el tope por candidato: {st.get('candidates_capped', 0)}; tope total alcanzado: "
+        f"{'sí' if st.get('total_cap_hit') else 'no'}; pares excluidos por etiqueta u otro lote: "
+        f"{st.get('excluded_labeled_or_exported', 0)}; repetidos con un candidato mejor: "
+        f"{st.get('duplicates_other_candidate', 0)}; vecinos de texto descartados por tener par visual: "
+        f"{st.get('text_with_visual_pair', 0)}.",
+        f"- `verif:text`: {st.get('text_in_candidate_pairs', 0)} ya eran pares candidatos; "
+        f"{st.get('text_other_outside_build', 0)} con el otro listado fuera del build (cargado después del corte).",
+    ]
+    if v.get("dropped_without_brief"):
+        lines.append(f"- Pares sin ficha de producto (no exportados): {v['dropped_without_brief']}.")
+    lines += ["", "| banda del par (`verif:top`) | pares |", "|---|---:|"]
+    lines += [f"| {b} | {n} |" for b, n in (st.get("by_band") or {}).items()]
+    lines += ["", "| motivo de la banda (`verif:top`) | pares |", "|---|---:|"]
+    lines += [f"| `{b}` | {n} |" for b, n in (st.get("by_reason") or {}).items()]
+    lines += ["", "| banda del par en el build (`verif:text`; None = no es par del build) | pares |", "|---|---:|"]
+    lines += [f"| {b} | {n} |" for b, n in (st.get("text_band") or {}).items()]
+    lines += ["", "| pares por candidato | candidatos |", "|---:|---:|"]
+    lines += [f"| {n} | {c} |" for n, c in (st.get("pairs_per_candidate") or {}).items()]
+    lines += ["", "### Pares por candidato", "", "| rango | clúster | título | `verif:top` | `verif:text` |",
+              "|---:|---:|---|---:|---:|"]
+    for (rank, cid), row in sorted(per_cand.items(), key=lambda kv: (kv[0][0] is None, kv[0][0] or 0, kv[0][1] or 0)):
+        lines.append(f"| {rank} | {cid} | {_md_cell(row['title'])} | {row.get('verif:top', 0)} | "
+                     f"{row.get('verif:text', 0)} |")
+    return lines
 
 
 # =============================================================================

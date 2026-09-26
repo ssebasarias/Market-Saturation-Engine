@@ -16,7 +16,13 @@ USE_PAIR_SCORES = True
 WINNERS_V1: dict = {
     # wv2.2: winner_score = p_low + bounded bonuses (H-153, D-153); selection unchanged.
     # wv2.3: q of a pending gray pair = p_same of pair_scores (D-148); winner_score as wv2.2.
-    "version": "wv2.3",
+    # wv2.4: trusted labels of pair_labels laid over the decisions build (label_overlay), verdict sources and
+    #        breakdown.verification_basis with ``claude`` (D-321); a text-only cluster whose neighbours a label
+    #        examined is VERIFIED, not UNVERIFIED. Scores and selection otherwise as wv2.3.
+    "version": "wv2.4",
+    # D-321: lay the HUMAN / CLAUDE labels that exist now over the decisions build (labels imported after the
+    # build decide their pairs without rebuilding the clusters). False = the build's verdicts only (as wv2.3).
+    "label_overlay": True,
     # ── sampling layer ─────────────────────────────────────────────────────
     # pi = fraction of the Dropi catalogue in the snapshot. 1.0 = "saturation
     # inside the scraped snapshot": the external coverage is unknown until the

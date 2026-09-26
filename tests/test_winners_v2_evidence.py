@@ -135,7 +135,7 @@ def _gray(other, sup, p=None, fused=0.8, **kw):
 def test_winners_config_uses_pair_scores_ps1():
     assert wconfig.USE_PAIR_SCORES is True and WINNERS_V1["use_pair_scores"] is True
     assert WINNERS_V1["pair_scores_version"] == "ps1" and WINNERS_V1["pair_scores_features_version"] == "psf-v1"
-    assert WINNERS_V1["version"] == "wv2.3"
+    assert WINNERS_V1["version"] == "wv2.4"
 
 
 def test_q_of_a_scored_gray_pair_is_p_same():

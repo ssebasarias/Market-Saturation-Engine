@@ -1,0 +1,46 @@
+{
+ "chosen": "ps3-w1",
+ "psb_v3": {
+  "accept": 0.55,
+  "reject": 0.015
+ },
+ "metrics_chosen_psb_v3": {
+  "n": 729,
+  "pos": 197,
+  "neg": 510,
+  "accept": 47,
+  "tp": 44,
+  "fp": 2,
+  "reject": 108,
+  "fn_reject": 3,
+  "tn_reject": 99,
+  "gray": 574,
+  "auc": 0.82331044092764
+ },
+ "metrics_ps2_psb_v2": {
+  "n": 729,
+  "pos": 197,
+  "neg": 510,
+  "accept": 47,
+  "tp": 45,
+  "fp": 2,
+  "reject": 130,
+  "fn_reject": 4,
+  "tn_reject": 122,
+  "gray": 552,
+  "auc": 0.868179556086394
+ },
+ "gray_b03_positives": 41,
+ "gray_b03_resolved_accept": 0,
+ "gray_b03_rejected": 0,
+ "gray_b03_different_accepted": 0,
+ "auc": {
+  "ps2": 0.868179556086394,
+  "libre": 0.8352692345973922,
+  "ps2proto-w1": 0.8256345177664974,
+  "ps3-w1": 0.82331044092764,
+  "ps3-w3": 0.8178660296605952,
+  "ps3-w10": 0.7985766895590724,
+  "ps3-w20": 0.7854434159450582
+ }
+}

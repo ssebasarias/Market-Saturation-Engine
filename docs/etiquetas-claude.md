@@ -13,6 +13,9 @@ criterio de un dropshipper, mirando las fotos y los títulos. Sus etiquetas:
 - Decisiones: D-190 (fuente CLAUDE), D-191 (precedencia), D-192 (la cola no excluye pares CLAUDE), D-193 (lotes
   para el anotador), D-194 (medición del acuerdo). Hallazgos H-220 y H-221. Todas **propuestas** del
   agente-etiquetas hasta que el orquestador las adopte.
+- Cola `verif` (verificación de la cabeza de la lista, §2.5) y base de verificación `claude` en los ganadores:
+  D-320 y D-321 (propuestas del agente-verif), H-350…H-35x; evidencia
+  [`evidencia/2026-09-26-verif-queue.md`](evidencia/2026-09-26-verif-queue.md).
 - Código: `saturation_engine/services/labels_common.py` (fuentes y precedencia),
   `saturation_engine/services/claude_labels.py` (lotes, importación y aritmética del acuerdo), `scripts/export_review_pairs.py`,
   `scripts/import_claude_labels.py`, `scripts/label_agreement_report.py`.
@@ -77,7 +80,12 @@ py manage.py publish_build --build cv2.N
 |---|---|---|
 | `--batch-id` | (obligatorio) | nombre del lote (`[A-Za-z0-9_.-]`); reexportar el mismo id lo sobreescribe |
 | `--build` | el publicado (`build_registry`) | build de clústeres de la cola `winners` y del contexto |
-| `--queues` / `--per-queue` | `winners,random,gray` / 50 | colas en orden; un par sale una sola vez (la primera cola gana) |
+| `--queues` / `--per-queue` | `winners,random,gray` / 50 | colas en orden (`winners`, `random`, `gray`, `verif`); un par sale una sola vez (la primera cola gana); `--per-queue` no se aplica a `verif` |
+| `--top` | 100 | cola `verif`: entregables de la cabeza por `rank_v2` (§2.5) |
+| `--verif-per-candidate` / `--verif-total` | 12 / 1,600 | cola `verif`: pares por candidato y en total |
+| `--verif-text-k` / `--verif-text-min` / `--verif-text-model` | 5 / 0.80 / `bge` | cola `verif`: vecinos de título por candidato (0 = sin kNN), coseno mínimo y embedding (`bge` o `minilm`) |
+| `--verif-strong-cos` | 0.85 | cola `verif`: umbral de visual o título para que entre un REJECT, y de «par visual» para excluir un vecino de texto |
+| `--verif-identity` | `build` | cola `verif`: identidad de proveedor (la que contó el build; `auto`, `none` o una versión) |
 | `--exclude-labeled` | `HUMAN,CLAUDE` | fuentes cuyas etiquetas sacan el par del lote (`none` = ninguna) |
 | `--no-skip-exported` | — | por defecto se saltan los pares de los otros lotes de `--out-dir` (evita repetir pares aún sin importar) |
 | `--include-judged` | — | cola `winners`: incluye pares con veredicto del juez ≥ 0.8 (como el interruptor de la UI) |
@@ -162,6 +170,62 @@ pueda mostrar el acuerdo más adelante (la UI todavía no lo muestra: no se toc�
 sin sesgo, conviene re-etiquetar primero pares de la cola `random` que Claude ya etiquetó.
 `GET /api/v2/review/stats/` resume el solapamiento en `human_vs_claude`.
 
+### 2.5 Cola `verif`: verificación de la cabeza de la lista (D-320, propuesta)
+
+La auditoría 2 midió que el 39 % de los candidatos de `cv2.5` sale «verificado» sin que nadie mire un par, que el 20 %
+tiene un vecino ≥ 0.85 de otro proveedor sin fusionar y que el 53 % de los duplicados perdidos junto a candidatos tiene
+visual < 0.85 o no tiene foto (H-314, D-282). La cola `verif` lleva al anotador **todo lo que decidiría si la cabeza de
+la lista es de verdad de ≤ 2 proveedores**:
+
+```bash
+py scripts/export_review_pairs.py --batch-id b04 --queues verif --build cv2.5 --top 100
+```
+
+Para los `--top` entregables (`winners_v2.is_deliverable`, por `rank_v2`; un build sin ranking-v2 usa los candidatos
+por `rank`) y por cada candidato:
+
+| origen | qué pares | orden |
+|---|---|---|
+| `verif:top` | sus pares de `pair_decisions` del build con un listado vendible de **otra identidad** (`sg-v1`, la del build) fuera de su clúster, que **ninguna etiqueta** decidió, en **cualquier banda**: GRAY, ACCEPT sin fusionar y REJECT (por regla —`PRICE_GAP`, `LOW_SIGNAL`, `NO_VISUAL_LOW_TITLE`— o `SCORER_REJECT`) solo si `visual_cos` o el coseno de título (el mayor de MiniLM y bge) es ≥ 0.85 | primero los que no son REJECT; dentro, `p_same` y la señal más fuerte, de mayor a menor (no se muestran) |
+| `verif:text` | hasta 5 **vecinos de título** de sus miembros: kNN exacto sobre `product_title_embeddings` (bge-m3; `--verif-text-model minilm`) con coseno ≥ 0.80, de otra identidad, fuera del clúster, **sin par visual** con el miembro (visual < 0.85 o desconocido: el de `candidate_pairs` o, si el par no está, el de los centroides SigLIP) y que no estén ya en `verif:top`. Uno por identidad | coseno de título |
+
+- Tope de 12 pares por candidato (los vecinos de texto tienen reservados sus huecos: `verif:top` usa los que sobran) y de
+  1,600 en total. Un par que toca a dos candidatos sale una sola vez, con el de mejor rango.
+- Excluye los pares con etiqueta HUMAN o CLAUDE y los de otros lotes, como las demás colas. Las fotos marcador
+  («PRODUCTO PRIVADO») **no** se excluyen: el anotador las marca `UNSURE`.
+- Los vecinos de texto no miran el corte del build: pueden ser listados cargados después (el manifiesto los cuenta). Si
+  son el mismo producto, el candidato tiene un proveedor más en Dropi hoy.
+- `pairs.json` guarda `context.winner_rank` (= `rank_v2`), `winner_cluster_id`, `winner_cluster_title`, `relation`
+  (`verif_top` / `verif_text`) y la `band` del par; los `verif:text` que no son pares candidatos traen en `signals` el
+  coseno de título (`title_cos_bge` o `title_cos_minilm`), el visual de los centroides y `lanes = ["verif_text_knn"]`.
+  Sin `p_same` ni juez (D-193).
+- `manifest.md` añade la sección «Cola `verif`»: candidatos pedidos y encontrados, con y sin pares, pares por origen,
+  bandas y motivos de `verif:top`, banda en el build de los `verif:text`, recortes por tope, excluidos, repetidos y una
+  tabla de pares por candidato.
+- La misma cola está en la API (`GET /api/v2/review/pairs/?strategy=verif`, [ui-v2.md](ui-v2.md)); allí solo se excluyen
+  las etiquetas HUMAN (D-192) y, por defecto, sin vecinos de texto (`text_k = 0`).
+- Coste (H-352): `verif:top` usa los índices de `pair_decisions` (2.8 s para el top-100 de `cv2.5`); el kNN recorre la
+  tabla de títulos una vez por bloque de candidatos, sin índice vectorial: ≈ 7 min con bge-m3 (vectores en TOAST), 55 s
+  con MiniLM (pero MiniLM ≥ 0.80 trae 13 veces más vecinos: los umbrales no son comparables). `b04` tardó 8 min 11 s
+  con las fotos.
+- **`b04`** (`cv2.5`, top-100, 2026-09-25 23:39): 362 pares (`verif:top` 325, `verif:text` 37) de 56 candidatos; 44
+  candidatos no tienen nada que revisar con estos criterios; 529 fotos (10 fallidas, 7 pares con un lado sin foto).
+  Detalle en la [evidencia](evidencia/2026-09-26-verif-queue.md).
+
+**Después de anotar** (lo hace el orquestador): `import_claude_labels.py` como siempre (el `origin` sale de `pairs.json`)
+y repuntuar el build: `score_winners_v2` de `wv2.4` superpone las etiquetas de `pair_labels` a las decisiones del build
+(`label_overlay`, D-321), así que los pares de `b04` deciden a sus candidatos **sin reconstruir los clústeres**:
+
+```bash
+py manage.py score_winners_v2 --build cv2.5 --ranking ranking-v2 --dry-run --json-out <scratch>/verif.json  # ver el efecto
+py manage.py score_winners_v2 --build cv2.5 --ranking ranking-v2      # escribe (build publicado: cambia la lista)
+py scripts/export_winners_for_tester.py --build cv2.5 --top 100 --deliverable-only --out docs/evidencia/tester/cv2.5/
+```
+
+Un candidato cuyos pares pendientes decidieron todos las etiquetas pasa a `VERIFIED` con `verification_basis = claude`
+(o `mixed` si también hubo juez o scorer); un SAME que lo lleve a ≥ 3 identidades lo deja `REJECTED` y fuera de la
+lista ([winners-v2.md §3](winners-v2.md)).
+
 ## 3. Cómo entran en el sistema (precedencia HUMAN > CLAUDE, D-191)
 
 `TRUSTED_LABEL_SOURCES = ("HUMAN", "CLAUDE")` en `services/labels_common.py`: el orden **es** la precedencia. Para
@@ -171,7 +235,7 @@ cada par se toma la etiqueta de la primera fuente que decide; dentro de una fuen
 | Consumidor | Dentro de una fuente | Entre fuentes | Qué cambia |
 |---|---|---|---|
 | Clustering (`clustering_v2.data.load_human_labels` → `bands`) | la más reciente | HUMAN > CLAUDE | una etiqueta CLAUDE actúa como humana (SAME/VARIANT ⇒ `ACCEPT` `HUMAN_SAME`, join `HUMAN`, piso 0.95; DIFFERENT ⇒ `REJECT` con veto); `pair_decisions.band_source = 'CLAUDE'` guarda quién decidió; el resumen del build trae `universe.labels_by_source` |
-| Ganadores, camino de respaldo (`winners_v2.scoring._human_verdicts`) | mayoría de anotadores (empate ⇒ SAME) | HUMAN > CLAUDE | con `pair_decisions` del build, los ganadores leen las razones `HUMAN_*` que dejó el clustering |
+| Ganadores (`winners_v2.scoring._trusted_verdicts`) | mayoría de anotadores (empate ⇒ SAME) | HUMAN > CLAUDE | camino de respaldo: deciden cualquier par; con `pair_decisions` del build, las razones `HUMAN_*` y `band_source` que dejó el clustering **más** las etiquetas que existen al puntuar (`label_overlay`, `wv2.4`, D-321); la fuente de cada veredicto da `verification_basis = claude` |
 | Scorer (`pair_scorer.labels.build_labels`, `train_pair_scorer`) | la del clustering | HUMAN > CLAUDE | `pos_human` / `neg_human` incluyen a Claude y deciden conflictos; `stats.human_label_counts.by_source` los separa |
 | Cola de revisión (`GET /api/v2/review/pairs/`) | — | — | excluye **solo** pares con etiqueta HUMAN; trae `claude_label` |
 | `GET /api/v2/review/stats/`, `GET /api/v2/overview/` | — | — | cuentan `human` y `claude` por separado |

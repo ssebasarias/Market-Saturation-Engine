@@ -94,6 +94,160 @@ def fmt_t(t) -> str:
     return "—" if t is None or (isinstance(t, float) and not math.isfinite(t)) else f"{t:g}"
 
 
+def retry_memory(fn, what: str, tries: int = 12, wait: float = 30.0):
+    """Reintenta ``fn()`` si falla por memoria (la memoria comprometida de la máquina está al límite por otros
+    procesos, H-279: los picos ajenos son transitorios). El cálculo es determinista: reintentar no cambia nada."""
+    import gc
+
+    for i in range(tries):
+        try:
+            return fn()
+        except MemoryError as exc:
+            gc.collect()
+            print(f"[{datetime.now():%H:%M:%S}] sin memoria en {what} (intento {i + 1}/{tries}: {exc}); "
+                  f"espero {wait:.0f} s", flush=True)
+            time.sleep(wait)
+    return fn()
+
+
+MM_ROOT = ROOT / "raw_data" / "ps3_cv" / "mm"
+
+
+def _mm_dir() -> Path:
+    """Carpeta de los arrays en disco de este proceso (se borran las de procesos que ya terminaron)."""
+    import shutil
+
+    MM_ROOT.mkdir(parents=True, exist_ok=True)
+    for old in MM_ROOT.iterdir():
+        if old.name != str(os.getpid()):
+            shutil.rmtree(old, ignore_errors=True)
+    d = MM_ROOT / str(os.getpid())
+    d.mkdir(exist_ok=True)
+    return d
+
+
+def load_pair_frame_streaming(build_version: str | None = None, chunk: int = 100_000) -> pd.DataFrame:
+    """``features.load_pair_frame`` con el mismo SQL (``_PAIR_SQL``, mismo ORDER BY) y la misma conversión por
+    columna, pero (1) con un cursor de servidor: el original usa un cursor de cliente y libpq recibe los 8.1 M de
+    filas de una vez (con la memoria comprometida al límite, el socket falla: WinError 10055); y (2) con cada
+    columna en un archivo de ``raw_data/ps3_cv/mm/<pid>/`` abierto como ``np.memmap`` de solo lectura: las páginas
+    respaldadas por archivo no cuentan contra la memoria comprometida (H-279). Mismos valores y tipos."""
+    from django.db import transaction
+
+    where, params = "", None
+    if build_version:
+        where, params = "WHERE build_version = %s", [build_version]
+    d = _mm_dir()
+    i64 = ("pid_a", "pid_b", "supplier_a", "supplier_b")
+    dtypes = {c: (np.int64 if c in i64 else bool if c in F._FLAG_COLUMNS else np.int32 if c in F._INT_COLUMNS
+                  else np.float32) for c in F.PAIR_COLUMNS}
+    connection.ensure_connection()
+    fhs = {c: open(d / f"pairs-{c}.bin", "wb") for c in F.PAIR_COLUMNS}
+    n = 0
+    try:
+        with transaction.atomic():
+            with connection.connection.cursor(name="ps3_pair_frame") as cur:
+                cur.itersize = chunk
+                cur.execute(F._PAIR_SQL.format(where=where), params)
+                while True:
+                    rows = cur.fetchmany(chunk)
+                    if not rows:
+                        break
+                    arr = np.array(rows, dtype=np.float64)
+                    for j, col in enumerate(F.PAIR_COLUMNS):
+                        v = arr[:, j]
+                        if col in i64:
+                            v = v.astype(np.int64)
+                        elif col in F._FLAG_COLUMNS:
+                            v = v > 0.5
+                        elif col in F._INT_COLUMNS:
+                            v = v.astype(np.int32)
+                        else:
+                            v = v.astype(np.float32)
+                        v.tofile(fhs[col])
+                    n += len(rows)
+                    del arr, rows
+    finally:
+        for fh in fhs.values():
+            fh.close()
+    data = {c: (np.memmap(d / f"pairs-{c}.bin", dtype=dtypes[c], mode="r", shape=(n,)) if n
+                else np.zeros(0, dtype=dtypes[c])) for c in F.PAIR_COLUMNS}
+    return pd.DataFrame(data, copy=False)
+
+
+_ORIG_BUILD_FEATURES = F.build_features
+_ORIG_PSEUDO_RANKS = F.pseudo_cross_ranks
+
+
+def build_features_chunked(pairs: pd.DataFrame, products, params=None, chunk: int = 1_000_000) -> pd.DataFrame:
+    """``features.build_features`` por bloques de filas con el mismo resultado: los rangos pseudo-cruzados (lo único
+    que depende de otras filas) se calculan una vez sobre el frame completo y cada bloque recibe su tramo; el resto
+    de features es fila a fila. Evita el pico de ~20 arrays float64 de 8.1 M filas (H-279); la matriz resultante
+    vive en un archivo abierto como ``np.memmap`` de solo lectura."""
+    n = len(pairs)
+    if n <= chunk:
+        return _ORIG_BUILD_FEATURES(pairs, products, params)
+    rk_full = _ORIG_PSEUDO_RANKS(pairs, params)
+    pos_of = pd.Series(np.arange(n), index=pairs.index)
+    path = _mm_dir() / f"X-{n}-{time.time_ns()}.bin"
+    out = np.memmap(path, dtype=np.float32, mode="w+", shape=(n, len(F.ALL_FEATURES)))
+
+    def _slice(frame, params_=None):
+        idx = pos_of.loc[frame.index].to_numpy()
+        return {k: v[idx] for k, v in rk_full.items()}
+
+    F.pseudo_cross_ranks = _slice
+    try:
+        for i in range(0, n, chunk):
+            part = _ORIG_BUILD_FEATURES(pairs.iloc[i:i + chunk], products, params)
+            out[i:i + chunk] = part[list(F.ALL_FEATURES)].to_numpy(dtype=np.float32)
+            del part
+    finally:
+        F.pseudo_cross_ranks = _ORIG_PSEUDO_RANKS
+    del rk_full
+    out.flush()
+    del out
+    ro = np.memmap(path, dtype=np.float32, mode="r", shape=(n, len(F.ALL_FEATURES)))
+    return pd.DataFrame(ro, columns=list(F.ALL_FEATURES), index=pairs.index, copy=False)
+
+
+def check_chunked_features(pairs: pd.DataFrame, products, n: int = 250_000, chunk: int = 60_000) -> str:
+    """Compara el cálculo por bloques con el original sobre un sub-frame (debe ser idéntico, NaN incluidos)."""
+    sub = pairs.iloc[:n]
+    a = _ORIG_BUILD_FEATURES(sub, products).to_numpy(dtype=np.float32)
+    b = build_features_chunked(sub, products, chunk=chunk).to_numpy(dtype=np.float32)
+    same = np.array_equal(a, b, equal_nan=True)
+    if not same:
+        raise SystemExit("build_features_chunked difiere del original")
+    return f"features por bloques == originales en {n:,} filas (bloques de {chunk:,})"
+
+
+# todas las etapas (y los comandos lanzados con --stage command) cargan los pares por streaming y calculan las
+# features por bloques; predict.score_pairs importa build_features por nombre: se parchea también allí
+F.load_pair_frame = load_pair_frame_streaming
+F.build_features = build_features_chunked
+P.build_features = build_features_chunked
+
+
+def stage_command(args) -> int:
+    """Ejecuta un comando de gestión (train_pair_scorer / score_candidate_pairs) con el cargador por streaming."""
+    import shlex
+
+    from django.core.management import call_command
+
+    argv = shlex.split(args.cmd_args or "")
+    print(f"[{datetime.now():%H:%M:%S}] call_command({args.cmd!r}, {argv}) con features.load_pair_frame por "
+          "cursor de servidor", flush=True)
+    _orig_rules = T.rules_accept_mask
+    T.rules_accept_mask = lambda pairs_, products_: retry_memory(lambda: _orig_rules(pairs_, products_),
+                                                                 "ancla de reglas")
+    # un fallo por memoria a mitad del comando no deja nada escrito (artefactos al final; pair_scores en una
+    # transacción): se repite el comando entero
+    retry_memory(lambda: call_command(args.cmd, *argv), args.cmd, tries=6, wait=60.0)
+    print(f"[{datetime.now():%H:%M:%S}] fin de {args.cmd}", flush=True)
+    return 0
+
+
 def pair_key(a, b) -> np.ndarray:
     return np.asarray(a, dtype=np.int64) * (1 << 32) + np.asarray(b, dtype=np.int64)
 
@@ -128,15 +282,24 @@ def stage_cv(args) -> int:
     for n in names:
         if n not in CONFIGS:
             raise SystemExit(f"configuración desconocida {n!r}; válidas {sorted(CONFIGS)}")
-    pairs = F.load_pair_frame(args.pairs_build)
+    pairs = retry_memory(lambda: F.load_pair_frame(args.pairs_build), "carga de pares")
     products = F.load_product_table()
     say(f"pares {args.pairs_build}: {len(pairs):,} ({int((~pairs['same_supplier']).sum()):,} entre proveedores); "
         f"productos {len(products):,}")
-    X = F.build_features(pairs, products)
+    say(check_chunked_features(pairs, products))
+    X = retry_memory(lambda: F.build_features(pairs, products), "features")
     say(f"features {F.FEATURES_VERSION}: {X.shape}")
+    # columnas que ya no usan build_labels, train_scorer (variante main) ni source_diagnostics: fuera (~0.3 GB)
+    drop = [c for c in ("r_vis_ab", "r_vis_ba", "r_mini_ab", "r_mini_ba", "r_bge_ab", "r_bge_ba", "n_lanes_raw",
+                        "lane_title_core", "lane_phash", "mutual_visual", "mutual_title", "rank_title",
+                        "visual_max_img") if c in pairs.columns]
+    pairs = pairs.drop(columns=drop)
+    import gc
+
+    gc.collect()
     # El ancla de π_T (fracción de pares que acepta BANDS_V1) no depende de las etiquetas: se calcula una vez y
     # train_scorer la recibe de esta caché (mismo resultado; evita ~1 GB de pico por fold, H-279).
-    rules_cached = T.rules_accept_mask(pairs, products)
+    rules_cached = retry_memory(lambda: T.rules_accept_mask(pairs, products), "ancla de reglas")
     _orig_rules = T.rules_accept_mask
 
     def _rules_cached(pairs_, products_):
@@ -189,7 +352,8 @@ def stage_cv(args) -> int:
         if key not in cache:
             h, src = human_set(kind, test_keys)
             t1 = time.perf_counter()
-            cache[key] = L.build_labels(pairs, products, phash, judgments, h, human_sources=src)
+            cache[key] = retry_memory(lambda: L.build_labels(pairs, products, phash, judgments, h, human_sources=src),
+                                      f"etiquetas {kind}")
             say(f"etiquetas {kind} fold {k}: {cache[key].stats['n_labels']:,} filas "
                 f"({time.perf_counter() - t1:.0f} s)")
         return cache[key]
@@ -216,8 +380,9 @@ def stage_cv(args) -> int:
                 man = json.loads((out_dir / "manifest.json").read_text(encoding="utf-8"))
                 say(f"{name} fold {k}: reanudado desde {out_dir.name}")
             else:
-                man = T.train_scorer(f"cv-{name}-f{k}", pairs, X, fr, ls.stats, judgments=None, cfg=cfg,
-                                     variants=["main"], out_dir=out_dir, products=products)
+                man = retry_memory(lambda: T.train_scorer(f"cv-{name}-f{k}", pairs, X, fr, ls.stats, judgments=None,
+                                                          cfg=cfg, variants=["main"], out_dir=out_dir,
+                                                          products=products), f"{name} fold {k}")
                 done.write_text(json.dumps({"sig": sig, "at": datetime.now().isoformat()}), encoding="utf-8")
             sc = P.Scorer.load(out_dir)
             rows = lab.loc[test, "row"].to_numpy()
@@ -250,7 +415,9 @@ def stage_cv(args) -> int:
     fh[ev] = P.features_hashes(X.iloc[lab.loc[ev, "row"].to_numpy()][feats])
     lab["features_hash"] = fh
     # conjunto de etiquetas completo de ps3 (todas las CLAUDE): conteos por lote y huella de sus filas
-    ls_full = L.build_labels(pairs, products, phash, judgments, *human_set("all", set()))
+    h_full, src_full = human_set("all", set())
+    ls_full = retry_memory(lambda: L.build_labels(pairs, products, phash, judgments, h_full, human_sources=src_full),
+                           "etiquetas completas")
     fr_full = ls_full.frame
     full_fh = P.features_hashes(X.iloc[fr_full["pair_idx"].to_numpy()][feats])
     meta = {
@@ -389,8 +556,9 @@ def stage_report(args) -> int:
     w(f"- Generado: {datetime.now():%Y-%m-%d %H:%M} (CV: {meta['generated']}, {meta['seconds'] / 60:.0f} min) · "
       f"BD `{meta['db']}` · pares `{meta['pairs_build']}` ({meta['n_pairs']:,}; {meta['n_cross']:,} entre "
       f"proveedores) · features `{meta['features_version']}`")
-    w("- Comandos: `py docs/evidencia/scorer-ps3/ps3_cv.py --stage cv`, "
-      "`py docs/evidencia/scorer-ps3/ps3_cv.py --stage cv --configs ps3-w10,ps3-w20 --tag -extra` y "
+    w("- Comandos (orden completo en `docs/evidencia/2026-09-26-scorer-ps3.md` §1): "
+      "`py docs/evidencia/scorer-ps3/ps3_cv.py --stage cv`, "
+      "`py docs/evidencia/scorer-ps3/ps3_cv.py --stage cv --configs ps3-w10,ps3-w20 --tag=-extra` y "
       f"`py docs/evidencia/scorer-ps3/ps3_cv.py --stage report --chosen {chosen}"
       + (" --population" if args.population else "") + "`")
     nb = lab.groupby("batch").agg(n=("y", "size"), en_pares=("in_pairs", "sum"))
@@ -403,8 +571,9 @@ def stage_report(args) -> int:
       "prueba (tampoco sus etiquetas libres) y los puntúa con `Scorer.p_same` (escala de la población).")
     w("- Modelos: `ps2` = `p_same` guardado en `pair_scores` (modelo de la mañana `fccb9d05…`, entrenado con b01+b02 "
       "sobre los pares de la noche; **dentro de muestra para b01/b02**, fuera de muestra para b03); `libre` = sin "
-      "CLAUDE; `ps2proto-w1` = CLAUDE solo de b01+b02 (protocolo de `ps2` sobre los pares de hoy); `ps3-w1`/`ps3-w3` = "
-      "las 900 CLAUDE con peso 1/3. Todos menos `ps2` son fuera de fold.")
+      "CLAUDE; `ps2proto-w1` = CLAUDE solo de b01+b02 (protocolo de `ps2` sobre los pares de hoy); `ps3-wN` = las 900 "
+      "CLAUDE (las 729 con features) con peso N: 1 y 3 (encargo), 10 y 20 (sensibilidad). Todos menos `ps2` son "
+      "fuera de fold.")
     w("- UNSURE: fuera de AUC, precisión, FPR y FNR; dentro de la fracción GRAY.")
     w()
 
@@ -440,8 +609,9 @@ def stage_report(args) -> int:
     w("### 1.2 Diferencia de AUC con IC 95 % (bootstrap por componentes conexas, 2,000 réplicas)")
     w()
     rows = []
-    for a, b, sub in ((chosen, "ps2", "todos"), (chosen, "ps2", "b03"), (chosen, "ps2proto-w1", "todos"),
-                      (chosen, "libre", "todos"), ("ps3-w1", "ps3-w3", "todos")):
+    comps = [(chosen, b, "todos") for b in models if b != chosen] + [(chosen, "ps2", "b03"),
+                                                                       (chosen, "ps2proto-w1", "b03")]
+    for a, b, sub in comps:
         if a not in models or b not in models:
             continue
         m = np.ones(len(ev), bool) if sub == "todos" else (ev["batch"] == sub).to_numpy()
@@ -490,6 +660,29 @@ def stage_report(args) -> int:
         rows.append(r)
     table(["tramo de p", *[f"`{n}`" for n in models]], rows)
 
+    w("### 2.1 Solo la muestra probabilística (colas `gray` + `random`: elegidas por las señales del par)")
+    w()
+    prob = ev["origin"].isin(["candidate_pairs:gray", "candidate_pairs:random"]).to_numpy()
+    rows = []
+    for lo_, hi_ in zip(bins[:-1], bins[1:]):
+        r = [f"[{lo_:g}, {min(hi_, 1):g}{']' if hi_ > 1 else ')'}"]
+        for n, p in models.items():
+            m = prob & (p >= lo_) & (p < hi_) & (y >= 0)
+            k_, n_ = int((y[m] == 1).sum()), int(m.sum())
+            r.append(f"{k_}/{n_}" + (f" ({100 * k_ / n_:.0f} %)" if n_ else ""))
+        rows.append(r)
+    table(["tramo de p", *[f"`{n}`" for n in models]], rows)
+    rows = []
+    for n, p in models.items():
+        m = prob & (y >= 0) & np.isfinite(p)
+        rows.append([f"`{n}`", int(m.sum()), f"{p[m].mean():.3f}", f"{y[m].mean():.3f}",
+                     f"{p[m & (y == 1)].mean():.3f}", f"{p[m & (y == 0)].mean():.3f}"])
+    table(["modelo", "pares decididos", "p medio", "fracción positiva", "p medio positivos", "p medio DIFFERENT"],
+          rows)
+    w("La cola `gray` corta en visual [0.80, 0.95) y `random` es uniforme: la mezcla no es la de la población, así "
+      "que el p medio no tiene por qué igualar la fracción positiva; la tabla por tramos sí compara P(mismo | p).")
+    w()
+
     # ---------------------------------------------------------------- 3. umbrales psb-v3
     w(f"## 3. Umbrales `psb-v3` para `{chosen}` (FNR ≤ 2 % en REJECT, FPR ≤ 0.5 % en ACCEPT)")
     w()
@@ -500,9 +693,13 @@ def stage_report(args) -> int:
         fo_y = final_oof["y"].to_numpy()
         fo_p = final_oof["p_target"].to_numpy(dtype=float)
         fo_hard = (fo_y == 0) & (final_oof["source"].astype(str) != L.NEG_CLEAR).to_numpy()
-        w(f"Comprobación secundaria con el `oof.csv` del modelo final (`{Path(args.final_dir).as_posix()}`): "
-          f"{len(final_oof):,} filas de entrenamiento fuera de fold (CV interna del modelo final), "
-          f"{int((fo_y == 1).sum()):,} positivas y {int(fo_hard.sum()):,} negativas duras (todas menos `neg_clear`).")
+        fsz = final_oof["fold"].value_counts().sort_index().to_dict()
+        w(f"Columna informativa: el `oof.csv` del modelo final (`models/pair_scorer/{Path(args.final_dir).name}`), "
+          f"{len(final_oof):,} filas de entrenamiento fuera de fold de la CV interna de `train_pair_scorer`, "
+          f"{int((fo_y == 1).sum()):,} positivas y {int(fo_hard.sum()):,} negativas duras (todas menos `neg_clear`). "
+          f"**No decide el umbral:** con los pares de hoy los folds de esa CV interna están degenerados "
+          f"(tamaños {fsz}: las componentes conexas del grafo de etiquetas forman una gigante), así que la mayoría "
+          "de esas predicciones sale de un modelo entrenado con el 13 % de las filas (H-334).")
         w()
     rows = []
     rej_ok = []
@@ -515,13 +712,13 @@ def stage_report(args) -> int:
             fn2 = int(((fo_p < t) & (fo_y == 1)).sum())
             np2 = int((fo_y == 1).sum())
             r.append(f"{fn2}/{np2} = {100 * fn2 / np2:.2f} %")
-            ok = ok and fn2 / np2 <= MAX_FNR
         r.append("sí" if ok else "no")
         rows.append(r)
         if ok:
             rej_ok.append(t)
     table(["REJECT si p <", "FN CLAUDE (fuera de fold)", "pares CLAUDE bajo t", *(
-        ["FN todas las positivas (oof final)"] if fo_p is not None else []), "cumple FNR ≤ 2 %"], rows)
+        ["FN todas las positivas (oof interno, informativo)"] if fo_p is not None else []),
+           "cumple FNR ≤ 2 % (CLAUDE)"], rows)
     rows = []
     acc_ok = []
     for t in ACCEPT_GRID:
@@ -533,22 +730,24 @@ def stage_report(args) -> int:
         if fo_p is not None:
             fp2 = int(((fo_p >= t) & fo_hard).sum())
             r.append(f"{fp2}/{int(fo_hard.sum())} = {100 * fp2 / fo_hard.sum():.2f} %")
-            ok = ok and fp2 / fo_hard.sum() <= MAX_FPR
         r.append("sí" if ok else "no")
         rows.append(r)
         if ok:
             acc_ok.append(t)
     table(["ACCEPT si p ≥", "ACCEPT CLAUDE", "FP / DIFFERENT CLAUDE", "precisión", "recobrado", *(
-        ["FPR negativos duros (oof final)"] if fo_p is not None else []), "cumple FPR ≤ 0.5 %"], rows)
+        ["FPR negativos duros (oof interno, informativo)"] if fo_p is not None else []),
+           "cumple FPR ≤ 0.5 % (CLAUDE)"], rows)
     t_rej = max(rej_ok) if rej_ok else float("nan")
     t_acc = min(acc_ok) if acc_ok else float("nan")
     if args.accept is not None:
         t_acc = args.accept
     if args.reject is not None:
         t_rej = args.reject
-    w(f"**Regla:** REJECT = mayor valor de la rejilla que cumple FNR ≤ 2 % en las dos comprobaciones; ACCEPT = menor "
-      f"valor de la rejilla que cumple FPR ≤ 0.5 % en las dos. **`psb-v3` = ACCEPT p ≥ {fmt_t(t_acc)}, REJECT p < "
-      f"{fmt_t(t_rej)}.**")
+    w(f"**Regla:** REJECT = mayor valor de la rejilla con FNR ≤ 2 % sobre los positivos CLAUDE fuera de fold; ACCEPT = "
+      f"menor valor de la rejilla con FPR ≤ 0.5 % sobre los DIFFERENT CLAUDE fuera de fold. **`psb-v3` = ACCEPT p ≥ "
+      f"{fmt_t(t_acc)}, REJECT p < {fmt_t(t_rej)}.** Con {npos} positivos, FNR ≤ 2 % permite "
+      f"{int(math.floor(MAX_FNR * npos))} por debajo; con {nneg} DIFFERENT, FPR ≤ 0.5 % permite "
+      f"{int(math.floor(MAX_FPR * nneg))} por encima: los dos umbrales son ruidosos (un par cambia la decisión).")
     w()
     m3 = metrics(y, p_ch, t_acc, t_rej)
     m2 = metrics(y, models["ps2"], PSB_V2["accept"], PSB_V2["reject"])
@@ -615,10 +814,12 @@ def stage_report(args) -> int:
                      f"{len(acc_pos)}/{len(sel)} ({int((acc_pos['label'] == 'SAME').sum())} SAME, "
                      f"{int((acc_pos['label'] == 'VARIANT').sum())} VARIANT)",
                      f"{len(rej_pos)}", f"{int((dif['p_ch'] >= ta).sum())}/{len(dif)}",
+                     f"{int((dif['p_ch'] < t_rej).sum())}/{len(dif)}",
                      f"{int((uns['p_ch'] >= ta).sum())}/{len(uns)}",
                      f"{int((alldif[f'p_{chosen}'] >= ta).sum())}/{len(alldif)}"])
     table(["ACCEPT si p ≥", "positivos GRAY → ACCEPT", f"positivos GRAY → REJECT (p < {fmt_t(t_rej)})",
-           "DIFFERENT GRAY b03 → ACCEPT", "UNSURE GRAY b03 → ACCEPT", "DIFFERENT de las 900 → ACCEPT"], rows)
+           "DIFFERENT GRAY b03 → ACCEPT", f"DIFFERENT GRAY b03 → REJECT (p < {fmt_t(t_rej)})",
+           "UNSURE GRAY b03 → ACCEPT", "DIFFERENT CLAUDE con p → ACCEPT"], rows)
     if len(sel):
         s2 = lcal.attach_products(sel[["pid_a", "pid_b", "label", "origin", "p_ps2", "p_ch"]].copy())
         s2 = s2.sort_values("p_ch", ascending=False)
@@ -635,42 +836,41 @@ def stage_report(args) -> int:
         w()
 
     # ---------------------------------------------------------------- 6. población
-    if args.population:
-        w(f"## 6. Población: pares que el scorer decide en `{meta['ref_build']}` (GRAY tras reglas, juez y etiquetas)")
+    pop_path = HERE / "population-ps3.json"
+    if args.population and pop_path.exists():
+        pop = json.loads(pop_path.read_text(encoding="utf-8"))
+        d = pop["decided_by_scorer"]
+        w(f"## 6. Población (sin escribir `pair_scores`): pares que el scorer decide en `{d['build']}`")
         w()
-        sql = f"""
-            SELECT CASE WHEN d.band = 'GRAY' THEN 'GRAY' WHEN d.reason = 'SCORER_ACCEPT' THEN 'ACCEPT'
-                        ELSE 'REJECT' END AS b2,
-                   CASE WHEN s.p_same IS NULL THEN 'sin p' WHEN s.p_same >= %s THEN 'ACCEPT'
-                        WHEN s.p_same < %s THEN 'REJECT' ELSE 'GRAY' END AS b3,
-                   count(*)
-            FROM pair_decisions d
-            LEFT JOIN pair_scores s ON s.pid_a = d.pid_a AND s.pid_b = d.pid_b AND s.model_version = %s
-            WHERE d.build_version = %s AND NOT d.same_supplier
-              AND (d.band = 'GRAY' OR d.reason IN ('SCORER_ACCEPT', 'SCORER_REJECT'))
-            GROUP BY 1, 2"""
-        with connection.cursor() as cur:
-            cur.execute("SET statement_timeout = '900s'")
-            cur.execute(sql, [t_acc, t_rej, args.new_version, meta["ref_build"]])
-            res = cur.fetchall()
-        mat = {(a, b): int(n) for a, b, n in res}
-        cols3 = [c for c in ["ACCEPT", "GRAY", "REJECT", "sin p"] if any(k[1] == c for k in mat)]
+        w(f"`--stage population`: `{pop['version']}` puntuado en memoria sobre los {pop['n_cross']:,} pares entre "
+          f"proveedores de `{pop['pairs_build']}` (modelo `{pop['model_sha1'][:8]}…`); `{pop['ref']['version']}` leído "
+          f"de `pair_scores` ({pop['ref']['rows']:,} filas, {pop['ref']['scored_at'][:16]} UTC). Pares decididos por el "
+          f"scorer en `{d['build']}` = entre proveedores, GRAY tras reglas, juez y etiquetas (`band = GRAY` o motivo "
+          f"`SCORER_*`): {d['pairs']:,}.")
+        w()
+        mat = d["matrix_ps2_to_ps3"]
+        cols3 = [c for c in ("ACCEPT", "GRAY", "REJECT", "sin p") if any(mat.get(f"{b}->{c}", 0) for b in
+                                                                          ("ACCEPT", "GRAY", "REJECT"))]
         rows = []
-        for b2 in ["ACCEPT", "GRAY", "REJECT"]:
-            rows.append([f"`ps2` {b2}", *[mat.get((b2, c), 0) for c in cols3], sum(mat.get((b2, c), 0) for c in cols3)])
-        rows.append(["**total**", *[sum(mat.get((b2, c), 0) for b2 in ["ACCEPT", "GRAY", "REJECT"]) for c in cols3],
-                     sum(mat.values())])
-        table(["`ps2` · `psb-v2` \\ `ps3` · `psb-v3`", *cols3, "total"], rows)
-        with connection.cursor() as cur:
-            cur.execute("SET statement_timeout = '900s'")
-            cur.execute("""SELECT model_version, count(*), count(*) FILTER (WHERE p_same >= %s),
-                                  count(*) FILTER (WHERE p_same < %s), count(*) FILTER (WHERE p_same >= %s),
-                                  count(*) FILTER (WHERE p_same < %s), percentile_cont(0.5) WITHIN GROUP (ORDER BY p_same)
-                           FROM pair_scores WHERE model_version IN (%s, %s) GROUP BY 1 ORDER BY 1""",
-                        [PSB_V2["accept"], PSB_V2["reject"], t_acc, t_rej, args.ref_version, args.new_version])
-            res = cur.fetchall()
-        table(["versión", "filas", "p ≥ 0.50", "p < 0.005", f"p ≥ {fmt_t(t_acc)}", f"p < {fmt_t(t_rej)}", "mediana p"],
-              [[f"`{r[0]}`", r[1], r[2], r[3], r[4], r[5], f"{r[6]:.5f}"] for r in res])
+        for b2 in ("ACCEPT", "GRAY", "REJECT"):
+            rows.append([f"`ps2` · `psb-v2` {b2}", *[mat.get(f"{b2}->{c}", 0) for c in cols3],
+                         sum(mat.get(f"{b2}->{c}", 0) for c in cols3)])
+        rows.append(["**total**", *[sum(mat.get(f"{b2}->{c}", 0) for b2 in ("ACCEPT", "GRAY", "REJECT"))
+                                    for c in cols3], d["pairs"]])
+        table([f"`ps2` · `psb-v2` → `ps3` · `psb-v3` ({fmt_t(pop['psb_v3']['accept'])} / "
+               f"{fmt_t(pop['psb_v3']['reject'])})", *cols3, "total"], rows)
+        r = pop["ref"]
+        b3 = pop["bands_psb_v3"]
+        table(["versión", "pares entre proveedores", "suma de p (pares del mismo producto esperados)", "ACCEPT", "REJECT",
+               "mediana p", "p99"],
+              [[f"`{r['version']}` · `psb-v2` (guardado)", r["rows"], f"{r['sum_p']:,.0f}", r["accept_0_50"],
+                r["reject_0_005"], "—", "—"],
+               [f"`{pop['version']}` · `psb-v3` (en memoria)", pop["n_cross"], f"{pop['sum_p']:,.0f}", b3["ACCEPT"],
+                b3["REJECT"], f"{pop['p_quantiles']['q500']:.5f}", f"{pop['p_quantiles']['q990']:.3f}"]])
+        w(f"Suma de p de `{pop['version']}` sobre los pares que siguen GRAY con `ps2` en `{d['build']}`: "
+          f"{d['sum_p_ps3_over_gray_ps2']:,.0f}. π_T de `{pop['version']}`: "
+          f"{', '.join(f'{k} {v:.4f}' for k, v in pop['pi_target'].items())}.")
+        w()
 
     # ---------------------------------------------------------------- 7. folds
     w("## 7. Entrenamientos por fold")
@@ -756,7 +956,7 @@ def stage_provenance(args) -> int:
         "human_weight": man["config"].get("human_weight"),
         "labels_trusted_by_batch": by_batch_all,
         "labels_claude_used_in_training_by_batch": used_by_batch,
-        "bands_proposed": {"version": "psb-v3", **summ.get("psb_v3", {}), "status": "propuesta (D-30x)"},
+        "bands_proposed": {"version": "psb-v3", **summ.get("psb_v3", {}), "status": "propuesta (D-301); D-300 propone no adoptar ps3 en el build de la mañana"},
         "evidence": "docs/evidencia/2026-09-26-scorer-ps3.md",
     }
     for dest in (man_path, ROOT / "docs" / "evidencia" / "pair-scorer" / f"manifest-{man['version']}.json"):
@@ -771,9 +971,96 @@ def stage_provenance(args) -> int:
     return 0
 
 
+# =============================================================================
+# Etapa population (sin escribir la BD): ps3 · psb-v3 frente a ps2 · psb-v2 sobre los pares que decide el scorer
+# =============================================================================
+def stage_population(args) -> int:
+    from django.db import transaction
+
+    t0 = time.perf_counter()
+
+    def say(msg):
+        print(f"[{time.perf_counter() - t0:7.1f}s] {msg}", flush=True)
+
+    summ = json.loads((HERE / "summary-ps3.json").read_text(encoding="utf-8"))
+    t_acc = args.accept if args.accept is not None else summ["psb_v3"]["accept"]
+    t_rej = args.reject if args.reject is not None else summ["psb_v3"]["reject"]
+    sc = P.Scorer.load(Path(args.final_dir))
+    pairs = retry_memory(lambda: F.load_pair_frame(args.pairs_build), "carga de pares")
+    products = F.load_product_table()
+    X = retry_memory(lambda: F.build_features(pairs, products), "features")
+    cross = ~pairs["same_supplier"].to_numpy(dtype=bool)
+    say(f"pares {len(pairs):,}; entre proveedores {int(cross.sum()):,}")
+    p3 = np.full(len(pairs), np.nan)
+    step = 500_000
+    for i in range(0, len(pairs), step):
+        blk = np.arange(i, min(i + step, len(pairs)))
+        blk = blk[cross[blk]]
+        if len(blk):
+            p3[blk] = retry_memory(lambda: sc.p_same(X.iloc[blk]), "p_same")
+    pc = p3[cross]
+    hv = X["has_visual"].to_numpy()[cross] > 0.5
+    out = {"version": args.new_version, "model_sha1": sc.model_sha1, "pi_target": sc.pi_target,
+           "pairs_build": args.pairs_build, "n_cross": int(cross.sum()), "psb_v3": {"accept": t_acc, "reject": t_rej},
+           "sum_p": float(pc.sum()), "sum_p_visual": float(pc[hv].sum()), "sum_p_no_visual": float(pc[~hv].sum()),
+           "p_quantiles": {f"q{int(q * 1000):03d}": float(np.quantile(pc, q)) for q in
+                           (0.1, 0.25, 0.5, 0.75, 0.9, 0.99, 0.999)},
+           "bands_psb_v3": {"ACCEPT": int((pc >= t_acc).sum()), "REJECT": int((pc < t_rej).sum()),
+                            "GRAY": int(((pc >= t_rej) & (pc < t_acc)).sum())},
+           "bands_psb_v2_scale": {"ACCEPT": int((pc >= 0.5).sum()), "REJECT": int((pc < 0.005).sum())}}
+    say(f"ps3: suma p {out['sum_p']:.0f}; bandas psb-v3 {out['bands_psb_v3']}")
+    with connection.cursor() as cur:
+        cur.execute("SET statement_timeout = '900s'")
+        cur.execute("""SELECT count(*), sum(p_same), count(*) FILTER (WHERE p_same >= 0.5),
+                              count(*) FILTER (WHERE p_same < 0.005), max(scored_at)
+                       FROM pair_scores WHERE model_version = %s""", [args.ref_version])
+        n2, s2, a2, r2, at2 = cur.fetchone()
+    out["ref"] = {"version": args.ref_version, "rows": int(n2), "sum_p": float(s2), "accept_0_50": int(a2),
+                  "reject_0_005": int(r2), "scored_at": str(at2)}
+    say(f"{args.ref_version}: {out['ref']}")
+    # pares que el scorer decide en el build de referencia: GRAY tras reglas, juez y etiquetas
+    keys, b2 = [], []
+    with transaction.atomic():
+        with connection.connection.cursor(name="ps3_decisions") as cur:
+            cur.itersize = 200_000
+            cur.execute("""SELECT pid_a, pid_b, CASE WHEN band = 'GRAY' THEN 0 WHEN reason = 'SCORER_ACCEPT' THEN 1
+                                                     ELSE 2 END
+                           FROM pair_decisions
+                           WHERE build_version = %s AND NOT same_supplier
+                             AND (band = 'GRAY' OR reason IN ('SCORER_ACCEPT', 'SCORER_REJECT'))""",
+                        [args.ref_build])
+            while True:
+                rows = cur.fetchmany(200_000)
+                if not rows:
+                    break
+                arr = np.array(rows, dtype=np.int64)
+                keys.append(arr[:, :2])
+                b2.append(arr[:, 2])
+    kk = np.concatenate(keys)
+    b2 = np.concatenate(b2)
+    rows = locate(pairs, kk[:, 0], kk[:, 1])
+    pd3 = np.where(rows >= 0, p3[np.maximum(rows, 0)], np.nan)
+    b3 = np.where(np.isnan(pd3), 3, np.where(pd3 >= t_acc, 1, np.where(pd3 < t_rej, 2, 0)))
+    names = {0: "GRAY", 1: "ACCEPT", 2: "REJECT", 3: "sin p"}
+    mat = {f"{names[i]}->{names[j]}": int(((b2 == i) & (b3 == j)).sum()) for i in (0, 1, 2) for j in (0, 1, 2, 3)}
+    gray_now = b2 == 0
+    out["decided_by_scorer"] = {
+        "build": args.ref_build, "pairs": int(len(b2)), "matrix_ps2_to_ps3": mat,
+        "sum_p_ps3_over_gray_ps2": float(np.nansum(pd3[gray_now])),
+        "not_in_pairs": int((rows < 0).sum()),
+    }
+    say(f"decididos por el scorer en {args.ref_build}: {len(b2):,}; matriz {mat}")
+    (HERE / "population-ps3.json").write_text(json.dumps(T.sanitize(out), indent=1, ensure_ascii=False),
+                                              encoding="utf-8")
+    say(f"-> {HERE / 'population-ps3.json'}")
+    return 0
+
+
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    ap.add_argument("--stage", choices=["cv", "report", "provenance"], required=True)
+    ap.add_argument("--stage", choices=["cv", "report", "provenance", "command", "population"], required=True)
+    ap.add_argument("--cmd", default=None, help="--stage command: train_pair_scorer | score_candidate_pairs")
+    ap.add_argument("--cmd-args", default=None, help="--stage command: argumentos del comando entre comillas")
     ap.add_argument("--pairs-build", default="rv2.1")
     ap.add_argument("--configs", default=DEFAULT_CONFIGS)
     ap.add_argument("--tag", default="", help="sufijo de las salidas de --stage cv (p. ej. -extra)")
@@ -790,7 +1077,8 @@ def main() -> int:
     ap.add_argument("--population", action="store_true", help="añade el impacto en la población (lee pair_scores)")
     ap.add_argument("--out", default=None)
     args = ap.parse_args()
-    return {"cv": stage_cv, "report": stage_report, "provenance": stage_provenance}[args.stage](args)
+    return {"cv": stage_cv, "report": stage_report, "provenance": stage_provenance,
+            "command": stage_command, "population": stage_population}[args.stage](args)
 
 
 if __name__ == "__main__":

@@ -1429,6 +1429,50 @@ Formato: **ID · Fecha · Título** → Contexto / Opciones / Decisión / Eviden
   6. **Informe de la mañana:** `docs/bitacora/informe-dia-2026-09-25.md` (se actualiza en cada hito) + una página HTML resumen; se entrega solo a petición del dueño.
 - **Estado:** vigente.
 
+<!-- agente-ingenieria: D-290 … D-299 (refresco 2: enriquecimiento en el build de pares, --build-version, kNN en hilos, informes con el scorer del build, vectorizador; rama fix/refresco-2). Evidencia: docs/evidencia/2026-09-26-ingenieria-refresco-2.md -->
+
+## D-290 · 2026-09-25 · (propuesta) `build_candidate_pairs` enriquece en memoria antes del `COPY` (implementa D-246)
+- **Contexto:** H-276: `enrich_candidate_pairs` tardó 68 min a 8.1 M pares por dos `UPDATE` masivos y dobló la tabla.
+- **Decisión propuesta:** el build calcula `visual_max_img` y el `phash_min_hamming` que falta con las mismas funciones
+  del enriquecimiento y los escribe en el `COPY` (por defecto; `--no-enrich` conserva el camino anterior).
+  `enrich_candidate_pairs` queda para builds con `--no-enrich` o anteriores y para rellenar lo que llegue después.
+- **Evidencia:** H-320 (0 discrepancias en 417,405 pares; 10.5 s frente a 35.9 s en tablas temporales sin WAL).
+- **Estado:** propuesta (rama `fix/refresco-2`); vigente si el orquestador la fusiona.
+
+## D-291 · 2026-09-25 · (propuesta) El próximo rebuild de pares se llama `rv2.2` (`--build-version`)
+- **Contexto:** D-241 / H-272: todos los rebuilds se llamaban `rv2.1` y la procedencia de `pair_scores` no los distinguía.
+- **Decisión propuesta:** `build_candidate_pairs --build-version rv2.2` en el próximo refresco y `score_candidate_pairs
+  --pairs-build rv2.2`; un nombre nuevo por rebuild desde entonces. El defecto sigue siendo `rv2.1` para no romper
+  nada (`train_pair_scorer --pairs-build` también).
+- **Estado:** propuesta.
+
+## D-292 · 2026-09-25 · (propuesta) kNN y pHash por bloques de filas en hilos (`MSE_RETRIEVAL_THREADS`)
+- **Contexto:** H-321: el `argpartition` de filas enteras en un núcleo era 2/3 del tiempo del kNN; a 240k el cálculo
+  de pares solo, con el código anterior, rondaba 1 h.
+- **Decisión propuesta:** bloques de 64 filas en `min(8, CPUs)` hilos (`MSE_RETRIEVAL_THREADS=1` vuelve al camino
+  secuencial); el pHash filtra propietarios solo sobre los aciertos. Resultado idéntico. `--chunk 1024` sigue
+  siendo el recomendado; `--chunk 512` si el vectorizador está en marcha.
+- **Estado:** propuesta.
+
+## D-293 · 2026-09-25 · (propuesta) Los informes usan el scorer y los umbrales del build (H-278)
+- **Decisión propuesta:** `supplier_identity_report.py` (`--pair-scores-version`) y `label_agreement_report.py`
+  (`--scorer-version`, `--scorer-accept`, `--scorer-reject`) resuelven el scorer desde `build_registry`
+  (`services/build_scorer.py`) y dicen de dónde salió; `build_clusters_v2` registra `scorer_config`.
+- **Evidencia:** H-327.
+- **Estado:** propuesta.
+
+## D-294 · 2026-09-25 · (propuesta) Vectorizador: un solo event loop, `gc`/`empty_cache` por ciclo y `--max-cycles` en un bucle externo
+- **Contexto:** H-218, H-324, H-328.
+- **Decisión propuesta:** operar el daemon con el código de `fix/refresco-2` en un bucle externo con
+  `--max-cycles 600` (≈ 1–1.5 h) en vez de `timeout 5400` (que mata a mitad de ciclo); vigilar la memoria privada que
+  ahora trae cada línea del log. Modo de operación en el runbook §3.1.
+- **Estado:** propuesta.
+
+## D-295 · 2026-09-25 · (propuesta) Con un corte T, el vectorizador corre con `--prefer-created-before T`
+- **Contexto:** H-275: la espera del corte de `cv2.5` duró 4.5 h porque los pendientes anteriores y posteriores a T se
+  entremezclaban por `product_id`.
+- **Decisión propuesta:** al fijar T (D-240/D-243), relanzar el vectorizador con `--prefer-created-before T` (o
+  `VECTORIZER_PREFER_BEFORE`): atiende primero lo anterior a T y completa cada ciclo con lo demás (H-325).
 <!-- agente-arquitectura: D-280 … D-289 (auditoría 2 del pipeline con datos de cv2.5; todas propuestas). Evidencia: docs/evidencia/2026-09-25-auditoria-pipeline-2.md -->
 
 ## D-280 · 2026-09-25 · (propuesta) Paso «contexto de vecindario» (`product_context`, `ctx-v1`) entre la recuperación y las bandas
@@ -1551,3 +1595,61 @@ Formato: **ID · Fecha · Título** → Contexto / Opciones / Decisión / Eviden
   el agente-skills.
 - **Evidencia:** [evidencia](../evidencia/2026-09-25-claude-skills.md), `.claude/skills/mse-handoff/`.
 - **Estado:** propuesta.
+
+<!-- agente-verif: D-320 … D-329 (cola verif y base de verificación claude, rama feat/verif-queue). Evidencia: docs/evidencia/2026-09-26-verif-queue.md -->
+
+## D-320 · 2026-09-26 · (propuesta) Cola `verif`: la cabeza de la lista de entregables se verifica con todos sus pares pendientes de otra identidad y con vecinos de título sin par visual
+- **Contexto:** D-282 (propuesta de la auditoría 2); H-310 (39 % de los candidatos «verificados» sin que nadie mire un par), H-314 (53 % de los duplicados perdidos junto a candidatos con visual < 0.85 o sin foto), H-316/H-317 (paquetes y ceros de más rechazados por `PRICE_GAP` con visual ≥ 0.93).
+- **Decisión propuesta:** cola `verif` en `views/v2/verif_queue.py`, servida por la API (`strategy=verif`) y por `export_review_pairs.py --queues verif --top N`. Para los N primeros entregables por `rank_v2`: (a) `verif:top` = todos los pares de `pair_decisions` del build con un listado vendible de otra identidad `sg-v1`, fuera del clúster, que ninguna etiqueta decidió, en cualquier banda (REJECT —de regla o del scorer— solo con visual o título ≥ 0.85); (b) `verif:text` = hasta 5 vecinos de título (kNN exacto sobre `product_title_embeddings`, bge-m3, coseno ≥ 0.80) de otra identidad, sin par visual (visual < 0.85 o desconocido), uno por identidad. Tope 12 por candidato con huecos reservados para (b), 1,600 en total; excluye pares con etiqueta HUMAN/CLAUDE y de otros lotes. Diferencias con D-282: (a) no se limita a 5 pares por candidato (todos los pendientes, para que el candidato pueda quedar VERIFIED) y el orden es banda (no REJECT primero) + `p_same`; (b) solo por embedding de título, sin «palabras informativas iguales».
+- **Validación:** lote `b04` sobre `cv2.5` top-100 (evidencia); tras anotarlo, tasa de candidatos del top-100 con ≥ 1 duplicado y con ≥ 3 identidades (Wilson) y acuerdo con el tester (D-194).
+- **Estado:** propuesta (agente-verif); vigente solo si el orquestador la adopta.
+
+## D-321 · 2026-09-26 · (propuesta) `wv2.4`: base de verificación `claude`, fuente de cada veredicto y etiquetas superpuestas al build al puntuar
+- **Contexto:** D-149 (1) (base `judge`/`scorer`/`mixed`/`none`) no distinguía una etiqueta CLAUDE de un veredicto del juez, y solo contaba pares GRAY; las etiquetas importadas después de un build (el caso de `b03` y del lote `verif`) no llegaban a los ganadores hasta reconstruir los clústeres.
+- **Decisión propuesta:** en `score_winners_v2` (`wv2.4`): cada veredicto lleva su fuente (JUDGE / HUMAN / CLAUDE; `band_source` de `pair_decisions`); `label_overlay` (defecto, `--no-label-overlay` para reproducir `wv2.3`) superpone las etiquetas HUMAN > CLAUDE de `pair_labels` a las decisiones del build y añade los pares etiquetados que el build no cargó; `breakdown.verification_basis` ∈ {`judge`, `scorer`, `claude`, `mixed`, `none`} (`claude` = pares de cualquier banda decididos por Claude; `judge` = juez en grises + etiquetas humanas) y `breakdown.n_pairs_claude`; un clúster solo texto cuyos pares externos examinó una etiqueta pasa de UNVERIFIED a VERIFIED. API (`?basis=claude`, `n_pairs_claude`), UI y exportación del tester (`base_verificacion`, «VERIFIED (claude)») la muestran.
+- **Validación:** tests con fixtures (`tests/test_winners_v2_claude_basis.py`, `tests/test_api_v2.py`); en datos reales, tras importar `b04`, `score_winners_v2 --build cv2.5 --dry-run` para contar candidatos por `estado:base` (`summary.candidates_by_basis`) antes de escribir.
+- **Riesgos:** repuntuar un build publicado cambia su lista; la verificación con Claude es circular respecto a las etiquetas CLAUDE (la prueba externa es el tester).
+- **Estado:** propuesta (agente-verif); vigente solo si el orquestador la adopta.
+
+## D-188 · 2026-09-25 · Se adoptan D-290…D-295 (enriquecimiento dentro de `build_candidate_pairs`, `--build-version`, informes con el scorer del build, vectorizador sin fuga con `--max-cycles`, prioridad `--prefer-created-before`); D-106 queda superada
+- **Contexto:** informe del agente-ingenieria (`docs/evidencia/2026-09-26-ingenieria-refresco-2.md`, H-320…H-328): 35.9 s → 10.5 s en 417k pares con 0 discrepancias; estimación 189 → 28 min a 240k; fuga del vectorizador = event loop nuevo por ciclo + transportes SSL de descargas abortadas (H-218 explicado); 1,030 tests.
+- **Decisión:** vigentes en el build de la mañana: `build_candidate_pairs --rebuild --chunk 1024 --build-version rv2.2` (sin `enrich_candidate_pairs`), `score_candidate_pairs --pairs-build rv2.2`, informes con `--scorer-version` del build, vectorizador con `--max-cycles 600` en bucle externo y `--prefer-created-before` con el corte del build. D-106 pasa a superada (D-187 (1)).
+- **Estado:** vigente. Fusionado en `desarrollo`.
+
+## D-189 · 2026-09-25 · Se adoptan D-320 y D-321 (cola `verif` del top y capa de etiquetas en la puntuación de ganadores, `wv2.4`); D-282 de la auditoría 2 queda implementada
+- **Contexto:** informe del agente-verif (`docs/evidencia/2026-09-26-verif-queue.md`, H-350…H-352): 44 de los 100 primeros entregables de `cv2.5` no tienen ningún par que revisar (base `none`); 145 candidatos tienen pares etiquetados que el build dejó sin decidir (H-351); la búsqueda exacta de vecinos de título con bge-m3 tarda ≈ 7 min por 100 candidatos (H-352).
+- **Decisión:** (1) antes de cada exportación al tester se exporta y anota la cola `verif` de los top-N entregables (hoy `b04`: 362 pares, 56 candidatos); (2) `score_winners_v2` aplica por defecto las etiquetas HUMAN/CLAUDE existentes sobre las decisiones del build (`wv2.4`, `--no-label-overlay` para reproducir builds antiguos) y expone `verification_basis = claude` y `n_pairs_claude`; (3) pendiente: índice vectorial sobre `emb_bge` (migración) cuando haya ventana de BD.
+- **Estado:** vigente. Fusionado en `desarrollo` (`8af8487`).
+
+<!-- agente-ps3: D-300 … D-304 (scorer ps3 con las 900 etiquetas CLAUDE, umbrales psb-v3; checkout principal, sin cambios de código). Evidencia: docs/evidencia/2026-09-26-scorer-ps3.md -->
+
+## D-300 · 2026-09-26 · No adoptar `ps3` en el build de la mañana: seguir con `ps2` · `psb-v2` — **propuesta**
+- **Contexto:** encargo del orquestador (adoptar `ps3`/`psb-v3` si mejora a `ps2`); D-183 (`ps2` · `psb-v2` vigente); D-188 (el build de la mañana reconstruye los pares como `rv2.2` y re-puntúa el scorer sobre ellos).
+- **Decisión (propuesta):** mantener `ps2` · `psb-v2` en el build de la mañana (re-puntuado sobre `rv2.2` según D-188). `ps3` queda registrado en `models/pair_scorer/ps3` (`model_sha1 d6eb808b…`, procedencia en el manifiesto) y **sin puntuar**.
+- **Por qué:** `ps3` no mejora a `ps2` en AUC (b03: 0.815 frente a 0.821, IC de la diferencia [−0.043, +0.025]) ni en recobrado a FPR igual (≤ 1 DIFFERENT aceptado en b03: 28 frente a 29 de 104) (H-331); con `psb-v3`, de los 1,251,418 pares que decide el scorer en `cv2.5` dejaría 1,007,558 GRAY en vez de 842,129 y 6,632 ACCEPT en vez de 6,948; no resuelve ninguno de los 41 positivos GRAY de b03 (H-333).
+- **Estado:** propuesta.
+
+## D-301 · 2026-09-26 · Bandas `psb-v3` para `ps3`: ACCEPT p ≥ 0.55, REJECT p < 0.015 — **propuesta, condicionada**
+- **Contexto:** D-144 (REJECT por FNR ≤ 2 %, ACCEPT por FPR bajo); la escala de `ps3` no es la de `ps2` (π_T 0.0402 frente a 0.0205, H-330), así que `psb-v2` no le sirve.
+- **Decisión (propuesta):** si algún día se adopta `ps3`, usar ACCEPT p ≥ 0.55 (fuera de fold: 44/46 correctos, FPR 2/510 = 0.39 %, recobrado 22.3 %) y REJECT p < 0.015 (FNR 3/197 = 1.5 %). Sin cambiar código: `build_clusters_v2 … --scorer-version ps3 --scorer-accept 0.55 --scorer-reject 0.015` (tras `score_candidate_pairs --version ps3`). Los umbrales son ruidosos (un par cambia la decisión) y no se validaron contra todas las etiquetas porque la CV interna está degenerada (H-334).
+- **Estado:** propuesta; vigente solo si se adopta `ps3` (D-300 propone no hacerlo).
+
+## D-302 · 2026-09-26 · Partir la componente gigante en la CV interna del scorer antes de reentrenar sobre ≥ 8 M pares — **propuesta**
+- **Contexto:** H-334: con los pares de hoy un fold de `train.assign_folds` tiene el 87 % de las etiquetas; la isotónica, `reject_below_fnr` y el `oof.csv` salen de un modelo entrenado con el 13 %.
+- **Decisión (propuesta):** en `assign_folds`, si la mayor componente supera 1/`n_folds` de las filas, repartir sus pares por un agrupador más fino (p. ej., el producto de menor id del par, o el proveedor) conservando 0 productos en dos folds para las etiquetas HUMAN/CLAUDE; registrar en el manifiesto los tamaños de fold y avisar si uno supera el 40 %. Cambio de código (para un agente de código); verificar con la CV externa de `docs/evidencia/scorer-ps3/ps3_cv.py --stage cv`.
+- **Estado:** propuesta.
+
+## D-303 · 2026-09-26 · La `q` de ganadores necesita un `p_same` anclado en la población vigente — **propuesta**
+- **Contexto:** H-332 (`ps2` guardado subestima P(mismo) unas 3.5 veces en la muestra probabilística de hoy; suma de p 192,847 frente a 528,016 de un modelo re-anclado); H-243, D-148, D-216.
+- **Decisión (propuesta):** separar el uso del scorer en bandas (discriminación: `ps2` vale) del uso en `q` (calibración: hace falta el prior de la población vigente). Opciones: (a) reentrenar el scorer sobre el build de pares de cada refresco y usarlo como `--pair-scores-version` de ganadores; (b) recalcular π_T en `score_candidate_pairs` sin reentrenar. Medirlo antes en un build de laboratorio (candidatos, VERIFIED/PENDING y lista del tester frente al build publicado). Requiere D-302 si se reentrena.
+- **Estado:** propuesta.
+
+## D-304 · 2026-09-26 · Cargar pares con cursor de servidor y calcular features por bloques en la aplicación — **propuesta**
+- **Contexto:** H-335 (8 corridas fallidas por memoria con 8.1 M pares; a 240k productos serán ≈ 13–15 M, H-279).
+- **Decisión (propuesta):** llevar a `features.load_pair_frame` el cursor de servidor (mismo SQL y orden) y a `build_features` el cálculo por bloques con los rangos pseudo-cruzados una vez; opcionalmente, columnas en disco (`np.memmap`) en `train_pair_scorer` y `score_candidate_pairs`. El script de evidencia (`docs/evidencia/scorer-ps3/ps3_cv.py`, funciones `load_pair_frame_streaming` y `build_features_chunked`) muestra la equivalencia (250,000 filas idénticas) y que así corren con la memoria al límite.
+- **Estado:** propuesta.
+
+## D-190 · 2026-09-26 · `ps3` no se adopta; el build de la mañana usa `ps2` re-puntuado sobre `rv2.2`, y la `q` de ganadores debe recalibrarse (prior desactualizado)
+- **Contexto:** informe del agente-ps3 (`docs/evidencia/2026-09-26-scorer-ps3.md`, H-330…H-336, D-300…D-304): con 900 etiquetas `ps3` da AUC 0.815 frente a 0.821 de `ps2` en el lote limpio `b03` (diferencia dentro del intervalo de confianza); ninguno de los 41 positivos GRAY de candidatos se resolvería con `psb-v3` sin aceptar falsos; las etiquetas CLAUDE son solo el 0.7 % de las filas de entrenamiento. Hallazgo clave (H-33x/D-303): `ps2` subestima P(mismo) ≈ 3.5× en los pares de hoy (p medio 0.060 frente a 20.9 % de positivos en la muestra probabilística) porque su prior se ancló en los pares de anoche (0.0205 frente a 0.0402 hoy); eso afecta a la `q` (probabilidad de que un par pendiente sea el mismo producto) y por tanto infla P(S ≤ 2).
+- **Decisión:** (1) `ps3` queda registrado con procedencia pero no se puntúa ni se adopta; (2) el build de la mañana usa `ps2` sobre `rv2.2` con `psb-v2`; (3) la `q` de ganadores se corrige con el prior observado del build (D-303) si el agente-experimentos entrega la recalibración (E1) a tiempo; si no, el informe de la mañana lo declara como límite y `p_low` se lee como cota superior; (4) la validación cruzada de `train_pair_scorer` debe agrupar por componente conexa (D-302) antes de reentrenar de nuevo.
+- **Estado:** vigente.

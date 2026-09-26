@@ -1,0 +1,62 @@
+pair_id,pid_a,pid_b,label,confidence,reason
+1562911-1979624,1562911,1979624,DIFFERENT,media,A es el combo KR-718 y B el KR-818 (otra referencia y otro empaque); mismo concepto 4 en 1
+1562911-1574454,1562911,1574454,VARIANT,alta,mismo combo KR-718 mini 41 mm en estuche; B muestra el personaje Spiderman
+1562911-2003879,1562911,2003879,VARIANT,alta,foto B es el combo KR-718 mini de Spiderman; mismo kit 4 en 1 con otro personaje
+1562911-1830836,1562911,1830836,VARIANT,alta,mismo combo KR-718 mini 4in1 Suit Gift; B es la versión dinosaurio
+1562911-2078867,1562911,2078867,DIFFERENT,media,B es el set TWS-P10 en caja de cartón (Stitch); A es el KR-718 en estuche; otro modelo
+930854-1939016,930854,1939016,DIFFERENT,alta,A es un espumador de mano con 3 varillas; B es una jarra espumadora eléctrica
+1939016-2258738,1939016,2258738,DIFFERENT,alta,A es jarra espumadora de leche; B es una mini fuente de chocolate de 3 pisos
+1932881-1984095,1932881,1984095,DIFFERENT,alta,A estilo Ballon Bleu con corazón abierto y guarda de corona; B redondo sin ventana ni guarda
+1276018-1984095,1276018,1984095,DIFFERENT,alta,A es un Santos de caja cuadrada; B es un reloj de caja redonda
+367800-1610392,367800,1610392,DIFFERENT,media,A juego de sábanas blanco de 300 hilos; B sábana de bambú de 230 hilos; otro material
+367800-1610372,367800,1610372,DIFFERENT,media,A juego blanco Queen de 300 hilos; B sábana de bambú satinada de 400 hilos gris; otro material
+367763-1610392,367763,1610392,DIFFERENT,alta,A es un duvet para plumón blanco; B es un juego de sábanas de bambú gris
+367789-1610392,367789,1610392,DIFFERENT,alta,A es un duvet para plumón blanco; B es un juego de sábanas de bambú gris
+1610392-2113787,1610392,2113787,DIFFERENT,alta,A sábana de bambú lisa gris; B juego estampado floral rosa de otra línea y precio
+1610379-2185537,1610379,2185537,DIFFERENT,media,bambú 230 hilos frente a 300 hilos; otras fotos y otra línea de proveedor
+1322457-1610392,1322457,1610392,DIFFERENT,alta,A es un duvet cover gris doble; B es un juego de sábanas de bambú
+1610372-2185547,1610372,2185547,DIFFERENT,media,bambú 400 hilos gris frente a bambú 300 hilos King blanco; otra especificación y otras fotos
+1610392-1851195,1610392,1851195,DIFFERENT,media,B sin foto; texto inequívoco: microfibra 800 hilos a 24.5 mil frente a bambú 230 hilos a 175 mil
+592239-1610392,592239,1610392,DIFFERENT,alta,A juego King blanco texturizado de 30 mil; B sábana de bambú satinada gris
+1610392-2185547,1610392,2185547,DIFFERENT,media,bambú 230 hilos gris frente a bambú 300 hilos King blanco; otras fotos y especificación
+1610372-1919948,1610372,1919948,DIFFERENT,alta,A sábana de bambú satinada gris; B juego azul con ribete en mezcla algodón y poliéster de 800 hilos
+918050-2242834,918050,2242834,DIFFERENT,alta,A tenis liso con ojales metálicos y suela blanca; B Urbots Blaze perforado con suela crema
+918050-2093765,918050,2093765,DIFFERENT,alta,A tenis urbano liso; B Urbots Ride es un zapato tipo trekking con suela dentada
+918050-1930308,918050,1930308,DIFFERENT,alta,A tenis liso marrón; B Loney beige con cuello estampado y suela distinta
+918050-1882885,918050,1882885,DIFFERENT,alta,A tenis liso con ojales metálicos; B Urbots Blaze verde con perforaciones y otra suela
+918050-1540546,918050,1540546,DIFFERENT,alta,A tenis de cuero sintético; B zapatilla de lona tipo Vans con plataforma
+918050-2120313,918050,2120313,DIFFERENT,alta,A tenis liso marrón o negro; B Flap Pro blanco con cuadros negros laterales
+918050-1934493,918050,1934493,DIFFERENT,alta,A tenis liso sin logos; B estilo Tommy con firma lateral y talón ER
+918050-1733304,918050,1733304,DIFFERENT,alta,mismo color miel pero B tiene costuras en X y ojales ocultos y suela con ranuras; otro diseño
+918050-2243512,918050,2243512,DIFFERENT,alta,A tenis de cordones; B Raffinato negro sin cordones con cremalleras
+918050-1881971,918050,1881971,DIFFERENT,alta,B tenis marrón con logo CAT y talón oscuro con franja en la suela; A liso sin logo; otro modelo
+918050-2115652,918050,2115652,DIFFERENT,alta,A tenis de cordones; B slip-on negro con suela gruesa beige
+918050-2140825,918050,2140825,DIFFERENT,alta,A tenis liso de cuero sintético; B deportivo azul y blanco tipo running con logo polo
+83382-1329426,83382,1329426,DIFFERENT,alta,A chaqueta con franjas rojas y blancas en mangas y vivos blancos; B negra lisa con hombros acolchados
+83382-1654726,83382,1654726,DIFFERENT,alta,A tiene franjas en las mangas y vivos blancos en el pecho; B chaqueta negra lisa sin franjas
+83382-2011965,83382,2011965,DIFFERENT,alta,A chaqueta de cuerotex con franjas; B chaqueta acolchada con capota ref 2294
+83382-489083,83382,489083,DIFFERENT,alta,A chaqueta motera con franjas; B chaqueta cruzada con cuello de ovejero
+83382-1301561,83382,1301561,DIFFERENT,alta,A chaqueta negra de hombre con franjas; B chaqueta camuflada de mujer
+83382-1663024,83382,1663024,DIFFERENT,alta,A chaqueta de cuerotex de hombre; B chaqueta de jean de mujer
+83382-1906826,83382,1906826,DIFFERENT,alta,A chaqueta de hombre con franjas en mangas; B chaqueta corta de cuerina de mujer sin franjas
+83382-1646516,83382,1646516,DIFFERENT,media,foto B es un marcador (candado); título inequívoco: impermeable camuflada frente a cuerotex negra con franjas
+83382-373385,83382,373385,DIFFERENT,alta,A chaqueta de cuerotex negra con franjas; B chaqueta de jean desgastada
+83382-270524,83382,270524,DIFFERENT,alta,A chaqueta de hombre; B es ropa para perro con estampado de aguacates
+83382-1904326,83382,1904326,DIFFERENT,media,foto B es marcador PRODUCTO PRIVADO; título beisbolera Oklahoma es otro estilo que la cuerotex con franjas
+83382-1824909,83382,1824909,DIFFERENT,alta,A chaqueta de hombre con franjas; B chaqueta torera corta de dama en varios colores
+83403-1909271,83403,1909271,DIFFERENT,media,mismo estilo gamuza camel con cuello ovejero pero A cierra con botones y B con cremallera y forro ovejero
+83403-373362,83403,373362,DIFFERENT,media,mismo estilo trucker de gamuza con cuello ovejero y botones pero B es corte corto de dama
+83403-822273,83403,822273,DIFFERENT,alta,A trucker camel de hombre; B chaqueta aviadora beige de dama forrada en ovejero con hebilla
+83403-2110997,83403,2110997,DIFFERENT,alta,A trucker de hombre con cuello ovejero; B bomber de gamuza para niño con puños elásticos
+83403-1329426,83403,1329426,DIFFERENT,alta,A chaqueta de gamuza camel con cuello ovejero; B chaqueta de cuero negra
+83403-289824,83403,289824,DIFFERENT,alta,A trucker de gamuza camel con cuello ovejero; B chaqueta negra con manga estampada
+83403-2213763,83403,2213763,DIFFERENT,alta,A trucker de gamuza camel; B chaqueta bomber de cuero negro acolchada en rombos
+83403-2011965,83403,2011965,DIFFERENT,alta,A trucker de gamuza camel; B chaqueta acolchada con capota ref 2294
+83403-1952484,83403,1952484,DIFFERENT,alta,A trucker de gamuza corta; B gabardina cruzada larga con cinturón
+83403-1774193,83403,1774193,DIFFERENT,alta,A trucker de gamuza camel; B rompevientos negro con capota
+83403-2250478,83403,2250478,DIFFERENT,alta,A trucker de gamuza camel; B chaqueta acolchada roja con capota
+83403-1731581,83403,1731581,DIFFERENT,alta,A trucker de gamuza camel; B rompevientos azul forrado con capota
+293526-1940531,293526,1940531,DIFFERENT,alta,A neceser con estampado de huellas; B disfraz de Chucky para perro
+293526-1016751,293526,1016751,DIFFERENT,alta,A neceser con estampado de huellas; B corral plegable octogonal para mascotas
+832-293526,832,293526,DIFFERENT,alta,A canguro bandolera de neopreno para cargar mascotas; B neceser rígido con estampado de huellas
+293526-1696270,293526,1696270,DIFFERENT,media,A foto solo muestra un neceser con huellas; B máquina de motilar con cable; contenido del kit A no visible

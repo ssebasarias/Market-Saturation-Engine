@@ -1,0 +1,62 @@
+pair_id,pid_a,pid_b,label,confidence,reason
+109525-2033915,109525,2033915,SAME,media,mismo LipoBlue Boost 30 cápsulas en frasco hexagonal; B con empaque verde de otra edición
+109525-1617189,109525,1617189,DIFFERENT,alta,A LipoBlue Boost frasco hexagonal; B otro producto Lipoblue en frasco blanco con té verde
+349276-827009,349276,827009,DIFFERENT,alta,A cronógrafo Kairos con esfera nácar; B Q&Q dorado analógico simple de 3 agujas
+122048-349276,122048,349276,DIFFERENT,alta,A sin fotos pero título inequívoco: Curren 8412 frente a Kairos AS157 (otra marca y modelo)
+349276-2013187,349276,2013187,DIFFERENT,alta,A cronógrafo Kairos de dama; B reloj tipo submariner con bisel de color
+349276-547885,349276,547885,DIFFERENT,alta,A cronógrafo Kairos de dama; B Curren 8395 de hombre con otra esfera
+349276-826690,349276,826690,DIFFERENT,alta,A cronógrafo Kairos; B Q&Q de dama analógico simple esfera celeste
+349276-826687,349276,826687,DIFFERENT,alta,A cronógrafo Kairos; B Q&Q de dama analógico simple esfera gris
+349276-828778,349276,828778,DIFFERENT,alta,A cronógrafo Kairos; B Q&Q de dama con esfera negra y números verdes
+349276-830011,349276,830011,DIFFERENT,alta,A cronógrafo Kairos de dama; B Q&Q de hombre analógico bicolor
+349276-828593,349276,828593,DIFFERENT,alta,A cronógrafo Kairos de dama; B Q&Q dorado de dama analógico simple y caja pequeña
+349276-637821,349276,637821,DIFFERENT,alta,A cronógrafo Kairos; B reloj SENO con cristal facetado azul
+349276-826709,349276,826709,DIFFERENT,alta,A cronógrafo Kairos de dama; B Q&Q dorado de hombre analógico simple
+349276-2241275,349276,2241275,DIFFERENT,alta,A cronógrafo Kairos; B Q&Q dorado con esfera negra y fechador sin subesferas
+122048-452523,122048,452523,DIFFERENT,alta,A sin fotos pero título inequívoco: Curren 8412 frente a Joefox 1320G análogo-digital
+95942-452523,95942,452523,DIFFERENT,alta,A Curren 8352 cronógrafo esfera negra; B Joefox 1320G análogo-digital con bisel amarillo
+452523-637821,452523,637821,DIFFERENT,alta,A Joefox 1320G análogo-digital de hombre; B reloj SENO de dama con cristal facetado
+452523-1747597,452523,1747597,DIFFERENT,alta,A Joefox 1320G análogo-digital; B Geneva dorado cronógrafo esfera negra
+452523-2190018,452523,2190018,DIFFERENT,alta,A Joefox 1320G análogo-digital; B Curren 8402 cronógrafo con subesfera azul
+903797-1918789,903797,1918789,DIFFERENT,media,combos de regalo distintos: A caja de madera con reloj de pulso de goma; B caja con Casio Edifice metálico
+903797-2086358,903797,2086358,DIFFERENT,alta,A caja de madera con 1 reloj y 1 perfume; B combo de 5 perfumes + 2 perfumeros + reloj tipo Rolex
+903671-903797,903671,903797,DIFFERENT,alta,A combos HM con reloj análogo-digital y perfume sin caja; B caja de madera con reloj de goma y perfume
+903797-955421,903797,955421,DIFFERENT,media,B solo con logo del proveedor pero título inequívoco: 3 perfumes + 2 relojes + 2 perfumeros frente a 1+1
+903797-1723163,903797,1723163,DIFFERENT,alta,B combo privado de varios relojes y perfumes a 935 mil; A caja con 1 reloj y 1 perfume
+903797-1918790,903797,1918790,DIFFERENT,alta,A caja de madera con reloj de goma y perfume; B Casio Edifice + perfume Orientica en caja de cartón
+1092424-2238930,1092424,2238930,DIFFERENT,alta,A cepillo sónico A+ White Plus con base; B cepillo oscilante de cabezal redondo con 4 repuestos
+1092424-1917302,1092424,1917302,DIFFERENT,alta,A cepillo sónico A+ White Plus; B kit limpiador dental con raspador y accesorios en estuche
+690758-1092424,690758,1092424,DIFFERENT,alta,A cepillo blanco básico con botón café; B cepillo sónico A+ White Plus con base de carga
+1092424-2074331,1092424,2074331,DIFFERENT,alta,A cepillo sónico A+ White Plus; B cepillo X-3 IPX7 negro con 4 cabezales en caja blanca
+1092424-2074332,1092424,2074332,DIFFERENT,alta,A cepillo sónico A+ White Plus; B cepillo X-3 IPX7 negro con 4 cabezales en caja blanca
+1092424-2148385,1092424,2148385,DIFFERENT,alta,A cepillo sónico A+ White Plus con base; B cepillo X-3 en tres colores con repuestos
+1092424-2141490,1092424,2141490,DIFFERENT,alta,A cepillo sónico A+ White Plus; B set cepillo + limpiador dental con punta raspadora
+1092424-2238929,1092424,2238929,DIFFERENT,alta,A cepillo sónico A+ White Plus; B cepillo oscilante negro de cabezal redondo con 4 repuestos
+806060-1092424,806060,1092424,DIFFERENT,alta,A cepillo sónico blanco genérico con 4 cabezales; B cepillo A+ White Plus con base de carga
+1092424-2272901,1092424,2272901,DIFFERENT,alta,A cepillo sónico A+ White Plus; B kit con cepillo facial y accesorios en bandeja
+1092424-1340583,1092424,1340583,DIFFERENT,alta,A cepillo sónico A+ White Plus; B cepillo X-3 IPX7 negro con 4 cabezales
+1026877-1092424,1026877,1092424,DIFFERENT,alta,A cepillo infantil de colores con forma de cohete; B cepillo sónico A+ White Plus para adulto
+921548-1865679,921548,1865679,DIFFERENT,alta,A trapero giratorio con balde; B reposabrazos ergonómico para escritorio (solo comparten «360»)
+1061644-1865679,1061644,1865679,DIFFERENT,alta,A trapero plano; B reposabrazos ergonómico para escritorio
+1027425-1865679,1027425,1865679,DIFFERENT,alta,A gancho adhesivo giratorio de cocina; B reposabrazos ergonómico para escritorio
+687962-1865679,687962,1865679,DIFFERENT,alta,A trapero giratorio con balde azul; B reposabrazos ergonómico para escritorio
+804920-1865679,804920,1865679,DIFFERENT,alta,A traperos giratorios con balde en colores; B reposabrazos ergonómico para escritorio
+1865679-2242846,1865679,2242846,DIFFERENT,alta,A reposabrazos ergonómico para escritorio; B trapero giratorio con balde y repuestos
+1865679-2217356,1865679,2217356,DIFFERENT,alta,A reposabrazos ergonómico para escritorio; B traperos giratorios con balde en colores
+1865679-2231110,1865679,2231110,DIFFERENT,alta,A reposabrazos ergonómico para escritorio; B balde verde de trapero giratorio
+1132663-1865679,1132663,1865679,DIFFERENT,alta,A trapero giratorio 360 con balde; B reposabrazos ergonómico para escritorio
+1865679-2264698,1865679,2264698,DIFFERENT,alta,A reposabrazos ergonómico para escritorio; B trapero giratorio con balde verde
+1865679-2075548,1865679,2075548,DIFFERENT,alta,A reposabrazos ergonómico para escritorio; B trapero giratorio con balde rojo y 2 mopas
+1822823-1865679,1822823,1865679,DIFFERENT,alta,mismo uso pero otro modelo: A bandeja plana ovalada fija con prensa; B brazo articulado giratorio con cojín curvo
+903671-1918790,903671,1918790,DIFFERENT,alta,A combos HM con reloj análogo-digital y perfume; B Casio Edifice + perfume Orientica en caja de cartón
+1846157-1918790,1846157,1918790,DIFFERENT,alta,A caja de madera con reloj + gafas + perfume; B Casio Edifice + perfume árabe sin gafas en caja de cartón
+1918790-2268863,1918790,2268863,DIFFERENT,alta,combo frente a componente: A Casio Edifice + perfume; B solo reloj dorado
+557848-1943832,557848,1943832,DIFFERENT,alta,A cojín masajeador para silla; B silla de comedor tapizada con patas de madera
+1943832-2128412,1943832,2128412,DIFFERENT,alta,A silla de comedor tapizada; B silla alta de comer para bebé
+1943832-2100804,1943832,2100804,DIFFERENT,alta,A silla de comedor tapizada; B silla plegable de camping con sombrilla
+1943832-2097677,1943832,2097677,DIFFERENT,alta,A silla de comedor tapizada; B respaldo masajeador shiatsu con control
+1943832-2181777,1943832,2181777,DIFFERENT,alta,A silla de comedor tapizada; B cojín masajeador para asiento
+1943832-2181778,1943832,2181778,DIFFERENT,alta,A silla de comedor tapizada; B cojín masajeador para asiento con control
+1943832-2181781,1943832,2181781,DIFFERENT,alta,A silla de comedor tapizada; B cojín masajeador para asiento en caja
+1943832-2144967,1943832,2144967,DIFFERENT,alta,A silla de comedor tapizada; B respaldo masajeador shiatsu con control
+1943832-2122289,1943832,2122289,DIFFERENT,alta,accesorio frente a producto: A silla de comedor; B funda elástica para silla

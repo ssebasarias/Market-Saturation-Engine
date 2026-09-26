@@ -1,0 +1,63 @@
+{
+ "version": "ps3",
+ "model_sha1": "d6eb808bba489e09fb3d420193a487f49a890c5c",
+ "pi_target": {
+  "visual": 0.04017160939270415,
+  "no_visual": 0.02172603889137445
+ },
+ "pairs_build": "rv2.1",
+ "n_cross": 7587298,
+ "psb_v3": {
+  "accept": 0.55,
+  "reject": 0.015
+ },
+ "sum_p": 528016.4933075894,
+ "sum_p_visual": 502744.52231515513,
+ "sum_p_no_visual": 25271.9709924343,
+ "p_quantiles": {
+  "q100": 6.091326407122698e-06,
+  "q250": 6.091326407122698e-06,
+  "q500": 0.0030806668594878144,
+  "q750": 0.06108669277916131,
+  "q900": 0.25033458951539456,
+  "q990": 0.5239183944241249,
+  "q999": 0.9857986064554085
+ },
+ "bands_psb_v3": {
+  "ACCEPT": 68518,
+  "REJECT": 5000332,
+  "GRAY": 2518448
+ },
+ "bands_psb_v2_scale": {
+  "ACCEPT": 141632,
+  "REJECT": 3952090
+ },
+ "ref": {
+  "version": "ps2",
+  "rows": 7587298,
+  "sum_p": 192846.8558528929,
+  "accept_0_50": 70168,
+  "reject_0_005": 5332137,
+  "scored_at": "2026-09-26 02:02:57.868815+00:00"
+ },
+ "decided_by_scorer": {
+  "build": "cv2.5",
+  "pairs": 1251418,
+  "matrix_ps2_to_ps3": {
+   "GRAY->GRAY": 813010,
+   "GRAY->ACCEPT": 3430,
+   "GRAY->REJECT": 25689,
+   "GRAY->sin p": 0,
+   "ACCEPT->GRAY": 3746,
+   "ACCEPT->ACCEPT": 3202,
+   "ACCEPT->REJECT": 0,
+   "ACCEPT->sin p": 0,
+   "REJECT->GRAY": 190802,
+   "REJECT->ACCEPT": 0,
+   "REJECT->REJECT": 211539,
+   "REJECT->sin p": 0
+  },
+  "sum_p_ps3_over_gray_ps2": 192283.81792627223,
+  "not_in_pairs": 0
+ }
+}

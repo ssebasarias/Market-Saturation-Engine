@@ -1,0 +1,661 @@
+{
+ "repo": "C:\\Users\\guerr\\Documents\\market-saturation-engine",
+ "python": "3.14.2",
+ "aiohttp": "3.13.5",
+ "generator": "fake",
+ "tls": true,
+ "cycles": 60,
+ "products_per_cycle": 50,
+ "import_torch": true,
+ "ballast": 0,
+ "gc_threshold": [
+  2000,
+  10,
+  0
+ ],
+ "cleanup_per_cycle": false,
+ "new_api": false,
+ "cycle_runner": false,
+ "seconds": 168.1,
+ "private_mb_start": 2069.1,
+ "private_mb_first_cycle": 2087.0,
+ "private_mb_last": 2083.5,
+ "private_mb_max": 2089.7,
+ "slope_mb_per_cycle_second_half": -0.083,
+ "final_gc_collected": 0,
+ "private_mb_before_final_gc": 2085.5,
+ "private_mb_after_final_gc": 2085.5,
+ "images_vectorized": 5907,
+ "rows": [
+  {
+   "cycle": 1,
+   "seconds": 3.0,
+   "private_mb": 2087.0,
+   "rss_mb": 225.9,
+   "products": 48,
+   "images": 99,
+   "gc_collected": null,
+   "gc_seconds": null
+  },
+  {
+   "cycle": 2,
+   "seconds": 2.98,
+   "private_mb": 2080.1,
+   "rss_mb": 214.2,
+   "products": 49,
+   "images": 99,
+   "gc_collected": null,
+   "gc_seconds": null
+  },
+  {
+   "cycle": 3,
+   "seconds": 2.65,
+   "private_mb": 2087.2,
+   "rss_mb": 164.8,
+   "products": 50,
+   "images": 94,
+   "gc_collected": null,
+   "gc_seconds": null
+  },
+  {
+   "cycle": 4,
+   "seconds": 2.98,
+   "private_mb": 2084.4,
+   "rss_mb": 110.5,
+   "products": 49,
+   "images": 96,
+   "gc_collected": null,
+   "gc_seconds": null
+  },
+  {
+   "cycle": 5,
+   "seconds": 3.12,
+   "private_mb": 2084.9,
+   "rss_mb": 52.5,
+   "products": 50,
+   "images": 111,
+   "gc_collected": null,
+   "gc_seconds": null
+  },
+  {
+   "cycle": 6,
+   "seconds": 2.75,
+   "private_mb": 2086.9,
+   "rss_mb": 61.0,
+   "products": 50,
+   "images": 96,
+   "gc_collected": null,
+   "gc_seconds": null
+  },
+  {
+   "cycle": 7,
+   "seconds": 2.83,
+   "private_mb": 2084.0,
+   "rss_mb": 49.0,
+   "products": 49,
+   "images": 100,
+   "gc_collected": null,
+   "gc_seconds": null
+  },
+  {
+   "cycle": 8,
+   "seconds": 2.76,
+   "private_mb": 2087.8,
+   "rss_mb": 61.6,
+   "products": 47,
+   "images": 92,
+   "gc_collected": null,
+   "gc_seconds": null
+  },
+  {
+   "cycle": 9,
+   "seconds": 2.67,
+   "private_mb": 2087.4,
+   "rss_mb": 61.7,
+   "products": 47,
+   "images": 95,
+   "gc_collected": null,
+   "gc_seconds": null
+  },
+  {
+   "cycle": 10,
+   "seconds": 2.67,
+   "private_mb": 2088.1,
+   "rss_mb": 62.6,
+   "products": 49,
+   "images": 98,
+   "gc_collected": null,
+   "gc_seconds": null
+  },
+  {
+   "cycle": 11,
+   "seconds": 2.62,
+   "private_mb": 2083.8,
+   "rss_mb": 52.2,
+   "products": 48,
+   "images": 92,
+   "gc_collected": null,
+   "gc_seconds": null
+  },
+  {
+   "cycle": 12,
+   "seconds": 2.56,
+   "private_mb": 2088.0,
+   "rss_mb": 60.9,
+   "products": 47,
+   "images": 95,
+   "gc_collected": null,
+   "gc_seconds": null
+  },
+  {
+   "cycle": 13,
+   "seconds": 2.56,
+   "private_mb": 2086.8,
+   "rss_mb": 59.7,
+   "products": 45,
+   "images": 87,
+   "gc_collected": null,
+   "gc_seconds": null
+  },
+  {
+   "cycle": 14,
+   "seconds": 2.87,
+   "private_mb": 2074.5,
+   "rss_mb": 47.5,
+   "products": 48,
+   "images": 101,
+   "gc_collected": null,
+   "gc_seconds": null
+  },
+  {
+   "cycle": 15,
+   "seconds": 2.69,
+   "private_mb": 2085.2,
+   "rss_mb": 51.0,
+   "products": 48,
+   "images": 94,
+   "gc_collected": null,
+   "gc_seconds": null
+  },
+  {
+   "cycle": 16,
+   "seconds": 2.68,
+   "private_mb": 2083.7,
+   "rss_mb": 46.2,
+   "products": 47,
+   "images": 97,
+   "gc_collected": null,
+   "gc_seconds": null
+  },
+  {
+   "cycle": 17,
+   "seconds": 2.79,
+   "private_mb": 2088.2,
+   "rss_mb": 50.6,
+   "products": 46,
+   "images": 93,
+   "gc_collected": null,
+   "gc_seconds": null
+  },
+  {
+   "cycle": 18,
+   "seconds": 2.73,
+   "private_mb": 2083.5,
+   "rss_mb": 36.7,
+   "products": 49,
+   "images": 98,
+   "gc_collected": null,
+   "gc_seconds": null
+  },
+  {
+   "cycle": 19,
+   "seconds": 2.63,
+   "private_mb": 2082.5,
+   "rss_mb": 35.1,
+   "products": 48,
+   "images": 96,
+   "gc_collected": null,
+   "gc_seconds": null
+  },
+  {
+   "cycle": 20,
+   "seconds": 2.58,
+   "private_mb": 2087.8,
+   "rss_mb": 45.3,
+   "products": 46,
+   "images": 86,
+   "gc_collected": null,
+   "gc_seconds": null,
+   "alive": {
+    "PIL.Image.Image": 1,
+    "SSLProtocol": 0,
+    "_SSLProtocolTransport": 0,
+    "ClientSession": 0,
+    "ClientResponse": 0,
+    "DownloadResult": 0,
+    "Task": 0,
+    "BaseEventLoop": 0
+   }
+  },
+  {
+   "cycle": 21,
+   "seconds": 3.0,
+   "private_mb": 2087.6,
+   "rss_mb": 80.8,
+   "products": 49,
+   "images": 102,
+   "gc_collected": null,
+   "gc_seconds": null
+  },
+  {
+   "cycle": 22,
+   "seconds": 2.82,
+   "private_mb": 2082.3,
+   "rss_mb": 74.7,
+   "products": 49,
+   "images": 96,
+   "gc_collected": null,
+   "gc_seconds": null
+  },
+  {
+   "cycle": 23,
+   "seconds": 2.93,
+   "private_mb": 2087.5,
+   "rss_mb": 38.2,
+   "products": 50,
+   "images": 109,
+   "gc_collected": null,
+   "gc_seconds": null
+  },
+  {
+   "cycle": 24,
+   "seconds": 2.6,
+   "private_mb": 2087.7,
+   "rss_mb": 38.3,
+   "products": 49,
+   "images": 94,
+   "gc_collected": null,
+   "gc_seconds": null
+  },
+  {
+   "cycle": 25,
+   "seconds": 3.03,
+   "private_mb": 2087.5,
+   "rss_mb": 38.5,
+   "products": 50,
+   "images": 104,
+   "gc_collected": null,
+   "gc_seconds": null
+  },
+  {
+   "cycle": 26,
+   "seconds": 2.68,
+   "private_mb": 2087.4,
+   "rss_mb": 38.5,
+   "products": 46,
+   "images": 85,
+   "gc_collected": null,
+   "gc_seconds": null
+  },
+  {
+   "cycle": 27,
+   "seconds": 3.16,
+   "private_mb": 2085.2,
+   "rss_mb": 14.9,
+   "products": 48,
+   "images": 109,
+   "gc_collected": null,
+   "gc_seconds": null
+  },
+  {
+   "cycle": 28,
+   "seconds": 3.0,
+   "private_mb": 2084.3,
+   "rss_mb": 25.9,
+   "products": 49,
+   "images": 108,
+   "gc_collected": null,
+   "gc_seconds": null
+  },
+  {
+   "cycle": 29,
+   "seconds": 2.68,
+   "private_mb": 2088.3,
+   "rss_mb": 36.9,
+   "products": 49,
+   "images": 100,
+   "gc_collected": null,
+   "gc_seconds": null
+  },
+  {
+   "cycle": 30,
+   "seconds": 2.58,
+   "private_mb": 2077.9,
+   "rss_mb": 23.5,
+   "products": 49,
+   "images": 97,
+   "gc_collected": null,
+   "gc_seconds": null
+  },
+  {
+   "cycle": 31,
+   "seconds": 2.55,
+   "private_mb": 2088.0,
+   "rss_mb": 36.9,
+   "products": 50,
+   "images": 97,
+   "gc_collected": null,
+   "gc_seconds": null
+  },
+  {
+   "cycle": 32,
+   "seconds": 2.56,
+   "private_mb": 2089.7,
+   "rss_mb": 38.5,
+   "products": 47,
+   "images": 95,
+   "gc_collected": null,
+   "gc_seconds": null
+  },
+  {
+   "cycle": 33,
+   "seconds": 2.58,
+   "private_mb": 2080.9,
+   "rss_mb": 23.9,
+   "products": 49,
+   "images": 90,
+   "gc_collected": null,
+   "gc_seconds": null
+  },
+  {
+   "cycle": 34,
+   "seconds": 2.64,
+   "private_mb": 2088.1,
+   "rss_mb": 37.4,
+   "products": 48,
+   "images": 101,
+   "gc_collected": null,
+   "gc_seconds": null
+  },
+  {
+   "cycle": 35,
+   "seconds": 2.86,
+   "private_mb": 2082.3,
+   "rss_mb": 27.4,
+   "products": 50,
+   "images": 100,
+   "gc_collected": null,
+   "gc_seconds": null
+  },
+  {
+   "cycle": 36,
+   "seconds": 3.07,
+   "private_mb": 2086.2,
+   "rss_mb": 111.5,
+   "products": 48,
+   "images": 101,
+   "gc_collected": null,
+   "gc_seconds": null
+  },
+  {
+   "cycle": 37,
+   "seconds": 2.66,
+   "private_mb": 2088.5,
+   "rss_mb": 126.3,
+   "products": 49,
+   "images": 93,
+   "gc_collected": null,
+   "gc_seconds": null
+  },
+  {
+   "cycle": 38,
+   "seconds": 2.77,
+   "private_mb": 2084.4,
+   "rss_mb": 75.8,
+   "products": 50,
+   "images": 104,
+   "gc_collected": null,
+   "gc_seconds": null
+  },
+  {
+   "cycle": 39,
+   "seconds": 2.6,
+   "private_mb": 2089.5,
+   "rss_mb": 86.7,
+   "products": 49,
+   "images": 95,
+   "gc_collected": null,
+   "gc_seconds": null
+  },
+  {
+   "cycle": 40,
+   "seconds": 2.54,
+   "private_mb": 2089.5,
+   "rss_mb": 86.8,
+   "products": 49,
+   "images": 82,
+   "gc_collected": null,
+   "gc_seconds": null,
+   "alive": {
+    "PIL.Image.Image": 1,
+    "SSLProtocol": 0,
+    "_SSLProtocolTransport": 0,
+    "ClientSession": 0,
+    "ClientResponse": 0,
+    "DownloadResult": 0,
+    "Task": 0,
+    "BaseEventLoop": 0
+   }
+  },
+  {
+   "cycle": 41,
+   "seconds": 2.79,
+   "private_mb": 2085.1,
+   "rss_mb": 187.8,
+   "products": 49,
+   "images": 101,
+   "gc_collected": null,
+   "gc_seconds": null
+  },
+  {
+   "cycle": 42,
+   "seconds": 2.72,
+   "private_mb": 2080.6,
+   "rss_mb": 187.0,
+   "products": 47,
+   "images": 99,
+   "gc_collected": null,
+   "gc_seconds": null
+  },
+  {
+   "cycle": 43,
+   "seconds": 2.76,
+   "private_mb": 2081.3,
+   "rss_mb": 168.9,
+   "products": 48,
+   "images": 101,
+   "gc_collected": null,
+   "gc_seconds": null
+  },
+  {
+   "cycle": 44,
+   "seconds": 2.66,
+   "private_mb": 2081.4,
+   "rss_mb": 168.9,
+   "products": 50,
+   "images": 103,
+   "gc_collected": null,
+   "gc_seconds": null
+  },
+  {
+   "cycle": 45,
+   "seconds": 2.68,
+   "private_mb": 2075.5,
+   "rss_mb": 165.6,
+   "products": 49,
+   "images": 110,
+   "gc_collected": null,
+   "gc_seconds": null
+  },
+  {
+   "cycle": 46,
+   "seconds": 2.73,
+   "private_mb": 2082.3,
+   "rss_mb": 168.3,
+   "products": 49,
+   "images": 114,
+   "gc_collected": null,
+   "gc_seconds": null
+  },
+  {
+   "cycle": 47,
+   "seconds": 2.57,
+   "private_mb": 2079.8,
+   "rss_mb": 169.1,
+   "products": 47,
+   "images": 95,
+   "gc_collected": null,
+   "gc_seconds": null
+  },
+  {
+   "cycle": 48,
+   "seconds": 2.67,
+   "private_mb": 2088.3,
+   "rss_mb": 180.3,
+   "products": 50,
+   "images": 103,
+   "gc_collected": null,
+   "gc_seconds": null
+  },
+  {
+   "cycle": 49,
+   "seconds": 3.34,
+   "private_mb": 2085.7,
+   "rss_mb": 19.4,
+   "products": 48,
+   "images": 107,
+   "gc_collected": null,
+   "gc_seconds": null
+  },
+  {
+   "cycle": 50,
+   "seconds": 2.88,
+   "private_mb": 2084.0,
+   "rss_mb": 27.2,
+   "products": 48,
+   "images": 97,
+   "gc_collected": null,
+   "gc_seconds": null
+  },
+  {
+   "cycle": 51,
+   "seconds": 2.86,
+   "private_mb": 2084.4,
+   "rss_mb": 29.9,
+   "products": 50,
+   "images": 105,
+   "gc_collected": null,
+   "gc_seconds": null
+  },
+  {
+   "cycle": 52,
+   "seconds": 3.09,
+   "private_mb": 2083.7,
+   "rss_mb": 27.6,
+   "products": 50,
+   "images": 114,
+   "gc_collected": null,
+   "gc_seconds": null
+  },
+  {
+   "cycle": 53,
+   "seconds": 2.6,
+   "private_mb": 2087.9,
+   "rss_mb": 38.7,
+   "products": 46,
+   "images": 94,
+   "gc_collected": null,
+   "gc_seconds": null
+  },
+  {
+   "cycle": 54,
+   "seconds": 2.7,
+   "private_mb": 2087.9,
+   "rss_mb": 38.8,
+   "products": 50,
+   "images": 96,
+   "gc_collected": null,
+   "gc_seconds": null
+  },
+  {
+   "cycle": 55,
+   "seconds": 2.64,
+   "private_mb": 2088.9,
+   "rss_mb": 40.5,
+   "products": 47,
+   "images": 90,
+   "gc_collected": null,
+   "gc_seconds": null
+  },
+  {
+   "cycle": 56,
+   "seconds": 2.77,
+   "private_mb": 2082.8,
+   "rss_mb": 41.1,
+   "products": 48,
+   "images": 101,
+   "gc_collected": null,
+   "gc_seconds": null
+  },
+  {
+   "cycle": 57,
+   "seconds": 2.76,
+   "private_mb": 2085.3,
+   "rss_mb": 48.0,
+   "products": 50,
+   "images": 102,
+   "gc_collected": null,
+   "gc_seconds": null
+  },
+  {
+   "cycle": 58,
+   "seconds": 2.57,
+   "private_mb": 2081.5,
+   "rss_mb": 53.6,
+   "products": 46,
+   "images": 92,
+   "gc_collected": null,
+   "gc_seconds": null
+  },
+  {
+   "cycle": 59,
+   "seconds": 2.79,
+   "private_mb": 2081.2,
+   "rss_mb": 60.1,
+   "products": 50,
+   "images": 101,
+   "gc_collected": null,
+   "gc_seconds": null
+  },
+  {
+   "cycle": 60,
+   "seconds": 2.72,
+   "private_mb": 2083.5,
+   "rss_mb": 61.1,
+   "products": 47,
+   "images": 101,
+   "gc_collected": null,
+   "gc_seconds": null,
+   "alive": {
+    "PIL.Image.Image": 1,
+    "SSLProtocol": 0,
+    "_SSLProtocolTransport": 0,
+    "ClientSession": 0,
+    "ClientResponse": 0,
+    "DownloadResult": 0,
+    "Task": 0,
+    "BaseEventLoop": 0
+   }
+  }
+ ]
+}
