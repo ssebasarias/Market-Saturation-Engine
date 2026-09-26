@@ -1,4 +1,8 @@
-# Recuperación v2 — generación de pares candidatos (`build_version = rv2.1`)
+# Recuperación v2 — generación de pares candidatos (`build_version = rv2.1`; siguiente `rv2.2`)
+
+> **Refresco 2 (rama `fix/refresco-2`, 2026-09-25):** `build_candidate_pairs` calcula `visual_max_img` y
+> `phash_min_hamming` antes del `COPY`, acepta `--build-version`, y el kNN y el pHash corren por bloques de filas
+> en hilos. Ver §7.
 
 Fase 2 del plan v2 (`docs/bitacora/plan-v2.md`): para cada listing activo y vendible,
 recuperar los listings que **podrían** ser el mismo producto físico vendido por otro
@@ -101,19 +105,19 @@ Una fila por par no ordenado, `pid_a < pid_b` (restricción `CHECK` + `UNIQUE (p
 |---|---|---|
 | `supplier_a`, `supplier_b`, `same_supplier` | proveedores; `same_supplier` = mismo `supplier_id` | — |
 | `visual_cos` | coseno de centroides SigLIP | alguno sin embedding visual |
-| `visual_max_img` | máximo coseno sobre todas las parejas de imágenes (`image_embeddings`) | alguno sin embeddings por imagen, o aún no enriquecido |
+| `visual_max_img` | máximo coseno sobre todas las parejas de imágenes (`image_embeddings`); lo calcula el build (§7) | alguno sin embeddings por imagen (o build con `--no-enrich` sin enriquecer) |
 | `title_cos_minilm`, `title_cos_bge` | coseno de títulos (`title_clean`) | falta el vector |
 | `title_core_equal` | `title_core` idéntico y no vacío | — |
 | `token_jaccard` | Jaccard de tokens de `title_core` | algún `title_core` vacío |
 | `price_ratio` | `min/max` de `sale_price` | precio ausente o ≤ 0 |
-| `phash_min_hamming` | mínimo Hamming de pHash sobre parejas de imágenes | sin hashes en alguno, o aún no enriquecido |
+| `phash_min_hamming` | mínimo Hamming de pHash sobre parejas de imágenes (el del carril pHash si el par vino de él) | sin hashes no genéricos en alguno (o build con `--no-enrich` sin enriquecer) |
 | `lanes` | lista ordenada de carriles que produjeron el par | — |
 | `mutual_visual` | cada uno está en el top-k visual del otro | — (false) |
 | `mutual_title` | mutuo en MiniLM **o** en bge | — (false) |
 | `rank_visual` | puesto (1 = el más parecido) de b en la lista de a, mínimo de ambas direcciones | el par no vino de `visual_knn` |
 | `rank_title` | ídem, mínimo sobre los dos carriles de título | no vino de un carril de título |
 | `lane_ranks` | `{carril: [rango de b en a, rango de a en b]}` por carril kNN (`null` = ausente) | — |
-| `build_version`, `created_at` | versión de la construcción (`rv2.1`) | — |
+| `build_version`, `created_at` | nombre del build (`--build-version`, defecto `rv2.1`; D-241) | — |
 
 Los rangos se cuentan dentro de la lista donde se encontró el par: la de otros proveedores
 para pares entre proveedores y la del propio proveedor para `same_supplier`.
@@ -178,3 +182,37 @@ SELECT * FROM candidate_pairs WHERE same_supplier;
   `build_candidate_pairs --rebuild` + `enrich_candidate_pairs --all`.
 - Densidad local (media de las top-k similitudes de cada producto) no se guarda por par; se puede
   derivar de `candidate_pairs` o recalcular en la fase 3 si el emparejador la necesita.
+
+## 7. Refresco 2: enriquecimiento en el build, nombre del build y kNN en hilos (`fix/refresco-2`)
+
+Evidencia: [`docs/evidencia/2026-09-26-ingenieria-refresco-2.md`](evidencia/2026-09-26-ingenieria-refresco-2.md).
+Decisiones D-290…D-292 (propuestas del agente-ingenieria), hallazgos H-320…H-323.
+
+```bash
+py manage.py build_candidate_pairs --rebuild --chunk 1024 --build-version rv2.2 --stats-json <ruta>
+py manage.py build_candidate_pairs --dry-run --limit 20000        # calcula y enriquece, no escribe
+py manage.py build_candidate_pairs --rebuild --no-enrich          # comportamiento anterior (columnas NULL)
+py manage.py score_candidate_pairs --version ps2 --pairs-build rv2.2
+```
+
+- **Enriquecimiento en memoria (D-246 → D-290).** Tras calcular los carriles, `enrich_build_in_memory` rellena
+  `visual_max_img` (máximo coseno entre imágenes) y el `phash_min_hamming` de los pares que no vinieron del carril
+  pHash, con las mismas funciones que `enrich_candidate_pairs` (`group_reduce_pairs`); `iter_rows` los escribe en
+  el `COPY`. En una muestra de 417,405 pares los dos caminos escriben los mismos valores (0 discrepancias) y el
+  nuevo tarda 10.5 s frente a 35.9 s del `COPY` + dos `UPDATE` sobre una tabla temporal sin WAL (en
+  `candidate_pairs` el `UPDATE` de 7.5 M filas tardó 68 min y dobló la tabla, H-276). `enrich_candidate_pairs` queda
+  para builds con `--no-enrich` o anteriores y para rellenar lo que llegue después.
+- **`--build-version` (D-241 → D-291).** Nombra `candidate_pairs.build_version` (defecto `rv2.1`, como siempre). Con
+  un nombre nuevo por rebuild (`rv2.2`), la procedencia de `pair_scores` (D-164, D-172) distingue los rebuilds y el
+  aviso salta si se leen puntuaciones de los pares viejos. `score_candidate_pairs --pairs-build` debe recibir el
+  mismo nombre; si no hay filas con ese nombre, el error dice qué builds hay.
+- **kNN y pHash por bloques de filas en hilos (D-292).** `argpartition` sobre un bloque de 1024 × n construía un
+  índice de 1.2 GB (a 145k) en un solo núcleo: dos tercios del tiempo del carril. Ahora cada bloque de consulta se
+  reparte en trozos de 64 filas entre `MSE_RETRIEVAL_THREADS` hilos (defecto min(8, CPUs); numpy suelta el GIL) y el
+  pHash filtra los propietarios solo sobre los aciertos. Resultado idéntico (pruebas y comparación sobre datos
+  reales); carril visual sintético 277 → 130 s a 145k y 1,227 → 378 s a 240k; pHash 52 → 14 s con 100k hashes.
+- **Memoria.** `iter_rows` convierte 200,000 filas a la vez (convertir todas sumaba ≈ 2.2 GB al pico del `COPY`) y
+  `fetch_vectors` lee con cursor de servidor (libpq ya no guarda la tabla entera).
+- **Estimación a 240k productos y 15 M pares:** pares + enriquecimiento ≈ 28 min (antes ≈ 3 h 10 min). Detalle y
+  supuestos en la evidencia §1.4.
+

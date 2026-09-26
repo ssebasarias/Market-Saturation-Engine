@@ -8,8 +8,10 @@ Solo lee ``mse_dev``. Secciones:
 1. distribución de etiquetas por cola (``pair_labels.origin``) y, para CLAUDE, por confianza;
 2. acuerdo con el juez: último veredicto de ``pair_judgments`` con confianza ≥ 0.7 (SAME/VARIANT → positivo,
    DIFFERENT_MODEL/DIFFERENT → negativo), total y por modelo;
-3. acuerdo con el scorer: ``pair_scores.p_same`` del modelo del clusterizador (``SCORER_V1``) sobre el build de
-   pares vigente; bandas REJECT (p < 0.00378) / GRAY / ACCEPT (p ≥ 0.90);
+3. acuerdo con el scorer: ``pair_scores.p_same`` del scorer **del build** (``build_registry``: el que usó
+   ``build_clusters_v2``, p. ej. ``ps2`` con ``psb-v2`` en ``cv2.5``; H-278) sobre el build de pares vigente;
+   bandas REJECT (p < reject) / GRAY / ACCEPT (p ≥ accept) con los umbrales de ese scorer. ``--scorer-version``,
+   ``--scorer-accept`` y ``--scorer-reject`` los fuerzan;
 4. acuerdo con ``pair_decisions`` del build publicado (ACCEPT / REJECT / GRAY), apartando los pares que decidió
    la propia etiqueta (``band_source`` HUMAN/CLAUDE: sería circular) y, aparte, frente a ``band_initial``;
 5. HUMAN frente a CLAUDE en los pares con las dos (κ de Cohen si hay ≥ 20 pares).
@@ -41,9 +43,9 @@ django.setup()
 from django.conf import settings  # noqa: E402
 from django.db import connection  # noqa: E402
 
+from saturation_engine.services import build_scorer  # noqa: E402
 from saturation_engine.services import claude_labels as cl  # noqa: E402
 from saturation_engine.services import labels_common as lc  # noqa: E402
-from saturation_engine.services.clustering_v2.config import SCORER_V1  # noqa: E402
 
 LABELS = list(cl.LABELS)
 JUDGE_MIN_CONF = 0.7
@@ -200,9 +202,12 @@ def section_judge(latest: dict) -> None:
         w()
 
 
-def section_scorer(latest: dict, scorer_version: str) -> None:
-    accept, reject = float(SCORER_V1["accept"]), float(SCORER_V1["reject"])
+def section_scorer(latest: dict, scorer: build_scorer.BuildScorer) -> None:
+    scorer_version, accept, reject = scorer.version, scorer.accept, scorer.reject
+    bands_name = f"`{scorer.bands_version}`" if scorer.bands_version else "a mano"
     w(f"## 3. Acuerdo con el scorer (`pair_scores`, `{scorer_version}`)")
+    w()
+    w(f"- {scorer.describe()}.")
     w()
     if not exists("pair_scores"):
         w("La tabla `pair_scores` no existe en esta BD: no se mide.")
@@ -216,10 +221,10 @@ def section_scorer(latest: dict, scorer_version: str) -> None:
     if current:
         filt, params = " AND s.pairs_build_version = ANY(%s)", [current]
         w(f"Filas de `{scorer_version}` calculadas sobre el build de pares vigente ({', '.join(current)}). "
-          f"Bandas del clusterizador (`SCORER_V1`): REJECT p < {reject}, ACCEPT p ≥ {accept}, el resto GRAY.")
+          f"Bandas del scorer ({bands_name}): REJECT p < {reject:g}, ACCEPT p ≥ {accept:g}, el resto GRAY.")
     else:
         w(f"Sin procedencia de build de pares (columna o `candidate_pairs` ausentes): todas las filas de "
-          f"`{scorer_version}`. Bandas: REJECT p < {reject}, ACCEPT p ≥ {accept}.")
+          f"`{scorer_version}`. Bandas ({bands_name}): REJECT p < {reject:g}, ACCEPT p ≥ {accept:g}.")
     w()
     keys = sorted({k for src in latest.values() for k in src})
     p_of: dict[tuple[int, int], float] = {}
@@ -348,18 +353,26 @@ def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     ap.add_argument("--out", type=Path, help="archivo markdown de salida (defecto: salida estándar)")
     ap.add_argument("--build", help="build de pair_decisions (defecto: el publicado)")
-    ap.add_argument("--scorer-version", default=SCORER_V1["model_version"],
-                    help=f"model_version de pair_scores (defecto {SCORER_V1['model_version']})")
+    ap.add_argument("--scorer-version", default=None,
+                    help="model_version de pair_scores (defecto: el del build en build_registry, H-278; "
+                         "sin registro, ps1)")
+    ap.add_argument("--scorer-accept", type=float, default=None,
+                    help="umbral ACCEPT (defecto: el del scorer del build, p. ej. psb-v2 0.50)")
+    ap.add_argument("--scorer-reject", type=float, default=None,
+                    help="umbral REJECT (defecto: el del scorer del build, p. ej. psb-v2 0.005)")
     args = ap.parse_args(argv)
 
     from saturation_engine.views.v2.common import latest_build
 
     build = args.build or latest_build()
+    scorer = build_scorer.resolve(build, prefer=build_scorer.PREFER_CLUSTERS, version=args.scorer_version,
+                                  accept=args.scorer_accept, reject=args.scorer_reject)
     latest, per_labeler, counts = load_labels()
     w("# Acuerdo de las etiquetas de confianza (CLAUDE / HUMAN)")
     w()
     w(f"- Generado: {datetime.now().strftime('%Y-%m-%d %H:%M')} · BD `{settings.DATABASES['default']['NAME']}` · "
-      f"build `{build or '—'}` · scorer `{args.scorer_version}`")
+      f"build `{build or '—'}` · scorer `{scorer.version}`")
+    w(f"- {scorer.describe()}.")
     w(f"- Comando: `py scripts/label_agreement_report.py {' '.join(sys.argv[1:] if argv is None else argv)}`".replace(' `', '`'))
     by_src = ", ".join(f"{s} {counts['by_source'].get(s, 0):,}" for s in lc.TRUSTED_LABEL_SOURCES)
     w(f"- Filas de `pair_labels` de confianza: {counts['rows']:,} ({by_src}); pares distintos: "
@@ -376,7 +389,7 @@ def main(argv=None) -> int:
         w()
     section_distribution(latest)
     section_judge(latest)
-    section_scorer(latest, args.scorer_version)
+    section_scorer(latest, scorer)
     section_decisions(latest, build)
     section_human_claude(latest, per_labeler)
 

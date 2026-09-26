@@ -1,0 +1,87 @@
+{
+ "limit": 5000,
+ "chunk": 1024,
+ "started": "2026-09-25 22:06:06",
+ "old_visual_max_img": {
+  "pairs_considered": 39548,
+  "images": 4881,
+  "filled": 36863,
+  "updated": 36863,
+  "seconds_load": 1.7,
+  "seconds_compute": 0.1,
+  "seconds_total": 3.2
+ },
+ "old_phash": {
+  "pairs_considered": 38395,
+  "hashes": 5402,
+  "generic_dropped": 2,
+  "filled": 34825,
+  "updated": 34825,
+  "seconds_total": 2.0
+ },
+ "new_enrich": {
+  "pairs": 39548,
+  "visual_max_img": {
+   "images": 5195,
+   "filled": 36863,
+   "seconds_load": 0.33,
+   "seconds_total": 0.42
+  },
+  "phash_min_hamming": {
+   "hashes": 5722,
+   "generic_dropped": 3,
+   "from_lane": 1153,
+   "missing": 38395,
+   "filled": 34825,
+   "seconds_total": 0.06
+  }
+ },
+ "new_rows": 39548,
+ "new_visual_max_img": 36863,
+ "new_phash": 35978,
+ "mismatches_old_vs_new": 0,
+ "new_table_bytes": 14475264,
+ "old_table_bytes": 36921344,
+ "pairs": 39548,
+ "universe": 5000,
+ "lane_pairs": {
+  "visual_knn": 12845,
+  "title_knn_minilm": 20969,
+  "title_knn_bge": 17230,
+  "title_core_exact": 1772,
+  "phash": 1153
+ },
+ "build_timings": {
+  "load_universe": 0.86,
+  "load_vectors": 66.1,
+  "lane_visual_knn": 0.41,
+  "lane_title_knn_minilm": 0.19,
+  "lane_title_knn_bge": 0.27,
+  "lane_title_core_exact": 0.02,
+  "lane_phash": 0.21,
+  "merge": 0.01,
+  "signals": 0.33,
+  "total_compute": 68.4,
+  "enrich_visual_max_img": 0.42,
+  "enrich_phash": 0.06,
+  "enrich_total": 0.48
+ },
+ "timings": {
+  "build_compute": 68.4,
+  "old_copy": 0.67,
+  "old_update_visual_max_img": 3.22,
+  "old_update_phash": 2.01,
+  "new_enrich_in_memory": 0.48,
+  "new_copy": 0.67
+ },
+ "peak_private_gb": 2.44,
+ "seconds_per_million_pairs": {
+  "old_copy": 16.94,
+  "old_update_visual_max_img": 81.42,
+  "old_update_phash": 50.82,
+  "new_enrich_in_memory": 12.14,
+  "new_copy": 16.94
+ },
+ "old_write_plus_enrich_s": 5.9,
+ "new_enrich_plus_write_s": 1.15
+}

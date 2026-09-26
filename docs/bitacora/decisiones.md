@@ -1429,6 +1429,50 @@ Formato: **ID · Fecha · Título** → Contexto / Opciones / Decisión / Eviden
   6. **Informe de la mañana:** `docs/bitacora/informe-dia-2026-09-25.md` (se actualiza en cada hito) + una página HTML resumen; se entrega solo a petición del dueño.
 - **Estado:** vigente.
 
+<!-- agente-ingenieria: D-290 … D-299 (refresco 2: enriquecimiento en el build de pares, --build-version, kNN en hilos, informes con el scorer del build, vectorizador; rama fix/refresco-2). Evidencia: docs/evidencia/2026-09-26-ingenieria-refresco-2.md -->
+
+## D-290 · 2026-09-25 · (propuesta) `build_candidate_pairs` enriquece en memoria antes del `COPY` (implementa D-246)
+- **Contexto:** H-276: `enrich_candidate_pairs` tardó 68 min a 8.1 M pares por dos `UPDATE` masivos y dobló la tabla.
+- **Decisión propuesta:** el build calcula `visual_max_img` y el `phash_min_hamming` que falta con las mismas funciones
+  del enriquecimiento y los escribe en el `COPY` (por defecto; `--no-enrich` conserva el camino anterior).
+  `enrich_candidate_pairs` queda para builds con `--no-enrich` o anteriores y para rellenar lo que llegue después.
+- **Evidencia:** H-320 (0 discrepancias en 417,405 pares; 10.5 s frente a 35.9 s en tablas temporales sin WAL).
+- **Estado:** propuesta (rama `fix/refresco-2`); vigente si el orquestador la fusiona.
+
+## D-291 · 2026-09-25 · (propuesta) El próximo rebuild de pares se llama `rv2.2` (`--build-version`)
+- **Contexto:** D-241 / H-272: todos los rebuilds se llamaban `rv2.1` y la procedencia de `pair_scores` no los distinguía.
+- **Decisión propuesta:** `build_candidate_pairs --build-version rv2.2` en el próximo refresco y `score_candidate_pairs
+  --pairs-build rv2.2`; un nombre nuevo por rebuild desde entonces. El defecto sigue siendo `rv2.1` para no romper
+  nada (`train_pair_scorer --pairs-build` también).
+- **Estado:** propuesta.
+
+## D-292 · 2026-09-25 · (propuesta) kNN y pHash por bloques de filas en hilos (`MSE_RETRIEVAL_THREADS`)
+- **Contexto:** H-321: el `argpartition` de filas enteras en un núcleo era 2/3 del tiempo del kNN; a 240k el cálculo
+  de pares solo, con el código anterior, rondaba 1 h.
+- **Decisión propuesta:** bloques de 64 filas en `min(8, CPUs)` hilos (`MSE_RETRIEVAL_THREADS=1` vuelve al camino
+  secuencial); el pHash filtra propietarios solo sobre los aciertos. Resultado idéntico. `--chunk 1024` sigue
+  siendo el recomendado; `--chunk 512` si el vectorizador está en marcha.
+- **Estado:** propuesta.
+
+## D-293 · 2026-09-25 · (propuesta) Los informes usan el scorer y los umbrales del build (H-278)
+- **Decisión propuesta:** `supplier_identity_report.py` (`--pair-scores-version`) y `label_agreement_report.py`
+  (`--scorer-version`, `--scorer-accept`, `--scorer-reject`) resuelven el scorer desde `build_registry`
+  (`services/build_scorer.py`) y dicen de dónde salió; `build_clusters_v2` registra `scorer_config`.
+- **Evidencia:** H-327.
+- **Estado:** propuesta.
+
+## D-294 · 2026-09-25 · (propuesta) Vectorizador: un solo event loop, `gc`/`empty_cache` por ciclo y `--max-cycles` en un bucle externo
+- **Contexto:** H-218, H-324, H-328.
+- **Decisión propuesta:** operar el daemon con el código de `fix/refresco-2` en un bucle externo con
+  `--max-cycles 600` (≈ 1–1.5 h) en vez de `timeout 5400` (que mata a mitad de ciclo); vigilar la memoria privada que
+  ahora trae cada línea del log. Modo de operación en el runbook §3.1.
+- **Estado:** propuesta.
+
+## D-295 · 2026-09-25 · (propuesta) Con un corte T, el vectorizador corre con `--prefer-created-before T`
+- **Contexto:** H-275: la espera del corte de `cv2.5` duró 4.5 h porque los pendientes anteriores y posteriores a T se
+  entremezclaban por `product_id`.
+- **Decisión propuesta:** al fijar T (D-240/D-243), relanzar el vectorizador con `--prefer-created-before T` (o
+  `VECTORIZER_PREFER_BEFORE`): atiende primero lo anterior a T y completa cada ciclo con lo demás (H-325).
 <!-- agente-arquitectura: D-280 … D-289 (auditoría 2 del pipeline con datos de cv2.5; todas propuestas). Evidencia: docs/evidencia/2026-09-25-auditoria-pipeline-2.md -->
 
 ## D-280 · 2026-09-25 · (propuesta) Paso «contexto de vecindario» (`product_context`, `ctx-v1`) entre la recuperación y las bandas
@@ -1567,3 +1611,7 @@ Formato: **ID · Fecha · Título** → Contexto / Opciones / Decisión / Eviden
 - **Riesgos:** repuntuar un build publicado cambia su lista; la verificación con Claude es circular respecto a las etiquetas CLAUDE (la prueba externa es el tester).
 - **Estado:** propuesta (agente-verif); vigente solo si el orquestador la adopta.
 
+## D-188 · 2026-09-25 · Se adoptan D-290…D-295 (enriquecimiento dentro de `build_candidate_pairs`, `--build-version`, informes con el scorer del build, vectorizador sin fuga con `--max-cycles`, prioridad `--prefer-created-before`); D-106 queda superada
+- **Contexto:** informe del agente-ingenieria (`docs/evidencia/2026-09-26-ingenieria-refresco-2.md`, H-320…H-328): 35.9 s → 10.5 s en 417k pares con 0 discrepancias; estimación 189 → 28 min a 240k; fuga del vectorizador = event loop nuevo por ciclo + transportes SSL de descargas abortadas (H-218 explicado); 1,030 tests.
+- **Decisión:** vigentes en el build de la mañana: `build_candidate_pairs --rebuild --chunk 1024 --build-version rv2.2` (sin `enrich_candidate_pairs`), `score_candidate_pairs --pairs-build rv2.2`, informes con `--scorer-version` del build, vectorizador con `--max-cycles 600` en bucle externo y `--prefer-created-before` con el corte del build. D-106 pasa a superada (D-187 (1)).
+- **Estado:** vigente. Fusionado en `desarrollo`.

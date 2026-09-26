@@ -32,27 +32,37 @@ Env vars relevantes:
     VECTORIZER_DOWNLOAD_CONCURRENCY (default 20)  — aiohttp parallel downloads
     VECTORIZER_MIN_IMAGE_PX         (default 200) — filtra thumbnails < N px/lado
     VECTORIZER_PRODUCTS_PER_CYCLE   (default 50)  — productos a procesar por cycle
+    VECTORIZER_MAX_CYCLES           (default 0 = sin tope) — sale (código 0) tras N ciclos; ``--max-cycles``
+    VECTORIZER_PREFER_BEFORE        (ISO con zona) — primero los productos creados antes; ``--prefer-created-before``
+    VECTORIZER_GC_EVERY             (default 1) — gc.collect + torch.cuda.empty_cache cada N ciclos (0 = nunca)
+
+Memoria (H-218): el daemon usaba un event loop nuevo por ciclo (``asyncio.run``) y los loops cerrados, con sus
+transportes SSL, quedaban como basura cíclica que el GC recogía tarde (con torch cargado hay millones de objetos
+longevos y las colecciones completas son raras). Ahora un solo loop para todo el proceso (``CycleRunner``), las
+imágenes PIL se cierran al terminar el ciclo y ``release_cycle_memory`` corre ``gc.collect`` y
+``torch.cuda.empty_cache`` por ciclo. ``--max-cycles`` permite relanzarlo desde un bucle externo.
 """
 
 from __future__ import annotations
 
 import asyncio
+import gc
 import logging
 import os
 import sys
 import time
+from datetime import datetime
 from pathlib import Path
 
 import numpy as np
 import psycopg2
-from django.core.management.base import BaseCommand
+from django.core.management.base import BaseCommand, CommandError
 
+# torch / transformers (EmbeddingGenerator, load_siglip_model) se importan en ``handle``: así el ciclo se
+# puede probar sin ellos (en el Python global, transformers arrastra pyarrow, que cae en Windows).
 from .vectorizer_components import (
-    EmbeddingGenerator,
     EmbeddingWriter,
-    ImageDownloader,
     calculate_centroid,
-    load_siglip_model,
     run_text_pass,
     select_images_for_product,
 )
@@ -80,6 +90,12 @@ TEXT_PER_CYCLE = int(os.environ.get("VECTORIZER_TEXT_PER_CYCLE", "200"))
 # memoria y se dejan de reintentar. Evita el spin-loop que re-descargaba sus
 # imágenes en cada ciclo (martilleo inútil al CDN). Se reintentan al reiniciar.
 MAX_VECTORIZE_FAILS = int(os.environ.get("VECTORIZER_MAX_FAILS", "3"))
+# Tope de ciclos del proceso (0 = sin tope): para relanzarlo desde un bucle externo (H-218).
+MAX_CYCLES = int(os.environ.get("VECTORIZER_MAX_CYCLES", "0") or 0)
+# Corte de prioridad (H-275): ISO con zona; vacío = orden por product_id como siempre.
+PREFER_BEFORE = os.environ.get("VECTORIZER_PREFER_BEFORE", "").strip()
+# Liberación de memoria cada N ciclos (gc.collect + torch.cuda.empty_cache); 0 = nunca.
+GC_EVERY = int(os.environ.get("VECTORIZER_GC_EVERY", "1") or 0)
 
 
 def _get_db_params() -> dict:
@@ -92,35 +108,67 @@ def _get_db_params() -> dict:
     )
 
 
-def _fetch_pending_products(conn, model_version: str, limit: int, skip_ids=None) -> list[dict]:
+def parse_prefer_before(value: str | None) -> datetime | None:
+    """``--prefer-created-before`` / ``VECTORIZER_PREFER_BEFORE``: ISO 8601 **con zona** (como
+    ``build_clusters_v2 --created-before``, D-240); vacío = sin preferencia."""
+    if not value or not str(value).strip():
+        return None
+    try:
+        dt = datetime.fromisoformat(str(value).strip())
+    except ValueError as exc:
+        raise ValueError(f"no es una fecha ISO: {value!r}") from exc
+    if dt.tzinfo is None:
+        raise ValueError(f"falta la zona horaria en {value!r} (p. ej. 2026-09-25T15:00:00-05:00)")
+    return dt
+
+
+_PENDING_SQL = """
+    SELECT p.product_id
+    FROM products p
+    LEFT JOIN product_embeddings pe
+        ON pe.product_id = p.product_id AND pe.model_version = %s
+    WHERE p.is_active = TRUE
+      AND pe.product_id IS NULL
+      AND NOT (p.product_id = ANY(%s))
+      AND EXISTS (SELECT 1 FROM product_images pi WHERE pi.product_id = p.product_id)
+      {extra}
+    ORDER BY p.product_id
+    LIMIT %s
+    FOR UPDATE OF p SKIP LOCKED;
+"""
+
+
+def _fetch_pending_products(conn, model_version: str, limit: int, skip_ids=None,
+                            prefer_before: datetime | None = None) -> list[dict]:
     """SELECT productos cuyas imágenes seleccionadas NO están vectorizadas con
     el model_version actual.
 
     Retorna list of dicts con product_id + lista de sus product_images.
     Usa FOR UPDATE SKIP LOCKED por si después se corren N workers.
+
+    Con ``prefer_before`` (H-275) toma primero los pendientes con ``created_at < prefer_before`` y completa
+    el ciclo con los demás: antes, los anteriores y los posteriores a un corte se entremezclaban por
+    ``product_id`` (el de Dropi) y la espera del corte de ``cv2.5`` duró 4.5 h. Dos consultas con
+    ``ORDER BY product_id LIMIT`` (≈ 16 ms cada una con 16,833 pendientes, frente a ≈ 100 ms de un
+    ``ORDER BY (created_at < T) DESC``; ``docs/evidencia/2026-09-26-ingenieria-refresco-2.md``).
     """
     # Criterio: usamos product_embeddings (centroide) como single source-of-truth.
     # Si el producto tiene una fila con model_version actual → ya está vectorizado.
     # Sin esto, productos con > 3 imágenes generarían re-procesamiento infinito
     # porque image_selector toma solo 3 de las N imágenes, las otras N-3 quedan
     # sin embeddings y la query las trae de nuevo.
-    sql_products = """
-        SELECT p.product_id
-        FROM products p
-        LEFT JOIN product_embeddings pe
-            ON pe.product_id = p.product_id AND pe.model_version = %s
-        WHERE p.is_active = TRUE
-          AND pe.product_id IS NULL
-          AND NOT (p.product_id = ANY(%s))
-          AND EXISTS (SELECT 1 FROM product_images pi WHERE pi.product_id = p.product_id)
-        ORDER BY p.product_id
-        LIMIT %s
-        FOR UPDATE OF p SKIP LOCKED;
-    """
     skip_list = list(skip_ids) if skip_ids else []
+    product_ids: list[int] = []
     with conn.cursor() as cur:
-        cur.execute(sql_products, (model_version, skip_list, limit))
-        product_ids = [r[0] for r in cur.fetchall()]
+        if prefer_before is not None:
+            cur.execute(_PENDING_SQL.format(extra="AND p.created_at < %s"),
+                        (model_version, skip_list, prefer_before, limit))
+            product_ids = [r[0] for r in cur.fetchall()]
+        if len(product_ids) < limit:
+            # los ya elegidos están bloqueados por esta misma transacción: SKIP LOCKED no los salta
+            cur.execute(_PENDING_SQL.format(extra=""),
+                        (model_version, skip_list + product_ids, limit - len(product_ids)))
+            product_ids += [r[0] for r in cur.fetchall()]
     if not product_ids:
         return []
 
@@ -183,9 +231,20 @@ async def _download_all_products(
     return grouped
 
 
+def _close_images(results) -> None:
+    """Libera los píxeles de las imágenes del ciclo sin esperar al GC (H-218)."""
+    for r in results:
+        img = getattr(r, "image", None)
+        if img is not None:
+            try:
+                img.close()
+            except Exception:  # pragma: no cover - una imagen ya cerrada
+                pass
+
+
 def _vectorize_and_persist(
     grouped: list[tuple[int, list]],
-    generator: EmbeddingGenerator,
+    generator,
     writer: EmbeddingWriter,
 ) -> dict:
     """Fase GPU sync: vectoriza TODAS las imágenes en mega-batches y persiste.
@@ -224,20 +283,26 @@ def _vectorize_and_persist(
 
     # 2. Vectorizar en mega-batches.
     all_vectors = []
-    for i in range(0, len(all_images), BATCH_LIMIT):
-        chunk = all_images[i : i + BATCH_LIMIT]
-        try:
-            vecs = generator.encode_batch(chunk)
-            all_vectors.extend(vecs)
-        except Exception as exc:
-            logger.error(f"[vectorize] batch [{i}:{i+len(chunk)}] error: {exc}")
-            # Marcar las imágenes de este batch como falladas con ceros
-            for _ in chunk:
-                all_vectors.append(None)
+    try:
+        for i in range(0, len(all_images), BATCH_LIMIT):
+            chunk = all_images[i : i + BATCH_LIMIT]
+            try:
+                vecs = generator.encode_batch(chunk)
+                all_vectors.extend(vecs)
+            except Exception as exc:
+                logger.error(f"[vectorize] batch [{i}:{i+len(chunk)}] error: {type(exc).__name__}: {exc}")
+                # Las imágenes de este batch quedan sin vector (None): no se escriben
+                for _ in chunk:
+                    all_vectors.append(None)
+    finally:
+        # Los píxeles ya no hacen falta: se liberan ahora, no cuando el GC recoja el ciclo (H-218)
+        n_images = len(all_images)
+        _close_images(flat_results)
+        del all_images
 
     elapsed_v = time.monotonic() - t_v
     logger.info(f"[vectorize] inferencia terminó en {elapsed_v:.1f}s "
-                f"({len(all_images)/elapsed_v:.1f} img/s)")
+                f"({n_images / max(elapsed_v, 1e-9):.1f} img/s)")
 
     # 3. Persistir image_embeddings + calcular centroides por producto.
     import numpy as np
@@ -267,16 +332,75 @@ def _vectorize_and_persist(
 
 async def _run_one_cycle(
     products: list[dict],
-    generator: EmbeddingGenerator,
+    generator,
     writer: EmbeddingWriter,
 ) -> dict:
     """Un ciclo: download all (async) → vectorize all (sync GPU)."""
+    from .vectorizer_components.image_downloader import ImageDownloader
+
     async with ImageDownloader() as downloader:
         grouped = await _download_all_products(products, downloader)
         downloader_stats = downloader.stats()
     result = _vectorize_and_persist(grouped, generator, writer)
     result["downloader_stats"] = downloader_stats
     return result
+
+
+class CycleRunner:
+    """Un único event loop para todos los ciclos del proceso (H-218).
+
+    ``asyncio.run`` por ciclo creaba y cerraba un loop cada vez; el loop cerrado y los transportes SSL de
+    la sesión de aiohttp quedaban en ciclos de referencias que solo recogía una colección completa del GC
+    (20 loops y 53 transportes SSL vivos tras 20 ciclos en ``scripts/vectorizer_memory_probe.py``). Con un
+    loop persistente los transportes terminan de cerrarse en el mismo loop durante el ciclo siguiente.
+    La sesión de aiohttp sigue siendo una por ciclo, como antes (mismas conexiones y reintentos).
+    """
+
+    def __init__(self) -> None:
+        self._runner = asyncio.Runner()
+
+    def run(self, products: list[dict], generator, writer: EmbeddingWriter) -> dict:
+        return self._runner.run(_run_one_cycle(products, generator, writer))
+
+    def close(self) -> None:
+        try:
+            self._runner.run(asyncio.sleep(0.25))  # cierre ordenado de los transportes SSL pendientes (aiohttp)
+        except Exception:  # pragma: no cover - loop ya cerrado
+            pass
+        self._runner.close()
+
+
+def release_cycle_memory() -> dict:
+    """``gc.collect()`` y, si CUDA está inicializado, ``torch.cuda.empty_cache()`` (H-218).
+
+    Con torch y transformers cargados el GC tiene millones de objetos longevos y sus colecciones completas
+    son raras: la basura cíclica de cada ciclo (buffers de imagen, transportes SSL) se acumulaba entre una
+    y otra. ``empty_cache`` devuelve al driver los bloques libres del caching allocator (la VRAM se comparte
+    con Ollama). No inicializa CUDA si no lo estaba.
+    """
+    t = time.perf_counter()
+    collected = gc.collect()
+    cuda = False
+    torch = sys.modules.get("torch")
+    if torch is not None:
+        try:
+            if torch.cuda.is_available() and torch.cuda.is_initialized():
+                torch.cuda.empty_cache()
+                cuda = True
+        except Exception as exc:  # pragma: no cover - depende del driver
+            logger.warning(f"[memoria] torch.cuda.empty_cache falló: {exc}")
+    return {"gc_collected": collected, "cuda_empty_cache": cuda, "seconds": round(time.perf_counter() - t, 3)}
+
+
+def _process_memory_mb() -> float | None:
+    """Memoria privada del proceso en MB (psutil; None si no está)."""
+    try:
+        import psutil
+
+        mi = psutil.Process().memory_info()
+        return round(getattr(mi, "private", mi.rss) / 1024**2, 1)
+    except Exception:  # pragma: no cover
+        return None
 
 
 def _run_text_pass(db_params: dict, writer: EmbeddingWriter, limit: int) -> dict:
@@ -312,6 +436,12 @@ class Command(BaseCommand):
         parser.add_argument("--text-limit", type=int, default=None,
                             help="Override del número de productos por pase de "
                                  "texto (default VECTORIZER_TEXT_PER_CYCLE).")
+        parser.add_argument("--max-cycles", type=int, default=None,
+                            help="Sale con código 0 tras N ciclos (con o sin trabajo); para relanzarlo "
+                                 "desde un bucle externo (H-218). Default VECTORIZER_MAX_CYCLES (0 = sin tope).")
+        parser.add_argument("--prefer-created-before", default=None,
+                            help="ISO con zona: primero los pendientes con created_at anterior (H-275). "
+                                 "Default VECTORIZER_PREFER_BEFORE.")
 
     def handle(self, *args, **options):
         logger.info("=" * 70)
@@ -327,6 +457,16 @@ class Command(BaseCommand):
         text_only = options.get("text_only", False)
         text_limit = options.get("text_limit")
         text_per_cycle = text_limit if text_limit is not None else TEXT_PER_CYCLE
+        max_cycles = options.get("max_cycles")
+        max_cycles = MAX_CYCLES if max_cycles is None else max_cycles
+        try:
+            prefer_before = parse_prefer_before(options.get("prefer_created_before") or PREFER_BEFORE)
+        except ValueError as exc:
+            raise CommandError(f"--prefer-created-before: {exc}")
+        if max_cycles:
+            logger.info(f"Tope de ciclos: {max_cycles} (sale con código 0; relance desde un bucle externo)")
+        if prefer_before is not None:
+            logger.info(f"Prioridad: primero los pendientes creados antes de {prefer_before.isoformat()} (H-275)")
 
         db_params = _get_db_params()
 
@@ -339,15 +479,30 @@ class Command(BaseCommand):
             self._run_text_only_loop(db_params, writer, one_cycle, text_per_cycle)
             return
 
-        # Cargar modelo UNA VEZ.
+        # Cargar modelo UNA VEZ (torch / transformers solo aquí).
+        from .vectorizer_components.embedding_generator import EmbeddingGenerator
+        from .vectorizer_components.model_loader import load_siglip_model
+
         loaded = load_siglip_model()
         generator = EmbeddingGenerator(loaded)
 
         writer = EmbeddingWriter(db_params, model_version=loaded.model_version)
+        self._visual_loop(db_params, loaded.model_version, generator, writer, one_cycle=one_cycle,
+                          max_products_global=max_products_global, text_per_cycle=text_per_cycle,
+                          max_cycles=max_cycles, prefer_before=prefer_before)
+
+    def _visual_loop(self, db_params: dict, model_version: str, generator, writer: EmbeddingWriter, *,
+                     one_cycle: bool = False, max_products_global: int | None = None,
+                     text_per_cycle: int = 0, max_cycles: int = 0, prefer_before: datetime | None = None,
+                     idle_sleep: float | None = None) -> dict:
+        """Bucle del daemon (separado de ``handle`` para probarlo sin modelo ni GPU)."""
+        idle_sleep = IDLE_SLEEP if idle_sleep is None else idle_sleep
 
         total_products = 0
         cycle = 0
         start = time.monotonic()
+        runner = CycleRunner()
+        stop_reason = None
 
         # Spin-loop guard (en memoria, sin tocar BD): productos que no se pueden
         # vectorizar (sin imágenes válidas) se cuentan y, tras MAX_VECTORIZE_FAILS
@@ -358,6 +513,10 @@ class Command(BaseCommand):
 
         try:
             while True:
+                if max_cycles and cycle >= max_cycles:
+                    stop_reason = f"max_cycles={max_cycles}"
+                    logger.info(f"Tope de {max_cycles} ciclos alcanzado; saliendo (código 0).")
+                    break
                 cycle += 1
                 conn = psycopg2.connect(client_encoding="UTF8", **db_params)
                 try:
@@ -365,11 +524,13 @@ class Command(BaseCommand):
                     if max_products_global is not None:
                         remaining = max_products_global - total_products
                         if remaining <= 0:
+                            stop_reason = f"max_products={max_products_global}"
                             logger.info(f"max_products={max_products_global} alcanzado")
                             break
                         limit = min(limit, remaining)
 
-                    pending = _fetch_pending_products(conn, loaded.model_version, limit, skip_ids)
+                    pending = _fetch_pending_products(conn, model_version, limit, skip_ids,
+                                                      prefer_before=prefer_before)
                     # CRÍTICO: commit/close para liberar los locks del
                     # SELECT FOR UPDATE antes de que el writer haga UPSERT.
                     # Sin esto el writer queda bloqueado esperando los locks.
@@ -386,13 +547,14 @@ class Command(BaseCommand):
                                 f"Writer: {writer.stats()}."
                             )
                         if one_cycle:
+                            stop_reason = "one_cycle"
                             logger.info("No hay productos visuales pendientes; saliendo (--one-cycle).")
                             break
                         # Si el texto también está vacío, dormimos. Si hubo texto,
                         # seguimos drenando sin sleep.
                         if text_stats["text_selected"] == 0:
-                            logger.info(f"💤 No hay pendientes (visual ni texto). Sleep {IDLE_SLEEP}s...")
-                            time.sleep(IDLE_SLEEP)
+                            logger.info(f"💤 No hay pendientes (visual ni texto). Sleep {idle_sleep}s...")
+                            time.sleep(idle_sleep)
                         continue
 
                     logger.info(
@@ -400,7 +562,7 @@ class Command(BaseCommand):
                         f"({sum(len(p['images']) for p in pending)} imágenes en gallery)"
                     )
                     cycle_start = time.monotonic()
-                    result = asyncio.run(_run_one_cycle(pending, generator, writer))
+                    result = runner.run(pending, generator, writer)
                     elapsed = time.monotonic() - cycle_start
 
                     # Spin-loop guard: los productos que se intentaron pero NO
@@ -426,6 +588,7 @@ class Command(BaseCommand):
 
                     # Pase de texto en CPU, después del visual GPU (independiente).
                     text_stats = _run_text_pass(db_params, writer, text_per_cycle)
+                    mem = release_cycle_memory() if GC_EVERY and cycle % GC_EVERY == 0 else {}
 
                     total_products += result["products_processed"]
                     rate = result["total_images_vectorized"] / elapsed if elapsed > 0 else 0
@@ -437,26 +600,32 @@ class Command(BaseCommand):
                         f"Texto: {text_stats}. "
                         f"Downloader: {result['downloader_stats']}. "
                         f"Generator: {generator.stats()}. "
-                        f"Writer: {writer.stats()}."
+                        f"Writer: {writer.stats()}. "
+                        f"Memoria: {_process_memory_mb()} MB privados, gc {mem.get('gc_collected')} "
+                        f"({mem.get('seconds')} s)."
                     )
 
                     if one_cycle:
+                        stop_reason = "one_cycle"
                         logger.info("Saliendo (--one-cycle).")
                         break
                 finally:
                     if conn and not conn.closed:
                         conn.close()
         except KeyboardInterrupt:
+            stop_reason = "KeyboardInterrupt"
             logger.info("⏹️  Detenido por usuario")
         finally:
+            runner.close()
             total_elapsed = time.monotonic() - start
             logger.info("=" * 70)
             logger.info(
                 f"FINAL: {total_products} productos en {total_elapsed:.1f}s "
-                f"({(total_products / total_elapsed * 3600):.0f} prod/hora estimada)"
+                f"({(total_products / max(total_elapsed, 1e-9) * 3600):.0f} prod/hora estimada)"
             )
             logger.info("=" * 70)
             writer.close()
+        return {"cycles": cycle, "products": total_products, "stop_reason": stop_reason}
 
     def _run_text_only_loop(
         self,

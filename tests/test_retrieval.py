@@ -288,3 +288,50 @@ def test_generic_hash_mask_degenerate_tiny_and_hub_images():
     assert mask.tolist() == [True, True, True, True, True, True, False, False, True, False]
     mask = r.generic_hash_mask(h, owners, nbytes, min_bytes=3000, hub_max_products=3)
     assert mask[3:6].tolist() == [False, False, False]
+
+
+# ----------------------------------------------------------------------------- threaded row blocks
+@pytest.mark.parametrize("chunk", [7, 64, 300])
+def test_knn_cosine_threads_do_not_change_the_result(monkeypatch, chunk):
+    rng = np.random.default_rng(11)
+    base = rng.normal(size=(40, 16))
+    m = r.l2_normalize(np.repeat(base, 5, axis=0) + 0.01 * rng.normal(size=(200, 16)))
+    m[10] = m[11] = m[12]  # exact ties
+    groups = rng.integers(0, 9, size=200)
+    monkeypatch.setattr(r, "TOPK_BLOCK_ROWS", 5)
+    monkeypatch.setenv("MSE_RETRIEVAL_THREADS", "1")
+    seq = r.knn_cosine(m, 12, chunk, groups=groups, exclude_same_group=True)
+    monkeypatch.setenv("MSE_RETRIEVAL_THREADS", "4")
+    par = r.knn_cosine(m, 12, chunk, groups=groups, exclude_same_group=True)
+    assert np.array_equal(seq[0], par[0]) and np.array_equal(seq[1], par[1])
+    # and both equal the single-block reference (the pre-D-29x implementation)
+    sims = m @ m.T
+    np.fill_diagonal(sims, -np.inf)
+    sims[groups[:, None] == groups[None, :]] = -np.inf
+    ref_idx, ref_val = r._topk_rows(sims, 12)
+    np.testing.assert_allclose(par[1], ref_val, rtol=1e-5)  # BLAS may round a chunk differently
+    assert (par[0] == ref_idx).mean() > 0.95  # ... which can swap near-ties
+
+
+def test_hash_pairs_threads_do_not_change_the_result(monkeypatch):
+    rng = np.random.default_rng(5)
+    base = rng.integers(0, 2**63, size=30, dtype=np.int64).view(np.uint64)
+    flips = np.uint64(1) << rng.integers(0, 64, size=300).astype(np.uint64)
+    hashes = np.repeat(base, 10) ^ flips
+    owners = rng.integers(0, 120, size=300)
+    monkeypatch.setenv("MSE_RETRIEVAL_THREADS", "1")
+    seq = r.hash_pairs(hashes, owners, max_hamming=3, hub_max_products=50, chunk=16)
+    monkeypatch.setenv("MSE_RETRIEVAL_THREADS", "6")
+    par = r.hash_pairs(hashes, owners, max_hamming=3, hub_max_products=50, chunk=16)
+    assert len(seq[0]) > 0
+    for a, b in zip(seq, par):
+        assert np.array_equal(a, b)
+
+
+def test_retrieval_threads_env(monkeypatch):
+    monkeypatch.setenv("MSE_RETRIEVAL_THREADS", "3")
+    assert r.retrieval_threads() == 3
+    monkeypatch.setenv("MSE_RETRIEVAL_THREADS", "0")
+    assert r.retrieval_threads() == 1
+    monkeypatch.delenv("MSE_RETRIEVAL_THREADS")
+    assert 1 <= r.retrieval_threads() <= 8
