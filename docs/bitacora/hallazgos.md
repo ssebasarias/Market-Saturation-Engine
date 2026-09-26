@@ -1468,6 +1468,89 @@ Tamaño máximo de clúster según el método (T12):
 - A 240k: `candidate_pairs` ≈ 9 GB tras el enriquecimiento y ≈ 4 GB de `pair_decisions` por build; pasos de ≈ 11–12 GB que deben correr solos.
 - Evidencia: [refresco §9](../evidencia/2026-09-25-refresco-cv2.5.md), `docs/evidencia/refresco/memoria-pasos.txt`.
 
+<!-- agente-ingenieria: H-320 … H-329 (refresco 2; rama fix/refresco-2). Evidencia: docs/evidencia/2026-09-26-ingenieria-refresco-2.md -->
+
+## H-320 · 2026-09-25 · [Ingeniería] Enriquecer en memoria antes del `COPY` da los mismos valores que el `UPDATE` y cuesta segundos
+- Muestra de los primeros 20,000 productos vendibles de `mse_dev` (417,405 pares), escrita en tablas temporales
+  (`scripts/bench_pairs_enrichment.py`): camino viejo `COPY` 6.3 s + `UPDATE visual_max_img` 17.1 s + `UPDATE
+  phash_min_hamming` 12.5 s = 35.9 s; camino nuevo enriquecimiento en memoria 4.0 s + `COPY` 6.5 s = 10.5 s.
+  **0 pares con valores distintos** entre las dos tablas. Con 5,000 productos (39,548 pares): 5.9 s frente a 1.1 s, 0
+  discrepancias.
+- La tabla temporal del camino viejo ocupa 364 MB frente a 138 MB (las versiones muertas del `UPDATE`, como los
+  2.56 → 5.32 GB de `candidate_pairs` en H-276). Las tablas temporales no escriben WAL: el `UPDATE` medido es una cota
+  inferior; en `candidate_pairs` costó ≈ 505 s por millón de pares (H-276) frente a ≈ 71 s aquí.
+- Coste del enriquecimiento en memoria a 8.1 M pares: carga de `image_embeddings` ≈ 40 s + cálculo visual 12.3 s
+  (medidos en H-276) + pHash ≈ 0.65 s por millón de pares.
+
+## H-321 · 2026-09-25 · [Ingeniería] El kNN exacto gastaba 2/3 de su tiempo en un `argpartition` de un solo núcleo; en hilos por bloques de filas es 2–3× más rápido e idéntico
+- Por bloque de consulta de 1024 filas contra 145,000 vectores: producto de matrices 0.44 s (d = 256), máscara 0.10 s,
+  `_topk_rows` 1.74 s; `argpartition` sobre la fila entera construía además un índice int64 de 1.2 GB. Por trozos de
+  64 filas en 8 hilos: 0.26 s (resultados idénticos).
+- Carril visual sintético (d = 1152, `scripts/bench_knn_synthetic.py`): 277 → 130 s a 145k (el real de `cv2.5` fue
+  254 s) y 1,227 → 378 s a 240k; MiniLM (d = 384) 729 → 237 s y bge (d = 1024) 828 → 368 s a 240k. pHash
+  (`hash_pairs`, filtrando propietarios solo sobre los aciertos): 52.1 → 13.7 s con 100,000 hashes, mismos 199,869
+  pares. Sobre datos reales (40,000 productos, misma foto) los pares, carriles, rangos y señales son idénticos.
+- Las cifras sintéticas se midieron con la máquina cargada (vectorizador, loader, otros agentes) y varían ±30 % entre
+  corridas.
+
+## H-322 · 2026-09-25 · [Ingeniería] El `COPY` de `build_candidate_pairs` convertía todas las columnas a listas de Python a la vez: +2.2 GB al pico
+- `raw_data/logs/refresco-mem-pairs.log` (build de `cv2.5`): memoria privada máxima 4.36 GB durante el cálculo y
+  6.56 GB en cuanto empieza el `COPY` (19:48). `iter_rows` hacía `tolist()` de cada columna de 8.1 M pares.
+- Arreglo: conversión por bloques de 200,000 filas (`ROW_BLOCK`); el orden y el contenido de las filas no cambian
+  (prueba con bloques de 1, 2 y 10⁶). No medido a escala completa.
+
+## H-323 · 2026-09-25 · [Ingeniería] `fetch_vectors` hacía que libpq guardara la tabla de embeddings entera; con la memoria agotada falla con «out of memory for query result»
+- El cursor de cliente de psycopg recibe el resultado completo antes del primer `fetchmany` (≈ 0.7 GB con bge-m3 a
+  160k filas) y además se copia a numpy. A las 22:26, con el vectorizador arrancando, `build_candidate_pairs` de una
+  muestra cayó con `psycopg.DatabaseError: out of memory for query result` y luego con `WinError 10055`.
+- Arreglo: cursor de servidor (`psycopg.ServerCursor`) dentro de una transacción; mismo resultado (pruebas de
+  recuperación, clustering y scorer en verde).
+
+## H-324 · 2026-09-25 · [Ingeniería] El vectorizador dejaba por ciclo su event loop cerrado y ≈ 2.6 transportes SSL como basura cíclica cuando hay descargas abortadas (una causa de H-218)
+- Prueba de memoria sin GPU (`scripts/vectorizer_memory_probe.py`, venv de DropTools: Python 3.14.2, aiohttp 3.13.5;
+  servidor HTTPS local en otro proceso con 3 % de respuestas más lentas que el timeout; generador falso; torch y
+  transformers importados). Código de `desarrollo` (`asyncio.run` por ciclo): 10/20/30 event loops y 23/49/78
+  `SSLProtocol` vivos a los ciclos 10/20/30, +31.8 MB en 30 ciclos (1.17 MB/ciclo); un `gc.collect()` final recoge
+  2,521 objetos y 37.2 MB. Sin respuestas lentas no se acumula nada (60 ciclos: 0 loops, 0 transportes).
+- Con un solo loop para el proceso: 1 loop y 2–3 transportes (los del último ciclo), 0.21 MB/ciclo; con además
+  `gc.collect` + `torch.cuda.empty_cache` por ciclo: 0 objetos recogidos por ciclo después del primero, 0.06 MB/ciclo,
+  0.14 s de GC por ciclo.
+- Los `MemoryError` del log del vectorizador de la tarde (H-218) salen de lecturas SSL (`sslproto._do_read`).
+- Evidencia: [ingeniería §3.2](../evidencia/2026-09-26-ingenieria-refresco-2.md).
+
+## H-325 · 2026-09-25 · [Ingeniería] Priorizar lo anterior a un corte cuesta ≈ 16 ms por consulta con dos consultas `ORDER BY product_id LIMIT`
+- `mse_dev` a las 22:47: 16,833 productos pendientes de embedding visual, 1,421 anteriores a T = 15:00. La consulta de
+  siempre: 13.6 ms; la primera de las dos de `--prefer-created-before` (`AND created_at < T`): 15.9 ms; una sola con
+  `ORDER BY (created_at < T) DESC, product_id`: 99.9 ms (lee 30,158 bloques de disco para ordenar todos los pendientes).
+- La segunda consulta excluye los ya elegidos por id: los bloquea la misma transacción y `SKIP LOCKED` no salta filas
+  propias.
+
+## H-326 · 2026-09-25 · [Ingeniería] Durante la noche la memoria comprometida estuvo agotada: mediciones caídas con `MemoryError`, `WinError 10055` y «can't start new thread»
+- Entre las 22:26 y las 23:15, con 0.3–1.2 GB de RAM libre y 1.5–5.7 GB comprometibles: `build_candidate_pairs` de una
+  muestra cayó con `out of memory for query result` (H-323) y con `WinError 10055` (sin búfer para sockets); el
+  servidor de la prueba de memoria del vectorizador murió con `MemoryError` y `can't start new thread`; una
+  `gc.get_objects()` de la suite de pruebas completa dio `MemoryError`; importar torch tardó ≈ 8 min por el
+  intercambio a disco.
+- Mayores consumidores (Get-Process, 22:59): `vmmemWSL` 12.1 GB, el vectorizador 9.8 GB, un script de otro agente
+  2.7 GB, otros 1.3 GB. Refuerza H-274 / H-279: los pasos pesados (pares, `ps2`, clústeres) deben correr solos.
+
+## H-327 · 2026-09-25 · [Ingeniería] Con los umbrales de su build (`psb-v2`), el informe de acuerdo de `cv2.5` decide 173 pares en vez de 144
+- `label_agreement_report.py --build cv2.5` (900 etiquetas CLAUDE a las 23:07; 729 con puntuación `ps2`):
+  `psb-v2` (0.5 / 0.005, el del build): REJECT 130, GRAY 552, ACCEPT 47; 167/173 = 96.5 % de acuerdo binario.
+  `psb-v1` (0.9 / 0.00378, lo que rotulaba antes): REJECT 103, GRAY 583, ACCEPT 43; 140/144 = 97.2 %.
+- El informe dice ahora de dónde salen el scorer y los umbrales (`build_registry` de `cv2.5`: clústeres).
+
+## H-328 · 2026-09-25 · [Ingeniería] El daemon del vectorizador arranca con ≈ 9.2 GB privados (runtime de CUDA y modelo, no fuga) y creció ≈ 0.8 GB/h netos en dientes de sierra
+- Una muestra por minuto del proceso lanzado a las 22:22 (código de `desarrollo`): 9,313 MB a las 22:28, máximo 10,540 MB
+  a las 23:27, 10,244 MB a las 23:37; 333 ciclos en ese tramo (≈ 2.8 MB por ciclo netos), con caídas de hasta 357 MB
+  cuando el GC recoge; handles e hilos constantes. Descargas fallidas: 2.2 % en los últimos 200 ciclos.
+- Solo importar torch con CUDA en ese venv son 2.07 GB privados; el resto de la base es la reserva de CUDA y el modelo
+  (H-274: 10.6 GB privados con 0.4 GB de conjunto de trabajo a los 2 min). Las cifras de H-218 (10.9 GB tras 5 h 50 min)
+  son sobre todo esa base.
+- La prueba de H-324 explica ≈ 1.2 MB por ciclo con 15–20 % de descargas fallidas; el daemon crece más con muchos menos
+  fallos: parte del crecimiento real (probablemente la inferencia en GPU, que no se pudo probar) queda sin explicar. De
+  ahí `--max-cycles` y la memoria privada en el log de cada ciclo (D-294) para comprobarlo tras la fusión.
+- Evidencia: [ingeniería §3.1](../evidencia/2026-09-26-ingenieria-refresco-2.md), `docs/evidencia/ingenieria-refresco-2/vectorizer-mem.csv`.
 <!-- agente-arquitectura: H-310 … H-319 (auditoría 2 del pipeline con datos de cv2.5, rama docs/auditoria-pipeline-2). Evidencia: docs/evidencia/2026-09-25-auditoria-pipeline-2.md -->
 
 ## H-310 · 2026-09-25 · [Auditoría 2] Flujo del dato en `cv2.5`: el concepto no entra al emparejamiento y el 39 % de los candidatos se «verifica» sin mirar un par

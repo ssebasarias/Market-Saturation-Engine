@@ -20,10 +20,8 @@ Módulos:
 """
 
 from .centroid_calculator import calculate_centroid
-from .embedding_generator import EmbeddingGenerator
 from .embedding_writer import EmbeddingWriter
 from .image_selector import select_images_for_product
-from .model_loader import load_siglip_model
 from .text_pass import build_text_input, fetch_pending_text_products, run_text_pass
 
 __all__ = [
@@ -49,4 +47,14 @@ def __getattr__(name):
         from .image_downloader import ImageDownloader
 
         return ImageDownloader
+    # EmbeddingGenerator / load_siglip_model arrastran torch y transformers (y, en el Python global,
+    # pyarrow, que cae en Windows): también lazy, para importar el ciclo del vectorizer sin ellos (H-218).
+    if name == "EmbeddingGenerator":
+        from .embedding_generator import EmbeddingGenerator
+
+        return EmbeddingGenerator
+    if name == "load_siglip_model":
+        from .model_loader import load_siglip_model
+
+        return load_siglip_model
     raise AttributeError(f"module {__name__!r} has no attribute {name!r}")

@@ -29,7 +29,10 @@ from __future__ import annotations
 import json
 import logging
 import math
+import os
+import re
 import time
+from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass, field
 from typing import Callable, Iterable, Sequence
 
@@ -37,8 +40,29 @@ import numpy as np
 
 log = logging.getLogger(__name__)
 
-#: Written to candidate_pairs.build_version. Bump when lane/signal semantics change.
+#: Default of candidate_pairs.build_version (``build_candidate_pairs --build-version``). Every
+#: rebuild used to be called ``rv2.1`` (D-241, H-272), so the provenance of ``pair_scores`` could
+#: not tell one rebuild from the next; pass a new name (next: ``rv2.2``) to make it visible.
 BUILD_VERSION = "rv2.1"
+#: The name suggested for the next rebuild (docs/retrieval-v2.md).
+NEXT_BUILD_VERSION = "rv2.2"
+
+_TABLE_RE = re.compile(r"[A-Za-z_][A-Za-z0-9_]{0,62}")
+
+
+def check_build_version(value: str) -> str:
+    """``candidate_pairs.build_version`` is ``varchar(32)``: a non-empty name without spaces."""
+    v = (value or "").strip()
+    if not v or len(v) > 32 or any(c.isspace() for c in v):
+        raise ValueError(f"invalid build_version {value!r} (1-32 characters, no spaces)")
+    return v
+
+
+def _table(name: str) -> str:
+    """A bare SQL identifier (the enrich helpers and the benchmark can target a scratch copy)."""
+    if not _TABLE_RE.fullmatch(name or ""):
+        raise ValueError(f"invalid table name {name!r}")
+    return name
 
 LANE_VISUAL = "visual_knn"
 LANE_TITLE_MINILM = "title_knn_minilm"
@@ -74,6 +98,43 @@ def _torch_gpu_ok(min_free_bytes: int = 2 * 1024**3) -> bool:
         return free >= min_free_bytes
     except Exception:  # pragma: no cover - depends on the machine
         return False
+
+
+#: Rows per top-k job in ``knn_cosine``. ``argpartition`` over a whole 1024 x 145k chunk built a
+#: 1.2 GB index array and ran on one core (2/3 of the kNN lane time at 145k products); per
+#: 64-row block the temporaries are ~100 MB and the blocks run in threads.
+TOPK_BLOCK_ROWS = 64
+
+
+def retrieval_threads() -> int:
+    """Worker threads for the row blocks of the kNN and pHash lanes (``MSE_RETRIEVAL_THREADS``;
+    default min(8, CPUs); 1 = sequential). numpy releases the GIL in ``argpartition`` and in
+    ufunc loops, and every row is independent, so the result does not depend on the count."""
+    raw = os.environ.get("MSE_RETRIEVAL_THREADS", "").strip()
+    if raw:
+        return max(1, int(raw))
+    return max(1, min(8, os.cpu_count() or 1))
+
+
+class _Blocks:
+    """Ordered map over row blocks, in a thread pool when ``threads > 1``."""
+
+    def __init__(self, threads: int | None = None):
+        self.threads = retrieval_threads() if threads is None else max(1, int(threads))
+        self._ex = ThreadPoolExecutor(self.threads) if self.threads > 1 else None
+
+    def map(self, fn, items) -> list:
+        items = list(items)
+        if self._ex is None or len(items) <= 1:
+            return [fn(x) for x in items]
+        return list(self._ex.map(fn, items))
+
+    def __enter__(self):
+        return self
+
+    def __exit__(self, *exc):
+        if self._ex is not None:
+            self._ex.shutdown(wait=True)
 
 
 def _topk_rows(sims: np.ndarray, k: int) -> tuple[np.ndarray, np.ndarray]:
@@ -129,17 +190,26 @@ def knn_cosine(
         import torch
 
         tm = torch.from_numpy(m).to("cuda", dtype=torch.float16)
-    for start in range(0, n, chunk):
-        stop = min(start + chunk, n)
-        if tm is not None:  # pragma: no cover
-            sims = (tm[start:stop] @ tm.T).float().cpu().numpy()
-        else:
-            sims = m[start:stop] @ m.T
-        rows = np.arange(stop - start)
-        sims[rows, rows + start] = -np.inf
-        if exclude_same_group and grp is not None:
-            sims[grp[start:stop, None] == grp[None, :]] = -np.inf
-        idx_out[start:stop], val_out[start:stop] = _topk_rows(sims, k)
+    mask_groups = exclude_same_group and grp is not None
+    with _Blocks() as blocks:
+        for start in range(0, n, chunk):
+            stop = min(start + chunk, n)
+            if tm is not None:  # pragma: no cover
+                sims = (tm[start:stop] @ tm.T).float().cpu().numpy()
+            else:
+                sims = m[start:stop] @ m.T
+            rows = np.arange(stop - start)
+            sims[rows, rows + start] = -np.inf
+
+            def topk_block(a: int, sims=sims, start=start, stop=stop) -> None:
+                b = min(a + TOPK_BLOCK_ROWS, stop - start)
+                blk = sims[a:b]
+                if mask_groups:
+                    blk[grp[start + a:start + b, None] == grp[None, :]] = -np.inf
+                idx_out[start + a:start + b], val_out[start + a:start + b] = _topk_rows(blk, k)
+
+            blocks.map(topk_block, range(0, stop - start, TOPK_BLOCK_ROWS))
+            del sims
     return idx_out, val_out
 
 
@@ -351,16 +421,21 @@ def hash_pairs(
     h = np.asarray(hashes, dtype=np.uint64)
     own = np.asarray(owners, dtype=np.int64)
     n = len(h)
-    ii_parts, jj_parts, dd_parts = [], [], []
-    for start in range(0, n, chunk):
+
+    def block(start: int):
         stop = min(start + chunk, n)
         d = hamming_matrix(h[start:stop], h)
-        ok = d <= max_hamming
-        ok &= own[start:stop, None] != own[None, :]
-        i_loc, j = np.nonzero(ok)
-        ii_parts.append(i_loc + start)
-        jj_parts.append(j)
-        dd_parts.append(d[i_loc, j])
+        i_loc, j = np.nonzero(d <= max_hamming)
+        keep = own[i_loc + start] != own[j]  # owner test on the few hits, not on the whole block
+        i_loc, j = i_loc[keep], j[keep]
+        return i_loc + start, j, d[i_loc, j]
+
+    with _Blocks() as blocks:  # blocks come back in order: same result as the sequential loop
+        parts = blocks.map(block, range(0, n, chunk))
+    ii_parts = [x[0] for x in parts]
+    jj_parts = [x[1] for x in parts]
+    dd_parts = [x[2] for x in parts]
+    del parts
     if not ii_parts:
         empty = np.zeros(0, dtype=np.int64)
         return empty, empty.copy(), empty.copy()
@@ -549,15 +624,19 @@ def fetch_vectors(sql: str, params: Sequence | None, dim: int) -> tuple[np.ndarr
     pgvector's binary format is ``uint16 dim, uint16 unused, dim x float4 BE``;
     parsing the concatenated bytes with numpy is ~50x faster than text parsing.
     Rows whose vector is NULL are skipped.
+
+    Read through a server-side cursor: a client cursor made libpq buffer the whole result
+    (the bge-m3 table is ~0.7 GB at 160k rows) on top of the numpy copies.
     """
     import psycopg
+    from django.db import transaction
 
-    raw = _raw_connection()
     width = 4 + 4 * dim
     id_parts: list[np.ndarray] = []
     mat_parts: list[np.ndarray] = []
-    # Django uses client-side-binding cursors, which cannot return binary rows.
-    with psycopg.Cursor(raw) as cur:
+    # Django uses client-side-binding cursors, which cannot return binary rows; a named
+    # (server-side) cursor needs a transaction block.
+    with transaction.atomic(), psycopg.ServerCursor(_raw_connection(), "mse_fetch_vectors") as cur:
         cur.execute(sql, params, binary=True)
         while True:
             batch = cur.fetchmany(4096)
@@ -697,12 +776,20 @@ def load_image_hashes(
     return items[keep], hashes[keep], int(((items >= 0) & generic).sum())
 
 
+#: Below this many products the image-embedding load filters by product id in SQL (samples,
+#: tests, ``--limit``); a full universe reads the whole table, which is cheaper than ANY(ids).
+IMAGE_FILTER_MAX_PRODUCTS = 50_000
+
+
 def load_image_embeddings(uni: Universe) -> tuple[np.ndarray, np.ndarray]:
     """(item index, L2-normalised float32 matrix) of every per-image SigLIP embedding."""
+    where, params = "", None
+    if 0 < len(uni) <= IMAGE_FILTER_MAX_PRODUCTS:
+        where, params = "AND product_id = ANY(%s) ", [uni.pids.tolist()]
     ids, mat = fetch_vectors(
         "SELECT product_id, embedding_visual FROM image_embeddings "
-        "WHERE embedding_visual IS NOT NULL ORDER BY product_id, image_id",
-        None,
+        f"WHERE embedding_visual IS NOT NULL {where}ORDER BY product_id, image_id",
+        params,
         1152,
     )
     items = uni.rows_for(ids)
@@ -745,6 +832,8 @@ class BuildResult:
     signals: dict
     stats: dict
     timings: dict
+    #: data loaded by the build that the in-memory enrichment reuses (image hashes)
+    aux: dict = field(default_factory=dict)
 
 
 def _knn_lane(space: VectorSpace, uni: Universe, k: int, k_same: int, min_sim: float,
@@ -841,7 +930,79 @@ def build_candidate_pairs(
     tick("signals", t)
     stats["pairs"] = len(merged)
     timings["total_compute"] = round(time.perf_counter() - t0, 2)
-    return BuildResult(uni, merged, signals, stats, timings)
+    aux = {"image_hashes": (img_items, img_hashes, n_generic), "phash_hub_max": p.phash_hub_max}
+    return BuildResult(uni, merged, signals, stats, timings, aux)
+
+
+def enrich_build_in_memory(res: BuildResult, visual_max_img: bool = True, phash: bool = True) -> dict:
+    """Fill ``visual_max_img`` and the missing ``phash_min_hamming`` of a build before it is written (D-246).
+
+    Same values as running ``enrich_candidate_pairs --visual-max-img --phash`` right after
+    writing the build, without the multi-million-row ``UPDATE`` that made that step take 68 min
+    at 8.1 M pairs (H-276):
+
+    * ``visual_max_img``: max SigLIP cosine over every image pair of the two galleries
+      (``image_embeddings``); NaN (-> NULL) when either side has no image embedding.
+    * ``phash_min_hamming``: pairs found by the pHash lane keep the lane's distance (the
+      enrich command only fills NULL rows); every other pair gets the min Hamming distance
+      over its non-generic image hashes, NaN when either side has none.
+
+    ``visual_max_img`` is rounded to float32 like the ``real`` staging column of
+    ``update_pair_column``, so both paths write the same numbers. Adds ``res.stats["enrich"]``
+    and timings.
+    """
+    m, uni = res.merged, res.uni
+    out: dict = {"pairs": int(len(m))}
+    t0 = time.perf_counter()
+    if visual_max_img:
+        t = time.perf_counter()
+        img_items, img_mat = load_image_embeddings(uni)
+        t_load = time.perf_counter() - t
+        order, start, count = items_index(img_items, len(uni))
+        img_mat = img_mat[order]
+        n_images = int(len(img_items))
+        del img_items, order
+        vals = group_reduce_pairs(m.lo, m.hi, start, count, img_mat, cosine_block, "max")
+        del img_mat
+        res.signals["visual_max_img"] = vals.astype(np.float32)
+        res.timings["enrich_visual_max_img"] = round(time.perf_counter() - t, 2)
+        out["visual_max_img"] = {
+            "images": n_images, "filled": int(np.isfinite(vals).sum()),
+            "seconds_load": round(t_load, 2), "seconds_total": res.timings["enrich_visual_max_img"],
+        }
+    if phash:
+        t = time.perf_counter()
+        cached = res.aux.get("image_hashes")
+        if cached is not None and res.aux.get("phash_hub_max") == 50:
+            items, hashes, n_generic = cached  # same generic mask as enrich_phash (hub 50)
+        elif image_hashes_available():
+            items, hashes, n_generic = load_image_hashes(uni)
+        else:
+            items = hashes = None
+            n_generic = 0
+        current = res.signals.get("phash_min_hamming")
+        if current is None:
+            current = np.full(len(m), np.nan)
+        current = np.asarray(current, dtype=np.float64)
+        missing = np.flatnonzero(~np.isfinite(current))
+        filled = 0
+        if items is not None and len(items) and len(missing):
+            order, start, count = items_index(items, len(uni))
+            vals = group_reduce_pairs(m.lo[missing], m.hi[missing], start, count, hashes[order],
+                                      hamming_matrix, "min")
+            current = current.copy()
+            current[missing] = vals
+            filled = int(np.isfinite(vals).sum())
+        res.signals["phash_min_hamming"] = current
+        res.timings["enrich_phash"] = round(time.perf_counter() - t, 2)
+        out["phash_min_hamming"] = {
+            "hashes": 0 if hashes is None else int(len(hashes)), "generic_dropped": int(n_generic),
+            "from_lane": int(len(m) - len(missing)), "missing": int(len(missing)), "filled": filled,
+            "seconds_total": res.timings["enrich_phash"],
+        }
+    res.timings["enrich_total"] = round(time.perf_counter() - t0, 2)
+    res.stats["enrich"] = out
+    return out
 
 
 def compute_pair_signals(uni: Universe, merged: MergedPairs, visual: VectorSpace,
@@ -892,57 +1053,82 @@ def _i(x) -> int | None:
     return int(x)
 
 
-def iter_rows(res: BuildResult, created_at) -> Iterable[tuple]:
+#: Rows converted to Python objects at a time by ``iter_rows``. Converting every column of an
+#: 8 M-pair build at once added ~2.2 GB to the peak of build_candidate_pairs (19:48 in
+#: raw_data/logs/refresco-mem-pairs.log, H-276); per block the extra memory is a few MB.
+ROW_BLOCK = 200_000
+
+
+def iter_rows(res: BuildResult, created_at, build_version: str = BUILD_VERSION,
+              block: int = ROW_BLOCK) -> Iterable[tuple]:
+    """COPY rows of a build, in ``_COPY_COLUMNS`` order, converting ``block`` pairs at a time.
+
+    ``visual_max_img`` is written when the build was enriched in memory
+    (:func:`enrich_build_in_memory`), otherwise NULL (``enrich_candidate_pairs`` fills it).
+    """
     m, s, uni = res.merged, res.signals, res.uni
     lane_json_cache: dict[int, str] = {}
-    pa, pb = uni.pids[m.lo], uni.pids[m.hi]
-    cols = {k: (v.tolist() if isinstance(v, np.ndarray) else v) for k, v in s.items()}
-    ranks = {name: rk.tolist() for name, rk in m.ranks.items()}
-    bits = m.lane_bits.tolist()
-    for i in range(len(m)):
-        bit = bits[i]
-        lanes_json = lane_json_cache.get(bit)
-        if lanes_json is None:
-            lanes_json = lane_json_cache[bit] = json.dumps(m.lane_names(i))
-        lr = {}
-        for name, rk in ranks.items():
-            r_ab, r_ba = rk[i]
-            if r_ab or r_ba:
-                lr[name] = [r_ab or None, r_ba or None]
-        sup_a, sup_b = cols["supplier_a"][i], cols["supplier_b"][i]
-        yield (
-            int(pa[i]), int(pb[i]),
-            None if sup_a < 0 else sup_a, None if sup_b < 0 else sup_b,
-            bool(cols["same_supplier"][i]),
-            _f(cols["visual_cos"][i]), None,
-            _f(cols["title_cos_minilm"][i]), _f(cols["title_cos_bge"][i]),
-            bool(cols["title_core_equal"][i]), _f(cols["token_jaccard"][i]),
-            _f(cols["price_ratio"][i]), _i(cols["phash_min_hamming"][i]),
-            lanes_json, bool(cols["mutual_visual"][i]), bool(cols["mutual_title"][i]),
-            cols["rank_visual"][i] or None, cols["rank_title"][i] or None,
-            json.dumps(lr), created_at, BUILD_VERSION,
-        )
+    n = len(m)
+    block = max(1, int(block))
+    for b0 in range(0, n, block):
+        b1 = min(b0 + block, n)
+        pa = uni.pids[m.lo[b0:b1]].tolist()
+        pb = uni.pids[m.hi[b0:b1]].tolist()
+        cols = {k: (v[b0:b1].tolist() if isinstance(v, np.ndarray) else v) for k, v in s.items()}
+        vmi = cols.get("visual_max_img")
+        ranks = {name: rk[b0:b1].tolist() for name, rk in m.ranks.items()}
+        bits = m.lane_bits[b0:b1].tolist()
+        for j in range(b1 - b0):
+            bit = bits[j]
+            lanes_json = lane_json_cache.get(bit)
+            if lanes_json is None:
+                lanes_json = lane_json_cache[bit] = json.dumps(m.lane_names(b0 + j))
+            lr = {}
+            for name, rk in ranks.items():
+                r_ab, r_ba = rk[j]
+                if r_ab or r_ba:
+                    lr[name] = [r_ab or None, r_ba or None]
+            sup_a, sup_b = cols["supplier_a"][j], cols["supplier_b"][j]
+            yield (
+                pa[j], pb[j],
+                None if sup_a < 0 else sup_a, None if sup_b < 0 else sup_b,
+                bool(cols["same_supplier"][j]),
+                _f(cols["visual_cos"][j]), None if vmi is None else _f(vmi[j]),
+                _f(cols["title_cos_minilm"][j]), _f(cols["title_cos_bge"][j]),
+                bool(cols["title_core_equal"][j]), _f(cols["token_jaccard"][j]),
+                _f(cols["price_ratio"][j]), _i(cols["phash_min_hamming"][j]),
+                lanes_json, bool(cols["mutual_visual"][j]), bool(cols["mutual_title"][j]),
+                cols["rank_visual"][j] or None, cols["rank_title"][j] or None,
+                json.dumps(lr), created_at, build_version,
+            )
 
 
-def write_candidate_pairs(res: BuildResult, rebuild: bool = False, progress=None) -> int:
+def write_candidate_pairs(res: BuildResult, rebuild: bool = False, progress=None,
+                          build_version: str = BUILD_VERSION, table: str = "candidate_pairs") -> int:
     """Persist a build with COPY (one transaction). Refuses to append to a
-    non-empty table unless ``rebuild`` (which TRUNCATEs first)."""
+    non-empty table unless ``rebuild`` (which TRUNCATEs first).
+
+    ``build_version`` names the build (D-241: ``rv2.1`` by default; a new name per rebuild lets
+    the provenance of ``pair_scores`` tell rebuilds apart). ``table`` is only for benchmarks and
+    tests writing to a scratch copy with the same columns."""
     from django.db import connection, transaction
     from django.utils import timezone
 
+    build_version = check_build_version(build_version)
+    table = _table(table)
     now = timezone.now()
     with transaction.atomic():
         with connection.cursor() as cur:
-            cur.execute("SELECT EXISTS (SELECT 1 FROM candidate_pairs)")
+            cur.execute(f"SELECT EXISTS (SELECT 1 FROM {table})")
             if cur.fetchone()[0]:
                 if not rebuild:
-                    raise RuntimeError("candidate_pairs is not empty; use --rebuild to replace it")
-                cur.execute("TRUNCATE candidate_pairs RESTART IDENTITY")
+                    raise RuntimeError(f"{table} is not empty; use --rebuild to replace it")
+                cur.execute(f"TRUNCATE {table} RESTART IDENTITY")
         raw = _raw_connection()
         n = 0
         with raw.cursor() as cur:
-            with cur.copy(f"COPY candidate_pairs ({', '.join(_COPY_COLUMNS)}) FROM STDIN") as cp:
-                for row in iter_rows(res, now):
+            with cur.copy(f"COPY {table} ({', '.join(_COPY_COLUMNS)}) FROM STDIN") as cp:
+                for row in iter_rows(res, now, build_version):
                     cp.write_row(row)
                     n += 1
                     if progress and n % 100_000 == 0:
@@ -957,6 +1143,7 @@ def update_pair_column(
     sql_type: str,
     pid_a: np.ndarray | None = None,
     pid_b: np.ndarray | None = None,
+    table: str = "candidate_pairs",
 ) -> int:
     """Bulk UPDATE candidate_pairs.<column> by id via a temp table + COPY.
 
@@ -969,6 +1156,7 @@ def update_pair_column(
     from django.db import connection, transaction
 
     assert column in {"visual_max_img", "phash_min_hamming"}
+    table = _table(table)
     with_pids = pid_a is not None and pid_b is not None
     if with_pids:
         rows = zip(ids.tolist(), np.asarray(pid_a).tolist(), np.asarray(pid_b).tolist(), values.tolist())
@@ -988,18 +1176,18 @@ def update_pair_column(
                         continue
                     cp.write_row((i, a, b, int(v) if sql_type == "integer" else float(v)))
             same_pair = " AND c.pid_a = u.pid_a AND c.pid_b = u.pid_b" if with_pids else ""
-            cur.execute(f"UPDATE candidate_pairs c SET {column} = u.v FROM _cp_upd u WHERE c.id = u.id{same_pair}")
+            cur.execute(f"UPDATE {table} c SET {column} = u.v FROM _cp_upd u WHERE c.id = u.id{same_pair}")
             n = cur.rowcount
             cur.execute("DROP TABLE IF EXISTS _cp_upd")
     return n
 
 
-def load_pairs(where: str = "") -> tuple[np.ndarray, np.ndarray, np.ndarray]:
+def load_pairs(where: str = "", table: str = "candidate_pairs") -> tuple[np.ndarray, np.ndarray, np.ndarray]:
     """(id, pid_a, pid_b) of candidate pairs (optionally filtered)."""
     from django.db import connection
 
     with connection.cursor() as cur:
-        cur.execute(f"SELECT id, pid_a, pid_b FROM candidate_pairs {where} ORDER BY id")
+        cur.execute(f"SELECT id, pid_a, pid_b FROM {_table(table)} {where} ORDER BY id")
         rows = cur.fetchall()
     if not rows:
         z = np.zeros(0, dtype=np.int64)
@@ -1008,10 +1196,11 @@ def load_pairs(where: str = "") -> tuple[np.ndarray, np.ndarray, np.ndarray]:
     return arr[:, 0], arr[:, 1], arr[:, 2]
 
 
-def enrich_visual_max_img(only_missing: bool = True) -> dict:
-    """Fill ``visual_max_img`` = max cosine over the image pairs of each pair."""
+def enrich_visual_max_img(only_missing: bool = True, table: str = "candidate_pairs") -> dict:
+    """Fill ``visual_max_img`` = max cosine over the image pairs of each pair (UPDATE of the
+    existing rows; ``build_candidate_pairs`` computes it before its COPY since D-246)."""
     t0 = time.perf_counter()
-    ids, pa, pb = load_pairs("WHERE visual_max_img IS NULL" if only_missing else "")
+    ids, pa, pb = load_pairs("WHERE visual_max_img IS NULL" if only_missing else "", table)
     uni = Universe(np.unique(np.r_[pa, pb]), np.zeros(0), np.zeros(0), np.zeros(0), np.zeros(0))
     img_items, img_mat = load_image_embeddings(uni)
     t_load = time.perf_counter() - t0
@@ -1020,7 +1209,7 @@ def enrich_visual_max_img(only_missing: bool = True) -> dict:
     a, b = uni.rows_for(pa), uni.rows_for(pb)
     vals = group_reduce_pairs(a, b, start, count, img_mat, cosine_block, "max")
     t_comp = time.perf_counter() - t0 - t_load
-    n = update_pair_column("visual_max_img", ids, vals, "real", pa, pb)
+    n = update_pair_column("visual_max_img", ids, vals, "real", pa, pb, table)
     return {
         "pairs_considered": int(len(ids)), "images": int(len(img_items)),
         "filled": int(np.isfinite(vals).sum()), "updated": int(n),
@@ -1029,19 +1218,19 @@ def enrich_visual_max_img(only_missing: bool = True) -> dict:
     }
 
 
-def enrich_phash(only_missing: bool = True) -> dict:
+def enrich_phash(only_missing: bool = True, table: str = "candidate_pairs") -> dict:
     """Fill ``phash_min_hamming`` = min pHash Hamming over the image pairs of each pair."""
     t0 = time.perf_counter()
     if not image_hashes_available():
         return {"skipped": "image_hashes table not found"}
-    ids, pa, pb = load_pairs("WHERE phash_min_hamming IS NULL" if only_missing else "")
+    ids, pa, pb = load_pairs("WHERE phash_min_hamming IS NULL" if only_missing else "", table)
     uni = Universe(np.unique(np.r_[pa, pb]), np.zeros(0), np.zeros(0), np.zeros(0), np.zeros(0))
     items, hashes, n_generic = load_image_hashes(uni)
     order, start, count = items_index(items, len(uni))
     hashes = hashes[order]
     a, b = uni.rows_for(pa), uni.rows_for(pb)
     vals = group_reduce_pairs(a, b, start, count, hashes, hamming_matrix, "min")
-    n = update_pair_column("phash_min_hamming", ids, vals, "integer", pa, pb)
+    n = update_pair_column("phash_min_hamming", ids, vals, "integer", pa, pb, table)
     return {
         "pairs_considered": int(len(ids)), "hashes": int(len(hashes)), "generic_dropped": n_generic,
         "filled": int(np.isfinite(vals).sum()), "updated": int(n),

@@ -481,6 +481,9 @@ def test_build_is_registered_building_then_ready_and_dry_run_registers_nothing(w
     c = row.summary["clusters"]
     assert c["PRODUCT"] == c["written"]["products"] and c["FAMILY"] == c["written"]["families"]
     assert c["winners"] == 0 and c["pairs_build"] == "all" and c["consistency"]["n_suppliers_mismatches"] == 0
+    # H-278: the scorer thresholds the build used are recorded for the reports
+    assert c["scorer_config"]["model_version"] == "ps1" and c["scorer_config"]["accept"] == 0.90
+    assert c["scorer_config"]["bands_version"] == "psb-v1"
 
 
 @pytest.mark.django_db
