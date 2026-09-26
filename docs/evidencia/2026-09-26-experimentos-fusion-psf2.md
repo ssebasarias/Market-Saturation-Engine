@@ -4,8 +4,11 @@
   `desarrollo@9214fb5`). Sesión 2026-09-25 22:20 → 2026-09-26 ≈ 01:15 (horas reales de `date`).
 - **BD:** `mse_dev` (docker `market-saturation-engine-db-1`, puerto 5434), **solo lectura**: ningún `INSERT/UPDATE`, ninguna
   tabla nueva; ni `pair_scores`, ni `winners_v2`, ni builds. Sin GPU.
-- **Fuera de git:** `models/pair_scorer/psx1/` (modelo de experimento, manifiesto copiado en
-  [`exp-fusion-psf2/manifest-psx1.json`](exp-fusion-psf2/manifest-psx1.json)) y `raw_data/exp_psf2_cv/` (modelos de los folds).
+- **Fuera de git:** `models/pair_scorer/psx1/` (modelo de experimento, 9.8 MB, manifiesto copiado en
+  [`exp-fusion-psf2/manifest-psx1.json`](exp-fusion-psf2/manifest-psx1.json)). Los modelos de los folds de E2
+  (`raw_data/exp_psf2_cv/`, 98 MB) se borraron al final (disco justo, H-279).
+- **Fusión:** la rama trae `desarrollo` fusionado (`8fca4b5`, conflictos resueltos en `score_winners_v2`, la exportación del
+  tester y el README; 1,060 tests en verde tras la fusión).
 - **Memoria (condiciona el diseño).** Toda la noche la RAM disponible estuvo entre 0.2 y 1.5 GB (la VM de WSL/Docker retiene
   ≈ 10–12 GB; el vectorizador ≈ 10 GB hasta las 23:50) y la memoria comprometida llegó al límite (fallos de `fork` y de
   PowerShell por archivo de paginación, 23:2x). El primer E5 completo cayó con `out of memory for query result` (22:40) y un
