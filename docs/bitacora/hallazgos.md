@@ -1467,3 +1467,24 @@ Tamaño máximo de clúster según el método (T12):
 - Memoria privada máxima por paso: pares 6.59 GB, enriquecimiento 2.89 GB, `ps2` 7.40 GB, clústeres 6.49 GB, ganadores 5.66 GB. Con el vectorizador (9–10.6 GB) y Docker/WSL (9.4–11.5 GB) la memoria comprometida se agota: `compute_image_hashes` cayó con `rc=139` a las 18:33 (reintento correcto) y Git Bash no podía crear procesos.
 - A 240k: `candidate_pairs` ≈ 9 GB tras el enriquecimiento y ≈ 4 GB de `pair_decisions` por build; pasos de ≈ 11–12 GB que deben correr solos.
 - Evidencia: [refresco §9](../evidencia/2026-09-25-refresco-cv2.5.md), `docs/evidencia/refresco/memoria-pasos.txt`.
+
+<!-- agente-investigacion: H-280 … H-289 (revisión bibliográfica 05). Evidencia: docs/research/05-anexo-mediciones-2026-09-25.md -->
+
+## H-280 · 2026-09-25 · [Investigación 05] El catálogo de Dropi tiene ≈ 243,000 productos y ≈ 7,180 cuentas de proveedor; el orden «aleatorio» es muestreo con reemplazo y una pasada completa cubre ≈ 63 %
+- Captura–recaptura entre las dos pasadas `deep` (22:04, archivos de `raw_data/processed/`): run1 75,467 productos únicos, run2 103,603, en ambas 32,178 → Chapman **242,977 [241,307–244,646]**. Otros estimadores: `smoke` × run1 236,754 y `smoke` × run2 244,528 (muestra pequeña, ± 6–8 %); ocupación iid dentro de cada pasada 243,001 / 245,723; Schnabel sobre las últimas 300 páginas 242,556 / 248,028. El primer offset vacío daba 239,056 (H-214).
+- Cuentas de proveedor: Chapman 7,179 [7,143–7,216], de las que 6,954 ya se vieron (96.9 %). Los proveedores están casi censados; los productos no: la unión de las dos pasadas cubre 60.5 % del catálogo.
+- Consecuencias: una pasada completa por offset (≈ N avistamientos) cubre `1 − e^(−1)` ≈ 63 %, así que la segunda pasada desde 0 de D-186 dejará la cobertura acumulada en ≈ 86 %, no en ≈ 100 % (el «≈ 20 % de repetidos» de H-217 no es lo que queda fuera). El 90 % pide ≈ 560,000 avistamientos (≈ 27 h); un recorrido proveedor por proveedor da el 100 % con ≈ 9,700 peticiones (≈ 24 h).
+- `cv2.5` se puntuó con π = 1.0 (`docs/evidencia/refresco/winners-cv2.5.json`, `prior.fit_params.pi`): sus P(S ≤ 2) describen la foto. Su universo (106,964 listados) es π ≈ 0.44 del catálogo.
+- Supuestos: población cerrada y la misma probabilidad de aparición para todos; con heterogeneidad, N̂ es una cota inferior.
+- Evidencia: [anexo de research 05 §A](../research/05-anexo-mediciones-2026-09-25.md).
+
+## H-281 · 2026-09-25 · [Investigación 05] `private_product_inventories` (stock de usuarios distintos del proveedor) está en el 2.4 % de los productos y marca clústeres 2.3 veces más saturados
+- En las pasadas `deep`: 3,581 de 147,382 productos (2.43 %), 2,514 usuarios distintos; en `products` de `mse_dev`, 3,840 de 161,364. El índice `v4/index` no trae ventas, vistas ni fecha de creación.
+- En `cv2.5` (SQL de solo lectura), los 2,427 clústeres PRODUCT con algún miembro con inventario privado tienen 1.63 identidades de media frente a 1.27, y **12.0 % con ≥ 3 identidades frente a 5.2 %**. Son candidatos el 59.1 % (65.4 % en el resto) y entregables el 25.0 % (31.7 %): ≈ 600 entregables con inventario privado.
+- Interpretación **no verificada con Dropi**: stock que un dropshipper compró o reservó para vender él, es decir, demanda revelada. La confusión por categoría no está descartada.
+- Evidencia: [anexo de research 05 §B](../research/05-anexo-mediciones-2026-09-25.md).
+
+## H-282 · 2026-09-25 · [Investigación 05] El Ollama del equipo (0.34.4) devuelve logprobs por token; no hay identificadores universales de producto
+- `/api/generate` con `logprobs: true, top_logprobs: 3` devolvió la log-probabilidad del token elegido y de las alternativas (gemma3:4b, 3 tokens, `keep_alive: 0`). La función existe desde v0.12.11. La confianza del juez puede leerse del token en vez de pedirla verbalizada (H-020, H-092). Pendiente: con `format` (esquema JSON), ver si los logprobs son de antes o de después de la máscara de la gramática.
+- `bar_code` y `external_code` están vacíos en los 161,783 productos activos, y `external_id` en los 147,382 de las pasadas: no hay GTIN ni código externo para supervisión distante (a diferencia del WDC Product Corpus o de Mercado Libre).
+- Evidencia: [anexo de research 05 §C–§D](../research/05-anexo-mediciones-2026-09-25.md).

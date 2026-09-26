@@ -1433,3 +1433,44 @@ Formato: **ID · Fecha · Título** → Contexto / Opciones / Decisión / Eviden
 - **Contexto:** revisión de bitácora de las 22:00 (`docs/evidencia/revisiones-bitacora/2026-09-25-2200.md`): el agente-ingenieria (rama `fix/refresco-2`, D-246: calcular `visual_max_img` y `phash` dentro de `build_candidate_pairs`) contradice D-106 («señales caras en un paso aparte», noche anterior) sin citarla; los rangos H-300…H-339 / D-270…D-309 no estaban en el README de `desarrollo`; D-244/D-245 citan cifras sin enlace a evidencia; el disco (15 GB libres) no tenía dueño.
 - **Decisión:** (1) D-106 pasa a **superada** en el momento en que se fusione `fix/refresco-2` con la medición de tiempos (motivo: el `UPDATE` de 7.5 M filas del enriquecimiento tardó 68 min en `cv2.5` y sería ≈ 2 h a 240k; la separación en un paso aparte ya no compensa). (2) Los rangos de la noche quedan en el README de `desarrollo`; al fusionar las ramas nocturnas, en `README.md` gana la versión de `desarrollo` (el archivo no es de unión). (3) D-244 y D-245 deben enlazar H-277 y la evidencia de memoria por paso (`docs/evidencia/refresco/`); lo corrige el orquestador al cerrar la noche. (4) Disco: dueño = orquestador; antes del build de la mañana se comprueba `Get-PSDrive C` y, si quedan < 10 GB, no se puntúan versiones adicionales del scorer ni se conservan builds de laboratorio (se borran `cv2.4-lab*` con `build_clusters_v2 --rebuild` o el comando de limpieza que exista).
 - **Estado:** vigente.
+
+
+<!-- agente-investigacion: D-250 … D-259 (propuestas de la revisión bibliográfica 05). Documento: docs/research/05-revision-bibliografica-2026-09-25.md -->
+
+## D-250 · 2026-09-25 · (propuesta) Paso de fusión de evidencia calibrada entre las bandas y el clustering
+- **Contexto:** hoy la banda la decide la primera regla que aplica y las demás fuentes (etiquetas, juez, `ps2`) se superponen por precedencia. Las reglas tienen exactitudes muy distintas (`TITLE_EXACT` 65.7 %, `VISUAL_TITLE` 66.7 %, `PHASH` 83.3 %, REJECT ~100 %; H-240, H-242) y `p_same` es subconfiado (H-243). Literatura: Fellegi y Sunter (1969), Dawid y Skene (1979), Snorkel (Ratner et al., 2017), Wu et al. (2023); research 05 §3.1.
+- **Propuesta:** un modelo de etiquetas (Dawid–Skene semi-supervisado o logística apilada con CV agrupada) que tome como votos la regla, el logit de `ps2`, el juez y CLAUDE/HUMAN; restricciones de transitividad; calibración sobre las colas `gray` + `random`. Salida: `P(mismo)` por par, bandas por precisión objetivo y pesos log(p/(1−p)) para el clusterizador en lugar de los pisos de D-062.
+- **Validación:** experimento E1 de research 05 §4 (recobrado con precisión ≥ 95 % frente a `bands-v2` + `ps2` 96.4 % / 28.4 % y `bands-v2vt` 83.7 % / 37.9 %; ECE).
+- **Estado:** propuesta; sin implementar.
+
+## D-251 · 2026-09-25 · (propuesta) Features `psf-v2`: densidad local (CSLS, k-ocurrencia), TF-IDF de títulos, frecuencia de `title_core`, códigos de modelo e imágenes en ráfaga
+- **Contexto:** con `psf-v1` no hay umbral que separe los errores de `VISUAL_TITLE` (H-242) y más etiquetas no suben la AUC (H-244). Los títulos plantilla y las fotos genéricas son *hubs* (Radovanović et al., 2010). Literatura: CSLS (Conneau et al., 2018), *burstiness* (Jégou et al., 2009), Sparkly (Paulsen et al., 2023), SoftTFIDF (Cohen et al., 2003); research 05 §3.2.
+- **Propuesta:** `csls_visual`, `csls_bge` (K = 10), k-ocurrencia, `title_tfidf_cos` (n-gramas de caracteres 3–5), `title_core_freq`, `model_code_conflict` / `model_code_shared` (hoy son guardas de banda, H-246) y `visual_max_img` sin imágenes que aparecen en muchos productos. Reentrenar como `ps3`.
+- **Validación:** E2 (AUC +0.02 en CV agrupada o ≥ 5 de los 20 falsos ACCEPT por debajo de 0.5 sin perder positivos).
+- **Estado:** propuesta; sin implementar.
+
+## D-252 · 2026-09-25 · (propuesta) El juez decide con P(SAME) del token, calibrada y comprobada en los dos órdenes; la confianza verbalizada deja de decidir vetos
+- **Contexto:** la regla de cluster-v2 §3.5 veta con «DIFFERENT_MODEL y confianza ≥ 0.8», pero esa confianza es verbalizada y no informa (H-020, H-092, H-094; Xiong et al., 2024). Ollama local devuelve logprobs (H-282). Literatura: Kadavath et al. (2022), Zhao et al. (2021), Zheng et al. (2023); research 05 §3.3.
+- **Propuesta:** P(SAME) desde `top_logprobs` del token de la decisión; calibración contextual del sesgo del prompt; isotónica frente a las etiquetas; juicio en (A,B) y (B,A) en una muestra y en todo candidato a entregar (si no coinciden, UNSURE). El veto exige P(DIFFERENT) calibrada alta y conflicto concreto.
+- **Validación:** E3 (AUC de P(SAME) > AUC de la confianza verbalizada + 0.05; consistencia ≥ 90 %; ECE ≤ 0.10).
+- **Estado:** propuesta; sin implementar.
+
+## D-253 · 2026-09-25 · (propuesta) Cola del juez por valor de consulta y deducción transitiva
+- **Contexto:** 842,129 pares GRAY en `cv2.5` frente a ≈ 300 juicios por hora (H-067, H-277); el orden por `fused` gasta el presupuesto en pares sin foto (H-066). Complementa D-149. Literatura: García-Soriano et al. (2020), Wang et al. (2013); research 05 §3.3.
+- **Propuesta:** pivotes = candidatos entregables por `rank_v2`; se consultan sus vecinos grises con más probabilidad de añadir proveedor. Antes de cada llamada se deducen por transitividad los pares ya resueltos (A=B y B=C ⇒ A=C; A=B y B≠C ⇒ A≠C) y se registra cuántas llamadas se ahorran.
+- **Estado:** propuesta; sin implementar.
+
+## D-254 · 2026-09-25 · (propuesta) π medido en los builds entregables y censo del catálogo por proveedor
+- **Contexto:** H-280: catálogo ≈ 243,000 productos; `cv2.5` se puntuó con π = 1 y su universo es π ≈ 0.44; una pasada por offset cubre ≈ 63 %. H-078: con π bajo y el prior re-ajustado, los candidatos se desploman. Research 04 §2–3 y research 05 §3.4.
+- **Propuesta:** (1) medir π por captura–recaptura en cada pasada (script del anexo de research 05) y pasarlo a `score_winners_v2 --pi` en los builds que se entregan, con la corrida en seco (E5) como informe previo; (2) π por proveedor cuando se capture `total_products` de cada ficha (H-211); (3) después de la segunda pasada de D-186, un recorrido proveedor por proveedor (≈ 24 h) para cerrar el censo, si el dueño autoriza el cambio en DropTools.
+- **Estado:** propuesta; cambia de forma drástica la lista entregable, así que lo decide el orquestador o el dueño.
+
+## D-255 · 2026-09-25 · (propuesta) Identidad de proveedor `sg-v2` con un modelo Fellegi–Sunter (Splink)
+- **Contexto:** los enlaces por nombre de `sg-v1` son débiles (H-253) y los *hubs* (`app.dropi.co`, bodega 7582) se excluyen a mano (H-248). Literatura: Fellegi y Sunter (1969), Splink (Linacre et al., 2022), SoftTFIDF (Cohen et al., 2003), libphonenumber; research 05 §3.7.
+- **Propuesta:** comparaciones por niveles (teléfono E.164, URL, nombre SoftTFIDF, persona, ciudad, bodega) con m/u por EM y ajuste por frecuencia del valor; validar contra los grupos de `sg-v1` por teléfono y revisar a mano los nuevos.
+- **Estado:** propuesta; sin implementar.
+
+## D-256 · 2026-09-25 · (propuesta) Inventario privado como columna de la lista del tester antes de usarlo en el ranking
+- **Contexto:** H-281 (clústeres con inventario privado 2.3 veces más saturados; ≈ 600 entregables de `cv2.5` lo tienen). No hay otra señal de demanda (H-075). Literatura: Zhu y Liu (2018) y Chevalier y Goolsbee (2003); research 05 §3.9.
+- **Propuesta:** añadir «usuarios con inventario privado» y «unidades» a la exportación del tester; confirmar con el dueño qué significa el campo; solo después, una bonificación acotada en ranking-v2. Guardar el stock por pasada para tener Δstock (`product_stock_log`).
+- **Estado:** propuesta; sin implementar.
