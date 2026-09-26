@@ -35,7 +35,7 @@ def test_placeholder_filename_words():
     f"{CDN}/2086759/1771357477Shopify.png", f"{CDN}/1/1700000000img privado (2).jpeg",
     f"{CDN}/1/1700000000producto privado.webp", f"{CDN}/1/1700000000privado%20%281%29.png",
     f"{CDN}/1/1700000000objetos_bim_-_bimetica_-_senal_privado_en_formato_revit_y_ifc.jpg",
-    f"{CDN}/1/1700000000logo bodega de belleza.jpg", f"{CDN}/1/1700000000logolg2025.png",
+    f"{CDN}/1/1700000000LOGO (2).png", f"{CDN}/1/1700000000logolg2025.png", f"{CDN}/1/1700000000logo copia copia.jpg",
     f"{CDN}/1/1700000000sin_imagen.png", "colombia/products/9/placeholder.jpg",
 ])
 def test_is_placeholder_filename_positive(url):
@@ -47,11 +47,22 @@ def test_is_placeholder_filename_positive(url):
     f"{CDN}/1/1700000000varios colores disponibles (3).jpg", f"{CDN}/1/1700000000mayoristas de men catalogo (20).jpg",
     f"{CDN}/375737/1714431136ORGANIZADOR DC-16253 CON LOGO CON BROCHAS.jpg", f"{CDN}/1/1700000000gorra sin logo.jpg",
     f"{CDN}/1/1700000000profanalogo1.jpg", f"{CDN}/1/1700000000odontologo juego 6.jpg",
+    # weak names with other words: a placeholder only if the picture is reused (classify_main_images)
+    f"{CDN}/1/1700000000logo bodega de belleza.jpg", f"{CDN}/2090677/1771625483product_2048_shopify.png",
+    f"{CDN}/2106530/1773413587Copia de Copia de Copia de Black & Blue Minimalist Modern Initial Font Logo (3).png",
     "https://privado.example.com/logo/foto-producto.jpg",  # only the file name counts, not the host or the folders
     None, "",
 ])
 def test_is_placeholder_filename_negative(url):
     assert not dup.is_placeholder_filename(url), url
+
+
+def test_filename_kind():
+    assert dup.filename_kind(f"{CDN}/1/1749822803PRIVADO.png") == dup.NAME_STRONG
+    assert dup.filename_kind(f"{CDN}/1/1700000000img privado (2).jpeg") == dup.NAME_STRONG
+    assert dup.filename_kind(f"{CDN}/1/1702941612Shopify-Logo.png") == dup.NAME_WEAK_ONLY
+    assert dup.filename_kind(f"{CDN}/1/1700000000logo alma verde.jpg") == dup.NAME_WEAK
+    assert dup.filename_kind(f"{CDN}/1/1700000000sirena.jpg") is None and dup.filename_kind(None) is None
 
 
 # =============================================================================
@@ -91,6 +102,16 @@ def test_is_flat_phash():
     assert not dup.is_flat_phash(None) and not dup.is_flat_phash("zz")
 
 
+def test_weak_file_name_needs_a_reused_picture():
+    mains = [(1, None, f"{CDN}/1/1700000000logo alma verde.jpg", "1234567890abcdef", 90000),
+             (2, None, f"{CDN}/2/1700000001logo alma verde.jpg", "fedcba0987654321", 90000),
+             (3, None, f"{CDN}/3/1700000002Copia de Black Blue Minimalist Font Logo.png", "0f0f0f0f0f0f0f0f", 90000)]
+    counts = {"1234567890abcdef": 3, "fedcba0987654321": 1, "0f0f0f0f0f0f0f0f": 1}
+    # the shop logo is the main photo of 3 listings; the others are one product photo each
+    assert dup.classify_main_images(mains, {}, hash_products=counts) == {1: dup.PH_LOGO_SHARED}
+    assert dup.classify_main_images(mains, {}) == {}
+
+
 def test_classify_main_images_samples_a_huge_family():
     hub = "aaaaaaaaaaaaaaaa"
     shared = {hub: {i: f"producto{i} unico{i}" for i in range(5000)}}  # 12.5 M title pairs if not sampled
@@ -123,8 +144,14 @@ def test_placeholder_main_images_from_the_database(build):  # noqa: F811
     img = ProductImage.objects.create(product_id=203, url="colombia/products/203/aspiradora.webp", position=0,
                                       is_main=True)
     ImageHash.objects.create(image=img, product_id=203, phash="8f95c8e0b50ef0f2", bytes=72054)
-    found = dup.placeholder_main_images([201, 202, 203, 101, 999])
-    assert found == {201: dup.PH_KNOWN_HASH, 202: dup.PH_URL}
+    # a shop logo with an informative file name, main photo of two listings (reused) and of one (not)
+    for pid, ph in ((204, "1234567890abcdef"), (205, "1234567890abcdef"), (206, "0f0f0f0f0f0f0f0f")):
+        _product(pid, 5, f"Producto {pid}", 30000, 60000)
+        img = ProductImage.objects.create(product_id=pid, url=f"colombia/products/{pid}/1700000000logo alma verde.jpg",
+                                          position=0, is_main=True)
+        ImageHash.objects.create(image=img, product_id=pid, phash=ph, bytes=90000)
+    found = dup.placeholder_main_images([201, 202, 203, 101, 999, 204, 205, 206])
+    assert found == {201: dup.PH_KNOWN_HASH, 202: dup.PH_URL, 204: dup.PH_LOGO_SHARED, 205: dup.PH_LOGO_SHARED}
     assert dup.generic_main_image_products([201, 202, 203]) == {201, 202}
     assert dup.placeholder_main_images([]) == {}
 
