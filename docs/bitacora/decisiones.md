@@ -1551,3 +1551,19 @@ Formato: **ID · Fecha · Título** → Contexto / Opciones / Decisión / Eviden
   el agente-skills.
 - **Evidencia:** [evidencia](../evidencia/2026-09-25-claude-skills.md), `.claude/skills/mse-handoff/`.
 - **Estado:** propuesta.
+
+<!-- agente-verif: D-320 … D-329 (cola verif y base de verificación claude, rama feat/verif-queue). Evidencia: docs/evidencia/2026-09-26-verif-queue.md -->
+
+## D-320 · 2026-09-26 · (propuesta) Cola `verif`: la cabeza de la lista de entregables se verifica con todos sus pares pendientes de otra identidad y con vecinos de título sin par visual
+- **Contexto:** D-282 (propuesta de la auditoría 2); H-310 (39 % de los candidatos «verificados» sin que nadie mire un par), H-314 (53 % de los duplicados perdidos junto a candidatos con visual < 0.85 o sin foto), H-316/H-317 (paquetes y ceros de más rechazados por `PRICE_GAP` con visual ≥ 0.93).
+- **Decisión propuesta:** cola `verif` en `views/v2/verif_queue.py`, servida por la API (`strategy=verif`) y por `export_review_pairs.py --queues verif --top N`. Para los N primeros entregables por `rank_v2`: (a) `verif:top` = todos los pares de `pair_decisions` del build con un listado vendible de otra identidad `sg-v1`, fuera del clúster, que ninguna etiqueta decidió, en cualquier banda (REJECT —de regla o del scorer— solo con visual o título ≥ 0.85); (b) `verif:text` = hasta 5 vecinos de título (kNN exacto sobre `product_title_embeddings`, bge-m3, coseno ≥ 0.80) de otra identidad, sin par visual (visual < 0.85 o desconocido), uno por identidad. Tope 12 por candidato con huecos reservados para (b), 1,600 en total; excluye pares con etiqueta HUMAN/CLAUDE y de otros lotes. Diferencias con D-282: (a) no se limita a 5 pares por candidato (todos los pendientes, para que el candidato pueda quedar VERIFIED) y el orden es banda (no REJECT primero) + `p_same`; (b) solo por embedding de título, sin «palabras informativas iguales».
+- **Validación:** lote `b04` sobre `cv2.5` top-100 (evidencia); tras anotarlo, tasa de candidatos del top-100 con ≥ 1 duplicado y con ≥ 3 identidades (Wilson) y acuerdo con el tester (D-194).
+- **Estado:** propuesta (agente-verif); vigente solo si el orquestador la adopta.
+
+## D-321 · 2026-09-26 · (propuesta) `wv2.4`: base de verificación `claude`, fuente de cada veredicto y etiquetas superpuestas al build al puntuar
+- **Contexto:** D-149 (1) (base `judge`/`scorer`/`mixed`/`none`) no distinguía una etiqueta CLAUDE de un veredicto del juez, y solo contaba pares GRAY; las etiquetas importadas después de un build (el caso de `b03` y del lote `verif`) no llegaban a los ganadores hasta reconstruir los clústeres.
+- **Decisión propuesta:** en `score_winners_v2` (`wv2.4`): cada veredicto lleva su fuente (JUDGE / HUMAN / CLAUDE; `band_source` de `pair_decisions`); `label_overlay` (defecto, `--no-label-overlay` para reproducir `wv2.3`) superpone las etiquetas HUMAN > CLAUDE de `pair_labels` a las decisiones del build y añade los pares etiquetados que el build no cargó; `breakdown.verification_basis` ∈ {`judge`, `scorer`, `claude`, `mixed`, `none`} (`claude` = pares de cualquier banda decididos por Claude; `judge` = juez en grises + etiquetas humanas) y `breakdown.n_pairs_claude`; un clúster solo texto cuyos pares externos examinó una etiqueta pasa de UNVERIFIED a VERIFIED. API (`?basis=claude`, `n_pairs_claude`), UI y exportación del tester (`base_verificacion`, «VERIFIED (claude)») la muestran.
+- **Validación:** tests con fixtures (`tests/test_winners_v2_claude_basis.py`, `tests/test_api_v2.py`); en datos reales, tras importar `b04`, `score_winners_v2 --build cv2.5 --dry-run` para contar candidatos por `estado:base` (`summary.candidates_by_basis`) antes de escribir.
+- **Riesgos:** repuntuar un build publicado cambia su lista; la verificación con Claude es circular respecto a las etiquetas CLAUDE (la prueba externa es el tester).
+- **Estado:** propuesta (agente-verif); vigente solo si el orquestador la adopta.
+
