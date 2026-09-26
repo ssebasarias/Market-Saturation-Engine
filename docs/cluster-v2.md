@@ -315,10 +315,10 @@ regla acepta más que en `bands-v2vt`. Evidencia: [2026-09-26-bands-v3.md](evide
   regla de archivo < 3 KB (marca miniaturas reales) y con nombres de archivo («privado», «no disponible», «sin imagen»; «logo» y
   «shopify» solo si el nombre no dice nada más o la foto se reutiliza en ≥ 2 listados), pHash plano, tres pHash conocidos y el
   pHash exacto en ≥ 6 productos con títulos incoherentes. No se fía del hash si la misma URL tiene otro pHash en la galería
-  (hash desalineado por el loader, H-365). En `cv2.5`: 860 listados.
+  (hash desalineado por el loader, H-365). En `cv2.5`: 785 listados.
 - **Medido:** en las 900 etiquetas CLAUDE (sin circularidad) `bands-v3` = `bands-v2vt` (80/90 = 88.9 %, recobrado 40.2 %) salvo un
   UNSURE que deja de aceptarse: 0 falsos ACCEPT nuevos; los 8 pares de paquete de la revisión de la auditoría pasan a GRAY y los
-  5 DIFFERENT siguen en `PRICE_GAP`; en `cv2.5`, 599 `PRICE_GAP` → GRAY y 2,055 aristas `PHASH`/`VISUAL_HIGH` entre banners dejan
+  5 DIFFERENT siguen en `PRICE_GAP`; en `cv2.5`, 601 `PRICE_GAP` → GRAY y 2,050 aristas `PHASH`/`VISUAL_HIGH` entre banners dejan
   de aceptarse (H-360…H-363).
 - **Cómo se usa:** `py manage.py build_clusters_v2 --build <b> --bands bands-v3 --scorer-version ps2 --judge-cache-only
   [--dry-run]`; el resumen trae `bands_v3` (marcadores por motivo, pares con marcador, pares con señal de paquete) y

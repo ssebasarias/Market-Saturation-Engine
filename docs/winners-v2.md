@@ -411,7 +411,7 @@ cuadro en blanco; la misma detección que `bands-v3`, `image_duplicates.placehol
   corre con la compuerta activa); el resumen del comando trae `ranking.photo_placeholder` (candidatos con algún listado marcador,
   con todos, y si la compuerta los contó).
 
-En `cv2.5` (24,791 entregables de ranking-v2): 217 tienen algún listado con foto marcador y **209 dejarían de ser entregables**,
+En `cv2.5` (24,791 entregables de ranking-v2): 211 tienen algún listado con foto marcador y **204 dejarían de ser entregables**,
 ninguno del top-100 (H-364; [evidencia §5.3](evidencia/2026-09-26-bands-v3.md)). `ranking-v2` no cambia: sus filas escritas
 siguen significando lo mismo (`ranking_version` distingue las dos). Uso: `score_winners_v2 --build <b> --ranking ranking-v2m
 [--ranking-only]`; se recomienda junto con `--bands bands-v3` en el build (D-333): la guarda de marcador de las bandas puede

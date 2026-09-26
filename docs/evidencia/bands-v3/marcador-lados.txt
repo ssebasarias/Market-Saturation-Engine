@@ -1,5 +1,4 @@
-aristas PHASH/VISUAL_HIGH de reglas: 45,651; con marcador en los dos lados: 1,914; en un lado: 141
-  PHASH: dos lados 247, un lado 81
+aristas PHASH/VISUAL_HIGH de reglas: 45,651; con marcador en los dos lados: 1,912; en un lado: 138
+  PHASH: dos lados 245, un lado 78
   VISUAL_HIGH: dos lados 1,667, un lado 60
-un lado: fotos del lado marcador {1: 121, 2: 1, 3: 16, 4: 2, 5: 1} (5 = 5 o más)
-muestra -> docs/evidencia/bands-v3/marcador-un-lado.csv
+un lado: fotos del lado marcador {1: 123, 2: 1, 3: 14} (5 = 5 o más)
