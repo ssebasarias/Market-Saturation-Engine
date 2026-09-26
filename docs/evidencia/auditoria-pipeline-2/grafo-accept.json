@@ -1,0 +1,57 @@
+{
+ "n_accept_edges": 166353,
+ "by_reason": {
+  "VISUAL_TITLE": 101069,
+  "TITLE_EXACT": 11431,
+  "VISUAL_HIGH": 37527,
+  "SCORER_ACCEPT": 6948,
+  "PHASH": 8124,
+  "HUMAN_SAME": 95,
+  "TEXT_ONLY": 547,
+  "VISUAL_JACCARD": 604,
+  "JUDGE_SAME": 8
+ },
+ "todas las ACCEPT": {
+  "components": 5225,
+  "max": 13612,
+  "ge50": 71,
+  "ge200": 11,
+  "candidates_in_ge3_identities": 133,
+  "deliverables_in_ge3_identities": 78
+ },
+ "solo alta precisión (sin `VISUAL_TITLE`, `VISUAL_JACCARD`, `TEXT_ONLY`)": {
+  "components": 6284,
+  "max": 279,
+  "ge50": 58,
+  "ge200": 3,
+  "candidates_in_ge3_identities": 14,
+  "deliverables_in_ge3_identities": 9
+ },
+ "bridges_top20": {
+  "n_nodes": 19056,
+  "n_edges": 114007,
+  "n_bridges": 2699,
+  "bridges_by_reason": {
+   "VISUAL_TITLE": 1569,
+   "TITLE_EXACT": 287,
+   "PHASH": 221,
+   "VISUAL_HIGH": 368,
+   "SCORER_ACCEPT": 180,
+   "TEXT_ONLY": 51,
+   "VISUAL_JACCARD": 18,
+   "HUMAN_SAME": 3,
+   "JUDGE_SAME": 2
+  },
+  "edges_by_reason": {
+   "VISUAL_TITLE": 71125,
+   "SCORER_ACCEPT": 4457,
+   "VISUAL_HIGH": 27949,
+   "TITLE_EXACT": 5550,
+   "PHASH": 4251,
+   "HUMAN_SAME": 20,
+   "TEXT_ONLY": 286,
+   "VISUAL_JACCARD": 364,
+   "JUDGE_SAME": 5
+  }
+ }
+}

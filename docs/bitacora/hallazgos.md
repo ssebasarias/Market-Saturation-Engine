@@ -1468,6 +1468,59 @@ Tamaño máximo de clúster según el método (T12):
 - A 240k: `candidate_pairs` ≈ 9 GB tras el enriquecimiento y ≈ 4 GB de `pair_decisions` por build; pasos de ≈ 11–12 GB que deben correr solos.
 - Evidencia: [refresco §9](../evidencia/2026-09-25-refresco-cv2.5.md), `docs/evidencia/refresco/memoria-pasos.txt`.
 
+<!-- agente-arquitectura: H-310 … H-319 (auditoría 2 del pipeline con datos de cv2.5, rama docs/auditoria-pipeline-2). Evidencia: docs/evidencia/2026-09-25-auditoria-pipeline-2.md -->
+
+## H-310 · 2026-09-25 · [Auditoría 2] Flujo del dato en `cv2.5`: el concepto no entra al emparejamiento y el 39 % de los candidatos se «verifica» sin mirar un par
+- El concepto (fase 1) solo se usa para FAMILY (`clustering_v2/pipeline.py`, paso 7); bandas, juez, scorer y average-linkage no lo leen. En el universo de `cv2.5` (106,964 listados), 89,106 (83.3 %) no tienen `concept_key`; 6,731 (6.3 %) no tienen visual (5,257 sin galería, 1,474 con galería sin embedding); 693 no tienen ningún par con otro proveedor; 24,191 (22.6 %) solo tienen pares REJECT.
+- Candidatos: 51,298, de ellos 47,478 (92.6 %) clústeres de un listado y 50,142 con k = 1 identidad. **20,200 (39 %) no tienen ningún par externo que no rechazara una regla**: `score_winners_v2` no carga los REJECT de regla (`band <> 'REJECT' OR band_initial = 'GRAY'`), así que quedan VERIFIED (18,638 con base `none`) o UNVERIFIED sin que nadie mire un par. 140,696 pares GRAY sin decidir tocan candidatos (Σ `p_same` 2,938).
+- Con el prior del build (r 0.160, μ 0.304), el 84.3 % de los productos tiene un proveedor y el 93.2 % ≤ 2; en `cv2.5`, 74,346 de 78,619 clústeres (94.6 %) tienen ≤ 2 identidades: la regla ≤ 2 describe al producto típico y filtra poco.
+- Evidencia: [flujo-cv2.5.md](../evidencia/auditoria-pipeline-2/flujo-cv2.5.md), [auditoría 2 §1](../evidencia/2026-09-25-auditoria-pipeline-2.md).
+
+## H-311 · 2026-09-25 · [Auditoría 2] Un vecino visual de otro proveedor es el mismo producto el 4.5 % (0.78–0.85), 23 % (0.85–0.90), 45 % (0.90–0.93), 79 % (0.93–0.953) y 97 % (≥ 0.953) de las veces
+- Cola `gray` b01–b03 (muestra uniforme por banda, 390 decididos): 10/223, 25/109, 20/44, 11/14; ≥ 0.953 de todas las colas: 28/29. Solo `b03` (pares de `cv2.5`): 11.6 %, 32.0 %, 47.8 %, 3/3.
+- En la población: 57.3 % de los listados tiene ≥ 1 vecino de otro proveedor ≥ 0.85 y **45.3 % tiene ≥ 3** («2 de 3 se parecen»); mediana 1, p90 56; un listado medio tiene 14.4 vecinos en [0.85, 0.953), de los que ≈ 5.2 serían el mismo producto. El número de parecidos lo pone la densidad de la categoría, no la competencia.
+- Evidencia: [vecinos-etiquetas.md](../evidencia/auditoria-pipeline-2/vecinos-etiquetas.md) §1, §4.
+
+## H-312 · 2026-09-25 · [Auditoría 2] El contexto del vecindario separa «parecido» de «igual», pero fuera de muestra añade poco a visual + título
+- Con visual ≥ 0.85: si cada uno es el vecino n.º 1 del otro, 31/37 = 83.8 % son el mismo producto; si el rango pasa de 50, 15/89 = 16.9 %. Con ≤ 2 vecinos ≥ 0.85 alrededor, 31/42 = 73.8 %; con > 30, 47/158 = 29.7 %. Visual ≥ 0.85 y gap ≥ 0.15: 31/33 = 93.9 %.
+- AUC (visual ≥ 0.78, 705 pares): visual 0.810 → + título 0.853 → + vecindario 0.893 en CV 5 × 5; pero entrenando en b01–b02 y probando en `b03`: visual 0.797, + título 0.822, + título + vecindario 0.824, visual + vecindario 0.828 (`ps2` fuera de muestra 0.827). CSLS, gap, rango y SNN solos no ganan al coseno (0.791 / 0.782 / 0.780 / 0.740 frente a 0.813).
+- Uno-a-uno por proveedor (el proveedor del vecino con varios listados cerca): 54.3 % frente a 36.6–43.9 %; separa poco.
+- Evidencia: [vecinos-etiquetas.md](../evidencia/auditoria-pipeline-2/vecinos-etiquetas.md) §3; prueba b01–b02 → b03 en [auditoría 2 §2.3](../evidencia/2026-09-25-auditoria-pipeline-2.md).
+
+## H-313 · 2026-09-25 · [Auditoría 2] El `concept_key` no sirve como llave de bloqueo: cubre el 16.7 % y está fragmentado (9,171 claves para 17,858 listados)
+- 6,578 claves con un solo listado; mediana 1; 5,191 `tipo_objeto` distintos. Dejando uno fuera, los vecinos visuales ≥ 0.93 (≈ 80 % el mismo producto) aciertan el `concept_key` del producto el 18–23 %, el tipo el 37–42 % y el **dominio el 80–86 %**.
+- En las etiquetas: con visual ≥ 0.90, compartir clave da 17/18 positivos (frente a 67/104 sin ella), pero de los 69 positivos con ficha en los dos lados 28 tienen claves distintas y 6 dominios distintos; en el modelo combinado el concepto no añade AUC (0.8936 → 0.8928).
+- Evidencia: [concepto-vecindario.md](../evidencia/auditoria-pipeline-2/concepto-vecindario.md), [vecinos-etiquetas.md](../evidencia/auditoria-pipeline-2/vecinos-etiquetas.md) §2.
+
+## H-314 · 2026-09-25 · [Auditoría 2] Duplicados perdidos junto a candidatos: el 29 % de los auditados tiene uno, ninguno pasa a ≥ 3 identidades y la mitad no son vecinos visuales
+- 10,428 candidatos (20.3 %) tienen un vecino de otra identidad en otro clúster con visual ≥ 0.85; 2,259 (4.4 %) ≥ 0.90; 536 ≥ 0.93; en el top-100 del tester, 4 pares ≥ 0.85 y ninguno ≥ 0.90. Falsos ganadores esperados por esos vecinos (tasas de `gray`): 1,831 (3.6 %) frente a 1,406 (2.7 %) que estima el build.
+- Prueba limpia con `b03` (etiquetado después del build): 35 de 122 candidatos auditados (29 %) tienen un duplicado SAME/VARIANT no fusionado, **0 pasan a ≥ 3 identidades** (todos de 1 a 2). De los 59 positivos de la cola `winners` (b01–b03), **31 (53 %) tienen visual < 0.85 o no tienen foto**.
+- Consecuencia: para la cabeza de la lista, el riesgo no es el vecino visual sino el duplicado con otra foto, la cobertura (H-319) y las reglas de §H-317.
+- Evidencia: [candidatos-vecinos.md](../evidencia/auditoria-pipeline-2/candidatos-vecinos.md) §1–§3.
+
+## H-315 · 2026-09-25 · [Auditoría 2] El top-50 de la recuperación visual se llena en el 37 % de los listados
+- De 100,233 listados con visual, 37,044 tienen la lista de 50 vecinos de otros proveedores llena; en 13,884 el 50.º vecino tiene coseno ≥ 0.85, en 4,429 ≥ 0.90 y en 1,309 ≥ 0.93: ahí un duplicado real a 0.88 solo entra si lo trae otro carril. En las etiquetas el efecto aún es pequeño: el rebuild a 145k dejó fuera 2 de 199 positivos (y 166 de 676 DIFFERENT).
+- Evidencia: [flujo-cv2.5.md](../evidencia/auditoria-pipeline-2/flujo-cv2.5.md) §3, [vecinos-etiquetas.md](../evidencia/auditoria-pipeline-2/vecinos-etiquetas.md) §5.
+
+## H-316 · 2026-09-25 · [Auditoría 2] Revisión visual de 20 entregables con vecino fuerte sin fusionar: 11 de 16 decididos son el mismo producto
+- Muestra estratificada por `rank_v2` (8 GRAY ≥ 0.90, 4 ACCEPT sin fusionar, 8 `PRICE_GAP` ≥ 0.93), veredicto del agente con el protocolo del anotador (no guardado en `pair_labels`): 5 SAME, 6 VARIANT, 5 DIFFERENT, 4 UNSURE (dos fotos marcador, dos original frente a réplica). Por clase: GRAY 5/8, ACCEPT 2/3, `PRICE_GAP` 4/5. `p_same` de los positivos: 0.04–0.31 salvo dos.
+- Entre los 20 primeros `PRICE_GAP` (≥ 0.93): 8 de 13 decididos positivos, casi todos paquetes (×3, ×5, ×10 cajas, ×12, docena).
+- Evidencia: [revision-visual-ejemplos.csv](../evidencia/auditoria-pipeline-2/revision-visual-ejemplos.csv), [auditoría 2 §2.6](../evidencia/2026-09-25-auditoria-pipeline-2.md).
+
+## H-317 · 2026-09-25 · [Auditoría 2] `PRICE_GAP` esconde paquetes y precios con un cero de más; 240 entregables tienen foto marcador
+- Vecinos ≥ 0.90 de candidatos rechazados por `PRICE_GAP`: 1,312 pares; 357 (27 %) con señal de paquete o mayoreo en algún título, 98 con cociente de precios igual (± 40 %) a la cantidad de `title_signals`, 149 con cociente ≈ 10 sin señal de paquete. Ningún par etiquetado de `PRICE_GAP` tiene visual ≥ 0.90 (19 etiquetados con cociente < 0.25, todos DIFFERENT, 4 con visual ≥ 0.85): la precisión 32/32 de la regla no cubre esta zona.
+- `image_duplicates.generic_main_image_products` marca 240 de 24,791 entregables (1.0 %; 0 en el top-100) con foto principal genérica («PRODUCTO PRIVADO», «imagen no disponible», logo de Shopify); la compuerta `sin_foto` no los ve y sus fotos generan vecinos ≥ 0.95 y aristas `PHASH` falsas (una en la muestra: `PHASH` con visual 1.000 entre dos «imagen no disponible»).
+- Evidencia: [candidatos-vecinos.md](../evidencia/auditoria-pipeline-2/candidatos-vecinos.md) §2.2–§2.3.
+
+## H-318 · 2026-09-25 · [Auditoría 2] El 70 % de las aristas ACCEPT queda entre dos clústeres; `VISUAL_TITLE` forma una componente de 13,612 listados
+- 116,853 de 166,353 aristas ACCEPT entre proveedores unen clústeres distintos (`VISUAL_HIGH` 81.9 %, `VISUAL_TITLE` 70.7 %); el 85 % entre clústeres de varios miembros: el average-linkage con arista ausente = 0 exige casi cliques. Componente mayor: 13,612 listados con todas las aristas, 279 sin `VISUAL_TITLE`/`VISUAL_JACCARD`/`TEXT_ONLY`; en las 20 mayores, 2,699 puentes (1,569 `VISUAL_TITLE`).
+- Un cierre transitivo sin control dejaría 133 candidatos (78 entregables) en componentes de ≥ 3 identidades; con solo aristas de alta precisión, 14 (9): para la lista ≤ 2 pesa poco; pesa en la pureza (0.777).
+- Evidencia: [flujo-cv2.5.md](../evidencia/auditoria-pipeline-2/flujo-cv2.5.md) §4.1, [grafo-accept.md](../evidencia/auditoria-pipeline-2/grafo-accept.md).
+
+## H-319 · 2026-09-25 · [Auditoría 2] Con π medido, la lista de candidatos cae de golpe entre π = 0.40 y 0.35; `cv2.5` está en π ≈ 0.44
+- Prior reajustado (`stats.fit_prior` con π) y P(S ≤ 2) recalculado con las unidades guardadas (control con π = 1: diferencia media 1.3·10⁻⁵): P(S ≤ 2 | K̃ = 1) 0.999 / 0.967 / 0.933 / 0.918 / 0.900 y P(S ≤ 2 | K̃ = 2) 0.930 / 0.596 / 0.468 / 0.426 / 0.384 para π = 1 / 0.6 / 0.45 / 0.40 / 0.35; candidatos (cota superior) 53,057 / 48,849 / 46,093 / 41,454 / **0**. El top-100 del tester sigue entero hasta π = 0.40.
+- El colapso es de la selección FDR (con P(S ≤ 2 | k = 1) ≤ 0.90 nadie cumple lfdr ≤ 0.10), no de los productos; la foto de `cv2.5` (π ≈ 0.44, H-280) está justo encima del borde. Cobertura de Chao–Jost sobre los k: 0.363; cobertura por proveedor (listados vistos / `products_count` de mayo–junio): p50 0.51.
+- Evidencia: [cobertura-pi.md](../evidencia/auditoria-pipeline-2/cobertura-pi.md), [cobertura-pi-borde.md](../evidencia/auditoria-pipeline-2/cobertura-pi-borde.md).
 <!-- agente-investigacion: H-280 … H-289 (revisión bibliográfica 05). Evidencia: docs/research/05-anexo-mediciones-2026-09-25.md -->
 
 ## H-280 · 2026-09-25 · [Investigación 05] El catálogo de Dropi tiene ≈ 243,000 productos y ≈ 7,180 cuentas de proveedor; el orden «aleatorio» es muestreo con reemplazo y una pasada completa cubre ≈ 63 %

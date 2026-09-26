@@ -1429,6 +1429,48 @@ Formato: **ID · Fecha · Título** → Contexto / Opciones / Decisión / Eviden
   6. **Informe de la mañana:** `docs/bitacora/informe-dia-2026-09-25.md` (se actualiza en cada hito) + una página HTML resumen; se entrega solo a petición del dueño.
 - **Estado:** vigente.
 
+<!-- agente-arquitectura: D-280 … D-289 (auditoría 2 del pipeline con datos de cv2.5; todas propuestas). Evidencia: docs/evidencia/2026-09-25-auditoria-pipeline-2.md -->
+
+## D-280 · 2026-09-25 · (propuesta) Paso «contexto de vecindario» (`product_context`, `ctx-v1`) entre la recuperación y las bandas
+- **Contexto:** pregunta del dueño («entre el clasificador y el clusterizador faltan pasos»). El mismo coseno significa cosas distintas según el vecindario (H-311, H-312: rango mutuo 1 → 84 %, vecindario denso → 30 %); el concepto no entra al emparejamiento y está fragmentado (H-310, H-313); el dominio sí se deduce de los vecinos (80–86 %).
+- **Propuesta:** tabla `product_context` (una fila por listado; `build_product_context`, CPU) con `r10_visual`, `r10_bge`, `n_nb_085`, `n_nb_090`, k-ocurrencia, `top_nb` y `dominio_ctx` / `tipo_ctx` por voto 2-de-3 de vecinos ≥ 0.85 con ficha LLM, sobre un vocabulario **grueso** de tipos (canonizar los 5,191 `tipo_objeto`); por par, en `enrich_candidate_pairs`: `mutual_rank`, `gap`, `csls`, `snn`, `same_sup_close`, `same_dominio_ctx`. Uso: features `psf-v2` (junto a D-251), prioridad de la cola del verificador (D-253) y una regla «sobresale del fondo» (visual ≥ 0.85 y gap ≥ 0.15: 31/33 en las etiquetas; o rango mutuo 1: 31/37) que solo adelanta el par en la cola, no lo acepta. **No** como bloqueo.
+- **Validación:** AUC en `b03` entrenando con b01–b02 ≥ 0.85 (hoy `ps2` 0.827, visual 0.797); precisión de ACCEPT ≥ 95 % con recobrado ≥ 50 % en la cola `winners`; `tipo_ctx` ≥ 70 % de acierto con ≥ 50 % de cobertura (LOO). Expectativa honesta: la ganancia fuera de muestra sobre visual + título fue +0.002 (H-312).
+- **Estado:** propuesta.
+
+## D-281 · 2026-09-25 · (propuesta) No bloquear por concepto antes del kNN; k adaptativo en el carril visual
+- **Contexto:** como bloqueo, el concepto perdería el 41 % de los positivos con ficha (otra clave) y el 9 % (otro dominio) (H-313); la regla de la casa es recobrado primero (H-018). El límite real del kNN es el top-50 fijo: 4.4 % de los listados con visual tiene más de 50 parecidos ≥ 0.90 (H-315).
+- **Propuesta:** `build_candidate_pairs --k-visual-adaptive`: si el 50.º vecino de otro proveedor tiene coseno ≥ 0.88, ampliar la lista hasta 200 mientras siga ≥ 0.88; el dominio de `product_context` entra como feature, nunca como filtro.
+- **Validación:** positivos etiquetados recuperados (hoy faltan 2/199) con ≤ +25 % de pares; pares GRAY nuevos que tocan candidatos. Correr con el vectorizador parado (H-274).
+- **Estado:** propuesta.
+
+## D-282 · 2026-09-25 · (propuesta) Verificar la cabeza de la lista con el anotador Claude antes de cada exportación al tester, buscando también duplicados con otra foto
+- **Contexto:** en el top-100 del tester casi no hay vecinos visuales fuertes (4 pares ≥ 0.85, ninguno ≥ 0.90), pero el 29 % de los candidatos auditados en `b03` tenía un duplicado no fusionado y el 53 % de los duplicados perdidos junto a candidatos tiene visual < 0.85 o no tiene foto (H-314); `p_same` los puntúa 0.04–0.31 (H-316, H-243); el juez local no discrimina en esa zona (H-092, H-097).
+- **Propuesta:** cola nueva `verif` en `export_review_pairs.py`: para los N primeros entregables por `rank_v2`, sus vecinos pendientes de otra identidad de cualquier banda (≤ 5, por `p_same` × identidades nuevas) y 3–5 vecinos de **texto** de otra identidad sin gemelo visual (bge ≥ 0.80 o palabras informativas iguales). Se anota con el mismo circuito que `b01`–`b03` (protocolo y QC de D-182) y el resultado se refleja en `verification_status` con base `claude`. El juez local calibrado (D-252) queda para el resto de la zona gris cuando su benchmark lo apruebe.
+- **Validación:** tasa de candidatos del top-N con ≥ 1 duplicado y con ≥ 3 identidades (Wilson); acuerdo con el veredicto del tester (D-194).
+- **Estado:** propuesta.
+
+## D-283 · 2026-09-25 · (propuesta) `PRICE_GAP` consciente de paquetes y errores de un cero; fotos marcador fuera de las reglas de foto y de la compuerta
+- **Contexto:** H-317 (1,312 vecinos ≥ 0.90 de candidatos rechazados por `PRICE_GAP`, 27 % con señal de paquete, 149 con cociente ≈ 10; 8 de 13 decididos en la revisión visual son el mismo producto, H-316; ningún par etiquetado de la regla con visual ≥ 0.90). D-215: un paquete de un consumible es VARIANT. 240 entregables con foto marcador.
+- **Propuesta:** en `bands.py`, con visual ≥ 0.93, `PRICE_GAP` no se aplica (el par queda GRAY, motivo `GRAY_PACK_PRICE`) si algún título trae cantidad o paquete (`title_signals.quantity`, «docena», «x mayor», «caja», «paq», «N unid») o el cociente de precios está en 10 ± 15 %; el precio se compara por unidad cuando la cantidad es conocida. `PHASH` y `VISUAL_HIGH` no aceptan si alguna foto es marcador (`generic_main_image_products`), y la compuerta `sin_foto` de ranking-v2 incluye los marcadores.
+- **Validación:** lote de 100 pares `PRICE_GAP` con visual ≥ 0.90: ≥ 30 % SAME/VARIANT y 0 falsos ACCEPT nuevos (la regla solo manda a GRAY).
+- **Estado:** propuesta.
+
+## D-284 · 2026-09-25 · (propuesta) Cierre transitivo controlado: *must-link* solo con aristas de alta precisión, puentes cortados y GRAY como «desconocido»
+- **Contexto:** H-318 (70 % de las ACCEPT sin fusionar; componente de 13,612 listados por `VISUAL_TITLE`, 279 sin ella; 2,699 puentes en las 20 mayores). Research 05 P6 propone *correlation clustering* sobre log-odds a medio plazo.
+- **Propuesta:** en `clustering_v2`, (1) cierre transitivo solo con `VISUAL_HIGH`, `PHASH` sin marcadores, `TITLE_EXACT` con guardas, `SCORER_ACCEPT` y SAME de humano/Claude/juez, cortando puentes entre grupos densos; (2) average-linkage que excluya de la media los pares GRAY (con un mínimo de evidencia observada) en vez de contarlos 0; `VISUAL_TITLE` como arista débil.
+- **Validación:** build de laboratorio `--dry-run --no-labels`: co-agrupación con recobrado ≥ 40 % y precisión ≥ 95 % sobre las etiquetas (hoy 23–33 %); candidatos afectados ≤ 133.
+- **Estado:** propuesta; prioridad baja para la lista ≤ 2 (H-318), alta para la pureza y las familias.
+
+## D-285 · 2026-09-25 · (propuesta) Cobertura en la lista entregable: π medido, aviso de borde y cobertura local por proveedores del vecindario
+- **Contexto:** H-319 (candidatos 53,057 → 46,093 con π = 0.45 y 0 con π = 0.35; `cv2.5` en π ≈ 0.44); D-254 (captura–recaptura, π por proveedor); H-215 (la búsqueda simple no es censo).
+- **Propuesta:** (1) cada build entregable se puntúa con el π̂ de D-254 y su evidencia incluye la curva de `auditoria2_cobertura.py`; (2) no entregar con π̂ < 0.45 sin avisar de que la lista está en el borde de la FDR; (3) verificación externa por **cobertura local**: para los N primeros entregables, recorrer el catálogo completo de las identidades que venden sus vecinos visuales y de texto (`v4/index` con `supplier_id`, H-211), puntuar esos listados contra el candidato y guardar el resultado en `external_probes`; (4) prior por dominio (`dominio_ctx`) en lugar del global.
+- **Validación:** proveedores nuevos encontrados por candidato del top-100; candidatos y top-100 con π̂; N̂ estable ± 2 % entre pasadas.
+- **Estado:** propuesta; (3) toca DropTools y lo decide el dueño.
+
+## D-286 · 2026-09-25 · (propuesta) Orden de los experimentos de la auditoría 2
+- **Propuesta:** X1 verificación Claude del top-200 (D-282) → X2 `PRICE_GAP` con paquetes (D-283) → X3 `psf-v2` con vecindario en la rama `exp/fusion-psf2` (D-280, D-251) → X4 juez calibrado en la primera ventana de GPU (D-252) → X5 π medido tras la pasada (D-285) → X6 cierre controlado (D-284) → X7 k adaptativo (D-281) → X8 tipo por vecindario (D-280). Criterios numéricos y coste en [auditoría 2 §4](../evidencia/2026-09-25-auditoria-pipeline-2.md).
+- **Por qué este orden:** X1 y X2 actúan sobre la lista que ve el tester y no usan GPU; el vecindario (X3, X8) mejora poco fuera de muestra (H-312); el grafo pesa poco para ≤ 2 (H-318).
+- **Estado:** propuesta; la adopta o no el orquestador.
 ## D-187 · 2026-09-25 · Encargos de la noche que revisan decisiones anteriores; D-106 queda superada si se adopta D-246
 - **Contexto:** revisión de bitácora de las 22:00 (`docs/evidencia/revisiones-bitacora/2026-09-25-2200.md`): el agente-ingenieria (rama `fix/refresco-2`, D-246: calcular `visual_max_img` y `phash` dentro de `build_candidate_pairs`) contradice D-106 («señales caras en un paso aparte», noche anterior) sin citarla; los rangos H-300…H-339 / D-270…D-309 no estaban en el README de `desarrollo`; D-244/D-245 citan cifras sin enlace a evidencia; el disco (15 GB libres) no tenía dueño.
 - **Decisión:** (1) D-106 pasa a **superada** en el momento en que se fusione `fix/refresco-2` con la medición de tiempos (motivo: el `UPDATE` de 7.5 M filas del enriquecimiento tardó 68 min en `cv2.5` y sería ≈ 2 h a 240k; la separación en un paso aparte ya no compensa). (2) Los rangos de la noche quedan en el README de `desarrollo`; al fusionar las ramas nocturnas, en `README.md` gana la versión de `desarrollo` (el archivo no es de unión). (3) D-244 y D-245 deben enlazar H-277 y la evidencia de memoria por paso (`docs/evidencia/refresco/`); lo corrige el orquestador al cerrar la noche. (4) Disco: dueño = orquestador; antes del build de la mañana se comprueba `Get-PSDrive C` y, si quedan < 10 GB, no se puntúan versiones adicionales del scorer ni se conservan builds de laboratorio (se borran `cv2.4-lab*` con `build_clusters_v2 --rebuild` o el comando de limpieza que exista).
