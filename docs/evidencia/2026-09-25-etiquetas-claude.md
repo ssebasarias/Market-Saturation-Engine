@@ -204,3 +204,10 @@ El orquestador añade una fila por lote (comandos exactos en [etiquetas-claude.m
 - Resultado: **334 DIFFERENT, 4 SAME, 9 VARIANT, 15 UNSURE** (319 alta, 41 media, 2 baja). Acumulado b01…b04 = **1,262 etiquetas CLAUDE**.
 - Candidatos del top-100 que pierden la unicidad: LipoBlue Boost (#1; B2LAB frente a ULTRAPHARMA, otra edición del mismo suplemento), peluche gato Lucifer (≥ 3 proveedores), cama dona antiestrés (variantes de talla en otros 2 proveedores), Puma Palermo negro (2 proveedores más), kit KR-718 reloj + audífonos (3 proveedores más con otros personajes). Candidato 594600 «TENIS PUMA»: su única foto es una captura de un panel de analítica (12 UNSURE) → foto marcador, no debe salir como verificado (`bands-v3`, compuerta `sin_foto`).
 - La mayoría de los pares `verif:top` son «mismo título, otra foto» por palabras genéricas («combo», «reloj», «memoria», «dama»): DIFFERENT en alta; confirma H-350.
+
+### Lote `b05` (cola `verif` del top-100 de `cv2.7`; 2026-09-26 05:54 → 06:04)
+
+- Exportación por el agente-refresco-manana: 292 pares (259 `verif:top`, 33 `verif:text`; 52 de los 100 candidatos con algo que revisar). Anotación: 5 anotadores Opus (≈ 59 pares cada uno). Importadas 292 (0 rechazadas).
+- Resultado: **275 DIFFERENT, 1 SAME, 16 UNSURE** (242 alta, 45 media, 5 baja). Acumulado b01…b05 = **1,554 etiquetas CLAUDE**.
+- Solo un candidato del top-100 de `cv2.7` pierde la unicidad (colchoneta ortopédica para mascotas 1091733: otro proveedor con la misma sesión de fotos). Los UNSURE se concentran en candidatos con foto de demostración genérica (cortina blackout 1052717: 10 pares; pistola de impacto 1912039: solo el estuche cerrado): casos para ampliar la detección de fotos marcador (`bands-v3`) o pedir foto real.
+- Ruido de la cola `verif:top`: muchos vecinos solo comparten una palabra del título («giratorio 360», «combo», «carro»); el marco promocional «Dropi Cup» engaña a la similitud visual (varios pares). Propuesta: excluir del texto los términos de campaña y bajar el peso de vecinos de título sin ninguna señal visual.
