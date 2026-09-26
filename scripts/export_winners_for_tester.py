@@ -105,7 +105,10 @@ def collect(build: str, top: int, deliverable_only: bool):
             return (-(info[w.cluster_id]["score"] or 0.0), -(w.p_low or 0.0),
                     (f.min_product_id if f else None) or 0, w.cluster_id)
         ordered = sorted(winners, key=key)
-    return te.tester_rows(ordered[:top], feats), source, len(raw), sum(1 for w in winners if w.is_deliverable)
+    chosen = ordered[:top]
+    pids = [x.product_id for w in chosen if (f := feats.get(w.cluster_id)) for x in f.listings]
+    private = te.load_private_inventory(pids)  # E7 / H-281: counts only, never the users' names
+    return te.tester_rows(chosen, feats, private), source, len(raw), sum(1 for w in winners if w.is_deliverable)
 
 
 def write_outputs(out: Path, build: str, rows, source: str, n_cands: int, n_deliv: int, cmd: str,
@@ -126,9 +129,13 @@ def write_outputs(out: Path, build: str, rows, source: str, n_cands: int, n_deli
          "- Precios en COP; margen = sugerido − venta; «prov. (cuentas)» = proveedores distintos (identidades) y cuentas "
          "de Dropi entre los listados vendibles de hoy; P(≤2) = probabilidad de que lo vendan ≤ 2 proveedores; "
          "verificación = estado y, si es VERIFIED, quién revisó sus parecidos (claude / judge / scorer / mixed / none).",
-         f"- Base de la verificación en estas filas: {_basis_counts(rows)}.", ""]
+         f"- Base de la verificación en estas filas: {_basis_counts(rows)}.",
+         "- «inv. privado» = entradas de `private_product_inventories` de los listados vendibles del clúster (usuarios "
+         "distintos del proveedor y unidades; «rep.» = las del listado representativo si difieren). Interpretación **no "
+         "confirmada** con Dropi (H-281): stock que un dropshipper separó para vender él; posible señal de demanda. "
+         f"{sum(1 for r in rows if r.private_cluster.entries)} de las {len(rows)} filas lo tienen.", ""]
     header = ["nº", "título", "foto", "venta / sugerido / margen", "prov. (cuentas)", "P(≤2)", "verificación",
-              "tipo", "stock", "Dropi", "veredicto del tester", "comentario"]
+              "tipo", "stock", "inv. privado", "Dropi", "veredicto del tester", "comentario"]
     L += ["| " + " | ".join(header) + " |", "|" + "|".join(["---:"] + ["---"] * (len(header) - 1)) + "|"]
     for r in rows:
         margin = "—" if r.margin_abs is None else (
@@ -139,6 +146,7 @@ def write_outputs(out: Path, build: str, rows, source: str, n_cands: int, n_deli
             str(r.n), _md(r.title) + gate, f"[foto]({te.md_url(r.image_url)})" if r.image_url else "—",
             f"{_cop(r.sale_price)} / {_cop(r.suggested_price)} / {margin}", f"{r.n_identities} ({r.n_accounts})",
             "—" if r.p_low is None else f"{r.p_low:.3f}", r.verification_text, typ, _cop(r.stock),
+            te.private_inventory_text(r.private_cluster, r.private_rep),
             f"[ver]({te.md_url(r.dropi_link)})" if r.dropi_link else "—", "", ""]) + " |")
     L.append("")
     (out / "ganadores.md").write_text("\n".join(L), encoding="utf-8")

@@ -45,7 +45,7 @@ from sklearn.model_selection import GroupKFold
 
 from . import calibrate as cal
 from .config import BANDS_PS_V1, MODEL_V1, PRIOR_V1, merged
-from .features import FEATURES_VERSION, MODEL_FEATURES_V1
+from .features import FEATURES_VERSION, MODEL_FEATURES_V1, PHASH_GROUP, TITLE_GROUP
 from .labels import NEG_CLEAR, NEG_HUMAN, NEG_JUDGE, POS_HUMAN, POS_JUDGE, apply_masking
 
 log = logging.getLogger(__name__)
@@ -100,7 +100,8 @@ def fold_integrity(pid_a, pid_b, folds) -> dict:
 # Training rows: dropout augmentation and weights
 # =============================================================================
 def augment_visual_dropout(X: pd.DataFrame, lab: pd.DataFrame, rate: float, seed: int = 42,
-                           title_group_col: str = "title_cos_minilm") -> tuple[pd.DataFrame, pd.DataFrame]:
+                           title_group_col: str = "title_cos_minilm",
+                           drop_nan_extra: Iterable[str] = ()) -> tuple[pd.DataFrame, pd.DataFrame]:
     """Append photo-less copies of a random ``rate`` share of each class's eligible rows.
 
     Eligible: the row has visual and its title features are not masked (a copy with neither
@@ -128,7 +129,7 @@ def augment_visual_dropout(X: pd.DataFrame, lab: pd.DataFrame, rate: float, seed
     if "n_lanes" in Xc.columns:
         nl = Xc["n_lanes"].to_numpy().astype(np.float64)
         Xc["n_lanes"] = np.where(np.isfinite(nl), np.maximum(nl - in_visual_lane, 0.0), nl).astype(np.float32)
-    for c in VISUAL_DROP_NAN:
+    for c in (*VISUAL_DROP_NAN, *drop_nan_extra):
         if c in Xc.columns:
             Xc[c] = np.float32(np.nan)
     for c in VISUAL_DROP_ZERO:
@@ -261,9 +262,16 @@ class CVResult:
 
 
 def prepare_rows(X_lab: pd.DataFrame, lab: pd.DataFrame, cfg: Mapping) -> tuple[pd.DataFrame, pd.DataFrame, dict]:
-    """Masking + photo dropout of the labelled rows (``lab`` must carry ``fold``)."""
-    Xm, info = apply_masking(X_lab, lab, mode=cfg["masking"], seed=int(cfg["seed"]))
-    Xa, la = augment_visual_dropout(Xm, lab, rate=float(cfg.get("visual_dropout", 0.0)), seed=int(cfg["seed"]))
+    """Masking + photo dropout of the labelled rows (``lab`` must carry ``fold``).
+
+    Optional ``cfg`` keys for extra feature sets (experiments, e.g. ``features_v2``): ``mask_title_extra`` /
+    ``mask_phash_extra`` join the anti-leakage groups and ``visual_drop_nan_extra`` is blanked in the photo-less copies.
+    """
+    Xm, info = apply_masking(X_lab, lab, mode=cfg["masking"], seed=int(cfg["seed"]),
+                             title_group=(*TITLE_GROUP, *(cfg.get("mask_title_extra") or ())),
+                             phash_group=(*PHASH_GROUP, *(cfg.get("mask_phash_extra") or ())))
+    Xa, la = augment_visual_dropout(Xm, lab, rate=float(cfg.get("visual_dropout", 0.0)), seed=int(cfg["seed"]),
+                                    drop_nan_extra=tuple(cfg.get("visual_drop_nan_extra") or ()))
     return Xa, la, info
 
 

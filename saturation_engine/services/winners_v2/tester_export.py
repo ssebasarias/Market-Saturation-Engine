@@ -5,14 +5,18 @@ the value features of ``ranking.load_value_features``. Read-only.
 
 No third-party personal data: only the listing title (runs of ≥ 7 digits — phones, national ids — masked), prices,
 counts of suppliers and accounts (never names, phones, cities or descriptions), photo and Dropi link.
+
+``inventario_privado`` (E7, H-281, D-256): entries and units of ``raw_data->'private_product_inventories'`` (stock that
+Dropi users other than the supplier hold of the product; semantics inferred, not confirmed with Dropi) of the
+representative listing and of the sellable listings of the cluster. Only counts: the users' names never leave the DB.
 """
 
 from __future__ import annotations
 
 import re
 import unicodedata
-from collections.abc import Mapping, Sequence
-from dataclasses import dataclass
+from collections.abc import Iterable, Mapping, Sequence
+from dataclasses import dataclass, field
 
 from saturation_engine.services.image_urls import image_url_candidates
 
@@ -58,13 +62,114 @@ def mask_personal(text: str | None) -> str:
 
 VERDICT_COLUMN = "veredicto del tester"
 COMMENT_COLUMN = "comentario"
+PRIVATE_COLUMNS = ["inventario_privado", "inventario_privado_stock", "inventario_privado_usuarios",
+                   "inventario_privado_rep", "inventario_privado_rep_stock"]
 CSV_COLUMNS = [
     "n", "cluster_id", "titulo", "foto", "precio_venta", "precio_sugerido", "margen_cop", "margen_pct",
     "margen_acotado_cop", "proveedores_identidades", "cuentas", "p_low", "verificacion", "base_verificacion",
     "pares_claude", "tipo", "variaciones", "stock",
-    "fotos", "entregable", "compuerta", "rank_v1", "rank_v2", "product_id", "enlace_dropi", VERDICT_COLUMN,
-    COMMENT_COLUMN,
+    "fotos", *PRIVATE_COLUMNS, "entregable", "compuerta", "rank_v1", "rank_v2", "product_id", "enlace_dropi",
+    VERDICT_COLUMN, COMMENT_COLUMN,
 ]
+
+
+# ── private inventories (E7, H-281) ──────────────────────────────────────────
+@dataclass(frozen=True)
+class PrivateInventory:
+    """``private_product_inventories`` of one listing or of a cluster: entries (one per user and variation), distinct
+    users and units (negative stock counts 0). Entries of the listing's own supplier are left out."""
+
+    entries: int = 0
+    users: frozenset = field(default_factory=frozenset)
+    stock: float = 0.0
+
+    @property
+    def n_users(self) -> int:
+        return len(self.users)
+
+    def __add__(self, other: "PrivateInventory") -> "PrivateInventory":
+        return PrivateInventory(self.entries + other.entries, self.users | other.users, self.stock + other.stock)
+
+
+EMPTY_PRIVATE = PrivateInventory()
+
+
+def _stock_units(x) -> float:
+    try:
+        v = float(x)
+    except (TypeError, ValueError):
+        return 0.0
+    return v if v > 0 and v == v else 0.0
+
+
+def summarize_private_inventory(entries, supplier_id: int | None = None) -> PrivateInventory:
+    """Pure: the ``private_product_inventories`` list of one listing -> counts (anything that is not a list = 0)."""
+    if not isinstance(entries, list):
+        return EMPTY_PRIVATE
+    n, users, stock = 0, set(), 0.0
+    for e in entries:
+        if not isinstance(e, Mapping):
+            continue
+        uid = e.get("user_id")
+        if uid is None and isinstance(e.get("user"), Mapping):
+            uid = e["user"].get("id")
+        try:
+            uid = None if uid is None else int(uid)
+        except (TypeError, ValueError):
+            uid = None
+        if supplier_id is not None and uid == supplier_id:
+            continue
+        n += 1
+        if uid is not None:
+            users.add(uid)
+        stock += _stock_units(e.get("stock"))
+    return PrivateInventory(n, frozenset(users), stock)
+
+
+def cluster_private_inventory(product_ids: Iterable[int],
+                              by_product: Mapping[int, PrivateInventory]) -> PrivateInventory:
+    total = EMPTY_PRIVATE
+    for pid in product_ids:
+        total = total + by_product.get(pid, EMPTY_PRIVATE)
+    return total
+
+
+def load_private_inventory(product_ids: Sequence[int]) -> dict[int, PrivateInventory]:
+    """``{product_id: PrivateInventory}`` from ``products.raw_data`` (read-only; only listings that have entries)."""
+    import json
+
+    from django.db import connection
+
+    ids = sorted({int(p) for p in product_ids if p is not None})
+    out: dict[int, PrivateInventory] = {}
+    if not ids:
+        return out
+    with connection.cursor() as cur:
+        cur.execute(
+            """SELECT product_id, supplier_id, raw_data->'private_product_inventories'
+               FROM products
+               WHERE product_id = ANY(%s)
+                 AND jsonb_typeof(raw_data->'private_product_inventories') = 'array'
+                 AND jsonb_array_length(raw_data->'private_product_inventories') > 0""",
+            [ids],
+        )
+        for pid, sup, entries in cur.fetchall():
+            if isinstance(entries, str):
+                entries = json.loads(entries)
+            inv = summarize_private_inventory(entries, None if sup is None else int(sup))
+            if inv.entries:
+                out[int(pid)] = inv
+    return out
+
+
+def private_inventory_text(cluster: PrivateInventory, rep: PrivateInventory) -> str:
+    """Markdown cell: an em dash, or «entries (users us.) · units u» plus the representative's entries if they differ."""
+    if not cluster.entries:
+        return "—"
+    txt = f"{cluster.entries} ({cluster.n_users} us.) · {cluster.stock:,.0f} u"
+    if rep.entries != cluster.entries:
+        txt += f" [rep. {rep.entries}]"
+    return txt
 
 
 @dataclass
@@ -92,6 +197,8 @@ class TesterRow:
     rank_v2: int | None
     product_id: int | None
     dropi_link: str | None
+    private_cluster: PrivateInventory = EMPTY_PRIVATE
+    private_rep: PrivateInventory = EMPTY_PRIVATE
     verification_basis: str | None = None  # judge / scorer / claude / mixed / none (D-321)
     n_pairs_claude: int | None = None  # external pairs decided by a CLAUDE label
 
@@ -113,7 +220,13 @@ class TesterRow:
             "base_verificacion": self.verification_basis or "",
             "pares_claude": "" if self.n_pairs_claude is None else self.n_pairs_claude,
             "tipo": self.product_type, "variaciones": self.n_variations, "stock": _num(self.stock),
-            "fotos": self.n_photos, "entregable": {True: "sí", False: "no"}.get(self.is_deliverable, ""),
+            "fotos": self.n_photos,
+            "inventario_privado": self.private_cluster.entries,
+            "inventario_privado_stock": _num(self.private_cluster.stock),
+            "inventario_privado_usuarios": self.private_cluster.n_users,
+            "inventario_privado_rep": self.private_rep.entries,
+            "inventario_privado_rep_stock": _num(self.private_rep.stock),
+            "entregable": {True: "sí", False: "no"}.get(self.is_deliverable, ""),
             "compuerta": ", ".join(self.gate_failed), "rank_v1": self.rank_v1 or "", "rank_v2": self.rank_v2 or "",
             "product_id": self.product_id or "", "enlace_dropi": self.dropi_link or "",
             VERDICT_COLUMN: "", COMMENT_COLUMN: "",
@@ -168,11 +281,15 @@ def order_winners(winners: Sequence[WinnerInfo], *, deliverable_only: bool) -> l
     return ranked + rest
 
 
-def tester_rows(winners: Sequence[WinnerInfo], features: Mapping[int, rk.ValueFeatures]) -> list[TesterRow]:
+def tester_rows(winners: Sequence[WinnerInfo], features: Mapping[int, rk.ValueFeatures],
+                private: Mapping[int, PrivateInventory] | None = None) -> list[TesterRow]:
+    """``private`` = ``load_private_inventory`` of the listings (None: the private-inventory columns stay at 0)."""
     out: list[TesterRow] = []
+    private = private or {}
     for i, w in enumerate(winners, 1):
         f = features.get(w.cluster_id)
         rep = f.representative if f else None
+        members = [x.product_id for x in ((f.eligible_listings or f.listings) if f else [])]
         title = mask_personal((f.canonical_title if f else None) or (rep.title if rep else "") or "")
         types = "/".join(t for t in (f.product_types if f else ()) if t != "?") or "?"
         out.append(TesterRow(
@@ -186,6 +303,8 @@ def tester_rows(winners: Sequence[WinnerInfo], features: Mapping[int, rk.ValueFe
             n_photos=f.max_photos if f else 0, is_deliverable=w.is_deliverable, gate_failed=list(w.gate_failed),
             rank_v1=w.rank_v1, rank_v2=w.rank_v2, product_id=rep.product_id if rep else None,
             dropi_link=dropi_url(rep.product_id, rep.title) if rep else None,
+            private_cluster=cluster_private_inventory(members, private),
+            private_rep=private.get(rep.product_id, EMPTY_PRIVATE) if rep else EMPTY_PRIVATE,
             verification_basis=w.verification_basis, n_pairs_claude=w.n_pairs_claude,
         ))
     return out

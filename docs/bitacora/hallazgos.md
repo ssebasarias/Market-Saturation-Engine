@@ -1624,6 +1624,58 @@ Tamaño máximo de clúster según el método (T12):
 - `/api/generate` con `logprobs: true, top_logprobs: 3` devolvió la log-probabilidad del token elegido y de las alternativas (gemma3:4b, 3 tokens, `keep_alive: 0`). La función existe desde v0.12.11. La confianza del juez puede leerse del token en vez de pedirla verbalizada (H-020, H-092). Pendiente: con `format` (esquema JSON), ver si los logprobs son de antes o de después de la máscara de la gramática.
 - `bar_code` y `external_code` están vacíos en los 161,783 productos activos, y `external_id` en los 147,382 de las pasadas: no hay GTIN ni código externo para supervisión distante (a diferencia del WDC Product Corpus o de Mercado Libre).
 - Evidencia: [anexo de research 05 §C–§D](../research/05-anexo-mediciones-2026-09-25.md).
+
+<!-- agente-experimentos: H-340 … H-349 (experimentos E1, E2, E5, E6, E7 de la revisión 05; rama exp/fusion-psf2). Evidencia: docs/evidencia/2026-09-26-experimentos-fusion-psf2.md -->
+
+## H-340 · 2026-09-26 · [Experimentos] La fusión calibrada de reglas + `ps2` no mejora a `bands-v2vt + ps2` en `winners + intra`: `ps2` no ordena dentro de `VISUAL_TITLE`
+- E1 sobre las 900 etiquetas CLAUDE (b01–b03), CV de 5 folds agrupada por componentes, `ps2` fuera de fold y umbral único elegido de forma anidada (precisión ≥ 95 % en el OOF interno).
+- `winners + intra` (130 positivos): base `bands-v2vt + ps2 · psb-v2` **66/70 = 94.3 % [86–98], recobrado 50.8 %**; regresión logística (motivo de la regla + logit de `ps2`) 48/50 = 96.0 % [87–99], 36.9 %; con interacción logit × banda 51/53 = 96.2 %, 39.2 %; Dawid–Skene semisupervisado 54/57 = 94.7 %, 41.5 %; híbridos (reglas precisas de `bands-v2` + fusión para `VISUAL_TITLE` y GRAY) 94.9–95.0 %, 43.1–43.8 %, lo mismo que `bands-v2 + ps2` (55/58 = 94.8 %, 42.3 %). Con la precisión de la base, el mejor combinador recobra 43.1–48.5 % (curva OOF).
+- Dentro de cada motivo, la AUC de `ps2` es 0.562 en `VISUAL_TITLE` (21 positivos / 8 DIFFERENT), 0.684 en `PHASH` y 0.755 en `GRAY_VISUAL`: la fuente «scorer» no separa los errores de la regla con más aceptaciones de `cv2.5` (101,068 pares), así que ninguna combinación con ella la corrige (confirma H-242 con 900 etiquetas).
+- El juez no pudo ser fuente: 0 veredictos de `pair_judgments` sobre los 900 pares (136 en una muestra de 20,237 pares sin etiqueta). La identidad `sg-v1` empeora la AUC fuera de fold (0.868 → 0.849): su coeficiente va de −0.60 a +1.44 según el fold (36 de los 75 pares entre cuentas de una identidad en un mismo fold).
+- Evidencia: [experimentos §4](../evidencia/2026-09-26-experimentos-fusion-psf2.md), `exp-fusion-psf2/e1-fusion.md`, `e1-curvas-pr.png`.
+
+## H-341 · 2026-09-26 · [Experimentos] Precisión por regla de `bands-v2vt` con 900 etiquetas: `TITLE_EXACT` 33/33, `PHASH` 19/21, `VISUAL_TITLE` 21/29; `VISUAL_HIGH` tiene 2 etiquetas para 37,527 pares
+- Reglas recalculadas sobre las señales con el catálogo al corte de `cv2.5` (661/661 coinciden con `band_initial`).
+- ACCEPT: `TITLE_EXACT` 100 % [90–100] (las guardas de D-210 corrigen el 65.7 % de H-240), `PHASH` 90.5 % [71–97], `VISUAL_TITLE` 72.4 % [54–85]. GRAY: `GRAY_GENERIC_TITLE` 7/10 positivos (relojes plantilla, VARIANT), `GRAY_MODEL_CODE` 0/8, `GRAY_VISUAL` 104/491 = 21.2 % [18–25]. REJECT: 0/58 positivos en las colas de b01–b03.
+- Población de `cv2.5` (muestra ponderada): `VISUAL_HIGH` 37,527 pares, `VISUAL_TITLE` 101,068, `TITLE_EXACT` 11,431, `PHASH` 8,124. `VISUAL_HIGH` y `VISUAL_JACCARD` siguen sin medir.
+- Evidencia: `exp-fusion-psf2/e1-fusion.md` §1.
+
+## H-342 · 2026-09-26 · [Experimentos] `p_same` de `ps2` subestima ≈ 3.4 veces los duplicados pendientes de la zona gris; un cambio de prior de +1.73 en logit lo calibra
+- Muestra probabilística de etiquetas (colas `gray` + `random`, 379 pares con `p_same` fuera de fold, ponderados por estrato: 1,965,873 pares entre proveedores con visual [0.80, 0.95) y 5,621,425 fuera): tasa de positivos 6.8 %, `p` media de `ps2` 2.2 %.
+- Fuera de fold (5 folds), ECE ponderado 0.046 → 0.009 con `σ(1.729 + logit p)` (Platt: a = 1.713, b = 0.995). Sin ponderar, ECE de `ps2` 0.093 frente a 0.042 de la LR de E1.
+- Duplicados esperados entre los 842,129 pares GRAY de `cv2.5`: Σ p = 51,937 con `ps2`; 175,178 recalibrado (Dawid–Skene 103,000; LR 213,800). Coincide con H-332 (≈ 3.5×, prior de hoy 0.040 frente a 0.0205 de `ps2`); `psx1`/`ps2r` reentrenados con los pares de hoy dan π_T = 0.042 (visual).
+- Consecuencia: la `q = p_same` de ganadores (D-148) cuenta de menos a los proveedores pendientes; los candidatos PENDING de `cv2.5` son optimistas.
+- Evidencia: `exp-fusion-psf2/e1-recalibracion-q.md`, `e1-fusion.md` §5 y §7.
+
+## H-343 · 2026-09-26 · [Experimentos] Con π medido la lista de ganadores se encoge poco (−5 % de candidatos con π = 0.75, −14 % con 0.44), pero desaparecen todos los candidatos de 2 proveedores; con la `q` recalibrada, −21 %
+- E5 en versión ligera (posterior reconstruido desde `winners_v2.breakdown`; con π = 1 reproduce `cv2.5`: 51,298 candidatos y 24,791 entregables idénticos, |ΔP| ≤ 2.1e-4).
+- Prior re-ajustado con π (lo que hace `--pi`): candidatos 51,298 → 50,016 (π 0.86) / 48,623 (0.75) / 47,028 (0.60) / 44,353 (0.44); entregables 24,791 → 24,084 / 23,271 / 22,405 / 20,997. P(S ≤ 2) de un clúster aislado de 1 proveedor: 0.9994 → 0.9948 / 0.9868 / 0.9672 / 0.9305. El prior está concentrado en S = 1 (r 0.16, μ 0.30), por eso no se repite el derrumbe de H-078.
+- Los 1,156 candidatos de k = 2 bajan a 598 con π = 0.86 y a 0 con π ≤ 0.75. Los 100 primeros entregables siguen entregables con todo π; con π = 0.44 toda la cabeza cae en la misma banda de lfdr y el orden pasa a ser el del margen (un PENDING del puesto 14,357 sube al 1).
+- Con `q` recalibrada (H-342): 40,533 candidatos y 19,053 entregables con π = 1; 37,648 / 17,517 con π = 0.75; 32,797 / 15,063 con π = 0.44.
+- Evidencia: `exp-fusion-psf2/e5-pi-cv2.5-lite.md`, `e5-pi-qrecal-cv2.5-lite.md`.
+
+## H-344 · 2026-09-26 · [Experimentos] Las features `psf-v2` (CSLS, k-ocurrencia, TF-IDF, frecuencia de `title_core`, códigos, ráfaga de pHash) no suben la AUC del scorer
+- Receta de `ps2` sobre un subconjunto de 496,496 pares (todas las etiquetas y positivas libres; muestras de negativas y de la población), 5 folds sobre 1,091 etiquetas CLAUDE: AUC `ps2r` (`psf-v1`) 0.867, `psx1` (`psf-v1` + `psf-v2`) 0.865; ΔAUC −0.002 [−0.015, +0.012].
+- En los 49 pares que aceptaban las reglas de `cv2.3`: 0.818 frente a 0.678 (+0.140 [+0.013, +0.266]), casi todo en `TITLE_EXACT` (ya resuelto por las guardas de `bands-v2`); en `VISUAL_TITLE` (reglas de `bands-v2vt`, 29 pares) 0.598 frente a 0.562 de `ps2`. A igual recobrado separa 3 falsos ACCEPT de `cv2.3` más y deja pasar 11–18 DIFFERENT más.
+- Las features nuevas suman ≈ 5 % de la ganancia del modelo final (visual 0.539, `visual_max_img` 0.235, MiniLM 0.104 siguen mandando).
+- Evidencia: `exp-fusion-psf2/e2-psf-v2.md`, `e2-psf-v2-extra.md`.
+
+## H-345 · 2026-09-26 · [Experimentos] El tamaño del catálogo se mantiene en ≈ 243,200 con la primera pasada completa y la segunda empezada
+- Chapman o1 × o2 (primera pasada antes y después de la reanudación): 243,202 [241,659–244,745]; con la segunda pasada (o3: 13,212 únicos en los offsets 0–15,720 a las 00:48): o1 × o3 243,743, o2 × o3 243,611; Schnabel sobre 4 ocasiones 243,221. Cuentas: 7,274 [7,239–7,309], vistas 7,132 (98.0 %).
+- Unión vista 158,920 = 65.3 % del catálogo. π(`cv2.5`) = 107,119 / 243,202 = 0.440. La segunda pasada va a ≈ 330 páginas/h: a las 05:30 la cobertura acumulada rondará 77 %.
+- La tercera ocasión independiente coincide con o1 × o2: sin señal de heterogeneidad por ahora (Chao M_h no se aplica con ocasiones tan desiguales).
+- Evidencia: `exp-fusion-psf2/e6-captura-recaptura.md`.
+
+## H-346 · 2026-09-26 · [Experimentos] Inventario privado en la lista del tester: 606 de 24,791 entregables de `cv2.5` (2.4 %), 3 en el top-100 y 9 en el top-500
+- Réplica del anexo 05 §B: 2,425 clústeres con inventario privado, 12.0 % con ≥ 3 identidades frente a 5.2 %.
+- Entregables con inventario privado por tramo de `rank_v2`: 3/100, 9/500, 20/1,000, 141/5,000; mediana 1 usuario y 114 unidades. El orden actual no los favorece ni los castiga.
+- La exportación del tester lleva ahora `inventario_privado` (entradas, unidades, usuarios; clúster y representante), sin nombres: `docs/evidencia/tester/cv2.5-exp/`.
+- Evidencia: `exp-fusion-psf2/e7-inventario-privado-cv2.5.md`.
+
+## H-347 · 2026-09-26 · [Experimentos] En la cola `verif` (b04) la regla REJECT `LOW_SIGNAL` esconde duplicados de ganadores: 8 de los 13 positivos
+- Prueba externa de E1 con b04 (362 pares alrededor del top-100 de `cv2.5`, 13 positivos): 8 positivos caen en `LOW_SIGNAL` (visual 0.68–0.78, título MiniLM 0.72–0.93: el mismo producto con otra foto), 4 en `GRAY_VISUAL` y 1 en `VISUAL_TITLE`. `bands-v2vt + ps2` deja 9 de los 13 en REJECT; la fusión, 6. En las colas de b01–b03 la misma regla tenía 0/58 positivos.
+- Consecuencia: «VERIFIED» por reglas no descarta duplicados con foto distinta en los candidatos de cabeza; la cola `verif` (D-189) los encuentra. Coincide con H-350 del agente-verif (269 REJECT de «mismo título, otra foto» en la cabeza de `cv2.5`).
+- Evidencia: `exp-fusion-psf2/e1-fusion.md` §4.2.
 <!-- agente-skills: H-300 … H-309 (carpeta .claude/: skills, agentes y traspaso; rama docs/claude-skills). Evidencia: docs/evidencia/2026-09-25-claude-skills.md -->
 
 ## H-300 · 2026-09-25 · [Skills] La evidencia y los IDs del agente-scraper-profundo no llegaron a la bitácora de MSE

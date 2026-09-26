@@ -69,6 +69,10 @@ class Command(BaseCommand):
         parser.add_argument("--pair-scores-version", default=None,
                             help="pair_scores.model_version whose p_same is the q of a pending gray pair "
                                  f"(default {wconfig.WINNERS_V1['pair_scores_version']}; D-148)")
+        parser.add_argument("--q-logit-shift", type=float, default=None,
+                            help="recalibrate the p_same of pending gray pairs as q: sigmoid(logit(p) + shift) "
+                                 "(default 0 = stored p_same; +1.73 = ps2 recalibrated on the probability sample of "
+                                 "CLAUDE labels, D-190 (3) / E1)")
         parser.add_argument("--no-pair-scores", action="store_true",
                             help="q of every pending gray pair from its tier (wv2.2 behaviour)")
         parser.add_argument("--no-label-overlay", action="store_true",
@@ -102,6 +106,7 @@ class Command(BaseCommand):
                              error_model=opts["error_model"], lam=opts["lam"],
                              lfdr_max=opts["lfdr_max"], pair_scores_version=opts["pair_scores_version"],
                              use_pair_scores=False if opts["no_pair_scores"] else None,
+                             q_gray_logit_shift=opts["q_logit_shift"],
                              label_overlay=False if opts["no_label_overlay"] else None)
         if not 0.0 < cfg["pi"] <= 1.0:
             raise CommandError("--pi must be in (0, 1]")

@@ -179,6 +179,7 @@ py manage.py score_winners_v2 --build cv2.1                  # escribe winners_v
 py manage.py score_winners_v2 --build cv2.1 --alpha 0.10 --pi 1.0 --min-listings 1 --rebuild
 py manage.py score_winners_v2 --build cv2.1 --dry-run --json-out resumen.json
 #   --error-model {explicit,rho} --lam 0.05 --lfdr-max 1.0 --decisions-build cv2.1-nj --prior-source {auto,build,title_core}
+#   --q-logit-shift 1.73 (q recalibrada, §10.1)
 py scripts/winners_report.py --build cv2.1 --out docs/evidencia/2026-09-25-winners-v2.md     --compare-build cv2.1-nj --queue-out docs/evidencia/winners-v2/cola-juez-cv2.1.csv [--notes notas.md] [--no-pin]
 py -m pytest -q tests/test_winners_v2_stats.py tests/test_winners_v2_evidence.py tests/test_winners_v2_db.py
 ```
@@ -243,6 +244,17 @@ Limitaciones propias de esta sección:
    candidatos. Queda implícito en ρ, que no se re-estimó.
 3. **Re-puntuar un build viejo cambia sus números.** Si se re-puntúa `cv2.1` con wv2.3, sus pares grises también
    reciben `p_same`: 16,842 candidatos. Para reproducir wv2.2, usar `--no-pair-scores`.
+
+### 10.1 Recalibración de la `q` (`--q-logit-shift`, **propuesta** del agente-experimentos, D-312)
+
+`p_same` de `ps2` es subconfiado en la población de pares de hoy (H-243, H-332, H-342): en la muestra probabilística de
+etiquetas CLAUDE (colas `gray` + `random`, ponderadas por estrato) la tasa de positivos es 6.8 % y la `p` media de `ps2`,
+2.2 %. `score_winners_v2 --q-logit-shift s` usa como `q` de cada par gris pendiente `σ(logit(p_same) + s)` (antes de
+`q_gray_scale`); `s = +1.73` es el cambio de prior ajustado fuera de fold (ECE ponderado 0.046 → 0.009,
+[e1-recalibracion-q.md](evidencia/exp-fusion-psf2/e1-recalibracion-q.md)). El defecto es 0 (`wv2.3` sin cambios); el
+valor usado queda en `breakdown.params.q_gray_logit_shift`. Efecto medido en seco sobre `cv2.5` (versión ligera de E5,
+[e5-pi-qrecal-cv2.5-lite.md](evidencia/exp-fusion-psf2/e5-pi-qrecal-cv2.5-lite.md)): candidatos 51,298 → 40,533 y
+entregables 24,791 → 19,053 con π = 1; el top-100 entregable sigue entregable.
 
 ## 11. Identidades de proveedor (`sg-v1`, D-183 (4) → D-221)
 

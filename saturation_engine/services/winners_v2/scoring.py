@@ -933,6 +933,7 @@ def score_build(data: BuildData, cfg: Mapping | None = None, *, prior: st.Prior 
         "rho_visual": cfg["rho_visual"], "rho_text_only": cfg["rho_text_only"], "lam": round(lam_base, 6),
         "lam_forced": cfg["lam"] is not None, "intruder_rate": cfg["intruder_rate"],
         "q_gray_tiers": [round(q, 6) for q in q_tiers], "q_gray_fused_edges": edges,
+        "q_gray_logit_shift": float(cfg.get("q_gray_logit_shift", 0.0) or 0.0),
         "q_gray_tier_labels": gray_tier_labels(edges), "judge_sensitivity": cfg.get("judge_sensitivity"),
         "q_accept_unmerged": round(q_accept, 6), "q_judged_counts": q_counts,
         "q_judged_same": cfg["q_judged_same"],

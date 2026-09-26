@@ -1,0 +1,2174 @@
+{
+ "build": "cv2.5",
+ "started": "2026-09-26 00:49",
+ "table": [
+  {
+   "run": "refit:1.0",
+   "pi": 1.0,
+   "prior_r": 0.15978007916811685,
+   "prior_mu": 0.3041703511845485,
+   "prior_mean_S": 1.3041703511845486,
+   "p_low_k1_isolated": 0.9993997839994764,
+   "candidates": 40533,
+   "set_fdr": 0.028911844813653283,
+   "p_cutoff": 0.8000052028249608,
+   "deliverable": 19053,
+   "cand_kept": 40533,
+   "cand_lost": 10765,
+   "cand_new": 0,
+   "deliv_kept": 19053,
+   "deliv_lost": 5738,
+   "deliv_new": 0,
+   "top50": 40,
+   "top100": 90,
+   "top500": 434,
+   "pers_top100_still_deliv": 100,
+   "cand_k1": 39862,
+   "cand_k2": 671,
+   "cand_status": {
+    "VERIFIED": 21665,
+    "PENDING": 16953,
+    "UNVERIFIED": 1915
+   }
+  },
+  {
+   "run": "refit:0.86",
+   "pi": 0.86,
+   "prior_r": 0.15320974986383107,
+   "prior_mu": 0.3359174933913669,
+   "prior_mean_S": 1.335917493391367,
+   "p_low_k1_isolated": 0.9948173475193792,
+   "candidates": 39255,
+   "set_fdr": 0.037607296044706334,
+   "p_cutoff": 0.8000412676621159,
+   "deliverable": 18403,
+   "cand_kept": 39255,
+   "cand_lost": 12043,
+   "cand_new": 0,
+   "deliv_kept": 18403,
+   "deliv_lost": 6388,
+   "deliv_new": 0,
+   "top50": 31,
+   "top100": 81,
+   "top500": 406,
+   "pers_top100_still_deliv": 100,
+   "cand_k1": 38778,
+   "cand_k2": 477,
+   "cand_status": {
+    "VERIFIED": 21652,
+    "PENDING": 15688,
+    "UNVERIFIED": 1915
+   }
+  },
+  {
+   "run": "refit:0.75",
+   "pi": 0.75,
+   "prior_r": 0.1469926565135877,
+   "prior_mu": 0.3664430384873012,
+   "prior_mean_S": 1.3664430384873012,
+   "p_low_k1_isolated": 0.9867809185713713,
+   "candidates": 37648,
+   "set_fdr": 0.04453563543880945,
+   "p_cutoff": 0.8001133102830292,
+   "deliverable": 17517,
+   "cand_kept": 37648,
+   "cand_lost": 13650,
+   "cand_new": 0,
+   "deliv_kept": 17517,
+   "deliv_lost": 7274,
+   "deliv_new": 0,
+   "top50": 31,
+   "top100": 81,
+   "top500": 406,
+   "pers_top100_still_deliv": 100,
+   "cand_k1": 37648,
+   "cand_k2": 0,
+   "cand_status": {
+    "VERIFIED": 21174,
+    "PENDING": 14560,
+    "UNVERIFIED": 1914
+   }
+  },
+  {
+   "run": "refit:0.6",
+   "pi": 0.6,
+   "prior_r": 0.1364164150214177,
+   "prior_mu": 0.4195208223673648,
+   "prior_mean_S": 1.4195208223673648,
+   "p_low_k1_isolated": 0.9671730306347253,
+   "candidates": 35760,
+   "set_fdr": 0.06218054430954524,
+   "p_cutoff": 0.8000078918139991,
+   "deliverable": 16560,
+   "cand_kept": 35760,
+   "cand_lost": 15538,
+   "cand_new": 0,
+   "deliv_kept": 16560,
+   "deliv_lost": 8231,
+   "deliv_new": 0,
+   "top50": 34,
+   "top100": 84,
+   "top500": 420,
+   "pers_top100_still_deliv": 98,
+   "cand_k1": 35760,
+   "cand_k2": 0,
+   "cand_status": {
+    "VERIFIED": 21174,
+    "PENDING": 12672,
+    "UNVERIFIED": 1914
+   }
+  },
+  {
+   "run": "refit:0.44",
+   "pi": 0.44,
+   "prior_r": 0.12107532753925183,
+   "prior_mu": 0.4992744818058734,
+   "prior_mean_S": 1.4992744818058734,
+   "p_low_k1_isolated": 0.9305181928877746,
+   "candidates": 32797,
+   "set_fdr": 0.09220072297885624,
+   "p_cutoff": 0.8000118295402352,
+   "deliverable": 15063,
+   "cand_kept": 32797,
+   "cand_lost": 18501,
+   "cand_new": 0,
+   "deliv_kept": 15063,
+   "deliv_lost": 9728,
+   "deliv_new": 0,
+   "top50": 37,
+   "top100": 87,
+   "top500": 426,
+   "pers_top100_still_deliv": 96,
+   "cand_k1": 32797,
+   "cand_k2": 0,
+   "cand_status": {
+    "VERIFIED": 21135,
+    "PENDING": 9748,
+    "UNVERIFIED": 1914
+   }
+  }
+ ],
+ "reproduction": {
+  "max_abs_dp": 0.7152661058638108,
+  "p99_abs_dp": 0.6261783578882885,
+  "cand_equal": false,
+  "cand_sym_diff": 10765,
+  "deliv_sym_diff": 5738,
+  "rank_v2_equal": 24,
+  "n_deliv": 24791,
+  "rank_v2_abs_diff_median": 1612.0,
+  "rank_v2_abs_diff_p90": 4851.399999999998
+ },
+ "tops": {
+  "refit:0.86": [
+   {
+    "rank_v2": 1,
+    "cluster_id": 362252,
+    "title": "lipoblue boost",
+    "k": 1,
+    "status": "VERIFIED",
+    "p_low": 0.9948173475193792,
+    "persisted_rank_v2": 1,
+    "persisted_p_low": 0.9994
+   },
+   {
+    "rank_v2": 2,
+    "cluster_id": 366707,
+    "title": "reloj kairos dama pulso en acero",
+    "k": 1,
+    "status": "VERIFIED",
+    "p_low": 0.9948173475193792,
+    "persisted_rank_v2": 2,
+    "persisted_p_low": 0.9994
+   },
+   {
+    "rank_v2": 3,
+    "cluster_id": 368412,
+    "title": "reloj joefox bambu cuero estuch",
+    "k": 1,
+    "status": "VERIFIED",
+    "p_low": 0.9948173475193792,
+    "persisted_rank_v2": 3,
+    "persisted_p_low": 0.9994
+   },
+   {
+    "rank_v2": 4,
+    "cluster_id": 368770,
+    "title": "reloj reward metal cronografo",
+    "k": 1,
+    "status": "VERIFIED",
+    "p_low": 0.9948173475193792,
+    "persisted_rank_v2": 4,
+    "persisted_p_low": 0.9994
+   },
+   {
+    "rank_v2": 5,
+    "cluster_id": 369435,
+    "title": "1320g reloj joefox ana-dig metalico",
+    "k": 1,
+    "status": "VERIFIED",
+    "p_low": 0.9948173475193792,
+    "persisted_rank_v2": 5,
+    "persisted_p_low": 0.9994
+   },
+   {
+    "rank_v2": 6,
+    "cluster_id": 370590,
+    "title": "k5 reloj matrix + linterna y multiherram",
+    "k": 1,
+    "status": "VERIFIED",
+    "p_low": 0.9948173475193792,
+    "persisted_rank_v2": 6,
+    "persisted_p_low": 0.9994
+   },
+   {
+    "rank_v2": 7,
+    "cluster_id": 370766,
+    "title": "smarth g force",
+    "k": 1,
+    "status": "VERIFIED",
+    "p_low": 0.9948173475193792,
+    "persisted_rank_v2": 7,
+    "persisted_p_low": 0.9994
+   },
+   {
+    "rank_v2": 8,
+    "cluster_id": 378203,
+    "title": "2 combo reloj + perfume",
+    "k": 1,
+    "status": "VERIFIED",
+    "p_low": 0.9948173475193792,
+    "persisted_rank_v2": 8,
+    "persisted_p_low": 0.9994
+   },
+   {
+    "rank_v2": 9,
+    "cluster_id": 381959,
+    "title": "cepillo de dientes eléctrico sónico",
+    "k": 1,
+    "status": "VERIFIED",
+    "p_low": 0.9948173475193792,
+    "persisted_rank_v2": 9,
+    "persisted_p_low": 0.9994
+   },
+   {
+    "rank_v2": 10,
+    "cluster_id": 384341,
+    "title": "malumeta hoverboard 8.5 pulgadas",
+    "k": 1,
+    "status": "VERIFIED",
+    "p_low": 0.9948173475193792,
+    "persisted_rank_v2": 10,
+    "persisted_p_low": 0.9994
+   },
+   {
+    "rank_v2": 11,
+    "cluster_id": 391127,
+    "title": "combo shilajit electric original",
+    "k": 1,
+    "status": "VERIFIED",
+    "p_low": 0.9948173475193792,
+    "persisted_rank_v2": 11,
+    "persisted_p_low": 0.9994
+   },
+   {
+    "rank_v2": 12,
+    "cluster_id": 391816,
+    "title": "semi gaban formal grecia",
+    "k": 1,
+    "status": "VERIFIED",
+    "p_low": 0.9948173475193792,
+    "persisted_rank_v2": 12,
+    "persisted_p_low": 0.9994
+   },
+   {
+    "rank_v2": 13,
+    "cluster_id": 400766,
+    "title": "reposabrazos ajustable giratorio 360",
+    "k": 1,
+    "status": "VERIFIED",
+    "p_low": 0.9948173475193792,
+    "persisted_rank_v2": 13,
+    "persisted_p_low": 0.9994
+   },
+   {
+    "rank_v2": 14,
+    "cluster_id": 403644,
+    "title": "calzado enfermería fit 030",
+    "k": 1,
+    "status": "VERIFIED",
+    "p_low": 0.9948173475193792,
+    "persisted_rank_v2": 14,
+    "persisted_p_low": 0.9994
+   },
+   {
+    "rank_v2": 15,
+    "cluster_id": 405664,
+    "title": "combo reloj casio edifice + perfume gold",
+    "k": 1,
+    "status": "VERIFIED",
+    "p_low": 0.9948173475193792,
+    "persisted_rank_v2": 15,
+    "persisted_p_low": 0.9994
+   },
+   {
+    "rank_v2": 16,
+    "cluster_id": 408152,
+    "title": "silla de comedor gongga tapizada",
+    "k": 1,
+    "status": "VERIFIED",
+    "p_low": 0.9948173475193792,
+    "persisted_rank_v2": 16,
+    "persisted_p_low": 0.9994
+   },
+   {
+    "rank_v2": 17,
+    "cluster_id": 361148,
+    "title": "smart watch serie 6 w 26 plus 2022",
+    "k": 1,
+    "status": "VERIFIED",
+    "p_low": 0.9948173475193792,
+    "persisted_rank_v2": 36,
+    "persisted_p_low": 0.9994
+   },
+   {
+    "rank_v2": 18,
+    "cluster_id": 361288,
+    "title": "marcadores vinilo x9 punta plana",
+    "k": 1,
+    "status": "VERIFIED",
+    "p_low": 0.9948173475193792,
+    "persisted_rank_v2": 37,
+    "persisted_p_low": 0.9994
+   },
+   {
+    "rank_v2": 19,
+    "cluster_id": 361425,
+    "title": "chaqueta en cuero tex m20 para hombre",
+    "k": 1,
+    "status": "VERIFIED",
+    "p_low": 0.9948173475193792,
+    "persisted_rank_v2": 38,
+    "persisted_p_low": 0.9994
+   },
+   {
+    "rank_v2": 20,
+    "cluster_id": 361432,
+    "title": "chaqueta cazadora en gamuza para hombre",
+    "k": 1,
+    "status": "VERIFIED",
+    "p_low": 0.9948173475193792,
+    "persisted_rank_v2": 39,
+    "persisted_p_low": 0.9994
+   },
+   {
+    "rank_v2": 21,
+    "cluster_id": 365307,
+    "title": "kit mascotas-neceser canino",
+    "k": 1,
+    "status": "VERIFIED",
+    "p_low": 0.9948173475193792,
+    "persisted_rank_v2": 40,
+    "persisted_p_low": 0.9994
+   },
+   {
+    "rank_v2": 22,
+    "cluster_id": 371146,
+    "title": "camion montable truck andadera",
+    "k": 1,
+    "status": "VERIFIED",
+    "p_low": 0.9948173475193792,
+    "persisted_rank_v2": 41,
+    "persisted_p_low": 0.9994
+   },
+   {
+    "rank_v2": 23,
+    "cluster_id": 371741,
+    "title": "tenis puma",
+    "k": 1,
+    "status": "VERIFIED",
+    "p_low": 0.9948173475193792,
+    "persisted_rank_v2": 42,
+    "persisted_p_low": 0.9994
+   },
+   {
+    "rank_v2": 24,
+    "cluster_id": 373243,
+    "title": "camas para perro y gato anti-estres m",
+    "k": 1,
+    "status": "VERIFIED",
+    "p_low": 0.9948173475193792,
+    "persisted_rank_v2": 43,
+    "persisted_p_low": 0.9994
+   },
+   {
+    "rank_v2": 25,
+    "cluster_id": 373884,
+    "title": "bolso bandolero + i8 ultrabig2.0",
+    "k": 1,
+    "status": "VERIFIED",
+    "p_low": 0.9948173475193792,
+    "persisted_rank_v2": 44,
+    "persisted_p_low": 0.9994
+   },
+   {
+    "rank_v2": 26,
+    "cluster_id": 375769,
+    "title": "combo gomas te matcha 3 unds",
+    "k": 1,
+    "status": "VERIFIED",
+    "p_low": 0.9948173475193792,
+    "persisted_rank_v2": 45,
+    "persisted_p_low": 0.9994
+   },
+   {
+    "rank_v2": 27,
+    "cluster_id": 375913,
+    "title": "peluche gato lucyfer",
+    "k": 1,
+    "status": "VERIFIED",
+    "p_low": 0.9948173475193792,
+    "persisted_rank_v2": 46,
+    "persisted_p_low": 0.9994
+   },
+   {
+    "rank_v2": 28,
+    "cluster_id": 376169,
+    "title": "homepod mini",
+    "k": 1,
+    "status": "VERIFIED",
+    "p_low": 0.9948173475193792,
+    "persisted_rank_v2": 47,
+    "persisted_p_low": 0.9994
+   },
+   {
+    "rank_v2": 29,
+    "cluster_id": 376903,
+    "title": "sagrada familia l 08",
+    "k": 1,
+    "status": "VERIFIED",
+    "p_low": 0.9948173475193792,
+    "persisted_rank_v2": 48,
+    "persisted_p_low": 0.9994
+   },
+   {
+    "rank_v2": 30,
+    "cluster_id": 376966,
+    "title": "lienzos modernos 04",
+    "k": 1,
+    "status": "VERIFIED",
+    "p_low": 0.9948173475193792,
+    "persisted_rank_v2": 49,
+    "persisted_p_low": 0.9994
+   },
+   {
+    "rank_v2": 31,
+    "cluster_id": 377404,
+    "title": "combo ke-ma capsulas + drenador",
+    "k": 1,
+    "status": "VERIFIED",
+    "p_low": 0.9948173475193792,
+    "persisted_rank_v2": 50,
+    "persisted_p_low": 0.9994
+   },
+   {
+    "rank_v2": 32,
+    "cluster_id": 377478,
+    "title": "combo centro educativo",
+    "k": 1,
+    "status": "VERIFIED",
+    "p_low": 0.9948173475193792,
+    "persisted_rank_v2": 51,
+    "persisted_p_low": 0.9994
+   },
+   {
+    "rank_v2": 33,
+    "cluster_id": 378545,
+    "title": "pulidor sml inalámbrico m7",
+    "k": 1,
+    "status": "VERIFIED",
+    "p_low": 0.9948173475193792,
+    "persisted_rank_v2": 52,
+    "persisted_p_low": 0.9994
+   },
+   {
+    "rank_v2": 34,
+    "cluster_id": 378604,
+    "title": "combo cariñosito + carpa camping",
+    "k": 1,
+    "status": "VERIFIED",
+    "p_low": 0.9948173475193792,
+    "persisted_rank_v2": 53,
+    "persisted_p_low": 0.9994
+   },
+   {
+    "rank_v2": 35,
+    "cluster_id": 380027,
+    "title": "bus del deportivo cali",
+    "k": 1,
+    "status": "VERIFIED",
+    "p_low": 0.9948173475193792,
+    "persisted_rank_v2": 54,
+    "persisted_p_low": 0.9994
+   },
+   {
+    "rank_v2": 36,
+    "cluster_id": 380275,
+    "title": "bus nacional vamos todos juntos",
+    "k": 1,
+    "status": "VERIFIED",
+    "p_low": 0.9948173475193792,
+    "persisted_rank_v2": 55,
+    "persisted_p_low": 0.9994
+   },
+   {
+    "rank_v2": 37,
+    "cluster_id": 380475,
+    "title": "bus cali estrellas",
+    "k": 1,
+    "status": "VERIFIED",
+    "p_low": 0.9948173475193792,
+    "persisted_rank_v2": 56,
+    "persisted_p_low": 0.9994
+   },
+   {
+    "rank_v2": 38,
+    "cluster_id": 380639,
+    "title": "bus nacional verede-blanco",
+    "k": 1,
+    "status": "VERIFIED",
+    "p_low": 0.9948173475193792,
+    "persisted_rank_v2": 57,
+    "persisted_p_low": 0.9994
+   },
+   {
+    "rank_v2": 39,
+    "cluster_id": 380699,
+    "title": "bus junior tiburon caricatura",
+    "k": 1,
+    "status": "VERIFIED",
+    "p_low": 0.9948173475193792,
+    "persisted_rank_v2": 58,
+    "persisted_p_low": 0.9994
+   },
+   {
+    "rank_v2": 40,
+    "cluster_id": 381313,
+    "title": "ropon ovejero piel durazno unicolor ca",
+    "k": 1,
+    "status": "VERIFIED",
+    "p_low": 0.9948173475193792,
+    "persisted_rank_v2": 59,
+    "persisted_p_low": 0.9994
+   },
+   {
+    "rank_v2": 41,
+    "cluster_id": 382342,
+    "title": "bus cootranshuila un piso",
+    "k": 1,
+    "status": "VERIFIED",
+    "p_low": 0.9948173475193792,
+    "persisted_rank_v2": 60,
+    "persisted_p_low": 0.9994
+   },
+   {
+    "rank_v2": 42,
+    "cluster_id": 382876,
+    "title": "combo 3 lady g force + estuche original",
+    "k": 1,
+    "status": "VERIFIED",
+    "p_low": 0.9948173475193792,
+    "persisted_rank_v2": 61,
+    "persisted_p_low": 0.9994
+   },
+   {
+    "rank_v2": 43,
+    "cluster_id": 384083,
+    "title": "kit masajeador + crema depilatoria cara",
+    "k": 1,
+    "status": "VERIFIED",
+    "p_low": 0.9948173475193792,
+    "persisted_rank_v2": 62,
+    "persisted_p_low": 0.9994
+   },
+   {
+    "rank_v2": 44,
+    "cluster_id": 384512,
+    "title": "combo de halloween",
+    "k": 1,
+    "status": "VERIFIED",
+    "p_low": 0.9948173475193792,
+    "persisted_rank_v2": 63,
+    "persisted_p_low": 0.9994
+   },
+   {
+    "rank_v2": 45,
+    "cluster_id": 385270,
+    "title": "combo rasurador dama + limpiador facial",
+    "k": 1,
+    "status": "VERIFIED",
+    "p_low": 0.9948173475193792,
+    "persisted_rank_v2": 64,
+    "persisted_p_low": 0.9994
+   },
+   {
+    "rank_v2": 46,
+    "cluster_id": 386495,
+    "title": "maleta con pantalla smart led",
+    "k": 1,
+    "status": "VERIFIED",
+    "p_low": 0.9948173475193792,
+    "persisted_rank_v2": 65,
+    "persisted_p_low": 0.9994
+   },
+   {
+    "rank_v2": 47,
+    "cluster_id": 387372,
+    "title": "combo tableta dino + organeta teclado",
+    "k": 1,
+    "status": "VERIFIED",
+    "p_low": 0.9948173475193792,
+    "persisted_rank_v2": 66,
+    "persisted_p_low": 0.9994
+   },
+   {
+    "rank_v2": 48,
+    "cluster_id": 387592,
+    "title": "reloj joefox cuatro en uno",
+    "k": 1,
+    "status": "VERIFIED",
+    "p_low": 0.9948173475193792,
+    "persisted_rank_v2": 67,
+    "persisted_p_low": 0.9994
+   },
+   {
+    "rank_v2": 49,
+    "cluster_id": 388137,
+    "title": "seis estrellas enojadas",
+    "k": 1,
+    "status": "VERIFIED",
+    "p_low": 0.9948173475193792,
+    "persisted_rank_v2": 68,
+    "persisted_p_low": 0.9994
+   },
+   {
+    "rank_v2": 50,
+    "cluster_id": 388331,
+    "title": "cartera dama corcho",
+    "k": 1,
+    "status": "VERIFIED",
+    "p_low": 0.9948173475193792,
+    "persisted_rank_v2": 69,
+    "persisted_p_low": 0.9994
+   }
+  ],
+  "refit:0.75": [
+   {
+    "rank_v2": 1,
+    "cluster_id": 362252,
+    "title": "lipoblue boost",
+    "k": 1,
+    "status": "VERIFIED",
+    "p_low": 0.9867809185713713,
+    "persisted_rank_v2": 1,
+    "persisted_p_low": 0.9994
+   },
+   {
+    "rank_v2": 2,
+    "cluster_id": 366707,
+    "title": "reloj kairos dama pulso en acero",
+    "k": 1,
+    "status": "VERIFIED",
+    "p_low": 0.9867809185713713,
+    "persisted_rank_v2": 2,
+    "persisted_p_low": 0.9994
+   },
+   {
+    "rank_v2": 3,
+    "cluster_id": 368412,
+    "title": "reloj joefox bambu cuero estuch",
+    "k": 1,
+    "status": "VERIFIED",
+    "p_low": 0.9867809185713713,
+    "persisted_rank_v2": 3,
+    "persisted_p_low": 0.9994
+   },
+   {
+    "rank_v2": 4,
+    "cluster_id": 368770,
+    "title": "reloj reward metal cronografo",
+    "k": 1,
+    "status": "VERIFIED",
+    "p_low": 0.9867809185713713,
+    "persisted_rank_v2": 4,
+    "persisted_p_low": 0.9994
+   },
+   {
+    "rank_v2": 5,
+    "cluster_id": 369435,
+    "title": "1320g reloj joefox ana-dig metalico",
+    "k": 1,
+    "status": "VERIFIED",
+    "p_low": 0.9867809185713713,
+    "persisted_rank_v2": 5,
+    "persisted_p_low": 0.9994
+   },
+   {
+    "rank_v2": 6,
+    "cluster_id": 370590,
+    "title": "k5 reloj matrix + linterna y multiherram",
+    "k": 1,
+    "status": "VERIFIED",
+    "p_low": 0.9867809185713713,
+    "persisted_rank_v2": 6,
+    "persisted_p_low": 0.9994
+   },
+   {
+    "rank_v2": 7,
+    "cluster_id": 370766,
+    "title": "smarth g force",
+    "k": 1,
+    "status": "VERIFIED",
+    "p_low": 0.9867809185713713,
+    "persisted_rank_v2": 7,
+    "persisted_p_low": 0.9994
+   },
+   {
+    "rank_v2": 8,
+    "cluster_id": 378203,
+    "title": "2 combo reloj + perfume",
+    "k": 1,
+    "status": "VERIFIED",
+    "p_low": 0.9867809185713713,
+    "persisted_rank_v2": 8,
+    "persisted_p_low": 0.9994
+   },
+   {
+    "rank_v2": 9,
+    "cluster_id": 381959,
+    "title": "cepillo de dientes eléctrico sónico",
+    "k": 1,
+    "status": "VERIFIED",
+    "p_low": 0.9867809185713713,
+    "persisted_rank_v2": 9,
+    "persisted_p_low": 0.9994
+   },
+   {
+    "rank_v2": 10,
+    "cluster_id": 384341,
+    "title": "malumeta hoverboard 8.5 pulgadas",
+    "k": 1,
+    "status": "VERIFIED",
+    "p_low": 0.9867809185713713,
+    "persisted_rank_v2": 10,
+    "persisted_p_low": 0.9994
+   },
+   {
+    "rank_v2": 11,
+    "cluster_id": 391127,
+    "title": "combo shilajit electric original",
+    "k": 1,
+    "status": "VERIFIED",
+    "p_low": 0.9867809185713713,
+    "persisted_rank_v2": 11,
+    "persisted_p_low": 0.9994
+   },
+   {
+    "rank_v2": 12,
+    "cluster_id": 391816,
+    "title": "semi gaban formal grecia",
+    "k": 1,
+    "status": "VERIFIED",
+    "p_low": 0.9867809185713713,
+    "persisted_rank_v2": 12,
+    "persisted_p_low": 0.9994
+   },
+   {
+    "rank_v2": 13,
+    "cluster_id": 400766,
+    "title": "reposabrazos ajustable giratorio 360",
+    "k": 1,
+    "status": "VERIFIED",
+    "p_low": 0.9867809185713713,
+    "persisted_rank_v2": 13,
+    "persisted_p_low": 0.9994
+   },
+   {
+    "rank_v2": 14,
+    "cluster_id": 403644,
+    "title": "calzado enfermería fit 030",
+    "k": 1,
+    "status": "VERIFIED",
+    "p_low": 0.9867809185713713,
+    "persisted_rank_v2": 14,
+    "persisted_p_low": 0.9994
+   },
+   {
+    "rank_v2": 15,
+    "cluster_id": 405664,
+    "title": "combo reloj casio edifice + perfume gold",
+    "k": 1,
+    "status": "VERIFIED",
+    "p_low": 0.9867809185713713,
+    "persisted_rank_v2": 15,
+    "persisted_p_low": 0.9994
+   },
+   {
+    "rank_v2": 16,
+    "cluster_id": 408152,
+    "title": "silla de comedor gongga tapizada",
+    "k": 1,
+    "status": "VERIFIED",
+    "p_low": 0.9867809185713713,
+    "persisted_rank_v2": 16,
+    "persisted_p_low": 0.9994
+   },
+   {
+    "rank_v2": 17,
+    "cluster_id": 361148,
+    "title": "smart watch serie 6 w 26 plus 2022",
+    "k": 1,
+    "status": "VERIFIED",
+    "p_low": 0.9867809185713713,
+    "persisted_rank_v2": 36,
+    "persisted_p_low": 0.9994
+   },
+   {
+    "rank_v2": 18,
+    "cluster_id": 361288,
+    "title": "marcadores vinilo x9 punta plana",
+    "k": 1,
+    "status": "VERIFIED",
+    "p_low": 0.9867809185713713,
+    "persisted_rank_v2": 37,
+    "persisted_p_low": 0.9994
+   },
+   {
+    "rank_v2": 19,
+    "cluster_id": 361425,
+    "title": "chaqueta en cuero tex m20 para hombre",
+    "k": 1,
+    "status": "VERIFIED",
+    "p_low": 0.9867809185713713,
+    "persisted_rank_v2": 38,
+    "persisted_p_low": 0.9994
+   },
+   {
+    "rank_v2": 20,
+    "cluster_id": 361432,
+    "title": "chaqueta cazadora en gamuza para hombre",
+    "k": 1,
+    "status": "VERIFIED",
+    "p_low": 0.9867809185713713,
+    "persisted_rank_v2": 39,
+    "persisted_p_low": 0.9994
+   },
+   {
+    "rank_v2": 21,
+    "cluster_id": 365307,
+    "title": "kit mascotas-neceser canino",
+    "k": 1,
+    "status": "VERIFIED",
+    "p_low": 0.9867809185713713,
+    "persisted_rank_v2": 40,
+    "persisted_p_low": 0.9994
+   },
+   {
+    "rank_v2": 22,
+    "cluster_id": 371146,
+    "title": "camion montable truck andadera",
+    "k": 1,
+    "status": "VERIFIED",
+    "p_low": 0.9867809185713713,
+    "persisted_rank_v2": 41,
+    "persisted_p_low": 0.9994
+   },
+   {
+    "rank_v2": 23,
+    "cluster_id": 371741,
+    "title": "tenis puma",
+    "k": 1,
+    "status": "VERIFIED",
+    "p_low": 0.9867809185713713,
+    "persisted_rank_v2": 42,
+    "persisted_p_low": 0.9994
+   },
+   {
+    "rank_v2": 24,
+    "cluster_id": 373243,
+    "title": "camas para perro y gato anti-estres m",
+    "k": 1,
+    "status": "VERIFIED",
+    "p_low": 0.9867809185713713,
+    "persisted_rank_v2": 43,
+    "persisted_p_low": 0.9994
+   },
+   {
+    "rank_v2": 25,
+    "cluster_id": 373884,
+    "title": "bolso bandolero + i8 ultrabig2.0",
+    "k": 1,
+    "status": "VERIFIED",
+    "p_low": 0.9867809185713713,
+    "persisted_rank_v2": 44,
+    "persisted_p_low": 0.9994
+   },
+   {
+    "rank_v2": 26,
+    "cluster_id": 375769,
+    "title": "combo gomas te matcha 3 unds",
+    "k": 1,
+    "status": "VERIFIED",
+    "p_low": 0.9867809185713713,
+    "persisted_rank_v2": 45,
+    "persisted_p_low": 0.9994
+   },
+   {
+    "rank_v2": 27,
+    "cluster_id": 375913,
+    "title": "peluche gato lucyfer",
+    "k": 1,
+    "status": "VERIFIED",
+    "p_low": 0.9867809185713713,
+    "persisted_rank_v2": 46,
+    "persisted_p_low": 0.9994
+   },
+   {
+    "rank_v2": 28,
+    "cluster_id": 376169,
+    "title": "homepod mini",
+    "k": 1,
+    "status": "VERIFIED",
+    "p_low": 0.9867809185713713,
+    "persisted_rank_v2": 47,
+    "persisted_p_low": 0.9994
+   },
+   {
+    "rank_v2": 29,
+    "cluster_id": 376903,
+    "title": "sagrada familia l 08",
+    "k": 1,
+    "status": "VERIFIED",
+    "p_low": 0.9867809185713713,
+    "persisted_rank_v2": 48,
+    "persisted_p_low": 0.9994
+   },
+   {
+    "rank_v2": 30,
+    "cluster_id": 376966,
+    "title": "lienzos modernos 04",
+    "k": 1,
+    "status": "VERIFIED",
+    "p_low": 0.9867809185713713,
+    "persisted_rank_v2": 49,
+    "persisted_p_low": 0.9994
+   },
+   {
+    "rank_v2": 31,
+    "cluster_id": 377404,
+    "title": "combo ke-ma capsulas + drenador",
+    "k": 1,
+    "status": "VERIFIED",
+    "p_low": 0.9867809185713713,
+    "persisted_rank_v2": 50,
+    "persisted_p_low": 0.9994
+   },
+   {
+    "rank_v2": 32,
+    "cluster_id": 377478,
+    "title": "combo centro educativo",
+    "k": 1,
+    "status": "VERIFIED",
+    "p_low": 0.9867809185713713,
+    "persisted_rank_v2": 51,
+    "persisted_p_low": 0.9994
+   },
+   {
+    "rank_v2": 33,
+    "cluster_id": 378545,
+    "title": "pulidor sml inalámbrico m7",
+    "k": 1,
+    "status": "VERIFIED",
+    "p_low": 0.9867809185713713,
+    "persisted_rank_v2": 52,
+    "persisted_p_low": 0.9994
+   },
+   {
+    "rank_v2": 34,
+    "cluster_id": 378604,
+    "title": "combo cariñosito + carpa camping",
+    "k": 1,
+    "status": "VERIFIED",
+    "p_low": 0.9867809185713713,
+    "persisted_rank_v2": 53,
+    "persisted_p_low": 0.9994
+   },
+   {
+    "rank_v2": 35,
+    "cluster_id": 380027,
+    "title": "bus del deportivo cali",
+    "k": 1,
+    "status": "VERIFIED",
+    "p_low": 0.9867809185713713,
+    "persisted_rank_v2": 54,
+    "persisted_p_low": 0.9994
+   },
+   {
+    "rank_v2": 36,
+    "cluster_id": 380275,
+    "title": "bus nacional vamos todos juntos",
+    "k": 1,
+    "status": "VERIFIED",
+    "p_low": 0.9867809185713713,
+    "persisted_rank_v2": 55,
+    "persisted_p_low": 0.9994
+   },
+   {
+    "rank_v2": 37,
+    "cluster_id": 380475,
+    "title": "bus cali estrellas",
+    "k": 1,
+    "status": "VERIFIED",
+    "p_low": 0.9867809185713713,
+    "persisted_rank_v2": 56,
+    "persisted_p_low": 0.9994
+   },
+   {
+    "rank_v2": 38,
+    "cluster_id": 380639,
+    "title": "bus nacional verede-blanco",
+    "k": 1,
+    "status": "VERIFIED",
+    "p_low": 0.9867809185713713,
+    "persisted_rank_v2": 57,
+    "persisted_p_low": 0.9994
+   },
+   {
+    "rank_v2": 39,
+    "cluster_id": 380699,
+    "title": "bus junior tiburon caricatura",
+    "k": 1,
+    "status": "VERIFIED",
+    "p_low": 0.9867809185713713,
+    "persisted_rank_v2": 58,
+    "persisted_p_low": 0.9994
+   },
+   {
+    "rank_v2": 40,
+    "cluster_id": 381313,
+    "title": "ropon ovejero piel durazno unicolor ca",
+    "k": 1,
+    "status": "VERIFIED",
+    "p_low": 0.9867809185713713,
+    "persisted_rank_v2": 59,
+    "persisted_p_low": 0.9994
+   },
+   {
+    "rank_v2": 41,
+    "cluster_id": 382342,
+    "title": "bus cootranshuila un piso",
+    "k": 1,
+    "status": "VERIFIED",
+    "p_low": 0.9867809185713713,
+    "persisted_rank_v2": 60,
+    "persisted_p_low": 0.9994
+   },
+   {
+    "rank_v2": 42,
+    "cluster_id": 382876,
+    "title": "combo 3 lady g force + estuche original",
+    "k": 1,
+    "status": "VERIFIED",
+    "p_low": 0.9867809185713713,
+    "persisted_rank_v2": 61,
+    "persisted_p_low": 0.9994
+   },
+   {
+    "rank_v2": 43,
+    "cluster_id": 384083,
+    "title": "kit masajeador + crema depilatoria cara",
+    "k": 1,
+    "status": "VERIFIED",
+    "p_low": 0.9867809185713713,
+    "persisted_rank_v2": 62,
+    "persisted_p_low": 0.9994
+   },
+   {
+    "rank_v2": 44,
+    "cluster_id": 384512,
+    "title": "combo de halloween",
+    "k": 1,
+    "status": "VERIFIED",
+    "p_low": 0.9867809185713713,
+    "persisted_rank_v2": 63,
+    "persisted_p_low": 0.9994
+   },
+   {
+    "rank_v2": 45,
+    "cluster_id": 385270,
+    "title": "combo rasurador dama + limpiador facial",
+    "k": 1,
+    "status": "VERIFIED",
+    "p_low": 0.9867809185713713,
+    "persisted_rank_v2": 64,
+    "persisted_p_low": 0.9994
+   },
+   {
+    "rank_v2": 46,
+    "cluster_id": 386495,
+    "title": "maleta con pantalla smart led",
+    "k": 1,
+    "status": "VERIFIED",
+    "p_low": 0.9867809185713713,
+    "persisted_rank_v2": 65,
+    "persisted_p_low": 0.9994
+   },
+   {
+    "rank_v2": 47,
+    "cluster_id": 387372,
+    "title": "combo tableta dino + organeta teclado",
+    "k": 1,
+    "status": "VERIFIED",
+    "p_low": 0.9867809185713713,
+    "persisted_rank_v2": 66,
+    "persisted_p_low": 0.9994
+   },
+   {
+    "rank_v2": 48,
+    "cluster_id": 387592,
+    "title": "reloj joefox cuatro en uno",
+    "k": 1,
+    "status": "VERIFIED",
+    "p_low": 0.9867809185713713,
+    "persisted_rank_v2": 67,
+    "persisted_p_low": 0.9994
+   },
+   {
+    "rank_v2": 49,
+    "cluster_id": 388137,
+    "title": "seis estrellas enojadas",
+    "k": 1,
+    "status": "VERIFIED",
+    "p_low": 0.9867809185713713,
+    "persisted_rank_v2": 68,
+    "persisted_p_low": 0.9994
+   },
+   {
+    "rank_v2": 50,
+    "cluster_id": 388331,
+    "title": "cartera dama corcho",
+    "k": 1,
+    "status": "VERIFIED",
+    "p_low": 0.9867809185713713,
+    "persisted_rank_v2": 69,
+    "persisted_p_low": 0.9994
+   }
+  ],
+  "refit:0.6": [
+   {
+    "rank_v2": 1,
+    "cluster_id": 362252,
+    "title": "lipoblue boost",
+    "k": 1,
+    "status": "VERIFIED",
+    "p_low": 0.9671730306347253,
+    "persisted_rank_v2": 1,
+    "persisted_p_low": 0.9994
+   },
+   {
+    "rank_v2": 2,
+    "cluster_id": 366707,
+    "title": "reloj kairos dama pulso en acero",
+    "k": 1,
+    "status": "VERIFIED",
+    "p_low": 0.9671730306347253,
+    "persisted_rank_v2": 2,
+    "persisted_p_low": 0.9994
+   },
+   {
+    "rank_v2": 3,
+    "cluster_id": 368412,
+    "title": "reloj joefox bambu cuero estuch",
+    "k": 1,
+    "status": "VERIFIED",
+    "p_low": 0.9671730306347253,
+    "persisted_rank_v2": 3,
+    "persisted_p_low": 0.9994
+   },
+   {
+    "rank_v2": 4,
+    "cluster_id": 368770,
+    "title": "reloj reward metal cronografo",
+    "k": 1,
+    "status": "VERIFIED",
+    "p_low": 0.9671730306347253,
+    "persisted_rank_v2": 4,
+    "persisted_p_low": 0.9994
+   },
+   {
+    "rank_v2": 5,
+    "cluster_id": 369435,
+    "title": "1320g reloj joefox ana-dig metalico",
+    "k": 1,
+    "status": "VERIFIED",
+    "p_low": 0.9671730306347253,
+    "persisted_rank_v2": 5,
+    "persisted_p_low": 0.9994
+   },
+   {
+    "rank_v2": 6,
+    "cluster_id": 370590,
+    "title": "k5 reloj matrix + linterna y multiherram",
+    "k": 1,
+    "status": "VERIFIED",
+    "p_low": 0.9671730306347253,
+    "persisted_rank_v2": 6,
+    "persisted_p_low": 0.9994
+   },
+   {
+    "rank_v2": 7,
+    "cluster_id": 370766,
+    "title": "smarth g force",
+    "k": 1,
+    "status": "VERIFIED",
+    "p_low": 0.9671730306347253,
+    "persisted_rank_v2": 7,
+    "persisted_p_low": 0.9994
+   },
+   {
+    "rank_v2": 8,
+    "cluster_id": 378203,
+    "title": "2 combo reloj + perfume",
+    "k": 1,
+    "status": "VERIFIED",
+    "p_low": 0.9671730306347253,
+    "persisted_rank_v2": 8,
+    "persisted_p_low": 0.9994
+   },
+   {
+    "rank_v2": 9,
+    "cluster_id": 381959,
+    "title": "cepillo de dientes eléctrico sónico",
+    "k": 1,
+    "status": "VERIFIED",
+    "p_low": 0.9671730306347253,
+    "persisted_rank_v2": 9,
+    "persisted_p_low": 0.9994
+   },
+   {
+    "rank_v2": 10,
+    "cluster_id": 384341,
+    "title": "malumeta hoverboard 8.5 pulgadas",
+    "k": 1,
+    "status": "VERIFIED",
+    "p_low": 0.9671730306347253,
+    "persisted_rank_v2": 10,
+    "persisted_p_low": 0.9994
+   },
+   {
+    "rank_v2": 11,
+    "cluster_id": 391127,
+    "title": "combo shilajit electric original",
+    "k": 1,
+    "status": "VERIFIED",
+    "p_low": 0.9671730306347253,
+    "persisted_rank_v2": 11,
+    "persisted_p_low": 0.9994
+   },
+   {
+    "rank_v2": 12,
+    "cluster_id": 391816,
+    "title": "semi gaban formal grecia",
+    "k": 1,
+    "status": "VERIFIED",
+    "p_low": 0.9671730306347253,
+    "persisted_rank_v2": 12,
+    "persisted_p_low": 0.9994
+   },
+   {
+    "rank_v2": 13,
+    "cluster_id": 400766,
+    "title": "reposabrazos ajustable giratorio 360",
+    "k": 1,
+    "status": "VERIFIED",
+    "p_low": 0.9671730306347253,
+    "persisted_rank_v2": 13,
+    "persisted_p_low": 0.9994
+   },
+   {
+    "rank_v2": 14,
+    "cluster_id": 403644,
+    "title": "calzado enfermería fit 030",
+    "k": 1,
+    "status": "VERIFIED",
+    "p_low": 0.9671730306347253,
+    "persisted_rank_v2": 14,
+    "persisted_p_low": 0.9994
+   },
+   {
+    "rank_v2": 15,
+    "cluster_id": 405664,
+    "title": "combo reloj casio edifice + perfume gold",
+    "k": 1,
+    "status": "VERIFIED",
+    "p_low": 0.9671730306347253,
+    "persisted_rank_v2": 15,
+    "persisted_p_low": 0.9994
+   },
+   {
+    "rank_v2": 16,
+    "cluster_id": 408152,
+    "title": "silla de comedor gongga tapizada",
+    "k": 1,
+    "status": "VERIFIED",
+    "p_low": 0.9671730306347253,
+    "persisted_rank_v2": 16,
+    "persisted_p_low": 0.9994
+   },
+   {
+    "rank_v2": 17,
+    "cluster_id": 376215,
+    "title": "tenis running zoomx vaporfly next 3",
+    "k": 1,
+    "status": "PENDING",
+    "p_low": 0.9557585363811519,
+    "persisted_rank_v2": 17,
+    "persisted_p_low": 0.99901
+   },
+   {
+    "rank_v2": 18,
+    "cluster_id": 368400,
+    "title": "reloj joefox rin giratorio",
+    "k": 1,
+    "status": "PENDING",
+    "p_low": 0.9537807083653645,
+    "persisted_rank_v2": 18,
+    "persisted_p_low": 0.998943
+   },
+   {
+    "rank_v2": 19,
+    "cluster_id": 399802,
+    "title": "cubrelecho unifaz",
+    "k": 1,
+    "status": "PENDING",
+    "p_low": 0.9537807083653645,
+    "persisted_rank_v2": 19,
+    "persisted_p_low": 0.998943
+   },
+   {
+    "rank_v2": 20,
+    "cluster_id": 361148,
+    "title": "smart watch serie 6 w 26 plus 2022",
+    "k": 1,
+    "status": "VERIFIED",
+    "p_low": 0.9671730306347253,
+    "persisted_rank_v2": 36,
+    "persisted_p_low": 0.9994
+   },
+   {
+    "rank_v2": 21,
+    "cluster_id": 361288,
+    "title": "marcadores vinilo x9 punta plana",
+    "k": 1,
+    "status": "VERIFIED",
+    "p_low": 0.9671730306347253,
+    "persisted_rank_v2": 37,
+    "persisted_p_low": 0.9994
+   },
+   {
+    "rank_v2": 22,
+    "cluster_id": 361425,
+    "title": "chaqueta en cuero tex m20 para hombre",
+    "k": 1,
+    "status": "VERIFIED",
+    "p_low": 0.9671730306347253,
+    "persisted_rank_v2": 38,
+    "persisted_p_low": 0.9994
+   },
+   {
+    "rank_v2": 23,
+    "cluster_id": 361432,
+    "title": "chaqueta cazadora en gamuza para hombre",
+    "k": 1,
+    "status": "VERIFIED",
+    "p_low": 0.9671730306347253,
+    "persisted_rank_v2": 39,
+    "persisted_p_low": 0.9994
+   },
+   {
+    "rank_v2": 24,
+    "cluster_id": 365307,
+    "title": "kit mascotas-neceser canino",
+    "k": 1,
+    "status": "VERIFIED",
+    "p_low": 0.9671730306347253,
+    "persisted_rank_v2": 40,
+    "persisted_p_low": 0.9994
+   },
+   {
+    "rank_v2": 25,
+    "cluster_id": 371146,
+    "title": "camion montable truck andadera",
+    "k": 1,
+    "status": "VERIFIED",
+    "p_low": 0.9671730306347253,
+    "persisted_rank_v2": 41,
+    "persisted_p_low": 0.9994
+   },
+   {
+    "rank_v2": 26,
+    "cluster_id": 371741,
+    "title": "tenis puma",
+    "k": 1,
+    "status": "VERIFIED",
+    "p_low": 0.9671730306347253,
+    "persisted_rank_v2": 42,
+    "persisted_p_low": 0.9994
+   },
+   {
+    "rank_v2": 27,
+    "cluster_id": 373243,
+    "title": "camas para perro y gato anti-estres m",
+    "k": 1,
+    "status": "VERIFIED",
+    "p_low": 0.9671730306347253,
+    "persisted_rank_v2": 43,
+    "persisted_p_low": 0.9994
+   },
+   {
+    "rank_v2": 28,
+    "cluster_id": 373884,
+    "title": "bolso bandolero + i8 ultrabig2.0",
+    "k": 1,
+    "status": "VERIFIED",
+    "p_low": 0.9671730306347253,
+    "persisted_rank_v2": 44,
+    "persisted_p_low": 0.9994
+   },
+   {
+    "rank_v2": 29,
+    "cluster_id": 375769,
+    "title": "combo gomas te matcha 3 unds",
+    "k": 1,
+    "status": "VERIFIED",
+    "p_low": 0.9671730306347253,
+    "persisted_rank_v2": 45,
+    "persisted_p_low": 0.9994
+   },
+   {
+    "rank_v2": 30,
+    "cluster_id": 375913,
+    "title": "peluche gato lucyfer",
+    "k": 1,
+    "status": "VERIFIED",
+    "p_low": 0.9671730306347253,
+    "persisted_rank_v2": 46,
+    "persisted_p_low": 0.9994
+   },
+   {
+    "rank_v2": 31,
+    "cluster_id": 376169,
+    "title": "homepod mini",
+    "k": 1,
+    "status": "VERIFIED",
+    "p_low": 0.9671730306347253,
+    "persisted_rank_v2": 47,
+    "persisted_p_low": 0.9994
+   },
+   {
+    "rank_v2": 32,
+    "cluster_id": 376903,
+    "title": "sagrada familia l 08",
+    "k": 1,
+    "status": "VERIFIED",
+    "p_low": 0.9671730306347253,
+    "persisted_rank_v2": 48,
+    "persisted_p_low": 0.9994
+   },
+   {
+    "rank_v2": 33,
+    "cluster_id": 376966,
+    "title": "lienzos modernos 04",
+    "k": 1,
+    "status": "VERIFIED",
+    "p_low": 0.9671730306347253,
+    "persisted_rank_v2": 49,
+    "persisted_p_low": 0.9994
+   },
+   {
+    "rank_v2": 34,
+    "cluster_id": 377404,
+    "title": "combo ke-ma capsulas + drenador",
+    "k": 1,
+    "status": "VERIFIED",
+    "p_low": 0.9671730306347253,
+    "persisted_rank_v2": 50,
+    "persisted_p_low": 0.9994
+   },
+   {
+    "rank_v2": 35,
+    "cluster_id": 377478,
+    "title": "combo centro educativo",
+    "k": 1,
+    "status": "VERIFIED",
+    "p_low": 0.9671730306347253,
+    "persisted_rank_v2": 51,
+    "persisted_p_low": 0.9994
+   },
+   {
+    "rank_v2": 36,
+    "cluster_id": 378545,
+    "title": "pulidor sml inalámbrico m7",
+    "k": 1,
+    "status": "VERIFIED",
+    "p_low": 0.9671730306347253,
+    "persisted_rank_v2": 52,
+    "persisted_p_low": 0.9994
+   },
+   {
+    "rank_v2": 37,
+    "cluster_id": 378604,
+    "title": "combo cariñosito + carpa camping",
+    "k": 1,
+    "status": "VERIFIED",
+    "p_low": 0.9671730306347253,
+    "persisted_rank_v2": 53,
+    "persisted_p_low": 0.9994
+   },
+   {
+    "rank_v2": 38,
+    "cluster_id": 380027,
+    "title": "bus del deportivo cali",
+    "k": 1,
+    "status": "VERIFIED",
+    "p_low": 0.9671730306347253,
+    "persisted_rank_v2": 54,
+    "persisted_p_low": 0.9994
+   },
+   {
+    "rank_v2": 39,
+    "cluster_id": 380275,
+    "title": "bus nacional vamos todos juntos",
+    "k": 1,
+    "status": "VERIFIED",
+    "p_low": 0.9671730306347253,
+    "persisted_rank_v2": 55,
+    "persisted_p_low": 0.9994
+   },
+   {
+    "rank_v2": 40,
+    "cluster_id": 380475,
+    "title": "bus cali estrellas",
+    "k": 1,
+    "status": "VERIFIED",
+    "p_low": 0.9671730306347253,
+    "persisted_rank_v2": 56,
+    "persisted_p_low": 0.9994
+   },
+   {
+    "rank_v2": 41,
+    "cluster_id": 380639,
+    "title": "bus nacional verede-blanco",
+    "k": 1,
+    "status": "VERIFIED",
+    "p_low": 0.9671730306347253,
+    "persisted_rank_v2": 57,
+    "persisted_p_low": 0.9994
+   },
+   {
+    "rank_v2": 42,
+    "cluster_id": 380699,
+    "title": "bus junior tiburon caricatura",
+    "k": 1,
+    "status": "VERIFIED",
+    "p_low": 0.9671730306347253,
+    "persisted_rank_v2": 58,
+    "persisted_p_low": 0.9994
+   },
+   {
+    "rank_v2": 43,
+    "cluster_id": 381313,
+    "title": "ropon ovejero piel durazno unicolor ca",
+    "k": 1,
+    "status": "VERIFIED",
+    "p_low": 0.9671730306347253,
+    "persisted_rank_v2": 59,
+    "persisted_p_low": 0.9994
+   },
+   {
+    "rank_v2": 44,
+    "cluster_id": 382342,
+    "title": "bus cootranshuila un piso",
+    "k": 1,
+    "status": "VERIFIED",
+    "p_low": 0.9671730306347253,
+    "persisted_rank_v2": 60,
+    "persisted_p_low": 0.9994
+   },
+   {
+    "rank_v2": 45,
+    "cluster_id": 382876,
+    "title": "combo 3 lady g force + estuche original",
+    "k": 1,
+    "status": "VERIFIED",
+    "p_low": 0.9671730306347253,
+    "persisted_rank_v2": 61,
+    "persisted_p_low": 0.9994
+   },
+   {
+    "rank_v2": 46,
+    "cluster_id": 384083,
+    "title": "kit masajeador + crema depilatoria cara",
+    "k": 1,
+    "status": "VERIFIED",
+    "p_low": 0.9671730306347253,
+    "persisted_rank_v2": 62,
+    "persisted_p_low": 0.9994
+   },
+   {
+    "rank_v2": 47,
+    "cluster_id": 384512,
+    "title": "combo de halloween",
+    "k": 1,
+    "status": "VERIFIED",
+    "p_low": 0.9671730306347253,
+    "persisted_rank_v2": 63,
+    "persisted_p_low": 0.9994
+   },
+   {
+    "rank_v2": 48,
+    "cluster_id": 385270,
+    "title": "combo rasurador dama + limpiador facial",
+    "k": 1,
+    "status": "VERIFIED",
+    "p_low": 0.9671730306347253,
+    "persisted_rank_v2": 64,
+    "persisted_p_low": 0.9994
+   },
+   {
+    "rank_v2": 49,
+    "cluster_id": 386495,
+    "title": "maleta con pantalla smart led",
+    "k": 1,
+    "status": "VERIFIED",
+    "p_low": 0.9671730306347253,
+    "persisted_rank_v2": 65,
+    "persisted_p_low": 0.9994
+   },
+   {
+    "rank_v2": 50,
+    "cluster_id": 387372,
+    "title": "combo tableta dino + organeta teclado",
+    "k": 1,
+    "status": "VERIFIED",
+    "p_low": 0.9671730306347253,
+    "persisted_rank_v2": 66,
+    "persisted_p_low": 0.9994
+   }
+  ],
+  "refit:0.44": [
+   {
+    "rank_v2": 1,
+    "cluster_id": 362252,
+    "title": "lipoblue boost",
+    "k": 1,
+    "status": "VERIFIED",
+    "p_low": 0.9305181928877746,
+    "persisted_rank_v2": 1,
+    "persisted_p_low": 0.9994
+   },
+   {
+    "rank_v2": 2,
+    "cluster_id": 366707,
+    "title": "reloj kairos dama pulso en acero",
+    "k": 1,
+    "status": "VERIFIED",
+    "p_low": 0.9305181928877746,
+    "persisted_rank_v2": 2,
+    "persisted_p_low": 0.9994
+   },
+   {
+    "rank_v2": 3,
+    "cluster_id": 368412,
+    "title": "reloj joefox bambu cuero estuch",
+    "k": 1,
+    "status": "VERIFIED",
+    "p_low": 0.9305181928877746,
+    "persisted_rank_v2": 3,
+    "persisted_p_low": 0.9994
+   },
+   {
+    "rank_v2": 4,
+    "cluster_id": 368770,
+    "title": "reloj reward metal cronografo",
+    "k": 1,
+    "status": "VERIFIED",
+    "p_low": 0.9305181928877746,
+    "persisted_rank_v2": 4,
+    "persisted_p_low": 0.9994
+   },
+   {
+    "rank_v2": 5,
+    "cluster_id": 369435,
+    "title": "1320g reloj joefox ana-dig metalico",
+    "k": 1,
+    "status": "VERIFIED",
+    "p_low": 0.9305181928877746,
+    "persisted_rank_v2": 5,
+    "persisted_p_low": 0.9994
+   },
+   {
+    "rank_v2": 6,
+    "cluster_id": 370590,
+    "title": "k5 reloj matrix + linterna y multiherram",
+    "k": 1,
+    "status": "VERIFIED",
+    "p_low": 0.9305181928877746,
+    "persisted_rank_v2": 6,
+    "persisted_p_low": 0.9994
+   },
+   {
+    "rank_v2": 7,
+    "cluster_id": 370766,
+    "title": "smarth g force",
+    "k": 1,
+    "status": "VERIFIED",
+    "p_low": 0.9305181928877746,
+    "persisted_rank_v2": 7,
+    "persisted_p_low": 0.9994
+   },
+   {
+    "rank_v2": 8,
+    "cluster_id": 378203,
+    "title": "2 combo reloj + perfume",
+    "k": 1,
+    "status": "VERIFIED",
+    "p_low": 0.9305181928877746,
+    "persisted_rank_v2": 8,
+    "persisted_p_low": 0.9994
+   },
+   {
+    "rank_v2": 9,
+    "cluster_id": 381959,
+    "title": "cepillo de dientes eléctrico sónico",
+    "k": 1,
+    "status": "VERIFIED",
+    "p_low": 0.9305181928877746,
+    "persisted_rank_v2": 9,
+    "persisted_p_low": 0.9994
+   },
+   {
+    "rank_v2": 10,
+    "cluster_id": 384341,
+    "title": "malumeta hoverboard 8.5 pulgadas",
+    "k": 1,
+    "status": "VERIFIED",
+    "p_low": 0.9305181928877746,
+    "persisted_rank_v2": 10,
+    "persisted_p_low": 0.9994
+   },
+   {
+    "rank_v2": 11,
+    "cluster_id": 391127,
+    "title": "combo shilajit electric original",
+    "k": 1,
+    "status": "VERIFIED",
+    "p_low": 0.9305181928877746,
+    "persisted_rank_v2": 11,
+    "persisted_p_low": 0.9994
+   },
+   {
+    "rank_v2": 12,
+    "cluster_id": 391816,
+    "title": "semi gaban formal grecia",
+    "k": 1,
+    "status": "VERIFIED",
+    "p_low": 0.9305181928877746,
+    "persisted_rank_v2": 12,
+    "persisted_p_low": 0.9994
+   },
+   {
+    "rank_v2": 13,
+    "cluster_id": 400766,
+    "title": "reposabrazos ajustable giratorio 360",
+    "k": 1,
+    "status": "VERIFIED",
+    "p_low": 0.9305181928877746,
+    "persisted_rank_v2": 13,
+    "persisted_p_low": 0.9994
+   },
+   {
+    "rank_v2": 14,
+    "cluster_id": 403644,
+    "title": "calzado enfermería fit 030",
+    "k": 1,
+    "status": "VERIFIED",
+    "p_low": 0.9305181928877746,
+    "persisted_rank_v2": 14,
+    "persisted_p_low": 0.9994
+   },
+   {
+    "rank_v2": 15,
+    "cluster_id": 405664,
+    "title": "combo reloj casio edifice + perfume gold",
+    "k": 1,
+    "status": "VERIFIED",
+    "p_low": 0.9305181928877746,
+    "persisted_rank_v2": 15,
+    "persisted_p_low": 0.9994
+   },
+   {
+    "rank_v2": 16,
+    "cluster_id": 408152,
+    "title": "silla de comedor gongga tapizada",
+    "k": 1,
+    "status": "VERIFIED",
+    "p_low": 0.9305181928877746,
+    "persisted_rank_v2": 16,
+    "persisted_p_low": 0.9994
+   },
+   {
+    "rank_v2": 17,
+    "cluster_id": 376215,
+    "title": "tenis running zoomx vaporfly next 3",
+    "k": 1,
+    "status": "PENDING",
+    "p_low": 0.9160279572418845,
+    "persisted_rank_v2": 17,
+    "persisted_p_low": 0.99901
+   },
+   {
+    "rank_v2": 18,
+    "cluster_id": 368400,
+    "title": "reloj joefox rin giratorio",
+    "k": 1,
+    "status": "PENDING",
+    "p_low": 0.9135171851148729,
+    "persisted_rank_v2": 18,
+    "persisted_p_low": 0.998943
+   },
+   {
+    "rank_v2": 19,
+    "cluster_id": 399802,
+    "title": "cubrelecho unifaz",
+    "k": 1,
+    "status": "PENDING",
+    "p_low": 0.9135171851148729,
+    "persisted_rank_v2": 19,
+    "persisted_p_low": 0.998943
+   },
+   {
+    "rank_v2": 20,
+    "cluster_id": 369439,
+    "title": "reloj joefox metalico hombre dig",
+    "k": 1,
+    "status": "PENDING",
+    "p_low": 0.9053894543100662,
+    "persisted_rank_v2": 20,
+    "persisted_p_low": 0.998717
+   },
+   {
+    "rank_v2": 21,
+    "cluster_id": 369454,
+    "title": "reloj joefox metalico hombre dig",
+    "k": 1,
+    "status": "PENDING",
+    "p_low": 0.9053894543100662,
+    "persisted_rank_v2": 21,
+    "persisted_p_low": 0.998717
+   },
+   {
+    "rank_v2": 22,
+    "cluster_id": 398927,
+    "title": "casco deportivo motocross enduro bicicle",
+    "k": 1,
+    "status": "PENDING",
+    "p_low": 0.9053894543100662,
+    "persisted_rank_v2": 22,
+    "persisted_p_low": 0.998717
+   },
+   {
+    "rank_v2": 23,
+    "cluster_id": 361148,
+    "title": "smart watch serie 6 w 26 plus 2022",
+    "k": 1,
+    "status": "VERIFIED",
+    "p_low": 0.9305181928877746,
+    "persisted_rank_v2": 36,
+    "persisted_p_low": 0.9994
+   },
+   {
+    "rank_v2": 24,
+    "cluster_id": 361288,
+    "title": "marcadores vinilo x9 punta plana",
+    "k": 1,
+    "status": "VERIFIED",
+    "p_low": 0.9305181928877746,
+    "persisted_rank_v2": 37,
+    "persisted_p_low": 0.9994
+   },
+   {
+    "rank_v2": 25,
+    "cluster_id": 361425,
+    "title": "chaqueta en cuero tex m20 para hombre",
+    "k": 1,
+    "status": "VERIFIED",
+    "p_low": 0.9305181928877746,
+    "persisted_rank_v2": 38,
+    "persisted_p_low": 0.9994
+   },
+   {
+    "rank_v2": 26,
+    "cluster_id": 361432,
+    "title": "chaqueta cazadora en gamuza para hombre",
+    "k": 1,
+    "status": "VERIFIED",
+    "p_low": 0.9305181928877746,
+    "persisted_rank_v2": 39,
+    "persisted_p_low": 0.9994
+   },
+   {
+    "rank_v2": 27,
+    "cluster_id": 365307,
+    "title": "kit mascotas-neceser canino",
+    "k": 1,
+    "status": "VERIFIED",
+    "p_low": 0.9305181928877746,
+    "persisted_rank_v2": 40,
+    "persisted_p_low": 0.9994
+   },
+   {
+    "rank_v2": 28,
+    "cluster_id": 371146,
+    "title": "camion montable truck andadera",
+    "k": 1,
+    "status": "VERIFIED",
+    "p_low": 0.9305181928877746,
+    "persisted_rank_v2": 41,
+    "persisted_p_low": 0.9994
+   },
+   {
+    "rank_v2": 29,
+    "cluster_id": 371741,
+    "title": "tenis puma",
+    "k": 1,
+    "status": "VERIFIED",
+    "p_low": 0.9305181928877746,
+    "persisted_rank_v2": 42,
+    "persisted_p_low": 0.9994
+   },
+   {
+    "rank_v2": 30,
+    "cluster_id": 373243,
+    "title": "camas para perro y gato anti-estres m",
+    "k": 1,
+    "status": "VERIFIED",
+    "p_low": 0.9305181928877746,
+    "persisted_rank_v2": 43,
+    "persisted_p_low": 0.9994
+   },
+   {
+    "rank_v2": 31,
+    "cluster_id": 373884,
+    "title": "bolso bandolero + i8 ultrabig2.0",
+    "k": 1,
+    "status": "VERIFIED",
+    "p_low": 0.9305181928877746,
+    "persisted_rank_v2": 44,
+    "persisted_p_low": 0.9994
+   },
+   {
+    "rank_v2": 32,
+    "cluster_id": 375769,
+    "title": "combo gomas te matcha 3 unds",
+    "k": 1,
+    "status": "VERIFIED",
+    "p_low": 0.9305181928877746,
+    "persisted_rank_v2": 45,
+    "persisted_p_low": 0.9994
+   },
+   {
+    "rank_v2": 33,
+    "cluster_id": 375913,
+    "title": "peluche gato lucyfer",
+    "k": 1,
+    "status": "VERIFIED",
+    "p_low": 0.9305181928877746,
+    "persisted_rank_v2": 46,
+    "persisted_p_low": 0.9994
+   },
+   {
+    "rank_v2": 34,
+    "cluster_id": 376169,
+    "title": "homepod mini",
+    "k": 1,
+    "status": "VERIFIED",
+    "p_low": 0.9305181928877746,
+    "persisted_rank_v2": 47,
+    "persisted_p_low": 0.9994
+   },
+   {
+    "rank_v2": 35,
+    "cluster_id": 376903,
+    "title": "sagrada familia l 08",
+    "k": 1,
+    "status": "VERIFIED",
+    "p_low": 0.9305181928877746,
+    "persisted_rank_v2": 48,
+    "persisted_p_low": 0.9994
+   },
+   {
+    "rank_v2": 36,
+    "cluster_id": 376966,
+    "title": "lienzos modernos 04",
+    "k": 1,
+    "status": "VERIFIED",
+    "p_low": 0.9305181928877746,
+    "persisted_rank_v2": 49,
+    "persisted_p_low": 0.9994
+   },
+   {
+    "rank_v2": 37,
+    "cluster_id": 377404,
+    "title": "combo ke-ma capsulas + drenador",
+    "k": 1,
+    "status": "VERIFIED",
+    "p_low": 0.9305181928877746,
+    "persisted_rank_v2": 50,
+    "persisted_p_low": 0.9994
+   },
+   {
+    "rank_v2": 38,
+    "cluster_id": 377478,
+    "title": "combo centro educativo",
+    "k": 1,
+    "status": "VERIFIED",
+    "p_low": 0.9305181928877746,
+    "persisted_rank_v2": 51,
+    "persisted_p_low": 0.9994
+   },
+   {
+    "rank_v2": 39,
+    "cluster_id": 378545,
+    "title": "pulidor sml inalámbrico m7",
+    "k": 1,
+    "status": "VERIFIED",
+    "p_low": 0.9305181928877746,
+    "persisted_rank_v2": 52,
+    "persisted_p_low": 0.9994
+   },
+   {
+    "rank_v2": 40,
+    "cluster_id": 378604,
+    "title": "combo cariñosito + carpa camping",
+    "k": 1,
+    "status": "VERIFIED",
+    "p_low": 0.9305181928877746,
+    "persisted_rank_v2": 53,
+    "persisted_p_low": 0.9994
+   },
+   {
+    "rank_v2": 41,
+    "cluster_id": 380027,
+    "title": "bus del deportivo cali",
+    "k": 1,
+    "status": "VERIFIED",
+    "p_low": 0.9305181928877746,
+    "persisted_rank_v2": 54,
+    "persisted_p_low": 0.9994
+   },
+   {
+    "rank_v2": 42,
+    "cluster_id": 380275,
+    "title": "bus nacional vamos todos juntos",
+    "k": 1,
+    "status": "VERIFIED",
+    "p_low": 0.9305181928877746,
+    "persisted_rank_v2": 55,
+    "persisted_p_low": 0.9994
+   },
+   {
+    "rank_v2": 43,
+    "cluster_id": 380475,
+    "title": "bus cali estrellas",
+    "k": 1,
+    "status": "VERIFIED",
+    "p_low": 0.9305181928877746,
+    "persisted_rank_v2": 56,
+    "persisted_p_low": 0.9994
+   },
+   {
+    "rank_v2": 44,
+    "cluster_id": 380639,
+    "title": "bus nacional verede-blanco",
+    "k": 1,
+    "status": "VERIFIED",
+    "p_low": 0.9305181928877746,
+    "persisted_rank_v2": 57,
+    "persisted_p_low": 0.9994
+   },
+   {
+    "rank_v2": 45,
+    "cluster_id": 380699,
+    "title": "bus junior tiburon caricatura",
+    "k": 1,
+    "status": "VERIFIED",
+    "p_low": 0.9305181928877746,
+    "persisted_rank_v2": 58,
+    "persisted_p_low": 0.9994
+   },
+   {
+    "rank_v2": 46,
+    "cluster_id": 381313,
+    "title": "ropon ovejero piel durazno unicolor ca",
+    "k": 1,
+    "status": "VERIFIED",
+    "p_low": 0.9305181928877746,
+    "persisted_rank_v2": 59,
+    "persisted_p_low": 0.9994
+   },
+   {
+    "rank_v2": 47,
+    "cluster_id": 382342,
+    "title": "bus cootranshuila un piso",
+    "k": 1,
+    "status": "VERIFIED",
+    "p_low": 0.9305181928877746,
+    "persisted_rank_v2": 60,
+    "persisted_p_low": 0.9994
+   },
+   {
+    "rank_v2": 48,
+    "cluster_id": 382876,
+    "title": "combo 3 lady g force + estuche original",
+    "k": 1,
+    "status": "VERIFIED",
+    "p_low": 0.9305181928877746,
+    "persisted_rank_v2": 61,
+    "persisted_p_low": 0.9994
+   },
+   {
+    "rank_v2": 49,
+    "cluster_id": 384083,
+    "title": "kit masajeador + crema depilatoria cara",
+    "k": 1,
+    "status": "VERIFIED",
+    "p_low": 0.9305181928877746,
+    "persisted_rank_v2": 62,
+    "persisted_p_low": 0.9994
+   },
+   {
+    "rank_v2": 50,
+    "cluster_id": 384512,
+    "title": "combo de halloween",
+    "k": 1,
+    "status": "VERIFIED",
+    "p_low": 0.9305181928877746,
+    "persisted_rank_v2": 63,
+    "persisted_p_low": 0.9994
+   }
+  ]
+ },
+ "n_truncated": 24625,
+ "n_calibrated": 20719
+}

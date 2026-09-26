@@ -331,6 +331,14 @@ def summarize_cluster(
     q_fixed = {KIND_JUDGED_SAME: c["q_judged_same"], KIND_ACCEPT: qa}
     use_scores = bool(c.get("use_pair_scores", False)) and c.get("q_gray_override") is None
     scale = float(c.get("q_gray_scale", 1.0) or 1.0)
+    shift = float(c.get("q_gray_logit_shift", 0.0) or 0.0)
+
+    def p_adj(x: float) -> float:
+        """p_same of a pending gray pair as q: logit shift (recalibration), then scale, capped at 1."""
+        x = min(1.0, max(0.0, float(x)))
+        if shift and 0.0 < x < 1.0:
+            x = 1.0 / (1.0 + math.exp(-(math.log(x / (1.0 - x)) + shift)))
+        return min(1.0, x * scale)
 
     def q_tier(p: PairEvidence) -> float:
         return float(q_gray(p) if callable(q_gray) else q_gray)
@@ -346,7 +354,7 @@ def summarize_cluster(
             return q_tier(p), False
         miss = 1.0
         for x in ps:
-            miss *= 1.0 - min(1.0, max(0.0, float(x) * scale))
+            miss *= 1.0 - p_adj(x)
         fb = gray_unscored.get(key)
         if fb is not None:
             miss *= 1.0 - q_tier(fb)
