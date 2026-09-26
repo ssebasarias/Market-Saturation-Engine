@@ -1,6 +1,6 @@
 ---
 name: mse-etiquetado
-description: Úsala para producir etiquetas de pares de listados (SAME / VARIANT / DIFFERENT / UNSURE) con criterio de dropshipper en MSE - exportar un lote de las colas de revisión, repartirlo entre anotadores en paralelo con el protocolo, unir y validar sus CSV, importarlos como fuente CLAUDE, hacer el control de calidad del orquestador y escribir el informe de acuerdo. También para saber cómo entran esas etiquetas en builds, scorer y ganadores.
+description: Úsala para producir etiquetas de pares de listados (SAME / VARIANT / DIFFERENT / UNSURE) con criterio de dropshipper en MSE - exportar un lote de las colas de revisión (winners, gray, random, verif de la cabeza, rule:<MOTIVO> por regla), repartirlo entre anotadores en paralelo con el protocolo, unir y validar sus CSV, importarlos como fuente CLAUDE, hacer el control de calidad del orquestador y escribir el informe de acuerdo. También para saber cómo entran esas etiquetas en builds, scorer y ganadores.
 ---
 
 # Etiquetado de pares (fuente `CLAUDE`)
@@ -9,8 +9,10 @@ Documentos que mandan: [`docs/etiquetas-claude.md`](../../../docs/etiquetas-clau
 precedencia) y [`protocolo-anotador.md`](../../../docs/evidencia/etiquetas-claude/protocolo-anotador.md) (criterio).
 Decisiones: D-181 (adopta D-190…D-194: fuente `CLAUDE`, HUMAN > CLAUDE, lotes sin señales, criterio de retirada),
 D-182 (programa de anotación y control de calidad), D-215 (capacidad: consumible → VARIANT, bien duradero →
-DIFFERENT). Hechos: 900 etiquetas CLAUDE (lotes `b01`, `b02` sobre `cv2.3`; `b03` sobre `cv2.5`), 0 HUMAN a las
-22:15 del 2026-09-25 (SQL).
+DIFFERENT), D-189 (cola `verif` de la cabeza y capa de etiquetas `wv2.4` en los ganadores), D-362 (3) (repuntuar
+tras importar el lote `verif`). Propuestas en curso: D-314 (lote estratificado por regla) y D-283 (100 `PRICE_GAP`).
+Hechos: **1,554 etiquetas CLAUDE** (b01–b03 colas `winners/gray/random` sobre `cv2.3`/`cv2.5`; `b04` y `b05` =
+verificación de los top-100 de `cv2.5` y `cv2.7`), 0 HUMAN (estado-actual, 2026-09-26 06:45).
 
 Pregunta del anotador: **¿un cliente que compra A recibe el mismo artículo que si compra B?** Las fotos mandan, el
 título desempata; combo ≠ componente; fotos genéricas → UNSURE; el anotador **no ve** `signals`, `context`, veredictos
@@ -20,16 +22,36 @@ del juez ni `p_same` (D-193).
 
 ```bash
 cd C:/Users/guerr/Documents/market-saturation-engine
-py scripts/export_review_pairs.py --batch-id b04 --queues winners,gray --per-queue 150 --seed 4 --build cv2.5
+C=C:/Users/guerr/Documents/market-saturation-engine/raw_data/label_cache
+# cabeza de la lista (D-189): pares pendientes de otra identidad + vecinos de título de los top-N entregables
+py scripts/export_review_pairs.py --batch-id b05 --queues verif --build cv2.7 --top 100 --cache-dir $C
+# estratos por regla (D-314) y PRICE_GAP con la misma foto (D-283); con fix/ingenieria-2 fusionada
+py scripts/export_review_pairs.py --batch-id b06 --build cv2.7 --per-queue 100 --cache-dir $C \
+    --queues rule:PRICE_GAP,rule:VISUAL_TITLE,rule:LOW_SIGNAL --rule-visual-min 0.68 --rule-title-min 0.85
+# colas de siempre
+py scripts/export_review_pairs.py --batch-id b0N --queues winners,gray --per-queue 150 --seed N --build cv2.7 --cache-dir $C
 ```
 
-- Las rutas de `image_paths` son **absolutas**: exporte desde el checkout donde se va a etiquetar (no desde un
-  worktree que se borrará). Fotos a `raw_data/label_cache/` (512 px); fallos en `manifest.md`.
+- Las rutas de `image_paths` son **absolutas**: exporte desde el checkout principal o pase
+  `--cache-dir C:/Users/guerr/Documents/market-saturation-engine/raw_data/label_cache` (así se exportaron `b05` y `b06`
+  desde otros checkouts). Fotos a 512 px; fallos en `manifest.md`.
 - Por defecto: build publicado (`--build`), excluye pares con etiqueta HUMAN o CLAUDE y los de otros lotes.
 - Colas: `winners` (vecinos fuera de cada candidato y pares internos: lo que más mueve la lista, D-113), `gray`
   (visual [0.80, 0.95)), `random` (la única que estima tasas sin sesgo, D-115). Prioridad D-182 (5): `winners` e
   `intra`, luego `gray`; `random` solo para tasas. Plan de la noche (D-186 (4)): lotes `b03+` sobre la cola `winners`
   de `cv2.5`; `ps3` con ≥ 1,000 etiquetas.
+- `verif` (D-189, D-320): para los `--top` entregables por `rank_v2`, sus pares pendientes de otra identidad en
+  cualquier banda (`verif:top`; los REJECT solo con visual o título ≥ 0.85) y hasta 5 vecinos de título sin par visual
+  (`verif:text`); topes `--verif-per-candidate` 12 y `--verif-total` 1,600 (`--per-queue` no se aplica). El kNN de
+  títulos con bge-m3 tarda minutos (H-352): `b05` = 205 s.
+- `rule:<MOTIVO>` (D-314; `views/v2/rule_queue.py`, rama `fix/ingenieria-2`): muestra aleatoria con semilla
+  (`--seed`, defecto `d314`; orden `md5(semilla:pid_a:pid_b)`) de los pares que esa regla decidió en el build
+  (`pair_decisions.reason`: `VISUAL_HIGH`, `VISUAL_TITLE`, `LOW_SIGNAL`, `PRICE_GAP`, `PHASH`, `VISUAL_JACCARD`,
+  `GRAY_GENERIC_TITLE`…), un estrato por regla. `LOW_SIGNAL` admite `--rule-visual-min` y `--rule-title-min` (MiniLM);
+  `PRICE_GAP` toma solo la misma foto (`--rule-price-gap-visual-min` 0.93 o `--rule-price-gap-phash-max` 2, D-330).
+  `origin` = `rule:<motivo>` en minúsculas; el manifiesto trae por regla la población y los pares abiertos (peso =
+  abiertos / pares del lote). Recorre las decisiones del build con ese motivo (sin índice por `reason`): minutos con
+  `LOW_SIGNAL` (4.25 M en `cv2.7`). La API no la ofrece.
 - Antecedentes: `b01` = `--queues winners,random,gray --per-queue 100 --seed 1` (300 pares, 1,215 fotos, 29 con 403);
   `b02` = `--queues winners,gray --per-queue 150 --seed 2`; `b03` = `--queues winners,gray --per-queue 150 --seed 3
   --build cv2.5` (6 anotadores de 50). Use una semilla nueva por lote y el build publicado vigente.
@@ -82,9 +104,10 @@ py scripts/label_agreement_report.py --out docs/evidencia/etiquetas-claude/acuer
 py scripts/label_agreement_report.py --build cv2.5 --scorer-version ps2 --out docs/evidencia/etiquetas-claude/acuerdo-cv2.5-b04.md
 ```
 
-- Por defecto compara con `ps1` (entrenado sin etiquetas CLAUDE) y aparta los pares que decidió la propia etiqueta
-  (`band_source` HUMAN/CLAUDE; H-221). Con `--scorer-version ps2` el texto sigue citando los umbrales de `psb-v1`
-  (H-278): léalo con `psb-v2` (0.50 / 0.005) en mente.
+- Con `--build` toma el scorer y los umbrales del build (`build_registry`: `ps2`, `psb-v2` 0.50 / 0.005; H-278
+  corregido, D-293) y aparta los pares que decidió la propia etiqueta (`band_source` HUMAN/CLAUDE; H-221).
+- Tras un lote `verif`, repuntúe los ganadores del build con los flags del build (skill `mse-refresco` §4.1): la capa de
+  etiquetas (`wv2.4`) las aplica sin reconstruir los clústeres (D-189, D-362 (3)).
 - Evidencia por lote (como `b01`/`b02` en `docs/evidencia/2026-09-25-etiquetas-claude.md`): comando de exportación,
   anotadores (modelo, cuántos, pares por parte), conteo por etiqueta y confianza, acuerdo por cola, control de calidad
   y anomalías de los anotadores (cuentas duplicadas de proveedor H-212, ruido de datos H-213). Fila en la cronología.
@@ -108,4 +131,5 @@ py scripts/label_agreement_report.py --build cv2.5 --scorer-version ps2 --out do
 | `import_claude_labels.py … b02 --dry-run` | ejecutado 22:00: 300 aceptadas, 0 rechazadas, «sin cambios 300» |
 | `merge_parts.py` sobre `b02` (salida a un archivo aparte) | ejecutado: 300 filas, idéntico al `labels.csv` guardado |
 | `contact_sheet.py` (2 pares de `b02`) y `spotcheck_sheets.py` (4 pares de `b01`) | ejecutados; hojas revisadas con Read |
-| Exportación de un lote nuevo | **no verificada hoy** por el agente-skills (la ejecutó el orquestador para `b01`/`b02`) |
+| Exportación `verif` (`b05`) | ejecutada por el agente-refresco-manana el 2026-09-26 05:53 (292 pares) |
+| Colas `rule:*` (`--per-queue 3` y lote `b06`) | ejecutadas por el agente-ingenieria-2 el 2026-09-26 en `fix/ingenieria-2`; cifras en `docs/evidencia/2026-09-26-ingenieria-2.md` |
