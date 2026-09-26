@@ -407,9 +407,9 @@ cuadro en blanco; la misma detección que `bands-v3`, `image_duplicates.placehol
 
 - si otro listado del clúster tiene foto válida, el candidato pasa y la tarjeta muestra esa foto;
 - si todos los listados con URL tienen marcador, `photo_status = placeholder` y el candidato falla `sin_foto`;
-- `ranking_breakdown.gate.values.photo_placeholders` cuenta los listados con marcador (en ranking-v2 también se registra, pero no
-  excluye); el resumen del comando trae `ranking.photo_placeholder` (candidatos con algún listado marcador, con todos, y si la
-  compuerta los contó).
+- `ranking_breakdown.gate.values.photo_placeholders` cuenta los listados con marcador (con ranking-v2 vale 0: la detección solo
+  corre con la compuerta activa); el resumen del comando trae `ranking.photo_placeholder` (candidatos con algún listado marcador,
+  con todos, y si la compuerta los contó).
 
 En `cv2.5` (24,791 entregables de ranking-v2): 217 tienen algún listado con foto marcador y **209 dejarían de ser entregables**,
 ninguno del top-100 (H-364; [evidencia §5.3](evidencia/2026-09-26-bands-v3.md)). `ranking-v2` no cambia: sus filas escritas
