@@ -1761,7 +1761,7 @@ Tamaño máximo de clúster según el método (T12):
   `bands-v3` dan 80 correctos / 10 falsos (88.9 % [81–94]), recobrado 40.2 %, 6 positivos en REJECT; GRAY 524 → 525. Por lote,
   b03 (prueba limpia) 43/4 en las dos.
 - Ningún par etiquetado de `PRICE_GAP` tiene la misma foto (visual ≥ 0.93 o pHash ≤ 2; ya H-317 vio que ninguno supera 0.90) y
-  solo 5 tienen foto marcador: el único que cambia es un UNSURE (`PHASH` entre el banner «PRIV Multishop» y «SuperMagnesio x 2»)
+  solo 4 de las 900 tenían foto marcador (corrida de las 23:55): el único que cambia es un UNSURE (`PHASH` entre el banner «PRIV Multishop» y «SuperMagnesio x 2»)
   que pasa de ACCEPT a GRAY. El rescate de paquetes solo se mide en la revisión visual de la auditoría (8/8 a GRAY, 0/5
   DIFFERENT) y en la población.
 - Evidencia: [informe §1–§2](../evidencia/bands-v3/informe-bands-v3.md), [evidencia §3–§4](../evidencia/2026-09-26-bands-v3.md).
