@@ -79,10 +79,16 @@ def load_pair_scores(model_version: str, features_version: str | None = None,
     if has_prov:
         # SELECT DISTINCT over the whole candidate_pairs takes ≈ 20 s at 11 M rows: with ``pairs`` only the builds
         # of those pairs are asked about
-        current = provenance.current_pairs_builds() if pairs is None else _pairs_builds_of(keys)
+        # (with ``pairs``: at most PROVENANCE_PROBE keys, evenly spaced; 219k probes took minutes under I/O pressure)
+        current = (provenance.current_pairs_builds() if pairs is None
+                   else _pairs_builds_of(keys[::max(1, len(keys) // PROVENANCE_PROBE)]))
         info.update(provenance.summarize([pb for *_, good, pb in rows if good], current))
     arr = np.array(ok, dtype=np.float64).reshape(-1, 3)
     return arr, info
+
+
+#: keys probed in candidate_pairs to name the current pairs builds of a restricted load (provenance only)
+PROVENANCE_PROBE = 2000
 
 
 def _pairs_builds_of(keys: list[tuple[int, int]]) -> list[str]:
