@@ -1417,3 +1417,14 @@ Formato: **ID · Fecha · Título** → Contexto / Opciones / Decisión / Eviden
 - **Contexto:** H-276: el enriquecimiento tarda 68 min a 145k productos por dos `UPDATE` de 7 millones de filas, y duplica el tamaño de la tabla.
 - **Propuesta:** calcular ambas columnas en memoria antes del `COPY` (el cálculo de `visual_max_img` tarda 12 s) y dejar `enrich_candidate_pairs` para rellenar huecos; y, aparte, `--build-version` en `build_candidate_pairs` (D-241) y `--pair-scores-version` en `supplier_identity_report.py` (H-278).
 - **Estado:** propuesta; sin implementar.
+
+## D-186 · 2026-09-25 · Plan de la segunda noche autónoma (25→26 de septiembre)
+- **Contexto:** instrucción del dueño a las 21:45: trabajar toda la noche sin preguntas, seguir scrapeando, investigar literatura con citas, encontrar los «pasos que faltan entre el clasificador y el clusterizador», probar alternativas en ramas y quedarse solo con las que mejoren la evidencia, documentar para otras sesiones (`.claude/`), y tener el informe de la mañana listo pero entregarlo solo cuando lo pida. Recursos: GPU RTX 4060 8 GB, Ollama (gemma3:4b, qwen3:8b, qwen2.5vl:7b), 15.6 GB de RAM (limitante: la VM de Docker retiene ≈ 12 GB tras los builds).
+- **Decisión:**
+  1. **Datos:** al terminar la pasada `deep` (≈ 23:00) se lanza una **segunda pasada completa desde 0** para recuperar el ≈ 20 % de ítems que el orden aleatorio deja fuera (H-217); el loader dedupe por `product_id`, así que las repeticiones no inflan proveedores. Loader y vectorizador (ciclos de 90 min por H-218) siguen toda la noche.
+  2. **GPU por ventanas:** vectorizador hasta que alcance la cola; después benchmark del juez sobre las 600 etiquetas (modelos y prompts alternativos), juez sobre la cola GRAY de candidatos, conceptos solo para productos de clústeres candidatos, y build final de la mañana (≈ 06:00) con todo lo anterior.
+  3. **Investigación y arquitectura en paralelo:** agente-investigacion (revisión bibliográfica con citas, `docs/research/05`), agente-arquitectura (auditoría 2 con datos de `cv2.5`, pasos faltantes y plan de experimentos), agente-skills (`.claude/` con skills, agentes y handoff). Sus propuestas se ejecutan en ramas `exp/*`; solo se fusiona lo que mejore las métricas sobre las etiquetas o la calidad de los candidatos.
+  4. **Etiquetado continuo:** lotes `b03+` sobre la cola `winners` de `cv2.5`; reentrenar `ps3` con ≥ 1,000 etiquetas; control de calidad del orquestador por lote (D-182).
+  5. **Gobernanza:** un revisor de bitácora (modelo Sonnet) cada ≈ 2 h que busque contradicciones, duplicados, decisiones sin evidencia y cosas ya intentadas; sus notas van a `docs/evidencia/revisiones-bitacora/`.
+  6. **Informe de la mañana:** `docs/bitacora/informe-dia-2026-09-25.md` (se actualiza en cada hito) + una página HTML resumen; se entrega solo a petición del dueño.
+- **Estado:** vigente.
