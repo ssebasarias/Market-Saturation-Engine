@@ -7,6 +7,8 @@
         # proposals D-210…D-213: bands-v2 guards + scorer ps2 (psb-v2 thresholds from SCORER_CONFIGS)
     py manage.py build_clusters_v2 --build cv2.5 --bands bands-v2vt --scorer-version ps2 --supplier-identity sg-v1
         # adopted in D-183: bands-v2 guards with VISUAL_TITLE on; n_suppliers counts supplier identities (D-221)
+    py manage.py build_clusters_v2 --build cv2.6-lab --bands bands-v3 --scorer-version ps2 --judge-cache-only --dry-run
+        # proposal D-330/D-331: bands-v2vt + pack-aware PRICE_GAP + placeholder-photo guard (reads the main photos)
 
 Supplier identity (D-221): ``--supplier-identity auto`` (default) counts identities of ``supplier_groups`` sg-v1
 when the table has rows of it (run ``build_supplier_groups --version sg-v1`` first), else accounts; ``none``
@@ -73,7 +75,8 @@ class Command(BaseCommand):
         parser.add_argument("--scorer-reject", type=float, default=None,
                             help="p_same < this -> SCORER_REJECT (default: the version's config, e.g. psb-v1 0.00378)")
         parser.add_argument("--bands", default="bands-v1", choices=sorted(BANDS_CONFIGS),
-                            help="pair band rules (default bands-v1; bands-v2 is a proposal, D-210)")
+                            help="pair band rules (default bands-v1; bands-v2vt adopted in D-183; bands-v2 and "
+                                 "bands-v3 are proposals, D-210 / D-330-D-331)")
         parser.add_argument("--supplier-identity", default="auto",
                             help="count supplier identities of supplier_groups: auto (sg-v1 if it has rows, else "
                                  "accounts), none (accounts), or a version such as sg-v1 (must have rows; D-221)")

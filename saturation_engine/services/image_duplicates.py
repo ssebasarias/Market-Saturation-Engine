@@ -553,7 +553,7 @@ def placeholder_filename(url: str | None) -> str:
     return re.sub(r"[^a-z0-9]+", " ", name).strip()
 
 
-def is_placeholder_url(url: str | None) -> bool:
+def is_placeholder_filename(url: str | None) -> bool:
     """The image file name says it is not a product photo (``PLACEHOLDER_FILENAME_RE``: PRIVADO.png, "producto
     privado", "Imagen-no-disponible", a logo, the Shopify logo). Pure."""
     if (url or "").strip().lower().endswith(PLACEHOLDER_URL_SUFFIX):  # the H-152 rule, kept as is
@@ -593,7 +593,7 @@ def classify_main_images(
     out: dict[int, str] = {}
     for pid, url_s3, url, phash, nbytes in mains:
         pid = int(pid)
-        if is_placeholder_url(url_s3) or is_placeholder_url(url):
+        if is_placeholder_filename(url_s3) or is_placeholder_filename(url):
             out[pid] = PH_URL
         elif nbytes is not None and int(nbytes) < max_bytes:
             out[pid] = PH_SMALL

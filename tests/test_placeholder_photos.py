@@ -38,8 +38,8 @@ def test_placeholder_filename_words():
     f"{CDN}/1/1700000000logo bodega de belleza.jpg", f"{CDN}/1/1700000000logolg2025.png",
     f"{CDN}/1/1700000000sin_imagen.png", "colombia/products/9/placeholder.jpg",
 ])
-def test_is_placeholder_url_positive(url):
-    assert dup.is_placeholder_url(url), url
+def test_is_placeholder_filename_positive(url):
+    assert dup.is_placeholder_filename(url), url
 
 
 @pytest.mark.parametrize("url", [
@@ -48,8 +48,8 @@ def test_is_placeholder_url_positive(url):
     "https://privado.example.com/logo/foto-producto.jpg",  # only the file name counts, not the host or the folders
     None, "",
 ])
-def test_is_placeholder_url_negative(url):
-    assert not dup.is_placeholder_url(url), url
+def test_is_placeholder_filename_negative(url):
+    assert not dup.is_placeholder_filename(url), url
 
 
 # =============================================================================
