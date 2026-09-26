@@ -479,3 +479,21 @@ def test_build_refuses_non_empty_table_before_computing(catalog, monkeypatch):
     with pytest.raises(CommandError, match="--rebuild"):
         call_command("build_candidate_pairs", stdout=StringIO())
     assert CandidatePair.objects.count() == 1
+
+
+@pytest.mark.django_db
+def test_score_candidate_pairs_names_the_builds_present(monkeypatch, tmp_path):
+    """A rebuild named rv2.2 (D-241 follow-up) scored with the old default --pairs-build rv2.1 fails
+    with a hint instead of scoring nothing."""
+    import pandas as pd
+
+    from saturation_engine.models import CandidatePair
+    from saturation_engine.services.pair_scorer import features as F
+    from saturation_engine.services.pair_scorer import predict as P
+
+    CandidatePair.objects.create(pid_a=1, pid_b=2, build_version="rv2.2")
+    (tmp_path / "model.txt").write_text("x")
+    monkeypatch.setattr(P.Scorer, "load", classmethod(lambda cls, d: object()))
+    monkeypatch.setattr(F, "load_pair_frame", lambda build: pd.DataFrame())
+    with pytest.raises(CommandError, match=r"'rv2.1' is empty; builds in the table: \['rv2.2'\]"):
+        call_command("score_candidate_pairs", "--version", "psx", "--model-dir", str(tmp_path), stdout=StringIO())

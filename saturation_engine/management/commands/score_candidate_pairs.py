@@ -34,7 +34,8 @@ class Command(BaseCommand):
 
     def add_arguments(self, parser):
         parser.add_argument("--version", required=True, help="scorer version trained by train_pair_scorer")
-        parser.add_argument("--pairs-build", default="rv2.1", help="candidate_pairs build_version")
+        parser.add_argument("--pairs-build", default="rv2.1",
+                            help="candidate_pairs build_version (the --build-version of build_candidate_pairs)")
         parser.add_argument("--model-dir", default=None, help="default models/pair_scorer/<version>")
         parser.add_argument("--dry-run", action="store_true", help="score and summarise, write nothing")
         parser.add_argument("--summary-json", default=None, help="write the summary to this path")
@@ -50,7 +51,10 @@ class Command(BaseCommand):
         scorer = P.Scorer.load(model_dir)
         pairs = F.load_pair_frame(opts["pairs_build"])
         if not len(pairs):
-            raise CommandError(f"candidate_pairs build {opts['pairs_build']!r} is empty")
+            from saturation_engine.services.pair_scorer.provenance import current_pairs_builds
+
+            raise CommandError(f"candidate_pairs build {opts['pairs_build']!r} is empty; builds in the table: "
+                               f"{current_pairs_builds() or 'none'} (pass it with --pairs-build)")
         products = F.load_product_table()
         say(f"{len(pairs):,} pares en {opts['pairs_build']}; puntuando los entre proveedores con {version}")
         scores = P.score_pairs(pairs, products, scorer)
