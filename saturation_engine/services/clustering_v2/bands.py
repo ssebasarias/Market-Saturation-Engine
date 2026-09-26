@@ -229,8 +229,9 @@ _PACK_MEASURE = (r"(?:cm|cms|mm|mts|mt|m|metros?|ml|cc|l|lt|lts|litros?|g|gr|grs
 _PACK_PATTERNS = (
     # x2, x 10, x5u, x12und, x1 — not a dimension ("30 x 40", "30x40") nor a measure ("x 30 cm", "x 1.5 m")
     re.compile(r"(?<![a-z0-9])(?<!\d )x ?\d{1,4}(?!\d|[.,]\d)(?! ?" + _PACK_MEASURE + r"\b)"),
-    # "12 unidades", "5u", "3 pares", "10 cajas", "caja 100 sobres"
-    re.compile(r"(?<![a-z0-9.,])\d{1,4} ?" + _PACK_UNIT + r"\b"),
+    # "12 unidades", "5u", "3 pares", "10 cajas", "caja 100 sobres" — not a reference number with a leading zero
+    # ("01 Caja Sorpresa Bronce" / "03 Caja Misterio Oro" are different products, H-362)
+    re.compile(r"(?<![a-z0-9.,])(?!0)\d{1,4} ?" + _PACK_UNIT + r"\b"),
     # pack words: docena, pack, paquete, set de, lote de, unidades, pares, wholesale (x mayor, al por mayor, mayoreo,
     # mayorista)
     re.compile(r"\b(?:docenas?|pack|packs|paquetes?|paq|set de|set x|bulto|lote de|lote x"

@@ -136,6 +136,7 @@ def test_pack_signal_positive(title):
     "combo primer dia mosquetero gimnasio", "Kit Crecimiento Acelerado y Ultra Repara", "Caja de herramientas",
     "Caja de música bailarina", "MASCARILLA BOMBA RITUAL BOTANICO SOSx400", "Mancuerna Hexagonal 20 Kg Encauchetada",
     "Unidad mancuerna 5kg hexagonal hierro", "Mochila backpack antirrobo", "Máximo 3 personas", "", None,
+    "01 Caja Sorpresa Bronce", "03 Caja Misterio Oro",  # reference numbers, not counts (H-362)
 ])
 def test_pack_signal_negative(title):
     assert not bd.pack_signal(title), title
