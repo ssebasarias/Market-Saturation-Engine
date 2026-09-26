@@ -1,0 +1,61 @@
+pair_id,pid_a,pid_b,label,confidence,reason
+1508427-1835794,1508427,1835794,DIFFERENT,media,ambos cepillos de luz roja; A modelo Breo rojo con disco trasero; B gris con botón rosa en mango y otro cabezal
+1646080-2258767,1646080,2258767,UNSURE,baja,A percha secadora blanca con ventilador; B solo infografía de usos con percha verde diminuta; no se ve el modelo
+91945-912042,91945,912042,SAME,alta,mismo inflador rosa con asa azul y dos boquillas; x2 boquilla no es pack
+2031655-2181924,2031655,2181924,DIFFERENT,alta,37 piezas en maletín verde vs 46 piezas en maletín negro; otro kit
+1713468-1846837,1713468,1846837,DIFFERENT,alta,A filtro blanco Water purifier de cerámica; B filtro verde de 6 capas con cuerpo transparente
+1105432-2086072,1105432,2086072,DIFFERENT,alta,A 3 luces COB con control remoto; B lámpara redonda con sensor de movimiento recargable
+2046381-2219134,2046381,2219134,VARIANT,media,mismo dispensador rodante de huevos de 4 niveles; A transparente y B blanco
+1313493-1827612,1313493,1827612,SAME,alta,mismo masajeador EMS mariposa con pantalla; B muestra la caja Mini massage stick
+1628448-1976664,1628448,1976664,SAME,media,mismo cepillo de vapor para mascotas con mango de aro; B muestra la versión blanca y la beige
+1672456-1743995,1672456,1743995,DIFFERENT,alta,A despertador blanco con cargador inalámbrico; B reloj espejo con proyector
+1694398-1743505,1694398,1743505,SAME,alta,misma cámara robótica blanca de 3 antenas con franja azul
+1911759-1918357,1911759,1918357,DIFFERENT,alta,A compresor recargable con pantalla digital; B compresor 12V en forma de llanta con manómetro
+1502458-2239445,1502458,2239445,SAME,media,mismo cepillo secador verde y negro Avocado 2000W; la caja A dice 3D pero el cepillo es igual
+414913-452114,414913,452114,SAME,alta,mismo pulidor de uñas tipo lápiz fucsia con brocas y adaptador
+640793-1144544,640793,1144544,SAME,alta,mismo cepillo secador One Step negro con base fucsia
+1877202-2187799,1877202,2187799,DIFFERENT,alta,Curren 8475 cronógrafo negro y oro rosa vs Curren 8455 plateado de esfera azul
+627367-2260274,627367,2260274,DIFFERENT,alta,A lámpara solar tipo cámara falsa con control; B lámpara solar de 3 cabezas con panel
+891751-1906748,891751,1906748,DIFFERENT,media,misma mini máquina blanca y lila; A incluye mesa extensible (título y foto) y B es la máquina sola
+919403-2010704,919403,2010704,VARIANT,media,mismos dados Penitencias de la misma marca y caja; A versión hetero y B versión gay
+1586258-1961534,1586258,1961534,DIFFERENT,alta,A afilador blanco con ventosa; B afilador rojo y negro con mango
+600300-1638183,600300,1638183,DIFFERENT,alta,A nivel láser DeWalt 5 líneas con trípode y maletín; B nivel láser 12 líneas 3D Prtool
+1662682-1941922,1662682,1941922,DIFFERENT,alta,A aspirador nasal manual de succión con tubo; B aspirador nasal eléctrico de batería
+1676558-1732723,1676558,1732723,VARIANT,media,mismo organizador giratorio con base cilíndrica biselada y tapa domo; A blanco y B rosa con tapa ámbar
+1799618-2210446,1799618,2210446,DIFFERENT,alta,A silla de camping individual; B set de 2 sillas con nevera y sombrilla
+932775-1648645,932775,1648645,DIFFERENT,media,ambos mouse verticales; A negro brillante con franja roja; B mate con luz inferior y otra forma
+456763-2087209,456763,2087209,SAME,alta,mismo intercomunicador BT12 Wireless Earphone con micrófono y parlantes
+1977888-2098070,1977888,2098070,DIFFERENT,alta,A chaleco y pantalón negro; B blusón manga corta y pantalón ancho; otra prenda superior
+2169124-2181878,2169124,2181878,SAME,alta,mismo frasco Flexacil Ultra articulaciones fuertes
+2075434-2157904,2075434,2157904,VARIANT,baja,misma afeitadora Geemy 3 en 1 con cabezales iguales; A oro rosa sin base y B dorado con base; dudas de modelo
+140969-2150351,140969,2150351,DIFFERENT,media,A soporte con placa en X y doble brazo 14-43 pulgadas; B brazo simple con placa pequeña 14-55
+752292-2268421,752292,2268421,DIFFERENT,media,ambos humidificadores nube de lluvia; A base de madera y un botón; B base blanca de 3 botones con control
+191853-1089765,191853,1089765,VARIANT,baja,ambos turbantes de microfibra para cabello; A con bordado de fresa y B lisos en varios colores
+1713432-2178193,1713432,2178193,SAME,alta,mismo exprimidor recargable blanco con base menta y pico dosificador
+874748-884150,874748,884150,VARIANT,media,mismo masajeador de cuello en forma de T con botón; A blanco y B negro
+1885904-1920508,1885904,1920508,DIFFERENT,alta,A lámpara solar de 3 cabezas 192 LED; B luces solares de borde para escalón x4
+1291018-1331545,1291018,1331545,SAME,alta,misma taza mezcladora automática café y beige; A muestra además la blanca
+551056-1634791,551056,1634791,DIFFERENT,media,A estante blanco tubular con barandas curvas; B estante negro de marco cuadrado y repisas planas
+1194349-1663574,1194349,1663574,SAME,media,mismos audífonos tipo AirPods 3 con estuche blanco; A render genérico y B foto real Muvi Tec
+318396-865950,318396,865950,SAME,alta,mismo rizador de pestañas eléctrico rosado con anillo de luz verde
+919127-1009712,919127,1009712,DIFFERENT,alta,A dispensador con portaesponja y compartimento de esponjilla; B dispensador de bomba al presionar esponja
+1891221-2083974,1891221,2083974,DIFFERENT,alta,A set Texas Holdem en lata con tapete; B set de fichas en maletín de aluminio
+908263-1694626,908263,1694626,SAME,alta,mismo depilador de cejas Flawless Brows blanco y dorado; misma caja
+1328862-1644114,1328862,1644114,DIFFERENT,alta,A dispensador rodante blanco de 4 niveles; B cajones abatibles de 3 niveles para huevos
+626217-1916275,626217,1916275,VARIANT,baja,misma fragancia Hugo Dark Blue; foto A caja 125 ml (dice after shave); B 75 ml con perfumero de regalo
+136724-270890,136724,270890,SAME,alta,misma plancha Remington Shine Therapy aguacate y macadamia verde
+309524-1878693,309524,1878693,VARIANT,media,misma memoria ADATA 64 GB con adaptador; A empaque Premier morado y B empaque A1 V10 naranja
+2162091-2189754,2162091,2189754,DIFFERENT,alta,Curren 8291 cronógrafo en cuero café vs Curren 8437 octogonal azul en silicona
+1252971-2048859,1252971,2048859,DIFFERENT,alta,A linterna de cabeza COB delgada; B linterna XJ-5206 grande de foco redondo
+1207692-2048195,1207692,2048195,DIFFERENT,alta,A secador moldeador 5 en 1 con cabezales intercambiables; B cepillo One Step de un solo cabezal
+2075828-2078130,2075828,2078130,SAME,alta,mismo frasco Lemme Burn 60 cápsulas y caja
+735109-1815445,735109,1815445,DIFFERENT,alta,A set de utensilios de silicona con mango de madera; B batería de ollas de 13 piezas
+1939772-2098549,1939772,2098549,SAME,alta,misma impresora térmica portátil PT-210 negra y naranja
+1935179-2087902,1935179,2087902,SAME,alta,mismo frasco Oil of Oregano Micro Ingredients 100 cápsulas blandas
+1716718-2104734,1716718,2104734,DIFFERENT,alta,A luz redonda plateada con lente blanco; B luz trasera roja rectangular USB
+1966539-2141971,1966539,2141971,VARIANT,alta,mismo trío Totto morral+lonchera+cartuchera; A azul con verde y B rosado
+94636-2162804,94636,2162804,SAME,alta,mismo lubricante Sen Intimo anal desensibilizante 30 ml con caja
+1749184-1760466,1749184,1760466,DIFFERENT,media,A cepillo Avocado 3D Power verde; B cepillo One Step negro y fucsia; otra marca y modelo
+1153628-2078664,1153628,2078664,DIFFERENT,alta,A minifiltro de grifo con tapa de color y 5 capas; B purificador blanco de cerámica con desviador
+1822850-2244744,1822850,2244744,DIFFERENT,media,A organizador gris con ranuras inclinadas para cubiertos; B organizador negro expandible de 5 ranuras rectas
+1657488-1872413,1657488,1872413,DIFFERENT,media,ambas hidrolavadoras inalámbricas de 6 chorros; A otro cuerpo con gatillo amarillo y maletín; B Bravolu sin maletín

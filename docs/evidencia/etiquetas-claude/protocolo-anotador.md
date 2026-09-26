@@ -49,3 +49,6 @@ contar proveedores por producto sea correcto. La pregunta operativa es: «si un 
 - Etiquetar SAME por un título casi idéntico cuando las fotos muestran modelos distintos.
 - Etiquetar DIFFERENT por el fondo de la foto o el color cuando el artículo es el mismo (→ VARIANT/SAME).
 - Decidir con una sola foto cuando hay galería: mira todas las que haya.
+
+## Convención D-370 (2026-09-26): original frente a réplica con la misma foto = DIFFERENT
+Misma foto y caja, precio 4× o más y una pista de original/réplica (título «original», «1.1», «réplica»; proveedor «originales») → DIFFERENT, confianza media (baja si la única pista es el precio), razón «original vs réplica». Sin pista de réplica ni de paquete, misma foto = SAME aunque el precio difiera.

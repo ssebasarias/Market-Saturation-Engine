@@ -1,0 +1,61 @@
+pair_id,pid_a,pid_b,label,confidence,reason
+1910374-2210844,1910374,2210844,DIFFERENT,alta,A bota alta de gamuza con parche animal print; B tenis bajo bolichero todo estampado leopardo
+1966180-1986623,1966180,1986623,DIFFERENT,alta,frascos y etiquetas de marcas distintas (A frasco oscuro con colágeno; B blanco masticable); además x1 vs x2
+1635751-1650425,1635751,1650425,DIFFERENT,media,A batidora blanca genérica 100 W; B RAF R.6633B de base negra y 260 W; otro molde y marca
+2162078-2195414,2162078,2195414,DIFFERENT,alta,Nike P6000 blanco vs Nike Motiva blanco con negro; modelos distintos
+457979-2190874,457979,2190874,UNSURE,media,A camiseta retro 1990 de tela lisa; B solo muestra el escudo sobre tela texturizada; no se ve el modelo
+1837017-2219202,1837017,2219202,DIFFERENT,alta,A tendedero plegable de 3 niveles azul; B perchero negro con barra y cesto de ropa
+1924031-2046613,1924031,2046613,DIFFERENT,alta,combos de perfumes distintos: A x4 (Asad; Khamrah; Club de Nuit; Oud) vs B x3 (1 Million; Khamrah; Invictus)
+1764446-1962127,1764446,1962127,DIFFERENT,alta,combos distintos: A x6 perfumes dama surtidos vs B x4 (Good Girl; Coco; Olympea; Yara)
+2068374-2137580,2068374,2137580,DIFFERENT,alta,A frasco de gomitas Greensofg vs B bolsa de cápsulas blandas Micro Ingredients; marcas y formato distintos
+2051857-2245153,2051857,2245153,DIFFERENT,alta,encendedor eléctrico de cocina vs sartén eléctrico; productos sin relación
+1344076-1426054,1344076,1426054,DIFFERENT,alta,A sandalia plataforma tipo chancla de dedo lisa; B sandalia deportiva Tommy con velcro y tiras
+1860903-2044567,1860903,2044567,DIFFERENT,alta,A intercomunicador Y20 Max con luces RGB; B BT12 de otra carcasa; modelos distintos
+2109473-2110858,2109473,2110858,DIFFERENT,media,A Micro Ingredients con aceite de comino negro; B bolsa sin marca con aceite de oliva; fórmula y marca distintas
+1877412-2133817,1877412,2133817,DIFFERENT,alta,A combo de 2 perfumes (Born in Roma negro + Mont Blanc Legend) y atomizador; B un solo Born in Roma Ivory
+1569763-2230158,1569763,2230158,SAME,media,mismo combo aguacate Shine Therapy (plancha verde + cepillo); solo cambia la marca impresa Remington vs Pronova
+2178460-2228840,2178460,2228840,DIFFERENT,alta,A reloj T500 Ultra suelto; B combo reloj ultra 18 + audífonos + 7 correas
+617403-2115687,617403,2115687,DIFFERENT,alta,A almohadillas de silicona de repuesto S/M/L; B los audífonos AirPods Pro completos; accesorio vs producto
+666742-2214807,666742,2214807,DIFFERENT,alta,A plana con gran moño de satín; B plana de tiras finas con nudos; diseños distintos
+1817417-2200228,1817417,2200228,DIFFERENT,alta,A Lacoste L.12.12 Blanc Eau Intense frasco verde; B L.12.12 Blanc frasco blanco; otra fragancia
+137551-326520,137551,326520,SAME,baja,mismo parche anatómico en forma de nube x10 para vértebras; A foto de uso genérica y parche más marrón
+570926-1997045,570926,1997045,DIFFERENT,alta,A reloj adhesivo 3D con números romanos y gatos ZH020-B; B ZH1736 con hada; hojas y estrellas
+809873-1840008,809873,1840008,DIFFERENT,alta,A tenis caballero blanco con azul y rojo; B tenis dama crema con dorado; modelos distintos
+386414-846852,386414,846852,DIFFERENT,alta,cuadros navideños de 5 piezas con motivos distintos: A árbol nevado nocturno; B Papá Noel
+450731-1868006,450731,1868006,DIFFERENT,media,A rodillo de hielo en cápsula lisa; B molde de hielo con textura ondulada y cepillo limpiador; otro modelo
+48832-1251509,48832,1251509,DIFFERENT,alta,A kit Pbold amarillo convertible en pesa rusa; B mancuernas negras y rojas con barra; modelos distintos
+407627-1709185,407627,1709185,DIFFERENT,alta,A mouse AAA-428 negro con calavera; B iMICE X5 con patrón de grietas iluminado; modelos distintos
+1540212-2095991,1540212,2095991,DIFFERENT,alta,cangrejo musical que camina vs pulpo spinner de bolitas; juguetes distintos
+47976-2210842,47976,2210842,DIFFERENT,alta,A lámpara solar cuadrada de jardín AS-0506; B aplique solar de pared con sensor; otro diseño
+2160510-2176239,2160510,2176239,DIFFERENT,alta,A lámpara solar de calle con control remoto; B aplique solar de pared de 100 LED; otro producto
+2072957-2247287,2072957,2247287,DIFFERENT,media,A cámara solar 4G de doble lente; B cámara solar wifi S31A de 3 lentes; modelos distintos
+1566073-1630126,1566073,1630126,DIFFERENT,alta,A aspiradora tipo pistola con batería en caja; B aspiradora de mano negra con aro verde y base; modelos distintos
+469788-1722493,469788,1722493,DIFFERENT,alta,Viva la Juicy de Juicy Couture vs Miss Dior; fragancias distintas
+2113640-2138917,2113640,2138917,DIFFERENT,alta,A tenis Fila negro con suela caramelo; B tenis Nike azul; modelos y marcas distintos
+770477-1891443,770477,1891443,DIFFERENT,alta,Lattafa Amethyst (Badee Al Oud morado) vs Lattafa Eclaire; fragancias distintas
+2126851-2139794,2126851,2139794,DIFFERENT,alta,A caja organizadora de 15 huevos; B rebanador de huevo cocido; función distinta
+1746030-1924956,1746030,1924956,DIFFERENT,alta,A kit secador 11 en 1 con plancha y rizador; B secador WmarkPro NG-9117 suelto; combo vs otro modelo
+1760295-2184893,1760295,2184893,DIFFERENT,alta,A lámpara de uñas de mesa 168 W con soporte de celular; B lámpara UV de mano inalámbrica
+2094102-2135067,2094102,2135067,DIFFERENT,alta,A parlante cuadrado RGB con asa MS-1950; B parlante redondo de ducha con ventosa
+1724282-1923992,1724282,1923992,SAME,media,mismo micrófono de solapa K9 sencillo con receptor; A no precisa conector y B dice tipo C
+1931336-1980502,1931336,1980502,DIFFERENT,alta,A bolsa Wellys de 120 gomitas; B frasco Natural Health de 60 gomitas; marcas y fórmula distintas
+684508-2040215,684508,2040215,DIFFERENT,alta,A espumador de leche recargable; B mini masajeador de tres patas; productos sin relación
+1607832-1933464,1607832,1933464,DIFFERENT,media,A tabla redonda de mármol sobre base de bambú; B tabla giratoria en forma de cuña con 3 cuchillos; otro diseño
+906852-1955999,906852,1955999,DIFFERENT,alta,A molde de hielo en cápsula con tapa de flor; B rodillo de hielo con mango; otro producto
+625253-2000034,625253,2000034,DIFFERENT,alta,A torno de uñas tipo lápiz rosado con fresas; B lima eléctrica para bebé en estuche; otro producto
+1790369-1907736,1790369,1907736,DIFFERENT,alta,quita motas eléctrico vs encendedor eléctrico de cocina; productos sin relación
+192497-846646,192497,846646,DIFFERENT,alta,cuadros de 5 piezas con imágenes distintas: A caballos blancos al atardecer; B caballo negro galopando
+1190954-2131218,1190954,2131218,DIFFERENT,alta,A pistola KH-320 negra con 4 cabezales; B pistola crema con cabezal de 3 bolas y 10 accesorios
+2094148-2131514,2094148,2131514,DIFFERENT,alta,A lámpara solar de clip YD-58A; B lámpara solar de poste SL-180 con sensor; modelos distintos
+214756-963481,214756,963481,DIFFERENT,alta,A funda astronauta con soporte para iPhone 14 Pro Max; B funda transparente para iPhone 12 Pro Max
+1676614-1827283,1676614,1827283,DIFFERENT,alta,A rueda abdominal doble simple con tapete; B rodillo con apoyo de codos y temporizador; otro modelo
+1973577-2096799,1973577,2096799,DIFFERENT,alta,A Mandarin Sky + perfumero; B combo Erba Pura + Mandarin Sky Elixir + perfumero; combo vs componente
+1811892-2087129,1811892,2087129,DIFFERENT,media,A media térmica afelpada lisa hasta la cintura; B media con cuco (panty) negro integrado; otro diseño
+915458-2186167,915458,2186167,DIFFERENT,alta,A electroestimulador con pantuflas y control blanco; B cinturón abdominal EMS; otro producto
+2012100-2031402,2012100,2031402,SAME,media,mismo peluche capibara brazalete de muñeca con tortuga verde a la espalda; cambia solo la foto
+2258506-2279861,2258506,2279861,DIFFERENT,alta,máscara de payaso vs máscara de la monja; personajes distintos
+300414-1947438,300414,1947438,DIFFERENT,alta,A audífonos A9 Pro blancos con estuche de pantalla táctil; B M10 negros con estuche espejo; modelos distintos
+2098585-2273195,2098585,2273195,DIFFERENT,alta,A báscula redonda de vidrio simple; B báscula negra cuadrada Bluetooth de composición corporal
+1684665-2124927,1684665,2124927,DIFFERENT,alta,A linterna tubular COB LN-2; B mini linterna COB cuadrada tipo llavero con regla; otro diseño
+1981206-2077265,1981206,2077265,DIFFERENT,alta,Sanda 6235 digital-análogo caja rectangular vs Curren 8402 cronógrafo redondo; modelos y marcas distintos
+1771442-2007880,1771442,2007880,DIFFERENT,media,reflector solar Jortan 500 W vs reflector solar genérico 200 W con control; otra potencia y marca

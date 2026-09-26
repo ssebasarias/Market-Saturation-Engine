@@ -37,7 +37,7 @@
 ## 5. Números (con fuente)
 | Qué | Anoche | Ahora | Fuente |
 |---|---|---|---|
-| Productos en la base | 25,958 | ≈ 200,000 (+ segunda pasada en curso) | logs del loader, `estado-actual.md` |
+| Productos en la base | 25,958 | 190,085 (+ segunda pasada en curso; corregido, ver §9) | logs del loader, `estado-actual.md` |
 | Catálogo real estimado | desconocido | 243,200 ± 1,500 | H-280, `05-anexo-mediciones` |
 | Cobertura del build | 11 % (`cv2.3`) | 45 % (`cv2.5`) → **69 % (`cv2.7`)** | H-214, H-280, refresco |
 | Etiquetas de pares | 0 | 1,554 (CLAUDE; 654 de ellas verifican los top-100 de `cv2.5` y `cv2.7`) | `2026-09-25-etiquetas-claude.md` |
@@ -75,3 +75,4 @@
 - Segunda pasada del catálogo: página 1,442 de ≈ 4,688 a las 08:41, cero bloqueos; termina hacia las 18:30. Después: vectorizar lo nuevo y construir `cv2.8` con ≈ 86 % del catálogo.
 - Cifra corregida: la base tiene 190,085 productos (no «≈ 205,000» como decía el borrador de las 06:45).
 
+- 09:02 **hallazgo importante del lote `b06`**: de las tres reglas automáticas medidas, la que descarta pares con poca señal acierta 96 % (bien), pero la que **fusiona** dos productos por «foto parecida y título parecido» acierta solo **43 %**: en el build actual eso son del orden de 80,000–130,000 fusiones falsas, que restan unicidad a candidatos reales. La regla que descarta «misma foto con precios muy distintos» acierta 64 %: falla sobre todo con perfumes originales frente a réplicas (misma foto, precio 4–7×) y con precios absurdos. Ya hay un agente ajustando las reglas (`bands-v4`) con estas 1,854 etiquetas; si mejora con datos, el build de la tarde (`cv2.8`) sale con las reglas nuevas. Nueva convención: original y réplica con la misma foto se etiquetan como productos distintos.

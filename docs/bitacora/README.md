@@ -67,7 +67,9 @@ estaban en D-012 (H-145).
 | agente-bandas † (`bands-v3`: `PRICE_GAP` consciente de paquetes, fotos marcador; `ranking-v2m`; rama `feat/bands-v3`) | H-360…H-369 | D-330…D-339 | [evidencia](../evidencia/2026-09-26-bands-v3.md) |
 | orquestador-noche (25→26 sep: adopciones D-360…D-364; hallazgos en el rango diurno H-217…H-219) † | — | D-360…D-369 | [informe-dia-2026-09-25.md](informe-dia-2026-09-25.md) |
 | agente-ingenieria-2 † (`ranking_report --ranking`, informe de identidades por muestra, alineación de `image_hashes`, cola `rule`, lote `b06`; rama `fix/ingenieria-2`) | H-380…H-389 | D-350…D-359 | [evidencia](../evidencia/2026-09-26-ingenieria-2.md) |
-| **libres** | **H-155…H-159, H-177…H-179, H-390 en adelante** | **D-090…D-099, D-135…D-139, D-166…D-169, D-370 en adelante** | — |
+| orquestador-mañana (26 sep: disco, VM de WSL, lote `b06`, reglas medidas, `b07`) | H-390…H-399 | D-370…D-379 | [cronología](cronologia.md) |
+| agente-bandas-2 † (`bands-v4`: `VISUAL_TITLE`, `PRICE_GAP` misma foto, marcadores por proveedor; rama `feat/bands-v4`) | H-400…H-409 | D-380…D-389 | [evidencia](../evidencia/2026-09-26-bands-v4.md) |
+| **libres** | **H-155…H-159, H-177…H-179, H-410 en adelante** | **D-090…D-099, D-135…D-139, D-166…D-169, D-390 en adelante** | — |
 
 Una sesión nueva pide un rango libre al orquestador (o al dueño) y lo anota en esta tabla **antes** de escribir
 el primer ID. Si dos entradas comparten ID por error (ya pasó con H-003, ver H-146), no se renumera la antigua: se
