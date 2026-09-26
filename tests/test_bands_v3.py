@@ -105,7 +105,7 @@ def test_bands_v3_is_bands_v2vt_plus_the_two_fixes():
     assert BANDS_CONFIGS["bands-v3"] is BANDS_V3 and BANDS_V3["version"] == "bands-v3"
     diff = {k for k in set(BANDS_V2VT) | set(BANDS_V3) if BANDS_V2VT.get(k) != BANDS_V3.get(k)}
     assert diff == {"version", "price_gap_pack_aware", "pack_visual_min", "pack_phash_max", "pack_price_ratio_band",
-                    "placeholder_photo_guard", "placeholder_photo_blocks_scorer"}
+                    "pack_price_blocks_scorer", "placeholder_photo_guard", "placeholder_photo_blocks_scorer"}
     assert BANDS_V3["pack_visual_min"] == 0.93 and BANDS_V3["pack_phash_max"] == 2
     assert BANDS_V3["pack_price_ratio_band"] == [8.0, 12.0]
     assert BANDS_V3["placeholder_photo_guard"] == ["PHASH", "VISUAL_HIGH"]
@@ -214,13 +214,18 @@ def test_placeholder_photo_stops_phash_and_visual_high():
         ("GRAY", bd.R_GRAY_PLACEHOLDER)]
 
 
-def test_scorer_does_not_accept_through_a_placeholder_photo():
-    pt = table([NO_DISPONIBLE, PACKS["humidificador (un cero de más)"]])
+def test_scorer_does_not_accept_through_a_placeholder_photo_nor_a_pack_price():
+    pt = table([NO_DISPONIBLE, PACKS["humidificador (un cero de más)"], rec(260977, 2014051, 0.90, 30, 0.4, 0.3, 2e4)])
     d = bd.classify_pairs(pt, BANDS_V3)
-    assert d.band.tolist() == ["GRAY", "GRAY"] and d.scorer_no_accept.tolist() == [True, False]
-    ch = bd.apply_scorer(d, np.array([0.90, 0.908]), SCORER_V2)
-    assert d.band.tolist() == ["GRAY", "ACCEPT"] and d.reason[1] == bd.R_SCORER_ACCEPT
-    assert ch["accept"] == 1 and ch["accept_blocked_placeholder"] == 1
+    assert d.band.tolist() == ["GRAY", "GRAY", "GRAY"] and d.scorer_no_accept.tolist() == [True, True, False]
+    ch = bd.apply_scorer(d, np.array([0.90, 0.908, 0.9]), SCORER_V2)
+    # the placeholder pair and the pack pair stay GRAY (pending duplicates for the winners, pairs for the judge)
+    assert d.band.tolist() == ["GRAY", "GRAY", "ACCEPT"] and d.reason[1] == bd.R_GRAY_PACK_PRICE
+    assert ch["accept"] == 1 and ch["accept_blocked"] == 2
+    # with pack_price_blocks_scorer off the scorer accepts the pack pair (p 0.908: the humidifier, SAME)
+    d = bd.classify_pairs(table([PACKS["humidificador (un cero de más)"]]), dict(BANDS_V3, pack_price_blocks_scorer=False))
+    bd.apply_scorer(d, np.array([0.908]), SCORER_V2)
+    assert (d.band[0], d.reason[0]) == ("ACCEPT", bd.R_SCORER_ACCEPT)
     # it may still reject
     d = bd.classify_pairs(table([NO_DISPONIBLE]), BANDS_V3)
     bd.apply_scorer(d, np.array([0.001]), SCORER_V2)
@@ -228,7 +233,7 @@ def test_scorer_does_not_accept_through_a_placeholder_photo():
     # bands-v2vt: no block, no extra counter
     d = bd.classify_pairs(table([dict(NO_DISPONIBLE, phash_min_hamming=30, visual_cos=0.9)]), BANDS_V2VT)
     ch = bd.apply_scorer(d, np.array([0.9]), SCORER_V2)
-    assert d.band[0] == "ACCEPT" and "accept_blocked_placeholder" not in ch
+    assert d.band[0] == "ACCEPT" and "accept_blocked" not in ch
 
 
 def test_bands_v3_needs_the_placeholder_flags():

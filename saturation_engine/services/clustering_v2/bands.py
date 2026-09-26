@@ -413,8 +413,9 @@ class Decisions:
     band_source: np.ndarray = None  # object: RULES | HUMAN | CLAUDE | JUDGE | SCORER; None = GRAY (undecided)
     p_same: np.ndarray = None  # float64: calibrated P(same product) of pair_scores (NaN = no score)
     scorer_version: np.ndarray = None  # object: pair_scores.model_version of p_same (None = no score)
-    #: bands-v3 (D-331): pairs the scorer may not ACCEPT (a main photo is a placeholder and ``visual_cos``, the main
-    #: feature of the scorer, compares two banners); it may still REJECT them
+    #: bands-v3 (D-330, D-331): pairs the scorer may not ACCEPT — a main photo is a placeholder (``visual_cos``, the
+    #: main feature of the scorer, compares two banners) or a pack-rescued PRICE_GAP (the scorer has no label in that
+    #: zone, H-317/H-362); it may still REJECT them
     scorer_no_accept: np.ndarray = None  # bool
     cfg: dict = field(default_factory=dict)
 
@@ -561,7 +562,8 @@ def classify_pairs(pt: PairTable, cfg: Mapping = BANDS_V1,
         band=band, band_initial=band.copy(), reason=reason, fused=fused, no_visual=no_visual,
         weight=np.zeros(n, dtype=np.float64), join_method=join, veto=np.zeros(n, dtype=bool),
         same_supplier=same, cfg=dict(cfg),
-        scorer_no_accept=(g["marker"].copy() if cfg.get("placeholder_photo_blocks_scorer") else z.copy()),
+        scorer_no_accept=((g["marker"] if cfg.get("placeholder_photo_blocks_scorer") else z)
+                          | ((reason == R_GRAY_PACK_PRICE) if cfg.get("pack_price_blocks_scorer") else z)),
     )
     if human_labels:
         _apply_human(d, pt, human_labels, label_sources)
@@ -774,7 +776,7 @@ def apply_scorer(d: Decisions, p_same, cfg: Mapping) -> Counter:
     d.scorer_version[has] = cfg.get("model_version")
     gray = (d.band == GRAY) & ~d.same_supplier
     sb = scorer_band(p, accept_at, reject_below)
-    blocked = gray & (sb == ACCEPT) & d.scorer_no_accept  # bands-v3: placeholder photo (D-331)
+    blocked = gray & (sb == ACCEPT) & d.scorer_no_accept  # bands-v3: placeholder photo / pack price (D-330, D-331)
     acc = gray & (sb == ACCEPT) & ~d.scorer_no_accept
     rej = gray & (sb == REJECT)
     d.band[acc], d.reason[acc], d.join_method[acc], d.band_source[acc] = ACCEPT, R_SCORER_ACCEPT, J_SCORER, SRC_SCORER
@@ -789,8 +791,8 @@ def apply_scorer(d: Decisions, p_same, cfg: Mapping) -> Counter:
         "gray_after": int((gray & ~acc & ~rej).sum()),
         "gray_without_score": int((gray & ~has).sum()),
     })
-    if d.scorer_no_accept.any():  # bands-v3 only (placeholder_photo_blocks_scorer)
-        out["accept_blocked_placeholder"] = int(blocked.sum())
+    if d.scorer_no_accept.any():  # bands-v3 only (placeholder_photo_blocks_scorer, pack_price_blocks_scorer)
+        out["accept_blocked"] = int(blocked.sum())
     return out
 
 

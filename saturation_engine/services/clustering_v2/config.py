@@ -112,6 +112,11 @@ BANDS_V3: dict = {
     "pack_visual_min": 0.93,
     "pack_phash_max": 2,
     "pack_price_ratio_band": [8.0, 12.0],
+    # ... and the scorer does not accept those pairs (it may reject them): no labelled pair of this zone exists (H-317)
+    # and in cv2.5 it would accept 22 of the 589 rescued pairs, some of them other products (a bronze vs a gold mystery
+    # box, an original perfume vs a replica; H-362). They stay GRAY: a pending duplicate with q = p_same for the
+    # winners and a pair for the judge / the verification queue
+    "pack_price_blocks_scorer": True,
     # (b) a main photo that is a placeholder ("PRODUCTO PRIVADO", "imagen no disponible", logos:
     # ``image_duplicates.placeholder_main_images``, the H-150/H-152 detection) makes the image rules meaningless:
     # PHASH and VISUAL_HIGH do not accept (GRAY_PLACEHOLDER_PHOTO) and the scorer, whose first feature is the visual

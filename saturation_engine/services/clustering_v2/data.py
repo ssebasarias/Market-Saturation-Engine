@@ -143,11 +143,14 @@ def load_catalog(limit: int | None = None, created_before=None) -> Catalog:
 def attach_placeholder_images(cat: Catalog, placeholders: dict[int, str] | None = None) -> dict:
     """Fill ``cat.placeholder_image`` (the main photo of the listing is a placeholder) with
     ``image_duplicates.placeholder_main_images`` — the H-150/H-152 detection of the review queue: ``PRIVADO.png`` and
-    the other known placeholder file names, a file under 3 KB, a known placeholder pHash, or a pHash shared by >= 6
-    products with incoherent titles. Read-only. Returns counters by reason (bands-v3, D-331)."""
+    the other placeholder file names, a flat pHash, a known placeholder pHash, or a pHash shared by >= 6 products with
+    incoherent titles; without the under-3-KB rule of the queue (H-361). Read-only. Returns counters by reason
+    (bands-v3, D-331)."""
     from saturation_engine.services import image_duplicates as dup
 
-    found = dup.placeholder_main_images(cat.pids.tolist()) if placeholders is None else placeholders
+    # small_files=False: a main photo under 3 KB is usually a real thumbnail (H-361)
+    found = (dup.placeholder_main_images(cat.pids.tolist(), small_files=False) if placeholders is None
+             else placeholders)
     flag = np.zeros(len(cat), dtype=bool)
     if found and len(cat):
         ids = np.array(sorted(found), dtype=np.int64)

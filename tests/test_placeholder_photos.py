@@ -45,6 +45,8 @@ def test_is_placeholder_filename_positive(url):
 @pytest.mark.parametrize("url", [
     f"{CDN}/260977/17018990521701899052sirena.jpg", f"{CDN}/1/1700000000catálogo veluros.jpg",
     f"{CDN}/1/1700000000varios colores disponibles (3).jpg", f"{CDN}/1/1700000000mayoristas de men catalogo (20).jpg",
+    f"{CDN}/375737/1714431136ORGANIZADOR DC-16253 CON LOGO CON BROCHAS.jpg", f"{CDN}/1/1700000000gorra sin logo.jpg",
+    f"{CDN}/1/1700000000profanalogo1.jpg", f"{CDN}/1/1700000000odontologo juego 6.jpg",
     "https://privado.example.com/logo/foto-producto.jpg",  # only the file name counts, not the host or the folders
     None, "",
 ])
@@ -74,6 +76,19 @@ def test_classify_main_images_reasons():
     }
     assert dup.classify_main_images(mains, shared) == {
         1: dup.PH_URL, 2: dup.PH_SMALL, 3: dup.PH_KNOWN_HASH, 4: dup.PH_SHARED}
+    # bands-v3 / ranking-v2m: no small-file rule (a thumbnail under 3 KB is usually a real photo, H-361)
+    assert dup.classify_main_images(mains, shared, small_files=False) == {
+        1: dup.PH_URL, 3: dup.PH_KNOWN_HASH, 4: dup.PH_SHARED}
+    # a flat picture (blank frame) is a placeholder whatever its size
+    flat = [(20, None, "x/g.png", "8000000000000000", 50000), (21, None, "x/h.png", "fffffffffffffeff", 700),
+            (22, None, "x/i.png", "8080808080800000", 165)]
+    assert dup.classify_main_images(flat, {}, small_files=False) == {20: dup.PH_FLAT, 21: dup.PH_FLAT, 22: dup.PH_FLAT}
+
+
+def test_is_flat_phash():
+    assert dup.is_flat_phash("8000000000000000") and dup.is_flat_phash("0000000000000000")
+    assert dup.is_flat_phash("ffffffffffffffff") and not dup.is_flat_phash("0123456789abcdef")
+    assert not dup.is_flat_phash(None) and not dup.is_flat_phash("zz")
 
 
 def test_classify_main_images_samples_a_huge_family():

@@ -581,7 +581,8 @@ def load_value_features(build: str, cluster_ids: Sequence[int] | None = None, cf
         # ranking-v2m (D-332): the H-150/H-152 detection of the review queue, over the listings of these clusters
         from saturation_engine.services.image_duplicates import placeholder_main_images
 
-        marked = placeholder_main_images({x.product_id for f in feats.values() for x in f.listings})
+        marked = placeholder_main_images({x.product_id for f in feats.values() for x in f.listings},
+                                         small_files=False)  # a file under 3 KB is usually a thumbnail (H-361)
         if marked:
             for f in feats.values():
                 f.listings = [dataclasses.replace(x, photo_placeholder=True) if x.product_id in marked else x

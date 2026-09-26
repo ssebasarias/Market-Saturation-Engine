@@ -514,9 +514,11 @@ PLACEHOLDER_URL_SUFFIX = "privado.png"
 #: exactly ``PRIVADO.png``), ~540 "…logo…" (a shop logo instead of the product), 22 "…shopify…" and 24 "…no
 #: disponible…" (docs/evidencia/2026-09-26-bands-v3.md §2). The words are matched on the file name only (not the
 #: host), lower case, without accents, with every non-alphanumeric run turned into a space ("senal_privado_en" and
-#: "img privado (2)" match; "catalogo", "disponibles" do not).
+#: "img privado (2)" match; "catalogo", "disponibles", "organizador con logo con brochas" — a product that carries a
+#: logo — do not).
 PLACEHOLDER_FILENAME_RE = re.compile(
-    r"\b(?:privad[oa]s?|logo\w*|shopify|no ?disponible|sin ?imagen|no ?image|placeholder|image not found)\b"
+    r"\b(?:privad[oa]s?|(?<!con )(?<!sin )logo\w*|shopify|no ?disponible|sin ?imagen|no ?image|placeholder"
+    r"|image not found)\b"
 )
 #: pHash (hex, ``image_hashes.phash``) of known placeholder pictures on main photos (H-317, D-331), checked by eye:
 #: the "PRODUCTO PRIVADO · Mercado Corato" banners (two files, 4 + 2 listings, fewer than ``GENERIC_MIN_PRODUCTS``
@@ -527,15 +529,21 @@ KNOWN_PLACEHOLDER_PHASHES: frozenset[str] = frozenset({
     "bac7c1cc3c1acf30",  # PRODUCTO PRIVADO · Mercado Corato (escudo), 1763028…
     "ae98fd673091c21e",  # IMAGEN NO DISPONIBLE (círculo rojo), 1817367, 2093755…
 })
-#: A main image under 3 KB is an icon or a blank frame, not a product photo.
+#: A main image under 3 KB is an icon or a blank frame, not a product photo — for the review queue (H-152). bands-v3
+#: and ranking-v2m do **not** use this rule (``small_files=False``): 8 of 10 main photos under 3 KB of a random sample
+#: of ``cv2.5`` were real product thumbnails (docs/evidencia/2026-09-26-bands-v3.md §2); they use the flat-hash rule.
 PLACEHOLDER_MAX_BYTES = 3000
+#: A pHash with at most this many bits set (or at least 64 minus it) is a flat, blank picture: the DCT pHash sets
+#: about half of the 64 bits of any real photo (the coefficients above their median).
+PLACEHOLDER_FLAT_MAX_BITS = 8
 #: The title coherence of a very large pHash family is computed on a deterministic sample of this many products
 #: (``title_coherence`` enumerates every title pair: a hub shared by thousands of listings would not fit in memory).
 PLACEHOLDER_COHERENCE_SAMPLE = 200
 
 #: Why a main image is a placeholder (value of :func:`placeholder_main_images`).
 PH_URL = "url"  # file name of a placeholder (PRIVADO.png, Imagen-no-disponible, a logo…)
-PH_SMALL = "archivo_pequeno"  # file under PLACEHOLDER_MAX_BYTES
+PH_SMALL = "archivo_pequeno"  # file under PLACEHOLDER_MAX_BYTES (review queue only)
+PH_FLAT = "hash_plano"  # a blank / flat picture (pHash with <= PLACEHOLDER_FLAT_MAX_BITS bits set, or >= 64 - that)
 PH_KNOWN_HASH = "hash_conocido"  # pHash in KNOWN_PLACEHOLDER_PHASHES
 PH_SHARED = "hash_compartido"  # exact pHash shared by >= min_products products with incoherent titles
 
@@ -562,6 +570,15 @@ def is_placeholder_filename(url: str | None) -> bool:
     return bool(name) and PLACEHOLDER_FILENAME_RE.search(name) is not None
 
 
+def is_flat_phash(phash: str | None, max_bits: int = PLACEHOLDER_FLAT_MAX_BITS) -> bool:
+    """The hex pHash of a blank / flat picture (few or almost all bits set). Pure."""
+    try:
+        bits = int(str(phash), 16).bit_count()
+    except (TypeError, ValueError):
+        return False
+    return bits <= max_bits or bits >= 64 - max_bits
+
+
 def _family_coherence(titles: Mapping[int, str], sample: int = PLACEHOLDER_COHERENCE_SAMPLE) -> float:
     pids = sorted(titles)
     if len(pids) > sample:
@@ -577,6 +594,7 @@ def classify_main_images(
     max_title_coherence: float = GENERIC_MAX_TITLE_COHERENCE,
     max_bytes: int = PLACEHOLDER_MAX_BYTES,
     known_hashes: Iterable[str] = KNOWN_PLACEHOLDER_PHASHES,
+    small_files: bool = True,
 ) -> dict[int, str]:
     """``{product_id: reason}`` of the products whose main image is a placeholder. Pure (the SQL is in
     :func:`placeholder_main_images`).
@@ -586,7 +604,8 @@ def classify_main_images(
     ``shared_titles``: ``{phash: {product_id: title}}`` for the pHashes of those main images; a pHash counts as a
     placeholder when it has ``min_products`` or more products whose titles are incoherent (``title_coherence`` below
     ``max_title_coherence``), the rule of :func:`find_generic_images` on exact matches. Reasons are checked in the
-    order URL, small file, known pHash, shared pHash (the first one wins).
+    order file name, flat pHash, small file (only with ``small_files``, the review queue), known pHash, shared pHash
+    (the first one wins).
     """
     known = {str(h).lower() for h in known_hashes}
     generic_hash: dict[str, bool] = {}
@@ -595,7 +614,9 @@ def classify_main_images(
         pid = int(pid)
         if is_placeholder_filename(url_s3) or is_placeholder_filename(url):
             out[pid] = PH_URL
-        elif nbytes is not None and int(nbytes) < max_bytes:
+        elif phash and is_flat_phash(phash):
+            out[pid] = PH_FLAT
+        elif small_files and nbytes is not None and int(nbytes) < max_bytes:
             out[pid] = PH_SMALL
         elif phash and str(phash).lower() in known:
             out[pid] = PH_KNOWN_HASH
@@ -615,6 +636,7 @@ def placeholder_main_images(
     min_products: int = GENERIC_MIN_PRODUCTS,
     max_title_coherence: float = GENERIC_MAX_TITLE_COHERENCE,
     max_bytes: int = PLACEHOLDER_MAX_BYTES,
+    small_files: bool = True,
     chunk: int = 20000,
 ) -> dict[int, str]:
     """``{product_id: reason}`` for the subset of ``product_ids`` whose **main** photo is a placeholder (reasons
@@ -622,8 +644,8 @@ def placeholder_main_images(
     catalogue (bands-v3, ranking gate): three queries per ``chunk`` of ids, index-backed, only *exact* pHash matches
     (Hamming 0), which is how Dropi's banners are reused (the same file uploaded again).
 
-    Returns an empty dict when ``image_hashes`` / ``product_images`` are missing (a product with only
-    ``url_image_s3`` is still checked by URL).
+    ``small_files=False`` (bands-v3, ranking-v2m) drops the under-3-KB rule, which marks real thumbnails.
+    Returns an empty dict when ``image_hashes`` / ``product_images`` are missing.
     """
     from django.db import connection
 
@@ -679,7 +701,8 @@ def placeholder_main_images(
                     for phash, pid, title in cur.fetchall():
                         shared.setdefault(phash, {})[int(pid)] = title or ""
             out.update(classify_main_images(mains, shared, min_products=min_products,
-                                            max_title_coherence=max_title_coherence, max_bytes=max_bytes))
+                                            max_title_coherence=max_title_coherence, max_bytes=max_bytes,
+                                            small_files=small_files))
     return out
 
 
@@ -696,6 +719,7 @@ def generic_main_image_products(
 
     * its file name says it is not a product photo (``…PRIVADO.png``, "Imagen-no-disponible", a logo:
       ``PLACEHOLDER_FILENAME_RE``);
+    * its pHash is flat (a blank picture, :func:`is_flat_phash`);
     * the file is smaller than ``max_bytes``;
     * its pHash is a known placeholder (``KNOWN_PLACEHOLDER_PHASHES``); or
     * its pHash is shared by ``min_products`` or more products whose titles are incoherent
