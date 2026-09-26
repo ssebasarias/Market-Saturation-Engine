@@ -12,6 +12,7 @@ from saturation_engine._compat.permissions import IsAdminRole
 from saturation_engine.models import WinnerV2
 
 from .builders import (
+    BASIS_CLAUDE,
     BASIS_JUDGE,
     BASIS_MIXED,
     BASIS_NONE,
@@ -70,16 +71,18 @@ def _pending_count(key: str):
 
 
 def _basis_q(bases: list[str]) -> Q:
-    """``?basis=`` on the same counts as ``builders.verification_basis`` (D-149 (1))."""
-    by_basis = {
+    """``?basis=`` as ``builders.verification_basis`` (D-149 (1), D-321): the stored ``breakdown.verification_basis``
+    (wv2.4) or, for older rows, the legacy counts (their CLAUDE counts are absent = 0, so never ``claude``)."""
+    legacy = {
         BASIS_JUDGE: Q(basis_judged__gt=0, basis_scored=0),
         BASIS_SCORER: Q(basis_judged=0, basis_scored__gt=0),
+        BASIS_CLAUDE: Q(pk__in=[]),
         BASIS_MIXED: Q(basis_judged__gt=0, basis_scored__gt=0),
         BASIS_NONE: Q(basis_judged=0, basis_scored=0),
     }
     q = Q(pk__in=[])
     for b in bases:
-        q |= by_basis[b]
+        q |= Q(basis_stored=b) | (Q(basis_stored__isnull=True) & legacy[b])
     return q
 
 
@@ -146,7 +149,8 @@ class WinnersV2View(APIView):
         if bad:
             errors["basis"] = f"Valores inválidos {bad}; use {list(VERIFICATION_BASES)}."
         elif bases:
-            qs = qs.annotate(basis_judged=_pending_count("gray_judged"),
+            qs = qs.annotate(basis_stored=KeyTextTransform("verification_basis", "breakdown"),
+                             basis_judged=_pending_count("gray_judged"),
                              basis_scored=_pending_count("gray_scored")).filter(_basis_q(bases))
 
         candidate = (params.get("candidate") or "").strip().lower()

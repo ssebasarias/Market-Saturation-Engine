@@ -1010,6 +1010,21 @@ class VerificationBasisTests(V2Base):
         r = self.client.get("/api/v2/winners/?basis=llm")
         assert r.status_code == 400 and "basis" in r.json()
 
+    def test_stored_basis_claude_wins_over_the_counts(self):
+        # wv2.4 (D-321): breakdown.verification_basis and n_pairs_claude, written by score_winners_v2
+        WinnerV2.objects.filter(pk=self.w_fountain.pk).update(breakdown={
+            "verification_basis": "claude", "n_pairs_claude": 4,
+            "pending": {"gray_judged": 1, "gray_claude": 1, "pairs_claude": 4, "gray_scored": 0}})
+        r = self.client.get("/api/v2/winners/").json()["results"]
+        card = next(c for c in r if c["cluster_id"] == self.c_fountain.pk)
+        assert card["verification_basis"] == "claude" and card["n_pairs_claude"] == 4
+        assert next(c for c in r if c["cluster_id"] == self.c_brush.pk)["n_pairs_claude"] is None  # before wv2.4
+        assert set(self.basis("/api/v2/winners/?basis=claude")) == {self.c_fountain.pk}
+        assert set(self.basis("/api/v2/winners/?basis=mixed")) == set()  # the stored basis, not the legacy counts
+        assert set(self.basis("/api/v2/winners/?basis=scorer")) == {self.c_brush.pk}  # legacy row unchanged
+        d = self.client.get(f"/api/v2/clusters/{self.c_fountain.pk}/").json()
+        assert d["winner_detail"]["verification_basis"] == "claude" and d["winner_detail"]["n_pairs_claude"] == 4
+
     def test_cluster_detail_and_children_carry_the_basis(self):
         d = self.client.get(f"/api/v2/clusters/{self.c_brush.pk}/").json()
         assert d["winner_detail"]["verification_basis"] == "scorer"

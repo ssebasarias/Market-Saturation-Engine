@@ -13,7 +13,11 @@
   and verdict: from ``pair_decisions`` (clusterizer v2, judge folded in) when
   it has rows, otherwise ``candidate_pairs`` + the D-041 fallback bands +
   ``pair_judgments`` (gray pairs) + trusted ``pair_labels`` (any pair; HUMAN > CLAUDE, D-191).
-  Optional tables are read with raw SQL behind ``to_regclass`` (D-112).
+  Optional tables are read with raw SQL behind ``to_regclass`` (D-112);
+* with ``cfg["label_overlay"]`` (wv2.4, D-321) the trusted labels in ``pair_labels`` **now** are laid
+  over the decisions build: a label imported after the build (e.g. a ``verif`` batch) decides its pair
+  for the winners without rebuilding the clusters, as in the fallback path. Every verdict keeps its
+  source (JUDGE / HUMAN / CLAUDE) for ``verification_basis``.
 
 ``score_build`` is pure over the loaded ``BuildData`` so the report can rerun
 it for the sensitivity analysis without touching the database.
@@ -46,12 +50,16 @@ from .evidence import (
     SAME,
     ClusterEvidence,
     PairEvidence,
+    SRC_CLAUDE,
+    SRC_HUMAN,
+    SRC_JUDGE,
     classify_band,
     fused_score,
     gray_tier,
     q_gray_estimate,
     summarize_cluster,
     verdict_from_relation,
+    verification_basis,
 )
 
 log = logging.getLogger(__name__)
@@ -135,6 +143,8 @@ class BuildData:
     #: supplier identity used to count (supplier_groups version; None = accounts) and where it came from
     supplier_identity_version: str | None = None
     supplier_identity_source: str = "none"
+    #: trusted labels laid over the decisions build (D-321): enabled, labels read, pairs overridden / added
+    label_overlay: dict = field(default_factory=dict)
 
     @property
     def has_candidate_data(self) -> bool:
@@ -218,6 +228,12 @@ class BuildScore:
             "supplier_identity_source": self.data.supplier_identity_source,
             "clusters_fewer_identities": sum(1 for c in self.data.clusters if c.n_accounts > c.k),
             "candidates_with_more_accounts": sum(1 for r in rows if r.is_candidate and (r.n_accounts or 0) > r.k),
+            "label_overlay": self.data.label_overlay,
+            # D-321: how the candidates were verified (judge / scorer / claude / mixed / none), by status
+            "candidates_by_basis": {
+                f"{st_}:{b}": n for (st_, b), n in sorted(Counter(
+                    (r.status, r.breakdown.get("verification_basis")) for r in rows if r.is_candidate).items())
+            },
         }
 
 
@@ -309,6 +325,11 @@ def _human_verdicts(pids: list[int] | None) -> dict[tuple[int, int], str | None]
 
     A source whose majority is undecided (only UNSURE) does not hide the next source (D-190, D-191).
     """
+    return {k: v for k, (v, _src) in _trusted_verdicts(pids).items()}
+
+
+def _trusted_verdicts(pids: list[int] | None) -> dict[tuple[int, int], tuple[str | None, str | None]]:
+    """``{pair: (verdict, source)}`` of the trusted labels (``_human_verdicts`` with the deciding source)."""
     if not _table_exists("pair_labels"):
         return {}
     where = f"WHERE source IN ({labels_common.sql_source_list(labels_common.TRUSTED_LABEL_SOURCES)})"
@@ -321,22 +342,23 @@ def _human_verdicts(pids: list[int] | None) -> dict[tuple[int, int], str | None]
         a, b = int(a), int(b)
         key = (a, b) if a < b else (b, a)
         per[key][src].append({"SAME": SAME, "VARIANT": SAME, "DIFFERENT": DIFFERENT}.get(lab))
-    out: dict[tuple[int, int], str | None] = {}
+    out: dict[tuple[int, int], tuple[str | None, str | None]] = {}
     for key, by_src in per.items():
         picked = labels_common.pick_by_precedence(
             {src: _majority(v) for src, v in by_src.items()}, decisive=lambda v: v in (SAME, DIFFERENT)
         )
-        out[key] = picked[0] if picked else None
+        out[key] = (picked[0], picked[1]) if picked else (None, None)
     return out
 
 
-def _fold(band0: str, human: str | None, judge: str | None) -> tuple[str, str | None]:
-    """Final band + verdict: a human label decides any pair; the judge only gray ones."""
+def _fold(band0: str, human: str | None, judge: str | None,
+          human_source: str | None = SRC_HUMAN) -> tuple[str, str | None, str | None]:
+    """Final band + verdict + its source: a trusted label decides any pair; the judge only gray ones."""
     if human in (SAME, DIFFERENT):
-        return (ACCEPT if human == SAME else REJECT), human
+        return (ACCEPT if human == SAME else REJECT), human, (human_source or SRC_HUMAN)
     if band0 == GRAY and judge in (SAME, DIFFERENT):
-        return (ACCEPT if judge == SAME else REJECT), judge
-    return band0, None
+        return (ACCEPT if judge == SAME else REJECT), judge, SRC_JUDGE
+    return band0, None, None
 
 
 _DECISION_SAME = {"JUDGE_SAME", "HUMAN_SAME"}
@@ -351,6 +373,67 @@ def _decision_verdict(band: str, band_initial: str, reason: str | None) -> str |
     if band_initial == GRAY and band != GRAY:  # the judge moved it (unknown reason name)
         return SAME if band == ACCEPT else DIFFERENT
     return None
+
+
+def _decision_source(verdict: str | None, reason: str | None, band_source: str | None) -> str | None:
+    """Who gave a ``pair_decisions`` verdict: the label source for ``HUMAN_*`` reasons (``band_source`` CLAUDE or
+    HUMAN; builds before the column: HUMAN), else the judge."""
+    if verdict is None:
+        return None
+    if reason and reason.startswith("HUMAN"):
+        return SRC_CLAUDE if (band_source or "").upper() == SRC_CLAUDE else SRC_HUMAN
+    return SRC_JUDGE
+
+
+def _overlay_labels(pairs_raw: list[tuple], member_pids: list[int], src_build: str, has_cp: bool) -> dict:
+    """Lay the trusted labels of ``pair_labels`` over the decisions rows (D-321). In place.
+
+    A pair with a decisive label takes the label's band / verdict / source (reason ``HUMAN_SAME`` /
+    ``HUMAN_DIFFERENT``, as the clusterizer writes them) unless the build already recorded that same verdict and
+    source; a labelled pair that the build did not load (a rule REJECT, a title neighbour outside ``candidate_pairs``)
+    is added with its ``band_initial`` / signals when ``pair_decisions`` / ``candidate_pairs`` have them. Pairs of
+    the same account (``same_supplier``) are left out, as in the decisions query.
+    """
+    labels = {k: v for k, v in _trusted_verdicts(member_pids).items() if v[0] in (SAME, DIFFERENT)}
+    info = {"enabled": True, "labels": len(labels), "overridden": 0, "added": 0,
+            "by_source": dict(sorted(Counter(src for _v, src in labels.values()).items()))}
+    if not labels:
+        return info
+    idx = {(r[0], r[1]): i for i, r in enumerate(pairs_raw)}
+    for key, (verdict, src) in labels.items():
+        i = idx.get(key)
+        if i is None:
+            continue
+        a, b, band, was_gray, v0, reason, vis, ttl, fz, s0 = pairs_raw[i]
+        if (v0, s0) == (verdict, src):
+            continue
+        pairs_raw[i] = (a, b, ACCEPT if verdict == SAME else REJECT, was_gray, verdict,
+                        "HUMAN_SAME" if verdict == SAME else "HUMAN_DIFFERENT", vis, ttl, fz, src)
+        info["overridden"] += 1
+    missing = sorted(k for k in labels if k not in idx)
+    if missing:
+        join_cp = "LEFT JOIN candidate_pairs cp ON cp.pid_a = k.a AND cp.pid_b = k.b" if has_cp else ""
+        sig = "cp.visual_cos, cp.title_cos_minilm" if has_cp else "NULL, NULL"
+        same_sql = "COALESCE(cp.same_supplier, d.same_supplier, FALSE)" if has_cp else "COALESCE(d.same_supplier, FALSE)"
+        found = {}
+        for a, b, bi, same, vis, ttl, fz in _rows(
+            f"""SELECT k.a, k.b, d.band_initial, {same_sql}, {sig}, d.fused
+                FROM unnest(%s::bigint[], %s::bigint[]) AS k(a, b)
+                LEFT JOIN pair_decisions d ON d.pid_a = k.a AND d.pid_b = k.b AND d.build_version = %s
+                {join_cp}""",
+            [[k[0] for k in missing], [k[1] for k in missing], src_build],
+        ):
+            found[(int(a), int(b))] = (bi, bool(same), _f(vis), _f(ttl), _f(fz))
+        for key in missing:
+            bi, same, vis, ttl, fz = found.get(key, (None, False, None, None, None))
+            if same:
+                continue
+            verdict, src = labels[key]
+            pairs_raw.append((key[0], key[1], ACCEPT if verdict == SAME else REJECT, bi == GRAY, verdict,
+                              "HUMAN_SAME" if verdict == SAME else "HUMAN_DIFFERENT", vis, ttl,
+                              fz if fz is not None else fused_score(vis, ttl), src))
+            info["added"] += 1
+    return info
 
 
 # ── loading ───────────────────────────────────────────────────────────────────
@@ -462,7 +545,8 @@ def load_build(
             int(p) for (p,) in _rows(
                 f"SELECT pid_a FROM candidate_pairs {cross} UNION SELECT pid_b FROM candidate_pairs {cross}")
         )
-    pairs_raw: list[tuple] = []  # (a, b, band, was_gray, verdict, reason, visual, title, fused)
+    pairs_raw: list[tuple] = []  # (a, b, band, was_gray, verdict, reason, visual, title, fused, verdict source)
+    overlay: dict = {"enabled": False}
     judged: list[tuple] = []  # (band before the judge, fused, SAME/DIFFERENT, has_visual)
     q_sources: list[str] = []
     if src_build is not None:
@@ -471,8 +555,9 @@ def load_build(
             "LEFT JOIN candidate_pairs cp ON cp.pid_a = d.pid_a AND cp.pid_b = d.pid_b" if has_cp else ""
         )
         sig = "cp.visual_cos, cp.title_cos_minilm" if has_cp else "NULL, NULL"
-        for a, b, band, bi, reason, vis, ttl, fz in _rows(
-            f"""SELECT d.pid_a, d.pid_b, d.band, d.band_initial, d.reason, {sig}, d.fused
+        bsrc = "d.band_source" if "band_source" in _columns("pair_decisions") else "NULL"
+        for a, b, band, bi, reason, vis, ttl, fz, bs in _rows(
+            f"""SELECT d.pid_a, d.pid_b, d.band, d.band_initial, d.reason, {sig}, d.fused, {bsrc}
                 FROM pair_decisions d {join_cp}
                 WHERE d.build_version = %s AND NOT d.same_supplier AND d.band <> 'SAME_SUPPLIER'
                   AND (d.band <> 'REJECT' OR d.band_initial = 'GRAY' OR d.reason LIKE 'HUMAN%%')
@@ -481,7 +566,12 @@ def load_build(
         ):
             verdict = _decision_verdict(band, bi, reason)
             fz = _f(fz) if fz is not None else fused_score(vis, ttl)
-            pairs_raw.append((int(a), int(b), band, bi == GRAY, verdict, reason, _f(vis), _f(ttl), fz))
+            pairs_raw.append((int(a), int(b), band, bi == GRAY, verdict, reason, _f(vis), _f(ttl), fz,
+                              _decision_source(verdict, reason, bs)))
+        if cfg.get("label_overlay", True):
+            overlay = _overlay_labels(pairs_raw, member_pids, src_build, has_cp)
+            say(f"label overlay: {overlay['labels']} trusted labels on member pairs {overlay['by_source']}; "
+                f"{overlay['overridden']} decisions overridden, {overlay['added']} pairs added")
         # judged samples for q: the decisions build's own judge verdicts ...
         seen_j: set[tuple[int, int]] = set()
         vis_sel = "cp.visual_cos IS NOT NULL" if has_cp else "FALSE"
@@ -517,7 +607,7 @@ def load_build(
         b = cfg["bands"]
         vis_floor = min(b["title_exact_visual_min"], b["phash_visual_min"], b["gray_visual_min"])
         judge = _judge_verdicts(None, cfg)
-        human = _human_verdicts(member_pids)
+        trusted = _trusted_verdicts(member_pids)
         seen: set[tuple[int, int]] = set()
         for a, bb, vis, ttl, jac, ph, pr, tce in _rows(
             """SELECT pid_a, pid_b, visual_cos, title_cos_minilm, token_jaccard, phash_min_hamming,
@@ -531,13 +621,14 @@ def load_build(
             key = (int(a), int(bb))
             seen.add(key)
             band0, reason = classify_band(vis, ttl, jac, ph, pr, bool(tce), cfg)
-            band, verdict = _fold(band0, human.get(key), judge.get(key))
+            hv, hsrc = trusted.get(key, (None, None))
+            band, verdict, vsrc = _fold(band0, hv, judge.get(key), hsrc)
             pairs_raw.append((key[0], key[1], band, band0 == GRAY, verdict, reason, _f(vis), _f(ttl),
-                              fused_score(vis, ttl)))
-        for key, hv in human.items():  # labelled pairs outside the prefilter
+                              fused_score(vis, ttl), vsrc))
+        for key, (hv, hsrc) in trusted.items():  # labelled pairs outside the prefilter
             if key not in seen and hv is not None:
                 pairs_raw.append((key[0], key[1], ACCEPT if hv == SAME else REJECT, False, hv, "HUMAN",
-                                  None, None, None))
+                                  None, None, None, hsrc or SRC_HUMAN))
         if judge:  # judged samples: every judged pair with the fallback band it would get
             keys = list(judge)
             for a, bb, vis, ttl, jac, ph, pr, tce in _rows(
@@ -560,7 +651,7 @@ def load_build(
     q_same = sum(1 for bi, _, v, _h in judged if bi == GRAY and v == SAME)
     q_diff = sum(1 for bi, _, v, _h in judged if bi == GRAY and v == DIFFERENT)
     q_src = " + ".join(q_sources) if q_sources else "solo los priors Beta (sin pares juzgados)"
-    for a, b, band, was_gray, verdict, reason, vis, ttl, fz in pairs_raw:
+    for a, b, band, was_gray, verdict, reason, vis, ttl, fz, vsrc in pairs_raw:
         for inside, other in ((a, b), (b, a)):
             cid = cluster_of.get(inside)
             if cid is None or cluster_of.get(other) == cid:
@@ -569,7 +660,8 @@ def load_build(
             if other_sup is None:
                 continue
             clusters[cid].pairs.append(
-                PairEvidence(inside, other, other_sup, band, was_gray, verdict, vis, ttl, reason, fz))
+                PairEvidence(inside, other, other_sup, band, was_gray, verdict, vis, ttl, reason, fz,
+                             verdict_source=vsrc))
     say(f"{len(pairs_raw)} candidate pairs from {source} ({src_build or '-'}); "
         f"{len(judged)} judged pairs for q (gray SAME={q_same} DIFFERENT={q_diff})")
 
@@ -615,6 +707,7 @@ def load_build(
         paired_pids=paired_pids,
         supplier_identity_version=id_version,
         supplier_identity_source=id_source,
+        label_overlay=overlay,
     )
 
 
@@ -774,7 +867,7 @@ def score_build(data: BuildData, cfg: Mapping | None = None, *, prior: st.Prior 
     for c, elig, has_visual, evid, rho, lam, pq, ps in prep:
         k = c.k
         status = st.verification_status(k, data.has_candidate_data and has_visual, evid.n_gray_pending,
-                                        len(evid.judged_same_suppliers))
+                                        len(evid.judged_same_suppliers), n_label_examined=evid.n_pairs_labeled)
         margin = st.margin_est(((m.sale_price, m.suggested_price) for m in elig),
                                min_price=cfg["price_min_cop"], max_margin=cfg["margin_max_plausible"])
         in_stock = any(m.stock > 0 for m in elig)
@@ -849,6 +942,7 @@ def score_build(data: BuildData, cfg: Mapping | None = None, *, prior: st.Prior 
         "q_gray_source": cfg.get("q_source_override") or data.q_gray_source,
         "evidence_source": data.source, "evidence_build": data.source_build,
         "supplier_identity_version": data.supplier_identity_version,
+        "label_overlay": bool(cfg.get("label_overlay", True)),
         "prior": prior.as_dict(), "smax": smax,
     }
     fdr_info = {"alpha": fdr.alpha, "lfdr_max": lfdr_max, "set_fdr": round(fdr.fdr, 6),
@@ -888,6 +982,10 @@ def score_build(data: BuildData, cfg: Mapping | None = None, *, prior: st.Prior 
             "margin": _r(r.margin),
             "in_stock": r.in_stock,
             "status": r.status,
+            # D-321: who resolved the doubtful pairs (judge / scorer / claude / mixed / none) and how many external
+            # pairs a CLAUDE label decided; the API reads these two keys (legacy rows: the pending counts)
+            "verification_basis": verification_basis(ev.counts()),
+            "n_pairs_claude": ev.n_pairs_claude,
             "eligible": r.eligible,
             "ineligible_reason": r.ineligible_reason,
             "fdr": {**fdr_info, "selected": r.is_candidate},
@@ -925,7 +1023,8 @@ def _verification_log(r: ClusterScore, c: ClusterRow, data: BuildData, now: str,
             "step": "candidates", "at": now, "source": data.source, "source_build": data.source_build,
             "detail": (f"{ev.n_gray_pairs} pares grises con otros proveedores ({ev.n_gray_judged} juzgados, "
                        f"{ev.n_gray_pending} pendientes); {ev.n_accept_unmerged_pairs} aceptados sin fusionar; "
-                       f"{len(ev.units)} unidades pendientes"),
+                       f"{len(ev.units)} unidades pendientes"
+                       + (f"; {ev.n_pairs_claude} pares decididos por etiquetas CLAUDE" if ev.n_pairs_claude else "")),
             **ev.counts(),
         })
         for p in ev.examples:

@@ -1695,3 +1695,21 @@ Tamaño máximo de clúster según el método (T12):
 - A las 23:55, con el vectorizador detenido, Windows tenía 200–340 MB disponibles (`AvailableMBytes`) y 44 GB comprometidos de 62; `vmmemWSL` mantiene 12 GB de memoria privada aunque dentro de la VM `free -m` muestra 9.6 GB libres de 11.9 (tras `echo 3 > /proc/sys/vm/drop_caches`, que no cambió nada en el host). Consecuencias hoy: el navegador de la pasada `deep` se cerró (23:09), mediciones de agentes cayeron con `MemoryError`, los pasos de pares/enriquecimiento paginaron y el vectorizador fue 2–3 veces más lento.
 - Causa probable: WSL2 no devuelve memoria al host sin `autoMemoryReclaim` (o `memory=` acotado) en `%USERPROFILE%\.wslconfig`, que solo se aplica tras `wsl --shutdown` (reinicia Docker y la BD: decisión del dueño, no se hizo de noche).
 - Medida operativa: un solo proceso pesado a la vez (scraper ↔ vectorizador ↔ builds ↔ agentes de análisis), esperas por `AvailableMBytes` (no por `FreePhysicalMemory`, que casi nunca sube), y para la mañana pedir al dueño `.wslconfig` con `[wsl2] memory=8GB` y `autoMemoryReclaim=gradual`.
+<!-- agente-verif: H-350 … H-359 (cola verif y base de verificación claude, rama feat/verif-queue). Evidencia: docs/evidencia/2026-09-26-verif-queue.md -->
+
+## H-350 · 2026-09-25 · [verif] La cabeza de `cv2.5` casi no tiene dudas visuales: 44 GRAY, 269 REJECT de «mismo título, otra foto» y 44 de los 100 candidatos sin nada que revisar
+- Lote `b04` (cola `verif`, top-100 entregables por `rank_v2`): 362 pares de 56 candidatos, `verif:top` 325 (REJECT 281, GRAY 44) y `verif:text` 37; motivos `LOW_SIGNAL` 196, `PRICE_GAP` 68, `GRAY_VISUAL` 43, `SCORER_REJECT` 14. De los 281 REJECT, 269 entran por título MiniLM ≥ 0.85 con visual < 0.85; 631 pares `verif:top` posibles, el tope de 12 por candidato deja 325 (16 candidatos recortados).
+- Los 44 GRAY pendientes de otra identidad del top-100 están todos en el lote: 18 candidatos PENDING quedan con todos sus GRAY en manos del anotador.
+- 44 candidatos (VERIFIED en `cv2.5`, base `none` o `scorer`) no tienen ningún par pendiente, REJECT fuerte ni vecino bge ≥ 0.80 sin par visual: seguirán VERIFIED · `none`; lo que les falta es cobertura (π), no pares.
+- Evidencia: [b04-informe.md](../evidencia/verif-queue/b04-informe.md), [manifiesto](../evidencia/etiquetas-claude/batches/b04/manifest.md), [verif-queue §2–§3](../evidencia/2026-09-26-verif-queue.md).
+
+## H-351 · 2026-09-25 · [verif] Las etiquetas importadas después de un build no llegan a sus ganadores: 145 candidatos de `cv2.5` tienen pares ya etiquetados que el build dejó sin decidir
+- `pair_decisions` de `cv2.5` es anterior a `b03`; `score_winners_v2` (hasta `wv2.3`) solo leía las razones `HUMAN_*` del build. Cota (sin filtrar por identidad): 145 candidatos con algún par sin decidir que ya tiene etiqueta decisiva HUMAN/CLAUDE, 62 PENDING con **todos** sus GRAY etiquetados, 36 con algún SAME/VARIANT. En el top-100: 1 (rango 26, PENDING por 2 GRAY que `b03` etiquetó DIFFERENT).
+- `wv2.4` superpone las etiquetas al puntuar (`label_overlay`, D-321).
+- Evidencia: [SQL](../evidencia/verif-queue/etiquetas-no-aplicadas-cv2.5.sql), [salida](../evidencia/verif-queue/etiquetas-no-aplicadas-cv2.5.txt).
+
+## H-352 · 2026-09-25 · [verif] El kNN exacto de títulos con bge-m3 tarda ≈ 7 min para 109 listados: los vectores van a TOAST
+- `pg_column_size`: `emb_bge` 4,100 B, `emb_minilm` 1,544 B (2,000 filas). Sin índice vectorial, el producto cartesiano de 109 miembros × 135,489 títulos tardó ≈ 437 s con bge (etapa `verif` 439.8 s, de ellos 2.8 s los pares de decisiones) y 55.3 s con MiniLM; MiniLM ≥ 0.80 da 3,121 vecinos frente a 239 de bge (umbrales no comparables). Medido con 0.1–1.2 GB de RAM libre.
+- Consecuencia: la API sirve `verif` con `text_k = 0` por defecto; los vecinos de texto salen del script. Propuesta (no hecha): índice HNSW sobre `emb_bge` o prefiltro MiniLM + coseno bge exacto.
+- Evidencia: [verif-queue §4](../evidencia/2026-09-26-verif-queue.md), `scripts/analysis/verif_knn_timing.py`.
+

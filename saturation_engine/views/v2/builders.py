@@ -8,6 +8,7 @@ from rest_framework.pagination import PageNumberPagination
 from rest_framework.response import Response
 
 from saturation_engine.models import ClusterV2, WinnerV2
+from saturation_engine.services.winners_v2 import evidence as ev_basis
 
 from .common import (
     OptionalTables,
@@ -83,40 +84,42 @@ def verification_entries(log) -> list[dict]:
     return [e for e in log if isinstance(e, dict)]
 
 
-#: How the doubtful (GRAY before the judge) cross-supplier pairs of a cluster were resolved
-#: (D-149 (1)): by the judge or a human label, by the calibrated scorer (``SCORER_*`` bands,
-#: D-147), by both, or none (the cluster had no doubtful pair left to resolve).
-BASIS_JUDGE, BASIS_SCORER, BASIS_MIXED, BASIS_NONE = "judge", "scorer", "mixed", "none"
-VERIFICATION_BASES = (BASIS_JUDGE, BASIS_SCORER, BASIS_MIXED, BASIS_NONE)
-
-
-def _count(value) -> int:
-    try:
-        return max(0, int(value or 0))
-    except (TypeError, ValueError):
-        return 0
+#: How the doubtful cross-supplier pairs of a cluster were resolved (D-149 (1), D-321): by the judge or a
+#: human label, by the calibrated scorer (``SCORER_*`` bands, D-147), by CLAUDE labels (any band, e.g. the
+#: ``verif`` queue), by more than one of them (``mixed``), or none (no doubtful pair left to resolve).
+BASIS_JUDGE, BASIS_SCORER, BASIS_CLAUDE, BASIS_MIXED, BASIS_NONE = (
+    ev_basis.BASIS_JUDGE, ev_basis.BASIS_SCORER, ev_basis.BASIS_CLAUDE, ev_basis.BASIS_MIXED, ev_basis.BASIS_NONE)
+VERIFICATION_BASES = ev_basis.VERIFICATION_BASES
 
 
 def verification_basis(w: WinnerV2 | None) -> str | None:
-    """``judge`` / ``scorer`` / ``mixed`` / ``none`` from ``breakdown.pending`` of the winner row
-    (``gray_judged``: gray pairs with a judge or human verdict; ``gray_scored``: gray pairs the
-    scorer decided; absent = 0, as in builds scored before wv2.3). The ``?basis=`` filter of
-    ``/api/v2/winners/`` reads the same two keys in SQL. It does not change
-    ``verification_status``: a VERIFIED cluster whose gray pairs were all rejected by ps1 is
-    VERIFIED with basis ``scorer`` (1,455 candidates of cv2.2, H-175).
+    """``judge`` / ``scorer`` / ``claude`` / ``mixed`` / ``none`` of the winner row.
+
+    Builds scored with wv2.4 store it in ``breakdown.verification_basis`` (computed with the verdict sources,
+    D-321); older rows derive it from ``breakdown.pending`` (``gray_judged``: gray pairs with a judge or human
+    verdict; ``gray_scored``: gray pairs the scorer decided; absent = 0, as in builds scored before wv2.3) with
+    ``winners_v2.evidence.verification_basis``. The ``?basis=`` filter of ``/api/v2/winners/`` does the same in
+    SQL. It does not change ``verification_status``: a VERIFIED cluster whose gray pairs were all rejected by ps1
+    is VERIFIED with basis ``scorer`` (1,455 candidates of cv2.2, H-175).
     """
     if w is None:
         return None
     breakdown = w.breakdown if isinstance(w.breakdown, dict) else {}
+    stored = breakdown.get("verification_basis")
+    if stored in VERIFICATION_BASES:
+        return stored
     counts = breakdown.get("pending") if isinstance(breakdown.get("pending"), dict) else {}
-    judged, scored = _count(counts.get("gray_judged")), _count(counts.get("gray_scored"))
-    if judged and scored:
-        return BASIS_MIXED
-    if judged:
-        return BASIS_JUDGE
-    if scored:
-        return BASIS_SCORER
-    return BASIS_NONE
+    return ev_basis.verification_basis(counts)
+
+
+def winner_claude_pairs(w: WinnerV2 | None) -> int | None:
+    """External pairs of the winner decided by a CLAUDE label (``breakdown.n_pairs_claude``, wv2.4; None before)."""
+    breakdown = w.breakdown if w is not None and isinstance(w.breakdown, dict) else {}
+    v = breakdown.get("n_pairs_claude")
+    try:
+        return None if v is None else int(v)
+    except (TypeError, ValueError):
+        return None
 
 
 def winner_mini(w: WinnerV2 | None) -> dict | None:
@@ -126,6 +129,7 @@ def winner_mini(w: WinnerV2 | None) -> dict | None:
         "winner_id": w.pk,
         "verification_status": w.verification_status,
         "verification_basis": verification_basis(w),
+        "n_pairs_claude": winner_claude_pairs(w),
         "winner_score": float(w.winner_score or 0.0),
         "p_low_saturation": w.p_low_saturation,
         "s_upper90": w.s_upper90,
@@ -269,6 +273,7 @@ def winner_cards(winners: Sequence[WinnerV2], ot: OptionalTables) -> list[dict]:
                 "s_upper90": w.s_upper90,
                 "verification_status": w.verification_status,
                 "verification_basis": verification_basis(w),
+                "n_pairs_claude": winner_claude_pairs(w),
                 "price_min": s["price_min"],
                 "price_median": s["price_median"],
                 "price_max": s["price_max"],
