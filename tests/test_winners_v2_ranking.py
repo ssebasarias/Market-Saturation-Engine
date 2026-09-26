@@ -179,6 +179,26 @@ def test_slug_link_and_masking():
     assert te.CSV_COLUMNS[-2:] == [te.VERDICT_COLUMN, te.COMMENT_COLUMN]
 
 
+def test_private_inventory_summary():
+    entries = [
+        {"user": {"id": 7, "name": "X"}, "stock": 20, "user_id": 7, "variation_id": 1},
+        {"user": {"id": 7, "name": "X"}, "stock": 20, "user_id": 7, "variation_id": 2},
+        {"user": {"id": 8}, "stock": -2},            # user only inside "user"; negative stock counts 0
+        {"user_id": 3, "stock": 500},                 # the listing's own supplier: left out
+        {"user_id": 9, "stock": None}, "garbage",
+    ]
+    inv = te.summarize_private_inventory(entries, supplier_id=3)
+    assert (inv.entries, inv.n_users, inv.stock) == (4, 3, 40.0)
+    assert te.summarize_private_inventory(None) == te.EMPTY_PRIVATE
+    assert te.summarize_private_inventory({"a": 1}).entries == 0
+    total = te.cluster_private_inventory([1, 2, 3], {1: inv, 2: te.PrivateInventory(1, frozenset({7}), 5.0)})
+    assert (total.entries, total.n_users, total.stock) == (5, 3, 45.0)
+    assert te.private_inventory_text(te.EMPTY_PRIVATE, te.EMPTY_PRIVATE) == "—"
+    assert te.private_inventory_text(total, inv) == "5 (3 us.) · 45 u [rep. 4]"
+    assert te.private_inventory_text(inv, inv) == "4 (3 us.) · 40 u"
+    assert set(te.PRIVATE_COLUMNS) <= set(te.CSV_COLUMNS)
+
+
 def test_order_winners_for_the_tester():
     ws = [te.WinnerInfo(1, 0.99, "VERIFIED", 1, None, False), te.WinnerInfo(2, 0.99, "VERIFIED", 2, 2, True),
           te.WinnerInfo(3, 0.99, "PENDING", 3, 1, True), te.WinnerInfo(4, 0.99, "PENDING", None, None, False)]
@@ -326,6 +346,12 @@ def test_export_for_tester(build, tmp_path):
     from pathlib import Path
 
     _score(ranking="ranking-v2")
+    # E7: two private inventories of other users on A's listing (names must not reach the export)
+    p = Product.objects.get(pk=101)
+    p.raw_data = {**p.raw_data, "private_product_inventories": [
+        {"user": {"id": 50, "name": "NOMBREPRIVADO"}, "user_id": 50, "stock": 15},
+        {"user": {"id": 51, "name": "NOMBREPRIVADO"}, "user_id": 51, "stock": 5}]}
+    p.save(update_fields=["raw_data"])
     spec = importlib.util.spec_from_file_location(
         "export_winners_for_tester", Path(__file__).resolve().parents[1] / "scripts" / "export_winners_for_tester.py")
     mod = importlib.util.module_from_spec(spec)
@@ -337,8 +363,15 @@ def test_export_for_tester(build, tmp_path):
     lines = csv_text.strip().splitlines()
     assert lines[0].endswith("veredicto del tester,comentario") and len(lines) == 2
     assert "product-details/101/reloj-cronografo-acero-hombre" in lines[1]
+    import csv as _csv
+
+    row = next(_csv.DictReader(csv_text.splitlines()))
+    assert (row["inventario_privado"], row["inventario_privado_stock"], row["inventario_privado_usuarios"],
+            row["inventario_privado_rep"], row["inventario_privado_rep_stock"]) == ("2", "20", "2", "2", "20")
+    assert "NOMBREPRIVADO" not in csv_text
     md = (out / "ganadores.md").read_text(encoding="utf-8")
     assert "| veredicto del tester | comentario |" in md and "Reloj cronógrafo acero hombre" in md
+    assert "2 (2 us.) · 20 u" in md and "NOMBREPRIVADO" not in md
     sheet = (out / "hoja-de-etiquetado.md").read_text(encoding="utf-8")
     assert sum(1 for x in sheet.splitlines() if re.match(r"^\d+\. ", x)) == 10
     # without --deliverable-only the excluded candidates come too, marked
