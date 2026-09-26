@@ -1595,3 +1595,8 @@ Formato: **ID · Fecha · Título** → Contexto / Opciones / Decisión / Eviden
   el agente-skills.
 - **Evidencia:** [evidencia](../evidencia/2026-09-25-claude-skills.md), `.claude/skills/mse-handoff/`.
 - **Estado:** propuesta.
+
+## D-188 · 2026-09-25 · Se adoptan D-290…D-295 (enriquecimiento dentro de `build_candidate_pairs`, `--build-version`, informes con el scorer del build, vectorizador sin fuga con `--max-cycles`, prioridad `--prefer-created-before`); D-106 queda superada
+- **Contexto:** informe del agente-ingenieria (`docs/evidencia/2026-09-26-ingenieria-refresco-2.md`, H-320…H-328): 35.9 s → 10.5 s en 417k pares con 0 discrepancias; estimación 189 → 28 min a 240k; fuga del vectorizador = event loop nuevo por ciclo + transportes SSL de descargas abortadas (H-218 explicado); 1,030 tests.
+- **Decisión:** vigentes en el build de la mañana: `build_candidate_pairs --rebuild --chunk 1024 --build-version rv2.2` (sin `enrich_candidate_pairs`), `score_candidate_pairs --pairs-build rv2.2`, informes con `--scorer-version` del build, vectorizador con `--max-cycles 600` en bucle externo y `--prefer-created-before` con el corte del build. D-106 pasa a superada (D-187 (1)).
+- **Estado:** vigente. Fusionado en `desarrollo`.
