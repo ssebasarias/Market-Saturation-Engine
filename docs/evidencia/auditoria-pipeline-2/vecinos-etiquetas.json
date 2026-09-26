@@ -1,0 +1,664 @@
+{
+ "n_labels": 900,
+ "n_decided": 875,
+ "origins": {
+  "candidate_pairs:gray": 400,
+  "pair_decisions:winner_neighbor": 301,
+  "candidate_pairs:random": 100,
+  "clusters_v2:intra": 99
+ },
+ "in_candidate_pairs_now": {
+  "all": 729,
+  "positives": 197,
+  "n_positives": 199,
+  "different": 510,
+  "n_different": 676
+ },
+ "by_band_all": {
+  "< 0.78": {
+   "same": 1,
+   "variant": 2,
+   "different": 56,
+   "unsure": 1,
+   "n": 60
+  },
+  "0.78–0.85": {
+   "same": 27,
+   "variant": 11,
+   "different": 380,
+   "unsure": 8,
+   "n": 426
+  },
+  "0.85–0.90": {
+   "same": 36,
+   "variant": 12,
+   "different": 117,
+   "unsure": 6,
+   "n": 171
+  },
+  "0.90–0.93": {
+   "same": 25,
+   "variant": 13,
+   "different": 33,
+   "unsure": 2,
+   "n": 73
+  },
+  "0.93–0.953": {
+   "same": 14,
+   "variant": 4,
+   "different": 4,
+   "unsure": 1,
+   "n": 23
+  },
+  "≥ 0.953": {
+   "same": 28,
+   "variant": 0,
+   "different": 1,
+   "unsure": 1,
+   "n": 30
+  },
+  "sin visual": {
+   "same": 11,
+   "variant": 15,
+   "different": 85,
+   "unsure": 6,
+   "n": 117
+  }
+ },
+ "by_band_gray": {
+  "0.78–0.85": {
+   "pos": 10,
+   "different": 213,
+   "unsure": 3,
+   "n": 226
+  },
+  "0.85–0.90": {
+   "pos": 25,
+   "different": 84,
+   "unsure": 4,
+   "n": 113
+  },
+  "0.90–0.93": {
+   "pos": 20,
+   "different": 24,
+   "unsure": 2,
+   "n": 46
+  },
+  "0.93–0.953": {
+   "pos": 11,
+   "different": 3,
+   "unsure": 1,
+   "n": 15
+  }
+ },
+ "by_band_gray_noche": {
+  "0.78–0.85": {
+   "pos": 2,
+   "different": 152,
+   "unsure": 2,
+   "n": 156
+  },
+  "0.85–0.90": {
+   "pos": 9,
+   "different": 50,
+   "unsure": 1,
+   "n": 60
+  },
+  "0.90–0.93": {
+   "pos": 9,
+   "different": 12,
+   "unsure": 1,
+   "n": 22
+  },
+  "0.93–0.953": {
+   "pos": 8,
+   "different": 3,
+   "unsure": 1,
+   "n": 12
+  }
+ },
+ "by_band_gray_cv25": {
+  "0.78–0.85": {
+   "pos": 8,
+   "different": 61,
+   "unsure": 1,
+   "n": 70
+  },
+  "0.85–0.90": {
+   "pos": 16,
+   "different": 34,
+   "unsure": 3,
+   "n": 53
+  },
+  "0.90–0.93": {
+   "pos": 11,
+   "different": 12,
+   "unsure": 1,
+   "n": 24
+  },
+  "0.93–0.953": {
+   "pos": 3,
+   "different": 0,
+   "unsure": 0,
+   "n": 3
+  }
+ },
+ "by_band_winners_cv23": {
+  "< 0.78": {
+   "pos": 1,
+   "different": 20,
+   "unsure": 0,
+   "n": 21
+  },
+  "0.78–0.85": {
+   "pos": 9,
+   "different": 85,
+   "unsure": 3,
+   "n": 97
+  },
+  "0.85–0.90": {
+   "pos": 11,
+   "different": 21,
+   "unsure": 1,
+   "n": 33
+  },
+  "0.90–0.93": {
+   "pos": 5,
+   "different": 2,
+   "unsure": 0,
+   "n": 7
+  },
+  "0.93–0.953": {
+   "pos": 1,
+   "different": 0,
+   "unsure": 0,
+   "n": 1
+  },
+  "sin visual": {
+   "pos": 2,
+   "different": 23,
+   "unsure": 4,
+   "n": 29
+  }
+ },
+ "by_band_winners_cv25": {
+  "< 0.78": {
+   "pos": 2,
+   "different": 0,
+   "unsure": 0,
+   "n": 2
+  },
+  "0.78–0.85": {
+   "pos": 13,
+   "different": 62,
+   "unsure": 0,
+   "n": 75
+  },
+  "0.85–0.90": {
+   "pos": 4,
+   "different": 7,
+   "unsure": 0,
+   "n": 11
+  },
+  "0.90–0.93": {
+   "pos": 3,
+   "different": 5,
+   "unsure": 0,
+   "n": 8
+  },
+  "0.93–0.953": {
+   "pos": 1,
+   "different": 0,
+   "unsure": 0,
+   "n": 1
+  },
+  "≥ 0.953": {
+   "pos": 3,
+   "different": 0,
+   "unsure": 0,
+   "n": 3
+  },
+  "sin visual": {
+   "pos": 4,
+   "different": 8,
+   "unsure": 1,
+   "n": 13
+  }
+ },
+ "by_band_random": {
+  "< 0.78": {
+   "pos": 0,
+   "different": 36,
+   "unsure": 1,
+   "n": 37
+  },
+  "0.78–0.85": {
+   "pos": 0,
+   "different": 19,
+   "unsure": 1,
+   "n": 20
+  },
+  "0.85–0.90": {
+   "pos": 1,
+   "different": 5,
+   "unsure": 0,
+   "n": 6
+  },
+  "0.90–0.93": {
+   "pos": 1,
+   "different": 1,
+   "unsure": 0,
+   "n": 2
+  },
+  "0.93–0.953": {
+   "pos": 0,
+   "different": 1,
+   "unsure": 0,
+   "n": 1
+  },
+  "sin visual": {
+   "pos": 1,
+   "different": 32,
+   "unsure": 1,
+   "n": 34
+  }
+ },
+ "concept_rel": {
+  "mismo concept_key|< 0.85": [
+   4,
+   18
+  ],
+  "mismo concept_key|0.85–0.90": [
+   4,
+   11
+  ],
+  "mismo concept_key|≥ 0.90": [
+   17,
+   18
+  ],
+  "mismo concept_key|sin visual": [
+   16,
+   23
+  ],
+  "mismo dominio y tipo, otra clave|< 0.85": [
+   4,
+   19
+  ],
+  "mismo dominio y tipo, otra clave|0.85–0.90": [
+   3,
+   11
+  ],
+  "mismo dominio y tipo, otra clave|≥ 0.90": [
+   2,
+   3
+  ],
+  "mismo dominio y tipo, otra clave|sin visual": [
+   0,
+   20
+  ],
+  "mismo dominio, otro tipo|< 0.85": [
+   3,
+   71
+  ],
+  "mismo dominio, otro tipo|0.85–0.90": [
+   3,
+   27
+  ],
+  "mismo dominio, otro tipo|≥ 0.90": [
+   6,
+   14
+  ],
+  "mismo dominio, otro tipo|sin visual": [
+   1,
+   9
+  ],
+  "dominio distinto|< 0.85": [
+   0,
+   41
+  ],
+  "dominio distinto|0.85–0.90": [
+   3,
+   11
+  ],
+  "dominio distinto|≥ 0.90": [
+   2,
+   6
+  ],
+  "dominio distinto|sin visual": [
+   1,
+   12
+  ],
+  "sin concepto en algún lado|< 0.85": [
+   30,
+   328
+  ],
+  "sin concepto en algún lado|0.85–0.90": [
+   35,
+   105
+  ],
+  "sin concepto en algún lado|≥ 0.90": [
+   57,
+   81
+  ],
+  "sin concepto en algún lado|sin visual": [
+   8,
+   47
+  ]
+ },
+ "positives_with_concept": 69,
+ "positives_same_key": 41,
+ "positives_other_domain": 6,
+ "coverage_concept_both": {
+  "candidate_pairs:gray": 139,
+  "pair_decisions:winner_neighbor": 67,
+  "candidate_pairs:random": 51,
+  "clusters_v2:intra": 62
+ },
+ "auc": {
+  "vis|difícil (visual ≥ 0.78)": {
+   "auc": 0.8129026937877954,
+   "n": 705,
+   "pos": 170
+  },
+  "vis|ambigua (0.85 ≤ visual < 0.953)": {
+   "auc": 0.7198426573426573,
+   "n": 258,
+   "pos": 104
+  },
+  "vis|cola gray (probabilística)": {
+   "auc": 0.8284231200897868,
+   "n": 390,
+   "pos": 66
+  },
+  "t_bge|difícil (visual ≥ 0.78)": {
+   "auc": 0.7777259169873182,
+   "n": 693,
+   "pos": 167
+  },
+  "t_bge|ambigua (0.85 ≤ visual < 0.953)": {
+   "auc": 0.7175286221871299,
+   "n": 251,
+   "pos": 102
+  },
+  "t_bge|cola gray (probabilística)": {
+   "auc": 0.7597883597883598,
+   "n": 378,
+   "pos": 63
+  },
+  "p_same|difícil (visual ≥ 0.78)": {
+   "auc": 0.8615442203314185,
+   "n": 580,
+   "pos": 169
+  },
+  "p_same|ambigua (0.85 ≤ visual < 0.953)": {
+   "auc": 0.8062535092644582,
+   "n": 241,
+   "pos": 104
+  },
+  "p_same|cola gray (probabilística)": {
+   "auc": 0.8383197447713576,
+   "n": 282,
+   "pos": 65
+  },
+  "csls|difícil (visual ≥ 0.78)": {
+   "auc": 0.7912149532710281,
+   "n": 705,
+   "pos": 170
+  },
+  "csls|ambigua (0.85 ≤ visual < 0.953)": {
+   "auc": 0.7177197802197802,
+   "n": 258,
+   "pos": 104
+  },
+  "csls|cola gray (probabilística)": {
+   "auc": 0.7830153385708941,
+   "n": 390,
+   "pos": 66
+  },
+  "gap|difícil (visual ≥ 0.78)": {
+   "auc": 0.7821715228147333,
+   "n": 705,
+   "pos": 170
+  },
+  "gap|ambigua (0.85 ≤ visual < 0.953)": {
+   "auc": 0.6937437562437563,
+   "n": 258,
+   "pos": 104
+  },
+  "gap|cola gray (probabilística)": {
+   "auc": 0.7444350916573139,
+   "n": 390,
+   "pos": 66
+  },
+  "neg_mrank|difícil (visual ≥ 0.78)": {
+   "auc": 0.7804452996151732,
+   "n": 705,
+   "pos": 170
+  },
+  "neg_mrank|ambigua (0.85 ≤ visual < 0.953)": {
+   "auc": 0.7272415084915085,
+   "n": 258,
+   "pos": 104
+  },
+  "neg_mrank|cola gray (probabilística)": {
+   "auc": 0.771721848110737,
+   "n": 390,
+   "pos": 66
+  },
+  "snn|difícil (visual ≥ 0.78)": {
+   "auc": 0.740307861462342,
+   "n": 705,
+   "pos": 170
+  },
+  "snn|ambigua (0.85 ≤ visual < 0.953)": {
+   "auc": 0.6666458541458542,
+   "n": 258,
+   "pos": 104
+  },
+  "snn|cola gray (probabilística)": {
+   "auc": 0.8286335578002245,
+   "n": 390,
+   "pos": 66
+  },
+  "neg_n85|difícil (visual ≥ 0.78)": {
+   "auc": 0.6471192963166575,
+   "n": 705,
+   "pos": 170
+  },
+  "neg_n85|ambigua (0.85 ≤ visual < 0.953)": {
+   "auc": 0.6872814685314685,
+   "n": 258,
+   "pos": 104
+  },
+  "neg_n85|cola gray (probabilística)": {
+   "auc": 0.5679713804713805,
+   "n": 390,
+   "pos": 66
+  },
+  "same_key|difícil (visual ≥ 0.78)": {
+   "auc": 0.5548378229796591,
+   "n": 705,
+   "pos": 170
+  },
+  "same_key|ambigua (0.85 ≤ visual < 0.953)": {
+   "auc": 0.5461413586413586,
+   "n": 258,
+   "pos": 104
+  },
+  "same_key|cola gray (probabilística)": {
+   "auc": 0.5162738496071829,
+   "n": 390,
+   "pos": 66
+  },
+  "vis_plus_key|difícil (visual ≥ 0.78)": {
+   "auc": 0.8207256734469489,
+   "n": 705,
+   "pos": 170
+  },
+  "vis_plus_key|ambigua (0.85 ≤ visual < 0.953)": {
+   "auc": 0.7177197802197802,
+   "n": 258,
+   "pos": 104
+  },
+  "vis_plus_key|cola gray (probabilística)": {
+   "auc": 0.8229517396184063,
+   "n": 390,
+   "pos": 66
+  },
+  "csls_plus_key|difícil (visual ≥ 0.78)": {
+   "auc": 0.7945244639912039,
+   "n": 705,
+   "pos": 170
+  },
+  "csls_plus_key|ambigua (0.85 ≤ visual < 0.953)": {
+   "auc": 0.711913086913087,
+   "n": 258,
+   "pos": 104
+  },
+  "csls_plus_key|cola gray (probabilística)": {
+   "auc": 0.7769360269360269,
+   "n": 390,
+   "pos": 66
+  }
+ },
+ "mutual_rank_ge085": {
+  "1 (mutuo 1.º)": [
+   31,
+   37
+  ],
+  "2–3": [
+   23,
+   36
+  ],
+  "4–10": [
+   28,
+   46
+  ],
+  "11–50": [
+   35,
+   79
+  ],
+  "> 50 / fuera": [
+   15,
+   89
+  ]
+ },
+ "density_ge085": {
+  "0–2 vecinos ≥ 0.85": [
+   31,
+   42
+  ],
+  "3–10": [
+   36,
+   56
+  ],
+  "11–30": [
+   18,
+   31
+  ],
+  "> 30": [
+   47,
+   158
+  ]
+ },
+ "one_to_one_ge085": {
+  "0–1 (el vecino es el único de su proveedor)": [
+   70,
+   129
+  ],
+  "2–3": [
+   37,
+   101
+  ],
+  "≥ 4": [
+   25,
+   57
+  ]
+ },
+ "gap_rule": {
+  "0.0": [
+   69,
+   94,
+   132
+  ],
+  "0.03": [
+   60,
+   79,
+   132
+  ],
+  "0.05": [
+   56,
+   70,
+   132
+  ],
+  "0.08": [
+   46,
+   54,
+   132
+  ],
+  "0.1": [
+   41,
+   48,
+   132
+  ],
+  "0.15": [
+   31,
+   33,
+   132
+  ]
+ },
+ "logistic_cv": {
+  "visual": {
+   "auc": 0.8102693787795492,
+   "n": 705,
+   "pos": 170
+  },
+  "visual + título": {
+   "auc": 0.8532820230896097,
+   "n": 705,
+   "pos": 170
+  },
+  "visual + vecindario (rango mutuo, densidad, SNN, gap)": {
+   "auc": 0.8773172072567345,
+   "n": 705,
+   "pos": 170
+  },
+  "visual + título + vecindario": {
+   "auc": 0.8935678944474986,
+   "n": 705,
+   "pos": 170
+  },
+  "visual + título + vecindario + concepto": {
+   "auc": 0.8927982407916437,
+   "n": 705,
+   "pos": 170
+  }
+ },
+ "population_density": {
+  "n": 106964,
+  "with_ge085": 61305,
+  "with_ge090": 44624,
+  "with_ge093": 33077,
+  "with_ge0953": 23244,
+  "median_n085": 1.0,
+  "p90_n085": 56.0,
+  "mean_n085": 15.574436258928237,
+  "mean_085_090": 8.787741670094611,
+  "mean_090_093": 3.643796043528664,
+  "mean_093_0953": 1.9434015182678284,
+  "mean_ge0953": 1.199497027037134,
+  "with_3plus_ge085": 48495
+ },
+ "expected_same_per_listing_085_0953|by_band_gray_cv25": 6.498163916994422,
+ "gray_rates|by_band_gray_cv25": {
+  "0.85-0.90": 0.32,
+  "0.90-0.93": 0.4782608695652174,
+  "0.93-0.953": 1.0
+ },
+ "expected_same_per_listing_085_0953|by_band_gray": 5.19876634495546,
+ "gray_rates|by_band_gray": {
+  "0.85-0.90": 0.22935779816513763,
+  "0.90-0.93": 0.45454545454545453,
+  "0.93-0.953": 0.7857142857142857
+ }
+}
