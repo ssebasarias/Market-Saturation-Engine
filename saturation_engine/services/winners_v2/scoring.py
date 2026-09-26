@@ -580,14 +580,22 @@ def load_build(
         )
         sig = "cp.visual_cos, cp.title_cos_minilm" if has_cp else "NULL, NULL"
         bsrc = "d.band_source" if "band_source" in _columns("pair_decisions") else "NULL"
-        for a, b, band, bi, reason, vis, ttl, fz, bs in _rows(
-            f"""SELECT d.pid_a, d.pid_b, d.band, d.band_initial, d.reason, {sig}, d.fused, {bsrc}
+        keep = ("d.build_version = %s AND NOT d.same_supplier AND d.band <> 'SAME_SUPPLIER' "
+                "AND (d.band <> 'REJECT' OR d.band_initial = 'GRAY' OR d.reason LIKE 'HUMAN%%')")
+        if selected is None:
+            pair_sql = f"""SELECT d.pid_a, d.pid_b, d.band, d.band_initial, d.reason, {sig}, d.fused, {bsrc}
                 FROM pair_decisions d {join_cp}
-                WHERE d.build_version = %s AND NOT d.same_supplier AND d.band <> 'SAME_SUPPLIER'
-                  AND (d.band <> 'REJECT' OR d.band_initial = 'GRAY' OR d.reason LIKE 'HUMAN%%')
-                  AND (d.pid_a = ANY(%s) OR d.pid_b = ANY(%s))""",
-            [src_build, member_pids, member_pids],
-        ) if member_pids else []:
+                WHERE {keep} AND (d.pid_a = ANY(%s) OR d.pid_b = ANY(%s))"""
+            pair_params = [src_build, member_pids, member_pids]
+        else:
+            # a sample: one index probe per member and side (the OR over two arrays scans the whole build and hashes
+            # all of candidate_pairs: 181 s for 8,078 members of cv2.7, H-381); UNION drops the pairs seen twice
+            pair_sql = " UNION ".join(
+                f"""SELECT d.pid_a, d.pid_b, d.band, d.band_initial, d.reason, {sig}, d.fused, {bsrc}
+                    FROM unnest(%s::bigint[]) AS u(pid) JOIN pair_decisions d ON d.{side} = u.pid {join_cp}
+                    WHERE {keep}""" for side in ("pid_a", "pid_b"))
+            pair_params = [member_pids, src_build, member_pids, src_build]
+        for a, b, band, bi, reason, vis, ttl, fz, bs in _rows(pair_sql, pair_params) if member_pids else []:
             verdict = _decision_verdict(band, bi, reason)
             fz = _f(fz) if fz is not None else fused_score(vis, ttl)
             pairs_raw.append((int(a), int(b), band, bi == GRAY, verdict, reason, _f(vis), _f(ttl), fz,
@@ -912,8 +920,11 @@ def score_build(data: BuildData, cfg: Mapping | None = None, *, prior: st.Prior 
             p_low = st.p_low_saturation(post, thr)
             s_up = float(st.s_upper(post, 0.90))
             e_s = post.mean()
-            p_lb = st.p_low_lower_bound(k, prior, rho, lam, pi, pending_q=pq, pending_size=ps,
-                                        n0=cfg["pessimistic_n0"], level=cfg["pessimistic_level"], smax=smax)
+            # compute_p_low_lb=False (reports that do not show it, H-381): half of the scoring time is this bound
+            p_lb = None
+            if cfg.get("compute_p_low_lb", True):
+                p_lb = st.p_low_lower_bound(k, prior, rho, lam, pi, pending_q=pq, pending_size=ps,
+                                            n0=cfg["pessimistic_n0"], level=cfg["pessimistic_level"], smax=smax)
         else:
             p_low = p_lb = s_up = e_s = None
         reason = None

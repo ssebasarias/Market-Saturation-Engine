@@ -293,7 +293,8 @@ def main(argv: list[str] | None = None) -> int:
     params = build_params(args.build)
     pi = args.pi if args.pi is not None else params.get("pi")
     shift = args.q_logit_shift if args.q_logit_shift is not None else params.get("q_gray_logit_shift")
-    cfg = wconfig.merged(cfg, pi=pi, q_gray_logit_shift=shift)
+    # the report never shows p_low_lb and the pessimistic bound is half of the scoring time (H-381)
+    cfg = wconfig.merged(cfg, pi=pi, q_gray_logit_shift=shift, compute_p_low_lb=False)
     say(f"q de pair_scores: {scorer.version} ({scorer.source}); π {cfg['pi']}, q +{cfg['q_gray_logit_shift']}")
 
     sampled = args.sample > 0
