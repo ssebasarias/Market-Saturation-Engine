@@ -1,0 +1,20 @@
+{
+  "scope": "gallery",
+  "mode": "dry-run",
+  "limit": null,
+  "affected": {
+    "rows": 18672,
+    "products": 13983,
+    "urls": 13983,
+    "by_criterion": {
+      "gallery": 9357,
+      "dup": 9315
+    },
+    "main_position_rows": 13983
+  },
+  "processed": {
+    "rows": 0,
+    "note": "dry-run sin --limit: no descarga"
+  },
+  "seconds": 1.8
+}

@@ -1,0 +1,23 @@
+{
+  "scope": "dup",
+  "mode": "apply",
+  "limit": 500,
+  "affected": {
+    "rows": 9315,
+    "products": 4626,
+    "urls": 4626,
+    "by_criterion": {
+      "dup": 9315
+    },
+    "main_position_rows": 4626
+  },
+  "processed": {
+    "rows": 500,
+    "products": 250,
+    "corregidas": 250,
+    "sin_cambio": 250,
+    "written": 250,
+    "corrected_main_position": 250
+  },
+  "seconds": 27.0
+}

@@ -1,0 +1,30 @@
+{
+  "scope": "gallery",
+  "mode": "dry-run",
+  "limit": 400,
+  "affected": {
+    "rows": 18422,
+    "products": 13983,
+    "urls": 13983,
+    "by_criterion": {
+      "gallery": 9607,
+      "dup": 8815
+    },
+    "main_position_rows": 13983
+  },
+  "processed": {
+    "rows": 400,
+    "products": 400,
+    "sin_cambio": 387,
+    "corregidas": 13,
+    "written": 0,
+    "corrected_main_position": 13,
+    "by_criterion": {
+      "gallery": {
+        "sin_cambio": 387,
+        "corregidas": 13
+      }
+    }
+  },
+  "seconds": 46.2
+}
