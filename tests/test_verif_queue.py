@@ -273,6 +273,8 @@ def test_api_verif_strategy(vq_build):
     assert [p["key"] for p in d["pairs"]][:3] == ["1-3", "1-10", "1-2"]  # HUMAN only is excluded in the API
     assert {p["origin"] for p in d["pairs"]} == {"verif:top"} and d["verif"]["stats"]["candidates"] == 2
     assert d["pairs"][0]["context"]["relation"] == "verif_top" and d["pairs"][0]["context"]["winner_rank"] == 1
-    r = client.get(f"/api/v2/review/pairs/?strategy=verif&build={BUILD}&limit=10")
+    r = client.get(f"/api/v2/review/pairs/?strategy=verif&build={BUILD}&limit=10")  # API default: no title kNN
+    assert r.json()["verif"]["options"]["text_k"] == 0 and "1-6" not in [p["key"] for p in r.json()["pairs"]]
+    r = client.get(f"/api/v2/review/pairs/?strategy=verif&build={BUILD}&limit=10&text_k=5")
     assert "1-6" in [p["key"] for p in r.json()["pairs"]]
     assert client.get("/api/v2/review/pairs/?strategy=verif&top=0").status_code == 400

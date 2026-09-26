@@ -21,7 +21,8 @@ reuses these functions with ``label_sources=("HUMAN", "CLAUDE")``.
 * ``verif``   — verification of the head of the deliverable list (D-282, D-320): for the ``top``
   deliverables by ``rank_v2``, their pending pairs with another supplier identity in any band
   (``verif:top``) and up to ``text_k`` title neighbours without a visual pair (``verif:text``);
-  see ``verif_queue``. ``?top=``, ``?per_candidate=``, ``?text_k=`` (0 skips the slow title kNN).
+  see ``verif_queue``. ``?top=``, ``?per_candidate=``, ``?text_k=`` (default 0 in the API: the title
+  kNN takes minutes, H-352; the export script asks for 5).
 
 Without ``candidate_pairs`` — or with the table present but still empty —
 every strategy falls back to exact ``title_core`` pairs across suppliers
@@ -62,6 +63,9 @@ MAX_LIMIT = 100
 MAX_SKIP = 500
 #: candidates per title-kNN pass in the API: a refill of 20 pairs usually ends in the first block
 VERIF_API_CHUNK = 20
+#: title neighbours per candidate in the API by default: 0, because one bge kNN pass over product_title_embeddings
+#: takes minutes without a vector index (H-352); ``?text_k=5`` asks for them anyway
+VERIF_API_TEXT_K = 0
 #: product ids are PostgreSQL bigints; larger values made ``%s::bigint[]`` fail with a 500.
 MAX_PID = 2**63 - 1
 
@@ -590,7 +594,7 @@ class ReviewPairsView(APIView):
                 verif = VerifOptions(
                     top=int(params.get("top") or VerifOptions.top),
                     per_candidate=int(params.get("per_candidate") or VerifOptions.per_candidate),
-                    text_k=int(params.get("text_k") if params.get("text_k") not in (None, "") else VerifOptions.text_k),
+                    text_k=int(params.get("text_k") if params.get("text_k") not in (None, "") else VERIF_API_TEXT_K),
                     total=MAX_LIMIT,
                     chunk=VERIF_API_CHUNK,
                 )

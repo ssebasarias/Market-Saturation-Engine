@@ -20,8 +20,10 @@ Excluye los pares con etiqueta de ``label_sources`` (HUMAN y CLAUDE en el script
 ``skip``; un par que toca a dos candidatos sale una vez (el de mejor rango). Tope por candidato ``per_candidate`` (12;
 los vecinos de texto tienen reservados sus huecos) y total ``total`` (1,600).
 
-Coste: (a) usa los índices de ``pair_decisions``; (b) recorre ``product_title_embeddings`` una vez por bloque de
-candidatos (sin índice vectorial: ≈ 40 s en frío sobre 135k títulos con bge, H-350).
+Coste (H-352): (a) usa los índices de ``pair_decisions`` (2.8 s para los 109 miembros del top-100 de ``cv2.5``); (b)
+recorre ``product_title_embeddings`` una vez por bloque de candidatos, sin índice vectorial: con bge-m3 (vectores de
+4,100 B que van a TOAST y se descomprimen en cada comparación) ≈ 7 min para esos 109 miembros sobre 135,489 títulos;
+con MiniLM (1,544 B, en línea) 55 s. La API pide ``text_k = 0`` por defecto.
 """
 
 from __future__ import annotations
