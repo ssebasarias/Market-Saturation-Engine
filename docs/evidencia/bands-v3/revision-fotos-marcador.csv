@@ -1,0 +1,55 @@
+muestra,n,pid,motivo_detector,veredicto,nota
+motivos,0,2081030,archivo_pequeno,foto real,set de bingo (miniatura 1740 B)
+motivos,1,1776109,archivo_pequeno,marcador,cuadro en blanco (pHash 8000000000000000)
+motivos,2,2128093,archivo_pequeno,foto real,megáfono (miniatura)
+motivos,3,679329,archivo_pequeno,foto real,joyero (452 B)
+motivos,4,967520,archivo_pequeno,foto real,máquina de coser
+motivos,5,1314366,archivo_pequeno,foto real,mini teclado
+motivos,6,2102471,archivo_pequeno,foto real,purificador de grifo
+motivos,7,896765,archivo_pequeno,foto real,lonchera
+motivos,8,2270855,archivo_pequeno,foto real,tendedero
+motivos,9,1921985,archivo_pequeno,marcador,captura en blanco (165 B)
+motivos,10,444793,hash_compartido,marcador,logo Taurus Parfum
+motivos,11,470078,hash_compartido,marcador,logo Taurus Parfum
+motivos,12,1862932,hash_compartido,marcador,PRODUCTO PRIVADO Life & Natura
+motivos,13,1850788,hash_compartido,sin ver,descarga fallida (nombre con caracteres especiales)
+motivos,14,470042,hash_compartido,marcador,logo Taurus Parfum
+motivos,15,846780,hash_compartido,marcador,tabla de medidas de lienzo 5 piezas (no muestra el diseño)
+motivos,16,470113,hash_compartido,marcador,logo Taurus Parfum
+motivos,17,1944500,hash_compartido,marcador,logo Distribuidora Mat
+motivos,18,1858051,hash_compartido,marcador,PRODUCTO PRIVADO Life & Natura
+motivos,19,470022,hash_compartido,marcador,logo Taurus Parfum
+motivos,20,2216858,hash_compartido,marcador,logo Mayros
+motivos,21,1959233,hash_compartido,marcador,logo Royal Aroma
+motivos,22,470247,hash_compartido,marcador,logo Taurus Parfum
+motivos,23,846625,hash_compartido,marcador,tabla de medidas de lienzo 5 piezas
+motivos,24,2039257,hash_compartido,marcador,PRIVADO STOCKEADO
+motivos,25,2037364,hash_compartido,marcador,PRODUCTO PRIVADO Life & Natura
+motivos,26,2147293,hash_conocido,marcador,PRODUCTO PRIVADO Corato (visto aparte)
+motivos,27,1763028,hash_conocido,marcador,PRODUCTO PRIVADO Corato
+motivos,28,1903746,hash_conocido,marcador,PRODUCTO PRIVADO Corato (visto aparte)
+motivos,29,1875112,hash_conocido,marcador,PRODUCTO PRIVADO Corato (visto aparte)
+motivos,30,560404,url,marcador,LOGO (2).png: logo Mayros
+motivos,31,1688686,url,marcador,PRIVADO.png Life & Natura
+motivos,32,515449,url,marcador,logo Belleza Pro
+motivos,33,2039163,url,marcador,PRODUCTO PRIVADO.jpg
+motivos,34,2194915,url,marcador,IMG PRIVADO: escudo con candado
+motivos,35,1449564,url,marcador,sello PRIVATE
+motivos,36,1848272,url,marcador,PRODUCTO PRIVADO Life & Natura
+motivos,37,1935761,url,marcador,PRODUCTO PRIVADO Nature Market
+motivos,38,1492363,url,marcador,PRODUCTO PRIVADO Distribuidora
+motivos,39,2031694,url,marcador,PRODUCTO PRIVADO Checho's
+excluidos_v1,19,2106530,url (logo),foto real,frasco MUSCLE PEPTIDE; nombre de plantilla Canva «… Initial Font Logo»
+excluidos_v1,20,2136097,hash_plano,foto real,difusor llama: foto oscura con un halo (pHash 8000000000000000)
+excluidos_v1,32,2090677,url (shopify),foto real,blusa; nombre «product_2048_shopify.png»
+excluidos_v1,otros 34,—,varios,marcador,logos (Taurus Parfum, IPBK, Checho's, VR, Xapitec, N card, Suple Up, Freyja, Ventures, Procolombia, Sokany, Mayros, Shopify), PRIVADO y tabla de medidas; 4 descargas fallidas de Corato (vistos aparte)
+logo_nombre,1,2110163,url (logo),foto real,plantilla Canva «Black & Blue … Font Logo»
+logo_nombre,2,2110939,url (logo),foto real,plantilla Canva
+logo_nombre,4,2151556,url (logo),foto real,pañalera; plantilla «Logo cafetería moderno ilustrativo»
+logo_nombre,5,2083335,url (logo),foto real,plantilla Canva
+logo_nombre,13,1979586,url (logo),foto real,llanta; plantilla «Logotipo cereza kawaii»
+logo_nombre,19,2106530,url (logo),foto real,plantilla Canva
+logo_nombre,21,1254374,url (logo),foto real,plantillas de silicona; «Super market logo»
+logo_nombre,25,1979570,url (logo),foto real,raqueta; «Logotipo cereza kawaii»
+logo_nombre,28,2004140,url (logo),foto real,linterna; «Logotipo cereza kawaii»
+logo_nombre,otros 23,—,url (logo),marcador,logos de tienda (Alma Verde x3, Natural Health, FYA, Distri Drop, MJP, Horus, Mayros x2, IPortaciones, Ventures, Brothers, Zocacio, Bodega de Belleza x3, Glow, Véla, Corazones, Belleza Pro, Ramona & Blacky); 1 rectángulo gris (bing logo)

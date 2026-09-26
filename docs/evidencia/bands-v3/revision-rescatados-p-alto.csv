@@ -1,0 +1,23 @@
+n,pid_a,pid_b,visual,precio_a,precio_b,p_ps2,veredicto,motivo
+0,2183723,2183731,1.000,100000,10000,0.908,SAME,misma bolsa de ashwagandha 100 g; un cero de más
+1,1117023,2248336,1.000,37000,370000,0.908,SAME,mismo dispensador de botellón; un cero de más
+2,2183723,2183757,1.000,100000,10000,0.908,SAME,misma bolsa de ashwagandha 100 g; un cero de más
+3,1860058,1860082,1.000,15000,75000,0.908,VARIANT,mismo rollo de etiquetas; unidad frente a x5
+4,1335084,1710049,0.992,24000,240000,0.908,SAME,mismo humidificador (par de la revisión de la auditoría 2)
+5,362286,1913742,0.998,449900,50000,0.908,UNSURE,misma foto de Ariana Grande Cloud; original (449900) frente a posible réplica
+6,693051,1895779,0.973,21000,3000,0.726,UNSURE,libro mágico pack x3 frente a libro; fotos distintas del mismo tipo de libro
+7,2044382,2101280,0.973,35000,190000,0.726,VARIANT,mismo polo; unidad frente a pack de 6
+8,1940008,2118074,0.983,52990,13000,0.726,VARIANT,misma almohada; 4 unidades frente a 1
+9,362286,2209696,0.983,449900,52000,0.726,UNSURE,Ariana Grande Cloud original frente a posible réplica
+10,362286,1324653,0.998,449900,48000,0.726,UNSURE,Ariana Grande Cloud original frente a posible réplica
+11,1649584,1674205,0.975,25000,208000,0.726,DIFFERENT,zapateros de 6 niveles de diseño distinto (marco negro frente a gris con otra estructura)
+12,1726261,2123355,0.981,10000,120000,0.726,SAME,misma camiseta Colombia centenario; precio x12 (docena o error)
+13,797967,905860,1.000,28500,2500,0.726,SAME,mismo gorro de satín doble faz; precio x11
+14,556329,1950992,0.992,150000,35000,0.726,VARIANT,mismo set de arte 208 piezas; x3 frente a 1
+15,556329,906356,0.983,150000,30000,0.726,VARIANT,mismo set de arte 208 piezas; x3 frente a 1
+16,1596596,2010343,0.973,32000,26000,0.726,SAME,misma aspiradora quita piojos (el precio cambió después del build de pares)
+17,2135433,2260668,0.975,38000,307900,0.726,SAME,misma lámpara solar de tres cabezas; precio x8
+18,1590951,1610779,1.000,26200,331100,0.726,DIFFERENT,caja sorpresa bronce frente a caja misterio premium (mismo collage; otro contenido y precio) [ya no se rescata desde ecf6600: «01 Caja» no es cantidad]
+19,658295,680823,0.989,55000,569000,0.726,SAME,mismo morral antirrobo USB; un cero de más
+20,1590951,1610777,1.000,26200,151100,0.726,DIFFERENT,caja sorpresa bronce frente a caja misterio oro [ya no se rescata desde ecf6600]
+21,556329,2268367,0.979,150000,26400,0.620,VARIANT,mismo set de arte 208 piezas; x3 frente a 1
