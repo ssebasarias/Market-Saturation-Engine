@@ -77,9 +77,27 @@ def load_pair_scores(model_version: str, features_version: str | None = None,
     info["n_rows_other_features"] = len(rows) - len(ok)
     info["provenance_available"] = has_prov
     if has_prov:
-        info.update(provenance.summarize([pb for *_, good, pb in rows if good], provenance.current_pairs_builds()))
+        # SELECT DISTINCT over the whole candidate_pairs takes ≈ 20 s at 11 M rows: with ``pairs`` only the builds
+        # of those pairs are asked about
+        current = provenance.current_pairs_builds() if pairs is None else _pairs_builds_of(keys)
+        info.update(provenance.summarize([pb for *_, good, pb in rows if good], current))
     arr = np.array(ok, dtype=np.float64).reshape(-1, 3)
     return arr, info
+
+
+def _pairs_builds_of(keys: list[tuple[int, int]]) -> list[str]:
+    """``build_version`` values of ``candidate_pairs`` among ``keys`` (sorted (pid_a, pid_b) pairs)."""
+    if not keys or not _table_exists("candidate_pairs"):
+        return []
+    out: set[str] = set()
+    with connection.cursor() as cur:
+        for k in range(0, len(keys), 200_000):
+            part = keys[k:k + 200_000]
+            cur.execute("SELECT DISTINCT cp.build_version FROM candidate_pairs cp "
+                        "JOIN unnest(%s::bigint[], %s::bigint[]) AS k(a, b) ON cp.pid_a = k.a AND cp.pid_b = k.b",
+                        [[x[0] for x in part], [x[1] for x in part]])
+            out |= {r[0] for r in cur.fetchall() if r[0] is not None}
+    return sorted(out)
 
 
 def lookup(arr: np.ndarray, pid_a, pid_b) -> np.ndarray:

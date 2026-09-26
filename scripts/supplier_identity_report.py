@@ -272,8 +272,15 @@ def main(argv: list[str] | None = None) -> int:
                     help="defecto: el de winners_v2.breakdown.params del build")
     ap.add_argument("--out", default=None)
     args = ap.parse_args(argv)
-    say = lambda m: print(f"  {m}", file=sys.stderr, flush=True)  # noqa: E731
     t0 = time.perf_counter()
+    try:  # memory next to each step (H-373: the whole build peaked at 8.3 GB)
+        import psutil
+
+        _proc = psutil.Process()
+        mem = lambda: f" · {_proc.memory_info().rss / 2**20:,.0f} MB"  # noqa: E731
+    except ImportError:  # pragma: no cover
+        mem = lambda: ""  # noqa: E731
+    say = lambda m: print(f"  [{time.perf_counter() - t0:6.1f} s{mem()}] {m}", file=sys.stderr, flush=True)  # noqa: E731
 
     with connection.cursor() as cur:
         cur.execute("SELECT count(*), max(created_at) FROM supplier_groups WHERE version = %s", [args.version])
