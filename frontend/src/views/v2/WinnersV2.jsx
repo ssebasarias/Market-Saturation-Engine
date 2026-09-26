@@ -127,8 +127,8 @@ export default function WinnersV2() {
           {STATUSES.map((s) => <option key={s} value={s}>{STATUS_LABEL[s]} ({fmtN(byStatus[s] ?? 0)})</option>)}
         </select>
         <select value={basis} onChange={(e) => setBasis(e.target.value)} aria-label="Base de la verificación"
-          title="Quién resolvió los pares dudosos: el juez, el scorer calibrado, ambos o ninguno (no había)">
-          <option value="">Verificación: juez o scorer</option>
+          title="Quién resolvió los pares dudosos: el juez, el scorer calibrado, el anotador Claude, varios o ninguno (no había)">
+          <option value="">Verificación: cualquier base</option>
           {BASES.map((b) => <option key={b} value={b}>Resueltos por: {BASIS_LABEL[b]}</option>)}
         </select>
         <select value={tier} onChange={(e) => setTier(e.target.value)} aria-label="Competencia">

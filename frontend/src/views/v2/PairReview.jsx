@@ -9,10 +9,12 @@ const STRATEGIES = [
   ['gray', 'Zona gris', 'Pares entre proveedores con similitud visual 0.80–0.95: donde el modelo más duda.'],
   ['winners', 'Ganadores', 'Pares que tocan ganadores candidatos, del mejor rank hacia abajo: vecinos pendientes fuera del clúster (¿duplicado no encontrado?) y pares dentro (¿la fusión es correcta?). Sin fotos genéricas ni pares que el juez ya resolvió.'],
   ['random', 'Aleatorio', 'Muestra uniforme de pares candidatos entre proveedores: mide la tasa real de acierto.'],
+  ['verif', 'Verificación', 'Cabeza de la lista de entregables (por rank_v2): los parecidos pendientes de otro proveedor en cualquier banda y vecinos por título con otra foto. Cada respuesta decide si el candidato sigue siendo de ≤ 2 proveedores. La primera carga tarda (kNN de títulos).'],
 ]
 const RELATION = {
   gray_zone: 'Zona gris visual', random: 'Muestra aleatoria', title_core_equal: 'title_core idéntico',
   outside_neighbor: 'Vecino fuera del clúster candidato', intra_cluster: 'Dentro del clúster candidato',
+  verif_top: 'Verificación: par pendiente con otro proveedor', verif_text: 'Verificación: vecino por título (otra foto)',
 }
 const BATCH = 20
 
