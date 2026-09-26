@@ -55,6 +55,9 @@ class Catalog:
     #: account is its own identity) until :func:`apply_supplier_identity` maps it (D-221).
     identities: np.ndarray | None = None
     identity_version: str | None = None
+    #: the main photo of the listing is a placeholder ("PRODUCTO PRIVADO", "imagen no disponible", a logo; bool per
+    #: node). None = not loaded; only bands-v3 needs it (:func:`attach_placeholder_images`, D-331)
+    placeholder_image: np.ndarray | None = None
 
     def __post_init__(self) -> None:
         if self.identities is None:
@@ -93,6 +96,8 @@ class Catalog:
             # optional "identity" per row (supplier identity, D-221); default: the account itself
             identities=np.array([-1 if r.get("supplier_id") is None else int(r.get("identity", r["supplier_id"]))
                                  for r in rows], dtype=np.int64),
+            placeholder_image=(np.array([bool(r.get("placeholder_image", False)) for r in rows], dtype=bool)
+                               if any("placeholder_image" in r for r in rows) else None),
         )
 
 
@@ -133,6 +138,29 @@ def load_catalog(limit: int | None = None, created_before=None) -> Catalog:
         n_images=np.array([int(r[8]) for r in rows], dtype=np.int64),
         sellable=np.ones(len(rows), dtype=bool),
     )
+
+
+def attach_placeholder_images(cat: Catalog, placeholders: dict[int, str] | None = None) -> dict:
+    """Fill ``cat.placeholder_image`` (the main photo of the listing is a placeholder) with
+    ``image_duplicates.placeholder_main_images`` — the H-150/H-152 detection of the review queue: ``PRIVADO.png`` and
+    the other placeholder file names, a flat pHash, a known placeholder pHash, or a pHash shared by >= 6 products with
+    incoherent titles; without the under-3-KB rule of the queue (H-361). Read-only. Returns counters by reason
+    (bands-v3, D-331)."""
+    from saturation_engine.services import image_duplicates as dup
+
+    # small_files=False: a main photo under 3 KB is usually a real thumbnail (H-361)
+    found = (dup.placeholder_main_images(cat.pids.tolist(), small_files=False) if placeholders is None
+             else placeholders)
+    flag = np.zeros(len(cat), dtype=bool)
+    if found and len(cat):
+        ids = np.array(sorted(found), dtype=np.int64)
+        nodes = cat.node_of(ids)
+        flag[nodes[nodes >= 0]] = True
+    cat.placeholder_image = flag
+    by_reason: dict[str, int] = {}
+    for pid, why in found.items():
+        by_reason[why] = by_reason.get(why, 0) + 1
+    return {"placeholder_images": int(flag.sum()), "by_reason": dict(sorted(by_reason.items()))}
 
 
 def map_identities(suppliers: np.ndarray, group_of: dict[int, int]) -> np.ndarray:

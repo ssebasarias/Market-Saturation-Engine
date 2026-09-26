@@ -1805,3 +1805,66 @@ Tamaño máximo de clúster según el método (T12):
 - `libre`, fold 0: 105,159 etiquetas a las 22:48 y 105,160 a las 23:12 (la BD sigue cambiando con el loader y los otros procesos); por eso la reanudación por firma de los folds no se aplicó y se reentrenaron los 20.
 - Las features de los 729 pares CLAUDE no cambiaron entre la CV (23:25) y la procedencia del modelo final (23:52): 0 `features_hash` distintos. El manifiesto de `ps3` guarda `features_hash` de sus 105,982 filas de entrenamiento para comparar reentrenos.
 - Evidencia: [scorer-ps3 §8–§9](../evidencia/2026-09-26-scorer-ps3.md).
+
+<!-- agente-bandas: H-360 … H-369 (bands-v3 y ranking-v2m; rama feat/bands-v3). Evidencia: docs/evidencia/2026-09-26-bands-v3.md -->
+
+## H-360 · 2026-09-26 · [Bandas] Las 900 etiquetas CLAUDE casi no ven `bands-v3`: 0 falsos ACCEPT nuevos, un solo par cambia
+- Medida sin circularidad (reglas sin etiquetas ni juez; `ps2 · psb-v2` fuera de fold en b01–b02, guardado en b03): `bands-v2vt` y
+  `bands-v3` dan 80 correctos / 10 falsos (88.9 % [81–94]), recobrado 40.2 %, 6 positivos en REJECT; GRAY 524 → 525. Por lote,
+  b03 (prueba limpia) 43/4 en las dos.
+- Ningún par etiquetado de `PRICE_GAP` tiene la misma foto (visual ≥ 0.93 o pHash ≤ 2; ya H-317 vio que ninguno supera 0.90) y
+  solo 4 de las 900 tenían foto marcador (corrida de las 23:55): el único que cambia es un UNSURE (`PHASH` entre el banner «PRIV Multishop» y «SuperMagnesio x 2»)
+  que pasa de ACCEPT a GRAY. El rescate de paquetes solo se mide en la revisión visual de la auditoría (8/8 a GRAY, 0/5
+  DIFFERENT) y en la población.
+- Evidencia: [informe §1–§2](../evidencia/bands-v3/informe-bands-v3.md), [evidencia §3–§4](../evidencia/2026-09-26-bands-v3.md).
+
+## H-361 · 2026-09-26 · [Bandas] La detección de foto genérica de la cola de revisión marca miniaturas reales y fotos con nombre de plantilla
+- Revisión a ojo por motivo sobre el universo de `cv2.5` ([CSV](../evidencia/bands-v3/revision-fotos-marcador.csv)): archivo
+  < 3 KB → **8 de 10 fotos reales** (miniaturas webp de 452–2,951 B); nombre con «logo» → **9 de 32 fotos reales** (plantillas de
+  Canva «… Initial Font Logo», «Logotipo cereza kawaii»; «product_2048_shopify.png»); pHash exacto en ≥ 6 productos con títulos
+  incoherentes → 31 de 31 vistos son marcadores (logo de un mayorista de perfumes en decenas de listados, «PRODUCTO PRIVADO»,
+  tabla de medidas de lienzos), pero 3 lienzos marcados así eran fotos reales con el hash desalineado (H-365); nombre con
+  «privado» → 9/9 banners.
+- Detección de `bands-v3`/`ranking-v2m`: sin la regla de 3 KB (se usa pHash plano), «logo»/«shopify» solo si el nombre no dice
+  nada más o la foto es la principal de ≥ 2 listados, 3 pHash conocidos (banners «PRODUCTO PRIVADO · Mercado Corato», «IMAGEN NO
+  DISPONIBLE»), sin fiarse de un hash desalineado (H-365). En el universo de `cv2.5`: 785 listados (con la regla de la cola, 1,192). Falso positivo conocido: una foto oscura con pHash plano.
+- Evidencia: [evidencia §2](../evidencia/2026-09-26-bands-v3.md).
+
+## H-362 · 2026-09-26 · [Bandas] En `cv2.5` 601 `PRICE_GAP` son la misma foto con paquete o un cero de más; el scorer aceptaría 20 y no es fiable ahí
+- De 632,851 `PRICE_GAP`, 2,930 tienen la misma foto (visual ≥ 0.93 o pHash ≤ 2); `bands-v3` pasa **601** a GRAY (325 por palabra
+  de paquete, 211 por cociente 8–12, 65 por las dos); 383 más cumplirían pero tienen foto marcador. Con `ps2`: 30 `SCORER_REJECT`,
+  571 GRAY, 0 veredictos del juez en caché.
+- Sin bloqueo, `ps2 · psb-v2` aceptaría 20 (p ≥ 0.5). A ojo ([CSV](../evidencia/bands-v3/revision-rescatados-p-alto.csv)): 15
+  mismo producto (un cero de más, x5, x6, 4 und, x3), 1 distinto (zapateros de otro diseño), 4 UNSURE (Ariana Grande Cloud a
+  449,900 frente a 48,000–52,000, tres veces: original frente a réplica; un libro pack x3) y, en una corrida anterior, 2 cajas
+  sorpresa de otro nivel con «01 Caja»/«03 Caja» leídos como cantidad (corregido). Sin etiquetas en la zona, el scorer no decide
+  ACCEPT ahí (`pack_price_blocks_scorer`).
+- Contacto con la lista: 66 candidatos (19 entregables, 0 del top-100) ganan un duplicado pendiente GRAY; ninguno se fusiona.
+- Evidencia: [evidencia §5.1](../evidencia/2026-09-26-bands-v3.md).
+
+## H-363 · 2026-09-26 · [Bandas] 2,050 aristas `PHASH`/`VISUAL_HIGH` de `cv2.5` unen fotos marcador; las de un solo lado también son banner contra banner
+- De 45,651 aristas ACCEPT de reglas `PHASH`/`VISUAL_HIGH` entre proveedores, 2,050 tienen una foto principal marcador
+  (`VISUAL_HIGH` 1,727, `PHASH` 323), más 2 `SCORER_ACCEPT`: **1,912 con marcador en los dos lados** y 138 en uno (en 123 el
+  lado marcador tiene una sola foto). Muestra a ojo de 12 de las de un lado ([CSV](../evidencia/bands-v3/marcador-un-lado.csv)):
+  12/12 banner contra banner (sellos «PRIVADO», «PRIVATE & CONFIDENTIAL», cuadros negros) → la detección tiene recobrado
+  incompleto; la guarda no quita aristas buenas en la muestra.
+- 54 clústeres de `cv2.5` contienen una de esas aristas (14 candidatos, 8 entregables); 10 tienen ≥ 3 identidades y pueden
+  partirse sin ellas. Por tipo de regla con texto (sin guarda): `VISUAL_TITLE` 110, `TITLE_EXACT` 31, `TEXT_ONLY` 5.
+- Evidencia: [evidencia §5.2](../evidencia/2026-09-26-bands-v3.md), [marcador-lados.txt](../evidencia/bands-v3/marcador-lados.txt).
+
+## H-364 · 2026-09-26 · [Bandas] 204 entregables de `cv2.5` solo tienen fotos marcador (0 en el top-100)
+- Con la compuerta de `ranking-v2m` en memoria sobre los 24,791 entregables (listados de hoy): 211 tienen algún listado con foto
+  principal marcador, 208 el representativo y **204** no tienen ninguna foto válida → saldrían de la lista; ninguno en el
+  top-100 (el primero, `rank_v2` 242). La auditoría contó 240 con la regla H-152 (con archivos pequeños).
+- Evidencia: [evidencia §5.3](../evidencia/2026-09-26-bands-v3.md), [informe §4](../evidencia/bands-v3/informe-bands-v3.md).
+
+## H-365 · 2026-09-26 · [Bandas] `image_hashes` queda desalineado de `product_images.url`: 4,043 productos con la misma URL y pHash distintos
+- La foto principal de lienzos «PAISAJE-MAR-06.png» tiene en `image_hashes` el pHash de la tabla de medidas «MEDIDAD 5 PIEZAS»; la
+  misma URL está en la posición 2 con otro pHash. En el catálogo, 4,043 productos tienen una URL repetida en su galería con pHash
+  distintos (SQL en la evidencia §8, 00:05). Causa probable: el loader hace upsert de `product_images.url` por
+  `(product_id, position)` y la fila de `image_hashes` (por `image_id`) no se invalida al cambiar la URL. Es una cota inferior
+  (una URL cambiada sin repetirse no se detecta) y afecta también a `phash_min_hamming` de los pares.
+- `placeholder_main_images` no usa el hash de la foto principal en ese caso. Sin corregir el loader ni los pares (fuera de alcance).
+- Nota operativa: a las 23:00, con 273 MB libres y ≈ 90,000 páginas/s, `docker exec … psql` no respondió en 15 min; psycopg directo
+  al puerto 5434 respondía en milisegundos.
+- Evidencia: [evidencia §2 y §7](../evidencia/2026-09-26-bands-v3.md).

@@ -82,8 +82,10 @@ class Command(BaseCommand):
                             help="count supplier identities: build (default: the version the clusterizer recorded "
                                  "in the build; accounts for builds before 0023), auto, none, or a version (sg-v1)")
         parser.add_argument("--ranking", choices=sorted(rk.RANKINGS), default=rk.RANKING_V1,
-                            help="ranking-v1 (default: v1 rank only; the ranking-v2 columns are left NULL) or "
-                                 "ranking-v2 (also the value gate is_deliverable, winner_score_v2 and rank_v2)")
+                            help="ranking-v1 (default: v1 rank only; the ranking-v2 columns are left NULL), "
+                                 "ranking-v2 (also the value gate is_deliverable, winner_score_v2 and rank_v2) or "
+                                 "ranking-v2m (ranking-v2 whose sin_foto rule also excludes placeholder main photos, "
+                                 "proposal D-332)")
         parser.add_argument("--ranking-only", action="store_true",
                             help="with --ranking ranking-v2: do not rescore; rank the persisted WinnerV2 rows of the "
                                  "build and write only the ranking-v2 columns")
@@ -208,10 +210,17 @@ class Command(BaseCommand):
         only = Counter(r.breakdown["gate"]["failed"][0] for r in cands
                        if len(r.breakdown.get("gate", {}).get("failed", [])) == 1)
         top = sorted((r for r in rows if r.is_deliverable), key=lambda r: r.rank_v2)[:10]
+        values = [r.breakdown.get("gate", {}).get("values") or {} for r in cands]
         return {
             "version": cfg["version"], "candidates": len(cands),
             "deliverable": sum(1 for r in cands if r.is_deliverable),
             "excluded_by": dict(sorted(excluded.items())), "excluded_only_by": dict(sorted(only.items())),
+            # D-332: candidates with a placeholder main photo in some listing / in every listing with a URL
+            "photo_placeholder": {
+                "candidates_with_placeholder_listing": sum(1 for v in values if v.get("photo_placeholders")),
+                "candidates_all_placeholder": sum(1 for v in values if v.get("photo_status") == rk.PHOTO_PLACEHOLDER),
+                "counted_by_gate": bool(cfg["gate"].get("exclude_placeholder_photo")),
+            },
             "gate": cfg["gate"], "order": cfg["order"],
             "top10": [{"rank_v2": r.rank_v2, "cluster_id": r.cluster_id, "winner_score_v2": r.winner_score_v2,
                        "sale_price": r.breakdown["gate"]["values"]["sale_price"],

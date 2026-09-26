@@ -90,6 +90,11 @@ def pair_table(df: pd.DataFrame) -> bd.PairTable:
         kw["both_have_image"] = pd.to_numeric(df["both_have_image"], errors="coerce").fillna(-1).to_numpy(dtype=np.int8)
     if "model_conflict" in df:
         kw["model_conflict"] = b("model_conflict")
+    if "pack_signal" in df:  # bands-v3 (D-330)
+        kw["pack_signal"] = b("pack_signal")
+    if "placeholder_photo" in df:  # bands-v3 (D-331): 1 / 0 / -1 unknown
+        kw["placeholder_photo"] = pd.to_numeric(df["placeholder_photo"], errors="coerce").fillna(-1).to_numpy(
+            dtype=np.int8)
     return bd.PairTable(
         pid_a=df["pid_a"].to_numpy(dtype=np.int64), pid_b=df["pid_b"].to_numpy(dtype=np.int64),
         supplier_a=i("supplier_a"), supplier_b=i("supplier_b"), same_supplier=b("same_supplier"),
@@ -101,22 +106,32 @@ def pair_table(df: pd.DataFrame) -> bd.PairTable:
 
 def rule_bands(df: pd.DataFrame, cfg: Mapping) -> tuple[np.ndarray, np.ndarray]:
     """(banda, motivo) de las reglas ``cfg`` sobre las señales, **sin** etiquetas (``band_initial``)."""
+    b, r, _ = rule_decisions(df, cfg)
+    return b, r
+
+
+def rule_decisions(df: pd.DataFrame, cfg: Mapping) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
+    """``rule_bands`` más la máscara de pares que el scorer no puede aceptar (bands-v3: foto marcador, D-331;
+    ``Decisions.scorer_no_accept``), para ``final_bands(..., no_accept=...)``."""
     if not len(df):
-        return np.array([], dtype=object), np.array([], dtype=object)
+        return np.array([], dtype=object), np.array([], dtype=object), np.zeros(0, dtype=bool)
     d = bd.classify_pairs(pair_table(df), cfg)
-    return d.band, d.reason
+    return d.band, d.reason, d.scorer_no_accept
 
 
 def final_bands(rule_band: np.ndarray, rule_reason: np.ndarray, same_supplier: np.ndarray, p_same: np.ndarray,
-                accept: float, reject: float) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
+                accept: float, reject: float, no_accept: np.ndarray | None = None,
+                ) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
     """Banda final (reglas → scorer sobre lo que sigue GRAY entre proveedores, paso 5b del build):
-    ``(banda, motivo, fuente)`` con fuente RULES / SCORER / None (sigue GRAY). Sin juez ni etiquetas."""
+    ``(banda, motivo, fuente)`` con fuente RULES / SCORER / None (sigue GRAY). Sin juez ni etiquetas.
+    ``no_accept``: pares que el scorer no puede aceptar (``rule_decisions``; bands-v3), igual que ``apply_scorer``."""
     band = np.asarray(rule_band, dtype=object).copy()
     reason = np.asarray(rule_reason, dtype=object).copy()
     src = np.where(band != bd.GRAY, bd.SRC_RULES, None).astype(object)
     sb = bd.scorer_band(p_same, accept, reject)
     gray = (band == bd.GRAY) & ~np.asarray(same_supplier, dtype=bool)
-    acc, rej = gray & (sb == bd.ACCEPT), gray & (sb == bd.REJECT)
+    blocked = np.zeros(len(band), dtype=bool) if no_accept is None else np.asarray(no_accept, dtype=bool)
+    acc, rej = gray & (sb == bd.ACCEPT) & ~blocked, gray & (sb == bd.REJECT)
     band[acc], reason[acc], src[acc] = bd.ACCEPT, bd.R_SCORER_ACCEPT, bd.SRC_SCORER
     band[rej], reason[rej], src[rej] = bd.REJECT, bd.R_SCORER_REJECT, bd.SRC_SCORER
     return band, reason, src
@@ -347,13 +362,16 @@ def attach_products(df: pd.DataFrame) -> pd.DataFrame:
 
 
 def attach_context(df: pd.DataFrame, catalog) -> pd.DataFrame:
-    """Contexto de catálogo de bands-v2 (``bands.attach_catalog_context``) como columnas."""
+    """Contexto de catálogo de bands-v2 y bands-v3 (``bands.attach_catalog_context``) como columnas
+    (``placeholder_photo`` solo si el catálogo trae ``placeholder_image``, ``data.attach_placeholder_images``)."""
     pt = pair_table(df)
     bd.attach_catalog_context(pt, catalog)
     out = df.copy()
     out["title_core_freq"] = pt.title_core_freq
     out["both_have_image"] = pt.both_have_image
     out["model_conflict"] = pt.model_conflict
+    out["pack_signal"] = pt.pack_signal
+    out["placeholder_photo"] = pt.placeholder_photo
     return out
 
 

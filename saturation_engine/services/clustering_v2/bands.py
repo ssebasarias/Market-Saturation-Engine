@@ -15,6 +15,10 @@ Every candidate pair gets a fused score and one of four bands:
 
 Everything is vectorised over numpy arrays so the 746,806 pairs of ``rv2.1`` are
 classified in well under a second. Thresholds live in ``config.BANDS_V1``.
+
+``bands-v2`` / ``bands-v2vt`` add guards that read the catalog context of a pair (D-210, D-183); ``bands-v3`` (proposal
+D-330, D-331) adds a pack-aware ``PRICE_GAP`` (``GRAY_PACK_PRICE``) and keeps the image rules and the scorer from
+accepting through a placeholder main photo (``GRAY_PLACEHOLDER_PHOTO``). See docs/cluster-v2.md §10.
 """
 
 from __future__ import annotations
@@ -48,6 +52,12 @@ R_SCORER_ACCEPT, R_SCORER_REJECT = "SCORER_ACCEPT", "SCORER_REJECT"
 #: is neither a soft edge nor a variant link (D-063 attached every "Reloj Naviforce Original NFxxxx Analogo" of
 #: one supplier to the cluster of another model, H-245)
 R_SS_MODEL_CODE = "SAME_SUPPLIER_MODEL_CODE"
+#: bands-v3 (D-330): a x4 price gap between two listings with the same photo (visual >= pack_visual_min or pHash <=
+#: pack_phash_max) where a title sells a pack / quantity or the price has one zero more: GRAY, not PRICE_GAP (H-317)
+R_GRAY_PACK_PRICE = "GRAY_PACK_PRICE"
+#: bands-v3 (D-331): an image rule (PHASH, VISUAL_HIGH…) would accept the pair but a main photo is a placeholder
+#: ("PRODUCTO PRIVADO", "imagen no disponible", a logo): the photos say nothing, the pair stays GRAY
+R_GRAY_PLACEHOLDER = "GRAY_PLACEHOLDER_PHOTO"
 SCORER_REASONS = frozenset({R_SCORER_ACCEPT, R_SCORER_REJECT})
 
 SAME_RELATIONS = frozenset({"SAME", "VARIANT"})
@@ -81,6 +91,9 @@ class PairTable:
     title_core_freq: np.ndarray = None  # int64: active listings sharing the title_core (max of both; -1 unknown)
     both_have_image: np.ndarray = None  # int8: 1 both have an image URL, 0 one lacks it, -1 unknown
     model_conflict: np.ndarray = None  # bool: both raw titles carry model codes and they share none
+    # --- bands-v3 context (D-330, D-331) ---------------------------------------------------------------------
+    pack_signal: np.ndarray = None  # bool: a raw title says quantity / pack / wholesale (``pack_signal``)
+    placeholder_photo: np.ndarray = None  # int8: 1 a main photo is a placeholder, 0 neither, -1 unknown
 
     def __post_init__(self):
         n = len(self.pid_a)
@@ -94,6 +107,10 @@ class PairTable:
             self.both_have_image = np.full(n, -1, dtype=np.int8)
         if self.model_conflict is None:
             self.model_conflict = np.zeros(n, dtype=bool)
+        if self.pack_signal is None:
+            self.pack_signal = np.zeros(n, dtype=bool)
+        if self.placeholder_photo is None:
+            self.placeholder_photo = np.full(n, -1, dtype=np.int8)
 
     def __len__(self) -> int:
         return len(self.pid_a)
@@ -131,6 +148,9 @@ class PairTable:
             both_have_image=np.array([-1 if r.get("both_have_image") is None else int(bool(r["both_have_image"]))
                                       for r in rows], dtype=np.int8),
             model_conflict=np.array([bool(r.get("model_conflict", False)) for r in rows], dtype=bool),
+            pack_signal=np.array([bool(r.get("pack_signal", False)) for r in rows], dtype=bool),
+            placeholder_photo=np.array([-1 if r.get("placeholder_photo") is None else int(bool(r["placeholder_photo"]))
+                                        for r in rows], dtype=np.int8),
         )
 
     def take(self, idx) -> "PairTable":
@@ -199,13 +219,64 @@ def codes_conflict(a: frozenset, b: frozenset) -> bool:
     return bool(a) and bool(b) and not (a & b)
 
 
+# --- bands-v3: quantity / pack / wholesale in a raw title (D-330) ---------------------------------------------
+#: count units of a pack ("12 unidades", "5u", "3 pares", "10 cajas", "100 sobres")
+_PACK_UNIT = (r"(?:u|und|unds|unid|unids|uds|ud|unidad|unidades|pcs|pzs|pz|pieza|piezas|par|pares|cajas?|paquetes?"
+              r"|sobres?|sachets?|rollos?|bolsas?|frascos?|tarros?|botellas?|cajitas?|bloques?)")
+#: measure units: "x 30 cm", "30 x 40" are sizes, not packs
+_PACK_MEASURE = (r"(?:cm|cms|mm|mts|mt|m|metros?|ml|cc|l|lt|lts|litros?|g|gr|grs|gramos?|kg|kgs|oz|onzas?|pulg"
+                 r"|pulgadas?|w|v|mah|gb|tb|mb|hz)")
+_PACK_PATTERNS = (
+    # x2, x 10, x5u, x12und, x1 — not a dimension ("30 x 40", "30x40") nor a measure ("x 30 cm", "x 1.5 m")
+    re.compile(r"(?<![a-z0-9])(?<!\d )x ?\d{1,4}(?!\d|[.,]\d)(?! ?" + _PACK_MEASURE + r"\b)"),
+    # "12 unidades", "5u", "3 pares", "10 cajas", "caja 100 sobres" — not a reference number with a leading zero
+    # ("01 Caja Sorpresa Bronce" / "03 Caja Misterio Oro" are different products, H-362)
+    re.compile(r"(?<![a-z0-9.,])(?!0)\d{1,4} ?" + _PACK_UNIT + r"\b"),
+    # pack words: docena, pack, paquete, set de, lote de, unidades, pares, wholesale (x mayor, al por mayor, mayoreo,
+    # mayorista)
+    re.compile(r"\b(?:docenas?|pack|packs|paquetes?|paq|set de|set x|bulto|lote de|lote x"
+               r"|unidades|und|unds|uds|pares|x ?mayor|por mayor|al mayor|mayoreo|mayorista)\b"),
+    # "caja de 12", "caja x 24", "caja de sachets" — but not "caja de herramientas" / "caja de música" (a product)
+    re.compile(r"\bcajas? (?:de |x ?|por )(?:\d|" + _PACK_UNIT + r"\b)"),
+)
+
+
+def _fold(title: str | None) -> str:
+    t = unicodedata.normalize("NFKD", (title or "").lower())
+    t = "".join(c for c in t if not unicodedata.combining(c))
+    return re.sub(r"\s+", " ", t)
+
+
+def pack_signal(title: str | None) -> bool:
+    """The raw title sells a quantity, a pack or wholesale ("x5", "x 10 cajas", "docena", "pack", "set de",
+    "caja de", "12 unidades", "3 pares", "al por mayor"). Sizes and measures ("30 x 40", "x 30 cm") are not. Pure.
+
+    bands-v3 (D-330): with the same photo, a x4 price gap between two listings is then usually the price of the pack,
+    not another product (H-317).
+    """
+    t = _fold(title)
+    return any(p.search(t) for p in _PACK_PATTERNS)
+
+
+def pack_price_ratio(price_ratio, band) -> np.ndarray:
+    """min/max price ratio whose inverse lies in ``band`` = [lo, hi] (e.g. [8, 12]: a price with one zero more or
+    less, H-317). NaN is False. Pure."""
+    lo, hi = float(band[0]), float(band[1])
+    r = np.asarray(price_ratio, dtype=np.float64)
+    with np.errstate(invalid="ignore"):
+        return np.isfinite(r) & (r >= 1.0 / hi - 1e-12) & (r <= 1.0 / lo + 1e-12)
+
+
 def attach_context(pt: PairTable, pids: np.ndarray, titles: np.ndarray, title_cores: np.ndarray,
-                   has_image_url: np.ndarray) -> PairTable:
-    """Fill ``title_core_freq``, ``both_have_image`` and ``model_conflict`` of ``pt`` in place from the
-    catalog columns (``pids`` sorted; ``titles`` raw; ``title_cores``; ``has_image_url``). Pure.
+                   has_image_url: np.ndarray, placeholder_image: np.ndarray | None = None) -> PairTable:
+    """Fill ``title_core_freq``, ``both_have_image``, ``model_conflict``, ``pack_signal`` and (with
+    ``placeholder_image``) ``placeholder_photo`` of ``pt`` in place from the catalog columns (``pids`` sorted;
+    ``titles`` raw; ``title_cores``; ``has_image_url``; ``placeholder_image`` = the main photo of the listing is a
+    placeholder, ``image_duplicates.placeholder_main_images``). Pure.
 
     ``title_core_freq`` = number of catalog listings with the pair's ``title_core`` (the larger of the two
-    sides; 0 when the core is empty). A pair whose product is not in the catalog keeps -1 / unknown.
+    sides; 0 when the core is empty). A pair whose product is not in the catalog keeps -1 / unknown
+    (``pack_signal`` False, ``placeholder_photo`` -1).
     """
     pids = np.asarray(pids, dtype=np.int64)
     n = len(pt)
@@ -245,22 +316,42 @@ def attach_context(pt: PairTable, pids: np.ndarray, titles: np.ndarray, title_co
     for r in np.flatnonzero(known):
         conflict[r] = codes_conflict(codes(int(na[r])), codes(int(nb[r])))
     pt.model_conflict = conflict
+    # bands-v3: pack / quantity words in either raw title (D-330); one regex pass per catalog listing, not per pair
+    if len(pids):
+        node_pack = np.array([pack_signal(tt) for tt in titles], dtype=bool)
+        pt.pack_signal = known & (node_pack[ca] | node_pack[cb])
+    else:
+        pt.pack_signal = np.zeros(n, dtype=bool)
+    if placeholder_image is not None:
+        ph = np.asarray(placeholder_image, dtype=bool)
+        either = (ph[ca] | ph[cb]) if len(pids) else np.zeros(n, dtype=bool)
+        pt.placeholder_photo = np.where(known, either.astype(np.int8), -1).astype(np.int8)
     return pt
 
 
 def attach_catalog_context(pt: PairTable, catalog) -> PairTable:
-    """``attach_context`` with a ``clustering_v2.data.Catalog``."""
-    return attach_context(pt, catalog.pids, catalog.title, catalog.title_core, catalog.has_image_url)
+    """``attach_context`` with a ``clustering_v2.data.Catalog`` (``placeholder_photo`` only when the catalog has
+    ``placeholder_image``, ``data.attach_placeholder_images``)."""
+    return attach_context(pt, catalog.pids, catalog.title, catalog.title_core, catalog.has_image_url,
+                          getattr(catalog, "placeholder_image", None))
 
 
 #: bands keys that read the catalog context of a pair (``attach_context``)
 CONTEXT_KEYS = ("title_exact_max_core_freq", "model_code_guard", "text_only_requires_missing_image",
-                "title_exact_no_visual_requires_missing_image")
+                "title_exact_no_visual_requires_missing_image", "price_gap_pack_aware", "placeholder_photo_guard")
+#: bands keys that need the placeholder flag of the main photos (``data.attach_placeholder_images``, bands-v3)
+PLACEHOLDER_KEYS = ("placeholder_photo_guard",)
 
 
 def needs_context(cfg: Mapping) -> bool:
-    """True when the bands config uses the catalog context of a pair (bands-v2)."""
+    """True when the bands config uses the catalog context of a pair (bands-v2, bands-v3)."""
     return any(cfg.get(k) not in (None, False) for k in CONTEXT_KEYS)
+
+
+def needs_placeholders(cfg: Mapping) -> bool:
+    """True when the bands config reads ``placeholder_photo`` (bands-v3): the catalog needs
+    ``placeholder_image`` before ``attach_catalog_context``."""
+    return any(cfg.get(k) not in (None, False) for k in PLACEHOLDER_KEYS)
 
 
 # =============================================================================
@@ -317,10 +408,16 @@ class Decisions:
     band_source: np.ndarray = None  # object: RULES | HUMAN | CLAUDE | JUDGE | SCORER; None = GRAY (undecided)
     p_same: np.ndarray = None  # float64: calibrated P(same product) of pair_scores (NaN = no score)
     scorer_version: np.ndarray = None  # object: pair_scores.model_version of p_same (None = no score)
+    #: bands-v3 (D-330, D-331): pairs the scorer may not ACCEPT — a main photo is a placeholder (``visual_cos``, the
+    #: main feature of the scorer, compares two banners) or a pack-rescued PRICE_GAP (the scorer has no label in that
+    #: zone, H-317/H-362); it may still REJECT them
+    scorer_no_accept: np.ndarray = None  # bool
     cfg: dict = field(default_factory=dict)
 
     def __post_init__(self):
         n = len(self.band)
+        if self.scorer_no_accept is None:
+            self.scorer_no_accept = np.zeros(n, dtype=bool)
         for name in ("judge_priority", "judge_relation", "judge_relation_raw", "judge_model", "judge_mode",
                      "judge_cached", "judge_prompt_version", "scorer_version"):
             if getattr(self, name) is None:
@@ -397,31 +494,49 @@ def classify_pairs(pt: PairTable, cfg: Mapping = BANDS_V1,
     # 2) price gap (x4) unless the cleaned titles are identical; placeholder prices
     #    (< price_floor COP, e.g. $1 or $46) say nothing about the product (H-038)
     placeholder = _lt(pt.price_lo, cfg.get("price_floor", 0.0))
-    assign(_lt(pt.price_ratio, cfg["price_ratio_min"]) & ~tce & ~placeholder, REJECT, "PRICE_GAP")
-    # 3) accept rules (most explainable evidence first for the join method)
+    price_gap = _lt(pt.price_ratio, cfg["price_ratio_min"]) & ~tce & ~placeholder
+    # bands-v3 (D-330): the same photo and a pack / quantity title (or a price with one zero more) -> GRAY
+    assign(price_gap & g["pack_rescue"], GRAY, R_GRAY_PACK_PRICE)
+    assign(price_gap, REJECT, "PRICE_GAP")
+    # 3) accept rules (most explainable evidence first for the join method). bands-v3 (D-331): the rules named in
+    #    placeholder_photo_guard do not fire when a main photo is a placeholder (``stop(rule)``)
     band_lo = _ge(v, cfg["gray_visual_min"])
     title_ok = _ge(t, cfg["title_accept"])
     jac_ok = _ge(jac, cfg["jaccard_accept"])
     text_ok = _ge(t, cfg["text_only_title_accept"]) | _ge(jac, cfg["text_only_jaccard_accept"])
     te_visual = tce & _ge(v, cfg["title_exact_visual_min"])
-    assign(te_visual & ~g["code"] & ~(g["generic"] & ~g["generic_visual_ok"]), ACCEPT, "TITLE_EXACT", J_TITLE)
+    stopped = set(cfg.get("placeholder_photo_guard") or ())
+    z = np.zeros(n, dtype=bool)
+
+    def stop(rule: str) -> np.ndarray:
+        return g["marker"] if rule in stopped else z
+
+    r_te = te_visual & ~g["code"] & ~(g["generic"] & ~g["generic_visual_ok"])
+    assign(r_te & ~stop("TITLE_EXACT"), ACCEPT, "TITLE_EXACT", J_TITLE)
     phash_ok = ~np.isnan(pt.phash_min_hamming) & (np.nan_to_num(pt.phash_min_hamming, nan=99) <= cfg["phash_accept_max"])
-    assign(phash_ok & _ge(v, cfg["phash_visual_min"]), ACCEPT, "PHASH", J_PHASH)
-    assign(_ge(v, cfg["visual_accept"]), ACCEPT, "VISUAL_HIGH", J_AUTO)
+    r_ph = phash_ok & _ge(v, cfg["phash_visual_min"])
+    assign(r_ph & ~stop("PHASH"), ACCEPT, "PHASH", J_PHASH)
+    r_vh = _ge(v, cfg["visual_accept"])
+    assign(r_vh & ~stop("VISUAL_HIGH"), ACCEPT, "VISUAL_HIGH", J_AUTO)
     vt_band = _ge(v, cfg.get("visual_title_visual_min", cfg["gray_visual_min"]))
     vt_title = _ge(t, cfg.get("visual_title_title_min", cfg["title_accept"]))
     vt_on = bool(cfg.get("visual_title_enabled", True))
+    r_vt = vt_band & vt_title & ~g["code"] if vt_on else z
     if vt_on:
-        assign(vt_band & vt_title & ~g["code"], ACCEPT, "VISUAL_TITLE", J_AUTO)
+        assign(r_vt & ~stop("VISUAL_TITLE"), ACCEPT, "VISUAL_TITLE", J_AUTO)
     # bands-v2: a pair with equal title_core has token Jaccard 1 by construction, so VISUAL_JACCARD would
     # re-accept it below the TITLE_EXACT visual floor and past the generic-title guard
     vj_skip = tce if cfg.get("visual_jaccard_excludes_title_core_equal") else np.zeros(n, dtype=bool)
-    assign(band_lo & jac_ok & ~g["code"] & ~vj_skip, ACCEPT, "VISUAL_JACCARD", J_AUTO)
+    r_vj = band_lo & jac_ok & ~g["code"] & ~vj_skip
+    assign(r_vj & ~stop("VISUAL_JACCARD"), ACCEPT, "VISUAL_JACCARD", J_AUTO)
     te_text = no_visual & tce & text_ok
     assign(te_text & ~g["code"] & ~g["generic"] & ~g["te_pending"], ACCEPT, "TITLE_EXACT", J_TITLE)
     assign(no_visual & text_ok & ~g["code"] & ~g["generic"] & ~g["pending"], ACCEPT, "TEXT_ONLY", J_AUTO)
     # 3b) what bands-v1 would have accepted and a bands-v2 guard stopped stays GRAY (never REJECT), with a
     #     reason that names the guard
+    image_rules = (stop("TITLE_EXACT") & r_te) | (stop("PHASH") & r_ph) | (stop("VISUAL_HIGH") & r_vh) \
+        | (stop("VISUAL_TITLE") & r_vt) | (stop("VISUAL_JACCARD") & r_vj)
+    assign(image_rules, GRAY, R_GRAY_PLACEHOLDER)
     v1_text_accept = te_visual | (band_lo & (title_ok | jac_ok)) | (no_visual & text_ok)
     assign(g["code"] & v1_text_accept, GRAY, "GRAY_MODEL_CODE")
     assign(g["generic"] & (te_visual | te_text | (band_lo & jac_ok)), GRAY, "GRAY_GENERIC_TITLE")
@@ -442,6 +557,8 @@ def classify_pairs(pt: PairTable, cfg: Mapping = BANDS_V1,
         band=band, band_initial=band.copy(), reason=reason, fused=fused, no_visual=no_visual,
         weight=np.zeros(n, dtype=np.float64), join_method=join, veto=np.zeros(n, dtype=bool),
         same_supplier=same, cfg=dict(cfg),
+        scorer_no_accept=((g["marker"] if cfg.get("placeholder_photo_blocks_scorer") else z)
+                          | ((reason == R_GRAY_PACK_PRICE) if cfg.get("pack_price_blocks_scorer") else z)),
     )
     if human_labels:
         _apply_human(d, pt, human_labels, label_sources)
@@ -469,7 +586,23 @@ def _guards(pt: PairTable, cfg: Mapping, tce: np.ndarray, v: np.ndarray) -> dict
     if needs_context(cfg) and n and (np.asarray(pt.title_core_freq) < 0).all()             and (np.asarray(pt.both_have_image) < 0).all():
         raise ValueError(f"bands {cfg.get('version')!r} need the catalog context of the pairs: "
                          "call bands.attach_catalog_context(pairs, catalog) first")
-    out = {"generic": z, "generic_visual_ok": z, "code": z, "pending": z, "te_pending": z}
+    out = {"generic": z, "generic_visual_ok": z, "code": z, "pending": z, "te_pending": z, "marker": z,
+           "pack_rescue": z}
+    if needs_placeholders(cfg):
+        ph = np.asarray(pt.placeholder_photo)
+        if n and (ph < 0).all():
+            raise ValueError(f"bands {cfg.get('version')!r} need the placeholder flag of the main photos: call "
+                             "data.attach_placeholder_images(catalog) before bands.attach_catalog_context")
+        out["marker"] = ph == 1
+    if cfg.get("price_gap_pack_aware"):
+        # same photo: visual >= pack_visual_min or pHash <= pack_phash_max (never through a placeholder photo) ...
+        hd = np.asarray(pt.phash_min_hamming, dtype=np.float64)
+        close = ~np.isnan(hd) & (np.nan_to_num(hd, nan=99) <= float(cfg.get("pack_phash_max", -1)))
+        same_photo = (_ge(v, float(cfg.get("pack_visual_min", 2.0))) | close) & ~out["marker"]
+        # ... and a pack / quantity title or a price with one zero more
+        why = np.asarray(pt.pack_signal, dtype=bool) | pack_price_ratio(pt.price_ratio,
+                                                                         cfg.get("pack_price_ratio_band", (8, 12)))
+        out["pack_rescue"] = same_photo & why
     max_freq = cfg.get("title_exact_max_core_freq")
     if max_freq is not None:
         out["generic"] = tce & (np.asarray(pt.title_core_freq) > int(max_freq))
@@ -638,13 +771,14 @@ def apply_scorer(d: Decisions, p_same, cfg: Mapping) -> Counter:
     d.scorer_version[has] = cfg.get("model_version")
     gray = (d.band == GRAY) & ~d.same_supplier
     sb = scorer_band(p, accept_at, reject_below)
-    acc = gray & (sb == ACCEPT)
+    blocked = gray & (sb == ACCEPT) & d.scorer_no_accept  # bands-v3: placeholder photo / pack price (D-330, D-331)
+    acc = gray & (sb == ACCEPT) & ~d.scorer_no_accept
     rej = gray & (sb == REJECT)
     d.band[acc], d.reason[acc], d.join_method[acc], d.band_source[acc] = ACCEPT, R_SCORER_ACCEPT, J_SCORER, SRC_SCORER
     d.band[rej], d.reason[rej], d.band_source[rej] = REJECT, R_SCORER_REJECT, SRC_SCORER
     d.join_method[rej] = None
     recompute_weights(d)  # SCORER_REJECT is not in veto_reasons: no cannot-link
-    return Counter({
+    out = Counter({
         "gray_before": int(gray.sum()),
         "gray_with_score": int((gray & has).sum()),
         "accept": int(acc.sum()),
@@ -652,6 +786,9 @@ def apply_scorer(d: Decisions, p_same, cfg: Mapping) -> Counter:
         "gray_after": int((gray & ~acc & ~rej).sum()),
         "gray_without_score": int((gray & ~has).sum()),
     })
+    if d.scorer_no_accept.any():  # bands-v3 only (placeholder_photo_blocks_scorer, pack_price_blocks_scorer)
+        out["accept_blocked"] = int(blocked.sum())
+    return out
 
 
 def band_counts(d: Decisions) -> dict:

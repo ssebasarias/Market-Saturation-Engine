@@ -97,8 +97,37 @@ BANDS_V2VT: dict = {
     "visual_title_enabled": True,
 }
 
+#: Pair bands ``bands-v3`` — **proposal** of the agente-bandas (D-330…D-332): ``bands-v2vt`` plus two fixes of the
+#: audit of ``cv2.5`` (H-317, D-283). What they stop stays GRAY (scorer / judge / labels), never REJECT, and no rule
+#: accepts more than in ``bands-v2vt``. Evidence: docs/evidencia/2026-09-26-bands-v3.md.
+BANDS_V3: dict = {
+    **copy.deepcopy(BANDS_V2VT),
+    "version": "bands-v3",
+    # (a) PRICE_GAP aware of packs: a x4 price gap between two listings with the same photo (visual >= 0.93 — the
+    # band where a visual neighbour is the same product ~79 % of the time, H-311 — or pHash <= 2) is not rejected when
+    # a title sells a pack / quantity (``bands.pack_signal``: x5, x 10, docena, pack, set de, caja de, unidades, pares,
+    # al por mayor…) or the inverse price ratio is in [8, 12] (one zero more): GRAY_PACK_PRICE. 8 of the 13 decided
+    # PRICE_GAP pairs of the visual review were the same product in a pack or with one zero more (H-316, H-317)
+    "price_gap_pack_aware": True,
+    "pack_visual_min": 0.93,
+    "pack_phash_max": 2,
+    "pack_price_ratio_band": [8.0, 12.0],
+    # ... and the scorer does not accept those pairs (it may reject them): no labelled pair of this zone exists (H-317)
+    # and in cv2.5 it would accept 22 of the 589 rescued pairs, some of them other products (a bronze vs a gold mystery
+    # box, an original perfume vs a replica; H-362). They stay GRAY: a pending duplicate with q = p_same for the
+    # winners and a pair for the judge / the verification queue
+    "pack_price_blocks_scorer": True,
+    # (b) a main photo that is a placeholder ("PRODUCTO PRIVADO", "imagen no disponible", logos:
+    # ``image_duplicates.placeholder_main_images``, the H-150/H-152 detection) makes the image rules meaningless:
+    # PHASH and VISUAL_HIGH do not accept (GRAY_PLACEHOLDER_PHOTO) and the scorer, whose first feature is the visual
+    # cosine, may not accept either (it may still reject). The judge and the labels still decide those pairs
+    "placeholder_photo_guard": ["PHASH", "VISUAL_HIGH"],
+    "placeholder_photo_blocks_scorer": True,
+}
+
 #: Named band configurations (``build_clusters_v2 --bands``).
-BANDS_CONFIGS: dict[str, dict] = {"bands-v1": BANDS_V1, "bands-v2": BANDS_V2, "bands-v2vt": BANDS_V2VT}
+BANDS_CONFIGS: dict[str, dict] = {"bands-v1": BANDS_V1, "bands-v2": BANDS_V2, "bands-v2vt": BANDS_V2VT,
+                                  "bands-v3": BANDS_V3}
 
 #: Agglomerative clustering (D-040/D-014 + D-061…D-064).
 CLUSTER_V1: dict = {
