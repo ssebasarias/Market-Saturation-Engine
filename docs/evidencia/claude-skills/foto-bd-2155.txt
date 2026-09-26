@@ -1,0 +1,39 @@
+# Salida de: py .claude/skills/mse-contexto/scripts/sql_ro.py -f .claude/skills/mse-refresco/scripts/foto-bd.sql -v desde=2026-09-25
+# (agente-skills, 2026-09-25 21:55, mse_dev; 47.9 s). Copiada de la consola.
+hora_local
+2026-09-25 21:55:54
+productos | nuevos_desde | activos | sin_higiene | vendibles
+160992 | 135034 | 160992 | 25503 | 160790
+cuentas_proveedor
+7274
+model_version | embeddings_visuales
+siglip-so400m-patch14-384-fp16-v1 | 137941
+con_fotos_sin_embedding_fp16
+17071
+imagenes | hashes | hashes_no_ok | urls_con_relleno_h216
+199251 | 177080 | 1663 | 18872
+titulos_minilm | titulos_bge
+135489 | 135489
+build_version | candidate_pairs | creado
+rv2.1 | 8133187 | 2026-09-26 00:47:49.255039+00:00
+model_version | pair_scores | pares | puntuado
+ps1 | 701545 | rv2.1 | 2026-09-25 09:09:41.342305+00:00
+ps2 | 7587298 | rv2.1 | 2026-09-26 02:02:57.868815+00:00
+fichas_concepto
+18974
+
+# 21:57 · pendientes-corte.sql -v "T=2026-09-25 15:00:00-05"
+hora | pend_t | productos_t | productos
+21:57:07 | 1469 | 107119 | 160992
+
+# 21:58 · filas de product_images con el dominio de relleno, por hora de carga del producto (arreglo del loader: 10:33, D-184)
+antes_del_arreglo | filas_relleno | productos
+True | 18782 | 18684
+(ninguna fila con relleno en productos cargados después de las 10:33)
+
+# 22:00 y 22:15 · SELECT source, count(*) FROM pair_labels GROUP BY 1
+22:00  CLAUDE | 600
+22:15  CLAUDE | 900     (lote b03 importado a las 22:03, cronología)
+
+# 22:00 · SELECT count(*), max(created_at) FROM pair_judgments  →  848 | 2026-09-25 07:32:09+00 (02:32 local)
+# 22:00 · SELECT version, count(*) FROM supplier_groups GROUP BY 1  →  sg-v1 | 7104

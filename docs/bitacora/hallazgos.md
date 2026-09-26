@@ -1488,3 +1488,65 @@ Tamaño máximo de clúster según el método (T12):
 - `/api/generate` con `logprobs: true, top_logprobs: 3` devolvió la log-probabilidad del token elegido y de las alternativas (gemma3:4b, 3 tokens, `keep_alive: 0`). La función existe desde v0.12.11. La confianza del juez puede leerse del token en vez de pedirla verbalizada (H-020, H-092). Pendiente: con `format` (esquema JSON), ver si los logprobs son de antes o de después de la máscara de la gramática.
 - `bar_code` y `external_code` están vacíos en los 161,783 productos activos, y `external_id` en los 147,382 de las pasadas: no hay GTIN ni código externo para supervisión distante (a diferencia del WDC Product Corpus o de Mercado Libre).
 - Evidencia: [anexo de research 05 §C–§D](../research/05-anexo-mediciones-2026-09-25.md).
+<!-- agente-skills: H-300 … H-309 (carpeta .claude/: skills, agentes y traspaso; rama docs/claude-skills). Evidencia: docs/evidencia/2026-09-25-claude-skills.md -->
+
+## H-300 · 2026-09-25 · [Skills] La evidencia y los IDs del agente-scraper-profundo no llegaron a la bitácora de MSE
+- La tabla de rangos le asigna H-230…H-239 / D-020…D-029 y enlaza `docs/evidencia/2026-09-25-scraper-deep.md`, que no
+  existe; ni `hallazgos.md` ni `decisiones.md` tienen encabezados de ese rango. H-230 se citaba en `estado-actual.md`
+  (versión de las 09:35) y sigue citado en `docs/evidencia/2026-09-25-sonda-dropi.md` §Lectura sin definirse.
+- Lo que se sabe del modo `deep` está en el docstring de `deep_catalog.py` (DropTools, `feat/scraper-catalog-deep`,
+  `9ff5796b`), en los logs `raw_data/logs/scraper-deep-smoke-*` y en la cronología de las 08:19; H-217 (orquestador)
+  cubre el 400 y los repetidos.
+- Mitigación: la skill `.claude/skills/mse-scraper-dropi` reúne la operación con esas fuentes. Pendiente: escribir la
+  evidencia o corregir el enlace (`.claude/HANDOFF.md` §5).
+- Evidencia: [lint](../evidencia/claude-skills/lint-2223.txt) (enlace roto `README.md:53`); `grep -rn "H-230" docs/`.
+
+## H-301 · 2026-09-25 · [Skills] Las herramientas operativas del día vivían solo en el scratchpad de la sesión
+- En el scratchpad de la sesión (21:50) estaban la consulta SQL por TCP (`q.py`, que leía el `.env` de otro worktree),
+  el registro de tiempos (`run_step.sh`), el muestreo de memoria (`memwatch.ps1`), la espera del corte (`wait_T*.sh`,
+  `pend_T.sql`), las hojas de control de calidad (`spotcheck_sheets.py`) y el brief del anotador
+  (`brief-anotador-b02.md`); ninguno en git, con rutas de esa sesión. Se pierden al cerrarla.
+- Ahora están versionados y generalizados en `.claude/skills/*/scripts/` y probados (evidencia §2).
+- Evidencia: [evidencia §2](../evidencia/2026-09-25-claude-skills.md).
+
+## H-302 · 2026-09-25 · [Skills] Una sonda con `SCRAPER_DEEP_START` crea una pasada nueva y reemplaza `state.json`
+- `DeepCatalogRunner._init_state` (`deep_catalog.py`): con `SCRAPER_DEEP_START` crea un `DeepState(start=…)` nuevo
+  (contadores, `started_at` y `pages_done` a cero); sin él reanuda si el estado no es `completo` y `start > 0`.
+- La sonda de las 13:51 (`start=104760`, 4 páginas) terminó en `max_pages` en 105,000 y la corrida de las 13:53 reanudó
+  desde ahí: funcionó porque la sonda acabó donde se quería seguir. Los 60 ítems de 104,700–104,759 no se pidieron en
+  esa pasada. Desde entonces `state.json` (`started_at` 18:51 UTC, `pages_done`, `seen_total`) y el `total=` del log
+  cuentan solo desde la sonda, y la deduplicación en memoria es por proceso.
+- Consecuencia: la cobertura de una pasada se mide en `mse_dev`, no con los contadores del scraper; una sonda solo en el
+  offset donde se va a reanudar (o copiando antes `state.json`).
+- Evidencia: `raw_data/logs/scraper-deep-probe-104760.log` («SCRAPER_DEEP_START=104760 → pasada nueva desde ese
+  offset»), [entorno-2217.txt](../evidencia/claude-skills/entorno-2217.txt).
+
+## H-303 · 2026-09-25 · [Skills] «No hay pendientes» del vectorizador no significa cero pendientes en SQL
+- `workers/vectorizer.py`: tras `VECTORIZER_MAX_FAILS` (3) intentos sin imágenes válidas, el producto entra en una
+  lista de saltos **en memoria** que `_fetch_pending_products` excluye. A las 19:35 la lista tenía 1,695 productos y el
+  log dijo «No hay pendientes»; la consulta de la espera del corte seguía contando 1,534 anteriores a T (H-275) y
+  1,469 a las 21:57.
+- La lista se pierde en cada reinicio (ventanas de 90 min, D-186): esos productos se reintentan 3 veces por ventana.
+- Consecuencia: el criterio de espera es «No hay pendientes» o el plazo, no cero en SQL; la consulta de pendientes
+  debería excluir los productos cuyas imágenes fallan en `image_hashes` si se quiere un cero alcanzable.
+- Evidencia: `raw_data/logs/vectorizer-20260925.log` (19:35:29 «marcados skip (total en memoria: 1695)», 19:35:52 «No
+  hay pendientes»), [foto-bd-2155.txt](../evidencia/claude-skills/foto-bd-2155.txt).
+
+## H-304 · 2026-09-25 · [Skills] El modelo `ps1` no está en disco: solo existe `models/pair_scorer/ps2`
+- `ls C:/Users/guerr/Documents/*/models/pair_scorer/*` (22:17) devuelve solo
+  `market-saturation-engine/models/pair_scorer/ps2`. `ps1` se entrenó la noche del 24 en un worktree ya borrado; sus
+  701,545 filas de `pair_scores` describen los pares de la noche (H-272).
+- Consecuencia: `score_candidate_pairs --version ps1` y los builds con `--scorer-version ps1` sobre los pares nuevos
+  exigen reentrenarlo (`train_pair_scorer --version ps1`; reproducibilidad no verificada); la recomendación de
+  «mantener `ps1` para auditar» (evidencia de calibración §7.3) no se puede cumplir sin eso. Los artefactos de `ps3`…
+  deben copiarse al checkout principal antes de borrar un worktree.
+- Evidencia: [entorno-2217.txt](../evidencia/claude-skills/entorno-2217.txt).
+
+## H-305 · 2026-09-25 · [Skills] Las filas de `product_images` con el dominio de relleno bajan solas y todas son anteriores al arreglo
+- 21:55: 18,872 filas con `https://cdn.example.com/`; 21:58: 18,782 filas de 18,684 productos, **todas** de productos
+  con `created_at` anterior a las 10:33 (arreglo del loader, D-184) y ninguna posterior. A las 10:26 eran 31,925 (H-216).
+- La bajada es coherente con el upsert del loader (`ON CONFLICT … DO UPDATE SET url`) al recargar productos que la
+  pasada `deep` vuelve a ver, ya con `IMAGE_CDN_BASE`; no se midió producto a producto.
+- Consecuencia: el `UPDATE` de D-184 sigue siendo opcional (los lectores resuelven el relleno) y cada vez afecta a menos
+  filas.
+- Evidencia: [foto-bd-2155.txt](../evidencia/claude-skills/foto-bd-2155.txt).

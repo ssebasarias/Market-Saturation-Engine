@@ -1474,3 +1474,38 @@ Formato: **ID · Fecha · Título** → Contexto / Opciones / Decisión / Eviden
 - **Contexto:** H-281 (clústeres con inventario privado 2.3 veces más saturados; ≈ 600 entregables de `cv2.5` lo tienen). No hay otra señal de demanda (H-075). Literatura: Zhu y Liu (2018) y Chevalier y Goolsbee (2003); research 05 §3.9.
 - **Propuesta:** añadir «usuarios con inventario privado» y «unidades» a la exportación del tester; confirmar con el dueño qué significa el campo; solo después, una bonificación acotada en ranking-v2. Guardar el stock por pasada para tener Δstock (`product_stock_log`).
 - **Estado:** propuesta; sin implementar.
+<!-- agente-skills: D-270 … D-279 (carpeta .claude/; rama docs/claude-skills). Evidencia: docs/evidencia/2026-09-25-claude-skills.md -->
+
+## D-270 · 2026-09-25 · `.claude/` como capa operativa del repositorio; la bitácora sigue siendo la memoria — **propuesta**
+- **Contexto:** D-186 (3) encarga documentar para otras sesiones; H-300 y H-301 muestran conocimiento que solo vivía en
+  la sesión (scratchpad, memoria, logs).
+- **Decisión:** `.claude/` guarda el **cómo**: skills (`.claude/skills/<nombre>/SKILL.md`, con `name` y una
+  `description` que dice cuándo usarla; pasos, comandos exactos, comprobaciones, errores conocidos y una sección final
+  «qué está verificado / no verificado hoy»), agentes (`.claude/agents/<rol>.md`, briefs base con rango de IDs a pedir al
+  orquestador) y el traspaso (`.claude/HANDOFF.md`). El **porqué** y las cifras siguen en `docs/bitacora/` y
+  `docs/evidencia/`: las skills citan IDs y archivos en vez de copiar cifras, salvo tiempos medidos con su fuente.
+  Quien cambie un flag vigente con una decisión nueva actualiza la skill en la misma rama.
+- **Opciones descartadas:** ampliar solo el runbook (Claude Code no lo carga por tarea ni reparte roles); guardar la
+  memoria de sesión en el repo (tiene autorizaciones por día y datos de la cuenta).
+- **Evidencia:** [evidencia](../evidencia/2026-09-25-claude-skills.md).
+- **Estado:** propuesta (la adopta o no el orquestador al fusionar `docs/claude-skills`).
+
+## D-271 · 2026-09-25 · Las herramientas operativas reutilizables se versionan junto a su skill — **propuesta**
+- **Contexto:** H-301.
+- **Decisión:** los scripts que sirven a más de una sesión viven en `.claude/skills/<skill>/scripts/`, sin credenciales,
+  sin rutas de una sesión (resuelven la raíz del checkout y el `.env`) y con su uso en el docstring: `sql_ro.py`,
+  `run_step.sh`, `memwatch.ps1`, `foto-bd.sql`, `pendientes-corte.sql`, `resumen-build.sql`, `contact_sheet.py`,
+  `merge_parts.py`, `spotcheck_sheets.py`, `bitacora_lint.py`. El scratchpad queda para lo desechable. Los scripts que
+  producen tablas de evidencia de una fase siguen en `scripts/` con tests (regla 3 de evidencia).
+- **Evidencia:** [evidencia §2](../evidencia/2026-09-25-claude-skills.md) (cada script probado).
+- **Estado:** propuesta.
+
+## D-272 · 2026-09-25 · `.claude/HANDOFF.md` se sobreescribe en cada cierre y lo mantiene el orquestador — **propuesta**
+- **Contexto:** `estado-actual.md` es la foto del sistema; faltaba un traspaso operativo (procesos vivos y cómo
+  reanudarlos, ramas a medias, pendientes del dueño, primeros pasos) que una sesión nueva lea antes que nada.
+- **Decisión:** `.claude/HANDOFF.md` con la plantilla de la skill `mse-handoff`; se sobreescribe en cada cierre (no es
+  de unión: en un conflicto gana `desarrollo`, como `estado-actual.md` y el README por D-187 (2)); lo escribe el
+  orquestador (o quien cierre la sesión) y enlaza a la bitácora para las cifras. La primera versión (22:15) la escribió
+  el agente-skills.
+- **Evidencia:** [evidencia](../evidencia/2026-09-25-claude-skills.md), `.claude/skills/mse-handoff/`.
+- **Estado:** propuesta.
