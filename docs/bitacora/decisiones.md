@@ -1577,7 +1577,7 @@ Formato: **ID · Fecha · Título** → Contexto / Opciones / Decisión / Eviden
 - **Veredicto del experimento:** repetir con más datos.
 - **Estado:** propuesta.
 
-## D-312 · 2026-09-26 · (propuesta) `q` de ganadores recalibrada: `score_winners_v2 --q-logit-shift 1.73` (responde a D-190 (3))
+## D-312 · 2026-09-26 · (propuesta) `q` de ganadores recalibrada: `score_winners_v2 --q-logit-shift 1.73` (responde a D-363 (3))
 - **Contexto:** H-342 (`ps2` subestima ≈ 3.4× los duplicados pendientes; +1.73 en logit calibra la muestra probabilística, ECE 0.046 → 0.009 fuera de fold), H-332/D-303 (agente-ps3, misma conclusión), D-216.
 - **Propuesta:** fusionar `feat(winners)` de esta rama (opción `--q-logit-shift`, config `q_gray_logit_shift`, por par antes de `q_gray_scale`, registrada en `breakdown.params`; defecto 0 = `wv2.3`) y usar 1.73 en el build de la mañana mientras el scorer siga siendo `ps2`. Efecto en `cv2.5` (H-343): 51,298 → 40,533 candidatos (π = 1), 37,648 con π = 0.75. Si se re-ancla el prior del scorer (D-303 (b)), el desplazamiento se vuelve a medir con `scripts/exp/q_recalibration.py`.
 - **Estado:** propuesta.
@@ -1711,6 +1711,12 @@ Formato: **ID · Fecha · Título** → Contexto / Opciones / Decisión / Eviden
 - **Decisión (propuesta):** adoptar `bands-v3` y `ranking-v2m` juntos en el build de la mañana (`build_clusters_v2 … --bands bands-v3`, `score_winners_v2 … --ranking ranking-v2m`), después de un `build_clusters_v2 --bands bands-v3 --dry-run` que confirme el bloque `bands_v3` del resumen (marcadores, pares rescatados) frente a esta evidencia. Juntas porque la guarda de marcador puede partir clústeres saturados unidos por banners y dejar candidatos nuevos cuya única foto es el banner: ranking-v2m los saca de la lista entregable. Lanzar el lote de etiquetado de D-283 (100 `PRICE_GAP` con visual ≥ 0.90) para medir el rescate con etiquetas.
 - **Estado:** propuesta; el orquestador decide.
 
+## D-360 · 2026-09-26 · Se adoptan π medido, `q` recalibrada (+1.73 en logit) e `inventario_privado` para el build de la mañana `cv2.7`
+- **Contexto:** informe del agente-experimentos (`docs/evidencia/2026-09-26-experimentos-fusion-psf2.md`, H-340…H-347; D-310, D-312, D-313 propuestas): E1/E2 (fusión de evidencia, `psf-v2`) no mejoran y no se adoptan (D-311, D-315); π medido reduce a 0 los candidatos con 2 proveedores con π ≥ 0.72 (D-310); `ps2` subestima P(mismo) ≈ 3.4–3.5× (H-342, D-312); `inventario_privado` se añade como columna informativa del tester (D-313).
+- **Decisión:** se adoptan D-310 (`score_winners_v2 --pi <vendibles del universo / 243,200>`), D-312 (`--q-logit-shift 1.73`) y D-313 (columna `inventario_privado` en la exportación del tester, sin tocar el ranking) para el build de la mañana y los siguientes. Captura–recaptura: catálogo 243,200 ± 1,500; cobertura vista ≈ 65 % en el momento de la fusión.
+- **Evidencia:** [experimentos fusión psf2](../evidencia/2026-09-26-experimentos-fusion-psf2.md); `cronologia.md` 01:05 del 26. Cuerpo reescrito el 26 a las 09:05 (revisión de bitácora 3): el original D-191 se perdió al deduplicar (D-364).
+- **Estado:** vigente. Fusionado en `desarrollo` (`exp/fusion-psf2`, 1,060 tests). Actor: orquestador.
+
 ## D-361 · 2026-09-26 · Se adoptan `bands-v3` y `ranking-v2m` (D-330…D-333) para el build de la mañana `cv2.7`
 - **Contexto:** informe del agente-bandas (`docs/evidencia/2026-09-26-bands-v3.md`, H-360…H-365): sobre las 900 etiquetas, `bands-v3` = `bands-v2vt` en precisión (88.9 %) y recobrado (40.2 %) con 0 falsos ACCEPT nuevos; rescata a GRAY 8/8 pares de paquete de la auditoría y 601 `PRICE_GAP` de `cv2.5` (los 20 que `ps2` habría aceptado: 15 mismo producto, 1 distinto, 4 dudosos); las fotos marcador dejan de aceptar 2,050 aristas de banner y `ranking-v2m` saca 204 entregables cuyas fotos son todas marcador (ninguno del top-100). 1,151 tests. Hallazgo aparte H-365: `image_hashes` desalineado con las URL en 4,043 productos (pendiente).
 - **Decisión:** `build_clusters_v2 --bands bands-v3` y `score_winners_v2 --ranking ranking-v2m` en `cv2.7` y siguientes; el detector de marcadores corregido (archivo < 3 KB y «logo» ya no bastan) es el único vigente para bandas, ranking y cola de revisión. Pendiente: lote de 100 `PRICE_GAP` anotados (D-283) y corrección de H-365.
@@ -1719,7 +1725,7 @@ Formato: **ID · Fecha · Título** → Contexto / Opciones / Decisión / Eviden
 <!-- agente-refresco-manana: D-340 … D-349 (build de la mañana cv2.7). Evidencia: docs/evidencia/2026-09-26-refresco-cv2.7.md -->
 
 ## D-340 · 2026-09-26 · Se publica `cv2.7` (corte 23:45, `bands-v3`, juez en vivo, π 0.6897, `q` +1.73, `ranking-v2m`); `cv2.5` queda `ready` para comparar
-- **Contexto:** encargo del orquestador (D-186 (2), D-188…D-192): cadena completa con corte T = 2026-09-25T23:45:00-05:00, publicar si los tests de la API pasan, `is_deliverable` está calculado y las cifras son razonables frente a `cv2.5` (D-244).
+- **Contexto:** encargo del orquestador (D-186 (2), D-188, D-189, D-360, D-361, D-363): cadena completa con corte T = 2026-09-25T23:45:00-05:00, publicar si los tests de la API pasan, `is_deliverable` está calculado y las cifras son razonables frente a `cv2.5` (D-244).
 - **Decisión:** publicado a las 05:59:25 con `--notes` que registran corte, flags, π y juez. π = 167,740 vendibles del universo / N̂ 243,200 = 0.6897 (la captura–recaptura repetida da N̂ 243,202–243,651; con 243,651 sería 0.6884, diferencia despreciable: no se repuntuó).
 - **Por qué:** `tests/test_api_v2.py` 65 passed; 22,711 entregables `ranking-v2m`; 76.5 % de clústeres de un listado (< 79.2 % de `cv2.5`); 0 discrepancias en la verificación SQL del build y en el recuento de ganadores; la subida de `UNVERIFIED` (1,915 → 3,076 candidatos) es proporcional al camino solo texto del universo y no al fallo del corte (H-371); menos candidatos que `cv2.5` con más catálogo, como se esperaba con π < 1 y la `q` recalibrada (H-343).
 - **Límites:** 1,840,047 pares siguen GRAY (el juez decidió 346, H-372); informe de identidades sin generar (H-373); la cola `verif` `b05` (292 pares) está exportada pero sin anotar.
