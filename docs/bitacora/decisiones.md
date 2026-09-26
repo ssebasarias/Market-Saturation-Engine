@@ -1406,11 +1406,13 @@ Formato: **ID · Fecha · Título** → Contexto / Opciones / Decisión / Eviden
 - **Contexto:** criterios del encargo: tests de API en verde, ganadores puntuados con `is_deliverable`, cifras sin absurdos.
 - **Decisión:** publicar (`publish_build --build cv2.5`, 21:43). `tests/test_api_v2.py` 64 en verde; 51,298 candidatos y 24,791 entregables; 79.2 % de clústeres de un listado (85.3 % en `cv2.3`); `UNVERIFIED` 1,915 (2,701 en `cv2.3`); verificación SQL sin discrepancias. `cv2.3` (π ≈ 0.11, H-214) queda despublicado.
 - **Límites que viajan con él:** sin juez en vivo (842,129 GRAY), foto con corte T, ≈ 6,700 listados solo texto (H-275), réplicas de marca sin marcar (H-264).
+- **Evidencia (enlace añadido por el orquestador, D-187 (3)):** H-277 y `docs/evidencia/2026-09-25-refresco-cv2.5.md` §«Por qué publiqué», `docs/evidencia/refresco/`.
 - **Estado:** vigente (operativa); el orquestador puede publicar el build con juez que lo sustituya.
 
 ## D-245 · 2026-09-25 · `build_candidate_pairs --chunk 1024` en el refresco
 - **Contexto:** H-274: memoria comprometida al límite con el vectorizador y Docker en marcha.
 - **Decisión:** bloques de 1,024 filas en el kNN (defecto 2,048; runbook §6). No cambia los pares, solo el pico de memoria de cada bloque (≈ 0.6 GB en vez de ≈ 1.2 GB con 145k productos). k y umbrales, los de siempre.
+- **Evidencia (enlace añadido por el orquestador, D-187 (3)):** memoria por paso en `docs/evidencia/refresco/` (curva y picos medidos por el agente-refresco); la cifra «0.6 GB / 1.2 GB» se mantiene como estimación del agente hasta repetir la medición.
 - **Estado:** aplicada en el refresco.
 
 ## D-246 · 2026-09-25 · (propuesta) Calcular `visual_max_img` y `phash_min_hamming` dentro de `build_candidate_pairs`
@@ -1709,7 +1711,7 @@ Formato: **ID · Fecha · Título** → Contexto / Opciones / Decisión / Eviden
 - **Decisión (propuesta):** adoptar `bands-v3` y `ranking-v2m` juntos en el build de la mañana (`build_clusters_v2 … --bands bands-v3`, `score_winners_v2 … --ranking ranking-v2m`), después de un `build_clusters_v2 --bands bands-v3 --dry-run` que confirme el bloque `bands_v3` del resumen (marcadores, pares rescatados) frente a esta evidencia. Juntas porque la guarda de marcador puede partir clústeres saturados unidos por banners y dejar candidatos nuevos cuya única foto es el banner: ranking-v2m los saca de la lista entregable. Lanzar el lote de etiquetado de D-283 (100 `PRICE_GAP` con visual ≥ 0.90) para medir el rescate con etiquetas.
 - **Estado:** propuesta; el orquestador decide.
 
-## D-192 · 2026-09-26 · Se adoptan `bands-v3` y `ranking-v2m` (D-330…D-333) para el build de la mañana `cv2.7`
+## D-361 · 2026-09-26 · Se adoptan `bands-v3` y `ranking-v2m` (D-330…D-333) para el build de la mañana `cv2.7`
 - **Contexto:** informe del agente-bandas (`docs/evidencia/2026-09-26-bands-v3.md`, H-360…H-365): sobre las 900 etiquetas, `bands-v3` = `bands-v2vt` en precisión (88.9 %) y recobrado (40.2 %) con 0 falsos ACCEPT nuevos; rescata a GRAY 8/8 pares de paquete de la auditoría y 601 `PRICE_GAP` de `cv2.5` (los 20 que `ps2` habría aceptado: 15 mismo producto, 1 distinto, 4 dudosos); las fotos marcador dejan de aceptar 2,050 aristas de banner y `ranking-v2m` saca 204 entregables cuyas fotos son todas marcador (ninguno del top-100). 1,151 tests. Hallazgo aparte H-365: `image_hashes` desalineado con las URL en 4,043 productos (pendiente).
 - **Decisión:** `build_clusters_v2 --bands bands-v3` y `score_winners_v2 --ranking ranking-v2m` en `cv2.7` y siguientes; el detector de marcadores corregido (archivo < 3 KB y «logo» ya no bastan) es el único vigente para bandas, ranking y cola de revisión. Pendiente: lote de 100 `PRICE_GAP` anotados (D-283) y corrección de H-365.
 - **Estado:** vigente. Fusionado en `desarrollo` (`dbe4b27`).
@@ -1728,7 +1730,15 @@ Formato: **ID · Fecha · Título** → Contexto / Opciones / Decisión / Eviden
 - **Propuesta:** (1) lanzar junto a `build_clusters_v2 … --judge-budget-minutes N` un vigilante que, al aparecer `[juez] N pares texto` en el log, llame a `/api/generate` con `keep_alive: 0` para el modelo del juez (así se hizo en `cv2.7`; script en la evidencia §11); mejor aún, que el propio comando lo descargue al salir de la fase (cambio de código, para un agente de código). (2) `supplier_identity_report.py` se corre aparte, con la máquina libre, o se reduce a la muestra de clústeres que cambian entre cuentas e identidades.
 - **Estado:** propuesta.
 
-## D-193 · 2026-09-26 · `cv2.7` es el build entregable de la mañana; se adoptan D-340 (publicación) y D-341 (descargar el juez de Ollama al terminar su fase); la lista del tester se repuntúa con `b05`
+## D-362 · 2026-09-26 · `cv2.7` es el build entregable de la mañana; se adoptan D-340 (publicación) y D-341 (descargar el juez de Ollama al terminar su fase); la lista del tester se repuntúa con `b05`
 - **Contexto:** informe del agente-refresco-manana (`docs/evidencia/2026-09-26-refresco-cv2.7.md`, H-370…H-375): cadena de 3 h 22 min; pares `rv2.2` con enriquecimiento dentro en 15 min (11.2 M pares); juez qwen3:8b `pj-v2` juzgó 346 pares en 60 min (10.4 s/par) de una cola de 2.2 M; π = 0.6897; 49,803 candidatos, 22,711 entregables, 0 candidatos de 2 identidades; del top-100 de `cv2.5`, 70 siguen, 21 pasan a PENDING fuera del top, 8 dejan de ser candidatos (5 por las etiquetas de `b04`). Informe de identidades cortado a los 20 min (H-373); `ranking_report.py` no admite `ranking-v2m` (H-375). Disco: 12 GB libres, BD 19 GB.
 - **Decisión:** (1) `cv2.7` publicado (D-340); (2) el juez se descarga de Ollama al terminar su fase en todo build (D-341); (3) tras importar `b05` (1,554 etiquetas) se repite `score_winners_v2 --build cv2.7 --pair-scores-version ps2 --ranking ranking-v2m --pi 0.6897 --q-logit-shift 1.73` y se reexporta la lista del tester; (4) el juez de texto a 10 s/par no escala a 2 M de pares GRAY: la verificación de la cabeza sigue siendo la cola `verif` + anotación, y el presupuesto del juez se reserva para candidatos (D-145 (3)); (5) pendientes: `ranking_report --ranking`, informe de identidades por muestras.
 - **Estado:** vigente.
+
+## D-363 · 2026-09-26 · `ps3` no se adopta; el build de la mañana usa `ps2` re-puntuado sobre `rv2.2`, y la `q` de ganadores se recalibra (prior desactualizado)
+- **Contexto:** informe del agente-ps3 (`docs/evidencia/2026-09-26-scorer-ps3.md`, H-330…H-336, D-300…D-304): con 900 etiquetas `ps3` da AUC 0.815 frente a 0.821 de `ps2` en el lote limpio `b03`; ninguno de los 41 positivos GRAY de candidatos se resolvería con `psb-v3` sin aceptar falsos; `ps2` subestima P(mismo) ≈ 3.5× en los pares de hoy (prior anclado en 0.0205 frente a 0.0402), lo que infla P(S ≤ 2).
+- **Decisión:** `ps3` queda registrado con procedencia pero no se puntúa ni se adopta; `ps2` con `psb-v2` sigue vigente; la `q` se corrige con `--q-logit-shift 1.73` (D-360); la validación cruzada de `train_pair_scorer` debe agrupar por componente conexa (D-302) antes de reentrenar. (Esta decisión sustituye a la que se escribió por error con el ID D-190 y se perdió al deduplicar; nota de colisión según el README.)
+- **Estado:** vigente.
+
+## D-364 · 2026-09-26 · Nota de colisión de IDs: las decisiones nocturnas del orquestador se numeran D-360…D-369
+- El orquestador escribió D-190…D-193 la noche del 25→26 dentro del rango del agente-etiquetas (D-190…D-199, sesión diurna). La revisión de bitácora de las 06:51 lo detectó. Las cuatro decisiones pasan a D-363 (`ps3`), D-360 (experimentos: π, `q`, inventario privado), D-361 (`bands-v3` + `ranking-v2m`) y D-362 (`cv2.7` entregable); las D-190…D-193 originales del agente-etiquetas se conservan. Rango «orquestador-noche» anotado en el README.

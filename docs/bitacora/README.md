@@ -64,7 +64,9 @@ estaban en D-012 (H-145).
 | agente-verif † (cola `verif` para verificar la cabeza de la lista y base de verificación `claude`; rama `feat/verif-queue`) | H-350…H-359 | D-320…D-329 | [evidencia](../evidencia/2026-09-26-verif-queue.md), [etiquetas-claude.md §2.5](../etiquetas-claude.md), [winners-v2.md §13](../winners-v2.md) |
 | agente-experimentos † (experimentos E1, E2, E5, E6, E7 de la revisión 05: fusión de evidencia, `psf-v2`, π medido, inventario privado, captura–recaptura; rama `exp/fusion-psf2`) | H-340…H-349 | D-310…D-319 | [evidencia](../evidencia/2026-09-26-experimentos-fusion-psf2.md) |
 | agente-refresco-manana † (cadena completa de la mañana del 2026-09-26: `rv2.2`, `ps2`, `sg-v1`, `cv2.7` con juez en vivo, ganadores con π medido y `q` recalibrada, lista del tester, cola `verif` `b05`; checkout principal, sin cambios de código) | H-370…H-379 | D-340…D-349 | [evidencia](../evidencia/2026-09-26-refresco-cv2.7.md) |
-| **libres** | **H-155…H-159, H-177…H-179, H-380 en adelante** | **D-090…D-099, D-135…D-139, D-166…D-169, D-350 en adelante** | — |
+| agente-bandas † (`bands-v3`: `PRICE_GAP` consciente de paquetes, fotos marcador; `ranking-v2m`; rama `feat/bands-v3`) | H-360…H-369 | D-330…D-339 | [evidencia](../evidencia/2026-09-26-bands-v3.md) |
+| orquestador-noche (25→26 sep: adopciones D-360…D-364; hallazgos en el rango diurno H-217…H-219) † | — | D-360…D-369 | [informe-dia-2026-09-25.md](informe-dia-2026-09-25.md) |
+| **libres** | **H-155…H-159, H-177…H-179, H-390 en adelante** | **D-090…D-099, D-135…D-139, D-166…D-169, D-370 en adelante** | — |
 
 Una sesión nueva pide un rango libre al orquestador (o al dueño) y lo anota en esta tabla **antes** de escribir
 el primer ID. Si dos entradas comparten ID por error (ya pasó con H-003, ver H-146), no se renumera la antigua: se
