@@ -1,8 +1,8 @@
-# HANDOFF · 2026-09-26 08:20 (hora local, UTC−5)
+# HANDOFF · 2026-09-26 08:10 (hora local, UTC−5)
 
 **Escrito por:** agente-ingenieria-2 (rama `fix/ingenieria-2`), por encargo del orquestador, con la foto de
 [`estado-actual.md`](../docs/bitacora/estado-actual.md) de las **06:45** (versión de `desarrollo@90956a7`, con las cifras
-exactas de la revisión de las 06:51) y los procesos observados a las 08:15. **Se sobreescribe** en cada cierre; lo mantiene
+exactas de la revisión de las 06:51) y los procesos observados hacia las 08:00. **Se sobreescribe** en cada cierre; lo mantiene
 el orquestador (D-272). Cifras y porqués: [`docs/bitacora/`](../docs/bitacora/README.md) y
 [`docs/evidencia/`](../docs/evidencia/). Empiece por la skill [`mse-contexto`](skills/mse-contexto/SKILL.md).
 
@@ -13,7 +13,7 @@ vivo, repuntuado con las 1,554 etiquetas CLAUDE); la lista del tester está en `
 segunda pasada `deep` (fin ≈ 17:00), el loader y el vectorizador; lo siguiente es vectorizar lo nuevo y construir `cv2.8`
 con π ≈ 0.86 cuando termine la pasada.
 
-## 2. Procesos vivos (observados a las 08:15)
+## 2. Procesos vivos (observados hacia las 08:00)
 
 | Proceso | PID | Desde | Log | Estado | Detener sin perder trabajo | Reanudar |
 |---|---|---|---|---|---|---|
@@ -23,7 +23,7 @@ con π ≈ 0.86 cuando termine la pasada.
 | Ollama | 16560 | 24/09 | — | servidor arriba; sin juez cargado (el de `cv2.7` se descargó a las 04:53, D-341) | — | — |
 | MCP de Playwright (Edge) | — | 25/09 | — | sesión de Dropi en `/dashboard/search` (para sondas) | — | re-login solo con autorización del día |
 
-Máquina (08:15): RAM disponible ≈ 0.5 GB, memoria comprometida libre ≈ 7 GB; la VM de WSL retiene ≈ 12 GB (H-219). **Disco C:
+Máquina (08:00): RAM disponible ≈ 0.5 GB, memoria comprometida libre ≈ 7 GB; la VM de WSL retiene ≈ 12 GB (H-219). **Disco C:
 9.4 GB libres** (< 10 GB: no construir otro build sin liberar espacio, D-187 (4); la BD pesaba 19 GB).
 
 ## 3. Datos y builds
@@ -38,7 +38,7 @@ Máquina (08:15): RAM disponible ≈ 0.5 GB, memoria comprometida libre ≈ 7 GB
   `scripts/fix_image_hashes_alignment.py --apply --limit 500` (rama `fix/ingenieria-2`, H-380); el resto espera al
   orquestador.
 
-## 4. Ramas y worktrees (08:15)
+## 4. Ramas y worktrees (08:05)
 
 | Rama | Worktree | Dueño | Estado |
 |---|---|---|---|

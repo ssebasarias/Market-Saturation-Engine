@@ -1,0 +1,16 @@
+  [   0.2 s · 134 MB] q de pair_scores: ps2 (build_registry de `cv2.7`: ganadores); π 0.6897, q +1.73
+  [   8.9 s · 193 MB] muestra: 5,000 de 108,913 clústeres con vendibles top 100/100, cuentas>identidades 1,624/1,624, candidato 1,508/49,329, k≤2 no candidato 1,768/57,860
+  [   8.9 s · 193 MB] supplier identity: none (accounts) [option]
+  [  10.8 s · 246 MB] 116310 PRODUCT clusters in build 'cv2.7'
+  [  21.8 s · 404 MB] 167740 PRODUCT memberships loaded
+  [  22.3 s · 405 MB] WARNING: 2104 clusters whose stored n_suppliers differs from the recount
+  [  23.6 s · 491 MB] sample: 5000 of 116310 clusters, 8078 member products
+  [ 137.2 s · 212 MB] label overlay: 609 trusted labels on member pairs {'CLAUDE': 609}; 16 decisions overridden, 258 pairs added
+  [ 161.5 s · 230 MB] 219377 candidate pairs from pair_decisions (cv2.7); 609 judged pairs for q (gray SAME=108 DIFFERENT=405)
+  [ 344.8 s · 390 MB] supplier identity: sg-v1 [option]; 245 accounts grouped
+  [ 349.5 s · 637 MB] 116310 PRODUCT clusters in build 'cv2.7'
+  [ 350.0 s · 674 MB] 167740 PRODUCT memberships loaded
+  [ 350.7 s · 725 MB] sample: 5000 of 116310 clusters, 8078 member products
+  [ 351.6 s · 761 MB] label overlay: 609 trusted labels on member pairs {'CLAUDE': 609}; 16 decisions overridden, 258 pairs added
+  [ 352.3 s · 800 MB] 219377 candidate pairs from pair_decisions (cv2.7); 609 judged pairs for q (gray SAME=108 DIFFERENT=405)
+[peakmem] rc=0 wall=494.4s peak_private=1906 MB peak_working_set=825 MB

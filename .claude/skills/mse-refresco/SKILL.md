@@ -57,7 +57,7 @@ while true; do
 done
 ```
 
-Es el bucle vivo desde las 06:40 del 2026-09-26 (línea de comandos del proceso, leída a las 08:10). Con un corte T
+Es el bucle vivo desde las 06:40 del 2026-09-26 (línea de comandos del proceso, leída hacia las 07:55). Con un corte T
 fijado, añada `--prefer-created-before 2026-09-25T23:45:00-05:00` (el T del build): atiende primero lo anterior a T
 (H-275, H-325). `--max-cycles 600` ≈ 1–1.5 h por ronda y sale con código 0 (el `timeout 5400` de antes cortaba a mitad
 de ciclo). El bucle no descarga Ollama: si hay un modelo cargado (juez, conceptos, bge-m3), descárguelo antes.
@@ -191,7 +191,7 @@ rango (skill `mse-bitacora`).
 | Qué | Estado |
 |---|---|
 | Comandos y tiempos de §2–§4.1 | los ejecutó el agente-refresco-manana en `cv2.7` (evidencia citada); copiados de su §1 y §0, no re-ejecutados |
-| Bucle del vectorizador (§1) | línea de comandos del proceso vivo leída el 2026-09-26 a las 08:10 (agente-ingenieria-2) |
+| Bucle del vectorizador (§1) | línea de comandos del proceso vivo leída el 2026-09-26 hacia las 07:55 (agente-ingenieria-2) |
 | `ranking_report.py` sin `--ranking` sobre `cv2.7` | ejecutado 06:49 en `fix/ingenieria-2`: `ranking-v2m`, 22,710 entregables |
 | `supplier_identity_report.py --sample 5000 --top 100` sobre `cv2.7` | ejecutado en `fix/ingenieria-2`; tiempos en la evidencia de la rama |
 | Scripts de `scripts/` de la skill (`foto-bd.sql`, `run_step.sh`, …) | verificados el 2026-09-25 (agente-skills); no re-ejecutados hoy |
