@@ -1616,7 +1616,7 @@ Formato: **ID · Fecha · Título** → Contexto / Opciones / Decisión / Eviden
 - **Decisión:** vigentes en el build de la mañana: `build_candidate_pairs --rebuild --chunk 1024 --build-version rv2.2` (sin `enrich_candidate_pairs`), `score_candidate_pairs --pairs-build rv2.2`, informes con `--scorer-version` del build, vectorizador con `--max-cycles 600` en bucle externo y `--prefer-created-before` con el corte del build. D-106 pasa a superada (D-187 (1)).
 - **Estado:** vigente. Fusionado en `desarrollo`.
 
-## D-189 · 2026-09-26 · Se adoptan D-320 y D-321 (cola `verif` del top y capa de etiquetas en la puntuación de ganadores, `wv2.4`); D-282 de la auditoría 2 queda implementada
+## D-189 · 2026-09-25 · Se adoptan D-320 y D-321 (cola `verif` del top y capa de etiquetas en la puntuación de ganadores, `wv2.4`); D-282 de la auditoría 2 queda implementada
 - **Contexto:** informe del agente-verif (`docs/evidencia/2026-09-26-verif-queue.md`, H-350…H-352): 44 de los 100 primeros entregables de `cv2.5` no tienen ningún par que revisar (base `none`); 145 candidatos tienen pares etiquetados que el build dejó sin decidir (H-351); la búsqueda exacta de vecinos de título con bge-m3 tarda ≈ 7 min por 100 candidatos (H-352).
 - **Decisión:** (1) antes de cada exportación al tester se exporta y anota la cola `verif` de los top-N entregables (hoy `b04`: 362 pares, 56 candidatos); (2) `score_winners_v2` aplica por defecto las etiquetas HUMAN/CLAUDE existentes sobre las decisiones del build (`wv2.4`, `--no-label-overlay` para reproducir builds antiguos) y expone `verification_basis = claude` y `n_pairs_claude`; (3) pendiente: índice vectorial sobre `emb_bge` (migración) cuando haya ventana de BD.
 - **Estado:** vigente. Fusionado en `desarrollo` (`8af8487`).
