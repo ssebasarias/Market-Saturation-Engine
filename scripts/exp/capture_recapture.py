@@ -230,13 +230,16 @@ def main() -> int:
           + ", ".join(f"f{k} = {v:,}" for k, v in sorted(freqs_main.items())) + "."]
     chao_main = chao_mh(freqs_main, len(main_occs)) if len(main_occs) >= 2 else float("nan")
     L.append(f"- Chao M_h con corrección (t − 1)/t sobre las ocasiones grandes (t = {len(main_occs)}): "
-             f"**{chao_main:,.0f}** (cota inferior si hay heterogeneidad). Con t = 2 el modelo con heterogeneidad no "
-             "es identificable y la cifra solo orienta; con la segunda pasada completa (t = 3) ya discrimina.")
+             f"**{chao_main:,.0f}** (cota inferior si hay heterogeneidad). Supone el mismo esfuerzo en cada ocasión: "
+             "con ocasiones de tamaños muy distintos (aquí " + " / ".join(f"{len(ids[o]):,}" for o in main_occs)
+             + ") f1 queda inflado y la cifra no es fiable; con t = 2 el modelo ni siquiera es identificable. La prueba "
+             "útil de heterogeneidad es que los Chapman por pares con la ocasión nueva coincidan con el de o1 × o2 (§2).")
     L += ["", "## 4. Dentro de cada log (muestreo con reemplazo)", "",
           "| log | páginas | avistamientos | únicos | repetidos | N̂ ocupación | N̂ Schnabel (últimas 300 páginas) | último offset |",
           "|---|---:|---:|---:|---:|---:|---:|---:|"]
     logs = {}
-    for lp in sorted(glob.glob(str(raw / "logs" / "scraper-deep-full-*.log"))):
+    for lp in sorted(glob.glob(str(raw / "logs" / "scraper-deep-full-*.log"))
+                     + glob.glob(str(raw / "logs" / "scraper-deep-pass*-*.log"))):
         r = parse_log(lp)
         if not r:
             continue
