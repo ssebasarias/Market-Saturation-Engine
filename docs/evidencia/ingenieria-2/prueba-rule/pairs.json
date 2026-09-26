@@ -1,0 +1,655 @@
+[
+ {
+  "pair_id": "2050606-2133312",
+  "origin": "rule:visual_high",
+  "queue": "rule:VISUAL_HIGH",
+  "pid_a": 2050606,
+  "pid_b": 2133312,
+  "a": {
+   "pid": 2050606,
+   "title": "Adidas sharol",
+   "title_core": "adidas sharol",
+   "price": 60000.0,
+   "supplier_id": 743336,
+   "supplier_name": "Bless Store",
+   "categories": [
+    "Belleza",
+    "Otro",
+    "Ropa Deportiva",
+    "Moda"
+   ],
+   "description": "",
+   "image_paths": [],
+   "image_urls": [
+    "https://d39ru7awumhhs2.cloudfront.net/colombia/products/2050606/1769227227WhatsApp Image 2025-08-25 at 5.57.11 PM.jpeg"
+   ]
+  },
+  "b": {
+   "pid": 2133312,
+   "title": "TENIS ADIDAS ZABAG",
+   "title_core": "tenis adidas zabag",
+   "price": 65000.0,
+   "supplier_id": 781464,
+   "supplier_name": "Mayli Shop",
+   "categories": [
+    "Moda"
+   ],
+   "description": "",
+   "image_paths": [],
+   "image_urls": [
+    "https://d39ru7awumhhs2.cloudfront.net/colombia/products/2133312/1776706951WhatsApp Image 2025-05-07 at 12.37.25 PM (1).jpeg"
+   ]
+  },
+  "signals": {
+   "visual_cos": 0.9669574499130249,
+   "visual_max_img": 0.966957688331604,
+   "title_cos_minilm": 0.597861647605896,
+   "title_cos_bge": 0.548784613609314,
+   "title_core_equal": false,
+   "token_jaccard": 0.25,
+   "price_ratio": 0.9230769230769231,
+   "phash_min_hamming": 20,
+   "same_supplier": false,
+   "lanes": [
+    "visual_knn"
+   ],
+   "mutual_visual": true,
+   "mutual_title": false,
+   "title_cos": 0.597861647605896,
+   "phash_hamming": 20,
+   "fused": 0.819319
+  },
+  "context": {
+   "band": "ACCEPT",
+   "judge_priority": null,
+   "winner_rank": null,
+   "winner_cluster_id": null,
+   "winner_cluster_title": null,
+   "share_cluster": false,
+   "cluster_a": 503711,
+   "cluster_b": 489226,
+   "relation": "rule_sample"
+  }
+ },
+ {
+  "pair_id": "1718495-2181632",
+  "origin": "rule:visual_high",
+  "queue": "rule:VISUAL_HIGH",
+  "pid_a": 1718495,
+  "pid_b": 2181632,
+  "a": {
+   "pid": 1718495,
+   "title": "TENSIÓMETRO AUTOMÁTICO DÍGITAL VOZ ESP",
+   "title_core": "tensiometro automatico digital voz esp",
+   "price": 33000.0,
+   "supplier_id": 322002,
+   "supplier_name": "GlobalCol",
+   "categories": [
+    "Salud"
+   ],
+   "description": "",
+   "image_paths": [],
+   "image_urls": [
+    "https://d39ru7awumhhs2.cloudfront.net/colombia/products/1718495/1741903129Imagen 5.jpg"
+   ]
+  },
+  "b": {
+   "pid": 2181632,
+   "title": "A614 Tensiometro Digital",
+   "title_core": "tensiometro digital",
+   "price": 29425.0,
+   "supplier_id": 49923,
+   "supplier_name": "TOONS MAYORISTA",
+   "categories": [
+    "Salud",
+    "Hogar",
+    "Bienestar"
+   ],
+   "description": "",
+   "image_paths": [],
+   "image_urls": [
+    "https://d39ru7awumhhs2.cloudfront.net/colombia/products/2181632/17819035451.jpeg"
+   ]
+  },
+  "signals": {
+   "visual_cos": 0.9727020859718323,
+   "visual_max_img": 0.9727023839950562,
+   "title_cos_minilm": 0.7782452702522278,
+   "title_cos_bge": 0.7382705211639404,
+   "title_core_equal": false,
+   "token_jaccard": 0.4000000059604645,
+   "price_ratio": 0.8916666666666667,
+   "phash_min_hamming": 18,
+   "same_supplier": false,
+   "lanes": [
+    "title_knn_bge",
+    "visual_knn"
+   ],
+   "mutual_visual": true,
+   "mutual_title": false,
+   "title_cos": 0.7782452702522278,
+   "phash_hamming": 18,
+   "fused": 0.894919
+  },
+  "context": {
+   "band": "ACCEPT",
+   "judge_priority": null,
+   "winner_rank": null,
+   "winner_cluster_id": null,
+   "winner_cluster_title": null,
+   "share_cluster": false,
+   "cluster_a": 507111,
+   "cluster_b": 486398,
+   "relation": "rule_sample"
+  }
+ },
+ {
+  "pair_id": "927616-1947423",
+  "origin": "rule:visual_high",
+  "queue": "rule:VISUAL_HIGH",
+  "pid_a": 927616,
+  "pid_b": 1947423,
+  "a": {
+   "pid": 927616,
+   "title": "Mini Camara Espia A9",
+   "title_core": "mini camara espia a9",
+   "price": 19990.0,
+   "supplier_id": 148155,
+   "supplier_name": "PRODUCTOSNOVEDOSOS",
+   "categories": [
+    "Moda",
+    "Tecnologia",
+    "Hogar",
+    "Herramientas"
+   ],
+   "description": "",
+   "image_paths": [],
+   "image_urls": [
+    "https://d39ru7awumhhs2.cloudfront.net/colombia/products/927616/1719506668Captura.PNG"
+   ]
+  },
+  "b": {
+   "pid": 1947423,
+   "title": "Camara De Seguridad A9 Mini",
+   "title_core": "camara de seguridad a9 mini",
+   "price": 20000.0,
+   "supplier_id": 409447,
+   "supplier_name": "IMPERIUM",
+   "categories": [
+    "Tecnologia"
+   ],
+   "description": "📌 ComuníCate Con Nuestra Bodega Para Brindarte Creativos De Este Producto Y TambiéN Para Asesorarte De Forma RáPida Y Directa. 📞 Número WhatsApp: 3023031708 👉 Copia este link y pégalo en el URL de tu PC para dirigirte a nuestro WhatsApp directo: wa.link/5wwb9b 📂 Link acceso a contenido gráfico de este producto (videos, imágenes de internet, fotos directas, descripciones) 🔗…",
+   "image_paths": [],
+   "image_urls": [
+    "https://d39ru7awumhhs2.cloudfront.net/colombia/products/1947423/17594096481742320861camara.png",
+    "https://d39ru7awumhhs2.cloudfront.net/colombia/products/1947423/17594096481742320861camara3.png",
+    "https://d39ru7awumhhs2.cloudfront.net/colombia/products/1947423/17594096481742320863camara1.png"
+   ]
+  },
+  "signals": {
+   "visual_cos": 0.9574620127677917,
+   "visual_max_img": 0.9594897627830505,
+   "title_cos_minilm": 0.7715951204299927,
+   "title_cos_bge": 0.9036743640899658,
+   "title_core_equal": false,
+   "token_jaccard": 0.5,
+   "price_ratio": 0.9995,
+   "phash_min_hamming": 30,
+   "same_supplier": false,
+   "lanes": [
+    "title_knn_bge",
+    "title_knn_minilm",
+    "visual_knn"
+   ],
+   "mutual_visual": false,
+   "mutual_title": true,
+   "title_cos": 0.7715951204299927,
+   "phash_hamming": 30,
+   "fused": 0.883115
+  },
+  "context": {
+   "band": "ACCEPT",
+   "judge_priority": null,
+   "winner_rank": null,
+   "winner_cluster_id": null,
+   "winner_cluster_title": null,
+   "share_cluster": false,
+   "cluster_a": 466841,
+   "cluster_b": 470889,
+   "relation": "rule_sample"
+  }
+ },
+ {
+  "pair_id": "1628566-1822439",
+  "origin": "rule:visual_title",
+  "queue": "rule:VISUAL_TITLE",
+  "pid_a": 1628566,
+  "pid_b": 1822439,
+  "a": {
+   "pid": 1628566,
+   "title": "Proyector de astronauta",
+   "title_core": "proyector de astronauta",
+   "price": 65100.0,
+   "supplier_id": 157185,
+   "supplier_name": "COSMETICOS Y SKINCARE",
+   "categories": [
+    "Belleza",
+    "Bebé",
+    "Hogar",
+    "Tecnologia",
+    "Bienestar"
+   ],
+   "description": "",
+   "image_paths": [],
+   "image_urls": [
+    "https://d39ru7awumhhs2.cloudfront.net/colombia/products/1628566/173704250720f5c4c5-7e8f-4b74-8228-2c47a05aef61.webp"
+   ]
+  },
+  "b": {
+   "pid": 1822439,
+   "title": "PROYECTOR ASTRONAUTA CON PARLANTE BT",
+   "title_core": "proyector astronauta con parlante bt",
+   "price": 48000.0,
+   "supplier_id": 85343,
+   "supplier_name": "Geeka Market",
+   "categories": [
+    "Tecnologia"
+   ],
+   "description": "",
+   "image_paths": [],
+   "image_urls": [
+    "https://d39ru7awumhhs2.cloudfront.net/colombia/products/1822439/1747343706Image_2025-05-15_16-16-00.png"
+   ]
+  },
+  "signals": {
+   "visual_cos": 0.929795503616333,
+   "visual_max_img": 0.9297953844070435,
+   "title_cos_minilm": 0.9013513326644897,
+   "title_cos_bge": 0.8137694001197815,
+   "title_core_equal": false,
+   "token_jaccard": 0.3333333432674408,
+   "price_ratio": 0.7373271889400922,
+   "phash_min_hamming": 18,
+   "same_supplier": false,
+   "lanes": [
+    "title_knn_minilm",
+    "visual_knn"
+   ],
+   "mutual_visual": false,
+   "mutual_title": false,
+   "title_cos": 0.9013513326644897,
+   "phash_hamming": 18,
+   "fused": 0.918418
+  },
+  "context": {
+   "band": "ACCEPT",
+   "judge_priority": null,
+   "winner_rank": null,
+   "winner_cluster_id": null,
+   "winner_cluster_title": null,
+   "share_cluster": false,
+   "cluster_a": 475803,
+   "cluster_b": 490264,
+   "relation": "rule_sample"
+  }
+ },
+ {
+  "pair_id": "374135-2003824",
+  "origin": "rule:visual_title",
+  "queue": "rule:VISUAL_TITLE",
+  "pid_a": 374135,
+  "pid_b": 2003824,
+  "a": {
+   "pid": 374135,
+   "title": "Bombillo parlante bluetooth multicolor",
+   "title_core": "bombillo parlante bluetooth",
+   "price": 24000.0,
+   "supplier_id": 38353,
+   "supplier_name": "Distrivariedades Jimenez",
+   "categories": [
+    "Hogar"
+   ],
+   "description": "",
+   "image_paths": [],
+   "image_urls": [
+    "https://d39ru7awumhhs2.cloudfront.net/colombia/products/374135/17066312841-18.jpg"
+   ]
+  },
+  "b": {
+   "pid": 2003824,
+   "title": "Bombillo Multicolor Bluetooth Parlante",
+   "title_core": "bombillo bluetooth parlante",
+   "price": 17000.0,
+   "supplier_id": 10929,
+   "supplier_name": "IMPORTADORA",
+   "categories": [
+    "Tecnologia"
+   ],
+   "description": "",
+   "image_paths": [],
+   "image_urls": [
+    "https://d39ru7awumhhs2.cloudfront.net/colombia/products/2003824/1763998205Bombillo Parlante Bluetooth Multicolor 3.jpg"
+   ]
+  },
+  "signals": {
+   "visual_cos": 0.8623259663581848,
+   "visual_max_img": 0.8623261451721191,
+   "title_cos_minilm": 0.9855177402496338,
+   "title_cos_bge": 0.9928436279296875,
+   "title_core_equal": false,
+   "token_jaccard": 1.0,
+   "price_ratio": 0.7083333333333334,
+   "phash_min_hamming": 26,
+   "same_supplier": false,
+   "lanes": [
+    "title_knn_bge",
+    "title_knn_minilm",
+    "visual_knn"
+   ],
+   "mutual_visual": true,
+   "mutual_title": true,
+   "title_cos": 0.9855177402496338,
+   "phash_hamming": 26,
+   "fused": 0.911603
+  },
+  "context": {
+   "band": "ACCEPT",
+   "judge_priority": null,
+   "winner_rank": null,
+   "winner_cluster_id": null,
+   "winner_cluster_title": null,
+   "share_cluster": true,
+   "cluster_a": 464423,
+   "cluster_b": 464423,
+   "relation": "rule_sample"
+  }
+ },
+ {
+  "pair_id": "1909494-2057485",
+  "origin": "rule:visual_title",
+  "queue": "rule:VISUAL_TITLE",
+  "pid_a": 1909494,
+  "pid_b": 2057485,
+  "a": {
+   "pid": 1909494,
+   "title": "INICIADOR DE BATERIA",
+   "title_core": "iniciador de bateria",
+   "price": 115000.0,
+   "supplier_id": 436795,
+   "supplier_name": "Herramientas Force Ox",
+   "categories": [
+    "Herramientas"
+   ],
+   "description": "",
+   "image_paths": [],
+   "image_urls": [
+    "https://d39ru7awumhhs2.cloudfront.net/colombia/products/1909494/1756354111IMG_2101.jpeg"
+   ]
+  },
+  "b": {
+   "pid": 2057485,
+   "title": "Iniciador compresor de batería",
+   "title_core": "iniciador compresor de bateria",
+   "price": 155000.0,
+   "supplier_id": 12557,
+   "supplier_name": "ECOMSTOCK",
+   "categories": [
+    "Vehículos"
+   ],
+   "description": "",
+   "image_paths": [],
+   "image_urls": [
+    "https://d39ru7awumhhs2.cloudfront.net/colombia/products/2057485/1769723538WhatsApp Image 2026-01-29 at 4.49.31 PM.jpeg"
+   ]
+  },
+  "signals": {
+   "visual_cos": 0.8536831736564636,
+   "visual_max_img": 0.8536832332611084,
+   "title_cos_minilm": 0.9563969969749451,
+   "title_cos_bge": 0.8722162246704102,
+   "title_core_equal": false,
+   "token_jaccard": 0.75,
+   "price_ratio": 0.7419354838709677,
+   "phash_min_hamming": 28,
+   "same_supplier": false,
+   "lanes": [
+    "title_knn_bge",
+    "title_knn_minilm",
+    "visual_knn"
+   ],
+   "mutual_visual": false,
+   "mutual_title": true,
+   "title_cos": 0.9563969969749451,
+   "phash_hamming": 28,
+   "fused": 0.894769
+  },
+  "context": {
+   "band": "ACCEPT",
+   "judge_priority": null,
+   "winner_rank": null,
+   "winner_cluster_id": null,
+   "winner_cluster_title": null,
+   "share_cluster": true,
+   "cluster_a": 494693,
+   "cluster_b": 494693,
+   "relation": "rule_sample"
+  }
+ },
+ {
+  "pair_id": "2072261-2092104",
+  "origin": "rule:low_signal",
+  "queue": "rule:LOW_SIGNAL",
+  "pid_a": 2072261,
+  "pid_b": 2092104,
+  "a": {
+   "pid": 2072261,
+   "title": "porta cubiertos Acero inoxidable",
+   "title_core": "porta cubiertos acero inoxidable",
+   "price": 38000.0,
+   "supplier_id": 668029,
+   "supplier_name": "innovatech colombia",
+   "categories": [
+    "Tecnologia",
+    "Cocina",
+    "Hogar",
+    "Aseo"
+   ],
+   "description": "",
+   "image_paths": [],
+   "image_urls": [
+    "https://d39ru7awumhhs2.cloudfront.net/colombia/products/2072261/1770041509D_NQ_NP_2X_957272-MLA93500343903_092025-F.webp"
+   ]
+  },
+  "b": {
+   "pid": 2092104,
+   "title": "Lonchera De Acero Inoxidable 3 Capaz",
+   "title_core": "lonchera de acero inoxidable 3 capaz",
+   "price": 60000.0,
+   "supplier_id": 147066,
+   "supplier_name": "Stuyo online",
+   "categories": [
+    "Cocina",
+    "Hogar",
+    "Otro"
+   ],
+   "description": "",
+   "image_paths": [],
+   "image_urls": [
+    "https://d39ru7awumhhs2.cloudfront.net/colombia/products/2092104/1771877027Captura de pantalla 2026-02-23 150043.png"
+   ]
+  },
+  "signals": {
+   "visual_cos": 0.7096270322799683,
+   "visual_max_img": 0.7096271514892578,
+   "title_cos_minilm": 0.8756651282310486,
+   "title_cos_bge": 0.5283704400062561,
+   "title_core_equal": false,
+   "token_jaccard": 0.25,
+   "price_ratio": 0.6333333333333333,
+   "phash_min_hamming": 36,
+   "same_supplier": false,
+   "lanes": [
+    "title_knn_minilm"
+   ],
+   "mutual_visual": false,
+   "mutual_title": true,
+   "title_cos": 0.8756651282310486,
+   "phash_hamming": 36,
+   "fused": 0.776042
+  },
+  "context": {
+   "band": "REJECT",
+   "judge_priority": null,
+   "winner_rank": null,
+   "winner_cluster_id": null,
+   "winner_cluster_title": null,
+   "share_cluster": false,
+   "cluster_a": 544707,
+   "cluster_b": 549329,
+   "relation": "rule_sample"
+  }
+ },
+ {
+  "pair_id": "1009568-1644244",
+  "origin": "rule:low_signal",
+  "queue": "rule:LOW_SIGNAL",
+  "pid_a": 1009568,
+  "pid_b": 1644244,
+  "a": {
+   "pid": 1009568,
+   "title": "Cesto de ropa triple organizador de ropa",
+   "title_core": "cesto de ropa triple organizador de ropa",
+   "price": 36000.0,
+   "supplier_id": 251236,
+   "supplier_name": "Karen",
+   "categories": [
+    "Moda",
+    "Hogar",
+    "Aseo"
+   ],
+   "description": "",
+   "image_paths": [],
+   "image_urls": [
+    "https://d39ru7awumhhs2.cloudfront.net/colombia/products/1009568/1721842783images (1).jfif"
+   ]
+  },
+  "b": {
+   "pid": 1644244,
+   "title": "Organizador ropa interior 4 piezas",
+   "title_core": "organizador ropa interior",
+   "price": 22000.0,
+   "supplier_id": 42478,
+   "supplier_name": "TV MARKET ONLINE",
+   "categories": [
+    "Hogar"
+   ],
+   "description": "",
+   "image_paths": [],
+   "image_urls": [
+    "https://d39ru7awumhhs2.cloudfront.net/colombia/products/1644244/1738002324organizador ropa interior 4 piezas 01.PNG"
+   ]
+  },
+  "signals": {
+   "visual_cos": 0.7183420658111572,
+   "visual_max_img": 0.718342125415802,
+   "title_cos_minilm": 0.8673689365386963,
+   "title_cos_bge": 0.6925061941146851,
+   "title_core_equal": false,
+   "token_jaccard": 0.3333333432674408,
+   "price_ratio": 0.6111111111111112,
+   "phash_min_hamming": 32,
+   "same_supplier": false,
+   "lanes": [
+    "title_knn_minilm"
+   ],
+   "mutual_visual": false,
+   "mutual_title": false,
+   "title_cos": 0.8673689365386963,
+   "phash_hamming": 32,
+   "fused": 0.777953
+  },
+  "context": {
+   "band": "REJECT",
+   "judge_priority": null,
+   "winner_rank": null,
+   "winner_cluster_id": null,
+   "winner_cluster_title": null,
+   "share_cluster": false,
+   "cluster_a": 482142,
+   "cluster_b": 467969,
+   "relation": "rule_sample"
+  }
+ },
+ {
+  "pair_id": "853290-1185427",
+  "origin": "rule:low_signal",
+  "queue": "rule:LOW_SIGNAL",
+  "pid_a": 853290,
+  "pid_b": 1185427,
+  "a": {
+   "pid": 853290,
+   "title": "Set Cuchillos Zepter X 6",
+   "title_core": "set cuchillos zepter",
+   "price": 46900.0,
+   "supplier_id": 5935,
+   "supplier_name": "GGP",
+   "categories": [
+    "Cocina",
+    "Hogar",
+    "Natural Home"
+   ],
+   "description": "",
+   "image_paths": [],
+   "image_urls": [
+    "https://d39ru7awumhhs2.cloudfront.net/colombia/products/853290/17153731511008011-SetCuchillosZepter-2.jpg"
+   ]
+  },
+  "b": {
+   "pid": 1185427,
+   "title": "Set Cuchillos 6 Pzs",
+   "title_core": "set cuchillos",
+   "price": 15000.0,
+   "supplier_id": 32016,
+   "supplier_name": "TECNONNEK NICOL",
+   "categories": [
+    "Hogar"
+   ],
+   "description": "",
+   "image_paths": [],
+   "image_urls": [
+    "https://d39ru7awumhhs2.cloudfront.net/colombia/products/1185427/1726076524Diseño sin título - 2024-09-11T124106.352.png"
+   ]
+  },
+  "signals": {
+   "visual_cos": 0.7391603589057922,
+   "visual_max_img": 0.7391602993011475,
+   "title_cos_minilm": 0.8941430449485779,
+   "title_cos_bge": 0.8793525695800781,
+   "title_core_equal": false,
+   "token_jaccard": 0.6666666865348816,
+   "price_ratio": 0.31982942430703626,
+   "phash_min_hamming": 32,
+   "same_supplier": false,
+   "lanes": [
+    "title_knn_bge",
+    "title_knn_minilm"
+   ],
+   "mutual_visual": false,
+   "mutual_title": true,
+   "title_cos": 0.8941430449485779,
+   "phash_hamming": 32,
+   "fused": 0.801153
+  },
+  "context": {
+   "band": "REJECT",
+   "judge_priority": null,
+   "winner_rank": null,
+   "winner_cluster_id": null,
+   "winner_cluster_title": null,
+   "share_cluster": false,
+   "cluster_a": 482011,
+   "cluster_b": 483484,
+   "relation": "rule_sample"
+  }
+ }
+]

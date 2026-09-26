@@ -1,0 +1,21 @@
+[   0.1s] build cv2.7; colas ['rule:PRICE_GAP', 'rule:VISUAL_TITLE', 'rule:LOW_SIGNAL'] × 100; excluye etiquetas ['HUMAN', 'CLAUDE']; pares de otros lotes excluidos: 1554
+[  59.8s] cola rule:PRICE_GAP: 100 pares (fuente pair_decisions)
+[  83.8s] cola rule:VISUAL_TITLE: 100 pares (fuente pair_decisions)
+[ 131.1s] cola rule:LOW_SIGNAL: 100 pares (fuente pair_decisions)
+[ 131.2s] fotos: 692 para 582 productos → C:\Users\guerr\Documents\market-saturation-engine\raw_data\label_cache
+[ 136.4s] imágenes 50/692
+[ 139.8s] imágenes 100/692
+[ 144.1s] imágenes 150/692
+[ 147.1s] imágenes 200/692
+[ 152.4s] imágenes 250/692
+[ 156.4s] imágenes 300/692
+[ 161.5s] imágenes 350/692
+[ 173.0s] imágenes 400/692
+[ 179.4s] imágenes 450/692
+[ 180.6s] imágenes 500/692
+[ 185.4s] imágenes 550/692
+[ 190.3s] imágenes 600/692
+[ 196.9s] imágenes 650/692
+[ 200.3s] imágenes 692/692
+[ 200.7s] lote b06: 300 pares; fotos ok 689, fallidas 3 → C:\Users\guerr\Documents\mse-wt-ing2\docs\evidencia\etiquetas-claude\batches\b06
+[peakmem] rc=0 wall=205.0s peak_private=819 MB peak_working_set=308 MB

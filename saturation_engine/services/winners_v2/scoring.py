@@ -28,7 +28,7 @@ from __future__ import annotations
 import logging
 import statistics
 from collections import Counter, defaultdict
-from collections.abc import Callable, Mapping
+from collections.abc import Callable, Collection, Mapping
 from dataclasses import dataclass, field
 from datetime import datetime, timezone as dt_tz
 
@@ -145,6 +145,9 @@ class BuildData:
     supplier_identity_source: str = "none"
     #: trusted labels laid over the decisions build (D-321): enabled, labels read, pairs overridden / added
     label_overlay: dict = field(default_factory=dict)
+    #: ``load_build(cluster_ids=...)``: (k, has_visual) of **every** PRODUCT cluster of the build, so a scored sample
+    #: fits the same prior as the whole build (``score_build``); None = ``clusters`` is the whole build
+    population: list[tuple[int, bool]] | None = None
 
     @property
     def has_candidate_data(self) -> bool:
@@ -258,6 +261,14 @@ def _rows(sql: str, params: list | None = None) -> list[tuple]:
     with connection.cursor() as cur:
         cur.execute(sql, params or [])
         return cur.fetchall()
+
+
+def _cached_rows(cache: dict, sql: str, params: list | None = None) -> list[tuple]:
+    """``_rows`` memoised in ``cache`` by (SQL, parameters) (``load_build(row_cache=...)``)."""
+    key = (sql, repr(params))
+    if key not in cache:
+        cache[key] = _rows(sql, params)
+    return cache[key]
 
 
 def _f(x) -> float | None:
@@ -445,6 +456,8 @@ def load_build(
     prior_source: str = "auto",
     progress: Callable[[str], None] | None = None,
     supplier_identity: str | None = "build",
+    cluster_ids: Collection[int] | None = None,
+    row_cache: dict | None = None,
 ) -> BuildData:
     """Load the PRODUCT clusters of ``build`` and all the evidence around them.
 
@@ -452,8 +465,19 @@ def load_build(
     in the build's ``clusters_v2`` rows (None for builds before 0023: accounts); ``auto`` / ``none`` / a version as
     in ``supplier_identity.resolve_version``. With a version every supplier id (members, the other side of the
     external pairs, the title_core prior) is replaced by its identity, so ``k`` and P(S ≤ 2) count identities.
+
+    ``cluster_ids`` (reports on a sample, H-373): only those clusters are returned with their pairs; the members of
+    every cluster (``cluster_of``, ``unit_suppliers``, families, the prior counts) still come from the whole build,
+    and ``population`` keeps (k, has_visual) of every cluster so ``score_build`` fits the whole build's prior. The
+    pairs, their labels and ``paired_pids`` are read only for the members of the selected clusters.
+
+    ``row_cache`` (a dict the caller keeps): the rows of every query of this function are memoised by (SQL,
+    parameters), so a second load of the same build and sample with another ``supplier_identity`` (the identity report
+    loads accounts and identities) does not read the pairs again; the identity mapping happens in Python.
     """
     cfg = cfg or WINNERS_V1
+    selected = None if cluster_ids is None else frozenset(int(c) for c in cluster_ids)
+    fetch_rows = _rows if row_cache is None else (lambda sql, params=None: _cached_rows(row_cache, sql, params))
     say = progress or (lambda msg: log.info(msg))
     id_version, id_source = _identity_version(build, supplier_identity)
     group_of = si.load_group_map(id_version)
@@ -478,7 +502,7 @@ def load_build(
         "EXISTS (SELECT 1 FROM product_embeddings e WHERE e.product_id = p.product_id AND e.embedding_visual IS NOT NULL)"
         if has_pe else "FALSE"
     )
-    rows = _rows(
+    rows = fetch_rows(
         f"""SELECT m.cluster_id, p.product_id, p.supplier_id, p.is_active, p.listing_kind,
                    p.sale_price, p.suggested_price, {_STOCK_SQL} AS stock, {visual_sql} AS has_visual,
                    m.join_method
@@ -523,13 +547,17 @@ def load_build(
 
     sellable = {  # product -> supplier identity (the account without an identity map)
         int(pid): si.identity_of(group_of, sup)
-        for pid, sup in _rows(
+        for pid, sup in fetch_rows(
             "SELECT product_id, supplier_id FROM products WHERE is_active AND listing_kind = ANY(%s) "
             "AND supplier_id IS NOT NULL",
             [list(ELIGIBLE_LISTING_KINDS)],
         )
     }
-    member_pids = sorted(cluster_of)
+    member_pids = sorted(cluster_of) if selected is None else \
+        sorted(p for p, c in cluster_of.items() if c in selected)
+    if selected is not None:
+        say(f"sample: {sum(1 for c in clusters if c in selected)} of {len(clusters)} clusters, "
+            f"{len(member_pids)} member products")
     src_build = _decisions_source_build(build, decisions_build)
     if src_build is not None and src_build != build and not decisions_build:
         # Not an error (the demo build has no decisions of its own), but never silent: after a
@@ -540,11 +568,22 @@ def load_build(
     has_cp = _table_exists("candidate_pairs")
     paired_pids: frozenset | None = None
     if has_cp:
-        cross = "WHERE NOT same_supplier" if "same_supplier" in _columns("candidate_pairs") else ""
-        paired_pids = frozenset(
-            int(p) for (p,) in _rows(
-                f"SELECT pid_a FROM candidate_pairs {cross} UNION SELECT pid_b FROM candidate_pairs {cross}")
-        )
+        has_same = "same_supplier" in _columns("candidate_pairs")
+        if selected is None:
+            cross = "WHERE NOT same_supplier" if has_same else ""
+            paired_pids = frozenset(
+                int(p) for (p,) in fetch_rows(
+                    f"SELECT pid_a FROM candidate_pairs {cross} UNION SELECT pid_b FROM candidate_pairs {cross}")
+            )
+        else:  # only the members of the sample are asked about (winner_score's has_pairs)
+            cross = "AND NOT cp.same_supplier" if has_same else ""
+            paired_pids = frozenset(
+                int(p) for (p,) in fetch_rows(
+                    f"""SELECT u.pid FROM unnest(%s::bigint[]) AS u(pid)
+                        WHERE EXISTS (SELECT 1 FROM candidate_pairs cp WHERE cp.pid_a = u.pid {cross})
+                           OR EXISTS (SELECT 1 FROM candidate_pairs cp WHERE cp.pid_b = u.pid {cross})""",
+                    [member_pids])
+            ) if member_pids else frozenset()
     pairs_raw: list[tuple] = []  # (a, b, band, was_gray, verdict, reason, visual, title, fused, verdict source)
     overlay: dict = {"enabled": False}
     judged: list[tuple] = []  # (band before the judge, fused, SAME/DIFFERENT, has_visual)
@@ -556,14 +595,22 @@ def load_build(
         )
         sig = "cp.visual_cos, cp.title_cos_minilm" if has_cp else "NULL, NULL"
         bsrc = "d.band_source" if "band_source" in _columns("pair_decisions") else "NULL"
-        for a, b, band, bi, reason, vis, ttl, fz, bs in _rows(
-            f"""SELECT d.pid_a, d.pid_b, d.band, d.band_initial, d.reason, {sig}, d.fused, {bsrc}
+        keep = ("d.build_version = %s AND NOT d.same_supplier AND d.band <> 'SAME_SUPPLIER' "
+                "AND (d.band <> 'REJECT' OR d.band_initial = 'GRAY' OR d.reason LIKE 'HUMAN%%')")
+        if selected is None:
+            pair_sql = f"""SELECT d.pid_a, d.pid_b, d.band, d.band_initial, d.reason, {sig}, d.fused, {bsrc}
                 FROM pair_decisions d {join_cp}
-                WHERE d.build_version = %s AND NOT d.same_supplier AND d.band <> 'SAME_SUPPLIER'
-                  AND (d.band <> 'REJECT' OR d.band_initial = 'GRAY' OR d.reason LIKE 'HUMAN%%')
-                  AND (d.pid_a = ANY(%s) OR d.pid_b = ANY(%s))""",
-            [src_build, member_pids, member_pids],
-        ):
+                WHERE {keep} AND (d.pid_a = ANY(%s) OR d.pid_b = ANY(%s))"""
+            pair_params = [src_build, member_pids, member_pids]
+        else:
+            # a sample: one index probe per member and side (the OR over two arrays scans the whole build and hashes
+            # all of candidate_pairs: 181 s for 8,078 members of cv2.7, H-381); UNION drops the pairs seen twice
+            pair_sql = " UNION ".join(
+                f"""SELECT d.pid_a, d.pid_b, d.band, d.band_initial, d.reason, {sig}, d.fused, {bsrc}
+                    FROM unnest(%s::bigint[]) AS u(pid) JOIN pair_decisions d ON d.{side} = u.pid {join_cp}
+                    WHERE {keep}""" for side in ("pid_a", "pid_b"))
+            pair_params = [member_pids, src_build, member_pids, src_build]
+        for a, b, band, bi, reason, vis, ttl, fz, bs in fetch_rows(pair_sql, pair_params) if member_pids else []:
             verdict = _decision_verdict(band, bi, reason)
             fz = _f(fz) if fz is not None else fused_score(vis, ttl)
             pairs_raw.append((int(a), int(b), band, bi == GRAY, verdict, reason, _f(vis), _f(ttl), fz,
@@ -575,7 +622,7 @@ def load_build(
         # judged samples for q: the decisions build's own judge verdicts ...
         seen_j: set[tuple[int, int]] = set()
         vis_sel = "cp.visual_cos IS NOT NULL" if has_cp else "FALSE"
-        for a, b, bi, fz, rel, hv in _rows(
+        for a, b, bi, fz, rel, hv in fetch_rows(
             f"""SELECT d.pid_a, d.pid_b, d.band_initial, d.fused, d.judge_relation, {vis_sel}
                 FROM pair_decisions d {join_cp}
                 WHERE d.build_version = %s AND NOT d.same_supplier AND d.judge_relation IS NOT NULL""",
@@ -592,7 +639,7 @@ def load_build(
         if judge:
             keys = list(judge)
             n0 = len(judged)
-            for a, b, bi, fz, hv in _rows(
+            for a, b, bi, fz, hv in fetch_rows(
                 f"""SELECT d.pid_a, d.pid_b, d.band_initial, d.fused, {vis_sel} FROM pair_decisions d
                    JOIN unnest(%s::bigint[], %s::bigint[]) AS k(a, b) ON d.pid_a = k.a AND d.pid_b = k.b
                    {join_cp}
@@ -609,7 +656,7 @@ def load_build(
         judge = _judge_verdicts(None, cfg)
         trusted = _trusted_verdicts(member_pids)
         seen: set[tuple[int, int]] = set()
-        for a, bb, vis, ttl, jac, ph, pr, tce in _rows(
+        for a, bb, vis, ttl, jac, ph, pr, tce in fetch_rows(
             """SELECT pid_a, pid_b, visual_cos, title_cos_minilm, token_jaccard, phash_min_hamming,
                       price_ratio, title_core_equal
                FROM candidate_pairs
@@ -631,7 +678,7 @@ def load_build(
                                   None, None, None, hsrc or SRC_HUMAN))
         if judge:  # judged samples: every judged pair with the fallback band it would get
             keys = list(judge)
-            for a, bb, vis, ttl, jac, ph, pr, tce in _rows(
+            for a, bb, vis, ttl, jac, ph, pr, tce in fetch_rows(
                 """SELECT cp.pid_a, cp.pid_b, visual_cos, title_cos_minilm, token_jaccard, phash_min_hamming,
                           price_ratio, title_core_equal
                    FROM candidate_pairs cp
@@ -654,7 +701,7 @@ def load_build(
     for a, b, band, was_gray, verdict, reason, vis, ttl, fz, vsrc in pairs_raw:
         for inside, other in ((a, b), (b, a)):
             cid = cluster_of.get(inside)
-            if cid is None or cluster_of.get(other) == cid:
+            if cid is None or cluster_of.get(other) == cid or (selected is not None and cid not in selected):
                 continue
             other_sup = sellable.get(other)
             if other_sup is None:
@@ -676,7 +723,7 @@ def load_build(
                   if id_version else "")
         counts = [
             int(n)
-            for (n,) in _rows(
+            for (n,) in fetch_rows(
                 f"""SELECT COUNT(DISTINCT {ident}) FROM products p {join_g}
                    WHERE p.is_active AND p.listing_kind = ANY(%s) AND p.supplier_id IS NOT NULL
                      AND p.title_core IS NOT NULL AND p.title_core <> '' GROUP BY p.title_core""",
@@ -688,9 +735,12 @@ def load_build(
         counts, psrc, visual_only = visual_counts, "build (estrato con embedding visual)", True
     else:
         psrc = "build"
+    population = None
+    if selected is not None:
+        population = [(c.k, any(m.has_visual for m in c.eligible_members)) for c in clusters.values()]
     return BuildData(
         build=build,
-        clusters=list(clusters.values()),
+        clusters=[c for cid, c in clusters.items() if selected is None or cid in selected],
         cluster_of=cluster_of,
         unit_suppliers=unit_suppliers,
         source=source,
@@ -708,6 +758,7 @@ def load_build(
         supplier_identity_version=id_version,
         supplier_identity_source=id_source,
         label_overlay=overlay,
+        population=population,
     )
 
 
@@ -855,11 +906,24 @@ def score_build(data: BuildData, cfg: Mapping | None = None, *, prior: st.Prior 
         prep.append((c, elig, has_visual, evid, float(rho), float(lam), pq, ps))
 
     if prior is None:
-        rhos = [p[4] for p in prep if p[0].k >= 1 and (p[2] or not data.prior_visual_only)] or [cfg["rho_visual"]]
+        if data.population is not None and explicit:
+            # a sample of the build (load_build(cluster_ids=...)): with the explicit error model rho only depends on
+            # has_visual, so the prior is the one the whole build would fit
+            rhos = [cfg["rho_visual"] if hv else cfg["rho_text_only"] for k, hv in data.population
+                    if k >= 1 and (hv or not data.prior_visual_only)] or [cfg["rho_visual"]]
+        else:
+            rhos = [p[4] for p in prep if p[0].k >= 1 and (p[2] or not data.prior_visual_only)] or [cfg["rho_visual"]]
         prior = st.fit_prior(counts, rho=float(statistics.fmean(rhos)), lam=lam_base, pi=pi)
         prior = st.Prior(r=prior.r, mu=prior.mu, method=prior.method, n_obs=prior.n_obs, loglik=prior.loglik,
                          fit_params={**prior.fit_params, "counts_source": data.prior_source})
+    # (a sample's smax comes from the sample: a larger support only adds prior tail < 1e-12 to p_low, and the k of
+    # the whole build would make every posterior of the sample ~100x slower, H-381)
     k_max = max([p[0].k + sum(p[7]) for p in prep] + [thr + 1])
+    # smax_k_cap (reports on a sample, H-381): the support is sized for at most this many suppliers. Only clusters with
+    # hundreds of pending suppliers need more, and their p_low is ~0 either way; the likelihoods over a support of
+    # thousands are most of the scoring time. None (default) = the whole support, as score_winners_v2 does.
+    if cfg.get("smax_k_cap"):
+        k_max = min(k_max, max(int(cfg["smax_k_cap"]), thr + 1))
     smax = st.support_size(k_max, prior, pi)
 
     rows: list[ClusterScore] = []
@@ -876,8 +940,11 @@ def score_build(data: BuildData, cfg: Mapping | None = None, *, prior: st.Prior 
             p_low = st.p_low_saturation(post, thr)
             s_up = float(st.s_upper(post, 0.90))
             e_s = post.mean()
-            p_lb = st.p_low_lower_bound(k, prior, rho, lam, pi, pending_q=pq, pending_size=ps,
-                                        n0=cfg["pessimistic_n0"], level=cfg["pessimistic_level"], smax=smax)
+            # compute_p_low_lb=False (reports that do not show it, H-381): half of the scoring time is this bound
+            p_lb = None
+            if cfg.get("compute_p_low_lb", True):
+                p_lb = st.p_low_lower_bound(k, prior, rho, lam, pi, pending_q=pq, pending_size=ps,
+                                            n0=cfg["pessimistic_n0"], level=cfg["pessimistic_level"], smax=smax)
         else:
             p_low = p_lb = s_up = e_s = None
         reason = None

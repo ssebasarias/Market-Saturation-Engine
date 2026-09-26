@@ -2,8 +2,14 @@
 valor y cómo cambia el orden. Solo lectura: calcula la compuerta y el orden en memoria con la configuración de
 ``winners_v2/ranking.py``; no escribe ``winners_v2``.
 
-    py scripts/ranking_report.py --build cv2.3 --out docs/evidencia/ranking-v2/informe-cv2.3.md
-    py scripts/ranking_report.py --build cv2.3 --all-builds --top 50 --out ...
+    py scripts/ranking_report.py --build cv2.7 --out docs/evidencia/ranking-v2/informe-cv2.7.md
+    py scripts/ranking_report.py --build cv2.3 --ranking ranking-v2 --all-builds --top 50 --out ...
+
+``--ranking ranking-v1|ranking-v2|ranking-v2m`` elige la compuerta (H-375). Sin la opción se usa la que el build tiene
+registrada en ``winners_v2.ranking_version`` (la de ``score_winners_v2 --ranking``); si el build no registra ninguna
+(se puntuó con ``ranking-v1``, que no tiene compuerta) o se pide ``ranking-v1``, el informe calcula ``ranking-v2`` como
+referencia frente al orden v1, que era el uso original del script. La versión usada y su origen se imprimen y quedan
+en la cabecera del informe.
 
 Las cifras de precio, stock y fotos salen de los listados **de hoy** (el loader actualiza ``products``), no de la foto
 del momento en que se construyó el build.
@@ -22,6 +28,7 @@ import time
 from collections import Counter
 from datetime import datetime
 from pathlib import Path
+from typing import NamedTuple
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
@@ -124,13 +131,58 @@ def catalogue_reference() -> dict:
             "n_suppliers": n_sup[0], "n_verified": n_sup[1], "hygiene_null": hyg[0], "n_products": hyg[1]}
 
 
-def load(build: str):
+RANKING_CHOICES = (rk.RANKING_V1, rk.RANKING_V2, rk.RANKING_V2M)
+
+
+class RankingChoice(NamedTuple):
+    """Which gate the report computes and why (H-375). A NamedTuple, not a dataclass: the tests load this script with
+    ``spec_from_file_location`` and a dataclass needs its module in ``sys.modules``."""
+
+    requested: str          # --ranking, or the registered one, or ranking-v1 when the build has none
+    gate: str               # the config actually computed (ranking-v1 has no gate → ranking-v2 as the reference)
+    source: str             # "--ranking" | "winners_v2.ranking_version" | "sin ranking registrado"
+    registered: dict        # {ranking_version: rows} persisted for the build (NULL rows not counted)
+
+    @property
+    def label(self) -> str:
+        if self.requested == self.gate:
+            return f"`{self.gate}` ({self.source})"
+        return (f"`{self.gate}` como referencia: `{self.requested}` no tiene compuerta ({self.source})")
+
+
+def registered_rankings(build: str) -> dict[str, int]:
+    """``{ranking_version: rows}`` of ``winners_v2`` for ``build`` (rows with NULL ranking columns left out)."""
+    return {v: n for v, n in _rows(
+        "SELECT ranking_version, count(*) FROM winners_v2 WHERE build_version = %s AND ranking_version IS NOT NULL "
+        "GROUP BY 1 ORDER BY 2 DESC, 1", [build])}
+
+
+def resolve_ranking(build: str, requested: str | None = None) -> RankingChoice:
+    """The ranking to report: ``requested`` if given, else the one the build registered (the most frequent
+    ``ranking_version``), else ranking-v1. ranking-v1 has no gate, so ranking-v2 is computed as its reference."""
+    if requested is not None and requested not in RANKING_CHOICES:
+        raise ValueError(f"ranking desconocido {requested!r}; use {', '.join(RANKING_CHOICES)}")
+    registered = registered_rankings(build)
+    if requested:
+        name, source = requested, "--ranking"
+    elif registered:
+        name, source = next(iter(registered)), "winners_v2.ranking_version"
+    else:
+        name, source = rk.RANKING_V1, "sin ranking registrado"
+    gate = rk.RANKING_V2 if name == rk.RANKING_V1 else name
+    rk.get_ranking(gate)  # ValueError on an unknown name
+    return RankingChoice(requested=name, gate=gate, source=source, registered=registered)
+
+
+def load(build: str, ranking: str = rk.RANKING_V2):
     wins = {c: (ic, r, p, st, n, sc, rv2, dl) for c, ic, r, p, st, n, sc, rv2, dl in WinnerV2.objects.filter(
         build_version=build).values_list("cluster_id", "is_candidate", "rank", "p_low_saturation",
                                          "verification_status", "n_suppliers", "winner_score", "rank_v2",
                                          "is_deliverable")}
     cands = sorted((c for c, v in wins.items() if v[0]), key=lambda c: wins[c][1] or 10**9)
-    cfg = rk.get_ranking(rk.RANKING_V2)
+    cfg = rk.get_ranking(ranking)
+    if cfg is None:  # ranking-v1: no gate to compute
+        raise ValueError("ranking-v1 no tiene compuerta; use resolve_ranking() para elegir la referencia")
     feats = rk.load_value_features(build, cands, cfg)
     rows = rk.rank_build([rk.RankInput(c, True, wins[c][2]) for c in cands], feats, cfg)
     return wins, cands, feats, {r.cluster_id: r for r in rows}, cfg
@@ -193,8 +245,8 @@ def feature_table(groups: dict[str, list[rk.ValueFeatures]], wins: dict) -> list
 
 
 def gate_sensitivity(F: list[rk.ValueFeatures], cfg: dict) -> list[str]:
-    g = cfg["gate"]
-    out = ["Cada fila cambia **un** umbral y deja los demás en su valor de `ranking-v2`; «excluidos por la regla» cuenta "
+    g, name = cfg["gate"], cfg["version"]
+    out = [f"Cada fila cambia **un** umbral y deja los demás en su valor de `{name}`; «excluidos por la regla» cuenta "
            "los candidatos que esa regla excluye (con cualquier otra), «entregables» el total que pasa la compuerta.", ""]
     rows = []
     def run(mod):
@@ -209,7 +261,7 @@ def gate_sensitivity(F: list[rk.ValueFeatures], cfg: dict) -> list[str]:
     ):
         for v in values:
             res = run({key: v})
-            mark = " ← ranking-v2" if v == g[key] else ""
+            mark = f" ← {name}" if v == g[key] else ""
             rows.append([f"`{key}` = {v:g}{mark}", sum(1 for r in res if reason in r),
                          sum(1 for r in res if r == [reason]), sum(1 for r in res if not r)])
     return out + table(["umbral", "excluidos por la regla", "solo por la regla", "entregables"], rows)
@@ -242,29 +294,37 @@ def top_table_v2(ranked, wins, feats, n) -> list[str]:
                   "prov./cuentas", "P(S≤2)", "stock", "estado", "banda·cubeta·señales", "rank v1", "foto"], rows)
 
 
-def build_summary(build: str) -> list | None:
+def build_summary(build: str, requested: str | None = None) -> list | None:
     try:
-        wins, cands, feats, ranked, cfg = load(build)
+        choice = resolve_ranking(build, requested)
+        wins, cands, feats, ranked, cfg = load(build, choice.gate)
     except Exception as exc:  # a lab build without members, etc.
-        return [build, f"error: {exc}"]
+        return [build, "—", f"error: {exc}"]
     reasons = Counter(x for r in ranked.values() for x in r.breakdown["gate"]["failed"])
     deliv = sum(1 for r in ranked.values() if r.is_deliverable)
     top50 = cands[:50]
     top50_pass = sum(1 for c in top50 if ranked[c].is_deliverable)
-    return [build, len(cands), deliv, f"{top50_pass}/{len(top50)}"] + [reasons.get(k, 0) for k in rk.GATE_REASONS]
+    return [build, choice.gate, len(cands), deliv, f"{top50_pass}/{len(top50)}"] + \
+        [reasons.get(k, 0) for k in rk.GATE_REASONS]
 
 
-def main() -> int:
+def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--build", default="cv2.3")
+    ap.add_argument("--ranking", choices=RANKING_CHOICES, default=None,
+                    help="gate to compute (default: winners_v2.ranking_version of the build; ranking-v1 has no gate "
+                         "and is reported against ranking-v2)")
     ap.add_argument("--top", type=int, default=50)
     ap.add_argument("--all-builds", action="store_true", help="add a summary of every build with candidates")
     ap.add_argument("--samples", type=int, default=30, help="seeded sample size of titles per token count")
     ap.add_argument("--out", default=None)
-    args = ap.parse_args()
+    args = ap.parse_args(argv)
     t0 = time.perf_counter()
     build = args.build
-    wins, cands, feats, ranked, cfg = load(build)
+    choice = resolve_ranking(build, args.ranking)
+    gate = choice.gate
+    print(f"ranking: {choice.label}; registrado en el build: {choice.registered or 'ninguno'}", flush=True)
+    wins, cands, feats, ranked, cfg = load(build, gate)
     F = [feats[c] for c in cands if c in feats]
     top = [feats[c] for c in cands[: args.top] if c in feats]
     quality = [f for f in F if (f.sale_price or 0) >= QUALITY_PRICE and (f.margin_rel or 0) >= QUALITY_MARGIN]
@@ -279,12 +339,15 @@ def main() -> int:
         commit = branch = "?"
     db = settings.DATABASES["default"]
     L: list[str] = []
-    L += [f"# ranking-v2 sobre `{build}`: compuerta de valor y orden", "",
+    registered = ", ".join(f"`{v}` en {n:,} filas" for v, n in choice.registered.items()) or "ninguno"
+    L += [f"# {gate} sobre `{build}`: compuerta de valor y orden", "",
           f"- Generado: {datetime.now():%Y-%m-%d %H:%M} (hora local) por `scripts/ranking_report.py` "
           f"(rama `{branch}`, commit `{commit}`; BD `{db['NAME']}` en {db['HOST']}:{db['PORT']}).",
-          f"- Comando: `py scripts/ranking_report.py --build {build} --top {args.top}"
+          f"- Comando: `py scripts/ranking_report.py --build {build}"
+          f"{f' --ranking {args.ranking}' if args.ranking else ''} --top {args.top}"
           f"{' --all-builds' if args.all_builds else ''} --out <este archivo>`.",
-          "- Solo lectura: la compuerta y el orden se calculan en memoria con `RANKINGS['ranking-v2']` de "
+          f"- **Ranking usado: {choice.label}.** Registrado en `winners_v2.ranking_version`: {registered}.",
+          f"- Solo lectura: la compuerta y el orden se calculan en memoria con `RANKINGS['{gate}']` de "
           "`saturation_engine/services/winners_v2/ranking.py`. Precios, stock, fotos y proveedores son los de los "
           "listados **de hoy** en `products` (el loader los actualiza), no los del momento del build.",
           f"- Candidatos del build (`is_candidate`, orden v1 `rank`): **{len(cands):,}**.", ""]
@@ -311,7 +374,7 @@ def main() -> int:
           "`warehouse_product[].stock` + `variations[].stock`; fotos = filas de `product_images` (1 si solo hay la URL "
           "principal).", ""]
     L += feature_table({f"top-{len(top)} v1": top, "todos": F, "grupo de valor": quality,
-                        "entregables ranking-v2": deliverable}, wins)
+                        f"entregables {gate}": deliverable}, wins)
     tm = [f.markup for f in top if f.markup]
     L += ["## 3. Qué tienen en común los primeros de v1", "",
           f"- **Sugerido inflado:** mediana sugerido / venta = {med(tm):.2f} en el top-{len(top)} frente a "
@@ -335,7 +398,7 @@ def main() -> int:
           f"{share(quality, lambda f: wins[f.cluster_id][3] == 'VERIFIED')}. Lo que los separa es el valor por venta "
           "(precio y margen real), no la calidad del listado.", ""]
     L += ["## 4. Compuerta de valor", "",
-          f"Umbrales (`ranking-v2`): `{json.dumps(cfg['gate'], ensure_ascii=False)}`.", ""]
+          f"Umbrales (`{gate}`): `{json.dumps(cfg['gate'], ensure_ascii=False)}`.", ""]
     cnt_any = Counter(x for r in ranked.values() for x in r.breakdown["gate"]["failed"])
     cnt_only = Counter(r.breakdown["gate"]["failed"][0] for r in ranked.values()
                        if len(r.breakdown["gate"]["failed"]) == 1)
@@ -391,26 +454,34 @@ def main() -> int:
         d_rank = [abs(a - b) for a, b in both if a != b]
         top_p = {c for c, r in ranked.items() if wins[c][6] is not None and wins[c][6] <= 100}
         top_m = {c for c, r in ranked.items() if r.rank_v2 is not None and r.rank_v2 <= 100}
-        L += [f"El build tiene las columnas de ranking-v2 escritas en {persisted:,} filas de `winners_v2`. Frente al "
-              f"cálculo de este informe (listados de este momento): `is_deliverable` difiere en {d_deliv:,} "
+        n_persisted_deliv = sum(1 for v in wins.values() if v[7])
+        same = choice.registered.get(gate)
+        L += [f"El build tiene las columnas de ranking escritas en {persisted:,} filas de `winners_v2` ({registered}); "
+              f"entregables persistidos: **{n_persisted_deliv:,}**; recalculados aquí con `{gate}`: "
+              f"**{sum(1 for r in ranked.values() if r.is_deliverable):,}**"
+              f"{'' if same else f' (ojo: el build no registra `{gate}`, la comparación mezcla dos compuertas)'}. "
+              f"Frente al cálculo de este informe (listados de este momento): `is_deliverable` difiere en {d_deliv:,} "
               f"candidatos; `rank_v2` difiere en {len(d_rank):,} de {len(both):,} entregables en ambos"
               f"{f' (máx. |Δ| = {max(d_rank):,}; un cambio arriba desplaza a todos los de abajo)' if d_rank else ''}; "
               f"el top-100 persistido y el recalculado comparten {len(top_p & top_m)} de 100. El loader y los hashes "
               "cambian `products` / `image_hashes` mientras tanto (H-265).", ""]
     else:
-        L += ["El build no tiene columnas de ranking-v2 escritas (`score_winners_v2 --ranking ranking-v2`).", ""]
+        L += ["El build no tiene columnas de ranking escritas (`score_winners_v2 --ranking ranking-v2m`).", ""]
     if args.all_builds:
         builds = [b for (b,) in _rows("SELECT DISTINCT build_version FROM winners_v2 WHERE is_candidate ORDER BY 1")]
         L += ["## 9. Todos los builds con candidatos", "",
-              "La misma compuerta sobre cada build (listados de hoy).", ""]
-        L += table(["build", "candidatos", "entregables", "top-50 v1 que pasan"] + list(rk.GATE_REASONS),
-                   [build_summary(b) for b in builds])
+              ("La misma compuerta sobre cada build (listados de hoy)." if args.ranking else
+               "Cada build con la compuerta que registra (`ranking-v2` si no registra ninguna); listados de hoy."),
+              ""]
+        L += table(["build", "ranking", "candidatos", "entregables", "top-50 v1 que pasan"] + list(rk.GATE_REASONS),
+                   [build_summary(b, args.ranking) for b in builds])
     L += [f"_Tiempo: {time.perf_counter() - t0:.1f} s._", ""]
     text = "\n".join(L)
     if args.out:
         Path(args.out).parent.mkdir(parents=True, exist_ok=True)
         Path(args.out).write_text(text, encoding="utf-8")
-        print(f"escrito {args.out}")
+        print(f"escrito {args.out} (ranking {gate}; entregables "
+              f"{sum(1 for r in ranked.values() if r.is_deliverable):,})")
     else:
         print(text)
     return 0

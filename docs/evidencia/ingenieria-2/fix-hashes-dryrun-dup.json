@@ -1,0 +1,19 @@
+{
+  "scope": "dup",
+  "mode": "dry-run",
+  "limit": null,
+  "affected": {
+    "rows": 9315,
+    "products": 4626,
+    "urls": 4626,
+    "by_criterion": {
+      "dup": 9315
+    },
+    "main_position_rows": 4626
+  },
+  "processed": {
+    "rows": 0,
+    "note": "dry-run sin --limit: no descarga"
+  },
+  "seconds": 1.3
+}

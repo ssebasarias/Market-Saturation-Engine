@@ -3,6 +3,14 @@
     py scripts/export_review_pairs.py --batch-id b01 --queues winners,random,gray --per-queue 100
     py scripts/export_review_pairs.py --batch-id smoke --per-queue 3            # prueba rápida
     py scripts/export_review_pairs.py --batch-id b04 --queues verif --build cv2.5 --top 100   # cabeza (D-282)
+    py scripts/export_review_pairs.py --batch-id b06 --build cv2.7 --per-queue 100 \
+        --queues rule:PRICE_GAP,rule:VISUAL_TITLE,rule:LOW_SIGNAL --rule-visual-min 0.68 --rule-title-min 0.85
+
+Colas ``rule:<MOTIVO>`` (``views/v2/rule_queue``, D-314): muestra aleatoria con semilla (``--seed``, defecto ``d314``)
+de los pares que esa regla de bandas decidió en el build (``pair_decisions.reason``), un estrato por regla, con su
+población en el manifiesto. ``LOW_SIGNAL`` admite ``--rule-visual-min`` y ``--rule-title-min`` (MiniLM);
+``PRICE_GAP`` toma solo la misma foto (``--rule-price-gap-visual-min`` 0.93 o ``--rule-price-gap-phash-max`` 2,
+D-283 / D-330). ``origin`` = ``rule:<motivo>`` en minúsculas.
 
 Cola ``verif`` (``views/v2/verif_queue``): para los ``--top`` entregables por ``rank_v2``, sus pares pendientes con otra
 identidad en cualquier banda (``verif:top``; los REJECT solo con visual o título ≥ ``--verif-strong-cos``) y hasta
@@ -50,6 +58,7 @@ from django.conf import settings  # noqa: E402
 from saturation_engine.services import claude_labels as cl  # noqa: E402
 from saturation_engine.services import labels_common as lc  # noqa: E402
 from saturation_engine.views.v2.common import OptionalTables, latest_build  # noqa: E402
+from saturation_engine.views.v2 import rule_queue as rq  # noqa: E402
 from saturation_engine.views.v2.review import DEFAULT_BAND, STRATEGIES, enrich_pairs, queue_pairs  # noqa: E402
 from saturation_engine.views.v2.verif_queue import TEXT_MODELS, VerifOptions  # noqa: E402
 
@@ -60,7 +69,8 @@ DEFAULT_CACHE = ROOT / "raw_data" / "label_cache"
 def parse_args(argv=None) -> argparse.Namespace:
     ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     ap.add_argument("--build", help="build de clústeres (por defecto el publicado en build_registry)")
-    ap.add_argument("--queues", default="winners,random,gray", help="colas en orden: winners,random,gray")
+    ap.add_argument("--queues", default="winners,random,gray",
+                    help="colas en orden: winners,random,gray,verif o rule:<MOTIVO> (p. ej. rule:VISUAL_HIGH)")
     ap.add_argument("--per-queue", type=int, default=50, help="pares por cola (defecto 50)")
     ap.add_argument("--out-dir", type=Path, default=DEFAULT_OUT, help=f"carpeta de lotes (defecto {DEFAULT_OUT})")
     ap.add_argument("--batch-id", required=True, help="nombre del lote: [A-Za-z0-9_.-]")
@@ -73,7 +83,14 @@ def parse_args(argv=None) -> argparse.Namespace:
                     help="cola winners: incluir pares con veredicto del juez de confianza >= 0.8 (como la UI)")
     ap.add_argument("--vmin", type=float, default=DEFAULT_BAND[0], help="cola gray: visual_cos mínimo")
     ap.add_argument("--vmax", type=float, default=DEFAULT_BAND[1], help="cola gray: visual_cos máximo (excluido)")
-    ap.add_argument("--seed", type=int, default=None, help="semilla de la cola random (repetible con los mismos datos)")
+    ap.add_argument("--seed", type=int, default=None,
+                    help="semilla de las colas random y rule:* (repetible con los mismos datos; rule: defecto d314)")
+    ap.add_argument("--rule-visual-min", type=float, default=None, help="rule:LOW_SIGNAL: visual_cos mínimo")
+    ap.add_argument("--rule-title-min", type=float, default=None, help="rule:LOW_SIGNAL: title_cos_minilm mínimo")
+    ap.add_argument("--rule-price-gap-visual-min", type=float, default=rq.RuleOptions.price_gap_visual_min,
+                    help="rule:PRICE_GAP: misma foto si visual_cos ≥ esto (defecto 0.93) ...")
+    ap.add_argument("--rule-price-gap-phash-max", type=int, default=rq.RuleOptions.price_gap_phash_max,
+                    help="... o si phash_min_hamming ≤ esto (defecto 2)")
     ap.add_argument("--threads", type=int, default=cl.MAX_THREADS, help="hilos de descarga (máximo 4)")
     ap.add_argument("--no-images", action="store_true", help="no descargar fotos (image_paths vacío)")
     d = VerifOptions()
@@ -95,10 +112,23 @@ def parse_args(argv=None) -> argparse.Namespace:
     if not args.batch_id or any(c not in "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789_.-"
                                 for c in args.batch_id):
         ap.error("--batch-id solo admite letras, dígitos, '_', '.' y '-'")
-    args.queue_list = [q.strip().lower() for q in args.queues.split(",") if q.strip()]
-    bad = [q for q in args.queue_list if q not in STRATEGIES]
+    args.queue_list = []
+    for q in (q.strip() for q in args.queues.split(",") if q.strip()):
+        try:
+            args.queue_list.append(rq.normalize(q) if rq.is_rule_queue(q) else q.lower())
+        except ValueError as exc:
+            ap.error(str(exc))
+    bad = [q for q in args.queue_list if q not in STRATEGIES and not rq.is_rule_queue(q)]
     if bad or not args.queue_list:
-        ap.error(f"colas desconocidas {bad}; use {list(STRATEGIES)}")
+        ap.error(f"colas desconocidas {bad}; use {list(STRATEGIES)} o rule:<MOTIVO>")
+    args.rule = rq.RuleOptions(seed=str(args.seed) if args.seed is not None else rq.RuleOptions.seed,
+                               low_signal_visual_min=args.rule_visual_min, low_signal_title_min=args.rule_title_min,
+                               price_gap_visual_min=args.rule_price_gap_visual_min,
+                               price_gap_phash_max=args.rule_price_gap_phash_max)
+    try:
+        args.rule.validate()
+    except ValueError as exc:
+        ap.error(f"colas rule: {exc}")
     if not 1 <= args.per_queue <= 2000:
         ap.error("--per-queue debe estar entre 1 y 2000")
     if not 64 <= args.image_max <= 2048:
@@ -151,10 +181,12 @@ def main(argv=None) -> int:
         n_want = args.verif.total if q == "verif" else args.per_queue
         res = queue_pairs(ot, q, build, n_want, skip, band=(args.vmin, args.vmax),
                           include_judged=args.include_judged, label_sources=args.excluded, seed=args.seed,
-                          verif=args.verif, progress=say)
+                          verif=args.verif, progress=say, rule=args.rule)
         pairs = enrich_pairs(ot, res["raw"], build)[:n_want]
         queue_info[q] = {"source": res["source"], "fallback": res["fallback"], "note": res["note"],
                          "winners": res["winners"], "n": len(pairs), "requested": n_want}
+        if res.get("rule") is not None:
+            queue_info[q]["rule"] = res["rule"]
         if res.get("verif") is not None:
             queue_info[q]["verif"] = res["verif"]
             if len(pairs) < len(res["raw"]):

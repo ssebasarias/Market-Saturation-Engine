@@ -1,112 +1,88 @@
-# HANDOFF · 2026-09-25 22:15 (hora local, UTC−5)
+# HANDOFF · 2026-09-26 08:10 (hora local, UTC−5)
 
-**Escrito por:** agente-skills (sesión Claude, rama `docs/claude-skills` sobre `desarrollo@b8d7d02`), primera versión.
-**Se sobreescribe** en cada cierre; a partir de ahora lo mantiene el orquestador (D-272, propuesta). Cifras y porqués:
-[`docs/bitacora/`](../docs/bitacora/README.md) (sobre todo [`estado-actual.md`](../docs/bitacora/estado-actual.md),
-reescrito a las 22:05, y el plan de la noche D-186) y [`docs/evidencia/`](../docs/evidencia/). Empiece por la skill
-[`mse-contexto`](skills/mse-contexto/SKILL.md).
+**Escrito por:** agente-ingenieria-2 (rama `fix/ingenieria-2`), por encargo del orquestador, con la foto de
+[`estado-actual.md`](../docs/bitacora/estado-actual.md) de las **06:45** (versión de `desarrollo@90956a7`, con las cifras
+exactas de la revisión de las 06:51) y los procesos observados hacia las 08:00. **Se sobreescribe** en cada cierre; lo mantiene
+el orquestador (D-272). Cifras y porqués: [`docs/bitacora/`](../docs/bitacora/README.md) y
+[`docs/evidencia/`](../docs/evidencia/). Empiece por la skill [`mse-contexto`](skills/mse-contexto/SKILL.md).
 
 ## 1. En una frase
 
-`cv2.5` está publicado (51,298 candidatos, 24,791 entregables, foto del catálogo con corte a las 15:00 y juez solo
-caché); la pasada `deep` del catálogo termina hacia las 23:05 y la segunda noche autónoma (D-186) sigue con
-vectorizador por ventanas, juez sobre la cola GRAY, etiquetas `b04+`, `ps3` y un build de la mañana hacia las 05:30.
+`cv2.7` está publicado y es el entregable (49,802 candidatos, 22,710 entregables, π 0.69, `bands-v3`, `ranking-v2m`, juez en
+vivo, repuntuado con las 1,554 etiquetas CLAUDE); la lista del tester está en `docs/evidencia/tester/cv2.7/`; corren la
+segunda pasada `deep` (fin ≈ 17:00), el loader y el vectorizador; lo siguiente es vectorizar lo nuevo y construir `cv2.8`
+con π ≈ 0.86 cuando termine la pasada.
 
-## 2. Procesos vivos (observados entre las 21:50 y las 22:18)
-
-Foto completa (procesos, memoria, GPU, estado de la pasada, git) en
-[`docs/evidencia/claude-skills/entorno-2217.txt`](../docs/evidencia/claude-skills/entorno-2217.txt).
+## 2. Procesos vivos (observados hacia las 08:00)
 
 | Proceso | PID | Desde | Log | Estado | Detener sin perder trabajo | Reanudar |
 |---|---|---|---|---|---|---|
-| Pasada `deep` del scraper (venv de DropTools, `DropTools-wt-scraper/backend`) | 14368 (lanzador 30468) | 13:53 | `raw_data/logs/scraper-deep-full-20260925-135301-resume.log` | 22:17: página 4,445 de ≈ 4,688, `start` 266,640, 106,483 únicos en esta corrida, 0×429, ETA ≈ 45 min (≈ 23:05); `state.json` `en_curso` | Ctrl-C / SIGTERM (`interrumpido`); un kill tampoco pierde lo publicado | [`mse-scraper-dropi` §3](skills/mse-scraper-dropi/SKILL.md) (comando exacto; reanuda desde `start`) |
-| Loader daemon | — (era 38888, lanzado 21:47) | — | `raw_data/logs/loader-daemon-20260925.log` | **no está vivo a las 22:17**: último ciclo a las 22:02:26, ninguno después; 11 `raw_data/*.jsonl` en cola. Causa no investigada (¿detenido por el orquestador o caído?) | — | [`mse-scraper-dropi` §8](skills/mse-scraper-dropi/SKILL.md): relanzarlo es seguro (procesa la cola) |
-| Bucle del vectorizador (bash, espera RAM física > 2.5 GB y corre ventanas de 90 min) | 64652 | 21:47 | `raw_data/logs/vectorizer-night.log` (aún no creado a las 22:18: sigue esperando RAM) | último vectorizador real: 19:36 (`vectorizer-20260925.log`); 17,071 productos con fotos sin `fp16` a las 21:55 | matar el bucle; el vectorizador reanuda solo | [`mse-refresco` §1](skills/mse-refresco/SKILL.md) (bucle exacto) |
-| CV de `ps3` (agente-ps3) | 20432 | 22:15 | `raw_data/ps3_cv/run-cv.log` | 4.3 GB privados a las 22:17 | lo decide su agente | — |
-| Benchmark kNN sintético (agente-ingenieria) | 14932 | 22:17 | `docs/evidencia/ingenieria-refresco-2/` | 3.5 GB privados a las 22:17 | lo decide su agente | — |
-| Cobertura de la auditoría 2 (agente-arquitectura) | 59708 | 22:16 | — | 1.1 GB | lo decide su agente | — |
-| Ollama | 16560 | 24/09 | — | servidor arriba, **sin modelos cargados** (`/api/ps` vacío); GPU 1.4 GB de 8 GB en uso | — | — |
-| MCP de Playwright (Edge) | 32976 | 07:25 | — | navegador de la sesión; la sesión de Dropi de las 08:19 puede haber caducado | — | re-login solo con autorización del día |
+| Segunda pasada `deep` del scraper (venv de DropTools) | 91508 (lanzador 90304) | 06:40 | `raw_data/logs/scraper-deep-pass2-*resume.log` | reanudada desde la página ≈ 822; 805 MB privados; un bucle bash del orquestador (desde 07:41) vigila «Pasada abortada / orden_inestable / Resumen deep» | Ctrl-C / SIGTERM (`interrumpido`, reanuda desde `start`) | [`mse-scraper-dropi` §3](skills/mse-scraper-dropi/SKILL.md) |
+| Loader daemon | 69340 | 25/09 22:20 | `raw_data/logs/loader-daemon-*.log` | activo, 626 MB | matarlo; procesa la cola al volver | [`mse-scraper-dropi` §8](skills/mse-scraper-dropi/SKILL.md) |
+| Vectorizador en bucle (`--max-cycles 600`, venv de DropTools) | 92692 (lanzador 91220; bucle bash desde 06:40) | 06:40 | `raw_data/logs/vectorizer-night.log` | 7.0 GB privados; vectoriza lo cargado después del corte de `cv2.7` | matar el bucle; reanuda solo | [`mse-refresco` §1](skills/mse-refresco/SKILL.md) (bucle exacto) |
+| Ollama | 16560 | 24/09 | — | servidor arriba; sin juez cargado (el de `cv2.7` se descargó a las 04:53, D-341) | — | — |
+| MCP de Playwright (Edge) | — | 25/09 | — | sesión de Dropi en `/dashboard/search` (para sondas) | — | re-login solo con autorización del día |
 
-Máquina: RAM física libre 0.36–1.05 GB y memoria comprometida libre 9.9–17 GB (21:57–22:17); disco C: **15 GB
-libres**. Con la RAM así, el bucle del vectorizador no arranca (regla de D-186) y los pasos pesados paginan (H-274,
-H-279).
-
-Agentes de la noche (no sobreviven a la sesión; su estado está en su rama):
-
-| Agente | Rama / worktree | Qué |
-|---|---|---|
-| agente-investigacion | checkout principal (solo `docs/research/05-*`) | revisión bibliográfica 05 (ya hay `05-revision-bibliografica-2026-09-25.md` y `05-anexo-mediciones-2026-09-25.md`) |
-| agente-arquitectura | `docs/auditoria-pipeline-2` en `../mse-wt-arq` (`110cd18`) | auditoría 2 con `cv2.5`, pasos que faltan |
-| agente-ingenieria | `fix/refresco-2` en `../mse-wt-ing` (`0d0d859`) | enriquecimiento dentro de los pares (D-246), informes con el scorer del build (H-278), fuga del vectorizador (H-218) |
-| agente-ps3 | `desarrollo` (modelos y evidencia) | scorer `ps3` con 900 etiquetas, `psb-v3` |
-| revisor-bitacora | notas en `docs/evidencia/revisiones-bitacora/` | revisión de las 22:00 → D-187 |
-| agente-skills | `docs/claude-skills` en `../mse-wt-skills` | esta carpeta `.claude/` |
+Máquina (08:00): RAM disponible ≈ 0.5 GB, memoria comprometida libre ≈ 7 GB; la VM de WSL retiene ≈ 12 GB (H-219). **Disco C:
+9.4 GB libres** (< 10 GB: no construir otro build sin liberar espacio, D-187 (4); la BD pesaba 19 GB).
 
 ## 3. Datos y builds
 
-- Publicado **`cv2.5`** (21:43, D-244). `ready`: `cv2.4-lab`, `cv2.4-lab-v1` (laboratorio, no publicar), `cv2.3`, `cv2.2`,
-  `cv2.1`, `cv2.1-nj`; `demo` (`publish_build --list`, 21:53).
-- `mse_dev` a las 21:55 (`foto-bd.sql`): 160,992 productos, 7,274 cuentas de proveedor, 137,941 embeddings
-  `fp16`, 199,251 imágenes y 177,080 hashes, 135,489 títulos embebidos, 8,133,187 pares `rv2.1` (19:47), `pair_scores`
-  `ps2` 7,587,298 (21:02) y `ps1` 701,545 (**obsoleto**, de los pares de la noche: H-272), 18,974 fichas de concepto.
-- Etiquetas: **900 CLAUDE**, **0 HUMAN** (22:15). Juicios del juez en caché: 848 (último 02:32).
-- Modelos del scorer en disco: solo `models/pair_scorer/ps2` (H-304).
+- Publicado **`cv2.7`** (05:59, D-340/D-362; repuntuado 06:39 con `b05`): universo 167,740 vendibles con corte 23:45 del 25;
+  `rv2.2` 11.2 M pares; `ps2`/`psb-v2`; `bands-v3`; `sg-v1`; juez en vivo 346 pares; `ranking-v2m`, π 0.6897, `q` +1.73.
+  116,310 clústeres PRODUCT (76.5 % de un listado), **49,802 candidatos, 22,710 entregables**, 0 candidatos de 2
+  identidades. `cv2.5` queda `ready`. Evidencia: `docs/evidencia/2026-09-26-refresco-cv2.7.md`, `manana/winners-cv2.7-b05.json`.
+- `mse_dev` ≈ 205,000 productos (06:40); catálogo estimado 243,200 ± 1,500 (captura–recaptura).
+- Etiquetas: **1,554 CLAUDE** (b01–b05), **0 HUMAN**. Del top-100 de `cv2.7`, 1 perdió la unicidad por `b05`.
+- `image_hashes`: 4,626 productos con la misma URL y pHash distintos (07:10); 250 corregidos a las 07:13 por
+  `scripts/fix_image_hashes_alignment.py --apply --limit 500` (rama `fix/ingenieria-2`, H-380); el resto espera al
+  orquestador.
 
-## 4. Ramas y worktrees (22:13)
+## 4. Ramas y worktrees (08:05)
 
 | Rama | Worktree | Dueño | Estado |
 |---|---|---|---|
-| `docs/auditoria-pipeline-2` | `../mse-wt-arq` | agente-arquitectura | en curso, sin fusionar |
-| `fix/refresco-2` | `../mse-wt-ing` | agente-ingenieria | en curso, sin fusionar |
-| `docs/claude-skills` | `../mse-wt-skills` | agente-skills | lista para fusionar (commit final en el informe del agente) |
+| `fix/ingenieria-2` | `../mse-wt-ing2` | agente-ingenieria-2 | `ranking_report --ranking` (H-375), identidades por muestra (H-373), `fix_image_hashes_alignment.py` (H-365), colas `rule:*` (D-314), lote `b06` (D-283), skills; sin fusionar; no incluye los 2 commits de bitácora de `desarrollo` posteriores a `83bf3a5` (el README choca: gana `desarrollo` y se añade la fila del agente) |
 
-Checkout principal (`desarrollo@b8d7d02`): 4 archivos con cambios sin commit a las 22:13 (del orquestador; no
-tocarlos). DropTools: `feat/scraper-catalog-deep` (`9ff5796b`) sin fusionar en DropTools. `main` intacto; nada
-subido a `origin`.
+Checkout principal: `desarrollo@90956a7`; `main` intacto; nada subido a `origin`.
 
 ## 5. A medias (y cómo seguir)
 
-1. **Pasada `deep`:** al terminar (`status: completo`), medir la cobertura en la BD
-   ([`mse-scraper-dropi` §7](skills/mse-scraper-dropi/SKILL.md)) y lanzar la **segunda pasada desde 0** (D-186 (1), §6
-   de la skill). Ojo con las sondas: `SCRAPER_DEEP_START` reemplaza el estado (H-302).
-2. **Vectorizador:** ventanas ≤ 90 min cuando haya RAM; «No hay pendientes» no significa 0 en SQL (H-303).
-3. **Juez:** benchmark de modelos y prompts sobre las 900 etiquetas y juez en vivo sobre la cola GRAY de candidatos
-   (D-186 (2)); **no verificado hoy** en esta cadena (`cv2.5` fue solo caché).
-4. **Etiquetas:** lote `b04` sobre `cv2.5` ([`mse-etiquetado`](skills/mse-etiquetado/SKILL.md)); `ps3` del agente-ps3.
-5. **Build de la mañana (≈ 05:30, D-186 (2)):** [`mse-refresco`](skills/mse-refresco/SKILL.md) con corte nuevo, `ps3`
-   si se adopta y lo que se fusione de `fix/refresco-2`; disco ≥ 10 GB antes (D-187 (4)).
-6. **Informe de la mañana:** `docs/bitacora/informe-dia-2026-09-25.md` + página HTML; se entrega solo a petición del
-   dueño (D-186 (6)).
-7. **Evidencia del agente-scraper-profundo** (H-300): `docs/evidencia/2026-09-25-scraper-deep.md` y H-230…H-239 no
-   existen aunque el README de la bitácora los enlaza; escribirla con los logs `scraper-deep-smoke-*` y la cronología
-   08:19, o corregir el enlace.
+1. **Segunda pasada `deep`** (≈ 17:00): al terminar, vectorizar lo nuevo con `--prefer-created-before T` y construir
+   `cv2.8` con π ≈ 0.86 ([`mse-refresco`](skills/mse-refresco/SKILL.md), flags vigentes en su tabla).
+2. **Lote `b06`** (D-283 + D-314): exportado por el agente-ingenieria-2 en
+   `docs/evidencia/etiquetas-claude/batches/b06/` (100 `rule:PRICE_GAP` con la misma foto, 100 `rule:VISUAL_TITLE`,
+   100 `rule:LOW_SIGNAL` con visual ≥ 0.68 y título ≥ 0.85), **sin anotar**. Anotarlo con
+   [`mse-etiquetado`](skills/mse-etiquetado/SKILL.md) §2–§4 y medir el rescate de `PRICE_GAP` (≥ 30 % SAME/VARIANT).
+3. **Hashes desalineados**: `py scripts/fix_image_hashes_alignment.py --apply` (resto de `dup`, ≈ 8,800 filas, ≈ 8 min);
+   `--scope gallery` solo corrige ≈ 3 % de sus filas. Las filas huérfanas de `product_images` y el loader que no las
+   borra siguen pendientes (H-380, D-350 propuesta).
+4. **GPU libre:** E3 (juez con logprobs y doble orden) y E4 (reranker) sobre las 1,554 etiquetas; después, juez con
+   presupuesto sobre candidatos.
+5. **Tester:** entregar `tester/cv2.7/ganadores.md` cuando el dueño lo pida y recoger su veredicto («Revisión de pares»
+   mide el acuerdo humano–Claude, D-194).
 
 ## 6. Pendientes del dueño
 
-| # | Qué | Por qué es suyo | Referencia |
-|---|---|---|---|
-| 1 | `UPDATE product_images SET url = replace(url, 'https://cdn.example.com/', 'https://d39ru7awumhhs2.cloudfront.net/') WHERE url LIKE 'https://cdn.example.com/%';` — opcional: los lectores ya resuelven el dominio; quedaban 18,782 filas (21:58), todas de productos cargados antes del arreglo, y bajan con la pasada | el clasificador denegó el `UPDATE` masivo (10:08) | D-184, H-216, H-305 |
-| 2 | Reglas de permiso, si quiere autorizar lo que el clasificador denegó: orden estable (`order_by`) y ritmo más rápido en el modo `deep` (09:05); `UPDATE` masivo (10:08); que un agente detenga un proceso de otro (12:24); exportar el estado de sesión del navegador (memoria de sesión). No se reintentó nada; cómo interactúa una regla con el clasificador **no está verificado** | decisión de permisos | cronología 09:05, 10:08, 12:25 |
-| 3 | Etiquetar en «Revisión de pares» (≥ 50 pares, primero de la cola `random` ya etiquetados por Claude) para medir HUMAN–CLAUDE | la retirada de CLAUDE depende de ello | D-194 |
-| 4 | Disco: 15 GB libres; un build a 240k necesita ≈ 8 GB más; mover la BD o borrar builds viejos | datos del dueño | H-279, D-187 (4) |
-| 5 | `torch` con CUDA en el `py` global (hoy el vectorizador depende del venv de DropTools) | cambia el entorno de todos los procesos | D-242 |
-| 6 | Autorización del login de Dropi por el MCP para la sesión siguiente (es por día; con captura como prueba) | autorización personal | memoria de sesión, D-003 |
-| 7 | Revisar la lista del tester `docs/evidencia/tester/cv2.5/` (réplicas de marca y adultos sin marcar) | criterio de negocio | H-264 |
-| 8 | Push de `desarrollo` y cualquier cosa hacia `main` | solo el dueño | D-001 |
+| # | Qué | Referencia |
+|---|---|---|
+| 1 | `UPDATE product_images …` del dominio de relleno (opcional; los lectores ya lo resuelven) y, nuevo, **borrar las filas huérfanas de `product_images`** (posiciones que ya no están en la galería: 44,239 filas de 14,296 productos a las 07:05) | D-184, H-380 |
+| 2 | `.wslconfig` con memoria acotada y reclamo automático | H-219 |
+| 3 | Disco: 9.4 GB libres | H-279 |
+| 4 | Permisos del scraper (orden estable / por proveedor / ritmo) | cronología 09:05 del 25 |
+| 5 | Significado del «inventario privado» | D-313 |
+| 6 | Etiquetar en «Revisión de pares» (≥ 50 pares) | D-194 |
+| 7 | Push de `desarrollo` y cualquier cosa hacia `main` | D-001 |
 
 ## 7. Primeros pasos de la sesión siguiente
 
-1. Skill `mse-contexto` §1 y §2 de [`mse-handoff`](skills/mse-handoff/SKILL.md): comparar esta foto con la realidad
-   (procesos, `state.json`, `publish_build --list`, cronología desde las 22:15).
-2. Si el loader no está vivo, relanzarlo (hay `jsonl` en cola desde las 22:02). Si la pasada terminó: cobertura en la
-   BD y segunda pasada. Si abortó: reanudar.
-3. Leer las ramas nuevas fusionadas durante la noche (sobre todo `fix/refresco-2`) y actualizar las skills
-   `mse-refresco` y `mse-calibracion` si cambiaron flags.
-4. `py .claude/skills/mse-bitacora/scripts/bitacora_lint.py` tras las fusiones de la noche.
+1. Skill `mse-contexto` §1 y comparar esta foto con la realidad (procesos, `state.json` de la pasada,
+   `publish_build --list`, cronología desde las 06:45).
+2. Si la pasada terminó: cobertura y corte T para `cv2.8`; si abortó: reanudar.
+3. Fusionar o descartar `fix/ingenieria-2` (tests de la rama en su evidencia) y actualizar las skills si cambian flags.
+4. `py .claude/skills/mse-bitacora/scripts/bitacora_lint.py` tras las fusiones.
 
 ## 8. No verificado al escribir este traspaso
 
-- Por qué desapareció el loader entre las 22:02 y las 22:17 (su log no muestra error).
-- Que el agente-ps3 y el agente-ingenieria sigan vivos: sus ramas y archivos existen; su estado interno no se consultó.
-- La UI (`runserver` + Vite) no estaba levantada; no se comprobó.
+- El avance exacto de la segunda pasada (página actual) y del vectorizador (pendientes): no se leyeron sus logs.
+- La UI (`runserver` + Vite) no se comprobó.
