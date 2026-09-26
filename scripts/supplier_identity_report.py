@@ -63,7 +63,8 @@ from saturation_engine.services import build_scorer  # noqa: E402
 from saturation_engine.services import supplier_identity as si  # noqa: E402
 from saturation_engine.services.saturation_metrics import ELIGIBLE_LISTING_KINDS  # noqa: E402
 from saturation_engine.services.winners_v2 import config as wconfig  # noqa: E402
-from saturation_engine.services.winners_v2.pair_scores import attach_pair_scores  # noqa: E402
+from saturation_engine.services.pair_scorer import provenance  # noqa: E402
+from saturation_engine.services.winners_v2.pair_scores import attach_pair_scores, load_pair_scores  # noqa: E402
 from saturation_engine.services.winners_v2.scoring import load_build, score_build  # noqa: E402
 
 SAMPLE_SEED = 20260926
@@ -125,8 +126,23 @@ def score(build: str, identity: str, say, cfg: dict | None = None, cluster_ids=N
     t0 = time.perf_counter()
     data = load_build(build, cfg=cfg, supplier_identity=identity, progress=say, cluster_ids=cluster_ids,
                       row_cache=row_cache)
-    ps_info = attach_pair_scores(data, cfg, only_evidence_pairs=cluster_ids is not None)
+    if cluster_ids is not None and row_cache is not None and cfg.get("use_pair_scores"):
+        # the p_same of the sample's pairs are read once: both loads have the same evidence pairs (H-381)
+        if "pair_scores" not in row_cache:
+            wanted = [(p.member_pid, p.other_pid) for cl in data.clusters for p in cl.pairs]
+            row_cache["pair_scores"] = load_pair_scores(cfg["pair_scores_version"],
+                                                        cfg.get("pair_scores_features_version"), wanted)
+        arr, linfo = row_cache["pair_scores"]
+        ps_info = attach_pair_scores(data, cfg, scores=arr)
+        ps_info.update({k: v for k, v in linfo.items() if k not in ("available", "n_rows_other_features")})
+        warn = provenance.warning_text(linfo, cfg.get("pair_scores_version"))
+        if warn:
+            ps_info["provenance_warning"] = warn
+    else:
+        ps_info = attach_pair_scores(data, cfg, only_evidence_pairs=cluster_ids is not None)
+    say(f"pair_scores: {ps_info.get('n_with_score', 0):,} pares con p_same")
     res = score_build(data, cfg)
+    say(f"puntuación {identity}: {len(res.rows):,} clústeres")
     return res, round(time.perf_counter() - t0, 1), ps_info
 
 
