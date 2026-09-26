@@ -1550,3 +1550,7 @@ Tamaño máximo de clúster según el método (T12):
 - Consecuencia: el `UPDATE` de D-184 sigue siendo opcional (los lectores resuelven el relleno) y cada vez afecta a menos
   filas.
 - Evidencia: [foto-bd-2155.txt](../evidencia/claude-skills/foto-bd-2155.txt).
+
+## H-230 · 2026-09-25 · Tamaño y comportamiento del catálogo de Dropi según el modo `deep` (referencia que faltaba, H-300)
+- Sondeo del agente-scraper-profundo: primer offset vacío ≈ 281,280 → ≈ 239,000 productos; captura–recaptura entre pasadas (H-280): ≈ 243,000 productos y ≈ 7,180 cuentas de proveedor. Dropi devuelve `count: null` en `v4/index` con o sin `no_count`.
+- Una pasada por offset con esperas de 2–4 s tarda ≈ 14 h de reloj (hoy: 08:23 → ≈ 23:10 con una interrupción) y no da ningún 429 (≈ 12 peticiones/min frente a un límite de 50 por ventana). Evidencia completa: `docs/evidencia/2026-09-25-scraper-deep.md`.
