@@ -1,0 +1,51 @@
+pair_id,pid_a,pid_b,label,confidence,reason
+340531-1918931,340531,1918931,DIFFERENT,media,A Geemy GM-566 azul; B GM-595 dorado; mismo concepto 3 en 1 pero carcasa y cabezal distintos
+90844-2030410,90844,2030410,DIFFERENT,media,mismo estilo de jogger liso pero A es de niño talla 14 y B de dama; otro usuario
+730872-2206549,730872,2206549,SAME,alta,misma báscula de vidrio negro con panel Instructions impreso; electrodos y app iguales
+1048144-2265131,1048144,2265131,SAME,media,mismo perfume Paris Hilton mujer; frasco con ondas y caja iguales; A declara réplica 3A
+1360818-1972210,1360818,1972210,DIFFERENT,media,A patinetas con estampado grafiti; B scooter con figura de animal en la base; otro diseño
+870734-1233963,870734,1233963,DIFFERENT,alta,kit de pastelería de 66 piezas frente a uno de 137 piezas; contenidos distintos
+713459-1227884,713459,1227884,DIFFERENT,alta,A reloj redondo; B reloj cuadrado tipo rugged DK66; otro modelo
+2064739-2082580,2064739,2082580,DIFFERENT,alta,A monitor de bebé con pantalla separada; B cámara con pantalla integrada en el cuerpo
+1932154-2277480,1932154,2277480,DIFFERENT,alta,A lámpara solar COB de un cuerpo; B lámpara de 3 cabezas con panel aparte
+2131035-2240472,2131035,2240472,DIFFERENT,alta,A perchero metálico abierto; B closet de tela cerrado de 4 cuerpos
+1887014-2159675,1887014,2159675,DIFFERENT,alta,A ventilador de escritorio con aro LED RGB; B ventilador de mano con tanque humidificador
+284630-1892518,284630,1892518,DIFFERENT,alta,A afeitadora 3 en 1 azul para persona; B máquina peluquera de un cabezal para mascotas
+918267-2186023,918267,2186023,DIFFERENT,media,A cubo cargador blanco tipo Apple sin cable; B cargador tipo Samsung con cable tipo C
+2139306-2259156,2139306,2259156,DIFFERENT,alta,A ventilador de mesa recargable; B calentador de ambiente 1500 W con control
+1829005-1876256,1829005,1876256,DIFFERENT,media,A candado de disco con carcasa lisa y etiqueta grande; B carcasa texturizada y forma distinta
+333210-1987581,333210,1987581,SAME,media,mismas gafas de sol Bluetooth con auricular colgante y botones en la patilla
+1240723-2207970,1240723,2207970,DIFFERENT,alta,A muñequera de compresión; B codera; otra parte del cuerpo
+1773429-1942772,1773429,1942772,SAME,alta,misma minicámara WiFi X5 cilíndrica negra con soporte
+198042-1761128,198042,1761128,DIFFERENT,alta,A gancho plástico de 9 huecos x5; B percha metálica zigzag para pantalón x3
+1754804-2103145,1754804,2103145,DIFFERENT,alta,A botas altas estilo Jordan con correa; B tenis bajos Adidas de 3 rayas
+1827411-1862389,1827411,1862389,SAME,media,mismo frasco y etiqueta Ashwagandha 5500 mg 100 softgels; B añade KSM-66 en la etiqueta
+1478356-1938032,1478356,1938032,DIFFERENT,alta,A dron plegable tipo E58 con franjas amarillas; B dron con sensores y luz azul; otro modelo
+1976821-2051594,1976821,2051594,DIFFERENT,media,A set blanco de unos 12 utensilios; B set beige de 21 piezas con tazas medidoras y guante
+1977391-2118770,1977391,2118770,DIFFERENT,alta,A enterizo de tiras sin mangas; B enterizo manga larga con transparencias de malla
+1999475-2111860,1999475,2111860,DIFFERENT,alta,A bolsa plegable con ruedas pequeñas; B carro de mercado con marco de aluminio
+1935750-2255040,1935750,2255040,DIFFERENT,alta,A estuche negro con pantalla LED; B estuche gris metalizado; otros audífonos
+1642779-2211723,1642779,2211723,SAME,media,mismo tenis estilo Air Force 1 bajo; A ofrece blanco y negro; B blanco AAA a mayor precio
+1733162-1761371,1733162,1761371,DIFFERENT,alta,A pistola remachadora; B taladro inalámbrico; otra herramienta
+1634365-1972859,1634365,1972859,DIFFERENT,alta,combos distintos: A maleta+diadema+termo+T500; B canguro+T500+parlante
+447328-2235588,447328,2235588,DIFFERENT,alta,A zapatero plegable en X de 6 niveles; B organizador de cubos con puertas
+1874754-2083283,1874754,2083283,DIFFERENT,media,trío de perfumes distinto: A Asad+Club de Nuit+Valentino; B Asad+Santal 33+Valentino
+1740720-1933073,1740720,1933073,DIFFERENT,alta,VGR V-282 frente a VGR V-276; carcasa y diseño distintos
+421327-640751,421327,640751,DIFFERENT,media,mismo tipo de miniwaflera pero A hace waffles en forma de corazón y B redondos
+1166334-1936669,1166334,1936669,SAME,media,mismo descorchador eléctrico negro y misma caja Electric Wine Set
+1900403-2162575,1900403,2162575,DIFFERENT,alta,A caminador rosado de empuje con panel; B andador con asiento y panel de oso
+422640-1042040,422640,1042040,SAME,alta,mismo derma roller de 540 agujas y misma caja Derma roller system
+1077909-1689215,1077909,1689215,DIFFERENT,media,A Hello 3 Pro+ con caja hello; B S10; ambos clones de Apple Watch pero otra referencia
+207550-2159923,207550,2159923,DIFFERENT,alta,A short levantacola con broches; B faja camisilla tipo body; otra prenda
+1948486-1967052,1948486,1967052,DIFFERENT,media,A proyector con figura de astronauta sentado; B figura de alien de pie; otro molde y precio
+358172-2149652,358172,2149652,SAME,media,mismo esquinero telescópico de 4 bandejas blancas con toallero
+46390-539214,46390,539214,DIFFERENT,alta,A delineador de ojos negro de punta fina; B lápiz de cejas de 4 puntas
+962833-2163336,962833,2163336,DIFFERENT,media,A radiofrecuencia con cabezal de 4 nodos y base; B cabezal redondo con aro LED; otro modelo
+2133082-2238631,2133082,2238631,DIFFERENT,alta,fotos genéricas (iconos) en ambos lados; títulos inequívocos: conjunto de ropa frente a herbicida
+620971-1752901,620971,1752901,DIFFERENT,alta,A One Million de hombre (lingote); B Lady Million de mujer (diamante)
+363288-2263327,363288,2263327,SAME,media,mismo cepillo eléctrico blanco 5 en 1 recargable USB; B solo muestra la caja Magic Brush
+856460-1815377,856460,1815377,DIFFERENT,alta,A bolso viajero grande de mano; B bandolera pequeña cruzada
+1629422-1792197,1629422,1792197,DIFFERENT,alta,A botín con cremallera; B zapato de tacón cerrado J8050
+1475505-1591034,1475505,1591034,DIFFERENT,alta,A difusor grande con control remoto; B humidificador pequeño tipo vaso H2O
+907743-1908930,907743,1908930,SAME,alta,mismo entrenador de dedos negro de 13/17/21 LB con muñequera
+2127841-2241116,2127841,2241116,DIFFERENT,alta,A tenis retro beige con suela goma; B tenis deportivo tejido con franjas; otro modelo

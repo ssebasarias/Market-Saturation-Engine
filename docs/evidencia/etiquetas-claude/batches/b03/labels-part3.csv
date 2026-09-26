@@ -1,0 +1,51 @@
+pair_id,pid_a,pid_b,label,confidence,reason
+491342-1827919,491342,1827919,DIFFERENT,alta,dije de dragón calado con cordón vs dije de cabeza de tigre con cadena
+46503-111757,46503,111757,VARIANT,media,mismo árbol mágico de papel que cristaliza; cambia el diseño sakura rosado vs pino navideño
+111757-1064254,111757,1064254,VARIANT,media,mismo árbol mágico de papel que cristaliza; cambia el diseño pino navideño vs sakura rosado
+874864-874915,874864,874915,VARIANT,media,mismo frasco roll on x1 al mismo precio; cambia color/aroma rojo vs amarillo
+104324-2200052,104324,2200052,DIFFERENT,alta,tónico Karicia 5% con caja vs minoxidil 7% For Men de otra marca en pack x2
+2199972-2205172,2199972,2205172,DIFFERENT,alta,detox colon en polvo 700 g + gotas de obsequio vs jarabe colon cleanser 1000 ml de otra marca
+1482062-1902472,1482062,1902472,DIFFERENT,alta,gafa sin marco con patillas de madera x1 vs combo de dos gafas con patillas doradas de pantera
+1722665-1884946,1722665,1884946,DIFFERENT,media,mismo frasco Lions Mane; A trae sobre de magnesio y B es combo con serum +E
+882662-2099771,882662,2099771,SAME,alta,mismo dije hexagonal de ónix con cadena plateada; mismo proveedor Resiland con otro id
+104324-2202583,104324,2202583,DIFFERENT,alta,tónico Karicia gotero con caja vs spray minoxidil y biotina 120 ml de otra marca
+261143-737781,261143,737781,SAME,media,mismo protector desechable de inodoro de viaje en sobre azul; precio distinto sugiere otro pack
+1845742-1935529,1845742,1935529,DIFFERENT,alta,llavero de muñeca mini de ojos grandes vs muñeca princesa de pelo largo con corona
+353383-1663935,353383,1663935,SAME,media,mismo termo infantil en forma de bus con ruedas y pitillo; foto rosada vs azul
+2231160-2234044,2231160,2234044,DIFFERENT,media,misma foto de tarro Titan Gel pero A es lubricante y B retardante; A vende ambos por separado
+2231161-2234044,2231161,2234044,SAME,alta,misma foto del tarro Titan Gel y mismo título retardante y precio
+2171104-2171137,2171104,2171137,SAME,alta,misma foto del inhalador nasal Forel 0.5 ml; rinitis vs congestión es solo texto
+2171136-2171137,2171136,2171137,SAME,alta,misma foto del inhalador nasal Forel 0.5 ml; mismo título y precio
+2171114-2171164,2171114,2171164,SAME,alta,misma foto del inhalador nasal Forel 0.5 ml; mismo título reordenado y precio
+2171154-2171164,2171154,2171164,SAME,alta,misma foto del inhalador nasal Forel 0.5 ml; mismo título reordenado y precio
+2231168-2234054,2231168,2234054,SAME,alta,misma foto del tarro Hardex crema y mismo título y precio
+2231165-2234080,2231165,2234080,SAME,alta,misma foto del tarro negro Python Gel y mismo título y precio
+2171123-2171145,2171123,2171145,SAME,alta,misma foto del inhalador nasal Forel 0.5 ml; mismo precio
+2171129-2171130,2171129,2171130,SAME,alta,misma foto del inhalador nasal Forel 0.5 ml; mismo título y precio
+307952-1552337,307952,1552337,SAME,media,mismo sérum de uñas Joy Pretty; B dice x2 y A también muestra 2 frascos al mismo precio
+2043197-2043199,2043197,2043199,SAME,alta,mismo huevo de dragón articulado impreso en 3D verde azulado; misma foto principal
+1070941-1913401,1070941,1913401,SAME,alta,mismo Megacr-Brin Fitovit 1000 ml; solo cambia el render del frasco; mismo nombre de proveedor
+1070941-1931718,1070941,1931718,SAME,alta,mismo Megacr-Brin Fitovit 1000 ml; solo cambia el render del frasco
+1913401-1931718,1913401,1931718,SAME,alta,misma foto del Megacr-Brin Fitovit 1000 ml y mismo precio
+1665074-1905836,1665074,1905836,SAME,alta,mismo frasco dispensador MTLS tanning dead skin remover
+2222057-2231479,2222057,2231479,SAME,alta,misma foto del estuche Q-Lion con 1 cápsula y mismo precio
+627722-627779,627722,627779,SAME,alta,mismo tarro Cvreoz Australian Honey Bee crema para el dolor
+2250302-2250497,2250302,2250497,SAME,media,mismo título Veet + obsequio y precio; foto B muestra solo el splash de feromonas del combo
+1976131-2173698,1976131,2173698,SAME,alta,mismo tubo Quiebrabarriga 3X fórmula ayurveda; mismo título y precio
+1893643-2161585,1893643,2161585,SAME,media,mismo frasco Dinar crema nutritiva 60 ml con igual texto; solo cambia el color de la etiqueta
+2138980-2138982,2138980,2138982,SAME,alta,mismo tarro Dinar bálsamo tratamiento ultrapotente 100 ml; el código de referencia es del proveedor
+1885265-1885269,1885265,1885269,SAME,alta,mismo jabón amarillo Jaysuing de aceites esenciales con etiqueta de flor
+2183731-2183737,2183731,2183737,SAME,alta,misma bolsa Vedic Secrets ashwagandha en polvo 100 g
+2183737-2183757,2183737,2183757,SAME,alta,misma bolsa Vedic Secrets ashwagandha en polvo 100 g
+1724113-1841722,1724113,1841722,SAME,alta,misma caja Sex Love Potion de dados eróticos lésbicos
+1724113-1847264,1724113,1847264,SAME,alta,misma caja Sex Love Potion de dados eróticos lésbicos
+652021-890137,652021,890137,SAME,alta,misma foto del tratamiento Intensity tono sobre tono perla beige; B cuesta casi el doble
+2032269-2032270,2032269,2032270,SAME,media,mismo título y precio; galería B repite la foto del cono espiral 3D de A y suma otras formas
+2082940-2208669,2082940,2208669,SAME,alta,misma foto del spray El 7 Mujerex con caja negra y mismo precio
+1738817-2040957,1738817,2040957,SAME,media,B sin fotos; mismo título QB linaza 450 g y descripción A confirma linaza; foto A muestra otro QB
+1738819-2040957,1738819,2040957,SAME,media,B sin fotos; mismo título QB linaza 450 g y proveedores Natural Health; foto A muestra otro QB
+86071-166626,86071,166626,SAME,alta,mismo limpiador de microondas mamá enojada con cabeza roja y cuerpo azul
+101026-1012367,101026,1012367,VARIANT,media,mismo labial 5 en 1 en barra negra y B repite la foto de A; A solo tono rojo #1 y B rojo y nude
+2204184-2212280,2204184,2212280,SAME,alta,mismo frasco ProbioticXL microbiome 30 cápsulas; solo cambia el fondo del proveedor
+1720493-2179285,1720493,2179285,SAME,alta,mismo frasco NewRhythm probiotics 120 billion 30 cápsulas; solo cambia el render de la tapa
+2179271-2179285,2179271,2179285,SAME,alta,misma foto del frasco NewRhythm probiotics 120 billion 30 cápsulas y mismo precio

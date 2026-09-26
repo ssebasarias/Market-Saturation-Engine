@@ -1,0 +1,51 @@
+pair_id,pid_a,pid_b,label,confidence,reason
+409781-1617926,409781,1617926,VARIANT,media,misma cortina de flecos metalizada; A en rojo y B en dorado/plateado/morado/verde
+1389328-1902094,1389328,1902094,DIFFERENT,alta,A malla electrosoldada de varilla para construcción; B malla hexagonal de gallinero en rollo
+1389310-1902094,1389310,1902094,DIFFERENT,alta,A malla plástica cuadrada negra; B malla metálica hexagonal galvanizada en rollo
+1212053-1706270,1212053,1706270,DIFFERENT,alta,A pila CR1216 pack x4; B pila CR2025 unidad; otra referencia
+1241233-1706270,1241233,1706270,DIFFERENT,alta,A pila CR2032; B pila CR2025 Sony; otra referencia de tamaño
+786671-2142329,786671,2142329,DIFFERENT,alta,A dinosaurios catapulta de dedo; B sacapuntas kawaii de figuras
+2244152-2244761,2244152,2244761,DIFFERENT,media,A cartera tweed con correa y hebilla dorada; B cartera gris de gamuza con broche giratorio
+2244158-2244761,2244158,2244761,DIFFERENT,media,A cartera tweed con correa y hebilla dorada; B cartera gris de gamuza con broche giratorio
+378736-2142331,378736,2142331,SAME,media,misma regla de aluminio 30 cm con ranuras y escala cm/pulgadas
+1632681-1637908,1632681,1637908,DIFFERENT,alta,misma línea Afrodita; A sérum control caída capilar; B sérum ácido salicílico; otra función
+304579-572651,304579,572651,DIFFERENT,alta,A marcadores de fibra x12 colores; B repuestos de minas mágicas con lapicero y corrector de agarre
+1236299-1984415,1236299,1984415,DIFFERENT,alta,A bóxer brief de hombre; B cachetero short de mujer
+749402-750310,749402,750310,UNSURE,media,B mezcla dos mouses en la foto (uno igual al M36 de A) y título MS-116; no se sabe cuál envía
+1671998-2184603,1671998,2184603,DIFFERENT,alta,A dispensador de jabón líquido con esponja; B estuche portátil para jabón en barra con forma de oso
+494914-2120678,494914,2120678,DIFFERENT,alta,A almohadilla invisible para antepié; B soporte de arco plantar negro con gel verde
+224888-586060,224888,586060,DIFFERENT,alta,A kit de 4 tapas de válvula con llavero llave; B llavero trenzado Honda suelto
+224888-1104251,224888,1104251,DIFFERENT,alta,A kit de 4 tapas de válvula con llavero llave; B llavero de cuero Ford suelto
+1389713-2151388,1389713,2151388,DIFFERENT,alta,A aspersor de impacto con estaca; B kit x30 goteros de riego
+481095-1583931,481095,1583931,DIFFERENT,alta,A Alpha Men en tabletas x30; B Alfa X Alpha bebida líquida 500 ml; otra presentación
+1136384-1961258,1136384,1961258,DIFFERENT,alta,A tarjetero MagSafe para iPhone; B billetera plegable de cuero Castell
+1136384-1961264,1136384,1961264,DIFFERENT,alta,A tarjetero MagSafe para iPhone; B billetera plegable de cuero Castell Maestre
+1830108-1848342,1830108,1848342,DIFFERENT,alta,combos distintos: A melena de león + orégano pasuchaca; B ashwagandha + melena de león
+673293-1681206,673293,1681206,DIFFERENT,alta,A manillas rojas con dije de corona dorada; B pulseras rojas con dije de corazón imantado
+1915513-2019898,1915513,2019898,DIFFERENT,media,A crema Carotone B.S.C corrector de manchas 30 ml + regalo; B crema Natural Glow 135 ml; otra fórmula
+1870250-2268900,1870250,2268900,SAME,media,mismo frasco Line con mango africano café verde y espirulina 1000 ml; precio distinto
+2009479-2082864,2009479,2082864,DIFFERENT,alta,A tanga lisa graduable con argollas; B tanga de encaje con tiras cruzadas
+2209273-2220833,2209273,2220833,SAME,alta,mismos audífonos negros brillantes con el mismo estuche; solo cambia el fondo del anuncio
+2209273-2220854,2209273,2220854,SAME,alta,mismos audífonos negros brillantes con el mismo estuche; solo cambia el fondo del anuncio
+2220832-2222468,2220832,2222468,SAME,alta,mismos audífonos negros brillantes con el mismo estuche; solo cambia el fondo del anuncio
+1981980-2220832,1981980,2220832,DIFFERENT,alta,A audífonos tipo arete de oído abierto; B audífonos intraurales con otro estuche
+1981980-2209273,1981980,2209273,DIFFERENT,alta,A audífonos tipo arete de oído abierto; B audífonos intraurales con otro estuche
+2209273-2222461,2209273,2222461,SAME,alta,misma foto de los mismos audífonos negros y estuche; mismo anuncio
+2220832-2220847,2220832,2220847,SAME,alta,misma foto de los mismos audífonos negros y estuche; mismo anuncio
+1913659-2123218,1913659,2123218,DIFFERENT,alta,A cepillo alisador de paleta rosado con pantalla LCD; B peine alisador iónico negro tipo cepillo de púas
+1679797-2208041,1679797,2208041,VARIANT,media,mismo cable-pulsera de cuero trenzado con broche USB; A en tres colores; B solo negro
+1241233-2161516,1241233,2161516,DIFFERENT,alta,A pila CR2032; B pila CR2025 Murata; otra referencia
+1186674-2176527,1186674,2176527,SAME,alta,mismo reloj digital estilo SKMEI 1251: bisel con brújula y correa perforada; A usa la foto de B en otros listados
+2177340-2230800,2177340,2230800,SAME,alta,mismo reloj digital estilo SKMEI 1251: bisel con brújula y correa perforada; solo cambia el anuncio
+2230764-2230800,2230764,2230800,SAME,alta,mismo reloj digital estilo SKMEI 1251: bisel con brújula y correa perforada; solo cambia el fondo
+2121229-2230800,2121229,2230800,SAME,alta,mismo reloj digital estilo SKMEI 1251: bisel con brújula y correa perforada; solo cambia el anuncio
+397977-2230800,397977,2230800,SAME,alta,mismo reloj digital estilo SKMEI 1251: bisel con brújula y correa perforada; solo cambia el anuncio
+1186674-2121229,1186674,2121229,SAME,alta,mismo reloj digital estilo SKMEI 1251: bisel con brújula y correa perforada; solo cambia el anuncio
+336665-1847560,336665,1847560,DIFFERENT,media,A caja misteriosa de perfumes; B mystery box genérica de hogar/cocina/herramientas al doble de precio
+336684-1847560,336684,1847560,DIFFERENT,media,A caja misteriosa de perfumes para mujer; B mystery box genérica de hogar/cocina/herramientas
+1833544-1926286,1833544,1926286,DIFFERENT,alta,A disco verde ultradelgado 1 mm para cortar vidrio; B rueda diamantada de perfil para bordes romanos
+300668-1926286,300668,1926286,DIFFERENT,alta,A set de discos de lana para pulir; B rueda diamantada de perfil para bordes romanos
+489334-1827919,489334,1827919,DIFFERENT,alta,A dije colmillo con cabeza de dragón en cordón; B dije cabeza de tigre en cadena
+489299-1827919,489299,1827919,DIFFERENT,alta,A dije colmillo con cabeza de lobo en cordón; B dije cabeza de tigre en cadena
+489299-778597,489299,778597,DIFFERENT,alta,A dije colmillo con cabeza de lobo en cordón; B dije cabeza de tigre en cadena
+491342-778597,491342,778597,DIFFERENT,alta,A dije de dragón calado en cordón; B dije cabeza de tigre en cadena
