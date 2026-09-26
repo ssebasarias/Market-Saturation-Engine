@@ -1732,3 +1732,25 @@ Formato: **ID · Fecha · Título** → Contexto / Opciones / Decisión / Eviden
 - **Contexto:** informe del agente-refresco-manana (`docs/evidencia/2026-09-26-refresco-cv2.7.md`, H-370…H-375): cadena de 3 h 22 min; pares `rv2.2` con enriquecimiento dentro en 15 min (11.2 M pares); juez qwen3:8b `pj-v2` juzgó 346 pares en 60 min (10.4 s/par) de una cola de 2.2 M; π = 0.6897; 49,803 candidatos, 22,711 entregables, 0 candidatos de 2 identidades; del top-100 de `cv2.5`, 70 siguen, 21 pasan a PENDING fuera del top, 8 dejan de ser candidatos (5 por las etiquetas de `b04`). Informe de identidades cortado a los 20 min (H-373); `ranking_report.py` no admite `ranking-v2m` (H-375). Disco: 12 GB libres, BD 19 GB.
 - **Decisión:** (1) `cv2.7` publicado (D-340); (2) el juez se descarga de Ollama al terminar su fase en todo build (D-341); (3) tras importar `b05` (1,554 etiquetas) se repite `score_winners_v2 --build cv2.7 --pair-scores-version ps2 --ranking ranking-v2m --pi 0.6897 --q-logit-shift 1.73` y se reexporta la lista del tester; (4) el juez de texto a 10 s/par no escala a 2 M de pares GRAY: la verificación de la cabeza sigue siendo la cola `verif` + anotación, y el presupuesto del juez se reserva para candidatos (D-145 (3)); (5) pendientes: `ranking_report --ranking`, informe de identidades por muestras.
 - **Estado:** vigente.
+
+<!-- agente-ingenieria-2: D-350 … D-359 (rama fix/ingenieria-2; todas propuestas). Evidencia: docs/evidencia/2026-09-26-ingenieria-2.md -->
+
+## D-350 · 2026-09-26 · (propuesta) Hashes desalineados: corregir con `fix_image_hashes_alignment.py` tras cada pasada y arreglar el loader; borrar las filas huérfanas lo decide el dueño
+- **Contexto:** H-365, H-380 (el loader no borra posiciones que ya no están en la galería ni invalida `image_hashes`; 4,626 productos con la foto principal casi seguro con el hash de otra foto; 44,239 filas huérfanas).
+- **Decisión propuesta:** (1) el orquestador corre `py scripts/fix_image_hashes_alignment.py --apply` (alcance `dup`, ≈ 8,800 filas pendientes, ≈ 8 min) ahora y tras cada pasada del scraper, antes del build; `--scope gallery` no compensa (3.3 % de sus filas cambian). (2) Cambio de código en el loader (otro agente, con test): al hacer el *upsert* de la galería, `ON CONFLICT … DO UPDATE … WHERE product_images.url IS DISTINCT FROM excluded.url RETURNING id` para borrar el `image_hashes` (y los embeddings por imagen, si los hay) de las filas cuya URL cambió, y borrar las posiciones ≥ longitud de la galería. (3) Borrar las 44,239 filas huérfanas que ya existen es un `DELETE` masivo sobre una tabla compartida: pendiente del dueño (como D-184).
+- **Estado:** propuesta.
+
+## D-351 · 2026-09-26 · (propuesta) El informe de identidades de cada build se genera por muestra: `--sample 5000 --top 100`
+- **Contexto:** H-373 (el build entero no termina en 20 min), H-381 (278 s con la muestra), D-341 (2).
+- **Decisión propuesta:** en la cadena de `mse-refresco` §4, `py scripts/supplier_identity_report.py --build cv2.N --sample 5000 --top 100 --out …`. La cabeza (100 primeros entregables) y los clústeres con más cuentas que identidades van en censo; el resto se estima (FDR ponderada) y el informe lo dice. π y `q` salen de `winners_v2.breakdown.params` del build. `load_build(cluster_ids=…, row_cache=…)` y las opciones `compute_p_low_lb` / `smax_k_cap` de `score_build` son para informes; `score_winners_v2` no cambia (defectos).
+- **Estado:** propuesta; implementa D-341 (2).
+
+## D-352 · 2026-09-26 · (propuesta) `ranking_report.py` usa el ranking registrado en el build
+- **Contexto:** H-375, H-383.
+- **Decisión propuesta:** sin `--ranking`, la compuerta es la de `winners_v2.ranking_version` y la cabecera dice cuál y de dónde; `--ranking ranking-v1|ranking-v2|ranking-v2m` la fuerza (`ranking-v1`, sin compuerta, se compara con `ranking-v2`, el uso original del script).
+- **Estado:** propuesta.
+
+## D-353 · 2026-09-26 · (propuesta) Lotes estratificados por regla con las colas `rule:<MOTIVO>`; `b06` cubre D-283 y parte de D-314
+- **Contexto:** D-314 (lote por regla), D-283 (100 `PRICE_GAP` con la misma foto), H-341, H-347, H-384 (`VISUAL_HIGH` sin ninguna etiqueta).
+- **Decisión propuesta:** los lotes para medir la precisión de las reglas salen de `export_review_pairs.py --queues rule:<MOTIVO>,…` (muestra aleatoria con semilla por estrato, población y pares abiertos en el manifiesto para ponderar, `origin = rule:<motivo>`). `b06` = 100 `rule:PRICE_GAP` (misma foto: visual ≥ 0.93 o pHash ≤ 2) + 100 `rule:VISUAL_TITLE` + 100 `rule:LOW_SIGNAL` (visual ≥ 0.68, título ≥ 0.85), exportado sin anotar. El siguiente lote completa D-314: `rule:VISUAL_HIGH` (80), `rule:PHASH` (40), `rule:VISUAL_JACCARD` (20), `rule:GRAY_GENERIC_TITLE` (20).
+- **Estado:** propuesta; la cola queda implementada en `views/v2/rule_queue.py` (la API no la ofrece).
