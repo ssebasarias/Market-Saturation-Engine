@@ -61,7 +61,8 @@ estaban en D-012 (H-145).
 | agente-arquitectura † (auditoría 2 del pipeline con `cv2.5`, pasos faltantes; rama `docs/auditoria-pipeline-2`) | H-310…H-319 | D-280…D-289 | [evidencia](../evidencia/2026-09-25-auditoria-pipeline-2.md) |
 | agente-ingenieria † (enriquecimiento dentro de los pares, informes con el scorer del build, fuga del vectorizador; rama `fix/refresco-2`) | H-320…H-329 | D-290…D-299 | [evidencia](../evidencia/2026-09-26-ingenieria-refresco-2.md) |
 | agente-ps3 † (scorer `ps3` con 900 etiquetas, umbrales `psb-v3`) | H-330…H-339 | D-300…D-309 | [evidencia](../evidencia/2026-09-26-scorer-ps3.md) |
-| **libres** | **H-155…H-159, H-177…H-179, H-340 en adelante** | **D-090…D-099, D-135…D-139, D-166…D-169, D-310 en adelante** | — |
+| agente-experimentos † (experimentos E1, E2, E5, E6, E7 de la revisión 05: fusión de evidencia, `psf-v2`, π medido, inventario privado, captura–recaptura; rama `exp/fusion-psf2`) | H-340…H-349 | D-310…D-319 | [evidencia](../evidencia/2026-09-26-experimentos-fusion-psf2.md) |
+| **libres** | **H-155…H-159, H-177…H-179, H-350 en adelante** | **D-090…D-099, D-135…D-139, D-166…D-169, D-320 en adelante** | — |
 
 Una sesión nueva pide un rango libre al orquestador (o al dueño) y lo anota en esta tabla **antes** de escribir
 el primer ID. Si dos entradas comparten ID por error (ya pasó con H-003, ver H-146), no se renumera la antigua: se
