@@ -919,6 +919,11 @@ def score_build(data: BuildData, cfg: Mapping | None = None, *, prior: st.Prior 
     # (a sample's smax comes from the sample: a larger support only adds prior tail < 1e-12 to p_low, and the k of
     # the whole build would make every posterior of the sample ~100x slower, H-381)
     k_max = max([p[0].k + sum(p[7]) for p in prep] + [thr + 1])
+    # smax_k_cap (reports on a sample, H-381): the support is sized for at most this many suppliers. Only clusters with
+    # hundreds of pending suppliers need more, and their p_low is ~0 either way; the likelihoods over a support of
+    # thousands are most of the scoring time. None (default) = the whole support, as score_winners_v2 does.
+    if cfg.get("smax_k_cap"):
+        k_max = min(k_max, max(int(cfg["smax_k_cap"]), thr + 1))
     smax = st.support_size(k_max, prior, pi)
 
     rows: list[ClusterScore] = []

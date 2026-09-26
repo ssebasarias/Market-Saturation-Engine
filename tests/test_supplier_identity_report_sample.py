@@ -154,3 +154,18 @@ def test_report_on_a_sample_says_it_is_a_sample(rep, build, tmp_path):  # noqa: 
     rep.main(["--build", BUILD, "--out", str(out2)])
     text2 = out2.read_text(encoding="utf-8")
     assert "(build entero)" in text2 and "Es una muestra" not in text2 and "| 2 | 1 |" in text2
+
+
+def test_smax_cap_does_not_move_p_low_of_small_clusters():
+    """``smax_k_cap`` (H-381): a support sized for 60 suppliers gives the same P(S ≤ 2) as one sized for 500 to
+    clusters with few pending suppliers, and ~0 to one with hundreds."""
+    prior = st.Prior(r=0.35, mu=1.8)
+    pi = 0.6897
+    small, big = st.support_size(60, prior, pi), st.support_size(500, prior, pi)
+    assert small < big
+    for k, q in ((1, []), (1, [0.2, 0.05]), (2, [0.5]), (2, [0.1] * 6)):
+        a = st.p_low_saturation(st.posterior_s(k, prior, 0.85, 0.02, pi, pending_q=q, smax=small))
+        b = st.p_low_saturation(st.posterior_s(k, prior, 0.85, 0.02, pi, pending_q=q, smax=big))
+        assert a == pytest.approx(b, abs=1e-9)
+    heavy = st.p_low_saturation(st.posterior_s(2, prior, 0.85, 0.02, pi, pending_q=[0.9] * 300, smax=small))
+    assert heavy < 1e-6

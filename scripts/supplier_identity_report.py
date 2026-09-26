@@ -73,6 +73,9 @@ STRATA = (TOP, MORE_ACCOUNTS, CANDIDATE, "k≤2 no candidato")
 NOT_SCORED = "≥ 3 identidades (no se puntúa)"
 NO_SELLABLE = "sin vendibles"
 STATUSES = ("VERIFIED", "PENDING", "UNVERIFIED", "REJECTED")
+#: support of the posterior sized for at most this many suppliers (``score_build`` ``smax_k_cap``, H-381): only clusters
+#: with hundreds of pending suppliers need more and their P(S ≤ 2) is ~0 either way
+SMAX_K_CAP = 60
 
 
 def cell(x) -> str:
@@ -274,6 +277,8 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--pi", type=float, default=None, help="defecto: el de winners_v2.breakdown.params del build")
     ap.add_argument("--q-logit-shift", type=float, default=None,
                     help="defecto: el de winners_v2.breakdown.params del build")
+    ap.add_argument("--smax-k-cap", type=int, default=SMAX_K_CAP,
+                    help=f"soporte del posterior para ≤ N proveedores (defecto {SMAX_K_CAP}; 0 = el de score_winners_v2)")
     ap.add_argument("--out", default=None)
     args = ap.parse_args(argv)
     t0 = time.perf_counter()
@@ -296,7 +301,8 @@ def main(argv: list[str] | None = None) -> int:
     pi = args.pi if args.pi is not None else params.get("pi")
     shift = args.q_logit_shift if args.q_logit_shift is not None else params.get("q_gray_logit_shift")
     # the report never shows p_low_lb and the pessimistic bound is half of the scoring time (H-381)
-    cfg = wconfig.merged(cfg, pi=pi, q_gray_logit_shift=shift, compute_p_low_lb=False)
+    cfg = wconfig.merged(cfg, pi=pi, q_gray_logit_shift=shift, compute_p_low_lb=False,
+                         smax_k_cap=args.smax_k_cap or None)
     say(f"q de pair_scores: {scorer.version} ({scorer.source}); π {cfg['pi']}, q +{cfg['q_gray_logit_shift']}")
 
     sampled = args.sample > 0
@@ -355,9 +361,12 @@ def main(argv: list[str] | None = None) -> int:
       + (f" --seed {args.seed}" if args.seed != SAMPLE_SEED else "")
       + (f" --pi {args.pi}" if args.pi is not None else "")
       + (f" --q-logit-shift {args.q_logit_shift}" if args.q_logit_shift is not None else "")
+      + (f" --smax-k-cap {args.smax_k_cap}" if args.smax_k_cap != SMAX_K_CAP else "")
       + (f" --out {Path(args.out).as_posix()}" if args.out else "") + "`")
     w("- Solo lectura: dos puntuaciones en memoria con la config de `score_winners_v2` (`WINNERS_V1`), una con "
-      "`--supplier-identity none` y otra con la versión. No escribe `winners_v2`. "
+      "`--supplier-identity none` y otra con la versión. No escribe `winners_v2`. Sin la cota pesimista `p_low_lb` "
+      f"(no se muestra) y con el soporte del posterior para ≤ {args.smax_k_cap or '—'} proveedores "
+      "(`smax_k_cap`; 0 = el de `score_winners_v2`). "
       f"Tiempo: {t_acc} s + {t_idn} s (total {time.perf_counter() - t0:.0f} s).")
     w(f"- q desde `pair_scores` `{scorer.version}` ({scorer.source}); "
       f"{ps_info.get('n_with_score', 0):,} pares de evidencia con puntuación, builds de pares vigentes "
