@@ -50,7 +50,8 @@
 ## 6. Pendientes que necesitan tu decisión
 - `UPDATE product_images …` (D-184) cuando estés en el PC (las URL con dominio de relleno se resuelven al leer, pero la base sigue sucia).
 - RAM: la VM de Docker retiene ≈ 12 GB y frenó toda la noche; añade en `%USERPROFILE%\.wslconfig` `[wsl2] memory=8GB` y `autoMemoryReclaim=gradual` y reinicia WSL/Docker (H-219).
-- Disco C: quedan ≈ 13 GB; la base ocupa ≈ 17 GB. Liberar o mover.
+- Disco C: a las 08:45 quedaban 9 GB; limpié cachés y un log viejo (9 GB recuperados, quedan 17.6 GB). El consumidor real es el disco virtual de Docker (`docker_data.vhdx`, 235 GB para una base de 19 GB): solo se encoge parando Docker y compactándolo (`Optimize-VHD` o `diskpart`), cosa que no hago sin ti. También sobran modelos de Ollama que el proyecto no usa (`llama3.1:8b`, `llama3.2`, ≈ 7 GB) si quieres borrarlos.
+- Borrar 44,239 fotos «huérfanas» en la base (filas de `product_images` de productos que Dropi ya no muestra con esa posición): es un `DELETE` que dejo a tu decisión (D-350).
 - Permisos para orden estable / recorrido por proveedor / ritmo del scraper (denegados al agente).
 - Confirmar qué significa el «inventario privado» en Dropi.
 - Etiquetar 50-100 pares en «Revisión de pares» para medir el acuerdo contigo o con el tester.
@@ -66,4 +67,11 @@
 - **Verificación de la cabeza:** los 100 primeros de `cv2.7` se revisaron con fotos (292 pares): 1 pierde la unicidad (colchoneta ortopédica para mascotas) y 16 pares quedaron sin decidir por fotos genéricas (cortina blackout, pistola de impacto solo con estuche). El tester verá en cada fila la base de verificación (`claude`, `mixed`, `scorer`, `none`).
 - **Top-10 entregable:** reloj Kairos dama (97,580 / 225,000), reloj Reward cronógrafo (90,000 / 180,000), dispensador de papel «Dropi Cup» (título de campaña, 40,000 / 200,000), reloj K5 + linterna (58,000 / 139,900), Smarth G-Force (190,000 / 280,000), bolso waterproof niños (60,000 / 210,000), bolso dama (67,000 / 150,000), combo reloj + perfume (105,000 / 230,000), camilla de masaje plegable (359,900 / 600,000), sábana bambú 400 hilos (175,430 / 303,900). Todos con 1 proveedor (1 cuenta) y P(≤ 2) = 0.978.
 - **Límites que debes saber:** el juez local decide solo ≈ 350 pares por hora (no escala a los 1.8 M de pares dudosos): por eso la verificación de la cabeza se hace con anotación; los 21 productos que pasaron a «pendiente» pueden volver cuando se verifiquen; el 31 % del catálogo no visto (segunda pasada en curso) puede traer proveedores nuevos para cualquier candidato; réplicas de marca y suplementos no se filtran (los juzgas tú o el tester).
+
+## 9. Mañana del 26 (en curso; se actualiza)
+- 08:34 fusioné el trabajo de ingeniería 2: el informe de ranking ya usa exactamente los mismos 22,710 entregables que la base; hay un informe de identidades de proveedor por muestra (1,083 grupos de 2 cuentas son en realidad una sola empresa); se encontró por qué ≈ 18,700 huellas de fotos estaban desalineadas (el cargador reordena fotos sin invalidar la huella) y a las 08:48 se lanzó la corrección.
+- 08:45 disco y memoria medidos (ver pendientes): la VM de Docker no devuelve memoria a Windows aunque se le vacíe la caché; sigue haciendo falta tu `.wslconfig`.
+- 08:49 lote `b06`: 300 pares para medir tres reglas que hoy descartan pares sin mirar (misma foto con precios muy distintos; fotos parecidas con títulos distintos; poca señal). Cinco anotadores en paralelo; con el resultado se decide si esas reglas se relajan o se mantienen.
+- Segunda pasada del catálogo: página 1,442 de ≈ 4,688 a las 08:41, cero bloqueos; termina hacia las 18:30. Después: vectorizar lo nuevo y construir `cv2.8` con ≈ 86 % del catálogo.
+- Cifra corregida: la base tiene 190,085 productos (no «≈ 205,000» como decía el borrador de las 06:45).
 
