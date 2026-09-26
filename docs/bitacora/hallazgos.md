@@ -1713,3 +1713,43 @@ Tamaño máximo de clúster según el método (T12):
 - Consecuencia: la API sirve `verif` con `text_k = 0` por defecto; los vecinos de texto salen del script. Propuesta (no hecha): índice HNSW sobre `emb_bge` o prefiltro MiniLM + coseno bge exacto.
 - Evidencia: [verif-queue §4](../evidencia/2026-09-26-verif-queue.md), `scripts/analysis/verif_knn_timing.py`.
 
+
+<!-- agente-ps3: H-330 … H-336 (scorer ps3 con las 900 etiquetas CLAUDE, umbrales psb-v3; checkout principal, sin cambios de código). Evidencia: docs/evidencia/2026-09-26-scorer-ps3.md -->
+
+## H-330 · 2026-09-26 · [Scorer] Sobre los pares de hoy el scorer se entrena con 105,982 etiquetas: las CLAUDE pesan el 0.7 % y el prior de las reglas se duplica
+- `train_pair_scorer` sobre `rv2.1` de las 19:47 (8,133,187 pares): 105,982 filas (43,165 positivas; `pos_title` 32,800, `pos_phash` 14,015, `neg_clear` 43,165, `neg_same_cat` 19,061) frente a 5,549 en `ps2`. Las 707 filas CLAUDE decisivas son el 0.7 % (10.5 % en `ps2`). π_L 0.407 (0.283 en `ps2`); π_T por ancla de reglas 0.0402 con foto / 0.0217 sin foto (0.0205 / 0.0088 en `ps2`).
+- 171 de las 900 etiquetas CLAUDE (109 de b01, 62 de b02) ya no están en `candidate_pairs` tras el rebuild: sin features, no entran en `ps3` ni en su evaluación (quedan 729: 197 positivas, 510 DIFFERENT, 22 UNSURE).
+- Evidencia: [scorer-ps3 §2](../evidencia/2026-09-26-scorer-ps3.md), [manifest-ps3.json](../evidencia/pair-scorer/manifest-ps3.json).
+
+## H-331 · 2026-09-26 · [Scorer] `ps3` no discrimina mejor que `ps2`: con `psf-v1` las etiquetas CLAUDE no separan, y con más peso empeora
+- Validación cruzada de 5 folds por par sobre los 729 pares CLAUDE con features (el scorer completo se entrena sin ninguna fila de los pares de prueba): AUC `libre` 0.835, `ps2proto-w1` (solo b01+b02) 0.826, `ps3-w1` 0.823, `ps3-w3` 0.818, `ps3-w10` 0.799, `ps3-w20` 0.785; `ps2` guardado 0.868, pero dentro de muestra en b01/b02 (0.918 / 0.909).
+- En b03, fuera de muestra para todos: `ps2` 0.821, `ps3-w1` 0.815 (Δ −0.006, IC 95 % [−0.043, +0.025]); recobrado con ≤ 1 DIFFERENT aceptado 29 frente a 28 de 104. Añadir b03 no mueve nada: `ps3-w1` − `ps2proto-w1` = −0.002 [−0.015, +0.010].
+- A peso 20 el recobrado a p ≥ 0.50 sube a 49 % con 46 falsos ACCEPT (precisión 67.8 %): el peso aprende la mezcla de las colas, no a separar (como H-244 con 600 etiquetas).
+- Evidencia: [scorer-ps3 §3](../evidencia/2026-09-26-scorer-ps3.md), [scorer-cv-ps3.md](../evidencia/scorer-ps3/scorer-cv-ps3.md) §1.
+
+## H-332 · 2026-09-26 · [Scorer] `ps2` guardado subestima P(mismo) unas 3.5 veces sobre los pares de hoy; un scorer reentrenado sobre ellos queda cerca de la diagonal
+- Muestra probabilística (colas `gray` + `random`, 321 pares decididos, 20.9 % positivos): p medio `ps2` 0.060 frente a `ps3-w1` 0.193; en el tramo [0.2, 0.5) son positivos el 70 % (23/33) con `ps2` y el 41 % (40/98) con `ps3-w1`; en [0.05, 0.2), 42 % frente a 10 %.
+- Causa: el prior de `ps2` se ancló en la población de la noche (π_T 0.0205) y `score_candidate_pairs` lo aplica sin recalcular a los pares de hoy, donde el ancla es 0.0402. Suma de p sobre los 7,587,298 pares entre proveedores: 192,847 (`ps2`) frente a 528,016 (`ps3`).
+- Consecuencia: la `q = p_same` de ganadores (D-148) con `ps2` infravalora todavía más los proveedores pendientes; H-243 se agrava con el catálogo ampliado.
+- Evidencia: [scorer-ps3 §3 y §7](../evidencia/2026-09-26-scorer-ps3.md).
+
+## H-333 · 2026-09-26 · [Scorer] Ningún umbral seguro del scorer resuelve los 41 positivos de b03 que siguen GRAY en `cv2.5`
+- `ps3-w1` fuera de fold: p máximo 0.522. Con `psb-v3` (ACCEPT 0.55) 0/41 pasan a ACCEPT y 0 se rechazan (sí se rechazan 17 de los 123 DIFFERENT GRAY de ese lote); con 0.50, 3/41 pero 5 de 510 DIFFERENT aceptados (FPR 0.98 %); con 0.30, 16/41 y 14 de los 123 DIFFERENT.
+- Son relojes con título plantilla («RELOJ PARA HOMBRE bizel» contra cinco relojes distintos), variantes de tamaño (Shilajit 30 / 60 und) y genéricos con títulos distintos: necesitan juez, etiquetas o features nuevas (D-216), no un umbral.
+- Evidencia: [scorer-ps3 §6](../evidencia/2026-09-26-scorer-ps3.md), lista por par en [scorer-cv-ps3.md](../evidencia/scorer-ps3/scorer-cv-ps3.md) §5.
+
+## H-334 · 2026-09-26 · [Scorer] La CV interna de `train_pair_scorer` degenera con los pares de hoy: un fold se queda con el 87 % de las etiquetas
+- `train.assign_folds` agrupa por componentes conexas del grafo de pares etiquetados; con 105,982 filas sobre 72,350 productos hay una componente gigante y los folds quedan 91,746 / 3,559 / 3,559 / 3,559 / 3,559 (en `ps2`, 1,110 × 5).
+- Efecto: el OOF interno (isotónica, `bands.accept_eval`, `reject_below_fnr`, `oof.csv`) de la mayoría de filas sale de un modelo entrenado con el 13 % de los datos. En el `oof.csv` de `ps3`, los 162 negativos duros con p ≥ 0.7 están todos en el fold gigante (156 `neg_same_cat`); el FPR en negativos duros a 0.90 es 0.82 % (0.04 % en `ps2`). La CV externa sobre CLAUDE (folds de 146 pares) sí está bien partida, pero cada modelo de fold arrastra la misma isotónica.
+- Afecta a cualquier reentreno sobre ≥ 8 M pares (también sobre `rv2.2`).
+- Evidencia: [scorer-ps3 §4](../evidencia/2026-09-26-scorer-ps3.md), `run-train-ps3.log` (línea `folds`), [scorer-cv-ps3.md](../evidencia/scorer-ps3/scorer-cv-ps3.md) §3.
+
+## H-335 · 2026-09-26 · [Scorer] Con la memoria comprometida al límite, cargar 8.1 M pares con cursor de cliente falla (WinError 10055) y las consolidaciones de pandas se quedan sin memoria
+- Memoria comprometida 55–60 GB de 61.3 GB durante toda la sesión (VM de Docker ≈ 12 GB, vectorizador ≈ 9.6 GB y los procesos de los demás agentes). Ocho corridas de la CV fallaron: cinco por `numpy` sin memoria (arrays de 29–589 MB en la máscara de reglas y al consolidar los frames), dos por `WinError 10055` en `load_pair_frame` (libpq recibe las 8.1 M filas de golpe) y una por un error del script.
+- Se resolvió en el script de evidencia sin tocar la aplicación: cursor de servidor con el mismo SQL, columnas en `np.memmap` de solo lectura (no cuentan contra la memoria comprometida), `build_features` por bloques de 1 M filas (idéntico al original en 250,000 filas, comprobado en cada corrida), ancla de reglas calculada una vez y reintento ante `MemoryError`. Así corrieron los 30 folds, el modelo final y la puntuación en memoria.
+- Evidencia: [scorer-ps3 §9](../evidencia/2026-09-26-scorer-ps3.md), `raw_data/ps3_cv/run-cv-1…8-*.log`.
+
+## H-336 · 2026-09-26 · [Scorer] El conjunto de etiquetas libres cambia entre corridas separadas por minutos; las features de los pares CLAUDE, no
+- `libre`, fold 0: 105,159 etiquetas a las 22:48 y 105,160 a las 23:12 (la BD sigue cambiando con el loader y los otros procesos); por eso la reanudación por firma de los folds no se aplicó y se reentrenaron los 20.
+- Las features de los 729 pares CLAUDE no cambiaron entre la CV (23:25) y la procedencia del modelo final (23:52): 0 `features_hash` distintos. El manifiesto de `ps3` guarda `features_hash` de sus 105,982 filas de entrenamiento para comparar reentrenos.
+- Evidencia: [scorer-ps3 §8–§9](../evidencia/2026-09-26-scorer-ps3.md).

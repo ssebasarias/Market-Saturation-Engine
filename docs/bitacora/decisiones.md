@@ -1620,3 +1620,31 @@ Formato: **ID · Fecha · Título** → Contexto / Opciones / Decisión / Eviden
 - **Contexto:** informe del agente-verif (`docs/evidencia/2026-09-26-verif-queue.md`, H-350…H-352): 44 de los 100 primeros entregables de `cv2.5` no tienen ningún par que revisar (base `none`); 145 candidatos tienen pares etiquetados que el build dejó sin decidir (H-351); la búsqueda exacta de vecinos de título con bge-m3 tarda ≈ 7 min por 100 candidatos (H-352).
 - **Decisión:** (1) antes de cada exportación al tester se exporta y anota la cola `verif` de los top-N entregables (hoy `b04`: 362 pares, 56 candidatos); (2) `score_winners_v2` aplica por defecto las etiquetas HUMAN/CLAUDE existentes sobre las decisiones del build (`wv2.4`, `--no-label-overlay` para reproducir builds antiguos) y expone `verification_basis = claude` y `n_pairs_claude`; (3) pendiente: índice vectorial sobre `emb_bge` (migración) cuando haya ventana de BD.
 - **Estado:** vigente. Fusionado en `desarrollo` (`8af8487`).
+
+<!-- agente-ps3: D-300 … D-304 (scorer ps3 con las 900 etiquetas CLAUDE, umbrales psb-v3; checkout principal, sin cambios de código). Evidencia: docs/evidencia/2026-09-26-scorer-ps3.md -->
+
+## D-300 · 2026-09-26 · No adoptar `ps3` en el build de la mañana: seguir con `ps2` · `psb-v2` — **propuesta**
+- **Contexto:** encargo del orquestador (adoptar `ps3`/`psb-v3` si mejora a `ps2`); D-183 (`ps2` · `psb-v2` vigente); D-188 (el build de la mañana reconstruye los pares como `rv2.2` y re-puntúa el scorer sobre ellos).
+- **Decisión (propuesta):** mantener `ps2` · `psb-v2` en el build de la mañana (re-puntuado sobre `rv2.2` según D-188). `ps3` queda registrado en `models/pair_scorer/ps3` (`model_sha1 d6eb808b…`, procedencia en el manifiesto) y **sin puntuar**.
+- **Por qué:** `ps3` no mejora a `ps2` en AUC (b03: 0.815 frente a 0.821, IC de la diferencia [−0.043, +0.025]) ni en recobrado a FPR igual (≤ 1 DIFFERENT aceptado en b03: 28 frente a 29 de 104) (H-331); con `psb-v3`, de los 1,251,418 pares que decide el scorer en `cv2.5` dejaría 1,007,558 GRAY en vez de 842,129 y 6,632 ACCEPT en vez de 6,948; no resuelve ninguno de los 41 positivos GRAY de b03 (H-333).
+- **Estado:** propuesta.
+
+## D-301 · 2026-09-26 · Bandas `psb-v3` para `ps3`: ACCEPT p ≥ 0.55, REJECT p < 0.015 — **propuesta, condicionada**
+- **Contexto:** D-144 (REJECT por FNR ≤ 2 %, ACCEPT por FPR bajo); la escala de `ps3` no es la de `ps2` (π_T 0.0402 frente a 0.0205, H-330), así que `psb-v2` no le sirve.
+- **Decisión (propuesta):** si algún día se adopta `ps3`, usar ACCEPT p ≥ 0.55 (fuera de fold: 44/46 correctos, FPR 2/510 = 0.39 %, recobrado 22.3 %) y REJECT p < 0.015 (FNR 3/197 = 1.5 %). Sin cambiar código: `build_clusters_v2 … --scorer-version ps3 --scorer-accept 0.55 --scorer-reject 0.015` (tras `score_candidate_pairs --version ps3`). Los umbrales son ruidosos (un par cambia la decisión) y no se validaron contra todas las etiquetas porque la CV interna está degenerada (H-334).
+- **Estado:** propuesta; vigente solo si se adopta `ps3` (D-300 propone no hacerlo).
+
+## D-302 · 2026-09-26 · Partir la componente gigante en la CV interna del scorer antes de reentrenar sobre ≥ 8 M pares — **propuesta**
+- **Contexto:** H-334: con los pares de hoy un fold de `train.assign_folds` tiene el 87 % de las etiquetas; la isotónica, `reject_below_fnr` y el `oof.csv` salen de un modelo entrenado con el 13 %.
+- **Decisión (propuesta):** en `assign_folds`, si la mayor componente supera 1/`n_folds` de las filas, repartir sus pares por un agrupador más fino (p. ej., el producto de menor id del par, o el proveedor) conservando 0 productos en dos folds para las etiquetas HUMAN/CLAUDE; registrar en el manifiesto los tamaños de fold y avisar si uno supera el 40 %. Cambio de código (para un agente de código); verificar con la CV externa de `docs/evidencia/scorer-ps3/ps3_cv.py --stage cv`.
+- **Estado:** propuesta.
+
+## D-303 · 2026-09-26 · La `q` de ganadores necesita un `p_same` anclado en la población vigente — **propuesta**
+- **Contexto:** H-332 (`ps2` guardado subestima P(mismo) unas 3.5 veces en la muestra probabilística de hoy; suma de p 192,847 frente a 528,016 de un modelo re-anclado); H-243, D-148, D-216.
+- **Decisión (propuesta):** separar el uso del scorer en bandas (discriminación: `ps2` vale) del uso en `q` (calibración: hace falta el prior de la población vigente). Opciones: (a) reentrenar el scorer sobre el build de pares de cada refresco y usarlo como `--pair-scores-version` de ganadores; (b) recalcular π_T en `score_candidate_pairs` sin reentrenar. Medirlo antes en un build de laboratorio (candidatos, VERIFIED/PENDING y lista del tester frente al build publicado). Requiere D-302 si se reentrena.
+- **Estado:** propuesta.
+
+## D-304 · 2026-09-26 · Cargar pares con cursor de servidor y calcular features por bloques en la aplicación — **propuesta**
+- **Contexto:** H-335 (8 corridas fallidas por memoria con 8.1 M pares; a 240k productos serán ≈ 13–15 M, H-279).
+- **Decisión (propuesta):** llevar a `features.load_pair_frame` el cursor de servidor (mismo SQL y orden) y a `build_features` el cálculo por bloques con los rangos pseudo-cruzados una vez; opcionalmente, columnas en disco (`np.memmap`) en `train_pair_scorer` y `score_candidate_pairs`. El script de evidencia (`docs/evidencia/scorer-ps3/ps3_cv.py`, funciones `load_pair_frame_streaming` y `build_features_chunked`) muestra la equivalencia (250,000 filas idénticas) y que así corren con la memoria al límite.
+- **Estado:** propuesta.
