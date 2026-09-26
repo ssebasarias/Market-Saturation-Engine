@@ -57,7 +57,8 @@ estaban en D-012 (H-145).
 | agente-ranking (compuerta de valor `ranking-v2`, `is_deliverable`/`rank_v2`, exportación para el tester) † | H-260…H-269 | D-230…D-239 | [winners-v2.md §12](../winners-v2.md), [evidencia](../evidencia/2026-09-25-ranking-v2.md) |
 | agente-refresco (refresco del pipeline sobre el catálogo ampliado: pares, `ps2`, build `cv2.5`, ganadores, publicación) † | H-270…H-279 | D-240…D-249 | [evidencia](../evidencia/2026-09-25-refresco-cv2.5.md) |
 | agente-investigacion † (revisión bibliográfica 05: pasos entre el clasificador y el clusterizador) | H-280…H-289 | D-250…D-259 | [research 05](../research/05-revision-bibliografica-2026-09-25.md) |
-| **libres** | **H-155…H-159, H-177…H-179, H-290 en adelante** | **D-090…D-099, D-135…D-139, D-166…D-169, D-260 en adelante** | — |
+| agente-ingenieria † (refresco 2: enriquecimiento dentro de `build_candidate_pairs`, `--build-version`, informes con el scorer del build, fuga y prioridad del vectorizador; rama `fix/refresco-2`) | H-320…H-329 | D-290…D-299 | [evidencia](../evidencia/2026-09-26-ingenieria-refresco-2.md) |
+| **libres** (H-300…H-319 / D-270…D-289 reservados al agente-skills y al agente-arquitectura, cronología 21:52) | **H-155…H-159, H-177…H-179, H-290…H-299, H-330 en adelante** | **D-090…D-099, D-135…D-139, D-166…D-169, D-260…D-269, D-300 en adelante** | — |
 
 Una sesión nueva pide un rango libre al orquestador (o al dueño) y lo anota en esta tabla **antes** de escribir
 el primer ID. Si dos entradas comparten ID por error (ya pasó con H-003, ver H-146), no se renumera la antigua: se
