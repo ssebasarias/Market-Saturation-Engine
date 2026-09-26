@@ -1,89 +1,83 @@
-# HANDOFF · 2026-09-26 08:10 (hora local, UTC−5)
+# HANDOFF · 2026-09-26 09:30 (hora local, UTC−5)
 
-**Escrito por:** agente-ingenieria-2 (rama `fix/ingenieria-2`), por encargo del orquestador, con la foto de
-[`estado-actual.md`](../docs/bitacora/estado-actual.md) de las **06:45** (versión de `desarrollo@90956a7`, con las cifras
-exactas de la revisión de las 06:51) y los procesos observados hacia las 08:00. **Se sobreescribe** en cada cierre; lo mantiene
-el orquestador (D-272). Cifras y porqués: [`docs/bitacora/`](../docs/bitacora/README.md) y
-[`docs/evidencia/`](../docs/evidencia/). Empiece por la skill [`mse-contexto`](skills/mse-contexto/SKILL.md).
+**Escrito por:** orquestador (sesión Claude Fable 5.1, rama `desarrollo`), al cerrar por petición del dueño («detén el
+proceso de manera segura y dame el reporte», 09:21). **Se sobreescribe** en cada cierre (D-272). Cifras y porqués:
+[`docs/bitacora/`](../docs/bitacora/README.md) y [`docs/evidencia/`](../docs/evidencia/). Empiece por la skill
+[`mse-contexto`](skills/mse-contexto/SKILL.md).
 
 ## 1. En una frase
+`cv2.7` sigue siendo el build publicado y entregable (49,802 candidatos, 22,710 entregables; lista del tester en
+`docs/evidencia/tester/cv2.7/`); **todo está parado limpiamente** (scraper con estado guardado, loader con 11 archivos por
+cargar, vectorizador al día); hay 1,954 etiquetas CLAUDE y una medición nueva que manda: la regla de fusión automática
+`VISUAL_TITLE` acierta 43 % (H-390) y la rama `feat/bands-v4` quedó a medias (commit `3b11fdf`). Lo primero de la sesión
+siguiente: reanudar scraper + loader + vectorizador (§3), decidir con el dueño si se sigue con `bands-v4`, y construir
+`cv2.8` cuando acabe la segunda pasada.
 
-`cv2.7` está publicado y es el entregable (49,802 candidatos, 22,710 entregables, π 0.69, `bands-v3`, `ranking-v2m`, juez en
-vivo, repuntuado con las 1,554 etiquetas CLAUDE); la lista del tester está en `docs/evidencia/tester/cv2.7/`; corren la
-segunda pasada `deep` (fin ≈ 18:30, actualizado a las 08:50 en `estado-actual.md`; decía «≈ 17:00» a las 08:10), el loader y el vectorizador; lo siguiente es vectorizar lo nuevo y construir `cv2.8`
-con π ≈ 0.86 cuando termine la pasada.
+## 2. Procesos vivos (observados a las 09:23)
+**Ninguno.** Sin procesos `python` ni `chrome-headless`; GPU 1.2 GB (escritorio); `ollama ps` vacío; sesión Dropi del
+MCP cerrada. RAM disponible en el host ≈ 400–550 MB con la VM de Docker reteniendo 12 GB (H-219). Disco C: 17.6 GB libres.
 
-## 2. Procesos vivos (observados hacia las 08:00)
-
-| Proceso | PID | Desde | Log | Estado | Detener sin perder trabajo | Reanudar |
-|---|---|---|---|---|---|---|
-| Segunda pasada `deep` del scraper (venv de DropTools) | 91508 (lanzador 90304) | 06:40 | `raw_data/logs/scraper-deep-pass2-*resume.log` | reanudada desde la página ≈ 822; 805 MB privados; un bucle bash del orquestador (desde 07:41) vigila «Pasada abortada / orden_inestable / Resumen deep» | Ctrl-C / SIGTERM (`interrumpido`, reanuda desde `start`) | [`mse-scraper-dropi` §3](skills/mse-scraper-dropi/SKILL.md) |
-| Loader daemon | 69340 | 25/09 22:20 | `raw_data/logs/loader-daemon-*.log` | activo, 626 MB | matarlo; procesa la cola al volver | [`mse-scraper-dropi` §8](skills/mse-scraper-dropi/SKILL.md) |
-| Vectorizador en bucle (`--max-cycles 600`, venv de DropTools) | 92692 (lanzador 91220; bucle bash desde 06:40) | 06:40 | `raw_data/logs/vectorizer-night.log` | 7.0 GB privados; vectoriza lo cargado después del corte de `cv2.7` | matar el bucle; reanuda solo | [`mse-refresco` §1](skills/mse-refresco/SKILL.md) (bucle exacto) |
-| Ollama | 16560 | 24/09 | — | servidor arriba; sin juez cargado (el de `cv2.7` se descargó a las 04:53, D-341) | — | — |
-| MCP de Playwright (Edge) | — | 25/09 | — | sesión de Dropi en `/dashboard/search` (para sondas) | — | re-login solo con autorización del día |
-
-Máquina (08:00): RAM disponible ≈ 0.5 GB, memoria comprometida libre ≈ 7 GB; la VM de WSL retiene ≈ 12 GB (H-219). **Disco C:
-17.6 GB libres** tras la limpieza de las 08:45 (caché de pip y un log viejo; eran 9.4 GB a las 08:00, por debajo del
-mínimo de D-187 (4), cuando se escribió este traspaso); la BD pesaba 19 GB.
+| Proceso | Estado al parar (09:22) | Cómo reanudarlo | Detalle |
+|---|---|---|---|
+| Segunda pasada `deep` del scraper | página 1,671/≈ 4,688 (35.6 %), 79,396 productos vistos en la pasada, 0×429; `state.json` guardado en la página 1,662 (`cursor` 100,260; se pierden ≤ 9 páginas) | mismo comando de `mse-scraper-dropi` §3 sin `SCRAPER_DEEP_START` (reanuda desde `raw_data/deep_state/state.json`); log nuevo `raw_data/logs/scraper-deep-pass2-<ts>-resume.log` | fin estimado ≈ 9 h de scraping tras reanudar |
+| Loader daemon | parado entre ciclos; **11 archivos `raw_data/*.jsonl` sin cargar** (≈ 9,000 productos) | `RAW_DIR=… py manage.py unified_product_winner --stage loader` (`mse-scraper-dropi` §8) | carga todo lo pendiente en el primer ciclo |
+| Vectorizador SigLIP (GPU) | al día (últimos ciclos con 0 productos) | venv de DropTools + `VECTORIZER_TEXT_PER_CYCLE=0 VECTORIZER_COMPILE=false … --stage vectorizer --skip-checks --max-cycles 600` en bucle (`mse-refresco` §1) | lanzarlo después del loader |
+| Alineación de `image_hashes` (`scripts/fix_image_hashes_alignment.py --apply --scope gallery`) | interrumpida a las 09:22 tras 34 min; filas escritas desconocidas (el script no imprime progreso); el `--dry-run` posterior no devolvió cifra (no verificado) | repetir `--dry-run --scope gallery` para ver cuántas quedan y luego `--apply --scope gallery --concurrency 4 --max-rps 6` (idempotente: solo toca filas desalineadas) | H-365, H-380 |
+| Agentes de la sesión | todos terminados; agente-bandas-2 detenido con informe parcial | relanzar con su brief y el estado de `feat/bands-v4` | §5 |
 
 ## 3. Datos y builds
+- Build publicado: `cv2.7` (05:59; repuntuado 06:39 con 1,554 etiquetas). No se volvió a repuntuar con b06/b07 (las
+  etiquetas nuevas se aplican en el siguiente `score_winners_v2`). `publish_build --list` no se pudo verificar a las 09:23
+  (comando lento; ver §8).
+- BD `mse_dev` (08:50): **190,085 productos** (22,094 posteriores al corte de las 23:45), 7,662 cuentas de proveedor;
+  `product_embeddings` fp16 175,943 (a las 08:41; el vectorizador siguió hasta quedar al día), `pair_scores` `ps2` 10.44 M.
+- Etiquetas: **CLAUDE 1,954** (b01…b07), HUMAN 0. Lote `b08` (cola `verif` del top-300 de `cv2.7`) **exportado y sin
+  anotar** en `docs/evidencia/etiquetas-claude/batches/b08/` (sin commit).
+- Precisión de las reglas (`docs/evidencia/etiquetas-claude/precision-reglas-cv2.7-b07.md`): `VISUAL_HIGH` ACCEPT 90 %,
+  `PHASH` 90 %, `TITLE_EXACT` 75 %, **`VISUAL_TITLE` ACCEPT 43 %**, `LOW_SIGNAL` REJECT 96–98 %, `PRICE_GAP` misma foto
+  REJECT 64 %.
 
-- Publicado **`cv2.7`** (05:59, D-340/D-362; repuntuado 06:39 con `b05`): universo 167,740 vendibles con corte 23:45 del 25;
-  `rv2.2` 11.2 M pares; `ps2`/`psb-v2`; `bands-v3`; `sg-v1`; juez en vivo 346 pares; `ranking-v2m`, π 0.6897, `q` +1.73.
-  116,310 clústeres PRODUCT (76.5 % de un listado), **49,802 candidatos, 22,710 entregables**, 0 candidatos de 2
-  identidades. `cv2.5` queda `ready`. Evidencia: `docs/evidencia/2026-09-26-refresco-cv2.7.md`, `manana/winners-cv2.7-b05.json`.
-- `mse_dev` **190,085 productos** (08:50; la cifra «≈ 205,000» de las 06:40 era errónea, ver `estado-actual.md`); catálogo estimado 243,200 ± 1,500 (captura–recaptura).
-- Etiquetas: **1,554 CLAUDE** (b01–b05), **0 HUMAN**. Del top-100 de `cv2.7`, 1 perdió la unicidad por `b05`.
-- `image_hashes`: 4,626 productos con la misma URL y pHash distintos (07:10); 250 corregidos a las 07:13 por
-  `scripts/fix_image_hashes_alignment.py --apply --limit 500` (rama `fix/ingenieria-2`, H-380); el resto espera al
-  orquestador.
-
-## 4. Ramas y worktrees (08:05)
-
-| Rama | Worktree | Dueño | Estado |
-|---|---|---|---|
-| `fix/ingenieria-2` | `../mse-wt-ing2` | agente-ingenieria-2 | `ranking_report --ranking` (H-375), identidades por muestra (H-373), `fix_image_hashes_alignment.py` (H-365), colas `rule:*` (D-314), lote `b06` (D-283), skills; **fusionada en `desarrollo` a las 08:34** (`fa66285`, 303 tests; cronología 08:34), tras que esta sección se escribiera «sin fusionar» a las 08:05 |
-
-Checkout principal: `desarrollo@90956a7`; `main` intacto; nada subido a `origin`.
+## 4. Ramas y worktrees
+| Rama | Worktree | Dueño | Estado | Último commit |
+|---|---|---|---|---|
+| `desarrollo` | checkout principal | orquestador | al día; sin commit solo `batches/b08/` (exportación sin anotar) | ver `git log -1` |
+| `feat/bands-v4` | `../mse-wt-bandas2` | agente-bandas-2 | **a medias**: análisis y borradores (`scripts/analysis/bands_v4_*.py`, `services/placeholder_frequency.py`, `docs/evidencia/2026-09-26-bands-v4.md`); `BANDS_V4` no existe en el código, sin tests, sin impacto medido | `3b11fdf` |
+| DropTools `feat/scraper-catalog-deep` | `C:\Users\guerr\Documents\DropTools-wt-scraper` | agente-scraper-profundo | funciona; sin fusionar en DropTools (decisión del dueño) | `9ff5796b` |
 
 ## 5. A medias (y cómo seguir)
-
-1. **Segunda pasada `deep`** (fin ≈ 18:30, ver §1): al terminar, vectorizar lo nuevo con `--prefer-created-before T` y construir
-   `cv2.8` con π ≈ 0.86 ([`mse-refresco`](skills/mse-refresco/SKILL.md), flags vigentes en su tabla).
-2. **Lote `b06`** (D-283 + D-314): exportado por el agente-ingenieria-2 en
-   `docs/evidencia/etiquetas-claude/batches/b06/` (100 `rule:PRICE_GAP` con la misma foto, 100 `rule:VISUAL_TITLE`,
-   100 `rule:LOW_SIGNAL` con visual ≥ 0.68 y título ≥ 0.85), **sin anotar**. Anotarlo con
-   [`mse-etiquetado`](skills/mse-etiquetado/SKILL.md) §2–§4 y medir el rescate de `PRICE_GAP` (≥ 30 % SAME/VARIANT).
-3. **Hashes desalineados**: `py scripts/fix_image_hashes_alignment.py --apply` (resto de `dup`, ≈ 8,800 filas, ≈ 8 min);
-   `--scope gallery` solo corrige ≈ 3 % de sus filas. Las filas huérfanas de `product_images` y el loader que no las
-   borra siguen pendientes (H-380, D-350 propuesta).
-4. **GPU libre:** E3 (juez con logprobs y doble orden) y E4 (reranker) sobre las 1,554 etiquetas; después, juez con
-   presupuesto sobre candidatos.
-5. **Tester:** entregar `tester/cv2.7/ganadores.md` cuando el dueño lo pida y recoger su veredicto («Revisión de pares»
-   mide el acuerdo humano–Claude, D-194).
+1. **`bands-v4` (D-371):** el agente propone quitar `VISUAL_TITLE` como ACCEPT (los pares quedarían en GRAY para `ps2` y el
+   juez) y, para `PRICE_GAP` misma foto, rechazar solo con marcador o tokens de combo/réplica (30/32 = 94 % dentro de
+   muestra). Falta: implementar `BANDS_V4` + tests, validación cruzada, comparar con todas las etiquetas y estimar el
+   impacto en candidatos con SQL. Mientras no esté medido, `cv2.8` sale con `bands-v3` (recomendación del propio agente).
+2. **Lote `b08`** (verif top-300 de `cv2.7`): anotar con la skill `mse-etiquetado` (anotadores de 60 pares, en tandas de 5
+   por la RAM), importar y repuntuar `cv2.7` o dejar que lo recoja `cv2.8`.
+3. **`cv2.8`** cuando termine la segunda pasada: skill `mse-refresco` (corte T = fin de la pasada, `--pi` = vendibles del
+   universo / 243,200 ≈ 0.86, `--q-logit-shift 1.73`, `--bands bands-v3`, `--ranking ranking-v2m`), cola `verif` del
+   top-100, exportación para el tester, `publish_build`.
+4. Alineación de `image_hashes` (§2) y borrado de 44,239 filas huérfanas de `product_images` (D-350, dueño).
+5. Experimentos GPU E3/E4 (juez con logprobs, reranker) cuando GPU y RAM estén libres.
 
 ## 6. Pendientes del dueño
-
-| # | Qué | Referencia |
-|---|---|---|
-| 1 | `UPDATE product_images …` del dominio de relleno (opcional; los lectores ya lo resuelven) y, nuevo, **borrar las filas huérfanas de `product_images`** (posiciones que ya no están en la galería: 44,239 filas de 14,296 productos a las 07:05) | D-184, H-380 |
-| 2 | `.wslconfig` con memoria acotada y reclamo automático | H-219 |
-| 3 | Disco: 17.6 GB libres (tras la limpieza de las 08:45; ver `estado-actual.md`) | H-279 |
-| 4 | Permisos del scraper (orden estable / por proveedor / ritmo) | cronología 09:05 del 25 |
-| 5 | Significado del «inventario privado» | D-313 |
-| 6 | Etiquetar en «Revisión de pares» (≥ 50 pares) | D-194 |
-| 7 | Push de `desarrollo` y cualquier cosa hacia `main` | D-001 |
+| # | Qué | Por qué es suyo | Referencia |
+|---|---|---|---|
+| 1 | `UPDATE product_images SET url = replace(url, 'https://cdn.example.com/', 'https://d39ru7awumhhs2.cloudfront.net/') WHERE url LIKE 'https://cdn.example.com/%';` | UPDATE masivo denegado al agente | D-184, H-216 |
+| 2 | DELETE de 44,239 filas huérfanas de `product_images` | borrado masivo | D-350 |
+| 3 | `%USERPROFILE%\.wslconfig`: `[wsl2] memory=8GB autoMemoryReclaim=gradual` y reiniciar WSL/Docker | la VM retiene 12 GB y no los devuelve ni vaciando su caché (medido 08:47) | H-219 |
+| 4 | Compactar `docker_data.vhdx` (234.6 GB; la BD ocupa 19 GB) parando Docker; opcional borrar `llama3.1:8b` y `llama3.2` de Ollama (≈ 7 GB) | parar Docker y borrar modelos son suyos | cronología 08:45 |
+| 5 | Permisos del scraper: orden estable (`order_by`), recorrido por proveedor, ritmo más rápido | denegados por el clasificador (25 sep 09:05) | H-211, H-215 |
+| 6 | Fusionar `feat/scraper-catalog-deep` en DropTools | repo suyo | evidencia scraper deep |
+| 7 | Qué significa «inventario privado» en Dropi; etiquetar 50–100 pares en «Revisión de pares» | conocimiento del negocio / acuerdo humano | D-189 |
+| 8 | Decidir si se sigue con `bands-v4` antes de `cv2.8` | cambia el criterio de fusión del build | D-371, H-390 |
 
 ## 7. Primeros pasos de la sesión siguiente
-
-1. Skill `mse-contexto` §1 y comparar esta foto con la realidad (procesos, `state.json` de la pasada,
-   `publish_build --list`, cronología desde las 06:45).
-2. Si la pasada terminó: cobertura y corte T para `cv2.8`; si abortó: reanudar.
-3. `fix/ingenieria-2` ya se fusionó (08:34, `fa66285`); solo falta borrar el worktree `../mse-wt-ing2` si sigue vivo.
-4. `py .claude/skills/mse-bitacora/scripts/bitacora_lint.py` tras las fusiones.
+1. Leer `docs/bitacora/estado-actual.md`, D-370…D-371, H-390…H-393 y este archivo; comprobar que nada quedó vivo
+   (`Get-CimInstance Win32_Process … python`).
+2. Reanudar loader → scraper → vectorizador (§2), en ese orden, vigilando la RAM (un solo proceso pesado; alarma < 150 MB).
+3. Reservar IDs (README: libres H-410+ / D-390+; H-400…H-409 / D-380…D-389 siguen sin usar por el agente-bandas-2).
+4. Decidir `bands-v4` (§5.1) y anotar `b08` (§5.2) mientras corre la pasada.
 
 ## 8. No verificado al escribir este traspaso
-
-- El avance exacto de la segunda pasada (página actual) y del vectorizador (pendientes): no se leyeron sus logs.
-- La UI (`runserver` + Vite) no se comprobó.
+- Cuántas filas de `image_hashes` escribió la alineación antes de pararla (el `--dry-run` de las 09:25 no devolvió cifra).
+- `publish_build --list` a las 09:23 (timeout); se asume `cv2.7` publicado como a las 06:45.
+- Si el vectorizador dejó algún producto posterior a las 09:20 sin embedding (el loader tenía 11 archivos sin cargar, así
+  que esos productos aún no están en la BD).
