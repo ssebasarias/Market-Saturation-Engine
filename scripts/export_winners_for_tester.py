@@ -41,7 +41,7 @@ LABELING_SHEET = """# Hoja de etiquetado — lista de ganadores
 1. Cada fila es un **producto** que, según el catálogo de Dropi que hemos leído, venden como mucho 2 proveedores (poca competencia). Tu trabajo: decir si lo venderías.
 2. **Foto** y **Dropi** abren la foto principal y la ficha del producto en Dropi (necesitas tu sesión de Dropi).
 3. **Precio venta** es lo que cobra el proveedor; **sugerido** es el precio de venta al público que sugiere; **margen** = sugerido − venta (en COP y en %). El sugerido lo pone el proveedor: juzga tú si es realista.
-4. **Proveedores (cuentas)**: cuántos proveedores distintos lo venden en nuestro catálogo (y cuántas cuentas de Dropi hay detrás). **P(≤2)** es la probabilidad estimada de que de verdad sean ≤ 2; **verificación** dice si revisamos los parecidos (VERIFIED) o quedan dudas (PENDING / UNVERIFIED).
+4. **Proveedores (cuentas)**: cuántos proveedores distintos lo venden en nuestro catálogo (y cuántas cuentas de Dropi hay detrás). **P(≤2)** es la probabilidad estimada de que de verdad sean ≤ 2; **verificación** dice si revisamos los parecidos (VERIFIED) o quedan dudas (PENDING / UNVERIFIED), y entre paréntesis quién los revisó: `claude` (el anotador Claude miró fotos y títulos de sus parecidos), `juez`/`judge`, `scorer` (solo un modelo de probabilidad), `mixed` (varios) o `none` (no tenía parecidos dudosos).
 5. **Tipo** (SIMPLE / VARIABLE con tallas o colores), **stock** (unidades en bodega) y **fotos** describen el listado.
 6. En **veredicto del tester** escribe una sola palabra: `ganador`, `no ganador` o `duda`.
 7. `ganador`: lo lanzarías con anuncios hoy (hay demanda, el margen da para pautar, se puede mostrar en un video, el proveedor parece serio).
@@ -66,11 +66,18 @@ def _md(text) -> str:
     return str(text).replace("|", "/").replace("\n", " ")
 
 
+def _basis_counts(rows) -> str:
+    from collections import Counter
+
+    c = Counter(r.verification_text for r in rows)
+    return ", ".join(f"{k} {n}" for k, n in sorted(c.items(), key=lambda kv: (-kv[1], kv[0]))) or "—"
+
+
 def collect(build: str, top: int, deliverable_only: bool):
     """(rows, source): the tester rows and where the ranking came from."""
     raw = list(WinnerV2.objects.filter(build_version=build, is_candidate=True).values_list(
         "cluster_id", "p_low_saturation", "verification_status", "rank", "rank_v2", "is_deliverable",
-        "winner_score_v2", "ranking_breakdown", "ranking_version"))
+        "winner_score_v2", "ranking_breakdown", "ranking_version", "breakdown"))
     if not raw:
         raise SystemExit(f"el build {build!r} no tiene candidatos en winners_v2")
     persisted = any(r[8] for r in raw)
@@ -87,8 +94,9 @@ def collect(build: str, top: int, deliverable_only: bool):
         info = {r[0]: dict(p_low=r[1], status=r[2], rank=r[3], rank_v2=by[r[0]].rank_v2,
                            deliverable=by[r[0]].is_deliverable, score=by[r[0]].winner_score_v2,
                            failed=by[r[0]].breakdown.get("gate", {}).get("failed", [])) for r in raw}
+    basis = {r[0]: te.basis_of(r[9]) for r in raw}  # D-321: judge / scorer / claude / mixed / none
     winners = [te.WinnerInfo(c, v["p_low"], v["status"], v["rank"], v["rank_v2"], v["deliverable"],
-                             tuple(v["failed"])) for c, v in info.items()]
+                             tuple(v["failed"]), *basis[c]) for c, v in info.items()]
     if deliverable_only:
         ordered = te.order_winners(winners, deliverable_only=True)
     else:
@@ -116,7 +124,9 @@ def write_outputs(out: Path, build: str, rows, source: str, n_cands: int, n_deli
          "- Cómo responder: [hoja-de-etiquetado.md](hoja-de-etiquetado.md). La misma tabla en `ganadores.csv` "
          "(UTF-8, se abre en Excel / Sheets) para rellenar las dos últimas columnas.",
          "- Precios en COP; margen = sugerido − venta; «prov. (cuentas)» = proveedores distintos (identidades) y cuentas "
-         "de Dropi entre los listados vendibles de hoy; P(≤2) = probabilidad de que lo vendan ≤ 2 proveedores.", ""]
+         "de Dropi entre los listados vendibles de hoy; P(≤2) = probabilidad de que lo vendan ≤ 2 proveedores; "
+         "verificación = estado y, si es VERIFIED, quién revisó sus parecidos (claude / judge / scorer / mixed / none).",
+         f"- Base de la verificación en estas filas: {_basis_counts(rows)}.", ""]
     header = ["nº", "título", "foto", "venta / sugerido / margen", "prov. (cuentas)", "P(≤2)", "verificación",
               "tipo", "stock", "Dropi", "veredicto del tester", "comentario"]
     L += ["| " + " | ".join(header) + " |", "|" + "|".join(["---:"] + ["---"] * (len(header) - 1)) + "|"]
@@ -128,7 +138,7 @@ def write_outputs(out: Path, build: str, rows, source: str, n_cands: int, n_deli
         L.append("| " + " | ".join([
             str(r.n), _md(r.title) + gate, f"[foto]({te.md_url(r.image_url)})" if r.image_url else "—",
             f"{_cop(r.sale_price)} / {_cop(r.suggested_price)} / {margin}", f"{r.n_identities} ({r.n_accounts})",
-            "—" if r.p_low is None else f"{r.p_low:.3f}", r.verification_status, typ, _cop(r.stock),
+            "—" if r.p_low is None else f"{r.p_low:.3f}", r.verification_text, typ, _cop(r.stock),
             f"[ver]({te.md_url(r.dropi_link)})" if r.dropi_link else "—", "", ""]) + " |")
     L.append("")
     (out / "ganadores.md").write_text("\n".join(L), encoding="utf-8")

@@ -71,6 +71,9 @@ class Command(BaseCommand):
                                  f"(default {wconfig.WINNERS_V1['pair_scores_version']}; D-148)")
         parser.add_argument("--no-pair-scores", action="store_true",
                             help="q of every pending gray pair from its tier (wv2.2 behaviour)")
+        parser.add_argument("--no-label-overlay", action="store_true",
+                            help="do not lay the HUMAN/CLAUDE labels of pair_labels over the decisions build "
+                                 "(only the verdicts the build recorded, as wv2.3; D-321)")
         parser.add_argument("--supplier-identity", default="build",
                             help="count supplier identities: build (default: the version the clusterizer recorded "
                                  "in the build; accounts for builds before 0023), auto, none, or a version (sg-v1)")
@@ -98,7 +101,8 @@ class Command(BaseCommand):
         cfg = wconfig.merged(alpha=opts["alpha"], pi=opts["pi"], min_listings=opts["min_listings"],
                              error_model=opts["error_model"], lam=opts["lam"],
                              lfdr_max=opts["lfdr_max"], pair_scores_version=opts["pair_scores_version"],
-                             use_pair_scores=False if opts["no_pair_scores"] else None)
+                             use_pair_scores=False if opts["no_pair_scores"] else None,
+                             label_overlay=False if opts["no_label_overlay"] else None)
         if not 0.0 < cfg["pi"] <= 1.0:
             raise CommandError("--pi must be in (0, 1]")
         if not 0.0 < cfg["alpha"] < 1.0:
@@ -154,7 +158,8 @@ class Command(BaseCommand):
                 "model_version": cfg["version"], "alpha": cfg["alpha"], "candidates": summary.get("candidates"),
                 "supplier_identity_version": summary.get("supplier_identity_version"),
                 "naive_winners": summary.get("naive_winners"), "fdr": summary.get("fdr"),
-                "written": summary["written"],
+                "written": summary["written"], "label_overlay": summary.get("label_overlay"),
+                "candidates_by_basis": summary.get("candidates_by_basis"),
                 "ranking": {k: summary["ranking"].get(k) for k in ("version", "deliverable", "excluded_by", "written")
                             if k in summary["ranking"]},
                 "pair_scores": {k: ps.get(k) for k in (
