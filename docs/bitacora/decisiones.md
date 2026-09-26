@@ -1474,3 +1474,39 @@ Formato: **ID · Fecha · Título** → Contexto / Opciones / Decisión / Eviden
 - **Contexto:** H-281 (clústeres con inventario privado 2.3 veces más saturados; ≈ 600 entregables de `cv2.5` lo tienen). No hay otra señal de demanda (H-075). Literatura: Zhu y Liu (2018) y Chevalier y Goolsbee (2003); research 05 §3.9.
 - **Propuesta:** añadir «usuarios con inventario privado» y «unidades» a la exportación del tester; confirmar con el dueño qué significa el campo; solo después, una bonificación acotada en ranking-v2. Guardar el stock por pasada para tener Δstock (`product_stock_log`).
 - **Estado:** propuesta; sin implementar.
+
+<!-- agente-experimentos: D-310 … D-319 (propuestas para el build de la mañana; rama exp/fusion-psf2). Evidencia: docs/evidencia/2026-09-26-experimentos-fusion-psf2.md -->
+
+## D-310 · 2026-09-26 · (propuesta) El build de la mañana puntúa ganadores con π medido: vendibles del universo / 243,200
+- **Contexto:** H-280/H-345 (N̂ ≈ 243,200 estable; π(`cv2.5`) = 0.440, puntuado con π = 1); H-343 (efecto moderado: −5 % de candidatos con π = 0.75; desaparecen los de 2 proveedores; el top-100 se mantiene). D-254.
+- **Propuesta:** `score_winners_v2 --pi <n_universo / 243200>` con `n_universo` = listados vendibles del universo del build (resumen de `build_clusters_v2`); ≈ 0.72–0.80 según el corte. Antes, `py scripts/exp/pi_sensitivity_lite.py --build <build> --pis 1.0,<π>` para el informe; después de cada tanda de la segunda pasada, `py scripts/exp/capture_recapture.py` para actualizar N̂.
+- **Riesgo:** con π bajo la cabeza cae en la misma banda de lfdr y el orden lo decide el margen (H-343); con π ≥ 0.72 no ocurre (P(S ≤ 2 | k = 1) ≥ 0.98).
+- **Estado:** propuesta.
+
+## D-311 · 2026-09-26 · (propuesta) No llevar la fusión de evidencia (D-250) al build; mantener `bands-v2vt + ps2 · psb-v2`
+- **Contexto:** H-340: con las fuentes de hoy (regla + `ps2`; el juez sin veredictos sobre etiquetas) la fusión no mejora el recobrado a igual precisión en `winners + intra` (base 94.3 % / 50.8 %; fusión 96 % / 37–39 %; híbridos ≈ `bands-v2 + ps2`).
+- **Propuesta:** no adoptar; repetir E1 cuando exista una fuente que separe dentro de `VISUAL_TITLE` (juez con logprobs, E3) y etiquetas en los estratos sin medir (D-314). `services/evidence_fusion.py` y `scripts/exp/fusion_evidence.py` quedan como banco de pruebas.
+- **Veredicto del experimento:** repetir con más datos.
+- **Estado:** propuesta.
+
+## D-312 · 2026-09-26 · (propuesta) `q` de ganadores recalibrada: `score_winners_v2 --q-logit-shift 1.73` (responde a D-190 (3))
+- **Contexto:** H-342 (`ps2` subestima ≈ 3.4× los duplicados pendientes; +1.73 en logit calibra la muestra probabilística, ECE 0.046 → 0.009 fuera de fold), H-332/D-303 (agente-ps3, misma conclusión), D-216.
+- **Propuesta:** fusionar `feat(winners)` de esta rama (opción `--q-logit-shift`, config `q_gray_logit_shift`, por par antes de `q_gray_scale`, registrada en `breakdown.params`; defecto 0 = `wv2.3`) y usar 1.73 en el build de la mañana mientras el scorer siga siendo `ps2`. Efecto en `cv2.5` (H-343): 51,298 → 40,533 candidatos (π = 1), 37,648 con π = 0.75. Si se re-ancla el prior del scorer (D-303 (b)), el desplazamiento se vuelve a medir con `scripts/exp/q_recalibration.py`.
+- **Estado:** propuesta.
+
+## D-313 · 2026-09-26 · (propuesta) Adoptar la columna `inventario_privado` en la exportación del tester, sin tocar el ranking
+- **Contexto:** H-346; D-256 pedía la columna antes de cualquier bonificación.
+- **Propuesta:** fusionar `feat(tester)` de esta rama y usarla en la exportación del build de la mañana. Con los veredictos del tester sobre esas filas se decide si entra en `rank_v2`.
+- **Veredicto del experimento:** adoptar (informativo).
+- **Estado:** propuesta.
+
+## D-314 · 2026-09-26 · (propuesta) Próximo lote de Claude estratificado por regla
+- **Contexto:** H-341 (`VISUAL_HIGH` con 2 etiquetas para 37,527 pares, `VISUAL_JACCARD` sin ninguna, `VISUAL_TITLE` 29 para 101,068), H-347 (`LOW_SIGNAL` con visual 0.68–0.78 y título alto esconde duplicados de ganadores), H-344 (`psx1` solo podría ayudar dentro de `VISUAL_TITLE`, sin etiquetas suficientes para saberlo).
+- **Propuesta:** 300 pares en orden md5 dentro de cada estrato: 80 `VISUAL_HIGH`, 80 `VISUAL_TITLE`, 60 `LOW_SIGNAL` con visual ≥ 0.68 y MiniLM ≥ 0.72, 40 `PHASH`, 20 `VISUAL_JACCARD`, 20 `GRAY_GENERIC_TITLE`. Con ellos, repetir E1 y E2 (`--train-batches` / `--holdout-batches` ya lo permiten).
+- **Estado:** propuesta.
+
+## D-315 · 2026-09-26 · (propuesta) No adoptar `psx1` (`psf-v2`); conservar el código de features como experimento
+- **Contexto:** H-344 (ΔAUC −0.002 [−0.015, +0.012]; ganancia solo en `TITLE_EXACT`, ya cubierto por las guardas).
+- **Propuesta:** `models/pair_scorer/psx1/` queda registrado (`features_version = psf-v1+psf-v2x`, «no puntuar `pair_scores`»); el cálculo de `psf-v2` (`pair_scorer/features_v2.py`) sirve para la tabla `product_context` de D-280 si se construye.
+- **Veredicto del experimento:** no adoptar.
+- **Estado:** propuesta.
