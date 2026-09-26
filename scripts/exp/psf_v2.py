@@ -219,7 +219,13 @@ def main() -> int:
     t0 = time.perf_counter()
 
     def say(msg):
-        print(f"[{time.perf_counter() - t0:7.1f}s] {msg}", flush=True)
+        try:
+            import psutil
+
+            rss = f" rss={psutil.Process().memory_info().rss / 2**20:,.0f} MB"
+        except Exception:  # noqa: BLE001
+            rss = ""
+        print(f"[{time.perf_counter() - t0:7.1f}s]{rss} {msg}", flush=True)
 
     products = F.load_product_table()
     phash = L.load_phash_pairs(LABELS_V1["phash_max_hamming"])

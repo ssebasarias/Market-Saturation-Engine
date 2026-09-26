@@ -219,16 +219,33 @@ def load_product_stats(pids_needed, lane_aggs: dict | None = None, *, fit_tfidf:
                         kocc_visual=kv, kocc_title=kt, tc_freq=tc_freq, burst=burst, codes=codes, tfidf=tfidf)
 
 
-def fit_title_tfidf(pids: np.ndarray, titles_of: dict[int, str], n_features: int = 2 ** 20):
-    """Char 3–5-gram TF-IDF (hashing, sublinear tf) with the IDF of every active sellable listing's title;
-    returns the L2-normalised rows of ``pids`` (CSR)."""
-    from sklearn.feature_extraction.text import HashingVectorizer, TfidfTransformer
+def fit_title_tfidf(pids: np.ndarray, titles_of: dict[int, str], n_features: int = 2 ** 20, chunk: int = 20_000):
+    """Char 3–5-gram TF-IDF (hashing, sublinear tf, smooth idf as scikit-learn) with the document frequencies of every
+    active sellable listing's title, accumulated in chunks (bounded memory); returns the L2-normalised rows of ``pids``
+    (CSR)."""
+    import scipy.sparse as sp
+    from sklearn.feature_extraction.text import HashingVectorizer
+    from sklearn.preprocessing import normalize
 
     hv = HashingVectorizer(analyzer="char_wb", ngram_range=(3, 5), n_features=n_features, alternate_sign=False,
                            norm=None, lowercase=True)
-    corpus = [t for (t,) in _q("""SELECT COALESCE(title_clean, title, '') FROM products
-                                  WHERE is_active AND listing_kind = 'PRODUCT'""")]
-    tt = TfidfTransformer(sublinear_tf=True, norm="l2")
-    tt.fit(hv.transform(corpus))
-    del corpus
-    return tt.transform(hv.transform([titles_of.get(int(p), "") for p in pids])).tocsr()
+    df = np.zeros(n_features, dtype=np.int64)
+    n_docs = 0
+    from django.db import connection
+
+    with connection.cursor() as cur:
+        cur.execute("""SELECT COALESCE(title_clean, title, '') FROM products
+                       WHERE is_active AND listing_kind = 'PRODUCT'""")
+        while True:
+            rows = cur.fetchmany(chunk)
+            if not rows:
+                break
+            X = hv.transform([r[0] for r in rows]).tocsc()
+            df += np.diff(X.indptr)
+            n_docs += len(rows)
+            del X, rows
+    idf = np.log((1.0 + n_docs) / (1.0 + df)) + 1.0
+    X = hv.transform([titles_of.get(int(p), "") for p in pids]).tocsr()
+    X.data = 1.0 + np.log(X.data)  # sublinear tf
+    X = X @ sp.diags(idf)
+    return normalize(X, norm="l2", copy=False).tocsr()

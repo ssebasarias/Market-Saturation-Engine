@@ -308,6 +308,10 @@ def main() -> int:
     ap.add_argument("--pairs-csv", default=None)
     ap.add_argument("--curves-csv", default=None)
     ap.add_argument("--json-out", default=None)
+    ap.add_argument("--train-batches", default="b01,b02,b03",
+                    help="label batches of the cross-validation (the 900 of the brief); '' = every batch")
+    ap.add_argument("--holdout-batches", default="b04",
+                    help="label batches kept out of everything and scored at the end with the final models")
     args = ap.parse_args()
     t0 = time.monotonic()
 
@@ -317,9 +321,13 @@ def main() -> int:
     cat = cdata.load_catalog(created_before=datetime.fromisoformat(CUT))
     say(f"catálogo al corte: {len(cat.pids):,} listados")
     group_map = si.load_group_map("sg-v1")
-    df = load_labels(args.build, cat, Path(args.oof_csv), Path(args.batches_dir), group_map)
-    say(f"etiquetas: {len(df)}")
-    exclude = set(zip(df["pid_a"].astype(int), df["pid_b"].astype(int)))
+    df_all = load_labels(args.build, cat, Path(args.oof_csv), Path(args.batches_dir), group_map)
+    exclude = set(zip(df_all["pid_a"].astype(int), df_all["pid_b"].astype(int)))
+    tb = [b for b in args.train_batches.split(",") if b.strip()]
+    hb = [b for b in args.holdout_batches.split(",") if b.strip()]
+    df = (df_all[df_all["batch"].isin(tb)] if tb else df_all).reset_index(drop=True)
+    hold = df_all[df_all["batch"].isin(hb)].reset_index(drop=True) if hb else df_all.iloc[:0]
+    say(f"etiquetas: {len(df_all)} en la BD; CV sobre {len(df)} ({','.join(tb) or 'todas'}); prueba externa {len(hold)}")
     unl = sample_unlabeled(args.build, args.sample, cat, group_map, exclude)
     say(f"muestra sin etiqueta: {len(unl):,} pares en {unl['stratum'].nunique()} estratos; juzgados {unl.attrs['n_judged']}")
     del cat
@@ -385,6 +393,10 @@ def main() -> int:
     final_lr = ef.StackedFusion(use_identity=False).fit(df["rgroup"].tolist(), df["p_src"].to_numpy(dtype=np.float64),
                                                         y, df["same_identity"].to_numpy(),
                                                         df["band_v2vt"].to_numpy(dtype=object))
+    def final_lr_pred(d):
+        return final_lr.predict(d["rgroup"].tolist(), d["p_src"].to_numpy(dtype=np.float64),
+                                d["same_identity"].to_numpy(), d["band_v2vt"].to_numpy(dtype=object))
+
     hyb_name = "híbrido: reglas precisas + LR"
     t_hyb = ef.threshold_at_precision(y, results[hyb_name]["oof"], 0.95) if hyb_name in results else float("nan")
     ds_final = ef.dawid_skene(ds_sources(df), y, ds_sources(unl), unl["weight"].to_numpy(dtype=np.float64),
@@ -402,8 +414,11 @@ def main() -> int:
       + (f" --pairs-csv {args.pairs_csv}" if args.pairs_csv else "")
       + (f" --curves-csv {args.curves_csv}" if args.curves_csv else "")
       + (f" --json-out {args.json_out}" if args.json_out else "")
+      + f" --train-batches {args.train_batches} --holdout-batches {args.holdout_batches}"
       + "".join(f" --extra-scorer {s}" for s in args.extra_scorer) + "`")
-    w(f"- Etiquetas: {len(df)} pares ({int((y == 1).sum())} positivos SAME/VARIANT, {int((y == 0).sum())} DIFFERENT, "
+    w(f"- Etiquetas CLAUDE en la BD: {len(df_all)}; validación cruzada sobre los lotes {', '.join(tb) or 'todos'} "
+      f"(las 900 del encargo) y prueba externa con {', '.join(hb) or '—'} ({len(hold)} pares).")
+    w(f"- Etiquetas de la CV: {len(df)} pares ({int((y == 1).sum())} positivos SAME/VARIANT, {int((y == 0).sum())} DIFFERENT, "
       f"{int((y < 0).sum())} UNSURE). Por cola: " + ", ".join(f"`{k}` {v}" for k, v in Counter(origin).most_common())
       + ". Por lote: " + ", ".join(f"{k} {v}" for k, v in sorted(Counter(batch).items())) + ".")
     w(f"- `ps2` usado: " + ", ".join(f"{k} {v}" for k, v in Counter(df['p_src_kind']).items())
@@ -434,6 +449,19 @@ def main() -> int:
         rows.append([f"`{g}`", len(sub), k1, k0, prop(k1, k1 + k0), n_pop])
     table(["motivo (regla)", "pares", "positivos", "DIFFERENT", "positivos / decisivos [Wilson 95 %]",
            "pares en la población (muestra ponderada)"], rows)
+
+    w("### 1.1 ¿Separa el scorer dentro de cada regla? (AUC del `p_same` fuera de fold dentro del motivo)")
+    w()
+    w("Si el scorer no ordena bien dentro de una regla, ninguna combinación con él puede corregir esa regla (H-242).")
+    w()
+    rows = []
+    src_cols = {"ps2": df["p_src"].to_numpy(dtype=np.float64), **extra}
+    for g in sorted(set(df["rgroup"])):
+        mg = (df["rgroup"] == g).to_numpy()
+        yy = y[mg]
+        rows.append([f"`{g}`", int((yy >= 0).sum()), int((yy == 1).sum())]
+                    + [ef.auc(yy, v[mg]) for v in src_cols.values()])
+    table(["motivo", "decisivos", "positivos"] + [f"AUC {k}" for k in src_cols], rows)
 
     w("## 2. Líneas base: bandas + `ps2` (`psb-v2`: ACCEPT p ≥ 0.50, REJECT p < 0.005) con el mismo `ps2` fuera de fold")
     w()
@@ -508,6 +536,32 @@ def main() -> int:
         rows.append([name, f"{int((band[fa] != bd.ACCEPT).sum())}/{int(fa.sum())}",
                      f"{int((band[gp] == bd.ACCEPT).sum())}/{int(gp.sum())}"])
     table(["decisión", "falsos ACCEPT de cv2.3 que ya no se aceptan", "positivos GRAY de cv2.3 aceptados"], rows)
+
+    if len(hold):
+        yh = hold["y"].to_numpy()
+        w(f"### 4.2 Prueba externa: lote(s) {', '.join(hb)} ({len(hold)} pares, {int((yh == 1).sum())} positivos, "
+          f"{int((yh == 0).sum())} DIFFERENT; colas " + ", ".join(f"`{k}` {v}" for k, v in Counter(hold['origin']).most_common())
+          + ")")
+        w()
+        w("Nada de estos pares entró en la CV ni en los umbrales: modelos y umbrales finales ajustados con las etiquetas "
+          "de la CV (umbral de la fusión = el de §6); `ps2` guardado (no vio este lote).")
+        w()
+        ph = final_lr_pred(hold)
+        hb_rows = []
+        for bname in ("bands-v2vt + ps2 (vigente)", "bands-v2 + ps2 (propuesta D-210)"):
+            o = outcome(yh, baseline_bands(hold, "v2vt" if "v2vt" in bname else "v2"))
+            hb_rows.append([bname, o["accept"], o["tp"], o["fp"], o["prec"], o["recall"], o["pos_rej"]])
+        sh = hold["same_supplier"].fillna(False).to_numpy(dtype=bool)
+        for name, sc in (("LR: regla + ps2 (P ≥ t*)", ph),
+                         ("híbrido: reglas precisas + LR", np.where(forced_accept(hold), np.inf, ph))):
+            t_use = t_star if name.startswith("LR") else t_hyb
+            o = outcome(yh, decide(sc, t_use, t_rej_star, sh))
+            hb_rows.append([name, o["accept"], o["tp"], o["fp"], o["prec"], o["recall"], o["pos_rej"]])
+        table(["decisión", "ACCEPT", "correctos", "falsos", "precisión [Wilson]", "recobrado", "positivos en REJECT"],
+              hb_rows)
+        w(f"AUC en la prueba externa: `ps2` {ef.auc(yh, hold['p_src'].to_numpy(dtype=np.float64)):.3f}; "
+          f"LR {ef.auc(yh, ph):.3f}.")
+        w()
 
     w("## 5. Calibración en la muestra probabilística (`gray` + `random`)")
     w()
@@ -593,6 +647,7 @@ def main() -> int:
             "ds_prior": ds_final.prior,
             "auc": {k: ef.auc(y, r["oof"]) for k, r in results.items()},
             "nested": {k: {s: outcome(y[m_], decisions[k][m_]) for s, m_ in subsets.items()} for k in decisions},
+            "baselines": {k: {s: outcome(y[m_], b_[m_]) for s, m_ in subsets.items()} for k, b_ in base.items()},
         }, ensure_ascii=False, indent=1, default=str), encoding="utf-8")
     return 0
 
