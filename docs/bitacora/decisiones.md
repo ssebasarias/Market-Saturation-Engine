@@ -1428,3 +1428,49 @@ Formato: **ID · Fecha · Título** → Contexto / Opciones / Decisión / Eviden
   5. **Gobernanza:** un revisor de bitácora (modelo Sonnet) cada ≈ 2 h que busque contradicciones, duplicados, decisiones sin evidencia y cosas ya intentadas; sus notas van a `docs/evidencia/revisiones-bitacora/`.
   6. **Informe de la mañana:** `docs/bitacora/informe-dia-2026-09-25.md` (se actualiza en cada hito) + una página HTML resumen; se entrega solo a petición del dueño.
 - **Estado:** vigente.
+
+<!-- agente-ingenieria: D-290 … D-299 (refresco 2: enriquecimiento en el build de pares, --build-version, kNN en hilos, informes con el scorer del build, vectorizador; rama fix/refresco-2). Evidencia: docs/evidencia/2026-09-26-ingenieria-refresco-2.md -->
+
+## D-290 · 2026-09-25 · (propuesta) `build_candidate_pairs` enriquece en memoria antes del `COPY` (implementa D-246)
+- **Contexto:** H-276: `enrich_candidate_pairs` tardó 68 min a 8.1 M pares por dos `UPDATE` masivos y dobló la tabla.
+- **Decisión propuesta:** el build calcula `visual_max_img` y el `phash_min_hamming` que falta con las mismas funciones
+  del enriquecimiento y los escribe en el `COPY` (por defecto; `--no-enrich` conserva el camino anterior).
+  `enrich_candidate_pairs` queda para builds con `--no-enrich` o anteriores y para rellenar lo que llegue después.
+- **Evidencia:** H-320 (0 discrepancias en 417,405 pares; 10.5 s frente a 35.9 s en tablas temporales sin WAL).
+- **Estado:** propuesta (rama `fix/refresco-2`); vigente si el orquestador la fusiona.
+
+## D-291 · 2026-09-25 · (propuesta) El próximo rebuild de pares se llama `rv2.2` (`--build-version`)
+- **Contexto:** D-241 / H-272: todos los rebuilds se llamaban `rv2.1` y la procedencia de `pair_scores` no los distinguía.
+- **Decisión propuesta:** `build_candidate_pairs --build-version rv2.2` en el próximo refresco y `score_candidate_pairs
+  --pairs-build rv2.2`; un nombre nuevo por rebuild desde entonces. El defecto sigue siendo `rv2.1` para no romper
+  nada (`train_pair_scorer --pairs-build` también).
+- **Estado:** propuesta.
+
+## D-292 · 2026-09-25 · (propuesta) kNN y pHash por bloques de filas en hilos (`MSE_RETRIEVAL_THREADS`)
+- **Contexto:** H-321: el `argpartition` de filas enteras en un núcleo era 2/3 del tiempo del kNN; a 240k el cálculo
+  de pares solo, con el código anterior, rondaba 1 h.
+- **Decisión propuesta:** bloques de 64 filas en `min(8, CPUs)` hilos (`MSE_RETRIEVAL_THREADS=1` vuelve al camino
+  secuencial); el pHash filtra propietarios solo sobre los aciertos. Resultado idéntico. `--chunk 1024` sigue
+  siendo el recomendado; `--chunk 512` si el vectorizador está en marcha.
+- **Estado:** propuesta.
+
+## D-293 · 2026-09-25 · (propuesta) Los informes usan el scorer y los umbrales del build (H-278)
+- **Decisión propuesta:** `supplier_identity_report.py` (`--pair-scores-version`) y `label_agreement_report.py`
+  (`--scorer-version`, `--scorer-accept`, `--scorer-reject`) resuelven el scorer desde `build_registry`
+  (`services/build_scorer.py`) y dicen de dónde salió; `build_clusters_v2` registra `scorer_config`.
+- **Evidencia:** H-327.
+- **Estado:** propuesta.
+
+## D-294 · 2026-09-25 · (propuesta) Vectorizador: un solo event loop, `gc`/`empty_cache` por ciclo y `--max-cycles` en un bucle externo
+- **Contexto:** H-218, H-324, H-328.
+- **Decisión propuesta:** operar el daemon con el código de `fix/refresco-2` en un bucle externo con
+  `--max-cycles 600` (≈ 1–1.5 h) en vez de `timeout 5400` (que mata a mitad de ciclo); vigilar la memoria privada que
+  ahora trae cada línea del log. Modo de operación en el runbook §3.1.
+- **Estado:** propuesta.
+
+## D-295 · 2026-09-25 · (propuesta) Con un corte T, el vectorizador corre con `--prefer-created-before T`
+- **Contexto:** H-275: la espera del corte de `cv2.5` duró 4.5 h porque los pendientes anteriores y posteriores a T se
+  entremezclaban por `product_id`.
+- **Decisión propuesta:** al fijar T (D-240/D-243), relanzar el vectorizador con `--prefer-created-before T` (o
+  `VECTORIZER_PREFER_BEFORE`): atiende primero lo anterior a T y completa cada ciclo con lo demás (H-325).
+- **Estado:** propuesta.
