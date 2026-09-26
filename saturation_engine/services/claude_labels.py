@@ -405,6 +405,9 @@ def manifest_markdown(meta: Mapping, records: Sequence[Mapping], images: Sequenc
     for q, info in meta["queue_info"].items():
         if info.get("verif"):
             lines += verif_manifest_lines(info["verif"], [r for r in records if r["queue"] == q])
+    rules = [(q, info["rule"]) for q, info in meta["queue_info"].items() if info.get("rule")]
+    if rules:
+        lines += rule_manifest_lines(rules, by_queue)
     notes = [f"- {q}: {i['note']}" for q, i in meta["queue_info"].items() if i.get("note")]
     if notes:
         lines += ["", "## Notas de las colas", "", *notes]
@@ -421,6 +424,26 @@ def manifest_markdown(meta: Mapping, records: Sequence[Mapping], images: Sequenc
 
 def _md_cell(text) -> str:
     return " ".join(str(text if text is not None else "—").replace("|", "/").split())
+
+
+def rule_manifest_lines(rules: Sequence[tuple[str, Mapping]], by_queue: Mapping[str, int]) -> list[str]:
+    """Sección de las colas ``rule:<MOTIVO>`` (D-314): un estrato por regla con su población, para ponderar."""
+    seed = next((r.get("options", {}).get("seed") for _, r in rules), None)
+    lines = ["", "## Colas por regla (estratos de `pair_decisions.reason`, D-314)", "",
+             f"Muestra aleatoria por `md5(semilla:pid_a:pid_b)`, semilla `{seed}`. «población» = pares del build con ese "
+             "motivo, entre proveedores distintos, con los dos listados vendibles hoy y los filtros de la regla; "
+             "«abiertos» = de ellos, sin etiqueta de las fuentes excluidas ni en otro lote. Peso de un par del lote = "
+             "abiertos / pares del lote.", "",
+             "| cola | origen | pares en el lote | población | abiertos | peso | filtros |",
+             "|---|---|---:|---:|---:|---:|---|"]
+    for q, r in rules:
+        n = by_queue.get(q, 0)
+        filt = json.dumps(r.get("filters") or {}, ensure_ascii=False) if r.get("filters") else "—"
+        lines.append(f"| {q} | `{r.get('origin')}` | {n} | {r.get('n_rule', 0):,} | {r.get('n_open', 0):,} | "
+                     f"{(r.get('n_open', 0) / n):,.1f} | {_md_cell(filt)} |" if n else
+                     f"| {q} | `{r.get('origin')}` | 0 | {r.get('n_rule', 0):,} | {r.get('n_open', 0):,} | — | "
+                     f"{_md_cell(filt)} |")
+    return lines
 
 
 def verif_manifest_lines(v: Mapping, records: Sequence[Mapping]) -> list[str]:

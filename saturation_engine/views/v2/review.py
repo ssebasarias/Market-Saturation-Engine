@@ -23,6 +23,9 @@ reuses these functions with ``label_sources=("HUMAN", "CLAUDE")``.
   (``verif:top``) and up to ``text_k`` title neighbours without a visual pair (``verif:text``);
   see ``verif_queue``. ``?top=``, ``?per_candidate=``, ``?text_k=`` (default 0 in the API: the title
   kNN takes minutes, H-352; the export script asks for 5).
+* ``rule:<REASON>`` — (scripts only, D-314) seeded random sample of the pairs one band rule decided in the build,
+  stratified by ``pair_decisions.reason``; ``LOW_SIGNAL`` and ``PRICE_GAP`` take optional signal filters. See
+  ``rule_queue``. Not offered by the API (a full pass over the rule's decisions).
 
 Without ``candidate_pairs`` — or with the table present but still empty —
 every strategy falls back to exact ``title_core`` pairs across suppliers
@@ -55,6 +58,7 @@ from .common import (
 )
 from .evidence import judgments_for_pairs, signals_for_pairs
 from .serializers import ORIGIN_RE, PairLabelInputSerializer, PairLabelSerializer, ReviewPairSerializer
+from .rule_queue import RuleOptions, is_rule_queue, rule_pairs
 from .verif_queue import VerifOptions, verif_pairs
 
 STRATEGIES = ("gray", "winners", "random", "verif")
@@ -525,19 +529,24 @@ def queue_pairs(
     ot: OptionalTables, strategy: str, build: str | None, limit: int, skip, *,
     band: tuple[float, float] = DEFAULT_BAND, include_judged: bool = False,
     label_sources=QUEUE_EXCLUDED_SOURCES, seed: int | None = None, verif: VerifOptions | None = None,
-    progress=None,
+    progress=None, rule: RuleOptions | None = None,
 ) -> dict:
     """Raw pairs of one queue, without a request (the API and ``scripts/export_review_pairs.py``).
 
-    Returns ``{raw, source, fallback, note, winners, has_candidate_pairs, verif}``; ``raw`` still needs
+    Returns ``{raw, source, fallback, note, winners, has_candidate_pairs, verif, rule}``; ``raw`` still needs
     :func:`enrich_pairs`. ``label_sources`` = sources whose labels take a pair out (HUMAN in the API);
-    ``seed`` only affects ``random``; ``verif`` (options) and ``progress`` only ``verif``.
+    ``seed`` only affects ``random``; ``verif`` (options) and ``progress`` only ``verif``; ``rule`` (options) only
+    the ``rule:<REASON>`` queues (D-314).
     """
-    if strategy not in STRATEGIES:
-        raise ValueError(f"estrategia desconocida {strategy!r}; use {list(STRATEGIES)}")
+    if strategy not in STRATEGIES and not is_rule_queue(strategy):
+        raise ValueError(f"estrategia desconocida {strategy!r}; use {list(STRATEGIES)} o rule:<MOTIVO>")
     has_cp = ot.has("candidate_pairs", "pid_a", "pid_b") and ot.has_rows("candidate_pairs")
-    note, winners_info, verif_info = None, None, None
-    if strategy == "verif":
+    note, winners_info, verif_info, rule_info = None, None, None, None
+    if is_rule_queue(strategy):
+        raw, source, rule_info = rule_pairs(ot, build, strategy, limit, skip, rule, label_sources=label_sources)
+        fallback = False
+        note = rule_info.get("note")
+    elif strategy == "verif":
         raw, source, verif_info = verif_pairs(ot, build, limit, skip, verif, label_sources=label_sources,
                                               progress=progress)
         fallback = False
@@ -558,7 +567,7 @@ def queue_pairs(
         source, fallback = "title_core", True
         note = "candidate_pairs no disponible: pares con title_core idéntico entre proveedores."
     return {"raw": raw, "source": source, "fallback": fallback, "note": note, "winners": winners_info,
-            "has_candidate_pairs": has_cp, "verif": verif_info}
+            "has_candidate_pairs": has_cp, "verif": verif_info, "rule": rule_info}
 
 
 class ReviewPairsView(APIView):
