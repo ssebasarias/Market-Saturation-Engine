@@ -263,6 +263,14 @@ def _rows(sql: str, params: list | None = None) -> list[tuple]:
         return cur.fetchall()
 
 
+def _cached_rows(cache: dict, sql: str, params: list | None = None) -> list[tuple]:
+    """``_rows`` memoised in ``cache`` by (SQL, parameters) (``load_build(row_cache=...)``)."""
+    key = (sql, repr(params))
+    if key not in cache:
+        cache[key] = _rows(sql, params)
+    return cache[key]
+
+
 def _f(x) -> float | None:
     return None if x is None else float(x)
 
@@ -449,6 +457,7 @@ def load_build(
     progress: Callable[[str], None] | None = None,
     supplier_identity: str | None = "build",
     cluster_ids: Collection[int] | None = None,
+    row_cache: dict | None = None,
 ) -> BuildData:
     """Load the PRODUCT clusters of ``build`` and all the evidence around them.
 
@@ -461,9 +470,14 @@ def load_build(
     every cluster (``cluster_of``, ``unit_suppliers``, families, the prior counts) still come from the whole build,
     and ``population`` keeps (k, has_visual) of every cluster so ``score_build`` fits the whole build's prior. The
     pairs, their labels and ``paired_pids`` are read only for the members of the selected clusters.
+
+    ``row_cache`` (a dict the caller keeps): the rows of every query of this function are memoised by (SQL,
+    parameters), so a second load of the same build and sample with another ``supplier_identity`` (the identity report
+    loads accounts and identities) does not read the pairs again; the identity mapping happens in Python.
     """
     cfg = cfg or WINNERS_V1
     selected = None if cluster_ids is None else frozenset(int(c) for c in cluster_ids)
+    fetch_rows = _rows if row_cache is None else (lambda sql, params=None: _cached_rows(row_cache, sql, params))
     say = progress or (lambda msg: log.info(msg))
     id_version, id_source = _identity_version(build, supplier_identity)
     group_of = si.load_group_map(id_version)
@@ -488,7 +502,7 @@ def load_build(
         "EXISTS (SELECT 1 FROM product_embeddings e WHERE e.product_id = p.product_id AND e.embedding_visual IS NOT NULL)"
         if has_pe else "FALSE"
     )
-    rows = _rows(
+    rows = fetch_rows(
         f"""SELECT m.cluster_id, p.product_id, p.supplier_id, p.is_active, p.listing_kind,
                    p.sale_price, p.suggested_price, {_STOCK_SQL} AS stock, {visual_sql} AS has_visual,
                    m.join_method
@@ -533,7 +547,7 @@ def load_build(
 
     sellable = {  # product -> supplier identity (the account without an identity map)
         int(pid): si.identity_of(group_of, sup)
-        for pid, sup in _rows(
+        for pid, sup in fetch_rows(
             "SELECT product_id, supplier_id FROM products WHERE is_active AND listing_kind = ANY(%s) "
             "AND supplier_id IS NOT NULL",
             [list(ELIGIBLE_LISTING_KINDS)],
@@ -558,16 +572,17 @@ def load_build(
         if selected is None:
             cross = "WHERE NOT same_supplier" if has_same else ""
             paired_pids = frozenset(
-                int(p) for (p,) in _rows(
+                int(p) for (p,) in fetch_rows(
                     f"SELECT pid_a FROM candidate_pairs {cross} UNION SELECT pid_b FROM candidate_pairs {cross}")
             )
         else:  # only the members of the sample are asked about (winner_score's has_pairs)
-            cross = "AND NOT same_supplier" if has_same else ""
+            cross = "AND NOT cp.same_supplier" if has_same else ""
             paired_pids = frozenset(
-                int(p) for (p,) in _rows(
-                    f"SELECT pid_a FROM candidate_pairs WHERE pid_a = ANY(%s) {cross} "
-                    f"UNION SELECT pid_b FROM candidate_pairs WHERE pid_b = ANY(%s) {cross}",
-                    [member_pids, member_pids])
+                int(p) for (p,) in fetch_rows(
+                    f"""SELECT u.pid FROM unnest(%s::bigint[]) AS u(pid)
+                        WHERE EXISTS (SELECT 1 FROM candidate_pairs cp WHERE cp.pid_a = u.pid {cross})
+                           OR EXISTS (SELECT 1 FROM candidate_pairs cp WHERE cp.pid_b = u.pid {cross})""",
+                    [member_pids])
             ) if member_pids else frozenset()
     pairs_raw: list[tuple] = []  # (a, b, band, was_gray, verdict, reason, visual, title, fused, verdict source)
     overlay: dict = {"enabled": False}
@@ -595,7 +610,7 @@ def load_build(
                     FROM unnest(%s::bigint[]) AS u(pid) JOIN pair_decisions d ON d.{side} = u.pid {join_cp}
                     WHERE {keep}""" for side in ("pid_a", "pid_b"))
             pair_params = [member_pids, src_build, member_pids, src_build]
-        for a, b, band, bi, reason, vis, ttl, fz, bs in _rows(pair_sql, pair_params) if member_pids else []:
+        for a, b, band, bi, reason, vis, ttl, fz, bs in fetch_rows(pair_sql, pair_params) if member_pids else []:
             verdict = _decision_verdict(band, bi, reason)
             fz = _f(fz) if fz is not None else fused_score(vis, ttl)
             pairs_raw.append((int(a), int(b), band, bi == GRAY, verdict, reason, _f(vis), _f(ttl), fz,
@@ -607,7 +622,7 @@ def load_build(
         # judged samples for q: the decisions build's own judge verdicts ...
         seen_j: set[tuple[int, int]] = set()
         vis_sel = "cp.visual_cos IS NOT NULL" if has_cp else "FALSE"
-        for a, b, bi, fz, rel, hv in _rows(
+        for a, b, bi, fz, rel, hv in fetch_rows(
             f"""SELECT d.pid_a, d.pid_b, d.band_initial, d.fused, d.judge_relation, {vis_sel}
                 FROM pair_decisions d {join_cp}
                 WHERE d.build_version = %s AND NOT d.same_supplier AND d.judge_relation IS NOT NULL""",
@@ -624,7 +639,7 @@ def load_build(
         if judge:
             keys = list(judge)
             n0 = len(judged)
-            for a, b, bi, fz, hv in _rows(
+            for a, b, bi, fz, hv in fetch_rows(
                 f"""SELECT d.pid_a, d.pid_b, d.band_initial, d.fused, {vis_sel} FROM pair_decisions d
                    JOIN unnest(%s::bigint[], %s::bigint[]) AS k(a, b) ON d.pid_a = k.a AND d.pid_b = k.b
                    {join_cp}
@@ -641,7 +656,7 @@ def load_build(
         judge = _judge_verdicts(None, cfg)
         trusted = _trusted_verdicts(member_pids)
         seen: set[tuple[int, int]] = set()
-        for a, bb, vis, ttl, jac, ph, pr, tce in _rows(
+        for a, bb, vis, ttl, jac, ph, pr, tce in fetch_rows(
             """SELECT pid_a, pid_b, visual_cos, title_cos_minilm, token_jaccard, phash_min_hamming,
                       price_ratio, title_core_equal
                FROM candidate_pairs
@@ -663,7 +678,7 @@ def load_build(
                                   None, None, None, hsrc or SRC_HUMAN))
         if judge:  # judged samples: every judged pair with the fallback band it would get
             keys = list(judge)
-            for a, bb, vis, ttl, jac, ph, pr, tce in _rows(
+            for a, bb, vis, ttl, jac, ph, pr, tce in fetch_rows(
                 """SELECT cp.pid_a, cp.pid_b, visual_cos, title_cos_minilm, token_jaccard, phash_min_hamming,
                           price_ratio, title_core_equal
                    FROM candidate_pairs cp
@@ -708,7 +723,7 @@ def load_build(
                   if id_version else "")
         counts = [
             int(n)
-            for (n,) in _rows(
+            for (n,) in fetch_rows(
                 f"""SELECT COUNT(DISTINCT {ident}) FROM products p {join_g}
                    WHERE p.is_active AND p.listing_kind = ANY(%s) AND p.supplier_id IS NOT NULL
                      AND p.title_core IS NOT NULL AND p.title_core <> '' GROUP BY p.title_core""",

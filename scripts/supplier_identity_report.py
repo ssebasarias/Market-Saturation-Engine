@@ -115,11 +115,13 @@ def build_params(build: str) -> dict:
     return {"pi": f(row[0]), "q_gray_logit_shift": f(row[1]), "p_cutoff": f(row[2])} if row else {}
 
 
-def score(build: str, identity: str, say, cfg: dict | None = None, cluster_ids=None):
-    """(puntuación, segundos, resumen de ``attach_pair_scores``); ``cluster_ids`` = solo esa muestra."""
+def score(build: str, identity: str, say, cfg: dict | None = None, cluster_ids=None, row_cache: dict | None = None):
+    """(puntuación, segundos, resumen de ``attach_pair_scores``); ``cluster_ids`` = solo esa muestra; ``row_cache``
+    compartido entre las dos cargas (cuentas e identidades leen los mismos pares)."""
     cfg = cfg or wconfig.merged()
     t0 = time.perf_counter()
-    data = load_build(build, cfg=cfg, supplier_identity=identity, progress=say, cluster_ids=cluster_ids)
+    data = load_build(build, cfg=cfg, supplier_identity=identity, progress=say, cluster_ids=cluster_ids,
+                      row_cache=row_cache)
     ps_info = attach_pair_scores(data, cfg, only_evidence_pairs=cluster_ids is not None)
     res = score_build(data, cfg)
     return res, round(time.perf_counter() - t0, 1), ps_info
@@ -322,8 +324,10 @@ def main(argv: list[str] | None = None) -> int:
         say(f"muestra: {len(cluster_ids):,} de {sum(sizes.values()):,} clústeres con vendibles "
             + ", ".join(f"{h} {len(chosen[h]):,}/{sizes[h]:,}" for h in STRATA))
 
-    acc, t_acc, _ = score(args.build, "none", say, cfg, cluster_ids)
-    idn, t_idn, ps_info = score(args.build, args.version, say, cfg, cluster_ids)
+    row_cache: dict = {}  # the second load (identities) reuses the rows of the first (accounts)
+    acc, t_acc, _ = score(args.build, "none", say, cfg, cluster_ids, row_cache)
+    idn, t_idn, ps_info = score(args.build, args.version, say, cfg, cluster_ids, row_cache)
+    row_cache.clear()
     sel_acc = sel_idn = None
     if cluster_ids is not None:
         cut = params.get("p_cutoff") if head_only else None
