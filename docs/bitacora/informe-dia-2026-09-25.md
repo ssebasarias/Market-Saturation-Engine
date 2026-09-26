@@ -1,56 +1,61 @@
 # Informe del día y la noche del 25 al 26 de septiembre de 2026 (para el dueño)
 
-> Borrador vivo: se actualiza en cada hito y se entrega cuando el dueño lo pida. Última actualización: 2026-09-25 22:30.
+> Borrador vivo: se actualiza en cada hito y se entrega cuando el dueño lo pida. Última actualización: 2026-09-26 04:10 (el build de la mañana `cv2.7` está en construcción; sus cifras se añaden al terminar).
 > Todo lo que se afirma tiene evidencia en `docs/evidencia/` o en la bitácora (`docs/bitacora/`). Lenguaje llano; los detalles técnicos están enlazados.
 
 ## 1. En una página
 
-- **Entramos de verdad a Dropi.** El scraper de DropTools hace login con contraseña y 2FA; además abrí una sesión real en el navegador del MCP y te envié las capturas (08:20).
-- **El catálogo de Dropi es ~10 veces más grande de lo que teníamos.** Anoche trabajábamos con 26,000 productos; hoy el scraper en modo profundo (un solo login, paginación de la API interna, ritmo humano, cero bloqueos 429) capturó **más de 180,000 productos únicos** en el día; el catálogo real ronda los **243,000** y unas **7,200 cuentas de proveedor**.
-- **Consecuencia inmediata:** el 27 % de los "ganadores" de anoche dejaron de serlo al aparecer más proveedores del mismo producto. La lista de anoche (`cv2.3`) no era fiable porque cubría el 11 % del catálogo. La lista de hoy (`cv2.5`, publicada a las 21:43) cubre el 45 %; la de la mañana cubrirá más.
-- **Entrené el sistema con mi criterio de dropshipper:** 900 pares de productos etiquetados (mismo producto / variante / distinto) mirando todas las fotos, con 10 anotadores en paralelo y revisión por muestreo mía (20 de 20 coincidencias). Con esas etiquetas medimos y corregimos: las reglas automáticas fusionaban mal 1 de cada 3 pares difíciles; ahora aciertan 96 % y el modelo de puntuación (`ps2`) 97 %.
-- **Descubrimos dos cosas que inflaban o deformaban el conteo de proveedores:** proveedores con varias cuentas (mismo teléfono o tienda; 245 cuentas eran 113 proveedores) y catálogos espejo (tiendas que clonan fotos y precios). Ya contamos identidades, no cuentas.
-- **La lista ya no premia baratijas:** con una compuerta de valor (precio, margen, stock, foto, título) y un orden explicable, el top pasó de "pin de uñas, control remoto, removedor" a productos de 58,000 a 500,000 COP con margen real. Falta marcar réplicas de marca y artículos para adultos (los verás señalados).
-- **Investigación:** 35 fuentes científicas y técnicas revisadas con citas (`docs/research/05`), con 8 pasos que faltan entre el clasificador y el clusterizador y experimentos en marcha esta noche.
+- **Entramos de verdad a Dropi.** El scraper de DropTools hace login con contraseña y 2FA; además abrí una sesión real en el navegador del MCP y te envié las capturas (08:20 del 25).
+- **El catálogo de Dropi es ~10 veces más grande de lo que teníamos.** Anoche trabajábamos con 26,000 productos; con el scraper en modo profundo (un solo login, paginación de la API interna, ritmo humano, **cero bloqueos 429 en 24 horas**) hoy hay **≈ 200,000 productos en la base**. Por captura-recaptura el catálogo real tiene **243,200 ± 1,500 productos** y ≈ 7,200 cuentas de proveedor; una pasada completa ve ≈ 63 % (el orden "aleatorio" repite ítems), por eso corre una segunda pasada.
+- **Consecuencia inmediata:** el 27 % de los "ganadores" de anoche dejaron de serlo al aparecer más proveedores del mismo producto. La lista de anoche (`cv2.3`, 11 % del catálogo) no era fiable; `cv2.5` (21:43, 45 %) mejoró; **`cv2.7` (mañana, ≈ 66 %)** es la que hay que probar.
+- **Entrené el sistema con mi criterio de dropshipper:** **1,262 pares etiquetados** (mismo producto / variante / distinto) mirando todas las fotos, con anotadores en paralelo y revisión mía por muestreo (20 de 20 coincidencias). Con esas etiquetas medimos y corregimos: las reglas automáticas fusionaban mal 1 de cada 3 pares difíciles; ahora aciertan ≈ 96 % y el modelo de puntuación 97 %. **Además verificamos uno por uno los 100 primeros de la lista** (lote b04): 5 perdieron la unicidad (otro proveedor vende lo mismo) y 1 tenía como foto una captura de pantalla; esas etiquetas ya deciden en el build de la mañana.
+- **Descubrimos cosas que deformaban el conteo de proveedores:** proveedores con varias cuentas (mismo teléfono o tienda), catálogos espejo (tiendas que clonan fotos y precios), fotos marcador («PRODUCTO PRIVADO») que se emparejaban entre sí, y precios de paquete (x10, docena) que rompían fusiones correctas. Todo eso ya está corregido en el pipeline.
+- **La lista ya no premia baratijas:** compuerta de valor (precio, margen, stock, foto, título) y orden explicable; el top pasó de "pin de uñas, control remoto, removedor" a productos de 58,000 a 500,000 COP con margen real. Réplicas de marca y artículos para adultos siguen apareciendo: los verás señalados para que el tester los juzgue.
+- **Corregimos la certeza de "único":** el sistema puntuaba como si viéramos el 100 % del catálogo; ahora usa la cobertura medida (π) y una probabilidad recalibrada de duplicado pendiente (el modelo la subestimaba 3.4 veces). Con eso, en `cv2.5` los candidatos bajarían de 51,298 a ≈ 37,600 y los entregables de 24,791 a ≈ 17,500, sin tocar el top-100.
+- **Investigación:** 35 fuentes científicas y técnicas revisadas con citas (`docs/research/05`); de sus 8 propuestas probamos 4 esta noche con datos: 2 se adoptaron (cobertura π, recalibración) y 2 se descartaron por no mejorar (fusión de evidencia, features anti-hubness). La auditoría 2 del pipeline midió tu intuición: un vecino visual solo es el mismo producto con similitud ≥ 0.95 (97 %); entre 0.78 y 0.85 casi nunca (4.5 %).
 
 ## 2. Qué hay para que pruebes (cuando lo pidas)
-- Lista para el tester: `docs/evidencia/tester/<build>/ganadores.md` (top-100 entregables con foto, precios, margen, proveedores/cuentas, enlace a Dropi y columnas para tu veredicto) y `hoja-de-etiquetado.md` (instrucciones de 10 líneas).
-- Interfaz: «Ganadores v2» con el filtro «entregables» y el orden «Ranking v2 (valor)»; «Revisión de pares» para que tú o el tester etiqueten (mide el acuerdo humano–Claude).
+- Lista para el tester: `docs/evidencia/tester/cv2.7/ganadores.md` (top-100 entregables con foto, precios, margen, proveedores/cuentas, base de verificación, inventario privado, enlace a Dropi y columnas para tu veredicto) y `hoja-de-etiquetado.md`. Si `cv2.7` no se publica a tiempo, la de `cv2.5` está en `docs/evidencia/tester/cv2.5/`.
+- Interfaz: «Ganadores v2» con filtros «entregables» y «Resueltos por» (incluye «verificado (claude)»), orden «Ranking v2 (valor)»; «Revisión de pares» con la pestaña «Verificación» para que tú o el tester etiqueten (mide el acuerdo humano-Claude).
 
-## 3. Cómo se hizo (resumen de pasos nuevos respecto a tu lógica inicial)
-1. Scraping profundo por API con un solo login (repo DropTools, rama `feat/scraper-catalog-deep`).
-2. Etiquetas de Claude como verdad-terreno y calibración de reglas, modelo de puntuación y bandas (`bands-v2vt`, `ps2`, próximamente `ps3`).
-3. Identidad de proveedor (`sg-v1`): teléfono, tienda o nombre+ciudad unen cuentas.
-4. Compuerta de valor y ranking v2 para la lista entregable.
-5. Corte por fecha para builds reproducibles mientras el catálogo sigue creciendo.
-6. Corrección del dominio de imágenes del loader (afectaba a todas las descargas de hoy).
-7. Carpeta `.claude/` con skills, agentes y handoff para que cualquier sesión retome el trabajo.
+## 3. Pasos nuevos respecto a tu lógica inicial (entre el "clasificador" y el "clusterizador")
+1. Scraping profundo por API con un solo login y reanudable (repo DropTools, rama `feat/scraper-catalog-deep`); segunda pasada para el 20 % que el orden aleatorio omite.
+2. Etiquetas de Claude como verdad-terreno; calibración de reglas, scorer y bandas (`bands-v3`, `ps2`); cola de **verificación de la cabeza de la lista** antes de cada entrega.
+3. Identidad de proveedor (`sg-v1`): teléfono, tienda o nombre+ciudad unen cuentas; se cuentan identidades, no cuentas.
+4. Guardas de precisión: códigos de modelo, títulos genéricos, precio consciente de paquetes, fotos marcador.
+5. Cobertura medida (π) y recalibración de la probabilidad de duplicado en el cálculo de "≤ 2 proveedores".
+6. Compuerta de valor y ranking v2 (`ranking-v2m`) para la lista entregable; columna de inventario privado (posible señal de demanda, por confirmar contigo).
+7. Corte por fecha para builds reproducibles mientras el catálogo crece; enriquecimiento de pares dentro de la construcción (de 86 min a 15 min).
+8. Carpeta `.claude/` con 7 skills, 8 agentes y handoff para que cualquier sesión retome el trabajo; revisor de bitácora.
 
 ## 4. Lo que aprendimos de Dropi (hechos medidos)
-- Límite de 50 peticiones por ventana; con 12 por minuto no hubo ningún bloqueo en todo el día. Errores 400 transitorios en offsets profundos (reintentables).
-- El orden "aleatorio" del catálogo se comporta como muestreo con reemplazo: una pasada completa ve ~63 % de los productos; dos, ~86 %. Por eso corre una segunda pasada esta noche y el conteo de proveedores se corrige con la cobertura medida (π).
-- El índice no trae ventas ni fecha; sí trae stock por bodega y un campo de inventario privado que podría ser señal de demanda (por confirmar contigo).
-- La búsqueda por texto de Dropi no sirve como censo (0–4 resultados por frase).
+- Límite de 50 peticiones por ventana; a 12 por minuto no hubo ningún bloqueo en 24 h. Errores 400 transitorios en offsets profundos (reintentables).
+- El orden "aleatorio" del catálogo se comporta como muestreo con reemplazo: una pasada ve ~63 %; dos, ~86 %. Un recorrido proveedor por proveedor daría 100 % (≈ 24 h) pero requiere tu autorización de permisos.
+- El índice no trae ventas ni fecha; sí stock por bodega e inventario privado (2.4 % de productos; se correlaciona con más proveedores).
+- La búsqueda por texto de Dropi no sirve como censo (0-4 resultados por frase).
 
-## 5. Números del día (con fuente)
-| Qué | Anoche | Hoy 22:30 | Fuente |
+## 5. Números (con fuente)
+| Qué | Anoche | Ahora | Fuente |
 |---|---|---|---|
-| Productos en la base | 25,958 | ≈ 150,000 y subiendo | `estado-actual.md`, logs del loader |
-| Cobertura del catálogo | ≈ 11 % | ≈ 45 % en `cv2.5`; ≈ 63 % al cerrar la pasada | H-214, H-280 |
-| Etiquetas de pares | 0 | 900 (CLAUDE) | `2026-09-25-etiquetas-claude.md` |
-| Precisión de fusiones automáticas (pares difíciles) | 67 % | 96 % (`bands-v2vt`) | `2026-09-25-calibracion-etiquetas.md` |
-| Candidatos / entregables | 16,961 / — | 51,298 / 24,791 (`cv2.5`) | `2026-09-25-refresco-cv2.5.md` |
-| Cuentas → identidades de proveedor | — | 5,680 → 5,551 | `2026-09-25-supplier-identity.md` |
-| Tests del proyecto | 827 | 1,020+ | cronología |
+| Productos en la base | 25,958 | ≈ 200,000 (+ segunda pasada en curso) | logs del loader, `estado-actual.md` |
+| Catálogo real estimado | desconocido | 243,200 ± 1,500 | H-280, `05-anexo-mediciones` |
+| Cobertura del build | 11 % (`cv2.3`) | 45 % (`cv2.5`) → ≈ 66 % (`cv2.7`) | H-214, H-280, refresco |
+| Etiquetas de pares | 0 | 1,262 (CLAUDE) | `2026-09-25-etiquetas-claude.md` |
+| Precisión de fusiones automáticas (pares difíciles) | 67 % | 96 % (`bands-v2vt`/`v3`) | calibración, bands-v3 |
+| Candidatos / entregables | 16,961 / — | 51,298 / 24,791 (`cv2.5`, π = 1) → `cv2.7` pendiente | refresco cv2.5 / cv2.7 |
+| Cuentas → identidades de proveedor | — | 5,680 → 5,551 (cv2.5); actualizado en cv2.7 | supplier-identity |
+| Tiempo pares + enriquecimiento | 86 min (cv2.5) | 15 min (cv2.7) | manana-tiempos |
+| Tests del proyecto | 827 | 1,151 | cronología |
 
 ## 6. Pendientes que necesitan tu decisión
-- Ejecutar el `UPDATE` de `product_images` (D-184) cuando estés en el PC.
-- Reglas de permiso si quieres orden estable o ritmo más rápido en el scraper (denegadas al agente por el clasificador).
+- `UPDATE product_images …` (D-184) cuando estés en el PC (las URL con dominio de relleno se resuelven al leer, pero la base sigue sucia).
+- RAM: la VM de Docker retiene ≈ 12 GB y frenó toda la noche; añade en `%USERPROFILE%\.wslconfig` `[wsl2] memory=8GB` y `autoMemoryReclaim=gradual` y reinicia WSL/Docker (H-219).
+- Disco C: quedan ≈ 13 GB; la base ocupa ≈ 17 GB. Liberar o mover.
+- Permisos para orden estable / recorrido por proveedor / ritmo del scraper (denegados al agente).
 - Confirmar qué significa el «inventario privado» en Dropi.
-- Liberar espacio en C: (quedan ~15 GB; la base ya ocupa 15 GB) o mover la base a otro disco.
-- Etiquetar 50–100 pares en «Revisión de pares» para medir el acuerdo contigo o con el tester.
+- Etiquetar 50-100 pares en «Revisión de pares» para medir el acuerdo contigo o con el tester.
 
-## 7. Cronología de la noche (se completa)
-- 21:43 `cv2.5` publicado. 21:52 plan de la noche (D-186). 22:03 lote b03 (900 etiquetas). 22:25 `.claude/` fusionado. …
+## 7. Cronología de la noche
+- 21:43 `cv2.5` publicado · 21:52 plan D-186 · 22:03 lote b03 (900 etiquetas) · 22:25 `.claude/` · 22:30 revisión bibliográfica (35 fuentes) · 23:05 primera pasada completa (188k únicos en el día) · 23:09 segunda pasada (abortó por RAM, reanudada 00:00) · 23:45 ingeniería del refresco (pares 6× más rápidos, vectorizador sin fuga) · 23:52 cola de verificación y lote b04 (362 pares del top-100) · 00:02 `ps3` descartado con datos · 01:05 experimentos (π, `q`) · 02:36 `bands-v3` · 02:37 build de la mañana en marcha (pares 15 min, `ps2` 8 min, clústeres con juez desde 03:50) …
 
-_(Continúa: resultados de la noche, build de la mañana, lista final para el tester.)_
+_(Se completa con las cifras de `cv2.7`, la comparación con `cv2.5` y la lista final para el tester.)_
