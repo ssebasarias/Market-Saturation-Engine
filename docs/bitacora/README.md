@@ -66,6 +66,7 @@ estaban en D-012 (H-145).
 | agente-refresco-manana † (cadena completa de la mañana del 2026-09-26: `rv2.2`, `ps2`, `sg-v1`, `cv2.7` con juez en vivo, ganadores con π medido y `q` recalibrada, lista del tester, cola `verif` `b05`; checkout principal, sin cambios de código) | H-370…H-379 | D-340…D-349 | [evidencia](../evidencia/2026-09-26-refresco-cv2.7.md) |
 | agente-bandas † (`bands-v3`: `PRICE_GAP` consciente de paquetes, fotos marcador; `ranking-v2m`; rama `feat/bands-v3`) | H-360…H-369 | D-330…D-339 | [evidencia](../evidencia/2026-09-26-bands-v3.md) |
 | orquestador-noche (25→26 sep: adopciones D-360…D-364; hallazgos en el rango diurno H-217…H-219) † | — | D-360…D-369 | [informe-dia-2026-09-25.md](informe-dia-2026-09-25.md) |
+| agente-ingenieria-2 † (`ranking_report --ranking`, informe de identidades por muestra, alineación de `image_hashes`, cola `rule`, lote `b06`; rama `fix/ingenieria-2`) | H-380…H-389 | D-350…D-359 | [evidencia](../evidencia/2026-09-26-ingenieria-2.md) |
 | **libres** | **H-155…H-159, H-177…H-179, H-390 en adelante** | **D-090…D-099, D-135…D-139, D-166…D-169, D-370 en adelante** | — |
 
 Una sesión nueva pide un rango libre al orquestador (o al dueño) y lo anota en esta tabla **antes** de escribir
