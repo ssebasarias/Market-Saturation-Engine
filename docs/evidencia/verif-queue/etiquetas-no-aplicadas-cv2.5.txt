@@ -1,0 +1,10 @@
+# salida de: py <runner de solo lectura> docs/evidencia/verif-queue/etiquetas-no-aplicadas-cv2.5.sql (2026-09-25 23:41, mse_dev, 32.6 s)
+grupo	st	candidatos	con_pares_etiquetados_no_aplicados	pending_todos_grises_etiquetados	con_algun_positivo
+candidato	PENDING	13707	87	53	19
+candidato	UNVERIFIED	1244	0	0	0
+candidato	VERIFIED	11556	9	0	6
+entregable	PENDING	13992	32	8	10
+entregable	UNVERIFIED	671	0	0	0
+entregable	VERIFIED	10028	16	0	1
+top-100	PENDING	19	1	1	0
+top-100	VERIFIED	81	0	0	0
