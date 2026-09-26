@@ -28,7 +28,8 @@ Sí faltan pasos, y los datos dicen cuáles:
    para agrupar FAMILY; el emparejamiento decide con coseno visual + título + `ps2`, sin saber qué es el producto ni cuán
    poblado está su vecindario (`clustering_v2/pipeline.py`: el concepto entra en el paso 7, familias). Y aunque entrara,
    no serviría como está: cubre el **16.7 %** del universo y está tan fragmentado (9,171 claves para 17,858 listados) que dos
-   listados que son el mismo producto comparten `concept_key` solo en el 18–23 % de los casos (H-313).
+   vecinos visuales ≥ 0.93 (el mismo producto ≈ 80 % de las veces) comparten `concept_key` solo el 18–23 % de las veces, y
+   los positivos etiquetados con ficha en los dos lados, el 59 % (H-313).
 2. **Su lógica del vecino visual es correcta en la dirección y hay que medirla, no aplicarla tal cual.** Un vecino visual de
    otro proveedor es el mismo producto el **4.5 %** de las veces con coseno 0.78–0.85, el **23 %** con 0.85–0.90, el **45 %**
    con 0.90–0.93, el **79 %** con 0.93–0.953 y el **97 %** por encima (H-311). El 45 % de los listados tiene ≥ 3 vecinos
