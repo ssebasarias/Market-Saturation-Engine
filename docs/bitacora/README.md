@@ -61,8 +61,9 @@ estaban en D-012 (H-145).
 | agente-arquitectura † (auditoría 2 del pipeline con `cv2.5`, pasos faltantes; rama `docs/auditoria-pipeline-2`) | H-310…H-319 | D-280…D-289 | [evidencia](../evidencia/2026-09-25-auditoria-pipeline-2.md) |
 | agente-ingenieria † (enriquecimiento dentro de los pares, informes con el scorer del build, fuga del vectorizador; rama `fix/refresco-2`) | H-320…H-329 | D-290…D-299 | [evidencia](../evidencia/2026-09-26-ingenieria-refresco-2.md) |
 | agente-ps3 † (scorer `ps3` con 900 etiquetas, umbrales `psb-v3`) | H-330…H-339 | D-300…D-309 | [evidencia](../evidencia/2026-09-26-scorer-ps3.md) |
+| agente-verif † (cola `verif` para verificar la cabeza de la lista y base de verificación `claude`; rama `feat/verif-queue`) | H-350…H-359 | D-320…D-329 | [evidencia](../evidencia/2026-09-26-verif-queue.md), [etiquetas-claude.md §2.5](../etiquetas-claude.md), [winners-v2.md §13](../winners-v2.md) |
 | agente-experimentos † (experimentos E1, E2, E5, E6, E7 de la revisión 05: fusión de evidencia, `psf-v2`, π medido, inventario privado, captura–recaptura; rama `exp/fusion-psf2`) | H-340…H-349 | D-310…D-319 | [evidencia](../evidencia/2026-09-26-experimentos-fusion-psf2.md) |
-| **libres** | **H-155…H-159, H-177…H-179, H-350 en adelante** | **D-090…D-099, D-135…D-139, D-166…D-169, D-320 en adelante** | — |
+| **libres** | **H-155…H-159, H-177…H-179, H-360 en adelante** | **D-090…D-099, D-135…D-139, D-166…D-169, D-330 en adelante** | — |
 
 Una sesión nueva pide un rango libre al orquestador (o al dueño) y lo anota en esta tabla **antes** de escribir
 el primer ID. Si dos entradas comparten ID por error (ya pasó con H-003, ver H-146), no se renumera la antigua: se
@@ -71,6 +72,11 @@ añade una nota en la nueva.
 ## Cómo continuar
 
 Guía para una sesión nueva, humana o agente, que retoma el proyecto.
+
+Con Claude Code, empiece por [`.claude/README.md`](../../.claude/README.md): traspaso de la última sesión
+(`.claude/HANDOFF.md`), skills con los procedimientos y comandos verificados (contexto, scraper, refresco, etiquetado,
+calibración, bitácora, cierre de sesión) y briefs base de los agentes. La bitácora sigue siendo la fuente de los
+porqués y de las cifras (D-270).
 
 ### 1. Orden de lectura
 

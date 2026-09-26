@@ -23,6 +23,11 @@ ignored: it cannot change the supplier count. A pair that the clusterizer's
 calibrated scorer decided (``reason`` ``SCORER_ACCEPT`` / ``SCORER_REJECT``, D-147)
 is not a judge verdict: a scorer REJECT is resolved like a rule REJECT and a scorer
 ACCEPT left in another cluster is an "accepted but unmerged" unit.
+
+Every verdict carries its source (``PairEvidence.verdict_source``: ``JUDGE``, ``HUMAN`` or
+``CLAUDE``). ``verification_basis`` turns the counts into the basis of the verification shown on
+the card (D-149 (1), D-321): ``judge`` (judge or human label), ``scorer``, ``claude`` (pairs decided
+by a CLAUDE label, any band), ``mixed`` (more than one of them) or ``none``.
 """
 
 from __future__ import annotations
@@ -38,6 +43,41 @@ SAME, DIFFERENT = "SAME", "DIFFERENT"
 
 #: reasons of the pairs the clusterizer's calibrated scorer decided (clustering_v2.bands, D-147)
 SCORER_REASONS = frozenset({"SCORER_ACCEPT", "SCORER_REJECT"})
+
+#: who gave a pair its SAME / DIFFERENT verdict (``PairEvidence.verdict_source``)
+SRC_JUDGE, SRC_HUMAN, SRC_CLAUDE = "JUDGE", "HUMAN", "CLAUDE"
+LABEL_SOURCES = frozenset({SRC_HUMAN, SRC_CLAUDE})
+
+#: basis of the verification of a cluster (D-149 (1); ``claude`` D-321)
+BASIS_JUDGE, BASIS_SCORER, BASIS_CLAUDE, BASIS_MIXED, BASIS_NONE = "judge", "scorer", "claude", "mixed", "none"
+VERIFICATION_BASES = (BASIS_JUDGE, BASIS_SCORER, BASIS_CLAUDE, BASIS_MIXED, BASIS_NONE)
+
+
+def _count(value) -> int:
+    try:
+        return max(0, int(value or 0))
+    except (TypeError, ValueError):
+        return 0
+
+
+def verification_basis(counts: Mapping | None) -> str:
+    """Basis of the verification from ``breakdown.pending`` counts. Pure.
+
+    ``gray_judged`` = gray pairs with a verdict (judge, human or CLAUDE label); ``gray_claude`` / ``gray_human`` =
+    those decided by a CLAUDE / HUMAN label; ``pairs_claude`` / ``pairs_human`` = external pairs of any band decided by
+    a CLAUDE / HUMAN label; ``gray_scored`` = gray pairs the calibrated scorer decided. Absent keys = 0 (builds scored
+    before wv2.3 / wv2.4). Judge = the judge's gray verdicts plus the human labels of any band (a human label counts
+    as the judge, as before D-321).
+    """
+    c = counts if isinstance(counts, Mapping) else {}
+    claude = _count(c.get("pairs_claude"))
+    judge = (max(0, _count(c.get("gray_judged")) - _count(c.get("gray_claude")) - _count(c.get("gray_human")))
+             + _count(c.get("pairs_human")))
+    scorer = _count(c.get("gray_scored"))
+    used = [b for b, n in ((BASIS_JUDGE, judge), (BASIS_SCORER, scorer), (BASIS_CLAUDE, claude)) if n]
+    if not used:
+        return BASIS_NONE
+    return used[0] if len(used) == 1 else BASIS_MIXED
 
 KIND_JUDGED_SAME = "judged_same"
 KIND_ACCEPT = "accept_unmerged"
@@ -142,6 +182,7 @@ class PairEvidence:
     reason: str | None = None
     fused: float | None = None  # 0.6·visual + 0.4·title (title alone without visual), as the clusterizer
     p_same: float | None = None  # calibrated P(same product) of pair_scores (None = no score), D-148
+    verdict_source: str | None = None  # JUDGE / HUMAN / CLAUDE when ``verdict`` is set (D-321)
 
     @property
     def scorer_decided(self) -> bool:
@@ -169,6 +210,8 @@ class PairEvidence:
         }
         if self.p_same is not None:
             out["p_same"] = round(float(self.p_same), 4)
+        if self.verdict is not None and self.verdict_source:
+            out["verdict_source"] = self.verdict_source
         return out
 
 
@@ -198,6 +241,11 @@ class ClusterEvidence:
     n_scorer_accept_pairs: int = 0  # ... of those, SCORER_ACCEPT (left in another cluster)
     n_scorer_reject_pairs: int = 0  # ... SCORER_REJECT (resolved, like a rule REJECT)
     n_units_scored: int = 0  # gray pending units whose q comes from pair_scores (D-148)
+    n_pairs_claude: int = 0  # external pairs (any band) decided by a CLAUDE label (D-321)
+    n_gray_claude: int = 0  # ... of those, GRAY before the judge
+    n_pairs_labeled: int = 0  # external pairs decided by a trusted label (HUMAN or CLAUDE)
+    n_pairs_human: int = 0  # ... by a HUMAN label (any band)
+    n_gray_human: int = 0  # ... of those, GRAY before the judge
     judged_same_suppliers: frozenset = frozenset()
     examples: list[PairEvidence] = field(default_factory=list)
 
@@ -225,6 +273,11 @@ class ClusterEvidence:
             "scorer_accept_pairs": self.n_scorer_accept_pairs,
             "scorer_reject_pairs": self.n_scorer_reject_pairs,
             "pending_units_scored": self.n_units_scored,
+            "pairs_claude": self.n_pairs_claude,
+            "gray_claude": self.n_gray_claude,
+            "pairs_labeled": self.n_pairs_labeled,
+            "pairs_human": self.n_pairs_human,
+            "gray_human": self.n_gray_human,
             "pending_units": len(self.units),
             "pending_units_by_kind": kinds,
             "pending_new_suppliers": sum(u.size for u in self.units),
@@ -320,7 +373,7 @@ def summarize_cluster(
         if p.scorer_decided:
             # the loader reads "band moved out of GRAY" as a verdict; the scorer is not the judge
             if p.verdict is not None:
-                p = replace(p, verdict=None)
+                p = replace(p, verdict=None, verdict_source=None)
             ev.n_gray_scored += int(p.was_gray)
             ev.n_scorer_accept_pairs += int(p.band == ACCEPT)
             ev.n_scorer_reject_pairs += int(p.band == REJECT)
@@ -335,6 +388,14 @@ def summarize_cluster(
             ev.n_accept_unmerged_pairs += 1
         if p.verdict == DIFFERENT:
             ev.n_judged_different_pairs += 1
+        if p.verdict in (SAME, DIFFERENT) and p.verdict_source in LABEL_SOURCES:
+            ev.n_pairs_labeled += 1
+            if p.verdict_source == SRC_CLAUDE:
+                ev.n_pairs_claude += 1
+                ev.n_gray_claude += int(p.was_gray)
+            else:
+                ev.n_pairs_human += 1
+                ev.n_gray_human += int(p.was_gray)
         kind = _pair_kind(p)
         if kind == KIND_JUDGED_SAME:
             judged_same |= new

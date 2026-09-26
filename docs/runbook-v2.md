@@ -179,21 +179,27 @@ RAW_DIR=<ruta>/raw_data py manage.py unified_product_winner --stage loader --one
 #     de esta máquina es solo CPU (H-270); el venv de DropTools sí tiene CUDA (D-242). Anote la hora de la
 #     última línea «No hay pendientes» (o fije un corte T, D-243): es el --created-before del paso 6
 PYTHONIOENCODING=utf-8 VECTORIZER_TEXT_PER_CYCLE=0 VECTORIZER_COMPILE=false   C:/Users/guerr/Documents/DropTools/venv/Scripts/python.exe manage.py unified_product_winner --stage vectorizer --skip-checks --one-cycle
+#     Como daemon (desde fix/refresco-2, §3.1): ciclos acotados en un bucle externo y, si hay corte T, primero lo anterior
+#     while true; do C:/Users/guerr/Documents/DropTools/venv/Scripts/python.exe manage.py unified_product_winner \
+#         --stage vectorizer --skip-checks --max-cycles 600 --prefer-created-before 2026-09-25T15:00:00-05:00; sleep 30; done
 # 2) Higiene solo de las filas nuevas o con otra versión de reglas
 py manage.py normalize_products --only-missing
 # 3) Hashes de las imágenes nuevas
 py manage.py compute_image_hashes --only-missing
 # 4) Embeddings de título nuevos o cuyo title_clean cambió
 py manage.py embed_titles --only-missing
-# 5) Pares candidatos: siempre completo (un solo build en la tabla)
-py manage.py build_candidate_pairs --rebuild --chunk 1024 --stats-json docs/evidencia/refresco/pairs-stats.json
+# 5) Pares candidatos: siempre completo (un solo build en la tabla). Desde fix/refresco-2 el build calcula
+#    visual_max_img y phash_min_hamming antes del COPY (D-246/D-290: sin el UPDATE de 68 min) y se nombra con
+#    --build-version (D-291: rv2.2 el siguiente; el defecto sigue siendo rv2.1)
+py manage.py build_candidate_pairs --rebuild --chunk 1024 --build-version rv2.2 --stats-json docs/evidencia/refresco/pairs-stats.json
+#    enrich_candidate_pairs solo para un build con --no-enrich o anterior a D-246, o para rellenar lo que llegó después
 py manage.py enrich_candidate_pairs --visual-max-img --phash
 # 5b) Re-puntuar los pares nuevos: tras cada rebuild las filas de ps1 describen los pares viejos hasta
 #     repetir este paso. Cada fila guarda su procedencia (pairs_build_version, features_hash, model_sha1);
 #     el clusterizador y ganadores avisan si leen puntuaciones de otro build de pares (D-164, D-172)
-#     El build de pares se llama siempre rv2.1 (constante services/retrieval.BUILD_VERSION, D-241): la procedencia
-#     no distingue un rebuild de otro; compruebe scored_at > candidate_pairs.created_at y el conteo (H-272)
-py manage.py score_candidate_pairs --version ps2 --pairs-build rv2.1 --summary-json docs/evidencia/refresco/score-ps2.json
+#     --pairs-build = el --build-version del paso 5: con un nombre nuevo por rebuild la procedencia distingue los
+#     rebuilds (H-272) y el aviso salta con las filas viejas; si no coincide, el comando dice qué builds hay
+py manage.py score_candidate_pairs --version ps2 --pairs-build rv2.2 --summary-json docs/evidencia/refresco/score-ps2.json
 # 5c) Identidad de proveedor: cuentas del mismo negocio -> un proveedor (D-221); justo antes de los clústeres
 py manage.py build_supplier_groups --version sg-v1
 # 6) Clústeres y ganadores con un build NUEVO (no pise el anterior para poder comparar);
@@ -227,15 +233,20 @@ Notas del refresco:
   limitado por la descarga; en CPU ≈ 0.23 productos/s (inviable). `model_version` lleva el tipo de dato (`fp16` en GPU,
   `fp32` en CPU): un proceso en CPU re-vectoriza todo lo que la GPU ya hizo, y `build_candidate_pairs` lee
   `product_embeddings` sin filtrar por versión (H-270, [refresco §3](evidencia/2026-09-25-refresco-cv2.5.md)). En modo
-  daemon pierde memoria (H-218).
+  daemon acumulaba memoria (H-218): ver §3.1.
 - **Refresco medido a escala (2026-09-25, [evidencia](evidencia/2026-09-25-refresco-cv2.5.md) §0, §9):** con 145,456
   productos, pares 1,093 s (8.1 M pares, pico 6.6 GB), `enrich_candidate_pairs` 4,104 s (el `UPDATE` masivo es el
   cuello, H-276), `ps2` 425 s, `build_clusters_v2` sin juez en vivo 486 s (107k listados), `score_winners_v2` 617 s;
   cadena tras el vectorizador ≈ 2 h 15 min. Los pasos pesados necesitan 6–7 GB de memoria cada uno: no los corra con
   el vectorizador y Docker a la vez si la memoria comprometida está al límite (H-274, H-279), y vigile el disco (la
   BD pasó de 6.5 a 15 GB).
-- **Informes tras el refresco (H-278):** `scripts/supplier_identity_report.py` puntúa con `ps1` (defecto) y, tras un
-  rebuild de pares, esas filas son de los pares viejos: sus cifras absolutas no son las del build.
+- **Informes tras el refresco (H-278, corregido en fix/refresco-2):** `scripts/supplier_identity_report.py` y
+  `scripts/label_agreement_report.py` toman el scorer (y los umbrales, `psb-v2` para `ps2`) del build en
+  `build_registry`; `--pair-scores-version` / `--scorer-version`, `--scorer-accept`, `--scorer-reject` lo fuerzan. El
+  informe dice de dónde salió. Antes, el de identidades puntuaba con `ps1` y el de acuerdo rotulaba `psb-v1`.
+- **Pares a ≈ 240k (estimación de fix/refresco-2, [evidencia](evidencia/2026-09-26-ingenieria-refresco-2.md)):**
+  pares + enriquecimiento ≈ 28 min (antes ≈ 3 h 10 min: kNN y pHash ≈ 55 min y el `UPDATE` ≈ 2 h). El kNN y el pHash corren
+  por bloques de filas en hilos (`MSE_RETRIEVAL_THREADS`, defecto min(8, CPUs); resultado idéntico con 1).
 - El **paso 5** reemplaza todos los pares (`TRUNCATE` + `COPY`). Mientras corre, la cola de revisión de la API
   queda bloqueada (H-135: esta parte sigue abierta; la publicación de builds de clústeres ya es atómica, D-170).
 - El **paso 7** puede ir antes del 6 si hay tiempo de GPU: así las familias del build nuevo ya usan los
@@ -248,6 +259,38 @@ Notas del refresco:
   la foto y los precios cambian ([winners-v2.md](winners-v2.md) §12.6). Una repuntuación con `ranking-v1` (defecto)
   deja esas columnas en `NULL`. Antes del paso 6, el paso 2 (higiene) debe haber clasificado los listados: el comando
   avisa si hay candidatos sin `hygiene_version`.
+
+### 3.1 El vectorizador como daemon (desde `fix/refresco-2`)
+
+- **Python:** el del venv de DropTools (`torch` con CUDA); el `py` global es solo CPU (H-270, D-242). Desde la raíz
+  de MSE: `C:/Users/guerr/Documents/DropTools/venv/Scripts/python.exe manage.py unified_product_winner --stage
+  vectorizer --skip-checks`.
+- **Variables:** `VECTORIZER_TEXT_PER_CYCLE=0` (el pase de texto v1 necesita `sentence_transformers`, que ese venv no
+  tiene), `VECTORIZER_COMPILE=false`, `PYTHONIOENCODING=utf-8`. Opcionales: `VECTORIZER_MAX_CYCLES`,
+  `VECTORIZER_PREFER_BEFORE`, `VECTORIZER_GC_EVERY` (1 = `gc.collect` + `torch.cuda.empty_cache` cada ciclo; su
+  coste medido en la prueba de memoria, con torch y 500,000 objetos longevos, es ≈ 0.1–0.15 s por ciclo; con SigLIP
+  cargado no se midió).
+- **Reinicios:** `--max-cycles N` sale con código 0 al completar N ciclos (con o sin trabajo; un ciclo son 50
+  productos, ≈ 6–15 s en GPU) y un bucle externo lo relanza; el proceso nuevo reanuda solo (toma los productos sin
+  embedding). Úselo en vez de `timeout 5400`, que mata el proceso a mitad de un ciclo:
+  ```bash
+  export PYTHONIOENCODING=utf-8 PYTHONUTF8=1 VECTORIZER_TEXT_PER_CYCLE=0 VECTORIZER_COMPILE=false
+  while true; do
+    C:/Users/guerr/Documents/DropTools/venv/Scripts/python.exe manage.py unified_product_winner --stage vectorizer \
+      --skip-checks --max-cycles 600 >> raw_data/logs/vectorizer-night.log 2>&1
+    sleep 30
+  done
+  ```
+  600 ciclos ≈ 1–1.5 h. Cada línea «Cycle N OK» del log trae ahora la memoria privada del proceso y lo que liberó el
+  GC. Una memoria privada de ≈ 9–10 GB desde el arranque es la reserva del runtime de CUDA y del modelo, no una fuga
+  (H-328); lo que debe vigilarse es que no crezca ciclo a ciclo.
+- **Con un corte T** (D-240, D-243): `--prefer-created-before <T con zona>` atiende primero los pendientes creados
+  antes de T y completa cada ciclo con los demás (H-275: en `cv2.5` se entremezclaban por `product_id` y la espera
+  duró 4.5 h).
+- **Memoria (H-218, H-324):** ya no se crea un event loop por ciclo (los loops cerrados y sus transportes SSL
+  quedaban como basura cíclica hasta una colección completa del GC, rara con torch cargado); las imágenes PIL se
+  cierran al terminar el ciclo. `py scripts/vectorizer_memory_probe.py` repite N ciclos contra un servidor HTTPS
+  local sin GPU ni BD para comprobarlo.
 
 ---
 
@@ -369,6 +412,8 @@ py manage.py publish_build --build cv2.1
 | `publish_build` se niega: «no tiene ganadores puntuados» o «está 'building'» | falta `score_winners_v2`, o el build cayó / sigue escribiéndose | puntuar primero; si el build quedó `building` por un kill, reconstruirlo con `--rebuild` | D-170 |
 | `[scorer] AVISO: … filas calculadas sobre otro build de candidate_pairs` (o «sin procedencia») | `pair_scores` no se re-puntuó tras `build_candidate_pairs --rebuild` | `py manage.py score_candidate_pairs --version ps1 --pairs-build <build de pares>` | D-164, D-172 |
 | `[juez] caché: N veredictos obsoletos (el listado cambió)` | título, precio, descripción o imagen de un listado cambiaron tras su juicio | es lo esperado: esos pares siguen grises; una pasada con juez los vuelve a pedir | H-193, D-171 |
-| `build_candidate_pairs` se queda sin memoria | kNN en bloques demasiado grandes | `--chunk 1024` (≈ 100 MB por bloque) | [recuperación §0](evidencia/2026-09-25-retrieval-v2.md) |
+| `build_candidate_pairs` se queda sin memoria | kNN en bloques demasiado grandes | `--chunk 1024` (bloque × n × 4 B: ≈ 0.6 GB a 145k, ≈ 1 GB a 240k); `--chunk 512` con el vectorizador en marcha; `MSE_RETRIEVAL_THREADS=4` reduce los temporales por hilo | [recuperación §0](evidencia/2026-09-25-retrieval-v2.md), [ingeniería §1](evidencia/2026-09-26-ingenieria-refresco-2.md) |
+| `psycopg.DatabaseError: out of memory for query result`, `WinError 10055`, `can't start new thread`, `MemoryError` sueltos | memoria comprometida de Windows agotada (vectorizador ≈ 9–10 GB, Docker/WSL ≈ 12 GB, otros procesos) | correr los pasos pesados de uno en uno; `fetch_vectors` ya lee con cursor de servidor (sin copia de libpq) | H-274, H-279, H-326 |
+| El vectorizador en daemon crece en memoria privada y los ciclos se alargan | un event loop nuevo por ciclo dejaba loops y transportes SSL como basura cíclica (H-218, H-324) | desde fix/refresco-2: un solo loop, `gc.collect` + `empty_cache` por ciclo y `--max-cycles` en un bucle externo (§3.1) | H-218, H-324 |
 | `curl http://localhost:8011/...` tarda ~0.2 s de más | resolución IPv6→IPv4 en Windows | usar `127.0.0.1` | [UI §3](evidencia/2026-09-25-ui-v2.md) |
 | Dos `pytest` en worktrees distintos se borran la BD de pruebas | nombre de BD compartido (antes de D-121) | ya corregido: una BD por checkout | H-130 |

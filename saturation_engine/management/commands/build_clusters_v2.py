@@ -169,6 +169,8 @@ class Command(BaseCommand):
             "pairs_build": summary.get("pairs_build"), "options": summary.get("options"),
             "written": summary.get("written"), "consistency": summary.get("consistency"),
             "seconds": summary["timings_s"].get("command_total"),
+            # the scorer thresholds the build used (H-278: reports read them from here)
+            "scorer_config": (summary.get("config") or {}).get("scorer"),
         })
         say(f"build_registry: {build} -> ready (publíquelo con: py manage.py publish_build --build {build})")
 

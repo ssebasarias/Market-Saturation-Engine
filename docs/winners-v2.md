@@ -71,17 +71,19 @@ Se aplica la primera regla que se cumpla:
 
 | estado | regla |
 |---|---|
-| `REJECTED` | el juez (o un humano) confirmó duplicados de otros proveedores que llevan un clúster de ≤ 2 proveedores a ≥ 3 (`k + nuevos ≥ 3`) |
-| `PENDING` | quedan pares **grises** entre proveedores que tocan el clúster sin juzgar, o el juez no estuvo seguro |
-| `UNVERIFIED` | la búsqueda de duplicados no pudo examinar el clúster: no hay tablas de pares, o **ningún miembro tiene embedding visual**. El camino solo-texto ve el 18 % de los duplicados reales (H-072) |
-| `VERIFIED` | se juzgaron todos los pares grises entre proveedores, o no había ninguno. En un build sin juez significa «no había nada dudoso», no que el juez lo confirmara |
+| `REJECTED` | el juez o una etiqueta (HUMAN / CLAUDE) confirmó duplicados de otros proveedores que llevan un clúster de ≤ 2 proveedores a ≥ 3 (`k + nuevos ≥ 3`) |
+| `PENDING` | quedan pares **grises** entre proveedores que tocan el clúster sin decidir (ni juez, ni etiqueta, ni scorer), o el juez no estuvo seguro |
+| `UNVERIFIED` | la búsqueda de duplicados no pudo examinar el clúster: no hay tablas de pares, o **ningún miembro tiene embedding visual** y ninguna etiqueta decidió uno de sus pares externos. El camino solo-texto ve el 18 % de los duplicados reales (H-072) |
+| `VERIFIED` | se decidieron todos los pares grises entre proveedores (juez, etiqueta o scorer), o no había ninguno; desde `wv2.4`, también un clúster solo texto cuyos vecinos examinó una etiqueta (cola `verif`, D-321). En un build sin juez ni etiquetas significa «no había nada dudoso», no que alguien lo confirmara: mírese `verification_basis` |
 
 **Quién verificó (D-149 (1)).** Desde `wv2.3` un par gris también queda resuelto por un `SCORER_REJECT` del
 clusterizador (D-147, D-148), así que VERIFIED puede no tener ningún veredicto del juez. La API expone
 `verification_basis` sin tocar el estado: `judge` (`breakdown.pending.gray_judged > 0`, sin `gray_scored`),
 `scorer` (solo `gray_scored > 0`), `mixed` (ambos) o `none` (no había pares grises). En `cv2.2`, de los candidatos
 VERIFIED, 1 es `judge`, 1,455 `scorer` y 4,321 `none` (H-175). La UI marca «verificado (scorer)» aparte y la lista
-filtra con `?basis=` ([ui-v2.md](ui-v2.md), `GET /api/v2/winners/`).
+filtra con `?basis=` ([ui-v2.md](ui-v2.md), `GET /api/v2/winners/`). Desde `wv2.4` hay además `claude` (pares
+decididos por etiquetas del anotador Claude, en cualquier banda) y la base se guarda en `breakdown.verification_basis`
+con `breakdown.n_pairs_claude` (§13).
 
 Solo se cuentan los pares que podrían **añadir** un proveedor. Un par con un listado de un proveedor que ya está en el clúster no cambia el conteo.
 
@@ -408,7 +410,7 @@ top-100 entregable, con foto, enlace a Dropi y columnas para el veredicto, está
 6. **π ≈ 0.11** (H-214): la compuerta no arregla que `cv2.3` se construyó sobre el 11 % del catálogo; la lista útil es la
    del build sobre el catálogo completo.
 
-### 12.7 Cómo re-ejecutar
+### 12.7 Cómo re-ejecutar (ranking-v2)
 
 ```bash
 py manage.py migrate saturation_engine 0024
@@ -417,4 +419,59 @@ py manage.py score_winners_v2 --build cv2.5 --ranking ranking-v2          # buil
 py scripts/ranking_report.py --build cv2.3 --top 50 --all-builds --out docs/evidencia/ranking-v2/informe-cv2.3.md
 py scripts/export_winners_for_tester.py --build cv2.3 --top 100 --deliverable-only --out docs/evidencia/tester/cv2.3/
 py -m pytest -q tests/test_winners_v2_ranking.py tests/test_api_v2.py
+```
+
+## 13. Base de verificación `claude` y etiquetas superpuestas al build (`wv2.4`, **propuesta** D-321)
+
+**Problema.** En `cv2.5` el 39 % de los candidatos (20,200) sale VERIFIED o UNVERIFIED sin que nadie haya mirado un par, y
+de los VERIFIED la base es `none` en 18,638 (auditoría 2, H-31x). La cola `verif` ([etiquetas-claude.md §2.5](etiquetas-claude.md),
+D-320) lleva al anotador Claude los pares de la cabeza de la lista; `wv2.4` hace que esas etiquetas cuenten y se vean.
+
+**Qué cambia en `score_winners_v2`** (`services/winners_v2/scoring.py`, `evidence.py`, `stats.py`):
+
+1. **Fuente de cada veredicto.** `PairEvidence.verdict_source` = `JUDGE`, `HUMAN` o `CLAUDE`. En el camino con
+   `pair_decisions`, una razón `HUMAN_*` es `CLAUDE` si `band_source = 'CLAUDE'` (si no, `HUMAN`: builds anteriores a la
+   columna); el resto de veredictos son del juez. En el camino de respaldo, la fuente sale de `pair_labels`.
+2. **Etiquetas superpuestas (`label_overlay`, defecto; `--no-label-overlay` lo apaga).** Las etiquetas HUMAN y CLAUDE de
+   `pair_labels` que existen **al puntuar** (HUMAN > CLAUDE, mayoría dentro de cada fuente, como el clusterizador)
+   deciden sus pares aunque el build no las viera: SAME/VARIANT ⇒ ACCEPT `HUMAN_SAME` (unidad «juzgada igual»),
+   DIFFERENT ⇒ REJECT `HUMAN_DIFFERENT` (resuelto). Un par etiquetado que el build no cargó (un REJECT de regla, un vecino
+   de texto que no es par candidato) se añade con su `band_initial` y señales si existen. Así un lote `verif` importado
+   después del build decide a sus candidatos **sin reconstruir los clústeres** (los clústeres no cambian: un SAME entre
+   dos clústeres queda como unidad pendiente con q = `q_judged_same` = 0.9, igual que un SAME del juez sin fusionar).
+   `summary.label_overlay` = `{enabled, labels, overridden, added, by_source}`.
+3. **Estado.** Sin cambios para los pares grises (PENDING mientras quede uno sin decidir); un clúster solo texto
+   (UNVERIFIED) pasa a VERIFIED si una etiqueta decidió alguno de sus pares externos (`verification_status(...,
+   n_label_examined)`): la cola `verif` le buscó vecinos por título y los miró con fotos.
+4. **Base** (`evidence.verification_basis`, guardada en `breakdown.verification_basis`):
+
+| base | cuándo |
+|---|---|
+| `judge` | solo veredictos del juez en pares grises o etiquetas HUMAN (cualquier banda) |
+| `scorer` | solo `SCORER_*` en pares grises |
+| `claude` | solo etiquetas CLAUDE (cualquier banda: también REJECT de regla y vecinos de texto de la cola `verif`) |
+| `mixed` | más de una de las tres |
+| `none` | ninguna: no había nada dudoso, o nadie lo miró |
+
+   `breakdown.pending` añade `pairs_claude`, `gray_claude`, `pairs_human`, `gray_human` y `pairs_labeled`;
+   `breakdown.n_pairs_claude` = pares externos decididos por Claude; el paso `candidates` del log lo dice y cada ejemplo
+   lleva `verdict_source`. `summary.candidates_by_basis` cuenta los candidatos por `estado:base`.
+5. **Versión** `wv2.4` en `breakdown.params.version` (con `params.label_overlay`); la puntuación y la selección son las
+   de `wv2.3` salvo por las etiquetas que ahora cuentan.
+
+**API y tester.** La API toma `breakdown.verification_basis` si está y, en filas anteriores, la deriva de los conteos
+(`?basis=claude` solo encuentra filas de `wv2.4`); tarjetas, resúmenes y detalle traen `n_pairs_claude`
+([ui-v2.md](ui-v2.md)). `export_winners_for_tester.py` añade las columnas `base_verificacion` y `pares_claude`, la tabla
+muestra «VERIFIED (claude)» y la cabecera cuenta las bases.
+
+**Riesgos.** (1) Circularidad: Claude verifica con el mismo criterio con que se miden las etiquetas; la prueba externa es
+el tester y el acuerdo HUMAN–CLAUDE (D-194). (2) Repuntuar un build **publicado** con etiquetas nuevas cambia su lista
+(candidatos REJECTED, `p_low` y `rank_v2`): correr antes con `--dry-run --json-out` y anotarlo en la cronología;
+`--no-label-overlay` reproduce `wv2.3`. (3) Un SAME con un listado cargado después del corte (vecino de texto fuera del
+build) cuenta como proveedor nuevo: es un proveedor real hoy, pero la foto del build no lo tenía (π).
+
+```bash
+py manage.py score_winners_v2 --build cv2.5 --ranking ranking-v2 --dry-run --json-out <scratch>/wv24.json
+py manage.py score_winners_v2 --build cv2.5 --ranking ranking-v2 [--no-label-overlay]
+py -m pytest -q tests/test_winners_v2_claude_basis.py tests/test_verif_queue.py
 ```

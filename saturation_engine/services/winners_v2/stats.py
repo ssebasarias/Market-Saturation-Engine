@@ -642,23 +642,26 @@ def winner_score(p_low: float | None, margin: float | None, *, has_photo: bool, 
 
 
 def verification_status(k: int, has_candidate_data: bool, n_pending_gray: int = 0,
-                        n_judged_same_suppliers: int = 0) -> str:
+                        n_judged_same_suppliers: int = 0, n_label_examined: int = 0) -> str:
     """Verification status of a cluster (D-013 vocabulary), first rule that applies:
 
     * ``REJECTED``   – judged duplicates push a cluster with ``k <= 2`` to ``>= 3``
       suppliers (``k + n_judged_same_suppliers >= 3``).
     * ``PENDING``    – some gray cross-supplier candidate pairs touching the
-      cluster were not judged.
+      cluster were not judged (a judge verdict, a trusted label or the scorer).
     * ``UNVERIFIED`` – the duplicate search could not examine the cluster
       (``has_candidate_data`` false: no candidate-pair tables, or no member with
-      a visual embedding — the text-only path sees ~18 % of true duplicates).
-    * ``VERIFIED``   – every gray cross-supplier pair was judged, or there were none.
+      a visual embedding — the text-only path sees ~18 % of true duplicates) and
+      no trusted label (HUMAN / CLAUDE) decided any of its external pairs.
+    * ``VERIFIED``   – every gray cross-supplier pair was decided, or there were none;
+      for a text-only cluster, also when a label examined its neighbours
+      (``n_label_examined`` > 0: the ``verif`` queue looks at photos and titles, D-321).
     """
     if k <= 2 and k + n_judged_same_suppliers >= 3:
         return "REJECTED"
     if n_pending_gray > 0:
         return "PENDING"
-    if not has_candidate_data:
+    if not has_candidate_data and not n_label_examined:
         return "UNVERIFIED"
     return "VERIFIED"
 

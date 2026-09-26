@@ -1,0 +1,269 @@
+# --help de los comandos y scripts citados en .claude/ (agente-skills, 2026-09-25 21:52–22:00, rama docs/claude-skills sobre desarrollo@263d314, py 3.14.2)
+# Todos devolvieron código 0. Se guarda la línea usage completa de cada uno.
+
+== build_candidate_pairs
+usage: manage.py build_candidate_pairs [-h] [--k-visual K_VISUAL]
+                                       [--k-title K_TITLE] [--k-same K_SAME]
+                                       [--visual-min VISUAL_MIN]
+                                       [--title-min TITLE_MIN]
+                                       [--title-min-bge TITLE_MIN_BGE]
+                                       [--phash-max PHASH_MAX]
+                                       [--phash-hub-max PHASH_HUB_MAX]
+                                       [--no-same-supplier] [--all-listings]
+                                       [--rebuild] [--limit LIMIT]
+                                       [--chunk CHUNK]
+                                       [--stats-json STATS_JSON] [--version]
+                                       [-v {0,1,2,3}] [--settings SETTINGS]
+                                       [--pythonpath PYTHONPATH] [--traceback]
+                                       [--no-color] [--force-color]
+                                       [--skip-checks]
+
+== build_clusters_v2
+usage: manage.py build_clusters_v2 [-h] --build BUILD [--no-judge]
+                                   [--judge-cache-only]
+                                   [--judge-budget-minutes JUDGE_BUDGET_MINUTES]
+                                   [--judge-max-pairs JUDGE_MAX_PAIRS]
+                                   [--judge-text-model JUDGE_TEXT_MODEL]
+                                   [--judge-vision-model JUDGE_VISION_MODEL]
+                                   [--vision] [--judge-classes JUDGE_CLASSES]
+                                   [--scorer-version SCORER_VERSION]
+                                   [--no-scorer]
+                                   [--scorer-accept SCORER_ACCEPT]
+                                   [--scorer-reject SCORER_REJECT]
+                                   [--bands {bands-v1,bands-v2,bands-v2vt}]
+                                   [--supplier-identity SUPPLIER_IDENTITY]
+                                   [--no-labels] [--cut CUT]
+                                   [--family-cut FAMILY_CUT] [--no-families]
+                                   [--no-variants]
+                                   [--limit-products LIMIT_PRODUCTS]
+                                   [--created-before CREATED_BEFORE]
+                                   [--pairs-build PAIRS_BUILD] [--rebuild]
+                                   [--dry-run] [--summary-json SUMMARY_JSON]
+                                   [--merge-log MERGE_LOG] [--version]
+                                   [-v {0,1,2,3}] [--settings SETTINGS]
+                                   [--pythonpath PYTHONPATH] [--traceback]
+                                   [--no-color] [--force-color]
+                                   [--skip-checks]
+
+== build_supplier_groups
+usage: manage.py build_supplier_groups [-h] [--dry-run] [--top TOP]
+                                       [--impact-build IMPACT_BUILD]
+                                       [--report-out REPORT_OUT]
+                                       [--json-out JSON_OUT] [-v {0,1,2,3}]
+                                       [--settings SETTINGS]
+                                       [--pythonpath PYTHONPATH] [--traceback]
+                                       [--no-color] [--force-color]
+                                       [--skip-checks] [--version {sg-v1}]
+
+== canonicalize_concepts
+usage: manage.py canonicalize_concepts [-h] [--threshold THRESHOLD]
+                                       [--embed-model EMBED_MODEL]
+                                       [--embed-batch EMBED_BATCH]
+                                       [--cache CACHE] [--top TOP] [--prune]
+                                       [--fresh-keys] [--version]
+                                       [-v {0,1,2,3}] [--settings SETTINGS]
+                                       [--pythonpath PYTHONPATH] [--traceback]
+                                       [--no-color] [--force-color]
+                                       [--skip-checks]
+
+== compute_image_hashes
+usage: manage.py compute_image_hashes [-h] [--limit LIMIT] [--only-missing]
+                                      [--retry-errors] [--main-only]
+                                      [--concurrency CONCURRENCY]
+                                      [--max-rps MAX_RPS] [--timeout TIMEOUT]
+                                      [--retries RETRIES]
+                                      [--chunk-size CHUNK_SIZE]
+                                      [--hash-workers HASH_WORKERS]
+                                      [--version] [-v {0,1,2,3}]
+                                      [--settings SETTINGS]
+                                      [--pythonpath PYTHONPATH] [--traceback]
+                                      [--no-color] [--force-color]
+                                      [--skip-checks]
+
+== embed_titles
+usage: manage.py embed_titles [-h] [--only-missing] [--skip-bge]
+                              [--batch BATCH] [--bge-batch BGE_BATCH]
+                              [--keep-alive KEEP_ALIVE]
+                              [--bge-timeout BGE_TIMEOUT]
+                              [--bge-retries BGE_RETRIES] [--limit LIMIT]
+                              [--version] [-v {0,1,2,3}] [--settings SETTINGS]
+                              [--pythonpath PYTHONPATH] [--traceback]
+                              [--no-color] [--force-color] [--skip-checks]
+
+== enrich_candidate_pairs
+usage: manage.py enrich_candidate_pairs [-h] [--visual-max-img] [--phash]
+                                        [--all] [--version] [-v {0,1,2,3}]
+                                        [--settings SETTINGS]
+                                        [--pythonpath PYTHONPATH]
+                                        [--traceback] [--no-color]
+                                        [--force-color] [--skip-checks]
+
+== extract_concepts
+usage: manage.py extract_concepts [-h] [--limit LIMIT] [--only-missing]
+                                  [--retry-failed] [--max-minutes MAX_MINUTES]
+                                  [--ids-file IDS_FILE] [--model MODEL]
+                                  [--batch-size BATCH_SIZE]
+                                  [--order {groups,random}] [--seed SEED]
+                                  [--csv-out CSV_OUT]
+                                  [--progress-every PROGRESS_EVERY]
+                                  [--no-warmup] [--plan] [--unload-others]
+                                  [--max-transport-failures MAX_TRANSPORT_FAILURES]
+                                  [--version] [-v {0,1,2,3}]
+                                  [--settings SETTINGS]
+                                  [--pythonpath PYTHONPATH] [--traceback]
+                                  [--no-color] [--force-color] [--skip-checks]
+
+== normalize_products
+usage: manage.py normalize_products [-h] [--batch BATCH] [--only-missing]
+                                    [--version] [-v {0,1,2,3}]
+                                    [--settings SETTINGS]
+                                    [--pythonpath PYTHONPATH] [--traceback]
+                                    [--no-color] [--force-color]
+                                    [--skip-checks]
+
+== propagate_concepts
+usage: manage.py propagate_concepts [-h] [--min-sim MIN_SIM]
+                                    [--min-agreement MIN_AGREEMENT] [--k K]
+                                    [--floor FLOOR] [--ids-file IDS_FILE]
+                                    [--limit LIMIT]
+                                    [--embed-model EMBED_MODEL]
+                                    [--embed-batch EMBED_BATCH]
+                                    [--cache CACHE] [--dry-run]
+                                    [--replace-knn] [--evaluate] [--show SHOW]
+                                    [--version] [-v {0,1,2,3}]
+                                    [--settings SETTINGS]
+                                    [--pythonpath PYTHONPATH] [--traceback]
+                                    [--no-color] [--force-color]
+                                    [--skip-checks]
+
+== publish_build
+usage: manage.py publish_build [-h] [--build BUILD] [--notes NOTES] [--force]
+                               [--list] [--version] [-v {0,1,2,3}]
+                               [--settings SETTINGS] [--pythonpath PYTHONPATH]
+                               [--traceback] [--no-color] [--force-color]
+                               [--skip-checks]
+
+== s_bands_v2_eval_report
+usage: bands_v2_eval_report.py [-h] [--build BUILD] [--oof-csv OOF_CSV]
+                               [--batches-dir BATCHES_DIR]
+                               [--pairs-build PAIRS_BUILD] [--out OUT]
+
+== s_calib_build_compare
+usage: calib_build_compare.py [-h] [--reference REFERENCE] [--lab LAB]
+                              [--oof-csv OOF_CSV] [--oof-col OOF_COL]
+                              [--out OUT]
+
+== s_calib_scorer_cv
+usage: calib_scorer_cv.py [-h] [--pairs-build PAIRS_BUILD] [--weights WEIGHTS]
+                          [--folds FOLDS] [--work-dir WORK_DIR]
+                          [--batches-dir BATCHES_DIR] [--out OUT]
+                          [--oof-csv OOF_CSV]
+
+== s_cluster_v2_report
+usage: cluster_v2_report.py [-h] [--before BEFORE] [--after AFTER]
+                            [--summary-after SUMMARY_AFTER] [--out OUT]
+                            [--label-before LABEL_BEFORE]
+                            [--label-after LABEL_AFTER]
+
+== s_export_review_pairs
+usage: export_review_pairs.py [-h] [--build BUILD] [--queues QUEUES]
+                              [--per-queue PER_QUEUE] [--out-dir OUT_DIR]
+                              --batch-id BATCH_ID [--image-max IMAGE_MAX]
+                              [--cache-dir CACHE_DIR]
+                              [--exclude-labeled EXCLUDE_LABELED]
+                              [--no-skip-exported] [--include-judged]
+                              [--vmin VMIN] [--vmax VMAX] [--seed SEED]
+                              [--threads THREADS] [--no-images]
+
+== s_export_winners_for_tester
+usage: export_winners_for_tester.py [-h] --build BUILD [--top TOP]
+                                    [--deliverable-only] --out OUT
+
+== s_import_claude_labels
+usage: import_claude_labels.py [-h] [--batch-dir BATCH_DIR]
+                               [--labeled-by LABELED_BY] [--dry-run]
+                               [--strict]
+                               csv
+
+== s_judge_benchmark
+usage: judge_benchmark.py [-h] {sample,run,report} ...
+
+== s_label_agreement_report
+usage: label_agreement_report.py [-h] [--out OUT] [--build BUILD]
+                                 [--scorer-version SCORER_VERSION]
+
+== s_label_rule_precision_report
+usage: label_rule_precision_report.py [-h] [--build BUILD] [--scorer SCORER]
+                                      [--accept ACCEPT] [--reject REJECT]
+                                      [--batches-dir BATCHES_DIR] [--out OUT]
+
+== s_ranking_report
+usage: ranking_report.py [-h] [--build BUILD] [--top TOP] [--all-builds]
+                         [--samples SAMPLES] [--out OUT]
+
+== s_supplier_duplicates_report
+usage: supplier_duplicates_report.py [-h] [--build BUILD] [--top TOP]
+                                     [--out OUT] [--groups-csv GROUPS_CSV]
+
+== s_supplier_identity_report
+usage: supplier_identity_report.py [-h] [--build BUILD] [--version VERSION]
+                                   [--examples EXAMPLES] [--out OUT]
+
+== s_winners_report
+usage: winners_report.py [-h] --build BUILD --out OUT [--alpha ALPHA]
+                         [--pi PI] [--decisions-build DECISIONS_BUILD]
+                         [--prior-source {auto,build,title_core}] [--top TOP]
+                         [--examples EXAMPLES] [--notes NOTES]
+                         [--compare-build COMPARE_BUILD]
+                         [--queue-out QUEUE_OUT] [--queue-limit QUEUE_LIMIT]
+                         [--no-pin] [--no-pair-scores] [--agent AGENT]
+                         [--branch BRANCH]
+
+== score_candidate_pairs
+usage: manage.py score_candidate_pairs [-h] [--pairs-build PAIRS_BUILD]
+                                       [--model-dir MODEL_DIR] [--dry-run]
+                                       [--summary-json SUMMARY_JSON]
+                                       [-v {0,1,2,3}] [--settings SETTINGS]
+                                       [--pythonpath PYTHONPATH] [--traceback]
+                                       [--no-color] [--force-color]
+                                       [--skip-checks] --version VERSION
+
+== score_winners_v2
+usage: manage.py score_winners_v2 [-h] --build BUILD [--alpha ALPHA] [--pi PI]
+                                  [--min-listings MIN_LISTINGS] [--lam LAM]
+                                  [--lfdr-max LFDR_MAX]
+                                  [--error-model {explicit,rho}]
+                                  [--decisions-build DECISIONS_BUILD]
+                                  [--prior-source {auto,build,title_core}]
+                                  [--pair-scores-version PAIR_SCORES_VERSION]
+                                  [--no-pair-scores]
+                                  [--supplier-identity SUPPLIER_IDENTITY]
+                                  [--ranking {ranking-v1,ranking-v2}]
+                                  [--ranking-only] [--rebuild] [--dry-run]
+                                  [--json-out JSON_OUT] [--version]
+                                  [-v {0,1,2,3}] [--settings SETTINGS]
+                                  [--pythonpath PYTHONPATH] [--traceback]
+                                  [--no-color] [--force-color] [--skip-checks]
+
+== train_pair_scorer
+usage: manage.py train_pair_scorer [-h] [--pairs-build PAIRS_BUILD]
+                                   [--variants VARIANTS] [--out-dir OUT_DIR]
+                                   [--evidence-dir EVIDENCE_DIR] [--force]
+                                   [--human-weight HUMAN_WEIGHT]
+                                   [-v {0,1,2,3}] [--settings SETTINGS]
+                                   [--pythonpath PYTHONPATH] [--traceback]
+                                   [--no-color] [--force-color]
+                                   [--skip-checks] --version VERSION
+
+== unified_product_winner
+usage: manage.py unified_product_winner [-h]
+                                        --stage {loader,vectorizer,classifier,clusterizer,winner_scorer,meta_scholar,shopify_auditor,market_trender,market_scorer}
+                                        [--one-cycle] [--limit LIMIT]
+                                        [--version] [-v {0,1,2,3}]
+                                        [--settings SETTINGS]
+                                        [--pythonpath PYTHONPATH]
+                                        [--traceback] [--no-color]
+                                        [--force-color] [--skip-checks]
+
+== DropTools (venv): manage.py unified_product_winner --help (desde DropTools-wt-scraper/backend)
+usage: manage.py unified_product_winner [-h] --stage {scraper,loader,vectorizer,classifier,clusterizer,winner_scorer,meta_scholar,shopify_auditor,market_trender,market_scorer} [--one-cycle] [--limit LIMIT] …

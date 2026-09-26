@@ -1,0 +1,13 @@
+{
+ "n": 145000,
+ "dim": 1152,
+ "chunk": 1024,
+ "chunks_measured": 8,
+ "threads": 8,
+ "cpus": 16,
+ "seconds_old": 15.65,
+ "seconds_new": 7.32,
+ "lane_estimate_old_s": 276.9,
+ "lane_estimate_new_s": 129.6,
+ "identical": true
+}

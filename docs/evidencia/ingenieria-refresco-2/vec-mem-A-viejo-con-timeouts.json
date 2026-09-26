@@ -1,0 +1,361 @@
+{
+ "repo": "C:\\Users\\guerr\\Documents\\market-saturation-engine",
+ "python": "3.14.2",
+ "aiohttp": "3.13.5",
+ "generator": "fake",
+ "tls": true,
+ "cycles": 30,
+ "products_per_cycle": 50,
+ "import_torch": true,
+ "ballast": 0,
+ "gc_threshold": [
+  2000,
+  10,
+  0
+ ],
+ "cleanup_per_cycle": false,
+ "new_api": false,
+ "cycle_runner": false,
+ "seconds": 81.6,
+ "private_mb_start": 2069.6,
+ "private_mb_first_cycle": 2090.1,
+ "private_mb_last": 2121.9,
+ "private_mb_max": 2121.9,
+ "slope_mb_per_cycle_second_half": 1.17,
+ "final_gc_collected": 2521,
+ "private_mb_before_final_gc": 2121.9,
+ "private_mb_after_final_gc": 2084.7,
+ "images_vectorized": 2627,
+ "rows": [
+  {
+   "cycle": 1,
+   "seconds": 3.06,
+   "private_mb": 2090.1,
+   "rss_mb": 204.6,
+   "products": 46,
+   "images": 89,
+   "gc_collected": null,
+   "gc_seconds": null
+  },
+  {
+   "cycle": 2,
+   "seconds": 2.69,
+   "private_mb": 2090.1,
+   "rss_mb": 187.7,
+   "products": 46,
+   "images": 89,
+   "gc_collected": null,
+   "gc_seconds": null
+  },
+  {
+   "cycle": 3,
+   "seconds": 2.65,
+   "private_mb": 2090.1,
+   "rss_mb": 187.8,
+   "products": 46,
+   "images": 83,
+   "gc_collected": null,
+   "gc_seconds": null
+  },
+  {
+   "cycle": 4,
+   "seconds": 2.41,
+   "private_mb": 2092.0,
+   "rss_mb": 189.8,
+   "products": 46,
+   "images": 86,
+   "gc_collected": null,
+   "gc_seconds": null
+  },
+  {
+   "cycle": 5,
+   "seconds": 2.95,
+   "private_mb": 2093.0,
+   "rss_mb": 190.9,
+   "products": 46,
+   "images": 102,
+   "gc_collected": null,
+   "gc_seconds": null
+  },
+  {
+   "cycle": 6,
+   "seconds": 2.31,
+   "private_mb": 2093.0,
+   "rss_mb": 181.1,
+   "products": 49,
+   "images": 90,
+   "gc_collected": null,
+   "gc_seconds": null
+  },
+  {
+   "cycle": 7,
+   "seconds": 2.87,
+   "private_mb": 2095.4,
+   "rss_mb": 183.5,
+   "products": 46,
+   "images": 91,
+   "gc_collected": null,
+   "gc_seconds": null
+  },
+  {
+   "cycle": 8,
+   "seconds": 2.58,
+   "private_mb": 2095.4,
+   "rss_mb": 183.5,
+   "products": 44,
+   "images": 84,
+   "gc_collected": null,
+   "gc_seconds": null
+  },
+  {
+   "cycle": 9,
+   "seconds": 2.12,
+   "private_mb": 2095.4,
+   "rss_mb": 183.6,
+   "products": 43,
+   "images": 84,
+   "gc_collected": null,
+   "gc_seconds": null
+  },
+  {
+   "cycle": 10,
+   "seconds": 2.37,
+   "private_mb": 2096.4,
+   "rss_mb": 172.7,
+   "products": 47,
+   "images": 90,
+   "gc_collected": null,
+   "gc_seconds": null,
+   "alive": {
+    "PIL.Image.Image": 1,
+    "SSLProtocol": 23,
+    "_SSLProtocolTransport": 23,
+    "ClientSession": 0,
+    "ClientResponse": 0,
+    "DownloadResult": 0,
+    "Task": 0,
+    "BaseEventLoop": 10
+   }
+  },
+  {
+   "cycle": 11,
+   "seconds": 2.6,
+   "private_mb": 2098.4,
+   "rss_mb": 258.1,
+   "products": 45,
+   "images": 82,
+   "gc_collected": null,
+   "gc_seconds": null
+  },
+  {
+   "cycle": 12,
+   "seconds": 2.48,
+   "private_mb": 2098.4,
+   "rss_mb": 254.2,
+   "products": 44,
+   "images": 83,
+   "gc_collected": null,
+   "gc_seconds": null
+  },
+  {
+   "cycle": 13,
+   "seconds": 2.34,
+   "private_mb": 2100.9,
+   "rss_mb": 256.7,
+   "products": 40,
+   "images": 79,
+   "gc_collected": null,
+   "gc_seconds": null
+  },
+  {
+   "cycle": 14,
+   "seconds": 2.81,
+   "private_mb": 2101.9,
+   "rss_mb": 252.3,
+   "products": 44,
+   "images": 88,
+   "gc_collected": null,
+   "gc_seconds": null
+  },
+  {
+   "cycle": 15,
+   "seconds": 2.39,
+   "private_mb": 2104.6,
+   "rss_mb": 240.7,
+   "products": 44,
+   "images": 85,
+   "gc_collected": null,
+   "gc_seconds": null
+  },
+  {
+   "cycle": 16,
+   "seconds": 2.67,
+   "private_mb": 2105.6,
+   "rss_mb": 176.8,
+   "products": 44,
+   "images": 88,
+   "gc_collected": null,
+   "gc_seconds": null
+  },
+  {
+   "cycle": 17,
+   "seconds": 2.71,
+   "private_mb": 2108.2,
+   "rss_mb": 179.8,
+   "products": 43,
+   "images": 83,
+   "gc_collected": null,
+   "gc_seconds": null
+  },
+  {
+   "cycle": 18,
+   "seconds": 2.86,
+   "private_mb": 2108.2,
+   "rss_mb": 135.7,
+   "products": 47,
+   "images": 89,
+   "gc_collected": null,
+   "gc_seconds": null
+  },
+  {
+   "cycle": 19,
+   "seconds": 2.91,
+   "private_mb": 2108.2,
+   "rss_mb": 113.5,
+   "products": 46,
+   "images": 88,
+   "gc_collected": null,
+   "gc_seconds": null
+  },
+  {
+   "cycle": 20,
+   "seconds": 2.66,
+   "private_mb": 2108.2,
+   "rss_mb": 90.1,
+   "products": 43,
+   "images": 76,
+   "gc_collected": null,
+   "gc_seconds": null,
+   "alive": {
+    "PIL.Image.Image": 1,
+    "SSLProtocol": 49,
+    "_SSLProtocolTransport": 49,
+    "ClientSession": 0,
+    "ClientResponse": 0,
+    "DownloadResult": 0,
+    "Task": 0,
+    "BaseEventLoop": 20
+   }
+  },
+  {
+   "cycle": 21,
+   "seconds": 2.54,
+   "private_mb": 2108.2,
+   "rss_mb": 178.4,
+   "products": 46,
+   "images": 91,
+   "gc_collected": null,
+   "gc_seconds": null
+  },
+  {
+   "cycle": 22,
+   "seconds": 2.71,
+   "private_mb": 2109.2,
+   "rss_mb": 179.7,
+   "products": 43,
+   "images": 83,
+   "gc_collected": null,
+   "gc_seconds": null
+  },
+  {
+   "cycle": 23,
+   "seconds": 3.26,
+   "private_mb": 2113.8,
+   "rss_mb": 132.6,
+   "products": 46,
+   "images": 96,
+   "gc_collected": null,
+   "gc_seconds": null
+  },
+  {
+   "cycle": 24,
+   "seconds": 2.03,
+   "private_mb": 2116.6,
+   "rss_mb": 137.7,
+   "products": 47,
+   "images": 87,
+   "gc_collected": null,
+   "gc_seconds": null
+  },
+  {
+   "cycle": 25,
+   "seconds": 3.28,
+   "private_mb": 2116.6,
+   "rss_mb": 138.0,
+   "products": 45,
+   "images": 92,
+   "gc_collected": null,
+   "gc_seconds": null
+  },
+  {
+   "cycle": 26,
+   "seconds": 2.11,
+   "private_mb": 2116.6,
+   "rss_mb": 138.1,
+   "products": 43,
+   "images": 75,
+   "gc_collected": null,
+   "gc_seconds": null
+  },
+  {
+   "cycle": 27,
+   "seconds": 3.07,
+   "private_mb": 2118.4,
+   "rss_mb": 101.1,
+   "products": 45,
+   "images": 97,
+   "gc_collected": null,
+   "gc_seconds": null
+  },
+  {
+   "cycle": 28,
+   "seconds": 3.07,
+   "private_mb": 2119.4,
+   "rss_mb": 102.2,
+   "products": 47,
+   "images": 99,
+   "gc_collected": null,
+   "gc_seconds": null
+  },
+  {
+   "cycle": 29,
+   "seconds": 2.54,
+   "private_mb": 2119.4,
+   "rss_mb": 102.3,
+   "products": 47,
+   "images": 88,
+   "gc_collected": null,
+   "gc_seconds": null
+  },
+  {
+   "cycle": 30,
+   "seconds": 2.65,
+   "private_mb": 2121.9,
+   "rss_mb": 104.9,
+   "products": 47,
+   "images": 90,
+   "gc_collected": null,
+   "gc_seconds": null,
+   "alive": {
+    "PIL.Image.Image": 1,
+    "SSLProtocol": 78,
+    "_SSLProtocolTransport": 78,
+    "ClientSession": 0,
+    "ClientResponse": 0,
+    "DownloadResult": 0,
+    "Task": 0,
+    "BaseEventLoop": 30
+   }
+  }
+ ]
+}

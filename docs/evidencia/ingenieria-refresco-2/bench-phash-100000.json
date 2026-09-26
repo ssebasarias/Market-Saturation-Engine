@@ -1,0 +1,9 @@
+{
+ "n": 100000,
+ "threads": 8,
+ "cpus": 16,
+ "pairs": 199869,
+ "seconds_old": 52.08,
+ "seconds_new": 13.7,
+ "identical": true
+}

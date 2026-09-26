@@ -6,6 +6,11 @@ no escribe ``winners_v2``.
         --out docs/evidencia/supplier-identity/winners-cv2.3-identidad.md
 
 Las cuentas y las identidades se cuentan con los listados activos de hoy (como ``score_winners_v2``).
+
+El ``q`` de los pares grises sale de ``pair_scores`` del scorer **con el que se puntuaron los ganadores del
+build** (``build_registry``: ``summary.winners.pair_scores.model_version``, p. ej. ``ps2`` en ``cv2.5``; H-278).
+``--pair-scores-version`` lo fuerza; un build sin registro usa el defecto de ``WINNERS_V1`` (``ps1``) y el
+informe lo dice.
 """
 
 from __future__ import annotations
@@ -32,6 +37,7 @@ django.setup()
 from django.conf import settings  # noqa: E402
 from django.db import connection  # noqa: E402
 
+from saturation_engine.services import build_scorer  # noqa: E402
 from saturation_engine.services import supplier_identity as si  # noqa: E402
 from saturation_engine.services.winners_v2 import config as wconfig  # noqa: E402
 from saturation_engine.services.winners_v2.pair_scores import attach_pair_scores  # noqa: E402
@@ -56,13 +62,21 @@ def table(header, rows, left=1) -> list[str]:
     return out + ["| " + " | ".join(cell(x) for x in r) + " |" for r in rows] + [""]
 
 
-def score(build: str, identity: str, say):
-    cfg = wconfig.merged()
+def winners_config(build: str, pair_scores_version: str | None = None) -> tuple[dict, build_scorer.BuildScorer]:
+    """Config de ``score_winners_v2`` con el scorer de pares del build (H-278) y de dónde salió."""
+    scorer = build_scorer.resolve(build, prefer=build_scorer.PREFER_WINNERS, version=pair_scores_version,
+                                  default_version=wconfig.WINNERS_V1["pair_scores_version"])
+    return wconfig.merged(pair_scores_version=scorer.version), scorer
+
+
+def score(build: str, identity: str, say, cfg: dict | None = None):
+    """(puntuación, segundos, resumen de ``attach_pair_scores``)."""
+    cfg = cfg or wconfig.merged()
     t0 = time.perf_counter()
     data = load_build(build, cfg=cfg, supplier_identity=identity, progress=say)
-    attach_pair_scores(data, cfg)
+    ps_info = attach_pair_scores(data, cfg)
     res = score_build(data, cfg)
-    return res, round(time.perf_counter() - t0, 1)
+    return res, round(time.perf_counter() - t0, 1), ps_info
 
 
 def main() -> int:
@@ -70,6 +84,8 @@ def main() -> int:
     ap.add_argument("--build", default="cv2.3")
     ap.add_argument("--version", default=si.DEFAULT_IDENTITY_VERSION)
     ap.add_argument("--examples", type=int, default=15)
+    ap.add_argument("--pair-scores-version", default=None,
+                    help="versión de pair_scores para q (defecto: la de los ganadores del build en build_registry)")
     ap.add_argument("--out", default=None)
     args = ap.parse_args()
     say = lambda m: print(f"  {m}", file=sys.stderr)  # noqa: E731
@@ -79,8 +95,10 @@ def main() -> int:
         n_rows, built = cur.fetchone()
         cur.execute("SELECT count(*) FROM suppliers")
         (n_sup,) = cur.fetchone()
-    acc, t_acc = score(args.build, "none", say)
-    idn, t_idn = score(args.build, args.version, say)
+    cfg, scorer = winners_config(args.build, args.pair_scores_version)
+    say(f"q de pair_scores: {scorer.version} ({scorer.source})")
+    acc, t_acc, _ = score(args.build, "none", say, cfg)
+    idn, t_idn, ps_info = score(args.build, args.version, say, cfg)
     A = {r.cluster_id: r for r in acc.rows}
     B = {r.cluster_id: r for r in idn.rows}
     meta = {c.cluster_id: c for c in idn.data.clusters}
@@ -93,10 +111,16 @@ def main() -> int:
       f"`supplier_groups` {args.version}: {n_rows:,} filas (construida {built:%Y-%m-%d %H:%M} UTC); "
       f"`suppliers` hoy: {n_sup:,}")
     w(f"- Comando: `py scripts/supplier_identity_report.py --build {args.build} --version {args.version}"
+      + (f" --pair-scores-version {args.pair_scores_version}" if args.pair_scores_version else "")
       + (f" --out {Path(args.out).as_posix()}" if args.out else "") + "`")
-    w("- Solo lectura: dos puntuaciones en memoria con la config por defecto de `score_winners_v2` (`WINNERS_V1`, q "
-      "desde `pair_scores`), una con `--supplier-identity none` y otra con la versión. No escribe `winners_v2`. "
+    w("- Solo lectura: dos puntuaciones en memoria con la config de `score_winners_v2` (`WINNERS_V1`), una con "
+      "`--supplier-identity none` y otra con la versión. No escribe `winners_v2`. "
       f"Tiempo: {t_acc} s + {t_idn} s.")
+    w(f"- q desde `pair_scores` `{scorer.version}` ({scorer.source}); "
+      f"{ps_info.get('n_with_score', 0):,} pares de evidencia con puntuación, builds de pares vigentes "
+      f"{ps_info.get('pairs_builds_current') or '—'}.")
+    if ps_info.get("provenance_warning"):
+        w(f"- **Aviso de procedencia:** {ps_info['provenance_warning']}")
     w("")
     w("## 1. Resumen")
     w("")

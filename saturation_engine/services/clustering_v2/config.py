@@ -174,6 +174,7 @@ SCORER_V1: dict = {
     # pair_scores rows of another feature set are not trusted (D-145 (5));
     # must equal services/pair_scorer/features.FEATURES_VERSION
     "features_version": "psf-v1",
+    "bands_version": "psb-v1",
 }
 
 

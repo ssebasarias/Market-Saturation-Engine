@@ -138,3 +138,43 @@ el clusterizador sigue usando `ps1` / `psb-v1` por defecto (`SCORER_V1`).
 - **Artefactos.** `models/pair_scorer/ps2/` vive en el worktree `mse-wt-calib` (no versionado); `pair_scores` guarda
   `model_sha1` y `pairs_build_version = rv2.1` (D-164, D-172). Copiar la carpeta al checkout principal antes de borrar el
   worktree o reentrenar con el mismo comando.
+
+## `ps3` y bandas `psb-v3` — **propuesta, no adoptada** (agente-ps3, D-300, D-301)
+
+Evidencia: [`evidencia/2026-09-26-scorer-ps3.md`](evidencia/2026-09-26-scorer-ps3.md) e informe generado
+[`evidencia/scorer-ps3/scorer-cv-ps3.md`](evidencia/scorer-ps3/scorer-cv-ps3.md). El clusterizador sigue con `ps2` ·
+`psb-v2` (D-183, D-188); `ps3` está registrado pero **no puntuado** en `pair_scores`.
+
+- **Qué es.** El protocolo de `ps2` (features `psf-v1`, etiquetas `psl-v1`, CLAUDE como `pos_human`/`neg_human`,
+  `human_weight` 1, isotónica + prior anclado en las reglas) reentrenado sobre los pares de hoy (`rv2.1` de las 19:47,
+  8.1 M) con las 900 etiquetas CLAUDE (b01–b03), de las que 729 siguen en `candidate_pairs` (H-330).
+
+  ```bash
+  py manage.py train_pair_scorer --version ps3 --human-weight 1 --pairs-build rv2.1
+  # con la memoria al límite se lanzó igual pero con el cargador por streaming del script de evidencia:
+  py docs/evidencia/scorer-ps3/ps3_cv.py --stage command --cmd train_pair_scorer \
+      --cmd-args "--version ps3 --human-weight 1 --pairs-build rv2.1 --force"
+  py docs/evidencia/scorer-ps3/ps3_cv.py --stage provenance --chosen ps3-w1   # procedencia en el manifiesto
+  ```
+
+- **Evaluación** (`ps3_cv.py --stage cv`, protocolo de `scripts/calib_scorer_cv.py`: 5 folds por componentes conexas de
+  los pares CLAUDE, el scorer completo sin ninguna fila de los pares de prueba):
+
+  | modelo | AUC (729) | AUC b03 | bandas | ACCEPT · precisión · recobrado | REJECT · FNR | GRAY |
+  |---|---:|---:|---|---:|---:|---:|
+  | `ps2` guardado (dentro de muestra en b01/b02) | 0.868 | 0.821 | `psb-v2` 0.50 / 0.005 | 47 · 95.7 % · 22.8 % | 130 · 2.0 % | 75.7 % |
+  | `ps3` (peso 1, fuera de fold) | 0.823 | 0.815 | `psb-v3` 0.55 / 0.015 | 47 · 95.7 % · 22.3 % | 108 · 1.5 % | 78.7 % |
+  | pesos 3 / 10 / 20 | 0.818 / 0.799 / 0.785 | 0.806 / 0.791 / 0.788 | — | — | — | — |
+
+  No mejora a `ps2` (H-331): las etiquetas CLAUDE no separan mejor con `psf-v1`; el peso solo compra recobrado con
+  falsos ACCEPT. Sí corrige la escala: `ps2` guardado subestima P(mismo) unas 3.5 veces sobre los pares de hoy porque su
+  prior se ancló en los de la noche (H-332, D-303).
+- **`psb-v3`** (escala de `ps3`, π_T 0.0402 / 0.0217): ACCEPT p ≥ 0.55 (FPR 2/510 sobre los DIFFERENT CLAUDE fuera de
+  fold), REJECT p < 0.015 (FNR 3/197). Vive en `models/pair_scorer/ps3/manifest.json` (`provenance.bands_proposed`);
+  `scoring.json` sigue diciendo `psb-v1` y `SCORER_CONFIGS` no tiene `ps3` (usar `--scorer-accept/--scorer-reject`).
+- **Procedencia** (claves nuevas del manifiesto, también en `evidencia/pair-scorer/manifest-ps3.json`):
+  `pairs_build_version` `rv2.1`, `features_hash` (SHA-1 de las líneas `pid_a:pid_b:features_hash` de las 105,982 filas
+  de entrenamiento), `model_sha1` `d6eb808b…`, etiquetas CLAUDE por lote (totales, con features y usadas).
+- **Ojo al reentrenar sobre ≥ 8 M pares:** la CV interna de `train_pair_scorer` pone el 87 % de las etiquetas en un fold
+  (componente conexa gigante, H-334): la isotónica y los umbrales del manifiesto salen de un modelo entrenado con el 13 %.
+  Propuesta D-302. La carga de 8 M pares con el cursor de cliente falla con la memoria al límite (H-335, D-304).

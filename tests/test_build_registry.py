@@ -210,7 +210,7 @@ def test_score_winners_command_records_the_scored_winners(monkeypatch):
     assert "winners" not in BuildRegistry.objects.get(pk="sw").summary  # a dry run records nothing
     call_command("score_winners_v2", "--build", "sw", stdout=StringIO())
     w = BuildRegistry.objects.get(pk="sw").summary["winners"]
-    assert w["model_version"] == "wv2.3" and w["candidates"] == 0 and w["written"] == {"updated": 1}
+    assert w["model_version"] == "wv2.4" and w["candidates"] == 0 and w["written"] == {"updated": 1}
 
 
 # --------------------------------------------------------------------------- API

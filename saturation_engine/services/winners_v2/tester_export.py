@@ -20,6 +20,7 @@ from dataclasses import dataclass, field
 
 from saturation_engine.services.image_urls import image_url_candidates
 
+from . import evidence as ev
 from . import ranking as rk
 
 DROPI_PRODUCT_URL = "https://app.dropi.co/dashboard/product-details/{pid}/{slug}"
@@ -65,7 +66,8 @@ PRIVATE_COLUMNS = ["inventario_privado", "inventario_privado_stock", "inventario
                    "inventario_privado_rep", "inventario_privado_rep_stock"]
 CSV_COLUMNS = [
     "n", "cluster_id", "titulo", "foto", "precio_venta", "precio_sugerido", "margen_cop", "margen_pct",
-    "margen_acotado_cop", "proveedores_identidades", "cuentas", "p_low", "verificacion", "tipo", "variaciones", "stock",
+    "margen_acotado_cop", "proveedores_identidades", "cuentas", "p_low", "verificacion", "base_verificacion",
+    "pares_claude", "tipo", "variaciones", "stock",
     "fotos", *PRIVATE_COLUMNS, "entregable", "compuerta", "rank_v1", "rank_v2", "product_id", "enlace_dropi",
     VERDICT_COLUMN, COMMENT_COLUMN,
 ]
@@ -197,6 +199,15 @@ class TesterRow:
     dropi_link: str | None
     private_cluster: PrivateInventory = EMPTY_PRIVATE
     private_rep: PrivateInventory = EMPTY_PRIVATE
+    verification_basis: str | None = None  # judge / scorer / claude / mixed / none (D-321)
+    n_pairs_claude: int | None = None  # external pairs decided by a CLAUDE label
+
+    @property
+    def verification_text(self) -> str:
+        """``VERIFIED (claude)``: the status with the basis when it is VERIFIED (as the UI badge)."""
+        if self.verification_status == "VERIFIED" and self.verification_basis:
+            return f"{self.verification_status} ({self.verification_basis})"
+        return self.verification_status
 
     def as_csv(self) -> dict:
         return {
@@ -206,6 +217,8 @@ class TesterRow:
             "margen_acotado_cop": _num(self.margin_bounded),
             "proveedores_identidades": self.n_identities, "cuentas": self.n_accounts,
             "p_low": "" if self.p_low is None else f"{self.p_low:.4f}", "verificacion": self.verification_status,
+            "base_verificacion": self.verification_basis or "",
+            "pares_claude": "" if self.n_pairs_claude is None else self.n_pairs_claude,
             "tipo": self.product_type, "variaciones": self.n_variations, "stock": _num(self.stock),
             "fotos": self.n_photos,
             "inventario_privado": self.private_cluster.entries,
@@ -237,6 +250,23 @@ class WinnerInfo:
     rank_v2: int | None
     is_deliverable: bool | None
     gate_failed: tuple = ()
+    verification_basis: str | None = None
+    n_pairs_claude: int | None = None
+
+
+def basis_of(breakdown) -> tuple[str | None, int | None]:
+    """``(verification_basis, n_pairs_claude)`` of a ``WinnerV2.breakdown``: the stored keys (wv2.4, D-321) or, for
+    older rows, the basis derived from the pending counts and no CLAUDE count."""
+    if not isinstance(breakdown, dict):
+        return None, None
+    stored = breakdown.get("verification_basis")
+    basis = stored if stored in ev.VERIFICATION_BASES else ev.verification_basis(breakdown.get("pending"))
+    n = breakdown.get("n_pairs_claude")
+    try:
+        n = None if n is None else int(n)
+    except (TypeError, ValueError):
+        n = None
+    return basis, n
 
 
 def order_winners(winners: Sequence[WinnerInfo], *, deliverable_only: bool) -> list[WinnerInfo]:
@@ -275,5 +305,6 @@ def tester_rows(winners: Sequence[WinnerInfo], features: Mapping[int, rk.ValueFe
             dropi_link=dropi_url(rep.product_id, rep.title) if rep else None,
             private_cluster=cluster_private_inventory(members, private),
             private_rep=private.get(rep.product_id, EMPTY_PRIVATE) if rep else EMPTY_PRIVATE,
+            verification_basis=w.verification_basis, n_pairs_claude=w.n_pairs_claude,
         ))
     return out

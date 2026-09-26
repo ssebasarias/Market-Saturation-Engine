@@ -18,6 +18,11 @@ reuses these functions with ``label_sources=("HUMAN", "CLAUDE")``.
   settled (confidence >= 0.8) are left out; ``?include_judged=1`` keeps the
   latter (H-150, H-152).
 * ``random``  — uniform sample of cross-supplier candidate pairs.
+* ``verif``   — verification of the head of the deliverable list (D-282, D-320): for the ``top``
+  deliverables by ``rank_v2``, their pending pairs with another supplier identity in any band
+  (``verif:top``) and up to ``text_k`` title neighbours without a visual pair (``verif:text``);
+  see ``verif_queue``. ``?top=``, ``?per_candidate=``, ``?text_k=`` (default 0 in the API: the title
+  kNN takes minutes, H-352; the export script asks for 5).
 
 Without ``candidate_pairs`` — or with the table present but still empty —
 every strategy falls back to exact ``title_core`` pairs across suppliers
@@ -50,11 +55,17 @@ from .common import (
 )
 from .evidence import judgments_for_pairs, signals_for_pairs
 from .serializers import ORIGIN_RE, PairLabelInputSerializer, PairLabelSerializer, ReviewPairSerializer
+from .verif_queue import VerifOptions, verif_pairs
 
-STRATEGIES = ("gray", "winners", "random")
+STRATEGIES = ("gray", "winners", "random", "verif")
 DEFAULT_BAND = (0.80, 0.95)
 MAX_LIMIT = 100
 MAX_SKIP = 500
+#: candidates per title-kNN pass in the API: a refill of 20 pairs usually ends in the first block
+VERIF_API_CHUNK = 20
+#: title neighbours per candidate in the API by default: 0, because one bge kNN pass over product_title_embeddings
+#: takes minutes without a vector index (H-352); ``?text_k=5`` asks for them anyway
+VERIF_API_TEXT_K = 0
 #: product ids are PostgreSQL bigints; larger values made ``%s::bigint[]`` fail with a 500.
 MAX_PID = 2**63 - 1
 
@@ -455,6 +466,8 @@ def enrich_pairs(ot: OptionalTables, raw: list[dict], build: str | None) -> list
     for (a, b), p in uniq:
         if a not in briefs or b not in briefs:
             continue
+        # pairs outside candidate_pairs (the verif title kNN) bring their own signals
+        sig = signals.get((a, b)) or p.get("signals_fallback")
         ca = (clusters.get(a) or {}).get("cluster_id")
         cb = (clusters.get(b) or {}).get("cluster_id")
         out.append(
@@ -465,7 +478,7 @@ def enrich_pairs(ot: OptionalTables, raw: list[dict], build: str | None) -> list
                 "origin": p["origin"],
                 "a": briefs[a],
                 "b": briefs[b],
-                "signals": signals.get((a, b)),
+                "signals": sig,
                 "judgments": judgments.get((a, b), []),
                 "claude_label": claude.get((a, b)),
                 "context": {
@@ -511,19 +524,25 @@ def label_origin(origin: str | None, notes: str | None) -> str:
 def queue_pairs(
     ot: OptionalTables, strategy: str, build: str | None, limit: int, skip, *,
     band: tuple[float, float] = DEFAULT_BAND, include_judged: bool = False,
-    label_sources=QUEUE_EXCLUDED_SOURCES, seed: int | None = None,
+    label_sources=QUEUE_EXCLUDED_SOURCES, seed: int | None = None, verif: VerifOptions | None = None,
+    progress=None,
 ) -> dict:
     """Raw pairs of one queue, without a request (the API and ``scripts/export_review_pairs.py``).
 
-    Returns ``{raw, source, fallback, note, winners, has_candidate_pairs}``; ``raw`` still needs
+    Returns ``{raw, source, fallback, note, winners, has_candidate_pairs, verif}``; ``raw`` still needs
     :func:`enrich_pairs`. ``label_sources`` = sources whose labels take a pair out (HUMAN in the API);
-    ``seed`` only affects ``random``.
+    ``seed`` only affects ``random``; ``verif`` (options) and ``progress`` only ``verif``.
     """
     if strategy not in STRATEGIES:
         raise ValueError(f"estrategia desconocida {strategy!r}; use {list(STRATEGIES)}")
     has_cp = ot.has("candidate_pairs", "pid_a", "pid_b") and ot.has_rows("candidate_pairs")
-    note, winners_info = None, None
-    if strategy == "winners":
+    note, winners_info, verif_info = None, None, None
+    if strategy == "verif":
+        raw, source, verif_info = verif_pairs(ot, build, limit, skip, verif, label_sources=label_sources,
+                                              progress=progress)
+        fallback = False
+        note = verif_info.get("note")
+    elif strategy == "winners":
         raw, source, winners_info = winner_pairs(ot, build, limit, skip, include_judged=include_judged,
                                                  label_sources=label_sources)
         fallback = source not in ("pair_decisions", "candidate_pairs")
@@ -539,7 +558,7 @@ def queue_pairs(
         source, fallback = "title_core", True
         note = "candidate_pairs no disponible: pares con title_core idéntico entre proveedores."
     return {"raw": raw, "source": source, "fallback": fallback, "note": note, "winners": winners_info,
-            "has_candidate_pairs": has_cp}
+            "has_candidate_pairs": has_cp, "verif": verif_info}
 
 
 class ReviewPairsView(APIView):
@@ -569,6 +588,19 @@ class ReviewPairsView(APIView):
                     raise ValueError
             except ValueError:
                 errors["vmin"] = "Banda inválida: se requiere 0 <= vmin < vmax <= 1."
+        verif = None
+        if strategy == "verif":
+            try:
+                verif = VerifOptions(
+                    top=int(params.get("top") or VerifOptions.top),
+                    per_candidate=int(params.get("per_candidate") or VerifOptions.per_candidate),
+                    text_k=int(params.get("text_k") if params.get("text_k") not in (None, "") else VERIF_API_TEXT_K),
+                    total=MAX_LIMIT,
+                    chunk=VERIF_API_CHUNK,
+                )
+                verif.validate()
+            except ValueError as exc:
+                errors["verif"] = f"Parámetros inválidos de la cola verif (top, per_candidate, text_k): {exc}"
         if errors:
             return Response(errors, status=400)
 
@@ -576,7 +608,7 @@ class ReviewPairsView(APIView):
         build = resolve_build(request)
         skip = parse_skip(params.get("skip"))
         include_judged = (params.get("include_judged") or "").strip().lower() in ("1", "true", "yes")
-        q = queue_pairs(ot, strategy, build, limit, skip, band=band, include_judged=include_judged)
+        q = queue_pairs(ot, strategy, build, limit, skip, band=band, include_judged=include_judged, verif=verif)
         raw, source, fallback, note, winners_info, has_cp = (
             q["raw"], q["source"], q["fallback"], q["note"], q["winners"], q["has_candidate_pairs"])
 
@@ -596,6 +628,7 @@ class ReviewPairsView(APIView):
                 },
                 "note": note,
                 "winners": winners_info,
+                "verif": q["verif"],
                 "pairs": ReviewPairSerializer(pairs, many=True).data,
             }
         )

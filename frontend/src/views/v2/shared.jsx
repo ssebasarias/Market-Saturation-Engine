@@ -43,14 +43,15 @@ export const STATUSES = ['VERIFIED', 'UNVERIFIED', 'PENDING', 'REJECTED']
 // How the doubtful (gray) pairs of a cluster were resolved: API field verification_basis (D-149 (1)).
 // A cluster VERIFIED by the calibrated scorer alone (ps1 rejected its gray pairs) is not the same as one
 // the judge looked at: the badge says which.
-export const BASIS_LABEL = { judge: 'juez', scorer: 'scorer', mixed: 'juez + scorer', none: 'sin pares dudosos' }
+export const BASIS_LABEL = { judge: 'juez', scorer: 'scorer', claude: 'Claude', mixed: 'varias fuentes', none: 'sin pares dudosos' }
 export const BASIS_HINT = {
   judge: 'El juez (o una etiqueta humana) resolvió sus pares dudosos',
-  scorer: 'Solo el scorer calibrado (ps1) resolvió sus pares dudosos; ningún veredicto del juez',
-  mixed: 'Pares dudosos resueltos por el juez y por el scorer',
+  scorer: 'Solo el scorer calibrado resolvió sus pares dudosos; ningún veredicto del juez ni etiqueta',
+  claude: 'El anotador Claude miró fotos y títulos de sus parecidos de otros proveedores (cola verif) y los decidió',
+  mixed: 'Pares dudosos resueltos por más de una fuente (juez, scorer, etiquetas de Claude)',
   none: 'No tenía pares dudosos: las reglas rechazaron todos sus parecidos',
 }
-export const BASES = ['judge', 'scorer', 'mixed', 'none']
+export const BASES = ['judge', 'scorer', 'claude', 'mixed', 'none']
 
 export const JOIN_LABEL = {
   AUTO_ACCEPT: 'auto (score alto)', JUDGE_TEXT: 'juez texto', JUDGE_VISION: 'juez visión',

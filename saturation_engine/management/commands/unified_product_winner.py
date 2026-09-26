@@ -60,6 +60,18 @@ class Command(BaseCommand):
             default=None,
             help="Override del batch del worker (cuando aplica, p.ej. winner_scorer).",
         )
+        # Vectorizer (H-218, H-275); el resto de workers los ignora.
+        parser.add_argument(
+            "--max-cycles",
+            type=int,
+            default=None,
+            help="vectorizer: sale con código 0 tras N ciclos (para relanzarlo desde un bucle externo).",
+        )
+        parser.add_argument(
+            "--prefer-created-before",
+            default=None,
+            help="vectorizer: ISO con zona; primero los pendientes creados antes de ese instante.",
+        )
 
     def handle(self, *args, **options):
         stage = options["stage"]
@@ -72,4 +84,6 @@ class Command(BaseCommand):
         worker.handle(
             one_cycle=options.get("one_cycle", False),
             limit=options.get("limit"),
+            max_cycles=options.get("max_cycles"),
+            prefer_created_before=options.get("prefer_created_before"),
         )
