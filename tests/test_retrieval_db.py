@@ -227,7 +227,8 @@ def test_build_candidate_pairs_end_to_end(catalog, monkeypatch):
     assert p.mutual_visual and p.rank_visual == 1
     assert p.mutual_title and p.rank_title == 1
     assert p.lane_ranks["visual_knn"] == [1, 1]
-    assert p.visual_max_img is None and p.phash_min_hamming is None
+    # D-246: the build fills visual_max_img itself (shared photo); no image hashes yet -> NULL
+    assert p.visual_max_img == pytest.approx(1.0, abs=1e-5) and p.phash_min_hamming is None
     assert p.build_version == r.BUILD_VERSION
 
     v = pairs[(101, 103)]  # same-supplier variant: kept and flagged
@@ -336,6 +337,133 @@ def test_update_pair_column_skips_ids_reissued_by_a_rebuild(catalog, monkeypatch
         if p.visual_max_img is not None:
             assert stale.get(p.id) == (p.pid_a, p.pid_b)
     assert not CandidatePair.objects.filter(id__in=moved, visual_max_img__isnull=False).exists()
+
+
+# ----------------------------------------------------------------------------- D-246: enrichment in the build
+def _insert_hashes(catalog):
+    """Hashes for the catalog: 101/102 share a near-identical photo (Hamming 1), 104/106 only
+    generic images (blank hash, tiny placeholder); 103 has a hash but no image embedding."""
+    from saturation_engine.models import ImageHash, ProductImage
+
+    def extra_image(pid, pos):
+        return ProductImage.objects.create(product_id=pid, url=f"g{pid}-{pos}", position=pos).id
+
+    hashes = [  # (product_id, image_id, phash_int, bytes)
+        (101, catalog[(101, 0)], 0x0F0F0F0F0F0F0F0B, 50000),
+        (101, catalog[(101, 1)], 0x123456789ABCDEF0, 50000),
+        (102, catalog[(102, 0)], 0x0F0F0F0F0F0F0F03, 50000),
+        (103, extra_image(103, 0), 0x0F0F0F0F0F0F0F3B, 50000),
+        (104, extra_image(104, 1), -(2**63), 50000),
+        (104, extra_image(104, 2), 0x00FF00FF00FF1234, 800),
+        (106, extra_image(106, 0), -(2**63), 50000),
+        (106, extra_image(106, 1), 0x00FF00FF00FF1234, 800),
+    ]
+    ImageHash.objects.bulk_create([
+        ImageHash(image_id=img, product_id=pid, phash_int=h, phash=f"{h & (2**64 - 1):016x}", bytes=n)
+        for pid, img, h, n in hashes
+    ])
+
+
+def _signals():
+    from saturation_engine.models import CandidatePair
+
+    return {(p.pid_a, p.pid_b): (p.visual_max_img, p.phash_min_hamming, p.build_version)
+            for p in CandidatePair.objects.all()}
+
+
+@pytest.mark.django_db
+@pytest.mark.parametrize("phash_max", ["0", "2"])  # 2: the pHash lane finds (101, 102) and keeps its distance
+def test_enriched_build_equals_build_plus_enrich_command(catalog, monkeypatch, phash_max):
+    _embed(monkeypatch)
+    _insert_hashes(catalog)
+    args = ("--visual-min", "0.5", "--title-min", "0.5", "--phash-max", phash_max)
+    call_command("build_candidate_pairs", "--rebuild", "--no-enrich", *args, stdout=StringIO())
+    assert all(v is None for v, _, _ in _signals().values())  # pre-D-246 behaviour
+    call_command("enrich_candidate_pairs", "--visual-max-img", "--phash", stdout=StringIO())
+    old = _signals()
+    out = StringIO()
+    call_command("build_candidate_pairs", "--rebuild", *args, stdout=out)
+    new = _signals()
+    assert "enrich (in memory, D-246)" in out.getvalue()
+    assert new == old  # same pairs, same values (visual_max_img through float32 in both paths)
+    assert new[(101, 102)][0] == pytest.approx(1.0, abs=1e-5) and new[(101, 102)][1] == 1
+    assert new[(101, 103)][0] is None  # 103 has no gallery embeddings
+    assert new[(101, 103)][1] is not None  # ... but it has a hash
+    assert new[(104, 106)][1] is None  # only generic images in common
+    # nothing left for the alternative path to fill but the pairs that have no data
+    ids, _, _ = r.load_pairs("WHERE visual_max_img IS NULL")
+    assert r.enrich_visual_max_img()["updated"] == 0 and len(ids) == sum(v is None for v, _, _ in new.values())
+
+
+@pytest.mark.django_db
+def test_enrich_build_in_memory_keeps_lane_distance_and_reports(catalog, monkeypatch):
+    _embed(monkeypatch)
+    _insert_hashes(catalog)
+    res = r.build_candidate_pairs(k_visual=5, k_title=5, visual_min=0.5, title_min=0.5, phash_max=2)
+    lane = res.signals["phash_min_hamming"].copy()
+    info = r.enrich_build_in_memory(res)
+    ph = res.signals["phash_min_hamming"]
+    had = np.isfinite(lane)
+    assert had.any() and np.array_equal(ph[had], lane[had])  # lane values untouched
+    assert info["phash_min_hamming"]["from_lane"] == int(had.sum())
+    assert info["phash_min_hamming"]["missing"] == int((~had).sum())
+    assert info["visual_max_img"]["images"] == 4 and res.signals["visual_max_img"].dtype == np.float32
+    assert {"enrich_visual_max_img", "enrich_phash", "enrich_total"} <= set(res.timings)
+    assert res.stats["enrich"] is info
+
+
+@pytest.mark.django_db
+def test_build_version_option_and_stats(catalog, monkeypatch, tmp_path):
+    import json
+
+    _embed(monkeypatch)
+    stats = tmp_path / "stats.json"
+    call_command("build_candidate_pairs", "--visual-min", "0.5", "--title-min", "0.5", "--build-version", "rv2.2",
+                 "--stats-json", str(stats), stdout=StringIO())
+    versions = {v for _, _, v in _signals().values()}
+    assert versions == {"rv2.2"}
+    payload = json.loads(stats.read_text(encoding="utf-8"))
+    assert payload["build_version"] == "rv2.2" and payload["enriched_in_build"] is True
+    assert "enrich_total" in payload["timings"] and payload["stats"]["enrich"]["pairs"] == len(_signals())
+    with pytest.raises(CommandError, match="build_version"):
+        call_command("build_candidate_pairs", "--rebuild", "--build-version", "rv 2", stdout=StringIO())
+    with pytest.raises(CommandError, match="build_version"):
+        call_command("build_candidate_pairs", "--rebuild", "--build-version", "x" * 33, stdout=StringIO())
+
+
+@pytest.mark.django_db
+def test_dry_run_writes_nothing_and_needs_no_rebuild(catalog, monkeypatch):
+    from saturation_engine.models import CandidatePair
+
+    _embed(monkeypatch)
+    CandidatePair.objects.create(pid_a=101, pid_b=102, build_version="old")
+    out = StringIO()
+    call_command("build_candidate_pairs", "--dry-run", "--visual-min", "0.5", "--title-min", "0.5", stdout=out)
+    assert "dry run" in out.getvalue() and "enrich (in memory" in out.getvalue()
+    assert list(CandidatePair.objects.values_list("build_version", flat=True)) == ["old"]
+
+
+@pytest.mark.django_db
+def test_iter_rows_blocks_are_transparent(catalog, monkeypatch):
+    _embed(monkeypatch)
+    res = r.build_candidate_pairs(k_visual=5, k_title=5, visual_min=0.5, title_min=0.5)
+    r.enrich_build_in_memory(res)
+    whole = list(r.iter_rows(res, "t", "rv9", block=10**6))
+    assert len(whole) == len(res.merged) > 3
+    assert list(r.iter_rows(res, "t", "rv9", block=2)) == whole
+    assert list(r.iter_rows(res, "t", "rv9", block=1)) == whole
+    assert all(row[-1] == "rv9" for row in whole)
+
+
+def test_table_and_build_version_validation():
+    assert r.check_build_version(" rv2.2 ") == "rv2.2"
+    for bad in ("", "  ", "a b", "x" * 33):
+        with pytest.raises(ValueError):
+            r.check_build_version(bad)
+    assert r._table("candidate_pairs") == "candidate_pairs"
+    for bad in ("candidate_pairs; DROP TABLE x", "a.b", "", "1abc"):
+        with pytest.raises(ValueError):
+            r._table(bad)
 
 
 @pytest.mark.django_db

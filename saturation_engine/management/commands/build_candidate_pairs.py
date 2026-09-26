@@ -4,11 +4,22 @@
         [--visual-min 0.78] [--title-min 0.70] [--title-min-bge 0.65]
         [--phash-max 6] [--phash-hub-max 50] [--no-same-supplier] [--all-listings]
         [--rebuild] [--limit N] [--chunk 2048] [--stats-json PATH]
+        [--build-version rv2.1] [--no-enrich] [--dry-run]
 
 Union of lanes (visual kNN, MiniLM title kNN, bge-m3 title kNN, exact
 title_core, pHash) over active sellable listings, with every raw pair signal.
 Written with COPY in one transaction; ``--rebuild`` replaces the table.
-Then run ``enrich_candidate_pairs --visual-max-img --phash``.
+
+Since D-246 the build also computes ``visual_max_img`` and the missing
+``phash_min_hamming`` in memory before the COPY (the separate
+``enrich_candidate_pairs`` spent 68 min UPDATE-ing 7.5 M rows at 145k products,
+H-276). ``--no-enrich`` keeps the old behaviour (NULL columns, then run
+``enrich_candidate_pairs --visual-max-img --phash``).
+
+``--build-version`` names the build written to ``candidate_pairs.build_version``
+(default ``rv2.1`` as before, D-241; use a new name per rebuild, next ``rv2.2``,
+and pass the same name to ``score_candidate_pairs --pairs-build``).
+``--dry-run`` computes everything (enrichment included) and writes nothing.
 """
 
 from __future__ import annotations
@@ -43,13 +54,24 @@ class Command(BaseCommand):
         parser.add_argument("--limit", type=int, default=None, help="only the first N products (tests)")
         parser.add_argument("--chunk", type=int, default=2048)
         parser.add_argument("--stats-json", default=None, help="write build stats/timings to this file")
+        parser.add_argument("--build-version", default=r.BUILD_VERSION,
+                            help=f"candidate_pairs.build_version to write (default {r.BUILD_VERSION}, D-241; "
+                                 f"next rebuild: {r.NEXT_BUILD_VERSION})")
+        parser.add_argument("--no-enrich", action="store_true",
+                            help="leave visual_max_img / phash_min_hamming for enrich_candidate_pairs (pre-D-246)")
+        parser.add_argument("--dry-run", action="store_true",
+                            help="compute (and enrich) without writing: timings and stats only")
 
     def log(self, msg: str):
         self.stdout.write(msg)
         self.stdout.flush()
 
     def handle(self, *args, **o):
-        if not o["rebuild"]:
+        try:
+            build_version = r.check_build_version(o["build_version"])
+        except ValueError as exc:
+            raise CommandError(str(exc))
+        if not o["rebuild"] and not o["dry_run"]:
             # Fail before the minutes-long compute, not after it (write_candidate_pairs
             # checks again inside its transaction).
             with connection.cursor() as cur:
@@ -68,17 +90,28 @@ class Command(BaseCommand):
         for name, secs in res.timings.items():
             self.log(f"  {name}: {secs}s")
         self.log(f"universe={res.stats['universe']} lanes={res.stats['lane_pairs']} pairs={len(res.merged)}")
-        t = time.perf_counter()
-        try:
-            n = r.write_candidate_pairs(
-                res, rebuild=o["rebuild"], progress=lambda k: self.log(f"  copy {k} rows ({time.perf_counter() - t:.1f}s)")
-            )
-        except RuntimeError as exc:
-            raise CommandError(str(exc))
-        res.timings["write"] = round(time.perf_counter() - t, 2)
-        res.timings["total"] = round(time.perf_counter() - t0, 2)
-        self.log(f"written {n} pairs in {res.timings['write']}s; total {res.timings['total']}s")
+        if not o["no_enrich"]:
+            enrich = r.enrich_build_in_memory(res)
+            self.log(f"  enrich (in memory, D-246): {enrich}")
+        if o["dry_run"]:
+            res.timings["total"] = round(time.perf_counter() - t0, 2)
+            self.log(f"dry run: {len(res.merged)} pairs not written; total {res.timings['total']}s")
+        else:
+            t = time.perf_counter()
+            try:
+                n = r.write_candidate_pairs(
+                    res, rebuild=o["rebuild"], build_version=build_version,
+                    progress=lambda k: self.log(f"  copy {k} rows ({time.perf_counter() - t:.1f}s)"),
+                )
+            except RuntimeError as exc:
+                raise CommandError(str(exc))
+            res.timings["write"] = round(time.perf_counter() - t, 2)
+            res.timings["total"] = round(time.perf_counter() - t0, 2)
+            self.log(f"written {n} pairs as {build_version} in {res.timings['write']}s; total {res.timings['total']}s")
+            if o["no_enrich"]:
+                self.log("  visual_max_img / phash_min_hamming left NULL: run enrich_candidate_pairs --visual-max-img --phash")
         if o["stats_json"]:
-            payload = {"stats": res.stats, "timings": res.timings, "build_version": r.BUILD_VERSION}
+            payload = {"stats": res.stats, "timings": res.timings, "build_version": build_version,
+                       "enriched_in_build": not o["no_enrich"], "dry_run": bool(o["dry_run"])}
             with open(o["stats_json"], "w", encoding="utf-8") as fh:
                 json.dump(payload, fh, indent=2, default=str)
