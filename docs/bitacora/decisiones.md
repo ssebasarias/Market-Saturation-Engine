@@ -1433,3 +1433,39 @@ Formato: **ID · Fecha · Título** → Contexto / Opciones / Decisión / Eviden
 - **Contexto:** revisión de bitácora de las 22:00 (`docs/evidencia/revisiones-bitacora/2026-09-25-2200.md`): el agente-ingenieria (rama `fix/refresco-2`, D-246: calcular `visual_max_img` y `phash` dentro de `build_candidate_pairs`) contradice D-106 («señales caras en un paso aparte», noche anterior) sin citarla; los rangos H-300…H-339 / D-270…D-309 no estaban en el README de `desarrollo`; D-244/D-245 citan cifras sin enlace a evidencia; el disco (15 GB libres) no tenía dueño.
 - **Decisión:** (1) D-106 pasa a **superada** en el momento en que se fusione `fix/refresco-2` con la medición de tiempos (motivo: el `UPDATE` de 7.5 M filas del enriquecimiento tardó 68 min en `cv2.5` y sería ≈ 2 h a 240k; la separación en un paso aparte ya no compensa). (2) Los rangos de la noche quedan en el README de `desarrollo`; al fusionar las ramas nocturnas, en `README.md` gana la versión de `desarrollo` (el archivo no es de unión). (3) D-244 y D-245 deben enlazar H-277 y la evidencia de memoria por paso (`docs/evidencia/refresco/`); lo corrige el orquestador al cerrar la noche. (4) Disco: dueño = orquestador; antes del build de la mañana se comprueba `Get-PSDrive C` y, si quedan < 10 GB, no se puntúan versiones adicionales del scorer ni se conservan builds de laboratorio (se borran `cv2.4-lab*` con `build_clusters_v2 --rebuild` o el comando de limpieza que exista).
 - **Estado:** vigente.
+
+<!-- agente-skills: D-270 … D-279 (carpeta .claude/; rama docs/claude-skills). Evidencia: docs/evidencia/2026-09-25-claude-skills.md -->
+
+## D-270 · 2026-09-25 · `.claude/` como capa operativa del repositorio; la bitácora sigue siendo la memoria — **propuesta**
+- **Contexto:** D-186 (3) encarga documentar para otras sesiones; H-300 y H-301 muestran conocimiento que solo vivía en
+  la sesión (scratchpad, memoria, logs).
+- **Decisión:** `.claude/` guarda el **cómo**: skills (`.claude/skills/<nombre>/SKILL.md`, con `name` y una
+  `description` que dice cuándo usarla; pasos, comandos exactos, comprobaciones, errores conocidos y una sección final
+  «qué está verificado / no verificado hoy»), agentes (`.claude/agents/<rol>.md`, briefs base con rango de IDs a pedir al
+  orquestador) y el traspaso (`.claude/HANDOFF.md`). El **porqué** y las cifras siguen en `docs/bitacora/` y
+  `docs/evidencia/`: las skills citan IDs y archivos en vez de copiar cifras, salvo tiempos medidos con su fuente.
+  Quien cambie un flag vigente con una decisión nueva actualiza la skill en la misma rama.
+- **Opciones descartadas:** ampliar solo el runbook (Claude Code no lo carga por tarea ni reparte roles); guardar la
+  memoria de sesión en el repo (tiene autorizaciones por día y datos de la cuenta).
+- **Evidencia:** [evidencia](../evidencia/2026-09-25-claude-skills.md).
+- **Estado:** propuesta (la adopta o no el orquestador al fusionar `docs/claude-skills`).
+
+## D-271 · 2026-09-25 · Las herramientas operativas reutilizables se versionan junto a su skill — **propuesta**
+- **Contexto:** H-301.
+- **Decisión:** los scripts que sirven a más de una sesión viven en `.claude/skills/<skill>/scripts/`, sin credenciales,
+  sin rutas de una sesión (resuelven la raíz del checkout y el `.env`) y con su uso en el docstring: `sql_ro.py`,
+  `run_step.sh`, `memwatch.ps1`, `foto-bd.sql`, `pendientes-corte.sql`, `resumen-build.sql`, `contact_sheet.py`,
+  `merge_parts.py`, `spotcheck_sheets.py`, `bitacora_lint.py`. El scratchpad queda para lo desechable. Los scripts que
+  producen tablas de evidencia de una fase siguen en `scripts/` con tests (regla 3 de evidencia).
+- **Evidencia:** [evidencia §2](../evidencia/2026-09-25-claude-skills.md) (cada script probado).
+- **Estado:** propuesta.
+
+## D-272 · 2026-09-25 · `.claude/HANDOFF.md` se sobreescribe en cada cierre y lo mantiene el orquestador — **propuesta**
+- **Contexto:** `estado-actual.md` es la foto del sistema; faltaba un traspaso operativo (procesos vivos y cómo
+  reanudarlos, ramas a medias, pendientes del dueño, primeros pasos) que una sesión nueva lea antes que nada.
+- **Decisión:** `.claude/HANDOFF.md` con la plantilla de la skill `mse-handoff`; se sobreescribe en cada cierre (no es
+  de unión: en un conflicto gana `desarrollo`, como `estado-actual.md` y el README por D-187 (2)); lo escribe el
+  orquestador (o quien cierre la sesión) y enlaza a la bitácora para las cifras. La primera versión (22:15) la escribió
+  el agente-skills.
+- **Evidencia:** [evidencia](../evidencia/2026-09-25-claude-skills.md), `.claude/skills/mse-handoff/`.
+- **Estado:** propuesta.

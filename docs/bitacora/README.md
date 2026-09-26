@@ -71,6 +71,11 @@ añade una nota en la nueva.
 
 Guía para una sesión nueva, humana o agente, que retoma el proyecto.
 
+Con Claude Code, empiece por [`.claude/README.md`](../../.claude/README.md): traspaso de la última sesión
+(`.claude/HANDOFF.md`), skills con los procedimientos y comandos verificados (contexto, scraper, refresco, etiquetado,
+calibración, bitácora, cierre de sesión) y briefs base de los agentes. La bitácora sigue siendo la fuente de los
+porqués y de las cifras (D-270).
+
 ### 1. Orden de lectura
 
 1. [README.md](../../README.md): qué hace el motor v2 y qué **no** está verificado.

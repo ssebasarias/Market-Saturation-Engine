@@ -1,0 +1,14 @@
+== 1. IDs duplicados: 1
+   H-003: hallazgos.md:18, hallazgos.md:92
+== 2. Filas repetidas en cronologia.md: 0
+== 3. IDs citados sin encabezado propio: 1
+   H-230
+== 4. Enlaces relativos rotos: 6
+   docs/bitacora/README.md:52 -> informe-dia-2026-09-25.md
+   docs/bitacora/README.md:53 -> ../evidencia/2026-09-25-scraper-deep.md
+   docs/bitacora/README.md:59 -> ../research/05-revision-bibliografica-2026-09-25.md
+   docs/bitacora/README.md:61 -> ../evidencia/2026-09-25-auditoria-pipeline-2.md
+   docs/bitacora/README.md:62 -> ../evidencia/2026-09-26-ingenieria-refresco-2.md
+   docs/bitacora/README.md:63 -> ../evidencia/2026-09-26-scorer-ps3.md
+== 5. Propuestas que ninguna decisión vigente cita: 14 (de 49 en «propuesta»)
+   D-080, D-081, D-082, D-083, D-084, D-085, D-086, D-087, D-140, D-141, D-142, D-143, D-146, D-163
