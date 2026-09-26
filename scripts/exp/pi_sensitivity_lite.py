@@ -280,7 +280,8 @@ def main() -> int:
          f"distintos {repro['cand_sym_diff']}; entregables distintos {repro['deliv_sym_diff']}; `rank_v2` igual en "
          f"{repro['rank_v2_equal']:,} de {repro['n_deliv']:,} (|Δ rank_v2| mediana {repro['rank_v2_abs_diff_median']:.0f}, "
          f"p90 {repro['rank_v2_abs_diff_p90']:.0f}: los empates exactos de puntuación se desempatan por P(S ≤ 2) y el "
-         "`product_id` más antiguo, y aquí P lleva el redondeo de las `q` guardadas)." if repro else "",
+         "`product_id` más antiguo, y aquí P lleva el redondeo de las `q` guardadas)." if repro and not args.q_recal
+         else "- Reproducción con π = 1: en la corrida sin `--q-recal` (misma imputación); aquí la `q` cambia a propósito.",
          "", "## 1. Candidatos y entregables por π", "",
          "`P(S≤2 | k=1)` = cabeza de la lista: k = 1 con foto (ρ = 0.88), sin unidades pendientes, λ del build.", "",
          "| corrida | prior r / μ / E[S] | P(S≤2 \\| k=1) | candidatos | FDR conj. | corte P | entregables | "

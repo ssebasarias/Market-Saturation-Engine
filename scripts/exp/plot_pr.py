@@ -19,7 +19,9 @@ import pandas as pd  # noqa: E402
 SURFACE, INK, INK2, GRID = "#fcfcfb", "#0b0b0b", "#52514e", "#e4e3df"
 SERIES = ["#2a78d6", "#eb6834", "#1baf7a"]  # categorical slots 1-3 (reference palette), fixed order
 CURVES = ["ps2 solo (p_same)", "LR: regla + ps2", "híbrido: reglas precisas + LR"]
-BASES = {"bands-v2vt + ps2 (vigente)": ("o", "v2vt + ps2"), "bands-v2 + ps2 (propuesta D-210)": ("s", "v2 + ps2")}
+# marker, label, label position in data coordinates (empty regions of the panels), arrow to the point
+BASES = {"bands-v2vt + ps2 (vigente)": ("o", "bands-v2vt + ps2", (0.55, 0.905)),
+         "bands-v2 + ps2 (propuesta D-210)": ("s", "bands-v2 + ps2", (0.05, 0.86))}
 
 
 def main() -> int:
@@ -37,19 +39,19 @@ def main() -> int:
             c = cv[(cv["combinador"] == name) & (cv["subconjunto"] == sub)].sort_values("recall")
             if len(c):
                 ax.plot(c["recall"], c["precision"], color=SERIES[i], lw=2, label=name, drawstyle="steps-post")
-        for bname, (marker, short) in BASES.items():
+        for bname, (marker, short, off) in BASES.items():
             o = js.get("baselines", {}).get(bname, {}).get(sub)
             if o and o.get("prec_ok") == o.get("prec_ok"):
                 ax.plot([o["recall"]], [o["prec_ok"]], marker=marker, ms=9, color=INK, mfc=SURFACE, mew=2,
                         linestyle="none")
-                ax.annotate(short, (o["recall"], o["prec_ok"]), textcoords="offset points", xytext=(8, -12),
-                            color=INK2, fontsize=9)
+                ax.annotate(short, (o["recall"], o["prec_ok"]), xytext=off, textcoords="data", color=INK2, fontsize=9,
+                            arrowprops=dict(arrowstyle="-", color=INK2, lw=0.8, shrinkB=6))
         ax.axhline(0.95, color=INK2, lw=1, ls="--")
         ax.text(0.99, 0.952, "precisión 95 %", ha="right", va="bottom", color=INK2, fontsize=8,
                 transform=ax.get_yaxis_transform())
         if sub == "winners + intra":
             ax.axvline(0.35, color=INK2, lw=1, ls=":")
-            ax.text(0.352, 0.52, "recobrado 35 %", color=INK2, fontsize=8, rotation=90, va="bottom")
+            ax.text(0.345, 0.66, "recobrado 35 %", color=INK2, fontsize=8, rotation=90, va="bottom", ha="right")
         ax.set_title(f"cola {sub}", color=INK, fontsize=11, loc="left")
         ax.set_xlabel("recobrado (positivos aceptados / positivos)", color=INK2)
         ax.set_xlim(0, 1)

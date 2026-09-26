@@ -68,6 +68,11 @@ WINNERS_V1: dict = {
     # Sensitivity knobs: force q_gray / q_accept (None = estimate) and scale q_gray.
     "q_gray_override": None,
     "q_gray_scale": 1.0,
+    # Recalibration of the pair scores used as q (D-190 (3), D-303; agente-experimentos E1): each p_same of a pending
+    # gray pair becomes sigmoid(logit(p) + shift) before q_gray_scale. 0.0 = the stored p_same (wv2.3). The shift
+    # measured on the probability sample of CLAUDE labels (gray + random queues, weighted by stratum) is +1.73 for ps2
+    # (docs/evidencia/exp-fusion-psf2/e1-recalibracion-q.md).
+    "q_gray_logit_shift": 0.0,
     "q_accept_override": None,
     # Accepted by the pair rules but left in another cluster by average-linkage:
     # Beta(5, 5) prior (mean 0.5: precision of visual >= 0.95 with a 2 % prior is 0.656,

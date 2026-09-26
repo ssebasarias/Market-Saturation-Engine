@@ -3,6 +3,8 @@ pending units, status counts)."""
 
 from __future__ import annotations
 
+import math
+
 import pytest
 
 from saturation_engine.services.winners_v2 import evidence as ev
@@ -171,6 +173,24 @@ def test_q_gray_scale_scales_p_and_override_disables_scores():
     (u,) = ev.summarize_cluster({10}, pairs, _units({}), q_gray=0.25,
                                 cfg=wconfig.merged(q_gray_override=0.25)).units
     assert u.q == pytest.approx(0.25)
+
+
+def test_q_gray_logit_shift_recalibrates_each_scored_pair():
+    pairs = [_gray(100, 20, p=0.02)]
+    cfg = wconfig.merged(q_gray_logit_shift=1.7286)
+    (u,) = ev.summarize_cluster({10}, pairs, _units({}), q_gray=0.1, cfg=cfg).units
+    assert u.q == pytest.approx(0.1031, abs=1e-4)  # sigmoid(logit(0.02) + 1.7286)
+    # per pair, before 1 − Π(1 − p): two pairs of one unit
+    big = (("cluster", 77), frozenset({20}))
+    two = [_gray(100, 20, p=0.02), _gray(101, 20, p=0.05)]
+    (u2,) = ev.summarize_cluster({10}, two, _units({100: big, 101: big}), q_gray=0.1, cfg=cfg).units
+    q2 = 1 / (1 + math.exp(-(math.log(0.05 / 0.95) + 1.7286)))
+    assert u2.q == pytest.approx(1 - (1 - 0.1031) * (1 - q2), abs=1e-4)
+    # default: unchanged (wv2.3), and p = 0 / 1 stay put
+    (u3,) = ev.summarize_cluster({10}, pairs, _units({}), q_gray=0.1, cfg=ON).units
+    assert u3.q == pytest.approx(0.02)
+    (u4,) = ev.summarize_cluster({10}, [_gray(100, 20, p=0.0)], _units({}), q_gray=0.1, cfg=cfg).units
+    assert u4.q == 0.0
 
 
 def test_scorer_decisions_are_not_judge_verdicts():
