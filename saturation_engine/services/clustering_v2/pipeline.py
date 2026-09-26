@@ -125,6 +125,11 @@ def run_build(opts: BuildOptions, progress: Callable[[str], None] | None = None,
     pb = np.where(nb >= 0, cat.price[np.clip(nb, 0, None)], np.nan) if len(cat) else np.full(len(pt), np.nan)
     with np.errstate(invalid="ignore"):
         pt.price_lo = np.fmin(pa, pb)
+    placeholder_info = None
+    if bd.needs_placeholders(opts.bands_cfg):  # bands-v3: main photos that are placeholders (D-331)
+        placeholder_info = data.attach_placeholder_images(cat)
+        say(f"[bandas] fotos marcador ({opts.bands_cfg.get('version')}): {placeholder_info['placeholder_images']:,} "
+            f"listados con foto principal marcador {placeholder_info['by_reason']}; {mark('placeholders')} s")
     if bd.needs_context(opts.bands_cfg):  # bands-v2: title_core frequency, image URLs, model codes (D-210)
         bd.attach_catalog_context(pt, cat)
         say(f"[bandas] contexto de catálogo ({opts.bands_cfg.get('version')}): "
@@ -305,6 +310,12 @@ def run_build(opts: BuildOptions, progress: Callable[[str], None] | None = None,
                      "labels_by_source": labels_by_source},
         "bands_initial": bands0,
         "bands_final": bands1,
+        # bands-v3 (D-330, D-331): listings with a placeholder main photo and pairs the new rules touched
+        "bands_v3": None if placeholder_info is None and not opts.bands_cfg.get("price_gap_pack_aware") else {
+            "placeholders": placeholder_info,
+            "pairs_placeholder_photo": int((pt.placeholder_photo == 1).sum()),
+            "pairs_pack_signal": int(pt.pack_signal.sum()),
+        },
         "first_pass": first,
         "judge": judge_info,
         "scorer": scorer_info,
