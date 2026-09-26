@@ -153,6 +153,10 @@ def test_placeholder_main_images_from_the_database(build):  # noqa: F811
     found = dup.placeholder_main_images([201, 202, 203, 101, 999, 204, 205, 206])
     assert found == {201: dup.PH_KNOWN_HASH, 202: dup.PH_URL, 204: dup.PH_LOGO_SHARED, 205: dup.PH_LOGO_SHARED}
     assert dup.generic_main_image_products([201, 202, 203]) == {201, 202}
+    # H-365: the main URL of 201 appears again in its gallery with another pHash -> its hash is stale, not trusted
+    img = ProductImage.objects.create(product_id=201, url="colombia/products/201/x.jpeg", position=1, is_main=False)
+    ImageHash.objects.create(image=img, product_id=201, phash="0123456789abcdef", bytes=45000)
+    assert 201 not in dup.placeholder_main_images([201])
     assert dup.placeholder_main_images([]) == {}
 
 

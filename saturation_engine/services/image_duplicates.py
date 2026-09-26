@@ -679,7 +679,8 @@ def placeholder_main_images(
     catalogue (bands-v3, ranking gate): four queries per ``chunk`` of ids, index-backed, only *exact* pHash matches
     (Hamming 0), which is how Dropi's banners and shop logos are reused (the same file uploaded again).
 
-    ``small_files=False`` (bands-v3, ranking-v2m) drops the under-3-KB rule, which marks real thumbnails.
+    ``small_files=False`` (bands-v3, ranking-v2m) drops the under-3-KB rule, which marks real thumbnails. The hash
+    rules skip a main image whose URL carries different pHashes in the product's gallery (a stale hash, H-365).
     Returns an empty dict when ``image_hashes`` / ``product_images`` are missing.
     """
     from django.db import connection
@@ -694,12 +695,20 @@ def placeholder_main_images(
             return {}
         for k in range(0, len(ids), chunk):
             part = ids[k:k + chunk]
+            # the hash of the main image is not trusted when the same URL carries different pHashes in the
+            # product's gallery: the loader re-upserts product_images.url by position and the old hash stays (H-365;
+            # 4,043 products of the catalogue on 2026-09-25, e.g. a size chart hashed under a canvas photo)
             cur.execute(
                 """
-                SELECT p.product_id, p.url_image_s3, mi.url, mi.phash, mi.bytes
+                SELECT p.product_id, p.url_image_s3, mi.url,
+                       CASE WHEN mi.n_hash > 1 THEN NULL ELSE mi.phash END,
+                       CASE WHEN mi.n_hash > 1 THEN NULL ELSE mi.bytes END
                 FROM products p
                 LEFT JOIN LATERAL (
-                    SELECT pi.url, ih.phash, ih.bytes
+                    SELECT pi.url, ih.phash, ih.bytes,
+                           (SELECT COUNT(DISTINCT ih2.phash) FROM product_images pi2
+                              JOIN image_hashes ih2 ON ih2.image_id = pi2.id AND ih2.status = 'OK'
+                             WHERE pi2.product_id = pi.product_id AND pi2.url = pi.url) AS n_hash
                     FROM product_images pi
                     LEFT JOIN image_hashes ih ON ih.image_id = pi.id AND ih.status = 'OK'
                     WHERE pi.product_id = p.product_id
