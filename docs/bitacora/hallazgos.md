@@ -1521,3 +1521,89 @@ Tamaño máximo de clúster según el método (T12):
 - Prior reajustado (`stats.fit_prior` con π) y P(S ≤ 2) recalculado con las unidades guardadas (control con π = 1: diferencia media 1.3·10⁻⁵): P(S ≤ 2 | K̃ = 1) 0.999 / 0.967 / 0.933 / 0.918 / 0.900 y P(S ≤ 2 | K̃ = 2) 0.930 / 0.596 / 0.468 / 0.426 / 0.384 para π = 1 / 0.6 / 0.45 / 0.40 / 0.35; candidatos (cota superior) 53,057 / 48,849 / 46,093 / 41,454 / **0**. El top-100 del tester sigue entero hasta π = 0.40.
 - El colapso es de la selección FDR (con P(S ≤ 2 | k = 1) ≤ 0.90 nadie cumple lfdr ≤ 0.10), no de los productos; la foto de `cv2.5` (π ≈ 0.44, H-280) está justo encima del borde. Cobertura de Chao–Jost sobre los k: 0.363; cobertura por proveedor (listados vistos / `products_count` de mayo–junio): p50 0.51.
 - Evidencia: [cobertura-pi.md](../evidencia/auditoria-pipeline-2/cobertura-pi.md), [cobertura-pi-borde.md](../evidencia/auditoria-pipeline-2/cobertura-pi-borde.md).
+<!-- agente-investigacion: H-280 … H-289 (revisión bibliográfica 05). Evidencia: docs/research/05-anexo-mediciones-2026-09-25.md -->
+
+## H-280 · 2026-09-25 · [Investigación 05] El catálogo de Dropi tiene ≈ 243,000 productos y ≈ 7,180 cuentas de proveedor; el orden «aleatorio» es muestreo con reemplazo y una pasada completa cubre ≈ 63 %
+- Captura–recaptura entre las dos pasadas `deep` (22:04, archivos de `raw_data/processed/`): run1 75,467 productos únicos, run2 103,603, en ambas 32,178 → Chapman **242,977 [241,307–244,646]**. Otros estimadores: `smoke` × run1 236,754 y `smoke` × run2 244,528 (muestra pequeña, ± 6–8 %); ocupación iid dentro de cada pasada 243,001 / 245,723; Schnabel sobre las últimas 300 páginas 242,556 / 248,028. El primer offset vacío daba 239,056 (H-214).
+- Cuentas de proveedor: Chapman 7,179 [7,143–7,216], de las que 6,954 ya se vieron (96.9 %). Los proveedores están casi censados; los productos no: la unión de las dos pasadas cubre 60.5 % del catálogo.
+- Consecuencias: una pasada completa por offset (≈ N avistamientos) cubre `1 − e^(−1)` ≈ 63 %, así que la segunda pasada desde 0 de D-186 dejará la cobertura acumulada en ≈ 86 %, no en ≈ 100 % (el «≈ 20 % de repetidos» de H-217 no es lo que queda fuera). El 90 % pide ≈ 560,000 avistamientos (≈ 27 h); un recorrido proveedor por proveedor da el 100 % con ≈ 9,700 peticiones (≈ 24 h).
+- `cv2.5` se puntuó con π = 1.0 (`docs/evidencia/refresco/winners-cv2.5.json`, `prior.fit_params.pi`): sus P(S ≤ 2) describen la foto. Su universo (106,964 listados) es π ≈ 0.44 del catálogo.
+- Supuestos: población cerrada y la misma probabilidad de aparición para todos; con heterogeneidad, N̂ es una cota inferior.
+- Evidencia: [anexo de research 05 §A](../research/05-anexo-mediciones-2026-09-25.md).
+
+## H-281 · 2026-09-25 · [Investigación 05] `private_product_inventories` (stock de usuarios distintos del proveedor) está en el 2.4 % de los productos y marca clústeres 2.3 veces más saturados
+- En las pasadas `deep`: 3,581 de 147,382 productos (2.43 %), 2,514 usuarios distintos; en `products` de `mse_dev`, 3,840 de 161,364. El índice `v4/index` no trae ventas, vistas ni fecha de creación.
+- En `cv2.5` (SQL de solo lectura), los 2,427 clústeres PRODUCT con algún miembro con inventario privado tienen 1.63 identidades de media frente a 1.27, y **12.0 % con ≥ 3 identidades frente a 5.2 %**. Son candidatos el 59.1 % (65.4 % en el resto) y entregables el 25.0 % (31.7 %): ≈ 600 entregables con inventario privado.
+- Interpretación **no verificada con Dropi**: stock que un dropshipper compró o reservó para vender él, es decir, demanda revelada. La confusión por categoría no está descartada.
+- Evidencia: [anexo de research 05 §B](../research/05-anexo-mediciones-2026-09-25.md).
+
+## H-282 · 2026-09-25 · [Investigación 05] El Ollama del equipo (0.34.4) devuelve logprobs por token; no hay identificadores universales de producto
+- `/api/generate` con `logprobs: true, top_logprobs: 3` devolvió la log-probabilidad del token elegido y de las alternativas (gemma3:4b, 3 tokens, `keep_alive: 0`). La función existe desde v0.12.11. La confianza del juez puede leerse del token en vez de pedirla verbalizada (H-020, H-092). Pendiente: con `format` (esquema JSON), ver si los logprobs son de antes o de después de la máscara de la gramática.
+- `bar_code` y `external_code` están vacíos en los 161,783 productos activos, y `external_id` en los 147,382 de las pasadas: no hay GTIN ni código externo para supervisión distante (a diferencia del WDC Product Corpus o de Mercado Libre).
+- Evidencia: [anexo de research 05 §C–§D](../research/05-anexo-mediciones-2026-09-25.md).
+<!-- agente-skills: H-300 … H-309 (carpeta .claude/: skills, agentes y traspaso; rama docs/claude-skills). Evidencia: docs/evidencia/2026-09-25-claude-skills.md -->
+
+## H-300 · 2026-09-25 · [Skills] La evidencia y los IDs del agente-scraper-profundo no llegaron a la bitácora de MSE
+- La tabla de rangos le asigna H-230…H-239 / D-020…D-029 y enlaza `docs/evidencia/2026-09-25-scraper-deep.md`, que no
+  existe; ni `hallazgos.md` ni `decisiones.md` tienen encabezados de ese rango. H-230 se citaba en `estado-actual.md`
+  (versión de las 09:35) y sigue citado en `docs/evidencia/2026-09-25-sonda-dropi.md` §Lectura sin definirse.
+- Lo que se sabe del modo `deep` está en el docstring de `deep_catalog.py` (DropTools, `feat/scraper-catalog-deep`,
+  `9ff5796b`), en los logs `raw_data/logs/scraper-deep-smoke-*` y en la cronología de las 08:19; H-217 (orquestador)
+  cubre el 400 y los repetidos.
+- Mitigación: la skill `.claude/skills/mse-scraper-dropi` reúne la operación con esas fuentes. Pendiente: escribir la
+  evidencia o corregir el enlace (`.claude/HANDOFF.md` §5).
+- Evidencia: [lint](../evidencia/claude-skills/lint-2223.txt) (enlace roto `README.md:53`); `grep -rn "H-230" docs/`.
+
+## H-301 · 2026-09-25 · [Skills] Las herramientas operativas del día vivían solo en el scratchpad de la sesión
+- En el scratchpad de la sesión (21:50) estaban la consulta SQL por TCP (`q.py`, que leía el `.env` de otro worktree),
+  el registro de tiempos (`run_step.sh`), el muestreo de memoria (`memwatch.ps1`), la espera del corte (`wait_T*.sh`,
+  `pend_T.sql`), las hojas de control de calidad (`spotcheck_sheets.py`) y el brief del anotador
+  (`brief-anotador-b02.md`); ninguno en git, con rutas de esa sesión. Se pierden al cerrarla.
+- Ahora están versionados y generalizados en `.claude/skills/*/scripts/` y probados (evidencia §2).
+- Evidencia: [evidencia §2](../evidencia/2026-09-25-claude-skills.md).
+
+## H-302 · 2026-09-25 · [Skills] Una sonda con `SCRAPER_DEEP_START` crea una pasada nueva y reemplaza `state.json`
+- `DeepCatalogRunner._init_state` (`deep_catalog.py`): con `SCRAPER_DEEP_START` crea un `DeepState(start=…)` nuevo
+  (contadores, `started_at` y `pages_done` a cero); sin él reanuda si el estado no es `completo` y `start > 0`.
+- La sonda de las 13:51 (`start=104760`, 4 páginas) terminó en `max_pages` en 105,000 y la corrida de las 13:53 reanudó
+  desde ahí: funcionó porque la sonda acabó donde se quería seguir. Los 60 ítems de 104,700–104,759 no se pidieron en
+  esa pasada. Desde entonces `state.json` (`started_at` 18:51 UTC, `pages_done`, `seen_total`) y el `total=` del log
+  cuentan solo desde la sonda, y la deduplicación en memoria es por proceso.
+- Consecuencia: la cobertura de una pasada se mide en `mse_dev`, no con los contadores del scraper; una sonda solo en el
+  offset donde se va a reanudar (o copiando antes `state.json`).
+- Evidencia: `raw_data/logs/scraper-deep-probe-104760.log` («SCRAPER_DEEP_START=104760 → pasada nueva desde ese
+  offset»), [entorno-2217.txt](../evidencia/claude-skills/entorno-2217.txt).
+
+## H-303 · 2026-09-25 · [Skills] «No hay pendientes» del vectorizador no significa cero pendientes en SQL
+- `workers/vectorizer.py`: tras `VECTORIZER_MAX_FAILS` (3) intentos sin imágenes válidas, el producto entra en una
+  lista de saltos **en memoria** que `_fetch_pending_products` excluye. A las 19:35 la lista tenía 1,695 productos y el
+  log dijo «No hay pendientes»; la consulta de la espera del corte seguía contando 1,534 anteriores a T (H-275) y
+  1,469 a las 21:57.
+- La lista se pierde en cada reinicio (ventanas de 90 min, D-186): esos productos se reintentan 3 veces por ventana.
+- Consecuencia: el criterio de espera es «No hay pendientes» o el plazo, no cero en SQL; la consulta de pendientes
+  debería excluir los productos cuyas imágenes fallan en `image_hashes` si se quiere un cero alcanzable.
+- Evidencia: `raw_data/logs/vectorizer-20260925.log` (19:35:29 «marcados skip (total en memoria: 1695)», 19:35:52 «No
+  hay pendientes»), [foto-bd-2155.txt](../evidencia/claude-skills/foto-bd-2155.txt).
+
+## H-304 · 2026-09-25 · [Skills] El modelo `ps1` no está en disco: solo existe `models/pair_scorer/ps2`
+- `ls C:/Users/guerr/Documents/*/models/pair_scorer/*` (22:17) devuelve solo
+  `market-saturation-engine/models/pair_scorer/ps2`. `ps1` se entrenó la noche del 24 en un worktree ya borrado; sus
+  701,545 filas de `pair_scores` describen los pares de la noche (H-272).
+- Consecuencia: `score_candidate_pairs --version ps1` y los builds con `--scorer-version ps1` sobre los pares nuevos
+  exigen reentrenarlo (`train_pair_scorer --version ps1`; reproducibilidad no verificada); la recomendación de
+  «mantener `ps1` para auditar» (evidencia de calibración §7.3) no se puede cumplir sin eso. Los artefactos de `ps3`…
+  deben copiarse al checkout principal antes de borrar un worktree.
+- Evidencia: [entorno-2217.txt](../evidencia/claude-skills/entorno-2217.txt).
+
+## H-305 · 2026-09-25 · [Skills] Las filas de `product_images` con el dominio de relleno bajan solas y todas son anteriores al arreglo
+- 21:55: 18,872 filas con `https://cdn.example.com/`; 21:58: 18,782 filas de 18,684 productos, **todas** de productos
+  con `created_at` anterior a las 10:33 (arreglo del loader, D-184) y ninguna posterior. A las 10:26 eran 31,925 (H-216).
+- La bajada es coherente con el upsert del loader (`ON CONFLICT … DO UPDATE SET url`) al recargar productos que la
+  pasada `deep` vuelve a ver, ya con `IMAGE_CDN_BASE`; no se midió producto a producto.
+- Consecuencia: el `UPDATE` de D-184 sigue siendo opcional (los lectores resuelven el relleno) y cada vez afecta a menos
+  filas.
+- Evidencia: [foto-bd-2155.txt](../evidencia/claude-skills/foto-bd-2155.txt).
+
+## H-230 · 2026-09-25 · Tamaño y comportamiento del catálogo de Dropi según el modo `deep` (referencia que faltaba, H-300)
+- Sondeo del agente-scraper-profundo: primer offset vacío ≈ 281,280 → ≈ 239,000 productos; captura–recaptura entre pasadas (H-280): ≈ 243,000 productos y ≈ 7,180 cuentas de proveedor. Dropi devuelve `count: null` en `v4/index` con o sin `no_count`.
+- Una pasada por offset con esperas de 2–4 s tarda ≈ 14 h de reloj (hoy: 08:23 → ≈ 23:10 con una interrupción) y no da ningún 429 (≈ 12 peticiones/min frente a un límite de 50 por ventana). Evidencia completa: `docs/evidencia/2026-09-25-scraper-deep.md`.
