@@ -286,9 +286,11 @@ def main() -> int:
         fake = types.ModuleType("transformers")
         fake.AutoProcessor = fake.SiglipModel = fake.AutoImageProcessor = type("Stub", (), {})
         sys.modules["transformers"] = fake
-    if args.import_torch:
+    if args.import_torch:  # y transformers si no es el falso: el mismo grafo de objetos que el daemon
         import torch  # noqa: F401
-    ballast = [(i, str(i)) for i in range(args.ballast)]  # noqa: F841  long-lived objects
+        import transformers  # noqa: F401
+    # listas (siempre seguidas por el GC; las tuplas de atómicos se dejan de seguir y no cuentan)
+    ballast = [[i] for i in range(args.ballast)]  # noqa: F841  long-lived objects
     sys.path.insert(0, str(Path(args.repo).resolve()))
     os.environ.setdefault("DJANGO_SETTINGS_MODULE", "config.settings")
     import django
