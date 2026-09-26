@@ -2,6 +2,12 @@
 
     py scripts/export_review_pairs.py --batch-id b01 --queues winners,random,gray --per-queue 100
     py scripts/export_review_pairs.py --batch-id smoke --per-queue 3            # prueba rápida
+    py scripts/export_review_pairs.py --batch-id b04 --queues verif --build cv2.5 --top 100   # cabeza (D-282)
+
+Cola ``verif`` (``views/v2/verif_queue``): para los ``--top`` entregables por ``rank_v2``, sus pares pendientes con otra
+identidad en cualquier banda (``verif:top``; los REJECT solo con visual o título ≥ ``--verif-strong-cos``) y hasta
+``--verif-text-k`` vecinos de título sin par visual (``verif:text``); ``--verif-per-candidate`` (12) y ``--verif-total``
+(1,600) son los topes (``--per-queue`` no se aplica a esta cola).
 
 Toma los pares con el mismo SQL que la UI (``views/v2/review.queue_pairs`` + ``enrich_pairs``), del build
 publicado por defecto (``build_registry``) o de ``--build``. Por defecto **excluye** los pares que ya tienen
@@ -45,6 +51,7 @@ from saturation_engine.services import claude_labels as cl  # noqa: E402
 from saturation_engine.services import labels_common as lc  # noqa: E402
 from saturation_engine.views.v2.common import OptionalTables, latest_build  # noqa: E402
 from saturation_engine.views.v2.review import DEFAULT_BAND, STRATEGIES, enrich_pairs, queue_pairs  # noqa: E402
+from saturation_engine.views.v2.verif_queue import TEXT_MODELS, VerifOptions  # noqa: E402
 
 DEFAULT_OUT = ROOT / "docs" / "evidencia" / "etiquetas-claude" / "batches"
 DEFAULT_CACHE = ROOT / "raw_data" / "label_cache"
@@ -69,6 +76,21 @@ def parse_args(argv=None) -> argparse.Namespace:
     ap.add_argument("--seed", type=int, default=None, help="semilla de la cola random (repetible con los mismos datos)")
     ap.add_argument("--threads", type=int, default=cl.MAX_THREADS, help="hilos de descarga (máximo 4)")
     ap.add_argument("--no-images", action="store_true", help="no descargar fotos (image_paths vacío)")
+    d = VerifOptions()
+    ap.add_argument("--top", type=int, default=d.top, help=f"cola verif: entregables de la cabeza (defecto {d.top})")
+    ap.add_argument("--verif-per-candidate", type=int, default=d.per_candidate,
+                    help=f"cola verif: pares por candidato (defecto {d.per_candidate})")
+    ap.add_argument("--verif-total", type=int, default=d.total, help=f"cola verif: pares en total (defecto {d.total})")
+    ap.add_argument("--verif-text-k", type=int, default=d.text_k,
+                    help=f"cola verif: vecinos de texto por candidato (defecto {d.text_k}; 0 = sin kNN)")
+    ap.add_argument("--verif-text-min", type=float, default=d.text_min,
+                    help=f"cola verif: coseno mínimo de título del kNN (defecto {d.text_min})")
+    ap.add_argument("--verif-text-model", choices=sorted(TEXT_MODELS), default=d.text_model,
+                    help=f"cola verif: embedding de título del kNN (defecto {d.text_model})")
+    ap.add_argument("--verif-strong-cos", type=float, default=d.strong_cos,
+                    help=f"cola verif: umbral de visual/título de los REJECT y del «par visual» (defecto {d.strong_cos})")
+    ap.add_argument("--verif-identity", default=d.identity,
+                    help="cola verif: identidad de proveedor (build = la que contó el build; auto, none o una versión)")
     args = ap.parse_args(argv)
     if not args.batch_id or any(c not in "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789_.-"
                                 for c in args.batch_id):
@@ -83,6 +105,14 @@ def parse_args(argv=None) -> argparse.Namespace:
         ap.error("--image-max debe estar entre 64 y 2048")
     if not 0.0 <= args.vmin < args.vmax <= 1.0:
         ap.error("se requiere 0 <= vmin < vmax <= 1")
+    args.verif = VerifOptions(top=args.top, per_candidate=args.verif_per_candidate, total=args.verif_total,
+                              text_k=args.verif_text_k, text_min=args.verif_text_min,
+                              strong_cos=args.verif_strong_cos, text_model=args.verif_text_model,
+                              identity=args.verif_identity, chunk=max(1, args.top))
+    try:
+        args.verif.validate()
+    except ValueError as exc:
+        ap.error(f"cola verif: {exc}")
     raw = args.exclude_labeled.strip()
     args.excluded = () if raw.lower() in ("", "none", "ninguna") else tuple(
         s.strip().upper() for s in raw.split(",") if s.strip())
@@ -116,11 +146,17 @@ def main(argv=None) -> int:
     enriched: list[tuple[str, dict]] = []
     queue_info: dict[str, dict] = {}
     for q in args.queue_list:
-        res = queue_pairs(ot, q, build, args.per_queue, skip, band=(args.vmin, args.vmax),
-                          include_judged=args.include_judged, label_sources=args.excluded, seed=args.seed)
-        pairs = enrich_pairs(ot, res["raw"], build)[: args.per_queue]
+        n_want = args.verif.total if q == "verif" else args.per_queue
+        res = queue_pairs(ot, q, build, n_want, skip, band=(args.vmin, args.vmax),
+                          include_judged=args.include_judged, label_sources=args.excluded, seed=args.seed,
+                          verif=args.verif, progress=say)
+        pairs = enrich_pairs(ot, res["raw"], build)[:n_want]
         queue_info[q] = {"source": res["source"], "fallback": res["fallback"], "note": res["note"],
-                         "winners": res["winners"], "n": len(pairs)}
+                         "winners": res["winners"], "n": len(pairs), "requested": n_want}
+        if res.get("verif") is not None:
+            queue_info[q]["verif"] = res["verif"]
+            if len(pairs) < len(res["raw"]):
+                queue_info[q]["verif"]["dropped_without_brief"] = len(res["raw"]) - len(pairs)
         say(f"cola {q}: {len(pairs)} pares (fuente {res['source']}{', respaldo' if res['fallback'] else ''})")
         for p in pairs:
             enriched.append((q, p))
