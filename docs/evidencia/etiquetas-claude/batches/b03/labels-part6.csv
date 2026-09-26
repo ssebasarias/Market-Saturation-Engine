@@ -1,0 +1,51 @@
+pair_id,pid_a,pid_b,label,confidence,reason
+1845779-2165190,1845779,2165190,DIFFERENT,alta,combos de perfumes distintos; A trae Sauvage/Le Male/CH/My Way y B Libre/212 Rose/La vie est belle
+1900120-2118225,1900120,2118225,SAME,media,mismo perchero de 8 ganchos con 4 cajones acrílicos y repisa; cambia solo el render
+1856928-1947770,1856928,1947770,DIFFERENT,alta,A kit de aseo bebé con cortaúñas/tijera/cepillo; B lima eléctrica de uñas con cabezales
+1030475-1827235,1030475,1827235,DIFFERENT,alta,A parrilla plegable de carbón; B parrilla eléctrica de mesa RAF
+1630288-2216836,1630288,2216836,SAME,media,misma prensa francesa genérica de marco negro y tapa con perilla; A no indica capacidad
+304881-2147850,304881,2147850,DIFFERENT,alta,A camión cisterna verde de agua; B camión de bomberos rojo con remolque y vehículo
+879391-2268480,879391,2268480,DIFFERENT,alta,A esquinero telescópico de piso a techo 4 repisas; B repisa esquinera de pared
+1083608-1868163,1083608,1868163,SAME,alta,mismo exprimidor recargable gris y blanco con base menta y pico dispensador
+392554-2226994,392554,2226994,DIFFERENT,alta,A reloj de espejo con proyector; B reloj LCD rectangular clásico
+916008-1401876,916008,1401876,DIFFERENT,alta,A kit cilindro con pistón CB125; B solo juego de empaques RTR 160
+919127-1476417,919127,1476417,DIFFERENT,alta,A dispensador blanco con base azul y hueco para esponjilla; B organizador gris con cepillo y toallero
+714220-1696195,714220,1696195,DIFFERENT,alta,A réplica JBL Xtreme 4 mini con correa; B réplica JBL Charge 5; otro modelo
+2020557-2071784,2020557,2071784,DIFFERENT,alta,A UA611 blanco con botón START; B monitor de frente negro con voz y 3 botones
+1234577-1942718,1234577,1942718,DIFFERENT,alta,A máquina dorada con tijera/peine/cortaúñas; B máquina Werhl plateada con guías; otro modelo
+1901605-2162788,1901605,2162788,SAME,media,mismo reflector solar de 3 cabezales con sensor PIR y panel articulado; A muestra control
+1913707-2238559,1913707,2238559,DIFFERENT,media,A astronauta con capucha y pantalón gris; B astronauta de traje blanco con visor dorado
+2057221-2151458,2057221,2151458,DIFFERENT,alta,A masajeador de mano con cabezales; B masajeador de cuello y hombros tipo chal
+237660-2038760,237660,2038760,DIFFERENT,media,misma idea de kit 48V con 2 baterías y maletín pero cuerpo de pistola y batería distintos
+884768-2183900,884768,2183900,DIFFERENT,alta,A solo el cartucho multicapa; B kit con cartucho más domo cerámico y plato; combo vs componente
+335686-675787,335686,675787,DIFFERENT,alta,A faja busto libre con broches corta; B short enterizo con tiras hasta la rodilla
+1105450-1882293,1105450,1882293,UNSURE,media,misma carcasa con pantalla Be Loud/Be Proud y botones redondos; pero A dice M10 y B M30
+392098-1851556,392098,1851556,SAME,media,mismo esquinero telescópico de 4 repisas triangulares blancas hasta 2.60 m
+2050850-2081265,2050850,2081265,DIFFERENT,alta,A zapatero de 4 cubiertas esmeriladas sin ganchos; B zapatero-perchero de 5 niveles con ganchos
+88127-1973764,88127,1973764,DIFFERENT,media,A intercomunicador BT12 Bluetooth 4.1 liso; B BT-12B Bluetooth 5.0 con tapa acanalada
+101640-705983,101640,705983,SAME,media,misma sonda de garra con mango rojo de resorte y cable flexible negro; largo no indicado
+2098464-2271930,2098464,2271930,VARIANT,media,mismo Samba blanco con suela goma; A franjas rojas y B franjas negras; precio 45k vs 130k
+1191173-2082039,1191173,2082039,SAME,alta,mismo zapatero de tela gris de una columna con 9 repisas; cierre y bolsillos laterales
+1473965-1685988,1473965,1685988,DIFFERENT,media,A set de 10 piezas sin alicate; B set de 12 piezas con alicate de cutícula; otro kit
+106043-1624274,106043,1624274,DIFFERENT,alta,A M19 con estuche de tapa y pantalla; B M60 con estuche de robot transformable
+1588203-1743774,1588203,1743774,DIFFERENT,alta,A combo Bharara King más Versace Eros; B solo Bharara King con perfumero; combo vs suelto
+408566-1832592,408566,1832592,SAME,alta,mismo limpiador de oídos en espiral azul y blanco con puntas desechables
+2179007-2190613,2179007,2190613,SAME,alta,misma vaporizadora de mano amarilla y negra con los mismos accesorios
+998040-2227275,998040,2227275,UNSURE,media,A render genérico de Apple; B foto de caja; A dice AAA y B sin ANC; no se ve el nivel
+1971882-2003508,1971882,2003508,SAME,media,mismo teclado mini bluetooth pastel con mouse a juego; B muestra la caja del kit
+114328-948596,114328,948596,DIFFERENT,alta,A esferas de hielo faciales; B máscara facial de gel completa
+1895877-2193119,1895877,2193119,DIFFERENT,alta,A Air Max Command gris retro; B Air Max rojo con suela esculpida y gráfico; otro modelo
+467015-1647016,467015,1647016,SAME,media,mismo clóset de tela 3 cuerpos 88130 con dos barras y repisas; A en varios colores
+1096160-1999893,1096160,1999893,DIFFERENT,alta,A sensor cuadrado blanco con botón; B módulo ovalado con pantalla digital
+551679-1733067,551679,1733067,VARIANT,alta,mismo Naviforce NF9182 análogo-digital con taquímetro; A plata y azul; B dorado
+241186-1825789,241186,1825789,DIFFERENT,alta,A zapatero de tela de una columna 9 niveles; B doble columna 7 niveles
+2024868-2096789,2024868,2096789,DIFFERENT,alta,A combo oxímetro más tensiómetro más glucómetro; B doppler fetal
+1340926-2162481,1340926,2162481,DIFFERENT,alta,A limpiavidrios de mano en T; B trapero de esponja con escurridor y palo largo
+706515-2051841,706515,2051841,DIFFERENT,alta,A perchero con 4 repisas abiertas de malla; B perchero con 5 cajones acrílicos
+1738666-1931852,1738666,1931852,DIFFERENT,media,A tiras delgadas cruzadas con suela canoa café; B tiras acolchadas gruesas y suela plana
+570226-1824140,570226,1824140,DIFFERENT,alta,A cortador de papas a la francesa de palanca; B prensa de ajo verde
+588059-1870689,588059,1870689,DIFFERENT,media,A tabla con patrón de aros de colores y agarres negros; B tabla con franjas en X y agarres azules
+837761-1775973,837761,1775973,DIFFERENT,alta,A Bharara King frasco negro; B Bharara Rose frasco rosa más perfumero; otra fragancia
+1103809-1967583,1103809,1967583,DIFFERENT,alta,mismo morral antirrobo FASHION pero B es combo con termo inteligente; combo vs suelto
+229424-1818066,229424,1818066,DIFFERENT,alta,A solo trimmer Buda dorado; B combo Wahl Magic Clip réplica más trimmer Buda
+121551-1945810,121551,1945810,DIFFERENT,media,A 3 bolsas al vacío más bomba manual; B 10 bolsas sin bomba; combo vs pack

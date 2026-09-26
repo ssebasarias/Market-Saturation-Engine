@@ -1,0 +1,43 @@
+# Entorno y procesos (agente-skills, 2026-09-25 22:17)
+
+## Procesos python/ollama (Win32_Process, excluido el propio)
+18280 ollama app.exe 2026-09-24 12:08 53MB "C:\Users\guerr\AppData\Local\Programs\Ollama\ollama app.exe"
+16560 ollama.exe 2026-09-24 12:08 108MB C:\Users\guerr\AppData\Local\Programs\Ollama\ollama.exe serve
+30468 python.exe 2026-09-25 13:53 1MB C:\Users\guerr\Documents\DropTools\venv\Scripts\python.exe manage.py unified_product_winner --stage scraper
+14368 python.exe 2026-09-25 13:53 978MB C:\Users\guerr\Documents\DropTools\venv\Scripts\python.exe manage.py unified_product_winner --stage scraper
+20432 python.exe 2026-09-25 22:15 4292MB "C:\Users\guerr\AppData\Local\Python\pythoncore-3.14-64\python.exe" docs/evidencia/scorer-ps3/ps3_cv.py --stage cv
+59708 python.exe 2026-09-25 22:16 1073MB "C:\Users\guerr\AppData\Local\Python\pythoncore-3.14-64\python.exe" scripts/analysis/auditoria2_cobertura.py
+14932 python.exe 2026-09-25 22:17 3453MB "C:\Users\guerr\AppData\Local\Python\pythoncore-3.14-64\python.exe" scripts/bench_knn_synthetic.py --n 145000 --dim 1152 --chunks 8 --json-out docs/evidencia/ingenieria-refresco-2/bench-knn-145000.json
+
+## Memoria (KB) y disco
+FreePhysicalMemory=1050928 FreeVirtualMemory=9865356
+C:              952G  938G   15G  99% /c
+
+## GPU y Ollama
+NVIDIA GeForce RTX 4060 Laptop GPU, 1389 MiB, 8188 MiB, 20 %
+{"models":[]}
+
+## Pasada deep: última línea del log y state.json (sin la lista de archivos)
+2026-09-25 22:17:28,534 - WinnerScraper - INFO - [deep] page 4445/~4688 start=266640 +25 dup=28 total=106483 429=0 eta=45m16s rl=46/50
+{'start': 265800, 'page_size': 60, 'pages_done': 2684, 'seen_total': 106036, 'count_total': None, 'started_at': '2026-09-25T18:51:30+00:00', 'updated_at': '2026-09-26T03:17:28+00:00', 'status': 'en_curso', 'cursor': 266700, 'runs': 2, 'last_error': None, 'offset_end_estimate': 281280, 'products_estimate': 239056}
+
+## Vectorizador: últimas líneas y lista de saltos en memoria (VECTORIZER_MAX_FAILS=3)
+2026-09-25 19:35:29,978 [INFO] vectorizer: 🚫 1 productos sin imágenes válidas tras 3 intentos → marcados skip (total en memoria: 1695).
+2026-09-25 19:36:24,084 [INFO] vectorizer: 💤 No hay pendientes (visual ni texto). Sleep 30s...
+
+## Modelos del scorer en disco
+C:/Users/guerr/Documents/market-saturation-engine/models/pair_scorer/ps2
+
+## torch (pip show)
+py global: Version: 2.10.0
+venv DropTools: Version: 2.11.0+cu128
+
+## Git
+C:/Users/guerr/Documents/market-saturation-engine 9214fb5 [desarrollo]
+C:/Users/guerr/Documents/mse-wt-arq               110cd18 [docs/auditoria-pipeline-2]
+C:/Users/guerr/Documents/mse-wt-ing               0d0d859 [fix/refresco-2]
+C:/Users/guerr/Documents/mse-wt-skills            130c036 [docs/claude-skills]
++ docs/auditoria-pipeline-2
++ docs/claude-skills
++ fix/refresco-2
+9ff5796b feat(scraper): deep reutiliza la estimación del catálogo y ajusta defaults

@@ -1,0 +1,33 @@
+muestra,rank_v2,pid,vecino_pid,decision_build,veredicto,confianza,motivo
+estratificada,1141,2001553,847167,GRAY pendiente,DIFFERENT,media,otro diseño de lienzo (árbol y banca en otros paneles)
+estratificada,1516,683447,221638,GRAY pendiente,DIFFERENT,alta,sierra de copa frente a brocas diamantadas
+estratificada,1638,2095310,2125578,GRAY pendiente,SAME,alta,mismo frasco VIL VarysBiotic
+estratificada,1785,2077947,409784,GRAY pendiente,VARIANT,media,misma lámina de plastificar; caja (176900) frente a unidad (500)
+estratificada,2067,1860345,2109201,GRAY pendiente,DIFFERENT,alta,juegos de camping distintos
+estratificada,2840,2207940,2214884,GRAY pendiente,VARIANT,alta,mismo frasco ASHWAN-D LIFE; paquete de 3
+estratificada,3886,2125578,2095310,GRAY pendiente,SAME,alta,mismo par que la fila de rank_v2 1638 visto desde el otro candidato
+estratificada,5233,2135549,47684,GRAY pendiente,SAME,media,misma lámpara colgante; el título del vecino no describe su foto (H-213)
+estratificada,16009,2093755,1817367,ACCEPT sin fusionar (PHASH),UNSURE,alta,las dos fotos son el marcador «imagen no disponible»
+estratificada,16791,2255697,2256797,ACCEPT sin fusionar (VISUAL_HIGH),VARIANT,alta,misma base L.A. Girl PRO matte; tono
+estratificada,16844,1716412,1889022,ACCEPT sin fusionar (VISUAL_TITLE),VARIANT,alta,mismo bisglicinato; paquete de 3
+estratificada,17422,1864543,2137607,ACCEPT sin fusionar (VISUAL_TITLE),DIFFERENT,media,vasos Oster de forma distinta
+estratificada,123,2010343,2014051,REJECT PRICE_GAP,SAME,alta,misma aspiradora V-Comb; el precio de 2010343 cambió después del build de pares
+estratificada,463,1710049,1335084,REJECT PRICE_GAP,SAME,alta,misma foto; 240000 frente a 24000 (cero de más)
+estratificada,478,1763284,2100194,REJECT PRICE_GAP,DIFFERENT,alta,combo frente a componente (tapete de agua)
+estratificada,500,1876572,2217080,REJECT PRICE_GAP,UNSURE,media,mismo perfume en la foto; original (320000) frente a posible réplica (60000)
+estratificada,674,2250472,2250355,REJECT PRICE_GAP,VARIANT,alta,misma camiseta; docena frente a unidad
+estratificada,843,1310076,2187253,REJECT PRICE_GAP,UNSURE,media,original frente a posible réplica; 75 ml frente a 100 ml
+estratificada,1792,260977,1862698,REJECT PRICE_GAP,VARIANT,alta,misma sirena; 5 unidades al por mayor
+estratificada,2350,1914424,1763028,REJECT PRICE_GAP,UNSURE,alta,las dos fotos son el marcador «PRODUCTO PRIVADO»
+price_gap_extra,3379,1875112,1763028,REJECT PRICE_GAP,UNSURE,alta,marcador «PRODUCTO PRIVADO» (mismo vecino que 2350)
+price_gap_extra,3559,318916,1170261,REJECT PRICE_GAP,VARIANT,alta,mismos copitos de bambú; 10 cajas frente a 1
+price_gap_extra,4175,2147293,1763028,REJECT PRICE_GAP,UNSURE,alta,marcador «PRODUCTO PRIVADO»
+price_gap_extra,4244,2237771,2172627,REJECT PRICE_GAP,DIFFERENT,media,misma foto de catálogo; cable de 30 m frente a cable estándar
+price_gap_extra,4283,1630818,1361200,REJECT PRICE_GAP,DIFFERENT,alta,combo alas + corona frente a corona sola
+price_gap_extra,5089,1642792,2088224,REJECT PRICE_GAP,VARIANT,media,mismo sachet Ekolavie; caja frente a 1 sachet
+price_gap_extra,5090,1642798,2088231,REJECT PRICE_GAP,VARIANT,media,mismo sachet Ekolavie; caja frente a 1 sachet
+price_gap_extra,5339,2008280,1676264,REJECT PRICE_GAP,DIFFERENT,media,kit de varios productos frente a la mascarilla sola
+price_gap_extra,6391,2105764,349150,REJECT PRICE_GAP,VARIANT,alta,misma bolsa holográfica; 12 unidades frente a 1
+price_gap_extra,10757,567825,2086759,REJECT PRICE_GAP,UNSURE,alta,las dos fotos son el logo de Shopify
+price_gap_extra,14409,1310046,594601,REJECT PRICE_GAP,UNSURE,media,original frente a posible réplica; 200 ml
+price_gap_extra,14427,1890642,1322879,REJECT PRICE_GAP,DIFFERENT,alta,mancuerna de 20 kg frente a 5 kg

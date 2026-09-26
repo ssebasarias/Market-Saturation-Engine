@@ -1,0 +1,901 @@
+pid_a,pid_b,label,origin,batch,vis,t_bge,p_same,band,concept_rel,same_identity,in_cp,r10_a,r10_b,n90_a,n90_b,n85_max,csls,gap,rank_ab,rank_ba,mrank,snn,same_sup_close
+1901,2166000,DIFFERENT,candidate_pairs:gray,b03,0.8170,0.4023,0.0039,0.78–0.85,sin concepto en algún lado,False,True,0.8944,0.8496,3,1,18,-0.1101,-0.0774,27,23,27,0.3803,0
+2847,488515,VARIANT,candidate_pairs:gray,b02,0.9129,0.8447,0.2052,0.90–0.93,"mismo dominio, otro tipo",False,True,0.9390,0.9530,29,34,55,-0.0662,-0.0400,23,29,29,0.6610,2
+2847,1959557,DIFFERENT,candidate_pairs:gray,b02,0.8261,0.5408,,0.78–0.85,sin concepto en algún lado,False,False,0.9390,0.9038,29,5,55,-0.1905,-0.1129,71,70,71,0.0204,1
+4130,1678354,DIFFERENT,candidate_pairs:gray,b01,0.8036,0.4849,,0.78–0.85,"mismo dominio, otro tipo",False,False,0.9549,0.9289,35,11,52,-0.2766,-0.1513,63,81,81,0.0000,1
+6465,216019,DIFFERENT,pair_decisions:winner_neighbor,b02,0.7892,0.4629,0.0084,0.78–0.85,"mismo dominio, otro tipo",False,True,0.7831,0.8132,0,0,0,-0.0181,-0.0241,4,16,16,0.0208,0
+6967,2125368,DIFFERENT,candidate_pairs:gray,b01,0.7844,0.4527,,0.78–0.85,sin concepto en algún lado,False,False,0.8455,0.9326,0,15,62,-0.2094,-0.1482,52,116,116,0.0989,0
+10062,654745,DIFFERENT,candidate_pairs:random,b01,,0.4285,,sin visual,"mismo dominio, otro tipo",False,False,0.8640,0.7800,1,0,9,,,999,999,999,0.0000,0
+13345,954180,DIFFERENT,pair_decisions:winner_neighbor,b03,0.7969,0.4488,0.0066,0.78–0.85,sin concepto en algún lado,False,True,0.6169,0.6845,0,0,0,0.2924,0.1124,1,1,1,0.0000,0
+13346,954180,DIFFERENT,pair_decisions:winner_neighbor,b03,0.7961,0.4341,0.0066,0.78–0.85,sin concepto en algún lado,False,True,0.6707,0.6845,0,0,0,0.2370,0.1116,1,2,2,0.0000,0
+31333,1899638,DIFFERENT,pair_decisions:winner_neighbor,b01,0.8041,0.5674,0.0099,0.78–0.85,sin concepto en algún lado,False,True,0.8061,0.8777,0,4,7,-0.0756,-0.0736,5,48,48,0.1250,0
+31377,306290,DIFFERENT,pair_decisions:winner_neighbor,b01,0.8727,0.5887,0.0297,0.85–0.90,dominio distinto,False,True,0.8580,0.8540,0,0,5,0.0334,0.0147,3,3,3,0.1807,2
+46390,539214,DIFFERENT,candidate_pairs:gray,b03,0.8040,0.4270,0.0056,0.78–0.85,sin concepto en algún lado,False,True,0.8528,0.8737,0,4,5,-0.1185,-0.0697,25,16,25,0.0769,1
+46503,111757,VARIANT,pair_decisions:winner_neighbor,b03,0.8109,0.6396,0.0099,0.78–0.85,sin concepto en algún lado,False,True,0.6234,0.7906,0,0,3,0.2078,0.0203,1,4,4,0.0385,2
+47978,70411,DIFFERENT,pair_decisions:winner_neighbor,b01,,0.6331,0.0042,sin visual,sin concepto en algún lado,False,True,0.7968,0.7800,0,0,0,,,999,999,999,0.0000,0
+49339,1563575,DIFFERENT,candidate_pairs:gray,b02,0.8732,0.5342,0.0428,0.85–0.90,"mismo dominio, otro tipo",False,True,0.8784,0.9270,0,29,70,-0.0589,-0.0537,7,60,60,0.1647,42
+50821,1644077,DIFFERENT,pair_decisions:winner_neighbor,b01,0.8118,0.6494,0.0066,0.78–0.85,dominio distinto,False,True,0.8397,0.9002,1,5,52,-0.1163,-0.0884,11,85,85,0.0645,0
+53382,2104698,DIFFERENT,candidate_pairs:gray,b01,0.8122,0.5460,,0.78–0.85,sin concepto en algún lado,False,False,0.8844,0.9341,0,45,88,-0.1942,-0.1219,55,102,102,0.1364,17
+56866,2161850,DIFFERENT,candidate_pairs:gray,b02,0.8004,0.5829,0.0023,0.78–0.85,sin concepto en algún lado,False,True,0.9487,0.8994,14,4,16,-0.2473,-0.1483,34,70,70,0.2222,0
+70696,2152652,DIFFERENT,candidate_pairs:gray,b02,0.8302,0.5978,,0.78–0.85,"mismo dominio y tipo, otra clave",False,False,0.9414,0.9584,8,71,104,-0.2393,-0.1282,106,112,112,0.0000,0
+73799,1342856,DIFFERENT,candidate_pairs:gray,b01,0.8382,0.4245,0.0015,0.78–0.85,"mismo dominio, otro tipo",False,True,0.9138,0.8670,8,0,26,-0.1045,-0.0757,17,54,54,0.0761,0
+76470,1238683,DIFFERENT,pair_decisions:winner_neighbor,b02,0.3875,0.6864,0.0000,< 0.78,dominio distinto,False,True,0.8869,0.4835,1,0,14,-0.5954,-0.4994,102,18,102,0.0000,0
+79389,155486,DIFFERENT,candidate_pairs:random,b01,0.7223,0.6605,0.0015,< 0.78,dominio distinto,False,True,0.9605,0.9691,19,87,127,-0.4850,-0.2468,114,177,177,0.0000,1
+79859,1814488,DIFFERENT,pair_decisions:winner_neighbor,b02,0.8184,0.4718,0.0084,0.78–0.85,"mismo dominio, otro tipo",False,True,0.7955,0.8400,0,1,3,0.0013,-0.0215,2,8,8,0.2099,0
+84186,1970256,DIFFERENT,pair_decisions:winner_neighbor,b01,0.2673,0.7664,0.0000,< 0.78,sin concepto en algún lado,False,True,0.5218,0.6738,0,0,0,-0.6610,-0.4065,51,158,158,0.0753,0
+86071,166626,SAME,clusters_v2:intra,b03,0.9514,0.9165,0.9081,0.93–0.953,sin concepto en algún lado,False,True,0.6320,0.6162,1,1,1,0.6546,0.3194,1,1,1,0.4627,1
+86764,2117949,DIFFERENT,candidate_pairs:gray,b01,0.8295,0.7851,0.0297,0.78–0.85,dominio distinto,False,True,0.8370,0.9471,0,44,79,-0.1251,-0.1176,7,90,90,0.5000,0
+87378,1841735,DIFFERENT,candidate_pairs:gray,b02,0.8520,0.5898,0.0168,0.85–0.90,sin concepto en algún lado,False,True,0.8301,0.8894,0,1,29,-0.0156,-0.0375,1,29,29,0.3611,1
+87674,1857349,DIFFERENT,candidate_pairs:gray,b02,0.9067,0.6427,0.0394,0.90–0.93,"mismo dominio, otro tipo",False,True,0.9563,0.9336,61,32,112,-0.0764,-0.0496,57,27,57,0.1647,2
+88127,1973764,DIFFERENT,candidate_pairs:gray,b03,0.8211,0.8526,0.0297,0.78–0.85,sin concepto en algún lado,False,True,0.9076,0.8967,10,2,55,-0.1622,-0.0865,64,54,64,0.6129,0
+90677,1967597,DIFFERENT,candidate_pairs:gray,b01,0.9139,0.5499,0.1742,0.90–0.93,"mismo dominio, otro tipo",False,True,0.9250,0.9528,13,83,172,-0.0501,-0.0389,10,65,65,0.0000,169
+90733,1915088,DIFFERENT,candidate_pairs:gray,b02,0.8206,0.5653,0.0084,0.78–0.85,sin concepto en algún lado,False,True,0.9186,0.8380,12,0,50,-0.1154,-0.0980,62,12,62,0.0312,19
+90797,1843066,DIFFERENT,candidate_pairs:gray,b01,0.8265,0.5926,0.0023,0.78–0.85,"mismo dominio, otro tipo",False,True,0.9365,0.8492,16,0,81,-0.1326,-0.1100,125,41,125,0.0102,55
+90815,1968880,DIFFERENT,candidate_pairs:gray,b02,0.8680,0.4072,,0.85–0.90,"mismo dominio, otro tipo",False,False,0.9365,0.9550,16,89,198,-0.1556,-0.0870,62,125,125,0.0000,192
+90844,2030410,DIFFERENT,candidate_pairs:gray,b03,0.8927,0.5746,0.0640,0.85–0.90,sin concepto en algún lado,False,True,0.9153,0.9892,8,169,268,-0.1191,-0.0965,12,182,182,0.0102,230
+91312,1967997,VARIANT,candidate_pairs:gray,b02,0.9051,0.7865,0.2052,0.90–0.93,mismo concept_key,False,True,0.9403,0.9648,24,63,171,-0.0949,-0.0596,20,59,59,0.0000,169
+91312,1972486,VARIANT,candidate_pairs:gray,b02,0.9021,0.6841,0.0712,0.90–0.93,sin concepto en algún lado,False,True,0.9403,0.9579,24,53,110,-0.0941,-0.0559,24,51,51,0.0000,110
+91352,1968880,VARIANT,candidate_pairs:gray,b02,0.9463,0.7225,0.3101,0.93–0.953,mismo concept_key,False,True,0.9619,0.9550,26,89,198,-0.0243,-0.0156,8,16,16,0.0000,192
+96468,1624125,DIFFERENT,pair_decisions:winner_neighbor,b01,0.6499,0.7060,0.0005,< 0.78,"mismo dominio, otro tipo",False,True,0.8174,0.7123,1,0,3,-0.2300,-0.1676,33,31,33,0.3243,3
+96468,2088319,SAME,pair_decisions:winner_neighbor,b02,0.9477,0.9268,0.9081,0.93–0.953,sin concepto en algún lado,False,True,0.8174,0.7657,1,1,3,0.3123,0.1303,1,1,1,0.5312,3
+97060,569879,DIFFERENT,pair_decisions:winner_neighbor,b02,0.8365,0.6077,0.0084,0.78–0.85,"mismo dominio, otro tipo",False,True,0.8325,0.9451,0,33,52,-0.1046,-0.1086,3,58,58,0.5231,1
+97062,305687,DIFFERENT,pair_decisions:winner_neighbor,b01,0.7214,0.8385,0.0297,< 0.78,"mismo dominio y tipo, otra clave",False,True,0.7896,0.9502,0,19,60,-0.2969,-0.2288,35,122,122,0.1250,0
+97062,2116846,DIFFERENT,pair_decisions:winner_neighbor,b01,0.7966,0.7720,0.0099,0.78–0.85,sin concepto en algún lado,False,True,0.7896,0.9168,0,6,28,-0.1132,-0.1202,2,69,69,0.3562,1
+98659,1835469,DIFFERENT,candidate_pairs:gray,b02,0.8515,0.5081,0.0099,0.85–0.90,sin concepto en algún lado,False,True,0.8840,0.8880,1,2,17,-0.0689,-0.0364,15,14,15,0.4203,3
+99622,2081996,DIFFERENT,candidate_pairs:random,b01,0.8430,0.4873,,0.78–0.85,dominio distinto,False,False,0.9580,0.9543,59,70,90,-0.2263,-0.1150,87,95,95,0.0000,0
+100719,1366774,DIFFERENT,pair_decisions:winner_neighbor,b02,0.7860,0.7104,0.0023,0.78–0.85,"mismo dominio, otro tipo",False,True,0.9468,0.8036,17,0,46,-0.1782,-0.1607,95,14,95,0.3750,1
+101026,1012367,VARIANT,clusters_v2:intra,b03,0.9159,0.7506,0.9081,0.90–0.93,sin concepto en algún lado,False,True,0.6440,0.6325,1,1,1,0.5552,0.2718,1,1,1,0.0508,1
+101640,705983,SAME,candidate_pairs:gray,b03,0.8888,0.7343,0.2052,0.85–0.90,sin concepto en algún lado,False,True,0.9470,0.9180,15,10,18,-0.0875,-0.0582,18,12,18,0.3243,1
+104303,2104976,DIFFERENT,pair_decisions:winner_neighbor,b02,0.8573,0.6111,0.0166,0.85–0.90,sin concepto en algún lado,False,True,0.8245,0.8691,0,1,8,0.0208,-0.0119,2,7,7,0.2099,1
+104324,2200052,DIFFERENT,pair_decisions:winner_neighbor,b03,0.7950,0.6659,0.0114,0.78–0.85,sin concepto en algún lado,False,True,0.7504,0.6391,0,0,0,0.2005,0.0446,3,1,3,0.0000,0
+104324,2202583,DIFFERENT,pair_decisions:winner_neighbor,b03,0.8087,0.5395,0.0066,0.78–0.85,sin concepto en algún lado,False,True,0.7504,0.7309,0,0,0,0.1362,0.0583,2,1,2,0.0235,0
+106043,1624274,DIFFERENT,candidate_pairs:gray,b03,0.8219,0.6706,0.0099,0.78–0.85,sin concepto en algún lado,False,True,0.9686,0.8396,65,0,123,-0.1644,-0.1467,164,10,164,0.1928,3
+111757,1064254,VARIANT,pair_decisions:winner_neighbor,b03,0.8109,0.6396,0.0099,0.78–0.85,sin concepto en algún lado,False,True,0.7906,0.6234,0,0,3,0.2078,0.0203,5,1,5,0.0385,2
+114328,948596,DIFFERENT,candidate_pairs:gray,b03,0.8204,0.6281,0.0066,0.78–0.85,sin concepto en algún lado,False,True,0.9399,0.9261,17,11,23,-0.2252,-0.1195,40,37,40,0.3611,0
+116214,140853,DIFFERENT,candidate_pairs:gray,b02,0.9091,0.5488,,0.90–0.93,"mismo dominio, otro tipo",False,False,0.9672,0.9289,121,54,162,-0.0778,-0.0580,113,51,113,0.5873,3
+116291,1639266,DIFFERENT,pair_decisions:winner_neighbor,b02,0.6070,0.5864,0.0000,< 0.78,"mismo dominio, otro tipo",False,True,0.7239,0.7570,0,0,2,-0.2669,-0.1500,164,80,164,0.0753,0
+120710,1908319,DIFFERENT,candidate_pairs:gray,b02,0.8555,0.6893,,0.85–0.90,dominio distinto,False,False,0.9521,0.9375,25,21,73,-0.1785,-0.0966,64,68,68,0.3699,1
+121551,1945810,DIFFERENT,candidate_pairs:gray,b03,0.8935,,0.0297,0.85–0.90,sin concepto en algún lado,False,True,0.9466,0.9153,71,14,106,-0.0748,-0.0530,78,21,78,0.5231,53
+123306,838380,VARIANT,clusters_v2:intra,b02,,0.8572,0.0128,sin visual,"mismo dominio, otro tipo",False,True,0.8417,0.7800,0,0,4,,,999,999,999,0.0000,4
+129589,304580,DIFFERENT,candidate_pairs:random,b01,0.6267,0.6256,0.0000,< 0.78,"mismo dominio, otro tipo",False,True,0.9410,0.7659,20,0,22,-0.4536,-0.3143,228,54,228,0.0000,1
+133306,2118683,DIFFERENT,candidate_pairs:gray,b02,0.8542,0.6353,,0.85–0.90,dominio distinto,False,False,0.9749,0.9498,50,76,121,-0.2163,-0.1207,84,120,120,0.0000,0
+135512,2135467,DIFFERENT,candidate_pairs:random,b01,0.6573,0.5728,,< 0.78,dominio distinto,False,False,0.8062,0.9345,0,49,114,-0.4262,-0.2772,75,196,196,0.0000,1
+136724,864071,DIFFERENT,candidate_pairs:random,b01,0.8485,0.6234,,0.78–0.85,"mismo dominio y tipo, otra clave",False,False,0.9518,0.9313,47,27,80,-0.1862,-0.1034,81,53,81,0.0870,1
+140853,1872506,DIFFERENT,candidate_pairs:gray,b01,0.8066,0.4664,,0.78–0.85,sin concepto en algún lado,False,False,0.9289,0.9031,54,5,98,-0.2187,-0.1223,174,81,174,0.0000,3
+149282,1751566,DIFFERENT,pair_decisions:winner_neighbor,b01,0.8451,0.5672,0.0168,0.78–0.85,dominio distinto,False,True,0.8461,0.8338,1,0,2,0.0103,-0.0010,4,5,5,0.1807,0
+156706,2021177,SAME,candidate_pairs:gray,b01,0.9071,0.6077,0.0712,0.90–0.93,sin concepto en algún lado,False,True,0.9595,0.9145,86,15,136,-0.0597,-0.0523,80,12,80,0.4348,3
+161067,1300314,DIFFERENT,candidate_pairs:gray,b02,0.8885,0.5427,0.0712,0.85–0.90,"mismo dominio, otro tipo",False,True,0.9454,0.9437,20,18,52,-0.1120,-0.0569,23,26,26,0.3803,1
+163224,1851738,DIFFERENT,candidate_pairs:random,b01,0.6729,0.5895,,< 0.78,sin concepto en algún lado,False,False,0.9258,0.9225,18,12,43,-0.5025,-0.2529,103,122,122,0.0000,0
+163619,1828358,DIFFERENT,candidate_pairs:gray,b01,0.8053,0.5474,,0.78–0.85,sin concepto en algún lado,False,False,0.8874,0.9250,1,9,55,-0.2019,-0.1197,70,81,81,0.1765,0
+164649,1921692,DIFFERENT,candidate_pairs:gray,b01,0.8194,0.6487,,0.78–0.85,sin concepto en algún lado,False,False,0.9559,0.9722,23,25,40,-0.2894,-0.1528,53,68,68,0.0753,1
+164975,253017,VARIANT,pair_decisions:winner_neighbor,b02,0.9126,0.6453,0.1185,0.90–0.93,"mismo dominio, otro tipo",False,True,0.8865,0.9041,3,7,25,0.0345,0.0085,2,3,3,0.5312,1
+164975,259898,VARIANT,pair_decisions:winner_neighbor,b02,0.8097,0.7686,0.0066,0.78–0.85,"mismo dominio, otro tipo",False,True,0.8865,0.8681,3,0,15,-0.1353,-0.0769,32,16,32,0.4412,0
+164975,1943484,VARIANT,pair_decisions:winner_neighbor,b02,0.8575,0.6318,0.0114,0.85–0.90,sin concepto en algún lado,False,True,0.8865,0.8770,3,1,15,-0.0485,-0.0290,12,10,12,0.3611,1
+170534,2085253,DIFFERENT,candidate_pairs:gray,b02,0.8092,0.6822,0.0083,0.78–0.85,sin concepto en algún lado,False,True,0.9756,0.9350,67,8,88,-0.2921,-0.1664,113,35,113,0.0879,0
+192833,2031409,DIFFERENT,candidate_pairs:gray,b03,0.8931,0.9414,0.0712,0.85–0.90,sin concepto en algún lado,False,True,0.9848,0.9174,67,26,90,-0.1160,-0.0917,69,48,69,0.4559,1
+193121,1917804,DIFFERENT,candidate_pairs:gray,b02,0.8041,0.5856,,0.78–0.85,"mismo dominio, otro tipo",False,False,0.9756,0.9709,64,69,106,-0.3384,-0.1715,120,141,141,0.0000,2
+193361,1688324,SAME,pair_decisions:winner_neighbor,b01,0.8835,0.5807,0.0428,0.85–0.90,mismo concept_key,False,True,0.8754,0.8693,2,2,10,0.0224,0.0082,4,3,4,0.1818,1
+193361,1849807,SAME,pair_decisions:winner_neighbor,b01,0.8607,0.6031,0.0297,0.85–0.90,sin concepto en algún lado,False,True,0.8754,0.8625,2,0,7,-0.0165,-0.0147,7,5,7,0.1333,2
+194327,2127690,VARIANT,candidate_pairs:gray,b03,0.9175,0.5989,0.2052,0.90–0.93,"mismo dominio, otro tipo",False,True,0.9179,0.9615,12,26,35,-0.0445,-0.0441,4,23,23,0.6610,1
+198042,1761128,DIFFERENT,candidate_pairs:gray,b03,0.8280,0.5960,0.0168,0.78–0.85,sin concepto en algún lado,False,True,0.9540,0.8961,14,4,32,-0.1941,-0.1260,44,18,44,0.5077,0
+198082,2137177,DIFFERENT,pair_decisions:winner_neighbor,b01,0.8108,0.5309,0.0297,0.78–0.85,sin concepto en algún lado,False,True,0.8257,0.8686,0,1,10,-0.0727,-0.0578,7,31,31,0.1667,0
+207518,2076673,VARIANT,pair_decisions:winner_neighbor,b02,0.7749,0.8737,0.0712,< 0.78,sin concepto en algún lado,False,True,0.7918,0.8152,0,0,1,-0.0571,-0.0402,10,14,14,0.4203,0
+207550,2159923,DIFFERENT,candidate_pairs:gray,b03,0.8429,0.4540,0.0015,0.78–0.85,sin concepto en algún lado,False,True,0.9152,0.8851,18,1,75,-0.1145,-0.0723,87,40,87,0.1928,0
+210488,273685,DIFFERENT,candidate_pairs:gray,b02,0.8454,0.6136,,0.78–0.85,"mismo dominio, otro tipo",False,False,0.9297,0.9821,7,102,121,-0.2210,-0.1367,62,128,128,0.0526,3
+211828,2051423,SAME,candidate_pairs:gray,b02,0.9493,0.7814,0.7257,0.93–0.953,mismo concept_key,False,True,0.9468,0.9685,31,45,91,-0.0167,-0.0192,4,11,11,0.7193,1
+212028,882110,DIFFERENT,pair_decisions:winner_neighbor,b01,0.7845,0.6733,0.0039,0.78–0.85,mismo concept_key,False,True,0.7745,0.8017,0,0,1,-0.0072,-0.0172,5,8,8,0.2099,1
+212028,1329230,DIFFERENT,pair_decisions:winner_neighbor,b01,0.7956,0.6378,0.0118,0.78–0.85,mismo concept_key,False,True,0.7745,0.8325,0,0,2,-0.0158,-0.0369,4,13,13,0.1807,1
+212433,260172,DIFFERENT,candidate_pairs:random,b01,0.8906,0.8907,0.2052,0.85–0.90,mismo concept_key,False,True,0.9092,0.9015,6,2,19,-0.0294,-0.0185,10,7,10,0.7193,1
+217873,1840785,DIFFERENT,candidate_pairs:gray,b01,0.8279,0.5924,,0.78–0.85,sin concepto en algún lado,False,False,0.8766,0.9441,0,63,143,-0.1647,-0.1161,56,168,168,0.1236,0
+218977,667155,DIFFERENT,candidate_pairs:gray,b01,0.8634,0.6723,0.0099,0.85–0.90,"mismo dominio, otro tipo",False,True,0.9531,0.9034,35,4,58,-0.1298,-0.0897,51,28,51,0.6230,1
+223147,518801,UNSURE,candidate_pairs:gray,b01,0.9324,0.3700,0.0297,0.93–0.953,"mismo dominio, otro tipo",False,True,0.9467,0.9665,68,150,194,-0.0484,-0.0341,23,92,92,0.4143,2
+224888,586060,DIFFERENT,pair_decisions:winner_neighbor,b03,0.7834,0.4520,0.0066,0.78–0.85,sin concepto en algún lado,False,True,0.7995,0.6831,0,0,0,0.0842,-0.0161,8,1,8,0.0000,0
+224888,1104251,DIFFERENT,pair_decisions:winner_neighbor,b03,0.8098,0.4754,0.0066,0.78–0.85,sin concepto en algún lado,False,True,0.7995,0.7036,0,0,0,0.1165,0.0103,5,1,5,0.0000,0
+229424,1818066,DIFFERENT,candidate_pairs:gray,b03,0.8622,0.4115,0.0114,0.85–0.90,sin concepto en algún lado,False,True,0.9480,0.8833,55,1,81,-0.1070,-0.0858,71,24,71,0.2857,2
+237660,2038760,DIFFERENT,candidate_pairs:gray,b03,0.9063,0.8741,0.4430,0.90–0.93,sin concepto en algún lado,False,True,0.9777,0.9497,103,75,129,-0.1149,-0.0714,98,70,98,0.2987,9
+241186,1825789,DIFFERENT,candidate_pairs:gray,b03,0.9038,0.7527,0.0712,0.90–0.93,sin concepto en algún lado,False,True,0.9580,0.9375,65,46,103,-0.0878,-0.0542,62,41,62,0.5000,4
+252482,1695456,DIFFERENT,pair_decisions:winner_neighbor,b02,0.8595,0.6333,0.0329,0.85–0.90,"mismo dominio, otro tipo",False,True,0.7188,0.7089,1,1,2,0.2914,0.1408,2,2,2,0.0208,1
+253017,1773619,DIFFERENT,candidate_pairs:gray,b02,0.8072,0.6018,0.0023,0.78–0.85,"mismo dominio, otro tipo",False,True,0.9041,0.9128,7,14,50,-0.2025,-0.1056,38,63,63,0.0206,0
+253017,1879033,DIFFERENT,pair_decisions:winner_neighbor,b02,0.8682,0.5237,0.0297,0.85–0.90,sin concepto en algún lado,False,True,0.9041,0.8457,7,0,25,-0.0135,-0.0359,20,3,20,0.2250,2
+253017,2110868,DIFFERENT,pair_decisions:winner_neighbor,b01,0.7905,0.6487,,0.78–0.85,sin concepto en algún lado,False,False,0.9041,0.8370,7,1,25,-0.1602,-0.1137,53,57,57,0.0753,0
+253496,1085861,DIFFERENT,candidate_pairs:random,b01,0.7537,0.5474,,< 0.78,dominio distinto,False,False,0.9146,0.9425,6,22,40,-0.3497,-0.1888,75,67,75,0.0000,1
+255540,1224196,DIFFERENT,candidate_pairs:gray,b01,0.8539,0.5774,,0.85–0.90,"mismo dominio, otro tipo",False,False,0.9626,0.9796,49,36,113,-0.2343,-0.1256,109,56,109,0.0417,0
+256948,725761,SAME,pair_decisions:winner_neighbor,b02,0.8848,0.4631,0.0640,0.85–0.90,"mismo dominio, otro tipo",False,True,0.7259,0.5975,0,0,1,0.4462,0.1589,1,1,1,0.0000,1
+258151,1684375,SAME,candidate_pairs:gray,b02,0.9227,0.8804,0.0640,0.90–0.93,dominio distinto,False,True,0.9326,0.9111,19,5,27,0.0017,-0.0099,10,3,10,0.6333,1
+259999,1817317,DIFFERENT,candidate_pairs:gray,b02,0.9058,0.4849,,0.90–0.93,"mismo dominio, otro tipo",False,False,0.9865,0.9532,90,130,180,-0.1280,-0.0807,86,127,127,0.0000,7
+260000,974288,DIFFERENT,candidate_pairs:gray,b01,0.9114,0.7852,0.0329,0.90–0.93,"mismo dominio, otro tipo",False,True,0.9865,0.9617,89,61,111,-0.1253,-0.0750,81,48,81,0.2375,2
+261143,737781,SAME,pair_decisions:winner_neighbor,b03,0.8336,0.6224,0.0118,0.78–0.85,sin concepto en algún lado,False,True,0.7071,0.6784,0,0,0,0.2818,0.1265,1,1,1,0.0899,0
+268923,2020491,DIFFERENT,candidate_pairs:gray,b02,0.8530,0.6155,0.0066,0.85–0.90,dominio distinto,False,True,0.9248,0.8919,14,3,54,-0.1108,-0.0718,52,41,52,0.3944,2
+269830,1915972,DIFFERENT,candidate_pairs:gray,b02,0.8134,0.4237,,0.78–0.85,dominio distinto,False,False,0.8815,0.9725,0,33,77,-0.2273,-0.1591,60,125,125,0.0000,1
+270660,1748311,UNSURE,pair_decisions:winner_neighbor,b02,,0.8279,0.0042,sin visual,"mismo dominio, otro tipo",False,True,0.7800,0.8630,0,0,11,,,999,999,999,0.0000,0
+273115,2105855,DIFFERENT,candidate_pairs:gray,b01,0.8358,0.6095,,0.78–0.85,sin concepto en algún lado,False,False,0.9373,0.9207,8,12,63,-0.1863,-0.1014,81,61,81,0.3333,0
+273685,2150615,DIFFERENT,candidate_pairs:random,b01,0.8575,0.5571,,0.85–0.90,"mismo dominio, otro tipo",False,False,0.9821,0.9442,102,19,121,-0.2112,-0.1246,117,55,117,0.0417,1
+283680,1656804,SAME,pair_decisions:winner_neighbor,b02,0.8012,0.7550,0.0168,0.78–0.85,mismo concept_key,False,True,0.8534,0.8168,0,2,5,-0.0678,-0.0522,12,4,12,0.3425,0
+284630,1892518,DIFFERENT,candidate_pairs:gray,b03,0.8686,0.5881,0.0297,0.85–0.90,sin concepto en algún lado,False,True,0.9519,0.9035,27,5,64,-0.1183,-0.0834,43,38,43,0.1529,2
+294882,1882705,DIFFERENT,candidate_pairs:random,b01,0.3296,0.3458,,< 0.78,sin concepto en algún lado,False,False,0.9337,0.5408,23,0,35,-0.8154,-0.6042,227,35,227,0.0101,0
+300668,1926286,DIFFERENT,pair_decisions:winner_neighbor,b03,0.7955,0.5764,0.0066,0.78–0.85,sin concepto en algún lado,False,True,0.8362,0.7236,0,0,1,0.0312,-0.0407,14,3,14,0.0103,0
+303258,2107172,SAME,pair_decisions:winner_neighbor,b01,0.9160,0.7113,0.1185,0.90–0.93,sin concepto en algún lado,False,True,0.7478,0.8449,1,2,3,0.2394,0.0712,1,1,1,0.1321,1
+304135,592460,DIFFERENT,candidate_pairs:gray,b02,0.8379,0.7692,,0.78–0.85,mismo concept_key,False,False,0.9490,0.9115,39,12,80,-0.1848,-0.1111,90,57,90,0.1111,1
+304579,572651,DIFFERENT,pair_decisions:winner_neighbor,b03,0.7834,0.5055,0.0084,0.78–0.85,"mismo dominio, otro tipo",False,True,0.8482,0.6553,1,0,4,0.0631,-0.0649,23,1,23,0.0000,0
+304683,309048,DIFFERENT,pair_decisions:winner_neighbor,b02,0.8618,0.6625,0.0297,0.85–0.90,"mismo dominio y tipo, otra clave",False,True,0.7810,0.8200,0,0,2,0.1225,0.0418,1,2,2,0.4848,2
+304772,1215250,DIFFERENT,candidate_pairs:random,b01,0.8159,0.7747,0.0297,0.78–0.85,"mismo dominio y tipo, otra clave",False,True,0.8915,0.8134,1,0,43,-0.0730,-0.0755,136,5,136,0.0104,42
+304853,309048,DIFFERENT,pair_decisions:winner_neighbor,b02,0.8070,0.6822,0.0118,0.78–0.85,"mismo dominio y tipo, otra clave",False,True,0.7474,0.8200,0,0,2,0.0467,-0.0129,2,7,7,0.5077,2
+304881,2147850,DIFFERENT,candidate_pairs:gray,b03,0.8060,0.5145,0.0066,0.78–0.85,sin concepto en algún lado,False,True,0.7708,0.8767,0,1,12,-0.0355,-0.0707,2,74,74,0.0532,0
+306290,716440,DIFFERENT,pair_decisions:winner_neighbor,b01,0.8432,0.4455,0.0066,0.78–0.85,"mismo dominio, otro tipo",False,True,0.8540,0.9137,0,6,25,-0.0812,-0.0704,5,29,29,0.3243,0
+307952,1552337,SAME,clusters_v2:intra,b03,0.9537,0.5763,0.9081,≥ 0.953,sin concepto en algún lado,False,True,0.5705,0.5584,1,1,1,0.7785,0.3832,1,1,1,0.0110,1
+311120,1560207,DIFFERENT,candidate_pairs:gray,b02,0.8776,0.7234,0.0297,0.85–0.90,"mismo dominio y tipo, otra clave",False,True,0.9575,0.9078,22,6,42,-0.1101,-0.0799,37,11,37,0.7500,3
+314940,1998306,DIFFERENT,pair_decisions:winner_neighbor,b02,,0.6992,0.0127,sin visual,sin concepto en algún lado,False,True,0.7800,0.6924,0,0,0,,,999,999,999,0.0000,0
+328476,1944428,DIFFERENT,pair_decisions:winner_neighbor,b02,0.8601,0.5283,0.0168,0.85–0.90,sin concepto en algún lado,False,True,0.8608,0.8216,0,0,6,0.0377,-0.0008,5,1,5,0.1011,2
+328907,1102415,DIFFERENT,candidate_pairs:gray,b02,0.8365,0.7173,0.0023,0.78–0.85,"mismo dominio, otro tipo",False,True,0.9310,0.9117,16,10,53,-0.1697,-0.0945,54,64,64,0.0638,0
+333210,1987581,SAME,candidate_pairs:gray,b03,0.8957,0.6555,0.1505,0.85–0.90,sin concepto en algún lado,False,True,0.9339,0.9216,22,16,37,-0.0642,-0.0382,25,17,25,0.7193,1
+335686,675787,DIFFERENT,candidate_pairs:gray,b03,0.8816,0.3982,0.0084,0.85–0.90,sin concepto en algún lado,False,True,0.9072,0.8838,7,0,51,-0.0277,-0.0255,20,7,20,0.4203,9
+336665,1847560,DIFFERENT,pair_decisions:winner_neighbor,b03,0.7977,0.5851,0.0084,0.78–0.85,sin concepto en algún lado,False,True,0.5677,0.7784,0,0,0,0.2493,0.0193,1,3,3,0.0556,0
+336684,1847560,DIFFERENT,pair_decisions:winner_neighbor,b03,0.7977,0.6081,0.0084,0.78–0.85,sin concepto en algún lado,False,True,0.6252,0.7784,0,0,0,0.1919,0.0193,1,4,4,0.0426,0
+339439,1972251,DIFFERENT,candidate_pairs:gray,b01,0.8921,0.6551,0.0297,0.85–0.90,sin concepto en algún lado,False,True,0.9238,0.9229,41,20,68,-0.0624,-0.0317,54,33,54,0.6500,1
+340531,1918931,DIFFERENT,candidate_pairs:gray,b03,0.9022,0.6834,0.0712,0.90–0.93,sin concepto en algún lado,False,True,0.9190,0.9553,15,71,115,-0.0700,-0.0532,12,70,70,0.4776,1
+340746,2152760,DIFFERENT,candidate_pairs:random,b01,0.7845,0.4254,,0.78–0.85,sin concepto en algún lado,False,False,0.9204,0.8614,13,0,62,-0.2129,-0.1360,116,105,116,0.0101,0
+342584,535090,DIFFERENT,candidate_pairs:gray,b02,0.8476,0.6810,,0.78–0.85,"mismo dominio y tipo, otra clave",False,False,0.9136,0.9231,16,16,79,-0.1416,-0.0755,84,51,84,0.2821,0
+342584,1726086,DIFFERENT,candidate_pairs:gray,b02,0.8152,0.6551,,0.78–0.85,"mismo dominio y tipo, otra clave",False,False,0.9136,0.9450,16,33,80,-0.2282,-0.1298,110,113,113,0.0101,2
+342738,1922742,VARIANT,candidate_pairs:gray,b01,0.9423,0.8417,0.7257,0.93–0.953,mismo concept_key,False,True,0.9383,0.9727,13,14,45,-0.0264,-0.0304,3,11,11,0.5806,1
+348871,1928787,DIFFERENT,candidate_pairs:gray,b02,0.8062,0.6734,0.0015,0.78–0.85,"mismo dominio, otro tipo",False,True,0.8690,0.8206,0,0,33,-0.0771,-0.0628,176,9,176,0.0102,32
+349571,1990004,DIFFERENT,pair_decisions:winner_neighbor,b01,,0.6862,0.0072,sin visual,sin concepto en algún lado,False,True,0.5291,0.7800,0,0,0,,,999,999,999,0.0000,0
+349623,1366774,DIFFERENT,pair_decisions:winner_neighbor,b02,0.5748,0.6925,0.0000,< 0.78,sin concepto en algún lado,False,True,0.5654,0.8036,0,0,0,-0.2194,-0.2288,1,96,96,0.3562,0
+351306,2107120,DIFFERENT,pair_decisions:winner_neighbor,b01,0.8406,0.4526,0.0168,0.78–0.85,sin concepto en algún lado,False,True,0.8348,0.8462,0,0,4,0.0002,-0.0056,5,7,7,0.2099,0
+353383,1663935,SAME,pair_decisions:winner_neighbor,b03,,0.8080,0.0127,sin visual,sin concepto en algún lado,False,True,0.6284,0.7800,0,0,0,,,999,999,999,0.0000,0
+358172,2149652,SAME,candidate_pairs:gray,b03,0.8655,0.7300,0.0712,0.85–0.90,sin concepto en algún lado,False,True,0.8976,0.9585,3,46,82,-0.1252,-0.0930,20,69,69,0.5231,1
+363288,2263327,SAME,candidate_pairs:gray,b03,0.8085,0.7274,0.0066,0.78–0.85,sin concepto en algún lado,False,True,0.9551,0.9115,27,6,69,-0.2497,-0.1466,86,49,86,0.4143,0
+369198,1777170,DIFFERENT,pair_decisions:winner_neighbor,b02,,0.7316,0.0127,sin visual,dominio distinto,False,True,0.7800,0.7320,0,0,0,,,999,999,999,0.0000,0
+369198,2149429,DIFFERENT,candidate_pairs:random,b01,,0.6210,,sin visual,sin concepto en algún lado,False,False,0.7800,0.9064,0,7,39,,,999,999,999,0.0000,0
+371663,1640249,SAME,pair_decisions:winner_neighbor,b02,0.8134,0.7040,0.0297,0.78–0.85,"mismo dominio, otro tipo",False,True,0.8227,0.6855,0,0,1,0.1186,-0.0094,4,2,4,0.0316,0
+373688,1456364,VARIANT,candidate_pairs:gray,b03,0.8330,0.7289,0.0039,0.78–0.85,sin concepto en algún lado,False,True,0.9230,0.8597,22,1,62,-0.1166,-0.0900,69,17,69,0.6230,0
+374152,996629,DIFFERENT,candidate_pairs:gray,b01,0.8252,0.4401,,0.78–0.85,"mismo dominio, otro tipo",False,False,0.9538,0.9024,18,3,47,-0.2058,-0.1286,60,55,60,0.0204,0
+374152,1125063,DIFFERENT,candidate_pairs:gray,b01,0.8173,0.5437,,0.78–0.85,"mismo dominio, otro tipo",False,False,0.9538,0.9308,18,44,94,-0.2500,-0.1365,64,123,123,0.0000,0
+374157,643109,DIFFERENT,candidate_pairs:gray,b02,0.8099,0.5109,,0.78–0.85,"mismo dominio, otro tipo",False,False,0.9444,0.9744,58,96,121,-0.2990,-0.1644,130,140,140,0.0000,1
+374706,1889131,DIFFERENT,candidate_pairs:random,b01,,0.7052,,sin visual,sin concepto en algún lado,False,False,0.7800,0.9367,0,29,69,,,999,999,999,0.0000,0
+374706,2134581,DIFFERENT,candidate_pairs:random,b01,,0.6850,,sin visual,"mismo dominio, otro tipo",False,False,0.7800,0.9582,0,57,149,,,999,999,999,0.0000,1
+374717,1448645,DIFFERENT,candidate_pairs:random,b01,,0.6844,,sin visual,dominio distinto,False,False,0.7800,0.7800,0,0,0,,,999,999,999,0.0000,0
+378736,2142331,SAME,pair_decisions:winner_neighbor,b03,0.8287,0.6521,0.0084,0.78–0.85,sin concepto en algún lado,False,True,0.6515,0.6952,0,0,0,0.3107,0.1335,1,1,1,0.0208,0
+385420,2154462,DIFFERENT,candidate_pairs:gray,b02,0.8022,0.5596,0.0066,0.78–0.85,sin concepto en algún lado,False,True,0.8241,0.8924,0,3,15,-0.1121,-0.0902,13,44,44,0.1529,0
+385473,2073667,DIFFERENT,candidate_pairs:gray,b02,0.8146,0.6047,,0.78–0.85,sin concepto en algún lado,False,False,0.9425,0.9437,12,29,67,-0.2570,-0.1291,51,84,84,0.0870,0
+386336,845715,DIFFERENT,pair_decisions:winner_neighbor,b02,0.8360,0.4164,0.0099,0.78–0.85,"mismo dominio y tipo, otra clave",False,True,0.8419,0.6242,0,0,2,0.2059,-0.0059,5,1,5,0.0000,2
+392098,1851556,SAME,candidate_pairs:gray,b03,0.8147,0.6792,0.0015,0.78–0.85,sin concepto en algún lado,False,True,0.9485,0.8954,43,2,85,-0.2144,-0.1338,109,37,109,0.4776,0
+392554,2226994,DIFFERENT,candidate_pairs:gray,b03,0.8333,0.6928,0.0297,0.78–0.85,sin concepto en algún lado,False,True,0.9487,0.8698,23,1,44,-0.1519,-0.1154,55,18,55,0.5000,0
+392973,1589077,DIFFERENT,candidate_pairs:gray,b02,0.8062,0.3841,,0.78–0.85,mismo concept_key,False,False,0.9168,0.9361,22,19,84,-0.2406,-0.1299,147,91,147,0.0309,1
+395588,1873517,DIFFERENT,candidate_pairs:gray,b01,0.8117,0.4283,0.0084,0.78–0.85,sin concepto en algún lado,False,True,0.8867,0.8807,2,4,13,-0.1439,-0.0750,33,12,33,0.1011,1
+397977,2230800,SAME,pair_decisions:winner_neighbor,b03,0.7942,0.5946,0.0084,0.78–0.85,sin concepto en algún lado,True,True,0.8563,0.7951,3,3,5,-0.0631,-0.0621,15,6,15,0.0538,3
+401842,1870995,DIFFERENT,pair_decisions:winner_neighbor,b01,0.8482,0.4393,0.0084,0.78–0.85,sin concepto en algún lado,False,True,0.6823,0.8372,0,1,2,0.1770,0.0110,1,3,3,0.0316,0
+403146,1983162,DIFFERENT,pair_decisions:winner_neighbor,b02,0.8496,0.7177,0.0297,0.78–0.85,sin concepto en algún lado,False,True,0.9015,0.9203,6,6,12,-0.1226,-0.0707,10,13,13,0.2564,0
+407680,1840444,DIFFERENT,candidate_pairs:gray,b02,0.8322,0.6334,0.0023,0.78–0.85,sin concepto en algún lado,False,True,0.8972,0.8650,4,2,15,-0.0978,-0.0650,33,16,33,0.1136,1
+408566,1832592,SAME,candidate_pairs:gray,b03,0.8857,0.7875,0.0297,0.85–0.90,sin concepto en algún lado,False,True,0.8813,0.9477,1,17,20,-0.0577,-0.0621,5,19,19,0.6897,1
+409781,1617926,VARIANT,pair_decisions:winner_neighbor,b03,0.8344,0.5666,0.0118,0.78–0.85,sin concepto en algún lado,False,True,0.6389,0.7448,0,0,0,0.2852,0.0896,1,1,1,0.4627,0
+410053,1290578,DIFFERENT,candidate_pairs:random,b01,0.5352,0.6595,0.0000,< 0.78,"mismo dominio, otro tipo",False,True,0.8062,0.7670,0,0,1,-0.5028,-0.2710,103,66,103,0.0101,0
+413050,1967597,DIFFERENT,candidate_pairs:gray,b01,0.8911,0.5127,0.0640,0.85–0.90,"mismo dominio, otro tipo",False,True,0.9026,0.9528,6,83,172,-0.0733,-0.0618,11,89,89,0.0000,169
+414995,1569985,DIFFERENT,candidate_pairs:gray,b03,0.8697,0.6502,0.0297,0.85–0.90,sin concepto en algún lado,False,True,0.8890,0.8452,4,0,15,0.0052,-0.0192,8,1,8,0.4412,6
+416176,1845588,SAME,candidate_pairs:gray,b02,0.9345,0.7485,0.2052,0.93–0.953,sin concepto en algún lado,False,True,0.9389,0.9338,23,25,52,-0.0036,-0.0044,3,4,4,0.7500,1
+419391,1888509,SAME,candidate_pairs:gray,b01,0.8918,0.7417,0.2052,0.85–0.90,sin concepto en algún lado,False,True,0.8935,0.8649,4,0,11,0.0252,-0.0017,6,2,6,0.3611,1
+421327,640751,DIFFERENT,candidate_pairs:gray,b03,0.9162,0.8131,0.3101,0.90–0.93,sin concepto en algún lado,False,True,0.9412,0.9478,43,41,77,-0.0565,-0.0316,21,21,21,0.6610,2
+422640,1042040,SAME,candidate_pairs:gray,b03,0.9309,0.7528,0.3101,0.93–0.953,sin concepto en algún lado,False,True,0.9692,0.9395,31,19,42,-0.0469,-0.0383,20,8,20,0.9600,1
+424116,2049196,DIFFERENT,candidate_pairs:gray,b03,0.8111,0.3453,0.0021,0.78–0.85,sin concepto en algún lado,False,True,0.8323,0.8942,0,4,48,-0.1044,-0.0831,10,72,72,0.1124,17
+426856,1171859,DIFFERENT,candidate_pairs:gray,b01,0.8143,0.6062,0.0039,0.78–0.85,mismo concept_key,False,True,0.8801,0.8285,0,0,52,-0.0801,-0.0658,164,8,164,0.0109,49
+427242,2073866,DIFFERENT,pair_decisions:winner_neighbor,b01,0.8216,0.5105,0.0099,0.78–0.85,sin concepto en algún lado,False,True,0.8855,0.8150,3,0,18,-0.0573,-0.0639,41,4,41,0.1746,1
+429365,502454,DIFFERENT,pair_decisions:winner_neighbor,b01,0.8549,0.3049,0.0083,0.85–0.90,dominio distinto,False,True,0.8057,0.8919,0,4,10,0.0123,-0.0369,1,9,9,0.1786,2
+431484,775780,DIFFERENT,candidate_pairs:gray,b01,0.8518,0.5264,0.0084,0.85–0.90,mismo concept_key,False,True,0.9073,0.9037,10,5,61,-0.1074,-0.0555,43,59,59,0.5714,2
+437119,2139027,DIFFERENT,candidate_pairs:random,b01,0.7341,0.7733,0.0297,< 0.78,sin concepto en algún lado,False,True,0.8320,0.8061,0,1,3,-0.1698,-0.0978,13,11,13,0.2344,0
+439545,1845459,DIFFERENT,pair_decisions:winner_neighbor,b02,,0.6604,0.0050,sin visual,sin concepto en algún lado,False,True,0.5387,0.7800,0,0,0,,,999,999,999,0.0000,0
+442451,2084734,DIFFERENT,candidate_pairs:gray,b03,0.8710,0.7151,0.0329,0.85–0.90,sin concepto en algún lado,False,True,0.9380,0.9640,13,48,96,-0.1600,-0.0930,31,79,79,0.4143,2
+443112,830189,SAME,candidate_pairs:gray,b02,0.8887,0.7409,0.0329,0.85–0.90,"mismo dominio y tipo, otra clave",False,True,0.9272,0.9537,50,76,122,-0.1035,-0.0650,58,88,88,0.6393,1
+443204,1003093,DIFFERENT,pair_decisions:winner_neighbor,b01,0.8265,0.7872,0.0297,0.78–0.85,mismo concept_key,False,True,0.8584,0.7680,0,0,7,0.0265,-0.0320,9,1,9,0.1136,0
+447328,2235588,DIFFERENT,candidate_pairs:gray,b03,0.8025,,0.0021,0.78–0.85,sin concepto en algún lado,False,True,0.8563,0.9402,0,23,79,-0.1915,-0.1377,49,124,124,0.0761,1
+447478,1641995,DIFFERENT,candidate_pairs:random,b01,,0.6000,,sin visual,"mismo dominio, otro tipo",False,False,0.6254,0.7800,0,0,0,,,999,999,999,0.0000,0
+452306,1890359,VARIANT,candidate_pairs:random,b01,,0.7751,,sin visual,sin concepto en algún lado,False,False,0.7800,0.8995,0,3,79,,,999,999,999,0.0000,0
+455754,613052,DIFFERENT,candidate_pairs:random,b01,,0.6792,,sin visual,dominio distinto,False,False,0.7800,0.9409,0,28,51,,,999,999,999,0.0000,0
+455754,741670,DIFFERENT,candidate_pairs:random,b01,,0.7085,,sin visual,dominio distinto,False,False,0.7800,0.8751,0,1,12,,,999,999,999,0.0000,0
+457193,1691398,DIFFERENT,candidate_pairs:gray,b03,0.8350,0.7672,0.0297,0.78–0.85,sin concepto en algún lado,False,True,0.8849,0.9525,0,11,51,-0.1675,-0.1175,58,68,68,0.3333,0
+467015,1647016,SAME,candidate_pairs:gray,b03,0.9046,,0.0428,0.90–0.93,sin concepto en algún lado,False,True,0.9347,0.9670,50,78,102,-0.0925,-0.0624,47,77,77,0.3562,1
+469589,911417,SAME,candidate_pairs:gray,b02,0.8754,0.5505,0.0297,0.85–0.90,"mismo dominio, otro tipo",False,True,0.9435,0.8679,27,0,67,-0.0606,-0.0681,57,3,57,0.4143,1
+481095,1583931,DIFFERENT,pair_decisions:winner_neighbor,b03,0.8116,0.5541,0.0084,0.78–0.85,sin concepto en algún lado,False,True,0.6816,0.6701,0,0,1,0.2715,0.1300,2,2,2,0.0000,0
+481492,2106653,UNSURE,candidate_pairs:gray,b02,0.8358,0.6011,0.0084,0.78–0.85,sin concepto en algún lado,False,True,0.7468,0.8087,0,0,0,0.1161,0.0271,2,2,2,0.1011,0
+489299,778597,DIFFERENT,pair_decisions:winner_neighbor,b03,0.7861,0.4063,0.0056,0.78–0.85,sin concepto en algún lado,False,True,0.7092,0.7547,0,0,0,0.1084,0.0315,2,4,4,0.0103,0
+489299,1827919,DIFFERENT,pair_decisions:winner_neighbor,b03,0.8018,0.4471,0.0056,0.78–0.85,sin concepto en algún lado,False,True,0.7092,0.7879,0,0,0,0.1066,0.0139,1,2,2,0.0000,0
+489334,1827919,DIFFERENT,pair_decisions:winner_neighbor,b03,0.7959,0.5204,0.0083,0.78–0.85,sin concepto en algún lado,False,True,0.6791,0.7879,0,0,0,0.1248,0.0080,1,5,5,0.0125,0
+491342,778597,DIFFERENT,pair_decisions:winner_neighbor,b03,0.8070,0.5227,0.0084,0.78–0.85,sin concepto en algún lado,False,True,0.6974,0.7547,0,0,0,0.1619,0.0523,1,2,2,0.0000,0
+491342,1827919,DIFFERENT,pair_decisions:winner_neighbor,b03,0.7975,0.5345,0.0084,0.78–0.85,sin concepto en algún lado,False,True,0.6974,0.7879,0,0,0,0.1097,0.0096,2,4,4,0.0143,0
+493586,1971668,DIFFERENT,pair_decisions:winner_neighbor,b02,0.7956,0.6240,0.0118,0.78–0.85,sin concepto en algún lado,False,True,0.7425,0.8248,0,0,0,0.0237,-0.0293,1,23,23,0.0316,0
+494914,2120678,DIFFERENT,pair_decisions:winner_neighbor,b03,,0.9010,0.0127,sin visual,sin concepto en algún lado,False,True,0.6467,0.7800,0,0,0,,,999,999,999,0.0000,0
+502454,1565266,DIFFERENT,pair_decisions:winner_neighbor,b01,0.8292,0.5028,0.0083,0.78–0.85,"mismo dominio, otro tipo",False,True,0.8919,0.8966,4,6,10,-0.1302,-0.0675,14,11,14,0.2564,1
+511195,2107050,DIFFERENT,candidate_pairs:gray,b02,0.8561,0.7096,0.0023,0.85–0.90,sin concepto en algún lado,False,True,0.9357,0.8880,75,3,136,-0.1114,-0.0795,130,49,130,0.3944,3
+523650,594531,DIFFERENT,candidate_pairs:gray,b02,0.8335,0.5462,0.0023,0.78–0.85,"mismo dominio y tipo, otra clave",False,True,0.8696,0.9035,2,7,47,-0.1061,-0.0700,23,54,54,0.6500,0
+537022,1674353,DIFFERENT,candidate_pairs:random,b01,0.8030,0.4463,0.0015,0.78–0.85,"mismo dominio, otro tipo",False,True,0.8984,0.8462,4,0,27,-0.1387,-0.0955,78,33,78,0.1928,0
+543701,2110716,DIFFERENT,pair_decisions:winner_neighbor,b02,0.7863,0.4828,0.0083,0.78–0.85,sin concepto en algún lado,False,True,0.8220,0.7656,0,1,2,-0.0151,-0.0358,14,5,14,0.0000,2
+543762,2110716,DIFFERENT,pair_decisions:winner_neighbor,b02,0.8019,0.4828,0.0084,0.78–0.85,sin concepto en algún lado,False,True,0.7493,0.7656,0,1,1,0.0890,0.0363,3,2,3,0.0000,0
+546914,1687759,DIFFERENT,pair_decisions:winner_neighbor,b01,,0.7870,0.0072,sin visual,"mismo dominio y tipo, otra clave",False,True,0.7650,0.7800,0,0,0,,,999,999,999,0.0000,0
+546914,1688274,DIFFERENT,pair_decisions:winner_neighbor,b01,,0.7598,0.0048,sin visual,dominio distinto,False,True,0.7650,0.7800,0,0,0,,,999,999,999,0.0000,0
+546914,1688765,DIFFERENT,pair_decisions:winner_neighbor,b01,,0.7715,0.0072,sin visual,"mismo dominio y tipo, otra clave",False,True,0.7650,0.7800,0,0,0,,,999,999,999,0.0000,0
+551679,1733067,VARIANT,candidate_pairs:gray,b03,0.8890,0.7811,0.0712,0.85–0.90,sin concepto en algún lado,False,True,0.9056,0.8504,6,2,27,0.0220,-0.0166,9,3,9,0.0208,25
+568414,1930872,DIFFERENT,pair_decisions:winner_neighbor,b01,0.8612,0.5605,0.0099,0.85–0.90,sin concepto en algún lado,False,True,0.9026,0.8534,6,0,14,-0.0336,-0.0414,13,4,13,0.2564,1
+570200,1550339,DIFFERENT,candidate_pairs:random,b01,,0.6112,,sin visual,dominio distinto,False,False,0.7800,0.8188,0,0,1,,,999,999,999,0.0000,0
+570226,1824140,DIFFERENT,candidate_pairs:gray,b03,0.8625,,0.0099,0.85–0.90,sin concepto en algún lado,False,True,0.9652,0.9192,32,5,49,-0.1594,-0.1027,46,27,46,0.1011,2
+576997,1880644,DIFFERENT,pair_decisions:winner_neighbor,b02,0.7920,0.3494,0.0084,0.78–0.85,sin concepto en algún lado,False,True,0.7668,0.6224,0,0,0,0.1948,0.0252,6,3,6,0.0169,0
+577802,1741356,DIFFERENT,pair_decisions:winner_neighbor,b02,0.8215,0.6262,0.0084,0.78–0.85,dominio distinto,False,True,0.8222,0.9162,0,8,96,-0.0955,-0.0948,5,148,148,0.3750,0
+577802,2100708,DIFFERENT,pair_decisions:winner_neighbor,b02,0.8093,0.6466,0.0083,0.78–0.85,sin concepto en algún lado,False,True,0.8222,0.8961,0,3,36,-0.0997,-0.0868,13,85,85,0.4348,0
+577802,2159675,DIFFERENT,pair_decisions:winner_neighbor,b02,0.7918,0.6558,0.0023,0.78–0.85,sin concepto en algún lado,False,True,0.8222,0.8923,0,4,47,-0.1308,-0.1005,34,122,122,0.3378,0
+579556,644300,DIFFERENT,pair_decisions:winner_neighbor,b03,0.8129,0.6071,0.0084,0.78–0.85,sin concepto en algún lado,False,True,0.8169,0.7818,0,0,1,0.0271,-0.0040,5,1,5,0.1667,1
+579556,1329230,DIFFERENT,pair_decisions:winner_neighbor,b01,0.8756,0.6419,0.0297,0.85–0.90,"mismo dominio y tipo, otra clave",False,True,0.8169,0.8325,0,0,2,0.1018,0.0431,1,1,1,0.1395,1
+582021,1891812,DIFFERENT,candidate_pairs:gray,b02,0.8188,0.6315,,0.78–0.85,sin concepto en algún lado,False,False,0.9313,0.8940,20,4,70,-0.1877,-0.1125,80,72,80,0.0101,0
+585170,1512982,UNSURE,candidate_pairs:random,b01,,0.8844,0.0280,sin visual,mismo concept_key,False,True,0.7800,0.8620,0,0,26,,,999,999,999,0.0000,0
+588059,1870689,DIFFERENT,candidate_pairs:gray,b03,0.8937,0.5466,0.0394,0.85–0.90,sin concepto en algún lado,False,True,0.9441,0.9192,45,26,70,-0.0760,-0.0504,55,38,55,0.8000,2
+590430,2150385,DIFFERENT,candidate_pairs:gray,b02,0.8462,0.7532,0.0039,0.78–0.85,dominio distinto,False,True,0.9505,0.9550,58,13,84,-0.2130,-0.1087,87,45,87,0.0312,0
+592739,1827926,DIFFERENT,candidate_pairs:gray,b01,0.8207,0.7448,0.0168,0.78–0.85,sin concepto en algún lado,False,True,0.9461,0.9149,48,12,109,-0.2196,-0.1254,131,65,131,0.0000,3
+599338,1729104,DIFFERENT,candidate_pairs:gray,b01,0.9145,0.6603,0.2052,0.90–0.93,"mismo dominio, otro tipo",False,True,0.9376,0.9180,32,18,71,-0.0265,-0.0230,19,4,19,0.6066,5
+603040,1840784,SAME,candidate_pairs:gray,b03,0.8957,0.3322,0.0099,0.85–0.90,sin concepto en algún lado,False,True,0.9645,0.9214,50,28,65,-0.0945,-0.0688,54,35,54,0.7679,1
+620971,1752901,DIFFERENT,candidate_pairs:gray,b03,0.8299,0.7393,0.0083,0.78–0.85,sin concepto en algún lado,False,True,0.9230,0.9687,15,21,65,-0.2319,-0.1388,69,87,87,0.2658,2
+624247,1636117,DIFFERENT,candidate_pairs:gray,b02,0.8129,0.7003,,0.78–0.85,"mismo dominio, otro tipo",False,False,0.9585,0.9642,72,82,121,-0.2969,-0.1514,135,141,141,0.0000,0
+625687,2048257,DIFFERENT,candidate_pairs:gray,b01,0.8011,0.4874,,0.78–0.85,dominio distinto,False,False,0.9758,0.9283,72,44,102,-0.3019,-0.1747,129,127,129,0.0000,0
+627722,627779,SAME,clusters_v2:intra,b03,0.9024,1.0000,0.4430,0.90–0.93,mismo concept_key,False,True,0.5502,0.5817,1,1,1,0.6728,0.3207,1,1,1,1.0000,1
+630023,1866957,VARIANT,pair_decisions:winner_neighbor,b02,0.8937,0.7556,0.1505,0.85–0.90,sin concepto en algún lado,False,True,0.9071,0.8826,6,2,20,-0.0024,-0.0134,9,3,9,0.4000,2
+636057,1889829,DIFFERENT,candidate_pairs:gray,b01,0.8209,0.5896,,0.78–0.85,sin concepto en algún lado,False,False,0.9189,0.9159,7,11,50,-0.1930,-0.0980,56,86,86,0.0870,2
+636241,1300314,DIFFERENT,candidate_pairs:random,b01,0.8003,0.6101,,0.78–0.85,dominio distinto,False,False,0.9101,0.9437,8,18,52,-0.2532,-0.1434,51,76,76,0.2346,0
+643576,882318,SAME,pair_decisions:winner_neighbor,b01,0.8384,0.7115,0.0329,0.78–0.85,"mismo dominio y tipo, otra clave",False,True,0.5836,0.6750,0,0,1,0.4181,0.1633,2,1,2,0.0286,0
+648496,1965062,DIFFERENT,candidate_pairs:gray,b01,0.8113,0.6008,,0.78–0.85,sin concepto en algún lado,False,False,0.9144,0.9446,11,62,103,-0.2364,-0.1333,81,122,122,0.0000,0
+648541,2091095,VARIANT,pair_decisions:winner_neighbor,b02,0.9222,0.3465,0.0712,0.90–0.93,sin concepto en algún lado,False,True,0.8778,0.8966,2,5,9,0.0700,0.0256,1,5,5,0.2931,2
+649370,2068894,DIFFERENT,pair_decisions:winner_neighbor,b02,0.8421,0.4539,0.0084,0.78–0.85,sin concepto en algún lado,False,True,0.7534,0.8048,0,0,0,0.1260,0.0373,1,1,1,0.0123,0
+651917,2033508,DIFFERENT,candidate_pairs:gray,b02,0.8039,0.4693,,0.78–0.85,"mismo dominio, otro tipo",False,False,0.9667,0.9335,65,24,84,-0.2924,-0.1628,110,101,110,0.0000,1
+652021,890137,SAME,clusters_v2:intra,b03,0.9998,0.8701,0.9081,≥ 0.953,sin concepto en algún lado,False,True,0.4613,0.7298,1,1,2,0.8085,0.2700,1,1,1,0.1818,2
+658168,1143728,DIFFERENT,candidate_pairs:random,b01,,0.6608,0.0002,sin visual,dominio distinto,False,True,0.9018,0.7800,6,0,13,,,999,999,999,0.0000,0
+659066,1414723,DIFFERENT,candidate_pairs:gray,b03,0.8668,,0.0428,0.85–0.90,sin concepto en algún lado,False,True,0.8503,0.8818,1,3,4,0.0015,-0.0150,2,4,4,0.3387,1
+659297,1752413,DIFFERENT,pair_decisions:winner_neighbor,b01,,0.8146,0.0127,sin visual,"mismo dominio, otro tipo",False,True,0.7800,0.8286,0,1,1,,,999,999,999,0.0000,0
+659579,2064893,DIFFERENT,candidate_pairs:gray,b01,0.8224,0.7179,,0.78–0.85,"mismo dominio, otro tipo",False,False,0.9299,0.9102,30,4,52,-0.1952,-0.1075,65,69,69,0.0638,0
+660116,814972,DIFFERENT,pair_decisions:winner_neighbor,b02,0.8710,0.7059,0.0118,0.85–0.90,dominio distinto,False,True,0.9297,0.8488,15,0,25,-0.0366,-0.0587,20,2,20,0.6897,1
+661109,2012759,DIFFERENT,pair_decisions:winner_neighbor,b02,0.8661,0.4508,0.0297,0.85–0.90,sin concepto en algún lado,False,True,0.8364,0.8189,0,0,3,0.0768,0.0296,1,2,2,0.1011,1
+662176,2093102,DIFFERENT,candidate_pairs:gray,b01,0.8230,0.4873,,0.78–0.85,sin concepto en algún lado,False,False,0.9343,0.8829,41,1,86,-0.1712,-0.1113,102,87,102,0.1628,5
+667250,1011494,DIFFERENT,candidate_pairs:gray,b01,0.8022,0.4693,,0.78–0.85,"mismo dominio, otro tipo",False,False,0.9580,0.8959,93,3,124,-0.2494,-0.1558,175,70,175,0.0000,0
+667743,1872690,DIFFERENT,candidate_pairs:random,b01,0.5413,0.6982,0.0000,< 0.78,dominio distinto,False,True,0.9061,0.8663,5,4,21,-0.6898,-0.3648,125,130,130,0.0204,0
+669666,2076465,DIFFERENT,candidate_pairs:random,b01,,0.5000,,sin visual,sin concepto en algún lado,False,False,0.7800,0.7132,0,0,0,,,999,999,999,0.0000,0
+672779,677302,DIFFERENT,candidate_pairs:gray,b02,0.8031,0.4770,,0.78–0.85,"mismo dominio, otro tipo",False,False,0.9149,0.9500,11,56,92,-0.2587,-0.1469,84,121,121,0.0000,0
+673293,1681206,DIFFERENT,pair_decisions:winner_neighbor,b03,0.7977,0.5607,0.0084,0.78–0.85,sin concepto en algún lado,False,True,0.7637,0.6977,0,0,0,0.1340,0.0340,3,2,3,0.0103,0
+676120,2131584,DIFFERENT,candidate_pairs:random,b01,0.8173,0.4510,,0.78–0.85,sin concepto en algún lado,False,False,0.9209,0.9519,40,37,110,-0.2382,-0.1346,168,141,168,0.0000,4
+678233,878167,DIFFERENT,clusters_v2:intra,b01,,0.7799,0.0142,sin visual,"mismo dominio y tipo, otra clave",False,True,0.5503,0.7800,0,0,0,,,999,999,999,0.0000,0
+678923,2119793,SAME,candidate_pairs:gray,b03,0.9483,0.6492,0.3691,0.93–0.953,sin concepto en algún lado,False,True,0.9695,0.9568,45,44,65,-0.0296,-0.0212,15,17,17,0.9600,1
+682352,814972,DIFFERENT,pair_decisions:winner_neighbor,b02,,0.8122,0.0536,sin visual,dominio distinto,False,True,0.7800,0.8488,0,0,4,,,999,999,999,0.0000,0
+685182,1678726,DIFFERENT,candidate_pairs:random,b01,,0.4130,,sin visual,dominio distinto,False,False,0.8574,0.7800,1,0,6,,,999,999,999,0.0000,0
+690763,1276914,DIFFERENT,candidate_pairs:random,b01,0.6808,0.5633,0.0000,< 0.78,dominio distinto,False,True,0.8637,0.8594,0,0,8,-0.3616,-0.1829,74,85,85,0.0000,0
+694625,1830799,DIFFERENT,candidate_pairs:gray,b03,0.8731,0.7304,0.0640,0.85–0.90,sin concepto en algún lado,False,True,0.9083,0.9059,6,4,76,-0.0681,-0.0352,55,13,55,0.2375,2
+698072,1723298,DIFFERENT,candidate_pairs:random,b01,0.3427,0.3823,0.0000,< 0.78,dominio distinto,False,True,0.5136,0.5177,0,0,0,-0.3457,-0.1749,72,74,74,0.0101,0
+700776,1452341,DIFFERENT,pair_decisions:winner_neighbor,b02,0.8103,0.6086,0.0039,0.78–0.85,"mismo dominio, otro tipo",False,True,0.8645,0.8522,0,2,9,-0.0961,-0.0542,52,20,52,0.1928,0
+706515,2051841,DIFFERENT,candidate_pairs:gray,b03,0.8888,0.7626,0.0297,0.85–0.90,sin concepto en algún lado,False,True,0.9639,0.9690,82,47,130,-0.1553,-0.0802,98,61,98,0.0989,1
+707211,2107120,DIFFERENT,pair_decisions:winner_neighbor,b01,0.8269,0.5423,0.0084,0.78–0.85,sin concepto en algún lado,False,True,0.8512,0.8462,2,0,4,-0.0435,-0.0243,6,16,16,0.1667,0
+707214,1707784,SAME,candidate_pairs:gray,b02,0.9456,0.8004,0.2052,0.93–0.953,dominio distinto,False,True,0.9494,0.9595,47,68,94,-0.0177,-0.0139,9,21,21,0.7818,3
+710470,1608688,DIFFERENT,pair_decisions:winner_neighbor,b02,0.8431,0.5919,0.0099,0.78–0.85,mismo concept_key,False,True,0.9043,0.8793,2,1,22,-0.0974,-0.0612,24,17,24,0.4627,5
+711560,790148,DIFFERENT,candidate_pairs:gray,b01,0.8735,0.8072,0.1742,0.85–0.90,mismo concept_key,False,True,0.9844,0.9381,83,43,144,-0.1756,-0.1110,121,70,121,0.0204,4
+713459,1227884,DIFFERENT,candidate_pairs:gray,b03,0.8454,0.5615,0.0118,0.78–0.85,sin concepto en algún lado,False,True,0.8977,0.8697,4,0,40,-0.0766,-0.0523,44,17,44,0.3067,11
+714220,1696195,DIFFERENT,candidate_pairs:gray,b03,0.8789,0.5967,0.0297,0.85–0.90,sin concepto en algún lado,False,True,0.9133,0.9338,10,28,88,-0.0894,-0.0550,26,45,45,0.3067,2
+714908,1667683,DIFFERENT,candidate_pairs:gray,b03,0.8127,0.6507,0.0023,0.78–0.85,sin concepto en algún lado,False,True,0.9024,0.8622,3,0,56,-0.1393,-0.0897,113,39,113,0.1250,0
+717514,2051513,DIFFERENT,candidate_pairs:gray,b01,0.8104,0.5587,,0.78–0.85,"mismo dominio, otro tipo",False,False,0.9652,0.9626,83,47,121,-0.3071,-0.1549,147,180,180,0.0000,0
+721661,1444129,SAME,candidate_pairs:random,b01,0.8843,0.7545,0.0297,0.85–0.90,dominio distinto,False,True,0.9670,0.9232,63,13,88,-0.1216,-0.0827,74,31,74,0.6230,2
+723011,2150372,DIFFERENT,pair_decisions:winner_neighbor,b01,0.5415,0.6373,0.0000,< 0.78,sin concepto en algún lado,False,True,0.9365,0.6588,9,0,55,-0.5124,-0.3950,187,128,187,0.0000,0
+723671,1665794,DIFFERENT,candidate_pairs:gray,b01,0.8376,0.7059,0.0039,0.78–0.85,dominio distinto,False,True,0.9551,0.8920,30,3,97,-0.1719,-0.1175,117,35,117,0.0879,3
+724630,1963014,DIFFERENT,pair_decisions:winner_neighbor,b01,0.4533,0.8201,0.0000,< 0.78,sin concepto en algún lado,False,True,0.7511,0.5612,1,0,2,-0.4057,-0.2978,63,18,63,0.1094,0
+730872,1930136,DIFFERENT,candidate_pairs:gray,b02,0.9226,0.6280,0.0640,0.90–0.93,dominio distinto,False,True,0.9790,0.9409,70,59,86,-0.0748,-0.0565,54,29,54,0.6780,1
+730872,2206549,SAME,candidate_pairs:gray,b03,0.8168,0.5925,0.0023,0.78–0.85,sin concepto en algún lado,False,True,0.9790,0.8660,70,0,86,-0.2115,-0.1623,92,38,92,0.4776,0
+731650,1776953,SAME,candidate_pairs:random,b01,0.9287,0.8340,0.3101,0.90–0.93,mismo concept_key,False,True,0.9322,0.9496,40,47,78,-0.0243,-0.0208,4,27,27,0.6066,2
+732695,1537880,DIFFERENT,candidate_pairs:gray,b01,0.8316,0.5521,,0.78–0.85,dominio distinto,False,False,0.9505,0.8842,26,1,50,-0.1714,-0.1189,59,56,59,0.0417,0
+749402,750310,UNSURE,pair_decisions:winner_neighbor,b03,,0.8179,0.0127,sin visual,sin concepto en algún lado,False,True,0.6838,0.7800,0,0,0,,,999,999,999,0.0000,0
+757392,1772000,DIFFERENT,candidate_pairs:random,b01,,0.7046,,sin visual,dominio distinto,False,False,0.7800,0.9275,0,16,62,,,999,999,999,0.0000,1
+763199,2097375,DIFFERENT,candidate_pairs:gray,b01,0.8455,0.5123,,0.78–0.85,sin concepto en algún lado,False,False,0.9443,0.9307,35,7,148,-0.1839,-0.0987,162,53,162,0.1364,3
+763199,2141698,DIFFERENT,candidate_pairs:random,b01,0.7823,0.4978,,0.78–0.85,sin concepto en algún lado,False,False,0.9443,0.9471,35,12,148,-0.3268,-0.1648,295,81,295,0.0000,17
+774227,2125458,DIFFERENT,candidate_pairs:gray,b01,0.8173,0.6370,0.0039,0.78–0.85,"mismo dominio y tipo, otra clave",False,True,0.8711,0.8830,1,1,14,-0.1196,-0.0658,15,29,29,0.0538,0
+778750,2018213,DIFFERENT,pair_decisions:winner_neighbor,b02,0.8274,0.5182,0.0084,0.78–0.85,sin concepto en algún lado,False,True,0.8418,0.9072,1,7,35,-0.0941,-0.0797,8,54,54,0.2532,1
+783232,1752413,DIFFERENT,pair_decisions:winner_neighbor,b01,0.7901,0.6403,0.0056,0.78–0.85,"mismo dominio, otro tipo",False,True,0.8425,0.8286,0,1,2,-0.0909,-0.0524,78,17,78,0.0421,0
+783326,1453554,DIFFERENT,pair_decisions:winner_neighbor,b01,0.7947,0.5506,0.0023,0.78–0.85,dominio distinto,False,True,0.8285,0.9131,1,9,34,-0.1522,-0.1184,26,61,61,0.1647,0
+783326,2105611,DIFFERENT,pair_decisions:winner_neighbor,b01,0.8218,0.4849,0.0297,0.78–0.85,sin concepto en algún lado,False,True,0.8285,0.8397,1,1,2,-0.0247,-0.0179,3,7,7,0.2564,0
+783442,1926390,DIFFERENT,pair_decisions:winner_neighbor,b03,0.7851,0.4548,0.0084,0.78–0.85,sin concepto en algún lado,False,True,0.6001,0.5621,0,0,0,0.4080,0.1850,1,1,1,0.0000,0
+786237,2095617,DIFFERENT,candidate_pairs:gray,b02,0.8087,0.5585,,0.78–0.85,sin concepto en algún lado,False,False,0.9804,0.8694,80,1,87,-0.2324,-0.1717,99,55,99,0.0101,0
+786671,2142329,DIFFERENT,pair_decisions:winner_neighbor,b03,0.8336,0.5090,0.0083,0.78–0.85,sin concepto en algún lado,False,True,0.7778,0.6853,0,0,1,0.2042,0.0558,3,1,3,0.0000,0
+787710,2038968,UNSURE,candidate_pairs:gray,b03,0.8085,0.5035,0.0015,0.78–0.85,sin concepto en algún lado,False,True,0.8643,0.9105,1,14,59,-0.1577,-0.1020,67,68,68,0.3158,0
+788716,1570015,DIFFERENT,candidate_pairs:gray,b01,0.8576,0.5842,,0.85–0.90,"mismo dominio, otro tipo",False,False,0.9434,0.9608,58,59,74,-0.1889,-0.1031,75,67,75,0.0000,0
+788716,1613071,DIFFERENT,candidate_pairs:gray,b01,0.9161,0.8031,0.0712,0.90–0.93,mismo concept_key,False,True,0.9434,0.9597,58,77,87,-0.0710,-0.0436,40,69,69,0.5469,2
+789067,2137177,DIFFERENT,pair_decisions:winner_neighbor,b02,0.8355,0.6813,0.0297,0.78–0.85,sin concepto en algún lado,False,True,0.8355,0.8686,0,1,10,-0.0330,-0.0330,7,13,13,0.1136,6
+798777,1591034,DIFFERENT,candidate_pairs:random,b01,,0.6143,0.0007,sin visual,"mismo dominio, otro tipo",False,True,0.7800,0.9313,0,11,38,,,999,999,999,0.0000,0
+800380,1838560,DIFFERENT,candidate_pairs:random,b01,0.7299,0.7352,0.0015,< 0.78,sin concepto en algún lado,False,True,0.8758,0.9499,1,30,41,-0.3658,-0.2200,95,71,95,0.0000,0
+803680,1752975,DIFFERENT,candidate_pairs:gray,b03,0.8716,0.7283,0.0712,0.85–0.90,sin concepto en algún lado,False,True,0.9755,0.9773,20,25,45,-0.2096,-0.1057,29,42,42,0.5077,3
+803718,1743508,DIFFERENT,candidate_pairs:gray,b02,0.8231,0.5911,,0.78–0.85,mismo concept_key,False,False,0.9252,0.8706,13,0,59,-0.1496,-0.1021,78,60,78,0.2500,3
+813350,1959952,DIFFERENT,candidate_pairs:gray,b02,0.8374,0.5010,,0.78–0.85,sin concepto en algún lado,False,False,0.9057,0.9035,6,6,55,-0.1344,-0.0683,52,71,71,0.4925,0
+824241,1114687,DIFFERENT,candidate_pairs:random,b01,0.8578,0.5531,0.0099,0.85–0.90,"mismo dominio y tipo, otra clave",False,True,0.9132,0.9506,8,75,111,-0.1482,-0.0928,22,100,100,0.1000,1
+826388,1447086,DIFFERENT,candidate_pairs:gray,b02,0.8800,0.6844,0.0099,0.85–0.90,"mismo dominio y tipo, otra clave",False,True,0.9409,0.9429,26,51,79,-0.1238,-0.0629,54,64,64,0.2500,1
+826388,1920197,DIFFERENT,candidate_pairs:gray,b02,0.8797,0.5377,,0.85–0.90,sin concepto en algún lado,False,False,0.9409,0.9271,26,35,98,-0.1084,-0.0611,55,62,62,0.0000,1
+826650,2143087,DIFFERENT,candidate_pairs:gray,b03,0.8298,0.6127,0.0066,0.78–0.85,sin concepto en algún lado,False,True,0.8349,0.8299,0,0,2,-0.0053,-0.0052,6,5,6,0.1807,1
+830414,1896752,SAME,candidate_pairs:gray,b02,0.9432,0.9182,0.7257,0.93–0.953,"mismo dominio y tipo, otra clave",False,True,0.9251,0.9305,15,25,51,0.0309,0.0128,1,1,1,0.8491,1
+835884,1893856,DIFFERENT,pair_decisions:winner_neighbor,b02,0.8011,0.6485,0.0297,0.78–0.85,sin concepto en algún lado,False,True,0.7996,0.7719,0,0,0,0.0307,0.0014,4,1,4,0.2099,0
+837761,1775973,DIFFERENT,candidate_pairs:gray,b03,0.8168,0.6409,0.0015,0.78–0.85,sin concepto en algún lado,False,True,0.9597,0.8808,30,3,45,-0.2069,-0.1429,54,34,54,0.3026,7
+838049,1837397,DIFFERENT,candidate_pairs:gray,b02,0.9207,0.8315,0.0640,0.90–0.93,"mismo dominio y tipo, otra clave",False,True,0.9612,0.9595,57,66,86,-0.0792,-0.0405,30,43,43,0.6610,1
+850729,1880357,DIFFERENT,candidate_pairs:random,b01,,0.3200,,sin visual,sin concepto en algún lado,False,False,0.7800,0.9604,0,56,73,,,999,999,999,0.0000,0
+856460,1815377,DIFFERENT,candidate_pairs:gray,b03,0.8278,0.4770,0.0021,0.78–0.85,sin concepto en algún lado,False,True,0.9472,0.8822,13,0,68,-0.1739,-0.1194,96,19,96,0.0761,0
+862746,1587515,DIFFERENT,candidate_pairs:gray,b02,0.8504,0.4379,0.0023,0.85–0.90,"mismo dominio, otro tipo",False,True,0.9650,0.9640,37,27,62,-0.2282,-0.1147,62,44,62,0.1124,1
+863838,2127515,DIFFERENT,candidate_pairs:random,b01,0.9366,0.4664,0.1505,0.93–0.953,dominio distinto,False,True,0.9456,0.9576,59,68,95,-0.0301,-0.0210,18,38,38,0.6610,1
+867999,1424412,DIFFERENT,candidate_pairs:gray,b01,0.8558,0.7178,0.0168,0.85–0.90,"mismo dominio y tipo, otra clave",False,True,0.8851,0.9697,0,28,89,-0.1433,-0.1139,53,86,86,0.3158,14
+867999,2127841,DIFFERENT,candidate_pairs:gray,b02,0.8257,0.6980,,0.78–0.85,sin concepto en algún lado,False,False,0.8851,0.9363,0,8,62,-0.1700,-0.1106,94,97,97,0.2658,0
+870734,1233963,DIFFERENT,candidate_pairs:gray,b03,0.8428,0.7933,0.0297,0.78–0.85,sin concepto en algún lado,False,True,0.9448,0.9527,15,22,29,-0.2119,-0.1099,26,32,32,0.7818,0
+874748,1656201,SAME,candidate_pairs:gray,b03,0.8934,0.7538,0.0640,0.85–0.90,sin concepto en algún lado,False,True,0.9815,0.9267,71,9,98,-0.1215,-0.0882,74,11,74,0.6780,1
+874864,874915,VARIANT,pair_decisions:winner_neighbor,b03,0.7149,0.8795,0.0297,< 0.78,sin concepto en algún lado,False,True,0.5445,0.5803,0,1,1,0.3049,0.1346,1,2,2,0.1250,1
+879391,2268480,DIFFERENT,candidate_pairs:gray,b03,0.8852,0.6822,0.0297,0.85–0.90,sin concepto en algún lado,False,True,0.9622,0.9214,50,19,104,-0.1131,-0.0770,69,28,69,0.1647,3
+882110,918842,DIFFERENT,pair_decisions:winner_neighbor,b01,0.7558,0.7933,0.0168,< 0.78,mismo concept_key,False,True,0.8017,0.7657,0,0,1,-0.0559,-0.0459,17,5,17,0.1011,0
+882110,1880597,DIFFERENT,pair_decisions:winner_neighbor,b01,,0.8344,0.0185,sin visual,sin concepto en algún lado,False,True,0.8017,0.7800,0,0,1,,,999,999,999,0.0000,0
+882662,2099771,SAME,pair_decisions:winner_neighbor,b03,0.9331,0.8146,0.4430,0.93–0.953,sin concepto en algún lado,True,True,0.7319,0.5746,1,1,1,0.5598,0.2013,1,1,1,0.0161,1
+884768,2183900,DIFFERENT,candidate_pairs:gray,b03,0.8964,0.6816,0.2052,0.85–0.90,sin concepto en algún lado,False,True,0.9173,0.9331,9,10,24,-0.0576,-0.0367,10,11,11,0.6066,1
+884988,1300260,DIFFERENT,candidate_pairs:gray,b02,0.8441,0.4854,0.0056,0.78–0.85,"mismo dominio, otro tipo",False,True,0.9536,0.8503,39,0,73,-0.1156,-0.1095,76,13,76,0.5469,0
+884988,1655304,DIFFERENT,candidate_pairs:random,b01,,0.6603,,sin visual,"mismo dominio, otro tipo",False,False,0.9536,0.7800,39,0,73,,,999,999,999,0.0000,0
+887595,2245226,DIFFERENT,candidate_pairs:gray,b03,0.8172,0.6853,0.0084,0.78–0.85,sin concepto en algún lado,False,True,0.8408,0.9224,1,8,15,-0.1289,-0.1053,9,24,24,0.4412,0
+888718,2090586,DIFFERENT,candidate_pairs:random,b01,0.8628,0.6020,,0.85–0.90,"mismo dominio, otro tipo",False,False,0.9756,0.9498,55,56,84,-0.1997,-0.1127,72,78,78,0.0526,0
+894628,1947851,DIFFERENT,candidate_pairs:random,b01,,0.5061,,sin visual,sin concepto en algún lado,False,False,0.7800,0.8859,0,5,9,,,999,999,999,0.0000,0
+898175,2214413,DIFFERENT,candidate_pairs:gray,b03,0.8293,0.4915,0.0066,0.78–0.85,sin concepto en algún lado,False,True,0.9572,0.8658,35,1,50,-0.1645,-0.1280,58,24,58,0.4143,0
+900171,1100523,DIFFERENT,candidate_pairs:random,b01,,0.5973,,sin visual,"mismo dominio, otro tipo",False,False,0.7730,0.7800,0,0,0,,,999,999,999,0.0000,0
+902621,1922015,DIFFERENT,candidate_pairs:gray,b01,0.8161,0.4307,,0.78–0.85,sin concepto en algún lado,False,False,0.8976,0.9307,4,33,238,-0.1961,-0.1146,76,355,355,0.0417,5
+904827,907774,DIFFERENT,pair_decisions:winner_neighbor,b01,0.8453,0.4127,0.0084,0.78–0.85,dominio distinto,False,True,0.8291,0.7889,0,0,1,0.0726,0.0162,2,2,2,0.0588,0
+904827,2113572,DIFFERENT,pair_decisions:winner_neighbor,b01,0.8871,0.4246,0.0099,0.85–0.90,sin concepto en algún lado,False,True,0.8291,0.8211,0,0,2,0.1241,0.0580,1,1,1,0.2000,2
+906650,1072369,DIFFERENT,candidate_pairs:gray,b02,0.8681,0.6777,,0.85–0.90,"mismo dominio, otro tipo",False,False,0.9252,0.9624,22,42,101,-0.1513,-0.0942,54,83,83,0.0309,5
+906919,1618823,DIFFERENT,candidate_pairs:gray,b02,0.8026,0.5826,,0.78–0.85,"mismo dominio, otro tipo",False,False,0.9269,0.9274,12,32,98,-0.2490,-0.1248,95,143,143,0.0000,0
+907743,1908930,SAME,candidate_pairs:gray,b03,0.9219,0.6178,0.1742,0.90–0.93,sin concepto en algún lado,False,True,0.9381,0.9578,29,40,57,-0.0521,-0.0359,17,26,26,0.8491,2
+908212,1862319,DIFFERENT,candidate_pairs:gray,b01,0.8330,0.4853,0.0056,0.78–0.85,sin concepto en algún lado,False,True,0.9569,0.9271,11,13,25,-0.2180,-0.1239,22,33,33,0.3611,0
+911221,1908522,DIFFERENT,candidate_pairs:gray,b02,0.8060,0.4770,,0.78–0.85,dominio distinto,False,False,0.9313,0.9046,17,7,56,-0.2240,-0.1254,91,74,91,0.0000,0
+914747,2109105,DIFFERENT,pair_decisions:winner_neighbor,b01,0.8104,0.4606,0.0084,0.78–0.85,sin concepto en algún lado,False,True,0.7357,0.8304,0,0,1,0.0547,-0.0200,1,14,14,0.0316,0
+915412,1714607,DIFFERENT,candidate_pairs:gray,b01,0.8036,0.5891,,0.78–0.85,"mismo dominio, otro tipo",False,False,0.9711,0.9517,24,24,39,-0.3156,-0.1675,59,67,67,0.0638,0
+916008,1401876,DIFFERENT,candidate_pairs:gray,b03,0.8057,0.5498,0.0023,0.78–0.85,sin concepto en algún lado,False,True,0.7631,0.8449,0,1,1,0.0034,-0.0392,4,51,51,0.0000,0
+918021,1942924,DIFFERENT,candidate_pairs:random,b01,0.7981,0.6112,,0.78–0.85,"mismo dominio, otro tipo",False,False,0.9466,0.9566,18,65,82,-0.3069,-0.1584,101,88,101,0.0000,1
+918267,2186023,DIFFERENT,candidate_pairs:gray,b03,0.8191,0.6636,0.0015,0.78–0.85,sin concepto en algún lado,False,True,0.9297,0.8887,13,3,34,-0.1803,-0.1107,54,22,54,0.2532,0
+919127,1476417,DIFFERENT,candidate_pairs:gray,b03,0.8266,0.7166,0.0118,0.78–0.85,sin concepto en algún lado,False,True,0.9058,0.8650,4,1,52,-0.1176,-0.0792,71,30,71,0.6780,1
+919127,1934325,DIFFERENT,candidate_pairs:gray,b03,0.8280,0.7076,0.0023,0.78–0.85,sin concepto en algún lado,False,True,0.9058,0.8899,4,2,52,-0.1398,-0.0778,69,44,69,0.1647,0
+921041,1990679,UNSURE,pair_decisions:winner_neighbor,b01,,0.8020,0.0042,sin visual,sin concepto en algún lado,False,True,0.6856,0.7800,0,0,1,,,999,999,999,0.0000,0
+921701,1944716,SAME,pair_decisions:winner_neighbor,b03,,0.7641,0.0128,sin visual,sin concepto en algún lado,False,True,0.7800,0.7800,0,0,0,,,999,999,999,0.0000,0
+921746,1426569,SAME,candidate_pairs:gray,b01,0.9106,0.6872,0.2052,0.90–0.93,"mismo dominio, otro tipo",False,True,0.9384,0.9453,27,29,54,-0.0625,-0.0347,23,20,23,0.8148,1
+922536,1843602,DIFFERENT,candidate_pairs:gray,b02,0.8191,0.4828,,0.78–0.85,"mismo dominio, otro tipo",False,False,0.9507,0.9735,61,60,82,-0.2861,-0.1545,92,88,92,0.0000,1
+922536,2156781,DIFFERENT,candidate_pairs:gray,b01,0.8520,0.8412,0.0712,0.85–0.90,sin concepto en algún lado,False,True,0.9507,0.9224,61,18,82,-0.1691,-0.0987,81,53,81,0.2500,2
+924883,1842380,DIFFERENT,candidate_pairs:random,b01,0.6643,0.7278,0.0005,< 0.78,dominio distinto,False,True,0.9093,0.9211,7,9,22,-0.5018,-0.2568,131,159,159,0.0309,0
+925740,1686441,DIFFERENT,pair_decisions:winner_neighbor,b02,0.7997,0.5808,0.0114,0.78–0.85,"mismo dominio, otro tipo",False,True,0.8673,0.8810,0,4,10,-0.1488,-0.0813,46,21,46,0.1951,0
+925740,2151084,DIFFERENT,pair_decisions:winner_neighbor,b02,0.8263,0.7276,0.0129,0.78–0.85,sin concepto en algún lado,False,True,0.8673,0.8227,0,0,10,-0.0373,-0.0409,26,4,26,0.1951,1
+926160,1841933,UNSURE,candidate_pairs:gray,b02,0.8520,0.6815,,0.85–0.90,dominio distinto,False,False,0.8840,0.9275,1,13,72,-0.1075,-0.0755,54,73,73,0.4493,1
+926366,1423224,UNSURE,clusters_v2:intra,b02,0.8336,0.9360,0.0313,0.78–0.85,mismo concept_key,False,True,0.7800,0.8140,0,1,2,0.0732,0.0196,1,4,4,0.0000,0
+931367,1976325,DIFFERENT,pair_decisions:winner_neighbor,b02,0.8304,0.6190,0.0039,0.78–0.85,sin concepto en algún lado,False,True,0.8056,0.8480,0,0,4,0.0073,-0.0176,1,7,7,0.0889,0
+932090,1906768,DIFFERENT,candidate_pairs:random,b01,0.9230,0.6251,0.2052,0.90–0.93,"mismo dominio, otro tipo",False,True,0.9291,0.9788,50,86,99,-0.0618,-0.0557,5,78,78,0.5714,2
+945510,2017270,DIFFERENT,pair_decisions:winner_neighbor,b02,0.9072,0.5504,0.0640,0.90–0.93,sin concepto en algún lado,False,True,0.9097,0.9052,5,5,23,-0.0006,-0.0026,5,5,5,0.7500,1
+949629,1833324,DIFFERENT,pair_decisions:winner_neighbor,b01,0.5158,0.8316,0.0000,< 0.78,sin concepto en algún lado,False,True,0.6280,0.6349,0,0,0,-0.2314,-0.1191,44,106,106,0.1512,0
+950318,1833324,DIFFERENT,pair_decisions:winner_neighbor,b01,0.5121,0.8316,0.0000,< 0.78,sin concepto en algún lado,False,True,0.6329,0.6349,0,0,0,-0.2437,-0.1228,53,112,112,0.1494,0
+962833,2163336,DIFFERENT,candidate_pairs:gray,b03,0.8825,0.3953,0.0297,0.85–0.90,sin concepto en algún lado,False,True,0.9652,0.8970,18,2,34,-0.0972,-0.0827,22,9,22,0.7818,2
+962918,1982797,DIFFERENT,candidate_pairs:gray,b02,0.8935,0.7166,0.0640,0.85–0.90,sin concepto en algún lado,False,True,0.9252,0.9336,23,27,68,-0.0718,-0.0401,31,33,33,0.6610,2
+971644,1847371,DIFFERENT,pair_decisions:winner_neighbor,b01,,0.6599,0.0042,sin visual,sin concepto en algún lado,False,True,0.7800,0.6454,0,0,0,,,999,999,999,0.0000,0
+981596,1848965,DIFFERENT,pair_decisions:winner_neighbor,b03,0.7984,0.5667,0.0066,0.78–0.85,sin concepto en algún lado,False,True,0.7276,0.7738,1,0,1,0.0954,0.0246,2,5,5,0.1395,0
+990149,1475283,DIFFERENT,candidate_pairs:random,b01,0.6092,0.5476,,< 0.78,dominio distinto,False,False,0.9029,0.9532,3,41,59,-0.6378,-0.3440,262,159,262,0.0000,0
+998040,2227275,UNSURE,candidate_pairs:gray,b03,0.8652,0.8026,0.0712,0.85–0.90,sin concepto en algún lado,False,True,0.9861,0.9366,73,49,123,-0.1923,-0.1209,115,96,115,0.0526,1
+999167,1453554,DIFFERENT,candidate_pairs:gray,b02,0.8004,0.4746,,0.78–0.85,dominio distinto,False,False,0.9509,0.9131,40,9,68,-0.2632,-0.1505,157,60,157,0.0000,1
+999437,1751166,DIFFERENT,candidate_pairs:gray,b01,0.8154,0.3952,,0.78–0.85,sin concepto en algún lado,False,False,0.8900,0.8549,2,0,52,-0.1141,-0.0746,71,57,71,0.0101,42
+1000506,1254374,DIFFERENT,candidate_pairs:gray,b01,0.8239,0.4973,0.0118,0.78–0.85,"mismo dominio, otro tipo",False,True,0.8369,0.9282,0,16,70,-0.1173,-0.1043,10,96,96,0.4348,0
+1003093,1501261,DIFFERENT,pair_decisions:winner_neighbor,b01,0.4586,0.6458,,< 0.78,dominio distinto,False,False,0.7680,0.5513,0,0,0,-0.4020,-0.3093,113,97,113,0.1111,0
+1003234,1848754,DIFFERENT,candidate_pairs:gray,b02,0.9357,0.4662,0.0329,0.93–0.953,sin concepto en algún lado,False,True,0.9367,0.9550,24,30,47,-0.0202,-0.0193,5,13,13,0.6610,8
+1007764,1690837,DIFFERENT,candidate_pairs:gray,b02,0.8236,0.7200,,0.78–0.85,"mismo dominio, otro tipo",False,False,0.9738,0.9065,94,6,116,-0.2331,-0.1502,127,81,127,0.0989,1
+1007893,1092719,VARIANT,candidate_pairs:gray,b02,0.8131,0.4896,,0.78–0.85,mismo concept_key,False,False,0.8962,0.9290,2,36,71,-0.1991,-0.1160,66,99,99,0.0101,1
+1017465,1433798,DIFFERENT,pair_decisions:winner_neighbor,b01,0.8031,0.7781,0.0297,0.78–0.85,mismo concept_key,False,True,0.9103,0.8312,8,1,17,-0.1353,-0.1072,36,8,36,0.0769,1
+1025270,1745209,DIFFERENT,candidate_pairs:random,b01,,0.5537,,sin visual,"mismo dominio y tipo, otra clave",False,False,0.9596,0.7800,17,0,29,,,999,999,999,0.0000,1
+1026844,1616448,DIFFERENT,pair_decisions:winner_neighbor,b03,0.8189,0.3263,0.0083,0.78–0.85,sin concepto en algún lado,False,True,0.8007,0.7165,0,0,1,0.1206,0.0183,3,1,3,0.0678,0
+1030475,1827235,DIFFERENT,candidate_pairs:gray,b03,0.8001,0.6118,0.0084,0.78–0.85,sin concepto en algún lado,False,True,0.9489,0.8260,15,1,22,-0.1748,-0.1488,34,7,34,0.2105,1
+1031984,1818026,DIFFERENT,clusters_v2:intra,b02,,0.8906,0.0185,sin visual,"mismo dominio y tipo, otra clave",False,True,0.7800,0.7800,0,0,0,,,999,999,999,0.0000,0
+1031984,1818062,DIFFERENT,clusters_v2:intra,b02,,0.8906,0.0185,sin visual,"mismo dominio y tipo, otra clave",False,True,0.7800,0.7800,0,0,0,,,999,999,999,0.0000,0
+1031984,1818094,DIFFERENT,clusters_v2:intra,b02,,0.8906,0.0185,sin visual,"mismo dominio y tipo, otra clave",False,True,0.7800,0.7255,0,0,0,,,999,999,999,0.0000,0
+1031984,1818126,DIFFERENT,clusters_v2:intra,b02,,0.8404,0.0185,sin visual,"mismo dominio y tipo, otra clave",False,True,0.7800,0.7021,0,0,0,,,999,999,999,0.0000,0
+1031984,1818155,DIFFERENT,clusters_v2:intra,b02,,0.8906,0.0185,sin visual,"mismo dominio y tipo, otra clave",False,True,0.7800,0.7800,0,0,0,,,999,999,999,0.0000,0
+1031984,1818378,DIFFERENT,clusters_v2:intra,b02,,0.8906,0.0185,sin visual,"mismo dominio y tipo, otra clave",False,True,0.7800,0.7311,0,0,0,,,999,999,999,0.0000,0
+1031984,1819389,DIFFERENT,clusters_v2:intra,b02,,0.8906,0.0185,sin visual,"mismo dominio y tipo, otra clave",False,True,0.7800,0.6669,0,0,0,,,999,999,999,0.0000,0
+1031984,1819428,DIFFERENT,clusters_v2:intra,b02,,0.8404,0.0185,sin visual,"mismo dominio y tipo, otra clave",False,True,0.7800,0.7123,0,0,0,,,999,999,999,0.0000,0
+1031984,1819457,DIFFERENT,clusters_v2:intra,b02,,0.8404,0.0185,sin visual,"mismo dominio y tipo, otra clave",False,True,0.7800,0.7062,0,0,0,,,999,999,999,0.0000,0
+1034255,1972664,DIFFERENT,candidate_pairs:gray,b01,0.8157,0.4711,,0.78–0.85,sin concepto en algún lado,False,False,0.9293,0.9789,31,106,154,-0.2767,-0.1632,69,176,176,0.0000,0
+1039279,1565889,SAME,pair_decisions:winner_neighbor,b01,0.8616,0.6675,0.0394,0.85–0.90,"mismo dominio y tipo, otra clave",False,True,0.7948,0.7511,0,1,2,0.1774,0.0668,2,2,2,0.2405,1
+1044469,1837688,DIFFERENT,pair_decisions:winner_neighbor,b01,0.7943,0.5934,0.0056,0.78–0.85,sin concepto en algún lado,False,True,0.8782,0.8656,2,2,8,-0.1552,-0.0839,55,12,55,0.0645,2
+1048144,2265131,SAME,candidate_pairs:gray,b03,0.8256,0.6418,0.0297,0.78–0.85,sin concepto en algún lado,False,True,0.8107,0.9039,1,6,15,-0.0635,-0.0783,2,28,28,0.1951,1
+1048707,1867297,DIFFERENT,candidate_pairs:random,b01,0.5808,0.8375,0.0000,< 0.78,sin concepto en algún lado,False,True,0.9080,0.8515,5,1,34,-0.5979,-0.3272,95,321,321,0.0000,0
+1060922,1842786,DIFFERENT,candidate_pairs:gray,b02,0.8160,0.4875,,0.78–0.85,sin concepto en algún lado,False,False,0.9058,0.9064,7,4,83,-0.1803,-0.0905,74,160,160,0.0000,0
+1069753,1874410,DIFFERENT,candidate_pairs:gray,b01,0.8267,0.5832,,0.78–0.85,sin concepto en algún lado,False,False,0.9560,0.9425,33,20,63,-0.2450,-0.1293,73,76,76,0.0000,1
+1070941,1913401,SAME,clusters_v2:intra,b03,0.9991,1.0000,0.9081,≥ 0.953,sin concepto en algún lado,False,True,0.7448,0.7286,2,2,2,0.5247,0.2543,1,2,2,0.8250,1
+1070941,1931718,SAME,clusters_v2:intra,b03,0.9991,1.0000,0.9081,≥ 0.953,mismo concept_key,True,True,0.7448,0.7388,2,2,2,0.5146,0.2543,2,2,2,0.7250,1
+1071119,2080438,SAME,pair_decisions:winner_neighbor,b02,0.9139,0.4918,0.0712,0.90–0.93,sin concepto en algún lado,False,True,0.8840,0.9086,2,7,10,0.0353,0.0054,2,5,5,0.1429,1
+1071908,1206677,DIFFERENT,pair_decisions:winner_neighbor,b02,0.6001,0.8144,0.0000,< 0.78,"mismo dominio, otro tipo",False,True,0.6928,0.7876,0,0,1,-0.2802,-0.1875,57,67,67,0.0309,0
+1071908,1905556,DIFFERENT,pair_decisions:winner_neighbor,b02,,0.7364,0.0127,sin visual,sin concepto en algún lado,False,True,0.6928,0.7800,0,0,0,,,999,999,999,0.0000,0
+1072430,2158955,UNSURE,candidate_pairs:random,b01,0.8201,0.5540,,0.78–0.85,sin concepto en algún lado,False,False,0.9672,0.8901,48,4,59,-0.2171,-0.1471,69,56,69,0.0989,0
+1077909,1689215,DIFFERENT,candidate_pairs:gray,b03,0.8456,0.4687,0.0084,0.78–0.85,mismo concept_key,False,True,0.8768,0.8557,1,0,24,-0.0414,-0.0312,31,14,31,0.2727,0
+1083608,1868163,SAME,candidate_pairs:gray,b03,0.9012,0.7814,0.2052,0.90–0.93,sin concepto en algún lado,False,True,0.9573,0.9150,48,24,69,-0.0699,-0.0561,47,22,47,0.7818,3
+1087980,1276938,DIFFERENT,candidate_pairs:gray,b02,0.8098,0.5821,0.0021,0.78–0.85,"mismo dominio, otro tipo",False,True,0.8598,0.9377,2,33,64,-0.1780,-0.1279,48,105,105,0.0879,0
+1092719,2134185,DIFFERENT,candidate_pairs:gray,b02,0.8361,0.5175,0.0021,0.78–0.85,"mismo dominio, otro tipo",False,True,0.9290,0.8914,36,3,71,-0.1483,-0.0930,83,33,83,0.0879,0
+1096160,1999893,DIFFERENT,candidate_pairs:gray,b03,0.8882,0.8606,0.0712,0.85–0.90,sin concepto en algún lado,False,True,0.9620,0.9200,46,16,92,-0.1055,-0.0737,59,25,59,0.7069,1
+1102375,1951601,DIFFERENT,candidate_pairs:gray,b02,0.8019,0.7891,0.0099,0.78–0.85,"mismo dominio, otro tipo",False,True,0.8865,0.9092,3,7,31,-0.1920,-0.1073,68,118,118,0.1905,0
+1103809,1967583,DIFFERENT,candidate_pairs:gray,b03,0.8155,0.4411,0.0023,0.78–0.85,sin concepto en algún lado,False,True,0.9706,0.8493,91,1,101,-0.1891,-0.1552,125,47,125,0.4143,1
+1105450,1882293,UNSURE,candidate_pairs:gray,b03,0.9175,0.7146,0.0712,0.90–0.93,sin concepto en algún lado,False,True,0.9523,0.9598,68,89,126,-0.0772,-0.0423,50,74,74,0.4348,2
+1110825,1804301,SAME,pair_decisions:winner_neighbor,b02,,0.7710,0.0185,sin visual,dominio distinto,False,True,0.6904,0.7800,0,0,0,,,999,999,999,0.0000,0
+1122005,2011980,DIFFERENT,candidate_pairs:gray,b03,0.9082,0.7395,0.2052,0.90–0.93,sin concepto en algún lado,False,True,0.9726,0.9210,113,32,146,-0.0772,-0.0644,108,15,108,0.3200,1
+1122837,2028826,DIFFERENT,candidate_pairs:random,b01,0.8216,0.5827,0.0039,0.78–0.85,sin concepto en algún lado,False,True,0.9283,0.8542,10,0,53,-0.1394,-0.1067,72,23,72,0.1512,0
+1123603,1283074,DIFFERENT,candidate_pairs:random,b01,,0.4540,,sin visual,sin concepto en algún lado,False,False,0.8108,0.7800,0,0,0,,,999,999,999,0.0000,0
+1136384,1961258,DIFFERENT,pair_decisions:winner_neighbor,b03,,0.7452,0.0127,sin visual,sin concepto en algún lado,False,True,0.6999,0.7800,0,0,1,,,999,999,999,0.0000,0
+1136384,1961264,DIFFERENT,pair_decisions:winner_neighbor,b03,,0.7544,0.0127,sin visual,sin concepto en algún lado,False,True,0.6999,0.7800,0,0,1,,,999,999,999,0.0000,0
+1139068,1139247,DIFFERENT,pair_decisions:winner_neighbor,b02,0.8060,0.7277,0.0297,0.78–0.85,"mismo dominio y tipo, otra clave",False,True,0.9163,0.7520,7,0,9,-0.0564,-0.1104,12,1,12,0.3243,1
+1139129,2129548,DIFFERENT,candidate_pairs:gray,b01,0.8403,0.5851,,0.78–0.85,"mismo dominio, otro tipo",False,False,0.9835,0.9671,93,78,103,-0.2699,-0.1431,105,98,105,0.0000,2
+1142841,1604351,DIFFERENT,candidate_pairs:gray,b02,0.8661,0.5235,0.0099,0.85–0.90,"mismo dominio, otro tipo",False,True,0.9568,0.9528,20,39,79,-0.1774,-0.0907,25,69,69,0.2073,1
+1144351,1894395,DIFFERENT,candidate_pairs:gray,b01,0.8027,0.5507,,0.78–0.85,dominio distinto,False,False,0.9442,0.9673,24,43,59,-0.3062,-0.1646,79,60,79,0.0000,1
+1157643,2071882,DIFFERENT,candidate_pairs:gray,b02,0.8091,0.7064,0.0329,0.78–0.85,"mismo dominio, otro tipo",False,True,0.9042,0.9254,7,31,95,-0.2113,-0.1163,108,157,157,0.0309,0
+1158053,1934977,DIFFERENT,candidate_pairs:gray,b01,0.8270,0.7578,0.0297,0.78–0.85,sin concepto en algún lado,False,True,0.8534,0.9058,0,4,41,-0.1051,-0.0788,14,52,52,0.0761,1
+1163562,1183017,SAME,clusters_v2:intra,b01,1.0000,0.9012,0.9081,≥ 0.953,mismo concept_key,False,True,0.7466,0.7082,1,1,1,0.5452,0.2534,1,1,1,0.1395,1
+1166334,1936669,SAME,candidate_pairs:gray,b03,0.8765,0.8316,0.0640,0.85–0.90,sin concepto en algún lado,False,True,0.9499,0.9384,38,15,54,-0.1354,-0.0734,44,31,44,0.8148,2
+1171841,1332389,DIFFERENT,pair_decisions:winner_neighbor,b02,0.7236,0.8314,0.0297,< 0.78,dominio distinto,False,True,0.7073,0.7179,1,0,1,0.0219,0.0056,3,4,4,0.4203,0
+1186674,2121229,SAME,pair_decisions:winner_neighbor,b03,0.7891,0.9609,0.0712,0.78–0.85,sin concepto en algún lado,True,True,0.7623,0.8669,2,2,5,-0.0509,-0.0777,4,26,26,0.2727,2
+1186674,2176527,SAME,pair_decisions:winner_neighbor,b03,0.7334,0.9167,0.0428,< 0.78,sin concepto en algún lado,True,True,0.7623,0.8415,2,2,3,-0.1371,-0.1081,6,22,22,0.4203,2
+1191173,2082039,SAME,candidate_pairs:gray,b03,0.8713,0.6202,0.0321,0.85–0.90,sin concepto en algún lado,False,True,0.9616,0.9364,64,7,93,-0.1554,-0.0903,79,21,79,0.5714,1
+1212053,1706270,DIFFERENT,pair_decisions:winner_neighbor,b03,0.7872,0.5641,0.0083,0.78–0.85,sin concepto en algún lado,False,True,0.7140,0.6539,0,0,1,0.2064,0.0732,3,2,3,0.0370,1
+1217167,1625449,DIFFERENT,pair_decisions:winner_neighbor,b01,0.8095,0.6075,0.0084,0.78–0.85,dominio distinto,False,True,0.8797,0.8012,0,0,22,-0.0620,-0.0702,71,4,71,0.1379,0
+1226717,1649699,DIFFERENT,candidate_pairs:random,b01,0.7539,0.7480,0.0297,< 0.78,mismo concept_key,False,True,0.9150,0.8632,9,2,22,-0.2705,-0.1611,63,77,77,0.0753,0
+1234577,1942718,DIFFERENT,candidate_pairs:gray,b03,0.8366,0.5893,0.0099,0.78–0.85,sin concepto en algún lado,False,True,0.9654,0.8749,24,2,38,-0.1671,-0.1288,45,23,45,0.5077,0
+1236299,1984415,DIFFERENT,pair_decisions:winner_neighbor,b03,,0.8004,0.0170,sin visual,sin concepto en algún lado,False,True,0.5059,0.7800,0,0,0,,,999,999,999,0.0000,0
+1237298,1828740,DIFFERENT,pair_decisions:winner_neighbor,b02,0.8479,0.3362,0.0056,0.78–0.85,sin concepto en algún lado,False,True,0.8475,0.8332,0,0,2,0.0152,0.0005,3,2,3,0.2099,0
+1238683,1991200,DIFFERENT,pair_decisions:winner_neighbor,b02,,0.6706,0.0072,sin visual,sin concepto en algún lado,False,True,0.4835,0.7800,0,0,0,,,999,999,999,0.0000,0
+1240723,2207970,DIFFERENT,candidate_pairs:gray,b03,0.8744,,0.0114,0.85–0.90,sin concepto en algún lado,False,True,0.9180,0.9434,17,40,65,-0.1126,-0.0690,40,57,57,0.0102,3
+1241233,1706270,DIFFERENT,pair_decisions:winner_neighbor,b03,0.8098,0.3881,0.0066,0.78–0.85,sin concepto en algún lado,False,True,0.6655,0.6539,0,0,0,0.3002,0.1443,2,1,2,0.0103,0
+1241233,2161516,DIFFERENT,pair_decisions:winner_neighbor,b03,0.8020,0.4420,0.0066,0.78–0.85,sin concepto en algún lado,False,True,0.6655,0.6303,0,0,0,0.3083,0.1365,4,2,4,0.0103,0
+1247757,1274928,DIFFERENT,candidate_pairs:gray,b02,0.8322,0.7290,,0.78–0.85,dominio distinto,False,False,0.9514,0.9484,44,34,75,-0.2355,-0.1193,91,56,91,0.0204,0
+1292857,1737772,DIFFERENT,candidate_pairs:gray,b02,0.8240,0.6173,,0.78–0.85,"mismo dominio, otro tipo",False,False,0.9418,0.9202,78,23,98,-0.2140,-0.1178,103,112,112,0.0000,1
+1292857,1948424,UNSURE,candidate_pairs:gray,b02,0.9011,0.5316,0.0297,0.90–0.93,sin concepto en algún lado,False,True,0.9418,0.9078,78,24,98,-0.0474,-0.0407,78,16,78,0.2375,1
+1315312,2125749,DIFFERENT,candidate_pairs:gray,b03,0.8117,0.4075,0.0023,0.78–0.85,sin concepto en algún lado,False,True,0.8615,0.8457,0,0,9,-0.0839,-0.0499,58,27,58,0.2692,0
+1317102,1992300,DIFFERENT,pair_decisions:winner_neighbor,b02,0.7900,0.5932,0.0084,0.78–0.85,sin concepto en algún lado,False,True,0.8086,0.8601,0,2,4,-0.0887,-0.0701,12,40,40,0.0316,0
+1331791,2106399,DIFFERENT,candidate_pairs:gray,b02,0.8104,0.5705,0.0083,0.78–0.85,sin concepto en algún lado,False,True,0.8285,0.8472,0,0,3,-0.0548,-0.0367,12,29,29,0.1951,0
+1332858,1829265,DIFFERENT,candidate_pairs:gray,b01,0.8850,0.6718,0.0712,0.85–0.90,sin concepto en algún lado,False,True,0.9557,0.9118,37,9,105,-0.0974,-0.0707,53,24,53,0.3378,2
+1336409,2086734,DIFFERENT,candidate_pairs:random,b01,0.4278,0.3466,,< 0.78,dominio distinto,False,False,0.6171,0.9369,0,8,8,-0.6984,-0.5091,99,55,99,0.0101,0
+1337801,1723383,DIFFERENT,candidate_pairs:gray,b01,0.8496,0.6753,,0.78–0.85,"mismo dominio, otro tipo",False,False,0.9114,0.9073,26,16,56,-0.1194,-0.0618,56,57,57,0.6667,0
+1340202,1657825,DIFFERENT,candidate_pairs:gray,b02,0.8573,0.7048,,0.85–0.90,"mismo dominio y tipo, otra clave",False,False,0.9247,0.9506,18,35,59,-0.1607,-0.0933,58,57,58,0.4493,4
+1340926,2162481,DIFFERENT,candidate_pairs:gray,b03,0.8458,0.3147,0.0066,0.78–0.85,sin concepto en algún lado,False,True,0.8854,0.8983,3,2,13,-0.0922,-0.0525,17,15,17,0.3243,0
+1344076,2050616,DIFFERENT,candidate_pairs:gray,b02,0.8148,0.3936,0.0083,0.78–0.85,sin concepto en algún lado,False,True,0.8263,0.9080,0,5,77,-0.1047,-0.0932,14,185,185,0.1647,4
+1344549,1899638,DIFFERENT,candidate_pairs:gray,b02,0.8126,0.5525,0.0015,0.78–0.85,sin concepto en algún lado,False,True,0.9034,0.8777,3,4,31,-0.1560,-0.0909,69,34,69,0.0000,0
+1345713,1821800,DIFFERENT,pair_decisions:winner_neighbor,b01,0.8366,0.5497,0.0099,0.78–0.85,sin concepto en algún lado,False,True,0.8321,0.8097,1,0,2,0.0315,0.0046,3,1,3,0.0538,0
+1360818,1972210,DIFFERENT,candidate_pairs:gray,b03,0.8627,0.4924,0.0297,0.85–0.90,sin concepto en algún lado,False,True,0.8785,0.9004,0,2,46,-0.0535,-0.0377,12,33,33,0.5077,1
+1363131,1496522,DIFFERENT,pair_decisions:winner_neighbor,b01,0.8323,0.6141,0.0099,0.78–0.85,"mismo dominio, otro tipo",False,True,0.8522,0.9347,0,16,23,-0.1223,-0.1024,13,29,29,0.3067,0
+1363131,1908915,DIFFERENT,pair_decisions:winner_neighbor,b01,0.8524,0.5173,0.0084,0.85–0.90,sin concepto en algún lado,False,True,0.8522,0.9703,0,18,29,-0.1176,-0.1178,5,28,28,0.3243,1
+1366774,1999890,DIFFERENT,pair_decisions:winner_neighbor,b02,,0.7017,0.0010,sin visual,sin concepto en algún lado,False,True,0.8036,0.7800,0,0,0,,,999,999,999,0.0000,0
+1367103,1944073,DIFFERENT,candidate_pairs:gray,b02,0.8120,0.6316,,0.78–0.85,sin concepto en algún lado,False,False,0.8833,0.8848,1,0,63,-0.1442,-0.0728,54,145,145,0.1765,23
+1372197,1856829,DIFFERENT,pair_decisions:winner_neighbor,b02,0.8530,0.6055,0.0099,0.85–0.90,sin concepto en algún lado,False,True,0.9063,0.8523,6,0,14,-0.0526,-0.0533,14,5,14,0.2727,3
+1373811,1716579,DIFFERENT,pair_decisions:winner_neighbor,b02,0.7948,0.5960,0.0066,0.78–0.85,dominio distinto,False,True,0.8102,0.9083,0,6,12,-0.1288,-0.1135,11,53,53,0.1250,0
+1373811,1859113,DIFFERENT,pair_decisions:winner_neighbor,b02,0.8133,0.4437,0.0039,0.78–0.85,sin concepto en algún lado,False,True,0.8102,0.8249,0,0,1,-0.0083,-0.0115,3,8,8,0.1011,0
+1373811,2161850,DIFFERENT,pair_decisions:winner_neighbor,b02,0.8259,0.6722,0.0099,0.78–0.85,sin concepto en algún lado,False,True,0.8102,0.8994,0,4,10,-0.0578,-0.0735,1,40,40,0.1136,0
+1379522,1723875,DIFFERENT,candidate_pairs:gray,b01,0.8177,0.5263,,0.78–0.85,"mismo dominio, otro tipo",False,False,0.9438,0.9427,60,59,84,-0.2511,-0.1261,100,89,100,0.0000,0
+1383194,2219192,VARIANT,candidate_pairs:gray,b03,0.9245,0.3226,0.0712,0.90–0.93,sin concepto en algún lado,False,True,0.9614,0.9515,62,26,94,-0.0638,-0.0369,43,9,43,0.7500,4
+1385736,1888454,DIFFERENT,candidate_pairs:gray,b03,0.8042,,0.0066,0.78–0.85,sin concepto en algún lado,False,True,0.8791,0.9539,3,59,86,-0.2248,-0.1498,33,116,116,0.4348,2
+1388887,1653232,DIFFERENT,candidate_pairs:random,b01,0.5365,0.4305,0.0000,< 0.78,"mismo dominio, otro tipo",False,True,0.5444,0.5631,0,0,0,-0.0344,-0.0266,9,3,9,0.0133,0
+1389310,1902094,DIFFERENT,pair_decisions:winner_neighbor,b03,0.7943,0.6070,0.0084,0.78–0.85,sin concepto en algún lado,False,True,0.7231,0.7326,0,0,0,0.1328,0.0617,3,3,3,0.0103,0
+1389328,1902094,DIFFERENT,pair_decisions:winner_neighbor,b03,0.7873,0.5976,0.0066,0.78–0.85,sin concepto en algún lado,False,True,0.6531,0.7326,0,0,0,0.1889,0.0547,2,4,4,0.0000,0
+1389713,2151388,DIFFERENT,pair_decisions:winner_neighbor,b03,0.7931,0.4251,0.0066,0.78–0.85,sin concepto en algún lado,False,True,0.8570,0.6793,0,0,7,0.0500,-0.0639,25,1,25,0.0103,0
+1400907,1878577,UNSURE,pair_decisions:winner_neighbor,b02,0.8534,0.3448,0.0099,0.85–0.90,sin concepto en algún lado,False,True,0.8198,0.8197,0,1,2,0.0674,0.0336,2,2,2,0.0769,1
+1404112,1940187,DIFFERENT,candidate_pairs:gray,b02,0.9046,0.5248,0.0640,0.90–0.93,sin concepto en algún lado,False,True,0.9526,0.9315,23,19,64,-0.0749,-0.0480,18,18,18,0.6610,2
+1404246,1714268,DIFFERENT,candidate_pairs:gray,b02,0.8919,0.7283,0.0084,0.85–0.90,mismo concept_key,False,True,0.9258,0.9391,17,33,105,-0.0811,-0.0473,24,49,49,0.1667,1
+1408382,1670906,DIFFERENT,pair_decisions:winner_neighbor,b01,,0.7081,0.0127,sin visual,"mismo dominio y tipo, otra clave",False,True,0.7546,0.7800,0,0,0,,,999,999,999,0.0000,0
+1410374,2139204,DIFFERENT,pair_decisions:winner_neighbor,b01,0.8697,0.5854,0.0297,0.85–0.90,sin concepto en algún lado,False,True,0.8596,0.8361,0,0,5,0.0437,0.0101,5,1,5,0.2564,1
+1412301,2129917,DIFFERENT,candidate_pairs:gray,b02,0.8118,0.4664,,0.78–0.85,"mismo dominio, otro tipo",False,False,0.9326,0.9655,10,78,94,-0.2746,-0.1537,60,108,108,0.0204,0
+1412326,1970256,DIFFERENT,pair_decisions:winner_neighbor,b01,0.4985,0.7997,0.0000,< 0.78,sin concepto en algún lado,False,True,0.8151,0.6738,0,0,0,-0.4919,-0.3166,202,83,202,0.1494,0
+1415567,1571946,DIFFERENT,candidate_pairs:gray,b02,0.8044,0.6592,0.0023,0.78–0.85,dominio distinto,False,True,0.9280,0.9418,44,10,106,-0.2609,-0.1373,132,78,132,0.0526,0
+1424412,2085181,DIFFERENT,candidate_pairs:gray,b02,0.8338,0.4375,,0.78–0.85,sin concepto en algún lado,False,False,0.9697,0.8894,28,0,89,-0.1913,-0.1358,101,95,101,0.0000,3
+1424635,2161907,DIFFERENT,candidate_pairs:gray,b02,0.8099,0.6802,,0.78–0.85,sin concepto en algún lado,False,False,0.9462,0.9250,42,33,109,-0.2515,-0.1364,166,79,166,0.0000,0
+1431775,1706704,SAME,clusters_v2:intra,b02,0.7874,0.9170,0.1185,0.78–0.85,mismo concept_key,False,True,0.8084,0.6272,0,0,1,0.1393,-0.0209,18,2,18,0.1951,0
+1457080,1761330,DIFFERENT,pair_decisions:winner_neighbor,b02,0.8421,0.4484,0.0099,0.78–0.85,"mismo dominio, otro tipo",False,True,0.6096,0.7062,0,1,1,0.3684,0.1359,1,2,2,0.0000,0
+1461351,2164163,DIFFERENT,candidate_pairs:gray,b01,0.8480,0.4150,0.0099,0.78–0.85,sin concepto en algún lado,False,True,0.8703,0.8528,0,0,19,-0.0272,-0.0223,23,8,23,0.3067,0
+1462064,1650570,DIFFERENT,pair_decisions:winner_neighbor,b01,0.8552,0.5655,0.0084,0.85–0.90,"mismo dominio, otro tipo",False,True,0.8693,0.8195,3,0,7,0.0217,-0.0140,6,1,6,0.2405,1
+1472974,2230160,DIFFERENT,candidate_pairs:gray,b03,0.9094,0.5422,0.0428,0.90–0.93,sin concepto en algún lado,False,True,0.9365,0.9607,55,54,94,-0.0784,-0.0513,41,51,51,0.3750,3
+1473965,1685988,DIFFERENT,candidate_pairs:gray,b03,0.9193,0.7172,0.2052,0.90–0.93,sin concepto en algún lado,False,True,0.9197,0.9289,9,15,55,-0.0101,-0.0097,4,7,7,0.8491,2
+1474479,1681930,DIFFERENT,candidate_pairs:gray,b01,0.9330,0.6675,0.0712,0.93–0.953,dominio distinto,False,True,0.9680,0.9511,105,73,132,-0.0531,-0.0350,52,17,52,0.4143,2
+1475505,1591034,DIFFERENT,candidate_pairs:gray,b03,0.8066,0.6784,0.0023,0.78–0.85,"mismo dominio y tipo, otra clave",False,True,0.9473,0.9313,26,11,48,-0.2655,-0.1408,95,69,95,0.0101,2
+1475812,2160890,DIFFERENT,candidate_pairs:random,b01,0.6805,0.6408,,< 0.78,sin concepto en algún lado,False,False,0.9589,0.8604,84,0,128,-0.4583,-0.2784,211,53,211,0.0000,2
+1476273,2107032,DIFFERENT,candidate_pairs:gray,b02,0.8708,0.4831,,0.85–0.90,sin concepto en algún lado,False,False,0.9616,0.9202,70,7,109,-0.1401,-0.0907,94,55,94,0.1111,1
+1476823,2137177,DIFFERENT,pair_decisions:winner_neighbor,b01,0.8622,0.3741,0.0099,0.85–0.90,sin concepto en algún lado,False,True,0.8587,0.8686,0,1,10,-0.0029,-0.0064,4,6,6,0.2250,6
+1478356,1938032,DIFFERENT,candidate_pairs:gray,b03,0.9048,,0.0428,0.90–0.93,sin concepto en algún lado,False,True,0.9582,0.9130,38,11,55,-0.0617,-0.0534,36,8,36,0.6333,2
+1480454,1674353,DIFFERENT,pair_decisions:winner_neighbor,b02,0.8222,0.6202,0.0099,0.78–0.85,"mismo dominio, otro tipo",False,True,0.8081,0.8462,0,0,1,-0.0098,-0.0240,2,17,17,0.0423,0
+1482062,1902472,DIFFERENT,pair_decisions:winner_neighbor,b03,0.7859,0.4797,0.0066,0.78–0.85,sin concepto en algún lado,False,True,0.6385,0.8491,0,0,4,0.0842,-0.0633,1,17,17,0.0316,0
+1492553,1898877,SAME,candidate_pairs:gray,b03,0.8694,0.8607,0.1742,0.85–0.90,sin concepto en algún lado,False,True,0.8850,0.9473,3,26,56,-0.0936,-0.0779,12,44,44,0.6333,2
+1500659,1620392,SAME,pair_decisions:winner_neighbor,b01,0.8040,0.6772,0.0099,0.78–0.85,mismo concept_key,False,True,0.8564,0.8799,0,2,6,-0.1282,-0.0758,11,12,12,0.4146,0
+1502279,1814488,DIFFERENT,pair_decisions:winner_neighbor,b02,0.8984,0.5857,0.0297,0.85–0.90,"mismo dominio, otro tipo",False,True,0.8436,0.8400,0,1,3,0.1133,0.0548,1,2,2,0.3243,2
+1517715,2018355,UNSURE,candidate_pairs:random,b01,0.3769,0.6641,0.0000,< 0.78,sin concepto en algún lado,False,True,0.6958,0.7018,0,0,1,-0.6437,-0.3249,77,79,79,0.0000,0
+1518618,2104698,DIFFERENT,candidate_pairs:gray,b02,0.9254,0.4798,0.0712,0.90–0.93,sin concepto en algún lado,False,True,0.9481,0.9341,68,45,135,-0.0314,-0.0227,21,8,21,0.3803,13
+1525271,1899012,DIFFERENT,candidate_pairs:gray,b03,0.8107,0.6406,0.0066,0.78–0.85,sin concepto en algún lado,False,True,0.9274,0.8981,11,3,15,-0.2042,-0.1168,19,23,23,0.2727,0
+1541788,1610963,DIFFERENT,candidate_pairs:gray,b02,0.8314,0.7634,0.0084,0.78–0.85,"mismo dominio y tipo, otra clave",False,True,0.9022,0.9279,6,13,33,-0.1673,-0.0965,42,34,42,0.2727,0
+1546381,1591555,SAME,candidate_pairs:gray,b02,0.9291,0.5881,0.9081,0.90–0.93,"mismo dominio y tipo, otra clave",False,True,0.9151,0.9522,8,25,35,-0.0091,-0.0231,2,14,14,0.5806,2
+1548770,1815253,DIFFERENT,candidate_pairs:gray,b01,0.8141,0.5606,0.0023,0.78–0.85,dominio distinto,False,True,0.8842,0.8164,3,0,7,-0.0723,-0.0701,14,6,14,0.2250,0
+1552974,2120868,DIFFERENT,candidate_pairs:gray,b01,0.8937,0.6943,0.1505,0.85–0.90,"mismo dominio, otro tipo",False,True,0.8948,0.9713,2,52,74,-0.0785,-0.0775,5,55,55,0.4348,1
+1556547,2052278,UNSURE,pair_decisions:winner_neighbor,b02,0.8088,0.6284,0.0118,0.78–0.85,sin concepto en algún lado,False,True,0.7974,0.8120,0,0,0,0.0081,-0.0032,2,6,6,0.1807,0
+1565538,2091396,DIFFERENT,pair_decisions:winner_neighbor,b01,0.8291,0.6322,0.0114,0.78–0.85,sin concepto en algún lado,False,True,0.5823,0.6894,0,0,0,0.3864,0.1397,1,1,1,0.0000,0
+1572690,2161246,DIFFERENT,candidate_pairs:gray,b01,0.8215,0.3992,,0.78–0.85,sin concepto en algún lado,False,False,0.9788,0.9678,63,27,99,-0.3035,-0.1572,114,92,114,0.0000,2
+1572808,1975941,DIFFERENT,candidate_pairs:gray,b02,0.8073,0.6503,,0.78–0.85,sin concepto en algún lado,False,False,0.9628,0.8638,120,0,149,-0.2120,-0.1555,179,57,179,0.0753,2
+1573623,1997745,DIFFERENT,candidate_pairs:random,b01,,0.5178,,sin visual,sin concepto en algún lado,False,False,0.9078,0.7800,7,0,10,,,999,999,999,0.0000,0
+1574351,1936485,DIFFERENT,pair_decisions:winner_neighbor,b02,0.8235,0.7821,0.0168,0.78–0.85,sin concepto en algún lado,True,True,0.7627,0.7886,0,1,1,0.0957,0.0349,1,2,2,0.3243,1
+1574351,1958030,DIFFERENT,pair_decisions:winner_neighbor,b02,0.8212,0.7206,0.0297,0.78–0.85,sin concepto en algún lado,True,True,0.7627,0.7786,0,1,1,0.1010,0.0426,2,2,2,0.3425,0
+1577458,1614171,DIFFERENT,candidate_pairs:gray,b01,0.8019,0.4238,,0.78–0.85,"mismo dominio, otro tipo",False,False,0.8368,0.9072,0,7,60,-0.1401,-0.1053,55,97,97,0.0204,48
+1582238,1942434,DIFFERENT,candidate_pairs:gray,b02,0.8055,0.4907,0.0056,0.78–0.85,sin concepto en algún lado,False,True,0.8229,0.7006,0,0,0,0.0875,-0.0174,15,1,15,0.0000,0
+1582748,2117694,DIFFERENT,candidate_pairs:gray,b02,0.8192,0.3625,,0.78–0.85,sin concepto en algún lado,True,False,0.9184,0.8918,11,2,55,-0.1717,-0.0992,57,77,77,0.0870,1
+1583360,2057318,SAME,pair_decisions:winner_neighbor,b02,0.8252,0.5955,0.0114,0.78–0.85,sin concepto en algún lado,False,True,0.7660,0.7705,0,0,0,0.1138,0.0547,3,2,3,0.1154,0
+1588203,1743774,DIFFERENT,candidate_pairs:gray,b03,0.8426,0.7679,0.0168,0.78–0.85,sin concepto en algún lado,False,True,0.8761,0.9470,0,29,50,-0.1379,-0.1044,24,54,54,0.3378,12
+1589077,1713720,DIFFERENT,candidate_pairs:gray,b02,0.8138,0.5203,,0.78–0.85,mismo concept_key,False,False,0.9361,0.9301,19,26,77,-0.2386,-0.1223,86,124,124,0.0000,2
+1589256,2150765,SAME,pair_decisions:winner_neighbor,b02,0.8887,0.4858,0.0712,0.85–0.90,sin concepto en algún lado,False,True,0.8690,0.8709,3,0,7,0.0375,0.0178,4,5,5,0.1600,1
+1594335,2042196,DIFFERENT,pair_decisions:winner_neighbor,b01,0.8623,0.7149,0.0168,0.85–0.90,sin concepto en algún lado,False,True,0.7924,0.6669,0,0,1,0.2652,0.0699,1,1,1,0.0308,1
+1595523,2094444,DIFFERENT,candidate_pairs:random,b01,0.5532,0.6500,,< 0.78,sin concepto en algún lado,False,False,0.6340,0.9057,0,6,11,-0.4332,-0.3525,41,82,82,0.0204,0
+1596958,1843216,DIFFERENT,pair_decisions:winner_neighbor,b01,0.6237,0.7598,0.0005,< 0.78,sin concepto en algún lado,False,True,0.7839,0.7347,1,0,1,-0.2711,-0.1602,95,65,95,0.2821,0
+1596958,1843291,DIFFERENT,pair_decisions:winner_neighbor,b02,0.6226,0.7273,0.0005,< 0.78,sin concepto en algún lado,False,True,0.7839,0.6926,1,0,1,-0.2314,-0.1614,99,19,99,0.2857,0
+1596958,1843303,DIFFERENT,pair_decisions:winner_neighbor,b02,0.5724,0.7904,0.0000,< 0.78,sin concepto en algún lado,False,True,0.7839,0.6893,1,0,1,-0.3285,-0.2116,153,43,153,0.2857,0
+1596958,1850141,DIFFERENT,pair_decisions:winner_neighbor,b02,0.6288,0.7660,0.0005,< 0.78,sin concepto en algún lado,False,True,0.7839,0.7361,1,0,1,-0.2624,-0.1551,91,43,91,0.3378,0
+1608005,1969508,DIFFERENT,pair_decisions:winner_neighbor,b02,0.8007,0.5795,0.0099,0.78–0.85,sin concepto en algún lado,False,True,0.8082,0.8130,0,0,1,-0.0199,-0.0124,6,8,8,0.1011,0
+1608005,2074358,DIFFERENT,pair_decisions:winner_neighbor,b02,0.8114,0.5831,0.0084,0.78–0.85,sin concepto en algún lado,False,True,0.8082,0.8509,0,1,4,-0.0363,-0.0395,5,13,13,0.1136,1
+1616589,2031612,SAME,clusters_v2:intra,b01,,1.0000,0.0695,sin visual,mismo concept_key,False,True,0.7800,0.6674,0,3,3,,,999,999,999,0.0000,0
+1624516,2175217,DIFFERENT,candidate_pairs:gray,b03,0.8764,0.6332,0.0428,0.85–0.90,sin concepto en algún lado,True,True,0.9415,0.8958,12,2,39,-0.0846,-0.0652,25,12,25,0.1011,29
+1629422,1792197,DIFFERENT,candidate_pairs:gray,b03,0.8342,0.3615,0.0023,0.78–0.85,sin concepto en algún lado,False,True,0.8753,0.8370,1,0,15,-0.0440,-0.0411,23,6,23,0.0652,4
+1629538,1845832,DIFFERENT,candidate_pairs:random,b01,0.7142,0.7205,,< 0.78,sin concepto en algún lado,False,False,0.9524,0.9338,56,56,88,-0.4577,-0.2382,112,102,112,0.0000,0
+1629859,1907418,DIFFERENT,candidate_pairs:random,b01,0.8384,0.6623,0.0023,0.78–0.85,dominio distinto,False,True,0.8766,0.8682,0,0,21,-0.0680,-0.0382,38,39,39,0.3243,1
+1630288,2216836,SAME,candidate_pairs:gray,b03,0.8307,,0.0297,0.78–0.85,sin concepto en algún lado,False,True,0.9523,0.8526,36,1,58,-0.1434,-0.1215,71,14,71,0.7679,0
+1632093,2042072,DIFFERENT,pair_decisions:winner_neighbor,b02,0.8261,0.5373,0.0099,0.78–0.85,sin concepto en algún lado,False,True,0.8147,0.8712,0,0,13,-0.0337,-0.0451,2,24,24,0.2405,2
+1632681,1637908,DIFFERENT,pair_decisions:winner_neighbor,b03,0.8180,0.5709,0.0428,0.78–0.85,sin concepto en algún lado,True,True,0.6849,0.7280,0,1,1,0.2231,0.0900,1,2,2,0.0000,1
+1634365,1972859,DIFFERENT,candidate_pairs:gray,b03,0.8277,0.5778,0.0099,0.78–0.85,sin concepto en algún lado,False,True,0.8388,0.8577,0,0,7,-0.0411,-0.0300,6,19,19,0.1094,6
+1635947,2129472,SAME,candidate_pairs:gray,b03,0.8584,0.6437,0.0297,0.85–0.90,sin concepto en algún lado,False,True,0.8377,0.9341,0,16,44,-0.0549,-0.0756,1,37,37,0.6066,1
+1636753,2087315,DIFFERENT,candidate_pairs:random,b01,0.3978,0.6570,,< 0.78,sin concepto en algún lado,False,False,0.5446,0.9025,0,6,104,-0.6515,-0.5047,51,175,175,0.0309,0
+1638173,2136393,DIFFERENT,candidate_pairs:gray,b02,0.8510,0.5076,0.0168,0.85–0.90,"mismo dominio, otro tipo",False,True,0.8248,0.9333,0,14,38,-0.0561,-0.0823,1,38,38,0.2564,1
+1639848,2031809,DIFFERENT,candidate_pairs:gray,b02,0.8235,0.5935,0.0039,0.78–0.85,sin concepto en algún lado,False,True,0.8827,0.9423,3,31,62,-0.1780,-0.1188,17,91,91,0.1250,2
+1642779,2211723,SAME,candidate_pairs:gray,b03,0.9088,0.6463,0.1742,0.90–0.93,sin concepto en algún lado,False,True,0.9130,0.9218,7,14,46,-0.0171,-0.0129,7,13,13,0.6610,1
+1646075,2084883,DIFFERENT,candidate_pairs:gray,b01,0.8533,0.5986,,0.85–0.90,sin concepto en algún lado,False,False,0.9623,0.9213,83,23,119,-0.1771,-0.1090,117,68,117,0.1111,0
+1646111,1938913,DIFFERENT,candidate_pairs:gray,b02,0.8770,0.5008,0.0428,0.85–0.90,"mismo dominio, otro tipo",False,True,0.8878,0.8986,2,5,43,-0.0324,-0.0216,6,19,19,0.3243,3
+1646116,1974051,DIFFERENT,candidate_pairs:random,b01,,0.3675,,sin visual,sin concepto en algún lado,False,False,0.9481,0.7800,35,0,75,,,999,999,999,0.0000,0
+1648336,2092816,DIFFERENT,candidate_pairs:gray,b02,0.8008,0.3917,,0.78–0.85,sin concepto en algún lado,False,False,0.8984,0.9106,3,9,76,-0.2074,-0.1098,145,239,239,0.0000,0
+1649375,1740097,SAME,pair_decisions:winner_neighbor,b02,0.9126,0.6564,0.2052,0.90–0.93,"mismo dominio, otro tipo",False,True,0.6820,0.8341,2,3,3,0.3090,0.0785,2,1,2,0.0526,1
+1650613,1875200,UNSURE,clusters_v2:intra,b01,0.9937,0.3170,0.3101,≥ 0.953,sin concepto en algún lado,True,True,0.9956,0.8990,10,8,10,0.0929,-0.0019,4,2,4,0.0000,10
+1654362,2091406,SAME,candidate_pairs:gray,b02,0.8596,0.7497,0.1505,0.85–0.90,sin concepto en algún lado,False,True,0.9595,0.9359,27,51,85,-0.1761,-0.0998,74,75,75,0.0870,2
+1655833,2158123,DIFFERENT,candidate_pairs:random,b01,0.6338,0.8711,0.0005,< 0.78,dominio distinto,False,True,0.8479,0.9082,0,6,19,-0.4885,-0.2744,218,146,218,0.0000,0
+1663815,1751566,DIFFERENT,pair_decisions:winner_neighbor,b01,0.8358,0.6536,0.0297,0.78–0.85,dominio distinto,False,True,0.8139,0.8338,0,0,1,0.0239,0.0020,2,6,6,0.1011,0
+1664104,2018992,DIFFERENT,candidate_pairs:gray,b02,0.8392,0.6054,0.0297,0.78–0.85,sin concepto en algún lado,False,True,0.8669,0.8471,3,0,5,-0.0355,-0.0277,6,8,8,0.1266,1
+1664280,2141317,DIFFERENT,candidate_pairs:random,b01,0.5866,0.6571,0.0000,< 0.78,sin concepto en algún lado,False,True,0.9069,0.5537,4,0,12,-0.2874,-0.3203,115,2,115,0.0000,0
+1665074,1905836,SAME,clusters_v2:intra,b03,0.8641,1.0000,0.2052,0.85–0.90,sin concepto en algún lado,False,True,0.5199,0.5071,0,0,1,0.7012,0.3442,1,1,1,0.6610,1
+1669222,2071696,VARIANT,pair_decisions:winner_neighbor,b01,0.8940,0.5180,0.0428,0.85–0.90,sin concepto en algún lado,False,True,0.6069,0.7093,0,0,1,0.4717,0.1846,1,1,1,0.0139,1
+1670906,2078145,DIFFERENT,pair_decisions:winner_neighbor,b02,,0.7298,0.0127,sin visual,sin concepto en algún lado,False,True,0.7800,0.7943,0,0,2,,,999,999,999,0.0000,0
+1671998,2184603,DIFFERENT,pair_decisions:winner_neighbor,b03,,0.6528,0.0072,sin visual,sin concepto en algún lado,False,True,0.7800,0.7203,0,0,0,,,999,999,999,0.0000,0
+1675726,1879033,DIFFERENT,pair_decisions:winner_neighbor,b02,0.7907,0.7626,0.0023,0.78–0.85,sin concepto en algún lado,False,True,0.9733,0.8457,35,0,63,-0.2376,-0.1826,103,42,103,0.1000,0
+1679797,2208041,VARIANT,pair_decisions:winner_neighbor,b03,0.8563,0.4669,0.0168,0.85–0.90,sin concepto en algún lado,False,True,0.6953,0.7932,0,0,3,0.2242,0.0632,1,2,2,0.0135,1
+1681865,2101614,DIFFERENT,candidate_pairs:gray,b02,0.8233,0.5702,0.0084,0.78–0.85,sin concepto en algún lado,False,True,0.8418,0.8949,0,3,46,-0.0901,-0.0716,12,105,105,0.1379,2
+1682437,1932055,DIFFERENT,pair_decisions:winner_neighbor,b02,0.8893,0.4772,0.0297,0.85–0.90,sin concepto en algún lado,False,True,0.8443,0.8497,0,0,4,0.0845,0.0396,1,1,1,0.4627,1
+1683182,1894395,DIFFERENT,candidate_pairs:random,b01,0.7925,0.3976,,0.78–0.85,dominio distinto,False,False,0.9345,0.9673,24,43,71,-0.3168,-0.1748,117,60,117,0.0000,0
+1683435,1760283,DIFFERENT,candidate_pairs:random,b01,0.6020,0.5406,,< 0.78,dominio distinto,False,False,0.9115,0.8646,14,2,65,-0.5720,-0.3095,231,109,231,0.0000,0
+1684374,1944869,VARIANT,pair_decisions:winner_neighbor,b03,,0.8453,0.0127,sin visual,sin concepto en algún lado,True,True,0.7800,0.8738,0,4,6,,,999,999,999,0.0000,2
+1684374,1944966,VARIANT,pair_decisions:winner_neighbor,b03,,0.8453,0.0127,sin visual,sin concepto en algún lado,True,True,0.7800,0.9347,0,7,55,,,999,999,999,0.0000,15
+1684659,2027259,SAME,clusters_v2:intra,b01,0.8997,0.7582,0.9081,0.85–0.90,mismo concept_key,False,True,0.7434,0.7443,0,0,3,0.3117,0.1554,1,1,1,0.1264,1
+1684993,2130413,DIFFERENT,candidate_pairs:gray,b01,0.8170,0.5261,,0.78–0.85,sin concepto en algún lado,False,False,0.9167,0.9236,19,30,100,-0.2062,-0.1066,125,159,159,0.0000,19
+1685109,1686512,DIFFERENT,pair_decisions:winner_neighbor,b03,0.8162,0.5736,0.0056,0.78–0.85,"mismo dominio, otro tipo",True,True,0.8428,0.9585,1,42,63,-0.1687,-0.1422,20,77,77,0.2375,19
+1685109,1876926,DIFFERENT,pair_decisions:winner_neighbor,b03,0.8210,0.6160,0.0084,0.78–0.85,sin concepto en algún lado,True,True,0.8428,0.9547,1,41,95,-0.1555,-0.1337,13,110,110,0.3378,19
+1685109,1944869,VARIANT,pair_decisions:winner_neighbor,b03,0.8504,0.8453,0.0640,0.85–0.90,sin concepto en algún lado,True,True,0.8428,0.8738,1,4,6,-0.0158,-0.0234,2,6,6,0.3243,2
+1685109,1944966,VARIANT,pair_decisions:winner_neighbor,b03,0.8357,0.8453,0.0329,0.78–0.85,sin concepto en algún lado,True,True,0.8428,0.9347,1,7,55,-0.1060,-0.0989,5,69,69,0.5469,9
+1685109,2011424,VARIANT,pair_decisions:winner_neighbor,b03,0.8475,0.6600,0.0168,0.78–0.85,sin concepto en algún lado,True,True,0.8428,0.8033,1,0,2,0.0489,0.0047,3,2,3,0.1667,0
+1685109,2142658,SAME,pair_decisions:winner_neighbor,b03,0.7910,0.6710,0.0066,0.78–0.85,sin concepto en algún lado,True,True,0.8428,0.8305,1,0,3,-0.0913,-0.0518,52,36,52,0.3378,1
+1685311,1907923,DIFFERENT,pair_decisions:winner_neighbor,b02,0.7862,0.5895,0.0084,0.78–0.85,sin concepto en algún lado,False,True,0.7743,0.7564,0,0,0,0.0417,0.0119,3,3,3,0.2405,0
+1686286,1944073,DIFFERENT,candidate_pairs:gray,b01,0.8137,0.5588,,0.78–0.85,sin concepto en algún lado,False,False,0.8876,0.8848,2,0,63,-0.1449,-0.0739,55,142,142,0.1494,23
+1686800,1953236,SAME,candidate_pairs:gray,b01,0.8663,0.7712,0.1742,0.85–0.90,"mismo dominio y tipo, otra clave",False,True,0.8372,0.9223,0,6,12,-0.0269,-0.0560,1,10,10,0.1667,1
+1688954,1750036,DIFFERENT,candidate_pairs:gray,b02,0.8931,0.6404,0.0297,0.85–0.90,"mismo dominio, otro tipo",False,True,0.9103,0.9508,10,54,87,-0.0749,-0.0577,17,60,60,0.6230,1
+1689299,2023134,DIFFERENT,candidate_pairs:random,b01,0.5977,0.6647,0.0000,< 0.78,sin concepto en algún lado,False,True,0.8110,0.8307,0,0,2,-0.4463,-0.2330,58,50,58,0.0102,0
+1689511,1706211,SAME,clusters_v2:intra,b02,1.0000,1.0000,0.9081,≥ 0.953,mismo concept_key,True,True,0.7377,0.7244,2,2,2,0.5379,0.2623,1,1,1,0.7193,1
+1694134,1706626,SAME,clusters_v2:intra,b02,,1.0000,0.0982,sin visual,mismo concept_key,True,True,0.7800,0.7043,0,1,1,,,999,999,999,0.0000,0
+1694242,2257904,SAME,candidate_pairs:gray,b03,0.8715,0.7640,0.1185,0.85–0.90,sin concepto en algún lado,False,True,0.9799,0.8742,46,0,96,-0.1111,-0.1084,76,7,76,0.7679,3
+1694316,2184270,DIFFERENT,candidate_pairs:gray,b03,0.8996,0.4154,0.1185,0.85–0.90,sin concepto en algún lado,False,True,0.9546,0.9081,20,8,59,-0.0635,-0.0550,22,9,22,0.7818,2
+1694577,1930758,DIFFERENT,candidate_pairs:gray,b01,0.8485,0.3654,0.0023,0.78–0.85,sin concepto en algún lado,False,True,0.9080,0.8820,3,1,49,-0.0929,-0.0594,48,56,56,0.0000,46
+1695247,1729876,DIFFERENT,candidate_pairs:gray,b02,0.8198,0.4394,,0.78–0.85,"mismo dominio, otro tipo",False,False,0.9393,0.9535,51,41,94,-0.2532,-0.1337,104,94,104,0.0000,1
+1696304,2096369,DIFFERENT,candidate_pairs:gray,b02,0.8380,0.7620,0.0297,0.78–0.85,"mismo dominio, otro tipo",False,True,0.9730,0.8585,60,1,80,-0.1555,-0.1350,87,12,87,0.7069,1
+1710078,1878649,DIFFERENT,candidate_pairs:random,b01,0.5773,0.6876,,< 0.78,sin concepto en algún lado,False,False,0.9114,0.7629,6,0,22,-0.5197,-0.3341,146,54,146,0.0000,0
+1712502,1829026,DIFFERENT,candidate_pairs:gray,b01,0.9420,0.7241,0.3101,0.93–0.953,"mismo dominio, otro tipo",False,True,0.9345,0.9423,31,35,86,0.0073,-0.0002,2,5,5,0.6066,9
+1712529,1737149,SAME,candidate_pairs:gray,b02,0.8892,0.9042,0.0712,0.85–0.90,dominio distinto,False,True,0.9476,0.8779,13,1,15,-0.0471,-0.0584,14,2,14,0.3803,1
+1718033,1921122,DIFFERENT,pair_decisions:winner_neighbor,b02,,0.6689,0.0050,sin visual,sin concepto en algún lado,False,True,0.7852,0.7800,0,0,0,,,999,999,999,0.0000,0
+1719332,1832687,DIFFERENT,candidate_pairs:gray,b01,0.8169,0.3704,0.0015,0.78–0.85,sin concepto en algún lado,False,True,0.9622,0.9008,84,5,130,-0.2292,-0.1453,158,36,158,0.1250,8
+1720175,2113602,DIFFERENT,candidate_pairs:random,b01,0.8106,0.4566,,0.78–0.85,"mismo dominio, otro tipo",False,False,0.9413,0.9546,60,20,65,-0.2746,-0.1439,76,60,76,0.0417,0
+1720420,2164839,DIFFERENT,candidate_pairs:gray,b01,0.8953,0.8062,,0.85–0.90,"mismo dominio, otro tipo",False,False,0.9736,0.9414,92,76,147,-0.1243,-0.0783,98,83,98,0.0526,1
+1720493,2179285,SAME,clusters_v2:intra,b03,0.9452,0.9122,0.9081,0.93–0.953,sin concepto en algún lado,False,True,0.8607,0.9678,3,8,11,0.0618,-0.0226,1,8,8,0.5000,11
+1720895,2099895,DIFFERENT,candidate_pairs:gray,b02,0.8526,0.6865,0.0066,0.85–0.90,"mismo dominio, otro tipo",False,True,0.9709,0.8799,128,1,173,-0.1456,-0.1183,171,30,171,0.3200,2
+1722665,1884946,DIFFERENT,pair_decisions:winner_neighbor,b03,0.8232,0.9107,0.0640,0.78–0.85,sin concepto en algún lado,True,True,0.7872,0.8225,2,0,4,0.0367,0.0007,5,8,8,0.5077,1
+1722665,1904478,DIFFERENT,pair_decisions:winner_neighbor,b03,0.9166,0.5976,0.2052,0.90–0.93,sin concepto en algún lado,True,True,0.7872,0.8436,2,4,4,0.2024,0.0730,2,4,4,0.1011,3
+1723662,2075029,DIFFERENT,candidate_pairs:gray,b01,0.8067,0.4850,0.0015,0.78–0.85,sin concepto en algún lado,False,True,0.8825,0.8295,1,0,52,-0.0986,-0.0758,128,43,128,0.0645,2
+1723995,2117794,DIFFERENT,candidate_pairs:gray,b02,0.8524,0.4666,0.0099,0.85–0.90,sin concepto en algún lado,False,True,0.9105,0.8679,8,3,36,-0.0736,-0.0581,35,5,35,0.3611,1
+1724113,1841722,SAME,clusters_v2:intra,b03,0.9041,0.9084,0.3101,0.90–0.93,sin concepto en algún lado,False,True,0.8985,0.9718,6,20,26,-0.0621,-0.0677,2,19,19,0.5077,5
+1724113,1847264,SAME,clusters_v2:intra,b03,0.9041,0.9084,0.3101,0.90–0.93,sin concepto en algún lado,False,True,0.8985,0.9599,6,20,25,-0.0502,-0.0558,1,19,19,0.4848,6
+1725199,1966853,DIFFERENT,pair_decisions:winner_neighbor,b02,,0.8141,0.0142,sin visual,sin concepto en algún lado,False,True,0.7800,0.8187,0,1,1,,,999,999,999,0.0000,0
+1731902,1905012,DIFFERENT,candidate_pairs:gray,b01,0.8487,0.4484,0.0039,0.78–0.85,"mismo dominio, otro tipo",False,True,0.9209,0.8978,18,5,59,-0.1212,-0.0721,61,27,61,0.4559,0
+1733162,1761371,DIFFERENT,candidate_pairs:gray,b03,0.8522,0.4509,0.0084,0.85–0.90,sin concepto en algún lado,False,True,0.8672,0.9290,0,34,98,-0.0918,-0.0768,7,96,96,0.2073,8
+1735986,1873660,SAME,clusters_v2:intra,b02,0.8457,0.6663,0.0297,0.78–0.85,"mismo dominio y tipo, otra clave",False,True,0.8622,0.8931,1,4,6,-0.0638,-0.0474,6,7,7,0.4412,0
+1735988,1873660,VARIANT,clusters_v2:intra,b02,0.8431,0.6323,0.0297,0.78–0.85,"mismo dominio y tipo, otra clave",False,True,0.8601,0.8931,1,4,6,-0.0669,-0.0499,7,9,9,0.4627,0
+1738666,1931852,DIFFERENT,candidate_pairs:gray,b03,0.8593,0.5866,0.0297,0.85–0.90,sin concepto en algún lado,False,True,0.8811,0.8925,0,4,33,-0.0550,-0.0332,17,22,22,0.2895,2
+1738817,1738819,SAME,clusters_v2:intra,b01,,1.0000,0.0982,sin visual,mismo concept_key,True,True,0.4893,0.7800,0,0,0,,,999,999,999,0.0000,0
+1738817,2040957,SAME,clusters_v2:intra,b03,,1.0000,0.0982,sin visual,sin concepto en algún lado,False,True,0.4893,0.7800,0,0,0,,,999,999,999,0.0000,0
+1738819,2040957,SAME,clusters_v2:intra,b03,,1.0000,0.0982,sin visual,sin concepto en algún lado,False,True,0.7800,0.7800,0,0,0,,,999,999,999,0.0000,0
+1740720,1933073,DIFFERENT,candidate_pairs:gray,b03,0.8339,0.7241,0.0056,0.78–0.85,sin concepto en algún lado,False,True,0.8622,0.9260,0,21,105,-0.1203,-0.0921,28,116,116,0.2222,0
+1742226,1962202,VARIANT,candidate_pairs:gray,b01,0.8957,0.8826,0.3101,0.85–0.90,"mismo dominio, otro tipo",False,True,0.9582,0.8863,32,0,39,-0.0531,-0.0625,34,1,34,0.8846,1
+1742226,2006131,DIFFERENT,candidate_pairs:gray,b02,0.8089,0.5274,,0.78–0.85,sin concepto en algún lado,False,False,0.9582,0.9255,32,22,39,-0.2659,-0.1493,52,75,75,0.1111,2
+1747313,2030247,DIFFERENT,candidate_pairs:gray,b02,0.8172,0.4542,0.0015,0.78–0.85,sin concepto en algún lado,False,True,0.8663,0.8813,0,1,12,-0.1132,-0.0641,49,53,53,0.0879,2
+1747823,2150519,DIFFERENT,candidate_pairs:gray,b01,0.8118,0.6542,,0.78–0.85,sin concepto en algún lado,False,False,0.8886,0.9436,2,63,95,-0.2086,-0.1318,70,106,106,0.0000,19
+1749143,1884570,VARIANT,clusters_v2:intra,b01,0.8902,0.9136,0.2052,0.85–0.90,mismo concept_key,False,True,0.8501,0.8459,2,3,8,0.0845,0.0401,5,5,5,0.4000,2
+1749441,2011112,DIFFERENT,candidate_pairs:gray,b01,0.8006,0.6320,,0.78–0.85,sin concepto en algún lado,False,False,0.8954,0.8724,3,0,30,-0.1667,-0.0948,60,71,71,0.0526,12
+1752413,2151611,SAME,pair_decisions:winner_neighbor,b01,0.8157,0.6775,0.0297,0.78–0.85,sin concepto en algún lado,False,True,0.8286,0.6845,1,0,1,0.1184,-0.0129,6,2,6,0.1807,0
+1754110,2181938,UNSURE,candidate_pairs:gray,b03,0.8672,,0.0297,0.85–0.90,sin concepto en algún lado,False,True,0.9210,0.8671,15,1,63,-0.0537,-0.0538,49,2,49,0.7500,3
+1754804,2103145,DIFFERENT,candidate_pairs:gray,b03,0.8013,0.5420,0.0023,0.78–0.85,sin concepto en algún lado,False,True,0.9095,0.9236,5,6,63,-0.2306,-0.1223,47,108,108,0.0532,0
+1756689,1867296,DIFFERENT,candidate_pairs:gray,b02,0.8111,0.5977,,0.78–0.85,"mismo dominio, otro tipo",False,False,0.9240,0.9032,42,11,86,-0.2049,-0.1129,99,117,117,0.0000,2
+1759712,1767404,DIFFERENT,pair_decisions:winner_neighbor,b02,,0.6848,0.0010,sin visual,"mismo dominio, otro tipo",False,True,0.7800,0.6151,0,0,0,,,999,999,999,0.0000,0
+1760801,1761312,SAME,clusters_v2:intra,b02,0.8672,1.0000,0.9081,0.85–0.90,mismo concept_key,False,True,0.7773,0.8302,0,0,3,0.1269,0.0370,1,2,2,0.5417,2
+1763177,1899161,DIFFERENT,pair_decisions:winner_neighbor,b02,0.7893,0.6171,0.0084,0.78–0.85,"mismo dominio, otro tipo",False,True,0.7951,0.8838,0,2,11,-0.1003,-0.0944,6,31,31,0.1011,2
+1763241,1934221,DIFFERENT,candidate_pairs:gray,b02,0.8075,0.5833,0.0015,0.78–0.85,sin concepto en algún lado,False,True,0.9053,0.8368,8,0,42,-0.1271,-0.0978,52,34,52,0.0532,0
+1765343,2113983,DIFFERENT,candidate_pairs:random,b01,0.7036,0.6611,0.0021,< 0.78,sin concepto en algún lado,False,True,0.8410,0.7942,0,0,3,-0.2279,-0.1373,42,18,42,0.0208,0
+1772278,1905222,DIFFERENT,candidate_pairs:gray,b02,0.8339,0.8201,0.0297,0.78–0.85,sin concepto en algún lado,False,True,0.9261,0.8625,54,0,105,-0.1209,-0.0923,114,52,114,0.4085,0
+1772579,2139639,VARIANT,pair_decisions:winner_neighbor,b02,0.8609,0.4940,0.0297,0.85–0.90,sin concepto en algún lado,False,True,0.7557,0.8795,0,3,9,0.0866,-0.0186,1,7,7,0.0889,1
+1773011,2030487,DIFFERENT,candidate_pairs:gray,b03,0.8052,0.5304,0.0023,0.78–0.85,sin concepto en algún lado,False,True,0.9619,0.8628,24,1,54,-0.2143,-0.1567,73,38,73,0.4776,0
+1773429,1942772,SAME,candidate_pairs:gray,b03,0.9302,0.7454,0.2052,0.93–0.953,sin concepto en algún lado,False,True,0.9522,0.9385,52,10,65,-0.0304,-0.0221,10,6,10,0.4412,3
+1790399,1826176,DIFFERENT,candidate_pairs:random,b01,,0.5140,,sin visual,"mismo dominio y tipo, otra clave",False,False,0.8264,0.7800,0,0,0,,,999,999,999,0.0000,0
+1793912,2109366,DIFFERENT,candidate_pairs:gray,b02,0.8786,0.6958,0.0297,0.85–0.90,mismo concept_key,False,True,0.9035,0.9590,4,58,84,-0.1053,-0.0805,16,68,68,0.5469,1
+1804851,1978542,DIFFERENT,candidate_pairs:random,b01,,0.6912,0.0007,sin visual,sin concepto en algún lado,False,True,0.7800,0.9040,0,3,37,,,999,999,999,0.0000,2
+1805019,2105053,DIFFERENT,candidate_pairs:gray,b02,0.8774,0.5532,0.0297,0.85–0.90,"mismo dominio, otro tipo",False,True,0.9263,0.9289,13,7,38,-0.1005,-0.0516,19,11,19,0.5556,2
+1811963,2103201,DIFFERENT,candidate_pairs:gray,b02,0.8139,0.5073,0.0056,0.78–0.85,sin concepto en algún lado,False,True,0.9132,0.8579,6,1,51,-0.1433,-0.0993,95,13,95,0.0879,0
+1817174,2056021,DIFFERENT,candidate_pairs:gray,b02,0.8421,0.4569,,0.78–0.85,sin concepto en algún lado,False,False,0.9671,0.9042,33,4,114,-0.1872,-0.1251,125,54,125,0.0204,11
+1817317,2060936,DIFFERENT,candidate_pairs:gray,b01,0.8454,0.4562,0.0015,0.78–0.85,dominio distinto,False,True,0.9532,0.8876,130,1,180,-0.1500,-0.1078,183,47,183,0.0000,5
+1817317,2100343,DIFFERENT,candidate_pairs:gray,b02,0.8961,0.5828,,0.85–0.90,"mismo dominio, otro tipo",False,False,0.9532,0.9613,130,75,180,-0.1224,-0.0653,136,78,136,0.0000,5
+1818026,1820529,VARIANT,clusters_v2:intra,b02,,1.0000,0.0982,sin visual,mismo concept_key,False,True,0.7800,0.7800,0,0,0,,,999,999,999,0.0000,0
+1818062,1820529,VARIANT,clusters_v2:intra,b02,,1.0000,0.0982,sin visual,mismo concept_key,False,True,0.7800,0.7800,0,0,0,,,999,999,999,0.0000,0
+1818094,1820529,VARIANT,clusters_v2:intra,b02,,1.0000,0.0982,sin visual,mismo concept_key,False,True,0.7255,0.7800,0,0,0,,,999,999,999,0.0000,0
+1818126,1820529,VARIANT,clusters_v2:intra,b02,,0.9579,0.0982,sin visual,mismo concept_key,False,True,0.7021,0.7800,0,0,0,,,999,999,999,0.0000,0
+1818155,1820529,VARIANT,clusters_v2:intra,b02,,1.0000,0.0982,sin visual,mismo concept_key,False,True,0.7800,0.7800,0,0,0,,,999,999,999,0.0000,0
+1818237,2131140,DIFFERENT,pair_decisions:winner_neighbor,b01,0.8342,0.5660,0.0129,0.78–0.85,sin concepto en algún lado,False,True,0.8393,0.9531,0,14,24,-0.1239,-0.1188,6,33,33,0.3611,0
+1818378,1820529,VARIANT,clusters_v2:intra,b02,,1.0000,0.0982,sin visual,mismo concept_key,False,True,0.7311,0.7800,0,0,0,,,999,999,999,0.0000,0
+1819389,1820529,VARIANT,clusters_v2:intra,b02,,1.0000,0.0982,sin visual,mismo concept_key,False,True,0.6669,0.7800,0,0,0,,,999,999,999,0.0000,0
+1819428,1820529,VARIANT,clusters_v2:intra,b02,,0.9579,0.0982,sin visual,mismo concept_key,False,True,0.7123,0.7800,0,0,0,,,999,999,999,0.0000,0
+1819457,1820529,VARIANT,clusters_v2:intra,b02,,0.9579,0.0982,sin visual,mismo concept_key,False,True,0.7062,0.7800,0,0,0,,,999,999,999,0.0000,0
+1822591,2051003,DIFFERENT,candidate_pairs:gray,b02,0.8242,0.7831,0.0066,0.78–0.85,dominio distinto,False,True,0.9682,0.9550,66,49,102,-0.2748,-0.1440,110,103,110,0.0000,1
+1824286,1888964,DIFFERENT,candidate_pairs:gray,b02,0.8039,0.4556,,0.78–0.85,sin concepto en algún lado,False,False,0.8805,0.9313,0,78,164,-0.2040,-0.1274,58,216,216,0.0989,1
+1824581,1824808,VARIANT,clusters_v2:intra,b01,,1.0000,0.0817,sin visual,mismo concept_key,False,True,0.7800,0.7800,0,0,0,,,999,999,999,0.0000,0
+1824634,1824808,DIFFERENT,clusters_v2:intra,b01,,1.0000,0.0817,sin visual,mismo concept_key,False,True,0.7800,0.7800,0,0,0,,,999,999,999,0.0000,0
+1824740,1824808,DIFFERENT,clusters_v2:intra,b01,,1.0000,0.0982,sin visual,mismo concept_key,False,True,0.7868,0.7800,0,0,0,,,999,999,999,0.0000,0
+1824746,1824808,DIFFERENT,clusters_v2:intra,b01,,1.0000,0.0817,sin visual,mismo concept_key,False,True,0.8141,0.7800,0,0,0,,,999,999,999,0.0000,0
+1824909,1874850,DIFFERENT,candidate_pairs:gray,b01,0.8210,0.4371,,0.78–0.85,sin concepto en algún lado,False,False,0.9146,0.8923,9,4,26,-0.1648,-0.0936,51,63,63,0.1111,1
+1825452,2009666,DIFFERENT,pair_decisions:winner_neighbor,b03,,0.6854,0.0072,sin visual,sin concepto en algún lado,False,True,0.5393,0.7800,0,0,0,,,999,999,999,0.0000,0
+1825468,2009666,DIFFERENT,pair_decisions:winner_neighbor,b03,,0.6854,0.0050,sin visual,sin concepto en algún lado,False,True,0.5604,0.7800,0,0,0,,,999,999,999,0.0000,0
+1825472,2009666,DIFFERENT,pair_decisions:winner_neighbor,b02,,0.6912,0.0127,sin visual,sin concepto en algún lado,False,True,0.5636,0.7800,0,0,0,,,999,999,999,0.0000,0
+1825878,1829158,VARIANT,clusters_v2:intra,b01,0.8718,0.9438,0.1185,0.85–0.90,dominio distinto,True,True,0.8519,0.8725,0,3,7,0.0193,-0.0006,5,4,5,0.4769,3
+1827351,1941151,DIFFERENT,candidate_pairs:random,b01,0.5922,0.4621,0.0000,< 0.78,sin concepto en algún lado,False,True,0.8649,0.7281,0,0,8,-0.4086,-0.2727,91,17,91,0.0206,0
+1827411,1862389,SAME,candidate_pairs:gray,b03,0.9041,0.5918,0.2052,0.90–0.93,sin concepto en algún lado,False,True,0.8974,0.9320,3,13,38,-0.0211,-0.0279,3,13,13,0.5556,1
+1828308,2086555,SAME,candidate_pairs:gray,b02,0.8183,0.6896,0.0297,0.78–0.85,"mismo dominio, otro tipo",False,True,0.9304,0.8363,14,0,45,-0.1302,-0.1122,71,16,71,0.5968,0
+1828662,2163960,SAME,candidate_pairs:gray,b03,0.8831,0.8676,0.0297,0.85–0.90,sin concepto en algún lado,False,True,0.9127,0.9817,9,109,146,-0.1283,-0.0986,45,125,125,0.3562,24
+1829005,1876256,DIFFERENT,candidate_pairs:gray,b03,0.9215,0.6322,0.0428,0.90–0.93,sin concepto en algún lado,False,True,0.9495,0.9654,55,66,102,-0.0718,-0.0439,38,39,39,0.6897,5
+1830108,1848342,DIFFERENT,pair_decisions:winner_neighbor,b03,0.8137,0.7877,0.0428,0.78–0.85,sin concepto en algún lado,True,True,0.7059,0.7681,0,1,1,0.1534,0.0456,1,2,2,0.2099,1
+1832973,2116532,DIFFERENT,candidate_pairs:random,b01,0.6518,0.6612,,< 0.78,sin concepto en algún lado,False,False,0.8570,0.8807,0,0,27,-0.4340,-0.2288,26,111,111,0.0000,0
+1833544,1926286,DIFFERENT,pair_decisions:winner_neighbor,b03,0.8155,0.6547,0.0099,0.78–0.85,sin concepto en algún lado,False,True,0.8284,0.7236,0,0,1,0.0790,-0.0129,8,1,8,0.0769,0
+1834173,2025909,DIFFERENT,candidate_pairs:gray,b01,0.8324,0.3761,,0.78–0.85,sin concepto en algún lado,False,False,0.8918,0.8851,2,0,65,-0.1120,-0.0593,67,87,87,0.0101,64
+1834196,2162908,DIFFERENT,candidate_pairs:random,b01,0.4874,0.6248,0.0000,< 0.78,sin concepto en algún lado,False,True,0.6759,0.7738,1,0,2,-0.4748,-0.2863,29,62,62,0.1486,0
+1836167,2161348,DIFFERENT,pair_decisions:winner_neighbor,b02,0.7950,0.6408,0.0084,0.78–0.85,sin concepto en algún lado,False,True,0.7393,0.8232,0,1,5,0.0275,-0.0282,2,7,7,0.3243,0
+1836344,2096948,DIFFERENT,candidate_pairs:random,b01,0.8382,0.4090,,0.78–0.85,sin concepto en algún lado,False,False,0.8693,0.8757,0,0,49,-0.0685,-0.0375,55,61,61,0.0000,49
+1837688,1891177,DIFFERENT,pair_decisions:winner_neighbor,b01,0.7850,0.6383,0.0083,0.78–0.85,sin concepto en algún lado,False,True,0.8656,0.8737,2,2,8,-0.1693,-0.0887,15,54,54,0.0532,2
+1838560,2086091,DIFFERENT,candidate_pairs:random,b01,0.8092,0.5856,,0.78–0.85,sin concepto en algún lado,False,False,0.9499,0.9707,30,30,66,-0.3023,-0.1616,54,93,93,0.0101,0
+1840279,1945272,DIFFERENT,pair_decisions:winner_neighbor,b03,0.8633,0.5548,0.0297,0.85–0.90,sin concepto en algún lado,True,True,0.8192,0.7134,0,1,2,0.1940,0.0441,1,2,2,0.0769,1
+1840279,1945273,DIFFERENT,pair_decisions:winner_neighbor,b03,0.8629,0.5548,0.0297,0.85–0.90,sin concepto en algún lado,True,True,0.8192,0.7130,0,1,2,0.1936,0.0437,2,2,2,0.0769,1
+1842052,1852059,SAME,candidate_pairs:gray,b03,0.8875,0.7535,0.0640,0.85–0.90,sin concepto en algún lado,False,True,0.9688,0.9166,79,16,82,-0.1103,-0.0813,81,28,81,0.6500,1
+1843060,1962186,DIFFERENT,candidate_pairs:gray,b02,0.8719,0.4721,0.0099,0.85–0.90,sin concepto en algún lado,False,True,0.9110,0.8980,12,4,194,-0.0654,-0.0392,35,128,128,0.1786,91
+1843638,2000988,SAME,candidate_pairs:gray,b02,0.9485,0.6934,0.4498,0.93–0.953,sin concepto en algún lado,False,True,0.9391,0.9308,19,16,49,0.0270,0.0094,3,2,3,0.7500,1
+1845040,2105916,DIFFERENT,pair_decisions:winner_neighbor,b02,0.8488,0.6176,0.0099,0.78–0.85,sin concepto en algún lado,False,True,0.8737,0.8063,0,0,28,0.0176,-0.0249,31,1,31,0.0426,0
+1845742,1935529,DIFFERENT,pair_decisions:winner_neighbor,b03,0.8167,0.5218,0.0066,0.78–0.85,sin concepto en algún lado,False,True,0.8180,0.8197,0,0,1,-0.0042,-0.0029,6,5,6,0.0769,0
+1845779,2165190,DIFFERENT,candidate_pairs:gray,b03,0.8251,0.4422,0.0056,0.78–0.85,sin concepto en algún lado,False,True,0.9104,0.8353,9,0,83,-0.0956,-0.0854,110,11,110,0.1250,0
+1847126,1862945,DIFFERENT,pair_decisions:winner_neighbor,b03,0.9071,0.9519,0.7257,0.90–0.93,sin concepto en algún lado,True,True,0.7949,0.7219,2,2,2,0.2973,0.1121,2,2,2,0.1200,2
+1847130,1862984,DIFFERENT,pair_decisions:winner_neighbor,b03,0.9055,0.8387,0.3101,0.90–0.93,sin concepto en algún lado,True,True,0.7731,0.7440,2,2,2,0.2940,0.1324,2,2,2,0.0526,2
+1847143,2026025,SAME,candidate_pairs:gray,b03,0.8809,0.5894,0.0394,0.85–0.90,sin concepto en algún lado,False,True,0.9353,0.8971,19,4,46,-0.0707,-0.0545,26,13,26,0.5077,1
+1848495,2105855,DIFFERENT,candidate_pairs:gray,b02,0.8086,0.5783,,0.78–0.85,sin concepto en algún lado,False,False,0.9660,0.9207,92,12,119,-0.2695,-0.1574,136,72,136,0.0000,6
+1849490,1849498,VARIANT,clusters_v2:intra,b01,0.9077,1.0000,0.9081,0.90–0.93,mismo concept_key,True,True,0.7302,0.6705,1,1,1,0.4147,0.1775,1,1,1,0.6066,1
+1850610,1972142,DIFFERENT,candidate_pairs:random,b01,0.8063,0.3795,,0.78–0.85,sin concepto en algún lado,False,False,0.8672,0.8896,0,1,44,-0.1442,-0.0833,61,81,81,0.0000,44
+1851195,1919946,UNSURE,pair_decisions:winner_neighbor,b02,,0.8083,0.0170,sin visual,sin concepto en algún lado,False,True,0.8558,0.7800,0,0,6,,,999,999,999,0.0000,0
+1851815,1986333,DIFFERENT,pair_decisions:winner_neighbor,b02,0.7890,0.5754,0.0023,0.78–0.85,sin concepto en algún lado,False,True,0.8886,0.9120,2,5,29,-0.2226,-0.1230,40,60,60,0.1786,3
+1851815,2037145,DIFFERENT,pair_decisions:winner_neighbor,b02,0.8085,0.6431,0.0084,0.78–0.85,sin concepto en algún lado,False,True,0.8886,0.8318,2,0,8,-0.1035,-0.0801,25,10,25,0.3611,0
+1851815,2048466,DIFFERENT,pair_decisions:winner_neighbor,b02,0.8215,0.5445,0.0297,0.78–0.85,sin concepto en algún lado,False,True,0.8886,0.8397,2,1,8,-0.0854,-0.0671,17,9,17,0.3803,0
+1856854,2152782,DIFFERENT,candidate_pairs:gray,b02,0.8426,0.7812,0.0084,0.78–0.85,"mismo dominio, otro tipo",False,True,0.9653,0.9321,71,41,119,-0.2123,-0.1227,122,98,122,0.0526,2
+1856928,1947770,DIFFERENT,candidate_pairs:gray,b03,0.8138,0.5437,0.0021,0.78–0.85,sin concepto en algún lado,False,True,0.9145,0.9569,10,48,59,-0.2438,-0.1431,41,77,77,0.0645,2
+1858952,2010876,DIFFERENT,candidate_pairs:gray,b03,0.8377,0.7458,0.0329,0.78–0.85,sin concepto en algún lado,False,True,0.8726,0.8774,4,1,26,-0.0746,-0.0397,11,51,51,0.0421,20
+1859317,2128087,UNSURE,candidate_pairs:gray,b02,0.8445,0.4757,,0.78–0.85,sin concepto en algún lado,False,False,0.9145,0.8943,18,1,67,-0.1199,-0.0700,70,58,70,0.1765,1
+1859884,2000696,DIFFERENT,pair_decisions:winner_neighbor,b01,0.7853,0.5761,0.0056,0.78–0.85,sin concepto en algún lado,False,True,0.9055,0.8061,8,0,10,-0.1410,-0.1202,25,13,25,0.1264,0
+1859916,1901041,DIFFERENT,candidate_pairs:gray,b01,0.8122,0.3991,0.0015,0.78–0.85,sin concepto en algún lado,False,True,0.9500,0.8340,51,0,93,-0.1596,-0.1378,122,25,122,0.3750,0
+1864448,2107120,DIFFERENT,pair_decisions:winner_neighbor,b01,0.8031,0.6220,0.0039,0.78–0.85,sin concepto en algún lado,False,True,0.9470,0.8462,20,0,28,-0.1870,-0.1439,48,37,48,0.3067,1
+1865950,1953463,DIFFERENT,candidate_pairs:random,b01,,0.7767,0.0072,sin visual,sin concepto en algún lado,False,True,0.5779,0.7800,0,0,0,,,999,999,999,0.0000,0
+1866186,2018995,DIFFERENT,candidate_pairs:gray,b03,0.8141,0.5336,0.0056,0.78–0.85,sin concepto en algún lado,False,True,0.8905,0.8379,1,0,25,-0.1002,-0.0764,46,22,46,0.4412,4
+1869229,1869236,SAME,clusters_v2:intra,b01,,0.9951,0.0982,sin visual,mismo concept_key,False,True,0.7228,0.7800,0,0,0,,,999,999,999,0.0000,0
+1869759,1922584,SAME,candidate_pairs:gray,b02,0.8675,0.7793,0.0640,0.85–0.90,sin concepto en algún lado,False,True,0.8698,0.9657,0,17,30,-0.1005,-0.0982,6,22,22,0.4848,1
+1870250,2268900,SAME,pair_decisions:winner_neighbor,b03,0.8314,0.5286,0.0099,0.78–0.85,sin concepto en algún lado,False,True,0.5241,0.5580,0,0,0,0.5808,0.2735,1,1,1,0.0141,0
+1872761,1971684,DIFFERENT,pair_decisions:winner_neighbor,b02,0.8176,0.5099,0.0084,0.78–0.85,sin concepto en algún lado,False,True,0.7874,0.7911,0,0,1,0.0569,0.0266,1,3,3,0.0316,0
+1872761,2096057,DIFFERENT,pair_decisions:winner_neighbor,b02,0.8092,0.5462,0.0099,0.78–0.85,sin concepto en algún lado,False,True,0.7874,0.8013,0,0,1,0.0298,0.0080,2,3,3,0.0538,0
+1873442,1884915,DIFFERENT,candidate_pairs:gray,b02,0.8013,0.4354,,0.78–0.85,"mismo dominio, otro tipo",False,False,0.9493,0.9725,71,70,128,-0.3193,-0.1712,122,174,174,0.0000,0
+1874754,2083283,DIFFERENT,candidate_pairs:gray,b03,0.8298,0.5270,0.0168,0.78–0.85,sin concepto en algún lado,False,True,0.8352,0.8330,0,0,2,-0.0086,-0.0054,11,4,11,0.1951,0
+1877692,1904437,DIFFERENT,pair_decisions:winner_neighbor,b03,0.8289,0.5976,0.0297,0.78–0.85,sin concepto en algún lado,True,True,0.7711,0.8508,1,3,3,0.0360,-0.0218,2,5,5,0.1011,2
+1878800,2027201,DIFFERENT,candidate_pairs:gray,b03,0.8114,0.3701,0.0015,0.78–0.85,sin concepto en algún lado,False,True,0.9138,0.9738,7,53,55,-0.2649,-0.1624,20,61,61,0.1786,0
+1878997,1944064,DIFFERENT,pair_decisions:winner_neighbor,b01,,0.7109,0.0127,sin visual,sin concepto en algún lado,False,True,0.7800,0.7800,0,0,0,,,999,999,999,0.0000,0
+1879474,2075854,DIFFERENT,pair_decisions:winner_neighbor,b02,0.7884,0.5598,0.0066,0.78–0.85,sin concepto en algún lado,True,True,0.9157,0.7899,26,1,67,-0.1289,-0.1273,103,5,103,0.0357,18
+1879741,2098189,DIFFERENT,candidate_pairs:gray,b03,0.8033,0.6828,0.0015,0.78–0.85,sin concepto en algún lado,False,True,0.8562,0.8148,0,0,8,-0.0645,-0.0530,28,12,28,0.1264,0
+1879878,2185567,VARIANT,candidate_pairs:gray,b03,0.8435,0.3825,0.0023,0.78–0.85,sin concepto en algún lado,False,True,0.9477,0.9296,80,11,150,-0.1903,-0.1042,157,22,157,0.2222,1
+1882606,1904456,DIFFERENT,pair_decisions:winner_neighbor,b03,0.8038,0.6994,0.0129,0.78–0.85,sin concepto en algún lado,True,True,0.8744,0.8448,3,1,4,-0.1117,-0.0706,9,11,11,0.1404,2
+1882606,1904458,DIFFERENT,pair_decisions:winner_neighbor,b03,0.8112,0.7639,0.0297,0.78–0.85,sin concepto en algún lado,True,True,0.8744,0.8443,3,1,4,-0.0963,-0.0632,8,7,8,0.1364,1
+1882781,1967801,DIFFERENT,candidate_pairs:random,b01,,0.5265,,sin visual,sin concepto en algún lado,False,False,0.8625,0.7800,1,0,7,,,999,999,999,0.0000,0
+1884843,1904638,DIFFERENT,pair_decisions:winner_neighbor,b03,0.8112,0.7152,0.0114,0.78–0.85,sin concepto en algún lado,True,True,0.8656,0.8545,3,2,4,-0.0977,-0.0544,8,9,9,0.1724,2
+1884946,1904437,DIFFERENT,pair_decisions:winner_neighbor,b03,0.8347,0.5898,0.0168,0.78–0.85,sin concepto en algún lado,True,True,0.8225,0.8508,0,3,3,-0.0039,-0.0161,4,4,4,0.0426,1
+1884946,1904478,DIFFERENT,pair_decisions:winner_neighbor,b03,0.8251,0.5898,0.0099,0.78–0.85,sin concepto en algún lado,True,True,0.8225,0.8436,0,4,4,-0.0159,-0.0185,7,6,7,0.0426,1
+1884964,1904456,DIFFERENT,pair_decisions:winner_neighbor,b03,0.8038,0.6994,0.0099,0.78–0.85,sin concepto en algún lado,True,True,0.8404,0.8448,3,1,4,-0.0776,-0.0410,7,10,10,0.1017,2
+1884964,1904458,DIFFERENT,pair_decisions:winner_neighbor,b03,0.8112,0.7639,0.0297,0.78–0.85,sin concepto en algún lado,True,True,0.8404,0.8443,3,1,3,-0.0623,-0.0331,5,8,8,0.1364,1
+1884964,1904638,DIFFERENT,pair_decisions:winner_neighbor,b03,0.8112,0.7152,0.0168,0.78–0.85,sin concepto en algún lado,True,True,0.8404,0.8545,3,2,3,-0.0725,-0.0433,6,8,8,0.1525,1
+1885265,1885269,SAME,clusters_v2:intra,b03,0.9398,1.0000,0.9081,0.93–0.953,sin concepto en algún lado,False,True,0.6241,0.6318,1,1,1,0.6236,0.3080,1,1,1,0.8500,1
+1885368,1904456,DIFFERENT,pair_decisions:winner_neighbor,b03,0.8038,0.6994,0.0129,0.78–0.85,sin concepto en algún lado,True,True,0.8741,0.8448,3,1,4,-0.1113,-0.0703,9,9,9,0.1404,1
+1885368,1904458,DIFFERENT,pair_decisions:winner_neighbor,b03,0.8112,0.7639,0.0297,0.78–0.85,sin concepto en algún lado,True,True,0.8741,0.8443,3,1,4,-0.0960,-0.0628,8,9,9,0.1719,1
+1885368,1904638,DIFFERENT,pair_decisions:winner_neighbor,b03,0.8112,0.7152,0.0114,0.78–0.85,sin concepto en algún lado,True,True,0.8741,0.8545,3,2,4,-0.1061,-0.0628,7,7,7,0.1930,1
+1887014,2159675,DIFFERENT,candidate_pairs:gray,b03,0.8351,0.6169,0.0084,0.78–0.85,sin concepto en algún lado,False,True,0.9010,0.8923,4,4,47,-0.1230,-0.0658,19,68,68,0.2532,1
+1889190,2135084,DIFFERENT,candidate_pairs:gray,b01,0.8190,0.8097,0.0329,0.78–0.85,sin concepto en algún lado,False,True,0.8272,0.9306,0,16,36,-0.1199,-0.1116,7,59,59,0.3944,3
+1891606,2057370,DIFFERENT,candidate_pairs:gray,b02,0.8281,0.7716,0.0428,0.78–0.85,mismo concept_key,False,True,0.8825,0.8971,0,3,60,-0.1235,-0.0690,55,69,69,0.6949,0
+1892092,2003991,DIFFERENT,clusters_v2:intra,b01,,0.8843,0.0280,sin visual,mismo concept_key,False,True,0.7800,0.6712,0,1,1,,,999,999,999,0.0000,0
+1893643,2161585,SAME,clusters_v2:intra,b03,0.9675,0.7974,0.9081,≥ 0.953,sin concepto en algún lado,False,True,0.5822,0.5990,1,1,1,0.7537,0.3684,1,1,1,0.1136,1
+1894244,1920838,DIFFERENT,candidate_pairs:gray,b01,0.8163,0.4856,,0.78–0.85,sin concepto en algún lado,False,False,0.9312,0.9214,42,25,104,-0.2200,-0.1149,96,148,148,0.0101,3
+1894463,2020491,SAME,candidate_pairs:gray,b01,0.8895,0.7169,0.0640,0.85–0.90,sin concepto en algún lado,False,True,0.9148,0.8919,14,3,72,-0.0278,-0.0253,23,5,23,0.3803,4
+1895877,2193119,DIFFERENT,candidate_pairs:gray,b03,0.8099,0.6476,0.0039,0.78–0.85,sin concepto en algún lado,False,True,0.9415,0.8399,12,0,40,-0.1616,-0.1316,77,32,77,0.3026,11
+1896562,1959220,VARIANT,candidate_pairs:gray,b02,0.9377,0.7590,0.3101,0.93–0.953,sin concepto en algún lado,False,True,0.9256,0.8979,22,3,54,0.0519,0.0121,1,1,1,0.7193,1
+1898594,2116435,DIFFERENT,candidate_pairs:gray,b01,0.8928,0.5690,0.1742,0.85–0.90,dominio distinto,False,True,0.9302,0.9100,36,4,157,-0.0546,-0.0374,52,7,52,0.4348,3
+1900022,1900055,DIFFERENT,pair_decisions:winner_neighbor,b03,0.9212,0.8874,0.4430,0.90–0.93,sin concepto en algún lado,True,True,0.8443,0.7012,3,4,4,0.2970,0.0769,2,4,4,0.1951,2
+1900022,1900071,DIFFERENT,pair_decisions:winner_neighbor,b03,0.9212,0.8874,0.4430,0.90–0.93,sin concepto en algún lado,True,True,0.8443,0.7314,3,4,4,0.2667,0.0769,3,4,4,0.2250,2
+1900120,2118225,SAME,candidate_pairs:gray,b03,0.8427,0.7410,0.0168,0.78–0.85,sin concepto en algún lado,False,True,0.9145,0.9212,9,15,53,-0.1504,-0.0785,55,51,55,0.6667,0
+1900403,2162575,DIFFERENT,candidate_pairs:gray,b03,0.8034,0.6399,0.0039,0.78–0.85,sin concepto en algún lado,False,True,0.9106,0.8606,8,0,30,-0.1644,-0.1072,52,48,52,0.7069,1
+1901605,2162788,SAME,candidate_pairs:gray,b03,0.9262,0.6307,0.3101,0.90–0.93,sin concepto en algún lado,False,True,0.9373,0.9543,35,37,103,-0.0392,-0.0281,17,16,17,0.4627,2
+1901834,1904456,DIFFERENT,pair_decisions:winner_neighbor,b03,0.8654,0.6560,0.0428,0.85–0.90,sin concepto en algún lado,True,True,0.8237,0.8448,0,1,4,0.0623,0.0206,3,4,4,0.0656,2
+1901834,1904458,DIFFERENT,pair_decisions:winner_neighbor,b03,0.8743,0.6603,0.0428,0.85–0.90,sin concepto en algún lado,True,True,0.8237,0.8443,0,1,3,0.0805,0.0299,1,2,2,0.0563,2
+1901834,1904638,DIFFERENT,pair_decisions:winner_neighbor,b03,0.8743,0.6949,0.0712,0.85–0.90,sin concepto en algún lado,True,True,0.8237,0.8545,0,2,3,0.0703,0.0197,2,3,3,0.1148,1
+1902038,2003116,DIFFERENT,pair_decisions:winner_neighbor,b02,0.7865,0.6994,0.0114,0.78–0.85,sin concepto en algún lado,False,True,0.8706,0.8054,1,0,7,-0.1030,-0.0840,50,21,50,0.0316,0
+1904437,1904481,DIFFERENT,pair_decisions:winner_neighbor,b03,0.7938,0.4500,0.0084,0.78–0.85,sin concepto en algún lado,True,True,0.8508,0.8429,3,2,4,-0.1061,-0.0570,7,9,9,0.0426,2
+1904437,1904638,DIFFERENT,pair_decisions:winner_neighbor,b03,0.8103,0.7164,0.0168,0.78–0.85,sin concepto en algún lado,True,True,0.8508,0.8545,3,2,3,-0.0848,-0.0443,6,12,12,0.0462,2
+1904456,1904478,DIFFERENT,pair_decisions:winner_neighbor,b03,0.8132,0.6461,0.0168,0.78–0.85,sin concepto en algún lado,True,True,0.8448,0.8436,1,4,4,-0.0620,-0.0316,8,7,8,0.0656,3
+1904456,1904481,DIFFERENT,pair_decisions:winner_neighbor,b03,0.8261,0.5436,0.0099,0.78–0.85,sin concepto en algún lado,True,True,0.8448,0.8429,1,2,4,-0.0356,-0.0188,6,5,6,0.0317,2
+1904456,1966170,DIFFERENT,pair_decisions:winner_neighbor,b03,0.8185,0.7110,0.0099,0.78–0.85,sin concepto en algún lado,True,True,0.8448,0.9041,1,8,51,-0.1120,-0.0857,7,76,76,0.0154,14
+1904458,1904478,DIFFERENT,pair_decisions:winner_neighbor,b03,0.8386,0.7951,0.0428,0.78–0.85,sin concepto en algún lado,True,True,0.8443,0.8436,1,4,4,-0.0107,-0.0057,4,5,5,0.0563,3
+1904458,1966170,DIFFERENT,pair_decisions:winner_neighbor,b03,0.8223,0.7152,0.0099,0.78–0.85,sin concepto en algún lado,True,True,0.8443,0.9041,1,8,51,-0.1038,-0.0818,6,70,70,0.0133,14
+1904638,1966170,DIFFERENT,pair_decisions:winner_neighbor,b03,0.8223,0.7490,0.0129,0.78–0.85,sin concepto en algún lado,True,True,0.8545,0.9041,2,8,51,-0.1140,-0.0818,6,71,71,0.0147,7
+1904802,1935038,SAME,clusters_v2:intra,b01,0.9738,0.9748,0.9081,≥ 0.953,mismo concept_key,False,True,0.8150,0.8359,2,3,3,0.2968,0.1380,1,1,1,0.6066,2
+1905324,1959483,DIFFERENT,pair_decisions:winner_neighbor,b02,,0.7136,0.0028,sin visual,sin concepto en algún lado,False,True,0.7800,0.7531,0,0,0,,,999,999,999,0.0000,0
+1909531,2003169,DIFFERENT,pair_decisions:winner_neighbor,b01,0.7950,0.5938,0.0084,0.78–0.85,sin concepto en algún lado,False,True,0.8979,0.8533,4,3,13,-0.1612,-0.1029,38,15,38,0.2564,1
+1910563,2020106,DIFFERENT,candidate_pairs:gray,b03,0.8496,,0.0099,0.78–0.85,sin concepto en algún lado,False,True,0.9048,0.8979,4,2,46,-0.1036,-0.0552,47,29,47,0.4627,0
+1913375,2075149,SAME,candidate_pairs:gray,b01,0.9031,0.5945,0.2052,0.90–0.93,"mismo dominio, otro tipo",False,True,0.9364,0.9199,20,15,59,-0.0500,-0.0332,19,13,19,0.6897,2
+1913389,1931733,DIFFERENT,pair_decisions:winner_neighbor,b01,0.6326,0.6846,0.0005,< 0.78,sin concepto en algún lado,False,True,0.8215,0.6373,1,1,4,-0.1936,-0.1889,33,4,33,0.1912,1
+1913401,1931718,SAME,clusters_v2:intra,b03,1.0000,1.0000,0.9081,≥ 0.953,sin concepto en algún lado,False,True,0.7286,0.7388,2,2,2,0.5326,0.2612,1,1,1,0.7500,1
+1913659,2123218,DIFFERENT,pair_decisions:winner_neighbor,b03,0.7877,0.7243,0.0168,0.78–0.85,sin concepto en algún lado,False,True,0.8381,0.7642,0,0,3,-0.0268,-0.0504,52,2,52,0.3200,0
+1913707,2238559,DIFFERENT,candidate_pairs:gray,b03,0.8670,0.7600,0.0428,0.85–0.90,sin concepto en algún lado,False,True,0.8767,0.8633,0,1,37,-0.0060,-0.0097,8,2,8,0.2099,2
+1914158,2060925,DIFFERENT,candidate_pairs:random,b01,0.8648,0.8113,0.1742,0.85–0.90,sin concepto en algún lado,False,True,0.9134,0.9585,7,95,134,-0.1424,-0.0937,53,127,127,0.1494,3
+1914959,1983162,DIFFERENT,pair_decisions:winner_neighbor,b02,0.8185,0.7276,0.0118,0.78–0.85,sin concepto en algún lado,False,True,0.8169,0.9203,0,6,12,-0.1001,-0.1018,3,21,21,0.2895,0
+1915513,2019898,DIFFERENT,pair_decisions:winner_neighbor,b03,0.7936,0.6499,0.0099,0.78–0.85,sin concepto en algún lado,False,True,0.6421,0.7405,0,0,3,0.2047,0.0532,3,7,7,0.1200,2
+1915877,1964437,DIFFERENT,candidate_pairs:random,b01,,0.6570,0.0072,sin visual,sin concepto en algún lado,False,True,0.7800,0.6754,0,0,0,,,999,999,999,0.0000,0
+1920751,1938470,VARIANT,clusters_v2:intra,b01,0.9219,0.8335,0.2052,0.90–0.93,mismo concept_key,True,True,0.8435,0.8377,4,4,5,0.1627,0.0784,4,4,4,0.5500,2
+1921441,2034412,DIFFERENT,pair_decisions:winner_neighbor,b02,0.7984,0.6980,0.0297,0.78–0.85,sin concepto en algún lado,False,True,0.8722,0.8141,2,0,6,-0.0896,-0.0739,12,7,12,0.4848,2
+1922678,2137312,DIFFERENT,candidate_pairs:random,b01,,0.6764,,sin visual,dominio distinto,False,False,0.9633,0.7800,62,0,92,,,999,999,999,0.0000,3
+1922735,2124802,DIFFERENT,candidate_pairs:gray,b02,0.8368,0.3454,,0.78–0.85,sin concepto en algún lado,False,False,0.9023,0.9136,5,16,200,-0.1424,-0.0768,85,245,245,0.0870,48
+1924097,2101192,DIFFERENT,pair_decisions:winner_neighbor,b02,0.9134,0.2493,0.0066,0.90–0.93,sin concepto en algún lado,False,True,0.8631,0.9401,1,31,45,0.0236,-0.0267,1,27,27,0.5312,15
+1926626,1926630,SAME,pair_decisions:winner_neighbor,b03,0.8725,0.7540,0.1742,0.85–0.90,sin concepto en algún lado,True,True,0.8093,0.7753,1,0,2,0.1604,0.0632,2,2,2,0.0204,1
+1926626,2088401,SAME,pair_decisions:winner_neighbor,b03,0.9809,0.7506,0.9081,≥ 0.953,sin concepto en algún lado,True,True,0.8093,0.7552,1,1,2,0.3974,0.1716,1,1,1,0.0227,1
+1926737,1980502,DIFFERENT,pair_decisions:winner_neighbor,b02,0.7969,0.6567,0.0114,0.78–0.85,sin concepto en algún lado,False,True,0.8492,0.8606,2,2,4,-0.1160,-0.0637,10,17,17,0.3611,0
+1931826,2085735,DIFFERENT,clusters_v2:intra,b01,0.7933,0.8060,0.0297,0.78–0.85,"mismo dominio, otro tipo",False,True,0.8059,0.8849,1,2,14,-0.1042,-0.0916,6,24,24,0.4000,0
+1932154,2277480,DIFFERENT,candidate_pairs:gray,b03,0.8402,0.6175,0.0084,0.78–0.85,sin concepto en algún lado,False,True,0.9534,0.8753,52,2,104,-0.1482,-0.1132,112,16,112,0.1512,0
+1935750,2255040,DIFFERENT,candidate_pairs:gray,b03,0.8618,0.4826,0.0297,0.85–0.90,sin concepto en algún lado,False,True,0.8978,0.8684,4,0,52,-0.0426,-0.0360,39,10,39,0.2895,2
+1936032,1990456,DIFFERENT,candidate_pairs:random,b01,,0.4021,0.0002,sin visual,sin concepto en algún lado,False,True,0.5934,0.7800,0,0,0,,,999,999,999,0.0000,0
+1936657,1950998,DIFFERENT,candidate_pairs:random,b01,0.8263,0.5566,,0.78–0.85,sin concepto en algún lado,False,False,0.8848,0.8957,1,2,49,-0.1278,-0.0693,69,57,69,0.0989,0
+1938462,1938470,VARIANT,clusters_v2:intra,b01,0.9423,0.8793,0.9081,0.93–0.953,mismo concept_key,True,True,0.8399,0.8377,4,4,5,0.2072,0.1025,3,1,3,0.5500,2
+1938599,2108026,DIFFERENT,candidate_pairs:gray,b03,0.8667,0.4158,0.0297,0.85–0.90,sin concepto en algún lado,False,True,0.8969,0.8613,3,0,123,-0.0248,-0.0302,69,3,69,0.0000,117
+1938794,2109366,DIFFERENT,candidate_pairs:gray,b02,0.8627,0.8227,0.0084,0.85–0.90,mismo concept_key,False,True,0.9052,0.9590,6,58,84,-0.1389,-0.0964,32,77,77,0.3944,1
+1939822,1941136,DIFFERENT,clusters_v2:intra,b02,,1.0000,0.0982,sin visual,mismo concept_key,False,True,0.7711,0.7800,0,0,1,,,999,999,999,0.0000,0
+1940371,2145357,VARIANT,pair_decisions:winner_neighbor,b02,0.8998,0.6450,0.0712,0.85–0.90,sin concepto en algún lado,False,True,0.8029,0.8626,0,1,6,0.1340,0.0371,1,2,2,0.2564,1
+1940961,2036227,UNSURE,pair_decisions:winner_neighbor,b02,0.8486,0.4883,0.0084,0.78–0.85,sin concepto en algún lado,False,True,0.8286,0.8780,0,3,6,-0.0094,-0.0294,2,7,7,0.3559,0
+1941136,1941466,DIFFERENT,clusters_v2:intra,b02,,1.0000,0.0695,sin visual,mismo concept_key,False,True,0.7800,0.7987,0,0,0,,,999,999,999,0.0000,0
+1941136,1941471,DIFFERENT,clusters_v2:intra,b02,,1.0000,0.0695,sin visual,mismo concept_key,False,True,0.7800,0.8156,0,0,0,,,999,999,999,0.0000,0
+1941136,1947471,DIFFERENT,clusters_v2:intra,b02,,1.0000,0.0695,sin visual,"mismo dominio y tipo, otra clave",False,True,0.7800,0.8493,0,1,5,,,999,999,999,0.0000,0
+1941136,1947477,DIFFERENT,clusters_v2:intra,b02,,1.0000,0.0695,sin visual,"mismo dominio y tipo, otra clave",False,True,0.7800,0.7800,0,0,0,,,999,999,999,0.0000,0
+1941136,1948103,DIFFERENT,clusters_v2:intra,b02,,1.0000,0.0695,sin visual,"mismo dominio y tipo, otra clave",False,True,0.7800,0.8022,0,0,0,,,999,999,999,0.0000,0
+1941136,1949143,DIFFERENT,clusters_v2:intra,b02,,1.0000,0.0536,sin visual,"mismo dominio y tipo, otra clave",False,True,0.7800,0.7349,0,0,0,,,999,999,999,0.0000,0
+1941136,1949148,DIFFERENT,clusters_v2:intra,b02,,1.0000,0.0695,sin visual,"mismo dominio y tipo, otra clave",False,True,0.7800,0.7879,0,0,0,,,999,999,999,0.0000,0
+1941849,2084425,DIFFERENT,candidate_pairs:gray,b01,0.8224,0.4729,,0.78–0.85,sin concepto en algún lado,False,False,0.9640,0.9591,98,23,125,-0.2782,-0.1416,133,52,133,0.0101,1
+1944064,2139535,UNSURE,pair_decisions:winner_neighbor,b01,,0.7109,0.0128,sin visual,sin concepto en algún lado,False,True,0.7800,0.7103,0,0,0,,,999,999,999,0.0000,0
+1948486,1967052,DIFFERENT,candidate_pairs:gray,b03,0.8719,0.7679,0.0297,0.85–0.90,sin concepto en algún lado,False,True,0.9485,0.9078,82,7,145,-0.1126,-0.0766,121,54,121,0.4286,4
+1951202,2040113,DIFFERENT,candidate_pairs:gray,b01,0.8106,0.6001,,0.78–0.85,sin concepto en algún lado,False,False,0.9179,0.9642,9,76,144,-0.2609,-0.1536,73,171,171,0.0000,0
+1959982,2034686,VARIANT,pair_decisions:winner_neighbor,b02,0.7911,0.8553,0.0297,0.78–0.85,sin concepto en algún lado,False,True,0.7880,0.7979,0,0,2,-0.0037,-0.0068,4,5,5,0.4203,1
+1961967,2109366,DIFFERENT,candidate_pairs:gray,b01,0.8561,0.8090,0.0297,0.85–0.90,sin concepto en algún lado,False,True,0.8747,0.9590,0,58,84,-0.1216,-0.1030,11,80,80,0.4559,1
+1965855,2078145,DIFFERENT,pair_decisions:winner_neighbor,b02,0.7888,0.7274,0.0099,0.78–0.85,sin concepto en algún lado,False,True,0.6868,0.7943,0,0,2,0.0964,-0.0055,2,4,4,0.3382,1
+1966015,2017941,DIFFERENT,pair_decisions:winner_neighbor,b02,0.8878,0.5267,0.0712,0.85–0.90,sin concepto en algún lado,False,True,0.6817,0.7991,0,3,5,0.2947,0.0887,1,4,4,0.1154,2
+1967713,1967723,SAME,clusters_v2:intra,b01,,0.9280,0.0817,sin visual,mismo concept_key,True,True,0.7800,0.8652,0,4,5,,,999,999,999,0.0000,4
+1971882,2003508,SAME,candidate_pairs:gray,b03,0.8653,,0.0297,0.85–0.90,sin concepto en algún lado,False,True,0.9459,0.8795,7,1,30,-0.0949,-0.0807,23,7,23,0.8491,1
+1972511,2129909,SAME,pair_decisions:winner_neighbor,b02,,0.8100,0.0185,sin visual,sin concepto en algún lado,False,True,0.7800,0.8496,0,0,4,,,999,999,999,0.0000,0
+1973335,2073377,DIFFERENT,candidate_pairs:gray,b02,0.8084,0.6947,0.0039,0.78–0.85,sin concepto en algún lado,False,True,0.9605,0.8319,103,0,161,-0.1756,-0.1521,225,14,225,0.2375,0
+1973370,2081833,DIFFERENT,candidate_pairs:gray,b01,0.8159,0.5048,,0.78–0.85,sin concepto en algún lado,False,False,0.8888,0.9178,1,9,60,-0.1747,-0.1018,87,86,87,0.2195,1
+1973956,2080295,SAME,clusters_v2:intra,b02,0.8478,0.9607,0.1185,0.78–0.85,"mismo dominio y tipo, otra clave",False,True,0.8196,0.7357,1,0,2,0.1403,0.0282,3,1,3,0.6333,0
+1974094,1986593,DIFFERENT,candidate_pairs:gray,b02,0.8128,0.5411,,0.78–0.85,sin concepto en algún lado,False,False,0.8734,0.9069,0,5,51,-0.1547,-0.0940,51,81,81,0.0753,1
+1974094,2056281,DIFFERENT,candidate_pairs:gray,b02,0.8214,0.5670,0.0023,0.78–0.85,sin concepto en algún lado,False,True,0.8734,0.9220,0,11,67,-0.1526,-0.1006,41,103,103,0.1512,6
+1974504,2045018,DIFFERENT,candidate_pairs:gray,b01,0.8379,0.7187,,0.78–0.85,sin concepto en algún lado,False,False,0.8944,0.9424,3,39,77,-0.1610,-0.1045,57,89,89,0.0101,3
+1975099,2095983,DIFFERENT,candidate_pairs:random,b01,0.5939,0.5026,,< 0.78,sin concepto en algún lado,False,False,0.8974,0.9122,4,10,66,-0.6219,-0.3184,136,162,162,0.0000,0
+1976131,2173698,SAME,clusters_v2:intra,b03,0.8026,1.0000,0.0712,0.78–0.85,sin concepto en algún lado,False,True,0.7469,0.7476,0,0,0,0.1109,0.0551,1,1,1,1.0000,0
+1976821,2051594,DIFFERENT,candidate_pairs:gray,b03,0.8876,0.5624,0.0329,0.85–0.90,sin concepto en algún lado,False,True,0.9291,0.9246,50,10,96,-0.0786,-0.0415,71,26,71,0.4348,2
+1977391,2118770,DIFFERENT,candidate_pairs:gray,b03,0.8176,0.7479,0.0168,0.78–0.85,sin concepto en algún lado,False,True,0.8857,0.8831,3,1,25,-0.1336,-0.0681,61,64,64,0.1111,0
+1981959,2009166,DIFFERENT,candidate_pairs:random,b01,,0.6132,0.0009,sin visual,sin concepto en algún lado,False,True,0.7800,0.7890,0,0,0,,,999,999,999,0.0000,0
+1981980,2209273,DIFFERENT,pair_decisions:winner_neighbor,b03,0.8106,0.5971,0.0099,0.78–0.85,sin concepto en algún lado,False,True,0.8154,0.8018,0,3,4,0.0041,-0.0047,9,5,9,0.0889,0
+1981980,2220832,DIFFERENT,pair_decisions:winner_neighbor,b03,0.8106,0.5851,0.0099,0.78–0.85,sin concepto en algún lado,False,True,0.8154,0.7755,0,3,3,0.0304,-0.0047,8,4,8,0.0426,0
+1983888,2127573,DIFFERENT,candidate_pairs:random,b01,0.3490,0.3426,,< 0.78,sin concepto en algún lado,False,False,0.8933,0.8624,3,0,11,-1.0577,-0.5443,51,574,574,0.0000,0
+1984417,2030093,DIFFERENT,candidate_pairs:gray,b02,0.8341,0.3603,0.0015,0.78–0.85,sin concepto en algún lado,False,True,0.8819,0.8793,2,1,29,-0.0930,-0.0478,57,36,57,0.1647,2
+1984637,2086679,DIFFERENT,candidate_pairs:random,b01,,0.8406,0.0042,sin visual,sin concepto en algún lado,False,True,0.7800,0.7237,0,0,0,,,999,999,999,0.0000,0
+1987124,2089259,DIFFERENT,candidate_pairs:random,b01,0.7601,0.6506,0.0005,< 0.78,"mismo dominio, otro tipo",False,True,0.9464,0.9797,13,94,103,-0.4060,-0.2196,70,174,174,0.0000,0
+1991200,2104732,DIFFERENT,candidate_pairs:random,b01,,0.5086,,sin visual,sin concepto en algún lado,False,False,0.7800,0.9504,0,10,59,,,999,999,999,0.0000,0
+1992250,2074121,VARIANT,pair_decisions:winner_neighbor,b02,0.8909,0.7782,0.0297,0.85–0.90,sin concepto en algún lado,False,True,0.7985,0.8161,1,2,5,0.1671,0.0747,3,3,3,0.0769,1
+1992687,1997564,DIFFERENT,candidate_pairs:random,b01,0.7320,0.6553,,< 0.78,sin concepto en algún lado,False,False,0.7799,0.8009,0,0,0,-0.1168,-0.0689,19,17,19,0.0526,0
+1993158,2144922,DIFFERENT,candidate_pairs:gray,b02,0.8046,0.4651,0.0015,0.78–0.85,sin concepto en algún lado,False,True,0.8734,0.8551,0,0,21,-0.1193,-0.0688,28,13,28,0.1529,1
+1997842,2064844,SAME,clusters_v2:intra,b02,0.9825,1.0000,0.9081,≥ 0.953,mismo concept_key,False,True,0.7684,0.7957,3,4,4,0.4010,0.1868,3,1,3,0.9216,2
+1999475,2111860,DIFFERENT,candidate_pairs:gray,b03,0.8756,0.5931,0.0394,0.85–0.90,sin concepto en algún lado,False,True,0.9235,0.9207,9,8,22,-0.0930,-0.0479,13,12,13,0.3243,1
+2009479,2082864,DIFFERENT,pair_decisions:winner_neighbor,b03,0.7896,0.5870,0.0084,0.78–0.85,sin concepto en algún lado,False,True,0.5783,0.8120,0,0,0,0.1889,-0.0224,3,21,21,0.0208,0
+2011848,2034584,DIFFERENT,candidate_pairs:gray,b02,0.8210,0.5931,0.0039,0.78–0.85,sin concepto en algún lado,False,True,0.9148,0.8507,10,0,68,-0.1234,-0.0938,76,35,76,0.3200,0
+2018462,2044112,DIFFERENT,candidate_pairs:gray,b02,0.8171,0.6491,,0.78–0.85,dominio distinto,False,False,0.9187,0.9484,8,24,69,-0.2329,-0.1313,69,84,84,0.0204,1
+2020557,2071784,DIFFERENT,candidate_pairs:gray,b03,0.9200,0.8710,0.0712,0.90–0.93,sin concepto en algún lado,False,True,0.9618,0.9728,74,62,114,-0.0946,-0.0528,55,48,55,0.5469,3
+2021131,2135761,DIFFERENT,candidate_pairs:gray,b01,0.8071,0.5030,,0.78–0.85,sin concepto en algún lado,False,False,0.8876,0.8603,2,0,45,-0.1337,-0.0805,76,57,76,0.0204,1
+2021881,2142604,DIFFERENT,candidate_pairs:random,b01,0.7970,0.5544,0.0023,0.78–0.85,sin concepto en algún lado,False,True,0.9686,0.9247,18,9,19,-0.2993,-0.1716,50,56,56,0.0102,1
+2022772,2073521,DIFFERENT,candidate_pairs:gray,b02,0.8391,0.4556,,0.78–0.85,"mismo dominio y tipo, otra clave",False,False,0.9071,0.9454,7,64,199,-0.1744,-0.1063,57,249,249,0.0204,2
+2023537,2133904,UNSURE,candidate_pairs:gray,b03,0.8727,0.4114,0.0099,0.85–0.90,sin concepto en algún lado,False,True,0.9731,0.8744,146,0,163,-0.1020,-0.1004,159,34,159,0.2375,25
+2023801,2134177,DIFFERENT,candidate_pairs:gray,b01,0.8252,0.6981,0.0066,0.78–0.85,"mismo dominio, otro tipo",False,True,0.8780,0.8796,1,1,15,-0.1072,-0.0543,41,53,53,0.1250,0
+2024868,2096789,DIFFERENT,candidate_pairs:gray,b03,0.8321,0.4475,0.0015,0.78–0.85,sin concepto en algún lado,False,True,0.9235,0.9777,35,33,84,-0.2371,-0.1457,97,40,97,0.0532,1
+2025574,2096378,DIFFERENT,candidate_pairs:gray,b01,0.9106,0.8226,0.0712,0.90–0.93,sin concepto en algún lado,False,True,0.9472,0.9193,77,45,128,-0.0452,-0.0366,66,14,66,0.6500,4
+2027062,2128465,DIFFERENT,candidate_pairs:gray,b03,0.8071,0.4529,0.0039,0.78–0.85,sin concepto en algún lado,False,True,0.8135,0.8401,0,0,1,-0.0393,-0.0330,6,55,55,0.0421,1
+2028152,2106388,DIFFERENT,candidate_pairs:gray,b01,0.8020,0.4951,0.0039,0.78–0.85,sin concepto en algún lado,False,True,0.8291,0.8629,0,0,11,-0.0880,-0.0609,7,54,54,0.0312,0
+2028945,2087023,DIFFERENT,candidate_pairs:gray,b03,0.8445,,0.0023,0.78–0.85,sin concepto en algún lado,False,True,0.8753,0.9593,0,22,58,-0.1456,-0.1148,29,59,59,0.4559,0
+2029200,2074777,DIFFERENT,candidate_pairs:gray,b02,0.8758,0.3610,0.0015,0.85–0.90,sin concepto en algún lado,False,True,0.9273,0.9493,25,23,148,-0.1249,-0.0735,72,32,72,0.1250,15
+2030746,2107032,DIFFERENT,candidate_pairs:gray,b02,0.8398,0.4570,,0.78–0.85,sin concepto en algún lado,False,False,0.9680,0.9202,39,7,100,-0.2086,-0.1282,115,71,115,0.0753,1
+2032269,2032270,SAME,clusters_v2:intra,b03,0.9408,1.0000,0.9081,0.93–0.953,sin concepto en algún lado,False,True,0.6850,0.7162,1,1,1,0.4803,0.2246,1,1,1,0.9600,1
+2040045,2051621,DIFFERENT,candidate_pairs:gray,b02,0.8843,0.4958,0.0297,0.85–0.90,dominio distinto,False,True,0.9542,0.9460,83,11,145,-0.1316,-0.0699,100,20,100,0.3378,1
+2040045,2109253,DIFFERENT,candidate_pairs:gray,b02,0.8703,0.6433,,0.85–0.90,"mismo dominio, otro tipo",False,False,0.9542,0.9629,83,79,145,-0.1765,-0.0926,124,101,124,0.0000,2
+2043197,2043199,SAME,clusters_v2:intra,b03,0.9193,0.9867,0.9081,0.90–0.93,sin concepto en algún lado,False,True,0.7016,0.6984,1,1,1,0.4386,0.2177,1,1,1,0.7353,1
+2050850,2081265,DIFFERENT,candidate_pairs:gray,b03,0.9238,0.7541,0.3101,0.90–0.93,sin concepto en algún lado,False,True,0.9437,0.9124,45,14,78,-0.0085,-0.0199,24,2,24,0.2405,4
+2057221,2151458,DIFFERENT,candidate_pairs:gray,b03,0.8197,0.7441,0.0084,0.78–0.85,sin concepto en algún lado,False,True,0.8759,0.9367,1,32,67,-0.1733,-0.1170,43,93,93,0.0102,1
+2064734,2144714,DIFFERENT,candidate_pairs:gray,b01,0.8529,0.5427,0.0066,0.85–0.90,"mismo dominio y tipo, otra clave",False,True,0.9042,0.9371,4,16,47,-0.1355,-0.0842,46,46,46,0.6897,3
+2064739,2082580,DIFFERENT,candidate_pairs:gray,b03,0.8810,0.4565,0.0118,0.85–0.90,sin concepto en algún lado,False,True,0.9182,0.9100,8,6,52,-0.0661,-0.0371,17,20,20,0.4848,1
+2066126,2125726,DIFFERENT,candidate_pairs:gray,b01,0.8142,0.4155,,0.78–0.85,"mismo dominio, otro tipo",False,False,0.9505,0.9417,24,27,81,-0.2639,-0.1364,81,109,109,0.0000,9
+2074309,2126398,DIFFERENT,clusters_v2:intra,b01,0.9232,0.7181,0.2052,0.90–0.93,dominio distinto,True,True,0.5029,0.5265,1,1,1,0.8170,0.3967,1,1,1,0.0800,1
+2077367,2134731,DIFFERENT,candidate_pairs:gray,b01,0.8162,0.7175,0.0039,0.78–0.85,"mismo dominio y tipo, otra clave",False,True,0.9590,0.9426,21,18,33,-0.2692,-0.1427,58,38,58,0.4143,1
+2078309,2099895,DIFFERENT,candidate_pairs:gray,b02,0.8643,0.7900,0.0428,0.85–0.90,mismo concept_key,False,True,0.9493,0.8799,94,1,149,-0.1007,-0.0851,133,12,133,0.3944,1
+2082940,2208669,SAME,clusters_v2:intra,b03,1.0000,1.0000,0.9081,≥ 0.953,sin concepto en algún lado,False,True,0.6695,0.6231,2,1,2,0.7074,0.3305,2,1,2,0.9756,2
+2088360,2122839,UNSURE,clusters_v2:intra,b02,0.8514,0.7841,0.0099,0.85–0.90,sin concepto en algún lado,False,True,0.8470,0.8490,0,0,5,0.0068,0.0024,4,5,5,0.1935,1
+2090967,2141367,SAME,candidate_pairs:gray,b03,0.9279,0.8364,0.3101,0.90–0.93,sin concepto en algún lado,False,True,0.9062,0.9314,6,11,13,0.0182,-0.0035,1,7,7,0.2564,1
+2093931,2152922,SAME,pair_decisions:winner_neighbor,b02,0.8101,0.5599,0.0297,0.78–0.85,sin concepto en algún lado,False,True,0.6285,0.6846,0,2,3,0.3070,0.1254,1,4,4,0.0103,1
+2095865,2096244,VARIANT,clusters_v2:intra,b01,,0.8054,0.0280,sin visual,mismo concept_key,False,True,0.7800,0.7280,0,0,0,,,999,999,999,0.0000,0
+2096192,2129699,DIFFERENT,candidate_pairs:gray,b01,0.8032,0.6392,,0.78–0.85,sin concepto en algún lado,False,False,0.9333,0.8808,8,1,19,-0.2077,-0.1301,70,56,70,0.4286,0
+2098464,2271930,VARIANT,candidate_pairs:gray,b03,0.9147,0.8475,0.2052,0.90–0.93,sin concepto en algún lado,False,True,0.8951,0.9141,5,7,17,0.0202,0.0006,2,5,5,0.7818,2
+2099540,2111474,UNSURE,pair_decisions:winner_neighbor,b02,0.8017,0.8125,0.0099,0.78–0.85,sin concepto en algún lado,False,True,0.7827,0.7133,0,0,0,0.1075,0.0191,3,1,3,0.3803,0
+2100866,2141268,VARIANT,candidate_pairs:gray,b02,0.9131,0.5485,0.1742,0.90–0.93,sin concepto en algún lado,False,True,0.9460,0.9236,41,20,73,-0.0435,-0.0329,29,9,29,0.6897,3
+2103769,2143069,DIFFERENT,candidate_pairs:gray,b01,0.8600,0.6111,0.0297,0.85–0.90,sin concepto en algún lado,False,True,0.9412,0.8761,10,1,30,-0.0973,-0.0812,24,7,24,0.3067,2
+2105948,2105968,SAME,clusters_v2:intra,b01,0.9242,1.0000,0.9081,0.90–0.93,mismo concept_key,True,True,0.7489,0.7397,1,1,1,0.3598,0.1753,1,1,1,1.0000,1
+2106460,2260771,DIFFERENT,candidate_pairs:gray,b03,0.8216,0.4879,0.0021,0.78–0.85,sin concepto en algún lado,False,True,0.9683,0.8758,62,3,88,-0.2009,-0.1467,118,48,118,0.0532,0
+2110868,2136785,DIFFERENT,pair_decisions:winner_neighbor,b01,0.8157,0.5483,0.0297,0.78–0.85,sin concepto en algún lado,False,True,0.8370,0.8314,1,0,2,-0.0371,-0.0213,12,8,12,0.1136,0
+2116435,2161693,DIFFERENT,candidate_pairs:random,b01,0.6985,0.5289,,< 0.78,sin concepto en algún lado,False,False,0.9100,0.8273,4,0,71,-0.3403,-0.2115,165,108,165,0.0000,6
+2119546,2140591,DIFFERENT,candidate_pairs:random,b01,0.8129,0.5903,,0.78–0.85,"mismo dominio, otro tipo",False,False,0.9595,0.9664,58,128,160,-0.3002,-0.1536,107,191,191,0.0000,1
+2121229,2230800,SAME,pair_decisions:winner_neighbor,b03,0.7891,0.5783,0.0084,0.78–0.85,sin concepto en algún lado,True,True,0.8669,0.7951,2,3,5,-0.0838,-0.0777,27,7,27,0.0769,2
+2127841,2241116,DIFFERENT,candidate_pairs:gray,b03,0.8117,0.7527,0.0099,0.78–0.85,sin concepto en algún lado,False,True,0.9363,0.9273,8,17,77,-0.2402,-0.1246,128,99,128,0.1905,16
+2131035,2240472,DIFFERENT,candidate_pairs:gray,b03,0.9025,0.7624,0.0712,0.90–0.93,sin concepto en algún lado,False,True,0.9710,0.9739,75,119,156,-0.1398,-0.0714,72,117,117,0.0000,3
+2133082,2238631,DIFFERENT,candidate_pairs:gray,b03,0.8109,0.4030,0.0023,0.78–0.85,sin concepto en algún lado,False,True,0.9137,0.8861,9,0,13,-0.1781,-0.1029,22,46,46,0.1011,0
+2134659,2161007,DIFFERENT,candidate_pairs:gray,b02,0.8447,0.7272,,0.78–0.85,sin concepto en algún lado,False,False,0.9359,0.9128,52,22,107,-0.1593,-0.0912,113,80,113,0.2658,0
+2138980,2138982,SAME,clusters_v2:intra,b03,0.8983,0.9199,0.3101,0.85–0.90,sin concepto en algún lado,False,True,0.7920,0.7584,1,1,2,0.2462,0.1063,2,2,2,0.6667,1
+2139306,2259156,DIFFERENT,candidate_pairs:gray,b03,0.8706,0.5038,0.0168,0.85–0.90,sin concepto en algún lado,False,True,0.9270,0.8986,7,4,43,-0.0842,-0.0563,20,9,20,0.2564,1
+2140773,2140836,VARIANT,clusters_v2:intra,b01,0.9250,0.8486,0.9081,0.90–0.93,mismo concept_key,True,True,0.7710,0.7899,1,1,2,0.2890,0.1351,1,1,1,0.4000,2
+2151694,2213485,DIFFERENT,candidate_pairs:gray,b03,0.8514,0.5268,0.0099,0.85–0.90,sin concepto en algún lado,False,True,0.8911,0.8634,3,0,38,-0.0516,-0.0396,35,23,35,0.3243,8
+2162762,2162909,SAME,clusters_v2:intra,b01,0.9894,0.7105,0.9081,≥ 0.953,mismo concept_key,False,True,0.8659,0.8565,7,6,7,0.2563,0.1234,2,2,2,0.0339,7
+2171104,2171137,SAME,clusters_v2:intra,b03,1.0000,0.8847,0.9081,≥ 0.953,sin concepto en algún lado,False,True,0.7651,0.9138,5,8,8,0.3210,0.0862,5,4,5,0.1500,8
+2171114,2171164,SAME,clusters_v2:intra,b03,1.0000,0.9789,0.9081,≥ 0.953,sin concepto en algún lado,False,True,0.7831,0.9146,5,8,8,0.3023,0.0854,4,3,4,0.4000,8
+2171123,2171145,SAME,clusters_v2:intra,b03,1.0000,0.7879,0.9081,≥ 0.953,sin concepto en algún lado,False,True,0.7831,0.9250,5,8,8,0.2920,0.0750,2,5,5,0.0208,8
+2171129,2171130,SAME,clusters_v2:intra,b03,1.0000,1.0000,0.9081,≥ 0.953,sin concepto en algún lado,False,True,0.9138,0.7776,8,5,8,0.3085,0.0862,1,5,5,0.7500,8
+2171136,2171137,SAME,clusters_v2:intra,b03,1.0000,1.0000,0.9081,≥ 0.953,sin concepto en algún lado,False,True,0.7759,0.9138,5,8,8,0.3103,0.0862,2,5,5,0.7500,8
+2171154,2171164,SAME,clusters_v2:intra,b03,1.0000,0.9837,0.9081,≥ 0.953,sin concepto en algún lado,False,True,0.7831,0.9146,5,8,8,0.3022,0.0854,1,2,2,0.6610,8
+2177340,2230800,SAME,pair_decisions:winner_neighbor,b03,0.9117,0.5780,0.2052,0.90–0.93,sin concepto en algún lado,True,True,0.7941,0.7951,2,3,3,0.2341,0.1165,2,2,2,0.0889,2
+2179007,2190613,SAME,candidate_pairs:gray,b03,0.9073,0.7628,0.2052,0.90–0.93,sin concepto en algún lado,False,True,0.9330,0.9694,22,23,50,-0.0878,-0.0621,16,21,21,0.8491,2
+2179271,2179285,SAME,clusters_v2:intra,b03,1.0000,0.8398,0.9081,≥ 0.953,sin concepto en algún lado,False,True,0.8802,0.9678,3,8,11,0.1520,0.0322,1,3,3,0.4769,11
+2183731,2183737,SAME,clusters_v2:intra,b03,1.0000,0.9463,0.9081,≥ 0.953,sin concepto en algún lado,False,True,0.8241,0.8925,4,6,6,0.2834,0.1075,2,6,6,0.3611,6
+2183737,2183757,SAME,clusters_v2:intra,b03,1.0000,0.9435,0.9081,≥ 0.953,sin concepto en algún lado,False,True,0.8925,0.8259,6,4,6,0.2816,0.1075,1,1,1,0.3611,6
+2199972,2205172,DIFFERENT,pair_decisions:winner_neighbor,b03,0.7895,0.5657,0.0084,0.78–0.85,sin concepto en algún lado,False,True,0.7221,0.7094,0,0,0,0.1475,0.0674,1,1,1,0.0577,0
+2204184,2212280,SAME,clusters_v2:intra,b03,0.8666,1.0000,0.4430,0.85–0.90,sin concepto en algún lado,False,True,0.6671,0.6652,0,0,1,0.4010,0.1995,1,1,1,0.8846,1
+2204824,2268923,DIFFERENT,candidate_pairs:gray,b03,0.8155,0.7359,0.0015,0.78–0.85,sin concepto en algún lado,False,True,0.9289,0.8797,12,1,39,-0.1777,-0.1134,72,46,72,0.2375,0
+2209273,2220833,SAME,pair_decisions:winner_neighbor,b03,0.9075,0.4974,0.2052,0.90–0.93,sin concepto en algún lado,True,True,0.8018,0.8050,3,3,4,0.2082,0.1025,3,3,3,0.1136,4
+2209273,2220854,SAME,pair_decisions:winner_neighbor,b03,0.8792,0.5365,0.0640,0.85–0.90,sin concepto en algún lado,True,True,0.8018,0.8175,3,1,4,0.1391,0.0617,4,3,4,0.0208,4
+2209273,2222461,SAME,pair_decisions:winner_neighbor,b03,1.0000,0.4964,0.9081,≥ 0.953,sin concepto en algún lado,True,True,0.8018,0.8032,3,3,4,0.3950,0.1968,2,1,2,0.0208,4
+2220832,2220847,SAME,pair_decisions:winner_neighbor,b03,1.0000,0.5022,0.9081,≥ 0.953,sin concepto en algún lado,True,True,0.7755,0.8235,3,3,4,0.4010,0.1765,1,1,1,0.0208,4
+2220832,2222468,SAME,pair_decisions:winner_neighbor,b03,0.9049,0.4821,0.2052,0.90–0.93,sin concepto en algún lado,True,True,0.7755,0.8427,3,4,4,0.1916,0.0622,3,4,4,0.0316,4
+2222057,2231479,SAME,clusters_v2:intra,b03,1.0000,0.5497,0.9081,≥ 0.953,sin concepto en algún lado,False,True,0.6388,0.6750,1,1,1,0.6862,0.3250,1,1,1,0.0000,1
+2224281,2234073,DIFFERENT,pair_decisions:winner_neighbor,b03,,0.7328,0.0050,sin visual,sin concepto en algún lado,False,True,0.7800,0.6078,0,0,0,,,999,999,999,0.0000,0
+2230764,2230800,SAME,pair_decisions:winner_neighbor,b03,0.8095,0.6207,0.0099,0.78–0.85,sin concepto en algún lado,True,True,0.8638,0.7951,3,3,5,-0.0399,-0.0543,13,5,13,0.0769,3
+2231160,2234044,DIFFERENT,clusters_v2:intra,b03,1.0000,0.7977,0.9081,≥ 0.953,sin concepto en algún lado,False,True,0.7266,0.7324,1,2,2,0.5411,0.2676,1,1,1,0.1011,2
+2231161,2234044,SAME,clusters_v2:intra,b03,1.0000,1.0000,0.9081,≥ 0.953,sin concepto en algún lado,False,True,0.7262,0.7324,1,2,2,0.5415,0.2676,1,2,2,0.6610,2
+2231165,2234080,SAME,clusters_v2:intra,b03,1.0000,1.0000,0.9081,≥ 0.953,sin concepto en algún lado,False,True,0.7140,0.6913,2,1,2,0.5947,0.2860,2,1,2,0.9216,2
+2231168,2234054,SAME,clusters_v2:intra,b03,1.0000,1.0000,0.9081,≥ 0.953,sin concepto en algún lado,False,True,0.6904,0.6243,2,1,2,0.6854,0.3096,1,1,1,0.7500,2
+2244152,2244761,DIFFERENT,pair_decisions:winner_neighbor,b03,0.8567,0.6390,0.0428,0.85–0.90,sin concepto en algún lado,True,True,0.7008,0.7466,0,0,3,0.2660,0.1101,2,3,3,0.2564,3
+2244158,2244761,DIFFERENT,pair_decisions:winner_neighbor,b03,0.8567,0.5307,0.0297,0.85–0.90,sin concepto en algún lado,True,True,0.6496,0.7466,0,0,3,0.3171,0.1101,2,2,2,0.0000,3
+2250302,2250497,SAME,clusters_v2:intra,b03,0.8306,1.0000,0.2052,0.78–0.85,sin concepto en algún lado,False,True,0.5447,0.5194,0,0,0,0.5971,0.2859,1,1,1,0.9375,0

@@ -1551,3 +1551,142 @@ Tamaño máximo de clúster según el método (T12):
   fallos: parte del crecimiento real (probablemente la inferencia en GPU, que no se pudo probar) queda sin explicar. De
   ahí `--max-cycles` y la memoria privada en el log de cada ciclo (D-294) para comprobarlo tras la fusión.
 - Evidencia: [ingeniería §3.1](../evidencia/2026-09-26-ingenieria-refresco-2.md), `docs/evidencia/ingenieria-refresco-2/vectorizer-mem.csv`.
+<!-- agente-arquitectura: H-310 … H-319 (auditoría 2 del pipeline con datos de cv2.5, rama docs/auditoria-pipeline-2). Evidencia: docs/evidencia/2026-09-25-auditoria-pipeline-2.md -->
+
+## H-310 · 2026-09-25 · [Auditoría 2] Flujo del dato en `cv2.5`: el concepto no entra al emparejamiento y el 39 % de los candidatos se «verifica» sin mirar un par
+- El concepto (fase 1) solo se usa para FAMILY (`clustering_v2/pipeline.py`, paso 7); bandas, juez, scorer y average-linkage no lo leen. En el universo de `cv2.5` (106,964 listados), 89,106 (83.3 %) no tienen `concept_key`; 6,731 (6.3 %) no tienen visual (5,257 sin galería, 1,474 con galería sin embedding); 693 no tienen ningún par con otro proveedor; 24,191 (22.6 %) solo tienen pares REJECT.
+- Candidatos: 51,298, de ellos 47,478 (92.6 %) clústeres de un listado y 50,142 con k = 1 identidad. **20,200 (39 %) no tienen ningún par externo que no rechazara una regla**: `score_winners_v2` no carga los REJECT de regla (`band <> 'REJECT' OR band_initial = 'GRAY'`), así que quedan VERIFIED (18,638 con base `none`) o UNVERIFIED sin que nadie mire un par. 140,696 pares GRAY sin decidir tocan candidatos (Σ `p_same` 2,938).
+- Con el prior del build (r 0.160, μ 0.304), el 84.3 % de los productos tiene un proveedor y el 93.2 % ≤ 2; en `cv2.5`, 74,346 de 78,619 clústeres (94.6 %) tienen ≤ 2 identidades: la regla ≤ 2 describe al producto típico y filtra poco.
+- Evidencia: [flujo-cv2.5.md](../evidencia/auditoria-pipeline-2/flujo-cv2.5.md), [auditoría 2 §1](../evidencia/2026-09-25-auditoria-pipeline-2.md).
+
+## H-311 · 2026-09-25 · [Auditoría 2] Un vecino visual de otro proveedor es el mismo producto el 4.5 % (0.78–0.85), 23 % (0.85–0.90), 45 % (0.90–0.93), 79 % (0.93–0.953) y 97 % (≥ 0.953) de las veces
+- Cola `gray` b01–b03 (muestra uniforme por banda, 390 decididos): 10/223, 25/109, 20/44, 11/14; ≥ 0.953 de todas las colas: 28/29. Solo `b03` (pares de `cv2.5`): 11.6 %, 32.0 %, 47.8 %, 3/3.
+- En la población: 57.3 % de los listados tiene ≥ 1 vecino de otro proveedor ≥ 0.85 y **45.3 % tiene ≥ 3** («2 de 3 se parecen»); mediana 1, p90 56; un listado medio tiene 14.4 vecinos en [0.85, 0.953), de los que ≈ 5.2 serían el mismo producto. El número de parecidos lo pone la densidad de la categoría, no la competencia.
+- Evidencia: [vecinos-etiquetas.md](../evidencia/auditoria-pipeline-2/vecinos-etiquetas.md) §1, §4.
+
+## H-312 · 2026-09-25 · [Auditoría 2] El contexto del vecindario separa «parecido» de «igual», pero fuera de muestra añade poco a visual + título
+- Con visual ≥ 0.85: si cada uno es el vecino n.º 1 del otro, 31/37 = 83.8 % son el mismo producto; si el rango pasa de 50, 15/89 = 16.9 %. Con ≤ 2 vecinos ≥ 0.85 alrededor, 31/42 = 73.8 %; con > 30, 47/158 = 29.7 %. Visual ≥ 0.85 y gap ≥ 0.15: 31/33 = 93.9 %.
+- AUC (visual ≥ 0.78, 705 pares): visual 0.810 → + título 0.853 → + vecindario 0.893 en CV 5 × 5; pero entrenando en b01–b02 y probando en `b03`: visual 0.797, + título 0.822, + título + vecindario 0.824, visual + vecindario 0.828 (`ps2` fuera de muestra 0.827). CSLS, gap, rango y SNN solos no ganan al coseno (0.791 / 0.782 / 0.780 / 0.740 frente a 0.813).
+- Uno-a-uno por proveedor (el proveedor del vecino con varios listados cerca): 54.3 % frente a 36.6–43.9 %; separa poco.
+- Evidencia: [vecinos-etiquetas.md](../evidencia/auditoria-pipeline-2/vecinos-etiquetas.md) §3; prueba b01–b02 → b03 en [auditoría 2 §2.3](../evidencia/2026-09-25-auditoria-pipeline-2.md).
+
+## H-313 · 2026-09-25 · [Auditoría 2] El `concept_key` no sirve como llave de bloqueo: cubre el 16.7 % y está fragmentado (9,171 claves para 17,858 listados)
+- 6,578 claves con un solo listado; mediana 1; 5,191 `tipo_objeto` distintos. Dejando uno fuera, los vecinos visuales ≥ 0.93 (≈ 80 % el mismo producto) aciertan el `concept_key` del producto el 18–23 %, el tipo el 37–42 % y el **dominio el 80–86 %**.
+- En las etiquetas: con visual ≥ 0.90, compartir clave da 17/18 positivos (frente a 67/104 sin ella), pero de los 69 positivos con ficha en los dos lados 28 tienen claves distintas y 6 dominios distintos; en el modelo combinado el concepto no añade AUC (0.8936 → 0.8928).
+- Evidencia: [concepto-vecindario.md](../evidencia/auditoria-pipeline-2/concepto-vecindario.md), [vecinos-etiquetas.md](../evidencia/auditoria-pipeline-2/vecinos-etiquetas.md) §2.
+
+## H-314 · 2026-09-25 · [Auditoría 2] Duplicados perdidos junto a candidatos: el 29 % de los auditados tiene uno, ninguno pasa a ≥ 3 identidades y la mitad no son vecinos visuales
+- 10,428 candidatos (20.3 %) tienen un vecino de otra identidad en otro clúster con visual ≥ 0.85; 2,259 (4.4 %) ≥ 0.90; 536 ≥ 0.93; en el top-100 del tester, 4 pares ≥ 0.85 y ninguno ≥ 0.90. Falsos ganadores esperados por esos vecinos (tasas de `gray`): 1,831 (3.6 %) frente a 1,406 (2.7 %) que estima el build.
+- Prueba limpia con `b03` (etiquetado después del build): 35 de 122 candidatos auditados (29 %) tienen un duplicado SAME/VARIANT no fusionado, **0 pasan a ≥ 3 identidades** (todos de 1 a 2). De los 59 positivos de la cola `winners` (b01–b03), **31 (53 %) tienen visual < 0.85 o no tienen foto**.
+- Consecuencia: para la cabeza de la lista, el riesgo no es el vecino visual sino el duplicado con otra foto, la cobertura (H-319) y las reglas de §H-317.
+- Evidencia: [candidatos-vecinos.md](../evidencia/auditoria-pipeline-2/candidatos-vecinos.md) §1–§3.
+
+## H-315 · 2026-09-25 · [Auditoría 2] El top-50 de la recuperación visual se llena en el 37 % de los listados
+- De 100,233 listados con visual, 37,044 tienen la lista de 50 vecinos de otros proveedores llena; en 13,884 el 50.º vecino tiene coseno ≥ 0.85, en 4,429 ≥ 0.90 y en 1,309 ≥ 0.93: ahí un duplicado real a 0.88 solo entra si lo trae otro carril. En las etiquetas el efecto aún es pequeño: el rebuild a 145k dejó fuera 2 de 199 positivos (y 166 de 676 DIFFERENT).
+- Evidencia: [flujo-cv2.5.md](../evidencia/auditoria-pipeline-2/flujo-cv2.5.md) §3, [vecinos-etiquetas.md](../evidencia/auditoria-pipeline-2/vecinos-etiquetas.md) §5.
+
+## H-316 · 2026-09-25 · [Auditoría 2] Revisión visual de 20 entregables con vecino fuerte sin fusionar: 11 de 16 decididos son el mismo producto
+- Muestra estratificada por `rank_v2` (8 GRAY ≥ 0.90, 4 ACCEPT sin fusionar, 8 `PRICE_GAP` ≥ 0.93), veredicto del agente con el protocolo del anotador (no guardado en `pair_labels`): 5 SAME, 6 VARIANT, 5 DIFFERENT, 4 UNSURE (dos fotos marcador, dos original frente a réplica). Por clase: GRAY 5/8, ACCEPT 2/3, `PRICE_GAP` 4/5. `p_same` de los positivos: 0.04–0.31 salvo dos.
+- Entre los 20 primeros `PRICE_GAP` (≥ 0.93): 8 de 13 decididos positivos, casi todos paquetes (×3, ×5, ×10 cajas, ×12, docena).
+- Evidencia: [revision-visual-ejemplos.csv](../evidencia/auditoria-pipeline-2/revision-visual-ejemplos.csv), [auditoría 2 §2.6](../evidencia/2026-09-25-auditoria-pipeline-2.md).
+
+## H-317 · 2026-09-25 · [Auditoría 2] `PRICE_GAP` esconde paquetes y precios con un cero de más; 240 entregables tienen foto marcador
+- Vecinos ≥ 0.90 de candidatos rechazados por `PRICE_GAP`: 1,312 pares; 357 (27 %) con señal de paquete o mayoreo en algún título, 98 con cociente de precios igual (± 40 %) a la cantidad de `title_signals`, 149 con cociente ≈ 10 sin señal de paquete. Ningún par etiquetado de `PRICE_GAP` tiene visual ≥ 0.90 (19 etiquetados con cociente < 0.25, todos DIFFERENT, 4 con visual ≥ 0.85): la precisión 32/32 de la regla no cubre esta zona.
+- `image_duplicates.generic_main_image_products` marca 240 de 24,791 entregables (1.0 %; 0 en el top-100) con foto principal genérica («PRODUCTO PRIVADO», «imagen no disponible», logo de Shopify); la compuerta `sin_foto` no los ve y sus fotos generan vecinos ≥ 0.95 y aristas `PHASH` falsas (una en la muestra: `PHASH` con visual 1.000 entre dos «imagen no disponible»).
+- Evidencia: [candidatos-vecinos.md](../evidencia/auditoria-pipeline-2/candidatos-vecinos.md) §2.2–§2.3.
+
+## H-318 · 2026-09-25 · [Auditoría 2] El 70 % de las aristas ACCEPT queda entre dos clústeres; `VISUAL_TITLE` forma una componente de 13,612 listados
+- 116,853 de 166,353 aristas ACCEPT entre proveedores unen clústeres distintos (`VISUAL_HIGH` 81.9 %, `VISUAL_TITLE` 70.7 %); el 85 % entre clústeres de varios miembros: el average-linkage con arista ausente = 0 exige casi cliques. Componente mayor: 13,612 listados con todas las aristas, 279 sin `VISUAL_TITLE`/`VISUAL_JACCARD`/`TEXT_ONLY`; en las 20 mayores, 2,699 puentes (1,569 `VISUAL_TITLE`).
+- Un cierre transitivo sin control dejaría 133 candidatos (78 entregables) en componentes de ≥ 3 identidades; con solo aristas de alta precisión, 14 (9): para la lista ≤ 2 pesa poco; pesa en la pureza (0.777).
+- Evidencia: [flujo-cv2.5.md](../evidencia/auditoria-pipeline-2/flujo-cv2.5.md) §4.1, [grafo-accept.md](../evidencia/auditoria-pipeline-2/grafo-accept.md).
+
+## H-319 · 2026-09-25 · [Auditoría 2] Con π medido, la lista de candidatos cae de golpe entre π = 0.40 y 0.35; `cv2.5` está en π ≈ 0.44
+- Prior reajustado (`stats.fit_prior` con π) y P(S ≤ 2) recalculado con las unidades guardadas (control con π = 1: diferencia media 1.3·10⁻⁵): P(S ≤ 2 | K̃ = 1) 0.999 / 0.967 / 0.933 / 0.918 / 0.900 y P(S ≤ 2 | K̃ = 2) 0.930 / 0.596 / 0.468 / 0.426 / 0.384 para π = 1 / 0.6 / 0.45 / 0.40 / 0.35; candidatos (cota superior) 53,057 / 48,849 / 46,093 / 41,454 / **0**. El top-100 del tester sigue entero hasta π = 0.40.
+- El colapso es de la selección FDR (con P(S ≤ 2 | k = 1) ≤ 0.90 nadie cumple lfdr ≤ 0.10), no de los productos; la foto de `cv2.5` (π ≈ 0.44, H-280) está justo encima del borde. Cobertura de Chao–Jost sobre los k: 0.363; cobertura por proveedor (listados vistos / `products_count` de mayo–junio): p50 0.51.
+- Evidencia: [cobertura-pi.md](../evidencia/auditoria-pipeline-2/cobertura-pi.md), [cobertura-pi-borde.md](../evidencia/auditoria-pipeline-2/cobertura-pi-borde.md).
+<!-- agente-investigacion: H-280 … H-289 (revisión bibliográfica 05). Evidencia: docs/research/05-anexo-mediciones-2026-09-25.md -->
+
+## H-280 · 2026-09-25 · [Investigación 05] El catálogo de Dropi tiene ≈ 243,000 productos y ≈ 7,180 cuentas de proveedor; el orden «aleatorio» es muestreo con reemplazo y una pasada completa cubre ≈ 63 %
+- Captura–recaptura entre las dos pasadas `deep` (22:04, archivos de `raw_data/processed/`): run1 75,467 productos únicos, run2 103,603, en ambas 32,178 → Chapman **242,977 [241,307–244,646]**. Otros estimadores: `smoke` × run1 236,754 y `smoke` × run2 244,528 (muestra pequeña, ± 6–8 %); ocupación iid dentro de cada pasada 243,001 / 245,723; Schnabel sobre las últimas 300 páginas 242,556 / 248,028. El primer offset vacío daba 239,056 (H-214).
+- Cuentas de proveedor: Chapman 7,179 [7,143–7,216], de las que 6,954 ya se vieron (96.9 %). Los proveedores están casi censados; los productos no: la unión de las dos pasadas cubre 60.5 % del catálogo.
+- Consecuencias: una pasada completa por offset (≈ N avistamientos) cubre `1 − e^(−1)` ≈ 63 %, así que la segunda pasada desde 0 de D-186 dejará la cobertura acumulada en ≈ 86 %, no en ≈ 100 % (el «≈ 20 % de repetidos» de H-217 no es lo que queda fuera). El 90 % pide ≈ 560,000 avistamientos (≈ 27 h); un recorrido proveedor por proveedor da el 100 % con ≈ 9,700 peticiones (≈ 24 h).
+- `cv2.5` se puntuó con π = 1.0 (`docs/evidencia/refresco/winners-cv2.5.json`, `prior.fit_params.pi`): sus P(S ≤ 2) describen la foto. Su universo (106,964 listados) es π ≈ 0.44 del catálogo.
+- Supuestos: población cerrada y la misma probabilidad de aparición para todos; con heterogeneidad, N̂ es una cota inferior.
+- Evidencia: [anexo de research 05 §A](../research/05-anexo-mediciones-2026-09-25.md).
+
+## H-281 · 2026-09-25 · [Investigación 05] `private_product_inventories` (stock de usuarios distintos del proveedor) está en el 2.4 % de los productos y marca clústeres 2.3 veces más saturados
+- En las pasadas `deep`: 3,581 de 147,382 productos (2.43 %), 2,514 usuarios distintos; en `products` de `mse_dev`, 3,840 de 161,364. El índice `v4/index` no trae ventas, vistas ni fecha de creación.
+- En `cv2.5` (SQL de solo lectura), los 2,427 clústeres PRODUCT con algún miembro con inventario privado tienen 1.63 identidades de media frente a 1.27, y **12.0 % con ≥ 3 identidades frente a 5.2 %**. Son candidatos el 59.1 % (65.4 % en el resto) y entregables el 25.0 % (31.7 %): ≈ 600 entregables con inventario privado.
+- Interpretación **no verificada con Dropi**: stock que un dropshipper compró o reservó para vender él, es decir, demanda revelada. La confusión por categoría no está descartada.
+- Evidencia: [anexo de research 05 §B](../research/05-anexo-mediciones-2026-09-25.md).
+
+## H-282 · 2026-09-25 · [Investigación 05] El Ollama del equipo (0.34.4) devuelve logprobs por token; no hay identificadores universales de producto
+- `/api/generate` con `logprobs: true, top_logprobs: 3` devolvió la log-probabilidad del token elegido y de las alternativas (gemma3:4b, 3 tokens, `keep_alive: 0`). La función existe desde v0.12.11. La confianza del juez puede leerse del token en vez de pedirla verbalizada (H-020, H-092). Pendiente: con `format` (esquema JSON), ver si los logprobs son de antes o de después de la máscara de la gramática.
+- `bar_code` y `external_code` están vacíos en los 161,783 productos activos, y `external_id` en los 147,382 de las pasadas: no hay GTIN ni código externo para supervisión distante (a diferencia del WDC Product Corpus o de Mercado Libre).
+- Evidencia: [anexo de research 05 §C–§D](../research/05-anexo-mediciones-2026-09-25.md).
+<!-- agente-skills: H-300 … H-309 (carpeta .claude/: skills, agentes y traspaso; rama docs/claude-skills). Evidencia: docs/evidencia/2026-09-25-claude-skills.md -->
+
+## H-300 · 2026-09-25 · [Skills] La evidencia y los IDs del agente-scraper-profundo no llegaron a la bitácora de MSE
+- La tabla de rangos le asigna H-230…H-239 / D-020…D-029 y enlaza `docs/evidencia/2026-09-25-scraper-deep.md`, que no
+  existe; ni `hallazgos.md` ni `decisiones.md` tienen encabezados de ese rango. H-230 se citaba en `estado-actual.md`
+  (versión de las 09:35) y sigue citado en `docs/evidencia/2026-09-25-sonda-dropi.md` §Lectura sin definirse.
+- Lo que se sabe del modo `deep` está en el docstring de `deep_catalog.py` (DropTools, `feat/scraper-catalog-deep`,
+  `9ff5796b`), en los logs `raw_data/logs/scraper-deep-smoke-*` y en la cronología de las 08:19; H-217 (orquestador)
+  cubre el 400 y los repetidos.
+- Mitigación: la skill `.claude/skills/mse-scraper-dropi` reúne la operación con esas fuentes. Pendiente: escribir la
+  evidencia o corregir el enlace (`.claude/HANDOFF.md` §5).
+- Evidencia: [lint](../evidencia/claude-skills/lint-2223.txt) (enlace roto `README.md:53`); `grep -rn "H-230" docs/`.
+
+## H-301 · 2026-09-25 · [Skills] Las herramientas operativas del día vivían solo en el scratchpad de la sesión
+- En el scratchpad de la sesión (21:50) estaban la consulta SQL por TCP (`q.py`, que leía el `.env` de otro worktree),
+  el registro de tiempos (`run_step.sh`), el muestreo de memoria (`memwatch.ps1`), la espera del corte (`wait_T*.sh`,
+  `pend_T.sql`), las hojas de control de calidad (`spotcheck_sheets.py`) y el brief del anotador
+  (`brief-anotador-b02.md`); ninguno en git, con rutas de esa sesión. Se pierden al cerrarla.
+- Ahora están versionados y generalizados en `.claude/skills/*/scripts/` y probados (evidencia §2).
+- Evidencia: [evidencia §2](../evidencia/2026-09-25-claude-skills.md).
+
+## H-302 · 2026-09-25 · [Skills] Una sonda con `SCRAPER_DEEP_START` crea una pasada nueva y reemplaza `state.json`
+- `DeepCatalogRunner._init_state` (`deep_catalog.py`): con `SCRAPER_DEEP_START` crea un `DeepState(start=…)` nuevo
+  (contadores, `started_at` y `pages_done` a cero); sin él reanuda si el estado no es `completo` y `start > 0`.
+- La sonda de las 13:51 (`start=104760`, 4 páginas) terminó en `max_pages` en 105,000 y la corrida de las 13:53 reanudó
+  desde ahí: funcionó porque la sonda acabó donde se quería seguir. Los 60 ítems de 104,700–104,759 no se pidieron en
+  esa pasada. Desde entonces `state.json` (`started_at` 18:51 UTC, `pages_done`, `seen_total`) y el `total=` del log
+  cuentan solo desde la sonda, y la deduplicación en memoria es por proceso.
+- Consecuencia: la cobertura de una pasada se mide en `mse_dev`, no con los contadores del scraper; una sonda solo en el
+  offset donde se va a reanudar (o copiando antes `state.json`).
+- Evidencia: `raw_data/logs/scraper-deep-probe-104760.log` («SCRAPER_DEEP_START=104760 → pasada nueva desde ese
+  offset»), [entorno-2217.txt](../evidencia/claude-skills/entorno-2217.txt).
+
+## H-303 · 2026-09-25 · [Skills] «No hay pendientes» del vectorizador no significa cero pendientes en SQL
+- `workers/vectorizer.py`: tras `VECTORIZER_MAX_FAILS` (3) intentos sin imágenes válidas, el producto entra en una
+  lista de saltos **en memoria** que `_fetch_pending_products` excluye. A las 19:35 la lista tenía 1,695 productos y el
+  log dijo «No hay pendientes»; la consulta de la espera del corte seguía contando 1,534 anteriores a T (H-275) y
+  1,469 a las 21:57.
+- La lista se pierde en cada reinicio (ventanas de 90 min, D-186): esos productos se reintentan 3 veces por ventana.
+- Consecuencia: el criterio de espera es «No hay pendientes» o el plazo, no cero en SQL; la consulta de pendientes
+  debería excluir los productos cuyas imágenes fallan en `image_hashes` si se quiere un cero alcanzable.
+- Evidencia: `raw_data/logs/vectorizer-20260925.log` (19:35:29 «marcados skip (total en memoria: 1695)», 19:35:52 «No
+  hay pendientes»), [foto-bd-2155.txt](../evidencia/claude-skills/foto-bd-2155.txt).
+
+## H-304 · 2026-09-25 · [Skills] El modelo `ps1` no está en disco: solo existe `models/pair_scorer/ps2`
+- `ls C:/Users/guerr/Documents/*/models/pair_scorer/*` (22:17) devuelve solo
+  `market-saturation-engine/models/pair_scorer/ps2`. `ps1` se entrenó la noche del 24 en un worktree ya borrado; sus
+  701,545 filas de `pair_scores` describen los pares de la noche (H-272).
+- Consecuencia: `score_candidate_pairs --version ps1` y los builds con `--scorer-version ps1` sobre los pares nuevos
+  exigen reentrenarlo (`train_pair_scorer --version ps1`; reproducibilidad no verificada); la recomendación de
+  «mantener `ps1` para auditar» (evidencia de calibración §7.3) no se puede cumplir sin eso. Los artefactos de `ps3`…
+  deben copiarse al checkout principal antes de borrar un worktree.
+- Evidencia: [entorno-2217.txt](../evidencia/claude-skills/entorno-2217.txt).
+
+## H-305 · 2026-09-25 · [Skills] Las filas de `product_images` con el dominio de relleno bajan solas y todas son anteriores al arreglo
+- 21:55: 18,872 filas con `https://cdn.example.com/`; 21:58: 18,782 filas de 18,684 productos, **todas** de productos
+  con `created_at` anterior a las 10:33 (arreglo del loader, D-184) y ninguna posterior. A las 10:26 eran 31,925 (H-216).
+- La bajada es coherente con el upsert del loader (`ON CONFLICT … DO UPDATE SET url`) al recargar productos que la
+  pasada `deep` vuelve a ver, ya con `IMAGE_CDN_BASE`; no se midió producto a producto.
+- Consecuencia: el `UPDATE` de D-184 sigue siendo opcional (los lectores resuelven el relleno) y cada vez afecta a menos
+  filas.
+- Evidencia: [foto-bd-2155.txt](../evidencia/claude-skills/foto-bd-2155.txt).
+
+## H-230 · 2026-09-25 · Tamaño y comportamiento del catálogo de Dropi según el modo `deep` (referencia que faltaba, H-300)
+- Sondeo del agente-scraper-profundo: primer offset vacío ≈ 281,280 → ≈ 239,000 productos; captura–recaptura entre pasadas (H-280): ≈ 243,000 productos y ≈ 7,180 cuentas de proveedor. Dropi devuelve `count: null` en `v4/index` con o sin `no_count`.
+- Una pasada por offset con esperas de 2–4 s tarda ≈ 14 h de reloj (hoy: 08:23 → ≈ 23:10 con una interrupción) y no da ningún 429 (≈ 12 peticiones/min frente a un límite de 50 por ventana). Evidencia completa: `docs/evidencia/2026-09-25-scraper-deep.md`.
