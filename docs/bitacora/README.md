@@ -57,7 +57,11 @@ estaban en D-012 (H-145).
 | agente-ranking (compuerta de valor `ranking-v2`, `is_deliverable`/`rank_v2`, exportación para el tester) † | H-260…H-269 | D-230…D-239 | [winners-v2.md §12](../winners-v2.md), [evidencia](../evidencia/2026-09-25-ranking-v2.md) |
 | agente-refresco (refresco del pipeline sobre el catálogo ampliado: pares, `ps2`, build `cv2.5`, ganadores, publicación) † | H-270…H-279 | D-240…D-249 | [evidencia](../evidencia/2026-09-25-refresco-cv2.5.md) |
 | agente-investigacion † (revisión bibliográfica 05: pasos entre el clasificador y el clusterizador) | H-280…H-289 | D-250…D-259 | [research 05](../research/05-revision-bibliografica-2026-09-25.md) |
-| **libres** | **H-155…H-159, H-177…H-179, H-290 en adelante** | **D-090…D-099, D-135…D-139, D-166…D-169, D-260 en adelante** | — |
+| agente-skills † (`.claude/`: skills, agentes, handoff; rama `docs/claude-skills`) | H-300…H-309 | D-270…D-279 | [.claude/README.md](../../.claude/README.md) |
+| agente-arquitectura † (auditoría 2 del pipeline con `cv2.5`, pasos faltantes; rama `docs/auditoria-pipeline-2`) | H-310…H-319 | D-280…D-289 | [evidencia](../evidencia/2026-09-25-auditoria-pipeline-2.md) |
+| agente-ingenieria † (enriquecimiento dentro de los pares, informes con el scorer del build, fuga del vectorizador; rama `fix/refresco-2`) | H-320…H-329 | D-290…D-299 | [evidencia](../evidencia/2026-09-26-ingenieria-refresco-2.md) |
+| agente-ps3 † (scorer `ps3` con 900 etiquetas, umbrales `psb-v3`) | H-330…H-339 | D-300…D-309 | [evidencia](../evidencia/2026-09-26-scorer-ps3.md) |
+| **libres** | **H-155…H-159, H-177…H-179, H-340 en adelante** | **D-090…D-099, D-135…D-139, D-166…D-169, D-310 en adelante** | — |
 
 Una sesión nueva pide un rango libre al orquestador (o al dueño) y lo anota en esta tabla **antes** de escribir
 el primer ID. Si dos entradas comparten ID por error (ya pasó con H-003, ver H-146), no se renumera la antigua: se
