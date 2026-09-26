@@ -10,8 +10,10 @@ no escribe ``winners_v2``.
 **Muestra** (H-373: el build entero no terminó en 20 min con 167,740 listados). ``--sample N`` puntúa una muestra
 estratificada de ≈ N clústeres PRODUCT y ``--top N`` añade en censo los N primeros entregables persistidos
 (``rank_v2``; ``rank`` si el build no tiene ranking). Estratos, con datos baratos (listados de hoy y ``winners_v2``
-persistido): ``top``; ``cuentas>identidades`` (en censo si cabe en la mitad de la muestra: ahí ocurren todos los
-cambios de k); ``candidato`` (``is_candidate`` persistido); ``k≤2 no candidato``; ``k 3–5``; ``k≥6`` (k en cuentas). Los
+persistido): ``top``; ``cuentas>identidades`` con ≤ 2 identidades (en censo si cabe en la mitad de la muestra);
+``candidato`` (``is_candidate`` persistido); ``k≤2 no candidato``. Los clústeres con ≥ 3 identidades no se puntúan: con
+k > 2 en las dos cuentas no son elegibles en ninguna (sus transiciones de k salen exactas de los listados de hoy), y sus
+miles de pares pendientes harían ~100 veces más lento el soporte del posterior de toda la muestra (H-381). Los
 clústeres sin listados vendibles hoy no entran en ninguna medida. Asignación proporcional con un mínimo por estrato y
 semilla fija. El prior, λ, ``cluster_of`` y las familias salen del build entero (``load_build(cluster_ids=...)``); los
 pares, sus etiquetas y ``pair_scores`` solo de los miembros de la muestra. Los candidatos se eligen con la FDR
@@ -67,7 +69,8 @@ from saturation_engine.services.winners_v2.scoring import load_build, score_buil
 SAMPLE_SEED = 20260926
 MIN_PER_STRATUM = 100
 TOP, MORE_ACCOUNTS, CANDIDATE = "top", "cuentas>identidades", "candidato"
-STRATA = (TOP, MORE_ACCOUNTS, CANDIDATE, "k≤2 no candidato", "k 3–5", "k≥6")
+STRATA = (TOP, MORE_ACCOUNTS, CANDIDATE, "k≤2 no candidato")
+NOT_SCORED = "≥ 3 identidades (no se puntúa)"
 NO_SELLABLE = "sin vendibles"
 STATUSES = ("VERIFIED", "PENDING", "UNVERIFIED", "REJECTED")
 
@@ -164,25 +167,24 @@ def head_of_list(winners: Mapping[int, tuple], n: int) -> list[int]:
 
 def assign_strata(frame: Mapping[int, tuple[int, int]], winners: Mapping[int, tuple],
                   top_ids: Iterable[int] = ()) -> dict[str, list[int]]:
-    """Estrato de cada clúster (pura); ``sin vendibles`` = sin listados vendibles hoy (fuera de toda medida)."""
+    """Estrato de cada clúster (pura). ``sin vendibles`` = sin listados vendibles hoy (fuera de toda medida);
+    ``≥ 3 identidades`` = no elegible ni contando cuentas ni identidades (no se puntúa)."""
     top = set(top_ids)
-    out: dict[str, list[int]] = {h: [] for h in (*STRATA, NO_SELLABLE)}
+    out: dict[str, list[int]] = {h: [] for h in (*STRATA, NOT_SCORED, NO_SELLABLE)}
     for cid in sorted(frame):
         n_acc, n_idn = frame[cid]
         if cid in top:
             h = TOP
         elif n_acc == 0:
             h = NO_SELLABLE
+        elif n_idn >= 3:
+            h = NOT_SCORED
         elif n_acc > n_idn:
             h = MORE_ACCOUNTS
         elif winners.get(cid, (False,))[0]:
             h = CANDIDATE
-        elif n_acc <= 2:
-            h = "k≤2 no candidato"
-        elif n_acc <= 5:
-            h = "k 3–5"
         else:
-            h = "k≥6"
+            h = "k≤2 no candidato"
         out[h].append(cid)
     return out
 
@@ -359,10 +361,12 @@ def main(argv: list[str] | None = None) -> int:
     if ps_info.get("provenance_warning"):
         w(f"- **Aviso de procedencia:** {ps_info['provenance_warning']}")
     if sampled:
-        n_all = sum(len(strata[h]) for h in STRATA)
+        n_all = sum(len(strata[h]) for h in (*STRATA, NOT_SCORED))
         w(f"- **Es una muestra, no el build entero (H-373):** {len(cluster_ids):,} de {n_all:,} clústeres PRODUCT con "
-          f"listados vendibles hoy ({len(strata[NO_SELLABLE]):,} sin vendibles no entran en ninguna medida); semilla "
-          f"{args.seed}. Prior, λ y `cluster_of` del build entero; pares y `pair_scores` solo de la muestra. Los "
+          f"listados vendibles hoy ({len(strata[NO_SELLABLE]):,} sin vendibles no entran en ninguna medida; "
+          f"{len(strata[NOT_SCORED]):,} con ≥ 3 identidades no se puntúan: no son elegibles en ninguna de las dos "
+          f"cuentas); semilla {args.seed}. Prior, λ y `cluster_of` del build entero; pares y `pair_scores` solo de la "
+          "muestra. Los "
           "candidatos salen de la FDR bayesiana ponderada por N_h / n_h (estima el corte del build: "
           f"cuentas p ≥ {cell(sel_acc['p_cutoff'])}, identidades p ≥ {cell(sel_idn['p_cutoff'])}). «muestra» = "
           "clústeres de la muestra; «≈ build» = estimación ponderada (Horvitz–Thompson por estrato). Los estratos "
@@ -377,7 +381,8 @@ def main(argv: list[str] | None = None) -> int:
         w("")
         out += table(["estrato", "clústeres en el build", "en la muestra", "peso"],
                      [[h, len(strata[h]), len(chosen[h]),
-                       f"{len(strata[h]) / len(chosen[h]):.2f}" if chosen[h] else "—"] for h in STRATA])
+                       f"{len(strata[h]) / len(chosen[h]):.2f}" if chosen[h] else "—"] for h in STRATA]
+                     + [[NOT_SCORED, len(strata[NOT_SCORED]), 0, "—"], [NO_SELLABLE, len(strata[NO_SELLABLE]), 0, "—"]])
 
     w("## 1. Resumen")
     w("")
@@ -392,7 +397,12 @@ def main(argv: list[str] | None = None) -> int:
         b = [r for r in idn.rows if pred(r)]
         row = [lab, len(a), len(b), len(b) - len(a)]
         if show_est:
-            row += [est(W(a)), est(W(b)), est(W(b) - W(a))]
+            if lab.startswith("clústeres con"):  # exact over the whole build: today's listings (frame)
+                fa = sum(1 for n_acc, n_idn in frame.values() if (1 <= n_acc <= thr if "≤ 2" in lab else n_acc > n_idn))
+                fb = sum(1 for n_acc, n_idn in frame.values() if (1 <= n_idn <= thr if "≤ 2" in lab else n_acc > n_idn))
+                row += [f"{fa:,} (exacto)", f"{fb:,} (exacto)", f"{fb - fa:,} (exacto)"]
+            else:
+                row += [est(W(a)), est(W(b)), est(W(b) - W(a))]
         rows.append(row)
     fa = sel_acc["fdr"] if sel_acc else acc.fdr.fdr
     fb = sel_idn["fdr"] if sel_idn else idn.fdr.fdr
@@ -403,6 +413,10 @@ def main(argv: list[str] | None = None) -> int:
         head = ["medida", "cuentas (muestra)", f"identidades {args.version} (muestra)", "diferencia (muestra)",
                 "cuentas ≈ build", "identidades ≈ build", "diferencia ≈ build"]
     out += table(head, rows)
+    if show_est:
+        w(f"Los estados se cuentan sobre los clústeres puntuados (≤ 2 identidades); los {len(strata[NOT_SCORED]):,} con "
+          "≥ 3 identidades no se puntúan (no son elegibles ni candidatos en ninguna de las dos cuentas).")
+        w("")
     if winners:
         sample_ids = list(B)
         persisted_c = sum(1 for v in winners.values() if v[0])
@@ -448,10 +462,15 @@ def main(argv: list[str] | None = None) -> int:
                "candidatos después (muestra)"]
     out += table(hdr, [[k[0], k[1], n] + ([est(trans_w[k])] if show_est else [])
                        + [cand[(k, "before")], cand[(k, "after")]] for k, n in sorted(trans.items())], left=0)
-    if sampled and len(chosen[MORE_ACCOUNTS]) == len(strata[MORE_ACCOUNTS]):
-        w(f"El estrato `{MORE_ACCOUNTS}` está en censo: las transiciones de k de esta tabla son las del build entero "
-          "(salvo las de la cabeza, que también está en censo).")
+    if sampled:
+        exact = Counter((n_acc, n_idn) for n_acc, n_idn in frame.values() if n_acc != n_idn)
+        w(f"Transiciones exactas en el build entero (listados de hoy, sin puntuar): "
+          + ", ".join(f"{a} → {b}: {n:,}" for (a, b), n in sorted(exact.items())) + ".")
         w("")
+        if len(chosen[MORE_ACCOUNTS]) == len(strata[MORE_ACCOUNTS]):
+            w(f"El estrato `{MORE_ACCOUNTS}` (≤ 2 identidades) está en censo, como la cabeza: los candidatos antes y "
+              "después de esta tabla son los del build entero para esas transiciones.")
+            w("")
     # pending units that pointed to another account of the same identity disappear
     pa = sum(len(r.evidence.units) for r in acc.rows)
     pb = sum(len(r.evidence.units) for r in idn.rows)

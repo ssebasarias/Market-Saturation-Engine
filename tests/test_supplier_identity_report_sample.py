@@ -76,13 +76,14 @@ def test_weighted_fdr_equals_bayes_fdr_with_unit_weights_and_uses_weights(rep):
 
 
 def test_strata_and_head_of_list(rep):
-    frame = {1: (1, 1), 2: (2, 1), 3: (2, 2), 4: (0, 0), 5: (4, 4), 6: (7, 7), 7: (1, 1)}
+    frame = {1: (1, 1), 2: (2, 1), 3: (2, 2), 4: (0, 0), 5: (4, 4), 6: (7, 7), 7: (1, 1), 8: (4, 2), 9: (5, 3)}
     winners = {1: (True, 1, 3), 3: (False, None, None), 7: (True, None, 1), 2: (True, 2, 2)}
     assert rep.head_of_list(winners, 1) == [1]
     assert rep.head_of_list({c: (v[0], None, v[2]) for c, v in winners.items()}, 2) == [7, 2]  # no ranking: rank
     s = rep.assign_strata(frame, winners, top_ids=[1])
-    assert s["top"] == [1] and s["cuentas>identidades"] == [2] and s["candidato"] == [7]
-    assert s["k≤2 no candidato"] == [3] and s["k 3–5"] == [5] and s["k≥6"] == [6] and s["sin vendibles"] == [4]
+    assert s["top"] == [1] and s["cuentas>identidades"] == [2, 8] and s["candidato"] == [7]
+    assert s["k≤2 no candidato"] == [3] and s["sin vendibles"] == [4]
+    assert s[rep.NOT_SCORED] == [5, 6, 9]  # >= 3 identities: not eligible counting accounts or identities
 
 
 # ── con BD ───────────────────────────────────────────────────────────────────
@@ -145,7 +146,8 @@ def test_report_on_a_sample_says_it_is_a_sample(rep, build, tmp_path):  # noqa: 
     assert "--sample 4 --top 1" in text and "### Estratos" in text and "| top | 1 | 1 | 1.00 |" in text
     assert "Comprobación con la lista persistida" in text and "**Cabeza (censo de los 1 primeros" in text
     assert "| 2 | 1 |" in text  # B: 2 accounts -> 1 identity (census stratum or the head)
-    assert "cuentas ≈ build" in text
+    assert "cuentas ≈ build" in text and "(exacto)" in text and "Transiciones exactas en el build entero" in text
+    assert "2 → 1: 1" in text and "3 → 2: 1" in text  # B and D, from today's listings
 
     # the whole build (the old path) still works and does not claim to be a sample
     out2 = tmp_path / "identidad-entero.md"

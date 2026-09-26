@@ -893,7 +893,9 @@ def score_build(data: BuildData, cfg: Mapping | None = None, *, prior: st.Prior 
         prior = st.fit_prior(counts, rho=float(statistics.fmean(rhos)), lam=lam_base, pi=pi)
         prior = st.Prior(r=prior.r, mu=prior.mu, method=prior.method, n_obs=prior.n_obs, loglik=prior.loglik,
                          fit_params={**prior.fit_params, "counts_source": data.prior_source})
-    k_max = max([p[0].k + sum(p[7]) for p in prep] + [k for k, _ in (data.population or [])] + [thr + 1])
+    # (a sample's smax comes from the sample: a larger support only adds prior tail < 1e-12 to p_low, and the k of
+    # the whole build would make every posterior of the sample ~100x slower, H-381)
+    k_max = max([p[0].k + sum(p[7]) for p in prep] + [thr + 1])
     smax = st.support_size(k_max, prior, pi)
 
     rows: list[ClusterScore] = []
