@@ -396,7 +396,26 @@ top-100 entregable, con foto, enlace a Dropi y columnas para el veredicto, está
 6. **π ≈ 0.11** (H-214): la compuerta no arregla que `cv2.3` se construyó sobre el 11 % del catálogo; la lista útil es la
    del build sobre el catálogo completo.
 
-### 12.7 Cómo re-ejecutar
+### 12.7 `ranking-v2m`: la compuerta `sin_foto` ve las fotos marcador (**propuesta**, D-332)
+
+`RANKINGS["ranking-v2m"]` = ranking-v2 con `gate.exclude_placeholder_photo = True` (lo único distinto; el orden no cambia).
+Un listado cuya foto principal es un marcador («PRODUCTO PRIVADO», «imagen no disponible», logo de tienda, tabla de medidas,
+cuadro en blanco; la misma detección que `bands-v3`, `image_duplicates.placeholder_main_images(small_files=False)`,
+[cluster-v2.md §10.2](cluster-v2.md)) no cuenta como foto:
+
+- si otro listado del clúster tiene foto válida, el candidato pasa y la tarjeta muestra esa foto;
+- si todos los listados con URL tienen marcador, `photo_status = placeholder` y el candidato falla `sin_foto`;
+- `ranking_breakdown.gate.values.photo_placeholders` cuenta los listados con marcador (en ranking-v2 también se registra, pero no
+  excluye); el resumen del comando trae `ranking.photo_placeholder` (candidatos con algún listado marcador, con todos, y si la
+  compuerta los contó).
+
+En `cv2.5` (24,791 entregables de ranking-v2): 217 tienen algún listado con foto marcador y **209 dejarían de ser entregables**,
+ninguno del top-100 (H-364; [evidencia §5.3](evidencia/2026-09-26-bands-v3.md)). `ranking-v2` no cambia: sus filas escritas
+siguen significando lo mismo (`ranking_version` distingue las dos). Uso: `score_winners_v2 --build <b> --ranking ranking-v2m
+[--ranking-only]`; se recomienda junto con `--bands bands-v3` en el build (D-333): la guarda de marcador de las bandas puede
+soltar candidatos cuya única foto es el banner y esta compuerta los saca de la lista.
+
+### 12.8 Cómo re-ejecutar
 
 ```bash
 py manage.py migrate saturation_engine 0024
@@ -404,5 +423,6 @@ py manage.py score_winners_v2 --build cv2.3 --ranking ranking-v2 --ranking-only 
 py manage.py score_winners_v2 --build cv2.5 --ranking ranking-v2          # build nuevo: v1 + ranking-v2
 py scripts/ranking_report.py --build cv2.3 --top 50 --all-builds --out docs/evidencia/ranking-v2/informe-cv2.3.md
 py scripts/export_winners_for_tester.py --build cv2.3 --top 100 --deliverable-only --out docs/evidencia/tester/cv2.3/
-py -m pytest -q tests/test_winners_v2_ranking.py tests/test_api_v2.py
+py manage.py score_winners_v2 --build cv2.5 --ranking ranking-v2m --ranking-only --dry-run   # D-332 (propuesta)
+py -m pytest -q tests/test_winners_v2_ranking.py tests/test_api_v2.py tests/test_placeholder_photos.py
 ```

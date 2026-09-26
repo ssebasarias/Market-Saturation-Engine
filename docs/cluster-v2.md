@@ -234,11 +234,12 @@ py scripts/cluster_scorer_report.py --before cv2.1 --after cv2.2         # tabla
 - Los 133 ACCEPT comparten p = 0.922, el último bloque de la isotónica, y el average-linkage solo fusiona 39.
 - Con `--no-scorer`, el mismo código reproduce `cv2.1` a nivel PRODUCT.
 
-## 10. Configuraciones de bandas: `bands-v2vt` (**vigente**, D-183), `bands-v2` (propuesta), `bands-v1` (anterior)
+## 10. Configuraciones de bandas: `bands-v2vt` (**vigente**, D-183), `bands-v3` y `bands-v2` (propuestas), `bands-v1` (anterior)
 
 | `--bands` | estado | qué es |
 |---|---|---|
 | `bands-v2vt` | **vigente** (D-183; config D-222) | las guardas de `bands-v2` con `VISUAL_TITLE` **activa**: la opción intermedia (precisión de co-agrupación 31/35 = 88.6 %, recobrado 32.6 % sobre las etiquetas CLAUDE en la réplica de laboratorio, [builds-lab.md](evidencia/calibracion/builds-lab.md)) mientras no se recalibre la `q` de ganadores (D-216) |
+| `bands-v3` | **propuesta** (D-330, D-331; adopción recomendada en D-333) | `bands-v2vt` + `PRICE_GAP` consciente de paquetes (GRAY en vez de REJECT) + guarda de foto marcador (`PHASH`/`VISUAL_HIGH` y el scorer no aceptan a través de un banner); §10.2 |
 | `bands-v2` | propuesta (D-210) | guardas + `VISUAL_TITLE` apagada (con `ps2 · psb-v2`: 22/23 = 95.7 %, recobrado 23.2 %, misma fuente) |
 | `bands-v1` | anterior; **sigue siendo el defecto** del comando para reproducir los builds `cv2.1`…`cv2.3` | reglas D-041 + D-109 |
 
@@ -289,6 +290,40 @@ que una guarda detiene queda **GRAY** con motivo propio (lo decide el scorer o e
 - **Riesgo antes de adoptarla (D-216):** apagar `VISUAL_TITLE` y las demás guardas manda ~6,400 pares aceptados a GRAY;
   con `p_same` subconfiado (H-243) los ganadores los cuentan poco y los candidatos pendientes crecen (+1,392 productos del
   universo de `cv2.3` en candidatos de `cv2.4-lab`). Recalibrar la `q` de ganadores va con la adopción.
+
+### 10.2 `bands-v3` — propuesta del agente-bandas (D-330, D-331)
+
+Arregla las dos reglas que la auditoría 2 encontró escondiendo o fabricando pares (H-317, D-283). Lo que cambia queda
+**GRAY** (juez, etiquetas, cola de verificación; para ganadores, un duplicado pendiente con q = `p_same`), nunca ACCEPT: ninguna
+regla acepta más que en `bands-v2vt`. Evidencia: [2026-09-26-bands-v3.md](evidencia/2026-09-26-bands-v3.md).
+
+| clave (`BANDS_V3`) | valor | qué hace | motivo |
+|---|---|---|---|
+| `price_gap_pack_aware` | `True` | un par con cociente de precios < 0.25 y `title_core` distinto **no** es `PRICE_GAP` si tiene la misma foto y (algún título vende paquete/cantidad **o** 1/cociente ∈ `pack_price_ratio_band`) | `GRAY_PACK_PRICE` |
+| `pack_visual_min` / `pack_phash_max` | 0.93 / 2 | «la misma foto»: visual ≥ 0.93 (el vecino es el mismo producto ≈ 79 % de las veces, H-311) o pHash ≤ 2; nunca con foto marcador | — |
+| `pack_price_ratio_band` | [8, 12] | un cero de más o de menos en el precio | — |
+| `pack_price_blocks_scorer` | `True` | el scorer no acepta un `GRAY_PACK_PRICE` (sí puede rechazarlo): no hay etiquetas en esa zona y aceptaría perfumes originales frente a réplicas (H-362) | — |
+| `placeholder_photo_guard` | `["PHASH", "VISUAL_HIGH"]` | esas reglas no aceptan si una foto principal es marcador («PRODUCTO PRIVADO», «imagen no disponible», logo de tienda, tabla de medidas, cuadro en blanco) | `GRAY_PLACEHOLDER_PHOTO` |
+| `placeholder_photo_blocks_scorer` | `True` | el scorer (primera feature: coseno visual) no acepta un par con foto marcador; sí puede rechazarlo | — |
+
+- **Paquete o cantidad en el título** (`bands.pack_signal`): «x5», «x 10», «x200und», «12 unid», «3 pares», «docena», «pack»,
+  «paquete», «set de», «lote de», «caja de 12 / caja x 24 / caja de sachets», «unidades», «al por mayor», «mayoreo»; no son
+  paquete las medidas («30 x 40», «x 30 cm», «X 100 ML»), «caja de herramientas», «Unidad mancuerna» ni un número con cero
+  delante («01 Caja Sorpresa»).
+- **Foto marcador** (`image_duplicates.placeholder_main_images(small_files=False)`, que el pipeline llama si la config lo pide:
+  `bands.needs_placeholders`, `data.attach_placeholder_images`; ≈ 10 s): la detección de la cola de revisión (H-150/H-152) sin la
+  regla de archivo < 3 KB (marca miniaturas reales) y con nombres de archivo («privado», «no disponible», «sin imagen»; «logo» y
+  «shopify» solo si el nombre no dice nada más o la foto se reutiliza en ≥ 2 listados), pHash plano, tres pHash conocidos y el
+  pHash exacto en ≥ 6 productos con títulos incoherentes. No se fía del hash si la misma URL tiene otro pHash en la galería
+  (hash desalineado por el loader, H-365). En `cv2.5`: 860 listados.
+- **Medido:** en las 900 etiquetas CLAUDE (sin circularidad) `bands-v3` = `bands-v2vt` (80/90 = 88.9 %, recobrado 40.2 %) salvo un
+  UNSURE que deja de aceptarse: 0 falsos ACCEPT nuevos; los 8 pares de paquete de la revisión de la auditoría pasan a GRAY y los
+  5 DIFFERENT siguen en `PRICE_GAP`; en `cv2.5`, 599 `PRICE_GAP` → GRAY y 2,055 aristas `PHASH`/`VISUAL_HIGH` entre banners dejan
+  de aceptarse (H-360…H-363).
+- **Cómo se usa:** `py manage.py build_clusters_v2 --build <b> --bands bands-v3 --scorer-version ps2 --judge-cache-only
+  [--dry-run]`; el resumen trae `bands_v3` (marcadores por motivo, pares con marcador, pares con señal de paquete) y
+  `scorer.applied.accept_blocked`. Se recomienda junto con `score_winners_v2 --ranking ranking-v2m` ([winners-v2.md
+  §12.7](winners-v2.md), D-333).
 
 ## 11. Identidad de proveedor (`--supplier-identity`, `sg-v1`; D-183 (4), D-221)
 
