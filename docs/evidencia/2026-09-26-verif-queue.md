@@ -136,6 +136,7 @@ py manage.py score_winners_v2 --build cv2.5 --ranking ranking-v2 --dry-run --jso
 ```bash
 py -m pytest -q        # 23:48, BD de pruebas propia del worktree (D-121)
 # 1016 passed, 3 warnings in 66.04s
+# tras fusionar desarrollo (0ef890a, con fix/refresco-2) en la rama, 23:58: 1046 passed, 3 warnings in 75.13s
 py -m pytest -q tests/test_verif_queue.py tests/test_winners_v2_claude_basis.py    # 6 + 9 tests nuevos
 ```
 
