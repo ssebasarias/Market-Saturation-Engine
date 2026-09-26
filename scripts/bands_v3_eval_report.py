@@ -319,6 +319,8 @@ def section_population(args, cat) -> None:
     band = np.where(np.nan_to_num(vis, nan=0) >= 0.953, "visual ≥ 0.953",
                     np.where(np.nan_to_num(vis, nan=0) >= 0.93, "visual 0.93–0.953", "solo pHash ≤ 2"))
     fin = res["bands-v3"][2]
+    pv = pg["p_same"].to_numpy(dtype=np.float64)
+    would = resc & (np.nan_to_num(pv, nan=-1.0) >= ACC)  # the scorer would accept them without pack_price_blocks_scorer
     w(f"## 3. Población de `{b}`")
     w()
     w("### 3.1 `PRICE_GAP` → GRAY (`GRAY_PACK_PRICE`)")
@@ -333,13 +335,14 @@ def section_population(args, cat) -> None:
     rows_t = []
     for bname in ("visual ≥ 0.953", "visual 0.93–0.953", "solo pHash ≤ 2"):
         m = band == bname
-        rows_t.append([bname, int(m.sum()), int((m & resc).sum()), int((m & resc & (fin == bd.ACCEPT)).sum()),
+        rows_t.append([bname, int(m.sum()), int((m & resc).sum()), int((m & would).sum()),
+                       int((m & resc & (fin == bd.ACCEPT)).sum()),
                        int((m & resc & (fin == bd.REJECT)).sum()), int((m & resc & (fin == bd.GRAY)).sum())])
-    rows_t.append(["total", len(pg), int(resc.sum()), int((resc & (fin == bd.ACCEPT)).sum()),
+    rows_t.append(["total", len(pg), int(resc.sum()), int(would.sum()), int((resc & (fin == bd.ACCEPT)).sum()),
                    int((resc & (fin == bd.REJECT)).sum()), int((resc & (fin == bd.GRAY)).sum())])
     w()
-    table(["banda de la foto", "`PRICE_GAP` con misma foto", "→ GRAY (reglas v3)", "… scorer ACCEPT (p ≥ 0.5)",
-           "… scorer REJECT (p < 0.005)", "… siguen GRAY"], rows_t)
+    table(["banda de la foto", "`PRICE_GAP` con misma foto", "→ GRAY (reglas v3)",
+           "p ≥ 0.5 (el scorer los aceptaría)", "final ACCEPT", "final REJECT (p < 0.005)", "final GRAY"], rows_t)
     # judge cache over the rescued pairs
     rp = pg[resc]
     nj = 0
@@ -350,15 +353,19 @@ def section_population(args, cat) -> None:
     w(f"- Veredictos del juez en caché para los rescatados (cualquier modelo): {nj:,} pares (el build solo usa "
       "`qwen3:8b` · `pj-v2`).")
     # examples
-    ex = rp.assign(fin=fin[resc], reason=res["bands-v3"][3][resc]).sort_values("p_same", ascending=False).head(15)
+    ex = rp.assign(fin=fin[resc], reason=res["bands-v3"][3][resc]).sort_values("p_same", ascending=False)
+    ex = ex.head(max(15, int(would.sum())))
     tmap = dict(zip(cat.pids.tolist(), cat.title.tolist()))
     pmap = dict(zip(cat.pids.tolist(), cat.price.tolist()))
+    ex[["pid_a", "pid_b", "visual_cos", "phash_min_hamming", "price_ratio", "pack_signal", "p_same"]].to_csv(
+        Path(args.out_dir) / "rescatados-p-alto.csv", index=False)
     rows_e = [[f"{r.pid_a}-{r.pid_b}", r.visual_cos, r.phash_min_hamming, 1 / r.price_ratio if r.price_ratio else None,
                "sí" if r.pack_signal else "", r.p_same, r.fin,
                f"{tmap.get(r.pid_a, '')[:30]} ({pmap.get(r.pid_a, float('nan')):,.0f}) ‖ "
                f"{tmap.get(r.pid_b, '')[:30]} ({pmap.get(r.pid_b, float('nan')):,.0f})"] for r in ex.itertuples()]
     w()
-    w("Los 15 rescatados con más `p_same` (títulos y precio de hoy):")
+    w(f"Los {len(ex)} rescatados con más `p_same` (los {int(would.sum())} primeros tienen p ≥ 0.5: `pack_price_blocks_scorer` "
+      "los deja GRAY; títulos y precio de hoy):")
     w()
     table(["par", "visual", "pHash", "cociente", "paquete", "p ps2", "final v3", "títulos (precio)"], rows_e)
 
@@ -403,7 +410,7 @@ def section_population(args, cat) -> None:
     JS["price_gap"] = {"n_price_gap": int(n_pg), "same_photo": len(pg), "rescued": int(resc.sum()),
                        "by_pack_only": int((resc & pack & ~ratio).sum()), "by_ratio_only": int((resc & ratio & ~pack).sum()),
                        "by_both": int((resc & pack & ratio).sum()), "marker_not_rescued": int((marker & (pack | ratio)).sum()),
-                       "final": dict(Counter(fin[resc])), "judge_cached": int(nj),
+                       "final": dict(Counter(fin[resc])), "judge_cached": int(nj), "would_accept": int(would.sum()),
                        "touched": {k: split(v) for k, v in tch.items()}, "drop": split(drop)}
 
     # --- placeholder guard on the ACCEPT edges ---------------------------------------------------------------------
@@ -433,7 +440,7 @@ def section_population(args, cat) -> None:
     stop_all = rule_stop | scorer_stop
     w(f"- Aristas que bands-v3 deja de aceptar: **{int(stop_all.sum()):,}** (`PHASH`/`VISUAL_HIGH` de reglas "
       f"{int(rule_stop.sum()):,} → `GRAY_PLACEHOLDER_PHOTO`; `SCORER_ACCEPT` {int(scorer_stop.sum()):,} → GRAY). Tras el "
-      f"scorer (no puede aceptarlas): {dict(Counter(after[stop_all]))}.")
+      f"scorer (no puede aceptarlas): { {str(k): v for k, v in Counter(after[stop_all].tolist()).items()} }.")
     inside = defaultdict(int)
     for a, bb_, s in zip(acc["pid_a"].tolist(), acc["pid_b"].tolist(), stop_all.tolist()):
         if s and mem.get(a) is not None and mem.get(a) == mem.get(bb_):
@@ -449,7 +456,8 @@ def section_population(args, cat) -> None:
     JS["placeholder_edges"] = {"accept_with_marker": int(mk.sum()), "by_reason": {r: int(v) for r, v in
                                                                                    Counter(acc["reason"][mk]).items()},
                                "stopped_rules": int(rule_stop.sum()), "stopped_scorer": int(scorer_stop.sum()),
-                               "after_scorer": dict(Counter(after[stop_all])), "clusters": len(cl),
+                               "after_scorer": {str(k): v for k, v in Counter(after[stop_all].tolist()).items()},
+                               "clusters": len(cl),
                                "clusters_candidates": n_cand, "clusters_deliverables": n_del,
                                "clusters_ge3_identities": n_sat}
 
@@ -510,6 +518,7 @@ def main() -> int:
     ap.add_argument("--skip", default="", help="secciones a saltar: labels,review,population,ranking")
     args = ap.parse_args()
     skip = {s.strip() for s in args.skip.split(",") if s.strip()}
+    Path(args.out_dir).mkdir(parents=True, exist_ok=True)
     t0 = time.perf_counter()
     read_only()
     say("catálogo del universo y fotos marcador")
@@ -538,7 +547,6 @@ def main() -> int:
         section_ranking(args)
     w(f"_Tiempo: {time.perf_counter() - t0:.0f} s._")
     out = Path(args.out_dir)
-    out.mkdir(parents=True, exist_ok=True)
     (out / "informe-bands-v3.md").write_text("\n".join(OUT) + "\n", encoding="utf-8")
     (out / "informe-bands-v3.json").write_text(json.dumps(JS, ensure_ascii=False, indent=1, default=str),
                                               encoding="utf-8")
