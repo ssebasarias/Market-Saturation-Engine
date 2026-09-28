@@ -524,6 +524,7 @@ plegable profesional multifuncional multifuncion impermeable resistente ergonomi
 plastico algodon metal metalico aluminio vidrio bambu tela lana silicona espuma poliester nylon cristal inoxidable
 suave comodo comoda clasico clasica casual natural organico sencillo basico practico silencioso silenciosa
 tradicional moderno moderna fino fina liviano liviana ligero ligera resistente duradero duradera
+nano micro multi hiper extra bio eco
 """.split())
 
 #: What follows one of these in a title is a gift, an accessory or the second product of a combo («irrigador oral kit
@@ -568,7 +569,7 @@ CONCEPT_V1.update({
     "name_max_df": 2,  # a word of <= 2 identities is a name (brand, model) when no hook exists
     "colloc_share": 0.50,  # the word after the noun joins it when >= 50 % of the noun's identities use it («chao canas»)
     "unique_min_df": 3,  # a word used by >= 3 identities is a real word (not a brand or a typo) for «noun+unique»
-    "hook_min_lift": 1.0,  # a hook is more common with the noun than in the whole catalogue
+    "hook_min_lift": 0.5,  # a hook is at least half as common with the noun as in the whole catalogue («barra» 0.8)
     # semantic recall (None = off): listings with the noun whose bge-m3 title cosine to the cluster is >= tau_sem count
     # although they lack the hook word (cv2.7: 599 of 61,303 clusters change level, ≤ 3 → more; none on the sample)
     "tau_sem": 0.85,
@@ -697,8 +698,8 @@ def derive_concept(titles: Sequence[str], idx: SearchIndex, cfg: Mapping = CONCE
             after = [s for s in after if s != nxt]
     notes["noun_identities"] = n_noun
     cands = [_attr_stats(s, noun_rows, n_noun, idx, surface.get(s)) for s in after]
-    # lift = P(word | noun) / P(word): a word that is no more common with this noun than in the whole catalogue
-    # («plancha … control», «casco deportivo», «camiseta sport», «hidratante a base de») is not a feature of the product
+    # lift = P(word | noun) / P(word): a word much less common with this noun than in the whole catalogue («plancha …
+    # control» 0.14, «casco deportivo» 0.26, «camiseta sport» 0.3) is not a feature of the product
     n_all = max(idx.n_all_identities, 1)
     for c in cands:
         c["lift"] = round(c["share"] / max(c["n_a"] / n_all, 1e-9), 2) if c["n_a"] else 0.0
@@ -724,8 +725,9 @@ def derive_concept(titles: Sequence[str], idx: SearchIndex, cfg: Mapping = CONCE
     # a real word (≥ ``unique_min_df`` identities use it) that no other supplier combines with the noun («cartera
     # corcho», «cuadros gobelino», «tableta dino»): the product is unique by it, or the word is only a design detail
     # of a crowded type; the rules cannot tell which, so the level stays undetermined (neither promoted nor buried)
+    # (only for a noun of more than ``high_max`` identities: a narrow noun already counts few, «chao canas» 7)
     uniq = next((c for c in cands if not c["generic"] and c["n_na"] <= 1 and c["n_a"] >= int(cfg["unique_min_df"])
-                 and c["share"] <= float(cfg["hook_share_max"])), None)
+                 and c["share"] <= float(cfg["hook_share_max"])), None) if n_noun > int(cfg["high_max"]) else None
     if uniq is not None:
         ul = (surface.get(uniq["use"]) if uniq["use"] == uniq["stem"] else None) or _label((uniq["use"],), idx.surface)
         return Concept(kind="noun+unique", groups=[[noun_g, uniq["group"]]], queries=[f"{noun_label} {ul}"],
