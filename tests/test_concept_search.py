@@ -173,6 +173,44 @@ def test_count_includes_the_clusters_own_listings(idx):
     assert n.own_suppliers == 1 and n.suppliers == 3  # 35, 36 (almohada) + own; the «funda» is an accessory
 
 
+def test_unique_combination_is_undetermined_and_generic_words_are_not_hooks(idx):
+    extra = [(50, "Tapete corcho yoga"), (51, "Corcho para vino"), (52, "Corcho natural lamina"),
+             (53, "Zapatillas comodas dama"), (54, "Zapatillas comodas"), (55, "Zapatillas running"),
+             (56, "Zapatillas urbanas"), (57, "Zapatillas blancas"), (58, "Zapatillas deportivas"),
+             (59, "Zapatillas lona"), (60, "Zapatillas plataforma"), (61, "Alcoholimetro digital"),
+             (62, "Digital reloj"), (63, "Digital balanza"), (64, "Digital termometro")]
+    cat = CATALOGUE + extra
+    big = cs.SearchIndex.build(list(range(5000, 5000 + len(cat))), [i for i, _ in cat], [t for _, t in cat])
+    c = cs.derive_concept(["Cojin corcho"], big)
+    # «corcho» is a real word (3 identities) that nobody else sells with «cojín»: unique, or a design detail
+    assert c.kind == "noun+unique" and c.hook == "corcho" and cs.concept_level_for(1, c) is None
+    z = cs.derive_concept(["Nuevas zapatillas dama comodas 2026"], big)
+    assert z.kind == "noun" and z.hook is None  # «cómodas» is a generic word: the concept is the noun
+    a = cs.derive_concept(["Alcoholimetro digital sin contacto"], big)
+    assert a.noun != "digital"  # a generic word never makes the noun
+
+
+def test_semantic_recall_adds_near_identical_titles_without_the_hook(idx):
+    n = len(idx.pids)
+    mat = np.zeros((n, 1024), dtype=np.float16)
+    ok = np.zeros(n, dtype=bool)
+    rows = {t: r for r, t in enumerate(idx.titles)}
+    own = rows["Brasier reafirmante sin varillas"]
+    near = rows["Brasier sin varilla encaje"]  # no «reafirmante», but the same product for bge
+    far = rows["Brasier deportivo"]
+    for r, v in ((own, (1.0, 0.0)), (near, (0.95, 0.312)), (far, (0.5, 0.866))):
+        mat[r, 0], mat[r, 1] = v
+        ok[r] = True
+    vec = cs.TitleVectors(mat=mat, ok=ok)
+    c = cs.derive_concept(["Brasier reafirmante sin varillas"], idx)
+    base = cs.count_concept(c, idx, [own])
+    sem = cs.count_concept(c, idx, [own], vectors=vec, tau_sem=0.85)
+    assert sem.semantic_added == 1 and sem.suppliers == base.suppliers + 1
+    assert cs.count_concept(c, idx, [own], vectors=vec, tau_sem=0.99).semantic_added == 0
+    m = cs.derive_concept(["Irrigador oral"], idx)
+    assert cs.count_concept(m, idx, vectors=vec, tau_sem=0.5).semantic_added == 0  # noun-only: nothing to add
+
+
 def test_concept_from_llm_terms(idx):
     terms = {"producto": "pasta dental con hidroxiapatita", "sustantivo": "pasta dental",
              "sinonimos": ["crema dental"], "gancho": "hidroxiapatita", "variantes_gancho": ["hydroxyapatite"],

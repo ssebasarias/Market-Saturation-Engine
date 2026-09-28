@@ -417,8 +417,10 @@ elegante elegantes hermoso hermosa hermosos hermosas lindo linda lindos lindas b
 exclusivo exclusiva increible innovador innovadora moderno moderna lujoso lujosa lujo fabuloso espectacular
 black friday days sale dropi cup dropicup cyber cyberdays navidad navideno navidena regalo obsequio gratis envio
 mejor mejores alta alto aaa replica full best completo completa semi anti efectivo efectiva perfecto perfecta
+dig pre ref cod
 ideal especial uno dos tres cuatro cinco seis siete ocho nueve diez once doce quince veinte cien mil
 dama damas hombre hombres mujer mujeres caballero caballeros nino nina ninos ninas unisex infantil adulto adultos
+niño niña niños niñas pequeño pequeña pequeños pequeñas año años
 bebe bebes kids men women
 negro negra blanco blanca rojo roja azul verde rosado rosada rosa gris beige cafe morado morada amarillo amarilla
 naranja dorado dorada plateado plateada fucsia lila vinotinto transparente multicolor colores color colors
@@ -512,7 +514,8 @@ GENERIC_ATTRS = frozenset(stem(w) for w in """
 electrico electrica recargable portatil inalambrico inalambrica usb led digital automatico automatica ajustable
 plegable profesional multifuncional multifuncion impermeable resistente ergonomico ergonomica acero cuero madera
 plastico algodon metal metalico aluminio vidrio bambu tela lana silicona espuma poliester nylon cristal inoxidable
-suave comodo comoda clasico clasica casual natural organico sencillo basico practico
+suave comodo comoda clasico clasica casual natural organico sencillo basico practico silencioso silenciosa
+tradicional moderno moderna fino fina liviano liviana ligero ligera resistente duradero duradera
 """.split())
 
 #: What follows one of these in a title is a gift, an accessory or the second product of a combo («irrigador oral kit
@@ -556,6 +559,10 @@ CONCEPT_V1.update({
     "broad_noun": 50,  # a noun of >= 50 identities is too broad to stand for a named product (vitarox entrenador)
     "name_max_df": 2,  # a word of <= 2 identities is a name (brand, model) when no hook exists
     "colloc_share": 0.50,  # the word after the noun joins it when >= 50 % of the noun's identities use it («chao canas»)
+    "unique_min_df": 3,  # a word used by >= 3 identities is a real word (not a brand or a typo) for «noun+unique»
+    # semantic recall (None = off): listings with the noun whose bge-m3 title cosine to the cluster is >= tau_sem count
+    # although they lack the hook word (cv2.7: 599 of 61,303 clusters change level, ≤ 3 → more; none on the sample)
+    "tau_sem": 0.85,
     "max_queries": 4,
 })
 
@@ -576,13 +583,14 @@ recambios organizador organizadores mica micas molde moldes sticker stickers vin
 class Concept:
     """Search terms of a cluster's concept and how they were chosen."""
 
-    kind: str  # noun+hook / noun / named / name / none
+    kind: str  # noun+hook / noun / noun+unique / named / name / none
     groups: list  # queries: each a list (AND) of synonym groups (tuples of Alt, OR)
     queries: list[str]  # the searches as a dropshipper would type them
     noun: str | None = None
     hook: str | None = None
     method: str = "rules"
     notes: dict = field(default_factory=dict)
+    noun_group: tuple = ()  # the noun and its synonyms (alternatives): where the semantic recall looks
 
     def stems(self) -> set[str]:
         """Every stem of the concept's queries (the allowed head nouns of a hit, :func:`count_concept`)."""
@@ -604,6 +612,8 @@ def _find_noun(stems: Sequence[str], idx: SearchIndex, cfg: Mapping) -> Alt | No
     if phrases:
         return min(phrases, key=lambda a: (min(stems.index(s) for s in a), -len(a)))
     for s in [x for x in stems if x not in GENERIC_HEADS][: int(cfg["noun_scan"])]:
+        if s in GENERIC_ATTRS:
+            continue  # «digital», «portátil»: they open titles but do not name a product
         sid = idx.vocab.get(s)
         if sid is not None and int(idx.first_ident[sid]) >= int(cfg["noun_min_first"]):
             return (s,)
@@ -635,8 +645,9 @@ def derive_concept(titles: Sequence[str], idx: SearchIndex, cfg: Mapping = CONCE
       by ≤ ``hook_share_max`` of the noun's (else it is implied: «irrigador oral»), materials and power words last;
       also searched alone when it is rare (≤ ``hook_alone_max`` identities) and ≥ ``hook_alone_share`` of them sell
       it with the noun («hidroxiapatita», «coxis»);
-    * no hook: a rare word (≤ ``name_max_df`` identities) with a broad noun is a name («vitarox entrenador» →
-      vitarox); else the noun alone («irrigador»); no noun: the first words (a named product: «mammoth»)."""
+    * no hook: a rare word (≤ ``name_max_df`` identities) before a broad noun is a name («vitarox entrenador» →
+      vitarox); else the noun alone («irrigador», «irrigador oral waterpik»); no noun: the first words (a named
+      product: «mammoth»)."""
     seg = ""
     for t in titles:
         seg = main_segment(t)
@@ -679,7 +690,9 @@ def derive_concept(titles: Sequence[str], idx: SearchIndex, cfg: Mapping = CONCE
     cands = [_attr_stats(s, noun_rows, n_noun, idx, surface.get(s)) for s in after]
     notes["attrs"] = [{k: v for k, v in c.items() if k != "group"} for c in cands]
     ok = [c for c in cands if c["n_na"] >= int(cfg["hook_min_ident"]) and c["share"] <= float(cfg["hook_share_max"])]
-    hook = next((c for c in ok if not c["generic"]), None) or next(iter(ok), None)
+    # material, power and finish words («metálico», «recargable», «cómodas») never make the hook: with only them the
+    # concept is the noun (a hook of 2 identities out of «zapatillas cómodas» would call a crowded type unique)
+    hook = next((c for c in ok if not c["generic"]), None)
     syn_labels = [ALT_LABEL.get(a, " ".join(a)) for a in noun_g if a != noun and len(noun) == 1][:1]
     if hook is not None:
         hl = (surface.get(hook["use"]) if hook["use"] == hook["stem"] else None) or _label((hook["use"],), idx.surface)
@@ -692,16 +705,28 @@ def derive_concept(titles: Sequence[str], idx: SearchIndex, cfg: Mapping = CONCE
             queries.append(hl)
         notes["hook_alone"] = alone
         return Concept(kind="noun+hook", groups=groups, queries=queries[: int(cfg["max_queries"])], noun=noun_label,
-                       hook=hl, notes=notes)
+                       hook=hl, notes=notes, noun_group=noun_g)
+    # a real word (≥ ``unique_min_df`` identities use it) that no other supplier combines with the noun («cartera
+    # corcho», «cuadros gobelino», «tableta dino»): the product is unique by it, or the word is only a design detail
+    # of a crowded type; the rules cannot tell which, so the level stays undetermined (neither promoted nor buried)
+    uniq = next((c for c in cands if not c["generic"] and c["n_na"] <= 1 and c["n_a"] >= int(cfg["unique_min_df"])
+                 and c["share"] <= float(cfg["hook_share_max"])), None)
+    if uniq is not None:
+        ul = (surface.get(uniq["use"]) if uniq["use"] == uniq["stem"] else None) or _label((uniq["use"],), idx.surface)
+        return Concept(kind="noun+unique", groups=[[noun_g, uniq["group"]]], queries=[f"{noun_label} {ul}"],
+                       noun=noun_label, hook=ul, notes=notes, noun_group=noun_g)
+    # a brand before the noun («Vitarox Entrenador 5-en-1») names the product; after it («irrigador oral waterpik») it
+    # is a model of a concept that the noun already describes
+    noun_pos = min((stems.index(s) for s in noun if s in stems), default=0)
     names = [c for c in cands if idx.df(c["use"]) <= int(cfg["name_max_df"]) and c["stem"].isalpha()
-             and len(c["stem"]) >= 4]
+             and len(c["stem"]) >= 4 and stems.index(c["stem"]) < noun_pos]
     if names and n_noun >= int(cfg["broad_noun"]):
         nm_stem = names[0]["use"]
         nm = surface.get(nm_stem, nm_stem)
         return Concept(kind="named", groups=[[noun_g, ((nm_stem,),)], [((nm_stem,),)]],
-                       queries=[f"{noun_label} {nm}", nm], noun=noun_label, hook=nm, notes=notes)
+                       queries=[f"{noun_label} {nm}", nm], noun=noun_label, hook=nm, notes=notes, noun_group=noun_g)
     return Concept(kind="noun", groups=[[noun_g]], queries=[noun_label] + syn_labels[:1], noun=noun_label,
-                   notes=notes)
+                   notes=notes, noun_group=noun_g)
 
 
 @dataclass
@@ -710,12 +735,37 @@ class ConceptCount:
     listings: int
     own_suppliers: int
     rows: np.ndarray  # matched listing rows (own included)
-    dropped_head: int = 0  # listings matched but dropped: their head noun is another product (accessory, combo B)
-    suppliers_lexical: int = 0  # identities before that filter
+    dropped_head: int = 0  # listings matched but dropped: their first word is an accessory
+    suppliers_lexical: int = 0  # identities of the lexical matches (+ own), before the accessory filter
+    semantic_added: int = 0  # listings added by the semantic recall (same noun, near-identical title)
+
+
+@dataclass
+class TitleVectors:
+    """bge-m3 title vectors aligned with a :class:`SearchIndex` (float16, L2-normalised; ``ok`` = has a vector)."""
+
+    mat: np.ndarray
+    ok: np.ndarray
+
+    def centroid(self, rows: Sequence[int]) -> np.ndarray | None:
+        rows = [int(r) for r in rows if self.ok[int(r)]]
+        if not rows:
+            return None
+        c = self.mat[rows].astype(np.float32).mean(axis=0)
+        n = float(np.linalg.norm(c))
+        return c / n if n > 0 else None
+
+    def cosines(self, rows: np.ndarray, centroid: np.ndarray) -> np.ndarray:
+        """Cosine of each row to ``centroid`` (-1 for rows without a vector)."""
+        if not len(rows):
+            return np.zeros(0, dtype=np.float32)
+        sims = self.mat[rows].astype(np.float32) @ centroid
+        return np.where(self.ok[rows], sims, -1.0)
 
 
 def count_concept(concept: Concept, idx: SearchIndex, own_rows: Sequence[int] = (), *,
-                  head_filter: bool = True) -> ConceptCount:
+                  head_filter: bool = True, vectors: TitleVectors | None = None, tau_sem: float | None = None
+                  ) -> ConceptCount:
     """Identities selling the concept: the listings matching any of its queries whose first word is not an accessory
     (:data:`ACCESSORY_HEADS`: «boquillas para irrigador», «funda para cojín»), plus the cluster's own listings."""
     parts = [idx.rows_query(g) for g in concept.groups]
@@ -723,6 +773,17 @@ def count_concept(concept: Concept, idx: SearchIndex, own_rows: Sequence[int] = 
     parts = [p for p in parts if len(p)]
     hits = np.unique(np.concatenate(parts)) if parts else np.zeros(0, dtype=np.int32)
     lexical = np.union1d(hits, own).astype(np.int32)
+    added = 0
+    if vectors is not None and tau_sem is not None and concept.noun_group and concept.kind in ("noun+hook", "named"):
+        # semantic recall: listings with the noun whose title is near-identical to the cluster's although they lack
+        # the hook word («zapatillas de dama» for «nuevas zapatillas dama cómodas»; a model written another way)
+        cen = vectors.centroid(own)
+        if cen is not None:
+            cand = np.setdiff1d(idx.rows_group(concept.noun_group), lexical, assume_unique=False)
+            sem = cand[vectors.cosines(cand, cen) >= float(tau_sem)]
+            added = int(len(sem))
+            if added:
+                hits = np.union1d(hits, sem).astype(np.int32)
     dropped = 0
     if head_filter and len(hits):
         firsts = idx.first_content()[hits]
@@ -735,7 +796,8 @@ def count_concept(concept: Concept, idx: SearchIndex, own_rows: Sequence[int] = 
         hits = hits[keep]
     rows = np.union1d(hits, own).astype(np.int32)
     return ConceptCount(suppliers=idx.n_identities(rows), listings=int(len(rows)), own_suppliers=idx.n_identities(own),
-                        rows=rows, dropped_head=dropped, suppliers_lexical=idx.n_identities(lexical))
+                        rows=rows, dropped_head=dropped, suppliers_lexical=idx.n_identities(lexical),
+                        semantic_added=added)
 
 
 # ── concept terms from a local LLM (optional; ``method="llm"``) ──────────────
@@ -853,7 +915,7 @@ def concept_from_terms(terms: Mapping, idx: SearchIndex, titles: Sequence[str] =
             groups.append([tuple(b)])
             queries.append(brand.lower())
     return Concept(kind=kind, groups=groups, queries=list(dict.fromkeys(queries))[: int(cfg["max_queries"])],
-                   noun=noun_label, hook=hook_label, method="llm", notes=notes)
+                   noun=noun_label, hook=hook_label, method="llm", notes=notes, noun_group=noun_g)
 
 
 def llm_terms(titles: Sequence[str], *, model: str = "qwen3:8b", image: bytes | None = None,
@@ -907,6 +969,26 @@ def load_index(identity_version: str | None) -> SearchIndex:
     return SearchIndex.build(pids, idents, [r[2] for r in rows])
 
 
+def load_vectors(idx: SearchIndex, chunk: int = 8192) -> TitleVectors:
+    """bge-m3 title vectors of the index's listings (``product_title_embeddings.emb_bge``), float16 and L2-normalised:
+    ≈ 2 KB per listing (≈ 460 MB for 226k)."""
+    from saturation_engine.services.retrieval import fetch_vectors
+
+    mat = np.zeros((len(idx.pids), 1024), dtype=np.float16)
+    ok = np.zeros(len(idx.pids), dtype=bool)
+    for a in range(0, len(idx.pids), chunk):
+        want = idx.pids[a:a + chunk]
+        ids, m = fetch_vectors("SELECT product_id, emb_bge FROM product_title_embeddings WHERE emb_bge IS NOT NULL "
+                               "AND product_id = ANY(%s) ORDER BY product_id", [[int(x) for x in want]], 1024)
+        if not len(ids):
+            continue
+        pos = a + np.searchsorted(want, ids)
+        m = m / np.maximum(np.linalg.norm(m, axis=1, keepdims=True), 1e-9)
+        mat[pos] = m.astype(np.float16)
+        ok[pos] = True
+    return TitleVectors(mat=mat, ok=ok)
+
+
 @dataclass
 class ConceptRun:
     build: str
@@ -943,6 +1025,11 @@ def measure(build: str, cfg: Mapping = CONCEPT_V1, *, clusters: Sequence[int], i
     t0 = _time.monotonic()
     idx = load_index(identity_version)
     say(f"índice: {len(idx):,} listados, {len(idx.vocab):,} raíces ({_time.monotonic() - t0:.0f} s)")
+    tau_sem = cfg.get("tau_sem")
+    vectors = None
+    if tau_sem is not None:
+        vectors = load_vectors(idx)
+        say(f"vectores bge-m3: {int(vectors.ok.sum()):,} de {len(idx):,} listados ({_time.monotonic() - t0:.0f} s)")
     mem = _rows("SELECT product_id, cluster_id FROM cluster_membership_v2 WHERE build_version = %s "
                 "AND level = 'PRODUCT' ORDER BY product_id", [build])
     m_pid = np.array([r[0] for r in mem], dtype=np.int64)
@@ -969,12 +1056,13 @@ def measure(build: str, cfg: Mapping = CONCEPT_V1, *, clusters: Sequence[int], i
         titles = titles_of.get(cid, []) + [str(t) for t in (idx.listing_title(r) for r in own) if t]
         terms = llm.get(cid)
         concept = concept_from_terms(terms, idx, titles, cfg) if terms else derive_concept(titles, idx, cfg)
-        cnt = count_concept(concept, idx, own)
+        cnt = count_concept(concept, idx, own, vectors=vectors, tau_sem=tau_sem)
         own_idents = {int(idx.identities[r]) for r in own}
         cl = row_cluster[cnt.rows]
         bd = {
             "kind": concept.kind, "method": concept.method, "noun": concept.noun, "hook": concept.hook,
             "own_suppliers": cnt.own_suppliers, "lexical_suppliers": cnt.suppliers_lexical,
+            "semantic_added": cnt.semantic_added,
             "dropped_accessories": cnt.dropped_head, "clusters": int(len(np.unique(cl[cl >= 0]))),
             "noun_identities": concept.notes.get("noun_identities"), "hook_alone": concept.notes.get("hook_alone"),
             "collocation": concept.notes.get("collocation"),

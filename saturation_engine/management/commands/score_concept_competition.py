@@ -52,9 +52,15 @@ class Command(BaseCommand):
         parser.add_argument("--llm-terms", default=None,
                             help="JSON {cluster_id: términos} de scripts/analysis/concept_llm_terms.py; esos clústeres "
                                  "se cuentan con los términos del LLM en vez de las reglas")
+        parser.add_argument("--tau-sem", type=float, default=None,
+                            help="recuperación semántica: también cuentan los listados con el sustantivo y coseno bge-m3 "
+                                 f"de título ≥ τ al clúster aunque no tengan el gancho (defecto {cs.CONCEPT_V1['tau_sem']}; "
+                                 "0 la apaga; carga ≈ 460 MB de vectores)")
         parser.add_argument("--dry-run", action="store_true")
         parser.add_argument("--clear", action="store_true", help="solo borra las columnas concept_* del build")
         parser.add_argument("--json-out", default=None)
+        parser.add_argument("--dump", default=None,
+                            help="JSON {cluster_id: [identidades, nivel, tipo, búsquedas]} de cada clúster medido")
 
     def handle(self, *args, **opts):
         build = opts["build"]
@@ -78,14 +84,20 @@ class Command(BaseCommand):
         if not clusters:
             raise CommandError(f"build {build!r}: ningún clúster en el alcance {opts['scope']!r} (¿falta el "
                                "explorador? score_winners_v2 --explorer-only)")
-        run = cs.measure(build, cs.CONCEPT_V1, clusters=clusters, identity_version=ident, llm=llm, progress=say)
+        tau = cs.CONCEPT_V1["tau_sem"] if opts["tau_sem"] is None else (opts["tau_sem"] or None)
+        cfg = {**cs.CONCEPT_V1, "tau_sem": tau}
+        run = cs.measure(build, cfg, clusters=clusters, identity_version=ident, llm=llm, progress=say)
         view = dict(tc._rows("SELECT cluster_id, sat_view_m FROM winners_v2 WHERE build_version = %s "
                              "AND sat_view_m IS NOT NULL", [build]))
         deliv = dict(tc._rows("SELECT cluster_id, gate_passed FROM winners_v2 WHERE build_version = %s "
                               "AND sat_view_m IS NOT NULL", [build]))
         summary = {"build": build, "scope": opts["scope"], "identity_version": ident,
-                   "config": {k: v for k, v in cs.CONCEPT_V1.items()},
+                   "config": cfg,
                    "measure": cs.summarize(run, view_m=view, deliverable=deliv)}
+        if opts["dump"]:
+            with open(opts["dump"], "w", encoding="utf-8") as fh:
+                json.dump({c: [r["suppliers"], r["level"], r["breakdown"]["kind"], r["queries"]]
+                           for c, r in run.results.items()}, fh, ensure_ascii=False)
         if opts["dry_run"]:
             summary["written"] = None
         else:
