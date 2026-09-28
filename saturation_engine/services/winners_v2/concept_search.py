@@ -1137,13 +1137,13 @@ def _ordinary(w: str) -> bool:
 
 def use_guard(titles: Sequence[str], concept: Concept, cnt: ConceptCount, own: Sequence[int], idx: SearchIndex,
               cfg: Mapping = CONCEPT_V1) -> dict:
-    """The «concepto concurrido, uso distinto» guard (agente-marca, 28 sep): the use words of the cluster's title
-    (:func:`use_words`) that the concept's search does not already require, the identities whose counted listings also
+    """The «concepto concurrido, uso distinto» guard (agente-marca, 28 sep): the use words of the cluster's first title
+    that has any (canonical, representative, then the members': :func:`use_words`) that the concept's search does not already require, the identities whose counted listings also
     carry them (own included) and ``use_mismatch`` = the concept counts more than ``low_max`` identities but only
     ``low_max`` or fewer sell it for this use. The API then neither buries the cluster by its concept nor lets the
     concept move its level. Pure (over the index)."""
     use: list[str] = []
-    for t in list(titles)[:2]:
+    for t in titles:  # canonical and representative titles first, then the members' (the same product)
         use = [u for u in use_words(t) if _ordinary(u)]
         if use:
             break

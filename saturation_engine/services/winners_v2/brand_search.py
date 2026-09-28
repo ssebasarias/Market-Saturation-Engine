@@ -482,8 +482,10 @@ class BrandResult:
 
 def assess(titles: Sequence[str | None], own_rows: Sequence[int], cat: BrandCatalog, lex: Lexicon,
            rep_vec: np.ndarray | None, cfg: Mapping = BRAND_V1) -> BrandResult | None:
-    """The name of a cluster (candidates of its first title with any; see :func:`phrase_candidates`) and how many
-    identities sell it. None when the titles have no name candidate. Pure (over the catalogue)."""
+    """The name of a cluster (candidates of the first of its first two titles with any; see
+    :func:`phrase_candidates`) and how many identities sell it. The use words come from that title or, when it has
+    none, from the next title that has (``titles`` may go on with the members' titles). None when the titles have no
+    name candidate. Pure (over the catalogue)."""
     title, cands = None, []
     for t in list(titles)[:2]:
         cands = phrase_candidates(t, lex, cfg)
@@ -492,7 +494,11 @@ def assess(titles: Sequence[str | None], own_rows: Sequence[int], cat: BrandCata
             break
     if not cands:
         return None
-    use = [u for u in use_words(title) if word_class(u, lex, cfg) in ("es", "use", "generic", "short")]
+    use: list[str] = []
+    for t in [title, *titles]:  # the title with the name, then the others (members: the same product)
+        use = [u for u in use_words(t) if word_class(u, lex, cfg) in ("es", "use", "generic", "short")]
+        if use:
+            break
     types = cat.type_stems(title, lex, cfg)
     own = np.asarray(sorted({int(r) for r in own_rows}), dtype=np.int32)
     own_ids = {int(x) for x in cat.identities[own]} if len(own) else set()
@@ -741,8 +747,13 @@ def measure(build: str, cfg: Mapping = BRAND_V1, *, clusters: Sequence[int], ide
         if int(c) in wset:
             members[int(c)].append(int(p))
     targets = {}
+    title_of = dict(_rows("SELECT product_id, COALESCE(title, '') FROM products WHERE product_id = ANY(%s)",
+                          [[p for ps in members.values() for p in ps]])) if members else {}
     for cid, ct, rt, rep in info_rows:
-        titles = [t for t in (rt, ct) if t]  # the representative's own title first (the name as a supplier wrote it)
+        # the representative's own title first (the name as a supplier wrote it), then the canonical one; the members'
+        # titles only lend their use words («… Colic» in a member of «bolsa de agua caliente con diseño stitch»)
+        titles = [t for t in (rt, ct) if t]
+        titles += [title_of[p] for p in members.get(int(cid), []) if title_of.get(p) and p != rep][:20]
         targets[int(cid)] = (titles, members.get(int(cid), []), rep)
     results, info = measure_targets(targets, cfg, identity_version=identity_version, lexicon=lexicon,
                                     row_cluster=row_cluster, progress=progress)

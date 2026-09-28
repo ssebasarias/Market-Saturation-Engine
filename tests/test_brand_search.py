@@ -204,6 +204,20 @@ def test_use_guard_marks_a_crowded_concept_sold_for_another_use():
     # the same concept for a product without a use phrase: no guard
     g2 = cs.use_guard(["Bolsa agua termica gel"], concept, cnt, [1], idx)
     assert g2["use_needed"] == [] and not g2["use_mismatch"]
+    # a member's title lends its use when the canonical and representative titles have none (2147882, «… Colic»)
+    g3 = cs.use_guard(["bolsa de agua con diseño", "Bolsa agua termica gel", "Peluche bolsa agua caliente Colic"],
+                      concept, cnt, [0], idx)
+    assert g3["use_needed"] == ["colic"] and g3["use_mismatch"]
+
+
+def test_member_titles_lend_their_use_to_the_brand_count(cat):
+    row = [p for p, *_ in CATALOGUE].index(44)  # «Stitch peluche azul»: the name without its use …
+    v = cat.vector(row).astype(np.float32)
+    plain = bs.assess([cat.titles[row]], [row], cat, LEX, v, CFG)
+    lent = bs.assess([cat.titles[row], "stitch peluche", "BOLSA TERMICA DE COLICOS PELUCHE STITCH"], [row], cat, LEX, v,
+                     CFG)
+    assert plain.suppliers >= 3 and plain.use_needed == []
+    assert lent.use_needed == ["colicos", "peluche"] and lent.suppliers <= 2  # … a member says it is for colics
 
 
 # ── DB: the command writes only brand_* ──────────────────────────────────────
