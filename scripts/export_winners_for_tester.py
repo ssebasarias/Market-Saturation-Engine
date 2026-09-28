@@ -35,6 +35,7 @@ django.setup()
 from saturation_engine.models import WinnerV2  # noqa: E402
 from saturation_engine.services.winners_v2 import ranking as rk  # noqa: E402
 from saturation_engine.services.winners_v2 import tester_export as te  # noqa: E402
+from saturation_engine.services.winners_v2 import vigencia as vg  # noqa: E402
 
 LABELING_SHEET = """# Hoja de etiquetado — lista de ganadores
 
@@ -74,12 +75,18 @@ def _basis_counts(rows) -> str:
 
 
 def collect(build: str, top: int, deliverable_only: bool):
-    """(rows, source): the tester rows and where the ranking came from."""
-    raw = list(WinnerV2.objects.filter(build_version=build, is_candidate=True).values_list(
+    """(rows, source): the tester rows and where the ranking came from.
+
+    H-544 / D-565…D-569 (agente-vigencia, propuesta): los ``sin_ver_censo`` (representante del clúster sin ver por
+    el censo ``deep`` desde el corte de ``vig-v1``, ≈ 60 % ya no existe en Dropi) se excluyen de la lista del
+    tester — nunca se le entrega un producto que probablemente ya no se puede comprar. Las filas ``vista`` y las
+    de un build sin ``mark_vigencia`` (``vigencia`` NULL) se mantienen (``vg.keep_q``).
+    """
+    raw = list(WinnerV2.objects.filter(build_version=build, is_candidate=True).filter(vg.keep_q()).values_list(
         "cluster_id", "p_low_saturation", "verification_status", "rank", "rank_v2", "is_deliverable",
         "winner_score_v2", "ranking_breakdown", "ranking_version", "breakdown"))
     if not raw:
-        raise SystemExit(f"el build {build!r} no tiene candidatos en winners_v2")
+        raise SystemExit(f"el build {build!r} no tiene candidatos vigentes en winners_v2")
     persisted = any(r[8] for r in raw)
     cfg = rk.get_ranking(rk.RANKING_V2)
     feats = rk.load_value_features(build, [r[0] for r in raw], cfg)
@@ -139,6 +146,8 @@ def write_outputs(out: Path, build: str, rows, source: str, n_cands: int, n_deli
          "proveedores; revisión de parecidos = si se revisaron sus parecidos de otros proveedores y quién "
          "(claude / judge / scorer / mixed / none).",
          f"- Revisión de parecidos en estas filas: {_basis_counts(rows)}.",
+         "- Se excluyen los candidatos cuyo representante el censo `deep` del scraper no vio desde el corte de "
+         "`vig-v1` (H-544): en una muestra por ID en Dropi, ≈ 60 % de esos ya no existía.",
          "- «inv. privado» = entradas de `private_product_inventories` de los listados vendibles del clúster (usuarios "
          "distintos del proveedor y unidades; «rep.» = las del listado representativo si difieren). Interpretación **no "
          "confirmada** con Dropi (H-281): stock que un dropshipper separó para vender él; posible señal de demanda. "

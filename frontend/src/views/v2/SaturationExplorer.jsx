@@ -4,7 +4,7 @@
 // frente a productos parecidos y un puntaje. D-472 (a): el precio sugerido del proveedor (y la «ganancia» que sale de
 // él) suele estar inflado: se muestra como dato secundario «no verificado» y ya no es filtro ni orden por defecto.
 import { Users, ShieldCheck, TrendingUp, Package, Info, Star, AlertTriangle, Layers, LayoutGrid, Search } from 'lucide-react'
-import { Img, fmtN, money, pct, plural, dominioLabel, GATE_LABEL } from './shared.jsx'
+import { Img, fmtN, money, pct, plural, dominioLabel, GATE_LABEL, VigenciaBadge } from './shared.jsx'
 
 export const MAX_SUPPLIERS = [1, 2, 3, 4]
 
@@ -369,6 +369,7 @@ export function ExplorerCard({ w, m, onOpen, onOpenGroup, nivelBadge }) {
             </span>
           )}
           {w.markup_warning && <MarkupWarning />}
+          <VigenciaBadge w={w} />
           {failed.length > 0 && (
             <span className="chip v2-muted" title="Reglas de la compuerta de valor que no pasa">
               descartado: {failed.map((f) => GATE_LABEL[f] || f).join(', ')}

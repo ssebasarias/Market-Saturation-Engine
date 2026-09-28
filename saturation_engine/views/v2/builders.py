@@ -374,6 +374,8 @@ def winner_detail(w: WinnerV2 | None) -> dict | None:
         "explorer": winner_explorer(w),
         "type_competition": winner_type(w),
         "concept_competition": winner_concept(w),
+        "vigencia": w.vigencia,
+        "last_seen_max": w.last_seen_max,
     }
 
 
@@ -492,6 +494,9 @@ def winner_cards(winners: Sequence[WinnerV2], ot: OptionalTables, *, m: int | No
                 "type_competition": winner_type(w),
                 "concept_competition": winner_concept(w),
                 "markup_warning": card_markup_warning(w),
+                # vigencia del censo vig-v1 (H-544, agente-vigencia); None = build no medido (mark_vigencia)
+                "vigencia": w.vigencia,
+                "last_seen_max": w.last_seen_max,
             }
         )
         if xp is not None and not cards[-1]["image"] and xp.get("image"):

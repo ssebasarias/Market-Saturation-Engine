@@ -216,6 +216,22 @@ class WinnerV2(models.Model):
     # ejemplos de otros proveedores y el conteo léxico antes del filtro de accesorios.
     concept_breakdown = models.JSONField(null=True, blank=True)
 
+    # ── vigencia del censo ``vig-v1`` (agente-vigencia; H-544, D-565…D-569; docs/winners-v2.md §18) ────────────
+    # Nulos = build no medido (``mark_vigencia``). No cambian v1, ranking, sat-v1, tipo-v1 ni concepto-v1.
+    # El scraper ``deep`` de Dropi (DropTools) empezó sus pasadas el 2026-09-25; antes había una importación vieja,
+    # de mayo y junio (H-544). Una muestra por ID en Dropi de entregables sin ver desde antes de esa fecha mostró
+    # que ≈ 40 % sigue publicado y ≈ 60 % ya no existe: no se pueden excluir a ciegas ni mostrar como buenos.
+    VIGENCIA_VISTA = "vista"
+    VIGENCIA_SIN_VER = "sin_ver_censo"
+    VIGENCIA_CHOICES = [(VIGENCIA_VISTA, "Vista en el censo"), (VIGENCIA_SIN_VER, "Sin ver en el censo")]
+    # Máximo ``products.last_seen_at`` de los productos **activos** del clúster (``cluster_membership_v2`` del mismo
+    # build); NULL si el clúster no tiene ningún miembro activo, o si ninguno tiene ``last_seen_at``.
+    last_seen_max = models.DateTimeField(null=True, blank=True)
+    # ``vista`` si ``last_seen_max`` está en el corte del censo ``deep`` (2026-09-25 00:00 -05:00 por defecto) o
+    # después; ``sin_ver_censo`` si es anterior o ``last_seen_max`` es NULL (sin evidencia de vigencia).
+    vigencia = models.CharField(max_length=16, null=True, blank=True, choices=VIGENCIA_CHOICES)
+    vigencia_version = models.CharField(max_length=16, null=True, blank=True)
+
     class Meta:
         db_table = "winners_v2"
         indexes = [

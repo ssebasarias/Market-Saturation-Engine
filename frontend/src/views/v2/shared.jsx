@@ -158,6 +158,28 @@ export function CandidateBadge({ rank }) {
   )
 }
 
+// Vigencia del censo vig-v1 (H-544, agente-vigencia): "2 jun" — el día y el mes (sin año) de last_seen_max, en
+// español y sin el punto que deja Intl tras el mes abreviado ("2 jun." -> "2 jun").
+export function notSeenSince(iso) {
+  if (!iso) return null
+  const d = new Date(iso)
+  if (Number.isNaN(d.getTime())) return null
+  return d.toLocaleDateString('es-CO', { day: 'numeric', month: 'short' }).replace(/\.$/, '')
+}
+
+// Etiqueta discreta: el producto no aparece en ningún paso reciente del censo `deep` del scraper de Dropi desde
+// last_seen_max — puede que ya no esté publicado (H-544: en una muestra por ID, ≈ 60 % de estos ya no existía).
+// Solo se pinta cuando vigencia = "sin_ver_censo" (build sin medir, o "vista": nada que avisar).
+export function VigenciaBadge({ w }) {
+  if (!w || w.vigencia !== 'sin_ver_censo') return null
+  const since = notSeenSince(w.last_seen_max)
+  return (
+    <span className="chip v2-muted v2-vigencia" title="Ningún paso reciente del censo del catálogo de Dropi vio este producto: puede que ya no esté publicado. En una muestra por ID, ≈ 60 % de los que llevaban así ya no existía en Dropi (H-544)">
+      <Clock size={12} />Sin ver en Dropi{since ? ` desde ${since}` : ''}
+    </span>
+  )
+}
+
 // Verification status only means something for a candidate or a cluster with ≤ 2 suppliers;
 // a cluster with 3+ suppliers is simply not eligible, so it shows its tier alone (H-151).
 export const showStatus = (winner, nSuppliers) => !!winner && (winner.is_candidate || (nSuppliers ?? 0) <= 2)

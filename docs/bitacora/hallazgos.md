@@ -2779,3 +2779,26 @@ Tamaño máximo de clúster según el método (T12):
   - DermaMag, spray de magnesio (2023726): 5, «magnesium spray»; el buscador IA de Dropi muestra 2 sprays parecidos;
   - vaso snack dúo (1871450): 2, «vaso snack».
 - Riesgo: si el gancho de uso no se detecta o un sinónimo lo cambia, el conteo cae sobre el sustantivo genérico y entierra un héroe. Es el miedo del dueño (mensaje de las ≈ 15:00).
+## H-585 · 2026-09-28 · [Vigencia] `mark_vigencia --build cv2.8`: 5,099 de 142,465 clústeres (3.6 %) sin ver desde el censo `deep`, 1,401 de 38,047 entregables (3.7 %), 25 de los primeros 1,000
+- Un solo `UPDATE` por lote (`--batch-size` 5000, 30 lotes), 59.9 s sobre `mse_dev`.
+- | ámbito | vista | sin_ver_censo | total | — total 137,366 / 5,099 / 142,465; entregables 36,646 / 1,401 / 38,047; top-1000 975 / 25 / 1,000.
+- Evidencia: [§3](../evidencia/2026-09-28-vigencia.md), `docs/evidencia/vigencia/mark-vigencia-cv2.8.json`.
+
+## H-586 · 2026-09-28 · [Vigencia] La API sube ≈ 0.3–0.5 s en el explorador y en `scope=todos` con la anotación `x_vig`; sigue en 2–3 s salvo `?vigentes=1` (hasta 3.9 s medido)
+- `curl -w "%{time_total}"` contra un `runserver` propio en :8021 (libre), `mse_dev`/`cv2.8`: lista simple 2.0–2.5 s
+  antes y después (sin tocar); explorador (`max_suppliers=2`) 2.5–2.7 s → 2.9–3.1 s; `scope=todos` 2.3–2.5 s →
+  2.7–2.8 s; `scope=todos`/explorador con `?vigentes=1` 3.0–3.9 s (no medido en aislamiento; máquina compartida con
+  scraper y vectorizador, D-186 §6).
+- Evidencia: [§4](../evidencia/2026-09-28-vigencia.md).
+
+## H-587 · 2026-09-28 · [Vigencia] `last_seen_max` por todo el clúster da 1,401 entregables `sin_ver_censo`, no los 1,461 de H-544 (representante solo): ≈ 60 clústeres tienen un miembro no representante visto después del 25-sep
+- `last_seen_max` (D-565, propuesta) toma el máximo `last_seen_at` entre **todos** los miembros activos del
+  clúster vía `cluster_membership_v2`, no solo el producto representante que usó H-544.
+- Evidencia: [§3](../evidencia/2026-09-28-vigencia.md).
+
+## H-588 · 2026-09-28 · [Vigencia] `mark_vigencia` es idempotente: mismo `vigencia`/`last_seen_max` fila a fila con `--batch-size 2` (3 lotes) que con `--batch-size 5000` (1 lote), sobre los mismos datos
+- Cada lote recalcula desde el catálogo dentro del propio `UPDATE` (no lee la marca anterior).
+- Evidencia: [§5](../evidencia/2026-09-28-vigencia.md), `tests/test_vigencia.py::test_mark_vigencia_is_idempotent_and_batch_size_does_not_change_the_result`.
+
+## H-589 · 2026-09-28 · [Vigencia] Suite completa del worktree en verde tras el cambio: 1,573 passed (14 nuevas en `test_vigencia.py`, 2 en `test_api_v2.py`); frontend `npm run build` y `npm test` (12) también en verde
+- Evidencia: [§5, §6](../evidencia/2026-09-28-vigencia.md).
