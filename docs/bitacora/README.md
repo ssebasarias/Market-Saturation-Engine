@@ -75,7 +75,8 @@ estaban en D-012 (H-145).
 | agente-refresco-cv28 (build `cv2.8` con el catálogo cargado y las reglas vigentes) | H-430…H-439 | D-410…D-419 | `docs/evidencia/2026-09-28-refresco-cv2.8.md` |
 | agente-ui-filtros (filtros por número de proveedores, puntaje y margen en `/v2/ganadores`) | H-440…H-449 | D-420…D-429 | [ui-v2.md](../ui-v2.md) |
 | agente-proveedores-2 (identidad de proveedor `sg-v2`: cuentas duplicadas por catálogo compartido, H-413) | H-450…H-459 | D-430…D-439 | [supplier-identity.md](../supplier-identity.md) |
-| **libres** | **H-155…H-159, H-177…H-179, H-460 en adelante** | **D-090…D-099, D-135…D-139, D-166…D-169, D-440 en adelante** | — |
+| agente-higiene-3 (listing_kind: «despacho …» como flete, productos digitales; H-415) | H-460…H-464 | D-440…D-444 | [hygiene.md](../hygiene.md) |
+| **libres** | **H-155…H-159, H-177…H-179, H-465 en adelante** | **D-090…D-099, D-135…D-139, D-166…D-169, D-445 en adelante** | — |
 
 Una sesión nueva pide un rango libre al orquestador (o al dueño) y lo anota en esta tabla **antes** de escribir
 el primer ID. Si dos entradas comparten ID por error (ya pasó con H-003, ver H-146), no se renumera la antigua: se
