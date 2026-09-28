@@ -2390,3 +2390,25 @@ Formato: **ID · Fecha · Título** → Contexto / Opciones / Decisión / Eviden
 - **Contexto:** respuesta del dueño (11:29) a la propuesta D-539 (sonda de la Biblioteca de anuncios de Meta).
 - **Decisión:** la fase actual es **únicamente** detectar en el catálogo de Dropi los productos estrella con baja saturación de proveedores, con criterio de oportunidad de dropshipper, usando solo datos del catálogo (títulos, fotos, precios, stock, variaciones, proveedores, inventario privado, fechas) y técnicas propias (análisis de datos, clasificación, modelos locales). **D-539 se rechaza** para esta fase; las fuentes externas (Meta, tiendas Shopify, Google Trends, TikTok, análisis de sentimiento) son fases futuras que abrirá el dueño cuando considere bien resuelta esta. El juez local de criterios héroe (D-536) sigue permitido porque solo mira título y fotos de Dropi.
 - **Estado:** vigente. Actor: dueño (vía orquestador-noche-27, 11:29).
+
+<!-- agente-foto: D-545 … D-549 (propuestas; H-537, H-565…H-569). Evidencia: docs/evidencia/2026-09-28-foto-valida.md -->
+
+## D-545 · 2026-09-28 · (propuesta) Foto válida sin descarga: tabla `photo_content`, detector `foto-siglip-lr-v1` (umbral 4) y `mark_photo_content` tras cada pasada del vectorizador
+- **Contexto:** H-537, H-565, H-567, H-568. La regla por pHash (D-331/D-332) no ve logos únicos ni capturas.
+- **Decisión propuesta:** fusionar `feat/foto-valida` (migración `0028_photo_content`, ya aplicada en `mse_dev`). Correr `py manage.py mark_photo_content` (idempotente; segundos si no hay pendientes, ≈ 2 min la primera vez) después de cada pasada del vectorizador y antes de puntuar un build. Umbral 4: precisión por producto 0.97 en la muestra de `cv2.8`; se prefiere dejar pasar algún logo a sacar un ganador real.
+- **Estado:** propuesta, implementada. Actor: agente-foto.
+
+## D-546 · 2026-09-28 · (propuesta) `cv2.8` se ordena con `ranking-v4f` (= `ranking-v4` + `exclude_non_product_photo`) en lugar de `ranking-v4`
+- **Contexto:** D-474 (ordenar `cv2.8` con `ranking-v4`, fase B pendiente por memoria), H-569.
+- **Decisión propuesta:** en la fase B, `mark_photo_content` y luego `score_winners_v2 --build cv2.8 --ranking ranking-v4f --ranking-only` y `--explorer-only --explorer-gate ranking-v4f`. Nada más cambia respecto de `ranking-v4`; las versiones existentes no leen la clave nueva.
+- **Estado:** propuesta. Actor: agente-foto.
+
+## D-547 · 2026-09-28 · (propuesta) Mejorar el detector con los falsos positivos por producto y medir fp32
+- **Contexto:** H-568 (juguetes a escala, sobres de semillas, banderas, texturas que son el producto), memoria > 50 GB toda la sesión (torre de texto en bf16).
+- **Decisión propuesta:** `foto-siglip-lr-v2` con las etiquetas de §5 de la evidencia y las de la próxima anotación (los anotadores ya describen «foto logo», «captura»), umbral elegido por producto sobre entregables; con memoria libre, comparar los embeddings de texto fp32 con los bf16 (`fit_photo_detector --text-dtype float32`).
+- **Estado:** propuesta. Actor: agente-foto.
+
+## D-548 · 2026-09-28 · (propuesta) Volver a vectorizar las imágenes cuya URL cambió después de vectorizarlas
+- **Contexto:** H-566 (55 % de los pares con la misma URL de hoy tienen embeddings distintos).
+- **Decisión propuesta:** que el loader marque el embedding de una imagen como obsoleto cuando cambia `product_images.url` (o que el vectorizador compare la URL vectorizada) y que se re-vectoricen esas imágenes; después, `mark_photo_content` las re-clasifica solo (mira `processed_at`). Toca el loader y el vectorizador: para el agente del vectorizador o el orquestador, no hecho aquí.
+- **Estado:** propuesta. Actor: agente-foto.

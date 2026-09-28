@@ -602,6 +602,26 @@ Uso: `score_winners_v2 --build <b> --ranking ranking-v4 [--ranking-only]` y `--e
 ranking-v4`; API `ordering=cost|position`, `max_position`. Con `OPENBLAS_NUM_THREADS=1` el proceso compromete ≈ 1 GB
 menos (H-524). Tests: `tests/test_winners_v2_ranking_v4.py` (33), `tests/test_api_v2.py`.
 
+### 12.11 `ranking-v4f`: `sin_foto` también ve los listados sin ninguna foto real (**propuesta** D-545…D-548)
+
+H-537: ganadores cuya única foto es un logo, un letrero «PRIVADO» o una captura de pantalla; la regla por pHash de
+D-332 no los ve y, sin foto, no se emparejan con nada (parecen únicos). `ranking-v4f` = `ranking-v4` +
+`gate.exclude_non_product_photo` + `gate.photo_detector` (`foto-siglip-lr-v1`): un listado cuyas imágenes clasificadas
+en `photo_content` no muestran ninguna el producto se trata como un marcador; si no queda ningún listado del clúster
+con foto, el estado es `no_producto` y falla `sin_foto` (`gate.values.photo_not_product` cuenta esos listados). Un
+listado sin imágenes clasificadas no se juzga por esta regla. Nada más cambia.
+
+El detector (`services/photo_content.py`, H-565, H-567) no descarga nada: una regresión logística sobre la similitud
+texto-imagen de SigLIP entre el embedding guardado de cada imagen y 64 frases («a company logo», «the words PRODUCTO
+PRIVADO», «a screenshot of a sales dashboard», «a photo of a physical product»…), colapsada en un vector que
+PostgreSQL aplica con pgvector. `mark_photo_content` llena la tabla (idempotente); `fit_photo_detector` lo reajusta.
+Umbral 4: precisión 0.98 por imagen (muestra apartada) y 0.97 por producto (entregables de `cv2.8`, H-568). En
+`cv2.8` caen 175 de 26,890 entregables, los 4 de H-537 en el top-100 y 7 en el top-1000 (H-569). Limitación: H-566.
+
+Uso: `mark_photo_content`, luego `score_winners_v2 --build <b> --ranking ranking-v4f [--ranking-only]` y
+`--explorer-only --explorer-gate ranking-v4f`; informe `scripts/foto_valida_report.py --build <b>`. Tests:
+`tests/test_photo_content.py` (16). Evidencia: [2026-09-28-foto-valida.md](evidencia/2026-09-28-foto-valida.md).
+
 ## 13. Base de verificación `claude` y etiquetas superpuestas al build (`wv2.4`, **propuesta** D-321)
 
 **Problema.** En `cv2.5` el 39 % de los candidatos (20,200) sale VERIFIED o UNVERIFIED sin que nadie haya mirado un par, y
