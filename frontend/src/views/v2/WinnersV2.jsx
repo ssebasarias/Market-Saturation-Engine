@@ -223,7 +223,7 @@ export default function WinnersV2() {
           <select value={xOrdering} onChange={(e) => setXOrdering(e.target.value)} aria-label="Orden">
             {EXPLORER_ORDERINGS.map(([v, l]) => <option key={v} value={v}>Orden: {l}</option>)}
           </select>
-          <label className="v2-check" title="Compuerta de valor del build. Con ranking-v4: sin costo, costo > $150.000, tipo de baratija, el doble o más que sus parecidos, sin stock, título genérico o sin foto">
+          <label className="v2-check" title="Compuerta de valor del build. Con ranking-v4: sin costo, costo > $150.000, baratija (no cubre un pedido contraentrega), el doble o más que sus parecidos, sin stock, título genérico o sin foto">
             <input type="checkbox" checked={onlyValue} onChange={(e) => setOnlyValue(e.target.checked)} />solo con valor</label>
           <label className="v2-check" title={`Muestra también los productos con hasta ${maxSup} proveedores vistos que no alcanzan la seguridad de la lista (80 %)`}>
             <input type="checkbox" checked={scopeAll} onChange={(e) => setScopeAll(e.target.checked)} />incluir los inseguros</label>

@@ -69,14 +69,16 @@ export function ExplorerHelp({ m }) {
         <li><b>Costo</b>: lo que te cobra el proveedor. Es el único precio fiable: lo cobra de verdad.</li>
         <li><b>Parecidos</b>: lo que cobran <b>otros</b> proveedores por productos del mismo tipo (mediana de los productos
           con nombre parecido). «Más barato que el 80 % de 40 parecidos» quiere decir que puedes vender a un precio que
-          otros no pueden igualar sin perder plata.</li>
+          otros no pueden igualar sin perder plata. Si cuesta menos de la mitad que sus parecidos no se compara (casi
+          seguro es otro producto: más chico, otra calidad o un accesorio).</li>
         <li><b>Sugerido del proveedor (no verificado)</b> y la ganancia que saldría de él: los pone el proveedor y suelen
           estar inflados para que el producto parezca mejor (el sugerido varía más entre proveedores del mismo producto
           que el propio costo). Por eso no se usan para filtrar ni para ordenar; verifica el precio real de mercado.</li>
         <li><b>«Solo con valor»</b> aplica la compuerta de valor del build. Con <code>ranking-v4</code> descarta: sin costo,
-          costo &gt; $150.000 (caro para contraentrega), tipos de baratija (los parecidos cuestan &lt; $14.000), cuesta el
-          doble o más que sus parecidos, sin stock, título genérico o sin foto. En builds anteriores la compuerta aún
-          mira la ganancia del proveedor.</li>
+          costo &gt; $150.000 (caro para contraentrega), baratijas (al precio que admite su tipo no alcanza para pagar un
+          pedido contraentrega: ≈ $30.500 de flete, comisiones y pauta; salvo que ya se venda: ≥ 50 unidades rotadas),
+          cuesta el doble o más que sus parecidos, sin stock, título genérico o sin foto. En builds anteriores la
+          compuerta aún mira la ganancia del proveedor.</li>
         <li><b>«sugerido &gt; 5 × costo»</b>: el sugerido es más de 5 veces lo que cobra el proveedor: casi seguro está
           inflado (D-395).</li>
         <li><b>Puntaje ★</b> (ej. 5,43): el entero es la seguridad (5 = la más alta), el primer decimal el valor y el
@@ -104,7 +106,12 @@ const pClass = (p) => (p == null ? '' : p >= 0.95 ? 'hi' : p >= 0.8 ? 'mid' : 'l
 // D-472 (a): «más barato que el 80 % de 40 parecidos» (price_position = share of same-type products that are cheaper)
 export function positionText(x) {
   if (x?.price_position == null) {
-    return x?.n_peers != null ? `sin parecidos suficientes para comparar (${fmtN(x.n_peers)})` : null
+    if (x?.n_peers == null) return null
+    // ranking-v4: under half the median of its title neighbours it is another product (smaller, other quality)
+    if (x.n_peers >= 5 && x.price_ratio != null && x.price_ratio < 0.5) {
+      return `cuesta menos de la mitad que ${fmtN(x.n_peers)} parecidos: probablemente otro producto, no se compara`
+    }
+    return `sin parecidos suficientes para comparar (${fmtN(x.n_peers)})`
   }
   const cheaperThan = 1 - x.price_position
   return cheaperThan >= 0.5

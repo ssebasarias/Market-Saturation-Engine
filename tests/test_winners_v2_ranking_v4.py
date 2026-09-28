@@ -34,8 +34,10 @@ def test_ranking_v4_config_reads_no_suggested_price():
     g, o = CFG4["gate"], CFG4["order"]
     assert CFG4["version"] == rk.RANKING_V4 and rk.get_ranking("ranking-v4") == CFG4
     assert g["sale_price_min_cop"] is None and g["margin_rel_min"] is None and g["margin_abs_min_cop"] is None
-    assert g["cost"] == {"min_known_cop": 1000.0, "max_cop": 150000.0, "type_min_cop": 14000.0,
-                         "overpriced_ratio": 2.0, "min_peers": 5, "min_peers_overpriced": 10}
+    assert g["cost"] == {"min_known_cop": 1000.0, "max_cop": 150000.0, "cod_cost_cop": 30500.0, "max_markup": 3.2,
+                         "demand_exempt_rotation": 50.0, "comparable_min_ratio": 0.5, "overpriced_ratio": 2.0,
+                         "min_peers": 5, "min_peers_overpriced": 10}
+    assert o["comparable_min_ratio"] == 0.5
     assert o["value"] == "price_position" and o["position_edges"] == [0.2, 0.4, 0.6, 0.8]
     assert o["peer_lanes"] == list(rk.PEER_LANES) and o["unknown_position"] == 0.5
     # v2m's rules that read no price are kept
@@ -73,32 +75,46 @@ def test_price_peers_position_median_and_ties():
     assert empty.n == 0 and empty.position is None and empty.median is None and empty.ratio is None
 
 
-@pytest.mark.parametrize("cost, peers, reasons", [
-    (None, [], [rk.REASON_COST_UNKNOWN]),
-    (500.0, [], [rk.REASON_COST_UNKNOWN]),                       # below min_known_cop
-    (150000.0, [], []),                                         # the ceiling is inclusive
-    (150001.0, [], [rk.REASON_COST_HIGH]),
-    (13999.0, [], [rk.REASON_TYPE_TRINKET]),                    # < 5 peers: the own cost decides the type
-    (14000.0, [], []),
-    (6000.0, [16000.0] * 5, []),                                # D-393's socks: a cheap supplier of a normal type
-    (20000.0, [9000.0] * 5, [rk.REASON_TYPE_TRINKET]),          # the type itself is a trinket
-    (20000.0, [9000.0] * 4, []),                                # 4 peers are too few: own cost 20,000 decides
-    (40000.0, [20000.0] * 10, [rk.REASON_OVERPRICED]),          # exactly 2 x the median of 10 peers
-    (39999.0, [20000.0] * 10, []),
-    (60000.0, [20000.0] * 9, []),                               # 9 peers: too few to call it overpriced
-    (160000.0, [20000.0] * 10, [rk.REASON_COST_HIGH, rk.REASON_OVERPRICED]),
+@pytest.mark.parametrize("cost, peers, rotation, reasons", [
+    (None, [], None, [rk.REASON_COST_UNKNOWN]),
+    (500.0, [], None, [rk.REASON_COST_UNKNOWN]),                    # below min_known_cop
+    (150000.0, [], None, []),                                      # the ceiling is inclusive
+    (150001.0, [], None, [rk.REASON_COST_HIGH]),
+    # no comparable peers: the own cost is the reference -> cost + 30,500 <= 3.2 x cost <=> cost >= 13,864
+    (13863.0, [], None, [rk.REASON_TRINKET]),
+    (13865.0, [], None, []),
+    (13863.0, [], 50.0, []),                                       # demonstrated demand waives «baratija»
+    (13863.0, [], 49.0, [rk.REASON_TRINKET]),
+    # D-393's socks (6,000 COP): under half the median of its title neighbours -> not comparable, own cost decides;
+    # with its 1,534 units of rotation it passes
+    (6000.0, [16000.0] * 5, None, [rk.REASON_TRINKET]),
+    (6000.0, [16000.0] * 5, 1534.0, []),
+    (9000.0, [16000.0] * 5, None, []),        # comparable (0.56 x): the type pays for it (39,500 <= 3.2 x 16,000)
+    (20000.0, [9000.0] * 5, None, [rk.REASON_TRINKET]),            # the type itself cannot pay for a COD order
+    (20000.0, [9000.0] * 4, None, []),        # 4 peers are too few: own cost 20,000 decides
+    (100000.0, [50000.0] * 10, None, [rk.REASON_OVERPRICED]),       # exactly 2 x the median of 10 peers
+    (99999.0, [50000.0] * 10, None, []),
+    (120000.0, [50000.0] * 9, None, []),      # 9 peers: too few to call it overpriced
+    (160000.0, [60000.0] * 10, None, [rk.REASON_COST_HIGH, rk.REASON_OVERPRICED]),
 ])
-def test_cost_gate_rules(cost, peers, reasons):
-    assert rk.cost_gate(cost, rk.price_peers(cost, peers), CFG4["gate"]["cost"]) == reasons
+def test_cost_gate_rules(cost, peers, rotation, reasons):
+    assert rk.cost_gate(cost, rk.price_peers(cost, peers), CFG4["gate"]["cost"], rotation) == reasons
 
 
 def test_cost_gate_without_peers_loaded_uses_the_own_cost():
-    assert rk.cost_gate(10000.0, None, CFG4["gate"]["cost"]) == [rk.REASON_TYPE_TRINKET]
+    assert rk.cost_gate(10000.0, None, CFG4["gate"]["cost"]) == [rk.REASON_TRINKET]
     assert rk.cost_gate(30000.0, None, CFG4["gate"]["cost"]) == []
 
 
+def test_comparable_peers():
+    peers = rk.price_peers(10000.0, [20000.0] * 5)
+    assert rk.comparable(10000.0, peers, 5, 0.5) and not rk.comparable(9999.0, peers, 5, 0.5)
+    assert not rk.comparable(10000.0, rk.price_peers(10000.0, [20000.0] * 4), 5, 0.5)
+    assert not rk.comparable(None, peers, 5, 0.5) and not rk.comparable(10000.0, None, 5, 0.5)
+
+
 def test_cost_gate_reasons_are_labelled_and_appended():
-    for r in (rk.REASON_COST_UNKNOWN, rk.REASON_COST_HIGH, rk.REASON_TYPE_TRINKET, rk.REASON_OVERPRICED):
+    for r in (rk.REASON_COST_UNKNOWN, rk.REASON_COST_HIGH, rk.REASON_TRINKET, rk.REASON_OVERPRICED):
         assert r in rk.GATE_REASONS and rk.REASON_LABELS[r]
     assert rk.GATE_REASONS[:8] == (rk.REASON_KIND, rk.REASON_PRICE, rk.REASON_MARGIN, rk.REASON_MARGIN_UNKNOWN,
                                    rk.REASON_STOCK, rk.REASON_GENERIC, rk.REASON_PHOTO, rk.REASON_MARGIN_ABS)
@@ -115,7 +131,7 @@ def test_position_bucket_and_order():
     edges = CFG4["order"]["position_edges"]
     assert [rk.position_bucket(p, edges) for p in (0.0, 0.19, 0.2, 0.5, 0.79, 0.8, 1.0)] == [5, 5, 4, 3, 2, 1, 1]
     peers = [float(x) for x in range(20000, 120001, 10000)]  # 11 peers, 20,000 … 120,000
-    cheap, mid, dear = (feats4(sale=s, peers=peers) for s in (15000.0, 70000.0, 118000.0))
+    cheap, mid, dear = (feats4(sale=s, peers=peers) for s in (36000.0, 70000.0, 118000.0))
     s_cheap, p_cheap = rk.order_key(0.9995, cheap, CFG4)
     s_mid, _ = rk.order_key(0.9995, mid, CFG4)
     s_dear, _ = rk.order_key(0.9995, dear, CFG4)
@@ -128,7 +144,11 @@ def test_position_bucket_and_order():
     # unknown position (< 5 peers) is neutral: bucket 3, fraction 0.5
     _s, pu = rk.order_key(0.9995, feats4(sale=70000.0, peers=[10000.0] * 4), CFG4)
     assert pu["position_known"] is False and pu["price_position"] is None and pu["position_bucket"] == 3
-    assert pu["position_fraction"] == 0.5
+    assert pu["position_fraction"] == 0.5 and pu["position_note"] == "pocos parecidos"
+    # far cheaper than its title neighbours (< 0.5 x their median): another product, not the cheapest of the type
+    _s, pn = rk.order_key(0.9995, feats4(sale=15000.0, peers=peers), CFG4)
+    assert pn["position_known"] is False and pn["position_bucket"] == 3 and pn["n_peers"] == 11
+    assert pn["position_note"].startswith("no comparable")
 
 
 def test_ranking_v4_demand_is_a_fifth_signal():
@@ -148,11 +168,13 @@ def test_gate_values_add_peer_values_only_for_ranking_v4():
     assert not {"n_peers", "price_position", "peer_cost_median", "demand_rotation"} & set(v2)
     v = rk.gate_values(feats4(sale=15000.0, peers=[20000.0] * 5, rotation=2.0, users=1))
     assert v["n_peers"] == 5 and v["peer_cost_median"] == 20000.0 and v["price_position"] == 0.0
-    assert v["price_ratio"] == 0.75 and v["demand_rotation"] == 2.0 and v["demand_users"] == 1
+    assert v["price_ratio"] == 0.75 and v["demand_rotation"] == 2.0 and v["demand_users"] == 1 and v["comparable"]
     # the suggested price and the margins are still reported (secondary, unverified)
     assert v["suggested_price"] == 150000.0 and v["margin_abs"] == 135000.0
     few = rk.gate_values(feats4(sale=15000.0, peers=[20000.0] * 4))
-    assert few["n_peers"] == 4 and "price_position" not in few
+    assert few["n_peers"] == 4 and "price_position" not in few and few["comparable"] is False
+    far = rk.gate_values(feats4(sale=5000.0, peers=[20000.0] * 5))
+    assert far["n_peers"] == 5 and "price_position" not in far and far["price_ratio"] == 0.25
 
 
 def test_rank_build_ranking_v4_breaks_ties_by_demand_from_the_features():
@@ -167,7 +189,7 @@ def test_rank_build_ranking_v4_breaks_ties_by_demand_from_the_features():
 
 
 def test_explorer_value_score_reads_the_v4_value_term():
-    f = feats4(sale=15000.0, peers=[float(x) for x in range(20000, 70001, 10000)])
+    f = feats4(sale=25000.0, peers=[float(x) for x in range(20000, 70001, 10000)])
     _s, parts = rk.order_key(None, f, CFG4)
     assert ex._value_score(parts) == pytest.approx(5 / 10 + parts["established"] / 100 + parts["value_fraction"] / 1e4)
     kept = ex._order_parts(parts)
@@ -220,8 +242,9 @@ def test_command_ranking_v4_uses_cost_and_price_position(build):  # noqa: F811
     w = {x.cluster_id: x for x in WinnerV2.objects.filter(build_version=BUILD)}
     a, b, c, d, e, f = (w[build[k].cluster_id] for k in "ABCDEF")
     assert a.ranking_version == "ranking-v4" and a.is_deliverable is True
-    # B «Pin uñas» 3,000 without peers: its own cost says «tipo de baratija» (v3 let it pass on a 10x suggested)
-    assert b.is_deliverable is False and b.ranking_breakdown["gate"]["failed"] == [rk.REASON_TYPE_TRINKET]
+    # B «Pin uñas» 3,000 without peers: 3,000 + 30,500 > 3.2 x 3,000 -> «baratija» (v3 let it pass on a 10x
+    # suggested price)
+    assert b.is_deliverable is False and b.ranking_breakdown["gate"]["failed"] == [rk.REASON_TRINKET]
     assert c.is_deliverable is True and c.ranking_breakdown["gate"]["failed"] == []
     vals, order = c.ranking_breakdown["gate"]["values"], c.ranking_breakdown["order"]
     assert vals["n_peers"] == 5 and vals["price_position"] == 0.0 and vals["peer_cost_median"] == 70000.0
@@ -250,7 +273,7 @@ def test_explorer_only_with_the_v4_gate(build):  # noqa: F811
     _score(explorer_only=True, explorer_gate="ranking-v4")
     w = {x.cluster_id: x for x in WinnerV2.objects.filter(build_version=BUILD)}
     b = w[build["B"].cluster_id]
-    assert b.gate_passed is False and b.explorer_breakdown["gate"]["failed"] == [rk.REASON_TYPE_TRINKET]
+    assert b.gate_passed is False and b.explorer_breakdown["gate"]["failed"] == [rk.REASON_TRINKET]
     assert b.explorer_breakdown["gate"]["source"] == "computed:ranking-v4"
     assert b.explorer_breakdown["order"]["value"] == "price_position"
     a = w[build["A"].cluster_id]
