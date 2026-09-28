@@ -15,7 +15,8 @@ Solo lectura (sesión ``READ ONLY``). Una fila por par etiquetado (la etiqueta C
 * contexto de catálogo de las bandas: frecuencia del ``title_core``, conflicto de códigos de modelo, señal de paquete,
   foto principal marcador (``image_duplicates.placeholder_main_images``, sin la regla de 3 KB) y el pHash de la foto
   principal de cada lado;
-* regla de las señales con ``bands-v1`` (como el informe de precisión) y con ``bands-v3`` (la vigente).
+* regla de las señales con ``bands-v1`` (como el informe de precisión), ``bands-v3`` (la vigente) y ``bands-v4``
+  (propuesta D-380; señales de combo y réplica de ``bands.combo_signal`` / ``replica_signal``).
 """
 
 from __future__ import annotations
@@ -40,7 +41,7 @@ from saturation_engine.services import image_duplicates as dup  # noqa: E402
 from saturation_engine.services import label_calibration as lcal  # noqa: E402
 from saturation_engine.services.claude_labels import categories_of  # noqa: E402
 from saturation_engine.services.clustering_v2 import bands as bd  # noqa: E402
-from saturation_engine.services.clustering_v2.config import BANDS_V1, BANDS_V3  # noqa: E402
+from saturation_engine.services.clustering_v2.config import BANDS_V1, BANDS_V3, BANDS_V4  # noqa: E402
 
 BATCHES = ROOT / "docs" / "evidencia" / "etiquetas-claude" / "batches"
 OOF = ROOT / "docs" / "evidencia" / "calibracion" / "scorer-cv-oof.csv"
@@ -109,6 +110,8 @@ def main() -> int:
         df[f"main_phash_{s}"] = [mains.get(x, (None, None))[1] for x in p]
         df[f"marker_{s}"] = [marker.get(x) for x in p]
         df[f"pack_{s}"] = [bd.pack_signal(t) for t in df[f"title_{s}"]]
+        df[f"combo_{s}_sig"] = [bd.combo_signal(t) for t in df[f"title_{s}"]]
+        df[f"replica_{s}_sig"] = [bd.replica_signal(t) for t in df[f"title_{s}"]]
     ca = [set(json.loads(x)) for x in df["cats_a"]]
     cb = [set(json.loads(x)) for x in df["cats_b"]]
     df["cat_overlap"] = [len(a & b) / len(a | b) if (a | b) else np.nan for a, b in zip(ca, cb)]
@@ -124,11 +127,13 @@ def main() -> int:
     df["model_conflict"] = [bd.codes_conflict(bd.model_codes(a), bd.model_codes(b))
                             for a, b in zip(df["title_a"], df["title_b"])]
     df["pack_signal"] = df["pack_a"] | df["pack_b"]
+    df["combo_signal"] = df["combo_a_sig"] | df["combo_b_sig"]  # bands-v4 (D-380)
+    df["replica_signal"] = df["replica_a_sig"] | df["replica_b_sig"]
     df["placeholder_photo"] = (df["marker_a"].notna() | df["marker_b"].notna()).astype(int)
 
     # rule bands (signals only): bands-v1 as the precision report, bands-v3 as the build
     ok = df["in_candidates"].fillna(False).to_numpy(dtype=bool)
-    for name, cfg in (("v1", BANDS_V1), ("v3", BANDS_V3)):
+    for name, cfg in (("v1", BANDS_V1), ("v3", BANDS_V3), ("v4", BANDS_V4)):
         band = np.full(len(df), None, dtype=object)
         reason = np.full(len(df), None, dtype=object)
         if ok.any():
