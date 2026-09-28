@@ -201,7 +201,7 @@ MUST_LINK_REASONS = ["HUMAN_SAME", "HUMAN_VARIANT", "JUDGE_SAME"]
 #: DIFFERENT) would end inside or the result would exceed ``max_size`` (``agglomerative.merge_must_links``). In cv2.8
 #: 210 of the 211 pairs labelled SAME and 65 of the 87 judged SAME left in two clusters were there because the
 #: average link (all |A|·|B| pairs, a GRAY or missing pair counting 0) stayed under the cut (H-545). Measured on the
-#: cv2.8 decisions with bands-v5 (H-546, H-547): held-out labels (4 folds) precision 0.896 -> 0.904, recall 0.275 ->
+#: cv2.8 decisions with bands-v5 (H-546, H-548): held-out labels (4 folds) precision 0.896 -> 0.904, recall 0.275 ->
 #: 0.324; a random cross-identity pair of each new merge is the same article 30/38 = 79 % (base purity of cv2.8
 #: clusters: 24/40 = 60 %). The label edges stay in the linkage: ``exclude_from_linkage`` (the option that keeps a
 #: 0.95 label edge from merging first) adds merges that are the same article only 18/30 = 60 % (not adopted).

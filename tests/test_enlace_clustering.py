@@ -252,7 +252,7 @@ def test_cluster_v1_has_no_must_link_and_the_average_denominator():
 
 def test_must_link_left_out_of_the_linkage_does_not_pull_a_member_out_of_its_cluster():
     # clique at visual 0.97 / title 0.9 (weight 0.942) and a SAME label (4, 5) that weighs 0.95: the average linkage
-    # merges 4-5 first and {4, 5} never reaches the rest (0.942 / 2): the clique loses 4 (seen in cv2.8, H-545)
+    # merges 4-5 first and {4, 5} never reaches the rest (0.942 / 2): the clique loses 4 (UPGMA order effect, H-545)
     recs = [{"pid_a": a, "pid_b": b, "supplier_a": a * 10, "supplier_b": b * 10, "visual_cos": 0.97,
              "title_cos_minilm": 0.9} for a in (1, 2, 3, 4) for b in (1, 2, 3, 4) if a < b]
     recs.append({"pid_a": 4, "pid_b": 5, "supplier_a": 40, "supplier_b": 50, "visual_cos": 0.80,
