@@ -108,6 +108,30 @@ class TypeCompetitionSerializer(serializers.Serializer):
     group = TypeGroupSerializer(allow_null=True, required=False)
 
 
+class ConceptExampleSerializer(serializers.Serializer):
+    product_id = serializers.IntegerField()
+    identity = serializers.IntegerField(allow_null=True, required=False)
+    cluster_id = serializers.IntegerField(allow_null=True, required=False)
+    title = serializers.CharField(allow_null=True, allow_blank=True, required=False)
+
+
+class ConceptCompetitionSerializer(serializers.Serializer):
+    """Competencia por concepto ``concepto-v1`` of a winner (D-535): see ``builders.winner_concept``."""
+
+    version = serializers.CharField()
+    suppliers = serializers.IntegerField()  # identities selling the concept (own included)
+    listings = serializers.IntegerField()
+    level = serializers.CharField(allow_null=True)  # low / mid / high / saturated; None = undetermined
+    queries = serializers.ListField(child=serializers.CharField())  # what a dropshipper would type in Dropi
+    kind = serializers.CharField(allow_null=True)  # noun+hook / noun / named / name / none
+    method = serializers.CharField(allow_null=True)  # rules / llm
+    noun = serializers.CharField(allow_null=True)
+    hook = serializers.CharField(allow_null=True)
+    clusters = serializers.IntegerField(allow_null=True)  # clusters of the build selling it
+    own_suppliers = serializers.IntegerField(allow_null=True)
+    examples = ConceptExampleSerializer(many=True)
+
+
 class WinnerMiniSerializer(serializers.Serializer):
     winner_id = serializers.IntegerField()
     verification_status = serializers.CharField()
@@ -132,6 +156,7 @@ class WinnerDetailSerializer(WinnerMiniSerializer):
     ranking = serializers.DictField(allow_null=True, required=False)
     explorer = ExplorerSerializer(allow_null=True, required=False)
     type_competition = TypeCompetitionSerializer(allow_null=True, required=False)  # tipo-v1 (D-505)
+    concept_competition = ConceptCompetitionSerializer(allow_null=True, required=False)  # concepto-v1 (D-535)
     verification_log = serializers.ListField(child=serializers.JSONField())
     build_version = serializers.CharField()
 
@@ -209,6 +234,8 @@ class WinnerCardSerializer(serializers.Serializer):
     explorer = ExplorerSerializer(allow_null=True, required=False)
     # competencia del tipo tipo-v1 (D-505); None when the build was not measured
     type_competition = TypeCompetitionSerializer(allow_null=True, required=False)
+    # competencia por concepto concepto-v1 (D-535); None when the build was not measured
+    concept_competition = ConceptCompetitionSerializer(allow_null=True, required=False)
     # D-395: «sugerido > 5 × el costo: verifique el precio de mercado» (None = no gate values for this row)
     markup_warning = serializers.BooleanField(allow_null=True, required=False)
 

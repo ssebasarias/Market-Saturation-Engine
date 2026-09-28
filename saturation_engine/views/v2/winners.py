@@ -67,13 +67,17 @@ ORDERINGS = {
     "position": (_gate_value("price_position").asc(nulls_last=True), F("value_score").desc(nulls_last=True)),
     # competencia del tipo tipo-v1 (D-505): fewer suppliers of the product type first; unmeasured rows last
     "type": (F("type_suppliers").asc(nulls_last=True), F("value_score").desc(nulls_last=True)),
+    # competencia por concepto concepto-v1 (D-535): fewer suppliers selling the concept first; undetermined last
+    "concept": (F("x_conc_n").asc(nulls_last=True), F("value_score").desc(nulls_last=True)),
 }
 #: Orderings that read P(S ≤ m) of the chosen view.
-M_ORDERINGS = ("score_m", "p_m", "score_type")
+M_ORDERINGS = ("score_m", "p_m", "score_type", "score_concept")
 #: ``?type_level=`` values (tipo-v1) and their order in ``score_type``.
 TYPE_LEVELS = ("low", "mid", "high")
 #: ``?type_kind=`` values (D-473): type group «de catálogo» or «héroe».
 TYPE_KINDS = ("catalog", "hero")
+#: ``?concept_level=`` values (concepto-v1, D-535) in ``score_concept`` order; ``unknown`` = measured, undetermined.
+CONCEPT_LEVELS = ("low", "mid", "high", "saturated")
 
 
 def _band_expr(field: str):
@@ -91,6 +95,11 @@ def _m_ordering(key: str, m: int):
         # D-506: inside the same safety band, less type competition first, then the value order of score_m
         return (F("x_band").desc(), F("x_type").asc(), F("value_score").desc(nulls_last=True),
                 F(field).desc(nulls_last=True))
+    if key == "score_concept":
+        # D-541 (propuesta): inside the same safety band, fewer suppliers of the concept first (≤ 3, 4–6, 7–12, > 12;
+        # undetermined as 4–6), then the value order of score_m
+        return (F("x_band").desc(), F("x_conc").asc(), F("value_score").desc(nulls_last=True),
+                F(field).desc(nulls_last=True))
     return (F("x_band").desc(), F("value_score").desc(nulls_last=True), F(field).desc(nulls_last=True))
 
 
@@ -99,6 +108,28 @@ def _type_rank_expr():
     ``score_type`` neither promotes nor buries an unknown type (D-506)."""
     return Case(*(When(type_level=lv, then=Value(i)) for i, lv in enumerate(TYPE_LEVELS)), default=Value(1),
                 output_field=IntegerField())
+
+
+def _concept_rank_expr():
+    """0 / 1 / 2 / 3 for concept competition ≤ 3 / 4–6 / 7–12 / > 12 (concepto-v1); 1 (as 4–6) when the concept was
+    not determined or not measured: an undetermined concept (a name, a brand) neither leads the list nor is buried
+    (D-541)."""
+    return Case(*(When(concept_level=lv, then=Value(i)) for i, lv in enumerate(CONCEPT_LEVELS)), default=Value(1),
+                output_field=IntegerField())
+
+
+def _concept_n_expr():
+    """``concept_suppliers`` when the concept was determined, else NULL (sorted last by ``ordering=concept``)."""
+    return Case(When(concept_level__isnull=False, then=F("concept_suppliers")), default=Value(None),
+                output_field=IntegerField())
+
+
+def concept_counts(qs) -> dict:
+    """Rows of ``qs`` per concept level (``unknown`` = measured but undetermined, ``none`` = not measured)."""
+    agg = qs.aggregate(**{lv: Count("id", filter=Q(concept_level=lv)) for lv in CONCEPT_LEVELS},
+                       unknown=Count("id", filter=Q(concept_level__isnull=True, concept_version__isnull=False)),
+                       none=Count("id", filter=Q(concept_version__isnull=True)))
+    return {k: agg[k] for k in (*CONCEPT_LEVELS, "unknown", "none")}
 
 
 def type_counts(qs) -> dict:
@@ -417,6 +448,25 @@ class WinnersV2View(APIView):
         if exclude_catalog and type_group is None:
             qs = qs.filter(Q(type_kind__isnull=True) | ~Q(type_kind="catalog"))
             value_q &= Q(type_kind__isnull=True) | ~Q(type_kind="catalog")
+        # competencia por concepto concepto-v1 (D-535, D-541): ?concept_level=low,mid (unknown = undetermined) and
+        # ?max_concept_suppliers=N (only determined concepts); the explorer chips count with them too.
+        qs_before_concept = qs
+        clevels = [x.lower() for x in split_param(params.get("concept_level"))]
+        bad = [x for x in clevels if x not in (*CONCEPT_LEVELS, "unknown")]
+        if bad:
+            errors["concept_level"] = f"Valores inválidos {bad}; use {[*CONCEPT_LEVELS, 'unknown']}."
+        elif clevels:
+            cq = Q(concept_level__in=[x for x in clevels if x != "unknown"])
+            if "unknown" in clevels:
+                cq |= Q(concept_level__isnull=True, concept_version__isnull=False)
+            qs = qs.filter(cq)
+            value_q &= cq
+        v = _float_param(params, "max_concept_suppliers", errors, lo=1.0)
+        if v is not None:
+            cq = Q(concept_level__isnull=False, concept_suppliers__lte=v)
+            qs = qs.filter(cq)
+            value_q &= cq
+            qs_before_concept = qs_before_concept.filter(cq)
 
         ordering = (params.get("ordering")
                    or ("nivel" if todos else ("score" if m is None else "score_m"))).strip()
@@ -438,22 +488,28 @@ class WinnersV2View(APIView):
             # de score_m/winner_score_v2 (§12.3), pero leída en el nivel de cada clúster, no en un m fijo.
             # x_type (competencia del tipo, D-505): dentro del mismo nivel, menos competencia de tipo primero —
             # el mismo criterio de score_type, pero como segundo desempate: el nivel de saturación manda primero.
-            qs = qs.annotate(eff_p=_effective_p_expr(), x_type=_type_rank_expr())
+            qs = qs.annotate(eff_p=_effective_p_expr(), x_type=_type_rank_expr(), x_conc=_concept_rank_expr())
             qs = qs.annotate(eff_band=_band_expr("eff_p"))
             qs = qs.annotate(score_vigente=Case(
                 When(gate_passed=True, then=F("eff_band") + Coalesce(F("value_score"), Value(0.0))),
                 default=Coalesce(F("value_score"), Value(-1_000_000.0)),
                 output_field=FloatField(),
             ))
-            order = (F("level").asc(), F("x_type").asc(), F("score_vigente").desc(nulls_last=True),
+            # x_conc (competencia por concepto, D-541): dentro del mismo nivel, primero los conceptos que venden menos
+            # proveedores; luego la competencia del tipo.
+            order = (F("level").asc(), F("x_conc").asc(), F("x_type").asc(), F("score_vigente").desc(nulls_last=True),
                      F("n_suppliers").asc(nulls_last=True), F("winner_score").desc(nulls_last=True))
         elif key in M_ORDERINGS:
-            if key in ("score_m", "score_type"):
+            if key in ("score_m", "score_type", "score_concept"):
                 qs = qs.annotate(x_band=_band_expr(f"p_le{m}"))
             if key == "score_type":
                 qs = qs.annotate(x_type=_type_rank_expr())
+            if key == "score_concept":
+                qs = qs.annotate(x_conc=_concept_rank_expr())
             order = _m_ordering(key, m)
         else:
+            if key == "concept":
+                qs = qs.annotate(x_conc_n=_concept_n_expr())
             order = ORDERINGS[key]
         if ordering.startswith("-"):
             order = (_flip(order[0]), *order[1:])
@@ -483,6 +539,13 @@ class WinnersV2View(APIView):
         meta["type_version"] = type_version
         if type_version and (m is not None or todos or (params.get("type_counts") or "").strip() in ("1", "true")):
             meta["type_counts"] = type_counts(qs_before_type)
+        # competencia por concepto (D-535): version of the build and rows per level of this list (without ?concept_level)
+        concept_version = (WinnerV2.objects.filter(build_version=build, concept_version__isnull=False)
+                           .values_list("concept_version", flat=True).first() if build else None)
+        meta["concept_version"] = concept_version
+        if concept_version and (m is not None or todos
+                                or (params.get("concept_counts") or "").strip() in ("1", "true")):
+            meta["concept_counts"] = concept_counts(qs_before_concept)
         meta["group_catalog"] = bool(group_catalog and type_group is None)
         meta["exclude_catalog"] = bool(exclude_catalog and type_group is None)
         meta["type_group"] = type_group
