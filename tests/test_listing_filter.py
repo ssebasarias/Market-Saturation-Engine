@@ -159,6 +159,15 @@ def test_digital_counter_examples_stay_product(title, price):
         ("BODEGA MARYI", 1),
         ("TU COMPRA", 1),
         ("", 1000),
+        # H-415/H-462 (D-470 (2)): internal test titles found via H-514/D-470,
+        # real listings in mse_dev that still classified PRODUCT under h2.
+        ("prueba 2 duplicación", 5000),
+        ("prueba 4 duplicación", 5000),
+        ("prueba 6 duplicación", 5000),
+        ("PRUEBA NO PEDIR", 2000),
+        ("Prueba de ENVIO", 100),
+        ("Prueba Envió", 28000),
+        ("x Prueba Envio", 1),
     ],
 )
 def test_test_or_placeholder(title, price):
@@ -193,6 +202,14 @@ def test_test_or_placeholder(title, price):
         ("General", 1000),
         ("Diferencial de Cadena GLOBALMEQ 2 T", 420000),
         ("REGALO PARA NAVIDAD CHIMENEA PORTATIL", 59900),
+        # H-462 (D-470 (2)): real products in mse_dev that start with "prueba" but
+        # are not test placeholders; the new rules must not touch them.
+        ("PRUEBA DE DIABETES 757", 64000),
+        ("prueba Base moisture", 12900),
+        ("prueba Vanessa", 5000),
+        ("PRUEBA X MULTIBODEGA", 10000),
+        ("Prueba combo", 85000),
+        ("PRUEBA PRODUCTO 3", 200000),
     ],
 )
 def test_counter_examples_stay_product(title, price):

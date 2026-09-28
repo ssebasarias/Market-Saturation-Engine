@@ -34,9 +34,12 @@ from saturation_engine.services.physical_normalizer import normalize_physical
 from saturation_engine.services.text_normalizer import analyze_title, strip_html
 
 #: Rules version written to products.hygiene_version.
-# h2 (H-415/H-46x): listing_filter added "despacho express|asegurado" (SHIPPING_FEE),
-# a bare "pedido" title (SERVICE_OR_ADJUSTMENT) and the new DIGITAL kind.
-HYGIENE_VERSION = "h2"
+# h2 (H-415/H-460/H-461): listing_filter added "despacho express|asegurado"
+# (SHIPPING_FEE), a bare "pedido" title (SERVICE_OR_ADJUSTMENT) and the new
+# DIGITAL kind.
+# h3 (H-415/H-462, D-470 (2)): "prueba N duplicación", "prueba no pedir" and
+# "prueba (de) envío…" -> TEST_OR_PLACEHOLDER.
+HYGIENE_VERSION = "h3"
 
 HYGIENE_FIELDS = [
     "title_clean",

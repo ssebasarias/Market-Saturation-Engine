@@ -20,8 +20,9 @@ SHIPPING_FEE            envío / flete / guía / orden prioritaria / despacho ex
 SERVICE_OR_ADJUSTMENT   garantía, diferencia de precio, ajuste, pago, recaudo,
                         muestra gratis, servicio, obsequio at a symbolic price,
                         and a bare "pedido" (order) placeholder title
-TEST_OR_PLACEHOLDER     prueba / test / sin nombre / "varios", and generic or
-                        store-name titles priced <= 100 COP
+TEST_OR_PLACEHOLDER     prueba / test / sin nombre / "varios", "prueba N duplicación",
+                        "prueba no pedir", "prueba (de) envío…" (H-415, H-462), and
+                        generic or store-name titles priced <= 100 COP
 DIGITAL                 ebook / libro digital|electrónico / curso online|virtual /
                         audiolibro / infoproducto (H-415, H-46x): not excluded for
                         being a "non-product" but because it competes on a different
@@ -129,8 +130,14 @@ _DIGITAL_RULES: list[tuple[str, re.Pattern]] = [
 ]
 
 _TEST_RE = re.compile(
-    r"^(?:producto\s+(?:de\s+)?)?(?:prueba|pruebas|test|testing|demo|ejemplo)(?:\s+\d+)?$"
+    r"^(?:producto\s+(?:de\s+)?)?(?:prueba|pruebas|test|testing|demo|ejemplo)(?:\s+\d+)?(?:\s+duplicacion)?$"
 )
+#: "PRUEBA NO PEDIR" (1639224): an internal note, not a product name (H-462).
+_TEST_NO_PEDIR_RE = re.compile(_LEAD + r"prueba\s+no\s+pedir$")
+#: "Prueba de ENVIO" / "Prueba Envió" (1669245, 1696213): testing the shipping flow, not a
+#: shipping fee itself (that's _SHIPPING_RULES) nor a real product (H-462). Doesn't collide with
+#: "PRUEBA DE DIABETES 757" or "prueba Base moisture", which don't say "envio" at all.
+_TEST_SHIPPING_RE = re.compile(_LEAD + r"prueba\s+(?:de\s+)?envio\b")
 _UNTITLED_RE = re.compile(r"^(?:sin\s+nombre|sin\s+titulo|untitled|n\s*a|null|none|x{3,})$")
 _GENERIC_ANY_PRICE_RE = re.compile(
     r"^(?:varios(?:\s+productos)?|productos\s+varios|tu\s+compra|mi\s+compra)$"
@@ -212,7 +219,13 @@ def classify_listing(
         if m:
             return ListingClassification(ListingKind.DIGITAL, _reason(code, m))
 
-    for code, rx in (("test_listing", _TEST_RE), ("untitled", _UNTITLED_RE), ("generic_title", _GENERIC_ANY_PRICE_RE)):
+    for code, rx in (
+        ("test_listing", _TEST_RE),
+        ("test_no_pedir", _TEST_NO_PEDIR_RE),
+        ("test_shipping", _TEST_SHIPPING_RE),
+        ("untitled", _UNTITLED_RE),
+        ("generic_title", _GENERIC_ANY_PRICE_RE),
+    ):
         m = rx.search(t)
         if m:
             return ListingClassification(ListingKind.TEST_OR_PLACEHOLDER, _reason(code, m))
