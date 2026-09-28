@@ -2246,3 +2246,8 @@ Tamaño máximo de clúster según el método (T12):
 - De 3,977 pares de productos co-subidos (≤ 10 min), 67 tienen las dos horas de la migración y ninguno una sola: 33 con IDs a > 20 dejan de contar. Por bloques de 50,000 IDs, los de < 400,000 tienen el 79–93 % de sus horas en los 6 días; los de ≥ 450,000, 0–12 %.
 - El 87 frente a los 86 de H-452 es deriva de datos: 7689 / 73017 (conjunto `k2`, UNSURE) llegó a 3 co-subidas con un producto nuevo.
 - Evidencia: [evidencia §11](../evidencia/2026-09-28-supplier-identity-v2.md), [`evaluacion-dic2023.md`](../evidencia/supplier-identity-v2/evaluacion-dic2023.md) §5, [`migracion-por-bloques.txt`](../evidencia/supplier-identity-v2/migracion-por-bloques.txt).
+
+## H-485 · 2026-09-28 · [Etiquetas] Un anotador Sonnet a ciegas sobre `b08` parte 7 coincide con Opus en 54/58 pares decididos (93.1 %); los 4 desacuerdos son falsos positivos de Sonnet por «misma función, otra marca»
+- Prueba ciega (00:11): mismo brief y protocolo, índices 390–454 de `b08` (65 pares). Sonnet: 52 DIFFERENT, 7 UNSURE, 4 SAME, 2 VARIANT; Opus: 63 DIFFERENT, 2 VARIANT. Coincidencia exacta 52/65; binaria entre decididos por ambos 54/58 = 0.931.
+- Los 4 desacuerdos: Sonnet SAME/VARIANT donde Opus dijo DIFFERENT con razón visual concreta: termos de otro diseño (240322-2227291, 240322-2219338), aceites CBD de marcas distintas (327061-676036), antitranspirantes de marcas distintas (31578-837181). Sonnet además deja 7 UNSURE donde Opus decidió.
+- Para la verificación de ganadores un falso SAME rechaza un candidato legítimo: el sesgo de Sonnet va en la dirección cara. CSV: `docs/evidencia/etiquetas-claude/batches/b08/prueba-sonnet/labels-part7-sonnet.csv` (no importado).

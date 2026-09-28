@@ -2019,3 +2019,8 @@ Formato: **ID · Fecha · Título** → Contexto / Opciones / Decisión / Eviden
 - **Decisión:** `services/supplier_identity`: `MIGRATION_DAYS` (2023-12-06, 07, 11, 12, 19, 20, hora de Bogotá), `MIGRATION_MAX_PRODUCT_ID = 404_010`, `migration_time(product_id, ts)` y el parámetro `migration_max_id_gap` de `catalog_evidence`; `GROUPINGS["sg-v2"]["migration_max_id_gap"] = 20`. Si la hora de **alguno** de los dos productos es de la migración, el par cuenta como co-subida solo si los IDs distan ≤ 20 (D-451 decía «las dos»: sobre los datos de hoy da lo mismo, y una sola hora de migración ya no fecha la subida). Fotos comunes, listados idénticos y `sg-v1` no cambian. Se cambia `sg-v2` en su sitio (no `sg-v2.1`) porque ninguna BD tiene filas de `sg-v2` (consulta de las 23:51).
 - **Evidencia:** [evidencia §11](../evidencia/2026-09-28-supplier-identity-v2.md); tests `test_migration_time`, `test_catalog_evidence_ignores_migration_co_uploads_unless_ids_are_contiguous`, `test_sg_v2_drops_the_migration_link_and_keeps_contiguous_ones`.
 - **Estado:** propuesta (rama `fix/sg-v2-dic2023`). Actor: agente-proveedores-2.
+
+## D-466 · 2026-09-28 · Los lotes de etiquetas siguen anotándose con Opus (no con Sonnet)
+- **Contexto:** D-465 (segunda parte), H-485 (acuerdo binario 93.1 % < 95 %; los 4 desacuerdos son falsos positivos de Sonnet).
+- **Decisión:** la anotación de pares (lotes `verif` y de reglas) sigue con subagentes Opus; Sonnet queda para tareas sin juicio visual fino (código acotado, revisión de bitácora, investigación con fuentes). Se puede reintentar con un brief que insista en marca/modelo si el coste obliga.
+- **Estado:** vigente. Actor: orquestador-noche-27 (00:11).

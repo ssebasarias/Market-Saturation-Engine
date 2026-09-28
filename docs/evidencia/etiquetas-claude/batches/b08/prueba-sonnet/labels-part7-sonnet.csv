@@ -1,0 +1,66 @@
+pair_id,pid_a,pid_b,label,confidence,reason
+240281-2227291,240281,2227291,DIFFERENT,media,termo 750ml vs 1L; capacidad distinta en bien duradero
+240322-2227291,240322,2227291,SAME,baja,ambos termo bala 1L; precio por unidad similar (32.5k vs 31k)
+240322-2243143,240322,2243143,DIFFERENT,alta,termo 1L vs 500ml; capacidad distinta
+240322-2243103,240322,2243103,DIFFERENT,alta,termo 1L vs 500ml; capacidad distinta
+101233-240281,101233,240281,DIFFERENT,alta,termo 0.35L vs 0.75L; capacidad distinta
+240322-2244253,240322,2244253,DIFFERENT,alta,termo clasico vs termo con asa y boquilla; diseño distinto
+240322-2094053,240322,2094053,DIFFERENT,alta,termo clasico vs botella tipo growler con asa; diseño distinto
+240322-2219338,240322,2219338,VARIANT,media,mismo termo bala 1L; solo cambia el color
+243544-2021560,243544,2021560,UNSURE,baja,foto B es caja sorpresa generica; no muestra el producto real
+243544-2207880,243544,2207880,DIFFERENT,alta,Lovense Max2 electronico vs manga generica sin electronica
+243544-2207881,243544,2207881,DIFFERENT,alta,Lovense Max2 electronico vs manga generica sin electronica
+642690-2090458,642690,2090458,DIFFERENT,alta,humidificador ultrasonico vs deshumidificador; funcion opuesta
+773284-2090458,773284,2090458,DIFFERENT,alta,mister facial portatil vs deshumidificador; productos distintos
+357879-1979783,357879,1979783,UNSURE,baja,foto A no muestra el producto solo banners de texto
+399610-2031443,399610,2031443,UNSURE,baja,fotos publicitarias con remotos; no se ve bien el stick para comparar
+399610-2277479,399610,2277479,UNSURE,baja,fotos publicitarias con remotos; no se ve bien el stick para comparar
+399610-1938275,399610,1938275,UNSURE,baja,fotos publicitarias con remotos; no se ve bien el stick para comparar
+399610-2032821,399610,2032821,DIFFERENT,media,remoto con asistente de voz Google distinto al basico de A; otro modelo
+440610-1411067,440610,1411067,DIFFERENT,alta,muñeco navideño 1m vs 35cm; tamaño cambia el uso decorativo
+499058-2120473,499058,2120473,DIFFERENT,alta,kits con marcas y productos totalmente distintos
+499058-1756602,499058,1756602,UNSURE,baja,foto B es un placeholder (letra M); no muestra el producto
+499058-623377,499058,623377,DIFFERENT,alta,kit skincare completo vs un solo producto contorno de ojos
+499058-1128840,499058,1128840,DIFFERENT,alta,tapa antiderrame para vaso vs kit de skincare; distintos
+499058-1817798,499058,1817798,DIFFERENT,alta,tapa antiderrame para vaso vs kit de skincare; distintos
+570127-2105939,570127,2105939,DIFFERENT,alta,macrame de pared vs manta impresa; productos distintos
+563092-570127,563092,570127,DIFFERENT,alta,pantalon de moda vs decoracion macrame; no relacionados
+453385-570127,453385,570127,DIFFERENT,alta,collar de joyeria vs decoracion macrame de pared; distintos
+570127-731329,570127,731329,DIFFERENT,alta,manta cobija vs macrame de pared; productos distintos
+570127-900230,570127,900230,DIFFERENT,alta,manta cobija piel de angel vs macrame de pared; distintos
+570127-905211,570127,905211,DIFFERENT,alta,mantas cobija piel de angel vs macrame de pared; distintos
+570127-2020638,570127,2020638,DIFFERENT,alta,manta plush piel de angel vs macrame de pared; distintos
+570127-2084664,570127,2084664,DIFFERENT,alta,mantas apiladas piel de angel vs macrame de pared; distintos
+452927-570127,452927,570127,DIFFERENT,alta,collar de joyeria vs macrame de pared; distintos
+421795-570127,421795,570127,DIFFERENT,alta,figura de resina vs macrame de pared; distinto material y forma
+570127-1354246,570127,1354246,DIFFERENT,alta,luz led para camion vs macrame de pared; no relacionados
+615903-1994999,615903,1994999,DIFFERENT,alta,banca plegable 6 puestos vs banquito individual; distinta capacidad
+615903-2233086,615903,2233086,DIFFERENT,alta,banca 6 puestos vs banquito individual plegable; distinta capacidad
+615903-2269118,615903,2269118,DIFFERENT,alta,banca tela 6 puestos vs sillas tandem rigidas 4 puestos; distinto diseño
+615903-2155701,615903,2155701,DIFFERENT,alta,banca 6 puestos vs banquito individual; distinta capacidad
+615903-906278,615903,906278,DIFFERENT,alta,banca 6 puestos tela vs banquito telescopico tipo bolso; distintos
+615903-2009653,615903,2009653,DIFFERENT,alta,banca 6 puestos vs silla individual con brazos; distinta capacidad
+615903-2233225,615903,2233225,DIFFERENT,alta,banca 6 puestos vs silla individual con brazos; distinta capacidad
+615903-1121158,615903,1121158,UNSURE,baja,foto B muestra un bolso redondo no una silla; foto no corresponde
+615903-1863732,615903,1863732,DIFFERENT,alta,banca 6 puestos vs silla individual plegable; distinta capacidad
+615903-1863733,615903,1863733,DIFFERENT,alta,banca 6 puestos vs silla individual plegable; distinta capacidad
+615903-1872641,615903,1872641,DIFFERENT,alta,banca 6 puestos tela vs banquito telescopico tipo bolso; distintos
+615903-1872727,615903,1872727,DIFFERENT,alta,banca 6 puestos tela vs banquito telescopico tipo bolso; distintos
+327061-676036,327061,676036,SAME,baja,ambos aceite CBD en gotero mismo uso; sin dato para diferenciar
+730369-1942206,730369,1942206,DIFFERENT,alta,piscina de pelotas seca vs piscina inflable de agua bebe; distinto uso
+490313-730369,490313,730369,DIFFERENT,alta,piscina inflable de agua vs piscina de pelotas seca; distinto tipo
+730369-866482,730369,866482,SAME,media,misma piscina de pelotas cuadrada acolchada; distinto color de marco
+730369-991981,730369,991981,DIFFERENT,alta,gimnasio de bebe con arcos vs piscina de pelotas; distinto producto
+730378-1999536,730378,1999536,DIFFERENT,media,piscina de pelotas rectangular acolchada vs corral hexagonal de malla
+730378-866499,730378,866499,SAME,media,misma piscina de pelotas rectangular acolchada; distinto color
+730378-1903163,730378,1903163,DIFFERENT,alta,piscina de pelotas seca vs piscina inflable de agua familiar; distinto uso
+749238-2244316,749238,2244316,DIFFERENT,alta,bomba de aire para laser CNC vs depiladora laser IPL; distintos
+798197-2208869,798197,2208869,DIFFERENT,alta,kit de pinzas para emplatar vs kit bdsm de esposas y correas; distintos
+798197-2057065,798197,2057065,DIFFERENT,alta,kit de pinzas para emplatar vs kit skincare Truly fresa; distintos
+750232-798197,750232,798197,DIFFERENT,alta,bowls y utensilios de reposteria vs pinzas de precision emplatar; distintos
+798197-2163857,798197,2163857,DIFFERENT,alta,kit de pinzas para emplatar vs kit intimo femenino URO; distintos
+798197-2098737,798197,2098737,DIFFERENT,alta,kit de pinzas para emplatar vs kit intimo femenino URO; distintos
+798197-2104777,798197,2104777,DIFFERENT,alta,kit de pinzas para emplatar vs kit intimo femenino URO; distintos
+31578-837181,31578,837181,VARIANT,media,mismo spray antisudoral; A es x1 y B es promo x2 unidades
+548720-838702,548720,838702,DIFFERENT,alta,espada juguete led vs manta con capucha de tiburon; distintos
+192573-847191,192573,847191,DIFFERENT,alta,cuadro elefante 5 piezas foto vs lienzo 1 pieza acuarela; distintos
