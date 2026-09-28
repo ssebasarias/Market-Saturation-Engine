@@ -84,7 +84,8 @@ estaban en D-012 (H-145).
 | agente-verif-3 (sub-cola `verif:nbr` de vecinos por foto y título sin piso, D-460/D-467) | H-495…H-499 | D-475…D-479 | [etiquetas-claude.md §2.5](../etiquetas-claude.md) |
 | agente-ranking-4 (desempate por demanda en el orden de `ranking-v3`, D-468) | H-500…H-504 | D-480…D-484 | [winners-v2.md §12](../winners-v2.md) |
 | agente-vlm (juez visual local `qwen2.5vl:7b` medido contra las etiquetas CLAUDE; verificación de vecinos sin coste de tokens) | H-505…H-509 | D-485…D-489 | `docs/evidencia/2026-09-28-juez-visual-vlm.md` |
-| **libres** | **H-155…H-159, H-177…H-179, H-510 en adelante** | **D-090…D-099, D-135…D-139, D-166…D-169, D-490 en adelante** | — |
+| agente-ux (revisión de usabilidad del explorador `/v2/ganadores` para dropshippers, capturas y arreglos de bajo riesgo) | H-510…H-514 | D-490…D-494 | [ui-v2.md](../ui-v2.md) |
+| **libres** | **H-155…H-159, H-177…H-179, H-515 en adelante** | **D-090…D-099, D-135…D-139, D-166…D-169, D-495 en adelante** | — |
 
 Una sesión nueva pide un rango libre al orquestador (o al dueño) y lo anota en esta tabla **antes** de escribir
 el primer ID. Si dos entradas comparten ID por error (ya pasó con H-003, ver H-146), no se renumera la antigua: se
