@@ -30,6 +30,7 @@ from saturation_engine.models import (
     WinnerV2,
 )
 from saturation_engine.models.warehouse import Supplier
+from saturation_engine.views.v2.builders import LEVEL_LABEL, LEVEL_ORDER, saturation_level
 from tests.optional_tables import ad_hoc_table, tables_hidden
 
 BUILD = "cv2-test"
@@ -490,6 +491,164 @@ class WinnersV2Tests(V2Base):
         d2 = self.client.get("/api/v2/winners/?page_size=2&page=2").json()
         assert len(d2["results"]) == 1 and d2["previous"]
         assert self.client.get("/api/v2/winners/?page=9").status_code == 404
+
+
+# ── vista "todos, de menos a más saturados" (scope=todos, D-530…D-534 propuesta) ───────────────────────────
+@pytest.mark.django_db
+class TodosLevelTests(V2Base):
+    """Pedido del dueño (28 sep, 10:20): sin límite, mejores primero, bajando por saturación hasta lo
+    descartable — ``/api/v2/winners/?scope=todos`` (agente-lista, H-550…H-554)."""
+
+    @classmethod
+    def setUpTestData(cls):
+        super().setUpTestData()
+        # "alta": pasa la compuerta de valor pero ni P(S≤4) alcanzó la selección de la FDR (sat_view_m nulo).
+        cls.p9 = mk_product(9, cls.s[0], "Cargador solar portatil", "cargador solar portatil", 25000, 40000)
+        cls.c_alta = mk_cluster(ClusterV2.LEVEL_PRODUCT, "Cargador solar", [cls.p9],
+                                dominio="electronica_accesorios", concept_key="electronica/cargador")
+        cls.w_alta = mk_winner(cls.c_alta, "UNVERIFIED", 0.05, 0.15, None, candidate=False)
+
+        # "descartable" con vista nominal (gate_passed False manda sobre sat_view_m = 2).
+        cls.p10 = mk_product(10, cls.s[1], "Cepillo barato", "cepillo barato", 4000, 6000)
+        cls.c_gate_false = mk_cluster(ClusterV2.LEVEL_PRODUCT, "Cepillo barato", [cls.p10], dominio="mascotas",
+                                      concept_key="mascotas/aseo")
+        cls.w_gate_false = mk_winner(cls.c_gate_false, "UNVERIFIED", 0.6, 0.10, None, candidate=False)
+
+        # "descartable" porque el explorador nunca lo evaluó (≥ 5 proveedores observados): sat-v1 solo puntúa
+        # 1 ≤ k ≤ 4, así que sus columnas del explorador quedan NULL — nunca se llama a _score() sobre él.
+        cls.p11 = mk_product(11, cls.s[2], "Funda celular generica", "funda celular generica", 8000, 12000)
+        cls.c_desc_ne = mk_cluster(ClusterV2.LEVEL_PRODUCT, "Funda genérica saturada", [cls.p11],
+                                   dominio="celulares_accesorios", concept_key="celulares/funda")
+        cls.w_desc_ne = mk_winner(cls.c_desc_ne, "UNVERIFIED", 0.0, 0.05, None, candidate=False)
+        WinnerV2.objects.filter(pk=cls.w_desc_ne.pk).update(n_suppliers=6)
+
+    def _score(self, w, *, p, view, gate, value_score, failed=()):
+        WinnerV2.objects.filter(pk=w.pk).update(
+            p_le1=p[0], p_le2=p[1], p_le3=p[2], p_le4=p[3], sat_view_m=view, gate_passed=gate,
+            value_score=value_score, explorer_version="sat-v1",
+            explorer_breakdown={"version": "sat-v1", "gate": {"failed": list(failed), "values": {}}, "order": {}})
+
+    def _score_all(self):
+        # una fila por nivel (menos "descartable", con 2: gate_false y sin evaluar) — ver setUpTestData.
+        self._score(self.w_fountain, p=(0.80, 0.90, 0.99, 1.00), view=1, gate=True, value_score=0.31)  # muy_baja
+        self._score(self.w_brush, p=(0.05, 0.85, 0.97, 0.99), view=2, gate=True, value_score=0.10)  # baja
+        self._score(self.w_f9, p=(0.0, 0.10, 0.85, 0.97), view=3, gate=True, value_score=0.20)  # media
+        self._score(self.w_alta, p=(0.0, 0.0, 0.10, 0.30), view=None, gate=True, value_score=0.05)  # alta
+        self._score(self.w_gate_false, p=(0.10, 0.73, 0.95, 0.99), view=2, gate=False, value_score=0.10,
+                    failed=["precio_bajo"])  # descartable pese a sat_view_m = 2
+        # w_desc_ne: no se llama _score -> explorer_version sigue NULL ("descartable", nunca evaluado)
+
+    def ids(self, url):
+        r = self.client.get(url)
+        assert r.status_code == 200, r.content
+        return [c["cluster_id"] for c in r.json()["results"]]
+
+    def test_scope_todos_requires_an_explorer_scored_build(self):
+        # antes de _score_all() ningún winner tiene explorer_version: la vista queda vacía, no "todo descartable"
+        d = self.client.get("/api/v2/winners/?scope=todos").json()
+        assert d["results"] == [] and d["count"] == 0 and d["explorer_version"] is None
+        assert "nivel_resumen" not in d
+
+    def test_levels_gate_overrides_view_and_missing_explorer_is_descartable(self):
+        self._score_all()
+        f, b, f9, a, gf, d = (self.c_fountain.pk, self.c_brush.pk, self.c_f9.pk, self.c_alta.pk,
+                              self.c_gate_false.pk, self.c_desc_ne.pk)
+        cards = {c["cluster_id"]: c for c in self.client.get("/api/v2/winners/?scope=todos&page_size=50")
+                .json()["results"]}
+        assert cards[f]["nivel"] == "muy_baja" and cards[f]["nivel_label"] == LEVEL_LABEL["muy_baja"]
+        assert cards[b]["nivel"] == "baja"
+        assert cards[f9]["nivel"] == "media"
+        assert cards[a]["nivel"] == "alta"
+        assert cards[gf]["nivel"] == "descartable"  # gate_passed False manda sobre sat_view_m = 2
+        assert cards[d]["nivel"] == "descartable"  # explorer_version nulo (nunca evaluado)
+        assert set(cards) == {f, b, f9, a, gf, d}  # scope=todos no filtra por candidate/deliverable por defecto
+
+    def test_order_is_least_to_most_saturated_then_score_within_level(self):
+        self._score_all()
+        f, b, f9, a, gf, d = (self.c_fountain.pk, self.c_brush.pk, self.c_f9.pk, self.c_alta.pk,
+                              self.c_gate_false.pk, self.c_desc_ne.pk)
+        ids = self.ids("/api/v2/winners/?scope=todos&page_size=50")
+        assert ids.index(f) < ids.index(b) < ids.index(f9) < ids.index(a) < ids.index(gf) < ids.index(d)
+        levels = [c["nivel"] for c in self.client.get("/api/v2/winners/?scope=todos&page_size=50").json()["results"]]
+        rank = {k: i for i, k in enumerate(LEVEL_ORDER)}
+        assert levels == sorted(levels, key=lambda k: rank[k])  # nunca "sube" de nivel
+
+    def test_nivel_resumen_counts_and_jump_pages(self):
+        self._score_all()
+        d = self.client.get("/api/v2/winners/?scope=todos&page_size=1").json()
+        by_level = {x["nivel"]: x for x in d["nivel_resumen"]}
+        assert by_level["muy_baja"]["n"] == 1 and by_level["muy_baja"]["pagina_inicio"] == 1
+        assert by_level["baja"]["n"] == 1 and by_level["baja"]["pagina_inicio"] == 2
+        assert by_level["media"]["n"] == 1 and by_level["media"]["pagina_inicio"] == 3
+        assert by_level["alta"]["n"] == 1 and by_level["alta"]["pagina_inicio"] == 4
+        assert by_level["descartable"]["n"] == 2 and by_level["descartable"]["pagina_inicio"] == 5
+        assert [x["nivel"] for x in d["nivel_resumen"]] == list(LEVEL_ORDER)
+        assert d["count"] == 6 and d["num_pages"] == 6
+        # saltar directo a la página de un nivel trae esa fila
+        page4 = self.client.get("/api/v2/winners/?scope=todos&page_size=1&page=4").json()
+        assert page4["results"][0]["cluster_id"] == self.c_alta.pk and page4["results"][0]["nivel"] == "alta"
+
+    def test_nivel_resumen_reports_zero_for_an_empty_level(self):
+        # solo "muy_baja" puntuada: los demás winners del build (nunca puntuados individualmente, gate_passed
+        # NULL) caen en "descartable" por defecto; "baja"/"media"/"alta" quedan en 0, sin página.
+        self._score(self.w_fountain, p=(0.80, 0.90, 0.99, 1.00), view=1, gate=True, value_score=0.31)
+        d = self.client.get("/api/v2/winners/?scope=todos").json()
+        by_level = {x["nivel"]: x for x in d["nivel_resumen"]}
+        assert by_level["muy_baja"] == {"nivel": "muy_baja", "etiqueta": LEVEL_LABEL["muy_baja"], "n": 1,
+                                        "pagina_inicio": 1}
+        for k in ("baja", "media", "alta"):
+            assert by_level[k]["n"] == 0 and by_level[k]["pagina_inicio"] is None
+        assert by_level["descartable"]["n"] == 5  # brush, f9, alta, gate_false, desc_ne: sin evaluar = descartable
+        assert sum(x["n"] for x in d["nivel_resumen"]) == d["count"] == 6
+
+    def test_pagination_is_stable_across_pages(self):
+        self._score_all()
+        seen = []
+        for page in (1, 2, 3, 4, 5, 6):
+            d = self.client.get(f"/api/v2/winners/?scope=todos&page_size=1&page={page}").json()
+            assert len(d["results"]) == 1
+            seen.append(d["results"][0]["cluster_id"])
+        assert len(seen) == len(set(seen)) == 6  # sin huecos ni repetidos
+
+    def test_filters_combine_with_scope_todos(self):
+        self._score_all()
+        ClusterV2.objects.filter(pk=self.c_fountain.pk).update(category_primary="Hogar")
+        ClusterV2.objects.filter(pk=self.c_brush.pk).update(category_primary="Mascotas")
+        assert self.ids("/api/v2/winners/?scope=todos&categoria=Hogar") == [self.c_fountain.pk]
+        # número de proveedores observados (k), independiente del nivel (c_brush tiene 2 miembros -> k=2, c_f9
+        # tiene 3 -> k=3; ambos quedan fuera de "suppliers=1" aunque su nivel no dependa de esto)
+        assert set(self.ids("/api/v2/winners/?scope=todos&suppliers=1")) == \
+            {self.c_fountain.pk, self.c_alta.pk, self.c_gate_false.pk}
+        # costo (value_sale_price) y compuerta de valor aprobada (oculta "descartable")
+        WinnerV2.objects.filter(pk=self.w_fountain.pk).update(value_sale_price=30000)
+        WinnerV2.objects.filter(pk=self.w_brush.pk).update(value_sale_price=6250)
+        assert self.ids("/api/v2/winners/?scope=todos&min_price=20000") == [self.c_fountain.pk]
+        assert set(self.ids("/api/v2/winners/?scope=todos&deliverable=1")) == \
+            {self.c_fountain.pk, self.c_brush.pk, self.c_f9.pk, self.c_alta.pk}
+
+    def test_ordering_nivel_requires_scope_todos_and_rejects_reverse(self):
+        assert self.client.get("/api/v2/winners/?ordering=nivel").status_code == 400
+        self._score_all()
+        assert self.client.get("/api/v2/winners/?scope=todos&ordering=-nivel").status_code == 400
+        assert self.client.get("/api/v2/winners/?scope=bogus").status_code == 400
+
+    def test_saturation_level_python_matches_sql_for_every_branch(self):
+        # combinaciones que agotan las ramas de builders.saturation_level / winners._level_expr
+        cases = [
+            (True, 1, "muy_baja"), (True, 2, "baja"), (True, 3, "media"), (True, 4, "media"),
+            (True, None, "alta"), (False, 1, "descartable"), (False, None, "descartable"),
+            (None, None, "descartable"), (None, 2, "descartable"),
+        ]
+        for gate, view, expected in cases:
+            w = WinnerV2(gate_passed=gate, sat_view_m=view)
+            assert saturation_level(w) == expected, (gate, view, expected)
+        # y la API (SQL) coincide fila por fila con lo que acabamos de exigir en Python
+        self._score_all()
+        for w, expected in ((self.w_fountain, "muy_baja"), (self.w_brush, "baja"), (self.w_f9, "media"),
+                            (self.w_alta, "alta"), (self.w_gate_false, "descartable"),
+                            (self.w_desc_ne, "descartable")):
+            w.refresh_from_db()
+            assert saturation_level(w) == expected
 
 
 # ── cluster detail & families ─────────────────────────────────────────────────

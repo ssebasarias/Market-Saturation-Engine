@@ -126,6 +126,10 @@ class ClusterSummarySerializer(serializers.Serializer):
 
 
 class WinnerCardSerializer(serializers.Serializer):
+    # D-530 (propuesta, agente-lista): nivel de saturación de la vista "todos" (builders.saturation_level);
+    # se calcula siempre, no solo con scope=todos.
+    nivel = serializers.CharField()
+    nivel_label = serializers.CharField()
     winner_id = serializers.IntegerField()
     cluster_id = serializers.IntegerField()
     canonical_title = serializers.CharField(allow_null=True, allow_blank=True)

@@ -22,6 +22,54 @@ from .common import (
 )
 
 
+# ── D-530…D-534 (propuesta, agente-lista): niveles de saturación de la vista "todos, de menos a más
+# saturados" (H-550…H-554; docs/ui-v2.md, docs/winners-v2.md §15) ────────────────────────────────────────────
+LEVEL_MUY_BAJA = "muy_baja"
+LEVEL_BAJA = "baja"
+LEVEL_MEDIA = "media"
+LEVEL_ALTA = "alta"
+LEVEL_DESCARTABLE = "descartable"
+#: De menos a más saturado — el orden que pidió el dueño (28 sep, 10:20): "primero los mejores, y de ahí vaya
+#: bajando ... hasta llegar a los que ya son descartables".
+LEVEL_ORDER: tuple[str, ...] = (LEVEL_MUY_BAJA, LEVEL_BAJA, LEVEL_MEDIA, LEVEL_ALTA, LEVEL_DESCARTABLE)
+LEVEL_LABEL: dict[str, str] = {
+    LEVEL_MUY_BAJA: "Muy baja (casi seguro 1 proveedor)",
+    LEVEL_BAJA: "Baja (hasta 2 proveedores)",
+    LEVEL_MEDIA: "Media (hasta 3–4 proveedores)",
+    LEVEL_ALTA: "Alta (probablemente más de 4 proveedores)",
+    LEVEL_DESCARTABLE: "Descartable (compuerta de valor fallida o ya muy saturado)",
+}
+#: 1…5 en el orden de arriba: la clave que ordena y cuenta en SQL (``winners.py:_level_expr``).
+LEVEL_RANK: dict[str, int] = {key: i + 1 for i, key in enumerate(LEVEL_ORDER)}
+
+
+def saturation_level(w: WinnerV2) -> str:
+    """Nivel de saturación de la vista «todos, de menos a más saturados» (propuesta D-530).
+
+    Se deriva de columnas que el explorador ``sat-v1`` ya persiste (``gate_passed``, ``sat_view_m``,
+    ``explorer_version``) — sin columnas nuevas ni recálculo. ``winners.py:_level_expr`` hace la misma regla
+    en SQL para ordenar y contar sin traer filas a Python (una prueba compara las dos por fila).
+
+    - compuerta de valor aprobada (``gate_passed`` True) y ``sat_view_m`` = 1 → **muy_baja**: la FDR bayesiana ya
+      lo seleccionó en la vista «1 proveedor» (P(S≤1) alta).
+    - ``sat_view_m`` = 2 → **baja** (la vista del tester, D-397); ``sat_view_m`` en {3, 4} → **media**.
+    - ``gate_passed`` True pero ``sat_view_m`` nulo → **alta**: pasa la compuerta de valor pero ni P(S≤4)
+      alcanzó la selección de la FDR (muy probablemente hay más de 4 proveedores).
+    - cualquier otro caso → **descartable**: la compuerta de valor lo rechazó (``gate_passed`` False, con motivo
+      en ``gate_failed``) o el explorador nunca lo evaluó (``explorer_version`` nulo: 0 o ≥ 5 proveedores
+      observados — ``sat-v1`` solo puntúa 1 ≤ k ≤ 4, docs/winners-v2.md §14).
+    """
+    if w.gate_passed:
+        if w.sat_view_m == 1:
+            return LEVEL_MUY_BAJA
+        if w.sat_view_m == 2:
+            return LEVEL_BAJA
+        if w.sat_view_m in (3, 4):
+            return LEVEL_MEDIA
+        return LEVEL_ALTA
+    return LEVEL_DESCARTABLE
+
+
 class V2Pagination(PageNumberPagination):
     """24 per page (a 4×6 / 6×4 grid); ``page_size`` up to 96 for scripts."""
 
@@ -322,10 +370,13 @@ def cluster_summaries(
     return out
 
 
-def winner_cards(winners: Sequence[WinnerV2], ot: OptionalTables, *, m: int | None = None) -> list[dict]:
+def winner_cards(winners: Sequence[WinnerV2], ot: OptionalTables, *, m: int | None = None,
+                 effective_m: bool = False) -> list[dict]:
     """Winner cards; ``winners`` must be fetched with ``select_related('cluster', 'cluster__parent')``.
 
-    ``m`` (``?max_suppliers=``): the explorer block carries ``score_m`` for that view."""
+    ``m`` (``?max_suppliers=``): the explorer block carries ``score_m`` for that view. ``effective_m`` (vista
+    «todos», ``scope=todos``, propuesta D-530): each card uses **its own** ``sat_view_m`` (or 4 when it was not
+    selected in any view) instead of a single ``m`` — there is no one view for a list that spans every level."""
     if not winners:
         return []
     clusters = [w.cluster for w in winners]
@@ -338,9 +389,13 @@ def winner_cards(winners: Sequence[WinnerV2], ot: OptionalTables, *, m: int | No
         c = w.cluster
         s = summaries[c.cluster_id]
         parent = c.parent
-        xp = winner_explorer(w, m)
+        row_m = (w.sat_view_m if w.sat_view_m is not None else 4) if effective_m else m
+        xp = winner_explorer(w, row_m)
+        lvl = saturation_level(w)
         cards.append(
             {
+                "nivel": lvl,
+                "nivel_label": LEVEL_LABEL[lvl],
                 "winner_id": w.pk,
                 "cluster_id": c.cluster_id,
                 "canonical_title": c.canonical_title,
