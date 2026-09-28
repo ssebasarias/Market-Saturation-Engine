@@ -511,6 +511,50 @@ Uso: `score_winners_v2 --build <b> --ranking ranking-v3 [--ranking-only]`; el in
 ya lo reconocen sin cambios propios. Tests: `tests/test_winners_v2_ranking.py` (compuerta pura y comando de extremo
 a extremo); los 134 tests preexistentes de ranking/API/fotos-marcador no cambian de resultado (regresión).
 
+### 12.9.1 Desempate por demanda del inventario privado (D-468, H-500…H-503; **propuesta** D-480)
+
+Dentro del mismo `winner_score_v2`, **solo `ranking-v3`** cambia el desempate del §12.3 (`p_low` desc, `product_id`
+más antiguo, `cluster_id`) por esta cadena, evaluada antes de `p_low`:
+
+```
+(1) rotación de demanda del clúster (H-414: Σ max(last_quantity_separed − stock, 0))   descendente
+(2) usuarios con inventario privado del clúster (distintos, sin el proveedor)           descendente
+(3) P(S ≤ 2) continuo (p_low)                                                           descendente
+(4) product_id más antiguo del clúster                                                  ascendente
+(5) cluster_id                                                                          ascendente
+```
+
+registrado en `ranking_breakdown.order.tie_break` (`demand_rotation`, `demand_users`, `p_low`, `product_id`).
+`ranking-v1`, `ranking-v2` y `ranking-v2m` **no cambian**: ordenan exactamente igual que antes de D-468 (regresión
+probada: `test_rank_build_ranking_v2_and_v2m_ignore_demand_even_if_given`). `load_demand_features` (`ranking.py`)
+trae la demanda con **una sola consulta por build** (no por clúster), reutilizando `tester_export.
+summarize_private_inventory` / `PrivateInventory` en vez de duplicar la fórmula de rotación (mismo join que
+`explorer.attach_demand`, D-425, sobre otro conjunto de clústeres); `score_winners_v2` y `ranking_report.py` la
+cargan solo cuando `--ranking ranking-v3`.
+
+**Por qué (H-483, H-414).** El orden de `winner_score_v2` es grueso: en `cv2.7` los 1,223 primeros puestos de
+`rank_v2` comparten solo 4 valores, y hoy el empate lo decide el `cluster_id` — arbitrario. La rotación del
+inventario privado (H-414) es el primer indicio de demanda real que tiene el pipeline sin ventas de Dropi.
+
+**Medición sobre `cv2.7`, solo lectura, sin repuntuar** (simulación en memoria con `rank_v2`/`winner_score_v2`
+persistidos de `ranking-v2m` — la fórmula del puntaje es idéntica en `ranking-v2`/`v2m`/`v3` — más la demanda
+calculada hoy; método y script completos en
+[2026-09-28-ranking-v3-demanda.md](evidencia/2026-09-28-ranking-v3-demanda.md)):
+
+| medición | valor |
+|---|---:|
+| Filas del grupo de empate en el límite del top-100 (único que puede moverse; `winner_score_v2 = 3.5201`) | 140 (rangos 21…160) |
+| Cambian de conjunto en el top-100 (salen + entran) | **3 / 100 (3.0 %)** |
+| Clústeres con alguna entrada de inventario privado en el top-100 | actual 4 → nuevo **7** |
+| Clústeres con rotación > 0 en el top-100 | actual 1 → nuevo 1 (el único ya estaba dentro) |
+
+Efecto pequeño porque la demanda es escasa en la cabeza de `cv2.7` (7 de los 160 primeros clústeres tienen alguna
+entrada, 1 tiene rotación > 0), pero nunca perverso: solo adelanta candidatos con alguna señal de demanda real
+frente a otros sin ninguna, nunca al revés, y no toca bandas, compuerta ni el conjunto de entregables. D-480
+(propuesta): que `cv2.8` use este desempate junto con `ranking-v3` (D-393/D-405), sin un flag adicional. Tests:
+`py -m pytest -q tests/test_winners_v2_ranking.py` → 35 passed (31 antes + 4 nuevos); suite completa del worktree
+`feat/ranking-v3-demanda` → 1,341 passed.
+
 ## 13. Base de verificación `claude` y etiquetas superpuestas al build (`wv2.4`, **propuesta** D-321)
 
 **Problema.** En `cv2.5` el 39 % de los candidatos (20,200) sale VERIFIED o UNVERIFIED sin que nadie haya mirado un par, y
