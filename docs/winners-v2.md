@@ -936,3 +936,55 @@ prioriza por competencia del tipo en el orden (H-552).
 curl 'http://localhost:8011/api/v2/winners/?scope=todos&page_size=48&page=1'
 py -m pytest -q tests/test_api_v2.py -k TodosLevelTests
 ```
+
+## 17. Competencia por concepto `concepto-v1`: «buscando … en Dropi hay N proveedores» (**propuesta**, D-540…D-544)
+
+Encargo D-518 (1) / D-535 (research 07, H-555…H-559): el dropshipper no mira nuestros clústeres; busca en Dropi el
+**concepto** («pasta dental hidroxiapatita», «cojín coxis», «irrigador oral») y cuenta cuántos proveedores lo
+venden. Código: `services/winners_v2/concept_search.py`, comando `score_concept_competition`, migración `0028`
+(`winners_v2.concept_suppliers`, `concept_listings`, `concept_level`, `concept_queries`, `concept_version`,
+`concept_breakdown`), API `views/v2/winners.py` + `builders.winner_concept`, UI `SaturationExplorer.jsx`
+(`ConceptLine`) y `WinnersV2.jsx`. Evidencia: [2026-09-28-busqueda-concepto.md](evidencia/2026-09-28-busqueda-concepto.md).
+No cambia v1, ranking, `sat-v1` ni `tipo-v1`.
+
+### 17.1 Medida
+
+- **Índice de búsqueda** en memoria sobre todo el catálogo activo vendible (no solo el build): raíces de palabra con
+  variantes de escritura, plural y género; errores de 1–3 letras, compuestos y truncados; 51 grupos de sinónimos y
+  traducciones.
+- **Concepto por reglas**: segmento principal del título (sin «combo», cortado en «+»/«más»/«gratis»), sustantivo
+  (frase de sinónimos o palabra que abre títulos de ≥ 3 identidades; nunca genérica), colocación («chao canas»),
+  **gancho** (primera palabra con el sustantivo en ≥ 2 identidades, ≤ 30 % de las del sustantivo, lift ≥ 0.5; nunca
+  material, potencia, color ni prefijo suelto), gancho solo si es raro y casi siempre va con el sustantivo.
+- **Conteo**: identidades `sg-v2` de los listados que casan con alguna búsqueda + las del clúster, sin accesorios
+  («boquillas para…», «funda para…»), más los listados del sustantivo con coseno bge-m3 ≥ 0.85 al clúster.
+- **Nivel** (`concept_level`): ≤ 3 `low` · 4–6 `mid` · 7–12 `high` · > 12 `saturated` (cortes de `conc` de
+  `hero-v1`, D-537). NULL = «sin determinar»: título que es solo un nombre o una marca, o una combinación que nadie más
+  vende con ese sustantivo, salvo que aun así encuentre > 6 identidades (cota inferior).
+- **LLM opcional** (`--llm-terms`, `scripts/analysis/concept_llm_terms.py`): qwen3:8b (o qwen2.5vl:7b con la foto)
+  propone sustantivo, sinónimos, gancho y marca; el conteo es el mismo. Implementado, **no medido** (GPU y memoria
+  ocupadas el 28-09).
+
+### 17.2 Uso
+
+- API: bloque `concept_competition` en cada tarjeta (`suppliers`, `level`, `queries`, `kind`, `method`, `clusters`,
+  `examples`); filtros `?concept_level=low,mid[,high,saturated,unknown]` y `?max_concept_suppliers=N` (solo conceptos
+  determinados); órdenes `score_concept` (banda de seguridad → nivel del concepto, sin determinar como 4–6 → valor) y
+  `concept`; `meta.concept_version`, `meta.concept_counts`. En la vista «todos» (§16) el nivel del concepto desempata
+  dentro de cada nivel de saturación, antes que la competencia del tipo.
+- UI: línea «Buscando «pasta dental hidroxiapatita» en Dropi hay 13 proveedores en 14 productos», filtro «Concepto:
+  ≤ 3 / ≤ 6 / ≤ 12 / saturado / sin determinar» y orden por defecto «Puntaje, menos proveedores del concepto primero»
+  (D-541).
+- Refresco: tras `score_type_competition`, `score_concept_competition --build cv2.N` (≈ 10 min, < 1 GB con los
+  vectores bge).
+
+### 17.3 Validación y límites (28-09, `cv2.7`)
+
+- Anexo B de research 07: 10/12 dentro de ±30 %. Anotadores ciegos en la cabeza vieja: 15/40 dentro de ±30 % (55 %
+  en su rango); **dos anotadores entre sí, 73 %**: el criterio «±30 % en ≥ 80 %» está por encima del acuerdo humano
+  (el nivel de generalidad del concepto — nombre o tipo — decide el número). 0 falsos héroe en la muestra.
+- Héroe «hasta 2» con valor: 35.8 % con concepto de > 6 identidades, 23.3 % con > 12, 32 % sin determinar.
+- **Cabeza reordenada contada a mano: 16 de 92 filas del top-100 con ≥ 10 identidades** (≈ 38 % en la cabeza vieja):
+  ordenar por la medida promueve sus errores (marcas y modelos tomados como gancho, ganchos débiles). El criterio de
+  D-535 no se cumple solo con reglas; D-544 propone el paso con LLM en la cabeza y la validación ciega de cada cabeza
+  nueva antes de publicar el orden.

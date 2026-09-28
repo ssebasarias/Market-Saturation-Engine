@@ -1,0 +1,1373 @@
+{
+ "tau_sem=0.85": {
+  "metrics": {
+   "annex_b": {
+    "ok": 10,
+    "n": 12,
+    "pct": 83.3
+   },
+   "a1_all": {
+    "ok": 18,
+    "n": 52,
+    "pct": 34.6
+   },
+   "a1_head": {
+    "ok": 15,
+    "n": 40,
+    "pct": 37.5
+   },
+   "a1_range_head": {
+    "ok": 22,
+    "n": 40,
+    "pct": 55.0
+   },
+   "consensus_head": {
+    "ok": 16,
+    "n": 40,
+    "pct": 40.0
+   },
+   "level_head": {
+    "ok": 16,
+    "n": 40,
+    "pct": 40.0
+   },
+   "determined": {
+    "n": 32,
+    "of": 52
+   },
+   "determined_consensus": {
+    "ok": 14,
+    "n": 32,
+    "pct": 43.8
+   },
+   "a2_vs_a1": {
+    "ok": 19,
+    "n": 26,
+    "pct": 73.1
+   },
+   "a2_in_a1_range": {
+    "ok": 24,
+    "n": 26,
+    "pct": 92.3
+   },
+   "confusion_auto_x_consensus": {
+    "high|high": 3,
+    "high|low": 1,
+    "high|saturated": 2,
+    "low|low": 6,
+    "low|mid": 1,
+    "mid|high": 3,
+    "mid|mid": 1,
+    "mid|saturated": 2,
+    "saturated|low": 2,
+    "saturated|mid": 1,
+    "saturated|saturated": 10,
+    "unknown|high": 6,
+    "unknown|low": 6,
+    "unknown|mid": 1,
+    "unknown|saturated": 7
+   },
+   "false_hero": [],
+   "false_saturation": [
+    484501,
+    562095
+   ]
+  },
+  "rows": [
+   {
+    "cluster_id": 507606,
+    "set": "cabeza-cv2.7",
+    "title": "bus independiente medellin un piso",
+    "kind": "noun+hook",
+    "method": "rules",
+    "queries": [
+     "bus piso"
+    ],
+    "auto": 2,
+    "semantic_added": 0,
+    "level": "low",
+    "annex": null,
+    "a1": 1,
+    "a1_range": [
+     1,
+     1
+    ],
+    "a1_concept": "bus a escala coleccionable (réplica de bus de equipo de fútbol o empresa de transporte)",
+    "a2": 1,
+    "a2_range": [
+     1,
+     1
+    ],
+    "consensus": 1.0
+   },
+   {
+    "cluster_id": 526532,
+    "set": "cabeza-cv2.7",
+    "title": "apoyabrazos de carro cubierta deslizable",
+    "kind": "noun+hook",
+    "method": "rules",
+    "queries": [
+     "carro apoyabrazos"
+    ],
+    "auto": 3,
+    "semantic_added": 0,
+    "level": "low",
+    "annex": null,
+    "a1": 4,
+    "a1_range": [
+     1,
+     5
+    ],
+    "a1_concept": "apoyabrazos / reposabrazos para carro (consola central)",
+    "a2": 4,
+    "a2_range": [
+     1,
+     5
+    ],
+    "consensus": 4.0
+   },
+   {
+    "cluster_id": 466846,
+    "set": "cabeza-cv2.7",
+    "title": "maleta de oso sprayground teddy bear",
+    "kind": "noun+hook",
+    "method": "rules",
+    "queries": [
+     "maleta oso"
+    ],
+    "auto": 3,
+    "semantic_added": 1,
+    "level": "low",
+    "annex": null,
+    "a1": 2,
+    "a1_range": [
+     2,
+     4
+    ],
+    "a1_concept": "morral/maleta peluche oso Sprayground (teddy bear con boca de tiburón)",
+    "a2": null,
+    "a2_range": null,
+    "consensus": 2.0
+   },
+   {
+    "cluster_id": 504802,
+    "set": "cabeza-cv2.7",
+    "title": "cartera dama corcho",
+    "kind": "noun+unique",
+    "method": "rules",
+    "queries": [
+     "cartera corcho"
+    ],
+    "auto": 1,
+    "semantic_added": 0,
+    "level": null,
+    "annex": null,
+    "a1": 1,
+    "a1_range": [
+     1,
+     2
+    ],
+    "a1_concept": "cartera / bolso de dama de corcho",
+    "a2": null,
+    "a2_range": null,
+    "consensus": 1.0
+   },
+   {
+    "cluster_id": 503423,
+    "set": "cabeza-cv2.7",
+    "title": "combo tableta dino + organeta teclado",
+    "kind": "noun+unique",
+    "method": "rules",
+    "queries": [
+     "tableta dino"
+    ],
+    "auto": 1,
+    "semantic_added": 0,
+    "level": null,
+    "annex": null,
+    "a1": 9,
+    "a1_range": [
+     7,
+     80
+    ],
+    "a1_concept": "tablero/tableta LCD de dibujo en forma de dinosaurio (combo con organeta)",
+    "a2": null,
+    "a2_range": null,
+    "consensus": 9.0
+   },
+   {
+    "cluster_id": 484501,
+    "set": "cabeza-cv2.7",
+    "title": "protector puerta carro anti portazo x1",
+    "kind": "noun+hook",
+    "method": "rules",
+    "queries": [
+     "protector puerta"
+    ],
+    "auto": 48,
+    "semantic_added": 0,
+    "level": "saturated",
+    "annex": null,
+    "a1": 1,
+    "a1_range": [
+     1,
+     3
+    ],
+    "a1_concept": "protector magnético de puertas de carro anti portazo (parqueo)",
+    "a2": 1,
+    "a2_range": [
+     1,
+     3
+    ],
+    "consensus": 1.0
+   },
+   {
+    "cluster_id": 554969,
+    "set": "cabeza-cv2.7",
+    "title": "combo completo caña pesca efectiva 180cm",
+    "kind": "noun+hook",
+    "method": "rules",
+    "queries": [
+     "caña pesca"
+    ],
+    "auto": 8,
+    "semantic_added": 0,
+    "level": "high",
+    "annex": null,
+    "a1": 7,
+    "a1_range": [
+     7,
+     12
+    ],
+    "a1_concept": "combo de pesca completo (caña + carrete + accesorios)",
+    "a2": null,
+    "a2_range": null,
+    "consensus": 7.0
+   },
+   {
+    "cluster_id": 524502,
+    "set": "cabeza-cv2.7",
+    "title": "mercancias al mayor 21-32",
+    "kind": "noun",
+    "method": "rules",
+    "queries": [
+     "mercancias"
+    ],
+    "auto": 6,
+    "semantic_added": 0,
+    "level": "mid",
+    "annex": null,
+    "a1": 10,
+    "a1_range": [
+     1,
+     10
+    ],
+    "a1_concept": "listado genérico de pedido al por mayor (no es un producto)",
+    "a2": 7,
+    "a2_range": [
+     1,
+     22
+    ],
+    "consensus": 8.5
+   },
+   {
+    "cluster_id": 496975,
+    "set": "cabeza-cv2.7",
+    "title": "combo 3 lady g force + estuche original",
+    "kind": "noun+hook",
+    "method": "rules",
+    "queries": [
+     "lady force"
+    ],
+    "auto": 2,
+    "semantic_added": 0,
+    "level": "low",
+    "annex": null,
+    "a1": 2,
+    "a1_range": [
+     2,
+     9
+    ],
+    "a1_concept": "reloj Lady G-Force (reloj digital deportivo de dama tipo G-Shock/Baby-G)",
+    "a2": null,
+    "a2_range": null,
+    "consensus": 2.0
+   },
+   {
+    "cluster_id": 466230,
+    "set": "cabeza-cv2.7",
+    "title": "reto baja de peso por 90 días",
+    "kind": "noun+hook",
+    "method": "rules",
+    "queries": [
+     "dias reto",
+     "reto"
+    ],
+    "auto": 7,
+    "semantic_added": 0,
+    "level": "high",
+    "annex": null,
+    "a1": 7,
+    "a1_range": [
+     1,
+     10
+    ],
+    "a1_concept": "kit reto 90 días para bajar de peso (3 cajas de cápsulas + termo)",
+    "a2": null,
+    "a2_range": null,
+    "consensus": 7.0
+   },
+   {
+    "cluster_id": 490819,
+    "set": "cabeza-cv2.7",
+    "title": "combo cariñosito + carpa camping",
+    "kind": "name",
+    "method": "rules",
+    "queries": [
+     "cariñosito"
+    ],
+    "auto": 4,
+    "semantic_added": 0,
+    "level": null,
+    "annex": null,
+    "a1": 4,
+    "a1_range": [
+     3,
+     4
+    ],
+    "a1_concept": "peluche osito cariñosito (Care Bears)",
+    "a2": null,
+    "a2_range": null,
+    "consensus": 4.0
+   },
+   {
+    "cluster_id": 509824,
+    "set": "cabeza-cv2.7",
+    "title": "semi gaban formal grecia",
+    "kind": "noun+unique",
+    "method": "rules",
+    "queries": [
+     "gaban formal"
+    ],
+    "auto": 1,
+    "semantic_added": 0,
+    "level": null,
+    "annex": null,
+    "a1": 12,
+    "a1_range": [
+     10,
+     14
+    ],
+    "a1_concept": "gabán / abrigo largo formal",
+    "a2": null,
+    "a2_range": null,
+    "consensus": 12.0
+   },
+   {
+    "cluster_id": 516403,
+    "set": "cabeza-cv2.7",
+    "title": "combo pulidor sml + esterilizador sml",
+    "kind": "noun+unique",
+    "method": "rules",
+    "queries": [
+     "pulidor sml"
+    ],
+    "auto": 1,
+    "semantic_added": 0,
+    "level": null,
+    "annex": null,
+    "a1": 55,
+    "a1_range": [
+     47,
+     88
+    ],
+    "a1_concept": "pulidor (torno) de uñas eléctrico profesional inalámbrico",
+    "a2": null,
+    "a2_range": null,
+    "consensus": 55.0
+   },
+   {
+    "cluster_id": 540346,
+    "set": "cabeza-cv2.7",
+    "title": "maleta 114 mas tenis force one",
+    "kind": "noun",
+    "method": "rules",
+    "queries": [
+     "maleta"
+    ],
+    "auto": 302,
+    "semantic_added": 0,
+    "level": "saturated",
+    "annex": null,
+    "a1": 28,
+    "a1_range": [
+     14,
+     40
+    ],
+    "a1_concept": "maleta / morral Totto (réplica), incluidos tríos escolares",
+    "a2": null,
+    "a2_range": null,
+    "consensus": 28.0
+   },
+   {
+    "cluster_id": 576780,
+    "set": "cabeza-cv2.7",
+    "title": "bolso pentagrama cadenas",
+    "kind": "noun+unique",
+    "method": "rules",
+    "queries": [
+     "bolso pentagrama"
+    ],
+    "auto": 1,
+    "semantic_added": 0,
+    "level": null,
+    "annex": null,
+    "a1": 1,
+    "a1_range": [
+     1,
+     2
+    ],
+    "a1_concept": "bolso en forma de estrella (gótico, pentagrama con cadenas)",
+    "a2": null,
+    "a2_range": null,
+    "consensus": 1.0
+   },
+   {
+    "cluster_id": 537947,
+    "set": "cabeza-cv2.7",
+    "title": "perforadora 2 huecos x70 hojas",
+    "kind": "noun+hook",
+    "method": "rules",
+    "queries": [
+     "perforadora huecos"
+    ],
+    "auto": 3,
+    "semantic_added": 0,
+    "level": "low",
+    "annex": null,
+    "a1": 2,
+    "a1_range": [
+     1,
+     4
+    ],
+    "a1_concept": "perforadora de papel de 2 huecos",
+    "a2": 2,
+    "a2_range": [
+     1,
+     3
+    ],
+    "consensus": 2.0
+   },
+   {
+    "cluster_id": 466236,
+    "set": "cabeza-cv2.7",
+    "title": "reto 90 días kit resistencia",
+    "kind": "noun+hook",
+    "method": "rules",
+    "queries": [
+     "dias reto",
+     "reto"
+    ],
+    "auto": 7,
+    "semantic_added": 0,
+    "level": "high",
+    "annex": null,
+    "a1": 2,
+    "a1_range": [
+     1,
+     8
+    ],
+    "a1_concept": "kit reto 90 días para bajar de peso con accesorios de ejercicio (cápsulas + termo + banda de resistencia + lazo)",
+    "a2": null,
+    "a2_range": null,
+    "consensus": 2.0
+   },
+   {
+    "cluster_id": 504518,
+    "set": "cabeza-cv2.7",
+    "title": "seis estrellas enojadas",
+    "kind": "noun+hook",
+    "method": "rules",
+    "queries": [
+     "estrellas enojadas",
+     "enojadas"
+    ],
+    "auto": 2,
+    "semantic_added": 0,
+    "level": "low",
+    "annex": null,
+    "a1": 4,
+    "a1_range": [
+     3,
+     5
+    ],
+    "a1_concept": "peluche estrella enojada saltarina",
+    "a2": 2,
+    "a2_range": [
+     2,
+     3
+    ],
+    "consensus": 3.0
+   },
+   {
+    "cluster_id": 493759,
+    "set": "cabeza-cv2.7",
+    "title": "kit cuidado integral curly chontaduro",
+    "kind": "noun+unique",
+    "method": "rules",
+    "queries": [
+     "curly cuidado"
+    ],
+    "auto": 1,
+    "semantic_added": 0,
+    "level": null,
+    "annex": null,
+    "a1": 8,
+    "a1_range": [
+     3,
+     10
+    ],
+    "a1_concept": "kit capilar para cabello rizado (rizos / crespos / curly)",
+    "a2": null,
+    "a2_range": null,
+    "consensus": 8.0
+   },
+   {
+    "cluster_id": 469945,
+    "set": "cabeza-cv2.7",
+    "title": "termo metalico 750 ml paquete x 10 unid",
+    "kind": "noun",
+    "method": "rules",
+    "queries": [
+     "termo"
+    ],
+    "auto": 396,
+    "semantic_added": 0,
+    "level": "saturated",
+    "annex": null,
+    "a1": 51,
+    "a1_range": [
+     45,
+     120
+    ],
+    "a1_concept": "termo metálico / termo de acero inoxidable",
+    "a2": null,
+    "a2_range": null,
+    "consensus": 51.0
+   },
+   {
+    "cluster_id": 531841,
+    "set": "cabeza-cv2.7",
+    "title": "kit mancuernas 20kg + rusa + obs cyberdays",
+    "kind": "noun",
+    "method": "rules",
+    "queries": [
+     "mancuernas",
+     "pesas"
+    ],
+    "auto": 134,
+    "semantic_added": 0,
+    "level": "saturated",
+    "annex": null,
+    "a1": 21,
+    "a1_range": [
+     15,
+     27
+    ],
+    "a1_concept": "kit de mancuernas ajustables de discos (≈ 20 kg) convertible en barra y pesa rusa",
+    "a2": null,
+    "a2_range": null,
+    "consensus": 21.0
+   },
+   {
+    "cluster_id": 517067,
+    "set": "cabeza-cv2.7",
+    "title": "figura luxury be rbricks fig xxl",
+    "kind": "noun+unique",
+    "method": "rules",
+    "queries": [
+     "figura luxury"
+    ],
+    "auto": 1,
+    "semantic_added": 0,
+    "level": null,
+    "annex": null,
+    "a1": 1,
+    "a1_range": [
+     1,
+     3
+    ],
+    "a1_concept": "figura Bearbrick (oso Be@rbrick decorativo de bloques)",
+    "a2": null,
+    "a2_range": null,
+    "consensus": 1.0
+   },
+   {
+    "cluster_id": 487247,
+    "set": "cabeza-cv2.7",
+    "title": "homepod mini",
+    "kind": "name",
+    "method": "rules",
+    "queries": [
+     "homepod"
+    ],
+    "auto": 1,
+    "semantic_added": 0,
+    "level": null,
+    "annex": null,
+    "a1": 1,
+    "a1_range": [
+     1,
+     10
+    ],
+    "a1_concept": "HomePod mini (parlante inteligente de Apple)",
+    "a2": null,
+    "a2_range": null,
+    "consensus": 1.0
+   },
+   {
+    "cluster_id": 562095,
+    "set": "cabeza-cv2.7",
+    "title": "trio ejecutivo casual caballero en cuero",
+    "kind": "noun",
+    "method": "rules",
+    "queries": [
+     "ejecutivo"
+    ],
+    "auto": 27,
+    "semantic_added": 0,
+    "level": "saturated",
+    "annex": null,
+    "a1": 2,
+    "a1_range": [
+     2,
+     8
+    ],
+    "a1_concept": "trío caballero en cuero: zapatos/tenis + correa + billetera",
+    "a2": 3,
+    "a2_range": [
+     2,
+     4
+    ],
+    "consensus": 2.5
+   },
+   {
+    "cluster_id": 494698,
+    "set": "cabeza-cv2.7",
+    "title": "cortina blackout 100% anti luz 2 panele",
+    "kind": "noun+hook",
+    "method": "rules",
+    "queries": [
+     "cortina blackout",
+     "curtain blackout",
+     "blackout"
+    ],
+    "auto": 23,
+    "semantic_added": 0,
+    "level": "saturated",
+    "annex": null,
+    "a1": 22,
+    "a1_range": [
+     20,
+     24
+    ],
+    "a1_concept": "cortina blackout (anti luz)",
+    "a2": 22,
+    "a2_range": [
+     21,
+     24
+    ],
+    "consensus": 22.0
+   },
+   {
+    "cluster_id": 557852,
+    "set": "cabeza-cv2.7",
+    "title": "joefox plateado",
+    "kind": "name",
+    "method": "rules",
+    "queries": [
+     "joefox"
+    ],
+    "auto": 3,
+    "semantic_added": 0,
+    "level": null,
+    "annex": null,
+    "a1": 115,
+    "a1_range": [
+     31,
+     140
+    ],
+    "a1_concept": "reloj deportivo metálico para hombre (análogo / ana-digi)",
+    "a2": null,
+    "a2_range": null,
+    "consensus": 115.0
+   },
+   {
+    "cluster_id": 467957,
+    "set": "cabeza-cv2.7",
+    "title": "juego de brocas y fresas 35 piezas rutea",
+    "kind": "noun+hook",
+    "method": "rules",
+    "queries": [
+     "broca fresas",
+     "drill bit fresas"
+    ],
+    "auto": 4,
+    "semantic_added": 0,
+    "level": "mid",
+    "annex": null,
+    "a1": 5,
+    "a1_range": [
+     4,
+     6
+    ],
+    "a1_concept": "juego de fresas (brocas) para router / ruteadora de madera",
+    "a2": null,
+    "a2_range": null,
+    "consensus": 5.0
+   },
+   {
+    "cluster_id": 534710,
+    "set": "cabeza-cv2.7",
+    "title": "batido verde en polvo",
+    "kind": "noun+unique",
+    "method": "rules",
+    "queries": [
+     "batido polvo"
+    ],
+    "auto": 1,
+    "semantic_added": 0,
+    "level": null,
+    "annex": null,
+    "a1": 23,
+    "a1_range": [
+     20,
+     24
+    ],
+    "a1_concept": "batido verde en polvo (green juice / greens superfood)",
+    "a2": null,
+    "a2_range": null,
+    "consensus": 23.0
+   },
+   {
+    "cluster_id": 491468,
+    "set": "cabeza-cv2.7",
+    "title": "entire proteína",
+    "kind": "named",
+    "method": "rules",
+    "queries": [
+     "proteina entire",
+     "entire"
+    ],
+    "auto": 1,
+    "semantic_added": 0,
+    "level": null,
+    "annex": null,
+    "a1": 52,
+    "a1_range": [
+     40,
+     56
+    ],
+    "a1_concept": "proteína en polvo (suplemento proteico / whey)",
+    "a2": 54,
+    "a2_range": [
+     48,
+     58
+    ],
+    "consensus": 53.0
+   },
+   {
+    "cluster_id": 579621,
+    "set": "cabeza-cv2.7",
+    "title": "batería musical infantil de madera",
+    "kind": "noun+hook",
+    "method": "rules",
+    "queries": [
+     "bateria musical"
+    ],
+    "auto": 6,
+    "semantic_added": 2,
+    "level": "mid",
+    "annex": null,
+    "a1": 9,
+    "a1_range": [
+     2,
+     9
+    ],
+    "a1_concept": "batería musical infantil (de juguete)",
+    "a2": null,
+    "a2_range": null,
+    "consensus": 9.0
+   },
+   {
+    "cluster_id": 517333,
+    "set": "cabeza-cv2.7",
+    "title": "combo instant virgin 5",
+    "kind": "name",
+    "method": "rules",
+    "queries": [
+     "instant virgin"
+    ],
+    "auto": 1,
+    "semantic_added": 0,
+    "level": null,
+    "annex": null,
+    "a1": 21,
+    "a1_range": [
+     19,
+     22
+    ],
+    "a1_concept": "lubricante íntimo estrechante vaginal (Instant Virgin)",
+    "a2": null,
+    "a2_range": null,
+    "consensus": 21.0
+   },
+   {
+    "cluster_id": 495210,
+    "set": "cabeza-cv2.7",
+    "title": "x4 almohadas cervicales altas + cojín",
+    "kind": "noun+hook",
+    "method": "rules",
+    "queries": [
+     "almohada cervicales",
+     "cojin cervicales"
+    ],
+    "auto": 88,
+    "semantic_added": 0,
+    "level": "saturated",
+    "annex": null,
+    "a1": 76,
+    "a1_range": [
+     66,
+     129
+    ],
+    "a1_concept": "almohada cervical ortopédica para dormir (soporte de cuello)",
+    "a2": null,
+    "a2_range": null,
+    "consensus": 76.0
+   },
+   {
+    "cluster_id": 524195,
+    "set": "cabeza-cv2.7",
+    "title": "cuadros en gobelino 57 x 97",
+    "kind": "noun+unique",
+    "method": "rules",
+    "queries": [
+     "cuadros gobelino"
+    ],
+    "auto": 1,
+    "semantic_added": 0,
+    "level": null,
+    "annex": null,
+    "a1": 2,
+    "a1_range": [
+     2,
+     3
+    ],
+    "a1_concept": "cuadro en gobelino (tapiz enmarcado)",
+    "a2": null,
+    "a2_range": null,
+    "consensus": 2.0
+   },
+   {
+    "cluster_id": 531460,
+    "set": "cabeza-cv2.7",
+    "title": "loney ferrari",
+    "kind": "noun",
+    "method": "rules",
+    "queries": [
+     "loney"
+    ],
+    "auto": 9,
+    "semantic_added": 0,
+    "level": "high",
+    "annex": null,
+    "a1": 8,
+    "a1_range": [
+     3,
+     10
+    ],
+    "a1_concept": "tenis casual Ferrari (Loney Ferrari / Puma Ferrari)",
+    "a2": null,
+    "a2_range": null,
+    "consensus": 8.0
+   },
+   {
+    "cluster_id": 516399,
+    "set": "cabeza-cv2.7",
+    "title": "combo cinta antides + kit x4 luces",
+    "kind": "noun+hook",
+    "method": "rules",
+    "queries": [
+     "cinta antideslizante"
+    ],
+    "auto": 26,
+    "semantic_added": 0,
+    "level": "saturated",
+    "annex": null,
+    "a1": 26,
+    "a1_range": [
+     18,
+     26
+    ],
+    "a1_concept": "cinta antideslizante (reflectiva / fotoluminiscente) para escaleras",
+    "a2": 26,
+    "a2_range": [
+     18,
+     26
+    ],
+    "consensus": 26.0
+   },
+   {
+    "cluster_id": 576122,
+    "set": "cabeza-cv2.7",
+    "title": "combo 4 4 carblocks 4 wipes",
+    "kind": "name",
+    "method": "rules",
+    "queries": [
+     "carblocks wipes"
+    ],
+    "auto": 1,
+    "semantic_added": 0,
+    "level": null,
+    "annex": null,
+    "a1": 19,
+    "a1_range": [
+     15,
+     24
+    ],
+    "a1_concept": "perfume de lujo para carro (Carblock)",
+    "a2": 16,
+    "a2_range": [
+     10,
+     22
+    ],
+    "consensus": 17.5
+   },
+   {
+    "cluster_id": 508208,
+    "set": "cabeza-cv2.7",
+    "title": "patillera babyliss pro profesional",
+    "kind": "noun+hook",
+    "method": "rules",
+    "queries": [
+     "patillera babyliss",
+     "trimmer babyliss"
+    ],
+    "auto": 2,
+    "semantic_added": 0,
+    "level": "low",
+    "annex": null,
+    "a1": 2,
+    "a1_range": [
+     2,
+     8
+    ],
+    "a1_concept": "patillera (trimmer) Babyliss Pro profesional",
+    "a2": null,
+    "a2_range": null,
+    "consensus": 2.0
+   },
+   {
+    "cluster_id": 522213,
+    "set": "cabeza-cv2.7",
+    "title": "combo najah + crema humectante fero",
+    "kind": "name",
+    "method": "rules",
+    "queries": [
+     "najah"
+    ],
+    "auto": 2,
+    "semantic_added": 0,
+    "level": null,
+    "annex": null,
+    "a1": 52,
+    "a1_range": [
+     4,
+     55
+    ],
+    "a1_concept": "perfume con feromonas (Najah, perfume árabe con feromonas)",
+    "a2": 52,
+    "a2_range": [
+     45,
+     55
+    ],
+    "consensus": 52.0
+   },
+   {
+    "cluster_id": 512717,
+    "set": "cabeza-cv2.7",
+    "title": "reloj marine cuero + dr-10 reloj",
+    "kind": "noun+unique",
+    "method": "rules",
+    "queries": [
+     "reloj marine"
+    ],
+    "auto": 1,
+    "semantic_added": 0,
+    "level": null,
+    "annex": null,
+    "a1": 3,
+    "a1_range": [
+     1,
+     3
+    ],
+    "a1_concept": "reloj de pulsera con encendedor",
+    "a2": 3,
+    "a2_range": [
+     2,
+     4
+    ],
+    "consensus": 3.0
+   },
+   {
+    "cluster_id": 494757,
+    "set": "cabeza-cv2.7",
+    "title": "ropon ovejero piel durazno unicolor ca",
+    "kind": "noun+hook",
+    "method": "rules",
+    "queries": [
+     "piel ovejero"
+    ],
+    "auto": 6,
+    "semantic_added": 0,
+    "level": "mid",
+    "annex": null,
+    "a1": 25,
+    "a1_range": [
+     6,
+     25
+    ],
+    "a1_concept": "cobija / edredón ovejero (sherpa) para cama",
+    "a2": 6,
+    "a2_range": [
+     6,
+     11
+    ],
+    "consensus": 15.5
+   },
+   {
+    "cluster_id": 470370,
+    "set": "hoja-H535",
+    "title": "mammoth",
+    "kind": "name",
+    "method": "rules",
+    "queries": [
+     "mammoth"
+    ],
+    "auto": 1,
+    "semantic_added": 0,
+    "level": null,
+    "annex": 1,
+    "a1": 13,
+    "a1_range": [
+     12,
+     17
+    ],
+    "a1_concept": "crema o gel de agrandamiento masculino (voluminizante para pene)",
+    "a2": 11,
+    "a2_range": [
+     9,
+     15
+    ],
+    "consensus": 12.0
+   },
+   {
+    "cluster_id": 510720,
+    "set": "hoja-H535",
+    "title": "cojin espuma full coxis",
+    "kind": "noun+hook",
+    "method": "rules",
+    "queries": [
+     "cojin coxis",
+     "almohada coxis",
+     "coxis"
+    ],
+    "auto": 16,
+    "semantic_added": 0,
+    "level": "saturated",
+    "annex": 15,
+    "a1": 15,
+    "a1_range": [
+     15,
+     19
+    ],
+    "a1_concept": "cojín ortopédico para coxis",
+    "a2": 15,
+    "a2_range": [
+     15,
+     20
+    ],
+    "consensus": 15.0
+   },
+   {
+    "cluster_id": 552216,
+    "set": "hoja-H535",
+    "title": "brasier reafirmante sin varillas",
+    "kind": "noun+hook",
+    "method": "rules",
+    "queries": [
+     "brasier reafirmante",
+     "bra reafirmante"
+    ],
+    "auto": 4,
+    "semantic_added": 1,
+    "level": "mid",
+    "annex": 4,
+    "a1": 9,
+    "a1_range": [
+     4,
+     20
+    ],
+    "a1_concept": "brasier reafirmante sin varillas",
+    "a2": 21,
+    "a2_range": [
+     12,
+     24
+    ],
+    "consensus": 15.0
+   },
+   {
+    "cluster_id": 521922,
+    "set": "hoja-H535",
+    "title": "irrigador oral kit boquillas gratis",
+    "kind": "noun",
+    "method": "rules",
+    "queries": [
+     "irrigador",
+     "water flosser"
+    ],
+    "auto": 144,
+    "semantic_added": 0,
+    "level": "saturated",
+    "annex": 143,
+    "a1": 140,
+    "a1_range": [
+     136,
+     140
+    ],
+    "a1_concept": "irrigador oral / bucal portátil",
+    "a2": 141,
+    "a2_range": [
+     135,
+     141
+    ],
+    "consensus": 140.5
+   },
+   {
+    "cluster_id": 528077,
+    "set": "hoja-H535",
+    "title": "ds labs splash density hair 60ml",
+    "kind": "noun+unique",
+    "method": "rules",
+    "queries": [
+     "labs splash"
+    ],
+    "auto": 1,
+    "semantic_added": 0,
+    "level": null,
+    "annex": 1,
+    "a1": 9,
+    "a1_range": [
+     8,
+     12
+    ],
+    "a1_concept": "sérum de densidad capilar Spectral (DS Labs)",
+    "a2": 9,
+    "a2_range": [
+     9,
+     11
+    ],
+    "consensus": 9.0
+   },
+   {
+    "cluster_id": 531573,
+    "set": "hoja-H535",
+    "title": "crema dental nanohydroaptatite",
+    "kind": "noun+hook",
+    "method": "rules",
+    "queries": [
+     "crema dental hydroxyapatite",
+     "hydroxyapatite"
+    ],
+    "auto": 13,
+    "semantic_added": 0,
+    "level": "saturated",
+    "annex": 13,
+    "a1": 15,
+    "a1_range": [
+     14,
+     16
+    ],
+    "a1_concept": "crema dental con nano-hidroxiapatita",
+    "a2": 16,
+    "a2_range": [
+     15,
+     19
+    ],
+    "consensus": 15.5
+   },
+   {
+    "cluster_id": 533581,
+    "set": "hoja-H535",
+    "title": "depiladora doble cabezal",
+    "kind": "noun+hook",
+    "method": "rules",
+    "queries": [
+     "depiladora doble",
+     "epilator doble"
+    ],
+    "auto": 16,
+    "semantic_added": 2,
+    "level": "saturated",
+    "annex": 13,
+    "a1": 44,
+    "a1_range": [
+     36,
+     55
+    ],
+    "a1_concept": "depiladora eléctrica femenina doble cabezal / doble punta (2 en 1 cuerpo)",
+    "a2": 20,
+    "a2_range": [
+     18,
+     48
+    ],
+    "consensus": 32.0
+   },
+   {
+    "cluster_id": 545487,
+    "set": "hoja-H535",
+    "title": "medias termicas dropi cup",
+    "kind": "noun+hook",
+    "method": "rules",
+    "queries": [
+     "medias termicas",
+     "calcetines termicas"
+    ],
+    "auto": 48,
+    "semantic_added": 0,
+    "level": "saturated",
+    "annex": 32,
+    "a1": 5,
+    "a1_range": [
+     5,
+     8
+    ],
+    "a1_concept": "medias / calcetines térmicos de peluche (felpa)",
+    "a2": 6,
+    "a2_range": [
+     4,
+     9
+    ],
+    "consensus": 5.5
+   },
+   {
+    "cluster_id": 545736,
+    "set": "hoja-H535",
+    "title": "shampoo en barra x2 + 1 aceite rosemary",
+    "kind": "noun+hook",
+    "method": "rules",
+    "queries": [
+     "shampoo barra",
+     "champu barra"
+    ],
+    "auto": 5,
+    "semantic_added": 0,
+    "level": "mid",
+    "annex": 4,
+    "a1": 8,
+    "a1_range": [
+     6,
+     9
+    ],
+    "a1_concept": "shampoo en barra (jabón capilar sólido anticanas tipo polygonum)",
+    "a2": 7,
+    "a2_range": [
+     5,
+     9
+    ],
+    "consensus": 7.5
+   },
+   {
+    "cluster_id": 549110,
+    "set": "hoja-H535",
+    "title": "vitarox entrenador 5-en-1",
+    "kind": "named",
+    "method": "rules",
+    "queries": [
+     "entrenador vitarox",
+     "vitarox"
+    ],
+    "auto": 1,
+    "semantic_added": 0,
+    "level": null,
+    "annex": 1,
+    "a1": 22,
+    "a1_range": [
+     2,
+     23
+    ],
+    "a1_concept": "anillo vibrador para pene (entrenador masculino recargable)",
+    "a2": 2,
+    "a2_range": [
+     2,
+     11
+    ],
+    "consensus": 12.0
+   },
+   {
+    "cluster_id": 555014,
+    "set": "hoja-H535",
+    "title": "chao canas home natural",
+    "kind": "noun",
+    "method": "rules",
+    "queries": [
+     "chao canas"
+    ],
+    "auto": 7,
+    "semantic_added": 0,
+    "level": "high",
+    "annex": 7,
+    "a1": 54,
+    "a1_range": [
+     46,
+     57
+    ],
+    "a1_concept": "shampoo cubre canas (tinte en shampoo / hair dye shampoo)",
+    "a2": 45,
+    "a2_range": [
+     40,
+     52
+    ],
+    "consensus": 49.5
+   },
+   {
+    "cluster_id": 556351,
+    "set": "hoja-H535",
+    "title": "crevip relieve sciatica",
+    "kind": "noun+hook",
+    "method": "rules",
+    "queries": [
+     "relieve sciatica",
+     "sciatica"
+    ],
+    "auto": 8,
+    "semantic_added": 0,
+    "level": "high",
+    "annex": 6,
+    "a1": 23,
+    "a1_range": [
+     6,
+     23
+    ],
+    "a1_concept": "suplemento en cápsulas para el nervio ciático / dolor de nervios (Relieve Sciatica, Nerve Support)",
+    "a2": 7,
+    "a2_range": [
+     6,
+     12
+    ],
+    "consensus": 15.0
+   }
+  ]
+ }
+}

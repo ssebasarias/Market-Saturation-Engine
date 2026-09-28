@@ -1,0 +1,80 @@
+
+=== 510720 candidatos 1718 · concepto 19 · resto 1627
+  concepto cos: min 0.636 p10 0.691 med 0.765
+  resto top-8: [(0.716, 'COJIN SILICONA'), (0.716, 'COJIN SILICONA'), (0.704, 'COJIN'), (0.698, 'COJIN ERGONOMICO'), (0.697, 'Cojin Almohada De Espuma Asiento Silla'), (0.695, 'COJIN DE SILICONA'), (0.685, 'Cojin premium'), (0.681, 'Cojin Pillow')]
+  concepto bottom-5: [(0.704, 'Cojín Coxis Ortopédico'), (0.694, 'COJIN COXIS PLUS XXL'), (0.691, 'ALMOHADA DE COXIS PRLA-686'), (0.691, 'Almohada Cojin Asiento Descanso de Coxis'), (0.636, 'COJIN DE COXIS CON MICROPERLAS PEQUEÑO')]
+   tau 0.6: concepto 19/19, resto 193/1627
+   tau 0.65: concepto 18/19, resto 55/1627
+   tau 0.7: concepto 15/19, resto 3/1627
+   tau 0.75: concepto 11/19, resto 0/1627
+   tau 0.8: concepto 2/19, resto 0/1627
+
+=== 552216 candidatos 377 · concepto 6 · resto 357
+  concepto cos: min 0.659 p10 0.769 med 0.996
+  resto top-8: [(0.861, 'BRASIER SIN VARILLA'), (0.833, 'Brasier sin varillas YC.'), (0.829, 'Brasier Con Realce sin varilla'), (0.812, 'Brasier sin varillas con diseño'), (0.795, 'BRASIER PUSH UP SIN VARILLA CON ADORNO'), (0.762, 'Brasier sin varilla con copa leopardo'), (0.759, 'Brasier Sin Costura'), (0.752, 'Combo X3 Brasieres Reafirmantes Sin Vari')]
+  concepto bottom-5: [(0.996, 'Brasier reafirmante sin varilla'), (0.996, 'Brasier Reafirmante sin Varillas'), (0.996, 'Brasier Reafirmante sin Varilla'), (0.879, 'Bra Reafirmante sin Varilla'), (0.659, 'ZenPulse® Brasier Reafirmante')]
+   tau 0.6: concepto 6/6, resto 68/357
+   tau 0.65: concepto 6/6, resto 25/357
+   tau 0.7: concepto 5/6, resto 13/357
+   tau 0.75: concepto 5/6, resto 8/357
+   tau 0.8: concepto 5/6, resto 4/357
+
+=== 521922 candidatos 208 · concepto 188 · resto 3
+  concepto cos: min 0.505 p10 0.633 med 0.714
+  resto top-8: [(0.696, 'Iriigador Bucal 1 Boquilla'), (0.694, 'LIMPIADOR DENTAL IRRIGATOR'), (0.57, 'IRRIGADOL BUCAL')]
+  concepto bottom-5: [(0.586, 'Irrigador Bucal Genéricaa A16 Negro 4 Bo'), (0.585, 'Irrigador Bucal Genéricaa A16 Negro EH'), (0.531, 'IRRIGADOR A18'), (0.527, 'IRRIGADOR A8 TC'), (0.505, '508219-IRRIGADOR DENTAL')]
+   tau 0.6: concepto 179/188, resto 2/3
+   tau 0.65: concepto 159/188, resto 2/3
+   tau 0.7: concepto 120/188, resto 0/3
+   tau 0.75: concepto 32/188, resto 0/3
+   tau 0.8: concepto 9/188, resto 0/3
+
+=== 533581 candidatos 819 · concepto 18 · resto 771
+  concepto cos: min 0.751 p10 0.766 med 0.851
+  resto top-8: [(0.889, 'DEPILADORA DOUBLE'), (0.883, 'DEPILADORA DOUBLE HEADED HAIR CLIPPER'), (0.862, 'Afeitadora Depiladora Doble'), (0.826, 'Maquina DOUBLE rasuradora depiladora'), (0.781, 'Depiladora multifunción'), (0.77, 'depiladora 2 en 1'), (0.77, 'Depiladora 2 en 1'), (0.77, 'DEPILADORA 2 EN 1')]
+  concepto bottom-5: [(0.782, 'Maquina Depiladora Doble Punta 2x1'), (0.775, 'Maquina Depiladora Doble Punta 2x1 Ofert'), (0.771, 'Maquina Depiladora Doble Punta TTT'), (0.756, 'Depiladora doble punta 2216'), (0.751, 'Depiladora Doble Punta + Loción Afeitado')]
+   tau 0.6: concepto 18/18, resto 506/771
+   tau 0.65: concepto 18/18, resto 188/771
+   tau 0.7: concepto 18/18, resto 46/771
+   tau 0.75: concepto 18/18, resto 15/771
+   tau 0.8: concepto 11/18, resto 4/771
+
+=== 545487 candidatos 929 · concepto 36 · resto 851
+  concepto cos: min 0.506 p10 0.533 med 0.583
+  resto top-8: [(0.837, 'pares de medias SP-16 DROPI CUP'), (0.743, 'X3 ORGANIZADOR MEDIAS DROPI CUP'), (0.743, 'X2 ORGANIZADOR MEDIAS DROPI CUP'), (0.736, 'Medias separador piesSP-16 DROPI CUP'), (0.653, 'MEDIAS PANTALON TERMICOS'), (0.644, 'MEDIAS PANTALON TERMICAS RC'), (0.636, 'MEDIAS DE GEL'), (0.634, 'MEDIAS DE COMPRESION TERMICAS')]
+  concepto bottom-5: [(0.535, 'MEDIA TERMICA 80 GRAMOS EDICION PRINCESA'), (0.531, 'Medias Termicas Translucidas 125 Gramos'), (0.529, 'MEDIA TERMICA 220 C.A. L.G.'), (0.524, 'combo x 3 Medias Térmicas  NYLON 100 gr'), (0.506, 'Media Térmica Traslucida Gramaje 80')]
+   tau 0.6: concepto 14/36, resto 12/851
+   tau 0.65: concepto 7/36, resto 5/851
+   tau 0.7: concepto 5/36, resto 4/851
+   tau 0.75: concepto 3/36, resto 1/851
+   tau 0.8: concepto 3/36, resto 1/851
+
+=== 531573 candidatos 130 · concepto 4 · resto 122
+  concepto cos: min 0.780 p10 0.787 med 0.807
+  resto top-8: [(0.754, 'Crema Dental Nano Blanqueadora'), (0.706, 'crema blanqueadora dental'), (0.698, 'Crema dental blanqueadora'), (0.698, 'CREMA DENTAL BLANQUEADORA'), (0.685, 'CREMA DENTAL HGW'), (0.685, 'CREMA DENTAL DESMANCHADORA'), (0.68, 'Crema Dental Herbs Toothpaste'), (0.679, 'CREMA DENTAL CON EFECTO ACLARANTE')]
+  concepto bottom-5: [(1.0, 'crema dental nanohydroaptatite'), (0.811, 'CREMA DENTAL NANO HYDROXYAPATITE M.P'), (0.804, 'Crema dental Nano Hidroxyapatite 120 ml'), (0.78, 'Crema dental Hydroxyapatite')]
+   tau 0.6: concepto 4/4, resto 42/122
+   tau 0.65: concepto 4/4, resto 15/122
+   tau 0.7: concepto 4/4, resto 2/122
+   tau 0.75: concepto 4/4, resto 1/122
+   tau 0.8: concepto 3/4, resto 0/122
+
+=== 545736 candidatos 0 · concepto 0 · resto 0
+
+  resto top-8: []
+  concepto bottom-5: []
+   tau 0.6: concepto 0/0, resto 0/0
+   tau 0.65: concepto 0/0, resto 0/0
+   tau 0.7: concepto 0/0, resto 0/0
+   tau 0.75: concepto 0/0, resto 0/0
+   tau 0.8: concepto 0/0, resto 0/0
+
+=== 555014 candidatos 30 · concepto 22 · resto 6
+  concepto cos: min 0.522 p10 0.574 med 0.596
+  resto top-8: [(0.54, 'ADIDAS CHAO NEGRO BLANCO'), (0.532, 'ADIDAS CHAO BLANCO AZUL'), (0.504, 'Adidas Guo Chao Hombre'), (0.497, 'TENIS ADIDAS GUO CHAO'), (0.492, 'ADIDAS GUO CHAO'), (0.464, 'Adidas Guo Chao Hombre Bodega 2')]
+  concepto bottom-5: [(0.579, 'CHAO CANAS ZAHID + REGALO'), (0.579, 'CHAO CANAS ZAHID + REGALO'), (0.573, 'CHAO CANAS 5 EN 1 AGUACATE A-CC-05'), (0.543, '2 CHAO CANAS 120ML+4 ACTIVADORES A-CC-06'), (0.522, 'CHAO CANAS 5 EN 1  ROMERO A-CC-03')]
+   tau 0.6: concepto 10/22, resto 0/6
+   tau 0.65: concepto 7/22, resto 0/6
+   tau 0.7: concepto 5/22, resto 0/6
+   tau 0.75: concepto 1/22, resto 0/6
+   tau 0.8: concepto 1/22, resto 0/6

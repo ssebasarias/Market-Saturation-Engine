@@ -1,0 +1,1647 @@
+{
+ "tau_sem=0.85": {
+  "metrics": {
+   "annex_b": {
+    "ok": 0,
+    "n": 0,
+    "pct": 0.0
+   },
+   "a1_all": {
+    "ok": 14,
+    "n": 67,
+    "pct": 20.9
+   },
+   "a1_head": {
+    "ok": 14,
+    "n": 67,
+    "pct": 20.9
+   },
+   "a1_range_head": {
+    "ok": 31,
+    "n": 67,
+    "pct": 46.3
+   },
+   "consensus_head": {
+    "ok": 14,
+    "n": 67,
+    "pct": 20.9
+   },
+   "level_head": {
+    "ok": 33,
+    "n": 67,
+    "pct": 49.3
+   },
+   "determined": {
+    "n": 67,
+    "of": 67
+   },
+   "determined_consensus": {
+    "ok": 14,
+    "n": 67,
+    "pct": 20.9
+   },
+   "a2_vs_a1": {
+    "ok": 0,
+    "n": 0,
+    "pct": 0.0
+   },
+   "a2_in_a1_range": {
+    "ok": 0,
+    "n": 0,
+    "pct": 0.0
+   },
+   "confusion_auto_x_consensus": {
+    "low|high": 12,
+    "low|low": 33,
+    "low|mid": 11,
+    "low|saturated": 11
+   },
+   "false_hero": [
+    465316,
+    479821,
+    509156,
+    477337,
+    482582,
+    487246,
+    494787,
+    497386,
+    500395,
+    503853,
+    510476,
+    511529,
+    517117,
+    524881,
+    539543,
+    540437,
+    540518,
+    540552,
+    540745,
+    551065,
+    558801,
+    559883,
+    576750
+   ],
+   "false_saturation": []
+  },
+  "rows": [
+   {
+    "cluster_id": 501494,
+    "set": "cabeza-nueva-cv2.7",
+    "title": "camilla masaje profesional plegable",
+    "kind": "noun+hook",
+    "method": "rules",
+    "queries": [
+     "camilla masaje"
+    ],
+    "auto": 2,
+    "semantic_added": 0,
+    "level": "low",
+    "annex": null,
+    "a1": 1,
+    "a1_range": [
+     1,
+     1
+    ],
+    "a1_concept": "camilla de masaje profesional plegable (portátil)",
+    "a2": null,
+    "a2_range": null,
+    "consensus": 1.0
+   },
+   {
+    "cluster_id": 519827,
+    "set": "cabeza-nueva-cv2.7",
+    "title": "casco deportivo motocross enduro bicicle",
+    "kind": "noun+hook",
+    "method": "rules",
+    "queries": [
+     "casco motocross"
+    ],
+    "auto": 2,
+    "semantic_added": 0,
+    "level": "low",
+    "annex": null,
+    "a1": 2,
+    "a1_range": [
+     1,
+     4
+    ],
+    "a1_concept": "casco de motocross / enduro",
+    "a2": null,
+    "a2_range": null,
+    "consensus": 2.0
+   },
+   {
+    "cluster_id": 465316,
+    "set": "cabeza-nueva-cv2.7",
+    "title": "marcadores vinilo x9 punta plana",
+    "kind": "noun+hook",
+    "method": "rules",
+    "queries": [
+     "marcadores vinilo"
+    ],
+    "auto": 3,
+    "semantic_added": 0,
+    "level": "low",
+    "annex": null,
+    "a1": 8,
+    "a1_range": [
+     3,
+     8
+    ],
+    "a1_concept": "marcadores de pintura vinilo / acrílicos (punta ancha)",
+    "a2": null,
+    "a2_range": null,
+    "consensus": 8.0
+   },
+   {
+    "cluster_id": 479821,
+    "set": "cabeza-nueva-cv2.7",
+    "title": "camion montable truck andadera",
+    "kind": "noun+hook",
+    "method": "rules",
+    "queries": [
+     "camion truck"
+    ],
+    "auto": 2,
+    "semantic_added": 0,
+    "level": "low",
+    "annex": null,
+    "a1": 16,
+    "a1_range": [
+     10,
+     16
+    ],
+    "a1_concept": "carro/camión montable de empuje para niños (sin motor)",
+    "a2": null,
+    "a2_range": null,
+    "consensus": 16.0
+   },
+   {
+    "cluster_id": 486656,
+    "set": "cabeza-nueva-cv2.7",
+    "title": "combo gomas te matcha 3 unds",
+    "kind": "noun+hook",
+    "method": "rules",
+    "queries": [
+     "gomas matcha",
+     "gomitas matcha"
+    ],
+    "auto": 2,
+    "semantic_added": 0,
+    "level": "low",
+    "annex": null,
+    "a1": 2,
+    "a1_range": [
+     2,
+     5
+    ],
+    "a1_concept": "gomitas de té matcha (con vinagre de manzana)",
+    "a2": null,
+    "a2_range": null,
+    "consensus": 2.0
+   },
+   {
+    "cluster_id": 491371,
+    "set": "cabeza-nueva-cv2.7",
+    "title": "mast ram 12 inflable dong",
+    "kind": "noun",
+    "method": "rules",
+    "queries": [
+     "mast"
+    ],
+    "auto": 3,
+    "semantic_added": 0,
+    "level": "low",
+    "annex": null,
+    "a1": 2,
+    "a1_range": [
+     2,
+     3
+    ],
+    "a1_concept": "consolador / dildo inflable (con bomba)",
+    "a2": null,
+    "a2_range": null,
+    "consensus": 2.0
+   },
+   {
+    "cluster_id": 496215,
+    "set": "cabeza-nueva-cv2.7",
+    "title": "bus cootranshuila un piso",
+    "kind": "noun+hook",
+    "method": "rules",
+    "queries": [
+     "bus piso"
+    ],
+    "auto": 2,
+    "semantic_added": 0,
+    "level": "low",
+    "annex": null,
+    "a1": 1,
+    "a1_range": [
+     1,
+     1
+    ],
+    "a1_concept": "bus a escala réplica de empresa de transporte colombiana",
+    "a2": null,
+    "a2_range": null,
+    "consensus": 1.0
+   },
+   {
+    "cluster_id": 496975,
+    "set": "cabeza-nueva-cv2.7",
+    "title": "combo 3 lady g force + estuche original",
+    "kind": "noun+hook",
+    "method": "rules",
+    "queries": [
+     "lady force"
+    ],
+    "auto": 2,
+    "semantic_added": 0,
+    "level": "low",
+    "annex": null,
+    "a1": 2,
+    "a1_range": [
+     2,
+     9
+    ],
+    "a1_concept": "reloj G-Force/G-Shock de dama (tipo Baby-G) en combo regalo con perfume y estuche",
+    "a2": null,
+    "a2_range": null,
+    "consensus": 2.0
+   },
+   {
+    "cluster_id": 504518,
+    "set": "cabeza-nueva-cv2.7",
+    "title": "seis estrellas enojadas",
+    "kind": "noun+hook",
+    "method": "rules",
+    "queries": [
+     "estrellas enojadas",
+     "enojadas"
+    ],
+    "auto": 2,
+    "semantic_added": 0,
+    "level": "low",
+    "annex": null,
+    "a1": 4,
+    "a1_range": [
+     2,
+     4
+    ],
+    "a1_concept": "peluche estrella enojada saltarina (angry star viral)",
+    "a2": null,
+    "a2_range": null,
+    "consensus": 4.0
+   },
+   {
+    "cluster_id": 508208,
+    "set": "cabeza-nueva-cv2.7",
+    "title": "patillera babyliss pro profesional",
+    "kind": "noun+hook",
+    "method": "rules",
+    "queries": [
+     "patillera babyliss",
+     "trimmer babyliss"
+    ],
+    "auto": 2,
+    "semantic_added": 0,
+    "level": "low",
+    "annex": null,
+    "a1": 2,
+    "a1_range": [
+     2,
+     11
+    ],
+    "a1_concept": "patillera Babyliss Pro (trimmer profesional FlashFX)",
+    "a2": null,
+    "a2_range": null,
+    "consensus": 2.0
+   },
+   {
+    "cluster_id": 508837,
+    "set": "cabeza-nueva-cv2.7",
+    "title": "gabán paño clásico hombre t36c",
+    "kind": "noun+hook",
+    "method": "rules",
+    "queries": [
+     "gaban paño"
+    ],
+    "auto": 2,
+    "semantic_added": 0,
+    "level": "low",
+    "annex": null,
+    "a1": 3,
+    "a1_range": [
+     2,
+     5
+    ],
+    "a1_concept": "gabán de paño para hombre (abrigo largo)",
+    "a2": null,
+    "a2_range": null,
+    "consensus": 3.0
+   },
+   {
+    "cluster_id": 509156,
+    "set": "cabeza-nueva-cv2.7",
+    "title": "chaqueta jeasn licrada tipo levis n30",
+    "kind": "noun+hook",
+    "method": "rules",
+    "queries": [
+     "chaqueta licrada",
+     "chamarra licrada"
+    ],
+    "auto": 2,
+    "semantic_added": 0,
+    "level": "low",
+    "annex": null,
+    "a1": 14,
+    "a1_range": [
+     9,
+     15
+    ],
+    "a1_concept": "chaqueta de jean para dama (clásica, licrada o tipo Levi's)",
+    "a2": null,
+    "a2_range": null,
+    "consensus": 14.0
+   },
+   {
+    "cluster_id": 510672,
+    "set": "cabeza-nueva-cv2.7",
+    "title": "combo bye bye grasa",
+    "kind": "noun+hook",
+    "method": "rules",
+    "queries": [
+     "bye grasa"
+    ],
+    "auto": 3,
+    "semantic_added": 0,
+    "level": "low",
+    "annex": null,
+    "a1": 3,
+    "a1_range": [
+     1,
+     3
+    ],
+    "a1_concept": "combo quemador + drenador de grasa (Bye Bye Grasa)",
+    "a2": null,
+    "a2_range": null,
+    "consensus": 3.0
+   },
+   {
+    "cluster_id": 516243,
+    "set": "cabeza-nueva-cv2.7",
+    "title": "cuadro personalizado",
+    "kind": "noun+hook",
+    "method": "rules",
+    "queries": [
+     "cuadro personalizado"
+    ],
+    "auto": 2,
+    "semantic_added": 0,
+    "level": "low",
+    "annex": null,
+    "a1": 4,
+    "a1_range": [
+     2,
+     5
+    ],
+    "a1_concept": "cuadro personalizado (con foto o diseño del cliente)",
+    "a2": null,
+    "a2_range": null,
+    "consensus": 4.0
+   },
+   {
+    "cluster_id": 537947,
+    "set": "cabeza-nueva-cv2.7",
+    "title": "perforadora 2 huecos x70 hojas",
+    "kind": "noun+hook",
+    "method": "rules",
+    "queries": [
+     "perforadora huecos"
+    ],
+    "auto": 3,
+    "semantic_added": 0,
+    "level": "low",
+    "annex": null,
+    "a1": 2,
+    "a1_range": [
+     2,
+     3
+    ],
+    "a1_concept": "perforadora de papel 2 huecos (oficina)",
+    "a2": null,
+    "a2_range": null,
+    "consensus": 2.0
+   },
+   {
+    "cluster_id": 538993,
+    "set": "cabeza-nueva-cv2.7",
+    "title": "set magnéticos minecraft y mario x2",
+    "kind": "noun+hook",
+    "method": "rules",
+    "queries": [
+     "magneticos minecraft"
+    ],
+    "auto": 3,
+    "semantic_added": 0,
+    "level": "low",
+    "annex": null,
+    "a1": 4,
+    "a1_range": [
+     4,
+     8
+    ],
+    "a1_concept": "bloques magnéticos tipo Minecraft (cubos pixelados magnéticos)",
+    "a2": null,
+    "a2_range": null,
+    "consensus": 4.0
+   },
+   {
+    "cluster_id": 544636,
+    "set": "cabeza-nueva-cv2.7",
+    "title": "rollos wpc",
+    "kind": "noun+hook",
+    "method": "rules",
+    "queries": [
+     "rollos wpc",
+     "wpc"
+    ],
+    "auto": 3,
+    "semantic_added": 0,
+    "level": "low",
+    "annex": null,
+    "a1": 4,
+    "a1_range": [
+     4,
+     20
+    ],
+    "a1_concept": "rollo adhesivo WPC efecto listón de madera para pared",
+    "a2": null,
+    "a2_range": null,
+    "consensus": 4.0
+   },
+   {
+    "cluster_id": 487187,
+    "set": "cabeza-nueva-cv2.7",
+    "title": "play boy 2.0",
+    "kind": "noun+hook",
+    "method": "rules",
+    "queries": [
+     "play boy"
+    ],
+    "auto": 2,
+    "semantic_added": 0,
+    "level": "low",
+    "annex": null,
+    "a1": 1,
+    "a1_range": [
+     1,
+     8
+    ],
+    "a1_concept": "tenis Playboy de dama (Pretty Woman, plataforma)",
+    "a2": null,
+    "a2_range": null,
+    "consensus": 1.0
+   },
+   {
+    "cluster_id": 477337,
+    "set": "cabeza-nueva-cv2.7",
+    "title": "1953g dig reloj joefox metalico hombre",
+    "kind": "noun+hook",
+    "method": "rules",
+    "queries": [
+     "reloj joefox",
+     "watch joefox",
+     "joefox"
+    ],
+    "auto": 3,
+    "semantic_added": 0,
+    "level": "low",
+    "annex": null,
+    "a1": 11,
+    "a1_range": [
+     11,
+     30
+    ],
+    "a1_concept": "reloj análogo-digital (doble hora) metálico para hombre",
+    "a2": null,
+    "a2_range": null,
+    "consensus": 11.0
+   },
+   {
+    "cluster_id": 468721,
+    "set": "cabeza-nueva-cv2.7",
+    "title": "cámara termográfica 49.152 pixeles",
+    "kind": "noun+hook",
+    "method": "rules",
+    "queries": [
+     "camara pixeles",
+     "camera pixeles"
+    ],
+    "auto": 2,
+    "semantic_added": 0,
+    "level": "low",
+    "annex": null,
+    "a1": 1,
+    "a1_range": [
+     1,
+     1
+    ],
+    "a1_concept": "cámara termográfica (cámara térmica infrarroja de mano)",
+    "a2": null,
+    "a2_range": null,
+    "consensus": 1.0
+   },
+   {
+    "cluster_id": 482582,
+    "set": "cabeza-nueva-cv2.7",
+    "title": "casco obsidian geisha negro rosado bri",
+    "kind": "noun+hook",
+    "method": "rules",
+    "queries": [
+     "casco obsidian"
+    ],
+    "auto": 2,
+    "semantic_added": 0,
+    "level": "low",
+    "annex": null,
+    "a1": 8,
+    "a1_range": [
+     7,
+     9
+    ],
+    "a1_concept": "casco de moto integral certificado (con diseño gráfico)",
+    "a2": null,
+    "a2_range": null,
+    "consensus": 8.0
+   },
+   {
+    "cluster_id": 483285,
+    "set": "cabeza-nueva-cv2.7",
+    "title": "xs combo 3 drenador y quemador",
+    "kind": "noun+hook",
+    "method": "rules",
+    "queries": [
+     "drenador quemador"
+    ],
+    "auto": 2,
+    "semantic_added": 0,
+    "level": "low",
+    "annex": null,
+    "a1": 3,
+    "a1_range": [
+     2,
+     4
+    ],
+    "a1_concept": "combo quemador + drenador de grasa (XS Special Edition)",
+    "a2": null,
+    "a2_range": null,
+    "consensus": 3.0
+   },
+   {
+    "cluster_id": 487246,
+    "set": "cabeza-nueva-cv2.7",
+    "title": "promo 2 spray antisudoral",
+    "kind": "noun+hook",
+    "method": "rules",
+    "queries": [
+     "spray antisudoral"
+    ],
+    "auto": 2,
+    "semantic_added": 0,
+    "level": "low",
+    "annex": null,
+    "a1": 10,
+    "a1_range": [
+     8,
+     10
+    ],
+    "a1_concept": "antisudoral / antitranspirante para sudoración excesiva (loción spray)",
+    "a2": null,
+    "a2_range": null,
+    "consensus": 10.0
+   },
+   {
+    "cluster_id": 488188,
+    "set": "cabeza-nueva-cv2.7",
+    "title": "arte pop lienzo 04",
+    "kind": "noun+hook",
+    "method": "rules",
+    "queries": [
+     "arte pop"
+    ],
+    "auto": 2,
+    "semantic_added": 0,
+    "level": "low",
+    "annex": null,
+    "a1": 2,
+    "a1_range": [
+     2,
+     3
+    ],
+    "a1_concept": "cuadro en lienzo estilo arte pop",
+    "a2": null,
+    "a2_range": null,
+    "consensus": 2.0
+   },
+   {
+    "cluster_id": 492826,
+    "set": "cabeza-nueva-cv2.7",
+    "title": "bus de colombia",
+    "kind": "noun+hook",
+    "method": "rules",
+    "queries": [
+     "bus colombia"
+    ],
+    "auto": 2,
+    "semantic_added": 0,
+    "level": "low",
+    "annex": null,
+    "a1": 1,
+    "a1_range": [
+     1,
+     1
+    ],
+    "a1_concept": "bus a escala réplica (Selección Colombia / buses colombianos)",
+    "a2": null,
+    "a2_range": null,
+    "consensus": 1.0
+   },
+   {
+    "cluster_id": 493687,
+    "set": "cabeza-nueva-cv2.7",
+    "title": "bus rapido tolima 2 pisos",
+    "kind": "noun+hook",
+    "method": "rules",
+    "queries": [
+     "bus pisos"
+    ],
+    "auto": 2,
+    "semantic_added": 0,
+    "level": "low",
+    "annex": null,
+    "a1": 1,
+    "a1_range": [
+     1,
+     2
+    ],
+    "a1_concept": "bus a escala (réplica) de empresa de transporte o equipo colombiano",
+    "a2": null,
+    "a2_range": null,
+    "consensus": 1.0
+   },
+   {
+    "cluster_id": 494787,
+    "set": "cabeza-nueva-cv2.7",
+    "title": "plumón nórdico doble faz cama king tod",
+    "kind": "noun+hook",
+    "method": "rules",
+    "queries": [
+     "plumon cama"
+    ],
+    "auto": 3,
+    "semantic_added": 0,
+    "level": "low",
+    "annex": null,
+    "a1": 9,
+    "a1_range": [
+     8,
+     14
+    ],
+    "a1_concept": "plumón / edredón doble faz (reversible, bicolor)",
+    "a2": null,
+    "a2_range": null,
+    "consensus": 9.0
+   },
+   {
+    "cluster_id": 496651,
+    "set": "cabeza-nueva-cv2.7",
+    "title": "botas xpro recovery elite",
+    "kind": "noun+hook",
+    "method": "rules",
+    "queries": [
+     "botas elite"
+    ],
+    "auto": 3,
+    "semantic_added": 0,
+    "level": "low",
+    "annex": null,
+    "a1": 5,
+    "a1_range": [
+     3,
+     10
+    ],
+    "a1_concept": "botas de presoterapia (masajeador de piernas por compresión de aire para recuperación)",
+    "a2": null,
+    "a2_range": null,
+    "consensus": 5.0
+   },
+   {
+    "cluster_id": 497386,
+    "set": "cabeza-nueva-cv2.7",
+    "title": "combo yara amber rouge good girl",
+    "kind": "noun+hook",
+    "method": "rules",
+    "queries": [
+     "yara amber"
+    ],
+    "auto": 3,
+    "semantic_added": 0,
+    "level": "low",
+    "annex": null,
+    "a1": 35,
+    "a1_range": [
+     27,
+     43
+    ],
+    "a1_concept": "combo de 2 a 4 perfumes réplica 1.1 / árabes (Yara, Good Girl, Amber Rouge…)",
+    "a2": null,
+    "a2_range": null,
+    "consensus": 35.0
+   },
+   {
+    "cluster_id": 500395,
+    "set": "cabeza-nueva-cv2.7",
+    "title": "shampoo acción reparadora",
+    "kind": "noun+hook",
+    "method": "rules",
+    "queries": [
+     "shampoo accion",
+     "champu accion"
+    ],
+    "auto": 3,
+    "semantic_added": 1,
+    "level": "low",
+    "annex": null,
+    "a1": 15,
+    "a1_range": [
+     13,
+     22
+    ],
+    "a1_concept": "shampoo reparador para cabello maltratado",
+    "a2": null,
+    "a2_range": null,
+    "consensus": 15.0
+   },
+   {
+    "cluster_id": 503853,
+    "set": "cabeza-nueva-cv2.7",
+    "title": "caja x10 solo bar kit + batería 35000 puff",
+    "kind": "noun+hook",
+    "method": "rules",
+    "queries": [
+     "solo bar"
+    ],
+    "auto": 3,
+    "semantic_added": 0,
+    "level": "low",
+    "annex": null,
+    "a1": 27,
+    "a1_range": [
+     20,
+     27
+    ],
+    "a1_concept": "vape / pod desechable de muchas caladas (Solo Bar 35000 puffs, caja x10)",
+    "a2": null,
+    "a2_range": null,
+    "consensus": 27.0
+   },
+   {
+    "cluster_id": 504328,
+    "set": "cabeza-nueva-cv2.7",
+    "title": "cigüeñal boxer ct 100 s1d plati",
+    "kind": "noun",
+    "method": "rules",
+    "queries": [
+     "cigueñal"
+    ],
+    "auto": 3,
+    "semantic_added": 0,
+    "level": "low",
+    "annex": null,
+    "a1": 1,
+    "a1_range": [
+     1,
+     1
+    ],
+    "a1_concept": "cigüeñal para moto Bajaj Boxer CT100",
+    "a2": null,
+    "a2_range": null,
+    "consensus": 1.0
+   },
+   {
+    "cluster_id": 508999,
+    "set": "cabeza-nueva-cv2.7",
+    "title": "memoria ram ddr4 16gb 3200 laptop",
+    "kind": "noun+hook",
+    "method": "rules",
+    "queries": [
+     "memoria ram"
+    ],
+    "auto": 2,
+    "semantic_added": 0,
+    "level": "low",
+    "annex": null,
+    "a1": 1,
+    "a1_range": [
+     1,
+     1
+    ],
+    "a1_concept": "memoria RAM DDR4 para portátil (SODIMM)",
+    "a2": null,
+    "a2_range": null,
+    "consensus": 1.0
+   },
+   {
+    "cluster_id": 510476,
+    "set": "cabeza-nueva-cv2.7",
+    "title": "disfraz gata y coneja + berpenwoman500ml",
+    "kind": "noun+hook",
+    "method": "rules",
+    "queries": [
+     "disfraz gata"
+    ],
+    "auto": 2,
+    "semantic_added": 0,
+    "level": "low",
+    "annex": null,
+    "a1": 10,
+    "a1_range": [
+     8,
+     12
+    ],
+    "a1_concept": "disfraz erótico / lencería de fantasía para mujer (gatita, conejita, enfermera…)",
+    "a2": null,
+    "a2_range": null,
+    "consensus": 10.0
+   },
+   {
+    "cluster_id": 511529,
+    "set": "cabeza-nueva-cv2.7",
+    "title": "disfraz diabla y mucama + 3 mero king 15g",
+    "kind": "noun+hook",
+    "method": "rules",
+    "queries": [
+     "disfraz diabla"
+    ],
+    "auto": 3,
+    "semantic_added": 0,
+    "level": "low",
+    "annex": null,
+    "a1": 10,
+    "a1_range": [
+     8,
+     11
+    ],
+    "a1_concept": "disfraz erótico / lencería de disfraz (diabla, mucama, enfermera, colegiala)",
+    "a2": null,
+    "a2_range": null,
+    "consensus": 10.0
+   },
+   {
+    "cluster_id": 512583,
+    "set": "cabeza-nueva-cv2.7",
+    "title": "mpg-caps ahorrador de combustible x20",
+    "kind": "noun+hook",
+    "method": "rules",
+    "queries": [
+     "caps combustible"
+    ],
+    "auto": 2,
+    "semantic_added": 0,
+    "level": "low",
+    "annex": null,
+    "a1": 2,
+    "a1_range": [
+     2,
+     6
+    ],
+    "a1_concept": "cápsulas o pastillas ahorradoras de combustible (MPG-Caps)",
+    "a2": null,
+    "a2_range": null,
+    "consensus": 2.0
+   },
+   {
+    "cluster_id": 512868,
+    "set": "cabeza-nueva-cv2.7",
+    "title": "dr ct absolute super elixir 25 ml",
+    "kind": "noun+hook",
+    "method": "rules",
+    "queries": [
+     "elixir absolute"
+    ],
+    "auto": 2,
+    "semantic_added": 0,
+    "level": "low",
+    "annex": null,
+    "a1": 1,
+    "a1_range": [
+     1,
+     2
+    ],
+    "a1_concept": "Dr. C. Tuna Absolute Super Elixir (sérum facial antiedad de Farmasi)",
+    "a2": null,
+    "a2_range": null,
+    "consensus": 1.0
+   },
+   {
+    "cluster_id": 514198,
+    "set": "cabeza-nueva-cv2.7",
+    "title": "gummies comestibles 3 sabores",
+    "kind": "noun+hook",
+    "method": "rules",
+    "queries": [
+     "gummies comestibles",
+     "gomitas comestibles"
+    ],
+    "auto": 2,
+    "semantic_added": 0,
+    "level": "low",
+    "annex": null,
+    "a1": 6,
+    "a1_range": [
+     5,
+     11
+    ],
+    "a1_concept": "gomitas vigorizantes / potenciadoras sexuales (Gummies Vi King en dona, 3 sabores)",
+    "a2": null,
+    "a2_range": null,
+    "consensus": 6.0
+   },
+   {
+    "cluster_id": 515858,
+    "set": "cabeza-nueva-cv2.7",
+    "title": "zte blade a54 128 gb azul claro 4 gb ram",
+    "kind": "noun",
+    "method": "rules",
+    "queries": [
+     "zte blade"
+    ],
+    "auto": 3,
+    "semantic_added": 0,
+    "level": "low",
+    "annex": null,
+    "a1": 5,
+    "a1_range": [
+     1,
+     8
+    ],
+    "a1_concept": "celular smartphone de gama de entrada (≈128 GB / 4 GB RAM, $300–450 mil)",
+    "a2": null,
+    "a2_range": null,
+    "consensus": 5.0
+   },
+   {
+    "cluster_id": 515929,
+    "set": "cabeza-nueva-cv2.7",
+    "title": "combo primer dia mosquetero gimnasio",
+    "kind": "noun+hook",
+    "method": "rules",
+    "queries": [
+     "primer dia"
+    ],
+    "auto": 3,
+    "semantic_added": 0,
+    "level": "low",
+    "annex": null,
+    "a1": 3,
+    "a1_range": [
+     1,
+     5
+    ],
+    "a1_concept": "combo primer día para recién nacido (ajuar) con mosquitero y gimnasio",
+    "a2": null,
+    "a2_range": null,
+    "consensus": 3.0
+   },
+   {
+    "cluster_id": 517117,
+    "set": "cabeza-nueva-cv2.7",
+    "title": "figuras armables-conejas de ensueño",
+    "kind": "noun+hook",
+    "method": "rules",
+    "queries": [
+     "figuras armables"
+    ],
+    "auto": 3,
+    "semantic_added": 0,
+    "level": "low",
+    "annex": null,
+    "a1": 10,
+    "a1_range": [
+     6,
+     13
+    ],
+    "a1_concept": "figura armable de micro bloques (lego 3D) de personaje",
+    "a2": null,
+    "a2_range": null,
+    "consensus": 10.0
+   },
+   {
+    "cluster_id": 519711,
+    "set": "cabeza-nueva-cv2.7",
+    "title": "pets visión pack x3",
+    "kind": "noun+hook",
+    "method": "rules",
+    "queries": [
+     "pets vision"
+    ],
+    "auto": 3,
+    "semantic_added": 0,
+    "level": "low",
+    "annex": null,
+    "a1": 4,
+    "a1_range": [
+     3,
+     4
+    ],
+    "a1_concept": "gotas regeneradoras oculares para mascotas (Pets Vision)",
+    "a2": null,
+    "a2_range": null,
+    "consensus": 4.0
+   },
+   {
+    "cluster_id": 522270,
+    "set": "cabeza-nueva-cv2.7",
+    "title": "chimenea decirativa a base de alcohol",
+    "kind": "noun+hook",
+    "method": "rules",
+    "queries": [
+     "chimenea decirativa"
+    ],
+    "auto": 2,
+    "semantic_added": 0,
+    "level": "low",
+    "annex": null,
+    "a1": 1,
+    "a1_range": [
+     1,
+     2
+    ],
+    "a1_concept": "chimenea de mesa a base de alcohol / bioetanol",
+    "a2": null,
+    "a2_range": null,
+    "consensus": 1.0
+   },
+   {
+    "cluster_id": 524881,
+    "set": "cabeza-nueva-cv2.7",
+    "title": "vi king pastillas potencializadoras",
+    "kind": "noun+hook",
+    "method": "rules",
+    "queries": [
+     "king potencializadoras"
+    ],
+    "auto": 2,
+    "semantic_added": 0,
+    "level": "low",
+    "annex": null,
+    "a1": 59,
+    "a1_range": [
+     30,
+     70
+    ],
+    "a1_concept": "potenciador sexual masculino oral (pastillas, cápsulas, gomas o jarabe tipo Mero Macho, Power Sex, X-Bull)",
+    "a2": null,
+    "a2_range": null,
+    "consensus": 59.0
+   },
+   {
+    "cluster_id": 526448,
+    "set": "cabeza-nueva-cv2.7",
+    "title": "buzo piscinero licra súplex tela dep",
+    "kind": "noun+hook",
+    "method": "rules",
+    "queries": [
+     "buso licra",
+     "hoodie licra"
+    ],
+    "auto": 3,
+    "semantic_added": 0,
+    "level": "low",
+    "annex": null,
+    "a1": 2,
+    "a1_range": [
+     1,
+     4
+    ],
+    "a1_concept": "buzo piscinero (camiseta de licra manga larga para piscina, protección UV)",
+    "a2": null,
+    "a2_range": null,
+    "consensus": 2.0
+   },
+   {
+    "cluster_id": 527597,
+    "set": "cabeza-nueva-cv2.7",
+    "title": "b2-4 madera aire comprimido 5.5mm",
+    "kind": "noun+hook",
+    "method": "rules",
+    "queries": [
+     "aire comprimido"
+    ],
+    "auto": 3,
+    "semantic_added": 0,
+    "level": "low",
+    "annex": null,
+    "a1": 1,
+    "a1_range": [
+     1,
+     1
+    ],
+    "a1_concept": "rifle de aire comprimido (carabina de diábolos 5.5 mm)",
+    "a2": null,
+    "a2_range": null,
+    "consensus": 1.0
+   },
+   {
+    "cluster_id": 528156,
+    "set": "cabeza-nueva-cv2.7",
+    "title": "hand pand instrumento del alma 9 notas",
+    "kind": "noun+hook",
+    "method": "rules",
+    "queries": [
+     "hand alma"
+    ],
+    "auto": 2,
+    "semantic_added": 0,
+    "level": "low",
+    "annex": null,
+    "a1": 1,
+    "a1_range": [
+     1,
+     1
+    ],
+    "a1_concept": "handpan (tambor de acero de 9 notas)",
+    "a2": null,
+    "a2_range": null,
+    "consensus": 1.0
+   },
+   {
+    "cluster_id": 530581,
+    "set": "cabeza-nueva-cv2.7",
+    "title": "casco shaft pro 240",
+    "kind": "noun+hook",
+    "method": "rules",
+    "queries": [
+     "casco shaft",
+     "shaft"
+    ],
+    "auto": 2,
+    "semantic_added": 0,
+    "level": "low",
+    "annex": null,
+    "a1": 4,
+    "a1_range": [
+     4,
+     9
+    ],
+    "a1_concept": "casco de moto abierto (tipo jet)",
+    "a2": null,
+    "a2_range": null,
+    "consensus": 4.0
+   },
+   {
+    "cluster_id": 530693,
+    "set": "cabeza-nueva-cv2.7",
+    "title": "forro base cama ovejero bouclé",
+    "kind": "noun+hook",
+    "method": "rules",
+    "queries": [
+     "forro cama"
+    ],
+    "auto": 3,
+    "semantic_added": 0,
+    "level": "low",
+    "annex": null,
+    "a1": 1,
+    "a1_range": [
+     1,
+     1
+    ],
+    "a1_concept": "forro para base de cama (funda tapizada para base o box spring)",
+    "a2": null,
+    "a2_range": null,
+    "consensus": 1.0
+   },
+   {
+    "cluster_id": 535609,
+    "set": "cabeza-nueva-cv2.7",
+    "title": "adidas equipmet plus white",
+    "kind": "noun+hook",
+    "method": "rules",
+    "queries": [
+     "adidas equipmet",
+     "equipmet"
+    ],
+    "auto": 2,
+    "semantic_added": 0,
+    "level": "low",
+    "annex": null,
+    "a1": 3,
+    "a1_range": [
+     3,
+     25
+    ],
+    "a1_concept": "tenis Adidas Equipment (EQ21 / EQT+)",
+    "a2": null,
+    "a2_range": null,
+    "consensus": 3.0
+   },
+   {
+    "cluster_id": 539543,
+    "set": "cabeza-nueva-cv2.7",
+    "title": "carro lamborghini deportivo de 50 cm",
+    "kind": "noun+hook",
+    "method": "rules",
+    "queries": [
+     "carro lamborghini",
+     "lamborghini"
+    ],
+    "auto": 2,
+    "semantic_added": 0,
+    "level": "low",
+    "annex": null,
+    "a1": 7,
+    "a1_range": [
+     2,
+     12
+    ],
+    "a1_concept": "carro deportivo a control remoto (réplica de superdeportivo, grande)",
+    "a2": null,
+    "a2_range": null,
+    "consensus": 7.0
+   },
+   {
+    "cluster_id": 540174,
+    "set": "cabeza-nueva-cv2.7",
+    "title": "combo x 2 ruanas ovejeras",
+    "kind": "noun+hook",
+    "method": "rules",
+    "queries": [
+     "ruanas ovejeras"
+    ],
+    "auto": 2,
+    "semantic_added": 0,
+    "level": "low",
+    "annex": null,
+    "a1": 3,
+    "a1_range": [
+     3,
+     6
+    ],
+    "a1_concept": "ruana ovejera térmica (ruana de lana con capota de ovejero)",
+    "a2": null,
+    "a2_range": null,
+    "consensus": 3.0
+   },
+   {
+    "cluster_id": 540437,
+    "set": "cabeza-nueva-cv2.7",
+    "title": "hoyadora ahoyadora 15x80 stihl profesion",
+    "kind": "noun+hook",
+    "method": "rules",
+    "queries": [
+     "hoyadora stihl"
+    ],
+    "auto": 2,
+    "semantic_added": 0,
+    "level": "low",
+    "annex": null,
+    "a1": 10,
+    "a1_range": [
+     10,
+     10
+    ],
+    "a1_concept": "hoyadora / ahoyadora a gasolina (taladro de tierra)",
+    "a2": null,
+    "a2_range": null,
+    "consensus": 10.0
+   },
+   {
+    "cluster_id": 540518,
+    "set": "cabeza-nueva-cv2.7",
+    "title": "lienzo geometría ecos de la tierra x4",
+    "kind": "noun+hook",
+    "method": "rules",
+    "queries": [
+     "lienzo geometria"
+    ],
+    "auto": 2,
+    "semantic_added": 0,
+    "level": "low",
+    "annex": null,
+    "a1": 12,
+    "a1_range": [
+     8,
+     18
+    ],
+    "a1_concept": "cuadros decorativos en lienzo (set de piezas, arte moderno o abstracto para sala)",
+    "a2": null,
+    "a2_range": null,
+    "consensus": 12.0
+   },
+   {
+    "cluster_id": 540552,
+    "set": "cabeza-nueva-cv2.7",
+    "title": "lienzo arte de ciudades set x4",
+    "kind": "noun+hook",
+    "method": "rules",
+    "queries": [
+     "lienzo arte"
+    ],
+    "auto": 3,
+    "semantic_added": 0,
+    "level": "low",
+    "annex": null,
+    "a1": 7,
+    "a1_range": [
+     6,
+     15
+    ],
+    "a1_concept": "cuadros decorativos en lienzo (set de varias piezas / tríptico) para sala",
+    "a2": null,
+    "a2_range": null,
+    "consensus": 7.0
+   },
+   {
+    "cluster_id": 540745,
+    "set": "cabeza-nueva-cv2.7",
+    "title": "reloj tsera 1001",
+    "kind": "noun+hook",
+    "method": "rules",
+    "queries": [
+     "reloj tsera",
+     "watch tsera",
+     "tsera"
+    ],
+    "auto": 2,
+    "semantic_added": 0,
+    "level": "low",
+    "annex": null,
+    "a1": 87,
+    "a1_range": [
+     75,
+     120
+    ],
+    "a1_concept": "reloj análogo para hombre (casual/elegante, pulso metálico)",
+    "a2": null,
+    "a2_range": null,
+    "consensus": 87.0
+   },
+   {
+    "cluster_id": 545646,
+    "set": "cabeza-nueva-cv2.7",
+    "title": "motor cortinas inteligente x 2",
+    "kind": "noun+hook",
+    "method": "rules",
+    "queries": [
+     "motor cortinas"
+    ],
+    "auto": 2,
+    "semantic_added": 0,
+    "level": "low",
+    "annex": null,
+    "a1": 3,
+    "a1_range": [
+     3,
+     3
+    ],
+    "a1_concept": "motor inteligente para cortinas / persianas (robot de cortina wifi)",
+    "a2": null,
+    "a2_range": null,
+    "consensus": 3.0
+   },
+   {
+    "cluster_id": 549920,
+    "set": "cabeza-nueva-cv2.7",
+    "title": "dólar gucci 120x50 cm",
+    "kind": "noun+hook",
+    "method": "rules",
+    "queries": [
+     "dolar gucci"
+    ],
+    "auto": 2,
+    "semantic_added": 0,
+    "level": "low",
+    "annex": null,
+    "a1": 4,
+    "a1_range": [
+     3,
+     6
+    ],
+    "a1_concept": "cuadro decorativo billete de dólar pop art (120x50)",
+    "a2": null,
+    "a2_range": null,
+    "consensus": 4.0
+   },
+   {
+    "cluster_id": 551065,
+    "set": "cabeza-nueva-cv2.7",
+    "title": "celular zte smartphone wifi dual sim",
+    "kind": "noun+hook",
+    "method": "rules",
+    "queries": [
+     "celular smartphone"
+    ],
+    "auto": 3,
+    "semantic_added": 0,
+    "level": "low",
+    "annex": null,
+    "a1": 13,
+    "a1_range": [
+     4,
+     15
+    ],
+    "a1_concept": "celular smartphone económico",
+    "a2": null,
+    "a2_range": null,
+    "consensus": 13.0
+   },
+   {
+    "cluster_id": 552521,
+    "set": "cabeza-nueva-cv2.7",
+    "title": "ups interactiva 800va",
+    "kind": "noun+hook",
+    "method": "rules",
+    "queries": [
+     "ups interactiva"
+    ],
+    "auto": 2,
+    "semantic_added": 0,
+    "level": "low",
+    "annex": null,
+    "a1": 2,
+    "a1_range": [
+     2,
+     3
+    ],
+    "a1_concept": "UPS interactiva (no-break) para computador",
+    "a2": null,
+    "a2_range": null,
+    "consensus": 2.0
+   },
+   {
+    "cluster_id": 558801,
+    "set": "cabeza-nueva-cv2.7",
+    "title": "tacon 5 y medio cuero",
+    "kind": "noun+hook",
+    "method": "rules",
+    "queries": [
+     "tacon medio"
+    ],
+    "auto": 3,
+    "semantic_added": 0,
+    "level": "low",
+    "annex": null,
+    "a1": 44,
+    "a1_range": [
+     2,
+     50
+    ],
+    "a1_concept": "sandalia de tacón medio para dama (en cuero)",
+    "a2": null,
+    "a2_range": null,
+    "consensus": 44.0
+   },
+   {
+    "cluster_id": 559883,
+    "set": "cabeza-nueva-cv2.7",
+    "title": "cabina activa maxlin mx10z 10 640w pmpo",
+    "kind": "noun+hook",
+    "method": "rules",
+    "queries": [
+     "cabina pmpo",
+     "pmpo"
+    ],
+    "auto": 2,
+    "semantic_added": 0,
+    "level": "low",
+    "annex": null,
+    "a1": 29,
+    "a1_range": [
+     15,
+     36
+    ],
+    "a1_concept": "cabina de sonido activa grande (parlante amplificado de 8\" o más)",
+    "a2": null,
+    "a2_range": null,
+    "consensus": 29.0
+   },
+   {
+    "cluster_id": 562772,
+    "set": "cabeza-nueva-cv2.7",
+    "title": "exosto punta de escape yoshimu",
+    "kind": "noun+hook",
+    "method": "rules",
+    "queries": [
+     "exosto punta"
+    ],
+    "auto": 2,
+    "semantic_added": 0,
+    "level": "low",
+    "annex": null,
+    "a1": 4,
+    "a1_range": [
+     3,
+     4
+    ],
+    "a1_concept": "exosto (silenciador) deportivo para moto, tipo Yoshimura / Akrapovic / SC Project",
+    "a2": null,
+    "a2_range": null,
+    "consensus": 4.0
+   },
+   {
+    "cluster_id": 566665,
+    "set": "cabeza-nueva-cv2.7",
+    "title": "paquete de topos rolex x10 oro laminado",
+    "kind": "noun+hook",
+    "method": "rules",
+    "queries": [
+     "topos rolex"
+    ],
+    "auto": 3,
+    "semantic_added": 0,
+    "level": "low",
+    "annex": null,
+    "a1": 3,
+    "a1_range": [
+     2,
+     3
+    ],
+    "a1_concept": "topos (aretes) corona Rolex",
+    "a2": null,
+    "a2_range": null,
+    "consensus": 3.0
+   },
+   {
+    "cluster_id": 573298,
+    "set": "cabeza-nueva-cv2.7",
+    "title": "x2 ahcc by vital world",
+    "kind": "noun",
+    "method": "rules",
+    "queries": [
+     "ahcc"
+    ],
+    "auto": 3,
+    "semantic_added": 0,
+    "level": "low",
+    "annex": null,
+    "a1": 3,
+    "a1_range": [
+     3,
+     4
+    ],
+    "a1_concept": "AHCC (suplemento de hongo shiitake para las defensas)",
+    "a2": null,
+    "a2_range": null,
+    "consensus": 3.0
+   },
+   {
+    "cluster_id": 576750,
+    "set": "cabeza-nueva-cv2.7",
+    "title": "pijama x mayor 6 und celeste",
+    "kind": "noun+hook",
+    "method": "rules",
+    "queries": [
+     "pijama celeste"
+    ],
+    "auto": 2,
+    "semantic_added": 0,
+    "level": "low",
+    "annex": null,
+    "a1": 26,
+    "a1_range": [
+     22,
+     40
+    ],
+    "a1_concept": "pijama de dama de short y camiseta de tiras o esqueleto (incluye paquetes por mayor)",
+    "a2": null,
+    "a2_range": null,
+    "consensus": 26.0
+   },
+   {
+    "cluster_id": 577108,
+    "set": "cabeza-nueva-cv2.7",
+    "title": "farola led dual lujo akt nkd 125 sekim",
+    "kind": "noun+hook",
+    "method": "rules",
+    "queries": [
+     "farola akt"
+    ],
+    "auto": 2,
+    "semantic_added": 0,
+    "level": "low",
+    "annex": null,
+    "a1": 3,
+    "a1_range": [
+     3,
+     8
+    ],
+    "a1_concept": "farola LED de lujo para moto AKT NKD 125",
+    "a2": null,
+    "a2_range": null,
+    "consensus": 3.0
+   }
+  ]
+ }
+}

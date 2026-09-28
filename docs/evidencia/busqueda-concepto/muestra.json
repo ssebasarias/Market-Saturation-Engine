@@ -1,0 +1,876 @@
+[
+ {
+  "cluster_id": 507606,
+  "set": "cabeza-cv2.7",
+  "hero_position": 43,
+  "canonical_title": "bus independiente medellin un piso",
+  "category": "Vehículos",
+  "rep_product_id": 1637331,
+  "members": [
+   {
+    "product_id": 1637331,
+    "identity": 233473,
+    "title": "BUS INDEPENDIENTE MEDELLIN UN PISO",
+    "cost": 140000
+   }
+  ]
+ },
+ {
+  "cluster_id": 526532,
+  "set": "cabeza-cv2.7",
+  "hero_position": 69,
+  "canonical_title": "apoyabrazos de carro cubierta deslizable",
+  "category": "Vehículos",
+  "rep_product_id": 1896233,
+  "members": [
+   {
+    "product_id": 1896233,
+    "identity": 615622,
+    "title": "APOYABRAZOS DE CARRO CUBIERTA DESLIZABLE",
+    "cost": 220000
+   }
+  ]
+ },
+ {
+  "cluster_id": 466846,
+  "set": "cabeza-cv2.7",
+  "hero_position": 117,
+  "canonical_title": "maleta de oso sprayground teddy bear",
+  "category": "Piñateria",
+  "rep_product_id": 113198,
+  "members": [
+   {
+    "product_id": 113198,
+    "identity": 20728,
+    "title": "MALETA DE OSO SPRAYGROUND TEDDY BEAR",
+    "cost": 155000
+   }
+  ]
+ },
+ {
+  "cluster_id": 504802,
+  "set": "cabeza-cv2.7",
+  "hero_position": 39,
+  "canonical_title": "cartera dama corcho",
+  "category": "Moda",
+  "rep_product_id": 1566074,
+  "members": [
+   {
+    "product_id": 1566074,
+    "identity": 4216,
+    "title": "CARTERA DAMA CORCHO",
+    "cost": 39900
+   }
+  ]
+ },
+ {
+  "cluster_id": 503423,
+  "set": "cabeza-cv2.7",
+  "hero_position": 37,
+  "canonical_title": "combo tableta dino + organeta teclado",
+  "category": "Jugueteria",
+  "rep_product_id": 1481549,
+  "members": [
+   {
+    "product_id": 1481549,
+    "identity": 45331,
+    "title": "Combo tableta dino+organeta teclado",
+    "cost": 113000
+   }
+  ]
+ },
+ {
+  "cluster_id": 484501,
+  "set": "cabeza-cv2.7",
+  "hero_position": 15,
+  "canonical_title": "protector puerta carro anti portazo x1",
+  "category": "Vehículos",
+  "rep_product_id": 724783,
+  "members": [
+   {
+    "product_id": 724783,
+    "identity": 39095,
+    "title": "Protector Puerta Carro  Anti Portazo x1",
+    "cost": 171000
+   }
+  ]
+ },
+ {
+  "cluster_id": 554969,
+  "set": "cabeza-cv2.7",
+  "hero_position": 105,
+  "canonical_title": "combo completo caña pesca efectiva 180cm",
+  "category": "Pesca",
+  "rep_product_id": 2129863,
+  "members": [
+   {
+    "product_id": 2129863,
+    "identity": 17581,
+    "title": "Combo Completo Caña Pesca Efectiva 180cm",
+    "cost": 79000
+   }
+  ]
+ },
+ {
+  "cluster_id": 524502,
+  "set": "cabeza-cv2.7",
+  "hero_position": 65,
+  "canonical_title": "mercancias al mayor 21-32",
+  "category": "Vehículos",
+  "rep_product_id": 1879290,
+  "members": [
+   {
+    "product_id": 1879290,
+    "identity": 55131,
+    "title": "MERCANCIAS AL MAYOR 21-32",
+    "cost": 1500000
+   }
+  ]
+ },
+ {
+  "cluster_id": 496975,
+  "set": "cabeza-cv2.7",
+  "hero_position": 33,
+  "canonical_title": "combo 3 lady g force + estuche original",
+  "category": "Moda",
+  "rep_product_id": 1168012,
+  "members": [
+   {
+    "product_id": 1168012,
+    "identity": 38537,
+    "title": "COMBO#3Lady G force+estuche original+",
+    "cost": 120000
+   }
+  ]
+ },
+ {
+  "cluster_id": 466230,
+  "set": "cabeza-cv2.7",
+  "hero_position": 114,
+  "canonical_title": "reto baja de peso por 90 días",
+  "category": "Bienestar",
+  "rep_product_id": 97682,
+  "members": [
+   {
+    "product_id": 97682,
+    "identity": 5145,
+    "title": "Reto Baja de peso por 90 días",
+    "cost": 205000
+   }
+  ]
+ },
+ {
+  "cluster_id": 490819,
+  "set": "cabeza-cv2.7",
+  "hero_position": 21,
+  "canonical_title": "combo cariñosito + carpa camping",
+  "category": "Jugueteria",
+  "rep_product_id": 915510,
+  "members": [
+   {
+    "product_id": 915510,
+    "identity": 5935,
+    "title": "COMBO CARIÑOSITO + CARPA CAMPING",
+    "cost": 103000
+   }
+  ]
+ },
+ {
+  "cluster_id": 509824,
+  "set": "cabeza-cv2.7",
+  "hero_position": 4,
+  "canonical_title": "semi gaban formal grecia",
+  "category": "Moda",
+  "rep_product_id": 1674764,
+  "members": [
+   {
+    "product_id": 1674764,
+    "identity": 86288,
+    "title": "Semi Gaban formal Grecia",
+    "cost": 103000
+   }
+  ]
+ },
+ {
+  "cluster_id": 516403,
+  "set": "cabeza-cv2.7",
+  "hero_position": 56,
+  "canonical_title": "combo pulidor sml + esterilizador sml",
+  "category": "Belleza",
+  "rep_product_id": 1773919,
+  "members": [
+   {
+    "product_id": 1773919,
+    "identity": 45331,
+    "title": "combo pulidor sml+esterilizador sml",
+    "cost": 340000
+   }
+  ]
+ },
+ {
+  "cluster_id": 540346,
+  "set": "cabeza-cv2.7",
+  "hero_position": 82,
+  "canonical_title": "maleta 114 mas tenis force one",
+  "category": "Moda",
+  "rep_product_id": 2003064,
+  "members": [
+   {
+    "product_id": 2003064,
+    "identity": 328524,
+    "title": "Maleta 114 mas tenis force one",
+    "cost": 90000
+   }
+  ]
+ },
+ {
+  "cluster_id": 576780,
+  "set": "cabeza-cv2.7",
+  "hero_position": 98,
+  "canonical_title": "bolso pentagrama cadenas",
+  "category": "Tecnologia",
+  "rep_product_id": 2261397,
+  "members": [
+   {
+    "product_id": 2261397,
+    "identity": 49923,
+    "title": "A661 Bolso Pentagrama Cadenas",
+    "cost": 70400
+   }
+  ]
+ },
+ {
+  "cluster_id": 537947,
+  "set": "cabeza-cv2.7",
+  "hero_position": 78,
+  "canonical_title": "perforadora 2 huecos x70 hojas",
+  "category": "Herramientas",
+  "rep_product_id": 1985275,
+  "members": [
+   {
+    "product_id": 1985275,
+    "identity": 192984,
+    "title": "Perforadora 2 Huecos X70 Hojas",
+    "cost": 210900
+   },
+   {
+    "product_id": 1985327,
+    "identity": 192984,
+    "title": "Perforadora 2 Huecos X100 Hojas Metalico",
+    "cost": 752900
+   }
+  ]
+ },
+ {
+  "cluster_id": 466236,
+  "set": "cabeza-cv2.7",
+  "hero_position": 115,
+  "canonical_title": "reto 90 días kit resistencia",
+  "category": "Bienestar",
+  "rep_product_id": 97962,
+  "members": [
+   {
+    "product_id": 97962,
+    "identity": 5145,
+    "title": "Reto 90 días, kit resistencia",
+    "cost": 225000
+   }
+  ]
+ },
+ {
+  "cluster_id": 504518,
+  "set": "cabeza-cv2.7",
+  "hero_position": 38,
+  "canonical_title": "seis estrellas enojadas",
+  "category": "Jugueteria",
+  "rep_product_id": 1550475,
+  "members": [
+   {
+    "product_id": 1550475,
+    "identity": 151037,
+    "title": "SEIS ESTRELLAS ENOJADAS",
+    "cost": 90000
+   }
+  ]
+ },
+ {
+  "cluster_id": 493759,
+  "set": "cabeza-cv2.7",
+  "hero_position": 28,
+  "canonical_title": "kit cuidado integral curly chontaduro",
+  "category": "Bienestar",
+  "rep_product_id": 1018870,
+  "members": [
+   {
+    "product_id": 1018870,
+    "identity": 11500,
+    "title": "Kit Cuidado Integral CURLY CHONTADURO",
+    "cost": 85750
+   }
+  ]
+ },
+ {
+  "cluster_id": 469945,
+  "set": "cabeza-cv2.7",
+  "hero_position": 120,
+  "canonical_title": "termo metalico 750 ml paquete x 10 unid",
+  "category": "Hogar",
+  "rep_product_id": 240281,
+  "members": [
+   {
+    "product_id": 240281,
+    "identity": 44717,
+    "title": "TERMO METALICO 750 ML PAQUETE X 10 UNID",
+    "cost": 296000
+   },
+   {
+    "product_id": 240322,
+    "identity": 44717,
+    "title": "TERMO METALICO 1000 ML X 10 UNID",
+    "cost": 325000
+   }
+  ]
+ },
+ {
+  "cluster_id": 531841,
+  "set": "cabeza-cv2.7",
+  "hero_position": 73,
+  "canonical_title": "kit mancuernas 20kg + rusa + obs cyberdays",
+  "category": "Deportes",
+  "rep_product_id": 1937020,
+  "members": [
+   {
+    "product_id": 1937020,
+    "identity": 31053,
+    "title": "Kit Mancuernas 20KG +Rusa +Obs CYBERDAYS",
+    "cost": 89900
+   }
+  ]
+ },
+ {
+  "cluster_id": 517067,
+  "set": "cabeza-cv2.7",
+  "hero_position": 57,
+  "canonical_title": "figura luxury be rbricks fig xxl",
+  "category": "Bisutería",
+  "rep_product_id": 1806991,
+  "members": [
+   {
+    "product_id": 1806991,
+    "identity": 391796,
+    "title": "Figura Luxury Be@rBricks Fig XXL",
+    "cost": 110000
+   },
+   {
+    "product_id": 1806992,
+    "identity": 391796,
+    "title": "Figura Luxury Be@rBricks Fig X",
+    "cost": 90000
+   }
+  ]
+ },
+ {
+  "cluster_id": 487247,
+  "set": "cabeza-cv2.7",
+  "hero_position": 17,
+  "canonical_title": "homepod mini",
+  "category": "Tecnologia",
+  "rep_product_id": 837182,
+  "members": [
+   {
+    "product_id": 837182,
+    "identity": 163578,
+    "title": "Homepod Mini",
+    "cost": 399900
+   }
+  ]
+ },
+ {
+  "cluster_id": 562095,
+  "set": "cabeza-cv2.7",
+  "hero_position": 93,
+  "canonical_title": "trio ejecutivo casual caballero en cuero",
+  "category": "Moda",
+  "rep_product_id": 2174296,
+  "members": [
+   {
+    "product_id": 2174296,
+    "identity": 12850,
+    "title": "TRIO EJECUTIVO CASUAL CABALLERO EN CUERO",
+    "cost": 200000
+   }
+  ]
+ },
+ {
+  "cluster_id": 494698,
+  "set": "cabeza-cv2.7",
+  "hero_position": 30,
+  "canonical_title": "cortina blackout 100% anti luz 2 panele",
+  "category": "Hogar",
+  "rep_product_id": 1052717,
+  "members": [
+   {
+    "product_id": 1052717,
+    "identity": 37384,
+    "title": "Cortina Blackout 100% Anti Luz, 2 panele",
+    "cost": 65000
+   }
+  ]
+ },
+ {
+  "cluster_id": 557852,
+  "set": "cabeza-cv2.7",
+  "hero_position": 100,
+  "canonical_title": "joefox plateado",
+  "category": "Otro",
+  "rep_product_id": 2147304,
+  "members": [
+   {
+    "product_id": 2147304,
+    "identity": 23306,
+    "title": "JOEFOX 1948GT PLATEADO",
+    "cost": 55000
+   }
+  ]
+ },
+ {
+  "cluster_id": 467957,
+  "set": "cabeza-cv2.7",
+  "hero_position": 118,
+  "canonical_title": "juego de brocas y fresas 35 piezas rutea",
+  "category": "Camping",
+  "rep_product_id": 158843,
+  "members": [
+   {
+    "product_id": 158843,
+    "identity": 20505,
+    "title": "Juego De Brocas Y Fresas 35 Piezas Rutea",
+    "cost": 196900
+   }
+  ]
+ },
+ {
+  "cluster_id": 534710,
+  "set": "cabeza-cv2.7",
+  "hero_position": 76,
+  "canonical_title": "batido verde en polvo",
+  "category": "Belleza",
+  "rep_product_id": 1961686,
+  "members": [
+   {
+    "product_id": 1961686,
+    "identity": 138558,
+    "title": "batido verde en polvo",
+    "cost": 38000
+   }
+  ]
+ },
+ {
+  "cluster_id": 491468,
+  "set": "cabeza-cv2.7",
+  "hero_position": 101,
+  "canonical_title": "entire proteína",
+  "category": null,
+  "rep_product_id": 923013,
+  "members": [
+   {
+    "product_id": 923013,
+    "identity": 251425,
+    "title": "Entire® PROTEÍNA",
+    "cost": 74506
+   }
+  ]
+ },
+ {
+  "cluster_id": 579621,
+  "set": "cabeza-cv2.7",
+  "hero_position": 99,
+  "canonical_title": "batería musical infantil de madera",
+  "category": "Jugueteria",
+  "rep_product_id": 2279353,
+  "members": [
+   {
+    "product_id": 2279353,
+    "identity": 74080,
+    "title": "Batería Musical Infantil de Madera",
+    "cost": 115300
+   }
+  ]
+ },
+ {
+  "cluster_id": 517333,
+  "set": "cabeza-cv2.7",
+  "hero_position": 58,
+  "canonical_title": "combo instant virgin 5",
+  "category": "Bienestar",
+  "rep_product_id": 1812683,
+  "members": [
+   {
+    "product_id": 1812683,
+    "identity": 22984,
+    "title": "Combo Instant Virgin *5",
+    "cost": 119500
+   }
+  ]
+ },
+ {
+  "cluster_id": 495210,
+  "set": "cabeza-cv2.7",
+  "hero_position": 108,
+  "canonical_title": "x4 almohadas cervicales altas + cojín",
+  "category": "Bienestar",
+  "rep_product_id": 1072672,
+  "members": [
+   {
+    "product_id": 1072672,
+    "identity": 161155,
+    "title": "X4 Almohadas Cervicales Altas + Cojín",
+    "cost": 200000
+   }
+  ]
+ },
+ {
+  "cluster_id": 524195,
+  "set": "cabeza-cv2.7",
+  "hero_position": 64,
+  "canonical_title": "cuadros en gobelino 57 x 97",
+  "category": "Hogar",
+  "rep_product_id": 1877082,
+  "members": [
+   {
+    "product_id": 1877082,
+    "identity": 149203,
+    "title": "CUADROS EN GOBELINO 57 X 97",
+    "cost": 155000
+   }
+  ]
+ },
+ {
+  "cluster_id": 531460,
+  "set": "cabeza-cv2.7",
+  "hero_position": 72,
+  "canonical_title": "loney ferrari",
+  "category": "Moda",
+  "rep_product_id": 1934420,
+  "members": [
+   {
+    "product_id": 1934420,
+    "identity": 20767,
+    "title": "LONEY FERRARI",
+    "cost": 50000
+   }
+  ]
+ },
+ {
+  "cluster_id": 516399,
+  "set": "cabeza-cv2.7",
+  "hero_position": 55,
+  "canonical_title": "combo cinta antides + kit x4 luces",
+  "category": "Herramientas",
+  "rep_product_id": 1773769,
+  "members": [
+   {
+    "product_id": 1773769,
+    "identity": 45331,
+    "title": "combo cinta antides+kit x4 luces",
+    "cost": 99000
+   }
+  ]
+ },
+ {
+  "cluster_id": 576122,
+  "set": "cabeza-cv2.7",
+  "hero_position": 97,
+  "canonical_title": "combo 4 4 carblocks 4 wipes",
+  "category": "Vehículos",
+  "rep_product_id": 2257603,
+  "members": [
+   {
+    "product_id": 2257603,
+    "identity": 9107,
+    "title": "Combo 4 (4 carblocks - 4 wipes)",
+    "cost": 270000
+   }
+  ]
+ },
+ {
+  "cluster_id": 508208,
+  "set": "cabeza-cv2.7",
+  "hero_position": 45,
+  "canonical_title": "patillera babyliss pro profesional",
+  "category": "Belleza",
+  "rep_product_id": 1645899,
+  "members": [
+   {
+    "product_id": 1645899,
+    "identity": 42478,
+    "title": "Patillera Babyliss pro profesional",
+    "cost": 234000
+   },
+   {
+    "product_id": 1670536,
+    "identity": 42478,
+    "title": "Patillera Babyliss pro profesional",
+    "cost": 234000
+   }
+  ]
+ },
+ {
+  "cluster_id": 522213,
+  "set": "cabeza-cv2.7",
+  "hero_position": 63,
+  "canonical_title": "combo najah + crema humectante fero",
+  "category": "Belleza",
+  "rep_product_id": 1863928,
+  "members": [
+   {
+    "product_id": 1863928,
+    "identity": 111956,
+    "title": "Combo najah + Crema Humectante fero",
+    "cost": 45000
+   }
+  ]
+ },
+ {
+  "cluster_id": 512717,
+  "set": "cabeza-cv2.7",
+  "hero_position": 51,
+  "canonical_title": "reloj marine cuero + dr-10 reloj",
+  "category": "Moda",
+  "rep_product_id": 1725477,
+  "members": [
+   {
+    "product_id": 1725477,
+    "identity": 23306,
+    "title": "MRN-799 RELOJ MARINE CUERO + DR-10 RELOJ",
+    "cost": 67000
+   }
+  ]
+ },
+ {
+  "cluster_id": 494757,
+  "set": "cabeza-cv2.7",
+  "hero_position": 31,
+  "canonical_title": "ropon ovejero piel durazno unicolor ca",
+  "category": "Hogar",
+  "rep_product_id": 1057842,
+  "members": [
+   {
+    "product_id": 1057842,
+    "identity": 37384,
+    "title": "Ropon ovejero Piel Durazno Unicolor - Ca",
+    "cost": 130000
+   }
+  ]
+ },
+ {
+  "cluster_id": 470370,
+  "set": "hoja-H535",
+  "hero_position": null,
+  "canonical_title": "mammoth",
+  "category": "Bienestar",
+  "rep_product_id": 256322,
+  "members": [
+   {
+    "product_id": 256322,
+    "identity": 22984,
+    "title": "MAMMOTH",
+    "cost": 29900
+   }
+  ]
+ },
+ {
+  "cluster_id": 510720,
+  "set": "hoja-H535",
+  "hero_position": null,
+  "canonical_title": "cojin espuma full coxis",
+  "category": "Salud",
+  "rep_product_id": 1685906,
+  "members": [
+   {
+    "product_id": 1685906,
+    "identity": 43728,
+    "title": "Cojin Espuma Full Coxis",
+    "cost": 37000
+   },
+   {
+    "product_id": 1685907,
+    "identity": 43728,
+    "title": "Cojin Espuma Full Coxis",
+    "cost": 37000
+   }
+  ]
+ },
+ {
+  "cluster_id": 552216,
+  "set": "hoja-H535",
+  "hero_position": null,
+  "canonical_title": "brasier reafirmante sin varillas",
+  "category": "Moda",
+  "rep_product_id": 2110693,
+  "members": [
+   {
+    "product_id": 2110693,
+    "identity": 32665,
+    "title": "Brasier Reafirmante sin Varillas",
+    "cost": 16500
+   },
+   {
+    "product_id": 2119131,
+    "identity": 32665,
+    "title": "Brasier reafirmante sin varilla",
+    "cost": 16500
+   }
+  ]
+ },
+ {
+  "cluster_id": 521922,
+  "set": "hoja-H535",
+  "hero_position": null,
+  "canonical_title": "irrigador oral kit boquillas gratis",
+  "category": "Salud",
+  "rep_product_id": 1861700,
+  "members": [
+   {
+    "product_id": 1861700,
+    "identity": 183128,
+    "title": "Irrigador Oral Kit Boquillas Gratis",
+    "cost": 16800
+   },
+   {
+    "product_id": 2116140,
+    "identity": 96165,
+    "title": "irrigador oral+ kit boquillas gratis",
+    "cost": 17200
+   }
+  ]
+ },
+ {
+  "cluster_id": 528077,
+  "set": "hoja-H535",
+  "hero_position": null,
+  "canonical_title": "ds labs splash density hair 60ml",
+  "category": "Belleza",
+  "rep_product_id": 1908535,
+  "members": [
+   {
+    "product_id": 1908535,
+    "identity": 44666,
+    "title": "DS LABS SPLASH DENSITY HAIR 60ML",
+    "cost": 20000
+   }
+  ]
+ },
+ {
+  "cluster_id": 531573,
+  "set": "hoja-H535",
+  "hero_position": null,
+  "canonical_title": "crema dental nanohydroaptatite",
+  "category": "Hogar",
+  "rep_product_id": 1935096,
+  "members": [
+   {
+    "product_id": 1935096,
+    "identity": 319267,
+    "title": "crema dental nanohydroaptatite",
+    "cost": 15500
+   }
+  ]
+ },
+ {
+  "cluster_id": 533581,
+  "set": "hoja-H535",
+  "hero_position": null,
+  "canonical_title": "depiladora doble cabezal",
+  "category": "Belleza",
+  "rep_product_id": 1949078,
+  "members": [
+   {
+    "product_id": 1949078,
+    "identity": 661127,
+    "title": "Depiladora Doble Cabezal",
+    "cost": 23000
+   }
+  ]
+ },
+ {
+  "cluster_id": 545487,
+  "set": "hoja-H535",
+  "hero_position": null,
+  "canonical_title": "medias termicas dropi cup",
+  "category": "Ropa Deportiva",
+  "rep_product_id": 2050496,
+  "members": [
+   {
+    "product_id": 2050496,
+    "identity": 49589,
+    "title": "MEDIAS TERMICAS Dropi cup",
+    "cost": 22000
+   }
+  ]
+ },
+ {
+  "cluster_id": 545736,
+  "set": "hoja-H535",
+  "hero_position": null,
+  "canonical_title": "shampoo en barra x2 + 1 aceite rosemary",
+  "category": "Belleza",
+  "rep_product_id": 2053992,
+  "members": [
+   {
+    "product_id": 2053992,
+    "identity": 839,
+    "title": "SHAMPOO EN BARRA X2 + 1 ACEITE ROSEMARY",
+    "cost": 20000
+   }
+  ]
+ },
+ {
+  "cluster_id": 549110,
+  "set": "hoja-H535",
+  "hero_position": null,
+  "canonical_title": "vitarox entrenador 5-en-1",
+  "category": "Salud",
+  "rep_product_id": 2090543,
+  "members": [
+   {
+    "product_id": 2090543,
+    "identity": 99206,
+    "title": "Vitarox Entrenador 5-en-1",
+    "cost": 39677
+   }
+  ]
+ },
+ {
+  "cluster_id": 555014,
+  "set": "hoja-H535",
+  "hero_position": null,
+  "canonical_title": "chao canas home natural",
+  "category": "Belleza",
+  "rep_product_id": 2130096,
+  "members": [
+   {
+    "product_id": 2130096,
+    "identity": 545443,
+    "title": "CHAO CANAS  HOME NATURAL",
+    "cost": 20000
+   }
+  ]
+ },
+ {
+  "cluster_id": 556351,
+  "set": "hoja-H535",
+  "hero_position": null,
+  "canonical_title": "crevip relieve sciatica",
+  "category": "Bienestar",
+  "rep_product_id": 2138129,
+  "members": [
+   {
+    "product_id": 2138129,
+    "identity": 844431,
+    "title": "CREVIP RELIEVE SCIATICA",
+    "cost": 25000
+   }
+  ]
+ }
+]
