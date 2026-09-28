@@ -162,5 +162,7 @@ def test_persist_api_and_tester_show_the_basis(build):
     row = te.TesterRow(1, 1, "t", None, None, None, None, None, None, 1, 1, 0.99, "VERIFIED", "SIMPLE", 0, 1, 1,
                        True, [], 1, 1, 1, None, verification_basis="claude", n_pairs_claude=3)
     assert row.verification_text == "VERIFIED (claude)"
-    assert row.as_csv()["base_verificacion"] == "claude" and row.as_csv()["pares_claude"] == 3
-    assert te.CSV_COLUMNS.index("base_verificacion") == te.CSV_COLUMNS.index("verificacion") + 1
+    assert row.as_csv()["base_revision"] == "claude" and row.as_csv()["pares_claude"] == 3
+    # D-464: the tester reads «revisado (claude)», never «verificado»
+    assert row.review_text == "revisado (claude)" and row.as_csv()["revision_parecidos"] == "revisado"
+    assert te.CSV_COLUMNS.index("base_revision") == te.CSV_COLUMNS.index("revision_parecidos") + 1

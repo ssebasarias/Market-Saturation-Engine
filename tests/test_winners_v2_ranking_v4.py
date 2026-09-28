@@ -279,3 +279,65 @@ def test_explorer_only_with_the_v4_gate(build):  # noqa: F811
     a = w[build["A"].cluster_id]
     assert a.gate_passed is True and a.value_score == pytest.approx(
         3 / 10 + a.explorer_breakdown["order"]["established"] / 100 + 0.5 / 1e4)
+
+
+# ── tester export (D-474, D-464 / D-467) ──────────────────────────────────────
+def test_tester_price_position_from_the_persisted_breakdown():
+    from saturation_engine.services.winners_v2 import tester_export as te
+
+    known = {"order": {"value": "price_position", "price_position": 0.12, "n_peers": 34, "peer_cost_median": 72000.0,
+                       "position_note": None}, "gate": {"values": {}}}
+    p = te.price_position_of(known)
+    assert (p.position, p.n_peers, p.peer_median, p.note) == (0.12, 34, 72000.0, None)
+    assert te.price_position_text(p) == "el 12 % de 34 parecidos cuesta menos · mediana 72,000"
+    few = te.price_position_of({"order": {"value": "price_position", "price_position": None, "n_peers": 2,
+                                          "peer_cost_median": 9000.0, "position_note": "pocos parecidos"}})
+    assert few.position is None and te.price_position_text(few) == "sin posición (pocos parecidos; 2 parecidos)"
+    # ranking-v3 and older never looked at peers: no position (the export shows «—»)
+    assert te.price_position_of({"order": {"value": "margin"}, "gate": {"values": {"suggested_price": 1.0}}}) is None
+    assert te.price_position_of(None) is None and te.price_position_text(None) == "—"
+    # the gate values of v4 are the fallback when the order is not the v4 one
+    fb = te.price_position_of({"order": {}, "gate": {"values": {"n_peers": 7, "peer_cost_median": 50000.0}}})
+    assert fb.position is None and fb.n_peers == 7 and fb.note == "no comparable"
+    assert te.REVIEW_TEXT["VERIFIED"] == "revisado" and "verific" not in " ".join(te.REVIEW_TEXT.values())
+
+
+def test_tester_export_with_ranking_v4_shows_cost_position_and_observed_suppliers(build, tmp_path):  # noqa: F811
+    import csv
+    import importlib.util
+    import sys
+    from pathlib import Path
+
+    for pid, sale in ((301, 50000), (302, 60000), (303, 70000), (304, 80000), (305, 90000)):
+        Supplier.objects.create(supplier_id=pid, plan_name="SUPPLIER PREMIUM")
+        _product(pid, pid, f"Lámpara escritorio {pid}", sale, sale)
+        _pair(103, pid)
+    _score(ranking="ranking-v4")
+    spec = importlib.util.spec_from_file_location(
+        "export_winners_for_tester", Path(__file__).resolve().parents[1] / "scripts" / "export_winners_for_tester.py")
+    mod = importlib.util.module_from_spec(spec)
+    sys.modules["export_winners_for_tester"] = mod
+    spec.loader.exec_module(mod)
+    out = tmp_path / "tester"
+    assert mod.main(["--build", BUILD, "--top", "10", "--deliverable-only", "--out", str(out)]) == 0
+    md = (out / "ganadores.md").read_text(encoding="utf-8")
+    header = next(x for x in md.splitlines() if x.startswith("| nº |"))
+    assert "costo · posición de precio" in header and "sugerido del proveedor, no verificado" in header
+    assert "prov. observados (cuentas)" in header and "revisión de parecidos" in header
+    # D-464: the supplier count is never called verified (only the suggested price is «no verificado»)
+    import re
+    assert "VERIFIED" not in md, [x for x in md.splitlines() if "VERIFIED" in x]
+    assert "verificación" not in header and not re.search(r"(?<!no )(?<!no están )verificad[oa]s?\b", md)
+    assert "el 0 % de 5 parecidos cuesta menos · mediana 70,000" in md      # C: the cheapest of its type
+    rows = {r["cluster_id"]: r for r in csv.DictReader((out / "ganadores.csv").read_text(
+        encoding="utf-8-sig").splitlines())}
+    c = rows[str(build["C"].cluster_id)]
+    assert (c["costo"], c["posicion_precio"], c["parecidos"], c["costo_mediana_parecidos"]) == (
+        "40000", "0.000", "5", "70000")
+    assert c["sugerido_no_verificado"] == "42000" and c["ranking"] == "ranking-v4"
+    assert c["revision_parecidos"] in set(__import__(
+        "saturation_engine.services.winners_v2.tester_export", fromlist=["REVIEW_TEXT"]).REVIEW_TEXT.values())
+    a = rows[str(build["A"].cluster_id)]
+    assert a["posicion_precio"] == "" and a["parecidos"] == "0"             # A has no peers: no position
+    sheet = (out / "hoja-de-etiquetado.md").read_text(encoding="utf-8")
+    assert "no están verificados" in sheet and "Proveedores observados" in sheet
