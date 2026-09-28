@@ -166,3 +166,86 @@ def test_grouping_v2_keeps_v1_rules():
             assert si.GROUPING_V2[k] == v
     assert si.needs_catalog(si.GROUPING_V2) and not si.needs_catalog(si.GROUPING_V1)
     assert si.DEFAULT_IDENTITY_VERSION == "sg-v1"
+
+
+# --------------------------------------------------------------------------- D-434 (D-451): migración de diciembre de 2023
+@pytest.mark.parametrize("pid,ts,expected", [
+    (310178, 1701883085, True),  # 2023-12-06 12:18 Bogotá, product rewritten by the migration
+    (78055, 1703021684, True),  # 2023-12-19
+    (520000, 1701883085, False),  # a product created after the migration: its hour is real
+    (404_010, 1701883085, True), (404_011, 1701883085, False),
+    (310178, 1702000000, True),  # 2023-12-08 01:46 UTC = 2023-12-07 20:46 Bogotá: a migration day
+    (310178, 1702598400, False),  # 2023-12-14: not a migration day
+    (310178, None, False),
+])
+def test_migration_time(pid, ts, expected):
+    assert si.migration_time(pid, ts) is expected
+
+
+def test_migration_time_uses_bogota_days():
+    # 2023-12-08 04:00 UTC is still the 7th (23:00) in Bogotá: migration day
+    assert si.migration_time(1, 1702008000) is True
+    # 2023-12-13 04:00 UTC = the 12th, 23:00 in Bogotá; 2023-12-13 06:00 UTC = the 13th, 01:00: not a migration day
+    assert si.migration_time(1, 1702440000) is True and si.migration_time(1, 1702447200) is False
+
+
+def _real(pa, pb, sa, sb, ta, tb, price=(10.0, 10.0), title=("x", "x"), photo=True, file=None):
+    return si.ProductPair(pa, pb, sa, sb, photo, file, ta, tb, price[0], price[1], title[0], title[1])
+
+
+#: co-uploads of mse_dev (2026-09-27 23:55): 65024/65102 are migration hours with product_id 1,263–1,371 apart
+#: (DIFFERENT for the agente-cuentas, H-470); 15048/22728 and 19953/30954 are migration hours too, but with contiguous
+#: IDs (SAME); 24933/32477 keeps 1 contiguous co-upload of 3; 24933/29544 keeps 3 of 4 (plus one outside the migration)
+MIGRATION_PAIRS = [
+    _real(310178, 311441, 65024, 65102, 1701883085, 1701882952, (89900.0, 89900.0),
+          ("DIESEL CAPSULA ROJA", "cedrat boise-mancera")),
+    _real(310204, 311575, 65024, 65102, 1701883082, 1701882941),
+    _real(310211, 311580, 65024, 65102, 1701883080, 1701882941),
+    _real(257275, 257266, 15048, 22728, 1701899337, 1701899337),
+    _real(257309, 257321, 15048, 22728, 1701899337, 1701899337, photo=False, file="1701899337photo1683808307.jpeg"),
+    _real(361626, 361617, 15048, 22728, 1701875718, 1701875722),
+    _real(189946, 189950, 19953, 30954, 1702304087, 1702304086),
+    _real(260167, 260168, 19953, 30954, 1701899116, 1701899116),
+    _real(283707, 283700, 19953, 30954, 1701894965, 1701894967),
+    _real(157951, 156974, 24933, 32477, 1702308513, 1702308582),
+    _real(203699, 203809, 24933, 32477, 1702303233, 1702303225),
+    _real(227963, 227953, 24933, 32477, 1701984409, 1701984412),
+    _real(131126, 136572, 24933, 29544, 1702345221, 1702344774),
+    _real(138349, 138356, 24933, 29544, 1702322463, 1702322462),
+    _real(139473, 139472, 24933, 29544, 1702322356, 1702322356),
+    _real(227963, 227960, 24933, 29544, 1701984409, 1701984410),
+    _real(627149, 627141, 24933, 29544, 1706734939, 1706734527),  # 2024-01-31: outside the migration
+]
+
+
+def test_catalog_evidence_ignores_migration_co_uploads_unless_ids_are_contiguous():
+    before = si.catalog_evidence(MIGRATION_PAIRS)  # without the rule (the sg-v2 of 2026-09-27)
+    after = si.catalog_evidence(MIGRATION_PAIRS, migration_max_id_gap=20)
+    assert {k: v.n_co_upload for k, v in before.items()} == {
+        (65024, 65102): 3, (15048, 22728): 3, (19953, 30954): 3, (24933, 32477): 3, (24933, 29544): 5}
+    assert {k: v.n_co_upload for k, v in after.items()} == {
+        (65024, 65102): 0, (15048, 22728): 3, (19953, 30954): 3, (24933, 32477): 1, (24933, 29544): 4}
+    # shared photos and identical listings do not change
+    assert all(before[k].n_shared_photo == after[k].n_shared_photo for k in before)
+    assert all(before[k].n_same_listing == after[k].n_same_listing for k in before)
+    # outside the migration nothing changes, whatever the ID gap
+    far = [_real(900000 + i, 1900000 + i, 1, 2, 1750000000 + i, 1750000030 + i) for i in range(0, 3000, 1000)]
+    assert si.catalog_evidence(far, migration_max_id_gap=20)[(1, 2)].n_co_upload == 3
+
+
+def test_sg_v2_drops_the_migration_link_and_keeps_contiguous_ones():
+    recs = [rec(i) for i in (65024, 65102, 15048, 22728, 19953, 30954, 24933, 29544, 32477)]
+    cfg = si.GROUPINGS["sg-v2"]
+    assert cfg["migration_max_id_gap"] == 20
+    cat = si.catalog_evidence(MIGRATION_PAIRS, cfg["co_upload_window_s"], cfg["min_title_similarity"],
+                              migration_max_id_gap=cfg["migration_max_id_gap"])
+    g = si.group_suppliers(recs, cfg, cat)
+    grp = g.group_of
+    assert grp[65102] == 65102 and grp[65024] == 65024  # the DIFFERENT pair of H-470 is gone
+    assert grp[22728] == 15048 and grp[30954] == 19953  # legitimate co-uploads with contiguous IDs stay
+    links = {(a, b) for a, b, k, _ in g.links if k == si.LINK_CO_UPLOAD}
+    assert (24933, 32477) not in links and (24933, 29544) in links
+    assert grp[29544] == 24933  # the group of 24933 is not split
+    # the sg-v2 of 2026-09-27 (no migration rule) linked 65024/65102
+    old = si.group_suppliers(recs, cfg, si.catalog_evidence(MIGRATION_PAIRS))
+    assert old.group_of[65102] == 65024
