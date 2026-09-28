@@ -2,6 +2,7 @@
 
 from django.urls import path
 
+from .catalog import CatalogTypesV2View
 from .clusters import ClusterV2DetailView, FamiliesV2View
 from .overview import BuildsV2View, OverviewV2View
 from .review import ReviewPairsView, ReviewStatsView
@@ -13,6 +14,7 @@ urlpatterns = [
     path("winners/", WinnersV2View.as_view(), name="v2-winners"),
     path("clusters/<int:cluster_id>/", ClusterV2DetailView.as_view(), name="v2-cluster-detail"),
     path("families/", FamiliesV2View.as_view(), name="v2-families"),
+    path("catalog/", CatalogTypesV2View.as_view(), name="v2-catalog"),
     path("review/pairs/", ReviewPairsView.as_view(), name="v2-review-pairs"),
     path("review/stats/", ReviewStatsView.as_view(), name="v2-review-stats"),
 ]

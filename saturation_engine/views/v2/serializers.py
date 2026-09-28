@@ -72,6 +72,42 @@ class ExplorerSerializer(serializers.Serializer):
     image = serializers.CharField(allow_null=True)
 
 
+class TypeExampleSerializer(serializers.Serializer):
+    product_id = serializers.IntegerField()
+    title = serializers.CharField(allow_null=True, allow_blank=True)
+    sim = serializers.FloatField(allow_null=True)
+
+
+class TypeGroupSerializer(serializers.Serializer):
+    """Type group of a winner (D-473): see ``builders._type_group``."""
+
+    id = serializers.IntegerField()
+    noun = serializers.CharField(allow_null=True)
+    label = serializers.CharField(allow_null=True, allow_blank=True)  # title of the group's most central cluster
+    medoid_cluster_id = serializers.IntegerField(allow_null=True)
+    models = serializers.IntegerField()  # PRODUCT clusters of the group in the build
+    identities = serializers.IntegerField()
+    mpi = serializers.FloatField(allow_null=True)  # models per supplier identity
+    kind = serializers.CharField(allow_null=True)  # catalog / hero
+    in_list = serializers.IntegerField(allow_null=True)  # rows of the group in the list (?group_catalog=1)
+
+
+class TypeCompetitionSerializer(serializers.Serializer):
+    """Competencia del tipo ``tipo-v1`` of a winner (D-505): see ``builders.winner_type``."""
+
+    version = serializers.CharField()
+    suppliers = serializers.IntegerField()  # identities selling the same type (own included)
+    listings = serializers.IntegerField()
+    level = serializers.CharField(allow_null=True)  # low / mid / high
+    noun = serializers.CharField(allow_null=True)  # head noun of the type ("reloj")
+    noun_suppliers = serializers.IntegerField(allow_null=True)  # identities of the whole noun
+    own_identities = serializers.IntegerField(allow_null=True)
+    nearest_other_sim = serializers.FloatField(allow_null=True)
+    examples = TypeExampleSerializer(many=True)
+    kind = serializers.CharField(allow_null=True, required=False)  # catalog / hero (D-473)
+    group = TypeGroupSerializer(allow_null=True, required=False)
+
+
 class WinnerMiniSerializer(serializers.Serializer):
     winner_id = serializers.IntegerField()
     verification_status = serializers.CharField()
@@ -95,6 +131,7 @@ class WinnerDetailSerializer(WinnerMiniSerializer):
     # ranking-v2: {version, is_deliverable, winner_score_v2, rank_v2, breakdown (gate + order)}; None if not ranked
     ranking = serializers.DictField(allow_null=True, required=False)
     explorer = ExplorerSerializer(allow_null=True, required=False)
+    type_competition = TypeCompetitionSerializer(allow_null=True, required=False)  # tipo-v1 (D-505)
     verification_log = serializers.ListField(child=serializers.JSONField())
     build_version = serializers.CharField()
 
@@ -166,6 +203,8 @@ class WinnerCardSerializer(serializers.Serializer):
     build_version = serializers.CharField()
     # saturation explorer sat-v1 (D-420); None when the build was not scored with it
     explorer = ExplorerSerializer(allow_null=True, required=False)
+    # competencia del tipo tipo-v1 (D-505); None when the build was not measured
+    type_competition = TypeCompetitionSerializer(allow_null=True, required=False)
     # D-395: «sugerido > 5 × el costo: verifique el precio de mercado» (None = no gate values for this row)
     markup_warning = serializers.BooleanField(allow_null=True, required=False)
 

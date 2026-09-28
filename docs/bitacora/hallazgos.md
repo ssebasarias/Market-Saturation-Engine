@@ -2490,3 +2490,28 @@ Tamaño máximo de clúster según el método (T12):
 - `views/v2/evidence.outside_candidates` devolvía `strength` = max(visual, visual máx., MiniLM, bge) y el panel lo mostraba como porcentaje suelto. Clúster 473323 (`cv2.7`): 2013187 título 0.925 / foto 0.682, REJECT `HUMAN_DIFFERENT`, `p_same` 0.00055; 577121 título 0.907 / foto 0.548, `LOW_SIGNAL`.
 - Arreglado en `c1d9174` (D-513): «parecido de título 93 % · foto 68 %», nota de que no es probabilidad, «prob. mismo producto (ps2) < 1 %» aparte y la decisión del build.
 - Evidencia: [§6](../evidencia/2026-09-28-sobreparticion.md).
+
+<!-- agente-competencia-tipo: H-525 … H-529 (D-472 (c), D-473, D-515). Evidencia: docs/evidencia/2026-09-28-competencia-tipo.md -->
+
+## H-525 · 2026-09-28 · [Tipo] La familia `family-v1` no sirve como «tipo de producto»: cubre el 60 % de los clústeres, es de 2 clústeres en la mediana y la del reloj Kairos tiene 1 proveedor
+- `cv2.7`: 69,389 de 116,310 PRODUCT (59.7 %) tienen familia; 24,856 familias con p50 / p90 / p99 = 2 / 5 / 11 clústeres; en los entregables de la vista 1, 7,183 de 15,730 (46 %) tienen familia y sus proveedores tienen p50 1–2, p90 3–7. La familia de «reloj kairos dama pulso en acero» (#473323) es «reloj de pulso en acero» con 1 proveedor y 2 listados. La familia une representantes a bge ≥ 0.80 (D-065): mide casi-el-mismo-producto, no el tipo. `product_concepts` cubre ≈ 9 % del catálogo (18,974 filas).
+- Evidencia: [evidencia](../evidencia/2026-09-28-competencia-tipo.md) §2.
+
+## H-526 · 2026-09-28 · [Tipo] `tipo-v1` en `cv2.7`: la mitad de los entregables tiene ≤ 10 proveedores del tipo y el 20 % más típico > 40; los relojes y bolsos del dueño salen «alta»
+- `score_type_competition --build cv2.7` (61,297 clústeres de las vistas con vector; 488 s con escritura, pico 992 MB con `OPENBLAS_NUM_THREADS=4`). Entregables de «hasta 4» (28,510): identidades del tipo p50 10, p80 40, p90 74, p99 233. Niveles: baja ≤ 10, media 11–40, alta > 40; en «hasta 2» con ganancia ≥ 20,000 (18,194): baja 8,944 (49 %), media 4,852 (27 %), alta 3,296 (18 %), sin determinar 1,102.
+- Los 12 del dueño: Kairos 49, Reward 153, dispensador «Dropi Cup» 65, bolso niños 206, bolso dama 116, combo reloj + perfume 146 → alta; K5 + linterna 35, sábana bambú 32, shilajit 22 → media; camilla de masaje 6, gabán 1 → baja; «smarth g force» 2 (error: sustantivo «force»).
+- Evidencia: [evidencia](../evidencia/2026-09-28-competencia-tipo.md) §5 y `competencia-tipo/informe-cv2.7.md`.
+
+## H-527 · 2026-09-28 · [Tipo] Para «el mismo tipo» la bola de embeddings sola no sirve (la mandan las palabras de ruido) y la foto no separa; el sustantivo principal + coseno bge ≥ 0.62 acierta en el 81 % de los vecinos
+- 28,510 entregables de `cv2.7`, vecinos a coseno bge ≥ 0.62 con coseno de foto SigLIP (4.85 M pares). Bola bge sola: «dispensador papel dropi cup» ≈ «Mug Prensa Coffee Dropi Cup» (0.81) y «TENSIOMETRO DROPI CUP» (0.76), mientras un reloj de dama cualquiera está a 0.62–0.70 del Kairos; con foto ≥ 0.75 casi todo queda en 1 proveedor (dos relojes distintos: 0.5–0.7). El sustantivo principal da la intuición del dueño (393 identidades venden algún reloj, 329 algún bolso, 54 shilajit, 11 camillas) y el coseno ≥ 0.62 dentro del sustantivo separa sentidos (consola de carro / de videojuegos).
+- Revisión a mano (Claude) de 30 tipos al azar: 122 de 151 vecinos del mismo tipo (81 %); agrupación con sentido 19 sí, 2 parcial, 9 no (sustantivo de marca o en inglés 5, sustantivo ambiguo 4, sin sustantivo 1).
+- Evidencia: [evidencia](../evidencia/2026-09-28-competencia-tipo.md) §3–§4.
+
+## H-528 · 2026-09-28 · [Tipo] El 9 % de los clústeres de las vistas no tiene sustantivo principal; su conteo saldría «bajo» sea cual sea el tipo
+- 5,495 de 61,297 (9.0 %); 1,491 de los 28,510 entregables de «hasta 4». Muestra de 25: «9pm inspiración 50ml dama», «parodontax encías», «skateboarding footwear», «homepod mini», «mosquitera adhesiva»…: la mitad son tipos comunes con título de marca. Sin sustantivo solo cuentan títulos casi idénticos (≥ 0.80), así que el nivel queda «sin determinar» (NULL) en vez de «baja».
+- Evidencia: [evidencia](../evidencia/2026-09-28-competencia-tipo.md) §5.
+
+## H-529 · 2026-09-28 · [Tipo] Grupos de tipo «de catálogo» / «héroe»: con el corte 0.60 y la regla ≥ 10 modelos, ≥ 1.6 modelos por proveedor y ≥ 6 proveedores o ≥ 30 modelos, un tercio de los entregables de «hasta 2» con ganancia son modelos de tipos de catálogo (6,030 de 18,194, en 669 grupos) y quedan 12,164 héroe
+- Grupo de tipo = mismo sustantivo + enlace promedio de los centroides de título, corte 0.60 (0.55 junta peluche de juguete y peluche que respira; 0.65 parte los relojes de pulso por marca). `cv2.7`: 116,297 modelos → 23,080 grupos; 798 de catálogo con la regla final (≥ 10 modelos, ≥ 1.6 modelos por proveedor y ≥ 6 proveedores o ≥ 30 modelos: una tienda de un proveedor con 190 sliders o 42 relojes Joefox es catálogo; Chao Canas, 10 modelos de 5 proveedores, es héroe).
+- Validación: 30 grupos al azar revisados a mano (Claude) 25/30; ejemplos del dueño 17/18 (sus típicos Kairos, Reward, K5, combo reloj + perfume, bolsos, sábana → catálogo; sus héroe Chao Canas, cojín de coxis, pasta dental de nanohidroxiapatita, medias térmicas, Splash Density, Crevip, shampoo en barra de romero, camilla, y los virales brasier e irrigador → héroe; la depiladora doble cabezal sale de catálogo ✗). Sin el mínimo de proveedores: 40/48.
+- Evidencia: [evidencia](../evidencia/2026-09-28-competencia-tipo.md) §6–§7.
