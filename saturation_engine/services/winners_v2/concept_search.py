@@ -36,12 +36,12 @@ from __future__ import annotations
 import re
 import unicodedata
 from collections import Counter, defaultdict
-from collections.abc import Iterable, Mapping, Sequence
+from collections.abc import Callable, Iterable, Mapping, Sequence
 from dataclasses import dataclass, field
 
 import numpy as np
 
-CONCEPT_VERSION = "concepto-v1"
+CONCEPT_VERSION = "concepto-v1.1"  # v1.1 (agente-marca): «bolsa» ≠ «bolso», vetos de sinónimos, guarda de uso
 
 #: Levels by the identities selling the concept (D-537 ``conc``: ≤ 3 → 1; 4–6 → 0.6; 7–12 → 0.3; > 12 → 0).
 LEVEL_LOW, LEVEL_MID, LEVEL_HIGH, LEVEL_SATURATED = "low", "mid", "high", "saturated"
@@ -98,9 +98,17 @@ def skeleton(word: str) -> str:
     return re.sub(r"(.)\1+", r"\1", w)
 
 
+#: Words whose masculine and feminine name different products: the gender vowel is kept so that they do not merge
+#: with a synonym group of the other gender (agente-marca, 28 sep): «bolsa» de agua caliente, térmica o de gel is
+#: not a «bolso» (the cartera/bolso group counted handbags for a colic hot-water bag, 1941117); «medio» (half, size)
+#: is not «medias» (socks).
+KEEP_GENDER = frozenset({"bolsa", "medio"})
+
+
 def stem(word: str) -> str:
     """Skeleton without plural and gender endings: «térmicas» / «térmico» → «termic», «reafirmantes» → «reafirmant»,
-    «medias» → «medi». Numbers and words of ≤ 3 letters are kept as they are. Pure."""
+    «medias» → «medi». Numbers and words of ≤ 3 letters are kept as they are; the words of :data:`KEEP_GENDER` keep
+    their gender vowel («bolsas» → «bolsa», «bolso» → «bols»). Pure."""
     w = skeleton(word)
     if len(w) <= 3 or w.isdigit():
         return w
@@ -108,9 +116,14 @@ def stem(word: str) -> str:
         w = w[:-2]
     elif w.endswith("s"):
         w = w[:-1]
+    if w in _KEEP_GENDER_SK:
+        return w
     if len(w) >= 5 and w[-1] in "aeiou":
         w = w[:-1]
     return w
+
+
+_KEEP_GENDER_SK = frozenset(skeleton(w) for w in KEEP_GENDER)
 
 
 #: Adjective prefixes glued to a word («nanohidroxiapatita», «minicargador»): the rest is the searchable word.
@@ -506,9 +519,37 @@ for _g in SYNONYM_GROUPS:
         SYNONYMS.setdefault(_a, _alts)
 
 
-def synonym_group(alt: Alt) -> tuple[Alt, ...]:
-    """The synonym alternatives of a term (itself first when it has none)."""
+def synonym_group(alt: Alt, context: Iterable[str] | None = None) -> tuple[Alt, ...]:
+    """The synonym alternatives of a term (itself first when it has none). With ``context`` (the stems of the cluster's
+    title), a term whose :data:`SYNONYM_VETO` word is in the title keeps no synonyms: «reloj de pared» is not a
+    «watch», «suero oral» is not a «serum»."""
+    if context is not None:
+        veto = _VETO.get(alt)
+        if veto and veto & set(context):
+            return (alt,)
     return SYNONYMS.get(alt, (alt,))
+
+
+#: Context words that make a synonym group wrong for a term (agente-marca, 28 sep; same risk as «bolsa» ↔ «bolso»):
+#: the term names another product when the title also has one of them. Keys are display words of
+#: :data:`SYNONYM_GROUPS`.
+SYNONYM_VETO: dict[str, str] = {
+    "reloj": "pared despertador arena cocina",
+    "suero": "oral rehidratante fisiologico hidratacion",
+    "bocina": "carro moto bicicleta auto pito",
+    "franela": "limpieza microfibra pano trapo",
+    "tablero": "ajedrez damas parques electrico carro auto moto",
+    "tableta": "chocolate pastillas capsulas efervescentes vitamina suplemento",
+    "lentes": "contacto camara celular macro lupa",
+    "fragancia": "carro auto ambiente ambientador difusor hogar vela velas",
+    "saco": "boxeo box dormir arena basura yute fique papel regalo lona estopa",
+    "gomas": "pelo cabello borrar elasticas elasticos",
+    "tenis": "mesa raqueta raquetas pelota pelotas padel",
+    "banano": "fruta platano deshidratado",
+}
+_VETO: dict[Alt, frozenset] = {}
+for _w, _v in SYNONYM_VETO.items():
+    _VETO[_alt(_w)] = frozenset(stem(x) for x in _v.split())
 
 #: Display text of each synonym alternative (the phrase as written in :data:`SYNONYM_GROUPS`).
 ALT_LABEL: dict[Alt, str] = {}
@@ -555,6 +596,71 @@ def content_words(text: str) -> list[str]:
         if w not in out:
             out.append(w)
     return out
+
+
+# ── use of the product («para cólicos») and the «uso distinto» guard ─────────
+#: Conditions, body parts and targets that say what a product is **for** (agente-marca, 28 sep; the owner's case of the
+#: thermal plush for colics against toy plushies): a listing of the same concept or brand without them sells another
+#: use. Folded.
+USE_WORDS = frozenset("""
+colicos colico colic gases dolor dolores migrana jaqueca espalda cuello lumbar cervical rodilla rodillas tobillo
+tobillos juanetes varices hinchadas hinchados hinchazon circulacion ronquidos ronquido apnea insomnio ansiedad estres
+postura embarazo embarazada embarazadas lactancia caspa canas calvicie alopecia acne manchas ojeras arrugas celulitis
+estrias hongos verrugas cicatrices quemaduras picaduras mosquitos zancudos cucarachas ratones ratas hormigas pulgas
+garrapatas piojos diabetes colesterol higado prostata menopausia menstruacion menstrual estrenimiento digestion
+reflujo gastritis hemorroides incontinencia sudoracion mareo nauseas tos gripa congestion sinusitis alergia asma
+artritis artrosis fibromialgia ciatica tendinitis esguince escoliosis diastasis flacidez papada sobrepeso obesidad
+acuario pecera mascota mascotas perro perros gato gatos
+""".split())
+#: Words after «para» / «contra» that end the use phrase (who it is for, not what it is for: «para mujer»).
+_USE_SKIP = frozenset("el la los las de del su sus tu".split())
+
+
+def use_words(title: str | None, max_after: int = 2) -> list[str]:
+    """What the product is for, as folded words: up to ``max_after`` content words after «para» / «contra» («faja
+    para piernas hinchadas» → piernas, hinchadas), and a word of :data:`USE_WORDS` or an «anti…» word with the word
+    after it («bolsa térmica de cólicos peluche» → colicos, peluche; «shampoo anticaspa» → anticaspa). Stops at noise,
+    audience and numbers («para mujer», «para 2»). Pure."""
+    ws = words(title)
+    out: list[str] = []
+    used: set[int] = set()
+
+    def phrase(start: int, limit: int) -> None:
+        k = 0
+        for j in range(start, len(ws)):
+            x = ws[j]
+            if x in _USE_SKIP:
+                continue
+            if x in NOISE_WORDS or x in STOPWORDS or len(x) < 3 or any(ch.isdigit() for ch in x):
+                break
+            out.append(x)
+            used.add(j)
+            k += 1
+            if k >= limit:
+                break
+
+    for i, w in enumerate(ws):
+        if i in used:
+            continue
+        if w in ("para", "contra"):
+            phrase(i + 1, max_after)
+        elif w in USE_WORDS or (w.startswith("anti") and len(w) > 6):
+            # the use and the word right after it («bolsa térmica de cólicos peluche» → colicos, peluche), like the
+            # phrase after «para»
+            phrase(i, max_after)
+    return list(dict.fromkeys(out))
+
+
+def use_coverage(use: Sequence[str], exclude_stems: Iterable[str], rows: Iterable[int],
+                 row_stems: Callable[[int], Iterable[str]]) -> tuple[list[str], list[int]]:
+    """The use words not already required by the search (``exclude_stems``) and the rows whose title has every one of
+    them (by :func:`stem`). With no such word, every row. Pure."""
+    excl = set(exclude_stems)
+    need = [u for u in use if stem(u) not in excl]
+    if not need:
+        return [], list(rows)
+    want = {stem(u) for u in need}
+    return need, [r for r in rows if want <= set(row_stems(r))]
 
 
 # ── concept derivation (rules) ───────────────────────────────────────────────
@@ -679,7 +785,10 @@ def derive_concept(titles: Sequence[str], idx: SearchIndex, cfg: Mapping = CONCE
         name = [s for s in stems if s not in GENERIC_HEADS][:2] or stems[:1]
         return Concept(kind="name", groups=[[((s,),) for s in name]], queries=[" ".join(surface[s] for s in name)],
                        notes=notes)
-    noun_g = synonym_group(noun)
+    context = {stem(w) for w in words(titles[0] if titles else seg)} | set(stems)
+    noun_g = synonym_group(noun, context)
+    if len(noun_g) == 1 and noun in SYNONYMS and len(SYNONYMS[noun]) > 1:
+        notes["synonym_veto"] = True
     noun_rows = idx.rows_group(noun_g)
     n_noun = idx.n_identities(noun_rows)
     noun_label = _label(noun, surface)
@@ -1009,6 +1118,46 @@ def load_vectors(idx: SearchIndex, chunk: int = 8192) -> TitleVectors:
     return TitleVectors(mat=mat, ok=ok)
 
 
+_LEXICON = None
+
+
+def _ordinary(w: str) -> bool:
+    """A use word must be an ordinary word (Spanish, or a word of use): «henna para cejas Perfect» keeps «cejas», not
+    the brand-ish «perfect». Uses the ``marca-v1`` lexicon (loaded once)."""
+    global _LEXICON
+    from . import brand_search as bs
+
+    if _LEXICON is None:
+        try:
+            _LEXICON = bs.Lexicon.load()
+        except OSError:  # pragma: no cover - lexicon file missing: keep every word
+            _LEXICON = bs.Lexicon()
+    return bs.is_use_word(w, _LEXICON)
+
+
+def use_guard(titles: Sequence[str], concept: Concept, cnt: ConceptCount, own: Sequence[int], idx: SearchIndex,
+              cfg: Mapping = CONCEPT_V1) -> dict:
+    """The «concepto concurrido, uso distinto» guard (agente-marca, 28 sep): the use words of the cluster's first title
+    that has any (canonical, representative, then the members': :func:`use_words`) that the concept's search does not already require, the identities whose counted listings also
+    carry them (own included) and ``use_mismatch`` = the concept counts more than ``low_max`` identities but only
+    ``low_max`` or fewer sell it for this use. The API then neither buries the cluster by its concept nor lets the
+    concept move its level. Pure (over the index)."""
+    use: list[str] = []
+    for t in titles:  # canonical and representative titles first, then the members' (the same product)
+        use = [u for u in use_words(t) if _ordinary(u)]
+        if use:
+            break
+    own_set = {int(r) for r in own}
+    others = [int(r) for r in cnt.rows if int(r) not in own_set]
+    need, rows = use_coverage(use, concept.stems(), others, idx.listing_stems)
+    if not need:
+        return {"use_words": use, "use_needed": [], "use_suppliers": cnt.suppliers, "use_mismatch": False}
+    sup = idx.n_identities(np.asarray(sorted(own_set | set(rows)), dtype=np.int32))
+    low = int(cfg["low_max"])
+    return {"use_words": use, "use_needed": need, "use_suppliers": sup,
+            "use_mismatch": bool(cnt.suppliers > low and sup <= low)}
+
+
 @dataclass
 class ConceptRun:
     build: str
@@ -1078,6 +1227,7 @@ def measure(build: str, cfg: Mapping = CONCEPT_V1, *, clusters: Sequence[int], i
         concept = concept_from_terms(terms, idx, titles, cfg) if terms else derive_concept(titles, idx, cfg)
         cnt = count_concept(concept, idx, own, vectors=vectors, tau_sem=tau_sem)
         own_idents = {int(idx.identities[r]) for r in own}
+        guard = use_guard(titles, concept, cnt, own, idx, cfg)
         cl = row_cluster[cnt.rows]
         bd = {
             "kind": concept.kind, "method": concept.method, "noun": concept.noun, "hook": concept.hook,
@@ -1089,6 +1239,7 @@ def measure(build: str, cfg: Mapping = CONCEPT_V1, *, clusters: Sequence[int], i
             "attrs": [{k: a.get(k) for k in ("stem", "use", "n_a", "n_na", "share", "lift")}
                       for a in concept.notes.get("attrs", [])][:6],
             "examples": _examples(idx, cnt.rows, own_idents, row_cluster),
+            **guard,
         }
         if concept.method == "llm":
             bd["llm"] = concept.notes.get("llm")
@@ -1170,7 +1321,8 @@ def summarize(run: ConceptRun, *, view_m: Mapping[int, int | None] | None = None
         return {"n": len(res), "levels": {k: lv.get(k, 0) for k in (*LEVELS, "unknown")}, "kinds": dict(kinds),
                 "suppliers": _pct([r["suppliers"] for r in res]),
                 "gt6": sum(1 for r in res if r["level"] and r["suppliers"] > 6),
-                "gt12": sum(1 for r in res if r["level"] and r["suppliers"] > 12)}
+                "gt12": sum(1 for r in res if r["level"] and r["suppliers"] > 12),
+                "use_mismatch": sum(1 for r in res if r["breakdown"].get("use_mismatch"))}
 
     out = {"info": run.info, "all": block(list(run.results))}
     if view_m:

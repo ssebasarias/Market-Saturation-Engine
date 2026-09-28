@@ -1,0 +1,1128 @@
+{
+ "summary": {
+  "build": "cv2.8",
+  "brand_measured": 92417,
+  "brand_with_name": 36445,
+  "brand_suppliers": {
+   "1": 14417,
+   "2": 5434,
+   "3-4": 4630,
+   "5-12": 6110,
+   ">12": 5854
+  },
+  "levels_before": {
+   "muy_baja": 30988,
+   "baja": 7059,
+   "media": 8639,
+   "alta": 45731,
+   "descartable": 50048
+  },
+  "levels_after": {
+   "muy_baja": 27964,
+   "baja": 5901,
+   "media": 9309,
+   "alta": 49243,
+   "descartable": 50048
+  },
+  "moves": {
+   "baja → alta": 703,
+   "baja → media": 455,
+   "media → alta": 1120,
+   "muy_baja → alta": 1689,
+   "muy_baja → media": 1335
+  },
+  "moves_total": 5302,
+  "protected_low_k": {
+   "tipo": 874,
+   "alguna": 943,
+   "uso": 69
+  },
+  "concept_guard": {
+   "uso_distinto": 3586,
+   "uso_distinto_k_le2_muy_baja_baja": 843
+  },
+  "distinct_phrases_raising": 1365
+ },
+ "top": [
+  {
+   "phrase": "lattafa",
+   "clusters": 93,
+   "examples": [
+    {
+     "suppliers": 12,
+     "title": "asad lattafa black days"
+    },
+    {
+     "suppliers": 6,
+     "title": "promo x2 dama lattafa"
+    },
+    {
+     "suppliers": 31,
+     "title": "teriaq lattafa"
+    }
+   ]
+  },
+  {
+   "phrase": "truly",
+   "clusters": 81,
+   "examples": [
+    {
+     "suppliers": 8,
+     "title": "cajita truly x 5 piezas"
+    },
+    {
+     "suppliers": 9,
+     "title": "uro + truly sof serve"
+    },
+    {
+     "suppliers": 14,
+     "title": "dúo pack de truly"
+    }
+   ]
+  },
+  {
+   "phrase": "joefox",
+   "clusters": 56,
+   "examples": [
+    {
+     "suppliers": 3,
+     "title": "3001-5 reloj joefox fechero metal hombre"
+    },
+    {
+     "suppliers": 3,
+     "title": "reloj goma joefox cybertruck"
+    },
+    {
+     "suppliers": 3,
+     "title": "reloj joefox digital silicona no"
+    }
+   ]
+  },
+  {
+   "phrase": "yara",
+   "clusters": 49,
+   "examples": [
+    {
+     "suppliers": 10,
+     "title": "yara + khamrahcofre + 1perfumero"
+    },
+    {
+     "suppliers": 10,
+     "title": "perfumes phantom + yara + thanunext"
+    },
+    {
+     "suppliers": 10,
+     "title": "yara + khamrahcofre"
+    }
+   ]
+  },
+  {
+   "phrase": "labubu",
+   "clusters": 48,
+   "examples": [
+    {
+     "suppliers": 9,
+     "title": "labubu grande bebe"
+    },
+    {
+     "suppliers": 3,
+     "title": "brazalete pandora con diseño de labubu"
+    },
+    {
+     "suppliers": 7,
+     "title": "labubu brazalete"
+    }
+   ]
+  },
+  {
+   "phrase": "casio",
+   "clusters": 47,
+   "examples": [
+    {
+     "suppliers": 8,
+     "title": "reloj casio unisex retro vintage f-91"
+    },
+    {
+     "suppliers": 6,
+     "title": "casio idifece r01"
+    },
+    {
+     "suppliers": 5,
+     "title": "casio edifice infinity dorado-a-d"
+    }
+   ]
+  },
+  {
+   "phrase": "naviforce",
+   "clusters": 46,
+   "examples": [
+    {
+     "suppliers": 8,
+     "title": "reloj naviforce original analogo"
+    },
+    {
+     "suppliers": 7,
+     "title": "reloj naviforce casual mujer acer"
+    },
+    {
+     "suppliers": 8,
+     "title": "reloj naviforce original digital"
+    }
+   ]
+  },
+  {
+   "phrase": "nuit",
+   "clusters": 43,
+   "examples": [
+    {
+     "suppliers": 46,
+     "title": "club the nuit intense"
+    },
+    {
+     "suppliers": 20,
+     "title": "duo good girl club the nuit"
+    },
+    {
+     "suppliers": 30,
+     "title": "kit club the nuit"
+    }
+   ]
+  },
+  {
+   "phrase": "invictus",
+   "clusters": 43,
+   "examples": [
+    {
+     "suppliers": 21,
+     "title": "invictus onyx"
+    },
+    {
+     "suppliers": 14,
+     "title": "invictus boss night"
+    },
+    {
+     "suppliers": 28,
+     "title": "invictus phantom"
+    }
+   ]
+  },
+  {
+   "phrase": "loss",
+   "clusters": 42,
+   "examples": [
+    {
+     "suppliers": 6,
+     "title": "her loss uno a uno original 120ml"
+    },
+    {
+     "suppliers": 8,
+     "title": "loss 1 golden 100ml + perfumero"
+    },
+    {
+     "suppliers": 6,
+     "title": "combo her loss 100mltrans + her loss50mlam"
+    }
+   ]
+  },
+  {
+   "phrase": "rolex",
+   "clusters": 42,
+   "examples": [
+    {
+     "suppliers": 5,
+     "title": "rolex day just semiautomatico"
+    },
+    {
+     "suppliers": 5,
+     "title": "rolex submarin + perfume"
+    },
+    {
+     "suppliers": 3,
+     "title": "perfume one mnoillion + rolex plata azul"
+    }
+   ]
+  },
+  {
+   "phrase": "hello",
+   "clusters": 41,
+   "examples": [
+    {
+     "suppliers": 21,
+     "title": "buso hello kitty"
+    },
+    {
+     "suppliers": 8,
+     "title": "pijama piel de durazno sapito hello kit"
+    },
+    {
+     "suppliers": 14,
+     "title": "squichy hello kitty"
+    }
+   ]
+  },
+  {
+   "phrase": "khamrah",
+   "clusters": 41,
+   "examples": [
+    {
+     "suppliers": 4,
+     "title": "khamrah caja santal33 valentino p"
+    },
+    {
+     "suppliers": 18,
+     "title": "coleccion khamrah"
+    },
+    {
+     "suppliers": 16,
+     "title": "khamrah estuche de lujo"
+    }
+   ]
+  },
+  {
+   "phrase": "barbie",
+   "clusters": 37,
+   "examples": [
+    {
+     "suppliers": 13,
+     "title": "set de lavanderia barbie"
+    },
+    {
+     "suppliers": 5,
+     "title": "calzado infantil bota barbie charol"
+    },
+    {
+     "suppliers": 7,
+     "title": "set barbie de avioneta"
+    }
+   ]
+  },
+  {
+   "phrase": "chanel",
+   "clusters": 35,
+   "examples": [
+    {
+     "suppliers": 22,
+     "title": "combo chance chanel la vida es bella"
+    },
+    {
+     "suppliers": 19,
+     "title": "sandalia plataforma chanel"
+    },
+    {
+     "suppliers": 31,
+     "title": "perfume inspirado en bleu de chanel men"
+    }
+   ]
+  },
+  {
+   "phrase": "haramain",
+   "clusters": 33,
+   "examples": [
+    {
+     "suppliers": 15,
+     "title": "1 perfume haramain gold caja"
+    },
+    {
+     "suppliers": 7,
+     "title": "9pm + haramain rouge cofer + 2perfumeros"
+    },
+    {
+     "suppliers": 15,
+     "title": "one million haramain amber gold sauvage"
+    }
+   ]
+  },
+  {
+   "phrase": "odyssey",
+   "clusters": 31,
+   "examples": [
+    {
+     "suppliers": 13,
+     "title": "odyssey bahamas"
+    },
+    {
+     "suppliers": 10,
+     "title": "odyssey ba ha mas armaf"
+    },
+    {
+     "suppliers": 17,
+     "title": "odyssey aqua"
+    }
+   ]
+  },
+  {
+   "phrase": "gucci",
+   "clusters": 29,
+   "examples": [
+    {
+     "suppliers": 4,
+     "title": "dólar gucci monopoly"
+    },
+    {
+     "suppliers": 13,
+     "title": "gafas gucci"
+    },
+    {
+     "suppliers": 7,
+     "title": "topos gucci"
+    }
+   ]
+  },
+  {
+   "phrase": "prada",
+   "clusters": 28,
+   "examples": [
+    {
+     "suppliers": 8,
+     "title": "prada 1 puente"
+    },
+    {
+     "suppliers": 10,
+     "title": "14 sandalia alta prada recolor"
+    },
+    {
+     "suppliers": 6,
+     "title": "gafas prada r4"
+    }
+   ]
+  },
+  {
+   "phrase": "bioaqua",
+   "clusters": 27,
+   "examples": [
+    {
+     "suppliers": 10,
+     "title": "exfoliante de aguacate bioaqua"
+    },
+    {
+     "suppliers": 33,
+     "title": "kit facial bioaqua anti imperfecciones"
+    },
+    {
+     "suppliers": 6,
+     "title": "acne removal bioaqua + obsequio"
+    }
+   ]
+  },
+  {
+   "phrase": "mickey",
+   "clusters": 26,
+   "examples": [
+    {
+     "suppliers": 10,
+     "title": "mickey mouse juguete armable armatodo"
+    },
+    {
+     "suppliers": 13,
+     "title": "parlante mickey"
+    },
+    {
+     "suppliers": 14,
+     "title": "sombrilla automática mickey mouse"
+    }
+   ]
+  },
+  {
+   "phrase": "brahma",
+   "clusters": 26,
+   "examples": [
+    {
+     "suppliers": 5,
+     "title": "brahma caballero beige op"
+    },
+    {
+     "suppliers": 20,
+     "title": "botas brahma senderismo hombre"
+    },
+    {
+     "suppliers": 17,
+     "title": "botas brahma 01 avellana calzado"
+    }
+   ]
+  },
+  {
+   "phrase": "stanley",
+   "clusters": 25,
+   "examples": [
+    {
+     "suppliers": 57,
+     "title": "termo stanley edicion stitch 30 onz"
+    },
+    {
+     "suppliers": 46,
+     "title": "termo stanley degrade 40 onzas 507"
+    },
+    {
+     "suppliers": 62,
+     "title": "termo tipo stanley 40 oz"
+    }
+   ]
+  },
+  {
+   "phrase": "million",
+   "clusters": 24,
+   "examples": [
+    {
+     "suppliers": 11,
+     "title": "asad + invictus + one million + per"
+    },
+    {
+     "suppliers": 42,
+     "title": "perfume 1 million hombre"
+    },
+    {
+     "suppliers": 10,
+     "title": "combo daytona + rayban + one million"
+    }
+   ]
+  },
+  {
+   "phrase": "arrurru",
+   "clusters": 24,
+   "examples": [
+    {
+     "suppliers": 7,
+     "title": "kit arrurru"
+    },
+    {
+     "suppliers": 8,
+     "title": "combo arrurrú splash + mantequilla"
+    },
+    {
+     "suppliers": 6,
+     "title": "kit arrurrú princesa + moñera de regalo"
+    }
+   ]
+  },
+  {
+   "phrase": "oster",
+   "clusters": 23,
+   "examples": [
+    {
+     "suppliers": 10,
+     "title": "vaso de licuadora oster expert"
+    },
+    {
+     "suppliers": 10,
+     "title": "vaso licuadora oster plastico"
+    },
+    {
+     "suppliers": 9,
+     "title": "vaso plastico para licuadora oster rever"
+    }
+   ]
+  },
+  {
+   "phrase": "paris",
+   "clusters": 22,
+   "examples": [
+    {
+     "suppliers": 32,
+     "title": "paris hilton dama"
+    },
+    {
+     "suppliers": 38,
+     "title": "perfume paris hilton mujer"
+    },
+    {
+     "suppliers": 15,
+     "title": "paris hilton hombre + borninroma + 1p advanc"
+    }
+   ]
+  },
+  {
+   "phrase": "rayban",
+   "clusters": 22,
+   "examples": [
+    {
+     "suppliers": 12,
+     "title": "gafa rayban round"
+    },
+    {
+     "suppliers": 11,
+     "title": "gafa rayban wayfarer hielo"
+    },
+    {
+     "suppliers": 13,
+     "title": "gafas rayban scuderia ferrari"
+    }
+   ]
+  },
+  {
+   "phrase": "bharara",
+   "clusters": 22,
+   "examples": [
+    {
+     "suppliers": 11,
+     "title": "3x2 bharara king + sexy men + bharara rose"
+    },
+    {
+     "suppliers": 14,
+     "title": "bond bleecker estuche + bharara caja"
+    },
+    {
+     "suppliers": 21,
+     "title": "bharara niche en estuche"
+    }
+   ]
+  },
+  {
+   "phrase": "versace",
+   "clusters": 22,
+   "examples": [
+    {
+     "suppliers": 39,
+     "title": "zapatos versace"
+    },
+    {
+     "suppliers": 42,
+     "title": "versace negro verde"
+    },
+    {
+     "suppliers": 35,
+     "title": "versace blanca dama"
+    }
+   ]
+  },
+  {
+   "phrase": "kpop",
+   "clusters": 21,
+   "examples": [
+    {
+     "suppliers": 3,
+     "title": "buzo capota niña kpop rosado"
+    },
+    {
+     "suppliers": 4,
+     "title": "conjunto kpop croptop + jogger rosa fucsia"
+    },
+    {
+     "suppliers": 3,
+     "title": "conjunto deportivo niña kpop negr capota"
+    }
+   ]
+  },
+  {
+   "phrase": "creed",
+   "clusters": 20,
+   "examples": [
+    {
+     "suppliers": 24,
+     "title": "1 perfume creed vetiver"
+    },
+    {
+     "suppliers": 10,
+     "title": "cloud + creed silver + 1 perfumer advance"
+    },
+    {
+     "suppliers": 15,
+     "title": "duo creed silver mountain + millesime"
+    }
+   ]
+  },
+  {
+   "phrase": "intex",
+   "clusters": 20,
+   "examples": [
+    {
+     "suppliers": 9,
+     "title": "flotador intex balsa crucero de piscina"
+    },
+    {
+     "suppliers": 9,
+     "title": "pelota inflable intex 58021 de piscina"
+    },
+    {
+     "suppliers": 11,
+     "title": "piscina intex con forma de pescado"
+    }
+   ]
+  },
+  {
+   "phrase": "eros",
+   "clusters": 20,
+   "examples": [
+    {
+     "suppliers": 7,
+     "title": "roma + eros + mandarinsky + perfumero"
+    },
+    {
+     "suppliers": 8,
+     "title": "ck shook dama + eros"
+    },
+    {
+     "suppliers": 7,
+     "title": "estuche eros x 3 50 ml"
+    }
+   ]
+  },
+  {
+   "phrase": "kuromi",
+   "clusters": 20,
+   "examples": [
+    {
+     "suppliers": 4,
+     "title": "kuromi bota cuadros luces"
+    },
+    {
+     "suppliers": 7,
+     "title": "lampara led de mesa kuromi para niñas"
+    },
+    {
+     "suppliers": 3,
+     "title": "kuromi bota estrellas luces"
+    }
+   ]
+  },
+  {
+   "phrase": "dior",
+   "clusters": 19,
+   "examples": [
+    {
+     "suppliers": 26,
+     "title": "m12 sauvage dior"
+    },
+    {
+     "suppliers": 7,
+     "title": "sandalias referencia dior blanca"
+    },
+    {
+     "suppliers": 5,
+     "title": "anillo dior esmeralda"
+    }
+   ]
+  },
+  {
+   "phrase": "samsung",
+   "clusters": 19,
+   "examples": [
+    {
+     "suppliers": 3,
+     "title": "samsung a54 5g funda estuche forro kr g"
+    },
+    {
+     "suppliers": 3,
+     "title": "funda estuche forro samsung a51 hk"
+    },
+    {
+     "suppliers": 3,
+     "title": "carcasa estuche protector samsung a32 5g"
+    }
+   ]
+  },
+  {
+   "phrase": "nintendo switch",
+   "clusters": 19,
+   "examples": [
+    {
+     "suppliers": 6,
+     "title": "estuche dobe nintendo switch 2"
+    },
+    {
+     "suppliers": 4,
+     "title": "kit 10 en 1 protector nintendo switch 2"
+    },
+    {
+     "suppliers": 3,
+     "title": "funda protector rigida nintendo switch 2"
+    }
+   ]
+  },
+  {
+   "phrase": "oakley",
+   "clusters": 19,
+   "examples": [
+    {
+     "suppliers": 9,
+     "title": "gafas brasileñas oakley metalicas"
+    },
+    {
+     "suppliers": 5,
+     "title": "oakley plus x"
+    },
+    {
+     "suppliers": 3,
+     "title": "oakley tiburon"
+    }
+   ]
+  },
+  {
+   "phrase": "melaxin",
+   "clusters": 19,
+   "examples": [
+    {
+     "suppliers": 20,
+     "title": "dr melaxin tx-crema 60ml"
+    },
+    {
+     "suppliers": 14,
+     "title": "dr melaxin peel shot exfoliating"
+    },
+    {
+     "suppliers": 22,
+     "title": "crema despigmentante dr melaxin"
+    }
+   ]
+  },
+  {
+   "phrase": "hugo boss",
+   "clusters": 18,
+   "examples": [
+    {
+     "suppliers": 20,
+     "title": "polo hugo boss pack x3"
+    },
+    {
+     "suppliers": 16,
+     "title": "combo camisa hugo boss + sandalias"
+    },
+    {
+     "suppliers": 62,
+     "title": "combo hugo boss"
+    }
+   ]
+  },
+  {
+   "phrase": "yeison",
+   "clusters": 18,
+   "examples": [
+    {
+     "suppliers": 13,
+     "title": "gorras yeison piedreria"
+    },
+    {
+     "suppliers": 13,
+     "title": "gorra homenaje yeison jiménez"
+    },
+    {
+     "suppliers": 13,
+     "title": "gorra yeison jimenez"
+    }
+   ]
+  },
+  {
+   "phrase": "santal",
+   "clusters": 18,
+   "examples": [
+    {
+     "suppliers": 12,
+     "title": "santal 33 + mandarin sky + born in roma"
+    },
+    {
+     "suppliers": 22,
+     "title": "yara + santal 33 + club de nuit"
+    },
+    {
+     "suppliers": 22,
+     "title": "santal 33 + valentino born intense + p"
+    }
+   ]
+  },
+  {
+   "phrase": "cartier",
+   "clusters": 18,
+   "examples": [
+    {
+     "suppliers": 3,
+     "title": "cadena cartier acero gruesa h m p d"
+    },
+    {
+     "suppliers": 13,
+     "title": "gafas cartier 1.1"
+    },
+    {
+     "suppliers": 3,
+     "title": "combo cartier + cajaregalo"
+    }
+   ]
+  },
+  {
+   "phrase": "moschino",
+   "clusters": 17,
+   "examples": [
+    {
+     "suppliers": 45,
+     "title": "perfume unisex moschino toy 2 pearl"
+    },
+    {
+     "suppliers": 13,
+     "title": "moschino love love + perfumero"
+    },
+    {
+     "suppliers": 15,
+     "title": "conj moschino corto"
+    }
+   ]
+  },
+  {
+   "phrase": "dolce",
+   "clusters": 17,
+   "examples": [
+    {
+     "suppliers": 25,
+     "title": "dolce gabbana queen"
+    },
+    {
+     "suppliers": 26,
+     "title": "dolce gabbana k 100 ml triple a 1.1"
+    },
+    {
+     "suppliers": 30,
+     "title": "dolce gabbana"
+    }
+   ]
+  },
+  {
+   "phrase": "patrol",
+   "clusters": 17,
+   "examples": [
+    {
+     "suppliers": 4,
+     "title": "leggins + blusa paw patrol niña"
+    },
+    {
+     "suppliers": 6,
+     "title": "pijama niño paw patrol"
+    },
+    {
+     "suppliers": 4,
+     "title": "chaqueta rompevientos niña paw patrol"
+    }
+   ]
+  },
+  {
+   "phrase": "asad",
+   "clusters": 15,
+   "examples": [
+    {
+     "suppliers": 5,
+     "title": "asad elixir mandarine 9pm night"
+    },
+    {
+     "suppliers": 15,
+     "title": "mandarinsky + asad burbon + perfumero"
+    },
+    {
+     "suppliers": 9,
+     "title": "lataffa sublime estuche + asad + perfumero"
+    }
+   ]
+  },
+  {
+   "phrase": "burberry",
+   "clusters": 15,
+   "examples": [
+    {
+     "suppliers": 3,
+     "title": "burberry 3 negra"
+    },
+    {
+     "suppliers": 22,
+     "title": "perfume burberry mujer"
+    },
+    {
+     "suppliers": 13,
+     "title": "billetera burberry beige"
+    }
+   ]
+  },
+  {
+   "phrase": "skmei",
+   "clusters": 14,
+   "examples": [
+    {
+     "suppliers": 7,
+     "title": "reloj rin giratorio t-rice skmei"
+    },
+    {
+     "suppliers": 11,
+     "title": "reloj binario skmei acero inoxidable"
+    },
+    {
+     "suppliers": 9,
+     "title": "reloj skmei 2339 oro fondo negro"
+    }
+   ]
+  },
+  {
+   "phrase": "hawas",
+   "clusters": 14,
+   "examples": [
+    {
+     "suppliers": 12,
+     "title": "hawas ice + dylan blue"
+    },
+    {
+     "suppliers": 17,
+     "title": "hawas for her 100 ml"
+    },
+    {
+     "suppliers": 15,
+     "title": "hawas for him fire 100 ml"
+    }
+   ]
+  },
+  {
+   "phrase": "sauvage",
+   "clusters": 14,
+   "examples": [
+    {
+     "suppliers": 31,
+     "title": "50ml perfume inspiración sauvage dior hm"
+    },
+    {
+     "suppliers": 23,
+     "title": "100ml sauvage masculina x 1"
+    },
+    {
+     "suppliers": 12,
+     "title": "duo sauvage elixir aventus"
+    }
+   ]
+  },
+  {
+   "phrase": "hello kitty",
+   "clusters": 14,
+   "examples": [
+    {
+     "suppliers": 11,
+     "title": "peluche hello kitty 100cm"
+    },
+    {
+     "suppliers": 6,
+     "title": "diadema bluetooth hello kitty 950"
+    },
+    {
+     "suppliers": 7,
+     "title": "pop socket hello kitty x2"
+    }
+   ]
+  },
+  {
+   "phrase": "monohydrate",
+   "clusters": 14,
+   "examples": [
+    {
+     "suppliers": 19,
+     "title": "nugenyx creatine monohydrate"
+    },
+    {
+     "suppliers": 21,
+     "title": "american research creatine monohydrate"
+    },
+    {
+     "suppliers": 12,
+     "title": "x2 creatine monohydrate bitcoin 600g"
+    }
+   ]
+  },
+  {
+   "phrase": "jenga",
+   "clusters": 13,
+   "examples": [
+    {
+     "suppliers": 7,
+     "title": "jenga uno stacko grande"
+    },
+    {
+     "suppliers": 4,
+     "title": "jenga balanza dinosaurios madera monteso"
+    },
+    {
+     "suppliers": 13,
+     "title": "juego de mesa bloques dinosaurio jenga"
+    }
+   ]
+  },
+  {
+   "phrase": "bluey",
+   "clusters": 13,
+   "examples": [
+    {
+     "suppliers": 3,
+     "title": "juguete bluey bailarín"
+    },
+    {
+     "suppliers": 5,
+     "title": "delantal escolar bluey y bingo niño y ni"
+    },
+    {
+     "suppliers": 6,
+     "title": "traje de baño bluey y bingo azul niño"
+    }
+   ]
+  },
+  {
+   "phrase": "bombonera",
+   "clusters": 12,
+   "examples": [
+    {
+     "suppliers": 4,
+     "title": "bombonera aloe vera x2.000ml"
+    },
+    {
+     "suppliers": 4,
+     "title": "bombonera de argán mye"
+    },
+    {
+     "suppliers": 5,
+     "title": "bombonera de ajo mye"
+    }
+   ]
+  },
+  {
+   "phrase": "calvin klein",
+   "clusters": 12,
+   "examples": [
+    {
+     "suppliers": 11,
+     "title": "calvin klein r02"
+    },
+    {
+     "suppliers": 10,
+     "title": "calvin klein r03"
+    },
+    {
+     "suppliers": 17,
+     "title": "calvin klein dama"
+    }
+   ]
+  },
+  {
+   "phrase": "vans",
+   "clusters": 12,
+   "examples": [
+    {
+     "suppliers": 9,
+     "title": "calzado vans bob esponja y patricio"
+    },
+    {
+     "suppliers": 8,
+     "title": "vans shoes skateboard"
+    },
+    {
+     "suppliers": 10,
+     "title": "calzado dama tipo vans plataforma snoopy"
+    }
+   ]
+  },
+  {
+   "phrase": "nutricost",
+   "clusters": 12,
+   "examples": [
+    {
+     "suppliers": 5,
+     "title": "nutricost fenugreek"
+    },
+    {
+     "suppliers": 5,
+     "title": "nutricost testosterone complex"
+    },
+    {
+     "suppliers": 6,
+     "title": "nutricost nac vegan"
+    }
+   ]
+  }
+ ]
+}

@@ -3,7 +3,7 @@
 // los productos que, con alta probabilidad, venden como mucho esos proveedores, con su costo, su posición de precio
 // frente a productos parecidos y un puntaje. D-472 (a): el precio sugerido del proveedor (y la «ganancia» que sale de
 // él) suele estar inflado: se muestra como dato secundario «no verificado» y ya no es filtro ni orden por defecto.
-import { Users, ShieldCheck, TrendingUp, Package, Info, Star, AlertTriangle, Layers, LayoutGrid, Search } from 'lucide-react'
+import { Users, ShieldCheck, TrendingUp, Package, Info, Star, AlertTriangle, Layers, LayoutGrid, Search, Tag } from 'lucide-react'
 import { Img, fmtN, money, pct, plural, dominioLabel, GATE_LABEL, VigenciaBadge } from './shared.jsx'
 
 export const MAX_SUPPLIERS = [1, 2, 3, 4]
@@ -49,6 +49,17 @@ export function ConceptLine({ c, long = false }) {
   const others = (c.queries || []).slice(1)
   const n = c.suppliers
   const who = `${fmtN(n)} ${n === 1 ? 'proveedor' : 'proveedores'}`
+  if (c.use_mismatch) {
+    // D-562 (agente-marca): el concepto está concurrido, pero los que se cuentan no lo venden para el uso de este
+    // producto (una bolsa térmica para cólicos frente a peluches de juguete): no entierra la tarjeta ni cambia su nivel
+    const use = (c.use_words || []).join(' ')
+    const nu = c.use_suppliers
+    return (
+      <div className="sx-concept use" title={`Buscando «${q}» hay ${who}, pero solo ${fmtN(nu)} lo venden para «${use}». Se cuenta como competencia media: ni sube la tarjeta ni la entierra.`}>
+        <Search size={13} /><span>Concepto concurrido, <b>uso distinto</b><span className="v2-muted"> · «{q}» {fmtN(n)}; para «{use}» {fmtN(nu)}</span></span>
+      </div>
+    )
+  }
   if (!c.level) {
     return (
       <div className="sx-concept" title={`El título es un nombre o una marca: no reconocimos qué producto es, así que no sabemos cuántos venden algo equivalente. Buscando «${q}» hay ${who}.`}>
@@ -66,6 +77,27 @@ export function ConceptLine({ c, long = false }) {
       <span>Buscando «{q}» en Dropi hay <b>{who}</b>
         {c.clusters > 1 && <span className="v2-muted"> en {fmtN(c.clusters)} productos</span>}
         {long && others.length > 0 && <span className="v2-muted"> · también: {others.map((x) => `«${x}»`).join(', ')}</span>}
+      </span>
+    </div>
+  )
+}
+
+// D-560…D-564 (agente-marca): «Con el nombre «truly» hay 28 proveedores en el catálogo»: identidades que venden el
+// producto con el mismo nombre propio o de modelo (listados coherentes con este, del mismo tipo y para el mismo uso).
+export function BrandLine({ b }) {
+  if (!b || !b.phrase || b.suppliers == null || (b.suppliers < 2 && !b.protected)) return null
+  const n = b.suppliers
+  const who = `${fmtN(n)} ${n === 1 ? 'proveedor' : 'proveedores'}`
+  const cls = n >= 5 ? 'high' : n >= 3 ? 'mid' : 'low'
+  const tip = `Proveedores con listados activos que llevan el nombre «${b.phrase}», parecidos a este producto (mismo tipo y mismo uso), la foto no se exige.`
+    + (b.lexical_suppliers != null ? ` Con el nombre en cualquier producto: ${fmtN(b.lexical_suppliers)}.` : '')
+    + (b.protected ? ' Otros venden el nombre en otro producto o para otro uso: no cuentan.' : '')
+    + (b.raises_level ? ` Por eso la tarjeta sube de «${(b.level_without || '').replace('_', ' ')}».` : '')
+  return (
+    <div className={`sx-brand ${cls}`} title={tip}>
+      <Tag size={13} />
+      <span>Con el nombre «{b.phrase}» hay <b>{who}</b> en el catálogo
+        {b.raises_level && <span className="v2-muted"> · sube de {(b.level_without || '').replace('_', ' ')}</span>}
       </span>
     </div>
   )
@@ -326,6 +358,7 @@ export function ExplorerCard({ w, m, onOpen, onOpenGroup, nivelBadge }) {
         </div>
 
         <CatalogStrip g={w.type_competition?.group} onOpenGroup={onOpenGroup} />
+        <BrandLine b={w.brand_competition} />
         <ConceptLine c={w.concept_competition} />
         <TypeLine t={w.type_competition} />
 

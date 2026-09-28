@@ -1,0 +1,72 @@
+[
+ {
+  "query": "scope=todos&exclude_catalog=1&page_size=48",
+  "status": 200,
+  "seconds": [
+   5.71,
+   2.39,
+   2.39
+  ],
+  "count": 113924,
+  "nivel_resumen": {
+   "muy_baja": 19784,
+   "baja": 4144,
+   "media": 4636,
+   "alta": 45731,
+   "descartable": 39629
+  },
+  "brand_cards": 0,
+  "raised_on_page": 0
+ },
+ {
+  "query": "scope=todos&exclude_catalog=1&page_size=48&page=40",
+  "status": 200,
+  "seconds": [
+   3.05,
+   2.83,
+   2.87
+  ],
+  "count": 113924,
+  "nivel_resumen": {
+   "muy_baja": 19784,
+   "baja": 4144,
+   "media": 4636,
+   "alta": 45731,
+   "descartable": 39629
+  },
+  "brand_cards": 0,
+  "raised_on_page": 0
+ },
+ {
+  "query": "scope=todos&exclude_catalog=1&deliverable=1&page_size=48",
+  "status": 200,
+  "seconds": [
+   2.5,
+   2.48,
+   2.52
+  ],
+  "count": 74295,
+  "nivel_resumen": {
+   "muy_baja": 19784,
+   "baja": 4144,
+   "media": 4636,
+   "alta": 45731,
+   "descartable": 0
+  },
+  "brand_cards": 0,
+  "raised_on_page": 0
+ },
+ {
+  "query": "max_suppliers=2&ordering=score_concept&exclude_catalog=1",
+  "status": 200,
+  "seconds": [
+   2.3,
+   2.38,
+   2.27
+  ],
+  "count": 42762,
+  "nivel_resumen": null,
+  "brand_cards": 0,
+  "raised_on_page": 0
+ }
+]

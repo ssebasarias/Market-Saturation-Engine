@@ -2862,3 +2862,35 @@ Tamaño máximo de clúster según el método (T12):
 - Al activarlo con la búsqueda «colicos», la URL pasa a `…&orders=true` y la web no hace ninguna llamada a `v4/index` ni a otro endpoint de productos. Recargar la página tampoco la hace: solo pide el usuario, las categorías y la lista de proveedores.
 - Sin el filtro, «colicos» (Clásica) devuelve 52 publicaciones: el concepto de bolsa térmica para cólicos está hoy muy concurrido.
 - Queda sin verificar qué hace con una cuenta que sí tiene pedidos. No se usa como señal (H-539 lo había listado como candidata).
+<!-- agente-marca: H-580 … H-584 (competencia por marca o nombre propio, guarda «uso distinto»). Evidencia: docs/evidencia/2026-09-28-competencia-marca.md -->
+## H-580 · 2026-09-28 · [Marca] Frente a las sondas de Dropi, `marca-v1` sube 8 de los 10 falsos únicos con marca o nombre propio y deja en ≤ 2 los 28 únicos confirmados; los 8 casos fijos del dueño no suben y Truly, Rainbow Light, Ultrapods y G-Shock sí
+- Falsos únicos (19 de H-540 + 6 «saturados por nombre» de la cabeza de `cv2.8`): 9/24 con `brand_suppliers` ≥ 3; 8/10 entre los que tienen marca o nombre propio (fallan «azúcar glow» y «colon clean»: español + palabra inglesa genérica).
+- Únicos confirmados (H-541): 28/28 quedan en ≤ 2 (0 falsas alarmas). Con el concepto, 19/28 (9 falsas alarmas).
+- Dueño: Truly 25, Rainbow Light 8, Ultrapods 18, G-Shock 3 (Dropi: 28, 9, 21, 5). Protegidos: 8/8 (bolsa y peluche térmico para cólicos, también con Stitch; faja Vitality; DermaMag; vaso snack; filtro de acuario).
+- Cuando la frase coincide con la consulta del orquestador (27 casos), el conteo local queda a ±30 % del de Dropi en 22.
+- Evidencia: [§2](../evidencia/2026-09-28-competencia-marca.md), `competencia-marca/validacion-sondas.md`.
+
+## H-581 · 2026-09-28 · [Marca] Contar una palabra rara del título sin más sube 8,937 entregables de `cv2.8`: la dominan préstamos y palabras de función que el diccionario no trae y nombres aplicados a productos distintos
+- Primera corrida en seco (léxico `es_CO` + coherencia bge-m3 ≥ 0.65 + uso): «oversize» 414 clústeres, «perfumero» 149, «leggins» 114, «dildo» 100, «shilajit» 69, «biotina» 57.
+- El coseno de título (≥ 0.65) no separa un personaje, un diseño o un modelo de moto aplicado a productos distintos: en esa corrida «hello» subía 56 clústeres, «labubu» 54, «capibara» 43 y «gixxer» 39 (relojes, peluches, bolsos y repuestos distintos con el mismo nombre).
+- Con palabras de función y préstamos, guarda de tipo de producto (sustantivo del título o tipo dominante) y adjetivos fuera: 5,303 cambios, dominados por marcas reales con muchos vendedores (Lattafa 93, Truly 81, Yara 49, Casio 46, Stanley 25).
+- Evidencia: [§3](../evidencia/2026-09-28-competencia-marca.md), `competencia-marca/dry-runs-resumen.txt`, `dry-run-1-frases.txt`, `dry-run-3-frases.txt`.
+
+## H-582 · 2026-09-28 · [Marca] Con las guardas, `marca-v1` sube de nivel 5,302 entregables de `cv2.8` y deja protegidos 943 con k ≤ 2 cuyos homónimos venden otro producto u otro uso
+- `score_brand_competition --build cv2.8` (16:52): 92,417 medidos, 36,445 con nombre; ≥ 3 identidades en 16,594.
+- Cambios: muy baja → media 1,335, muy baja → alta 1,689, baja → media 455, baja → alta 703, media → alta 1,120. En la vista por defecto (`exclude_catalog=1`): muy baja 19,784 → 17,956, baja 4,144 → 3,484.
+- Protegidos (k ≤ 2 en muy baja/baja, ≥ 3 identidades coherentes con el nombre que no cuentan): 874 por tipo de producto, 69 por uso. Ejemplo: 2146201 (bolsa térmica de cólicos peluche Stitch) casa con 30 identidades coherentes y solo 2 lo venden para cólicos.
+- Evidencia: [§3](../evidencia/2026-09-28-competencia-marca.md), `competencia-marca/cv2.8-niveles.md`, `score-cv2.8.json`, `casos-cv2.8.txt`.
+
+## H-583 · 2026-09-28 · [Concepto] `concepto-v1.1` en `cv2.8`: la bolsa térmica para cólicos deja de contar carteras y, con otros dos peluches de cólicos y la faja Vitality, queda como «concepto concurrido, uso distinto»; 3,586 conceptos en total
+- Causa de H-575: `stem()` quitaba la vocal de género y «bolsa» caía en el grupo cartera/bolso/handbag (31 identidades con «bolso agua», «cartera agua»). Con `KEEP_GENDER` la búsqueda es «bolsa agua» (28 identidades, que sí venden bolsas de agua), y la guarda ve que solo 3 las venden para cólicos en peluche.
+- 1941117, 1992320, 2146201 y 1891878: uso distinto (identidades con el uso 3, 2, 2 y 1). 2147882: 7 identidades venden bolsas de agua para cólicos, no se neutraliza. DermaMag 5 («magnesium spray») y vaso snack 2 sin cambio. Ninguno cambia de nivel.
+- 881 de 78,701 conceptos ya medidos cambian de nivel; 61,218 clústeres de «alta» y «descartable» evaluados por el explorador se miden por primera vez.
+- 3,586 conceptos con uso distinto; 843 en clústeres con k ≤ 2 en muy baja/baja.
+- Evidencia: [§4](../evidencia/2026-09-28-competencia-marca.md), `competencia-marca/concepto-v1.1.md`.
+
+## H-584 · 2026-09-28 · [API] El piso de marca y la guarda de uso no cambian el tiempo de la lista: 2.4–3.3 s en caliente con la rama y 2.3–2.9 s con `desarrollo`, sobre `cv2.8` y la máquina cargada
+- `scripts/exp/winners_api_timing.py` (Django `Client` contra `mse_dev`, 3 peticiones por consulta): vista por defecto 2.43–2.67 s (rama) frente a 2.39 s (`desarrollo@be7de01`); página 40, `deliverable=1` y `score_concept` dentro de 0.3 s salvo una petición de 3.3 s.
+- La primera petición en frío tardó 14.7 s con la rama y 5.7 s con `desarrollo`; no medido por qué.
+- Todo está precalculado: una columna entera más en el `CASE`/`GREATEST` del nivel y una clave JSON en el orden del concepto.
+- Evidencia: [§5](../evidencia/2026-09-28-competencia-marca.md), `competencia-marca/api-tiempos.json`, `api-tiempos-desarrollo.json`.

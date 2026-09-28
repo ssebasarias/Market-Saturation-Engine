@@ -1,0 +1,71 @@
+{
+  "build": "cv2.8",
+  "scope": "gate",
+  "identity_version": "sg-v2",
+  "config": {
+    "version": "marca-v1",
+    "df_max": 100,
+    "min_letters": 4,
+    "min_compound": 4,
+    "tau": 0.65,
+    "max_span": 4,
+    "floor_media": 3,
+    "floor_alta": 5,
+    "cognate_min_len": 7,
+    "max_examples": 5,
+    "noun_min_first": 5,
+    "noun_min_share": 0.15,
+    "dominant_share": 0.5
+  },
+  "measure": {
+    "info": {
+      "listings": 233149,
+      "keys": 39064,
+      "vectors": 155533,
+      "lexicon": {
+        "version": "marca-lexico-es-v1",
+        "source": "hunspell es_CO.dic (LibreOffice dict-es, RLA-ES; GPL/LGPL/MPL): 501,790 formas",
+        "generated": "2026-09-28T15:26-05:00",
+        "catalog_words": 38412,
+        "n_spanish": 12301,
+        "n_cognates": 365,
+        "n_compounds": 1893
+      },
+      "identity_version": "sg-v2",
+      "timing_s": 65.4,
+      "measured": 92417
+    },
+    "measured": 92417,
+    "with_name": 36445,
+    "suppliers": {
+      "1": 14417,
+      "2": 5434,
+      "3-4": 4630,
+      "5-12": 6110,
+      ">12": 5854
+    },
+    "use_blocked": 222,
+    "type_blocked": 1474,
+    "no_rep_vector": 0,
+    "level_moves": {
+      "baja->alta": 703,
+      "baja->media": 455,
+      "media->alta": 1120,
+      "muy_baja->alta": 1689,
+      "muy_baja->media": 1335
+    },
+    "level_moves_total": 5302,
+    "protected_low_k": {
+      "use": 69,
+      "type": 874,
+      "any": 943
+    }
+  },
+  "written": {
+    "written": 92417,
+    "cleared": 0
+  },
+  "timing_s_persist": 59.2,
+  "timing_s_total": 133.9,
+  "peak_private_mb": "512"
+}

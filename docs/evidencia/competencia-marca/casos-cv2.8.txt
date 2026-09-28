@@ -1,0 +1,13 @@
+cluster_id | titulo | brand_phrase | brand_suppliers | lex | coh | typed | tblk | ublk | tipos
+680733 | bolsa de agua 2 capibara |  |  |  |  |  |  |  | 
+682575 | truly aceite y crema priv | truly | 25 | 64 | 30 | 25 | false | false | ["aceit", "crem"]
+683442 | vaso snack duo |  |  |  |  |  |  |  | 
+686485 | faja para piernas hinchadas vitality |  |  |  |  |  |  |  | 
+694345 | bolsa agua térmica para colicos peluche |  |  |  |  |  |  |  | 
+701328 | g-shock cuadrado deportivo | g-shock | 3 | 7 | 3 | 3 | false | false | ["reloj"]
+704877 | bolsa de agua caliente con diseño stitch | diseño stitch | 2 | 2 | 2 | 2 | false | false | ["bolsa"]
+706633 | dermamag magnesium spray | dermamag | 1 | 1 | 1 | 1 | false | false | ["magnesium", "spra"]
+720666 | audifonod bluetooth ultrapods pro | ultrapods | 18 | 24 | 18 | 18 | false | false | ["audifon"]
+724977 | bolsa termica de colicos peluche stitch | peluche stitch | 2 | 36 | 30 | 30 | false | true | ["bolsa", "plush"]
+725068 | suplemento rainbow light 90caps | rainbow light | 8 | 9 | 8 | 8 | false | false | []
+-- 11 filas

@@ -8,6 +8,7 @@ from rest_framework.pagination import PageNumberPagination
 from rest_framework.response import Response
 
 from saturation_engine.models import ClusterV2, WinnerV2
+from saturation_engine.services.winners_v2 import brand_search as bs
 from saturation_engine.services.winners_v2 import evidence as ev_basis
 from saturation_engine.services.winners_v2 import ranking as rk
 
@@ -43,6 +44,34 @@ LEVEL_LABEL: dict[str, str] = {
 LEVEL_RANK: dict[str, int] = {key: i + 1 for i, key in enumerate(LEVEL_ORDER)}
 
 
+def saturation_level_sat(w: WinnerV2) -> str:
+    """El nivel de la vista «todos» solo con el explorador ``sat-v1`` (la regla de D-530, sin la marca)."""
+    if w.gate_passed:
+        if w.sat_view_m == 1:
+            return LEVEL_MUY_BAJA
+        if w.sat_view_m == 2:
+            return LEVEL_BAJA
+        if w.sat_view_m in (3, 4):
+            return LEVEL_MEDIA
+        return LEVEL_ALTA
+    return LEVEL_DESCARTABLE
+
+
+#: D-561 (propuesta, agente-marca): identidades con el mismo nombre propio (``marca-v1``) desde las que el nivel no
+#: puede bajar de «media» / «alta»: la saturación efectiva es el máximo de ``n_suppliers`` y la marca.
+BRAND_FLOOR_MEDIA = int(bs.BRAND_V1["floor_media"])
+BRAND_FLOOR_ALTA = int(bs.BRAND_V1["floor_alta"])
+
+
+def brand_floor(w: WinnerV2) -> str | None:
+    """«media» / «alta» cuando la compuerta de valor pasó y ≥ 3 / ≥ 5 identidades venden el producto con su nombre
+    propio (``brand_suppliers``, ya con las guardas de coherencia, tipo y uso); None si no hay piso."""
+    n = getattr(w, "brand_suppliers", None)
+    if not w.gate_passed or n is None:
+        return None
+    return LEVEL_ALTA if n >= BRAND_FLOOR_ALTA else LEVEL_MEDIA if n >= BRAND_FLOOR_MEDIA else None
+
+
 def saturation_level(w: WinnerV2) -> str:
     """Nivel de saturación de la vista «todos, de menos a más saturados» (propuesta D-530).
 
@@ -58,16 +87,16 @@ def saturation_level(w: WinnerV2) -> str:
     - cualquier otro caso → **descartable**: la compuerta de valor lo rechazó (``gate_passed`` False, con motivo
       en ``gate_failed``) o el explorador nunca lo evaluó (``explorer_version`` nulo: 0 o ≥ 5 proveedores
       observados — ``sat-v1`` solo puntúa 1 ≤ k ≤ 4, docs/winners-v2.md §14).
+
+    D-561 (propuesta, agente-marca): con ``brand_suppliers`` ≥ 3 el nivel es al menos «media» y con ≥ 5 al menos
+    «alta» (:func:`brand_floor`); ``winners.py:_level_expr`` hace lo mismo con ``GREATEST``. La competencia por
+    concepto no mueve el nivel (D-562).
     """
-    if w.gate_passed:
-        if w.sat_view_m == 1:
-            return LEVEL_MUY_BAJA
-        if w.sat_view_m == 2:
-            return LEVEL_BAJA
-        if w.sat_view_m in (3, 4):
-            return LEVEL_MEDIA
-        return LEVEL_ALTA
-    return LEVEL_DESCARTABLE
+    lvl = saturation_level_sat(w)
+    floor = brand_floor(w)
+    if floor is not None and LEVEL_RANK[floor] > LEVEL_RANK[lvl]:
+        return floor
+    return lvl
 
 
 class V2Pagination(PageNumberPagination):
@@ -349,6 +378,34 @@ def winner_concept(w: WinnerV2 | None) -> dict | None:
         "clusters": bd.get("clusters"),
         "own_suppliers": bd.get("own_suppliers"),
         "examples": [e for e in (bd.get("examples") or []) if isinstance(e, dict)],
+        "use_words": [str(u) for u in (bd.get("use_needed") or [])],
+        "use_suppliers": bd.get("use_suppliers"),
+        "use_mismatch": bool(bd.get("use_mismatch")),
+    }
+
+
+def winner_brand(w: WinnerV2 | None) -> dict | None:
+    """Competencia por marca o nombre propio ``marca-v1`` of a winner (D-524, D-560…D-564): the name in the title
+    («truly», «rainbow light»), the supplier identities selling the product with that name in today's catalogue (own
+    included; coherent listings of the same product type and use), every identity with the name (any product), whether
+    a guard (use or type) protected the card, whether the name raised its level and from which one, and up to 5
+    listings of other suppliers. None when the build was not measured (``score_brand_competition``)."""
+    if w is None or getattr(w, "brand_version", None) is None:
+        return None
+    bd = w.brand_breakdown if isinstance(w.brand_breakdown, dict) else {}
+    base = saturation_level_sat(w)
+    return {
+        "version": w.brand_version,
+        "phrase": w.brand_phrase,
+        "suppliers": w.brand_suppliers,
+        "listings": w.brand_listings,
+        "lexical_suppliers": bd.get("lexical_suppliers"),
+        "use_words": [str(u) for u in (bd.get("use_needed") or [])],
+        "protected": bool(bd.get("use_blocked") or bd.get("type_blocked")),
+        "raises_level": saturation_level(w) != base,
+        "level_without": base,
+        "clusters": bd.get("clusters"),
+        "examples": [e for e in (bd.get("examples") or []) if isinstance(e, dict)],
     }
 
 
@@ -376,6 +433,7 @@ def winner_detail(w: WinnerV2 | None) -> dict | None:
         "concept_competition": winner_concept(w),
         "vigencia": w.vigencia,
         "last_seen_max": w.last_seen_max,
+        "brand_competition": winner_brand(w),
     }
 
 
@@ -493,6 +551,7 @@ def winner_cards(winners: Sequence[WinnerV2], ot: OptionalTables, *, m: int | No
                 "explorer": xp,
                 "type_competition": winner_type(w),
                 "concept_competition": winner_concept(w),
+                "brand_competition": winner_brand(w),
                 "markup_warning": card_markup_warning(w),
                 # vigencia del censo vig-v1 (H-544, agente-vigencia); None = build no medido (mark_vigencia)
                 "vigencia": w.vigencia,
