@@ -2894,3 +2894,13 @@ Tamaño máximo de clúster según el método (T12):
 - La primera petición en frío tardó 14.7 s con la rama y 5.7 s con `desarrollo`; no medido por qué.
 - Todo está precalculado: una columna entera más en el `CASE`/`GREATEST` del nivel y una clave JSON en el orden del concepto.
 - Evidencia: [§5](../evidencia/2026-09-28-competencia-marca.md), `competencia-marca/api-tiempos.json`, `api-tiempos-desarrollo.json`.
+
+## H-577 · 2026-09-28 · [Héroes escondidos] Primera tanda de la cola D-555 en Dropi: 2 héroes rescatados, 1 probable y 1 «único» corregido a saturado
+- Cola: `sonda-dropi-28/heroes-escondidos.sql` y `.txt`. Son los 25 primeros por `rank_v2` de `cv2.8` con 1 proveedor, vistos en el censo, concepto ≥ 7, sin piso de marca y sin catálogo. Búsquedas en `lote10-heroes-escondidos.json`.
+- **Rescatados:**
+  - Peti Poop (494596): spray para el inodoro antes de usarlo. En IA solo salen cepillos, limpiadores y protectores. El concepto «eliminador olor» (13) lo enterraba.
+  - Chaleco moldeador de brazos 3 en 1 (1829898): solo CREACIONES JQ tiene ese uso; los demás chalecos son de torso. El concepto «chaleco moldeador» (7) lo enterraba.
+- **Probable:** amuleto pájaro macuaco (1924860). 2,000 uds en inventario privado y la IA no trae otro igual, pero tampoco trae el propio.
+- **Corrección:** «super magnesio y ashwagandha» (1085004) no es único. Con IA salen ≥ 6 proveedores con el mismo combo; en H-541 se había contado entre los únicos porque solo se buscó por nombre. La página del dueño está corregida (versión 2).
+- **Marca a medias:** «G SHOCK PLUS» (1917098) tiene 4 identidades con «g shock» en Clásica, pero `brand_suppliers` < 3 en su clúster.
+- **Concepto que tenía razón (mismo uso, marca única):** ToroX (vigorizante), Muqi (despigmentante), Colvid (multivitamínico) y Base Serum 10 (base de maquillaje).

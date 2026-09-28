@@ -1,0 +1,27 @@
+pid | rank_v2 | concepto | consultas | costo | uds | titulo
+1744080 | 3 | 26 | ["base maquillaje"] | 15970.0 | 46.0 | 135099- BASE DE MAQUILLAJE SERUM 10
+683003 | 15 | 160 | ["producto"] | 17500.0 | 0.0 | ¡PRODUCTO NUEVO! KIT DE RELOJ MASTER
+448688 | 17 | 10 | ["porta magnetico"] | 11500.0 | 0.0 | PORTA CUCHILLOS MAGNETICO
+494596 | 29 | 13 | ["eliminador olor"] | 15000.0 | 0.0 | Eliminador Olor baño Peti Poop-Unidad ⚡
+535357 | 32 | 667 | ["cepillo", "brush"] | 11502.0 | 162.0 | SET X3 DE CEPILLOS CLEANHOME
+2277644 | 35 | 10 | ["poedagar"] | 45000.0 | 0.0 | 796 POEDAGAR DOBLE CALENDARIO METAL DAMA
+357473 | 38 | 64 | ["despigmentante"] | 14000.0 | 662.0 | DESPIGMENTANTE MUQI + OBSEQUIO
+2132277 | 40 | 45 | ["camiseta oversize", "franela oversize"] | 39900.0 | 62.0 | Camiseta Oversize Michael Jackson™ –  Re
+2127479 | 56 | 28 | ["calendario"] | 42000.0 | 0.0 | 708-POEDAGAR METAL CALENDARIO DAMA
+8592 | 62 | 180 | ["cadena"] | 14000.0 | 0.0 | Cadena Hamsa en Acero Inoxidable
+1829898 | 67 | 7 | ["chaleco moldeador"] | 21000.0 | 0.0 | CHALECO MOLDEADOR DE BRAZOS 3 EN 1
+2113545 | 70 | 7 | ["vigorizante"] | 14000.0 | 483.0 | ToroX Vigorizante 125mL
+1891190 | 74 | 16 | ["buso perchado", "hoodie perchado", "perchado"] | 34900.0 | 0.0 | Buso Algodon Perchado Niño Capygafa Azul
+2194162 | 83 | 15 | ["rinonera deportiva", "canguro deportiva"] | 12000.0 | 0.0 | Riñonera Deportiva Canguro NA-BELT05
+1848991 | 84 | 7 | ["sudadera bota", "jogger bota"] | 16000.0 | 0.0 | SUDADERA BOTA RECTA DAMA MARFIL
+1085004 | 90 | 10 | ["magnesio ashwagandha"] | 18000.0 | 100.0 | super  magnesio  y ashwagandha IMVIMA
+1852036 | 96 | 7 | ["sudadera bota", "jogger bota"] | 16000.0 | 0.0 | SUDADERA BOTA RECTA DAMA AVENA
+2204612 | 98 | 8 | ["camiseta retro", "franela retro"] | 25000.0 | 0.0 | Camiseta Mario Bros 1985 Diseño Retro 30
+2029218 | 99 | 9 | ["silbato"] | 10000.0 | 0.0 | Silbato Pito Fox40
+2103724 | 108 | 64 | ["multivitaminico"] | 17000.0 | 0.0 | MULTIVITAMINICO COLVID
+1917098 | 110 | 26 | ["shock"] | 29900.0 | 0.0 | G SHOCK PLUS
+1919232 | 125 | 9 | ["vacumterapia manual"] | 20000.0 | 0.0 | Vacumterapia manual 6 ventosas
+1924860 | 128 | 25 | ["pajaro"] | 13500.0 | 2000.0 | Dropi cuporiginal pájaro macuaconamuleto
+1951882 | 135 | 25 | ["fort"] | 14600.0 | 0.0 | FORT.PLUS 500ML
+1760747 | 154 | 358 | ["camiseta", "franela"] | 22000.0 | 0.0 | CAMISETA ANBU SPC
+-- 25 filas

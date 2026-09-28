@@ -91,7 +91,7 @@ footer { color: var(--muted); font-size: 13px; }
   <header>
     <p class="eyebrow">Market Saturation Engine · 28 sep 2026 · sesión de Dropi</p>
     <h1>Verificación en Dropi</h1>
-    <p class="lede">Busqué en Dropi <strong>70 candidatos</strong> que el sistema daba como «un solo proveedor», con <strong>132 búsquedas</strong>. <strong>28 se confirman como únicos</strong> y valen la pena, y <strong>19 eran falsos únicos</strong>: Dropi muestra el mismo producto en 4 a 42 proveedores.</p>
+    <p class="lede">Busqué en Dropi <strong>70 candidatos</strong> que el sistema daba como «un solo proveedor», con <strong>132 búsquedas</strong>. <strong>27 se confirman como únicos</strong> y valen la pena (corregí uno a las 17:30), <strong>2 héroes más aparecieron escondidos</strong> detrás de un concepto concurrido, y <strong>19 eran falsos únicos</strong>: Dropi muestra el mismo producto en 4 a 42 proveedores.</p>
     <div class="method">
       <div><b>Por nombre</b><span>Buscador «Clásico» con la marca o el nombre exacto. Si sale otra tienda con el mismo nombre, hay competencia directa.</span></div>
       <div><b>Por descripción (IA)</b><span>Buscador «IA» de Dropi con otras palabras. Muestra los parecidos del mismo tipo de producto.</span></div>
@@ -117,6 +117,15 @@ footer { color: var(--muted); font-size: 13px; }
     <div class="grid">{{GADGETS}}</div>
   </section>
 
+  <section>
+    <div class="sec-head">
+      <p class="eyebrow">Héroes escondidos · rescatados</p>
+      <h2>Únicos que el concepto estaba enterrando</h2>
+      <p>Tienen un solo proveedor y un uso propio, pero su palabra genérica («chaleco», «eliminador de olor») está llena. Es el caso del peluche para cólicos: aquí se verificaron con el buscador IA de Dropi antes de darlos por saturados.</p>
+    </div>
+    <div class="grid">{{RESCATADOS}}</div>
+  </section>
+
   <section class="bad">
     <div class="sec-head">
       <p class="eyebrow">Falsos únicos</p>
@@ -137,11 +146,12 @@ footer { color: var(--muted); font-size: 13px; }
 
   <div class="two">
     <div class="box">
-      <h2>Qué cambia en el sistema</h2>
+      <h2>Qué cambia en el sistema (ya aplicado en cv2.8)</h2>
       <ol>
-        <li>La competencia por concepto (buscar como lo haría un dropshipper) ya está fusionada y entra en el refresco cv2.8. En la cabeza baja lo saturado de ≈ 38 % a ≈ 17 %.</li>
-        <li>Falla con las marcas (Truly, Rainbow Light): falta contar por marca en la base local, que ya tiene ≈ 90 % de lo que Dropi muestra en estas búsquedas.</li>
-        <li>Antes de entregarte una lista, la cabeza de cada categoría pasa por esta verificación en Dropi: nombre, IA y foto.</li>
+        <li><b>Marca:</b> si otros proveedores venden el mismo nombre propio (Truly, Rainbow Light, Ultrapods), el producto sube de nivel: con 3 o más pasa a «media» y con 5 o más a «alta». Frente a estas búsquedas en Dropi no dio ninguna falsa alarma en los 27 únicos.</li>
+        <li><b>Protección de héroes:</b> el parecido de concepto ya no baja un producto de 1–2 proveedores cuando su uso es distinto (cólicos, piernas hinchadas, spray, snack…). Además, «bolsa» dejó de confundirse con «bolso».</li>
+        <li><b>Vigencia:</b> los productos que no vemos desde junio van al final de su nivel con la etiqueta «Sin ver en Dropi desde…». De una muestra, el 60 % ya no existía.</li>
+        <li><b>Verificación en Dropi</b> de la cabeza de cada categoría y de la cola de «posibles héroes escondidos» antes de entregarte una lista.</li>
       </ol>
     </div>
     <div class="box">
@@ -155,5 +165,5 @@ footer { color: var(--muted); font-size: 13px; }
     </div>
   </div>
 
-  <footer>Veredictos del orquestador, leídos en las respuestas del buscador de Dropi del 28 sep 2026 (13:10–14:30). Datos crudos: docs/evidencia/sonda-dropi-28/. Costo = precio al que vende el proveedor, sin usar el precio sugerido.</footer>
+  <footer>Veredictos del orquestador, leídos en las respuestas del buscador de Dropi del 28 sep 2026 (13:10–17:30). Datos crudos: docs/evidencia/sonda-dropi-28/. Costo = precio al que vende el proveedor, sin usar el precio sugerido.</footer>
 </div>

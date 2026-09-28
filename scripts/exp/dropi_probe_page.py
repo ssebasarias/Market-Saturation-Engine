@@ -33,7 +33,6 @@ CUIDADO = [
     (1084719, "4 presentaciones, todas de Elite Dropshipping."),
     (2103724, "Solo DiazNaturals."),
     (2217542, "Otros venden guanábana en gotas o bitters, no en gomitas."),
-    (1085004, "Solo Mega Naturales Galeras con esa combinación."),
     (1744080, "Marca propia de Mundo Tendencias / Serum 10."),
 ]
 GADGETS = [
@@ -59,6 +58,13 @@ MODELO_UNICO = [
     (2089650, "lonchera: 20 en IA"),
     (535357, "set de cepillos de limpieza: 18 en IA"),
     (1920162, "cebo para cucarachas: 20 en IA"),
+    (1085004, "magnesio + ashwagandha: al menos 6 proveedores con el mismo combo en IA (corregido 17:30)"),
+]
+# Héroes rescatados de la cola «posibles héroes escondidos» (D-555): 1 proveedor, concepto concurrido, uso único.
+RESCATADOS = [
+    (494596, "Spray para el inodoro antes de usarlo: en IA solo salen cepillos, limpiadores y protectores; nadie más vende este uso. El concepto «eliminador de olor» (13) lo enterraba."),
+    (1829898, "Moldeador de brazos: en IA el único con ese uso es CREACIONES JQ; los demás chalecos son de torso. El concepto «chaleco moldeador» (7) lo enterraba."),
+    (1924860, "Probable: 2.000 uds en inventario privado y la IA no trae otro amuleto de pájaro macuaco (tampoco trajo el propio: sin concluir)."),
 ]
 # Falsos únicos: el sistema los daba con 1 proveedor y Dropi muestra el mismo producto en varios.
 SATURADOS = [
@@ -132,7 +138,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--out", required=True)
     a = ap.parse_args()
-    pids = [p for p, _ in CUIDADO + GADGETS] + [p for p, _ in MODELO_UNICO] + [p for p, *_ in SATURADOS]
+    pids = [p for p, _ in CUIDADO + GADGETS + RESCATADOS] + [p for p, _ in MODELO_UNICO] + [p for p, *_ in SATURADOS]
     data = fetch(pids)
     tpl = open(os.path.join(os.path.dirname(__file__), "dropi_probe_page.tpl.html"), encoding="utf-8").read()
 
@@ -143,6 +149,7 @@ def main():
                 f'<span>{html.escape(sup or "?")} · {money(cost)}</span></div><em>{right}</em></li>')
 
     out = tpl.replace("{{CUIDADO}}", "".join(card(p, n, data) for p, n in CUIDADO))
+    out = out.replace("{{RESCATADOS}}", "".join(card(p, n, data) for p, n in RESCATADOS))
     out = out.replace("{{GADGETS}}", "".join(card(p, n, data) for p, n in GADGETS))
     out = out.replace("{{MODELO}}", "".join(small(p, html.escape(n)) for p, n in MODELO_UNICO))
     out = out.replace("{{SATURADOS}}", "".join(
