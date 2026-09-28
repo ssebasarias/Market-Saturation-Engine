@@ -1,13 +1,15 @@
 // Explorador por saturación (sat-v1, D-420…D-429; docs/ui-v2.md §«Explorador por saturación»).
 // "Pocos proveedores" es relativo: cada dropshipper elige cuántos acepta como máximo (1, 2, 3 o 4) y la lista muestra
 // los productos que, con alta probabilidad, venden como mucho esos proveedores, con su margen y un puntaje.
-import { Users, ShieldCheck, TrendingUp, Package, Info, Star, AlertTriangle } from 'lucide-react'
+import { Users, ShieldCheck, TrendingUp, Package, Info, Star, AlertTriangle, Layers } from 'lucide-react'
 import { Img, fmtN, money, pct, plural, dominioLabel, GATE_LABEL } from './shared.jsx'
 
 export const MAX_SUPPLIERS = [1, 2, 3, 4]
 
 export const EXPLORER_ORDERINGS = [
   ['score_m', 'Puntaje (seguridad, margen, señales)'],
+  ['score_type', 'Puntaje, menos competencia del tipo primero'],
+  ['type', 'Menos competencia del tipo'],
   ['p_m', 'Más seguro'],
   ['margin_abs', 'Más margen en pesos'],
   ['margin_pct', 'Más margen en %'],
@@ -21,6 +23,34 @@ export const DEFAULT_MIN_MARGIN = '20000'
 export const MIN_MARGIN_OPTIONS = [['20000', 'Ganancia ≥ $20.000'], ['30000', 'Ganancia ≥ $30.000'], ['40000', 'Ganancia ≥ $40.000'], ['60000', 'Ganancia ≥ $60.000'], ['80000', 'Ganancia ≥ $80.000']]
 export const MIN_MARGIN_PCT_OPTIONS = [['', 'Margen %: cualquiera'], ['0.3', 'Margen ≥ 30 %'], ['0.4', 'Margen ≥ 40 %'], ['0.5', 'Margen ≥ 50 %']]
 export const SEEN_OPTIONS = [['', 'Proveedores vistos: cualquiera'], ['1', 'Vistos: 1'], ['2', 'Vistos: 2'], ['3', 'Vistos: 3'], ['4', 'Vistos: 4']]
+
+// Competencia del tipo tipo-v1 (D-505…D-506): proveedores que venden productos del mismo tipo, no del mismo modelo.
+export const TYPE_LEVEL_LABEL = { low: 'baja', mid: 'media', high: 'alta' }
+export const TYPE_LEVEL_OPTIONS = [['', 'cualquiera'], ['low', 'baja (≤ 10)'], ['low,mid', 'baja o media (≤ 40)'], ['mid', 'media (11–40)'], ['high', 'alta (> 40)']]
+
+export function typeCountLabel(value, counts) {
+  if (!counts || value === '') return ''
+  const n = value.split(',').reduce((a, k) => a + (counts[k] || 0), 0)
+  return ` (${fmtN(n)})`
+}
+
+// "340 proveedores venden productos de este tipo": the product type (head noun + similar title), not the exact model
+export function TypeLine({ t, long = false }) {
+  if (!t) return null
+  const lvl = TYPE_LEVEL_LABEL[t.level] || '—'
+  const what = t.noun ? `«${t.noun}» parecidos` : 'productos parecidos'
+  const tip = `Competencia del tipo ${lvl}: ${fmtN(t.suppliers)} proveedores venden ${what} (mismo tipo de producto y título parecido, aunque no sea el mismo modelo)`
+    + (t.noun && t.noun_suppliers != null ? `; ${fmtN(t.noun_suppliers)} venden algún «${t.noun}».` : '.')
+    + ' El cliente compara con todos ellos.'
+  return (
+    <div className={`sx-type ${t.level || ''}`} title={tip}>
+      <Layers size={13} />
+      <span>Competencia del tipo <b>{lvl}</b>: {fmtN(t.suppliers)} {t.suppliers === 1 ? 'proveedor vende' : 'proveedores venden'} {what}
+        {long && t.noun && t.noun_suppliers != null && <span className="v2-muted"> · {fmtN(t.noun_suppliers)} venden algún «{t.noun}»</span>}
+      </span>
+    </div>
+  )
+}
 
 const SIGNAL_LABEL = { variable: 'variantes', verified_supplier: 'proveedor verificado', photos: '≥ 3 fotos', stock: 'stock ≥ 100' }
 
@@ -72,6 +102,10 @@ export function ExplorerHelp({ m }) {
         <li><b>Puntaje ★</b> (ej. 5,43): el entero es la seguridad (5 = la más alta), el primer decimal el margen
           (0–5; cada punto duplica la ganancia: $5.000, $10.000 … $80.000) y el segundo las señales de producto
           establecido (variantes, proveedor verificado, ≥ 3 fotos, stock ≥ 100).</li>
+        <li><b>Competencia del tipo</b>: cuántos proveedores venden productos del <i>mismo tipo</i> con un título
+          parecido (p. ej. otros relojes de dama), aunque no sean el mismo modelo. El cliente compara con todos ellos:
+          baja ≤ 10 proveedores, media 11–40, alta &gt; 40. «Orden: puntaje, menos competencia del tipo primero» pone,
+          dentro de la misma seguridad, primero los tipos menos comunes.</li>
         <li><b>Demanda</b>: dropshippers que separaron unidades del producto en un inventario propio y unidades que ya
           salieron. Es un indicio, no ventas confirmadas, y también significa más competencia entre dropshippers.</li>
       </ul>
@@ -119,6 +153,8 @@ export function ExplorerCard({ w, m, onOpen }) {
             {ci && <div className="v2-muted">probable: {ci[0] === ci[1] ? fmtN(ci[0]) : `${fmtN(ci[0])}–${fmtN(ci[1])}`} (90 %)</div>}
           </div>
         </div>
+
+        <TypeLine t={w.type_competition} />
 
         <div className="v2-pbar" title={`Probabilidad de que lo vendan como máximo ${m} proveedores`}>
           <div className="v2-pbar-head">

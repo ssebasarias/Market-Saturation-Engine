@@ -250,6 +250,26 @@ def winner_explorer(w: WinnerV2 | None, m: int | None = None) -> dict | None:
     }
 
 
+def winner_type(w: WinnerV2 | None) -> dict | None:
+    """Competencia del tipo ``tipo-v1`` of a winner (D-505): identities selling the same product type (own included),
+    its listings, the level (low / mid / high), the head noun, the identities of the whole noun and up to 5 listings of
+    other suppliers of the type. None when the build was not measured (``score_type_competition``)."""
+    if w is None or getattr(w, "type_version", None) is None:
+        return None
+    tb = w.type_breakdown if isinstance(w.type_breakdown, dict) else {}
+    return {
+        "version": w.type_version,
+        "suppliers": w.type_suppliers,
+        "listings": w.type_listings,
+        "level": w.type_level,
+        "noun": tb.get("noun"),
+        "noun_suppliers": tb.get("noun_suppliers"),
+        "own_identities": tb.get("own_identities"),
+        "nearest_other_sim": tb.get("nearest_other_sim"),
+        "examples": [e for e in (tb.get("examples") or []) if isinstance(e, dict)],
+    }
+
+
 def winner_detail(w: WinnerV2 | None) -> dict | None:
     if w is None:
         return None
@@ -263,6 +283,7 @@ def winner_detail(w: WinnerV2 | None) -> dict | None:
         "build_version": w.build_version,
         "ranking": winner_ranking(w),
         "explorer": winner_explorer(w),
+        "type_competition": winner_type(w),
     }
 
 
@@ -369,6 +390,7 @@ def winner_cards(winners: Sequence[WinnerV2], ot: OptionalTables, *, m: int | No
                 "family_title": parent.canonical_title if parent else None,
                 "build_version": c.build_version,
                 "explorer": xp,
+                "type_competition": winner_type(w),
                 "markup_warning": card_markup_warning(w),
             }
         )

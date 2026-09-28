@@ -14,7 +14,7 @@ import { fetchOverviewV2, fetchWinnersV2 } from '../../api.js'
 import ClusterDrawer from './ClusterDrawer.jsx'
 import {
   DEFAULT_MIN_MARGIN, EXPLORER_ORDERINGS, ExplorerCard, ExplorerHelp, MarkupWarning, MIN_MARGIN_OPTIONS, MIN_MARGIN_PCT_OPTIONS, MIN_P_OPTIONS,
-  SEEN_OPTIONS, SupplierChips,
+  SEEN_OPTIONS, SupplierChips, TYPE_LEVEL_OPTIONS, typeCountLabel,
 } from './SaturationExplorer.jsx'
 import {
   BASES, BASIS_LABEL, CandidateBadge, DemoBanner, GATE_LABEL, Img, PBar, Pager, STATUSES, STATUS_LABEL, StatusBadge, TIERS,
@@ -111,6 +111,7 @@ export default function WinnersV2() {
   const [maxPrice, setMaxPrice] = useState('')
   const [seen, setSeen] = useState('')
   const [scopeAll, setScopeAll] = useState(false)
+  const [typeLevel, setTypeLevel] = useState('') // competencia del tipo (D-505): '', 'low', 'low,mid', 'mid', 'high'
   const [counts, setCounts] = useState(null)
   const dq = useDebounced(q)
   const dMinPrice = useDebounced(minPrice, 500)
@@ -119,7 +120,7 @@ export default function WinnersV2() {
 
   useEffect(() => { fetchOverviewV2().then(setOv).catch(() => setOv(null)) }, [])
   useEffect(() => { setPage(1) }, [dq, status, basis, tier, dominio, ordering, candidate, deliverable, maxSup, xOrdering,
-    onlyValue, minP, minMargin, minMarginPct, dMinPrice, dMaxPrice, seen, scopeAll])
+    onlyValue, minP, minMargin, minMarginPct, dMinPrice, dMaxPrice, seen, scopeAll, typeLevel])
   useEffect(() => {
     // Cancel the previous request: a slower answer (or the 404 of page N with new filters, before the
     // page resets to 1) must not overwrite the newer one (H-195).
@@ -130,7 +131,7 @@ export default function WinnersV2() {
           max_suppliers: maxSup, q: dq, dominio, ordering: xOrdering, deliverable: onlyValue ? 1 : undefined,
           min_p: minP, min_margin: minMargin, min_margin_pct: minMarginPct,
           min_price: dMinPrice === '' ? undefined : Number(dMinPrice), max_price: dMaxPrice === '' ? undefined : Number(dMaxPrice),
-          suppliers: seen, scope: scopeAll ? 'all' : undefined, page,
+          suppliers: seen, scope: scopeAll ? 'all' : undefined, type_level: typeLevel || undefined, page,
         }
       : { q: dq, status, basis, tier, dominio, ordering, candidate, deliverable, page }
     fetchWinnersV2(params, { signal: ctrl.signal })
@@ -142,7 +143,7 @@ export default function WinnersV2() {
       .finally(() => { if (!ctrl.signal.aborted) setLoading(false) })
     return () => ctrl.abort()
   }, [dq, status, basis, tier, dominio, ordering, candidate, deliverable, page, explorer, maxSup, xOrdering, onlyValue,
-    minP, minMargin, minMarginPct, dMinPrice, dMaxPrice, seen, scopeAll])
+    minP, minMargin, minMarginPct, dMinPrice, dMaxPrice, seen, scopeAll, typeLevel])
 
   // Chip counts (meta.explorer_counts) with the explorer's value filters, in both modes: one small request
   useEffect(() => {
@@ -150,12 +151,12 @@ export default function WinnersV2() {
     fetchWinnersV2({
       max_suppliers: maxSup || 1, page_size: 1, min_margin: minMargin, min_margin_pct: minMarginPct,
       min_price: dMinPrice === '' ? undefined : Number(dMinPrice), max_price: dMaxPrice === '' ? undefined : Number(dMaxPrice),
-      dominio: explorer ? dominio : undefined,
+      dominio: explorer ? dominio : undefined, type_level: explorer && typeLevel ? typeLevel : undefined,
     }, { signal: ctrl.signal })
       .then((d) => { if (!ctrl.signal.aborted) setCounts(d.explorer_counts || null) })
       .catch(() => {})
     return () => ctrl.abort()
-  }, [maxSup, explorer, minMargin, minMarginPct, dMinPrice, dMaxPrice, dominio])
+  }, [maxSup, explorer, minMargin, minMarginPct, dMinPrice, dMaxPrice, dominio, typeLevel])
 
   const byStatus = (candidate ? ov?.winners?.candidates_by_status : ov?.winners?.by_status) || {}
   const noun = explorer ? ['producto', 'productos'] : candidate ? ['ganador', 'ganadores'] : ['clúster', 'clústeres']
@@ -213,6 +214,12 @@ export default function WinnersV2() {
             title="Filtra por el número de proveedores que vimos vendiéndolo">
             {SEEN_OPTIONS.filter(([v]) => v === '' || Number(v) <= Number(maxSup)).map(([v, l]) => <option key={v} value={v}>{l}</option>)}
           </select>
+          {(data?.type_version || typeLevel) && (
+            <select value={typeLevel} onChange={(e) => setTypeLevel(e.target.value)} aria-label="Competencia del tipo"
+              title="Proveedores que venden productos del mismo tipo (título parecido), aunque no sean el mismo modelo: el cliente compara con todos">
+              {TYPE_LEVEL_OPTIONS.map(([v, l]) => <option key={v} value={v}>Competencia del tipo: {l}{typeCountLabel(v, data?.type_counts)}</option>)}
+            </select>
+          )}
           <select value={xOrdering} onChange={(e) => setXOrdering(e.target.value)} aria-label="Orden">
             {EXPLORER_ORDERINGS.map(([v, l]) => <option key={v} value={v}>Orden: {l}</option>)}
           </select>

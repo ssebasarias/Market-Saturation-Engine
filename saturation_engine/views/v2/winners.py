@@ -51,9 +51,13 @@ ORDERINGS = {
     "margin_pct": (F("value_margin_rel").desc(nulls_last=True), F("value_score").desc(nulls_last=True)),
     "demand": (F("demand_users").desc(nulls_last=True), F("demand_units").desc(nulls_last=True),
                F("value_score").desc(nulls_last=True)),
+    # competencia del tipo tipo-v1 (D-505): fewer suppliers of the product type first; unmeasured rows last
+    "type": (F("type_suppliers").asc(nulls_last=True), F("value_score").desc(nulls_last=True)),
 }
 #: Orderings that read P(S ≤ m) of the chosen view.
-M_ORDERINGS = ("score_m", "p_m")
+M_ORDERINGS = ("score_m", "p_m", "score_type")
+#: ``?type_level=`` values (tipo-v1) and their order in ``score_type`` (unmeasured = after high).
+TYPE_LEVELS = ("low", "mid", "high")
 
 
 def _band_expr(field: str):
@@ -67,7 +71,24 @@ def _m_ordering(key: str, m: int):
     field = f"p_le{m}"
     if key == "p_m":
         return (F(field).desc(nulls_last=True), F("value_score").desc(nulls_last=True))
+    if key == "score_type":
+        # D-506: inside the same safety band, less type competition first, then the value order of score_m
+        return (F("x_band").desc(), F("x_type").asc(), F("value_score").desc(nulls_last=True),
+                F(field).desc(nulls_last=True))
     return (F("x_band").desc(), F("value_score").desc(nulls_last=True), F(field).desc(nulls_last=True))
+
+
+def _type_rank_expr():
+    """0 / 1 / 2 for low / mid / high type competition, 3 when not measured."""
+    return Case(*(When(type_level=lv, then=Value(i)) for i, lv in enumerate(TYPE_LEVELS)), default=Value(3),
+                output_field=IntegerField())
+
+
+def type_counts(qs) -> dict:
+    """Rows of ``qs`` per type-competition level (``none`` = not measured): the counts of the type chips."""
+    agg = qs.aggregate(**{lv: Count("id", filter=Q(type_level=lv)) for lv in TYPE_LEVELS},
+                       none=Count("id", filter=Q(type_level__isnull=True)))
+    return {k: agg[k] for k in (*TYPE_LEVELS, "none")}
 
 
 def _float_param(params, name: str, errors: dict, *, lo: float = 0.0, hi: float | None = None) -> float | None:
@@ -263,6 +284,22 @@ class WinnersV2View(APIView):
         elif deliverable:
             errors["deliverable"] = "Use 1 o 0."
 
+        # competencia del tipo tipo-v1 (D-505): ?type_level=low,mid (baja / media / alta) and ?max_type_suppliers=N;
+        # the explorer chips count with them too. type_counts (meta) is taken before the level filter.
+        qs_before_type = qs
+        levels = [x.lower() for x in split_param(params.get("type_level"))]
+        bad = [x for x in levels if x not in TYPE_LEVELS]
+        if bad:
+            errors["type_level"] = f"Valores inválidos {bad}; use {list(TYPE_LEVELS)}."
+        elif levels:
+            qs = qs.filter(type_level__in=levels)
+            value_q &= Q(type_level__in=levels)
+        v = _float_param(params, "max_type_suppliers", errors, lo=1.0)
+        if v is not None:
+            qs = qs.filter(type_suppliers__lte=v)
+            value_q &= Q(type_suppliers__lte=v)
+            qs_before_type = qs_before_type.filter(type_suppliers__lte=v)
+
         ordering = (params.get("ordering") or ("score" if m is None else "score_m")).strip()
         key = ordering.lstrip("-")
         if key not in ORDERINGS and key not in M_ORDERINGS:
@@ -273,8 +310,10 @@ class WinnersV2View(APIView):
         if errors:
             return Response(errors, status=400)
         if key in M_ORDERINGS:
-            if key == "score_m":
+            if key in ("score_m", "score_type"):
                 qs = qs.annotate(x_band=_band_expr(f"p_le{m}"))
+            if key == "score_type":
+                qs = qs.annotate(x_type=_type_rank_expr())
             order = _m_ordering(key, m)
         else:
             order = ORDERINGS[key]
@@ -290,6 +329,12 @@ class WinnersV2View(APIView):
                 "explorer_version": explorer, "max_suppliers": m}
         if m is not None or (params.get("explorer_counts") or "").strip() in ("1", "true"):
             meta["explorer_counts"] = explorer_counts(build, value_q) if explorer else None
+        # competencia del tipo (D-505): version of the build and rows per level of this list (without ?type_level)
+        type_version = (WinnerV2.objects.filter(build_version=build, type_version__isnull=False)
+                        .values_list("type_version", flat=True).first() if build else None)
+        meta["type_version"] = type_version
+        if type_version and (m is not None or (params.get("type_counts") or "").strip() in ("1", "true")):
+            meta["type_counts"] = type_counts(qs_before_type)
         paginator = V2Pagination(meta=meta)
         page = paginator.paginate_queryset(qs, request, view=self)
         data = WinnerCardSerializer(winner_cards(page, ot, m=m), many=True).data

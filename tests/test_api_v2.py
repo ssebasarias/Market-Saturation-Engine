@@ -449,6 +449,50 @@ class WinnersV2Tests(V2Base):
         assert cards[f9]["markup_warning"] is True and cards[f9]["explorer"]["markup_warning"] is True
         assert cards[f]["markup_warning"] is None  # no markup value stored for it
 
+    def test_type_competition_filter_order_and_card(self):
+        # D-505…D-506 (tipo-v1): filter by type level, order by type competition inside the safety band, card block
+        self._explorer_rows()
+        f, b, f9 = self.c_fountain.pk, self.c_brush.pk, self.c_f9.pk
+        d = self.client.get("/api/v2/winners/?max_suppliers=3").json()
+        assert d["type_version"] is None and "type_counts" not in d
+        assert d["results"][0]["type_competition"] is None
+
+        def set_type(w, n, level):
+            WinnerV2.objects.filter(pk=w.pk).update(
+                type_suppliers=n, type_listings=n + 2, type_level=level, type_version="tipo-v1",
+                type_breakdown={"noun": "fuente", "noun_suppliers": n * 3, "own_identities": 1,
+                                "nearest_other_sim": 0.91,
+                                "examples": [{"product_id": 7, "title": "Fuente de agua", "sim": 0.91}]})
+        set_type(self.w_fountain, 120, "high")
+        set_type(self.w_f9, 4, "low")  # brush: not measured
+        d = self.client.get("/api/v2/winners/?max_suppliers=3").json()
+        assert d["type_version"] == "tipo-v1"
+        assert d["type_counts"] == {"low": 1, "mid": 0, "high": 1, "none": 1}
+        assert [c["cluster_id"] for c in d["results"]] == [f, b, f9]  # default order unchanged
+        card = {c["cluster_id"]: c for c in d["results"]}[f]
+        tcomp = card["type_competition"]
+        assert tcomp["suppliers"] == 120 and tcomp["level"] == "high" and tcomp["noun"] == "fuente"
+        assert tcomp["noun_suppliers"] == 360 and tcomp["examples"][0]["title"] == "Fuente de agua"
+        assert self.ids("/api/v2/winners/?max_suppliers=3&type_level=low") == [f9]
+        assert self.ids("/api/v2/winners/?max_suppliers=3&type_level=low,mid") == [f9]
+        assert self.ids("/api/v2/winners/?max_suppliers=3&max_type_suppliers=10") == [f9]
+        # type_counts ignore ?type_level (they are the chips) but keep the other filters
+        d = self.client.get("/api/v2/winners/?max_suppliers=3&type_level=low").json()
+        assert d["type_counts"] == {"low": 1, "mid": 0, "high": 1, "none": 1}
+        # the explorer chips count with the type filter
+        assert d["explorer_counts"]["3"] == {"view": 1, "deliverable": 1}
+        # score_type: band first (fountain 5, brush 3, f9 1 at m = 3), then less type competition
+        assert self.ids("/api/v2/winners/?max_suppliers=3&ordering=score_type") == [f, b, f9]
+        WinnerV2.objects.filter(pk=self.w_f9.pk).update(p_le3=0.99)  # same band as the fountain now
+        assert self.ids("/api/v2/winners/?max_suppliers=3&ordering=score_type") == [f9, f, b]
+        assert self.ids("/api/v2/winners/?max_suppliers=3&ordering=score_m")[:2] == [f, f9]
+        assert self.ids("/api/v2/winners/?max_suppliers=4&ordering=type") == [f9, f, b]  # unmeasured last
+        det = self.client.get(f"/api/v2/clusters/{f9}/").json()["winner_detail"]
+        assert det["type_competition"]["suppliers"] == 4 and det["type_competition"]["level"] == "low"
+        for qs in ("max_suppliers=3&type_level=tiny", "max_suppliers=3&max_type_suppliers=0",
+                   "ordering=score_type"):
+            assert self.client.get(f"/api/v2/winners/?{qs}").status_code == 400, qs
+
     def test_invalid_params_are_400(self):
         for qs in ("status=FOO", "tier=HUGE", "min_p=abc", "min_p=1.5", "ordering=bogus"):
             r = self.client.get(f"/api/v2/winners/?{qs}")
