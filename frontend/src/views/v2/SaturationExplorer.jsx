@@ -2,7 +2,7 @@
 // "Pocos proveedores" es relativo: cada dropshipper elige cuántos acepta como máximo (1, 2, 3 o 4) y la lista muestra
 // los productos que, con alta probabilidad, venden como mucho esos proveedores, con su margen y un puntaje.
 import { Users, ShieldCheck, TrendingUp, Package, Info, Star, AlertTriangle } from 'lucide-react'
-import { Img, fmtN, money, pct, plural, dominioLabel } from './shared.jsx'
+import { Img, fmtN, money, pct, plural, dominioLabel, GATE_LABEL } from './shared.jsx'
 
 export const MAX_SUPPLIERS = [1, 2, 3, 4]
 
@@ -22,10 +22,6 @@ export const MIN_MARGIN_OPTIONS = [['20000', 'Ganancia ≥ $20.000'], ['30000', 
 export const MIN_MARGIN_PCT_OPTIONS = [['', 'Margen %: cualquiera'], ['0.3', 'Margen ≥ 30 %'], ['0.4', 'Margen ≥ 40 %'], ['0.5', 'Margen ≥ 50 %']]
 export const SEEN_OPTIONS = [['', 'Proveedores vistos: cualquiera'], ['1', 'Vistos: 1'], ['2', 'Vistos: 2'], ['3', 'Vistos: 3'], ['4', 'Vistos: 4']]
 
-const GATE_LABEL = {
-  precio_bajo: 'precio bajo (baratija)', margen_bajo: 'margen bajo', margen_desconocido: 'sin precio sugerido',
-  sin_stock: 'sin stock', titulo_generico: 'título genérico', sin_foto: 'sin foto válida', listing_kind: 'no es producto',
-}
 const SIGNAL_LABEL = { variable: 'variantes', verified_supplier: 'proveedor verificado', photos: '≥ 3 fotos', stock: 'stock ≥ 100' }
 
 // Chips «¿cuántos proveedores aceptas como máximo?». value '' = la lista del tester (candidatos v1, ≤ 2).

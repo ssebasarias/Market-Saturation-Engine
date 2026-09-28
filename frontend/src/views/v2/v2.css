@@ -11,6 +11,14 @@
   .brand small, .nav-pill { display: none; }
   .nav-links a { padding: 8px 10px; font-size: 13.5px; }
 }
+/* Phone width (H-510, agente-ux): 7 nav links + brand + build pill never fit in 390px, and .nav had
+   no wrap or scroll of its own, so the whole page (cards, filters, everything) was forced ~1150px wide
+   and scrolled sideways — unusable on a phone. The nav becomes its own horizontal strip instead. */
+@media (max-width: 700px) {
+  .nav { gap: 14px; padding: 10px 14px; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  .nav::-webkit-scrollbar { display: none; }
+  .nav-links { flex-shrink: 0; }
+}
 
 /* ---------- generic bits ---------- */
 .v2-muted { color: var(--text-mute); font-size: 12.5px; }

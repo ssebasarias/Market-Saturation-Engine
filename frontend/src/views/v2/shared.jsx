@@ -76,6 +76,16 @@ export const DOMINIO_LABEL = {
 }
 export const dominioLabel = (d) => (d ? DOMINIO_LABEL[d] || d : null)
 
+// Rules of the ranking-v2 value gate (saturation_engine/services/winners_v2/ranking.py REASON_*), in plain
+// Spanish for a dropshipper — shared by the tester's default list and the saturation explorer so the same
+// code never shows up raw as "excluido: precio_bajo" in one view and translated in the other (H-511).
+export const GATE_LABEL = {
+  precio_bajo: 'precio bajo (baratija)', margen_bajo: 'margen bajo', margen_absoluto_bajo: 'ganancia baja',
+  margen_desconocido: 'sin precio sugerido', sin_stock: 'sin stock', titulo_generico: 'título genérico',
+  sin_foto: 'sin foto válida', listing_kind: 'no es producto',
+}
+export const gateLabel = (codes) => (codes || []).map((c) => GATE_LABEL[c] || c).join(', ')
+
 export const LABELS = [
   { code: 'SAME', key: '1', text: 'Mismo producto', short: 'Mismo', cls: 'same' },
   { code: 'VARIANT', key: '2', text: 'Variante', short: 'Variante', cls: 'variant' },
