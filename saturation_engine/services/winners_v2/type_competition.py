@@ -79,7 +79,8 @@ TYPE_V1: dict = {
     # per supplier identity (H-529)
     "group_cut": 0.60,
     "catalog_min_models": 10,
-    "catalog_min_identities": 6,  # a brand line sold by a handful of suppliers (Chao Canas) is not a catalogue type
+    "catalog_min_identities": 6,  # a brand line sold by a handful of suppliers (Chao Canas) is not a catalogue type…
+    "catalog_models_any_identities": 30,  # … unless it has dozens of models (190 moto sliders, 85 caps of one shop)
     "catalog_min_mpi": 1.6,
     "query_chunk": 1024,
     "base_chunk": 8192,
@@ -541,11 +542,13 @@ class TypeRun:
 
 def catalog_kind(stats: Mapping, noun: str | None, cfg: Mapping = TYPE_V1) -> str:
     """``catalog`` («de catálogo / variedad»: many interchangeable models and suppliers that each sell several of them)
-    or ``hero`` (a distinctive product): ``models >= catalog_min_models``, ``identities >= catalog_min_identities`` and
-    ``mpi >= catalog_min_mpi`` (H-529)."""
-    if (noun and int(stats.get("models") or 0) >= int(cfg["catalog_min_models"])
-            and int(stats.get("identities") or 0) >= int(cfg.get("catalog_min_identities", 0))
-            and float(stats.get("mpi") or 0.0) >= float(cfg["catalog_min_mpi"])):
+    or ``hero`` (a distinctive product): ``models >= catalog_min_models``, ``mpi >= catalog_min_mpi`` and either
+    ``identities >= catalog_min_identities`` or ``models >= catalog_models_any_identities`` (H-529)."""
+    models = int(stats.get("models") or 0)
+    if (noun and models >= int(cfg["catalog_min_models"])
+            and float(stats.get("mpi") or 0.0) >= float(cfg["catalog_min_mpi"])
+            and (int(stats.get("identities") or 0) >= int(cfg.get("catalog_min_identities", 0))
+                 or models >= int(cfg.get("catalog_models_any_identities", 10**9)))):
         return KIND_CATALOG
     return KIND_HERO
 

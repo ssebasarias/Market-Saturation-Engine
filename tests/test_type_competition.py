@@ -101,6 +101,8 @@ def test_group_stats_and_catalog_kind():
     assert tc.catalog_kind({"models": 12, "identities": 8, "mpi": 1.5}, "reloj", cfg) == tc.KIND_HERO
     assert tc.catalog_kind({"models": 9, "identities": 8, "mpi": 4.0}, "reloj", cfg) == tc.KIND_HERO
     assert tc.catalog_kind({"models": 10, "identities": 5, "mpi": 2.4}, "chao", cfg) == tc.KIND_HERO
+    # ... unless the few suppliers have dozens of models (a shop with 42 watches is a catalogue)
+    assert tc.catalog_kind({"models": 42, "identities": 3, "mpi": 14.0}, "reloj", cfg) == tc.KIND_CATALOG
     assert tc.catalog_kind({"models": 50, "identities": 20, "mpi": 3.0}, None, cfg) == tc.KIND_HERO
 
 
