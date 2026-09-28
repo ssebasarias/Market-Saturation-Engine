@@ -175,7 +175,7 @@ Si `title` o `sale_price` faltan se usan `raw_data['name']` / `raw_data['sale_pr
 |---|---|
 | `SHIPPING_FEE` | el título **empieza** por `envío/envio/flete/domicilio` (opcionalmente «costo/valor/pago de») y no dice «gratis»; «orden/pedido/despacho prioritario»; «despacho express\|prioritario\|asegurado» (uno o más, cualquier orden, «y»/«&» opcional entre ellos — H-415); «guía de envío/transporte»; «costo/servicio de transporte». Títulos cortos ambiguos («PRIORITARIO», «EXPRESS») solo si precio ≤ 100 o la descripción habla de envío. |
 | `SERVICE_OR_ADJUSTMENT` | empieza por `garantía`, «cambios y garantías», «diferencia de precio/valor…», «ajuste de precio/pedido…», `pago/abono/anticipo/saldo/recaudo/reembolso/cobro/comisión/recargo`, «muestra gratis», «servicio de/técnico»; `obsequio/regalo/bono` solo con precio ≤ 100 COP; título completo `pedido(s)` (opcionalmente con un número, H-415). |
-| `TEST_OR_PLACEHOLDER` | título vacío; `prueba`, `test`, `demo`, «producto prueba 1»; «sin nombre»; `varios`, «tu compra»; y con precio ≤ 100 COP: «producto (general/privado)», `general`, `artículo`, `item`, un número solo, o un nombre de tienda («PAKA STORE», «BODEGA MARYI»). |
+| `TEST_OR_PLACEHOLDER` | título vacío; `prueba`, `test`, `demo`, «producto prueba 1», «prueba N duplicación»; «prueba no pedir»; «prueba (de) envío…» (H-415, H-462); «sin nombre»; `varios`, «tu compra»; y con precio ≤ 100 COP: «producto (general/privado)», `general`, `artículo`, `item`, un número solo, o un nombre de tienda («PAKA STORE», «BODEGA MARYI»). |
 | `DIGITAL` | el título **empieza** por `e-?book`, «libro digital/electrónico», «curso online/virtual/digital/en línea», `audio ?libro` o `infoproducto` (H-415, H-460). No es «no producto»: es un producto vendible real que compite en un eje distinto (stock infinito, sin cadena de suministro física) al que mide esta tubería, así que se excluye igual que los demás tipos no `PRODUCT`. |
 | `PRODUCT` | todo lo demás (por defecto). |
 
@@ -187,7 +187,10 @@ agua», «Creatina 72 servicios», «bicicleta prueba» (250,000 COP), «REF 305
 («Kit … x2Ebook+3 perfumes…») y dos libros físicos reales de la tienda «Mercado Libros» que H-415
 había confundido con productos digitales (H-461: sin `ebook/pdf/curso/audiolibro` en el título, sin
 peso/dimensiones igual que el 84 % de los 251 productos de esa tienda, incluidos «El Principito» y
-Harry Potter). La descripción nunca marca por sí sola un producto.
+Harry Potter). También quedan `PRODUCT` a propósito «PRUEBA DE DIABETES 757», «prueba Base
+moisture», «PRUEBA X MULTIBODEGA», «Prueba combo» y «PRUEBA PRODUCTO 3» (H-462: «prueba» no
+seguido de un dígito, «no pedir» ni «envío», la única señal segura hoy). La descripción nunca marca
+por sí sola un producto.
 
 **Resultado (sección 6 del reporte, h1, 2026-09-24):** 25,904 PRODUCT, 29 SHIPPING_FEE (28 proveedores),
 17 TEST_OR_PLACEHOLDER, 8 SERVICE_OR_ADJUSTMENT. Los 54 listings marcados se revisaron uno a
@@ -201,6 +204,14 @@ revisados a mano): 5 a `SHIPPING_FEE` («despacho express/asegurado»), 4 a `DIG
 `HYGIENE_VERSION` sube a `h2`; falta correr `py manage.py normalize_products --only-missing` en el
 refresco `cv2.8` para que la BD refleje estos 10 (más el backlog de productos nuevos que aún no han
 pasado por la higiene).
+
+**Reglas h3 (2026-09-28, H-415/H-462, D-470 (2), agente-higiene-3):** de los 16 títulos activos
+`PRODUCT` que empiezan por «prueba» (universo completo revisado a mano), 6 cambian a
+`TEST_OR_PLACEHOLDER` con las reglas nuevas («prueba N duplicación» — incluido el título nº 1 por
+puntaje de H-514, «prueba no pedir», «prueba (de) envío…»); 8 quedan `PRODUCT` a propósito
+(2 contraejemplos explícitos del encargo más 6 ambiguos sin patrón seguro). 0 falsos positivos.
+Detalle en el anexo de [`docs/evidencia/2026-09-28-listing-kind-3.md`](evidencia/2026-09-28-listing-kind-3.md).
+`HYGIENE_VERSION` sube a `h3`; misma acción pendiente (`normalize_products --only-missing`).
 
 ---
 

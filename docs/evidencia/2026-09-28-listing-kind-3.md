@@ -210,3 +210,90 @@ al final). Confirma exactamente los mismos 10 cambios que las consultas SQL de s
   (`docs/hygiene.md` principio 1) y el comando de arriba es la única acción necesaria.
 - **Precio ≤ 100 COP** (299 listings): sin regla de título segura; queda para quien calibre la compuerta de valor
   (D-404/D-405, agente-investigacion-3).
+
+---
+
+# Anexo (2026-09-28, agente-higiene-3, rama `fix/listing-kind-4`) · h3: «prueba N duplicación», «prueba no pedir», «prueba (de) envío…»
+
+Encargo D-470 (2): H-514 mostró «prueba 4 duplicación» como el nº 1 por puntaje del explorador en `cv2.7`. Rama
+`fix/listing-kind-4` (worktree `../mse-wt-higiene4`, desde `desarrollo@c93f205`, que ya incluía h2 fusionado).
+Solo lectura, sin escrituras en `mse_dev`.
+
+## 9. Todos los títulos que empiezan por «prueba» (universo completo, dos mediciones separadas ~7 h)
+
+```sql
+SELECT product_id, title, sale_price FROM products
+WHERE is_active AND listing_kind = 'PRODUCT' AND lower(title) ~ '^\s*(?:x\s+|\+\s*)?prueba'
+ORDER BY product_id;
+```
+**16 filas, idénticas en ambas corridas** (00:xx y 07:53 del 28; no entró ningún «prueba» nuevo al catálogo en el
+intervalo):
+
+| product_id | title | sale_price | queda |
+|---|---|---|---|
+| 347751 | prueba Vanessa | 5,000 | `PRODUCT` (ambiguo, no coincide con ningún patrón del encargo; no se toca) |
+| 564541 | prueba | 100 | `TEST_OR_PLACEHOLDER` (regla `test_listing` **ya existía** en h1/h2; backlog de higiene, no un cambio de esta rama) |
+| **704185** | **prueba 2 duplicación** | 5,000 | `TEST_OR_PLACEHOLDER` — **nuevo (h3)** |
+| **704190** | **prueba 4 duplicación** | 5,000 | `TEST_OR_PLACEHOLDER` — **nuevo (h3)**, es el título de H-514 |
+| **704194** | **prueba 6 duplicación** | 5,000 | `TEST_OR_PLACEHOLDER` — **nuevo (h3)** |
+| 890157 | PRUEBA X MULTIBODEGA | 10,000 | `PRODUCT` (ambiguo — nota interna de multibodega, no está en el patrón del encargo; no se toca) |
+| **1639224** | **PRUEBA NO PEDIR** | 2,000 | `TEST_OR_PLACEHOLDER` — **nuevo (h3)** |
+| **1669245** | **Prueba de ENVIO** | 100 | `TEST_OR_PLACEHOLDER` — **nuevo (h3)**, no estaba en la lista del orquestador pero encaja en el patrón «prueba env[ií]o…» que sí pidió |
+| **1696213** | **Prueba Envió** | 28,000 | `TEST_OR_PLACEHOLDER` — **nuevo (h3)** |
+| 1909673 | PRUEBA DE DIABETES 757 | 64,000 | `PRODUCT` (contraejemplo explícito del encargo — confirmado que no se atrapa) |
+| 2085914 | prueba Base moisture | 12,900 | `PRODUCT` (contraejemplo explícito del encargo — confirmado que no se atrapa) |
+| 2100895 | Pruebaaa | 20,000 | `PRODUCT` (typo/ambiguo, no está en el patrón del encargo; no se toca) |
+| 2147091 | Prueba combo | 85,000 | `PRODUCT` (ambiguo, no está en el patrón del encargo; no se toca) |
+| 2147540 | Prueba combo | 85,001 | `PRODUCT` (ídem) |
+| 2165529 | PRUEBA PRODUCTO 3 | 200,000 | `PRODUCT` (ambiguo, «prueba» no seguido de un dígito ni de «no pedir»/«envio»; no se toca) |
+| 2198858 | PRUEBA | 33,333 | `TEST_OR_PLACEHOLDER` (regla `test_listing` **ya existía**; backlog) |
+
+**Conteo:** 16 títulos que empiezan por «prueba»; **6 cambian de tipo por las reglas nuevas de h3** (los 5 del
+encargo más «Prueba de ENVIO», capturado por el mismo patrón «prueba env[ií]o…»); 2 ya deberían estar
+`TEST_OR_PLACEHOLDER` desde h1 (backlog de higiene, no de esta rama); **8 quedan `PRODUCT` a propósito**, incluidos
+los 2 contraejemplos explícitos del encargo. **0 falsos positivos.**
+
+## 10. Reglas nuevas (`saturation_engine/services/listing_filter.py`)
+
+| regla | patrón (sobre título normalizado) | notas |
+|---|---|---|
+| `test_listing` (extendida) | `^(?:producto (?:de )?)?(?:prueba\|pruebas\|test\|testing\|demo\|ejemplo)(?:\s+\d+)?(?:\s+duplicacion)?$` | se agregó el sufijo opcional «duplicacion» (fold_accents ya quita el acento de «duplicación») a la regla que ya existía |
+| `test_no_pedir` | `^(?:x\s+\|\+\s*)?prueba\s+no\s+pedir$` | título completo, ancla ambos extremos |
+| `test_shipping` | `^(?:x\s+\|\+\s*)?prueba\s+(?:de\s+)?envio\b` | ancla solo el inicio (permite texto después); no choca con `_SHIPPING_RULES` porque «prueba» no está en `_LEAD` |
+
+Las tres van al mismo grupo `TEST_OR_PLACEHOLDER` que ya existía, en el mismo punto del orden de reglas (después de
+envío/servicio/digital, como antes). `HYGIENE_VERSION` sube de `h2` a `h3`.
+
+## 11. Prueba real (solo lectura, sin escrituras) sobre el catálogo completo
+
+Se volcó de nuevo la lista completa de listings activos `PRODUCT` (crecimiento del catálogo por el
+scraper/loader en vivo: 208,221 filas a las 07:53, frente a 194,566 a las 00:xx) y se corrió `classify_listing`
+real de esta rama sobre cada título, en Python puro, sin tocar la BD:
+
+```
+rows processed: 208,221
+NEW h3 rule changes: 6  (exactamente los del §9)
+otros cambios (reglas h1/h2 ya existentes, backlog de higiene): 15
+  shipping_keyword 6, test_listing 3, warranty 3, untitled 1, generic_title 1, digital_book 1
+```
+Confirma que las reglas nuevas de esta rama no tocan nada fuera de los 6 títulos del §9, y que el backlog de
+higiene (listings nuevos sin `normalize_products` aún) sigue creciendo con el catálogo — se resuelve solo con
+`normalize_products --only-missing`, no es un problema de esta rama.
+
+## 12. Tests
+
+```
+py -m pytest -q tests/test_listing_filter.py tests/test_normalize_products_command.py   -> 120 passed
+py -m pytest -q                                                                          -> 1362 passed
+```
+Casos nuevos: los 6 títulos reales de «prueba…» que cambian, y 6 contraejemplos (los 2 explícitos del encargo más
+4 ambiguos que se dejan a propósito: «PRUEBA X MULTIBODEGA», «Prueba combo», «PRUEBA PRODUCTO 3»,
+«prueba Vanessa») en `tests/test_listing_filter.py`; `HYGIENE_VERSION` en `tests/test_normalize_products_command.py`
+actualizado de `h2` a `h3`.
+
+## 13. Pendiente
+
+Igual que el §8: no hay `UPDATE` manual que dejar (la higiene se recalcula desde columnas crudas). Cuando se
+fusione y llegue `cv2.8`, correr `py manage.py normalize_products --only-missing` (recalcula también el backlog
+de las secciones 3 y 11, no solo los 6 nuevos de h3).
+
