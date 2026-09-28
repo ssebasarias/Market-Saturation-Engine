@@ -190,6 +190,7 @@ por `rank`) y por cada candidato:
 |---|---|---|
 | `verif:top` | sus pares de `pair_decisions` del build con un listado vendible de **otra identidad** (`sg-v1`, la del build) fuera de su clúster, que **ninguna etiqueta** decidió, en **cualquier banda**: GRAY, ACCEPT sin fusionar y REJECT (por regla —`PRICE_GAP`, `LOW_SIGNAL`, `NO_VISUAL_LOW_TITLE`— o `SCORER_REJECT`) solo si `visual_cos` o el coseno de título (el mayor de MiniLM y bge) es ≥ 0.85 | primero los que no son REJECT; dentro, `p_same` y la señal más fuerte, de mayor a menor (no se muestran) |
 | `verif:text` | hasta 5 **vecinos de título** de sus miembros: kNN exacto sobre `product_title_embeddings` (bge-m3; `--verif-text-model minilm`) con coseno ≥ 0.80, de otra identidad, fuera del clúster, **sin par visual** con el miembro (visual < 0.85 o desconocido: el de `candidate_pairs` o, si el par no está, el de los centroides SigLIP) y que no estén ya en `verif:top`. Uno por identidad | coseno de título |
+| `verif:nbr` (D-467/D-475, propuesta; **desactivada por defecto**) | hasta `--verif-nbr-visual`/`--verif-nbr-title` vecinos **por foto** (SigLIP, `product_embeddings`) y **por título bge** (`product_title_embeddings`) de sus miembros, de otra identidad, del catálogo activo vendible **con foto**, fuera del clúster — **sin piso de coseno** (ni los `--verif-min-title`/`--verif-min-visual` de D-455). Excluye lo que `verif:top`/`verif:text` ya eligieron de verdad para el candidato (no lo que solo intentaron y descartaron: recobra el vecino con la misma foto que `verif:text` excluye por `strong_cos`) | coseno del kNN (foto o título) |
 
 - Tope de 12 pares por candidato (los vecinos de texto tienen reservados sus huecos: `verif:top` usa los que sobran) y de
   1,600 en total. Un par que toca a dos candidatos sale una sola vez, con el de mejor rango.
@@ -226,6 +227,18 @@ por `rank`) y por cada candidato:
   los 897 DIFFERENT quedan 779 (-13.2 %); los 5 positivos y los 36 UNSURE se conservan todos. No se implementa un
   filtro de categoría compartida: habría descartado 2 de los 4 VARIANT confirmados (H-478). Detalle, soporte y
   riesgo: [evidencia](evidencia/2026-09-27-verif-queue-2.md).
+- **Sub-cola `verif:nbr` (D-467, D-475, H-495…H-498, propuesta, agente-verif-3).** La auditoría de recobrado
+  (H-480…H-484) halló que ≈ 32 % de los entregables de `cv2.7` tienen una copia SAME/VARIANT de otra identidad sin
+  emparejar, y que la copia suele ser uno de los 3 primeros vecinos por foto o por título bge del ganador entre los
+  listados de otra identidad — algo que `verif:top`/`verif:text` no pueden ver porque solo miran
+  `pair_decisions`/`candidate_pairs` (que nunca propuso el par) o un kNN de título con piso 0.80. `verif:nbr` hace esa
+  búsqueda: una consulta kNN por producto y por lente, sin piso de coseno, reutilizando el patrón de la auditoría
+  (`docs/evidencia/auditoria-recobrado/scripts/s2_busqueda.py`). Reserva sus propios huecos dentro de
+  `--verif-per-candidate` (como `verif:text`): con el K recomendado (3 + 3) conviene subirlo (p. ej. a 18) para no
+  quitarle cupos a `verif:top`. Prueba en seco `cv2.7 --top 20`: 150 s, 88 pares (85 de `verif:nbr`, H-495; el
+  top-20 ya no tenía nada pendiente de `verif:top`). Recobrado medido aparte sobre los 26 pares SAME/VARIANT de la
+  auditoría: K=3 → 53.8 %, K=5 → 65.4 %, K=10 → 88.5 % (H-496). Detalle, comando recomendado para el top-100 de
+  `cv2.8` y riesgo: [evidencia](evidencia/2026-09-28-verif-nbr.md).
 
 **Después de anotar** (lo hace el orquestador): `import_claude_labels.py` como siempre (el `origin` sale de `pairs.json`)
 y repuntuar el build: `score_winners_v2` de `wv2.4` superpone las etiquetas de `pair_labels` a las decisiones del build

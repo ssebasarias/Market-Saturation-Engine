@@ -2283,3 +2283,21 @@ Tamaño máximo de clúster según el método (T12):
 - 4 de 26 copias se cargaron después del corte T de `cv2.7` (rank 2954 solo tiene esa): un problema de frescura de la lista publicada, no del emparejamiento.
 - El ganador 1889503 (rank 17162) no tiene embedding visual aunque tiene foto: ni `rv2` ni esta auditoría pudieron buscarlo por imagen.
 - Evidencia: [auditoría §3, §7](../evidencia/2026-09-28-auditoria-recobrado.md).
+
+## H-495 · 2026-09-28 · [Verificación] `verif:nbr` encuentra candidatos que `verif:top`/`verif:text` ya no tenían: 85 de 88 pares del top-20 de `cv2.7`
+- Prueba en seco (`--top 20`, `--verif-nbr-visual 3 --verif-nbr-title 3 --verif-per-candidate 18`, `docs/evidencia/2026-09-28-verif-nbr.md` §3): 20/20 candidatos con al menos un par; 88 pares totales, `verif:top` 0, `verif:text` 3, `verif:nbr` 85. El top-20 de `cv2.7` ya se verificó en sesiones previas (b05/b08/verif-queue-2): `pair_decisions`/`candidate_pairs` no tienen nada pendiente que proponer ahí, pero `verif:nbr` no depende de esas tablas — busca en todo el catálogo activo — y sigue encontrando candidatos.
+- Evidencia: [2026-09-28-verif-nbr.md](../evidencia/2026-09-28-verif-nbr.md) §3.
+
+## H-496 · 2026-09-28 · [Verificación] `verif:nbr` con K=3 recobra 14 de los 26 pares SAME/VARIANT de la auditoría de recobrado (53.8 %; K=5 → 65.4 %; K=10 → 88.5 %)
+- Medido aparte (sin BD write, sin la exclusión de etiquetados que la cola real aplicaría): `nbr_neighbours()` sobre el `pid_w` de cada uno de los 26 pares SAME/VARIANT de `pares-juzgados-detalle.csv` (H-480…H-484), con la identidad real de `cv2.7` (`sg-v1`).
+- Por K: 3 → 14/26 (53.8 %; estrato `top20` 3/4); 5 → 17/26 (65.4 %; `top20` 4/4 completo); 10 → 23/26 (88.5 %; `top20` 4/4). El único caso del estrato `top20` que K=3 no recobra (clúster 532159) era el 5º vecino del kNN de título de la auditoría (K=15/5 allí); ni con K=10 se llega al 100 % porque parte de las copias solo salían por palabras clave o búsqueda manual (H-481), fuera de lo que un kNN por foto/título puede encontrar.
+- Evidencia: [2026-09-28-verif-nbr.md](../evidencia/2026-09-28-verif-nbr.md) §4.
+
+## H-497 · 2026-09-28 · [Rendimiento] `verif:nbr` sin índice vectorial: ≈ 3.5 s por consulta kNN sobre el catálogo actual (≈ 202,000 productos activos)
+- `--top 20` con K=3+3: 150.1 s totales para 20 candidatos (≈ 21 miembros vendibles); ≈ 40 consultas kNN (foto + título) más 61 pares de `pair_decisions` y 98 vecinos de texto (rápidos, con índice o una sola pasada). ≈ 3.5 s/consulta, algo más que la estimación de 1–3 s de H-352 (medida sobre un catálogo más chico).
+- Extrapolado linealmente (no medido) a `--top 100` (≈ 105 miembros vendibles, H-352): ≈ 210 consultas ≈ 12–13 min solo para `verif:nbr`.
+- Evidencia: [2026-09-28-verif-nbr.md](../evidencia/2026-09-28-verif-nbr.md) §3, §5.
+
+## H-498 · 2026-09-28 · [Cola] El desglose por clúster del manifiesto de `export_review_pairs.py` no trae `verif:nbr`
+- `claude_labels.manifest_markdown` tiene columnas fijas `verif:top`/`verif:text` en la tabla «Pares por candidato»; los pares de `verif:nbr` solo se ven en el resumen «Pares por origen» del principio del manifiesto, no por clúster. Gap cosmético, no corregido: fuera del alcance del encargo (D-467 (1) pide tocar `verif_queue.py` y `export_review_pairs.py`, no `claude_labels.py`).
+- Evidencia: [2026-09-28-verif-nbr.md](../evidencia/2026-09-28-verif-nbr.md) §3.
