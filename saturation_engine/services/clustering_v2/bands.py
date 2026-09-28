@@ -58,6 +58,11 @@ R_GRAY_PACK_PRICE = "GRAY_PACK_PRICE"
 #: bands-v3 (D-331): an image rule (PHASH, VISUAL_HIGH…) would accept the pair but a main photo is a placeholder
 #: ("PRODUCTO PRIVADO", "imagen no disponible", a logo): the photos say nothing, the pair stays GRAY
 R_GRAY_PLACEHOLDER = "GRAY_PLACEHOLDER_PHOTO"
+#: bands-v4 (D-380): a x4 price gap between two listings with the same photo whose titles carry no combo / kit nor
+#: original / replica word: the price alone does not prove another product (H-391), the pair stays GRAY
+R_GRAY_SAME_PHOTO_PRICE = "GRAY_SAME_PHOTO_PRICE"
+#: bands-v4 (D-380): what VISUAL_TITLE would have accepted (``visual_title_enabled`` False; 43 % precision, H-390)
+R_GRAY_VISUAL_TITLE = "GRAY_VISUAL_TITLE"
 SCORER_REASONS = frozenset({R_SCORER_ACCEPT, R_SCORER_REJECT})
 
 SAME_RELATIONS = frozenset({"SAME", "VARIANT"})
@@ -94,6 +99,9 @@ class PairTable:
     # --- bands-v3 context (D-330, D-331) ---------------------------------------------------------------------
     pack_signal: np.ndarray = None  # bool: a raw title says quantity / pack / wholesale (``pack_signal``)
     placeholder_photo: np.ndarray = None  # int8: 1 a main photo is a placeholder, 0 neither, -1 unknown
+    # --- bands-v4 context (D-380) ----------------------------------------------------------------------------------
+    combo_signal: np.ndarray = None  # bool: a raw title sells a combo / kit / promo (``combo_signal``)
+    replica_signal: np.ndarray = None  # bool: a raw title says original / 1.1 / réplica (``replica_signal``)
 
     def __post_init__(self):
         n = len(self.pid_a)
@@ -111,6 +119,10 @@ class PairTable:
             self.pack_signal = np.zeros(n, dtype=bool)
         if self.placeholder_photo is None:
             self.placeholder_photo = np.full(n, -1, dtype=np.int8)
+        if self.combo_signal is None:
+            self.combo_signal = np.zeros(n, dtype=bool)
+        if self.replica_signal is None:
+            self.replica_signal = np.zeros(n, dtype=bool)
 
     def __len__(self) -> int:
         return len(self.pid_a)
@@ -151,6 +163,8 @@ class PairTable:
             pack_signal=np.array([bool(r.get("pack_signal", False)) for r in rows], dtype=bool),
             placeholder_photo=np.array([-1 if r.get("placeholder_photo") is None else int(bool(r["placeholder_photo"]))
                                         for r in rows], dtype=np.int8),
+            combo_signal=np.array([bool(r.get("combo_signal", False)) for r in rows], dtype=bool),
+            replica_signal=np.array([bool(r.get("replica_signal", False)) for r in rows], dtype=bool),
         )
 
     def take(self, idx) -> "PairTable":
@@ -258,6 +272,31 @@ def pack_signal(title: str | None) -> bool:
     return any(p.search(t) for p in _PACK_PATTERNS)
 
 
+# --- bands-v4: combo / kit and original / replica in a raw title (proposal D-380) ------------------------------
+#: a title that bundles several products: "combo", "kit", "promo", or a "+" between two words ("Olla Depiladora +
+#: Bolsa De Cera", "cuchillos+ afilador +cepillo"). The labelling protocol calls combo/kit frente al artículo suelto
+#: DIFFERENT (docs/etiquetas-claude.md), unlike a pack of the same item (x3, docena, unidades: VARIANT, ``pack_signal``)
+_COMBO_WORDS = re.compile(r"\b(?:combos?|kits?|promos?|promocion|promociones)\b")
+_COMBO_PLUS = re.compile(r"[a-z0-9] ?\+ ?[a-z]")
+#: original frente a réplica (D-370): "original", "originales", "1.1" (not a size: "1.1 m", "1,1 kg"), "réplica"
+_REPLICA_WORDS = re.compile(r"\b(?:original|originales|replica|replicas)\b")
+_REPLICA_11 = re.compile(r"(?<![0-9.,])1[.,]1(?![0-9.,])(?! ?(?:m|mt|mts|l|lt|lts|kg|g|gr|cm|mm|ml|oz|pulg|w|v)\b)")
+
+
+def combo_signal(title: str | None, plus: bool = True) -> bool:
+    """The raw title sells a combo / kit / promo of several products ("COMBO GIMNASIO PARA BB + TAPETE", "Kit
+    crecimiento", "cuchillos+ afilador"); ``plus=False`` ignores the "+" (it was added after looking at the b06 stratum,
+    H-401). A pack of the same item ("x3", "docena") is ``pack_signal``, not a combo. Pure."""
+    t = _fold(title)
+    return bool(_COMBO_WORDS.search(t) or (plus and _COMBO_PLUS.search(t)))
+
+
+def replica_signal(title: str | None) -> bool:
+    """The raw title claims "original" / "1.1" / "réplica" (D-370: original frente a réplica is DIFFERENT). Pure."""
+    t = _fold(title)
+    return bool(_REPLICA_WORDS.search(t) or _REPLICA_11.search(t))
+
+
 def pack_price_ratio(price_ratio, band) -> np.ndarray:
     """min/max price ratio whose inverse lies in ``band`` = [lo, hi] (e.g. [8, 12]: a price with one zero more or
     less, H-317). NaN is False. Pure."""
@@ -320,8 +359,15 @@ def attach_context(pt: PairTable, pids: np.ndarray, titles: np.ndarray, title_co
     if len(pids):
         node_pack = np.array([pack_signal(tt) for tt in titles], dtype=bool)
         pt.pack_signal = known & (node_pack[ca] | node_pack[cb])
+        # bands-v4 (D-380): combo / kit and original / replica words in either raw title
+        node_combo = np.array([combo_signal(tt) for tt in titles], dtype=bool)
+        node_replica = np.array([replica_signal(tt) for tt in titles], dtype=bool)
+        pt.combo_signal = known & (node_combo[ca] | node_combo[cb])
+        pt.replica_signal = known & (node_replica[ca] | node_replica[cb])
     else:
         pt.pack_signal = np.zeros(n, dtype=bool)
+        pt.combo_signal = np.zeros(n, dtype=bool)
+        pt.replica_signal = np.zeros(n, dtype=bool)
     if placeholder_image is not None:
         ph = np.asarray(placeholder_image, dtype=bool)
         either = (ph[ca] | ph[cb]) if len(pids) else np.zeros(n, dtype=bool)
@@ -338,7 +384,8 @@ def attach_catalog_context(pt: PairTable, catalog) -> PairTable:
 
 #: bands keys that read the catalog context of a pair (``attach_context``)
 CONTEXT_KEYS = ("title_exact_max_core_freq", "model_code_guard", "text_only_requires_missing_image",
-                "title_exact_no_visual_requires_missing_image", "price_gap_pack_aware", "placeholder_photo_guard")
+                "title_exact_no_visual_requires_missing_image", "price_gap_pack_aware", "placeholder_photo_guard",
+                "price_gap_same_photo_needs_text")
 #: bands keys that need the placeholder flag of the main photos (``data.attach_placeholder_images``, bands-v3)
 PLACEHOLDER_KEYS = ("placeholder_photo_guard",)
 
@@ -497,6 +544,9 @@ def classify_pairs(pt: PairTable, cfg: Mapping = BANDS_V1,
     price_gap = _lt(pt.price_ratio, cfg["price_ratio_min"]) & ~tce & ~placeholder
     # bands-v3 (D-330): the same photo and a pack / quantity title (or a price with one zero more) -> GRAY
     assign(price_gap & g["pack_rescue"], GRAY, R_GRAY_PACK_PRICE)
+    # bands-v4 (D-380): the same photo and no combo / replica word in the titles -> GRAY (the price alone does not
+    # prove another product: 30 of the 83 decided pairs of that stratum were the same product, H-391)
+    assign(price_gap & g["same_photo_rescue"], GRAY, R_GRAY_SAME_PHOTO_PRICE)
     assign(price_gap, REJECT, "PRICE_GAP")
     # 3) accept rules (most explainable evidence first for the join method). bands-v3 (D-331): the rules named in
     #    placeholder_photo_guard do not fire when a main photo is a placeholder (``stop(rule)``)
@@ -545,7 +595,7 @@ def classify_pairs(pt: PairTable, cfg: Mapping = BANDS_V1,
         assign(tce & _ge(v, BANDS_V1["title_exact_visual_min"]), GRAY, "GRAY_TITLE_LOW_VISUAL")
     assign((g["pending"] | g["te_pending"]) & no_visual & text_ok, GRAY, "GRAY_TEXT_IMAGE_PENDING")
     if not vt_on:
-        assign(band_lo & title_ok, GRAY, "GRAY_VISUAL_TITLE")
+        assign(band_lo & title_ok, GRAY, R_GRAY_VISUAL_TITLE)
     # 4) reject rules
     assign(has_v & _lt(v, cfg["reject_visual_below"]) & _lt(t, cfg["reject_title_below"]), REJECT, "LOW_SIGNAL")
     nv_gray = (_ge(t, cfg["no_visual_gray_title_min"]) | _ge(jac, cfg.get("no_visual_gray_jaccard_min", 2.0))
@@ -558,7 +608,8 @@ def classify_pairs(pt: PairTable, cfg: Mapping = BANDS_V1,
         weight=np.zeros(n, dtype=np.float64), join_method=join, veto=np.zeros(n, dtype=bool),
         same_supplier=same, cfg=dict(cfg),
         scorer_no_accept=((g["marker"] if cfg.get("placeholder_photo_blocks_scorer") else z)
-                          | ((reason == R_GRAY_PACK_PRICE) if cfg.get("pack_price_blocks_scorer") else z)),
+                          | ((reason == R_GRAY_PACK_PRICE) if cfg.get("pack_price_blocks_scorer") else z)
+                          | ((reason == R_GRAY_SAME_PHOTO_PRICE) if cfg.get("same_photo_price_blocks_scorer") else z)),
     )
     if human_labels:
         _apply_human(d, pt, human_labels, label_sources)
@@ -587,22 +638,27 @@ def _guards(pt: PairTable, cfg: Mapping, tce: np.ndarray, v: np.ndarray) -> dict
         raise ValueError(f"bands {cfg.get('version')!r} need the catalog context of the pairs: "
                          "call bands.attach_catalog_context(pairs, catalog) first")
     out = {"generic": z, "generic_visual_ok": z, "code": z, "pending": z, "te_pending": z, "marker": z,
-           "pack_rescue": z}
+           "pack_rescue": z, "same_photo_rescue": z}
     if needs_placeholders(cfg):
         ph = np.asarray(pt.placeholder_photo)
         if n and (ph < 0).all():
             raise ValueError(f"bands {cfg.get('version')!r} need the placeholder flag of the main photos: call "
                              "data.attach_placeholder_images(catalog) before bands.attach_catalog_context")
         out["marker"] = ph == 1
-    if cfg.get("price_gap_pack_aware"):
+    if cfg.get("price_gap_pack_aware") or cfg.get("price_gap_same_photo_needs_text"):
         # same photo: visual >= pack_visual_min or pHash <= pack_phash_max (never through a placeholder photo) ...
         hd = np.asarray(pt.phash_min_hamming, dtype=np.float64)
         close = ~np.isnan(hd) & (np.nan_to_num(hd, nan=99) <= float(cfg.get("pack_phash_max", -1)))
         same_photo = (_ge(v, float(cfg.get("pack_visual_min", 2.0))) | close) & ~out["marker"]
-        # ... and a pack / quantity title or a price with one zero more
-        why = np.asarray(pt.pack_signal, dtype=bool) | pack_price_ratio(pt.price_ratio,
-                                                                         cfg.get("pack_price_ratio_band", (8, 12)))
-        out["pack_rescue"] = same_photo & why
+        if cfg.get("price_gap_pack_aware"):
+            # ... and a pack / quantity title or a price with one zero more (bands-v3, D-330)
+            why = np.asarray(pt.pack_signal, dtype=bool) | pack_price_ratio(pt.price_ratio,
+                                                                             cfg.get("pack_price_ratio_band", (8, 12)))
+            out["pack_rescue"] = same_photo & why
+        if cfg.get("price_gap_same_photo_needs_text"):
+            # ... bands-v4 (D-380): only a combo / kit or an original / replica word keeps the REJECT
+            evidence = np.asarray(pt.combo_signal, dtype=bool) | np.asarray(pt.replica_signal, dtype=bool)
+            out["same_photo_rescue"] = same_photo & ~evidence
     max_freq = cfg.get("title_exact_max_core_freq")
     if max_freq is not None:
         out["generic"] = tce & (np.asarray(pt.title_core_freq) > int(max_freq))

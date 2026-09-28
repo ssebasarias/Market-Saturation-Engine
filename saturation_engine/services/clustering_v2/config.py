@@ -125,9 +125,28 @@ BANDS_V3: dict = {
     "placeholder_photo_blocks_scorer": True,
 }
 
+#: Pair bands ``bands-v4`` — **proposal** of the agente-bandas-3 (D-380…D-382), measured on the CLAUDE labels
+#: (docs/evidencia/2026-09-26-bands-v4.md): ``bands-v3`` with two changes. As before, what they stop stays GRAY
+#: (scorer / judge / labels) and no rule accepts more than in ``bands-v3``.
+BANDS_V4: dict = {
+    **copy.deepcopy(BANDS_V3),
+    "version": "bands-v4",
+    # (a) VISUAL_TITLE (visual in [0.783, 0.953) and MiniLM >= 0.867) is no longer an automatic ACCEPT: 43/99 = 43 % in
+    # its random stratum of cv2.7 (H-390). Its pairs stay GRAY (GRAY_VISUAL_TITLE) for the judge, the labels and the
+    # scorer (ps2 · psb-v2 may accept them); for the winners they are pending duplicates with q = p_same
+    "visual_title_enabled": False,
+    # (b) PRICE_GAP with the same photo (visual >= pack_visual_min or pHash <= pack_phash_max, not a placeholder photo)
+    # rejects only when a title names a combo / kit / promo ("+" between words too) or original / 1.1 / réplica
+    # (``bands.combo_signal`` / ``replica_signal``); otherwise GRAY_SAME_PHOTO_PRICE. The REJECT of that stratum was
+    # right 53/83 = 64 % of the time (H-391). The pack rescue of bands-v3 keeps precedence (GRAY_PACK_PRICE)
+    "price_gap_same_photo_needs_text": True,
+    # ... and, as GRAY_PACK_PRICE, the scorer may reject those pairs but not accept them (few labels in that zone)
+    "same_photo_price_blocks_scorer": True,
+}
+
 #: Named band configurations (``build_clusters_v2 --bands``).
 BANDS_CONFIGS: dict[str, dict] = {"bands-v1": BANDS_V1, "bands-v2": BANDS_V2, "bands-v2vt": BANDS_V2VT,
-                                  "bands-v3": BANDS_V3}
+                                  "bands-v3": BANDS_V3, "bands-v4": BANDS_V4}
 
 #: Agglomerative clustering (D-040/D-014 + D-061…D-064).
 CLUSTER_V1: dict = {

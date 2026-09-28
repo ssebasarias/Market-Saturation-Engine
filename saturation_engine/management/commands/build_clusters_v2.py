@@ -75,8 +75,8 @@ class Command(BaseCommand):
         parser.add_argument("--scorer-reject", type=float, default=None,
                             help="p_same < this -> SCORER_REJECT (default: the version's config, e.g. psb-v1 0.00378)")
         parser.add_argument("--bands", default="bands-v1", choices=sorted(BANDS_CONFIGS),
-                            help="pair band rules (default bands-v1; bands-v2vt adopted in D-183; bands-v2 and "
-                                 "bands-v3 are proposals, D-210 / D-330-D-331)")
+                            help="pair band rules (default bands-v1; bands-v2vt adopted in D-183; bands-v2, "
+                                 "bands-v3 and bands-v4 are proposals, D-210 / D-330-D-331 / D-380)")
         parser.add_argument("--supplier-identity", default="auto",
                             help="count supplier identities of supplier_groups: auto (sg-v1 if it has rows, else "
                                  "accounts), none (accounts), or a version such as sg-v1 (must have rows; D-221)")

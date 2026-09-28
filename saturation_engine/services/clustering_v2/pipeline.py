@@ -316,6 +316,14 @@ def run_build(opts: BuildOptions, progress: Callable[[str], None] | None = None,
             "pairs_placeholder_photo": int((pt.placeholder_photo == 1).sum()),
             "pairs_pack_signal": int(pt.pack_signal.sum()),
         },
+        # bands-v4 (D-380): pairs VISUAL_TITLE would have accepted and same-photo PRICE_GAP pairs sent to GRAY
+        "bands_v4": None if not opts.bands_cfg.get("price_gap_same_photo_needs_text") else {
+            "pairs_combo_signal": int(pt.combo_signal.sum()),
+            "pairs_replica_signal": int(pt.replica_signal.sum()),
+            # reasons right after the rules and the labels (bands_initial), before the judge and the scorer
+            "initial_gray_visual_title": int(bands0["reason"].get(bd.R_GRAY_VISUAL_TITLE, 0)),
+            "initial_gray_same_photo_price": int(bands0["reason"].get(bd.R_GRAY_SAME_PHOTO_PRICE, 0)),
+        },
         "first_pass": first,
         "judge": judge_info,
         "scorer": scorer_info,

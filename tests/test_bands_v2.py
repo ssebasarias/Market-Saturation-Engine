@@ -97,8 +97,9 @@ def test_v2_needs_context():
     with pytest.raises(ValueError, match="context"):
         classify(bare, BANDS_V2)
     assert bd.needs_context(BANDS_V2) and not bd.needs_context(BANDS_V1)
-    # bands-v2vt: D-183 / D-222; bands-v3: proposal D-330, D-331 (tests/test_bands_v3.py)
-    assert set(BANDS_CONFIGS) == {"bands-v1", "bands-v2", "bands-v2vt", "bands-v3"}
+    # bands-v2vt: D-183 / D-222; bands-v3: proposal D-330, D-331 (tests/test_bands_v3.py); bands-v4: proposal D-380
+    # (tests/test_bands_v4.py)
+    assert set(BANDS_CONFIGS) == {"bands-v1", "bands-v2", "bands-v2vt", "bands-v3", "bands-v4"}
 
 
 @pytest.mark.parametrize("title,codes", [
