@@ -96,7 +96,11 @@ estaban en D-012 (H-145).
 | agente-concepto (búsqueda por concepto como la haría un dropshipper: identidades que venden el concepto, D-535) | H-560…H-564 | D-540…D-544 | `docs/evidencia/2026-09-28-busqueda-concepto.md` |
 | agente-foto (foto de producto válida: clasificación sin descarga con SigLIP texto-imagen sobre los embeddings guardados; fotos «PRIVADO», logos y capturas fuera de la cabeza) | H-565…H-569 | D-545…D-549 | `docs/evidencia/2026-09-28-foto-valida.md` |
 | agente-reembed (embeddings visuales desactualizados tras cambios de URL de foto, H-566/D-548: medir y re-vectorizar) | H-570…H-574 | D-550…D-554 | `docs/evidencia/2026-09-28-reembed.md` |
-| **libres** | **H-155…H-159, H-177…H-179, H-575 en adelante** | **D-090…D-099, D-135…D-139, D-166…D-169, D-555 en adelante** | — |
+| orquestador-noche-27 (tercera ampliación, 28 sep tarde) | H-575…H-579 | D-555…D-559 | [cronología](cronologia.md) |
+| agente-marca (competencia por marca en la base local, D-524; validación contra las sondas de Dropi) | H-580…H-584 | D-560…D-564 | `docs/evidencia/2026-09-28-competencia-marca.md` |
+| agente-vigencia (productos sin ver desde junio, H-544: señal en la API/UI y degradación en el orden) | H-585…H-589 | D-565…D-569 | `docs/evidencia/2026-09-28-vigencia.md` |
+| agente-censo (censo del catálogo por proveedor en el scraper de DropTools, D-523) | H-590…H-594 | D-570…D-574 | `docs/evidencia/2026-09-28-censo-proveedor.md` |
+| **libres** | **H-155…H-159, H-177…H-179, H-595 en adelante** | **D-090…D-099, D-135…D-139, D-166…D-169, D-575 en adelante** | — |
 
 Una sesión nueva pide un rango libre al orquestador (o al dueño) y lo anota en esta tabla **antes** de escribir
 el primer ID. Si dos entradas comparten ID por error (ya pasó con H-003, ver H-146), no se renumera la antigua: se

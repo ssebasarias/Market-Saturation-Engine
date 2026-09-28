@@ -2760,3 +2760,12 @@ Tamaño máximo de clúster según el método (T12):
 - Estimación del catálogo: 280,000–320,000, no medida. `v4/index` va con `no_count: true` y el conteo no se ha pedido.
 - Hay 8,680 activos sin verse en más de 7 días: `is_active` nunca baja.
 - Evidencia: [§4](../evidencia/2026-09-28-sonda-dropi-sesion.md).
+
+## H-544 · 2026-09-28 · [Censo] De 20 entregables de `cv2.8` que ninguna pasada deep vio (último visto en mayo o junio), 12 ya no existen en Dropi y 8 siguen publicados, 5 de ellos con stock: el orden «Aleatorio» omite productos de forma sistemática
+- Búsqueda «# ID» de Dropi (`search_type: "id"`, 1 resultado si el producto existe): 5 de 5 controles vistos hoy aparecen.
+- Muestra con semilla fija (`sonda-dropi-28/muestra-no-vistos.sql` y `.txt`): 12 de 20 dan 0 resultados. Los 8 que siguen tienen stock 12–1,000 en 5 casos (búsqueda IA). Datos: `lote8-vigencia-por-id.json` y `lote9-vigencia-stock.json`.
+- En `cv2.8` hay 1,461 entregables con el representante sin ver desde antes del 25-sep, 26 de ellos en el top-1000 (`rank_v2`). En la cabeza de la vista «todos» había 4, vistos por última vez el 2026-06-02.
+- Consecuencias:
+  - No se pueden excluir sin más: ≈ 40 % sigue vivo.
+  - Tampoco se pueden dar por buenos: ≈ 60 % ya no existe.
+  - Tres pasadas «Aleatorio» no bastan como censo; hace falta el censo por proveedor (D-523).
