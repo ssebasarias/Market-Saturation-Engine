@@ -348,3 +348,45 @@ es el demo.
 - La API no expone todavía las tarjetas de concepto de `product_concepts` por producto (solo la cobertura).
 - Los conteos por dominio del filtro de Ganadores siguen siendo de candidatos aunque se marque «ver todos los
   clústeres» (resto menor de H-195).
+
+## Revisión de usabilidad para el dropshipper (agente-ux, 2026-09-28)
+
+Recorrido de `/v2/ganadores` con Playwright sobre `cv2.7` (1366 px y 390 px), pensado para el dropshipper que entra
+a decidir qué vender (H-510…H-514, D-490…D-494; evidencia y capturas antes/después en
+[2026-09-28-ux-explorador.md](evidencia/2026-09-28-ux-explorador.md)). Hallazgo central: **la página tiene dos
+vistas con estándares distintos**. El explorador sat-v1 (chips «1 proveedor / hasta 2 / 3 / 4», D-420…D-429) ya
+habla en español de dropshipper — «proveedor visto», «sin categoría», «excluido: precio bajo (baratija)», ayuda
+desplegable, aviso de sugerido alto — porque se construyó para esto (D-393/D-395). Pero **la vista que carga por
+defecto** («Lista del tester», pensada para que el equipo revise candidatos, no para decidir qué vender) no tenía
+esas traducciones: mostraba `excluido: precio_bajo` crudo, «sin dominio», «1 proveedor» sin calificar y un puntaje
+★ que se veía igual en las primeras ~20 tarjetas por redondeo. Se corrigieron los cuatro (D-490…D-493, bajo
+riesgo, solo texto/formato/CSS):
+
+1. **Móvil roto en toda la app, no solo aquí** (H-510): el `<nav>` (7 enlaces sin `flex-wrap` ni scroll propio)
+   forzaba `document.documentElement.scrollWidth = 1152` px dentro de un viewport de 390 px — la página entera se
+   desplazaba de lado, comprobado también en `/overview`. Arreglado con un `@media (max-width: 700px)` que da al
+   nav su propio scroll horizontal contenido (`frontend/src/views/v2/v2.css`) y `overflow-x: hidden` en `html,
+   body` como cinturón de seguridad (`frontend/src/styles.css`). Ningún cambio de contenido.
+2. **Jerga sin traducir en la vista por defecto** (H-511): `WinnerCard` (`WinnersV2.jsx`) no importaba el
+   `GATE_LABEL` que `SaturationExplorer.jsx::ExplorerCard` ya usaba. Se movió `GATE_LABEL` a `shared.jsx` (fuente
+   única para las dos vistas, con `margen_absoluto_bajo` añadido) y `WinnerCard` ahora dice «excluido: precio bajo
+   (baratija), …» y «sin categoría» (antes «sin dominio»).
+3. **«Observado», no solo en el explorador** (H-511, aplica D-467(2) fuera de sat-v1): `WinnerCard` decía «1
+   proveedor» a secas junto a una insignia «verificado»; el panel de detalle (`ClusterDrawer`) decía «PROVEEDORES
+   1 · verificado (Claude)» justo encima de una sección «posibles duplicados fuera del clúster» con coincidencias
+   al 90 %+ sin fusionar — mensaje contradictorio en la misma pantalla. Ahora dicen «1 proveedor visto» / «N
+   proveedores vistos» y «Proveedores vistos», igual que el explorador. No cambia `n_suppliers` ni
+   `verification_status`: solo la etiqueta.
+4. **El puntaje ★ no diferenciaba nada a simple vista** (H-512): `WinnerCard` redondeaba `winner_score` a 2
+   decimales; en `cv2.7` las primeras ~20 tarjetas por puntaje caen entre 1.0105 y 1.0138, así que todas mostraban
+   «★1,01». `ClusterDrawer` ya usa 3 decimales para el mismo campo (`num(w.winner_score, 3)`); `WinnerCard` ahora
+   hace lo mismo.
+
+**No se tocó** (D-494, propuesta, no es un arreglo de bajo riesgo):
+- Cuál vista carga por defecto (sat-v1 vs. «Lista del tester») — es un cambio de flujo, no de texto.
+- El empate genuino de `explorer.score_m` en la cabeza del explorador sat-v1 (H-513: `3.5301` idéntico en los 15
+  primeros candidatos de `max_suppliers=2&ordering=score_m`, coherente con H-483/H-501) — es granularidad del
+  ranking, más decimales no lo resuelven.
+- Una fila de prueba/depuración («prueba 4 duplicación») en el puesto #1 por puntaje y banners promocionales de
+  tienda como foto principal de varias tarjetas de la cabeza (H-514) — calidad de datos/filtro de fotos genéricas
+  (ya documentado arriba), no algo que el frontend pueda arreglar.
