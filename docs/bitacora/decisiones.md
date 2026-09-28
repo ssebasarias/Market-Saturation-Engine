@@ -2497,6 +2497,16 @@ Formato: **ID · Fecha · Título** → Contexto / Opciones / Decisión / Eviden
 - **Decisión propuesta:** `py scripts/analysis/concept_llm_terms.py --build cv2.N --clusters-file <top-300 de score_concept + sin determinar de la cabeza> --out terms.json` (≈ 2–3 s por producto) y `score_concept_competition --llm-terms terms.json`; medir en las 52 + 67 anotadas y en las sondas de Dropi. Se adopta si la cabeza nueva contada a ciegas baja a ≤ 5 % de filas con ≥ 10 identidades sin falsas saturaciones nuevas en la muestra 1. Solo con Ollama vacío, sin el vectorizador en la GPU y memoria comprometida < 50 GB. Hasta entonces el criterio de D-535 **no** se da por cumplido.
 - **Estado:** propuesta. Actor: agente-concepto.
 
+## D-414 · 2026-09-28 · (propuesta) Verificar la cabeza de `ranking-v4f` de `cv2.8` (lote `b10`) antes de entregar la lista del tester, y repuntuar con las etiquetas cuando quepa en memoria
+- **Contexto:** H-437 (la cabeza de v4f no comparte ningún clúster con la de v3 que verificó `b09`); H-538; memoria comprometida 49–56 GB durante la fase B (la repuntuación completa pide ≈ 12 GB y el límite es 61.08 GB, H-432).
+- **Propuesta:** (1) exportar `b10` con los flags de D-469/D-471 (`--queues verif --build cv2.8 --top 100 --verif-max-per-identity 2 --verif-min-title 0.65 --verif-min-visual 0.28 --verif-nbr-visual 5 --verif-nbr-title 5 --verif-per-candidate 22`) sobre el orden v4f y anotarlo con Opus; (2) una sola repuntuación completa (`score_winners_v2 --build cv2.8 --pair-scores-version ps2 --ranking ranking-v4f --explorer --explorer-gate ranking-v4f --pi 0.8830 --q-logit-shift 1.74`) después de importar `b10`, con la memoria comprometida ≤ 48 GB, y luego `score_type_competition` y `score_concept_competition` otra vez; (3) solo entonces la lista del tester y la publicación.
+- **Estado:** propuesta. Actor: agente-refresco-cv28.
+
+## D-415 · 2026-09-28 · (propuesta) La lista del tester sigue la vista por defecto de la API (héroe + `score_concept`)
+- **Contexto:** H-438; D-515 (héroe por defecto), D-535 (`score_concept` como orden por defecto), D-235 (lista del tester).
+- **Propuesta:** `export_winners_for_tester.py --view api-default` (o que sea el defecto): mismos filtros y orden que `GET /api/v2/winners/` sin parámetros (sin tipos de catálogo, `ordering=score_concept`), con el `rank_v2` como columna informativa; la cola `verif` de la cabeza (D-414, `b10`) se exporta sobre ese mismo orden. Hasta entonces, la lista de `docs/evidencia/tester/cv2.8/` es la de `rank_v2`.
+- **Estado:** propuesta (no implementada en `fix/tester-export-v4`, que solo cambia textos y columnas). Actor: agente-refresco-cv28.
+
 <!-- orquestador-noche-27: D-521 … D-524 (28 sep tarde) -->
 
 ## D-521 · 2026-09-28 · Adopta `feat/concepto` y `fix/reembed` y los añade a `cv2.8`
