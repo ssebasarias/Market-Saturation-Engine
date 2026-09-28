@@ -326,6 +326,33 @@ descargas de hoy fallaron, aunque haya embedding) o `none`. La foto mostrada es 
 principal primero); si no hay, la principal resuelta.
 Sensibilidad de cada umbral: [informe §4.1](evidencia/ranking-v2/informe-cv2.3.md).
 
+**Economía externa de un pedido contraentrega en Colombia (D-409, H-424; fuentes secundarias, no auditadas).**
+Ninguna cifra de esta tabla sale de Dropi ni de datos propios de MSE: son de blogs especializados en dropshipping
+contraentrega LATAM (bibliografía completa en
+[research 06 §2.2](research/06-inventario-privado-baratijas-nombres-2026-09-28.md)), citadas aquí para que la
+próxima sesión no rehaga la búsqueda y quede explícito qué falta verificar con datos propios (una campaña real de
+MSE o del dueño):
+
+| concepto | rango citado (COP) | fuente |
+|---|---:|---|
+| flete urbano, hasta 1 kg | 10,500–15,000 | blogs de dropshipping contraentrega LATAM |
+| flete zona especial / rural | 18,000–25,000 | ídem |
+| comisión de la transportadora por recaudo contraentrega | 3–5 % del valor declarado (mínimo ≈ 3,000) | ídem |
+| comisión de la plataforma (Dropi) | 3–7 % del valor del producto | ídem |
+| costo por compra (CPA), Meta/TikTok Ads | 15,000–30,000 (un caso: 18,000–28,000 para productos de 90,000–180,000) | ídem |
+| costo de confirmar un pedido | 1,000–5,000 | ídem |
+| tasa de entrega | 65–80 % con confirmación previa; 50–60 % sin ella | ídem |
+| costo logístico de una devolución | 15,000–35,000 | ídem |
+| costo de las novedades por pedido entregado (ejemplo propio de un autor, 75 % de entrega) | 26,831 | un caso citado, no un promedio del sector |
+
+**Cálculo propio (no de una fuente única), a partir de las filas de arriba:** un pedido entregado carga entre
+≈ 30,500 y ≈ 65,800 COP de costos antes de ganancia. Comparado con la mediana de margen absoluto de los 22,710
+entregables de `cv2.7` (30,900 COP, H-423): la mitad de los entregables actuales apenas cubriría esos costos en el
+mejor de los casos. Es el contexto que motivó el piso `margin_abs_min_cop` de `ranking-v3` (§12.9): 20,000 COP queda
+por debajo del rango citado a propósito (es un **mínimo** — «no baratija» —, no una meta de rentabilidad; ver H-424 y
+D-393). **No verificado con datos propios de MSE ni de Dropi**: una campaña real es el siguiente paso si se quiere
+una cifra propia en vez de citada.
+
 ### 12.3 Orden `winner_score_v2` (D-233)
 
 Lexicográfico, codificado en un número para que la API pueda ordenar:
@@ -440,6 +467,49 @@ py scripts/export_winners_for_tester.py --build cv2.3 --top 100 --deliverable-on
 py manage.py score_winners_v2 --build cv2.5 --ranking ranking-v2m --ranking-only --dry-run   # D-332 (propuesta)
 py -m pytest -q tests/test_winners_v2_ranking.py tests/test_api_v2.py tests/test_placeholder_photos.py
 ```
+
+### 12.9 `ranking-v3`: sin piso de precio, con piso de margen absoluto de 20,000 COP (D-393, adopta D-404/D-405)
+
+`RANKINGS["ranking-v3"]` = `ranking-v2m` con dos cambios en la compuerta (el orden no cambia):
+`gate.sale_price_min_cop = None` (la regla se apaga entera: el motivo `precio_bajo` **nunca** sale, ni siquiera
+cuando el precio de venta es desconocido — eso ya lo cubre `margen_desconocido`) y un gate nuevo
+`gate.margin_abs_min_cop = 20,000.0` (motivo nuevo `margen_absoluto_bajo`, añadido al final de `GATE_REASONS` /
+`REASON_LABELS` para no romper el orden de columnas de los informes existentes): si `f.margin_abs` (mediana cruda de
+`sugerido − venta` sobre los listados vendibles, sin el `markup_cap` del orden) es conocido y menor a 20,000, el
+candidato queda excluido. `margin_rel_min` sigue en 0.20, sin cambios frente a `ranking-v2m`.
+
+**Por qué (research 06, H-414, H-415, H-420…H-429).** `sale_price_min_cop` (17,000 COP) confundía «barato» con
+«baratija»: el producto 136588 («medias terapia magnética», H-415/H-422) cuesta 6,000 COP, se sugiere a 49,900
+(margen absoluto 43,900 COP, relativo 0.88) y tenía 1,534 unidades rotadas de inventario privado (H-414, señal de
+demanda no confirmada con Dropi) — quedaba excluido **solo** por el piso de precio. De seis compuertas alternativas
+simuladas (H-429), solo quitar el piso de precio y exigir margen absoluto ≥ 20,000 COP (además del relativo ≥ 0.20)
+rescata ese caso sin rescatar también uno de margen real bajo (2011689, margen absoluto 5,699 COP, H-422). El piso de
+20,000 es un **mínimo** («no baratija»), no una meta de rentabilidad: queda por debajo del rango de costos externos
+citado en H-424 (§12.2); la UI deja subirlo (explorador del agente-ui-filtros).
+
+**Validación D-405 sobre `cv2.7`, solo lectura** (simulada desde `ranking_breakdown` de `ranking-v2m` ya persistido,
+sin repuntuar; comandos, SQL y salidas completas en
+[2026-09-28-ranking-v3.md](evidencia/2026-09-28-ranking-v3.md)):
+
+| medición | `ranking-v2m` (hoy) | `ranking-v3` (simulado) |
+|---|---:|---:|
+| Entregables de `cv2.7` (49,802 candidatos) | 22,710 | **20,457** (−9.9 %; 4,516 pierden, 2,263 ganan) — confirma H-429(E) exacto |
+| De los 792 clústeres de 1 proveedor con rotación de inventario privado ≥ 50 (H-414/H-415) | 117 (confirma H-415) | **129** (+12 netos: 36 ganan, todos por `precio_bajo` solo y con margen absoluto sano 20,000–76,000; 24 pierden, incl. el de mayor rotación del conjunto, 4,248 unidades, margen absoluto 15,500) |
+| Entregables con costo del proveedor < 5,000 COP | — | **57** (0.28 %; confirma H-422/H-429 exacto) |
+
+Los 36 rescates de alta rotación cumplen el criterio de D-405 (margen absoluto sano, no un rescate solo por precio
+bajo). Revisión a ojo de los 57 baratos: 53 son bisutería/ferretería menor plausible; 2 dudosos (un título que
+describe un empaque de envío, no el producto; un título con un carácter roto). **Patrón no resuelto (H-468,
+propuesta D-445, no implementada):** las 57 filas baratas deben su margen absoluto a un sugerido inflado 5.0–10.0×
+la venta — por encima del `markup_cap` (3.2×) que el propio orden ya usa para no creerle al sugerido más allá de ese
+punto (§12.3) — así que si el piso se aplicara al margen **acotado** en vez del crudo, ninguna de las 57 pasaría (y
+tampoco una parte de los 36 rescates de rotación, que tienen un patrón más moderado pero igual mayoría por encima de
+3.2×). Queda como medición pendiente antes de decidir si el piso necesita esa guarda.
+
+Uso: `score_winners_v2 --build <b> --ranking ranking-v3 [--ranking-only]`; el informe y la exportación al tester
+(`ranking_report.py --ranking ranking-v3`, `export_winners_for_tester.py`, que lee el `ranking_version` persistido)
+ya lo reconocen sin cambios propios. Tests: `tests/test_winners_v2_ranking.py` (compuerta pura y comando de extremo
+a extremo); los 134 tests preexistentes de ranking/API/fotos-marcador no cambian de resultado (regresión).
 
 ## 13. Base de verificación `claude` y etiquetas superpuestas al build (`wv2.4`, **propuesta** D-321)
 
