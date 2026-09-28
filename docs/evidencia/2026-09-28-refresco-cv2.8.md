@@ -1,6 +1,6 @@
 # Evidencia · Refresco `cv2.8`, fase A (hasta la cola `verif` `b09`) — 2026-09-28
 
-- **Actor:** agente-refresco-cv28 (Claude Opus 5.5; IDs H-430…H-439, D-410…D-419; usados H-430…H-434 y D-410…D-413).
+- **Actor:** agente-refresco-cv28 (Claude Opus 5.5; IDs H-430…H-439, D-410…D-419; usados H-430…H-436 y D-410…D-413).
   Checkout principal, rama `desarrollo`, **sin cambios de código**. HEAD al empezar: `b20a64e` («docs(bitacora): corte T
   de cv2.8 y arranque del refresco»). BD `mse_dev` (docker, puerto 5434); consultas por `sql_ro.py` (solo lectura).
 - **Encargo (orquestador-noche-27, 05:50):** fase A de `cv2.8` con corte **T = 2026-09-28T05:40:00-05:00**: pasos
@@ -9,7 +9,8 @@
 - **Resultado:** `cv2.8` = 215,511 listados vendibles, `rv2.3` (14,388,805 pares) + `ps2 · psb-v2` + **`bands-v4pg`** +
   **`sg-v2`** + juez en vivo 60 min (466 pares) → **142,465 clústeres PRODUCT**; ganadores `wv2.4` con **π = 0.8830** y
   **`--q-logit-shift 1.74`** (recalibrada, D-410), **`ranking-v3`** + explorador `sat-v1`: **65,430 candidatos,
-  26,890 entregables**. Lote `b09`: ver §8.
+  26,890 entregables**. Lote `b09`: **1,112 pares** de los 100 primeros entregables (`verif:nbr` 851, `verif:top` 237,
+  `verif:text` 24), sin anotar (§8).
 - Horas locales de `date` (Bogotá, UTC−5). Tiempos: [`refresco-cv2.8/tiempos.txt`](refresco-cv2.8/tiempos.txt) (copia de
   `raw_data/logs/refresco-cv28-tiempos.log`); memoria: [`refresco-cv2.8/memoria-pasos.txt`](refresco-cv2.8/memoria-pasos.txt)
   (`memwatch.ps1`: máximo de memoria privada del proceso y mínimo de memoria comprometida libre; guardia del juez);
@@ -34,11 +35,11 @@
 | 9a | `explorer_report.py --build cv2.8 --min-margin 20000 --sample 10` | 10:31:24 | 10:31:35 | 11 s | — | [informe](explorador-saturacion/informe-cv2.8.md) |
 | 9b | `ranking_report.py --build cv2.8 --top 50` | 10:31:43 | 10:32:31 | 48 s | — | [informe](ranking-v2/informe-cv2.8.md): `ranking-v3`, 26,890 = persistidos |
 | 9c | `supplier_identity_report.py --build cv2.8 --sample 5000 --top 100` | 10:32:50 | 10:42:49 | 599 s, **falla** | 0.81 GB | `IdentityUnavailable: sg-v1` (H-433) |
-| 9c' | … con `--version sg-v2` | 10:43:07 | 10:54:19 | 672 s | 0.88 GB | [informe](refresco-cv2.8/identidad-cv2.8.md) (§6.3) |
+| 9c' | … con `--version sg-v2` | 10:43:07 | 10:54:19 | 672 s | 0.88 GB | [informe](refresco-cv2.8/identidad-cv2.8.md) (§6.2) |
 | 9d | `label_agreement_report.py --build cv2.8 --scorer-version ps2` | 10:43:25 | 10:44:43 | 77 s | — | [informe](etiquetas-claude/acuerdo-cv2.8.md) (3,039 etiquetas, H-434) |
 | 9e | `build_supplier_groups --dry-run --version sg-v2 --compare-version sg-v1 --impact-build cv2.8` | 10:44:55 | 10:47:27 | 152 s | — | [informe](refresco-cv2.8/supplier-groups-impacto-cv2.8.md) (§6.2) |
 | 9f | `resumen-build.sql` frente a `cv2.7`, SQL de procedencia y comparación | 10:43–10:52 | | ≤ 102 s c/u | — | [resumen](refresco-cv2.8/resumen-sql-cv2.8.txt) y §6 |
-| 10 | `export_review_pairs.py --batch-id b09 --queues verif --build cv2.8 --top 100 …` | 10:50:11 | (§8) | (§8) | (§8) | (§8) |
+| 10 | `export_review_pairs.py --batch-id b09 --queues verif --build cv2.8 --top 100 …` | 10:50:11 | 11:29:14 | 2,343 s | 0.20 GB | **1,112 pares** de los 100 candidatos (`verif:nbr` 851, `verif:top` 237, `verif:text` 24); 1,320 fotos (9 fallidas) (§8) |
 
 Cadena de 05:52 a 10:31 (hasta `score_winners_v2`): **4 h 39 min**, de ellos 60 min de juez y 2 h 4 min de ganadores
 (1,383 s en `cv2.7`: aquí la carga de `pair_decisions` y `pair_scores` tardó 2,748 s y la escritura 2,353 s con la RAM
@@ -262,9 +263,22 @@ son la misma medida; en «hasta 2» la comparable es 20,457 → 26,890.
   incluidas las 381 posteriores al build (H-434).
 - [`refresco-cv2.8/supplier-groups-impacto-cv2.8.md`](refresco-cv2.8/supplier-groups-impacto-cv2.8.md): §6.2.
 
-## 8. Cola `verif` `b09`
+## 8. Cola `verif` `b09` ([manifiesto](etiquetas-claude/batches/b09/manifest.md), `pairs.json`)
 
-(pendiente al escribir esta sección)
+- **1,112 pares** de los **100** primeros entregables (`rank_v2`); los 100 tienen al menos un par; 14 recortados por el
+  tope de 22 por candidato; tope total (1,600) no alcanzado. Excluidos por etiqueta (3,039 CLAUDE) u otro lote (2,600 pares
+  de `b01`–`b08`): 21. Identidad de proveedor `sg-v2` (la del build).
+- Por origen: **`verif:nbr` 851** · **`verif:top` 237** · **`verif:text` 24**.
+  - `verif:top` (D-455 estrecha): todos REJECT del build (`LOW_SIGNAL` 178, `PRICE_GAP` 49, `SCORER_REJECT` 10);
+    descartados 244 por el tope de 2 por identidad rival y 4 por los pisos de título 0.65 / visual 0.28.
+  - `verif:text`: 24, todos ya pares del build en REJECT; 0 con el otro listado posterior al corte.
+  - `verif:nbr` (K = 5 por foto y 5 por título bge, sin piso, D-469/D-471): 2–10 por candidato (46 candidatos con 10); 421
+    pares que ninguna lente de `rv2.3` propuso (360 por foto, 61 por título) y 430 que ya eran pares candidatos (lentes
+    `title_knn_bge` 269, bge + MiniLM 87, `visual_knn` 46, MiniLM 24). Coseno visual mediano 0.64 (p90 0.77), bge mediano
+    0.70.
+- Fotos: 1,320 disponibles (260 de la caché, 1,060 descargadas a `raw_data/label_cache`), 9 fallidas; 4 pares con algún lado
+  sin foto. Duración 2,343 s: la parte `verif:nbr` (≈ 220 consultas kNN exactas sin índice) y la descarga de fotos con la BD
+  compartida con otros agentes. **Sin anotar** (lo hace el orquestador con subagentes Opus, D-466).
 
 ## 9. Recursos
 

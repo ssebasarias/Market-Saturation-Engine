@@ -2583,3 +2583,13 @@ Tamaño máximo de clúster según el método (T12):
 - Con el interruptor por defecto de la vista «todos» («solo héroe»): muy_baja pierde 4,957 de 15,730 (31.5 %), baja 2,413 de 6,980 (34.6 %), media 2,265 de 5,800 (39.1 %) — quedan como «tipos de catálogo», visibles solo con «incluir tipos de catálogo» (agrupados por tipo, D-473/D-515).
 - Cuantifica, con datos de `cv2.7`, cuánto le cuesta al dropshipper el filtro «solo héroe» que ya traía `feat/competencia-tipo` (D-515): un tercio de lo mejor de la lista es catálogo, coherente con H-529 (33 % de los entregables «hasta 2» del agente-competencia-tipo).
 - Evidencia: [§2](../evidencia/2026-09-28-lista-completa.md), `lista-completa/nivel-tipo-cv2.7.sql`.
+
+## H-435 · 2026-09-28 · [Ganadores] `cv2.8` (π 0.883, `sg-v2`): 65,430 candidatos y 26,890 entregables (+31 % con la misma compuerta `ranking-v3`); vuelven los de 2 identidades y los de 3 entran en «hasta 4»
+- Universo 215,511 (+28.5 % frente a `cv2.7`); candidatos 49,802 → 65,430; entregables `ranking-v3` 20,457 (simulado sobre `cv2.7`, H-429) → 26,890; FDR del conjunto 0.055 → 0.035; P(S ≤ 2) de la cabeza 0.978 → 0.996. Candidatos de 2 identidades 0 → **761** (407 entregables): con π > 0.75 se cumple lo que H-343 preveía.
+- Explorador `sat-v1` (entregables, ganancia ≥ 20,000): «hasta 1» 22,050 · «hasta 2» 26,890 · «hasta 3» 30,138 (746 de k = 2) · «hasta 4» 32,716 (1,001 de k = 2 y **27 de k = 3**). Corrige para `cv2.8` lo que H-440 medía con π 0.69 (ningún k = 3–4 en ninguna vista).
+- `sg-v1` → `sg-v2` sobre la partición de `cv2.8`: 6,225 clústeres bajan de k, 3,009 llegan a k = 1; 982 de los que bajan son candidatos. No separado cuánto del +31 % es π y cuánto identidad (haría falta repuntuar).
+- De los 100 primeros entregables de `cv2.7`, 70 siguen en el top-100 de `cv2.8`, 26 siguen entregables más abajo, 1 queda candidato no entregable y 3 dejan de ser candidatos (ahora k = 2).
+
+## H-436 · 2026-09-28 · [Bandas] `bands-v4pg` en `cv2.8`: 3,821 pares `PRICE_GAP` de misma foto dejan de rechazarse; 3,689 quedan pendientes y tocan 20 candidatos (3 entregables, ninguno del top-100)
+- Bloque `bands_v4` del build: `initial_gray_same_photo_price` 3,821 (0 `GRAY_VISUAL_TITLE`: la regla sigue aceptando, D-398). Al final, 3,689 GRAY (el scorer puede rechazarlos, no aceptarlos).
+- No fusionan: entran en los ganadores como unidades pendientes. Tocan 2,196 clústeres PRODUCT; 20 son candidatos y 3 entregables (SQL `refresco-cv2.8/efecto-bands-v4pg.sql`, 102 s). Sin construir con `bands-v3` no se sabe cuántos candidatos quita la corrección (H-409 estimaba 18 sobre `cv2.7`).

@@ -33,3 +33,4 @@ START 9e-sg-impacto 2026-09-28 10:44:55 :: py manage.py build_supplier_groups --
 END   9e-sg-impacto 2026-09-28 10:47:27 rc=0 dur=152s
 START 10-export-b09 2026-09-28 10:50:11 :: py scripts/export_review_pairs.py --batch-id b09 --queues verif --build cv2.8 --top 100 --verif-max-per-identity 2 --verif-min-title 0.65 --verif-min-visual 0.28 --verif-nbr-visual 5 --verif-nbr-title 5 --verif-per-candidate 22 --cache-dir C:/Users/guerr/Documents/market-saturation-engine/raw_data/label_cache
 END   9c-identidad-sg-v2 2026-09-28 10:54:19 rc=0 dur=672s
+END   10-export-b09 2026-09-28 11:29:14 rc=0 dur=2343s

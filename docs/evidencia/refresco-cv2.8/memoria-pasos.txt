@@ -8,7 +8,7 @@ clusters: FIN priv_max_GB=14,69 ws_max_GB=6,60 commit_libre_min_GB=2.40
 ganadores: FIN priv_max_GB=11,78 ws_max_GB=4,52 commit_libre_min_GB=3.64
 identidad: FIN priv_max_GB=0,81 ws_max_GB=0,68 commit_libre_min_GB=10.97
 identidad2: FIN priv_max_GB=0,88 ws_max_GB=0,82 commit_libre_min_GB=10.23
-b09:  commit_libre_min_GB=9.99
+b09: FIN priv_max_GB=0,20 ws_max_GB=0,14 commit_libre_min_GB=9.99
 
 # Guardia del juez (paso 3.7)
 ﻿07:01:39 commit_libre_GB=17,38 min=17,38 llama_priv_GB=0,00 build_priv_GB=1,22
