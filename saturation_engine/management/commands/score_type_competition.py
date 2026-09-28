@@ -103,5 +103,5 @@ class Command(BaseCommand):
         lv = summary["measure"]["all"]["levels"]
         self.stdout.write(self.style.SUCCESS(
             f"build {build}: {tc.TYPE_VERSION} en {summary['measure']['all']['n']:,} clústeres "
-            f"(baja {lv['low']:,} · media {lv['mid']:,} · alta {lv['high']:,})"
+            f"(baja {lv['low']:,} · media {lv['mid']:,} · alta {lv['high']:,} · sin determinar {lv['unknown']:,})"
             + ("" if opts["dry_run"] else f"; escritas {summary['written']['written']:,} filas")))

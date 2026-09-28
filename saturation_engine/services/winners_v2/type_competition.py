@@ -21,7 +21,8 @@ the same type:
 * ``type_suppliers`` = distinct supplier **identities** (``supplier_groups`` of ``identity_version``; an ungrouped
   account is its own identity) with a listing in the neighbourhood, plus the cluster's own identities;
   ``type_listings`` = listings in the neighbourhood; ``type_level`` = ``low`` (≤ ``low_max``) / ``mid`` / ``high``
-  (> ``mid_max``). The breakdown also keeps the identities of the whole noun ("392 proveedores venden relojes").
+  (> ``mid_max``), or NULL ("sin determinar") when the title has no head noun (:func:`type_level_for`). The breakdown
+  also keeps the identities of the whole noun ("393 proveedores venden algún reloj").
 
 Why not the existing FAMILY level (``family-v1``) nor a plain embedding ball (H-525, H-527): the families link cluster
 *representatives* at bge 0.80 and are small (median 2 PRODUCT clusters; the family of "reloj kairos dama pulso en acero"
@@ -94,6 +95,14 @@ def level_of(n_suppliers: int | None, cfg: Mapping = TYPE_V1) -> str | None:
     if n_suppliers <= int(cfg["mid_max"]):
         return LEVEL_MID
     return LEVEL_HIGH
+
+
+def type_level_for(n_suppliers: int | None, noun: str | None, cfg: Mapping = TYPE_V1) -> str | None:
+    """The stored level: :func:`level_of` when the cluster's type was recognised (it has a head noun), else None
+    ("sin determinar"). Without a noun only near-identical titles (cosine ≥ ``tau_any``) count, so the count is almost
+    always low whatever the type ("9pm inspiracion 50ml", "parodontax encias", "homepod mini"): calling it «baja»
+    would promote unknown types (H-528)."""
+    return level_of(n_suppliers, cfg) if noun else None
 
 
 # ── head noun of a title (the product type the customer names) ───────────────
@@ -561,14 +570,18 @@ def summarize(run: TypeRun, *, view_m: Mapping[int, int | None] | None = None,
     ident, lst = run.counts.at(float(run.cfg["tau_noun"]))
     has = run.has_vector
 
-    def levels(x: np.ndarray) -> dict:
-        return {lv: int(sum(1 for v in x.tolist() if level_of(v, run.cfg) == lv)) for lv in LEVELS}
+    nouned = np.array([bool(x) for x in run.nouns], dtype=bool)
+
+    def levels(sel: np.ndarray) -> dict:
+        out = {lv: int(sum(1 for v in ident[sel & nouned].tolist() if level_of(v, run.cfg) == lv)) for lv in LEVELS}
+        out["unknown"] = int((sel & ~nouned).sum())
+        return out
 
     out = {"version": run.cfg["version"], "tau_noun": run.cfg["tau_noun"], "tau_any": run.cfg["tau_any"],
            "low_max": run.cfg["low_max"], "mid_max": run.cfg["mid_max"], "universe": run.universe_info,
            "timing_s": run.timing,
            "all": {"n": int(has.sum()), "type_suppliers": _pct(ident[has]), "type_listings": _pct(lst[has]),
-                   "noun_suppliers": _pct(run.noun_suppliers[has]), "levels": levels(ident[has]),
+                   "noun_suppliers": _pct(run.noun_suppliers[has]), "levels": levels(has),
                    "grid": {f"{t:.2f}": _pct(run.counts.identities[j][has]) for j, t in enumerate(run.counts.taus)}}}
     if view_m is not None:
         by_m = {}
@@ -576,7 +589,7 @@ def summarize(run: TypeRun, *, view_m: Mapping[int, int | None] | None = None,
             sel = np.array([view_m.get(c) is not None and view_m[c] <= m and (deliverable is None or
                                                                                 bool(deliverable.get(c)))
                             for c in run.cluster_ids], dtype=bool) & has
-            by_m[str(m)] = {"n": int(sel.sum()), "type_suppliers": _pct(ident[sel]), "levels": levels(ident[sel])}
+            by_m[str(m)] = {"n": int(sel.sum()), "type_suppliers": _pct(ident[sel]), "levels": levels(sel)}
         out["by_view"] = by_m
     return out
 
@@ -606,7 +619,7 @@ def persist(build: str, run: TypeRun, *, batch_size: int = 2000) -> dict:
                 continue
             w.type_suppliers = int(ident[i])
             w.type_listings = int(lst[i])
-            w.type_level = level_of(int(ident[i]), run.cfg)
+            w.type_level = type_level_for(int(ident[i]), run.nouns[i], run.cfg)
             w.type_version = run.cfg["version"]
             w.type_breakdown = breakdown_for(run, i, titles)
             dirty.append(w)

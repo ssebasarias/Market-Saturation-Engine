@@ -65,6 +65,7 @@ def test_head_noun_skips_generic_words_codes_and_brands(vocab):
 def test_level_and_config():
     cfg = tc.get_config()
     assert [tc.level_of(x, cfg) for x in (1, 10, 11, 40, 41, None)] == ["low", "low", "mid", "mid", "high", None]
+    assert tc.type_level_for(3, "reloj", cfg) == "low" and tc.type_level_for(3, None, cfg) is None
     assert cfg["tau_noun"] in cfg["tau_grid"]
     with pytest.raises(ValueError):
         tc.get_config(low_max=50, mid_max=40)
@@ -155,6 +156,7 @@ def type_build(db):
         (207, 2, "Lampara led noche", _vec((2, 0.3), (5, 0.954))),                # same noun, cos 0.30: out
         (208, 4, "Luminaria led escritorio", _vec((2, 0.85), (6, 0.527))),        # other noun, cos 0.85: in
         (209, 7, "Reloj dama", _vec((0, 1.0))),                                   # inactive: out of the universe
+        (210, 7, "Homepod mini", _vec((7, 1.0))),                                 # no head noun: level undetermined
     ]
     clusters = {}
     for pid, sup, title, vec in rows:
@@ -167,7 +169,7 @@ def type_build(db):
         ClusterMembershipV2.objects.create(product=p, cluster=c, level=ClusterV2.LEVEL_PRODUCT,
                                            join_method="SINGLETON", build_version=BUILD)
         clusters[pid] = c
-    for pid in (201, 205, 204):  # three clusters in explorer views
+    for pid in (201, 205, 204, 210):  # four clusters in explorer views
         WinnerV2.objects.create(cluster=clusters[pid], n_suppliers=1, build_version=BUILD, sat_view_m=1,
                                 gate_passed=pid != 204, explorer_version="sat-v1")
     WinnerV2.objects.create(cluster=clusters[206], n_suppliers=1, build_version=BUILD)  # in no view
@@ -193,6 +195,8 @@ def test_command_writes_only_type_columns(type_build):
     assert lamp.type_suppliers == 3 and lamp.type_breakdown["noun"] == "lampara"
     assert w[206].type_version is None  # not in a view
     assert w[204].type_suppliers >= 1  # measured (in a view), even without the value gate
+    # no head noun: the count is measured (cosine ≥ 0.80 only) but the level stays undetermined (H-528)
+    assert w[210].type_suppliers == 1 and w[210].type_level is None and w[210].type_breakdown["noun"] is None
     # v1 / explorer columns untouched
     assert w[201].sat_view_m == 1 and w[201].explorer_version == "sat-v1"
     call_command("score_type_competition", "--build", BUILD, "--clear")

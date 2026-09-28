@@ -37,16 +37,23 @@ export function typeCountLabel(value, counts) {
 // "340 proveedores venden productos de este tipo": the product type (head noun + similar title), not the exact model
 export function TypeLine({ t, long = false }) {
   if (!t) return null
+  if (!t.noun) {
+    return (
+      <div className="sx-type" title="No reconocimos en el título el tipo de producto (marca, código o palabra rara): no sabemos cuántos venden productos de este tipo">
+        <Layers size={13} /><span>Competencia del tipo <b>sin determinar</b></span>
+      </div>
+    )
+  }
   const lvl = TYPE_LEVEL_LABEL[t.level] || '—'
-  const what = t.noun ? `«${t.noun}» parecidos` : 'productos parecidos'
+  const what = `«${t.noun}» parecidos`
   const tip = `Competencia del tipo ${lvl}: ${fmtN(t.suppliers)} proveedores venden ${what} (mismo tipo de producto y título parecido, aunque no sea el mismo modelo)`
-    + (t.noun && t.noun_suppliers != null ? `; ${fmtN(t.noun_suppliers)} venden algún «${t.noun}».` : '.')
+    + (t.noun_suppliers != null ? `; ${fmtN(t.noun_suppliers)} venden algún «${t.noun}».` : '.')
     + ' El cliente compara con todos ellos.'
   return (
     <div className={`sx-type ${t.level || ''}`} title={tip}>
       <Layers size={13} />
       <span>Competencia del tipo <b>{lvl}</b>: {fmtN(t.suppliers)} {t.suppliers === 1 ? 'proveedor vende' : 'proveedores venden'} {what}
-        {long && t.noun && t.noun_suppliers != null && <span className="v2-muted"> · {fmtN(t.noun_suppliers)} venden algún «{t.noun}»</span>}
+        {long && t.noun_suppliers != null && <span className="v2-muted"> · {fmtN(t.noun_suppliers)} venden algún «{t.noun}»</span>}
       </span>
     </div>
   )

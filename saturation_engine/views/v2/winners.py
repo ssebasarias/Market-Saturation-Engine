@@ -79,13 +79,14 @@ def _m_ordering(key: str, m: int):
 
 
 def _type_rank_expr():
-    """0 / 1 / 2 for low / mid / high type competition, 3 when not measured."""
-    return Case(*(When(type_level=lv, then=Value(i)) for i, lv in enumerate(TYPE_LEVELS)), default=Value(3),
+    """0 / 1 / 2 for low / mid / high type competition; 1 (as mid) when the type was not determined or measured, so
+    ``score_type`` neither promotes nor buries an unknown type (D-506)."""
+    return Case(*(When(type_level=lv, then=Value(i)) for i, lv in enumerate(TYPE_LEVELS)), default=Value(1),
                 output_field=IntegerField())
 
 
 def type_counts(qs) -> dict:
-    """Rows of ``qs`` per type-competition level (``none`` = not measured): the counts of the type chips."""
+    """Rows of ``qs`` per type-competition level (``none`` = type not determined or not measured): the chip counts."""
     agg = qs.aggregate(**{lv: Count("id", filter=Q(type_level=lv)) for lv in TYPE_LEVELS},
                        none=Count("id", filter=Q(type_level__isnull=True)))
     return {k: agg[k] for k in (*TYPE_LEVELS, "none")}
