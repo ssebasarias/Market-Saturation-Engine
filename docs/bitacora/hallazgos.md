@@ -2145,3 +2145,23 @@ Tamaño máximo de clúster según el método (T12):
 ## H-444 · 2026-09-27 · [Demanda] Solo el 2.3–2.4 % de los entregables de cada vista tiene dropshippers con inventario privado
 - Clústeres con k ≤ 4 con inventario privado de otros usuarios (H-414): 3,608; con rotación > 0: 2,457. Entregables con demanda: 355 de 15,730 (≤ 1), 524 de 22,710 (≤ 2), 621 de 26,166 (≤ 3), 687 de 28,510 (≤ 4). Como filtro u orden («señal de demanda») sirve para destacar pocos productos, no para ordenar la lista entera.
 - Evidencia: [evidencia §3.3](../evidencia/2026-09-28-explorador-saturacion.md).
+
+## H-475 · 2026-09-27 · [Etiquetas] `b05`+`b08` juntos dan 938 pares de la verificación del top-300 de `cv2.7` (5 positivos confirmados, 36 UNSURE, 897 DIFFERENT); un piso de similitud por sí solo apenas filtra
+- El 95 % de los DIFFERENT (855/897) ya está en banda REJECT, que por diseño solo entra a la cola `verif` si `visual_cos` o el título (MiniLM/bge) llega a 0.85 (mediana de título entre esos REJECT-DIFFERENT: 0.877), muy cerca del mínimo medido entre los 41 positivos/UNSURE (título 0.6801, visual 0.2898). `phash_min_hamming` y `price_ratio` no separan (el máximo entre los positivos/UNSURE está pegado al de los DIFFERENT; el `price_ratio` de los positivos/UNSURE cubre casi todo [0.006, 1.0]).
+- Evidencia: [2026-09-27-verif-queue-2.md §1-2](../evidencia/2026-09-27-verif-queue-2.md).
+
+## H-476 · 2026-09-27 · [Etiquetas] Piso conjunto título ≥ 0.65 (máx. MiniLM/bge) + visual ≥ 0.28 (si se conoce) quita 33/897 DIFFERENT (3.7 %) sin tocar ningún positivo/UNSURE medido
+- `title_cos_best ≥ 0.65` solo: 28/897 (3.1 %); `visual_cos ≥ 0.28` solo: 12/897 (1.3 %); combinados (hay que pasar los dos; un visual desconocido no descarta): 33/897 (3.7 %). Los umbrales quedan por debajo de los mínimos medidos entre los 41 positivos/UNSURE de `b05`+`b08` (título 0.6801, visual 0.2898): riesgo 0 medido.
+- Evidencia: [2026-09-27-verif-queue-2.md §2](../evidencia/2026-09-27-verif-queue-2.md).
+
+## H-477 · 2026-09-27 · [Etiquetas] El ahorro grande es deduplicar `verif:top` por (candidato, identidad rival): sin tope, 89 de 655 grupos traen 2-12 pares redundantes contra el mismo proveedor
+- `verif:top` no deduplica por proveedor rival (a diferencia de `verif:text`, que ya trae `text_per_identity=1`). Agrupando los 829 pares `verif:top` de `b05`+`b08` por (lote, clúster candidato, `supplier_id` rival): 655 grupos, 89 con más de un par (263 pares en total). Con `max_per_identity=2` (conservando los más fuertes en el orden ya usado por la cola) se quitan 85/897 DIFFERENT (9.5 %) con 0 positivos/UNSURE perdidos; con `max_per_identity=1` se quitan 173/897 (19.3 %) pero se pierde 1 UNSURE de 36 (`1052717-1840032`): el proveedor rival 400258 tenía dos productos distintos (1840032/1840033) agrupados bajo la misma identidad y solo uno era el UNSURE. Recomendado: 2.
+- Evidencia: [2026-09-27-verif-queue-2.md §3](../evidencia/2026-09-27-verif-queue-2.md).
+
+## H-478 · 2026-09-27 · [Etiquetas] Un filtro de «misma categoría» no es seguro como regla dura: descarta 7 de los 41 positivos/UNSURE medidos, 2 de ellos VARIANT confirmados
+- El 67 % de los DIFFERENT (602/897) comparte categoría con el candidato, pero exigirla habría descartado también `730369-866482` y `730378-866499` (piscinas de pelotas de distinto color, VARIANT confirmados con categorías de catálogo distintas) y 5 UNSURE más. Restringida solo a los pares en banda GRAY (que hoy entran sin ningún piso) sería segura sobre estos datos, pero solo quita 5/29 GRAY-DIFFERENT adicionales y exige llevar categorías a `verif_queue.py` (hoy no las consulta). No se implementa (D-456).
+- Evidencia: [2026-09-27-verif-queue-2.md §2](../evidencia/2026-09-27-verif-queue-2.md).
+
+## H-479 · 2026-09-27 · [Etiquetas] Estimación para un top-300: `max_per_identity=2` + `min_title=0.65` + `min_visual=0.28` deja 820 de 938 pares medidos (-12.6 %), 779 de 897 DIFFERENT (-13.2 %), 100 % de los positivos/UNSURE
+- Cifra retrospectiva sobre `cv2.7` (`b05` top-100 + `b08` top-300, sin solapar); no se reexportó sobre `cv2.8` en esta tarea (alcance: solo lectura de la BD). Riesgo conocido: el orden de «más fuerte» dentro de un grupo usa banda + visual/título como proxy de `p_same` (no exportado a `pairs.json`, D-193); el par exacto que sobrevive podría diferir en producción, no el conteo agregado.
+- Evidencia: [2026-09-27-verif-queue-2.md §4-5](../evidencia/2026-09-27-verif-queue-2.md).
