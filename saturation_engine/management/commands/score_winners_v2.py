@@ -7,6 +7,7 @@
     py manage.py score_winners_v2 --build cv2.3 --supplier-identity sg-v1 --dry-run   # identities on an old build
     py manage.py score_winners_v2 --build cv2.5 --ranking ranking-v2       # score + value gate and rank_v2
     py manage.py score_winners_v2 --build cv2.3 --ranking ranking-v2 --ranking-only   # only the ranking-v2 columns
+    py manage.py score_winners_v2 --build cv2.8 --ranking ranking-v3 --ranking-only   # D-393: absolute-margin gate
 
 For every PRODUCT cluster: recount distinct active sellable suppliers
 (the rule of ``saturation_metrics.distinct_active_suppliers``; supplier identities of
@@ -83,9 +84,10 @@ class Command(BaseCommand):
                                  "in the build; accounts for builds before 0023), auto, none, or a version (sg-v1)")
         parser.add_argument("--ranking", choices=sorted(rk.RANKINGS), default=rk.RANKING_V1,
                             help="ranking-v1 (default: v1 rank only; the ranking-v2 columns are left NULL), "
-                                 "ranking-v2 (also the value gate is_deliverable, winner_score_v2 and rank_v2) or "
+                                 "ranking-v2 (also the value gate is_deliverable, winner_score_v2 and rank_v2), "
                                  "ranking-v2m (ranking-v2 whose sin_foto rule also excludes placeholder main photos, "
-                                 "proposal D-332)")
+                                 "D-332) or ranking-v3 (ranking-v2m without a supplier-price floor, with an "
+                                 "absolute-margin floor of 20,000 COP instead; D-393)")
         parser.add_argument("--ranking-only", action="store_true",
                             help="with --ranking ranking-v2: do not rescore; rank the persisted WinnerV2 rows of the "
                                  "build and write only the ranking-v2 columns")

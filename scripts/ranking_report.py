@@ -5,7 +5,7 @@ valor y cómo cambia el orden. Solo lectura: calcula la compuerta y el orden en 
     py scripts/ranking_report.py --build cv2.7 --out docs/evidencia/ranking-v2/informe-cv2.7.md
     py scripts/ranking_report.py --build cv2.3 --ranking ranking-v2 --all-builds --top 50 --out ...
 
-``--ranking ranking-v1|ranking-v2|ranking-v2m`` elige la compuerta (H-375). Sin la opción se usa la que el build tiene
+``--ranking ranking-v1|ranking-v2|ranking-v2m|ranking-v3`` elige la compuerta (H-375). Sin la opción se usa la que el build tiene
 registrada en ``winners_v2.ranking_version`` (la de ``score_winners_v2 --ranking``); si el build no registra ninguna
 (se puntuó con ``ranking-v1``, que no tiene compuerta) o se pide ``ranking-v1``, el informe calcula ``ranking-v2`` como
 referencia frente al orden v1, que era el uso original del script. La versión usada y su origen se imprimen y quedan
@@ -131,7 +131,7 @@ def catalogue_reference() -> dict:
             "n_suppliers": n_sup[0], "n_verified": n_sup[1], "hygiene_null": hyg[0], "n_products": hyg[1]}
 
 
-RANKING_CHOICES = (rk.RANKING_V1, rk.RANKING_V2, rk.RANKING_V2M)
+RANKING_CHOICES = (rk.RANKING_V1, rk.RANKING_V2, rk.RANKING_V2M, rk.RANKING_V3)
 
 
 class RankingChoice(NamedTuple):

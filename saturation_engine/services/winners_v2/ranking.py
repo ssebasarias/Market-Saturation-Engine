@@ -29,6 +29,12 @@ candidates of a build:
 ``ranking-v1`` is the current behaviour (no gate, v1 ``rank``); with it ``score_winners_v2`` leaves the new columns
 NULL. Everything here is pure except ``load_value_features`` (SQL) and ``persist_ranking`` (writes only the new
 columns).
+
+``ranking-v2m`` (D-332) is ``ranking-v2`` whose ``sin_foto`` rule also sees placeholder main photos.
+``ranking-v3`` (D-393, D-404, D-405; ``docs/winners-v2.md`` §12.9) is ``ranking-v2m`` with ``sale_price_min_cop``
+turned off (a low supplier price alone no longer excludes a candidate; reason ``precio_bajo`` never fires) and a new
+gate ``margin_abs_min_cop`` (20,000 COP): the raw median absolute margin (suggested − sale), when known, must reach
+it, or reason ``margen_absoluto_bajo`` fires; an unknown margin still gives ``margen_desconocido`` as before.
 """
 
 from __future__ import annotations
@@ -53,6 +59,8 @@ RANKING_V1 = "ranking-v1"
 RANKING_V2 = "ranking-v2"
 #: ranking-v2 whose ``sin_foto`` rule also sees placeholder main photos (D-332): proposal of the agente-bandas
 RANKING_V2M = "ranking-v2m"
+#: ranking-v2m without a supplier-price floor, with an absolute-margin floor instead (D-393, D-404, D-405)
+RANKING_V3 = "ranking-v3"
 
 #: Gate and order parameters. Every number is justified in docs/winners-v2.md §12 with the figures of
 #: docs/evidencia/2026-09-25-ranking-v2.md (``scripts/ranking_report.py``).
@@ -109,8 +117,11 @@ REASON_MARGIN_UNKNOWN = "margen_desconocido"
 REASON_STOCK = "sin_stock"
 REASON_GENERIC = "titulo_generico"
 REASON_PHOTO = "sin_foto"
+#: ranking-v3 (D-393, D-404, D-405): absolute margin (raw median of suggested − sale) below margin_abs_min_cop.
+#: Appended at the end so GATE_REASONS / REASON_LABELS stay backward compatible for ranking-v2 and ranking-v2m.
+REASON_MARGIN_ABS = "margen_absoluto_bajo"
 GATE_REASONS = (REASON_KIND, REASON_PRICE, REASON_MARGIN, REASON_MARGIN_UNKNOWN, REASON_STOCK, REASON_GENERIC,
-                REASON_PHOTO)
+                REASON_PHOTO, REASON_MARGIN_ABS)
 REASON_LABELS = {
     REASON_KIND: "listado que no es PRODUCT",
     REASON_PRICE: "precio del proveedor bajo",
@@ -119,6 +130,7 @@ REASON_LABELS = {
     REASON_STOCK: "sin stock en ningún listado",
     REASON_GENERIC: "título genérico",
     REASON_PHOTO: "sin foto válida",
+    REASON_MARGIN_ABS: "margen por venta bajo (< 20,000 COP)",
 }
 
 PHOTO_OK = "ok"            # a listing has an image hash OK today, or a visual embedding and no failed download
@@ -133,6 +145,19 @@ PHOTO_PLACEHOLDER = "placeholder"  # every listing with a URL has a placeholder 
 RANKINGS[RANKING_V2M] = copy.deepcopy(RANKINGS[RANKING_V2])
 RANKINGS[RANKING_V2M]["version"] = RANKING_V2M
 RANKINGS[RANKING_V2M]["gate"]["exclude_placeholder_photo"] = True
+
+#: ranking-v3 (D-393, adopts D-404/D-405; research 06, H-414, H-415, H-420…H-429): ranking-v2m with no supplier-price
+#: floor and an absolute-margin floor instead. ``sale_price_min_cop`` (17,000 COP) confused "cheap" with "trinket":
+#: product 136588 ("medias terapia magnética") cost 6,000 COP with a 43,900 COP absolute margin (P(S≤2) 0.98, 1,534
+#: units rotated in private inventory) and was excluded only by the price floor (H-415, H-422). ``margin_abs_min_cop``
+#: is a *minimum* ("not a trinket"), not a target: 20,000 COP is the value H-429(E) simulated (20,457 deliverables
+#: over the cv2.7 pool that passes every other rule, vs. 22,710 today with ranking-v2m, -9.9 %) — the only one of six
+#: alternatives (H-429) that rescues 136588 without also rescuing lower-margin cases (H-422). ``margin_rel_min``
+#: stays 0.20, unchanged from ranking-v2m.
+RANKINGS[RANKING_V3] = copy.deepcopy(RANKINGS[RANKING_V2M])
+RANKINGS[RANKING_V3]["version"] = RANKING_V3
+RANKINGS[RANKING_V3]["gate"]["sale_price_min_cop"] = None
+RANKINGS[RANKING_V3]["gate"]["margin_abs_min_cop"] = 20000.0
 
 
 def get_ranking(name: str | None) -> dict | None:
@@ -315,12 +340,20 @@ def value_gate(f: ValueFeatures, cfg: Mapping) -> list[str]:
     kinds = set(g["listing_kinds"])
     if not f.eligible_listings or (f.representative_kind is not None and f.representative_kind not in kinds):
         out.append(REASON_KIND)
-    if f.sale_price is None or f.sale_price < float(g["sale_price_min_cop"]):
+    # ranking-v3 (D-393, D-404) turns this rule off (``sale_price_min_cop`` None): a low supplier price alone no
+    # longer excludes a candidate, so REASON_PRICE never fires (not even when the sale price itself is unknown).
+    price_min = g.get("sale_price_min_cop")
+    if price_min is not None and (f.sale_price is None or f.sale_price < float(price_min)):
         out.append(REASON_PRICE)
     if f.margin_rel is None:
         out.append(REASON_MARGIN_UNKNOWN)
     elif f.margin_rel < float(g["margin_rel_min"]):
         out.append(REASON_MARGIN)
+    # ranking-v3 (D-393, D-404, D-405): absolute margin floor, "not a trinket". Independent of margin_rel: a
+    # candidate can have margin_rel unknown/low and still be checked here, or pass margin_rel and fail here.
+    margin_abs_min = g.get("margin_abs_min_cop")
+    if margin_abs_min is not None and f.margin_abs is not None and f.margin_abs < float(margin_abs_min):
+        out.append(REASON_MARGIN_ABS)
     if g.get("require_stock") and f.stock_total <= 0:
         out.append(REASON_STOCK)
     if len(f.title_tokens) <= int(g["generic_title_max_tokens"]):
