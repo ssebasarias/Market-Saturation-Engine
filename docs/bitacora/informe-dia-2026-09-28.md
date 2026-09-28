@@ -1,7 +1,7 @@
 # Informe para el dueño · noche del 27 y día del 28 de septiembre
 
 *Se actualiza durante la sesión; se entrega cuando usted lo pida. Horas de Bogotá.*
-*Última actualización: 28 sep, 02:32.*
+*Última actualización: 28 sep, 03:21.*
 
 ## 1. En pocas palabras
 
@@ -24,11 +24,11 @@
   esa señal y 564 con más de 200 unidades vendidas así.
 - **Cruzando esa demanda con la saturación salen productos que hoy el sistema deja fuera por error**: de 792 productos
   de un solo proveedor con ventas demostradas, solo 117 llegaban a la lista. Muchos caían por «precio bajo» aunque dejan
-  buen margen (ejemplo: unas medias de terapia magnética que cuestan 6,000 y se venden a 49,900). Se está corrigiendo.
+  buen margen (ejemplo: unas medias de terapia magnética que cuestan 6,000 y se venden a 49,900). **Corregido** para la próxima lista (nueva regla de baratija, abajo).
 - **Dos cuentas de Dropi que son el mismo negocio ya se reconocen mucho mejor.** Encontré una huella: cuando un negocio
   maneja dos cuentas, sube las mismas fotos con minutos de diferencia (la hora queda en el nombre del archivo). Con eso se
   unen 12 de 14 casos que los revisores detectaron (antes 2) sin unir ninguna cuenta distinta en la prueba. Efecto: unos
-  2,100 productos que parecían de 2–4 proveedores resultan ser de **uno solo**. Se está verificando antes de usarlo.
+  2,100 productos que parecían de 2–4 proveedores resultan ser de **uno solo**. **Verificado**: de los casos dudosos, 28 de 29 eran de verdad el mismo negocio; se usa en la próxima lista.
 - **La regla de «baratija» cambió:** ya no se descarta por precio de costo sino por **ganancia por venta menor a 20,000
   COP** (o margen menor al 20 %). La lista pasa de 22,710 a 20,457 productos, más limpios y con margen real; entran
   productos baratos con buen margen que se venden mucho. Los que tienen un precio sugerido muy inflado (más de 5 veces
@@ -48,8 +48,8 @@
 | Scraper de Dropi (segunda pasada completa del catálogo) | corriendo, 0 bloqueos |
 | Verificación de los 300 mejores productos contra otros proveedores (646 comparaciones de fotos) | hecho: ninguno tiene copia exacta en otro proveedor; 4 variantes de color |
 | Explorador por 1–4 proveedores con filtros | hecho y probado en la página (capturas en la evidencia) |
-| Corregir la regla que fusionaba productos distintos (acertaba 43 %) | en construcción y medición |
-| Detectar cuentas de proveedor que son el mismo negocio | hecho (12 de 14 casos, 0 errores en la prueba); verificando los dudosos |
+| Corregir la regla que fusionaba productos distintos (acertaba 43 %) | medido: se corrige solo la parte «misma foto, distinto precio» (64 % → 97 % de acierto); la otra regla se mantiene porque, a nivel de producto, acierta más de lo que falla |
+| Detectar cuentas de proveedor que son el mismo negocio | hecho y verificado (12 de 14 casos; 28 de 29 dudosos correctos) |
 | Nueva regla de «baratija» por ganancia por venta | hecho; se aplica en la próxima lista |
 | Limpieza: fletes, «PEDIDO» y libros digitales que se colaban como productos | hecho (10 casos) |
 | Investigación: inventario privado, qué es una «baratija», nombres distintos de un mismo producto | hecha (documento 06) |
