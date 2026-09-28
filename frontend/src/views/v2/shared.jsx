@@ -99,6 +99,40 @@ export function TierBadge({ tier }) {
   return <span className={`v2-badge tier-${tier}`} title={TIER_HINT[tier]}>{TIER_LABEL[tier] || tier}</span>
 }
 
+// Multi-select "checkbox popover" built on <details>/<summary> (no outside-click JS needed: the
+// browser opens/closes it natively). Used for the category filter (D-472 (b), "elegir varias").
+// `options`: [{value, label, count?}]. `value`: array of selected `value`s. `onChange`: (array) => void.
+export function MultiSelect({ options, value, onChange, placeholder, emptyLabel = 'No hay opciones', ariaLabel }) {
+  const selected = new Set(value || [])
+  const toggle = (v) => {
+    const next = new Set(selected)
+    next.has(v) ? next.delete(v) : next.add(v)
+    onChange([...next])
+  }
+  const summary = selected.size === 0 ? placeholder
+    : selected.size === 1 ? (options.find((o) => o.value === [...selected][0])?.label || placeholder)
+    : `${placeholder} (${selected.size})`
+  return (
+    <details className="v2-msel" aria-label={ariaLabel}>
+      <summary>{summary}</summary>
+      <div className="v2-msel-panel">
+        {selected.size > 0 && (
+          <button type="button" className="v2-msel-clear" onClick={() => onChange([])}>Limpiar</button>
+        )}
+        {options.length === 0
+          ? <div className="v2-muted" style={{ padding: '6px 10px' }}>{emptyLabel}</div>
+          : options.map((o) => (
+            <label key={o.value} className="v2-msel-opt">
+              <input type="checkbox" checked={selected.has(o.value)} onChange={() => toggle(o.value)} />
+              <span>{o.label}</span>
+              {o.count != null && <span className="v2-muted">{fmtN(o.count)}</span>}
+            </label>
+          ))}
+      </div>
+    </details>
+  )
+}
+
 const STATUS_ICON = { VERIFIED: ShieldCheck, REJECTED: ShieldAlert, PENDING: Clock, UNVERIFIED: ShieldQuestion }
 
 export function StatusBadge({ status, basis }) {

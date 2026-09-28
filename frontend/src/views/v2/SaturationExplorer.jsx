@@ -151,7 +151,9 @@ export function ExplorerCard({ w, m, onOpen }) {
           )}
         </div>
         <div className="v2-card-foot">
-          <span>{dominioLabel(w.dominio_uso) || 'sin categoría'}</span>
+          {/* D-472 (b): la categoría de Dropi (category_primary, ≈ 98.5 % de cobertura) manda sobre
+              dominio_uso (taxonomía LLM de concept-v2, cobertura ≈ 5 %, H-515). */}
+          <span>{w.category_primary || dominioLabel(w.dominio_uso) || 'sin categoría'}</span>
           <span className="v2-muted">· {plural(w.n_listings, 'listado', 'listados')}</span>
         </div>
       </div>
