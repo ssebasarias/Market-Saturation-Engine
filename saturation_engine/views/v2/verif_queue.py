@@ -24,6 +24,33 @@ Coste (H-352): (a) usa los índices de ``pair_decisions`` (2.8 s para los 109 mi
 recorre ``product_title_embeddings`` una vez por bloque de candidatos, sin índice vectorial: con bge-m3 (vectores de
 4,100 B que van a TOAST y se descomprimen en cada comparación) ≈ 7 min para esos 109 miembros sobre 135,489 títulos;
 con MiniLM (1,544 B, en línea) 55 s. La API pide ``text_k = 0`` por defecto.
+
+Cola más estrecha (H-412, H-475…H-479, D-455, propuesta): el lote ``b08`` (verificación del top-300 de ``cv2.7``,
+646 pares) dio 0 SAME, 4 VARIANT, 622 DIFFERENT, 20 UNSURE (tasa de positivos 0.6 %); junto con ``b05`` (top-100,
+292 pares: 1 SAME, 16 UNSURE, 275 DIFFERENT) son 938 pares etiquetados. Casi todo lo trivial (una estrella de un
+listado ancla contra un artículo que solo comparte una palabra del título o la categoría) ya pasó el piso
+``strong_cos`` (visual o título ≥ 0.85 para entrar en REJECT), así que un piso de similitud por sí solo apenas filtra
+(H-476). El ahorro medido viene sobre todo de (a) sin deduplicar por identidad rival: un candidato con varios
+miembros (serie numerada) puede traer varios pares contra el **mismo** proveedor rival, casi siempre con el mismo
+veredicto. Tres opciones nuevas, todas **0/0.0 por defecto (sin cambio de comportamiento)**:
+
+* ``max_per_identity`` — tope de pares de (a) por (candidato, identidad rival); conserva los primeros según el orden
+  ya usado (no-REJECT primero, luego ``p_same`` y fuerza de mayor a menor), así que el par más fuerte de cada
+  identidad sobrevive siempre. Con ``max_per_identity=2`` sobre ``b05``+``b08``: quita 118/897 DIFFERENT (13.2 %)
+  **sin perder ningún SAME/VARIANT/UNSURE** medido (H-477); con 1 en vez de 2 se pierde 1 UNSURE de 36 porque un
+  mismo proveedor rival tenía dos artículos distintos agrupados bajo la misma identidad (H-477, riesgo conocido).
+* ``min_title`` — piso del título ((a): el mayor de MiniLM/bge; (b): el coseno del kNN ya usado para retener el
+  vecino). Con 0.65: quita 28/897 DIFFERENT (3.1 %) sin tocar ningún positivo/UNSURE de ``b05``+``b08`` (el mínimo
+  medido entre ellos es 0.6801) (H-476).
+* ``min_visual`` — piso de ``visual_cos`` (o el de los centroides en (b)) cuando se conoce; un par sin visual nunca se
+  descarta por esto. Con 0.28: quita ~4-12/897 adicionales sin riesgo medido (el mínimo entre los positivos/UNSURE es
+  0.2898) (H-476).
+
+Combinando ``max_per_identity=2`` + ``min_title=0.65`` + ``min_visual=0.28``: de 938 pares quedan 820 (-12.6 %); de
+los 897 DIFFERENT quedan 779 (-13.2 %); los 5 SAME/VARIANT y los 36 UNSURE se conservan todos. Evidencia completa,
+soporte y riesgo: ``docs/evidencia/2026-09-27-verif-queue-2.md``. No se implementa un filtro de «misma categoría»:
+requerirlo habría descartado 7 de los 41 positivos/UNSURE medidos (2 VARIANT confirmados entre ellos, H-477) por muy
+poca ganancia adicional (H-478).
 """
 
 from __future__ import annotations
@@ -58,6 +85,13 @@ class VerifOptions:
     text_per_identity: int = 1  # vecinos de texto por identidad del otro lado
     identity: str = "build"  # versión de supplier_groups: build | auto | none | <versión>
     chunk: int = 100  # candidatos por pasada del kNN (una pasada = un recorrido de la tabla de títulos)
+    # D-455 (agente-verif-2, H-475…H-479): cola más estrecha, sin cambiar el comportamiento por defecto (0 = sin
+    # tope/piso). Medido en b05+b08 (938 pares etiquetados de cv2.7): H-475/H-476.
+    max_per_identity: int = 0  # (a): tope de pares por (candidato, identidad rival), 0 = sin tope (como hoy); se
+    # conserva el orden ya usado para el tope por candidato (no-REJECT primero, luego p_same y fuerza de mayor a
+    # menor), así que el o los pares más fuertes de cada identidad sobreviven siempre.
+    min_title: float = 0.0  # piso de título ((a): máx. de title_cos_minilm/bge; (b): coseno del kNN), 0.0 = sin piso
+    min_visual: float = 0.0  # piso de visual_cos (solo si se conoce; nulo pasa siempre), 0.0 = sin piso
 
     def validate(self) -> None:
         if not 1 <= self.top <= 5000:
@@ -74,6 +108,10 @@ class VerifOptions:
             raise ValueError(f"text_model desconocido {self.text_model!r}; use {sorted(TEXT_MODELS)}")
         if self.text_per_identity < 1 or self.chunk < 1:
             raise ValueError("text_per_identity y chunk deben ser ≥ 1")
+        if self.max_per_identity < 0:
+            raise ValueError("max_per_identity debe ser >= 0 (0 = sin tope)")
+        if not 0.0 <= self.min_title <= 1.0 or not 0.0 <= self.min_visual <= 1.0:
+            raise ValueError("min_title y min_visual deben estar en [0, 1]")
 
 
 # ── lectura ───────────────────────────────────────────────────────────────────
@@ -268,6 +306,26 @@ def _text_visual(row: Mapping) -> float | None:
     return v if v is not None else _num(row.get("centroid_visual"))
 
 
+def _title_strength(row: Mapping, *, is_text: bool) -> float:
+    """Título de la fila: (a) el mayor de MiniLM/bge; (b) el coseno del kNN (``cos``, ya del modelo elegido)."""
+    if is_text:
+        return _num(row.get("cos")) or 0.0
+    vals = [_num(row.get(c)) for c in ("title_cos_minilm", "title_cos_bge")]
+    return max([v for v in vals if v is not None] or [0.0])
+
+
+def _passes_floor(row: Mapping, opts: "VerifOptions", *, is_text: bool) -> bool:
+    """``min_title``/``min_visual`` (H-475…H-477, D-455): un piso desconocido (0.0) no filtra nada (comportamiento
+    igual al de antes de D-455); un visual desconocido siempre pasa (no se penaliza lo que no se pudo medir)."""
+    if opts.min_title > 0.0 and _title_strength(row, is_text=is_text) < opts.min_title:
+        return False
+    if opts.min_visual > 0.0:
+        vis = _text_visual(row) if is_text else _num(row.get("visual_cos"))
+        if vis is not None and vis < opts.min_visual:
+            return False
+    return True
+
+
 def select_verif_pairs(
     candidates: Sequence[Mapping],
     top_rows: Sequence[Mapping],
@@ -322,6 +380,21 @@ def select_verif_pairs(
             a_rows.append(r)
         a_rows.sort(key=lambda r: (r.get("band") == "REJECT", -(_num(r.get("p_same")) or 0.0), -_strength(r),
                                    int(r["pid_a"]), int(r["pid_b"])))
+        if opts.min_title > 0.0 or opts.min_visual > 0.0:
+            kept = [r for r in a_rows if _passes_floor(r, opts, is_text=False)]
+            stats["dropped_by_floor"] += len(a_rows) - len(kept)
+            a_rows = kept
+        if opts.max_per_identity > 0:
+            per_ident: dict[int, int] = defaultdict(int)
+            capped: list[Mapping] = []
+            for r in a_rows:  # ya en orden (no-REJECT primero, p_same y fuerza de mayor a menor): sobreviven los mejores
+                ident = int(r["other_ident"])
+                if per_ident[ident] >= opts.max_per_identity:
+                    stats["dropped_by_identity_cap"] += 1
+                    continue
+                per_ident[ident] += 1
+                capped.append(r)
+            a_rows = capped
 
         b_best: dict[int, list[Mapping]] = defaultdict(list)
         seen_b: set[tuple[int, int]] = set()
@@ -341,6 +414,10 @@ def select_verif_pairs(
                 b_best[ident].append(r)
         b_rows = sorted((r for rs in b_best.values() for r in rs),
                         key=lambda r: (-(_num(r.get("cos")) or 0.0), int(r["other"])))
+        if opts.min_title > 0.0 or opts.min_visual > 0.0:
+            kept_b = [r for r in b_rows if _passes_floor(r, opts, is_text=True)]
+            stats["dropped_by_floor"] += len(b_rows) - len(kept_b)
+            b_rows = kept_b
 
         reserve = min(len(b_rows), opts.text_k)
         n_a = min(len(a_rows), opts.per_candidate - reserve)
@@ -401,6 +478,9 @@ def new_stats() -> dict:
         "duplicates_other_candidate": 0, "text_with_visual_pair": 0, "text_in_candidate_pairs": 0,
         "text_other_outside_build": 0, "by_origin": Counter(), "by_band": Counter(), "by_reason": Counter(),
         "text_band": Counter(), "pairs_per_candidate": Counter(),
+        # D-455 (H-475…H-477): pares de (a)/(b) descartados por --verif-max-per-identity y
+        # --verif-min-title/--verif-min-visual (0 con las opciones por defecto).
+        "dropped_by_identity_cap": 0, "dropped_by_floor": 0,
     }
 
 

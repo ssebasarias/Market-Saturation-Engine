@@ -46,10 +46,10 @@ def _cand(cid, rank, idents=(1,), members=(1,)):
     return {"cluster_id": cid, "winner_rank": rank, "title": f"c{cid}", "idents": set(idents), "members": set(members)}
 
 
-def _top(cid, me, other, *, band="GRAY", p=0.1, vis=0.9, ident=None, other_cluster=None):
+def _top(cid, me, other, *, band="GRAY", p=0.1, vis=0.9, ident=None, other_cluster=None, tmini=None, tbge=None):
     a, b = min(me, other), max(me, other)
     return {"cluster_id": cid, "me": me, "pid_a": a, "pid_b": b, "other": other, "band": band, "p_same": p,
-            "visual_cos": vis, "title_cos_minilm": None, "title_cos_bge": None, "reason": "GRAY_VISUAL",
+            "visual_cos": vis, "title_cos_minilm": tmini, "title_cos_bge": tbge, "reason": "GRAY_VISUAL",
             "other_ident": ident if ident is not None else other + 100, "other_cluster": other_cluster or other + 1000,
             "fused": vis}
 
@@ -109,6 +109,76 @@ def test_options_validate():
     for bad in (dict(top=0), dict(per_candidate=0), dict(text_model="clip"), dict(text_min=0), dict(total=0)):
         with pytest.raises(ValueError):
             vq.VerifOptions(**bad).validate()
+
+
+def test_options_validate_narrow_queue_fields():
+    """D-455: max_per_identity/min_title/min_visual por defecto (0 / 0.0) no cambian el comportamiento; validan sus
+    propios rangos."""
+    vq.VerifOptions(max_per_identity=0, min_title=0.0, min_visual=0.0).validate()
+    vq.VerifOptions(max_per_identity=2, min_title=0.65, min_visual=0.28).validate()
+    for bad in (dict(max_per_identity=-1), dict(min_title=-0.1), dict(min_title=1.1),
+                dict(min_visual=-0.1), dict(min_visual=1.1)):
+        with pytest.raises(ValueError):
+            vq.VerifOptions(**bad).validate()
+
+
+def test_select_narrow_queue_defaults_are_a_no_op():
+    """Con las opciones por defecto (0 / 0.0), el resultado es idéntico al de antes de D-455 (mismo candidato del
+    test de arriba, con 3 pares contra la misma identidad rival y uno débil de otra)."""
+    c = _cand(1, 1)
+    tops = [_top(1, 1, 20, ident=50, p=0.9, vis=0.95, tmini=0.95),
+            _top(1, 1, 21, ident=50, p=0.5, vis=0.60, tmini=0.60),
+            _top(1, 1, 22, ident=50, p=0.1, vis=0.20, tmini=0.20),
+            _top(1, 1, 23, ident=60, p=0.05, vis=0.10, tmini=0.10)]
+    out = vq.select_verif_pairs([c], tops, [], vq.VerifOptions(per_candidate=10))
+    assert {max(p["pid_a"], p["pid_b"]) for p in out} == {20, 21, 22, 23}  # sin tope ni pisos: los 4 sobreviven
+
+
+def test_select_max_per_identity_caps_repeats_of_the_same_rival():
+    """(D-455, H-477) Un candidato con una serie numerada puede traer varios pares contra el mismo proveedor rival;
+    el tope conserva los más fuertes (ya vienen ordenados: no-REJECT primero, luego p_same y fuerza) y no toca a un
+    rival distinto."""
+    c = _cand(1, 1)
+    tops = [_top(1, 1, 20, ident=50, p=0.9, vis=0.95, tmini=0.95),  # identidad 50: la más fuerte
+            _top(1, 1, 21, ident=50, p=0.5, vis=0.60, tmini=0.60),  # identidad 50: segunda
+            _top(1, 1, 22, ident=50, p=0.1, vis=0.20, tmini=0.20),  # identidad 50: la más débil, se recorta
+            _top(1, 1, 23, ident=60, p=0.05, vis=0.10, tmini=0.10)]  # otra identidad: nunca se toca por el tope
+    stats = vq.new_stats()
+    out = vq.select_verif_pairs([c], tops, [], vq.VerifOptions(per_candidate=10, max_per_identity=2), stats=stats)
+    assert {max(p["pid_a"], p["pid_b"]) for p in out} == {20, 21, 23}
+    assert stats["dropped_by_identity_cap"] == 1
+
+
+def test_select_min_title_and_min_visual_floors():
+    """(D-455, H-476) Un par sin visual conocido nunca se descarta por ``min_visual``; el piso de título usa el
+    mayor de MiniLM/bge."""
+    c = _cand(1, 1)
+    tops = [
+        _top(1, 1, 20, ident=10, vis=0.90, tmini=0.90),  # pasa los dos pisos
+        _top(1, 1, 21, ident=11, vis=0.10, tmini=0.90),  # visual bajo: lo tumba min_visual
+        _top(1, 1, 22, ident=12, vis=0.90, tmini=0.10),  # título bajo (MiniLM), pero bge alto: pasa
+        _top(1, 1, 23, ident=13, vis=0.90, tmini=0.10, tbge=0.10),  # los dos títulos bajos: lo tumba min_title
+        _top(1, 1, 24, ident=14, vis=None, tmini=0.90),  # visual desconocido: nunca lo tumba min_visual
+    ]
+    tops[2]["title_cos_bge"] = 0.90
+    stats = vq.new_stats()
+    out = vq.select_verif_pairs([c], tops, [], vq.VerifOptions(per_candidate=10, min_title=0.5, min_visual=0.5),
+                                stats=stats)
+    assert {max(p["pid_a"], p["pid_b"]) for p in out} == {20, 22, 24}
+    assert stats["dropped_by_floor"] == 2
+
+
+def test_select_floor_applies_to_text_neighbours_too():
+    """(D-455) ``min_visual``/``min_title`` también filtran (b): usan el visual de los centroides/``candidate_pairs``
+    y el coseno del kNN (``cos``) como «título»."""
+    c = _cand(1, 1)
+    texts = [_text(1, 1, 60, 0.90, ident=200),  # pasa (sin par visual: no lo excluye strong_cos)
+             _text(1, 1, 61, 0.55, ident=201)]  # coseno de texto bajo: lo tumba min_title
+    stats = vq.new_stats()
+    out = vq.select_verif_pairs([c], [], texts, vq.VerifOptions(per_candidate=10, text_k=10, min_title=0.6),
+                                stats=stats)
+    assert {max(p["pid_a"], p["pid_b"]) for p in out} == {60}
+    assert stats["dropped_by_floor"] == 1
 
 
 # =============================================================================
@@ -260,6 +330,19 @@ def test_export_script_verif_queue(vq_build):
         assert json.loads((out / "v2" / "pairs.json").read_text(encoding="utf-8")) == []
         with pytest.raises(SystemExit):
             mod.parse_args(["--batch-id", "x", "--queues", "verif", "--verif-text-model", "clip"])
+
+
+def test_export_script_narrow_queue_flags():
+    """(D-455) ``--verif-max-per-identity``/``--verif-min-title``/``--verif-min-visual`` llegan a ``VerifOptions``;
+    sin pasarlas, sigue siendo 0 / 0.0 (sin cambio de comportamiento)."""
+    mod = _script("export_review_pairs")
+    args = mod.parse_args(["--batch-id", "x", "--queues", "verif"])
+    assert (args.verif.max_per_identity, args.verif.min_title, args.verif.min_visual) == (0, 0.0, 0.0)
+    args = mod.parse_args(["--batch-id", "x", "--queues", "verif", "--verif-max-per-identity", "2",
+                           "--verif-min-title", "0.65", "--verif-min-visual", "0.28"])
+    assert (args.verif.max_per_identity, args.verif.min_title, args.verif.min_visual) == (2, 0.65, 0.28)
+    with pytest.raises(SystemExit):
+        mod.parse_args(["--batch-id", "x", "--queues", "verif", "--verif-max-per-identity", "-1"])
 
 
 @pytest.mark.django_db
