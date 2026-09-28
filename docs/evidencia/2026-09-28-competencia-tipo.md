@@ -132,7 +132,23 @@ de «hasta 4» (28,510): p25 3, **p50 10**, p75 31, **p80 40**, p90 74, p99 233 
 alta > 40 (el 20 % más típico)**. Sensibilidad (todas las vistas): con τ del sustantivo 0.66 la mediana baja a 4 y el
 p90 a 36; con 0.70, a 2 y 19.
 
-SECCION_5_TABLA
+Entregables (en la vista y con la compuerta de valor) por nivel ([informe](competencia-tipo/informe-cv2.7.md), generado
+tras la escritura de las 09:14):
+
+| vista | ganancia mínima | entregables | baja | media | alta | sin determinar |
+|---|---|---:|---:|---:|---:|---:|
+| 1 | — | 15,730 | 8,302 (53 %) | 4,000 (25 %) | 2,336 (15 %) | 1,092 |
+| hasta 2 | — | 22,710 | 11,178 (49 %) | 6,159 (27 %) | 4,041 (18 %) | 1,332 |
+| hasta 3 | — | 26,166 | 12,591 (48 %) | 7,198 (28 %) | 4,933 (19 %) | 1,444 |
+| hasta 4 | — | 28,510 | 13,374 (47 %) | 8,026 (28 %) | 5,619 (20 %) | 1,491 |
+| 1 | ≥ 20,000 | 12,614 | 6,674 (53 %) | 3,148 (25 %) | 1,898 (15 %) | 894 |
+| hasta 2 | ≥ 20,000 | 18,194 | 8,944 (49 %) | 4,852 (27 %) | 3,296 (18 %) | 1,102 |
+| hasta 3 | ≥ 20,000 | 20,896 | 10,040 (48 %) | 5,662 (27 %) | 3,989 (19 %) | 1,205 |
+| hasta 4 | ≥ 20,000 | 22,745 | 10,674 (47 %) | 6,316 (28 %) | 4,513 (20 %) | 1,242 |
+
+Los 12 del dueño: Kairos 49, Reward 153, dispensador «Dropi Cup» 65, bolso niños 206, bolso dama 116, combo reloj +
+perfume 146 → **alta**; K5 + linterna 35, sábana bambú 32, shilajit 22 → **media**; camilla de masaje 6, gabán 1 →
+**baja**; «smarth g force» 2 (error: sustantivo «force»).
 
 - 5,495 clústeres de las vistas (9.0 %) no tienen sustantivo: nivel «sin determinar». Muestra de 25 (SQL
   `ORDER BY md5(cluster_id)`): «parka urbana», «kaido negra», «7 pecados capitales», «parodontax encías», «9pm
@@ -155,7 +171,7 @@ y, dentro de cada sustantivo, por enlace promedio (UPGMA, `scipy`) del coseno de
 - **0.65** parte los relojes de pulso por marca (Naviforce 182, G-Force 84, Curren 71, Q&Q 64…) y el Kairos deja de
   ser de catálogo (19 modelos, 12 proveedores, 1.67 modelos por proveedor).
 
-**Clase del grupo** (`catalog_kind`): «de catálogo» si tiene **≥ 10 modelos (clústeres), ≥ 6 proveedores y ≥ 1.6
+**Clase del grupo** (`catalog_kind`, primera versión; la final añade «o ≥ 30 modelos», abajo): «de catálogo» si tiene **≥ 10 modelos (clústeres), ≥ 6 proveedores y ≥ 1.6
 modelos por proveedor** (mpi: en un tipo de catálogo cada proveedor ofrece varios modelos; en un héroe cada proveedor
 vende uno); si no, «héroe». Por qué cada umbral:
 
@@ -203,13 +219,115 @@ algún entregable «hasta 2» con ganancia ≥ 20,000 ([hoja](competencia-tipo/g
   medias térmicas, DS Labs Splash Density, Crevip Relieve Sciatica, shampoo en barra con aceite de romero, camilla de
   masaje (y los virales brasier e irrigador oral) salen **héroe**; la **depiladora doble cabezal** sale de catálogo (su
   grupo: 130 modelos, 150 proveedores, mpi 1.68) ✗. Total 42/48 con el mínimo de 6 proveedores (40/48 sin él).
-- En `cv2.7`: 741 grupos de catálogo con 43,109 de los 116,297 modelos (37 %).
+- En `cv2.7`, con la regla final (abajo): 798 grupos de catálogo con 46,430 de los 116,297 modelos (40%).
 
-SECCION_6_CONTEOS
+**Regla final** (`catalog_kind`, commit `2e61117`): de catálogo si tiene ≥ 10 modelos, ≥ 1.6 modelos por proveedor
+y **≥ 6 proveedores o ≥ 30 modelos**. La excepción de 30 modelos devuelve al catálogo las tiendas de un solo proveedor
+con decenas de modelos (190 sliders de moto de 4 proveedores, 115 consolas de carro de 1, 96 fundas de 2, 85 gorras de
+1, 60 lienzos de 1, 42 relojes Joefox de 3); no cambia ningún grupo de la muestra de 30 ni los ejemplos del dueño
+(Chao Canas y shampoo en barra tienen 10 modelos).
+
+Entregables por clase en `cv2.7` (script de solo lectura con los grupos de la exploración, `group_by_noun` /
+`group_stats` / `catalog_kind` del mismo commit; la escritura en `winners_v2` se confirma en §8):
+
+| vista | ganancia mínima | entregables | de catálogo (grupos) | héroe |
+|---|---|---:|---:|---:|
+| 1 | — | 15,730 | 4,957 (32 %; 618) | 10,773 |
+| hasta 2 | — | 22,710 | 7,370 (32 %; 697) | 15,340 |
+| hasta 3 | — | 26,166 | 8,648 (33 %; 719) | 17,518 |
+| hasta 4 | — | 28,510 | 9,635 (34 %; 732) | 18,875 |
+| 1 | ≥ 20,000 | 12,614 | 4,081 (32 %; 573) | 8,533 |
+| **hasta 2** | **≥ 20,000** | **18,194** | **6,030 (33 %; 669 grupos)** | **12,164** |
+| hasta 3 | ≥ 20,000 | 20,896 | 7,037 (34 %; 697) | 13,859 |
+| hasta 4 | ≥ 20,000 | 22,745 | 7,813 (34 %; 713) | 14,932 |
+
+Un tercio de lo que hoy se entrega como «ganador» son modelos de tipos de catálogo; agrupados, esos 6,030 ocupan 669
+tarjetas y la lista pasa de 18,194 a 12,833 tarjetas; sin ellos (D-515) quedan 12,164 héroe.
 
 ## 7. En la lista
 
-SECCION_7_LISTAS
+Mismo orden que la API (`_band_expr`/`_m_ordering` de `views/v2/winners.py`) sobre los 18,194 entregables de «hasta 2» con ganancia ≥ 20,000, con los grupos de la exploración (script de solo lectura; el informe con las respuestas de la API tras la escritura va en [`competencia-tipo/informe-grupos-cv2.7.md`](competencia-tipo/informe-grupos-cv2.7.md) si la escritura se completó, §8).
+
+#### Los 20 primeros de «hasta 2», ganancia ≥ 20,000, orden por defecto (`score_m`): lo que vio el dueño
+
+| # | clúster | título | costo | ganancia | prov. | prov. tipo (nivel) | grupo |
+|---:|---|---|---:|---:|---:|---|---|
+| 1 | #473323 | reloj kairos dama pulso en acero | 97,580 | 127,420 | 1 | 49 (alta) | catálogo «reloj» 89 mod./23 prov. |
+| 2 | #476360 | reloj reward metal cronografo | 90,000 | 90,000 | 1 | 153 (alta) | catálogo «reloj» 41 mod./9 prov. |
+| 3 | #477334 | dispensador papel dropi cup | 40,000 | 160,000 | 1 | 65 (alta) | héroe «dispensador» 10 mod./2 prov. |
+| 4 | #479058 | k5 reloj matrix + linterna y multiherram | 58,000 | 81,900 | 1 | 35 (media) | catálogo «reloj» 112 mod./81 prov. |
+| 5 | #479296 | smarth g force | 190,000 | 90,000 | 1 | 2 (baja) | héroe «force» 8 mod./2 prov. |
+| 6 | #482409 | bolso waterproof niños | 60,000 | 150,000 | 1 | 206 (alta) | catálogo «bolso» 560 mod./258 prov. |
+| 7 | #488816 | bolso para dama 20241 | 67,000 | 83,000 | 1 | 116 (alta) | catálogo «bolso» 560 mod./258 prov. |
+| 8 | #490238 | 2 combo reloj + perfume | 105,000 | 125,000 | 1 | 146 (alta) | catálogo «reloj» 112 mod./81 prov. |
+| 9 | #501494 | camilla masaje profesional plegable | 359,900 | 240,100 | 1 | 6 (baja) | héroe «camilla» 5 mod./6 prov. |
+| 10 | #506135 | sabana bambú 400 hilos gris oscuro | 175,430 | 128,470 | 1 | 32 (media) | catálogo «sabana» 34 mod./20 prov. |
+| 11 | #508832 | combo shilajit electric original | 40,000 | 80,000 | 1 | 22 (media) | catálogo «shilajit» 73 mod./17 prov. |
+| 12 | #509824 | semi gaban formal grecia | 103,000 | 82,000 | 1 | 1 (baja) | héroe «gaban» 2 mod./1 prov. |
+| 13 | #519827 | casco deportivo motocross enduro bicicle | 274,900 | 83,000 | 1 | 17 (media) | héroe «casco» 9 mod./6 prov. |
+| 14 | #521082 | cubrelecho unifaz | 54,394 | 88,917 | 1 | 3 (baja) | héroe «cubrelecho» 6 mod./5 prov. |
+| 15 | #522460 | reposabrazos ajustable giratorio 360 | 90,000 | 90,000 | 1 | 2 (sin det.) | héroe (sin sustantivo) 1 mod./1 prov. |
+| 16 | #526584 | calzado enfermería fit 030 | 84,000 | 96,000 | 1 | 24 (media) | catálogo «calzado» 10 mod./6 prov. |
+| 17 | #529418 | combo reloj casio edifice + perfume gold | 120,000 | 80,000 | 1 | 57 (alta) | catálogo «reloj» 112 mod./81 prov. |
+| 18 | #532159 | chocolatera portátil 4 en 1 eléctrica | 152,000 | 148,000 | 1 | 10 (baja) | héroe «chocolatera» 10 mod./10 prov. |
+| 19 | #477331 | 1973g reloj joefox ana-dig metalico | 62,000 | 97,900 | 1 | 7 (baja) | catálogo «reloj» 42 mod./3 prov. |
+| 20 | #477333 | 1320g reloj joefox ana-dig metalico | 62,000 | 97,900 | 1 | 11 (media) | catálogo «reloj» 42 mod./3 prov. |
+
+#### Solo héroe (`exclude_catalog=1`, por defecto en Ganadores, D-515)
+
+| # | clúster | título | costo | ganancia | prov. | prov. tipo (nivel) | grupo |
+|---:|---|---|---:|---:|---:|---|---|
+| 1 | #477334 | dispensador papel dropi cup | 40,000 | 160,000 | 1 | 65 (alta) | héroe «dispensador» 10 mod./2 prov. |
+| 2 | #479296 | smarth g force | 190,000 | 90,000 | 1 | 2 (baja) | héroe «force» 8 mod./2 prov. |
+| 3 | #501494 | camilla masaje profesional plegable | 359,900 | 240,100 | 1 | 6 (baja) | héroe «camilla» 5 mod./6 prov. |
+| 4 | #509824 | semi gaban formal grecia | 103,000 | 82,000 | 1 | 1 (baja) | héroe «gaban» 2 mod./1 prov. |
+| 5 | #519827 | casco deportivo motocross enduro bicicle | 274,900 | 83,000 | 1 | 17 (media) | héroe «casco» 9 mod./6 prov. |
+| 6 | #521082 | cubrelecho unifaz | 54,394 | 88,917 | 1 | 3 (baja) | héroe «cubrelecho» 6 mod./5 prov. |
+| 7 | #522460 | reposabrazos ajustable giratorio 360 | 90,000 | 90,000 | 1 | 2 (sin det.) | héroe (sin sustantivo) 1 mod./1 prov. |
+| 8 | #532159 | chocolatera portátil 4 en 1 eléctrica | 152,000 | 148,000 | 1 | 10 (baja) | héroe «chocolatera» 10 mod./10 prov. |
+| 9 | #465111 | smart watch serie 6 w 26 plus 2022 | 39,000 | 110,000 | 1 | 12 (media) | héroe «smart» 1 mod./1 prov. |
+| 10 | #465316 | marcadores vinilo x9 punta plana | 131,139 | 80,761 | 1 | 43 (alta) | héroe «marcador» 15 mod./5 prov. |
+| 11 | #465519 | chaqueta cazadora en gamuza para hombre | 909,990 | 690,000 | 1 | 28 (media) | héroe «chaqueta» 5 mod./3 prov. |
+| 12 | #471293 | kit mascotas-neceser canino | 100,000 | 98,000 | 1 | 20 (media) | héroe «mascota» 20 mod./22 prov. |
+| 13 | #479821 | camion montable truck andadera | 114,312 | 116,588 | 1 | 3 (baja) | héroe «camion» 1 mod./1 prov. |
+| 14 | #483872 | bolso bandolero + i8 ultrabig2.0 | 100,000 | 80,000 | 1 | 102 (alta) | héroe «bolso» 3 mod./3 prov. |
+| 15 | #484501 | protector puerta carro anti portazo x1 | 171,000 | 179,000 | 1 | 59 (alta) | héroe «protector» 70 mod./72 prov. |
+| 16 | #486656 | combo gomas te matcha 3 unds | 114,000 | 85,900 | 1 | 5 (baja) | héroe «goma» 3 mod./3 prov. |
+| 17 | #487247 | homepod mini | 399,900 | 240,000 | 1 | 1 (sin det.) | héroe (sin sustantivo) 1 mod./1 prov. |
+| 18 | #488282 | sagrada familia l 08 | 140,000 | 100,000 | 1 | 4 (baja) | héroe «sagrada» 8 mod./4 prov. |
+| 19 | #489075 | combo ke-ma capsulas + drenador | 69,000 | 95,000 | 1 | 1 (baja) | héroe «capsula» 1 mod./1 prov. |
+| 20 | #489188 | combo centro educativo | 1,799,900 | 900,000 | 1 | 1 (baja) | héroe «centro» 1 mod./1 prov. |
+
+Héroe: 12,164 de 18,194.
+
+#### Agrupando los tipos de catálogo (`group_catalog=1`)
+
+| # | clúster | título | costo | ganancia | prov. | prov. tipo (nivel) | grupo |
+|---:|---|---|---:|---:|---:|---|---|
+| 1 | #473323 | reloj kairos dama pulso en acero | 97,580 | 127,420 | 1 | 49 (alta) | catálogo «reloj» 89 mod./23 prov. · 17 en la lista |
+| 2 | #476360 | reloj reward metal cronografo | 90,000 | 90,000 | 1 | 153 (alta) | catálogo «reloj» 41 mod./9 prov. · 9 en la lista |
+| 3 | #477334 | dispensador papel dropi cup | 40,000 | 160,000 | 1 | 65 (alta) | héroe «dispensador» 10 mod./2 prov. |
+| 4 | #479058 | k5 reloj matrix + linterna y multiherram | 58,000 | 81,900 | 1 | 35 (media) | catálogo «reloj» 112 mod./81 prov. · 23 en la lista |
+| 5 | #479296 | smarth g force | 190,000 | 90,000 | 1 | 2 (baja) | héroe «force» 8 mod./2 prov. |
+| 6 | #482409 | bolso waterproof niños | 60,000 | 150,000 | 1 | 206 (alta) | catálogo «bolso» 560 mod./258 prov. · 138 en la lista |
+| 7 | #501494 | camilla masaje profesional plegable | 359,900 | 240,100 | 1 | 6 (baja) | héroe «camilla» 5 mod./6 prov. |
+| 8 | #506135 | sabana bambú 400 hilos gris oscuro | 175,430 | 128,470 | 1 | 32 (media) | catálogo «sabana» 34 mod./20 prov. · 4 en la lista |
+| 9 | #508832 | combo shilajit electric original | 40,000 | 80,000 | 1 | 22 (media) | catálogo «shilajit» 73 mod./17 prov. · 19 en la lista |
+| 10 | #509824 | semi gaban formal grecia | 103,000 | 82,000 | 1 | 1 (baja) | héroe «gaban» 2 mod./1 prov. |
+| 11 | #519827 | casco deportivo motocross enduro bicicle | 274,900 | 83,000 | 1 | 17 (media) | héroe «casco» 9 mod./6 prov. |
+| 12 | #521082 | cubrelecho unifaz | 54,394 | 88,917 | 1 | 3 (baja) | héroe «cubrelecho» 6 mod./5 prov. |
+| 13 | #522460 | reposabrazos ajustable giratorio 360 | 90,000 | 90,000 | 1 | 2 (sin det.) | héroe (sin sustantivo) 1 mod./1 prov. |
+| 14 | #526584 | calzado enfermería fit 030 | 84,000 | 96,000 | 1 | 24 (media) | catálogo «calzado» 10 mod./6 prov. · 5 en la lista |
+| 15 | #532159 | chocolatera portátil 4 en 1 eléctrica | 152,000 | 148,000 | 1 | 10 (baja) | héroe «chocolatera» 10 mod./10 prov. |
+| 16 | #477331 | 1973g reloj joefox ana-dig metalico | 62,000 | 97,900 | 1 | 7 (baja) | catálogo «reloj» 42 mod./3 prov. · 25 en la lista |
+| 17 | #465111 | smart watch serie 6 w 26 plus 2022 | 39,000 | 110,000 | 1 | 12 (media) | héroe «smart» 1 mod./1 prov. |
+| 18 | #465316 | marcadores vinilo x9 punta plana | 131,139 | 80,761 | 1 | 43 (alta) | héroe «marcador» 15 mod./5 prov. |
+| 19 | #465512 | chaqueta en cuero tex m20 para hombre | 70,990 | 89,000 | 1 | 24 (media) | catálogo «chaqueta» 120 mod./60 prov. · 22 en la lista |
+| 20 | #465519 | chaqueta cazadora en gamuza para hombre | 909,990 | 690,000 | 1 | 28 (media) | héroe «chaqueta» 5 mod./3 prov. |
+
+Tarjetas agrupando: 12,833.
+
+Lectura: los relojes (Kairos, Reward, K5, combos reloj + perfume, Joefox), bolsos, sábanas, shilajit, calzado de enfermería y chaquetas de cuero pasan a **una tarjeta por tipo** con cuántos modelos tiene («17 en la lista»); los héroe de la cabeza son la camilla de masaje, el gabán, el casco de motocross, el cubrelecho, la chocolatera 4 en 1, el camión montable… Quedan errores visibles: «smarth g force» (un smartwatch con sustantivo «force») y «smart watch serie 6» (sustantivo «smart», grupo de 1) salen héroe; el dispensador de papel «Dropi Cup» es héroe con competencia del tipo alta (65); el orden dentro de los héroe sigue siendo el `score_m` del build (margen del proveedor), que `ranking-v4` reemplaza.
 
 ## 8. Coste
 

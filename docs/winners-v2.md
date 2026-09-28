@@ -753,7 +753,7 @@ tipo («camisetas verdes, rojas y azules») son **catálogo**, no un producto ú
 - **Grupo de tipo** (`type_group`): todos los clústeres PRODUCT del build con el mismo sustantivo, partidos por enlace
   promedio (UPGMA) del coseno de sus centroides de título con corte **0.60** (separa consola de carro / de videojuegos,
   peluche de juguete / que respira, reloj de pulso / smartwatch / de pared). Ids propios de cada medición.
-- **Clase** (`type_kind`): **catálogo** con ≥ 10 modelos, ≥ 6 proveedores y ≥ 1.6 modelos por proveedor (en un tipo de
+- **Clase** (`type_kind`): **catálogo** con ≥ 10 modelos, ≥ 1.6 modelos por proveedor y ≥ 6 proveedores o ≥ 30 modelos (en un tipo de
   catálogo cada proveedor ofrece varios modelos: relojes, camisetas, perfumes, bolsos, gorras); si no, **héroe**
   (H-529: 25/30 en una muestra revisada a mano; 17/18 con los ejemplos del dueño).
 
@@ -776,7 +776,11 @@ catálogo»; ruta nueva `/v2/catalogo`.
 
 ### 15.4 Resultado en `cv2.7`
 
-SECCION_WV2_RESULTADO
+- Competencia del tipo en los entregables de «hasta 2» con ganancia ≥ 20,000 (18,194): baja 8,944 (49 %), media 4,852
+  (27 %), alta 3,296 (18 %), sin determinar 1,102. Relojes y bolsos del dueño: alta (49–206 proveedores del tipo).
+- Grupos: 116,297 modelos → 23,080 grupos; 798 de catálogo. De los 18,194 entregables, **6,030 (33 %) son de tipos de
+  catálogo** en 669 grupos; quedan **12,164 héroe**; agrupados, 12,833 tarjetas.
+- Validación a mano: 81 % de vecinos del mismo tipo (30 tipos); catálogo/héroe 25/30 grupos y 17/18 ejemplos del dueño.
 
 ### 15.5 Limitaciones y cómo re-ejecutar
 
