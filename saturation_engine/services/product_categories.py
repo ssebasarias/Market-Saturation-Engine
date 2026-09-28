@@ -10,10 +10,10 @@ Dropi sí manda categorías en ``products.raw_data['categories']`` para el 98.5 
   ``SELECT DISTINCT jsonb_object_keys(elem) FROM products, jsonb_array_elements(...)``.
 * 130 cadenas distintas activas se pliegan en 98 claves tras quitar mayúsculas/acentos
   (p. ej. ``MODA`` / ``moda`` / ``Moda`` son la misma categoría) — ver ``CANONICAL_CATEGORY_MAP``.
-* Un 0.86 % de los listados activos (≈ 1,877) traen 11–30 categorías a la vez: un patrón de
-  «marcar todo» para visibilidad, no una elección real (H-516). Tomarlas todas sin filtrar
-  metería ruido: un producto de tecnología terminaría con «Sex Shop» o «Piñateria» como
-  categoría si esa fuera la primera del arreglo.
+* Un 0.7 % de los listados activos (el catálogo crece con el scraper; medido ≈ 1,558/223,031, H-516)
+  traen 11–30 categorías a la vez: un patrón de «marcar todo» para visibilidad, no una elección real.
+  Tomarlas todas sin filtrar metería ruido: un producto de tecnología terminaría con «Sex Shop» o
+  «Piñateria» como categoría si esa fuera la primera del arreglo.
 
 Este módulo es **puro** (sin acceso a BD): la tabla de frecuencias por categoría y el «voto» del
 proveedor/clúster los calcula el llamador (``compute_product_categories`` / ``compute_category_rollup``)
@@ -142,7 +142,6 @@ CANONICAL_CATEGORY_MAP: dict[str, str] = {
     "salud y belleza": "Salud y Belleza",
     "juegos": "Juegos",
     "accesorios moda": "Accesorios de Moda",
-    "vaporizadores ": "Vaporizadores",
     "desarrollo": "Desarrollo",
     "aceites para masajes": "Aceites para masajes",
     "zapatos casuales mujer": "Zapatos Casuales Mujer",
