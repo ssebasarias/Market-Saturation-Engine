@@ -130,6 +130,35 @@ class ConceptCompetitionSerializer(serializers.Serializer):
     clusters = serializers.IntegerField(allow_null=True)  # clusters of the build selling it
     own_suppliers = serializers.IntegerField(allow_null=True)
     examples = ConceptExampleSerializer(many=True)
+    # «concepto concurrido, uso distinto» (agente-marca, D-562): the listings counted do not carry the product's use
+    # («cólicos»); the concept then neither buries the card nor moves its level
+    use_words = serializers.ListField(child=serializers.CharField(), required=False)
+    use_suppliers = serializers.IntegerField(allow_null=True, required=False)
+    use_mismatch = serializers.BooleanField(required=False)
+
+
+class BrandExampleSerializer(serializers.Serializer):
+    product_id = serializers.IntegerField()
+    identity = serializers.IntegerField(allow_null=True, required=False)
+    cos = serializers.FloatField(allow_null=True, required=False)
+    title = serializers.CharField(allow_null=True, allow_blank=True, required=False)
+
+
+class BrandCompetitionSerializer(serializers.Serializer):
+    """Competencia por marca o nombre propio ``marca-v1`` of a winner (D-524, D-560…D-564): see
+    ``builders.winner_brand``."""
+
+    version = serializers.CharField()
+    phrase = serializers.CharField(allow_null=True)  # the name in the title («truly»); None = no distinctive name
+    suppliers = serializers.IntegerField(allow_null=True)  # identities selling the product with that name (own incl.)
+    listings = serializers.IntegerField(allow_null=True)
+    lexical_suppliers = serializers.IntegerField(allow_null=True)  # every listing with the name, any product
+    use_words = serializers.ListField(child=serializers.CharField())
+    protected = serializers.BooleanField()  # a guard (use or product type) kept it below the «media» floor
+    raises_level = serializers.BooleanField()  # the name moved the card up from its sat-v1 level
+    level_without = serializers.CharField(allow_null=True)  # sat-v1 level without the brand
+    clusters = serializers.IntegerField(allow_null=True)  # clusters of the build the counted listings fall in
+    examples = BrandExampleSerializer(many=True)
 
 
 class WinnerMiniSerializer(serializers.Serializer):
@@ -157,6 +186,7 @@ class WinnerDetailSerializer(WinnerMiniSerializer):
     explorer = ExplorerSerializer(allow_null=True, required=False)
     type_competition = TypeCompetitionSerializer(allow_null=True, required=False)  # tipo-v1 (D-505)
     concept_competition = ConceptCompetitionSerializer(allow_null=True, required=False)  # concepto-v1 (D-535)
+    brand_competition = BrandCompetitionSerializer(allow_null=True, required=False)  # marca-v1 (D-560)
     verification_log = serializers.ListField(child=serializers.JSONField())
     build_version = serializers.CharField()
 
@@ -236,6 +266,8 @@ class WinnerCardSerializer(serializers.Serializer):
     type_competition = TypeCompetitionSerializer(allow_null=True, required=False)
     # competencia por concepto concepto-v1 (D-535); None when the build was not measured
     concept_competition = ConceptCompetitionSerializer(allow_null=True, required=False)
+    # competencia por marca marca-v1 (D-560); None when the build was not measured
+    brand_competition = BrandCompetitionSerializer(allow_null=True, required=False)
     # D-395: «sugerido > 5 × el costo: verifique el precio de mercado» (None = no gate values for this row)
     markup_warning = serializers.BooleanField(allow_null=True, required=False)
 

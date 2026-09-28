@@ -5,7 +5,7 @@ from __future__ import annotations
 from django.db.models import Case, Count, F, FloatField, IntegerField, Q, Value, When, Window
 from django.db.models.expressions import OrderBy
 from django.db.models.fields.json import KeyTextTransform, KeyTransform
-from django.db.models.functions import Cast, Coalesce, RowNumber
+from django.db.models.functions import Cast, Coalesce, Greatest, RowNumber
 from rest_framework.response import Response
 from rest_framework.views import APIView
 
@@ -13,6 +13,8 @@ from saturation_engine._compat.permissions import IsAdminRole
 from saturation_engine.models import WinnerV2
 
 from .builders import (
+    BRAND_FLOOR_ALTA,
+    BRAND_FLOOR_MEDIA,
     EXPLORER_LFDR_EDGES,
     EXPLORER_M,
     BASIS_CLAUDE,
@@ -113,14 +115,19 @@ def _type_rank_expr():
 def _concept_rank_expr():
     """0 / 1 / 2 / 3 for concept competition ≤ 3 / 4–6 / 7–12 / > 12 (concepto-v1); 1 (as 4–6) when the concept was
     not determined or not measured: an undetermined concept (a name, a brand) neither leads the list nor is buried
-    (D-541)."""
-    return Case(*(When(concept_level=lv, then=Value(i)) for i, lv in enumerate(CONCEPT_LEVELS)), default=Value(1),
+    (D-541). D-562 (agente-marca): the same neutral 1 when the concept is crowded but the listings counted do not carry
+    the product's use («concepto concurrido, uso distinto»: a colic heat pack against toy plushies)."""
+    return Case(When(concept_breakdown__use_mismatch=True, then=Value(1)),
+                *(When(concept_level=lv, then=Value(i)) for i, lv in enumerate(CONCEPT_LEVELS)), default=Value(1),
                 output_field=IntegerField())
 
 
 def _concept_n_expr():
-    """``concept_suppliers`` when the concept was determined, else NULL (sorted last by ``ordering=concept``)."""
-    return Case(When(concept_level__isnull=False, then=F("concept_suppliers")), default=Value(None),
+    """``concept_suppliers`` when the concept was determined, else NULL (sorted last by ``ordering=concept``); with a
+    «uso distinto» concept (D-562), the identities that sell it for the product's use."""
+    use_n = Cast(KeyTextTransform("use_suppliers", "concept_breakdown"), IntegerField())
+    return Case(When(concept_breakdown__use_mismatch=True, then=use_n),
+                When(concept_level__isnull=False, then=F("concept_suppliers")), default=Value(None),
                 output_field=IntegerField())
 
 
@@ -145,9 +152,8 @@ def type_counts(qs) -> dict:
 
 
 # ── D-530…D-534 (propuesta): vista «todos, de menos a más saturados» (scope=todos) ─────────────────────────
-def _level_expr():
-    """La regla de ``builders.saturation_level`` en SQL (``Case``): ordena y cuenta sin traer filas a Python.
-    ``test_saturation_levels_match_python`` compara las dos por fila sobre datos aleatorios."""
+def _sat_level_expr():
+    """``builders.saturation_level_sat`` en SQL: el nivel del explorador ``sat-v1`` (D-530)."""
     return Case(
         When(gate_passed=True, sat_view_m=1, then=Value(LEVEL_RANK["muy_baja"])),
         When(gate_passed=True, sat_view_m=2, then=Value(LEVEL_RANK["baja"])),
@@ -156,6 +162,24 @@ def _level_expr():
         default=Value(LEVEL_RANK["descartable"]),
         output_field=IntegerField(),
     )
+
+
+def _brand_floor_expr():
+    """``builders.brand_floor`` en SQL (D-561): rango de «alta» / «media» con ≥ 5 / ≥ 3 identidades con el mismo
+    nombre propio y la compuerta de valor aprobada; 0 = sin piso."""
+    return Case(
+        When(gate_passed=True, brand_suppliers__gte=BRAND_FLOOR_ALTA, then=Value(LEVEL_RANK["alta"])),
+        When(gate_passed=True, brand_suppliers__gte=BRAND_FLOOR_MEDIA, then=Value(LEVEL_RANK["media"])),
+        default=Value(0),
+        output_field=IntegerField(),
+    )
+
+
+def _level_expr():
+    """La regla de ``builders.saturation_level`` en SQL: el máximo del nivel de ``sat-v1`` y el piso de la marca
+    (``GREATEST``). Ordena y cuenta sin traer filas a Python; ``test_saturation_level_python_matches_sql…`` compara
+    las dos por fila."""
+    return Greatest(_sat_level_expr(), _brand_floor_expr(), output_field=IntegerField())
 
 
 def _effective_p_expr():
@@ -543,6 +567,9 @@ class WinnersV2View(APIView):
         concept_version = (WinnerV2.objects.filter(build_version=build, concept_version__isnull=False)
                            .values_list("concept_version", flat=True).first() if build else None)
         meta["concept_version"] = concept_version
+        # competencia por marca marca-v1 (D-560): version of the build (the level of scope=todos uses it)
+        meta["brand_version"] = (WinnerV2.objects.filter(build_version=build, brand_version__isnull=False)
+                                 .values_list("brand_version", flat=True).first() if build else None)
         if concept_version and (m is not None or todos
                                 or (params.get("concept_counts") or "").strip() in ("1", "true")):
             meta["concept_counts"] = concept_counts(qs_before_concept)
