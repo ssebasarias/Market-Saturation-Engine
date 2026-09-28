@@ -148,6 +148,33 @@ class WinnerV2(models.Model):
     # Qué reglas de la compuerta fallaron, los valores que miró y los términos del orden.
     ranking_breakdown = models.JSONField(null=True, blank=True)
 
+    # ── explorador por saturación ``sat-v1`` (D-420…D-429; docs/winners-v2.md §14) ─────────────────────────────
+    # Nulos = el build no se puntuó con el explorador, o el clúster no tiene 1 ≤ k ≤ 4. No cambian v1 ni ranking-v2.
+    # P(S ≤ m | datos) del mismo posterior de v1 (p_le2 = p_low_saturation).
+    p_le1 = models.FloatField(null=True, blank=True)
+    p_le2 = models.FloatField(null=True, blank=True)
+    p_le3 = models.FloatField(null=True, blank=True)
+    p_le4 = models.FloatField(null=True, blank=True)
+    # Menor m ∈ {1…4} cuya vista contiene el clúster (seleccionado por la FDR bayesiana con P(S ≤ j), j ≤ m); la
+    # vista «≤ m proveedores» es ``sat_view_m <= m``. Nulo = en ninguna vista.
+    sat_view_m = models.SmallIntegerField(null=True, blank=True)
+    # Compuerta de valor (versión de ranking del build) evaluada en todo clúster con 1 ≤ k ≤ 4, candidato o no.
+    gate_passed = models.BooleanField(null=True, blank=True)
+    # Valores de la compuerta para filtrar y ordenar: precio del proveedor (mediana de los listados vendibles, COP),
+    # margen absoluto (mediana de sugerido − venta, COP) y relativo ((sugerido − venta)/sugerido, fracción).
+    value_sale_price = models.FloatField(null=True, blank=True)
+    value_margin_abs = models.FloatField(null=True, blank=True)
+    value_margin_rel = models.FloatField(null=True, blank=True)
+    # Parte del orden independiente de m: cubeta de margen/10 + señales/100 + fracción de margen/10^4 (§12.3).
+    value_score = models.FloatField(null=True, blank=True)
+    # Indicio de demanda (D-425): dropshippers distintos con el producto en un inventario privado de Dropi y unidades
+    # que salieron de esos inventarios (suma de max(last_quantity_separed - stock, 0)); semántica inferida (H-414).
+    demand_users = models.IntegerField(null=True, blank=True)
+    demand_units = models.FloatField(null=True, blank=True)
+    explorer_version = models.CharField(max_length=16, null=True, blank=True)
+    # k, intervalo creíble 90 % de S, origen de P, motivos por m, compuerta (fallos y valores) y términos del orden.
+    explorer_breakdown = models.JSONField(null=True, blank=True)
+
     class Meta:
         db_table = "winners_v2"
         indexes = [
@@ -160,6 +187,11 @@ class WinnerV2(models.Model):
             models.Index(
                 fields=["build_version", "rank_v2"], name="winners_v2_deliv_rank_idx",
                 condition=models.Q(is_deliverable=True),
+            ),
+            # Saturation explorer views of a build (``?max_suppliers=m``, D-420).
+            models.Index(
+                fields=["build_version", "sat_view_m"], name="winners_v2_sat_view_idx",
+                condition=models.Q(sat_view_m__isnull=False),
             ),
         ]
 

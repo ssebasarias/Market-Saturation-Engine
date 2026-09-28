@@ -153,6 +153,23 @@ def record_winners(build_version: str, info: dict) -> dict:
     return {"registered": True, "status": row.status}
 
 
+def record_explorer(build_version: str, info: dict) -> bool:
+    """``summary["explorer"] = info`` (saturation explorer, ``score_winners_v2 --explorer-only``; D-420). Only on a
+    registered build; the status is not changed. Returns whether it was recorded."""
+    if not registry_available():
+        return False
+    BR = _model()
+    with transaction.atomic():
+        row = BR.objects.select_for_update().filter(pk=build_version).first()
+        if row is None:
+            return False
+        data = dict(row.summary or {})
+        data["explorer"] = {**info, "scored_at": timezone.now().isoformat(timespec="seconds")}
+        row.summary = data
+        row.save(update_fields=["summary"])
+    return True
+
+
 def publish(build_version: str, *, kind: str = KIND_CLUSTERS, force: bool = False, notes: str = "") -> dict:
     """Publish ``build_version`` and un-publish the previous one, in one transaction.
 

@@ -21,6 +21,13 @@ deletes the build's rows first). The ``q`` of a pending gray pair is its calibra
 A real run records the scored winners in ``build_registry.summary["winners"]`` (D-170);
 publishing the build is a separate step (``publish_build``). See ``docs/winners-v2.md``.
 
+``--explorer`` / ``--explorer-only`` (saturation explorer ``sat-v1``, D-420…D-429, ``docs/winners-v2.md`` §14): P(S ≤ m)
+for m = 1…4, one nested view per m (the v1 FDR with P(S ≤ m); m = 2 = the v1 candidates) and the value gate on every
+cluster with k ≤ 4. ``--explorer`` computes it from the scoring run; ``--explorer-only`` does not rescore: it rebuilds
+each posterior from the persisted ``breakdown`` (re-scoring with today's evidence only the clusters whose stored
+pending units were truncated and that could still enter a view) and writes **only** the explorer columns. A real v1
+rescore without ``--explorer`` clears them (they would describe another scoring).
+
 ``--ranking`` (D-230, ``docs/winners-v2.md`` §12): ``ranking-v1`` (default) is the behaviour of every build so far and
 leaves the ranking-v2 columns NULL (a rescore invalidates them); ``ranking-v2`` also writes ``is_deliverable``,
 ``winner_score_v2``, ``rank_v2``, ``ranking_version`` and ``ranking_breakdown`` (value gate + value-aware order over the
@@ -41,6 +48,7 @@ from saturation_engine.models import ClusterV2, WinnerV2
 from saturation_engine.services import build_registry
 from saturation_engine.services import supplier_identity as si
 from saturation_engine.services.winners_v2 import config as wconfig
+from saturation_engine.services.winners_v2 import explorer as ex
 from saturation_engine.services.winners_v2 import ranking as rk
 from saturation_engine.services.winners_v2.pair_scores import attach_pair_scores
 from saturation_engine.services.winners_v2.scoring import load_build, persist, score_build
@@ -89,6 +97,20 @@ class Command(BaseCommand):
         parser.add_argument("--ranking-only", action="store_true",
                             help="with --ranking ranking-v2: do not rescore; rank the persisted WinnerV2 rows of the "
                                  "build and write only the ranking-v2 columns")
+        parser.add_argument("--explorer", action="store_true",
+                            help="also compute the saturation explorer sat-v1 (P(S <= m) for m = 1..4, nested views, "
+                                 "value gate on every cluster with k <= 4) and write its columns (D-420)")
+        parser.add_argument("--explorer-only", action="store_true",
+                            help="do not rescore: compute the explorer from the persisted WinnerV2 rows of the build "
+                                 "and write only its columns")
+        parser.add_argument("--explorer-gate", choices=sorted(k for k, v in rk.RANKINGS.items() if v), default=None,
+                            help="ranking whose value gate the explorer applies (default: --ranking if it has a gate, "
+                                 f"else the build's stored ranking_version, else {ex.DEFAULT_GATE})")
+        parser.add_argument("--explorer-no-reload", action="store_true",
+                            help="--explorer-only: keep the upper bound of the clusters whose stored pending units were "
+                                 "truncated (they enter no view) instead of re-scoring them")
+        parser.add_argument("--explorer-top", type=int, default=10,
+                            help="top clusters per view listed in the summary (default 10)")
         parser.add_argument("--rebuild", action="store_true", help="delete the build's WinnerV2 rows first")
         parser.add_argument("--dry-run", action="store_true", help="score and print, do not write")
         parser.add_argument("--json-out", default=None, help="write the run summary as JSON here")
@@ -98,6 +120,13 @@ class Command(BaseCommand):
         if not ClusterV2.objects.filter(build_version=build, level=ClusterV2.LEVEL_PRODUCT).exists():
             raise CommandError(f"no PRODUCT clusters with build_version={build!r}")
         ranking_cfg = rk.get_ranking(opts["ranking"])
+        if opts["explorer_only"]:
+            if opts["ranking_only"] or opts["rebuild"] or opts["explorer"]:
+                raise CommandError("--explorer-only does not rescore: use it without --ranking-only, --rebuild, "
+                                   "--explorer")
+            return self._explorer_only(build, opts)
+        if opts["explorer"] and opts["ranking_only"]:
+            raise CommandError("--ranking-only does not rescore: use --explorer-only for the explorer")
         if opts["ranking_only"]:
             if ranking_cfg is None:
                 raise CommandError("--ranking-only needs --ranking ranking-v2")
@@ -142,15 +171,32 @@ class Command(BaseCommand):
         for m in data.recount_mismatches[:20]:
             self.stdout.write(self.style.WARNING(
                 f"  recount cluster {m['cluster_id']}: stored {m['stored']} -> {m['recount']}"))
+        feats_cache: dict = {}
         if ranking_cfg is not None:
             t3 = time.monotonic()
             rows = self._rank([rk.RankInput(r.cluster_id, r.is_candidate, r.p_low) for r in result.rows],
-                              build, ranking_cfg)
+                              build, ranking_cfg, cache=feats_cache if opts["explorer"] else None)
             summary["ranking"] = self._ranking_summary(rows, ranking_cfg)
             summary["timing_s"]["ranking"] = round(time.monotonic() - t3, 2)
         else:
             rows = None
             summary["ranking"] = {"version": rk.RANKING_V1}
+        xrows = None
+        if opts["explorer"]:
+            t4 = time.monotonic()
+            gate_name = opts["explorer_gate"] or (ranking_cfg["version"] if ranking_cfg else ex.DEFAULT_GATE)
+            gate_cfg = rk.get_ranking(gate_name)
+            xrows = ex.rows_from_scores(result.rows)
+            views = ex.select_views(xrows, alpha=float(cfg["alpha"]), lfdr_max=float(result.lfdr_max), anchor_m2=True)
+            same_gate = rows is not None and gate_cfg["version"] == ranking_cfg["version"]
+            gate_info = ex.attach_value(
+                xrows, gate_cfg, stored={r.cluster_id: r.breakdown for r in rows} if same_gate else None,
+                features_loader=self._features_loader(build, gate_cfg, feats_cache if same_gate else None),
+                progress=lambda m: self.stdout.write(f"  {m}"))
+            demand_info = ex.attach_demand(xrows, build)
+            summary["explorer"] = {**ex.summarize(xrows, views, gate_cfg["order"]["lfdr_edges"],
+                                                  top=opts["explorer_top"]), "gate": gate_info, "demand": demand_info}
+            summary["timing_s"]["explorer"] = round(time.monotonic() - t4, 2)
         if opts["dry_run"]:
             summary["written"] = None
         else:
@@ -159,6 +205,10 @@ class Command(BaseCommand):
                 summary["ranking"]["written"] = rk.persist_ranking(build, rows, ranking_cfg["version"])
             else:  # a v1 rescore invalidates the ranking-v2 columns of the build
                 summary["ranking"]["cleared"] = rk.clear_ranking(build)
+            if xrows is not None:
+                summary["explorer"]["written"] = ex.persist_explorer(build, xrows)
+            else:  # ... and the explorer columns (D-420)
+                summary["explorer_cleared"] = ex.clear_explorer(build)
             summary["timing_s"]["persist"] = round(time.monotonic() - t2, 2)
             ps = summary.get("pair_scores") or {}
             reg = build_registry.record_winners(build, {
@@ -169,6 +219,7 @@ class Command(BaseCommand):
                 "candidates_by_basis": summary.get("candidates_by_basis"),
                 "ranking": {k: summary["ranking"].get(k) for k in ("version", "deliverable", "excluded_by", "written")
                             if k in summary["ranking"]},
+                "explorer": None if xrows is None else ex.registry_summary(summary["explorer"]),
                 "pair_scores": {k: ps.get(k) for k in (
                     "enabled", "model_version", "n_with_score", "n_gray_pending_with_score",
                     "n_rows_other_pairs_build", "n_rows_unknown_pairs_build", "pairs_builds_current") if k in ps},
@@ -193,9 +244,11 @@ class Command(BaseCommand):
             f"<= 2 suppliers (alpha {cfg['alpha']}, pi {cfg['pi']}, set FDR {summary['fdr']})"))
 
     # ── ranking-v2 ─────────────────────────────────────────────────────────
-    def _rank(self, inputs: list, build: str, cfg: dict) -> list:
+    def _rank(self, inputs: list, build: str, cfg: dict, cache: dict | None = None) -> list:
         cand_ids = [i.cluster_id for i in inputs if i.is_candidate]
         feats = rk.load_value_features(build, cand_ids, cfg)
+        if cache is not None:
+            cache.update(feats)
         unclassified = sum(1 for f in feats.values() for x in f.eligible_listings if x.hygiene_version is None)
         if unclassified:
             self.stdout.write(self.style.WARNING(
@@ -251,3 +304,134 @@ class Command(BaseCommand):
         self.stdout.write(self.style.SUCCESS(
             f"build {build}: {r['deliverable']} deliverable of {r['candidates']} candidates ({cfg['version']}; "
             f"only the ranking columns {'computed' if opts['dry_run'] else 'written'})"))
+
+    # ── saturation explorer (sat-v1, D-420) ─────────────────────────────────
+    @staticmethod
+    def _features_loader(build: str, gate_cfg: dict, cache: dict | None = None):
+        def load(ids: list[int]) -> dict:
+            have = {i: cache[i] for i in ids if cache and i in cache}
+            rest = [i for i in ids if i not in have]
+            if rest:
+                have.update(rk.load_value_features(build, rest, gate_cfg))
+            return have
+        return load
+
+    def _explorer_only(self, build: str, opts: dict) -> None:
+        def say(m):
+            self.stdout.write(f"  {m}")
+
+        t0 = time.monotonic()
+        try:
+            stored = ex.load_stored(build, progress=say)
+        except ValueError as exc:
+            raise CommandError(str(exc)) from exc
+        params = stored["params"]
+        if stored["params_distinct"] != 1:
+            raise CommandError(f"build {build!r}: {stored['params_distinct']} distinct breakdown.params (a partial "
+                               "rescore?): rescore the whole build with --explorer instead")
+        model = ex.StoredModel.from_params(params)
+        cfg = {"min_listings": int(params.get("min_listings", 1)),
+               "price_min_cop": float(params.get("price_min_cop", 1000.0))}
+        alpha = float(opts["alpha"] if opts["alpha"] is not None else params["alpha"])
+        lfdr_max = float(opts["lfdr_max"] if opts["lfdr_max"] is not None else params["lfdr_max"])
+        xrows = []
+        for cid, bd, ic, p_low, _rb, title, price_ok in stored["rows"]:
+            r = ex.row_from_stored(cid, bd, is_candidate=ic, p_low_stored=p_low, model=model, cfg=cfg,
+                                   price_ok=price_ok)
+            r.title = title
+            xrows.append(r)
+        t1 = time.monotonic()
+        say(f"posteriors rebuilt from breakdown in {t1 - t0:.1f} s: {dict(Counter(r.p_source for r in xrows))}")
+        reload_info = {"enabled": not opts["explorer_no_reload"]}
+        need = [r for r in xrows if r.p_source == ex.SRC_UPPER_BOUND and any(
+            m != 2 and ex.eligibility(r, m) is None and (r.p_le.get(m) or 0.0) >= 1.0 - lfdr_max - 1e-12
+            for m in ex.M_VALUES)]
+        reload_info["truncated"] = sum(1 for r in xrows if r.p_source == ex.SRC_UPPER_BOUND)
+        reload_info["could_enter_a_view"] = len(need)
+        if need and not opts["explorer_no_reload"]:
+            reload_info.update(self._reload(build, need, params, model, opts, say))
+        reload_info["timing_s"] = round(time.monotonic() - t1, 2)
+        views = ex.select_views(xrows, alpha=alpha, lfdr_max=lfdr_max, anchor_m2=True)
+        stored_version = ex.stored_ranking_version(build)
+        gate_name = opts["explorer_gate"] or stored_version or ex.DEFAULT_GATE
+        gate_cfg = rk.get_ranking(gate_name)
+        stored_rb = None
+        if gate_name == stored_version:
+            stored_rb = {cid: rb for cid, _bd, ic, _p, rb, _t, _ok in stored["rows"] if ic and rb}
+        t2 = time.monotonic()
+        gate_info = ex.attach_value(xrows, gate_cfg, stored=stored_rb,
+                                    features_loader=self._features_loader(build, gate_cfg), progress=say)
+        gate_info["timing_s"] = round(time.monotonic() - t2, 2)
+        demand_info = ex.attach_demand(xrows, build)
+        exact = [r for r in xrows if r.p_source == ex.SRC_BREAKDOWN and r.extra.get("p_low_stored") is not None]
+        dmax = max((abs(r.extra["p_le2_rebuilt"] - r.extra["p_low_stored"]) for r in exact), default=None)
+        summary = {
+            "build": build, "mode": "explorer-only",
+            "params_used": {"alpha": alpha, "lfdr_max": lfdr_max, **cfg, "pi": model.pi, "smax": model.smax,
+                            "gate": gate_name},
+            "rebuild_check": {"clusters_exact": len(exact), "max_abs_diff_p_le2_vs_stored": dmax},
+            "reload": reload_info,
+            "explorer": {**ex.summarize(xrows, views, gate_cfg["order"]["lfdr_edges"], top=opts["explorer_top"]),
+                         "gate": gate_info, "demand": demand_info},
+            "timing_s": {"total": round(time.monotonic() - t0, 2)},
+        }
+        if opts["dry_run"]:
+            summary["written"] = None
+        else:
+            t3 = time.monotonic()
+            summary["written"] = ex.persist_explorer(build, xrows)
+            summary["timing_s"]["persist"] = round(time.monotonic() - t3, 2)
+            build_registry.record_explorer(build, ex.registry_summary(summary["explorer"]))
+        self.stdout.write(json.dumps(summary, ensure_ascii=False, indent=2, default=str))
+        if opts["json_out"]:
+            with open(opts["json_out"], "w", encoding="utf-8") as fh:
+                json.dump(summary, fh, ensure_ascii=False, indent=2, default=str)
+        by_m = summary["explorer"]["by_m"]
+        self.stdout.write(self.style.SUCCESS(
+            f"build {build}: explorer {ex.EXPLORER_VERSION} " + " · ".join(
+                f"<={m}: {by_m[m]['view']} en vista, {by_m[m]['deliverable']} entregables" for m in ex.M_VALUES)
+            + (" (dry-run)" if opts["dry_run"] else "")))
+
+    def _reload(self, build: str, rows: list, params: dict, model, opts: dict, say) -> dict:
+        """Re-score the truncated clusters with today's evidence and the build's pinned parameters."""
+        reg = build_registry.get(build)
+        reg_summary = (getattr(reg, "summary", None) or {}) if reg is not None else {}
+        ps_version = opts["pair_scores_version"] or (((reg_summary.get("winners") or {}).get("pair_scores") or {})
+                                                     .get("model_version"))
+        cfg = wconfig.merged(
+            pi=model.pi, alpha=params["alpha"], lfdr_max=params["lfdr_max"], lam=params["lam"],
+            error_model=params["error_model"], rho_visual=params["rho_visual"], rho_text_only=params["rho_text_only"],
+            min_listings=params["min_listings"], price_min_cop=params["price_min_cop"],
+            q_gray_logit_shift=params.get("q_gray_logit_shift"), pair_scores_version=ps_version,
+            label_overlay=params.get("label_overlay"), q_gray_tiers_override=params["q_gray_tiers"],
+            q_accept_override=params["q_accept_unmerged"], q_judged_same=params.get("q_judged_same"),
+            compute_p_low_lb=False, smax_k_cap=60)
+        t0 = time.monotonic()
+        data = load_build(build, decisions_build=params.get("evidence_build"), cfg=cfg,
+                          supplier_identity=params.get("supplier_identity_version") or "none",
+                          cluster_ids=[r.cluster_id for r in rows], progress=say)
+        attach_pair_scores(data, cfg)
+        res = score_build(data, cfg, prior=model.prior)
+        by_id = {r.cluster_id: r for r in rows}
+        diffs, k_changed = [], 0
+        for cs in res.rows:
+            r = by_id.get(cs.cluster_id)
+            if r is None or cs.p_le is None:
+                continue
+            stored_p2 = r.extra.get("p_low_stored")
+            r.extra.update({"p_le2_reloaded": round(cs.p_le[2], 6), "k_reloaded": cs.k})
+            k_changed += int(cs.k != r.k)
+            r.p_le = dict(cs.p_le)
+            if stored_p2 is not None:
+                diffs.append(abs(cs.p_le[2] - float(stored_p2)))
+                r.p_le[2] = float(stored_p2)  # the build's own P(S <= 2) stays the reference for m = 2
+            r.s_ci90 = cs.s_ci90
+            r.p_source = ex.SRC_RELOADED
+            ex.monotone(r)
+        diffs.sort()
+        return {"reloaded": sum(1 for r in rows if r.p_source == ex.SRC_RELOADED), "pair_scores_version": ps_version,
+                "k_changed_since_build": k_changed,
+                "p_le2_abs_diff_vs_stored": None if not diffs else {
+                    "median": round(diffs[len(diffs) // 2], 6), "p90": round(diffs[int(0.9 * (len(diffs) - 1))], 6),
+                    "max": round(diffs[-1], 6)},
+                "seconds": round(time.monotonic() - t0, 2)}
