@@ -2,9 +2,9 @@
 
 from __future__ import annotations
 
-from django.db.models import Case, Count, F, IntegerField, Q, Value, When
+from django.db.models import Case, Count, F, IntegerField, Q, Value, When, Window
 from django.db.models.fields.json import KeyTextTransform, KeyTransform
-from django.db.models.functions import Cast, Coalesce
+from django.db.models.functions import Cast, Coalesce, RowNumber
 from rest_framework.response import Response
 from rest_framework.views import APIView
 
@@ -56,8 +56,10 @@ ORDERINGS = {
 }
 #: Orderings that read P(S ≤ m) of the chosen view.
 M_ORDERINGS = ("score_m", "p_m", "score_type")
-#: ``?type_level=`` values (tipo-v1) and their order in ``score_type`` (unmeasured = after high).
+#: ``?type_level=`` values (tipo-v1) and their order in ``score_type``.
 TYPE_LEVELS = ("low", "mid", "high")
+#: ``?type_kind=`` values (D-473): type group «de catálogo» or «héroe».
+TYPE_KINDS = ("catalog", "hero")
 
 
 def _band_expr(field: str):
@@ -86,10 +88,15 @@ def _type_rank_expr():
 
 
 def type_counts(qs) -> dict:
-    """Rows of ``qs`` per type-competition level (``none`` = type not determined or not measured): the chip counts."""
+    """Rows of ``qs`` per type-competition level (``none`` = type not determined or not measured) and per type-group
+    kind (``kind_none`` = not measured), plus the distinct catalogue groups: the counts of the type selectors."""
     agg = qs.aggregate(**{lv: Count("id", filter=Q(type_level=lv)) for lv in TYPE_LEVELS},
-                       none=Count("id", filter=Q(type_level__isnull=True)))
-    return {k: agg[k] for k in (*TYPE_LEVELS, "none")}
+                       none=Count("id", filter=Q(type_level__isnull=True)),
+                       **{f"kind_{k}": Count("id", filter=Q(type_kind=k)) for k in TYPE_KINDS},
+                       kind_none=Count("id", filter=Q(type_kind__isnull=True)),
+                       catalog_groups=Count("type_group", filter=Q(type_kind="catalog"), distinct=True))
+    return {k: agg[k] for k in (*TYPE_LEVELS, "none", *(f"kind_{k}" for k in TYPE_KINDS), "kind_none",
+                                "catalog_groups")}
 
 
 def _float_param(params, name: str, errors: dict, *, lo: float = 0.0, hi: float | None = None) -> float | None:
@@ -300,6 +307,25 @@ class WinnersV2View(APIView):
             qs = qs.filter(type_suppliers__lte=v)
             value_q &= Q(type_suppliers__lte=v)
             qs_before_type = qs_before_type.filter(type_suppliers__lte=v)
+        # D-473: ?type_kind=hero|catalog, ?type_group=<id> (the models of one type group) and ?group_catalog=1 (one card
+        # per catalogue group: its best row in the list order, with how many of the group's rows the list has)
+        kinds = [x.lower() for x in split_param(params.get("type_kind"))]
+        bad = [x for x in kinds if x not in TYPE_KINDS]
+        if bad:
+            errors["type_kind"] = f"Valores inválidos {bad}; use {list(TYPE_KINDS)}."
+        elif kinds:
+            qs = qs.filter(type_kind__in=kinds)
+            value_q &= Q(type_kind__in=kinds)
+        raw_group = (params.get("type_group") or "").strip()
+        type_group = None
+        if raw_group:
+            try:
+                type_group = int(raw_group)
+                qs = qs.filter(type_group=type_group)
+                qs_before_type = qs_before_type.filter(type_group=type_group)
+            except ValueError:
+                errors["type_group"] = "Debe ser un entero (id del grupo de tipo)."
+        group_catalog = (params.get("group_catalog") or "").strip().lower() in ("1", "true", "yes")
 
         ordering = (params.get("ordering") or ("score" if m is None else "score_m")).strip()
         key = ordering.lstrip("-")
@@ -320,6 +346,12 @@ class WinnersV2View(APIView):
             order = ORDERINGS[key]
         if ordering.startswith("-"):
             order = (_flip(order[0]), *order[1:])
+        if group_catalog and type_group is None:
+            # one row per catalogue group: the group's first row in the list order; x_grp_n = its rows in the list
+            qs = qs.annotate(
+                x_grp_rn=Window(RowNumber(), partition_by=[F("type_group")], order_by=[*order, F("id").asc()]),
+                x_grp_n=Window(Count("id"), partition_by=[F("type_group")]),
+            ).filter(Q(type_kind__isnull=True) | ~Q(type_kind="catalog") | Q(x_grp_rn=1))
         qs = qs.order_by(*order, "id")
 
         ranking = (WinnerV2.objects.filter(build_version=build, ranking_version__isnull=False)
@@ -336,6 +368,8 @@ class WinnersV2View(APIView):
         meta["type_version"] = type_version
         if type_version and (m is not None or (params.get("type_counts") or "").strip() in ("1", "true")):
             meta["type_counts"] = type_counts(qs_before_type)
+        meta["group_catalog"] = bool(group_catalog and type_group is None)
+        meta["type_group"] = type_group
         paginator = V2Pagination(meta=meta)
         page = paginator.paginate_queryset(qs, request, view=self)
         data = WinnerCardSerializer(winner_cards(page, ot, m=m), many=True).data

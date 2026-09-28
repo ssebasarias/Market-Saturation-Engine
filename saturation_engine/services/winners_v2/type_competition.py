@@ -24,6 +24,14 @@ the same type:
   (> ``mid_max``), or NULL ("sin determinar") when the title has no head noun (:func:`type_level_for`). The breakdown
   also keeps the identities of the whole noun ("393 proveedores venden algún reloj").
 
+**Type groups (D-473, the owner at ≈ 09:00):** "watches of different models and suppliers are like green, red and
+blue t-shirts: not the same product, but in essence the same; they are sold as a catalogue, not as a unique product".
+Every PRODUCT cluster of the universe gets a **type group** (:func:`group_by_noun`: same head noun, average linkage on
+the title centroids cut at ``group_cut``, which separates the senses of a noun: toy plush vs breathing plush, video-game
+console vs car console) and each group is marked **«de catálogo»** (≥ ``catalog_min_models`` models whose suppliers sell
+on average ≥ ``catalog_min_mpi`` of them: watches, t-shirts, perfumes, bags, caps) or **«héroe»** (:func:`catalog_kind`).
+The explorer can collapse a catalogue group into one card (``?group_catalog=1``).
+
 Why not the existing FAMILY level (``family-v1``) nor a plain embedding ball (H-525, H-527): the families link cluster
 *representatives* at bge 0.80 and are small (median 2 PRODUCT clusters; the family of "reloj kairos dama pulso en acero"
 has 1 supplier); a bge ball at one τ is ruled by noise words ("dispensador papel dropi cup" ≈ "tensiometro dropi cup"
@@ -66,11 +74,21 @@ TYPE_V1: dict = {
     "vocab_min_identities": 3,  # a head noun opens the titles of ≥ 3 identities of the universe
     "max_scan": 4,  # non-generic words of a title looked at for its head noun
     "examples": 5,  # listings of other identities kept to show what the type is
+    # type groups (D-473): same head noun, UPGMA on the title centroids of the clusters cut at group_cut; a group is
+    # «de catálogo» with >= catalog_min_models models and >= catalog_min_mpi models per supplier identity (H-529)
+    "group_cut": 0.60,
+    "catalog_min_models": 10,
+    "catalog_min_mpi": 1.6,
     "query_chunk": 1024,
     "base_chunk": 8192,
 }
 
-TYPE_FIELDS = ["type_suppliers", "type_listings", "type_level", "type_version", "type_breakdown"]
+#: Type group kinds (D-473): «de catálogo / variedad» vs «producto héroe».
+KIND_CATALOG, KIND_HERO = "catalog", "hero"
+KIND_LABELS = {KIND_CATALOG: "de catálogo", KIND_HERO: "héroe"}
+
+TYPE_FIELDS = ["type_suppliers", "type_listings", "type_level", "type_version", "type_breakdown", "type_group",
+               "type_kind"]
 
 
 def get_config(**overrides) -> dict:
@@ -199,6 +217,66 @@ def majority(values: Sequence[str | None]) -> str | None:
     """Most common non-empty value (ties: alphabetical)."""
     c = Counter(v for v in values if v)
     return sorted(c.items(), key=lambda kv: (-kv[1], kv[0]))[0][0] if c else None
+
+
+# ── type groups: «de catálogo» vs «héroe» (D-473) ─────────────────────────────
+def group_by_noun(nouns: Sequence[str | None], centroids: np.ndarray, cut: float) -> tuple[np.ndarray, dict]:
+    """Type groups of PRODUCT clusters: the clusters with the same head noun, split by average linkage (UPGMA) on the
+    cosine of their title centroids, cut at ``cut`` (the senses of a noun separate: car console / video-game console,
+    wrist watch / smartwatch / wall clock). A cluster without noun or without vector is its own group. Group ids are
+    deterministic (nouns in alphabetical order, groups by their first cluster). Returns ``(group per cluster,
+    {group: noun})``. Pure (scipy)."""
+    from scipy.cluster.hierarchy import fcluster, linkage
+
+    n = len(nouns)
+    cent = np.asarray(centroids)
+    has = np.linalg.norm(cent.astype(np.float32), axis=1) > 0 if n else np.zeros(0, dtype=bool)
+    group = np.full(n, -1, dtype=np.int64)
+    label: dict[int, str | None] = {}
+    by_noun: dict[str, list[int]] = {}
+    for i, nn in enumerate(nouns):
+        if nn and has[i]:
+            by_noun.setdefault(nn, []).append(i)
+    gid = 0
+    for noun in sorted(by_noun):
+        rows = by_noun[noun]
+        if len(rows) == 1:
+            labs = [1]
+        else:
+            z = linkage(cent[rows].astype(np.float64), method="average", metric="cosine")
+            labs = fcluster(z, t=1.0 - float(cut), criterion="distance").tolist()
+        first: dict[int, int] = {}
+        for k, lab in enumerate(labs):
+            if lab not in first:
+                first[lab] = gid
+                label[gid] = noun
+                gid += 1
+            group[rows[k]] = first[lab]
+    for i in range(n):
+        if group[i] < 0:
+            group[i] = gid
+            label[gid] = nouns[i] or None
+            gid += 1
+    return group, label
+
+
+def group_stats(group_of: np.ndarray, identities: Sequence[set]) -> dict[int, dict]:
+    """Per type group: ``models`` (PRODUCT clusters), ``identities`` (distinct supplier identities), ``mpi`` (models
+    per identity: Σ over identities of the group's models it sells / identities), ``share2`` / ``share3`` (identities
+    selling ≥ 2 / ≥ 3 of the group's models). Pure."""
+    acc: dict[int, Counter] = {}
+    models = Counter(int(g) for g in np.asarray(group_of).tolist())
+    for g, ids in zip(np.asarray(group_of).tolist(), identities):
+        acc.setdefault(int(g), Counter()).update(ids)
+    out = {}
+    for g, m in models.items():
+        c = acc.get(g, Counter())
+        ni = len(c)
+        out[g] = {"models": int(m), "identities": ni,
+                  "mpi": round(sum(c.values()) / ni, 3) if ni else 0.0,
+                  "share2": round(sum(1 for v in c.values() if v >= 2) / ni, 3) if ni else 0.0,
+                  "share3": round(sum(1 for v in c.values() if v >= 3) / ni, 3) if ni else 0.0}
+    return out
 
 
 # ── pure numerics ────────────────────────────────────────────────────────────
@@ -456,12 +534,22 @@ class TypeRun:
     nouns: list[str | None]  # per query
     noun_suppliers: np.ndarray  # per query: identities of the whole noun (own included); 0 without noun
     timing: dict
+    groups: list[dict | None] = field(default_factory=list)  # per query: its type group (D-473) or None
+
+
+def catalog_kind(stats: Mapping, noun: str | None, cfg: Mapping = TYPE_V1) -> str:
+    """``catalog`` («de catálogo / variedad»: many interchangeable models and suppliers that each sell several of them)
+    or ``hero`` (a distinctive product): ``models >= catalog_min_models`` and ``mpi >= catalog_min_mpi`` (H-529)."""
+    if (noun and int(stats.get("models") or 0) >= int(cfg["catalog_min_models"])
+            and float(stats.get("mpi") or 0.0) >= float(cfg["catalog_min_mpi"])):
+        return KIND_CATALOG
+    return KIND_HERO
 
 
 def measure(build: str, cfg: Mapping, *, clusters: Sequence[int] | None = None, scope: str = "views",
             identity_version: str | None = "auto", progress: Callable[[str], None] | None = None) -> TypeRun:
-    """Type competition of the build's explorer clusters (read-only). Memory: the query centroids in float16
-    (2 KB per cluster) plus one chunk of the universe."""
+    """Type competition and type groups of the build's explorer clusters (read-only). Memory: the title centroids of
+    every PRODUCT cluster of the universe in float16 (2 KB each), the query subset and one chunk of the universe."""
     say = progress or (lambda msg: None)
     t0 = time.monotonic()
     ver = default_identity_version(build) if identity_version == "auto" else identity_version
@@ -474,23 +562,60 @@ def measure(build: str, cfg: Mapping, *, clusters: Sequence[int] | None = None, 
     per_noun = noun_identities(b_noun.tolist(), uni.identities.tolist())
     say(f"universe: {uni.group_info['listings']:,} sellable listings, {uni.group_info['identities']:,} identities "
         f"({ver or 'accounts'}); {len(noun_names):,} head nouns, {int((b_noun >= 0).sum()):,} listings with one")
+    # every PRODUCT cluster of the universe: noun (majority of its members), identities, title centroid
+    all_cids, crow = np.unique(uni.clusters, return_inverse=True)
+    crow = crow.reshape(-1)
+    n_all = len(all_cids)
+    c_votes: dict[int, list[str]] = {}
+    c_idents: list[set] = [set() for _ in range(n_all)]
+    for r, nn, ii in zip(crow.tolist(), b_noun.tolist(), uni.identities.tolist()):
+        c_idents[r].add(int(ii))
+        if nn >= 0:
+            c_votes.setdefault(r, []).append(noun_names[nn])
+    c_noun = [majority(c_votes.get(r, [])) for r in range(n_all)]
+    c_noun_id = np.array([noun_id[x] if x else -1 for x in c_noun], dtype=np.int64)
+    t1 = time.monotonic()
+    cent = np.zeros((n_all, 1024), dtype=np.float16)
+    c_has = np.zeros(n_all, dtype=bool)
+    step = 16384  # centroids of 16,384 clusters at a time in float32 (64 MB)
+    for a in range(0, n_all, step):
+        sel = (crow >= a) & (crow < a + step)
+        sums = np.zeros((min(step, n_all - a), 1024), dtype=np.float32)
+        for ids, rr, vecs in iter_bge(uni.pids[sel], [crow[sel]], int(cfg["base_chunk"])):
+            np.add.at(sums, rr - a, vecs)
+            c_has[rr] = True
+        cent[a:a + len(sums)] = l2_normalize(sums).astype(np.float16)
+        del sums
+    say(f"centroids: {int(c_has.sum()):,}/{n_all:,} PRODUCT clusters with a title vector "
+        f"({time.monotonic() - t1:.0f} s)")
+    # type groups over every cluster (D-473)
+    t2 = time.monotonic()
+    group_of, glabel = group_by_noun(c_noun, cent, float(cfg["group_cut"]))
+    gstats = group_stats(group_of, c_idents)
+    say(f"type groups: {len(gstats):,} ({time.monotonic() - t2:.0f} s)")
+    # queries
     cids = list(clusters) if clusters is not None else query_clusters(build, scope)
     n = len(cids)
     if n > 200_000:
         raise ValueError("too many queries for one pass (> 200,000): pass a subset of clusters")
-    row_of = {c: i for i, c in enumerate(cids)}
-    member = np.array([row_of.get(int(c), -1) for c in uni.clusters.tolist()], dtype=np.int64)
+    q_arr = np.asarray(cids, dtype=np.int64)
+    if n and n_all:
+        pos = np.clip(np.searchsorted(all_cids, q_arr), 0, n_all - 1)
+        present = all_cids[pos] == q_arr
+    else:
+        pos, present = np.zeros(n, dtype=np.int64), np.zeros(n, dtype=bool)
+    q_rows = np.where(present, pos, -1)
+    qidx_of_row = np.full(n_all, -1, dtype=np.int64)
+    qidx_of_row[q_rows[present]] = np.flatnonzero(present)
+    member = qidx_of_row[crow] if n_all else np.zeros(0, dtype=np.int64)
     is_member = member >= 0
     n_members = np.bincount(member[is_member], minlength=n)[:n]
     own_q, own_ident = member[is_member], uni.identities[is_member]
-    # the cluster's noun: majority over its sellable members
-    q_noun = np.full(n, -1, dtype=np.int64)
-    votes: dict[int, list[str]] = {}
-    for qq, nn in zip(own_q.tolist(), b_noun[is_member].tolist()):
-        if nn >= 0:
-            votes.setdefault(qq, []).append(noun_names[nn])
-    for qq, vs in votes.items():
-        q_noun[qq] = noun_id[majority(vs)]
+    safe_rows = np.maximum(q_rows, 0)
+    has = present & (c_has[safe_rows] if n_all else np.zeros(n, dtype=bool))
+    q_noun = np.where(present, c_noun_id[safe_rows] if n_all else -1, -1)
+    qvec = np.zeros((n, 1024), dtype=np.float16)
+    qvec[present] = cent[q_rows[present]]
     own_by_q: dict[int, set] = {}
     for qq, ii in zip(own_q.tolist(), own_ident.tolist()):
         own_by_q.setdefault(qq, set()).add(int(ii))
@@ -501,37 +626,50 @@ def measure(build: str, cfg: Mapping, *, clusters: Sequence[int] | None = None, 
             by_noun_ident.setdefault(nn, set()).add(int(ii))
     noun_sup = np.array([len(by_noun_ident.get(int(q_noun[i]), set()) | own_by_q.get(i, set())) if q_noun[i] >= 0
                          else 0 for i in range(n)], dtype=np.int64)
-    t1 = time.monotonic()
-    has = np.zeros(n, dtype=bool)
-    mem_pids = uni.pids[is_member]
-    mem_q = member[is_member]
-    qvec = np.zeros((n, 1024), dtype=np.float16)  # half the memory while the universe streams
-    step = 16384  # centroids of 16,384 clusters at a time in float32 (64 MB)
-    for a in range(0, n, step):
-        sel = (mem_q >= a) & (mem_q < a + step)
-        sums = np.zeros((min(step, n - a), 1024), dtype=np.float32)
-        for ids, qrow, vecs in iter_bge(mem_pids[sel], [mem_q[sel]], int(cfg["base_chunk"])):
-            np.add.at(sums, qrow - a, vecs)
-            has[qrow] = True
-        qvec[a:a + len(sums)] = l2_normalize(sums).astype(np.float16)
-        del sums
-    say(f"centroids: {int(has.sum()):,}/{n:,} clusters with a title vector ({time.monotonic() - t1:.0f} s)")
-    t2 = time.monotonic()
+    # the groups of the queries: stats, kind and the medoid cluster (most central title) as the group's label
+    q_groups: list[dict | None] = [None] * n
+    wanted_g = {int(group_of[q_rows[i]]) for i in range(n) if has[i]}
+    members_of: dict[int, list[int]] = {}
+    for r, g in enumerate(group_of.tolist()):
+        if g in wanted_g:
+            members_of.setdefault(g, []).append(r)
+    medoid: dict[int, int] = {}
+    for g, rows in members_of.items():
+        if len(rows) == 1:
+            medoid[g] = rows[0]
+            continue
+        x = cent[rows].astype(np.float32)
+        medoid[g] = rows[int(np.argmax(x @ x.mean(axis=0)))]
+    med_titles = dict(_rows("SELECT cluster_id, canonical_title FROM clusters_v2 WHERE cluster_id = ANY(%s)",
+                            [[int(all_cids[r]) for r in medoid.values()]])) if medoid else {}
+    for i in range(n):
+        if not has[i]:
+            continue
+        g = int(group_of[q_rows[i]])
+        st = gstats[g]
+        q_groups[i] = {"id": g, "noun": glabel.get(g), "label": med_titles.get(int(all_cids[medoid[g]])),
+                       "medoid_cluster_id": int(all_cids[medoid[g]]), "models": st["models"],
+                       "identities": st["identities"], "mpi": st["mpi"], "share3": st["share3"],
+                       "kind": catalog_kind(st, glabel.get(g), cfg)}
+    kinds = Counter(catalog_kind(st, glabel.get(g), cfg) for g, st in gstats.items())
+    del cent
+    t3 = time.monotonic()
     acc = neighbourhood(qvec, has, q_noun, iter_bge(uni.pids, [uni.identities, b_noun], int(cfg["base_chunk"])),
                         cfg["tau_grid"], float(cfg["tau_any"]), query_chunk=int(cfg["query_chunk"]), progress=say)
     pairs = acc.finish()
     counts = count_identities(n, pairs, acc.taus, acc.listings, own_q, own_ident,
                               tau_examples=float(cfg["tau_noun"]), n_examples=int(cfg["examples"]))
-    t3 = time.monotonic()
+    t4 = time.monotonic()
     info = {**uni.group_info, "head_nouns": len(noun_names), "listings_with_noun": int((b_noun >= 0).sum()),
+            "product_clusters": n_all, "type_groups": len(gstats), "type_groups_by_kind": dict(kinds),
             "queries": n, "queries_with_vector": int(has.sum()), "queries_with_noun": int((q_noun >= 0).sum()),
             "hits": acc.hits, "pairs": int(len(pairs[0])),
             "top_nouns": sorted(((noun_names[k], v) for k, v in per_noun.items()), key=lambda kv: -kv[1])[:30]}
     return TypeRun(cluster_ids=cids, counts=counts, cfg=dict(cfg), universe_info=info, n_members=n_members,
                    has_vector=has, nouns=[noun_names[x] if x >= 0 else None for x in q_noun.tolist()],
-                   noun_suppliers=noun_sup,
+                   noun_suppliers=noun_sup, groups=q_groups,
                    timing={"load_s": round(t1 - t0, 1), "centroids_s": round(t2 - t1, 1),
-                           "neighbourhood_s": round(t3 - t2, 1)})
+                           "groups_s": round(t3 - t2, 1), "neighbourhood_s": round(t4 - t3, 1)})
 
 
 def example_titles(pids: Sequence[int]) -> dict[int, str]:
@@ -553,6 +691,7 @@ def breakdown_for(run: TypeRun, i: int, titles: Mapping[int, str]) -> dict:
         "grid": {f"{t:.2f}": [int(c.identities[j][i]), int(c.listings[j][i])] for j, t in enumerate(c.taus)},
         "nearest_other_sim": near,
         "examples": [{"product_id": p, "title": titles.get(p), "sim": s} for p, s in c.examples[i]],
+        "group": run.groups[i] if run.groups else None,
     }
 
 
@@ -577,11 +716,18 @@ def summarize(run: TypeRun, *, view_m: Mapping[int, int | None] | None = None,
         out["unknown"] = int((sel & ~nouned).sum())
         return out
 
+    def kinds(sel: np.ndarray) -> dict:
+        c = Counter((run.groups[i] or {}).get("kind") or "none" for i in np.flatnonzero(sel).tolist()) \
+            if run.groups else Counter()
+        cat_groups = {(run.groups[i] or {}).get("id") for i in np.flatnonzero(sel).tolist()
+                      if run.groups and (run.groups[i] or {}).get("kind") == KIND_CATALOG}
+        return {**dict(c), "catalog_groups": len(cat_groups)}
+
     out = {"version": run.cfg["version"], "tau_noun": run.cfg["tau_noun"], "tau_any": run.cfg["tau_any"],
            "low_max": run.cfg["low_max"], "mid_max": run.cfg["mid_max"], "universe": run.universe_info,
            "timing_s": run.timing,
            "all": {"n": int(has.sum()), "type_suppliers": _pct(ident[has]), "type_listings": _pct(lst[has]),
-                   "noun_suppliers": _pct(run.noun_suppliers[has]), "levels": levels(has),
+                   "noun_suppliers": _pct(run.noun_suppliers[has]), "levels": levels(has), "kinds": kinds(has),
                    "grid": {f"{t:.2f}": _pct(run.counts.identities[j][has]) for j, t in enumerate(run.counts.taus)}}}
     if view_m is not None:
         by_m = {}
@@ -589,7 +735,8 @@ def summarize(run: TypeRun, *, view_m: Mapping[int, int | None] | None = None,
             sel = np.array([view_m.get(c) is not None and view_m[c] <= m and (deliverable is None or
                                                                                 bool(deliverable.get(c)))
                             for c in run.cluster_ids], dtype=bool) & has
-            by_m[str(m)] = {"n": int(sel.sum()), "type_suppliers": _pct(ident[sel]), "levels": levels(sel)}
+            by_m[str(m)] = {"n": int(sel.sum()), "type_suppliers": _pct(ident[sel]), "levels": levels(sel),
+                            "kinds": kinds(sel)}
         out["by_view"] = by_m
     return out
 
@@ -622,6 +769,9 @@ def persist(build: str, run: TypeRun, *, batch_size: int = 2000) -> dict:
             w.type_level = type_level_for(int(ident[i]), run.nouns[i], run.cfg)
             w.type_version = run.cfg["version"]
             w.type_breakdown = breakdown_for(run, i, titles)
+            grp = run.groups[i] if run.groups else None
+            w.type_group = None if grp is None else int(grp["id"])
+            w.type_kind = None if grp is None else grp["kind"]
             dirty.append(w)
             written += 1
         WinnerV2.objects.bulk_update(dirty, TYPE_FIELDS, batch_size=batch_size)

@@ -1,7 +1,8 @@
 """Competencia del tipo de producto ``tipo-v1`` (agente-competencia-tipo; D-472 (c), D-505…D-509, docs/winners-v2.md §15).
 
 winners_v2: identidades de proveedor que venden productos del mismo tipo (``type_suppliers``), listados del tipo
-(``type_listings``), nivel ``low``/``mid``/``high`` (``type_level``), ``type_version`` y ``type_breakdown``. ADD COLUMN
+(``type_listings``), nivel ``low``/``mid``/``high`` (``type_level``), ``type_version``, ``type_breakdown`` y el grupo
+de tipo con su clase «de catálogo» / «héroe» (``type_group``, ``type_kind``; D-473). ADD COLUMN
 nullable sin default: solo cambia el catálogo de PostgreSQL, no reescribe la tabla; NULL = no medido. Las columnas
 v1, ranking-v2 y sat-v1 no se tocan. Sin índice: el filtro se aplica sobre las filas de una vista (índice de 0025).
 
@@ -33,5 +34,9 @@ class Migration(migrations.Migration):
                             field=models.CharField(blank=True, max_length=16, null=True)),
         migrations.AddField(model_name="winnerv2", name="type_breakdown",
                             field=models.JSONField(blank=True, null=True)),
+        migrations.AddField(model_name="winnerv2", name="type_group",
+                            field=models.IntegerField(blank=True, null=True)),
+        migrations.AddField(model_name="winnerv2", name="type_kind",
+                            field=models.CharField(blank=True, max_length=8, null=True)),
         migrations.RunSQL("RESET lock_timeout", reverse_sql="SET lock_timeout = '15s'"),
     ]

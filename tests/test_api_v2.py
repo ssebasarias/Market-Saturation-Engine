@@ -457,17 +457,12 @@ class WinnersV2Tests(V2Base):
         assert d["type_version"] is None and "type_counts" not in d
         assert d["results"][0]["type_competition"] is None
 
-        def set_type(w, n, level):
-            WinnerV2.objects.filter(pk=w.pk).update(
-                type_suppliers=n, type_listings=n + 2, type_level=level, type_version="tipo-v1",
-                type_breakdown={"noun": "fuente", "noun_suppliers": n * 3, "own_identities": 1,
-                                "nearest_other_sim": 0.91,
-                                "examples": [{"product_id": 7, "title": "Fuente de agua", "sim": 0.91}]})
-        set_type(self.w_fountain, 120, "high")
-        set_type(self.w_f9, 4, "low")  # brush: not measured
+        self._set_type(self.w_fountain, 120, "high", group=5, kind="catalog")
+        self._set_type(self.w_f9, 4, "low", group=6, kind="hero")  # brush: not measured
         d = self.client.get("/api/v2/winners/?max_suppliers=3").json()
         assert d["type_version"] == "tipo-v1"
-        assert d["type_counts"] == {"low": 1, "mid": 0, "high": 1, "none": 1}
+        assert d["type_counts"] == {"low": 1, "mid": 0, "high": 1, "none": 1, "kind_catalog": 1, "kind_hero": 1,
+                                    "kind_none": 1, "catalog_groups": 1}
         assert [c["cluster_id"] for c in d["results"]] == [f, b, f9]  # default order unchanged
         card = {c["cluster_id"]: c for c in d["results"]}[f]
         tcomp = card["type_competition"]
@@ -478,7 +473,8 @@ class WinnersV2Tests(V2Base):
         assert self.ids("/api/v2/winners/?max_suppliers=3&max_type_suppliers=10") == [f9]
         # type_counts ignore ?type_level (they are the chips) but keep the other filters
         d = self.client.get("/api/v2/winners/?max_suppliers=3&type_level=low").json()
-        assert d["type_counts"] == {"low": 1, "mid": 0, "high": 1, "none": 1}
+        assert {k: d["type_counts"][k] for k in ("low", "mid", "high", "none")} == {"low": 1, "mid": 0, "high": 1,
+                                                                                     "none": 1}
         # the explorer chips count with the type filter
         assert d["explorer_counts"]["3"] == {"view": 1, "deliverable": 1}
         # score_type: band first (fountain 5, brush 3, f9 1 at m = 3), then less type competition
@@ -491,6 +487,41 @@ class WinnersV2Tests(V2Base):
         assert det["type_competition"]["suppliers"] == 4 and det["type_competition"]["level"] == "low"
         for qs in ("max_suppliers=3&type_level=tiny", "max_suppliers=3&max_type_suppliers=0",
                    "ordering=score_type"):
+            assert self.client.get(f"/api/v2/winners/?{qs}").status_code == 400, qs
+
+    def _set_type(self, w, n, level, *, group=None, kind=None):
+        WinnerV2.objects.filter(pk=w.pk).update(
+            type_suppliers=n, type_listings=n + 2, type_level=level, type_version="tipo-v1", type_group=group,
+            type_kind=kind,
+            type_breakdown={"noun": "fuente", "noun_suppliers": n * 3, "own_identities": 1, "nearest_other_sim": 0.91,
+                            "examples": [{"product_id": 7, "title": "Fuente de agua", "sim": 0.91}],
+                            "group": None if group is None else {
+                                "id": group, "noun": "fuente", "label": "fuente de agua", "medoid_cluster_id": 1,
+                                "models": 40, "identities": 12, "mpi": 2.5, "share3": 0.3, "kind": kind}})
+
+    def test_catalog_groups_collapse_filter_and_card(self):
+        # D-473: type groups «de catálogo» collapse into one card (the group's best row in the list order)
+        self._explorer_rows()
+        f, b, f9 = self.c_fountain.pk, self.c_brush.pk, self.c_f9.pk
+        self._set_type(self.w_fountain, 120, "high", group=5, kind="catalog")
+        self._set_type(self.w_brush, 90, "high", group=5, kind="catalog")
+        self._set_type(self.w_f9, 4, "low", group=6, kind="hero")
+        assert self.ids("/api/v2/winners/?max_suppliers=3") == [f, b, f9]
+        d = self.client.get("/api/v2/winners/?max_suppliers=3&group_catalog=1").json()
+        assert [c["cluster_id"] for c in d["results"]] == [f, f9] and d["count"] == 2 and d["group_catalog"] is True
+        g = d["results"][0]["type_competition"]["group"]
+        assert g["kind"] == "catalog" and g["in_list"] == 2 and g["models"] == 40 and g["label"] == "fuente de agua"
+        assert d["results"][1]["type_competition"]["group"]["in_list"] == 1  # hero rows are never collapsed
+        # the representative follows the list order: with ordering=-score_m the brush comes first
+        assert self.ids("/api/v2/winners/?max_suppliers=3&group_catalog=1&ordering=-score_m") == [f9, b]
+        # the models of one group (the collapse is off inside a group)
+        d = self.client.get("/api/v2/winners/?max_suppliers=3&type_group=5&group_catalog=1").json()
+        assert [c["cluster_id"] for c in d["results"]] == [f, b] and d["group_catalog"] is False and d["type_group"] == 5
+        assert self.ids("/api/v2/winners/?max_suppliers=3&type_kind=hero") == [f9]
+        assert self.ids("/api/v2/winners/?max_suppliers=3&type_kind=catalog") == [f, b]
+        assert self.client.get("/api/v2/winners/?max_suppliers=3&type_kind=catalog").json()["explorer_counts"]["3"] == \
+            {"view": 2, "deliverable": 1}
+        for qs in ("max_suppliers=3&type_kind=unique", "max_suppliers=3&type_group=x"):
             assert self.client.get(f"/api/v2/winners/?{qs}").status_code == 400, qs
 
     def test_invalid_params_are_400(self):

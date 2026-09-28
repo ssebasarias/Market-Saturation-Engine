@@ -72,6 +72,20 @@ class TypeExampleSerializer(serializers.Serializer):
     sim = serializers.FloatField(allow_null=True)
 
 
+class TypeGroupSerializer(serializers.Serializer):
+    """Type group of a winner (D-473): see ``builders._type_group``."""
+
+    id = serializers.IntegerField()
+    noun = serializers.CharField(allow_null=True)
+    label = serializers.CharField(allow_null=True, allow_blank=True)  # title of the group's most central cluster
+    medoid_cluster_id = serializers.IntegerField(allow_null=True)
+    models = serializers.IntegerField()  # PRODUCT clusters of the group in the build
+    identities = serializers.IntegerField()
+    mpi = serializers.FloatField(allow_null=True)  # models per supplier identity
+    kind = serializers.CharField(allow_null=True)  # catalog / hero
+    in_list = serializers.IntegerField(allow_null=True)  # rows of the group in the list (?group_catalog=1)
+
+
 class TypeCompetitionSerializer(serializers.Serializer):
     """Competencia del tipo ``tipo-v1`` of a winner (D-505): see ``builders.winner_type``."""
 
@@ -84,6 +98,8 @@ class TypeCompetitionSerializer(serializers.Serializer):
     own_identities = serializers.IntegerField(allow_null=True)
     nearest_other_sim = serializers.FloatField(allow_null=True)
     examples = TypeExampleSerializer(many=True)
+    kind = serializers.CharField(allow_null=True, required=False)  # catalog / hero (D-473)
+    group = TypeGroupSerializer(allow_null=True, required=False)
 
 
 class WinnerMiniSerializer(serializers.Serializer):

@@ -267,7 +267,17 @@ def winner_type(w: WinnerV2 | None) -> dict | None:
         "own_identities": tb.get("own_identities"),
         "nearest_other_sim": tb.get("nearest_other_sim"),
         "examples": [e for e in (tb.get("examples") or []) if isinstance(e, dict)],
+        # D-473: type group («de catálogo» / «héroe») and, with ?group_catalog=1, how many rows of the group the list has
+        "kind": getattr(w, "type_kind", None),
+        "group": _type_group(tb.get("group"), getattr(w, "x_grp_n", None)),
     }
+
+
+def _type_group(g, in_list: int | None) -> dict | None:
+    if not isinstance(g, dict):
+        return None
+    keep = ("id", "noun", "label", "medoid_cluster_id", "models", "identities", "mpi", "kind")
+    return {**{k: g.get(k) for k in keep}, "in_list": in_list}
 
 
 def winner_detail(w: WinnerV2 | None) -> dict | None:

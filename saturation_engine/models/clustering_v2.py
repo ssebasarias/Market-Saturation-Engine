@@ -187,6 +187,10 @@ class WinnerV2(models.Model):
     # τ, identidades y listados por τ de la rejilla, identidades propias, similitud del otro proveedor más parecido y
     # ejemplos (listados de otros proveedores) para mostrar qué es «el tipo».
     type_breakdown = models.JSONField(null=True, blank=True)
+    # Grupo de tipo del clúster (D-473): mismo sustantivo principal y enlace promedio de los centroides de título; id
+    # propio de la medición del build (no comparable entre builds) y si el grupo es «de catálogo» o «héroe».
+    type_group = models.IntegerField(null=True, blank=True)
+    type_kind = models.CharField(max_length=8, null=True, blank=True)
 
     class Meta:
         db_table = "winners_v2"

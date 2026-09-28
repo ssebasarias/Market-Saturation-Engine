@@ -73,6 +73,35 @@ def test_level_and_config():
         tc.get_config(tau_noun=0.9, tau_any=0.8)
 
 
+# ── type groups (D-473) ───────────────────────────────────────────────────────
+def test_group_by_noun_splits_the_senses_of_a_noun():
+    e = np.eye(8, dtype=np.float32)
+    watch_a, watch_b = tc.l2_normalize(np.vstack([e[0] + 0.3 * e[1], e[0] + 0.3 * e[2]]))
+    wall = e[3]  # same noun, other sense
+    cent = np.vstack([watch_a, watch_b, wall, e[4], e[5], np.zeros(8)]).astype(np.float16)
+    nouns = ["reloj", "reloj", "reloj", "peluche", None, "peluche"]  # the last one has no vector
+    group, label = tc.group_by_noun(nouns, cent, 0.60)
+    assert group[0] == group[1] != group[2]  # wrist watches together, the wall clock apart
+    assert len(set(group.tolist())) == 5 and label[int(group[3])] == "peluche" and label[int(group[4])] is None
+    assert group[5] not in (group[3],)  # without a vector: its own group
+    # deterministic ids: nouns in alphabetical order ("peluche" < "reloj")
+    assert group[3] == 0 and group[0] == 1
+
+
+def test_group_stats_and_catalog_kind():
+    group = np.array([0, 0, 0, 1, 1])
+    idents = [{1}, {1, 2}, {1}, {3}, {4}]
+    st = tc.group_stats(group, idents)
+    # group 0: 3 models; identity 1 sells 3 of them, identity 2 one -> mpi (3 + 1) / 2 = 2
+    assert st[0] == {"models": 3, "identities": 2, "mpi": 2.0, "share2": 0.5, "share3": 0.5}
+    assert st[1]["mpi"] == 1.0 and st[1]["share2"] == 0.0
+    cfg = tc.get_config()
+    assert tc.catalog_kind({"models": 12, "mpi": 1.7}, "reloj", cfg) == tc.KIND_CATALOG
+    assert tc.catalog_kind({"models": 12, "mpi": 1.5}, "reloj", cfg) == tc.KIND_HERO  # one model per supplier
+    assert tc.catalog_kind({"models": 9, "mpi": 4.0}, "reloj", cfg) == tc.KIND_HERO  # few models
+    assert tc.catalog_kind({"models": 50, "mpi": 3.0}, None, cfg) == tc.KIND_HERO  # type not recognised
+
+
 # ── neighbourhood ────────────────────────────────────────────────────────────
 def test_best_per_key_keeps_the_most_similar_listing():
     q = np.array([0, 0, 0, 1])
@@ -195,6 +224,10 @@ def test_command_writes_only_type_columns(type_build):
     assert lamp.type_suppliers == 3 and lamp.type_breakdown["noun"] == "lampara"
     assert w[206].type_version is None  # not in a view
     assert w[204].type_suppliers >= 1  # measured (in a view), even without the value gate
+    # type groups: 201 and 202 (same noun, cosine 1.0) share a group; 204 (wall clock, .50) does not; one model per
+    # supplier and < 10 models: «héroe»
+    assert k.type_group is not None and k.type_group == bd["group"]["id"] and k.type_kind == "hero"
+    assert bd["group"]["models"] >= 2 and bd["group"]["noun"] == "reloj" and w[204].type_group != k.type_group
     # no head noun: the count is measured (cosine ≥ 0.80 only) but the level stays undetermined (H-528)
     assert w[210].type_suppliers == 1 and w[210].type_level is None and w[210].type_breakdown["noun"] is None
     # v1 / explorer columns untouched
