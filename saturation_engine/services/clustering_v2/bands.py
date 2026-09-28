@@ -63,6 +63,12 @@ R_GRAY_PLACEHOLDER = "GRAY_PLACEHOLDER_PHOTO"
 R_GRAY_SAME_PHOTO_PRICE = "GRAY_SAME_PHOTO_PRICE"
 #: bands-v4 (D-380): what VISUAL_TITLE would have accepted (``visual_title_enabled`` False; 43 % precision, H-390)
 R_GRAY_VISUAL_TITLE = "GRAY_VISUAL_TITLE"
+#: D-512 (measured, OFF in every named config): a pair left GRAY_VISUAL whose photos are near-identical (visual >=
+#: ``top_visual_accept.visual_min``) and that is among the first ``max_rank`` visual neighbours of the other listing.
+#: The blind detail of the over-partition sample of cv2.8 found 13 SAME/VARIANT of 17 in that zone (knee braces with 2
+#: or 3 straps, baby gyms, diffuser moulds): too low for an automatic ACCEPT
+#: (docs/evidencia/2026-09-28-sobreparticion.md)
+R_TOP_VISUAL = "TOP_VISUAL"
 SCORER_REASONS = frozenset({R_SCORER_ACCEPT, R_SCORER_REJECT})
 
 SAME_RELATIONS = frozenset({"SAME", "VARIANT"})
@@ -102,6 +108,9 @@ class PairTable:
     # --- bands-v4 context (D-380) ----------------------------------------------------------------------------------
     combo_signal: np.ndarray = None  # bool: a raw title sells a combo / kit / promo (``combo_signal``)
     replica_signal: np.ndarray = None  # bool: a raw title says original / 1.1 / réplica (``replica_signal``)
+    # --- D-512 lab options: ``candidate_pairs.rank_visual`` (best position of one in the other's visual kNN list of
+    # other suppliers, both directions; 0 = not a visual neighbour / unknown) --------------------------------------
+    rank_visual: np.ndarray = None  # int32
 
     def __post_init__(self):
         n = len(self.pid_a)
@@ -123,6 +132,8 @@ class PairTable:
             self.combo_signal = np.zeros(n, dtype=bool)
         if self.replica_signal is None:
             self.replica_signal = np.zeros(n, dtype=bool)
+        if self.rank_visual is None:
+            self.rank_visual = np.zeros(n, dtype=np.int32)
 
     def __len__(self) -> int:
         return len(self.pid_a)
@@ -165,6 +176,7 @@ class PairTable:
                                         for r in rows], dtype=np.int8),
             combo_signal=np.array([bool(r.get("combo_signal", False)) for r in rows], dtype=bool),
             replica_signal=np.array([bool(r.get("replica_signal", False)) for r in rows], dtype=bool),
+            rank_visual=np.array([int(r.get("rank_visual") or 0) for r in rows], dtype=np.int32),
         )
 
     def take(self, idx) -> "PairTable":
@@ -459,12 +471,17 @@ class Decisions:
     #: main feature of the scorer, compares two banners) or a pack-rescued PRICE_GAP (the scorer has no label in that
     #: zone, H-317/H-362); it may still REJECT them
     scorer_no_accept: np.ndarray = None  # bool
+    #: D-512 (off unless a lab config sets ``scorer_region_accept``): per-pair ACCEPT threshold of the scorer (NaN =
+    #: the scorer config's ``accept``). Measured in the sample: 26 SAME/VARIANT of 47 decided pairs, not adopted
+    scorer_accept_at: np.ndarray = None  # float64
     cfg: dict = field(default_factory=dict)
 
     def __post_init__(self):
         n = len(self.band)
         if self.scorer_no_accept is None:
             self.scorer_no_accept = np.zeros(n, dtype=bool)
+        if self.scorer_accept_at is None:
+            self.scorer_accept_at = np.full(n, np.nan)
         for name in ("judge_priority", "judge_relation", "judge_relation_raw", "judge_model", "judge_mode",
                      "judge_cached", "judge_prompt_version", "scorer_version"):
             if getattr(self, name) is None:
@@ -596,12 +613,28 @@ def classify_pairs(pt: PairTable, cfg: Mapping = BANDS_V1,
     assign((g["pending"] | g["te_pending"]) & no_visual & text_ok, GRAY, "GRAY_TEXT_IMAGE_PENDING")
     if not vt_on:
         assign(band_lo & title_ok, GRAY, R_GRAY_VISUAL_TITLE)
+    # 3c) D-512 (off unless a lab config sets ``top_visual_accept``): what is still undecided with near-identical photos
+    #     and a top visual rank is accepted; the guards above keep their pairs GRAY
+    tva = cfg.get("top_visual_accept")
+    if tva:
+        rk = np.asarray(pt.rank_visual)
+        top = (rk >= 1) & (rk <= int(tva.get("max_rank", 3)))
+        assign(top & _ge(v, float(tva.get("visual_min", 0.93))) & ~g["code"] & ~g["marker"], ACCEPT, R_TOP_VISUAL,
+               J_AUTO)
     # 4) reject rules
     assign(has_v & _lt(v, cfg["reject_visual_below"]) & _lt(t, cfg["reject_title_below"]), REJECT, "LOW_SIGNAL")
     nv_gray = (_ge(t, cfg["no_visual_gray_title_min"]) | _ge(jac, cfg.get("no_visual_gray_jaccard_min", 2.0))
                | _ge(pt.title_cos_bge, cfg.get("no_visual_gray_bge_min", 2.0)))
     assign(no_visual & ~nv_gray, REJECT, "NO_VISUAL_LOW_TITLE")
-    # 5) the rest stays GRAY (reason already set)
+    # 5) the rest stays GRAY (reason already set). D-512 (lab option ``scorer_region_accept``): in the GRAY_VISUAL pairs
+    #    with a near-identical photo among the first visual neighbours the scorer accepts from a lower p_same
+    accept_at = np.full(n, np.nan)
+    sra = cfg.get("scorer_region_accept")
+    if sra:
+        rk = np.asarray(pt.rank_visual)
+        region = ((band == GRAY) & (reason == "GRAY_VISUAL") & _ge(v, float(sra.get("visual_min", 0.90)))
+                  & (rk >= 1) & (rk <= int(sra.get("max_rank", 5))))
+        accept_at[region] = float(sra["accept"])
 
     d = Decisions(
         band=band, band_initial=band.copy(), reason=reason, fused=fused, no_visual=no_visual,
@@ -610,6 +643,7 @@ def classify_pairs(pt: PairTable, cfg: Mapping = BANDS_V1,
         scorer_no_accept=((g["marker"] if cfg.get("placeholder_photo_blocks_scorer") else z)
                           | ((reason == R_GRAY_PACK_PRICE) if cfg.get("pack_price_blocks_scorer") else z)
                           | ((reason == R_GRAY_SAME_PHOTO_PRICE) if cfg.get("same_photo_price_blocks_scorer") else z)),
+        scorer_accept_at=accept_at,
     )
     if human_labels:
         _apply_human(d, pt, human_labels, label_sources)
@@ -827,6 +861,11 @@ def apply_scorer(d: Decisions, p_same, cfg: Mapping) -> Counter:
     d.scorer_version[has] = cfg.get("model_version")
     gray = (d.band == GRAY) & ~d.same_supplier
     sb = scorer_band(p, accept_at, reject_below)
+    # D-512 lab option: a lower ACCEPT threshold where classify_pairs set one (never below the REJECT threshold)
+    own = np.asarray(d.scorer_accept_at, dtype=np.float64)
+    region = ~np.isnan(own) & has & (np.nan_to_num(p, nan=-1.0) >= np.fmax(np.nan_to_num(own, nan=2.0), reject_below))
+    region_acc = gray & region & (sb == GRAY)
+    sb[region_acc] = ACCEPT
     blocked = gray & (sb == ACCEPT) & d.scorer_no_accept  # bands-v3: placeholder photo / pack price (D-330, D-331)
     acc = gray & (sb == ACCEPT) & ~d.scorer_no_accept
     rej = gray & (sb == REJECT)
@@ -844,6 +883,8 @@ def apply_scorer(d: Decisions, p_same, cfg: Mapping) -> Counter:
     })
     if d.scorer_no_accept.any():  # bands-v3 only (placeholder_photo_blocks_scorer, pack_price_blocks_scorer)
         out["accept_blocked"] = int(blocked.sum())
+    if (~np.isnan(own)).any():  # only with the lab option scorer_region_accept (D-512)
+        out["accept_region"] = int((region_acc & acc).sum())
     return out
 
 

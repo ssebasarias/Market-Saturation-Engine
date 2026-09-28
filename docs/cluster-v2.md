@@ -358,6 +358,36 @@ regla acepta ni rechaza más que en `bands-v3` (test). Evidencia: [2026-09-26-ba
 - **Fotos marcador por frecuencia** (`services/placeholder_frequency.py`, agente-bandas-2): herramienta de análisis, **no**
   forma parte de `bands-v4` (8/15 aciertos en la cabeza y 1/14 en la cola a ojo, H-401; D-382).
 
+### 10.4 `bands-v5` — propuesta del agente-fusion (D-511): unión de clústeres pequeños con aceptación fuerte
+
+Contra la sobre-partición de `cv2.8` ([2026-09-28-sobreparticion.md](evidencia/2026-09-28-sobreparticion.md)). El enlace
+promedio cuenta como 0 cada arista ausente, así que un listado aceptado (VISUAL_HIGH, PHASH, etiqueta humana…) contra 1–4
+miembros de un clúster de 8 no llega al corte 0.85 (4 × 0.88 / 8 = 0.44): en `cv2.8` 486,248 de los 653,555 pares ACCEPT
+quedaron entre clústeres distintos, incluidas etiquetas `HUMAN_SAME` de la auditoría de recobrado (H-531).
+
+| clave (`BANDS_V5`) | valor | qué hace |
+|---|---|---|
+| `attach_accepted.max_source_size` | `2` | después del enlace promedio y de las variantes del mismo proveedor, un clúster de 1–2 listados… |
+| `attach_accepted.reasons` | VISUAL_HIGH, PHASH, TITLE_EXACT, SCORER_ACCEPT, JUDGE_SAME, HUMAN_SAME | …con aristas ACCEPT de esos motivos hacia un clúster **mayor**… |
+| `attach_accepted.min_member_share` | `0.5` | …y al menos la mitad de sus listados con arista hacia ese clúster, se une a él (`agglomerative.attach_accepted_clusters`) |
+
+- Elige el destino con más aristas, luego el más grande, luego la arista más pesada. Respeta vetos y el tope de 200; no
+  encadena (un clúster que se mueve no recibe y uno que recibe no se mueve). `VISUAL_TITLE` queda fuera (43 %, H-390).
+- Las bandas de los pares no cambian (misma clasificación que `bands-v4pg`, test); solo la partición. El resumen del build
+  trae `clusters.partition.n_attached_accepted`.
+- **Efecto medido sin reconstruir** (`e1_efecto_attach.py` sobre la partición y las decisiones de `cv2.8`): 9,743
+  clústeres se unen (4,615 de 1 listado, 5,128 de 2); 142,465 → 132,722 clústeres PRODUCT; 9,773 clústeres con ≤ 2
+  identidades pasan a ≥ 3. Solo de 1 listado (`max_source_size 1`): 4,974 uniones, 137,491 clústeres.
+- **Precisión medida** (detalle ciego, docs/evidencia/2026-09-28-sobreparticion.md §5): 17 de 21 pares de la zona de
+  unión eran SAME/VARIANT (81 %, IC 60–92 %; 9/10 en los estratos no usados para elegir la regla); a nivel de clúster,
+  arregla 6 de los 57 clústeres partidos de la muestra (10.5 %) y elige bien el destino en 6 de 7.
+- **Opciones de laboratorio medidas y apagadas** (D-512): `top_visual_accept` (GRAY_VISUAL con visual ≥ 0.93 entre los 3
+  primeros vecinos visuales → ACCEPT `TOP_VISUAL`, 13/17; lee `candidate_pairs.rank_visual`, que `data.load_pair_table` carga
+  ahora) y `scorer_region_accept` (umbral de ACCEPT del scorer 0.20 en GRAY_VISUAL con visual ≥ 0.90 y puesto ≤ 5, 26/47).
+  Ninguna configuración con nombre las activa.
+- **Cómo se usa:** `py manage.py build_clusters_v2 --build cv2.9 --bands bands-v5 --scorer-version ps2
+  --supplier-identity sg-v2 --created-before <T> --pairs-build <rv2.x>`.
+
 ## 11. Identidad de proveedor (`--supplier-identity`, `sg-v1`; D-183 (4), D-221)
 
 Detalle en [supplier-identity.md](supplier-identity.md). Con `supplier_groups` construida

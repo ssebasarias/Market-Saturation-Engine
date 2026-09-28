@@ -10,7 +10,8 @@ import numpy as np
 
 from saturation_engine.services.saturation_metrics import competition_tier
 
-from .agglomerative import attach_same_supplier_variants, average_linkage, component_sizes
+from .agglomerative import (attach_accepted_clusters, attach_same_supplier_variants, average_linkage,
+                            component_sizes)
 from .bands import ACCEPT, GRAY, SAME_SUPPLIER, Decisions, PairTable
 from .config import CLUSTER_V1
 from .data import Catalog
@@ -44,6 +45,16 @@ class Partition:
     variant_info: dict = field(default_factory=dict)
     diag: dict = field(default_factory=dict)
     merges: list = field(default_factory=list)
+    #: bands-v5 (D-511): {source label: (target label, strong edges, best weight)} of the accepted attach step
+    attach_info: dict = field(default_factory=dict)
+
+
+def attach_config(cluster_cfg: Mapping, bands_cfg: Mapping | None) -> dict | None:
+    """The ``attach_accepted`` settings of a build (cluster config first, then the bands config; None = off)."""
+    att = cluster_cfg.get("attach_accepted") if cluster_cfg else None
+    if att is None and bands_cfg:
+        att = bands_cfg.get("attach_accepted")
+    return dict(att) if att else None
 
 
 def cluster_products(cat: Catalog, pt: PairTable, d: Decisions, g: Graph | None = None,
@@ -67,6 +78,18 @@ def cluster_products(cat: Catalog, pt: PairTable, d: Decisions, g: Graph | None 
             labels, cat.suppliers, g.na[ss], g.nb[ss], d.fused[ss], min_fused=float(cfg["variant_min_fused"]),
             veto_i=g.na[veto], veto_j=g.nb[veto], max_size=cfg.get("max_size"),
         )
+    attach_info: dict = {}
+    att = attach_config(cfg, d.cfg)
+    if att:
+        # bands-v5 (D-511): a small cluster whose strong ACCEPT edges point to one cluster joins it (the average
+        # linkage leaves it out whenever the target has more members than accepted edges to it)
+        strong = ok & (d.band == ACCEPT) & ~d.same_supplier & np.isin(d.reason.astype(str), list(att["reasons"]))
+        labels, attach_info = attach_accepted_clusters(
+            labels, g.na[strong], g.nb[strong], d.weight[strong],
+            max_source_size=int(att.get("max_source_size", 1)),
+            min_member_share=float(att.get("min_member_share", 0.5)),
+            veto_i=g.na[veto], veto_j=g.nb[veto], max_size=cfg.get("max_size"),
+        )
     acc = ok & (d.band == ACCEPT)
     comp = component_sizes(len(cat), g.na[acc], g.nb[acc])
     diag = {
@@ -78,10 +101,11 @@ def cluster_products(cat: Catalog, pt: PairTable, d: Decisions, g: Graph | None 
         "tightened": res.tightened,
         "n_variant_attached": sum(1 for v in info.values() if v[0] == "attach"),
         "n_variant_grouped": sum(1 for v in info.values() if v[0] == "group"),
+        "n_attached_accepted": len(attach_info),
         "accept_graph_max_component": int(comp.max()) if len(comp) else 0,
         "accept_graph_components_over_alarm": int((comp > cfg.get("component_alarm", 50)).sum()),
     }
-    return Partition(labels=labels, variant_info=info, diag=diag, merges=res.merges)
+    return Partition(labels=labels, variant_info=info, diag=diag, merges=res.merges, attach_info=attach_info)
 
 
 # =============================================================================

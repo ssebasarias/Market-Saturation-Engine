@@ -325,3 +325,87 @@ def attach_same_supplier_variants(
                 labels[node] = base + sl
                 info[node] = ("group", best_f.get(node, 0.0))
     return _relabel(labels), info
+
+
+def attach_accepted_clusters(
+    labels: np.ndarray,
+    ei: np.ndarray,
+    ej: np.ndarray,
+    w: np.ndarray,
+    *,
+    max_source_size: int = 1,
+    min_member_share: float = 0.5,
+    veto_i: np.ndarray | None = None,
+    veto_j: np.ndarray | None = None,
+    max_size: int | None = None,
+) -> tuple[np.ndarray, dict[int, tuple[int, int, float]]]:
+    """Attach a small cluster to the cluster its strong ACCEPT edges point to (D-511, bands-v5).
+
+    Average linkage counts a missing edge as 0, so a listing accepted against one or two members of a cluster of 8
+    never reaches the cut (4 × 0.88 / 8 = 0.44 < 0.85): in ``cv2.8`` 486,248 of the 653,555 ACCEPT pairs joined two
+    different PRODUCT clusters (docs/evidencia/2026-09-28-sobreparticion.md §4). ``ei/ej/w`` are those strong ACCEPT
+    edges (reasons chosen by the caller). A source cluster of at most ``max_source_size`` nodes joins the target with
+    the most edges to it (then the larger target, then the heaviest edge, then the higher label) when at least
+    ``ceil(min_member_share × size)`` of its nodes have an edge to that target, the target is larger than the source,
+    no vetoed pair would end up inside and ``max_size`` holds. Decided on the pre-attach state: a cluster that moves
+    is never a target and a cluster that receives is never moved, so nothing chains. Returns the new labels and
+    ``{source label: (target label, edges, best weight)}`` (labels of the input partition).
+    """
+    labels = np.asarray(labels, dtype=np.int64).copy()
+    ei = np.asarray(ei, dtype=np.int64)
+    ej = np.asarray(ej, dtype=np.int64)
+    w = np.nan_to_num(np.asarray(w, dtype=np.float64), nan=0.0)
+    info: dict[int, tuple[int, int, float]] = {}
+    if len(ei) == 0 or len(labels) == 0:
+        return labels, info
+    counts = np.bincount(labels, minlength=int(labels.max()) + 1)
+    la, lb = labels[ei], labels[ej]
+    cross = la != lb
+    ei, ej, w, la, lb = ei[cross], ej[cross], w[cross], la[cross], lb[cross]
+    # (source label, target label) -> [n edges, best weight, set of source nodes with an edge]
+    links: dict[tuple[int, int], list] = {}
+    for a, b, x, ca, cb in zip(ei.tolist(), ej.tolist(), w.tolist(), la.tolist(), lb.tolist()):
+        for s_node, s, t in ((a, ca, cb), (b, cb, ca)):
+            if counts[s] > max_source_size:
+                continue
+            rec = links.setdefault((s, t), [0, 0.0, set()])
+            rec[0] += 1
+            rec[1] = max(rec[1], x)
+            rec[2].add(s_node)
+    if not links:
+        return labels, info
+    best: dict[int, tuple] = {}
+    for (s, t), (n_e, bw, nodes) in links.items():
+        if counts[t] <= counts[s]:  # a small cluster joins a larger one; two singletons are the linkage's business
+            continue
+        need = int(np.ceil(min_member_share * counts[s] - 1e-9))
+        if len(nodes) < max(1, need):
+            continue
+        key = (n_e, int(counts[t]), bw, -t)
+        if s not in best or key > best[s][0]:
+            best[s] = (key, t)
+    vetoed: set[tuple[int, int]] = set()
+    if veto_i is not None and len(veto_i):
+        vetoed = {(min(a, b), max(a, b)) for a, b in zip(np.asarray(veto_i).tolist(), np.asarray(veto_j).tolist())}
+    members: dict[int, list[int]] = {}
+    for node, c in enumerate(labels.tolist()):
+        members.setdefault(c, []).append(node)
+    moved: set[int] = set()
+    received: set[int] = set()
+    grown = np.zeros(len(counts), dtype=np.int64)
+    for s in sorted(best, key=lambda k: (tuple(-v for v in best[k][0][:3]), best[k][0][3], k)):
+        key, t = best[s]
+        if s in received or t in moved:
+            continue
+        if max_size is not None and counts[t] + grown[t] + counts[s] > max_size:
+            continue
+        if vetoed and any((min(a, b), max(a, b)) in vetoed for a in members[s] for b in members[t]):
+            continue
+        for node in members[s]:
+            labels[node] = t
+        members[t] = members[t] + members[s]
+        grown[t] += counts[s]
+        moved.add(s)
+        received.add(t)
+        info[s] = (t, key[0], float(key[2]))
+    return _relabel(labels), info
