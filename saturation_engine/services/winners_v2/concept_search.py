@@ -955,10 +955,13 @@ DETERMINED_KINDS = ("noun+hook", "noun")
 
 
 def concept_level_for(n: int | None, concept: Concept, cfg: Mapping = CONCEPT_V1) -> str | None:
-    """The stored level: :func:`level_of` when the concept has a product noun (rules or LLM), else None («sin
-    determinar»): a title that is only a name or a brand counts its own listings, which is not evidence of little
-    competition (the same reason as tipo-v1's H-528)."""
-    return level_of(n, cfg) if concept.kind in DETERMINED_KINDS else None
+    """The stored level: :func:`level_of` when the concept has a product noun and a hook (or the noun alone), else
+    None («sin determinar»): a name, a brand or a unique combination counts few listings, which is not evidence of
+    little competition (the same reason as tipo-v1's H-528). A narrow search that still finds more than ``mid_max``
+    identities («nano hidroxiapatita» 8) is a lower bound: that level is kept."""
+    if concept.kind in DETERMINED_KINDS:
+        return level_of(n, cfg)
+    return level_of(n, cfg) if n is not None and n > int(cfg["mid_max"]) else None
 
 
 def _rows(sql: str, params: list | None = None) -> list[tuple]:

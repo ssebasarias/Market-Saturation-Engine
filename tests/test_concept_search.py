@@ -163,6 +163,7 @@ def test_collocation_named_and_name_kinds(idx):
     assert v2.kind == "named" and v2.hook == "vitarox" and cs.count_concept(v2, idx).suppliers == 1
     m = _concept(idx, "MAMMOTH")
     assert m.kind == "name" and cs.concept_level_for(1, m) is None
+    assert cs.concept_level_for(8, m) == "high"  # a narrow search that still finds 8 is a lower bound
     assert cs.concept_level_for(2, c) == "low" and cs.concept_level_for(20, c) == "saturated"
 
 

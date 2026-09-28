@@ -124,13 +124,22 @@ def main() -> None:
     ap.add_argument("--identity-version", default="sg-v2")
     ap.add_argument("--out", default=None)
     ap.add_argument("--rows", action="store_true", help="imprime la tabla por clúster")
+    ap.add_argument("--sample", default="muestra.json", help="muestra de docs/evidencia/busqueda-concepto/")
+    ap.add_argument("--first", default="1,2,3,4", help="partes del primer anotador")
+    ap.add_argument("--second", default="5,6", help="partes del segundo anotador")
     a = ap.parse_args()
-    sample = json.loads((EV / "muestra.json").read_text(encoding="utf-8"))
+    sample = json.loads((EV / a.sample).read_text(encoding="utf-8"))
+    for x in sample:
+        x.setdefault("set", "cabeza")
     first, second = {}, {}
+    p1 = {int(n) for n in a.first.split(",") if n}
+    p2 = {int(n) for n in a.second.split(",") if n}
     for f in sorted(glob.glob(str(EV / "anotaciones" / "conteo-part*.json"))):
         n = int(Path(f).stem.replace("conteo-part", ""))
+        if n not in p1 | p2:
+            continue
         for x in json.loads(Path(f).read_text(encoding="utf-8")):
-            (first if n <= 4 else second)[int(x["cluster_id"])] = x
+            (first if n in p1 else second)[int(x["cluster_id"])] = x
     llm = json.loads(Path(a.llm).read_text(encoding="utf-8")) if a.llm else None
     idx = cs.load_index(a.identity_version)
     taus = [None if t.strip() == "none" else float(t) for t in a.tau_sem.split(",")]
