@@ -326,6 +326,12 @@ class WinnersV2View(APIView):
             except ValueError:
                 errors["type_group"] = "Debe ser un entero (id del grupo de tipo)."
         group_catalog = (params.get("group_catalog") or "").strip().lower() in ("1", "true", "yes")
+        # D-515: the winners page shows «héroe» products; ?exclude_catalog=1 drops the catalogue types (they have their
+        # own page, /api/v2/catalog/). Rows without a type group (not measured, no title vector) stay.
+        exclude_catalog = (params.get("exclude_catalog") or "").strip().lower() in ("1", "true", "yes")
+        if exclude_catalog and type_group is None:
+            qs = qs.filter(Q(type_kind__isnull=True) | ~Q(type_kind="catalog"))
+            value_q &= Q(type_kind__isnull=True) | ~Q(type_kind="catalog")
 
         ordering = (params.get("ordering") or ("score" if m is None else "score_m")).strip()
         key = ordering.lstrip("-")
@@ -369,6 +375,7 @@ class WinnersV2View(APIView):
         if type_version and (m is not None or (params.get("type_counts") or "").strip() in ("1", "true")):
             meta["type_counts"] = type_counts(qs_before_type)
         meta["group_catalog"] = bool(group_catalog and type_group is None)
+        meta["exclude_catalog"] = bool(exclude_catalog and type_group is None)
         meta["type_group"] = type_group
         paginator = V2Pagination(meta=meta)
         page = paginator.paginate_queryset(qs, request, view=self)

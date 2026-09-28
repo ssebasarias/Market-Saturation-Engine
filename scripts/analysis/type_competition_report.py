@@ -1,7 +1,8 @@
 """Informe de ``tipo-v1`` sobre un build ya medido (``score_type_competition``): entregables por nivel de competencia
-del tipo en las vistas 1…4 del explorador (con y sin ganancia mínima) y las listas de la vista «hasta m» en el orden
-de la API (``score_m``), con y sin el filtro «competencia del tipo: baja», y con ``ordering=score_type``. Solo lectura;
-usa las mismas expresiones de orden que ``views/v2/winners.py``.
+del tipo y por clase de grupo («de catálogo» / «héroe», D-473) en las vistas 1…4 del explorador (con y sin ganancia
+mínima), y las listas de la vista «hasta m» tal como las devuelve la API (misma vista, filtros y orden que la UI):
+orden por defecto, «competencia del tipo: baja», ``ordering=score_type`` y **agrupando los tipos de catálogo**
+(``group_catalog=1``). Solo lectura (llama a la vista de la API en proceso, sin servidor).
 
     py scripts/analysis/type_competition_report.py --build cv2.7 --m 2 --min-margin 20000 --top 20 --out informe.md
 """
@@ -13,6 +14,7 @@ import json
 import os
 import sys
 from pathlib import Path
+from types import SimpleNamespace
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 os.environ.setdefault("DJANGO_SETTINGS_MODULE", "config.settings")
@@ -21,13 +23,15 @@ import django  # noqa: E402
 
 django.setup()
 
-from django.db.models import Count, F, Q  # noqa: E402
+from django.db.models import Count, Q  # noqa: E402
+from rest_framework.test import APIRequestFactory, force_authenticate  # noqa: E402
 
 from saturation_engine.models import WinnerV2  # noqa: E402
-from saturation_engine.views.v2.winners import _band_expr, _m_ordering, _type_rank_expr  # noqa: E402
+from saturation_engine.views.v2.winners import WinnersV2View  # noqa: E402
 
 LEVELS = ("low", "mid", "high")
 LABEL = {"low": "baja", "mid": "media", "high": "alta", None: "sin determinar"}
+KIND = {"catalog": "catálogo", "hero": "héroe", None: "—"}
 
 
 def counts(build: str, min_margin: float | None) -> dict:
@@ -38,35 +42,40 @@ def counts(build: str, min_margin: float | None) -> dict:
         if min_margin is not None:
             qs = qs.filter(value_margin_abs__gte=min_margin)
         agg = qs.aggregate(total=Count("id"), none=Count("id", filter=Q(type_level__isnull=True)),
+                           catalog=Count("id", filter=Q(type_kind="catalog")),
+                           hero=Count("id", filter=Q(type_kind="hero")),
+                           catalog_groups=Count("type_group", filter=Q(type_kind="catalog"), distinct=True),
                            **{lv: Count("id", filter=Q(type_level=lv)) for lv in LEVELS})
         out[m] = agg
     return out
 
 
-def top(build: str, m: int, min_margin: float | None, n: int, *, level: str | None = None,
-        ordering: str = "score_m") -> list[WinnerV2]:
-    qs = WinnerV2.objects.select_related("cluster").filter(cluster__build_version=build, sat_view_m__isnull=False,
-                                                           sat_view_m__lte=m, gate_passed=True)
-    if min_margin is not None:
-        qs = qs.filter(value_margin_abs__gte=min_margin)
-    if level:
-        qs = qs.filter(type_level=level)
-    qs = qs.annotate(x_band=_band_expr(f"p_le{m}"), x_type=_type_rank_expr())
-    return list(qs.order_by(*_m_ordering(ordering, m), "id")[:n])
+def api(params: dict) -> dict:
+    user = SimpleNamespace(is_authenticated=True, is_staff=True, is_active=True, pk=0)
+    req = APIRequestFactory().get("/api/v2/winners/", params)
+    force_authenticate(req, user=user)
+    resp = WinnersV2View.as_view()(req)
+    resp.render()
+    return resp.data
 
 
-def row(i: int, w: WinnerV2) -> str:
-    tb = w.type_breakdown or {}
-    noun = tb.get("noun") or "—"
-    ex = "; ".join(f"«{(e.get('title') or '')[:38]}»" for e in (tb.get("examples") or [])[:2])
-    return (f"| {i} | #{w.cluster_id} | {(w.cluster.canonical_title or '')[:48]} | {w.value_sale_price or 0:,.0f} | "
-            f"{w.value_margin_abs or 0:,.0f} | {w.n_suppliers} | {w.type_suppliers if w.type_suppliers is not None else '—'} "
-            f"| {LABEL.get(w.type_level)} | {noun} | {tb.get('noun_suppliers') if tb.get('noun_suppliers') is not None else '—'} "
-            f"| {ex} |")
+def row(i: int, c: dict) -> str:
+    t = c.get("type_competition") or {}
+    g = t.get("group") or {}
+    x = c.get("explorer") or {}
+    ex = "; ".join(f"«{(e.get('title') or '')[:34]}»" for e in (t.get("examples") or [])[:2])
+    grp = "—"
+    if g:
+        grp = f"{KIND.get(g.get('kind'))} «{g.get('noun')}» {g.get('models')} mod. / {g.get('identities')} prov."
+        if g.get("in_list") and g.get("kind") == "catalog":
+            grp += f" · {g['in_list']} en la lista"
+    return (f"| {i} | #{c['cluster_id']} | {(c.get('canonical_title') or '')[:44]} | {x.get('sale_price') or 0:,.0f} | "
+            f"{x.get('margin_abs') or 0:,.0f} | {c['n_suppliers']} | "
+            f"{t.get('suppliers') if t.get('suppliers') is not None else '—'} | {LABEL.get(t.get('level'))} | {grp} | {ex} |")
 
 
-HEAD = ("| # | clúster | título | costo | ganancia | prov. producto | prov. tipo | nivel | sustantivo | prov. sustantivo "
-        "| ejemplos del tipo |\n|---:|---|---|---:|---:|---:|---:|---|---|---:|---|")
+HEAD = ("| # | clúster | título | costo | ganancia | prov. producto | prov. tipo | competencia del tipo | grupo de tipo "
+        "| ejemplos del tipo |\n|---:|---|---|---:|---:|---:|---:|---|---|---|")
 
 
 def main() -> None:
@@ -80,40 +89,48 @@ def main() -> None:
     a = ap.parse_args()
     c_all = counts(a.build, None)
     c_mm = counts(a.build, a.min_margin)
-    lines = [f"# Competencia del tipo en el explorador — `{a.build}`", "",
+    lines = [f"# Competencia del tipo y tipos de catálogo en el explorador — `{a.build}`", "",
              "Generado por `scripts/analysis/type_competition_report.py` (solo lectura). Entregables = en la vista y con "
-             "la compuerta de valor (`gate_passed`).", "",
-             "## Entregables por nivel y vista", "",
-             "| vista | ganancia mínima | entregables | baja | media | alta | sin determinar |",
-             "|---|---|---:|---:|---:|---:|---:|"]
+             "la compuerta de valor (`gate_passed`). Las listas son las respuestas de la API (`/api/v2/winners/`) con "
+             f"`max_suppliers={a.m}&deliverable=1&min_margin={a.min_margin:.0f}` y el parámetro de cada sección.", "",
+             "## Entregables por nivel de competencia del tipo, clase de grupo y vista", "",
+             "| vista | ganancia mínima | entregables | baja | media | alta | sin determinar | de catálogo (grupos) | héroe |",
+             "|---|---|---:|---:|---:|---:|---:|---:|---:|"]
     for label, cc in (("—", c_all), (f"≥ {a.min_margin:,.0f}", c_mm)):
         for m in (1, 2, 3, 4):
             x = cc[m]
             t = x["total"] or 1
             lines.append(f"| {'1' if m == 1 else f'hasta {m}'} | {label} | {x['total']:,} | {x['low']:,} ({x['low'] / t:.0%}) "
-                         f"| {x['mid']:,} ({x['mid'] / t:.0%}) | {x['high']:,} ({x['high'] / t:.0%}) | {x['none']:,} |")
+                         f"| {x['mid']:,} ({x['mid'] / t:.0%}) | {x['high']:,} ({x['high'] / t:.0%}) | {x['none']:,} "
+                         f"| {x['catalog']:,} ({x['catalog'] / t:.0%}; {x['catalog_groups']:,}) | {x['hero']:,} |")
     lines.append("")
-    m = a.m
+    base = {"build": a.build, "max_suppliers": a.m, "deliverable": 1, "min_margin": int(a.min_margin),
+            "page_size": a.top}
     sections = [
-        (f"Los {a.top} primeros de «hasta {m}», ganancia ≥ {a.min_margin:,.0f}, orden por defecto (`score_m`): lo que vio "
-         "el dueño", None, "score_m"),
-        (f"Los {a.top} primeros con **competencia baja del tipo** (misma vista y orden, `type_level=low`)", "low", "score_m"),
-        (f"Los {a.top} primeros con `ordering=score_type` (misma seguridad: menos competencia del tipo primero)", None,
-         "score_type"),
+        ("orden por defecto (`score_m`): lo que vio el dueño", {}),
+        ("**agrupando los tipos de catálogo** (`group_catalog=1`, D-473)", {"group_catalog": 1}),
+        ("**solo productos héroe** (`type_kind=hero`)", {"type_kind": "hero"}),
+        ("**competencia baja del tipo** (`type_level=low`)", {"type_level": "low"}),
+        ("agrupando catálogo y `ordering=score_type` (misma seguridad: menos competencia del tipo primero)",
+         {"group_catalog": 1, "ordering": "score_type"}),
     ]
     dump = {"counts_all": c_all, "counts_min_margin": c_mm, "lists": {}}
-    for title, level, ordering in sections:
-        ws = top(a.build, m, a.min_margin, a.top, level=level, ordering=ordering)
-        lines += [f"## {title}", "", HEAD] + [row(i, w) for i, w in enumerate(ws, 1)] + [""]
-        dump["lists"][f"{ordering}:{level or 'all'}"] = [
-            {"cluster_id": w.cluster_id, "title": w.cluster.canonical_title, "cost": w.value_sale_price,
-             "margin": w.value_margin_abs, "n_suppliers": w.n_suppliers, "type_suppliers": w.type_suppliers,
-             "type_level": w.type_level, "noun": (w.type_breakdown or {}).get("noun"),
-             "noun_suppliers": (w.type_breakdown or {}).get("noun_suppliers")} for w in ws]
+    for title, extra in sections:
+        d = api({**base, **extra})
+        lines += [f"## Los {a.top} primeros de «hasta {a.m}», ganancia ≥ {a.min_margin:,.0f}: {title}", "",
+                  f"Total de la lista: {d['count']:,}" + (f"; conteos del tipo: {d.get('type_counts')}"
+                                                          if d.get("type_counts") else ""), "",
+                  HEAD] + [row(i, c) for i, c in enumerate(d["results"], 1)] + [""]
+        dump["lists"][json.dumps(extra, sort_keys=True)] = {
+            "count": d["count"], "type_counts": d.get("type_counts"),
+            "results": [{"cluster_id": c["cluster_id"], "title": c.get("canonical_title"),
+                         "cost": (c.get("explorer") or {}).get("sale_price"),
+                         "margin": (c.get("explorer") or {}).get("margin_abs"), "n_suppliers": c["n_suppliers"],
+                         "type": c.get("type_competition")} for c in d["results"]]}
     Path(a.out).write_text("\n".join(lines), encoding="utf-8")
     if a.json_out:
         Path(a.json_out).write_text(json.dumps(dump, indent=1, ensure_ascii=False, default=str), encoding="utf-8")
-    print("\n".join(lines))
+    print(f"escrito {a.out}")
 
 
 if __name__ == "__main__":

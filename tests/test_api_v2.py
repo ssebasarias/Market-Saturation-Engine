@@ -523,6 +523,24 @@ class WinnersV2Tests(V2Base):
             {"view": 2, "deliverable": 1}
         for qs in ("max_suppliers=3&type_kind=unique", "max_suppliers=3&type_group=x"):
             assert self.client.get(f"/api/v2/winners/?{qs}").status_code == 400, qs
+        # D-515: the winners page drops the catalogue types (rows without a type group stay)
+        WinnerV2.objects.filter(pk=self.w_f9.pk).update(type_kind=None, type_group=None)
+        d = self.client.get("/api/v2/winners/?max_suppliers=3&exclude_catalog=1").json()
+        assert [c["cluster_id"] for c in d["results"]] == [f9] and d["exclude_catalog"] is True
+        assert d["explorer_counts"]["3"] == {"view": 1, "deliverable": 1}
+        # ... and the catalogue page lists the catalogue types with their models in the views
+        d = self.client.get("/api/v2/catalog/?max_suppliers=3").json()
+        assert d["count"] == 1 and d["type_version"] == "tipo-v1"
+        t = d["results"][0]
+        assert t["type_group"] == 5 and t["noun"] == "fuente" and t["models_in_list"] == 2 and t["deliverable"] == 1
+        assert t["identities"] == 12 and t["price_min"] == 6250 and t["price_max"] == 30000
+        assert t["example_cluster_id"] == f  # best value_score of the group
+        assert self.client.get("/api/v2/catalog/?max_suppliers=3&deliverable=1").json()["results"][0][
+            "models_in_list"] == 1
+        assert self.client.get("/api/v2/catalog/?q=fuente").json()["count"] == 1
+        assert self.client.get("/api/v2/catalog/?q=reloj").json()["count"] == 0
+        for qs in ("max_suppliers=9", "ordering=bogus", "min_margin=x"):
+            assert self.client.get(f"/api/v2/catalog/?{qs}").status_code == 400, qs
 
     def test_invalid_params_are_400(self):
         for qs in ("status=FOO", "tier=HUGE", "min_p=abc", "min_p=1.5", "ordering=bogus"):

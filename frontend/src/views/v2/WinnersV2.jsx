@@ -14,7 +14,7 @@ import { fetchOverviewV2, fetchWinnersV2 } from '../../api.js'
 import ClusterDrawer from './ClusterDrawer.jsx'
 import {
   DEFAULT_MIN_MARGIN, EXPLORER_ORDERINGS, ExplorerCard, ExplorerHelp, MarkupWarning, MIN_MARGIN_OPTIONS, MIN_MARGIN_PCT_OPTIONS, MIN_P_OPTIONS,
-  SEEN_OPTIONS, SupplierChips, TYPE_LEVEL_OPTIONS, typeCountLabel, TYPE_KIND_OPTIONS, kindCountLabel,
+  SEEN_OPTIONS, SupplierChips, TYPE_LEVEL_OPTIONS, typeCountLabel,
 } from './SaturationExplorer.jsx'
 import {
   BASES, BASIS_LABEL, CandidateBadge, DemoBanner, GATE_LABEL, Img, PBar, Pager, STATUSES, STATUS_LABEL, StatusBadge, TIERS,
@@ -113,8 +113,9 @@ export default function WinnersV2() {
   const [scopeAll, setScopeAll] = useState(false)
   const [typeLevel, setTypeLevel] = useState('') // competencia del tipo (D-505): '', 'low', 'low,mid', 'mid', 'high'
   // D-473: one card per catalogue type group (default on), héroe / catálogo filter, and the models of one group
-  const [groupCatalog, setGroupCatalog] = useState(true)
-  const [typeKind, setTypeKind] = useState('')
+  // D-515: the winners are «héroe» products; the catalogue types have their own page (/v2/catalogo). «incluir tipos de
+  // catálogo» shows them here too, one card per type group
+  const [withCatalog, setWithCatalog] = useState(false)
   const [typeGroup, setTypeGroup] = useState(null) // {id, noun, label}
   const [counts, setCounts] = useState(null)
   const dq = useDebounced(q)
@@ -124,8 +125,7 @@ export default function WinnersV2() {
 
   useEffect(() => { fetchOverviewV2().then(setOv).catch(() => setOv(null)) }, [])
   useEffect(() => { setPage(1) }, [dq, status, basis, tier, dominio, ordering, candidate, deliverable, maxSup, xOrdering,
-    onlyValue, minP, minMargin, minMarginPct, dMinPrice, dMaxPrice, seen, scopeAll, typeLevel, groupCatalog, typeKind,
-    typeGroup])
+    onlyValue, minP, minMargin, minMarginPct, dMinPrice, dMaxPrice, seen, scopeAll, typeLevel, withCatalog, typeGroup])
   useEffect(() => {
     // Cancel the previous request: a slower answer (or the 404 of page N with new filters, before the
     // page resets to 1) must not overwrite the newer one (H-195).
@@ -137,8 +137,9 @@ export default function WinnersV2() {
           min_p: minP, min_margin: minMargin, min_margin_pct: minMarginPct,
           min_price: dMinPrice === '' ? undefined : Number(dMinPrice), max_price: dMaxPrice === '' ? undefined : Number(dMaxPrice),
           suppliers: seen, scope: scopeAll ? 'all' : undefined, type_level: typeLevel || undefined,
-          type_kind: typeKind || undefined, type_group: typeGroup ? typeGroup.id : undefined,
-          group_catalog: groupCatalog && !typeGroup ? 1 : undefined, page,
+          type_group: typeGroup ? typeGroup.id : undefined,
+          exclude_catalog: !withCatalog && !typeGroup ? 1 : undefined,
+          group_catalog: withCatalog && !typeGroup ? 1 : undefined, page,
         }
       : { q: dq, status, basis, tier, dominio, ordering, candidate, deliverable, page }
     fetchWinnersV2(params, { signal: ctrl.signal })
@@ -150,7 +151,7 @@ export default function WinnersV2() {
       .finally(() => { if (!ctrl.signal.aborted) setLoading(false) })
     return () => ctrl.abort()
   }, [dq, status, basis, tier, dominio, ordering, candidate, deliverable, page, explorer, maxSup, xOrdering, onlyValue,
-    minP, minMargin, minMarginPct, dMinPrice, dMaxPrice, seen, scopeAll, typeLevel, groupCatalog, typeKind, typeGroup])
+    minP, minMargin, minMarginPct, dMinPrice, dMaxPrice, seen, scopeAll, typeLevel, withCatalog, typeGroup])
 
   // Chip counts (meta.explorer_counts) with the explorer's value filters, in both modes: one small request
   useEffect(() => {
@@ -159,11 +160,12 @@ export default function WinnersV2() {
       max_suppliers: maxSup || 1, page_size: 1, min_margin: minMargin, min_margin_pct: minMarginPct,
       min_price: dMinPrice === '' ? undefined : Number(dMinPrice), max_price: dMaxPrice === '' ? undefined : Number(dMaxPrice),
       dominio: explorer ? dominio : undefined, type_level: explorer && typeLevel ? typeLevel : undefined,
+      exclude_catalog: explorer && !withCatalog ? 1 : undefined,
     }, { signal: ctrl.signal })
       .then((d) => { if (!ctrl.signal.aborted) setCounts(d.explorer_counts || null) })
       .catch(() => {})
     return () => ctrl.abort()
-  }, [maxSup, explorer, minMargin, minMarginPct, dMinPrice, dMaxPrice, dominio, typeLevel])
+  }, [maxSup, explorer, minMargin, minMarginPct, dMinPrice, dMaxPrice, dominio, typeLevel, withCatalog])
 
   const byStatus = (candidate ? ov?.winners?.candidates_by_status : ov?.winners?.by_status) || {}
   const noun = explorer ? ['producto', 'productos'] : candidate ? ['ganador', 'ganadores'] : ['clúster', 'clústeres']
@@ -227,15 +229,10 @@ export default function WinnersV2() {
             title="Filtra por el número de proveedores que vimos vendiéndolo">
             {SEEN_OPTIONS.filter(([v]) => v === '' || Number(v) <= Number(maxSup)).map(([v, l]) => <option key={v} value={v}>{l}</option>)}
           </select>
-          {(data?.type_version || typeKind) && (
-            <select value={typeKind} onChange={(e) => setTypeKind(e.target.value)} aria-label="Tipo de producto"
-              title="Productos héroe (una función distintiva que se vende sola) o de tipos de catálogo (muchos modelos intercambiables: relojes, camisetas, bolsos…)">
-              {TYPE_KIND_OPTIONS.map(([v, l]) => <option key={v} value={v}>Tipos: {l}{kindCountLabel(v, data?.type_counts)}</option>)}
-            </select>
-          )}
           {data?.type_version && (
-            <label className="v2-check" title="Cada tipo de catálogo (relojes, camisetas, bolsos…) ocupa una sola tarjeta con cuántos modelos y proveedores tiene">
-              <input type="checkbox" checked={groupCatalog} onChange={(e) => setGroupCatalog(e.target.checked)} />agrupar tipos de catálogo</label>
+            <label className="v2-check" title="Por defecto la lista solo tiene productos héroe; los tipos de catálogo (relojes, camisetas, bolsos… muchos modelos intercambiables) están en «Catálogo por tipo». Marcado: también aparecen aquí, una tarjeta por tipo">
+              <input type="checkbox" checked={withCatalog} onChange={(e) => setWithCatalog(e.target.checked)} />incluir tipos de catálogo
+              {!withCatalog && data?.type_counts?.kind_catalog > 0 && <span className="v2-muted"> ({fmtN(data.type_counts.kind_catalog)} fuera)</span>}</label>
           )}
           {(data?.type_version || typeLevel) && (
             <select value={typeLevel} onChange={(e) => setTypeLevel(e.target.value)} aria-label="Competencia del tipo"

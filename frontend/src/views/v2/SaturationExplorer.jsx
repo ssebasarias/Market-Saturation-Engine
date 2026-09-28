@@ -28,14 +28,6 @@ export const SEEN_OPTIONS = [['', 'Proveedores vistos: cualquiera'], ['1', 'Vist
 export const TYPE_LEVEL_LABEL = { low: 'baja', mid: 'media', high: 'alta' }
 export const TYPE_LEVEL_OPTIONS = [['', 'cualquiera'], ['low', 'baja (≤ 10)'], ['low,mid', 'baja o media (≤ 40)'], ['mid', 'media (11–40)'], ['high', 'alta (> 40)']]
 
-// D-473: type groups «de catálogo» (many interchangeable models: watches, t-shirts, bags…) vs «héroe» (a distinctive product)
-export const TYPE_KIND_OPTIONS = [['', 'todos'], ['hero', 'solo productos héroe'], ['catalog', 'solo de catálogo']]
-
-export function kindCountLabel(value, counts) {
-  if (!counts || value === '') return ''
-  return ` (${fmtN(counts[`kind_${value}`] || 0)})`
-}
-
 // Strip of a catalogue group on its representative card: «Tipo de catálogo «reloj»: 89 modelos de 23 proveedores · ver los 17»
 export function CatalogStrip({ g, onOpenGroup }) {
   if (!g || g.kind !== 'catalog') return null
@@ -136,10 +128,10 @@ export function ExplorerHelp({ m }) {
         <li><b>Puntaje ★</b> (ej. 5,43): el entero es la seguridad (5 = la más alta), el primer decimal el margen
           (0–5; cada punto duplica la ganancia: $5.000, $10.000 … $80.000) y el segundo las señales de producto
           establecido (variantes, proveedor verificado, ≥ 3 fotos, stock ≥ 100).</li>
-        <li><b>Tipos de catálogo</b>: relojes, camisetas, perfumes, bolsos, gorras… son muchos modelos intercambiables
-          (como camisetas verdes, rojas y azules). Con «agrupar tipos de catálogo» cada uno de esos tipos ocupa una sola
-          tarjeta (su mejor modelo) con cuántos modelos y proveedores tiene; «ver los N» abre todos. Los <b>productos
-          héroe</b> (una función distintiva que se vende sola) siguen como tarjetas individuales.</li>
+        <li><b>Productos héroe y tipos de catálogo</b>: esta lista tiene productos <b>héroe</b> (una función distintiva
+          que se vende sola). Relojes, camisetas, perfumes, bolsos, gorras… son tipos <b>de catálogo</b>: muchos modelos
+          intercambiables (como camisetas verdes, rojas y azules); están en la página «Catálogo por tipo». Con «incluir
+          tipos de catálogo» también aparecen aquí, una tarjeta por tipo («ver los N» abre sus modelos).</li>
         <li><b>Competencia del tipo</b>: cuántos proveedores venden productos del <i>mismo tipo</i> con un título
           parecido (p. ej. otros relojes de dama), aunque no sean el mismo modelo. El cliente compara con todos ellos:
           baja ≤ 10 proveedores, media 11–40, alta &gt; 40. «Orden: puntaje, menos competencia del tipo primero» pone,
