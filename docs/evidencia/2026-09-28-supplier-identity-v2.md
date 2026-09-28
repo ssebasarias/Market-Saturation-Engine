@@ -1,12 +1,12 @@
-# Identidad de proveedor `sg-v2`: cuentas del mismo negocio por catálogo compartido (H-450…H-458, D-430…D-433)
+# Identidad de proveedor `sg-v2`: cuentas del mismo negocio por catálogo compartido (H-450…H-457, D-430…D-433)
 
 - **Actor:** agente-proveedores-2 (sesión autónoma de la noche del 27 al 28 de septiembre de 2026).
 - **Rama:** `feat/supplier-identity-v2` (worktree `mse-wt-proveedores2`, desde `desarrollo@2093378`). Código en
   `12b55a0`; este documento, las etiquetas y el guion de validación en los commits siguientes de la rama.
 - **BD:** `mse_dev` (puerto 5434), **solo lectura**: `build_supplier_groups --dry-run`, el guion de validación y SQL con
   `sql_ro.py`. `supplier_groups` no se tocó (sigue con las filas de `sg-v1`; ver D-433).
-- **Horas:** 22:34–23:30 (UTC−5). Las cifras de cuentas cambian un poco entre corridas porque el loader sigue creando
-  cuentas (7,702 → 7,731 entre las 22:46 y las 23:08).
+- **Horas:** 22:34–23:25 (UTC−5). Las cifras de cuentas cambian un poco entre corridas porque el loader sigue creando
+  cuentas (7,702 → 7,736 entre las 22:46 y las 23:16); cada informe dice con cuántas se hizo.
 - Datos y salidas: [`supplier-identity-v2/`](supplier-identity-v2/).
 
 ## 1. Por qué
@@ -55,7 +55,7 @@ señal de operación común, no de catálogo común.
   catálogo (§3).
 - **Menciones** (evidencia de validación, no regla): la descripción de 796149 dice «¡somos mejoronline!» (37945
   MejorOnline); la de 147195 lleva el banner «derocha store» (45331); 354615 sube «calostro amarantta.jpg» y la persona
-  de 464743 es «amarantta natu…». hay 31 menciones del teléfono de otra cuenta en descripciones o títulos (28 parejas de
+  de 464743 es «amarantta natu…». Hay 31 menciones del teléfono de otra cuenta en descripciones o títulos (28 parejas de
   cuentas; 18 ya unidas en `sg-v1`) ([`menciones-telefono.sql`](supplier-identity-v2/menciones-telefono.sql) →
   [`.txt`](supplier-identity-v2/menciones-telefono.txt)). Un revendedor puede copiar la descripción de su mayorista,
   así que no se usa como regla.
@@ -95,7 +95,7 @@ nada.
 | `pos_indep` | 32 | halladas con evidencia que no sale del catálogo: mención del nombre o el teléfono de la otra cuenta (8), mismas ciudades poco comunes (2), mismo nombre (22) |
 | `nuevo_v2` | 49 | los demás enlaces nuevos de `sg-v2` (todos revisados) |
 | `k2` | 13 | los que solo entrarían con 2 co-subidas |
-| `dificil` | 20 | las parejas con más listados idénticos sin co-subidas (≥ 3) que `sg-v1` no une |
+| `dificil` | 20 | 18 de las 25 parejas con más listados idénticos y < 3 co-subidas que `sg-v1` no une (las otras 7 ya están en otros conjuntos) + 2 con una mención dudosa |
 | `neg_azar` | 60 | al azar (semilla 20260928) entre las 6,941 parejas que comparten un pHash con otro precio o título |
 
 **Criterio de la revisión.** SAME con evidencia fuera del catálogo (lote, mención, nombre, ciudades), o por catálogo
@@ -201,7 +201,8 @@ y con `sg-v2` (mismas cuentas, mismos listados). Fuente: §9 de `build-sg-v2-dry
   (D-431).
 - `scripts/analysis/supplier_identity_v2_eval.py`: la validación de §4–§6.
 - Tests: `tests/test_supplier_identity_v2.py` (puras) y dos tests de BD nuevos en `tests/test_supplier_groups_db.py`
-  (lectura del catálogo con productos, galerías y pHash de prueba; la guarda de versión). Cifras en §9.
+  (lectura del catálogo con productos, galerías y pHash de prueba; la guarda de versión). Resultado: los 7 archivos
+  de tests que tocan la identidad, **124 passed**; la suite completa del worktree, **1,214 passed** en 78 s (§9).
 
 ## 8. Qué no se hizo y por qué
 
@@ -229,8 +230,10 @@ py .claude/skills/mse-contexto/scripts/sql_ro.py -f docs/evidencia/supplier-iden
 py .claude/skills/mse-contexto/scripts/sql_ro.py -f docs/evidencia/supplier-identity-v2/bodegas.sql
 py .claude/skills/mse-contexto/scripts/sql_ro.py -f docs/evidencia/supplier-identity-v2/formato-nombres-archivo.sql
 py .claude/skills/mse-contexto/scripts/sql_ro.py -f docs/evidencia/supplier-identity-v2/candidatos-k1-cv2.7.sql
-py -m pytest -q tests/test_supplier_identity_v2.py tests/test_supplier_groups_db.py tests/test_supplier_identity.py \
-    tests/test_supplier_identity_counts.py tests/test_supplier_identity_report_sample.py
+py -m pytest -q tests/test_build_scorer.py tests/test_supplier_groups_db.py tests/test_supplier_identity.py \
+    tests/test_supplier_identity_counts.py tests/test_supplier_identity_report_sample.py \
+    tests/test_supplier_identity_v2.py tests/test_verif_queue.py                    # 124 passed (23:17)
+py -m pytest -q -x                                                                  # 1,214 passed, 78 s (23:18–23:20)
 ```
 
 Para generar `sg-v2` en `mse_dev` cuando se adopte (antes de construir un build con ella; reemplaza `sg-v1`):
@@ -246,4 +249,6 @@ py manage.py build_clusters_v2 ... --supplier-identity sg-v2
 - 2026-09-27 22:34 — worktree `mse-wt-proveedores2` (`feat/supplier-identity-v2`).
 - 2026-09-27 23:01 — dry-run de `sg-v2` sobre `mse_dev` con `--compare-version sg-v1 --impact-build cv2.7`.
 - 2026-09-27 23:08 — validación sobre 188 parejas etiquetadas a mano.
-- 2026-09-27 23:3x — documentación, bitácora y commits (hora exacta en la cronología).
+- 2026-09-27 23:16 — segunda corrida del dry-run (informe con §6b; las cifras de este documento).
+- 2026-09-27 23:17 — documentación, bitácora y commits.
+- 2026-09-27 23:20 — tests: 124 passed en identidad, 1,214 passed en la suite; fusión de prueba sin conflictos.
