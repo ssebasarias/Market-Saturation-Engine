@@ -278,3 +278,4 @@
   .v2-search input { width: 150px; }
 }
 .chip.sx-markup { color: var(--amber); border-color: rgba(245, 158, 11, .5); background: rgba(245, 158, 11, .08); }
+.sx-dp { display: flex; flex-wrap: wrap; gap: 6px; margin: -4px 0 14px; }
