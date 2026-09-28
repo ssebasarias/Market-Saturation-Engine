@@ -216,7 +216,7 @@ algún entregable «hasta 2» con ganancia ≥ 20,000 ([hoja](competencia-tipo/g
 
 - **Acuerdo 25/30.** Con los ejemplos del dueño: sus «típicos» Kairos, Reward, K5 + linterna, combo reloj + perfume,
   bolso niños, bolso dama y sábana bambú salen **de catálogo** (7/7); de sus héroe (H-535) Chao Canas, cojín de coxis,
-  medias térmicas, DS Labs Splash Density, Crevip Relieve Sciatica, shampoo en barra con aceite de romero, camilla de
+  pasta dental de nanohidroxiapatita (Ceelike y otras), medias térmicas, DS Labs Splash Density, Crevip Relieve Sciatica, shampoo en barra con aceite de romero, camilla de
   masaje (y los virales brasier e irrigador oral) salen **héroe**; la **depiladora doble cabezal** sale de catálogo (su
   grupo: 130 modelos, 150 proveedores, mpi 1.68) ✗. Total 42/48 con el mínimo de 6 proveedores (40/48 sin él).
 - En `cv2.7`, con la regla final (abajo): 798 grupos de catálogo con 46,430 de los 116,297 modelos (40%).
@@ -361,6 +361,9 @@ Lectura: los relojes (Kairos, Reward, K5, combos reloj + perfume, Joefox), bolso
 7. Se mide sobre el universo del build (listados vendibles de sus clústeres); lo cargado después del corte no cuenta.
 
 ## 10. Cómo reproducir
+
+Al fusionar con `desarrollo` (que ya trae `0026_product_categories`): `py manage.py makemigrations saturation_engine
+--merge` antes de `migrate`; las dos 0026 ya están aplicadas en `mse_dev`.
 
 ```bash
 # en el worktree (código) contra mse_dev; memoria comprometida < 50 GB
