@@ -31,6 +31,10 @@ body {
 
 a { color: inherit; text-decoration: none; }
 
+/* Belt-and-suspenders for mobile: nothing should force the whole page wider than the viewport
+   (the real cause, the nav bar, is contained on its own below — H-510, agente-ux). */
+html, body { overflow-x: hidden; }
+
 /* ---------- App shell ---------- */
 .app { min-height: 100vh; }
 
