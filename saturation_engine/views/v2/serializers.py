@@ -38,6 +38,34 @@ class MemberSerializer(ProductBriefSerializer):
 
 
 # ── winners / clusters ────────────────────────────────────────────────────────
+class ExplorerSerializer(serializers.Serializer):
+    """Saturation explorer ``sat-v1`` of a winner (D-420): see ``builders.winner_explorer``."""
+
+    version = serializers.CharField()
+    p_le = serializers.DictField(child=serializers.FloatField(allow_null=True))  # {"1": P(S≤1), … "4": P(S≤4)}
+    s_ci90 = serializers.ListField(child=serializers.IntegerField(), allow_null=True)  # [lo, hi] of S, 90 %
+    p_source = serializers.CharField(allow_null=True)  # posterior / breakdown / reloaded / upper_bound
+    view_m = serializers.IntegerField(allow_null=True)  # smallest m whose view contains it
+    not_eligible = serializers.DictField(child=serializers.CharField())
+    gate_passed = serializers.BooleanField(allow_null=True)
+    gate_failed = serializers.ListField(child=serializers.CharField())
+    sale_price = serializers.FloatField(allow_null=True)
+    suggested_price = serializers.FloatField(allow_null=True)
+    margin_abs = serializers.FloatField(allow_null=True)
+    margin_rel = serializers.FloatField(allow_null=True)
+    margin_bounded = serializers.FloatField(allow_null=True)
+    markup = serializers.FloatField(allow_null=True)
+    markup_warning = serializers.BooleanField(allow_null=True)  # D-395: suggested > 5 × supplier price
+    stock = serializers.FloatField(allow_null=True)
+    established = serializers.IntegerField(allow_null=True)
+    signals = serializers.DictField(child=serializers.BooleanField(), allow_null=True)
+    value_score = serializers.FloatField(allow_null=True)
+    score_m = serializers.FloatField(allow_null=True)
+    demand_users = serializers.IntegerField(allow_null=True)
+    demand_units = serializers.FloatField(allow_null=True)
+    image = serializers.CharField(allow_null=True)
+
+
 class WinnerMiniSerializer(serializers.Serializer):
     winner_id = serializers.IntegerField()
     verification_status = serializers.CharField()
@@ -60,6 +88,7 @@ class WinnerDetailSerializer(WinnerMiniSerializer):
     breakdown = serializers.DictField()
     # ranking-v2: {version, is_deliverable, winner_score_v2, rank_v2, breakdown (gate + order)}; None if not ranked
     ranking = serializers.DictField(allow_null=True, required=False)
+    explorer = ExplorerSerializer(allow_null=True, required=False)
     verification_log = serializers.ListField(child=serializers.JSONField())
     build_version = serializers.CharField()
 
@@ -124,6 +153,10 @@ class WinnerCardSerializer(serializers.Serializer):
     family_id = serializers.IntegerField(allow_null=True)
     family_title = serializers.CharField(allow_null=True, allow_blank=True)
     build_version = serializers.CharField()
+    # saturation explorer sat-v1 (D-420); None when the build was not scored with it
+    explorer = ExplorerSerializer(allow_null=True, required=False)
+    # D-395: «sugerido > 5 × el costo: verifique el precio de mercado» (None = no gate values for this row)
+    markup_warning = serializers.BooleanField(allow_null=True, required=False)
 
 
 # ── evidence ──────────────────────────────────────────────────────────────────

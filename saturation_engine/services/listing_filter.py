@@ -16,11 +16,17 @@ placeholder. Keywords must lead the title (``^envio…``), so "7 BOXERS + ENVIO"
 Kinds
 -----
 PRODUCT                 sellable item (default)
-SHIPPING_FEE            envío / flete / guía / orden prioritaria
+SHIPPING_FEE            envío / flete / guía / orden prioritaria / despacho express|asegurado
 SERVICE_OR_ADJUSTMENT   garantía, diferencia de precio, ajuste, pago, recaudo,
-                        muestra gratis, servicio, obsequio at a symbolic price
+                        muestra gratis, servicio, obsequio at a symbolic price,
+                        and a bare "pedido" (order) placeholder title
 TEST_OR_PLACEHOLDER     prueba / test / sin nombre / "varios", and generic or
                         store-name titles priced <= 100 COP
+DIGITAL                 ebook / libro digital|electrónico / curso online|virtual /
+                        audiolibro / infoproducto (H-415, H-46x): not excluded for
+                        being a "non-product" but because it competes on a different
+                        axis (infinite stock, no physical supply chain) than the
+                        physical-goods saturation this pipeline measures.
 """
 
 from __future__ import annotations
@@ -43,6 +49,7 @@ class ListingKind(str, Enum):
     SHIPPING_FEE = "SHIPPING_FEE"
     SERVICE_OR_ADJUSTMENT = "SERVICE_OR_ADJUSTMENT"
     TEST_OR_PLACEHOLDER = "TEST_OR_PLACEHOLDER"
+    DIGITAL = "DIGITAL"
 
     def __str__(self) -> str:  # so f"{kind}" == "PRODUCT"
         return self.value
@@ -67,6 +74,14 @@ _SHIPPING_RULES: list[tuple[str, re.Pattern]] = [
         ),
     ),
     ("priority_order", re.compile(_LEAD + r"(?:orden|pedido|despacho)\s+prioritari[oa]\b")),
+    (
+        # "DESPACHO EXPRESS & PRIORITARIO" (156592), "DESPACHO ASEGURADO" (577848),
+        # "Despacho Express" (188091, 359407, 2077132): a paid dispatch/shipping fee,
+        # not "Despacho Gafas" (989878, a real product) because that title doesn't
+        # continue with any of these three words (H-415).
+        "dispatch_service_combo",
+        re.compile(_LEAD + r"despacho(?:\s+(?:y\s+)?(?:express|prioritari[oa]|asegurado))+\b"),
+    ),
     ("shipping_guide", re.compile(_LEAD + r"guias?\s+(?:de\s+)?(?:envio|transporte|despacho)\b")),
     (
         "transport_fee",
@@ -94,8 +109,24 @@ _SERVICE_RULES: list[tuple[str, re.Pattern]] = [
     ),
     ("free_sample", re.compile(_LEAD + r"muestras?\s+(?:gratis|gratuitas?|sin\s+costo)\b")),
     ("service", re.compile(_LEAD + r"(?:servicios?\s+(?:de|tecnico|adicional|express)\b|servicios?$)")),
+    (
+        # A bare "PEDIDO" (order) title, optionally with a number ("PEDIDO #123" ->
+        # normalize_title turns "#" into a space): 1909466 is the only one in
+        # mse_dev (H-415). Anchored both ends so it never eats "Ajuste de pedido"
+        # (already a price_adjustment) or a real product that merely mentions it.
+        "order_placeholder",
+        re.compile(r"^(?:x\s+|\+\s*)?pedidos?(?:\s+\d+)?$"),
+    ),
 ]
 _GIFT_RE = re.compile(_LEAD + r"(?:obsequios?|regalos?|bono)\b")
+
+_DIGITAL_RULES: list[tuple[str, re.Pattern]] = [
+    ("ebook", re.compile(_LEAD + r"e-?book\b")),
+    ("digital_book", re.compile(_LEAD + r"libro\s+(?:digital|electronico)\b")),
+    ("online_course", re.compile(_LEAD + r"curso\s+(?:online|virtual|digital|en\s+linea)\b")),
+    ("audiobook", re.compile(_LEAD + r"audio\s?libro\b")),
+    ("infoproduct", re.compile(_LEAD + r"infoproducto\b")),
+]
 
 _TEST_RE = re.compile(
     r"^(?:producto\s+(?:de\s+)?)?(?:prueba|pruebas|test|testing|demo|ejemplo)(?:\s+\d+)?$"
@@ -175,6 +206,11 @@ def classify_listing(
         return ListingClassification(
             ListingKind.SERVICE_OR_ADJUSTMENT, _reason(f"gift_symbolic_price<={LOW_PRICE_COP}", m)
         )
+
+    for code, rx in _DIGITAL_RULES:
+        m = rx.search(t)
+        if m:
+            return ListingClassification(ListingKind.DIGITAL, _reason(code, m))
 
     for code, rx in (("test_listing", _TEST_RE), ("untitled", _UNTITLED_RE), ("generic_title", _GENERIC_ANY_PRICE_RE)):
         m = rx.search(t)

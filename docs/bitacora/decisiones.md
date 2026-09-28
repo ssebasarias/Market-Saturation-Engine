@@ -1811,3 +1811,151 @@ Formato: **ID · Fecha · Título** → Contexto / Opciones / Decisión / Eviden
 - **Contexto:** D-362 (3) pide repuntuar el build tras importar un lote `verif`; H-412 (solo 4 VARIANT que tocan 3 candidatos); RAM (el vectorizador ocupa ≈ 9–10 GB y `score_winners_v2` es un paso pesado).
 - **Decisión:** no se repuntúa `cv2.7` esta noche; `b08` (y todo lo que se importe antes) se aplica en `cv2.8`. Motivo: el efecto esperado es de ≤ 3 candidatos y el paso compite por la RAM con el vectorizador y los agentes.
 - **Estado:** vigente. Actor: orquestador-noche-27.
+
+<!-- agente-investigacion-3: D-400 … D-409 (rama docs/research-06; todas propuestas). Evidencia: docs/research/06-inventario-privado-baratijas-nombres-2026-09-28.md -->
+
+## D-400 · 2026-09-27 · (propuesta) Mostrar el inventario privado en la ficha de producto de la UI, sin excluir ni repuntuar
+- **Contexto:** H-420…H-422, H-414, H-415; H-281/H-346 (clústeres con inventario privado tienen más identidades: 12.0 % con ≥3 frente a 5.2 %, y son candidatos/entregables con menor frecuencia); H-421 (ninguna fuente pública de Dropi confirma una restricción de venta).
+- **Decisión propuesta:** añadir a la tarjeta/detalle de `/v2/ganadores` el mismo bloque que ya existe en la exportación del tester (`inventario_privado`: entradas, usuarios, unidades), con una nota de que no cambia el conteo de proveedores de MSE y de que su significado exacto no está confirmado por Dropi. No excluir del listado (606 de 22,710 entregables de `cv2.5` ya lo tienen, 3 en el top-100, H-346). Rama sugerida `exp/ui-private-inventory-flag` (o dentro de `feat/saturacion-n`, del agente-ui-filtros). Métrica de éxito: el bloque aparece sin cambiar `is_deliverable`/`rank_v2` de ningún clúster.
+- **Estado:** propuesta.
+
+## D-401 · 2026-09-27 · (propuesta) Sonda dirigida con el MCP sobre 5-10 productos con inventario privado, para confirmar en la propia interfaz de Dropi qué distingue al producto
+- **Contexto:** H-421 (sin confirmación pública); a las 22:34 del 27 el clasificador denegó explorar credenciales para el login del MCP («Credential Exploration»): las sondas quedan pendientes de que el dueño autorice el login del día (D-003, D-008).
+- **Decisión propuesta:** cuando el dueño autorice el login del día, revisar en el catálogo general de Dropi 5-10 productos de `e7-inventario-privado-cv2.5.md` (p. ej. clústeres con 9-21 usuarios de inventario privado) para ver si el listado muestra alguna marca o aviso visible y si el buscador general los devuelve igual que cualquier otro producto. Captura de pantalla obligatoria (memoria de sesión). Costo: ~15 min de un agente, sin GPU.
+- **Estado:** propuesta; bloqueada hasta autorización del dueño.
+
+## D-402 · 2026-09-27 · (propuesta) Señal «código de proveedor compartido» en el pipeline de pares
+- **Contexto:** H-426, H-427 (2 pares SAME sin ninguna palabra en común salvo un código alfanumérico corto tipo SKU, p. ej. «a9», «k9»).
+- **Decisión propuesta:** extraer con una expresión regular (letra(s) + 1-4 dígitos, 2-6 caracteres) los tokens de cada título; si dos listados de distinto proveedor comparten un código así y ninguna otra regla los junta hoy, marcarlos con una bandera de alta prioridad para el juez (no auto-aceptar: 2 casos no bastan para fijar precisión). Medir primero la precisión de la regla sobre las 377 etiquetas CLAUDE existentes antes de tocar producción. Rama `exp/shared-code-band`; build `-lab`; sin GPU, minutos de CPU. Es la recomendación de mayor impacto esperado sobre H-018 de este documento (§3.4).
+- **Estado:** propuesta.
+
+## D-403 · 2026-09-27 · (propuesta) Diccionario corto de sinónimos para sondas del buscador de Dropi y, si mide bien, para normalizar `title_clean` antes del embedding
+- **Contexto:** H-426 (6 patrones, incluida la tabla de sinónimos regionales, español/inglés y marca/genérico).
+- **Decisión propuesta:** (1) usar la tabla de sinónimos del documento 06 §3.2 en las próximas sondas manuales del buscador de Dropi vía MCP (D-401); (2) en un build `-lab`, probar normalizar `title_clean` con el diccionario antes de `embed_titles` (bge-m3) sobre una muestra de los 38 pares de H-426 y medir si sube el coseno de título por encima de 0.65 (el umbral de `title_knn_bge`, D-103) para los que hoy quedan fuera del carril. Rama `exp/title-synonyms`. Costo: lote pequeño (≤ 500 títulos), minutos de Ollama compartido.
+- **Estado:** propuesta.
+
+## D-404 · 2026-09-27 · (propuesta) Sustituir el margen puramente relativo por un piso de margen absoluto, probando primero sin el piso de precio
+- **Contexto:** H-422/H-423 (43.6 % de los entregables con menos de 30,000 COP de margen absoluto), H-424 (economía externa: 30,500-65,800 COP de costos estimados por pedido entregado), H-425 (el margen relativo ya hace el trabajo fino), H-429 (simulación de 6 compuertas), H-415 (evidencia del orquestador con 792 clústeres de rotación alta).
+- **Decisión propuesta:** probar en un build de laboratorio la **propuesta E** de H-429 (`margin_abs ≥ 20,000 COP` y `margin_rel ≥ 0.20`, **sin** `sale_price_min_cop`), porque es la única que rescata casos reales como el producto 136588 (43,900 COP de margen absoluto, precio 6,000, 1,534 unidades rotadas) sin dejar pasar al 2011689 (margen absoluto 5,699 COP). Antes de llevarla a producción: revisar a mano los 57 candidatos con precio < 5,000 COP que pasarían (riesgo de pseudoproductos, H-415, H-422). Si esa revisión encuentra demasiado ruido, usar la propuesta D (precio ≥15,000, margen absoluto ≥20,000, margen relativo ≥0.15 → 19,602 entregables) como alternativa más conservadora. Rama `exp/value-gate-abs-margin`; aplicar con `score_winners_v2 --ranking-only` sobre `cv2.7`/`cv2.8`, sin GPU, minutos.
+- **Estado:** propuesta.
+
+## D-405 · 2026-09-27 · (propuesta) Validar cualquier compuerta de valor nueva contra la rotación de inventario privado (H-414) como señal de demanda independiente
+- **Contexto:** H-414 (rotación = separado − stock, señal de demanda no confirmada con Dropi), H-415 (792 clústeres de 1 proveedor con rotación ≥ 50 unidades; solo 117 entregables hoy), H-422.
+- **Decisión propuesta:** para cada propuesta de compuerta (B-F de H-429 y cualquier variante nueva), medir cuántos de los ≈792 clústeres de alta rotación de H-415 quedarían entregables: una buena compuerta debería dejar pasar a la mayoría de los que además tengan margen absoluto sano, y no debería rescatarlos solo por tener precio bajo. No implementar ningún cambio de compuerta sin esta medición.
+- **Estado:** propuesta.
+
+## D-406 · 2026-09-27 · (propuesta) Medir en todo el catálogo cuántos productos tienen un título no informativo tipo «en modificación»
+- **Contexto:** H-428 (2 casos en una muestra de 377 pares etiquetados: «en modificacion» y una frase publicitaria en vez de nombre).
+- **Decisión propuesta:** `SELECT count(*) FROM products WHERE lower(trim(title)) IN (...)` u otro patrón conocido, de solo lectura, para dimensionar el problema antes de proponer una regla de higiene (excluir de candidatos o de la compuerta de valor). Costo: minutos, sin GPU.
+- **Estado:** propuesta.
+
+## D-407 · 2026-09-27 · (propuesta) Tolerancia a errores tipográficos conocidos en nombres de ingredientes y marcas transliteradas
+- **Contexto:** H-426(e) (ashawagandha/ashawanda, comprensor/compresor).
+- **Decisión propuesta:** añadir una lista corta de correcciones conocidas (no un corrector general) al mismo diccionario de D-403, solo para las sondas del buscador de Dropi; no tocar el pipeline de retrieval sin medir precisión (riesgo de falsos positivos entre ingredientes parecidos pero distintos, ej. «ginseng»/«ginkgo»).
+- **Estado:** propuesta.
+
+## D-408 · 2026-09-27 · (propuesta) Medir si el inventario privado (en especial ≥3 usuarios) es un canal de competencia invisible al clusterizador
+- **Contexto:** H-281/H-346 (más identidades en clústeres con inventario privado); inferencia propia (no confirmada) de que un usuario de inventario privado puede revender el producto sin crear un listado propio, y por tanto sin que `sg-v1` lo cuente como identidad adicional.
+- **Decisión propuesta:** sobre una muestra etiquetada (verif o CLAUDE) comparar la tasa de acierto de «duplicado no fusionado» (H-018) entre clústeres con y sin inventario privado; si el inventario privado correlaciona con más error de sub-fusión, considerar usarlo como covariable de riesgo en el ranking (banda) en vez de solo mostrarlo (D-400). No implementar sin la medición.
+- **Estado:** propuesta.
+
+## D-409 · 2026-09-27 · (propuesta) Documentar en `winners-v2.md §12` la economía externa que justifica el piso de margen
+- **Contexto:** H-424 (cifras de terceros, no de Dropi, que hoy no están en ningún documento del repo).
+- **Decisión propuesta:** añadir una subsección a `docs/winners-v2.md §12.2` con la tabla de H-424 (marcada «fuentes secundarias, no auditadas») para que la próxima sesión no tenga que rehacer esta búsqueda, y para que quede explícito qué falta verificar con datos propios (una campaña real de MSE o del dueño).
+- **Estado:** propuesta.
+
+## D-393 · 2026-09-27 · Adopción de la investigación 06: `ranking-v3` (margen absoluto ≥ 20,000 COP y relativo ≥ 0.20, sin piso de precio) para `cv2.8`; inventario privado visible en la UI
+- **Contexto:** research 06 (rama `docs/research-06`, fusionada a las 22:52), H-414, H-415, H-420…H-429, propuestas D-400…D-409.
+- **Decisión:** (1) **se adoptan D-404 y D-405**: nueva versión `ranking-v3` = `ranking-v2m` con `margin_abs_min_cop = 20,000` (motivo nuevo `margen_absoluto_bajo`) y sin `sale_price_min_cop` (el margen relativo ≥ 0.20 y la regla de sugerido plausible, margen ≤ 0.90, siguen); antes de usarla en `cv2.8` se valida contra la rotación del inventario privado (D-405) y se revisan a mano los listados de costo < 5,000 COP que entren. La simulación de H-429 da 20,457 entregables (−9.9 % frente a 22,710) y rescata casos como 136588. El piso de 20,000 es un **mínimo** («no baratija»): la UI deja subirlo (explorador del agente-ui-filtros). (2) **Se adopta D-400**: la ficha muestra el inventario privado (usuarios, unidades, rotación) sin excluir ni repuntuar; ya pedido al agente-ui-filtros a las 22:36. (3) **Se adopta D-409** (documentar la economía externa en `winners-v2.md` §12, marcada como fuentes secundarias; **pendiente**: lo escribe el agente-ranking-3 en `feat/ranking-v3`). (4) D-401, D-403 y D-407 quedan bloqueadas por el login del MCP (pendiente del dueño); D-402, D-406 y D-408 pasan a la lista de experimentos sin fecha.
+- **Estado:** vigente. Actor: orquestador-noche-27. Implementación: agente-ranking-3 (rama `feat/ranking-v3`, IDs H-465…H-469 / D-445…D-449).
+## D-440 · 2026-09-27 · (propuesta) Adoptar las reglas h2 de `listing_kind` (despacho express/asegurado, pedido suelto, kind `DIGITAL`) y correr `normalize_products --only-missing` en el refresco `cv2.8`
+- **Contexto:** H-415 (ruido no marcado en la cabeza de la rotación de inventario privado), H-460 (10 de 194,566 `PRODUCT` activos cambian con las reglas nuevas, 0 falsos positivos revisados), H-461 (los 2 «productos digitales» de ejemplo de H-415 en realidad son libros físicos reales; no se persiguieron con una regla).
+- **Decisión propuesta:** fusionar `fix/listing-kind-3` a `desarrollo` (tests: 1,211 passed, incluida la BD de pruebas D-121) y, en el próximo refresco (`cv2.8`), correr `py manage.py normalize_products --only-missing` (recalcula también el backlog de productos nuevos que aún no tienen higiene, no solo los 10 de esta rama). No hay `UPDATE` manual pendiente: a diferencia de otros arreglos, la higiene siempre se puede recalcular desde las columnas crudas (`docs/hygiene.md` principio 1), así que no queda ninguna sentencia SQL como acción del dueño.
+- **Estado:** propuesta; sin fusionar, sin push. Evidencia: [`docs/evidencia/2026-09-28-listing-kind-3.md`](../evidencia/2026-09-28-listing-kind-3.md).
+
+## D-394 · 2026-09-27 · Se adopta D-440 (higiene h2: «despacho …» como flete, «PEDIDO» como servicio, tipo `DIGITAL`); se aplica en `cv2.8`
+- **Contexto:** H-415, H-460, H-461; rama `fix/listing-kind-3` fusionada a las 23:04 (1,211 tests pasan según el agente; 10 listados cambian de tipo con 0 falsos positivos en la revisión manual).
+- **Decisión:** vigente desde `cv2.8`: el refresco corre `py manage.py normalize_products --only-missing` (reprocesa todo el catálogo por el cambio `HYGIENE_VERSION` h1 → h2) antes de los pares. El precio ≤ 100 COP (299 listados) no tiene regla: lo cubre la compuerta de valor (sugerido plausible, D-393).
+- **Estado:** vigente. Actor: orquestador-noche-27.
+
+## D-445 · 2026-09-27 · (propuesta) Aplicar `margin_abs_min_cop` de `ranking-v3` sobre el margen acotado (`margin_bounded`), no el crudo, o exigir `markup ≤ markup_cap` en los rescates de precio
+- **Contexto:** H-468 (los 57 entregables baratos de `ranking-v3` en `cv2.7` deben su margen absoluto a un sugerido inflado 5.0–10.0× la venta, todos por encima del `markup_cap` de 3.2× que ya usa el orden; con margen acotado ninguno pasaría. Los 36 rescates limpios del conjunto de alta rotación, H-466, tienen un patrón más moderado — 2.33–8.32×, mediana 3.48× — pero la mayoría también por encima de 3.2×).
+- **Decisión propuesta:** medir sobre el conjunto completo de 20,457 entregables simulados de `ranking-v3` (no solo sobre los 57 baratos o los 36 de rotación) cuántos perderían la entregabilidad si el gate usara `margin_bounded` en vez de `margin_abs`, y cuántos de esa pérdida son casos como H-422 (136588: margen sano incluso acotado) frente a casos como los 57 baratos (margen que solo existe por el sugerido inflado). Solo con esa medición decidir si conviene el cambio antes de `cv2.8`; no implementar sin ella (mismo principio de D-405).
+- **Estado:** propuesta. Actor: agente-ranking-3 (rama `feat/ranking-v3`).
+
+## D-395 · 2026-09-27 · `ranking-v3` se usa en `cv2.8` con el margen crudo; D-445 (margen acotado) no se adopta como exclusión: se muestra un aviso de sugerido alto
+- **Contexto:** D-393, D-445 (propuesta del agente-ranking-3), H-465…H-469, H-414 (rotación del inventario privado). Rama `feat/ranking-v3` fusionada a las 23:18 (1,188 tests pasan según el agente).
+- **Medición del orquestador** (SQL de solo lectura sobre `cv2.7`, 23:18; consulta en `docs/evidencia/2026-09-27-d445-margen-acotado.sql`): de los 20,457 entregables simulados con `ranking-v3`, aplicar el piso de 20,000 COP al margen acotado (sugerido ≤ 3.2 × costo) quitaría **433 (2.1 %)**: 211 con sugerido > 5 × costo y 222 entre 3.2 y 5 ×. Entre ellos, productos con demanda demostrada como 136588 (6,000 → 49,900, 1,534 unidades rotadas, H-415).
+- **Decisión:** no se excluye por sugerido alto; la rotación muestra que esos productos se venden. En la ficha, la API y la lista del tester se marca «sugerido > 5 × el costo: verifique el precio de mercado» (lo implementa el explorador del agente-ui-filtros o, si no llega, el refresco de `cv2.8`). `caja blanca envios` y el pseudoproducto «pedido <nombre>» (H-469) pasan a la lista de higiene.
+- **Estado:** vigente. Actor: orquestador-noche-27.
+<!-- agente-proveedores-2: D-430 … D-439 (identidad de proveedor sg-v2; rama feat/supplier-identity-v2). Evidencia: docs/evidencia/2026-09-28-supplier-identity-v2.md -->
+
+## D-430 · 2026-09-27 · Identidad de proveedor `sg-v2`: `sg-v1` + co-subidas (≥ 3 a ≤ 10 min) + nombre común con catálogo
+- **Contexto:** H-413 (`sg-v1` une 2 de 13 parejas de `b08`), H-450 (la co-subida separa operación común de foto de fábrica), H-452, H-457.
+- **Opciones:** (a) proporción de catálogo idéntico: descartada, une perfumerías sin evidencia (H-453); (b) 2 co-subidas: +17 enlaces, 12 dudosos; (c) 4–5: pierde enlaces SAME y positivas por mención (H-452); (d) bodegas o SKU: no identifican (H-455).
+- **Decisión:** `GROUPINGS["sg-v2"]` = reglas de `sg-v1` sin cambios + `link_co_upload` 3 (productos del lado con menos, misma foto exacta de un pHash de ≤ `max_photo_share` 10 cuentas o mismo archivo original no genérico, primeras subidas a ≤ `co_upload_window_s` 600 s) + `link_name_catalog` (nombre distintivo común tienda/persona de ≤ 4 cuentas y ≥ 1 foto exacta o co-subida; solo persona: ≥ 1 listado idéntico con título de Jaccard ≥ 0.7 o co-subida). `sg-v1` sigue siendo la versión por defecto.
+- **Evidencia:** [evidencia](../evidencia/2026-09-28-supplier-identity-v2.md); `tests/test_supplier_identity_v2.py`, `tests/test_supplier_groups_db.py`.
+- **Estado:** propuesta. Actor: agente-proveedores-2.
+
+## D-431 · 2026-09-27 · `build_supplier_groups` no reemplaza las filas de otra versión sin `--replace-version`
+- **Contexto:** `supplier_groups` guarda una versión a la vez (`supplier_id` es la clave primaria); escribir `sg-v2` borraría las filas de `sg-v1` con las que se contó `cv2.7` (`score_winners_v2 --supplier-identity build` fallaría y la API mostraría otros `group_id`).
+- **Decisión:** si la tabla tiene filas de otra versión, el comando falla antes de escribir salvo con `--replace-version`; `--dry-run` y `--compare-version` miden sin escribir. La corrida de siempre (`--version sg-v1` sobre filas `sg-v1`) no cambia.
+- **Evidencia:** `test_sg_v2_does_not_replace_another_version_by_accident`.
+- **Estado:** propuesta. Actor: agente-proveedores-2.
+
+## D-432 · 2026-09-27 · Propuesta para `cv2.8`: contar identidades con `sg-v2`
+- **Contexto:** H-451, H-452, H-456 (2,129 clústeres de `cv2.7` pasarían a k = 1; 3,048 de los 4,062 que bajan de k lo hacen solo por uniones SAME), H-454 (riesgo: redes de aliados).
+- **Decisión propuesta:** `cv2.8` (o el primer build que todavía no haya empezado `build_clusters_v2`) usa `sg-v2`: `build_supplier_groups --version sg-v2 --replace-version --compare-version sg-v1 --report-out …` justo antes de `build_clusters_v2 --supplier-identity sg-v2`, y el informe del build cita las cifras de §6b. Si el orquestador prefiere no asumir el riesgo de H-454, la alternativa es seguir con `sg-v1` y medir `sg-v2` en un build de laboratorio. Un lote de etiquetas de **pares de cuentas** (las 32 UNSURE + los grupos de 4) decidiría las dudas.
+- **Evidencia:** [evidencia §4–§6](../evidencia/2026-09-28-supplier-identity-v2.md).
+- **Estado:** propuesta. Actor: agente-proveedores-2.
+
+## D-433 · 2026-09-27 · `sg-v2` no se escribe en `mse_dev` esta noche
+- **Contexto:** instrucción del orquestador (solo si el comando escribe filas nuevas con su propia versión sin tocar las de `sg-v1`); D-431; `cv2.7` publicado se contó con `sg-v1`.
+- **Decisión:** todo se mide en memoria (`--dry-run --compare-version`, guion de validación); la tabla sigue con `sg-v1`. Se escribe `sg-v2` solo cuando un build la vaya a usar (D-432). Guardar varias versiones a la vez exigiría cambiar la clave de `supplier_groups` (migración; la rama `feat/saturacion-n` ya trae una `0025`): queda como mejora posible, no hecha.
+- **Estado:** vigente para esta rama (no escribe nada). Actor: agente-proveedores-2.
+
+## D-396 · 2026-09-27 · `cv2.8` usa `sg-v2` si la verificación de sus enlaces dudosos da ≥ 90 % de acierto; si no, `sg-v1`
+- **Contexto:** H-413, H-450…H-457, D-430…D-433 (propuestas del agente-proveedores-2, rama `feat/supplier-identity-v2` fusionada a las 23:22; 1,214 tests pasan según el agente). `sg-v2`: 12/14 parejas de `b08` unidas (`sg-v1`: 2), 0/60 negativas unidas; 86 enlaces nuevos = 54 SAME + 32 UNSURE en su revisión; en `cv2.7` 4,062 clústeres bajarían de k y 2,129 pasarían a k = 1. Riesgo abierto: la red de 4 tiendas de Cali que sube el mismo catálogo a la vez (H-454).
+- **Decisión:** se adopta D-432 con condición: el agente-cuentas verifica esta noche los enlaces UNSURE y los grupos de ≥ 3 cuentas de `sg-v2` mirando catálogos, precios y fotos. Si el acierto entre los decididos es ≥ 90 %, `cv2.8` genera `sg-v2` con `--replace-version` justo antes de `build_clusters_v2` (D-433: la tabla guarda una versión a la vez); si no, se ajusta la regla o se usa `sg-v1`. Criterio para las redes de tiendas: si comparten stock y catálogo subido a la vez, para el dropshipper son **un mismo proveedor** (la competencia real es el stock, no la vitrina).
+- **Estado:** vigente (condicionada). Actor: orquestador-noche-27. IDs del agente-cuentas: H-470…H-474 / D-450…D-454.
+<!-- agente-ui-filtros: D-420 … D-429 (rama feat/saturacion-n; todas propuestas). Evidencia: docs/evidencia/2026-09-28-explorador-saturacion.md -->
+
+## D-420 · 2026-09-27 · (propuesta) Explorador por saturación `sat-v1`: P(S ≤ m) para m = 1…4 con el mismo modelo y una vista anidada por m
+- **Contexto:** pedido del dueño (27 sep, 22:00: «pocos» es 2, 3 o 4 según el dropshipper); H-410 (todos los candidatos de `cv2.7` tienen k = 1).
+- **Decisión propuesta:** P(S ≤ m) = la función de distribución del posterior de v1 en m (sin parámetros nuevos) e intervalo creíble 90 % de S; elegible para m = lo de v1 con umbral m (k ≤ m, no rechazado para m: k + juzgados iguales ≥ m + 1, precio plausible siempre comprobado); seleccionado para m = la FDR bayesiana de v1 (α 0.10, lfdr ≤ 0.20) con P(S ≤ m), **anclada a `is_candidate` para m = 2**; vista m = seleccionados para algún j ≤ m (`sat_view_m`). Columnas nuevas (migración 0025); nada de v1 ni del ranking cambia.
+- **Estado:** propuesta. Evidencia: H-440, H-442; [winners-v2.md §14](../winners-v2.md).
+
+## D-421 · 2026-09-27 · (propuesta) Compuerta de valor en todo clúster con k ≤ 4, con la versión de ranking del build; entregable en m = vista m ∧ compuerta
+- **Decisión propuesta:** `gate_passed` y los valores (precio, margen absoluto y relativo) para todo clúster con 1 ≤ k ≤ 4; los candidatos conservan la evaluación de su `ranking_breakdown` (los entregables de m = 2 son los `is_deliverable`); la versión se lee del build o de `--explorer-gate` (con `ranking-v3`, D-393, cambia sola). No se toca `value_gate` ni `RANKINGS`.
+- **Estado:** propuesta.
+
+## D-422 · 2026-09-27 · (propuesta) Orden de la vista m: banda de riesgo de P(S ≤ m) + parte de valor de `winner_score_v2`
+- **Decisión propuesta:** `score_m = banda(1 − P(S ≤ m)) + cubeta_margen/10 + señales/100 + fracción_margen/10⁴` (la forma lexicográfica de §12.3; sin pesos nuevos). La UI lo muestra como «puntaje ★» con su lectura (entero = seguridad, 1.er decimal = margen, 2.º = señales).
+- **Estado:** propuesta.
+
+## D-423 · 2026-09-27 · (propuesta) `--explorer` en builds nuevos; `--explorer-only` para builds ya puntuados, desde el `breakdown` y re-puntuando solo los truncados que podrían entrar
+- **Contexto:** H-441 (10 unidades por `breakdown`), H-443.
+- **Decisión propuesta:** `score_winners_v2 --explorer` calcula el explorador en la misma corrida (exacto). `--explorer-only` reconstruye cada posterior del `breakdown` guardado; los clústeres con unidades truncadas cuya cota podría entrar en una vista se re-puntúan con los parámetros fijados del build (solo los `p_same` de sus pares); los demás guardan la cota y no entran en las vistas 1, 3 y 4. En todos, P(S ≤ 2) es la guardada. Un `score_winners_v2` normal sin `--explorer` borra las columnas.
+- **Estado:** propuesta.
+
+## D-424 · 2026-09-27 · (propuesta) API y UI del explorador: `?max_suppliers=1…4` y chips en `/v2/ganadores`; la vista por defecto no cambia
+- **Decisión propuesta:** parámetros `max_suppliers`, `scope`, `min_p` (sobre P(S ≤ m)), `suppliers`, `min_margin`, `min_margin_pct`, `min_price`, `max_price`, `min_demand`, `deliverable` (= compuerta del explorador con m), órdenes `score_m`, `p_m`, `margin_abs`, `margin_pct`, `demand`; `explorer_counts` en el meta con los filtros de valor; `markup_warning` (D-395). UI: fila «¿Cuántos proveedores aceptas como máximo?» con «Lista del tester» por defecto; en el explorador «solo con margen real» marcada y ganancia ≥ 20,000 COP por defecto (D-393), proveedores vistos en grande con rango probable, seguridad ≤ m, costo / sugerido / ganancia, señales, demanda, avisos y ayuda en lenguaje de dropshipper.
+- **Estado:** propuesta. Evidencia: [evidencia §4](../evidencia/2026-09-28-explorador-saturacion.md), [ui-v2.md](../ui-v2.md).
+
+## D-425 · 2026-09-27 · (propuesta) Indicio de demanda por clúster: dropshippers con inventario privado y unidades que salieron, solo conteos y fuera del puntaje
+- **Contexto:** H-414 (SQL del orquestador de las 22:36), H-444.
+- **Decisión propuesta:** `demand_users` (usuarios distintos que no son el proveedor del listado) y `demand_units` (Σ max(`last_quantity_separed` − `stock`, 0)) sobre los listados vendibles del clúster, con `tester_export.summarize_private_inventory` (que ahora también suma la rotación); filtro `min_demand` y orden «señal de demanda»; nunca nombres ni ids de usuario; no entra en `score_m` (también es competencia entre dropshippers).
+- **Estado:** propuesta.
+
+## D-426 · 2026-09-27 · (acción hecha; el explorador sigue siendo propuesta) Columnas del explorador escritas en `cv2.7` sin tocar v1 ni el ranking
+- **Decisión:** la migración 0025 se aplicó en `mse_dev` a las 22:47 (solo ella) y `--explorer-only` escribió las columnas del explorador de los 114,302 clústeres con k ≤ 4 de `cv2.7` a las 23:21. Huella md5 de las columnas v1 + ranking de los 116,310 ganadores idéntica antes y después (`2c31f566…`); la API por defecto devuelve las mismas tarjetas. No reconstruye ni despublica `cv2.7`. Para deshacerlo: `explorer.clear_explorer("cv2.7")` o `migrate saturation_engine 0024` (borra las columnas).
+- **Estado:** hecho.
+
+## D-427 · 2026-09-27 · (propuesta) Para `cv2.8`: fusionar `feat/saturacion-n` y puntuar con `--explorer`
+- **Decisión propuesta:** tras fusionar (migración 0025 después de la hoja que haya en `desarrollo`; si otra rama numeró 0025, renumerar esta), `score_winners_v2 --build cv2.8 … --ranking ranking-v3 --explorer` y `scripts/explorer_report.py --build cv2.8`. Con `sg-v2` (D-430…D-433) y más censo, revisar si los k = 2 y 3 entran en «hasta 3/4» (H-440).
+- **Estado:** propuesta.
+
+## D-397 · 2026-09-27 · Se adopta el explorador por saturación `sat-v1` (D-420…D-427) y se puntúa `cv2.8` con `--ranking ranking-v3 --explorer`
+- **Contexto:** H-410, H-440…H-444, D-420…D-427 (propuestas del agente-ui-filtros; rama `feat/saturacion-n` fusionada a las 23:33). Suite completa de `desarrollo` con las 5 ramas de la noche: **1,265 passed** (23:34, 77 s); `npm run build` correcto. Migración 0025 aplicada en `mse_dev` a las 22:47 por el agente; `--explorer-only` escribió solo las columnas del explorador en `cv2.7` (huella md5 de las columnas v1 y de ranking idéntica; la API por defecto sigue dando 49,802 / 22,710).
+- **Decisión:** vigente para `cv2.8`: `score_winners_v2 --build cv2.8 … --ranking ranking-v3 --explorer` y `scripts/explorer_report.py --build cv2.8` en la evidencia del refresco; la vista por defecto (lista del tester, m = 2) no cambia. En `cv2.7` con π = 0.69 ningún clúster de k = 3–4 entra en «hasta 4» (H-440: P(S ≤ 4) media 0.049 y 0.008); se vuelve a medir con el π de la segunda pasada y `sg-v2`. Si alguien re-ordena `cv2.7` con `--ranking-only`, debe repetir `--explorer-only`.
+- **Estado:** vigente. Actor: orquestador-noche-27.

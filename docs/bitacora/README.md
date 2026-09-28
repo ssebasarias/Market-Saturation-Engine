@@ -76,7 +76,10 @@ estaban en D-012 (H-145).
 | agente-ui-filtros (filtros por número de proveedores, puntaje y margen en `/v2/ganadores`) | H-440…H-449 | D-420…D-429 | [ui-v2.md](../ui-v2.md) |
 | agente-proveedores-2 (identidad de proveedor `sg-v2`: cuentas duplicadas por catálogo compartido, H-413) | H-450…H-459 | D-430…D-439 | [supplier-identity.md](../supplier-identity.md) |
 | agente-higiene-3 (listing_kind: «despacho …» como flete, productos digitales; H-415) | H-460…H-464 | D-440…D-444 | [hygiene.md](../hygiene.md) |
-| **libres** | **H-155…H-159, H-177…H-179, H-465 en adelante** | **D-090…D-099, D-135…D-139, D-166…D-169, D-445 en adelante** | — |
+| agente-ranking-3 (`ranking-v3`: piso de margen absoluto, sin piso de precio; D-393) | H-465…H-469 | D-445…D-449 | [winners-v2.md §12](../winners-v2.md) |
+| agente-cuentas (verificación de los enlaces dudosos de `sg-v2`, D-396) | H-470…H-474 | D-450…D-454 | [supplier-identity.md §5](../supplier-identity.md) |
+| agente-verif-2 (cola `verif` más estrecha: menos pares triviales, H-412) | H-475…H-479 | D-455…D-459 | [etiquetas-claude.md §2.5](../etiquetas-claude.md) |
+| **libres** | **H-155…H-159, H-177…H-179, H-480 en adelante** | **D-090…D-099, D-135…D-139, D-166…D-169, D-460 en adelante** | — |
 
 Una sesión nueva pide un rango libre al orquestador (o al dueño) y lo anota en esta tabla **antes** de escribir
 el primer ID. Si dos entradas comparten ID por error (ya pasó con H-003, ver H-146), no se renumera la antigua: se

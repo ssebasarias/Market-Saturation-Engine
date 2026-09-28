@@ -1,7 +1,7 @@
 # Informe para el dueño · noche del 27 y día del 28 de septiembre
 
 *Se actualiza durante la sesión; se entrega cuando usted lo pida. Horas de Bogotá.*
-*Última actualización: 27 sep, 22:45.*
+*Última actualización: 27 sep, 23:36.*
 
 ## 1. En pocas palabras
 
@@ -14,8 +14,21 @@
 - **Cruzando esa demanda con la saturación salen productos que hoy el sistema deja fuera por error**: de 792 productos
   de un solo proveedor con ventas demostradas, solo 117 llegaban a la lista. Muchos caían por «precio bajo» aunque dejan
   buen margen (ejemplo: unas medias de terapia magnética que cuestan 6,000 y se venden a 49,900). Se está corrigiendo.
-- **Hoy la lista solo ofrecía productos de 1 proveedor.** Usted pidió opciones con 2, 3 o 4 proveedores y filtrarlas: un
-  agente está construyendo ese «explorador por número de proveedores» con filtros de puntaje, margen y precio.
+- **Dos cuentas de Dropi que son el mismo negocio ya se reconocen mucho mejor.** Encontré una huella: cuando un negocio
+  maneja dos cuentas, sube las mismas fotos con minutos de diferencia (la hora queda en el nombre del archivo). Con eso se
+  unen 12 de 14 casos que los revisores detectaron (antes 2) sin unir ninguna cuenta distinta en la prueba. Efecto: unos
+  2,100 productos que parecían de 2–4 proveedores resultan ser de **uno solo**. Se está verificando antes de usarlo.
+- **La regla de «baratija» cambió:** ya no se descarta por precio de costo sino por **ganancia por venta menor a 20,000
+  COP** (o margen menor al 20 %). La lista pasa de 22,710 a 20,457 productos, más limpios y con margen real; entran
+  productos baratos con buen margen que se venden mucho. Los que tienen un precio sugerido muy inflado (más de 5 veces
+  el costo) llevarán un aviso para que usted verifique el precio de mercado.
+- **Ya existe el explorador por número de proveedores** que usted pidió. En la página de ganadores hay botones «1 / hasta 2
+  / hasta 3 / hasta 4 proveedores», filtros de ganancia, precio y puntaje, y en cada producto: cuántos proveedores se ven,
+  cuántos puede haber en realidad (con 90 % de seguridad), la probabilidad de que sean como mucho 1, 2, 3 o 4, la demanda
+  (dropshippers con inventario y unidades vendidas) y el aviso de precio sugerido inflado. Con los datos de hoy: 12,614
+  productos de 1 proveedor con ganancia ≥ 20,000 por venta; 18,194 de hasta 2; 20,896 de hasta 3; 22,745 de hasta 4. La
+  lista del probador no cambia. Los de 3–4 proveedores entrarán más cuando termine el scraper (hoy el sistema solo ha
+  visto el 69 % del catálogo y por prudencia supone que puede haber más proveedores sin ver).
 
 ## 2. Qué se hizo (en curso)
 
@@ -23,10 +36,12 @@
 |---|---|
 | Scraper de Dropi (segunda pasada completa del catálogo) | corriendo, 0 bloqueos |
 | Verificación de los 300 mejores productos contra otros proveedores (646 comparaciones de fotos) | hecho: ninguno tiene copia exacta en otro proveedor; 4 variantes de color |
-| Explorador por 1–4 proveedores con filtros | en construcción |
+| Explorador por 1–4 proveedores con filtros | hecho y probado en la página (capturas en la evidencia) |
 | Corregir la regla que fusionaba productos distintos (acertaba 43 %) | en construcción y medición |
-| Detectar cuentas de proveedor que son el mismo negocio | en construcción (hoy solo se unen 2 de 13 casos detectados) |
-| Investigación: inventario privado, qué es una «baratija», nombres distintos de un mismo producto | en curso |
+| Detectar cuentas de proveedor que son el mismo negocio | hecho (12 de 14 casos, 0 errores en la prueba); verificando los dudosos |
+| Nueva regla de «baratija» por ganancia por venta | hecho; se aplica en la próxima lista |
+| Limpieza: fletes, «PEDIDO» y libros digitales que se colaban como productos | hecho (10 casos) |
+| Investigación: inventario privado, qué es una «baratija», nombres distintos de un mismo producto | hecha (documento 06) |
 
 ## 3. «Inventario privado»: qué es (respuesta provisional)
 
@@ -49,5 +64,7 @@ está calculando ese margen mínimo con fuentes sobre el contraentrega en Colomb
 1. **Entrar a Dropi con el navegador de pruebas.** El sistema de permisos no me deja buscar las credenciales yo mismo
    (aunque usted lo autorizó). Para comparar productos contra el buscador de Dropi hace falta que usted inicie sesión una
    vez en la ventana del navegador de pruebas o añada una regla de permiso. El scraper no lo necesita: entra solo.
-2. Pendientes anteriores que siguen abiertos: limpieza de fotos huérfanas y URLs de imágenes en la BD (acciones masivas
+2. Dos procesos del agente del explorador quedaron encendidos (servidor de pruebas en el puerto 8011 y `vite` en el 5184,
+   ≈ 1.3 GB): el sistema de permisos no le dejó apagarlos y yo no lo hago en su lugar. Puede cerrarlos cuando quiera.
+3. Pendientes anteriores que siguen abiertos: limpieza de fotos huérfanas y URLs de imágenes en la BD (acciones masivas
    que no puedo hacer), compactar el disco de Docker.

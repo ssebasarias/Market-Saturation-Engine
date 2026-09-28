@@ -1,0 +1,60 @@
+-- 1.2 s
+cluster_id | titulo | costo | sugerido | margen_abs | margin_rel
+492430 | pin de uñas | 2500 | 25000 | 22500 | 0.9
+492431 | pin de uñas | 2500 | 25000 | 22500 | 0.9
+492432 | pin de uñas | 2500 | 25000 | 22500 | 0.9
+492455 | pines de uñas | 2500 | 25000 | 22500 | 0.9
+492456 | pines de uñas | 2500 | 25000 | 22500 | 0.9
+492457 | pines de uñas | 2500 | 25000 | 22500 | 0.9
+492458 | pines de uñas | 2500 | 25000 | 22500 | 0.9
+509864 | esfero encauchetado dinosaurio | 2500 | 23000 | 20500 | 0.8913
+509870 | tajalapiz figura zanahoria | 2500 | 23000 | 20500 | 0.8913
+509874 | esfero encauchetado garas felinas | 2500 | 23000 | 20500 | 0.8913
+485765 | cuchara para helado 20228 | 2700 | 25000 | 22300 | 0.892
+546629 | caja blanca envios | 2800 | 25000 | 22200 | 0.888
+465759 | pala para sanitario | 3000 | 23000 | 20000 | 0.8696
+483038 | colador escurridor de pastas para olla | 3000 | 23000 | 20000 | 0.8696
+504793 | audifonos manoslibres speed song sg 151 | 3000 | 25000 | 22000 | 0.8833
+508152 | holder celular stand | 3000 | 25000 | 22000 | 0.88
+533496 | soporte maquina de afeitar | 3000 | 23000 | 20000 | 0.8696
+547614 | ejercitador muñeca power ball | 3000 | 25000 | 22000 | 0.88
+547652 | masajeador piernas alioviomax | 3000 | 30000 | 27000 | 0.9
+486183 | cinta para enmascarar adhesiva 20m 1/2 ̈ | 3200 | 30000 | 26800 | 0.8933
+519492 | pestaña postiza punto s-m-l por 12 unds | 3200 | 23200 | 20000 | 0.8621
+487219 | instrumento flauta dulce importada | 3500 | 28000 | 24500 | 0.875
+492424 | pin uña | 3500 | 30000 | 26500 | 0.8833
+492429 | pin de uñas | 3500 | 30000 | 26500 | 0.8833
+506389 | cortina cuadros metalizada fiesta | 3500 | 27900 | 24400 | 0.8746
+509859 | tajalapiz conejo con borrador | 3500 | 24000 | 20500 | 0.8542
+513413 | señor desagues | 3500 | 25000 | 21500 | 0.86
+519507 | set punzones | 3500 | 23500 | 20000 | 0.8511
+527733 | adaptador corriente redondo a plano euro | 3500 | 30000 | 26500 | 0.8833
+539995 | adaptador corriente redondo a plano euro | 3600 | 30000 | 26400 | 0.88
+550424 | medias obsequio detalle | 3800 | 25000 | 21200 | 0.848
+504025 | extensor de grifo 2 en 1 | 3900 | 33000 | 29100 | 0.8818
+486124 | pinza punta naranja 4 | 4000 | 34000 | 30000 | 0.8824
+490114 | tapón para lavaplatos fregaderos | 4000 | 25000 | 21000 | 0.84
+492447 | pestañas punto a punto | 4000 | 30000 | 26000 | 0.8667
+494209 | llavero elástico cuello moto o bici | 4000 | 24000 | 20000 | 0.8333
+495559 | lapiz corrector de rayones vehículos | 4000 | 29900 | 25900 | 0.8662
+495967 | caja segura color home | 4000 | 40000 | 36000 | 0.9
+526587 | combo termo + ganchito | 4000 | 37000 | 33000 | 0.8919
+527498 | sonny angels tierra azul | 4000 | 30000 | 26000 | 0.8667
+496355 | cubrepezon desechable x6 pares | 4180 | 24200 | 20020 | 0.8273
+511102 | cable ofc audio video s 3m | 4250 | 24250 | 20000 | 0.8247
+483312 | cortador de huevo y queso | 4500 | 35000 | 30500 | 0.8714
+559568 | adaptador lector de memoria cr-80 | 4500 | 35000 | 30500 | 0.8714
+560233 | pila bateria de litio unidad mura | 4500 | 25000 | 20500 | 0.82
+465565 | case funda protectora silicona para audí | 4550 | 40000 | 35450 | 0.8862
+466286 | case funda protectora silicona para audí | 4550 | 40000 | 35450 | 0.8862
+466312 | mascarilla en velo piggy yogurt | 4550 | 37000 | 32450 | 0.877
+492503 | crema hidratante para manos con lanolina | 4550 | 27000 | 22450 | 0.8315
+577663 | cable de carga y datos fly | 4654 | 25000 | 20346 | 0.8138
+498142 | cepillo doble 360 para limpieza inodoros | 4700 | 29000 | 24300 | 0.8379
+511672 | llavero de soporte de escritorio univers | 4800 | 35000 | 30200 | 0.8629
+518043 | balinera koy koy dtj | 4800 | 30000 | 25200 | 0.84
+533256 | led boom gigante | 4800 | 35000 | 30200 | 0.8629
+502040 | set mini palitos x10 snack pincho animal | 4900 | 34900 | 30000 | 0.8596
+505133 | monedero kurumi | 4900 | 29970 | 25070 | 0.8365
+464664 | esencia de bambu para difusor humidifica | 4990 | 24990 | 20000 | 0.8003
+-- 57 filas

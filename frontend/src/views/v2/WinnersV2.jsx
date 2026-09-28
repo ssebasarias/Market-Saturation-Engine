@@ -1,10 +1,16 @@
 // "Ganadores v2": winner candidates with distinct-supplier saturation, uncertainty and verification status.
 // A *winner* is a candidate (is_candidate). By default only candidates are listed; "ver todos los
 // clústeres" shows every scored PRODUCT cluster with its tier (H-151).
+// Saturation explorer (sat-v1, D-420): the chips "1 / hasta 2 / 3 / 4 proveedores" switch to the view "≤ m
+// suppliers" with its own filters (safety, margin, price, category) and cards; "Lista del tester" is the default.
 import { useEffect, useState } from 'react'
 import { Search, Users, Trophy } from 'lucide-react'
 import { fetchOverviewV2, fetchWinnersV2 } from '../../api.js'
 import ClusterDrawer from './ClusterDrawer.jsx'
+import {
+  DEFAULT_MIN_MARGIN, EXPLORER_ORDERINGS, ExplorerCard, ExplorerHelp, MarkupWarning, MIN_MARGIN_OPTIONS, MIN_MARGIN_PCT_OPTIONS, MIN_P_OPTIONS,
+  SEEN_OPTIONS, SupplierChips,
+} from './SaturationExplorer.jsx'
 import {
   BASES, BASIS_LABEL, CandidateBadge, DemoBanner, Img, PBar, Pager, STATUSES, STATUS_LABEL, StatusBadge, TIERS,
   TIER_LABEL, TierBadge,
@@ -49,6 +55,7 @@ function WinnerCard({ w, onOpen }) {
               entregable{w.rank_v2 != null ? ` · v2 #${fmtN(w.rank_v2)}` : ''}
             </span>
           )}
+          {w.markup_warning && <MarkupWarning />}
           {w.is_candidate && w.is_deliverable === false && (w.gate_failed || []).length > 0 && (
             <span className="chip v2-muted" title="Reglas de la compuerta de valor (ranking-v2) que lo excluyen">
               excluido: {w.gate_failed.join(', ')}
@@ -85,24 +92,66 @@ export default function WinnersV2() {
   const [err, setErr] = useState(null)
   const [loading, setLoading] = useState(true)
   const [open, setOpen] = useState(null)
+  // saturation explorer (D-420): '' = the tester's list; '1'…'4' = the view "≤ m suppliers"
+  const [maxSup, setMaxSup] = useState('')
+  const [xOrdering, setXOrdering] = useState('score_m')
+  const [onlyValue, setOnlyValue] = useState(true) // "solo con margen real": the value gate (no trinkets)
+  const [minP, setMinP] = useState('')
+  const [minMargin, setMinMargin] = useState(DEFAULT_MIN_MARGIN)
+  const [minMarginPct, setMinMarginPct] = useState('')
+  const [minPrice, setMinPrice] = useState('')
+  const [maxPrice, setMaxPrice] = useState('')
+  const [seen, setSeen] = useState('')
+  const [scopeAll, setScopeAll] = useState(false)
+  const [counts, setCounts] = useState(null)
   const dq = useDebounced(q)
+  const dMinPrice = useDebounced(minPrice, 500)
+  const dMaxPrice = useDebounced(maxPrice, 500)
+  const explorer = maxSup !== ''
 
   useEffect(() => { fetchOverviewV2().then(setOv).catch(() => setOv(null)) }, [])
-  useEffect(() => { setPage(1) }, [dq, status, basis, tier, dominio, ordering, candidate, deliverable])
+  useEffect(() => { setPage(1) }, [dq, status, basis, tier, dominio, ordering, candidate, deliverable, maxSup, xOrdering,
+    onlyValue, minP, minMargin, minMarginPct, dMinPrice, dMaxPrice, seen, scopeAll])
   useEffect(() => {
     // Cancel the previous request: a slower answer (or the 404 of page N with new filters, before the
     // page resets to 1) must not overwrite the newer one (H-195).
     const ctrl = new AbortController()
     setLoading(true)
-    fetchWinnersV2({ q: dq, status, basis, tier, dominio, ordering, candidate, deliverable, page }, { signal: ctrl.signal })
-      .then((d) => { if (!ctrl.signal.aborted) { setData(d); setErr(null) } })
+    const params = explorer
+      ? {
+          max_suppliers: maxSup, q: dq, dominio, ordering: xOrdering, deliverable: onlyValue ? 1 : undefined,
+          min_p: minP, min_margin: minMargin, min_margin_pct: minMarginPct,
+          min_price: dMinPrice === '' ? undefined : Number(dMinPrice), max_price: dMaxPrice === '' ? undefined : Number(dMaxPrice),
+          suppliers: seen, scope: scopeAll ? 'all' : undefined, page,
+        }
+      : { q: dq, status, basis, tier, dominio, ordering, candidate, deliverable, page }
+    fetchWinnersV2(params, { signal: ctrl.signal })
+      .then((d) => {
+        if (ctrl.signal.aborted) return
+        setData(d); setErr(null)
+      })
       .catch((e) => { if (!ctrl.signal.aborted && e?.name !== 'AbortError') setErr(String(e)) })
       .finally(() => { if (!ctrl.signal.aborted) setLoading(false) })
     return () => ctrl.abort()
-  }, [dq, status, basis, tier, dominio, ordering, candidate, deliverable, page])
+  }, [dq, status, basis, tier, dominio, ordering, candidate, deliverable, page, explorer, maxSup, xOrdering, onlyValue,
+    minP, minMargin, minMarginPct, dMinPrice, dMaxPrice, seen, scopeAll])
+
+  // Chip counts (meta.explorer_counts) with the explorer's value filters, in both modes: one small request
+  useEffect(() => {
+    const ctrl = new AbortController()
+    fetchWinnersV2({
+      max_suppliers: maxSup || 1, page_size: 1, min_margin: minMargin, min_margin_pct: minMarginPct,
+      min_price: dMinPrice === '' ? undefined : Number(dMinPrice), max_price: dMaxPrice === '' ? undefined : Number(dMaxPrice),
+      dominio: explorer ? dominio : undefined,
+    }, { signal: ctrl.signal })
+      .then((d) => { if (!ctrl.signal.aborted) setCounts(d.explorer_counts || null) })
+      .catch(() => {})
+    return () => ctrl.abort()
+  }, [maxSup, explorer, minMargin, minMarginPct, dMinPrice, dMaxPrice, dominio])
 
   const byStatus = (candidate ? ov?.winners?.candidates_by_status : ov?.winners?.by_status) || {}
-  const noun = candidate ? ['ganador', 'ganadores'] : ['clúster', 'clústeres']
+  const noun = explorer ? ['producto', 'productos'] : candidate ? ['ganador', 'ganadores'] : ['clúster', 'clústeres']
+  const hasExplorer = !!(data?.explorer_version || counts)
 
   return (
     <div className="page">
@@ -118,6 +167,56 @@ export default function WinnersV2() {
 
       <DemoBanner build={ov?.build_version} isDemo={ov?.is_demo} />
 
+      {(hasExplorer || explorer) && (
+        <SupplierChips value={maxSup} counts={counts} onlyValue={explorer ? onlyValue : true}
+          onChange={(v) => { setMaxSup(v); setSeen('') }} />
+      )}
+      {explorer && <ExplorerHelp m={Number(maxSup)} />}
+
+      {explorer ? (
+        <div className="toolbar v2-toolbar sx-toolbar">
+          <label className="v2-search"><Search size={15} />
+            <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Buscar producto…" />
+          </label>
+          <select value={dominio} onChange={(e) => setDominio(e.target.value)} aria-label="Categoría">
+            <option value="">Todas las categorías</option>
+            {(ov?.dominios || []).map((d) => (
+              <option key={d.dominio_uso} value={d.dominio_uso}>{dominioLabel(d.dominio_uso)}</option>
+            ))}
+          </select>
+          <select value={minP} onChange={(e) => setMinP(e.target.value)} aria-label="Seguridad mínima"
+            title={`Probabilidad mínima de que lo vendan como máximo ${maxSup} proveedores`}>
+            {MIN_P_OPTIONS.map(([v, l]) => <option key={v} value={v}>{l}</option>)}
+          </select>
+          <select value={minMargin} onChange={(e) => setMinMargin(e.target.value)} aria-label="Ganancia mínima por venta"
+            title="Sugerido − precio del proveedor, por venta (mínimo $20.000, D-393)">
+            {MIN_MARGIN_OPTIONS.map(([v, l]) => <option key={v} value={v}>{l}</option>)}
+          </select>
+          <select value={minMarginPct} onChange={(e) => setMinMarginPct(e.target.value)} aria-label="Margen mínimo en porcentaje">
+            {MIN_MARGIN_PCT_OPTIONS.map(([v, l]) => <option key={v} value={v}>{l}</option>)}
+          </select>
+          <label className="sx-price" title="Precio del proveedor (lo que te cobra), en pesos">
+            Precio proveedor
+            <input type="number" min="0" step="1000" inputMode="numeric" value={minPrice} placeholder="desde"
+              onChange={(e) => setMinPrice(e.target.value)} aria-label="Precio mínimo" />
+            <input type="number" min="0" step="1000" inputMode="numeric" value={maxPrice} placeholder="hasta"
+              onChange={(e) => setMaxPrice(e.target.value)} aria-label="Precio máximo" />
+          </label>
+          <select value={seen} onChange={(e) => setSeen(e.target.value)} aria-label="Proveedores vistos"
+            title="Filtra por el número de proveedores que vimos vendiéndolo">
+            {SEEN_OPTIONS.filter(([v]) => v === '' || Number(v) <= Number(maxSup)).map(([v, l]) => <option key={v} value={v}>{l}</option>)}
+          </select>
+          <select value={xOrdering} onChange={(e) => setXOrdering(e.target.value)} aria-label="Orden">
+            {EXPLORER_ORDERINGS.map(([v, l]) => <option key={v} value={v}>Orden: {l}</option>)}
+          </select>
+          <label className="v2-check" title="Descarta baratijas: precio del proveedor < $17.000, margen < 20 %, sin sugerido, sin stock, título genérico o sin foto">
+            <input type="checkbox" checked={onlyValue} onChange={(e) => setOnlyValue(e.target.checked)} />solo con margen real</label>
+          <label className="v2-check" title={`Muestra también los productos con hasta ${maxSup} proveedores vistos que no alcanzan la seguridad de la lista (80 %)`}>
+            <input type="checkbox" checked={scopeAll} onChange={(e) => setScopeAll(e.target.checked)} />incluir los inseguros</label>
+          <span className="nav-spacer" />
+          {data && <span className="count-pill"><Users size={13} style={{ verticalAlign: '-2px' }} /> <b>{fmtN(data.count)}</b> {data.count === 1 ? noun[0] : noun[1]} · build <b>{data.build_version || '—'}</b></span>}
+        </div>
+      ) : (
       <div className="toolbar v2-toolbar">
         <label className="v2-search"><Search size={15} />
           <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Buscar producto o concepto…" />
@@ -152,6 +251,7 @@ export default function WinnersV2() {
         <span className="nav-spacer" />
         {data && <span className="count-pill"><Trophy size={13} style={{ verticalAlign: '-2px' }} /> <b>{fmtN(data.count)}</b> {data.count === 1 ? noun[0] : noun[1]} · build <b>{data.build_version || '—'}</b></span>}
       </div>
+      )}
 
       {err ? (
         <div className="empty-state">No se pudo consultar la API v2. {err}</div>
@@ -160,11 +260,15 @@ export default function WinnersV2() {
       ) : data.results.length === 0 ? (
         <div className="empty-state">
           <div className="big">Sin {noun[1]}</div>
-          {data.build_version ? `Ningún ${noun[0]} coincide con los filtros.` : 'Todavía no hay ningún build v2. Ejecuta el clusterizador v2 o `py manage.py seed_v2_demo`.'}
+          {explorer && !data.explorer_version
+            ? 'Este build no se puntuó con el explorador por saturación (score_winners_v2 --explorer-only).'
+            : data.build_version ? `Ningún ${noun[0]} coincide con los filtros.` : 'Todavía no hay ningún build v2. Ejecuta el clusterizador v2 o `py manage.py seed_v2_demo`.'}
         </div>
       ) : (
         <div className={`grid ${loading ? 'v2-dim' : ''}`}>
-          {data.results.map((w) => <WinnerCard key={w.winner_id} w={w} onOpen={setOpen} />)}
+          {data.results.map((w) => (explorer && w.explorer
+            ? <ExplorerCard key={w.winner_id} w={w} m={Number(maxSup)} onOpen={setOpen} />
+            : <WinnerCard key={w.winner_id} w={w} onOpen={setOpen} />))}
         </div>
       )}
       <Pager data={data} page={page} setPage={setPage} />

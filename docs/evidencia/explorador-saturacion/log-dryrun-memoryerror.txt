@@ -1,0 +1,42 @@
+  114,302 scored clusters with 1 ≤ k ≤ 4 read from winners_v2
+  posteriors rebuilt from breakdown in 115.3 s: {'breakdown': 73723, 'upper_bound': 40579}
+  supplier identity: sg-v1 [option]; 245 accounts grouped
+  116310 PRODUCT clusters in build 'cv2.7'
+  167740 PRODUCT memberships loaded
+  sample: 3398 of 116310 clusters, 3700 member products
+  label overlay: 88 trusted labels on member pairs {'CLAUDE': 88}; 7 decisions overridden, 28 pairs added
+  148075 candidate pairs from pair_decisions (cv2.7); 609 judged pairs for q (gray SAME=108 DIFFERENT=405)
+Traceback (most recent call last):
+  File "C:\Users\guerr\Documents\mse-wt-saturacion\manage.py", line 23, in <module>
+    main()
+    ~~~~^^
+  File "C:\Users\guerr\Documents\mse-wt-saturacion\manage.py", line 19, in main
+    execute_from_command_line(sys.argv)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^
+  File "C:\Users\guerr\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\django\core\management\__init__.py", line 442, in execute_from_command_line
+    utility.execute()
+    ~~~~~~~~~~~~~~~^^
+  File "C:\Users\guerr\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\django\core\management\__init__.py", line 436, in execute
+    self.fetch_command(subcommand).run_from_argv(self.argv)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^
+  File "C:\Users\guerr\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\django\core\management\base.py", line 420, in run_from_argv
+    self.execute(*args, **cmd_options)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\guerr\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\django\core\management\base.py", line 464, in execute
+    output = self.handle(*args, **options)
+  File "C:\Users\guerr\Documents\mse-wt-saturacion\saturation_engine\management\commands\score_winners_v2.py", line 127, in handle
+    return self._explorer_only(build, opts)
+           ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+  File "C:\Users\guerr\Documents\mse-wt-saturacion\saturation_engine\management\commands\score_winners_v2.py", line 353, in _explorer_only
+    reload_info.update(self._reload(build, need, params, model, opts, say))
+                       ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\guerr\Documents\mse-wt-saturacion\saturation_engine\management\commands\score_winners_v2.py", line 414, in _reload
+    attach_pair_scores(data, cfg)
+    ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^
+  File "C:\Users\guerr\Documents\mse-wt-saturacion\saturation_engine\services\winners_v2\pair_scores.py", line 144, in attach_pair_scores
+    scores, linfo = load_pair_scores(c["pair_scores_version"], c.get("pair_scores_features_version"), wanted)
+                    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\guerr\Documents\mse-wt-saturacion\saturation_engine\services\winners_v2\pair_scores.py", line 76, in load_pair_scores
+    ok = [(a, b, p) for a, b, p, good, _ in rows if good]
+          ^^^^^^^^^
+MemoryError

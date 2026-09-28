@@ -326,6 +326,33 @@ descargas de hoy fallaron, aunque haya embedding) o `none`. La foto mostrada es 
 principal primero); si no hay, la principal resuelta.
 Sensibilidad de cada umbral: [informe §4.1](evidencia/ranking-v2/informe-cv2.3.md).
 
+**Economía externa de un pedido contraentrega en Colombia (D-409, H-424; fuentes secundarias, no auditadas).**
+Ninguna cifra de esta tabla sale de Dropi ni de datos propios de MSE: son de blogs especializados en dropshipping
+contraentrega LATAM (bibliografía completa en
+[research 06 §2.2](research/06-inventario-privado-baratijas-nombres-2026-09-28.md)), citadas aquí para que la
+próxima sesión no rehaga la búsqueda y quede explícito qué falta verificar con datos propios (una campaña real de
+MSE o del dueño):
+
+| concepto | rango citado (COP) | fuente |
+|---|---:|---|
+| flete urbano, hasta 1 kg | 10,500–15,000 | blogs de dropshipping contraentrega LATAM |
+| flete zona especial / rural | 18,000–25,000 | ídem |
+| comisión de la transportadora por recaudo contraentrega | 3–5 % del valor declarado (mínimo ≈ 3,000) | ídem |
+| comisión de la plataforma (Dropi) | 3–7 % del valor del producto | ídem |
+| costo por compra (CPA), Meta/TikTok Ads | 15,000–30,000 (un caso: 18,000–28,000 para productos de 90,000–180,000) | ídem |
+| costo de confirmar un pedido | 1,000–5,000 | ídem |
+| tasa de entrega | 65–80 % con confirmación previa; 50–60 % sin ella | ídem |
+| costo logístico de una devolución | 15,000–35,000 | ídem |
+| costo de las novedades por pedido entregado (ejemplo propio de un autor, 75 % de entrega) | 26,831 | un caso citado, no un promedio del sector |
+
+**Cálculo propio (no de una fuente única), a partir de las filas de arriba:** un pedido entregado carga entre
+≈ 30,500 y ≈ 65,800 COP de costos antes de ganancia. Comparado con la mediana de margen absoluto de los 22,710
+entregables de `cv2.7` (30,900 COP, H-423): la mitad de los entregables actuales apenas cubriría esos costos en el
+mejor de los casos. Es el contexto que motivó el piso `margin_abs_min_cop` de `ranking-v3` (§12.9): 20,000 COP queda
+por debajo del rango citado a propósito (es un **mínimo** — «no baratija» —, no una meta de rentabilidad; ver H-424 y
+D-393). **No verificado con datos propios de MSE ni de Dropi**: una campaña real es el siguiente paso si se quiere
+una cifra propia en vez de citada.
+
 ### 12.3 Orden `winner_score_v2` (D-233)
 
 Lexicográfico, codificado en un número para que la API pueda ordenar:
@@ -441,6 +468,49 @@ py manage.py score_winners_v2 --build cv2.5 --ranking ranking-v2m --ranking-only
 py -m pytest -q tests/test_winners_v2_ranking.py tests/test_api_v2.py tests/test_placeholder_photos.py
 ```
 
+### 12.9 `ranking-v3`: sin piso de precio, con piso de margen absoluto de 20,000 COP (D-393, adopta D-404/D-405)
+
+`RANKINGS["ranking-v3"]` = `ranking-v2m` con dos cambios en la compuerta (el orden no cambia):
+`gate.sale_price_min_cop = None` (la regla se apaga entera: el motivo `precio_bajo` **nunca** sale, ni siquiera
+cuando el precio de venta es desconocido — eso ya lo cubre `margen_desconocido`) y un gate nuevo
+`gate.margin_abs_min_cop = 20,000.0` (motivo nuevo `margen_absoluto_bajo`, añadido al final de `GATE_REASONS` /
+`REASON_LABELS` para no romper el orden de columnas de los informes existentes): si `f.margin_abs` (mediana cruda de
+`sugerido − venta` sobre los listados vendibles, sin el `markup_cap` del orden) es conocido y menor a 20,000, el
+candidato queda excluido. `margin_rel_min` sigue en 0.20, sin cambios frente a `ranking-v2m`.
+
+**Por qué (research 06, H-414, H-415, H-420…H-429).** `sale_price_min_cop` (17,000 COP) confundía «barato» con
+«baratija»: el producto 136588 («medias terapia magnética», H-415/H-422) cuesta 6,000 COP, se sugiere a 49,900
+(margen absoluto 43,900 COP, relativo 0.88) y tenía 1,534 unidades rotadas de inventario privado (H-414, señal de
+demanda no confirmada con Dropi) — quedaba excluido **solo** por el piso de precio. De seis compuertas alternativas
+simuladas (H-429), solo quitar el piso de precio y exigir margen absoluto ≥ 20,000 COP (además del relativo ≥ 0.20)
+rescata ese caso sin rescatar también uno de margen real bajo (2011689, margen absoluto 5,699 COP, H-422). El piso de
+20,000 es un **mínimo** («no baratija»), no una meta de rentabilidad: queda por debajo del rango de costos externos
+citado en H-424 (§12.2); la UI deja subirlo (explorador del agente-ui-filtros).
+
+**Validación D-405 sobre `cv2.7`, solo lectura** (simulada desde `ranking_breakdown` de `ranking-v2m` ya persistido,
+sin repuntuar; comandos, SQL y salidas completas en
+[2026-09-28-ranking-v3.md](evidencia/2026-09-28-ranking-v3.md)):
+
+| medición | `ranking-v2m` (hoy) | `ranking-v3` (simulado) |
+|---|---:|---:|
+| Entregables de `cv2.7` (49,802 candidatos) | 22,710 | **20,457** (−9.9 %; 4,516 pierden, 2,263 ganan) — confirma H-429(E) exacto |
+| De los 792 clústeres de 1 proveedor con rotación de inventario privado ≥ 50 (H-414/H-415) | 117 (confirma H-415) | **129** (+12 netos: 36 ganan, todos por `precio_bajo` solo y con margen absoluto sano 20,000–76,000; 24 pierden, incl. el de mayor rotación del conjunto, 4,248 unidades, margen absoluto 15,500) |
+| Entregables con costo del proveedor < 5,000 COP | — | **57** (0.28 %; confirma H-422/H-429 exacto) |
+
+Los 36 rescates de alta rotación cumplen el criterio de D-405 (margen absoluto sano, no un rescate solo por precio
+bajo). Revisión a ojo de los 57 baratos: 53 son bisutería/ferretería menor plausible; 2 dudosos (un título que
+describe un empaque de envío, no el producto; un título con un carácter roto). **Patrón no resuelto (H-468,
+propuesta D-445, no implementada):** las 57 filas baratas deben su margen absoluto a un sugerido inflado 5.0–10.0×
+la venta — por encima del `markup_cap` (3.2×) que el propio orden ya usa para no creerle al sugerido más allá de ese
+punto (§12.3) — así que si el piso se aplicara al margen **acotado** en vez del crudo, ninguna de las 57 pasaría (y
+tampoco una parte de los 36 rescates de rotación, que tienen un patrón más moderado pero igual mayoría por encima de
+3.2×). Queda como medición pendiente antes de decidir si el piso necesita esa guarda.
+
+Uso: `score_winners_v2 --build <b> --ranking ranking-v3 [--ranking-only]`; el informe y la exportación al tester
+(`ranking_report.py --ranking ranking-v3`, `export_winners_for_tester.py`, que lee el `ranking_version` persistido)
+ya lo reconocen sin cambios propios. Tests: `tests/test_winners_v2_ranking.py` (compuerta pura y comando de extremo
+a extremo); los 134 tests preexistentes de ranking/API/fotos-marcador no cambian de resultado (regresión).
+
 ## 13. Base de verificación `claude` y etiquetas superpuestas al build (`wv2.4`, **propuesta** D-321)
 
 **Problema.** En `cv2.5` el 39 % de los candidatos (20,200) sale VERIFIED o UNVERIFIED sin que nadie haya mirado un par, y
@@ -495,3 +565,117 @@ py manage.py score_winners_v2 --build cv2.5 --ranking ranking-v2 --dry-run --jso
 py manage.py score_winners_v2 --build cv2.5 --ranking ranking-v2 [--no-label-overlay]
 py -m pytest -q tests/test_winners_v2_claude_basis.py tests/test_verif_queue.py
 ```
+
+## 14. Explorador por saturación `sat-v1`: P(S ≤ m) para m = 1…4 (**propuesta**, D-420…D-429)
+
+Propuesta del agente-ui-filtros (noche del 27→28 de septiembre). Pedido del dueño: «pocos proveedores» es relativo
+(unos dropshippers aceptan 2, otros 3 o 4) y la página debe dejar elegir y filtrar por puntaje, número de proveedores y
+margen, descartando baratijas. En `cv2.7` todos los candidatos tienen k = 1 (H-410): el producto solo ofrecía «un
+proveedor». No cambia nada de v1 ni de ranking-v2: `p_low_saturation`, `is_candidate`, `rank`, `winner_score`,
+`verification_status` y las columnas de ranking siguen como se escribieron. Código:
+`saturation_engine/services/winners_v2/explorer.py`, `stats.p_le` / `stats.s_credible_interval`, comando
+`score_winners_v2 --explorer | --explorer-only`, API `?max_suppliers=` ([ui-v2.md](ui-v2.md)). Evidencia:
+[2026-09-28-explorador-saturacion.md](evidencia/2026-09-28-explorador-saturacion.md).
+
+### 14.1 Modelo: el mismo posterior leído en m
+
+- **P(S ≤ m | datos)** = la función de distribución del posterior de la §2 en `m` (`stats.p_le`): mismo prior, π,
+  ρ, λ, unidades pendientes `q_j` e identidades `sg-v1`. `P(S ≤ 2)` es exactamente `p_low_saturation`. No hay
+  parámetros nuevos.
+- **Intervalo creíble 90 % del número real de proveedores** (`stats.s_credible_interval`, colas iguales): `[lo, hi]`
+  con `P(S < lo) ≤ 0.05` y `P(S ≤ hi) ≥ 0.95`. La UI lo muestra como «probable: 1–2 (90 %)». Con λ > 0 un clúster de
+  k = 2 puede empezar en 1 (un intruso).
+- **Elegible para m** (`explorer.eligibility`): lo de v1 con el umbral `m` en vez de 2: ≥ 1 proveedor vendible,
+  `min_listings`, algún listado vendible con precio ≥ 1,000 COP (v1 no lo comprobaba detrás de «k > 2»; aquí se
+  comprueba siempre), `k ≤ m` y no *rechazado para m* (`k + proveedores_juzgados_iguales ≥ m + 1`; para m = 2 es el
+  REJECTED de v1).
+- **Seleccionado para m**: la FDR bayesiana de la §4 (α = 0.10, tope local lfdr ≤ 2α = 0.20) sobre los elegibles con
+  `p = P(S ≤ m)`. **Para m = 2 la selección es la de v1 (`is_candidate`)**: la vista 2 contiene exactamente la lista
+  del tester.
+- **Vista «≤ m proveedores»** = clústeres seleccionados para algún `j ≤ m` (`sat_view_m` = el menor): las vistas están
+  anidadas, «hasta 3» siempre contiene todo lo de «1» y «hasta 2». La tasa esperada de falsos de la vista bajo «S ≤ m»
+  (media de `1 − P(S ≤ m)`) se informa por m (`view_fdr`); como cada miembro seleccionado para `j ≤ m` tiene
+  `P(S ≤ m) ≥ P(S ≤ j)`, nunca supera la del conjunto seleccionado para j.
+
+### 14.2 Valor, orden y demanda
+
+- **Compuerta de valor en todo clúster con 1 ≤ k ≤ 4** (la del `ranking_version` del build; `ranking-v2m` en `cv2.7`),
+  sea candidato o no: `gate_passed` y los valores (`value_sale_price`, `value_margin_abs`, `value_margin_rel`). Un
+  candidato ya evaluado por el ranking conserva esa evaluación (`ranking_breakdown`), así que los entregables de la vista
+  2 son los `is_deliverable` del build; el resto se evalúa con los listados de hoy (§12.6, límite 1).
+- **Orden de la vista m** (`score_m`, D-422): `banda(P(S ≤ m)) + value_score`, con `value_score = cubeta_margen/10 +
+  señales/100 + fracción_margen/10⁴`: la misma forma lexicográfica de `winner_score_v2` (§12.3) con la banda de riesgo
+  calculada sobre `1 − P(S ≤ m)`. Sin pesos nuevos. La UI lo llama «puntaje ★» (5,43 = seguridad 5, margen 4, 3 señales).
+- **Indicio de demanda** (D-425, H-414): por clúster, dropshippers distintos (que no son el proveedor del listado) con
+  el producto en un inventario privado de Dropi (`demand_users`) y unidades que salieron de esos inventarios
+  (`demand_units` = Σ max(`last_quantity_separed` − `stock`, 0); semántica inferida, no confirmada). Solo conteos:
+  los usuarios nunca salen de la BD. Es orden y filtro opcional (`ordering=demand`, `min_demand`), no entra en
+  `score_m`: muchos dropshippers con inventario también es más competencia entre dropshippers.
+
+### 14.3 Dos maneras de calcularlo
+
+1. `score_winners_v2 --explorer` (builds nuevos, p. ej. `cv2.8`): del posterior de la propia corrida; exacto. El
+   `breakdown` de cada ganador añade `p_le` y `s_ci90`.
+2. `score_winners_v2 --explorer-only` (build ya puntuado, **sin repuntuar**): reconstruye cada posterior desde el
+   `breakdown` guardado (k, ρ, λ, prior, π, soporte y las unidades `(q, tamaño)`). `breakdown.pending.units` guarda **como
+   mucho 10 unidades** (§8): para esos clústeres las unidades guardadas dan una **cota superior** de P(S ≤ m) (las que
+   faltan solo añaden proveedores). Un clúster truncado cuya cota todavía podría entrar en una vista se **re-puntúa**
+   con la evidencia de hoy y los parámetros fijados del build (prior, λ, `q` por tramo, `q_accept`, π, recalibración,
+   `ps2`; solo los `p_same` de sus pares); los demás conservan la cota (`p_source = upper_bound`) y **no entran en
+   ninguna vista** salvo la 2 (la de v1). En todos, `p_le2` es el `p_low_saturation` guardado (exacto). Escribe solo las
+   columnas del explorador; un `score_winners_v2` normal sin `--explorer` las borra (describirían otra puntuación).
+
+Persistencia: migración `0025_winner_saturation_explorer` (columnas nulas `p_le1…p_le4`, `sat_view_m`, `gate_passed`,
+`value_sale_price`, `value_margin_abs`, `value_margin_rel`, `value_score`, `demand_users`, `demand_units`,
+`explorer_version`, `explorer_breakdown`; índice parcial `(build_version, sat_view_m)` creado con `CONCURRENTLY`).
+`build_registry.summary["explorer"]` guarda los conteos por m.
+
+### 14.4 Resultado en `cv2.7` (escrito el 27 sep a las 23:21, [evidencia](evidencia/2026-09-28-explorador-saturacion.md))
+
+| m | en la vista | por k | entregables | … con ganancia ≥ 20,000 COP | FDR de la vista |
+|---:|---:|---|---:|---:|---:|
+| 1 | 34,144 | k=1 | 15,730 | 12,614 | 0.100 |
+| 2 | 49,802 (= candidatos v1) | k=1 | 22,710 (= `is_deliverable`) | 18,194 | 0.055 |
+| 3 | 56,567 | k=1: 55,486 · k=2: 1,081 | 26,166 | 20,896 | 0.039 |
+| 4 | 61,303 | k=1: 59,729 · k=2: 1,574 | 28,510 | 22,745 | 0.030 |
+
+- Con π = 0.69 un clúster de k = 1 sin parecidos pendientes tiene P(S ≤ 1, 2, 3, 4) = 0.908, 0.978, 0.994, 0.9985: el
+  catálogo que no vimos (31 %) puede esconder otro proveedor. Los k = 2 entran recién con m = 3 (669 entregables) y m = 4
+  (959). **Ningún k = 3 o 4 entra en «hasta 4»**: su P(S ≤ 4) media es 0.049 / 0.008 y ninguno llega a 0.8 (H-440). Para
+  verlos igual, «incluir los inseguros» (`scope=all`) los lista con su probabilidad.
+- m = 1 lo limita la FDR del conjunto (0.100, corte 0.837); m = 2…4, el tope local lfdr ≤ 0.20 (corte 0.800). Las vistas
+  salen anidadas sin necesidad de la unión (ningún clúster entra solo por anidamiento).
+- Huella md5 de las columnas v1 y ranking-v2 de los 116,310 ganadores igual antes y después de escribir; la API por
+  defecto devuelve las mismas tarjetas.
+
+### 14.5 Limitaciones
+
+1. **π manda.** Con π = 0.6897 (D-340, D-360) los k ≥ 3 nunca son «pocos» con 80 % de seguridad. Si π sube con el censo
+   (segunda pasada del scraper), las vistas 3 y 4 crecen solas; el explorador no fija π.
+2. **Identidades.** k cuenta identidades `sg-v1`, que une pocas cuentas del mismo negocio (H-413): algunos k = 2 son un
+   solo proveedor con dos cuentas («King Jackets» / «king Jackets COL»). `sg-v2` (D-430…D-433, fusionada después de esta
+   rama) debería mejorarlo al repuntuar.
+3. **`--explorer-only` sobre un build viejo** mezcla la foto del build (73,723 clústeres exactos) con la evidencia de hoy
+   en los 3,398 truncados re-puntuados (deriva de P(S ≤ 2) máx. 0.059 por etiquetas nuevas) y los 37,181 con cota que no
+   entran en ninguna vista salvo la 2: alguno podría entrar en la 1, 3 o 4 con la cuenta exacta. `--explorer` en el build
+   nuevo no tiene este límite.
+4. **La compuerta de los no candidatos** se evalúa con los listados de hoy (§12.6.1); los candidatos conservan la del
+   ranking. La compuerta es la de la versión de ranking del build (hoy `ranking-v2m`; con `ranking-v3`, D-393, cambia sola
+   al repuntuar): el código no la fija.
+5. **Demanda** es un indicio de semántica inferida (H-414) y también mide competencia entre dropshippers; no entra en el
+   puntaje.
+6. `winners_v2.breakdown` sigue guardando solo 10 unidades pendientes; el explorador de builds nuevos no lo necesita.
+
+### 14.6 Cómo re-ejecutar
+
+```bash
+py manage.py migrate saturation_engine 0025
+py manage.py score_winners_v2 --build cv2.8 --pair-scores-version ps2 --ranking ranking-v3 --pi <π> --q-logit-shift 1.73 --explorer
+py manage.py score_winners_v2 --build cv2.7 --explorer-only [--dry-run] [--explorer-no-reload] [--explorer-gate ranking-v2m] --json-out r.json
+py scripts/explorer_report.py --build cv2.7 --min-margin 20000 --sample 10 --out docs/evidencia/explorador-saturacion/informe-cv2.7.md
+py -m pytest -q tests/test_winners_v2_explorer.py tests/test_api_v2.py
+```
+
+`--explorer-only` sobre `cv2.7` tardó 442 s (reconstrucción 131 s, re-puntuación de 3,398 truncados ≈ 197 s, compuerta de
+64,500 clústeres ≈ 50 s) más 639 s de escritura, con ≈ 2.4 GB de memoria; comprobar antes la memoria comprometida
+(regla del orquestador: lanzar solo con < 50 GB comprometidos).

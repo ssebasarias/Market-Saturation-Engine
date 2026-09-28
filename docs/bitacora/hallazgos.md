@@ -2036,4 +2036,158 @@ Tamaño máximo de clúster según el método (T12):
 ## H-415 · 2026-09-27 · [Ganadores] De 792 productos de un solo proveedor con demanda demostrada (rotación ≥ 50 unidades) solo 117 llegan a entregables; la compuerta `precio_bajo` tumba productos de margen alto
 - SQL de solo lectura sobre `cv2.7` (22:38; consulta en `docs/evidencia/2026-09-27-demanda-inventario-privado-top.sql`): clústeres PRODUCT por k con rotación de inventario privado (H-414) ≥ 50 / ≥ 200: k=1 792 / 332; k=2 195 / 78; k=3 98 / 40; k=4 26 / 9. De los 792 de k=1: 379 no son candidatos (P(S≤2) media 0.33), 117 entregables y ≈ 296 candidatos fuera por la compuerta (`precio_bajo` en 142, margen bajo o desconocido en ≈ 153, título genérico o sin foto en el resto).
 - `precio_bajo` (< 17,000 COP de costo) confunde barato con baratija: «MEDIAS TERAPIA MAGNÉTICA» (136588) cuesta 6,000 y se sugiere a 49,900 (margen ≈ 43,900 COP), P(S≤2) 0.98, 1,534 unidades rotadas → excluida. En cambio pasan productos de margen pequeño. La baratija debería definirse por margen absoluto/relativo (lo mide el agente-investigacion-3).
+- **Corregido por H-461** (agente-higiene-3, 22:56): «40 días de viaje en silencio» (2244985) y «Millonario Instantaneo +40 Dias de Viaje» (2245087) **no son digitales**: son libros físicos de la tienda «Mercado Libros» (251 libros de bolsillo); siguen siendo `PRODUCT`.
 - Ruido en la cabeza de la rotación: pseudoproductos de servicio («DESPACHO EXPRESS & PRIORITARIO», «DESPACHO ASEGURADO», «PEDIDO»; precio 1 COP) y productos digitales («40 días de viaje en silencio», «Millonario instantáneo»): la higiene no los marca como no-producto. Lista de los 40 primeros: `docs/evidencia/2026-09-27-demanda-inventario-privado-top30.txt`.
+
+<!-- agente-investigacion-3: H-420 … H-429 (rama docs/research-06). Evidencia: docs/research/06-inventario-privado-baratijas-nombres-2026-09-28.md -->
+
+## H-420 · 2026-09-27 · [Investigación 06] `privated_product` (booleano, singular) es un campo distinto de `private_product_inventories`: solo 1 de 193,870 productos activos lo tiene en `True`
+- SQL de solo lectura: producto 2135953 «Ocuz Lumina Kojic» (proveedor 879201), `sale_price` y `suggested_price` = 1.00 COP (precios de marcador, no reales). Consistente con la muestra de 5,356 productos del índice que citó el orquestador (todas `False`, mensaje 22:45 del 27): el campo existe pero casi nunca se usa.
+- Hipótesis **no verificada** (n = 1): marca un borrador del proveedor aún sin publicar del todo, no una restricción de venta. No alcanza para confirmar nada con un solo caso.
+- Evidencia: [research 06 §1.1](../research/06-inventario-privado-baratijas-nombres-2026-09-28.md).
+
+## H-421 · 2026-09-27 · [Investigación 06] Ninguna fuente pública de Dropi explica `private_product_inventories` ni usa el término «inventario privado»; la analogía con un competidor (Hoko) no se pudo verificar leyendo la página
+- Búsquedas en dropi.co/mx/cl/ec/ar, su blog, sus términos y condiciones, su academia, YouTube y una documentación de su API en Scribd no devolvieron el término ni una explicación del campo. Los términos de Dropi Chile (revisión nov-2025) y el blog de contraentrega de dropi.co dieron 404 al leerlos directamente; los dos documentos de Scribd solo mostraron la portada, sin cuerpo legible.
+- Un resultado de búsqueda describe la función «stocks privados» de Hoko (otra plataforma de dropshipping contraentrega en Colombia): apartar inventario de un producto que vende bien para asegurar disponibilidad. Compatible con `last_quantity_separed` de Dropi, pero **2 intentos de lectura directa de la página no reprodujeron la cita**: queda marcada no verificada.
+- Ninguna fuente, verificada o no, sugiere que el inventario privado restrinja quién puede vender un producto.
+- Evidencia: [research 06 §1.2 y bibliografía](../research/06-inventario-privado-baratijas-nombres-2026-09-28.md).
+
+## H-422 · 2026-09-27 · [Investigación 06] Dos casos de H-415 confirmados de forma independiente: `precio_bajo` excluye un producto con 43,900 COP de margen absoluto y demanda alta; una compuerta sin piso de precio (margen absoluto + relativo) los distingue bien de la «baratija» real
+- SQL de solo lectura sobre `cv2.7` (27 sep), independiente de la del orquestador: cluster 467532 (producto 136588, «medias terapia magnética») precio 6,000 / sugerido 49,900 / margen absoluto **43,900 COP** (relativo 0.88), excluido solo por `precio_bajo`; cluster 541203 (producto 2011689, «elimina células muertas») precio 13,200 / sugerido 18,899 / margen absoluto 5,699 COP (relativo 0.30), también excluido solo por `precio_bajo` — coincide con `docs/evidencia/2026-09-27-demanda-inventario-privado-top30.txt` línea 35.
+- Con una compuerta de margen absoluto ≥ 20,000 COP y relativo ≥ 0.20, **sin piso de precio**: el primero pasa, el segundo no. El piso de precio actual (17,000 COP) no distingue los dos casos; el margen absoluto sí.
+- Riesgo medido: de 20,457 candidatos que pasarían una compuerta así (sobre el pool de 40,121 que pasan las demás reglas), **57 (0.28 %) tienen precio del proveedor < 5,000 COP** — revisar a mano antes de aplicar, por el ruido que señala H-415 (pseudoproductos «DESPACHO EXPRESS», «PEDIDO» a 1 COP; libros digitales).
+- Evidencia: [research 06 §2.4](../research/06-inventario-privado-baratijas-nombres-2026-09-28.md); H-415.
+
+## H-423 · 2026-09-27 · [Investigación 06] La mitad de los 22,710 entregables de `cv2.7` tiene menos de 30,900 COP de margen absoluto; 4 de cada 10 tiene menos de 30,000
+- SQL de solo lectura sobre `winners_v2.ranking_breakdown->'gate'->'values'` (build `cv2.7`, `is_deliverable`): p10 = 13,000, p25 = 20,000, p50 = 30,900 COP de margen absoluto (`sugerido − venta`). Por debajo de 10,000: 1,070 (4.7 %); de 15,000: 2,716 (12.0 %); de 20,000: 4,516 (19.9 %); de 25,000: 7,738 (34.1 %); de 30,000: 9,903 (43.6 %); de 40,000: 13,923 (61.3 %).
+- Comparado con la economía externa citada en H-424 (≈ 30,500–65,800 COP de costos por pedido entregado, fuentes no oficiales), entre el 44 % y el 61 % de los entregables actuales tienen un margen absoluto que apenas cubriría esos costos en el mejor de los casos.
+- Evidencia: [research 06 §2.3](../research/06-inventario-privado-baratijas-nombres-2026-09-28.md).
+
+## H-424 · 2026-09-27 · [Investigación 06] Economía de un pedido contraentrega en Colombia, de fuentes secundarias no oficiales: flete 10,000–25,000 COP, comisión de plataforma 3–7 %, CPA 15,000–30,000 COP, entrega exitosa 65–80 %
+- Cifras de blogs especializados en dropshipping contraentrega LATAM (bibliografía del documento 06; ninguna es de Dropi directamente): flete urbano hasta 1 kg 10,500–15,000 COP, zona especial/rural 18,000–25,000; comisión de la transportadora por recaudo contraentrega 3–5 % del valor declarado (mínimo ≈ 3,000 COP); comisión de la plataforma (Dropi) 3–7 % del valor del producto; costo por compra (CPA) en Meta/TikTok Ads 15,000–30,000 COP (un caso citado: 18,000–28,000 para productos de 90,000–180,000 COP); costo de confirmar un pedido 1,000–5,000 COP; tasa de entrega 65–80 % con confirmación previa, 50–60 % sin ella; costo logístico de una devolución 15,000–35,000 COP; un ejemplo propio de un autor: con 75 % de entrega exitosa, el costo de las novedades distribuido entre los pedidos entregados fue 26,831 COP en un caso real.
+- Cálculo propio (no de una fuente única) a partir de esas cifras: un pedido entregado carga entre ≈ 30,500 y ≈ 65,800 COP de costos antes de ganancia.
+- Evidencia: [research 06 §2.2 y bibliografía](../research/06-inventario-privado-baratijas-nombres-2026-09-28.md).
+
+## H-425 · 2026-09-27 · [Investigación 06] El margen relativo excluye candidatos con menos plata real por unidad que el precio mínimo: mediana 5,000 COP frente a 11,000 COP
+- SQL de solo lectura sobre `cv2.7`: de 8,004 candidatos excluidos solo por `precio_bajo` (precio < 17,000 COP, margen relativo ya ≥ 0.20), la mediana de margen absoluto es 11,000 COP (28.3 % ≥ 20,000; 38.2 % ≥ 15,000). De 7,698 candidatos excluidos solo por `margen_bajo` (margen relativo < 0.20, precio ya ≥ 17,000), la mediana es 5,000 COP (20.8 % ≥ 20,000; 25.0 % ≥ 15,000).
+- El filtro de margen relativo hace, en mediana, más trabajo real que el de precio mínimo — pero H-422 muestra que el de precio mínimo también deja fuera casos con mucho margen absoluto cuando el precio de costo es bajo.
+- Evidencia: [research 06 §2.4](../research/06-inventario-privado-baratijas-nombres-2026-09-28.md).
+
+## H-426 · 2026-09-27 · [Investigación 06] 6 patrones de nombre distinto para el mismo producto en 38 pares SAME/VARIANT sin ninguna palabra en común entre títulos
+- De 377 pares etiquetados (fuente CLAUDE: 280 SAME, 97 VARIANT, 1,498 DIFFERENT, 79 UNSURE), 38 pares SAME/VARIANT tienen Jaccard de palabras (≥ 3 letras) = 0. Patrones, con ejemplos por `product_id`: (a) sinónimo regional (morral/maleta/bolso/canguro; audífonos/auriculares; máquina de afeitar/afeitadora/patillera; estante/repisa/bandeja); (b) español/inglés (freidora de aire/air fryer; pistola de masaje/massage gun); (c) marca frente a genérico (Bharara King ↔ «perfume ... edp»; Q-Lion ↔ «potenciador cápsula»; Geemy ↔ «gm566»); (d) código de proveedor persistente (H-427); (e) error tipográfico o transliteración (comprensor/compresor; ashawagandha/ashawanda); (f) título no informativo en un lado (H-428).
+- Evidencia: [research 06 §3.2](../research/06-inventario-privado-baratijas-nombres-2026-09-28.md).
+
+## H-427 · 2026-09-27 · [Investigación 06] En 2 de los 38 pares, un código corto de proveedor (tipo SKU) persiste igual en ambos títulos aunque el resto del texto cambie del todo
+- Ejemplos: productos 274796↔399371, ambos títulos incluyen «a9» («mini cámara espía a9 gravador voz wifi» ↔ «camara a9 con imán y wifi, recargable»); productos 1724282↔1923992, ambos incluyen «k9» («micrófono inalámbrico k9» ↔ «microfono solapa sencillo k9 tipo c + p»). Ninguno de los dos casos comparte ninguna otra palabra de ≥ 3 letras.
+- Señal léxica barata (una expresión regular sobre tokens alfanuméricos cortos) que hoy no participa en `retrieval-v2` ni en las bandas de `bands-v3`/`bands-v4`.
+- Evidencia: [research 06 §3.4](../research/06-inventario-privado-baratijas-nombres-2026-09-28.md).
+
+## H-428 · 2026-09-27 · [Investigación 06] 2 de 377 pares etiquetados tienen un título no informativo en un lado («en modificación», una frase publicitaria) en vez de un nombre de producto
+- Productos 670768 y 314656 tienen como título literal «en modificacion» en dos pares distintos; el producto 603040 tiene como título una frase de marketing («si prefieres los zumos naturales y frescos…») en vez de un nombre. No es un problema de sinónimos sino de higiene de datos: ningún diccionario de sinónimos recupera un producto cuyo título no lo describe.
+- No medido cuántos hay en todo el catálogo (fuera de alcance de esta tarea; D-406).
+- Evidencia: [research 06 §3.2](../research/06-inventario-privado-baratijas-nombres-2026-09-28.md).
+
+## H-429 · 2026-09-27 · [Investigación 06] Seis compuertas de valor alternativas sobre `cv2.7`: entre 13,819 y 20,457 entregables (frente a 22,710 actuales); solo la que quita el piso de precio distingue bien los dos casos de H-422
+- Sobre el pool de 40,121 candidatos que pasan todas las reglas de la compuerta salvo precio/margen (SQL de solo lectura, `cv2.7`): (A) actual, precio ≥17,000 y margen relativo ≥0.20 → 22,710; (B) precio ≥17,000 y margen absoluto ≥20,000 → 19,795; (C) precio ≥17,000 y margen absoluto ≥25,000 → 16,130; (D) precio ≥15,000, margen absoluto ≥20,000 y margen relativo ≥0.15 → 19,602; (E) margen absoluto ≥20,000 y margen relativo ≥0.20 **sin piso de precio** → 20,457; (F) precio ≥17,000 y margen absoluto ≥30,000 → 13,819.
+- Solo (E) rescata al producto 136588 (H-422) y sigue excluyendo al 2011689; ninguna de las demás lo hace porque las dos exigen precio ≥15,000-17,000 COP.
+- No se aplicó ninguna: son simulaciones de solo lectura para comparar antes de proponer un cambio (D-404).
+- Evidencia: [research 06 §2.5](../research/06-inventario-privado-baratijas-nombres-2026-09-28.md).
+## H-460 · 2026-09-27 · [Higiene] `listing_kind` no marcaba «despacho express/asegurado», un «PEDIDO» suelto ni ebooks; 10 de 194,566 `PRODUCT` activos cambian, 0 falsos positivos revisados
+- H-415 señaló 3 ejemplos concretos (156592, 577848, 1909466) que `classify_listing` dejaba `PRODUCT`. SQL de solo lectura sobre `mse_dev` (agente-higiene-3, rama `fix/listing-kind-3`): «despacho» seguido de `express`/`prioritari[oa]`/`asegurado` (nunca solo «despacho prioritario», que ya cubría una regla existente) aparece en 5 títulos (156592, 188091, 359407, 577848, 2077132; el sexto, `989878` «Despacho Gafas», es un producto real y no debe atraparse); un título completo `pedido(s)` aparece en 1 (1909466).
+- Se corrió `classify_listing` real (no una aproximación en SQL) de esta rama sobre los 194,566 listings activos `PRODUCT` de `mse_dev`: exactamente 10 cambian de tipo por las reglas nuevas (5 `SHIPPING_FEE`, 4 `DIGITAL`, 1 `SERVICE_OR_ADJUSTMENT`); otros 15 ya deberían cambiar con reglas *viejas* pero son backlog de productos nuevos sin higiene todavía (`normalize_products` pendiente, no un bug de esta rama).
+- Se probaron a mano los falsos positivos más obvios antes de fijar el patrón: «Despacho Gafas» (85,000 COP, producto real) queda `PRODUCT` porque «gafas» no está en la lista cerrada de palabras; «Ajuste de pedido» sigue cubierto por la regla `price_adjustment` existente, no por la nueva (que exige título completo). 0 falsos positivos en la muestra revisada.
+- Evidencia: [`docs/evidencia/2026-09-28-listing-kind-3.md`](../evidencia/2026-09-28-listing-kind-3.md); reglas en `docs/hygiene.md` §3; commit en `fix/listing-kind-3`.
+
+## H-461 · 2026-09-27 · [Higiene] Los 2 «productos digitales» de ejemplo de H-415 (40 días de viaje…, Millonario Instantaneo…) son libros físicos reales, no ebooks: H-415 los caracterizó mal
+- Ninguno de los 2 títulos que H-415 citaba como «producto digital» (2244985, 2245087) contiene `ebook/pdf/curso/audiolibro/libro digital`; una regla de título no puede ni debe atraparlos.
+- SQL de solo lectura: ambos son de la tienda «Mercado Libros» (`raw_data->'user'->>'store_name'`), que vende 251 libros físicos reales y conocidos (4 tomos de Harry Potter, «El Principito», «Padre Rico Padre Pobre»…) a 10,900–75,000 COP; donde hay peso/dimensiones (≈40 de 251) siempre es el mismo formato de bolsillo (1.00 kg, 1×16×21 cm). Los 2 productos en cuestión no tienen `description`/`weight`/`dims`, pero eso es la norma en esa tienda (≈84 % de sus 251 productos, incluidos Harry Potter y El Principito), no una señal de «digital».
+- No se creó ninguna regla para «detectar» estos 2 casos: quedan `PRODUCT` a propósito. El «patrón digital» de 44 títulos que citaba H-415 a las 22:41 no se pudo reproducir con una regla de título segura salvo para los 4 ebooks reales de H-460; si el conteo de 44 salió de otra heurística (p. ej. tienda/categoría), no quedó documentada y no se puede auditar.
+- Evidencia: [`docs/evidencia/2026-09-28-listing-kind-3.md`](../evidencia/2026-09-28-listing-kind-3.md) §1.4.
+
+## H-465 · 2026-09-27 · [Ganadores] `ranking-v3` simulado sobre `cv2.7` confirma H-429(E) exacto: 20,457 entregables frente a 22,710 de `ranking-v2m` (D-405)
+- `cv2.7` está entero puntuado con `ranking-v2m` (116,310 filas, un solo `ranking_version`); `ranking-v2m` y `ranking-v3` comparten cada regla salvo `sale_price_min_cop` (apagada en v3) y el nuevo `margin_abs_min_cop` (20,000 COP), así que v3 se simula por SQL desde `ranking_breakdown` ya persistido, sin repuntuar (D-405 lo exige de solo lectura). SQL de solo lectura: `docs/evidencia/2026-09-28-ranking-v3/01-v3-vs-v2m-cv2.7.sql`.
+- 49,802 candidatos: **22,710 entregables con `ranking-v2m`**, **20,457 con `ranking-v3`** (−9.9 %) — coincide dígito a dígito con la simulación de H-429(E) del 2026-09-27. 4,516 pierden (margen absoluto < 20,000 COP), 2,263 ganan (antes excluidos solo por `precio_bajo`, con margen absoluto ≥ 20,000).
+- Evidencia: [2026-09-28-ranking-v3.md §1](../evidencia/2026-09-28-ranking-v3.md).
+
+## H-466 · 2026-09-27 · [Ganadores] Los 792 clústeres de alta rotación de inventario privado (H-415) confirman 117 entregables con `ranking-v2m`; `ranking-v3` sube a 129 (+12 netos), rescatando solo casos de margen absoluto sano
+- Misma consulta base de H-415 (`docs/evidencia/2026-09-27-demanda-inventario-privado-top.sql`) sin el `LIMIT 40`, con `k=1` y rotación ≥ 50: **792 clústeres, 414 candidatos, 117 entregables con `ranking-v2m`** — confirma H-415 exacto. Con `ranking-v3` simulado: **129 entregables** (36 ganan, 24 pierden).
+- Los 36 que ganan estaban excluidos **solo** por `precio_bajo` y los 36 tienen margen absoluto ≥ 20,000 COP (20,000–76,000) y relativo 0.57–0.90 — incluye el caso ya conocido de H-422 (clúster 467532, producto 136588 «medias terapia magnética», rotación 1,534). Ninguno de los 36 es un rescate «solo por precio bajo»: cumple D-405 (el gate no debería rescatar sin margen sano).
+- Los 24 que pierden pasaban precio y margen relativo pero su margen absoluto crudo es < 20,000 COP; el de mayor rotación del conjunto (clúster 496502, 4,248 unidades, precio 17,500 / sugerido 33,000, margen absoluto 15,500) queda excluido pese a tener la demanda medida más alta de los 792 — costo esperado del piso, ya señalado en D-393.
+- Evidencia: [2026-09-28-ranking-v3.md §2](../evidencia/2026-09-28-ranking-v3.md).
+
+## H-467 · 2026-09-27 · [Ganadores] Los 57 entregables de `ranking-v3` con costo < 5,000 COP (H-422/H-429) confirmados exactos; revisión a ojo: 53 productos plausibles, 2 dudosos
+- SQL de solo lectura sobre `cv2.7`: **57 filas**, coincide exacto con la simulación de H-422/H-429 (0.28 % de los 20,457). Costo 2,500–4,990 COP, sugerido 23,000–40,000, margen absoluto 20,000–36,000.
+- Revisión manual (título, costo, sugerido): 53 de 57 son bisutería/ferretería menor plausible a ese precio (pines de uñas, esferos, tajalápices, adaptadores, llaveros, cables). 2 dudosos: clúster 546629 «caja blanca envios» (2,800/25,000, el título describe un empaque, no el producto — posible no-producto mal clasificado) y clúster 486183 «cinta para enmascarar adhesiva 20m 1/2 ̈» (título con un carácter roto, U+0308 suelto — calidad de dato, no error de precio).
+- Evidencia: [2026-09-28-ranking-v3.md §3](../evidencia/2026-09-28-ranking-v3.md), salida completa en [05-baratos-menos-5000-salida.txt](../evidencia/2026-09-28-ranking-v3/05-baratos-menos-5000-salida.txt).
+
+## H-468 · 2026-09-27 · [Ganadores] Los 57 entregables baratos de `ranking-v3` deben su margen absoluto a un sugerido inflado (5.0–10.0× la venta): con margen acotado (`markup_cap` 3.2×) ninguno pasaría
+- Medido sobre los 57 de H-467: cociente sugerido/venta (`markup`) entre 5.01× y 10.00× (mediana 8.00×), todos por encima del `markup_cap` (3.2×) que `winner_score_v2` ya usa para no creerle al sugerido más allá de ese punto (`docs/winners-v2.md §12.3`). Si `margin_abs_min_cop` se aplicara al margen **acotado** (`min(sugerido, 3.2×venta) − venta`) en vez del crudo, **0 de las 57 pasarían**.
+- Medido también sobre los 36 rescates limpios de H-466: `markup` 2.33×–8.32× (mediana 3.48×), venta 6,000–16,500 COP — más moderado que los 57 baratos pero la mayoría también por encima de 3.2×. Una guarda de margen acotado no es gratis: afectaría también a una parte de los rescates de alta rotación, no solo a los baratos; falta medirla sobre el conjunto completo de 20,457 antes de decidir.
+- Evidencia: [2026-09-28-ranking-v3.md §3 (propuesta)](../evidencia/2026-09-28-ranking-v3.md); propuesta **no implementada**, D-445.
+
+## H-469 · 2026-09-27 · [Higiene] Un pseudoproducto «pedido <nombre>» (H-415) ya es entregable hoy con `ranking-v2m` y sigue siéndolo con `ranking-v3`: no es un problema nuevo del piso de margen
+- De 8 candidatos de `cv2.7` con «despacho» o «pedido» en el título, 7 fallan `margen_bajo` o `titulo_generico` (sugerido ≈ venta en los pedidos personalizados reales, o título de una sola palabra) en ambos rankings. 1 (clúster 525985, «pedido arlethh», 18,000/58,000, margen absoluto 40,000) **ya es `is_deliverable = true` con `ranking-v2m` en `cv2.7` hoy** (`rank_v2` 10,687) y sigue siéndolo con `ranking-v3`: un nombre propio en el título no dispara `titulo_generico` (≥ 2 palabras informativas) ni ninguna otra regla.
+- No es un defecto introducido por `ranking-v3` (ya pasaba con `ranking-v2m`); la regla de higiene h2 de D-440 (title «PEDIDO» suelto → `SERVICE_OR_ADJUSTMENT`) tampoco lo alcanza porque el título no es solo «pedido». Queda para quien mantenga la higiene, fuera del alcance de esta tarea.
+- Evidencia: [2026-09-28-ranking-v3.md §4](../evidencia/2026-09-28-ranking-v3.md), SQL en [08-pseudo-productos-pedido.sql](../evidencia/2026-09-28-ranking-v3/08-pseudo-productos-pedido.sql).
+<!-- agente-proveedores-2: H-450 … H-459 (identidad de proveedor sg-v2 por catálogo compartido; rama feat/supplier-identity-v2). Evidencia: docs/evidencia/2026-09-28-supplier-identity-v2.md -->
+
+## H-450 · 2026-09-27 · [Proveedores] La hora de subida de cada foto está en su nombre de archivo, y dos cuentas que suben la misma foto en el mismo minuto son una operación común
+- Dropi nombra la galería `colombia/products/<id>/<epoch de 10 dígitos><nombre original>` (86 % de las fotos, muestra de 9,711 a las 23:20): el reloj de `b08` son `916378/1718472231X8 2.jpg`, `916381/1718472375…`, `916382/1718472385…` (3 cuentas, 154 s, IDs casi consecutivos). `products.created_at` es la hora de carga en MSE y no sirve.
+- Pares de productos de cuentas distintas con un pHash exacto común (pHash de 2–10 cuentas), cuentas que `sg-v1` no une: 19.1 pares/s a 0–1 min, 2.9 a 1–10 min, 0.37 a 10–60 min, 0.0031 a 6–24 h, 0.0014 a 1–7 días. En 10 min se esperan ≈ 1 par por azar y hay 2,694 (166 parejas de cuentas; 89 con ≥ 3 productos).
+- Consecuencia: la foto compartida sola no dice nada (fotos de fábrica), la co-subida repetida sí. Es la base de `co_upload` (D-430).
+- Evidencia: [evidencia §2.1](../evidencia/2026-09-28-supplier-identity-v2.md), [`densidad-co-subidas.txt`](../evidencia/supplier-identity-v2/densidad-co-subidas.txt).
+
+## H-451 · 2026-09-27 · [Proveedores] `sg-v2` une 12 de las 14 parejas de `b08` (`sg-v1`: 2); las dos que faltan no comparten nada medible
+- Con el trío del reloj como 3 parejas: `sg-v1` 2/14, `sg-v2` 12/14 (11/13 sin la pareja que el lote marca débil). Se pierden «pppp» / CUADRA2.DROP (ninguna foto ni archivo en común en la BD) y «estilo distribuidora» / «distribuidora estilo» (1 listado idéntico, nombre genérico «estilo», sin co-subidas).
+- Evidencia: [evaluación §1](../evidencia/supplier-identity-v2/evaluacion.md).
+
+## H-452 · 2026-09-27 · [Proveedores] Los 86 enlaces nuevos de `sg-v2`: 54 SAME, 32 UNSURE, 0 DIFF; 0 de 60 negativas al azar unidas
+- Revisión a mano de 188 parejas (títulos, precios, horas, IDs, nombres, ciudades, textos): enlaces nuevos 86 = 54 SAME / 32 UNSURE / 0 DIFF (precisión 0.63 contando UNSURE como error; 54/54 sobre las decididas). Positivas con evidencia que ninguna regla usa (mención del nombre o el teléfono de la otra cuenta, ciudades): `sg-v1` 0/10, `sg-v2` 6/10. 60 parejas al azar que comparten una foto con otro precio o título: 0 unidas.
+- Las 28 UNSURE de `co_upload` (co-subidas a minutos, precios o títulos distintos) tienen el perfil de las 28 parejas que `sg-v1` ya une por teléfono y tienen ≥ 3 co-subidas: solo 7 de estas pasarían el criterio estricto de la revisión (mediana Δt 174 s frente a 189 s; % idénticas 0.50 frente a 0.60). El criterio es conservador; las UNSURE se parecen a negocios confirmados.
+- Umbral: con 2 co-subidas entran 17 enlaces más (12 UNSURE); con 4 salen 8 (5 UNSURE, 3 SAME).
+- Evidencia: [evaluación §2–§3b](../evidencia/supplier-identity-v2/evaluacion.md), [`validacion-parejas.csv`](../evidencia/supplier-identity-v2/validacion-parejas.csv).
+
+## H-453 · 2026-09-27 · [Proveedores] Mucho catálogo idéntico sin co-subidas no se puede decidir: perfumerías con 80 listados iguales
+- 359 parejas de cuentas comparten ≥ 1 listado idéntico (foto + precio + título casi igual). Las que más, sin co-subidas, son perfumerías con fotos de marca (80 listados idénticos, 61 % del catálogo menor, subidos con meses de diferencia) y tiendas con 5–46 listados idénticos: 20 revisadas, todas UNSURE. Una regla por proporción de catálogo las uniría sin evidencia; `sg-v2` no la usa.
+- Evidencia: [evidencia §2.2](../evidencia/2026-09-28-supplier-identity-v2.md), conjunto `dificil` del CSV.
+
+## H-454 · 2026-09-27 · [Proveedores] Riesgo que queda en `co_upload`: redes de tiendas aliadas que publican el catálogo de un importador a la vez
+- TIENDAS TOP (75), MAEVA SHOP, PERLAZA SHOP y Discomercial (Cali) suben los mismos cosméticos importados con los mismos precios, intercalados en minutos (IDs 2137644–2137667 para el mismo producto en las 4), pero cada cuenta usa su esquema de SKU y su bodega. Puede ser un importador con 4 vitrinas o 4 revendedores; `sg-v2` los une (4 cuentas; `b08` marcaba débil la pareja 75 / 269883). Casos parecidos más pequeños: el trío de Cali CALISHOP / XPACEFY / tienda la herramienta y cuentas «IMPORTACIONES <apellido>» de 13–15 productos creadas a la vez.
+- Evidencia: [evidencia §4](../evidencia/2026-09-28-supplier-identity-v2.md).
+
+## H-455 · 2026-09-27 · [Proveedores] Las bodegas no identifican al negocio: cada cuenta tiene la suya
+- De 7,150 bodegas de `raw_data.warehouse_product`, 7,128 son de una sola cuenta y 9 de más de 4 (agencias). De las 157 parejas que `sg-v1` une (mismo teléfono en su mayoría), 134 tienen bodega las dos y solo 4 comparten una. Confirma que no se usen (H-248, D-220).
+- Evidencia: [`bodegas.txt`](../evidencia/supplier-identity-v2/bodegas.txt).
+
+## H-456 · 2026-09-27 · [Proveedores] Con `sg-v2`, 4,062 clústeres de `cv2.7` bajan de k y 2,129 llegan a k = 1 (1,952 de 2 a 1)
+- Mismas cuentas y listados de hoy, en memoria: 71 identidades menos (7,603 → 7,532 con 7,736 cuentas), 140 cuentas cambian de grupo, 98 parejas de cuentas pasan a ser el mismo proveedor, 0 dejan de serlo; los grupos nuevos tienen ≤ 4 cuentas.
+- En `cv2.7`: 4,062 clústeres bajan de k; 2,129 llegan a k = 1 (1,952 desde 2, 134 desde 3, 43 desde 4), 944 pasan de k > 2 a ≤ 2, 669 de 3 a 2. Por la unión que los baja: 3,048 solo por uniones SAME, 1,014 por alguna UNSURE. Ninguno es candidato hoy (con k = 2 no hay candidatos, H-410); cuántos lo serían **no se midió** (referencia: los k = 1 con 2 listados son candidatos en un 50 %, y los que ya tenían más cuentas que identidades por `sg-v1`, en un 33 %).
+- Evidencia: [evidencia §5–§6](../evidencia/2026-09-28-supplier-identity-v2.md), [`build-sg-v2-dryrun.md`](../evidencia/supplier-identity-v2/build-sg-v2-dryrun.md) §6b y §9.
+
+## H-457 · 2026-09-27 · [Proveedores] `sg-v1` solo compara nombre de tienda con nombre de tienda: pierde «UNMERCO» = persona «Unmerco» y parecidos
+- Casos: UNMERCO (22984 tienda / 556521 persona), King Jackets, TIENDA NIIX (persona de VYLEX), NITROX DETAILING, Nature Market, RIMA, IRGUS, SEENCOM FITOVIT; y mismo nombre de tienda sin persona ni ciudad común (GHORA MASTER, PRAIE, GOLVER, Laboratorio Distrinaturales, MODA LANDAZURY de H-253). `name_catalog` (nombre común + catálogo) da 27 enlaces nuevos: 23 SAME, 4 UNSURE (personas Francis, Salazar, josue; «innovatech» con una sola foto de fábrica).
+- Evidencia: [evaluación §2](../evidencia/supplier-identity-v2/evaluacion.md), conjunto `pos_indep` del CSV.
+<!-- agente-ui-filtros: H-440 … H-449 (rama feat/saturacion-n). Evidencia: docs/evidencia/2026-09-28-explorador-saturacion.md -->
+
+## H-440 · 2026-09-27 · [Ganadores] Con π = 0.6897 los productos de 2 proveedores solo entran en «hasta 3» y «hasta 4», y los de 3 o 4 no entran en ninguna vista
+- Explorador `sat-v1` escrito en `cv2.7` (23:21): P(S ≤ m) del mismo posterior de v1 y la FDR de v1 (α 0.10, lfdr ≤ 0.20) por m. Vista / entregables: **≤ 1: 34,144 / 15,730 · ≤ 2: 49,802 / 22,710 (la lista del tester) · ≤ 3: 56,567 / 26,166 · ≤ 4: 61,303 / 28,510**; con ganancia ≥ 20,000 COP: 12,614 / 18,194 / 20,896 / 22,745.
+- Entregables con k = 2: 0 en ≤ 2, **669 en ≤ 3, 959 en ≤ 4**. P(S ≤ 4) media por k: 0.751 (k = 1), 0.248 (k = 2), **0.049 (k = 3), 0.008 (k = 4)**; ningún k = 3 o 4 llega a 0.8. Un k = 1 sin parecidos pendientes tiene P(S ≤ 1…4) = 0.908 / 0.978 / 0.994 / 0.9985: lo que no vemos del catálogo (31 %) pesa más que el número observado.
+- En la cabeza de los k = 2 hay clústeres cuyas dos «identidades» parecen el mismo negocio («King Jackets» / «king Jackets COL»): refuerza H-413.
+- Evidencia: [evidencia §3](../evidencia/2026-09-28-explorador-saturacion.md), [informe-cv2.7.md](../evidencia/explorador-saturacion/informe-cv2.7.md).
+
+## H-441 · 2026-09-27 · [Ganadores] `winners_v2.breakdown` guarda como mucho 10 unidades pendientes: el 35.5 % de los clústeres con k ≤ 4 de `cv2.7` no se puede reconstruir exacto
+- 73,723 de 114,302 clústeres (1 ≤ k ≤ 4) tienen todas sus unidades: su P(S ≤ 2) reconstruida difiere de la guardada ≤ 1.9 × 10⁻⁴. Los otros **40,579** solo dan una cota superior de P(S ≤ m); 3,398 de ellos podían entrar en una vista y se re-puntuaron con los parámetros del build fijados (|ΔP(S ≤ 2)| mediana 0, p90 0, máx. 0.059 por las etiquetas `b08` importadas después; k igual en los 3,398). Los 37,181 restantes quedan fuera de las vistas 1, 3 y 4.
+- La primera corrida (22:43) dejaba seleccionar con la cota: m = 3 / 4 salían 57,608 / 63,332 en vez de 56,567 / 61,303.
+- Evidencia: [evidencia §3.2, §5](../evidencia/2026-09-28-explorador-saturacion.md).
+
+## H-442 · 2026-09-27 · [Ganadores] La vista «1 proveedor» la limita la FDR del conjunto y las de 2–4 el tope local; las cuatro salen anidadas sin forzar
+- m = 1: FDR del conjunto 0.100 (corte P = 0.837), los 34,144 son candidatos v1. m = 2 (anclada a `is_candidate`), 3 y 4: FDR 0.055 / 0.039 / 0.030 con corte 0.800 = el tope lfdr ≤ 0.20. Ningún clúster entra en una vista solo por la unión con las anteriores (`added_by_nesting = 0`).
+- Evidencia: [dry-run JSON](../evidencia/explorador-saturacion/explorer-cv2.7-dryrun.json) (`explorer.views`).
+
+## H-443 · 2026-09-27 · [Entorno] Re-puntuar una muestra de clústeres sin `only_evidence_pairs` carga las 11.2 M filas de `ps2`: MemoryError con el vectorizador vivo
+- 22:52: `score_winners_v2 --explorer-only` (re-puntuación de 3,398 clústeres, 148,075 pares) cayó en `load_pair_scores` con 2.3 GB de memoria comprometida libre (vectorizador 6.8 GB, VM de WSL 12 GB); `bash` no podía crear procesos. Con solo los pares de la muestra corrió en 197 s (commit `f2a9fb1`).
+- Evidencia: [log](../evidencia/explorador-saturacion/log-dryrun-memoryerror.txt).
+
+## H-444 · 2026-09-27 · [Demanda] Solo el 2.3–2.4 % de los entregables de cada vista tiene dropshippers con inventario privado
+- Clústeres con k ≤ 4 con inventario privado de otros usuarios (H-414): 3,608; con rotación > 0: 2,457. Entregables con demanda: 355 de 15,730 (≤ 1), 524 de 22,710 (≤ 2), 621 de 26,166 (≤ 3), 687 de 28,510 (≤ 4). Como filtro u orden («señal de demanda») sirve para destacar pocos productos, no para ordenar la lista entera.
+- Evidencia: [evidencia §3.3](../evidencia/2026-09-28-explorador-saturacion.md).
