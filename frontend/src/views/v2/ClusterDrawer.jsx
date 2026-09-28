@@ -108,7 +108,7 @@ export default function ClusterDrawer({ clusterId, onClose }) {
               <Stat k="Listados" v={fmtN(d.n_listings)} />
               <Stat k="Precio" v={priceRange(d.price_min, d.price_max)} sub={d.price_median != null ? `mediana ${money(d.price_median)}` : null} />
               {w && <Stat k="Puntaje" v={num(w.winner_score, 3)} sub={w.is_candidate && w.rank ? `candidato #${fmtN(w.rank)}` : 'no candidato'} />}
-              {w && <Stat k="Margen est." v={marginPct(w.margin_est)} />}
+              {w && <Stat k="Margen s/ proveedor" v={marginPct(w.margin_est)} sub="sale del sugerido: no verificado" />}
               {d.coherence_mean != null && <Stat k="Coherencia" v={num(d.coherence_mean)} sub={`mín ${num(d.coherence_min)}`} />}
             </div>
             {w && <div className="v2-dpbar"><PBar p={w.p_low_saturation} upper={w.s_upper90} /></div>}
@@ -122,7 +122,13 @@ export default function ClusterDrawer({ clusterId, onClose }) {
                 {w.explorer.s_ci90 && <span className="chip">probable: {w.explorer.s_ci90[0] === w.explorer.s_ci90[1]
                   ? fmtN(w.explorer.s_ci90[0]) : `${fmtN(w.explorer.s_ci90[0])}–${fmtN(w.explorer.s_ci90[1])}`} proveedores (90 %)</span>}
                 {w.explorer.demand_users > 0 && <span className="chip sx-demand">{plural(w.explorer.demand_users, 'dropshipper', 'dropshippers')} con inventario · {fmtN(w.explorer.demand_units)} u. salieron</span>}
-                {w.explorer.markup_warning && <span className="chip sx-markup">sugerido &gt; 5 × costo: verifique el precio de mercado</span>}
+                {w.explorer.peer_cost_median != null && (
+                  <span className="chip" title="D-472 (a): lo que cobran otros proveedores por productos parecidos (mediana)">
+                    costo {money(w.explorer.sale_price)} · parecidos {money(w.explorer.peer_cost_median)} ({fmtN(w.explorer.n_peers)})
+                    {w.explorer.price_position != null && ` · más caro que el ${pct(w.explorer.price_position)}`}
+                  </span>
+                )}
+                {w.explorer.markup_warning && <span className="chip sx-markup">sugerido &gt; 5 × costo: casi seguro inflado, verifica el precio de mercado</span>}
               </div>
             )}
 
