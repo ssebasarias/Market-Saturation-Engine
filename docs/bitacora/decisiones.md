@@ -2276,3 +2276,39 @@ Formato: **ID · Fecha · Título** → Contexto / Opciones / Decisión / Eviden
 - **Contexto:** H-530…H-534 (agente-fusion; rama `feat/sobreparticion` fusionada a las 10:12): el 44 % [34–54] de los clústeres de `cv2.8` tiene el mismo artículo en otro clúster (≈ 101.5k grupos reales frente a 142,465); causas: 48 % GRAY, **33 % ACCEPT que el enlace promedio no une** (486,248 de 653,555 ACCEPT de `cv2.8` quedan entre clústeres distintos, incluso con `HUMAN_SAME`), 14 % `LOW_SIGNAL`, 3 % no recuperados. `bands-v5` (81 % de precisión) arregla el 10.5 %. H-536 (Ceelike). 383 pares juzgados a ciegas importados (3,039 etiquetas CLAUDE).
 - **Decisión:** (1) `cv2.9` = `bands-v5` + corrección del enlace: las etiquetas SAME/VARIANT (HUMAN y CLAUDE) y `JUDGE_SAME` son **uniones obligatorias** (respetando vetos DIFFERENT y el tope de tamaño), y se mide una variante del enlace promedio que no cuente como 0 las aristas ausentes; lo diseña y mide el agente-enlace (H-545…H-549 / D-525…D-529). (2) La marca rara compartida ordena al juez y a `verif:nbr`, no une (D-514). (3) Se construye `cv2.9` reutilizando `rv2.3` y `ps2` de `cv2.8` y se entrega al dueño el antes/después (número de grupos, «únicos» que dejan de serlo, ejemplos con fotos).
 - **Estado:** vigente. Actor: orquestador-noche-27 (10:12).
+
+<!-- agente-investigacion-4: D-535 … D-539 (propuestas de research 07; las adopta o no el orquestador) -->
+
+## D-535 · 2026-09-28 · (propuesta) Competencia por concepto con «búsqueda simulada»: cuántas identidades venden lo que un dropshipper buscaría
+- **Contexto:** H-556 (1–143 identidades por concepto frente a 1–2 proveedores por clúster en la hoja H-535), H-530 (44 % de sobre-partición), H-018.
+- **Decisión propuesta:** para cada candidato de «hasta 4», 2–3 términos de búsqueda (primero por reglas: `title_core` + sustantivo de `tipo-v1` + sinónimos de research 06 §3.2; después, los del juez de D-536); contar identidades `sg-v2` del catálogo local con coincidencia léxica o bge ≥ τ; columna «N proveedores venden este concepto» en la tarjeta y componente `conc` del puntaje (≤ 3 → 1; 4–6 → 0.6; 7–12 → 0.3; > 12 → 0). No une clústeres: cuenta.
+- **Experimento:** rama `exp/busqueda-concepto`, build `-lab` solo de columnas. Métrica: conteo automático frente a manual en los 10 conceptos del anexo B y en 50 candidatos de la cabeza de `cv2.8` (anotación Opus). Éxito: ±30 % del manual en ≥ 80 % de los casos; ningún concepto con ≥ 10 identidades en el top-100.
+- **Costo:** por reglas, CPU y minutos; con qwen3:8b para los términos, ≈ 2.6 h de GPU para 3,000 candidatos (research 03: ≈ 1,140 ítems/h).
+- **Estado:** propuesta. Actor: agente-investigacion-4. Evidencia: [research 07 §3.3, §4.2](../research/07-metodo-dropshipper-producto-heroe-2026-09-28.md).
+
+## D-536 · 2026-09-28 · (propuesta) Juez de concepto héroe (texto + foto) con preguntas cerradas y confianza por token
+- **Contexto:** H-557 (título y una foto; 9,706 entregables héroe sin orden de calidad), H-558 (video con evidencia E1; problema, tienda física y público como consenso de práctica), H-508 (la confianza verbalizada no sirve).
+- **Decisión propuesta:** `qwen3:8b` (texto) y `qwen2.5vl:7b` (foto), uno a la vez, JSON Schema, temperatura 0: `problema`, `publico`, `video`, `tienda_fisica`, `talla_moda`, `estacional`, `regulado`, `busquedas`; «no sé» si `exp(logprob)` < 0.6. Few-shot: los 8 que le gustaron al dueño, relojes/camisetas/colonias como catálogo (D-473), peluche térmico frente a oso de peluche.
+- **Experimento:** rama `exp/juez-heroe`; 200 candidatos (con los 12 de H-535 y los 47 de `06-heroe-lote`) frente a anotadores Opus ciegos (D-466) y 50 del dueño. Éxito: κ ≥ 0.6 en `problema`, `video` y `tienda_fisica`.
+- **Costo:** ≈ 25 min de GPU para 200 (≈ 3 s texto + ≈ 4.4 s foto, H-505); ≈ 6 h para 3,000. Solo con la memoria comprometida < 45 GB y Ollama libre (hoy no se corrió por eso).
+- **Estado:** propuesta. Actor: agente-investigacion-4. Evidencia: [research 07 §2, §4.4](../research/07-metodo-dropshipper-producto-heroe-2026-09-28.md).
+
+## D-537 · 2026-09-28 · (propuesta) Puntaje `hero-v1` como orden de la página de ganadores héroe, dentro de la compuerta de `ranking-v4`
+- **Contexto:** D-515 (ganadores héroe en cientos), D-474 (`ranking-v4`), H-559 (dos ejes), D-535, D-536.
+- **Decisión propuesta:** `hero_v1 = 20·problema + 15·video + 10·(1 − tienda_fisica) + 10·tipo_heroe + 15·P(S≤2) + 15·conc + 10·dem + 5·precio` (0–100; `dem` = min(1, log10(1 + rotación)/3); `precio` 1 si costo 15,000–60,000, 0.5 si ≤ 100,000, 0.2 si no). Insignias sin peso al inicio: «muchos dropshippers» (Dropi Cup, kit de marketing, ≥ 5 usuarios de inventario privado, ≥ 6 anunciantes), «regulado», «estacional», «talla». Pesos = priors; con ≥ 150 valoraciones del dueño se reajustan (regresión logística sobre «¿lo probarías?») y se publica `hero-v2`. La compuerta de `ranking-v4` no cambia.
+- **Experimento:** `score_winners_v2 --ranking-only` sobre un build `-lab` de `cv2.8`, rama `exp/hero-v1`; prueba de humo con el anexo B (irrigador al fondo; los 8 que le gustaron con `problema` = sí) y validación de D-538 antes de publicarlo.
+- **Costo:** CPU, minutos (sin contar el juez).
+- **Estado:** propuesta. Actor: agente-investigacion-4. Evidencia: [research 07 §4.3](../research/07-metodo-dropshipper-producto-heroe-2026-09-28.md).
+
+## D-538 · 2026-09-28 · (propuesta) Validación del puntaje: lote ciego de 120 con el dueño y validación temporal con el stock por pasada
+- **Contexto:** H-535, H-555 (lo caro es la precisión de la cabeza), H-557 (`product_stock_log` vacío).
+- **Decisión propuesta:** (1) lote ciego de 120 = 40 de la cabeza de `hero-v1` + 40 de la cabeza de `ranking-v4` + 40 al azar de «hasta 4», sin puntaje ni proveedores a la vista; preguntas «¿lo probarías con anuncios?», «¿héroe o catálogo?», «¿ya lo has visto viral?». Éxito: precisión@50 de «lo probaría» ≥ 0.6 y ≥ 15 puntos sobre `ranking-v4`; AUC héroe/catálogo ≥ 0.75. (2) Guardar el stock de cada pasada en `product_stock_log` y medir a 2–4 semanas si `hero-v1` de `cv2.8` anticipa rotación y nuevos usuarios de inventario privado (Spearman ≥ 0.2).
+- **Costo:** ≈ 40 min del dueño; CPU; el registro de stock añade una escritura por pasada (lo decide quien tenga el scraper/loader).
+- **Estado:** propuesta. Actor: agente-investigacion-4. Evidencia: [research 07 §4.5](../research/07-metodo-dropshipper-producto-heroe-2026-09-28.md).
+
+## D-539 · 2026-09-28 · (propuesta) Sonda de anunciantes para la cabeza: Biblioteca de anuncios de Meta y señales de «muchos dropshippers»
+- **Contexto:** H-559 (el brasier «viral» tiene 4 identidades: la saturación está en los anuncios), H-558 (umbrales de 5–6 / 15–20 / 30 anunciantes sin método), H-557 («Dropi cup», kit de marketing del proveedor).
+- **Decisión propuesta:** para el top-50 de la página de héroes, contar anunciantes distintos con anuncios activos del concepto en la Biblioteca de anuncios de Meta (Colombia) y la fecha de inicio del más antiguo; alerta «viral» con ≥ 6 anunciantes (umbral de Andrey Business, a calibrar con D-538). Añadir las insignias «Dropi Cup» (título) y «kit de marketing» (foto, juez de D-536). La API oficial no sirve para anuncios comerciales fuera de la UE: manual o navegador sin sesión, con el visto bueno del dueño.
+- **Experimento:** rama `exp/sonda-anuncios`; los 12 de H-535 y el top-50 de `cv2.8`. Éxito: irrigador y brasier marcados; ≤ 20 % de alertas en los 8 que le gustaron.
+- **Costo:** ≈ 2 min por producto a mano (≈ 2 h para 50); sin GPU.
+- **Estado:** propuesta. Actor: agente-investigacion-4. Evidencia: [research 07 §3.1, §3.3](../research/07-metodo-dropshipper-producto-heroe-2026-09-28.md).

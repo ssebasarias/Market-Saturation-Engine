@@ -2490,3 +2490,36 @@ Tamaño máximo de clúster según el método (T12):
 - `views/v2/evidence.outside_candidates` devolvía `strength` = max(visual, visual máx., MiniLM, bge) y el panel lo mostraba como porcentaje suelto. Clúster 473323 (`cv2.7`): 2013187 título 0.925 / foto 0.682, REJECT `HUMAN_DIFFERENT`, `p_same` 0.00055; 577121 título 0.907 / foto 0.548, `LOW_SIGNAL`.
 - Arreglado en `c1d9174` (D-513): «parecido de título 93 % · foto 68 %», nota de que no es probabilidad, «prob. mismo producto (ps2) < 1 %» aparte y la decisión del build.
 - Evidencia: [§6](../evidencia/2026-09-28-sobreparticion.md).
+
+<!-- agente-investigacion-4: H-555 … H-559 (research 07, método del dropshipper de contraentrega). Evidencia: docs/research/07-metodo-dropshipper-producto-heroe-2026-09-28.md -->
+
+## H-555 · 2026-09-28 · [Investigación 07] El dropshipper de contraentrega prueba 2–4 productos a 0.56–2.1 M COP cada uno y se queda con el que sobrevive: el error caro para el usuario de MSE es un falso héroe en la cabeza
+- Flujo en Dropi (Andrey Business, 11 pasos, leído): elige del catálogo por costo, stock, proveedor, bodega y material de marketing; precio ≈ 2–3× el costo; anuncios en Meta/TikTok con video corto hacia landing o WhatsApp con formulario contraentrega; **confirma cada pedido antes de generar la guía**; entrega efectiva 65–80 %.
+- Prueba: 10–20 USD/día durante 3–5 días y descarte si el CAC supera 10–12 USD (Andrey); 0.56–2.1 M COP en Meta o 0.8–1.5 M en TikTok por producto, 3–7 días, 2–4 productos antes de uno rentable (Sebas Duncan, 01-06-2026); «elegir por lo menos 3 Productos con Potencial» con stock ≥ 50 y > 50 ventas, 6 USD/día cada uno, una semana (Christian Chávez, PDF). Las herramientas LatAm (Dropkiller, Dropdata) infieren ventas por caída de stock; Dropi tiene un «Evaluador de Producto Ganador con IA» tras sesión (criterios no verificables).
+- Consecuencia (inferencia): un candidato mal puesto en la cabeza cuesta una prueba entera; uno ausente cuesta poco. Pesa la precisión de la cabeza (D-515: cientos, con la misma exigencia).
+- Evidencia: [research 07 §1](../research/07-metodo-dropshipper-producto-heroe-2026-09-28.md).
+
+## H-556 · 2026-09-28 · [Investigación 07] La competencia que ve el dropshipper es por concepto: los 10 conceptos de la hoja H-535 los venden 1–143 identidades repartidas en 1–67 clústeres de `cv2.7`; la pasta de hidroxiapatita («1 proveedor, 96 %») la venden 13 identidades en 12 clústeres
+- SQL de solo lectura (expresiones con límites de palabra sobre títulos activos `PRODUCT`, identidades `sg-v2`; cálculo propio, ilustrativo): irrigador oral 143 identidades / 67 clústeres; medias térmicas 32 / 16; cojín de coxis 15 / 10; depiladora doble 13 / 12; hidroxiapatita 13 / 12; Chao Canas 7 / 13; Relieve Sciatica 6 / 3; brasier reafirmante sin varilla 4 / 5; shampoo en barra 4 / 9; DS Labs Splash Density 1 / 2.
+- Otras marcas con el mismo gancho (otra pasta con hidroxiapatita) son para el dropshipper competencia directa aunque no sean el mismo artículo. El conteo por concepto suma los fragmentos que la sobre-partición deja sueltos (H-530, H-536) sin depender del clustering.
+- `tipo-v1` se queda corto con sinónimos: el «Bra Reafirmante sin Varilla» (2098020) tiene 3 identidades de tipo, nivel «bajo», porque su sustantivo es «bra».
+- Evidencia: [research 07 §3.3 y anexo B](../research/07-metodo-dropshipper-producto-heroe-2026-09-28.md).
+
+## H-557 · 2026-09-28 · [Investigación 07] Señales para un puntaje de héroe: título y una sola foto (descripción en el 2.9 %), sin stock por pasada; `product_id` ordena la antigüedad (≈ 850–1,000 IDs nuevos por día en 2026); «Dropi cup» en 980 títulos con el doble de inventario privado
+- Activos `PRODUCT` (224,876): descripción > 50 caracteres 6,494 (2.9 %); `product_images` p50 = p90 = 1; variaciones 18.5 %; peso 8.3 %; `product_stock_log` 0 filas; `created_at` es la fecha de carga en MSE (desde 2026-05-18) y el índice no trae fecha de Dropi (H-281).
+- Mayor `product_id` visto por primera vez: 2,152,920 (18-05), 2,165,589 (02-06), 2,281,245 (25-09), 2,282,751 (28-09) → orden de antigüedad utilizable; fecha solo para IDs recientes (cálculo propio).
+- «Dropi cup» (competencia de Dropi entre dropshippers, jun–ago 2026, según resultado de búsqueda): 980 títulos de 76 cuentas; inventario privado de otros usuarios 5.1 % frente a 2.4 % del resto. Talla en variaciones: 12.6 % de los entregables de tipo «catálogo» frente a 8.5 % de los «héroe» (`cv2.7`).
+- Tras la compuerta, `cv2.7` tiene 9,706 entregables de tipo héroe con costo 15,000–50,000 COP y P(S≤2) ≥ 0.8: sin una señal de calidad de concepto no hay cómo ordenarlos.
+- Evidencia: [research 07 §1.6, §3.3, §4.1 y anexo A](../research/07-metodo-dropshipper-producto-heroe-2026-09-28.md).
+
+## H-558 · 2026-09-28 · [Investigación 07] De los criterios de «producto ganador», solo «demostrable en video» tiene evidencia experimental; los umbrales de margen (2×, 2.5×, 3×) y de saturación (5–6, 15–20, 30 anunciantes) discrepan y no tienen método
+- Evidencia E1: Kumar y Tan (2015, *Management Science*), experimento aleatorizado: video → +14.5 % ventas de ropa, +28.3 % de accesorios; Roggeveen et al. (2015, *Journal of Marketing*): el video aumenta la preferencia y la disposición a pagar en productos de disfrute; Gao et al. (2022): la presencia en videos cortos aumenta la intención de compra impulsiva (β 0.33–0.37).
+- «Resuelve un problema», «no se consigue en tiendas», «público claro», «liviano», «no estacional»: consenso de mentores y herramientas (Andrey Business, Rocketfy, Dropdata, Minea), sin estudios; encajan con la «compra por impulso por sugerencia» de Stern (1962) y con la definición de héroe del dueño (D-473).
+- Contraentrega: las guías dicen 60–85 % de los pedidos sin fuente; la CCCE (2025-I) dice tarjetas > 60 % y efectivo en descenso. Regulación que casi ninguna guía menciona: Meta exige 18+ y prohíbe atacar la apariencia en anuncios de salud y cosméticos (22-07-2026); INVIMA exige notificación sanitaria para vender cosméticos.
+- Evidencia: [research 07 §2](../research/07-metodo-dropshipper-producto-heroe-2026-09-28.md).
+
+## H-559 · 2026-09-28 · [Investigación 07] La valoración del dueño (H-535) tiene dos ejes: calidad de héroe (le gustaron conceptos con 1–32 identidades) y saturación publicitaria (marcó «viral» uno con 143 identidades y otro con 4, invisible desde la oferta)
+- Los 8 que le gustaron son todos de «problema concreto» (canas, ciática, vello, coxis, frío, caída del cabello, dientes sensibles); 6 de 8 son de Belleza, Bienestar o Salud según la categoría de Dropi.
+- Componentes de oportunidad calculables hoy (P(S≤2) + concepto + demanda + precio, máx. 45; cálculo propio): Mammoth 44.7, DS Labs 42.5, Vitarox 39.2, shampoo en barra 38.0, Chao Canas 34.1, brasier 33.0, Crevip 32.0, hidroxiapatita 29.4, medias 27.8, depiladora 17.9, coxis 15.0, irrigador 15.0. El irrigador cae; el brasier no (su viralidad está en los anuncios); el cojín de coxis cae aunque le gustó (15 identidades lo venden, dato que la hoja no mostraba).
+- Consecuencia: un único número no representa las dos cosas; el puntaje separa concepto y oportunidad y necesita una sonda de anunciantes para la cabeza (D-537, D-539).
+- Evidencia: [research 07 §3.3, §4.3 y anexo B](../research/07-metodo-dropshipper-producto-heroe-2026-09-28.md).
