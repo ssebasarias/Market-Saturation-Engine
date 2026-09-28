@@ -1965,3 +1965,32 @@ Formato: **ID · Fecha · Título** → Contexto / Opciones / Decisión / Eviden
 - **Decisión:** se adopta D-381: `cv2.8` usa `bands-v4pg`. D-371 queda **cerrada**: `bands-v4` completa no se usa hasta cumplir D-382 (etiquetar los candidatos nuevos que crearía y bajar la cola del juez). Motivo: para el dueño es peor un falso «pocos proveedores» (un clúster partido) que un ganador perdido por una fusión de más.
 - **Nota:** H-40x señala que la `q` del modelo de ganadores está subconfiada en esa zona (0.34 frente a 43 % de positivos reales): candidato a recalibrar en `cv2.8`.
 - **Estado:** vigente. Actor: orquestador-noche-27 (23:46).
+
+<!-- agente-cuentas: D-450 … D-453 (propuestas; verificación de sg-v2 para D-396). Evidencia: docs/evidencia/2026-09-27-sg-v2-verificacion.md -->
+
+## D-450 · 2026-09-27 · Se cumple la condición de D-396: `cv2.8` puede contar identidades con `sg-v2`
+- **Contexto:** D-396, D-432, H-452, H-454, H-470…H-474.
+- **Decisión:** las 32 uniones dudosas dan 28 / 29 = 96.6 % de acierto entre las decididas (≥ 90 %), los 86 enlaces nuevos 82 / 83 = 98.8 % y los grupos ≥ 3, 14 / 15 (el fallo viene de `sg-v1`, H-474). `cv2.8` genera `sg-v2` con `--replace-version` justo antes de `build_clusters_v2`, como fija D-396, con o sin el ajuste D-451. La red de Cali cuenta como un proveedor (stock común, H-472).
+- **Riesgo:** n = 29 en las dudosas (Wilson 95 %: 0.83–0.99) y una sola revisora. Si no se aceptara el criterio de redes de D-396, las dudosas bajarían a 23 / 29 = 0.79 (5 parejas de la red de Cali).
+- **Evidencia:** [evidencia §0](../evidencia/2026-09-27-sg-v2-verificacion.md), [`verificacion-cuentas.csv`](../evidencia/supplier-identity-v2/verificacion-cuentas.csv).
+- **Estado:** propuesta. Actor: agente-cuentas.
+
+## D-451 · 2026-09-27 · `co_upload` no cuenta las co-subidas de la migración de diciembre de 2023 salvo IDs contiguos (cambio de código propuesto, no hecho)
+- **Contexto:** H-471.
+- **Decisión:** en `services/supplier_identity.catalog_evidence` (pura), un par de productos cuyas dos horas de galería caen en los días de la migración (2023-12-06, 07, 11, 12, 19 y 20, hora de Bogotá; constante `MIGRATION_DAYS` y parámetro `migration_max_id_gap = 20` en `GROUPINGS["sg-v2"]`) solo cuenta como co-subida si |`product_a` − `product_b`| ≤ 20. Cambia `n_co_upload` (enlace `co_upload` y la rama de co-subida de `name_catalog`); fotos comunes y listados idénticos no cambian. Tests puros: un par de la migración con Δid 1,300 no cuenta, con Δid 3 sí, y fuera de la migración nada cambia.
+- **Efecto medido** (en memoria, con los pares de productos de las 140 cuentas implicadas): caen 3 de los 86 enlaces nuevos (65024 / 65102 DIFFERENT, 10156 / 12067 UNSURE y 24933 / 32477 SAME, cuyo grupo sigue entero por 29544); quedan 83: 81 SAME, 0 DIFFERENT, 2 UNSURE. Ningún enlace `name_catalog` cambia. Con ≤ 10 caería además una SAME (15048 / 22728). Efecto en k de `cv2.7`: no medido.
+- **Versión:** `sg-v2` no se ha escrito en ninguna BD (D-433), así que puede entrar en `GROUPINGS["sg-v2"]` antes de `cv2.8`; si ya se hubiera materializado, sería `sg-v2.1`. No hace falta para cumplir D-396.
+- **Evidencia:** [evidencia §4](../evidencia/2026-09-27-sg-v2-verificacion.md).
+- **Estado:** propuesta. Actor: agente-cuentas.
+
+## D-452 · 2026-09-27 · Revisar el enlace `name_city` de `sg-v1` con nombres de palabras genéricas (no para `cv2.8`)
+- **Contexto:** H-474.
+- **Decisión:** para `sg-v3`, un enlace `name_city` cuyo nombre normalizado esté formado solo por palabras de rubro o genéricas («perfumeria», «mayorista», «importaciones»…) exige además catálogo común con co-subida o SKU privado común. En `cv2.8` no se toca: el error está igual con `sg-v1`.
+- **Evidencia:** [evidencia §6](../evidencia/2026-09-27-sg-v2-verificacion.md).
+- **Estado:** propuesta. Actor: agente-cuentas.
+
+## D-453 · 2026-09-27 · Señales a medir para `sg-v3`: SKU privados comunes, agotados sincronizados y subida en secuencia (no para `cv2.8`)
+- **Contexto:** H-472, H-473: las dudosas se resolvieron con señales que las reglas no usan.
+- **Decisión:** medir, con parejas al azar como negativas (como en H-452), tres enlaces: (1) SKU «privados» comunes (sin espacios, no solo dígitos, ≥ 4 caracteres; descontando los códigos que comparten > 4 cuentas, que son del fabricante o del importador) en productos con foto común; (2) agotados sincronizados (≥ 5 parejas con foto común en stock 0 en las dos cuentas y ≤ 1 en una sola); (3) varias cuentas que crean el mismo producto en secuencia estricta en ≥ 3 días distintos.
+- **Evidencia:** [evidencia §5, §7](../evidencia/2026-09-27-sg-v2-verificacion.md).
+- **Estado:** propuesta. Actor: agente-cuentas.

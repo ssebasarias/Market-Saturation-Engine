@@ -2191,3 +2191,32 @@ Tamaño máximo de clúster según el método (T12):
 ## H-444 · 2026-09-27 · [Demanda] Solo el 2.3–2.4 % de los entregables de cada vista tiene dropshippers con inventario privado
 - Clústeres con k ≤ 4 con inventario privado de otros usuarios (H-414): 3,608; con rotación > 0: 2,457. Entregables con demanda: 355 de 15,730 (≤ 1), 524 de 22,710 (≤ 2), 621 de 26,166 (≤ 3), 687 de 28,510 (≤ 4). Como filtro u orden («señal de demanda») sirve para destacar pocos productos, no para ordenar la lista entera.
 - Evidencia: [evidencia §3.3](../evidencia/2026-09-28-explorador-saturacion.md).
+
+<!-- agente-cuentas: H-470 … H-474 (verificación de los enlaces dudosos de sg-v2, D-396). Evidencia: docs/evidencia/2026-09-27-sg-v2-verificacion.md -->
+
+## H-470 · 2026-09-27 · [Proveedores] De las 32 uniones dudosas de `sg-v2`, 28 son el mismo proveedor, 1 no y 3 no se pueden decidir (96.6 % entre las decididas); 14 de sus 15 grupos ≥ 3 son un proveedor
+- Revisión a mano (una revisora) de las 32 UNSURE del autor (H-452) y de las 54 parejas que `sg-v2` une dentro de sus 15 grupos de ≥ 3 cuentas, con un dossier por pareja generado por script (co-subidas con archivo, IDs, precio y stock; SKU privados; agotados; orden de subida). Lista recalculada en memoria a las 23:25 (7,744 cuentas): los mismos 86 enlaces nuevos.
+- UNSURE del autor: SAME_BUSINESS 28 (23 un operador con varias cuentas, 5 la red de Cali con stock común), DIFFERENT 1 (65024 / 65102), UNSURE 3 → **28 / 29 = 0.966** (Wilson 95 %: 0.83–0.99). Por enlace: `co_upload` 26 / 1 / 1; `name_catalog` 2 / 0 / 2.
+- Grupos ≥ 3: 14 de 15 son un proveedor (0.933); el que no (23987) lo es por un enlace de `sg-v1` (H-474). Parejas nuevas dentro de los grupos: 53 de 54; las 26 uniones directas SAME del autor se confirman todas.
+- Los 86 enlaces nuevos (con la etiqueta del autor donde no se revisó): 82 SAME, 1 DIFFERENT, 3 UNSURE → 0.988 (0.93–1.00).
+- Evidencia: [evidencia §0–§3](../evidencia/2026-09-27-sg-v2-verificacion.md), [`verificacion-cuentas.csv`](../evidencia/supplier-identity-v2/verificacion-cuentas.csv).
+
+## H-471 · 2026-09-27 · [Proveedores] La hora del nombre de archivo no es la de subida en el 88 % de los productos con ID ≤ 404,010: Dropi reescribió sus galerías en 6 días de diciembre de 2023
+- De 8,402 productos activos con hora (1 de cada 20), 728 (8.7 %) tienen la primera hora de galería el 6, 7, 11, 12, 19 o 20 de diciembre de 2023; de los 807 con `product_id` ≤ 404,010, 707 (88 %). En esos días la hora baja cuando sube el ID (corr −0.79): una migración en lote en orden descendente de `product_id`.
+- Dos productos con la misma foto e IDs parecidos reciben horas a segundos o minutos y parecen co-subidos. De los 61 enlaces nuevos con `co_upload`, 11 tienen alguna co-subida así y 7 tienen menos de 3 fuera de esos días; en 2 no hay nada más (65024 / 65102 → DIFFERENT; 10156 / 12067 → UNSURE). Matiza H-450: la hora vale para los productos creados desde ≈ septiembre de 2023; para los anteriores solo vale la contigüidad de IDs.
+- No medido: cuánto infla este efecto la tabla de densidad de H-450.
+- Evidencia: [evidencia §4](../evidencia/2026-09-27-sg-v2-verificacion.md).
+
+## H-472 · 2026-09-27 · [Proveedores] La red de Cali de H-454 comparte stock: sus agotados van sincronizados (23 parejas de productos en 0 en las dos cuentas, 3 en una; ≈ 0.4 por azar)
+- TIENDAS TOP, MAEVA SHOP, PERLAZA SHOP y Discomercial crean cada producto de una línea de cosmética con segundos o minutos de diferencia (24–29 abr-2026), con el mismo precio y título. De las 200 parejas de productos con foto común, 23 están en stock 0 en las dos cuentas y solo 3 en una (cada cuenta tiene el 3–7 % de sus productos en 0). Comparten además códigos de artículo del importador; cada una conserva su bodega y su esquema de SKU.
+- Por D-396 (stock y catálogo subido a la vez) son **un proveedor**: las 6 parejas son SAME_BUSINESS. Límite: es una sola foto del stock (no hay historial).
+- Evidencia: [evidencia §5](../evidencia/2026-09-27-sg-v2-verificacion.md).
+
+## H-473 · 2026-09-27 · [Proveedores] Las co-subidas de 2–10 min son un operador que cambia de cuenta: 26 de las 28 dudosas de `co_upload` tienen evidencia de un solo negocio fuera de la regla
+- Lo que decidió las SAME: archivos privados (capturas, imágenes de ChatGPT o WhatsApp, nombres tecleados al azar) subidos por las dos cuentas a minutos de crearse; SKU privados comunes (hasta 273: «anl011», «bt002», «dtronik»…) o el mismo esquema de SKU; IDs consecutivos en muchas sesiones; subida en secuencia estricta (las 5 cuentas «IMPORTACIONES <apellido>», una tras otra cada 4–10 min, en 10 días).
+- El criterio estricto de la revisión del autor (mediana ≤ 120 s o ≥ 80 % idénticas) era demasiado conservador: las SAME tienen medianas de 16 a 541 s. No hace falta subir K ni acortar la ventana de 10 min.
+- Evidencia: [evidencia §2, §7](../evidencia/2026-09-27-sg-v2-verificacion.md).
+
+## H-474 · 2026-09-27 · [Proveedores] `sg-v1` une por nombre + ciudad a un mayorista con su revendedor («PERFUMERIA MAYORISTA»): es el único grupo ≥ 3 de `sg-v2` que no es un proveedor
+- 23987 (desde 2023) y 513124 / 608117 (2025) se llaman «Perfumeria Mayorista» en Bogotá; no comparten SKU, co-subidas ni stock igual (0 de 18), y las de 2025 reutilizan fotos de 23987 una mediana de 6 meses después a una mediana de +57 % de precio. `sg-v2` añade 537023 (Perfumeria Imperio), que sí es el mismo negocio que 513124 / 608117. Un `name_city` con un nombre de palabras genéricas («perfumeria», «mayorista») es frágil.
+- Evidencia: [evidencia §6](../evidencia/2026-09-27-sg-v2-verificacion.md).
