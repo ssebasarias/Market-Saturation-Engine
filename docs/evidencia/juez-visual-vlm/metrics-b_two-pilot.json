@@ -1,0 +1,48 @@
+{
+  "pred_file": "docs\\evidencia\\juez-visual-vlm\\preds-b_two-pilot.json",
+  "n": 50,
+  "confusion_matrix": {
+    "DIFFERENT->DIFFERENT": 12,
+    "DIFFERENT->SAME": 8,
+    "SAME->DIFFERENT": 4,
+    "SAME->SAME": 14,
+    "VARIANT->DIFFERENT": 5,
+    "VARIANT->SAME": 7
+  },
+  "n_pos_gt": 30,
+  "n_neg_gt": 20,
+  "n_unsure_gt": 0,
+  "binary_accuracy": 0.66,
+  "binary_accuracy_n": 50,
+  "binary_accuracy_ci95": [
+    0.5215,
+    0.7756
+  ],
+  "precision": 0.7241,
+  "precision_ci95": [
+    0.5428,
+    0.853
+  ],
+  "recall": 0.7,
+  "recall_ci95": [
+    0.5212,
+    0.8334
+  ],
+  "tp": 21,
+  "fp": 8,
+  "fn": 9,
+  "tn": 12,
+  "avg_seconds_per_pair": 3.646,
+  "audit_otra_foto_recall": null,
+  "audit_otra_foto_n": 0,
+  "audit_otra_foto_ci95": null,
+  "audit_binary_accuracy": null,
+  "audit_binary_accuracy_n": 0,
+  "audit_binary_accuracy_ci95": null,
+  "hard_neg_specificity": 0.4286,
+  "hard_neg_n": 14,
+  "hard_neg_ci95": [
+    0.2138,
+    0.6741
+  ]
+}

@@ -1,0 +1,48 @@
+{
+  "pred_file": "docs\\evidencia\\juez-visual-vlm\\preds-c_two-train.json",
+  "n": 209,
+  "confusion_matrix": {
+    "DIFFERENT->DIFFERENT": 74,
+    "DIFFERENT->SAME": 17,
+    "SAME->DIFFERENT": 33,
+    "SAME->SAME": 60,
+    "VARIANT->DIFFERENT": 17,
+    "VARIANT->SAME": 8
+  },
+  "n_pos_gt": 118,
+  "n_neg_gt": 91,
+  "n_unsure_gt": 0,
+  "binary_accuracy": 0.6794,
+  "binary_accuracy_n": 209,
+  "binary_accuracy_ci95": [
+    0.6134,
+    0.739
+  ],
+  "precision": 0.8,
+  "precision_ci95": [
+    0.7028,
+    0.8712
+  ],
+  "recall": 0.5763,
+  "recall_ci95": [
+    0.4861,
+    0.6616
+  ],
+  "tp": 68,
+  "fp": 17,
+  "fn": 50,
+  "tn": 74,
+  "avg_seconds_per_pair": 3.858,
+  "audit_otra_foto_recall": null,
+  "audit_otra_foto_n": 0,
+  "audit_otra_foto_ci95": null,
+  "audit_binary_accuracy": null,
+  "audit_binary_accuracy_n": 0,
+  "audit_binary_accuracy_ci95": null,
+  "hard_neg_specificity": 0.7778,
+  "hard_neg_n": 63,
+  "hard_neg_ci95": [
+    0.6609,
+    0.8628
+  ]
+}

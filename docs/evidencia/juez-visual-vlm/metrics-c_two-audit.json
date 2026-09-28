@@ -1,0 +1,56 @@
+{
+  "pred_file": "docs\\evidencia\\juez-visual-vlm\\preds-c_two-audit.json",
+  "n": 58,
+  "confusion_matrix": {
+    "DIFFERENT->DIFFERENT": 15,
+    "DIFFERENT->SAME": 9,
+    "SAME->DIFFERENT": 1,
+    "SAME->SAME": 13,
+    "UNSURE->DIFFERENT": 5,
+    "UNSURE->SAME": 3,
+    "VARIANT->DIFFERENT": 3,
+    "VARIANT->SAME": 9
+  },
+  "n_pos_gt": 26,
+  "n_neg_gt": 24,
+  "n_unsure_gt": 8,
+  "binary_accuracy": 0.74,
+  "binary_accuracy_n": 50,
+  "binary_accuracy_ci95": [
+    0.6045,
+    0.8413
+  ],
+  "precision": 0.7097,
+  "precision_ci95": [
+    0.5341,
+    0.839
+  ],
+  "recall": 0.8462,
+  "recall_ci95": [
+    0.6647,
+    0.9385
+  ],
+  "tp": 22,
+  "fp": 9,
+  "fn": 4,
+  "tn": 15,
+  "avg_seconds_per_pair": 3.499,
+  "audit_otra_foto_recall": 0.8462,
+  "audit_otra_foto_n": 26,
+  "audit_otra_foto_ci95": [
+    0.6647,
+    0.9385
+  ],
+  "audit_binary_accuracy": 0.6379,
+  "audit_binary_accuracy_n": 58,
+  "audit_binary_accuracy_ci95": [
+    0.5093,
+    0.7495
+  ],
+  "hard_neg_specificity": 0.625,
+  "hard_neg_n": 24,
+  "hard_neg_ci95": [
+    0.4271,
+    0.7884
+  ]
+}
