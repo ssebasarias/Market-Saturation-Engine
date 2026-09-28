@@ -164,6 +164,58 @@ def test_get_ranking():
         rk.get_ranking("ranking-v9")
 
 
+# ── ranking-v3 (D-393, adopts D-404/D-405; research 06, H-414, H-415, H-420…H-429) ──────────────────────────────
+CFG_V3 = rk.get_ranking(rk.RANKING_V3)
+
+
+def test_ranking_v3_config_is_v2m_with_no_price_floor_and_an_absolute_margin_floor():
+    assert CFG_V3["version"] == "ranking-v3"
+    assert len(rk.RANKING_V3) <= 16  # winners_v2.ranking_version is varchar(16)
+    assert CFG_V3["gate"]["sale_price_min_cop"] is None
+    assert CFG_V3["gate"]["margin_abs_min_cop"] == 20000.0
+    assert CFG_V3["gate"]["margin_rel_min"] == 0.20  # unchanged from ranking-v2m
+    assert CFG_V3["gate"]["exclude_placeholder_photo"] is True  # inherited from ranking-v2m (D-332)
+    # everything else (order, and the rest of the gate) is byte-for-byte the same as ranking-v2m
+    v2m = rk.get_ranking(rk.RANKING_V2M)
+    assert CFG_V3["order"] == v2m["order"]
+    gate_v3 = {k: v for k, v in CFG_V3["gate"].items() if k not in ("sale_price_min_cop", "margin_abs_min_cop")}
+    gate_v2m = {k: v for k, v in v2m["gate"].items() if k != "sale_price_min_cop"}
+    assert gate_v3 == gate_v2m
+
+
+def test_ranking_v3_never_fires_precio_bajo():
+    # H-415 / H-422: producto 136588 «medias terapia magnética», 6,000 / 49,900, margen absoluto 43,900 COP —
+    # antes excluido solo por precio_bajo; en v3 pasa entero
+    barato_buen_margen = feats("medias terapia magnetica", [listing(sale=6000.0, sugg=49900.0)])
+    assert rk.value_gate(barato_buen_margen, CFG_V3) == []
+    # precio desconocido: sigue sin disparar precio_bajo (lo cubre margen_desconocido)
+    sin_precio = feats("dato precio desconocido", [listing(sale=None, sugg=None)])
+    failed = rk.value_gate(sin_precio, CFG_V3)
+    assert failed == [rk.REASON_MARGIN_UNKNOWN]
+
+
+def test_ranking_v3_margen_absoluto_bajo():
+    # H-422: producto 2011689 «elimina células muertas», 13,200 / 18,899, margen absoluto 5,699 (< 20,000) y
+    # relativo 0.30 (>= 0.20): antes excluido solo por precio_bajo, en v3 lo excluye margen_absoluto_bajo
+    bajo_margen_abs = feats("elimina celulas muertas", [listing(sale=13200.0, sugg=18899.0)])
+    failed = rk.value_gate(bajo_margen_abs, CFG_V3)
+    assert failed == [rk.REASON_MARGIN_ABS]
+    # justo en el umbral (20,000 exacto): pasa (inclusivo)
+    justo = feats("candado bicicleta reforzado", [listing(sale=17000.0, sugg=37000.0)])
+    assert rk.value_gate(justo, CFG_V3) == []
+    # margen desconocido: sigue siendo margen_desconocido, no margen_absoluto_bajo
+    sin_sugerido = feats("producto sin sugerido definido", [listing(sale=17000.0, sugg=None)])
+    failed2 = rk.value_gate(sin_sugerido, CFG_V3)
+    assert failed2 == [rk.REASON_MARGIN_UNKNOWN]
+
+
+def test_ranking_v3_still_excludes_low_relative_margin():
+    # margen relativo bajo (< 0.20) sigue excluyendo aunque el margen absoluto sea sano (margin_rel_min sin cambios)
+    f = feats("candado industrial resistente", [listing(sale=150000.0, sugg=175000.0)])
+    failed = rk.value_gate(f, CFG_V3)
+    assert failed == [rk.REASON_MARGIN]
+
+
 # ── tester export helpers ────────────────────────────────────────────────────
 def test_slug_link_and_masking():
     assert te.slugify_title("Ángel Macramé  hecho a mano (Navidad)!") == "angel-macrame-hecho-a-mano-navidad"
@@ -308,6 +360,28 @@ def test_command_ranking_v2_writes_the_new_columns(build):
     _score()
     assert not WinnerV2.objects.filter(build_version=BUILD).exclude(ranking_version=None).exists()
     assert WinnerV2.objects.get(pk=a.pk).rank == a.rank
+
+
+def test_command_ranking_v3_drops_price_floor_and_adds_absolute_margin_floor(build):
+    _score(ranking="ranking-v3")
+    w = {x.cluster_id: x for x in WinnerV2.objects.filter(build_version=BUILD)}
+    a, b, c, d, e, f = (w[build[k].cluster_id] for k in "ABCDEF")
+    assert a.is_deliverable is True and a.ranking_version == "ranking-v3"
+    # B «Pin uñas» 3,000 / 30,000 (margen absoluto 27,000, relativo 0.90): ranking-v2/v2m lo excluían solo por
+    # precio_bajo (H-415/H-422 style); ranking-v3 lo deja pasar (no baratija: buen margen absoluto y relativo)
+    assert b.is_deliverable is True and b.ranking_breakdown["gate"]["failed"] == []
+    # C «Lámpara» 40,000 / 42,000 (margen absoluto 2,000 < 20,000, relativo 0.048 < 0.20): las dos reglas de margen
+    # lo excluyen a la vez (antes solo margen_bajo, porque precio ya era >= 17,000)
+    assert c.is_deliverable is False
+    assert c.ranking_breakdown["gate"]["failed"] == [rk.REASON_MARGIN, rk.REASON_MARGIN_ABS]
+    # D (sin stock) y E (sin foto) siguen excluidos igual que en ranking-v2/v2m: la compuerta de precio/margen no
+    # los toca
+    assert d.ranking_breakdown["gate"]["failed"] == [rk.REASON_STOCK]
+    assert e.ranking_breakdown["gate"]["failed"] == [rk.REASON_PHOTO]
+    assert not f.is_candidate and f.is_deliverable is False
+    # ranking-v1 (default) rescoring leaves the columns NULL again
+    _score()
+    assert not WinnerV2.objects.filter(build_version=BUILD).exclude(ranking_version=None).exists()
 
 
 def test_ranking_only_touches_only_the_new_columns(build):
