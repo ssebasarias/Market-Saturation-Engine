@@ -226,7 +226,7 @@ SELECT product_id, title, sale_price FROM products
 WHERE is_active AND listing_kind = 'PRODUCT' AND lower(title) ~ '^\s*(?:x\s+|\+\s*)?prueba'
 ORDER BY product_id;
 ```
-**16 filas, idénticas en ambas corridas** (00:xx y 07:53 del 28; no entró ningún «prueba» nuevo al catálogo en el
+**16 filas, idénticas en ambas corridas** (≈ 23:0x del 27 y 02:53 del 28, hora de Bogotá; el agente escribió 07:53 en UTC; no entró ningún «prueba» nuevo al catálogo en el
 intervalo):
 
 | product_id | title | sale_price | queda |
@@ -267,7 +267,7 @@ envío/servicio/digital, como antes). `HYGIENE_VERSION` sube de `h2` a `h3`.
 ## 11. Prueba real (solo lectura, sin escrituras) sobre el catálogo completo
 
 Se volcó de nuevo la lista completa de listings activos `PRODUCT` (crecimiento del catálogo por el
-scraper/loader en vivo: 208,221 filas a las 07:53, frente a 194,566 a las 00:xx) y se corrió `classify_listing`
+scraper/loader en vivo: 208,221 filas a las 02:53, frente a 194,566 hacia las 23:0x del 27; horas corregidas de UTC a Bogotá) y se corrió `classify_listing`
 real de esta rama sobre cada título, en Python puro, sin tocar la BD:
 
 ```
