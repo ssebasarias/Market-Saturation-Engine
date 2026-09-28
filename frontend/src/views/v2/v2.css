@@ -159,6 +159,8 @@
 .v2-join.j-JUDGE_TEXT, .v2-join.j-JUDGE_VISION { color: var(--violet); }
 .v2-join.j-HUMAN { color: var(--amber); }
 .v2-strength { font-weight: 800; color: var(--amber); }
+.v2-strength small { font-weight: 600; }
+.v2-hint { font-size: 12px; margin: 0 0 6px; }
 .v2-sigs { display: inline-flex; flex-wrap: wrap; gap: 5px; }
 .v2-sig { font-size: 11px; padding: 2px 7px; border-radius: 6px; background: var(--surface-2); border: 1px solid var(--border); white-space: nowrap; }
 .v2-sig i { font-style: normal; color: var(--text-mute); margin-right: 4px; }

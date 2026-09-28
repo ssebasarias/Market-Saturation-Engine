@@ -2459,3 +2459,34 @@ Tamaño máximo de clúster según el método (T12):
 ## H-536 · 2026-09-28 · [Clústeres] La pasta dental Ceelike (nanohidroxiapatita) está partida en 4 clústeres de `cv2.7` con 4 proveedores reales; uno salía como «1 proveedor, 96 %» en la hoja de héroes
 - Encontrado al revisar la hoja `docs/evidencia/informe-28/07-heroe-lote-*.png` (09:50): la «crema dental nanohydroaptatite» (1935096, proveedor 319267; clúster 531573, k=1, P(S≤2)=0.96) y el «KIT. X2 CEELIKE…» (2074881) aparecían como productos distintos. SQL de solo lectura por la marca «ceelike»: clústeres 531573 (319267), 543367 (44666 ×2 + 311856; k=2), 546925 (44666, kit x2) y 550471 (90729). Identidades reales ≥ 4 → ninguno es ganador.
 - Confirma la sospecha del dueño (D-472 (d)) con un caso de la cabeza y la tasa de H-480. La marca rara compartida en el título no se usa como señal de unión. Enviado al agente-fusion como caso de prueba obligatorio.
+<!-- agente-fusion: H-530 … H-534 (sobre-partición, D-472 (d)). Evidencia: docs/evidencia/2026-09-28-sobreparticion.md -->
+
+## H-530 · 2026-09-28 · [Sobre-partición] El 44 % (IC 34–54 %) de los clústeres PRODUCT de `cv2.8` tiene el mismo artículo en otro clúster de otra identidad; unidos quedarían ≈ 101,500 grupos en vez de 142,465
+- Muestra estratificada por tamaño (S1 1 listado n = 60, S2 20, S3 20, S4 15; semilla 2026092801), 5 vecinos por foto + 5 por título bge de otro clúster y otra identidad `sg-v2` dentro del universo de `cv2.8`; 1,420 pares; cribado propio + detalle ciego de 383 pares por 7 anotadores Opus (acuerdo 86 %, κ 0.70).
+- Con copia SAME/VARIANT: S1 42 % (30–55 %), S2 40 %, S3 45 %, S4 73 % (48–89 %); estimación estratificada 44 % (34–54 %), solo SAME 38 % (28–48 %). Grupos si se unieran: 101,502 (91,781–111,223), cota superior (solo 10 vecinos por listado).
+- Entregables de `cv2.7` medidos en su clúster de `cv2.8`: top-100 3/15 (20 %), cola 3/14 (21 %), en línea con H-480 (32 %, IC 13–51 %).
+- Evidencia: [2026-09-28-sobreparticion.md §2](../evidencia/2026-09-28-sobreparticion.md), `sobreparticion/tablas.md`.
+
+## H-531 · 2026-09-28 · [Clustering] El enlace promedio deja fuera aceptaciones: 486,248 de los 653,555 pares ACCEPT de `cv2.8` unen clústeres distintos, incluidas etiquetas `HUMAN_SAME`
+- `agglomerative.average_linkage` cuenta 0 cada arista ausente: un listado aceptado contra 1 de los 8 miembros de un clúster tiene enlace 0.88/8 < 0.85. 36,661 clústeres tienen un ACCEPT hacia fuera (12,825 de 1 listado); 175,529 de esos pares son de motivos fuertes (VISUAL_HIGH, PHASH, TITLE_EXACT, SCORER_ACCEPT, JUDGE_SAME, HUMAN_SAME).
+- Pasa también con las etiquetas: 633471 (rank 6 de `cv2.7`, bolso impermeable) y 691576 (Nike Vomero Roam) tienen un par `HUMAN_SAME` (CLAUDE) hacia otro clúster de 1–2 listados y siguen separados.
+- En la muestra, el 33 % de los pares copia son ACCEPT sin unir (68 % de todos los ACCEPT sin unir de la muestra son SAME/VARIANT, frente al `q_accept_unmerged` 0.5 del modelo de ganadores).
+- Evidencia: [§3](../evidencia/2026-09-28-sobreparticion.md), `sobreparticion/scripts/q_aceptados_sin_unir.sql`.
+
+## H-532 · 2026-09-28 · [Bandas] Dónde están las copias y qué corrección las une con precisión: la unión de clústeres pequeños por ACCEPT fuerte acierta 17/21; las reglas por puesto (D-461, D-462) no
+- Mecanismo de los 215 pares SAME/VARIANT: GRAY pendiente 48 %, ACCEPT sin unir 33 %, REJECT `LOW_SIGNAL` 14 %, no recuperados 3 %.
+- Precisión por zona (detalle ciego): unión (ACCEPT fuerte desde un clúster de 1–2 listados hacia uno mayor) 17/21 = 81 % (IC 60–92 %; 9/10 en los estratos no usados para diseñarla); `TOP_VISUAL` (GRAY_VISUAL, visual ≥ 0.93, puesto ≤ 3) 13/17 = 76 %; región del scorer (visual ≥ 0.90, puesto ≤ 5, `p_same` ≥ 0.20) 26/47 = 55 %; D-462 (`LOW_SIGNAL` de puesto ≤ 3) 21/276 = 7.6 %; D-461 (puesto visual ≤ 3 no recuperado) 2/128 = 1.6 %.
+- `ps2` en la zona gris: en promedio calibrado con el desplazamiento +1.74 de `cv2.8` (q 26.0 % frente a 25.6 % observado en 402 pares) pero separa poco (p < 0.02: 12 % observado; p ≥ 0.20: 48 %).
+- Efecto de la unión en `cv2.8` sin reconstruir: 9,743 clústeres unidos, 142,465 → 132,722; 9,773 de ≤ 2 identidades pasan a ≥ 3; solo 43 de los 22,710 entregables de `cv2.7`.
+- Evidencia: [§3–§4](../evidencia/2026-09-28-sobreparticion.md), `sobreparticion/correccion.json`, `efecto_attach_src2.json`, `calibracion-ps2.md`.
+
+## H-533 · 2026-09-28 · [Bandas] Ceelike (H-536): la copia estaba recuperada pero quedó en GRAY con `p_same` 1 % o en `LOW_SIGNAL`; una marca rara compartida acierta 79–86 % en pares etiquetados pero ≈ 3 de 11 en la cabeza
+- 6 listados en 4 clústeres de `cv2.8` (693225, 707459, 711747, 716097). «CEELIKE PASTA DE DIENTES» (2099543) tiene visual 0.80–0.81 con dos listados de 707459 pero MiniLM 0.21–0.22 («pasta de dientes» frente a «nano-hydroxyapatite»): GRAY_VISUAL con `p_same` 0.010, y el juez no llega. Los pares con visual 0.735–0.774 son `LOW_SIGNAL`. 1935096 («nanohydroaptatite», sin marca y mal escrito) no comparte token raro y su bge es < 0.65. El «KIT X2» del mismo proveedor queda aparte (`fused` 0.86 < 0.92 de las variantes).
+- «Comparten un token con df ≤ 10» (df = listados activos con el token; «ceelike» df 10): en las 2,658 etiquetas CLAUDE 32/40 (80 %), con visual ≥ 0.7 23/29 (79 %), ≥ 0.8 18/21 (86 %); recobra 8 % de los positivos. En `cv2.8`: 76,419 pares de distinto proveedor y clúster comparten un token así (50,139 fuera de `candidate_pairs`; 12,444 GRAY/REJECT con visual ≥ 0.7).
+- En el top-300 de `cv2.7`: 61 entregables comparten un token raro con otro clúster, 11 con visual ≥ 0.7, y por el título solo ≈ 3 parecen el mismo artículo (no verificado con fotos): la marca aparece en otros productos (Kairos reloj y repisa, Revlon plancha y secador).
+- Evidencia: [§5](../evidencia/2026-09-28-sobreparticion.md), `sobreparticion/marca-*.json`.
+
+## H-534 · 2026-09-28 · [UI] El «93 %» de «Posibles duplicados» era el coseno más alto (foto o título), no una probabilidad; en el reloj Kairos era título 0.925 con foto 0.68 y `p_same` 0.0005
+- `views/v2/evidence.outside_candidates` devolvía `strength` = max(visual, visual máx., MiniLM, bge) y el panel lo mostraba como porcentaje suelto. Clúster 473323 (`cv2.7`): 2013187 título 0.925 / foto 0.682, REJECT `HUMAN_DIFFERENT`, `p_same` 0.00055; 577121 título 0.907 / foto 0.548, `LOW_SIGNAL`.
+- Arreglado en `c1d9174` (D-513): «parecido de título 93 % · foto 68 %», nota de que no es probabilidad, «prob. mismo producto (ps2) < 1 %» aparte y la decisión del build.
+- Evidencia: [§6](../evidencia/2026-09-28-sobreparticion.md).

@@ -135,7 +135,14 @@ py -m pytest -q
 
 Opciones de `build_candidate_pairs`: `--k-visual 50 --k-title 50 --k-same 10
 --visual-min 0.78 --title-min 0.70 --title-min-bge 0.65 --phash-max 6 --phash-hub-max 50
+[--visual-keep-top N] [--title-keep-top N]
 [--no-same-supplier] [--all-listings] [--rebuild] [--limit N] [--chunk 2048] [--stats-json PATH]`.
+`--visual-keep-top` / `--title-keep-top` (D-461, D-510; 0 = apagado, como `rv2.3`) conservan los N primeros vecinos
+de otros proveedores de cada producto en el carril visual / bge aunque su coseno quede bajo el mínimo; las estadísticas
+cuentan esas aristas en `<espacio>_directed_cross_keep_top`. Medido en una muestra al azar de `cv2.8`: 2 de 128 vecinos
+visuales de puesto ≤ 3 que `rv2.3` no recuperó eran el mismo artículo (docs/evidencia/2026-09-28-sobreparticion.md;
+el mensaje del commit `6718348` dice 0 de 77, la cifra parcial antes del segundo lote de detalle): no se recomienda para
+el catálogo entero.
 Sin `--rebuild` se niega a escribir sobre una tabla con filas. `--chunk` controla la memoria del
 kNN (bloque × n × 4 bytes; con 1024 son ~100 MB).
 

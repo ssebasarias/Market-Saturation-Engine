@@ -2244,3 +2244,30 @@ Formato: **ID · Fecha · Título** → Contexto / Opciones / Decisión / Eviden
 - **Contexto:** alcance de D-472 (b), tiempo del encargo.
 - **Propuesta de trabajo futuro** (ninguno hecho aquí): (1) jerarquía real de categorías (Dropi no la expone; requeriría mapear a mano o inferir con un LLM, caro a esta escala); (2) sinónimos/palabras clave por categoría para que la regla 3 (coincidencia de título) dispare más seguido — hoy solo dispara si el nombre exacto de la categoría aparece en el título, y muchos nombres de categoría no son literales (p. ej. «Tecnologia» no aparece en «parlante bluetooth»); (3) agregar `compute_category_rollup --build <version>` al runbook estándar de refresco (`mse-refresco`) como un paso más, para que no haya que acordarse de correrlo a mano en cada build; (4) medir la cobertura y el acierto del rollup por clúster sobre `cv2.8` en cuanto el build lo permita (H-518/H-519, pendientes en la evidencia).
 - **Estado:** propuesta. Actor: agente-categorias.
+<!-- agente-fusion: D-510 … D-514 (sobre-partición, D-472 (d)). Evidencia: docs/evidencia/2026-09-28-sobreparticion.md -->
+
+## D-510 · 2026-09-28 · (propuesta) `--visual-keep-top` / `--title-keep-top` en `build_candidate_pairs` quedan implementados y apagados; no se usan en `cv2.9`
+- **Contexto:** D-461; H-532: en una muestra al azar de clústeres, 2 de 128 vecinos visuales de puesto ≤ 3 que `rv2.3` no recuperó eran el mismo artículo (en los entregables de la auditoría eran más, H-481).
+- **Decisión propuesta:** las opciones existen (defecto 0 = `rv2.3`; commit `6718348`, tests) para laboratorio o para una cola de la cabeza, pero el build `cv2.9` no las activa: añadirían ≈ 3 pares por producto con ≈ 2 % de positivos.
+- **Estado:** propuesta. Actor: agente-fusion.
+
+## D-511 · 2026-09-28 · (propuesta) `cv2.9` se construye con `--bands bands-v5`: unión de clústeres de 1–2 listados al clúster mayor al que apuntan sus aceptaciones fuertes
+- **Contexto:** H-531 (486,248 ACCEPT entre clústeres distintos en `cv2.8`), H-532 (17/21 = 81 % en la zona, 9/10 en los estratos apartados; efecto 142,465 → 132,722 clústeres).
+- **Decisión propuesta:** `bands-v5` = `bands-v4pg` + `attach_accepted` (`max_source_size` 2, `min_member_share` 0.5; motivos VISUAL_HIGH, PHASH, TITLE_EXACT, SCORER_ACCEPT, JUDGE_SAME, HUMAN_SAME; destino con más aristas, luego el mayor; respeta vetos y el tope de 200; no encadena). Las bandas de los pares no cambian. Comando: `build_clusters_v2 --build cv2.9 --bands bands-v5 --scorer-version ps2 --supplier-identity sg-v2 --created-before <T> --pairs-build <rv2.x>`. Repetir la medición de sobre-partición sobre `cv2.9` (D-514 (2)).
+- **Evidencia:** [2026-09-28-sobreparticion.md §4](../evidencia/2026-09-28-sobreparticion.md).
+- **Estado:** propuesta. Actor: agente-fusion.
+
+## D-512 · 2026-09-28 · (propuesta) No se adoptan para el catálogo entero D-462 (`LOW_SIGNAL` de puesto ≤ 3 a GRAY), `TOP_VISUAL` ni un umbral propio del scorer en la zona gris de foto casi igual
+- **Contexto:** H-532: 7.6 %, 76 % y 55 % de SAME/VARIANT en sus zonas; D-461…D-463 eran experimentos de laboratorio (D-467 (3)).
+- **Decisión propuesta:** `top_visual_accept` y `scorer_region_accept` quedan como opciones de laboratorio apagadas (ninguna configuración con nombre las activa; tests); D-462 no se implementa. Para la cabeza sigue la verificación `verif:nbr` (D-469). D-463 (rasgos de puesto en el scorer) sigue abierta: en clústeres al azar el puesto separa menos que en los entregables.
+- **Estado:** propuesta. Actor: agente-fusion.
+
+## D-513 · 2026-09-28 · Implementada: el porcentaje de «Posibles duplicados» dice si es parecido de foto o de título y la probabilidad del scorer va aparte
+- **Contexto:** D-472 (d), H-534.
+- **Decisión:** la API de detalle de clúster añade `visual_sim`, `title_sim`, `strength_kind` y `decision` (`pair_decisions` del build: banda, motivo, `p_same`, versión del scorer, fuente) a cada `outside_candidates`; el panel muestra «parecido de título 93 % · foto 68 %», una nota de que no es probabilidad, «prob. mismo producto (ps2) < 1 %» y lo que hizo el build. Commit `c1d9174` (tests de API y de `node --test`; `npm run build`).
+- **Estado:** implementada en `feat/sobreparticion`, pendiente de fusión. Actor: agente-fusion.
+
+## D-514 · 2026-09-28 · (propuesta) La marca o token raro compartido ordena al juez y a la cola de verificación, no une; y la sobre-partición se mide en cada build
+- **Contexto:** H-533 (Ceelike, H-536: 79–86 % en pares etiquetados, ≈ 3/11 en la cabeza por título; 12,444 pares GRAY/REJECT con visual ≥ 0.7 en `cv2.8`).
+- **Decisión propuesta:** (1) en `arbiter.prioritize_gray`, los pares GRAY (y, en la cabeza, los `LOW_SIGNAL`) que comparten un token con df ≤ 10 y visual ≥ 0.7 van antes que el orden por `fused` —el juez de texto no llegaba a «CEELIKE PASTA DE DIENTES» (fused 0.56)— y la cola `verif:nbr` los añade con origen `verif:marca`; medir la precisión del juez en esos pares antes de dejarlo por defecto. No es regla de ACCEPT. (2) Repetir esta medición (scripts `sobreparticion/scripts/`, misma semilla) en cada build y publicar «% de clústeres con copia» y «grupos si se unieran» junto a la precisión (como D-464 para el recobrado).
+- **Estado:** propuesta, sin implementar. Actor: agente-fusion.

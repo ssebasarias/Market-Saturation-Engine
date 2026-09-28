@@ -197,7 +197,7 @@ _PAIR_COLS = (
     "pid_a", "pid_b", "COALESCE(supplier_a, -1)", "COALESCE(supplier_b, -1)", "same_supplier::int",
     "COALESCE(visual_cos, 'NaN')", "COALESCE(title_cos_minilm, 'NaN')", "COALESCE(title_cos_bge, 'NaN')",
     "title_core_equal::int", "COALESCE(token_jaccard, 'NaN')", "COALESCE(price_ratio, 'NaN')",
-    "COALESCE(phash_min_hamming::float8, 'NaN')",
+    "COALESCE(phash_min_hamming::float8, 'NaN')", "COALESCE(rank_visual, 0)",
 )
 
 
@@ -235,7 +235,7 @@ def load_pair_table(catalog: Catalog | None = None, build_version: str | None = 
         same_supplier=arr[:, 4] > 0.5,
         visual_cos=arr[:, 5].copy(), title_cos_minilm=arr[:, 6].copy(), title_cos_bge=arr[:, 7].copy(),
         title_core_equal=arr[:, 8] > 0.5, token_jaccard=arr[:, 9].copy(), price_ratio=arr[:, 10].copy(),
-        phash_min_hamming=arr[:, 11].copy(),
+        phash_min_hamming=arr[:, 11].copy(), rank_visual=arr[:, 12].astype(np.int32),
     )
     return pt, info
 

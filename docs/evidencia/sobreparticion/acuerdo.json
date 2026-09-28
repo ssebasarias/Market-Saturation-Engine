@@ -1,0 +1,58 @@
+{
+ "n_detail": 383,
+ "n_both": 383,
+ "binary_n": 340,
+ "binary_agreement": 0.861764705882353,
+ "kappa": 0.6950381679389315,
+ "confusion": {
+  "DIFFERENT->DIFFERENT": 91,
+  "DIFFERENT->SAME": 1,
+  "DIFFERENT->VARIANT": 3,
+  "SAME->DIFFERENT": 19,
+  "SAME->SAME": 153,
+  "SAME->UNSURE": 3,
+  "SAME->VARIANT": 7,
+  "UNSURE->DIFFERENT": 24,
+  "UNSURE->SAME": 6,
+  "UNSURE->UNSURE": 4,
+  "UNSURE->VARIANT": 3,
+  "VARIANT->DIFFERENT": 24,
+  "VARIANT->SAME": 12,
+  "VARIANT->UNSURE": 3,
+  "VARIANT->VARIANT": 30
+ },
+ "by_origin": {
+  "accept_fuera|DIFFERENT": 33,
+  "accept_fuera|SAME": 62,
+  "accept_fuera|UNSURE": 1,
+  "accept_fuera|VARIANT": 8,
+  "control_different|DIFFERENT": 69,
+  "control_different|VARIANT": 1,
+  "cribado_same|DIFFERENT": 19,
+  "cribado_same|SAME": 153,
+  "cribado_same|UNSURE": 3,
+  "cribado_same|VARIANT": 7,
+  "cribado_unsure|DIFFERENT": 24,
+  "cribado_unsure|SAME": 6,
+  "cribado_unsure|UNSURE": 4,
+  "cribado_unsure|VARIANT": 3,
+  "cribado_variant|DIFFERENT": 24,
+  "cribado_variant|SAME": 12,
+  "cribado_variant|UNSURE": 3,
+  "cribado_variant|VARIANT": 30,
+  "top_visual|DIFFERENT": 4,
+  "top_visual|SAME": 9,
+  "top_visual|VARIANT": 4
+ },
+ "labels": {
+  "SAME": 172,
+  "DIFFERENT": 158,
+  "VARIANT": 43,
+  "UNSURE": 10
+ },
+ "confidence": {
+  "alta": 204,
+  "media": 162,
+  "baja": 17
+ }
+}

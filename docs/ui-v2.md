@@ -244,7 +244,12 @@ valores que miró y los términos del orden, o `null` sin ranking-v2; el log sol
 - `labels`: etiquetas humanas/LLM entre miembros.
 - `outside_candidates` (solo PRODUCT): los 12 productos **activos y vendibles de otros proveedores fuera del clúster** (H-127) más parecidos a
   algún miembro, uno por producto, con su clúster actual. Son los posibles duplicados no encontrados: el error caro de
-  un ganador (plan v2, principio 1).
+  un ganador (plan v2, principio 1). `strength` es el coseno más alto (foto o título), **no** una probabilidad; desde
+  D-513 la API lo parte en `visual_sim` / `title_sim` con `strength_kind` (`visual` | `title`) y trae `decision`
+  (`pair_decisions` del build del clúster: `band`, `reason`, `p_same` calibrado del scorer, `scorer_version`,
+  `band_source`; `null` sin fila). El panel dice «parecido de título 93 % · foto 54 %», avisa que no es una
+  probabilidad y muestra aparte «prob. mismo producto (ps2) 1 %» y lo que hizo el build («el build los separó (foto y
+  título poco parecidos)»). Textos en `frontend/src/views/v2/outsideCandidate.js`.
 - `available`: si existen `candidate_pairs` y `pair_judgments`.
 
 ### `GET /api/v2/families/`

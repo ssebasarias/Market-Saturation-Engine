@@ -1,0 +1,2874 @@
+{
+ "build": "cv2.7",
+ "top": 300,
+ "K": 10,
+ "entregables_mirados": 300,
+ "con_token_compartido": 61,
+ "con_token_compartido_y_visual_ge_0_7": 11,
+ "casos": [
+  {
+   "rank_v2": 1,
+   "cluster_id": 473323,
+   "titulo": "Reloj Kairos AS157 dama pulso en acero",
+   "otros": [
+    {
+     "pid": 570374,
+     "token": "kairos",
+     "df": 9,
+     "titulo": "MULTIREPISA KAIROS 4 NIVELES INMENSA",
+     "cluster": null,
+     "desde": 349276,
+     "vis": null
+    },
+    {
+     "pid": 2102357,
+     "token": "kairos",
+     "df": 9,
+     "titulo": "RELOJ KAIROS ORIGINAL DEL ATLETICO NACIO",
+     "cluster": 550909,
+     "desde": 349276,
+     "vis": 0.5860443176216114
+    },
+    {
+     "pid": 570353,
+     "token": "kairos",
+     "df": 9,
+     "titulo": "MULTIREPISA KAIROS 3 NIVELES",
+     "cluster": null,
+     "desde": 349276,
+     "vis": 0.392591582845641
+    },
+    {
+     "pid": 2160975,
+     "token": "kairos",
+     "df": 9,
+     "titulo": "RELOJ ORIGINAL KAIROS EL DE REY DE COPAS",
+     "cluster": null,
+     "desde": 349276,
+     "vis": null
+    }
+   ],
+   "n_otros": 4,
+   "otros_vis_ge_0_7": []
+  },
+  {
+   "rank_v2": 12,
+   "cluster_id": 509824,
+   "titulo": "Semi Gaban formal Grecia",
+   "otros": [
+    {
+     "pid": 1926244,
+     "token": "grecia",
+     "df": 6,
+     "titulo": "Camisa Box fit Estampado Grecia",
+     "cluster": 530403,
+     "desde": 1674764,
+     "vis": 0.5835249251447315
+    },
+    {
+     "pid": 2168586,
+     "token": "grecia",
+     "df": 6,
+     "titulo": "GRECIA",
+     "cluster": null,
+     "desde": 1674764,
+     "vis": 0.5536503195765152
+    },
+    {
+     "pid": 2089895,
+     "token": "grecia",
+     "df": 6,
+     "titulo": "SANDALIA GRECIA",
+     "cluster": 549006,
+     "desde": 1674764,
+     "vis": 0.4754679144545614
+    },
+    {
+     "pid": 2194254,
+     "token": "grecia",
+     "df": 6,
+     "titulo": "SET GRECIA",
+     "cluster": 565167,
+     "desde": 1674764,
+     "vis": 0.4797285233391271
+    }
+   ],
+   "n_otros": 4,
+   "otros_vis_ge_0_7": []
+  },
+  {
+   "rank_v2": 13,
+   "cluster_id": 519827,
+   "titulo": "Casco Deportivo Motocross Enduro Bicicle",
+   "otros": [
+    {
+     "pid": 100241,
+     "token": "bicicle",
+     "df": 8,
+     "titulo": "Luz Linterna Recargable Usb Para Bicicle",
+     "cluster": null,
+     "desde": 1836801,
+     "vis": 0.6479353165819401
+    },
+    {
+     "pid": 1201291,
+     "token": "bicicle",
+     "df": 8,
+     "titulo": "Muñeca Madre Guitarra Accesorios Bicicle",
+     "cluster": 497548,
+     "desde": 1836801,
+     "vis": 0.5230926761185283
+    },
+    {
+     "pid": 1628525,
+     "token": "bicicle",
+     "df": 8,
+     "titulo": "Despinador Cadena Y Cadenilla de bicicle",
+     "cluster": 506972,
+     "desde": 1836801,
+     "vis": 0.5971920854587521
+    },
+    {
+     "pid": 2142058,
+     "token": "bicicle",
+     "df": 8,
+     "titulo": "Bocina Portátil JBL Wind 3S para Bicicle",
+     "cluster": 556980,
+     "desde": 1836801,
+     "vis": 0.40532515987150197
+    },
+    {
+     "pid": 1837368,
+     "token": "bicicle",
+     "df": 8,
+     "titulo": "Ph27 holder sopprte celular moto bicicle",
+     "cluster": 519883,
+     "desde": 1836801,
+     "vis": 0.6683498817161261
+    },
+    {
+     "pid": 1881731,
+     "token": "bicicle",
+     "df": 8,
+     "titulo": "Soporte Universal para Celular – Bicicle",
+     "cluster": null,
+     "desde": 1836801,
+     "vis": 0.6611446959964721
+    }
+   ],
+   "n_otros": 7,
+   "otros_vis_ge_0_7": []
+  },
+  {
+   "rank_v2": 14,
+   "cluster_id": 521082,
+   "titulo": "Cubrelecho Unifaz",
+   "otros": [
+    {
+     "pid": 1924957,
+     "token": "unifaz",
+     "df": 3,
+     "titulo": "TENDIDO UNIFAZ CAMA DOBLE 1.40*1.90",
+     "cluster": null,
+     "desde": 1851089,
+     "vis": 0.7032694430134062
+    },
+    {
+     "pid": 2257266,
+     "token": "unifaz",
+     "df": 3,
+     "titulo": "TENDIDO UNIFAZ NAVIDAD 1.40*1.90",
+     "cluster": null,
+     "desde": 1851089,
+     "vis": 0.5697156450916435
+    },
+    {
+     "pid": 2118246,
+     "token": "cubrelecho",
+     "df": 10,
+     "titulo": "CUBRELECHO EDREDON ACOLCHADO TIPO HOTEL",
+     "cluster": null,
+     "desde": 1851089,
+     "vis": 0.6790514238974011
+    },
+    {
+     "pid": 2207910,
+     "token": "cubrelecho",
+     "df": 10,
+     "titulo": "CUBRELECHO NORDICO ACANALADO CAMA DOBLE",
+     "cluster": 567354,
+     "desde": 1851089,
+     "vis": 0.6627079058006112
+    },
+    {
+     "pid": 471269,
+     "token": "cubrelecho",
+     "df": 10,
+     "titulo": "Edredon / Cubrelecho Bicolor",
+     "cluster": null,
+     "desde": 1851089,
+     "vis": 0.6716836900051332
+    },
+    {
+     "pid": 1821142,
+     "token": "cubrelecho",
+     "df": 10,
+     "titulo": "Cubrelecho Peluche CosmoHogar",
+     "cluster": null,
+     "desde": 1851089,
+     "vis": 0.6581910871352376
+    }
+   ],
+   "n_otros": 11,
+   "otros_vis_ge_0_7": [
+    {
+     "pid": 1924957,
+     "token": "unifaz",
+     "df": 3,
+     "titulo": "TENDIDO UNIFAZ CAMA DOBLE 1.40*1.90",
+     "cluster": null,
+     "desde": 1851089,
+     "vis": 0.7032694430134062
+    }
+   ]
+  },
+  {
+   "rank_v2": 15,
+   "cluster_id": 522460,
+   "titulo": "Reposabrazos Ajustable Giratorio 360°",
+   "otros": [
+    {
+     "pid": 2280519,
+     "token": "reposabrazos",
+     "df": 7,
+     "titulo": "Silla Jardin Exterior Reposabrazos Rs",
+     "cluster": null,
+     "desde": 1865679,
+     "vis": null
+    },
+    {
+     "pid": 1607447,
+     "token": "reposabrazos",
+     "df": 7,
+     "titulo": "silla sofa Inflable Con Reposabrazos",
+     "cluster": 505988,
+     "desde": 1865679,
+     "vis": 0.474748233653284
+    },
+    {
+     "pid": 1822822,
+     "token": "reposabrazos",
+     "df": 7,
+     "titulo": "Reposabrazos ergonomico ajustable",
+     "cluster": 518226,
+     "desde": 1865679,
+     "vis": 0.7409127376287609
+    },
+    {
+     "pid": 1608653,
+     "token": "reposabrazos",
+     "df": 7,
+     "titulo": "Sofa Inflable Con Reposabrazos",
+     "cluster": null,
+     "desde": 1865679,
+     "vis": 0.5147881472615845
+    },
+    {
+     "pid": 2264430,
+     "token": "reposabrazos",
+     "df": 7,
+     "titulo": "COJÍN ORGANIZADOR PARA REPOSABRAZOS DE A",
+     "cluster": null,
+     "desde": 1865679,
+     "vis": 0.46093032462650774
+    },
+    {
+     "pid": 1822823,
+     "token": "reposabrazos",
+     "df": 7,
+     "titulo": "Reposabrazos ergonomico ajustable",
+     "cluster": 518226,
+     "desde": 1865679,
+     "vis": 0.7409127376287609
+    }
+   ],
+   "n_otros": 6,
+   "otros_vis_ge_0_7": [
+    {
+     "pid": 1822822,
+     "token": "reposabrazos",
+     "df": 7,
+     "titulo": "Reposabrazos ergonomico ajustable",
+     "cluster": 518226,
+     "desde": 1865679,
+     "vis": 0.7409127376287609
+    },
+    {
+     "pid": 1822823,
+     "token": "reposabrazos",
+     "df": 7,
+     "titulo": "Reposabrazos ergonomico ajustable",
+     "cluster": 518226,
+     "desde": 1865679,
+     "vis": 0.7409127376287609
+    }
+   ]
+  },
+  {
+   "rank_v2": 16,
+   "cluster_id": 526584,
+   "titulo": "Calzado Enfermería Fit_030",
+   "otros": [
+    {
+     "pid": 895766,
+     "token": "enfermeria",
+     "df": 3,
+     "titulo": "Símbolo enfermería lámpara",
+     "cluster": 489889,
+     "desde": 1896649,
+     "vis": 0.52039544952967
+    }
+   ],
+   "n_otros": 1,
+   "otros_vis_ge_0_7": []
+  },
+  {
+   "rank_v2": 24,
+   "cluster_id": 465519,
+   "titulo": "Chaqueta cazadora en gamuza para hombre",
+   "otros": [
+    {
+     "pid": 107352,
+     "token": "cazadora",
+     "df": 2,
+     "titulo": "Cazadora Unisex - 301",
+     "cluster": null,
+     "desde": 83403,
+     "vis": 0.6935048867346157
+    }
+   ],
+   "n_otros": 1,
+   "otros_vis_ge_0_7": []
+  },
+  {
+   "rank_v2": 25,
+   "cluster_id": 471293,
+   "titulo": "KIT MASCOTAS-NECESER CANINO",
+   "otros": [
+    {
+     "pid": 45342,
+     "token": "canino",
+     "df": 7,
+     "titulo": "BEBEDERO CANINO",
+     "cluster": null,
+     "desde": 293526,
+     "vis": null
+    },
+    {
+     "pid": 45340,
+     "token": "canino",
+     "df": 7,
+     "titulo": "BEBEDERO CANINO",
+     "cluster": 464553,
+     "desde": 293526,
+     "vis": 0.5100475113932859
+    },
+    {
+     "pid": 1028037,
+     "token": "canino",
+     "df": 7,
+     "titulo": "SANITARIO CANINO",
+     "cluster": null,
+     "desde": 293526,
+     "vis": 0.4536737866299949
+    },
+    {
+     "pid": 2236627,
+     "token": "canino",
+     "df": 7,
+     "titulo": "CANINO DE ROSAS 35cm",
+     "cluster": null,
+     "desde": 293526,
+     "vis": 0.47577573745957635
+    },
+    {
+     "pid": 1677518,
+     "token": "canino",
+     "df": 7,
+     "titulo": "Limador De Uñas Canino Y Felino",
+     "cluster": 510079,
+     "desde": 293526,
+     "vis": 0.44771164480447845
+    },
+    {
+     "pid": 2037898,
+     "token": "canino",
+     "df": 7,
+     "titulo": "Cepillo canino limpieza Dental Grande",
+     "cluster": 544362,
+     "desde": 293526,
+     "vis": 0.4586549347395854
+    }
+   ],
+   "n_otros": 6,
+   "otros_vis_ge_0_7": []
+  },
+  {
+   "rank_v2": 26,
+   "cluster_id": 479821,
+   "titulo": "Camion Montable Truck Andadera PF960-2",
+   "otros": [
+    {
+     "pid": 1969524,
+     "token": "truck",
+     "df": 10,
+     "titulo": "Pista Dinosaurio Dino truck catapulta",
+     "cluster": 535777,
+     "desde": 563029,
+     "vis": 0.6409009359119819
+    },
+    {
+     "pid": 421927,
+     "token": "truck",
+     "df": 10,
+     "titulo": "Carro construccion Truck a friccion",
+     "cluster": null,
+     "desde": 563029,
+     "vis": 0.6210751533508477
+    },
+    {
+     "pid": 2028959,
+     "token": "truck",
+     "df": 10,
+     "titulo": "carro control remoto ciber truck",
+     "cluster": 543157,
+     "desde": 563029,
+     "vis": 0.5231573169167832
+    },
+    {
+     "pid": 1856604,
+     "token": "truck",
+     "df": 10,
+     "titulo": "Retroexcavadora Bulldozer Truck Impulso",
+     "cluster": 521452,
+     "desde": 563029,
+     "vis": 0.637908681701339
+    },
+    {
+     "pid": 1920449,
+     "token": "truck",
+     "df": 10,
+     "titulo": "Carro De Bomberos Fire Truck R/C",
+     "cluster": 471540,
+     "desde": 563029,
+     "vis": 0.6133082183142229
+    },
+    {
+     "pid": 929724,
+     "token": "truck",
+     "df": 10,
+     "titulo": "TRANSFORMER  VERDE -TRANS-TRUCK",
+     "cluster": 491974,
+     "desde": 563029,
+     "vis": 0.56292087412267
+    }
+   ],
+   "n_otros": 9,
+   "otros_vis_ge_0_7": []
+  },
+  {
+   "rank_v2": 27,
+   "cluster_id": 480686,
+   "titulo": "Lampara Colgante Techo Decorativa Modern",
+   "otros": [
+    {
+     "pid": 1728669,
+     "token": "modern",
+     "df": 2,
+     "titulo": "Set modern casual",
+     "cluster": 513018,
+     "desde": 593960,
+     "vis": 0.4001330315036111
+    }
+   ],
+   "n_otros": 1,
+   "otros_vis_ge_0_7": []
+  },
+  {
+   "rank_v2": 28,
+   "cluster_id": 483872,
+   "titulo": "BOLSO BANDOLERO+I8 ULTRABIG2.0",
+   "otros": [
+    {
+     "pid": 2149590,
+     "token": "bandolero",
+     "df": 8,
+     "titulo": "BOLSO BANDOLERO",
+     "cluster": 558202,
+     "desde": 705084,
+     "vis": 0.3580412077320111
+    },
+    {
+     "pid": 2233030,
+     "token": "bandolero",
+     "df": 8,
+     "titulo": "bolso bandolero anti robo",
+     "cluster": 489264,
+     "desde": 705084,
+     "vis": 0.6055122072537215
+    },
+    {
+     "pid": 2249677,
+     "token": "bandolero",
+     "df": 8,
+     "titulo": "Mocasín Lazuli + bolso bandolero",
+     "cluster": 574892,
+     "desde": 705084,
+     "vis": 0.42430022448004057
+    },
+    {
+     "pid": 2249692,
+     "token": "bandolero",
+     "df": 8,
+     "titulo": "BOLSO BANDOLERO",
+     "cluster": 574897,
+     "desde": 705084,
+     "vis": 0.41110954913824926
+    },
+    {
+     "pid": 1737298,
+     "token": "bandolero",
+     "df": 8,
+     "titulo": "BOLSO BANDOLERO",
+     "cluster": 513964,
+     "desde": 705084,
+     "vis": 0.4691453491444759
+    },
+    {
+     "pid": 1829831,
+     "token": "bandolero",
+     "df": 8,
+     "titulo": "Bolso Riñonera bandolero AD-303",
+     "cluster": 496475,
+     "desde": 705084,
+     "vis": 0.6001037538082742
+    }
+   ],
+   "n_otros": 6,
+   "otros_vis_ge_0_7": []
+  },
+  {
+   "rank_v2": 30,
+   "cluster_id": 485227,
+   "titulo": "5 paletas de sombras x 240.000 pesos",
+   "otros": [
+    {
+     "pid": 2096333,
+     "token": "pesos",
+     "df": 2,
+     "titulo": "DÓLAR NARANJA-PESOS",
+     "cluster": 549964,
+     "desde": 750254,
+     "vis": 0.35751836642734003
+    }
+   ],
+   "n_otros": 1,
+   "otros_vis_ge_0_7": []
+  },
+  {
+   "rank_v2": 39,
+   "cluster_id": 491371,
+   "titulo": "Mast Ram 12\" Inflable Dong ⚡",
+   "otros": [
+    {
+     "pid": 1301659,
+     "token": "mast",
+     "df": 5,
+     "titulo": "Bharara Mast Per Rouge For Joy x 100 ml",
+     "cluster": null,
+     "desde": 921798,
+     "vis": 0.38649606704713013
+    },
+    {
+     "pid": 1878375,
+     "token": "mast",
+     "df": 5,
+     "titulo": "Bharara Mast Velvet Rose  100 Ml",
+     "cluster": null,
+     "desde": 921798,
+     "vis": 0.3174582014953159
+    },
+    {
+     "pid": 2226736,
+     "token": "mast",
+     "df": 5,
+     "titulo": "Mast Perfume Rome Imagine x 100 ml ORIGI",
+     "cluster": 570678,
+     "desde": 921798,
+     "vis": 0.4524740207319289
+    },
+    {
+     "pid": 1690261,
+     "token": "mast",
+     "df": 5,
+     "titulo": "MAST",
+     "cluster": 511088,
+     "desde": 921798,
+     "vis": 0.3117462589625859
+    }
+   ],
+   "n_otros": 4,
+   "otros_vis_ge_0_7": []
+  },
+  {
+   "rank_v2": 40,
+   "cluster_id": 492789,
+   "titulo": "TV STICK (NETFLIX +DISNEY+OTROS GRATIS)",
+   "otros": [
+    {
+     "pid": 57703,
+     "token": "otros",
+     "df": 5,
+     "titulo": "otros",
+     "cluster": 464933,
+     "desde": 969773,
+     "vis": 0.5431249362602953
+    },
+    {
+     "pid": 1924465,
+     "token": "otros",
+     "df": 5,
+     "titulo": "Aspa Plana - Motor Chino Y Otros As-003",
+     "cluster": null,
+     "desde": 969773,
+     "vis": 0.5080579802886291
+    },
+    {
+     "pid": 1684093,
+     "token": "otros",
+     "df": 5,
+     "titulo": "Otros Productos Encargos",
+     "cluster": 510559,
+     "desde": 969773,
+     "vis": 0.2738869998859187
+    },
+    {
+     "pid": 2244815,
+     "token": "netflix",
+     "df": 6,
+     "titulo": "Android TV Stick 4K HDMI Netflix YouTube",
+     "cluster": null,
+     "desde": 969773,
+     "vis": 0.6363205313682737
+    },
+    {
+     "pid": 2237712,
+     "token": "netflix",
+     "df": 6,
+     "titulo": "Control Remoto Smart TV 4K 24199 Netflix",
+     "cluster": 572576,
+     "desde": 969773,
+     "vis": 0.6629029314845071
+    },
+    {
+     "pid": 2237714,
+     "token": "netflix",
+     "df": 6,
+     "titulo": "Control Remoto TV Sony 1370 Netflix",
+     "cluster": 572578,
+     "desde": 969773,
+     "vis": 0.6121325955232908
+    }
+   ],
+   "n_otros": 7,
+   "otros_vis_ge_0_7": []
+  },
+  {
+   "rank_v2": 42,
+   "cluster_id": 493195,
+   "titulo": "bus nacional vamos todos juntos",
+   "otros": [
+    {
+     "pid": 2026832,
+     "token": "juntos",
+     "df": 3,
+     "titulo": "Anillo Siempre Juntos + CAJA LUJO",
+     "cluster": null,
+     "desde": 993617,
+     "vis": 0.43751041218452935
+    },
+    {
+     "pid": 2030579,
+     "token": "juntos",
+     "df": 3,
+     "titulo": "Anillo Siempre Juntos + CAJA REGAL",
+     "cluster": null,
+     "desde": 993617,
+     "vis": null
+    },
+    {
+     "pid": 2187859,
+     "token": "vamos",
+     "df": 5,
+     "titulo": "Vamos Leather | Camara Parfums",
+     "cluster": null,
+     "desde": 993617,
+     "vis": 0.31466520166423795
+    },
+    {
+     "pid": 2187860,
+     "token": "vamos",
+     "df": 5,
+     "titulo": "Vamos Voyage Elixir | Camara Parfums",
+     "cluster": 564209,
+     "desde": 993617,
+     "vis": 0.31734586047902724
+    },
+    {
+     "pid": 1961352,
+     "token": "vamos",
+     "df": 5,
+     "titulo": "Libro querido yo vamos a estar bien",
+     "cluster": 534679,
+     "desde": 993617,
+     "vis": 0.3407151672666666
+    },
+    {
+     "pid": 2187858,
+     "token": "vamos",
+     "df": 5,
+     "titulo": "Vamos Ghuroob | Camara Parfums",
+     "cluster": 564208,
+     "desde": 993617,
+     "vis": 0.31839568638866544
+    }
+   ],
+   "n_otros": 6,
+   "otros_vis_ge_0_7": []
+  },
+  {
+   "rank_v2": 46,
+   "cluster_id": 493817,
+   "titulo": "bus junior tiburon caricatura",
+   "otros": [
+    {
+     "pid": 2179688,
+     "token": "caricatura",
+     "df": 4,
+     "titulo": "DEPORTIVO CONVERSE CARICATURA",
+     "cluster": null,
+     "desde": 1021044,
+     "vis": 0.4283616160269108
+    },
+    {
+     "pid": 25832,
+     "token": "caricatura",
+     "df": 4,
+     "titulo": "SET POR 3 (42 )PINZAS DE CARICATURA",
+     "cluster": 464293,
+     "desde": 1021044,
+     "vis": 0.4380421598974429
+    },
+    {
+     "pid": 1741488,
+     "token": "caricatura",
+     "df": 4,
+     "titulo": "Reloj Caricatura Pulso Silicona ó Pasta",
+     "cluster": 514289,
+     "desde": 1021044,
+     "vis": 0.39828702150120254
+    }
+   ],
+   "n_otros": 3,
+   "otros_vis_ge_0_7": []
+  },
+  {
+   "rank_v2": 47,
+   "cluster_id": 494698,
+   "titulo": "Cortina Blackout 100% Anti Luz, 2 panele",
+   "otros": [
+    {
+     "pid": 2220212,
+     "token": "panele",
+     "df": 2,
+     "titulo": "Kit para extracción de molduras y panele",
+     "cluster": 569745,
+     "desde": 1052717,
+     "vis": 0.4503875256508938
+    }
+   ],
+   "n_otros": 1,
+   "otros_vis_ge_0_7": []
+  },
+  {
+   "rank_v2": 48,
+   "cluster_id": 494757,
+   "titulo": "Ropon ovejero Piel Durazno Unicolor - Ca",
+   "otros": [
+    {
+     "pid": 1652809,
+     "token": "ropon",
+     "df": 3,
+     "titulo": "Coche Para Bebé+ Pañalera+ Ropón+",
+     "cluster": 508729,
+     "desde": 1057842,
+     "vis": 0.5445327053546888
+    }
+   ],
+   "n_otros": 1,
+   "otros_vis_ge_0_7": []
+  },
+  {
+   "rank_v2": 52,
+   "cluster_id": 498010,
+   "titulo": "G Force Automatic Romanos",
+   "otros": [
+    {
+     "pid": 2092494,
+     "token": "romanos",
+     "df": 7,
+     "titulo": "Reloj 3D Grande Diseño Números Romanos",
+     "cluster": 474862,
+     "desde": 1224490,
+     "vis": 0.4515502337337097
+    },
+    {
+     "pid": 2189217,
+     "token": "romanos",
+     "df": 7,
+     "titulo": "Rolex Presidencial Numeros Romanos",
+     "cluster": null,
+     "desde": 1224490,
+     "vis": 0.5948343197359556
+    },
+    {
+     "pid": 392611,
+     "token": "romanos",
+     "df": 7,
+     "titulo": "Soldados romanos de 8\" x 3 piezas",
+     "cluster": 474817,
+     "desde": 1224490,
+     "vis": 0.3493157890564571
+    },
+    {
+     "pid": 392711,
+     "token": "romanos",
+     "df": 7,
+     "titulo": "Reloj de Pared 3D números romanos",
+     "cluster": 474862,
+     "desde": 1224490,
+     "vis": 0.4245645999908567
+    },
+    {
+     "pid": 2190962,
+     "token": "romanos",
+     "df": 7,
+     "titulo": "Rolex Presidencial Numeros Romanos",
+     "cluster": 564775,
+     "desde": 1224490,
+     "vis": 0.6330260196955273
+    },
+    {
+     "pid": 392705,
+     "token": "romanos",
+     "df": 7,
+     "titulo": "Reloj de Pared 3D 4 números romanos",
+     "cluster": 474862,
+     "desde": 1224490,
+     "vis": 0.4165997107983799
+    }
+   ],
+   "n_otros": 6,
+   "otros_vis_ge_0_7": []
+  },
+  {
+   "rank_v2": 53,
+   "cluster_id": 498348,
+   "titulo": "Combo Escaleras bebes + tapete infantil",
+   "otros": [
+    {
+     "pid": 2118209,
+     "token": "escaleras",
+     "df": 7,
+     "titulo": "Serpientes y Escaleras",
+     "cluster": 553232,
+     "desde": 1244444,
+     "vis": 0.5145584107583173
+    },
+    {
+     "pid": 2002298,
+     "token": "escaleras",
+     "df": 7,
+     "titulo": "Lienzos X3  Arte Escaleras Monocromatico",
+     "cluster": 540266,
+     "desde": 1244444,
+     "vis": 0.35948038432499674
+    },
+    {
+     "pid": 1627574,
+     "token": "escaleras",
+     "df": 7,
+     "titulo": "CINTA ANTIDESLIZANTE ESCALERAS",
+     "cluster": 506897,
+     "desde": 1244444,
+     "vis": 0.36443484385636704
+    },
+    {
+     "pid": 2193482,
+     "token": "escaleras",
+     "df": 7,
+     "titulo": "Cinta Antideslizante Para Escaleras",
+     "cluster": 565042,
+     "desde": 1244444,
+     "vis": 0.4582307040691507
+    },
+    {
+     "pid": 1181292,
+     "token": "escaleras",
+     "df": 7,
+     "titulo": "Carrito De Compras Para Escaleras",
+     "cluster": 497209,
+     "desde": 1244444,
+     "vis": 0.4859337338706473
+    },
+    {
+     "pid": 1956030,
+     "token": "escaleras",
+     "df": 7,
+     "titulo": "PAPA NOEL SUBE ESCALERAS MOVIMIENTO",
+     "cluster": 466825,
+     "desde": 1244444,
+     "vis": 0.4359080195427065
+    }
+   ],
+   "n_otros": 6,
+   "otros_vis_ge_0_7": []
+  },
+  {
+   "rank_v2": 55,
+   "cluster_id": 500404,
+   "titulo": "Combo rasurador dama+ limpiador facial",
+   "otros": [
+    {
+     "pid": 1347422,
+     "token": "rasurador",
+     "df": 6,
+     "titulo": "RASURADOR MINI SHAVER VIAJERA",
+     "cluster": 499776,
+     "desde": 1383691,
+     "vis": 0.45133916913941363
+    },
+    {
+     "pid": 1868222,
+     "token": "rasurador",
+     "df": 6,
+     "titulo": "Maquina Peluquera Mascotas Kit Rasurador",
+     "cluster": 516239,
+     "desde": 1383691,
+     "vis": 0.6156013010253373
+    },
+    {
+     "pid": 2165066,
+     "token": "rasurador",
+     "df": 6,
+     "titulo": "Combo Rasurador Depilador Nasal KM-T390",
+     "cluster": 560867,
+     "desde": 1383691,
+     "vis": 0.625641874777802
+    },
+    {
+     "pid": 2095028,
+     "token": "rasurador",
+     "df": 6,
+     "titulo": "PATILLERA DE DAMA GEEMY 4 EN 1 RASURADOR",
+     "cluster": 486787,
+     "desde": 1383691,
+     "vis": 0.7291610234746898
+    }
+   ],
+   "n_otros": 4,
+   "otros_vis_ge_0_7": [
+    {
+     "pid": 2095028,
+     "token": "rasurador",
+     "df": 6,
+     "titulo": "PATILLERA DE DAMA GEEMY 4 EN 1 RASURADOR",
+     "cluster": 486787,
+     "desde": 1383691,
+     "vis": 0.7291610234746898
+    }
+   ]
+  },
+  {
+   "rank_v2": 58,
+   "cluster_id": 504518,
+   "titulo": "SEIS ESTRELLAS ENOJADAS",
+   "otros": [
+    {
+     "pid": 2257608,
+     "token": "seis",
+     "df": 7,
+     "titulo": "ZAPATERO SEIS NIVELES CON TAPA",
+     "cluster": 509303,
+     "desde": 1550475,
+     "vis": 0.20903621613981715
+    },
+    {
+     "pid": 671299,
+     "token": "seis",
+     "df": 7,
+     "titulo": "seis Combos Dama",
+     "cluster": 482950,
+     "desde": 1550475,
+     "vis": 0.2876466810703604
+    },
+    {
+     "pid": 1866036,
+     "token": "seis",
+     "df": 7,
+     "titulo": "Cafetera Electrica Hogar Oficina Seis Ta",
+     "cluster": 522506,
+     "desde": 1550475,
+     "vis": 0.18363440491884286
+    },
+    {
+     "pid": 2206557,
+     "token": "seis",
+     "df": 7,
+     "titulo": "SET DE SEIS MUÑECAS GUERRERAS K-POP",
+     "cluster": 567081,
+     "desde": 1550475,
+     "vis": 0.3207251513868956
+    },
+    {
+     "pid": 1886985,
+     "token": "seis",
+     "df": 7,
+     "titulo": "Cuchilla Pica Hielo De (6) Seis Aspas Os",
+     "cluster": null,
+     "desde": 1550475,
+     "vis": 0.20491691202423468
+    },
+    {
+     "pid": 2048132,
+     "token": "seis",
+     "df": 7,
+     "titulo": "ZAPATERO CON TAPA SEIS NIVELES",
+     "cluster": 525928,
+     "desde": 1550475,
+     "vis": 0.19877156254996553
+    }
+   ],
+   "n_otros": 6,
+   "otros_vis_ge_0_7": []
+  },
+  {
+   "rank_v2": 60,
+   "cluster_id": 505687,
+   "titulo": "Forro Zebra Karl Lagerfeld iPhone 16 Pro",
+   "otros": [
+    {
+     "pid": 1832195,
+     "token": "lagerfeld",
+     "df": 9,
+     "titulo": "CANOA KARL LAGERFELD",
+     "cluster": 519311,
+     "desde": 1593587,
+     "vis": 0.5794223441006313
+    },
+    {
+     "pid": 1951500,
+     "token": "lagerfeld",
+     "df": 9,
+     "titulo": "Bolso Cartera/ Camera Bag Karl Lagerfeld",
+     "cluster": 533896,
+     "desde": 1593587,
+     "vis": 0.6083593470488359
+    },
+    {
+     "pid": 1573726,
+     "token": "lagerfeld",
+     "df": 9,
+     "titulo": "CASE DISEÑO RELIEVE KARL LAGERFELD",
+     "cluster": 505015,
+     "desde": 1593587,
+     "vis": 0.7150794400820425
+    },
+    {
+     "pid": 1882045,
+     "token": "lagerfeld",
+     "df": 9,
+     "titulo": "Camiseta Karl Lagerfeld Alta Densidad",
+     "cluster": 524812,
+     "desde": 1593587,
+     "vis": 0.5430039585556596
+    },
+    {
+     "pid": 1696193,
+     "token": "lagerfeld",
+     "df": 9,
+     "titulo": "Sandalia Karl Lagerfeld",
+     "cluster": 511445,
+     "desde": 1593587,
+     "vis": 0.626880635080811
+    },
+    {
+     "pid": 2209649,
+     "token": "lagerfeld",
+     "df": 9,
+     "titulo": "SANDALIA KARL LAGERFELD",
+     "cluster": 511445,
+     "desde": 1593587,
+     "vis": 0.6151050235927193
+    }
+   ],
+   "n_otros": 16,
+   "otros_vis_ge_0_7": [
+    {
+     "pid": 1573726,
+     "token": "lagerfeld",
+     "df": 9,
+     "titulo": "CASE DISEÑO RELIEVE KARL LAGERFELD",
+     "cluster": 505015,
+     "desde": 1593587,
+     "vis": 0.7150794400820425
+    }
+   ]
+  },
+  {
+   "rank_v2": 63,
+   "cluster_id": 507606,
+   "titulo": "BUS INDEPENDIENTE MEDELLIN UN PISO",
+   "otros": [
+    {
+     "pid": 2209729,
+     "token": "independiente",
+     "df": 8,
+     "titulo": "CAMISETA INDEPENDIENTE SANTAFE 2026LOCAL",
+     "cluster": 567765,
+     "desde": 1637331,
+     "vis": 0.48883739779153745
+    },
+    {
+     "pid": 1851913,
+     "token": "independiente",
+     "df": 8,
+     "titulo": "BUZO INDEPENDIENTE MEDELLÍN LOGO BORDADO",
+     "cluster": 521185,
+     "desde": 1637331,
+     "vis": 0.49342224589981587
+    },
+    {
+     "pid": 2197773,
+     "token": "independiente",
+     "df": 8,
+     "titulo": "CONJUNTO  DE INDEPENDIENTE SANTA FE NIÑO",
+     "cluster": 565647,
+     "desde": 1637331,
+     "vis": 0.4741656338181597
+    },
+    {
+     "pid": 1851963,
+     "token": "independiente",
+     "df": 8,
+     "titulo": "CUELLO ALTO INDEPENDIENTE MEDELLIN N-BOR",
+     "cluster": null,
+     "desde": 1637331,
+     "vis": 0.5391526859593901
+    },
+    {
+     "pid": 2256653,
+     "token": "independiente",
+     "df": 8,
+     "titulo": "Independiente Santa Fé",
+     "cluster": 575974,
+     "desde": 1637331,
+     "vis": 0.46555239783480207
+    }
+   ],
+   "n_otros": 5,
+   "otros_vis_ge_0_7": []
+  },
+  {
+   "rank_v2": 69,
+   "cluster_id": 509156,
+   "titulo": "CHAQUETA JEASN LICRADA TIPO LEVIS N30",
+   "otros": [
+    {
+     "pid": 2147582,
+     "token": "jeasn",
+     "df": 2,
+     "titulo": "JEASN 2 BOTONES PETROLIZADO",
+     "cluster": null,
+     "desde": 1663024,
+     "vis": 0.5668585816790727
+    }
+   ],
+   "n_otros": 1,
+   "otros_vis_ge_0_7": []
+  },
+  {
+   "rank_v2": 71,
+   "cluster_id": 511025,
+   "titulo": "Peluche Gata Mery",
+   "otros": [
+    {
+     "pid": 1712193,
+     "token": "mery",
+     "df": 3,
+     "titulo": "MULTIVITAMÍNICO MERY RUTHS",
+     "cluster": 492860,
+     "desde": 1689564,
+     "vis": 0.4574644419678353
+    },
+    {
+     "pid": 2123866,
+     "token": "mery",
+     "df": 3,
+     "titulo": "Vestido estraple corto MERY",
+     "cluster": 553955,
+     "desde": 1689564,
+     "vis": 0.4299892783164978
+    }
+   ],
+   "n_otros": 2,
+   "otros_vis_ge_0_7": []
+  },
+  {
+   "rank_v2": 79,
+   "cluster_id": 516399,
+   "titulo": "combo cinta antides+kit x4 luces",
+   "otros": [
+    {
+     "pid": 1996343,
+     "token": "antides",
+     "df": 6,
+     "titulo": "Masajeador Celulitis Con Rodillo Antides",
+     "cluster": 539594,
+     "desde": 1773769,
+     "vis": 0.36628154370334776
+    },
+    {
+     "pid": 887974,
+     "token": "antides",
+     "df": 6,
+     "titulo": "Soporte antivibracion de goma x4 antides",
+     "cluster": null,
+     "desde": 1773769,
+     "vis": 0.4445235960472056
+    },
+    {
+     "pid": 2142475,
+     "token": "antides",
+     "df": 6,
+     "titulo": "Rueda Abdominal Con Temporizador Antides",
+     "cluster": null,
+     "desde": 1773769,
+     "vis": 0.386503592041876
+    },
+    {
+     "pid": 887970,
+     "token": "antides",
+     "df": 6,
+     "titulo": "Soporte antivibracion de goma x4 antides",
+     "cluster": 484979,
+     "desde": 1773769,
+     "vis": 0.4445235960472056
+    },
+    {
+     "pid": 1683655,
+     "token": "antides",
+     "df": 6,
+     "titulo": "Butaco Plegable Pequeño Plástico Antides",
+     "cluster": 510519,
+     "desde": 1773769,
+     "vis": 0.4296635166039797
+    }
+   ],
+   "n_otros": 5,
+   "otros_vis_ge_0_7": []
+  },
+  {
+   "rank_v2": 83,
+   "cluster_id": 517333,
+   "titulo": "Combo Instant Virgin *5",
+   "otros": [
+    {
+     "pid": 1828066,
+     "token": "virgin",
+     "df": 6,
+     "titulo": "Lubricante intimo pocket like virgin 4ml",
+     "cluster": 482377,
+     "desde": 1812683,
+     "vis": 0.6595313574559649
+    },
+    {
+     "pid": 1493511,
+     "token": "virgin",
+     "df": 6,
+     "titulo": "Z Creed Virgin Island Water",
+     "cluster": 503561,
+     "desde": 1812683,
+     "vis": 0.512887563440938
+    },
+    {
+     "pid": 2110512,
+     "token": "instant",
+     "df": 7,
+     "titulo": "PETER THOMAS ROTH INSTANT FIRM X EYE",
+     "cluster": 552183,
+     "desde": 1812683,
+     "vis": 0.44867536119678286
+    },
+    {
+     "pid": 1764356,
+     "token": "instant",
+     "df": 7,
+     "titulo": "MANCERA INSTANT CRUSH",
+     "cluster": null,
+     "desde": 1812683,
+     "vis": 0.515882907404586
+    },
+    {
+     "pid": 2015287,
+     "token": "instant",
+     "df": 7,
+     "titulo": "INSTANT TRAINER HOT SHAPERS",
+     "cluster": 541661,
+     "desde": 1812683,
+     "vis": 0.40904796395970977
+    }
+   ],
+   "n_otros": 5,
+   "otros_vis_ge_0_7": []
+  },
+  {
+   "rank_v2": 84,
+   "cluster_id": 517625,
+   "titulo": "combo portarollo+gramera vaso",
+   "otros": [
+    {
+     "pid": 1962545,
+     "token": "portarollo",
+     "df": 3,
+     "titulo": "PORTAROLLO DE COCINA",
+     "cluster": null,
+     "desde": 1815872,
+     "vis": 0.6877432317122804
+    },
+    {
+     "pid": 1962548,
+     "token": "portarollo",
+     "df": 3,
+     "titulo": "PORTAROLLO PARA COCINA",
+     "cluster": 534811,
+     "desde": 1815872,
+     "vis": 0.6866066793779506
+    }
+   ],
+   "n_otros": 2,
+   "otros_vis_ge_0_7": []
+  },
+  {
+   "rank_v2": 88,
+   "cluster_id": 522213,
+   "titulo": "Combo najah + Crema Humectante fero",
+   "otros": [
+    {
+     "pid": 2089924,
+     "token": "fero",
+     "df": 5,
+     "titulo": "Brillo Labial Cereza Con Fero FER006",
+     "cluster": 486674,
+     "desde": 1863928,
+     "vis": 0.3843783368371526
+    },
+    {
+     "pid": 2162030,
+     "token": "fero",
+     "df": 5,
+     "titulo": "Crema Estrechante Vaginal+Fero 5g EST002",
+     "cluster": 560342,
+     "desde": 1863928,
+     "vis": 0.22087221889301212
+    },
+    {
+     "pid": 1898406,
+     "token": "najah",
+     "df": 8,
+     "titulo": "FRAGANCIA ARABE NAJAH",
+     "cluster": null,
+     "desde": 1863928,
+     "vis": 0.6350340247154417
+    }
+   ],
+   "n_otros": 3,
+   "otros_vis_ge_0_7": []
+  },
+  {
+   "rank_v2": 90,
+   "cluster_id": 524195,
+   "titulo": "CUADROS EN GOBELINO 57 X 97",
+   "otros": [
+    {
+     "pid": 1996315,
+     "token": "gobelino",
+     "df": 4,
+     "titulo": "Gobelino 100x60 cm",
+     "cluster": 539586,
+     "desde": 1877082,
+     "vis": 0.5562217895059282
+    },
+    {
+     "pid": 676221,
+     "token": "gobelino",
+     "df": 4,
+     "titulo": "Mochila Doble Uso Gobelino Pintoresco",
+     "cluster": 483118,
+     "desde": 1877082,
+     "vis": 0.3975284443949858
+    },
+    {
+     "pid": 1996330,
+     "token": "gobelino",
+     "df": 4,
+     "titulo": "Gobelino 56x74 cm",
+     "cluster": 539590,
+     "desde": 1877082,
+     "vis": 0.56843545625001
+    }
+   ],
+   "n_otros": 3,
+   "otros_vis_ge_0_7": []
+  },
+  {
+   "rank_v2": 94,
+   "cluster_id": 526531,
+   "titulo": "APOYABRAZOS DE CARRO CON ILUMINACION",
+   "otros": [
+    {
+     "pid": 2261387,
+     "token": "apoyabrazos",
+     "df": 7,
+     "titulo": "Apoyabrazos para carro",
+     "cluster": null,
+     "desde": 1896224,
+     "vis": null
+    },
+    {
+     "pid": 2122434,
+     "token": "apoyabrazos",
+     "df": 7,
+     "titulo": "Cojín TV con Apoyabrazos y Cabecero",
+     "cluster": 553764,
+     "desde": 1896224,
+     "vis": 0.38594548012798113
+    }
+   ],
+   "n_otros": 2,
+   "otros_vis_ge_0_7": []
+  },
+  {
+   "rank_v2": 95,
+   "cluster_id": 526532,
+   "titulo": "APOYABRAZOS DE CARRO CUBIERTA DESLIZABLE",
+   "otros": [
+    {
+     "pid": 2227462,
+     "token": "deslizable",
+     "df": 3,
+     "titulo": "Bandeja Deslizable Negra Escritorio",
+     "cluster": 570845,
+     "desde": 1896233,
+     "vis": 0.5412884556880766
+    },
+    {
+     "pid": 2216042,
+     "token": "deslizable",
+     "df": 3,
+     "titulo": "Sello Deslizable de banderas",
+     "cluster": null,
+     "desde": 1896233,
+     "vis": null
+    },
+    {
+     "pid": 2261387,
+     "token": "apoyabrazos",
+     "df": 7,
+     "titulo": "Apoyabrazos para carro",
+     "cluster": null,
+     "desde": 1896233,
+     "vis": null
+    },
+    {
+     "pid": 2122434,
+     "token": "apoyabrazos",
+     "df": 7,
+     "titulo": "Cojín TV con Apoyabrazos y Cabecero",
+     "cluster": 553764,
+     "desde": 1896233,
+     "vis": 0.3469452274000513
+    }
+   ],
+   "n_otros": 4,
+   "otros_vis_ge_0_7": []
+  },
+  {
+   "rank_v2": 99,
+   "cluster_id": 529419,
+   "titulo": "PONCHADORA HIDRAULICA 70MM2 45KN TOTAL",
+   "otros": [
+    {
+     "pid": 2176886,
+     "token": "ponchadora",
+     "df": 3,
+     "titulo": "Pinza ponchadora pela cable",
+     "cluster": null,
+     "desde": 1918793,
+     "vis": 0.6835535968409938
+    },
+    {
+     "pid": 1553716,
+     "token": "ponchadora",
+     "df": 3,
+     "titulo": "Pinza Ponchadora Wj - 315 (rj45 Y Rj11)",
+     "cluster": 504572,
+     "desde": 1918793,
+     "vis": 0.7414165647949186
+    },
+    {
+     "pid": 1389097,
+     "token": "hidraulica",
+     "df": 6,
+     "titulo": "CAJA CONTADOR AGUA HIDRAULICA",
+     "cluster": null,
+     "desde": 1918793,
+     "vis": null
+    },
+    {
+     "pid": 1925844,
+     "token": "hidraulica",
+     "df": 6,
+     "titulo": "Valvula Direccional Control Hidráulica M",
+     "cluster": null,
+     "desde": 1918793,
+     "vis": 0.5970502949746919
+    },
+    {
+     "pid": 1953646,
+     "token": "hidraulica",
+     "df": 6,
+     "titulo": "Bomba Hidráulica Marca Livenza Para Trac",
+     "cluster": null,
+     "desde": 1918793,
+     "vis": null
+    },
+    {
+     "pid": 1360818,
+     "token": "hidraulica",
+     "df": 6,
+     "titulo": "Patineta hidráulica Con Luces",
+     "cluster": 500007,
+     "desde": 1918793,
+     "vis": 0.464390853701694
+    }
+   ],
+   "n_otros": 7,
+   "otros_vis_ge_0_7": [
+    {
+     "pid": 1553716,
+     "token": "ponchadora",
+     "df": 3,
+     "titulo": "Pinza Ponchadora Wj - 315 (rj45 Y Rj11)",
+     "cluster": 504572,
+     "desde": 1918793,
+     "vis": 0.7414165647949186
+    }
+   ]
+  },
+  {
+   "rank_v2": 100,
+   "cluster_id": 530206,
+   "titulo": "Nike Zoom Vomero 5 Roam Blanco",
+   "otros": [
+    {
+     "pid": 1870784,
+     "token": "roam",
+     "df": 4,
+     "titulo": "Nike Zoom Vomero Roam Negro",
+     "cluster": 523343,
+     "desde": 1925240,
+     "vis": 0.7660423961471877
+    },
+    {
+     "pid": 1885328,
+     "token": "roam",
+     "df": 4,
+     "titulo": "Nike Vomero 5 Roam",
+     "cluster": null,
+     "desde": 1925240,
+     "vis": 0.691434277469457
+    }
+   ],
+   "n_otros": 2,
+   "otros_vis_ge_0_7": [
+    {
+     "pid": 1870784,
+     "token": "roam",
+     "df": 4,
+     "titulo": "Nike Zoom Vomero Roam Negro",
+     "cluster": 523343,
+     "desde": 1925240,
+     "vis": 0.7660423961471877
+    }
+   ]
+  },
+  {
+   "rank_v2": 102,
+   "cluster_id": 531460,
+   "titulo": "LONEY FERRARI",
+   "otros": [
+    {
+     "pid": 1930308,
+     "token": "loney",
+     "df": 4,
+     "titulo": "Calzado Tenis Casual Loney Ferrari",
+     "cluster": 530874,
+     "desde": 1934420,
+     "vis": 0.7700894290050561
+    },
+    {
+     "pid": 1920076,
+     "token": "loney",
+     "df": 4,
+     "titulo": "Tenis Casual Loney Ferrari DROPI CUP",
+     "cluster": 529576,
+     "desde": 1934420,
+     "vis": 0.7141671265167803
+    }
+   ],
+   "n_otros": 2,
+   "otros_vis_ge_0_7": [
+    {
+     "pid": 1930308,
+     "token": "loney",
+     "df": 4,
+     "titulo": "Calzado Tenis Casual Loney Ferrari",
+     "cluster": 530874,
+     "desde": 1934420,
+     "vis": 0.7700894290050561
+    },
+    {
+     "pid": 1920076,
+     "token": "loney",
+     "df": 4,
+     "titulo": "Tenis Casual Loney Ferrari DROPI CUP",
+     "cluster": 529576,
+     "desde": 1934420,
+     "vis": 0.7141671265167803
+    }
+   ]
+  },
+  {
+   "rank_v2": 103,
+   "cluster_id": 531841,
+   "titulo": "Kit Mancuernas 20KG +Rusa +Obs CYBERDAYS",
+   "otros": [
+    {
+     "pid": 1588007,
+     "token": "rusa",
+     "df": 9,
+     "titulo": "Carro Bomberos Montana Rusa Pista Patos",
+     "cluster": 479941,
+     "desde": 1937020,
+     "vis": 0.47642873719337264
+    },
+    {
+     "pid": 1390891,
+     "token": "rusa",
+     "df": 9,
+     "titulo": "Pesa rusa - Sport Life",
+     "cluster": 501446,
+     "desde": 1937020,
+     "vis": 0.5667665183366426
+    },
+    {
+     "pid": 2126849,
+     "token": "rusa",
+     "df": 9,
+     "titulo": "Ruleta Rusa de Shots",
+     "cluster": 476600,
+     "desde": 1937020,
+     "vis": 0.48050538983587776
+    },
+    {
+     "pid": 2074535,
+     "token": "rusa",
+     "df": 9,
+     "titulo": "Juguete didactico montaña rusa",
+     "cluster": null,
+     "desde": 1937020,
+     "vis": null
+    },
+    {
+     "pid": 1874639,
+     "token": "rusa",
+     "df": 9,
+     "titulo": "Ruleta Rusa Juego De Mesa Maquina Toques",
+     "cluster": 523901,
+     "desde": 1937020,
+     "vis": 0.45653027165931614
+    },
+    {
+     "pid": 1440200,
+     "token": "rusa",
+     "df": 9,
+     "titulo": "Pesa rusa de 10 kg",
+     "cluster": 502340,
+     "desde": 1937020,
+     "vis": 0.5778955538646756
+    }
+   ],
+   "n_otros": 7,
+   "otros_vis_ge_0_7": []
+  },
+  {
+   "rank_v2": 107,
+   "cluster_id": 535444,
+   "titulo": "Tablero Borrable 240X120 Cm Cuadriculado",
+   "otros": [
+    {
+     "pid": 1627263,
+     "token": "cuadriculado",
+     "df": 5,
+     "titulo": "Cuaderno Cosido Cuadriculado X 10 Niño",
+     "cluster": 506863,
+     "desde": 1967009,
+     "vis": 0.40544304251671126
+    },
+    {
+     "pid": 331744,
+     "token": "cuadriculado",
+     "df": 5,
+     "titulo": "Block cuadriculado amarillo",
+     "cluster": 472655,
+     "desde": 1967009,
+     "vis": 0.48346084652053234
+    },
+    {
+     "pid": 1627268,
+     "token": "cuadriculado",
+     "df": 5,
+     "titulo": "Cuaderno Cosido Cuadriculado X 10 Niña",
+     "cluster": 506864,
+     "desde": 1967009,
+     "vis": 0.44060436245177725
+    }
+   ],
+   "n_otros": 3,
+   "otros_vis_ge_0_7": []
+  },
+  {
+   "rank_v2": 113,
+   "cluster_id": 540282,
+   "titulo": "Duvet Harmony Leaf – Gris",
+   "otros": [
+    {
+     "pid": 2211890,
+     "token": "leaf",
+     "df": 9,
+     "titulo": "SWANSON FULL SPECTRUM SPEARMINT LEAF 60",
+     "cluster": null,
+     "desde": 2002671,
+     "vis": 0.3621306378817617
+    },
+    {
+     "pid": 2121270,
+     "token": "leaf",
+     "df": 9,
+     "titulo": "SWANSON FULL SPECTRUM SPEARMINT LEAF 60",
+     "cluster": 553620,
+     "desde": 2002671,
+     "vis": 0.3142921822447313
+    },
+    {
+     "pid": 2196513,
+     "token": "leaf",
+     "df": 9,
+     "titulo": "NATURE´S WAY PEPPERMINT LEAF",
+     "cluster": 565532,
+     "desde": 2002671,
+     "vis": 0.33171463885509245
+    },
+    {
+     "pid": 2212258,
+     "token": "leaf",
+     "df": 9,
+     "titulo": "NATURE´S WAY PEPPERMINT LEAF",
+     "cluster": 565532,
+     "desde": 2002671,
+     "vis": 0.3904347558644956
+    },
+    {
+     "pid": 442640,
+     "token": "leaf",
+     "df": 9,
+     "titulo": "Cubo Rubik Qiyi Mafle Leaf Hoja De Arce",
+     "cluster": 476974,
+     "desde": 2002671,
+     "vis": 0.36311644281638744
+    },
+    {
+     "pid": 1067506,
+     "token": "leaf",
+     "df": 9,
+     "titulo": "SANDALIA ORTOPEDICA \"LEAF WHISPER\"",
+     "cluster": null,
+     "desde": 2002671,
+     "vis": 0.48595492776183047
+    }
+   ],
+   "n_otros": 6,
+   "otros_vis_ge_0_7": []
+  },
+  {
+   "rank_v2": 121,
+   "cluster_id": 545345,
+   "titulo": "Color Faber Super Soft Ng 100 Colores La",
+   "otros": [
+    {
+     "pid": 304575,
+     "token": "faber",
+     "df": 10,
+     "titulo": "Lápiz faber castell HB caja x 12",
+     "cluster": null,
+     "desde": 2047502,
+     "vis": 0.6945922953069614
+    },
+    {
+     "pid": 330050,
+     "token": "faber",
+     "df": 10,
+     "titulo": "Plumones faber castell",
+     "cluster": 472471,
+     "desde": 2047502,
+     "vis": 0.7600882601317119
+    },
+    {
+     "pid": 304587,
+     "token": "faber",
+     "df": 10,
+     "titulo": "Caja de colores faber-castell",
+     "cluster": 471566,
+     "desde": 2047502,
+     "vis": 0.7395242502573728
+    },
+    {
+     "pid": 838623,
+     "token": "faber",
+     "df": 10,
+     "titulo": "50 Colores Profesionales Faber Castell",
+     "cluster": null,
+     "desde": 2047502,
+     "vis": 0.8413350714033784
+    },
+    {
+     "pid": 304582,
+     "token": "faber",
+     "df": 10,
+     "titulo": "Caja de colores Faber-Castell",
+     "cluster": 471563,
+     "desde": 2047502,
+     "vis": 0.6916691253562562
+    },
+    {
+     "pid": 368973,
+     "token": "faber",
+     "df": 10,
+     "titulo": "Repuesto de minas 0.5 Faber-Castell",
+     "cluster": 473873,
+     "desde": 2047502,
+     "vis": 0.6508993799094128
+    }
+   ],
+   "n_otros": 7,
+   "otros_vis_ge_0_7": [
+    {
+     "pid": 330050,
+     "token": "faber",
+     "df": 10,
+     "titulo": "Plumones faber castell",
+     "cluster": 472471,
+     "desde": 2047502,
+     "vis": 0.7600882601317119
+    },
+    {
+     "pid": 304587,
+     "token": "faber",
+     "df": 10,
+     "titulo": "Caja de colores faber-castell",
+     "cluster": 471566,
+     "desde": 2047502,
+     "vis": 0.7395242502573728
+    },
+    {
+     "pid": 838623,
+     "token": "faber",
+     "df": 10,
+     "titulo": "50 Colores Profesionales Faber Castell",
+     "cluster": null,
+     "desde": 2047502,
+     "vis": 0.8413350714033784
+    }
+   ]
+  },
+  {
+   "rank_v2": 126,
+   "cluster_id": 553706,
+   "titulo": "Combo Hepatico Higasan + Clearstem",
+   "otros": [
+    {
+     "pid": 2033188,
+     "token": "hepatico",
+     "df": 6,
+     "titulo": "V007 LIMPIADOR HEPATICO Y DIGESTIVO",
+     "cluster": null,
+     "desde": 2121996,
+     "vis": 0.48075011946271795
+    },
+    {
+     "pid": 1556558,
+     "token": "hepatico",
+     "df": 6,
+     "titulo": "Cardo Hepatico: Hígado Saludable.",
+     "cluster": null,
+     "desde": 2121996,
+     "vis": 0.5436849154299234
+    },
+    {
+     "pid": 2103812,
+     "token": "hepatico",
+     "df": 6,
+     "titulo": "KIT HEPATICO",
+     "cluster": 551147,
+     "desde": 2121996,
+     "vis": 0.5895966291428283
+    },
+    {
+     "pid": 1734522,
+     "token": "hepatico",
+     "df": 6,
+     "titulo": "Drenador Hepático Serlin - Detox 360ml",
+     "cluster": 513610,
+     "desde": 2121996,
+     "vis": 0.4120402319575215
+    },
+    {
+     "pid": 695310,
+     "token": "hepatico",
+     "df": 6,
+     "titulo": "Renew dren-drenador hepatico",
+     "cluster": null,
+     "desde": 2121996,
+     "vis": 0.4562637325433576
+    }
+   ],
+   "n_otros": 5,
+   "otros_vis_ge_0_7": []
+  },
+  {
+   "rank_v2": 133,
+   "cluster_id": 566354,
+   "titulo": "NUEVAS ZAPATILLAS DAMA COMODAS 2026",
+   "otros": [
+    {
+     "pid": 234900,
+     "token": "nuevas",
+     "df": 9,
+     "titulo": "🐻Nuevas Sandalias Ibachi Kuma🌈🎀",
+     "cluster": 469847,
+     "desde": 2203793,
+     "vis": 0.37589688524267983
+    },
+    {
+     "pid": 1895815,
+     "token": "nuevas",
+     "df": 9,
+     "titulo": "Nuevas Planchas Ultrasuaves De Nano",
+     "cluster": 526482,
+     "desde": 2203793,
+     "vis": 0.3984042061770654
+    }
+   ],
+   "n_otros": 2,
+   "otros_vis_ge_0_7": []
+  },
+  {
+   "rank_v2": 136,
+   "cluster_id": 576780,
+   "titulo": "A661 Bolso Pentagrama Cadenas",
+   "otros": [
+    {
+     "pid": 448267,
+     "token": "pentagrama",
+     "df": 5,
+     "titulo": "Collar Orgonita 7 Chakras Pentagrama",
+     "cluster": 477207,
+     "desde": 2261397,
+     "vis": 0.5272380958966604
+    },
+    {
+     "pid": 472117,
+     "token": "pentagrama",
+     "df": 5,
+     "titulo": "aretas pentagrama",
+     "cluster": 477953,
+     "desde": 2261397,
+     "vis": 0.45323332393965865
+    },
+    {
+     "pid": 485207,
+     "token": "pentagrama",
+     "df": 5,
+     "titulo": "PENTAGRAMA LISO",
+     "cluster": 478235,
+     "desde": 2261397,
+     "vis": 0.5531301828106027
+    },
+    {
+     "pid": 534095,
+     "token": "pentagrama",
+     "df": 5,
+     "titulo": "kit pentagrama",
+     "cluster": null,
+     "desde": 2261397,
+     "vis": 0.650005257124674
+    }
+   ],
+   "n_otros": 4,
+   "otros_vis_ge_0_7": []
+  },
+  {
+   "rank_v2": 141,
+   "cluster_id": 517702,
+   "titulo": "TENIS CASUAL CORA + CAJA",
+   "otros": [
+    {
+     "pid": 452927,
+     "token": "cora",
+     "df": 4,
+     "titulo": "Collar Llamador De Ángeles Amatista Cora",
+     "cluster": 477363,
+     "desde": 1816557,
+     "vis": 0.3884825007461026
+    },
+    {
+     "pid": 1832808,
+     "token": "cora",
+     "df": 4,
+     "titulo": "BABY DOLL CORA",
+     "cluster": 519398,
+     "desde": 1816557,
+     "vis": 0.20102131397170153
+    },
+    {
+     "pid": 2208736,
+     "token": "cora",
+     "df": 4,
+     "titulo": "Libro momentos de gracia para el cora",
+     "cluster": 567538,
+     "desde": 1816557,
+     "vis": 0.21953516290642883
+    }
+   ],
+   "n_otros": 3,
+   "otros_vis_ge_0_7": []
+  },
+  {
+   "rank_v2": 146,
+   "cluster_id": 554969,
+   "titulo": "Combo Completo Caña Pesca Efectiva 180cm",
+   "otros": [
+    {
+     "pid": 2097777,
+     "token": "efectiva",
+     "df": 3,
+     "titulo": "7 habitos de la gente altamente efectiva",
+     "cluster": 550155,
+     "desde": 2129863,
+     "vis": 0.3035150256013971
+    },
+    {
+     "pid": 1556642,
+     "token": "efectiva",
+     "df": 3,
+     "titulo": "Slim a Motion: Quema Grasa Efectiva.",
+     "cluster": 504637,
+     "desde": 2129863,
+     "vis": 0.365014039862426
+    },
+    {
+     "pid": 979955,
+     "token": "180cm",
+     "df": 6,
+     "titulo": "Mesa Plegable 180cm",
+     "cluster": 492973,
+     "desde": 2129863,
+     "vis": 0.48357225149860406
+    },
+    {
+     "pid": 932923,
+     "token": "180cm",
+     "df": 6,
+     "titulo": "ARBOL DE NAVIDAD 180CM  MAS LUCES",
+     "cluster": null,
+     "desde": 2129863,
+     "vis": 0.4961754393057908
+    },
+    {
+     "pid": 1986403,
+     "token": "180cm",
+     "df": 6,
+     "titulo": "PALO SELFIE REF C12 ALTURA MAX 180CM",
+     "cluster": 538094,
+     "desde": 2129863,
+     "vis": 0.4918594853483421
+    },
+    {
+     "pid": 1478446,
+     "token": "180cm",
+     "df": 6,
+     "titulo": "Arbol de navidad Frondoso alto 180Cm 130",
+     "cluster": null,
+     "desde": 2129863,
+     "vis": 0.4865668262122661
+    }
+   ],
+   "n_otros": 6,
+   "otros_vis_ge_0_7": []
+  },
+  {
+   "rank_v2": 151,
+   "cluster_id": 495210,
+   "titulo": "X4 Almohadas Cervicales Altas + Cojín",
+   "otros": [
+    {
+     "pid": 2031616,
+     "token": "cervicales",
+     "df": 4,
+     "titulo": "Set x 2 almohadas cervicales memory foam",
+     "cluster": 543428,
+     "desde": 1072672,
+     "vis": 0.4095260163153067
+    },
+    {
+     "pid": 1910118,
+     "token": "cervicales",
+     "df": 4,
+     "titulo": "COMBO X2 ALMOHADAS CERVICALES",
+     "cluster": 528298,
+     "desde": 1072672,
+     "vis": 0.6907144188880969
+    }
+   ],
+   "n_otros": 2,
+   "otros_vis_ge_0_7": []
+  },
+  {
+   "rank_v2": 153,
+   "cluster_id": 549930,
+   "titulo": "DÓLAR MORADO DEGRADADO",
+   "otros": [
+    {
+     "pid": 2043088,
+     "token": "degradado",
+     "df": 6,
+     "titulo": "Termo degradado Stanley",
+     "cluster": 491486,
+     "desde": 2096272,
+     "vis": 0.23728202763126705
+    },
+    {
+     "pid": 692472,
+     "token": "degradado",
+     "df": 6,
+     "titulo": "Gafas de sol dama lente degradado DM-154",
+     "cluster": 483530,
+     "desde": 2096272,
+     "vis": 0.30504294621396666
+    },
+    {
+     "pid": 2046628,
+     "token": "degradado",
+     "df": 6,
+     "titulo": "Termo térmico de color degradado",
+     "cluster": null,
+     "desde": 2096272,
+     "vis": 0.34254319661272226
+    },
+    {
+     "pid": 2280760,
+     "token": "degradado",
+     "df": 6,
+     "titulo": "Consolador Transparente Degradado",
+     "cluster": null,
+     "desde": 2096272,
+     "vis": 0.2887180877802472
+    },
+    {
+     "pid": 2125281,
+     "token": "degradado",
+     "df": 6,
+     "titulo": "Termo LetalShark Degradado 2L",
+     "cluster": 554195,
+     "desde": 2096272,
+     "vis": 0.31883787072029457
+    }
+   ],
+   "n_otros": 5,
+   "otros_vis_ge_0_7": []
+  },
+  {
+   "rank_v2": 158,
+   "cluster_id": 505541,
+   "titulo": "Panty Sutil",
+   "otros": [
+    {
+     "pid": 2273093,
+     "token": "sutil",
+     "df": 5,
+     "titulo": "Tinta en Gelatina Multiusos Color Sutil",
+     "cluster": 579162,
+     "desde": 1589831,
+     "vis": 0.451266902232089
+    },
+    {
+     "pid": 2013118,
+     "token": "sutil",
+     "df": 5,
+     "titulo": "Mom Flat “Hueso Flor Sutil”",
+     "cluster": 541400,
+     "desde": 1589831,
+     "vis": 0.606087458859418
+    },
+    {
+     "pid": 1202218,
+     "token": "sutil",
+     "df": 5,
+     "titulo": "EL SUTIL ARTE DE Q TE IMPORTE UNA MIERDA",
+     "cluster": 497568,
+     "desde": 1589831,
+     "vis": 0.08494406938553101
+    },
+    {
+     "pid": 1982651,
+     "token": "sutil",
+     "df": 5,
+     "titulo": "libro EL SUTIL ARTE DE QUE TE IMPORTE UN",
+     "cluster": null,
+     "desde": 1589831,
+     "vis": null
+    }
+   ],
+   "n_otros": 4,
+   "otros_vis_ge_0_7": []
+  },
+  {
+   "rank_v2": 162,
+   "cluster_id": 465056,
+   "titulo": "KIT VITAE PLUS",
+   "otros": [
+    {
+     "pid": 1914315,
+     "token": "vitae",
+     "df": 4,
+     "titulo": "Zen Vitae OG2",
+     "cluster": 528776,
+     "desde": 67266,
+     "vis": 0.4995414020817889
+    },
+    {
+     "pid": 1914306,
+     "token": "vitae",
+     "df": 4,
+     "titulo": "Zen Vitae OG",
+     "cluster": 528776,
+     "desde": 67266,
+     "vis": 0.4995414020817889
+    }
+   ],
+   "n_otros": 2,
+   "otros_vis_ge_0_7": []
+  },
+  {
+   "rank_v2": 163,
+   "cluster_id": 465233,
+   "titulo": "Dildo eyaculador Lovetoy 11",
+   "otros": [
+    {
+     "pid": 94105,
+     "token": "eyaculador",
+     "df": 10,
+     "titulo": "Dildo Realista Eyaculador Y Vibrador",
+     "cluster": 466048,
+     "desde": 74983,
+     "vis": 0.6731633738780032
+    },
+    {
+     "pid": 607438,
+     "token": "eyaculador",
+     "df": 10,
+     "titulo": "Dildo eyaculador",
+     "cluster": 481158,
+     "desde": 74983,
+     "vis": 0.7245008142588435
+    },
+    {
+     "pid": 1726402,
+     "token": "eyaculador",
+     "df": 10,
+     "titulo": "Dildo Eyaculador Vibrador Yuko CamToyz",
+     "cluster": 512841,
+     "desde": 74983,
+     "vis": 0.7555891341585006
+    },
+    {
+     "pid": 2170364,
+     "token": "eyaculador",
+     "df": 10,
+     "titulo": "Dildo Realista Eyaculador 22cm DIL096",
+     "cluster": 561456,
+     "desde": 74983,
+     "vis": 0.7289423931618851
+    },
+    {
+     "pid": 1666299,
+     "token": "eyaculador",
+     "df": 10,
+     "titulo": "Dildo Eyaculador - X-MEN - 21 CM",
+     "cluster": 509302,
+     "desde": 74983,
+     "vis": 0.7479381871592096
+    },
+    {
+     "pid": 1619758,
+     "token": "eyaculador",
+     "df": 10,
+     "titulo": "Dildo Eyaculador - Cream Cum  - 26 CM",
+     "cluster": 506491,
+     "desde": 74983,
+     "vis": 0.7267840830346914
+    }
+   ],
+   "n_otros": 9,
+   "otros_vis_ge_0_7": [
+    {
+     "pid": 607438,
+     "token": "eyaculador",
+     "df": 10,
+     "titulo": "Dildo eyaculador",
+     "cluster": 481158,
+     "desde": 74983,
+     "vis": 0.7245008142588435
+    },
+    {
+     "pid": 1726402,
+     "token": "eyaculador",
+     "df": 10,
+     "titulo": "Dildo Eyaculador Vibrador Yuko CamToyz",
+     "cluster": 512841,
+     "desde": 74983,
+     "vis": 0.7555891341585006
+    },
+    {
+     "pid": 2170364,
+     "token": "eyaculador",
+     "df": 10,
+     "titulo": "Dildo Realista Eyaculador 22cm DIL096",
+     "cluster": 561456,
+     "desde": 74983,
+     "vis": 0.7289423931618851
+    },
+    {
+     "pid": 1666299,
+     "token": "eyaculador",
+     "df": 10,
+     "titulo": "Dildo Eyaculador - X-MEN - 21 CM",
+     "cluster": 509302,
+     "desde": 74983,
+     "vis": 0.7479381871592096
+    },
+    {
+     "pid": 1619758,
+     "token": "eyaculador",
+     "df": 10,
+     "titulo": "Dildo Eyaculador - Cream Cum  - 26 CM",
+     "cluster": 506491,
+     "desde": 74983,
+     "vis": 0.7267840830346914
+    }
+   ]
+  },
+  {
+   "rank_v2": 165,
+   "cluster_id": 466230,
+   "titulo": "Reto Baja de peso por 90 días",
+   "otros": [
+    {
+     "pid": 2212061,
+     "token": "reto",
+     "df": 9,
+     "titulo": "Consola juegos reto M8+controles inalamb",
+     "cluster": 568222,
+     "desde": 97682,
+     "vis": 0.42237544597335874
+    },
+    {
+     "pid": 1980253,
+     "token": "reto",
+     "df": 9,
+     "titulo": "RETO 15 DIAS",
+     "cluster": 537123,
+     "desde": 97682,
+     "vis": 0.39572887306096716
+    },
+    {
+     "pid": 1348191,
+     "token": "reto",
+     "df": 9,
+     "titulo": "Detox Reto 15 Dias",
+     "cluster": 499794,
+     "desde": 97682,
+     "vis": 0.364717635692574
+    },
+    {
+     "pid": 2161502,
+     "token": "reto",
+     "df": 9,
+     "titulo": "Pirinola Weed Juego De Mesa Reto JUE040",
+     "cluster": 541001,
+     "desde": 97682,
+     "vis": 0.32398990260983096
+    }
+   ],
+   "n_otros": 4,
+   "otros_vis_ge_0_7": []
+  },
+  {
+   "rank_v2": 166,
+   "cluster_id": 466236,
+   "titulo": "Reto 90 días, kit resistencia",
+   "otros": [
+    {
+     "pid": 2212061,
+     "token": "reto",
+     "df": 9,
+     "titulo": "Consola juegos reto M8+controles inalamb",
+     "cluster": 568222,
+     "desde": 97962,
+     "vis": 0.45033493342013764
+    },
+    {
+     "pid": 1980253,
+     "token": "reto",
+     "df": 9,
+     "titulo": "RETO 15 DIAS",
+     "cluster": 537123,
+     "desde": 97962,
+     "vis": 0.44305689160998685
+    },
+    {
+     "pid": 1348191,
+     "token": "reto",
+     "df": 9,
+     "titulo": "Detox Reto 15 Dias",
+     "cluster": 499794,
+     "desde": 97962,
+     "vis": 0.4041105388370083
+    },
+    {
+     "pid": 2161502,
+     "token": "reto",
+     "df": 9,
+     "titulo": "Pirinola Weed Juego De Mesa Reto JUE040",
+     "cluster": 541001,
+     "desde": 97962,
+     "vis": 0.2816888727771072
+    }
+   ],
+   "n_otros": 4,
+   "otros_vis_ge_0_7": []
+  },
+  {
+   "rank_v2": 167,
+   "cluster_id": 466690,
+   "titulo": "A PLANCHA VIBRATORIA",
+   "otros": [
+    {
+     "pid": 2212331,
+     "token": "vibratoria",
+     "df": 8,
+     "titulo": "Plataforma Vibratoria Fitness",
+     "cluster": 515131,
+     "desde": 106291,
+     "vis": 0.5724828834903954
+    },
+    {
+     "pid": 2228279,
+     "token": "vibratoria",
+     "df": 8,
+     "titulo": "PLATAFORMA VIBRATORIA",
+     "cluster": 571025,
+     "desde": 106291,
+     "vis": 0.5935947933228435
+    },
+    {
+     "pid": 1752384,
+     "token": "vibratoria",
+     "df": 8,
+     "titulo": "Plataforma Vibratoria Fitness",
+     "cluster": 515131,
+     "desde": 106291,
+     "vis": 0.5154172035053219
+    },
+    {
+     "pid": 2219761,
+     "token": "vibratoria",
+     "df": 8,
+     "titulo": "PLATAFORMA VIBRATORIA CON BLUETOOTH",
+     "cluster": 552380,
+     "desde": 106291,
+     "vis": 0.5652440423280773
+    },
+    {
+     "pid": 2219740,
+     "token": "vibratoria",
+     "df": 8,
+     "titulo": "PLATAFORMA VIBRATORIA CON BLUETOOTH",
+     "cluster": 552380,
+     "desde": 106291,
+     "vis": 0.5652440423280773
+    },
+    {
+     "pid": 2092293,
+     "token": "vibratoria",
+     "df": 8,
+     "titulo": "Plataforma Vibratoria + Bandas CYBER",
+     "cluster": 549355,
+     "desde": 106291,
+     "vis": 0.5710565022726876
+    }
+   ],
+   "n_otros": 7,
+   "otros_vis_ge_0_7": []
+  },
+  {
+   "rank_v2": 170,
+   "cluster_id": 468721,
+   "titulo": "Cámara Termográfica 49.152 pixeles",
+   "otros": [
+    {
+     "pid": 907780,
+     "token": "pixeles",
+     "df": 3,
+     "titulo": "Cámara Web 1080 Pixeles Micrófono",
+     "cluster": null,
+     "desde": 193016,
+     "vis": 0.6284501876547789
+    },
+    {
+     "pid": 2002883,
+     "token": "pixeles",
+     "df": 3,
+     "titulo": "Cuadro Didactico Arte Con Pixeles",
+     "cluster": 540316,
+     "desde": 193016,
+     "vis": 0.3492098436466038
+    }
+   ],
+   "n_otros": 2,
+   "otros_vis_ge_0_7": []
+  },
+  {
+   "rank_v2": 171,
+   "cluster_id": 469943,
+   "titulo": "GAFAS PARA PISCINA ESTUCH ACRI PAQ X 20",
+   "otros": [
+    {
+     "pid": 2140475,
+     "token": "acri",
+     "df": 4,
+     "titulo": "MARCADORES ACRI BRUSH X 24 ACRILICO",
+     "cluster": null,
+     "desde": 240243,
+     "vis": 0.43908682616916017
+    },
+    {
+     "pid": 48824,
+     "token": "acri",
+     "df": 4,
+     "titulo": "Pulidor De Uñas Electrico Removedor Acrí",
+     "cluster": 464669,
+     "desde": 240243,
+     "vis": 0.596888434516043
+    },
+    {
+     "pid": 2216682,
+     "token": "acri",
+     "df": 4,
+     "titulo": "Organizador Zapatero 7 Niveles Tapa Acri",
+     "cluster": 467927,
+     "desde": 240243,
+     "vis": 0.6149214324683033
+    }
+   ],
+   "n_otros": 3,
+   "otros_vis_ge_0_7": []
+  },
+  {
+   "rank_v2": 175,
+   "cluster_id": 471171,
+   "titulo": "Plancha Revlon control Anti Frizz",
+   "otros": [
+    {
+     "pid": 2236777,
+     "token": "revlon",
+     "df": 3,
+     "titulo": "Secador De Pelo Revlon Compacto Ionico A",
+     "cluster": null,
+     "desde": 284945,
+     "vis": 0.7069063001572657
+    },
+    {
+     "pid": 1653530,
+     "token": "revlon",
+     "df": 3,
+     "titulo": "Revlon Charlie Blue x 100 ORIGINAL",
+     "cluster": null,
+     "desde": 284945,
+     "vis": 0.5559737811307349
+    }
+   ],
+   "n_otros": 2,
+   "otros_vis_ge_0_7": [
+    {
+     "pid": 2236777,
+     "token": "revlon",
+     "df": 3,
+     "titulo": "Secador De Pelo Revlon Compacto Ionico A",
+     "cluster": null,
+     "desde": 284945,
+     "vis": 0.7069063001572657
+    }
+   ]
+  },
+  {
+   "rank_v2": 176,
+   "cluster_id": 472632,
+   "titulo": "DESHUMIDIFICADOR ABSORBENTE DE HUMEDAD💸",
+   "otros": [
+    {
+     "pid": 2046610,
+     "token": "silencios",
+     "df": 2,
+     "titulo": "Humidificador Personal Con Luz Silencios",
+     "cluster": 545323,
+     "desde": 2126461,
+     "vis": 0.635435792920016
+    },
+    {
+     "pid": 138273,
+     "token": "deshumidificador",
+     "df": 7,
+     "titulo": "deshumidificador 750ml",
+     "cluster": 467578,
+     "desde": 330852,
+     "vis": 0.6129248161302453
+    }
+   ],
+   "n_otros": 2,
+   "otros_vis_ge_0_7": []
+  },
+  {
+   "rank_v2": 178,
+   "cluster_id": 473584,
+   "titulo": "Brillo labial Smooth gloss favor beauty",
+   "otros": [
+    {
+     "pid": 1369805,
+     "token": "favor",
+     "df": 2,
+     "titulo": "Por favor revise el producto apenas lo r",
+     "cluster": 500159,
+     "desde": 357879,
+     "vis": null
+    }
+   ],
+   "n_otros": 1,
+   "otros_vis_ge_0_7": []
+  },
+  {
+   "rank_v2": 180,
+   "cluster_id": 475142,
+   "titulo": "Convertido TV Stick ST10 4K",
+   "otros": [
+    {
+     "pid": 2275150,
+     "token": "st10",
+     "df": 2,
+     "titulo": "PULIDORA INALAMBRICA 128VT - ST10",
+     "cluster": null,
+     "desde": 399610,
+     "vis": null
+    },
+    {
+     "pid": 926571,
+     "token": "convertido",
+     "df": 3,
+     "titulo": "Convertido Macho A Hdmi Hembra 4k",
+     "cluster": 491734,
+     "desde": 399610,
+     "vis": 0.6174242112675757
+    },
+    {
+     "pid": 1019967,
+     "token": "convertido",
+     "df": 3,
+     "titulo": "Adaptador Convertido Otg Tipo C A Iphone",
+     "cluster": 493785,
+     "desde": 399610,
+     "vis": 0.5218177774818747
+    }
+   ],
+   "n_otros": 3,
+   "otros_vis_ge_0_7": []
+  },
+  {
+   "rank_v2": 186,
+   "cluster_id": 479875,
+   "titulo": "KITX4LIGHTBLUE+LADYMILLION+COLLAR+ARETES",
+   "otros": [
+    {
+     "pid": 1744787,
+     "token": "ladymillion",
+     "df": 5,
+     "titulo": "ORIROUGE+LADYMILLION+BRIGHTCRYSTAL+PERFU",
+     "cluster": 514461,
+     "desde": 564816,
+     "vis": 0.7754181258505027
+    },
+    {
+     "pid": 1022366,
+     "token": "ladymillion",
+     "df": 5,
+     "titulo": "BLEU+CLUBNUIT+LADYMILLION+COCO+PERFUMERO",
+     "cluster": null,
+     "desde": 564816,
+     "vis": 0.7385484769027586
+    },
+    {
+     "pid": 1532942,
+     "token": "ladymillion",
+     "df": 5,
+     "titulo": "Pack 135 MoschinoToyBoy-LadyMillion-Fame",
+     "cluster": 504134,
+     "desde": 564816,
+     "vis": 0.7172609411531029
+    },
+    {
+     "pid": 1425344,
+     "token": "ladymillion",
+     "df": 5,
+     "titulo": "JADORE+212ROSE+LADYMILLION+YARA+PERFUMER",
+     "cluster": 502106,
+     "desde": 564816,
+     "vis": 0.7325202351665688
+    }
+   ],
+   "n_otros": 4,
+   "otros_vis_ge_0_7": [
+    {
+     "pid": 1744787,
+     "token": "ladymillion",
+     "df": 5,
+     "titulo": "ORIROUGE+LADYMILLION+BRIGHTCRYSTAL+PERFU",
+     "cluster": 514461,
+     "desde": 564816,
+     "vis": 0.7754181258505027
+    },
+    {
+     "pid": 1022366,
+     "token": "ladymillion",
+     "df": 5,
+     "titulo": "BLEU+CLUBNUIT+LADYMILLION+COCO+PERFUMERO",
+     "cluster": null,
+     "desde": 564816,
+     "vis": 0.7385484769027586
+    },
+    {
+     "pid": 1532942,
+     "token": "ladymillion",
+     "df": 5,
+     "titulo": "Pack 135 MoschinoToyBoy-LadyMillion-Fame",
+     "cluster": 504134,
+     "desde": 564816,
+     "vis": 0.7172609411531029
+    },
+    {
+     "pid": 1425344,
+     "token": "ladymillion",
+     "df": 5,
+     "titulo": "JADORE+212ROSE+LADYMILLION+YARA+PERFUMER",
+     "cluster": 502106,
+     "desde": 564816,
+     "vis": 0.7325202351665688
+    }
+   ]
+  },
+  {
+   "rank_v2": 191,
+   "cluster_id": 482582,
+   "titulo": "CASCO OBSIDIAN GEISHA NEGRO ROSADO  BRI",
+   "otros": [
+    {
+     "pid": 2015348,
+     "token": "geisha",
+     "df": 2,
+     "titulo": "Bolas Kegel Geisha",
+     "cluster": null,
+     "desde": 657096,
+     "vis": 0.38871636491570993
+    },
+    {
+     "pid": 1891710,
+     "token": "obsidian",
+     "df": 5,
+     "titulo": "Nike Air Force 1 Low 07 Blanco Obsidian",
+     "cluster": 516342,
+     "desde": 657096,
+     "vis": 0.3623921797322258
+    },
+    {
+     "pid": 1930131,
+     "token": "obsidian",
+     "df": 5,
+     "titulo": "Nike Air Force 1 Low 07 Blanco Obsidian",
+     "cluster": 516342,
+     "desde": 657096,
+     "vis": 0.36238982152643295
+    },
+    {
+     "pid": 1772752,
+     "token": "obsidian",
+     "df": 5,
+     "titulo": "Nike Air Force 1 Low 07 Blanco Obsidian",
+     "cluster": 516342,
+     "desde": 657096,
+     "vis": 0.3623921797322258
+    }
+   ],
+   "n_otros": 4,
+   "otros_vis_ge_0_7": []
+  }
+ ]
+}

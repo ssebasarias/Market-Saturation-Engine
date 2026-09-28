@@ -542,6 +542,25 @@ class ClusterDetailTests(V2Base):
         assert ev["outside_candidates"][0]["member_id"] == 2
         assert ev["outside_candidates"][0]["strength"] == pytest.approx(0.93)
 
+    def test_outside_candidate_says_which_resemblance_and_the_build_decision(self):
+        # D-472 (d) / D-513: the percentage is a cosine (photo or title), not a probability; the calibrated
+        # p_same of the build's scorer is shown apart, with the band and reason the build gave the pair
+        create_candidate_pairs([(2, 8, 0.54, 0.93), (1, 7, 0.68, 0.40)])
+        PairDecision.objects.create(pid_a=2, pid_b=8, band="REJECT", band_initial="REJECT", reason="LOW_SIGNAL",
+                                    p_same=0.012, scorer_version="ps2", band_source="RULES", build_version=BUILD)
+        PairDecision.objects.create(pid_a=2, pid_b=8, band="GRAY", band_initial="GRAY", reason="GRAY_VISUAL",
+                                    build_version="otro-build")
+        ev = self.client.get(f"/api/v2/clusters/{self.c_brush.pk}/").json()["evidence"]
+        by = {o["product"]["id"]: o for o in ev["outside_candidates"]}
+        t = by[8]
+        assert t["strength"] == pytest.approx(0.93) and t["strength_kind"] == "title"
+        assert t["title_sim"] == pytest.approx(0.93) and t["visual_sim"] == pytest.approx(0.54)
+        assert t["decision"] == {"band": "REJECT", "reason": "LOW_SIGNAL", "p_same": 0.012, "scorer_version": "ps2",
+                                 "band_source": "RULES"}
+        v = by[7]
+        assert v["strength_kind"] == "visual" and v["visual_sim"] == pytest.approx(0.68)
+        assert v["decision"] is None  # no pair_decisions row of this build
+
     def test_outside_candidates_ignore_inactive_and_non_product_listings(self):
         # H-127: an inactive listing or a shipping fee is not a missed competitor
         create_candidate_pairs([(2, 8, 0.93, 0.7), (1, 3, 0.91, 0.5), (1, 7, 0.90, 0.5)])

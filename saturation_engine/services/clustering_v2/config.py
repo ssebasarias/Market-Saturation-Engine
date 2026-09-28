@@ -154,9 +154,28 @@ BANDS_V4PG: dict = {
     "same_photo_price_blocks_scorer": True,
 }
 
+#: Pair bands ``bands-v5`` — **proposal** of the agente-fusion (D-511) against the over-partition of cv2.8
+#: (docs/evidencia/2026-09-28-sobreparticion.md): ``bands-v4pg`` (the cv2.8 flags) plus the ``attach_accepted`` step.
+#: After the average linkage, a cluster of 1-2 listings joins the cluster its strong ACCEPT edges point to
+#: (``agglomerative.attach_accepted_clusters``): in cv2.8 486,248 of the 653,555 ACCEPT pairs joined two different
+#: PRODUCT clusters, because a missing edge counts 0 in the average (H-531). VISUAL_TITLE is left out (43 % precision,
+#: H-390). In the blind detail of the sample, 17 of the 21 strong ACCEPT pairs that point out of a 1-2 listing cluster
+#: into a larger one were SAME/VARIANT (9/10 in the strata not used to choose the rule; H-532). The other two changes
+#: measured there (``top_visual_accept``, ``scorer_region_accept``) stay OFF: 13/17 and 26/47 (D-512).
+BANDS_V5: dict = {
+    **copy.deepcopy(BANDS_V4PG),
+    "version": "bands-v5",
+    "attach_accepted": {
+        "max_source_size": 2,
+        "min_member_share": 0.5,
+        "reasons": ["VISUAL_HIGH", "PHASH", "TITLE_EXACT", "SCORER_ACCEPT", "JUDGE_SAME", "HUMAN_SAME"],
+    },
+}
+
 #: Named band configurations (``build_clusters_v2 --bands``).
 BANDS_CONFIGS: dict[str, dict] = {"bands-v1": BANDS_V1, "bands-v2": BANDS_V2, "bands-v2vt": BANDS_V2VT,
-                                  "bands-v3": BANDS_V3, "bands-v4": BANDS_V4, "bands-v4pg": BANDS_V4PG}
+                                  "bands-v3": BANDS_V3, "bands-v4": BANDS_V4, "bands-v4pg": BANDS_V4PG,
+                                  "bands-v5": BANDS_V5}
 
 #: Agglomerative clustering (D-040/D-014 + D-061…D-064).
 CLUSTER_V1: dict = {

@@ -6,6 +6,7 @@ import {
   BASIS_LABEL, CandidateBadge, Img, PBar, STATUS_LABEL, StatusBadge, TierBadge, JOIN_LABEL, LABEL_SHORT, dominioLabel, fmtN,
   marginPct, money, num, pct, plural, priceRange, showStatus,
 } from './shared.jsx'
+import { decisionText, resemblance } from './outsideCandidate.js'
 
 const Stat = ({ k, v, sub }) => (
   <div className="v2-stat"><div className="k">{k}</div><div className="v">{v}</div>{sub && <div className="s">{sub}</div>}</div>
@@ -176,17 +177,33 @@ export default function ClusterDrawer({ clusterId, onClose }) {
                 ) : ev.outside_candidates.length === 0 ? (
                   <p className="v2-muted">Sin vecinos candidatos de otros proveedores.</p>
                 ) : (
+                  <>
+                  <p className="v2-muted v2-hint">
+                    El porcentaje es cuánto se parecen la foto o el título, no la probabilidad de que sea el mismo
+                    producto. Si el modelo de pares puntuó el par, su probabilidad va aparte.
+                  </p>
                   <div className="v2-rows">
-                    {ev.outside_candidates.map((o) => (
+                    {ev.outside_candidates.map((o) => {
+                      const r = resemblance(o)
+                      const dec = decisionText(o.decision)
+                      return (
                       <div key={o.product.id} className="v2-row v2-row-wrap">
                         <Img src={o.product.image} className="v2-thumb" />
                         <span className="v2-row-title" title={o.product.title}>{o.product.title}<small>#{o.product.id} · {o.product.supplier} · {money(o.product.price)}</small></span>
-                        <span className="v2-strength" title="similitud más fuerte (visual o título)">{pct(o.strength)}</span>
+                        <span className="v2-strength" title={r.title}>{r.main}{r.other && <small className="v2-muted"> · {r.other}</small>}</span>
                         <span className="v2-muted">{o.other_cluster_id ? `en clúster #${o.other_cluster_id}` : 'sin clúster'}</span>
+                        {(dec.band || dec.p) && (
+                          <div className="v2-row-full v2-muted">
+                            {dec.band}
+                            {dec.p && <span className="v2-sig" title="Probabilidad calibrada del modelo de pares que usó este build (pair_decisions.p_same)">{dec.p}</span>}
+                          </div>
+                        )}
                         <div className="v2-row-full"><SignalChips s={o.signals} /></div>
                       </div>
-                    ))}
+                      )
+                    })}
                   </div>
+                  </>
                 )}
               </section>
             )}
