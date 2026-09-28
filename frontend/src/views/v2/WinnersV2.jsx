@@ -17,6 +17,7 @@ import ClusterDrawer from './ClusterDrawer.jsx'
 import {
   DEFAULT_MIN_MARGIN, EXPLORER_ORDERINGS, ExplorerCard, ExplorerHelp, MarkupWarning, MIN_MARGIN_OPTIONS, MIN_MARGIN_PCT_OPTIONS, MIN_P_OPTIONS,
   NivelHeader, NivelResumen, POSITION_OPTIONS, SEEN_OPTIONS, SupplierChips, TodosHelp, TYPE_LEVEL_OPTIONS, typeCountLabel,
+  CONCEPT_LEVEL_OPTIONS, conceptCountLabel,
 } from './SaturationExplorer.jsx'
 import {
   BASES, BASIS_LABEL, CandidateBadge, DemoBanner, GATE_LABEL, Img, MultiSelect, PBar, Pager, STATUSES, STATUS_LABEL,
@@ -120,7 +121,8 @@ export default function WinnersV2() {
     setMaxSup(v); setSeen('')
     setSearchParams(v === '' ? { vista: 'tester' } : v === 'todos' ? {} : { vista: v }, { replace: true })
   }
-  const [xOrdering, setXOrdering] = useState('score_m')
+  // D-541 (propuesta): dentro de la misma seguridad, primero los conceptos que venden menos proveedores
+  const [xOrdering, setXOrdering] = useState('score_concept')
   const [onlyValue, setOnlyValue] = useState(true) // "solo con valor": the value gate of the build (no trinkets)
   const [minP, setMinP] = useState('')
   const [minMargin, setMinMargin] = useState(DEFAULT_MIN_MARGIN)
@@ -131,6 +133,8 @@ export default function WinnersV2() {
   const [seen, setSeen] = useState('')
   const [scopeAll, setScopeAll] = useState(false)
   const [typeLevel, setTypeLevel] = useState('') // competencia del tipo (D-505): '', 'low', 'low,mid', 'mid', 'high'
+  // competencia por concepto (D-535): '', 'low', 'low,mid', 'low,mid,high', 'saturated', 'unknown'
+  const [conceptLevel, setConceptLevel] = useState('')
   // D-473: one card per catalogue type group (default on), héroe / catálogo filter, and the models of one group
   // D-515: the winners are «héroe» products; the catalogue types have their own page (/v2/catalogo). «incluir tipos de
   // catálogo» shows them here too, one card per type group
@@ -149,7 +153,7 @@ export default function WinnersV2() {
   useEffect(() => { fetchOverviewV2().then(setOv).catch(() => setOv(null)) }, [])
   useEffect(() => { setPage(1) }, [dq, status, basis, tier, dominio, categoriaParam, ordering, candidate, deliverable,
     maxSup, xOrdering, onlyValue, minP, minMargin, minMarginPct, maxPosition, dMinPrice, dMaxPrice, seen, scopeAll,
-    typeLevel, withCatalog, typeGroup, hideDescartable])
+    typeLevel, conceptLevel, withCatalog, typeGroup, hideDescartable])
   useEffect(() => {
     // Cancel the previous request: a slower answer (or the 404 of page N with new filters, before the
     // page resets to 1) must not overwrite the newer one (H-195).
@@ -164,6 +168,7 @@ export default function WinnersV2() {
           type_group: typeGroup ? typeGroup.id : undefined,
           exclude_catalog: !withCatalog && !typeGroup ? 1 : undefined,
           group_catalog: withCatalog && !typeGroup ? 1 : undefined,
+          concept_level: conceptLevel || undefined,
           deliverable: hideDescartable ? 1 : undefined, page,
         }
       : explorer
@@ -173,6 +178,7 @@ export default function WinnersV2() {
           min_p: minP, min_margin: minMargin, min_margin_pct: minMarginPct, max_position: maxPosition,
           min_price: dMinPrice === '' ? undefined : Number(dMinPrice), max_price: dMaxPrice === '' ? undefined : Number(dMaxPrice),
           suppliers: seen, scope: scopeAll ? 'all' : undefined, type_level: typeLevel || undefined,
+          concept_level: conceptLevel || undefined,
           type_group: typeGroup ? typeGroup.id : undefined,
           exclude_catalog: !withCatalog && !typeGroup ? 1 : undefined,
           group_catalog: withCatalog && !typeGroup ? 1 : undefined, page,
@@ -188,7 +194,7 @@ export default function WinnersV2() {
     return () => ctrl.abort()
   }, [dq, status, basis, tier, dominio, categoriaParam, ordering, candidate, deliverable, page, explorer, todos, maxSup,
     xOrdering, onlyValue, minP, minMargin, minMarginPct, maxPosition, dMinPrice, dMaxPrice, seen, scopeAll,
-    typeLevel, withCatalog, typeGroup, hideDescartable])
+    typeLevel, conceptLevel, withCatalog, typeGroup, hideDescartable])
 
   // Chip counts (meta.explorer_counts) with the explorer's value filters, in both modes: one small request
   // (not for "todos": it has its own meta.nivel_resumen, fetched with the main list — no max_suppliers to send).
@@ -199,12 +205,14 @@ export default function WinnersV2() {
       max_suppliers: maxSup || 1, page_size: 1, min_margin: minMargin, min_margin_pct: minMarginPct, max_position: maxPosition,
       min_price: dMinPrice === '' ? undefined : Number(dMinPrice), max_price: dMaxPrice === '' ? undefined : Number(dMaxPrice),
       categoria: explorer ? categoriaParam : undefined, type_level: explorer && typeLevel ? typeLevel : undefined,
+      concept_level: explorer && conceptLevel ? conceptLevel : undefined,
       exclude_catalog: explorer && !withCatalog ? 1 : undefined,
     }, { signal: ctrl.signal })
       .then((d) => { if (!ctrl.signal.aborted) setCounts(d.explorer_counts || null) })
       .catch(() => {})
     return () => ctrl.abort()
-  }, [maxSup, explorer, todos, minMargin, minMarginPct, maxPosition, dMinPrice, dMaxPrice, categoriaParam, typeLevel, withCatalog])
+  }, [maxSup, explorer, todos, minMargin, minMarginPct, maxPosition, dMinPrice, dMaxPrice, categoriaParam, typeLevel,
+    conceptLevel, withCatalog])
 
   const byStatus = (candidate ? ov?.winners?.candidates_by_status : ov?.winners?.by_status) || {}
   const noun = (todos || explorer) ? ['producto', 'productos'] : candidate ? ['ganador', 'ganadores'] : ['clúster', 'clústeres']
@@ -272,6 +280,12 @@ export default function WinnersV2() {
               <input type="checkbox" checked={withCatalog} onChange={(e) => setWithCatalog(e.target.checked)} />incluir tipos de catálogo
               {!withCatalog && data?.type_counts?.kind_catalog > 0 && <span className="v2-muted"> ({fmtN(data.type_counts.kind_catalog)} fuera)</span>}</label>
           )}
+          {(data?.concept_version || conceptLevel) && (
+            <select value={conceptLevel} onChange={(e) => setConceptLevel(e.target.value)} aria-label="Proveedores del concepto"
+              title="Proveedores que venden el concepto buscándolo como un dropshipper en Dropi (tipo de producto + lo que lo hace único, con sinónimos), en todo el catálogo">
+              {CONCEPT_LEVEL_OPTIONS.map(([v, l]) => <option key={v} value={v}>Concepto: {l}{conceptCountLabel(v, data?.concept_counts)}</option>)}
+            </select>
+          )}
           <label className="v2-check" title="Oculta 'descartable' (compuerta de valor fallida o muy saturado, ≥ 5 proveedores vistos o sin evaluar): deja solo lo que pasa la compuerta">
             <input type="checkbox" checked={hideDescartable} onChange={(e) => setHideDescartable(e.target.checked)} />ocultar descartables</label>
           <span className="nav-spacer" />
@@ -322,6 +336,12 @@ export default function WinnersV2() {
             <label className="v2-check" title="Por defecto la lista solo tiene productos héroe; los tipos de catálogo (relojes, camisetas, bolsos… muchos modelos intercambiables) están en «Catálogo por tipo». Marcado: también aparecen aquí, una tarjeta por tipo">
               <input type="checkbox" checked={withCatalog} onChange={(e) => setWithCatalog(e.target.checked)} />incluir tipos de catálogo
               {!withCatalog && data?.type_counts?.kind_catalog > 0 && <span className="v2-muted"> ({fmtN(data.type_counts.kind_catalog)} fuera)</span>}</label>
+          )}
+          {(data?.concept_version || conceptLevel) && (
+            <select value={conceptLevel} onChange={(e) => setConceptLevel(e.target.value)} aria-label="Proveedores del concepto"
+              title="Proveedores que venden el concepto buscándolo como un dropshipper en Dropi (tipo de producto + lo que lo hace único, con sinónimos), en todo el catálogo">
+              {CONCEPT_LEVEL_OPTIONS.map(([v, l]) => <option key={v} value={v}>Concepto: {l}{conceptCountLabel(v, data?.concept_counts)}</option>)}
+            </select>
           )}
           {(data?.type_version || typeLevel) && (
             <select value={typeLevel} onChange={(e) => setTypeLevel(e.target.value)} aria-label="Competencia del tipo"

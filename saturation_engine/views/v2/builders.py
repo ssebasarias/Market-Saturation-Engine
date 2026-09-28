@@ -327,6 +327,31 @@ def winner_type(w: WinnerV2 | None) -> dict | None:
     }
 
 
+def winner_concept(w: WinnerV2 | None) -> dict | None:
+    """Competencia por concepto ``concepto-v1`` of a winner (D-535, D-540…D-544): the searches a dropshipper would type
+    («pasta dental hidroxiapatita»), the supplier identities selling that concept in today's catalogue (own included),
+    its listings, the level (low ≤ 3 / mid 4–6 / high 7–12 / saturated > 12; None = the concept could not be
+    determined: the title is only a name or a brand), how the concept was chosen, how many clusters of the build sell
+    it and up to 5 listings of other suppliers. None when the build was not measured (``score_concept_competition``)."""
+    if w is None or getattr(w, "concept_version", None) is None:
+        return None
+    bd = w.concept_breakdown if isinstance(w.concept_breakdown, dict) else {}
+    return {
+        "version": w.concept_version,
+        "suppliers": w.concept_suppliers,
+        "listings": w.concept_listings,
+        "level": w.concept_level,
+        "queries": [str(q) for q in (w.concept_queries or [])],
+        "kind": bd.get("kind"),
+        "method": bd.get("method"),
+        "noun": bd.get("noun"),
+        "hook": bd.get("hook"),
+        "clusters": bd.get("clusters"),
+        "own_suppliers": bd.get("own_suppliers"),
+        "examples": [e for e in (bd.get("examples") or []) if isinstance(e, dict)],
+    }
+
+
 def _type_group(g, in_list: int | None) -> dict | None:
     if not isinstance(g, dict):
         return None
@@ -348,6 +373,7 @@ def winner_detail(w: WinnerV2 | None) -> dict | None:
         "ranking": winner_ranking(w),
         "explorer": winner_explorer(w),
         "type_competition": winner_type(w),
+        "concept_competition": winner_concept(w),
     }
 
 
@@ -464,6 +490,7 @@ def winner_cards(winners: Sequence[WinnerV2], ot: OptionalTables, *, m: int | No
                 "build_version": c.build_version,
                 "explorer": xp,
                 "type_competition": winner_type(w),
+                "concept_competition": winner_concept(w),
                 "markup_warning": card_markup_warning(w),
             }
         )

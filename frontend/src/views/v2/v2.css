@@ -330,6 +330,12 @@
 .sx-type.mid b { color: var(--amber); }
 .sx-type.high b { color: var(--rose); }
 .sx-type-examples { margin: 6px 0 0; padding-left: 18px; font-size: 12.5px; }
+/* competencia por concepto concepto-v1 (D-535): «Buscando "…" en Dropi hay N proveedores» */
+.sx-concept { display: flex; align-items: flex-start; gap: 6px; font-size: 12.5px; line-height: 1.35; color: var(--text-dim); }
+.sx-concept svg { flex: none; margin-top: 2px; }
+.sx-concept.low b { color: var(--primary); }
+.sx-concept.mid b { color: var(--amber); }
+.sx-concept.high b, .sx-concept.saturated b { color: var(--rose); }
 .sx-type-examples li { margin: 2px 0; }
 
 /* Tipos de catálogo (D-473): strip on the representative card and banner while viewing one group */

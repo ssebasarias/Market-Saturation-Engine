@@ -2469,3 +2469,30 @@ Formato: **ID · Fecha · Título** → Contexto / Opciones / Decisión / Eviden
 - **Contexto:** H-365/H-380 y D-350 (2) (mismo *upsert*, hashes), H-570.
 - **Decisión propuesta:** que el loader, en la misma lectura previa al *upsert* que ya hace para marcar embeddings, invalide el `image_hashes` de esas filas (o que `compute_image_hashes` compare una URL guardada), en otra rama con su test. No filtrar `stale_since` en los lectores (recuperación, `photo_content`, pares): la cola dura < 1 h y filtrar cambiaría los candidatos a mitad de un build.
 - **Estado:** propuesta. Actor: agente-reembed.
+
+<!-- agente-concepto: D-540 … D-544 (propuestas; las adopta o no el orquestador) -->
+
+## D-540 · 2026-09-28 · (propuesta) Se adopta `concepto-v1` como columnas `concept_*` de `winners_v2`, calculadas en cada refresco tras `score_type_competition`
+- **Contexto:** D-518 (1), D-535; H-560…H-564.
+- **Decisión propuesta:** migración `0028_winner_concept_competition` (ya aplicada en `mse_dev`) y comando `OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 py manage.py score_concept_competition --build cv2.N --json-out …` (≈ 10 min, < 1 GB; `--tau-sem 0` apaga la recuperación semántica). Reglas: sustantivo (frase de sinónimos o palabra que abre títulos de ≥ 3 identidades, nunca genérica), colocación ≥ 50 %, gancho (≥ 2 identidades con el sustantivo, ≤ 30 % de las del sustantivo, lift ≥ 0.5, sin materiales/colores/prefijos sueltos), gancho solo si es raro, filtro de accesorios, casi-idénticos bge-m3 ≥ 0.85; todo el catálogo activo de hoy.
+- **Estado:** propuesta. Actor: agente-concepto. Evidencia: [../evidencia/2026-09-28-busqueda-concepto.md](../evidencia/2026-09-28-busqueda-concepto.md).
+
+## D-541 · 2026-09-28 · (propuesta) La lista héroe ordena por defecto con `score_concept` y la tarjeta dice «Buscando «…» en Dropi hay N proveedores»
+- **Contexto:** D-535 (filtro y penalización fuerte en la cabeza); H-563 (reduce lo saturado del top-100 de ≈ 38 % a ≈ 17 %, no a 0).
+- **Decisión propuesta:** `ordering=score_concept` = banda de seguridad → nivel del concepto (≤ 3, 4–6 y «sin determinar», 7–12, > 12) → valor; filtros `concept_level` y `max_concept_suppliers`; en la vista «todos» el concepto desempata antes que la competencia del tipo; bloque `concept_competition` en la API y línea en la tarjeta con la búsqueda y el número de productos en que está repartido.
+- **Estado:** propuesta. Actor: agente-concepto.
+
+## D-542 · 2026-09-28 · (propuesta) Niveles de competencia por concepto ≤ 3 / 4–6 / 7–12 / > 12 y «sin determinar» para nombres y combinaciones únicas con ≤ 6
+- **Contexto:** D-537 (`conc` de `hero-v1`: 1 / 0.6 / 0.3 / 0); H-528 (lo mismo en `tipo-v1`).
+- **Decisión propuesta:** `concept_level` NULL cuando el título es solo un nombre o una marca, o cuando la palabra distintiva no la combina nadie más con un sustantivo de > 12 identidades, salvo que la búsqueda aun así encuentre > 6 identidades (cota inferior). «Sin determinar» no es evidencia de poca competencia: en el orden cuenta como 4–6.
+- **Estado:** propuesta. Actor: agente-concepto.
+
+## D-543 · 2026-09-28 · (propuesta) Cómo validar una medida de competencia por concepto: nivel, falsos héroe, sondas de Dropi y la cabeza nueva contada a ciegas
+- **Contexto:** H-561 (acuerdo humano 73 % a ±30 %), H-563 (la cabeza reordenada concentra los errores), H-564.
+- **Decisión propuesta:** el criterio «±30 % en ≥ 80 %» se sustituye por: (1) falsos héroe (medida ≤ 3 con consenso > 6) = 0 en una muestra al azar; (2) en la **cabeza reordenada** contada a ciegas (un representante por búsqueda distinta del top-100, `concept_head_validate.py`), filas con ≥ 10 identidades ≤ 5 %; (3) sondas del buscador de Dropi cuando haya sesión. El criterio de D-535 («ningún concepto con ≥ 10 en el top-100») se comprueba así, no con la propia medida.
+- **Estado:** propuesta. Actor: agente-concepto.
+
+## D-544 · 2026-09-28 · (propuesta) Paso con LLM/VLM para la cabeza: términos de concepto de qwen3:8b (qwen2.5vl:7b con foto para los títulos que son solo un nombre), con la GPU libre
+- **Contexto:** H-563 y H-564: los errores que quedan son de conocimiento del mundo (qué marcas se buscan por su nombre, qué producto es «Solo Bar», qué gancho es solo diseño); D-519 permite modelos locales.
+- **Decisión propuesta:** `py scripts/analysis/concept_llm_terms.py --build cv2.N --clusters-file <top-300 de score_concept + sin determinar de la cabeza> --out terms.json` (≈ 2–3 s por producto) y `score_concept_competition --llm-terms terms.json`; medir en las 52 + 67 anotadas y en las sondas de Dropi. Se adopta si la cabeza nueva contada a ciegas baja a ≤ 5 % de filas con ≥ 10 identidades sin falsas saturaciones nuevas en la muestra 1. Solo con Ollama vacío, sin el vectorizador en la GPU y memoria comprometida < 50 GB. Hasta entonces el criterio de D-535 **no** se da por cumplido.
+- **Estado:** propuesta. Actor: agente-concepto.

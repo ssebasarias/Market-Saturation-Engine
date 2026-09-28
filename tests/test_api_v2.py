@@ -519,6 +519,50 @@ class WinnersV2Tests(V2Base):
                    "ordering=score_type"):
             assert self.client.get(f"/api/v2/winners/?{qs}").status_code == 400, qs
 
+    def test_concept_competition_filter_order_and_card(self):
+        # D-535, D-541 (concepto-v1): identities selling the concept, level filter, score_concept order, card block
+        self._explorer_rows()
+        f, b, f9 = self.c_fountain.pk, self.c_brush.pk, self.c_f9.pk
+        d = self.client.get("/api/v2/winners/?max_suppliers=3").json()
+        assert d["concept_version"] is None and "concept_counts" not in d
+        assert d["results"][0]["concept_competition"] is None
+
+        self._set_concept(self.w_fountain, 15, "saturated")
+        self._set_concept(self.w_f9, 2, "low")
+        self._set_concept(self.w_brush, 1, None, kind="name")  # a name: measured, undetermined
+        d = self.client.get("/api/v2/winners/?max_suppliers=3").json()
+        assert d["concept_version"] == "concepto-v1"
+        assert d["concept_counts"] == {"low": 1, "mid": 0, "high": 0, "saturated": 1, "unknown": 1, "none": 0}
+        assert [c["cluster_id"] for c in d["results"]] == [f, b, f9]  # default order unchanged
+        card = {c["cluster_id"]: c for c in d["results"]}[f]
+        cc = card["concept_competition"]
+        assert cc["suppliers"] == 15 and cc["level"] == "saturated" and cc["queries"][0] == "fuente de agua gato"
+        assert cc["clusters"] == 9 and cc["kind"] == "noun+hook" and cc["examples"][0]["title"] == "Fuente para gato"
+        assert self.ids("/api/v2/winners/?max_suppliers=3&concept_level=low") == [f9]
+        assert self.ids("/api/v2/winners/?max_suppliers=3&concept_level=low,unknown") == [b, f9]
+        assert self.ids("/api/v2/winners/?max_suppliers=3&max_concept_suppliers=6") == [f9]  # undetermined out
+        d = self.client.get("/api/v2/winners/?max_suppliers=3&concept_level=low").json()
+        assert d["concept_counts"]["saturated"] == 1  # the chips ignore ?concept_level
+        assert d["explorer_counts"]["3"] == {"view": 1, "deliverable": 1}
+        # score_concept: band first (fountain 5, brush 3, f9 1 at m = 3), then fewer concept suppliers
+        assert self.ids("/api/v2/winners/?max_suppliers=3&ordering=score_concept") == [f, b, f9]
+        WinnerV2.objects.filter(pk=self.w_f9.pk).update(p_le3=0.99)  # same band as the fountain now
+        assert self.ids("/api/v2/winners/?max_suppliers=3&ordering=score_concept") == [f9, f, b]
+        assert self.ids("/api/v2/winners/?max_suppliers=4&ordering=concept") == [f9, f, b]  # undetermined last
+        det = self.client.get(f"/api/v2/clusters/{f9}/").json()["winner_detail"]
+        assert det["concept_competition"]["suppliers"] == 2 and det["concept_competition"]["level"] == "low"
+        for qs in ("max_suppliers=3&concept_level=tiny", "max_suppliers=3&max_concept_suppliers=0",
+                   "ordering=score_concept"):
+            assert self.client.get(f"/api/v2/winners/?{qs}").status_code == 400, qs
+
+    def _set_concept(self, w, n, level, *, kind="noun+hook"):
+        WinnerV2.objects.filter(pk=w.pk).update(
+            concept_suppliers=n, concept_listings=n + 3, concept_level=level, concept_version="concepto-v1",
+            concept_queries=["fuente de agua gato", "fuente gato"],
+            concept_breakdown={"kind": kind, "method": "rules", "noun": "fuente", "hook": "gato", "clusters": 9,
+                               "own_suppliers": 1, "examples": [{"product_id": 7, "identity": 3, "cluster_id": 11,
+                                                                 "title": "Fuente para gato"}]})
+
     def _set_type(self, w, n, level, *, group=None, kind=None):
         WinnerV2.objects.filter(pk=w.pk).update(
             type_suppliers=n, type_listings=n + 2, type_level=level, type_version="tipo-v1", type_group=group,

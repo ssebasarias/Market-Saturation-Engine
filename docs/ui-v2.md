@@ -188,6 +188,15 @@ traen `type_competition` (o `null`): `version`, `suppliers`, `listings`, `level`
 la sección con ejemplos en el panel y el selector «Competencia del tipo» y dos órdenes nuevos en la barra del
 explorador.
 
+**Competencia por concepto (`concepto-v1`, D-540…D-544, propuesta; [winners-v2.md §17](winners-v2.md)).** Cada tarjeta
+y `winner_detail` traen `concept_competition` (o `null`): `suppliers` (identidades que venden el concepto en todo el
+catálogo, las propias incluidas), `listings`, `level` (`low` ≤ 3, `mid` 4–6, `high` 7–12, `saturated` > 12; `null` =
+sin determinar), `queries` (las búsquedas de un dropshipper), `kind`, `method`, `noun`, `hook`, `clusters` y hasta 5
+`examples`. Filtros `concept_level` (lista; `unknown` = sin determinar) y `max_concept_suppliers` (solo conceptos
+determinados); órdenes `score_concept` (banda → nivel del concepto → valor; por defecto en la UI) y `concept`;
+`meta.concept_version` y `meta.concept_counts`. La UI muestra «Buscando «…» en Dropi hay N proveedores» en la tarjeta
+y el selector «Concepto: ≤ 3 / ≤ 6 / ≤ 12 / saturado / sin determinar» en el explorador y en «todos».
+
 **Tipos «de catálogo» y «héroe» (D-473, D-515, D-507).** Cada clúster medido trae su grupo de tipo
 (`type_competition.group`: `id`, `noun`, `label` = título del modelo más central, `models`, `identities`, `mpi`,
 `kind` = `catalog` / `hero`, `in_list`) y `type_competition.kind`. Parámetros: `exclude_catalog=1` (quita los de

@@ -2685,3 +2685,32 @@ Tamaño máximo de clúster según el método (T12):
 - `unknown:no_history|pos>0` (26,144 embeddings de 14,016 productos) y `|pos0` (5,818): ninguna carga las tocó desde el 25-sep y su foto de hoy es la vectorizada. Si esas fotos siguen en la galería de Dropi no se sabe: el scraper profundo solo ve la principal (H-380, D-350 (3)).
 - `…|nodup` (6,378) queda sin marcar por defecto: 8 % desactualizados.
 - Evidencia: [§3–4](../evidencia/2026-09-28-reembed.md).
+<!-- agente-concepto: H-560 … H-564 -->
+
+## H-560 · 2026-09-28 · [Concepto] Buscando el concepto como un dropshipper, el 35.8 % de los héroe «hasta 2» de `cv2.7` lo venden > 6 identidades y el 23.3 % > 12; la cabeza de `score_m` tenía ≈ 38 % de conceptos con ≥ 10 contados a mano
+- Medida `concepto-v1` (sustantivo + gancho con sinónimos y variantes de escritura sobre los 228,471 listados activos, sin accesorios, más casi-idénticos bge-m3 ≥ 0.85; identidades `sg-v2`) sobre los 61,303 clústeres de las vistas de `cv2.7` en 677 s, < 1 GB.
+- Héroe «hasta 2» con valor (15,340): ≤ 3 2,945 · 4–6 1,958 · 7–12 1,907 · > 12 3,579 · sin determinar 4,951 (nombres, marcas o combinaciones que nadie más vende con ese sustantivo).
+- Cabeza de `score_m`: por la medida, 25 conceptos con ≥ 10 identidades en el top-100; a mano, 12 de 32 filas muestreadas del top-100 (38 %). Casos del encargo: pasta de hidroxiapatita de la hoja 13 (a mano 13–16), irrigador 144 (140–143), cojín de coxis 16 (15), depiladora doble cabezal 16 (13–44), brasier reafirmante 4 (4–21), Chao Canas 7 (7–54).
+- Evidencia: [../evidencia/2026-09-28-busqueda-concepto.md §2–§4](../evidencia/2026-09-28-busqueda-concepto.md), `busqueda-concepto/concepto-cv2.7.json`, `cabeza-cv2.7.md`.
+
+## H-561 · 2026-09-28 · [Validación] Contar a mano la competencia por concepto no es reproducible a ±30 %: dos anotadores Opus ciegos coinciden en 19/26 (73 %); el nivel de generalidad (nombre o tipo) decide el número
+- 52 clústeres (40 al azar de los 120 primeros de la lista héroe de `cv2.7` + los 12 de la hoja H-535) contados por 4 anotadores con una copia local del catálogo (`buscar.py`); 26 recontados por un segundo anotador: ±30 % 19/26, el segundo dentro del rango del primero 24/26.
+- Los desacuerdos vienen del alcance del concepto: Chao Canas 7 por el nombre (anexo B) frente a 54 y 45 «shampoo cubre canas»; Mammoth 1 frente a 13 y 11 «crema de agrandamiento»; medias térmicas 32 (anexo) frente a 5 y 6 (la foto son medias de peluche); brasier reafirmante 4 frente a 9 y 21.
+- `concepto-v1` frente a ellos: anexo B 10/12 dentro de ±30 %; anotador en la cabeza 15/40 (55 % dentro de su rango); 0 falsos héroe (medida ≤ 3 con consenso > 6) y 2 falsas saturaciones en los 52. El criterio «±30 % en ≥ 80 %» de D-535 está por encima del acuerdo humano.
+- Evidencia: [../evidencia/2026-09-28-busqueda-concepto.md §2.1–§2.3](../evidencia/2026-09-28-busqueda-concepto.md), `busqueda-concepto/anotaciones/`, `eval-reglas-final.json`.
+
+## H-562 · 2026-09-28 · [Concepto] El coseno bge-m3 al clúster no separa el concepto del resto del sustantivo: las palabras de ruido pesan más que el gancho
+- Sobre todos los listados del sustantivo: medias térmicas del concepto 0.51–0.58 frente a «pares de medias SP-16 DROPI CUP» 0.84; Chao Canas 0.52–0.60 frente a «Adidas Guo Chao» 0.46–0.54; cojín de coxis 0.64–0.77 frente a cojines de silicona 0.72.
+- Por eso el concepto es léxico; bge solo suma casi-idénticos del mismo sustantivo (τ 0.85): cambia el nivel de 599 de 61,303 clústeres de `cv2.7` y de ninguno de la muestra; bajar a 0.70 corrige 6 de 23 falsos «≤ 3» de la cabeza nueva y empieza a crear falsas saturaciones.
+- Evidencia: [../evidencia/2026-09-28-busqueda-concepto.md §3](../evidencia/2026-09-28-busqueda-concepto.md), `busqueda-concepto/bge-separacion.txt`.
+
+## H-563 · 2026-09-28 · [Cabeza] Ordenar por la medida de concepto selecciona sus errores: en el top-100 reordenado de `cv2.7`, 16 de 92 filas contadas a mano venden un concepto con ≥ 10 identidades aunque la medida diga ≤ 3
+- 67 búsquedas distintas del top-100 de `score_concept` contadas a ciegas por 5 anotadores: de los 67 conceptos «≤ 3», 23 (34 %) tienen > 6 a mano y 18 (27 %) ≥ 10. Top-100: 16 de 92 filas con ≥ 10 (antes ≈ 38 %; la reordenación lo reduce a menos de la mitad, no a 0).
+- Errores: marca o modelo tomado como gancho (reloj Tsera 87, pastillas Vi King 59, perfumes Yara/Amber 35, vape Solo Bar 27, reloj Joefox 11, hoyadora Stihl 10), ganchos débiles o de otra clase (pijama «celeste» 26, tacón «medio» 44, cabina «pmpo» 29, celular «smartphone» 13, camión «truck» 16) y diseños de un tipo lleno (disfraces 10, lienzos 12). La competencia del tipo no los separa (14 de los 18 tienen `type_level` baja) y solo penalizar sería peor (32 % en la muestra 1).
+- Evidencia: [../evidencia/2026-09-28-busqueda-concepto.md §2.4](../evidencia/2026-09-28-busqueda-concepto.md), `busqueda-concepto/cabeza-validada-cv2.7.md`, `eval-cabeza-nueva.json`.
+
+## H-564 · 2026-09-28 · [Concepto] Frente al buscador real de Dropi (sondas con sesión del orquestador), la medida acierta ±30 % en 9 de 17 consultas: falla con marcas que se buscan por su nombre y con frases exactas únicas de productos con muchos parecidos
+- Aciertos: Chao Canas 7 = 7, shampoo en barra 5 (4), Ceelike 5 (6), brasier reafirmante 4 (IA: 5 con el mismo título), y 1 en los 5 únicos de verdad (Mammoth, arepera, esqueleto humano, hostas, spray de algas; su nivel queda «sin determinar» por diseño).
+- Fallos: Truly 7 frente a 28 y Rainbow Light 1 frente a 9 (marcas revendidas por muchos); cortador de cerámica 8 frente a 1 en Clásica y 14 en IA, extractor de golpes 9 frente a 4 (IA 14), medias térmicas 48 frente a 24 (Clásica exige la frase seguida). La medida queda entre la búsqueda por frase y la semántica de Dropi.
+- El paso con LLM (qwen3:8b; qwen2.5vl:7b con foto), pensado justo para marcas y nombres, no se pudo medir: GPU con el vectorizador desde las 11:29 y memoria comprometida 53–57 GB.
+- Evidencia: [../evidencia/2026-09-28-busqueda-concepto.md §2.5, §6](../evidencia/2026-09-28-busqueda-concepto.md), `busqueda-concepto/sonda-dropi-cv2.7.md`, `docs/evidencia/sonda-dropi-28/` (orquestador).
