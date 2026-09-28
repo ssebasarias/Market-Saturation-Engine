@@ -110,8 +110,10 @@ class ExplorerRow:
         return round(rk.lfdr_band(p, lfdr_edges) + (self.value_score or 0.0), 9)
 
 
-def eligibility(row: ExplorerRow, m: int) -> str | None:
-    """``None`` when ``row`` is eligible for the view "≤ m suppliers", else the reason (Spanish, as v1)."""
+def eligibility(row: ExplorerRow, m: int, *, allow_bound: bool = False) -> str | None:
+    """``None`` when ``row`` is eligible for the view "≤ m suppliers", else the reason (Spanish, as v1).
+
+    ``allow_bound``: ignore that ``p_le`` is only an upper bound (to decide which truncated clusters to re-score)."""
     if row.base_reason:
         return row.base_reason
     if row.k < 1:
@@ -122,6 +124,10 @@ def eligibility(row: ExplorerRow, m: int) -> str | None:
         return f"duplicados confirmados: {row.k + row.n_judged_same} proveedores (> {m})"
     if row.p_le.get(m) is None:
         return "sin P(S ≤ m)"
+    if row.p_source == SRC_UPPER_BOUND and m != 2 and not allow_bound:
+        # only a bound (stored pending units truncated, not re-scored): it cannot be selected on it. m = 2 keeps the
+        # build's exact P(S ≤ 2) and the v1 selection (anchor)
+        return "P(S ≤ m) solo acotada (unidades pendientes truncadas)"
     return None
 
 

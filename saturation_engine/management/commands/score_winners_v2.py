@@ -344,7 +344,8 @@ class Command(BaseCommand):
         say(f"posteriors rebuilt from breakdown in {t1 - t0:.1f} s: {dict(Counter(r.p_source for r in xrows))}")
         reload_info = {"enabled": not opts["explorer_no_reload"]}
         need = [r for r in xrows if r.p_source == ex.SRC_UPPER_BOUND and any(
-            m != 2 and ex.eligibility(r, m) is None and (r.p_le.get(m) or 0.0) >= 1.0 - lfdr_max - 1e-12
+            m != 2 and ex.eligibility(r, m, allow_bound=True) is None
+            and (r.p_le.get(m) or 0.0) >= 1.0 - lfdr_max - 1e-12
             for m in ex.M_VALUES)]
         reload_info["truncated"] = sum(1 for r in xrows if r.p_source == ex.SRC_UPPER_BOUND)
         reload_info["could_enter_a_view"] = len(need)

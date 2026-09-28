@@ -90,6 +90,14 @@ def test_select_views_are_nested_and_m2_is_the_v1_list():
     assert info["by_m"][4]["view_by_k"] == {1: 3, 2: 1, 3: 1}
 
 
+def test_an_upper_bound_never_selects_but_keeps_the_v1_anchor():
+    r = row(1, 1, (0.99, 0.995, 1.0, 1.0), cand=True)
+    r.p_source = ex.SRC_UPPER_BOUND
+    assert ex.eligibility(r, 1).startswith("P(S ≤ m) solo acotada") and ex.eligibility(r, 1, allow_bound=True) is None
+    ex.select_views([r], alpha=0.10, lfdr_max=0.20)
+    assert r.selected == [2] and r.view_m == 2
+
+
 def test_select_views_without_anchor_recomputes_m2():
     rows = [row(1, 1, (0.95, 0.99, 1.0, 1.0), cand=False), row(2, 2, (0.0, 0.5, 0.9, 1.0), cand=True)]
     ex.select_views(rows, alpha=0.10, lfdr_max=0.20, anchor_m2=False)
