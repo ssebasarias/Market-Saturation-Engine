@@ -172,7 +172,7 @@ def explorer_counts(build: str | None, value_q: Q | None = None) -> dict | None:
     would show with them (only the view and the gate change between chips)."""
     if not build or not WinnerV2.objects.filter(build_version=build, explorer_version__isnull=False).exists():
         return None
-    base = WinnerV2.objects.filter(cluster__build_version=build, sat_view_m__isnull=False)
+    base = WinnerV2.objects.filter(build_version=build, sat_view_m__isnull=False)  # D-531: columna propia, indexada
     if value_q is not None:
         base = base.filter(value_q)
     agg = base.aggregate(**{f"v{m}": Count("id", filter=Q(sat_view_m__lte=m)) for m in EXPLORER_M},
@@ -229,7 +229,13 @@ class WinnersV2View(APIView):
         errors: dict[str, str] = {}
 
         qs = WinnerV2.objects.select_related("cluster", "cluster__parent")
-        qs = qs.filter(cluster__build_version=build) if build else qs.none()
+        # D-531 (H-551, agente-lista): el build se filtra por la columna propia de winners_v2 (indexada,
+        # NOT NULL, escrita por score_build junto con cada fila — nunca difiere de cluster.build_version,
+        # comprobado en cv2.7: 116,310 = 116,310, 0 discrepancias) en vez de cluster__build_version. El JOIN
+        # con clusters_v2 se resolvía sin usar el índice de build_version de ninguna de las dos tablas: recorría
+        # winners_v2 entero (todos los builds) antes de filtrar — 13.5 s solo en el JOIN de una página de
+        # "todos" en cv2.7 (116,310 filas de 116,310+ de otros builds), 2 ms filtrando por esta columna.
+        qs = qs.filter(build_version=build) if build else qs.none()
 
         ranking = (WinnerV2.objects.filter(build_version=build, ranking_version__isnull=False)
                    .values_list("ranking_version", flat=True).first() if build else None)
