@@ -7,7 +7,8 @@
   `VITE_API_TARGET=http://localhost:8012` (no se tocaron los de `mse-wt-saturacion` en :8011/:5184 ni los de
   DropTools).
 - **IDs:** H-510…H-514, D-490…D-494 (rango del agente-ux, tabla del README). D-490…D-493 son arreglos
-  implementados; D-494 es propuesta (no implementada).
+  implementados; D-494 fue propuesta y **D-470 (orquestador-noche-27) adopta su punto (1)**: el explorador
+  «hasta 2» pasa a ser la vista inicial (§9).
 - **Pedido del dueño:** ver productos con pocos proveedores en Dropi (1–4, a elección del dropshipper), con
   puntaje, número de proveedores y qué tan interesante es, sin baratijas; «1 proveedor» debe leerse como
   «observado», no como una garantía (H-480, D-467).
@@ -101,11 +102,31 @@ Detalle completo de cada hallazgo (evidencia citada línea a línea): `docs/bita
 - Consola del navegador durante el recorrido: 0 errores tras los cambios (antes, 1 error = 404 de `favicon.ico`,
   ajeno a esta revisión).
 
-## 8. Qué falta (D-494, propuesta, no implementada)
+## 8. Qué falta (D-494, propuesta; punto (1) adoptado por D-470, ver §9)
 
-1. Evaluar con el dueño si el explorador sat-v1 (con «solo con margen real» activo) debería ser la vista inicial
-   de `/v2/ganadores` en vez de «Lista del tester» — cambio de flujo, no de texto.
-2. Backend/datos: excluir del build publicado las filas de prueba/depuración (H-514).
+1. ~~Evaluar con el dueño si el explorador sat-v1 debería ser la vista inicial~~ — **D-470 lo adopta, implementado
+   en §9.**
+2. Backend/datos: excluir del build publicado las filas de prueba/depuración (H-514) — D-470 (2) lo asigna al
+   agente-higiene-3 (higiene h3), fuera del alcance del agente-ux.
 3. Backend/modelo: más granularidad en `winner_score_v2`/`score_m` para deshacer el empate de la cabeza (H-513).
 4. Backend/datos: ampliar el filtro de fotos genéricas más allá de pHash exacto (limitación ya documentada en
    `ui-v2.md`) para que los banners promocionales no queden como foto principal.
+
+## 9. D-470: el explorador «hasta 2» como vista inicial (implementado)
+
+- **Pedido del orquestador** (mensaje tras la fusión `0294c96` en `desarrollo`, D-470): vista inicial = explorador
+  sat-v1 con «hasta 2» preseleccionado (mismo conjunto que «Lista del tester», D-397); «Lista del tester» a un
+  clic y con URL directa.
+- **Cambio:** `git merge desarrollo` en el worktree (fast-forward `140db70→c93f205`, sin conflictos) y luego
+  `WinnersV2.jsx`: `maxSup` inicial pasa de `''` a `'2'` salvo que la URL traiga `?vista=tester` (leído con
+  `useSearchParams` de `react-router-dom`, ya usado en el proyecto vía `BrowserRouter`); el chip «Lista del
+  tester» sigue siendo el primero de la fila (un clic) y, al elegirlo, la URL pasa a `?vista=tester` (para
+  compartir/recargar en ese estado); al volver a un chip del explorador la URL se limpia sola
+  (`setSearchParams(..., { replace: true })`, sin ensuciar el historial).
+- **Verificado con Playwright** (servidores propios en :8012/:5186): `http://localhost:5186/v2/ganadores` abre
+  directo en «hasta 2» (captura `13-vista-inicial-hasta-2.jpg`, 18.194 productos, filtros de margen activos);
+  `http://localhost:5186/v2/ganadores?vista=tester` abre «Lista del tester» directo (captura
+  `14-url-tester-directa.jpg`, 49.802 ganadores, mismas tarjetas que antes de D-470); clic en «hasta 2» desde ahí
+  limpia el query string de vuelta a `/v2/ganadores`.
+- **Verificación:** `npm run build` y `npm test` (9 passed) en verde tras el cambio. No se tocó el backend.
+- Commit: `7e1250b` (`feat/ux-explorador`, sobre `desarrollo@c93f205`).
