@@ -16,6 +16,10 @@ Todo lector de esas dos columnas (hashes, vectorizador, API v2, exportaciones, j
   cual (solo se codifica lo que no puede ir en una URL: espacios, no ASCII…; los ``%XX`` se respetan), después
   la clave S3 codificada entera (``#``, ``?``, ``%``, ``+``… literales de la clave).
 * :func:`encode_image_url` — esa segunda forma: cada carácter de la clave S3, salvo ``/``, codificado.
+* :func:`image_url_key` / :func:`same_image_url` — ¿dos valores de ``product_images.url`` son la misma foto? Se
+  compara la clave (ruta sin esquema ni dominio, decodificada), no el texto: el relleno, una ruta relativa y el
+  CloudFront con la misma clave son la misma foto (H-570, D-550). La usan el loader, el vectorizador y
+  ``mark_stale_embeddings`` para decidir si el embedding de una imagen es de la foto de hoy.
 
 Motivo (H-216): el loader público guardaba la galería con el dominio de relleno ``https://cdn.example.com/`` en vez
 de ``IMAGE_CDN_BASE``; las filas quedan así hasta que el dueño decida corregirlas en la BD, y leerlas por aquí las
@@ -134,6 +138,31 @@ def encode_image_url(url: str | None, cdn_base: str | None = None) -> str | None
     base = _base_for(cdn_base)
     rebased = _rebase(url, base)
     return None if rebased is None else _encode(rebased, base)
+
+
+_HOST_RE = re.compile(r"^(?:[a-z][a-z0-9+.\-]*:)?//[^/]*", re.IGNORECASE)
+
+
+def image_url_key(url: str | None) -> str | None:
+    """Clave de la foto de una URL guardada: la ruta sin esquema ni dominio, sin ``/`` inicial y decodificada.
+
+    ``https://cdn.example.com/colombia/products/1/a b.jpg``, ``colombia/products/1/a%20b.jpg`` y
+    ``https://d39ru7awumhhs2.cloudfront.net/colombia/products/1/a b.jpg`` dan la misma clave: cambiar la base (D-184)
+    o la codificación no cambia la foto. ``None`` si la URL está vacía.
+    """
+    if not url or not isinstance(url, str):
+        return None
+    s = url.strip()
+    if not s:
+        return None
+    s = _HOST_RE.sub("", s, count=1)
+    return urllib.parse.unquote(s.lstrip("/")) or None
+
+
+def same_image_url(a: str | None, b: str | None) -> bool:
+    """``True`` si las dos URLs guardadas apuntan a la misma foto (misma :func:`image_url_key`, no vacía)."""
+    ka = image_url_key(a)
+    return ka is not None and ka == image_url_key(b)
 
 
 def image_url_candidates(url: str | None, cdn_base: str | None = None) -> list[str]:

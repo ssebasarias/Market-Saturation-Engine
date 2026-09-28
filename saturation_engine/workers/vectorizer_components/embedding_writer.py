@@ -65,10 +65,13 @@ def _pgvector_literal(arr: np.ndarray) -> str:
 class EmbeddingWriter:
     """Escribe vectores a la BD. Conecta on-demand y reusa la conexión."""
 
-    def __init__(self, conn_params: dict, model_version: str) -> None:
+    def __init__(self, conn_params: dict, model_version: str, freshness: bool = False) -> None:
         self._conn_params = conn_params
         self._conn: psycopg2.extensions.connection | None = None
         self._model_version = model_version
+        # H-566 / D-550: con la migración 0029 aplicada se guarda la URL vectorizada (source_url) y se limpia la marca
+        # stale_since. Sin ella (BD vieja), el upsert de siempre.
+        self._freshness = freshness
         self.image_rows_upserted = 0
         self.product_centroids_upserted = 0
         self.text_rows_upserted = 0
@@ -89,33 +92,52 @@ class EmbeddingWriter:
     ) -> int:
         """Upsert filas en image_embeddings.
 
-        rows: iterable de (image_id, product_id, vector).
+        rows: iterable de (image_id, product_id, vector) o (image_id, product_id, vector, source_url), donde
+        ``source_url`` es la ``product_images.url`` leída al empezar el ciclo (la foto que se descargó).
         Returns: número de rows escritas.
+
+        Con ``freshness`` (migración 0029): guarda ``source_url`` y deja ``stale_since`` en NULL, salvo que la URL de
+        la fila ya no sea la leída (el loader la cambió durante el ciclo): entonces la marca queda puesta y la imagen
+        vuelve a la cola (la comparación exacta de claves la repite ``scan_source_url_changes``).
         """
         rows = list(rows)
         if not rows:
             return 0
         now = datetime.now(timezone.utc)
-        sql = """
-            INSERT INTO image_embeddings (image_id, product_id, embedding_visual, processed_at, model_version)
-            VALUES (%s, %s, %s::vector, %s, %s)
-            ON CONFLICT (image_id) DO UPDATE SET
-                embedding_visual = EXCLUDED.embedding_visual,
-                processed_at = EXCLUDED.processed_at,
-                model_version = EXCLUDED.model_version
-        """
+        if self._freshness:
+            sql = """
+                INSERT INTO image_embeddings
+                    (image_id, product_id, embedding_visual, processed_at, model_version, source_url, stale_since)
+                VALUES (%s, %s, %s::vector, %s, %s, %s,
+                        CASE WHEN %s::text <> (SELECT url FROM product_images WHERE id = %s)
+                             THEN %s::timestamptz END)
+                ON CONFLICT (image_id) DO UPDATE SET
+                    embedding_visual = EXCLUDED.embedding_visual,
+                    processed_at = EXCLUDED.processed_at,
+                    model_version = EXCLUDED.model_version,
+                    source_url = EXCLUDED.source_url,
+                    stale_since = EXCLUDED.stale_since
+            """
+        else:
+            sql = """
+                INSERT INTO image_embeddings (image_id, product_id, embedding_visual, processed_at, model_version)
+                VALUES (%s, %s, %s::vector, %s, %s)
+                ON CONFLICT (image_id) DO UPDATE SET
+                    embedding_visual = EXCLUDED.embedding_visual,
+                    processed_at = EXCLUDED.processed_at,
+                    model_version = EXCLUDED.model_version
+            """
         conn = self._get_conn()
         written = 0
         try:
             with conn.cursor() as cur:
-                for image_id, product_id, vector in rows:
-                    cur.execute(sql, (
-                        image_id,
-                        product_id,
-                        _pgvector_literal(vector),
-                        now,
-                        self._model_version,
-                    ))
+                for row in rows:
+                    image_id, product_id, vector = row[:3]
+                    params = [image_id, product_id, _pgvector_literal(vector), now, self._model_version]
+                    if self._freshness:
+                        source_url = row[3] if len(row) > 3 else None
+                        params += [source_url, source_url, image_id, now]
+                    cur.execute(sql, params)
                     written += 1
             conn.commit()
             self.image_rows_upserted += written
