@@ -1,4 +1,7 @@
-"""Fotos marcador por frecuencia (``bands-v4``, propuesta D-382 del agente-bandas-2).
+"""Fotos marcador por frecuencia (análisis del agente-bandas-2 para ``bands-v4``; **no** forma parte de ``BANDS_V4``).
+
+Estado (agente-bandas-3, D-382): herramienta de análisis. La revisión a ojo dio 8 de 15 marcadores verdaderos entre los
+pHash más frecuentes y 1 de 14 en la cola (H-401): no se usa en las bandas hasta medirla con etiquetas.
 
 Un proveedor que no quiere mostrar su producto sube a Dropi la misma imagen para muchos listados distintos: el banner
 «PRODUCTO PRIVADO» de Life & Natura o de Explora Tu Vida, un sello «PRIVADO», un lienzo en blanco. La detección de
