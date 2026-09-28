@@ -2658,3 +2658,30 @@ Tamaño máximo de clúster según el método (T12):
 - Ranking persistido `ranking-v3` + regla `exclude_non_product_photo` (umbral 4): caen los rangos 1 (1898059), 8 (639522), 28 (2203793), 41 (594600), 244 (750783, «Imagen para Logo»), 674 (1736332, logo) y 758 (1959369, «Captura.PNG»).
 - Con `ranking-v4` (D-474) los entregables cambian: la cifra con `ranking-v4f` queda sin medir hasta que la fase B de `cv2.8` pueda repuntuar (memoria).
 - Evidencia: [§6](../evidencia/2026-09-28-foto-valida.md), `foto-valida/caen-cv2.8.csv`, `foto-valida/informe-cv2.8.md`.
+
+<!-- agente-reembed: H-570 … H-574 (H-566, D-548). Evidencia: docs/evidencia/2026-09-28-reembed.md -->
+
+## H-570 · 2026-09-28 · [Fotos] Causa de H-566 confirmada: el loader reescribe la URL por posición y el vectorizador solo toma productos sin centroide; el daño está en los productos importados de DropTools que el scraper profundo volvió a cargar
+- `loader.py`: *upsert* de `product_images` por `(product_id, position)` que reescribe `url`; `vectorizer.py` `_PENDING_SQL`: solo productos sin `product_embeddings`. Un embedding por `image_id` nunca se rehacía.
+- Los productos importados de DropTools (mayo–junio, 63,700 filas, H-036) traen galerías completas; el scraper profundo emite solo la foto principal, que el loader escribe en la posición 0. Si en junio la principal no era la primera, la posición 0 cambia de foto y la principal queda repetida en su posición antigua (señal `dup`, H-365).
+- Reconstrucción con los JSONL archivados por el loader (desde 2026-09-25 12:38 UTC; 0 saltos por saturación y 0 fallos de galería en 548 archivos del log): la última URL del historial coincide con la de hoy en todas las filas. En la era del scraper profundo solo 91 filas cambiaron de URL después de vectorizarse.
+- Evidencia: [§1–2](../evidencia/2026-09-28-reembed.md), `reembed/alcance-senales.sql`, `reembed/alcance.json`.
+
+## H-571 · 2026-09-28 · [Fotos] ≈ 7,300 de 246,509 embeddings de imagen (3.0 %) son de una foto que la fila ya no tiene; 96–97 % de los 7,091 marcados lo están
+- Muestra estratificada de 196 imágenes con la foto de hoy re-vectorizada en CPU: `stale:history` 29/30 otra foto, `stale:changed_after` 9/11, `unknown:before_history|dup` 29/30, `…|nodup` 3/40; controles y filas sin cargas posteriores 0/85.
+- Extrapolado: 6,769 (5,835–6,961) en `dup`, 478 (165–1,267) en `nodup`, 86 en `stale:*`; total ≈ 7,333 (IC alto 13,468 por los estratos con 0/20). Los 7,091 marcados contienen ≈ 6,855 desactualizados (precisión ≈ 97 %, recobrado ≈ 93 %).
+- Evidencia: [§3–4](../evidencia/2026-09-28-reembed.md), `reembed/muestra-coseno.csv`, `reembed/tabla-extrapolacion.md`.
+
+## H-572 · 2026-09-28 · [Ganadores] En `cv2.8` (`ranking-v4f`), 1,077 de 38,047 entregables tienen algún producto con el embedding de la foto principal desactualizado; 11 en el top-100 (puesto 2 incluido) y 39 en el top-1000
+- Su centroide, el `visual_max_img` de sus pares y su fila de `photo_content` (regla `sin_foto`) se calcularon con la foto vieja. `cv2.8` no cambia; el arreglo llega con la re-vectorización, `mark_photo_content` y el siguiente build de pares.
+- Evidencia: [§5](../evidencia/2026-09-28-reembed.md), `reembed/entregables-cv2.8.txt` (13:10).
+
+## H-573 · 2026-09-28 · [Fotos] Misma foto ≥ 0.995, otra foto ≤ 0.967 (SigLIP bf16 en CPU frente a fp16 en GPU); el umbral < 0.9 de H-566 cuenta solo dos tercios; el chequeo en CPU cabe en 1.44 GB solo con el `py` global
+- 85 imágenes con la URL vectorizada: coseno 0.9953–0.9999; 70 con otra foto: ≤ 0.9674 (mediana 0.81–0.87: suele ser otra foto del mismo producto). 19 de 30 `dup` desactualizados quedan por debajo de 0.9.
+- Torre de visión en bf16 leída tensor a tensor: 1.44 GB comprometidos con el `py` global (`torch` solo CPU); con el `.venv` (CUDA) 2.1 GB por las DLL de CUDA, y `safe_open` del safetensors de 3.3 GB falla con os error 1455 (memoria comprometida insuficiente).
+- Evidencia: [§3](../evidencia/2026-09-28-reembed.md), `scripts/analysis/reembed_sample_check.py`.
+
+## H-574 · 2026-09-28 · [Fotos] Las filas «huérfanas» tienen el embedding de su URL (0 de 20 difieren) y los productos importados sin recarga tampoco (0 de 20): no son parte de H-566
+- `unknown:no_history|pos>0` (26,144 embeddings de 14,016 productos) y `|pos0` (5,818): ninguna carga las tocó desde el 25-sep y su foto de hoy es la vectorizada. Si esas fotos siguen en la galería de Dropi no se sabe: el scraper profundo solo ve la principal (H-380, D-350 (3)).
+- `…|nodup` (6,378) queda sin marcar por defecto: 8 % desactualizados.
+- Evidencia: [§3–4](../evidencia/2026-09-28-reembed.md).

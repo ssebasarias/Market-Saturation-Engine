@@ -41,3 +41,13 @@ cola `verif` con `--verif-max-per-identity 2 --verif-min-title 0.65 --verif-min-
 1. Login de Dropi en el navegador del MCP (el clasificador denegó buscar credenciales, 22:34).
 2. Parar `runserver :8011` / `vite :5184` del agente-ui-filtros si molestan.
 3. Los de antes: `UPDATE product_images` (D-184), DELETE de huérfanas (D-350), compactar `docker_data.vhdx`, orden estable del scraper.
+
+## 7. Tras fusionar `fix/reembed` (agente-reembed, 28 sep; H-570…H-574, D-550…D-554)
+- Ya hecho en `mse_dev`: migración `0029_image_embedding_freshness` (13:06) y marcado de 7,091 embeddings de imagen de
+  fotos que la fila ya no tiene (13:07, `stale_since`; nada borrado). **Nada pendiente del dueño.**
+- Orquestador: (1) `makemigrations --merge` si `feat/concepto` (`0028_winner_concept_competition`) está en `desarrollo`;
+  (2) **reiniciar el loader** (marca solo las fotos que cambie la segunda pasada) y **el vectorizador** (el vigilante lo
+  relanza cada 600 ciclos desde el checkout principal; al arrancar dice «cola de imágenes marcadas activa»); (3) GPU:
+  la cola son ≈ 0.4–0.7 h (`VECTORIZER_STALE_SHARE=1` la vacía primero); (4) al vaciarse, `py manage.py
+  mark_photo_content`; (5) mientras el loader corra con el código viejo, `py manage.py mark_stale_embeddings --apply`
+  tras cada tanda del scraper (idempotente, ≈ 30 s). Evidencia: `docs/evidencia/2026-09-28-reembed.md`.

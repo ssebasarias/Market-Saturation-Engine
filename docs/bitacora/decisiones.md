@@ -2442,3 +2442,30 @@ Formato: **ID · Fecha · Título** → Contexto / Opciones / Decisión / Eviden
 - **Contexto:** H-566 (55 % de los pares con la misma URL de hoy tienen embeddings distintos).
 - **Decisión propuesta:** que el loader marque el embedding de una imagen como obsoleto cuando cambia `product_images.url` (o que el vectorizador compare la URL vectorizada) y que se re-vectoricen esas imágenes; después, `mark_photo_content` las re-clasifica solo (mira `processed_at`). Toca el loader y el vectorizador: para el agente del vectorizador o el orquestador, no hecho aquí.
 - **Estado:** propuesta. Actor: agente-foto.
+
+<!-- agente-reembed: D-550 … D-554 (propuestas; H-566, H-570…H-574, D-548). Evidencia: docs/evidencia/2026-09-28-reembed.md -->
+
+## D-550 · 2026-09-28 · (propuesta) Cada embedding de imagen guarda la URL que se vectorizó; «misma foto» = misma clave de URL; migración `0029_image_embedding_freshness`
+- **Contexto:** H-566, H-570 (no había huella de qué foto describía un embedding), D-548.
+- **Decisión propuesta:** fusionar `fix/reembed` (`a0a1b94`): `image_embeddings.source_url` y `stale_since` (NULL, índice parcial), ya aplicada en `mse_dev` (13:06). Una sola regla en `services/image_urls.image_url_key` / `same_image_url` (sin dominio ni codificación: el relleno de D-184 y el CloudFront con la misma clave son la misma foto). Al fusionar con `feat/concepto` (`0028_winner_concept_competition`, también aplicada en `mse_dev`): `py manage.py makemigrations --merge` (sin operaciones).
+- **Estado:** propuesta, implementada. Actor: agente-reembed.
+
+## D-551 · 2026-09-28 · (propuesta) El loader marca los embeddings de las filas que cambian de foto y el vectorizador re-vectoriza las marcadas con parte de cada ciclo
+- **Contexto:** H-570 (origen en el *upsert* del loader; el vectorizador solo tomaba productos sin centroide).
+- **Decisión propuesta:** loader: antes del *upsert* de la galería, `stale_since` en los embeddings cuya URL cambia de clave (en un *savepoint*). Vectorizador: guarda `source_url`, reserva `VECTORIZER_STALE_SHARE` (0.25) del ciclo para productos con imágenes marcadas (todo el ciclo si no hay nuevos), re-vectoriza las marcadas con las elegidas, recalcula el centroide con las elegidas, limpia la marca y escanea `source_url` al arrancar y cada `VECTORIZER_STALE_SCAN_EVERY` (100) ciclos. Sin 0029 ambos funcionan como antes. **Tras fusionar hay que reiniciar el loader y el vectorizador** (el vigilante relanza este último cada 600 ciclos desde el checkout principal).
+- **Estado:** propuesta, implementada. Actor: agente-reembed.
+
+## D-552 · 2026-09-28 · (propuesta) Arreglo de datos: `mark_stale_embeddings` con los estratos medidos (`stale:*` y `unknown:before_history|dup`); `|nodup` opcional
+- **Contexto:** H-571 (97 % de `dup` y `stale:history` desactualizados, 8 % de `nodup`, 0 % en el resto), H-574.
+- **Decisión propuesta:** marcado aplicado en `mse_dev` a las 13:07: 7,091 imágenes de 7,088 productos (`reembed/marcadas.csv`), sin borrar nada. Repetir `py manage.py mark_stale_embeddings --apply` (desde el checkout principal; idempotente, ≈ 30 s) tras cada tanda del scraper hasta que el loader corra con el código nuevo. Añadir `--mark "unknown:before_history|nodup"` (≈ 6,400 productos, ≈ 0.4–0.6 h más de GPU para ≈ 480 fotos) solo si sobra GPU.
+- **Estado:** propuesta; marcado por defecto aplicado. Actor: agente-reembed.
+
+## D-553 · 2026-09-28 · (propuesta) Re-vectorización de la cola: la hace el vectorizador nuevo (≈ 0.4–0.7 h de GPU); después `mark_photo_content` y el siguiente build de pares
+- **Contexto:** H-571, H-572 (1,077 entregables de `cv2.8`, 11 del top-100).
+- **Decisión propuesta:** el orquestador programa la GPU: con la rama fusionada y el vectorizador reiniciado, 7,088 productos / 20,550 descargas ≈ 0.39–0.47 h a 15,000–18,000 productos/h o 0.67 h a 30,500 imágenes/h; `VECTORIZER_STALE_SHARE=1` vacía la cola antes de los nuevos. Al vaciarse: `py manage.py mark_photo_content` (re-clasifica solo lo re-vectorizado) y los pares del siguiente build (`rv…`, `cv2.9`) leen los embeddings nuevos. `cv2.8` no se reconstruye por esto.
+- **Estado:** propuesta. Actor: agente-reembed.
+
+## D-554 · 2026-09-28 · (propuesta) Pendiente del mismo origen: invalidar también `image_hashes` en el loader; los lectores no filtran las filas marcadas
+- **Contexto:** H-365/H-380 y D-350 (2) (mismo *upsert*, hashes), H-570.
+- **Decisión propuesta:** que el loader, en la misma lectura previa al *upsert* que ya hace para marcar embeddings, invalide el `image_hashes` de esas filas (o que `compute_image_hashes` compare una URL guardada), en otra rama con su test. No filtrar `stale_since` en los lectores (recuperación, `photo_content`, pares): la cola dura < 1 h y filtrar cambiaría los candidatos a mitad de un build.
+- **Estado:** propuesta. Actor: agente-reembed.

@@ -1,0 +1,69 @@
+{
+  "mode": "apply",
+  "freshness_columns": true,
+  "history": {
+    "dir": "C:\\Users\\guerr\\Documents\\market-saturation-engine\\raw_data\\processed",
+    "files": 554,
+    "records": 463184,
+    "start_utc": "2026-09-25T12:38:05+00:00"
+  },
+  "embeddings_unmarked": 246415,
+  "already_marked": 0,
+  "by_stratum": {
+    "fresh:history": {
+      "images": 200818,
+      "products": 200767
+    },
+    "stale:history": {
+      "images": 80,
+      "products": 80
+    },
+    "stale:changed_after": {
+      "images": 11,
+      "products": 11
+    },
+    "fresh:no_writes": {
+      "images": 164,
+      "products": 86
+    },
+    "unknown:before_history|dup": {
+      "images": 7000,
+      "products": 7000
+    },
+    "unknown:before_history|nodup": {
+      "images": 6374,
+      "products": 6367
+    },
+    "unknown:no_history|pos0": {
+      "images": 5824,
+      "products": 5824
+    },
+    "unknown:no_history|pos>0": {
+      "images": 26144,
+      "products": 14016
+    }
+  },
+  "mark_strata": [
+    "stale:source_url",
+    "stale:history",
+    "stale:ambiguous",
+    "stale:changed_after",
+    "unknown:before_history|dup"
+  ],
+  "limit_products": null,
+  "to_mark": {
+    "images": 7091,
+    "products": 7088,
+    "images_to_download": 20550,
+    "position0": 7088
+  },
+  "estimate_hours": {
+    "by_products": [
+      0.39,
+      0.47
+    ],
+    "by_images_busy_cycles": 0.67
+  },
+  "written": 7091,
+  "seconds": 29.2
+}

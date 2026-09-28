@@ -228,12 +228,20 @@ class ImageEmbedding(models.Model):
     embedding_visual = VectorField(dimensions=EMBED_DIM, null=True, blank=True)
     processed_at = models.DateTimeField(null=True, blank=True)
     model_version = models.CharField(max_length=50, default='siglip-so400m-v1')
+    # H-566 / D-550: la foto vectorizada. ``source_url`` = ``product_images.url`` leída al vectorizar (NULL: anterior
+    # a la migración 0029). ``stale_since`` = la fila cambió de foto después (lo marcan el loader, el vectorizador o
+    # ``mark_stale_embeddings``); el vectorizador vuelve a vectorizarla y limpia la marca. Nunca se borra el embedding.
+    source_url = models.TextField(null=True, blank=True)
+    stale_since = models.DateTimeField(null=True, blank=True)
 
     class Meta:
         db_table = 'image_embeddings'
         indexes = [
             models.Index(fields=['product'], name='img_emb_product_idx'),
             models.Index(fields=['model_version'], name='img_emb_model_version_idx'),
+            # Cola del vectorizador: pocas filas marcadas entre cientos de miles.
+            models.Index(fields=['product'], name='img_emb_stale_idx',
+                         condition=models.Q(stale_since__isnull=False)),
         ]
 
 

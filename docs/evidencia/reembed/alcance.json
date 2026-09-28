@@ -1,0 +1,97 @@
+{
+  "history": {
+    "files": 555,
+    "records": 463956,
+    "rows": 217167,
+    "start_utc": "2026-09-25T12:38:05+00:00",
+    "changes_per_row": {
+      "0": 32126,
+      "1": 214273,
+      "2": 110
+    }
+  },
+  "embeddings": 246509,
+  "freshness_columns": true,
+  "by_verdict": {
+    "fresh:history": {
+      "images": 200912,
+      "products": 200861,
+      "position0": 200848
+    },
+    "stale:history": {
+      "images": 80,
+      "products": 80,
+      "position0": 80
+    },
+    "stale:changed_after": {
+      "images": 11,
+      "products": 11,
+      "position0": 11
+    },
+    "fresh:no_writes": {
+      "images": 164,
+      "products": 86,
+      "position0": 16
+    },
+    "unknown:before_history": {
+      "images": 13380,
+      "products": 13371,
+      "position0": 13367
+    },
+    "unknown:no_history": {
+      "images": 31962,
+      "products": 15360,
+      "position0": 5818
+    }
+  },
+  "by_stratum": {
+    "fresh:history": 200912,
+    "fresh:no_writes": 164,
+    "stale:changed_after": 11,
+    "stale:history": 80,
+    "unknown:before_history|dup": 7002,
+    "unknown:before_history|nodup": 6378,
+    "unknown:no_history|pos0": 5818,
+    "unknown:no_history|pos>0": 26144
+  },
+  "by_epoch": {
+    "antes|stale": 11,
+    "antes|unknown": 45275,
+    "despues|fresh": 201076,
+    "despues|stale": 80,
+    "despues|unknown": 67
+  },
+  "products": {
+    "stale": 91,
+    "unknown": 19382,
+    "unknown_before_history_dup": 7002
+  },
+  "build": "cv2.8",
+  "deliverables": {
+    "deliverables": 38047,
+    "member_products": 42499,
+    "stale": {
+      "deliverables": 24,
+      "top100": 0,
+      "top1000": 1,
+      "member_products": 26
+    },
+    "unknown": {
+      "deliverables": 3074,
+      "top100": 20,
+      "top1000": 99,
+      "member_products": 3137
+    },
+    "unknown_before_history_dup": {
+      "deliverables": 1056,
+      "top100": 11,
+      "top1000": 38,
+      "member_products": 1076
+    }
+  },
+  "window_s": {
+    "read_before": 300.0,
+    "commit_after": 60.0
+  },
+  "seconds": 42.9
+}

@@ -47,6 +47,10 @@ class DownloadResult:
     product_id: int
     image: Image.Image | None  # None si falló o fue filtrado
     reason: str | None = None  # razón si fue None (timeout, 404, too_small, etc.)
+    # H-566: la product_images.url pedida (se guarda como image_embeddings.source_url) y si la imagen entra en el
+    # centroide (las elegidas por image_selector; una imagen marcada que no lo está solo se re-vectoriza).
+    source_url: str | None = None
+    for_centroid: bool = True
 
 
 class ImageDownloader:
@@ -104,8 +108,12 @@ class ImageDownloader:
 
         items: lista de (image_id, product_id, url).
         """
+        items = list(items)
         tasks = [self._download_one(img_id, prod_id, url) for img_id, prod_id, url in items]
-        return await asyncio.gather(*tasks)
+        results = await asyncio.gather(*tasks)
+        for (_, _, url), res in zip(items, results):
+            res.source_url = url
+        return results
 
     async def _download_one(self, image_id: int, product_id: int, url: str) -> DownloadResult:
         self.downloads_total += 1

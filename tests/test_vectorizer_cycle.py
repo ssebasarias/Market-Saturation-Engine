@@ -274,7 +274,7 @@ def test_handle_exits_after_max_cycles_without_a_real_model(monkeypatch):
     eg.EmbeddingGenerator = lambda l: FakeGenerator()
     monkeypatch.setitem(sys.modules, ml.__name__, ml)
     monkeypatch.setitem(sys.modules, eg.__name__, eg)
-    monkeypatch.setattr(vec, "EmbeddingWriter", lambda params, model_version: FakeWriter())
+    monkeypatch.setattr(vec, "EmbeddingWriter", lambda params, model_version, **kw: FakeWriter())
     monkeypatch.setattr(vec.psycopg2, "connect", lambda **k: _FakeConn())
     monkeypatch.setattr(vec, "_fetch_pending_products", lambda *a, **k: [])
     monkeypatch.setattr(vec, "IDLE_SLEEP", 0)

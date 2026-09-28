@@ -10,7 +10,7 @@ import sys
 import time
 import gzip
 import shutil
-from datetime import datetime
+from datetime import datetime, timezone
 from collections import defaultdict
 import traceback
 
@@ -154,6 +154,31 @@ def _gallery_image_rows(pid, gallery, now, cdn_base: str | None = None) -> list[
             "created_at": now,
         })
     return rows
+
+def _mark_changed_image_embeddings(session, rows: list[dict], now) -> int:
+    """Marca ``image_embeddings.stale_since`` de las filas de la galería cuya URL va a cambiar de foto (H-566, D-551).
+
+    El *upsert* por ``(product_id, position)`` reescribe ``url`` y el embedding de esa fila (por ``image_id``) seguía
+    siendo el de la foto anterior. Misma regla que el vectorizador (``image_urls.same_image_url``: otra base del CDN u
+    otra codificación no es otra foto). Va en un *savepoint*: si falla (p. ej. BD sin la migración 0029) se avisa y la
+    carga sigue igual que antes.
+    """
+    from saturation_engine.services.embedding_freshness import mark_gallery_url_changes
+
+    if now is None:
+        now = datetime.now(timezone.utc)
+    elif now.tzinfo is None:  # ingest_batch_validated usa datetime.utcnow() (ingenua, en UTC)
+        now = now.replace(tzinfo=timezone.utc)
+    try:
+        with session.begin_nested():
+            n = mark_gallery_url_changes(lambda sql, params: session.execute(text(sql), params), rows, now)
+    except Exception as exc:
+        logger.warning(f"      ⚠️ No pude marcar embeddings de fotos cambiadas (¿falta la migración 0029?): {exc}")
+        return 0
+    if n:
+        logger.info(f"      ↳ {n} embeddings de imagen marcados para re-vectorizar (foto cambiada, H-566)")
+    return n
+
 
 class Command(BaseCommand):
     help = 'ETL Loader Daemon con Validación de Calidad y Gestión de Archivos'
@@ -777,6 +802,8 @@ class Command(BaseCommand):
             
             # Bulk Product Images: insertar el gallery completo
             if product_images_rows and t_product_images is not None:
+                # H-566 / D-551: antes de reescribir las URLs, marca los embeddings de las filas que cambian de foto
+                _mark_changed_image_embeddings(session, product_images_rows, now)
                 logger.info(f"      ↳ Insertando {len(product_images_rows)} imágenes de gallery...")
                 try:
                     with session.begin_nested():

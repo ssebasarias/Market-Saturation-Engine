@@ -36,6 +36,17 @@ Env vars relevantes:
     VECTORIZER_PREFER_BEFORE        (ISO con zona) — primero los productos creados antes; ``--prefer-created-before``
     VECTORIZER_GC_EVERY             (default 1) — gc.collect + torch.cuda.empty_cache cada N ciclos (0 = nunca)
 
+Fotos cambiadas (H-566, H-570, D-550): el loader reescribe ``product_images.url`` por posición cuando el proveedor
+cambia su galería y antes nadie volvía a vectorizar esa imagen. Con la migración 0029 aplicada (se detecta al
+arrancar): cada embedding guarda la URL vectorizada (``source_url``); el loader, ``mark_stale_embeddings`` y el
+escaneo de este proceso (``VECTORIZER_STALE_SCAN_EVERY`` ciclos, y al arrancar) marcan ``stale_since`` cuando la
+fila ya tiene otra foto; cada ciclo reserva ``VECTORIZER_STALE_SHARE`` de los productos para esa cola (y la usa
+entera si no hay productos nuevos), re-vectoriza las imágenes marcadas junto con las elegidas por
+``image_selector``, recalcula el centroide con las elegidas y limpia la marca.
+
+    VECTORIZER_STALE_SHARE          (default 0.25) — fracción del ciclo para productos con imágenes marcadas
+    VECTORIZER_STALE_SCAN_EVERY     (default 100)  — ciclos entre escaneos de source_url (0 = solo al arrancar)
+
 Memoria (H-218): el daemon usaba un event loop nuevo por ciclo (``asyncio.run``) y los loops cerrados, con sus
 transportes SSL, quedaban como basura cíclica que el GC recogía tarde (con torch cargado hay millones de objetos
 longevos y las colecciones completas son raras). Ahora un solo loop para todo el proceso (``CycleRunner``), las
@@ -48,6 +59,7 @@ from __future__ import annotations
 import asyncio
 import gc
 import logging
+import math
 import os
 import sys
 import time
@@ -96,6 +108,17 @@ MAX_CYCLES = int(os.environ.get("VECTORIZER_MAX_CYCLES", "0") or 0)
 PREFER_BEFORE = os.environ.get("VECTORIZER_PREFER_BEFORE", "").strip()
 # Liberación de memoria cada N ciclos (gc.collect + torch.cuda.empty_cache); 0 = nunca.
 GC_EVERY = int(os.environ.get("VECTORIZER_GC_EVERY", "1") or 0)
+# Fotos cambiadas (H-566, D-550): parte del ciclo para la cola de imágenes marcadas y ciclos entre escaneos.
+STALE_SHARE = float(os.environ.get("VECTORIZER_STALE_SHARE", "0.25") or 0)
+STALE_SCAN_EVERY = int(os.environ.get("VECTORIZER_STALE_SCAN_EVERY", "100") or 0)
+
+
+def stale_quota(limit: int, share: float | None = None) -> int:
+    """Productos del ciclo reservados para la cola de marcadas: ``ceil(limit·share)``, al menos 1 si share > 0."""
+    share = STALE_SHARE if share is None else share
+    if limit <= 0 or share <= 0:
+        return 0
+    return min(limit, max(1, math.ceil(limit * share)))
 
 
 def _get_db_params() -> dict:
@@ -138,8 +161,23 @@ _PENDING_SQL = """
 """
 
 
+# H-566 / D-550: productos con alguna imagen marcada (su fila cambió de foto después de vectorizarla). El índice
+# parcial img_emb_stale_idx hace barata la búsqueda aunque haya pocas filas marcadas.
+_STALE_SQL = """
+    SELECT p.product_id
+    FROM products p
+    WHERE p.is_active = TRUE
+      AND NOT (p.product_id = ANY(%s))
+      AND EXISTS (SELECT 1 FROM image_embeddings ie
+                  WHERE ie.product_id = p.product_id AND ie.stale_since IS NOT NULL)
+    ORDER BY p.product_id
+    LIMIT %s
+    FOR UPDATE OF p SKIP LOCKED;
+"""
+
+
 def _fetch_pending_products(conn, model_version: str, limit: int, skip_ids=None,
-                            prefer_before: datetime | None = None) -> list[dict]:
+                            prefer_before: datetime | None = None, stale_quota: int = 0) -> list[dict]:
     """SELECT productos cuyas imágenes seleccionadas NO están vectorizadas con
     el model_version actual.
 
@@ -151,6 +189,10 @@ def _fetch_pending_products(conn, model_version: str, limit: int, skip_ids=None,
     ``product_id`` (el de Dropi) y la espera del corte de ``cv2.5`` duró 4.5 h. Dos consultas con
     ``ORDER BY product_id LIMIT`` (≈ 16 ms cada una con 16,833 pendientes, frente a ≈ 100 ms de un
     ``ORDER BY (created_at < T) DESC``; ``docs/evidencia/2026-09-26-ingenieria-refresco-2.md``).
+
+    Con ``stale_quota`` > 0 (migración 0029 aplicada; H-566, D-550) también trae productos con imágenes marcadas
+    (``stale_since``): primero hasta ``stale_quota`` de ellos, luego los nuevos, y si sobra sitio más marcados. Cada
+    imagen lleva ``stale`` (bool). Sin cuota, la selección y las columnas son las de siempre.
     """
     # Criterio: usamos product_embeddings (centroide) como single source-of-truth.
     # Si el producto tiene una fila con model_version actual → ya está vectorizado.
@@ -159,33 +201,49 @@ def _fetch_pending_products(conn, model_version: str, limit: int, skip_ids=None,
     # sin embeddings y la query las trae de nuevo.
     skip_list = list(skip_ids) if skip_ids else []
     product_ids: list[int] = []
+    stale_quota = max(0, min(int(stale_quota or 0), limit))
     with conn.cursor() as cur:
-        if prefer_before is not None:
-            cur.execute(_PENDING_SQL.format(extra="AND p.created_at < %s"),
-                        (model_version, skip_list, prefer_before, limit))
+        if stale_quota:
+            cur.execute(_STALE_SQL, (skip_list, stale_quota))
             product_ids = [r[0] for r in cur.fetchall()]
+        if prefer_before is not None and len(product_ids) < limit:
+            cur.execute(_PENDING_SQL.format(extra="AND p.created_at < %s"),
+                        (model_version, skip_list + product_ids, prefer_before, limit - len(product_ids)))
+            product_ids += [r[0] for r in cur.fetchall()]
         if len(product_ids) < limit:
             # los ya elegidos están bloqueados por esta misma transacción: SKIP LOCKED no los salta
             cur.execute(_PENDING_SQL.format(extra=""),
                         (model_version, skip_list + product_ids, limit - len(product_ids)))
             product_ids += [r[0] for r in cur.fetchall()]
+        if stale_quota and len(product_ids) < limit:
+            cur.execute(_STALE_SQL, (skip_list + product_ids, limit - len(product_ids)))
+            product_ids += [r[0] for r in cur.fetchall()]
     if not product_ids:
         return []
 
-    # Trae las imágenes de esos productos.
-    sql_images = """
-        SELECT pi.id, pi.product_id, pi.url, pi.position
-        FROM product_images pi
-        WHERE pi.product_id = ANY(%s)
-        ORDER BY pi.product_id, pi.position
-    """
+    # Trae las imágenes de esos productos (y, con la cola de marcadas, si su embedding está marcado).
+    if stale_quota:
+        sql_images = """
+            SELECT pi.id, pi.product_id, pi.url, pi.position, (ie.stale_since IS NOT NULL) AS stale
+            FROM product_images pi
+            LEFT JOIN image_embeddings ie ON ie.image_id = pi.id
+            WHERE pi.product_id = ANY(%s)
+            ORDER BY pi.product_id, pi.position
+        """
+    else:
+        sql_images = """
+            SELECT pi.id, pi.product_id, pi.url, pi.position, FALSE AS stale
+            FROM product_images pi
+            WHERE pi.product_id = ANY(%s)
+            ORDER BY pi.product_id, pi.position
+        """
     with conn.cursor() as cur:
         cur.execute(sql_images, (product_ids,))
         rows = cur.fetchall()
 
     products: dict[int, list[dict]] = {}
     for row in rows:
-        img = {"id": row[0], "product_id": row[1], "url": row[2], "position": row[3]}
+        img = {"id": row[0], "product_id": row[1], "url": row[2], "position": row[3], "stale": bool(row[4])}
         products.setdefault(row[1], []).append(img)
 
     # Conservar el orden de product_ids (que era el SELECT FOR UPDATE).
@@ -203,16 +261,21 @@ async def _download_all_products(
     """
     # Construir TODA la lista de imágenes a bajar en una sola call.
     all_items: list[tuple[int, int, str]] = []
+    for_centroid: list[bool] = []  # paralelo a all_items
     product_image_map: dict[int, list[int]] = {}  # product_id -> indices en all_items
     for prod in products:
         selected = select_images_for_product(prod["images"])
-        if not selected:
+        selected_ids = {img["id"] for img in selected}
+        # H-566: las imágenes marcadas se re-vectorizan aunque image_selector no las elija (sin entrar al centroide)
+        extra = [img for img in prod["images"] if img.get("stale") and img["id"] not in selected_ids]
+        if not selected and not extra:
             continue
         pid = prod["product_id"]
         product_image_map[pid] = []
-        for img in selected:
+        for img in [*selected, *extra]:
             product_image_map[pid].append(len(all_items))
             all_items.append((img["id"], pid, img["url"]))
+            for_centroid.append(img["id"] in selected_ids)
 
     if not all_items:
         return []
@@ -221,6 +284,8 @@ async def _download_all_products(
     t0 = time.monotonic()
     all_results = await downloader.download_batch(all_items)
     logger.info(f"[download] terminó en {time.monotonic()-t0:.1f}s ({downloader.stats()})")
+    for res, fc in zip(all_results, for_centroid):
+        res.for_centroid = fc
 
     # Reagrupar por producto.
     grouped: list[tuple[int, list]] = []
@@ -246,6 +311,7 @@ def _vectorize_and_persist(
     grouped: list[tuple[int, list]],
     generator,
     writer: EmbeddingWriter,
+    stale_ids: dict[int, set[int]] | None = None,
 ) -> dict:
     """Fase GPU sync: vectoriza TODAS las imágenes en mega-batches y persiste.
 
@@ -305,26 +371,41 @@ def _vectorize_and_persist(
                 f"({n_images / max(elapsed_v, 1e-9):.1f} img/s)")
 
     # 3. Persistir image_embeddings + calcular centroides por producto.
-    import numpy as np
+    # El centroide usa solo las imágenes elegidas por image_selector (for_centroid); una imagen marcada que no lo
+    # está solo se re-vectoriza (H-566). ``stale_ids``: imágenes marcadas por producto; si alguna no se pudo
+    # re-vectorizar (descarga fallida), el producto no cuenta como terminado (sigue en la cola, y el guardia de
+    # fallos del bucle lo aparta tras MAX_VECTORIZE_FAILS intentos).
+    stale_ids = stale_ids or {}
+    stats["stale_images_refreshed"] = 0
+    stats["stale_unrefreshed_products"] = 0
     for product_id, indices in product_index_map.items():
-        valid_vectors = [all_vectors[i] for i in indices if all_vectors[i] is not None]
-        valid_image_ids = [flat_results[i].image_id for i in indices if all_vectors[i] is not None]
-        if not valid_vectors:
+        ok = [i for i in indices if all_vectors[i] is not None]
+        if not ok:
             stats["products_skipped"] += 1
             continue
 
         image_rows = [
-            (valid_image_ids[k], product_id, valid_vectors[k])
-            for k in range(len(valid_vectors))
+            (flat_results[i].image_id, product_id, all_vectors[i], getattr(flat_results[i], "source_url", None))
+            for i in ok
         ]
         writer.upsert_image_embeddings(image_rows)
+        written_ids = {flat_results[i].image_id for i in ok}
 
-        centroid = calculate_centroid(valid_vectors)
+        centroid_vectors = [all_vectors[i] for i in ok if getattr(flat_results[i], "for_centroid", True)]
+        if not centroid_vectors:
+            stats["products_skipped"] += 1
+            continue
+        centroid = calculate_centroid(centroid_vectors)
         if centroid is not None:
-            writer.upsert_product_centroid(product_id, centroid, len(valid_vectors))
+            writer.upsert_product_centroid(product_id, centroid, len(centroid_vectors))
 
         stats["products_processed"] += 1
-        stats["total_images_vectorized"] += len(valid_vectors)
+        stats["total_images_vectorized"] += len(ok)
+        wanted = stale_ids.get(product_id, set())
+        stats["stale_images_refreshed"] += len(wanted & written_ids)
+        if wanted - written_ids:
+            stats["stale_unrefreshed_products"] += 1
+            continue
         stats["succeeded_ids"].append(product_id)
 
     return stats
@@ -341,7 +422,8 @@ async def _run_one_cycle(
     async with ImageDownloader() as downloader:
         grouped = await _download_all_products(products, downloader)
         downloader_stats = downloader.stats()
-    result = _vectorize_and_persist(grouped, generator, writer)
+    stale_ids = {p["product_id"]: {img["id"] for img in p["images"] if img.get("stale")} for p in products}
+    result = _vectorize_and_persist(grouped, generator, writer, {k: v for k, v in stale_ids.items() if v})
     result["downloader_stats"] = downloader_stats
     return result
 
@@ -401,6 +483,44 @@ def _process_memory_mb() -> float | None:
         return round(getattr(mi, "private", mi.rss) / 1024**2, 1)
     except Exception:  # pragma: no cover
         return None
+
+
+def _freshness_available(db_params: dict) -> bool:
+    """¿Tiene la BD la migración 0029 (``source_url``/``stale_since``)? Sin ella, el vectorizador de siempre."""
+    from saturation_engine.services.embedding_freshness import has_freshness_columns
+
+    try:
+        conn = psycopg2.connect(client_encoding="UTF8", **db_params)
+        try:
+            with conn.cursor() as cur:
+                ok = has_freshness_columns(cur)
+        finally:
+            conn.close()
+    except Exception as exc:  # pragma: no cover - BD caída: el bucle fallará después con su propio error
+        logger.warning(f"[fotos cambiadas] no pude comprobar la migración 0029: {exc}")
+        return False
+    if ok:
+        logger.info(f"Fotos cambiadas (H-566): cola de imágenes marcadas activa (cuota {STALE_SHARE:.0%} del ciclo, "
+                    f"escaneo de source_url cada {STALE_SCAN_EVERY or '∞'} ciclos y al arrancar)")
+    else:
+        logger.warning("Fotos cambiadas (H-566): falta la migración 0029 (image_embeddings.source_url/stale_since); "
+                       "no se re-vectorizan fotos cambiadas hasta aplicarla (py manage.py migrate saturation_engine)")
+    return ok
+
+
+def _scan_stale(conn) -> int:
+    """Marca las imágenes cuya URL de hoy ya no es la vectorizada (``source_url``); commit propio."""
+    from saturation_engine.services.embedding_freshness import scan_source_url_changes
+
+    t = time.monotonic()
+    try:
+        n = scan_source_url_changes(conn)
+    except Exception as exc:
+        conn.rollback()
+        logger.warning(f"[fotos cambiadas] escaneo de source_url falló: {exc}")
+        return 0
+    logger.info(f"[fotos cambiadas] escaneo de source_url: {n} imágenes marcadas en {time.monotonic() - t:.1f}s")
+    return n
 
 
 def _run_text_pass(db_params: dict, writer: EmbeddingWriter, limit: int) -> dict:
@@ -483,20 +603,27 @@ class Command(BaseCommand):
         from .vectorizer_components.embedding_generator import EmbeddingGenerator
         from .vectorizer_components.model_loader import load_siglip_model
 
+        freshness = _freshness_available(db_params)
         loaded = load_siglip_model()
         generator = EmbeddingGenerator(loaded)
 
-        writer = EmbeddingWriter(db_params, model_version=loaded.model_version)
+        writer = EmbeddingWriter(db_params, model_version=loaded.model_version, freshness=freshness)
         self._visual_loop(db_params, loaded.model_version, generator, writer, one_cycle=one_cycle,
                           max_products_global=max_products_global, text_per_cycle=text_per_cycle,
-                          max_cycles=max_cycles, prefer_before=prefer_before)
+                          max_cycles=max_cycles, prefer_before=prefer_before, freshness=freshness)
 
     def _visual_loop(self, db_params: dict, model_version: str, generator, writer: EmbeddingWriter, *,
                      one_cycle: bool = False, max_products_global: int | None = None,
                      text_per_cycle: int = 0, max_cycles: int = 0, prefer_before: datetime | None = None,
-                     idle_sleep: float | None = None) -> dict:
-        """Bucle del daemon (separado de ``handle`` para probarlo sin modelo ni GPU)."""
+                     idle_sleep: float | None = None, freshness: bool = False,
+                     scan_every: int | None = None) -> dict:
+        """Bucle del daemon (separado de ``handle`` para probarlo sin modelo ni GPU).
+
+        ``freshness`` (migración 0029): cola de imágenes marcadas y escaneo de ``source_url`` al arrancar y cada
+        ``scan_every`` ciclos (default ``VECTORIZER_STALE_SCAN_EVERY``; 0 = solo al arrancar).
+        """
         idle_sleep = IDLE_SLEEP if idle_sleep is None else idle_sleep
+        scan_every = STALE_SCAN_EVERY if scan_every is None else scan_every
 
         total_products = 0
         cycle = 0
@@ -529,8 +656,12 @@ class Command(BaseCommand):
                             break
                         limit = min(limit, remaining)
 
-                    pending = _fetch_pending_products(conn, model_version, limit, skip_ids,
-                                                      prefer_before=prefer_before)
+                    fetch_kw: dict = {"prefer_before": prefer_before}
+                    if freshness:
+                        if cycle == 1 or (scan_every and cycle % scan_every == 0):
+                            _scan_stale(conn)
+                        fetch_kw["stale_quota"] = stale_quota(limit)
+                    pending = _fetch_pending_products(conn, model_version, limit, skip_ids, **fetch_kw)
                     # CRÍTICO: commit/close para liberar los locks del
                     # SELECT FOR UPDATE antes de que el writer haga UPSERT.
                     # Sin esto el writer queda bloqueado esperando los locks.
@@ -581,7 +712,8 @@ class Command(BaseCommand):
                             newly_skipped += 1
                     if newly_skipped:
                         logger.info(
-                            f"🚫 {newly_skipped} productos sin imágenes válidas tras "
+                            f"🚫 {newly_skipped} productos sin imágenes válidas (o con imágenes marcadas que no "
+                            f"se pudieron descargar, H-566) tras "
                             f"{MAX_VECTORIZE_FAILS} intentos → marcados skip "
                             f"(total en memoria: {len(skip_ids)})."
                         )
@@ -595,7 +727,9 @@ class Command(BaseCommand):
                     logger.info(
                         f"✅ Cycle {cycle} OK en {elapsed:.1f}s: "
                         f"{result['products_processed']} productos, "
-                        f"{result['total_images_vectorized']} imágenes, "
+                        f"{result['total_images_vectorized']} imágenes "
+                        f"({result.get('stale_images_refreshed', 0)} marcadas re-vectorizadas, "
+                        f"{result.get('stale_unrefreshed_products', 0)} productos con marcadas sin descargar), "
                         f"{rate:.1f} img/s. "
                         f"Texto: {text_stats}. "
                         f"Downloader: {result['downloader_stats']}. "
