@@ -240,7 +240,8 @@ py scripts/cluster_scorer_report.py --before cv2.1 --after cv2.2         # tabla
 |---|---|---|
 | `bands-v2vt` | **vigente** (D-183; config D-222) | las guardas de `bands-v2` con `VISUAL_TITLE` **activa**: la opción intermedia (precisión de co-agrupación 31/35 = 88.6 %, recobrado 32.6 % sobre las etiquetas CLAUDE en la réplica de laboratorio, [builds-lab.md](evidencia/calibracion/builds-lab.md)) mientras no se recalibre la `q` de ganadores (D-216) |
 | `bands-v3` | **propuesta** (D-330, D-331; adopción recomendada en D-333) | `bands-v2vt` + `PRICE_GAP` consciente de paquetes (GRAY en vez de REJECT) + guarda de foto marcador (`PHASH`/`VISUAL_HIGH` y el scorer no aceptan a través de un banner); §10.2 |
-| `bands-v4` | **propuesta** (D-380; recomendación en D-381) | `bands-v3` + `VISUAL_TITLE` apagada (GRAY) + `PRICE_GAP` con la misma foto solo rechaza con palabra de combo o de original/réplica; §10.3 |
+| `bands-v4` | **propuesta** (D-380; no recomendada todavía, D-381) | `bands-v3` + `VISUAL_TITLE` apagada (GRAY) + `PRICE_GAP` con la misma foto solo rechaza con palabra de combo o de original/réplica; §10.3 |
+| `bands-v4pg` | **propuesta** (D-381: recomendada para `cv2.8`) | `bands-v3` + solo la parte `PRICE_GAP` de `bands-v4`; §10.3 |
 | `bands-v2` | propuesta (D-210) | guardas + `VISUAL_TITLE` apagada (con `ps2 · psb-v2`: 22/23 = 95.7 %, recobrado 23.2 %, misma fuente) |
 | `bands-v1` | anterior; **sigue siendo el defecto** del comando para reproducir los builds `cv2.1`…`cv2.3` | reglas D-041 + D-109 |
 
@@ -340,6 +341,12 @@ regla acepta ni rechaza más que en `bands-v3` (test). Evidencia: [2026-09-26-ba
 | `price_gap_same_photo_needs_text` | `True` | un `PRICE_GAP` (cociente < 0.25, `title_core` distinto) con la misma foto (visual ≥ 0.93 o pHash ≤ 2, sin foto marcador) solo es REJECT si algún título dice combo/kit/promo o lleva «+» entre dos palabras (`bands.combo_signal`), u «original»/«originales»/«1.1»/«réplica» (`bands.replica_signal`, D-370); si no, GRAY. El rescate de paquetes de `bands-v3` (`GRAY_PACK_PRICE`) va antes y una foto marcador mantiene el REJECT | `GRAY_SAME_PHOTO_PRICE` |
 | `same_photo_price_blocks_scorer` | `True` | el scorer no acepta un `GRAY_SAME_PHOTO_PRICE` (sí puede rechazarlo), como `GRAY_PACK_PRICE` | — |
 
+- **`bands-v4pg`** (`BANDS_V4PG`, D-381): solo la parte `PRICE_GAP` (claves `price_gap_same_photo_needs_text` y
+  `same_photo_price_blocks_scorer`) sobre `bands-v3`; `VISUAL_TITLE` sigue aceptando. Es la recomendada para `cv2.8`.
+- **Medido** (evidencia §C–§F): con las 2,600 etiquetas, precisión del ACCEPT de las reglas 73.5 % → 91.1 %, del REJECT
+  96.7 % → 98.8 %, recobrado 55 % → 38 %; en `cv2.7`, 222,322 aristas `VISUAL_TITLE` fuera y +11,688 clústeres; con el
+  modelo de ganadores repetido, ≈ +2,650 candidatos (mitades de clústeres de 2 identidades con q subconfiada) frente a
+  −18 con `bands-v4pg`. Por eso `VISUAL_TITLE` no se apaga todavía (D-381, D-382).
 - **Por qué sin sub-regla de `VISUAL_TITLE`:** la búsqueda de una sub-regla con precisión ≥ 90 % (1,008 conjunciones de
   visual, bge-m3, vecinos mutuos, categorías, precio y Jaccard) da 75 % en validación cruzada (200 × 2 mitades): ninguna
   llega (H-402).
