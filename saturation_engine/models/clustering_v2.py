@@ -216,6 +216,19 @@ class WinnerV2(models.Model):
     # ejemplos de otros proveedores y el conteo léxico antes del filtro de accesorios.
     concept_breakdown = models.JSONField(null=True, blank=True)
 
+    # ── competencia por marca o nombre propio ``marca-v1`` (D-524, D-560…D-564; agente-marca) ─────────────────────
+    # Nulos = no medido (``score_brand_competition``); ``brand_version`` con ``brand_phrase`` nulo = medido, sin nombre
+    # distintivo. No cambian v1, ranking, sat-v1, tipo-v1 ni concepto-v1: la API solo sube el nivel de la vista «todos».
+    # El nombre propio o de modelo del título («truly», «rainbow light», «g-shock»).
+    brand_phrase = models.CharField(max_length=64, null=True, blank=True)
+    # Identidades de proveedor (la propia incluida) con listados activos que llevan el nombre, son coherentes con el
+    # clúster (coseno bge-m3 del título ≥ τ) y llevan el uso del producto; y esos listados.
+    brand_suppliers = models.IntegerField(null=True, blank=True)
+    brand_listings = models.IntegerField(null=True, blank=True)
+    brand_version = models.CharField(max_length=16, null=True, blank=True)
+    # Conteo léxico y coherente, palabras de uso, candidatos evaluados y ejemplos de otros proveedores.
+    brand_breakdown = models.JSONField(null=True, blank=True)
+
     class Meta:
         db_table = "winners_v2"
         indexes = [
