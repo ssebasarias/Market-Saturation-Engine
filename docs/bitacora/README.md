@@ -69,7 +69,13 @@ estaban en D-012 (H-145).
 | agente-ingenieria-2 † (`ranking_report --ranking`, informe de identidades por muestra, alineación de `image_hashes`, cola `rule`, lote `b06`; rama `fix/ingenieria-2`) | H-380…H-389 | D-350…D-359 | [evidencia](../evidencia/2026-09-26-ingenieria-2.md) |
 | orquestador-mañana (26 sep: disco, VM de WSL, lote `b06`, reglas medidas, `b07`) | H-390…H-399 | D-370…D-379 | [cronología](cronologia.md) |
 | agente-bandas-2 † (`bands-v4`: `VISUAL_TITLE`, `PRICE_GAP` misma foto, marcadores por proveedor; rama `feat/bands-v4`) | H-400…H-409 | D-380…D-389 | [evidencia](../evidencia/2026-09-26-bands-v4.md) |
-| **libres** | **H-155…H-159, H-177…H-179, H-410 en adelante** | **D-090…D-099, D-135…D-139, D-166…D-169, D-390 en adelante** | — |
+| orquestador-noche-27 (27→28 sep: sin acceso a DropTools por orden del dueño, venv GPU propio, `cv2.8` con los datos cargados) | H-410…H-419 | D-390…D-399 | [cronología](cronologia.md) |
+| agente-bandas-3 (termina `bands-v4` en `feat/bands-v4`; usa lo que dejó libre el agente-bandas-2) | H-402…H-409 | D-380…D-389 | [evidencia](../evidencia/2026-09-26-bands-v4.md) |
+| agente-investigacion-3 (inventario privado en Dropi, nombres distintos de un mismo producto, criterio de «baratija») | H-420…H-429 | D-400…D-409 | `docs/research/06…` |
+| agente-refresco-cv28 (build `cv2.8` con el catálogo cargado y las reglas vigentes) | H-430…H-439 | D-410…D-419 | `docs/evidencia/2026-09-28-refresco-cv2.8.md` |
+| agente-ui-filtros (filtros por número de proveedores, puntaje y margen en `/v2/ganadores`) | H-440…H-449 | D-420…D-429 | [ui-v2.md](../ui-v2.md) |
+| agente-proveedores-2 (identidad de proveedor `sg-v2`: cuentas duplicadas por catálogo compartido, H-413) | H-450…H-459 | D-430…D-439 | [supplier-identity.md](../supplier-identity.md) |
+| **libres** | **H-155…H-159, H-177…H-179, H-460 en adelante** | **D-090…D-099, D-135…D-139, D-166…D-169, D-440 en adelante** | — |
 
 Una sesión nueva pide un rango libre al orquestador (o al dueño) y lo anota en esta tabla **antes** de escribir
 el primer ID. Si dos entradas comparten ID por error (ya pasó con H-003, ver H-146), no se renumera la antigua: se

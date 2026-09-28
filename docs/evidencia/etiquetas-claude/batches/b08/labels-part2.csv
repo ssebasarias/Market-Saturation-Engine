@@ -1,0 +1,66 @@
+pair_id,pid_a,pid_b,label,confidence,reason
+1062672-2048252,1062672,2048252,DIFFERENT,media,B foto genérica de Dropi (banner); A combo bolso + bota frente a B zapato suelto a 1/5 del precio
+427995-1062672,427995,1062672,DIFFERENT,alta,tenis Nike blanco NK002 frente a combo dama bota + bolso mostaza
+1481549-2120513,1481549,2120513,DIFFERENT,alta,combo juguete organeta + tableta dino frente a teclado Bluetooth con soporte para tablet
+1481549-2076627,1481549,2076627,DIFFERENT,alta,combo juguete organeta + tableta dino frente a combo teclado y mouse de PC
+1481549-2277090,1481549,2277090,DIFFERENT,alta,combo juguete organeta + tableta dino frente a combo teclado y mouse T15 de PC
+1481549-1851326,1481549,1851326,DIFFERENT,alta,combo juguete organeta + tableta dino frente a combo teclado y mouse de PC
+1481549-1591324,1481549,1591324,DIFFERENT,alta,combo juguete organeta + tableta dino frente a teclado alámbrico de PC teclop
+1481549-1726774,1481549,1726774,DIFFERENT,alta,combo juguete organeta + tableta dino frente a teclado alámbrico de PC teclop
+1481549-2159844,1481549,2159844,DIFFERENT,alta,combo juguete organeta + tableta dino frente a teclado alámbrico de PC teclop
+1481549-2159913,1481549,2159913,DIFFERENT,alta,combo juguete organeta + tableta dino frente a teclado alámbrico de PC teclop
+1481549-2155530,1481549,2155530,DIFFERENT,alta,combo juguete organeta + tableta dino frente a teclado Bluetooth plegable Harvic TBT-463
+1029976-1481549,1029976,1481549,DIFFERENT,alta,mini teclado inalámbrico con touchpad para Smart TV frente a combo juguete organeta + tableta dino
+1566074-2129350,1566074,2129350,DIFFERENT,alta,cartera de corcho estampada frente a tenis blancos de suela alta
+1566074-2199515,1566074,2199515,DIFFERENT,alta,cartera de corcho estampada frente a camiseta de rayas KH
+1566074-2216639,1566074,2216639,DIFFERENT,alta,cartera de corcho estampada frente a baleta marrón con velcro
+1566074-2123078,1566074,2123078,DIFFERENT,media,B fotos «PRODUCTO PRIVADO/GANADOR» pero texto inequívoco: enterizo largo frente a cartera de corcho
+629480-1566074,629480,1566074,DIFFERENT,alta,tenis Nike blancos de dama frente a cartera de corcho estampada
+1566074-2083745,1566074,2083745,DIFFERENT,alta,cartera de corcho estampada frente a bota tenis negra y fucsia
+1566074-1966445,1566074,1966445,DIFFERENT,alta,cartera de corcho estampada frente a blusa floral manga larga
+1566074-1685966,1566074,1685966,DIFFERENT,alta,cartera de corcho estampada frente a depiladora facial 4 en 1
+926299-1566074,926299,1566074,DIFFERENT,alta,tenis Nike blanco y fucsia frente a cartera de corcho estampada
+1003213-1566074,1003213,1566074,DIFFERENT,alta,tenis Nike rosados frente a cartera de corcho estampada
+779205-1566074,779205,1566074,DIFFERENT,alta,tenis Skechers negros frente a cartera de corcho estampada
+1566074-1776127,1566074,1776127,DIFFERENT,alta,cartera de corcho estampada frente a tenis Skechers camel de plataforma
+273037-1670536,273037,1670536,DIFFERENT,alta,patillera VGR V-228 dorada tallada frente a patillera BaByliss PRO FlashFX negra; otra marca y modelo
+1734627-2160403,1734627,2160403,DIFFERENT,alta,combo taladro + pulidora 68V con maletín frente a solo taladro rojo tipo Milwaukee; combo vs componente
+1213194-1771649,1213194,1771649,UNSURE,media,B solo logo del proveedor y caja de envío; ambos retablo personalizado de 3 piezas sin poder ver diseño ni medida de A
+415256-1894623,415256,1894623,DIFFERENT,alta,blusa oversize de malla transparente frente a conjunto camiseta + short estampado de hombre
+1532254-1894623,1532254,1894623,DIFFERENT,alta,conjunto buzo crop + jogger cargo de mujer frente a conjunto camiseta + short estampado de hombre
+544685-1894623,544685,1894623,DIFFERENT,alta,camiseta oversize estampado Rugrats frente a conjunto camiseta + short estampado de hombre
+1685695-1894623,1685695,1894623,DIFFERENT,alta,camiseta básica roja lisa frente a conjunto camiseta + short negro estampado
+1894623-1975390,1894623,1975390,DIFFERENT,alta,conjunto camiseta + short estampado frente a camiseta oversize negra lisa suelta
+1894623-2103917,1894623,2103917,DIFFERENT,alta,conjunto camiseta + short estampado frente a camiseta oversize verde lisa suelta
+1445139-1894623,1445139,1894623,DIFFERENT,media,ambos conjunto camiseta + short pero otro diseño: oso con tapabocas en rojo frente a pasamontañas en negro
+1896224-2135257,1896224,2135257,DIFFERENT,alta,apoyabrazos consola de carro frente a luces LED de piso para interior de carro
+603135-1896224,603135,1896224,DIFFERENT,alta,visera antirreflejo BattleVisor frente a apoyabrazos consola de carro
+1896224-1944398,1896224,1944398,DIFFERENT,alta,apoyabrazos consola de carro frente a juguete carro a control remoto Rayo McQueen
+1896224-2279548,1896224,2279548,DIFFERENT,alta,apoyabrazos consola de carro frente a luces LED de piso A16 USB
+705013-1896224,705013,1896224,DIFFERENT,alta,juguete carro acrobático 360 a control frente a apoyabrazos consola de carro
+130273-1896224,130273,1896224,DIFFERENT,alta,proyector de logo para puerta de carro frente a apoyabrazos consola de carro
+1343348-1896224,1343348,1896224,DIFFERENT,alta,juguete carro tiburón con luces y sonido frente a apoyabrazos consola de carro
+1896224-1988860,1896224,1988860,DIFFERENT,alta,apoyabrazos consola de carro frente a triángulo de emergencia LED Hurry Bolt
+1896224-1978887,1896224,1978887,DIFFERENT,alta,apoyabrazos consola de carro frente a mano LED de gestos con control para ventana
+802400-1896233,802400,1896233,DIFFERENT,alta,organizador portavasos para hueco del asiento frente a apoyabrazos consola deslizable
+1018972-1896233,1018972,1896233,DIFFERENT,alta,portavasos doble expandible para posavasos frente a apoyabrazos consola deslizable
+922327-1896233,922327,1896233,DIFFERENT,alta,sombrilla bastón azul frente a apoyabrazos consola de carro deslizable
+1823039-1896233,1823039,1896233,DIFFERENT,alta,carrito plegable de mercado con ruedas frente a apoyabrazos consola de carro
+1623564-1896233,1623564,1896233,DIFFERENT,alta,láminas antiempañante para espejo retrovisor frente a apoyabrazos consola de carro
+1184131-1896233,1184131,1896233,DIFFERENT,alta,compresor de aire 12V AC-PRO Cyclone frente a apoyabrazos consola de carro
+1821558-1896233,1821558,1896233,DIFFERENT,alta,juguete camioneta RC crawler azul frente a apoyabrazos consola de carro
+1896233-2129411,1896233,2129411,DIFFERENT,alta,apoyabrazos consola de carro frente a funda cubre carro impermeable plateada
+1896233-2160968,1896233,2160968,DIFFERENT,alta,apoyabrazos consola de carro frente a coche de bebé tipo maleta con bandeja
+1912039-2259030,1912039,2259030,DIFFERENT,media,A solo maletín DeWalt cerrado; B kit ONICA con llave y atornillador de impacto; otra marca y combo
+1730958-1912039,1730958,1912039,DIFFERENT,media,A llave de impacto neumática en maletín gris con copas; B maletín DeWalt de pistola a batería 680Nm
+1912039-2181312,1912039,2181312,DIFFERENT,media,A maletín DeWalt 680Nm; B llave de impacto roja tipo Milwaukee M18; otra marca y diseño
+1912039-2035758,1912039,2035758,DIFFERENT,alta,llave de impacto DeWalt frente a pistola remachadora de clavos manual; otra herramienta
+1912039-2259021,1912039,2259021,DIFFERENT,media,A maletín DeWalt 680Nm; B kit llave de impacto TaskStar amarilla con 2 baterías; otra marca
+1912039-2279410,1912039,2279410,DIFFERENT,media,A maletín DeWalt 680Nm; B llave de impacto turquesa tipo Makita sin maletín; otra marca y diseño
+1389561-1912039,1389561,1912039,DIFFERENT,alta,pistola de riego para manguera Truper frente a llave de impacto DeWalt
+1912039-1950836,1912039,1950836,DIFFERENT,media,A maletín DeWalt 680Nm; B kit turquesa tipo Makita con llave de impacto y brocas; otra marca y combo
+1912039-2137709,1912039,2137709,DIFFERENT,alta,llave de impacto DeWalt frente a pistola de masaje; otra función
+1912039-2139267,1912039,2139267,DIFFERENT,media,A maletín DeWalt 680Nm; B llave de impacto neumática TOTAL 1/2 pulgada 610Nm; otra marca y mecanismo
+1719979-1912039,1719979,1912039,DIFFERENT,alta,par de pistolas pulverizadoras de riego frente a llave de impacto DeWalt
+1912039-2087755,1912039,2087755,DIFFERENT,alta,llave de impacto DeWalt frente a pistola de clavos manual de fuerza ajustable
+1870784-1925240,1870784,1925240,VARIANT,alta,mismo tenis Nike Zoom Vomero Roam con cordón de ajuste y talón de rejilla; cambia negro a blanco

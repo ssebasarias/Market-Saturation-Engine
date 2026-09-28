@@ -1,0 +1,62 @@
+pair_id,pid_a,pid_b,label,confidence,reason
+88427-847211,88427,847211,DIFFERENT,alta,dije cruz dorada INRI vs cuadro lienzo de rostro de mujer; solo comparten la palabra rostro
+847211-2216857,847211,2216857,DIFFERENT,alta,cuadro lienzo de rostro vs varita de masaje facial LED; otra categoría
+847215-1900859,847215,1900859,DIFFERENT,alta,cuadro lienzo de rostros cubistas vs masajeador de papada V-face
+47978-847215,47978,847215,DIFFERENT,alta,mascarilla facial de colágeno dorada vs cuadro lienzo de rostros
+85849-847215,85849,847215,DIFFERENT,alta,combo sérum y exfoliante facial vs cuadro lienzo de rostros
+847215-998304,847215,998304,DIFFERENT,alta,cuadro lienzo de rostros vs faja reductora de papada
+847214-1900859,847214,1900859,DIFFERENT,alta,cuadro lienzo de rostros vs masajeador de papada V-face
+847215-2216857,847215,2216857,DIFFERENT,alta,cuadro lienzo de rostros vs varita de masaje facial LED
+847221-1900859,847221,1900859,DIFFERENT,alta,cuadro lienzo de retrato de mujer vs masajeador de papada V-face
+847225-2151231,847225,2151231,DIFFERENT,alta,cuadro lienzo bodegón de flores vs sandalias de dos correas a cuadros
+193893-847225,193893,847225,DIFFERENT,alta,políptico 5 piezas de vino y barril vs lienzo único de flores y frutas; otra obra y formato
+847225-1637948,847225,1637948,DIFFERENT,alta,cuadro lienzo bodegón de flores vs tenis blancos; otra categoría
+847226-2151231,847226,2151231,DIFFERENT,alta,cuadro lienzo de pimentones y ajos vs sandalias de dos correas; otra categoría
+192381-847234,192381,847234,DIFFERENT,alta,políptico 5 piezas de hojas rojas y cupcakes vs lienzo único de uvas y botella; otra obra
+192379-847232,192379,847232,DIFFERENT,alta,políptico 5 piezas de vinos y barriles vs lienzo único de uvas y jarra; otra obra y formato
+847260-2002480,847260,2002480,DIFFERENT,alta,lienzo de rostro rojo vs tríptico de hojas doradas; otra obra
+193879-847260,193879,847260,DIFFERENT,alta,políptico 5 piezas abstracto geométrico vs lienzo único de rostro rojo
+193880-847260,193880,847260,DIFFERENT,alta,políptico 5 piezas abstracto blanco y negro vs lienzo único de rostro rojo
+847261-2002480,847261,2002480,DIFFERENT,alta,lienzo de pez león vs tríptico de hojas doradas; otra obra
+193880-847261,193880,847261,DIFFERENT,alta,políptico 5 piezas abstracto blanco y negro vs lienzo único de pez león
+847262-2002480,847262,2002480,DIFFERENT,alta,lienzo cubista de figuras vs tríptico de hojas doradas; otra obra
+193881-847262,193881,847262,DIFFERENT,alta,políptico 5 piezas de garabatos de colores vs lienzo único cubista; otra obra y formato
+193882-847263,193882,847263,DIFFERENT,alta,políptico 5 piezas de estallido radial vs lienzo único de ojo pop; otra obra y formato
+847264-2002480,847264,2002480,DIFFERENT,alta,lienzo de mujer estilo Picasso vs tríptico de hojas doradas; otra obra
+193884-847265,193884,847265,DIFFERENT,alta,políptico 5 piezas de ondas rojas y doradas vs lienzo único de dos rostros; otra obra
+847265-2002480,847265,2002480,DIFFERENT,alta,lienzo de dos rostros vs tríptico de hojas doradas; otra obra
+847266-2002480,847266,2002480,DIFFERENT,alta,lienzo de mujer africana con sol vs tríptico de hojas doradas; otra obra
+193885-847266,193885,847266,DIFFERENT,alta,políptico 5 piezas de mármol gris y dorado vs lienzo único de mujer africana
+847267-2002480,847267,2002480,DIFFERENT,alta,lienzo de rosas cubistas vs tríptico de hojas doradas; otra obra
+847268-2002480,847268,2002480,DIFFERENT,alta,lienzo de mujer con sombrero rojo en piscina vs tríptico de hojas doradas
+193887-847268,193887,847268,DIFFERENT,alta,políptico 5 piezas de triángulos neón vs lienzo único de mujer con sombrero rojo
+847273-2002480,847273,2002480,DIFFERENT,alta,lienzo de rostros con flores blancas vs tríptico de hojas doradas; otra obra
+847270-2002480,847270,2002480,DIFFERENT,alta,lienzo de rostros con lotos vs tríptico de hojas doradas; otra obra
+193891-847270,193891,847270,DIFFERENT,alta,políptico 5 piezas de líneas neón sobre negro vs lienzo único de rostros con lotos
+193888-847270,193888,847270,DIFFERENT,alta,políptico 5 piezas de nebulosa azul vs lienzo único de rostros con lotos
+847271-2002480,847271,2002480,DIFFERENT,alta,lienzo de triángulos azules y naranja vs tríptico de hojas doradas; otra obra
+193891-847271,193891,847271,DIFFERENT,alta,políptico 5 piezas de líneas neón vs lienzo único de triángulos azules; otra obra
+847275-2002480,847275,2002480,DIFFERENT,alta,lienzo de sirena con peces vs tríptico de hojas doradas; otra obra
+847276-2002480,847276,2002480,DIFFERENT,alta,lienzo de ciclista vs tríptico de hojas doradas; otra obra
+847297-1869756,847297,1869756,DIFFERENT,alta,cuadro lienzo de Jesús con niños vs perfume Yara rosado; otra categoría
+847297-2227201,847297,2227201,DIFFERENT,alta,cuadro lienzo de Jesús con niños vs combo de perfumes masculinos; otra categoría
+847297-1859934,847297,1859934,UNSURE,media,B solo tiene foto PRODUCTO PRIVADO y título opaco; por categoría Belleza no parece el cuadro de Jesús
+847297-2119756,847297,2119756,DIFFERENT,alta,cuadro lienzo de Jesús con niños vs combo champú y tratamiento liso; otra categoría
+847297-1101586,847297,1101586,DIFFERENT,alta,cuadro lienzo de Jesús con niños vs botín de cuero amarillo; otra categoría
+847297-2127880,847297,2127880,DIFFERENT,alta,cuadro lienzo de Jesús con niños vs suplemento Vitafer-L 500 ml; otra categoría
+467993-847297,467993,847297,DIFFERENT,media,A titula leggins pero muestra dibujo de oso; ni uno ni otro es el cuadro de Jesús con niños
+847311-1674347,847311,1674347,DIFFERENT,alta,cuadro lienzo de Virgen con niño vs combo de pintura infantil con figura y peluches
+192520-847335,192520,847335,DIFFERENT,alta,políptico 5 piezas de Roma vs lienzo único de palomas en París; otra obra y formato
+847339-2004233,847339,2004233,DIFFERENT,alta,lienzo único de París con paraguas rojos vs set x4 lienzos de ciudad abstracta; otra obra
+192526-847342,192526,847342,DIFFERENT,alta,políptico 5 piezas de Torre Eiffel en invierno vs lienzo único del Arco del Triunfo
+192533-847349,192533,847349,DIFFERENT,alta,políptico 5 piezas de la Ópera de Sídney vs lienzo único de calle de Nueva York; otra obra
+847350-2004233,847350,2004233,DIFFERENT,alta,lienzo único de catedral de Berlín vs set x4 lienzos de ciudad abstracta; otra obra
+192534-847350,192534,847350,DIFFERENT,alta,políptico 5 piezas de Londres nocturno vs lienzo único de catedral de Berlín
+192539-847355,192539,847355,DIFFERENT,alta,políptico 5 piezas de París nocturno vs lienzo único de Big Ben con pareja; otra obra
+192543-847359,192543,847359,DIFFERENT,alta,políptico 5 piezas de skyline sobre agua vs lienzo único de calle de París con paraguas
+847384-2122287,847384,2122287,DIFFERENT,alta,cuadro lienzo de perro en acuarela vs tapete de entrada Welcome con perro
+847387-2122287,847387,2122287,DIFFERENT,alta,cuadro lienzo de pitbull en acuarela vs tapete de entrada Welcome con perro
+847887-2122287,847887,2122287,DIFFERENT,alta,cuadro lienzo de perro mestizo en acuarela vs tapete de entrada Welcome con perro
+192723-847908,192723,847908,DIFFERENT,alta,políptico de Virgen de Guadalupe vs lienzo único de Virgen Milagrosa; otra imagen y formato
+192726-847911,192726,847911,DIFFERENT,alta,políptico de Virgen de Guadalupe vs lienzo único de Virgen Milagrosa entre nubes
+193507-847912,193507,847912,DIFFERENT,alta,políptico 5 piezas de Virgen coronada vs lienzo único de Virgen con el Niño; otra obra

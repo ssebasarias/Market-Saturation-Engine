@@ -1,0 +1,66 @@
+pair_id,pid_a,pid_b,label,confidence,reason
+240281-2227291,240281,2227291,DIFFERENT,media,A mayorista x10 de 750 ml cuerpo ancho y tapa acanalada; B termo bala delgado pulido de 1 L
+240322-2227291,240322,2227291,DIFFERENT,media,A termo ancho de tapa acanalada en paquete x10; B termo bala delgado pulido con vaso; otro diseño
+240322-2243143,240322,2243143,DIFFERENT,alta,A termo 1000 ml ancho x10; B termo bala delgado de 500 ml; otro diseño y capacidad
+240322-2243103,240322,2243103,DIFFERENT,alta,A termo 1000 ml ancho x10; B termo bala 500 ml con funda; otro diseño y capacidad
+101233-240281,101233,240281,DIFFERENT,alta,A termo bala delgado 350 ml; B termo ancho de tapa acanalada 750 ml x10
+240322-2244253,240322,2244253,DIFFERENT,alta,B es vaso térmico con asa y boquilla; A termo metálico clásico x10
+240322-2094053,240322,2094053,DIFFERENT,alta,B es botellón térmico con asa superior; A termo metálico clásico x10
+240322-2219338,240322,2219338,DIFFERENT,alta,B es botella térmica con correa y tapa plana; A termo de tapa acanalada x10
+243544-2021560,243544,2021560,DIFFERENT,alta,Lovense Max 2 vs Lovense Gush 2; otro modelo; B carcasa verde distinta
+243544-2207880,243544,2207880,DIFFERENT,alta,Lovense Max 2 electrónico vs masturbador manual 2 en 1 genérico anime
+243544-2207881,243544,2207881,DIFFERENT,alta,Lovense Max 2 electrónico vs masturbador manual 2 en 1 genérico anime
+642690-2090458,642690,2090458,DIFFERENT,alta,A difusor humidificador esfera de madera; B deshumidificador cúbico con tanque de 1 L; función opuesta
+773284-2090458,773284,2090458,DIFFERENT,alta,A nebulizador facial de mano; B deshumidificador de mesa con tanque de 1 L
+357879-1979783,357879,1979783,DIFFERENT,alta,A brillos en tubo apretable de colores Favor Beauty; B bálsamo en barra Beauty Glazed
+399610-2031443,399610,2031443,DIFFERENT,alta,A stick ST10 tipo bloque con control ST10; B stick delgado con cable y otro control
+399610-2277479,399610,2277479,DIFFERENT,alta,A TV stick marca ST10; B TV stick TVR3 con caja naranja; otro modelo y control
+399610-1938275,399610,1938275,DIFFERENT,alta,A TV stick ST10; B Android TV stick TVR3 en caja naranja; otro modelo
+399610-2032821,399610,2032821,DIFFERENT,media,B solo muestra control con Google Assistant y aro blanco grande; distinto del control ST10 de A
+440610-1411067,440610,1411067,DIFFERENT,alta,A Papá Noel de 1 m abrigo largo; B Papá Noel de 35 cm con otro traje; otro tamaño y diseño
+499058-2120473,499058,2120473,DIFFERENT,alta,A kit Dermohelp (ácido hialurónico y vitamina C); B kit Bioaqua White con mascarilla; otras marcas
+499058-1756602,499058,1756602,DIFFERENT,media,B solo trae logo M pero título kit antipelos de mascotas; A kit facial antimanchas Dermohelp
+499058-623377,499058,623377,DIFFERENT,alta,A kit facial Dermohelp de 5 productos; B crema tensora de ojos y parches dorados
+499058-1128840,499058,1128840,DIFFERENT,alta,A kit facial antimanchas; B tapa antiderrame para vaso Stanley
+499058-1817798,499058,1817798,DIFFERENT,alta,A kit facial antimanchas; B kit de tapones antiderrame para vaso Stanley
+570127-2105939,570127,2105939,DIFFERENT,alta,A ángel de macramé para colgar; B manta infantil estampada Ángel de la Guarda
+563092-570127,563092,570127,DIFFERENT,alta,A pantalón de dama; B ángel de macramé decorativo
+453385-570127,453385,570127,DIFFERENT,alta,A collar llamador de ángeles con amatista; B ángel de macramé decorativo
+570127-731329,570127,731329,DIFFERENT,alta,A ángel de macramé decorativo; B cobija piel de ángel blanca
+570127-900230,570127,900230,DIFFERENT,alta,A ángel de macramé decorativo; B cobija piel de ángel azul
+570127-905211,570127,905211,DIFFERENT,alta,A ángel de macramé decorativo; B cobija piel de ángel en varios colores
+570127-2020638,570127,2020638,DIFFERENT,alta,A ángel de macramé decorativo; B cobija piel de ángel rosada
+570127-2084664,570127,2084664,DIFFERENT,alta,A ángel de macramé decorativo; B cobijas piel de ángel apiladas
+452927-570127,452927,570127,DIFFERENT,alta,A collar llamador de ángeles con corazón y amatista; B ángel de macramé decorativo
+421795-570127,421795,570127,DIFFERENT,alta,A figura de ángel Gloria pintada; B ángel de macramé para colgar
+570127-1354246,570127,1354246,DIFFERENT,alta,A ángel de macramé decorativo; B farolas LED ojo de ángel para camión
+615903-1994999,615903,1994999,DIFFERENT,alta,A banca plegable de 6 puestos con bolso; B taburete plegable individual
+615903-2233086,615903,2233086,DIFFERENT,alta,A banca plegable de 6 puestos; B taburete plegable individual con bolsa
+615903-2269118,615903,2269118,DIFFERENT,alta,A banca plegable de tela 6 puestos; B silla tándem metálica fija de 4 puestos
+615903-2155701,615903,2155701,DIFFERENT,alta,A banca plegable de 6 puestos; B taburete plegable acolchado individual
+615903-906278,615903,906278,DIFFERENT,alta,A banca plegable de 6 puestos; B taburete telescópico retráctil rojo y negro
+615903-2009653,615903,2009653,DIFFERENT,alta,A banca plegable de 6 puestos; B silla camping individual con brazos
+615903-2233225,615903,2233225,DIFFERENT,alta,A banca plegable de 6 puestos; B silla camping individual con brazos y bolsa
+615903-1121158,615903,1121158,DIFFERENT,alta,A banca plegable de 6 puestos; B taburete telescópico redondo rojo cerrado
+615903-1863732,615903,1863732,DIFFERENT,alta,A banca plegable de 6 puestos; B silla camping individual roja con brazos
+615903-1863733,615903,1863733,DIFFERENT,alta,A banca plegable de 6 puestos; B silla camping individual roja con brazos
+615903-1872641,615903,1872641,DIFFERENT,alta,A banca plegable de 6 puestos; B taburete telescópico arcoíris
+615903-1872727,615903,1872727,DIFFERENT,alta,A banca plegable de 6 puestos; B taburete telescópico arcoíris
+327061-676036,327061,676036,DIFFERENT,alta,A aceite Natural Blend Oil caja verde; B aceite de cannabidiol en frasco ámbar de otra marca
+730369-1942206,730369,1942206,DIFFERENT,alta,A piscina de pelotas de lona cuadrada; B piscina inflable redonda para bebé
+490313-730369,490313,730369,DIFFERENT,alta,A piscina inflable redonda de 3 anillos; B piscina de pelotas de lona cuadrada
+730369-866482,730369,866482,VARIANT,media,misma piscina de pelotas cuadrada de paneles de espuma con esquineros y etiqueta lateral; cambia el color
+730369-991981,730369,991981,DIFFERENT,alta,A piscina de pelotas de espuma cuadrada; B gimnasio de bebé con arco y corral de malla
+730378-1999536,730378,1999536,DIFFERENT,alta,A piscina de pelotas rectangular de espuma; B corral hexagonal de malla con puerta
+730378-866499,730378,866499,VARIANT,media,misma piscina de pelotas mediana rectangular de paneles de espuma y esquineros; cambia el color
+730378-1903163,730378,1903163,DIFFERENT,alta,A piscina de pelotas de espuma; B piscina inflable familiar de agua
+749238-2244316,749238,2244316,DIFFERENT,alta,A compresor de aire para grabadora láser Sculpfun; B depiladora IPL de mano
+798197-2208869,798197,2208869,DIFFERENT,alta,A pinzas y cuchara de emplatar en estuche; B kit erótico de esposas y lencería
+798197-2057065,798197,2057065,DIFFERENT,alta,A utensilios de emplatar en estuche; B kit cosmético Truly de fresa
+750232-798197,750232,798197,DIFFERENT,alta,A moldes de repostería y utensilios de silicona; B pinzas y cuchara de emplatar en estuche
+798197-2163857,798197,2163857,DIFFERENT,alta,A utensilios de emplatar en estuche; B kit de cuidado íntimo URO
+798197-2098737,798197,2098737,DIFFERENT,alta,A utensilios de emplatar en estuche; B kit de cuidado íntimo URO de 4 piezas
+798197-2104777,798197,2104777,DIFFERENT,alta,A utensilios de emplatar en estuche; B kit de cuidado íntimo URO de 4 piezas
+31578-837181,31578,837181,DIFFERENT,alta,A Spray Antisudural etiqueta azul; B loción Body Zero Sweat en promo x2; otra marca
+548720-838702,548720,838702,DIFFERENT,alta,A espada de juguete LED verde; B manta disfraz de tiburón para niños
+192573-847191,192573,847191,DIFFERENT,alta,A cuadro políptico de 5 piezas con manada de elefantes; B lienzo único de elefante en acuarela
