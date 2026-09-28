@@ -9,14 +9,14 @@
 // list, D-397) — a dropshipper lands on a page that already speaks in "proveedores/margen/observado", not on
 // the tester's raw candidate list. "Lista del tester" stays one chip-click away and keeps a direct URL
 // (?vista=tester) for whoever already links to it (scripts, bookmarks, D-494 (1)).
-import { useEffect, useState } from 'react'
+import { Fragment, useEffect, useState } from 'react'
 import { useSearchParams } from 'react-router-dom'
 import { Search, Users, Trophy } from 'lucide-react'
 import { fetchOverviewV2, fetchWinnersV2 } from '../../api.js'
 import ClusterDrawer from './ClusterDrawer.jsx'
 import {
   DEFAULT_MIN_MARGIN, EXPLORER_ORDERINGS, ExplorerCard, ExplorerHelp, MarkupWarning, MIN_MARGIN_OPTIONS, MIN_MARGIN_PCT_OPTIONS, MIN_P_OPTIONS,
-  POSITION_OPTIONS, SEEN_OPTIONS, SupplierChips, TYPE_LEVEL_OPTIONS, typeCountLabel,
+  NivelHeader, NivelResumen, POSITION_OPTIONS, SEEN_OPTIONS, SupplierChips, TodosHelp, TYPE_LEVEL_OPTIONS, typeCountLabel,
 } from './SaturationExplorer.jsx'
 import {
   BASES, BASIS_LABEL, CandidateBadge, DemoBanner, GATE_LABEL, Img, MultiSelect, PBar, Pager, STATUSES, STATUS_LABEL,
@@ -106,10 +106,20 @@ export default function WinnersV2() {
   const [loading, setLoading] = useState(true)
   const [open, setOpen] = useState(null)
   const [searchParams, setSearchParams] = useSearchParams()
-  // saturation explorer (D-420): '' = the tester's list; '1'…'4' = the view "≤ m suppliers".
-  // D-470: default '2' (the explorer, "hasta 2"); ?vista=tester opens the tester's list directly.
-  const [maxSup, setMaxSup] = useState(() => (searchParams.get('vista') === 'tester' ? '' : '2'))
-  const setView = (v) => { setMaxSup(v); setSeen(''); setSearchParams(v === '' ? { vista: 'tester' } : {}, { replace: true }) }
+  // saturation explorer (D-420): '' = the tester's list; '1'…'4' = the view "≤ m suppliers"; 'todos' = every
+  // PRODUCT cluster with the value gate evaluated, grouped by saturation level (D-530…D-534, sat-v1 §15).
+  // D-530: default 'todos' (the owner, 28 sep 10:20 — "que se muestren todos... primero los mejores... hasta
+  // llegar a los que ya son descartables"); ?vista=tester / ?vista=1…4 open those views directly.
+  const [maxSup, setMaxSup] = useState(() => {
+    const v = searchParams.get('vista')
+    if (v === 'tester') return ''
+    if (['1', '2', '3', '4'].includes(v)) return v
+    return 'todos'
+  })
+  const setView = (v) => {
+    setMaxSup(v); setSeen('')
+    setSearchParams(v === '' ? { vista: 'tester' } : v === 'todos' ? {} : { vista: v }, { replace: true })
+  }
   const [xOrdering, setXOrdering] = useState('score_m')
   const [onlyValue, setOnlyValue] = useState(true) // "solo con valor": the value gate of the build (no trinkets)
   const [minP, setMinP] = useState('')
@@ -126,22 +136,37 @@ export default function WinnersV2() {
   // catálogo» shows them here too, one card per type group
   const [withCatalog, setWithCatalog] = useState(false)
   const [typeGroup, setTypeGroup] = useState(null) // {id, noun, label}
+  // D-530: "todos" muestra hasta los descartables por diseño (el dueño quiere ver el rango completo); este
+  // interruptor los oculta (gate_passed aprobado: igual que "solo con valor" del explorador por m).
+  const [hideDescartable, setHideDescartable] = useState(false)
   const [counts, setCounts] = useState(null)
   const dq = useDebounced(q)
   const dMinPrice = useDebounced(minPrice, 500)
   const dMaxPrice = useDebounced(maxPrice, 500)
-  const explorer = maxSup !== ''
+  const todos = maxSup === 'todos'
+  const explorer = maxSup !== '' && !todos
 
   useEffect(() => { fetchOverviewV2().then(setOv).catch(() => setOv(null)) }, [])
   useEffect(() => { setPage(1) }, [dq, status, basis, tier, dominio, categoriaParam, ordering, candidate, deliverable,
     maxSup, xOrdering, onlyValue, minP, minMargin, minMarginPct, maxPosition, dMinPrice, dMaxPrice, seen, scopeAll,
-    typeLevel, withCatalog, typeGroup])
+    typeLevel, withCatalog, typeGroup, hideDescartable])
   useEffect(() => {
     // Cancel the previous request: a slower answer (or the 404 of page N with new filters, before the
     // page resets to 1) must not overwrite the newer one (H-195).
     const ctrl = new AbortController()
     setLoading(true)
-    const params = explorer
+    const params = todos
+      ? {
+          // D-530: sin max_suppliers (cada clúster lleva su propio nivel); 48/página, orden por defecto "nivel".
+          scope: 'todos', q: dq, categoria: categoriaParam, page_size: 48,
+          min_price: dMinPrice === '' ? undefined : Number(dMinPrice), max_price: dMaxPrice === '' ? undefined : Number(dMaxPrice),
+          max_position: maxPosition, suppliers: seen,
+          type_group: typeGroup ? typeGroup.id : undefined,
+          exclude_catalog: !withCatalog && !typeGroup ? 1 : undefined,
+          group_catalog: withCatalog && !typeGroup ? 1 : undefined,
+          deliverable: hideDescartable ? 1 : undefined, page,
+        }
+      : explorer
       ? {
           max_suppliers: maxSup, q: dq, categoria: categoriaParam, ordering: xOrdering,
           deliverable: onlyValue ? 1 : undefined,
@@ -161,12 +186,14 @@ export default function WinnersV2() {
       .catch((e) => { if (!ctrl.signal.aborted && e?.name !== 'AbortError') setErr(String(e)) })
       .finally(() => { if (!ctrl.signal.aborted) setLoading(false) })
     return () => ctrl.abort()
-  }, [dq, status, basis, tier, dominio, categoriaParam, ordering, candidate, deliverable, page, explorer, maxSup,
+  }, [dq, status, basis, tier, dominio, categoriaParam, ordering, candidate, deliverable, page, explorer, todos, maxSup,
     xOrdering, onlyValue, minP, minMargin, minMarginPct, maxPosition, dMinPrice, dMaxPrice, seen, scopeAll,
-    typeLevel, withCatalog, typeGroup])
+    typeLevel, withCatalog, typeGroup, hideDescartable])
 
   // Chip counts (meta.explorer_counts) with the explorer's value filters, in both modes: one small request
+  // (not for "todos": it has its own meta.nivel_resumen, fetched with the main list — no max_suppliers to send).
   useEffect(() => {
+    if (todos) { setCounts(null); return }
     const ctrl = new AbortController()
     fetchWinnersV2({
       max_suppliers: maxSup || 1, page_size: 1, min_margin: minMargin, min_margin_pct: minMarginPct, max_position: maxPosition,
@@ -177,10 +204,10 @@ export default function WinnersV2() {
       .then((d) => { if (!ctrl.signal.aborted) setCounts(d.explorer_counts || null) })
       .catch(() => {})
     return () => ctrl.abort()
-  }, [maxSup, explorer, minMargin, minMarginPct, maxPosition, dMinPrice, dMaxPrice, categoriaParam, typeLevel, withCatalog])
+  }, [maxSup, explorer, todos, minMargin, minMarginPct, maxPosition, dMinPrice, dMaxPrice, categoriaParam, typeLevel, withCatalog])
 
   const byStatus = (candidate ? ov?.winners?.candidates_by_status : ov?.winners?.by_status) || {}
-  const noun = explorer ? ['producto', 'productos'] : candidate ? ['ganador', 'ganadores'] : ['clúster', 'clústeres']
+  const noun = (todos || explorer) ? ['producto', 'productos'] : candidate ? ['ganador', 'ganadores'] : ['clúster', 'clústeres']
   const hasExplorer = !!(data?.explorer_version || counts)
 
   return (
@@ -189,26 +216,68 @@ export default function WinnersV2() {
         <div className="eyebrow">v2 · proveedores distintos · incertidumbre explícita</div>
         <h1>Ganadores v2</h1>
         <p>Cada tarjeta es un <b>clúster de producto</b> (el mismo artículo físico entre proveedores). La saturación se mide en
-          <b> proveedores distintos</b> con listados vendibles, no en listados. <b>P(S≤2)</b> es la probabilidad de que en realidad
-          haya dos proveedores o menos; el estado dice si los duplicados dudosos ya pasaron por verificación.
-          Un <b>ganador</b> es un <b>candidato</b>: un clúster con P(S≤2) alta que pasó la selección (FDR bayesiana). Por defecto
-          solo se listan los candidatos; «ver todos los clústeres» muestra el resto con su nivel de competencia.</p>
+          <b> proveedores distintos</b> con listados vendibles, no en listados: la tarjeta dice «proveedores vistos», nunca
+          «verificados». Por defecto ves <b>todos, de menos a más saturados</b>: primero los de casi seguro 1 proveedor,
+          bajando por nivel hasta los descartables — sin límite de 20 o 50, paginado. «Lista del tester» y las vistas por
+          número máximo de proveedores siguen un chip más allá.</p>
       </div>
 
       <DemoBanner build={ov?.build_version} isDemo={ov?.is_demo} />
 
-      {(hasExplorer || explorer) && (
+      {(hasExplorer || explorer || todos) && (
         <SupplierChips value={maxSup} counts={counts} onlyValue={explorer ? onlyValue : true} onChange={setView} />
       )}
       {explorer && <ExplorerHelp m={Number(maxSup)} />}
-      {explorer && typeGroup && (
+      {todos && <TodosHelp />}
+      {(explorer || todos) && typeGroup && (
         <div className="sx-group-banner">
           Viendo los modelos del tipo de catálogo <b>«{typeGroup.noun}»</b>{typeGroup.label ? <> (como «{typeGroup.label}»)</> : null}
           <button type="button" className="v2-link" onClick={() => setTypeGroup(null)}>✕ volver a la lista</button>
         </div>
       )}
+      {todos && <NivelResumen resumen={data?.nivel_resumen} page={page} onJump={setPage} />}
 
-      {explorer ? (
+      {todos ? (
+        <div className="toolbar v2-toolbar sx-toolbar">
+          <label className="v2-search"><Search size={15} />
+            <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Buscar producto…" />
+          </label>
+          <MultiSelect
+            ariaLabel="Categoría"
+            placeholder="Todas las categorías"
+            emptyLabel="Este build todavía no tiene categorías calculadas"
+            value={categoria}
+            onChange={setCategoria}
+            options={(ov?.categorias || []).map((c) => ({
+              value: c.category_primary, label: c.category_primary, count: c.n_winners,
+            }))}
+          />
+          <select value={maxPosition} onChange={(e) => setMaxPosition(e.target.value)} aria-label="Precio frente a parecidos"
+            title="Posición del costo entre productos parecidos de otros proveedores (necesita un build con ranking-v4)">
+            {POSITION_OPTIONS.map(([v, l]) => <option key={v} value={v}>{l}</option>)}
+          </select>
+          <label className="sx-price" title="Costo: lo que te cobra el proveedor, en pesos">
+            Costo
+            <input type="number" min="0" step="1000" inputMode="numeric" value={minPrice} placeholder="desde"
+              onChange={(e) => setMinPrice(e.target.value)} aria-label="Precio mínimo" />
+            <input type="number" min="0" step="1000" inputMode="numeric" value={maxPrice} placeholder="hasta"
+              onChange={(e) => setMaxPrice(e.target.value)} aria-label="Precio máximo" />
+          </label>
+          <select value={seen} onChange={(e) => setSeen(e.target.value)} aria-label="Proveedores vistos"
+            title="Filtra por el número de proveedores que vimos vendiéndolo">
+            {SEEN_OPTIONS.map(([v, l]) => <option key={v} value={v}>{l}</option>)}
+          </select>
+          {data?.type_version && (
+            <label className="v2-check" title="Por defecto la lista solo tiene productos héroe; los tipos de catálogo (relojes, camisetas, bolsos… muchos modelos intercambiables) están en «Catálogo por tipo». Marcado: también aparecen aquí, una tarjeta por tipo">
+              <input type="checkbox" checked={withCatalog} onChange={(e) => setWithCatalog(e.target.checked)} />incluir tipos de catálogo
+              {!withCatalog && data?.type_counts?.kind_catalog > 0 && <span className="v2-muted"> ({fmtN(data.type_counts.kind_catalog)} fuera)</span>}</label>
+          )}
+          <label className="v2-check" title="Oculta 'descartable' (compuerta de valor fallida o muy saturado, ≥ 5 proveedores vistos o sin evaluar): deja solo lo que pasa la compuerta">
+            <input type="checkbox" checked={hideDescartable} onChange={(e) => setHideDescartable(e.target.checked)} />ocultar descartables</label>
+          <span className="nav-spacer" />
+          {data && <span className="count-pill"><Users size={13} style={{ verticalAlign: '-2px' }} /> <b>{fmtN(data.count)}</b> {data.count === 1 ? noun[0] : noun[1]} · build <b>{data.build_version || '—'}</b></span>}
+        </div>
+      ) : explorer ? (
         <div className="toolbar v2-toolbar sx-toolbar">
           <label className="v2-search"><Search size={15} />
             <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Buscar producto…" />
@@ -314,16 +383,21 @@ export default function WinnersV2() {
       ) : data.results.length === 0 ? (
         <div className="empty-state">
           <div className="big">Sin {noun[1]}</div>
-          {explorer && !data.explorer_version
+          {(explorer || todos) && !data.explorer_version
             ? 'Este build no se puntuó con el explorador por saturación (score_winners_v2 --explorer-only).'
             : data.build_version ? `Ningún ${noun[0]} coincide con los filtros.` : 'Todavía no hay ningún build v2. Ejecuta el clusterizador v2 o `py manage.py seed_v2_demo`.'}
         </div>
       ) : (
         <div className={`grid ${loading ? 'v2-dim' : ''}`}>
-          {data.results.map((w) => (explorer && w.explorer
-            ? <ExplorerCard key={w.winner_id} w={w} m={Number(maxSup)} onOpen={setOpen}
-                onOpenGroup={(g) => setTypeGroup({ id: g.id, noun: g.noun, label: g.label })} />
-            : <WinnerCard key={w.winner_id} w={w} onOpen={setOpen} />))}
+          {data.results.map((w, i) => (
+            <Fragment key={w.winner_id}>
+              {todos && (i === 0 || data.results[i - 1].nivel !== w.nivel) && <NivelHeader label={w.nivel_label} />}
+              {(explorer && w.explorer) || todos
+                ? <ExplorerCard w={w} m={todos ? null : Number(maxSup)} onOpen={setOpen}
+                    onOpenGroup={(g) => setTypeGroup({ id: g.id, noun: g.noun, label: g.label })} />
+                : <WinnerCard w={w} onOpen={setOpen} />}
+            </Fragment>
+          ))}
         </div>
       )}
       <Pager data={data} page={page} setPage={setPage} />
