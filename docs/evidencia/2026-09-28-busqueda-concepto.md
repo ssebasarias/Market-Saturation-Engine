@@ -221,6 +221,14 @@ quita 6 de los 23 falsos «≤ 3» de la cabeza nueva pero crea falsas saturacio
    con anotación ciega (`concept_head_validate.py`) antes de publicar el orden.
 4. Un `score_winners_v2 --rebuild` recrea las filas: hay que volver a correr el paso 1.
 
+### 7.1 Fusión
+
+`desarrollo` recibió después `0028_photo_content` (agente-foto) y `0029_image_embedding_freshness` (agente-reembed):
+al fusionar hay dos hojas (`0028_winner_concept_competition` y `0029_image_embedding_freshness`) y hace falta
+`py manage.py makemigrations saturation_engine --merge` (sin operaciones). En `mse_dev` las tres ya están aplicadas
+(`django_migrations`, consulta de solo lectura). `git merge-tree` contra `desarrollo@3c7a0eb` no da conflictos de
+texto: esas ramas no tocan `winners.py`, `builders.py`, `clustering_v2.py` ni el frontend.
+
 ## 8. Comandos exactos
 
 ```bash
