@@ -44,6 +44,23 @@ chain (continuous ``p_low`` = P(S ≤ 2) descending, oldest ``product_id``, ``cl
 ``ranking-v2`` and ``ranking-v2m`` are untouched: their tie order stays exactly ``p_low`` desc, oldest
 ``product_id``, ``cluster_id`` (regression, ``test_rank_build_ranks_only_deliverable_candidates_with_tie_breaks``).
 Neither the gate nor bands nor deliverables change; only the order among ties.
+
+``ranking-v4`` (D-472 (a), D-500…D-504, H-520…H-524; ``docs/winners-v2.md`` §12.10) never uses the supplier's
+**suggested** price to filter or order: the owner (28 sep) and H-520 show it is inflated and not a market price
+(between suppliers of the same product it is *more* dispersed than the cost). Value comes from the **cost** (the
+supplier price the dropshipper pays, ``sale_price``) and its **price position** among products of the same type —
+title neighbours of ``candidate_pairs`` (lanes ``PEER_LANES``) from *other* supplier identities, outside the cluster
+(``load_price_peers``). Gate: v2m's kind / stock / generic title / photo rules, no margin rules at all, plus
+``costo_desconocido`` (no listing ≥ 1,000 COP), ``costo_alto`` (cost above the typical COD ticket), ``baratija``
+(cost + the best-case cost of a delivered COD order > ``max_markup`` × the reference cost: the median of the peers
+when they are comparable, else the own cost; waived with demonstrated demand) and ``caro_para_su_tipo`` (cost ≥
+``overpriced_ratio`` × the median of ≥ ``min_peers_overpriced`` peers). Peers are *comparable* when there are ≥
+``min_peers`` and the cost is ≥ ``comparable_min_ratio`` × their median (a supplier of the very same product is
+almost never cheaper than that, H-522): a product far cheaper than its title neighbours is another product (smaller,
+other quality, an accessory). Order: ``band + position_bucket/10 + established/100 + position_fraction/10⁴`` (5 =
+among the 20 % cheapest of its type … 1 = the 20 % most expensive; no comparable peers = neutral 0.5), with a fifth
+established signal ``demand`` (private-inventory rotation ≥ 1 unit) and the ranking-v3 demand tie-break. The suggested price and the margins are still computed and stored in
+``gate.values`` as secondary, unverified data («sugerido del proveedor, no verificado»).
 """
 
 from __future__ import annotations
@@ -70,6 +87,8 @@ RANKING_V2 = "ranking-v2"
 RANKING_V2M = "ranking-v2m"
 #: ranking-v2m without a supplier-price floor, with an absolute-margin floor instead (D-393, D-404, D-405)
 RANKING_V3 = "ranking-v3"
+#: value by cost and price position, never by the suggested price (D-472 (a), D-500…D-504)
+RANKING_V4 = "ranking-v4"
 
 #: Gate and order parameters. Every number is justified in docs/winners-v2.md §12 with the figures of
 #: docs/evidencia/2026-09-25-ranking-v2.md (``scripts/ranking_report.py``).
@@ -129,8 +148,14 @@ REASON_PHOTO = "sin_foto"
 #: ranking-v3 (D-393, D-404, D-405): absolute margin (raw median of suggested − sale) below margin_abs_min_cop.
 #: Appended at the end so GATE_REASONS / REASON_LABELS stay backward compatible for ranking-v2 and ranking-v2m.
 REASON_MARGIN_ABS = "margen_absoluto_bajo"
+#: ranking-v4 (D-472 (a), D-501): cost rules. Appended at the end, like REASON_MARGIN_ABS, for the same reason.
+REASON_COST_UNKNOWN = "costo_desconocido"
+REASON_COST_HIGH = "costo_alto"
+REASON_TRINKET = "baratija"
+REASON_OVERPRICED = "caro_para_su_tipo"
 GATE_REASONS = (REASON_KIND, REASON_PRICE, REASON_MARGIN, REASON_MARGIN_UNKNOWN, REASON_STOCK, REASON_GENERIC,
-                REASON_PHOTO, REASON_MARGIN_ABS)
+                REASON_PHOTO, REASON_MARGIN_ABS, REASON_COST_UNKNOWN, REASON_COST_HIGH, REASON_TRINKET,
+                REASON_OVERPRICED)
 REASON_LABELS = {
     REASON_KIND: "listado que no es PRODUCT",
     REASON_PRICE: "precio del proveedor bajo",
@@ -140,6 +165,10 @@ REASON_LABELS = {
     REASON_GENERIC: "título genérico",
     REASON_PHOTO: "sin foto válida",
     REASON_MARGIN_ABS: "margen por venta bajo (< 20,000 COP)",
+    REASON_COST_UNKNOWN: "sin costo del proveedor",
+    REASON_COST_HIGH: "costo alto para contraentrega (> 150,000 COP)",
+    REASON_TRINKET: "baratija: al precio que admite su tipo no cubre un pedido contraentrega (≈ 30,500 COP)",
+    REASON_OVERPRICED: "caro para su tipo (≥ 2 × lo que cuestan productos parecidos)",
 }
 
 PHOTO_OK = "ok"            # a listing has an image hash OK today, or a visual embedding and no failed download
@@ -167,6 +196,57 @@ RANKINGS[RANKING_V3] = copy.deepcopy(RANKINGS[RANKING_V2M])
 RANKINGS[RANKING_V3]["version"] = RANKING_V3
 RANKINGS[RANKING_V3]["gate"]["sale_price_min_cop"] = None
 RANKINGS[RANKING_V3]["gate"]["margin_abs_min_cop"] = 20000.0
+
+#: ranking-v4 (**proposal**, D-472 (a), D-500…D-504; docs/winners-v2.md §12.10, figures of
+#: docs/evidencia/2026-09-28-ranking-v4.md): ranking-v3 without any rule or order term that reads the suggested price.
+#: Lanes of ``candidate_pairs`` whose neighbours count as "products of the same type" (title kNN; H-522)
+PEER_LANES: tuple[str, ...] = ("title_knn_bge", "title_knn_minilm", "title_core_exact")
+#: fewer peers than this: the position is unknown (neutral in the order, own cost as the reference of «baratija»)
+MIN_PEERS_POSITION = 5
+RANKINGS[RANKING_V4] = copy.deepcopy(RANKINGS[RANKING_V3])
+RANKINGS[RANKING_V4]["version"] = RANKING_V4
+RANKINGS[RANKING_V4]["gate"].update({
+    # no rule reads the suggested price (D-472 (a)): no margin floors, no «margen_desconocido»
+    "sale_price_min_cop": None, "margin_rel_min": None, "margin_abs_min_cop": None,
+    "cost": {
+        # the cost is the only price the dropshipper can trust: without a listing at >= 1,000 COP it is unknown
+        "min_known_cop": 1000.0,
+        # the typical COD ticket in Colombia tops out at ~150,000 COP (research 06, source 7): a product that costs
+        # more cannot be sold inside it at any margin; rotation >= 50 is 2.3x rarer above it (H-521)
+        "max_cop": 150000.0,
+        # «baratija» (D-501): the product cannot pay for a delivered COD order at the price its type admits. Best-case
+        # cost per delivered order 30,500 COP (freight 10,500 + platform 2,000 + COD fee 3,000 + CPA 15,000; research
+        # 06 §2.2, H-424); the type admits at most max_markup x its typical cost (3.2 = p95 of the suppliers' own
+        # suggested/cost, H-260/H-520: even their inflated suggestions rarely go further). Rule: cost + 30,500 >
+        # 3.2 x reference cost (peer median if comparable, else the own cost: then cost < 13,864 COP). Waived when the
+        # cluster rotated >= 50 units in private inventories (H-415's «demanda demostrada»): it sells anyway.
+        "cod_cost_cop": 30500.0,
+        "max_markup": 3.2,
+        "demand_exempt_rotation": 50.0,
+        # a cost < 0.5 x the peer median: another product, not a cheaper supplier of the same type (only 1.1 % of
+        # the suppliers of the very same product are that cheap, H-522)
+        "comparable_min_ratio": 0.5,
+        # a supplier charging >= 2x the median of >= 10 same-type products from other suppliers; >= 2x the median is
+        # rare even among suppliers of the very same product (2.3 %, H-522)
+        "overpriced_ratio": 2.0,
+        "min_peers": MIN_PEERS_POSITION,
+        "min_peers_overpriced": 10,
+    },
+})
+RANKINGS[RANKING_V4]["order"].update({
+    # value term of winner_score_v2: price position among the same-type peers, not the (suggested) margin
+    "value": "price_position",
+    # position = share of peers cheaper than the cluster (+ half the ties): < 0.2 -> bucket 5 … >= 0.8 -> bucket 1
+    "position_edges": [0.2, 0.4, 0.6, 0.8],
+    "min_peers": MIN_PEERS_POSITION,
+    # peers not comparable (see gate.cost.comparable_min_ratio) count as no peers
+    "comparable_min_ratio": 0.5,
+    # fewer than min_peers or not comparable: neutral position (bucket 3), flagged position_known = False
+    "unknown_position": 0.5,
+    # fifth established signal: private-inventory rotation (H-414) >= 1 unit
+    "demand_min_rotation": 1.0,
+    "peer_lanes": list(PEER_LANES),
+})
 
 
 def get_ranking(name: str | None) -> dict | None:
@@ -237,6 +317,59 @@ class Listing:
         return bool(self.is_active) and self.listing_kind in ELIGIBLE_LISTING_KINDS and self.supplier_id is not None
 
 
+@dataclass(frozen=True)
+class PricePeers:
+    """Cost of the products of the same type (ranking-v4, D-502): title neighbours from other supplier identities.
+
+    Only a summary is kept (no list of peers). ``position`` = (peers cheaper + ½ peers at the same cost) / peers:
+    0 = cheaper than every peer, 1 = dearer than every peer."""
+
+    n: int
+    median: float | None = None
+    p25: float | None = None
+    p75: float | None = None
+    n_lower: int = 0
+    n_equal: int = 0
+    own_cost: float | None = None
+
+    @property
+    def position(self) -> float | None:
+        if not self.n or self.own_cost is None:
+            return None
+        return (self.n_lower + 0.5 * self.n_equal) / self.n
+
+    @property
+    def ratio(self) -> float | None:
+        """Own cost / median cost of the peers."""
+        if self.own_cost is None or not self.median:
+            return None
+        return self.own_cost / self.median
+
+
+NO_PEERS = PricePeers(n=0)
+
+
+def _quantile(sorted_xs: Sequence[float], q: float) -> float:
+    """Linear-interpolation quantile (PostgreSQL ``percentile_cont``) of a sorted non-empty sequence."""
+    pos = q * (len(sorted_xs) - 1)
+    lo = int(pos)
+    hi = min(lo + 1, len(sorted_xs) - 1)
+    return float(sorted_xs[lo] + (sorted_xs[hi] - sorted_xs[lo]) * (pos - lo))
+
+
+def price_peers(own_cost: float | None, peer_costs: Iterable[float]) -> PricePeers:
+    """:class:`PricePeers` of a cluster from its own cost and the costs of its peers (pure)."""
+    xs = sorted(float(c) for c in peer_costs)
+    if not xs:
+        return PricePeers(n=0, own_cost=own_cost)
+    lower = equal = 0
+    if own_cost is not None:
+        lower = sum(1 for c in xs if c < own_cost)
+        equal = sum(1 for c in xs if c == own_cost)
+    return PricePeers(n=len(xs), median=_quantile(xs, 0.5), p25=_quantile(xs, 0.25), p75=_quantile(xs, 0.75),
+                      n_lower=lower, n_equal=equal, own_cost=own_cost)
+
+
 @dataclass
 class ValueFeatures:
     cluster_id: int
@@ -271,6 +404,10 @@ class ValueFeatures:
     n_accounts: int = 0  # distinct supplier_id of the sellable listings
     n_identities: int = 0  # distinct supplier identities (= accounts without supplier_groups)
     representative: "Listing | None" = None  # the representative listing if sellable, else the oldest sellable one
+    # ranking-v4 only (D-472 (a)); None = not loaded (every other ranking)
+    peers: "PricePeers | None" = None
+    demand_rotation: float | None = None  # private-inventory rotation of the cluster (H-414)
+    demand_users: int | None = None
 
     @property
     def eligible_listings(self) -> list[Listing]:
@@ -354,21 +491,65 @@ def value_gate(f: ValueFeatures, cfg: Mapping) -> list[str]:
     price_min = g.get("sale_price_min_cop")
     if price_min is not None and (f.sale_price is None or f.sale_price < float(price_min)):
         out.append(REASON_PRICE)
-    if f.margin_rel is None:
-        out.append(REASON_MARGIN_UNKNOWN)
-    elif f.margin_rel < float(g["margin_rel_min"]):
-        out.append(REASON_MARGIN)
+    # ranking-v4 (D-472 (a)) turns the relative-margin rule off (``margin_rel_min`` None): no rule reads the
+    # suggested price, so neither margen_bajo nor margen_desconocido fires
+    margin_rel_min = g.get("margin_rel_min")
+    if margin_rel_min is not None:
+        if f.margin_rel is None:
+            out.append(REASON_MARGIN_UNKNOWN)
+        elif f.margin_rel < float(margin_rel_min):
+            out.append(REASON_MARGIN)
     # ranking-v3 (D-393, D-404, D-405): absolute margin floor, "not a trinket". Independent of margin_rel: a
     # candidate can have margin_rel unknown/low and still be checked here, or pass margin_rel and fail here.
     margin_abs_min = g.get("margin_abs_min_cop")
     if margin_abs_min is not None and f.margin_abs is not None and f.margin_abs < float(margin_abs_min):
         out.append(REASON_MARGIN_ABS)
+    if g.get("cost"):  # ranking-v4 (D-501)
+        out.extend(cost_gate(f.sale_price, f.peers, g["cost"], f.demand_rotation))
     if g.get("require_stock") and f.stock_total <= 0:
         out.append(REASON_STOCK)
     if len(f.title_tokens) <= int(g["generic_title_max_tokens"]):
         out.append(REASON_GENERIC)
     if g.get("require_photo") and f.photo_status in (PHOTO_NONE, PHOTO_BROKEN, PHOTO_PLACEHOLDER):
         out.append(REASON_PHOTO)
+    return out
+
+
+def comparable(cost: float | None, peers: PricePeers | None, min_peers: int, min_ratio: float) -> bool:
+    """The peers describe the cluster's type: ≥ ``min_peers`` of them and a cost ≥ ``min_ratio`` × their median."""
+    return (cost is not None and peers is not None and peers.n >= int(min_peers) and bool(peers.median)
+            and cost >= float(min_ratio) * peers.median - 1e-9)
+
+
+def cost_gate(cost: float | None, peers: PricePeers | None, c: Mapping,
+              rotation: float | None = None) -> list[str]:
+    """ranking-v4 cost rules (pure; D-501). ``cost`` = median supplier price of the sellable listings (``None`` =
+    no listing at ≥ ``min_known_cop``); ``peers`` = :class:`PricePeers` (``None`` = not loaded, same as no peers);
+    ``rotation`` = private-inventory rotation of the cluster (H-414; ``None`` = unknown, no waiver).
+
+    * ``costo_desconocido``: no cost (nothing else is checked).
+    * ``costo_alto``: cost > ``max_cop``.
+    * ``baratija``: cost + ``cod_cost_cop`` > ``max_markup`` × reference cost (the peers' median when
+      :func:`comparable`, else the own cost), unless rotation ≥ ``demand_exempt_rotation``.
+    * ``caro_para_su_tipo``: ≥ ``min_peers_overpriced`` peers and cost ≥ ``overpriced_ratio`` × their median.
+    """
+    if cost is None or cost < float(c.get("min_known_cop") or 0.0):
+        return [REASON_COST_UNKNOWN]
+    out: list[str] = []
+    if c.get("max_cop") is not None and cost > float(c["max_cop"]):
+        out.append(REASON_COST_HIGH)
+    if c.get("cod_cost_cop") is not None and c.get("max_markup") is not None:
+        ref = peers.median if comparable(cost, peers, c.get("min_peers", MIN_PEERS_POSITION),
+                                         c.get("comparable_min_ratio", 0.0)) else cost
+        exempt = (c.get("demand_exempt_rotation") is not None and rotation is not None
+                  and rotation >= float(c["demand_exempt_rotation"]))
+        if cost + float(c["cod_cost_cop"]) > float(c["max_markup"]) * ref + 1e-9 and not exempt:
+            out.append(REASON_TRINKET)
+    n = peers.n if peers is not None else 0
+    ratio = c.get("overpriced_ratio")
+    if (ratio is not None and n >= int(c.get("min_peers_overpriced", 10)) and peers.median
+            and cost >= float(ratio) * peers.median - 1e-9):
+        out.append(REASON_OVERPRICED)
     return out
 
 
@@ -392,17 +573,58 @@ def margin_bucket(margin: float | None, edges: Sequence[float]) -> int:
 
 
 def established_signals(f: ValueFeatures, order: Mapping) -> dict[str, bool]:
-    return {
+    out = {
         "variable": "VARIABLE" in f.product_types and f.max_variations >= int(order["min_variations"]),
         "verified_supplier": bool(f.any_verified),
         "photos": f.max_photos >= int(order["min_photos"]),
         "stock": f.stock_total >= float(order["min_stock_units"]),
     }
+    if order.get("demand_min_rotation") is not None:  # ranking-v4 (D-503): a fifth signal, demand
+        out["demand"] = (f.demand_rotation or 0.0) >= float(order["demand_min_rotation"])
+    return out
+
+
+def position_bucket(position: float, edges: Sequence[float]) -> int:
+    """``len(edges) + 1`` (cheapest: position < edges[0]) … 1 (position ≥ edges[-1])."""
+    return len(edges) + 1 - sum(1 for e in edges if position >= float(e) - 1e-12)
+
+
+def _order_key_position(p_low: float | None, f: ValueFeatures, order: Mapping) -> tuple[float, dict]:
+    """ranking-v4 (D-502): ``band + position_bucket/10 + established/100 + position_fraction/10⁴``."""
+    band = lfdr_band(p_low, order["lfdr_edges"])
+    peers = f.peers
+    known = comparable(f.sale_price, peers, order["min_peers"], order.get("comparable_min_ratio", 0.0)) and (
+        peers.position is not None)
+    pos = peers.position if known else float(order["unknown_position"])
+    bucket = position_bucket(pos, order["position_edges"])
+    signals = established_signals(f, order)
+    n_est = sum(signals.values())
+    frac = min(max(1.0 - pos, 0.0), 0.999999)  # cheaper = larger; stays below the next established step
+    score = band + bucket / 10.0 + n_est / 100.0 + frac / 10**4
+    parts = {
+        "formula": "band + position_bucket/10 + established/100 + position_fraction/10^4",
+        "value": "price_position",
+        "band": band, "lfdr": None if p_low is None else round(1.0 - float(p_low), 6),
+        "price_position": round(pos, 6) if known else None, "position_known": known,
+        "position_note": None if known else (
+            "pocos parecidos" if peers is None or peers.n < int(order["min_peers"]) or not peers.median
+            else "no comparable: cuesta menos de la mitad que sus parecidos"),
+        "n_peers": 0 if peers is None else peers.n,
+        "peer_cost_median": None if peers is None or peers.median is None else round(peers.median, 2),
+        "price_ratio": None if peers is None or peers.ratio is None else round(peers.ratio, 4),
+        "position_bucket": bucket, "position_fraction": round(frac, 6),
+        # generic names the explorer reads (value_score), whatever the value term is
+        "value_bucket": bucket, "value_fraction": round(frac, 6),
+        "established": n_est, "signals": signals,
+    }
+    return round(score, 9), parts
 
 
 def order_key(p_low: float | None, f: ValueFeatures, cfg: Mapping) -> tuple[float, dict]:
     """(``winner_score_v2``, parts) — see the module docstring."""
     order = cfg["order"]
+    if order.get("value") == "price_position":
+        return _order_key_position(p_low, f, order)
     edges = [float(e) for e in order["margin_edges_cop"]]
     band = lfdr_band(p_low, order["lfdr_edges"])
     bucket = margin_bucket(f.margin_bounded, edges)
@@ -445,14 +667,15 @@ def rank_build(inputs: Iterable[RankInput], features: Mapping[int, ValueFeatures
 
     Non-candidates: ``is_deliverable = False`` and no score. Candidates: gate, ``winner_score_v2`` for all of them
     (so an excluded candidate can still be inspected) and ``rank_v2`` = 1…M over the deliverable ones by
-    (−score, −p_low, oldest product_id, cluster_id) — except ``ranking-v3`` (D-468, H-500…H-504), which breaks ties
-    by (−score, −demand_rotation, −demand_users, −p_low, oldest product_id, cluster_id) instead: ``demand`` (per
-    cluster, ``load_demand_features`` / ``tester_export.PrivateInventory``) is only read when
-    ``cfg["version"] == RANKING_V3``. Every other version ignores ``demand`` even if it is passed, so their order
+    (−score, −p_low, oldest product_id, cluster_id) — except ``ranking-v3`` (D-468, H-500…H-504) and ``ranking-v4``,
+    which break ties by (−score, −demand_rotation, −demand_users, −p_low, oldest product_id, cluster_id) instead:
+    ``demand`` (per cluster, ``load_demand_features`` / ``tester_export.PrivateInventory``) is only read for those two
+    versions (ranking-v4 falls back to ``ValueFeatures.demand_rotation`` / ``demand_users`` when ``demand`` is not
+    passed). Every other version ignores ``demand`` even if it is passed, so their order
     stays byte-for-byte what it was before D-468 (regression,
     ``test_rank_build_ranks_only_deliverable_candidates_with_tie_breaks``).
     """
-    use_demand = cfg["version"] == RANKING_V3
+    use_demand = cfg["version"] in (RANKING_V3, RANKING_V4)  # ranking-v4 keeps the D-468 tie-break
     rows: list[RankRow] = []
     ranked: list[tuple] = []
     for inp in inputs:
@@ -480,6 +703,8 @@ def rank_build(inputs: Iterable[RankInput], features: Mapping[int, ValueFeatures
                 inv = (demand or {}).get(inp.cluster_id)
                 if inv is not None:
                     rotation, n_users = float(inv.rotation), int(inv.n_users)
+                elif f.demand_rotation is not None:  # ranking-v4: loaded with the features (attach_price_value)
+                    rotation, n_users = float(f.demand_rotation), int(f.demand_users or 0)
             ranked.append((-score, -rotation, -n_users, -(inp.p_low or 0.0), f.min_product_id or 0,
                           inp.cluster_id, row))
     ranked.sort(key=lambda t: t[:6])
@@ -519,7 +744,29 @@ def gate_values(f: ValueFeatures) -> dict:
         "max_photos": f.max_photos,
         "supplier_verified": f.any_verified,
         "n_listings": f.n_listings,
+        **_peer_values(f),
     }
+
+
+def _peer_values(f: ValueFeatures) -> dict:
+    """ranking-v4 only (``f.peers`` loaded): the price position the cost gate and the order looked at. Nothing for
+    the other rankings, so their ``gate.values`` stay byte-for-byte what they were. ``price_position`` is left out
+    when the peers are not :func:`comparable` (fewer than ``MIN_PEERS_POSITION`` or a cost under half their median;
+    the API filters on the JSON key: a JSON null would compare as a number)."""
+    p = f.peers
+    if p is None:
+        return {}
+    out = {"n_peers": p.n,
+           "peer_cost_median": None if p.median is None else round(p.median, 2),
+           "peer_cost_p25": None if p.p25 is None else round(p.p25, 2),
+           "peer_cost_p75": None if p.p75 is None else round(p.p75, 2),
+           "price_ratio": None if p.ratio is None else round(p.ratio, 4),
+           "demand_rotation": f.demand_rotation, "demand_users": f.demand_users}
+    cmp = RANKINGS[RANKING_V4]["gate"]["cost"]["comparable_min_ratio"]
+    out["comparable"] = comparable(f.sale_price, p, MIN_PEERS_POSITION, cmp)
+    if p.position is not None and out["comparable"]:
+        out["price_position"] = round(p.position, 6)
+    return out
 
 
 # ── SQL ──────────────────────────────────────────────────────────────────────
@@ -533,6 +780,18 @@ def _rows(sql: str, params: list | None = None) -> list[tuple]:
     with connection.cursor() as cur:
         cur.execute(sql, params or [])
         return cur.fetchall()
+
+
+def _iter_rows(sql: str, params: list | None = None, size: int = 20000):
+    """Rows of ``sql`` in batches of ``size`` Python tuples (not one list of every row: the ranking-v4 peers of a
+    2,000-cluster chunk are ~300k rows)."""
+    with connection.cursor() as cur:
+        cur.execute(sql, params or [])
+        while True:
+            batch = cur.fetchmany(size)
+            if not batch:
+                return
+            yield from batch
 
 
 def _f(x) -> float | None:
@@ -651,6 +910,8 @@ def load_value_features(build: str, cluster_ids: Sequence[int] | None = None, cf
                               for x in f.listings]
     for f in feats.values():
         f.finalize(cfg, price_min_cop=price_min_cop, margin_max_plausible=margin_max_plausible)
+    if (cfg.get("order") or {}).get("value") == "price_position":  # ranking-v4 (D-502, D-503)
+        attach_price_value(build, feats, cfg, identity_version=identity_version, price_min_cop=price_min_cop)
     return feats
 
 
@@ -690,6 +951,115 @@ def load_demand_features(build: str, cluster_ids: Sequence[int] | None = None) -
         inv = te.summarize_private_inventory(entries, None if sup is None else int(sup))
         acc[cid] = acc.get(cid, te.EMPTY_PRIVATE) + inv
     return acc
+
+
+def load_price_peers(build: str, cluster_ids: Sequence[int], *, own_cost: Mapping[int, float | None] | None = None,
+                     lanes: Sequence[str] = PEER_LANES, price_min_cop: float = 1000.0,
+                     identity_version: str | None = "auto", chunk: int = 1000,
+                     group_of: Mapping | None = None) -> dict[int, PricePeers]:
+    """Cost of the same-type products of each cluster (ranking-v4, D-502; read-only, ``chunk`` clusters per query).
+
+    Peers of a cluster = the ``candidate_pairs`` neighbours (any build of pairs present: they describe today's
+    catalogue) through a lane in ``lanes`` of any of its sellable listings (active, ``ELIGIBLE_LISTING_KINDS``, a
+    supplier, cost ≥ ``price_min_cop``) that are sellable too, are not in the cluster and belong to **another**
+    supplier identity (``supplier_groups`` of ``identity_version``): what other suppliers charge for products of the
+    same type. Each peer product counts once. ``own_cost`` = ``{cluster_id: cost}`` (``ValueFeatures.sale_price``);
+    without it, the median cost of the cluster's sellable listings. Clusters without peers get ``n = 0``.
+    """
+    ids = [int(c) for c in cluster_ids]
+    if not ids or not _table_exists("candidate_pairs"):
+        return {c: PricePeers(n=0, own_cost=(own_cost or {}).get(c)) for c in ids}
+    if group_of is None:
+        group_of = si.load_group_map(_peer_identity_version(build, identity_version))
+    kinds = list(ELIGIBLE_LISTING_KINDS)
+    out: dict[int, PricePeers] = {}
+    for i in range(0, len(ids), chunk):
+        part = ids[i: i + chunk]
+        own_pids: dict[int, set] = {c: set() for c in part}
+        own_idents: dict[int, set] = {c: set() for c in part}
+        own_costs: dict[int, list] = {c: [] for c in part}
+        for cid, pid, sup, cost in _iter_rows(
+            """SELECT m.cluster_id, p.product_id, p.supplier_id, p.sale_price::float8
+               FROM cluster_membership_v2 m
+               JOIN clusters_v2 c ON c.cluster_id = m.cluster_id
+               JOIN products p ON p.product_id = m.product_id
+               WHERE c.build_version = %s AND m.cluster_id = ANY(%s) AND m.level = 'PRODUCT' AND p.is_active
+                 AND p.listing_kind = ANY(%s) AND p.supplier_id IS NOT NULL AND p.sale_price >= %s""",
+            [build, part, kinds, float(price_min_cop)],
+        ):
+            cid = int(cid)
+            own_pids[cid].add(int(pid))
+            own_idents[cid].add(si.identity_of(group_of, int(sup)) or int(sup))
+            own_costs[cid].append(float(cost))
+        peer_costs: dict[int, dict] = {c: {} for c in part}
+        for cid, other, sup, cost in _iter_rows(
+            """WITH mem AS (
+                   SELECT m.cluster_id, p.product_id
+                   FROM cluster_membership_v2 m
+                   JOIN clusters_v2 c ON c.cluster_id = m.cluster_id
+                   JOIN products p ON p.product_id = m.product_id
+                   WHERE c.build_version = %s AND m.cluster_id = ANY(%s) AND m.level = 'PRODUCT' AND p.is_active
+                     AND p.listing_kind = ANY(%s) AND p.supplier_id IS NOT NULL AND p.sale_price >= %s
+               ), nb AS (
+                   SELECT mem.cluster_id, cp.pid_b AS other FROM mem
+                   JOIN candidate_pairs cp ON cp.pid_a = mem.product_id WHERE cp.lanes ?| %s
+                   UNION
+                   SELECT mem.cluster_id, cp.pid_a FROM mem
+                   JOIN candidate_pairs cp ON cp.pid_b = mem.product_id WHERE cp.lanes ?| %s
+               )
+               SELECT nb.cluster_id, q.product_id, q.supplier_id, q.sale_price::float8
+               FROM nb JOIN products q ON q.product_id = nb.other
+               WHERE q.is_active AND q.listing_kind = ANY(%s) AND q.supplier_id IS NOT NULL
+                 AND q.sale_price >= %s""",
+            [build, part, kinds, float(price_min_cop), list(lanes), list(lanes), kinds, float(price_min_cop)],
+        ):
+            cid, other = int(cid), int(other)
+            if other in own_pids[cid] or (si.identity_of(group_of, int(sup)) or int(sup)) in own_idents[cid]:
+                continue
+            peer_costs[cid][other] = float(cost)
+        for cid in part:
+            if own_cost is not None and cid in own_cost:
+                oc = own_cost[cid]
+            else:
+                oc = float(statistics.median(own_costs[cid])) if own_costs[cid] else None
+            out[cid] = price_peers(oc, peer_costs[cid].values())
+    return out
+
+
+def _peer_identity_version(build: str, requested: str | None) -> str | None:
+    """Identities that exclude a cluster's own supplier from its peers: ``requested`` unless ``auto``; with ``auto``
+    the version the build counted (``clusters_v2.supplier_identity_version``) if ``supplier_groups`` still has it,
+    else the default one, else the newest version present (``--replace-version`` keeps only one), else accounts."""
+    req = (requested or "auto").strip()
+    if req.lower() != "auto":
+        return si.resolve_version(req)
+    if not si.table_available():
+        return None
+    tried = [r[0] for r in _rows("SELECT DISTINCT supplier_identity_version FROM clusters_v2 WHERE build_version = %s "
+                                 "AND supplier_identity_version IS NOT NULL", [build])]
+    for v in [*tried, si.DEFAULT_IDENTITY_VERSION]:
+        if v and si.rows_count(v):
+            return v
+    newest = _rows("SELECT version FROM supplier_groups GROUP BY version ORDER BY max(created_at) DESC LIMIT 1")
+    return newest[0][0] if newest else None
+
+
+def attach_price_value(build: str, feats: Mapping[int, ValueFeatures], cfg: Mapping, *,
+                       identity_version: str | None = "auto", price_min_cop: float = 1000.0) -> None:
+    """ranking-v4 (D-502, D-503): load the price peers and the private-inventory demand of ``feats`` into each
+    :class:`ValueFeatures` (``peers``, ``demand_rotation``, ``demand_users``). Read-only; mutates ``feats``."""
+    ids = list(feats)
+    if not ids:
+        return
+    lanes = (cfg.get("order") or {}).get("peer_lanes") or PEER_LANES
+    peers = load_price_peers(build, ids, own_cost={c: f.sale_price for c, f in feats.items()}, lanes=lanes,
+                             price_min_cop=price_min_cop, identity_version=identity_version)
+    demand = load_demand_features(build, ids)
+    for cid, f in feats.items():
+        f.peers = peers.get(cid, PricePeers(n=0, own_cost=f.sale_price))
+        inv = demand.get(cid)
+        f.demand_rotation = 0.0 if inv is None else float(inv.rotation)
+        f.demand_users = 0 if inv is None else int(inv.n_users)
 
 
 # ── persistence (only the ranking-v2 columns) ────────────────────────────────

@@ -1,0 +1,3 @@
+clusters | dif_ganancia_p50_cop | dif_ganancia_p75_cop | dif_costo_p50_cop | dif_sugerido_p50_cop | pct_dif_ganancia_ge_20000 | pct_dif_ganancia_ge_mediana | pct_dif_sug_mayor_que_dif_costo
+17645 | 19900 | 35000 | 10100 | 25000 | 49.8 | 45.7 | 76.4
+-- 1 filas

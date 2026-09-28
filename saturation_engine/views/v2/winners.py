@@ -2,7 +2,8 @@
 
 from __future__ import annotations
 
-from django.db.models import Case, Count, F, IntegerField, Q, Value, When
+from django.db.models import Case, Count, F, FloatField, IntegerField, Q, Value, When
+from django.db.models.expressions import OrderBy
 from django.db.models.fields.json import KeyTextTransform, KeyTransform
 from django.db.models.functions import Cast, Coalesce
 from rest_framework.response import Response
@@ -35,6 +36,12 @@ from .common import (
 )
 from .serializers import WINNER_STATUSES, WinnerCardSerializer
 
+def _gate_value(key: str):
+    """``explorer_breakdown.gate.values.<key>`` as a float (ranking-v4 price position, D-472 (a); NULL if absent)."""
+    return Cast(KeyTextTransform(key, KeyTransform("values", KeyTransform("gate", "explorer_breakdown"))),
+                FloatField())
+
+
 #: ``?ordering=`` → ORDER BY. A leading ``-`` flips the default direction.
 ORDERINGS = {
     "score": (F("winner_score").desc(nulls_last=True), F("rank").asc(nulls_last=True)),
@@ -51,6 +58,10 @@ ORDERINGS = {
     "margin_pct": (F("value_margin_rel").desc(nulls_last=True), F("value_score").desc(nulls_last=True)),
     "demand": (F("demand_users").desc(nulls_last=True), F("demand_units").desc(nulls_last=True),
                F("value_score").desc(nulls_last=True)),
+    # D-472 (a): the cost is the only trusted price; position = share of same-type products from other suppliers
+    # that are cheaper (explorer gate ranking-v4; clusters without enough peers go last)
+    "cost": (F("value_sale_price").asc(nulls_last=True), F("value_score").desc(nulls_last=True)),
+    "position": (_gate_value("price_position").asc(nulls_last=True), F("value_score").desc(nulls_last=True)),
 }
 #: Orderings that read P(S ≤ m) of the chosen view.
 M_ORDERINGS = ("score_m", "p_m")
@@ -100,7 +111,7 @@ def explorer_counts(build: str | None, value_q: Q | None = None) -> dict | None:
 
 
 def _flip(expr):
-    return F(expr.expression.name).asc(nulls_last=True) if expr.descending else F(expr.expression.name).desc(nulls_last=True)
+    return OrderBy(expr.expression, descending=not expr.descending, nulls_last=True)
 
 
 def _tier_q(tiers: list[str]) -> Q:
@@ -229,7 +240,9 @@ class WinnersV2View(APIView):
                                 ("min_margin_pct", "value_margin_rel__gte", 1.0),
                                 ("min_price", "value_sale_price__gte", None),
                                 ("max_price", "value_sale_price__lte", None),
-                                ("min_demand", "demand_users__gte", None)):
+                                ("min_demand", "demand_users__gte", None),
+                                # D-472 (a): at most this price position among same-type products (0 = cheapest)
+                                ("max_position", "explorer_breakdown__gate__values__price_position__lte", 1.0)):
             v = _float_param(params, name, errors, hi=hi)
             if v is not None:
                 qs = qs.filter(**{field: v})

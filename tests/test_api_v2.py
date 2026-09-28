@@ -449,6 +449,35 @@ class WinnersV2Tests(V2Base):
         assert cards[f9]["markup_warning"] is True and cards[f9]["explorer"]["markup_warning"] is True
         assert cards[f]["markup_warning"] is None  # no markup value stored for it
 
+    def test_ranking_v4_price_position_ordering_filter_and_card(self):
+        # D-472 (a): with the ranking-v4 gate the explorer stores the price position among same-type products in
+        # explorer_breakdown.gate.values (no key when there are too few peers); the API orders and filters on it
+        self._explorer_rows()
+        f, b, f9 = self.c_fountain.pk, self.c_brush.pk, self.c_f9.pk
+        for w, pos, med, n in ((self.w_fountain, 0.1, 45000.0, 12), (self.w_f9, 0.7, 18000.0, 30), (self.w_brush, None, None, 3)):
+            xb = dict(WinnerV2.objects.get(pk=w.pk).explorer_breakdown)
+            vals = {**xb["gate"]["values"], "n_peers": n, "peer_cost_median": med}
+            if pos is not None:
+                vals["price_position"] = pos
+            xb["gate"] = {**xb["gate"], "source": "computed:ranking-v4", "values": vals}
+            xb["order"] = {"value": "price_position", "value_bucket": 5, "established": 1, "signals": {"stock": True}}
+            WinnerV2.objects.filter(pk=w.pk).update(explorer_breakdown=xb)
+        assert self.ids("/api/v2/winners/?max_suppliers=4&ordering=position") == [f, f9, b]  # unknown last
+        assert self.ids("/api/v2/winners/?max_suppliers=4&ordering=-position") == [f9, f, b]
+        assert self.ids("/api/v2/winners/?max_suppliers=4&ordering=cost") == [b, f9, f]  # value_sale_price asc
+        assert self.ids("/api/v2/winners/?max_suppliers=4&max_position=0.5") == [f]
+        assert self.ids("/api/v2/winners/?max_suppliers=4&max_position=0.7") == [f, f9]
+        d = self.client.get("/api/v2/winners/?max_suppliers=4&max_position=0.5").json()
+        assert d["explorer_counts"]["4"] == {"view": 1, "deliverable": 1}  # the chips count with the filter
+        x = {c["cluster_id"]: c for c in d["results"]}[f]["explorer"]
+        assert x["value_basis"] == "price_position" and x["price_position"] == 0.1 and x["n_peers"] == 12
+        assert x["peer_cost_median"] == 45000.0 and x["sale_price"] == 30000
+        assert x["suggested_price"] == 45000  # still there, secondary
+        xb_b = {c["cluster_id"]: c for c in self.client.get("/api/v2/winners/?max_suppliers=4").json()["results"]}[b]
+        assert xb_b["explorer"]["price_position"] is None and xb_b["explorer"]["n_peers"] == 3
+        for qs in ("max_position=2", "max_position=-0.1", "max_position=x"):
+            assert self.client.get(f"/api/v2/winners/?max_suppliers=4&{qs}").status_code == 400, qs
+
     def test_invalid_params_are_400(self):
         for qs in ("status=FOO", "tier=HUGE", "min_p=abc", "min_p=1.5", "ordering=bogus"):
             r = self.client.get(f"/api/v2/winners/?{qs}")

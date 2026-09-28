@@ -2166,3 +2166,29 @@ Formato: **ID · Fecha · Título** → Contexto / Opciones / Decisión / Eviden
 - **Contexto:** aclaración del dueño (≈ 09:00) tras ver el reloj Kairos y sus vecinos (`docs/evidencia/informe-28/04-reloj-kairos-vs-vecinos.png`): son relojes distintos, pero «es como vender camisetas verdes, rojas y azules»: productos de catálogo, no el producto único con el que un dropshipper se casa. Contraejemplo del propio dueño: peluche de oso de juguete ≠ peluche térmico para cólicos (misma palabra, función distinta).
 - **Decisión:** el tipo de producto se define por **función para el comprador**; cada tipo se marca «de catálogo / variedad» (muchos modelos intercambiables: relojes de moda, camisetas, colonias, tendidos, bolsos…) o «héroe» (función distintiva). Los productos de tipos de catálogo se **agrupan** bajo su tipo en la lista (tarjeta de grupo con modelos y proveedores) y no ocupan la cabeza como ganadores únicos; los héroe siguen individuales con su competencia de tipo. Lo implementa el agente-competencia-tipo (rama `feat/competencia-tipo`), medido en `cv2.7` y aplicado a `cv2.8` con `--explorer-only`.
 - **Estado:** vigente. Actor: orquestador-noche-27 (09:24).
+<!-- agente-precio: D-500 … D-504 (rama feat/ranking-v4; propuestas hasta que el orquestador las adopte) -->
+
+## D-500 · 2026-09-28 · (propuesta) `ranking-v4` para `cv2.8`: el valor se mide por el costo y la posición de precio, nunca por el precio sugerido
+- **Contexto:** D-472 (a); H-520 (el sugerido no es precio de mercado); H-523 (efecto en `cv2.7`).
+- **Decisión propuesta:** fusionar `feat/ranking-v4` y, cuando `cv2.8` esté puntuado, aplicar `score_winners_v2 --build cv2.8 --ranking ranking-v4 --ranking-only` y después `--explorer-only --explorer-gate ranking-v4` (sin repuntuar ni migrar). El sugerido y los márgenes quedan solo como dato secundario «del proveedor, no verificado». No se publica un «precio de mercado estimado»: no se puede derivar sin el sugerido (H-520); en su lugar se muestra la mediana de **costos** de productos parecidos.
+- **Estado:** propuesta. Actor: agente-precio. Evidencia: [2026-09-28-ranking-v4.md](../evidencia/2026-09-28-ranking-v4.md) §6.
+
+## D-501 · 2026-09-28 · (propuesta) Compuerta de costo de `ranking-v4`: sin reglas de margen; `costo_desconocido`, `costo_alto` (> 150,000), `baratija` por el costo de un pedido contraentrega y `caro_para_su_tipo` (≥ 2× sus parecidos)
+- **Contexto:** H-520, H-521, H-522, H-424 (economía contraentrega, research 06).
+- **Decisión propuesta:** `gate.cost` = {`min_known_cop` 1,000; `max_cop` 150,000; `cod_cost_cop` 30,500; `max_markup` 3.2; `demand_exempt_rotation` 50; `comparable_min_ratio` 0.5; `overpriced_ratio` 2.0 con `min_peers_overpriced` 10}. `baratija` = costo + 30,500 > 3.2 × costo de referencia (mediana de los parecidos comparables; si no hay, el propio costo), salvo rotación ≥ 50. Se mantienen `listing_kind`, `sin_stock`, `titulo_generico` y `sin_foto` de v2m. Sensibilidad en H-523 (el número de entregables depende sobre todo de `max_markup` y del costo por pedido).
+- **Estado:** propuesta. Actor: agente-precio.
+
+## D-502 · 2026-09-28 · (propuesta) Posición de precio: parecidos = vecinos por título de otras identidades; solo cuentan si son comparables; sin parecidos comparables la posición es neutra
+- **Contexto:** H-522, H-523 (el primer diseño premiaba artículos que eran otro producto).
+- **Decisión propuesta:** parecidos = vecinos de `candidate_pairs` por `title_knn_bge`, `title_knn_minilm` o `title_core_exact`, vendibles, fuera del clúster y de otra identidad; comparables si son ≥ 5 y el costo es ≥ 0.5 × su mediana. Orden `banda + cubeta_posición/10 + señales/100 + fracción/10⁴` (cubeta 5 = entre el 20 % más barato … 1 = el 20 % más caro; 3 = neutra). Los carriles visuales no cuentan (parecido por foto no es mismo tipo).
+- **Estado:** propuesta. Actor: agente-precio.
+
+## D-503 · 2026-09-28 · (propuesta) La demanda del inventario privado entra en `ranking-v4` como quinta señal, desempate y dispensa de `baratija`
+- **Contexto:** H-414, H-415, H-521, D-468/D-480 (desempate por demanda en v3).
+- **Decisión propuesta:** señal `demand` = rotación ≥ 1 unidad; desempate de D-468 (rotación, usuarios, P(S ≤ 2), `product_id`); rotación ≥ 50 dispensa `baratija` (80 candidatos de `cv2.7` pasan solo por eso; sin la dispensa, 248 de alta rotación en vez de 328). Sigue siendo un indicio de semántica inferida, no ventas confirmadas.
+- **Estado:** propuesta. Actor: agente-precio.
+
+## D-504 · 2026-09-28 · (propuesta) La UI del explorador lleva el costo y la posición de precio; la ganancia del proveedor deja de ser filtro por defecto; procesos Django con un hilo de BLAS
+- **Contexto:** D-472 (a); H-524.
+- **Decisión propuesta:** (1) tarjeta con **Costo**, **Parecidos** (mediana) y «más barato que el N % de M parecidos»; «Sugerido proveedor* — no verificado» y la ganancia en gris; sin filtro de ganancia por defecto (antes ≥ 20,000, D-393); filtro «Precio frente a parecidos» (`max_position`) y órdenes «Más barato frente a parecidos» (`position`) y «Costo más bajo» (`cost`); «solo con valor» en lugar de «solo con margen real». Implementado en `feat/ranking-v4`. (2) Lanzar los `manage.py` de ranking, explorador, informes y la API con `OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1` (≈ 1 GB menos comprometido por proceso, H-524).
+- **Estado:** propuesta (1 implementada en la rama, sin fusionar). Actor: agente-precio.

@@ -1,0 +1,6 @@
+identidades | clusters | costo_maxmin_p50 | sugerido_maxmin_p50 | costo_maxmin_p75 | sugerido_maxmin_p75 | markup_maxmin_p50 | costo_cv_p50 | sugerido_cv_p50 | pct_sug_mas_disperso | pct_sug_menos_disperso | pct_sug_ratio_ge_1_5 | pct_costo_ratio_ge_1_5
+2 | 11577 | 1.250 | 1.365 | 1.600 | 1.800 | 1.264 | 0.157 | 0.218 | 56.9 | 38.6 | 40.3 | 30.5
+3-4 | 4453 | 1.568 | 1.841 | 2.020 | 2.421 | 1.578 | 0.225 | 0.299 | 66.0 | 33.3 | 72.4 | 56.6
+5+ | 1615 | 2.008 | 2.500 | 2.660 | 3.287 | 2.000 | 0.259 | 0.328 | 74.9 | 24.8 | 96.3 | 86.4
+ | 17645 | 1.379 | 1.545 | 1.842 | 2.167 | 1.388 | 0.191 | 0.259 | 60.9 | 36.0 | 53.5 | 42.2
+-- 4 filas

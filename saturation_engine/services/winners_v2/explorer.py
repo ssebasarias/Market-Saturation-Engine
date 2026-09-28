@@ -177,19 +177,43 @@ def select_views(rows: Sequence[ExplorerRow], *, alpha: float, lfdr_max: float,
 
 # ── value gate on every cluster with k ≤ 4 ────────────────────────────────────
 def _value_score(order: Mapping | None) -> float | None:
+    """The m-independent part of ``winner_score_v2``: value bucket/10 + established/100 + value fraction/10⁴. The
+    value term is the margin (ranking-v2…v3) or the price position (ranking-v4, ``value_bucket``/``value_fraction``;
+    D-472 (a))."""
     if not order:
         return None
-    return round(float(order.get("margin_bucket") or 0) / 10.0 + float(order.get("established") or 0) / 100.0
-                 + float(order.get("margin_fraction") or 0.0) / 10**4, 9)
+    if "value_bucket" in order:
+        bucket, frac = order.get("value_bucket"), order.get("value_fraction")
+    else:
+        bucket, frac = order.get("margin_bucket"), order.get("margin_fraction")
+    return round(float(bucket or 0) / 10.0 + float(order.get("established") or 0) / 100.0
+                 + float(frac or 0.0) / 10**4, 9)
+
+
+#: ranking-v4 order parts (D-472 (a)); only copied when present, so older gates keep their exact breakdown
+_ORDER_KEYS_V4 = ("value", "value_bucket", "value_fraction", "price_position", "position_known", "position_bucket",
+                  "n_peers", "peer_cost_median", "price_ratio")
 
 
 def _order_parts(order: Mapping) -> dict:
     keep = ("margin_bounded", "margin_bucket", "margin_fraction", "established", "signals")
-    return {k: order.get(k) for k in keep}
+    out = {k: order.get(k) for k in keep}
+    out.update({k: order[k] for k in _ORDER_KEYS_V4 if k in order})
+    return out
 
 
 GATE_VALUE_KEYS = ("sale_price", "suggested_price", "margin_rel", "margin_abs", "markup", "stock_total",
                    "photo_status", "n_listings", "max_variations", "max_photos", "supplier_verified", "image_url")
+#: ranking-v4 gate values (price peers, D-502); only copied when present (``ranking.gate_values`` omits them for
+#: the other rankings and omits ``price_position`` without enough peers)
+GATE_VALUE_KEYS_V4 = ("n_peers", "peer_cost_median", "peer_cost_p25", "peer_cost_p75", "price_position",
+                      "price_ratio")
+
+
+def _gate_value_subset(vals: Mapping) -> dict:
+    out = {k: vals.get(k) for k in GATE_VALUE_KEYS}
+    out.update({k: vals[k] for k in GATE_VALUE_KEYS_V4 if k in vals})
+    return out
 
 
 def attach_value(rows: Sequence[ExplorerRow], ranking_cfg: Mapping, *,
@@ -212,7 +236,7 @@ def attach_value(rows: Sequence[ExplorerRow], ranking_cfg: Mapping, *,
         gate, order = rb.get("gate") or {}, rb.get("order") or {}
         if rb.get("candidate") and "failed" in gate and gate.get("values") is not None and order:
             r.gate_failed = list(gate["failed"])
-            r.values = {k: gate["values"].get(k) for k in GATE_VALUE_KEYS}
+            r.values = _gate_value_subset(gate["values"])
             r.order = _order_parts(order)
             r.value_score = _value_score(order)
             r.gate_source = f"ranking_breakdown:{rb.get('version')}"
@@ -233,8 +257,7 @@ def attach_value(rows: Sequence[ExplorerRow], ranking_cfg: Mapping, *,
                     continue
                 r.gate_failed = rk.value_gate(f, ranking_cfg)
                 _score, parts = rk.order_key(None, f, ranking_cfg)
-                vals = rk.gate_values(f)
-                r.values = {k: vals.get(k) for k in GATE_VALUE_KEYS}
+                r.values = _gate_value_subset(rk.gate_values(f))
                 r.order = _order_parts(parts)
                 r.value_score = _value_score(parts)
                 r.gate_source = f"computed:{ranking_cfg['version']}"
@@ -317,6 +340,7 @@ def _brief(r: ExplorerRow, m: int, lfdr_edges: Sequence[float]) -> dict:
             "score_m": r.score_m(m, lfdr_edges), "sale_price": v.get("sale_price"),
             "suggested_price": v.get("suggested_price"), "margin_abs": v.get("margin_abs"),
             "margin_rel": v.get("margin_rel"), "stock": v.get("stock_total"), "demand_users": r.demand_users,
+            "price_position": v.get("price_position"), "peer_cost_median": v.get("peer_cost_median"),
             "demand_units": r.demand_units, "p_source": r.p_source}
 
 

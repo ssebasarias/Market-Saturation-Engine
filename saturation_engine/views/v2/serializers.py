@@ -56,6 +56,12 @@ class ExplorerSerializer(serializers.Serializer):
     margin_bounded = serializers.FloatField(allow_null=True)
     markup = serializers.FloatField(allow_null=True)
     markup_warning = serializers.BooleanField(allow_null=True)  # D-395: suggested > 5 × supplier price
+    # D-472 (a), ranking-v4: price position among same-type products from other suppliers (the value basis)
+    value_basis = serializers.CharField(allow_null=True, required=False)  # price_position / margin
+    n_peers = serializers.IntegerField(allow_null=True, required=False)
+    peer_cost_median = serializers.FloatField(allow_null=True, required=False)
+    price_position = serializers.FloatField(allow_null=True, required=False)  # 0 = cheapest, 1 = dearest
+    price_ratio = serializers.FloatField(allow_null=True, required=False)  # cost / peer_cost_median
     stock = serializers.FloatField(allow_null=True)
     established = serializers.IntegerField(allow_null=True)
     signals = serializers.DictField(child=serializers.BooleanField(), allow_null=True)

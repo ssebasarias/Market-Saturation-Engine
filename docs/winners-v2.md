@@ -555,6 +555,53 @@ frente a otros sin ninguna, nunca al revés, y no toca bandas, compuerta ni el c
 `py -m pytest -q tests/test_winners_v2_ranking.py` → 35 passed (31 antes + 4 nuevos); suite completa del worktree
 `feat/ranking-v3-demanda` → 1,341 passed.
 
+### 12.10 `ranking-v4`: valor por costo y posición de precio, sin el precio sugerido (D-472 (a); **propuesta** D-500…D-504)
+
+Pedido del dueño (28 sep): el sugerido del proveedor —y la «ganancia» que sale de él— suele estar inflado; solo es
+fiable lo que el proveedor cobra. Medido (H-520, [evidencia](evidencia/2026-09-28-ranking-v4.md) §1): sugerido/costo
+p50 1.55×, p95 3.20×, pero p90 8.46× bajo 5,000 COP y > 3.2× en el 22 % de lo que cuesta < 10,000; entre proveedores
+del **mismo** producto (17,645 clústeres de `cv2.7` con ≥ 2 identidades) el sugerido varía **más** que el costo (máx/mín
+mediano 1.545 frente a 1.379; más disperso en el 60.9 %) y la ganancia prometida difiere ≥ 20,000 COP en la mitad de
+los clústeres. No es un precio de mercado; no se usa para filtrar ni ordenar, y no se deriva de él ningún «precio de
+mercado estimado».
+
+`RANKINGS["ranking-v4"]` = `ranking-v3` sin ninguna regla ni término que lea el sugerido:
+
+- **Compuerta**: las reglas de v2m sin precio (`listing_kind`, `sin_stock`, `titulo_generico`, `sin_foto` con fotos
+  marcador) y `gate.cost`: `costo_desconocido` (sin listado ≥ 1,000 COP); `costo_alto` (> 150,000: el ticket típico
+  contraentrega, research 06); `baratija` (costo + 30,500 > 3.2 × costo de referencia — 30,500 = costo mínimo de un
+  pedido contraentrega entregado, H-424; 3.2 = p95 de los propios sugeridos; referencia = mediana de los parecidos si son
+  comparables, si no el propio costo —entonces costo < 13,864—; dispensada con rotación ≥ 50); `caro_para_su_tipo`
+  (≥ 10 parecidos y costo ≥ 2 × su mediana). Sin `margen_bajo`, `margen_desconocido` ni `margen_absoluto_bajo`.
+- **Parecidos** (`ranking.load_price_peers`, H-522): vecinos de `candidate_pairs` por carriles de título
+  (`title_knn_bge`, `title_knn_minilm`, `title_core_exact`) de los listados vendibles del clúster, vendibles, fuera del
+  clúster y de **otra** identidad. **Comparables** si son ≥ 5 y el costo es ≥ 0.5 × su mediana (solo el 1.1 % de los
+  proveedores del mismo producto están por debajo; más barato que eso es otro producto). 94 % de los candidatos de
+  `cv2.7` tienen ≥ 5 parecidos (mediana 67); 75 % son comparables.
+- **Orden**: `winner_score_v2 = banda + cubeta_posición/10 + señales/100 + fracción_posición/10⁴`; cubeta 5 = entre el
+  20 % más barato de sus parecidos … 1 = el 20 % más caro; 3 = neutra (sin parecidos comparables). Señales: las 4 de v2
+  + `demand` (rotación ≥ 1). Desempate de §12.9.1 (demanda, luego `p_low`, `product_id`).
+- **Datos secundarios**: `gate.values` conserva sugerido, márgenes y markup, y añade `n_peers`, `peer_cost_median`,
+  `peer_cost_p25/p75`, `price_ratio`, `comparable`, `price_position` (solo si comparable) y la demanda. La UI los muestra
+  como «Sugerido proveedor* (no verificado)» en gris; la columna principal es **Costo** y **Parecidos**.
+
+**Efecto en `cv2.7`** (simulación de solo lectura, sin repuntuar; [evidencia §4](evidencia/2026-09-28-ranking-v4.md)):
+
+| | `ranking-v3` | `ranking-v4` |
+|---|---:|---:|
+| Entregables (49,802 candidatos) | 20,457 | **29,032** (siguen 14,458 · salen 5,999 · entran 14,574) |
+| De alta rotación (H-415; 418 candidatos de 799 clústeres) | 130 | **328** |
+| Costo p50 de los entregables | 42,800 | 32,000 |
+| Entregables con sugerido ≥ 5× el costo | 2.2 % | 0.6 % |
+
+Un primer diseño (`tipo_baratija` = mediana de los parecidos < 14,000, posición sin la regla de comparables) daba 35,105
+entregables con un top-20 de artículos de 1,000–2,500 COP «más baratos que su tipo» porque sus vecinos eran otros
+productos (H-523); se reemplazó. `ranking-v1`…`v3` no cambian (regresión: `tests/test_winners_v2_ranking*.py`).
+
+Uso: `score_winners_v2 --build <b> --ranking ranking-v4 [--ranking-only]` y `--explorer-only --explorer-gate
+ranking-v4`; API `ordering=cost|position`, `max_position`. Con `OPENBLAS_NUM_THREADS=1` el proceso compromete ≈ 1 GB
+menos (H-524). Tests: `tests/test_winners_v2_ranking_v4.py` (33), `tests/test_api_v2.py`.
+
 ## 13. Base de verificación `claude` y etiquetas superpuestas al build (`wv2.4`, **propuesta** D-321)
 
 **Problema.** En `cv2.5` el 39 % de los candidatos (20,200) sale VERIFIED o UNVERIFIED sin que nadie haya mirado un par, y
