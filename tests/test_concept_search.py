@@ -83,6 +83,7 @@ CATALOGUE += [(120 + i, "Irrigador oral" if i < 5 else "Irrigador dental") for i
 CATALOGUE += [(140 + i, "Crema dental") for i in range(8)]
 CATALOGUE += [(160 + i, "Cojin sala") for i in range(10)]
 CATALOGUE += [(180 + i, "Crema reafirmante") for i in range(10)]  # «reafirmante» alone is mostly creams
+CATALOGUE += [(300 + i, "Taza ceramica") for i in range(150)]  # the rest of the catalogue (for the lift of a word)
 
 
 @pytest.fixture(scope="module")
@@ -188,6 +189,16 @@ def test_unique_combination_is_undetermined_and_generic_words_are_not_hooks(idx)
     assert z.kind == "noun" and z.hook is None  # «cómodas» is a generic word: the concept is the noun
     a = cs.derive_concept(["Alcoholimetro digital sin contacto"], big)
     assert a.noun != "digital"  # a generic word never makes the noun
+    # «sport» is written with every kind of product: with «zapatillas» it is no more common than anywhere (lift < 1)
+    sport = [(400 + i, f"{n} sport") for i, n in enumerate(["Gorra", "Botella", "Maleta", "Toalla", "Reloj", "Gafas",
+                                                             "Medias", "Camiseta", "Short", "Guantes"] * 3)]
+    sport += [(500 + i, "Zapatillas urbanas") for i in range(20)]
+    big2 = cs.SearchIndex.build(list(range(9000, 9000 + len(cat) + len(sport) + 2)),
+                                [i for i, _ in cat + sport] + [70, 71],
+                                [t for _, t in cat + sport] + ["Zapatillas sport", "Zapatillas sport dama"])
+    zs = cs.derive_concept(["Zapatillas sport"], big2)
+    lift = {x["use"]: x["lift"] for x in zs.notes["attrs"]}
+    assert lift["sport"] < 1 and zs.kind == "noun"
 
 
 def test_semantic_recall_adds_near_identical_titles_without_the_hook(idx):

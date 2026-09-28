@@ -218,6 +218,14 @@ class SearchIndex:
     def __len__(self) -> int:
         return len(self.pids)
 
+    @property
+    def n_all_identities(self) -> int:
+        """Distinct supplier identities of the catalogue."""
+        n = self.__dict__.get("_n_all")
+        if n is None:
+            n = self.__dict__["_n_all"] = int(len(np.unique(self.identities)))
+        return n
+
     def listing_title(self, row: int) -> str | None:
         return self.titles[row] if self.titles else None
 
@@ -560,6 +568,7 @@ CONCEPT_V1.update({
     "name_max_df": 2,  # a word of <= 2 identities is a name (brand, model) when no hook exists
     "colloc_share": 0.50,  # the word after the noun joins it when >= 50 % of the noun's identities use it («chao canas»)
     "unique_min_df": 3,  # a word used by >= 3 identities is a real word (not a brand or a typo) for «noun+unique»
+    "hook_min_lift": 1.0,  # a hook is more common with the noun than in the whole catalogue
     # semantic recall (None = off): listings with the noun whose bge-m3 title cosine to the cluster is >= tau_sem count
     # although they lack the hook word (cv2.7: 599 of 61,303 clusters change level, ≤ 3 → more; none on the sample)
     "tau_sem": 0.85,
@@ -688,8 +697,14 @@ def derive_concept(titles: Sequence[str], idx: SearchIndex, cfg: Mapping = CONCE
             after = [s for s in after if s != nxt]
     notes["noun_identities"] = n_noun
     cands = [_attr_stats(s, noun_rows, n_noun, idx, surface.get(s)) for s in after]
+    # lift = P(word | noun) / P(word): a word that is no more common with this noun than in the whole catalogue
+    # («plancha … control», «casco deportivo», «camiseta sport», «hidratante a base de») is not a feature of the product
+    n_all = max(idx.n_all_identities, 1)
+    for c in cands:
+        c["lift"] = round(c["share"] / max(c["n_a"] / n_all, 1e-9), 2) if c["n_a"] else 0.0
     notes["attrs"] = [{k: v for k, v in c.items() if k != "group"} for c in cands]
-    ok = [c for c in cands if c["n_na"] >= int(cfg["hook_min_ident"]) and c["share"] <= float(cfg["hook_share_max"])]
+    ok = [c for c in cands if c["n_na"] >= int(cfg["hook_min_ident"]) and c["share"] <= float(cfg["hook_share_max"])
+          and c["lift"] >= float(cfg["hook_min_lift"])]
     # material, power and finish words («metálico», «recargable», «cómodas») never make the hook: with only them the
     # concept is the noun (a hook of 2 identities out of «zapatillas cómodas» would call a crowded type unique)
     hook = next((c for c in ok if not c["generic"]), None)
@@ -1066,7 +1081,7 @@ def measure(build: str, cfg: Mapping = CONCEPT_V1, *, clusters: Sequence[int], i
             "dropped_accessories": cnt.dropped_head, "clusters": int(len(np.unique(cl[cl >= 0]))),
             "noun_identities": concept.notes.get("noun_identities"), "hook_alone": concept.notes.get("hook_alone"),
             "collocation": concept.notes.get("collocation"),
-            "attrs": [{k: a[k] for k in ("stem", "use", "n_a", "n_na", "share")}
+            "attrs": [{k: a.get(k) for k in ("stem", "use", "n_a", "n_na", "share", "lift")}
                       for a in concept.notes.get("attrs", [])][:6],
             "examples": _examples(idx, cnt.rows, own_idents, row_cluster),
         }
