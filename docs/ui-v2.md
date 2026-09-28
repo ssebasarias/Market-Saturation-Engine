@@ -61,7 +61,7 @@ cd frontend && npm run dev           # UI en http://localhost:5174 (proxy /api �
 
 | Método y ruta | Qué devuelve |
 |---|---|
-| `GET /api/v2/overview/` | Conteos: listados y vendibles, proveedores, clústeres por nivel, distribución de tiers (nivel PRODUCT), `winners` (`total` y `by_status` = clústeres puntuados; `candidates` y `candidates_by_status` = ganadores), `build` (el build mostrado y su estado, ver abajo), `published_build`, `builds` (cada uno con `status`, `has_winners`, `published_at`), dominios (`n_winners` = candidatos), cobertura de concepto, pares candidatos, juicios, etiquetas (`labels = {total, human, claude}`: todas las filas de `pair_labels` y las de cada fuente de confianza, D-190) |
+| `GET /api/v2/overview/` | Conteos: listados y vendibles, proveedores, clústeres por nivel, distribución de tiers (nivel PRODUCT), `winners` (`total` y `by_status` = clústeres puntuados; `candidates` y `candidates_by_status` = ganadores), `build` (el build mostrado y su estado, ver abajo), `published_build`, `builds` (cada uno con `status`, `has_winners`, `published_at`), dominios (`n_winners` = candidatos), categorías de Dropi limpias (`categorias`, D-472 (b), misma forma que `dominios`), cobertura de concepto, pares candidatos, juicios, etiquetas (`labels = {total, human, claude}`: todas las filas de `pair_labels` y las de cada fuente de confianza, D-190) |
 | `GET /api/v2/builds/` | El build por defecto (`current`), el publicado (`published`) y todos los builds con su estado; barato (≈ 40 ms), lo lee la cabecera de la UI |
 | `GET /api/v2/winners/` | Tarjetas de ganadores (paginadas) |
 | `GET /api/v2/clusters/{id}/` | Detalle de un clúster PRODUCT o FAMILY con miembros, padre/hijos, ganador y evidencia |
@@ -95,9 +95,11 @@ cortes de `services/saturation_metrics.py`), `dominio`, `q`, `min_p` (0–1, sob
 
 Cada tarjeta: `winner_id, cluster_id, canonical_title, image, n_suppliers, n_suppliers_verified, competition_tier,
 p_low_saturation, s_upper90, verification_status, verification_basis, n_pairs_claude, price_min, price_median, price_max, margin_est,
-winner_score, rank, is_candidate, dominio_uso, concept_key, concept_name, n_listings, supplier_names (≤3), family_id, family_title,
+winner_score, rank, is_candidate, dominio_uso, category_primary, concept_key, concept_name, n_listings, supplier_names (≤3), family_id, family_title,
 build_version, n_accounts, supplier_identity_version, is_deliverable, winner_score_v2, rank_v2, ranking_version,
 gate_failed`. La página trae además `ranking_version` (la de las filas del build; `null` si no se ordenó con ranking-v2).
+`category_primary` es la categoría de Dropi limpia del clúster (D-472 (b), ver más abajo); `dominio_uso` sigue siendo
+la taxonomía LLM de concept-v2, sin relación una con otra.
 
 **ranking-v2: compuerta de valor y orden (D-230…D-235, propuesta; [winners-v2.md §12](winners-v2.md)).** Con
 `score_winners_v2 --ranking ranking-v2` (o `--ranking-only` sobre un build ya puntuado) cada candidato lleva
@@ -172,6 +174,51 @@ sobre columnas (migración 0025, índice parcial `(build_version, sat_view_m)`).
 cualquier orden, con el título canónico, el `concept_key`, o el título / `title_core` (sin acentos) del listado
 representativo: «astronauta proyector» y «proyector astronauta» dan lo mismo (14 clústeres en `cv2.1`). Además, la
 frase completa se busca en `concepts.nombre_canonico` (D-154).
+
+**Categoría de Dropi limpia (`?categoria=`, D-472 (b), agente-categorias; H-515…H-519).** El dueño pidió filtrar por
+categoría («salud, cuidado y belleza con ≤ 2 proveedores», «juguetes») y el filtro existente estaba vacío en la
+práctica: usaba `cluster.dominio_uso` (taxonomía LLM de concept-v2), que en `cv2.8` solo cubre el 5 % de los clústeres
+PRODUCT (8,602/172,556, H-515) porque la extracción con LLM no ha corrido sobre todo el catálogo. `products.raw_data`
+sí trae las categorías que el propio proveedor marcó en Dropi (`raw_data['categories']`, solo `name`, sin `id` ni
+jerarquía) para el 98.5 % de los activos — pero no son una taxonomía limpia: 130 grafías distintas se pliegan en 98
+categorías reales (mayúsculas/acentos), y un 0.86 % de los listados traen 11–30 categorías a la vez («marcar todo»
+para visibilidad, sin relación con el título, H-516).
+
+`services/product_categories.py` calcula una **categoría principal** por listado (`products.category_primary`,
+migración 0026) con 5 reglas — ver el docstring del módulo y la evidencia
+([2026-09-28-categorias.md](evidencia/2026-09-28-categorias.md)) para la cobertura y la muestra revisada a mano:
+
+1. Sin categorías -> `None` (sin cambio: sigue «sin categoría»).
+2. 1 categoría -> esa (trivial; caso del 61 % de los listados activos con categoría).
+3. ≥ 2 categorías con una coincidencia clara con el título (todas las palabras de una categoría, y solo una,
+   aparecen en el título) -> esa gana siempre.
+4. Si no, con ≤ 3 categorías -> la globalmente más rara del catálogo (proxy de especificidad: «Cocina» sobre
+   «Hogar»); heurística imperfecta cuando ninguna aparece en el título, medida y documentada con contraejemplos
+   reales en la evidencia, no oculta.
+5. Si no, con > 3 categorías (patrón de relleno) -> **no se adivina por rareza sobre una lista ruidosa**; se usa
+   la moda del proveedor (`manage.py compute_product_categories`, dos pasadas) y, si tampoco hay, queda sin
+   categoría — más honesto que una categoría inventada.
+
+`manage.py compute_category_rollup --build <version>` calcula la categoría del **clúster** como la moda de
+`category_primary` entre sus listados vendibles (`clusters_v2.category_primary`, misma migración; índice
+`CREATE INDEX CONCURRENTLY` porque `clusters_v2` tiene escrituras concurrentes de un refresco en curso). El
+explorador filtra y muestra **esta** columna, no `dominio_uso` (que sigue existiendo, sin cambios, para quien la use
+directamente vía `/api/v2/clusters/`).
+
+`?categoria=` en `/api/v2/winners/` (lista separada por comas, como `status`/`tier`/`basis`: «Salud y
+Bienestar,Belleza» trae clústeres con cualquiera de las dos) filtra por `cluster.category_primary`; la tarjeta trae
+`category_primary` (además de `dominio_uso`, que no se quita). `/api/v2/overview/` trae `categorias` (misma forma que
+`dominios`: `{category_primary, n, n_winners}`) para poblar el filtro y sus conteos. En el explorador (vista por
+defecto desde D-470), la tarjeta muestra `category_primary` si lo hay, si no `dominio_uso`, si no «sin categoría»; el
+selector «Categoría» es un multi-select (`MultiSelect` en `shared.jsx`, `<details>` con casillas, sin JS de
+clic-afuera) — reemplaza ahí al `<select>` de un solo valor que antes filtraba por `dominio_uso`. La lista del
+tester (`?vista=tester`) no cambia: sigue con el `<select>` de `dominio_uso`.
+
+Llenado en la BD (idempotente, `--only-missing`, `--dry-run` primero): `compute_product_categories` corre una vez por
+catálogo (no por build, columna de `products`); `compute_category_rollup --build <version>` corre por build, **después**
+de que `build_clusters_v2` lo deje `ready` (mientras construye, escribe `clusters_v2` y correr el rollup a la vez
+competiría por las mismas filas). Para `cv2.8`: pendiente hasta que el refresco en curso publique el build (evidencia,
+§ «Estado en `cv2.8`»).
 
 ### `GET /api/v2/clusters/{id}/`
 Campos de resumen (incluidos `n_accounts` y `supplier_identity_version`) + `coherence_mean/min`,
@@ -272,7 +319,7 @@ Además (D-192):
 | (cabecera) | **Build activo** | píldora «build cv2.2 · publicado» (verde); ámbar si el build mostrado no está publicado («listo, sin publicar», «sin registro»), roja si está `building`/`failed` (solo con `?build=`); el `title` explica por qué se eligió (D-170). Se ve desde 1250 px de ancho |
 | `/overview` | **Resumen v2** (fila nueva arriba) | listados vendibles, «Clústeres de producto» (familias y puntuados), «Ganadores v2 (candidatos)» con sus estados, cobertura de concepto, pares candidatos/juicios/etiquetas, barra de tiers, build activo y su estado |
 | `/v2/ganadores` | **Ganadores v2** | por defecto solo candidatos; «ver todos los clústeres» muestra el resto. Tarjetas con imagen, «candidato» + `#rank`, tier, «N proveedores» (→ N tras verificar), estado (solo candidatos y clústeres de ≤ 2 proveedores; VERIFIED dice «(juez)», «(scorer)», «(juez + scorer)» o «(sin pares dudosos)»), barra P(S≤2) con S₉₀, rango de precio, margen, dominio/concepto; filtros estado/«Resueltos por»/competencia/dominio/búsqueda; orden puntaje/P(S≤2)/rank/…/«Ranking v2 (valor)»; casilla «entregables» (solo los que pasan la compuerta de ranking-v2, pasa a orden `rank_v2`) y chips «entregable · v2 #N» / «excluido: <reglas>» (D-234); clic → panel de detalle |
-| `/v2/ganadores` (chips) | **Explorador por saturación** (D-424) | fila «¿Cuántos proveedores aceptas como máximo?»: «Lista del tester» (la vista de siempre; URL directa `?vista=tester`) · «1 proveedor» · «hasta 2» (**vista inicial** desde D-470, 28 sep) · «hasta 3» · «hasta 4», cada chip con su conteo (entregables si «solo con margen real» está marcada). Con un chip: ayuda desplegable en lenguaje de dropshipper, filtros de búsqueda, categoría, seguridad mínima (80/90/95/99 %), margen en pesos y en %, precio del proveedor desde/hasta, proveedores vistos, orden (puntaje, más seguro, más margen, demanda, precio), «solo con margen real» (marcada: descarta baratijas) e «incluir los inseguros» (`scope=all`). Tarjeta: puntaje ★ (entero = seguridad, 1.er decimal = margen, 2.º = señales), «tester» si también es candidato, **proveedores vistos en grande** con «probable: 1–2 (90 %)», barra «Seguridad ≤ m», costo / sugerido / ganas (COP y %), stock, señales, dropshippers con inventario propio y «descartado: …» si no pasa la compuerta |
+| `/v2/ganadores` (chips) | **Explorador por saturación** (D-424) | fila «¿Cuántos proveedores aceptas como máximo?»: «Lista del tester» (la vista de siempre; URL directa `?vista=tester`) · «1 proveedor» · «hasta 2» (**vista inicial** desde D-470, 28 sep) · «hasta 3» · «hasta 4», cada chip con su conteo (entregables si «solo con margen real» está marcada). Con un chip: ayuda desplegable en lenguaje de dropshipper, filtros de búsqueda, categoría (multi-select, «elige varias», D-472 (b)), seguridad mínima (80/90/95/99 %), margen en pesos y en %, precio del proveedor desde/hasta, proveedores vistos, orden (puntaje, más seguro, más margen, demanda, precio), «solo con margen real» (marcada: descarta baratijas) e «incluir los inseguros» (`scope=all`). Tarjeta: puntaje ★ (entero = seguridad, 1.er decimal = margen, 2.º = señales), «tester» si también es candidato, **proveedores vistos en grande** con «probable: 1–2 (90 %)», barra «Seguridad ≤ m», costo / sugerido / ganas (COP y %), stock, señales, dropshippers con inventario propio y «descartado: …» si no pasa la compuerta |
 | (panel) | **Detalle del clúster** | con explorador: fila P(S≤1…4) (en verde las vistas que lo contienen), «probable: a–b proveedores (90 %)», dropshippers con inventario y «sugerido > 5 × costo»; «candidato #rank», estado guardado en «Proveedores» (p. ej. «verificado»), miembros con método de unión, familia padre / productos hijos navegables, posibles duplicados fuera del clúster, señales y veredictos entre miembros (oculto en clústeres de un listado), etiquetas, bitácora de verificación, desglose del puntaje |
 | `/v2/familias` | **Familias** | lista desplegable familia → clústeres producto → listados (miniatura, proveedor, precio, `join_method`); «N candidatos» por familia; orden «Más candidatos» |
 | `/v2/revision` | **Revisión de pares** | dos productos lado a lado (imagen grande + galería), señales, banda/prioridad del par y veredictos del juez; «candidato #rank» en el lado que es el clúster candidato; teclas **1** mismo · **2** variante · **3** distinto · **4** no sé · **→** siguiente; selector de estrategia (Zona gris, Ganadores, Aleatorio, Verificación), «incluir juzgados» (cola Ganadores), contador de sesión y totales, nota opcional |
@@ -348,6 +395,12 @@ es el demo.
 - La API no expone todavía las tarjetas de concepto de `product_concepts` por producto (solo la cobertura).
 - Los conteos por dominio del filtro de Ganadores siguen siendo de candidatos aunque se marque «ver todos los
   clústeres» (resto menor de H-195).
+- `category_primary` (D-472 (b)) no es una taxonomía real, es la mejor categoría de una lista plana sin jerarquía
+  que el proveedor marcó en Dropi: con ≤ 3 categorías y ninguna coincidencia de título usa la más rara del catálogo
+  como proxy de especificidad, que falla quedamente cuando la categoría correcta no es la más rara (ejemplos reales
+  medidos en la evidencia, no ocultos). `cv2.8`: `clusters_v2.category_primary` no se ha llenado todavía porque el
+  build seguía construyéndose cuando se escribió esto (`compute_category_rollup` no corre a la vez que
+  `build_clusters_v2`); el filtro funciona sobre `cv2.7` (el build publicado) desde ya.
 
 ## Revisión de usabilidad para el dropshipper (agente-ux, 2026-09-28)
 

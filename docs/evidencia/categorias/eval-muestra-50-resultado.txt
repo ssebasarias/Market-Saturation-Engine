@@ -1,0 +1,54 @@
+      pid |  n | pick                 | title
+  1725819 |  1 | Tecnologia           | Combo Teclado Mouse Alambrico Español Po
+  1716553 |  1 | Salud                | Tensiometro Brazo Digital Mas Oximetro
+  1474789 |  1 | Mascotas             | Corral Plegable Para Gato Y Perro Casa
+   182637 |  1 | Otro                 | camilla massajeadora
+   442935 |  1 | Jugueteria           | Pista De Puente Carro Camioneta Luces
+  2107279 |  1 | Hogar                | Secadora De Ropa Portátil
+   172963 |  1 | Tecnologia           | Gimnasia Pasiva Digital 8 Electro
+   907880 |  1 | Moda                 | CONFIDENT
+   266066 |  1 | Hogar                | estante organizador de baño
+  2190764 |  1 | Ropa Deportiva       | PANTALONETA DE HOMBRE POLY LICRA 2057
+  1761367 |  1 | Ropa Deportiva       | Combo x3 licras deportivas
+  1685575 |  1 | Hogar                | CORTINA MAGNÉICA MOSQUITERA DE PUERTA
+   729444 |  1 | Otro                 | ARGOLLAS LINEA DE ORO
+  1969976 |  2 | Ropa Deportiva       | ZIRPA
+  1678934 |  2 | Deportes             | DIADEMA CON BLUETOOTH P39
+  2280584 |  3 | Bienestar            | VIVONU LYMPHATIC DRAINAGE
+  1833804 |  3 | Deportes             | Buzo/Buso/Saco Algodón Perchado
+  1476576 |  2 | Vehículos            | Cámara Gps 2k Auto/camioneta Con Panta
+  2204450 |  3 | Salud                | ESTERILIZADOR DE CEPILLOS AUTOMÁTICO
+  2074247 |  2 | Moda                 | PROMO - 959 X 4
+  2242934 |  2 | Tecnologia           | parlante Bluetooth ultraportátil
+  1999624 |  2 | Bienestar            | BODY MAGIC
+  1951394 |  4 | None                 | SET HERRAMIENTAS INFANTIL Y811-2
+  2083778 |  2 | Ropa Deportiva       | Conjunto short top tiras Ref: 307
+  1865199 |  2 | Bebé                 | Bloques de construcción de silicona
+  1961443 |  3 | Jugueteria           | LAMPARA DE CRISTAL X8CM
+  1683481 |  7 | None                 | Mini licuadora portátil de 6 aspas
+  1314593 |  7 | None                 | PERFUMES YARA+KHAMRAHESTUCHE+2PERFUMEROS
+  2075911 |  6 | None                 | ASAD+CLUBDENUIT+AFEET
+  1068236 |  7 | None                 | ASAD+1MILLION+BLEU+MANBLACK+PERFUMERO
+  1884950 |  6 | None                 | Citrado de Magnesio con Serum+E
+  2256100 |  7 | None                 | Magnesio Puro Spray 250 ml
+  1481615 |  8 | None                 | MINI IMPRESORA PORTATIL TERMICA
+  1635718 |  7 | None                 | PERFUMES EROSFLAME+STRONGER+PERFUMERO
+  1853667 |  8 | None                 | JEANS SKINNY TELA STRESCH
+  1976272 |  6 | None                 | MICROFONO SOLAPÁ K9
+  1400592 |  9 | None                 | ESTANTE DE BAÑO Y LAVADORA
+  1964466 |  6 | None                 | Plancha De Cabello Remington replica
+  2008683 |  7 | None                 | bad boy +perfumero
+   378230 | 13 | None                 | VATIDOR DE CREMA RECARGABLE
+   837809 | 12 | None                 | El Bombillo Luz Mata Zancudos
+   901501 | 18 | None                 | Organizador Perchero sombrero 4 niveles
+  1492643 | 29 | None                 | Z Orientica Velvet Gold Caja
+   995867 | 30 | None                 | mantel mas funda navideño
+  2073648 | 29 | None                 | eliminador de cucarachas y chiripas
+  1414729 | 13 | None                 | Ejercitador de Entrenamiento Personal
+  2217352 | 11 | None                 | COMBO #4 SILUETA PERFECTA
+  2256569 | 11 | None                 | Máquina patillera T9 Buda
+  1477157 | 12 | None                 | Cortador de Frutas
+  2171239 | 22 | None                 | K4613 SHORT AZUL DESFLECADO PEDRERIA B
+  2207061 | 12 | None                 | Bases Motopro NS200 Manubrio Kit Tornill
+  2120054 | 22 | None                 | K4601 BOTA CAMPANA AZUL CLASICO
+{'picked': 25, 'none': 27}

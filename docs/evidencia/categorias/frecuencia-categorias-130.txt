@@ -1,0 +1,133 @@
+-- 0.9 s
+cat_name | n_listings
+Hogar | 56530
+Belleza | 50090
+Moda | 48325
+Otro | 38895
+Tecnologia | 33353
+Salud | 31524
+Bienestar | 28653
+Cocina | 14889
+Jugueteria | 13834
+Herramientas | 13051
+Ropa Deportiva | 12348
+Deportes | 11766
+Aseo | 11231
+Vehículos | 11132
+Bisutería | 11008
+Natural Home | 8787
+Sex Shop | 7861
+Bebé | 6223
+Mascotas | 5143
+Camping | 4496
+Piñateria | 2946
+Navidad | 2876
+Vaporizadores | 2094
+Pesca | 1867
+FERRETERIA Y CACHARRO | 1709
+Libros | 1527
+Defensa personal | 1514
+Halloween | 1455
+Mad | 1449
+papelería | 1031
+Novedades | 580
+tecnologia | 499
+MODA | 478
+Juguetería | 415
+Accesorios | 386
+Cyber days | 380
+Ropa | 342
+Juguetes | 315
+Otros | 255
+HOGAR | 248
+Electronica | 236
+Calzado | 227
+Vehiculos | 210
+Gadgets | 203
+Fitness | 192
+BELLEZA | 177
+Bolsos | 157
+salud | 129
+cocina | 122
+Tecnología | 94
+Natural home | 91
+IMPORTADOS | 87
+moda | 76
+GORRAS | 61
+Textiles | 49
+Tenis | 49
+GENERAL | 34
+MODA FUNCIONAL | 33
+Casual | 32
+deportes | 28
+Cosmetología erótica | 28
+mascotas | 27
+HERRAMIENTAS | 26
+Belleza & Cuidado Personal | 25
+Salud & Nutrición | 23
+SALUD Y BIENESTAR | 23
+Sandalias | 22
+Camisetas | 18
+Lubricantes | 16
+TECNOLOGÍA | 16
+Alimentos & Bebidas | 14
+Salud Y Bienestar | 13
+TG/TECHNOLOGIA | 12
+Cuidado Personal y Salud | 11
+AUTOMÓVIL | 11
+Botines | 10
+Mocasines | 9
+Sex shop | 9
+natural home | 9
+BEBÉS | 8
+Capilar | 7
+ropa deportiva | 7
+Decoración | 7
+accesorios para vehiculos (carro, moto, bicicleta) | 7
+COCINA | 6
+Ropa deportiva | 6
+PERFUMERIA | 6
+BELLEZA Y CUIDADO PERSONAL | 6
+Corporal | 6
+Juguetes / Niños | 6
+Perfumes | 5
+BISUTERÍA | 5
+CALZADO | 5
+Suplementos | 5
+CADENAS | 5
+Salud y Belleza | 4
+JUEGOS | 4
+accesorios moda | 4
+vaporizadores | 4
+DESARROLLO | 4
+Aceites para masajes | 4
+Zapatos casuales mujer | 4
+Combo | 3
+Higiene & Limpieza | 3
+Infantil | 3
+MASCOTAS | 3
+bistureria | 3
+Automotriz | 3
+Bolsos, Morrales | 2
+Bebe | 2
+Importados | 2
+hogar y accesorios | 2
+Limpieza y Aseo | 2
+Electrodomésticos | 2
+FITNESS | 2
+Electrónicos | 2
+Decoración para el hogar | 1
+DEPORTE | 1
+TG/IMPORTADOS | 1
+electrodomestico | 1
+herramientas | 1
+Bienestar Sexual | 1
+bebes y materno | 1
+billeteras | 1
+Salud y Bienestar | 1
+Papelería | 1
+Motos | 1
+COMBOS | 1
+Cuidado Personal | 1
+Bebes | 1
+-- 130 filas
