@@ -1,0 +1,61 @@
+{
+  "mode": "dry-run",
+  "freshness_columns": true,
+  "history": {
+    "dir": "C:\\Users\\guerr\\Documents\\market-saturation-engine\\raw_data\\processed",
+    "files": 555,
+    "records": 463956,
+    "start_utc": "2026-09-25T12:38:05+00:00"
+  },
+  "embeddings_unmarked": 239374,
+  "already_marked": 7091,
+  "by_stratum": {
+    "fresh:history": {
+      "images": 200868,
+      "products": 200817
+    },
+    "fresh:no_writes": {
+      "images": 164,
+      "products": 86
+    },
+    "unknown:before_history|dup": {
+      "images": 2,
+      "products": 2
+    },
+    "unknown:before_history|nodup": {
+      "images": 6378,
+      "products": 6371
+    },
+    "unknown:no_history|pos0": {
+      "images": 5818,
+      "products": 5818
+    },
+    "unknown:no_history|pos>0": {
+      "images": 26144,
+      "products": 14016
+    }
+  },
+  "mark_strata": [
+    "stale:source_url",
+    "stale:history",
+    "stale:ambiguous",
+    "stale:changed_after",
+    "unknown:before_history|dup"
+  ],
+  "limit_products": null,
+  "to_mark": {
+    "images": 2,
+    "products": 2,
+    "images_to_download": 6,
+    "position0": 2
+  },
+  "estimate_hours": {
+    "by_products": [
+      0.0,
+      0.0
+    ],
+    "by_images_busy_cycles": 0.0
+  },
+  "written": 0,
+  "seconds": 30.5
+}

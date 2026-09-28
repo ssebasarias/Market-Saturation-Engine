@@ -1,0 +1,16 @@
+ranking_version | entregables | con_marcadas | top100 | top1000 | productos_marcados
+ranking-v4f | 38047 | 1077 | 11 | 39 | 1099
+-- 1 filas
+rank_v2 | cluster_id | product_id | position | url_hoy
+2 | 722755 | 2135468 | 0 | https://d39ru7awumhhs2.cloudfront.net/colombia/products/2135468/17768843973d453371-2534-480d-bfd6-64
+15 | 634593 | 683003 | 0 | https://d39ru7awumhhs2.cloudfront.net/colombia/products/683003/1709303863Sin título-1.png
+19 | 663783 | 1633791 | 0 | https://d39ru7awumhhs2.cloudfront.net/colombia/products/1633791/1737384204CARTUCHERA-EST-REF-3882-Ph
+21 | 683108 | 1869989 | 0 | https://cdn.example.com/colombia/products/1869989/1751988975SLEEPING SING_Mesa de trabajo 1 copia.pn
+24 | 669098 | 1708965 | 0 | https://d39ru7awumhhs2.cloudfront.net/colombia/products/1708965/1759506643DEXPAR 500ML.png
+42 | 649525 | 1084719 | 0 | https://d39ru7awumhhs2.cloudfront.net/colombia/products/1084719/17238164924.jpg
+44 | 716365 | 2100927 | 0 | https://d39ru7awumhhs2.cloudfront.net/colombia/products/2100927/1772757172conjunto-nino-alemania-seg
+59 | 642772 | 897699 | 0 | https://d39ru7awumhhs2.cloudfront.net/colombia/products/897699/1778092646Azul Rey 1 (8).webp
+66 | 717356 | 2106362 | 0 | https://d39ru7awumhhs2.cloudfront.net/colombia/products/2106362/17733608026d4e4831-8129-48ec-8b20-cd
+74 | 686397 | 1891190 | 0 | https://d39ru7awumhhs2.cloudfront.net/colombia/products/1891190/1754153307Photoroom_20250731_175941.
+99 | 707226 | 2029218 | 0 | https://d39ru7awumhhs2.cloudfront.net/colombia/products/2029218/1767032464D_NQ_NP_2X_656773-MCO50461
+-- 11 filas

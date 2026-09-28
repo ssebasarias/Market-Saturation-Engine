@@ -1,0 +1,42 @@
+-- 11.6 s
+embeddings | marcados | con_source_url | productos_marcados
+246415 | 7091 | 0 | 7088
+-- 1 filas
+pos0 | vectorizado | count
+False | 2026-06-01 | 1
+False | 2026-06-02 | 2
+True | 2026-05-18 | 495
+True | 2026-06-01 | 1132
+True | 2026-06-02 | 5338
+True | 2026-09-25 | 118
+True | 2026-09-26 | 4
+True | 2026-09-28 | 1
+-- 8 filas
+QUERY PLAN
+Limit (actual rows=13 loops=1)
+  ->  Nested Loop Semi Join (actual rows=13 loops=1)
+        ->  Index Scan using products_product_c3fbc6_idx on products p (actual rows=304 loops=1)
+              Filter: (is_active AND (product_id <> ALL ('{}'::bigint[])))
+        ->  Index Only Scan using img_emb_stale_idx on image_embeddings ie (actual rows=0 loops=304)
+              Index Cond: (product_id = p.product_id)
+              Heap Fetches: 13
+Planning Time: 26.732 ms
+Execution Time: 69.430 ms
+-- 9 filas
+QUERY PLAN
+Gather (actual rows=0 loops=1)
+  Workers Planned: 2
+  Workers Launched: 2
+  ->  Nested Loop (actual rows=0 loops=3)
+        ->  Parallel Seq Scan on image_embeddings ie (actual rows=0 loops=3)
+              Filter: ((source_url IS NOT NULL) AND (stale_since IS NULL))
+              Rows Removed by Filter: 82138
+        ->  Index Scan using product_images_pkey on product_images pi (never executed)
+              Index Cond: (id = ie.image_id)
+              Filter: (ie.source_url <> url)
+Planning Time: 7.666 ms
+Execution Time: 14.195 ms
+-- 12 filas
+entregables | top100 | top1000 | productos
+1077 | 11 | 39 | 1099
+-- 1 filas

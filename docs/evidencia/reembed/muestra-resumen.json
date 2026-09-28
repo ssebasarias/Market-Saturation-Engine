@@ -1,0 +1,74 @@
+{
+  "fresh:history": {
+    "n_ok": 30,
+    "n_fail": 0,
+    "median_cos": 0.9997,
+    "lt_0_90": 0,
+    "lt_0_99": 0,
+    "ge_0_95": 30,
+    "min_cos": 0.9969
+  },
+  "fresh:no_writes": {
+    "n_ok": 15,
+    "n_fail": 0,
+    "median_cos": 0.9995,
+    "lt_0_90": 0,
+    "lt_0_99": 0,
+    "ge_0_95": 15,
+    "min_cos": 0.9953
+  },
+  "stale:changed_after": {
+    "n_ok": 11,
+    "n_fail": 0,
+    "median_cos": 0.9116,
+    "lt_0_90": 5,
+    "lt_0_99": 9,
+    "ge_0_95": 2,
+    "min_cos": 0.769
+  },
+  "stale:history": {
+    "n_ok": 30,
+    "n_fail": 0,
+    "median_cos": 0.8051,
+    "lt_0_90": 22,
+    "lt_0_99": 29,
+    "ge_0_95": 4,
+    "min_cos": 0.4496
+  },
+  "unknown:before_history|dup": {
+    "n_ok": 30,
+    "n_fail": 0,
+    "median_cos": 0.8678,
+    "lt_0_90": 19,
+    "lt_0_99": 29,
+    "ge_0_95": 3,
+    "min_cos": 0.2434
+  },
+  "unknown:before_history|nodup": {
+    "n_ok": 40,
+    "n_fail": 0,
+    "median_cos": 0.9996,
+    "lt_0_90": 2,
+    "lt_0_99": 3,
+    "ge_0_95": 37,
+    "min_cos": 0.7434
+  },
+  "unknown:no_history|pos0": {
+    "n_ok": 20,
+    "n_fail": 0,
+    "median_cos": 0.9997,
+    "lt_0_90": 0,
+    "lt_0_99": 0,
+    "ge_0_95": 20,
+    "min_cos": 0.9986
+  },
+  "unknown:no_history|pos>0": {
+    "n_ok": 20,
+    "n_fail": 0,
+    "median_cos": 0.9994,
+    "lt_0_90": 0,
+    "lt_0_99": 0,
+    "ge_0_95": 20,
+    "min_cos": 0.9977
+  }
+}
