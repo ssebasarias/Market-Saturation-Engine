@@ -1,0 +1,2929 @@
+[
+{
+"pid": 1744080,
+"mode": "cls",
+"q": "base de maquillaje serum",
+"sent_type": "simple",
+"sent_kw": "base de maquillaje serum",
+"st": 200,
+"rl": "48",
+"n": 1,
+"rows": [
+[
+1744080,
+43339,
+"MUNDO TENDENCIAS/ SERUM 10",
+15970,
+null,
+"135099- BASE DE MAQUILLAJE SERUM 10"
+]
+]
+},
+{
+"pid": 1744080,
+"mode": "sem",
+"q": "base de maquillaje liquida con serum",
+"sent_type": "semantic",
+"sent_kw": "base de maquillaje liquida con serum",
+"st": 200,
+"rl": "47",
+"n": 14,
+"rows": [
+[
+521529,
+43339,
+"MUNDO TENDENCIAS/ SERUM 10",
+11720,
+3450,
+"851071-3615-BASE DE MAQUILLAJE-CUBRE MAS"
+],
+[
+1744080,
+43339,
+"MUNDO TENDENCIAS/ SERUM 10",
+15970,
+127,
+"135099- BASE DE MAQUILLAJE SERUM 10"
+],
+[
+1015498,
+43339,
+"MUNDO TENDENCIAS/ SERUM 10",
+7970,
+3402,
+"851071-BASE DE MAQUILLAJE CUBRE"
+],
+[
+2158733,
+233898,
+"LOVELY COSMETIC",
+32000,
+200,
+"Base Aqua"
+],
+[
+1922390,
+623248,
+"SACHA COLOMBIA SAS",
+37570,
+270,
+"BASE SEGUNDA PIEL LÍQUIDA"
+],
+[
+1343372,
+73211,
+"Ventas colombia",
+20000,
+52,
+"Base Maquillaje Crema Moisture"
+],
+[
+2110146,
+23873,
+"FERRETEROS DIGITALES",
+17900,
+12000,
+"Base Líquida con Brocha"
+],
+[
+2253380,
+520562,
+"PRO CLICK",
+34750,
+320,
+"Truly Matte Liquid Foundation - Cafe"
+],
+[
+2082455,
+475263,
+"LIVANA COLOMBIA SAS",
+42085,
+11,
+"Base Serum Con Bakuchiol 28 ml Ana Maria"
+],
+[
+872057,
+147195,
+"Wopi Bodega",
+29000,
+232,
+"Base De Maquillaje En Crema Hongos MMM"
+],
+[
+1620153,
+98,
+"PUNTO BARATO CALI",
+17900,
+618,
+"BASE MAQUILLAJE MOISTURE"
+],
+[
+1548124,
+5381,
+"BELLEZA PRO",
+23700,
+1500,
+"2 BASES BIOAQUA ALTA COBERTURA"
+],
+[
+651592,
+917,
+"Denuevoo",
+25000,
+25,
+"Base De Maquillaje En Crema"
+],
+[
+1650267,
+155880,
+"DONARMANDOFICIAL",
+0,
+1571,
+"Base de maquillaje moisture economic"
+]
+]
+},
+{
+"pid": 973647,
+"mode": "cls",
+"q": "travel hair",
+"sent_type": "simple",
+"sent_kw": "travel hair",
+"st": 200,
+"rl": "50",
+"n": 1,
+"rows": [
+[
+973647,
+1452,
+"Commpralo",
+9900,
+null,
+"GORRA  DE MUJER TRAVEL HAIR"
+]
+]
+},
+{
+"pid": 1478125,
+"mode": "cls",
+"q": "mini shave",
+"sent_type": "simple",
+"sent_kw": "mini shave",
+"st": 200,
+"rl": "49",
+"n": 43,
+"rows": [
+[
+398085,
+22343,
+"El Melao Online",
+7500,
+null,
+"Afeitadora Mini Shaver"
+],
+[
+1348906,
+66579,
+"EL CAMINO",
+13000,
+null,
+"MINI SHAVER"
+],
+[
+2119196,
+72962,
+"Tu San Victorino",
+20000,
+null,
+"Afeitadora mini shaver 7005"
+],
+[
+1694247,
+394103,
+"Helman",
+15000,
+null,
+"Mini Shaver Viajera"
+],
+[
+2135760,
+15048,
+"DIGYTAL COLOMBIA",
+22000,
+null,
+"Afeitadora mini shaver Pocket"
+],
+[
+273704,
+13615,
+"Emdel Colombia Mayorista",
+12000,
+null,
+"Barbera Mini Shaver"
+],
+[
+232992,
+33580,
+"On.L1ne",
+14000,
+null,
+"Razuradora mini shaver buda"
+],
+[
+2186129,
+345709,
+"NEXORA STORE",
+12000,
+null,
+"Mini shaver depiladora"
+],
+[
+814882,
+156156,
+"Andrea",
+10500,
+null,
+"maquina Mini Shaver"
+],
+[
+1841208,
+166172,
+"TecnoGar",
+15000,
+null,
+"Mini Shaver Barbera"
+],
+[
+1817411,
+116787,
+"TECNOPOLIS STORE",
+15000,
+null,
+"Mini shaver"
+],
+[
+2156303,
+35040,
+"DTS IMPORTADORES",
+20500,
+null,
+"AFEITADORA MINI SHAVER"
+],
+[
+2256260,
+13657,
+"Tus Machetes Online",
+14500,
+null,
+"MINI SHAVER"
+],
+[
+2272768,
+365543,
+"Variedades L&G",
+8500,
+null,
+"MINI SHAVER RC"
+],
+[
+552632,
+18685,
+"Guillermo Alejandro",
+20000,
+null,
+"Máquina mini shaver"
+],
+[
+651234,
+45244,
+"Ecom Brands Colombia",
+12200,
+null,
+"MINI SHAVER PORTATIL USB"
+],
+[
+1109981,
+121731,
+"TecnoGar",
+15000,
+null,
+"Mini Shaver Barbera"
+],
+[
+2109602,
+674084,
+"montech",
+13000,
+null,
+"MINI SHAVER"
+],
+[
+1846404,
+302862,
+"Thunder Store ⚡",
+12000,
+null,
+"Maquina Mini Shaver Portátil"
+],
+[
+2210574,
+68644,
+"CJIMPORTACIONES",
+8994,
+null,
+"Mini Shaver afeitadora USB viaje"
+],
+[
+2039026,
+35040,
+"DTS IMPORTADORES",
+24500,
+null,
+"MINI SHAVER WA0230"
+],
+[
+2157333,
+93766,
+"AlphaTechnology",
+7800,
+null,
+"Afeitadora Portátil Mini shaver recargab"
+],
+[
+2119192,
+72962,
+"Tu San Victorino",
+24000,
+null,
+"Afeitadora mini shaver   7003W"
+],
+[
+644159,
+75,
+"TIENDAS TOP",
+12000,
+null,
+"Mini Shaver Afeitadora Electrica Portati"
+],
+[
+1347422,
+226241,
+"perfumes arabes colombia",
+9000,
+null,
+"RASURADOR MINI SHAVER VIAJERA"
+],
+[
+899731,
+122530,
+"Joesma Prov.",
+16000,
+null,
+"Mini Shaver Barbera"
+],
+[
+326888,
+32318,
+"Diversidades mf",
+13000,
+null,
+"Mini shaver electrica"
+],
+[
+1932254,
+600636,
+"ariastore",
+11000,
+null,
+"RASURADORA MINI SHAVER"
+],
+[
+715617,
+40749,
+"Fenix store",
+11490,
+null,
+"Mini shaver Afeitadora Portatil"
+],
+[
+1628820,
+42478,
+"TV MARKET ONLINE",
+16000,
+null,
+"Afeitadora mini shaver"
+],
+[
+1911388,
+6606,
+"Quality Tienda",
+20000,
+null,
+"maquina mini shaver x2"
+],
+[
+928713,
+33672,
+"Andres",
+29900,
+null,
+"Mini Afeitadora Mini Shaver Eléctrica Po"
+],
+[
+1063520,
+274620,
+"Bod-shipping",
+15000,
+null,
+"Mini Shaver"
+],
+[
+2093002,
+804772,
+"YULSTORE",
+12000,
+null,
+"MINI SHAVER MAQUINA AFEITADORA"
+],
+[
+1096528,
+69989,
+"MA4TECH_ONLINE",
+25000,
+null,
+"MINI SHAVER 01"
+],
+[
+2262340,
+365543,
+"Variedades L&G",
+7000,
+null,
+"MAQUINA MINI SHAVER KZ"
+],
+[
+2266994,
+93766,
+"AlphaTechnology",
+19500,
+null,
+"Combo maquina patillera y mini shaver"
+],
+[
+2080184,
+13657,
+"Tus Machetes Online",
+14500,
+null,
+"MINI SHAVER"
+],
+[
+586887,
+86189,
+"shopTC",
+14999,
+null,
+"Mini shaver maquina afeitadora"
+],
+[
+2135743,
+15048,
+"DIGYTAL COLOMBIA",
+18000,
+null,
+"Afeitadora mini shaver Cool"
+],
+[
+440089,
+21472,
+"Primo's CyberMarket",
+11000,
+null,
+"MINI SHAVER  BARBERA SHAVER AFEITADORA"
+],
+[
+661101,
+34004,
+"Tecnología Y Más",
+10000,
+null,
+"Barbera Mini Shaver Viajera"
+],
+[
+2170064,
+153610,
+"torres importacion",
+16000,
+null,
+"AFEITADORA MINI SHAVER"
+]
+]
+},
+{
+"pid": 1478125,
+"mode": "sem",
+"q": "afeitadora electrica portatil mini de bolsillo",
+"sent_type": "semantic",
+"sent_kw": "afeitadora electrica portatil mini de bolsillo",
+"st": 200,
+"rl": "48",
+"n": 12,
+"rows": [
+[
+2178434,
+712528,
+"A&V LUXURY",
+12000,
+98,
+"Mini Afeitadora Eléctrica Portátil"
+],
+[
+2118193,
+786,
+"FAKA STORE  SAS",
+35000,
+90,
+"Afeitadora Portatil Recargable DROPI CUP"
+],
+[
+1240173,
+74080,
+"GIZMO COMPANY",
+17000,
+45,
+"Mini Maquina de Afeitar eléctrica Portat"
+],
+[
+2236578,
+239803,
+"Vittoria One Shop",
+49990,
+100,
+"Mini Afeitadora Eléctrica Portátil Barba"
+],
+[
+2013025,
+417088,
+"J-K STORE",
+null,
+25,
+"Afeitadora Eléctrica Mini"
+],
+[
+2156303,
+35040,
+"DTS IMPORTADORES",
+20500,
+500,
+"AFEITADORA MINI SHAVER"
+],
+[
+651234,
+45244,
+"Ecom Brands Colombia",
+12200,
+12,
+"MINI SHAVER PORTATIL USB"
+],
+[
+1671794,
+179249,
+"ADYSFAST",
+10000,
+402,
+"Mini afeitadora eléctrica portátil"
+],
+[
+1988018,
+17053,
+"BGZ ONLINE",
+14500,
+99,
+"Mini afeitadora portátil"
+],
+[
+2199905,
+7689,
+"Distri Shop RML",
+11500,
+120,
+"Mini Afeitadora EléctricaPortatil SHAVER"
+],
+[
+458795,
+73211,
+"Ventas colombia",
+8800,
+15,
+"MINI MAQUINA AFEITAR RECARGABLE PORTATIL"
+],
+[
+449130,
+54262,
+"Stockeado Andrey Business",
+23700,
+1981,
+"Mini afeitadora Portatil"
+]
+]
+},
+{
+"pid": 2269067,
+"mode": "cls",
+"q": "pijama vestido sexy",
+"sent_type": "simple",
+"sent_kw": "pijama vestido sexy",
+"st": 200,
+"rl": "43",
+"n": 1,
+"rows": [
+[
+2269067,
+99206,
+"jiuliana",
+42412,
+null,
+"Pijama Vestido Sexy Lenceria"
+]
+]
+},
+{
+"pid": 2196198,
+"mode": "cls",
+"q": "henna para cejas",
+"sent_type": "simple",
+"sent_kw": "henna para cejas",
+"st": 200,
+"rl": "42",
+"n": 14,
+"rows": [
+[
+1990092,
+668240,
+"Market Encanto",
+9900,
+null,
+"PILUSS HENNA PARA CEJAS CAFE OSCURO"
+],
+[
+2196198,
+942533,
+"EL PUNTO DE LA BELLEZA",
+2000,
+null,
+"Henna para cejas Perfect Eyebrows-Kit P"
+],
+[
+1989618,
+668240,
+"Market Encanto",
+9900,
+null,
+"PILUSS HENNA PARA CEJAS NEGRO"
+],
+[
+1989615,
+668240,
+"Market Encanto",
+9900,
+null,
+"PILUSS HENNA PARA CEJAS CAFE OSCURO"
+],
+[
+2196635,
+942533,
+"EL PUNTO DE LA BELLEZA",
+12000,
+null,
+"Henna para cejas Perfect Eyebrows-Kit P"
+],
+[
+1989617,
+668240,
+"Market Encanto",
+9900,
+null,
+"PILUSS HENNA PARA CEJAS CAFE MEDIO"
+],
+[
+1990095,
+668240,
+"Market Encanto",
+9900,
+null,
+"PILUSS HENNA PARA CEJAS CAFE MEDIO"
+],
+[
+1989616,
+668240,
+"Market Encanto",
+9900,
+null,
+"PILUSS HENNA PARA CEJAS CAFE CLARO"
+],
+[
+2182903,
+250051,
+"Todo Novedad Centro",
+22000,
+null,
+"Henna para Cejas"
+],
+[
+917176,
+184977,
+"WILSON",
+8600,
+null,
+"HENNA PARA CEJAS 3GR"
+],
+[
+1990097,
+668240,
+"Market Encanto",
+9900,
+null,
+"PILUSS HENNA PARA CEJAS NEGRO"
+],
+[
+2183308,
+248350,
+"JUSBUNNY",
+24000,
+null,
+"Henna para Cejas"
+],
+[
+776206,
+184977,
+"WILSON",
+129000,
+null,
+"CAJA X 15 HENNA PARA CEJAS KATTIAN 3GR"
+],
+[
+1990093,
+668240,
+"Market Encanto",
+9900,
+null,
+"PILUSS HENNA PARA CEJAS CAFE CLARO"
+]
+]
+},
+{
+"pid": 1862306,
+"mode": "cls",
+"q": "mini joyero",
+"sent_type": "simple",
+"sent_kw": "mini joyero",
+"st": 200,
+"rl": "41",
+"n": 21,
+"rows": [
+[
+1862306,
+106656,
+"IMPONOVEDADES",
+10500,
+null,
+"Mini Joyero De Lujo Organizador De Joyas"
+],
+[
+2031534,
+215864,
+"Multinicho Store",
+15600,
+null,
+"DI Mini Joyero Circular"
+],
+[
+263692,
+45331,
+"DEROCHA STORE SAS",
+13000,
+null,
+"Lupa Mini Joyero 30x21 mm DDD"
+],
+[
+1975184,
+7151,
+"cubimart",
+11000,
+null,
+"Mini Joyero organizador de Joyas portati"
+],
+[
+2100710,
+32318,
+"Diversidades mf",
+18000,
+null,
+"Mini joyero 4 capas con espejo"
+],
+[
+2096168,
+17053,
+"BGZ ONLINE",
+13000,
+null,
+"MINI JOYERO"
+],
+[
+1816415,
+73779,
+"A Tu Mano Bodega",
+14300,
+null,
+"VX Mini joyero Circular"
+],
+[
+2098198,
+147195,
+"Wopi Bodega",
+18500,
+null,
+"Lupa Mini Joyero Portable 30x21 mm"
+],
+[
+2115604,
+7151,
+"cubimart",
+12000,
+null,
+"💥🎀💝Mini Joyero Circular 👌⭐️🫶"
+],
+[
+422564,
+3195,
+"tlovend",
+9900,
+null,
+"MINI JOYERO CON ESPEJO"
+],
+[
+1589362,
+64834,
+"Stockeado + Andrey Business",
+11900,
+null,
+"MINI JOYERO DE VIAJE"
+],
+[
+1882957,
+106656,
+"IMPONOVEDADES",
+16000,
+null,
+"Mini Joyero Organizador De Joyas Moño"
+],
+[
+1896582,
+92800,
+"Julian",
+11000,
+null,
+"MINI JOYERO DE VIAJE PORTATIL CUADRADO72"
+],
+[
+1589387,
+64834,
+"Stockeado + Andrey Business",
+12900,
+null,
+"MINI JOYERO CON ESPEJO DE VIAJE"
+],
+[
+2263367,
+100837,
+"TELE VARIEDADES  JV",
+9000,
+null,
+"MINI JOYERO VIAJERO"
+],
+[
+2209754,
+32318,
+"Diversidades mf",
+18000,
+null,
+"Mini joyero viajero"
+],
+[
+2001527,
+677046,
+"SAMUEL",
+10000,
+null,
+"GRAMERA MINI JOYERO MH-500"
+],
+[
+2031533,
+73779,
+"A Tu Mano Bodega",
+15600,
+null,
+"DI Mini Joyero Circular"
+],
+[
+1825529,
+302862,
+"Thunder Store ⚡",
+20000,
+null,
+"Lupa Mini Joyero Plegable"
+],
+[
+1892575,
+92800,
+"Julian",
+17000,
+null,
+"PEQUEÑO JOYERO DE VIAJE, MINI JOYERO POR"
+],
+[
+1888310,
+38458,
+"Impulsa",
+9500,
+null,
+"Mini Joyero"
+]
+]
+},
+{
+"pid": 1951906,
+"mode": "cls",
+"q": "fort plus",
+"sent_type": "simple",
+"sent_kw": "fort plus",
+"st": 200,
+"rl": "39",
+"n": 3,
+"rows": [
+[
+1828461,
+359739,
+"SABANAS,PROTECTORES DE COLCH",
+39000,
+null,
+"ALMOHADA CONFORT PLUS x 4"
+],
+[
+2039583,
+64834,
+"Stockeado + Andrey Business",
+14900,
+null,
+"Plantilla Ortopédica Confort Plus"
+],
+[
+2252898,
+325661,
+"Bionatural J&G",
+50100,
+null,
+"VITAFORT PLUS CON HIERRO CALCIO 1000 GR"
+]
+]
+},
+{
+"pid": 2098795,
+"mode": "cls",
+"q": "alpha bites",
+"sent_type": "simple",
+"sent_kw": "alpha bites",
+"st": 200,
+"rl": "48",
+"n": 1,
+"rows": [
+[
+2098795,
+22786,
+"ADMA",
+25000,
+null,
+"ALPHA BITES GOMAS 60 UNI"
+]
+]
+},
+{
+"pid": 1453186,
+"mode": "cls",
+"q": "tapete antideslizante",
+"sent_type": "simple",
+"sent_kw": "tapete antideslizante",
+"st": 200,
+"rl": "47",
+"n": 43,
+"rows": [
+[
+1036708,
+144205,
+"Oh Homie",
+48000,
+null,
+"Tapete antideslizante para yoga pd-24"
+],
+[
+532637,
+13704,
+"TIENDA OSHOP",
+9500,
+null,
+"Tapete Antideslizante Baño/Hoga Alfombra"
+],
+[
+2201724,
+797199,
+"TRELIA",
+10000,
+null,
+"Tapete Antideslizante Absorbente"
+],
+[
+2268476,
+365543,
+"Variedades L&G",
+11000,
+null,
+"TAPETE ANTIDESLIZANTE CN"
+],
+[
+1071568,
+43728,
+"impor house",
+20000,
+null,
+"Tapete antideslizante Duo TAP-1"
+],
+[
+2242021,
+308761,
+"CLICKSTORE",
+12000,
+null,
+"Tapete Antideslizante Baño"
+],
+[
+1882982,
+122530,
+"Joesma Prov.",
+15000,
+null,
+"Tapete Antideslizante 60cm*40cm"
+],
+[
+777112,
+7689,
+"Distri Shop RML",
+12000,
+null,
+"Tapete Antideslizante Baño"
+],
+[
+620526,
+151319,
+"El Bazar",
+20000,
+null,
+"Tapete Antideslizante Baño Alfombra Duch"
+],
+[
+1981476,
+39300,
+"1986Hits",
+11000,
+null,
+"Tapete Antideslizante Baño Alfombra Duch"
+],
+[
+1453186,
+6338,
+"tecnologia mundial el paisa",
+11000,
+null,
+"TAPETE ANTIDESLIZANTE  A2406-736"
+],
+[
+1585840,
+226960,
+"PAKA",
+38000,
+null,
+"Tapete antideslizante accesorio barbería"
+],
+[
+1936718,
+551207,
+"TONATEK",
+19900,
+null,
+"Tapete Antideslizante Para Baño"
+],
+[
+1071570,
+144205,
+"Oh Homie",
+24000,
+null,
+"Tapete antideslizante Duo TAP-1"
+],
+[
+1116161,
+221445,
+"Hecho con amor",
+13000,
+null,
+"Tapete Antideslizante Baño Alfombra Duch"
+],
+[
+2056604,
+512987,
+"Distririnos",
+14000,
+null,
+"Tapete Antideslizante Secado Rapido"
+],
+[
+1828265,
+174332,
+"PERLAZA SHOP",
+12000,
+null,
+"Tapete Antideslizante Absorbente Baño"
+],
+[
+2262178,
+365543,
+"Variedades L&G",
+36000,
+null,
+"TAPETE ANTIDESLIZANTE PARA DUCHA KZ"
+],
+[
+2135181,
+43728,
+"impor house",
+48000,
+null,
+"Tapete antideslizante para yoga pd-24"
+],
+[
+1077134,
+197931,
+"Todonovedad",
+14000,
+null,
+"Tapete antideslizante para coche, celula"
+],
+[
+2241963,
+179249,
+"ADYSFAST",
+12000,
+null,
+"Tapete Antideslizante Baño"
+],
+[
+534565,
+115342,
+"LA BODEGUITA CHINA",
+12900,
+null,
+"Tapete Antideslizante Para Baño"
+],
+[
+1565928,
+400584,
+"CARGO HUB",
+21000,
+null,
+"Tapete Antideslizante"
+],
+[
+926108,
+13657,
+"Tus Machetes Online",
+11000,
+null,
+"Tapete Antideslizante Baño"
+],
+[
+1231905,
+7494,
+"Directo a casa",
+14000,
+null,
+"Tapete antideslizante ultra absorbente"
+],
+[
+1290193,
+39300,
+"1986Hits",
+29900,
+null,
+"Tapete Antideslizante Baño Alfombra x2UN"
+],
+[
+650013,
+156156,
+"Andrea",
+11000,
+null,
+"Tapete Antideslizante Baño Alfombra"
+],
+[
+1866974,
+115279,
+"lero shop importaciones",
+21900,
+null,
+"TAPETE ANTIDESLIZANTE"
+],
+[
+2135638,
+43728,
+"impor house",
+15000,
+null,
+"Tapete Antideslizante Absorbente 60*90"
+],
+[
+2209728,
+23873,
+"FERRETEROS DIGITALES",
+10000,
+null,
+"TAPETE ANTIDESLIZANTE DE BAÑO"
+],
+[
+2261512,
+365543,
+"Variedades L&G",
+9000,
+null,
+"Tapete Antideslizante Baño Alfombra MP"
+],
+[
+595785,
+10928,
+"Ideat",
+14900,
+null,
+"Tapete Antideslizante Baño"
+],
+[
+1906416,
+432393,
+"Jm tecnologia",
+18000,
+null,
+"Tapete antideslizante"
+],
+[
+956465,
+176727,
+"AMATEC",
+19900,
+null,
+"Tapete Antideslizante Baño Absorvente"
+],
+[
+2074444,
+651557,
+"SKYTEC",
+6500,
+null,
+"Tapete antideslizante para carro"
+],
+[
+861252,
+49927,
+"Mega Ofertas Online",
+12500,
+null,
+"Tapete Antideslizante De Baño Absorbente"
+],
+[
+2213989,
+231185,
+"Tiendayes.com",
+18000,
+null,
+"Tapete Antideslizante Panda"
+],
+[
+532668,
+38930,
+"Tienda Setatronix",
+16900,
+null,
+"Tapete Antideslizante Baño Alfombra"
+],
+[
+1759648,
+520562,
+"PRO CLICK",
+14000,
+null,
+"Tapete antideslizante para Loza, absorbe"
+],
+[
+410244,
+30954,
+"Luz",
+17900,
+null,
+"Tapete Antideslizante Baño Alfombra Duch"
+],
+[
+891293,
+144205,
+"Oh Homie",
+15000,
+null,
+"Tapete Antideslizante Absorbente  60*90"
+],
+[
+919020,
+197931,
+"Todonovedad",
+36000,
+null,
+"Tapete antideslizante"
+],
+[
+1139062,
+115342,
+"LA BODEGUITA CHINA",
+12900,
+null,
+"TAPETE ANTIDESLIZANTE"
+]
+]
+},
+{
+"pid": 2151741,
+"mode": "cls",
+"q": "glizen",
+"sent_type": "simple",
+"sent_kw": "glizen",
+"st": 200,
+"rl": "46",
+"n": 1,
+"rows": [
+[
+2151741,
+3803,
+"PAMPERSSHOP",
+16000,
+null,
+"MASCARILLA LABIAL GLIZEN x 1"
+]
+]
+},
+{
+"pid": 2034712,
+"mode": "cls",
+"q": "clorofila",
+"sent_type": "simple",
+"sent_kw": "clorofila",
+"st": 200,
+"rl": "45",
+"n": 58,
+"rows": [
+[
+1080739,
+293239,
+"GNS",
+18000,
+null,
+"BIOFYL CLOROFILA 500 ml"
+],
+[
+2231135,
+918689,
+"Laboratorio Distrinaturales ",
+30000,
+null,
+"Disgreen Clorofila con Spirulina y Chlor"
+],
+[
+2195141,
+35040,
+"DTS IMPORTADORES",
+38500,
+null,
+"CLOROFILA GELATINA"
+],
+[
+2025989,
+346800,
+"Distribuidora explora tu vid",
+30000,
+null,
+"CLOROFILA PASTILLA"
+],
+[
+515449,
+5381,
+"BELLEZA PRO",
+17900,
+null,
+"CLOROFILA DETOX CON INVIMA M.P"
+],
+[
+2231203,
+958717,
+"null",
+18900,
+null,
+"CLOROFILA DETOX + GOTAS DIGESTION"
+],
+[
+2208496,
+833898,
+"NS NATURALES",
+11000,
+null,
+"clorofila x500 ml nutriplan"
+],
+[
+1949580,
+120213,
+"VITAL MAGIC",
+44000,
+null,
+"COMBO CLOROFILA LIQUIDA BENEVOLENT"
+],
+[
+1976874,
+298547,
+"DTS IMPORTADORES",
+24000,
+null,
+"BIOS CLOROFILA 1000 ML"
+],
+[
+2230402,
+434826,
+"Importadora de Belleza",
+29000,
+null,
+"2 X 1 CLOROFILA"
+],
+[
+1952889,
+659062,
+"Andres",
+22000,
+null,
+"GOTAS CLOROFILA  BENEVOLENT"
+],
+[
+1827324,
+354615,
+"null",
+35000,
+null,
+"CLOROFILA"
+],
+[
+2017564,
+233898,
+"LOVELY COSMETIC",
+89900,
+null,
+"✨ Desodorante Body Magic Clorofila – Fre"
+],
+[
+1872197,
+120213,
+"VITAL MAGIC",
+26000,
+null,
+"CLOROFILA LIQUIDA BENEVOLENT"
+],
+[
+2140998,
+216262,
+"SEENCOM FITOVIT",
+30000,
+null,
+"CLOROFILA X60UND GOMAS FITOVIT"
+],
+[
+2214346,
+545443,
+"VITAMIN IMPORTADOS",
+21000,
+null,
+"GOMAS MASTICABLES DE CLOROFILA"
+],
+[
+2192863,
+10581,
+"DiazNaturals",
+15000,
+null,
+"CLOROFILA"
+],
+[
+2009252,
+514281,
+"Laboratorio Distrinaturales",
+25000,
+null,
+"CLOROFILAVIC X500ML"
+],
+[
+1964138,
+663723,
+"ANGELICA",
+25000,
+null,
+"Clorofila Gotero"
+],
+[
+2191820,
+596479,
+"BODEGA MARKET",
+28500,
+null,
+"COMBO CLOROFILA + ACEITE DE OREGANO PURO"
+],
+[
+2040947,
+768955,
+"Natural Health",
+30000,
+null,
+"PLUS CLOROFILA 1000ML"
+],
+[
+1824606,
+5560,
+"ENTERPRISE",
+22900,
+null,
+"Benevolent  Clorofila P"
+],
+[
+1629199,
+437609,
+"null",
+45000,
+null,
+"Batido de Clorofila 500 gr"
+],
+[
+2110180,
+713772,
+"Winners Laboratorio",
+38000,
+null,
+"COMBO DETOX BELLA Y CLOROFILA (D.P)"
+],
+[
+2034917,
+120213,
+"VITAL MAGIC",
+23000,
+null,
+"CLOROFILA LIQUIDA BENEVOLENT"
+],
+[
+41668,
+5381,
+"BELLEZA PRO",
+38000,
+null,
+"KIT ROOTLABS+ CLOROFILA DETOX"
+],
+[
+2145167,
+660848,
+"jhoan",
+14500,
+null,
+"ZERO BREATH CLOROFILA 60 CAPS"
+],
+[
+1953004,
+199820,
+"null",
+23500,
+null,
+"DEPUCLIN (CLOROFILA) 1000ML"
+],
+[
+2206127,
+833898,
+"NS NATURALES",
+24300,
+null,
+"clorofila jarabe x1 l savifar"
+],
+[
+2173573,
+30427,
+"GHORA MASTER",
+17900,
+null,
+"Clorofila + Resveratrol"
+],
+[
+2010788,
+312280,
+"BODEGA DE BELLEZA INT",
+26500,
+null,
+"CLOROFILA LIQUIDA BENEVOLENT"
+],
+[
+2183804,
+596479,
+"BODEGA MARKET",
+25000,
+null,
+"CLOROFILA PURA BENEVOLENT  X 2"
+],
+[
+2110220,
+660848,
+"jhoan",
+28000,
+null,
+"CLOROFILA LIQUIDA 2X1 60ML"
+],
+[
+1961218,
+433868,
+"Al Natural Productos",
+34000,
+null,
+"Spirulina + Clorofila- Biowell"
+],
+[
+2023358,
+113986,
+"DARA",
+15000,
+null,
+"CLOROFILA EN GOTAS"
+],
+[
+2086583,
+197139,
+"Distribuidora Linea Verde",
+15500,
+null,
+"Clorofila"
+],
+[
+2208453,
+833898,
+"NS NATURALES",
+33000,
+null,
+"clorofila x100 caps. greensofg"
+],
+[
+1685307,
+479682,
+"Salud Natural",
+18000,
+null,
+"Clorofila Liquida 500mL con Stevia"
+],
+[
+2098664,
+815932,
+"Tao a la Vida",
+12000,
+null,
+"CLOROFILAR"
+],
+[
+2272238,
+216262,
+"SEENCOM FITOVIT",
+25000,
+null,
+"CLOROFILA X1000ML FITOVIT"
+],
+[
+2075424,
+19662,
+"Ecomlab Desarrollos",
+17900,
+null,
+"Resveragreen | Clorofila + Resveratrol"
+],
+[
+2113652,
+660848,
+"jhoan",
+44500,
+null,
+"CLOROFILA LIQUIDA BENEVOLENT 60ML X3 UND"
+],
+[
+1986471,
+498287,
+"Vitalzen",
+24500,
+null,
+"Clorofila con stevia Vitalcom 1000ml"
+],
+[
+2195142,
+298547,
+"DTS IMPORTADORES",
+36900,
+null,
+"CLOROFILA GELATINA"
+],
+[
+1832953,
+366548,
+"Pronavida",
+23000,
+null,
+"ALIFRESH CLOROFILA X 500 ml. desodorante"
+],
+[
+2068552,
+355798,
+"Distribuidora Alma Verde Nat",
+29000,
+null,
+"Clorofila Greensofg"
+],
+[
+1747224,
+443764,
+"nutrimarket",
+34000,
+null,
+"Clorofila Plusnut | Detox Natural"
+],
+[
+2233011,
+514281,
+"Laboratorio Distrinaturales",
+30000,
+null,
+"DISGREEN - CLOROFILA X400g"
+],
+[
+2063767,
+434826,
+"Importadora de Belleza",
+16000,
+null,
+"CLOROFILA"
+],
+[
+2241752,
+405636,
+"VITALCOM",
+30500,
+null,
+"CLOROFILA X90CAP"
+],
+[
+2113689,
+742176,
+"NutraNova Labs",
+17900,
+null,
+"Resveragreen | Clorofila + Resveratrol"
+],
+[
+2068370,
+350805,
+"Alma Verde Naturals",
+30000,
+null,
+"CLOROFILA Greensofg"
+],
+[
+2116664,
+835301,
+"Viral Lab",
+16000,
+null,
+"Clorofila"
+],
+[
+2156658,
+844431,
+"Botania",
+24000,
+null,
+"ZERO BREATH CLOROFILA"
+],
+[
+2253102,
+325661,
+"Bionatural J&G",
+24900,
+null,
+"CLOROFILA NUTRYLINK 500 ML"
+],
+[
+2228842,
+197139,
+"Distribuidora Linea Verde",
+33500,
+null,
+"Combo Clorofila Liquida+Magnesio Complex"
+],
+[
+2142344,
+835301,
+"Viral Lab",
+38000,
+null,
+"Combo Detox Bella Y Clorofila"
+],
+[
+2205875,
+833898,
+"NS NATURALES",
+17300,
+null,
+"clorofila jarabe x500 ml savifar"
+]
+]
+},
+{
+"pid": 2222301,
+"mode": "cls",
+"q": "nad+",
+"sent_type": "simple",
+"sent_kw": "nad+",
+"st": 200,
+"rl": "44",
+"n": 51,
+"rows": [
+[
+1899734,
+92193,
+"Orux Colombia",
+90000,
+null,
+"Pulsera Chinesca Hombre-Oro Laminado 18k"
+],
+[
+2153693,
+574125,
+"Gustavo",
+3000,
+null,
+"Desgranador De Maíz Manual"
+],
+[
+2019003,
+15048,
+"DIGYTAL COLOMBIA",
+34900,
+null,
+"Mini aire acondicionado Hexagonal"
+],
+[
+704729,
+1452,
+"Commpralo",
+12145,
+null,
+"CAMINADORES MIS PRIMEROS PASOS"
+],
+[
+563929,
+132129,
+"Yamato",
+49980,
+null,
+"IMPERMEABLE SILICONADO YAMATO"
+],
+[
+800575,
+76038,
+"Novaflex",
+28000,
+null,
+"Nube combinada"
+],
+[
+1935222,
+579070,
+"Nature Market",
+24000,
+null,
+"Selerb Nad + X 60 Und"
+],
+[
+2266058,
+386253,
+"gloria",
+90000,
+null,
+"CAMANDULA ORO LAMINADO 18K"
+],
+[
+2143995,
+233898,
+"LOVELY COSMETIC",
+10000,
+null,
+"Rubor Liquido E Iluminador Y Rubor En Ba"
+],
+[
+1951658,
+221445,
+"Hecho con amor",
+45000,
+null,
+"Aire Acondicionado Mini Personal Pequeño"
+],
+[
+2085050,
+412303,
+"Markz Line",
+60000,
+null,
+"CONJUNTO IMPERMEABLE SILICONADO RESORTAD"
+],
+[
+1962522,
+454816,
+"VITALUXE",
+14000,
+null,
+"SUPLEMENTO NAD + RESVERATROL ADVANCED"
+],
+[
+2228563,
+192483,
+"NEXOCOS-TECH",
+95000,
+null,
+"Cinta AAA combinada 3M Rollo 45.7mtsx5cm"
+],
+[
+2253857,
+96165,
+"Unimarket",
+62000,
+null,
+"ILUMINADOR OG DAILY - PEARL-"
+],
+[
+803168,
+19953,
+"Variedades y Algo Mas",
+45900,
+null,
+"Organizador Almacenador De Frutas"
+],
+[
+1877002,
+109032,
+"GGP",
+130000,
+null,
+"CAMINADOR ANDADOR PARA BEBES DIDÁCTICO"
+],
+[
+2255026,
+366829,
+"BRITOCHET SAS",
+233000,
+null,
+"Caminador y Centro de Actividades"
+],
+[
+1976816,
+475263,
+"LIVANA COLOMBIA SAS",
+29155,
+null,
+"Acondicionador Cebolla 450 ml Milagros"
+],
+[
+1685769,
+374670,
+"JULIAN",
+99900,
+null,
+"CANDONGAS TRIO ORO LAMINADO 18K"
+],
+[
+1193811,
+32016,
+"TECNONNEK NICOL",
+29000,
+null,
+"Aire Acondicionado Personal 3 En 1"
+],
+[
+848278,
+169984,
+"null",
+33500,
+null,
+"BOTA SILICONADA"
+],
+[
+1989750,
+668240,
+"Market Encanto",
+3700,
+null,
+"LA RECETA SACHET ACONDICIONADOR CANNABI"
+],
+[
+2073648,
+23873,
+"FERRETEROS DIGITALES",
+14900,
+null,
+"eliminador de cucarachas y chiripas"
+],
+[
+2150070,
+859966,
+"DeseOculto",
+30360,
+null,
+"Vibrador Succionador De Clítoris SUC003"
+],
+[
+2104533,
+72962,
+"Tu San Victorino",
+21000,
+null,
+"ENTRENADOR PELVICO"
+],
+[
+2150290,
+287689,
+"NATURESMITH",
+44000,
+null,
+"NAD+ MEN’S COMPLEX - X 2"
+],
+[
+1990052,
+668240,
+"Market Encanto",
+25000,
+null,
+"MONTOC ILUMINADOR LIGHT SET CHAMPAGNE"
+],
+[
+2174763,
+37945,
+"MejorOnline",
+58000,
+null,
+"Nizoral Azul Acondicionador 278 ml"
+],
+[
+2034695,
+440511,
+"CHAVASOCKS",
+25500,
+null,
+"MEDIA SATINADA PREMIUM 2x1"
+],
+[
+2160208,
+542294,
+"Confecciones Maos",
+17000,
+null,
+"COMBINADO GRIS CLARO-NEGRO T. M"
+],
+[
+1897436,
+34711,
+"Bakinew",
+65000,
+null,
+"aire acondicionado portátil"
+],
+[
+2202028,
+49923,
+"TOONS MAYORISTA",
+26929,
+null,
+"A451 Set Utensilios de Cocina Siliconado"
+],
+[
+1609324,
+350805,
+"Alma Verde Naturals",
+54000,
+null,
+"COMBO 1 NAD Y 1 RESVERATROL"
+],
+[
+2201745,
+500808,
+"Hilux Joyería - Oro Laminado",
+60000,
+null,
+"Topos Guadalupe rosca- Oro laminado"
+],
+[
+2116513,
+826387,
+"colors on line tecnology sas",
+338000,
+null,
+"Laminadoras Spiral"
+],
+[
+892692,
+233507,
+"GOLVER IMPORTACIÓNES",
+12000,
+null,
+"Corrector e Iluminador Liquido SKY HIGH"
+],
+[
+2117186,
+231393,
+"ORUX - Joyeria Oro 18k lamin",
+108000,
+null,
+"Cadena Singapur Mujer-Oro laminado"
+],
+[
+847186,
+32448,
+"cuadrosymas",
+84000,
+null,
+"REFERENCIA SELECCIONADA 30"
+],
+[
+908386,
+205895,
+"GOLDBOX",
+20000,
+null,
+"Wild Tornado destapa cañerías (2)"
+],
+[
+2012490,
+13704,
+"TIENDA OSHOP",
+15900,
+null,
+"Ejercitador Suelo Pelvico Entrenador"
+],
+[
+2173460,
+796386,
+"D&T.STORE COLOMBIA-",
+67000,
+null,
+"Aire Acondicionado Portatil"
+],
+[
+928379,
+169984,
+"null",
+127000,
+null,
+"ANDADERA CAMINADOR BEBE ref 6696-A"
+],
+[
+2245240,
+281764,
+"Nutravida",
+27000,
+null,
+"NAD ADVANCE CATA-KOR"
+],
+[
+1763255,
+286651,
+"A UN SOLO CLICK",
+45000,
+null,
+"mini aire acondicionado ventilador porta"
+],
+[
+1915749,
+253897,
+"PEDRO",
+10000,
+null,
+"PROMO ALMOHADA  RELLENO SILICONADO 68X48"
+],
+[
+1912363,
+19662,
+"Ecomlab Desarrollos",
+10800,
+null,
+"DROPI CUP Aurum bronceador iluminador"
+],
+[
+1917430,
+197958,
+"Zamia Naturaleza Latina",
+23300,
+null,
+"1 acondicionador + 1 acelerado + 1 b.mtz"
+],
+[
+1168356,
+17053,
+"BGZ ONLINE",
+28300,
+null,
+"Mini Aire Acondicionado QHTA-02"
+],
+[
+1464803,
+12108,
+"Alanashop",
+31900,
+null,
+"Sirena Nadadora De Cuerda Juguete De Bañ"
+],
+[
+2102671,
+25788,
+"Mega Naturales GALERAS",
+45000,
+null,
+"Resveratrol   + nad + resveratrol advanc"
+],
+[
+1235189,
+106189,
+"AFM",
+28000,
+null,
+"Entrenador De Cadera Corrección Glúteos"
+]
+]
+},
+{
+"pid": 2222301,
+"mode": "sem",
+"q": "serum facial con nad y peptidos",
+"sent_type": "semantic",
+"sent_kw": "serum facial con nad y peptidos",
+"st": 200,
+"rl": "50",
+"n": 14,
+"rows": [
+[
+2255560,
+43339,
+"MUNDO TENDENCIAS/ SERUM 10",
+38910,
+199,
+"4002- JABON FACIAL ACID KOJIC X3 UNDS"
+],
+[
+2026457,
+698703,
+"Vanyr",
+35000,
+100,
+"Serum Facial de Niacinamida"
+],
+[
+2187745,
+43339,
+"MUNDO TENDENCIAS/ SERUM 10",
+6970,
+1000,
+"743481- SERUM CUIDADO DIARIO BIOAQUA"
+],
+[
+2222301,
+39425,
+"COSMETICOS Y SKINCARE",
+17500,
+243,
+"Serum Premium NAD+ Peptide"
+],
+[
+285483,
+55124,
+"Santiago",
+69000,
+244,
+"Serum Facial"
+],
+[
+1903738,
+23739,
+"CEREZA",
+9000,
+198,
+"SERUM NICOTINAMIDA BIOAQUA"
+],
+[
+1045313,
+280527,
+"LUMIKACOL",
+27500,
+200,
+"Serum de Niacinamida"
+],
+[
+1164064,
+110365,
+"VCV GROUP",
+39900,
+100,
+"Serum Facial Anti-Edad"
+],
+[
+2241605,
+197958,
+"Zamia Naturaleza Latina",
+17900,
+658951,
+"Original Acido Azela. 60mL GOTERO VIDRIO"
+],
+[
+2156042,
+43339,
+"MUNDO TENDENCIAS/ SERUM 10",
+19970,
+3999,
+"1019-2001 SERUM ACIDO SALICILICO+OBS"
+],
+[
+1812883,
+43339,
+"MUNDO TENDENCIAS/ SERUM 10",
+19970,
+1992,
+"851279-SERUM DE ACIDO"
+],
+[
+2175001,
+19662,
+"Ecomlab Desarrollos",
+14500,
+991,
+"Serum Neocell con niacinamida"
+],
+[
+233217,
+26082,
+"PROVEMAX",
+18200,
+100,
+"Suero Facial  Acido Hialuronico (30ml)"
+],
+[
+2185765,
+43339,
+"MUNDO TENDENCIAS/ SERUM 10",
+19970,
+3997,
+"011308- SERUM ANTIOXIDANTE"
+]
+]
+},
+{
+"pid": 1891878,
+"mode": "cls",
+"q": "piernas hinchadas",
+"sent_type": "simple",
+"sent_kw": "piernas hinchadas",
+"st": 200,
+"rl": "49",
+"n": 1,
+"rows": [
+[
+1891878,
+311856,
+"Maxialo Group",
+9500,
+null,
+"Faja para Piernas hinchadas Vitality"
+]
+]
+},
+{
+"pid": 1708965,
+"mode": "cls",
+"q": "dexpar",
+"sent_type": "simple",
+"sent_kw": "dexpar",
+"st": 200,
+"rl": "48",
+"n": 0,
+"rows": []
+},
+{
+"pid": 1084719,
+"mode": "cls",
+"q": "ke-ma",
+"sent_type": "simple",
+"sent_kw": "ke-ma",
+"st": 200,
+"rl": "47",
+"n": 4,
+"rows": [
+[
+1084719,
+10135,
+"Elite Dropshipping",
+13500,
+null,
+"SACHET 7 DIAS CAPSULAS KE-MA"
+],
+[
+863490,
+10135,
+"Elite Dropshipping",
+69000,
+null,
+"COMBO KE-MA (CAPSULAS + DRENADOR)"
+],
+[
+863431,
+10135,
+"Elite Dropshipping",
+22000,
+null,
+"KE-MA Drenador – Desinflama y Depura"
+],
+[
+863418,
+10135,
+"Elite Dropshipping",
+47000,
+null,
+"QUEMADOR KE-MA"
+]
+]
+},
+{
+"pid": 1085004,
+"mode": "cls",
+"q": "magnesio y ashwagandha",
+"sent_type": "simple",
+"sent_kw": "magnesio y ashwagandha",
+"st": 200,
+"rl": "46",
+"n": 1,
+"rows": [
+[
+1085004,
+25788,
+"Mega Naturales GALERAS",
+18000,
+null,
+"super  magnesio  y ashwagandha IMVIMA"
+]
+]
+},
+{
+"pid": 2023726,
+"mode": "cls",
+"q": "dermamag",
+"sent_type": "simple",
+"sent_kw": "dermamag",
+"st": 200,
+"rl": "45",
+"n": 1,
+"rows": [
+[
+2023726,
+54262,
+"Stockeado Andrey Business",
+11900,
+null,
+"DermaMag Magnesium Spray"
+]
+]
+},
+{
+"pid": 2023726,
+"mode": "sem",
+"q": "spray de magnesio para la piel",
+"sent_type": "semantic",
+"sent_kw": "spray de magnesio para la piel",
+"st": 200,
+"rl": "44",
+"n": 15,
+"rows": [
+[
+2256100,
+111956,
+"marketing globall",
+14990,
+13459,
+"Magnesio Puro Spray 250 ml"
+],
+[
+2023726,
+54262,
+"Stockeado Andrey Business",
+11900,
+1218,
+"DermaMag Magnesium Spray"
+],
+[
+2101775,
+22786,
+"ADMA",
+21000,
+46,
+"SPRAY MAGNIZEN MAGNESIO"
+],
+[
+1947686,
+197958,
+"Zamia Naturaleza Latina",
+15700,
+52387,
+"(x2) Migraine Stick spray profesional"
+],
+[
+2208688,
+148155,
+"PRODUCTOSNOVEDOSOS",
+29990,
+120,
+"Magnesio Complex"
+],
+[
+2185300,
+90729,
+"SARO",
+15900,
+7399,
+"Magic Molecule Spray de ácido hipocloros"
+],
+[
+2046564,
+596479,
+"BODEGA MARKET",
+30500,
+994,
+"SEBO DE RES + CREMA DE MAGNESIO + REGALO"
+],
+[
+2125087,
+348116,
+"Alimentos Nutricionales Natu",
+26000,
+317,
+"CITRATATO MAGNESIO 5 EN 1"
+],
+[
+2092253,
+197958,
+"Zamia Naturaleza Latina",
+7900,
+453789,
+"LIPODERM® Spray Removedor Corporal"
+],
+[
+2100776,
+312280,
+"BODEGA DE BELLEZA INT",
+21500,
+6058,
+"Dr. Melaxin Peel Shot Spray"
+],
+[
+2220078,
+25788,
+"Mega Naturales GALERAS",
+79000,
+997,
+"Combo  magnesio + colágeno"
+],
+[
+2235932,
+545443,
+"VITAMIN IMPORTADOS",
+21000,
+29195,
+"FLEX - A MAGNESIO 116 MG"
+],
+[
+2110224,
+205052,
+"LIFE & NATURA",
+32000,
+3245,
+"CLORURO DE MAGNESIO 7 EN 1 LIFE"
+],
+[
+2263348,
+100837,
+"TELE VARIEDADES  JV",
+4600,
+269,
+"COLAGENO"
+],
+[
+2199301,
+27771,
+"tienda la herramienta",
+10000,
+1347,
+"DR. MELAXIN"
+]
+]
+},
+{
+"pid": 2103724,
+"mode": "cls",
+"q": "colvid",
+"sent_type": "simple",
+"sent_kw": "colvid",
+"st": 200,
+"rl": "49",
+"n": 1,
+"rows": [
+[
+2103724,
+10581,
+"DiazNaturals",
+17000,
+null,
+"MULTIVITAMINICO COLVID"
+]
+]
+},
+{
+"pid": 2217542,
+"mode": "cls",
+"q": "soursop",
+"sent_type": "simple",
+"sent_kw": "soursop",
+"st": 200,
+"rl": "46",
+"n": 5,
+"rows": [
+[
+2273116,
+345873,
+"DLUXIA",
+18900,
+null,
+"VYXION PURE SOURSOP"
+],
+[
+2217542,
+545443,
+"VITAMIN IMPORTADOS",
+20000,
+null,
+"GUMMIES SOURSOP"
+],
+[
+2172322,
+463062,
+"BIODROP LABORATORY",
+28000,
+null,
+"Gotas Soursop X 60 ML Combo X2"
+],
+[
+2172320,
+463062,
+"BIODROP LABORATORY",
+15000,
+null,
+"Gotas Soursop X 60 ML"
+],
+[
+2235869,
+844431,
+"Botania",
+18000,
+null,
+"summervibes Qizfyzz Soursop Bitters Liqu"
+]
+]
+},
+{
+"pid": 1919232,
+"mode": "cls",
+"q": "vacumterapia",
+"sent_type": "simple",
+"sent_kw": "vacumterapia",
+"st": 200,
+"rl": "45",
+"n": 24,
+"rows": [
+[
+899107,
+17792,
+"ImperioMedellin",
+37000,
+null,
+"Vacumterapia"
+],
+[
+2215572,
+75231,
+"KIOH OFICIAL",
+30000,
+null,
+"Vacumterapia Manual Recargable"
+],
+[
+600699,
+39300,
+"1986Hits",
+23900,
+null,
+"Vacumterapia Terapia Al Vacio Anti Celul"
+],
+[
+2232027,
+317816,
+"TeamG6",
+22000,
+null,
+"Vacumterapia manual 6Pz"
+],
+[
+2198900,
+32580,
+"powermin32",
+25000,
+null,
+"Vacumterapia Manual Recargable Terapia V"
+],
+[
+1945346,
+72962,
+"Tu San Victorino",
+30000,
+null,
+"VACUMTERAPIA RECARGABLE V-82"
+],
+[
+1847475,
+204867,
+"SHOPLIC MARKET",
+32000,
+null,
+"VACUMTERAPIA ELECTRICA VENTOSA 3 EN 1"
+],
+[
+1919232,
+32318,
+"Diversidades mf",
+20000,
+null,
+"Vacumterapia manual 6 ventosas"
+],
+[
+2140828,
+64657,
+"MALU EXPRESS",
+32000,
+null,
+"Vacumterapia Manual Recargable Terapia"
+],
+[
+1221921,
+20055,
+"TUSHOP",
+30000,
+null,
+"VENTOSA ELECTRICA VACUMTERAPIA"
+],
+[
+388555,
+36082,
+"Zococio tienda",
+68000,
+null,
+"Vacumterapia Eléctrica Masajeador Corpor"
+],
+[
+751654,
+128025,
+"NOVA TECH COLOMBIA",
+24000,
+null,
+"VACUMTERAPIA X 12"
+],
+[
+1995698,
+92800,
+"Julian",
+37000,
+null,
+"VACUMTERAPIA ELECTRICA VENTOSA 3 EN 1"
+],
+[
+2138073,
+61333,
+"TIENDA IMPOMAJO",
+35000,
+null,
+"VACUMTERAPIA MASAJEADOR RECARGABLE VENTO"
+],
+[
+1843654,
+17053,
+"BGZ ONLINE",
+37000,
+null,
+"VACUMTERAPIA MANUAL"
+],
+[
+600717,
+143599,
+"Arias",
+23000,
+null,
+"Vacumterapia Terapia Al Vacio Anti Celul"
+],
+[
+1890852,
+69989,
+"MA4TECH_ONLINE",
+40000,
+null,
+"Vacumterapia Manual Recargable"
+],
+[
+1905751,
+13615,
+"Emdel Colombia Mayorista",
+32000,
+null,
+"Vacumterapia Manual Recargable"
+],
+[
+2195628,
+35040,
+"DTS IMPORTADORES",
+38500,
+null,
+"VACUMTERAPIA RECARGABLE"
+],
+[
+1105533,
+250051,
+"Todo Novedad Centro",
+63000,
+null,
+"Vacumterapia - Ventosas al vacío"
+],
+[
+1222166,
+49927,
+"Mega Ofertas Online",
+36500,
+null,
+"Vacumterapia Electrica Masajeador Ventos"
+],
+[
+2073313,
+43728,
+"impor house",
+47750,
+null,
+"VACUMTERAPIA RECARGABLE V82"
+],
+[
+2110862,
+78900,
+"One tech",
+34000,
+null,
+"MASAJEADOR VACUMTERAPIA"
+],
+[
+2110838,
+13657,
+"Tus Machetes Online",
+33000,
+null,
+"Vacumterapia Manual Recargable Terapia V"
+]
+]
+}
+]

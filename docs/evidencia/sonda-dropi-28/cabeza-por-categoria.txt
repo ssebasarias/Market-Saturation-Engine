@@ -1,0 +1,74 @@
+cat | k | rank_v2 | pid | costo | dem | p_le2 | tipo_prov | titulo
+Belleza | 1 | 9 | 1394174 | 359900.0 | 0 | 0.98 | 6 | camilla masaje profesional plegable
+Belleza | 2 | 31 | 805501 | 114000.0 | 0 | 0.98 | 5 | combo gomas te matcha 3 unds
+Belleza | 3 | 55 | 1383691 | 82000.0 | 0 | 0.98 | 3 | combo rasurador dama + limpiador facial
+Belleza | 4 | 65 | 1645899 | 234000.0 | 0 | 0.98 | 44 | patillera babyliss pro profesional
+Belleza | 5 | 75 | 1749687 | 120000.0 | 0 | 0.98 | 17 | combo quita orquilla + cepillo vapor
+Belleza | 6 | 80 | 1773919 | 340000.0 | 0 | 0.98 | 2 | combo pulidor sml + esterilizador sml
+Belleza | 7 | 88 | 1863928 | 45000.0 | 0 | 0.98 | 5 | combo najah + crema humectante fero
+Belleza | 8 | 106 | 1961686 | 38000.0 | 0 | 0.98 | 15 | batido verde en polvo
+Belleza | 9 | 132 | 2187872 | 92400.0 | 0 | 0.98 | 1 | legend femme night emper
+Belleza | 10 | 162 | 67266 | 50000.0 | 0 | 0.98 | 2 | kit vitae plus
+Belleza | 11 | 167 | 106291 | 250000.0 | 0 | 0.98 | 163 | a plancha vibratoria
+Belleza | 12 | 182 | 499058 | 190000.0 | 0 | 0.98 | 1 | kit antimanchas
+Bienestar | 1 | 45 | 1018870 | 85750.0 | 0 | 0.98 | 14 | kit cuidado integral curly chontaduro
+Bienestar | 2 | 83 | 1812683 | 119500.0 | 1 | 0.98 | 1 | combo instant virgin 5
+Bienestar | 3 | 151 | 1072672 | 200000.0 | 0 | 0.96 | 51 | x4 almohadas cervicales altas + cojín
+Bienestar | 4 | 165 | 97682 | 205000.0 | 0 | 0.98 | 2 | reto baja de peso por 90 días
+Bienestar | 5 | 166 | 97962 | 225000.0 | 0 | 0.98 | 2 | reto 90 días kit resistencia
+Bienestar | 6 | 193 | 681606 | 81000.0 | 0 | 0.98 | 2 | xs combo 1 drenador + quemador + detox
+Bienestar | 7 | 194 | 681636 | 69000.0 | 0 | 0.98 | 1 | xs combo 3 drenador y quemador
+Bienestar | 8 | 205 | 841463 | 50000.0 | 0 | 0.98 | 1 | laso tea
+Bienestar | 9 | 426 | 1057868 | 98550.0 | 0 | 0.98 | 4 | kit anticaída ancestral premium
+Bienestar | 10 | 468 | 1486114 | 240000.0 | 1 | 0.98 | 2 | barril ahum peru parrilla + termomet carne
+Bienestar | 11 | 495 | 1634025 | 60000.0 | 0 | 0.98 | 1 | oscal 700 gr con invima x2
+Bienestar | 12 | 557 | 1824911 | 62000.0 | 0 | 0.98 | 11 | combo maca negra + tongkat ali
+Herramientas | 1 | 79 | 1773769 | 99000.0 | 0 | 0.98 | 2 | combo cinta antides + kit x4 luces
+Herramientas | 2 | 99 | 1918793 | 210000.0 | 0 | 0.98 | 1 | ponchadora hidraulica 70mm2 45kn total
+Herramientas | 3 | 107 | 1967009 | 1179900.0 | 0 | 0.98 | 17 | tablero borrable 240x120 cm cuadriculado
+Herramientas | 4 | 109 | 1985275 | 481900.0 | 0 | 0.98 | 3 | perforadora 2 huecos x70 hojas
+Herramientas | 5 | 202 | 798197 | 100000.0 | 0 | 0.98 | 1 | kit 5 piezas para emplatar
+Herramientas | 6 | 446 | 1364869 | 278000.0 | 0 | 0.98 | 1 | trole de carga 1 ton para vigas
+Herramientas | 7 | 542 | 1760913 | 7500000.0 | 0 | 0.98 | 1 | biotrituradora chipeadora ducati
+Herramientas | 8 | 543 | 1760917 | 3500000.0 | 0 | 0.98 | 1 | biotrituradora chipeadora ducati dws65 m
+Herramientas | 9 | 545 | 1760927 | 2000000.0 | 0 | 0.98 | 3 | motoazada motocultor advance de 7
+Herramientas | 10 | 551 | 1814342 | 1429900.0 | 0 | 0.98 | 34 | caja organizadora herramientas metalica
+Herramientas | 11 | 638 | 2077928 | 1200000.0 | 0 | 0.98 | 2 | wincher polipasto eléctrico 1000 kg
+Herramientas | 12 | 683 | 2119454 | 450000.0 | 0 | 0.98 | 1 | desincrustante garrafa 20 l
+Hogar | 1 | 14 | 1851089 | 54394.0 | 0 | 0.98 | 3 | cubrelecho unifaz
+Hogar | 2 | 33 | 847970 | 140000.0 | 0 | 0.98 | 4 | sagrada familia l 08
+Hogar | 3 | 47 | 1052717 | 65000.0 | 0 | 0.98 | 25 | cortina blackout 100% anti luz 2 panele
+Hogar | 4 | 48 | 1057842 | 130000.0 | 0 | 0.98 | 1 | ropon ovejero piel durazno unicolor ca
+Hogar | 5 | 77 | 1771649 | 120000.0 | 0 | 0.98 | 10 | cuadro personalizado
+Hogar | 6 | 87 | 1853306 | 97000.0 | 0 | 0.98 | 2 | combo verano relax 4
+Hogar | 7 | 90 | 1877082 | 155000.0 | 0 | 0.98 | 1 | cuadros en gobelino 57 x 97
+Hogar | 8 | 112 | 2002663 | 131945.0 | 0 | 0.98 | 9 | funda duvet harmony pomcolors
+Hogar | 9 | 113 | 2002671 | 165495.0 | 0 | 0.98 | 2 | duvet harmony leaf gris
+Hogar | 10 | 120 | 2040221 | 40000.0 | 0 | 0.98 | 2 | rollos wpc
+Hogar | 11 | 121 | 2047502 | 246900.0 | 0 | 0.98 | 1 | color faber super soft ng 100 colores la
+Hogar | 12 | 172 | 240281 | 310500.0 | 0 | 0.98 | 106 | termo metalico 750 ml paquete x 10 unid
+Salud | 1 | 35 | 863490 | 69000.0 | 0 | 0.98 | 1 | combo ke-ma capsulas + drenador
+Salud | 2 | 70 | 1685520 | 69000.0 | 13 | 0.98 | 2 | combo bye bye grasa
+Salud | 3 | 76 | 1760249 | 82000.0 | 0 | 0.98 | 9 | combo dermawand + masajeador cabeza
+Salud | 4 | 105 | 1960580 | 128000.0 | 1 | 0.98 | 7 | 3 super gol + crema
+Salud | 5 | 117 | 2035547 | 95000.0 | 0 | 0.98 | 3 | monster beauty plasma pen
+Salud | 6 | 125 | 2117346 | 45000.0 | 0 | 0.98 | 1 | kit menopausia
+Salud | 7 | 126 | 2121996 | 38000.0 | 0 | 0.98 | 11 | combo hepatico higasan + clearstem
+Salud | 8 | 192 | 676036 | 59700.0 | 0 | 0.98 | 22 | aceite con cannabidiol cbd
+Salud | 9 | 201 | 793377 | 100000.0 | 0 | 0.98 | 3 | 3 booster t mega
+Salud | 10 | 203 | 837181 | 38000.0 | 0 | 0.98 | 19 | promo 2 spray antisudoral
+Salud | 11 | 429 | 1082995 | 182000.0 | 0 | 0.98 | 3 | summer box
+Salud | 12 | 530 | 1726581 | 200000.0 | 0 | 0.98 | 4 | dr ct absolute super elixir 25 ml
+Tecnologia | 1 | 15 | 1865679 | 90000.0 | 0 | 0.98 | 2 | reposabrazos ajustable giratorio 360
+Tecnologia | 2 | 21 | 69933 | 39000.0 | 0 | 0.98 | 12 | smart watch serie 6 w 26 plus 2022
+Tecnologia | 3 | 28 | 705084 | 100000.0 | 0 | 0.98 | 102 | bolso bandolero + i8 ultrabig2.0
+Tecnologia | 4 | 32 | 837182 | 399900.0 | 0 | 0.98 | 1 | homepod mini
+Tecnologia | 5 | 60 | 1593587 | 130000.0 | 0 | 0.98 | 3 | forro zebra karl lagerfeld iphone 16 pro
+Tecnologia | 6 | 92 | 1883304 | 615000.0 | 0 | 0.98 | 7 | kit 2 cámaras hilook + dvr 4ch + disco 1 tb
+Tecnologia | 7 | 104 | 1939257 | 57600.0 | 0 | 0.98 | 42 | reloj smartwatch big 2.1 carga inalambri
+Tecnologia | 8 | 115 | 2011649 | 185000.0 | 0 | 0.98 | 24 | tableta infantil labubu
+Tecnologia | 9 | 136 | 2261397 | 70400.0 | 0 | 0.98 | 130 | bolso pentagrama cadenas
+Tecnologia | 10 | 175 | 284945 | 119900.0 | 0 | 0.98 | 5 | plancha revlon control anti frizz
+Tecnologia | 11 | 189 | 600095 | 480000.0 | 0 | 0.98 | 25 | kit amplificador señal celular 2g 3g 4g
+Tecnologia | 12 | 384 | 911079 | 450000.0 | 0 | 0.98 | 2 | receptor satelital miuibox spartan hd
+-- 72 filas

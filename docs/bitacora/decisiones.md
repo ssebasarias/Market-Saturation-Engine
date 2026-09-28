@@ -2496,3 +2496,37 @@ Formato: **ID · Fecha · Título** → Contexto / Opciones / Decisión / Eviden
 - **Contexto:** H-563 y H-564: los errores que quedan son de conocimiento del mundo (qué marcas se buscan por su nombre, qué producto es «Solo Bar», qué gancho es solo diseño); D-519 permite modelos locales.
 - **Decisión propuesta:** `py scripts/analysis/concept_llm_terms.py --build cv2.N --clusters-file <top-300 de score_concept + sin determinar de la cabeza> --out terms.json` (≈ 2–3 s por producto) y `score_concept_competition --llm-terms terms.json`; medir en las 52 + 67 anotadas y en las sondas de Dropi. Se adopta si la cabeza nueva contada a ciegas baja a ≤ 5 % de filas con ≥ 10 identidades sin falsas saturaciones nuevas en la muestra 1. Solo con Ollama vacío, sin el vectorizador en la GPU y memoria comprometida < 50 GB. Hasta entonces el criterio de D-535 **no** se da por cumplido.
 - **Estado:** propuesta. Actor: agente-concepto.
+
+<!-- orquestador-noche-27: D-521 … D-524 (28 sep tarde) -->
+
+## D-521 · 2026-09-28 · Adopta `feat/concepto` y `fix/reembed` y los añade a `cv2.8`
+- Se adoptan las propuestas D-540…D-544 (agente-concepto) y D-550…D-554 (agente-reembed). Fusionadas a las 13:25 y 13:31, con la migración de unión `0030` en `f1a48b7`.
+- `score_concept_competition --build cv2.8` entra en la fase B del refresco antes de la lista del tester.
+- `cv2.8` no se publica sin cruzar su cabeza con la verificación en Dropi (D-522).
+- El loader se reinició con el código de reembed; el vectorizador lo relanza el vigilante.
+- Por qué: `concepto-v1` baja lo saturado del top-100 de ≈ 38 % a ≈ 17 % (H-560…H-563), y el reembed corrige ≈ 3 % de embeddings desactualizados (H-570).
+
+## D-522 · 2026-09-28 · Verificación en Dropi de la cabeza por categoría antes de entregar una lista
+- Se hace solo cuando hay sesión autorizada ese día.
+- Tres búsquedas por candidato: por nombre o marca («Clásica»), por descripción («IA») y por foto.
+- Veredictos: único confirmado / único el modelo pero tipo saturado / falso único (≥ 3 identidades con el mismo producto) / sin concluir.
+- Ritmo: 7–11 s entre búsquedas. Con el scraper en marcha, nada de cargas del catálogo sin palabra clave (H-542).
+- Herramientas: `scripts/exp/dropi_probe_{compare,summary,page}.py`. Guardar el resultado en una tabla `dropi_probe` es una propuesta.
+- Por qué: H-540.
+
+## D-523 · 2026-09-28 · Actualización del catálogo sin barridos 24/7 (propuesta al dueño)
+- Se deja terminar la pasada 3 y no se lanza una cuarta.
+- Plan propuesto:
+  1. Un censo por proveedor: lista de proveedores con `products_count` y catálogo filtrado por proveedor.
+  2. Un incremental nocturno de 30–60 min: proveedores cuyo conteo cambió y proveedores nuevos.
+  3. Precio y stock diarios solo de la cabeza de candidatos.
+  4. Baja semanal de lo que no se ve.
+  5. Una pasada de control al mes.
+- Se implementa en el scraper de DropTools, que el dueño autorizó tocar para el scraper (memoria `feedback-scraping-cadence`).
+- Por qué: H-543. El orden «Aleatorio» repite el 25–30 % y nunca da cobertura completa.
+
+## D-524 · 2026-09-28 · Competencia por marca en la base local como señal de saturación (propuesta)
+- Cuando el título tiene una marca o nombre propio distintivo (Truly, Rainbow Light, Ceelike, Love Bombed), se cuentan las identidades de `mse_dev` cuyos títulos lo contienen, con tolerancia de escritura.
+- Se usa como cota inferior junto a `concept_suppliers`.
+- Se valida contra las sondas de Dropi (`sonda-dropi-28/`, 44 consultas «Clásica»).
+- Por qué: H-540. La base ya tiene ≈ 90 % de esas publicaciones, y `concepto-v1` falla con las marcas.

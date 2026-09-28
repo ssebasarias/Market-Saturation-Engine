@@ -89,7 +89,7 @@ estaban en D-012 (H-145).
 | agente-precio (valor sin el precio sugerido del proveedor: `ranking-v4` por costo y posición de precio) | H-520…H-524 | D-500…D-504 | [winners-v2.md §12](../winners-v2.md) |
 | agente-competencia-tipo (saturación del tipo de producto: proveedores de la misma familia/concepto) | H-525…H-529 | D-505…D-509 | [winners-v2.md](../winners-v2.md) |
 | agente-fusion (sobre-partición: clústeres de un mismo producto sin unir; etiqueta engañosa del 90 %) | H-530…H-534 | D-510…D-514 | [cluster-v2.md](../cluster-v2.md) |
-| orquestador-noche-27 (segunda ampliación, 28 sep) | H-535…H-544 | D-515…D-524 | [cronología](cronologia.md) |
+| orquestador-noche-27 (segunda ampliación, 28 sep) | H-535…H-544 | D-515…D-524 | [cronología](cronologia.md); H-539…H-543 y D-521…D-524: sonda de Dropi con sesión ([evidencia](../evidencia/2026-09-28-sonda-dropi-sesion.md)) |
 | agente-enlace (enlace del clustering: pares SAME conocidos que quedan en clústeres distintos; etiquetas como unión obligatoria; `cv2.9`) | H-545…H-549 | D-525…D-529 | [cluster-v2.md](../cluster-v2.md) |
 | agente-lista (lista completa de ganadores sin límite, ordenada de menos a más saturados por niveles, paginada) | H-550…H-554 | D-530…D-534 | [ui-v2.md](../ui-v2.md) |
 | agente-investigacion-4 (cómo eligen y venden productos los dropshippers de COD en Colombia/LatAm; criterios operables para el puntaje) | H-555…H-559 | D-535…D-539 | `docs/research/07-…` |

@@ -1,0 +1,2320 @@
+[
+{
+"pid": 2240702,
+"mode": "cls",
+"q": "extractor de golpes",
+"sent_type": "simple",
+"st": 200,
+"rl": "49",
+"n": 4,
+"rows": [
+[
+390867,
+92830,
+"Hobby4all",
+14800,
+null,
+"Extractor De Golpes"
+],
+[
+2240702,
+367018,
+"SyJ Global",
+35000,
+null,
+"EXTRACTOR DE GOLPES PARA VEHICULO"
+],
+[
+202170,
+36954,
+"rubiela",
+11000,
+null,
+"mini extractor de golpes de carro"
+],
+[
+1866839,
+152882,
+"Suppli",
+18000,
+null,
+"Extractor de golpes"
+]
+]
+},
+{
+"pid": 2240702,
+"mode": "sem",
+"q": "saca abolladuras para carro",
+"sent_type": "semantic",
+"st": 200,
+"rl": "48",
+"n": 18,
+"rows": [
+[
+1728831,
+22343,
+"El Melao Online",
+4000,
+204,
+"Saca Golpes Carro"
+],
+[
+1767654,
+61333,
+"TIENDA IMPOMAJO",
+15000,
+100,
+"KIT SACA GOLPES PARA VEHICULO"
+],
+[
+1935220,
+17053,
+"BGZ ONLINE",
+21000,
+83,
+"SACA GOLPES GRANDE"
+],
+[
+145282,
+10929,
+"IMPORTADORA",
+24000,
+250,
+"Saca Golpes Vehículos Pops A Dent"
+],
+[
+663484,
+61333,
+"TIENDA IMPOMAJO",
+25000,
+276,
+"Saca Golpes Para Tu Carro!!!"
+],
+[
+1964298,
+442396,
+"ADMA COMPANY",
+10500,
+89,
+"SACA GOLPE PEQUEÑO"
+],
+[
+145351,
+3598,
+"Compras de Verdad",
+22000,
+300,
+"Saca Golpes Ventosa chupa"
+],
+[
+2020878,
+409447,
+"IMPERIUM",
+18000,
+100,
+"Ventosa Chupa Saca Golpes Extractor Car"
+],
+[
+1615434,
+206654,
+"Ocnatech Importaciones",
+16000,
+83,
+"Extractor De Abolladuras Saca Golpes"
+],
+[
+85826,
+8967,
+"MARIA",
+19000,
+237,
+"SACA GOLPE"
+],
+[
+1652740,
+8705,
+"Soluciones Shop",
+10000,
+100,
+"Ventosa Saca Golpes De Carro"
+],
+[
+145350,
+10929,
+"IMPORTADORA",
+22000,
+250,
+"Saca Golpes Ventosa chupa"
+],
+[
+2174069,
+96165,
+"Unimarket",
+7000,
+1418,
+"Saca Golpes OP-8"
+],
+[
+1859885,
+2426,
+"Universo Loal",
+19900,
+200,
+"SACA GOLPES"
+],
+[
+1853465,
+17053,
+"BGZ ONLINE",
+9000,
+87,
+"SACA GOLPES"
+],
+[
+2057487,
+245966,
+"null",
+7000,
+300,
+"MINI VENTOSA MULTIFUNCIONAL SET X3"
+],
+[
+83216,
+12510,
+"Tienda AMMS",
+26000,
+81,
+"Saca golpes para carro / vehiculo"
+],
+[
+353392,
+55394,
+"FYA",
+15000,
+528,
+"Saca Golpes Vehículos Pops A Dent"
+]
+]
+},
+{
+"pid": 1920577,
+"mode": "cls",
+"q": "cortador de ceramica",
+"sent_type": "simple",
+"st": 200,
+"rl": "47",
+"n": 1,
+"rows": [
+[
+1920577,
+122530,
+"Joesma Prov.",
+26000,
+null,
+"cortador de ceramica"
+]
+]
+},
+{
+"pid": 1920577,
+"mode": "sem",
+"q": "cortador manual de baldosas y azulejos",
+"sent_type": "semantic",
+"st": 200,
+"rl": "46",
+"n": 16,
+"rows": [
+[
+1182004,
+2426,
+"Universo Loal",
+45900,
+100,
+"CORTADOR DE BALDOSA AZULEJOS"
+],
+[
+2106688,
+8705,
+"Soluciones Shop",
+90000,
+93,
+"Cortador De Baldosas 400mm"
+],
+[
+1876422,
+49927,
+"Mega Ofertas Online",
+50000,
+99,
+"Cortadora De Baldosas Porcelanato Portat"
+],
+[
+2100796,
+64834,
+"Stockeado + Andrey Business",
+35900,
+4,
+"CORTADOR DE AZULEJOS"
+],
+[
+2162737,
+35040,
+"DTS IMPORTADORES",
+44500,
+500,
+"CORTADOR MANUAL PORTATIL AZULEJOS"
+],
+[
+2131324,
+96165,
+"Unimarket",
+28000,
+277,
+"Cortador manual de ceramica"
+],
+[
+2162390,
+124520,
+"Maklab Colombia",
+110000,
+100,
+"Cortadora de baldosa"
+],
+[
+2183789,
+250051,
+"Todo Novedad Centro",
+33000,
+100,
+"Cortador Profesional de Baldosa"
+],
+[
+1895902,
+39222,
+"COMERCIALIZADORA SUKI S.A.S",
+24000,
+469,
+"CORTADOR DE BALDOSA MANIVELA METALICA"
+],
+[
+2109004,
+248350,
+"JUSBUNNY",
+35000,
+99,
+"Cortador Profesional de Baldosa / Cerámi"
+],
+[
+1946035,
+114745,
+"IMPORTADORA AGROEQUIPOS EL P",
+330000,
+90,
+"Cortadora de baldosa 120 cm"
+],
+[
+2162501,
+124520,
+"Maklab Colombia",
+363000,
+88,
+"Cortadora baldosa  XP548W-3"
+],
+[
+576854,
+114745,
+"IMPORTADORA AGROEQUIPOS EL P",
+272000,
+195,
+"Cortabaldosa 60cm Speed + Kit de nivela"
+],
+[
+1429612,
+20227,
+"Twimo",
+125000,
+60,
+"Cortadora De Baldosas, Azulejos 60 Cm"
+],
+[
+716355,
+181598,
+"Herrataller",
+250000,
+102,
+"cortadora de baldosa  eléctrica 4 1/2"
+],
+[
+2220225,
+521687,
+"TU HERRAMIENTA ONE",
+300000,
+100,
+"Cortabaldosa de ceramica TS-60"
+]
+]
+},
+{
+"pid": 932016,
+"mode": "cls",
+"q": "lector de codigo de barras",
+"sent_type": "simple",
+"st": 200,
+"rl": "45",
+"n": 1,
+"rows": [
+[
+932016,
+258673,
+"Daseb Proveedor",
+70000,
+null,
+"Lector de Código de Barras Bluetooth"
+]
+]
+},
+{
+"pid": 932016,
+"mode": "sem",
+"q": "escaner de codigo de barras inalambrico",
+"sent_type": "semantic",
+"st": 200,
+"rl": "44",
+"n": 19,
+"rows": [
+[
+2041488,
+595191,
+"Ecommerce Elite",
+78000,
+100,
+"Lector de Código de Barras Inalambrico"
+],
+[
+740175,
+191523,
+"ELIZABETH",
+190000,
+94,
+"Lector / Escaner Usb Código De Barras 1D"
+],
+[
+2122861,
+191523,
+"ELIZABETH",
+100000,
+99,
+"Escaner Lector Código De Barras 1D +QR"
+],
+[
+2114029,
+191523,
+"ELIZABETH",
+730000,
+100,
+"IMPRESORA DE CÓDIGOS DE BARRA USB/LAN"
+],
+[
+740179,
+191523,
+"ELIZABETH",
+170000,
+100,
+"Lector / Escaner USB Codigo de Barras 2D"
+],
+[
+2247295,
+85343,
+"Geeka Market",
+165000,
+100,
+"PISTOLA CODIGO DE BARRAS A6 INALAMBRICO"
+],
+[
+2247296,
+85343,
+"Geeka Market",
+310000,
+100,
+"PISTOLA PARA CODIGO DE BARRAS A5 + PANT"
+],
+[
+2120805,
+826387,
+"colors on line tecnology sas",
+257048,
+10,
+"Lector Barras Inalambrico Xpos X3"
+],
+[
+932016,
+258673,
+"Daseb Proveedor",
+70000,
+318,
+"Lector de Código de Barras Bluetooth"
+],
+[
+1738171,
+265732,
+"KIDSHOP",
+83000,
+38,
+"Escáner De Código De Barras K-211"
+],
+[
+2120806,
+826387,
+"colors on line tecnology sas",
+113570.63,
+20,
+"Lector Codigo De Barras Xpos S7"
+],
+[
+1222471,
+175401,
+"TIENDA",
+100000,
+11,
+"TECLADO INALAMBRICO"
+],
+[
+2247353,
+553114,
+"Heidy",
+310000,
+100,
+"PISTOLA PARA CODIGO DE BARRAS A5 + PANT"
+],
+[
+2140243,
+144205,
+"Oh Homie",
+37500,
+399,
+"TIMBRE INHALAMBRICO QX-008"
+],
+[
+1260475,
+303542,
+"Multistore colombia",
+12000,
+300,
+"Escaner Automotriz Bluetooth"
+],
+[
+2061039,
+553114,
+"Heidy",
+45000,
+100,
+"TECLADO AS-199 INALAMBRICO"
+],
+[
+2120803,
+826387,
+"colors on line tecnology sas",
+127600,
+1,
+"Lector Barras Digital Pos 1202"
+],
+[
+1635111,
+13544,
+"Tienda Qcarachitos",
+44900,
+100,
+"Timbre Inalámbrico"
+],
+[
+2140244,
+43728,
+"impor house",
+37500,
+100,
+"TIMBRE INHALAMBRICO QX-008"
+]
+]
+},
+{
+"pid": 1929226,
+"mode": "cls",
+"q": "multicarg",
+"sent_type": "simple",
+"st": 200,
+"rl": "50",
+"n": 4,
+"rows": [
+[
+595802,
+128105,
+"Lizeth",
+40000,
+null,
+"Multicargador 6en1"
+],
+[
+1929226,
+38458,
+"Impulsa",
+30500,
+null,
+"Extensión Multicarg Enrollable"
+],
+[
+595843,
+128105,
+"Lizeth",
+47000,
+null,
+"Multicargador 6en1 Con Palo"
+],
+[
+2195795,
+856352,
+"Beek Jeans",
+85000,
+null,
+"Jean Multicargo"
+]
+]
+},
+{
+"pid": 1929226,
+"mode": "sem",
+"q": "cable cargador retractil multiple 3 en 1",
+"sent_type": "semantic",
+"st": 200,
+"rl": "49",
+"n": 17,
+"rows": [
+[
+2186003,
+917134,
+"Importadora Global",
+14900,
+100,
+"Cable 3 en 1"
+],
+[
+580545,
+39095,
+"PerduOutlet",
+16800,
+3,
+"Cable Cargador Multiple Adaptador"
+],
+[
+2210542,
+795046,
+"Miadex Global",
+7900,
+1000,
+"CABLE 3 EN 1 100W"
+],
+[
+1936952,
+591544,
+"ADRIATIK BRANDS SAS",
+14990,
+105,
+"Cargador 3 En 1 Carga Rápida-Verde"
+],
+[
+1718418,
+126833,
+"La Distribodeguita",
+6500,
+117,
+"Cable magnetico 3 en 1"
+],
+[
+1937019,
+591544,
+"ADRIATIK BRANDS SAS",
+14990,
+135,
+"Cargador 3 En 1 Carga Rápida-Azul"
+],
+[
+2188987,
+662917,
+"TECNOCENTRO",
+20000,
+100,
+"CARGADOR 3 EN 1"
+],
+[
+1667261,
+290159,
+"DK SHOP TECHNOLOGY",
+45000,
+118,
+"Cargador Inalámbrico 3 en 1"
+],
+[
+2210532,
+795046,
+"Miadex Global",
+9900,
+100,
+"CABLE 3 EN 1 240W MAX"
+],
+[
+1814571,
+74080,
+"GIZMO COMPANY",
+42000,
+106,
+"Cargador Carro Retráctil 4en1"
+],
+[
+2230716,
+13657,
+"Tus Machetes Online",
+32000,
+100,
+"CARGADOR INALAMBRICO"
+],
+[
+2109035,
+7165,
+"MVMarcas.com",
+31500,
+75,
+"Cargador de Carro Retractil 4 en 1"
+],
+[
+2236576,
+932443,
+"Danne variedades",
+34000,
+100,
+"CARGADOR INALÁMBRICO 3 EN 1 PLEGABLE"
+],
+[
+2147835,
+797942,
+"NEOTEC TECH",
+36000,
+299,
+"Cargador Carro Retractil 4en1"
+],
+[
+1898334,
+5935,
+"GGP",
+35000,
+98,
+"Cargador Inalámbrico 3 en 1"
+],
+[
+2196486,
+846870,
+"Compra Facil Colombia",
+56900,
+100,
+"Cargador 3 en 1"
+],
+[
+1853746,
+13615,
+"Emdel Colombia Mayorista",
+40000,
+84,
+"Cargador de Carro 4 en 1"
+]
+]
+},
+{
+"pid": 1944096,
+"mode": "cls",
+"q": "filtro acuario",
+"sent_type": "simple",
+"st": 200,
+"rl": "48",
+"n": 0,
+"rows": []
+},
+{
+"pid": 1944096,
+"mode": "sem",
+"q": "filtro silencioso para pecera",
+"sent_type": "semantic",
+"st": 200,
+"rl": "47",
+"n": 16,
+"rows": [
+[
+1944096,
+38458,
+"Impulsa",
+38500,
+231,
+"Filtro Eléctrico Silencioso para Acuario"
+],
+[
+2168897,
+465197,
+"Andres",
+10500,
+298,
+"FIltro ceramica para filtros de agua"
+],
+[
+1539920,
+139651,
+"Show del Hogar",
+18700,
+981,
+"Filtro Extractor Para Licuadora"
+],
+[
+2209417,
+215864,
+"Multinicho Store",
+19200,
+200,
+"DI Filtro de piedras minerales"
+],
+[
+1633913,
+22257,
+"Luis Alberto",
+15500,
+459,
+"Filtro licuadora +recetario"
+],
+[
+2209415,
+73779,
+"A Tu Mano Bodega",
+19200,
+200,
+"DI Filtro de piedras minerales"
+],
+[
+119554,
+22257,
+"Luis Alberto",
+11400,
+14,
+"Filtro Licuadora Universal Filter"
+],
+[
+1518378,
+376452,
+"yerrika",
+68000,
+20,
+"filtro de apexi"
+],
+[
+2265097,
+13657,
+"Tus Machetes Online",
+12000,
+100,
+"FILTRO PARA LLAVE BLANCO"
+],
+[
+1645150,
+22257,
+"Luis Alberto",
+20500,
+460,
+"Filtro LicuadoraX2"
+],
+[
+2269234,
+39095,
+"PerduOutlet",
+14200,
+100,
+"Filtro Purificador Para Grifo Cocina"
+],
+[
+1972966,
+677046,
+"SAMUEL",
+3800,
+1,
+"Filtro Purificador De Agua"
+],
+[
+2133588,
+844459,
+"Renacer B&D",
+12000,
+6985,
+"UNIVERSAL SUPER FILTER"
+],
+[
+1971403,
+236307,
+"julian",
+10500,
+100,
+"filtro purificador de agua"
+],
+[
+10893,
+47,
+"ADMA",
+10000,
+172,
+"FILTRO MULTICAPAS"
+],
+[
+639735,
+153981,
+"PROVEEDOR",
+12000,
+290,
+"FILTRO MULTICAPAS"
+]
+]
+},
+{
+"pid": 1920162,
+"mode": "cls",
+"q": "matacucarachas",
+"sent_type": "simple",
+"st": 200,
+"rl": "46",
+"n": 2,
+"rows": [
+[
+2111355,
+232067,
+"Dropmarket Colombia",
+18000,
+null,
+"CEBO MATACUCARACHAS"
+],
+[
+1920162,
+177895,
+"TIENDA 3B MANIZALES",
+21500,
+null,
+"MATACUCARACHAS LA PATRONA"
+]
+]
+},
+{
+"pid": 1920162,
+"mode": "sem",
+"q": "veneno para matar cucarachas",
+"sent_type": "semantic",
+"st": 200,
+"rl": "45",
+"n": 27,
+"rows": [
+[
+2111355,
+232067,
+"Dropmarket Colombia",
+18000,
+506,
+"CEBO MATACUCARACHAS"
+],
+[
+2073648,
+23873,
+"FERRETEROS DIGITALES",
+14900,
+39928,
+"eliminador de cucarachas y chiripas"
+],
+[
+2270037,
+303519,
+"null",
+15000,
+300,
+"Cebo Cucarachas Control Plagas"
+],
+[
+1675597,
+311856,
+"Maxialo Group",
+8000,
+7,
+"Chak - Gel veneno cucarachas - Dropi Cup"
+],
+[
+2272907,
+303527,
+"null",
+15000,
+500,
+"Cebo Cucarachas Control Plagas"
+],
+[
+2272339,
+300370,
+"gloria",
+18000,
+200,
+"Cebo Cucarachas Control Plagas"
+],
+[
+2261121,
+923703,
+"IMP-ELTREBOL",
+18000,
+200,
+"Cebo Cucarachas Control Plagas"
+],
+[
+2204163,
+12557,
+"ECOMSTOCK",
+15000,
+414,
+"POLIMERO SILICONADO MATA CUCARACHAS"
+],
+[
+2264757,
+303448,
+"IMPORTACIONES LOPEZ",
+18000,
+796,
+"Cebo Cucarachas Control Plagas"
+],
+[
+2255158,
+578400,
+"RODES SANTANDER",
+3650,
+286,
+"KUKU-OFF + MASA"
+],
+[
+2272558,
+302330,
+"IMPORTACIONES LUJAN",
+16000,
+400,
+"Cebo Cucarachas Control Plagas"
+],
+[
+1647322,
+452650,
+"Felipe",
+2500,
+3,
+"Kill Croach"
+],
+[
+917217,
+239903,
+"Luis",
+10000,
+988,
+"Fincuc Gel mata cucarachas"
+],
+[
+2269521,
+303542,
+"Multistore colombia",
+15000,
+300,
+"Cebo Cucarachas Control Plagas"
+],
+[
+1909299,
+23873,
+"FERRETEROS DIGITALES",
+11500,
+39989,
+"Gel Insecticida Mata Cucarachas – Efecti"
+],
+[
+315069,
+26666,
+"AONLINE STORE",
+15000,
+856,
+"Chak Gel Mata Cucarachas 14grs"
+],
+[
+2170200,
+432393,
+"Jm tecnologia",
+8500,
+293,
+"Cebo en gel para cucarachas"
+],
+[
+936397,
+235547,
+"PRADO",
+25000,
+300,
+"Elimina Cucarachas, CONTROL PLAGAS"
+],
+[
+2268521,
+303430,
+"IMPORTACIONES TAMAYO",
+18000,
+500,
+"Cebo Cucarachas Control Plagas"
+],
+[
+2174707,
+248350,
+"JUSBUNNY",
+11000,
+93,
+"CEBO EN GEL PARA CUCARACHAS"
+],
+[
+1816142,
+11358,
+"HOBBIT",
+9500,
+607,
+"CHAK- GEL ELIMINA CUCARACHAS"
+],
+[
+2210401,
+23873,
+"FERRETEROS DIGITALES",
+9000,
+39995,
+"CEBO MATA CUCARACHAS X 3 UNIDADES"
+],
+[
+1807285,
+464853,
+"Juguetería Taiwán",
+25000,
+137,
+"POWDER Insecticida Mata Cucarachas"
+],
+[
+1910643,
+570121,
+"BOODE+",
+10000,
+374,
+"GEL insectisida  en geringa 14gr"
+],
+[
+2264705,
+300238,
+"IMPORTACIONES MORALES",
+18000,
+790,
+"Cebo Cucarachas Control Plagas"
+],
+[
+2264763,
+303392,
+"IMPORTATACIONES ARISTI",
+18000,
+799,
+"Cebo Cucarachas Control Plagas"
+],
+[
+2273030,
+303554,
+"null",
+18000,
+250,
+"Cebo Cucarachas Control Plagas"
+]
+]
+},
+{
+"pid": 1756185,
+"mode": "sem",
+"q": "trampa para ratones",
+"sent_type": "semantic",
+"st": 200,
+"rl": "44",
+"n": 16,
+"rows": [
+[
+1830307,
+6150,
+"CONEXION DE ORO",
+6000,
+2050,
+"Trampa de Pegamento para Ratones"
+],
+[
+1830434,
+26666,
+"AONLINE STORE",
+8000,
+1050,
+"Trampa de Pegamento para Ratones X1 Unid"
+],
+[
+2107172,
+556357,
+"FOCUS",
+1500,
+100,
+"TRAMPA PEGA DE RATA"
+],
+[
+917683,
+11358,
+"HOBBIT",
+26000,
+370,
+"Trampa para Rata"
+],
+[
+303258,
+6150,
+"CONEXION DE ORO",
+6000,
+2050,
+"Pegante Trampa Ratones"
+],
+[
+621969,
+39095,
+"PerduOutlet",
+15000,
+300,
+"Trampa Pegante Ratones Efectivo"
+],
+[
+1637605,
+291755,
+"Distribuciones 55",
+55000,
+51,
+"Trampa Para Ratón Tipo Jaula"
+],
+[
+1753321,
+291755,
+"Distribuciones 55",
+4000,
+155,
+"Trampa Pegamento Ratones"
+],
+[
+1637844,
+400356,
+"JUAN",
+7000,
+339,
+"Trampa Ratones"
+],
+[
+628091,
+21996,
+"Worldsport.co",
+32000,
+141,
+"Trampa Para Ratones X 5 Unidades"
+],
+[
+1713737,
+428322,
+"DISTRIBUIDORA CASTOOLS",
+5000,
+1526,
+"TRAMPA RATON ADHESIVA 30X21 CM"
+],
+[
+913314,
+21996,
+"Worldsport.co",
+21000,
+87,
+"Trampa x 3 y Pega x 2 Para Ratones"
+],
+[
+2136641,
+64834,
+"Stockeado + Andrey Business",
+44900,
+3,
+"TAPA ATRAPA RATONES"
+],
+[
+1089884,
+291755,
+"Distribuciones 55",
+12000,
+75,
+"Set X5 Trampas Pegamento Ratón"
+],
+[
+397555,
+4757,
+"ENAVII ECOMMERCE",
+4983,
+97,
+"Trampas Para Ratones En Madera De 10 Cm"
+],
+[
+1076755,
+291755,
+"Distribuciones 55",
+5000,
+605,
+"Trampa Plastica de Golpe Tipo Cocodrilo"
+]
+]
+},
+{
+"pid": 1723556,
+"mode": "cls",
+"q": "dispensador de palillos",
+"sent_type": "simple",
+"st": 200,
+"rl": "43",
+"n": 2,
+"rows": [
+[
+1777641,
+538335,
+"Pitawa Store",
+6500,
+null,
+"Dispensador de palillos automatico"
+],
+[
+1723556,
+65383,
+"Bodega Simple",
+15000,
+null,
+"Pato Dispensador de Palillos de Dientes"
+]
+]
+},
+{
+"pid": 1723556,
+"mode": "sem",
+"q": "palillero automatico de dientes",
+"sent_type": "semantic",
+"st": 200,
+"rl": "50",
+"n": 13,
+"rows": [
+[
+2198914,
+35040,
+"DTS IMPORTADORES",
+51500,
+500,
+"LIMPIADOR DENTAL EM"
+],
+[
+113653,
+917,
+"Denuevoo",
+25000,
+45,
+"Pulidor de dientes  eliminador eléctrico"
+],
+[
+2194939,
+376574,
+"Locura De Ofertas",
+49900,
+100,
+"Cepillo de dientes eléctrico sónico"
+],
+[
+1848193,
+13615,
+"Emdel Colombia Mayorista",
+25000,
+944,
+"Cepillo Limpiador 3 en 1 de Dientes"
+],
+[
+2147206,
+33159,
+"Distribuciones AZ",
+32000,
+100,
+"Cepillos Dientes Eléctrico AD-SA2SERIES"
+],
+[
+2001175,
+23873,
+"FERRETEROS DIGITALES",
+25900,
+10000,
+"cepillo denta electrico"
+],
+[
+579491,
+39095,
+"PerduOutlet",
+15750,
+28,
+"Flosser Palillo Hilo Dental X50"
+],
+[
+1317418,
+206654,
+"Ocnatech Importaciones",
+5000,
+87,
+"Hilo dental con Palillo x50"
+],
+[
+2277578,
+214237,
+"GALAXXIA",
+12000,
+1000,
+"CEPILLO DENTAL ELÉCTRICO RECARGABLE X3,"
+],
+[
+1863800,
+144205,
+"Oh Homie",
+31250,
+300,
+"Cepillo Dental Recargable por USB"
+],
+[
+648426,
+54262,
+"Stockeado Andrey Business",
+9900,
+24597,
+"Lápiz blanqueador de dientes"
+],
+[
+2181996,
+96165,
+"Unimarket",
+10000,
+300,
+"CEPILLO ELECTRICO X3"
+],
+[
+2106275,
+72962,
+"Tu San Victorino",
+25000,
+100,
+"QUITA SARRO"
+]
+]
+},
+{
+"pid": 1671237,
+"mode": "cls",
+"q": "arepera",
+"sent_type": "simple",
+"st": 200,
+"rl": "49",
+"n": 7,
+"rows": [
+[
+1671293,
+184231,
+"ALUCASA",
+36000,
+null,
+"AREPERA 6 PUESTOS"
+],
+[
+723637,
+184231,
+"ALUCASA",
+122000,
+null,
+"ollas x 5 oreja roja + arepera + caldero"
+],
+[
+1564968,
+184231,
+"ALUCASA",
+31000,
+null,
+"AREPERA 4 PUESTOS PEQUEÑA"
+],
+[
+1564874,
+220482,
+"ALUCASA",
+31000,
+null,
+"AREPERA 4 PUESTOS PEQUEÑA"
+],
+[
+1671237,
+220482,
+"ALUCASA",
+35500,
+null,
+"AREPERA 6 PUESTOS"
+],
+[
+2269794,
+539491,
+"CORMEGA S.A.S",
+75000,
+null,
+"Arepera / plancha asadora SK-08095-110V"
+],
+[
+1181049,
+220482,
+"ALUCASA",
+125000,
+null,
+"ollas x 5 oreja roja + arepera + caldero"
+]
+]
+},
+{
+"pid": 1562046,
+"mode": "cls",
+"q": "esqueleto humano",
+"sent_type": "simple",
+"st": 200,
+"rl": "48",
+"n": 1,
+"rows": [
+[
+1562046,
+65383,
+"Bodega Simple",
+35000,
+null,
+"Esqueleto humano armable"
+]
+]
+},
+{
+"pid": 727876,
+"mode": "sem",
+"q": "cojin almohada de viaje para carro",
+"sent_type": "semantic",
+"st": 200,
+"rl": "47",
+"n": 16,
+"rows": [
+[
+1211483,
+301760,
+"THREE-B OULET",
+30000,
+400,
+"Almohada viajera"
+],
+[
+1163828,
+301760,
+"THREE-B OULET",
+25000,
+250,
+"Almohada viajera"
+],
+[
+1949361,
+624246,
+"JW TECNOLOGIA",
+25000,
+138,
+"COJIN SILLA CARRO"
+],
+[
+1733102,
+103626,
+"INEXUS TECHNOLOGY",
+29900,
+60,
+"Almohada Cojín Cuello Viajero  Cervical"
+],
+[
+1662886,
+74080,
+"GIZMO COMPANY",
+43000,
+17,
+"Cojin Para Asiento De Carro Descanso🚗"
+],
+[
+2241075,
+36442,
+"MACAEL",
+29900,
+116,
+"Set Almohadas Cojin Cuello Soporte"
+],
+[
+84817,
+9562,
+"Ramon",
+65400,
+139,
+"ALMOHADA MASAJEADORA VIAJERA DE DESCANSO"
+],
+[
+303265,
+53755,
+"COLCHONES UNIVERSO DEL HUILA",
+59385,
+100,
+"Cojin Cuello"
+],
+[
+1206746,
+99048,
+"DISTRIBUCIONES CESTRI",
+23000,
+120,
+"ALMOHADA KIT DE VIAJE TAPAOIDOS*ANTI FAZ"
+],
+[
+2270703,
+33580,
+"On.L1ne",
+30000,
+400,
+"Kit cojín cervical para silla de carro"
+],
+[
+1653842,
+13352,
+"TUCOLTIENDA",
+20900,
+148,
+"almohada cervical cojin"
+],
+[
+2105232,
+106656,
+"IMPONOVEDADES",
+31000,
+50,
+"Set De Cojines Para Carro Almohada Cervi"
+],
+[
+1244383,
+45331,
+"DEROCHA STORE SAS",
+42000,
+299,
+"Combo Almohada viaje+ almohada piernas"
+],
+[
+1433543,
+72878,
+"YELAMARKET",
+35000,
+100,
+"ALMOHADA DE CUELLO-VIAJERA"
+],
+[
+2187766,
+407399,
+"Vidix",
+21500,
+100,
+"ALMOHADA VIAJERA ALH013"
+],
+[
+1974634,
+106656,
+"IMPONOVEDADES",
+22000,
+50,
+"Almohada Cojin De Cuello Para Viaje Ergo"
+]
+]
+},
+{
+"pid": 2208962,
+"mode": "sem",
+"q": "hojas atrapa color para lavadora",
+"sent_type": "semantic",
+"st": 200,
+"rl": "46",
+"n": 19,
+"rows": [
+[
+2185542,
+37637,
+"SHOPPING WEB",
+11000,
+1,
+"Filtro Para Lavadora Malla Flotante  X2"
+],
+[
+2272352,
+680217,
+"La luz de Maria",
+7000,
+100,
+"Esponja atrapa pelusas"
+],
+[
+1606642,
+7494,
+"Directo a casa",
+15800,
+202,
+"Filtro atrapa pelusa lavadora x4 unidade"
+],
+[
+362520,
+33580,
+"On.L1ne",
+7000,
+16,
+"Filtro atrapa motas recoge pelo lavadora"
+],
+[
+2233935,
+144205,
+"Oh Homie",
+7000,
+298,
+"filtro atrapa motas y pelos flotante"
+],
+[
+2240803,
+159749,
+"Savel",
+19000,
+300,
+"Restaurador de ropa negra - tinte"
+],
+[
+2203057,
+804772,
+"YULSTORE",
+13000,
+98,
+"FILTRO  O SACA MOTAS PARA LAVADORA X2"
+],
+[
+403482,
+74094,
+"Teleproductos Bogotá",
+10000,
+80,
+"Filtro Atrapa Motas Lavadora"
+],
+[
+1998136,
+13352,
+"TUCOLTIENDA",
+53900,
+263,
+"HIDROLAVADORA MAS ASPIRADORA MINI"
+],
+[
+1847492,
+17053,
+"BGZ ONLINE",
+6500,
+150,
+"ATRAPA MOTAS LAVADORA"
+],
+[
+2233936,
+43728,
+"impor house",
+7000,
+294,
+"filtro atrapa motas y pelos flotante"
+],
+[
+703761,
+97530,
+"HOMELY SHOPPING",
+18000,
+156,
+"Filtro Atrapa Motas para Lavadora"
+],
+[
+1967600,
+115527,
+"Eléctricos Atenas",
+27000,
+190,
+"Forro para lavadora impermeable"
+],
+[
+1971367,
+73211,
+"Ventas colombia",
+28900,
+50,
+"Bolsa Set X5 Malla Lavar Ropa Lavadora D"
+],
+[
+277432,
+29544,
+"Eveluc Store",
+10000,
+149,
+"Filtro Atrapa Motas Para Lavadora x2"
+],
+[
+1962393,
+631238,
+"CAVIEDES HOME & TECH",
+43800,
+50,
+"Hidrolavadora portátil 2 baterias 48w"
+],
+[
+277430,
+32477,
+"STEVEN STORE",
+12000,
+100,
+"Filtro Atrapa Motas Para Lavadora X2"
+],
+[
+1992318,
+32016,
+"TECNONNEK NICOL",
+59000,
+2002,
+"Lavadora Portátil Maclehose"
+],
+[
+2200118,
+34202,
+"BARATON VENTAS",
+13900,
+200,
+"Tapones Lavadora x 4 Pz"
+]
+]
+},
+{
+"pid": 2054923,
+"mode": "sem",
+"q": "tirador de mano con cable multifuncion",
+"sent_type": "semantic",
+"st": 200,
+"rl": "45",
+"n": 15,
+"rows": [
+[
+2054923,
+488584,
+"Versus shop",
+80000,
+244,
+"TIRADOR DE MANO CON CABLE MULTIFUNCIÓN"
+],
+[
+928136,
+45331,
+"DEROCHA STORE SAS",
+433900,
+60,
+"Taladro Eléctrico Multi Herramienta ⚡"
+],
+[
+1875345,
+146280,
+"ALVORA-ECOM",
+45000,
+1000,
+"Herramienta multifuncional"
+],
+[
+2236133,
+122530,
+"Joesma Prov.",
+60000,
+200,
+"Combo Twister Mas Ejercitador De Mano"
+],
+[
+1880152,
+121731,
+"TecnoGar",
+23000,
+197,
+"Ejercitador de mano combo hand grip"
+],
+[
+1942620,
+647299,
+"MULTISERVICIOS",
+1000,
+1,
+"Picador De mano multifuncional 61054"
+],
+[
+2055897,
+102652,
+"BAGY SHOP",
+10000,
+200,
+"EJERCITADOR DE MANO CON CONTADOR"
+],
+[
+1880160,
+449814,
+"Innovatec",
+25000,
+199,
+"Ejercitador de mano combo hand grip"
+],
+[
+2214492,
+35040,
+"DTS IMPORTADORES",
+149500,
+500,
+"TALADRO ELECTRICO"
+],
+[
+1995972,
+682489,
+"Jhonny",
+14913,
+3875,
+"ALICATE MULTIFUNCIONAL 21 en 1"
+],
+[
+1391675,
+34467,
+"XSTORE",
+10800,
+98,
+"Ejercitador De Mano Tensor 60kg"
+],
+[
+1896720,
+39222,
+"COMERCIALIZADORA SUKI S.A.S",
+25000,
+459,
+"CRIMPEADORA MULTIF PARA CABLES LAN"
+],
+[
+2102487,
+72962,
+"Tu San Victorino",
+29000,
+100,
+"PICATODO MANDOLINA MULTIFUNCIONAL"
+],
+[
+1634728,
+42478,
+"TV MARKET ONLINE",
+11000,
+97,
+"Ejercitador de mano"
+],
+[
+1474093,
+325736,
+"3 Tiendas SAS",
+40661,
+1000,
+"Cortador Ajustable Multifuncional"
+]
+]
+},
+{
+"pid": 1342992,
+"mode": "cls",
+"q": "puzzle metal",
+"sent_type": "simple",
+"st": 200,
+"rl": "44",
+"n": 0,
+"rows": []
+},
+{
+"pid": 2014852,
+"mode": "cls",
+"q": "hostas",
+"sent_type": "simple",
+"st": 200,
+"rl": "50",
+"n": 16,
+"rows": [
+[
+2238481,
+250912,
+"Decoplantas Online",
+6000,
+null,
+"10 Semillas Hostas de Colores"
+],
+[
+2283048,
+250912,
+"Decoplantas Online",
+38500,
+null,
+"50 Semillas Hostas Sustrato Fertilizante"
+],
+[
+2014852,
+250912,
+"Decoplantas Online",
+17500,
+null,
+"Hostas Exoticas Multicolor"
+],
+[
+2278213,
+250912,
+"Decoplantas Online",
+25000,
+null,
+"50 Semillas de Hostas y Clavel poeta"
+],
+[
+2238463,
+250912,
+"Decoplantas Online",
+10000,
+null,
+"kit 10 semillas de Hostas +500g sustrato"
+],
+[
+2250417,
+250912,
+"Decoplantas Online",
+35000,
+null,
+"100 Semillas Mix Hostas y Dalias"
+],
+[
+2136922,
+250912,
+"Decoplantas Online",
+34000,
+null,
+"Kit Hostas x 2 sobres"
+],
+[
+2160957,
+250912,
+"Decoplantas Online",
+50000,
+null,
+"200 semillas de Hostas Multicolor"
+],
+[
+2143129,
+250912,
+"Decoplantas Online",
+22500,
+null,
+"Kit De Germinación Hostas"
+],
+[
+2238490,
+250912,
+"Decoplantas Online",
+9000,
+null,
+"20 Semillas Hostas de Colores"
+],
+[
+2250414,
+250912,
+"Decoplantas Online",
+18000,
+null,
+"50 Semillas Mix Hostas y Dalias"
+],
+[
+2215988,
+250912,
+"Decoplantas Online",
+19000,
+null,
+"Kit Semillas de Hostas +Esfero Ecológico"
+],
+[
+2099146,
+250912,
+"Decoplantas Online",
+17500,
+null,
+"50 Semillas de Hostas de Colores"
+],
+[
+2249154,
+250912,
+"Decoplantas Online",
+30000,
+null,
+"100 Semillas de Hostas de Colores"
+],
+[
+2283071,
+250912,
+"Decoplantas Online",
+95000,
+null,
+"500 semillas de Hostas Multicolor"
+],
+[
+2212297,
+250912,
+"Decoplantas Online",
+16000,
+null,
+"Fertilizante Para Plantas de Hostas"
+]
+]
+},
+{
+"pid": 2039946,
+"mode": "cls",
+"q": "spray de algas",
+"sent_type": "simple",
+"st": 200,
+"rl": "49",
+"n": 1,
+"rows": [
+[
+2039946,
+745577,
+"deonline",
+15000,
+null,
+"Spray de Algas"
+]
+]
+},
+{
+"pid": 2050496,
+"mode": "cls",
+"q": "medias termicas",
+"sent_type": "simple",
+"st": 200,
+"rl": "48",
+"n": 26,
+"rows": [
+[
+918277,
+148155,
+"PRODUCTOSNOVEDOSOS",
+50000,
+null,
+"Medias Termicas"
+],
+[
+2260677,
+15048,
+"DIGYTAL COLOMBIA",
+29500,
+null,
+"Medias térmicas largas"
+],
+[
+1754283,
+14644,
+"POWERFUL",
+12900,
+null,
+"Medias termicas calcetines suaves de fel"
+],
+[
+2238675,
+35040,
+"DTS IMPORTADORES",
+18500,
+null,
+"MEDIAS TERMICAS CALCENTIN"
+],
+[
+2182175,
+228310,
+"Natech Tienda Online",
+22000,
+null,
+"Medias Termicas Mujer"
+],
+[
+1612888,
+349087,
+"Lucero",
+20000,
+null,
+"Medias termicas 95g"
+],
+[
+2131492,
+706030,
+"Tienda Citadel Colombia",
+50000,
+null,
+"combo x 3 Medias Térmicas  NYLON 100 gr"
+],
+[
+1167548,
+50965,
+"DAC",
+24000,
+null,
+"MEDIAS TERMICAS TRASLUCIDAS 220G"
+],
+[
+581950,
+42564,
+"Jose",
+25000,
+null,
+"Medias termicas"
+],
+[
+1973954,
+64834,
+"Stockeado + Andrey Business",
+28900,
+null,
+"Medias Térmicas"
+],
+[
+1334775,
+786,
+"FAKA STORE  SAS",
+24000,
+null,
+"Medias térmicas SP-18 DROPI CUP"
+],
+[
+613338,
+78385,
+"ADMA+ 70",
+26900,
+null,
+"MEDIAS TERMICAS"
+],
+[
+1739794,
+21472,
+"Primo's CyberMarket",
+23000,
+null,
+"Medias Térmicas Premium"
+],
+[
+2012672,
+671741,
+"Tiendafy",
+31000,
+null,
+"Medias Térmicas Efecto Piel Ultra Elásti"
+],
+[
+801777,
+196952,
+"Te lo conseguimos",
+29000,
+null,
+"MEDIAS TERMICAS GRAMAJE 80°"
+],
+[
+357705,
+7689,
+"Distri Shop RML",
+42000,
+null,
+"Medias Termicas Translucidas 125 Gramos"
+],
+[
+1721471,
+440511,
+"CHAVASOCKS",
+29900,
+null,
+"MEDIAS TERMICAS CONTROL ABDOMEN"
+],
+[
+602317,
+146631,
+"PLAZA PLACE",
+15000,
+null,
+"MEDIAS TERMICAS 220 GR - 320 GR"
+],
+[
+2023640,
+35271,
+"AARON Importaciones",
+28000,
+null,
+"Medias Termicas Translucidas 220Grs"
+],
+[
+1771547,
+36223,
+"TIENDA DE CLICKS",
+32000,
+null,
+"Medias térmicas 220 Gramos"
+],
+[
+2050496,
+49589,
+"CREACIONES JQ",
+22000,
+null,
+"MEDIAS TERMICAS Dropi cup"
+],
+[
+1425197,
+13615,
+"Emdel Colombia Mayorista",
+30000,
+null,
+"Medias Termicas"
+],
+[
+1216200,
+786,
+"FAKA STORE  SAS",
+12000,
+null,
+"Medias térmicas  SP-18 DROPI CUP"
+],
+[
+2080094,
+18873,
+"TOTEM TECNOLOGIA",
+26000,
+null,
+"Medias Térmicas Negra -Marrón"
+],
+[
+1633088,
+440511,
+"CHAVASOCKS",
+24000,
+null,
+"MEDIAS TERMICAS 220 GR"
+],
+[
+1080413,
+285814,
+"DELEITATE SAS GROUP",
+23000,
+null,
+"MEDIAS TERMICAS CLASICAS 220 GR"
+]
+]
+}
+]

@@ -1,0 +1,50 @@
+cat | k | rank_v2 | pid | costo | dem | p_le2 | k_prov | titulo
+Belleza | 1 | 3 | 1744080 | 15970.0 | 1 | 1.00 | 1 | 135099- BASE DE MAQUILLAJE SERUM 10
+Belleza | 2 | 27 | 973647 | 9900.0 | 0 | 1.00 | 1 | GORRA  DE MUJER TRAVEL HAIR
+Belleza | 3 | 30 | 1478125 | 10000.0 | 0 | 1.00 | 1 | Afeitadora Eléctrica Portátil Mini-shave
+Belleza | 4 | 57 | 2269067 | 42412.0 | 1 | 1.00 | 1 | Pijama Vestido Sexy Lenceria
+Belleza | 5 | 61 | 2118562 | 15000.0 | 1 | 1.00 | 1 | SHAMPOO EN BARRA X2 C-O
+Belleza | 6 | 68 | 1988623 | 14000.0 | 1 | 1.00 | 1 | SHAMPOO EN BARRA X2
+Belleza | 7 | 94 | 2196198 | 7000.0 | 0 | 1.00 | 1 | Henna para cejas Perfect Eyebrows-Kit P
+Belleza | 8 | 111 | 1862306 | 10500.0 | 0 | 1.00 | 1 | Mini Joyero De Lujo Organizador De Joyas
+Bienestar | 1 | 26 | 1951906 | 23500.0 | 0 | 1.00 | 1 | FORT.PLUS 1000ML
+Bienestar | 2 | 34 | 2098795 | 25000.0 | 5 | 1.00 | 1 | ALPHA BITES GOMAS 60 UNI
+Bienestar | 3 | 41 | 1453186 | 11000.0 | 0 | 1.00 | 1 | TAPETE ANTIDESLIZANTE  A2406-736
+Bienestar | 4 | 54 | 2151741 | 16000.0 | 1 | 1.00 | 1 | MASCARILLA LABIAL GLIZEN x 1
+Bienestar | 5 | 75 | 2034712 | 14900.0 | 0 | 1.00 | 1 | 04V DESINTOXICANTE Y OXIGENANTE CLOROFIL
+Bienestar | 6 | 80 | 2188159 | 8970.0 | 0 | 1.00 | 1 | 680939- CREMA ANTIENVEJECIMIENTO
+Bienestar | 7 | 133 | 2222301 | 17500.0 | 0 | 1.00 | 1 | Serum Premium NAD+ Peptide
+Bienestar | 8 | 135 | 1951882 | 14600.0 | 0 | 1.00 | 1 | FORT.PLUS 500ML
+Herramientas | 1 | 39 | 398231 | 8274.0 | 0 | 1.00 | 1 | Amarres Plásticos 35 Cm, Tensión 50lb
+Herramientas | 2 | 55 | 2004308 | 14900.0 | 2 | 1.00 | 1 | Adhesivo de Masilla de Hierro x2
+Herramientas | 3 | 83 | 2194162 | 12000.0 | 0 | 1.00 | 1 | Riñonera Deportiva Canguro NA-BELT05
+Herramientas | 4 | 157 | 2172053 | 29000.0 | 0 | 1.00 | 1 | GRINOT 304 SL HERBICIDA AVGUST
+Herramientas | 5 | 169 | 361979 | 13350.0 | 0 | 1.00 | 1 | Muelas unicas berbiquí prof Bc-12M
+Herramientas | 6 | 200 | 2159788 | 20000.0 | 0 | 1.00 | 1 | MULTIQUAT 200 SL HERBICIDA FATECO
+Herramientas | 7 | 260 | 2097260 | 16000.0 | 0 | 1.00 | 1 | ZOO-HEMOSTAT N.F
+Herramientas | 8 | 267 | 2171532 | 7000.0 | 0 | 1.00 | 1 | INSECTICIDA LIQUIDO KATORI
+Hogar | 1 | 10 | 1306883 | 26500.0 | 1 | 1.00 | 1 | Proyector de Estrellas Astronauta Led
+Hogar | 2 | 17 | 448688 | 11500.0 | 0 | 1.00 | 1 | PORTA CUCHILLOS MAGNETICO
+Hogar | 3 | 32 | 535357 | 11502.0 | 1 | 1.00 | 1 | SET X3 DE CEPILLOS CLEANHOME
+Hogar | 4 | 100 | 2109226 | 11000.0 | 0 | 1.00 | 1 | fragancia manzana verde
+Hogar | 5 | 102 | 2089650 | 18000.0 | 0 | 1.00 | 1 | Lonchera Ybh-13 - Compacta Y Práctica
+Hogar | 6 | 115 | 2267150 | 69900.0 | 0 | 1.00 | 1 | Edredón Doble Faz Navidad 2026
+Hogar | 7 | 123 | 618148 | 15000.0 | 0 | 1.00 | 1 | Espejo Joyero Con Luz LED
+Hogar | 8 | 186 | 313938 | 9000.0 | 0 | 1.00 | 1 | Mata cucarachas 5 Gramos
+Salud | 1 | 5 | 1891878 | 9500.0 | 1 | 1.00 | 1 | Faja para Piernas hinchadas Vitality
+Salud | 2 | 24 | 1708965 | 14800.0 | 0 | 1.00 | 1 | DEXPAR 500ML
+Salud | 3 | 42 | 1084719 | 13500.0 | 0 | 1.00 | 1 | SACHET 7 DIAS CAPSULAS KE-MA
+Salud | 4 | 90 | 1085004 | 18000.0 | 1 | 1.00 | 1 | super  magnesio  y ashwagandha IMVIMA
+Salud | 5 | 97 | 2023726 | 11900.0 | 0 | 1.00 | 1 | DermaMag Magnesium Spray
+Salud | 6 | 108 | 2103724 | 17000.0 | 0 | 1.00 | 1 | MULTIVITAMINICO COLVID
+Salud | 7 | 122 | 2217542 | 20000.0 | 1 | 1.00 | 1 | GUMMIES SOURSOP
+Salud | 8 | 125 | 1919232 | 20000.0 | 0 | 1.00 | 1 | Vacumterapia manual 6 ventosas
+Tecnologia | 1 | 2 | 2135468 | 25000.0 | 0 | 1.00 | 1 | BOLSO MANO LIBRE MULTIFUNCIONAL
+Tecnologia | 2 | 11 | 1871450 | 20000.0 | 0 | 1.00 | 1 | VASO SNACK DUO A2406-512
+Tecnologia | 3 | 45 | 2125196 | 20000.0 | 0 | 1.00 | 1 | AUDIFONOD BLUETOOTH ULTRAPODS PRO
+Tecnologia | 4 | 72 | 341796 | 12300.0 | 0 | 1.00 | 1 | MEMORIA USB MARCA G-MASS DE 4G
+Tecnologia | 5 | 87 | 2171079 | 13500.0 | 0 | 1.00 | 1 | camisetas de dama en algodón licrado
+Tecnologia | 6 | 117 | 342098 | 15500.0 | 0 | 1.00 | 1 | MEMORIA USB DE 16G MARCA G-MASS
+Tecnologia | 7 | 127 | 2032959 | 15881.0 | 0 | 1.00 | 1 | Ventilador Portátil Abanico FAN-20 FLY
+Tecnologia | 8 | 150 | 2095923 | 41000.0 | 0 | 1.00 | 1 | RELOJ GT1
+-- 48 filas

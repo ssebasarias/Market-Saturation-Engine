@@ -1,0 +1,155 @@
+"""Genera la página «Verificación en Dropi» (HTML autocontenido) con las sondas del 2026-09-28.
+
+Los veredictos son del orquestador, leídos a mano de las sondas (docs/evidencia/sonda-dropi-28/lote*.json y
+resumen-por-candidato.md); este script solo junta foto, proveedor, costo y demanda desde mse_dev.
+
+Uso: PYTHONPATH=scripts/exp py scripts/exp/dropi_probe_page.py --out <scratchpad>/verificacion-dropi.html
+"""
+import argparse
+import base64
+import html
+import io
+import os
+
+import psycopg
+from PIL import Image
+
+from dropi_probe_compare import env
+
+IMG_DIR = ".playwright-mcp/img"
+
+# (pid, nota) — únicos confirmados: nombre con 1 identidad en «Clásica» y ninguna otra identidad con el mismo
+# producto entre los 20 más parecidos por foto.
+CUIDADO = [
+    (256322, "2 cuentas de Unmerco = 1 proveedor. El concepto «potenciador masculino» sí está concurrido (17 en IA)."),
+    (2181660, "Solo full kbellos. Parecidos no iguales: Colla Gum (FOLICOIL, Zamia)."),
+    (2137858, "Solo VITAL MAGIC. «umex» por nombre solo trae Redumex (otro producto)."),
+    (2222301, "Único sérum NAD+ en la búsqueda IA; el resto son sérums de niacinamida."),
+    (1891878, "Una sola publicación con ese nombre; la foto no trae otra igual."),
+    (2023726, "Único con esa marca; hay 2 sprays de magnesio parecidos (marketing globall, ADMA)."),
+    (2098795, "Solo ADMA."),
+    (2151741, "Solo PAMPERSSHOP."),
+    (973647, "Solo Commpralo."),
+    (1084719, "4 presentaciones, todas de Elite Dropshipping."),
+    (2103724, "Solo DiazNaturals."),
+    (2217542, "Otros venden guanábana en gotas o bitters, no en gomitas."),
+    (1085004, "Solo Mega Naturales Galeras con esa combinación."),
+    (1744080, "Marca propia de Mundo Tendencias / Serum 10."),
+]
+GADGETS = [
+    (1944096, "Único filtro de acuario en la búsqueda IA (los demás son filtros de agua o licuadora)."),
+    (932016, "Único con ese nombre; hay otros lectores (5 proveedores) de modelos distintos."),
+    (1929226, "Solo Impulsa; los «4 en 1 retráctiles» de carro son otro producto."),
+    (2054923, "Solo Versus shop; la foto no trae otro igual."),
+    (1562046, "Una sola publicación en todo Dropi."),
+    (1671237, "ALUCASA con 2 cuentas = 1 proveedor."),
+    (1723556, "El «dispensador automático» de Pitawa es otro producto."),
+    (2208962, "Solo Bodega Simple."),
+    (1342992, "Solo Zococio (ojo: stock 1)."),
+    (2004308, "Solo Impulsa; parecido: Iron Seal de GOLDBOX."),
+    (618148, "Solo Tienda Caprishop's."),
+    (1871450, "Solo Tecnología Mundial El Paisa (2 presentaciones)."),
+    (2039946, "Una sola publicación."),
+    (1920577, "Por nombre, 1; hay un «cortador manual de cerámica» parecido en Unimarket."),
+]
+# Único el modelo o la marca, pero el tipo de producto está lleno de proveedores.
+MODELO_UNICO = [
+    (2032959, "ventilador de mano: 15 proveedores en IA"),
+    (2095923, "reloj inteligente: 16 en IA"),
+    (2089650, "lonchera: 20 en IA"),
+    (535357, "set de cepillos de limpieza: 18 en IA"),
+    (1920162, "cebo para cucarachas: 20 en IA"),
+]
+# Falsos únicos: el sistema los daba con 1 proveedor y Dropi muestra el mismo producto en varios.
+SATURADOS = [
+    (1306883, 42, "proyector astronauta"), (1478125, 33, "mini shave"), (2135468, 29, "bolso manos libres"),
+    (1867478, 28, "truly"), (1453186, 31, "tapete antideslizante"), (2050496, 24, "medias termicas"),
+    (1919232, 21, "vacumterapia"), (2125196, 21, "ultrapods"), (313938, 14, "mata cucarachas"),
+    (1862306, 13, "mini joyero"), (2146601, 9, "rainbow light"), (2130096, 7, "chao canas"),
+    (2074881, 6, "ceelike"), (448688, 6, "barra magnética para cuchillos (IA)"), (1642464, 5, "love bombed"),
+    (2098020, 5, "brasier reafirmante sin varilla (IA)"), (2196198, 5, "henna para cejas"),
+    (2240702, 4, "extractor de golpes"), (2053992, 4, "shampoo en barra"),
+]
+
+
+def thumb(pid, size=360):
+    path = os.path.join(IMG_DIR, f"{pid}.jpg")
+    if not os.path.exists(path):
+        return ""
+    im = Image.open(path).convert("RGB")
+    im.thumbnail((size, size))
+    buf = io.BytesIO()
+    im.save(buf, "JPEG", quality=78)
+    return "data:image/jpeg;base64," + base64.b64encode(buf.getvalue()).decode()
+
+
+def fetch(pids):
+    e = env()
+    conn = psycopg.connect(host=e.get("POSTGRES_HOST", "localhost"), port=e.get("POSTGRES_PORT", "5434"),
+                           dbname=e.get("POSTGRES_DB", "mse_dev"), user=e.get("POSTGRES_USER"),
+                           password=e.get("POSTGRES_PASSWORD"), options="-c default_transaction_read_only=on")
+    with conn.cursor() as cur:
+        cur.execute(
+            """
+            SELECT p.product_id, p.title, p.sale_price, p.category_primary,
+                   coalesce(nullif(s.store_name, ''), s.name) AS proveedor,
+                   (SELECT array[max(w.demand_units), max(w.demand_users)] FROM cluster_membership_v2 m
+                      JOIN winners_v2 w ON w.cluster_id = m.cluster_id AND w.build_version = m.build_version
+                     WHERE m.product_id = p.product_id AND m.build_version IN ('cv2.7', 'cv2.8')) AS demanda
+            FROM products p LEFT JOIN suppliers s ON s.supplier_id = p.supplier_id
+            WHERE p.product_id = ANY(%s)
+            """, (list(pids),))
+        return {r[0]: r[1:] for r in cur.fetchall()}
+
+
+def money(v):
+    return "—" if v is None else "$" + f"{int(round(float(v))):,}".replace(",", ".")
+
+
+def card(pid, note, data):
+    title, cost, cat, sup, dem = data.get(pid, ("?", None, None, "?", None))
+    img = thumb(pid)
+    units, users = (dem or [None, None])
+    dem_txt = (f"{int(units):,} uds en inventario privado ({int(users)} dropshipper{"s" if int(users) != 1 else ""})".replace(",", ".")
+               if units else "sin inventario privado visto")
+    return f"""
+    <article class="card">
+      <div class="ph">{f'<img src="{img}" alt="{html.escape(title)}" loading="lazy">' if img else ''}</div>
+      <div class="body">
+        <p class="cat">{html.escape(cat or 'Sin categoría')} · <span class="pid">#{pid}</span></p>
+        <h3>{html.escape(title.strip().title() if title.isupper() else title.strip())}</h3>
+        <dl>
+          <div><dt>Proveedor</dt><dd>{html.escape(sup or '?')}</dd></div>
+          <div><dt>Costo</dt><dd class="num">{money(cost)}</dd></div>
+          <div><dt>Demanda</dt><dd>{html.escape(dem_txt)}</dd></div>
+        </dl>
+        <p class="note"><span class="chip ok">1 proveedor en Dropi</span> {html.escape(note)}</p>
+      </div>
+    </article>"""
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--out", required=True)
+    a = ap.parse_args()
+    pids = [p for p, _ in CUIDADO + GADGETS] + [p for p, _ in MODELO_UNICO] + [p for p, *_ in SATURADOS]
+    data = fetch(pids)
+    tpl = open(os.path.join(os.path.dirname(__file__), "dropi_probe_page.tpl.html"), encoding="utf-8").read()
+
+    def small(pid, right):
+        title, cost, cat, sup, dem = data.get(pid, ("?", None, None, "?", None))
+        img = thumb(pid, 160)
+        return (f'<li><img src="{img}" alt=""><div><strong>{html.escape(title.strip()[:48])}</strong>'
+                f'<span>{html.escape(sup or "?")} · {money(cost)}</span></div><em>{right}</em></li>')
+
+    out = tpl.replace("{{CUIDADO}}", "".join(card(p, n, data) for p, n in CUIDADO))
+    out = out.replace("{{GADGETS}}", "".join(card(p, n, data) for p, n in GADGETS))
+    out = out.replace("{{MODELO}}", "".join(small(p, html.escape(n)) for p, n in MODELO_UNICO))
+    out = out.replace("{{SATURADOS}}", "".join(
+        small(p, f'<b class="num">{k}</b> proveedores<br><small>«{html.escape(q)}»</small>') for p, k, q in SATURADOS))
+    open(a.out, "w", encoding="utf-8").write(out)
+    print("ok", a.out, round(len(out) / 1024), "KB")
+
+
+if __name__ == "__main__":
+    main()

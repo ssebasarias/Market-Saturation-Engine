@@ -2714,3 +2714,38 @@ Tamaño máximo de clúster según el método (T12):
 - Fallos: Truly 7 frente a 28 y Rainbow Light 1 frente a 9 (marcas revendidas por muchos); cortador de cerámica 8 frente a 1 en Clásica y 14 en IA, extractor de golpes 9 frente a 4 (IA 14), medias térmicas 48 frente a 24 (Clásica exige la frase seguida). La medida queda entre la búsqueda por frase y la semántica de Dropi.
 - El paso con LLM (qwen3:8b; qwen2.5vl:7b con foto), pensado justo para marcas y nombres, no se pudo medir: GPU con el vectorizador desde las 11:29 y memoria comprometida 53–57 GB.
 - Evidencia: [../evidencia/2026-09-28-busqueda-concepto.md §2.5, §6](../evidencia/2026-09-28-busqueda-concepto.md), `busqueda-concepto/sonda-dropi-cv2.7.md`, `docs/evidencia/sonda-dropi-28/` (orquestador).
+
+<!-- orquestador-noche-27: H-539 … H-543 (sonda de Dropi con sesión, 28 sep tarde) -->
+
+## H-539 · 2026-09-28 · [Dropi] El buscador de Dropi tiene modo «IA» (semántico, hasta 60 resultados con stock) y búsqueda por foto sobre el mismo `v4/index`; la búsqueda «simple» devuelve hasta 60, no 0–4
+- `search_type: "semantic"` devuelve `objects.products` con `total_stock` e `image_ia`. `imageBase64` devuelve los 20–30 productos más parecidos a una foto.
+- Hay además un filtro «Con órdenes», que es una señal de demanda por probar, y una búsqueda por ID.
+- Una búsqueda desde la barra de la página cuesta una sola llamada. El cupo `X-RateLimit` es por sesión: navegador 35–50/50, scraper 44–49/50.
+- H-215 («0–4 tarjetas») medía el DOM, no la API.
+- Evidencia: [§1](../evidencia/2026-09-28-sonda-dropi-sesion.md).
+
+## H-540 · 2026-09-28 · [Verificación] 19 de 70 candidatos de la cabeza son falsos únicos: Dropi muestra el mismo producto en 4–42 identidades, que casi todas ya están en `mse_dev`
+- Son marcas y productos de moda: proyector astronauta 42, mini shaver 33, Truly 28, medias térmicas 24, Rainbow Light 9, Ceelike 6…
+- Todos tenían `n_suppliers = 1` en `cv2.7`/`cv2.8`.
+- Cobertura local de lo que devolvió Dropi en los lotes 1–2: 22/23 (chao canas), 27/30 (Rainbow Light), 53/59 (Truly), 25/26 (medias térmicas).
+- El fallo es de emparejamiento (misma marca con otra foto u otro título), no del censo.
+- `concepto-v1` lo corrige para los tipos genéricos, pero no para las marcas: Truly 7 frente a 28, Rainbow Light 1 frente a 9.
+- Evidencia: [§2](../evidencia/2026-09-28-sonda-dropi-sesion.md), `sonda-dropi-28/resumen-por-candidato.md`.
+
+## H-541 · 2026-09-28 · [Verificación] 28 únicos confirmados por nombre y foto (14 de cuidado personal, 14 de herramientas y gadgets); la búsqueda por foto sirve para descartar, no para contar
+- La lista está en la evidencia §2 y en la página del dueño (artifact «Verificación en Dropi»).
+- Cinco más son únicos solo por modelo, en un tipo saturado (15–20 identidades en IA): ventilador FAN-20, reloj GT1, lonchera YBH-13, Cleanhome y Matacucarachas La Patrona.
+- La búsqueda por foto encuentra al propio candidato en 25 de 34 búsquedas y tiende a devolver productos del mismo proveedor, por el estilo de la foto.
+
+## H-542 · 2026-09-28 · [Scraper] La tercera pasada se cortó en `start=108480` (38 %) por una página vacía mientras el navegador del MCP cargaba el catálogo sin palabra clave con la misma cuenta
+- Hipótesis no probada: la carga sin palabra clave rehace el orden «Aleatorio» de la cuenta.
+- Reanudada a las 14:19 con `SCRAPER_DEEP_START=108480`. Estado previo copiado en `deep_state/state-pass3-corte-108480.json`.
+- Mientras corre el scraper, el navegador solo busca con palabra clave.
+- Evidencia: [§3](../evidencia/2026-09-28-sonda-dropi-sesion.md).
+
+## H-543 · 2026-09-28 · [Censo] 229,901 productos distintos en `mse_dev`; la lista de Dropi para Colombia acaba en ≈ 282,000 posiciones y cada pasada aún trae productos viejos nunca vistos
+- La pasada 2 dio +51,187 altas; la pasada 3 lleva +37,575 al 37 %. Los IDs de esas altas están repartidos en todos los tramos.
+- IDs nuevos de verdad: 102 el 26 y 470 el 28, en días parciales.
+- Estimación del catálogo: 280,000–320,000, no medida. `v4/index` va con `no_count: true` y el conteo no se ha pedido.
+- Hay 8,680 activos sin verse en más de 7 días: `is_active` nunca baja.
+- Evidencia: [§4](../evidencia/2026-09-28-sonda-dropi-sesion.md).

@@ -1,0 +1,3094 @@
+[
+{
+"pid": 2130096,
+"mode": "cls",
+"q": "chao canas",
+"sent_type": "simple",
+"st": 200,
+"rl": "49",
+"n": 23,
+"rows": [
+[
+2226940,
+320572,
+"FABRICANTES MAYORISTAS E IMP",
+19900,
+null,
+"CHAO CANAS ZAHID + REGALO"
+],
+[
+2130497,
+833836,
+"YUREY",
+17800,
+null,
+"2 CHAO CANAS 120ML+4 ACTIVADORES A-CC-06"
+],
+[
+1918246,
+44666,
+"full kbellos",
+16000,
+null,
+"CHAO CANAS TRATAMIENTO 250ML"
+],
+[
+2135969,
+320572,
+"FABRICANTES MAYORISTAS E IMP",
+18600,
+null,
+"CHAO CANAS 5 EN 1 ARGAN F-CC-02"
+],
+[
+2140648,
+833836,
+"YUREY",
+19700,
+null,
+"CHAO CANAS 5 EN 1  ROMERO A-CC-03"
+],
+[
+2016512,
+44666,
+"full kbellos",
+16000,
+null,
+"CHAO CANAS CASTAÑO SHAMPOO 250ML"
+],
+[
+2016537,
+44666,
+"full kbellos",
+16000,
+null,
+"CHAO CANAS CASTAÑO TRATAMIENTO 250ML"
+],
+[
+2267445,
+197958,
+"Zamia Naturaleza Latina",
+9300,
+null,
+"Shampoo Chao Chao Canas"
+],
+[
+2140671,
+833836,
+"YUREY",
+19900,
+null,
+"CHAO CANAS 5 EN 1 ARGAN A-CC-04"
+],
+[
+2135955,
+320572,
+"FABRICANTES MAYORISTAS E IMP",
+19800,
+null,
+"CHAO CANAS 5 EN 1 ROMERO F-CC-04"
+],
+[
+2130096,
+545443,
+"VITAMIN IMPORTADOS",
+20000,
+null,
+"CHAO CANAS  HOME NATURAL"
+],
+[
+2226884,
+833836,
+"YUREY",
+19900,
+null,
+"CHAO CANAS ZAHID + REGALO"
+],
+[
+2136048,
+320572,
+"FABRICANTES MAYORISTAS E IMP",
+19900,
+null,
+"CHAO CANAS 5 EN 1 F-CC-05"
+],
+[
+2267452,
+197958,
+"Zamia Naturaleza Latina",
+8500,
+null,
+"Color Chao Chao Canas"
+],
+[
+2135961,
+320572,
+"FABRICANTES MAYORISTAS E IMP",
+19900,
+null,
+"CHAO CANAS 5 EN 1 COCO F-CC-01"
+],
+[
+2152776,
+833801,
+"null",
+17800,
+null,
+"CHAO CANAS MALAYA"
+],
+[
+1918244,
+44666,
+"full kbellos",
+16000,
+null,
+"CHAO CANAS SHAMPOO 250ML"
+],
+[
+2140571,
+833836,
+"YUREY",
+19800,
+null,
+"CHAO CANAS 5  EN 1 COCO A-CC-02"
+],
+[
+2136346,
+320572,
+"FABRICANTES MAYORISTAS E IMP",
+17800,
+null,
+"CHAO CANAS 5 EN 1 AGUACATE F-CC-03"
+],
+[
+2226977,
+560296,
+"laboratorioglobaleimportador",
+19900,
+null,
+"SHAMPOO CHAO CANAS + REGALO"
+],
+[
+2267476,
+197958,
+"Zamia Naturaleza Latina",
+17700,
+null,
+"Combo Chao Chao Canas"
+],
+[
+2140682,
+833836,
+"YUREY",
+19800,
+null,
+"CHAO CANAS 5 EN 1 AGUACATE A-CC-05"
+],
+[
+2140385,
+833836,
+"YUREY",
+19900,
+null,
+"CHAO CANAS 5 EN 1 A-CC-01"
+]
+]
+},
+{
+"pid": 2130096,
+"mode": "sem",
+"q": "shampoo para cubrir canas",
+"sent_type": "semantic",
+"st": 200,
+"rl": "48",
+"n": 16,
+"rows": [
+[
+1047053,
+12557,
+"ECOMSTOCK",
+20000,
+36,
+"SHAMPOO CUBRE CANAS"
+],
+[
+2281614,
+1005375,
+"El Tianguis Chino",
+11000,
+1000,
+"Shampoo Cubre Canas Negro"
+],
+[
+2928,
+917,
+"Denuevoo",
+22000,
+55,
+"Shampoo Canas  Caja 10unid"
+],
+[
+2215586,
+197958,
+"Zamia Naturaleza Latina",
+null,
+2829366,
+"Shampoo de Henna cubre cana Con Caja"
+],
+[
+2152241,
+197958,
+"Zamia Naturaleza Latina",
+null,
+2937298,
+"Shampoo Henna Cubre Canas"
+],
+[
+1971046,
+676764,
+"ImportacionesMG",
+14000,
+518,
+"Shampoo para canas black hair shampoo"
+],
+[
+1847351,
+197958,
+"Zamia Naturaleza Latina",
+25900,
+175752,
+"BLACK DYE HAIR SHAMPOO X3"
+],
+[
+2196220,
+32318,
+"Diversidades mf",
+18000,
+870,
+"shampoo Tinte Cubre Canas 100 ml"
+],
+[
+1934308,
+7029,
+"CIT COLOMBIA",
+15000,
+22449,
+"CUBRE CANAS 26"
+],
+[
+1923450,
+197958,
+"Zamia Naturaleza Latina",
+20990,
+1916036,
+"(X3) shampoo henna black dye hair"
+],
+[
+2106559,
+197958,
+"Zamia Naturaleza Latina",
+null,
+2933743,
+"Shampoo de Henna cubre canas Con Caja"
+],
+[
+189654,
+10715,
+"SECRETO DE ANGELES",
+17500,
+967840,
+"SH CUBRE CANAS  S ANGELES OBSEQUIO"
+],
+[
+1811666,
+10715,
+"SECRETO DE ANGELES",
+37800,
+38241,
+"SHAMPOO CANAS +SPLASH RESVERATROL X 2"
+],
+[
+659654,
+124711,
+"Variedades Leon",
+100000,
+1,
+"Shampoo Tinte Cubre Canas 10 Sb"
+],
+[
+1819811,
+197958,
+"Zamia Naturaleza Latina",
+17500,
+123719,
+"(1)BLACK HAIR DYE SHAMPOO (1) EVIL GOODS"
+],
+[
+896144,
+10715,
+"SECRETO DE ANGELES",
+34800,
+159998,
+"SH CANAS +TONICO CAPILAR"
+]
+]
+},
+{
+"pid": 256322,
+"mode": "cls",
+"q": "mammoth",
+"sent_type": "simple",
+"st": 200,
+"rl": "47",
+"n": 2,
+"rows": [
+[
+2214183,
+556521,
+"Unmerco",
+29900,
+null,
+"MAMMOTH"
+],
+[
+256322,
+22984,
+"UNMERCO",
+29900,
+null,
+"MAMMOTH"
+]
+]
+},
+{
+"pid": 256322,
+"mode": "sem",
+"q": "potenciador masculino natural",
+"sent_type": "semantic",
+"st": 200,
+"rl": "46",
+"n": 23,
+"rows": [
+[
+1634503,
+441247,
+"CONTAINER IMPORTACIONES S.A.",
+16000,
+150,
+"EROGAN- Potencializador"
+],
+[
+1712718,
+479682,
+"Salud Natural",
+22000,
+39,
+"POTENCIADOR SEXUAL MASCULINO 500 ML"
+],
+[
+2165867,
+859966,
+"DeseOculto",
+28600,
+98,
+"Potenciador Masculino Suplemento POT045"
+],
+[
+2015326,
+701559,
+"EDEN",
+42900,
+10,
+"Potencializador Fullpower Hombre"
+],
+[
+2216963,
+943117,
+"VitalShop",
+35000,
+100,
+"EL MATADOR POTENCIADOR MASCULINO NATURAL"
+],
+[
+2176761,
+5326,
+"Almafit Market",
+20000,
+999,
+"VIGORMAX"
+],
+[
+366530,
+10135,
+"Elite Dropshipping",
+17800,
+889,
+"X10 POTENCIALIZADOR"
+],
+[
+290280,
+37008,
+"comercializadora corviamor",
+26000,
+77,
+"potenciador mero macho"
+],
+[
+2166029,
+611336,
+"NIBRESMA BODEGA",
+17000,
+1579,
+"VIGORMAX"
+],
+[
+2106633,
+809788,
+"Ecom180",
+24000,
+403,
+"GLADIADOR x 30 cápsulas"
+],
+[
+2015319,
+701559,
+"EDEN",
+49900,
+10,
+"Potenciador Power Sex"
+],
+[
+2169471,
+63,
+"VITAGO",
+15000,
+200,
+"El Mero Macho Potencializador (500 ml)"
+],
+[
+2015317,
+701559,
+"EDEN",
+10900,
+10,
+"Potenciador Power Sex"
+],
+[
+2165778,
+859966,
+"DeseOculto",
+29590,
+98,
+"Energizante Masculino Natural  POT046"
+],
+[
+2156763,
+25788,
+"Mega Naturales GALERAS",
+16000,
+199,
+"Bururan"
+],
+[
+2089527,
+290771,
+"Cero Tabú Sexshop",
+30000,
+100,
+"Potenciador Masculino Suplemento POT045"
+],
+[
+1893804,
+290771,
+"Cero Tabú Sexshop",
+56000,
+150,
+"Energizante Natural Masc XbullX20 POT043"
+],
+[
+2233723,
+441247,
+"CONTAINER IMPORTACIONES S.A.",
+20000,
+9999,
+"EL MATADOR CAPSULA POTENCIADOR"
+],
+[
+857953,
+223225,
+"HORDE SEX SHOP",
+9000,
+100,
+"POTENCIADOR  MASCULINO SIEMPRE ARRECHO"
+],
+[
+2129086,
+37945,
+"MejorOnline",
+null,
+2938,
+"Inspira Men"
+],
+[
+1584365,
+10581,
+"DiazNaturals",
+16000,
+67,
+"POTENCIADOR SEXUAL BIO X69"
+],
+[
+1894382,
+151037,
+"JEASENSE",
+39000,
+999,
+"COMBO POWERX"
+],
+[
+2256616,
+608238,
+"ANDINA IMPORTS",
+19900,
+500,
+"POTENCIADOR DE TESTOSTERONA SIXSTAR 60"
+]
+]
+},
+{
+"pid": 2146601,
+"mode": "cls",
+"q": "rainbow light",
+"sent_type": "simple",
+"st": 200,
+"rl": "45",
+"n": 30,
+"rows": [
+[
+2263092,
+197958,
+"Zamia Naturaleza Latina",
+2100,
+null,
+"Caja Rainbow Light 60 Capsules"
+],
+[
+2244528,
+713772,
+"Winners Laboratorio",
+66000,
+null,
+"RAINBOW LIGHT MEN X 3 (D.P)"
+],
+[
+2196356,
+197958,
+"Zamia Naturaleza Latina",
+17700,
+null,
+"Rainbow Light: Men’s One 90 Capsules"
+],
+[
+2263055,
+197958,
+"Zamia Naturaleza Latina",
+15700,
+null,
+"Rainbow Light 60 Capsules Con Caja"
+],
+[
+2195604,
+608238,
+"ANDINA IMPORTS",
+27900,
+null,
+"Rainbow Light Men 150 caps + OBSEQUIO"
+],
+[
+2244539,
+978481,
+"Bodega Nexa",
+23000,
+null,
+"RAINBOW LIGHT MENS 90 CAP"
+],
+[
+2244511,
+862580,
+"ELIXIA",
+28500,
+null,
+"RAINBOW LIGHT WOMEN 150 CAP + OBSEQUIO"
+],
+[
+2245341,
+608238,
+"ANDINA IMPORTS",
+55500,
+null,
+"COMBO RAINBOW LIGHT MEN Y WOMEN 150 CAPS"
+],
+[
+2227187,
+608238,
+"ANDINA IMPORTS",
+44500,
+null,
+"COMBO 2 RAINBOW LIGHT MEN 90 CAP OBSEQUI"
+],
+[
+2184502,
+713772,
+"Winners Laboratorio",
+45000,
+null,
+"RAINBOW LIGHT MEN X 2 (D.P)"
+],
+[
+2228024,
+596479,
+"BODEGA MARKET",
+27900,
+null,
+"WOMEN RAINBOW LIGHT 150 Cap + REGALO"
+],
+[
+2164920,
+835301,
+"Viral Lab",
+22900,
+null,
+"Rainbow Light 90 caps"
+],
+[
+2164837,
+197958,
+"Zamia Naturaleza Latina",
+13700,
+null,
+"Rainbow Light: Men’s One™ 50+ DROPICUP"
+],
+[
+2240895,
+197958,
+"Zamia Naturaleza Latina",
+13700,
+null,
+"Rainbow Light: Mens REGALO - OBSEQUIO"
+],
+[
+2246528,
+17053,
+"BGZ ONLINE",
+23900,
+null,
+"RAINBOW LIGHT WOMENS ONE"
+],
+[
+2240980,
+835301,
+"Viral Lab",
+23000,
+null,
+"Rainbow Light Women’s One+"
+],
+[
+2200099,
+608238,
+"ANDINA IMPORTS",
+27900,
+null,
+"Rainbow Light Women 150 caps + OBSEQUIO"
+],
+[
+2216022,
+596479,
+"BODEGA MARKET",
+27900,
+null,
+"RAINBOW LIGHT MEN´S  150 CAP + REGALO"
+],
+[
+2214384,
+844431,
+"Botania",
+24000,
+null,
+"RAINBOW LIGHT WOMENS ONE + MULTIVITAMIN"
+],
+[
+2160542,
+197958,
+"Zamia Naturaleza Latina",
+13700,
+null,
+"Rainbow Light: Men’s One™ 50+ Daily Mult"
+],
+[
+2246220,
+596479,
+"BODEGA MARKET",
+22450,
+null,
+"RAINBOW LIGHT MENS  90 CAP + REGALO"
+],
+[
+2267041,
+862580,
+"ELIXIA",
+28900,
+null,
+"Rainbow Light Mens One Hombrres + OBSEQU"
+],
+[
+2244536,
+978481,
+"Bodega Nexa",
+28500,
+null,
+"Rainbow light Womens"
+],
+[
+2146601,
+17053,
+"BGZ ONLINE",
+23500,
+null,
+"SUPLEMENTO RAINBOW LIGHT 90caps."
+],
+[
+2209658,
+608238,
+"ANDINA IMPORTS",
+22500,
+null,
+"RAINBOW LIGHT MENS ONE 90 Caps OBSEQUIO"
+],
+[
+2207270,
+862580,
+"ELIXIA",
+28000,
+null,
+"RAINBOW LIGHT MEN’S ONE – PARA HOMBRRES"
+],
+[
+2121259,
+844431,
+"Botania",
+23500,
+null,
+"RAINBOW LIGHT MENS"
+],
+[
+2241644,
+608238,
+"ANDINA IMPORTS",
+22500,
+null,
+"Rainbow Light Women 90 caps + OBSEQUIO"
+],
+[
+2244542,
+978481,
+"Bodega Nexa",
+28500,
+null,
+"RAINBOW LIGHT MENS 150 CAP"
+],
+[
+2160596,
+713772,
+"Winners Laboratorio",
+22900,
+null,
+"RAINBOW LIGHT MEN(D.P)"
+]
+]
+},
+{
+"pid": 2146601,
+"mode": "sem",
+"q": "multivitaminico para mujer en capsulas",
+"sent_type": "semantic",
+"st": 200,
+"rl": "44",
+"n": 18,
+"rows": [
+[
+2252753,
+742176,
+"NutraNova Labs",
+20000,
+2000,
+"WOMEN'S MULTIVITAMIN – 120 CÁPSULAS"
+],
+[
+2246528,
+17053,
+"BGZ ONLINE",
+23900,
+1551,
+"RAINBOW LIGHT WOMENS ONE"
+],
+[
+2244511,
+862580,
+"ELIXIA",
+28500,
+1253,
+"RAINBOW LIGHT WOMEN 150 CAP + OBSEQUIO"
+],
+[
+2011988,
+661937,
+"EDGAR",
+25000,
+97,
+"MULTIVITAMINICO"
+],
+[
+1870199,
+312280,
+"BODEGA DE BELLEZA INT",
+52000,
+1868,
+"Multicolageno en cápsulas x2 unds"
+],
+[
+2214384,
+844431,
+"Botania",
+24000,
+1244,
+"RAINBOW LIGHT WOMENS ONE + MULTIVITAMIN"
+],
+[
+2093921,
+205052,
+"LIFE & NATURA",
+27000,
+1309,
+"MENOPAUSE"
+],
+[
+2135976,
+350805,
+"Alma Verde Naturals",
+75000,
+3594,
+"COMBO MENO x 3 + OBSEQUIO"
+],
+[
+1939510,
+653173,
+"LIFERISE CALIFORNIA EXPERT N",
+35000,
+100,
+"MULTY VITAMINS MINERALS 120 CAPSULAS"
+],
+[
+2241721,
+17053,
+"BGZ ONLINE",
+23000,
+71,
+"SUPLEMENTO FERTILITY FOR WOMEN"
+],
+[
+1918539,
+579070,
+"Nature Market",
+27000,
+986,
+"Menopause X 60 Cap"
+],
+[
+264300,
+49575,
+"Sandra",
+25000,
+48,
+"MULTIVITAMINICO"
+],
+[
+2215468,
+943117,
+"VitalShop",
+37000,
+100,
+"WOMEN´S PROBIOTICS"
+],
+[
+2053862,
+501369,
+"KOMPRAS PLUS",
+24500,
+99,
+"Women’s Probiotic femenino"
+],
+[
+1539539,
+353696,
+"Distribuidora Vital Rose",
+28200,
+398,
+"Maryruth's Multivitaminico"
+],
+[
+2170986,
+156110,
+"Rcimportaciones",
+16000,
+138,
+"MULTI COLLAGEN COMPLEX FOR WOMEN"
+],
+[
+2205376,
+833898,
+"NS NATURALES",
+14500,
+100,
+"enfermedad de la mujer cap x100 natura"
+],
+[
+2264106,
+216262,
+"SEENCOM FITOVIT",
+30000,
+498,
+"MULTIVITAMINICO X100UND SOFTGEL FITOVIT"
+]
+]
+},
+{
+"pid": 1867478,
+"mode": "cls",
+"q": "truly",
+"sent_type": "simple",
+"st": 200,
+"rl": "50",
+"n": 59,
+"rows": [
+[
+1918927,
+311856,
+"Maxialo Group",
+45000,
+null,
+"Combo de Uro 60 cps y Truly 90 ml"
+],
+[
+2154445,
+312280,
+"BODEGA DE BELLEZA INT",
+36000,
+null,
+"Truly 60 ML + URO"
+],
+[
+1745042,
+434826,
+"Importadora de Belleza",
+27500,
+null,
+"TRULY X 2"
+],
+[
+2091868,
+525739,
+"Glowtiva",
+13000,
+null,
+"Truly Morazul 60ML"
+],
+[
+2008189,
+434826,
+"Importadora de Belleza",
+16000,
+null,
+"Cherry baby Truly Aceite corporal"
+],
+[
+1845888,
+525739,
+"Glowtiva",
+16500,
+null,
+"Truly Coco Cloud After Shave 90ML"
+],
+[
+1962761,
+147199,
+"BBROSECOLOMBIA",
+46000,
+null,
+"KIT DE TRULY"
+],
+[
+1926003,
+312280,
+"BODEGA DE BELLEZA INT",
+19500,
+null,
+"GLAZED DONUT ACEITE TRULY PEQUEÑO X60 ML"
+],
+[
+1843371,
+525739,
+"Glowtiva",
+70000,
+null,
+"Truly Glazed Donut X 2 + 1 URO probiótic"
+],
+[
+1945268,
+652141,
+"DISTRIBUIDORA NATURAL BEAUTY",
+22000,
+null,
+"TRULY GLAZED DONUT LUXURY SHAVE 100ML"
+],
+[
+2013797,
+233898,
+"LOVELY COSMETIC",
+45000,
+null,
+"Base Truly Matte L.A. Colors"
+],
+[
+2228297,
+141975,
+"TecnoTime",
+18000,
+null,
+"Aceite Post Afeitado Truly 90 ml Vainill"
+],
+[
+1858387,
+570121,
+"BOODE+",
+26000,
+null,
+"Truly Soft Serve Aceite 60ml"
+],
+[
+1857703,
+917,
+"Denuevoo",
+26000,
+null,
+"Truly Buns Of Glowry Serum 60ml"
+],
+[
+1938896,
+652141,
+"DISTRIBUIDORA NATURAL BEAUTY",
+52000,
+null,
+"TRULY MINI SOFT SERVE X4"
+],
+[
+2137543,
+174332,
+"PERLAZA SHOP",
+41000,
+null,
+"Exfoliante Corporal Truly Piel Suave"
+],
+[
+1822828,
+434826,
+"Importadora de Belleza",
+280001,
+null,
+"PROMO Truly + Despigmentante + OBSEQ"
+],
+[
+1772423,
+5560,
+"ENTERPRISE",
+17000,
+null,
+"Crema Truly Unicorn Fruit"
+],
+[
+2039210,
+652141,
+"DISTRIBUIDORA NATURAL BEAUTY",
+20000,
+null,
+"TRULY SOFT SERVE ENVASE ORIGINAL"
+],
+[
+1755700,
+121975,
+"BELLEZA PRO",
+22000,
+null,
+"TRULY"
+],
+[
+2162422,
+525739,
+"Glowtiva",
+22000,
+null,
+"AUTOBRONCEADOR  TRULY- DROPI CUP"
+],
+[
+1898044,
+525739,
+"Glowtiva",
+65000,
+null,
+"Pretty Glow Box TRULY"
+],
+[
+1926008,
+312280,
+"BODEGA DE BELLEZA INT",
+22000,
+null,
+"COMBO TRULY SOFT SERVE Y GLAZED X 60ML"
+],
+[
+2183382,
+148155,
+"PRODUCTOSNOVEDOSOS",
+49990,
+null,
+"Kit Truly"
+],
+[
+1875055,
+434826,
+"Importadora de Belleza",
+27000,
+null,
+"TRULY SERVER + APOLLETA CAPILAR AFRDITA"
+],
+[
+2194625,
+538577,
+"FANTASTIC SHOP",
+50000,
+null,
+"✈️💖COMBO VIAJERO TRULY+WASHBAGX3"
+],
+[
+1941979,
+652141,
+"DISTRIBUIDORA NATURAL BEAUTY",
+15000,
+null,
+"TRULY CREMA UNICOR FRUIT 60ML"
+],
+[
+2088848,
+559860,
+"Imporcadena",
+36000,
+null,
+"Kit Truly x3 - Set Truly combo x3"
+],
+[
+1933493,
+652141,
+"DISTRIBUIDORA NATURAL BEAUTY",
+48000,
+null,
+"TRULY COCO 100 ML  + URO PROBIOTICO"
+],
+[
+2184322,
+837922,
+"SOBRENATURAL",
+37000,
+null,
+"KIT TRULY 5 PIEZAS INTIMO Y CORPORAL"
+],
+[
+2032233,
+642797,
+"SKALING UP",
+17000,
+null,
+"TRULY ORIGINAL"
+],
+[
+2029909,
+463062,
+"BIODROP LABORATORY",
+55000,
+null,
+"Truly + Uro X 60 Cap"
+],
+[
+2241368,
+475263,
+"LIVANA COLOMBIA SAS",
+38710,
+null,
+"Dúo de Depilación Perfecta Truly"
+],
+[
+2138322,
+174332,
+"PERLAZA SHOP",
+37000,
+null,
+"Aceite Truly After Shave Oil 60ml"
+],
+[
+1826247,
+90729,
+"SARO",
+17900,
+null,
+"TRULY UNICORN FRUIT SERUM 60ML"
+],
+[
+1933490,
+652141,
+"DISTRIBUIDORA NATURAL BEAUTY",
+48000,
+null,
+"TRULY  🍓   100ML    Y URO PROBIOTICO"
+],
+[
+1864271,
+447674,
+"Resveratrol Colombia",
+90000,
+null,
+"Combo URO TRULY JABON GEL"
+],
+[
+1944622,
+434826,
+"Importadora de Belleza",
+15900,
+null,
+"Truly Soft Serve After Shave Oil x 1"
+],
+[
+2147392,
+434826,
+"Importadora de Belleza",
+61300,
+null,
+"AZUCAR GLOW + TRULY + obsequio"
+],
+[
+2078049,
+44666,
+"full kbellos",
+26000,
+null,
+"Truly Plump Cream Soft Serve 120ML"
+],
+[
+2055667,
+652141,
+"DISTRIBUIDORA NATURAL BEAUTY",
+32000,
+null,
+"KIT TRULY SOFT SERVE CUIDADO INTIMO"
+],
+[
+2137524,
+75,
+"TIENDAS TOP",
+41000,
+null,
+"Exfoliante Corporal Truly Piel Suave Sed"
+],
+[
+1990632,
+668240,
+"Market Encanto",
+25000,
+null,
+"LA COLORS BASE TRULY MATTE 08 WARM HONE"
+],
+[
+2165349,
+434826,
+"Importadora de Belleza",
+8000,
+null,
+"SERUM TRULY AG"
+],
+[
+1990635,
+668240,
+"Market Encanto",
+25000,
+null,
+"LA COLORS BASE TRULY MATTE 12 WARM CARA"
+],
+[
+2116450,
+525739,
+"Glowtiva",
+38000,
+null,
+"KIT MINI TRULY"
+],
+[
+2137389,
+269883,
+"Discomercial",
+93000,
+null,
+"Kit Combo Pretty Glow Box Truly"
+],
+[
+2253334,
+520562,
+"PRO CLICK",
+34750,
+null,
+"Truly Matte Liquid Foundation - Medium B"
+],
+[
+1874212,
+289273,
+"Distribuidora Suple UP",
+85000,
+null,
+"SUPER KIT URO Jabon+Truly+Caps+Gel"
+],
+[
+2115624,
+333643,
+"Boost Drop",
+22700,
+null,
+"Mantequilla truly 90ML"
+],
+[
+2137158,
+269883,
+"Discomercial",
+56000,
+null,
+"Mini Kit Viajero Truly X3"
+],
+[
+1989912,
+668240,
+"Market Encanto",
+25000,
+null,
+"LA COLORS BASE TRULY MATTE 02 NATURAL"
+],
+[
+2138134,
+157733,
+"MAEVA SHOP",
+48000,
+null,
+"Serum Despigmentante Truly 90ml"
+],
+[
+1843473,
+312280,
+"BODEGA DE BELLEZA INT",
+53900,
+null,
+"COMBO SERUM TRULY Y URO PROBIOTICOS"
+],
+[
+1933487,
+652141,
+"DISTRIBUIDORA NATURAL BEAUTY",
+19000,
+null,
+"TRULY SANDIA  SOFT SERVE 100ML 🍉"
+],
+[
+2139034,
+75,
+"TIENDAS TOP",
+48000,
+null,
+"Serum Despigmentante Truly 90ml"
+],
+[
+1870851,
+120432,
+"TIENDA BELA",
+19000,
+null,
+"TRULY UNICORN FRUIT 50ml"
+],
+[
+1903345,
+311856,
+"Maxialo Group",
+13000,
+null,
+"TRULY GLAZED DONUT AFTER SHAVE 90ml"
+],
+[
+1944624,
+434826,
+"Importadora de Belleza",
+24000,
+null,
+"Truly N x2"
+]
+]
+},
+{
+"pid": 1867478,
+"mode": "sem",
+"q": "aceite y crema intima femenina",
+"sent_type": "semantic",
+"st": 200,
+"rl": "49",
+"n": 15,
+"rows": [
+[
+2268773,
+771002,
+"BIOBELL COMPANY SAS",
+18000,
+777,
+"MAGNESIUM DUO ACEITE Y CREMA.V.L"
+],
+[
+873538,
+5381,
+"BELLEZA PRO",
+34900,
+932,
+"URO PROBIOTICO + DESODORANTE URO"
+],
+[
+1637823,
+225053,
+"Lexxus Sex Shop",
+31375,
+100,
+"Aceite Corporal Pheromonas Para Masajes"
+],
+[
+1905774,
+62086,
+"XPACEFY",
+12000,
+1335,
+"BEAUTY WOMAN"
+],
+[
+1961673,
+626165,
+"RENACER",
+19900,
+2002,
+"Creatina Woman Old School"
+],
+[
+1142944,
+10582,
+"AMB Toy Store",
+36000,
+2,
+"Aceite Corporal Pheromonas Masajes Aroma"
+],
+[
+1826701,
+550430,
+"Herbacol",
+55000,
+975,
+"Loción íntima X3 + exfoliante"
+],
+[
+1224852,
+45331,
+"DEROCHA STORE SAS",
+20000,
+119,
+"Aroma y aceite para masajes con olores"
+],
+[
+2248585,
+197958,
+"Zamia Naturaleza Latina",
+17350,
+659857,
+"Prebioticos Prob. Doypack 60 Capsules"
+],
+[
+1834399,
+312280,
+"BODEGA DE BELLEZA INT",
+50000,
+1134,
+"SERUM UNICORN + ACEITE TRULY"
+],
+[
+1836737,
+350805,
+"Alma Verde Naturals",
+45000,
+195,
+"COMBO URO + ALOEVERA ELASTINA"
+],
+[
+1826677,
+550430,
+"Herbacol",
+16000,
+884,
+"Loción íntima"
+],
+[
+1683637,
+447674,
+"Resveratrol Colombia",
+21000,
+258,
+"Aceite truly"
+],
+[
+736179,
+27771,
+"tienda la herramienta",
+8000,
+10005,
+"BEAUTYWOMEN ACEITE REAFIRMANTE"
+],
+[
+1874212,
+289273,
+"Distribuidora Suple UP",
+85000,
+843,
+"SUPER KIT URO Jabon+Truly+Caps+Gel"
+]
+]
+},
+{
+"pid": 2053992,
+"mode": "cls",
+"q": "shampoo en barra",
+"sent_type": "simple",
+"st": 200,
+"rl": "48",
+"n": 19,
+"rows": [
+[
+2233020,
+62086,
+"XPACEFY",
+7250,
+null,
+"SHAMPOO EN BARRA"
+],
+[
+2182018,
+839,
+"CALISHOP",
+19000,
+null,
+"SHAMPOO EN BARRA X2 + 1 ACEITE MIELLE"
+],
+[
+1974109,
+839,
+"CALISHOP",
+8000,
+null,
+"SHAMPOO EN BARRA"
+],
+[
+1714297,
+839,
+"CALISHOP",
+27000,
+null,
+"SHAMPOO EN BARRA X3+ ROSEMARYx1"
+],
+[
+1031383,
+62086,
+"XPACEFY",
+9000,
+null,
+"SHAMPOO EN BARRA X1"
+],
+[
+2240796,
+197958,
+"Zamia Naturaleza Latina",
+12700,
+null,
+"Shampoo En Barra X2 Zamia Lush Original"
+],
+[
+1975340,
+27771,
+"tienda la herramienta",
+28000,
+null,
+"SHAMPOO EN BARRA X4 UND"
+],
+[
+1706453,
+839,
+"CALISHOP",
+20000,
+null,
+"SHAMPOO EN BARRA X3"
+],
+[
+1988623,
+839,
+"CALISHOP",
+14000,
+null,
+"SHAMPOO EN BARRA X2"
+],
+[
+903502,
+43339,
+"MUNDO TENDENCIAS/ SERUM 10",
+11470,
+null,
+"930297-SHAMPOO EN BARRA ANTICANAS CARBO"
+],
+[
+1873716,
+62086,
+"XPACEFY",
+22000,
+null,
+"SHAMPOO EN BARRA X1+ TONICO SILKY X1 UND"
+],
+[
+2053992,
+839,
+"CALISHOP",
+20000,
+null,
+"SHAMPOO EN BARRA X2 + 1 ACEITE ROSEMARY"
+],
+[
+2118562,
+839,
+"CALISHOP",
+13000,
+null,
+"SHAMPOO EN BARRA X2 C-O"
+],
+[
+1871642,
+839,
+"CALISHOP",
+27000,
+null,
+"SHAMPOO EN BARRA X4 UND"
+],
+[
+2018047,
+62086,
+"XPACEFY",
+15000,
+null,
+"SHAMPOO EN BARRA X2"
+],
+[
+1031435,
+27771,
+"tienda la herramienta",
+15000,
+null,
+"SHAMPOO EN BARRA X 2 UND"
+],
+[
+903500,
+43339,
+"MUNDO TENDENCIAS/ SERUM 10",
+9970,
+null,
+"870041-SHAMPOO EN BARRA DE GENGIBRE"
+],
+[
+2260956,
+29151,
+"KROMBI",
+8000,
+null,
+"SHAMPOO EN BARRA CUBRECANAS"
+],
+[
+2232999,
+62086,
+"XPACEFY",
+28000,
+null,
+"SHAMPOO EN BARRA X4 UND"
+]
+]
+},
+{
+"pid": 2053992,
+"mode": "sem",
+"q": "aceite de romero para el crecimiento del cabello",
+"sent_type": "semantic",
+"st": 200,
+"rl": "47",
+"n": 22,
+"rows": [
+[
+465461,
+112647,
+"Laboratorios DIMENAT",
+30000,
+685,
+"ACEITE ROMERO"
+],
+[
+2054160,
+839,
+"CALISHOP",
+7500,
+1922,
+"ACEITE ROSERMARY X1 UND"
+],
+[
+2089861,
+839,
+"CALISHOP",
+8500,
+1623,
+"ACEITE ROSEMARY X1 UND"
+],
+[
+1336853,
+171017,
+"Armonía Belleza & Salud",
+10000,
+958,
+"ACEITE ESENCIAL DE ROMERO"
+],
+[
+1289957,
+37472,
+"LESLY DAYANA CARRILLO",
+45200,
+1,
+"ACEITE DE ROMERO"
+],
+[
+920608,
+27771,
+"tienda la herramienta",
+15000,
+971,
+"ROSEMARY ACEITE ESENCIAL  X 2"
+],
+[
+757719,
+6783,
+"Alquimista",
+25000,
+48,
+"Aceite esencial de Romero"
+],
+[
+1906773,
+22786,
+"ADMA",
+19950,
+100,
+"DROPI CUP MIELLE ORGANICS 60ML"
+],
+[
+920592,
+62086,
+"XPACEFY",
+15000,
+1482,
+"ROSEMARY X 2"
+],
+[
+1720096,
+437663,
+"Menta Hair Oficial",
+29000,
+886,
+"Shampoo Elixir De Romero X550ml"
+],
+[
+2076241,
+608010,
+"Olyssea",
+14900,
+288,
+"HAIR GROWTH ELIXIR"
+],
+[
+2196336,
+603232,
+"siglo 21",
+5900,
+1971,
+"Tonico de romero excalvo"
+],
+[
+920603,
+27771,
+"tienda la herramienta",
+12000,
+2104,
+"MIELLE X2"
+],
+[
+1909230,
+406297,
+"ColDrop",
+9900,
+1,
+"Aceite de Batana + Romero"
+],
+[
+2132057,
+742244,
+"LIVANA COLOMBIA SAS",
+0,
+9,
+"BIOTERAPIA CAPILAR ROMERO Y BIOELIXIR"
+],
+[
+1715964,
+437663,
+"Menta Hair Oficial",
+44500,
+1000,
+"Shampoo Elixir De Romero X1.000ml"
+],
+[
+2269179,
+151037,
+"JEASENSE",
+45000,
+2321,
+"combo crecimiento full"
+],
+[
+2053992,
+839,
+"CALISHOP",
+20000,
+4156,
+"SHAMPOO EN BARRA X2 + 1 ACEITE ROSEMARY"
+],
+[
+2155381,
+156110,
+"Rcimportaciones",
+8000,
+195,
+"ACEITE CAPILAR DE ROMERO Y QUERATINA HID"
+],
+[
+1296678,
+5381,
+"BELLEZA PRO",
+16500,
+987,
+"SHAMPOO BATANA"
+],
+[
+2157559,
+813088,
+"WINNER BLOCK",
+15750,
+2118,
+"BATANA OIL SHAMPOO"
+],
+[
+70047,
+839,
+"CALISHOP",
+18000,
+1573,
+"SHAMPOO+ROSEMARY COMBO CRECIMIENTO"
+]
+]
+},
+{
+"pid": 2074881,
+"mode": "cls",
+"q": "ceelike",
+"sent_type": "simple",
+"st": 200,
+"rl": "46",
+"n": 8,
+"rows": [
+[
+2281120,
+383592,
+"FOLICOIL",
+13994,
+null,
+"Ceelike Nanohydroxyapatite 120ml"
+],
+[
+2099543,
+90729,
+"SARO",
+14900,
+null,
+"CEELIKE  PASTA DE DIENTES"
+],
+[
+2036460,
+44666,
+"full kbellos",
+14900,
+null,
+"CEELIKE Nano-Hydroxyap 120ml"
+],
+[
+2074881,
+44666,
+"full kbellos",
+26000,
+null,
+"KIT. X2 CEELIKE NanoHydroxyapatite 120ml"
+],
+[
+2092953,
+311856,
+"Maxialo Group",
+14500,
+null,
+"Ceelike Nano - hydroxyapatite"
+],
+[
+2149209,
+90729,
+"SARO",
+25000,
+null,
+"Combo x 2 crema dental ceelike"
+],
+[
+2280977,
+992559,
+"Glowinity",
+13994,
+null,
+"Ceelike Nanohydroxyap 120ml"
+],
+[
+2180079,
+680494,
+"Scale Black",
+16000,
+null,
+"CEELIKE P"
+]
+]
+},
+{
+"pid": 2074881,
+"mode": "cls",
+"q": "hidroxiapatita",
+"sent_type": "simple",
+"st": 200,
+"rl": "45",
+"n": 4,
+"rows": [
+[
+2156759,
+312280,
+"BODEGA DE BELLEZA INT",
+21900,
+null,
+"HIDROXIAPATITA AZUL 7.5%"
+],
+[
+2196430,
+941554,
+"BODEGA DE BELLEZA SEVENTY",
+18500,
+null,
+"Nano Hidroxiapatita 7.5%"
+],
+[
+2163347,
+312280,
+"BODEGA DE BELLEZA INT",
+19000,
+null,
+"Nano Hidroxiapatita - DROPI CUP"
+],
+[
+2109676,
+312280,
+"BODEGA DE BELLEZA INT",
+21900,
+null,
+"Nano Hidroxiapatita 7.5%"
+]
+]
+},
+{
+"pid": 2074881,
+"mode": "sem",
+"q": "crema dental con nano hidroxiapatita",
+"sent_type": "semantic",
+"st": 200,
+"rl": "44",
+"n": 14,
+"rows": [
+[
+557231,
+5381,
+"BELLEZA PRO",
+21900,
+929,
+"CREMA DENTAL NANO HYDROXYAPATITE M.P"
+],
+[
+2109805,
+608010,
+"Olyssea",
+24800,
+2,
+"Crema dental Nano Hidroxyapatite 120 ml"
+],
+[
+2097525,
+756981,
+"DistriDrop AP",
+25000,
+97,
+"Crema Dental Hydroxyapatite"
+],
+[
+2157890,
+22786,
+"ADMA",
+16450,
+49,
+"NANO-HYDROXYAPAPITE 120ML"
+],
+[
+2156759,
+312280,
+"BODEGA DE BELLEZA INT",
+21900,
+1469,
+"HIDROXIAPATITA AZUL 7.5%"
+],
+[
+2109676,
+312280,
+"BODEGA DE BELLEZA INT",
+21900,
+3017,
+"Nano Hidroxiapatita 7.5%"
+],
+[
+2163347,
+312280,
+"BODEGA DE BELLEZA INT",
+19000,
+1725,
+"Nano Hidroxiapatita - DROPI CUP"
+],
+[
+2180079,
+680494,
+"Scale Black",
+16000,
+473,
+"CEELIKE P"
+],
+[
+2092953,
+311856,
+"Maxialo Group",
+14500,
+75,
+"Ceelike Nano - hydroxyapatite"
+],
+[
+2152748,
+90729,
+"SARO",
+13000,
+3827,
+"crema CELIKE Hydroxyapatite7.5 Dropi Cup"
+],
+[
+2190730,
+44666,
+"full kbellos",
+18000,
+2000,
+"KIT. DENTAL CAVITY + ADEUS UPSELL 30ML"
+],
+[
+2149209,
+90729,
+"SARO",
+25000,
+2528,
+"Combo x 2 crema dental ceelike"
+],
+[
+2170743,
+796149,
+"Luis",
+35000,
+980,
+"Himalaya Complete Peppermint Sin Fluor"
+],
+[
+2239339,
+383592,
+"FOLICOIL",
+16595,
+592,
+"Colla gum Collagen Powder"
+]
+]
+},
+{
+"pid": 2181660,
+"mode": "cls",
+"q": "colla smile",
+"sent_type": "simple",
+"st": 200,
+"rl": "50",
+"n": 2,
+"rows": [
+[
+2270925,
+44666,
+"full kbellos",
+18000,
+null,
+"Colla Smile Collagen Powder 60ml"
+],
+[
+2181660,
+44666,
+"full kbellos",
+18500,
+null,
+"Colla Smile Collagen Powder 60ml"
+]
+]
+},
+{
+"pid": 1642464,
+"mode": "cls",
+"q": "love bombed",
+"sent_type": "simple",
+"st": 200,
+"rl": "49",
+"n": 27,
+"rows": [
+[
+1559840,
+111095,
+"PERFUM PORIUM SAS",
+79700,
+null,
+"Golden 100, Her loss 50, Love Bombed 50"
+],
+[
+1654969,
+111095,
+"PERFUM PORIUM SAS",
+21000,
+null,
+"LOVE BOMBED 50 ML"
+],
+[
+1889090,
+111095,
+"PERFUM PORIUM SAS",
+54800,
+null,
+"Love Bombed 100 ML +. Golde Lure 100 ML"
+],
+[
+1830842,
+111095,
+"PERFUM PORIUM SAS",
+70000,
+null,
+"Love Bombed + Golden + Her Loss Azul 100"
+],
+[
+1604959,
+151037,
+"JEASENSE",
+21000,
+null,
+"LOVE BOMBED FEROMONAS 50ML"
+],
+[
+2141646,
+111095,
+"PERFUM PORIUM SAS",
+36000,
+null,
+"Love Bombed 100 ml + Crema"
+],
+[
+1682559,
+151037,
+"JEASENSE",
+23000,
+null,
+"Dropi cup LOVE BOMBED variable tamaño"
+],
+[
+1662962,
+111095,
+"PERFUM PORIUM SAS",
+54800,
+null,
+"FEROMONA HER LOSS 100 Y LOVE BOMBED 100"
+],
+[
+1812453,
+111095,
+"PERFUM PORIUM SAS",
+54800,
+null,
+"Her loss Azul 100 + Love Bombed 100"
+],
+[
+2201649,
+111095,
+"PERFUM PORIUM SAS",
+36000,
+null,
+"1 Her Loss Azul + 1 Crema Love Bombed"
+],
+[
+1670899,
+111095,
+"PERFUM PORIUM SAS",
+82200,
+null,
+"1Golden,1Her loss,1Love Bombed 100 ML"
+],
+[
+2019795,
+111095,
+"PERFUM PORIUM SAS",
+41000,
+null,
+"Love Bombed + Crema + Perfumero"
+],
+[
+1903617,
+197958,
+"Zamia Naturaleza Latina",
+15700,
+null,
+"(1) HERLOSS + (1) LOVE BOMBED"
+],
+[
+1908854,
+111095,
+"PERFUM PORIUM SAS",
+82200,
+null,
+"2 Her Loss Azul + 1 Love Bombed 100 ML"
+],
+[
+1688284,
+162728,
+"sandra",
+30000,
+null,
+"love bombed 100ml"
+],
+[
+1676029,
+151037,
+"JEASENSE",
+28000,
+null,
+"love bombed 100ml"
+],
+[
+2019628,
+111095,
+"PERFUM PORIUM SAS",
+63000,
+null,
+"1Her Loss 1Love Bombed 1Golden Lure 50ML"
+],
+[
+1904045,
+111095,
+"PERFUM PORIUM SAS",
+82200,
+null,
+"HerLoss Azul, HerLoss Tran, Love Bombed"
+],
+[
+2242841,
+197958,
+"Zamia Naturaleza Latina",
+15500,
+null,
+"LOVE BOMBED Uno A Uno Original 120mL"
+],
+[
+1663130,
+111095,
+"PERFUM PORIUM SAS",
+54800,
+null,
+"LOVE BOMBED 100 Y GOLDEN LURE 100"
+],
+[
+2020367,
+111095,
+"PERFUM PORIUM SAS",
+56000,
+null,
+"1 Love Bombed + 1 Princess 100 ML"
+],
+[
+1688288,
+162728,
+"sandra",
+26000,
+null,
+"LOVE BOMBED 50ML"
+],
+[
+1920163,
+111956,
+"marketing globall",
+21000,
+null,
+"Perfume Love Bombed Feromonas 60ml"
+],
+[
+1861098,
+111095,
+"PERFUM PORIUM SAS",
+31000,
+null,
+"Love Bombed 100 ML + Perfumero"
+],
+[
+1642464,
+111095,
+"PERFUM PORIUM SAS",
+27000,
+null,
+"Feromona Love Bombed 100 ML"
+],
+[
+2141661,
+111095,
+"PERFUM PORIUM SAS",
+9000,
+null,
+"Crema Love Bombed 100 Ml"
+],
+[
+2215674,
+197958,
+"Zamia Naturaleza Latina",
+23600,
+null,
+"X1 HER LOSS + X1 LOVE BOMBED +X1 GOLDEN"
+]
+]
+},
+{
+"pid": 1642464,
+"mode": "sem",
+"q": "perfume con feromonas para atraer",
+"sent_type": "semantic",
+"st": 200,
+"rl": "48",
+"n": 23,
+"rows": [
+[
+2134589,
+290771,
+"Cero Tabú Sexshop",
+6050,
+100,
+"Perfume Locion Con Feromonas FER004"
+],
+[
+2031470,
+151037,
+"JEASENSE",
+53000,
+999,
+"secreto+golden rosada+golden dorada"
+],
+[
+1566570,
+401300,
+"Ivan",
+10000,
+100,
+"Perfume con Feromona"
+],
+[
+2134645,
+290771,
+"Cero Tabú Sexshop",
+6050,
+100,
+"Perfume Con Feromonas Masculino FER002"
+],
+[
+2134828,
+551808,
+"Manifiesto de atracción perf",
+155000,
+150,
+"PERFUMES CON FEROMONAS X 3 DAMA"
+],
+[
+2095401,
+151037,
+"JEASENSE",
+11500,
+4998,
+"kit feromonas *3 segura"
+],
+[
+2014624,
+681711,
+"Christian",
+27000,
+709,
+"Perfume Feromonas Pheromen"
+],
+[
+1998081,
+151037,
+"JEASENSE",
+13000,
+4000,
+"chondu 2.0 con feromonas"
+],
+[
+2241480,
+111095,
+"PERFUM PORIUM SAS",
+120000,
+998,
+"Combo # 2 x 4 PERFUMES"
+],
+[
+1830062,
+45331,
+"DEROCHA STORE SAS",
+36000,
+196,
+"perfume con feromonas dama"
+],
+[
+2095405,
+151037,
+"JEASENSE",
+11500,
+2101,
+"kit feromonas *3 femenina"
+],
+[
+2167839,
+859966,
+"DeseOculto",
+12210,
+97,
+"Perfume Locion Con Feromonas  FER001"
+],
+[
+1876964,
+601726,
+"Hi Inversiones",
+7500,
+100,
+"PERFUME FEROMONAS"
+],
+[
+2120454,
+290771,
+"Cero Tabú Sexshop",
+12210,
+100,
+"Perfume Locion Con Feromonas FER001"
+],
+[
+2240474,
+111095,
+"PERFUM PORIUM SAS",
+25000,
+9997,
+"Perfumes Genericos"
+],
+[
+1634825,
+441247,
+"CONTAINER IMPORTACIONES S.A.",
+21000,
+10,
+"PERFUME CON FEROMONAS"
+],
+[
+925086,
+23987,
+"PERFUMERIA MAYORISTA",
+24000,
+491,
+"PERFUME DE FEROMONAS TORO 80ML"
+],
+[
+954006,
+205895,
+"GOLDBOX",
+26000,
+10356,
+"Golden Lure perfume feromonas (2)"
+],
+[
+2143852,
+551808,
+"Manifiesto de atracción perf",
+40000,
+300,
+"PERFUME CON FEROMONAS FAME"
+],
+[
+253027,
+839,
+"CALISHOP",
+14000,
+596,
+"PERFUME BLACK LURE"
+],
+[
+1852099,
+225053,
+"Lexxus Sex Shop",
+25240,
+1221,
+"Perfume con Pheromonas Dama Roll On 10ml"
+],
+[
+1628905,
+27771,
+"tienda la herramienta",
+23000,
+156,
+"BLACK LUREX X2 UND"
+],
+[
+1007520,
+10582,
+"AMB Toy Store",
+30459,
+19,
+"Feromonas - Pheromonas Dama Gotero 10 mL"
+]
+]
+},
+{
+"pid": 2098020,
+"mode": "sem",
+"q": "brasier reafirmante sin varilla",
+"sent_type": "semantic",
+"st": 200,
+"rl": "47",
+"n": 14,
+"rows": [
+[
+1731249,
+43728,
+"impor house",
+20000,
+1710,
+"Brasier Reafirmante sin Varilla"
+],
+[
+1731251,
+144205,
+"Oh Homie",
+20000,
+1098,
+"Brasier Reafirmante sin Varilla"
+],
+[
+2233043,
+13704,
+"TIENDA OSHOP",
+15900,
+1387,
+"Brasier Reafirmante Sin Varilla"
+],
+[
+2019543,
+32665,
+"CALZADO BRIHAS",
+null,
+2871,
+"Brasier reafirmante sin varilla"
+],
+[
+2042847,
+32665,
+"CALZADO BRIHAS",
+null,
+947,
+"BRASIER SIN VARILLA"
+],
+[
+2131843,
+32665,
+"CALZADO BRIHAS",
+null,
+12773,
+"Brasier sin varillas YC."
+],
+[
+2232640,
+311856,
+"Maxialo Group",
+null,
+1199,
+"Brasier sin varilla"
+],
+[
+2098020,
+32665,
+"CALZADO BRIHAS",
+16500,
+445,
+"Bra Reafirmante sin Varilla"
+],
+[
+1899597,
+50965,
+"DAC",
+22000,
+80,
+"BRASIER PUSH UP SIN VARILLA CON ADORNO"
+],
+[
+1861303,
+28386,
+"Inversiones Sion",
+0,
+2378,
+"BRASSIER ADHESIVO EN U"
+],
+[
+2096143,
+64834,
+"Stockeado + Andrey Business",
+33900,
+565,
+"ZenPulse® Brasier Reafirmante"
+],
+[
+1979719,
+10962,
+"PRENDAS CONTROL",
+89900,
+10790,
+"FAJA LIPO CON BRASIER INCLUIDO/2624"
+],
+[
+1874688,
+42478,
+"TV MARKET ONLINE",
+11000,
+112,
+"BRASIER SUJETADOR SIN TIRANTES"
+],
+[
+2233991,
+147804,
+"SELECTA",
+null,
+35327,
+"BRASIER JELLY"
+]
+]
+},
+{
+"pid": 1851530,
+"mode": "sem",
+"q": "chaleco moldeador reductor con aceite y papel osmotico",
+"sent_type": "semantic",
+"st": 200,
+"rl": "46",
+"n": 20,
+"rows": [
+[
+1851530,
+15927,
+"FAJAS GERENA SAS",
+73500,
+153844,
+"KIT MOLDEADOR CHALECO-ACEITE-PAPEL OSMOT"
+],
+[
+2202044,
+271783,
+"Mitho Importaciones",
+null,
+979,
+"Faja Chaleco Termico Reductor Osmotex"
+],
+[
+410545,
+54027,
+"TIENDA GAMPA",
+75000,
+5171,
+"CHALECO MOLDEADOR EFECTO RELOJ DE ARENA"
+],
+[
+1942331,
+15927,
+"FAJAS GERENA SAS",
+70000,
+25599,
+"CHALECO 9 VARI EXTREMO DOBLE AJUSTE"
+],
+[
+2220217,
+322681,
+"confort home",
+null,
+996,
+"chaleco termico reductor osmotex"
+],
+[
+1139143,
+35271,
+"AARON Importaciones",
+25000,
+40,
+"Faja Chaleco AMARILLO Reductor Hombre"
+],
+[
+283032,
+54027,
+"TIENDA GAMPA",
+68000,
+945,
+"CHALECO REDUCTOR EN LATEX"
+],
+[
+1494483,
+35271,
+"AARON Importaciones",
+20000,
+3087,
+"Chaleco Osmotex Hombre"
+],
+[
+1891672,
+432393,
+"Jm tecnologia",
+33000,
+93,
+"Chaleco reductor"
+],
+[
+703840,
+99845,
+"YALEDS SPORT",
+45000,
+35,
+"Chaleco Térmico Reductor Para Hombre"
+],
+[
+1841401,
+6276,
+"Fajas Simone Body Wear",
+45000,
+986,
+"Chaleco de compresion"
+],
+[
+1895804,
+9383,
+"fajasbellisima",
+69000,
+698,
+"CHALECO EXTREMO 9 VARILLAS NEG"
+],
+[
+2216038,
+87570,
+"fajas simone body wear",
+null,
+1000,
+"Chaleco de compresion"
+],
+[
+2172836,
+322002,
+"GlobalCol",
+28000,
+345,
+"CHALECO REDUCTOR OSMOTEX HOT SHAPERS"
+],
+[
+1048079,
+6276,
+"Fajas Simone Body Wear",
+29000,
+2690,
+"Chaleco moldeador"
+],
+[
+1405368,
+66579,
+"EL CAMINO",
+20000,
+596,
+"FAJA CHALECO REDUCTOR"
+],
+[
+2141854,
+49589,
+"CREACIONES JQ",
+null,
+88311,
+"CHALECO MOLDEADOR DE HOMBRE Dropi cup"
+],
+[
+2280672,
+15927,
+"FAJAS GERENA SAS",
+null,
+2100,
+"CHALECO 15 VARILLAS"
+],
+[
+2210367,
+387652,
+"Moda joven",
+null,
+270,
+"Faja Chaleco Para Hombres"
+],
+[
+1984933,
+15927,
+"FAJAS GERENA SAS",
+12800,
+1283,
+"ACEITE REDUCTOR + PAPEL OSMOTICO"
+]
+]
+},
+{
+"pid": 2137858,
+"mode": "cls",
+"q": "umex",
+"sent_type": "simple",
+"st": 200,
+"rl": "45",
+"n": 6,
+"rows": [
+[
+323904,
+2628,
+"Germán",
+22000,
+null,
+"ADELGAZANTE REDUMEX"
+],
+[
+2137858,
+120213,
+"VITAL MAGIC",
+21000,
+null,
+"umex Bálsamo Reparador"
+],
+[
+2171474,
+276952,
+"Zupertools",
+30000,
+null,
+"KASUMEX 20 SL x LITRO FUNGICIDA"
+],
+[
+491296,
+25788,
+"Mega Naturales GALERAS",
+26000,
+null,
+"Redumex Adelgazante Natural"
+],
+[
+1977340,
+113986,
+"DARA",
+22000,
+null,
+"ADELGAZANTE REDUMEX"
+],
+[
+1887663,
+113986,
+"DARA",
+30000,
+null,
+"ADELGAZANTE REDUMEX PLUS"
+]
+]
+},
+{
+"pid": 2137858,
+"mode": "sem",
+"q": "balsamo reparador para piel agrietada",
+"sent_type": "semantic",
+"st": 200,
+"rl": "49",
+"n": 14,
+"rows": [
+[
+578604,
+39095,
+"PerduOutlet",
+106400,
+1,
+"Bálsamolimpiador Desmaquillante"
+],
+[
+2029905,
+197958,
+"Zamia Naturaleza Latina",
+7900,
+548629,
+"EVIL GOODS Whipped Tallow"
+],
+[
+1040473,
+53720,
+"kroma space",
+5000,
+50,
+"Bálsamo Reparador de Labios Peach Bioaqu"
+],
+[
+880929,
+229143,
+"Diego Fernando",
+3800,
+24,
+"Bálsamo Hidratante Bioaqua"
+],
+[
+990152,
+22786,
+"ADMA",
+15700,
+100,
+"DROPI CUP PAW BALM"
+],
+[
+2223436,
+197958,
+"Zamia Naturaleza Latina",
+10300,
+558747,
+"BIOAQUA Centella Asiátic 120g Colapsible"
+],
+[
+2101790,
+22786,
+"ADMA",
+18000,
+99,
+"PAW BALM"
+],
+[
+183938,
+36210,
+"dulcebelleza",
+18000,
+100000,
+"shampoo reparacion"
+],
+[
+1725677,
+457568,
+"Atomy Colombia",
+105000,
+100,
+"BÁLSAMO ABSOLUTE RESET BALM ATOMY"
+],
+[
+984865,
+241114,
+"Kindova",
+27000,
+360,
+"Bálsamo Para Estrías - Fruto Salvaje"
+],
+[
+647453,
+5381,
+"BELLEZA PRO",
+16500,
+939,
+"EVIL GOODS"
+],
+[
+2160534,
+197958,
+"Zamia Naturaleza Latina",
+9100,
+657757,
+"Forge Skin: Rejuvenating Tallow Balm"
+],
+[
+2117479,
+13546,
+"JOHN",
+49900,
+20,
+"Paprika & Chili Balsam Farmasi 150"
+],
+[
+1930849,
+625365,
+"CONTINENTAL EXPORT CORPORATI",
+38940,
+30,
+"BÁLSAMO INTENSIVO PARA ESTRIAS X 125 GR"
+]
+]
+}
+]

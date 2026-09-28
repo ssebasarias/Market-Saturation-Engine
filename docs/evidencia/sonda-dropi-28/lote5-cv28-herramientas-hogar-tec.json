@@ -1,0 +1,2955 @@
+[
+{
+"pid": 398231,
+"mode": "cls",
+"q": "amarres plasticos",
+"sent_type": "simple",
+"st": 200,
+"rl": "49",
+"n": 6,
+"rows": [
+[
+506467,
+4757,
+"ENAVII ECOMMERCE",
+8274,
+null,
+"Amarres Plásticos De 40 Cm, Tensión 50Lb"
+],
+[
+398255,
+4757,
+"ENAVII ECOMMERCE",
+14573,
+null,
+"Amarres plásticos 60 Cm, Tensión 50 Lb"
+],
+[
+398248,
+4757,
+"ENAVII ECOMMERCE",
+8368,
+null,
+"Amarres plásticos 40 Cm, Tensión 50Lb"
+],
+[
+398231,
+4757,
+"ENAVII ECOMMERCE",
+8274,
+null,
+"Amarres Plásticos 35 Cm, Tensión 50lb"
+],
+[
+506631,
+4757,
+"ENAVII ECOMMERCE",
+13750,
+null,
+"25 Amarres Plásticos- 50 Cm, Tensión 5Lb"
+],
+[
+398251,
+4757,
+"ENAVII ECOMMERCE",
+11752,
+null,
+"Amarres plásticos"
+]
+]
+},
+{
+"pid": 2004308,
+"mode": "cls",
+"q": "masilla de hierro",
+"sent_type": "simple",
+"st": 200,
+"rl": "48",
+"n": 1,
+"rows": [
+[
+2004308,
+38458,
+"Impulsa",
+14900,
+null,
+"Adhesivo de Masilla de Hierro x2"
+]
+]
+},
+{
+"pid": 2004308,
+"mode": "sem",
+"q": "masilla epoxica para reparar metal",
+"sent_type": "semantic",
+"st": 200,
+"rl": "47",
+"n": 15,
+"rows": [
+[
+1382785,
+3929,
+"Disuagro",
+0,
+31712,
+"🟠 Masilla reparadora"
+],
+[
+2004308,
+38458,
+"Impulsa",
+14900,
+154,
+"Adhesivo de Masilla de Hierro x2"
+],
+[
+928139,
+45331,
+"DEROCHA STORE SAS",
+10400,
+57,
+"Pegamento Pegante Masilla Epoxica ⚡"
+],
+[
+189674,
+10715,
+"SECRETO DE ANGELES",
+12000,
+19997,
+"MASCARILLA REPARADOR MÁGICO"
+],
+[
+19004,
+3929,
+"Disuagro",
+12000,
+142298,
+"Masilla orgánica resane madera 0.2k"
+],
+[
+1694155,
+205895,
+"GOLDBOX",
+39000,
+383,
+"Iron seal reparacion GRIS (3)"
+],
+[
+1821159,
+205895,
+"GOLDBOX",
+12000,
+34278,
+"Iron seal reparacion Color AMARILLO"
+],
+[
+305995,
+26666,
+"AONLINE STORE",
+42000,
+4,
+"Soldador En Frio Gel Pegante Reparador M"
+],
+[
+2033261,
+197958,
+"Zamia Naturaleza Latina",
+null,
+98566,
+"Negociación Número 12"
+],
+[
+2213866,
+5935,
+"GGP",
+32000,
+77,
+"pistola para soldar"
+],
+[
+2001244,
+677046,
+"SAMUEL",
+41000,
+39,
+"REMACHADORA + 10"
+],
+[
+1101993,
+77129,
+"Bodega SKYDROP",
+10000,
+1994,
+"Mascarilla reparadora con hidrokeratina"
+],
+[
+202975,
+3598,
+"Compras de Verdad",
+46000,
+250,
+"Herramienta Set por 27 Multifuncional"
+],
+[
+2072983,
+122530,
+"Joesma Prov.",
+45000,
+260,
+"pistola ssoldadora pls"
+],
+[
+1389424,
+36567,
+"FERRETERIA JAMUNDI",
+6200,
+13,
+"RALLY  50 GR ( sintesolda masilla )"
+]
+]
+},
+{
+"pid": 2194162,
+"mode": "cls",
+"q": "riñonera deportiva",
+"sent_type": "simple",
+"st": 200,
+"rl": "46",
+"n": 3,
+"rows": [
+[
+2194162,
+106656,
+"IMPONOVEDADES",
+12000,
+null,
+"Riñonera Deportiva Canguro NA-BELT05"
+],
+[
+1620674,
+40107,
+"C_store99",
+16000,
+null,
+"Riñonera Deportiva Para Hombre y Mujer"
+],
+[
+1986807,
+196952,
+"Te lo conseguimos",
+18000,
+null,
+"Riñonera Para Correr Riñonera Deportiva"
+]
+]
+},
+{
+"pid": 2172053,
+"mode": "cls",
+"q": "grinot",
+"sent_type": "simple",
+"st": 200,
+"rl": "45",
+"n": 1,
+"rows": [
+[
+2172053,
+276952,
+"Zupertools",
+29000,
+null,
+"GRINOT 304 SL HERBICIDA AVGUST"
+]
+]
+},
+{
+"pid": 361979,
+"mode": "cls",
+"q": "berbiqui",
+"sent_type": "simple",
+"st": 200,
+"rl": "44",
+"n": 2,
+"rows": [
+[
+1665076,
+170628,
+"Agrogar Distribuciones",
+13000,
+null,
+"BROCA PARA BERBIQUI 8 PULG LARGO HERRAGR"
+],
+[
+361979,
+4757,
+"ENAVII ECOMMERCE",
+13350,
+null,
+"Muelas unicas berbiquí prof Bc-12M"
+]
+]
+},
+{
+"pid": 2159788,
+"mode": "cls",
+"q": "multiquat",
+"sent_type": "simple",
+"st": 200,
+"rl": "49",
+"n": 1,
+"rows": [
+[
+2159788,
+276952,
+"Zupertools",
+20000,
+null,
+"MULTIQUAT 200 SL HERBICIDA FATECO"
+]
+]
+},
+{
+"pid": 2097260,
+"mode": "cls",
+"q": "hemostat",
+"sent_type": "simple",
+"st": 200,
+"rl": "48",
+"n": 1,
+"rows": [
+[
+2097260,
+276952,
+"Zupertools",
+16000,
+null,
+"ZOO-HEMOSTAT N.F"
+]
+]
+},
+{
+"pid": 2171532,
+"mode": "cls",
+"q": "katori",
+"sent_type": "simple",
+"st": 200,
+"rl": "47",
+"n": 4,
+"rows": [
+[
+2171532,
+276952,
+"Zupertools",
+7000,
+null,
+"INSECTICIDA LIQUIDO KATORI"
+],
+[
+2182678,
+276952,
+"Zupertools",
+14000,
+null,
+"CAJA ESPIRAL INSECTICIDA KATORI"
+],
+[
+2182671,
+276952,
+"Zupertools",
+18300,
+null,
+"CAJA INSECTICIDA (x15 PASTILLAS) KATORI"
+],
+[
+2188424,
+276952,
+"Zupertools",
+11000,
+null,
+"ATOMIZADOR EMBOLO PLASTICO KATORI"
+]
+]
+},
+{
+"pid": 1306883,
+"mode": "cls",
+"q": "proyector astronauta",
+"sent_type": "simple",
+"st": 200,
+"rl": "46",
+"n": 54,
+"rows": [
+[
+761646,
+36082,
+"Zococio tienda",
+61200,
+null,
+"Lampara Proyector Astronauta De Galaxia"
+],
+[
+321353,
+36223,
+"TIENDA DE CLICKS",
+35000,
+null,
+"Proyector Astronauta Galaxia Nebulosa"
+],
+[
+417476,
+99884,
+"YOULING ANDREA",
+95000,
+null,
+"PROYECTOR ASTRONAUTA"
+],
+[
+1945619,
+73761,
+"Consigueloo",
+36000,
+null,
+"Proyector Astronauta"
+],
+[
+1971900,
+85343,
+"Geeka Market",
+45000,
+null,
+"PROYECTOR ASTRONAUTA CON PARLANTE SENTA"
+],
+[
+1822439,
+85343,
+"Geeka Market",
+48000,
+null,
+"PROYECTOR ASTRONAUTA CON PARLANTE BT"
+],
+[
+1972439,
+677046,
+"SAMUEL",
+30000,
+null,
+"Proyector Astronauta Bluetooth"
+],
+[
+294180,
+33095,
+"Daniela",
+89000,
+null,
+"PROYECTOR ASTRONAUTA GALAXIA"
+],
+[
+1706482,
+432393,
+"Jm tecnologia",
+35000,
+null,
+"PROYECTOR ASTRONAUTA"
+],
+[
+1083304,
+210347,
+"APOLO SAS",
+29000,
+null,
+"Lampara Proyector Astronauta led"
+],
+[
+1973029,
+677046,
+"SAMUEL",
+33500,
+null,
+"Proyector Astronauta De Estrellas Galaxy"
+],
+[
+1845379,
+575149,
+"TECNOINNOVA STORE",
+45000,
+null,
+"Proyector astronauta"
+],
+[
+1952235,
+537179,
+"Igniz Technology",
+45000,
+null,
+"PROYECTOR ASTRONAUTA PARLANTE F-6"
+],
+[
+2218744,
+179249,
+"ADYSFAST",
+35000,
+null,
+"PROYECTOR ASTRONAUTA 120"
+],
+[
+1916975,
+93931,
+"Tecnotodo Fv",
+42000,
+null,
+"LAMPARA PROYECTOR ASTRONAUTA CON BLUETO"
+],
+[
+798279,
+52350,
+"Bodega NEW TECNOLOGY FC",
+60000,
+null,
+"PROYECTOR ASTRONAUTA"
+],
+[
+2272085,
+85343,
+"Geeka Market",
+55000,
+null,
+"PROYECTOR ASTRONAUTA DINOSAURIO QS01"
+],
+[
+2237888,
+10826,
+"GD Colombia",
+34000,
+null,
+"Lámpara Proyector Astronauta 23014"
+],
+[
+1007474,
+6385,
+"DITRIBUIDORA ALEDAN",
+45000,
+null,
+"PROYECTOR ASTRONAUTA BLUETOOTH"
+],
+[
+1733081,
+284170,
+"NOVEDADES ONLINE CALI",
+43900,
+null,
+"Proyector Astronauta Bluetooth Parlante"
+],
+[
+1064193,
+104021,
+"BETEL.LINE",
+152857,
+null,
+"PROYECTOR ASTRONAUTA 8184-8"
+],
+[
+1867192,
+115279,
+"lero shop importaciones",
+39900,
+null,
+"PROYECTOR ASTRONAUTA BLUETHOOHT"
+],
+[
+1096945,
+97530,
+"HOMELY SHOPPING",
+55000,
+null,
+"Proyector Astronauta Bluetooth"
+],
+[
+1069912,
+280923,
+"Alatula.com",
+58000,
+null,
+"Proyector Astronauta Parlante Bluetooth"
+],
+[
+2272122,
+216010,
+"Hornet Shop",
+28000,
+null,
+"PROYECTOR ASTRONAUTA"
+],
+[
+763198,
+4454,
+"BCOMPANY",
+35000,
+null,
+"Proyector astronauta galaxia"
+],
+[
+1370926,
+206654,
+"Ocnatech Importaciones",
+40000,
+null,
+"Proyector Astronauta Parlante Bluethooth"
+],
+[
+882851,
+73211,
+"Ventas colombia",
+35900,
+null,
+"Proyector Astronauta con bluetooth"
+],
+[
+928355,
+169984,
+"null",
+99000,
+null,
+"Lámpara Proyector Astronauta Grande con"
+],
+[
+904552,
+164834,
+"JOOP",
+65000,
+null,
+"Proyector astronauta parlante nebulosa"
+],
+[
+2060997,
+553114,
+"Heidy",
+45000,
+null,
+"PROYECTOR ASTRONAUTA CON PARLANTE SENTA"
+],
+[
+2270086,
+661724,
+"Kavada Bodega Mayorista",
+28000,
+null,
+"PROYECTOR ASTRONAUTA DE ESTRELLAS"
+],
+[
+1250037,
+97530,
+"HOMELY SHOPPING",
+42000,
+null,
+"Proyector Astronauta Sentado"
+],
+[
+1332879,
+78620,
+"Colombia Hogar",
+19900,
+null,
+"Proyector Astronauta Galaxia Sentado"
+],
+[
+2259752,
+179249,
+"ADYSFAST",
+28000,
+null,
+"PROYECTOR ASTRONAUTA SENTADO"
+],
+[
+555730,
+112108,
+"COMPRAFACIL",
+50000,
+null,
+"LAMPARA PROYECTOR ASTRONAUTA"
+],
+[
+279896,
+13615,
+"Emdel Colombia Mayorista",
+38000,
+null,
+"Proyector Astronauta con Parlante BTH"
+],
+[
+2272104,
+537179,
+"Igniz Technology",
+55000,
+null,
+"PROYECTOR ASTRONAUTA DINOSAURIO QS01"
+],
+[
+1844758,
+302862,
+"Thunder Store ⚡",
+47000,
+null,
+"Lampara Proyector Astronauta Bluetooth"
+],
+[
+2219002,
+308761,
+"CLICKSTORE",
+45000,
+null,
+"PROYECTOR ASTRONAUTA 118"
+],
+[
+1619426,
+106656,
+"IMPONOVEDADES",
+40000,
+null,
+"Proyector Astronauta Rgb Led Luces Galax"
+],
+[
+1582566,
+366531,
+"null",
+120000,
+null,
+"PROYECTOR  ASTRONAUTA CONEJO"
+],
+[
+2127832,
+537179,
+"Igniz Technology",
+48000,
+null,
+"PROYECTOR ASTRONAUTA CON PARLANTE BT"
+],
+[
+1947363,
+85343,
+"Geeka Market",
+45000,
+null,
+"PROYECTOR ASTRONAUTA CON PARLANTE SENTAD"
+],
+[
+1022364,
+273552,
+"MARKET",
+60000,
+null,
+"PROYECTOR ASTRONAUTA BT CON OBSEQUIO"
+],
+[
+2272915,
+147195,
+"Wopi Bodega",
+26400,
+null,
+"LAMPARA PROYECTOR ASTRONAUTA DE GALAXIA"
+],
+[
+1750381,
+215864,
+"Multinicho Store",
+40800,
+null,
+"VA Proyector Astronauta Sentado"
+],
+[
+2268324,
+365543,
+"Variedades L&G",
+48000,
+null,
+"PROYECTOR ASTRONAUTA CN"
+],
+[
+1956101,
+640540,
+"apulso virtual shop",
+47000,
+null,
+"Proyector Astronauta Parlante Luces LED"
+],
+[
+1063656,
+55394,
+"FYA",
+27000,
+null,
+"Proyector astronauta imágenes"
+],
+[
+1681930,
+328474,
+"INOTEK",
+44900,
+null,
+"Speaker y Proyector Astronauta MXS-003"
+],
+[
+1332897,
+125258,
+"Shop Colombia",
+19900,
+null,
+"Proyector Astronauta Galaxia Sentado"
+],
+[
+1973335,
+67745,
+"AZ COMMERCE",
+35000,
+null,
+"Proyector Astronauta"
+],
+[
+526388,
+20670,
+"Barateli",
+80000,
+null,
+"Lampara Proyector Astronauta De Galaxia"
+]
+]
+},
+{
+"pid": 1306883,
+"mode": "sem",
+"q": "proyector de estrellas galaxia astronauta",
+"sent_type": "semantic",
+"st": 200,
+"rl": "45",
+"n": 20,
+"rows": [
+[
+1972959,
+677046,
+"SAMUEL",
+33500,
+8,
+"Astronauta Proyector De Estrellas Galax"
+],
+[
+1973029,
+677046,
+"SAMUEL",
+33500,
+5,
+"Proyector Astronauta De Estrellas Galaxy"
+],
+[
+294180,
+33095,
+"Daniela",
+89000,
+84,
+"PROYECTOR ASTRONAUTA GALAXIA"
+],
+[
+2107015,
+13657,
+"Tus Machetes Online",
+42000,
+100,
+"Astronauta Proyector De Galaxias"
+],
+[
+880175,
+32016,
+"TECNONNEK NICOL",
+31000,
+549,
+"Astronauta Proyector De Luces Galaxia"
+],
+[
+1306883,
+74080,
+"GIZMO COMPANY",
+26500,
+261,
+"Proyector de Estrellas Astronauta Led"
+],
+[
+763198,
+4454,
+"BCOMPANY",
+35000,
+198,
+"Proyector astronauta galaxia"
+],
+[
+915715,
+240608,
+"Grupo Versell SAS",
+35000,
+98,
+"Proyector de Galaxias Astronauta Nuevo"
+],
+[
+202468,
+6606,
+"Quality Tienda",
+33500,
+10,
+"Astronauta Proyector De Estrellas Galaxi"
+],
+[
+1438304,
+40749,
+"Fenix store",
+23490,
+79,
+"Lampara Proyector Astronauta Galaxia"
+],
+[
+1823201,
+547433,
+"NJ Importaciones",
+39900,
+215,
+"Proyector De Galaxias Astronauta Control"
+],
+[
+1677842,
+144205,
+"Oh Homie",
+39000,
+491,
+"Proyector Astronauta"
+],
+[
+920050,
+225672,
+"Doris",
+60000,
+133,
+"ASTRONAUTA PROYECTOR PARLANTE BLUETOOTH"
+],
+[
+884080,
+32016,
+"TECNONNEK NICOL",
+45000,
+999,
+"Astronauta Proyector De Luces Galaxia"
+],
+[
+2237843,
+10826,
+"GD Colombia",
+40000,
+100,
+"Proyector Galaxia Astronauta DY-13"
+],
+[
+637298,
+39512,
+"De Compras",
+38900,
+4,
+"Proyector Lampara Astronauta Galaxia"
+],
+[
+2125311,
+39512,
+"De Compras",
+37900,
+169,
+"Proyector Lampara Parlante Astronauta Ga"
+],
+[
+2034494,
+49923,
+"TOONS MAYORISTA",
+47530,
+1268,
+"A095 Astronauta Galactico bluetooth"
+],
+[
+625188,
+21472,
+"Primo's CyberMarket",
+55000,
+236,
+"proyector de astronauta"
+],
+[
+907477,
+240608,
+"Grupo Versell SAS",
+50000,
+100,
+"Proyector de Galaxias Astronauta Rocket"
+]
+]
+},
+{
+"pid": 448688,
+"mode": "cls",
+"q": "porta cuchillos magnetico",
+"sent_type": "simple",
+"st": 200,
+"rl": "49",
+"n": 1,
+"rows": [
+[
+448688,
+3195,
+"tlovend",
+11500,
+null,
+"PORTA CUCHILLOS MAGNETICO"
+]
+]
+},
+{
+"pid": 448688,
+"mode": "sem",
+"q": "barra magnetica para colgar cuchillos",
+"sent_type": "semantic",
+"st": 200,
+"rl": "48",
+"n": 13,
+"rows": [
+[
+1818508,
+112586,
+"morodofashion",
+13500,
+100,
+"Barra Magnetica Para Cuchillos"
+],
+[
+448688,
+3195,
+"tlovend",
+0,
+182,
+"PORTA CUCHILLOS MAGNETICO"
+],
+[
+2191122,
+72889,
+"Tendex.co",
+12500,
+700,
+"Barra Imán 30cm para Cuchillos"
+],
+[
+572264,
+37637,
+"SHOPPING WEB",
+15000,
+98,
+"Soporte Magnético Para Cuchillos 38 cm"
+],
+[
+2276973,
+39858,
+"Beta Store Online",
+36000,
+100,
+"Soporte Magnético para Cuchillos 38cm"
+],
+[
+1186126,
+32016,
+"TECNONNEK NICOL",
+15000,
+1007,
+"Porta Cuchillo Magnético Fuerte Soporte"
+],
+[
+494435,
+37637,
+"SHOPPING WEB",
+16990,
+198,
+"Soporte Para Cuchillos Tijeras Imán 50CM"
+],
+[
+1403933,
+363103,
+"candelario",
+50000,
+100,
+"Set De Cuchillos Con Iman"
+],
+[
+572268,
+37637,
+"SHOPPING WEB",
+19990,
+99,
+"Soporte Para Cuchillos Tijeras Imán 55CM"
+],
+[
+2259258,
+432393,
+"Jm tecnologia",
+19000,
+321,
+"Organizador herramientas magnético"
+],
+[
+2200002,
+35040,
+"DTS IMPORTADORES",
+26500,
+500,
+"BARRA ARMARIO"
+],
+[
+2082732,
+178340,
+"Distribuciones Román",
+18000,
+33,
+"Organizador de Cuchillos Utensilios"
+],
+[
+1877546,
+6885,
+"DIGO SHOP TV",
+15000,
+195,
+"Organizador De Cuchillos"
+]
+]
+},
+{
+"pid": 535357,
+"mode": "cls",
+"q": "cleanhome",
+"sent_type": "simple",
+"st": 200,
+"rl": "47",
+"n": 1,
+"rows": [
+[
+535357,
+1452,
+"Commpralo",
+11502,
+null,
+"SET X3 DE CEPILLOS CLEANHOME"
+]
+]
+},
+{
+"pid": 535357,
+"mode": "sem",
+"q": "set de cepillos de limpieza para el hogar",
+"sent_type": "semantic",
+"st": 200,
+"rl": "46",
+"n": 21,
+"rows": [
+[
+2084233,
+28373,
+"Ventas Margarita",
+57000,
+100,
+"Kit 20 Cepillos Accesorios Limpieza"
+],
+[
+1342855,
+244315,
+"CJ TECHNOLOGY",
+28000,
+200,
+"SET DE CEPILLOS DE LIMPIEZA"
+],
+[
+901139,
+1452,
+"Commpralo",
+0,
+155,
+"set limpieza 3 cepillos clean+ 1 toalla"
+],
+[
+2084235,
+553764,
+"Ventas JP",
+57000,
+208,
+"Kit 20 Cepillos Accesorios Limpieza"
+],
+[
+1735793,
+17053,
+"BGZ ONLINE",
+21000,
+150,
+"KIT DE CEPILLOS DE LIMPIEZA"
+],
+[
+763251,
+101456,
+"SUPER SHOPPING IMPORTA",
+4000,
+15,
+"CEPILLO LIMPIADOR"
+],
+[
+390751,
+77919,
+"D Alan`s gadgets",
+26000,
+50,
+"Set Cepillos De Limpieza 4 En 1"
+],
+[
+2240967,
+595191,
+"Ecommerce Elite",
+28000,
+100,
+"Juego De Cepillos De Limpieza 4 En 1"
+],
+[
+1653903,
+168927,
+"Sacrius",
+60000,
+100,
+"Cepillos De Limpieza Para Taladro Set 10"
+],
+[
+2084517,
+35040,
+"DTS IMPORTADORES",
+32500,
+500,
+"JUEGO DE CEPILLO PARA LIMPIEZA"
+],
+[
+1906307,
+22330,
+"Amazing",
+42000,
+60,
+"Grifo Sanitario Doble Válvula"
+],
+[
+2105588,
+32016,
+"TECNONNEK NICOL",
+35000,
+1000,
+"Conjunto de accesorios de cepillo para t"
+],
+[
+2021763,
+263354,
+"VYLEX",
+55000,
+249,
+"Kit de cepillos y esponjas taladro x20ps"
+],
+[
+2277519,
+192984,
+"ADRIANA",
+30900,
+100,
+"Set Limpiador Escurridor Teteros Cepillo"
+],
+[
+1831224,
+280985,
+"Triple Clean",
+9500,
+224,
+"Set de 3 cepillos pequeños duros"
+],
+[
+1500045,
+328474,
+"INOTEK",
+29900,
+160,
+"Kit x 2 Cepillos Para Ropa Y Zapatos"
+],
+[
+151499,
+8705,
+"Soluciones Shop",
+22750,
+100,
+"Kit de limpieza para cocina con soporte"
+],
+[
+2207926,
+7165,
+"MVMarcas.com",
+55000,
+497,
+"Set de Cepillos esponjas x20 de Taladro"
+],
+[
+1985891,
+151057,
+"GREAT BABY",
+24500,
+247,
+"KIT DE CHURRUSCO LAVA-TETROS"
+],
+[
+1203839,
+280985,
+"Triple Clean",
+9000,
+300,
+"Set de 3 cepillos para cocina"
+],
+[
+655235,
+100837,
+"TELE VARIEDADES  JV",
+31000,
+150,
+"Set limpiador de cocina silicona"
+]
+]
+},
+{
+"pid": 2109226,
+"mode": "cls",
+"q": "fragancia manzana verde",
+"sent_type": "simple",
+"st": 200,
+"rl": "45",
+"n": 1,
+"rows": [
+[
+2109226,
+33677,
+"Alejandro",
+11000,
+null,
+"fragancia manzana verde"
+]
+]
+},
+{
+"pid": 2089650,
+"mode": "cls",
+"q": "ybh-13",
+"sent_type": "simple",
+"st": 200,
+"rl": "50",
+"n": 1,
+"rows": [
+[
+2089650,
+641459,
+"el punto del hogar colombian",
+18000,
+null,
+"Lonchera Ybh-13 - Compacta Y Práctica"
+]
+]
+},
+{
+"pid": 2089650,
+"mode": "sem",
+"q": "lonchera compacta practica",
+"sent_type": "semantic",
+"st": 200,
+"rl": "49",
+"n": 24,
+"rows": [
+[
+2125594,
+36082,
+"Zococio tienda",
+74000,
+298,
+"Lonchera Eléctrica Portátil 1.5l Calient"
+],
+[
+1126941,
+10929,
+"IMPORTADORA",
+21900,
+600,
+"Maleta Lonchera Termica Tela Almuerzo"
+],
+[
+2246541,
+192984,
+"ADRIANA",
+80900,
+100,
+"Lonchera Electrica Portatil 1.5 Litros"
+],
+[
+2100866,
+43728,
+"impor house",
+34000,
+201,
+"Portacomidas lonchera Practico y Moderno"
+],
+[
+2193358,
+75231,
+"KIOH OFICIAL",
+25900,
+200,
+"lonchera termica doble espacio"
+],
+[
+2089650,
+641459,
+"el punto del hogar colombian",
+null,
+105,
+"Lonchera Ybh-13 - Compacta Y Práctica"
+],
+[
+1961536,
+36223,
+"TIENDA DE CLICKS",
+48000,
+180,
+"Lonchera Eléctrica Portátil Porta Comida"
+],
+[
+1623386,
+106656,
+"IMPONOVEDADES",
+28000,
+50,
+"Lonchera Electrica Portatil 1.5 Litros"
+],
+[
+2118172,
+786,
+"FAKA STORE  SAS",
+24000,
+190,
+"Lonchera Porta Comida Termica DROPI CUP"
+],
+[
+1113195,
+3195,
+"tlovend",
+29900,
+186,
+"lonchera electrica"
+],
+[
+2217028,
+261236,
+"Mark-tech",
+30000,
+875,
+"lonchera portatil en tela 4 recipientes"
+],
+[
+2279707,
+192984,
+"ADRIANA",
+32900,
+100,
+"Lonchera Termica Portatil Alimentos Almu"
+],
+[
+2148860,
+67745,
+"AZ COMMERCE",
+42000,
+456,
+"LONCHERA ELÉCTRICA PORTÁTIL"
+],
+[
+2092303,
+147066,
+"Stuyo online",
+45000,
+401,
+"Lonchera Térmica Acero Inoxidable Con 4"
+],
+[
+2109431,
+28373,
+"Ventas Margarita",
+29000,
+271,
+"Lonchera para alimento x 2"
+],
+[
+151109,
+32318,
+"Diversidades mf",
+28000,
+578,
+"Lonchera electrica porta comidas carro"
+],
+[
+2210892,
+407399,
+"Vidix",
+32750,
+100,
+"LONCHERA SENCILLA YS-001"
+],
+[
+2193354,
+75231,
+"KIOH OFICIAL",
+29900,
+200,
+"lonchera termica un espacio"
+],
+[
+2187369,
+3598,
+"Compras de Verdad",
+null,
+700,
+"Maleta Lonchera Termica Almuerzo Oficina"
+],
+[
+2099053,
+11004,
+"Gold Stone",
+55000,
+300,
+"LONCHERA ELECTRICA"
+],
+[
+2163913,
+263354,
+"VYLEX",
+null,
+360,
+"Lonchera Porta Comida Hermética Premium"
+],
+[
+2113831,
+705963,
+"Valery",
+28000,
+110,
+"Bolso Lonchera de Lujo"
+],
+[
+395567,
+78620,
+"Colombia Hogar",
+25390,
+293,
+"Lonchera Eléctrica Portacomida Térmica"
+],
+[
+2139262,
+250051,
+"Todo Novedad Centro",
+34000,
+100,
+"Lonchera Térmica Tres Compartimentos"
+]
+]
+},
+{
+"pid": 2267150,
+"mode": "cls",
+"q": "edredon navidad",
+"sent_type": "simple",
+"st": 200,
+"rl": "48",
+"n": 0,
+"rows": []
+},
+{
+"pid": 618148,
+"mode": "cls",
+"q": "espejo joyero",
+"sent_type": "simple",
+"st": 200,
+"rl": "47",
+"n": 1,
+"rows": [
+[
+618148,
+11060,
+"Tienda Caprishop´s",
+15000,
+null,
+"Espejo Joyero Con Luz LED"
+]
+]
+},
+{
+"pid": 313938,
+"mode": "cls",
+"q": "mata cucarachas",
+"sent_type": "simple",
+"st": 200,
+"rl": "46",
+"n": 19,
+"rows": [
+[
+2129817,
+197931,
+"Todonovedad",
+14000,
+null,
+"Gel Mata Cucarachas"
+],
+[
+2129871,
+917,
+"Denuevoo",
+14000,
+null,
+"Gel Mata Cucarachas Jeringa 14 gramos"
+],
+[
+706575,
+97296,
+"Natural Shopping Colombia",
+19000,
+null,
+"Gel Mata Cucarachas El Eficaz 14g X2 uds"
+],
+[
+2107801,
+276952,
+"Zupertools",
+18000,
+null,
+"PALMERA GEL MATA CUCARACHAS"
+],
+[
+313938,
+2507,
+"Suppli",
+9000,
+null,
+"Mata cucarachas 5 Gramos"
+],
+[
+1909299,
+23873,
+"FERRETEROS DIGITALES",
+11500,
+null,
+"Gel Insecticida Mata Cucarachas – Efecti"
+],
+[
+1696485,
+97296,
+"Natural Shopping Colombia",
+9500,
+null,
+"Veneno Gel Mata Cucarachas Eficaz X14g"
+],
+[
+917217,
+239903,
+"Luis",
+10000,
+null,
+"Fincuc Gel mata cucarachas"
+],
+[
+315069,
+26666,
+"AONLINE STORE",
+15000,
+null,
+"Chak Gel Mata Cucarachas 14grs"
+],
+[
+2139226,
+250051,
+"Todo Novedad Centro",
+14000,
+null,
+"Gel Mata Cucarachas Jeringa 14 gramos"
+],
+[
+2204163,
+12557,
+"ECOMSTOCK",
+15000,
+null,
+"POLIMERO SILICONADO MATA CUCARACHAS"
+],
+[
+2178983,
+139433,
+"E- Shop Col",
+15000,
+null,
+"TitanX Mata Cucarachas y Hormigas"
+],
+[
+2210401,
+23873,
+"FERRETEROS DIGITALES",
+9000,
+null,
+"CEBO MATA CUCARACHAS X 3 UNIDADES"
+],
+[
+2207487,
+12557,
+"ECOMSTOCK",
+8000,
+null,
+"CHACK GEL MATA CUCARACHAS"
+],
+[
+2129861,
+248350,
+"JUSBUNNY",
+16000,
+null,
+"Gel Mata Cucarachas Jeringa 14 gramos"
+],
+[
+2127429,
+97296,
+"Natural Shopping Colombia",
+9500,
+null,
+"Cebo Mata Cucarachas El Eficaz® x 14gr"
+],
+[
+777098,
+202070,
+"Cliccon",
+25000,
+null,
+"Polvo Mata cucarachas - veneno 350G"
+],
+[
+706580,
+97296,
+"Natural Shopping Colombia",
+28500,
+null,
+"Gel Mata Cucarachas El Eficaz 14g X3 uds"
+],
+[
+1807285,
+464853,
+"Juguetería Taiwán",
+25000,
+null,
+"POWDER Insecticida Mata Cucarachas"
+]
+]
+},
+{
+"pid": 2135468,
+"mode": "cls",
+"q": "bolso manos libres",
+"sent_type": "simple",
+"st": 200,
+"rl": "45",
+"n": 42,
+"rows": [
+[
+1961126,
+7151,
+"cubimart",
+17000,
+null,
+"Bolso Manos Libres + Monedero"
+],
+[
+695443,
+151249,
+"Mundo Marroquineria",
+28500,
+null,
+"Bolso Manos Libres Replica Marcas"
+],
+[
+2172180,
+443066,
+"golver importaciones",
+22000,
+null,
+"bolso manos libres diseño peluche"
+],
+[
+532652,
+13704,
+"TIENDA OSHOP",
+19500,
+null,
+"Bolso Manos Libres Mini Morral"
+],
+[
+785142,
+85761,
+"MIKITA STORE",
+29000,
+null,
+"BOLSO MANOS LIBRES SPICE"
+],
+[
+2260026,
+179249,
+"ADYSFAST",
+24000,
+null,
+"BOLSO MANOS LIBRES"
+],
+[
+620530,
+151319,
+"El Bazar",
+40000,
+null,
+"Bolso Manos Libres Tipo Pechero Para Hom"
+],
+[
+1992650,
+359363,
+"TRAINER SHOP",
+35000,
+null,
+"BOLSO MANOS LIBRES DE DAMA FA3-0212"
+],
+[
+1418809,
+14116,
+"Bolsos y Glamour Sas",
+48000,
+null,
+"BOLSO MANOS LIBRES L235"
+],
+[
+1670952,
+43728,
+"impor house",
+19000,
+null,
+"Bolso Manos LIbres + Monedero"
+],
+[
+1992711,
+359363,
+"TRAINER SHOP",
+28000,
+null,
+"BOLSO MANOS LIBRES DE DAMA FA3-0216"
+],
+[
+1992626,
+359363,
+"TRAINER SHOP",
+35000,
+null,
+"BOLSO MANOS LIBRES DE DAMA FA3-0219"
+],
+[
+1902942,
+606850,
+"UTIMO",
+32990,
+null,
+"Bolso manos libres unisex 33904"
+],
+[
+1138914,
+78620,
+"Colombia Hogar",
+19790,
+null,
+"Maleta Bolso Manos Libres Deportivo Cart"
+],
+[
+2129310,
+551207,
+"TONATEK",
+2700,
+null,
+"Bolso Manos Libres Con Monedero Elegante"
+],
+[
+1206737,
+253752,
+"Manufacturas DIFESO",
+127000,
+null,
+"Bolso Manos Libres Ref. 422"
+],
+[
+1709369,
+490438,
+"SGG INNOVACIONES",
+15000,
+null,
+"BOLSO MANOS LIBRES CONCHA"
+],
+[
+679892,
+102824,
+"LEIDY",
+40000,
+null,
+"Bolso Manos libres"
+],
+[
+1678037,
+214180,
+"Global Hi Imports",
+29900,
+null,
+"Bolso Manos Libres GH07"
+],
+[
+1862890,
+14116,
+"Bolsos y Glamour Sas",
+28000,
+null,
+"BOLSO MANOS LIBRES M11"
+],
+[
+1138887,
+125258,
+"Shop Colombia",
+19790,
+null,
+"Maleta Bolso Manos Libres Deportivo Cart"
+],
+[
+1964460,
+49923,
+"TOONS MAYORISTA",
+35490,
+null,
+"A101 Bolso Manos Libres seguro"
+],
+[
+1691257,
+475585,
+"Laura",
+34000,
+null,
+"Bolso Manos Libres Tipo Pechero Para Hom"
+],
+[
+1231913,
+7494,
+"Directo a casa",
+32000,
+null,
+"Bolso manos libres muy práctico"
+],
+[
+709572,
+180555,
+"LAURA VANESSA",
+37200,
+null,
+"BOLSO MANOS LIBRES LB"
+],
+[
+438953,
+36055,
+"fanny",
+80000,
+null,
+"Bolso Manos Libres Tipo Pechero Para Hom"
+],
+[
+814284,
+47,
+"ADMA",
+87000,
+null,
+"BOLSO MANOS LIBRES+BOLSO DE HOMBRO ANTIR"
+],
+[
+1180260,
+200954,
+"Marvin",
+26500,
+null,
+"bolso manos libres antirobo"
+],
+[
+898986,
+214180,
+"Global Hi Imports",
+15300,
+null,
+"Bolso Manos libres"
+],
+[
+2260060,
+308761,
+"CLICKSTORE",
+24000,
+null,
+"BOLSO MANOS LIBRES"
+],
+[
+1138864,
+39512,
+"De Compras",
+19790,
+null,
+"Maleta Bolso Manos Libres Deportivo Cart"
+],
+[
+2043766,
+52856,
+"IMPOWINNER",
+26800,
+null,
+"BOLSO MANOS LIBRES"
+],
+[
+1992635,
+359363,
+"TRAINER SHOP",
+29000,
+null,
+"BOLSO MANOS LIBRES DE DAMA FA3-0214"
+],
+[
+1683587,
+12108,
+"Alanashop",
+47900,
+null,
+"Bolso Manos Libres Tipo Pechero Para Hom"
+],
+[
+1992701,
+359363,
+"TRAINER SHOP",
+33000,
+null,
+"BOLSO MANOS LIBRES DE DAMA FA3-0218"
+],
+[
+666617,
+164557,
+"LUMBERMAN-OFICIAL",
+34990,
+null,
+"BOLSO MANOS LIBRES TIPO PECHERA"
+],
+[
+107375,
+6898,
+"Mónica Isabel",
+160000,
+null,
+"Bolso manos libres Referencia C 107"
+],
+[
+1992687,
+359363,
+"TRAINER SHOP",
+35000,
+null,
+"BOLSO MANOS LIBRES DE DAMA FA3-0211"
+],
+[
+1158464,
+11086,
+"null",
+25000,
+null,
+"Bolso Manos libres Scream Ghostface negr"
+],
+[
+532671,
+38930,
+"Tienda Setatronix",
+20900,
+null,
+"Bolso Manos Libres Mini Morral"
+],
+[
+1671771,
+144205,
+"Oh Homie",
+19000,
+null,
+"Bolso manos libres+monedero"
+],
+[
+1596479,
+14116,
+"Bolsos y Glamour Sas",
+45000,
+null,
+"BOLSO MANOS LIBRES L205"
+]
+]
+},
+{
+"pid": 2135468,
+"mode": "sem",
+"q": "bolso de pecho manos libres multifuncional",
+"sent_type": "semantic",
+"st": 200,
+"rl": "49",
+"n": 17,
+"rows": [
+[
+1194624,
+25608,
+"YAZMIN",
+43000,
+400,
+"BOLSO STANLEY PECHERA MULTIFUNCIONAL"
+],
+[
+1935736,
+6338,
+"tecnologia mundial el paisa",
+200000,
+200,
+"BOLSO PECHERO MANOS LIBRES -091"
+],
+[
+1138887,
+125258,
+"Shop Colombia",
+19790,
+149,
+"Maleta Bolso Manos Libres Deportivo Cart"
+],
+[
+1678037,
+214180,
+"Global Hi Imports",
+15000,
+209,
+"Bolso Manos Libres GH07"
+],
+[
+814284,
+47,
+"ADMA",
+87000,
+99,
+"BOLSO MANOS LIBRES+BOLSO DE HOMBRO ANTIR"
+],
+[
+2043766,
+52856,
+"IMPOWINNER",
+26800,
+800,
+"BOLSO MANOS LIBRES"
+],
+[
+1948424,
+6338,
+"tecnologia mundial el paisa",
+21000,
+200,
+"BOLSO FASHION PECHERO -092"
+],
+[
+898986,
+214180,
+"Global Hi Imports",
+13900,
+1242,
+"Bolso Manos libres"
+],
+[
+620530,
+151319,
+"El Bazar",
+40000,
+176,
+"Bolso Manos Libres Tipo Pechero Para Hom"
+],
+[
+1953590,
+164107,
+"Tecnologia mundial",
+24000,
+300,
+"BOLSO FASHION PECHERO -092"
+],
+[
+1691257,
+475585,
+"Laura",
+34000,
+100,
+"Bolso Manos Libres Tipo Pechero Para Hom"
+],
+[
+1877430,
+3897,
+"www.ventasbogota.com",
+35900,
+10,
+"Bolso Antirobo Manos Libres"
+],
+[
+1418811,
+14116,
+"Bolsos y Glamour Sas",
+60000,
+30,
+"BOLSO MANOS LIBRES L219"
+],
+[
+854619,
+201988,
+"Andrea",
+44900,
+26,
+"Bolso Manos Libres Deportivo antirrobo "
+],
+[
+1138914,
+78620,
+"Colombia Hogar",
+19790,
+98,
+"Maleta Bolso Manos Libres Deportivo Cart"
+],
+[
+1678066,
+214180,
+"Global Hi Imports",
+15000,
+1,
+"Bolso Manos Libres Cuero GH09"
+],
+[
+1180260,
+200954,
+"Marvin",
+30000,
+555,
+"bolso manos libres antirobo"
+]
+]
+},
+{
+"pid": 1871450,
+"mode": "cls",
+"q": "vaso snack",
+"sent_type": "simple",
+"st": 200,
+"rl": "48",
+"n": 2,
+"rows": [
+[
+1366158,
+6338,
+"tecnologia mundial el paisa",
+11000,
+null,
+"VASO SNACK A2406-512"
+],
+[
+1871450,
+6338,
+"tecnologia mundial el paisa",
+20000,
+null,
+"VASO SNACK DUO A2406-512"
+]
+]
+},
+{
+"pid": 2125196,
+"mode": "cls",
+"q": "ultrapods",
+"sent_type": "simple",
+"st": 200,
+"rl": "47",
+"n": 22,
+"rows": [
+[
+1974611,
+55384,
+"Grupo GAJ",
+18000,
+null,
+"Audifonos Ultrapods 5.3 Pro"
+],
+[
+2176651,
+923772,
+"bodega m/j",
+17000,
+null,
+"audifonos ultrapods pro"
+],
+[
+2177843,
+228310,
+"Natech Tienda Online",
+9000,
+null,
+"Audífonos Inalámbricos Ultrapods Pro Ver"
+],
+[
+1941226,
+615286,
+"Importaciones Galeras",
+22000,
+null,
+"Audifonos bluettoth Ultrapods max"
+],
+[
+1744715,
+516317,
+"playshop",
+18500,
+null,
+"audifonos Ultrapods Max"
+],
+[
+2177834,
+228310,
+"Natech Tienda Online",
+12000,
+null,
+"Audífonos Ultrapods Pro Sonido Inmersivo"
+],
+[
+2125196,
+78900,
+"One tech",
+20000,
+null,
+"AUDIFONOD BLUETOOTH ULTRAPODS PRO"
+],
+[
+1596304,
+409447,
+"IMPERIUM",
+26000,
+null,
+"Audifonos Inalambricos Ultrapods Max Ca"
+],
+[
+2016420,
+647439,
+"D-TopTech",
+8500,
+null,
+"Ultrapods MAX Wireles 1.1"
+],
+[
+1766524,
+22422,
+"Shop-Colors",
+28000,
+null,
+"Audifonos UltraPods A31"
+],
+[
+2283041,
+35040,
+"DTS IMPORTADORES",
+28500,
+null,
+"AUDIFONOS INALAMBRICOS ULTRAPODS PRO BLU"
+],
+[
+1102398,
+6606,
+"Quality Tienda",
+22900,
+null,
+"Audífonos Ultrapods Inalámbricos Max Ca"
+],
+[
+1655342,
+454737,
+"N3XUS.TECHNOLOGY",
+24900,
+null,
+"ULTRAPODS MAX"
+],
+[
+2077774,
+7494,
+"Directo a casa",
+17900,
+null,
+"Audifonos Bluetooth Ultrapods 5.3"
+],
+[
+1078576,
+205238,
+"ICI4M",
+16000,
+null,
+"AUDIFONOS INALAMBRICOS ULTRAPODS PRO"
+],
+[
+2095427,
+58998,
+"ONIX  TECH",
+17000,
+null,
+"AUDIFONOS HK ULTRAPODS"
+],
+[
+1989080,
+311856,
+"Maxialo Group",
+20000,
+null,
+"Audifonos Inalambricos Ultrapods"
+],
+[
+2019451,
+328474,
+"INOTEK",
+16900,
+null,
+"Audífonos Ultrapods Max HK3"
+],
+[
+2025806,
+597539,
+"INNOVADI",
+10000,
+null,
+"audifonos ultrapods max"
+],
+[
+1072746,
+21472,
+"Primo's CyberMarket",
+16000,
+null,
+"Audífonos Bluetooth Ultrapods 5.3"
+],
+[
+786281,
+112108,
+"COMPRAFACIL",
+40000,
+null,
+"AUDIFONOS INALAMBRICOS ULTRAPODS MAX"
+],
+[
+2176586,
+75361,
+"IAN T.G.",
+14000,
+null,
+"audifonos ultrapods pro"
+]
+]
+},
+{
+"pid": 341796,
+"mode": "cls",
+"q": "g-mass",
+"sent_type": "simple",
+"st": 200,
+"rl": "46",
+"n": 11,
+"rows": [
+[
+342151,
+69935,
+"G-MASS SAS",
+13200,
+null,
+"MEMORIA MICRO SD DE 8G  MARCA G-MASS"
+],
+[
+271085,
+34018,
+"JULIO",
+29900,
+null,
+"Memoria Micro Sd 64 Gb G-mass Clase 10 U"
+],
+[
+342146,
+69935,
+"G-MASS SAS",
+12500,
+null,
+"MEMORIA MICRO SD DE 4G  MARCA G-MASS"
+],
+[
+342187,
+69935,
+"G-MASS SAS",
+26000,
+null,
+"MEMORIA MICRO SD DE 64G MARCA G-MASS"
+],
+[
+342119,
+69935,
+"G-MASS SAS",
+25500,
+null,
+"USB DE 64G MARCA G-MASS"
+],
+[
+2175006,
+69935,
+"G-MASS SAS",
+27500,
+null,
+"MEMORIA USB DE 64G MARCA G-MASS."
+],
+[
+342158,
+69935,
+"G-MASS SAS",
+14900,
+null,
+"MEMORIA MICRO SD DE 16G MARCA G-MASS"
+],
+[
+342132,
+69935,
+"G-MASS SAS",
+32500,
+null,
+"MEMORIA USB DE 128G  MARCA G-MASS"
+],
+[
+342098,
+69935,
+"G-MASS SAS",
+15500,
+null,
+"MEMORIA USB DE 16G MARCA G-MASS"
+],
+[
+341796,
+69935,
+"G-MASS SAS",
+12300,
+null,
+"MEMORIA USB MARCA G-MASS DE 4G"
+],
+[
+342094,
+69935,
+"G-MASS SAS",
+13200,
+null,
+"MEMORIA USB DE 8G MARCA G-MASS"
+]
+]
+},
+{
+"pid": 2032959,
+"mode": "cls",
+"q": "fan-20",
+"sent_type": "simple",
+"st": 200,
+"rl": "45",
+"n": 1,
+"rows": [
+[
+2032959,
+596817,
+"FLY",
+15881,
+null,
+"Ventilador Portátil Abanico FAN-20 FLY"
+]
+]
+},
+{
+"pid": 2032959,
+"mode": "sem",
+"q": "ventilador portatil abanico de mano",
+"sent_type": "semantic",
+"st": 200,
+"rl": "44",
+"n": 22,
+"rows": [
+[
+2188698,
+409447,
+"IMPERIUM",
+29900,
+21,
+"VENTILADOR PORTÁTIL HAND HELD"
+],
+[
+1374882,
+353182,
+"EL BODEGON DE LO IMPORTADO",
+21000,
+200,
+"VENTILADOR DE MANO PORTATIL"
+],
+[
+2169629,
+376574,
+"Locura De Ofertas",
+19900,
+100,
+"Ventilador Portátil Mano"
+],
+[
+2085986,
+49927,
+"Mega Ofertas Online",
+25000,
+200,
+"Ventilador Portatil De Mano Pantalla LED"
+],
+[
+1772846,
+526393,
+"WATERLU",
+11100,
+600,
+"ventilador de mano"
+],
+[
+1717961,
+12108,
+"Alanashop",
+119900,
+100,
+"Ventilador Abanico Electrico Plegable"
+],
+[
+1813561,
+12108,
+"Alanashop",
+76900,
+100,
+"Ventilador Abanico Electrico Plegable Re"
+],
+[
+906613,
+85940,
+"OTEY",
+12000,
+50,
+"VENTILADOR MANO"
+],
+[
+2032959,
+596817,
+"FLY",
+null,
+1008,
+"Ventilador Portátil Abanico FAN-20 FLY"
+],
+[
+2083540,
+250051,
+"Todo Novedad Centro",
+18000,
+100,
+"Ventilador Portátil De Mano"
+],
+[
+1881983,
+67745,
+"AZ COMMERCE",
+0,
+597,
+"Ventilador De Mano Portátil"
+],
+[
+941868,
+12108,
+"Alanashop",
+76900,
+100,
+"Ventilador Abanico Electrico Plegable Re"
+],
+[
+1813563,
+12108,
+"Alanashop",
+76900,
+100,
+"Ventilador Abanico Electrico Plegable Re"
+],
+[
+1772100,
+526393,
+"WATERLU",
+16800,
+900,
+"Ventilador de mano"
+],
+[
+2279724,
+36082,
+"Zococio tienda",
+null,
+586,
+"Ventilador Turbo De Mano Portátil Recarg"
+],
+[
+2088075,
+797199,
+"TRELIA",
+27000,
+132,
+"Ventilador Portátil de Cuello"
+],
+[
+2110182,
+552264,
+"Novex Store",
+null,
+4,
+"Ventilador De Mano Turbo Recargable Usb"
+],
+[
+1772102,
+526393,
+"WATERLU",
+13400,
+1200,
+"Ventilador de mano"
+],
+[
+1239640,
+32016,
+"TECNONNEK NICOL",
+13000,
+2999,
+"Ventilador Manual Portátil"
+],
+[
+1562800,
+7208,
+"Don soche tecnologia",
+27000,
+100,
+"Ventilador Plegable Portátil Recargable"
+],
+[
+1946848,
+409447,
+"IMPERIUM",
+18000,
+98,
+"Ventilador Portatil De Cuello"
+],
+[
+1121242,
+274620,
+"Bod-shipping",
+17000,
+387,
+"Ventilador portatil mini fan"
+]
+]
+},
+{
+"pid": 2095923,
+"mode": "cls",
+"q": "reloj gt1",
+"sent_type": "simple",
+"st": 200,
+"rl": "49",
+"n": 1,
+"rows": [
+[
+2095923,
+17053,
+"BGZ ONLINE",
+41000,
+null,
+"RELOJ GT1"
+]
+]
+},
+{
+"pid": 2095923,
+"mode": "sem",
+"q": "reloj inteligente gt1",
+"sent_type": "semantic",
+"st": 200,
+"rl": "48",
+"n": 20,
+"rows": [
+[
+2214032,
+231185,
+"Tiendayes.com",
+0,
+4,
+"Reloj Inteligente GT2 Pro"
+],
+[
+2095923,
+17053,
+"BGZ ONLINE",
+41000,
+200,
+"RELOJ GT1"
+],
+[
+2004170,
+148835,
+"Bodega virtual medellin",
+236000,
+36,
+"Reloj Inteligente DT G1 GPS 2025"
+],
+[
+2170286,
+488584,
+"Versus shop",
+110000,
+498,
+"RELOJ INTELIGENTE GTR MINI"
+],
+[
+2073074,
+272469,
+"FERJOR",
+50000,
+21,
+"Reloj GT6 pro"
+],
+[
+1740715,
+184220,
+"ImBox",
+67000,
+3,
+"RELOJ GT5 MAX - 2"
+],
+[
+2189058,
+662917,
+"TECNOCENTRO",
+115000,
+100,
+"RELOJ INTELIGENTE"
+],
+[
+2181681,
+892831,
+"Mobulaatec",
+null,
+300,
+"Reloj Inteligente G-Tide R6 Pro"
+],
+[
+1861062,
+64606,
+"TMAX TECNOLOGIA SAS",
+55000,
+545,
+"RELOJ INTELIGENTE W10"
+],
+[
+1894189,
+73017,
+"A1Click",
+45000,
+18,
+"Reloj Inteligente Deportivo GT6 Pro"
+],
+[
+2078615,
+668029,
+"innovatech colombia",
+65000,
+150,
+"reloj inteligente S7 ULTRA  Bluetooth"
+],
+[
+1994997,
+93766,
+"AlphaTechnology",
+39000,
+78,
+"Reloj inteligente 7 en 1 ultra 2"
+],
+[
+2041469,
+330581,
+"INNOVATION.T",
+80000,
+96,
+"Reloj Inteligente HT34 Smartwatch"
+],
+[
+1875671,
+13508,
+"Znice Co",
+190900,
+20,
+"Reloj Inteligente Gt4 Pro Gps Nfc"
+],
+[
+2265958,
+680217,
+"La luz de Maria",
+65000,
+100,
+"Reloj GT3 PRO"
+],
+[
+1987637,
+437119,
+"Ke tiendas",
+86000,
+100,
+"RELOJ INTELIGENTE YT-10"
+],
+[
+1366313,
+12108,
+"Alanashop",
+239900,
+100,
+"Reloj Inteligente Smartwatch Llamadas"
+],
+[
+480893,
+12108,
+"Alanashop",
+239900,
+100,
+"Reloj Inteligente Smartwatch Llamadas"
+],
+[
+1679685,
+58424,
+"ImBox",
+63000,
+48,
+"Reloj inteligente HWZERO GT4 MINI"
+],
+[
+2141234,
+13508,
+"Znice Co",
+350900,
+100,
+"Reloj Inteligente Dtg1 Gps Militar"
+]
+]
+}
+]
