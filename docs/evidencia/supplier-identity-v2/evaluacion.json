@@ -1,0 +1,374 @@
+{
+  "results": {
+    "sg-v2": {
+      "b08": {
+        "n": 14,
+        "v1": 2,
+        "v": 12
+      },
+      "b08 sin la débil": {
+        "n": 13,
+        "v1": 2,
+        "v": 11
+      },
+      "pos_indep mención/ciudades": {
+        "n": 10,
+        "v1": 0,
+        "v": 6
+      },
+      "pos_indep nombre": {
+        "n": 22,
+        "v1": 0,
+        "v": 21
+      },
+      "neg_azar": {
+        "n": 60,
+        "v1": 0,
+        "v": 0
+      },
+      "dificil": {
+        "n": 20,
+        "v1": 0,
+        "v": 0
+      },
+      "new_links": {
+        "n": 86,
+        "UNSURE": 32,
+        "SAME": 54
+      },
+      "unlabeled": [],
+      "identities": 7529,
+      "accounts_in_multi": 369
+    },
+    "sg-v2 K=2": {
+      "b08": {
+        "n": 14,
+        "v1": 2,
+        "v": 12
+      },
+      "b08 sin la débil": {
+        "n": 13,
+        "v1": 2,
+        "v": 11
+      },
+      "pos_indep mención/ciudades": {
+        "n": 10,
+        "v1": 0,
+        "v": 9
+      },
+      "pos_indep nombre": {
+        "n": 22,
+        "v1": 0,
+        "v": 22
+      },
+      "neg_azar": {
+        "n": 60,
+        "v1": 0,
+        "v": 0
+      },
+      "dificil": {
+        "n": 20,
+        "v1": 0,
+        "v": 1
+      },
+      "new_links": {
+        "n": 103,
+        "UNSURE": 44,
+        "SAME": 59
+      },
+      "unlabeled": [],
+      "identities": 7514,
+      "accounts_in_multi": 392
+    },
+    "sg-v2 K=4": {
+      "b08": {
+        "n": 14,
+        "v1": 2,
+        "v": 12
+      },
+      "b08 sin la débil": {
+        "n": 13,
+        "v1": 2,
+        "v": 11
+      },
+      "pos_indep mención/ciudades": {
+        "n": 10,
+        "v1": 0,
+        "v": 6
+      },
+      "pos_indep nombre": {
+        "n": 22,
+        "v1": 0,
+        "v": 21
+      },
+      "neg_azar": {
+        "n": 60,
+        "v1": 0,
+        "v": 0
+      },
+      "dificil": {
+        "n": 20,
+        "v1": 0,
+        "v": 0
+      },
+      "new_links": {
+        "n": 78,
+        "UNSURE": 27,
+        "SAME": 51
+      },
+      "unlabeled": [],
+      "identities": 7535,
+      "accounts_in_multi": 358
+    },
+    "sg-v2 K=5": {
+      "b08": {
+        "n": 14,
+        "v1": 2,
+        "v": 12
+      },
+      "b08 sin la débil": {
+        "n": 13,
+        "v1": 2,
+        "v": 11
+      },
+      "pos_indep mención/ciudades": {
+        "n": 10,
+        "v1": 0,
+        "v": 5
+      },
+      "pos_indep nombre": {
+        "n": 22,
+        "v1": 0,
+        "v": 21
+      },
+      "neg_azar": {
+        "n": 60,
+        "v1": 0,
+        "v": 0
+      },
+      "dificil": {
+        "n": 20,
+        "v1": 0,
+        "v": 0
+      },
+      "new_links": {
+        "n": 74,
+        "UNSURE": 25,
+        "SAME": 49
+      },
+      "unlabeled": [],
+      "identities": 7538,
+      "accounts_in_multi": 352
+    },
+    "sg-v2 ventana 5 min": {
+      "b08": {
+        "n": 14,
+        "v1": 2,
+        "v": 12
+      },
+      "b08 sin la débil": {
+        "n": 13,
+        "v1": 2,
+        "v": 11
+      },
+      "pos_indep mención/ciudades": {
+        "n": 10,
+        "v1": 0,
+        "v": 6
+      },
+      "pos_indep nombre": {
+        "n": 22,
+        "v1": 0,
+        "v": 21
+      },
+      "neg_azar": {
+        "n": 60,
+        "v1": 0,
+        "v": 0
+      },
+      "dificil": {
+        "n": 20,
+        "v1": 0,
+        "v": 0
+      },
+      "new_links": {
+        "n": 81,
+        "UNSURE": 27,
+        "SAME": 54
+      },
+      "unlabeled": [],
+      "identities": 7533,
+      "accounts_in_multi": 363
+    },
+    "sg-v2 ventana 30 min": {
+      "b08": {
+        "n": 14,
+        "v1": 2,
+        "v": 12
+      },
+      "b08 sin la débil": {
+        "n": 13,
+        "v1": 2,
+        "v": 11
+      },
+      "pos_indep mención/ciudades": {
+        "n": 10,
+        "v1": 0,
+        "v": 7
+      },
+      "pos_indep nombre": {
+        "n": 22,
+        "v1": 0,
+        "v": 22
+      },
+      "neg_azar": {
+        "n": 60,
+        "v1": 0,
+        "v": 0
+      },
+      "dificil": {
+        "n": 20,
+        "v1": 0,
+        "v": 1
+      },
+      "new_links": {
+        "n": 94,
+        "UNSURE": 37,
+        "SAME": 56,
+        "sin etiqueta": 1
+      },
+      "unlabeled": [
+        [
+          302330,
+          303448
+        ]
+      ],
+      "identities": 7523,
+      "accounts_in_multi": 376
+    },
+    "solo co_upload": {
+      "b08": {
+        "n": 14,
+        "v1": 2,
+        "v": 10
+      },
+      "b08 sin la débil": {
+        "n": 13,
+        "v1": 2,
+        "v": 9
+      },
+      "pos_indep mención/ciudades": {
+        "n": 10,
+        "v1": 0,
+        "v": 5
+      },
+      "pos_indep nombre": {
+        "n": 22,
+        "v1": 0,
+        "v": 4
+      },
+      "neg_azar": {
+        "n": 60,
+        "v1": 0,
+        "v": 0
+      },
+      "dificil": {
+        "n": 20,
+        "v1": 0,
+        "v": 0
+      },
+      "new_links": {
+        "n": 61,
+        "UNSURE": 28,
+        "SAME": 33
+      },
+      "unlabeled": [],
+      "identities": 7552,
+      "accounts_in_multi": 327
+    },
+    "solo name_catalog": {
+      "b08": {
+        "n": 14,
+        "v1": 2,
+        "v": 4
+      },
+      "b08 sin la débil": {
+        "n": 13,
+        "v1": 2,
+        "v": 4
+      },
+      "pos_indep mención/ciudades": {
+        "n": 10,
+        "v1": 0,
+        "v": 1
+      },
+      "pos_indep nombre": {
+        "n": 22,
+        "v1": 0,
+        "v": 21
+      },
+      "neg_azar": {
+        "n": 60,
+        "v1": 0,
+        "v": 0
+      },
+      "dificil": {
+        "n": 20,
+        "v1": 0,
+        "v": 0
+      },
+      "new_links": {
+        "n": 27,
+        "SAME": 23,
+        "UNSURE": 4
+      },
+      "unlabeled": [],
+      "identities": 7574,
+      "accounts_in_multi": 295
+    }
+  },
+  "attribution": {
+    "UNSURE": {
+      "6→5": 36,
+      "total": 1014,
+      "to_1": 529,
+      "> 6→6": 20,
+      "2→1": 496,
+      "> 6→> 6": 84,
+      "> 6→4": 1,
+      "3→2": 165,
+      "5→4": 48,
+      "6→4": 7,
+      "> 6→5": 5,
+      "4→3": 89,
+      "4→2": 15,
+      "3→1": 26,
+      "5→3": 12,
+      "4→1": 7,
+      "6→3": 1,
+      "5→2": 2
+    },
+    "SAME": {
+      "4→2": 68,
+      "total": 3048,
+      "to_1": 1600,
+      "6→5": 106,
+      "5→4": 167,
+      "> 6→> 6": 185,
+      "> 6→6": 66,
+      "4→3": 259,
+      "3→2": 504,
+      "6→4": 21,
+      "2→1": 1456,
+      "6→3": 5,
+      "> 6→5": 13,
+      "5→2": 13,
+      "5→3": 36,
+      "> 6→4": 4,
+      "3→1": 108,
+      "4→1": 36,
+      "> 6→3": 1
+    }
+  },
+  "sg_v1_identities": 7600
+}
