@@ -13,15 +13,17 @@ What this module does, per PRODUCT cluster (pure functions + a thin DB layer):
    Spanish word (:class:`Lexicon`: the words of the catalogue that the LibreOffice ``es_CO`` dictionary knows, plus
    English cognates of Spanish words such as «collagen» or «vitality»), not a noise, audience, colour or unit word, not
    a generic English product word («spray», «snack», «hair»), not a word of use («cólicos», «acuario»), has no digits
-   (codes and measures) and has ≥ 3 letters. Candidates: every name unit, and every pair of adjacent units with at
-   least one name («rainbow light», «love bombed», «chao canas»). Two Spanish words are a description, never a name
+   (codes and measures) and has ≥ 4 letters. Candidates: every name unit, and every pair of adjacent units with at
+   least one name («rainbow light», «love bombed»). Two Spanish words are a description, never a name
    (the owner's rule, 28 sep: a word of use or function never counts as a brand).
-2. **Count** (:meth:`BrandEngine.assess`): the active sellable listings whose title contains the candidate, normalised,
+2. **Count** (:func:`assess`): the active sellable listings whose title contains the candidate, normalised,
    without accents and tolerant to hyphens and spaces (:func:`title_keys`: «G-SHOCK» = «g shock» = «gshock»),
    restricted to (a) **coherent** listings — bge-m3 title cosine ≥ ``tau`` to the cluster's representative: the same
    name on another product («Adidas Guo Chao» for «Chao Canas», «after shave» for «Mini-shave») does not count; the
-   photo is not required — and (b) listings that also carry the product's **use** (:func:`concept_search.use_words`:
-   a Stitch plush toy does not compete with a Stitch colic heat pack). ``brand_suppliers`` = distinct supplier
+   photo is not required —, (b) listings of the **same product type** (the type noun of the title, or the dominant one
+   of the matches: «reloj Hello Kitty» does not compete with «Hello Kitty inflable») and (c) listings that also carry
+   the product's **use** (:func:`concept_search.use_words`: a Stitch plush toy does not compete with a Stitch colic
+   heat pack). ``brand_suppliers`` = distinct supplier
    identities (``supplier_groups`` ``sg-v2``), the cluster's own included; the candidate with most identities wins.
 3. The API (``views/v2``) floors the level of the default list with it: ≥ ``floor_media`` identities → at least
    «media», ≥ ``floor_alta`` → «alta» (D-561, propuesta). Nothing of v1, ranking, ``sat-v1``, ``tipo-v1`` or
@@ -464,12 +466,12 @@ class BrandResult:
     suppliers: int  # identities (own included) of the coherent listings with the name and the product's use
     listings: int
     lexical_suppliers: int  # identities of every listing with the name (own included)
-    coherent_suppliers: int  # identities of the coherent listings, before the use guard
+    coherent_suppliers: int  # identities of the coherent listings, before the type and use guards
     use_words: list = field(default_factory=list)
     use_needed: list = field(default_factory=list)
     no_vector: int = 0  # matched listings of other identities without a title vector (not counted)
     rep_vector: bool = True
-    candidates: list = field(default_factory=list)  # [{phrase, suppliers, lexical, df}]
+    candidates: list = field(default_factory=list)  # [{phrase, suppliers, coherent, lexical}]
     examples: list = field(default_factory=list)  # [{product_id, identity, cos}]
     rows: np.ndarray = field(default_factory=lambda: np.zeros(0, dtype=np.int32))
     typed_suppliers: int = 0  # identities after the type guard (before the use guard)
@@ -501,7 +503,8 @@ def assess(titles: Sequence[str | None], own_rows: Sequence[int], cat: BrandCata
         lex_ids = {int(x) for x in cat.identities[rows]} if len(rows) else set()
         if len(lex_ids) > int(cfg["df_max"]):
             continue  # used by too many identities: a generic word or a mass brand, not the name of one product
-        others = rows[~np.isin(cat.identities[rows], np.fromiter(own_ids, dtype=np.int64, count=len(own_ids)))]             if len(rows) else rows
+        own_arr = np.fromiter(own_ids, dtype=np.int64, count=len(own_ids))
+        others = rows[~np.isin(cat.identities[rows], own_arr)] if len(rows) else rows
         coherent, no_vec, sims = [], 0, {}
         if len(others) and rep_vec is not None and cat.vec_row is not None:
             vr = cat.vec_row[others]
@@ -521,6 +524,7 @@ def assess(titles: Sequence[str | None], own_rows: Sequence[int], cat: BrandCata
             # a title without a type noun («G-SHOCK CUADRADO DEPORTIVO», «RAINBOW LIGHT»): the product type is the
             # dominant one among the matches (watches for G-Shock); a name spread over many types («capibara»: bags,
             # bottles, umbrellas) is a design, and only its untyped listings count
+            # one type per listing (the smallest stem of its type set: deterministic)
             tc = Counter(t for r in coherent for t in {min(cat.row_types(r, lex, cfg) - c.stems, default=None)} if t)
             n_typed = sum(tc.values())
             if n_typed:
