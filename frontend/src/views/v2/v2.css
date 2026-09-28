@@ -45,6 +45,33 @@
 }
 .v2-btn:disabled { opacity: .4; cursor: default; }
 .v2-btn:not(:disabled):hover { border-color: #34466b; }
+
+/* Multi-select "checkbox popover" (D-472 (b), MultiSelect in shared.jsx): built on <details>, no
+   outside-click JS. .summary looks like the toolbar's <select>s so it doesn't stand out. */
+.v2-msel { position: relative; font-size: 13px; }
+.v2-msel > summary {
+  list-style: none; cursor: pointer; background: var(--surface); color: var(--text);
+  border: 1px solid var(--border); border-radius: 9px; padding: 8px 11px; user-select: none;
+}
+.v2-msel > summary::-webkit-details-marker { display: none; }
+.v2-msel > summary::after { content: ' ▾'; color: var(--text-mute); }
+.v2-msel[open] > summary::after { content: ' ▴'; }
+.v2-msel-panel {
+  position: absolute; z-index: 20; top: calc(100% + 4px); left: 0; min-width: 220px; max-height: 320px;
+  overflow-y: auto; background: var(--surface-2); border: 1px solid var(--border); border-radius: 9px;
+  padding: 6px; box-shadow: 0 8px 24px rgba(0, 0, 0, .35);
+}
+.v2-msel-opt {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 6px 8px;
+  border-radius: 6px; cursor: pointer; white-space: nowrap;
+}
+.v2-msel-opt:hover { background: var(--surface); }
+.v2-msel-opt input { margin: 0; }
+.v2-msel-clear {
+  display: block; width: 100%; text-align: left; padding: 6px 8px; margin-bottom: 2px; border: 0;
+  border-bottom: 1px solid var(--border); background: transparent; color: var(--primary); font: inherit;
+  font-size: 12.5px; cursor: pointer;
+}
 .v2-link { background: none; border: 0; padding: 0; color: var(--primary); font: inherit; font-size: 13px; font-weight: 600; cursor: pointer; display: inline-flex; align-items: center; gap: 3px; }
 .v2-icon-btn { background: var(--surface-2); border: 1px solid var(--border); color: var(--text-dim); border-radius: 8px; padding: 5px 7px; cursor: pointer; display: inline-grid; place-items: center; }
 .v2-icon-btn:hover { color: var(--text); border-color: #34466b; }

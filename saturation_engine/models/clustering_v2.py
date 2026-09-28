@@ -33,6 +33,11 @@ class ClusterV2(models.Model):
     # otra rama y se fusiona después; la integridad la valida el clusterizador.
     concept_key = models.CharField(max_length=255, null=True, blank=True, db_index=True)
     dominio_uso = models.CharField(max_length=64, null=True, blank=True, db_index=True)
+    # Categoría de Dropi limpia (D-472 (b)): moda de `products.category_primary` entre los listados
+    # vendibles del clúster (`manage.py compute_category_rollup --build <version>`). Distinta de
+    # `dominio_uso` (taxonomía LLM de concept-v2, cobertura ≈ 5 % en cv2.8, H-515): esta viene de las
+    # categorías que el propio proveedor marcó en Dropi, cobertura ≈ 98.5 % de los listados activos.
+    category_primary = models.CharField(max_length=100, null=True, blank=True)
     canonical_title = models.TextField(null=True, blank=True)
     representative_product = models.ForeignKey(
         Product, null=True, blank=True, on_delete=models.SET_NULL, related_name="+"
@@ -66,6 +71,9 @@ class ClusterV2(models.Model):
         indexes = [
             models.Index(fields=["level", "n_suppliers"], name="clv2_level_nsup_idx"),
             models.Index(fields=["level", "build_version"], name="clv2_level_build_idx"),
+            # D-472 (b): added via AddIndexConcurrently (migration 0026), not a plain db_index=True —
+            # clusters_v2 has concurrent writes from the running refresco.
+            models.Index(fields=["category_primary"], name="clv2_category_primary_idx"),
         ]
 
     def __str__(self) -> str:  # pragma: no cover - trivial

@@ -1,0 +1,23 @@
+-- 8.0 s
+product_id | title | category_primary | n_cats
+1929651 | GAF-PLUS ꜹANCE 300mL | Natural Home | 1
+1691562 | Control IPEGA 9078 Bluetooth Soporte | Jugueteria | 1
+1890567 | Kit Cepillo Limpiador 8 En 1 Para Equipo | Aseo | 3
+849993 | ACUTRAX BOXER | Vehículos | 2
+680414 | JOGGER DAMA COLOR CREMA | Ropa Deportiva | 2
+96756 | 3*1 diamantada 45cm | Moda | 1
+2008910 | REMOVEDOR DE PELOS/Furzapper PACK X 5UD. | Mascotas | 1
+2121603 | Papayenz 100 Softgel | Salud | 1
+644937 | GPS MINI GF-09 | Tecnologia | 2
+1908008 | Cinturon Moldeador Kebeier | Otro | 2
+722237 | Reloj G-force At9811 Automatico Deportiv | Moda | 1
+1949771 | CREMA CASTAÑO DE INDIAS 120GR | Bienestar | 3
+2269395 | PROTECTOR-SOFA+COLCHON 1.40 | Hogar | 1
+2093902 | Estufa Portátil BDZ-155-A Gas Butano | Hogar | 1
+2146733 | ASPIRADORA ELIMINA ACAROS | Hogar | 1
+2216380 | VA Parrilla sokany 223 | Hogar | 4
+2109346 | Combo teclado y mouse inalámbrico/Blueth | Tecnologia | 1
+831792 | TRITURADORA MANUAL COCINA | Cocina | 1
+2267592 | GORRA PLANA NY NUBES AZUL BEBE | Moda | 1
+1725225 | Vela Flor Musical Para Cumpleaños | Bienestar | 5
+-- 20 filas

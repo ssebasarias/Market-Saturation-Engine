@@ -19,8 +19,8 @@ import {
   POSITION_OPTIONS, SEEN_OPTIONS, SupplierChips,
 } from './SaturationExplorer.jsx'
 import {
-  BASES, BASIS_LABEL, CandidateBadge, DemoBanner, GATE_LABEL, Img, PBar, Pager, STATUSES, STATUS_LABEL, StatusBadge, TIERS,
-  TIER_LABEL, TierBadge,
+  BASES, BASIS_LABEL, CandidateBadge, DemoBanner, GATE_LABEL, Img, MultiSelect, PBar, Pager, STATUSES, STATUS_LABEL,
+  StatusBadge, TIERS, TIER_LABEL, TierBadge,
   dominioLabel, fmtN, marginPct, num, plural, priceRange, showStatus, useDebounced,
 } from './shared.jsx'
 
@@ -75,7 +75,9 @@ function WinnerCard({ w, onOpen }) {
           <span className="chip margin" title="Sale del precio sugerido del proveedor: no verificado, suele estar inflado (D-472)">{marginPct(w.margin_est)} margen s/ proveedor</span>
         </div>
         <div className="v2-card-foot">
-          <span>{dominioLabel(w.dominio_uso) || 'sin categoría'}</span>
+          {/* D-472 (b): la categoría de Dropi (category_primary, ≈ 98.5 % de cobertura) manda sobre
+              dominio_uso (taxonomía LLM de concept-v2, cobertura ≈ 5 %, H-515). */}
+          <span>{w.category_primary || dominioLabel(w.dominio_uso) || 'sin categoría'}</span>
           {(w.concept_name || w.concept_key) && <span title={w.concept_key}>· {w.concept_name || w.concept_key}</span>}
           <span className="v2-muted">· {plural(w.n_listings, 'listado', 'listados')}</span>
         </div>
@@ -91,6 +93,10 @@ export default function WinnersV2() {
   const [basis, setBasis] = useState('') // D-149 (1): verified by the judge or by the scorer
   const [tier, setTier] = useState('')
   const [dominio, setDominio] = useState('')
+  // D-472 (b): categoría de Dropi limpia del clúster (cluster.category_primary), varios valores a
+  // la vez ("elegir varias"). Solo se usa en el explorador; la lista del tester sigue con `dominio`.
+  const [categoria, setCategoria] = useState([])
+  const categoriaParam = categoria.join(',')
   const [ordering, setOrdering] = useState('score')
   const [candidate, setCandidate] = useState(true) // default: winners = candidates only (H-151)
   const [deliverable, setDeliverable] = useState(false) // ranking-v2 value gate (D-230)
@@ -121,8 +127,8 @@ export default function WinnersV2() {
   const explorer = maxSup !== ''
 
   useEffect(() => { fetchOverviewV2().then(setOv).catch(() => setOv(null)) }, [])
-  useEffect(() => { setPage(1) }, [dq, status, basis, tier, dominio, ordering, candidate, deliverable, maxSup, xOrdering,
-    onlyValue, minP, minMargin, minMarginPct, maxPosition, dMinPrice, dMaxPrice, seen, scopeAll])
+  useEffect(() => { setPage(1) }, [dq, status, basis, tier, dominio, categoriaParam, ordering, candidate, deliverable,
+    maxSup, xOrdering, onlyValue, minP, minMargin, minMarginPct, maxPosition, dMinPrice, dMaxPrice, seen, scopeAll])
   useEffect(() => {
     // Cancel the previous request: a slower answer (or the 404 of page N with new filters, before the
     // page resets to 1) must not overwrite the newer one (H-195).
@@ -130,7 +136,8 @@ export default function WinnersV2() {
     setLoading(true)
     const params = explorer
       ? {
-          max_suppliers: maxSup, q: dq, dominio, ordering: xOrdering, deliverable: onlyValue ? 1 : undefined,
+          max_suppliers: maxSup, q: dq, categoria: categoriaParam, ordering: xOrdering,
+          deliverable: onlyValue ? 1 : undefined,
           min_p: minP, min_margin: minMargin, min_margin_pct: minMarginPct, max_position: maxPosition,
           min_price: dMinPrice === '' ? undefined : Number(dMinPrice), max_price: dMaxPrice === '' ? undefined : Number(dMaxPrice),
           suppliers: seen, scope: scopeAll ? 'all' : undefined, page,
@@ -144,8 +151,8 @@ export default function WinnersV2() {
       .catch((e) => { if (!ctrl.signal.aborted && e?.name !== 'AbortError') setErr(String(e)) })
       .finally(() => { if (!ctrl.signal.aborted) setLoading(false) })
     return () => ctrl.abort()
-  }, [dq, status, basis, tier, dominio, ordering, candidate, deliverable, page, explorer, maxSup, xOrdering, onlyValue,
-    minP, minMargin, minMarginPct, maxPosition, dMinPrice, dMaxPrice, seen, scopeAll])
+  }, [dq, status, basis, tier, dominio, categoriaParam, ordering, candidate, deliverable, page, explorer, maxSup,
+    xOrdering, onlyValue, minP, minMargin, minMarginPct, maxPosition, dMinPrice, dMaxPrice, seen, scopeAll])
 
   // Chip counts (meta.explorer_counts) with the explorer's value filters, in both modes: one small request
   useEffect(() => {
@@ -153,12 +160,12 @@ export default function WinnersV2() {
     fetchWinnersV2({
       max_suppliers: maxSup || 1, page_size: 1, min_margin: minMargin, min_margin_pct: minMarginPct, max_position: maxPosition,
       min_price: dMinPrice === '' ? undefined : Number(dMinPrice), max_price: dMaxPrice === '' ? undefined : Number(dMaxPrice),
-      dominio: explorer ? dominio : undefined,
+      categoria: explorer ? categoriaParam : undefined,
     }, { signal: ctrl.signal })
       .then((d) => { if (!ctrl.signal.aborted) setCounts(d.explorer_counts || null) })
       .catch(() => {})
     return () => ctrl.abort()
-  }, [maxSup, explorer, minMargin, minMarginPct, maxPosition, dMinPrice, dMaxPrice, dominio])
+  }, [maxSup, explorer, minMargin, minMarginPct, maxPosition, dMinPrice, dMaxPrice, categoriaParam])
 
   const byStatus = (candidate ? ov?.winners?.candidates_by_status : ov?.winners?.by_status) || {}
   const noun = explorer ? ['producto', 'productos'] : candidate ? ['ganador', 'ganadores'] : ['clúster', 'clústeres']
@@ -188,12 +195,16 @@ export default function WinnersV2() {
           <label className="v2-search"><Search size={15} />
             <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Buscar producto…" />
           </label>
-          <select value={dominio} onChange={(e) => setDominio(e.target.value)} aria-label="Categoría">
-            <option value="">Todas las categorías</option>
-            {(ov?.dominios || []).map((d) => (
-              <option key={d.dominio_uso} value={d.dominio_uso}>{dominioLabel(d.dominio_uso)}</option>
-            ))}
-          </select>
+          <MultiSelect
+            ariaLabel="Categoría"
+            placeholder="Todas las categorías"
+            emptyLabel="Este build todavía no tiene categorías calculadas"
+            value={categoria}
+            onChange={setCategoria}
+            options={(ov?.categorias || []).map((c) => ({
+              value: c.category_primary, label: c.category_primary, count: c.n_winners,
+            }))}
+          />
           <select value={minP} onChange={(e) => setMinP(e.target.value)} aria-label="Seguridad mínima"
             title={`Probabilidad mínima de que lo vendan como máximo ${maxSup} proveedores`}>
             {MIN_P_OPTIONS.map(([v, l]) => <option key={v} value={v}>{l}</option>)}

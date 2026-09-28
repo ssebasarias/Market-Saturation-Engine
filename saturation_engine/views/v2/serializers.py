@@ -115,6 +115,9 @@ class ClusterSummarySerializer(serializers.Serializer):
     price_median = serializers.FloatField(allow_null=True)
     price_max = serializers.FloatField(allow_null=True)
     dominio_uso = serializers.CharField(allow_null=True)
+    # Categoría de Dropi limpia del clúster (D-472 (b)): moda de category_primary entre sus listados
+    # vendibles. Distinta de dominio_uso (taxonomía LLM de concept-v2, baja cobertura, H-515).
+    category_primary = serializers.CharField(allow_null=True)
     concept_key = serializers.CharField(allow_null=True)
     concept_name = serializers.CharField(allow_null=True)
     supplier_names = serializers.ListField(child=serializers.CharField())
@@ -152,6 +155,8 @@ class WinnerCardSerializer(serializers.Serializer):
     ranking_version = serializers.CharField(allow_null=True)
     gate_failed = serializers.ListField(child=serializers.CharField())  # rules of the value gate that excluded it
     dominio_uso = serializers.CharField(allow_null=True)
+    # Categoría de Dropi limpia del clúster (D-472 (b)); ver ClusterSummarySerializer.category_primary.
+    category_primary = serializers.CharField(allow_null=True)
     concept_key = serializers.CharField(allow_null=True)
     concept_name = serializers.CharField(allow_null=True)
     n_listings = serializers.IntegerField()

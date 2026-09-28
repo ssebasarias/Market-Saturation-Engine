@@ -1,0 +1,21 @@
+-- 2.2 s
+total_active | processed | with_category
+223963 | 223840 | 218862
+-- 1 filas
+category_primary | n
+Moda | 24684
+Tecnologia | 23894
+Hogar | 22905
+Belleza | 22315
+Cocina | 12829
+Bienestar | 12786
+Otro | 11492
+Jugueteria | 10286
+Salud | 10228
+Vehículos | 9280
+Bisutería | 8756
+Herramientas | 8723
+Ropa Deportiva | 7165
+Deportes | 6672
+Sex Shop | 4632
+-- 15 filas
