@@ -74,8 +74,29 @@ def average_linkage(
     tighten_step: float = 0.01,
     allow_merge: Callable[[list, list], bool] | None = None,
     record_merges: bool = True,
+    tighten_keeps_init: bool = False,
+    denominator: str = "all",
+    obs_i: Sequence[int] | None = None,
+    obs_j: Sequence[int] | None = None,
+    min_coverage: float = 0.0,
 ) -> LinkageResult:
-    """Average-linkage clustering of ``n`` nodes over weighted edges (missing = 0)."""
+    """Average-linkage clustering of ``n`` nodes over weighted edges (missing = 0).
+
+    ``tighten_keeps_init`` (D-526, must-link groups): the re-clustering of an oversized cluster starts from the
+    ``init_labels`` groups instead of singletons, so a must-link group is never split by the size cap. Off by
+    default: the families step passes concept groups as ``init_labels`` and keeps splitting them as before.
+
+    ``denominator`` (D-527): ``"all"`` (default, UPGMA) divides the summed weights by ``|A|·|B|``, so a pair the
+    retrieval never produced counts as a 0. ``"observed"`` divides by the number of *observed* pairs between the two
+    clusters — the edges plus ``obs_i/obs_j`` (pairs decided REJECT / GRAY: weight 0) — so only a pair nobody looked at
+    is left out of the average; ``min_coverage`` then asks that the observed pairs cover at least that share of
+    ``|A|·|B|``. Observed pairs whose ends can never share a cluster (different connected components of the edges and
+    the ``init_labels`` groups) are dropped first: they can never enter a link.
+    """
+    if denominator not in ("all", "observed"):
+        raise ValueError(f"denominator must be 'all' or 'observed', got {denominator!r}")
+    observed = denominator == "observed"
+    init_arr = None if init_labels is None else np.asarray(init_labels, dtype=np.int64)
     ei, ej, w = _dedupe(ei, ej, w, n)
     vi = np.asarray(veto_i if veto_i is not None else [], dtype=np.int64)
     vj = np.asarray(veto_j if veto_j is not None else [], dtype=np.int64)
@@ -91,6 +112,8 @@ def average_linkage(
     size = [len(m) for m in members]
     nbr: list[dict[int, float] | None] = [dict() for _ in range(n_clusters)]
     veto: list[dict[int, int] | None] = [dict() for _ in range(n_clusters)]
+    # observed pairs between clusters (edges + observed non-edges), only with denominator="observed"
+    cnt: list[dict[int, int] | None] | None = [dict() for _ in range(n_clusters)] if observed else None
 
     ci, cj = lab[ei], lab[ej]
     for a, b, x in zip(ci.tolist(), cj.tolist(), w.tolist()):
@@ -98,6 +121,15 @@ def average_linkage(
             continue
         nbr[a][b] = nbr[a].get(b, 0.0) + x
         nbr[b][a] = nbr[b].get(a, 0.0) + x
+    if observed:
+        oi, oj = observed_pairs_in_reach(n, ei, ej, obs_i, obs_j, lab)
+        for a, b in zip(np.r_[ci, lab[oi]].tolist(), np.r_[cj, lab[oj]].tolist()):
+            if a == b:
+                continue
+            cnt[a][b] = cnt[a].get(b, 0) + 1
+            cnt[b][a] = cnt[b].get(a, 0) + 1
+    else:
+        oi = oj = np.zeros(0, dtype=np.int64)
     if len(vi):
         for a, b in zip(lab[vi].tolist(), lab[vj].tolist()):
             if a == b:
@@ -105,12 +137,21 @@ def average_linkage(
             veto[a][b] = veto[a].get(b, 0) + 1
             veto[b][a] = veto[b].get(a, 0) + 1
 
+    def link_of(a: int, b: int, s: float) -> float:
+        full = size[a] * size[b]
+        if not observed:
+            return s / full
+        c = cnt[a].get(b, 0)
+        if c <= 0 or c < min_coverage * full - EPS:
+            return -1.0
+        return s / c
+
     ver = [0] * n_clusters
     heap: list = []
     for a in range(n_clusters):
         for b, s in nbr[a].items():
             if a < b:
-                link = s / (size[a] * size[b])
+                link = link_of(a, b, s)
                 if link >= cut - EPS:
                     heap.append((-link, a, b, 0, 0))
     heapq.heapify(heap)
@@ -140,6 +181,16 @@ def average_linkage(
             dx[a] = dx.get(a, 0.0) + s
             del dx[b]
         nbr[a].pop(b, None)
+        if observed:
+            for x, c in cnt[b].items():
+                if x == a:
+                    continue
+                cnt[a][x] = cnt[a].get(x, 0) + c
+                dx = cnt[x]
+                dx[a] = dx.get(a, 0) + c
+                del dx[b]
+            cnt[a].pop(b, None)
+            cnt[b] = None
         for x, c in veto[b].items():
             if x == a:
                 continue
@@ -154,7 +205,7 @@ def average_linkage(
         ver[a] += 1
         ver[b] += 1
         for x, s in nbr[a].items():
-            link = s / (size[a] * size[x])
+            link = link_of(a, x, s)
             if link >= cut - EPS:
                 lo, hi = (a, x) if a < x else (x, a)
                 heapq.heappush(heap, (-link, lo, hi, ver[lo], ver[hi]))
@@ -166,17 +217,62 @@ def average_linkage(
     res.labels = _relabel(out) if n else out
 
     if max_size is not None and n:
-        res = _tighten(res, n, ei, ej, w, vi, vj, cut, max_size, tighten_step, allow_merge, record_merges)
+        res = _tighten(res, n, ei, ej, w, vi, vj, cut, max_size, tighten_step, allow_merge, record_merges,
+                       init=init_arr if tighten_keeps_init else None,
+                       denominator=denominator, oi=oi, oj=oj, min_coverage=min_coverage)
     return res
 
 
-def _tighten(res, n, ei, ej, w, vi, vj, cut, max_size, step, allow_merge, record_merges) -> LinkageResult:
-    """Re-cluster every cluster above ``max_size`` with a stricter cut until all fit."""
+def observed_pairs_in_reach(n: int, ei, ej, obs_i, obs_j, init_labels=None) -> tuple[np.ndarray, np.ndarray]:
+    """The observed non-edge pairs that can ever sit between two clusters that share an edge (D-527).
+
+    A link is only evaluated between clusters joined by an edge, and clusters only grow along edges (and the
+    ``init_labels`` groups), so a pair whose ends lie in two different connected components of that graph never
+    enters a denominator. Dropping them keeps the ``"observed"`` linkage from holding millions of REJECT pairs in
+    memory. Pairs that are also edges, self-pairs and duplicates are dropped too.
+    """
+    oi = np.asarray(obs_i if obs_i is not None else [], dtype=np.int64)
+    oj = np.asarray(obs_j if obs_j is not None else [], dtype=np.int64)
+    ei = np.asarray(ei, dtype=np.int64)
+    ej = np.asarray(ej, dtype=np.int64)
+    keep = (oi != oj) & (oi >= 0) & (oj >= 0)
+    oi, oj = oi[keep], oj[keep]
+    if len(oi) == 0 or n == 0:
+        return oi, oj
+    from scipy.sparse import coo_matrix
+    from scipy.sparse.csgraph import connected_components
+
+    gi, gj = [ei], [ej]
+    if init_labels is not None:  # every node tied to the first node of its group
+        _, first_idx, inv = np.unique(np.asarray(init_labels, dtype=np.int64), return_index=True, return_inverse=True)
+        gi.append(np.arange(n, dtype=np.int64))
+        gj.append(first_idx[inv].astype(np.int64))
+    gi, gj = np.concatenate(gi), np.concatenate(gj)
+    g = coo_matrix((np.ones(len(gi)), (gi, gj)), shape=(n, n))
+    _, comp = connected_components(g, directed=False)
+    reach = comp[oi] == comp[oj]
+    oi, oj = oi[reach], oj[reach]
+    lo, hi = np.minimum(oi, oj), np.maximum(oi, oj)
+    key = lo * np.int64(n) + hi
+    ekey = np.minimum(ei, ej) * np.int64(n) + np.maximum(ei, ej)
+    key, first_idx = np.unique(key, return_index=True)
+    lo, hi = lo[first_idx], hi[first_idx]
+    new = ~np.isin(key, ekey)
+    return lo[new], hi[new]
+
+
+def _tighten(res, n, ei, ej, w, vi, vj, cut, max_size, step, allow_merge, record_merges,
+             init: np.ndarray | None = None, denominator: str = "all", oi=None, oj=None,
+             min_coverage: float = 0.0) -> LinkageResult:
+    """Re-cluster every cluster above ``max_size`` with a stricter cut until all fit (from the ``init`` groups when
+    given: a must-link group is at most ``max_size`` by construction, so the loop still ends)."""
     labels = res.labels.copy()
     counts = np.bincount(labels)
     big = np.flatnonzero(counts > max_size)
     if len(big) == 0:
         return res
+    oi = np.zeros(0, dtype=np.int64) if oi is None else oi
+    oj = np.zeros(0, dtype=np.int64) if oj is None else oj
     next_label = int(labels.max()) + 1
     for c in big.tolist():
         nodes = np.flatnonzero(labels == c)
@@ -184,15 +280,19 @@ def _tighten(res, n, ei, ej, w, vi, vj, cut, max_size, step, allow_merge, record
         local[nodes] = np.arange(len(nodes))
         m = (local[ei] >= 0) & (local[ej] >= 0)
         mv = (local[vi] >= 0) & (local[vj] >= 0) if len(vi) else np.zeros(0, bool)
+        mo = (local[oi] >= 0) & (local[oj] >= 0) if len(oi) else np.zeros(0, bool)
         new_cut = cut + step
         while True:
             sub = average_linkage(
                 len(nodes), local[ei[m]], local[ej[m]], w[m], new_cut,
                 veto_i=local[vi[mv]] if len(vi) else None, veto_j=local[vj[mv]] if len(vj) else None,
+                init_labels=None if init is None else init[nodes],
                 allow_merge=None if allow_merge is None else (
                     lambda A, B, _nodes=nodes: allow_merge([int(_nodes[i]) for i in A], [int(_nodes[i]) for i in B])
                 ),
                 record_merges=False,
+                denominator=denominator, obs_i=local[oi[mo]] if len(oi) else None,
+                obs_j=local[oj[mo]] if len(oj) else None, min_coverage=min_coverage,
             )
             if np.bincount(sub.labels).max() <= max_size or new_cut > 1.0 + EPS:
                 break
@@ -219,6 +319,91 @@ def component_sizes(n: int, ei, ej) -> np.ndarray:
     g = coo_matrix((np.ones(len(ei)), (ei, ej)), shape=(n, n))
     _, comp = connected_components(g, directed=False)
     return np.bincount(comp)
+
+
+# =============================================================================
+# Must-links (D-526): trusted SAME/VARIANT labels and judge SAME verdicts
+# =============================================================================
+def merge_must_links(
+    labels: np.ndarray,
+    ei: np.ndarray,
+    ej: np.ndarray,
+    w: np.ndarray | None = None,
+    *,
+    veto_i: np.ndarray | None = None,
+    veto_j: np.ndarray | None = None,
+    max_size: int | None = None,
+) -> tuple[np.ndarray, dict]:
+    """Put the two ends of every must-link pair in one cluster, unless a veto or the size cap forbids it (D-526).
+
+    ``ei/ej`` are pairs a trusted label (HUMAN or CLAUDE SAME/VARIANT) or a judge SAME verdict decided. The average
+    linkage counts a missing edge as 0, so such a pair can end in two clusters (in ``cv2.8`` 211 of the 407 pairs
+    labelled SAME and 87 of the 181 judged SAME, H-545). Here the two clusters holding its ends become one — unless a
+    vetoed pair (DIFFERENT label, confident judge DIFFERENT) would end inside or the merged cluster would exceed
+    ``max_size``. Pairs go by weight (a label, 0.95, before the judge, 0.90), then by node ids; clusters are
+    union-found and their veto counts summed, so a later must-link never brings a vetoed pair together.
+
+    With ``labels = arange(n)`` it builds the must-link groups an average linkage can start from (``init_labels``).
+    Returns the new labels (contiguous, by first node; the input labels untouched when nothing merges) and the counts
+    ``{"pairs", "merged", "already_together", "veto_blocked", "size_blocked"}``.
+    """
+    labels = np.asarray(labels, dtype=np.int64)
+    ei = np.asarray(ei, dtype=np.int64)
+    ej = np.asarray(ej, dtype=np.int64)
+    info = {"pairs": int(len(ei)), "merged": 0, "already_together": 0, "veto_blocked": 0, "size_blocked": 0}
+    if len(ei) == 0 or len(labels) == 0:
+        return labels.copy(), info
+    w = np.ones(len(ei)) if w is None else np.nan_to_num(np.asarray(w, dtype=np.float64), nan=0.0)
+    k = int(labels.max()) + 1
+    parent = np.arange(k, dtype=np.int64)
+    size = np.bincount(labels, minlength=k).astype(np.int64)
+    veto: dict[int, dict[int, int]] = {}
+    if veto_i is not None and len(veto_i):
+        for a, b in zip(labels[np.asarray(veto_i, dtype=np.int64)].tolist(),
+                        labels[np.asarray(veto_j, dtype=np.int64)].tolist()):
+            if a != b:
+                veto.setdefault(a, {})[b] = veto.setdefault(a, {}).get(b, 0) + 1
+                veto.setdefault(b, {})[a] = veto.setdefault(b, {}).get(a, 0) + 1
+
+    def find(x: int) -> int:
+        root = x
+        while parent[root] != root:
+            root = int(parent[root])
+        while parent[x] != root:
+            parent[x], x = root, int(parent[x])
+        return root
+
+    order = np.lexsort((np.maximum(ei, ej), np.minimum(ei, ej), -w))
+    for a, b in zip(ei[order].tolist(), ej[order].tolist()):
+        ra, rb = find(int(labels[a])), find(int(labels[b]))
+        if ra == rb:
+            info["already_together"] += 1
+            continue
+        if veto.get(ra, {}).get(rb):
+            info["veto_blocked"] += 1
+            continue
+        if max_size is not None and size[ra] + size[rb] > max_size:
+            info["size_blocked"] += 1
+            continue
+        if size[ra] < size[rb] or (size[ra] == size[rb] and ra > rb):
+            ra, rb = rb, ra  # ra survives
+        parent[rb] = ra
+        size[ra] += size[rb]
+        vb = veto.pop(rb, {})
+        va = veto.setdefault(ra, {}) if vb else veto.get(ra, {})
+        for x, c in vb.items():
+            if x == ra:
+                continue
+            va[x] = va.get(x, 0) + c
+            dx = veto[x]
+            dx[ra] = dx.get(ra, 0) + c
+            dx.pop(rb, None)
+        va.pop(rb, None)
+        info["merged"] += 1
+    if not info["merged"]:
+        return labels.copy(), info
+    roots = np.array([find(c) for c in range(k)], dtype=np.int64)
+    return _relabel(roots[labels]), info
 
 
 # =============================================================================
