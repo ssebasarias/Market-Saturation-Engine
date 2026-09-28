@@ -183,3 +183,23 @@ Resumen (título · k · P(S ≤ m) · ganancia COP):
 
 `py -m pytest -q -p no:warnings` en el worktree (commit `471474c`, BD de pruebas propia), 23:26 → 23:28:
 **1201 passed** en 80.48 s.
+
+## 8. Prueba de fusión con `desarrollo` (23:31)
+
+`git merge-tree --write-tree desarrollo feat/saturacion-n` (con `desarrollo@6288036`, que ya trae `ranking-v3`, D-393/D-395,
+y `sg-v2`): **sin conflictos**; ninguna otra rama numeró una 0025. En un worktree temporal del árbol fusionado (borrado
+después): `tests/test_winners_v2_explorer.py tests/test_api_v2.py tests/test_winners_v2_ranking.py tests/test_winners_v2_db.py`
+→ **131 passed**, y una prueba ad hoc (no versionada) de `score_winners_v2 --ranking ranking-v3 --explorer` seguida de
+`--explorer-only` → 1 passed: la compuerta del explorador sale `computed:ranking-v3` y el listado de 3,000 COP con 27,000
+de ganancia deja de fallar `precio_bajo` (la versión se lee del build, no está fijada).
+
+## 9. Qué falta para usarlo en `cv2.8`
+
+1. Fusionar `feat/saturacion-n` en `desarrollo` (orquestador) y aplicar `migrate saturation_engine 0025` donde falte
+   (en `mse_dev` ya está aplicada desde las 22:47).
+2. Puntuar `cv2.8` con `score_winners_v2 … --ranking ranking-v3 --explorer` (exacto, sin truncado); luego
+   `scripts/explorer_report.py --build cv2.8` para las cifras por m y la muestra.
+3. Revisar con el dueño/tester la vista «hasta 3» y «hasta 4» (los k = 2 entran ahí) y si π nuevo o `sg-v2` cambian H-440.
+4. Opcional: `cv2.7` ya tiene las columnas escritas (D-426); con `ranking-v3` adoptado, repetir
+   `--explorer-only --explorer-gate ranking-v3` si se quiere la compuerta nueva en los no candidatos de `cv2.7`.
+
