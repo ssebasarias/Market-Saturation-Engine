@@ -34,7 +34,9 @@ leaves the ranking-v2 columns NULL (a rescore invalidates them); ``ranking-v2`` 
 ``winner_score_v2``, ``rank_v2``, ``ranking_version`` and ``ranking_breakdown`` (value gate + value-aware order over the
 candidates). ``--ranking-only`` does not rescore: it reads the persisted ``WinnerV2`` rows of the build
 (``is_candidate``, ``p_low_saturation``) and writes **only** those five columns: the way to rank a published build
-without changing its v1 ``rank``, ``winner_score``, ``is_candidate`` or ``verification_status``.
+without changing its v1 ``rank``, ``winner_score``, ``is_candidate`` or ``verification_status``. ``ranking-v3`` only
+(D-468): inside the same ``winner_score_v2``, ties break first by the cluster's private-inventory demand (rotation,
+then distinct dropshippers holding it) before ``p_low``; one extra read-only query per build (not per cluster).
 """
 
 from __future__ import annotations
@@ -256,7 +258,10 @@ class Command(BaseCommand):
             self.stdout.write(self.style.WARNING(
                 f"  WARNING {unclassified:,} sellable listings of the candidates have no hygiene_version: their "
                 f"listing_kind was never classified (run normalize_products --only-missing)"))
-        return rk.rank_build(inputs, feats, cfg)
+        # ranking-v3 only (D-468): demand tie_break, one extra query for the whole build (not per cluster); every
+        # other ranking ignores it (rk.rank_build only reads demand when cfg["version"] == RANKING_V3).
+        demand = rk.load_demand_features(build, cand_ids) if cfg["version"] == rk.RANKING_V3 else None
+        return rk.rank_build(inputs, feats, cfg, demand=demand)
 
     @staticmethod
     def _ranking_summary(rows: list, cfg: dict) -> dict:

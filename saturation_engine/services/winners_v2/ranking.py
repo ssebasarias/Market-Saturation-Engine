@@ -35,6 +35,15 @@ columns).
 turned off (a low supplier price alone no longer excludes a candidate; reason ``precio_bajo`` never fires) and a new
 gate ``margin_abs_min_cop`` (20,000 COP): the raw median absolute margin (suggested − sale), when known, must reach
 it, or reason ``margen_absoluto_bajo`` fires; an unknown margin still gives ``margen_desconocido`` as before.
+
+``ranking-v3`` only (D-468, H-500…H-504; ``docs/winners-v2.md`` §12.9): inside the same ``winner_score_v2``, ties
+break first by the cluster's private-inventory demand hint (H-414; ``load_demand_features``, one query per build,
+reusing ``tester_export.summarize_private_inventory``) — rotation (Σ max(last_quantity_separed − stock, 0))
+descending, then distinct dropshippers with the product in a private inventory descending — before the existing
+chain (continuous ``p_low`` = P(S ≤ 2) descending, oldest ``product_id``, ``cluster_id``). ``ranking-v1``,
+``ranking-v2`` and ``ranking-v2m`` are untouched: their tie order stays exactly ``p_low`` desc, oldest
+``product_id``, ``cluster_id`` (regression, ``test_rank_build_ranks_only_deliverable_candidates_with_tie_breaks``).
+Neither the gate nor bands nor deliverables change; only the order among ties.
 """
 
 from __future__ import annotations
@@ -430,15 +439,22 @@ class RankRow:
     breakdown: dict
 
 
-def rank_build(inputs: Iterable[RankInput], features: Mapping[int, ValueFeatures], cfg: Mapping) -> list[RankRow]:
+def rank_build(inputs: Iterable[RankInput], features: Mapping[int, ValueFeatures], cfg: Mapping,
+              demand: Mapping[int, "te.PrivateInventory"] | None = None) -> list[RankRow]:  # noqa: F821 (te: tester_export)
     """Gate + order for every input row.
 
     Non-candidates: ``is_deliverable = False`` and no score. Candidates: gate, ``winner_score_v2`` for all of them
     (so an excluded candidate can still be inspected) and ``rank_v2`` = 1…M over the deliverable ones by
-    (−score, −p_low, oldest product_id, cluster_id).
+    (−score, −p_low, oldest product_id, cluster_id) — except ``ranking-v3`` (D-468, H-500…H-504), which breaks ties
+    by (−score, −demand_rotation, −demand_users, −p_low, oldest product_id, cluster_id) instead: ``demand`` (per
+    cluster, ``load_demand_features`` / ``tester_export.PrivateInventory``) is only read when
+    ``cfg["version"] == RANKING_V3``. Every other version ignores ``demand`` even if it is passed, so their order
+    stays byte-for-byte what it was before D-468 (regression,
+    ``test_rank_build_ranks_only_deliverable_candidates_with_tie_breaks``).
     """
+    use_demand = cfg["version"] == RANKING_V3
     rows: list[RankRow] = []
-    ranked: list[tuple[float, float, int, int, RankRow]] = []
+    ranked: list[tuple] = []
     for inp in inputs:
         if not inp.is_candidate:
             rows.append(RankRow(inp.cluster_id, False, None, None,
@@ -459,14 +475,27 @@ def rank_build(inputs: Iterable[RankInput], features: Mapping[int, ValueFeatures
         })
         rows.append(row)
         if not failed:
-            ranked.append((-score, -(inp.p_low or 0.0), f.min_product_id or 0, inp.cluster_id, row))
-    ranked.sort(key=lambda t: t[:4])
+            rotation, n_users = 0.0, 0
+            if use_demand:
+                inv = (demand or {}).get(inp.cluster_id)
+                if inv is not None:
+                    rotation, n_users = float(inv.rotation), int(inv.n_users)
+            ranked.append((-score, -rotation, -n_users, -(inp.p_low or 0.0), f.min_product_id or 0,
+                          inp.cluster_id, row))
+    ranked.sort(key=lambda t: t[:6])
     prev_score = None
-    for i, (_neg, neg_p, pid, _cid, row) in enumerate(ranked, 1):
+    for i, (_neg, neg_rot, neg_users, neg_p, pid, _cid, row) in enumerate(ranked, 1):
         row.rank_v2 = i
         if prev_score is not None and row.winner_score_v2 == prev_score:
-            row.breakdown["order"]["tie_break"] = {"by": "p_low desc, product_id asc", "p_low": round(-neg_p, 6),
-                                                   "product_id": pid}
+            if use_demand:
+                row.breakdown["order"]["tie_break"] = {
+                    "by": "demand_rotation desc, demand_users desc, p_low desc, product_id asc",
+                    "demand_rotation": round(-neg_rot, 2), "demand_users": -neg_users,
+                    "p_low": round(-neg_p, 6), "product_id": pid,
+                }
+            else:
+                row.breakdown["order"]["tie_break"] = {"by": "p_low desc, product_id asc",
+                                                       "p_low": round(-neg_p, 6), "product_id": pid}
         prev_score = row.winner_score_v2
     return rows
 
@@ -623,6 +652,44 @@ def load_value_features(build: str, cluster_ids: Sequence[int] | None = None, cf
     for f in feats.values():
         f.finalize(cfg, price_min_cop=price_min_cop, margin_max_plausible=margin_max_plausible)
     return feats
+
+
+def load_demand_features(build: str, cluster_ids: Sequence[int] | None = None) -> dict[int, "te.PrivateInventory"]:  # noqa: F821
+    """Private-inventory demand hint per cluster (D-468, H-414, H-500…H-504; ``ranking-v3`` tie_break only, §12.9).
+
+    Reuses ``tester_export.summarize_private_inventory`` (rotation = Σ max(last_quantity_separed − stock, 0) per
+    entry, distinct Dropi users other than the listing's supplier) instead of duplicating that formula; only the
+    join that reaches ``private_product_inventories`` is repeated here (same shape as ``explorer.attach_demand``,
+    which computes the same hint for a different cluster set, k ≤ 4). One query for the whole ``build`` (or for
+    ``cluster_ids`` of it), never per cluster. Read-only; only counts leave the database.
+    """
+    from . import tester_export as te
+
+    where_ids, extra = "", []
+    if cluster_ids is not None:
+        where_ids = "AND m.cluster_id = ANY(%s)"
+        extra = [list(cluster_ids)]
+    acc: dict[int, "te.PrivateInventory"] = {}
+    import json
+
+    for cid, sup, entries in _rows(
+        f"""SELECT m.cluster_id, p.supplier_id, p.raw_data->'private_product_inventories'
+            FROM cluster_membership_v2 m
+            JOIN clusters_v2 c ON c.cluster_id = m.cluster_id
+            JOIN products p ON p.product_id = m.product_id
+            WHERE c.build_version = %s AND c.level = 'PRODUCT' AND m.level = 'PRODUCT'
+              AND p.is_active AND p.listing_kind = ANY(%s) AND p.supplier_id IS NOT NULL
+              AND jsonb_typeof(p.raw_data->'private_product_inventories') = 'array'
+              AND jsonb_array_length(p.raw_data->'private_product_inventories') > 0
+              {where_ids}""",
+        [build, list(ELIGIBLE_LISTING_KINDS), *extra],
+    ):
+        cid = int(cid)
+        if isinstance(entries, (str, bytes, bytearray)):
+            entries = json.loads(entries)
+        inv = te.summarize_private_inventory(entries, None if sup is None else int(sup))
+        acc[cid] = acc.get(cid, te.EMPTY_PRIVATE) + inv
+    return acc
 
 
 # ── persistence (only the ranking-v2 columns) ────────────────────────────────
