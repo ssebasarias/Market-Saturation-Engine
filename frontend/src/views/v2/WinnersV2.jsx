@@ -21,7 +21,7 @@ import {
 } from './SaturationExplorer.jsx'
 import {
   BASES, BASIS_LABEL, CandidateBadge, DemoBanner, GATE_LABEL, Img, MultiSelect, PBar, Pager, STATUSES, STATUS_LABEL,
-  StatusBadge, TIERS, TIER_LABEL, TierBadge,
+  StatusBadge, TIERS, TIER_LABEL, TierBadge, VigenciaBadge,
   dominioLabel, fmtN, marginPct, num, plural, priceRange, showStatus, useDebounced,
 } from './shared.jsx'
 
@@ -64,6 +64,7 @@ function WinnerCard({ w, onOpen }) {
             </span>
           )}
           {w.markup_warning && <MarkupWarning />}
+          <VigenciaBadge w={w} />
           {w.is_candidate && w.is_deliverable === false && (w.gate_failed || []).length > 0 && (
             <span className="chip v2-muted" title="Reglas de la compuerta de valor (ranking-v2) que lo excluyen">
               excluido: {w.gate_failed.map((c) => GATE_LABEL[c] || c).join(', ')}
@@ -143,6 +144,9 @@ export default function WinnersV2() {
   // D-530: "todos" muestra hasta los descartables por diseño (el dueño quiere ver el rango completo); este
   // interruptor los oculta (gate_passed aprobado: igual que "solo con valor" del explorador por m).
   const [hideDescartable, setHideDescartable] = useState(false)
+  // Vigencia del censo vig-v1 (H-544, agente-vigencia, propuesta): oculta los "sin_ver_censo" (ningún paso
+  // reciente del censo de Dropi vio el representante; ≈ 60 % de una muestra por ID ya no existía).
+  const [hideNoVistos, setHideNoVistos] = useState(false)
   const [counts, setCounts] = useState(null)
   const dq = useDebounced(q)
   const dMinPrice = useDebounced(minPrice, 500)
@@ -153,7 +157,7 @@ export default function WinnersV2() {
   useEffect(() => { fetchOverviewV2().then(setOv).catch(() => setOv(null)) }, [])
   useEffect(() => { setPage(1) }, [dq, status, basis, tier, dominio, categoriaParam, ordering, candidate, deliverable,
     maxSup, xOrdering, onlyValue, minP, minMargin, minMarginPct, maxPosition, dMinPrice, dMaxPrice, seen, scopeAll,
-    typeLevel, conceptLevel, withCatalog, typeGroup, hideDescartable])
+    typeLevel, conceptLevel, withCatalog, typeGroup, hideDescartable, hideNoVistos])
   useEffect(() => {
     // Cancel the previous request: a slower answer (or the 404 of page N with new filters, before the
     // page resets to 1) must not overwrite the newer one (H-195).
@@ -169,7 +173,8 @@ export default function WinnersV2() {
           exclude_catalog: !withCatalog && !typeGroup ? 1 : undefined,
           group_catalog: withCatalog && !typeGroup ? 1 : undefined,
           concept_level: conceptLevel || undefined,
-          deliverable: hideDescartable ? 1 : undefined, page,
+          deliverable: hideDescartable ? 1 : undefined,
+          vigentes: hideNoVistos ? 1 : undefined, page,
         }
       : explorer
       ? {
@@ -181,7 +186,8 @@ export default function WinnersV2() {
           concept_level: conceptLevel || undefined,
           type_group: typeGroup ? typeGroup.id : undefined,
           exclude_catalog: !withCatalog && !typeGroup ? 1 : undefined,
-          group_catalog: withCatalog && !typeGroup ? 1 : undefined, page,
+          group_catalog: withCatalog && !typeGroup ? 1 : undefined,
+          vigentes: hideNoVistos ? 1 : undefined, page,
         }
       : { q: dq, status, basis, tier, dominio, ordering, candidate, deliverable, page }
     fetchWinnersV2(params, { signal: ctrl.signal })
@@ -194,7 +200,7 @@ export default function WinnersV2() {
     return () => ctrl.abort()
   }, [dq, status, basis, tier, dominio, categoriaParam, ordering, candidate, deliverable, page, explorer, todos, maxSup,
     xOrdering, onlyValue, minP, minMargin, minMarginPct, maxPosition, dMinPrice, dMaxPrice, seen, scopeAll,
-    typeLevel, conceptLevel, withCatalog, typeGroup, hideDescartable])
+    typeLevel, conceptLevel, withCatalog, typeGroup, hideDescartable, hideNoVistos])
 
   // Chip counts (meta.explorer_counts) with the explorer's value filters, in both modes: one small request
   // (not for "todos": it has its own meta.nivel_resumen, fetched with the main list — no max_suppliers to send).
@@ -288,6 +294,8 @@ export default function WinnersV2() {
           )}
           <label className="v2-check" title="Oculta 'descartable' (compuerta de valor fallida o muy saturado, ≥ 5 proveedores vistos o sin evaluar): deja solo lo que pasa la compuerta">
             <input type="checkbox" checked={hideDescartable} onChange={(e) => setHideDescartable(e.target.checked)} />ocultar descartables</label>
+          <label className="v2-check" title="Ningún paso reciente del censo del catálogo de Dropi vio estos productos desde el corte de vig-v1: puede que ya no estén publicados (H-544)">
+            <input type="checkbox" checked={hideNoVistos} onChange={(e) => setHideNoVistos(e.target.checked)} />ocultar los que no vimos en el último censo</label>
           <span className="nav-spacer" />
           {data && <span className="count-pill"><Users size={13} style={{ verticalAlign: '-2px' }} /> <b>{fmtN(data.count)}</b> {data.count === 1 ? noun[0] : noun[1]} · build <b>{data.build_version || '—'}</b></span>}
         </div>
@@ -356,6 +364,8 @@ export default function WinnersV2() {
             <input type="checkbox" checked={onlyValue} onChange={(e) => setOnlyValue(e.target.checked)} />solo con valor</label>
           <label className="v2-check" title={`Muestra también los productos con hasta ${maxSup} proveedores vistos que no alcanzan la seguridad de la lista (80 %)`}>
             <input type="checkbox" checked={scopeAll} onChange={(e) => setScopeAll(e.target.checked)} />incluir los inseguros</label>
+          <label className="v2-check" title="Ningún paso reciente del censo del catálogo de Dropi vio estos productos desde el corte de vig-v1: puede que ya no estén publicados (H-544)">
+            <input type="checkbox" checked={hideNoVistos} onChange={(e) => setHideNoVistos(e.target.checked)} />ocultar los que no vimos en el último censo</label>
           <span className="nav-spacer" />
           {data && <span className="count-pill"><Users size={13} style={{ verticalAlign: '-2px' }} /> <b>{fmtN(data.count)}</b> {data.count === 1 ? noun[0] : noun[1]} · build <b>{data.build_version || '—'}</b></span>}
         </div>
