@@ -162,6 +162,12 @@ minuto: los pares de fotos compartidas a ≤ 10 min son ~1,000–3,000 veces má
 | `co_upload` | ≥ **3** productos (del lado con menos) co-subidos por las dos cuentas | con 3, 0 de 60 parejas al azar que comparten una foto de fábrica; 2 añade 17 enlaces, 12 dudosos (H-452) |
 | `name_catalog` | nombre distintivo común entre tienda y/o persona de contacto (≤ 4 cuentas; persona no genérica) **y** ≥ 1 foto exacta en común o una co-subida; si solo coincide la persona de contacto, un listado idéntico (foto + precio + título) o una co-subida | «UNMERCO» (tienda) = «Unmerco» (persona), «King Jackets», «TIENDA NIIX»: `sg-v1` solo compara tienda con tienda (H-457) |
 
+**Migración de diciembre de 2023** (H-471, D-434): Dropi reescribió las galerías de los productos con `product_id` ≤
+404,010 en 6 días (2023-12-06, 07, 11, 12, 19 y 20, hora de Bogotá), y la hora de su nombre de archivo es la de la
+migración. Si alguno de los dos productos de una co-subida tiene esa hora (`migration_time`), solo cuenta con
+`product_id` a ≤ 20 (`migration_max_id_gap`). Quita 3 de los 87 enlaces nuevos (65024 / 65102, 10156 / 12067,
+24933 / 32477) sin partir ningún grupo.
+
 No se usan: la proporción de catálogo idéntico sin co-subidas (perfumerías con fotos de marca: 80 listados idénticos
 sin poder decidir, H-453), las bodegas (cada cuenta tiene la suya: 4 de 157 parejas de `sg-v1` comparten una, H-455),
 los SKU y las menciones del teléfono o el nombre de otra cuenta en las descripciones (un revendedor copia el texto
