@@ -228,7 +228,8 @@ con decenas de modelos (190 sliders de moto de 4 proveedores, 115 consolas de ca
 (Chao Canas y shampoo en barra tienen 10 modelos).
 
 Entregables por clase en `cv2.7` (script de solo lectura con los grupos de la exploración, `group_by_noun` /
-`group_stats` / `catalog_kind` del mismo commit; la escritura en `winners_v2` se confirma en §8):
+`group_stats` / `catalog_kind` del mismo commit; tras escribir `winners_v2` a las 10:39 el informe de la API da las mismas
+cifras, [`informe-grupos-cv2.7.md`](competencia-tipo/informe-grupos-cv2.7.md)):
 
 | vista | ganancia mínima | entregables | de catálogo (grupos) | héroe |
 |---|---|---:|---:|---:|
@@ -246,7 +247,8 @@ tarjetas y la lista pasa de 18,194 a 12,833 tarjetas; sin ellos (D-515) quedan 1
 
 ## 7. En la lista
 
-Mismo orden que la API (`_band_expr`/`_m_ordering` de `views/v2/winners.py`) sobre los 18,194 entregables de «hasta 2» con ganancia ≥ 20,000, con los grupos de la exploración (script de solo lectura; el informe con las respuestas de la API tras la escritura va en [`competencia-tipo/informe-grupos-cv2.7.md`](competencia-tipo/informe-grupos-cv2.7.md) si la escritura se completó, §8).
+Mismo orden que la API (`_band_expr`/`_m_ordering` de `views/v2/winners.py`) sobre los 18,194 entregables de «hasta 2» con ganancia ≥ 20,000, con los grupos de la exploración (script de solo lectura; el informe con las respuestas de la API tras la escritura va en [`competencia-tipo/informe-grupos-cv2.7.md`](competencia-tipo/informe-grupos-cv2.7.md), generado tras la escritura final de las 10:39: las tres listas coinciden
+fila por fila con estas).
 
 #### Los 20 primeros de «hasta 2», ganancia ≥ 20,000, orden por defecto (`score_m`): lo que vio el dueño
 
@@ -336,10 +338,12 @@ Lectura: los relojes (Kairos, Reward, K5, combos reloj + perfume, Joefox), bolso
 | vecinos título + foto de 28,510 entregables (exploración) | 151 s | no medido (≈ 0.4 GB de diseño) | 46.0 GB |
 | `score_type_competition` en seco, 61,303 clústeres, 16 hilos BLAS | 330 s | 1,598 MB | 52.4 GB (lanzada antes de leer la cifra; ver cronología 08:58) |
 | ídem con escritura, 4 hilos | 488 s (200 s de escritura) | 992 MB | 49.7 GB |
-| ídem con grupos de tipo | SECCION_8_TIEMPO | SECCION_8_PICO | SECCION_8_MEM |
+| ídem con grupos de tipo (código final, 10:31–10:39) | 490 s (centroides de 116,297 modelos 75 s, grupos 10 s, vecindario 242 s, escritura 125 s) | 1,570 MB | 45.5 GB |
 
-- API sobre `cv2.7` con los filtros nuevos: 1.2–1.5 s en caliente; la primera consulta tras escribir 61k filas tardó
-  79 s (caché fría).
+- API sobre `cv2.7` («hasta 2», entregables, ganancia ≥ 20,000), tres llamadas seguidas tras la escritura final: sin
+  parámetros de tipo 2.1 / 1.3 / 1.3 s; `exclude_catalog=1` 1.4 / 1.3 / 1.2 s; `group_catalog=1` (funciones de ventana)
+  1.5 / 1.4 / 2.0 s; `/api/v2/catalog/` 0.9 s. La primera consulta tras escribir 61k filas tardó 79 s (09:09) y otra
+  11 s (10:40): caché fría.
 
 ## 9. Limitaciones
 

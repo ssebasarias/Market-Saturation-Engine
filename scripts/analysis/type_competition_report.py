@@ -66,7 +66,7 @@ def row(i: int, c: dict) -> str:
     ex = "; ".join(f"«{(e.get('title') or '')[:34]}»" for e in (t.get("examples") or [])[:2])
     grp = "—"
     if g:
-        grp = f"{KIND.get(g.get('kind'))} «{g.get('noun')}» {g.get('models')} mod. / {g.get('identities')} prov."
+        grp = f"{KIND.get(g.get('kind'))} «{g.get("noun") or "sin sustantivo"}» {g.get('models')} mod. / {g.get('identities')} prov."
         if g.get("in_list") and g.get("kind") == "catalog":
             grp += f" · {g['in_list']} en la lista"
     return (f"| {i} | #{c['cluster_id']} | {(c.get('canonical_title') or '')[:44]} | {x.get('sale_price') or 0:,.0f} | "
