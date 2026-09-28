@@ -1,0 +1,36 @@
+## Cajón «productos del proveedor»: body, pageSize y paginación
+chunks/6559.js offset 109176 (ventana 108476-110111)
+e{constructor(Rt,Xt,Ht,vi){this.productsService=Rt,this.drawerService=Xt,this.translate=Ht,this.bettaTesterService=vi,this.casRequestButtonClicked=new E.bkB,this.products=[],this.message=this.translate.instant("Show more products"),this.country="COLOMBIA",this.skeletonElements=Array.from({length:30},(me,Ji)=>Ji+1),this.loading=!0,this.loadingMore=!1,this.emptyList=!1,this.startData=0,this.pageSize=30,this.searchValue="",this.subscriptions=new ve.yU,this.getProductSubject=new Xe.B}ngOnInit(){const Rt=JSON.parse(localStorage.getItem("DROPI_LoginResult")||"{}");this.country=Rt.countries&&Rt.countries[0]&&Rt.countries[0].name||"COLOMBIA";const Xt={pageSize:this.pageSize,startData:this.startData,supplier_id:Number(this.supplierId),country:this.country,privated_product:!1,userVerified:!1,favorite:!1,with_collection:!0,get_stock:!1,no_count:!0,search_type:"simple"};this.subscriptions.add(this.getProductSubject.pipe((0,Ve.B)(300)).subscribe(()=>{this.getProducts({...Xt,startData:this.startData,keywords:this.searchValue})})),this.getProducts(Xt)}onInputChange(Rt){this.searchValue=Rt}searchProducts(){this.startData=0,this.getProductSubject.next()}closeDrawer(){this.drawerService.closeDrawer()}getProducts(Rt){this.productsService.getProductListCatalogo(Rt).subscribe(Xt=>{if(Xt.isSuccess){const vi=this.bettaTesterService.filterCombosIfNeeded(Xt?.objects?.products?Xt.objects.products:Xt.objects);if(this.products=0===this.startData?vi:[...this.products,...vi],0===vi.length&&0===this.products.length)return this.emptyList=!0,this.loading=!1,this.productsService.setLoading(!1),this.setLengthProducts(this.products.length),voi
+
+## Página /dashboard/provider/:id: getParams()
+chunks/6559.js offset 1408854 (ventana 1408854-1410240)
+getParams(){return{pageSize:this.pageSize,startData:this.startData,supplier_id:this.id,privated_product:this.isSemanticAndHasPropertie("privated_product")?void 0:!!this.privated_product,category:this.isSemanticAndHasPropertie("category")?void 0:this.selectCategory,categoryuser:this.isSemanticAndHasPropertie("categoryuser")?void 0:this.selectCategoryUser,userVerified:!!this.typeProvider,minPrice:this.isSemanticAndHasPropertie("minPrice")?void 0:this.minPrice,maxPrice:this.isSemanticAndHasPropertie("maxPrice")?void 0:this.maxPrice,order_by:this.orderSelected.value,order_type:this.orderSelected.order,favorite:this.isSemanticAndHasPropertie("favorite")?void 0:!!this.favorite,with_collection:!0,get_stock:!1,no_count:!0,stock_range:this.isSemanticAndHasPropertie("stock_range")?void 0:this.rangeValuesQuantity,warehouse_id:this.warehouseId,with_orders:this.isSemanticAndHasPropertie("with_orders")?void 0:this.viewProductsWhitOrders,cities:this.isSemanticAndHasPropertie("cities")?void 0:this.selectCity,search_type:this.searchType}}getProducts(){this.loading=!0,this.productstService.setLoading(!0);const Xt=this.activateSearchByImage&&this.files.length>0,Ht=!!this.searchValue&&""!==this.searchValue.trim()&&!Xt;if(Ht&&(this.searchByImageService.setFiles([]),this.searchByImageService.setSelectedImageUrl(null),this.files=[],this.selectedImageUrl=null,this.activateSearchByImage=!
+
+## Orden por defecto de la página del proveedor
+chunks/6559.js offset 1405698 (ventana 1405698-1405991)
+this.orderList=[{name:"Aleatorio",value:void 0,order:void 0},{name:"Menor precio",value:"sale_price",order:"asc"},{name:"Mayor precio",value:"sale_price",order:"desc"},{name:"M\xe1s recientes",value:"created_at",order:"desc"}],this.orderSelected=this.orderList[0],this.modalOpen=!1,this.getPro
+
+## Servicio: GET /users/getDataProductsSuplier
+main.js offset 286072 (ventana 286072-286430)
+getDataProductsSuplier(G,U,K,ee="",Z,re,Ee,J){let Re;return Re={type_user:G,result_number:U,start:K,textToSearch:ee,user_verified:Z,orderby:re,category_name:Ee,categories_id:[J]},this.api.get("/users/getDataProductsSuplier",Re).pipe((0,i.T)(ge=>ge))}getSuppliersAsigned(G,U=0,K=0,ee="",Z="created_at",re="desc"){let Ee;return Ee={type_user:G,orderBy:Z,orderD
+
+## Servicio: POST /users/getDataProductsSuplierFilter
+chunks/6559.js offset 7514083 (ventana 7514083-7514627)
+getSuppliersByFilter(e){const l={start:e.start??0,result_number:e.result_number??30};return void 0!==e.favorite&&(l.favorite=e.favorite?"true":"false"),e.category?.length&&(l.category=e.category),e.city_ids?.length&&(l.city_ids=e.city_ids),e.textToSearch?.trim()&&(l.textToSearch=e.textToSearch.trim()),e.categories_id?.length&&(l.categories_id=e.categories_id),e.category_user_id?.length&&(l.category_user_id=e.category_user_id),this.api.post("/users/getDataProductsSuplierFilter",l)}getCategoryList(){return this.api.get("/categories",[]).pip
+
+## /dashboard/providers: cuerpo de la lista
+chunks/6559.js offset 1583594 (ventana 1583594-1584140)
+getDataSupplierFilter(Gi){const mt=Gi||this.currentFilterParams;console.log("getDataSupplierFilter",mt);const qi=this.settingsService.dropi_loginResult?.objects?.id||"anonymous",hn=window.location.hostname,Bi={start:this.startIndex,result_number:this.pageSize,favorite:!!mt?.favorite&&"true"===mt?.favorite,category:mt?.categories?mt?.categories.split(","):[],city_ids:mt?.city_ids?mt?.city_ids.split(","):[],textToSearch:mt?.search||"",category_user_id:mt?.categoryuser?mt?.categoryuser.split(","):[]},En=!Bi.favorite&&0===Bi.category.length&&0=
+
+## Catálogo nuevo (Go): endpoint
+main.js offset 395101 (ventana 395101-395329)
+getProductListCatalogoGo(U){let K=this.settingsService.dropi_loginResult.objects.id;const ee=`${(0,F.i5)(this.api_go)}/produit/${K}/search`;return this.api.postUrl(ee,U).pipe((0,f.T)(Z=>Z))}getProductListCatalogo(U,K){const ee=t
+
+## Catálogo nuevo (Go): países
+main.js offset 394134 (ventana 394134-394217)
+countriesAllowedGoPath=[N.si.PARAGUAY],this.productsLengthSubject=new A.t(0),this.p
+
+## Catálogo nuevo (Go): semilla del orden aleatorio
+chunks/6559.js offset 1411223 (ventana 1411163-1411530)
+xe1s productos",this.allowedGoPath||this.bettaTester)return vi.seed=this.productstService.getProductsSeed(),void this.productstService.getProductListCatalogoGo(vi).subscribe(me=>{if(me?.is_successful){if(this.productstService.setProductsSeed(me?.data?.seed||""),!(me?.data.products&&0!==me?.data.products.length||0!==this.productList.length))return this.emptyList=!0,
+

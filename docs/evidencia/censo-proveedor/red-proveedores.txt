@@ -1,0 +1,8 @@
+# generado 2026-09-28 15:22 (hora de Bogotá)
+archivos: 14 (raw_products_20260925_123336.network.jsonl … raw_products_20260928_191918_deep.network.jsonl)
+v4/index (método, estado): {('POST', 200): 11980, ('POST', 429): 1, ('POST', 400): 1}
+454 ('GET', '/api/products/supplier/v1', 200, ('user_id',))
+80 ('GET', '/api/users/getDataProductsSuplier', 200, ('categories_id', 'category_name', 'orderby', 'result_number', 'start', 'textToSearch', 'type_user', 'user_verified'))
+parámetros de getDataProductsSuplier:
+40 {'start': '0', 'result_number': '30', 'orderby': 'random', 'categories_id': '1', 'user_verified': 'null'}
+40 {'start': '0', 'result_number': '30', 'orderby': 'random', 'categories_id': '6', 'user_verified': 'null'}

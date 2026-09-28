@@ -2802,3 +2802,58 @@ Tamaño máximo de clúster según el método (T12):
 
 ## H-589 · 2026-09-28 · [Vigencia] Suite completa del worktree en verde tras el cambio: 1,573 passed (14 nuevas en `test_vigencia.py`, 2 en `test_api_v2.py`); frontend `npm run build` y `npm test` (12) también en verde
 - Evidencia: [§5, §6](../evidencia/2026-09-28-vigencia.md).
+
+<!-- agente-censo: H-590 … H-594. Evidencia: docs/evidencia/2026-09-28-censo-proveedor.md -->
+
+## H-590 · 2026-09-28 · [Censo] La web de Dropi filtra `v4/index` por proveedor con `supplier_id` en el cuerpo, y su orden «Aleatorio» consiste en no mandar `order_by`
+- Fuente: bundle público de Dropi, copia del 2026-09-25 (chunk 6559 y `main.js`). Los fragmentos se extrajeron por
+  script.
+- Cajón «productos del proveedor»: `{pageSize: 30, startData, supplier_id: Number(id), country, …, no_count: true,
+  search_type: "simple"}`. Pagina con `startData += pageSize` y termina en la primera respuesta vacía.
+- Página `/dashboard/provider/:id`: manda `supplier_id: this.id`. Su orden por defecto es
+  `{name: "Aleatorio", value: undefined}`, así que no manda `order_by`.
+- Lista de proveedores:
+  - `GET /users/getDataProductsSuplier` (`type_user`, `result_number`, `start`, `textToSearch`, `user_verified`,
+    `orderby`…);
+  - `POST /users/getDataProductsSuplierFilter`, sin `orderby` ni `count`: es la de `/dashboard/providers` en ese bundle.
+- Los logs de red del scraper no guardan cuerpos: `supplier_id` no se pudo ver ahí. Las 80 llamadas a
+  `getDataProductsSuplier` son los carruseles del panel (`start=0`, categorías 1 y 6).
+- No verificado: que el servidor aplique el filtro con el cuerpo que captura el deep. Lo dirá la prueba de 3
+  proveedores (D-573).
+- Evidencia: [§2.1](../evidencia/2026-09-28-censo-proveedor.md), `censo-proveedor/bundle-extractos.txt`,
+  `red-proveedores.txt`.
+
+## H-591 · 2026-09-28 · [Censo] Un censo por proveedor cuesta ≥ 10,711 peticiones de `v4/index`, y cada una tarda 5–6 s en responder con cualquier offset: 18–38 h estimadas
+- `mse_dev` (15:22):
+  - 8,101 cuentas de proveedor y 231,719 productos;
+  - Σ(n/60 + 1) = 10,711 peticiones;
+  - 7,434 proveedores caben en una página y 46 tienen más de 600 productos (máximo 7,004, mediana 4).
+- Logs del deep, con esperas de 2–4 s: mediana entre páginas de 8.85 s desde `start = 0`, 8.89 s desde 105,000 y
+  9.54 s en la 3b. Lo lento es la consulta aleatoria, no el `OFFSET`.
+- Estimación, no medida: 6–11 s por petición → 18–38 h para el censo completo. La lista de proveedores cuesta
+  ⌈count/30⌉ peticiones por barrido, de 1 a 6 barridos según se re-baraje.
+- El incremental de 30–60 min (D-523) solo sale si la lista se cubre en un barrido.
+- Evidencia: [§2.4](../evidencia/2026-09-28-censo-proveedor.md), `censo-dist.txt`, `ritmo-v4index.txt`.
+
+## H-592 · 2026-09-28 · [Scraper] `v4/index` nunca devuelve una página llena: 0 de 2,075 páginas de 60 traen 60 ítems
+- Pasada 1: 1,745 páginas con 42–59 ítems (moda 52). Pasada 3b hasta las 15:25: 330 páginas con 44–58.
+- El offset avanza 60 y se ocultan ≈ 13 % de las filas de cada página. Esas filas no reaparecen en otra página.
+- Consecuencias:
+  - Una página corta no marca el final; el censo termina un proveedor con una página vacía o al pasar su
+    `products_count`.
+  - Si `products_count` cuenta las filas ocultas, lo obtenido quedará ≈ 13 % por debajo (`corto`).
+- Evidencia: [§2.2](../evidencia/2026-09-28-censo-proveedor.md), `censo-proveedor/items-por-pagina.txt`.
+
+## H-593 · 2026-09-28 · [DropTools] Un worktree nuevo de DropTools no tiene `.env`, y la configuración de producción no arranca sin él
+- `droptools_backend/settings.py` pide `SECRET_KEY` y rechaza la contraseña de BD por defecto del repo.
+- Los tests del scraper corren sin secretos con `DEBUG=True`, que usa los valores de desarrollo: 66 passed.
+- La corrida real desde `DropTools-wt-censo` necesita el mismo `.env` que `DropTools-wt-scraper`, copiado sin leerlo
+  (`cp`). Así se montó `DropTools-wt-scraper` el 25.
+
+## H-594 · 2026-09-28 · [Censo] El catálogo nuevo de Dropi (ruta Go) pagina el «Aleatorio» con semilla, pero en el bundle del 25 solo para Paraguay y los betatesters
+- Ruta: `getProductListCatalogoGo` → `POST <api_go>/produit/<user_id>/search`. Manda `seed` y guarda `data.seed` de la
+  respuesta. La activan `countriesAllowedGoPath = [PARAGUAY]` o el modo betatester.
+- La cuenta de Colombia va por `v4/index`, sin semilla. Eso es coherente con las repeticiones y omisiones del deep
+  (H-217, H-544).
+- No se usa: cambiar de ruta o de orden lo decide el dueño (skill `mse-scraper-dropi` §1).
+- Evidencia: [§2.3](../evidencia/2026-09-28-censo-proveedor.md), `censo-proveedor/bundle-extractos.txt`.

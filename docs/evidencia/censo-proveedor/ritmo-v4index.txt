@@ -1,0 +1,4 @@
+# generado 2026-09-28 15:22 (hora de Bogotá)
+scraper-deep-full-20260925-082332.log: páginas=150 start 0-8940 intervalo mediana=8.85s media=10.81s p10=7.85s p90=10.41s sin pausas largas (<15 s) media=8.83s
+scraper-deep-full-20260925-135301-resume.log: páginas=150 start 105000-113940 intervalo mediana=8.89s media=10.84s p10=7.86s p90=10.54s sin pausas largas (<15 s) media=8.88s
+scraper-deep-pass3b-20260928-141907.log: páginas=315 start 108480-127320 intervalo mediana=9.54s media=11.96s p10=8.25s p90=14.15s sin pausas largas (<15 s) media=9.63s

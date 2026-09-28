@@ -2583,3 +2583,51 @@ Formato: **ID · Fecha · Título** → Contexto / Opciones / Decisión / Eviden
 - La «lista del tester» de la UI (`?vista=tester`) usa la lista simple, que no lleva el orden degradado (D-567); su
   equivalente para el dropshipper real es `export_winners_for_tester.py`, que sí excluye `sin_ver_censo` (D-568).
 - Por qué: consistencia con D-567.
+
+<!-- agente-censo: D-570 … D-574 (propuestas). Evidencia: docs/evidencia/2026-09-28-censo-proveedor.md -->
+
+## D-570 · 2026-09-28 · (propuesta) El censo por proveedor es el modo `SCRAPER_MODE=census` del scraper de DropTools
+- Vive en la rama `feat/scraper-census-supplier` (desde `feat/scraper-catalog-deep`), commits `f365d53c`, `f385aaa7`
+  y `5f9dabc7`. Sin fusionar.
+- Reutiliza del deep el login, el bootstrap, las esperas, la política de 429/401/403/red y la navegación humana.
+- Paso A: lista de proveedores con `products_count`, en `deep_state/suppliers_<UTC>.json`.
+- Paso B: `v4/index` con `supplier_id` para cada proveedor.
+- Escribe JSONL en el formato del deep (`raw_products_<UTC>_census_q…jsonl`); el loader de MSE no cambia.
+- Tiene su propio estado (`census_state.json`) y su cobertura (`census_coverage_<run>.json`). No toca `state.json`
+  del deep.
+- Por qué: D-523, H-543, H-544 y H-590.
+
+## D-571 · 2026-09-28 · (propuesta) El incremental compara con el conteo con que se censó cada proveedor
+- La base es `done[id].expected`, el `products_count` del momento del censo, no la instantánea anterior.
+- Sin censo previo, la base es la última instantánea completa o un JSON externo (`SCRAPER_CENSUS_BASELINE`).
+- Entran los proveedores nuevos, los de conteo distinto y los fallidos de corridas anteriores.
+- Con `SCRAPER_CENSUS_MAX_AGE_DAYS`, entran también los censados hace más de N días: cubren altas y bajas que se
+  compensan en el conteo.
+- Los proveedores que desaparecen de la lista se informan (`gone_ids`) para la baja semanal de MSE (D-523 (4)); el
+  scraper no da de baja nada.
+
+## D-572 · 2026-09-28 · (propuesta) Salvaguardas del censo
+- No se manda `order_by`; el orden es el «Aleatorio» de la web (H-590).
+- La lista de proveedores usa `result_number = 30`, como la web. Uno mayor lo decide el dueño.
+- Si en la primera página de uno de los 3 primeros proveedores el 80 % o más de los ítems son ajenos, aborta con
+  `filtro_ignorado`.
+- Un 400 o un `isSuccess=false` se reintenta una vez; si repite, el proveedor pasa a `failed` y se sigue. Cinco
+  fallidos seguidos abortan.
+- Sin enriquecimiento (H-210) y nunca en paralelo con otra pasada (H-542).
+- Solo borra sus propios `.partial`.
+
+## D-573 · 2026-09-28 · (propuesta) Orden de puesta en marcha cuando termine la pasada 3b
+- (1) Prueba de 3 proveedores (`SCRAPER_CENSUS_LIST_MAX_PAGES=1 SCRAPER_CENSUS_MAX_SUPPLIERS=3 SCRAPER_CENSUS_PICK=spread
+  SCRAPER_CENSUS_COUNT=1`). Comprueba el filtro, `products_count`, `api_count`, lo obtenido y el tiempo de respuesta.
+- (2) Lista sola (`SCRAPER_CENSUS_LIST_ONLY=1`). Mide los barridos que necesita la lista.
+- (3) Censo completo, o «por huecos» (D-574), según (1) y (2).
+- (4) Incremental nocturno.
+- No se lanza una cuarta pasada deep. Los comandos exactos están en la evidencia (§3).
+
+## D-574 · 2026-09-28 · (propuesta) Si el censo completo pasa de ≈ 20 h, el primero se hace «por huecos» desde `mse_dev`
+- Se exporta `{supplier_id: productos activos}` de `mse_dev` (`baseline-mse.sql`) y se lanza el censo en modo
+  incremental con `SCRAPER_CENSUS_BASELINE`.
+- Así solo se censan los proveedores cuyo `products_count` difiere de lo que MSE ya tiene.
+- Riesgo: un proveedor con el mismo número y productos distintos no entra. Se cubre con `MAX_AGE_DAYS` en los
+  incrementales siguientes.
+- Por qué: H-591.
