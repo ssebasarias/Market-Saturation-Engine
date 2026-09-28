@@ -1,0 +1,102 @@
+rank_v2 | cluster_id | k | estado | p_le2 | is_candidate | is_deliverable | sat_view_m | ranking_version | titulo
+1 | 687415 | 1 | VERIFIED | 0.9959 | True | True | 1 | ranking-v3 | dropi cup tenis mcqueen stars + caja
+2 | 691245 | 1 | VERIFIED | 0.9959 | True | True | 1 | ranking-v3 | t5 deportivo cronógrafo set 4 p
+3 | 622147 | 1 | VERIFIED | 0.9959 | True | True | 1 | ranking-v3 | reloj kairos dama pulso en acero
+4 | 625955 | 1 | VERIFIED | 0.9959 | True | True | 1 | ranking-v3 | reloj reward metal cronografo
+5 | 627163 | 1 | VERIFIED | 0.9959 | True | True | 1 | ranking-v3 | dispensador papel dropi cup
+6 | 629302 | 1 | VERIFIED | 0.9959 | True | True | 1 | ranking-v3 | k5 reloj matrix + linterna y multiherram
+7 | 629603 | 1 | VERIFIED | 0.9959 | True | True | 1 | ranking-v3 | smarth g force
+8 | 633008 | 1 | VERIFIED | 0.9959 | True | True | 1 | ranking-v3 | chaqueta italiana importada
+9 | 643093 | 1 | VERIFIED | 0.9959 | True | True | 1 | ranking-v3 | 2 combo reloj + perfume
+10 | 656761 | 1 | VERIFIED | 0.9959 | True | True | 1 | ranking-v3 | camilla masaje profesional plegable
+11 | 666892 | 1 | VERIFIED | 0.9959 | True | True | 1 | ranking-v3 | semi gaban formal grecia
+12 | 669551 | 1 | VERIFIED | 0.9959 | True | True | 1 | ranking-v3 | chaqueta beisbolera california
+13 | 679059 | 1 | VERIFIED | 0.9959 | True | True | 1 | ranking-v3 | casco deportivo motocross enduro bicicle
+14 | 680559 | 1 | VERIFIED | 0.9959 | True | True | 1 | ranking-v3 | cubrelecho unifaz
+15 | 682205 | 1 | VERIFIED | 0.9959 | True | True | 1 | ranking-v3 | reposabrazos ajustable giratorio 360
+16 | 687229 | 1 | VERIFIED | 0.9959 | True | True | 1 | ranking-v3 | calzado enfermería fit 030
+17 | 688292 | 1 | VERIFIED | 0.9959 | True | True | 1 | ranking-v3 | chaqueta beisbolera ocklajoma
+18 | 690621 | 1 | VERIFIED | 0.9959 | True | True | 1 | ranking-v3 | combo reloj casio edifice + perfume gold
+19 | 724074 | 1 | VERIFIED | 0.9959 | True | True | 1 | ranking-v3 | colageno con citrato madre pag 2 lleve 3
+20 | 641318 | 1 | PENDING | 0.9908 | True | True | 1 | ranking-v3 | bolso para dama 20241
+21 | 664380 | 1 | VERIFIED | 0.9959 | True | True | 1 | ranking-v3 | kit reflector solar 1000w control cyber
+22 | 667939 | 1 | VERIFIED | 0.9959 | True | True | 1 | ranking-v3 | combo bye bye grasa
+23 | 725996 | 1 | VERIFIED | 0.9959 | True | True | 1 | ranking-v3 | kit 2x1 reflector solar 400w cyber days
+24 | 676033 | 1 | VERIFIED | 0.9959 | True | True | 1 | ranking-v3 | combo instant virgin 5
+25 | 680139 | 1 | VERIFIED | 0.9959 | True | True | 1 | ranking-v3 | nusport pre energy
+26 | 696838 | 1 | VERIFIED | 0.9959 | True | True | 1 | ranking-v3 | 3 super gol + crema
+27 | 703773 | 1 | VERIFIED | 0.9959 | True | True | 1 | ranking-v3 | maleta 114 mas tenis force one
+28 | 735659 | 1 | VERIFIED | 0.9959 | True | True | 1 | ranking-v3 | nuevas zapatillas dama comodas 2026
+29 | 611866 | 1 | VERIFIED | 0.9959 | True | True | 1 | ranking-v3 | smart watch serie 6 w 26 plus 2022
+30 | 612131 | 1 | VERIFIED | 0.9959 | True | True | 1 | ranking-v3 | marcadores vinilo x9 punta plana
+31 | 612384 | 1 | VERIFIED | 0.9959 | True | True | 1 | ranking-v3 | chaqueta en cuero tex m20 para hombre
+32 | 612391 | 1 | VERIFIED | 0.9959 | True | True | 1 | ranking-v3 | bies bolera en gamuza para hombre
+33 | 612393 | 1 | VERIFIED | 0.9959 | True | True | 1 | ranking-v3 | chaqueta cazadora en gamuza para hombre
+34 | 619619 | 1 | VERIFIED | 0.9959 | True | True | 1 | ranking-v3 | kit mascotas-neceser canino
+35 | 622144 | 1 | VERIFIED | 0.9959 | True | True | 1 | ranking-v3 | reloj kairos dama pulso en acero
+36 | 627166 | 1 | VERIFIED | 0.9959 | True | True | 1 | ranking-v3 | 1953g dig reloj joefox metalico hombre
+37 | 630253 | 1 | VERIFIED | 0.9959 | True | True | 1 | ranking-v3 | camion montable truck andadera
+38 | 630334 | 1 | VERIFIED | 0.9959 | True | True | 1 | ranking-v3 | soplete encendedor antorcha flameador fl
+39 | 630547 | 1 | VERIFIED | 0.9959 | True | True | 1 | ranking-v3 | soporte bicicletas para camioneta
+40 | 631358 | 1 | VERIFIED | 0.9959 | True | True | 1 | ranking-v3 | lampara colgante techo decorativa modern
+41 | 631379 | 1 | VERIFIED | 0.9959 | True | True | 1 | ranking-v3 | tenis puma
+42 | 635265 | 1 | VERIFIED | 0.9959 | True | True | 1 | ranking-v3 | bolso bandolero + i8 ultrabig2.0
+43 | 636027 | 1 | VERIFIED | 0.9959 | True | True | 1 | ranking-v3 | protector puerta carro anti portazo x1
+44 | 636893 | 1 | VERIFIED | 0.9959 | True | True | 1 | ranking-v3 | 5 paletas de sombras x 240.000 pesos
+45 | 638611 | 1 | VERIFIED | 0.9959 | True | True | 1 | ranking-v3 | combo gomas te matcha 3 unds
+46 | 639274 | 1 | VERIFIED | 0.9959 | True | True | 1 | ranking-v3 | play boy 2.0
+47 | 639351 | 1 | VERIFIED | 0.9959 | True | True | 1 | ranking-v3 | homepod mini
+48 | 640640 | 1 | VERIFIED | 0.9959 | True | True | 1 | ranking-v3 | sagrada familia l 08
+49 | 640673 | 1 | VERIFIED | 0.9959 | True | True | 1 | ranking-v3 | jesus lienzo 13
+50 | 640759 | 1 | VERIFIED | 0.9959 | True | True | 1 | ranking-v3 | lienzos modernos 04
+51 | 641624 | 1 | VERIFIED | 0.9959 | True | True | 1 | ranking-v3 | combo ke-ma capsulas + drenador
+52 | 641757 | 1 | VERIFIED | 0.9959 | True | True | 1 | ranking-v3 | combo centro educativo
+53 | 642090 | 1 | VERIFIED | 0.9959 | True | True | 1 | ranking-v3 | bolso nerea
+54 | 643708 | 1 | VERIFIED | 0.9959 | True | True | 1 | ranking-v3 | pulidor sml inalámbrico m7
+55 | 643829 | 1 | VERIFIED | 0.9959 | True | True | 1 | ranking-v3 | combo cariñosito + carpa camping
+56 | 644161 | 1 | VERIFIED | 0.9959 | True | True | 1 | ranking-v3 | reloj smartwatch gs ultra 8 ultima gen
+57 | 644512 | 1 | VERIFIED | 0.9959 | True | True | 1 | ranking-v3 | mast ram 12 inflable dong
+58 | 644625 | 1 | VERIFIED | 0.9959 | True | True | 1 | ranking-v3 | entire proteína
+59 | 644959 | 1 | VERIFIED | 0.9959 | True | True | 1 | ranking-v3 | unidad solida kingston 2.5 a400 480gb
+60 | 645709 | 1 | VERIFIED | 0.9959 | True | True | 1 | ranking-v3 | peluche cobija safari
+61 | 646213 | 1 | VERIFIED | 0.9959 | True | True | 1 | ranking-v3 | tv stick netflix + disney + otros gratis
+62 | 646291 | 1 | VERIFIED | 0.9959 | True | True | 1 | ranking-v3 | bus del deportivo cali
+63 | 646716 | 1 | VERIFIED | 0.9959 | True | True | 1 | ranking-v3 | bus nacional vamos todos juntos
+64 | 646769 | 1 | VERIFIED | 0.9959 | True | True | 1 | ranking-v3 | kit lampara solar 400w control cyber
+65 | 647063 | 1 | VERIFIED | 0.9959 | True | True | 1 | ranking-v3 | bus cali estrellas
+66 | 647353 | 1 | VERIFIED | 0.9959 | True | True | 1 | ranking-v3 | bus nacional verede-blanco
+67 | 647382 | 1 | VERIFIED | 0.9959 | True | True | 1 | ranking-v3 | kit cuidado integral curly chontaduro
+68 | 647458 | 1 | VERIFIED | 0.9959 | True | True | 1 | ranking-v3 | bus junior tiburon caricatura
+69 | 648497 | 1 | VERIFIED | 0.9959 | True | True | 1 | ranking-v3 | cortina blackout 100% anti luz 2 panele
+70 | 648568 | 1 | VERIFIED | 0.9959 | True | True | 1 | ranking-v3 | ropon ovejero piel durazno unicolor ca
+71 | 648794 | 1 | VERIFIED | 0.9959 | True | True | 1 | ranking-v3 | combo bolso bota vélez
+72 | 649359 | 1 | VERIFIED | 0.9959 | True | True | 1 | ranking-v3 | reloj nepic pulso metalico
+73 | 650339 | 1 | VERIFIED | 0.9959 | True | True | 1 | ranking-v3 | bus cootranshuila un piso
+74 | 651260 | 1 | VERIFIED | 0.9959 | True | True | 1 | ranking-v3 | combo 3 lady g force + estuche original
+75 | 652517 | 1 | VERIFIED | 0.9959 | True | True | 1 | ranking-v3 | g force automatic romanos
+76 | 652924 | 1 | VERIFIED | 0.9959 | True | True | 1 | ranking-v3 | combo escaleras bebes + tapete infantil
+77 | 653342 | 1 | VERIFIED | 0.9959 | True | True | 1 | ranking-v3 | kit masajeador + crema depilatoria cara
+78 | 654082 | 1 | VERIFIED | 0.9959 | True | True | 1 | ranking-v3 | combo de halloween
+79 | 655433 | 1 | VERIFIED | 0.9959 | True | True | 1 | ranking-v3 | combo rasurador dama + limpiador facial
+80 | 657529 | 1 | VERIFIED | 0.9959 | True | True | 1 | ranking-v3 | maleta con pantalla smart led
+81 | 659119 | 1 | VERIFIED | 0.9959 | True | True | 1 | ranking-v3 | combo tableta dino + organeta teclado
+82 | 660429 | 1 | VERIFIED | 0.9959 | True | True | 1 | ranking-v3 | seis estrellas enojadas
+83 | 660775 | 1 | VERIFIED | 0.9959 | True | True | 1 | ranking-v3 | cartera dama corcho
+84 | 661876 | 1 | VERIFIED | 0.9959 | True | True | 1 | ranking-v3 | forro zebra karl lagerfeld iphone 16 pro
+85 | 663138 | 1 | VERIFIED | 0.9959 | True | True | 1 | ranking-v3 | balenciaga cargo
+86 | 663254 | 1 | VERIFIED | 0.9959 | True | True | 1 | ranking-v3 | bus cootransmayo
+87 | 664202 | 1 | VERIFIED | 0.9959 | True | True | 1 | ranking-v3 | bus independiente medellin un piso
+88 | 664216 | 1 | VERIFIED | 0.9959 | True | True | 1 | ranking-v3 | bus atletico nacional un piso
+89 | 664998 | 1 | VERIFIED | 0.9959 | True | True | 1 | ranking-v3 | ramo spiderman a crochet 02
+90 | 665243 | 1 | VERIFIED | 0.9959 | True | True | 1 | ranking-v3 | derman combo 2
+91 | 665697 | 1 | VERIFIED | 0.9959 | True | True | 1 | ranking-v3 | gabán paño clásico hombre t36c
+92 | 665720 | 1 | VERIFIED | 0.9959 | True | True | 1 | ranking-v3 | chaqueta gamuza ovejera t21a black day
+93 | 665741 | 1 | VERIFIED | 0.9959 | True | True | 1 | ranking-v3 | chaqueta columbian de hombre h136
+94 | 665857 | 1 | VERIFIED | 0.9959 | True | True | 1 | ranking-v3 | busos ovejeros n139
+95 | 666088 | 1 | VERIFIED | 0.9959 | True | True | 1 | ranking-v3 | chaqueta jeasn licrada tipo levis n30
+96 | 668377 | 1 | VERIFIED | 0.9959 | True | True | 1 | ranking-v3 | peluche gata mery
+97 | 669646 | 1 | VERIFIED | 0.9959 | True | True | 1 | ranking-v3 | reloj skmei 2202 deportivo para hombre
+98 | 670390 | 1 | VERIFIED | 0.9959 | True | True | 1 | ranking-v3 | reloj marine cuero + dr-10 reloj
+99 | 671503 | 1 | VERIFIED | 0.9959 | True | True | 1 | ranking-v3 | taladro y pulidora brushless 68v edicion
+100 | 673044 | 1 | VERIFIED | 0.9959 | True | True | 1 | ranking-v3 | combo quita orquilla + cepillo vapor
+-- 100 filas
