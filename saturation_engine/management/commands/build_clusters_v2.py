@@ -9,6 +9,8 @@
         # adopted in D-183: bands-v2 guards with VISUAL_TITLE on; n_suppliers counts supplier identities (D-221)
     py manage.py build_clusters_v2 --build cv2.6-lab --bands bands-v3 --scorer-version ps2 --judge-cache-only --dry-run
         # proposal D-330/D-331: bands-v2vt + pack-aware PRICE_GAP + placeholder-photo guard (reads the main photos)
+    py manage.py build_clusters_v2 --build cv2.9 --bands bands-v5 --cluster cluster-v2 --scorer-version ps2 ...
+        # proposal D-526: + must-links (trusted SAME labels and judge SAME join their two clusters; vetoes and the cap hold)
 
 Supplier identity (D-221): ``--supplier-identity auto`` (default) counts identities of ``supplier_groups`` sg-v1
 when the table has rows of it (run ``build_supplier_groups --version sg-v1`` first), else accounts; ``none``
@@ -40,6 +42,7 @@ from saturation_engine.services.clustering_v2 import persist
 from saturation_engine.services.clustering_v2.config import (
     ARBITER_V1,
     BANDS_CONFIGS,
+    CLUSTER_CONFIGS,
     CLUSTER_V1,
     FAMILY_V1,
     SCORER_CONFIGS,
@@ -83,6 +86,10 @@ class Command(BaseCommand):
         parser.add_argument("--no-labels", action="store_true",
                             help="ignore the trusted labels (HUMAN/CLAUDE): signals only, to measure without "
                                  "circularity (H-221)")
+        parser.add_argument("--cluster", default="cluster-v1", choices=sorted(CLUSTER_CONFIGS),
+                            help="PRODUCT clustering config (default cluster-v1; cluster-v2 = + must-links of trusted "
+                                 "SAME labels and judge SAME, proposal D-526; cluster-lab-* = linkage over observed "
+                                 "pairs, measured and not adopted, D-527)")
         parser.add_argument("--cut", type=float, default=None, help=f"product cut (default {CLUSTER_V1['cut']})")
         parser.add_argument("--family-cut", type=float, default=None, help=f"default {FAMILY_V1['cut']}")
         parser.add_argument("--no-families", action="store_true")
@@ -146,7 +153,7 @@ class Command(BaseCommand):
             use_labels=not opts["no_labels"],
             supplier_identity=opts["supplier_identity"],
             bands_cfg=merged(BANDS_CONFIGS[opts["bands"]]),
-            cluster_cfg=merged(CLUSTER_V1, variant_attach=False if opts["no_variants"] else None),
+            cluster_cfg=merged(CLUSTER_CONFIGS[opts["cluster"]], variant_attach=False if opts["no_variants"] else None),
             family_cfg=merged(FAMILY_V1, cut=opts["family_cut"]),
             arbiter_cfg=merged(ARBITER_V1, judge_classes=classes),
             scorer_cfg=merged(SCORER_CONFIGS.get(opts["scorer_version"] or SCORER_V1["model_version"], SCORER_V1),
@@ -257,6 +264,15 @@ class Command(BaseCommand):
         w(f"variantes mismo proveedor: {c['partition']['n_variant_attached']} adjuntadas, "
           f"{c['partition']['n_variant_grouped']} agrupadas; vetos bloqueados {c['partition']['n_veto_blocked']}; "
           f"componente conexa ACCEPT máx {c['partition']['accept_graph_max_component']}")
+        ml = c["partition"].get("must_link")
+        if ml:  # D-526
+            w(f"uniones obligatorias ({ml['mode']}): {ml['pairs']:,} pares, {ml['merged']:,} fusiones, "
+              f"{ml['already_together']:,} ya juntos, bloqueadas por veto {ml['veto_blocked']:,} y por tamaño "
+              f"{ml['size_blocked']:,}")
+        lk = c["partition"].get("linkage") or {}
+        if lk.get("denominator", "all") != "all":  # D-527 (laboratorio)
+            w(f"enlace: denominador {lk['denominator']} ({lk.get('observed_bands')}, cobertura mín. "
+              f"{lk.get('min_coverage')})")
         f = s["families"]
         if not f.get("skipped"):
             w(f"familias: {f['n_families']:,} {f['families_by_source']}; clústeres en familia "

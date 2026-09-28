@@ -82,6 +82,11 @@ def cluster_products(cat: Catalog, pt: PairTable, d: Decisions, g: Graph | None 
     if ml_mode not in ("pre", "post"):
         raise ValueError(f"must_link.mode must be 'pre' or 'post', got {ml_mode!r}")
     mlm = must_link_mask(d, ok, ml) if ml else np.zeros(len(d), dtype=bool)
+    if ml and ml.get("exclude_from_linkage"):
+        # D-526: a label edge weighs 0.95 (judge 0.90), above most automatic edges, so the average linkage merges its
+        # two listings first and may pull them out of their own clusters; left out of the linkage, the must-link
+        # merges the two clusters the other edges built
+        edge = edge & ~mlm
     ml_info: dict = {}
     init = None
     if ml and ml_mode == "pre":
@@ -136,7 +141,8 @@ def cluster_products(cat: Catalog, pt: PairTable, d: Decisions, g: Graph | None 
         "n_variant_grouped": sum(1 for v in info.values() if v[0] == "group"),
         "n_attached_accepted": len(attach_info),
         # D-526 / D-527: must-links (pairs, merged, already together, blocked by a veto or the size cap) and linkage
-        "must_link": ({"mode": ml_mode, "reasons": list(ml["reasons"]), **ml_info} if ml else None),
+        "must_link": ({"mode": ml_mode, "reasons": list(ml["reasons"]),
+                       "exclude_from_linkage": bool(ml.get("exclude_from_linkage")), **ml_info} if ml else None),
         "linkage": {"denominator": lk.get("denominator", "all"), "observed_bands": lk.get("observed_bands"),
                     "min_coverage": lk.get("min_coverage")} if lk else {"denominator": "all"},
         "accept_graph_max_component": int(comp.max()) if len(comp) else 0,
