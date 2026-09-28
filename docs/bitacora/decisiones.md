@@ -2661,3 +2661,9 @@ Formato: **ID · Fecha · Título** → Contexto / Opciones / Decisión / Eviden
 - **Contexto:** H-581 (las listas de palabras de función y genéricas se revisaron a mano sobre los nombres que más subían), limitaciones de la evidencia §8.
 - **Decisión:** (1) `py scripts/analysis/build_brand_lexicon.py` cuando el catálogo crezca (necesita LibreOffice `dict-es`); (2) `py scripts/exp/brand_level_report.py --build cv2.N` tras cada `score_brand_competition` y revisar el top de nombres; (3) para la cabeza de la lista, confirmar que el nombre es propio con `qwen3:8b` (campo `marca`/`nombre_conocido` de `concept_search.LLM_SCHEMA`) o con la sonda «Clásica» de D-522 cuando haya sesión; (4) no admitir pares «español + palabra inglesa genérica» (azúcar glow, colon clean) sin esa verificación.
 - **Estado:** propuesta. Actor: agente-marca.
+
+## D-556 · 2026-09-28 · Adopta vigencia (D-565, D-566, D-567, D-568, D-569) y marca (D-560, D-561, D-562, D-563, D-564) en `cv2.8`; el censo por proveedor (D-570…D-574) queda pendiente de la prueba real
+- `feat/vigencia` y `feat/marca` fusionadas, con la migración de unión `0033_merge_20260928_1713` aplicada en `mse_dev`. `mark_vigencia` y `score_brand_competition` ya corrieron sobre `cv2.8`, que está publicado.
+- La marca pone un piso de nivel en la vista «todos»: ≥ 3 identidades lleva a «media» y ≥ 5 a «alta». El concepto no mueve el nivel (D-562) y la guarda de «uso distinto» cumple D-555.
+- El censo por proveedor (rama `feat/scraper-census-supplier` de DropTools, sin fusionar) se prueba con 3 proveedores cuando termine la pasada 3b. Antes de usarlo de forma regular hay que confirmar con el dueño que se puede usar desde esa rama.
+- Por qué: validación de marca contra las sondas con 0 falsas alarmas en los 28 únicos y los 8 casos del dueño protegidos (H-580…H-584). Vigencia medida en H-585…H-589.
