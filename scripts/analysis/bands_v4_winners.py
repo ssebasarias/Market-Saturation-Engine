@@ -611,6 +611,61 @@ def untouched(build: str, src: Path, out_md: Path, n: int, batch: int, seed: int
     print("\n".join(L))
 
 
+def verif_list(build: str, src: Path, out_csv: Path, n: int, per: int = 6, seed: int = 20260928) -> None:
+    """Pairs to label to know whether the candidates that only bands-v4 makes are real: for a random sample of ``n``
+    of them (clusters that change between partitions), the VISUAL_TITLE pairs bands-v4 removed between the candidate and
+    a listing of another identity (at most ``per``, one per identity first). No database; reads the snapshots."""
+    uni = pd.read_pickle(src / "universe.pkl")
+    parts = pd.read_pickle(src / "partitions.pkl")
+    ch = pd.read_pickle(src / "changed_pairs_v4.pkl")
+    r3 = pd.read_pickle(src / "winners_replay_v3.pkl")
+    r4 = pd.read_pickle(src / "winners_replay_v4.pkl")
+    l4_of = dict(zip(parts["pid"].astype(int), parts["l4"].astype(int)))
+    l3_of = dict(zip(parts["pid"].astype(int), parts["l3"].astype(int)))
+    title = dict(zip(uni["pid"].astype(int), uni["title"]))
+    ident = dict(zip(uni["pid"].astype(int), uni["identity"]))
+    cand3 = set(r3.loc[r3["candidate"], "label"].astype(int))
+    k3 = parts.groupby("l3")["pid"].apply(lambda s: len({ident[int(p)] for p in s if ident.get(int(p)) is not None}))
+    members4 = parts.groupby("l4")["pid"].apply(lambda s: [int(x) for x in s])
+    # new candidates of bands-v4 whose cluster is not a bands-v3 candidate cluster with the same members
+    new = []
+    for l in r4.loc[r4["candidate"], "label"].astype(int).tolist():
+        mem = members4[l]
+        olds = {l3_of[p] for p in mem}
+        if len(olds) == 1:
+            o = next(iter(olds))
+            if o in cand3 and len(parts[parts["l3"] == o]) == len(mem):
+                continue
+        new.append(l)
+    rng = np.random.default_rng(seed)
+    pick = sorted(rng.choice(np.array(new), size=min(n, len(new)), replace=False).tolist())
+    vt = ch[(ch["reason"] == "VISUAL_TITLE") & (ch["final_band_v4"] != "ACCEPT")]
+    rows = []
+    for l in pick:
+        mem = set(members4[l])
+        own = {ident.get(p) for p in mem}
+        e = vt[vt["pid_a"].isin(mem) ^ vt["pid_b"].isin(mem)].copy()
+        e["inside"] = np.where(e["pid_a"].isin(mem), e["pid_a"], e["pid_b"])
+        e["other"] = np.where(e["pid_a"].isin(mem), e["pid_b"], e["pid_a"])
+        e["other_identity"] = e["other"].map(ident)
+        e = e[~e["other_identity"].isin(own) & e["other_identity"].notna()]
+        e = e.sort_values("p_same", ascending=False)
+        first = e.drop_duplicates("other_identity")
+        e = pd.concat([first, e.drop(first.index)]).head(per)
+        old = {l3_of[p] for p in mem}
+        for r in e.itertuples(index=False):
+            rows.append({"candidate_v4": int(l), "old_clusters_v3": ";".join(str(x) for x in sorted(old)),
+                         "k_v3": ";".join(str(int(k3[x])) for x in sorted(old)), "pid_a": int(r.pid_a),
+                         "pid_b": int(r.pid_b), "title_a": title.get(int(r.pid_a)), "title_b": title.get(int(r.pid_b)),
+                         "other_identity": int(r.other_identity), "p_same": round(float(r.p_same), 4),
+                         "visual_cos": round(float(r.visual_cos), 4), "band_v4": r.final_reason_v4})
+    out = pd.DataFrame(rows)
+    out.to_csv(out_csv, index=False, encoding="utf-8")
+    print(f"{len(new):,} candidatos nuevos de bands-v4 en clústeres que cambian; muestra {len(pick)}; "
+          f"{len(out):,} pares (sin pares: {len(pick) - out['candidate_v4'].nunique() if len(out) else len(pick)}) -> "
+          f"{out_csv}")
+
+
 def report(build: str, src: Path, out_md: Path, batch: int) -> None:
     from saturation_engine.services import label_calibration as lcal
     from saturation_engine.services.image_urls import resolve_image_url
@@ -716,7 +771,7 @@ def report(build: str, src: Path, out_md: Path, batch: int) -> None:
 
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    ap.add_argument("stage", choices=["snapshot", "report", "untouched"])
+    ap.add_argument("stage", choices=["snapshot", "report", "untouched", "verif"])
     ap.add_argument("--build", default="cv2.7")
     ap.add_argument("--batch", type=int, default=3000)
     ap.add_argument("--out", default=None)
@@ -725,6 +780,9 @@ def main() -> int:
     src = RAW / args.build
     if args.stage == "snapshot":
         snapshot(args.build, src)
+    elif args.stage == "verif":
+        verif_list(args.build, src, Path(args.out) if args.out else
+                   ROOT / "docs" / "evidencia" / "bands-v4" / f"verif-nuevos-candidatos-{args.build}.csv", args.n)
     elif args.stage == "untouched":
         untouched(args.build, src, Path(args.out) if args.out else
                   ROOT / "docs" / "evidencia" / "bands-v4" / f"ganadores-no-tocados-{args.build}.md", args.n, args.batch)
