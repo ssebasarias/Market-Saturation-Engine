@@ -2108,3 +2108,36 @@ Formato: **ID · Fecha · Título** → Contexto / Opciones / Decisión / Eviden
 - **Contexto:** D-467, H-495…H-498 (`verif:nbr`: recobrado de las copias de la auditoría 14/26 con K = 3, 17/26 con K = 5, 23/26 con K = 10), H-505…H-509 (qwen2.5vl:7b: recobrado del positivo 92 % fuera de muestra y 81 % en las copias reales, pero especificidad 41 % en negativos difíciles; como filtro previo con confianza por token ≥ 0.6 ahorra 21–24 % de pares perdiendo ≈ 4 % de positivos), D-466 (anotación Opus).
 - **Decisión:** para el top-100 de `cv2.8`: `export_review_pairs.py --queues verif --top 100 --verif-nbr-visual 5 --verif-nbr-title 5 --verif-per-candidate 22` + las opciones de D-465 para `verif:top`/`verif:text`, anotado por subagentes Opus. El filtro del juez visual no se integra aún: en el top-100 ahorraría ≈ 0.3 M tokens y añade una pieza nueva al camino crítico; se integrará (D-486) cuando se verifique el top-500 o más, donde el ahorro es de millones de tokens.
 - **Estado:** vigente. Actor: orquestador-noche-27 (02:30).
+
+## D-490 · 2026-09-28 · Implementada: el nav de la App ya no fuerza scroll horizontal en móvil
+- **Contexto:** H-510 (`.nav` sin `flex-wrap` ni `overflow-x` propio ensanchaba toda la página a 1152 px en un viewport de 390 px, en `/v2/ganadores` y en las demás páginas v2).
+- **Decisión:** `@media (max-width: 700px)` en `frontend/src/views/v2/v2.css` da a `.nav` su propio `overflow-x: auto` (scroll horizontal contenido del menú, sin scrollbar visible vía `::-webkit-scrollbar`); `html, body { overflow-x: hidden }` en `styles.css` como cinturón de seguridad adicional. Sin cambios de comportamiento ni de contenido, solo CSS aditivo; verificado también en `/overview` sin regresión.
+- **Evidencia:** capturas `04-…antes.jpg` / `12-…despues.jpg`, `docScrollWidth` 1152→375 (`innerWidth` 390) en `docs/evidencia/2026-09-28-ux-explorador.md`. `npm run build` y `npm test` en verde (commit del agente-ux).
+- **Estado:** vigente. Actor: agente-ux.
+
+## D-491 · 2026-09-28 · Implementada: la vista por defecto de `/v2/ganadores` traduce `gate_failed` y dice «sin categoría», igual que el explorador sat-v1
+- **Contexto:** H-511. `SaturationExplorer.jsx` ya tenía un `GATE_LABEL` (precio bajo (baratija), margen bajo, sin precio sugerido, sin stock, título genérico, sin foto válida, no es producto) que `WinnersV2.jsx::WinnerCard` no usaba, y decía «sin dominio» en vez de «sin categoría».
+- **Decisión:** `GATE_LABEL` (+ `margen_absoluto_bajo`: «ganancia baja», código de `ranking-v2m` que faltaba en el mapa original) se mueve a `shared.jsx` como fuente única; `SaturationExplorer.jsx` y `WinnersV2.jsx` lo importan de ahí. `WinnerCard` traduce los códigos con el mismo mapa y cambia «sin dominio» → «sin categoría». Sin cambio de datos ni de la API: mismos códigos (`gate_failed`, `dominio_uso`), solo su traducción visible.
+- **Evidencia:** capturas `01-…antes.jpg` / `09-…despues.jpg` y `10-card-detalle-despues.jpg` («excluido: precio bajo (baratija)», «sin categoría»). `npm run build`/`npm test` en verde.
+- **Estado:** vigente. Actor: agente-ux.
+
+## D-492 · 2026-09-28 · Implementada: «proveedor(es) visto(s)» y «Proveedores vistos» en la vista por defecto y el panel de detalle, aplicando D-467(2) fuera de la vista sat-v1
+- **Contexto:** H-511. D-467(2) (vigente desde el 28 a las 00:32): «la lista no dice ‘1 proveedor verificado’ sino ‘1 proveedor observado’» se había aplicado solo en `ExplorerCard` (proveedor visto/vistos); `WinnerCard` (vista por defecto) y `ClusterDrawer` (panel de detalle, para toda tarjeta) seguían diciendo «1 proveedor» / «Proveedores» a secas, junto a una insignia «verificado» — mensaje que puede leerse como «confirmamos que solo hay 1», cuando el propio panel de detalle muestra debajo posibles duplicados al 90 %+ sin fusionar (captura `06-detalle-antes.jpg`).
+- **Decisión:** `WinnerCard` dice «1 proveedor visto» / «N proveedores vistos» (antes «proveedor»/«proveedores», D-467 usa «visto», no el literal «observado», para no crear un tercer sinónimo distinto de sat-v1); `ClusterDrawer` renombra el stat «Proveedores» → «Proveedores vistos». No cambia `n_suppliers`, `verification_status` ni ningún campo de la API: solo la etiqueta.
+- **Evidencia:** capturas `09-lista-tester-despues.jpg`, `11-detalle-vistos-despues.jpg`.
+- **Estado:** vigente. Actor: agente-ux.
+
+## D-493 · 2026-09-28 · Implementada: el puntaje ★ de la vista por defecto pasa de 2 a 3 decimales
+- **Contexto:** H-512: a 2 decimales, los primeros ~20 candidatos de `cv2.7` (rango real 1.0105–1.0138) se veían todos como «★1,01», mientras `ClusterDrawer` ya usa 3 decimales (`num(w.winner_score, 3)`) para el mismo campo.
+- **Decisión:** `WinnerCard` usa `num(w.winner_score, 3)`, igualando la precisión del panel de detalle. Puro formato: no cambia `winner_score` ni el orden. El empate genuino de `score_m` en el explorador sat-v1 (H-513) es distinto y **no** se tocó — más decimales no lo resolverían (D-494 (3)).
+- **Evidencia:** captura `09-lista-tester-despues.jpg` (★1,014/1,013/1,012/1,012, diferenciadas). `npm test` en verde (sin test que fijara el formato anterior).
+- **Estado:** vigente. Actor: agente-ux.
+
+## D-494 · 2026-09-28 · Propuesta: cuatro mejoras que no son un arreglo de frontend de bajo riesgo — se documentan sin implementar
+- **Contexto:** H-511 (vista por defecto vs. explorador sat-v1), H-513 (empate genuino de `score_m`), H-514 (fila de prueba y banners promocionales en la cabeza de `cv2.7`).
+- **Propuesta (4 puntos independientes, decide el orquestador/dueño):**
+  1. Que el explorador sat-v1 (chip «hasta 2», con «solo con margen real» activo) sea la vista **inicial** de `/v2/ganadores` para un dropshipper, no «Lista del tester» — es un cambio de flujo (qué ve un tester habituado al abrir la página), no un texto, así que se deja como propuesta y no se tocó el estado inicial (`maxSup` sigue en `''`).
+  2. Excluir del build publicado (o del ranking) las filas de prueba/depuración como «prueba 4 duplicación» (H-514) — requiere una regla del lado de los datos/backend (¿por `listing_kind`? ¿por patrón de título?), no un cambio de frontend.
+  3. El empate de `score_m` en la cabeza del explorador sat-v1 (H-513, coherente con H-483/H-501) necesita más granularidad en `winner_score_v2`/`score_m` (modelo de ranking), no un cambio de formato de tarjeta.
+  4. Filtrar como foto principal los banners promocionales de tienda (H-514) — el filtro de fotos genéricas actual solo agrupa por pHash **exacto** (limitación ya documentada en `ui-v2.md`); ampliarlo (p. ej. Hamming ≤ 4, ya existe `find_generic_images`) es trabajo de backend/datos.
+- **Estado:** propuesta. Actor: agente-ux.
