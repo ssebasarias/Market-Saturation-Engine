@@ -1,0 +1,14 @@
+$ py .claude/skills/mse-contexto/scripts/sql_ro.py -f nivel-tipo-cv2.7.sql
+-- 2.8 s
+nivel | type_kind | n
+1_muy_baja | catalog | 4957
+1_muy_baja | hero | 10773
+2_baja | catalog | 2413
+2_baja | hero | 4567
+3_media | catalog | 2265
+3_media | hero | 3535
+4_alta |  | 30872
+5_descartable | catalog | 9842
+5_descartable | hero | 22945
+5_descartable |  | 24141
+-- 10 filas

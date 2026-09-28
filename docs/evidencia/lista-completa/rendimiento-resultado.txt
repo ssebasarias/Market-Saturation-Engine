@@ -1,0 +1,7 @@
+Filtro viejo (cluster__build_version): EXPLAIN ANALYZE de la consulta base (nivel + orden, LIMIT 48)
+  Parallel Seq Scan on winners_v2 w (Buffers: shared read=110947) -- TODO winners_v2, todos los builds
+  Execution Time: 13574.811 ms
+  (medido con sql_ro.py, con overhead de red/conexion: -- 35.0 s de punta a punta)
+
+Filtro nuevo (winners_v2.build_version), pagina 1 (offset 0): -- 1.0 s
+Filtro nuevo, pagina profunda (offset 59000, inicio de "alta"): -- 0.8 s
