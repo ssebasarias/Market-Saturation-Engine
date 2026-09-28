@@ -96,10 +96,12 @@ def test_group_stats_and_catalog_kind():
     assert st[0] == {"models": 3, "identities": 2, "mpi": 2.0, "share2": 0.5, "share3": 0.5}
     assert st[1]["mpi"] == 1.0 and st[1]["share2"] == 0.0
     cfg = tc.get_config()
-    assert tc.catalog_kind({"models": 12, "mpi": 1.7}, "reloj", cfg) == tc.KIND_CATALOG
-    assert tc.catalog_kind({"models": 12, "mpi": 1.5}, "reloj", cfg) == tc.KIND_HERO  # one model per supplier
-    assert tc.catalog_kind({"models": 9, "mpi": 4.0}, "reloj", cfg) == tc.KIND_HERO  # few models
-    assert tc.catalog_kind({"models": 50, "mpi": 3.0}, None, cfg) == tc.KIND_HERO  # type not recognised
+    assert tc.catalog_kind({"models": 12, "identities": 8, "mpi": 1.7}, "reloj", cfg) == tc.KIND_CATALOG
+    # one model per supplier, few models, a brand line of a handful of suppliers, type not recognised
+    assert tc.catalog_kind({"models": 12, "identities": 8, "mpi": 1.5}, "reloj", cfg) == tc.KIND_HERO
+    assert tc.catalog_kind({"models": 9, "identities": 8, "mpi": 4.0}, "reloj", cfg) == tc.KIND_HERO
+    assert tc.catalog_kind({"models": 10, "identities": 5, "mpi": 2.4}, "chao", cfg) == tc.KIND_HERO
+    assert tc.catalog_kind({"models": 50, "identities": 20, "mpi": 3.0}, None, cfg) == tc.KIND_HERO
 
 
 # ── neighbourhood ────────────────────────────────────────────────────────────

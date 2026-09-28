@@ -75,9 +75,11 @@ TYPE_V1: dict = {
     "max_scan": 4,  # non-generic words of a title looked at for its head noun
     "examples": 5,  # listings of other identities kept to show what the type is
     # type groups (D-473): same head noun, UPGMA on the title centroids of the clusters cut at group_cut; a group is
-    # «de catálogo» with >= catalog_min_models models and >= catalog_min_mpi models per supplier identity (H-529)
+    # «de catálogo» with >= catalog_min_models models, >= catalog_min_identities suppliers and >= catalog_min_mpi models
+    # per supplier identity (H-529)
     "group_cut": 0.60,
     "catalog_min_models": 10,
+    "catalog_min_identities": 6,  # a brand line sold by a handful of suppliers (Chao Canas) is not a catalogue type
     "catalog_min_mpi": 1.6,
     "query_chunk": 1024,
     "base_chunk": 8192,
@@ -539,8 +541,10 @@ class TypeRun:
 
 def catalog_kind(stats: Mapping, noun: str | None, cfg: Mapping = TYPE_V1) -> str:
     """``catalog`` («de catálogo / variedad»: many interchangeable models and suppliers that each sell several of them)
-    or ``hero`` (a distinctive product): ``models >= catalog_min_models`` and ``mpi >= catalog_min_mpi`` (H-529)."""
+    or ``hero`` (a distinctive product): ``models >= catalog_min_models``, ``identities >= catalog_min_identities`` and
+    ``mpi >= catalog_min_mpi`` (H-529)."""
     if (noun and int(stats.get("models") or 0) >= int(cfg["catalog_min_models"])
+            and int(stats.get("identities") or 0) >= int(cfg.get("catalog_min_identities", 0))
             and float(stats.get("mpi") or 0.0) >= float(cfg["catalog_min_mpi"])):
         return KIND_CATALOG
     return KIND_HERO
