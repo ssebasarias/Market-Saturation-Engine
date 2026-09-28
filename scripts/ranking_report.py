@@ -48,7 +48,7 @@ from saturation_engine.models import WinnerV2  # noqa: E402
 from saturation_engine.services.winners_v2 import ranking as rk  # noqa: E402
 from saturation_engine.services.winners_v2.tester_export import link_url, mask_personal, md_url  # noqa: E402
 
-SIGNAL_CODES = {"variable": "Va", "verified_supplier": "Ve", "photos": "Fo", "stock": "St"}
+SIGNAL_CODES = {"variable": "Va", "verified_supplier": "Ve", "photos": "Fo", "stock": "St", "demand": "De"}
 QUALITY_PRICE = 30000.0
 QUALITY_MARGIN = 0.40
 SAMPLE_SEED = 20260925
@@ -131,7 +131,7 @@ def catalogue_reference() -> dict:
             "n_suppliers": n_sup[0], "n_verified": n_sup[1], "hygiene_null": hyg[0], "n_products": hyg[1]}
 
 
-RANKING_CHOICES = (rk.RANKING_V1, rk.RANKING_V2, rk.RANKING_V2M, rk.RANKING_V3)
+RANKING_CHOICES = (rk.RANKING_V1, rk.RANKING_V2, rk.RANKING_V2M, rk.RANKING_V3, rk.RANKING_V4)
 
 
 class RankingChoice(NamedTuple):
@@ -291,7 +291,9 @@ def top_table_v2(ranked, wins, feats, n) -> list[str]:
         rows.append([r.rank_v2, title_of(f), cop(f.sale_price), cop(f.suggested_price), cop(f.margin_abs),
                      cop(f.margin_bounded), cell(f.margin_rel), f"{f.n_identities}/{f.n_accounts}",
                      cell(wins[r.cluster_id][2]), cop(f.stock_total), wins[r.cluster_id][3],
-                     f"{o['band']}·{o['margin_bucket']}·{o['established']} {sig}", wins[r.cluster_id][1],
+                     # ranking-v4 (D-472 (a)): the value bucket is the price position, not the margin
+                     f"{o['band']}·{o.get('margin_bucket', o.get('value_bucket'))}·{o['established']} {sig}",
+                     wins[r.cluster_id][1],
                      photo_link(f.image_url)])
     return table(["rank v2", "título", "precio", "sugerido", "margen COP", "margen acotado", "margen %",
                   "prov./cuentas", "P(S≤2)", "stock", "estado", "banda·cubeta·señales", "rank v1", "foto"], rows)
@@ -429,12 +431,14 @@ def main(argv: list[str] | None = None) -> int:
           "≥ 5k, 10k, 20k, 40k, 80k COP; señales 0…4 = VARIABLE con ≥ 2 variaciones (Va), proveedor verificado (Ve), "
           "≥ 3 fotos (Fo), stock ≥ 100 (St). Empates: P(S ≤ 2), luego el `product_id` más antiguo.", ""]
     D = [r for r in ranked.values() if r.is_deliverable]
-    for key, label in (("band", "banda"), ("margin_bucket", "cubeta de margen"), ("established", "señales")):
-        c = Counter(r.breakdown["order"][key] for r in D)
+    value_key = "value_bucket" if cfg["order"].get("value") == "price_position" else "margin_bucket"
+    for key, label in (("band", "banda"), (value_key, "cubeta de valor"), ("established", "señales")):
+        c = Counter(r.breakdown["order"].get(key) for r in D)
         L += table([label, "entregables"], [[k, c[k]] for k in sorted(c, reverse=True)])
     sig = Counter(k for r in D for k, v in r.breakdown["order"]["signals"].items() if v)
     L += table(["señal", "entregables con la señal"], [[k, sig.get(k, 0)] for k in
-                                                      ("variable", "verified_supplier", "photos", "stock")])
+                                                      ("variable", "verified_supplier", "photos", "stock", "demand")
+                                                      if k in sig or k != "demand"])
     ties = sum(1 for r in D if "tie_break" in r.breakdown["order"])
     L += [f"Empates de puntaje resueltos por el desempate: {ties:,} de {len(D):,}.", ""]
     top_v2 = sorted(D, key=lambda r: r.rank_v2)[: args.top]

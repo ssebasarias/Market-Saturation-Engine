@@ -8,6 +8,8 @@
     py manage.py score_winners_v2 --build cv2.5 --ranking ranking-v2       # score + value gate and rank_v2
     py manage.py score_winners_v2 --build cv2.3 --ranking ranking-v2 --ranking-only   # only the ranking-v2 columns
     py manage.py score_winners_v2 --build cv2.8 --ranking ranking-v3 --ranking-only   # D-393: absolute-margin gate
+    py manage.py score_winners_v2 --build cv2.8 --ranking ranking-v4 --ranking-only   # D-472 (a): cost, no suggested
+    py manage.py score_winners_v2 --build cv2.8 --explorer-only --explorer-gate ranking-v4
 
 For every PRODUCT cluster: recount distinct active sellable suppliers
 (the rule of ``saturation_metrics.distinct_active_suppliers``; supplier identities of
@@ -37,6 +39,9 @@ candidates). ``--ranking-only`` does not rescore: it reads the persisted ``Winne
 without changing its v1 ``rank``, ``winner_score``, ``is_candidate`` or ``verification_status``. ``ranking-v3`` only
 (D-468): inside the same ``winner_score_v2``, ties break first by the cluster's private-inventory demand (rotation,
 then distinct dropshippers holding it) before ``p_low``; one extra read-only query per build (not per cluster).
+``ranking-v4`` (D-472 (a), ``docs/winners-v2.md`` §12.10) never reads the supplier's suggested price: cost gate and
+price position among same-type products (title neighbours of ``candidate_pairs``), demand as a fifth signal and the
+v3 tie-break; its features load the peers and the demand in chunks (read-only).
 """
 
 from __future__ import annotations
@@ -96,8 +101,9 @@ class Command(BaseCommand):
                             help="ranking-v1 (default: v1 rank only; the ranking-v2 columns are left NULL), "
                                  "ranking-v2 (also the value gate is_deliverable, winner_score_v2 and rank_v2), "
                                  "ranking-v2m (ranking-v2 whose sin_foto rule also excludes placeholder main photos, "
-                                 "D-332) or ranking-v3 (ranking-v2m without a supplier-price floor, with an "
-                                 "absolute-margin floor of 20,000 COP instead; D-393)")
+                                 "D-332), ranking-v3 (ranking-v2m without a supplier-price floor, with an "
+                                 "absolute-margin floor of 20,000 COP instead; D-393) or ranking-v4 (value by cost "
+                                 "and price position among same-type products, never the suggested price; D-472)")
         parser.add_argument("--ranking-only", action="store_true",
                             help="with --ranking ranking-v2: do not rescore; rank the persisted WinnerV2 rows of the "
                                  "build and write only the ranking-v2 columns")
@@ -284,7 +290,11 @@ class Command(BaseCommand):
             "gate": cfg["gate"], "order": cfg["order"],
             "top10": [{"rank_v2": r.rank_v2, "cluster_id": r.cluster_id, "winner_score_v2": r.winner_score_v2,
                        "sale_price": r.breakdown["gate"]["values"]["sale_price"],
-                       "margin_bounded": r.breakdown["order"]["margin_bounded"],
+                       "margin_bounded": r.breakdown["order"].get("margin_bounded"),
+                       # ranking-v4 (D-472 (a)): price position among same-type products
+                       **({"price_position": r.breakdown["order"].get("price_position"),
+                           "n_peers": r.breakdown["order"].get("n_peers")}
+                          if r.breakdown["order"].get("value") == "price_position" else {}),
                        "established": r.breakdown["order"]["established"]} for r in top],
         }
 
