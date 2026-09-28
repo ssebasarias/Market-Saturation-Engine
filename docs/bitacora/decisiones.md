@@ -1794,3 +1794,55 @@ Formato: **ID · Fecha · Título** → Contexto / Opciones / Decisión / Eviden
 - **Contexto:** D-362 (3) pide repuntuar el build tras importar un lote `verif`; H-412 (solo 4 VARIANT que tocan 3 candidatos); RAM (el vectorizador ocupa ≈ 9–10 GB y `score_winners_v2` es un paso pesado).
 - **Decisión:** no se repuntúa `cv2.7` esta noche; `b08` (y todo lo que se importe antes) se aplica en `cv2.8`. Motivo: el efecto esperado es de ≤ 3 candidatos y el paso compite por la RAM con el vectorizador y los agentes.
 - **Estado:** vigente. Actor: orquestador-noche-27.
+
+<!-- agente-investigacion-3: D-400 … D-409 (rama docs/research-06; todas propuestas). Evidencia: docs/research/06-inventario-privado-baratijas-nombres-2026-09-28.md -->
+
+## D-400 · 2026-09-27 · (propuesta) Mostrar el inventario privado en la ficha de producto de la UI, sin excluir ni repuntuar
+- **Contexto:** H-420…H-422, H-414, H-415; H-281/H-346 (clústeres con inventario privado tienen más identidades: 12.0 % con ≥3 frente a 5.2 %, y son candidatos/entregables con menor frecuencia); H-421 (ninguna fuente pública de Dropi confirma una restricción de venta).
+- **Decisión propuesta:** añadir a la tarjeta/detalle de `/v2/ganadores` el mismo bloque que ya existe en la exportación del tester (`inventario_privado`: entradas, usuarios, unidades), con una nota de que no cambia el conteo de proveedores de MSE y de que su significado exacto no está confirmado por Dropi. No excluir del listado (606 de 22,710 entregables de `cv2.5` ya lo tienen, 3 en el top-100, H-346). Rama sugerida `exp/ui-private-inventory-flag` (o dentro de `feat/saturacion-n`, del agente-ui-filtros). Métrica de éxito: el bloque aparece sin cambiar `is_deliverable`/`rank_v2` de ningún clúster.
+- **Estado:** propuesta.
+
+## D-401 · 2026-09-27 · (propuesta) Sonda dirigida con el MCP sobre 5-10 productos con inventario privado, para confirmar en la propia interfaz de Dropi qué distingue al producto
+- **Contexto:** H-421 (sin confirmación pública); a las 22:34 del 27 el clasificador denegó explorar credenciales para el login del MCP («Credential Exploration»): las sondas quedan pendientes de que el dueño autorice el login del día (D-003, D-008).
+- **Decisión propuesta:** cuando el dueño autorice el login del día, revisar en el catálogo general de Dropi 5-10 productos de `e7-inventario-privado-cv2.5.md` (p. ej. clústeres con 9-21 usuarios de inventario privado) para ver si el listado muestra alguna marca o aviso visible y si el buscador general los devuelve igual que cualquier otro producto. Captura de pantalla obligatoria (memoria de sesión). Costo: ~15 min de un agente, sin GPU.
+- **Estado:** propuesta; bloqueada hasta autorización del dueño.
+
+## D-402 · 2026-09-27 · (propuesta) Señal «código de proveedor compartido» en el pipeline de pares
+- **Contexto:** H-426, H-427 (2 pares SAME sin ninguna palabra en común salvo un código alfanumérico corto tipo SKU, p. ej. «a9», «k9»).
+- **Decisión propuesta:** extraer con una expresión regular (letra(s) + 1-4 dígitos, 2-6 caracteres) los tokens de cada título; si dos listados de distinto proveedor comparten un código así y ninguna otra regla los junta hoy, marcarlos con una bandera de alta prioridad para el juez (no auto-aceptar: 2 casos no bastan para fijar precisión). Medir primero la precisión de la regla sobre las 377 etiquetas CLAUDE existentes antes de tocar producción. Rama `exp/shared-code-band`; build `-lab`; sin GPU, minutos de CPU. Es la recomendación de mayor impacto esperado sobre H-018 de este documento (§3.4).
+- **Estado:** propuesta.
+
+## D-403 · 2026-09-27 · (propuesta) Diccionario corto de sinónimos para sondas del buscador de Dropi y, si mide bien, para normalizar `title_clean` antes del embedding
+- **Contexto:** H-426 (6 patrones, incluida la tabla de sinónimos regionales, español/inglés y marca/genérico).
+- **Decisión propuesta:** (1) usar la tabla de sinónimos del documento 06 §3.2 en las próximas sondas manuales del buscador de Dropi vía MCP (D-401); (2) en un build `-lab`, probar normalizar `title_clean` con el diccionario antes de `embed_titles` (bge-m3) sobre una muestra de los 38 pares de H-426 y medir si sube el coseno de título por encima de 0.65 (el umbral de `title_knn_bge`, D-103) para los que hoy quedan fuera del carril. Rama `exp/title-synonyms`. Costo: lote pequeño (≤ 500 títulos), minutos de Ollama compartido.
+- **Estado:** propuesta.
+
+## D-404 · 2026-09-27 · (propuesta) Sustituir el margen puramente relativo por un piso de margen absoluto, probando primero sin el piso de precio
+- **Contexto:** H-422/H-423 (43.6 % de los entregables con menos de 30,000 COP de margen absoluto), H-424 (economía externa: 30,500-65,800 COP de costos estimados por pedido entregado), H-425 (el margen relativo ya hace el trabajo fino), H-429 (simulación de 6 compuertas), H-415 (evidencia del orquestador con 792 clústeres de rotación alta).
+- **Decisión propuesta:** probar en un build de laboratorio la **propuesta E** de H-429 (`margin_abs ≥ 20,000 COP` y `margin_rel ≥ 0.20`, **sin** `sale_price_min_cop`), porque es la única que rescata casos reales como el producto 136588 (43,900 COP de margen absoluto, precio 6,000, 1,534 unidades rotadas) sin dejar pasar al 2011689 (margen absoluto 5,699 COP). Antes de llevarla a producción: revisar a mano los 57 candidatos con precio < 5,000 COP que pasarían (riesgo de pseudoproductos, H-415, H-422). Si esa revisión encuentra demasiado ruido, usar la propuesta D (precio ≥15,000, margen absoluto ≥20,000, margen relativo ≥0.15 → 19,602 entregables) como alternativa más conservadora. Rama `exp/value-gate-abs-margin`; aplicar con `score_winners_v2 --ranking-only` sobre `cv2.7`/`cv2.8`, sin GPU, minutos.
+- **Estado:** propuesta.
+
+## D-405 · 2026-09-27 · (propuesta) Validar cualquier compuerta de valor nueva contra la rotación de inventario privado (H-414) como señal de demanda independiente
+- **Contexto:** H-414 (rotación = separado − stock, señal de demanda no confirmada con Dropi), H-415 (792 clústeres de 1 proveedor con rotación ≥ 50 unidades; solo 117 entregables hoy), H-422.
+- **Decisión propuesta:** para cada propuesta de compuerta (B-F de H-429 y cualquier variante nueva), medir cuántos de los ≈792 clústeres de alta rotación de H-415 quedarían entregables: una buena compuerta debería dejar pasar a la mayoría de los que además tengan margen absoluto sano, y no debería rescatarlos solo por tener precio bajo. No implementar ningún cambio de compuerta sin esta medición.
+- **Estado:** propuesta.
+
+## D-406 · 2026-09-27 · (propuesta) Medir en todo el catálogo cuántos productos tienen un título no informativo tipo «en modificación»
+- **Contexto:** H-428 (2 casos en una muestra de 377 pares etiquetados: «en modificacion» y una frase publicitaria en vez de nombre).
+- **Decisión propuesta:** `SELECT count(*) FROM products WHERE lower(trim(title)) IN (...)` u otro patrón conocido, de solo lectura, para dimensionar el problema antes de proponer una regla de higiene (excluir de candidatos o de la compuerta de valor). Costo: minutos, sin GPU.
+- **Estado:** propuesta.
+
+## D-407 · 2026-09-27 · (propuesta) Tolerancia a errores tipográficos conocidos en nombres de ingredientes y marcas transliteradas
+- **Contexto:** H-426(e) (ashawagandha/ashawanda, comprensor/compresor).
+- **Decisión propuesta:** añadir una lista corta de correcciones conocidas (no un corrector general) al mismo diccionario de D-403, solo para las sondas del buscador de Dropi; no tocar el pipeline de retrieval sin medir precisión (riesgo de falsos positivos entre ingredientes parecidos pero distintos, ej. «ginseng»/«ginkgo»).
+- **Estado:** propuesta.
+
+## D-408 · 2026-09-27 · (propuesta) Medir si el inventario privado (en especial ≥3 usuarios) es un canal de competencia invisible al clusterizador
+- **Contexto:** H-281/H-346 (más identidades en clústeres con inventario privado); inferencia propia (no confirmada) de que un usuario de inventario privado puede revender el producto sin crear un listado propio, y por tanto sin que `sg-v1` lo cuente como identidad adicional.
+- **Decisión propuesta:** sobre una muestra etiquetada (verif o CLAUDE) comparar la tasa de acierto de «duplicado no fusionado» (H-018) entre clústeres con y sin inventario privado; si el inventario privado correlaciona con más error de sub-fusión, considerar usarlo como covariable de riesgo en el ranking (banda) en vez de solo mostrarlo (D-400). No implementar sin la medición.
+- **Estado:** propuesta.
+
+## D-409 · 2026-09-27 · (propuesta) Documentar en `winners-v2.md §12` la economía externa que justifica el piso de margen
+- **Contexto:** H-424 (cifras de terceros, no de Dropi, que hoy no están en ningún documento del repo).
+- **Decisión propuesta:** añadir una subsección a `docs/winners-v2.md §12.2` con la tabla de H-424 (marcada «fuentes secundarias, no auditadas») para que la próxima sesión no tenga que rehacer esta búsqueda, y para que quede explícito qué falta verificar con datos propios (una campaña real de MSE o del dueño).
+- **Estado:** propuesta.
