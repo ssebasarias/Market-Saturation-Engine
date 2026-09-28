@@ -1,0 +1,148 @@
+// Explorador por saturación (sat-v1, D-420…D-429; docs/ui-v2.md §«Explorador por saturación»).
+// "Pocos proveedores" es relativo: cada dropshipper elige cuántos acepta como máximo (1, 2, 3 o 4) y la lista muestra
+// los productos que, con alta probabilidad, venden como mucho esos proveedores, con su margen y un puntaje.
+import { Users, ShieldCheck, TrendingUp, Package, Info, Star } from 'lucide-react'
+import { Img, fmtN, money, pct, plural, dominioLabel } from './shared.jsx'
+
+export const MAX_SUPPLIERS = [1, 2, 3, 4]
+
+export const EXPLORER_ORDERINGS = [
+  ['score_m', 'Puntaje (seguridad, margen, señales)'],
+  ['p_m', 'Más seguro'],
+  ['margin_abs', 'Más margen en pesos'],
+  ['margin_pct', 'Más margen en %'],
+  ['demand', 'Señal de demanda'],
+  ['price', 'Precio más bajo'],
+]
+
+export const MIN_P_OPTIONS = [['', 'Seguridad: la de la lista (≥ 80 %)'], ['0.9', 'Seguridad ≥ 90 %'], ['0.95', 'Seguridad ≥ 95 %'], ['0.99', 'Seguridad ≥ 99 %']]
+export const MIN_MARGIN_OPTIONS = [['', 'Margen: cualquiera'], ['10000', 'Margen ≥ $10.000'], ['20000', 'Margen ≥ $20.000'], ['40000', 'Margen ≥ $40.000'], ['80000', 'Margen ≥ $80.000']]
+export const MIN_MARGIN_PCT_OPTIONS = [['', 'Margen %: cualquiera'], ['0.3', 'Margen ≥ 30 %'], ['0.4', 'Margen ≥ 40 %'], ['0.5', 'Margen ≥ 50 %']]
+export const SEEN_OPTIONS = [['', 'Proveedores vistos: cualquiera'], ['1', 'Vistos: 1'], ['2', 'Vistos: 2'], ['3', 'Vistos: 3'], ['4', 'Vistos: 4']]
+
+const GATE_LABEL = {
+  precio_bajo: 'precio bajo (baratija)', margen_bajo: 'margen bajo', margen_desconocido: 'sin precio sugerido',
+  sin_stock: 'sin stock', titulo_generico: 'título genérico', sin_foto: 'sin foto válida', listing_kind: 'no es producto',
+}
+const SIGNAL_LABEL = { variable: 'variantes', verified_supplier: 'proveedor verificado', photos: '≥ 3 fotos', stock: 'stock ≥ 100' }
+
+// Chips «¿cuántos proveedores aceptas como máximo?». value '' = la lista del tester (candidatos v1, ≤ 2).
+export function SupplierChips({ value, onChange, counts, onlyValue }) {
+  const n = (m) => {
+    const c = counts?.[String(m)]
+    if (!c) return null
+    return onlyValue ? c.deliverable : c.view
+  }
+  return (
+    <div className="sx-chips" role="radiogroup" aria-label="Máximo de proveedores">
+      <span className="sx-chips-q">¿Cuántos proveedores aceptas como máximo?</span>
+      <button type="button" role="radio" aria-checked={value === ''} className={`sx-chip ${value === '' ? 'on' : ''}`}
+        onClick={() => onChange('')} title="La lista de ganadores de siempre (candidatos con P(S≤2) alta): la que revisa el tester">
+        Lista del tester
+      </button>
+      {MAX_SUPPLIERS.map((m) => (
+        <button key={m} type="button" role="radio" aria-checked={value === String(m)}
+          className={`sx-chip ${value === String(m) ? 'on' : ''}`} onClick={() => onChange(String(m))}
+          title={`Productos que, con alta probabilidad, venden como mucho ${m} ${m === 1 ? 'proveedor' : 'proveedores'} en Dropi`}>
+          <Users size={13} />{m === 1 ? '1 proveedor' : `hasta ${m}`}
+          {n(m) != null && <span className="sx-chip-n">{fmtN(n(m))}</span>}
+        </button>
+      ))}
+    </div>
+  )
+}
+
+export function ExplorerHelp({ m }) {
+  return (
+    <details className="sx-help">
+      <summary><Info size={14} /> Cómo leer cada tarjeta (hasta {m} {m === 1 ? 'proveedor' : 'proveedores'})</summary>
+      <ul>
+        <li><b>Proveedores vistos</b>: cuántos proveedores distintos venden este mismo producto en Dropi según nuestro catálogo
+          (varias cuentas del mismo negocio cuentan como uno).</li>
+        <li><b>Probable</b>: cuántos podría haber de verdad. No vemos todo Dropi (≈ 69 % del catálogo) y algunos parecidos
+          no se pudieron confirmar; con 90 % de confianza el número real está en ese rango.</li>
+        <li><b>Seguridad</b>: probabilidad de que en realidad lo vendan como máximo {m} {m === 1 ? 'proveedor' : 'proveedores'}.
+          Solo salen productos con ≥ 80 % (y la lista entera, en promedio, ≥ 90 %).</li>
+        <li><b>Costo / sugerido / ganancia</b>: lo que te cobra el proveedor, el precio de venta que él sugiere y la
+          diferencia por venta (antes de flete y pauta). El sugerido lo pone el proveedor: verifícalo.</li>
+        <li><b>«Solo con margen real»</b> descarta baratijas: precio del proveedor &lt; $17.000, margen &lt; 20 %, sin
+          sugerido, sin stock, título genérico o sin foto.</li>
+        <li><b>Puntaje ★</b> (ej. 5,43): el entero es la seguridad (5 = la más alta), el primer decimal el margen
+          (0–5; cada punto duplica la ganancia: $5.000, $10.000 … $80.000) y el segundo las señales de producto
+          establecido (variantes, proveedor verificado, ≥ 3 fotos, stock ≥ 100).</li>
+        <li><b>Demanda</b>: dropshippers que separaron unidades del producto en un inventario propio y unidades que ya
+          salieron. Es un indicio, no ventas confirmadas, y también significa más competencia entre dropshippers.</li>
+      </ul>
+    </details>
+  )
+}
+
+const pClass = (p) => (p == null ? '' : p >= 0.95 ? 'hi' : p >= 0.8 ? 'mid' : 'lo')
+
+export function ExplorerCard({ w, m, onOpen }) {
+  const x = w.explorer || {}
+  const p = x.p_le?.[String(m)]
+  const ci = x.s_ci90
+  const failed = x.gate_failed || []
+  const signals = Object.entries(x.signals || {}).filter(([, v]) => v).map(([k]) => SIGNAL_LABEL[k] || k)
+  return (
+    <button className="card v2-card sx-card" onClick={() => onOpen(w.cluster_id)}>
+      <div className="thumb">
+        <Img src={w.image} alt={w.canonical_title} />
+        {x.score_m != null && (
+          <div className={`ws ${x.score_m >= 5 ? 'hot' : ''}`} title="Puntaje: seguridad (entero), margen (1.er decimal), señales (2.º decimal)">
+            <Star size={11} style={{ verticalAlign: '-1px' }} /> {x.score_m.toLocaleString('es-CO', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
+          </div>
+        )}
+        {w.is_candidate && <div className="v2-rank" title="También está en la lista del tester (candidato ≤ 2)">tester</div>}
+      </div>
+      <div className="body">
+        <div className="title" title={w.canonical_title}>{w.canonical_title || 'Sin título'}</div>
+
+        <div className="sx-sup" title={(w.supplier_names || []).join(' · ')}>
+          <div className="sx-sup-n"><Users size={16} /><b>{fmtN(w.n_suppliers)}</b></div>
+          <div className="sx-sup-txt">
+            <div>{w.n_suppliers === 1 ? 'proveedor visto' : 'proveedores vistos'}
+              {w.n_accounts != null && w.n_accounts > w.n_suppliers && <span className="v2-muted"> ({plural(w.n_accounts, 'cuenta', 'cuentas')})</span>}
+            </div>
+            {ci && <div className="v2-muted">probable: {ci[0] === ci[1] ? fmtN(ci[0]) : `${fmtN(ci[0])}–${fmtN(ci[1])}`} (90 %)</div>}
+          </div>
+        </div>
+
+        <div className="v2-pbar" title={`Probabilidad de que lo vendan como máximo ${m} proveedores`}>
+          <div className="v2-pbar-head">
+            <ShieldCheck size={13} /><span>Seguridad ≤ {m}</span>
+            <b className={pClass(p)}>{p == null ? '—' : pct(p)}</b>
+          </div>
+          <div className="v2-pbar-track"><span className={pClass(p)} style={{ width: `${(p || 0) * 100}%` }} /></div>
+        </div>
+
+        <div className="sx-money">
+          <div><span className="v2-muted">Costo</span><b>{money(x.sale_price)}</b></div>
+          <div><span className="v2-muted">Sugerido</span><b>{money(x.suggested_price)}</b></div>
+          <div className="sx-gain"><span className="v2-muted">Ganas</span><b>{money(x.margin_abs)}</b>
+            {x.margin_rel != null && <span className="v2-muted"> ({pct(x.margin_rel)})</span>}</div>
+        </div>
+
+        <div className="chips">
+          {x.stock != null && <span className="chip" title="Unidades en stock (bodegas y variaciones)"><Package size={12} />{fmtN(x.stock)} u.</span>}
+          {signals.length > 0 && <span className="chip" title={signals.join(' · ')}>{signals.length}/4 señales</span>}
+          {x.demand_users > 0 && (
+            <span className="chip sx-demand" title={`Dropshippers con el producto en un inventario propio; ${fmtN(x.demand_units)} unidades ya salieron. Indicio, no ventas; también es competencia.`}>
+              <TrendingUp size={12} />{plural(x.demand_users, 'dropshipper', 'dropshippers')}
+            </span>
+          )}
+          {failed.length > 0 && (
+            <span className="chip v2-muted" title="Reglas de la compuerta de valor que no pasa">
+              descartado: {failed.map((f) => GATE_LABEL[f] || f).join(', ')}
+            </span>
+          )}
+        </div>
+        <div className="v2-card-foot">
+          <span>{dominioLabel(w.dominio_uso) || 'sin categoría'}</span>
+          <span className="v2-muted">· {plural(w.n_listings, 'listado', 'listados')}</span>
+        </div>
+      </div>
+    </button>
+  )
+}
