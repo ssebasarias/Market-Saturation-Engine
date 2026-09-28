@@ -83,6 +83,9 @@ export const GATE_LABEL = {
   precio_bajo: 'precio bajo (baratija)', margen_bajo: 'margen bajo', margen_absoluto_bajo: 'ganancia baja',
   margen_desconocido: 'sin precio sugerido', sin_stock: 'sin stock', titulo_generico: 'título genérico',
   sin_foto: 'sin foto válida', listing_kind: 'no es producto',
+  // ranking-v4 (D-472 (a)): reglas de costo, sin el precio sugerido
+  costo_desconocido: 'sin costo', costo_alto: 'costo alto para contraentrega', tipo_baratija: 'tipo de baratija',
+  caro_para_su_tipo: 'caro frente a parecidos',
 }
 export const gateLabel = (codes) => (codes || []).map((c) => GATE_LABEL[c] || c).join(', ')
 

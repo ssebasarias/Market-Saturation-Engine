@@ -239,6 +239,12 @@ def winner_explorer(w: WinnerV2 | None, m: int | None = None) -> dict | None:
         "margin_bounded": order.get("margin_bounded"),
         "markup": vals.get("markup"),
         "markup_warning": markup_warning(vals.get("markup")),
+        # D-472 (a): what the value rests on — the price position (ranking-v4 gate) or the supplier's margin (older)
+        "value_basis": "price_position" if order.get("value") == "price_position" else ("margin" if order else None),
+        "n_peers": vals.get("n_peers"),
+        "peer_cost_median": vals.get("peer_cost_median"),
+        "price_position": vals.get("price_position"),
+        "price_ratio": vals.get("price_ratio"),
         "stock": vals.get("stock_total"),
         "established": order.get("established"),
         "signals": order.get("signals"),

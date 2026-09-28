@@ -1,28 +1,33 @@
 // Explorador por saturación (sat-v1, D-420…D-429; docs/ui-v2.md §«Explorador por saturación»).
 // "Pocos proveedores" es relativo: cada dropshipper elige cuántos acepta como máximo (1, 2, 3 o 4) y la lista muestra
-// los productos que, con alta probabilidad, venden como mucho esos proveedores, con su margen y un puntaje.
+// los productos que, con alta probabilidad, venden como mucho esos proveedores, con su costo, su posición de precio
+// frente a productos parecidos y un puntaje. D-472 (a): el precio sugerido del proveedor (y la «ganancia» que sale de
+// él) suele estar inflado: se muestra como dato secundario «no verificado» y ya no es filtro ni orden por defecto.
 import { Users, ShieldCheck, TrendingUp, Package, Info, Star, AlertTriangle } from 'lucide-react'
 import { Img, fmtN, money, pct, plural, dominioLabel, GATE_LABEL } from './shared.jsx'
 
 export const MAX_SUPPLIERS = [1, 2, 3, 4]
 
 export const EXPLORER_ORDERINGS = [
-  ['score_m', 'Puntaje (seguridad, margen, señales)'],
+  ['score_m', 'Puntaje (seguridad, precio, señales)'],
   ['p_m', 'Más seguro'],
-  ['margin_abs', 'Más margen en pesos'],
-  ['margin_pct', 'Más margen en %'],
+  ['position', 'Más barato frente a parecidos'],
+  ['cost', 'Costo más bajo'],
   ['demand', 'Señal de demanda'],
-  ['price', 'Precio más bajo'],
+  ['margin_abs', 'Ganancia según el proveedor (no verificada)'],
 ]
 
 export const MIN_P_OPTIONS = [['', 'Seguridad: la de la lista (≥ 80 %)'], ['0.9', 'Seguridad ≥ 90 %'], ['0.95', 'Seguridad ≥ 95 %'], ['0.99', 'Seguridad ≥ 99 %']]
-// D-393 (desarrollo): margen absoluto ≥ $20.000 por venta es el mínimo por defecto (ranking-v3); se puede subir
-export const DEFAULT_MIN_MARGIN = '20000'
-export const MIN_MARGIN_OPTIONS = [['20000', 'Ganancia ≥ $20.000'], ['30000', 'Ganancia ≥ $30.000'], ['40000', 'Ganancia ≥ $40.000'], ['60000', 'Ganancia ≥ $60.000'], ['80000', 'Ganancia ≥ $80.000']]
-export const MIN_MARGIN_PCT_OPTIONS = [['', 'Margen %: cualquiera'], ['0.3', 'Margen ≥ 30 %'], ['0.4', 'Margen ≥ 40 %'], ['0.5', 'Margen ≥ 50 %']]
+// D-472 (a): la ganancia sale del precio sugerido del proveedor, que suele estar inflado; ya no se filtra por ella
+// por defecto (antes ≥ $20.000, D-393). Queda como filtro opcional, marcado «según el proveedor».
+export const DEFAULT_MIN_MARGIN = ''
+export const MIN_MARGIN_OPTIONS = [['', 'Ganancia s/ proveedor: cualquiera'], ['20000', 'Ganancia s/ proveedor ≥ $20.000'], ['40000', 'Ganancia s/ proveedor ≥ $40.000'], ['80000', 'Ganancia s/ proveedor ≥ $80.000']]
+export const MIN_MARGIN_PCT_OPTIONS = [['', 'Margen s/ proveedor: cualquiera'], ['0.3', 'Margen s/ proveedor ≥ 30 %'], ['0.5', 'Margen s/ proveedor ≥ 50 %']]
+// D-472 (a): posición de precio entre productos parecidos de otros proveedores (0 = el más barato)
+export const POSITION_OPTIONS = [['', 'Precio frente a parecidos: cualquiera'], ['0.2', 'Entre el 20 % más barato'], ['0.4', 'Entre el 40 % más barato'], ['0.6', 'Entre el 60 % más barato']]
 export const SEEN_OPTIONS = [['', 'Proveedores vistos: cualquiera'], ['1', 'Vistos: 1'], ['2', 'Vistos: 2'], ['3', 'Vistos: 3'], ['4', 'Vistos: 4']]
 
-const SIGNAL_LABEL = { variable: 'variantes', verified_supplier: 'proveedor verificado', photos: '≥ 3 fotos', stock: 'stock ≥ 100' }
+const SIGNAL_LABEL = { variable: 'variantes', verified_supplier: 'proveedor verificado', photos: '≥ 3 fotos', stock: 'stock ≥ 100', demand: 'demanda' }
 
 // Chips «¿cuántos proveedores aceptas como máximo?». value '' = la lista del tester (candidatos v1, ≤ 2).
 export function SupplierChips({ value, onChange, counts, onlyValue }) {
@@ -61,17 +66,23 @@ export function ExplorerHelp({ m }) {
           no se pudieron confirmar; con 90 % de confianza el número real está en ese rango.</li>
         <li><b>Seguridad</b>: probabilidad de que en realidad lo vendan como máximo {m} {m === 1 ? 'proveedor' : 'proveedores'}.
           Solo salen productos con ≥ 80 % (y la lista entera, en promedio, ≥ 90 %).</li>
-        <li><b>Costo / sugerido / ganancia</b>: lo que te cobra el proveedor, el precio de venta que él sugiere y la
-          diferencia por venta (antes de flete y pauta). El sugerido lo pone el proveedor: verifícalo.</li>
-        <li><b>Ganancia mínima</b>: por defecto $20.000 por venta (se puede subir). <b>«Solo con margen real»</b> además
-          aplica la compuerta de valor del build: descarta baratijas (precio del proveedor &lt; $17.000 en la versión
-          actual), margen &lt; 20 %, sin sugerido, sin stock, título genérico o sin foto. Desmárcala para ver productos
-          baratos que igual dejan buena ganancia.</li>
-        <li><b>«sugerido &gt; 5 × costo»</b>: el precio sugerido es más de 5 veces lo que cobra el proveedor; no se
-          descarta, pero verifica el precio de mercado antes de venderlo a ese precio (D-395).</li>
-        <li><b>Puntaje ★</b> (ej. 5,43): el entero es la seguridad (5 = la más alta), el primer decimal el margen
-          (0–5; cada punto duplica la ganancia: $5.000, $10.000 … $80.000) y el segundo las señales de producto
-          establecido (variantes, proveedor verificado, ≥ 3 fotos, stock ≥ 100).</li>
+        <li><b>Costo</b>: lo que te cobra el proveedor. Es el único precio fiable: lo cobra de verdad.</li>
+        <li><b>Parecidos</b>: lo que cobran <b>otros</b> proveedores por productos del mismo tipo (mediana de los productos
+          con nombre parecido). «Más barato que el 80 % de 40 parecidos» quiere decir que puedes vender a un precio que
+          otros no pueden igualar sin perder plata.</li>
+        <li><b>Sugerido del proveedor (no verificado)</b> y la ganancia que saldría de él: los pone el proveedor y suelen
+          estar inflados para que el producto parezca mejor (el sugerido varía más entre proveedores del mismo producto
+          que el propio costo). Por eso no se usan para filtrar ni para ordenar; verifica el precio real de mercado.</li>
+        <li><b>«Solo con valor»</b> aplica la compuerta de valor del build. Con <code>ranking-v4</code> descarta: sin costo,
+          costo &gt; $150.000 (caro para contraentrega), tipos de baratija (los parecidos cuestan &lt; $14.000), cuesta el
+          doble o más que sus parecidos, sin stock, título genérico o sin foto. En builds anteriores la compuerta aún
+          mira la ganancia del proveedor.</li>
+        <li><b>«sugerido &gt; 5 × costo»</b>: el sugerido es más de 5 veces lo que cobra el proveedor: casi seguro está
+          inflado (D-395).</li>
+        <li><b>Puntaje ★</b> (ej. 5,43): el entero es la seguridad (5 = la más alta), el primer decimal el valor y el
+          segundo las señales de producto establecido (variantes, proveedor verificado, ≥ 3 fotos, stock ≥ 100 y, con
+          <code>ranking-v4</code>, demanda). Con <code>ranking-v4</code> el valor es el precio frente a parecidos (5 = entre
+          el 20 % más barato, 3 = sin parecidos para comparar); en builds anteriores era la ganancia según el proveedor.</li>
         <li><b>Demanda</b>: dropshippers que separaron unidades del producto en un inventario propio y unidades que ya
           salieron. Es un indicio, no ventas confirmadas, y también significa más competencia entre dropshippers.</li>
       </ul>
@@ -82,13 +93,24 @@ export function ExplorerHelp({ m }) {
 // D-395: a suggested price above 5 × the supplier price is not excluded, but flagged
 export function MarkupWarning() {
   return (
-    <span className="chip sx-markup" title="Sugerido > 5 × el costo: verifique el precio de mercado antes de venderlo a ese precio">
+    <span className="chip sx-markup" title="Sugerido > 5 × el costo: casi seguro está inflado; verifica el precio de mercado antes de venderlo a ese precio">
       <AlertTriangle size={12} />sugerido &gt; 5 × costo
     </span>
   )
 }
 
 const pClass = (p) => (p == null ? '' : p >= 0.95 ? 'hi' : p >= 0.8 ? 'mid' : 'lo')
+
+// D-472 (a): «más barato que el 80 % de 40 parecidos» (price_position = share of same-type products that are cheaper)
+export function positionText(x) {
+  if (x?.price_position == null) {
+    return x?.n_peers != null ? `sin parecidos suficientes para comparar (${fmtN(x.n_peers)})` : null
+  }
+  const cheaperThan = 1 - x.price_position
+  return cheaperThan >= 0.5
+    ? `más barato que el ${pct(cheaperThan)} de ${fmtN(x.n_peers)} parecidos`
+    : `más caro que el ${pct(x.price_position)} de ${fmtN(x.n_peers)} parecidos`
+}
 
 export function ExplorerCard({ w, m, onOpen }) {
   const x = w.explorer || {}
@@ -101,7 +123,8 @@ export function ExplorerCard({ w, m, onOpen }) {
       <div className="thumb">
         <Img src={w.image} alt={w.canonical_title} />
         {x.score_m != null && (
-          <div className={`ws ${x.score_m >= 5 ? 'hot' : ''}`} title="Puntaje: seguridad (entero), margen (1.er decimal), señales (2.º decimal)">
+          <div className={`ws ${x.score_m >= 5 ? 'hot' : ''}`}
+            title={`Puntaje: seguridad (entero), ${x.value_basis === 'price_position' ? 'precio frente a parecidos' : 'ganancia según el proveedor'} (1.er decimal), señales (2.º decimal)`}>
             <Star size={11} style={{ verticalAlign: '-1px' }} /> {x.score_m.toLocaleString('es-CO', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
           </div>
         )}
@@ -129,15 +152,20 @@ export function ExplorerCard({ w, m, onOpen }) {
         </div>
 
         <div className="sx-money">
-          <div><span className="v2-muted">Costo</span><b>{money(x.sale_price)}</b></div>
-          <div><span className="v2-muted">Sugerido</span><b>{money(x.suggested_price)}</b></div>
-          <div className="sx-gain"><span className="v2-muted">Ganas</span><b>{money(x.margin_abs)}</b>
-            {x.margin_rel != null && <span className="v2-muted"> ({pct(x.margin_rel)})</span>}</div>
+          <div className="sx-cost" title="Lo que te cobra el proveedor: el único precio fiable"><span className="v2-muted">Costo</span><b>{money(x.sale_price)}</b></div>
+          <div title="Mediana de lo que cobran otros proveedores por productos parecidos (mismo tipo, por el nombre)">
+            <span className="v2-muted">Parecidos</span><b>{money(x.peer_cost_median)}</b></div>
+          <div className="sx-sugg" title="Precio de venta que sugiere el proveedor y la ganancia que saldría de él. No verificado: suele estar inflado; no se usa para filtrar ni ordenar">
+            <span className="v2-muted">Sugerido proveedor*</span><b>{money(x.suggested_price)}</b>
+            {x.margin_abs != null && <span className="v2-muted">* no verificado · ganarías {money(x.margin_abs)}</span>}</div>
         </div>
+        {positionText(x) && (
+          <div className={`sx-pos ${x.price_position != null && x.price_position < 0.4 ? 'good' : ''}`}>{positionText(x)}</div>
+        )}
 
         <div className="chips">
           {x.stock != null && <span className="chip" title="Unidades en stock (bodegas y variaciones)"><Package size={12} />{fmtN(x.stock)} u.</span>}
-          {signals.length > 0 && <span className="chip" title={signals.join(' · ')}>{signals.length}/4 señales</span>}
+          {signals.length > 0 && <span className="chip" title={signals.join(' · ')}>{signals.length}/{Object.keys(x.signals || {}).length || 4} señales</span>}
           {x.demand_users > 0 && (
             <span className="chip sx-demand" title={`Dropshippers con el producto en un inventario propio; ${fmtN(x.demand_units)} unidades ya salieron. Indicio, no ventas; también es competencia.`}>
               <TrendingUp size={12} />{plural(x.demand_users, 'dropshipper', 'dropshippers')}

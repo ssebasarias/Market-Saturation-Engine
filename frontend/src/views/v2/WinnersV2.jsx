@@ -2,7 +2,9 @@
 // A *winner* is a candidate (is_candidate). By default only candidates are listed; "ver todos los
 // clústeres" shows every scored PRODUCT cluster with its tier (H-151).
 // Saturation explorer (sat-v1, D-420): the chips "1 / hasta 2 / 3 / 4 proveedores" switch to the view "≤ m
-// suppliers" with its own filters (safety, margin, price, category) and cards.
+// suppliers" with its own filters (safety, price position, cost, category) and cards.
+// D-472 (a): the supplier's suggested price is inflated: the explorer leads with the cost and the price position among
+// same-type products; the «ganancia» (suggested − cost) is an optional filter marked «según el proveedor».
 // D-470: the initial view is the explorer with "hasta 2" preselected (same underlying set as the tester's
 // list, D-397) — a dropshipper lands on a page that already speaks in "proveedores/margen/observado", not on
 // the tester's raw candidate list. "Lista del tester" stays one chip-click away and keeps a direct URL
@@ -14,7 +16,7 @@ import { fetchOverviewV2, fetchWinnersV2 } from '../../api.js'
 import ClusterDrawer from './ClusterDrawer.jsx'
 import {
   DEFAULT_MIN_MARGIN, EXPLORER_ORDERINGS, ExplorerCard, ExplorerHelp, MarkupWarning, MIN_MARGIN_OPTIONS, MIN_MARGIN_PCT_OPTIONS, MIN_P_OPTIONS,
-  SEEN_OPTIONS, SupplierChips,
+  POSITION_OPTIONS, SEEN_OPTIONS, SupplierChips,
 } from './SaturationExplorer.jsx'
 import {
   BASES, BASIS_LABEL, CandidateBadge, DemoBanner, GATE_LABEL, Img, PBar, Pager, STATUSES, STATUS_LABEL, StatusBadge, TIERS,
@@ -27,7 +29,7 @@ const ORDERINGS = [
   ['p_low', 'P(S≤2)'],
   ['rank', 'Rank'],
   ['suppliers', 'Menos proveedores'],
-  ['margin', 'Margen'],
+  ['margin', 'Margen s/ proveedor (no verificado)'],
   ['rank_v2', 'Ranking v2 (valor)'],
 ]
 
@@ -70,7 +72,7 @@ function WinnerCard({ w, onOpen }) {
         <PBar p={w.p_low_saturation} upper={w.s_upper90} />
         <div className="meta">
           <span className="price v2-price">{priceRange(w.price_min, w.price_max)}</span>
-          <span className="chip margin">{marginPct(w.margin_est)} margen</span>
+          <span className="chip margin" title="Sale del precio sugerido del proveedor: no verificado, suele estar inflado (D-472)">{marginPct(w.margin_est)} margen s/ proveedor</span>
         </div>
         <div className="v2-card-foot">
           <span>{dominioLabel(w.dominio_uso) || 'sin categoría'}</span>
@@ -103,10 +105,11 @@ export default function WinnersV2() {
   const [maxSup, setMaxSup] = useState(() => (searchParams.get('vista') === 'tester' ? '' : '2'))
   const setView = (v) => { setMaxSup(v); setSeen(''); setSearchParams(v === '' ? { vista: 'tester' } : {}, { replace: true }) }
   const [xOrdering, setXOrdering] = useState('score_m')
-  const [onlyValue, setOnlyValue] = useState(true) // "solo con margen real": the value gate (no trinkets)
+  const [onlyValue, setOnlyValue] = useState(true) // "solo con valor": the value gate of the build (no trinkets)
   const [minP, setMinP] = useState('')
   const [minMargin, setMinMargin] = useState(DEFAULT_MIN_MARGIN)
   const [minMarginPct, setMinMarginPct] = useState('')
+  const [maxPosition, setMaxPosition] = useState('') // D-472 (a): price position among same-type products
   const [minPrice, setMinPrice] = useState('')
   const [maxPrice, setMaxPrice] = useState('')
   const [seen, setSeen] = useState('')
@@ -119,7 +122,7 @@ export default function WinnersV2() {
 
   useEffect(() => { fetchOverviewV2().then(setOv).catch(() => setOv(null)) }, [])
   useEffect(() => { setPage(1) }, [dq, status, basis, tier, dominio, ordering, candidate, deliverable, maxSup, xOrdering,
-    onlyValue, minP, minMargin, minMarginPct, dMinPrice, dMaxPrice, seen, scopeAll])
+    onlyValue, minP, minMargin, minMarginPct, maxPosition, dMinPrice, dMaxPrice, seen, scopeAll])
   useEffect(() => {
     // Cancel the previous request: a slower answer (or the 404 of page N with new filters, before the
     // page resets to 1) must not overwrite the newer one (H-195).
@@ -128,7 +131,7 @@ export default function WinnersV2() {
     const params = explorer
       ? {
           max_suppliers: maxSup, q: dq, dominio, ordering: xOrdering, deliverable: onlyValue ? 1 : undefined,
-          min_p: minP, min_margin: minMargin, min_margin_pct: minMarginPct,
+          min_p: minP, min_margin: minMargin, min_margin_pct: minMarginPct, max_position: maxPosition,
           min_price: dMinPrice === '' ? undefined : Number(dMinPrice), max_price: dMaxPrice === '' ? undefined : Number(dMaxPrice),
           suppliers: seen, scope: scopeAll ? 'all' : undefined, page,
         }
@@ -142,20 +145,20 @@ export default function WinnersV2() {
       .finally(() => { if (!ctrl.signal.aborted) setLoading(false) })
     return () => ctrl.abort()
   }, [dq, status, basis, tier, dominio, ordering, candidate, deliverable, page, explorer, maxSup, xOrdering, onlyValue,
-    minP, minMargin, minMarginPct, dMinPrice, dMaxPrice, seen, scopeAll])
+    minP, minMargin, minMarginPct, maxPosition, dMinPrice, dMaxPrice, seen, scopeAll])
 
   // Chip counts (meta.explorer_counts) with the explorer's value filters, in both modes: one small request
   useEffect(() => {
     const ctrl = new AbortController()
     fetchWinnersV2({
-      max_suppliers: maxSup || 1, page_size: 1, min_margin: minMargin, min_margin_pct: minMarginPct,
+      max_suppliers: maxSup || 1, page_size: 1, min_margin: minMargin, min_margin_pct: minMarginPct, max_position: maxPosition,
       min_price: dMinPrice === '' ? undefined : Number(dMinPrice), max_price: dMaxPrice === '' ? undefined : Number(dMaxPrice),
       dominio: explorer ? dominio : undefined,
     }, { signal: ctrl.signal })
       .then((d) => { if (!ctrl.signal.aborted) setCounts(d.explorer_counts || null) })
       .catch(() => {})
     return () => ctrl.abort()
-  }, [maxSup, explorer, minMargin, minMarginPct, dMinPrice, dMaxPrice, dominio])
+  }, [maxSup, explorer, minMargin, minMarginPct, maxPosition, dMinPrice, dMaxPrice, dominio])
 
   const byStatus = (candidate ? ov?.winners?.candidates_by_status : ov?.winners?.by_status) || {}
   const noun = explorer ? ['producto', 'productos'] : candidate ? ['ganador', 'ganadores'] : ['clúster', 'clústeres']
@@ -195,15 +198,19 @@ export default function WinnersV2() {
             title={`Probabilidad mínima de que lo vendan como máximo ${maxSup} proveedores`}>
             {MIN_P_OPTIONS.map(([v, l]) => <option key={v} value={v}>{l}</option>)}
           </select>
-          <select value={minMargin} onChange={(e) => setMinMargin(e.target.value)} aria-label="Ganancia mínima por venta"
-            title="Sugerido − precio del proveedor, por venta (mínimo $20.000, D-393)">
+          <select value={maxPosition} onChange={(e) => setMaxPosition(e.target.value)} aria-label="Precio frente a parecidos"
+            title="Posición del costo entre productos parecidos de otros proveedores (necesita un build con ranking-v4)">
+            {POSITION_OPTIONS.map(([v, l]) => <option key={v} value={v}>{l}</option>)}
+          </select>
+          <select value={minMargin} onChange={(e) => setMinMargin(e.target.value)} aria-label="Ganancia mínima según el proveedor"
+            title="Sugerido del proveedor − costo. No verificado: el sugerido suele estar inflado (D-472)">
             {MIN_MARGIN_OPTIONS.map(([v, l]) => <option key={v} value={v}>{l}</option>)}
           </select>
           <select value={minMarginPct} onChange={(e) => setMinMarginPct(e.target.value)} aria-label="Margen mínimo en porcentaje">
             {MIN_MARGIN_PCT_OPTIONS.map(([v, l]) => <option key={v} value={v}>{l}</option>)}
           </select>
-          <label className="sx-price" title="Precio del proveedor (lo que te cobra), en pesos">
-            Precio proveedor
+          <label className="sx-price" title="Costo: lo que te cobra el proveedor, en pesos">
+            Costo
             <input type="number" min="0" step="1000" inputMode="numeric" value={minPrice} placeholder="desde"
               onChange={(e) => setMinPrice(e.target.value)} aria-label="Precio mínimo" />
             <input type="number" min="0" step="1000" inputMode="numeric" value={maxPrice} placeholder="hasta"
@@ -216,8 +223,8 @@ export default function WinnersV2() {
           <select value={xOrdering} onChange={(e) => setXOrdering(e.target.value)} aria-label="Orden">
             {EXPLORER_ORDERINGS.map(([v, l]) => <option key={v} value={v}>Orden: {l}</option>)}
           </select>
-          <label className="v2-check" title="Descarta baratijas: precio del proveedor < $17.000, margen < 20 %, sin sugerido, sin stock, título genérico o sin foto">
-            <input type="checkbox" checked={onlyValue} onChange={(e) => setOnlyValue(e.target.checked)} />solo con margen real</label>
+          <label className="v2-check" title="Compuerta de valor del build. Con ranking-v4: sin costo, costo > $150.000, tipo de baratija, el doble o más que sus parecidos, sin stock, título genérico o sin foto">
+            <input type="checkbox" checked={onlyValue} onChange={(e) => setOnlyValue(e.target.checked)} />solo con valor</label>
           <label className="v2-check" title={`Muestra también los productos con hasta ${maxSup} proveedores vistos que no alcanzan la seguridad de la lista (80 %)`}>
             <input type="checkbox" checked={scopeAll} onChange={(e) => setScopeAll(e.target.checked)} />incluir los inseguros</label>
           <span className="nav-spacer" />

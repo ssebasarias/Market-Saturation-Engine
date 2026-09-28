@@ -280,6 +280,12 @@
 .sx-money .v2-muted { font-size: 11px; }
 .sx-money b { font-size: 13px; }
 .sx-gain b { color: var(--primary); }
+/* D-472 (a): the cost is the main figure; the supplier's suggested price is secondary and marked unverified */
+.sx-cost b { color: var(--text); font-size: 14px; }
+.sx-sugg b { font-weight: 500; color: var(--text-dim); }
+.sx-sugg .v2-muted { font-size: 10.5px; }
+.sx-pos { font-size: 12px; margin: 4px 0 2px; color: var(--text-dim); }
+.sx-pos.good { color: var(--primary); font-weight: 600; }
 .chip.sx-demand { color: var(--violet); border-color: rgba(139, 92, 246, .45); }
 @media (max-width: 640px) {
   .sx-chips-q { width: 100%; }
