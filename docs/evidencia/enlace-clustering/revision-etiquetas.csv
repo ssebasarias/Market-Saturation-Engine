@@ -1,0 +1,276 @@
+pair_id,pid_a,pid_b,label,confidence,reason,origin
+594647-1900584,594647,1900584,SAME,alta,mismo frasco y caja Tommy eau de toilette 100 ml,enlace:c1-v5
+2092953-2099543,2092953,2099543,SAME,alta,mismo tubo y caja Ceelike 7.5% nano-hidroxiapatita,enlace:ceelike
+539643-907209,539643,907209,SAME,media,misma caja Game Stick Lite 2.4G con dos mandos; B no muestra la memoria de 64 GB,enlace:b3-v5
+2032537-2113035,2032537,2113035,SAME,alta,misma caja Game Stick Lite 2.4G con dos mandos inalámbricos y stick HDMI,enlace:c2-c1
+583771-2159219,583771,2159219,DIFFERENT,alta,A lámpara cilíndrica negra enchufable; B lámpara USB cónica verde y blanca,enlace:b4-v5
+497430-2272345,497430,2272345,DIFFERENT,alta,A cable negro liso de 1.5 m; B cable trenzado rojo y negro de 3 m,enlace:c1-v5
+2041451-2157963,2041451,2157963,DIFFERENT,alta,A cajonera de 4 cajones con perchero; B zapatero de repisas abiertas con perchero,enlace:b4-v5
+1067470-1403853,1067470,1403853,SAME,media,zapatero metálico de 6 niveles con asas curvas arriba; foto A casera con las cajas,enlace:a1-v5
+2112088-2242065,2112088,2242065,DIFFERENT,media,freidoras de ventana parecidas pero 12 L frente a 8 L; la capacidad cambia el uso,enlace:c1-v5
+2272541-2277566,2272541,2277566,VARIANT,media,mismo corral octogonal plegable con huellas; cambia el color rosa frente a beige y gris,enlace:a1-v5
+2202696-2273748,2202696,2273748,SAME,media,misma olla a presión de aluminio con perilla negra y válvula roja; ninguno dice capacidad,enlace:b3-v5
+124419-1678641,124419,1678641,SAME,media,mismo kit de 11 piezas: 5 bandas tubulares; tobilleras; manijas; anclaje y bolsa,enlace:a1-v5
+184959-1101382,184959,1101382,DIFFERENT,alta,A dispensador redondo giratorio verde; B dispensador rectangular blanco de 6 columnas,enlace:b3-v5
+648280-1744107,648280,1744107,DIFFERENT,alta,A foto Invictus Victory EDT negro y dorado; B Invictus Victory Elixir azul; título A no cuadra,enlace:b4-v5
+729196-2135192,729196,2135192,SAME,media,mismo kit de 11 piezas de bandas tubulares con accesorios; precio A muy superior,enlace:a1-v5
+1636788-2279685,1636788,2279685,SAME,alta,mismo estuche rosa plegable de manicure con las mismas herramientas y colores,enlace:c1-v5
+692083-2120278,692083,2120278,DIFFERENT,alta,A joyero acrílico transparente de 4 cajones; B cofre de cuero de capas con asa y broche,enlace:b3-v5
+979943-2076740,979943,2076740,UNSURE,media,B sin fotos; título genérico de picador 14 piezas frente a picador con recipiente en A,enlace:a1-v5
+1327788-1951883,1327788,1951883,DIFFERENT,media,A kit de 5 piezas de agarre con caja y bolsa; B solo el hand grip ajustable,enlace:c2-c1
+1575138-2263751,1575138,2263751,SAME,media,misma cinta Boob Tape color piel en caja con el mismo diseño; cambia el tono de la foto,enlace:b4-v5
+919001-2105622,919001,2105622,DIFFERENT,baja,A faja de dos bandas con franjas solo laterales; B faja con franjas completas y tirante al hombro,enlace:a1-v5
+674289-932490,674289,932490,SAME,media,mismo escurridor negro sobre lavaplatos con cuchillero y canasta colgante; A no dice largo,enlace:c1-v5
+1265097-2131809,1265097,2131809,DIFFERENT,media,A banda deportiva delgada negra con panel lateral; B banda tejida gris gruesa; otro diseño,enlace:b4-v5
+1830519-2108908,1830519,2108908,VARIANT,alta,misma zapatilla con tres franjas doradas y la misma foto Ref D_S; cambia negro frente a blanco,enlace:b3-v5
+2148957-2273032,2148957,2273032,VARIANT,alta,mismo zapatero plegable en X de 5 niveles; cambia el color blanco frente a negro,enlace:c2-c1
+1739378-1906736,1739378,1906736,DIFFERENT,media,misma manguera expandible azul pero A dice 45 m y la caja de B dice 15 m,enlace:c1-v5
+397482-1441725,397482,1441725,SAME,alta,misma mini afeitadora cilíndrica dorada con relieve de buda,enlace:b4-v5
+704985-2078920,704985,2078920,SAME,media,mismos AirPods Pro 2 réplica con caja y accesorios; precios parecidos; ninguno es original,enlace:c2-c1
+211949-1180688,211949,1180688,VARIANT,media,misma pistola masajeadora tipo FH-320 con 4 cabezales; cambia el color negro frente a plateado,enlace:c2-c1
+1935096-2030744,1935096,2030744,SAME,media,misma crema Ceelike 7.5% nHAP 120 ml; cambia el diseño del empaque gris frente a lila,enlace:ceelike
+120720-2134678,120720,2134678,SAME,alta,mismo calentador de cera Pro-Wax100 con tapa transparente y perilla; B muestra tres colores,enlace:c2-c1
+403602-924735,403602,924735,SAME,media,mismo set de arte en maletín metálico con unicornio y el mismo interior de 4 bandejas,enlace:c1-v5
+1247936-1826809,1247936,1826809,VARIANT,media,misma mochila de viaje con hebillas laterales y puerto USB; cambia el color lila frente a beige,enlace:a1-v5
+1772940-2074093,1772940,2074093,SAME,media,mismo Sauvage réplica (A 65 mil; B 1.1 a 38 mil); precios del mismo rango; foto A del EDT,enlace:c1-v5
+1895147-1978453,1895147,1978453,SAME,alta,mismo cinturón térmico rosado con pantalla digital y correa gris,enlace:a1-v5
+2074881-2099543,2074881,2099543,VARIANT,alta,misma crema Ceelike 7.5% nHAP 120 ml; A es pack x2 y B una unidad,enlace:ceelike
+1969902-2115687,1969902,2115687,SAME,media,mismos AirPods Pro 3 réplica con caja y estuche; precios del mismo rango,enlace:b4-v5
+1737441-1912909,1737441,1912909,SAME,media,misma hombrera de gel negra con banda al pecho; cambia el modelo de la foto,enlace:a1-v5
+1047629-1748310,1047629,1748310,SAME,media,mismo termo digital de 500 ml con pantalla de temperatura en la tapa; mismos colores,enlace:a1-v5
+880878-2236274,880878,2236274,DIFFERENT,media,A pulidora rosada con perilla negra frontal; B pulidora redonda con perilla arriba; otro modelo,enlace:c2-c1
+1713843-1962729,1713843,1962729,DIFFERENT,media,A combo de 4 sueros (niacinamida; hialurónico; retinol; salicílico); B combo de 2; otro kit,enlace:b3-v5
+2030744-2099543,2030744,2099543,SAME,media,misma crema Ceelike 7.5% nHAP 120 ml; cambia el diseño del empaque lila frente a gris,enlace:ceelike
+2095865-2096241,2095865,2096241,VARIANT,baja,A sin fotos; mismo producto DÓLAR a igual precio y categoría; cambia verde-intenso frente a verde-morado,enlace:a1-v5
+1714564-2178938,1714564,2178938,SAME,alta,mismo difusor humidificador en forma de jarrón con acabado madera claro y oscuro,enlace:b4-v5
+138751-435492,138751,435492,VARIANT,alta,misma depiladora Flawless Brows en la misma caja; A el aparato negro y B el blanco,enlace:c2-c1
+865767-1525724,865767,1525724,DIFFERENT,media,A set de organizadores de ropa interior y medias; B set x3 para pantalones y camisas,enlace:c1-v5
+323240-394805,323240,394805,SAME,alta,mismo limpiavidrios magnético amarillo y azul con cuerda de seguridad,enlace:a1-v5
+752997-905975,752997,905975,DIFFERENT,media,A botella ancha Vacuum Sports con aro cromado y correa; B termo delgado con pantalla LED,enlace:c2-c1
+1943484-1975118,1943484,1975118,SAME,media,misma piedra depiladora de nano cristal en forma de huevo; varios colores en ambos,enlace:a1-v5
+1963760-2187334,1963760,2187334,DIFFERENT,alta,A lámpara cuadrada USB con asa de cinta; B lámpara cilíndrica enchufable con aro,enlace:b4-v5
+1987326-2280300,1987326,2280300,SAME,alta,mismo bastón plegable Trusty Cane con linterna y base de 4 patas,enlace:c1-v5
+30957-2270177,30957,2270177,SAME,alta,misma foto del kit de 5 mini bandas cerradas por niveles de resistencia,enlace:b4-v5
+1865636-1871552,1865636,1871552,SAME,alta,mismo triturador de ajo curvo de acero con mango negro,enlace:c2-c1
+720029-2231149,720029,2231149,SAME,alta,mismo lubricante Sen Intimo anal desensibilizante de 30 ml con la misma caja,enlace:a1-v5
+1582343-1741034,1582343,1741034,DIFFERENT,alta,A tenis Boss azul con talón a rayas; B tenis Boss blanco con suela gruesa estriada; otro modelo,enlace:b4-v5
+2138992-2165804,2138992,2165804,DIFFERENT,alta,A hervidor Sokany de acero SK-09023 de 0.8 L; B hervidor Sokany de vidrio con luz azul,enlace:c1-v5
+1816-420465,1816,420465,SAME,alta,misma foto del kit rojo de 4 bases con ruedas y palanca para mover muebles,enlace:b3-v5
+93726-2187334,93726,2187334,SAME,alta,misma foto de lámpara cilíndrica negra con luz azul; título A dice moscos,enlace:c2-c1
+2122411-2183098,2122411,2183098,DIFFERENT,baja,mismo Amber Oud Aqua Dubai pero A es combo con atomizador (+ P); B solo el perfume,enlace:b3-v5
+1549659-1969351,1549659,1969351,DIFFERENT,media,A bola voladora en forma de ovni con anillo y control naranja; B esfera redonda de paneles 10 cm; otro diseño,enlace:b3-v5
+1838758-1844017,1838758,1844017,SAME,alta,mismo frasco Deos de 30 cápsulas; misma etiqueta turquesa,enlace:c1-v5
+1475621-2060809,1475621,2060809,SAME,alta,misma cámara web 720p negra con franjas naranjas y base plegable,enlace:c1-v5
+1733487-1913524,1733487,1913524,SAME,media,mismo combo aguacate Shine Therapy cepillo secador + plancha verde; A dice 1.1 pero precio similar,enlace:c2-c1
+107196-1409670,107196,1409670,SAME,alta,misma mini consola estilo SNES con dos controles con cable,enlace:b3-v5
+618062-2155601,618062,2155601,SAME,alta,misma báscula de vidrio redonda con caja Personal Scale idéntica,enlace:b3-v5
+920547-1657723,920547,1657723,DIFFERENT,alta,A molinillo plástico negro con depósito transparente; B molino de cerámica marrón tipo tarro con manija de madera,enlace:b3-v5
+1340202-1943616,1340202,1943616,DIFFERENT,media,A bolso plegable simple 42x35 cm; B bolso expandible con fuelle inferior y correa para maleta; otro modelo,enlace:a1-v5
+1747634-2037337,1747634,2037337,DIFFERENT,media,A 212 VIP Wild Party frasco dorado texturizado; B 212 VIP clásico plateado; otra fragancia,enlace:b4-v5
+2193143-2271276,2193143,2271276,DIFFERENT,media,A suela blanca ondulada; B totalmente negro con suela negra; títulos Zoom KPZ vs Alpha Zoom Pro,enlace:b3-v5
+1091436-1875511,1091436,1875511,DIFFERENT,media,A marco blanco con LED en puntos y dos botones en el espejo; B marco negro con aro de luz continuo; otro diseño,enlace:b4-v5
+90524-694181,90524,694181,VARIANT,baja,jogger dama básico de felpa con puño; cambia color gris vs lila; confección genérica sin detalle distintivo,enlace:b3-v5
+1731733-1773026,1731733,1773026,SAME,alta,mismo perfume Lattafa Yara Candy; frasco rosado con aro dorado y caja floral idénticos,enlace:c2-c1
+1103673-1883691,1103673,1883691,VARIANT,alta,mismo CK One EDT; A caja de 200 ml vs B 100 ml; cantidad de consumible,enlace:b4-v5
+2094072-2127011,2094072,2127011,DIFFERENT,media,A mochila con frente transparente sin escotilla; B modelo astronauta con ventana burbuja redonda,enlace:c1-v5
+905007-2175309,905007,2175309,SAME,alta,mismo Dr.pen Ultima N2 blanco y rojo con la misma caja,enlace:b4-v5
+803773-916482,803773,916482,SAME,media,ambos Lacoste L.12.12 Rouge 1.1 de 100 ml; A usa foto de catálogo y B foto de la réplica,enlace:b3-v5
+1722987-2127814,1722987,2127814,DIFFERENT,alta,A cámara en forma de huevo con monitor vertical; B cámara de cabeza redonda con monitor horizontal,enlace:c1-v5
+2035721-2144077,2035721,2144077,DIFFERENT,alta,A chal masajeador en U beige con correas; B masajeador verde de pinza con manitos; otro mecanismo,enlace:b3-v5
+1076745-1467070,1076745,1467070,SAME,media,mismas gafas de sol negras con auriculares colgantes bluetooth; B muestra estuche y accesorios,enlace:c2-c1
+1186636-1969312,1186636,1969312,SAME,alta,mismo espumador recargable USB negro con dos cabezales y la misma caja,enlace:c1-v5
+2048484-2087692,2048484,2087692,SAME,alta,mismo frasco Rosabella Beetroot de 60 cápsulas; B solo añade fondo con logo del proveedor,enlace:c1-v5
+1713422-2177139,1713422,2177139,SAME,media,misma estufa eléctrica blanca de 2 puestos de espiral con 2 perillas y pilotos rojos,enlace:a1-v5
+1917431-2216162,1917431,2216162,SAME,alta,mismo calentador de biberón portátil blanco con pantalla redonda y botón,enlace:b4-v5
+2054485-2117761,2054485,2117761,VARIANT,media,mismo lápiz removedor de lunares con LCD de 9 niveles; A blanco; B rosado con opción blanca,enlace:c1-v5
+1194612-1610963,1194612,1610963,DIFFERENT,media,A nutria con concha luminosa; B elefante con barriga iluminada; otra línea de peluche relajante,enlace:a1-v5
+1978782-2213473,1978782,2213473,SAME,alta,mismo masajeador 3 en 1 cavitación EMS infrarrojo blanco con cabezal redondo,enlace:c1-v5
+1638877-2040826,1638877,2040826,SAME,media,B sin fotos pero título idéntico Aguaje 1000 ml x2 y proveedor B es la marca de la etiqueta de A,enlace:a1-v5
+916458-2255468,916458,2255468,SAME,media,misma caja réplica Aventus con errata CREDD de 100 ml; ambos 1.1 o contratipo; frasco en otro tono,enlace:b4-v5
+717262-1934878,717262,1934878,SAME,media,mismo esquinero telescópico de 4 bandejas triangulares con ganchos,enlace:a1-v5
+913402-1971211,913402,1971211,SAME,media,mismo escurridor negro de 3 niveles con portacubiertos y porta tabla; cambia el lado de montaje,enlace:c2-c1
+1924158-2037806,1924158,2037806,SAME,media,misma afeitadora dama 4 en 1 rosada con anillo dorado y 4 cabezales; A modelo GM-3074,enlace:c1-v5
+1926553-2178270,1926553,2178270,SAME,alta,misma lámpara proyector Star Master de estrellas con botones A B C; A muestra varios colores,enlace:a1-v5
+2175274-2194128,2175274,2194128,SAME,alta,misma selladora al vacío negra Vacuum Sealer con dos botones,enlace:b4-v5
+137084-2190516,137084,2190516,DIFFERENT,alta,A bandejas apilables con tapa y cuadrícula; B dispensador de huevos rodante de rampa,enlace:c2-c1
+323316-2051237,323316,2051237,DIFFERENT,media,A kit 5 en 1 con almohadilla de glúteos; B 3 en 1 solo abdomen y dos brazos,enlace:c1-v5
+908590-1947732,908590,1947732,DIFFERENT,media,A franja rectangular estriada junto al mango; B dos círculos junto al mango y rectángulo liso; otro molde,enlace:c2-c1
+316002-1940464,316002,1940464,SAME,alta,misma mini waflera redonda roja de 4 pulgadas,enlace:c1-v5
+913394-2193915,913394,2193915,SAME,alta,mismo cortador de papas de acero con palanca y rejilla,enlace:c2-c1
+844588-1034229,844588,1034229,DIFFERENT,media,A combo perfume 212 Sexy + perfumero; B solo el perfume 212 Sexy,enlace:b4-v5
+1735912-1884625,1735912,1884625,VARIANT,alta,mismo frasco Greensofg Isoflavonas de soya 100 unidades; A pack x3 vs B x1,enlace:c1-v5
+1592662-1968734,1592662,1968734,DIFFERENT,alta,A combo Asad + Khamrah + 2 perfumeros; B solo Khamrah con un perfumero,enlace:b3-v5
+847730-2106851,847730,2106851,SAME,alta,misma máquina Geemy GM-566 3 en 1 azul con tres cabezales,enlace:a1-v5
+153781-556435,153781,556435,SAME,alta,mismo masajeador Body Innovation blanco y rosado con cabezales intercambiables e infrarrojo,enlace:c2-c1
+689470-1974062,689470,1974062,VARIANT,alta,misma falda cargo de felpa con cordón y bolsillos laterales; cambia color rojo vs blanco,enlace:b3-v5
+426785-2279594,426785,2279594,UNSURE,media,A instalación lineal x200 LED mini; B título genérico con foto ilustrativa de bombillos grandes sin cantidad,enlace:b3-v5
+1081491-2150277,1081491,2150277,SAME,media,misma cámara PTZ doble lente con panel solar y dos antenas; B no dice si es 4G,enlace:b4-v5
+1938462-2040834,1938462,2040834,UNSURE,media,B sin fotos y título sin marca ni cantidad; A Betaglucanos Greensofg x2 frascos,enlace:a1-v5
+1994337-2079064,1994337,2079064,SAME,media,mismas gafas bluetooth negras de media montura superior con botones en la patilla,enlace:b3-v5
+2036460-2099543,2036460,2099543,SAME,alta,misma crema dental CEELIKE nano hidroxiapatita 7.5% de 120 ml,enlace:ceelike
+437397-473980,437397,473980,SAME,media,mismo maletín de arte rosado de 208 piezas con atril plegable,enlace:c1-v5
+271833-850961,271833,850961,SAME,alta,misma mini cámara A9 redonda negra con base magnética y wifi,enlace:a1-v5
+85304-1574403,85304,1574403,SAME,alta,mismo maletín de arte rosado de 208 piezas con atril; cambia solo el idioma de la caja,enlace:c2-c1
+703115-2056634,703115,2056634,DIFFERENT,alta,A carcasa rectangular con 9 paneles COB y botón; B carcasa redondeada con 6 paneles y control remoto,enlace:c1-v5
+1695005-2086270,1695005,2086270,SAME,media,mismo nebulizador de malla portátil blanco y azul con mascarilla; B más barato,enlace:c2-c1
+964437-1503852,964437,1503852,SAME,alta,mismo juego de copas y puntas de 46 piezas en maletín rojo con rache,enlace:c1-v5
+1649418-1907549,1649418,1907549,DIFFERENT,alta,A tensiómetro de brazo con LCD y 3 botones; B tensiómetro de muñeca con pantalla LED y voz,enlace:a1-v5
+1887878-2218729,1887878,2218729,SAME,alta,misma jabonera metálica de dos niveles con adhesivo y ganchos; misma foto,enlace:c1-v5
+202179-920718,202179,920718,VARIANT,media,mismo parche Mymi Wonder Patch Belly Wing; precio 13 mil vs 4 mil sugiere caja vs sobres sueltos,enlace:c1-v5
+1885521-2267540,1885521,2267540,DIFFERENT,media,cuerpo parecido pero A blanca solo café molido; B negra 3 en 1 con adaptadores de cápsulas y pantalla; precio 2x,enlace:b3-v5
+380766-1883626,380766,1883626,SAME,alta,mismo Versace Eros EDT 100 ml; misma caja y frasco,enlace:a1-v5
+1935096-2036460,1935096,2036460,SAME,alta,misma crema dental CEELIKE 7.5% nano-hidroxiapatita 120 ml; mismo tubo,enlace:ceelike
+55827-2021884,55827,2021884,DIFFERENT,media,A zapatero-perchero ancho de 5 repisas y 4 ganchos; B más angosto de 4 repisas y 6 ganchos,enlace:c1-v5
+1048657-1421358,1048657,1421358,SAME,media,mismo Bombshell EDP 100 ml; mismo frasco y lazo; la caja de A está retocada,enlace:b4-v5
+1867223-1943460,1867223,1943460,SAME,media,mismo embutidor manual de émbolo con tubo blanco tapas negras y 3 boquillas; mango varía por foto,enlace:b4-v5
+470201-1922742,470201,1922742,VARIANT,media,misma línea Bleu de Chanel; frasco de A sin texto EDP (posible EDT); B es EDP,enlace:a1-v5
+281043-1863812,281043,1863812,DIFFERENT,alta,A kit de 2 espejos redondos 360 pequeños; B espejo auxiliar grande en forma de D para lateral,enlace:b4-v5
+725025-1642800,725025,1642800,DIFFERENT,alta,A extractor rosado XN-8030 sin pantalla; B blanco con pantalla LCD y 4 botones,enlace:a1-v5
+2208868-2232947,2208868,2232947,DIFFERENT,alta,A estantería negra con ruedas 80x118x33 y una puerta; B gabinete blanco con varias puertas y panel,enlace:b3-v5
+2012645-2194307,2012645,2194307,SAME,alta,misma barra de dominadas cromada con 2 espumas negras de rayas naranjas,enlace:c1-v5
+210010-457553,210010,457553,SAME,alta,mismas gafas lupa Big Vision 160% con 2 luces LED en las esquinas,enlace:c1-v5
+1935096-2099543,1935096,2099543,SAME,alta,misma crema dental CEELIKE 7.5% nano-hidroxiapatita; mismo tubo,enlace:ceelike
+961234-2081885,961234,2081885,DIFFERENT,alta,A combo morral antirrobo tipo XD con 2 termos; B bolso de pecho rígido antirrobo,enlace:a1-v5
+1935096-2092953,1935096,2092953,SAME,media,misma pasta 7.5% nHAP 120 g con el mismo diseño; el tubo de B no muestra el logo CEELIKE,enlace:ceelike
+2087860-2095052,2087860,2095052,SAME,media,mismo frasco Blood Sugar Complex 60 cápsulas 20 ingredientes; A tapa la marca Toplux,enlace:a1-v5
+2020322-2088722,2020322,2088722,SAME,alta,mismo frasco Rosabella Beetroot 60 cápsulas 1300 mg,enlace:b3-v5
+100177-2133324,100177,2133324,VARIANT,media,A ofrece Geemy 3 en 1 azul GM-566 o dorada GM-595; B es la dorada GM-595 en la misma caja,enlace:a1-v5
+642820-2272856,642820,2272856,SAME,media,mismo kit de 3 bandas de tela verde rosa y lila con bolsa; cambia la etiqueta de la foto,enlace:a1-v5
+2002135-2185109,2002135,2185109,DIFFERENT,alta,A pulidor de mesa rojo con pedal; B A643 portátil blanco recargable con pantalla,enlace:b3-v5
+2215121-2227021,2215121,2227021,DIFFERENT,media,A calentador vertical compacto con pantalla redonda; B cilindro horizontal con display rojo y botones,enlace:b4-v5
+2148878-2165008,2148878,2165008,VARIANT,alta,mismo candado de huella con el mismo cuerpo y arco; A plateado y B negro,enlace:b3-v5
+1760965-1828503,1760965,1828503,DIFFERENT,media,sillas gamer con reposapiés de respaldo y costuras distintas; A rosa Ying Zuan aunque el título dice negra,enlace:b3-v5
+2139542-2240841,2139542,2240841,SAME,alta,mismo cinturón térmico de peluche gris con bolsillos para manos; misma foto,enlace:c1-v5
+2003508-2109346,2003508,2109346,VARIANT,media,mismo kit teclado y mouse Bluetooth en la misma caja; A rosado y B varios colores; la caja cambia 150 h vs 40 h,enlace:a1-v5
+764664-807228,764664,807228,VARIANT,media,mismo rizador automático inalámbrico con textura de rombos; B ofrece 3 colores incluido el gris-fucsia de A,enlace:b3-v5
+1992084-2013510,1992084,2013510,DIFFERENT,media,hidrolavadoras 48V parecidas pero pistola y batería distintas; A incluye maletín,enlace:c2-c1
+2094130-2256470,2094130,2256470,SAME,alta,mismo limpiador a vapor amarillo y negro con los mismos accesorios,enlace:b3-v5
+2074881-2092953,2074881,2092953,VARIANT,media,misma pasta 7.5% nHAP 120 g; A pack x2 y B unidad (sin logo CEELIKE en el tubo),enlace:ceelike
+468358-2219784,468358,2219784,DIFFERENT,baja,misma consola Sup pero B incluye control de segundo jugador; A consola sola negra,enlace:c1-v5
+1618464-1849226,1618464,1849226,DIFFERENT,media,A encendedor de arco grueso con base plana y LEDs; B modelo delgado con cola en punta y 5 colores,enlace:a1-v5
+2205228-2216288,2205228,2216288,SAME,media,mismo picatodo 2 L de acero con sello SUS304 y motor igual; cambia el grabado del vaso,enlace:c1-v5
+667727-875870,667727,875870,DIFFERENT,alta,A organizador de fieltro gris de 14 gorras en 2 columnas; B de puerta negro de 24 bolsillos con 3 ganchos,enlace:b3-v5
+1247335-2089750,1247335,2089750,SAME,alta,mismo quitamotas recargable verde con cabezal redondo y mango largo,enlace:a1-v5
+121474-1890116,121474,1890116,DIFFERENT,baja,original vs réplica; misma caja Remington Keratin Therapy pero precio 4x y B omite la marca,enlace:c1-v5
+1964122-2226812,1964122,2226812,SAME,alta,misma minicámara WiFi X5 cilíndrica negra con soporte,enlace:a1-v5
+2210296-2215154,2210296,2215154,DIFFERENT,alta,A cepillo rodillo quitapelos en caja; B guantes quitapelos para mascotas,enlace:b4-v5
+1316684-1947086,1316684,1947086,VARIANT,media,mismo micrófono inalámbrico F11 TX con peluche; A 1+1 y B F11-2 sugiere versión de 2 micrófonos,enlace:c2-c1
+2074298-2157539,2074298,2157539,VARIANT,alta,misma tabla de pilates plegable con bandas y rodilleras; A lila y B negra,enlace:c1-v5
+1935096-2074881,1935096,2074881,VARIANT,alta,misma crema dental CEELIKE 7.5% 120 ml; B pack x2,enlace:ceelike
+698142-1476433,698142,1476433,DIFFERENT,alta,A cámara exterior doble lente con antenas; B cámara de interior tipo domo con lente fija abajo,enlace:b4-v5
+765022-900236,765022,900236,SAME,alta,misma afeitadora VGR V-331 con la misma caja y accesorios; misma foto,enlace:c1-v5
+267972-1297972,267972,1297972,DIFFERENT,alta,A botella plegable delgada multicolor con mosquetón; B botella plegable ancha pastel con asa en la tapa,enlace:b4-v5
+2124267-2282081,2124267,2282081,SAME,media,misma careta facial completa con marco negro y filtro en el mentón,enlace:a1-v5
+882069-1363703,882069,1363703,SAME,alta,mismo tapete EMS Foot Massager con control redondo digital y el mismo estampado,enlace:b3-v5
+2125290-2219428,2125290,2219428,DIFFERENT,alta,A pistola hidrolavadora 48V con accesorios; B soplador-aspiradora GFJ-001,enlace:c1-v5
+443056-1958005,443056,1958005,SAME,alta,mismo zapatero Amazing Shoe Rack de 10 niveles y la misma caja,enlace:b4-v5
+2092704-2271452,2092704,2271452,DIFFERENT,alta,A limpiador a vapor de mano amarillo; B limpiador presurizado de tanque con pantalla y pistola,enlace:a1-v5
+402638-2230621,402638,2230621,VARIANT,media,mismo cepillo en U de silicona con mango de corazón; A rosado; B rosado y azul (posible x2),enlace:b4-v5
+202131-1924378,202131,1924378,SAME,alta,misma linterna llavero COB recargable con abrebotellas y mosquetón,enlace:c1-v5
+1873740-2176074,1873740,2176074,DIFFERENT,alta,A transmisor FM con perilla y 2 USB; B bloque más grande con cables retráctiles Tipo C y Lightning,enlace:b4-v5
+724696-1849807,724696,1849807,VARIANT,media,misma crema Beevana Pain Relief con veneno de abeja; A etiqueta amarilla 28 g y B verde 56 g,enlace:a1-v5
+1836366-2209935,1836366,2209935,SAME,alta,mismo limpiador de oídos en espiral blanco y azul con puntas de silicona,enlace:a1-v5
+2124631-2165812,2124631,2165812,SAME,alta,mismo humidificador cilíndrico blanco con base y tapa de madera y control remoto,enlace:c1-v5
+48824-130746,48824,130746,SAME,media,mismo pulidor tipo lápiz fucsia con 6 fresas y lijas; A cable USB y B adaptador de pared,enlace:a1-v5
+434464-1901423,434464,1901423,SAME,media,mismo perfume 212 Sexy de mujer 100 ml al mismo precio; la foto de B es un montaje con frascos redondos,enlace:c2-c1
+1896782-1921956,1896782,1921956,DIFFERENT,media,A Phantom EDT frasco plateado; B Phantom Parfum/Night frasco negro; otra fragancia de la línea,enlace:c2-c1
+2257320-2281208,2257320,2281208,SAME,media,misma cámara PTZ blanca de 3 antenas con aro azul y base negra; A es foto de ambiente,enlace:a3-v5
+731650-911584,731650,911584,SAME,media,mismo diadema estilo Max P9; caja A dice P9 Plus pero ambos títulos P9; colores iguales,enlace:a3-v5
+1048396-1142119,1048396,1142119,VARIANT,media,mismo kit bandeja 3 pares + delineador + pinza; B pague 1 lleve 2 (pack x2),enlace:a3-v5
+397275-1918536,397275,1918536,DIFFERENT,media,A jogger con puño elástico ajustado; B pantalón bota ancha con costura frontal,enlace:a3-v5
+1759582-2259833,1759582,2259833,DIFFERENT,alta,A pistola blanca/naranja con vaso rosa; B pistola azul tipo taladro con 2 baterías; otro modelo,enlace:a3-v5
+1213334-1888509,1213334,1888509,SAME,alta,mismo estuche blanco 7 en 1 con cepillo; lápiz y botón deslizante,enlace:a3-v5
+1691342-2130559,1691342,2130559,VARIANT,media,misma lima eléctrica de bebé con cabezal redondo y marcas 0-1-2; A rosada y B azul,enlace:a3-v5
+1916275-1922981,1916275,1922981,DIFFERENT,media,mismo Dark Blue 75 ml; A es combo con perfumero (atomizador) frente a perfume solo,enlace:a3-v5
+809665-1647016,809665,1647016,DIFFERENT,media,A combo armario 3 cuerpos + zapatero x6 (foto gris); B solo closet 3 cuerpos,enlace:a3-v5
+550942-2117819,550942,2117819,DIFFERENT,alta,A reno con franja transparente y paisaje; B mascota con ventana redonda y osito; otro diseño,enlace:a3-v5
+603040-1834795,603040,1834795,SAME,alta,mismo exprimidor eléctrico portátil gris con base blanca y verde y pico lateral,enlace:a3-v5
+90505-546039,90505,546039,VARIANT,baja,jogger básico igual (cordón; bolsillos; puño elástico); cambia color avena vs marfil; prenda genérica,enlace:a3-v5
+1158687-1895108,1158687,1895108,DIFFERENT,media,misma almohada de rodillas; A es combo + almohada cervical (64 mil) frente a cojín suelto,enlace:a3-v5
+333210-1212454,333210,1212454,SAME,alta,mismas gafas de sol bluetooth negras con auriculares colgando de las patas,enlace:a3-v5
+1842503-1944719,1842503,1944719,SAME,media,misma rodillera térmica negra con correas y botón lateral de encendido,enlace:a3-v5
+672026-2197311,672026,2197311,DIFFERENT,alta,A rallador con escurridor redondo blanco; B mandolina con tapa verde y recipiente gris,enlace:a3-v5
+1607447-1896562,1607447,1896562,SAME,alta,mismo sillón inflable en S café y negro con cojines cilíndricos,enlace:a3-v5
+2181878-2189003,2181878,2189003,SAME,alta,mismo frasco Flexacil Ultra 30 cápsulas; misma etiqueta,enlace:a3-v5
+947899-1852316,947899,1852316,SAME,media,mismo organizador sobre sanitario blanco de 3 niveles con patas curvas y uniones negras,enlace:a3-v5
+673526-1976352,673526,1976352,DIFFERENT,media,A blanco con toallero superior; B negro con postes de ganchos arriba y patas rectas,enlace:a3-v5
+963960-2217729,963960,2217729,DIFFERENT,alta,A estuche tipo mecha M25 con tapa robot; B estuche powerbank negro con pantalla Be Loud; otro modelo,enlace:a3-v5
+1079013-2141347,1079013,2141347,SAME,alta,mismo estante blanco de 2 niveles sobre tanque con 2 barras metálicas; B foto de la caja,enlace:a3-v5
+724205-1972952,724205,1972952,SAME,alta,mismo exprimidor eléctrico portátil gris con base blanca y verde y pico lateral,enlace:a3-v5
+1654453-1686512,1654453,1686512,DIFFERENT,media,mismo gel y gomitas; frasco A Shilajit negro normal vs B Shilajit Gold con otra fórmula,enlace:a3-v5
+1642779-1667719,1642779,1667719,SAME,media,mismo tenis tipo Air Force 1 blanco; A muestra además color negro,enlace:a3-v5
+2020089-2183795,2020089,2183795,SAME,media,mismo organizador blanco sobre sanitario de 3 niveles con curva lateral; ganchos y portarrollo,enlace:a3-v5
+1342617-1913375,1342617,1913375,SAME,alta,mismo par de tapetes absorbentes largo + corto; B usa la misma foto collage de A,enlace:a3-v5
+2182886-2262996,2182886,2262996,DIFFERENT,alta,A tenis negro/rosa con suela gruesa de tacos; B tenis negro con 3 franjas doradas y malla,enlace:a3-v5
+2014452-2021254,2014452,2021254,DIFFERENT,media,A morral de tela con parlante en bolsillo inferior; B bolso cuero sintético con parlante central,enlace:a3-v5
+2181486-2228530,2181486,2228530,VARIANT,media,mismo detector de voltaje sin contacto con 3 botones; A amarillo y B rojo; títulos dicen multímetro,enlace:a3-v5
+741288-2277407,741288,2277407,SAME,baja,misma diadema ósea con gancho y almohadilla redonda; foto B es un render parcial sin botones ni modelo,enlace:v5-cv2.8
+1561919-1644262,1561919,1644262,DIFFERENT,media,A es combo bolso antirrobo + audífonos F9 + reloj T500 (foto solo F9); B solo audífonos F9,enlace:v5-cv2.8
+2125281-2233156,2125281,2233156,SAME,alta,misma foto del termo Letal Shark 2 L degradado rosa-azul con correa y tapa,enlace:intra_cv2.8
+1725069-2217892,1725069,2217892,DIFFERENT,alta,A zapato formal negro de puntera lisa; B zapato casual azul con suela cosida marrón y ojales metálicos,enlace:intra_cv2.8
+926713-2179193,926713,2179193,DIFFERENT,media,A camiseta Colombia negra especial con franjas tricolor; B camiseta amarilla local 2022; otra equipación,enlace:v5-cv2.8
+2127230-2154588,2127230,2154588,SAME,alta,misma foto de tenis blanco con dorado sobre la caja; mismo modelo,enlace:intra_cv2.8
+1167306-2140043,1167306,2140043,VARIANT,media,misma bomba dispensadora USB para botellón con caño metálico; A blanca y B negra con ventana,enlace:intra_cv2.8
+2123535-2270197,2123535,2270197,DIFFERENT,media,ambos tenis Timberland con suela blanca; A café con logo naranja y llavero; B beige con panel grabado y ganchos,enlace:v5-cv2.8
+1626411-2075472,1626411,2075472,SAME,media,mismo estuche de destornilladores de precisión 115 piezas; misma distribución de puntas y palancas,enlace:intra_cv2.8
+1631901-1647964,1631901,1647964,VARIANT,media,mismo removedor eléctrico de callos cilíndrico con discos de lija y cable; A rosado y B negro,enlace:v5-cv2.8
+1194590-2228874,1194590,2228874,SAME,alta,misma foto de báscula de vidrio negra con líneas curvas y app; mismo modelo 180 kg,enlace:v5-cv2.8
+1863642-2107657,1863642,2107657,SAME,alta,mismo mango adaptador de micrófono de solapa con espuma negra; mismas fotos de catálogo,enlace:intra_cv2.8
+250896-2273051,250896,2273051,DIFFERENT,media,parches para várices de otra marca y empaque: A Sumifun 8 parches; B QIHUG 12 parches,enlace:v5-cv2.8
+301276-1991058,301276,1991058,SAME,alta,misma manija de seguridad con ventosas blanca y gris (Helping Handle),enlace:v5-cv2.8
+501820-2029047,501820,2029047,SAME,media,mismo computador de juguete Educativo Ordenador 2 en 1 con mouse; ambos muestran azul y rosa; B cuesta casi 2x,enlace:v5-cv2.8
+1605217-1862017,1605217,1862017,DIFFERENT,media,hand grip ajustable de resorte; A negro con contador de repeticiones en el mango; B verde sin contador,enlace:v5-cv2.8
+904077-2024189,904077,2024189,DIFFERENT,alta,A combo 2 rodilleras largas + 1 tobillera; B solo el par de rodilleras,enlace:intra_cv2.8
+860608-2206891,860608,2206891,DIFFERENT,media,espumador recargable de 2 cabezales pero otro cuerpo: A cilíndrico con botón redondo; B con collar metálico y panel,enlace:intra_cv2.8
+699434-1013080,699434,1013080,DIFFERENT,media,A mini selladora rosada con botón amarillo clásica; B selladora blanca de otro diseño con argolla,enlace:intra_cv2.8
+1054534-1112977,1054534,1112977,VARIANT,media,misma depiladora Yes Finishing Touch con cabezales y cable; A es pack 2x1 y B unidad,enlace:v5-cv2.8
+553625-1864752,553625,1864752,SAME,alta,misma foto del cepillo secador 5 en 1 gris y fucsia con sus cabezales (B en miniatura),enlace:intra_cv2.8
+2233569-2236861,2233569,2236861,SAME,media,B sin fotos pero título idéntico con la referencia K4675 mom bota recta destroyer y mismo precio,enlace:intra_cv2.8
+1887191-2132602,1887191,2132602,SAME,alta,misma mini esmeriladora inalámbrica turquesa con gatillo rojo y batería; mismo modelo,enlace:intra_cv2.8
+1894278-2144040,1894278,2144040,SAME,media,misma lámpara parlante medusa en cúpula con base de tela y botones (MAX 113); precio A 2x,enlace:v5-cv2.8
+2127289-2145988,2127289,2145988,SAME,alta,misma foto del tenis beige con tres franjas negras; título B genérico (A003 Flea) engañoso,enlace:intra_cv2.8
+459924-2117601,459924,2117601,DIFFERENT,alta,A tensiómetro de brazo con pantalla LCD y botones; B tensiómetro de muñeca con pantalla LED,enlace:intra_cv2.8
+1876593-2209692,1876593,2209692,DIFFERENT,media,original vs réplica: misma foto 212 Men 100 ml; A dice original a 295000 y B a 55000,enlace:v5-cv2.8
+2152507-2218973,2152507,2218973,VARIANT,media,mismos recipientes LUNCH BOX crema de acero; A 4 piezas sin bolso visible; B x3 con bolso térmico,enlace:v5-cv2.8
+1021377-1082770,1021377,1082770,DIFFERENT,alta,A pañalera morral gris con tarjetero; B pañalera azul acolchada con cueros marrones y portachupo,enlace:intra_cv2.8
+1033314-1628052,1033314,1628052,DIFFERENT,media,A combo 3 cacheteros CK + 3 pares de medias con pretina delgada; B 6 cacheteros con pretina ancha,enlace:v5-cv2.8
+801777-2074769,801777,2074769,DIFFERENT,media,A medias térmicas de mujer efecto piel translúcida; B medias térmicas de niña opacas negras,enlace:intra_cv2.8
+1895207-2220173,1895207,2220173,DIFFERENT,media,espumadores de pilas de otro modelo: A negro recto en caja; B celeste de mango ondulado en blíster,enlace:v5-cv2.8
+918696-2262040,918696,2262040,DIFFERENT,alta,A trío top + biker + camisilla estilo Nike; B trío malla calada + top + biker estilo Alo,enlace:intra_cv2.8
+1731606-1832336,1731606,1832336,VARIANT,media,mismo tenis Adidas de dama de suela gruesa y paneles ondulados; A beige y B blanco con gris,enlace:intra_cv2.8
+1892882-2281058,1892882,2281058,DIFFERENT,media,A se titula repuesto de canastilla y su foto tiene canasta metálica; B balde completo con canasta plástica,enlace:intra_cv2.8
+1752582-1862389,1752582,1862389,VARIANT,media,mismo frasco verde Ashwagandha 5500mg 100 softgels; A es pack x2; etiqueta B añade KSM-66,enlace:v5-cv2.8
+790979-2122376,790979,2122376,UNSURE,alta,ambas fotos son el cartel PRIVADO; títulos sin información del artículo,enlace:v5-cv2.8
+123625-376064,123625,376064,SAME,media,mismo trípode aluminio 3110 (caja Tefeng TF-3110); título A menciona control que no se ve,enlace:v5-cv2.8
+907115-1722219,907115,1722219,SAME,alta,misma foto de máquina Professional con cable; 6 peinillas; caja 9 piezas,enlace:intra_cv2.8
+357190-2096647,357190,2096647,DIFFERENT,media,A Amber Oud Rouge (frasco con laterales rojos); B Amber Oud Gold Edition en estuche; otra fragancia,enlace:v5-cv2.8
+1886970-2093790,1886970,2093790,DIFFERENT,alta,A piscina redonda roja de 3 anillos Bestway; B piscina rectangular azul 150x99x51,enlace:intra_cv2.8
+647539-1910431,647539,1910431,VARIANT,alta,mismas Ray-Ban Round doble puente dorado; lente verde en A y café en B,enlace:v5-cv2.8
+1630275-1678269,1630275,1678269,SAME,alta,misma foto de 3 frascos en forma de torso 37 ml; título idéntico,enlace:intra_cv2.8
+934509-1907604,934509,1907604,VARIANT,media,mismo reloj tonneau con esfera de dragón; A caja negra con eslabones y B oro rosa con correa caucho,enlace:intra_cv2.8
+2132691-2239483,2132691,2239483,SAME,alta,misma foto del abrelatas eléctrico negro con cable USB y latas,enlace:intra_cv2.8
+1947598-2257261,1947598,2257261,DIFFERENT,media,ambos kits Total con taladro 20V 66Nm; A 165 piezas y B P20S 166 piezas con otra distribución del maletín,enlace:v5-cv2.8
+2159999-2187612,2159999,2187612,SAME,alta,misma foto del organizador negro de pared con cuchillero; ganchos y toallero,enlace:intra_cv2.8
+627301-865676,627301,865676,SAME,media,mismo mini calefactor de enchufe negro con rejilla ovalada; botones -/+ y switch rojo,enlace:v5-cv2.8
+472368-1709771,472368,1709771,DIFFERENT,alta,A pistola de masaje sola; B combo pistola Fascial Gun RH-320 más masajeador EMS mariposa,enlace:intra_cv2.8
+2250610-2263480,2250610,2263480,DIFFERENT,alta,A exprimidor cilíndrico recargable Citrus Juicer; B exprimidor de palanca naranja Electric Citrus Press,enlace:intra_cv2.8
+625528-2275653,625528,2275653,VARIANT,baja,réplicas tipo AirPods Max a precio similar; A plateada y B solo caja morada; calidad de réplica no verificable,enlace:intra_cv2.8
+400499-2161633,400499,2161633,DIFFERENT,alta,A Nike Pegasus 3D blanca con swoosh fucsia; B Nike rosada de suela gruesa estilo V2K; otro modelo,enlace:intra_cv2.8
+2181479-2190616,2181479,2190616,SAME,media,mismo limpiador a vapor amarillo y negro con los mismos accesorios; precio A 2x sin otra pista,enlace:intra_cv2.8
+1287153-1580783,1287153,1580783,SAME,media,mismo ventilador de techo con luz LED blanco y rosca E27 ajustable; B indica 25x11 cm,enlace:intra_cv2.8
+342401-751528,342401,751528,DIFFERENT,alta,A combo bastón extensible más linterna-bastón; B taser de mano tipo 928 con linterna,enlace:intra_cv2.8
+981882-1014361,981882,1014361,SAME,media,misma foto de Creed Aventus 100 ml con caja negra; B dice 3A; precio 1.7x sin otra pista,enlace:v5-cv2.8
+1031781-1679871,1031781,1679871,SAME,media,misma rodillera térmica negra USB con botón de encendido y correas de velcro,enlace:v5-cv2.8
+1642002-1959199,1642002,1959199,DIFFERENT,alta,combo distinto; A Yara más Good Girl azul; B Yara más Good Girl Blush rosado más perfumero,enlace:intra_cv2.8
+836984-1764416,836984,1764416,DIFFERENT,media,A Perry Ellis 360 mujer clásico (frasco amarillo); B sin fotos y título 360 RED que es otra fragancia,enlace:intra_cv2.8
+1946060-2161584,1946060,2161584,SAME,media,misma cobija de felpa con textura waffle; A muestra paleta de colores y B la negra,enlace:intra_cv2.8
+1899147-2159044,1899147,2159044,DIFFERENT,media,ambos escurridores negros de 3 niveles; A con asas arqueadas sobre el nivel superior; B sin arcos y otra estructura,enlace:v5-cv2.8
+1852698-2027154,1852698,2027154,SAME,baja,mismo forro negro impermeable para silla delantera con correa al cabezal; renders distintos,enlace:intra_cv2.8
+631104-714718,631104,714718,SAME,alta,misma foto de tenis blancos infantiles Spider-Man talla 21-33,enlace:intra_cv2.8
+89184-2209201,89184,2209201,SAME,alta,mismo bastón negro plegable de 4 tramos con mango T y anillo dorado y correa,enlace:v5-cv2.8
+1282876-2242974,1282876,2242974,DIFFERENT,alta,A coche gris tipo maleta con barra y manija café; B coche rosado con capota extensible y ruedas dobles,enlace:v5-cv2.8
+832626-968124,832626,968124,SAME,media,mismo JPG Le Beau Le Parfum lata verde y frasco torso; B añade obsequio sin especificar,enlace:intra_cv2.8
+2048186-2114918,2048186,2114918,SAME,alta,misma bolsa Microingredients oil of oregano 6000 mg con black seed oil 60 softgels,enlace:v5-cv2.8
+1564502-1953299,1564502,1953299,DIFFERENT,alta,A Montblanc Legend Red EDP 30 ml rojo; B Montblanc Legend EDT 100 ml negro; otra fragancia,enlace:v5-cv2.8
+1820354-1886825,1820354,1886825,SAME,media,mismo taladro tipo DeWalt 60V con anillo rojo y maletín de brocas; B muestra 2 baterías y A una visible,enlace:intra_cv2.8
+1651251-1974711,1651251,1974711,SAME,alta,mismo frasco Citrato de Magnesio Natural Health 100 unidades; B es arte promocional con Invima,enlace:intra_cv2.8

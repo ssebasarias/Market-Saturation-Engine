@@ -1,0 +1,11 @@
+pair_id,pid_a,pid_b,label,confidence,reason,origin
+2092953-2099543,2092953,2099543,SAME,alta,mismo tubo y caja Ceelike 7.5% nano-hidroxiapatita,enlace:ceelike
+1935096-2030744,1935096,2030744,SAME,media,misma crema Ceelike 7.5% nHAP 120 ml; cambia el diseño del empaque gris frente a lila,enlace:ceelike
+2074881-2099543,2074881,2099543,VARIANT,alta,misma crema Ceelike 7.5% nHAP 120 ml; A es pack x2 y B una unidad,enlace:ceelike
+2030744-2099543,2030744,2099543,SAME,media,misma crema Ceelike 7.5% nHAP 120 ml; cambia el diseño del empaque lila frente a gris,enlace:ceelike
+2036460-2099543,2036460,2099543,SAME,alta,misma crema dental CEELIKE nano hidroxiapatita 7.5% de 120 ml,enlace:ceelike
+1935096-2036460,1935096,2036460,SAME,alta,misma crema dental CEELIKE 7.5% nano-hidroxiapatita 120 ml; mismo tubo,enlace:ceelike
+1935096-2099543,1935096,2099543,SAME,alta,misma crema dental CEELIKE 7.5% nano-hidroxiapatita; mismo tubo,enlace:ceelike
+1935096-2092953,1935096,2092953,SAME,media,misma pasta 7.5% nHAP 120 g con el mismo diseño; el tubo de B no muestra el logo CEELIKE,enlace:ceelike
+2074881-2092953,2074881,2092953,VARIANT,media,misma pasta 7.5% nHAP 120 g; A pack x2 y B unidad (sin logo CEELIKE en el tubo),enlace:ceelike
+1935096-2074881,1935096,2074881,VARIANT,alta,misma crema dental CEELIKE 7.5% 120 ml; B pack x2,enlace:ceelike

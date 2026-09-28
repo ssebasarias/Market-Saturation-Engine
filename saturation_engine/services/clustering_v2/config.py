@@ -191,6 +191,47 @@ CLUSTER_V1: dict = {
     "component_alarm": 50,  # diagnostic only: connected component of the ACCEPT graph
 }
 
+#: Must-links (D-526): a trusted label SAME/VARIANT (``HUMAN_SAME`` for HUMAN and CLAUDE labels; ``HUMAN_VARIANT`` when
+#: both listings are of one supplier) or a judge SAME verdict (``JUDGE_SAME``).
+MUST_LINK_REASONS = ["HUMAN_SAME", "HUMAN_VARIANT", "JUDGE_SAME"]
+
+#: Clustering PRODUCT ``cluster-v2`` — **proposal** of the agente-enlace (D-526) against the over-partition of cv2.8
+#: (docs/evidencia/2026-09-28-enlace-clustering.md): ``CLUSTER_V1`` plus must-links. After the average linkage, the two
+#: clusters holding the ends of a must-link pair become one unless a vetoed pair (DIFFERENT label, confident judge
+#: DIFFERENT) would end inside or the result would exceed ``max_size`` (``agglomerative.merge_must_links``). In cv2.8
+#: 210 of the 211 pairs labelled SAME and 65 of the 87 judged SAME left in two clusters were there because the
+#: average link (all |A|·|B| pairs, a GRAY or missing pair counting 0) stayed under the cut (H-545). Measured on the
+#: cv2.8 decisions with bands-v5 (H-546, H-548): held-out labels (4 folds) precision 0.896 -> 0.904, recall 0.275 ->
+#: 0.324; a random cross-identity pair of each new merge is the same article 30/38 = 79 % (base purity of cv2.8
+#: clusters: 24/40 = 60 %). The label edges stay in the linkage: ``exclude_from_linkage`` (the option that keeps a
+#: 0.95 label edge from merging first) adds merges that are the same article only 18/30 = 60 % (not adopted).
+CLUSTER_V2: dict = {
+    **copy.deepcopy(CLUSTER_V1),
+    "version": "cluster-v2",
+    "must_link": {"mode": "post", "reasons": list(MUST_LINK_REASONS)},
+}
+
+#: Lab linkages measured and **not adopted** (D-527): the average over the observed pairs instead of all |A|·|B| pairs.
+#: ``cluster-lab-obs`` counts REJECT and GRAY pairs as 0 and leaves out only the pairs the retrieval never produced
+#: (the literal «a missing edge is not a 0»); ``cluster-lab-obs-r75`` also treats GRAY as unknown and asks the decided
+#: pairs (edges + REJECT) to cover >= 75 % of |A|·|B|. In cv2.8 the dilution comes mostly from GRAY pairs (29 % of
+#: |A|·|B| against 14 % never retrieved, H-545): the first barely merges more (held-out labels P 0.911 R 0.275, more
+#: suspicious chains); the second merges more but its new merges are the same article 15/30 = 50 % (H-547).
+CLUSTER_LAB_OBS: dict = {
+    **copy.deepcopy(CLUSTER_V1),
+    "version": "cluster-lab-obs",
+    "linkage": {"denominator": "observed", "observed_bands": ["REJECT", "GRAY"], "min_coverage": 0.0},
+}
+CLUSTER_LAB_OBS_R75: dict = {
+    **copy.deepcopy(CLUSTER_V1),
+    "version": "cluster-lab-obs-r75",
+    "linkage": {"denominator": "observed", "observed_bands": ["REJECT"], "min_coverage": 0.75},
+}
+
+#: Named PRODUCT clustering configurations (``build_clusters_v2 --cluster``; default ``cluster-v1``).
+CLUSTER_CONFIGS: dict[str, dict] = {"cluster-v1": CLUSTER_V1, "cluster-v2": CLUSTER_V2,
+                                    "cluster-lab-obs": CLUSTER_LAB_OBS, "cluster-lab-obs-r75": CLUSTER_LAB_OBS_R75}
+
 #: FAMILY level (D-065).
 FAMILY_V1: dict = {
     "version": "family-v1",

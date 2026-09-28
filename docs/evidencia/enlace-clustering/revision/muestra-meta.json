@@ -1,0 +1,53 @@
+{
+ "seed": 2026092811,
+ "plan": [
+  [
+   "A1",
+   "v5",
+   40
+  ],
+  [
+   "C1",
+   "v5",
+   40
+  ],
+  [
+   "C2",
+   "C1",
+   25
+  ],
+  [
+   "B3",
+   "v5",
+   30
+  ],
+  [
+   "B4",
+   "v5",
+   30
+  ]
+ ],
+ "stats": {
+  "A1>v5": {
+   "merge_events": 134,
+   "sampled": 40
+  },
+  "C1>v5": {
+   "merge_events": 1420,
+   "sampled": 40
+  },
+  "C2>C1": {
+   "merge_events": 420,
+   "sampled": 25
+  },
+  "B3>v5": {
+   "merge_events": 7361,
+   "sampled": 30
+  },
+  "B4>v5": {
+   "merge_events": 2772,
+   "sampled": 30
+  },
+  "ceelike": 10
+ }
+}

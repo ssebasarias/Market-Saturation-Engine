@@ -11,7 +11,7 @@ import numpy as np
 from saturation_engine.services.saturation_metrics import competition_tier
 
 from .agglomerative import (attach_accepted_clusters, attach_same_supplier_variants, average_linkage,
-                            component_sizes)
+                            component_sizes, merge_must_links)
 from .bands import ACCEPT, GRAY, SAME_SUPPLIER, Decisions, PairTable
 from .config import CLUSTER_V1
 from .data import Catalog
@@ -57,19 +57,57 @@ def attach_config(cluster_cfg: Mapping, bands_cfg: Mapping | None) -> dict | Non
     return dict(att) if att else None
 
 
+def must_link_mask(d: Decisions, ok: np.ndarray, ml: Mapping) -> np.ndarray:
+    """Pairs that are must-links (D-526): trusted labels SAME/VARIANT (``HUMAN_SAME`` for HUMAN and CLAUDE,
+    ``HUMAN_VARIANT`` between two listings of one supplier) and judge SAME verdicts (``JUDGE_SAME``)."""
+    return ok & np.isin(d.band, [ACCEPT, SAME_SUPPLIER]) & np.isin(d.reason.astype(str), list(ml["reasons"]))
+
+
 def cluster_products(cat: Catalog, pt: PairTable, d: Decisions, g: Graph | None = None,
                      cfg: Mapping = CLUSTER_V1) -> Partition:
-    """Average-linkage over ACCEPT + SAME_SUPPLIER edges with vetoes, then variants."""
+    """Average-linkage over ACCEPT + SAME_SUPPLIER edges with vetoes, then variants.
+
+    Options (all off in ``CLUSTER_V1``; D-525…D-529): ``must_link`` — the two ends of every trusted SAME label and
+    judge SAME verdict end in one cluster (``mode`` ``"pre"``: they are the groups the linkage starts from; ``"post"``:
+    their clusters are merged after the linkage), respecting vetoes and ``max_size``; ``linkage.denominator`` —
+    ``"observed"`` averages over the observed pairs (edges + pairs of ``linkage.observed_bands``, weight 0) instead of
+    all ``|A|·|B|`` pairs, with ``linkage.min_coverage``.
+    """
     g = g or Graph.build(cat, pt)
     ok = g.valid
     edge = ok & np.isin(d.band, [ACCEPT, SAME_SUPPLIER]) & (d.weight > 0)
     veto = ok & d.veto
+    ml = cfg.get("must_link")
+    ml_mode = (ml or {}).get("mode", "post")
+    if ml_mode not in ("pre", "post"):
+        raise ValueError(f"must_link.mode must be 'pre' or 'post', got {ml_mode!r}")
+    mlm = must_link_mask(d, ok, ml) if ml else np.zeros(len(d), dtype=bool)
+    if ml and ml.get("exclude_from_linkage"):
+        # D-526: a label edge weighs 0.95 (judge 0.90), above most automatic edges, so the average linkage merges its
+        # two listings first and may pull them out of their own clusters; left out of the linkage, the must-link
+        # merges the two clusters the other edges built
+        edge = edge & ~mlm
+    ml_info: dict = {}
+    init = None
+    if ml and ml_mode == "pre":
+        init, ml_info = merge_must_links(np.arange(len(cat), dtype=np.int64), g.na[mlm], g.nb[mlm], d.weight[mlm],
+                                         veto_i=g.na[veto], veto_j=g.nb[veto], max_size=cfg.get("max_size"))
+    lk = cfg.get("linkage") or {}
+    link_kw: dict = {}
+    if lk.get("denominator", "all") != "all":
+        om = ok & ~edge & np.isin(d.band, list(lk.get("observed_bands", ["REJECT", "GRAY"])))
+        link_kw = {"denominator": lk["denominator"], "obs_i": g.na[om], "obs_j": g.nb[om],
+                   "min_coverage": float(lk.get("min_coverage", 0.0))}
     res = average_linkage(
         len(cat), g.na[edge], g.nb[edge], d.weight[edge], float(cfg["cut"]),
         veto_i=g.na[veto], veto_j=g.nb[veto], max_size=cfg.get("max_size"),
         tighten_step=cfg.get("tighten_step", 0.01),
+        init_labels=init, tighten_keeps_init=init is not None, **link_kw,
     )
     labels = res.labels
+    if ml and ml_mode == "post":
+        labels, ml_info = merge_must_links(labels, g.na[mlm], g.nb[mlm], d.weight[mlm],
+                                           veto_i=g.na[veto], veto_j=g.nb[veto], max_size=cfg.get("max_size"))
     info: dict = {}
     if cfg.get("variant_attach", True):
         # weight 0 = not a variant link (bands-v2 SAME_SUPPLIER_MODEL_CODE; in bands-v1 fused >= 0.92 implies w > 0)
@@ -102,6 +140,11 @@ def cluster_products(cat: Catalog, pt: PairTable, d: Decisions, g: Graph | None 
         "n_variant_attached": sum(1 for v in info.values() if v[0] == "attach"),
         "n_variant_grouped": sum(1 for v in info.values() if v[0] == "group"),
         "n_attached_accepted": len(attach_info),
+        # D-526 / D-527: must-links (pairs, merged, already together, blocked by a veto or the size cap) and linkage
+        "must_link": ({"mode": ml_mode, "reasons": list(ml["reasons"]),
+                       "exclude_from_linkage": bool(ml.get("exclude_from_linkage")), **ml_info} if ml else None),
+        "linkage": {"denominator": lk.get("denominator", "all"), "observed_bands": lk.get("observed_bands"),
+                    "min_coverage": lk.get("min_coverage")} if lk else {"denominator": "all"},
         "accept_graph_max_component": int(comp.max()) if len(comp) else 0,
         "accept_graph_components_over_alarm": int((comp > cfg.get("component_alarm", 50)).sum()),
     }

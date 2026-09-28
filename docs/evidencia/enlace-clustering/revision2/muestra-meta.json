@@ -1,0 +1,17 @@
+{
+ "seed": 2026092811,
+ "plan": [
+  [
+   "A3",
+   "v5",
+   30
+  ]
+ ],
+ "stats": {
+  "A3>v5": {
+   "merge_events": 160,
+   "sampled": 30
+  },
+  "ceelike": 0
+ }
+}

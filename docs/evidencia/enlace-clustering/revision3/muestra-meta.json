@@ -1,0 +1,21 @@
+{
+ "seed": 2026092811,
+ "plan": [
+  [
+   "v5",
+   "cv2.8",
+   30
+  ]
+ ],
+ "stats": {
+  "v5>cv2.8": {
+   "merge_events": 5632,
+   "sampled": 30
+  },
+  "intra_cv2.8": {
+   "clusters_ge2_identities": 25077,
+   "sampled": 40
+  },
+  "ceelike": 0
+ }
+}

@@ -1,0 +1,60 @@
+pair_id,pid_a,pid_b,label,confidence,reason
+594647-1900584,594647,1900584,SAME,alta,mismo frasco y caja Tommy eau de toilette 100 ml
+2092953-2099543,2092953,2099543,SAME,alta,mismo tubo y caja Ceelike 7.5% nano-hidroxiapatita
+539643-907209,539643,907209,SAME,media,misma caja Game Stick Lite 2.4G con dos mandos; B no muestra la memoria de 64 GB
+2032537-2113035,2032537,2113035,SAME,alta,misma caja Game Stick Lite 2.4G con dos mandos inalámbricos y stick HDMI
+583771-2159219,583771,2159219,DIFFERENT,alta,A lámpara cilíndrica negra enchufable; B lámpara USB cónica verde y blanca
+497430-2272345,497430,2272345,DIFFERENT,alta,A cable negro liso de 1.5 m; B cable trenzado rojo y negro de 3 m
+2041451-2157963,2041451,2157963,DIFFERENT,alta,A cajonera de 4 cajones con perchero; B zapatero de repisas abiertas con perchero
+1067470-1403853,1067470,1403853,SAME,media,zapatero metálico de 6 niveles con asas curvas arriba; foto A casera con las cajas
+2112088-2242065,2112088,2242065,DIFFERENT,media,freidoras de ventana parecidas pero 12 L frente a 8 L; la capacidad cambia el uso
+2272541-2277566,2272541,2277566,VARIANT,media,mismo corral octogonal plegable con huellas; cambia el color rosa frente a beige y gris
+2202696-2273748,2202696,2273748,SAME,media,misma olla a presión de aluminio con perilla negra y válvula roja; ninguno dice capacidad
+124419-1678641,124419,1678641,SAME,media,mismo kit de 11 piezas: 5 bandas tubulares; tobilleras; manijas; anclaje y bolsa
+184959-1101382,184959,1101382,DIFFERENT,alta,A dispensador redondo giratorio verde; B dispensador rectangular blanco de 6 columnas
+648280-1744107,648280,1744107,DIFFERENT,alta,A foto Invictus Victory EDT negro y dorado; B Invictus Victory Elixir azul; título A no cuadra
+729196-2135192,729196,2135192,SAME,media,mismo kit de 11 piezas de bandas tubulares con accesorios; precio A muy superior
+1636788-2279685,1636788,2279685,SAME,alta,mismo estuche rosa plegable de manicure con las mismas herramientas y colores
+692083-2120278,692083,2120278,DIFFERENT,alta,A joyero acrílico transparente de 4 cajones; B cofre de cuero de capas con asa y broche
+979943-2076740,979943,2076740,UNSURE,media,B sin fotos; título genérico de picador 14 piezas frente a picador con recipiente en A
+1327788-1951883,1327788,1951883,DIFFERENT,media,A kit de 5 piezas de agarre con caja y bolsa; B solo el hand grip ajustable
+1575138-2263751,1575138,2263751,SAME,media,misma cinta Boob Tape color piel en caja con el mismo diseño; cambia el tono de la foto
+919001-2105622,919001,2105622,DIFFERENT,baja,A faja de dos bandas con franjas solo laterales; B faja con franjas completas y tirante al hombro
+674289-932490,674289,932490,SAME,media,mismo escurridor negro sobre lavaplatos con cuchillero y canasta colgante; A no dice largo
+1265097-2131809,1265097,2131809,DIFFERENT,media,A banda deportiva delgada negra con panel lateral; B banda tejida gris gruesa; otro diseño
+1830519-2108908,1830519,2108908,VARIANT,alta,misma zapatilla con tres franjas doradas y la misma foto Ref D_S; cambia negro frente a blanco
+2148957-2273032,2148957,2273032,VARIANT,alta,mismo zapatero plegable en X de 5 niveles; cambia el color blanco frente a negro
+1739378-1906736,1739378,1906736,DIFFERENT,media,misma manguera expandible azul pero A dice 45 m y la caja de B dice 15 m
+397482-1441725,397482,1441725,SAME,alta,misma mini afeitadora cilíndrica dorada con relieve de buda
+704985-2078920,704985,2078920,SAME,media,mismos AirPods Pro 2 réplica con caja y accesorios; precios parecidos; ninguno es original
+211949-1180688,211949,1180688,VARIANT,media,misma pistola masajeadora tipo FH-320 con 4 cabezales; cambia el color negro frente a plateado
+1935096-2030744,1935096,2030744,SAME,media,misma crema Ceelike 7.5% nHAP 120 ml; cambia el diseño del empaque gris frente a lila
+120720-2134678,120720,2134678,SAME,alta,mismo calentador de cera Pro-Wax100 con tapa transparente y perilla; B muestra tres colores
+403602-924735,403602,924735,SAME,media,mismo set de arte en maletín metálico con unicornio y el mismo interior de 4 bandejas
+1247936-1826809,1247936,1826809,VARIANT,media,misma mochila de viaje con hebillas laterales y puerto USB; cambia el color lila frente a beige
+1772940-2074093,1772940,2074093,SAME,media,mismo Sauvage réplica (A 65 mil; B 1.1 a 38 mil); precios del mismo rango; foto A del EDT
+1895147-1978453,1895147,1978453,SAME,alta,mismo cinturón térmico rosado con pantalla digital y correa gris
+2074881-2099543,2074881,2099543,VARIANT,alta,misma crema Ceelike 7.5% nHAP 120 ml; A es pack x2 y B una unidad
+1969902-2115687,1969902,2115687,SAME,media,mismos AirPods Pro 3 réplica con caja y estuche; precios del mismo rango
+1737441-1912909,1737441,1912909,SAME,media,misma hombrera de gel negra con banda al pecho; cambia el modelo de la foto
+1047629-1748310,1047629,1748310,SAME,media,mismo termo digital de 500 ml con pantalla de temperatura en la tapa; mismos colores
+880878-2236274,880878,2236274,DIFFERENT,media,A pulidora rosada con perilla negra frontal; B pulidora redonda con perilla arriba; otro modelo
+1713843-1962729,1713843,1962729,DIFFERENT,media,A combo de 4 sueros (niacinamida; hialurónico; retinol; salicílico); B combo de 2; otro kit
+2030744-2099543,2030744,2099543,SAME,media,misma crema Ceelike 7.5% nHAP 120 ml; cambia el diseño del empaque lila frente a gris
+2095865-2096241,2095865,2096241,VARIANT,baja,A sin fotos; mismo producto DÓLAR a igual precio y categoría; cambia verde-intenso frente a verde-morado
+1714564-2178938,1714564,2178938,SAME,alta,mismo difusor humidificador en forma de jarrón con acabado madera claro y oscuro
+138751-435492,138751,435492,VARIANT,alta,misma depiladora Flawless Brows en la misma caja; A el aparato negro y B el blanco
+865767-1525724,865767,1525724,DIFFERENT,media,A set de organizadores de ropa interior y medias; B set x3 para pantalones y camisas
+323240-394805,323240,394805,SAME,alta,mismo limpiavidrios magnético amarillo y azul con cuerda de seguridad
+752997-905975,752997,905975,DIFFERENT,media,A botella ancha Vacuum Sports con aro cromado y correa; B termo delgado con pantalla LED
+1943484-1975118,1943484,1975118,SAME,media,misma piedra depiladora de nano cristal en forma de huevo; varios colores en ambos
+1963760-2187334,1963760,2187334,DIFFERENT,alta,A lámpara cuadrada USB con asa de cinta; B lámpara cilíndrica enchufable con aro
+1987326-2280300,1987326,2280300,SAME,alta,mismo bastón plegable Trusty Cane con linterna y base de 4 patas
+30957-2270177,30957,2270177,SAME,alta,misma foto del kit de 5 mini bandas cerradas por niveles de resistencia
+1865636-1871552,1865636,1871552,SAME,alta,mismo triturador de ajo curvo de acero con mango negro
+720029-2231149,720029,2231149,SAME,alta,mismo lubricante Sen Intimo anal desensibilizante de 30 ml con la misma caja
+1582343-1741034,1582343,1741034,DIFFERENT,alta,A tenis Boss azul con talón a rayas; B tenis Boss blanco con suela gruesa estriada; otro modelo
+2138992-2165804,2138992,2165804,DIFFERENT,alta,A hervidor Sokany de acero SK-09023 de 0.8 L; B hervidor Sokany de vidrio con luz azul
+1816-420465,1816,420465,SAME,alta,misma foto del kit rojo de 4 bases con ruedas y palanca para mover muebles
+93726-2187334,93726,2187334,SAME,alta,misma foto de lámpara cilíndrica negra con luz azul; título A dice moscos
+2122411-2183098,2122411,2183098,DIFFERENT,baja,mismo Amber Oud Aqua Dubai pero A es combo con atomizador (+ P); B solo el perfume
