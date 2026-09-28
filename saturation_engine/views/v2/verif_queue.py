@@ -15,10 +15,23 @@ ranking-v2 usa los candidatos por ``rank``) y, por cada candidato, los pares que
     desconocido: el de ``candidate_pairs`` o, si el par no está, el de los centroides SigLIP) y que no estén ya en (a).
     Es el mismo producto con otra foto, el 53 % de los duplicados que se pierden junto a los candidatos (H-314). Uno por
     identidad (el de mayor coseno) y, como el kNN no mira el corte del build, pueden ser listados cargados después.
+(c) ``verif:nbr`` (D-475, H-495…H-499, agente-verif-3) — hasta ``nbr_visual`` vecinos por **foto** (kNN exacto sobre
+    ``product_embeddings``, SigLIP) y ``nbr_title`` por **título bge** (``product_title_embeddings``) de cada miembro
+    vendible, de otra identidad, del catálogo activo **vendible y con foto** (``url_image_s3``), fuera del clúster del
+    build, **sin piso de coseno** (ni ``min_title``/``min_visual`` de (a)/(b): H-480 halla que la copia perdida suele
+    ser uno de los 3 primeros vecinos por foto o por título del ganador aunque su coseno sea bajo, y el coseno visual
+    no separa copias de distintos). Reutiliza la auditoría de recobrado (``docs/evidencia/auditoria-recobrado/scripts``,
+    H-480…H-484): mismo par de consultas kNN, ahora contra la identidad del build y con las exclusiones de la cola.
+    Una consulta kNN **por producto** y lote (sin índice vectorial: ≈ 1–3 s cada una, H-352); nada carga todos los
+    embeddings en memoria. Desactivada por defecto (``nbr_visual=nbr_title=0``, D-475): se activa con
+    ``--verif-nbr-visual``/``--verif-nbr-title`` (o el atajo ``--verif-nbr``) > 0.
 
 Excluye los pares con etiqueta de ``label_sources`` (HUMAN y CLAUDE en el script; solo HUMAN en la API, D-192) y los de
-``skip``; un par que toca a dos candidatos sale una vez (el de mejor rango). Tope por candidato ``per_candidate`` (12;
-los vecinos de texto tienen reservados sus huecos) y total ``total`` (1,600).
+``skip``; un par que toca a dos candidatos sale una vez (el de mejor rango); (c) además excluye los pares que (a)/(b)
+**ya eligieron de verdad** para el mismo candidato (después de sus pisos y del tope por identidad, antes del recorte
+de ``per_candidate``) — no lo que solo intentaron y descartaron: el vecino con la misma foto que (b) quita por
+``strong_cos`` sigue disponible para (c), que es justo el caso que H-480 pide recobrar. Tope por candidato
+``per_candidate`` (12; los vecinos de texto y de (c) tienen reservados sus huecos) y total ``total`` (1,600).
 
 Coste (H-352): (a) usa los índices de ``pair_decisions`` (2.8 s para los 109 miembros del top-100 de ``cv2.5``); (b)
 recorre ``product_title_embeddings`` una vez por bloque de candidatos, sin índice vectorial: con bge-m3 (vectores de
@@ -67,10 +80,13 @@ from .common import SIGNAL_COLUMNS, OptionalTables, fetch_dicts, pair_key, to_fl
 
 ORIGIN_TOP = "verif:top"
 ORIGIN_TEXT = "verif:text"
+ORIGIN_NBR = "verif:nbr"
 RELATION_TOP = "verif_top"
 RELATION_TEXT = "verif_text"
+RELATION_NBR = "verif_nbr"
 TEXT_MODELS = {"bge": "emb_bge", "minilm": "emb_minilm"}
 TEXT_LANE = "verif_text_knn"
+NBR_LANES = {"visual": "verif_nbr_visual", "title": "verif_nbr_title"}  # (c): de qué kNN vino cada vecino
 
 
 @dataclass(frozen=True)
@@ -92,6 +108,12 @@ class VerifOptions:
     # menor), así que el o los pares más fuertes de cada identidad sobreviven siempre.
     min_title: float = 0.0  # piso de título ((a): máx. de title_cos_minilm/bge; (b): coseno del kNN), 0.0 = sin piso
     min_visual: float = 0.0  # piso de visual_cos (solo si se conoce; nulo pasa siempre), 0.0 = sin piso
+    # D-475 (agente-verif-3, H-495…H-499): sub-cola (c) verif:nbr, desactivada por defecto (0 = sin cambio de
+    # comportamiento, como D-455). K vecinos por foto (SigLIP) y por título bge de otra identidad, sin piso de
+    # coseno ni los pisos min_title/min_visual de arriba (H-480: la copia perdida suele estar entre los 3 primeros
+    # vecinos con coseno bajo o alto por igual).
+    nbr_visual: int = 0  # vecinos por foto por miembro vendible, 0 = sin verif:nbr por foto (recomendado 3)
+    nbr_title: int = 0  # vecinos por título bge por miembro vendible, 0 = sin verif:nbr por título (recomendado 3)
 
     def validate(self) -> None:
         if not 1 <= self.top <= 5000:
@@ -112,6 +134,8 @@ class VerifOptions:
             raise ValueError("max_per_identity debe ser >= 0 (0 = sin tope)")
         if not 0.0 <= self.min_title <= 1.0 or not 0.0 <= self.min_visual <= 1.0:
             raise ValueError("min_title y min_visual deben estar en [0, 1]")
+        if not 0 <= self.nbr_visual <= 50 or not 0 <= self.nbr_title <= 50:
+            raise ValueError("nbr_visual y nbr_title deben estar entre 0 (desactivado) y 50")
 
 
 # ── lectura ───────────────────────────────────────────────────────────────────
@@ -277,6 +301,75 @@ def text_neighbours(ot: OptionalTables, build: str, member_pids: Sequence[int], 
     return fetch_dicts(sql, params, jit=False)
 
 
+def _photo_expr(alias: str) -> str:
+    return f"({alias}.url_image_s3 IS NOT NULL AND {alias}.url_image_s3 <> '')"
+
+
+SQL_NBR_VISUAL = f"""
+    WITH q AS (SELECT embedding_visual AS v FROM product_embeddings WHERE product_id = %s)
+    SELECT e.product_id, 1 - (e.embedding_visual <=> q.v) AS cos
+    FROM q, product_embeddings e
+    JOIN products p ON p.product_id = e.product_id
+    LEFT JOIN supplier_groups g ON g.supplier_id = p.supplier_id AND g.version = %s
+    LEFT JOIN cluster_membership_v2 cm ON cm.product_id = e.product_id AND cm.level = 'PRODUCT'
+                                       AND cm.build_version = %s
+    WHERE e.product_id <> %s AND {_sellable('p')} AND {_photo_expr('p')}
+      AND COALESCE(g.group_id, p.supplier_id) <> ALL(%s)
+      AND (cm.cluster_id IS NULL OR cm.cluster_id <> %s)
+    ORDER BY e.embedding_visual <=> q.v, e.product_id
+    LIMIT %s
+"""
+
+SQL_NBR_TITLE = f"""
+    WITH q AS (SELECT emb_bge AS v FROM product_title_embeddings WHERE product_id = %s AND emb_bge IS NOT NULL)
+    SELECT t.product_id, 1 - (t.emb_bge <=> q.v) AS cos
+    FROM q, product_title_embeddings t
+    JOIN products p ON p.product_id = t.product_id
+    LEFT JOIN supplier_groups g ON g.supplier_id = p.supplier_id AND g.version = %s
+    LEFT JOIN cluster_membership_v2 cm ON cm.product_id = t.product_id AND cm.level = 'PRODUCT'
+                                       AND cm.build_version = %s
+    WHERE t.product_id <> %s AND t.emb_bge IS NOT NULL AND {_sellable('p')} AND {_photo_expr('p')}
+      AND COALESCE(g.group_id, p.supplier_id) <> ALL(%s)
+      AND (cm.cluster_id IS NULL OR cm.cluster_id <> %s)
+    ORDER BY t.emb_bge <=> q.v, t.product_id
+    LIMIT %s
+"""
+
+
+def nbr_neighbours(
+    ot: OptionalTables, build: str, sellable_pids: Sequence[int], cluster_of: Mapping[int, int],
+    idents_by_cluster: Mapping[int, Iterable[int]], ident_version: str | None, nbr_visual: int, nbr_title: int,
+) -> list[dict]:
+    """(c) ``verif:nbr`` (D-475, H-495…H-499): por cada miembro vendible, hasta ``nbr_visual`` vecinos por **foto**
+    (``product_embeddings``, SigLIP) y ``nbr_title`` por **título bge** (``product_title_embeddings``) de otra
+    identidad, del catálogo activo vendible y con foto, fuera del clúster del build — sin piso de coseno (reutiliza
+    las consultas de la auditoría de recobrado, ``docs/evidencia/auditoria-recobrado/scripts/s2_busqueda.py``).
+
+    Una consulta kNN por producto y por lente (visual/título); con ``nbr_visual=nbr_title=0`` no consulta nada.
+    """
+    if (nbr_visual <= 0 and nbr_title <= 0) or not sellable_pids:
+        return []
+    has_pe = ot.has("product_embeddings", "product_id", "embedding_visual")
+    has_te = ot.has("product_title_embeddings", "product_id", "emb_bge")
+    out: list[dict] = []
+    for pid in sellable_pids:
+        cid = cluster_of.get(pid)
+        idents = list(idents_by_cluster.get(cid) or ())
+        if cid is None or not idents:
+            continue
+        if nbr_visual > 0 and has_pe:
+            rows = fetch_dicts(SQL_NBR_VISUAL, [pid, ident_version, build, pid, idents, cid, nbr_visual], jit=False)
+            for r in rows:
+                out.append({"me": pid, "other": int(r["product_id"]), "cos": to_float(r["cos"]), "lane": "visual",
+                           "cluster_id": cid})
+        if nbr_title > 0 and has_te:
+            rows = fetch_dicts(SQL_NBR_TITLE, [pid, ident_version, build, pid, idents, cid, nbr_title], jit=False)
+            for r in rows:
+                out.append({"me": pid, "other": int(r["product_id"]), "cos": to_float(r["cos"]), "lane": "title",
+                           "cluster_id": cid})
+    return out
+
+
 def labeled_keys(keys: Iterable[tuple[int, int]], sources: Sequence[str]) -> set[tuple[int, int]]:
     """Pares de ``keys`` (``pid_a < pid_b``) con alguna etiqueta de ``sources``."""
     keys = sorted(set(keys))
@@ -332,15 +425,18 @@ def select_verif_pairs(
     text_rows: Sequence[Mapping],
     opts: VerifOptions,
     *,
+    nbr_rows: Sequence[Mapping] = (),
     exclude: Iterable[tuple[int, int]] = (),
     used: set | None = None,
     stats: dict | None = None,
 ) -> list[dict]:
     """Pares de la cola ``verif`` en orden de candidato. Puro (sin BD).
 
-    ``candidates``: ``{cluster_id, winner_rank, title, idents, members}`` en orden; ``top_rows`` / ``text_rows``: filas
-    de :func:`decision_pairs` / :func:`text_neighbours` con ``cluster_id`` (el del miembro) añadido; ``exclude``:
-    pares etiquetados o de otros lotes; ``used``: pares ya elegidos (se actualiza: un par sale una sola vez).
+    ``candidates``: ``{cluster_id, winner_rank, title, idents, members}`` en orden; ``top_rows`` / ``text_rows`` /
+    ``nbr_rows``: filas de :func:`decision_pairs` / :func:`text_neighbours` / :func:`nbr_neighbours` con
+    ``cluster_id`` (el del miembro) añadido; ``exclude``: pares etiquetados o de otros lotes; ``used``: pares ya
+    elegidos (se actualiza: un par sale una sola vez). (c) ``nbr_rows`` no pasa por ``eligible()`` (la propia consulta
+    de :func:`nbr_neighbours` ya excluye el mismo clúster e identidad) ni por los pisos de ``min_title``/``min_visual``.
     """
     used = set() if used is None else used
     stats = stats if stats is not None else new_stats()
@@ -351,6 +447,9 @@ def select_verif_pairs(
     text_by: dict[int, list[Mapping]] = defaultdict(list)
     for r in text_rows:
         text_by[int(r["cluster_id"])].append(r)
+    nbr_by: dict[int, list[Mapping]] = defaultdict(list)
+    for r in nbr_rows:
+        nbr_by[int(r["cluster_id"])].append(r)
 
     out: list[dict] = []
     for c in candidates:
@@ -419,12 +518,32 @@ def select_verif_pairs(
             stats["dropped_by_floor"] += len(b_rows) - len(kept_b)
             b_rows = kept_b
 
-        reserve = min(len(b_rows), opts.text_k)
-        n_a = min(len(a_rows), opts.per_candidate - reserve)
-        n_b = min(len(b_rows), opts.text_k, opts.per_candidate - n_a)
-        if len(a_rows) > n_a or len(b_rows) > n_b:
+        # (c) verif:nbr: sin piso ni eligible() (la consulta ya excluye clúster/identidad); solo dedup con lo que
+        # (a)/(b) terminan sacando de verdad — no con lo que solo «vieron» y descartaron (p. ej. el vecino con la
+        # misma foto que verif:text quita por strong_cos, H-480: es justo el caso que (c) debe poder recobrar) — y
+        # con lo ya etiquetado/elegido por otro candidato (D-475).
+        a_keys = {pair_key(int(r["pid_a"]), int(r["pid_b"])) for r in a_rows}
+        b_keys = {pair_key(int(r["me"]), int(r["other"])) for r in b_rows}
+        n_rows: list[Mapping] = []
+        seen_n: set[tuple[int, int]] = set()
+        for r in sorted(nbr_by.get(cid, []), key=lambda r: (-(_num(r.get("cos")) or 0.0), int(r["other"]))):
+            k = pair_key(int(r["me"]), int(r["other"]))
+            if k in seen_n or k in a_keys or k in b_keys:
+                continue
+            seen_n.add(k)
+            if k in exclude or k in used:
+                continue
+            n_rows.append(r)
+
+        reserve_b = min(len(b_rows), opts.text_k)
+        reserve_n = min(len(n_rows), opts.nbr_visual + opts.nbr_title)
+        n_a = min(len(a_rows), max(0, opts.per_candidate - reserve_b - reserve_n))
+        n_b = min(len(b_rows), opts.text_k, max(0, opts.per_candidate - n_a - reserve_n))
+        n_n = min(len(n_rows), reserve_n, max(0, opts.per_candidate - n_a - n_b))
+        if len(a_rows) > n_a or len(b_rows) > n_b or len(n_rows) > n_n:
             stats["candidates_capped"] += 1
-        picked = [(ORIGIN_TOP, r) for r in a_rows[:n_a]] + [(ORIGIN_TEXT, r) for r in b_rows[:n_b]]
+        picked = ([(ORIGIN_TOP, r) for r in a_rows[:n_a]] + [(ORIGIN_TEXT, r) for r in b_rows[:n_b]]
+                  + [(ORIGIN_NBR, r) for r in n_rows[:n_n]])
         room = opts.total - len(out)
         if room <= 0:
             stats["candidates_after_total_cap"] += 1
@@ -450,7 +569,7 @@ def select_verif_pairs(
                     "judge_priority": r.get("judge_priority"), "fused": _num(r.get("fused")),
                     "other_in_build": True,
                 })
-            else:
+            elif origin == ORIGIN_TEXT:
                 k = pair_key(int(r["me"]), int(r["other"]))
                 stats["text_in_candidate_pairs"] += int(bool(r.get("in_candidate_pairs")))
                 stats["text_other_outside_build"] += int(not r.get("other_in_build"))
@@ -465,6 +584,20 @@ def select_verif_pairs(
                     "winner_rank": c.get("winner_rank"), "winner_is_candidate": True, "band": r.get("band"),
                     "judge_priority": None, "fused": None, "text_cos": _num(r.get("cos")),
                     "other_in_build": bool(r.get("other_in_build")), "signals_fallback": sig,
+                })
+            else:  # ORIGIN_NBR (c): sin decisión previa (band=None); coseno crudo del kNN por foto o por título
+                k = pair_key(int(r["me"]), int(r["other"]))
+                lane = r.get("lane")
+                stats["nbr_by_lane"][str(lane)] += 1
+                sig = {col: None for col in SIGNAL_COLUMNS}
+                sig["visual_cos" if lane == "visual" else "title_cos_bge"] = _num(r.get("cos"))
+                sig["lanes"] = [NBR_LANES.get(lane, "verif_nbr")]
+                out.append({
+                    "pid_a": k[0], "pid_b": k[1], "origin": ORIGIN_NBR, "relation": RELATION_NBR,
+                    "winner_cluster_id": cid, "winner_cluster_title": c.get("title"),
+                    "winner_rank": c.get("winner_rank"), "winner_is_candidate": True, "band": None,
+                    "judge_priority": None, "fused": None, "nbr_lane": lane, "nbr_cos": _num(r.get("cos")),
+                    "signals_fallback": sig,
                 })
             stats["by_origin"][origin] += 1
             used.add(k)
@@ -481,6 +614,8 @@ def new_stats() -> dict:
         # D-455 (H-475…H-477): pares de (a)/(b) descartados por --verif-max-per-identity y
         # --verif-min-title/--verif-min-visual (0 con las opciones por defecto).
         "dropped_by_identity_cap": 0, "dropped_by_floor": 0,
+        # D-475 (H-495…H-499): pares de (c) verif:nbr elegidos, por lente (visual/title); vacío si nbr está apagado.
+        "nbr_by_lane": Counter(),
     }
 
 
@@ -560,14 +695,20 @@ def verif_pairs(
             r["cluster_id"] = cluster_of[int(r["me"])]
         for r in text_rows:
             r["cluster_id"] = cluster_of[int(r["me"])]
+        nbr_rows = (nbr_neighbours(ot, build, sellable_pids, cluster_of,
+                                   {cid: cc["idents"] for cid, cc in by_cluster.items()}, ident_version,
+                                   opts.nbr_visual, opts.nbr_title)
+                   if (opts.nbr_visual or opts.nbr_title) else [])
         keys = {pair_key(int(r["pid_a"]), int(r["pid_b"])) for r in top_rows}
         keys |= {pair_key(int(r["me"]), int(r["other"])) for r in text_rows}
+        keys |= {pair_key(int(r["me"]), int(r["other"])) for r in nbr_rows}
         excluded = labeled_keys(keys, label_sources) | (keys & skip_set)
         say(f"verif: candidatos {i + 1}-{i + len(block)}: {len(top_rows)} pares de decisiones, "
-            f"{len(text_rows)} vecinos de texto, {len(excluded)} etiquetados u omitidos")
+            f"{len(text_rows)} vecinos de texto, {len(nbr_rows)} vecinos verif:nbr, {len(excluded)} etiquetados u "
+            f"omitidos")
         out += select_verif_pairs([by_cluster[int(c["cluster_id"])] for c in block], top_rows, text_rows,
                                   VerifOptions(**{**info["options"], "total": total - len(out)}),
-                                  exclude=excluded, used=used, stats=stats)
+                                  nbr_rows=nbr_rows, exclude=excluded, used=used, stats=stats)
     info["stats"] = stats_json(stats)
     info["run_total"] = total
     return out[:total], source, info
