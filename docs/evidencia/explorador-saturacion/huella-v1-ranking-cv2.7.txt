@@ -1,0 +1,8 @@
+-- 9.6 s
+filas | huella_v1_ranking | con_explorador
+116310 | 2c31f566ced8099900d6bad2d738654c | 0
+-- 1 filas
+-- 31.9 s
+filas | huella_v1_ranking | con_explorador
+116310 | 2c31f566ced8099900d6bad2d738654c | 114302
+-- 1 filas

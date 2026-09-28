@@ -72,9 +72,11 @@ __all__ = [
     "good_turing_coverage",
     "margin_est",
     "p_low_lower_bound",
+    "p_le",
     "p_low_saturation",
     "pessimistic_parameters",
     "posterior_s",
+    "s_credible_interval",
     "s_upper",
     "support_size",
     "verification_status",
@@ -318,6 +320,23 @@ def s_upper(post: Posterior, q: float = 0.90) -> int:
     """Upper credible bound: smallest ``s`` with ``P(S <= s) >= q`` (R04 §2.3 ``U90``)."""
     c = np.cumsum(post.pmf)
     return int(np.searchsorted(c, q - 1e-12))
+
+
+def p_le(post: Posterior, max_suppliers: Iterable[int] = (1, 2, 3, 4)) -> dict[int, float]:
+    """``{m: P(S <= m | data)}`` for each ``m`` (saturation explorer, D-420): the owner's rule ``S <= 2``
+    generalised to "at most ``m`` suppliers", read from the same posterior (``p_le(post)[2] == p_low_saturation``)."""
+    c = np.cumsum(post.pmf)
+    return {int(m): float(min(1.0, max(0.0, c[min(int(m), c.size - 1)]))) for m in max_suppliers}
+
+
+def s_credible_interval(post: Posterior, level: float = 0.90) -> tuple[int, int]:
+    """Equal-tailed credible interval of ``S``: ``(lo, hi)`` with ``P(S < lo) <= (1-level)/2`` and
+    ``P(S <= hi) >= (1+level)/2`` (``(1, 3)`` = "between 1 and 3 suppliers, 90 %"). ``S >= 1`` always."""
+    c = np.cumsum(post.pmf)
+    tail = (1.0 - float(level)) / 2.0
+    lo = int(np.searchsorted(c, tail + 1e-12, side="left"))
+    hi = int(np.searchsorted(c, 1.0 - tail - 1e-12, side="left"))
+    return max(1, lo), max(1, hi)
 
 
 def pessimistic_parameters(rho: float, q: Sequence[float], n0: float = 30.0,

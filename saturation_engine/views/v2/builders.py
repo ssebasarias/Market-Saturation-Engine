@@ -9,6 +9,7 @@ from rest_framework.response import Response
 
 from saturation_engine.models import ClusterV2, WinnerV2
 from saturation_engine.services.winners_v2 import evidence as ev_basis
+from saturation_engine.services.winners_v2 import ranking as rk
 
 from .common import (
     OptionalTables,
@@ -180,6 +181,75 @@ def winner_identity_version(w: WinnerV2 | None, c: ClusterV2 | None = None) -> s
     return c.supplier_identity_version if c is not None else None
 
 
+#: Risk bands of the explorer order (ranking-v2 §12.3): lfdr = 1 − P(S ≤ m) ≤ 0.01 … 0.20 → 5 … 1
+EXPLORER_LFDR_EDGES: tuple[float, ...] = tuple(rk.RANKINGS[rk.RANKING_V2]["order"]["lfdr_edges"])
+EXPLORER_M = (1, 2, 3, 4)
+#: D-395: a suggested price above this multiple of the supplier price is not excluded but flagged on every card
+#: («sugerido > 5 × el costo: verifique el precio de mercado»)
+MARKUP_WARNING_RATIO = 5.0
+
+
+def markup_warning(markup) -> bool | None:
+    """``markup`` (median suggested / sale of the gate) above ``MARKUP_WARNING_RATIO``; None when unknown."""
+    try:
+        return None if markup is None else float(markup) > MARKUP_WARNING_RATIO
+    except (TypeError, ValueError):
+        return None
+
+
+def card_markup_warning(w: WinnerV2 | None) -> bool | None:
+    """D-395 flag of a card: the explorer's gate values, else the ranking's (candidates of a ranked build)."""
+    if w is None:
+        return None
+    for bd in (getattr(w, "explorer_breakdown", None), w.ranking_breakdown):
+        if isinstance(bd, dict):
+            m = ((bd.get("gate") or {}).get("values") or {}).get("markup")
+            if m is not None:
+                return markup_warning(m)
+    return None
+
+
+def winner_explorer(w: WinnerV2 | None, m: int | None = None) -> dict | None:
+    """Saturation explorer block of a winner (``sat-v1``, D-420): P(S ≤ m) for m = 1…4, the credible interval of S,
+    the smallest view, the value gate and its values, the demand hint and, for a chosen ``m``, the explorer score
+    ``band(P(S ≤ m)) + value_score``. None when the build was not scored with the explorer."""
+    if w is None or getattr(w, "explorer_version", None) is None:
+        return None
+    xb = w.explorer_breakdown if isinstance(w.explorer_breakdown, dict) else {}
+    gate = xb.get("gate") or {}
+    vals = gate.get("values") or {}
+    p = {str(k): getattr(w, f"p_le{k}") for k in EXPLORER_M}
+    score_m = None
+    if m is not None and p.get(str(m)) is not None:
+        score_m = round(rk.lfdr_band(p[str(m)], EXPLORER_LFDR_EDGES) + float(w.value_score or 0.0), 6)
+    order = xb.get("order") or {}
+    return {
+        "version": w.explorer_version,
+        "p_le": p,
+        "s_ci90": xb.get("s_ci90"),
+        "p_source": xb.get("p_source"),
+        "view_m": w.sat_view_m,
+        "not_eligible": xb.get("not_eligible") or {},
+        "gate_passed": w.gate_passed,
+        "gate_failed": [str(x) for x in (gate.get("failed") or [])],
+        "sale_price": w.value_sale_price,
+        "suggested_price": vals.get("suggested_price"),
+        "margin_abs": w.value_margin_abs,
+        "margin_rel": w.value_margin_rel,
+        "margin_bounded": order.get("margin_bounded"),
+        "markup": vals.get("markup"),
+        "markup_warning": markup_warning(vals.get("markup")),
+        "stock": vals.get("stock_total"),
+        "established": order.get("established"),
+        "signals": order.get("signals"),
+        "value_score": w.value_score,
+        "score_m": score_m,
+        "demand_users": w.demand_users,
+        "demand_units": w.demand_units,
+        "image": vals.get("image_url"),
+    }
+
+
 def winner_detail(w: WinnerV2 | None) -> dict | None:
     if w is None:
         return None
@@ -192,6 +262,7 @@ def winner_detail(w: WinnerV2 | None) -> dict | None:
         "verification_log": verification_entries(w.verification_log),
         "build_version": w.build_version,
         "ranking": winner_ranking(w),
+        "explorer": winner_explorer(w),
     }
 
 
@@ -244,8 +315,10 @@ def cluster_summaries(
     return out
 
 
-def winner_cards(winners: Sequence[WinnerV2], ot: OptionalTables) -> list[dict]:
-    """Winner cards; ``winners`` must be fetched with ``select_related('cluster', 'cluster__parent')``."""
+def winner_cards(winners: Sequence[WinnerV2], ot: OptionalTables, *, m: int | None = None) -> list[dict]:
+    """Winner cards; ``winners`` must be fetched with ``select_related('cluster', 'cluster__parent')``.
+
+    ``m`` (``?max_suppliers=``): the explorer block carries ``score_m`` for that view."""
     if not winners:
         return []
     clusters = [w.cluster for w in winners]
@@ -258,6 +331,7 @@ def winner_cards(winners: Sequence[WinnerV2], ot: OptionalTables) -> list[dict]:
         c = w.cluster
         s = summaries[c.cluster_id]
         parent = c.parent
+        xp = winner_explorer(w, m)
         cards.append(
             {
                 "winner_id": w.pk,
@@ -294,6 +368,10 @@ def winner_cards(winners: Sequence[WinnerV2], ot: OptionalTables) -> list[dict]:
                 "family_id": parent.cluster_id if parent else None,
                 "family_title": parent.canonical_title if parent else None,
                 "build_version": c.build_version,
+                "explorer": xp,
+                "markup_warning": card_markup_warning(w),
             }
         )
+        if xp is not None and not cards[-1]["image"] and xp.get("image"):
+            cards[-1]["image"] = xp["image"]
     return cards

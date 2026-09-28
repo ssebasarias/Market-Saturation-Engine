@@ -112,6 +112,19 @@ export default function ClusterDrawer({ clusterId, onClose }) {
               {d.coherence_mean != null && <Stat k="Coherencia" v={num(d.coherence_mean)} sub={`mín ${num(d.coherence_min)}`} />}
             </div>
             {w && <div className="v2-dpbar"><PBar p={w.p_low_saturation} upper={w.s_upper90} /></div>}
+            {w?.explorer && (
+              <div className="sx-dp" title="Explorador por saturación (sat-v1): probabilidad de que lo vendan como máximo m proveedores">
+                {['1', '2', '3', '4'].map((m) => (
+                  <span key={m} className={`chip ${w.explorer.view_m != null && w.explorer.view_m <= Number(m) ? 'margin' : ''}`}>
+                    P(S≤{m}) {pct(w.explorer.p_le?.[m])}
+                  </span>
+                ))}
+                {w.explorer.s_ci90 && <span className="chip">probable: {w.explorer.s_ci90[0] === w.explorer.s_ci90[1]
+                  ? fmtN(w.explorer.s_ci90[0]) : `${fmtN(w.explorer.s_ci90[0])}–${fmtN(w.explorer.s_ci90[1])}`} proveedores (90 %)</span>}
+                {w.explorer.demand_users > 0 && <span className="chip sx-demand">{plural(w.explorer.demand_users, 'dropshipper', 'dropshippers')} con inventario · {fmtN(w.explorer.demand_units)} u. salieron</span>}
+                {w.explorer.markup_warning && <span className="chip sx-markup">sugerido &gt; 5 × costo: verifique el precio de mercado</span>}
+              </div>
+            )}
 
             {d.children.length > 0 && (
               <section className="v2-sec">

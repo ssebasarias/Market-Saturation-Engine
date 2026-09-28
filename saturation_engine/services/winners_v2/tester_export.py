@@ -77,18 +77,23 @@ CSV_COLUMNS = [
 @dataclass(frozen=True)
 class PrivateInventory:
     """``private_product_inventories`` of one listing or of a cluster: entries (one per user and variation), distinct
-    users and units (negative stock counts 0). Entries of the listing's own supplier are left out."""
+    users and units (negative stock counts 0). Entries of the listing's own supplier are left out.
+
+    ``rotation`` (saturation explorer, D-425): units that left the private inventories, ``Σ max(last_quantity_separed −
+    stock, 0)`` per entry (semantics inferred, not confirmed with Dropi; H-414)."""
 
     entries: int = 0
     users: frozenset = field(default_factory=frozenset)
     stock: float = 0.0
+    rotation: float = 0.0
 
     @property
     def n_users(self) -> int:
         return len(self.users)
 
     def __add__(self, other: "PrivateInventory") -> "PrivateInventory":
-        return PrivateInventory(self.entries + other.entries, self.users | other.users, self.stock + other.stock)
+        return PrivateInventory(self.entries + other.entries, self.users | other.users, self.stock + other.stock,
+                                self.rotation + other.rotation)
 
 
 EMPTY_PRIVATE = PrivateInventory()
@@ -106,7 +111,7 @@ def summarize_private_inventory(entries, supplier_id: int | None = None) -> Priv
     """Pure: the ``private_product_inventories`` list of one listing -> counts (anything that is not a list = 0)."""
     if not isinstance(entries, list):
         return EMPTY_PRIVATE
-    n, users, stock = 0, set(), 0.0
+    n, users, stock, rotation = 0, set(), 0.0, 0.0
     for e in entries:
         if not isinstance(e, Mapping):
             continue
@@ -122,8 +127,10 @@ def summarize_private_inventory(entries, supplier_id: int | None = None) -> Priv
         n += 1
         if uid is not None:
             users.add(uid)
-        stock += _stock_units(e.get("stock"))
-    return PrivateInventory(n, frozenset(users), stock)
+        units = _stock_units(e.get("stock"))
+        stock += units
+        rotation += max(_stock_units(e.get("last_quantity_separed")) - units, 0.0)
+    return PrivateInventory(n, frozenset(users), stock, rotation)
 
 
 def cluster_private_inventory(product_ids: Iterable[int],

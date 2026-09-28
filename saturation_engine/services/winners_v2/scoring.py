@@ -42,6 +42,9 @@ from saturation_engine.services.saturation_metrics import ELIGIBLE_LISTING_KINDS
 
 from . import stats as st
 from .config import WINNERS_V1
+
+#: Maximum supplier counts of the saturation explorer (``explorer.M_VALUES``; D-420)
+EXPLORER_M = (1, 2, 3, 4)
 from .evidence import (
     ACCEPT,
     DIFFERENT,
@@ -190,6 +193,11 @@ class ClusterScore:
     price_min: float | None = None
     price_max: float | None = None
     n_accounts: int | None = None  # distinct accounts behind the k identities (D-221)
+    # saturation explorer (D-420): P(S <= m) for m = 1..4 from the same posterior, the 90 % credible interval of S and
+    # whether some sellable listing sells at >= price_min_cop (v1 hides that check behind "k > 2" / REJECTED)
+    p_le: dict | None = None
+    s_ci90: tuple | None = None
+    price_ok: bool = True
 
 
 @dataclass
@@ -945,8 +953,12 @@ def score_build(data: BuildData, cfg: Mapping | None = None, *, prior: st.Prior 
             if cfg.get("compute_p_low_lb", True):
                 p_lb = st.p_low_lower_bound(k, prior, rho, lam, pi, pending_q=pq, pending_size=ps,
                                             n0=cfg["pessimistic_n0"], level=cfg["pessimistic_level"], smax=smax)
+            p_le = st.p_le(post, EXPLORER_M)
+            s_ci = st.s_credible_interval(post, 0.90)
         else:
             p_low = p_lb = s_up = e_s = None
+            p_le, s_ci = None, None
+        price_ok = any((m.sale_price or 0) >= cfg["price_min_cop"] for m in elig)
         reason = None
         if k < 1:
             reason = "sin listados vendibles activos"
@@ -956,7 +968,7 @@ def score_build(data: BuildData, cfg: Mapping | None = None, *, prior: st.Prior 
             reason = f"{k} proveedores (> {thr})"
         elif status == WinnerV2.STATUS_REJECTED:
             reason = "el juez confirmó duplicados de otros proveedores"
-        elif not any((m.sale_price or 0) >= cfg["price_min_cop"] for m in elig):
+        elif not price_ok:
             reason = f"precio de venta no plausible (< {cfg['price_min_cop']:,.0f} COP)"
         has_pairs = (None if data.paired_pids is None
                      else any(m.product_id in data.paired_pids for m in elig))
@@ -970,6 +982,7 @@ def score_build(data: BuildData, cfg: Mapping | None = None, *, prior: st.Prior 
                 p_low=p_low, p_low_lb=p_lb, s_upper90=s_up, e_s=e_s, margin=margin, in_stock=in_stock,
                 status=status, eligible=reason is None, ineligible_reason=reason, winner_score=score,
                 tier=competition_tier(k), price_min=c.price_min, price_max=c.price_max, n_accounts=c.n_accounts,
+                p_le=p_le, s_ci90=s_ci, price_ok=price_ok,
             )
         )
         rows[-1].breakdown = {"score": score_parts}  # completed after the FDR step
@@ -1030,6 +1043,9 @@ def score_build(data: BuildData, cfg: Mapping | None = None, *, prior: st.Prior 
             "p_low": _r(r.p_low),
             "p_low_lb": _r(r.p_low_lb),
             "s_upper90": r.s_upper90,
+            # D-420: P(S <= m) for m = 1..4 (same posterior; "2" = p_low) and the 90 % equal-tailed interval of S
+            "p_le": None if r.p_le is None else {str(m): _r(p) for m, p in r.p_le.items()},
+            "s_ci90": None if r.s_ci90 is None else list(r.s_ci90),
             "e_s": _r(r.e_s, 4),
             "rho": r.rho,
             "lam": r.lam,

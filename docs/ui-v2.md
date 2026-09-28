@@ -142,6 +142,32 @@ UI muestra «verificado (juez)», «verificado (scorer)» (borde discontinuo ám
 «verificado (Claude)», «verificado (varias fuentes)» o «verificado (sin pares dudosos)» (borde punteado), y la lista de
 ganadores tiene el filtro «Resueltos por».
 
+**Explorador por saturación (`sat-v1`, D-420…D-429, propuesta; [winners-v2.md §14](winners-v2.md)).** Con
+`score_winners_v2 --explorer` (o `--explorer-only` sobre un build ya puntuado) cada clúster con 1 ≤ k ≤ 4 guarda
+P(S ≤ m) para m = 1…4, la vista mínima que lo contiene y la compuerta de valor. **Sin `max_suppliers` nada cambia**
+(test `test_saturation_explorer_filters_and_order`); los parámetros nuevos son:
+
+| parámetro | qué hace |
+|---|---|
+| `max_suppliers` = 1…4 | vista «≤ m proveedores»: `sat_view_m ≤ m` (seleccionados por la FDR con P(S ≤ j), j ≤ m; la vista 2 contiene la lista del tester). Otro valor → 400 |
+| `scope` = `view` (defecto) · `all` | `all`: todos los clústeres con explorador y k ≤ m, pasen o no la selección («incluir los inseguros») |
+| `min_p` | con `max_suppliers` se aplica a P(S ≤ m); sin él, a P(S ≤ 2) como siempre |
+| `deliverable` = 1 · 0 | con `max_suppliers`, la compuerta de valor del explorador (`gate_passed`, evaluada en todo k ≤ 4); sin él, `is_deliverable` de ranking-v2 |
+| `suppliers` | k observado exacto (lista: `2,3`) |
+| `min_margin`, `min_margin_pct` | margen por venta en COP (mediana de sugerido − venta) y relativo (0–1); también sin `max_suppliers` (las filas sin explorador quedan fuera) |
+| `min_price`, `max_price` | precio del proveedor (mediana de los listados vendibles, COP) |
+| `min_demand` | mínimo de dropshippers con inventario privado del producto |
+| `ordering` | `score_m` (defecto con `max_suppliers`: banda de riesgo de P(S ≤ m) + `value_score`, la forma de `winner_score_v2`), `p_m` (P(S ≤ m)), `margin_abs`, `margin_pct`, `demand`; `score_m`/`p_m` sin `max_suppliers` → 400 |
+| `explorer_counts=1` | añade al meta los conteos por m (la UI lo pide una vez para los chips) |
+
+Cada tarjeta (y `winner_detail`) trae el bloque `explorer` (o `null`): `p_le` (`{"1": …, "4": …}`), `s_ci90` (intervalo
+creíble 90 % del número real de proveedores), `p_source`, `view_m`, `not_eligible` (motivo por m), `gate_passed`,
+`gate_failed`, `sale_price`, `suggested_price`, `margin_abs`, `margin_rel`, `margin_bounded`, `markup`, `stock`,
+`established`, `signals`, `value_score`, `score_m` (con `max_suppliers`), `demand_users`, `demand_units`, `image` (la
+foto que usó la compuerta; la tarjeta la toma si no tenía). El meta trae `explorer_version`, `max_suppliers` y, con
+`max_suppliers` o `explorer_counts=1`, `explorer_counts = {"1": {"view", "deliverable"}, …}`. Filtros y orden van
+sobre columnas (migración 0025, índice parcial `(build_version, sat_view_m)`).
+
 **Búsqueda (`q`, también en `families`).** El texto se parte en palabras (hasta 8) y **todas** deben coincidir, en
 cualquier orden, con el título canónico, el `concept_key`, o el título / `title_core` (sin acentos) del listado
 representativo: «astronauta proyector» y «proyector astronauta» dan lo mismo (14 clústeres en `cv2.1`). Además, la
@@ -246,7 +272,8 @@ Además (D-192):
 | (cabecera) | **Build activo** | píldora «build cv2.2 · publicado» (verde); ámbar si el build mostrado no está publicado («listo, sin publicar», «sin registro»), roja si está `building`/`failed` (solo con `?build=`); el `title` explica por qué se eligió (D-170). Se ve desde 1250 px de ancho |
 | `/overview` | **Resumen v2** (fila nueva arriba) | listados vendibles, «Clústeres de producto» (familias y puntuados), «Ganadores v2 (candidatos)» con sus estados, cobertura de concepto, pares candidatos/juicios/etiquetas, barra de tiers, build activo y su estado |
 | `/v2/ganadores` | **Ganadores v2** | por defecto solo candidatos; «ver todos los clústeres» muestra el resto. Tarjetas con imagen, «candidato» + `#rank`, tier, «N proveedores» (→ N tras verificar), estado (solo candidatos y clústeres de ≤ 2 proveedores; VERIFIED dice «(juez)», «(scorer)», «(juez + scorer)» o «(sin pares dudosos)»), barra P(S≤2) con S₉₀, rango de precio, margen, dominio/concepto; filtros estado/«Resueltos por»/competencia/dominio/búsqueda; orden puntaje/P(S≤2)/rank/…/«Ranking v2 (valor)»; casilla «entregables» (solo los que pasan la compuerta de ranking-v2, pasa a orden `rank_v2`) y chips «entregable · v2 #N» / «excluido: <reglas>» (D-234); clic → panel de detalle |
-| (panel) | **Detalle del clúster** | «candidato #rank», estado guardado en «Proveedores» (p. ej. «verificado»), miembros con método de unión, familia padre / productos hijos navegables, posibles duplicados fuera del clúster, señales y veredictos entre miembros (oculto en clústeres de un listado), etiquetas, bitácora de verificación, desglose del puntaje |
+| `/v2/ganadores` (chips) | **Explorador por saturación** (D-424) | fila «¿Cuántos proveedores aceptas como máximo?»: «Lista del tester» (la vista de siempre, por defecto) · «1 proveedor» · «hasta 2» · «hasta 3» · «hasta 4», cada chip con su conteo (entregables si «solo con margen real» está marcada). Con un chip: ayuda desplegable en lenguaje de dropshipper, filtros de búsqueda, categoría, seguridad mínima (80/90/95/99 %), margen en pesos y en %, precio del proveedor desde/hasta, proveedores vistos, orden (puntaje, más seguro, más margen, demanda, precio), «solo con margen real» (marcada: descarta baratijas) e «incluir los inseguros» (`scope=all`). Tarjeta: puntaje ★ (entero = seguridad, 1.er decimal = margen, 2.º = señales), «tester» si también es candidato, **proveedores vistos en grande** con «probable: 1–2 (90 %)», barra «Seguridad ≤ m», costo / sugerido / ganas (COP y %), stock, señales, dropshippers con inventario propio y «descartado: …» si no pasa la compuerta |
+| (panel) | **Detalle del clúster** | con explorador: fila P(S≤1…4) (en verde las vistas que lo contienen), «probable: a–b proveedores (90 %)», dropshippers con inventario y «sugerido > 5 × costo»; «candidato #rank», estado guardado en «Proveedores» (p. ej. «verificado»), miembros con método de unión, familia padre / productos hijos navegables, posibles duplicados fuera del clúster, señales y veredictos entre miembros (oculto en clústeres de un listado), etiquetas, bitácora de verificación, desglose del puntaje |
 | `/v2/familias` | **Familias** | lista desplegable familia → clústeres producto → listados (miniatura, proveedor, precio, `join_method`); «N candidatos» por familia; orden «Más candidatos» |
 | `/v2/revision` | **Revisión de pares** | dos productos lado a lado (imagen grande + galería), señales, banda/prioridad del par y veredictos del juez; «candidato #rank» en el lado que es el clúster candidato; teclas **1** mismo · **2** variante · **3** distinto · **4** no sé · **→** siguiente; selector de estrategia (Zona gris, Ganadores, Aleatorio, Verificación), «incluir juzgados» (cola Ganadores), contador de sesión y totales, nota opcional |
 
