@@ -25,13 +25,30 @@ Piezas puras (``tests/test_supplier_identity.py``):
   el ``group_id`` es el menor ``supplier_id`` de la componente;
 * ``identity_rows`` — una fila por cuenta para ``supplier_groups`` con su ``reason`` y ``evidence``.
 
-No son señal de identidad (no se usan): las bodegas (``warehouse_product``; la 7582 la comparten 20 cuentas, H-248),
-la categoría, el plan ni el logo.
+``sg-v2`` (H-450…H-459, D-430…D-439) añade dos enlaces por **catálogo** a las reglas de ``sg-v1`` (que no cambian):
+
+* ``co_upload`` — las dos cuentas publicaron al menos ``link_co_upload`` productos **a la vez** (≤ 10 min, por la hora
+  que Dropi pone al nombre del archivo de la galería: ``colombia/products/<id>/<epoch><nombre original>``) con la
+  misma foto exacta (pHash) o el mismo archivo original (nombre no genérico). Dos negocios distintos pueden usar la
+  misma foto de fábrica, pero no la suben una y otra vez en el mismo minuto: la densidad de pares de fotos
+  compartidas a ≤ 10 min es ~1,000 veces la de fondo (H-450);
+* ``name_catalog`` — comparten un nombre distintivo entre tienda y persona de contacto («UNMERCO» / persona
+  «Unmerco», «King Jackets») y además al menos una foto exacta en común (o una co-subida); si el nombre solo coincide
+  entre personas de contacto, un listado idéntico (foto + precio + título) o una co-subida.
+
+Piezas puras de ``sg-v2``: ``parse_upload_name``, ``generic_upload_name``, ``title_similarity``,
+``catalog_evidence`` (agrega pares de productos en evidencia por pareja de cuentas) y ``name_keys``. La lectura de
+la BD es ``load_catalog_evidence``.
+
+No son señal de identidad (no se usan): las bodegas (``warehouse_product``; la 7582 la comparten 20 cuentas, H-248;
+en ``mse_dev`` cada cuenta tiene la suya: ni las parejas del mismo teléfono comparten bodega, H-455), la categoría, el
+plan ni el logo.
 """
 
 from __future__ import annotations
 
 import re
+import statistics
 import unicodedata
 from collections import Counter, defaultdict
 from dataclasses import dataclass, field
@@ -212,8 +229,135 @@ class SupplierRecord:
 
 #: tipos de enlace (``supplier_groups.reason``), del más fuerte al más débil
 LINK_PHONE, LINK_URL, LINK_NAME_PERSON, LINK_NAME_CITY, LINK_NAME = "phone", "url", "name_person", "name_city", "name"
+#: enlaces por catálogo de ``sg-v2`` (D-430)
+LINK_CO_UPLOAD, LINK_NAME_CATALOG = "co_upload", "name_catalog"
 REASON_SELF = "self"
-LINK_PRIORITY = {LINK_PHONE: 0, LINK_URL: 1, LINK_NAME_PERSON: 2, LINK_NAME_CITY: 3, LINK_NAME: 4}
+LINK_PRIORITY = {LINK_PHONE: 0, LINK_URL: 1, LINK_NAME_PERSON: 2, LINK_NAME_CITY: 3, LINK_CO_UPLOAD: 4,
+                 LINK_NAME_CATALOG: 5, LINK_NAME: 6}
+LINK_KINDS = (LINK_PHONE, LINK_URL, LINK_NAME_PERSON, LINK_NAME_CITY, LINK_CO_UPLOAD, LINK_NAME_CATALOG, LINK_NAME)
+
+
+# -----------------------------------------------------------------------------
+# Catálogo compartido (sg-v2): co-subidas y listados idénticos entre cuentas
+# -----------------------------------------------------------------------------
+#: ``colombia/products/<id>/<epoch de 10 dígitos><nombre original>``: Dropi antepone la hora de subida (s)
+_UPLOAD_NAME = re.compile(r"^(\d{10})(.+)$")
+#: nombres de archivo que cualquiera sube («1.jpg», «image.png», «portada.png»): no identifican un archivo concreto
+GENERIC_UPLOAD_STEMS = frozenset({
+    "image", "imagen", "images", "img", "foto", "fotos", "photo", "descarga", "download", "portada", "logo", "banner",
+    "untitled", "sin titulo", "captura", "screenshot", "whatsapp image", "producto", "product",
+})
+
+
+def parse_upload_name(url_s3: str | None) -> tuple[int | None, str]:
+    """(hora de subida en segundos epoch, nombre original en minúsculas) del archivo de una foto de la galería;
+    ``(None, '')`` si el nombre no lleva la hora de Dropi (URL de CDN ajeno, uuid...)."""
+    name = (url_s3 or "").rsplit("/", 1)[-1]
+    m = _UPLOAD_NAME.match(name)
+    if not m:
+        return None, ""
+    return int(m.group(1)), m.group(2).strip().lower()
+
+
+def generic_upload_name(orig: str | None) -> bool:
+    """Un nombre original que no identifica un archivo: vacío, ≤ 3 caracteres útiles, un número corto («1.jpg»,
+    «02.png»), o una palabra de relleno (``GENERIC_UPLOAD_STEMS``)."""
+    if not orig:
+        return True
+    stem = re.sub(r"\.[a-z0-9]{2,5}$", "", orig.strip().lower())
+    stem = re.sub(r"\s*\(\d+\)\s*$", "", stem).strip()
+    compact = re.sub(r"[^a-z0-9]+", "", stem)
+    if len(compact) <= 3 or (compact.isdigit() and len(compact) <= 4):
+        return True
+    return stem in GENERIC_UPLOAD_STEMS
+
+
+def title_similarity(a: str | None, b: str | None) -> float:
+    """Jaccard de las palabras (minúsculas, sin tildes ni puntuación) de dos títulos."""
+    ta, tb = set(_tokens(a)), set(_tokens(b))
+    return len(ta & tb) / len(ta | tb) if (ta or tb) else 0.0
+
+
+@dataclass(frozen=True)
+class ProductPair:
+    """Dos productos de cuentas distintas que comparten una foto exacta o el archivo original de una foto."""
+    product_a: int
+    product_b: int
+    supplier_a: int
+    supplier_b: int
+    same_photo: bool = False  # un pHash exacto en común (de un pHash que no es un hub)
+    file_name: str | None = None  # nombre original común (subidas a ≤ 1 h), si lo hay
+    ts_a: int | None = None  # primera subida de la galería de cada producto (epoch s)
+    ts_b: int | None = None
+    price_a: float | None = None
+    price_b: float | None = None
+    title_a: str | None = None
+    title_b: str | None = None
+
+
+@dataclass
+class CatalogPair:
+    """Evidencia de catálogo entre dos cuentas (cada cifra = productos distintos del lado que tiene menos)."""
+    n_shared_photo: int = 0  # productos con una foto exacta en común
+    n_same_listing: int = 0  # … y además el mismo precio y un título casi igual
+    n_co_upload: int = 0  # productos subidos a la vez (≤ ventana) con la misma foto o el mismo archivo original
+    median_co_dts: float | None = None  # mediana de la diferencia de hora de subida de las co-subidas (s)
+
+    def as_dict(self) -> dict:
+        return {"n_shared_photo": self.n_shared_photo, "n_same_listing": self.n_same_listing,
+                "n_co_upload": self.n_co_upload, "median_co_dts": self.median_co_dts}
+
+
+def catalog_evidence(pairs: Iterable[ProductPair], window_s: int = 600,
+                     min_title_similarity: float = 0.7) -> dict[tuple[int, int], CatalogPair]:
+    """Agrega pares de productos en evidencia por pareja de cuentas ``(menor, mayor)`` (pura).
+
+    Una **co-subida** es un par de productos con la misma foto exacta, o con el mismo archivo original de nombre no
+    genérico, cuyas primeras subidas distan ≤ ``window_s``. Cada cifra cuenta productos distintos del lado con menos
+    (un producto de A emparejado con cinco de B cuenta 1)."""
+    acc: dict[tuple[int, int], dict[str, list]] = defaultdict(lambda: defaultdict(list))
+    for p in pairs:
+        if p.supplier_a == p.supplier_b:
+            continue
+        a, b, pa, pb = p.supplier_a, p.supplier_b, p.product_a, p.product_b
+        if a > b:
+            a, b, pa, pb = b, a, pb, pa
+        by_file = bool(p.file_name) and not generic_upload_name(p.file_name)
+        if not (p.same_photo or by_file):
+            continue
+        d = acc[(a, b)]
+        if p.same_photo:
+            d["photo"].append((pa, pb))
+            if (p.price_a is not None and p.price_a == p.price_b
+                    and title_similarity(p.title_a, p.title_b) >= min_title_similarity):
+                d["listing"].append((pa, pb))
+        if p.ts_a is not None and p.ts_b is not None and abs(p.ts_a - p.ts_b) <= window_s:
+            d["co"].append((pa, pb))
+            d["co_dts"].append(abs(p.ts_a - p.ts_b))
+
+    def n_min(items: list) -> int:
+        return min(len({x for x, _ in items}), len({y for _, y in items})) if items else 0
+
+    return {k: CatalogPair(n_shared_photo=n_min(d["photo"]), n_same_listing=n_min(d["listing"]),
+                           n_co_upload=n_min(d["co"]),
+                           median_co_dts=float(statistics.median(d["co_dts"])) if d["co_dts"] else None)
+            for k, d in acc.items()}
+
+
+def name_keys(rec: "SupplierRecord", person_freq: Mapping[str, int] | None = None,
+              max_person_share: int | None = None) -> dict[str, set[str]]:
+    """Nombres distintivos de una cuenta para el enlace ``name_catalog``: ``{nombre normalizado: {"store",
+    "person"}}``. La persona de contacto entra con la normalización del nombre de tienda si no es genérica."""
+    out: dict[str, set[str]] = defaultdict(set)
+    store = normalize_name(rec.store_name)
+    if store and distinctive_name(store):
+        out[store].add("store")
+    person = normalize_person(rec.person_name)
+    if person and not generic_person(person, person_freq, max_person_share):
+        pkey = normalize_name(rec.person_name)
+        if pkey and distinctive_name(pkey):
+            out[pkey].add("person")
+    return dict(out)
 
 
 @dataclass
@@ -248,13 +392,37 @@ GROUPING_V1: dict = {
     "max_person_share": 10,
 }
 
+#: reglas ``sg-v2`` (propuesta D-430): las de ``sg-v1`` + enlaces por catálogo compartido (H-450…H-459)
+GROUPING_V2: dict = {
+    **GROUPING_V1,
+    "version": "sg-v2",
+    # co_upload: mínimo de productos (del lado con menos) subidos a la vez con la misma foto o el mismo archivo
+    # original por las dos cuentas; con 3 no se une ninguna de 60 parejas al azar que comparten una foto de fábrica
+    # y sí 11 de las 13 parejas de b08 (H-452); con 2 entran 17 parejas más, 11 dudosas (H-453)
+    "link_co_upload": 3,
+    "co_upload_window_s": 600,  # «a la vez»: primeras subidas a ≤ 10 min (H-450)
+    # un pHash compartido por más cuentas que esto es una foto de plantilla / de fábrica muy repetida: no cuenta
+    "max_photo_share": 10,
+    # título «casi igual» de un listado idéntico (Jaccard de palabras)
+    "min_title_similarity": 0.7,
+    # name_catalog: nombre distintivo común (tienda o persona, ≤ max_name_share cuentas) + catálogo en común
+    "link_name_catalog": True,
+}
+
 #: versiones de las reglas (``build_supplier_groups --version``)
-GROUPINGS: dict[str, dict] = {"sg-v1": GROUPING_V1}
+GROUPINGS: dict[str, dict] = {"sg-v1": GROUPING_V1, "sg-v2": GROUPING_V2}
 DEFAULT_IDENTITY_VERSION = "sg-v1"
 
 
-def group_suppliers(records: Iterable[SupplierRecord], cfg: Mapping = GROUPING_V1) -> Grouping:
-    """Componentes conexas de las cuentas enlazadas por teléfono / URL / nombre (criterios ``cfg``). Pura y
+def needs_catalog(cfg: Mapping) -> bool:
+    """¿Las reglas usan evidencia de catálogo (``load_catalog_evidence``)?"""
+    return bool(cfg.get("link_co_upload") or cfg.get("link_name_catalog"))
+
+
+def group_suppliers(records: Iterable[SupplierRecord], cfg: Mapping = GROUPING_V1,
+                    catalog: Mapping[tuple[int, int], CatalogPair] | None = None) -> Grouping:
+    """Componentes conexas de las cuentas enlazadas por teléfono / URL / nombre (criterios ``cfg``) y, en ``sg-v2``,
+    por catálogo compartido (``catalog`` = ``catalog_evidence``; None = sin evidencia de catálogo). Pura y
     determinista: el resultado no depende del orden de ``records``."""
     recs = sorted(records, key=lambda r: int(r.supplier_id))
     uf = UnionFind()
@@ -301,6 +469,12 @@ def group_suppliers(records: Iterable[SupplierRecord], cfg: Mapping = GROUPING_V
                             continue
                     links.append((min(a, b), max(a, b), link_kind, key))
                     uf.union(a, b)
+    if needs_catalog(cfg):
+        known = {int(r.supplier_id) for r in recs}
+        cat = {k: v for k, v in (catalog or {}).items() if k[0] in known and k[1] in known}
+        for a, b, kind, key in _catalog_links(recs, cfg, cat, person_freq, excluded):
+            links.append((a, b, kind, key))
+            uf.union(a, b)
     group_of = {int(r.supplier_id): uf.find(int(r.supplier_id)) for r in recs}
     sizes = defaultdict(int)
     for g in group_of.values():
@@ -308,9 +482,48 @@ def group_suppliers(records: Iterable[SupplierRecord], cfg: Mapping = GROUPING_V
     counts = {"suppliers": len(recs), "groups": len(sizes), "multi_groups": sum(1 for v in sizes.values() if v > 1),
               "accounts_in_multi": sum(v for v in sizes.values() if v > 1),
               "redundant_accounts": sum(v - 1 for v in sizes.values() if v > 1),
-              "links_by_kind": {k: sum(1 for x in links if x[2] == k)
-                                for k in (LINK_PHONE, LINK_URL, LINK_NAME_PERSON, LINK_NAME_CITY, LINK_NAME)}}
+              "links_by_kind": {k: sum(1 for x in links if x[2] == k) for k in LINK_KINDS}}
     return Grouping(group_of=group_of, links=links, hubs=hubs, counts=counts, excluded=dict(excluded))
+
+
+def _catalog_links(recs: list[SupplierRecord], cfg: Mapping, catalog: Mapping[tuple[int, int], CatalogPair],
+                   person_freq: Mapping[str, int], excluded: Counter) -> list[tuple[int, int, str, str]]:
+    """Enlaces ``co_upload`` y ``name_catalog`` de ``sg-v2`` (ordenados, deterministas)."""
+    out: list[tuple[int, int, str, str]] = []
+    k_co = int(cfg.get("link_co_upload") or 0)
+    if k_co:
+        for (a, b), ev in sorted(catalog.items()):
+            if ev.n_co_upload >= k_co:
+                out.append((a, b, LINK_CO_UPLOAD, f"{ev.n_co_upload} co-subidas"))
+    if cfg.get("link_name_catalog"):
+        cap = cfg.get("max_name_share")
+        by_key: dict[str, dict[int, set[str]]] = defaultdict(dict)
+        for r in recs:
+            for key, fields in name_keys(r, person_freq, cfg.get("max_person_share")).items():
+                by_key[key][int(r.supplier_id)] = fields
+        for key in sorted(by_key):
+            owners = by_key[key]
+            if len(owners) < 2:
+                continue
+            if cap and len(owners) > int(cap):
+                excluded["name_catalog_hub_keys"] += 1
+                continue
+            ids = sorted(owners)
+            for i, a in enumerate(ids):
+                for b in ids[i + 1:]:
+                    ev = catalog.get((a, b))
+                    if ev is None:
+                        continue
+                    person_only = owners[a] == {"person"} and owners[b] == {"person"}
+                    if person_only:  # the same contact name only: an identical listing or a co-upload
+                        ok = ev.n_same_listing >= 1 or ev.n_co_upload >= 1
+                    else:  # a store name on at least one side: one exact photo in common
+                        ok = ev.n_shared_photo >= 1 or ev.n_co_upload >= 1
+                    if ok:
+                        out.append((a, b, LINK_NAME_CATALOG, key))
+                    else:
+                        excluded["name_catalog_without_catalog"] += 1
+    return out
 
 
 def _name_link(a: SupplierRecord, b: SupplierRecord, key: str, person_norm: Mapping[int, str],
@@ -431,6 +644,54 @@ def load_supplier_records() -> tuple[list[SupplierRecord], dict[int, dict]]:
         meta[sid] = {"store": store or "", "person": person or "", "phone": phone or "", "url": url or "",
                      "cities": ", ".join(cities), "user_verified": uver, "is_verified": iver}
     return recs, meta
+
+
+#: pares de productos de cuentas distintas con un pHash exacto común (de un pHash de ≤ %(max_share)s cuentas) o con el
+#: mismo archivo original subido a ≤ %(file_window)s s; con la primera hora de subida de cada galería, precio y título
+CATALOG_PAIRS_SQL = """
+WITH ge AS (
+  SELECT p.product_id, p.supplier_id, substring(fn from '^(\\d{10})')::bigint ts,
+         lower(substring(fn from '^\\d{10}(.*)$')) orig
+  FROM products p,
+       jsonb_array_elements(CASE WHEN jsonb_typeof(p.raw_data->'gallery') = 'array'
+                                 THEN p.raw_data->'gallery' ELSE '[]'::jsonb END) e,
+       LATERAL (SELECT regexp_replace(e->>'urlS3', '^.*/', '') fn) x
+  WHERE p.is_active AND p.supplier_id IS NOT NULL AND fn ~ '^\\d{10}.'),
+pts AS (SELECT product_id, min(ts) ts FROM ge GROUP BY 1),
+gb AS (SELECT DISTINCT product_id, supplier_id, ts, orig, ts / %(file_window)s bk FROM ge WHERE length(orig) >= 3),
+fnp AS (SELECT a.product_id pa, b.product_id pb, a.supplier_id sa, b.supplier_id sb, min(a.orig) orig
+        FROM gb a JOIN gb b ON a.orig = b.orig AND b.bk BETWEEN a.bk - 1 AND a.bk + 1 AND a.supplier_id < b.supplier_id
+        WHERE abs(a.ts - b.ts) <= %(file_window)s GROUP BY 1, 2, 3, 4),
+h AS (SELECT DISTINCT ih.phash, p.supplier_id, p.product_id FROM image_hashes ih JOIN products p USING (product_id)
+      WHERE ih.phash IS NOT NULL AND p.is_active AND p.supplier_id IS NOT NULL),
+ph AS (SELECT phash FROM h GROUP BY 1 HAVING count(DISTINCT supplier_id) BETWEEN 2 AND %(max_share)s),
+php AS (SELECT DISTINCT a.product_id pa, b.product_id pb, a.supplier_id sa, b.supplier_id sb
+        FROM h a JOIN h b ON a.phash = b.phash AND a.supplier_id < b.supplier_id JOIN ph ON ph.phash = a.phash),
+u AS (SELECT coalesce(php.pa, fnp.pa) pa, coalesce(php.pb, fnp.pb) pb, coalesce(php.sa, fnp.sa) sa,
+             coalesce(php.sb, fnp.sb) sb, php.pa IS NOT NULL same_photo, fnp.orig
+      FROM php FULL JOIN fnp ON php.pa = fnp.pa AND php.pb = fnp.pb)
+SELECT u.pa, u.pb, u.sa, u.sb, u.same_photo, u.orig, ta.ts, tb.ts, x.sale_price, y.sale_price, x.title, y.title
+FROM u JOIN products x ON x.product_id = u.pa JOIN products y ON y.product_id = u.pb
+LEFT JOIN pts ta ON ta.product_id = u.pa LEFT JOIN pts tb ON tb.product_id = u.pb
+"""
+
+
+def load_product_pairs(max_photo_share: int = 10, file_window_s: int = 3600) -> list[ProductPair]:
+    """Pares de productos (cuentas distintas) con una foto exacta o un archivo original en común (``products``,
+    ``image_hashes``, la galería de ``raw_data``). En ``mse_dev`` (≈ 194,000 productos): ≈ 26,000 pares, ≈ 25 s."""
+    with _cursor() as cur:
+        cur.execute(CATALOG_PAIRS_SQL, {"max_share": int(max_photo_share), "file_window": int(file_window_s)})
+        rows = cur.fetchall()
+    f = lambda x: None if x is None else float(x)  # noqa: E731
+    return [ProductPair(int(pa), int(pb), int(sa), int(sb), bool(same), orig, ta, tb, f(pra), f(prb), tia, tib)
+            for pa, pb, sa, sb, same, orig, ta, tb, pra, prb, tia, tib in rows]
+
+
+def load_catalog_evidence(cfg: Mapping = GROUPING_V2) -> dict[tuple[int, int], CatalogPair]:
+    """Evidencia de catálogo por pareja de cuentas con los parámetros de ``cfg`` (``catalog_evidence``)."""
+    window = int(cfg.get("co_upload_window_s") or 600)
+    pairs = load_product_pairs(int(cfg.get("max_photo_share") or 10), max(3600, window))
+    return catalog_evidence(pairs, window, float(cfg.get("min_title_similarity") or 0.7))
 
 
 def rows_count(version: str | None = None) -> int:

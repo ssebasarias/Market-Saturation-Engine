@@ -32,12 +32,16 @@ from saturation_engine.models import SupplierGroup
 from saturation_engine.services import supplier_identity as si
 from saturation_engine.services.saturation_metrics import ELIGIBLE_LISTING_KINDS
 
-REASON_ORDER = [si.LINK_PHONE, si.LINK_URL, si.LINK_NAME_PERSON, si.LINK_NAME_CITY, si.REASON_SELF]
+REASON_ORDER = [si.LINK_PHONE, si.LINK_URL, si.LINK_NAME_PERSON, si.LINK_NAME_CITY, si.LINK_CO_UPLOAD,
+                si.LINK_NAME_CATALOG, si.REASON_SELF]
+SG_V2_REASONS = (si.LINK_CO_UPLOAD, si.LINK_NAME_CATALOG)  # only listed when a version uses them
 REASON_LABEL = {
     si.LINK_PHONE: "mismo teléfono",
     si.LINK_URL: "misma URL de tienda",
     si.LINK_NAME_PERSON: "mismo nombre de tienda + persona",
     si.LINK_NAME_CITY: "mismo nombre de tienda + ciudad",
+    si.LINK_CO_UPLOAD: "productos subidos a la vez con la misma foto o archivo (sg-v2)",
+    si.LINK_NAME_CATALOG: "nombre común (tienda o persona) + catálogo en común (sg-v2)",
     si.REASON_SELF: "cuenta sola",
 }
 
@@ -67,8 +71,9 @@ def _active_listings() -> dict[int, int]:
         return {int(s): int(n) for s, n in cur.fetchall()}
 
 
-def impact_on_build(build: str, group_of: dict[int, int]) -> dict:
-    """Clústeres PRODUCT de ``build`` cuyas cuentas activas son menos identidades (listados activos de hoy)."""
+def _build_cluster_accounts(build: str) -> list[tuple]:
+    """(cluster_id, n_suppliers guardado, es candidato, [cuentas con listados vendibles activos hoy]) de cada clúster
+    PRODUCT de ``build``."""
     with connection.cursor() as cur:
         cur.execute(
             """SELECT c.cluster_id, c.n_suppliers, COALESCE(w.is_candidate, false),
@@ -81,7 +86,52 @@ def impact_on_build(build: str, group_of: dict[int, int]) -> dict:
                WHERE c.build_version = %s AND c.level = 'PRODUCT'
                GROUP BY c.cluster_id, c.n_suppliers, w.is_candidate""",
             [list(ELIGIBLE_LISTING_KINDS), build])
-        rows = cur.fetchall()
+        return cur.fetchall()
+
+
+K_BUCKETS = ["1", "2", "3", "4", "5", "6", "> 6"]
+
+
+def _k_bucket(k: int) -> str:
+    return "> 6" if k > 6 else str(k)
+
+
+def k_transitions(rows: list[tuple], group_of: dict[int, int], baseline: dict[int, int]) -> dict:
+    """Identidades por clúster con ``baseline`` (k antes) y con ``group_of`` (k después), con los listados de hoy
+    (pura). Devuelve la matriz k antes → k después, los candidatos por fila y los clústeres que bajan de k."""
+    matrix: dict[str, Counter] = defaultdict(Counter)
+    per_row: dict[str, Counter] = defaultdict(Counter)
+    examples: list[tuple] = []
+    for cid, _ns, cand, sups in rows:
+        accts = sorted({int(s) for s in (sups or []) if s is not None})
+        if not accts:
+            continue
+        kb = len({baseline.get(s, s) for s in accts})
+        kn = len({group_of.get(s, s) for s in accts})
+        b, n = _k_bucket(kb), _k_bucket(kn)
+        matrix[b][n] += 1
+        per_row[b]["clusters"] += 1
+        per_row[b]["candidates"] += bool(cand)
+        if kn < kb:
+            per_row[b]["lower"] += 1
+            per_row[b]["lower_candidates"] += bool(cand)
+            per_row[b]["to_1"] += kn == 1
+            per_row[b]["to_1_not_candidate"] += kn == 1 and not cand
+            per_row[b]["to_le2"] += kn <= 2 < kb
+            if len(examples) < 20 and kn == 1:
+                examples.append((cid, kb, kn, bool(cand), accts))
+    totals = Counter()
+    for c in per_row.values():
+        totals.update(c)
+    return {"matrix": {b: dict(matrix[b]) for b in K_BUCKETS if matrix[b]},
+            "rows": {b: dict(per_row[b]) for b in K_BUCKETS if per_row[b]},
+            "totals": dict(totals), "examples": examples}
+
+
+def impact_on_build(build: str, group_of: dict[int, int], baseline: dict[int, int] | None = None) -> dict:
+    """Clústeres PRODUCT de ``build`` cuyas cuentas activas son menos identidades (listados activos de hoy); con
+    ``baseline`` (otra agrupación, p. ej. ``sg-v1``), además la transición de k de ``baseline`` a ``group_of``."""
+    rows = _build_cluster_accounts(build)
     by = defaultdict(Counter)
     examples = []
     for cid, ns, cand, sups in rows:
@@ -102,9 +152,12 @@ def impact_on_build(build: str, group_of: dict[int, int]) -> dict:
     order = [str(i) for i in range(0, 7)] + ["> 6"]
     table = [[k, by[k]["clusters"], by[k]["candidates"], by[k]["collapse"], by[k]["collapse_candidates"],
               by[k]["to_le2"], by[k]["to_1"]] for k in order if by[k]["clusters"]]
-    return {"build": build, "n_clusters": len(rows), "table": table, "examples": examples,
-            "totals": {key: sum(c[key] for c in by.values())
-                       for key in ("clusters", "candidates", "collapse", "collapse_candidates", "to_le2", "to_1")}}
+    out = {"build": build, "n_clusters": len(rows), "table": table, "examples": examples,
+           "totals": {key: sum(c[key] for c in by.values())
+                      for key in ("clusters", "candidates", "collapse", "collapse_candidates", "to_le2", "to_1")}}
+    if baseline is not None:
+        out["transitions"] = k_transitions(rows, group_of, baseline)
+    return out
 
 
 class Command(BaseCommand):
@@ -119,18 +172,39 @@ class Command(BaseCommand):
         parser.add_argument("--top", type=int, default=20, help="largest groups listed in the report")
         parser.add_argument("--impact-build", default=None,
                             help="clusters_v2 build to measure: clusters whose accounts are fewer identities")
+        parser.add_argument("--compare-version", default=None, choices=sorted(si.GROUPINGS),
+                            help="also group with these rules (in memory, same accounts) and report the accounts "
+                                 "joined and, with --impact-build, the k transitions from that version to --version")
+        parser.add_argument("--replace-version", action="store_true",
+                            help="allow replacing supplier_groups rows of another version (one version at a time: "
+                                 "supplier_id is the primary key)")
         parser.add_argument("--report-out", default=None, help="write the markdown report here")
         parser.add_argument("--json-out", default=None, help="write the counts as JSON here")
 
     def handle(self, *args, **opts):
         version = opts["version"]
         cfg = si.GROUPINGS[version]
+        compare = opts.get("compare_version")
         if not si.table_available():
             raise CommandError("la tabla supplier_groups no existe: py manage.py migrate saturation_engine 0023")
+        if not opts["dry_run"] and not opts.get("replace_version"):
+            other = self._other_versions(version)
+            if other:
+                raise CommandError(
+                    f"supplier_groups tiene filas de {', '.join(other)}: escribir {version} las reemplazaría (una "
+                    f"versión a la vez; los builds contados con {', '.join(other)} dejarían de encontrarla). Use "
+                    "--dry-run para medir o --replace-version para reemplazarlas a propósito (D-433)")
         t0 = time.perf_counter()
         started = datetime.now()  # hora local de la máquina (la de la bitácora)
         recs, meta = si.load_supplier_records()
-        g = si.group_suppliers(recs, cfg)
+        catalog, t_catalog = None, None
+        cat_cfg = cfg if si.needs_catalog(cfg) else (si.GROUPINGS[compare] if compare else None)
+        if cat_cfg is not None and si.needs_catalog(cat_cfg):
+            tc = time.perf_counter()
+            catalog = si.load_catalog_evidence(cat_cfg)
+            t_catalog = time.perf_counter() - tc
+        g = si.group_suppliers(recs, cfg, catalog)
+        base = si.group_suppliers(recs, si.GROUPINGS[compare], catalog) if compare else None
         rows = si.identity_rows(g)
         t_group = time.perf_counter() - t0
         active = _active_listings()
@@ -138,7 +212,8 @@ class Command(BaseCommand):
         written = None
         if not opts["dry_run"]:
             written = self._write(rows, version)
-        report, summary = self._report(opts, version, cfg, recs, meta, g, rows, active, written, started, t_group)
+        report, summary = self._report(opts, version, cfg, recs, meta, g, rows, active, written, started, t_group,
+                                       catalog=catalog, t_catalog=t_catalog, base=base)
         text = "\n".join(report).rstrip() + "\n"
         self.stdout.write(text)
         if opts["report_out"]:
@@ -158,6 +233,13 @@ class Command(BaseCommand):
             + (" [dry-run: nada escrito]" if opts["dry_run"] else f"; filas {written}")))
 
     # ------------------------------------------------------------------ write
+    @staticmethod
+    def _other_versions(version: str) -> list[str]:
+        """Versiones distintas de ``version`` que ya tienen filas en ``supplier_groups``."""
+        with connection.cursor() as cur:
+            cur.execute("SELECT DISTINCT version FROM supplier_groups WHERE version <> %s ORDER BY 1", [version])
+            return [r[0] for r in cur.fetchall()]
+
     def _write(self, rows: list[dict], version: str) -> dict:
         now = timezone.now()
         with transaction.atomic():
@@ -187,17 +269,22 @@ class Command(BaseCommand):
         return {"new": len(new), "changed": len(changed), "unchanged": unchanged, "removed": n_stale}
 
     # ------------------------------------------------------------------ report
-    def _report(self, opts, version, cfg, recs, meta, g, rows, active, written, started, t_group):
+    def _report(self, opts, version, cfg, recs, meta, g, rows, active, written, started, t_group, catalog=None,
+                t_catalog=None, base=None):
         out: list[str] = []
         w = out.append
         db = settings.DATABASES["default"]["NAME"]
         cmd = f"py manage.py build_supplier_groups --version {version}" + (" --dry-run" if opts["dry_run"] else "")
+        if opts.get("compare_version"):
+            cmd += f" --compare-version {opts['compare_version']}"
         if opts["impact_build"]:
             cmd += f" --impact-build {opts['impact_build']}"
         w(f"# Identidad de proveedor `{version}` — informe de `build_supplier_groups`")
         w("")
         w(f"- Generado: {started:%Y-%m-%d %H:%M} (hora local) · BD `{db}` · {len(recs):,} cuentas en `suppliers` al "
-          f"leer · agrupación en {t_group:.1f} s")
+          f"leer · agrupación en {t_group:.1f} s"
+          + (f" (evidencia de catálogo: {len(catalog):,} parejas de cuentas con una foto o un archivo en común, "
+             f"{t_catalog:.1f} s)" if catalog is not None else ""))
         w(f"- Comando: `{cmd}`" + (" (**dry-run**: no escribe)" if opts["dry_run"] else ""))
         w(f"- Reglas: `services/supplier_identity.GROUPINGS['{version}']` = `{json.dumps(cfg, ensure_ascii=False)}`")
         w("- Teléfonos enmascarados (4 últimos dígitos). Listados activos = `products` activos de tipo PRODUCT de la "
@@ -278,7 +365,8 @@ class Command(BaseCommand):
                           c["redundant_accounts"], f"{100 * c['redundant_accounts'] / max(1, c['suppliers']):.1f} %",
                           ", ".join(f"{k}: {v}" for k, v in sorted(sizes.items()))]], left=0)
         w("Enlaces por tipo (pares de cuentas enlazados): "
-          + ", ".join(f"{k} {v:,}" for k, v in c["links_by_kind"].items() if v or k != si.LINK_NAME))
+          + ", ".join(f"{k} {v:,}" for k, v in c["links_by_kind"].items()
+                     if v or k in (si.LINK_PHONE, si.LINK_URL, si.LINK_NAME_PERSON, si.LINK_NAME_CITY)))
         w("")
 
         # 4. reasons
@@ -288,7 +376,7 @@ class Command(BaseCommand):
         out += md_table(["reason", "qué significa", "cuentas", "% de las cuentas agrupadas"],
                         [[f"`{k}`", REASON_LABEL[k], reasons.get(k, 0),
                           "—" if k == si.REASON_SELF else f"{100 * reasons.get(k, 0) / max(1, c['accounts_in_multi']):.1f} %"]
-                         for k in REASON_ORDER], left=2)
+                         for k in REASON_ORDER if reasons.get(k) or k not in SG_V2_REASONS], left=2)
         w("`reason` de una cuenta = su enlace más fuerte con otra del grupo (teléfono > URL > nombre + persona > "
           "nombre + ciudad). Grupos con ≥ 2 cuentas según el enlace más débil que contienen: "
           + self._groups_by_weakest(g) + ".")
@@ -312,15 +400,24 @@ class Command(BaseCommand):
         out += md_table(["group_id", "cuentas", "cuentas «tienda»", "reasons", "teléfonos", "ciudades",
                          "listados activos"], trows, left=1)
 
+        # 5b. catalog evidence (sg-v2)
+        cat_summary = None
+        if catalog is not None:
+            cat_summary = self._report_catalog(w, out, cfg, catalog, g, meta)
+
         # 6. what changed
         if written is not None:
             w("## 6. Escritura en `supplier_groups`")
             w("")
             out += md_table(["filas nuevas", "cambiadas", "sin cambios", "borradas"],
                             [[written["new"], written["changed"], written["unchanged"], written["removed"]]], left=0)
+        cmp_summary = None
+        if base is not None:
+            cmp_summary = self._report_compare(w, out, opts["compare_version"], version, base, g, meta, active)
         impact = None
         if opts["impact_build"]:
-            impact = impact_on_build(opts["impact_build"], g.group_of)
+            impact = impact_on_build(opts["impact_build"], g.group_of,
+                                     baseline=base.group_of if base is not None else None)
             w(f"## 7. Efecto sobre el build `{opts['impact_build']}` (listados activos de hoy)")
             w("")
             out += md_table(["n_suppliers guardado", "clústeres", "candidatos", "con cuentas de una misma identidad",
@@ -334,12 +431,144 @@ class Command(BaseCommand):
                 out += md_table(["cluster_id", "cuentas (una identidad)"],
                                 [[str(cid), " · ".join(f"{s} «{meta.get(s, {}).get('store', '')[:24]}»" for s in accts)]
                                  for cid, accts in impact["examples"]])
+            if "transitions" in impact:
+                self._report_transitions(w, out, opts["impact_build"], opts["compare_version"], version,
+                                         impact["transitions"], meta)
         summary = {"version": version, "config": cfg, "generated": datetime.now().isoformat(timespec="seconds"),
                    "counts": c, "reasons": dict(reasons), "hubs": {k: len(v) for k, v in g.hubs.items()},
-                   "excluded": g.excluded, "written": written, "coverage": dict(cov),
+                   "excluded": g.excluded, "written": written, "coverage": dict(cov), "catalog": cat_summary,
+                   "compare": cmp_summary,
                    "impact": None if impact is None else {k: impact[k] for k in ("build", "n_clusters", "totals",
-                                                                                   "table")}}
+                                                                                   "table", "transitions")
+                                                          if k in impact}}
+        if summary["impact"] and "transitions" in summary["impact"]:
+            summary["impact"]["transitions"] = {k: v for k, v in summary["impact"]["transitions"].items()
+                                                if k != "examples"}
         return out, summary
+
+    @staticmethod
+    def _report_catalog(w, out, cfg, catalog, g, meta) -> dict:
+        """Sección 5b: la evidencia de catálogo y los enlaces que dio (sg-v2)."""
+        k_co = int(cfg.get("link_co_upload") or 0)
+        n_co = Counter()
+        for ev in catalog.values():
+            n_co["pairs"] += 1
+            n_co["photo"] += ev.n_shared_photo >= 1
+            n_co["listing"] += ev.n_same_listing >= 1
+            n_co["co_1"] += ev.n_co_upload >= 1
+            n_co["co_2"] += ev.n_co_upload >= 2
+            n_co["co_k"] += bool(k_co) and ev.n_co_upload >= k_co
+        cat_links = [x for x in g.links if x[2] in (si.LINK_CO_UPLOAD, si.LINK_NAME_CATALOG)]
+        new_pairs = [x for x in cat_links]
+        w("## 5b. Evidencia de catálogo (sg-v2)")
+        w("")
+        out += md_table(["parejas de cuentas con foto o archivo en común", "… con ≥ 1 foto exacta en común",
+                         "… con ≥ 1 listado idéntico (foto + precio + título)", "… con ≥ 1 co-subida",
+                         "… con ≥ 2", f"… con ≥ {k_co} (enlace `co_upload`)"],
+                        [[n_co["pairs"], n_co["photo"], n_co["listing"], n_co["co_1"], n_co["co_2"], n_co["co_k"]]],
+                        left=0)
+        w(f"Co-subida = mismo pHash exacto (de un pHash de ≤ {cfg.get('max_photo_share')} cuentas) o mismo archivo "
+          f"original de nombre no genérico, con las primeras subidas de las galerías a ≤ "
+          f"{cfg.get('co_upload_window_s')} s; cada cifra cuenta productos del lado con menos. Enlaces por catálogo: "
+          f"`co_upload` {sum(1 for x in cat_links if x[2] == si.LINK_CO_UPLOAD):,}, `name_catalog` "
+          f"{sum(1 for x in cat_links if x[2] == si.LINK_NAME_CATALOG):,}.")
+        w("")
+        trows = []
+        for a, b, kind, key in sorted(new_pairs, key=lambda x: (x[2], -(catalog.get((x[0], x[1])) or si.CatalogPair())
+                                                               .n_co_upload, x[0], x[1]))[:80]:
+            ev = catalog.get((a, b)) or si.CatalogPair()
+            trows.append([f"{a} «{meta.get(a, {}).get('store', '')[:22]}»", f"{b} «{meta.get(b, {}).get('store', '')[:22]}»",
+                          f"`{kind}`", key if kind == si.LINK_NAME_CATALOG else "", ev.n_shared_photo,
+                          ev.n_same_listing, ev.n_co_upload,
+                          "—" if ev.median_co_dts is None else f"{ev.median_co_dts:,.0f}"])
+        if trows:
+            out += md_table(["cuenta A", "cuenta B", "enlace", "nombre común", "fotos en común", "listados idénticos",
+                             "co-subidas", "mediana Δt co-subida (s)"], trows, left=4)
+        return dict(n_co)
+
+    @staticmethod
+    def _report_compare(w, out, base_version, version, base, g, meta, active) -> dict:
+        """Sección 8: qué une ``version`` que ``base_version`` no une (mismas cuentas, en memoria)."""
+        same_new = defaultdict(set)
+        for s, gid in g.group_of.items():
+            same_new[gid].add(s)
+        extra_pairs = lost_pairs = 0
+        for m in same_new.values():
+            ms = sorted(m)
+            for i, a in enumerate(ms):
+                for b in ms[i + 1:]:
+                    extra_pairs += base.group_of.get(a, a) != base.group_of.get(b, b)
+        same_base = defaultdict(set)
+        for s, gid in base.group_of.items():
+            same_base[gid].add(s)
+        for m in same_base.values():
+            ms = sorted(m)
+            for i, a in enumerate(ms):
+                for b in ms[i + 1:]:
+                    lost_pairs += g.group_of.get(a, a) != g.group_of.get(b, b)
+        changed = sorted(s for s in g.group_of
+                         if {x for x in same_new[g.group_of[s]]} != {x for x in same_base[base.group_of.get(s, s)]})
+        grown = sorted({g.group_of[s] for s in changed})
+        cb, cn = base.counts, g.counts
+        w(f"## 8. Frente a `{base_version}` (mismas cuentas, en memoria)")
+        w("")
+        out += md_table(["versión", "identidades", "grupos con ≥ 2 cuentas", "cuentas en esos grupos",
+                         "cuentas sobrantes"],
+                        [[f"`{base_version}`", cb["groups"], cb["multi_groups"], cb["accounts_in_multi"],
+                          cb["redundant_accounts"]],
+                         [f"`{version}`", cn["groups"], cn["multi_groups"], cn["accounts_in_multi"],
+                          cn["redundant_accounts"]]])
+        w(f"`{version}` une {cb['groups'] - cn['groups']:,} identidades de `{base_version}` en otras: "
+          f"{len(changed):,} cuentas cambian de grupo, {extra_pairs:,} parejas de cuentas pasan a ser el mismo "
+          f"proveedor y {lost_pairs:,} dejan de serlo. Grupos que crecen o aparecen: {len(grown):,}.")
+        w("")
+        row_reason = {}
+        for a, b, kind, _k in g.links:
+            for s in (a, b):
+                if si.LINK_PRIORITY.get(kind, 9) < si.LINK_PRIORITY.get(row_reason.get(s), 99):
+                    row_reason[s] = kind
+        trows = []
+        for gid in sorted(grown, key=lambda x: (-len(same_new[x]), x))[:60]:
+            m = sorted(same_new[gid])
+            trows.append([str(gid), len(m), " · ".join(f"{s} «{meta.get(s, {}).get('store', '')[:20]}»" for s in m),
+                          "+".join(sorted({row_reason.get(s, si.REASON_SELF) for s in m},
+                                          key=lambda k: si.LINK_PRIORITY.get(k, 99))),
+                          sum(active.get(s, 0) for s in m)])
+        if trows:
+            out += md_table(["group_id", "cuentas", "cuentas «tienda»", "reasons", "listados activos"], trows)
+        return {"base_version": base_version, "base_counts": cb, "accounts_changed": len(changed),
+                "extra_pairs": extra_pairs, "lost_pairs": lost_pairs, "groups_grown": len(grown)}
+
+    @staticmethod
+    def _report_transitions(w, out, build, base_version, version, tr, meta) -> None:
+        """Sección 9: k (identidades por clúster) con ``base_version`` → con ``version`` en ``build``."""
+        w(f"## 9. `{build}`: k con `{base_version}` → k con `{version}` (listados vendibles activos de hoy)")
+        w("")
+        header = ["k antes \\ k después", *K_BUCKETS, "clústeres", "candidatos", "bajan de k", "… candidatos",
+                  "llegan a k = 1", "… no candidatos hoy", "de > 2 a ≤ 2"]
+        trows = []
+        for b in K_BUCKETS:
+            if b not in tr["rows"]:
+                continue
+            r = tr["rows"][b]
+            trows.append([b, *[tr["matrix"].get(b, {}).get(n, 0) for n in K_BUCKETS], r.get("clusters", 0),
+                          r.get("candidates", 0), r.get("lower", 0), r.get("lower_candidates", 0), r.get("to_1", 0),
+                          r.get("to_1_not_candidate", 0), r.get("to_le2", 0)])
+        t = tr["totals"]
+        trows.append(["**total**", *["" for _ in K_BUCKETS], t.get("clusters", 0), t.get("candidates", 0),
+                      t.get("lower", 0), t.get("lower_candidates", 0), t.get("to_1", 0),
+                      t.get("to_1_not_candidate", 0), t.get("to_le2", 0)])
+        out += md_table(header, trows)
+        w("k = identidades distintas entre las cuentas con listados vendibles activos hoy del clúster (las dos "
+          "agrupaciones sobre las mismas cuentas y los mismos listados). «candidatos» = `winners_v2.is_candidate` "
+          "guardado del build; no se vuelve a puntuar: si un clúster que llega a k = 1 pasaría la FDR **no se mide** "
+          "aquí.")
+        w("")
+        if tr["examples"]:
+            out += md_table(["cluster_id", "k antes", "k después", "candidato hoy", "cuentas"],
+                            [[str(cid), kb, kn, cand, " · ".join(f"{s} «{meta.get(s, {}).get('store', '')[:18]}»"
+                                                                 for s in accts)]
+                             for cid, kb, kn, cand, accts in tr["examples"]])
 
     @staticmethod
     def _groups_by_weakest(g: si.Grouping) -> str:
@@ -349,4 +578,4 @@ class Command(BaseCommand):
             weakest[gid] = max(weakest.get(gid, -1), si.LINK_PRIORITY.get(kind, 9))
         names = {v: k for k, v in si.LINK_PRIORITY.items()}
         cnt = Counter(names[p] for p in weakest.values())
-        return ", ".join(f"{k} {cnt.get(k, 0):,}" for k in REASON_ORDER[:-1])
+        return ", ".join(f"{k} {cnt.get(k, 0):,}" for k in REASON_ORDER[:-1] if cnt.get(k) or k not in SG_V2_REASONS)
