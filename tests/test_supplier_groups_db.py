@@ -135,7 +135,7 @@ def test_sg_v2_does_not_replace_another_version_by_accident(catalog):
         _run("--version", "sg-v2")
     text = _run("--version", "sg-v2", "--dry-run", "--compare-version", "sg-v1")
     assert set(SupplierGroup.objects.values_list("version", flat=True)) == {"sg-v1"}  # dry-run: untouched
-    assert "## 5b. Evidencia de catálogo (sg-v2)" in text and "## 8. Frente a `sg-v1`" in text
+    assert "## 5b. Evidencia de catálogo (sg-v2)" in text and "## 6b. Frente a `sg-v1`" in text
     assert "`co_upload`" in text and "1 parejas de cuentas pasan a ser el mismo proveedor" in text
     _run("--version", "sg-v2", "--replace-version")
     rows = {r.supplier_id: r for r in SupplierGroup.objects.all()}

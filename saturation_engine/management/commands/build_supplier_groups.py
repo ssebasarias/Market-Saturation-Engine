@@ -488,7 +488,7 @@ class Command(BaseCommand):
 
     @staticmethod
     def _report_compare(w, out, base_version, version, base, g, meta, active) -> dict:
-        """Sección 8: qué une ``version`` que ``base_version`` no une (mismas cuentas, en memoria)."""
+        """Sección 6b: qué une ``version`` que ``base_version`` no une (mismas cuentas, en memoria)."""
         same_new = defaultdict(set)
         for s, gid in g.group_of.items():
             same_new[gid].add(s)
@@ -510,7 +510,7 @@ class Command(BaseCommand):
                          if {x for x in same_new[g.group_of[s]]} != {x for x in same_base[base.group_of.get(s, s)]})
         grown = sorted({g.group_of[s] for s in changed})
         cb, cn = base.counts, g.counts
-        w(f"## 8. Frente a `{base_version}` (mismas cuentas, en memoria)")
+        w(f"## 6b. Frente a `{base_version}` (mismas cuentas, en memoria)")
         w("")
         out += md_table(["versión", "identidades", "grupos con ≥ 2 cuentas", "cuentas en esos grupos",
                          "cuentas sobrantes"],
