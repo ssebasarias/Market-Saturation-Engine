@@ -2593,3 +2593,7 @@ Tamaño máximo de clúster según el método (T12):
 ## H-436 · 2026-09-28 · [Bandas] `bands-v4pg` en `cv2.8`: 3,821 pares `PRICE_GAP` de misma foto dejan de rechazarse; 3,689 quedan pendientes y tocan 20 candidatos (3 entregables, ninguno del top-100)
 - Bloque `bands_v4` del build: `initial_gray_same_photo_price` 3,821 (0 `GRAY_VISUAL_TITLE`: la regla sigue aceptando, D-398). Al final, 3,689 GRAY (el scorer puede rechazarlos, no aceptarlos).
 - No fusionan: entran en los ganadores como unidades pendientes. Tocan 2,196 clústeres PRODUCT; 20 son candidatos y 3 entregables (SQL `refresco-cv2.8/efecto-bands-v4pg.sql`, 102 s). Sin construir con `bands-v3` no se sabe cuántos candidatos quita la corrección (H-409 estimaba 18 sobre `cv2.7`).
+
+## H-537 · 2026-09-28 · [Ganadores] Al menos 4 «ganadores» del top-100 de `cv2.8` no tienen ninguna foto real del producto (logo, «PRIVADO», captura de pantalla): la compuerta de foto no los ve
+- Anotación de `b09` (11:38, partes 1, 2, 4 y 7): 1898059 (tenis McQueen; única foto = logo «OUTLET IMPORTADORA»), 594600 (tenis Puma; foto = captura de un panel de ventas), 2203793 (zapatillas; logo «PRIVADO») y 639522 (chaqueta; «PRODUCTO PRIVADO»). La compuerta `sin_foto` de `ranking-v2m/v3/v4` solo detecta marcadores por pHash repetido (D-331/D-332), no logos únicos ni capturas.
+- Efecto: un dropshipper no puede evaluar un producto sin foto, y esos productos suben porque sin foto no se emparejan con nada (parecen únicos). Encargado al agente-foto (clasificación texto-imagen con SigLIP sobre los embeddings guardados).
