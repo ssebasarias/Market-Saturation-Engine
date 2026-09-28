@@ -2024,3 +2024,35 @@ Formato: **ID · Fecha · Título** → Contexto / Opciones / Decisión / Eviden
 - **Contexto:** D-465 (segunda parte), H-485 (acuerdo binario 93.1 % < 95 %; los 4 desacuerdos son falsos positivos de Sonnet).
 - **Decisión:** la anotación de pares (lotes `verif` y de reglas) sigue con subagentes Opus; Sonnet queda para tareas sin juicio visual fino (código acotado, revisión de bitácora, investigación con fuentes). Se puede reintentar con un brief que insista en marca/modelo si el coste obliga.
 - **Estado:** vigente. Actor: orquestador-noche-27 (00:11).
+
+<!-- agente-recobrado: D-460 … D-464 (propuestas a partir de H-480…H-484). Evidencia: docs/evidencia/2026-09-28-auditoria-recobrado.md -->
+
+## D-460 · 2026-09-28 · (propuesta) Sub-cola `verif:visual` por puesto para verificar la cabeza de ganadores
+- **Contexto:** H-481, H-483: la cola `verif` no trae vecinos visuales y sus pisos (0.85 / 0.80) excluyen las copias; con los 3 primeros vecinos por foto y por título se encuentran 10 de 11 ganadores con copia.
+- **Decisión propuesta:** en `verif_queue.py`, por cada miembro de un entregable de la cabeza: los **3 primeros vecinos visuales** (centroide SigLIP) de otra identidad y los **3 primeros por bge**, **sin piso de coseno**, fuera del clúster y sin etiqueta, con origen `verif:visual` / `verif:text-rank`. Los pisos de D-455 (`min_title`, `min_visual`) no se aplican a esta sub-cola (quitarían 11 de 26 positivos). Coste medido en la muestra: ≈ 6 pares por ganador (top-300 ≈ 1,800 pares); tasa de positivos esperada ≈ 4 % frente al 0.6 % de `b08`.
+- **Evidencia:** [auditoría §8, Tabla 4](../evidencia/2026-09-28-auditoria-recobrado.md).
+- **Estado:** propuesta. Actor: agente-recobrado.
+
+## D-461 · 2026-09-28 · (propuesta) Recuperación por puesto: conservar los 3 primeros vecinos visuales aunque el coseno sea < 0.78
+- **Contexto:** H-481: el piso `visual_min = 0.78` de `build_candidate_pairs` deja fuera 11 de los 12 pares no recuperados, todos entre los 10 primeros vecinos del ganador.
+- **Decisión propuesta:** opción `--visual-keep-top N` (3) que conserva los N primeros vecinos visuales de otros proveedores sin piso de coseno, además del carril actual. Medir antes en seco (`--dry-run`) el número de pares nuevos a la escala de `cv2.8`. No sirve sin D-462: `LOW_SIGNAL` los rechazaría.
+- **Evidencia:** [auditoría Tabla 3, §8](../evidencia/2026-09-28-auditoria-recobrado.md).
+- **Estado:** propuesta, no implementada. Actor: agente-recobrado.
+
+## D-462 · 2026-09-28 · (propuesta) `LOW_SIGNAL` no rechaza un par de vecinos de primer puesto: va a GRAY con motivo propio
+- **Contexto:** H-482: 8 copias de 5 ganadores rechazadas por `LOW_SIGNAL`; la regla acierta ≈ 98 % por par pero tumba 5 de 60 ganadores.
+- **Decisión propuesta:** para `bands-v5`, si el candidato está entre los 3 primeros vecinos (visual o título, `lane_ranks` de `candidate_pairs`) del otro listado, el par va a GRAY (`GRAY_TOP_RANK`) en vez de REJECT, al menos cuando toca un clúster candidato a ganador; lo resuelve el juez o una etiqueta. Medir la precisión y el volumen con las etiquetas `recobrado:*` y las de reglas antes de adoptar.
+- **Evidencia:** [auditoría §6, §8](../evidencia/2026-09-28-auditoria-recobrado.md).
+- **Estado:** propuesta. Actor: agente-recobrado.
+
+## D-463 · 2026-09-28 · (propuesta) Rasgos de puesto en el scorer y las 58 etiquetas `recobrado:*` como positivos difíciles
+- **Contexto:** H-482: `ps2` dio `p_same` ≤ 0.043 a los 10 pares copia con decisión; `candidate_pairs` ya guarda `rank_visual`, `rank_title` y `lane_ranks`.
+- **Decisión propuesta:** en el próximo scorer (`ps3`…) añadir rasgos de puesto (puesto del otro en cada carril y su mínimo) y entrenar con las etiquetas de esta auditoría si se importan (`origin` = `recobrado:<carril>`). No evaluarlo sobre ellas mismas (H-221).
+- **Evidencia:** [auditoría Tabla 2](../evidencia/2026-09-28-auditoria-recobrado.md), `docs/evidencia/auditoria-recobrado/pares-juzgados.csv`.
+- **Estado:** propuesta. Actor: agente-recobrado.
+
+## D-464 · 2026-09-28 · (propuesta) El recobrado de ganadores se mide en cada build con este método y se informa aparte de la precisión
+- **Contexto:** H-480, H-483: la verificación de la cabeza medía solo precisión; el recobrado estimado (≈ 32 % de entregables con copia) es la métrica que más dinero cuesta al dropshipper.
+- **Decisión propuesta:** repetir esta auditoría en `cv2.8` con la misma semilla y estratos (scripts en `docs/evidencia/auditoria-recobrado/scripts/`), separando copias anteriores y posteriores al corte T y contando identidades con `sg-v2`; publicar «% de ganadores con copia» junto a la precisión de reglas. Mientras no exista D-460, la UI y el informe al tester no deberían presentar «1 proveedor» como verificado.
+- **Evidencia:** [auditoría §5, §9](../evidencia/2026-09-28-auditoria-recobrado.md).
+- **Estado:** propuesta. Actor: agente-recobrado.

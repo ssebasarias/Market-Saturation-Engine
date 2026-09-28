@@ -1,0 +1,696 @@
+{
+ "strata": {
+  "top20": {
+   "n": 20,
+   "k_all": 3,
+   "wilson_all": [
+    0.15,
+    0.05236779195949584,
+    0.36042329588695743
+   ],
+   "k_pre": 3,
+   "wilson_pre": [
+    0.15,
+    0.05236779195949584,
+    0.36042329588695743
+   ],
+   "k_unsure_only": 0,
+   "wilson_upper_if_unsure_pos": [
+    0.15,
+    0.05236779195949584,
+    0.36042329588695743
+   ],
+   "k_ge2_extra_all": 1,
+   "wilson_ge2_extra_all": [
+    0.05,
+    0.008881219432873136,
+    0.23613589351256675
+   ],
+   "k_ge2_extra_pre": 1,
+   "wilson_ge2_extra_pre": [
+    0.05,
+    0.008881219432873136,
+    0.23613589351256675
+   ],
+   "extra_ident_mean_all": 0.2,
+   "extra_ident_mean_among_hit": 1.3333333333333333
+  },
+  "21-2000": {
+   "n": 20,
+   "k_all": 1,
+   "wilson_all": [
+    0.05,
+    0.008881219432873136,
+    0.23613589351256675
+   ],
+   "k_pre": 1,
+   "wilson_pre": [
+    0.05,
+    0.008881219432873136,
+    0.23613589351256675
+   ],
+   "k_unsure_only": 3,
+   "wilson_upper_if_unsure_pos": [
+    0.2,
+    0.0806563532712,
+    0.41602172202575993
+   ],
+   "k_ge2_extra_all": 0,
+   "wilson_ge2_extra_all": [
+    0.0,
+    0.0,
+    0.16113012549493322
+   ],
+   "k_ge2_extra_pre": 0,
+   "wilson_ge2_extra_pre": [
+    0.0,
+    0.0,
+    0.16113012549493322
+   ],
+   "extra_ident_mean_all": 0.05,
+   "extra_ident_mean_among_hit": 1.0
+  },
+  "2001-22710": {
+   "n": 20,
+   "k_all": 7,
+   "wilson_all": [
+    0.35,
+    0.18118954786794464,
+    0.5671494897805354
+   ],
+   "k_pre": 6,
+   "wilson_pre": [
+    0.3,
+    0.14547527396899385,
+    0.5189767762289793
+   ],
+   "k_unsure_only": 1,
+   "wilson_upper_if_unsure_pos": [
+    0.4,
+    0.21880396741419272,
+    0.613422057684794
+   ],
+   "k_ge2_extra_all": 3,
+   "wilson_ge2_extra_all": [
+    0.15,
+    0.05236779195949584,
+    0.36042329588695743
+   ],
+   "k_ge2_extra_pre": 2,
+   "wilson_ge2_extra_pre": [
+    0.1,
+    0.027865893984153206,
+    0.30103820641179335
+   ],
+   "extra_ident_mean_all": 0.9,
+   "extra_ident_mean_among_hit": 2.5714285714285716
+  }
+ },
+ "winners": [
+  {
+   "rank_v2": 1,
+   "stratum": "top20",
+   "cluster_id": 473323,
+   "title": "reloj kairos dama pulso en acero",
+   "extra_ident_all": 0,
+   "extra_ident_pre": 0,
+   "unsure_ident": 0
+  },
+  {
+   "rank_v2": 2,
+   "stratum": "top20",
+   "cluster_id": 476360,
+   "title": "reloj reward metal cronografo",
+   "extra_ident_all": 0,
+   "extra_ident_pre": 0,
+   "unsure_ident": 0
+  },
+  {
+   "rank_v2": 3,
+   "stratum": "top20",
+   "cluster_id": 477334,
+   "title": "dispensador papel dropi cup",
+   "extra_ident_all": 0,
+   "extra_ident_pre": 0,
+   "unsure_ident": 0
+  },
+  {
+   "rank_v2": 4,
+   "stratum": "top20",
+   "cluster_id": 479058,
+   "title": "k5 reloj matrix + linterna y multiherram",
+   "extra_ident_all": 0,
+   "extra_ident_pre": 0,
+   "unsure_ident": 0
+  },
+  {
+   "rank_v2": 5,
+   "stratum": "top20",
+   "cluster_id": 479296,
+   "title": "smarth g force",
+   "extra_ident_all": 0,
+   "extra_ident_pre": 0,
+   "unsure_ident": 0
+  },
+  {
+   "rank_v2": 6,
+   "stratum": "top20",
+   "cluster_id": 482409,
+   "title": "bolso waterproof niños",
+   "extra_ident_all": 2,
+   "extra_ident_pre": 2,
+   "unsure_ident": 0
+  },
+  {
+   "rank_v2": 7,
+   "stratum": "top20",
+   "cluster_id": 488816,
+   "title": "bolso para dama 20241",
+   "extra_ident_all": 0,
+   "extra_ident_pre": 0,
+   "unsure_ident": 0
+  },
+  {
+   "rank_v2": 8,
+   "stratum": "top20",
+   "cluster_id": 490238,
+   "title": "2 combo reloj + perfume",
+   "extra_ident_all": 0,
+   "extra_ident_pre": 0,
+   "unsure_ident": 0
+  },
+  {
+   "rank_v2": 9,
+   "stratum": "top20",
+   "cluster_id": 501494,
+   "title": "camilla masaje profesional plegable",
+   "extra_ident_all": 0,
+   "extra_ident_pre": 0,
+   "unsure_ident": 0
+  },
+  {
+   "rank_v2": 10,
+   "stratum": "top20",
+   "cluster_id": 506135,
+   "title": "sabana bambú 400 hilos gris oscuro",
+   "extra_ident_all": 0,
+   "extra_ident_pre": 0,
+   "unsure_ident": 0
+  },
+  {
+   "rank_v2": 11,
+   "stratum": "top20",
+   "cluster_id": 508832,
+   "title": "combo shilajit electric original",
+   "extra_ident_all": 1,
+   "extra_ident_pre": 1,
+   "unsure_ident": 0
+  },
+  {
+   "rank_v2": 12,
+   "stratum": "top20",
+   "cluster_id": 509824,
+   "title": "semi gaban formal grecia",
+   "extra_ident_all": 0,
+   "extra_ident_pre": 0,
+   "unsure_ident": 0
+  },
+  {
+   "rank_v2": 13,
+   "stratum": "top20",
+   "cluster_id": 519827,
+   "title": "casco deportivo motocross enduro bicicle",
+   "extra_ident_all": 0,
+   "extra_ident_pre": 0,
+   "unsure_ident": 0
+  },
+  {
+   "rank_v2": 14,
+   "stratum": "top20",
+   "cluster_id": 521082,
+   "title": "cubrelecho unifaz",
+   "extra_ident_all": 0,
+   "extra_ident_pre": 0,
+   "unsure_ident": 0
+  },
+  {
+   "rank_v2": 15,
+   "stratum": "top20",
+   "cluster_id": 522460,
+   "title": "reposabrazos ajustable giratorio 360",
+   "extra_ident_all": 0,
+   "extra_ident_pre": 0,
+   "unsure_ident": 0
+  },
+  {
+   "rank_v2": 16,
+   "stratum": "top20",
+   "cluster_id": 526584,
+   "title": "calzado enfermería fit 030",
+   "extra_ident_all": 0,
+   "extra_ident_pre": 0,
+   "unsure_ident": 0
+  },
+  {
+   "rank_v2": 17,
+   "stratum": "top20",
+   "cluster_id": 529418,
+   "title": "combo reloj casio edifice + perfume gold",
+   "extra_ident_all": 0,
+   "extra_ident_pre": 0,
+   "unsure_ident": 0
+  },
+  {
+   "rank_v2": 18,
+   "stratum": "top20",
+   "cluster_id": 532159,
+   "title": "chocolatera portátil 4 en 1 eléctrica",
+   "extra_ident_all": 1,
+   "extra_ident_pre": 1,
+   "unsure_ident": 0
+  },
+  {
+   "rank_v2": 19,
+   "stratum": "top20",
+   "cluster_id": 477331,
+   "title": "1973g reloj joefox ana-dig metalico",
+   "extra_ident_all": 0,
+   "extra_ident_pre": 0,
+   "unsure_ident": 0
+  },
+  {
+   "rank_v2": 20,
+   "stratum": "top20",
+   "cluster_id": 477333,
+   "title": "1320g reloj joefox ana-dig metalico",
+   "extra_ident_all": 0,
+   "extra_ident_pre": 0,
+   "unsure_ident": 0
+  },
+  {
+   "rank_v2": 86,
+   "stratum": "21-2000",
+   "cluster_id": 520860,
+   "title": "kit comportamiento1",
+   "extra_ident_all": 0,
+   "extra_ident_pre": 0,
+   "unsure_ident": 0
+  },
+  {
+   "rank_v2": 214,
+   "stratum": "21-2000",
+   "cluster_id": 488141,
+   "title": "elefante lienzo 16",
+   "extra_ident_all": 0,
+   "extra_ident_pre": 0,
+   "unsure_ident": 0
+  },
+  {
+   "rank_v2": 421,
+   "stratum": "21-2000",
+   "cluster_id": 494198,
+   "title": "bus dos pisos de copetran",
+   "extra_ident_all": 0,
+   "extra_ident_pre": 0,
+   "unsure_ident": 0
+  },
+  {
+   "rank_v2": 459,
+   "stratum": "21-2000",
+   "cluster_id": 502001,
+   "title": "caja x10 hookalits 35.000 puffs",
+   "extra_ident_all": 0,
+   "extra_ident_pre": 0,
+   "unsure_ident": 0
+  },
+  {
+   "rank_v2": 594,
+   "stratum": "21-2000",
+   "cluster_id": 529421,
+   "title": "rotomartillo inalambrico 128v mw",
+   "extra_ident_all": 0,
+   "extra_ident_pre": 0,
+   "unsure_ident": 1
+  },
+  {
+   "rank_v2": 741,
+   "stratum": "21-2000",
+   "cluster_id": 565118,
+   "title": "kit besame-para parejas",
+   "extra_ident_all": 0,
+   "extra_ident_pre": 0,
+   "unsure_ident": 0
+  },
+  {
+   "rank_v2": 931,
+   "stratum": "21-2000",
+   "cluster_id": 478608,
+   "title": "centro de mesa navidad white",
+   "extra_ident_all": 0,
+   "extra_ident_pre": 0,
+   "unsure_ident": 0
+  },
+  {
+   "rank_v2": 1146,
+   "stratum": "21-2000",
+   "cluster_id": 554791,
+   "title": "silla gerencial",
+   "extra_ident_all": 0,
+   "extra_ident_pre": 0,
+   "unsure_ident": 1
+  },
+  {
+   "rank_v2": 1296,
+   "stratum": "21-2000",
+   "cluster_id": 540256,
+   "title": "combo infantil",
+   "extra_ident_all": 0,
+   "extra_ident_pre": 0,
+   "unsure_ident": 0
+  },
+  {
+   "rank_v2": 1428,
+   "stratum": "21-2000",
+   "cluster_id": 484202,
+   "title": "combo mega especial caballero vlz",
+   "extra_ident_all": 0,
+   "extra_ident_pre": 0,
+   "unsure_ident": 0
+  },
+  {
+   "rank_v2": 1431,
+   "stratum": "21-2000",
+   "cluster_id": 489278,
+   "title": "conjunto basico th",
+   "extra_ident_all": 0,
+   "extra_ident_pre": 0,
+   "unsure_ident": 0
+  },
+  {
+   "rank_v2": 1471,
+   "stratum": "21-2000",
+   "cluster_id": 484581,
+   "title": "reloj g force lona cronografo tipo diese",
+   "extra_ident_all": 1,
+   "extra_ident_pre": 1,
+   "unsure_ident": 0
+  },
+  {
+   "rank_v2": 1569,
+   "stratum": "21-2000",
+   "cluster_id": 532218,
+   "title": "las vans más cómodas de colombia",
+   "extra_ident_all": 0,
+   "extra_ident_pre": 0,
+   "unsure_ident": 0
+  },
+  {
+   "rank_v2": 1631,
+   "stratum": "21-2000",
+   "cluster_id": 575782,
+   "title": "4002 jabon facial acid kojic x3 unds",
+   "extra_ident_all": 0,
+   "extra_ident_pre": 0,
+   "unsure_ident": 0
+  },
+  {
+   "rank_v2": 1635,
+   "stratum": "21-2000",
+   "cluster_id": 531350,
+   "title": "calzado clasico en cuero grabado",
+   "extra_ident_all": 0,
+   "extra_ident_pre": 0,
+   "unsure_ident": 0
+  },
+  {
+   "rank_v2": 1730,
+   "stratum": "21-2000",
+   "cluster_id": 466191,
+   "title": "blusa estampado safari",
+   "extra_ident_all": 0,
+   "extra_ident_pre": 0,
+   "unsure_ident": 0
+  },
+  {
+   "rank_v2": 1865,
+   "stratum": "21-2000",
+   "cluster_id": 506593,
+   "title": "golden passion",
+   "extra_ident_all": 0,
+   "extra_ident_pre": 0,
+   "unsure_ident": 0
+  },
+  {
+   "rank_v2": 1893,
+   "stratum": "21-2000",
+   "cluster_id": 556265,
+   "title": "coretribe cordyceps",
+   "extra_ident_all": 0,
+   "extra_ident_pre": 0,
+   "unsure_ident": 0
+  },
+  {
+   "rank_v2": 1960,
+   "stratum": "21-2000",
+   "cluster_id": 555590,
+   "title": "rp reloj poliptico mdf",
+   "extra_ident_all": 0,
+   "extra_ident_pre": 0,
+   "unsure_ident": 0
+  },
+  {
+   "rank_v2": 1993,
+   "stratum": "21-2000",
+   "cluster_id": 477571,
+   "title": "camara web para computador 2039",
+   "extra_ident_all": 0,
+   "extra_ident_pre": 0,
+   "unsure_ident": 3
+  },
+  {
+   "rank_v2": 2820,
+   "stratum": "2001-22710",
+   "cluster_id": 516394,
+   "title": "amortiguador monoshock endurance fz16",
+   "extra_ident_all": 1,
+   "extra_ident_pre": 1,
+   "unsure_ident": 0
+  },
+  {
+   "rank_v2": 2954,
+   "stratum": "2001-22710",
+   "cluster_id": 534293,
+   "title": "soy isoflavones",
+   "extra_ident_all": 1,
+   "extra_ident_pre": 0,
+   "unsure_ident": 0
+  },
+  {
+   "rank_v2": 3045,
+   "stratum": "2001-22710",
+   "cluster_id": 559131,
+   "title": "cadena y dije ying yang plata 925",
+   "extra_ident_all": 0,
+   "extra_ident_pre": 0,
+   "unsure_ident": 0
+  },
+  {
+   "rank_v2": 3892,
+   "stratum": "2001-22710",
+   "cluster_id": 486769,
+   "title": "mentol-alivio de dolor crónicos",
+   "extra_ident_all": 0,
+   "extra_ident_pre": 0,
+   "unsure_ident": 0
+  },
+  {
+   "rank_v2": 5201,
+   "stratum": "2001-22710",
+   "cluster_id": 465556,
+   "title": "color vitamins calostro bovino",
+   "extra_ident_all": 0,
+   "extra_ident_pre": 0,
+   "unsure_ident": 0
+  },
+  {
+   "rank_v2": 8171,
+   "stratum": "2001-22710",
+   "cluster_id": 553806,
+   "title": "max killer insecticida",
+   "extra_ident_all": 0,
+   "extra_ident_pre": 0,
+   "unsure_ident": 0
+  },
+  {
+   "rank_v2": 9784,
+   "stratum": "2001-22710",
+   "cluster_id": 506343,
+   "title": "pegafacil roll transparente",
+   "extra_ident_all": 0,
+   "extra_ident_pre": 0,
+   "unsure_ident": 0
+  },
+  {
+   "rank_v2": 10520,
+   "stratum": "2001-22710",
+   "cluster_id": 559239,
+   "title": "convertidor tipo c a hdtv harvic",
+   "extra_ident_all": 0,
+   "extra_ident_pre": 0,
+   "unsure_ident": 1
+  },
+  {
+   "rank_v2": 10859,
+   "stratum": "2001-22710",
+   "cluster_id": 477435,
+   "title": "botas extralargas tacon 5.5 cms",
+   "extra_ident_all": 0,
+   "extra_ident_pre": 0,
+   "unsure_ident": 0
+  },
+  {
+   "rank_v2": 11450,
+   "stratum": "2001-22710",
+   "cluster_id": 568990,
+   "title": "albúm fotografico niño y niña",
+   "extra_ident_all": 0,
+   "extra_ident_pre": 0,
+   "unsure_ident": 0
+  },
+  {
+   "rank_v2": 12994,
+   "stratum": "2001-22710",
+   "cluster_id": 473897,
+   "title": "humificador conejo con unicornios",
+   "extra_ident_all": 2,
+   "extra_ident_pre": 2,
+   "unsure_ident": 0
+  },
+  {
+   "rank_v2": 15183,
+   "stratum": "2001-22710",
+   "cluster_id": 507677,
+   "title": "bota guerrero ref tanos brillo espejo",
+   "extra_ident_all": 0,
+   "extra_ident_pre": 0,
+   "unsure_ident": 0
+  },
+  {
+   "rank_v2": 17162,
+   "stratum": "2001-22710",
+   "cluster_id": 525706,
+   "title": "lampara secador unas profesional panel d",
+   "extra_ident_all": 0,
+   "extra_ident_pre": 0,
+   "unsure_ident": 0
+  },
+  {
+   "rank_v2": 17762,
+   "stratum": "2001-22710",
+   "cluster_id": 570688,
+   "title": "farola 7 pulgadas 13 lentes",
+   "extra_ident_all": 1,
+   "extra_ident_pre": 1,
+   "unsure_ident": 0
+  },
+  {
+   "rank_v2": 18763,
+   "stratum": "2001-22710",
+   "cluster_id": 561300,
+   "title": "toma gfci blanca de seguridad",
+   "extra_ident_all": 1,
+   "extra_ident_pre": 1,
+   "unsure_ident": 0
+  },
+  {
+   "rank_v2": 19287,
+   "stratum": "2001-22710",
+   "cluster_id": 469965,
+   "title": "botas negro mate clasica martens",
+   "extra_ident_all": 0,
+   "extra_ident_pre": 0,
+   "unsure_ident": 0
+  },
+  {
+   "rank_v2": 20128,
+   "stratum": "2001-22710",
+   "cluster_id": 524661,
+   "title": "reloj hannah martin 17551",
+   "extra_ident_all": 0,
+   "extra_ident_pre": 0,
+   "unsure_ident": 0
+  },
+  {
+   "rank_v2": 20876,
+   "stratum": "2001-22710",
+   "cluster_id": 529090,
+   "title": "maleta parlante",
+   "extra_ident_all": 10,
+   "extra_ident_pre": 8,
+   "unsure_ident": 0
+  },
+  {
+   "rank_v2": 21276,
+   "stratum": "2001-22710",
+   "cluster_id": 520121,
+   "title": "jabón uro x 1 und",
+   "extra_ident_all": 2,
+   "extra_ident_pre": 1,
+   "unsure_ident": 1
+  },
+  {
+   "rank_v2": 22629,
+   "stratum": "2001-22710",
+   "cluster_id": 539131,
+   "title": "figura robot amarillo transformers colec",
+   "extra_ident_all": 0,
+   "extra_ident_pre": 0,
+   "unsure_ident": 0
+  }
+ ],
+ "weighted_k_all": {
+  "p": 0.32366798767062965,
+  "se": 0.09735377621652601,
+  "ci95": [
+   0.13285458628623867,
+   0.5144813890550206
+  ]
+ },
+ "weighted_k_pre": {
+  "p": 0.2780713342140026,
+  "se": 0.09354190804854323,
+  "ci95": [
+   0.09472919443885786,
+   0.46141347398914734
+  ]
+ },
+ "causes_pairs": {
+  "no_recuperado": 12,
+  "banda_REJECT": 8,
+  "post_corte": 4,
+  "banda_GRAY": 2
+ },
+ "causes_pairs_pre": {
+  "no_recuperado": 12,
+  "banda_REJECT": 8,
+  "banda_GRAY": 2
+ },
+ "labels": {
+  "DIFFERENT": 27,
+  "SAME": 14,
+  "VARIANT": 12,
+  "UNSURE": 10
+ },
+ "labels_by_conf": {
+  "DIFFERENT:media": 13,
+  "DIFFERENT:alta": 14,
+  "SAME:alta": 10,
+  "VARIANT:media": 12,
+  "SAME:media": 4,
+  "UNSURE:baja": 7,
+  "UNSURE:media": 3
+ },
+ "n_candidates": 1359,
+ "n_candidates_prev_labels": 53,
+ "n_flagged": 63
+}

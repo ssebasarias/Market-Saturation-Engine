@@ -1,0 +1,514 @@
+[
+ {
+  "rank": 1,
+  "flag_pids": [],
+  "nota": "relojes Curren/G-force/Naviforce/QQ; ninguno es el Kairos AS157",
+  "flag_pids_manual": [],
+  "nota_manual": "Kairos del Atlético Nacional (otro modelo)"
+ },
+ {
+  "rank": 2,
+  "flag_pids": [],
+  "nota": "Naviforce/Curren/Winner; ninguno es el Reward RD81070L",
+  "flag_pids_manual": [],
+  "nota_manual": "(sin candidatos nuevos)"
+ },
+ {
+  "rank": 3,
+  "flag_pids": [],
+  "nota": "marco DROPI CUP domina la foto: los 15 vecinos visuales son otros productos con el mismo marco; requiere búsqueda manual por palabras (dispensador papel)",
+  "flag_pids_manual": [],
+  "nota_manual": "dispensadores de papel higiénico de otros modelos"
+ },
+ {
+  "rank": 4,
+  "flag_pids": [],
+  "nota": "kits de supervivencia y relojes sueltos; ninguno es el estuche K5 reloj+linterna+multiherramienta",
+  "flag_pids_manual": [],
+  "nota_manual": "(sin candidatos nuevos)"
+ },
+ {
+  "rank": 5,
+  "flag_pids": [
+   480893,
+   915014
+  ],
+  "nota": "smartwatches genéricos tipo Ultra; C14 (proveedor de relojes G-force, correa naranja cuadrado) posible mismo GS-70",
+  "flag_pids_manual": [],
+  "nota_manual": "smartwatch G-Force G01 redondo (otro modelo)"
+ },
+ {
+  "rank": 6,
+  "flag_pids": [
+   1012777,
+   1635037
+  ],
+  "nota": "C0 y C1 parecen las mismas mochilas de silicona con pines",
+  "flag_pids_manual": [],
+  "nota_manual": "baberos de silicona y bolsas secas"
+ },
+ {
+  "rank": 7,
+  "flag_pids": [],
+  "nota": "bolsos de dama de otros diseños; ninguno es el set acolchado con pompón",
+  "flag_pids_manual": [],
+  "nota_manual": "nada"
+ },
+ {
+  "rank": 8,
+  "flag_pids": [],
+  "nota": "combos reloj+perfume de otros contenidos y caja (concepto saturado, artículo distinto)",
+  "flag_pids_manual": [],
+  "nota_manual": "otros combos"
+ },
+ {
+  "rank": 9,
+  "flag_pids": [],
+  "nota": "pistolas de masaje y mesas; ninguna camilla de masaje; buscar a mano camilla+masaje",
+  "flag_pids_manual": [],
+  "nota_manual": "forro de camilla y camillas lumbares; ninguna camilla de masaje plegable"
+ },
+ {
+  "rank": 10,
+  "flag_pids": [
+   2185539,
+   2185447,
+   2221936
+  ],
+  "nota": "sábanas genéricas; C25-C28 sábanas 100% bambú 300 hilos de otro proveedor a precio parecido; C0 satinada negra",
+  "flag_pids_manual": [],
+  "nota_manual": "productos de bambú (cepillos); nada"
+ },
+ {
+  "rank": 11,
+  "flag_pids": [
+   1654136,
+   2240802
+  ],
+  "nota": "muchos shilajit; C0 combo shilajit+electric+gomas de otra marca de frasco; C14 mismo frasco que W en otro combo",
+  "flag_pids_manual": [],
+  "nota_manual": "(sin candidatos nuevos)"
+ },
+ {
+  "rank": 12,
+  "flag_pids": [],
+  "nota": "chaquetas y blazers de otros modelos; ninguno es el semi gabán Grecia",
+  "flag_pids_manual": [],
+  "nota_manual": "gabanes largos de 208020 (otro corte)"
+ },
+ {
+  "rank": 13,
+  "flag_pids": [],
+  "nota": "otros cascos, gafas MX; ninguno el casco dientes de tiburón",
+  "flag_pids_manual": [],
+  "nota_manual": "gafas de motocross (accesorio)"
+ },
+ {
+  "rank": 14,
+  "flag_pids": [],
+  "nota": "ropa de cama de otros diseños; ninguno el cubrelecho unifaz acanalado celeste",
+  "flag_pids_manual": [],
+  "nota_manual": "edredones bicolor (otro producto)"
+ },
+ {
+  "rank": 15,
+  "flag_pids": [
+   2092209,
+   1822823
+  ],
+  "nota": "reposabrazos de escritorio de pinza; C3/C4 almohadilla plana; C8 almohadilla giratoria",
+  "flag_pids_manual": [],
+  "nota_manual": "reposabrazos de carro y sillas"
+ },
+ {
+  "rank": 16,
+  "flag_pids": [],
+  "nota": "mocasines y tenis de otros modelos; ninguno el zapato blanco de enfermería con suela ondulada",
+  "flag_pids_manual": [],
+  "nota_manual": "disfraces y muñecas de enfermera"
+ },
+ {
+  "rank": 17,
+  "flag_pids": [],
+  "nota": "otros combos reloj+perfume (caja y contenido distintos) y Casio Edifice sueltos",
+  "flag_pids_manual": [],
+  "nota_manual": "(sin candidatos nuevos)"
+ },
+ {
+  "rank": 18,
+  "flag_pids": [
+   2145000,
+   1931419
+  ],
+  "nota": "espumadores de mano (otro producto); C22 jarra negra Renanhouse muy parecida; C15 jarra con mango de madera",
+  "flag_pids_manual": [],
+  "nota_manual": "chocolateras fundidoras (otro producto)"
+ },
+ {
+  "rank": 19,
+  "flag_pids": [
+   1760896
+  ],
+  "nota": "relojes Sanda/Naviforce/Foxbox de otros modelos; C19 «Reloj Joefox» de otra cuenta sin embedding visual (foto = logo)",
+  "flag_pids_manual": [],
+  "nota_manual": "Joefox 1981B tipo Tesla (otro modelo)"
+ },
+ {
+  "rank": 20,
+  "flag_pids": [
+   1760896
+  ],
+  "nota": "igual que 19; ninguno el Joefox 1320G",
+  "flag_pids_manual": [],
+  "nota_manual": "Joefox tipo Tesla (otro modelo)"
+ },
+ {
+  "rank": 86,
+  "flag_pids": [
+   769880,
+   769861
+  ],
+  "nota": "W = spray Pis Sí Pis (kit); 195005 vende la misma línea (Aquí Sí/No Cat, No Muerda) con igual frasco; buscar a mano «aqui si pis»",
+  "flag_pids_manual": [],
+  "nota_manual": "limpiadores de pisos (la palabra pis); nada"
+ },
+ {
+  "rank": 214,
+  "flag_pids": [],
+  "nota": "otros lienzos; ninguno la niña con elefante",
+  "flag_pids_manual": [],
+  "nota_manual": "(sin candidatos nuevos)"
+ },
+ {
+  "rank": 421,
+  "flag_pids": [],
+  "nota": "otros buses/carros de juguete; ninguno el bus Copetran a escala",
+  "flag_pids_manual": [],
+  "nota_manual": "camión de juguete"
+ },
+ {
+  "rank": 459,
+  "flag_pids": [],
+  "nota": "vapes de otras marcas; ninguno el Hookalits",
+  "flag_pids_manual": [],
+  "nota_manual": "(sin candidatos nuevos)"
+ },
+ {
+  "rank": 594,
+  "flag_pids": [
+   2267102
+  ],
+  "nota": "herramientas tipo Milwaukee/Dewalt; C0 rotomartillo rojo 128V con maletín de otro proveedor parece el mismo",
+  "flag_pids_manual": [],
+  "nota_manual": "rotomartillos de otras marcas"
+ },
+ {
+  "rank": 741,
+  "flag_pids": [],
+  "nota": "lubricantes Sen Intimo y perfumes; ninguno el kit Bésame+Instinto",
+  "flag_pids_manual": [],
+  "nota_manual": "lencería"
+ },
+ {
+  "rank": 931,
+  "flag_pids": [],
+  "nota": "coronas y velas navideñas; ninguno el centro de mesa artesanal",
+  "flag_pids_manual": [],
+  "nota_manual": "(sin candidatos nuevos)"
+ },
+ {
+  "rank": 1146,
+  "flag_pids": [
+   1835893,
+   2228420,
+   1450167,
+   2110961
+  ],
+  "nota": "sillas ejecutivas negras de cuero sintético; C1/C7/C2 parecen el mismo modelo OEM",
+  "flag_pids_manual": [],
+  "nota_manual": "(sin candidatos nuevos)"
+ },
+ {
+  "rank": 1296,
+  "flag_pids": [
+   2260088,
+   2078867
+  ],
+  "nota": "kits infantiles reloj+audífonos Stitch/Angel; C9 KR-818 rosado Angel; C0 Stitch con consola",
+  "flag_pids_manual": [],
+  "nota_manual": "combos KR-818/KR-718 con consola (otro combo)"
+ },
+ {
+  "rank": 1428,
+  "flag_pids": [
+   983144,
+   860862,
+   2148412
+  ],
+  "nota": "tríos Vélez en cajón IMPORT (reloj+correa+billetera) de otras cuentas; mismo formato",
+  "flag_pids_manual": [],
+  "nota_manual": "combos Vélez con gorra o tula (otro combo)"
+ },
+ {
+  "rank": 1431,
+  "flag_pids": [],
+  "nota": "conjuntos deportivos genéricos de otros cortes; ninguno se puede afirmar el mismo",
+  "flag_pids_manual": [],
+  "nota_manual": "(sin candidatos nuevos)"
+ },
+ {
+  "rank": 1471,
+  "flag_pids": [
+   723916,
+   723918,
+   723915
+  ],
+  "nota": "G-force H3991g de 12108 con el mismo bisel de aros (amarillo, rojo, plata) = posible variante de color del W",
+  "flag_pids_manual": [
+   723917
+  ],
+  "nota_manual": "G-force H3991g blanco/rojo con los mismos arcos (misma caja)"
+ },
+ {
+  "rank": 1569,
+  "flag_pids": [],
+  "nota": "alpargatas estampadas y tenis; ninguno el slip-on Frida Kahlo",
+  "flag_pids_manual": [],
+  "nota_manual": "relojes Frida (otro producto)"
+ },
+ {
+  "rank": 1631,
+  "flag_pids": [],
+  "nota": "otros productos de la marca Serum 10 (sueros) y jabones de otras marcas; buscar a mano serum 10 + jabon",
+  "flag_pids_manual": [],
+  "nota_manual": "jabón kójico de otra marca"
+ },
+ {
+  "rank": 1635,
+  "flag_pids": [],
+  "nota": "mocasines y zapatos de cuero de otros modelos; ninguno el zapato de cordón con puntera grabada",
+  "flag_pids_manual": [],
+  "nota_manual": "mocasín (otro modelo)"
+ },
+ {
+  "rank": 1730,
+  "flag_pids": [],
+  "nota": "ropa infantil de otros diseños; ninguna la blusa Safari con tul",
+  "flag_pids_manual": [],
+  "nota_manual": "ropa safari (otros diseños)"
+ },
+ {
+  "rank": 1865,
+  "flag_pids": [],
+  "nota": "autobronceadores Canelita Hollywood con el mismo frasco redondo pero otra marca; ninguno Golden Passion",
+  "flag_pids_manual": [],
+  "nota_manual": "bronceador Truly (otro)"
+ },
+ {
+  "rank": 1893,
+  "flag_pids": [],
+  "nota": "suplementos de otras marcas; ninguno Coretribe",
+  "flag_pids_manual": [],
+  "nota_manual": "(sin candidatos nuevos)"
+ },
+ {
+  "rank": 1960,
+  "flag_pids": [],
+  "nota": "polípticos de paisajes sin reloj; ninguno el RP-82 con reloj",
+  "flag_pids_manual": [],
+  "nota_manual": "reloj cuadro Dragon Ball (otro)"
+ },
+ {
+  "rank": 1993,
+  "flag_pids": [
+   71252
+  ],
+  "nota": "cámaras de seguridad; C15 webcam genérica negra/naranja posible mismo modelo",
+  "flag_pids_manual": [
+   185958,
+   1475621
+  ],
+  "nota_manual": "webcams genéricas; M2/M5 negra con franja naranja posible mismo modelo"
+ },
+ {
+  "rank": 2820,
+  "flag_pids": [
+   1084095
+  ],
+  "nota": "amortiguadores de 234817 para otras motos; C0 Endurance FZ 2.0 amarillo (¿otra compatibilidad?)",
+  "flag_pids_manual": [],
+  "nota_manual": "soportes de monoshock (otro producto)"
+ },
+ {
+  "rank": 2954,
+  "flag_pids": [
+   1930726
+  ],
+  "nota": "C0 «Isoflavonas- Workout» (post-corte) con el mismo frasco Ilión Soy Isoflavones 80 mg; el resto otra marca (Greensfood)",
+  "flag_pids_manual": [],
+  "nota_manual": "(sin candidatos nuevos)"
+ },
+ {
+  "rank": 3045,
+  "flag_pids": [],
+  "nota": "collares yin yang de acero esmaltado (otro producto, otro material)",
+  "flag_pids_manual": [],
+  "nota_manual": "otros yin yang"
+ },
+ {
+  "rank": 3892,
+  "flag_pids": [],
+  "nota": "cremas para el dolor de otras marcas; ninguna el kit Herbvit mentol",
+  "flag_pids_manual": [],
+  "nota_manual": "gel mentolado Green (otra marca)"
+ },
+ {
+  "rank": 5201,
+  "flag_pids": [],
+  "nota": "calostro bovino de otras marcas; ninguno Color Vitamins",
+  "flag_pids_manual": [],
+  "nota_manual": "(sin candidatos nuevos)"
+ },
+ {
+  "rank": 8171,
+  "flag_pids": [],
+  "nota": "21996 vende trampas de la marca Max Killer (otro producto); buscar a mano «max killer»",
+  "flag_pids_manual": [],
+  "nota_manual": "(sin candidatos nuevos)"
+ },
+ {
+  "rank": 9784,
+  "flag_pids": [
+   2095474
+  ],
+  "nota": "rollos y papeles; C3 rollo contact azul con etiqueta roja parecida a Pegafácil",
+  "flag_pids_manual": [],
+  "nota_manual": "(sin candidatos nuevos)"
+ },
+ {
+  "rank": 10520,
+  "flag_pids": [
+   2243593
+  ],
+  "nota": "cables HDMI; C1 cable tipo C a HDMI gris sin marca parecido al del empaque Harvic",
+  "flag_pids_manual": [],
+  "nota_manual": "hubs 8 en 1 (otro producto)"
+ },
+ {
+  "rank": 10859,
+  "flag_pids": [],
+  "nota": "botas y tacones de otros modelos; C0 bota alta de cuero arrugado (otro modelo)",
+  "flag_pids_manual": [],
+  "nota_manual": "botas largas de otros modelos"
+ },
+ {
+  "rank": 11450,
+  "flag_pids": [],
+  "nota": "bolsas de regalo, álbumes adultos y monitores; ninguno el álbum bebé de elefantes",
+  "flag_pids_manual": [],
+  "nota_manual": "(sin candidatos nuevos)"
+ },
+ {
+  "rank": 12994,
+  "flag_pids": [
+   1969201,
+   659248,
+   603228
+  ],
+  "nota": "humidificadores kawaii; C0/C7 con carrusel y cuernos de reno; C15 conejo sin carrusel visible",
+  "flag_pids_manual": [],
+  "nota_manual": "humidificadores de otros diseños"
+ },
+ {
+  "rank": 15183,
+  "flag_pids": [
+   1912696
+  ],
+  "nota": "botas tácticas de otras marcas; C0 bota militar negra parecida",
+  "flag_pids_manual": [],
+  "nota_manual": "nada relacionado"
+ },
+ {
+  "rank": 17162,
+  "flag_pids": [],
+  "nota": "W sin embedding visual: solo carriles de título; lámparas de uñas de otro modelo y paneles de video",
+  "flag_pids_manual": [],
+  "nota_manual": "lámparas de uñas de otros diseños (W sin embedding visual)"
+ },
+ {
+  "rank": 17762,
+  "flag_pids": [
+   1359354,
+   1872283
+  ],
+  "nota": "farolas 7 pulgadas; C0 TB004 de 42879 con 13 lentes parece el mismo modelo",
+  "flag_pids_manual": [],
+  "nota_manual": "farolas de otro diseño"
+ },
+ {
+  "rank": 18763,
+  "flag_pids": [
+   1390650
+  ],
+  "nota": "tomas de otro tipo; C19 «TOMA CORRIENTE GFCI 20 A» sin embedding visual",
+  "flag_pids_manual": [],
+  "nota_manual": "(sin candidatos nuevos)"
+ },
+ {
+  "rank": 19287,
+  "flag_pids": [],
+  "nota": "botas de plataforma, Timberland y CAT; C0 bota de plataforma sin costura amarilla (otro modelo)",
+  "flag_pids_manual": [],
+  "nota_manual": "(sin candidatos nuevos)"
+ },
+ {
+  "rank": 20128,
+  "flag_pids": [],
+  "nota": "relojes minimalistas de malla y cronógrafos; ninguno el Hannah Martin HAN-48",
+  "flag_pids_manual": [],
+  "nota_manual": "(sin candidatos nuevos)"
+ },
+ {
+  "rank": 20876,
+  "flag_pids": [
+   2093406,
+   2056928,
+   1921993,
+   2032295,
+   2257454,
+   1892571,
+   2043988,
+   1996445,
+   2014451,
+   2014452,
+   2078347,
+   2078494,
+   1887197
+  ],
+  "nota": "bolso manos libres camuflado con parlante RGB (CH-M802) vendido por muchas cuentas; C4/C5/C9/C10/C18 versión cuadros (otra variante de color)",
+  "flag_pids_manual": [],
+  "nota_manual": "(sin candidatos nuevos)"
+ },
+ {
+  "rank": 21276,
+  "flag_pids": [
+   1006795,
+   2164202,
+   1999773
+  ],
+  "nota": "marca URO; C0 mismo frasco de jabón pH neutro; C11 jabón íntimo URO; C15 spray URO; el resto cápsulas (otro producto)",
+  "flag_pids_manual": [
+   2206069
+  ],
+  "nota_manual": "jabón íntimo URO 120 ml con el mismo frasco rojo de dosificador"
+ },
+ {
+  "rank": 22629,
+  "flag_pids": [
+   656054
+  ],
+  "nota": "carros transformables de otros tamaños; C0 Bumblebee convertible de 8705 (más grande, a pilas)",
+  "flag_pids_manual": [],
+  "nota_manual": "parlante Transformers (otro producto)"
+ }
+]

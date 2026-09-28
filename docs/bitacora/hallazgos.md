@@ -2251,3 +2251,35 @@ Tamaño máximo de clúster según el método (T12):
 - Prueba ciega (00:11): mismo brief y protocolo, índices 390–454 de `b08` (65 pares). Sonnet: 52 DIFFERENT, 7 UNSURE, 4 SAME, 2 VARIANT; Opus: 63 DIFFERENT, 2 VARIANT. Coincidencia exacta 52/65; binaria entre decididos por ambos 54/58 = 0.931.
 - Los 4 desacuerdos: Sonnet SAME/VARIANT donde Opus dijo DIFFERENT con razón visual concreta: termos de otro diseño (240322-2227291, 240322-2219338), aceites CBD de marcas distintas (327061-676036), antitranspirantes de marcas distintas (31578-837181). Sonnet además deja 7 UNSURE donde Opus decidió.
 - Para la verificación de ganadores un falso SAME rechaza un candidato legítimo: el sesgo de Sonnet va en la dirección cara. CSV: `docs/evidencia/etiquetas-claude/batches/b08/prueba-sonnet/labels-part7-sonnet.csv` (no importado).
+
+<!-- agente-recobrado: H-480 … H-484 (auditoría de copias no emparejadas de los ganadores de cv2.7 con búsqueda amplia por foto y título; sin rama, en desarrollo). Evidencia: docs/evidencia/2026-09-28-auditoria-recobrado.md -->
+
+## H-480 · 2026-09-28 · [Ganadores] 11 de 60 entregables de `cv2.7` tienen el mismo artículo en otra identidad sin emparejar: ≈ 32 % de los 22,710 (IC 13–51 %)
+- Muestra con semilla 20260928: top-20, 20 al azar de los puestos 21–2,000 y 20 del resto. Búsqueda en todo el catálogo activo (15 vecinos SigLIP + 5 bge de otra identidad `sg-v1`, palabras clave y búsqueda manual; 1,359 candidatos), cribado visual y 63 pares en detalle con el protocolo (D-215, D-370).
+- Con copia SAME/VARIANT: top-20 3/20 (15 %, Wilson 5–36 %), 21–2,000 1/20 (5 %, 1–24 %), resto 7/20 (35 %, 18–57 %); estratificado ≈ 32 % (13–51 %), 28 % (9–46 %) con solo copias cargadas antes del corte T. Con los 4 ganadores que solo tienen UNSURE, 15 / 20 / 40 %.
+- Rompen el «≤ 2 proveedores» (k real ≥ 3) 4 de 60 (ranks 6, 12994, 20876; 21276 solo con una copia posterior al corte). «Maleta parlante» (rank 20876, k = 1) la venden al menos 10 identidades más (8 antes del corte). Identidades extra: cota inferior.
+- 5 pares ya tenían etiqueta (3 DIFFERENT, 2 UNSURE): 5/5 de acuerdo. Pares nuevos en `docs/evidencia/auditoria-recobrado/pares-juzgados.csv` (58, sin importar).
+- Evidencia: [2026-09-28-auditoria-recobrado.md](../evidencia/2026-09-28-auditoria-recobrado.md) §5.
+
+## H-481 · 2026-09-28 · [Recuperación] Las copias perdidas se parecen poco por coseno pero son el vecino visual nº 1: el piso 0.78 de `rv2` deja fuera 11 de los 12 pares no recuperados
+- Coseno SigLIP de centroides de las copias: mediana 0.738 (0.644–0.815), solo 3/25 ≥ 0.78; los vecinos que resultaron otro producto, mediana 0.725 (14 % ≥ 0.78). La copia usa otra foto del mismo artículo (banner de tienda, fondo, foto en uso, caja). El máximo por imagen (`image_embeddings`) apenas cambia (la mayoría tiene 1 foto; sube en 2 pares, como mucho +0.014).
+- Por puesto sí se ve: en 9 de 11 ganadores la copia es el vecino visual nº 1 de otra identidad; los 11 pares `no_recuperado` con foto están en los puestos 1–10 del ganador. No es mutuo: el ganador cae en el puesto 9–1,014 de la copia.
+- Foto 1–3 ∪ título bge 1–3 = 357 pares para 60 ganadores (≈ 6 por ganador), 10 de 11 ganadores con copia, 3.9 % de positivos (0.6 % en `b08`). Las palabras clave y la búsqueda manual no añadieron ningún ganador.
+- Evidencia: [auditoría §5 Tablas 2 y 4, §6](../evidencia/2026-09-28-auditoria-recobrado.md).
+
+## H-482 · 2026-09-28 · [Bandas] `LOW_SIGNAL` rechazó 8 copias verdaderas de 5 ganadores que la recuperación sí había propuesto por título; `ps2` les dio `p_same` ≤ 0.03
+- Causas de los 26 pares SAME/VARIANT: 12 no recuperados (11 por el piso visual, 1 sin embedding visual y bge 0.627), 8 REJECT `LOW_SIGNAL` (visual < 0.783 y MiniLM < 0.95; entraron por `title_knn_bge`/`minilm`), 2 GRAY `GRAY_VISUAL` sin resolver, 4 cargados después del corte. Por ganador: 5 REJECT, 3 no recuperados, 2 GRAY, 1 corte.
+- 8 de los 414 candidatos con REJECT de la muestra eran copias (≈ 2 %, coherente con el 96–98 % medido para la regla), pero un ganador solo sobrevive si todos sus ≈ 20 pares se rechazan: 5 de 60 ganadores caen por ese 2 %.
+- `ps2` puso `p_same` entre 0.0005 y 0.043 a los 10 pares con decisión: el scorer tampoco los habría aceptado.
+- Evidencia: [auditoría Tablas 2 y 3, §6](../evidencia/2026-09-28-auditoria-recobrado.md).
+
+## H-483 · 2026-09-28 · [Verificación] La cola `verif` no puede ver estas copias: el «0 SAME» de `b08` (H-412) mide precisión de los pares propuestos, no recobrado; el top-20 es un empate
+- `verif_queue.py` solo trae REJECT con coseno visual o de título ≥ 0.85 y vecinos de texto con bge ≥ 0.80; no tiene vecinos visuales. Las copias del top-20 (ranks 6, 11, 18) tienen visual 0.64–0.78 y bge 0.61–0.76. Con el piso `--verif-min-title 0.65` (D-455/D-465) una cola de vecinos visuales perdería además 11 de los 26 pares positivos (todas las copias de los ranks 6 y 18763).
+- `rank_v2` de `cv2.7`: los 1,223 primeros puestos comparten 4 valores de `winner_score_v2` (20 / 140 / 749 / 314); dentro del empate ordena el `cluster_id`.
+- Evidencia: [auditoría §2 y §6](../evidencia/2026-09-28-auditoria-recobrado.md).
+
+## H-484 · 2026-09-28 · [Proveedores] Parte de las copias son cuentas de un mismo negocio o llegaron después del corte: 2 casos de identidad y 4 copias posteriores a T
+- 2014451 (cuenta 215864) / 2014452 (73779), rank 20876: foto subida con 1 s de diferencia; es la pareja de H-413 que `sg-v2` (`co_upload`) une. 1653953 (320651) / 1654136 (434757), rank 11: mismo combo, precio y artes del mismo diseño; mismo negocio o mismo fabricante, **no verificado** (si lo fuera, el top-20 bajaría a 2/20).
+- 4 de 26 copias se cargaron después del corte T de `cv2.7` (rank 2954 solo tiene esa): un problema de frescura de la lista publicada, no del emparejamiento.
+- El ganador 1889503 (rank 17162) no tiene embedding visual aunque tiene foto: ni `rv2` ni esta auditoría pudieron buscarlo por imagen.
+- Evidencia: [auditoría §3, §7](../evidencia/2026-09-28-auditoria-recobrado.md).

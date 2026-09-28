@@ -1,0 +1,59 @@
+pair_id,pid_a,pid_b,label,confidence,reason,origin
+480893-538171,480893,538171,DIFFERENT,media,reloj cuadrado genérico de otro modelo; ganador es G-Force GS-70 con caja metálica; el otro otra esfera y corona naranja,recobrado:foto
+538171-915014,538171,915014,DIFFERENT,alta,el otro es T10 Ultra con caja Ultra y botón naranja; ganador es G-Force GS-70,recobrado:foto
+651725-1012777,651725,1012777,SAME,alta,misma mochila de silicona con orejas y los mismos pines (arcoíris; planeta; girasol) en los mismos colores,recobrado:foto
+651725-1635037,651725,1635037,SAME,alta,misma mochila amarilla de silicona con orejas y los mismos pines,recobrado:foto
+1610372-2185539,1610372,2185539,DIFFERENT,media,sábana de bambú genérica pero 300 hilos frente a 400/230; foto y color distintos; sin detalle común,recobrado:clave
+1653953-1654136,1653953,1654136,VARIANT,media,mismo combo frasco Shilajit + gomitas + Electric 37 ml al mismo precio; la etiqueta del frasco lista otra fórmula,recobrado:foto
+1653953-2240802,1653953,2240802,DIFFERENT,media,mismo frasco Shilajit pero otro combo (sobres Sex Love y Al Khertet frente a gomitas y Electric),recobrado:foto
+1865679-2092209,1865679,2092209,DIFFERENT,alta,el otro es almohadilla plana con prensa sin brazo articulado; ganador tiene brazo giratorio 360,recobrado:foto
+1939016-2145000,1939016,2145000,SAME,media,misma jarra espumadora negra con asa y aro plateado y 4 funciones; el otro con marca Renahouse RH-825,recobrado:titulo
+1931419-1939016,1931419,1939016,DIFFERENT,alta,el otro es espumador Universal con asa de madera y cuerpo cilíndrico; otro modelo,recobrado:clave
+769880-1848221,769880,1848221,DIFFERENT,alta,el otro es spray Aquí Sí Cat de otra marca y etiqueta; ganador es Pis Sí Pis 240 ml,recobrado:foto
+769861-1848221,769861,1848221,DIFFERENT,alta,el otro es spray Aquí No Cat de otra marca; ganador es Pis Sí Pis 240 ml,recobrado:foto
+1918803-2267102,1918803,2267102,UNSURE,baja,ganador usa foto de catálogo de la herramienta original; el otro réplica roja 128V con maletín; no se confirma el modelo,recobrado:foto
+1835893-2128726,1835893,2128726,UNSURE,media,silla ejecutiva negra muy parecida; el otro trae reposapiés que la foto frontal de ganador no deja ver,recobrado:foto
+2128726-2228420,2128726,2228420,UNSURE,media,silla ejecutiva negra muy parecida; el otro trae reposapiés que la foto frontal de ganador no deja ver,recobrado:foto
+1450167-2128726,1450167,2128726,DIFFERENT,media,el otro con masajeador y base negra de nylon; ganador con base cromada; otro modelo,recobrado:foto
+2110961-2128726,2110961,2128726,DIFFERENT,alta,el otro con costura en rombos en el espaldar y reposapiés; ganador con segmentos horizontales,recobrado:foto
+2002220-2260088,2002220,2260088,DIFFERENT,alta,el otro es combo KR-818 4 en 1 con consola SUP; ganador es set TWS-P30 3 en 1 sin consola,recobrado:foto
+2002220-2078867,2002220,2078867,DIFFERENT,alta,el otro es set TWS-P10 4 en 1 Stitch con consola SUP; ganador es TWS-P30 3 en 1 Angel sin consola,recobrado:foto
+715684-983144,715684,983144,DIFFERENT,media,mismo formato de cajón IMPORT con logo Vélez pero otro reloj y otra billetera,recobrado:foto
+715684-860862,715684,860862,DIFFERENT,alta,otro combo: billetera correa y llavero sin reloj,recobrado:foto
+715684-2148412,715684,2148412,DIFFERENT,media,otro combo: billetera llavero y reloj sin correa; reloj de otro modelo,recobrado:foto
+723916-727514,723916,727514,VARIANT,media,misma caja G-Force con arcos sobre el bisel y 12 rojo; ganador en lona gris y azul; el otro en silicona de colores,recobrado:foto
+723918-727514,723918,727514,VARIANT,media,misma caja G-Force con arcos sobre el bisel y 12 destacado; el otro en amarillo; ganador en lona gris y azul,recobrado:foto
+723915-727514,723915,727514,VARIANT,media,misma caja G-Force con arcos sobre el bisel y 12 destacado; el otro en rojo; ganador en lona gris y azul,recobrado:foto
+723917-727514,723917,727514,VARIANT,media,misma caja G-Force con arcos sobre el bisel y 12 destacado; el otro en blanco y rojo; ganador en lona gris y azul,recobrado:manual
+71252-461085,71252,461085,UNSURE,baja,webcam genérica parecida; foto del ganador pequeña con acento verde; el otro con franja naranja; modelo sin confirmar,recobrado:titulo
+185958-461085,185958,461085,UNSURE,baja,webcam genérica; foto del ganador pequeña con soporte de pinza; el otro con franja naranja; modelo sin confirmar,recobrado:manual
+461085-1475621,461085,1475621,UNSURE,baja,webcam genérica; foto del ganador pequeña con soporte de pinza; el otro con franja naranja; modelo sin confirmar,recobrado:manual
+1084095-1773658,1084095,1773658,SAME,media,mismo amortiguador Endurance de resorte amarillo y misma forma; la foto del ganador muestra una FZ 2.0 como el otro,recobrado:foto
+1930726-1957313,1930726,1957313,SAME,alta,mismo frasco Workout Soy Isoflavones 80 mg; mismo precio,recobrado:foto
+1616966-2095474,1616966,2095474,DIFFERENT,media,ganador es rollo Pegafácil transparente de marca; el otro es contact genérico azul de 45 cm,recobrado:foto
+2155502-2243593,2155502,2243593,UNSURE,baja,cable tipo C a HDMI gris parecido al de la caja Harvic CB-HD-185; el otro sin marca visible,recobrado:foto
+369026-1969201,369026,1969201,VARIANT,media,mismo humidificador con carrusel de caballitos dentro; ganador con orejas de conejo; el otro con cuernos de reno,recobrado:foto
+369026-659248,369026,659248,VARIANT,media,mismo humidificador con carrusel de caballitos dentro; ganador con orejas de conejo; el otro con cuernos de reno,recobrado:foto
+369026-603228,369026,603228,DIFFERENT,alta,el otro es humidificador conejo sencillo sin carrusel; ganador tiene carrusel de caballitos,recobrado:titulo
+1637852-1912696,1637852,1912696,DIFFERENT,media,botas tácticas negras parecidas pero con otra disposición de paneles de malla y cordones; ganador es marca Guerrero,recobrado:foto
+1359354-2226766,1359354,2226766,SAME,media,misma farola de 7 pulgadas con 13 lentes en filas 4-5-4 y barras DRL arriba y abajo,recobrado:foto
+1872283-2226766,1872283,2226766,DIFFERENT,alta,el otro es par de farolas TB007 con arcos naranja y barras horizontales; otro diseño y par frente a unidad,recobrado:foto
+1390650-2169462,1390650,2169462,SAME,media,mismo tomacorriente GFCI blanco 20 A con botones rojo y negro y placa de dos tornillos; el otro muestra marca Osblack,recobrado:titulo
+1916227-2093406,1916227,2093406,SAME,alta,mismo bolso manos libres camuflado con parlante de aro RGB y etiqueta SPEAKER,recobrado:foto
+1916227-2056928,1916227,2056928,SAME,alta,mismo bolso manos libres camuflado con parlante de aro RGB; precio del otro es de marcador,recobrado:foto
+1916227-1921993,1916227,1921993,SAME,alta,mismo bolso manos libres camuflado con parlante de aro RGB y etiqueta SPEAKER,recobrado:foto
+1916227-2032295,1916227,2032295,SAME,alta,mismo bolso manos libres camuflado con parlante de aro RGB y etiqueta SPEAKER,recobrado:foto
+1916227-2257454,1916227,2257454,SAME,alta,mismo bolso manos libres camuflado con parlante de aro RGB y etiqueta naranja,recobrado:foto
+1892571-1916227,1892571,1916227,SAME,alta,mismo bolso camuflado con parlante RGB; el otro lo nombra CH-M802,recobrado:foto
+1916227-2043988,1916227,2043988,DIFFERENT,media,el otro es bolso negro liso de otro corte (marca Seisa/Fuyhx) con parlante RGB; ganador camuflado CH-M802,recobrado:foto
+1916227-1996445,1916227,1996445,DIFFERENT,media,el otro es bolso negro liso con malla lateral (otro cuerpo) aunque la caja diga CH-M802; ganador camuflado,recobrado:foto
+1916227-2014451,1916227,2014451,VARIANT,media,mismo bolso pechero con parlante RGB y caja CH-M802 en cuadros café y negro; ganador es la versión camuflada,recobrado:foto
+1916227-2014452,1916227,2014452,VARIANT,media,mismo bolso pechero con parlante RGB y caja CH-M802 en cuadros café y negro; ganador es la versión camuflada,recobrado:foto
+1916227-2078347,1916227,2078347,VARIANT,media,surtido CH-M804 de bolsos con parlante RGB que incluye la versión camuflada de ganador; otros colores,recobrado:foto
+1916227-2078494,1916227,2078494,VARIANT,media,surtido CH-M804 de bolsos con parlante RGB que incluye la versión camuflada de ganador; otros colores,recobrado:foto
+1887197-1916227,1887197,1916227,DIFFERENT,media,el otro es bolso de cuadros con hebilla en la correa y parlante Seisa; otro cuerpo que el camuflado de ganador,recobrado:titulo
+1006795-1840634,1006795,1840634,SAME,alta,mismo frasco URO jabón pH neutro 120 ml con dosificador y la misma etiqueta,recobrado:foto
+1840634-2164202,1840634,2164202,DIFFERENT,media,el otro es URO Intimate Soap 250 ml de otra línea y otro frasco; ganador es jabón pH neutro 120 ml,recobrado:foto
+1840634-1999773,1840634,1999773,VARIANT,media,misma etiqueta URO jabón neutro 120 ml; el otro en frasco con atomizador dorado frente a dosificador,recobrado:titulo
+1840634-2206069,1840634,2206069,UNSURE,media,mismo frasco URO con dosificador pero la etiqueta de la foto del otro dice sérum capilar; el título dice jabón íntimo,recobrado:manual
+656054-1993159,656054,1993159,DIFFERENT,alta,el otro es carro transformable con luces de otro molde y tamaño; ganador es figura robot pequeña,recobrado:foto
