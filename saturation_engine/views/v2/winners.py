@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from django.db.models import F, IntegerField, Q, Value
+from django.db.models import Case, Count, F, IntegerField, Q, Value, When
 from django.db.models.fields.json import KeyTextTransform, KeyTransform
 from django.db.models.functions import Cast, Coalesce
 from rest_framework.response import Response
@@ -12,6 +12,8 @@ from saturation_engine._compat.permissions import IsAdminRole
 from saturation_engine.models import WinnerV2
 
 from .builders import (
+    EXPLORER_LFDR_EDGES,
+    EXPLORER_M,
     BASIS_CLAUDE,
     BASIS_JUDGE,
     BASIS_MIXED,
@@ -44,7 +46,52 @@ ORDERINGS = {
     # ranking-v2 (D-230): rank among the deliverable candidates; rows without rank_v2 go last
     "rank_v2": (F("rank_v2").asc(nulls_last=True), F("winner_score_v2").desc(nulls_last=True)),
     "score_v2": (F("winner_score_v2").desc(nulls_last=True), F("rank_v2").asc(nulls_last=True)),
+    # saturation explorer (D-420): value columns; score_m / p_m need ?max_suppliers= (built per request)
+    "margin_abs": (F("value_margin_abs").desc(nulls_last=True), F("value_score").desc(nulls_last=True)),
+    "margin_pct": (F("value_margin_rel").desc(nulls_last=True), F("value_score").desc(nulls_last=True)),
+    "demand": (F("demand_users").desc(nulls_last=True), F("demand_units").desc(nulls_last=True),
+               F("value_score").desc(nulls_last=True)),
 }
+#: Orderings that read P(S ≤ m) of the chosen view.
+M_ORDERINGS = ("score_m", "p_m")
+
+
+def _band_expr(field: str):
+    """``ranking.lfdr_band`` in SQL: 5 … 1 for lfdr = 1 − p ≤ 0.01 … 0.20, else 0."""
+    n = len(EXPLORER_LFDR_EDGES)
+    whens = [When(**{f"{field}__gte": 1.0 - e - 1e-12}, then=Value(n - i)) for i, e in enumerate(EXPLORER_LFDR_EDGES)]
+    return Case(*whens, default=Value(0), output_field=IntegerField())
+
+
+def _m_ordering(key: str, m: int):
+    field = f"p_le{m}"
+    if key == "p_m":
+        return (F(field).desc(nulls_last=True), F("value_score").desc(nulls_last=True))
+    return (F("x_band").desc(), F("value_score").desc(nulls_last=True), F(field).desc(nulls_last=True))
+
+
+def _float_param(params, name: str, errors: dict, *, lo: float = 0.0, hi: float | None = None) -> float | None:
+    raw = params.get(name)
+    if raw in (None, ""):
+        return None
+    try:
+        v = float(raw)
+        if v < lo or (hi is not None and v > hi):
+            raise ValueError
+        return v
+    except ValueError:
+        errors[name] = f"Debe ser un número ≥ {lo:g}" + (f" y ≤ {hi:g}." if hi is not None else ".")
+        return None
+
+
+def explorer_counts(build: str | None) -> dict | None:
+    """``{m: {"view", "deliverable"}}`` of the build's explorer views (None when it has no explorer data)."""
+    if not build or not WinnerV2.objects.filter(build_version=build, explorer_version__isnull=False).exists():
+        return None
+    base = WinnerV2.objects.filter(cluster__build_version=build, sat_view_m__isnull=False)
+    agg = base.aggregate(**{f"v{m}": Count("id", filter=Q(sat_view_m__lte=m)) for m in EXPLORER_M},
+                         **{f"d{m}": Count("id", filter=Q(sat_view_m__lte=m, gate_passed=True)) for m in EXPLORER_M})
+    return {str(m): {"view": agg[f"v{m}"], "deliverable": agg[f"d{m}"]} for m in EXPLORER_M}
 
 
 def _flip(expr):
@@ -134,15 +181,51 @@ class WinnersV2View(APIView):
                 text_q |= Q(cluster__concept_key__in=keys)
             qs = qs.filter(text_q)
 
+        # saturation explorer (D-420): ?max_suppliers=m switches to the view "≤ m suppliers" of sat-v1
+        m = None
+        raw_m = (params.get("max_suppliers") or "").strip()
+        if raw_m:
+            if raw_m not in {str(x) for x in EXPLORER_M}:
+                errors["max_suppliers"] = f"Use uno de {list(EXPLORER_M)}."
+            else:
+                m = int(raw_m)
+        scope = (params.get("scope") or "view").strip().lower()
+        if scope not in ("view", "all"):
+            errors["scope"] = "Use view o all."
+        if m is not None:
+            if scope == "view":
+                qs = qs.filter(sat_view_m__isnull=False, sat_view_m__lte=m)
+            else:  # every cluster with k ≤ m scored by the explorer, selected or not
+                qs = qs.filter(explorer_version__isnull=False, n_suppliers__lte=m)
+
         raw_min_p = params.get("min_p")
         if raw_min_p not in (None, ""):
             try:
                 min_p = float(raw_min_p)
                 if not 0.0 <= min_p <= 1.0:
                     raise ValueError
-                qs = qs.filter(p_low_saturation__gte=min_p)
+                # with ?max_suppliers=m the probability is P(S ≤ m) of that view, else P(S ≤ 2)
+                qs = qs.filter(**{("p_low_saturation" if m is None else f"p_le{m}") + "__gte": min_p})
             except ValueError:
                 errors["min_p"] = "Debe ser un número entre 0 y 1."
+
+        suppliers = split_param(params.get("suppliers"))
+        if suppliers:
+            try:
+                ks = sorted({int(x) for x in suppliers})
+                if any(k < 0 for k in ks):
+                    raise ValueError
+                qs = qs.filter(n_suppliers__in=ks)
+            except ValueError:
+                errors["suppliers"] = "Lista de enteros ≥ 0 separada por comas (proveedores observados)."
+        for name, field, hi in (("min_margin", "value_margin_abs__gte", None),
+                                ("min_margin_pct", "value_margin_rel__gte", 1.0),
+                                ("min_price", "value_sale_price__gte", None),
+                                ("max_price", "value_sale_price__lte", None),
+                                ("min_demand", "demand_users__gte", None)):
+            v = _float_param(params, name, errors, hi=hi)
+            if v is not None:
+                qs = qs.filter(**{field: v})
 
         bases = [b.lower() for b in split_param(params.get("basis"))]
         bad = [b for b in bases if b not in VERIFICATION_BASES]
@@ -161,28 +244,45 @@ class WinnersV2View(APIView):
 
         # ranking-v2 value gate (D-230): 1 = deliverable candidates; 0 = ranked but not deliverable. A build never
         # ranked with ranking-v2 has is_deliverable NULL: ?deliverable=1 returns nothing (meta.ranking says why).
+        # With ?max_suppliers=m, "deliverable" is the value gate of the explorer (evaluated on every cluster with
+        # k ≤ 4, candidate or not); without it, the ranking-v2 is_deliverable of the candidates (unchanged).
+        gate_field = "is_deliverable" if m is None else "gate_passed"
         deliverable = (params.get("deliverable") or "").strip().lower()
         if deliverable in ("1", "true", "yes"):
-            qs = qs.filter(is_deliverable=True)
+            qs = qs.filter(**{gate_field: True})
         elif deliverable in ("0", "false", "no"):
-            qs = qs.filter(is_deliverable=False)
+            qs = qs.filter(**{gate_field: False})
         elif deliverable:
             errors["deliverable"] = "Use 1 o 0."
 
-        ordering = (params.get("ordering") or "score").strip()
+        ordering = (params.get("ordering") or ("score" if m is None else "score_m")).strip()
         key = ordering.lstrip("-")
-        if key not in ORDERINGS:
-            errors["ordering"] = f"Valor inválido '{ordering}'; use {sorted(ORDERINGS)} (prefijo '-' invierte)."
+        if key not in ORDERINGS and key not in M_ORDERINGS:
+            errors["ordering"] = (f"Valor inválido '{ordering}'; use {sorted([*ORDERINGS, *M_ORDERINGS])} "
+                                  "(prefijo '-' invierte).")
+        elif key in M_ORDERINGS and m is None:
+            errors["ordering"] = f"'{key}' ordena por P(S ≤ m): requiere max_suppliers."
         if errors:
             return Response(errors, status=400)
-        order = ORDERINGS[key]
+        if key in M_ORDERINGS:
+            if key == "score_m":
+                qs = qs.annotate(x_band=_band_expr(f"p_le{m}"))
+            order = _m_ordering(key, m)
+        else:
+            order = ORDERINGS[key]
         if ordering.startswith("-"):
             order = (_flip(order[0]), *order[1:])
         qs = qs.order_by(*order, "id")
 
         ranking = (WinnerV2.objects.filter(build_version=build, ranking_version__isnull=False)
                    .values_list("ranking_version", flat=True).first() if build else None)
-        paginator = V2Pagination(meta={"build_version": build, "ordering": ordering, "ranking_version": ranking})
+        explorer = (WinnerV2.objects.filter(build_version=build, explorer_version__isnull=False)
+                    .values_list("explorer_version", flat=True).first() if build else None)
+        meta = {"build_version": build, "ordering": ordering, "ranking_version": ranking,
+                "explorer_version": explorer, "max_suppliers": m}
+        if m is not None or (params.get("explorer_counts") or "").strip() in ("1", "true"):
+            meta["explorer_counts"] = explorer_counts(build) if explorer else None
+        paginator = V2Pagination(meta=meta)
         page = paginator.paginate_queryset(qs, request, view=self)
-        data = WinnerCardSerializer(winner_cards(page, ot), many=True).data
+        data = WinnerCardSerializer(winner_cards(page, ot, m=m), many=True).data
         return paginator.get_paginated_response(data)

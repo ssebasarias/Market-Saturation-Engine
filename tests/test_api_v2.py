@@ -378,6 +378,66 @@ class WinnersV2Tests(V2Base):
         assert det["is_deliverable"] is False
         assert self.client.get("/api/v2/winners/?deliverable=maybe").status_code == 400
 
+    def _explorer_rows(self):
+        def set_(w, p, view, gate, sale, margin, rel, value, demand=0, failed=(), ci=(1, 2), sugg=None):
+            WinnerV2.objects.filter(pk=w.pk).update(
+                p_le1=p[0], p_le2=p[1], p_le3=p[2], p_le4=p[3], sat_view_m=view, gate_passed=gate,
+                value_sale_price=sale, value_margin_abs=margin, value_margin_rel=rel, value_score=value,
+                demand_users=demand, demand_units=demand * 10.0, explorer_version="sat-v1",
+                explorer_breakdown={"version": "sat-v1", "k": w.n_suppliers, "s_ci90": list(ci), "p_source": "posterior",
+                                    "view_m": view, "not_eligible": {"1": "2 proveedores (> 1)"} if w.n_suppliers > 1
+                                    else {}, "gate": {"source": "computed:ranking-v2m", "failed": list(failed),
+                                                      "values": {"suggested_price": sugg, "stock_total": 50}},
+                                    "order": {"margin_bucket": 2, "established": 1, "signals": {"stock": True}}})
+        set_(self.w_fountain, (0.80, 0.90, 0.99, 1.0), 1, True, 30000, 15000, 0.33, 0.31, demand=3, sugg=45000)
+        set_(self.w_brush, (0.10, 0.73, 0.95, 0.99), 2, False, 6250, 7000, 0.50, 0.10, failed=["precio_bajo"],
+             ci=(2, 3))
+        set_(self.w_f9, (0.0, 0.10, 0.85, 0.97), 3, True, 21000, 14000, 0.40, 0.20, demand=8, ci=(3, 4))
+
+    def test_saturation_explorer_filters_and_order(self):
+        # D-420: before the explorer the default view is unchanged and the block is null
+        before = self.ids("/api/v2/winners/")
+        d = self.client.get("/api/v2/winners/").json()
+        assert d["explorer_version"] is None and d["results"][0]["explorer"] is None
+        assert self.ids("/api/v2/winners/?max_suppliers=2") == []
+        self._explorer_rows()
+        assert self.ids("/api/v2/winners/") == before  # default view unchanged
+        f, b, f9 = self.c_fountain.pk, self.c_brush.pk, self.c_f9.pk
+        assert self.ids("/api/v2/winners/?max_suppliers=1") == [f]
+        # score_m = band(P(S <= m)) + value_score: m=2: fountain lfdr .10 -> band 2; brush lfdr .27 -> 0
+        assert self.ids("/api/v2/winners/?max_suppliers=2") == [f, b]
+        # m=3: fountain band 5, brush lfdr .05 -> band 3, f9 lfdr .15 -> band 1 (nested views)
+        d = self.client.get("/api/v2/winners/?max_suppliers=3").json()
+        assert [c["cluster_id"] for c in d["results"]] == [f, b, f9] and d["max_suppliers"] == 3
+        assert d["ordering"] == "score_m" and d["explorer_version"] == "sat-v1"
+        assert d["explorer_counts"] == {"1": {"view": 1, "deliverable": 1}, "2": {"view": 2, "deliverable": 1},
+                                        "3": {"view": 3, "deliverable": 2}, "4": {"view": 3, "deliverable": 2}}
+        card = {c["cluster_id"]: c for c in d["results"]}[f9]
+        x = card["explorer"]
+        assert x["p_le"]["3"] == 0.85 and x["s_ci90"] == [3, 4] and x["view_m"] == 3 and x["gate_passed"] is True
+        assert x["score_m"] == pytest.approx(1.2) and x["demand_users"] == 8 and x["margin_abs"] == 14000
+        assert card["n_suppliers"] == 3 and card["is_candidate"] is False
+        # "deliverable" with max_suppliers = the explorer gate (on non-candidates too)
+        assert self.ids("/api/v2/winners/?max_suppliers=3&deliverable=1") == [f, f9]
+        assert self.ids("/api/v2/winners/?max_suppliers=3&min_margin=10000") == [f, f9]
+        assert self.ids("/api/v2/winners/?max_suppliers=3&min_margin_pct=0.45") == [b]
+        assert self.ids("/api/v2/winners/?max_suppliers=4&min_price=20000&max_price=25000") == [f9]
+        assert self.ids("/api/v2/winners/?max_suppliers=4&suppliers=3") == [f9]
+        assert self.ids("/api/v2/winners/?max_suppliers=3&min_p=0.9") == [f, b]  # P(S <= 3)
+        assert self.ids("/api/v2/winners/?max_suppliers=4&min_demand=5") == [f9]
+        assert self.ids("/api/v2/winners/?max_suppliers=4&ordering=demand") == [f9, f, b]
+        assert self.ids("/api/v2/winners/?max_suppliers=3&ordering=p_m") == [f, b, f9]
+        assert self.ids("/api/v2/winners/?max_suppliers=3&ordering=-score_m") == [f9, b, f]
+        assert self.ids("/api/v2/winners/?max_suppliers=2&scope=all") == [f, b]
+        # the value filters also work without max_suppliers (on the columns; NULL rows drop out)
+        assert self.ids("/api/v2/winners/?min_margin=10000&ordering=margin_abs") == [f, f9]
+        for qs in ("max_suppliers=5", "max_suppliers=x", "ordering=p_m", "ordering=score_m", "min_margin_pct=2",
+                   "min_price=-1", "scope=bogus", "suppliers=a"):
+            r = self.client.get(f"/api/v2/winners/?{qs}")
+            assert r.status_code == 400, qs
+        det = self.client.get(f"/api/v2/clusters/{f}/").json()["winner_detail"]
+        assert det["explorer"]["p_le"]["1"] == 0.8 and det["explorer"]["suggested_price"] == 45000
+
     def test_invalid_params_are_400(self):
         for qs in ("status=FOO", "tier=HUGE", "min_p=abc", "min_p=1.5", "ordering=bogus"):
             r = self.client.get(f"/api/v2/winners/?{qs}")
