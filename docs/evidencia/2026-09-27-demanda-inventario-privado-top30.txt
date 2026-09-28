@@ -1,0 +1,45 @@
+# Clústeres de cv2.7 con 1-2 proveedores ordenados por rotación del inventario privado (H-414, H-415)
+# SQL de solo lectura, 2026-09-27 22:39, rama desarrollo, BD mse_dev; consulta en la cronología. rot = suma de greatest(last_quantity_separed - stock, 0) de usuarios distintos del proveedor; semántica inferida.
+-- 3.1 s
+k | rot | users | pid | title | precio | sugerido | p2 | entr | fallos
+1 | 45955 | 1 | 156592 | DESPACHO EXPRESS & PRIORITARIO | 1 | 5000 | 0.82 | False | 
+1 | 27589 | 1 | 577848 | DESPACHO ASEGURADO | 1 | 5000 | 0.86 | False | 
+1 | 21881 | 1 | 1723604 | JBR3PESPUNTE | 17000 | 33000 | 0.02 | False | 
+1 | 14107 | 1 | 870077 | JOGGER BOTA RECTA DAMA | 17500 | 33000 | 0.00 | False | 
+1 | 13418 | 1 | 1688521 | BOTA RECTA SR | 17000 |  | 0.94 | False | ["margen_desconocido"]
+1 | 8887 | 2 | 1909466 | PEDIDO | 18200 | 40000 | 0.86 | False | ["titulo_generico"]
+2 | 7973 | 1 | 1707368 | SAB PREMIUM. | 32999 | 83000 | 0.00 | False | 
+1 | 7811 | 15 | 730734 | Panty Levantacola con faja | 11000 | 25000 | 0.29 | False | 
+1 | 7568 | 1 | 586869 | GOTAS LUMIFY | 10000 | 19900 | 0.98 | False | ["precio_bajo"]
+2 | 7239 | 1 | 2211064 | SUPLEMENTO LYMPHATIC-PRIV | 8500 | 19900 | 0.00 | False | 
+1 | 5674 | 1 | 2244985 | 40 días de viaje en silencio | 12000 | 13000 | 0.98 | False | ["precio_bajo", "margen_bajo"]
+1 | 5672 | 1 | 1995328 | bodies de compresion X PROMO | 1 | 20000 | 0.98 | False | 
+1 | 5380 | 2 | 1951657 | BIKER  MOLDEADOR | 15300 | 20000 | 0.54 | False | 
+2 | 4921 | 2 | 2012110 | PANTALONETAS IMPERMEABLES | 12000 |  | 0.13 | False | 
+1 | 4910 | 1 | 1669616 | Gafa SOLAR TR90 DE AUMENTO + estuche | 13900 | 39900 | 0.01 | False | 
+1 | 4551 | 8 | 2130096 | CHAO CANAS  HOME NATURAL | 20000 |  | 0.97 | False | ["margen_desconocido"]
+1 | 4248 | 1 | 1137616 | JBR DAMA | 17500 | 33000 | 0.98 | True | []
+1 | 3867 | 1 | 2245087 | Millonario Instantaneo +40 Dias de Viaje | 24000 | 25000 | 0.98 | False | ["margen_bajo"]
+1 | 3779 | 2 | 1728871 | DUO GINSENG X2 | 13000 | 40000 | 0.23 | False | 
+1 | 3588 | 1 | 2101976 | BOXER FAJA ULTRAINVISIBLE 1023 | 30000 |  | 0.09 | False | 
+1 | 3514 | 1 | 2138129 | CREVIP RELIEVE SCIATICA | 25000 | 69900 | 0.53 | False | 
+1 | 3500 | 2 | 1949078 | Depiladora Doble Cabezal | 23000 | 40000 | 0.00 | False | 
+1 | 3478 | 1 | 1892931 | CALZADO MCQUEEN UPPER + CAJA | 55000 | 130000 | 0.98 | True | []
+1 | 3216 | 1 | 2021222 | MORRAL TOTTO TRIO 3X1 | 37000 |  | 0.62 | False | 
+1 | 2911 | 1 | 1914185 | JG BTR GLL MEN | 27700 | 40000 | 0.52 | False | 
+1 | 2752 | 1 | 1979510 | BLUSA 2 EN 1 | 25000 | 40000 | 0.91 | False | ["titulo_generico"]
+1 | 2368 | 1 | 2165907 | 🥾BOTA OUTDOOR NORTIV8 ⛰️+ CAJA | 70000 |  | 0.91 | False | ["margen_desconocido"]
+1 | 2339 | 1 | 2236778 | Drenaje linfatico | 13000 | 20000 | 0.11 | False | 
+1 | 2318 | 21 | 256322 | MAMMOTH | 29900 | 89000 | 0.98 | False | ["titulo_generico"]
+2 | 2117 | 3 | 1900182 | SMART WATCH ULTRA | 2000 | 20000 | 0.02 | False | 
+1 | 2063 | 13 | 2011689 | Elimina celulas muertas |Renueva la piel | 13200 | 18899 | 0.96 | False | ["precio_bajo"]
+1 | 2000 | 1 | 2108671 | A168 Balon Trionda Navideño 2026 | 30000 | 59900 | 0.98 | True | []
+1 | 1868 | 2 | 1906825 | Gafa bifocal de aumento transparente | 9000 | 29900 | 0.52 | False | 
+1 | 1720 | 1 | 1663177 | Gafa aumento bifocal +250 | 12500 | 29990 | 0.31 | False | 
+2 | 1719 | 1 | 1281884 | GIMNASIA PARA MANDIBULA ELITEPRO x2 | 9900 | 50000 | 0.00 | False | 
+1 | 1591 | 1 | 1538539 | PANTALÓN BOTA CAMPANA FAJA EN NEOPRENO | 34000 |  | 0.69 | False | 
+2 | 1577 | 2 | 2082783 | bota Brahma corona 100% cuero | 130000 |  | 0.16 | False | 
+1 | 1536 | 1 | 2023128 | Bodys manga cero X PROMO | 1 | 2000 | 0.98 | False | 
+1 | 1534 | 1 | 136588 | MEDIAS TERAPIA MAGNÉTICA | 6000 | 49900 | 0.98 | False | ["precio_bajo"]
+1 | 1515 | 3 | 2184216 | Activador de Suelo Viresta X 450G | 13900 | 15000 | 0.05 | False | 
+-- 40 filas
