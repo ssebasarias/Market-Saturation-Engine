@@ -610,7 +610,7 @@ py manage.py score_winners_v2 --build cv2.5 --ranking ranking-v2 [--no-label-ove
 py -m pytest -q tests/test_winners_v2_claude_basis.py tests/test_verif_queue.py
 ```
 
-## 14. Explorador por saturación `sat-v1`: P(S ≤ m) para m = 1…4 (**propuesta**, D-420…D-429)
+## 14. Explorador por saturación `sat-v1`: P(S ≤ m) para m = 1…4 (**vigente** desde D-397; vista inicial de `/v2/ganadores` desde D-470)
 
 Propuesta del agente-ui-filtros (noche del 27→28 de septiembre). Pedido del dueño: «pocos proveedores» es relativo
 (unos dropshippers aceptan 2, otros 3 o 4) y la página debe dejar elegir y filtrar por puntaje, número de proveedores y

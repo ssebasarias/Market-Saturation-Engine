@@ -314,3 +314,6 @@ py -m pytest -q -x                                                              
 ```
 
 `supplier_groups` no se tocó (sigue con `sg-v1`); el refresco genera `sg-v2` con `--replace-version` (D-399).
+
+
+> **Nota del orquestador (revisión 5, 28 sep):** la línea base «`sg-v2` del 27 sin ajuste» da 4,062 / 2,129 clústeres (medición de las 23:16) y 4,068 / 2,131 (tabla del ajuste, 23:54–23:56). La diferencia es de deriva de datos entre las dos mediciones (el loader cargó productos y cuentas nuevas en esos 40 min, el mismo motivo del paso de 86 a 87 enlaces explicado arriba); no es un error de cálculo. Para comparar el ajuste, vale la tabla de las 23:54–23:56, donde las dos versiones se midieron sobre los mismos datos.
