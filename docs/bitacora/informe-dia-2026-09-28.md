@@ -1,7 +1,7 @@
 # Informe para el dueño · noche del 27 y día del 28 de septiembre
 
 *Se actualiza durante la sesión; se entrega cuando usted lo pida. Horas de Bogotá.*
-*Última actualización: 27 sep, 23:24.*
+*Última actualización: 27 sep, 23:36.*
 
 ## 1. En pocas palabras
 
@@ -22,8 +22,13 @@
   COP** (o margen menor al 20 %). La lista pasa de 22,710 a 20,457 productos, más limpios y con margen real; entran
   productos baratos con buen margen que se venden mucho. Los que tienen un precio sugerido muy inflado (más de 5 veces
   el costo) llevarán un aviso para que usted verifique el precio de mercado.
-- **Hoy la lista solo ofrecía productos de 1 proveedor.** Usted pidió opciones con 2, 3 o 4 proveedores y filtrarlas: un
-  agente está construyendo ese «explorador por número de proveedores» con filtros de puntaje, margen y precio.
+- **Ya existe el explorador por número de proveedores** que usted pidió. En la página de ganadores hay botones «1 / hasta 2
+  / hasta 3 / hasta 4 proveedores», filtros de ganancia, precio y puntaje, y en cada producto: cuántos proveedores se ven,
+  cuántos puede haber en realidad (con 90 % de seguridad), la probabilidad de que sean como mucho 1, 2, 3 o 4, la demanda
+  (dropshippers con inventario y unidades vendidas) y el aviso de precio sugerido inflado. Con los datos de hoy: 12,614
+  productos de 1 proveedor con ganancia ≥ 20,000 por venta; 18,194 de hasta 2; 20,896 de hasta 3; 22,745 de hasta 4. La
+  lista del probador no cambia. Los de 3–4 proveedores entrarán más cuando termine el scraper (hoy el sistema solo ha
+  visto el 69 % del catálogo y por prudencia supone que puede haber más proveedores sin ver).
 
 ## 2. Qué se hizo (en curso)
 
@@ -31,7 +36,7 @@
 |---|---|
 | Scraper de Dropi (segunda pasada completa del catálogo) | corriendo, 0 bloqueos |
 | Verificación de los 300 mejores productos contra otros proveedores (646 comparaciones de fotos) | hecho: ninguno tiene copia exacta en otro proveedor; 4 variantes de color |
-| Explorador por 1–4 proveedores con filtros | en construcción |
+| Explorador por 1–4 proveedores con filtros | hecho y probado en la página (capturas en la evidencia) |
 | Corregir la regla que fusionaba productos distintos (acertaba 43 %) | en construcción y medición |
 | Detectar cuentas de proveedor que son el mismo negocio | hecho (12 de 14 casos, 0 errores en la prueba); verificando los dudosos |
 | Nueva regla de «baratija» por ganancia por venta | hecho; se aplica en la próxima lista |
@@ -59,5 +64,7 @@ está calculando ese margen mínimo con fuentes sobre el contraentrega en Colomb
 1. **Entrar a Dropi con el navegador de pruebas.** El sistema de permisos no me deja buscar las credenciales yo mismo
    (aunque usted lo autorizó). Para comparar productos contra el buscador de Dropi hace falta que usted inicie sesión una
    vez en la ventana del navegador de pruebas o añada una regla de permiso. El scraper no lo necesita: entra solo.
-2. Pendientes anteriores que siguen abiertos: limpieza de fotos huérfanas y URLs de imágenes en la BD (acciones masivas
+2. Dos procesos del agente del explorador quedaron encendidos (servidor de pruebas en el puerto 8011 y `vite` en el 5184,
+   ≈ 1.3 GB): el sistema de permisos no le dejó apagarlos y yo no lo hago en su lugar. Puede cerrarlos cuando quiera.
+3. Pendientes anteriores que siguen abiertos: limpieza de fotos huérfanas y URLs de imágenes en la BD (acciones masivas
    que no puedo hacer), compactar el disco de Docker.
