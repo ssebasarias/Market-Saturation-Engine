@@ -178,20 +178,76 @@ def outside_candidates(
     rows = picked
     briefs = product_briefs(outside_ids)
     clusters = product_clusters_for(outside_ids, build)
+    decisions = decisions_for_pairs(ot, [(int(r["pid_a"]), int(r["pid_b"])) for r in rows], build)
     out = []
     for r, other in zip(rows, outside_ids):
         if other not in briefs:
             continue
         member = int(r["pid_a"]) if other == int(r["pid_b"]) else int(r["pid_b"])
         cl = clusters.get(other) or {}
+        sims = similarity_parts(r)
         out.append(
             {
                 "member_id": member,
                 "product": briefs[other],
                 "other_cluster_id": cl.get("cluster_id"),
                 "other_cluster_title": cl.get("canonical_title"),
+                # the strongest cosine (photo or title): a resemblance, NOT a probability of being the same
+                # product (D-472 (d), D-513); ``strength_kind`` says which one it is
                 "strength": float(r["strength"] or 0.0),
+                **sims,
+                "decision": decisions.get(pair_key(int(r["pid_a"]), int(r["pid_b"]))),
                 "signals": clean_signals(r),
             }
         )
     return out
+
+
+def _max_or_none(*values) -> float | None:
+    got = [float(v) for v in values if v is not None]
+    return max(got) if got else None
+
+
+def similarity_parts(row: dict) -> dict:
+    """Split the fused ``strength`` into its photo and title parts (cosines in [0, 1]).
+
+    ``visual_sim`` = max(``visual_cos``, ``visual_max_img``), ``title_sim`` = max(MiniLM, bge-m3);
+    ``strength_kind`` = the one that gives ``strength`` (``visual`` | ``title`` | None without signals).
+    """
+    v = _max_or_none(row.get("visual_cos"), row.get("visual_max_img"))
+    t = _max_or_none(row.get("title_cos_minilm"), row.get("title_cos_bge"))
+    kind = None
+    if v is not None or t is not None:
+        kind = "visual" if (v if v is not None else -1.0) >= (t if t is not None else -1.0) else "title"
+    return {"visual_sim": v, "title_sim": t, "strength_kind": kind}
+
+
+def decisions_for_pairs(
+    ot: OptionalTables, pairs: Sequence[tuple[int, int]], build: str | None
+) -> dict[tuple[int, int], dict]:
+    """``{(min, max): decision}`` of ``pair_decisions`` for the cluster's build (band, reason, calibrated
+    ``p_same`` of the scorer the build used). Empty without the table, the columns or a build."""
+    if not pairs or not build or not ot.has("pair_decisions", "pid_a", "pid_b", "band", "reason", "build_version"):
+        return {}
+    cols = ot.columns("pair_decisions")
+    opt = ", ".join(f"d.{c}" if c in cols else f"NULL AS {c}" for c in ("p_same", "scorer_version", "band_source"))
+    keys = sorted({pair_key(a, b) for a, b in pairs})
+    rows = fetch_dicts(
+        f"""
+        SELECT d.pid_a, d.pid_b, d.band, d.reason, {opt}
+        FROM pair_decisions d
+        JOIN unnest(%s::bigint[], %s::bigint[]) AS k(a, b) ON d.pid_a = k.a AND d.pid_b = k.b
+        WHERE d.build_version = %s
+        """,
+        [[a for a, _ in keys], [b for _, b in keys], build],
+    )
+    return {
+        pair_key(r["pid_a"], r["pid_b"]): {
+            "band": r["band"],
+            "reason": r["reason"],
+            "p_same": to_float(r["p_same"]),
+            "scorer_version": r["scorer_version"],
+            "band_source": r["band_source"],
+        }
+        for r in rows
+    }

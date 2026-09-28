@@ -204,12 +204,28 @@ class PairLabelSerializer(serializers.Serializer):
     created_at = serializers.DateTimeField()
 
 
+class OutsideDecisionSerializer(serializers.Serializer):
+    """What the cluster's build decided about the pair (``pair_decisions``)."""
+
+    band = serializers.CharField()
+    reason = serializers.CharField(allow_null=True, allow_blank=True)
+    # calibrated P(same product) of the pair scorer the build used (NULL = not scored)
+    p_same = serializers.FloatField(allow_null=True)
+    scorer_version = serializers.CharField(allow_null=True, allow_blank=True)
+    band_source = serializers.CharField(allow_null=True, allow_blank=True)
+
+
 class OutsideCandidateSerializer(serializers.Serializer):
     member_id = serializers.IntegerField()
     product = ProductBriefSerializer()
     other_cluster_id = serializers.IntegerField(allow_null=True)
     other_cluster_title = serializers.CharField(allow_null=True, allow_blank=True)
+    # strongest cosine (photo or title): a resemblance, not a probability (D-513)
     strength = serializers.FloatField()
+    strength_kind = serializers.ChoiceField(choices=["visual", "title"], allow_null=True, required=False)
+    visual_sim = serializers.FloatField(allow_null=True, required=False)
+    title_sim = serializers.FloatField(allow_null=True, required=False)
+    decision = OutsideDecisionSerializer(allow_null=True, required=False)
     signals = SignalsSerializer()
 
 
