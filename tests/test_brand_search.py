@@ -126,7 +126,8 @@ def test_candidates_of_brand_titles_and_parts():
 
 def test_use_words_and_type_nouns(cat):
     assert cs.use_words("Faja para Piernas hinchadas Vitality") == ["piernas", "hinchadas"]
-    assert cs.use_words("BOLSA TERMICA DE COLICOS PELUCHE STITCH") == ["colicos"]
+    assert cs.use_words("BOLSA TERMICA DE COLICOS PELUCHE STITCH") == ["colicos", "peluche"]
+    assert cs.use_words("Mata cucarachas 5 gramos") == ["cucarachas"]
     assert cs.use_words("Filtro Eléctrico Silencioso para Acuario") == ["acuario"]
     assert cs.use_words("Blusa para mujer talla m") == []  # who it is for, not what for
     assert cs.use_words("Shampoo anticaspa") == ["anticaspa"]
@@ -165,7 +166,7 @@ def test_the_owners_protected_cases_never_rise(cat, pid):
 
 def test_stitch_toys_do_not_compete_with_a_stitch_colic_pack(cat):
     r = _assess(cat, 41)
-    assert r.phrase == "stitch" and r.use_needed == ["colicos"]  # the name alone wins the tie with «peluche stitch»
+    assert r.phrase == "stitch" and r.use_needed == ["colicos", "peluche"]
     assert r.suppliers == 1 and r.coherent_suppliers == 4 and r.typed_suppliers == 4 and r.use_blocked
 
 
@@ -265,7 +266,8 @@ def test_command_writes_only_brand_columns_and_is_idempotent(brand_build, tmp_pa
     assert t.brand_suppliers == 6  # 407 is inactive
     assert t.brand_breakdown["examples"] and all(e["title"] for e in t.brand_breakdown["examples"])
     s = w[410]
-    assert s.brand_suppliers == 1 and s.brand_breakdown["use_blocked"] and s.brand_breakdown["use_needed"] == ["colicos"]
+    assert s.brand_suppliers == 1 and s.brand_breakdown["use_blocked"]
+    assert s.brand_breakdown["use_needed"] == ["colicos", "peluche"]
     assert w[420].brand_version == bs.BRAND_VERSION and w[420].brand_phrase is None  # no name: measured, no phrase
     assert w[402].brand_version is None  # gate failed: out of the default scope
     assert w[401].sat_view_m == 1 and w[401].explorer_version == "sat-v1"  # untouched

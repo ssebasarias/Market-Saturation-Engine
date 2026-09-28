@@ -618,24 +618,36 @@ _USE_SKIP = frozenset("el la los las de del su sus tu".split())
 
 def use_words(title: str | None, max_after: int = 2) -> list[str]:
     """What the product is for, as folded words: up to ``max_after`` content words after «para» / «contra» («faja
-    para piernas hinchadas» → piernas, hinchadas), the :data:`USE_WORDS` of the title («bolsa térmica de cólicos» →
-    colicos) and «anti…» words («anticaspa»). Stops at noise, audience and numbers («para mujer», «para 2»). Pure."""
+    para piernas hinchadas» → piernas, hinchadas), and a word of :data:`USE_WORDS` or an «anti…» word with the word
+    after it («bolsa térmica de cólicos peluche» → colicos, peluche; «shampoo anticaspa» → anticaspa). Stops at noise,
+    audience and numbers («para mujer», «para 2»). Pure."""
     ws = words(title)
     out: list[str] = []
+    used: set[int] = set()
+
+    def phrase(start: int, limit: int) -> None:
+        k = 0
+        for j in range(start, len(ws)):
+            x = ws[j]
+            if x in _USE_SKIP:
+                continue
+            if x in NOISE_WORDS or x in STOPWORDS or len(x) < 3 or any(ch.isdigit() for ch in x):
+                break
+            out.append(x)
+            used.add(j)
+            k += 1
+            if k >= limit:
+                break
+
     for i, w in enumerate(ws):
+        if i in used:
+            continue
         if w in ("para", "contra"):
-            k = 0
-            for x in ws[i + 1:]:
-                if x in _USE_SKIP:
-                    continue
-                if x in NOISE_WORDS or x in STOPWORDS or len(x) < 3 or any(ch.isdigit() for ch in x):
-                    break
-                out.append(x)
-                k += 1
-                if k >= max_after:
-                    break
+            phrase(i + 1, max_after)
         elif w in USE_WORDS or (w.startswith("anti") and len(w) > 6):
-            out.append(w)
+            # the use and the word right after it («bolsa térmica de cólicos peluche» → colicos, peluche), like the
+            # phrase after «para»
+            phrase(i, max_after)
     return list(dict.fromkeys(out))
 
 
