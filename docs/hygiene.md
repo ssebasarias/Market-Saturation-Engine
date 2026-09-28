@@ -173,20 +173,34 @@ Si `title` o `sale_price` faltan se usan `raw_data['name']` / `raw_data['sale_pr
 
 | tipo | reglas (sobre `title_clean` sin acentos) |
 |---|---|
-| `SHIPPING_FEE` | el título **empieza** por `envío/envio/flete/domicilio` (opcionalmente «costo/valor/pago de») y no dice «gratis»; «orden/pedido/despacho prioritario»; «guía de envío/transporte»; «costo/servicio de transporte». Títulos cortos ambiguos («PRIORITARIO», «EXPRESS») solo si precio ≤ 100 o la descripción habla de envío. |
-| `SERVICE_OR_ADJUSTMENT` | empieza por `garantía`, «cambios y garantías», «diferencia de precio/valor…», «ajuste de precio/pedido…», `pago/abono/anticipo/saldo/recaudo/reembolso/cobro/comisión/recargo`, «muestra gratis», «servicio de/técnico»; `obsequio/regalo/bono` solo con precio ≤ 100 COP. |
+| `SHIPPING_FEE` | el título **empieza** por `envío/envio/flete/domicilio` (opcionalmente «costo/valor/pago de») y no dice «gratis»; «orden/pedido/despacho prioritario»; «despacho express\|prioritario\|asegurado» (uno o más, cualquier orden, «y»/«&» opcional entre ellos — H-415); «guía de envío/transporte»; «costo/servicio de transporte». Títulos cortos ambiguos («PRIORITARIO», «EXPRESS») solo si precio ≤ 100 o la descripción habla de envío. |
+| `SERVICE_OR_ADJUSTMENT` | empieza por `garantía`, «cambios y garantías», «diferencia de precio/valor…», «ajuste de precio/pedido…», `pago/abono/anticipo/saldo/recaudo/reembolso/cobro/comisión/recargo`, «muestra gratis», «servicio de/técnico»; `obsequio/regalo/bono` solo con precio ≤ 100 COP; título completo `pedido(s)` (opcionalmente con un número, H-415). |
 | `TEST_OR_PLACEHOLDER` | título vacío; `prueba`, `test`, `demo`, «producto prueba 1»; «sin nombre»; `varios`, «tu compra»; y con precio ≤ 100 COP: «producto (general/privado)», `general`, `artículo`, `item`, un número solo, o un nombre de tienda («PAKA STORE», «BODEGA MARYI»). |
+| `DIGITAL` | el título **empieza** por `e-?book`, «libro digital/electrónico», «curso online/virtual/digital/en línea», `audio ?libro` o `infoproducto` (H-415, H-460). No es «no producto»: es un producto vendible real que compite en un eje distinto (stock infinito, sin cadena de suministro física) al que mide esta tubería, así que se excluye igual que los demás tipos no `PRODUCT`. |
 | `PRODUCT` | todo lo demás (por defecto). |
 
 **Conservador a propósito (D-034):** la palabra clave debe **encabezar** el título; por eso
 siguen siendo `PRODUCT` «Envío gratis incluido – Audífonos F9», «7 BOXERS CALVIN KLEIN + ENVIO»,
 «CAJA DE TRANSPORTE», «Guía peine corte», «Reloj … Tarjeta de garantía», «Parlante a prueba de
-agua», «Creatina 72 servicios», «bicicleta prueba» (250,000 COP) y «REF 3050». La descripción
-nunca marca por sí sola un producto.
+agua», «Creatina 72 servicios», «bicicleta prueba» (250,000 COP), «REF 3050», «Despacho Gafas»
+(989878, un producto real), un combo de perfumería con un ebook de regalo pegado sin espacio
+(«Kit … x2Ebook+3 perfumes…») y dos libros físicos reales de la tienda «Mercado Libros» que H-415
+había confundido con productos digitales (H-461: sin `ebook/pdf/curso/audiolibro` en el título, sin
+peso/dimensiones igual que el 84 % de los 251 productos de esa tienda, incluidos «El Principito» y
+Harry Potter). La descripción nunca marca por sí sola un producto.
 
-**Resultado (sección 6 del reporte):** 25,904 PRODUCT, 29 SHIPPING_FEE (28 proveedores),
+**Resultado (sección 6 del reporte, h1, 2026-09-24):** 25,904 PRODUCT, 29 SHIPPING_FEE (28 proveedores),
 17 TEST_OR_PLACEHOLDER, 8 SERVICE_OR_ADJUSTMENT. Los 54 listings marcados se revisaron uno a
 uno (lista completa en `docs/evidencia/2026-09-24-higiene.md`).
+
+**Reglas h2 (2026-09-28, H-415/H-460, agente-higiene-3):** sobre los 194,566 listings activos
+`PRODUCT` de esa corrida, exactamente 10 cambian de tipo con las reglas nuevas (0 falsos positivos
+revisados a mano): 5 a `SHIPPING_FEE` («despacho express/asegurado»), 4 a `DIGITAL` (ebook) y 1 a
+`SERVICE_OR_ADJUSTMENT` («PEDIDO»). Detalle, consultas y el caso de «Mercado Libros» en
+[`docs/evidencia/2026-09-28-listing-kind-3.md`](evidencia/2026-09-28-listing-kind-3.md).
+`HYGIENE_VERSION` sube a `h2`; falta correr `py manage.py normalize_products --only-missing` en el
+refresco `cv2.8` para que la BD refleje estos 10 (más el backlog de productos nuevos que aún no han
+pasado por la higiene).
 
 ---
 

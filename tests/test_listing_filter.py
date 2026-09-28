@@ -55,6 +55,12 @@ def test_product_reason_is_empty():
         ("ORDEN PRIORITARIA", 100),
         ("Costo de envío", 8000),
         ("Guía de transporte", 12000),
+        # H-415: "despacho" + express/prioritario/asegurado (any order, "&"/"y" allowed).
+        ("DESPACHO EXPRESS & PRIORITARIO", 1),
+        ("DESPACHO ASEGURADO", 1),
+        ("Despacho Express", None),
+        ("despacho express", 1000),
+        ("x Despacho Prioritario Asegurado", 1),
     ],
 )
 def test_shipping_fee(title, price):
@@ -78,10 +84,60 @@ def test_shipping_fee(title, price):
         ("Muestra gratis", 1),
         ("Servicio de instalación", 30000),
         ("OBSEQUIO CAFE + COLAGENO", 1),
+        # H-415: a bare order placeholder, not a real product ("Ajuste de pedido" above
+        # is a different rule, price_adjustment).
+        ("PEDIDO", 18200),
+        ("PEDIDO #123", 1),
+        ("Pedido 7", 5000),
     ],
 )
 def test_service_or_adjustment(title, price):
     assert kind(title, price) is ListingKind.SERVICE_OR_ADJUSTMENT
+
+
+# ── digital products (H-415) ──
+
+
+@pytest.mark.parametrize(
+    "title, price",
+    [
+        ("E-book Familias Digitales Bien Conectada", 15500),
+        ("Ebook By DentiSalud", None),
+        ("ebook", 50000),
+        ('E-book "Detailing Exprés" Digital', 1500),
+        ("Libro digital de repostería", 20000),
+        ("Curso online de maquillaje", 60000),
+        ("Curso virtual de excel avanzado", 45000),
+        ("Audiolibro El Principito", 12000),
+        ("Audio libro de meditación", 18000),
+        ("Infoproducto marketing digital", 30000),
+    ],
+)
+def test_digital(title, price):
+    assert kind(title, price) is ListingKind.DIGITAL
+
+
+@pytest.mark.parametrize(
+    "title, price",
+    [
+        # Physical books/stationery that must stay PRODUCT (H-415): a mid-title
+        # "ebook"/"curso" bundled into a physical combo, real self-help/novel books
+        # from "Mercado Libros" (weight/dims missing like hundreds of siblings, not
+        # a digital signal), a colouring book, an agenda, a notebook, a cookbook.
+        ("Kit 2 l x2Ebook+3 perfumes+perfumero", 118000),
+        ("Seguro y eficaz (Guía rápida de uso PDF)", 1000),
+        ("40 días de viaje en silencio", 12000),
+        ("Millonario Instantaneo +40 Dias de Viaje", 24000),
+        ("Libro para colorear mandalas", 15000),
+        ("Agenda 2026 ejecutiva", 25000),
+        ("Cuaderno universitario 100 hojas", 8000),
+        ("Libro de cocina saludable", 30000),
+        ("Gel Depilatoria Orgánica En Frío +CURSO", 60000),
+        ("Vital Procolágeno PRECURSOR del colágeno", 178000),
+    ],
+)
+def test_digital_counter_examples_stay_product(title, price):
+    assert kind(title, price) is ListingKind.PRODUCT
 
 
 # ── tests / placeholders ──

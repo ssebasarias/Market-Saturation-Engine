@@ -81,7 +81,7 @@ class Product(models.Model):
     description_clean = models.TextField(null=True, blank=True)
     # extract_title_signals(): {quantity, is_combo, size_tokens, color_tokens, variant_tokens}
     title_signals = models.JSONField(null=True, blank=True)
-    # classify_listing(): PRODUCT | SHIPPING_FEE | SERVICE_OR_ADJUSTMENT | TEST_OR_PLACEHOLDER
+    # classify_listing(): PRODUCT | SHIPPING_FEE | SERVICE_OR_ADJUSTMENT | TEST_OR_PLACEHOLDER | DIGITAL
     # db_default keeps a DEFAULT in PostgreSQL: the loader (SQLAlchemy insert) and
     # scripts/import_droptools_dataset.sh (psql copy) insert rows without this column.
     listing_kind = models.CharField(
