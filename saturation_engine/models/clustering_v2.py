@@ -200,6 +200,22 @@ class WinnerV2(models.Model):
     type_group = models.IntegerField(null=True, blank=True)
     type_kind = models.CharField(max_length=8, null=True, blank=True)
 
+    # ── competencia por concepto ``concepto-v1`` (D-518 (1), D-535, D-540…D-544; docs/winners-v2.md §17) ─────────
+    # Nulos = no medido (``score_concept_competition``). No cambian v1, ranking, sat-v1 ni tipo-v1.
+    # Identidades de proveedor que venden el concepto buscándolo como un dropshipper (sustantivo + gancho, con
+    # sinónimos y variantes de escritura) en todo el catálogo activo, más las del propio clúster; y sus listados.
+    concept_suppliers = models.IntegerField(null=True, blank=True)
+    concept_listings = models.IntegerField(null=True, blank=True)
+    # low (≤ 3) / mid (4–6) / high (7–12) / saturated (> 12); NULL también cuando el concepto no se pudo determinar
+    # (título que es solo un nombre o una marca): el conteo existe pero no es evidencia de poca competencia.
+    concept_level = models.CharField(max_length=12, null=True, blank=True)
+    # Las búsquedas tal como las escribiría el dropshipper («pasta dental hidroxiapatita», «hidroxiapatita»).
+    concept_queries = models.JSONField(null=True, blank=True)
+    concept_version = models.CharField(max_length=16, null=True, blank=True)
+    # Cómo se eligió el concepto (reglas o LLM, sustantivo, gancho, estadísticas), clústeres del build que lo venden,
+    # ejemplos de otros proveedores y el conteo léxico antes del filtro de accesorios.
+    concept_breakdown = models.JSONField(null=True, blank=True)
+
     class Meta:
         db_table = "winners_v2"
         indexes = [
