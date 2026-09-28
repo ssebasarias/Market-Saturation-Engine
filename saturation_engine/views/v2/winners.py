@@ -20,6 +20,9 @@ from .builders import (
     BASIS_MIXED,
     BASIS_NONE,
     BASIS_SCORER,
+    LEVEL_LABEL,
+    LEVEL_ORDER,
+    LEVEL_RANK,
     VERIFICATION_BASES,
     V2Pagination,
     winner_cards,
@@ -110,6 +113,44 @@ def type_counts(qs) -> dict:
                                 "catalog_groups")}
 
 
+# ── D-530…D-534 (propuesta): vista «todos, de menos a más saturados» (scope=todos) ─────────────────────────
+def _level_expr():
+    """La regla de ``builders.saturation_level`` en SQL (``Case``): ordena y cuenta sin traer filas a Python.
+    ``test_saturation_levels_match_python`` compara las dos por fila sobre datos aleatorios."""
+    return Case(
+        When(gate_passed=True, sat_view_m=1, then=Value(LEVEL_RANK["muy_baja"])),
+        When(gate_passed=True, sat_view_m=2, then=Value(LEVEL_RANK["baja"])),
+        When(gate_passed=True, sat_view_m__in=[3, 4], then=Value(LEVEL_RANK["media"])),
+        When(gate_passed=True, then=Value(LEVEL_RANK["alta"])),
+        default=Value(LEVEL_RANK["descartable"]),
+        output_field=IntegerField(),
+    )
+
+
+def _effective_p_expr():
+    """P(S ≤ sat_view_m); para «alta» (``sat_view_m`` nulo) usa P(S ≤ 4), la vista más permisiva — la misma
+    referencia que ``effective_m`` de ``winner_cards`` usa para el bloque ``explorer`` de la tarjeta."""
+    return Case(
+        When(sat_view_m=1, then=F("p_le1")), When(sat_view_m=2, then=F("p_le2")),
+        When(sat_view_m=3, then=F("p_le3")), When(sat_view_m=4, then=F("p_le4")),
+        default=F("p_le4"), output_field=FloatField(),
+    )
+
+
+def _nivel_resumen(level_counts: dict[int, int], page_size: int) -> list[dict]:
+    """``[{"nivel", "etiqueta", "n", "pagina_inicio"}, …]`` en ``LEVEL_ORDER`` (de menos a más saturado), con la
+    página donde empieza cada nivel al ``page_size`` de la página pedida — el «salto por nivel» de la UI.
+    ``pagina_inicio`` es ``None`` cuando el nivel no tiene filas (nada que saltar)."""
+    out = []
+    offset = 0
+    for key in LEVEL_ORDER:
+        n = int(level_counts.get(LEVEL_RANK[key], 0))
+        out.append({"nivel": key, "etiqueta": LEVEL_LABEL[key], "n": n,
+                    "pagina_inicio": (offset // page_size + 1) if n else None})
+        offset += n
+    return out
+
+
 def _float_param(params, name: str, errors: dict, *, lo: float = 0.0, hi: float | None = None) -> float | None:
     raw = params.get(name)
     if raw in (None, ""):
@@ -131,7 +172,7 @@ def explorer_counts(build: str | None, value_q: Q | None = None) -> dict | None:
     would show with them (only the view and the gate change between chips)."""
     if not build or not WinnerV2.objects.filter(build_version=build, explorer_version__isnull=False).exists():
         return None
-    base = WinnerV2.objects.filter(cluster__build_version=build, sat_view_m__isnull=False)
+    base = WinnerV2.objects.filter(build_version=build, sat_view_m__isnull=False)  # D-531: columna propia, indexada
     if value_q is not None:
         base = base.filter(value_q)
     agg = base.aggregate(**{f"v{m}": Count("id", filter=Q(sat_view_m__lte=m)) for m in EXPLORER_M},
@@ -188,7 +229,18 @@ class WinnersV2View(APIView):
         errors: dict[str, str] = {}
 
         qs = WinnerV2.objects.select_related("cluster", "cluster__parent")
-        qs = qs.filter(cluster__build_version=build) if build else qs.none()
+        # D-531 (H-551, agente-lista): el build se filtra por la columna propia de winners_v2 (indexada,
+        # NOT NULL, escrita por score_build junto con cada fila — nunca difiere de cluster.build_version,
+        # comprobado en cv2.7: 116,310 = 116,310, 0 discrepancias) en vez de cluster__build_version. El JOIN
+        # con clusters_v2 se resolvía sin usar el índice de build_version de ninguna de las dos tablas: recorría
+        # winners_v2 entero (todos los builds) antes de filtrar — 13.5 s solo en el JOIN de una página de
+        # "todos" en cv2.7 (116,310 filas de 116,310+ de otros builds), 2 ms filtrando por esta columna.
+        qs = qs.filter(build_version=build) if build else qs.none()
+
+        ranking = (WinnerV2.objects.filter(build_version=build, ranking_version__isnull=False)
+                   .values_list("ranking_version", flat=True).first() if build else None)
+        explorer = (WinnerV2.objects.filter(build_version=build, explorer_version__isnull=False)
+                    .values_list("explorer_version", flat=True).first() if build else None)
 
         statuses = split_param(params.get("status"), upper=True)
         bad = [s for s in statuses if s not in WINNER_STATUSES]
@@ -245,9 +297,20 @@ class WinnersV2View(APIView):
             else:
                 m = int(raw_m)
         scope = (params.get("scope") or "view").strip().lower()
-        if scope not in ("view", "all"):
-            errors["scope"] = "Use view o all."
-        if m is not None:
+        if scope not in ("view", "all", "todos"):
+            errors["scope"] = "Use view, all o todos."
+        # D-530 (propuesta): scope=todos ignora max_suppliers — la vista "todos, de menos a más saturados"
+        # (agente-lista) no tiene un solo m: cada clúster PRODUCT del build lleva su propio nivel (ver abajo).
+        # Sin explorador en el build, no hay nivel que calcular: qs vacío, igual que max_suppliers=m lo dejaría.
+        todos = scope == "todos"
+        if todos:
+            m = None
+            # anota "level" siempre (incluso sin explorador, con qs.none()): el bloque de orden de más abajo
+            # lo usa por nombre y qs.none() debe seguir siendo una consulta válida, no solo vacía en Python.
+            qs = qs.annotate(level=_level_expr())
+            if not explorer:
+                qs = qs.none()
+        elif m is not None:
             if scope == "view":
                 qs = qs.filter(sat_view_m__isnull=False, sat_view_m__lte=m)
             else:  # every cluster with k ≤ m scored by the explorer, selected or not
@@ -304,7 +367,7 @@ class WinnersV2View(APIView):
         # ranked with ranking-v2 has is_deliverable NULL: ?deliverable=1 returns nothing (meta.ranking says why).
         # With ?max_suppliers=m, "deliverable" is the value gate of the explorer (evaluated on every cluster with
         # k ≤ 4, candidate or not); without it, the ranking-v2 is_deliverable of the candidates (unchanged).
-        gate_field = "is_deliverable" if m is None else "gate_passed"
+        gate_field = "gate_passed" if (m is not None or todos) else "is_deliverable"
         deliverable = (params.get("deliverable") or "").strip().lower()
         if deliverable in ("1", "true", "yes"):
             qs = qs.filter(**{gate_field: True})
@@ -348,22 +411,43 @@ class WinnersV2View(APIView):
                 errors["type_group"] = "Debe ser un entero (id del grupo de tipo)."
         group_catalog = (params.get("group_catalog") or "").strip().lower() in ("1", "true", "yes")
         # D-515: the winners page shows «héroe» products; ?exclude_catalog=1 drops the catalogue types (they have their
-        # own page, /api/v2/catalog/). Rows without a type group (not measured, no title vector) stay.
+        # own page, /api/v2/catalog/). Rows without a type group (not measured, no title vector) stay. The vista
+        # "todos" (D-530) uses the same param — the frontend sends it by default there too, not a second flag.
         exclude_catalog = (params.get("exclude_catalog") or "").strip().lower() in ("1", "true", "yes")
         if exclude_catalog and type_group is None:
             qs = qs.filter(Q(type_kind__isnull=True) | ~Q(type_kind="catalog"))
             value_q &= Q(type_kind__isnull=True) | ~Q(type_kind="catalog")
 
-        ordering = (params.get("ordering") or ("score" if m is None else "score_m")).strip()
+        ordering = (params.get("ordering")
+                   or ("nivel" if todos else ("score" if m is None else "score_m"))).strip()
         key = ordering.lstrip("-")
-        if key not in ORDERINGS and key not in M_ORDERINGS:
-            errors["ordering"] = (f"Valor inválido '{ordering}'; use {sorted([*ORDERINGS, *M_ORDERINGS])} "
-                                  "(prefijo '-' invierte).")
+        if key not in ORDERINGS and key not in M_ORDERINGS and key != "nivel":
+            errors["ordering"] = (f"Valor inválido '{ordering}'; use {sorted([*ORDERINGS, *M_ORDERINGS, 'nivel'])} "
+                                  "(prefijo '-' invierte; 'nivel' no admite '-').")
+        elif key == "nivel":
+            if not todos:
+                errors["ordering"] = "'nivel' ordena la vista «todos»: requiere scope=todos."
+            elif ordering.startswith("-"):
+                errors["ordering"] = "'nivel' no admite orden invertido: ya va de menos a más saturado."
         elif key in M_ORDERINGS and m is None:
             errors["ordering"] = f"'{key}' ordena por P(S ≤ m): requiere max_suppliers."
         if errors:
             return Response(errors, status=400)
-        if key in M_ORDERINGS:
+        if key == "nivel":
+            # banda de riesgo de la vista propia de cada fila (o P(S≤4) en «alta») + value_score: la misma forma
+            # de score_m/winner_score_v2 (§12.3), pero leída en el nivel de cada clúster, no en un m fijo.
+            # x_type (competencia del tipo, D-505): dentro del mismo nivel, menos competencia de tipo primero —
+            # el mismo criterio de score_type, pero como segundo desempate: el nivel de saturación manda primero.
+            qs = qs.annotate(eff_p=_effective_p_expr(), x_type=_type_rank_expr())
+            qs = qs.annotate(eff_band=_band_expr("eff_p"))
+            qs = qs.annotate(score_vigente=Case(
+                When(gate_passed=True, then=F("eff_band") + Coalesce(F("value_score"), Value(0.0))),
+                default=Coalesce(F("value_score"), Value(-1_000_000.0)),
+                output_field=FloatField(),
+            ))
+            order = (F("level").asc(), F("x_type").asc(), F("score_vigente").desc(nulls_last=True),
+                     F("n_suppliers").asc(nulls_last=True), F("winner_score").desc(nulls_last=True))
+        elif key in M_ORDERINGS:
             if key in ("score_m", "score_type"):
                 qs = qs.annotate(x_band=_band_expr(f"p_le{m}"))
             if key == "score_type":
@@ -373,6 +457,12 @@ class WinnersV2View(APIView):
             order = ORDERINGS[key]
         if ordering.startswith("-"):
             order = (_flip(order[0]), *order[1:])
+        # D-530 (propuesta): conteo por nivel con TODOS los filtros de arriba ya aplicados (incluida la
+        # competencia del tipo), antes del agrupado por catálogo (una función de ventana no admite un GROUP BY
+        # en la misma consulta) y antes de ordenar (el orden no cambia el conteo). qs.order_by() limpia
+        # cualquier orden por defecto antes del GROUP BY; una consulta extra por respuesta, no por página.
+        level_counts = dict(qs.order_by().values_list("level").annotate(n=Count("id"))) \
+            if todos and explorer else None
         if group_catalog and type_group is None:
             # one row per catalogue group: the group's first row in the list order; x_grp_n = its rows in the list
             qs = qs.annotate(
@@ -381,24 +471,24 @@ class WinnersV2View(APIView):
             ).filter(Q(type_kind__isnull=True) | ~Q(type_kind="catalog") | Q(x_grp_rn=1))
         qs = qs.order_by(*order, "id")
 
-        ranking = (WinnerV2.objects.filter(build_version=build, ranking_version__isnull=False)
-                   .values_list("ranking_version", flat=True).first() if build else None)
-        explorer = (WinnerV2.objects.filter(build_version=build, explorer_version__isnull=False)
-                    .values_list("explorer_version", flat=True).first() if build else None)
         meta = {"build_version": build, "ordering": ordering, "ranking_version": ranking,
                 "explorer_version": explorer, "max_suppliers": m}
+        if todos:
+            meta["scope"] = "todos"
         if m is not None or (params.get("explorer_counts") or "").strip() in ("1", "true"):
             meta["explorer_counts"] = explorer_counts(build, value_q) if explorer else None
         # competencia del tipo (D-505): version of the build and rows per level of this list (without ?type_level)
         type_version = (WinnerV2.objects.filter(build_version=build, type_version__isnull=False)
                         .values_list("type_version", flat=True).first() if build else None)
         meta["type_version"] = type_version
-        if type_version and (m is not None or (params.get("type_counts") or "").strip() in ("1", "true")):
+        if type_version and (m is not None or todos or (params.get("type_counts") or "").strip() in ("1", "true")):
             meta["type_counts"] = type_counts(qs_before_type)
         meta["group_catalog"] = bool(group_catalog and type_group is None)
         meta["exclude_catalog"] = bool(exclude_catalog and type_group is None)
         meta["type_group"] = type_group
         paginator = V2Pagination(meta=meta)
+        if todos and explorer:
+            meta["nivel_resumen"] = _nivel_resumen(level_counts or {}, paginator.get_page_size(request))
         page = paginator.paginate_queryset(qs, request, view=self)
-        data = WinnerCardSerializer(winner_cards(page, ot, m=m), many=True).data
+        data = WinnerCardSerializer(winner_cards(page, ot, m=m, effective_m=todos), many=True).data
         return paginator.get_paginated_response(data)

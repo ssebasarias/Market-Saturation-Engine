@@ -85,8 +85,9 @@ export function TypeLine({ t, long = false }) {
 
 const SIGNAL_LABEL = { variable: 'variantes', verified_supplier: 'proveedor verificado', photos: '≥ 3 fotos', stock: 'stock ≥ 100', demand: 'demanda' }
 
-// Chips «¿cuántos proveedores aceptas como máximo?». value '' = la lista del tester (candidatos v1, ≤ 2).
-export function SupplierChips({ value, onChange, counts, onlyValue }) {
+// Chips «¿cuántos proveedores aceptas como máximo?». value 'todos' = la lista completa por nivel de saturación
+// (D-530, vista inicial desde el 28 sep); value '' = la lista del tester (candidatos v1, ≤ 2).
+export function SupplierChips({ value, onChange, counts, onlyValue, totalTodos }) {
   const n = (m) => {
     const c = counts?.[String(m)]
     if (!c) return null
@@ -95,6 +96,12 @@ export function SupplierChips({ value, onChange, counts, onlyValue }) {
   return (
     <div className="sx-chips" role="radiogroup" aria-label="Máximo de proveedores">
       <span className="sx-chips-q">¿Cuántos proveedores aceptas como máximo?</span>
+      <button type="button" role="radio" aria-checked={value === 'todos'} className={`sx-chip ${value === 'todos' ? 'on' : ''}`}
+        onClick={() => onChange('todos')}
+        title="Todos los productos con compuerta de valor evaluada, del menos al más saturado, en niveles: muy baja, baja, media, alta y descartable">
+        <Layers size={13} />Todos (de menos a más saturados)
+        {totalTodos != null && <span className="sx-chip-n">{fmtN(totalTodos)}</span>}
+      </button>
       <button type="button" role="radio" aria-checked={value === ''} className={`sx-chip ${value === '' ? 'on' : ''}`}
         onClick={() => onChange('')} title="La lista de ganadores de siempre (candidatos con P(S≤2) alta): la que revisa el tester">
         Lista del tester
@@ -108,6 +115,54 @@ export function SupplierChips({ value, onChange, counts, onlyValue }) {
         </button>
       ))}
     </div>
+  )
+}
+
+// D-530: resumen "Muy baja: N · Baja: N · …" arriba de la lista «todos», con salto directo a la página de cada
+// nivel (meta.nivel_resumen: {nivel, etiqueta, n, pagina_inicio}).
+export function NivelResumen({ resumen, page, onJump }) {
+  if (!resumen || resumen.every((x) => !x.n)) return null
+  return (
+    <div className="sx-nivel-resumen" role="navigation" aria-label="Niveles de saturación">
+      {resumen.map((x) => (
+        <button key={x.nivel} type="button" disabled={!x.pagina_inicio}
+          className={`sx-nivel-pill nivel-${x.nivel} ${x.pagina_inicio === page ? 'on' : ''}`}
+          onClick={() => x.pagina_inicio && onJump(x.pagina_inicio)} title={`${x.etiqueta}: ${fmtN(x.n)} — ir a la página ${x.pagina_inicio ?? '—'}`}>
+          <span className="sx-nivel-dot" />{x.etiqueta.replace(/\s*\(.*\)$/, '')}<b>{fmtN(x.n)}</b>
+        </button>
+      ))}
+    </div>
+  )
+}
+
+// Encabezado de sección dentro de la grilla «todos»: aparece antes de la primera tarjeta de cada nivel (D-530).
+export function NivelHeader({ label }) {
+  return (
+    <div className="sx-nivel-header">
+      <span>{label}</span>
+    </div>
+  )
+}
+
+// D-530: ayuda de la vista «todos, de menos a más saturados» (pedido del dueño, 28 sep 10:20).
+export function TodosHelp() {
+  return (
+    <details className="sx-help">
+      <summary><Info size={14} /> Cómo leer esta lista (todos, de menos a más saturados)</summary>
+      <ul>
+        <li>Cada nivel usa la misma <b>seguridad</b> del explorador (P(S ≤ m), «proveedores vistos» nunca
+          «verificados»): <b>muy baja</b> = casi seguro 1 proveedor; <b>baja</b> = hasta 2; <b>media</b> = hasta
+          3–4; <b>alta</b> = pasa la compuerta de valor pero lo más probable es que haya más de 4 proveedores;
+          <b>descartable</b> = la compuerta de valor lo rechazó (precio, margen, stock, título o foto) o ya se ve
+          muy saturado (5 o más proveedores vistos, o sin listados vendibles: el explorador no lo evaluó).</li>
+        <li>Dentro de cada nivel, primero los de menos competencia del tipo (mismo criterio de «competencia del
+          tipo», ver abajo) y luego el puntaje ★ (seguridad de su propia vista + valor + señales).</li>
+        <li>«Todos» no es un límite de 20 o 50: trae cada clúster de producto del build con la compuerta de valor
+          evaluada, paginado — usa el resumen de arriba para saltar directo a un nivel.</li>
+        <li>Por defecto solo se listan productos <b>héroe</b> (no de catálogo); «incluir tipos de catálogo» los
+          agrega, uno por tipo. «Ocultar descartables» deja solo lo que pasa la compuerta de valor.</li>
+      </ul>
+    </details>
   )
 }
 
@@ -183,9 +238,12 @@ export function positionText(x) {
     : `más caro que el ${pct(x.price_position)} de ${fmtN(x.n_peers)} parecidos`
 }
 
-export function ExplorerCard({ w, m, onOpen, onOpenGroup }) {
+export function ExplorerCard({ w, m, onOpen, onOpenGroup, nivelBadge }) {
   const x = w.explorer || {}
-  const p = x.p_le?.[String(m)]
+  // D-530 (vista «todos»): sin un m fijo, cada tarjeta lee la seguridad de su propia vista (view_m; 4 en «alta»,
+  // que no tiene vista seleccionada). Las demás llamadas siguen pasando un m explícito (1…4), sin cambio.
+  const effM = m ?? x.view_m ?? 4
+  const p = x.p_le?.[String(effM)]
   const ci = x.s_ci90
   const failed = x.gate_failed || []
   const signals = Object.entries(x.signals || {}).filter(([, v]) => v).map(([k]) => SIGNAL_LABEL[k] || k)
@@ -200,6 +258,7 @@ export function ExplorerCard({ w, m, onOpen, onOpenGroup }) {
           </div>
         )}
         {w.is_candidate && <div className="v2-rank" title="También está en la lista del tester (candidato ≤ 2)">tester</div>}
+        {nivelBadge && !w.is_candidate && <div className={`v2-rank nivel-${w.nivel}`} title={w.nivel_label}>{nivelBadge}</div>}
       </div>
       <div className="body">
         <div className="title" title={w.canonical_title}>{w.canonical_title || 'Sin título'}</div>
@@ -217,24 +276,35 @@ export function ExplorerCard({ w, m, onOpen, onOpenGroup }) {
         <CatalogStrip g={w.type_competition?.group} onOpenGroup={onOpenGroup} />
         <TypeLine t={w.type_competition} />
 
-        <div className="v2-pbar" title={`Probabilidad de que lo vendan como máximo ${m} proveedores`}>
-          <div className="v2-pbar-head">
-            <ShieldCheck size={13} /><span>Seguridad ≤ {m}</span>
-            <b className={pClass(p)}>{p == null ? '—' : pct(p)}</b>
+        {x.p_le && (
+          <div className="v2-pbar" title={`Probabilidad de que lo vendan como máximo ${effM} proveedores`}>
+            <div className="v2-pbar-head">
+              <ShieldCheck size={13} /><span>Seguridad ≤ {effM}</span>
+              <b className={pClass(p)}>{p == null ? '—' : pct(p)}</b>
+            </div>
+            <div className="v2-pbar-track"><span className={pClass(p)} style={{ width: `${(p || 0) * 100}%` }} /></div>
           </div>
-          <div className="v2-pbar-track"><span className={pClass(p)} style={{ width: `${(p || 0) * 100}%` }} /></div>
-        </div>
+        )}
 
-        <div className="sx-money">
-          <div className="sx-cost" title="Lo que te cobra el proveedor: el único precio fiable"><span className="v2-muted">Costo</span><b>{money(x.sale_price)}</b></div>
-          <div title="Mediana de lo que cobran otros proveedores por productos parecidos (mismo tipo, por el nombre)">
-            <span className="v2-muted">Parecidos</span><b>{money(x.peer_cost_median)}</b></div>
-          <div className="sx-sugg" title="Precio de venta que sugiere el proveedor y la ganancia que saldría de él. No verificado: suele estar inflado; no se usa para filtrar ni ordenar">
-            <span className="v2-muted">Sugerido proveedor*</span><b>{money(x.suggested_price)}</b>
-            {x.margin_abs != null && <span className="v2-muted">* no verificado · ganarías {money(x.margin_abs)}</span>}</div>
-        </div>
-        {positionText(x) && (
-          <div className={`sx-pos ${x.price_position != null && x.price_position < 0.4 ? 'good' : ''}`}>{positionText(x)}</div>
+        {w.explorer ? (
+          <>
+            <div className="sx-money">
+              <div className="sx-cost" title="Lo que te cobra el proveedor: el único precio fiable"><span className="v2-muted">Costo</span><b>{money(x.sale_price)}</b></div>
+              <div title="Mediana de lo que cobran otros proveedores por productos parecidos (mismo tipo, por el nombre)">
+                <span className="v2-muted">Parecidos</span><b>{money(x.peer_cost_median)}</b></div>
+              <div className="sx-sugg" title="Precio de venta que sugiere el proveedor y la ganancia que saldría de él. No verificado: suele estar inflado; no se usa para filtrar ni ordenar">
+                <span className="v2-muted">Sugerido proveedor*</span><b>{money(x.suggested_price)}</b>
+                {x.margin_abs != null && <span className="v2-muted">* no verificado · ganarías {money(x.margin_abs)}</span>}</div>
+            </div>
+            {positionText(x) && (
+              <div className={`sx-pos ${x.price_position != null && x.price_position < 0.4 ? 'good' : ''}`}>{positionText(x)}</div>
+            )}
+          </>
+        ) : (
+          // D-530: "alta"/"descartable" sin explorador — 0 o ≥ 5 proveedores observados, o sin listados vendibles.
+          <div className="sx-pos" title="El explorador sat-v1 solo puntúa productos con 1 a 4 proveedores observados">
+            sin evaluar por el explorador (0 o ≥ 5 proveedores vistos)
+          </div>
         )}
 
         <div className="chips">

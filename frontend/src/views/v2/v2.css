@@ -339,3 +339,37 @@
 .sx-catalog-open { color: var(--text); text-decoration: underline; cursor: pointer; }
 .sx-group-banner { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin: 8px 0; padding: 8px 12px;
   border: 1px solid rgba(139, 92, 246, .45); border-radius: 10px; background: rgba(139, 92, 246, .08); }
+
+/* ---------- vista «todos, de menos a más saturados» (D-530…D-534) ---------- */
+:root {
+  --nivel-muy_baja: var(--primary); --nivel-baja: #38bdf8; --nivel-media: var(--amber);
+  --nivel-alta: #fb923c; --nivel-descartable: var(--text-mute);
+}
+.sx-nivel-resumen { display: flex; flex-wrap: wrap; gap: 8px; margin: -6px 0 14px; }
+.sx-nivel-pill {
+  display: inline-flex; align-items: center; gap: 7px; padding: 6px 12px; border-radius: 999px;
+  background: var(--surface); border: 1px solid var(--border); color: var(--text-dim); font: inherit;
+  font-size: 12.5px; font-weight: 600; cursor: pointer;
+}
+.sx-nivel-pill:disabled { cursor: default; opacity: .55; }
+.sx-nivel-pill:not(:disabled):hover { border-color: #34466b; color: var(--text); }
+.sx-nivel-pill.on { border-color: var(--primary-dim); color: var(--text); background: var(--surface-2); }
+.sx-nivel-pill b { color: var(--text); }
+.sx-nivel-dot { width: 8px; height: 8px; border-radius: 999px; background: var(--nivel-descartable); flex: none; }
+.sx-nivel-pill.nivel-muy_baja .sx-nivel-dot { background: var(--nivel-muy_baja); }
+.sx-nivel-pill.nivel-baja .sx-nivel-dot { background: var(--nivel-baja); }
+.sx-nivel-pill.nivel-media .sx-nivel-dot { background: var(--nivel-media); }
+.sx-nivel-pill.nivel-alta .sx-nivel-dot { background: var(--nivel-alta); }
+.sx-nivel-pill.nivel-descartable .sx-nivel-dot { background: var(--nivel-descartable); }
+/* Section header inside the CSS grid: spans every column (D-530) */
+.sx-nivel-header {
+  grid-column: 1 / -1; display: flex; align-items: center; gap: 10px; margin: 6px 0 -4px;
+  padding: 8px 2px 6px; border-bottom: 1px solid var(--border); font-size: 14px; font-weight: 800; color: var(--text);
+}
+.v2-rank.nivel-alta { background: rgba(251, 146, 60, .16); color: var(--nivel-alta); border-color: rgba(251, 146, 60, .4); }
+.v2-rank.nivel-descartable { background: var(--surface-2); color: var(--text-mute); }
+
+/* Pager "ir a la página N" (D-530: varias páginas, no solo anterior/siguiente) */
+.v2-pager-jump { display: inline-flex; align-items: center; gap: 6px; }
+.v2-pager-jump label { display: inline-flex; align-items: center; gap: 6px; font-size: 12.5px; color: var(--text-mute); }
+.v2-pager-jump input { width: 56px; padding: 6px 8px !important; }

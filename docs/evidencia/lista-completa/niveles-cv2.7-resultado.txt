@@ -1,0 +1,9 @@
+$ py .claude/skills/mse-contexto/scripts/sql_ro.py -f niveles-cv2.7.sql
+-- 21.8 s
+nivel | n
+1_muy_baja | 15730
+2_baja | 6980
+3_media | 5800
+4_alta | 30872
+5_descartable | 56928
+-- 5 filas

@@ -1,0 +1,5 @@
+$ py .claude/skills/mse-contexto/scripts/sql_ro.py -f verificacion-build-version.sql
+-- 7.5 s
+by_winner_build | by_cluster_build_product | mismatched_level
+116310 | 116310 | 0
+-- 1 filas

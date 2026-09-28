@@ -2556,3 +2556,30 @@ Tamaño máximo de clúster según el método (T12):
 - Componentes de oportunidad calculables hoy (P(S≤2) + concepto + demanda + precio, máx. 45; cálculo propio): Mammoth 44.7, DS Labs 42.5, Vitarox 39.2, shampoo en barra 38.0, Chao Canas 34.1, brasier 33.0, Crevip 32.0, hidroxiapatita 29.4, medias 27.8, depiladora 17.9, coxis 15.0, irrigador 15.0. El irrigador cae; el brasier no (su viralidad está en los anuncios); el cojín de coxis cae aunque le gustó (15 identidades lo venden, dato que la hoja no mostraba).
 - Consecuencia: un único número no representa las dos cosas; el puntaje separa concepto y oportunidad y necesita una sonda de anunciantes para la cabeza (D-537, D-539).
 - Evidencia: [research 07 §3.3, §4.3 y anexo B](../research/07-metodo-dropshipper-producto-heroe-2026-09-28.md).
+<!-- agente-lista: H-550 … H-554 (D-530…D-534, propuestas). Evidencia: docs/evidencia/2026-09-28-lista-completa.md -->
+
+## H-550 · 2026-09-28 · [Ganadores] Distribución real de niveles de saturación en `cv2.7` (el build publicado): la mitad del catálogo evaluado es «descartable»
+- Universo: los 116,310 clústeres PRODUCT de `cv2.7` con fila en `winners_v2` (no solo candidatos). Niveles (`gate_passed` + `sat_view_m` + `explorer_version`, sin columnas nuevas): muy_baja 15,730 (13.5 %) · baja 6,980 (6.0 %) · media 5,800 (5.0 %) · alta 30,872 (26.6 %) · descartable 56,928 (49.0 %).
+- `descartable` mezcla dos poblaciones (H-553): 54,920 con `gate_passed = False` (motivo en `gate_failed`) y 2,008 que el explorador nunca evaluó (`explorer_version` nulo: k = 5–9 en 1,700, k ≥ 10 en 308; ninguno con k = 0 en este build).
+- Evidencia: [2026-09-28-lista-completa.md §1](../evidencia/2026-09-28-lista-completa.md), `lista-completa/niveles-cv2.7.sql`.
+
+## H-551 · 2026-09-28 · [Rendimiento] `/api/v2/winners/` filtraba el build por un JOIN que Postgres resolvía con Seq Scan paralelo de `winners_v2` entero; 35 s → 1 s filtrando por la columna propia
+- La consulta base (`cluster__build_version=build`) obliga a Django a unir `winners_v2` con `clusters_v2` antes de filtrar. `EXPLAIN ANALYZE` sobre la consulta de la vista «todos» (página 1, `cv2.7`): `Parallel Seq Scan on winners_v2` leyendo 110,947 páginas (todos los builds), 13.6 s de ejecución (35.0 s de punta a punta con `sql_ro.py`).
+- `winners_v2.build_version` (columna propia, indexada, `NOT NULL`, la escribe `score_build`) da exactamente las mismas 116,310 filas que el filtro por `cluster.build_version` + `level = 'PRODUCT'` (0 discrepancias). Filtrando por ella: página 1 → 1.0 s; una página profunda (offset 59,000) → 0.8 s.
+- Afecta a **todo** el endpoint (candidatos, «hasta m», «todos»), no solo a la vista nueva: no se midió el efecto exacto en las otras vistas, pero usan la misma consulta base.
+- Evidencia: [§4](../evidencia/2026-09-28-lista-completa.md), `lista-completa/explain-filtro-viejo.sql`, `verificacion-build-version.sql`, `pagina1-filtro-nuevo.sql`.
+
+## H-552 · 2026-09-28 · [Ganadores] El nivel «alta» (30,872 clústeres de `cv2.7`, 100 %) no tiene competencia del tipo medida: `score_type_competition` solo corrió sobre las 4 vistas seleccionadas por la FDR
+- Cruce nivel × `type_kind`: muy_baja/baja/media tienen catálogo y héroe medidos (31–39 % catálogo); «alta» (`sat_view_m` nulo, fuera de las vistas 1–4) tiene `type_kind` nulo en el 100 % de sus filas — el universo que `score_type_competition --build cv2.7` puntuó (61,297 clústeres) es el de las vistas, no el de la compuerta de valor aprobada.
+- `?exclude_catalog=1` no los oculta (`type_kind` nulo pasa el filtro), pero tampoco los prioriza por competencia del tipo en el orden (`x_type` queda en el valor neutro «no medido» = 1, ni antes ni después de los medidos).
+- Evidencia: [§2](../evidencia/2026-09-28-lista-completa.md), `lista-completa/nivel-tipo-cv2.7.sql`.
+
+## H-553 · 2026-09-28 · [Ganadores] «Descartable» junta compuerta fallida (con motivo) y «nunca evaluado por muy saturado» (sin motivo) en un solo nivel
+- De los 56,928 clústeres de `cv2.7` en «descartable», 54,920 (96.5 %) tienen `gate_failed` con el motivo exacto (precio, margen, stock, título, foto) y 2,008 (3.5 %) no tienen ninguna evaluación (`explorer_version` nulo, k ≥ 5 observado): la tarjeta de estos últimos muestra «sin evaluar por el explorador», no un motivo de compuerta.
+- No es un error de datos — es honesto con lo que se sabe de cada uno — pero el nivel no distingue las dos causas en el resumen de arriba (`meta.nivel_resumen` solo cuenta, no desglosa el motivo dentro de «descartable»). Queda como mejora posible, no implementada en esta rama.
+- Evidencia: [§1](../evidencia/2026-09-28-lista-completa.md).
+
+## H-554 · 2026-09-28 · [Ganadores] `exclude_catalog=1` por defecto esconde entre el 31 % y el 39 % de los tres mejores niveles de `cv2.7`
+- Con el interruptor por defecto de la vista «todos» («solo héroe»): muy_baja pierde 4,957 de 15,730 (31.5 %), baja 2,413 de 6,980 (34.6 %), media 2,265 de 5,800 (39.1 %) — quedan como «tipos de catálogo», visibles solo con «incluir tipos de catálogo» (agrupados por tipo, D-473/D-515).
+- Cuantifica, con datos de `cv2.7`, cuánto le cuesta al dropshipper el filtro «solo héroe» que ya traía `feat/competencia-tipo` (D-515): un tercio de lo mejor de la lista es catálogo, coherente con H-529 (33 % de los entregables «hasta 2» del agente-competencia-tipo).
+- Evidencia: [§2](../evidencia/2026-09-28-lista-completa.md), `lista-completa/nivel-tipo-cv2.7.sql`.

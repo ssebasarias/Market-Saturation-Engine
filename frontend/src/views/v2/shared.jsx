@@ -206,13 +206,32 @@ export function DemoBanner({ build, isDemo }) {
   )
 }
 
+// D-530: con muchas páginas (la vista «todos» sin límite, ~48/página) un input "ir a la página N" además de
+// anterior/siguiente — antes solo había esas dos, incómodo para saltar lejos en una lista de varias páginas.
 export function Pager({ data, page, setPage }) {
+  const [jump, setJump] = useState('')
   if (!data || data.num_pages <= 1) return null
+  const doJump = (e) => {
+    e.preventDefault()
+    const n = Math.trunc(Number(jump))
+    if (n >= 1 && n <= data.num_pages) setPage(n)
+    setJump('')
+  }
   return (
     <div className="v2-pager">
       <button className="v2-btn" disabled={!data.previous} onClick={() => setPage(page - 1)}>← Anterior</button>
       <span>Página <b>{data.page}</b> de <b>{data.num_pages}</b></span>
       <button className="v2-btn" disabled={!data.next} onClick={() => setPage(page + 1)}>Siguiente →</button>
+      {data.num_pages > 5 && (
+        <form className="v2-pager-jump" onSubmit={doJump}>
+          <label>
+            ir a
+            <input type="number" min="1" max={data.num_pages} inputMode="numeric" value={jump}
+              onChange={(e) => setJump(e.target.value)} placeholder={String(data.page)} aria-label="Ir a la página" />
+          </label>
+          <button type="submit" className="v2-btn" disabled={!jump}>ir</button>
+        </form>
+      )}
     </div>
   )
 }

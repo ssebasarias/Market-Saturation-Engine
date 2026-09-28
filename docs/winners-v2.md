@@ -841,3 +841,98 @@ OPENBLAS_NUM_THREADS=4 py manage.py score_type_competition --build cv2.8 [--dry-
 py scripts/analysis/type_competition_report.py --build cv2.8 --m 2 --min-margin 20000 --top 20 --out informe.md
 py -m pytest -q tests/test_type_competition.py tests/test_api_v2.py
 ```
+
+## 16. Vista «todos, de menos a más saturados» (**propuesta**, D-530…D-534)
+
+Pedido del dueño (28 sep, 10:20): «que no haya un límite… primero los mejores, y de ahí vaya bajando… hasta llegar
+a los que ya son descartables», paginado y organizado, no un top-20 o 50. Es la vista inicial de `/v2/ganadores`
+desde esta propuesta (antes «hasta 2» del explorador, D-470). Código: `views/v2/winners.py` (`_level_expr`,
+`_effective_p_expr`, `_nivel_resumen`), `views/v2/builders.py` (`saturation_level`, `LEVEL_*`), API
+`?scope=todos`, UI `SaturationExplorer.jsx` (`NivelResumen`, `NivelHeader`, `TodosHelp`), `WinnersV2.jsx`. Evidencia:
+[2026-09-28-lista-completa.md](evidencia/2026-09-28-lista-completa.md). No cambia v1, ranking, `sat-v1` ni `tipo-v1`.
+
+### 16.1 Universo y niveles
+
+`?scope=todos` ignora `max_suppliers`: la base es **todo** clúster PRODUCT del build con fila en `winners_v2` (no
+solo los candidatos ni solo los que pasan la compuerta — a diferencia de `?max_suppliers=m`, que ya recorta a
+`sat_view_m ≤ m`). Cada fila lleva un nivel derivado de columnas que el explorador ya persiste
+(`gate_passed`, `sat_view_m`, `explorer_version`), sin columnas nuevas:
+
+| nivel | regla | en `cv2.7` |
+|---|---|---:|
+| `muy_baja` — casi seguro 1 proveedor | `gate_passed` True, `sat_view_m` = 1 | 15,730 (13.5 %) |
+| `baja` — hasta 2 proveedores | `gate_passed` True, `sat_view_m` = 2 | 6,980 (6.0 %) |
+| `media` — hasta 3–4 proveedores | `gate_passed` True, `sat_view_m` ∈ {3, 4} | 5,800 (5.0 %) |
+| `alta` — probablemente más de 4 | `gate_passed` True, `sat_view_m` nulo | 30,872 (26.6 %) |
+| `descartable` — compuerta fallida o ya muy saturado | cualquier otro caso | 56,928 (49.0 %) |
+
+`descartable` junta dos poblaciones (H-553): compuerta fallida (`gate_passed` False, motivo en `gate_failed`, 54,920
+en `cv2.7`) y nunca evaluado por el explorador (`explorer_version` nulo — `sat-v1` solo puntúa 1 ≤ k ≤ 4 — 2,008 en
+`cv2.7`, todos con k ≥ 5 observado). `alta` no tiene *k* ≥ 5 observado en ningún caso medido: son clústeres con
+1 ≤ k ≤ 4 cuya P(S ≤ 4) no alcanzó la FDR bayesiana de ningún `m` (§14.1); «probablemente más de 4» es honesto con
+esa incertidumbre, nunca una certeza.
+
+### 16.2 Orden
+
+Dentro de cada nivel: **competencia del tipo** (`x_type`, D-505/D-506 — baja antes que sin determinar antes que
+alta) y después el **puntaje vigente**: `banda(P(S ≤ vista propia del clúster)) + value_score`, la misma forma que
+`score_m`/`winner_score_v2` (§12.3/§14.2), leída en `sat_view_m` de cada fila (P(S ≤ 4) en `alta`, que no tiene vista
+seleccionada) en vez de un `max_suppliers` único para toda la lista. En `descartable`, las filas con compuerta
+evaluada (aunque fallida) van antes que las nunca evaluadas, y estas por `n_suppliers` ascendente — la lista sigue
+«de menos a más saturado» hasta el final. `ordering=nivel` (el valor por defecto de `scope=todos`) no admite `-`
+(invertir el nivel no tiene un caso de uso claro todavía); los demás valores de `ordering` (`cost`, `position`,
+`demand`…) siguen disponibles y ordenan sobre todo el universo de `scope=todos`, sin agrupar por nivel.
+
+### 16.3 Paginación, resumen y rendimiento
+
+`page_size=48` (el resto del endpoint sigue en 24 por defecto). `meta.nivel_resumen` =
+`[{nivel, etiqueta, n, pagina_inicio}, …]`, calculado con el `page_size` de la petición
+(`pagina_inicio = offset // page_size + 1`, `null` si el nivel no tiene filas con los filtros actuales) — una
+consulta `GROUP BY` extra por respuesta, no por página, aplicada después de todos los filtros (incluida la
+competencia del tipo) y antes del agrupado por catálogo. En `cv2.7`, sin filtros y 48/página: 2,424 páginas en
+total; `muy_baja` empieza en la página 1, `baja` en la 328, `media` en la 474, `alta` en la 594, `descartable` en la
+1,238. La UI (`NivelResumen`) salta directo a la página de cada nivel; `Pager` gana «ir a la página N» con más de 5
+páginas.
+
+**Rendimiento (H-551, D-531):** la consulta base del endpoint filtraba el build por `cluster__build_version`
+(fuerza un JOIN); Postgres lo resolvía con un `Parallel Seq Scan` de `winners_v2` **entero** (todos los builds), no
+solo del build pedido — 35 s la página 1 de «todos» en `cv2.7` (13.6 s de ejecución; `EXPLAIN ANALYZE` en la
+evidencia). `winners_v2.build_version` (columna propia, indexada, `NOT NULL`, la escribe `score_build`) da las
+mismas filas (0 discrepancias) y usa su índice: 1.0 s la página 1, 0.8 s una página profunda (offset 59,000). Sin
+migración ni índice nuevo — el arreglo (`WinnersV2View.get`, `explorer_counts`) alcanza a todo el endpoint, no solo
+a `scope=todos`.
+
+### 16.4 Filtros compartidos y competencia del tipo
+
+Categoría, número de proveedores vistos (`suppliers`), costo (`min_price`/`max_price`) y posición de precio
+(`max_position`) son los mismos filtros del explorador por `m` — se combinan con `scope=todos` sin código nuevo
+(probado, `TodosLevelTests.test_filters_combine_with_scope_todos`). `deliverable=1` (`gate_field = "gate_passed"`
+con `scope=todos`) oculta en la práctica todo el nivel `descartable`: la UI lo llama «ocultar descartables».
+
+`exclude_catalog`, `type_group` y `group_catalog` (D-473/D-515) también se combinan sin cambios: la UI manda
+`exclude_catalog=1` por defecto («solo héroe»), igual que el explorador por `m`. Medido en `cv2.7`: el 31.5 % de
+`muy_baja`, 34.6 % de `baja` y 39.1 % de `media` son tipos de catálogo (H-554) — el interruptor «incluir tipos de
+catálogo» los trae de vuelta, agrupados por tipo. `score_type_competition` solo corrió sobre las 4 vistas
+seleccionadas por la FDR (61,297 clústeres de `cv2.7`), no sobre el universo con compuerta aprobada: el 100 % de
+`alta` (30,872) tiene `type_kind` nulo — `exclude_catalog=1` no los oculta (nulo pasa el filtro) pero tampoco los
+prioriza por competencia del tipo en el orden (H-552).
+
+### 16.5 Limitaciones
+
+1. `alta` no distingue «casi llega a la vista 4» de «claramente muchos más de 4 pero con 1–4 observados»: solo dice
+   que P(S ≤ 4) no alcanzó el corte. `descartable` tampoco distingue sus dos causas en el resumen (H-553): un
+   desglose por motivo dentro del nivel queda como mejora posible, no implementada.
+2. `min_p` con `scope=todos` sigue filtrando sobre `p_low_saturation` (P(S ≤ 2), fija), no sobre la P(S ≤ vista
+   propia) de cada fila — comportamiento heredado de cuando no hay `max_suppliers`, no adaptado para esta vista.
+3. `group_catalog=1` con `scope=todos` no se probó con datos reales (solo se verificó que la consulta no mezcla la
+   función de ventana con el `GROUP BY` del resumen por nivel, calculando este último antes de esa ventana).
+4. No hay capturas de pantalla de esta vista (bloqueo del clasificador al intentar levantar servidores propios,
+   ver la evidencia §7): las cifras de esta sección salen de consultas SQL de solo lectura contra `mse_dev`, no de
+   la API en vivo.
+
+### 16.6 Cómo re-ejecutar
+
+```bash
+curl 'http://localhost:8011/api/v2/winners/?scope=todos&page_size=48&page=1'
+py -m pytest -q tests/test_api_v2.py -k TodosLevelTests
+```
