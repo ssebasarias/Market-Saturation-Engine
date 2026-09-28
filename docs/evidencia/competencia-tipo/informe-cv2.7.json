@@ -1,0 +1,730 @@
+{
+ "counts_all": {
+  "1": {
+   "total": 15730,
+   "none": 1092,
+   "low": 8302,
+   "mid": 4000,
+   "high": 2336
+  },
+  "2": {
+   "total": 22710,
+   "none": 1332,
+   "low": 11178,
+   "mid": 6159,
+   "high": 4041
+  },
+  "3": {
+   "total": 26166,
+   "none": 1444,
+   "low": 12591,
+   "mid": 7198,
+   "high": 4933
+  },
+  "4": {
+   "total": 28510,
+   "none": 1491,
+   "low": 13374,
+   "mid": 8026,
+   "high": 5619
+  }
+ },
+ "counts_min_margin": {
+  "1": {
+   "total": 12614,
+   "none": 894,
+   "low": 6674,
+   "mid": 3148,
+   "high": 1898
+  },
+  "2": {
+   "total": 18194,
+   "none": 1102,
+   "low": 8944,
+   "mid": 4852,
+   "high": 3296
+  },
+  "3": {
+   "total": 20896,
+   "none": 1205,
+   "low": 10040,
+   "mid": 5662,
+   "high": 3989
+  },
+  "4": {
+   "total": 22745,
+   "none": 1242,
+   "low": 10674,
+   "mid": 6316,
+   "high": 4513
+  }
+ },
+ "lists": {
+  "score_m:all": [
+   {
+    "cluster_id": 473323,
+    "title": "reloj kairos dama pulso en acero",
+    "cost": 97580.0,
+    "margin": 127420.0,
+    "n_suppliers": 1,
+    "type_suppliers": 49,
+    "type_level": "high",
+    "noun": "reloj",
+    "noun_suppliers": 393
+   },
+   {
+    "cluster_id": 476360,
+    "title": "reloj reward metal cronografo",
+    "cost": 90000.0,
+    "margin": 90000.0,
+    "n_suppliers": 1,
+    "type_suppliers": 153,
+    "type_level": "high",
+    "noun": "reloj",
+    "noun_suppliers": 393
+   },
+   {
+    "cluster_id": 477334,
+    "title": "dispensador papel dropi cup",
+    "cost": 40000.0,
+    "margin": 160000.0,
+    "n_suppliers": 1,
+    "type_suppliers": 65,
+    "type_level": "high",
+    "noun": "dispensador",
+    "noun_suppliers": 301
+   },
+   {
+    "cluster_id": 479058,
+    "title": "k5 reloj matrix + linterna y multiherram",
+    "cost": 58000.0,
+    "margin": 81900.0,
+    "n_suppliers": 1,
+    "type_suppliers": 35,
+    "type_level": "mid",
+    "noun": "reloj",
+    "noun_suppliers": 393
+   },
+   {
+    "cluster_id": 479296,
+    "title": "smarth g force",
+    "cost": 190000.0,
+    "margin": 90000.0,
+    "n_suppliers": 1,
+    "type_suppliers": 2,
+    "type_level": "low",
+    "noun": "force",
+    "noun_suppliers": 13
+   },
+   {
+    "cluster_id": 482409,
+    "title": "bolso waterproof niños",
+    "cost": 60000.0,
+    "margin": 150000.0,
+    "n_suppliers": 1,
+    "type_suppliers": 206,
+    "type_level": "high",
+    "noun": "bolso",
+    "noun_suppliers": 329
+   },
+   {
+    "cluster_id": 488816,
+    "title": "bolso para dama 20241",
+    "cost": 67000.0,
+    "margin": 83000.0,
+    "n_suppliers": 1,
+    "type_suppliers": 116,
+    "type_level": "high",
+    "noun": "bolso",
+    "noun_suppliers": 329
+   },
+   {
+    "cluster_id": 490238,
+    "title": "2 combo reloj + perfume",
+    "cost": 105000.0,
+    "margin": 125000.0,
+    "n_suppliers": 1,
+    "type_suppliers": 146,
+    "type_level": "high",
+    "noun": "reloj",
+    "noun_suppliers": 393
+   },
+   {
+    "cluster_id": 501494,
+    "title": "camilla masaje profesional plegable",
+    "cost": 359900.0,
+    "margin": 240100.0,
+    "n_suppliers": 1,
+    "type_suppliers": 6,
+    "type_level": "low",
+    "noun": "camilla",
+    "noun_suppliers": 11
+   },
+   {
+    "cluster_id": 506135,
+    "title": "sabana bambú 400 hilos gris oscuro",
+    "cost": 175430.0,
+    "margin": 128470.0,
+    "n_suppliers": 1,
+    "type_suppliers": 32,
+    "type_level": "mid",
+    "noun": "sabana",
+    "noun_suppliers": 77
+   },
+   {
+    "cluster_id": 508832,
+    "title": "combo shilajit electric original",
+    "cost": 40000.0,
+    "margin": 80000.0,
+    "n_suppliers": 1,
+    "type_suppliers": 22,
+    "type_level": "mid",
+    "noun": "shilajit",
+    "noun_suppliers": 54
+   },
+   {
+    "cluster_id": 509824,
+    "title": "semi gaban formal grecia",
+    "cost": 103000.0,
+    "margin": 82000.0,
+    "n_suppliers": 1,
+    "type_suppliers": 1,
+    "type_level": "low",
+    "noun": "gaban",
+    "noun_suppliers": 6
+   },
+   {
+    "cluster_id": 519827,
+    "title": "casco deportivo motocross enduro bicicle",
+    "cost": 274900.0,
+    "margin": 83000.0,
+    "n_suppliers": 1,
+    "type_suppliers": 17,
+    "type_level": "mid",
+    "noun": "casco",
+    "noun_suppliers": 51
+   },
+   {
+    "cluster_id": 521082,
+    "title": "cubrelecho unifaz",
+    "cost": 54394.0,
+    "margin": 88917.0,
+    "n_suppliers": 1,
+    "type_suppliers": 3,
+    "type_level": "low",
+    "noun": "cubrelecho",
+    "noun_suppliers": 5
+   },
+   {
+    "cluster_id": 522460,
+    "title": "reposabrazos ajustable giratorio 360",
+    "cost": 90000.0,
+    "margin": 90000.0,
+    "n_suppliers": 1,
+    "type_suppliers": 2,
+    "type_level": null,
+    "noun": null,
+    "noun_suppliers": null
+   },
+   {
+    "cluster_id": 526584,
+    "title": "calzado enfermería fit 030",
+    "cost": 84000.0,
+    "margin": 96000.0,
+    "n_suppliers": 1,
+    "type_suppliers": 24,
+    "type_level": "mid",
+    "noun": "calzado",
+    "noun_suppliers": 91
+   },
+   {
+    "cluster_id": 529418,
+    "title": "combo reloj casio edifice + perfume gold",
+    "cost": 120000.0,
+    "margin": 80000.0,
+    "n_suppliers": 1,
+    "type_suppliers": 57,
+    "type_level": "high",
+    "noun": "reloj",
+    "noun_suppliers": 393
+   },
+   {
+    "cluster_id": 532159,
+    "title": "chocolatera portátil 4 en 1 eléctrica",
+    "cost": 152000.0,
+    "margin": 148000.0,
+    "n_suppliers": 1,
+    "type_suppliers": 10,
+    "type_level": "low",
+    "noun": "chocolatera",
+    "noun_suppliers": 10
+   },
+   {
+    "cluster_id": 477331,
+    "title": "1973g reloj joefox ana-dig metalico",
+    "cost": 62000.0,
+    "margin": 97900.0,
+    "n_suppliers": 1,
+    "type_suppliers": 7,
+    "type_level": "low",
+    "noun": "reloj",
+    "noun_suppliers": 393
+   },
+   {
+    "cluster_id": 477333,
+    "title": "1320g reloj joefox ana-dig metalico",
+    "cost": 62000.0,
+    "margin": 97900.0,
+    "n_suppliers": 1,
+    "type_suppliers": 11,
+    "type_level": "mid",
+    "noun": "reloj",
+    "noun_suppliers": 393
+   }
+  ],
+  "score_m:low": [
+   {
+    "cluster_id": 479296,
+    "title": "smarth g force",
+    "cost": 190000.0,
+    "margin": 90000.0,
+    "n_suppliers": 1,
+    "type_suppliers": 2,
+    "type_level": "low",
+    "noun": "force",
+    "noun_suppliers": 13
+   },
+   {
+    "cluster_id": 501494,
+    "title": "camilla masaje profesional plegable",
+    "cost": 359900.0,
+    "margin": 240100.0,
+    "n_suppliers": 1,
+    "type_suppliers": 6,
+    "type_level": "low",
+    "noun": "camilla",
+    "noun_suppliers": 11
+   },
+   {
+    "cluster_id": 509824,
+    "title": "semi gaban formal grecia",
+    "cost": 103000.0,
+    "margin": 82000.0,
+    "n_suppliers": 1,
+    "type_suppliers": 1,
+    "type_level": "low",
+    "noun": "gaban",
+    "noun_suppliers": 6
+   },
+   {
+    "cluster_id": 521082,
+    "title": "cubrelecho unifaz",
+    "cost": 54394.0,
+    "margin": 88917.0,
+    "n_suppliers": 1,
+    "type_suppliers": 3,
+    "type_level": "low",
+    "noun": "cubrelecho",
+    "noun_suppliers": 5
+   },
+   {
+    "cluster_id": 532159,
+    "title": "chocolatera portátil 4 en 1 eléctrica",
+    "cost": 152000.0,
+    "margin": 148000.0,
+    "n_suppliers": 1,
+    "type_suppliers": 10,
+    "type_level": "low",
+    "noun": "chocolatera",
+    "noun_suppliers": 10
+   },
+   {
+    "cluster_id": 477331,
+    "title": "1973g reloj joefox ana-dig metalico",
+    "cost": 62000.0,
+    "margin": 97900.0,
+    "n_suppliers": 1,
+    "type_suppliers": 7,
+    "type_level": "low",
+    "noun": "reloj",
+    "noun_suppliers": 393
+   },
+   {
+    "cluster_id": 479821,
+    "title": "camion montable truck andadera",
+    "cost": 114312.0,
+    "margin": 116588.0,
+    "n_suppliers": 1,
+    "type_suppliers": 3,
+    "type_level": "low",
+    "noun": "camion",
+    "noun_suppliers": 16
+   },
+   {
+    "cluster_id": 485227,
+    "title": "5 paletas de sombras x 240.000 pesos",
+    "cost": 40600.0,
+    "margin": 229400.0,
+    "n_suppliers": 1,
+    "type_suppliers": 10,
+    "type_level": "low",
+    "noun": "paleta",
+    "noun_suppliers": 29
+   },
+   {
+    "cluster_id": 486656,
+    "title": "combo gomas te matcha 3 unds",
+    "cost": 114000.0,
+    "margin": 85900.0,
+    "n_suppliers": 1,
+    "type_suppliers": 5,
+    "type_level": "low",
+    "noun": "goma",
+    "noun_suppliers": 51
+   },
+   {
+    "cluster_id": 488282,
+    "title": "sagrada familia l 08",
+    "cost": 140000.0,
+    "margin": 100000.0,
+    "n_suppliers": 1,
+    "type_suppliers": 4,
+    "type_level": "low",
+    "noun": "sagrada",
+    "noun_suppliers": 6
+   },
+   {
+    "cluster_id": 488381,
+    "title": "lienzos modernos 04",
+    "cost": 140000.0,
+    "margin": 100000.0,
+    "n_suppliers": 1,
+    "type_suppliers": 2,
+    "type_level": "low",
+    "noun": "lienzo",
+    "noun_suppliers": 6
+   },
+   {
+    "cluster_id": 489075,
+    "title": "combo ke-ma capsulas + drenador",
+    "cost": 69000.0,
+    "margin": 95000.0,
+    "n_suppliers": 1,
+    "type_suppliers": 1,
+    "type_level": "low",
+    "noun": "capsula",
+    "noun_suppliers": 45
+   },
+   {
+    "cluster_id": 489188,
+    "title": "combo centro educativo",
+    "cost": 1799900.0,
+    "margin": 900000.0,
+    "n_suppliers": 1,
+    "type_suppliers": 1,
+    "type_level": "low",
+    "noun": "centro",
+    "noun_suppliers": 7
+   },
+   {
+    "cluster_id": 491371,
+    "title": "mast ram 12 inflable dong",
+    "cost": 97000.0,
+    "margin": 96900.0,
+    "n_suppliers": 1,
+    "type_suppliers": 1,
+    "type_level": "low",
+    "noun": "mast",
+    "noun_suppliers": 3
+   },
+   {
+    "cluster_id": 492789,
+    "title": "tv stick netflix + disney + otros gratis",
+    "cost": 130000.0,
+    "margin": 120000.0,
+    "n_suppliers": 1,
+    "type_suppliers": 5,
+    "type_level": "low",
+    "noun": "android",
+    "noun_suppliers": 7
+   },
+   {
+    "cluster_id": 492854,
+    "title": "bus del deportivo cali",
+    "cost": 140000.0,
+    "margin": 80000.0,
+    "n_suppliers": 1,
+    "type_suppliers": 1,
+    "type_level": "low",
+    "noun": "bus",
+    "noun_suppliers": 4
+   },
+   {
+    "cluster_id": 493195,
+    "title": "bus nacional vamos todos juntos",
+    "cost": 140000.0,
+    "margin": 80000.0,
+    "n_suppliers": 1,
+    "type_suppliers": 1,
+    "type_level": "low",
+    "noun": "bus",
+    "noun_suppliers": 4
+   },
+   {
+    "cluster_id": 493493,
+    "title": "bus cali estrellas",
+    "cost": 140000.0,
+    "margin": 80000.0,
+    "n_suppliers": 1,
+    "type_suppliers": 1,
+    "type_level": "low",
+    "noun": "bus",
+    "noun_suppliers": 4
+   },
+   {
+    "cluster_id": 493737,
+    "title": "bus nacional verede-blanco",
+    "cost": 140000.0,
+    "margin": 80000.0,
+    "n_suppliers": 1,
+    "type_suppliers": 1,
+    "type_level": "low",
+    "noun": "bus",
+    "noun_suppliers": 4
+   },
+   {
+    "cluster_id": 493817,
+    "title": "bus junior tiburon caricatura",
+    "cost": 140000.0,
+    "margin": 80000.0,
+    "n_suppliers": 1,
+    "type_suppliers": 1,
+    "type_level": "low",
+    "noun": "bus",
+    "noun_suppliers": 4
+   }
+  ],
+  "score_type:all": [
+   {
+    "cluster_id": 479296,
+    "title": "smarth g force",
+    "cost": 190000.0,
+    "margin": 90000.0,
+    "n_suppliers": 1,
+    "type_suppliers": 2,
+    "type_level": "low",
+    "noun": "force",
+    "noun_suppliers": 13
+   },
+   {
+    "cluster_id": 501494,
+    "title": "camilla masaje profesional plegable",
+    "cost": 359900.0,
+    "margin": 240100.0,
+    "n_suppliers": 1,
+    "type_suppliers": 6,
+    "type_level": "low",
+    "noun": "camilla",
+    "noun_suppliers": 11
+   },
+   {
+    "cluster_id": 509824,
+    "title": "semi gaban formal grecia",
+    "cost": 103000.0,
+    "margin": 82000.0,
+    "n_suppliers": 1,
+    "type_suppliers": 1,
+    "type_level": "low",
+    "noun": "gaban",
+    "noun_suppliers": 6
+   },
+   {
+    "cluster_id": 521082,
+    "title": "cubrelecho unifaz",
+    "cost": 54394.0,
+    "margin": 88917.0,
+    "n_suppliers": 1,
+    "type_suppliers": 3,
+    "type_level": "low",
+    "noun": "cubrelecho",
+    "noun_suppliers": 5
+   },
+   {
+    "cluster_id": 532159,
+    "title": "chocolatera portátil 4 en 1 eléctrica",
+    "cost": 152000.0,
+    "margin": 148000.0,
+    "n_suppliers": 1,
+    "type_suppliers": 10,
+    "type_level": "low",
+    "noun": "chocolatera",
+    "noun_suppliers": 10
+   },
+   {
+    "cluster_id": 477331,
+    "title": "1973g reloj joefox ana-dig metalico",
+    "cost": 62000.0,
+    "margin": 97900.0,
+    "n_suppliers": 1,
+    "type_suppliers": 7,
+    "type_level": "low",
+    "noun": "reloj",
+    "noun_suppliers": 393
+   },
+   {
+    "cluster_id": 479821,
+    "title": "camion montable truck andadera",
+    "cost": 114312.0,
+    "margin": 116588.0,
+    "n_suppliers": 1,
+    "type_suppliers": 3,
+    "type_level": "low",
+    "noun": "camion",
+    "noun_suppliers": 16
+   },
+   {
+    "cluster_id": 485227,
+    "title": "5 paletas de sombras x 240.000 pesos",
+    "cost": 40600.0,
+    "margin": 229400.0,
+    "n_suppliers": 1,
+    "type_suppliers": 10,
+    "type_level": "low",
+    "noun": "paleta",
+    "noun_suppliers": 29
+   },
+   {
+    "cluster_id": 486656,
+    "title": "combo gomas te matcha 3 unds",
+    "cost": 114000.0,
+    "margin": 85900.0,
+    "n_suppliers": 1,
+    "type_suppliers": 5,
+    "type_level": "low",
+    "noun": "goma",
+    "noun_suppliers": 51
+   },
+   {
+    "cluster_id": 488282,
+    "title": "sagrada familia l 08",
+    "cost": 140000.0,
+    "margin": 100000.0,
+    "n_suppliers": 1,
+    "type_suppliers": 4,
+    "type_level": "low",
+    "noun": "sagrada",
+    "noun_suppliers": 6
+   },
+   {
+    "cluster_id": 488381,
+    "title": "lienzos modernos 04",
+    "cost": 140000.0,
+    "margin": 100000.0,
+    "n_suppliers": 1,
+    "type_suppliers": 2,
+    "type_level": "low",
+    "noun": "lienzo",
+    "noun_suppliers": 6
+   },
+   {
+    "cluster_id": 489075,
+    "title": "combo ke-ma capsulas + drenador",
+    "cost": 69000.0,
+    "margin": 95000.0,
+    "n_suppliers": 1,
+    "type_suppliers": 1,
+    "type_level": "low",
+    "noun": "capsula",
+    "noun_suppliers": 45
+   },
+   {
+    "cluster_id": 489188,
+    "title": "combo centro educativo",
+    "cost": 1799900.0,
+    "margin": 900000.0,
+    "n_suppliers": 1,
+    "type_suppliers": 1,
+    "type_level": "low",
+    "noun": "centro",
+    "noun_suppliers": 7
+   },
+   {
+    "cluster_id": 491371,
+    "title": "mast ram 12 inflable dong",
+    "cost": 97000.0,
+    "margin": 96900.0,
+    "n_suppliers": 1,
+    "type_suppliers": 1,
+    "type_level": "low",
+    "noun": "mast",
+    "noun_suppliers": 3
+   },
+   {
+    "cluster_id": 492789,
+    "title": "tv stick netflix + disney + otros gratis",
+    "cost": 130000.0,
+    "margin": 120000.0,
+    "n_suppliers": 1,
+    "type_suppliers": 5,
+    "type_level": "low",
+    "noun": "android",
+    "noun_suppliers": 7
+   },
+   {
+    "cluster_id": 492854,
+    "title": "bus del deportivo cali",
+    "cost": 140000.0,
+    "margin": 80000.0,
+    "n_suppliers": 1,
+    "type_suppliers": 1,
+    "type_level": "low",
+    "noun": "bus",
+    "noun_suppliers": 4
+   },
+   {
+    "cluster_id": 493195,
+    "title": "bus nacional vamos todos juntos",
+    "cost": 140000.0,
+    "margin": 80000.0,
+    "n_suppliers": 1,
+    "type_suppliers": 1,
+    "type_level": "low",
+    "noun": "bus",
+    "noun_suppliers": 4
+   },
+   {
+    "cluster_id": 493493,
+    "title": "bus cali estrellas",
+    "cost": 140000.0,
+    "margin": 80000.0,
+    "n_suppliers": 1,
+    "type_suppliers": 1,
+    "type_level": "low",
+    "noun": "bus",
+    "noun_suppliers": 4
+   },
+   {
+    "cluster_id": 493737,
+    "title": "bus nacional verede-blanco",
+    "cost": 140000.0,
+    "margin": 80000.0,
+    "n_suppliers": 1,
+    "type_suppliers": 1,
+    "type_level": "low",
+    "noun": "bus",
+    "noun_suppliers": 4
+   },
+   {
+    "cluster_id": 493817,
+    "title": "bus junior tiburon caricatura",
+    "cost": 140000.0,
+    "margin": 80000.0,
+    "n_suppliers": 1,
+    "type_suppliers": 1,
+    "type_level": "low",
+    "noun": "bus",
+    "noun_suppliers": 4
+   }
+  ]
+ }
+}

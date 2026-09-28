@@ -168,6 +168,19 @@ foto que usó la compuerta; la tarjeta la toma si no tenía). El meta trae `expl
 `max_suppliers` o `explorer_counts=1`, `explorer_counts = {"1": {"view", "deliverable"}, …}`. Filtros y orden van
 sobre columnas (migración 0025, índice parcial `(build_version, sat_view_m)`).
 
+**Competencia del tipo (`tipo-v1`, D-505…D-507, propuesta; [winners-v2.md §15](winners-v2.md)).** Con
+`score_type_competition --build <b>` cada clúster de las vistas guarda cuántos proveedores venden productos del mismo
+tipo. Parámetros: `type_level` = `low`, `mid`, `high` (lista; baja ≤ 10, media 11–40, alta > 40 proveedores del tipo;
+otro valor → 400), `max_type_suppliers` (≥ 1) y `ordering` = `score_type` (con `max_suppliers`: banda de seguridad,
+luego menos competencia del tipo, luego `value_score`; «sin determinar» cuenta como media) o `type` (menos proveedores
+del tipo primero, sin medir al final). Ambos filtros entran también en `explorer_counts`. Cada tarjeta y `winner_detail`
+traen `type_competition` (o `null`): `version`, `suppliers`, `listings`, `level` (`null` = tipo sin determinar),
+`noun`, `noun_suppliers`, `own_identities`, `nearest_other_sim`, `examples` (hasta 5 listados de otros proveedores:
+`product_id`, `title`, `sim`). El meta trae `type_version` y, con `max_suppliers` o `type_counts=1`,
+`type_counts = {"low", "mid", "high", "none"}` de la lista **sin** el filtro `type_level` (para el selector). La UI
+muestra la línea «Competencia del tipo …» en la tarjeta, la sección con ejemplos en el panel y el selector
+«Competencia del tipo» y dos órdenes nuevos en la barra del explorador.
+
 **Búsqueda (`q`, también en `families`).** El texto se parte en palabras (hasta 8) y **todas** deben coincidir, en
 cualquier orden, con el título canónico, el `concept_key`, o el título / `title_core` (sin acentos) del listado
 representativo: «astronauta proyector» y «proyector astronauta» dan lo mismo (14 clústeres en `cv2.1`). Además, la
