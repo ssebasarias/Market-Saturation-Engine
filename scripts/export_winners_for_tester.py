@@ -38,16 +38,16 @@ from saturation_engine.services.winners_v2 import tester_export as te  # noqa: E
 
 LABELING_SHEET = """# Hoja de etiquetado — lista de ganadores
 
-1. Cada fila es un **producto** que, según el catálogo de Dropi que hemos leído, venden como mucho 2 proveedores (poca competencia). Tu trabajo: decir si lo venderías.
+1. Cada fila es un **producto** que, en el catálogo de Dropi que hemos leído, **vimos** vender como mucho a 2 proveedores (poca competencia observada: puede haber más que no vimos). Tu trabajo: decir si lo venderías.
 2. **Foto** y **Dropi** abren la foto principal y la ficha del producto en Dropi (necesitas tu sesión de Dropi).
-3. **Precio venta** es lo que cobra el proveedor; **sugerido** es el precio de venta al público que sugiere; **margen** = sugerido − venta (en COP y en %). El sugerido lo pone el proveedor: juzga tú si es realista.
-4. **Proveedores (cuentas)**: cuántos proveedores distintos lo venden en nuestro catálogo (y cuántas cuentas de Dropi hay detrás). **P(≤2)** es la probabilidad estimada de que de verdad sean ≤ 2; **verificación** dice si revisamos los parecidos (VERIFIED) o quedan dudas (PENDING / UNVERIFIED), y entre paréntesis quién los revisó: `claude` (el anotador Claude miró fotos y títulos de sus parecidos), `juez`/`judge`, `scorer` (solo un modelo de probabilidad), `mixed` (varios) o `none` (no tenía parecidos dudosos).
+3. **Costo** es lo que cobra el proveedor (lo que pagarías tú); **posición de precio** dice cuántos productos parecidos de otros proveedores cuestan menos (0 % = el más barato de su tipo) y su mediana. El **sugerido** y la **«ganancia»** (sugerido − costo) los pone el proveedor y **no están verificados**: no son el precio de mercado; juzga tú a cuánto se vende.
+4. **Proveedores observados (cuentas)**: cuántos proveedores distintos vimos vendiéndolo en nuestro catálogo (y cuántas cuentas de Dropi hay detrás); no es una verificación. **P(≤2)** es la probabilidad estimada de que de verdad sean ≤ 2; **revisión de parecidos** dice si se revisaron los productos parecidos de otros proveedores (`revisado`) o quedan dudas (`pendiente` / `sin revisar`), y entre paréntesis quién los revisó: `claude` (el anotador Claude miró fotos y títulos de sus parecidos), `juez`/`judge`, `scorer` (solo un modelo de probabilidad), `mixed` (varios) o `none` (no tenía parecidos dudosos).
 5. **Tipo** (SIMPLE / VARIABLE con tallas o colores), **stock** (unidades en bodega) y **fotos** describen el listado.
 6. En **veredicto del tester** escribe una sola palabra: `ganador`, `no ganador` o `duda`.
-7. `ganador`: lo lanzarías con anuncios hoy (hay demanda, el margen da para pautar, se puede mostrar en un video, el proveedor parece serio).
+7. `ganador`: lo lanzarías con anuncios hoy (hay demanda, el precio da para pautar, se puede mostrar en un video, el proveedor parece serio).
 8. `no ganador`: no lo lanzarías; `duda`: te falta información (p. ej. no se ve bien qué es o no conoces el nicho).
-9. En **comentario** di **por qué** en pocas palabras (p. ej. «muy visto en TikTok», «margen no da para pauta», «réplica de marca», «estacional», «hay muchos vendedores fuera de Dropi»).
-10. Si ves el mismo producto con otro nombre en Dropi (más proveedores de los que decimos), anótalo en el comentario con el enlace: es el error que más nos importa encontrar.
+9. En **comentario** di **por qué** en pocas palabras (p. ej. «muy visto en TikTok», «el precio no da para pauta», «réplica de marca», «estacional», «hay muchos vendedores fuera de Dropi»).
+10. Si ves el mismo producto con otro nombre en Dropi (más proveedores de los que vimos), anótalo en el comentario con el enlace: es el error que más nos importa encontrar.
 """
 
 
@@ -69,7 +69,7 @@ def _md(text) -> str:
 def _basis_counts(rows) -> str:
     from collections import Counter
 
-    c = Counter(r.verification_text for r in rows)
+    c = Counter(r.review_text for r in rows)
     return ", ".join(f"{k} {n}" for k, n in sorted(c.items(), key=lambda kv: (-kv[1], kv[0]))) or "—"
 
 
@@ -95,8 +95,12 @@ def collect(build: str, top: int, deliverable_only: bool):
                            deliverable=by[r[0]].is_deliverable, score=by[r[0]].winner_score_v2,
                            failed=by[r[0]].breakdown.get("gate", {}).get("failed", [])) for r in raw}
     basis = {r[0]: te.basis_of(r[9]) for r in raw}  # D-321: judge / scorer / claude / mixed / none
+    # ranking-v4 (D-474): the price position the persisted ranking looked at (None for v1–v3)
+    price = {r[0]: te.price_position_of(r[7]) for r in raw}
+    version = {r[0]: r[8] for r in raw}
     winners = [te.WinnerInfo(c, v["p_low"], v["status"], v["rank"], v["rank_v2"], v["deliverable"],
-                             tuple(v["failed"]), *basis[c]) for c, v in info.items()]
+                             tuple(v["failed"]), *basis[c], price=price[c], ranking_version=version[c])
+               for c, v in info.items()]
     if deliverable_only:
         ordered = te.order_winners(winners, deliverable_only=True)
     else:
@@ -126,16 +130,22 @@ def write_outputs(out: Path, build: str, rows, source: str, n_cands: int, n_deli
          f"{len(rows)} filas de {n_deliv:,} entregables / {n_cands:,} candidatos. Orden: {source}.",
          "- Cómo responder: [hoja-de-etiquetado.md](hoja-de-etiquetado.md). La misma tabla en `ganadores.csv` "
          "(UTF-8, se abre en Excel / Sheets) para rellenar las dos últimas columnas.",
-         "- Precios en COP; margen = sugerido − venta; «prov. (cuentas)» = proveedores distintos (identidades) y cuentas "
-         "de Dropi entre los listados vendibles de hoy; P(≤2) = probabilidad de que lo vendan ≤ 2 proveedores; "
-         "verificación = estado y, si es VERIFIED, quién revisó sus parecidos (claude / judge / scorer / mixed / none).",
-         f"- Base de la verificación en estas filas: {_basis_counts(rows)}.",
+         "- Precios en COP. **Costo** = lo que cobra el proveedor; **posición de precio** = qué parte de los productos "
+         "parecidos de otros proveedores (vecinos de título, `ranking-v4`) cuesta menos (0 % = el más barato de su tipo) "
+         "y su mediana. **Sugerido y «ganancia» (sugerido − costo) son del proveedor y no están verificados** (D-474): no "
+         "se usan para ordenar ni filtrar con `ranking-v4`.",
+         "- «prov. observados (cuentas)» = proveedores distintos (identidades) y cuentas de Dropi que **vimos** entre los "
+         "listados vendibles de hoy (no es una verificación, D-464); P(≤2) = probabilidad de que lo vendan ≤ 2 "
+         "proveedores; revisión de parecidos = si se revisaron sus parecidos de otros proveedores y quién "
+         "(claude / judge / scorer / mixed / none).",
+         f"- Revisión de parecidos en estas filas: {_basis_counts(rows)}.",
          "- «inv. privado» = entradas de `private_product_inventories` de los listados vendibles del clúster (usuarios "
          "distintos del proveedor y unidades; «rep.» = las del listado representativo si difieren). Interpretación **no "
          "confirmada** con Dropi (H-281): stock que un dropshipper separó para vender él; posible señal de demanda. "
          f"{sum(1 for r in rows if r.private_cluster.entries)} de las {len(rows)} filas lo tienen.", ""]
-    header = ["nº", "título", "foto", "venta / sugerido / margen", "prov. (cuentas)", "P(≤2)", "verificación",
-              "tipo", "stock", "inv. privado", "Dropi", "veredicto del tester", "comentario"]
+    header = ["nº", "título", "foto", "costo · posición de precio", "sugerido del proveedor, no verificado / «ganancia»",
+              "prov. observados (cuentas)", "P(≤2)", "revisión de parecidos", "tipo", "stock", "inv. privado", "Dropi",
+              "veredicto del tester", "comentario"]
     L += ["| " + " | ".join(header) + " |", "|" + "|".join(["---:"] + ["---"] * (len(header) - 1)) + "|"]
     for r in rows:
         margin = "—" if r.margin_abs is None else (
@@ -144,8 +154,9 @@ def write_outputs(out: Path, build: str, rows, source: str, n_cands: int, n_deli
         gate = "" if deliverable_only or r.is_deliverable else f" — excluido: {', '.join(r.gate_failed)}"
         L.append("| " + " | ".join([
             str(r.n), _md(r.title) + gate, f"[foto]({te.md_url(r.image_url)})" if r.image_url else "—",
-            f"{_cop(r.sale_price)} / {_cop(r.suggested_price)} / {margin}", f"{r.n_identities} ({r.n_accounts})",
-            "—" if r.p_low is None else f"{r.p_low:.3f}", r.verification_text, typ, _cop(r.stock),
+            f"{_cop(r.sale_price)} · {te.price_position_text(r.price)}", f"{_cop(r.suggested_price)} / {margin}",
+            f"{r.n_identities} ({r.n_accounts})",
+            "—" if r.p_low is None else f"{r.p_low:.3f}", r.review_text, typ, _cop(r.stock),
             te.private_inventory_text(r.private_cluster, r.private_rep),
             f"[ver]({te.md_url(r.dropi_link)})" if r.dropi_link else "—", "", ""]) + " |")
     L.append("")

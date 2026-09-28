@@ -64,13 +64,22 @@ VERDICT_COLUMN = "veredicto del tester"
 COMMENT_COLUMN = "comentario"
 PRIVATE_COLUMNS = ["inventario_privado", "inventario_privado_stock", "inventario_privado_usuarios",
                    "inventario_privado_rep", "inventario_privado_rep_stock"]
+#: D-474 (ranking-v4): the cost (what the dropshipper pays) and its price position among same-type products lead; the
+#: supplier's suggested price and the «ganancia» over it follow, labelled as unverified. D-464 / D-467: the supplier
+#: count is what we *observed* in the catalogue we read, and the review column says whether the look-alikes of the
+#: cluster were reviewed — neither is a verification that the product has that many suppliers.
 CSV_COLUMNS = [
-    "n", "cluster_id", "titulo", "foto", "precio_venta", "precio_sugerido", "margen_cop", "margen_pct",
-    "margen_acotado_cop", "proveedores_identidades", "cuentas", "p_low", "verificacion", "base_verificacion",
+    "n", "cluster_id", "titulo", "foto", "costo", "posicion_precio", "parecidos", "costo_mediana_parecidos",
+    "sugerido_no_verificado", "ganancia_sobre_sugerido_cop", "ganancia_sobre_sugerido_pct",
+    "ganancia_acotada_cop", "proveedores_observados", "cuentas", "p_low", "revision_parecidos", "base_revision",
     "pares_claude", "tipo", "variaciones", "stock",
-    "fotos", *PRIVATE_COLUMNS, "entregable", "compuerta", "rank_v1", "rank_v2", "product_id", "enlace_dropi",
-    VERDICT_COLUMN, COMMENT_COLUMN,
+    "fotos", *PRIVATE_COLUMNS, "entregable", "compuerta", "ranking", "rank_v1", "rank_v2", "product_id",
+    "enlace_dropi", VERDICT_COLUMN, COMMENT_COLUMN,
 ]
+
+#: ``WinnerV2.verification_status`` in the tester's words (D-464: never «verificado»): whether the look-alikes of the
+#: cluster (pending gray pairs) were reviewed, not whether the supplier count is certain.
+REVIEW_TEXT = {"VERIFIED": "revisado", "PENDING": "pendiente", "UNVERIFIED": "sin revisar", "REJECTED": "descartado"}
 
 
 # ── private inventories (E7, H-281) ──────────────────────────────────────────
@@ -179,6 +188,54 @@ def private_inventory_text(cluster: PrivateInventory, rep: PrivateInventory) -> 
     return txt
 
 
+# ── price position (ranking-v4, D-474 / D-502) ──────────────────────────────
+@dataclass(frozen=True)
+class PricePosition:
+    """Where the cluster's cost sits among its same-type peers (``ranking.load_price_peers``), as ranking-v4 stored it
+    in ``WinnerV2.ranking_breakdown``: ``position`` = share of peers cheaper than the cluster (0 = the cheapest), None
+    when the peers are too few or not comparable (``note`` says which)."""
+
+    position: float | None = None
+    n_peers: int | None = None
+    peer_median: float | None = None
+    note: str | None = None
+
+
+def price_position_of(ranking_breakdown) -> PricePosition | None:
+    """:class:`PricePosition` from a persisted ``ranking_breakdown`` (``order`` of ranking-v4, else the peer values of
+    ``gate.values``); None for rankings that never looked at peers (v1–v3). Pure."""
+    if not isinstance(ranking_breakdown, dict):
+        return None
+    order = ranking_breakdown.get("order") if isinstance(ranking_breakdown.get("order"), dict) else {}
+    values = ((ranking_breakdown.get("gate") or {}).get("values") or {}) if isinstance(
+        ranking_breakdown.get("gate"), dict) else {}
+    src = order if order.get("value") == "price_position" else values
+    if "n_peers" not in src:
+        return None
+
+    def _f(x):
+        try:
+            return None if x is None else float(x)
+        except (TypeError, ValueError):
+            return None
+
+    n = src.get("n_peers")
+    return PricePosition(position=_f(src.get("price_position")), n_peers=None if n is None else int(n),
+                         peer_median=_f(src.get("peer_cost_median")),
+                         note=src.get("position_note") or (None if src.get("price_position") is not None else (
+                             "pocos parecidos" if not n or int(n) < rk.MIN_PEERS_POSITION else "no comparable")))
+
+
+def price_position_text(p: PricePosition | None) -> str:
+    """«el 12 % de 34 parecidos cuesta menos · mediana 72,000» (0 % = el más barato de su tipo); «—» without data."""
+    if p is None:
+        return "—"
+    if p.position is None:
+        return f"sin posición ({p.note or 'sin parecidos'}; {p.n_peers or 0} parecidos)"
+    med = "" if p.peer_median is None else f" · mediana {p.peer_median:,.0f}"
+    return f"el {100 * p.position:.0f} % de {p.n_peers} parecidos cuesta menos{med}"
+
+
 @dataclass
 class TesterRow:
     n: int
@@ -208,6 +265,9 @@ class TesterRow:
     private_rep: PrivateInventory = EMPTY_PRIVATE
     verification_basis: str | None = None  # judge / scorer / claude / mixed / none (D-321)
     n_pairs_claude: int | None = None  # external pairs decided by a CLAUDE label
+    # ranking-v4 (D-474, D-502): price position among same-type peers, from the persisted ranking_breakdown
+    price: "PricePosition | None" = None
+    ranking_version: str | None = None
 
     @property
     def verification_text(self) -> str:
@@ -216,15 +276,30 @@ class TesterRow:
             return f"{self.verification_status} ({self.verification_basis})"
         return self.verification_status
 
+    @property
+    def review_text(self) -> str:
+        """``revisado (claude)``: :data:`REVIEW_TEXT` of the status, with the basis when reviewed (D-464)."""
+        text = REVIEW_TEXT.get(self.verification_status, self.verification_status.lower())
+        if self.verification_status == "VERIFIED" and self.verification_basis:
+            return f"{text} ({self.verification_basis})"
+        return text
+
     def as_csv(self) -> dict:
+        p = self.price or PricePosition()
         return {
             "n": self.n, "cluster_id": self.cluster_id, "titulo": self.title, "foto": self.image_url or "",
-            "precio_venta": _num(self.sale_price), "precio_sugerido": _num(self.suggested_price),
-            "margen_cop": _num(self.margin_abs), "margen_pct": _pct(self.margin_rel),
-            "margen_acotado_cop": _num(self.margin_bounded),
-            "proveedores_identidades": self.n_identities, "cuentas": self.n_accounts,
-            "p_low": "" if self.p_low is None else f"{self.p_low:.4f}", "verificacion": self.verification_status,
-            "base_verificacion": self.verification_basis or "",
+            "costo": _num(self.sale_price),
+            "posicion_precio": "" if p.position is None else f"{p.position:.3f}",
+            "parecidos": "" if p.n_peers is None else p.n_peers,
+            "costo_mediana_parecidos": _num(p.peer_median),
+            "sugerido_no_verificado": _num(self.suggested_price),
+            "ganancia_sobre_sugerido_cop": _num(self.margin_abs),
+            "ganancia_sobre_sugerido_pct": _pct(self.margin_rel),
+            "ganancia_acotada_cop": _num(self.margin_bounded),
+            "proveedores_observados": self.n_identities, "cuentas": self.n_accounts,
+            "p_low": "" if self.p_low is None else f"{self.p_low:.4f}",
+            "revision_parecidos": REVIEW_TEXT.get(self.verification_status, self.verification_status.lower()),
+            "base_revision": self.verification_basis or "",
             "pares_claude": "" if self.n_pairs_claude is None else self.n_pairs_claude,
             "tipo": self.product_type, "variaciones": self.n_variations, "stock": _num(self.stock),
             "fotos": self.n_photos,
@@ -234,7 +309,8 @@ class TesterRow:
             "inventario_privado_rep": self.private_rep.entries,
             "inventario_privado_rep_stock": _num(self.private_rep.stock),
             "entregable": {True: "sí", False: "no"}.get(self.is_deliverable, ""),
-            "compuerta": ", ".join(self.gate_failed), "rank_v1": self.rank_v1 or "", "rank_v2": self.rank_v2 or "",
+            "compuerta": ", ".join(self.gate_failed), "ranking": self.ranking_version or "",
+            "rank_v1": self.rank_v1 or "", "rank_v2": self.rank_v2 or "",
             "product_id": self.product_id or "", "enlace_dropi": self.dropi_link or "",
             VERDICT_COLUMN: "", COMMENT_COLUMN: "",
         }
@@ -259,6 +335,8 @@ class WinnerInfo:
     gate_failed: tuple = ()
     verification_basis: str | None = None
     n_pairs_claude: int | None = None
+    price: PricePosition | None = None
+    ranking_version: str | None = None
 
 
 def basis_of(breakdown) -> tuple[str | None, int | None]:
@@ -313,5 +391,6 @@ def tester_rows(winners: Sequence[WinnerInfo], features: Mapping[int, rk.ValueFe
             private_cluster=cluster_private_inventory(members, private),
             private_rep=private.get(rep.product_id, EMPTY_PRIVATE) if rep else EMPTY_PRIVATE,
             verification_basis=w.verification_basis, n_pairs_claude=w.n_pairs_claude,
+            price=w.price, ranking_version=w.ranking_version,
         ))
     return out
