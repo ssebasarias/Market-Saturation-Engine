@@ -1,7 +1,7 @@
 # Informe para el dueño · noche del 27 y día del 28 de septiembre
 
 *Se actualiza durante la sesión; se entrega cuando usted lo pida. Horas de Bogotá.*
-*Última actualización: 28 sep, 00:33.*
+*Última actualización: 28 sep, 02:32.*
 
 ## 1. En pocas palabras
 
@@ -10,7 +10,10 @@
   foto** del mismo artículo y el sistema no lo había unido. Extrapolado, **alrededor de 3 de cada 10 productos que la lista
   marca como «un proveedor» tienen al menos otro** (en los 20 primeros, 3 de 20). La pista para encontrarlos es clara: la
   copia suele ser el producto de otro proveedor **más parecido** por foto o por nombre, aunque no se parezca muchísimo.
-  Para la próxima lista se añade esa revisión a los 100 primeros antes de entregarlos, y la lista dirá «1 proveedor
+  **Matiz importante:** para su definición de ganador (**como máximo 2 proveedores**) casi todos siguen valiendo, porque la
+  copia encontrada suele ser *un* proveedor más: en los primeros 2,000 de la lista, 39 de 40 revisados siguen teniendo 2 o
+  menos; en la cola de la lista, 17 de 20. Es decir: la etiqueta «1 proveedor» hay que leerla como «1 o 2», y la
+  cabeza de la lista es fiable. Para la próxima lista se añade esa revisión a los 100 primeros antes de entregarlos, y la lista dirá «1 proveedor
   observado», no «verificado», mientras no se revise. Las 58 comparaciones de la auditoría ya quedaron guardadas: la próxima
   lista sacará solos esos 11 productos.
 - **El scraper volvió a correr** (22:17) desde donde se quedó el viernes: va por la página ≈ 1,770 de ≈ 4,690 y termina
