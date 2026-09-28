@@ -2540,3 +2540,11 @@ Formato: **ID · Fecha · Título** → Contexto / Opciones / Decisión / Eviden
 - Se usa como cota inferior junto a `concept_suppliers`.
 - Se valida contra las sondas de Dropi (`sonda-dropi-28/`, 44 consultas «Clásica»).
 - Por qué: H-540. La base ya tiene ≈ 90 % de esas publicaciones, y `concepto-v1` falla con las marcas.
+
+## D-555 · 2026-09-28 · Protección de los héroes con forma común (propuesta, encargada al agente-marca)
+- La saturación por concepto o por marca no baja de «muy baja»/«baja» un clúster con `n_suppliers` ≤ 2 cuando el uso del producto (gancho) no está en las publicaciones que cuenta. Se marca «concepto concurrido, uso distinto».
+- La marca solo cuenta nombres propios o de modelo, nunca palabras de uso.
+- Se corrige el sinónimo bolsa ↔ bolso/cartera en contextos térmicos o de agua caliente.
+- Casos de prueba fijos: peluche o bolsa térmica para cólicos, faja para piernas hinchadas, DermaMag, vaso snack dúo y filtro silencioso para acuario. Ninguno puede salir saturado.
+- Los clústeres con 1 proveedor y concepto alto van a una cola «posibles héroes escondidos», que se verifica con el buscador IA de Dropi antes de darlos por saturados.
+- Por qué: H-575.

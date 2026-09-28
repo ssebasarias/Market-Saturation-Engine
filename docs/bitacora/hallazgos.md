@@ -2769,3 +2769,13 @@ Tamaño máximo de clúster según el método (T12):
   - No se pueden excluir sin más: ≈ 40 % sigue vivo.
   - Tampoco se pueden dar por buenos: ≈ 60 % ya no existe.
   - Tres pasadas «Aleatorio» no bastan como censo; hace falta el censo por proveedor (D-523).
+
+## H-575 · 2026-09-28 · [Concepto] El caso del dueño se repite en `cv2.8`: la bolsa térmica para cólicos en forma de peluche queda «saturada» con 31 identidades porque `concepto-v1` traduce «bolsa» por bolso/cartera
+- `winners_v2` de `cv2.8`:
+  - 1941117 «Bolsa Agua Térmica Para Colicos Peluche»: `concept_suppliers = 31`, `saturated`, consultas ["bolso agua", "cartera agua"].
+  - 2146201, 1992320 y 2147882 (peluches para cólicos): concepto sin medir.
+- Otros héroes con «forma» saturada y uso distinto, medidos bien o casi:
+  - faja para piernas hinchadas (1891878): 6, «faja piernas»;
+  - DermaMag, spray de magnesio (2023726): 5, «magnesium spray»; el buscador IA de Dropi muestra 2 sprays parecidos;
+  - vaso snack dúo (1871450): 2, «vaso snack».
+- Riesgo: si el gancho de uso no se detecta o un sinónimo lo cambia, el conteo cae sobre el sustantivo genérico y entierra un héroe. Es el miedo del dueño (mensaje de las ≈ 15:00).
