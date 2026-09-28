@@ -2063,6 +2063,6 @@ Formato: **ID · Fecha · Título** → Contexto / Opciones / Decisión / Eviden
 - **Estado:** vigente. Actor: orquestador-noche-27 (00:32).
 
 ## D-468 · 2026-09-28 · Desempate por demanda en el orden de `ranking-v3`
-- **Contexto:** H-48x (los 1,223 primeros puestos de `rank_v2` de `cv2.7` comparten 4 valores de puntaje y los ordena el `cluster_id`), H-414 (rotación del inventario privado), petición del dueño («qué tan interesante es»).
+- **Contexto:** H-483 (los 1,223 primeros puestos de `rank_v2` de `cv2.7` comparten 4 valores de puntaje y los ordena el `cluster_id`), H-414 (rotación del inventario privado), petición del dueño («qué tan interesante es»).
 - **Decisión:** dentro del mismo puntaje, `ranking-v3` ordena primero por la señal de demanda del clúster (rotación del inventario privado, luego dropshippers con inventario), después por P(S ≤ 2) continuo y al final por el `product_id` más antiguo; se registra en `ranking_breakdown.order.tie_break`. No cambia bandas, compuerta ni entregables. `ranking-v3` no se ha usado aún en ningún build, así que se enmienda en su sitio. Implementa el agente-ranking-4.
 - **Estado:** vigente. Actor: orquestador-noche-27 (00:32).
