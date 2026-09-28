@@ -46,7 +46,7 @@ django.setup()
 from django.conf import settings  # noqa: E402
 
 from saturation_engine.management.commands.build_supplier_groups import (  # noqa: E402
-    _build_cluster_accounts, md_table)
+    _build_cluster_accounts, k_transitions, md_table)
 from saturation_engine.services import supplier_identity as si  # noqa: E402
 
 NEW_KINDS = (si.LINK_CO_UPLOAD, si.LINK_NAME_CATALOG)
@@ -77,6 +77,7 @@ def variants() -> dict[str, tuple[dict, int]]:
         "sg-v2 ventana 30 min": (v2, 1800),
         "solo co_upload": ({**v2, "link_name_catalog": False}, 600),
         "solo name_catalog": ({**v2, "link_co_upload": 0}, 600),
+        "sin el ajuste de la migración (sg-v2 del 27)": ({**v2, "migration_max_id_gap": None}, 600),
     }
 
 
@@ -157,7 +158,8 @@ def attribute_clusters(rows: list[tuple], v1: si.Grouping, g: si.Grouping, glabe
     return {k: dict(v) for k, v in by.items()}
 
 
-def co_upload_profile(pairs, window_s: int = 600, min_sim: float = 0.7) -> dict[tuple[int, int], dict]:
+def co_upload_profile(pairs, window_s: int = 600, min_sim: float = 0.7,
+                      migration_max_id_gap: int | None = None) -> dict[tuple[int, int], dict]:
     """Perfil de las co-subidas por pareja de cuentas (pura): productos co-subidos del lado con menos (``n_co``), de
     ellos con el mismo precio y título (``n_clone``), y medianas de la diferencia de hora (s) y de ID de producto."""
     import statistics
@@ -173,6 +175,9 @@ def co_upload_profile(pairs, window_s: int = 600, min_sim: float = 0.7) -> dict[
             continue
         if p.ts_a is None or p.ts_b is None or abs(p.ts_a - p.ts_b) > window_s:
             continue
+        if (migration_max_id_gap is not None and abs(pa - pb) > migration_max_id_gap
+                and (si.migration_time(p.product_a, p.ts_a) or si.migration_time(p.product_b, p.ts_b))):
+            continue  # D-434: a migration hour is not an upload hour
         d = acc[(a, b)]
         d["co"].append((pa, pb))
         d["dts"].append(abs(p.ts_a - p.ts_b))
@@ -212,11 +217,13 @@ def main(argv: list[str] | None = None) -> int:
     v1 = si.group_suppliers(recs, si.GROUPINGS["sg-v1"])
     results: dict[str, dict] = {}
     groupings: dict[str, si.Grouping] = {}
-    cat_cache: dict[int, dict] = {}
+    cat_cache: dict[tuple, dict] = {}
     for name, (cfg, window) in variants().items():
-        if window not in cat_cache:
-            cat_cache[window] = si.catalog_evidence(pairs, window, float(cfg["min_title_similarity"]))
-        g = si.group_suppliers(recs, cfg, cat_cache[window])
+        key = (window, cfg.get("migration_max_id_gap"))
+        if key not in cat_cache:
+            cat_cache[key] = si.catalog_evidence(pairs, window, float(cfg["min_title_similarity"]),
+                                                 migration_max_id_gap=cfg.get("migration_max_id_gap"))
+        g = si.group_suppliers(recs, cfg, cat_cache[key])
         groupings[name] = g
         results[name] = evaluate(labels, v1, g)
     v2 = groupings["sg-v2"]
@@ -285,7 +292,8 @@ def main(argv: list[str] | None = None) -> int:
     w("")
 
     # calibration of the review criterion against pairs that sg-v1 already joins (same phone / URL / name)
-    prof = co_upload_profile(pairs, 600, float(si.GROUPINGS["sg-v2"]["min_title_similarity"]))
+    prof = co_upload_profile(pairs, 600, float(si.GROUPINGS["sg-v2"]["min_title_similarity"]),
+                             si.GROUPINGS["sg-v2"].get("migration_max_id_gap"))
     lab_rows = {r["pair"]: r for r in labels}
     groups: dict[str, list[dict]] = defaultdict(list)
     for p, pr in prof.items():
@@ -322,6 +330,55 @@ def main(argv: list[str] | None = None) -> int:
       "Las parejas que `sg-v1` ya une por teléfono, URL o nombre son el mismo negocio por otra vía: si la mayoría no "
       "pasa el criterio, el criterio es conservador y las nuevas UNSURE se parecen a negocios confirmados.")
     w("")
+
+    # D-434: sg-v2 with the migration rule vs the sg-v2 of 2026-09-27 (same accounts and product pairs)
+    old_name = "sin el ajuste de la migración (sg-v2 del 27)"
+    if old_name in groupings:
+        old = groupings[old_name]
+        new_links = {pair(a, b) for a, b, k, _key in v2.links if k in NEW_KINDS}
+        old_links = {pair(a, b) for a, b, k, _key in old.links if k in NEW_KINDS}
+        lost, gained = sorted(old_links - new_links), sorted(new_links - old_links)
+        members_old: dict[int, set] = defaultdict(set)
+        for s_, gid in old.group_of.items():
+            members_old[gid].add(s_)
+        dissolved, split = [], []
+        for gid, m in members_old.items():
+            if len(m) < 2:
+                continue
+            parts: dict[int, set] = defaultdict(set)
+            for s_ in m:
+                parts[v2.group_of.get(s_, s_)].add(s_)
+            if len(parts) > 1:
+                multi = [p for p in parts.values() if len(p) > 1]
+                (split if multi else dissolved).append((gid, sorted(m), [sorted(p) for p in parts.values()]))
+        w("## 5. `sg-v2` con el ajuste de la migración (D-434) frente al `sg-v2` del 27")
+        w("")
+        out += md_table(["", "identidades", "enlaces por catálogo", "enlaces nuevos frente a sg-v1"],
+                        [["`sg-v2` del 27 (sin ajuste)", old.counts["groups"], len(old_links),
+                          results[old_name]["new_links"]["n"]],
+                         ["`sg-v2` (con ajuste)", v2.counts["groups"], len(new_links), res["new_links"]["n"]]])
+        out += md_table(["enlace que cae", "etiqueta (revisión del autor)", "¿siguen en el mismo grupo?"],
+                        [[f"{a} / {b}", lab_of.get((a, b), "sin etiqueta"),
+                          "sí" if v2.group_of.get(a, a) == v2.group_of.get(b, b) else "no"] for a, b in lost])
+        w(f"Enlaces que aparecen: {len(gained)}. Grupos de `sg-v2` del 27 que se deshacen (quedan cuentas sueltas): "
+          + ("; ".join(f"{m}" for _g, m, _p in dissolved) or "ninguno")
+          + ". Grupos que se parten en dos o más grupos: "
+          + ("; ".join(f"{m} → {p}" for _g, m, p in split) or "ninguno") + ".")
+        w("")
+        if args.build:
+            rows_k = _build_cluster_accounts(args.build)
+            t_old = k_transitions(rows_k, old.group_of, v1.group_of)["totals"]
+            t_new = k_transitions(rows_k, v2.group_of, v1.group_of)["totals"]
+            rises = sum(1 for _c, _n, _cand, sups in rows_k if sups
+                        and len({v2.group_of.get(x, x) for x in sups}) > len({old.group_of.get(x, x) for x in sups}))
+            out += md_table([f"`{args.build}` frente a `sg-v1`", "clústeres que bajan de k", "llegan a k = 1",
+                             "de k > 2 a ≤ 2"],
+                            [["`sg-v2` del 27 (sin ajuste)", t_old.get("lower", 0), t_old.get("to_1", 0),
+                              t_old.get("to_le2", 0)],
+                             ["`sg-v2` (con ajuste)", t_new.get("lower", 0), t_new.get("to_1", 0),
+                              t_new.get("to_le2", 0)]])
+            w(f"Clústeres cuyo k sube en 1 frente al `sg-v2` del 27 (uniones de la migración que se deshacen): {rises}.")
+            w("")
 
     attrib = None
     if args.build:

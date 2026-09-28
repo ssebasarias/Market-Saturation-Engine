@@ -52,6 +52,7 @@ import statistics
 import unicodedata
 from collections import Counter, defaultdict
 from dataclasses import dataclass, field
+from datetime import datetime, timedelta, timezone
 from typing import Iterable, Mapping
 
 #: palabras de razón social / relleno que no identifican al negocio (se quitan del nombre de tienda)
@@ -308,13 +309,38 @@ class CatalogPair:
                 "n_co_upload": self.n_co_upload, "median_co_dts": self.median_co_dts}
 
 
+#: días (hora de Bogotá) en que Dropi reescribió en lote las galerías de los productos antiguos (H-471): la hora del
+#: nombre de archivo de esos productos es la de la migración, no la de su subida (D-451, D-434)
+MIGRATION_DAYS = frozenset({"2023-12-06", "2023-12-07", "2023-12-11", "2023-12-12", "2023-12-19", "2023-12-20"})
+#: el mayor ``product_id`` reescrito: los productos posteriores con horas de esos días se subieron esos días de verdad
+MIGRATION_MAX_PRODUCT_ID = 404_010
+_BOGOTA = timezone(timedelta(hours=-5))  # Colombia no tiene horario de verano
+
+
+def migration_time(product_id: int, ts: int | None, days: frozenset | None = MIGRATION_DAYS,
+                   max_product_id: int | None = MIGRATION_MAX_PRODUCT_ID) -> bool:
+    """¿La hora de galería ``ts`` del producto es la de la migración de diciembre de 2023 (``product_id`` ≤
+    ``max_product_id`` y la hora cae, en Bogotá, en uno de ``days``) y no la de su subida? (pura)"""
+    if ts is None or not days or max_product_id is None or int(product_id) > int(max_product_id):
+        return False
+    return datetime.fromtimestamp(int(ts), _BOGOTA).date().isoformat() in days
+
+
 def catalog_evidence(pairs: Iterable[ProductPair], window_s: int = 600,
-                     min_title_similarity: float = 0.7) -> dict[tuple[int, int], CatalogPair]:
+                     min_title_similarity: float = 0.7, migration_max_id_gap: int | None = None,
+                     migration_days: frozenset | None = MIGRATION_DAYS,
+                     migration_max_product_id: int | None = MIGRATION_MAX_PRODUCT_ID
+                     ) -> dict[tuple[int, int], CatalogPair]:
     """Agrega pares de productos en evidencia por pareja de cuentas ``(menor, mayor)`` (pura).
 
     Una **co-subida** es un par de productos con la misma foto exacta, o con el mismo archivo original de nombre no
     genérico, cuyas primeras subidas distan ≤ ``window_s``. Cada cifra cuenta productos distintos del lado con menos
-    (un producto de A emparejado con cinco de B cuenta 1)."""
+    (un producto de A emparejado con cinco de B cuenta 1).
+
+    Con ``migration_max_id_gap`` (``sg-v2``, D-434): si la hora de alguno de los dos productos es la de la migración
+    de galerías de diciembre de 2023 (``migration_time``), esa hora no dice cuándo se subió y el par solo cuenta como
+    co-subida si los ``product_id`` distan ≤ ``migration_max_id_gap`` (creación contigua). Fotos comunes y listados
+    idénticos no cambian."""
     acc: dict[tuple[int, int], dict[str, list]] = defaultdict(lambda: defaultdict(list))
     for p in pairs:
         if p.supplier_a == p.supplier_b:
@@ -332,6 +358,11 @@ def catalog_evidence(pairs: Iterable[ProductPair], window_s: int = 600,
                     and title_similarity(p.title_a, p.title_b) >= min_title_similarity):
                 d["listing"].append((pa, pb))
         if p.ts_a is not None and p.ts_b is not None and abs(p.ts_a - p.ts_b) <= window_s:
+            if (migration_max_id_gap is not None and abs(pa - pb) > int(migration_max_id_gap)
+                    and (migration_time(p.product_a, p.ts_a, migration_days, migration_max_product_id)
+                         or migration_time(p.product_b, p.ts_b, migration_days, migration_max_product_id))):
+                d["migration_dropped"].append((pa, pb))
+                continue
             d["co"].append((pa, pb))
             d["co_dts"].append(abs(p.ts_a - p.ts_b))
 
@@ -407,6 +438,10 @@ GROUPING_V2: dict = {
     "min_title_similarity": 0.7,
     # name_catalog: nombre distintivo común (tienda o persona, ≤ max_name_share cuentas) + catálogo en común
     "link_name_catalog": True,
+    # migración de galerías de diciembre de 2023 (H-471, D-451 → D-434): si la hora de uno de los dos productos es la
+    # de la migración (product_id ≤ MIGRATION_MAX_PRODUCT_ID y día en MIGRATION_DAYS), la co-subida solo cuenta con
+    # product_id a ≤ 20; quita 3 de los 86 enlaces nuevos (65024/65102, 10156/12067, 24933/32477) sin partir grupos
+    "migration_max_id_gap": 20,
 }
 
 #: versiones de las reglas (``build_supplier_groups --version``)
@@ -691,7 +726,8 @@ def load_catalog_evidence(cfg: Mapping = GROUPING_V2) -> dict[tuple[int, int], C
     """Evidencia de catálogo por pareja de cuentas con los parámetros de ``cfg`` (``catalog_evidence``)."""
     window = int(cfg.get("co_upload_window_s") or 600)
     pairs = load_product_pairs(int(cfg.get("max_photo_share") or 10), max(3600, window))
-    return catalog_evidence(pairs, window, float(cfg.get("min_title_similarity") or 0.7))
+    return catalog_evidence(pairs, window, float(cfg.get("min_title_similarity") or 0.7),
+                            migration_max_id_gap=cfg.get("migration_max_id_gap"))
 
 
 def rows_count(version: str | None = None) -> int:

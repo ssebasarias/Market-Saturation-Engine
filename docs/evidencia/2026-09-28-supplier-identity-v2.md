@@ -1,4 +1,4 @@
-# Identidad de proveedor `sg-v2`: cuentas del mismo negocio por catálogo compartido (H-450…H-457, D-430…D-433)
+# Identidad de proveedor `sg-v2`: cuentas del mismo negocio por catálogo compartido (H-450…H-458, D-430…D-434)
 
 - **Actor:** agente-proveedores-2 (sesión autónoma de la noche del 27 al 28 de septiembre de 2026).
 - **Rama:** `feat/supplier-identity-v2` (worktree `mse-wt-proveedores2`, desde `desarrollo@2093378`). Código en
@@ -252,3 +252,65 @@ py manage.py build_clusters_v2 ... --supplier-identity sg-v2
 - 2026-09-27 23:16 — segunda corrida del dry-run (informe con §6b; las cifras de este documento).
 - 2026-09-27 23:17 — documentación, bitácora y commits.
 - 2026-09-27 23:20 — tests: 124 passed en identidad, 1,214 passed en la suite; fusión de prueba sin conflictos.
+
+## 11. Ajuste de la migración de diciembre de 2023 (D-434, rama `fix/sg-v2-dic2023`)
+
+El agente-cuentas encontró (H-471, [verificación §4](2026-09-27-sg-v2-verificacion.md)) que en diciembre de 2023 Dropi
+reescribió en lote las galerías de los productos antiguos: para los productos con `product_id` ≤ 404,010, la hora del
+nombre de archivo es la de la migración (6 días: 2023-12-06, 07, 11, 12, 19 y 20, hora de Bogotá), no la de su subida.
+Dos productos con la misma foto e IDs parecidos parecen co-subidos sin serlo. Con todos los productos activos, los
+bloques de 50,000 IDs por debajo de 400,000 tienen el 79–93 % de sus horas en esos días; el de 400,000–449,999, el 4 %;
+los de 450,000 en adelante, 0–12 % (subidas reales de diciembre de 2023)
+([`migracion-por-bloques.sql`](supplier-identity-v2/migracion-por-bloques.sql) →
+[`.txt`](supplier-identity-v2/migracion-por-bloques.txt), 23:59). Por eso la ventana exige también `product_id` ≤ 404,010.
+
+**Cambio** (`services/supplier_identity.py`, D-451 → D-434): `MIGRATION_DAYS`, `MIGRATION_MAX_PRODUCT_ID = 404_010`,
+`migration_time(product_id, ts)` (pura: día en Bogotá, UTC−5 fijo) y el parámetro `migration_max_id_gap` de
+`catalog_evidence`: si la hora de **alguno** de los dos productos de una co-subida es de la migración, el par solo cuenta
+como co-subida si los `product_id` distan ≤ 20. `GROUPINGS["sg-v2"]["migration_max_id_gap"] = 20`. Fotos comunes y
+listados idénticos no cambian; `sg-v1` no cambia. D-451 decía «las dos horas»; se toma «alguna» porque una hora de
+migración no fecha la subida de su producto y, entonces, solo la contigüidad de IDs dice algo. Sobre los datos de hoy
+las dos lecturas dan lo mismo: de los 3,977 pares de productos a ≤ 10 min (`load_product_pairs` + `migration_time`
+en memoria, 23:59), ninguno tiene una sola hora de migración;
+67 tienen las dos (33 con IDs a > 20, que dejan de contar, y 34 contiguos, que se quedan).
+
+**Efecto medido** (23:54–23:56, 7,759 cuentas, 26,520 pares de productos; mismos datos para las dos versiones;
+[`evaluacion-dic2023.md`](supplier-identity-v2/evaluacion-dic2023.md) §5 y
+[`build-sg-v2-dic2023-dryrun.md`](supplier-identity-v2/build-sg-v2-dic2023-dryrun.md)):
+
+| | identidades | enlaces nuevos frente a `sg-v1` | clústeres de `cv2.7` que bajan de k | … llegan a k = 1 | … de k > 2 a ≤ 2 |
+|---|---:|---:|---:|---:|---:|
+| `sg-v2` del 27 (sin ajuste) | 7,554 | 87 | 4,068 | 2,131 | 946 |
+| `sg-v2` (con ajuste) | 7,556 | 84 | 4,059 | 2,126 | 946 |
+
+- **Caen 3 enlaces**, los que anunció el agente-cuentas: 65024 / 65102 (DIFFERENT en su verificación), 10156 / 12067
+  (UNSURE) y 24933 / 32477 (SAME: su grupo sigue entero por 24933 / 29544 y 29544 / 32477). **Ningún grupo se parte**;
+  se deshacen los dos grupos de 2 cuentas 10156 / 12067 y 65024 / 65102 (+2 identidades). No aparece ningún enlace.
+- En `cv2.7`, 10 clústeres suben 1 de k frente al `sg-v2` del 27; 9 dejan de bajar de k frente a `sg-v1` y 5 dejan de
+  llegar a k = 1.
+- Se quedan las co-subidas de la migración con IDs contiguos: 15048 / 22728 (Δid 9–12) y 19953 / 30954 (Δid 1–7),
+  SAME en las dos revisiones (tests con los productos reales).
+- Deriva de los datos: frente a los 86 enlaces de §4 (23:16), el `sg-v2` del 27 tiene hoy 87 porque la cuenta 7689 /
+  73017 (conjunto `k2`, UNSURE) llegó a 3 co-subidas con un producto cargado después; no toca la migración. Con el
+  ajuste quedan **84** enlaces nuevos: 53 SAME, 31 UNSURE, 0 DIFF por la revisión del autor.
+- Las co-subidas con ≥ 1 par pasan de 166 a 153 parejas de cuentas y las de ≥ 3, de 89 a 87 (§5b del dry-run).
+
+**Tests:** `tests/test_supplier_identity_v2.py` añade `test_migration_time` (días de Bogotá, tope de ID),
+`test_catalog_evidence_ignores_migration_co_uploads_unless_ids_are_contiguous` y
+`test_sg_v2_drops_the_migration_link_and_keeps_contiguous_ones` con las co-subidas reales de 65024 / 65102 (desaparece),
+15048 / 22728 y 19953 / 30954 (se quedan) y el grupo 24933 (no se parte). Archivos de identidad: **135 passed**; suite
+completa: **1,331 passed** en 75 s (23:57–23:58).
+
+**Comandos:**
+
+```bash
+py manage.py build_supplier_groups --version sg-v2 --dry-run --compare-version sg-v1 --impact-build cv2.7 --top 25 \
+    --report-out docs/evidencia/supplier-identity-v2/build-sg-v2-dic2023-dryrun.md \
+    --json-out docs/evidencia/supplier-identity-v2/build-sg-v2-dic2023-dryrun.json                    # 23:54
+py scripts/analysis/supplier_identity_v2_eval.py --labels docs/evidencia/supplier-identity-v2/validacion-parejas.csv \
+    --build cv2.7 --out docs/evidencia/supplier-identity-v2/evaluacion-dic2023.md \
+    --json-out docs/evidencia/supplier-identity-v2/evaluacion-dic2023.json                            # 23:56
+py -m pytest -q -x                                                                                  # 1,331 passed
+```
+
+`supplier_groups` no se tocó (sigue con `sg-v1`); el refresco genera `sg-v2` con `--replace-version` (D-399).

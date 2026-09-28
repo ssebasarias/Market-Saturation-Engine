@@ -1,0 +1,414 @@
+{
+  "results": {
+    "sg-v2": {
+      "b08": {
+        "n": 14,
+        "v1": 2,
+        "v": 12
+      },
+      "b08 sin la débil": {
+        "n": 13,
+        "v1": 2,
+        "v": 11
+      },
+      "pos_indep mención/ciudades": {
+        "n": 10,
+        "v1": 0,
+        "v": 6
+      },
+      "pos_indep nombre": {
+        "n": 22,
+        "v1": 0,
+        "v": 21
+      },
+      "neg_azar": {
+        "n": 60,
+        "v1": 0,
+        "v": 0
+      },
+      "dificil": {
+        "n": 20,
+        "v1": 0,
+        "v": 0
+      },
+      "new_links": {
+        "n": 84,
+        "UNSURE": 31,
+        "SAME": 53
+      },
+      "unlabeled": [],
+      "identities": 7556,
+      "accounts_in_multi": 367
+    },
+    "sg-v2 K=2": {
+      "b08": {
+        "n": 14,
+        "v1": 2,
+        "v": 12
+      },
+      "b08 sin la débil": {
+        "n": 13,
+        "v1": 2,
+        "v": 11
+      },
+      "pos_indep mención/ciudades": {
+        "n": 10,
+        "v1": 0,
+        "v": 9
+      },
+      "pos_indep nombre": {
+        "n": 22,
+        "v1": 0,
+        "v": 22
+      },
+      "neg_azar": {
+        "n": 60,
+        "v1": 0,
+        "v": 0
+      },
+      "dificil": {
+        "n": 20,
+        "v1": 0,
+        "v": 1
+      },
+      "new_links": {
+        "n": 99,
+        "UNSURE": 41,
+        "SAME": 58
+      },
+      "unlabeled": [],
+      "identities": 7542,
+      "accounts_in_multi": 388
+    },
+    "sg-v2 K=4": {
+      "b08": {
+        "n": 14,
+        "v1": 2,
+        "v": 12
+      },
+      "b08 sin la débil": {
+        "n": 13,
+        "v1": 2,
+        "v": 11
+      },
+      "pos_indep mención/ciudades": {
+        "n": 10,
+        "v1": 0,
+        "v": 6
+      },
+      "pos_indep nombre": {
+        "n": 22,
+        "v1": 0,
+        "v": 21
+      },
+      "neg_azar": {
+        "n": 60,
+        "v1": 0,
+        "v": 0
+      },
+      "dificil": {
+        "n": 20,
+        "v1": 0,
+        "v": 0
+      },
+      "new_links": {
+        "n": 78,
+        "UNSURE": 27,
+        "SAME": 51
+      },
+      "unlabeled": [],
+      "identities": 7561,
+      "accounts_in_multi": 357
+    },
+    "sg-v2 K=5": {
+      "b08": {
+        "n": 14,
+        "v1": 2,
+        "v": 12
+      },
+      "b08 sin la débil": {
+        "n": 13,
+        "v1": 2,
+        "v": 11
+      },
+      "pos_indep mención/ciudades": {
+        "n": 10,
+        "v1": 0,
+        "v": 5
+      },
+      "pos_indep nombre": {
+        "n": 22,
+        "v1": 0,
+        "v": 21
+      },
+      "neg_azar": {
+        "n": 60,
+        "v1": 0,
+        "v": 0
+      },
+      "dificil": {
+        "n": 20,
+        "v1": 0,
+        "v": 0
+      },
+      "new_links": {
+        "n": 73,
+        "UNSURE": 25,
+        "SAME": 48
+      },
+      "unlabeled": [],
+      "identities": 7565,
+      "accounts_in_multi": 351
+    },
+    "sg-v2 ventana 5 min": {
+      "b08": {
+        "n": 14,
+        "v1": 2,
+        "v": 12
+      },
+      "b08 sin la débil": {
+        "n": 13,
+        "v1": 2,
+        "v": 11
+      },
+      "pos_indep mención/ciudades": {
+        "n": 10,
+        "v1": 0,
+        "v": 6
+      },
+      "pos_indep nombre": {
+        "n": 22,
+        "v1": 0,
+        "v": 21
+      },
+      "neg_azar": {
+        "n": 60,
+        "v1": 0,
+        "v": 0
+      },
+      "dificil": {
+        "n": 20,
+        "v1": 0,
+        "v": 0
+      },
+      "new_links": {
+        "n": 78,
+        "UNSURE": 25,
+        "SAME": 53
+      },
+      "unlabeled": [],
+      "identities": 7561,
+      "accounts_in_multi": 359
+    },
+    "sg-v2 ventana 30 min": {
+      "b08": {
+        "n": 14,
+        "v1": 2,
+        "v": 12
+      },
+      "b08 sin la débil": {
+        "n": 13,
+        "v1": 2,
+        "v": 11
+      },
+      "pos_indep mención/ciudades": {
+        "n": 10,
+        "v1": 0,
+        "v": 7
+      },
+      "pos_indep nombre": {
+        "n": 22,
+        "v1": 0,
+        "v": 22
+      },
+      "neg_azar": {
+        "n": 60,
+        "v1": 0,
+        "v": 0
+      },
+      "dificil": {
+        "n": 20,
+        "v1": 0,
+        "v": 1
+      },
+      "new_links": {
+        "n": 92,
+        "UNSURE": 36,
+        "SAME": 55,
+        "sin etiqueta": 1
+      },
+      "unlabeled": [
+        [
+          302330,
+          303448
+        ]
+      ],
+      "identities": 7550,
+      "accounts_in_multi": 374
+    },
+    "solo co_upload": {
+      "b08": {
+        "n": 14,
+        "v1": 2,
+        "v": 10
+      },
+      "b08 sin la débil": {
+        "n": 13,
+        "v1": 2,
+        "v": 9
+      },
+      "pos_indep mención/ciudades": {
+        "n": 10,
+        "v1": 0,
+        "v": 5
+      },
+      "pos_indep nombre": {
+        "n": 22,
+        "v1": 0,
+        "v": 4
+      },
+      "neg_azar": {
+        "n": 60,
+        "v1": 0,
+        "v": 0
+      },
+      "dificil": {
+        "n": 20,
+        "v1": 0,
+        "v": 0
+      },
+      "new_links": {
+        "n": 59,
+        "UNSURE": 27,
+        "SAME": 32
+      },
+      "unlabeled": [],
+      "identities": 7579,
+      "accounts_in_multi": 325
+    },
+    "solo name_catalog": {
+      "b08": {
+        "n": 14,
+        "v1": 2,
+        "v": 4
+      },
+      "b08 sin la débil": {
+        "n": 13,
+        "v1": 2,
+        "v": 4
+      },
+      "pos_indep mención/ciudades": {
+        "n": 10,
+        "v1": 0,
+        "v": 1
+      },
+      "pos_indep nombre": {
+        "n": 22,
+        "v1": 0,
+        "v": 21
+      },
+      "neg_azar": {
+        "n": 60,
+        "v1": 0,
+        "v": 0
+      },
+      "dificil": {
+        "n": 20,
+        "v1": 0,
+        "v": 0
+      },
+      "new_links": {
+        "n": 27,
+        "SAME": 23,
+        "UNSURE": 4
+      },
+      "unlabeled": [],
+      "identities": 7600,
+      "accounts_in_multi": 295
+    },
+    "sin el ajuste de la migración (sg-v2 del 27)": {
+      "b08": {
+        "n": 14,
+        "v1": 2,
+        "v": 12
+      },
+      "b08 sin la débil": {
+        "n": 13,
+        "v1": 2,
+        "v": 11
+      },
+      "pos_indep mención/ciudades": {
+        "n": 10,
+        "v1": 0,
+        "v": 6
+      },
+      "pos_indep nombre": {
+        "n": 22,
+        "v1": 0,
+        "v": 21
+      },
+      "neg_azar": {
+        "n": 60,
+        "v1": 0,
+        "v": 0
+      },
+      "dificil": {
+        "n": 20,
+        "v1": 0,
+        "v": 0
+      },
+      "new_links": {
+        "n": 87,
+        "UNSURE": 33,
+        "SAME": 54
+      },
+      "unlabeled": [],
+      "identities": 7554,
+      "accounts_in_multi": 371
+    }
+  },
+  "attribution": {
+    "UNSURE": {
+      "6→5": 38,
+      "total": 1013,
+      "to_1": 526,
+      "> 6→6": 19,
+      "2→1": 493,
+      "> 6→> 6": 87,
+      "> 6→4": 1,
+      "3→2": 167,
+      "5→4": 47,
+      "6→4": 7,
+      "4→3": 87,
+      "4→2": 15,
+      "3→1": 26,
+      "5→3": 12,
+      "> 6→5": 4,
+      "4→1": 7,
+      "6→3": 1,
+      "5→2": 2
+    },
+    "SAME": {
+      "4→2": 68,
+      "total": 3046,
+      "to_1": 1600,
+      "6→5": 106,
+      "5→4": 167,
+      "> 6→> 6": 182,
+      "> 6→6": 67,
+      "4→3": 259,
+      "3→2": 504,
+      "6→4": 21,
+      "2→1": 1456,
+      "6→3": 5,
+      "> 6→5": 13,
+      "5→2": 13,
+      "5→3": 36,
+      "> 6→4": 4,
+      "3→1": 108,
+      "4→1": 36,
+      "> 6→3": 1
+    }
+  },
+  "sg_v1_identities": 7626
+}
