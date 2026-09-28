@@ -1,0 +1,46 @@
+{
+ "build": "cv2.8",
+ "params": {
+  "max_source_size": 2,
+  "min_member_share": 0.5,
+  "reasons": [
+   "VISUAL_HIGH",
+   "PHASH",
+   "TITLE_EXACT",
+   "SCORER_ACCEPT",
+   "JUDGE_SAME",
+   "HUMAN_SAME"
+  ],
+  "max_size": 200
+ },
+ "n_listings": 215511,
+ "n_strong_accept_edges_between_clusters": 175529,
+ "n_veto_pairs": 2373,
+ "clusters_before": 142465,
+ "clusters_after": 132722,
+ "sources_attached": 9743,
+ "sources_attached_by_size": {
+  "2": 5128,
+  "1": 4615
+ },
+ "singletons_before": 105893,
+ "singletons_after": 101278,
+ "clusters_1_identity_before": 117386,
+ "clusters_1_identity_after": 111791,
+ "clusters_le2_identities_before": 133508,
+ "clusters_le2_identities_after": 122737,
+ "orig_k_le2": 133508,
+ "orig_k_le2_k_increases": 10328,
+ "orig_k_le2_now_k_ge3": 9773,
+ "orig_k1_now_k_ge2": 5145,
+ "seconds_load": 36.8,
+ "seconds_total": 37.4,
+ "deliverables_other_build": {
+  "build": "cv2.7",
+  "deliverables_mapped": 22710,
+  "would_reach_k_ge3": 43,
+  "top100_mapped": 100,
+  "top100_k_ge3": 1,
+  "top1000_k_ge3": 2
+ }
+}

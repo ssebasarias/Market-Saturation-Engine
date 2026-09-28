@@ -1,0 +1,384 @@
+pair_id,pid_a,pid_b,label,confidence,reason,origin
+1992223-2057040,2057040,1992223,SAME,alta,misma bolsa Vitalcom Deluxe Collagen peptides 454 g; título B DAYARAL no descriptivo,sobreparticion:cribado_same
+1205024-2184117,1205024,2184117,DIFFERENT,media,mismo tipo de panty con encaje; B (JBO) tiene costura central y pespuntes en pretina que A no tiene,sobreparticion:cribado_unsure
+2151354-2162561,2162561,2151354,VARIANT,media,mismo tenis Brahma (paneles y emblema circular); B con cuello y suela café; A negro con suela blanca,sobreparticion:cribado_unsure
+1853772-1935150,1853772,1935150,DIFFERENT,alta,Oster BRLY07 con vaso Tritan y panel de programas vs Oster BLSTPEG de vaso de vidrio; otro modelo,sobreparticion:cribado_unsure
+272603-789354,789354,272603,DIFFERENT,media,A combo de 12 lociones surtidas; B un solo perfume Oud for Greatness; combo vs unidad,sobreparticion:control_different
+40267-2223557,40267,2223557,DIFFERENT,media,A rodillera de 3 correas (YC 733); B modelo de 2 correas con varillas laterales cosidas,sobreparticion:accept_fuera
+692460-992170,692460,992170,DIFFERENT,media,ambos gimnasio con piano rosado; A arco de tela y tapete con león; B arco de plástico segmentado y otro tapete,sobreparticion:cribado_same
+1840637-1967036,1967036,1840637,UNSURE,media,ambas réplicas AirPods Max; B solo muestra cajas y dice ANC; A imantada con estuche; no se ve el mismo modelo,sobreparticion:accept_fuera
+1656154-2131649,1656154,2131649,SAME,alta,misma bolsa de vacío Green Living con estampado de hojas; B indica 100x80 cm,sobreparticion:cribado_same
+1959954-2075325,1959954,2075325,DIFFERENT,baja,mismo closet 3 cuerpos negro; zapatero A con forro de tela vs B Amazing Shoe Rack abierto,sobreparticion:cribado_same
+2115052-2268796,2115052,2268796,DIFFERENT,alta,A combo URO de probiótico + desodorante íntimo + jabón; B solo el probiótico URO softgel; combo vs componente,sobreparticion:control_different
+1936355-2117140,2117140,1936355,UNSURE,media,ambas cadenas tejido barbado dorado; A sin grosor ni largo; B 4 mm x 65 cm; no se puede confirmar la medida,sobreparticion:cribado_variant
+1744192-2242265,2242265,1744192,DIFFERENT,alta,A Kemei KM-T366 negra sin pantalla; B Kemei con pantalla LCD y frente plateado (2026); otro modelo,sobreparticion:accept_fuera
+550756-692460,692460,550756,DIFFERENT,media,A gimnasio con arco de tela a rayas y tapete con león; B arco de plástico segmentado y tapete con sol; otro modelo,sobreparticion:cribado_same
+2073168-2240805,2240805,2073168,UNSURE,media,A sin fotos (closet + zapatero 6 niveles); B solo muestra zapatero de tela; no se puede comparar el combo,sobreparticion:cribado_variant
+2139665-2216088,2139665,2216088,DIFFERENT,media,misma suela ondulada Reebok; A capellada negra con franja fina; B blanca con franjas vector anchas; otro diseño,sobreparticion:cribado_variant
+40267-1888440,40267,1888440,SAME,alta,misma rodillera de 3 correas con rótula abierta; título B dice 733 como la caja YC 733 de A,sobreparticion:cribado_same
+1984194-2225586,2225586,1984194,SAME,alta,misma caja Electric Meridian Brush y mismo cepillo; título B Radiofrecuencia ZS-4 es engañoso,sobreparticion:cribado_same
+733770-2027360,2027360,733770,SAME,alta,mismo soporte con estuche impermeable; brazo articulado y abrazadera de manubrio iguales,sobreparticion:accept_fuera
+2214287-2259082,2214287,2259082,SAME,media,mismo frasco rosado AHLI Corvus con atomizador de regalo; cambia el color del atomizador y la foto,sobreparticion:cribado_same
+2129964-2178573,2129964,2178573,SAME,media,mismo tenis Brahma negro con cuello café y suela goma; A añade llavero de regalo,sobreparticion:cribado_same
+2037617-2193233,2037617,2193233,SAME,alta,mismo frasco y caja Afnan 9am pour femme; B indica 100 ml,sobreparticion:cribado_same
+413856-692460,692460,413856,DIFFERENT,alta,A gimnasio con arco de tela y piano rosado; B piano azul y verde con arco de plástico; otro modelo,sobreparticion:cribado_variant
+1194927-1776549,1776549,1194927,DIFFERENT,alta,combos de 3 perfumes distintos: A Legend + Eros + Invictus; B Eros + Born in Roma + Le Beau,sobreparticion:control_different
+2129964-2279389,2129964,2279389,VARIANT,media,mismo tenis Brahma con emblema y llavero incluido; A negro con cuello café; B color camel con puntera negra,sobreparticion:cribado_variant
+625095-1967036,1967036,625095,SAME,media,misma réplica AirPods Max imantada con estuche; mismo título y precio; cambia el color de la foto,sobreparticion:accept_fuera
+1004845-2030050,1004845,2030050,DIFFERENT,alta,combos distintos: A Born in Roma Intense + Ari + 2 perfumeros; B Stronger With You + Born in Roma + 1,sobreparticion:control_different
+2057040-2216530,2057040,2216530,SAME,alta,misma bolsa Vitalcom Deluxe Collagen peptides con el mismo registro RSA,sobreparticion:cribado_same
+582916-1935272,582916,1935272,DIFFERENT,alta,A toallero en U que cuelga de la puerta del gabinete; B soporte de pared con adhesivo; otro montaje,sobreparticion:control_different
+2040722-2162561,2162561,2040722,DIFFERENT,media,B combo tenis Brahma + gorra + llavero de obsequio; A solo el tenis beige; combo vs componente,sobreparticion:cribado_unsure
+2114373-2279260,2114373,2279260,DIFFERENT,media,A almohada Memory Foam crema con caja DEEP; B almohada blanca de contorno 53x36 cm y otra etiqueta; precio 5x,sobreparticion:cribado_same
+582916-2125918,582916,2125918,DIFFERENT,alta,A toallero en U para puerta de gabinete; B organizador magnético de nevera con portarrollos y repisas,sobreparticion:control_different
+1675650-2240805,2240805,1675650,UNSURE,media,A sin fotos; texto coincide (closet 3 cuerpos + zapatero 6 niveles) pero no se ve el modelo de A,sobreparticion:cribado_same
+2109845-2249870,2109845,2249870,SAME,alta,misma depiladora Yes Finishing Touch blanca y lila con cabezal de repuesto,sobreparticion:accept_fuera
+649411-2242309,2242309,649411,SAME,alta,misma caja JBL Clamp K45 con estuche de pantalla,sobreparticion:cribado_same
+486328-2087467,486328,2087467,DIFFERENT,baja,mismo concepto de reloj de madera para enhebrar; A centro de león y otras piezas; B pingüino y otra disposición,sobreparticion:cribado_variant
+256979-671061,256979,671061,SAME,alta,mismo estuche Touch de 60 marcadores doble punta,sobreparticion:cribado_same
+620727-1102491,1102491,620727,VARIANT,media,mismo set de 3 botellas motivacionales (con asa; pitillo; tapa metálica); A acabado metalizado; B mate y pastel,sobreparticion:accept_fuera
+311822-2266987,311822,2266987,DIFFERENT,alta,A base con un ventilador grande; B base 212 con dos ventiladores y soporte regulable; otro modelo,sobreparticion:control_different
+2162468-2162561,2162561,2162468,VARIANT,baja,tenis Brahma Op con emblema circular; A beige con franja negra; B negro con cuello café y suela goma,sobreparticion:cribado_variant
+485050-2183673,485050,2183673,DIFFERENT,media,mismo parche mariposa EMS; B es combo con masajeador facial + parche; combo vs componente,sobreparticion:accept_fuera
+2086415-2173297,2173297,2086415,SAME,alta,mismo frasco Nahufoods Maca Peruana Runa Energy; B titulado con el nombre de la línea,sobreparticion:cribado_same
+1882468-2178152,2178152,1882468,SAME,alta,mismo organizador extensible de bandejas grises en el mismo cajón; B foto con mano,sobreparticion:accept_fuera
+256979-897591,256979,897591,SAME,alta,mismo estuche Touch de 60 marcadores doble punta,sobreparticion:cribado_same
+2012574-2225586,2225586,2012574,DIFFERENT,alta,A cepillo meridiano negro con base redonda (caja celeste); B cepillo azul oscuro compacto con visor; otro modelo,sobreparticion:cribado_variant
+486328-1912574,486328,1912574,DIFFERENT,alta,A reloj redondo de madera para enhebrar; B tablero cuadrado de encastre con figuras; otro juguete,sobreparticion:control_different
+1480227-2073188,2073188,1480227,DIFFERENT,media,combos de ollas de aluminio distintos: A 5 ollas + 3 calderos Alucasa; B incluye lechera de tapa roja,sobreparticion:control_different
+1860237-2178152,2178152,1860237,SAME,alta,mismo organizador extensible de bandejas grises en el mismo cajón,sobreparticion:accept_fuera
+2037617-2098248,2037617,2098248,SAME,media,mismo Afnan 9am pour femme (frasco y caja); B añade perfumero de regalo,sobreparticion:cribado_variant
+1191312-1370159,1370159,1191312,SAME,baja,misma caja Wiss Toy 48/54 y bloques de colores; B dice pequeño y cuesta la mitad sin cifra de piezas,sobreparticion:accept_fuera
+1472324-2073188,2073188,1472324,DIFFERENT,alta,A combo de ollas y calderos asa negra sin sartenes; B combo con 3 sartenes y asas rojas,sobreparticion:control_different
+2017397-2150407,2017397,2150407,DIFFERENT,media,misma marca Lerot pero otra referencia: Feticcia 61102 vs Cortesana 61101; distinto diseño de encaje,sobreparticion:control_different
+1169738-1370159,1370159,1169738,DIFFERENT,media,A Jenga pintado de colores con 1 dado; B Jenga natural numerado con 4 dados; precio 3.5x,sobreparticion:cribado_variant
+1205024-2243190,1205024,2243190,DIFFERENT,media,A short con encaje solo en la pierna y cintura lisa; B faja con pretina de encaje y costuras levanta glúteo,sobreparticion:cribado_unsure
+834920-912661,834920,912661,DIFFERENT,alta,A difusor en forma de jarrón imitación madera; B difusor en forma de gota con tapa verde 160 ml,sobreparticion:accept_fuera
+664651-1102491,1102491,664651,SAME,alta,mismo set de 3 termos motivacionales metalizados degradé (galón; 900 ml y vidrio); A muestra más colores,sobreparticion:cribado_same
+2073237-2240805,2240805,2073237,SAME,media,A sin fotos; títulos coinciden en combo closet 3 cuerpos + zapatero 6 niveles,sobreparticion:cribado_same
+406557-947535,947535,406557,DIFFERENT,alta,A lámpara casita con alcancía y puerta; B lámpara conejo con tajalápiz; otro diseño y función,sobreparticion:cribado_unsure
+1706129-2242265,2242265,1706129,DIFFERENT,alta,A afeitadora de lámina Kemei KM-T366; B cortadora/patillera Kemei KM-2293 con peines,sobreparticion:accept_fuera
+1370161-1893883,1370161,1893883,SAME,alta,misma foto de Jenga de colores Wiss Toy 48/54 con dado y misma caja,sobreparticion:accept_fuera
+311822-2072852,311822,2072852,DIFFERENT,alta,A base refrigerante plana de 1 ventilador grande; B base con 6 ventiladores y soporte inclinable,sobreparticion:top_visual
+927585-1251204,927585,1251204,DIFFERENT,alta,A especiero metálico de alambre 3 niveles; B organizador 2 niveles con bandeja corrediza y ganchos,sobreparticion:control_different
+578827-1191332,1191332,578827,DIFFERENT,alta,A Shure Beta 58A; B Shure SM58 con interruptor; otro modelo y otra caja,sobreparticion:control_different
+256979-1184467,256979,1184467,SAME,alta,mismo estuche negro Touch 60 pcs con marcadores doble punta,sobreparticion:cribado_same
+259760-2027360,2027360,259760,SAME,alta,mismo soporte de celular impermeable con brazo plegable y abrazadera de manubrio,sobreparticion:cribado_same
+1986567-2242265,2242265,1986567,DIFFERENT,alta,A afeitadora Kemei KM-T366 con estampado barbería; B Kemei KM-2024 con franja dorada; otro modelo,sobreparticion:control_different
+1344327-1776549,1776549,1344327,DIFFERENT,alta,combos de perfumes distintos: A Legend + Eros + Invictus; B Le Beau + Eros + Le Male Elixir,sobreparticion:control_different
+40267-1985100,40267,1985100,SAME,media,misma rodillera neopreno con rótula abierta y correas arriba abajo y lateral; B dice doble sin aclarar,sobreparticion:cribado_variant
+1158379-2027360,2027360,1158379,SAME,alta,mismo soporte impermeable para moto/bici con brazo plegable y abrazadera,sobreparticion:cribado_same
+1817999-1853772,1853772,1817999,DIFFERENT,media,A Oster BRLY07 base alta de 5 botones; B Oster 800 W 2 programas con base redonda; precio casi 2x,sobreparticion:cribado_unsure
+834920-1021047,834920,1021047,DIFFERENT,media,ambos difusor jarrón madera pero A con base calada de ranuras y B base lisa de 250 ml; otro molde,sobreparticion:cribado_variant
+2114373-2205249,2114373,2205249,DIFFERENT,media,A almohada Memory Team con doble línea lateral y caja DEEP; B línea azul transversal; precio 4.8x,sobreparticion:cribado_same
+840275-1885448,1885448,840275,SAME,alta,misma licuadora Oster motor reversible: mismo panel 1-2-3 + jugos/procesador + pulso y misma base,sobreparticion:cribado_unsure
+2114373-2255434,2114373,2255434,DIFFERENT,media,A almohada Memory Team con doble línea lateral y caja DEEP; B línea azul transversal; precio 4.3x,sobreparticion:cribado_same
+2093524-2214805,2093524,2214805,VARIANT,media,mismo tenis Polo con suela blanca y logo de caballo lateral; A azul navy y B negro,sobreparticion:cribado_unsure
+256979-653654,256979,653654,SAME,alta,mismo estuche Touch 60 pcs de marcadores doble punta; misma foto de producto,sobreparticion:cribado_same
+1285390-1967036,1967036,1285390,VARIANT,baja,misma réplica de AirPods Max con estuche; A rosa y dice 1.1 imantada; B plateado; calidad no verificable,sobreparticion:accept_fuera
+2139665-2216100,2139665,2216100,SAME,alta,mismo Reebok Floatzig negro con franja blanca y suela ondulada calada,sobreparticion:cribado_same
+2162449-2162566,2162566,2162449,VARIANT,baja,mismo corte Brahma probable: banda baja; logo redondo lateral y suela blanca; A beige/azul y B negro/miel,sobreparticion:cribado_variant
+485050-1606007,485050,1606007,SAME,media,mismo masajeador EMS mariposa con pantalla LED y 3 botones; ligeras diferencias de render,sobreparticion:accept_fuera
+7059-40267,40267,7059,SAME,alta,misma rodillera de neopreno con férulas y rótula abierta; B usa la misma foto de A sin la caja,sobreparticion:cribado_same
+408358-1205024,1205024,408358,DIFFERENT,media,A short de tiro medio sin pretina de encaje; B faja de tiro alto con pretina de encaje y pierna larga,sobreparticion:control_different
+263809-485050,485050,263809,SAME,media,mismo masajeador EMS mariposa con pantalla LED y 3 botones; B muestra parche removible,sobreparticion:accept_fuera
+1825003-2027360,2027360,1825003,SAME,alta,mismo soporte impermeable para moto con brazo plegable y abrazadera; misma foto de estudio,sobreparticion:cribado_same
+885922-2152662,885922,2152662,SAME,media,mismo repuesto de filtro cerámico tipo hongo con base gris; foto de A recortada y borrosa,sobreparticion:cribado_same
+2139665-2170389,2139665,2170389,VARIANT,media,mismo Reebok Floatzig con suela ondulada calada y franjas vector; A negro y B gris con suela crema,sobreparticion:cribado_variant
+947535-1337058,947535,1337058,DIFFERENT,alta,A lámpara casita con alcancía; B lámpara conejo con pantalla de flor y lapicero; otro diseño,sobreparticion:accept_fuera
+2129964-2175248,2129964,2175248,VARIANT,media,mismo tenis Brahma con cuello de gamuza miel y suela blanca con caucho; A negro + llavero y B beige + gorra,sobreparticion:cribado_unsure
+2023485-2172994,2172994,2023485,DIFFERENT,alta,A silla gamer Patriot con RGB; masajeador y parlante; B silla gamer básica negro/gris sin RGB,sobreparticion:control_different
+1169156-1370159,1370159,1169156,DIFFERENT,media,A Jenga pintado de colores con 1 dado; B Jenga natural numerado de 48 piezas con varios dados,sobreparticion:cribado_variant
+927585-1933903,927585,1933903,DIFFERENT,alta,A especiero de alambre 3 niveles con botellas inclinadas; B repisa plana 2 niveles con vaso para utensilios,sobreparticion:control_different
+2075113-2240805,2240805,2075113,SAME,media,A sin fotos; títulos coinciden en closet 3 cuerpos + zapatero 6 niveles; B muestra el closet de tela 3 cuerpos,sobreparticion:cribado_same
+1205024-2243189,1205024,2243189,DIFFERENT,alta,A short de pierna media sin pretina de encaje; B panty corto tipo cachetero con pretina y bordes de encaje,sobreparticion:cribado_unsure
+1743837-1899171,1899171,1743837,VARIANT,media,misma plataforma de yute con correa de tobillo y hebilla dorada; banda trenzada crema en A y natural en B,sobreparticion:control_different
+1899171-2275632,1899171,2275632,SAME,media,misma plataforma de yute con banda delantera trenzada clara y correa de tobillo con hebilla dorada,sobreparticion:cribado_same
+52573-582916,582916,52573,DIFFERENT,alta,A toallero de plástico para colgar en puerta de gabinete; B toallero de pared giratorio de 5 brazos,sobreparticion:control_different
+2098343-2214287,2214287,2098343,SAME,alta,mismo perfume Ahli Corvus frasco rosa con atomizador de regalo; B lo muestra en su caja negra,sobreparticion:cribado_variant
+264533-2090502,264533,2090502,DIFFERENT,media,A 1 par sublimado estampado perros marca MCO; B set x3 de medias tejidas con otros diseños,sobreparticion:cribado_variant
+528492-779271,779271,528492,DIFFERENT,alta,Fila de otro modelo: A suela redondeada con burbuja lateral y verde; B suela angular dentada pastel,sobreparticion:cribado_unsure
+2139665-2170397,2139665,2170397,SAME,alta,mismo Reebok Floatzig negro con franja blanca y suela ondulada calada; B misma foto que 2216100,sobreparticion:cribado_same
+1662649-2109845,2109845,1662649,SAME,alta,misma depiladora Yes Finishing Touch blanca y morada con cabezal extra,sobreparticion:cribado_same
+1932389-2037617,2037617,1932389,DIFFERENT,media,mismo perfume Afnan 9am pour femme; B es combo con perfumero de regalo,sobreparticion:cribado_variant
+1853772-2003377,1853772,2003377,DIFFERENT,alta,A Oster motor reversible negra con botones; B Oster Classic cromada de perilla,sobreparticion:control_different
+834920-1018965,834920,1018965,SAME,alta,mismo difusor en forma de jarrón con veta de madera y botón frontal,sobreparticion:cribado_same
+161064-672773,672773,161064,DIFFERENT,alta,A pulidor portátil recargable con pantalla; B torno de mesa Nail Drill con pedal,sobreparticion:accept_fuera
+311822-2266967,311822,2266967,SAME,alta,misma base refrigerante negra de un ventilador grande con luz azul,sobreparticion:cribado_same
+1918285-2214289,2214289,1918285,SAME,media,mismo perfume Ahli Corvus frasco rosado; A muestra perfumero y B lo dice en el título,sobreparticion:cribado_variant
+272511-789354,789354,272511,DIFFERENT,media,A combo de 12 lociones surtidas; B una sola loción Amber Oud en tubo,sobreparticion:control_different
+2162463-2162561,2162561,2162463,DIFFERENT,media,tenis Brahma beige de otro diseño: A franja azul marino en suela; B puntera negra y suela café,sobreparticion:cribado_same
+1370159-1718127,1370159,1718127,VARIANT,media,misma torre Wiss Toy 54 piezas; A bloques de colores y B madera natural numerada,sobreparticion:cribado_variant
+1102491-1905893,1102491,1905893,SAME,alta,mismo set de 3 botellas motivacionales metalizadas degradé con asa y marcador,sobreparticion:cribado_same
+1959954-2165486,1959954,2165486,SAME,media,mismo combo armario de tela 3 cuerpos + zapatero de 10 niveles; fotos distintas,sobreparticion:cribado_same
+2040724-2162561,2162561,2040724,DIFFERENT,media,B combo tenis Brahma + gorra + llavero; su beige tiene cuello café y suela caramelo,sobreparticion:cribado_unsure
+834920-1888486,834920,1888486,DIFFERENT,media,difusor jarrón de madera con rejilla distinta: A ranuras verticales; B calados redondos,sobreparticion:accept_fuera
+256979-1669845,256979,1669845,SAME,media,mismos marcadores Touch doble punta de 60 colores; A muestra el estuche,sobreparticion:cribado_same
+834920-1019602,834920,1019602,DIFFERENT,alta,A difusor en forma de jarrón; B difusor gota con cúpula blanca 115-133,sobreparticion:control_different
+789354-2190741,789354,2190741,VARIANT,baja,kits de lociones surtidas en tubo; A x12 y B x6 de 60 ml; frasco parecido no idéntico,sobreparticion:cribado_variant
+2172994-2238594,2172994,2238594,SAME,alta,misma silla gamer Patriot con RGB masajeador y reposapiés; B muestra negra y rosada,sobreparticion:cribado_variant
+2022922-2242265,2242265,2022922,DIFFERENT,alta,A afeitadora Kemei KM-T366 negra; B Kemei KM-T228 dorada con pantalla,sobreparticion:control_different
+1191332-2261181,1191332,2261181,SAME,media,mismo micrófono Shure Beta 58A en su caja; título B dice SM 58,sobreparticion:cribado_unsure
+485050-2187332,485050,2187332,SAME,media,mismo masajeador EMS mariposa con pantalla y tres botones; B muestra control,sobreparticion:accept_fuera
+1967036-2217986,1967036,2217986,SAME,media,misma diadema tipo AirPods Max réplica; A en color durazno y B en cajas de varios colores,sobreparticion:cribado_variant
+331668-1191332,1191332,331668,SAME,media,mismo micrófono Shure Beta 58A; A con caja y accesorios y B foto de catálogo del micrófono,sobreparticion:cribado_same
+2196597-2251746,2251746,2196597,UNSURE,media,A solo muestra la caja RGB-01 talla XL pero el título dice 22x35; B pad RGB largo sin medida,sobreparticion:cribado_unsure
+485050-1972664,485050,1972664,VARIANT,media,mismo masajeador EMS mariposa con pantalla; B es pack x2,sobreparticion:accept_fuera
+2021563-2235431,2021563,2235431,DIFFERENT,baja,carcasa distinta: A Ninfa CamToyz lisa con anillo; B carcasa con panel punteado y tapa estriada,sobreparticion:cribado_unsure
+264533-2225225,264533,2225225,DIFFERENT,baja,medias de compresión de otra línea: A estampado perros a 42 mil; B corazones con talón naranja a 8 mil,sobreparticion:cribado_variant
+2139665-2282399,2139665,2282399,SAME,alta,mismo tenis Reebok negro con swoosh blanco y suela blanca ondulada con calados,sobreparticion:cribado_same
+2073188-2083563,2073188,2083563,DIFFERENT,alta,juegos de ollas distintos: A asas negras y pomos negros; B asas metálicas y pomos rojos,sobreparticion:control_different
+1724993-2021563,2021563,1724993,UNSURE,media,título B dice Ninfa CamToyz como A pero su carcasa con panel punteado no coincide con la de la caja A,sobreparticion:cribado_unsure
+1971114-2109845,2109845,1971114,SAME,alta,misma foto de la depiladora Yes Finishing Touch con cabezal extra,sobreparticion:accept_fuera
+1370159-2057234,1370159,2057234,VARIANT,baja,misma torre Wiss Toy; A bloques de colores y B natural numerada con 4 dados; B a 7200 sugiere otro tamaño,sobreparticion:cribado_variant
+2114373-2202609,2114373,2202609,UNSURE,media,almohadas memory foam parecidas con línea y etiqueta; A beige con caja DEEP a 145 mil y B blanca a 37 mil,sobreparticion:cribado_same
+274933-885922,885922,274933,SAME,media,mismo domo de cerámica de repuesto para purificador; foto A recortada y deformada,sobreparticion:cribado_same
+2027360-2075584,2027360,2075584,SAME,alta,misma foto del soporte impermeable de celular con brazo plegable para moto y bici,sobreparticion:accept_fuera
+264533-1604450,264533,1604450,DIFFERENT,baja,medias de compresión de otra línea: A sublimada con perros; B tejidas con puño y talón de color,sobreparticion:cribado_variant
+905330-1104816,1104816,905330,DIFFERENT,media,A combo soporte HL-69 + cargador de cigarrera USB; B solo el soporte impermeable,sobreparticion:control_different
+692460-928400,692460,928400,SAME,media,mismo gimnasio tapete con piano rosado de 4 teclas y arco arcoíris con colgantes,sobreparticion:cribado_same
+1752713-1967036,1967036,1752713,VARIANT,media,misma diadema tipo AirPods Max imantada réplica; A color durazno y B gris espacial,sobreparticion:accept_fuera
+1881023-2109845,2109845,1881023,SAME,alta,misma foto de la depiladora Yes Finishing Touch con cabezal extra,sobreparticion:accept_fuera
+2190137-2190149,2190137,2190149,SAME,alta,misma foto del combo zapatero plegable de 4 niveles + kit limpiador de zapatos,sobreparticion:cribado_same
+1143737-1475790,1475790,1143737,SAME,alta,mismo set de 12 brochas doradas Naked3 en lata,sobreparticion:cribado_same
+646122-2027360,2027360,646122,SAME,alta,mismo soporte impermeable de celular con brazo plegable para moto y bici,sobreparticion:accept_fuera
+311822-2146865,311822,2146865,DIFFERENT,alta,A base plana de un ventilador; B base BR-404 con inclinación regulable y 2 USB,sobreparticion:cribado_unsure
+276927-834920,834920,276927,SAME,alta,mismo difusor en forma de jarrón con veta de madera y ranuras verticales,sobreparticion:cribado_same
+2021563-2183234,2021563,2183234,DIFFERENT,baja,A Ninfa CamToyz en caja con carcasa lisa y anillo; B boca genérica con carcasa brillante y panel punteado,sobreparticion:cribado_unsure
+1718294-1984428,1718294,1984428,VARIANT,baja,falda rotonda deportiva de niña; A azul jaspeado y B negra con pretina ancha; confección no verificable,sobreparticion:cribado_variant
+1882460-2178152,2178152,1882460,SAME,alta,mismo organizador de cubiertos modular gris extensible en cajón,sobreparticion:accept_fuera
+2178152-2227540,2178152,2227540,SAME,alta,misma foto del organizador de cubiertos modular gris,sobreparticion:accept_fuera
+2115438-2242265,2242265,2115438,DIFFERENT,alta,A afeitadora Kemei KM-T366 negra; B Kemei KM-1536 dorada,sobreparticion:control_different
+663943-1104816,1104816,663943,DIFFERENT,alta,A es combo holder de celular + cigarrera USB; B solo la cigarrera USB; combo vs componente,sobreparticion:control_different
+1905050-1967036,1967036,1905050,VARIANT,media,misma réplica AirPods Max imantada 1.1; foto A color durazno y B lila; cambia el color,sobreparticion:cribado_same
+2081990-2109845,2109845,2081990,SAME,alta,misma foto de la depiladora Yes Finishing Touch blanca y morada con cabezal extra,sobreparticion:accept_fuera
+1917841-2214287,2214287,1917841,SAME,media,mismo perfume Ahli Corvus rosado; A muestra perfumero y B lo nombra en el título; mismo precio,sobreparticion:cribado_variant
+2093524-2162679,2093524,2162679,DIFFERENT,media,tenis Polo distintos; A azul nobuk con POLO en suela; B negro liso con talón gris y rayas en suela,sobreparticion:cribado_unsure
+1967036-2106375,1967036,2106375,VARIANT,media,misma diadema tipo AirPods Max imantada; A foto réplica durazno y B render plateado; cambia color,sobreparticion:accept_fuera
+1744187-2242265,2242265,1744187,DIFFERENT,alta,afeitadoras Kemei de modelos distintos; A KM-T366 barbershop; B KM-2024 con franja dorada,sobreparticion:accept_fuera
+1672479-2235569,1672479,2235569,DIFFERENT,alta,A paños de microfibra de cocina x10; B esponjas PVA cilíndricas absorbentes; otro objeto,sobreparticion:control_different
+264533-1643982,264533,1643982,VARIANT,baja,medias de compresión a la rodilla estampadas; A diseño perros y B varios diseños; precio 42k vs 18k,sobreparticion:cribado_variant
+2040724-2129964,2129964,2040724,DIFFERENT,media,mismo tenis Brahma B1 con llavero; B es combo que añade gorra de obsequio; combo vs componente,sobreparticion:cribado_variant
+885939-1814986,1814986,885939,SAME,media,mismo ventilador torre USB con rejilla de 3 tramos y 3 botones; B muestra negro y blanco; precio 3x,sobreparticion:cribado_same
+1709904-2242265,2242265,1709904,DIFFERENT,alta,afeitadoras Kemei de modelos distintos; A KM-T366 barbershop; B KM-2024 con franja dorada,sobreparticion:accept_fuera
+1104816-1748315,1104816,1748315,DIFFERENT,alta,A es combo holder de celular + cigarrera USB; B solo cargador USB con cigarrera; combo vs componente,sobreparticion:control_different
+733125-1205024,1205024,733125,DIFFERENT,media,A panty levantacola tiro bajo con encaje; B short moldeador de tiro alto hasta la cintura,sobreparticion:control_different
+89364-2178152,2178152,89364,DIFFERENT,alta,A organizador modular de cajones con varias bandejas; B bandeja compacta de doble nivel,sobreparticion:control_different
+2073188-2096127,2073188,2096127,DIFFERENT,alta,sets de ollas de aluminio distintos; A marca de etiqueta roja sin sartenes; B Alfuse con 2 sartenes,sobreparticion:control_different
+2114373-2202608,2114373,2202608,DIFFERENT,media,A almohada de látex beige en caja con franja impresa; B almohada blanca con ribete azul; precio 4x,sobreparticion:cribado_same
+256979-863029,256979,863029,SAME,alta,mismo estuche Touch de 60 marcadores doble punta; misma foto de bolso negro,sobreparticion:cribado_same
+1777034-2093524,2093524,1777034,DIFFERENT,media,tenis Polo distintos; A nobuk liso con POLO en suela; B con paneles de gamuza y talón de color,sobreparticion:cribado_variant
+1869799-2214287,2214287,1869799,SAME,media,mismo perfume Ahli Corvus 60 ml rosado; A muestra perfumero sin nombrarlo; B 1.1 sin pista de original,sobreparticion:cribado_same
+1761464-1967036,1967036,1761464,VARIANT,baja,misma diadema tipo AirPods Max; A imantada 1.1 color durazno; B plateada sin decir imantada; 75k vs 51k,sobreparticion:cribado_same
+1853772-1935152,1853772,1935152,DIFFERENT,media,licuadoras Oster reversibles de referencias distintas BRLY07-Z00 vs BLSTPYG1309B; foto B muy pequeña,sobreparticion:cribado_unsure
+1627593-2066829,2066829,1627593,DIFFERENT,alta,morrales de concha rígida distintos; A ovalado con relieves en V; B facetado geométrico para moto,sobreparticion:control_different
+1958264-2139665,2139665,1958264,VARIANT,media,mismo tenis Reebok Floazing con suela ondulada calada; A negro y B blanco con verde y azul,sobreparticion:cribado_variant
+256979-1651000,256979,1651000,SAME,media,mismo estuche Touch de 60 marcadores doble punta; foto B con otro ángulo del bolso,sobreparticion:cribado_same
+311822-1709257,311822,1709257,SAME,alta,misma base refrigerante negra de un ventilador con luz azul; mismo render,sobreparticion:cribado_same
+1672479-2171386,1672479,2171386,DIFFERENT,media,A paños de coral con relieve cuadriculado x10; B paños microfibra escama de pescado; otra tela,sobreparticion:cribado_variant
+1694517-1914543,1694517,1914543,DIFFERENT,media,A vinilo mate gris ref VA-18095 con respaldo metalizado; B vinilo mármol brillante en blanco negro y café,sobreparticion:accept_fuera
+927585-1717877,927585,1717877,DIFFERENT,alta,A especiero de 3 niveles con repisas inclinadas para frascos; B especiero de 2 niveles con bandejas planas,sobreparticion:control_different
+1882464-2178152,2178152,1882464,SAME,alta,mismo organizador modular de cubiertos gris con bandejas encajables; misma escena de cajón,sobreparticion:accept_fuera
+1676933-1897502,1897502,1676933,DIFFERENT,media,cadenas doradas parecidas pero A es oro laminado 18k a 108k y B acero a 16k; otro material,sobreparticion:control_different
+2117140-2197776,2117140,2197776,DIFFERENT,media,A cadena barbada delgada de eslabón apretado; B cadena entrelazada gruesa brillante; otro eslabón,sobreparticion:control_different
+662282-1102491,1102491,662282,SAME,alta,mismo set de 3 termos motivacionales metalizados degradé con asa y pitillo,sobreparticion:cribado_same
+422025-2017397,2017397,422025,DIFFERENT,media,antifaces de encaje negro con otro calado; A Lerot con volutas finas; B con puntas grandes arriba,sobreparticion:cribado_unsure
+1899171-1923317,1899171,1923317,DIFFERENT,alta,A plataforma de yute alta con moño en la capellada; B plataforma más baja con tira trenzada blanca,sobreparticion:cribado_unsure
+40267-565967,40267,565967,SAME,media,misma rodillera de neopreno envolvente con orificio rotuliano y dos correas; A galería mixta,sobreparticion:accept_fuera
+1959954-2073164,1959954,2073164,SAME,baja,mismo combo armario de tela 3 cuerpos + zapatero; B no muestra el zapatero ni dice niveles,sobreparticion:cribado_same
+1735218-2037617,2037617,1735218,SAME,alta,misma foto del perfume Afnan 9am pour femme con caja coral,sobreparticion:cribado_same
+414998-582916,582916,414998,DIFFERENT,alta,A toallero en U para puerta de gabinete; B colgador de tazas bajo repisa con 6 ganchos,sobreparticion:control_different
+1959954-2154684,1959954,2154684,SAME,media,mismo combo armario de tela 3 cuerpos + zapatero de 10 niveles; cambia el color de la foto,sobreparticion:cribado_same
+1967036-2186097,1967036,2186097,SAME,media,misma diadema tipo AirPods Max color durazno; B con título genérico over-ear premium; 127k vs 75k,sobreparticion:cribado_variant
+486328-1370180,486328,1370180,DIFFERENT,alta,A reloj redondo de enhebrar con figuras y cordón; B reloj cuadrado de encaje con fichas redondas,sobreparticion:control_different
+256979-1880303,256979,1880303,VARIANT,media,misma foto del estuche Touch 60pcs; título B dice 80 piezas; otra cantidad del mismo marcador,sobreparticion:cribado_variant
+1942783-2109845,2109845,1942783,SAME,alta,misma foto de la depiladora Yes Finishing Touch blanca y morada con cabezal extra,sobreparticion:accept_fuera
+1170011-1370159,1370159,1170011,DIFFERENT,media,misma foto Wiss Toy de colores pero A dice 54 piezas y B pequeño de 48; otro tamaño del juego,sobreparticion:accept_fuera
+1833108-2214287,2214287,1833108,SAME,media,mismo perfume Ahli Corvus frasco rosado tapa plateada; A muestra perfumero sin nombrarlo en título,sobreparticion:cribado_same
+311822-1878779,311822,1878779,DIFFERENT,alta,A base refrigerante plana de un ventilador; B base inclinable de dos ventiladores 638a,sobreparticion:control_different
+2033040-2037617,2037617,2033040,DIFFERENT,media,mismo perfume Afnan 9am rosado; B añade perfumero en título y foto; combo vs componente,sobreparticion:cribado_variant
+692460-1848754,692460,1848754,DIFFERENT,media,gimnasios bebé con piano distintos; A espejo naranja y tapete redondo; B espejo rana y tapete largo 80 cm,sobreparticion:cribado_unsure
+2108551-2251746,2251746,2108551,DIFFERENT,media,mouse pads RGB de otro tamaño; A RGB-01 de 22x35 cm; B RGB-03 extendido de 80x30 cm,sobreparticion:cribado_variant
+675759-1967036,1967036,675759,VARIANT,media,misma diadema tipo AirPods Max 1.1; A color durazno y B plateada; cambia el color,sobreparticion:cribado_same
+1370161-1907448,1370161,1907448,VARIANT,media,mismo Jenga Wiss Toy de 54 piezas; A bloques de colores y B madera natural numerada,sobreparticion:cribado_variant
+2118578-2238486,2238486,2118578,DIFFERENT,alta,A bicicleta de pedal con rueditas rin 12; B bicicleta de equilibrio sin pedales,sobreparticion:accept_fuera
+2081583-2228541,2228541,2081583,SAME,media,misma caja Card Early Education Device; A solo muestra la caja y B el lector con tarjetas,sobreparticion:cribado_same
+2031514-2032466,2031514,2032466,SAME,alta,mismo frasco Fly New Shilajit Ultra 60 cápsulas,sobreparticion:cribado_same
+1857349-1936984,1936984,1857349,SAME,alta,mismo soporte metálico de tablet con base giratoria y doble eje; mismo render,sobreparticion:cribado_same
+986914-1252985,1252985,986914,SAME,media,misma caja EELHOE V-shaped face stickers 40 pcs; A añade fotos de otro kit (Secret Lift),sobreparticion:cribado_same
+1870784-1925240,1925240,1870784,VARIANT,alta,mismo Nike Zoom Vomero Roam; A blanco y B negro,sobreparticion:accept_fuera
+730872-914139,914139,730872,SAME,alta,misma báscula bluetooth negra 180 kg; mismo render con app,sobreparticion:accept_fuera
+107457-1841742,1841742,107457,DIFFERENT,alta,A aretes de aro con rectángulos esmalte rojo; B ear cuff de cadenas con cristal,sobreparticion:control_different
+1917947-1993133,1917947,1993133,SAME,alta,mismo estuche Armaf Odyssey Mandarin Sky con perfume crema y splash,sobreparticion:cribado_same
+2175367-2249800,2249800,2175367,SAME,media,misma cinta negra antideslizante con franja fotoluminiscente central; precio similar,sobreparticion:accept_fuera
+834920-2163744,834920,2163744,DIFFERENT,alta,A difusor en forma de jarrón; B difusor esférico calado; otro molde,sobreparticion:control_different
+2031514-2248314,2031514,2248314,SAME,alta,mismo frasco Fly New Shilajit Ultra 60 cápsulas; B con banner del distribuidor,sobreparticion:accept_fuera
+107128-2120871,2120871,107128,SAME,alta,misma mini máquina de coser blanca y lila SM-202A con pedal,sobreparticion:accept_fuera
+1252985-2151564,1252985,2151564,SAME,media,misma caja EELHOE V-shaped face stickers 40 pcs; A mezcla fotos de otro kit,sobreparticion:cribado_same
+98316-1104816,1104816,98316,DIFFERENT,alta,A holder rígido de manubrio más cargador cigarrera; B bolso impermeable con cremallera al espejo,sobreparticion:control_different
+2181043-2224187,2181043,2224187,VARIANT,media,mismo tenis AX retro con logo lateral y suela dentada; A gris y azul y B negro,sobreparticion:cribado_variant
+914139-1619012,914139,1619012,SAME,alta,misma báscula bluetooth negra 180 kg; mismo render con app,sobreparticion:accept_fuera
+2099606-2250918,2099606,2250918,SAME,alta,mismos puños UFO bicolor con collar; surtido de colores en ambos,sobreparticion:cribado_same
+1205024-1671535,1205024,1671535,DIFFERENT,media,A short levantacola tiro medio sin broches; B faja short tiro alto con broches frontales,sobreparticion:control_different
+217826-549565,217826,549565,DIFFERENT,media,ambos reflector solar 100W pero otra carcasa y otro control; A IP66 y B IP67,sobreparticion:accept_fuera
+2084506-2249800,2249800,2084506,SAME,media,misma cinta negra antideslizante con franja fotoluminiscente central; B 5 m,sobreparticion:accept_fuera
+1918987-2226873,2226873,1918987,DIFFERENT,alta,A stop inteligente Meroca USB con sensor de frenado; B luz trasera XY-103 de 5 LED a pilas,sobreparticion:accept_fuera
+180582-2120871,2120871,180582,SAME,alta,misma mini máquina de coser blanca y lila con pedal y adaptador; misma caja,sobreparticion:accept_fuera
+2121405-2126053,2126053,2121405,SAME,alta,mismo Lattafa Whipped Pleasure Give Me Gourmand 75 ml; frasco cupcake y caja a rayas,sobreparticion:cribado_same
+1892545-2149212,2149212,1892545,DIFFERENT,media,A 5 cuchillos más pelador; B trae hacha cocinera y tijera; otra composición del set de 6,sobreparticion:cribado_same
+2149212-2152205,2149212,2152205,DIFFERENT,media,A 5 cuchillos más pelador; B caja EVDRTVERH con hacha cocinera y tijera; otra composición,sobreparticion:accept_fuera
+272986-789354,789354,272986,DIFFERENT,media,A combo de 12 lociones en tubo surtidas; B una sola loción tipo Tom Ford; combo vs unidad,sobreparticion:control_different
+2051513-2149212,2149212,2051513,DIFFERENT,media,A 5 cuchillos más pelador; B 4 cuchillos con hacha más tijera y pelador (descripción),sobreparticion:accept_fuera
+914139-2130481,914139,2130481,SAME,alta,misma báscula bluetooth negra 180 kg con panel de instrucciones,sobreparticion:accept_fuera
+1252985-2040231,1252985,2040231,DIFFERENT,media,A stickers EELHOE en V con cordón elástico; B parches adhesivos planos de lifting x60,sobreparticion:cribado_unsure
+1864670-2096547,2096547,1864670,SAME,alta,mismo Rasasi Hawas for Him; frasco con tapa texturizada y caja de piel de serpiente,sobreparticion:cribado_same
+1847154-1962176,1962176,1847154,DIFFERENT,alta,A sets floral lila y negro granito con pelador; B set mango mármol en soporte giratorio acrílico,sobreparticion:accept_fuera
+1853772-1929202,1853772,1929202,DIFFERENT,alta,A Oster de motor reversible con botones y vaso de vidrio; B Oster de perilla con vaso plástico,sobreparticion:control_different
+1061979-2226873,2226873,1061979,DIFFERENT,alta,A stop trasero Meroca con sensor de frenado; B farola delantera T6 con luces laterales,sobreparticion:accept_fuera
+1221921-1893744,1893744,1221921,SAME,alta,misma ventosa eléctrica de domo rojo y negro con pantalla digital y copa transparente,sobreparticion:accept_fuera
+2141007-2174941,2141007,2174941,SAME,alta,mismo intercomunicador BT-12 con micrófono de brazo y dos parlantes,sobreparticion:cribado_same
+1671152-2181043,2181043,1671152,DIFFERENT,media,A retro runner con gran logo AX lateral en malla; B otro modelo de gamuza con texto Armani pequeño,sobreparticion:cribado_unsure
+408920-1893744,1893744,408920,SAME,media,misma ventosa eléctrica de domo y copa transparente; el display LED de B también aparece en foto A,sobreparticion:cribado_same
+2031514-2250410,2031514,2250410,SAME,alta,mismo banner Fly New Shilajit Ultra 60 cápsulas,sobreparticion:accept_fuera
+2100415-2235106,2235106,2100415,SAME,alta,mismo tendedero de pared de brazo plegable negro; mismo render,sobreparticion:accept_fuera
+2235106-2246365,2235106,2246365,SAME,alta,mismo tendedero de pared de brazo plegable negro; mismo render,sobreparticion:accept_fuera
+2126053-2164415,2126053,2164415,SAME,alta,mismo Lattafa Whipped Pleasure Give Me Gourmand; frasco cupcake y caja a rayas,sobreparticion:cribado_same
+2116494-2120871,2120871,2116494,SAME,media,misma mini máquina de coser blanca y lila de dos velocidades; modelo del título distinto (202A vs 2002),sobreparticion:accept_fuera
+2096547-2192801,2096547,2192801,SAME,alta,mismo Rasasi Hawas for Him 100 ml; frasco y caja iguales,sobreparticion:accept_fuera
+1256004-1834132,1256004,1834132,DIFFERENT,alta,A dúo Sauvage más Invictus; B trío que añade One Million; otro combo,sobreparticion:control_different
+2174348-2181043,2181043,2174348,SAME,alta,mismo tenis AX retro gris con azul oscuro y logo AX lateral,sobreparticion:cribado_same
+1027034-1986646,1986646,1027034,DIFFERENT,media,A solo morral Sprayground tiburón; B combo morral más canguro; combo vs componente,sobreparticion:cribado_variant
+1218762-2141007,2141007,1218762,SAME,alta,mismo intercomunicador BT-12 Wireless Earphone con micrófono de brazo,sobreparticion:accept_fuera
+1979752-2031514,2031514,1979752,SAME,alta,mismo frasco Fly New Shilajit Ultra 60 cápsulas; B en liquidación,sobreparticion:cribado_same
+1936984-1984261,1936984,1984261,VARIANT,alta,mismo soporte de tablet giratorio de doble eje; A plateado y B gris oscuro,sobreparticion:cribado_variant
+40267-1862587,40267,1862587,DIFFERENT,alta,A rodillera de neopreno con rótula abierta y velcro; B rodillera tejida de compresión con correa verde,sobreparticion:control_different
+1469982-2096547,2096547,1469982,SAME,alta,mismo Rasasi Hawas for Him; frasco con tapa texturizada y caja de piel de serpiente,sobreparticion:cribado_same
+486328-1912575,486328,1912575,DIFFERENT,alta,A reloj redondo de madera para enhebrar cuentas; B tablero cuadrado de encastre con figuras,sobreparticion:control_different
+1893744-2198900,1893744,2198900,SAME,alta,misma ventosa eléctrica roja y negra con pantalla digital; B usa el mismo render que otros listados,sobreparticion:cribado_same
+1936984-2252530,1936984,2252530,SAME,alta,mismo soporte de tablet giratorio modelo 258; B muestra plateado y gris,sobreparticion:cribado_same
+1893744-2198938,1893744,2198938,SAME,alta,misma ventosa eléctrica inteligente roja y negra con pantalla; B foto de caja real,sobreparticion:cribado_same
+1987264-2141007,2141007,1987264,SAME,alta,mismo intercomunicador BT-12 Wireless Earphone; B con caja y accesorios,sobreparticion:accept_fuera
+2149212-2209838,2149212,2209838,DIFFERENT,media,A 5 cuchillos más pelador; B hacha cocinera y 3 cuchillos más pelador y tijera,sobreparticion:cribado_same
+2055625-2115052,2115052,2055625,DIFFERENT,alta,A combo URO probiótico más desodorante íntimo más jabón; B solo el probiótico URO,sobreparticion:control_different
+99787-1240492,99787,1240492,VARIANT,media,mismo gorro plateado con manguera para secador; B pack x2 unidades,sobreparticion:cribado_variant
+1065845-2115052,2115052,1065845,DIFFERENT,alta,A combo URO probiótico más desodorante más jabón; B solo cápsulas URO 60,sobreparticion:control_different
+658242-1252985,1252985,658242,UNSURE,media,A mezcla 3 kits de cintas con bandas elásticas; B solo parches adhesivos con flechas; no se ve si B lleva bandas,sobreparticion:cribado_unsure
+1986562-2242265,2242265,1986562,DIFFERENT,alta,Kemei KM-T366 negra con grabado barbero vs Kemei KM-TX10 dorada con pantalla LCD; otro modelo,sobreparticion:control_different
+2117140-2197870,2117140,2197870,DIFFERENT,media,A cadena barbada de eslabón redondo fino; B eslabón plano ancho grabado con cierre grande; otro tejido,sobreparticion:control_different
+914099-1610372,1610372,914099,DIFFERENT,alta,A juego de sábanas de bambú 400 hilos; B solo funda de almohada satinada; set vs componente,sobreparticion:control_different
+979681-1893744,1893744,979681,SAME,alta,misma ventosa eléctrica roja y negra con pantalla digital y copa translúcida; mismo render,sobreparticion:accept_fuera
+1885483-1893744,1893744,1885483,SAME,alta,misma ventosa eléctrica roja con pantalla y copa translúcida; misma forma y botones,sobreparticion:accept_fuera
+2056843-2126053,2126053,2056843,SAME,media,mismo perfume Whipped Pleasure Give Me Gourmand con tapa de cupcake y caja amarilla; B añade atomizador de regalo,sobreparticion:cribado_variant
+914139-921876,914139,921876,SAME,alta,misma báscula bluetooth negra MAX 180 kg con instrucciones impresas; mismo render,sobreparticion:accept_fuera
+2170955-2235106,2235106,2170955,SAME,alta,mismo tendedero de pared de brazo plegable negro con ganchos; mismo render,sobreparticion:accept_fuera
+99787-1110428,99787,1110428,VARIANT,media,mismo gorro capucha con manguera para secador; A plateado/rosado y B negro,sobreparticion:cribado_variant
+2209936-2249800,2249800,2209936,DIFFERENT,media,A cinta negra con franja fotoluminiscente verde; B cinta antideslizante negra lisa Fusion luke sin franja,sobreparticion:cribado_unsure
+914139-2030541,914139,2030541,SAME,media,misma báscula de vidrio negro con curvas blancas y 4 electrodos; cambia solo la serigrafía de instrucciones,sobreparticion:cribado_unsure
+1883209-2228541,2228541,1883209,VARIANT,media,mismo lector de tarjetas parlante con ranura superior y pantalla; A rosado en caja y B azul,sobreparticion:cribado_variant
+2181043-2224033,2181043,2224033,VARIANT,media,mismo tenis AX de suela blanca y logo lateral; A gris con azul y B negro,sobreparticion:cribado_variant
+1035030-2249800,2249800,1035030,SAME,media,misma cinta antideslizante negra con franja central que brilla en la oscuridad,sobreparticion:cribado_same
+1880092-2096547,2096547,1880092,SAME,media,mismo frasco Hawas for Him con tapa metálica labrada; B añade atomizador de regalo,sobreparticion:accept_fuera
+1881992-2249800,2249800,1881992,SAME,alta,misma cinta antideslizante negra con franja fotoluminiscente central; mismo concepto de foto,sobreparticion:accept_fuera
+2031514-2248305,2031514,2248305,SAME,alta,mismo frasco Shilajit Ultra Optimal Potency de 60 cápsulas con etiqueta de montañas,sobreparticion:accept_fuera
+1570051-2120871,2120871,1570051,SAME,alta,misma mini máquina de coser SM-202A blanca y lila con pedal y caja morada,sobreparticion:accept_fuera
+697330-2149212,2149212,697330,DIFFERENT,media,A 5 cuchillos más pelador; B 4 cuchillos con hachuela más tijera y pelador en caja; otra composición,sobreparticion:accept_fuera
+1714649-2141007,2141007,1714649,SAME,alta,mismo intercomunicador BT-12 Wireless Earphone con 3 botones; micrófono y 2 parlantes,sobreparticion:cribado_same
+473811-2178152,2178152,473811,DIFFERENT,alta,A bandejas modulares separadas para cajón; B organizador compacto alargado de ranuras inclinadas,sobreparticion:control_different
+1902962-2120871,2120871,1902962,VARIANT,media,misma mini máquina SM-202A blanca y lila; B se muestra con mesa de extensión incluida,sobreparticion:accept_fuera
+1236144-2228541,2228541,1236144,VARIANT,media,mismo lector de tarjetas Card Early Education Device con la misma caja; A rosado y B azul,sobreparticion:cribado_variant
+2120871-2237868,2120871,2237868,VARIANT,media,misma mini máquina SM-202A blanca y lila; B incluye base o mesa de extensión según título,sobreparticion:cribado_variant
+1719469-2149212,2149212,1719469,UNSURE,media,B foto principal igual a A (5 cuchillos y pelador) pero galería muestra set en caja con tijera y hachuela,sobreparticion:cribado_same
+1885328-1925240,1925240,1885328,VARIANT,alta,mismo Nike Zoom Vomero 5 Roam; A blanco y B verde oliva,sobreparticion:cribado_variant
+1974540-2205722,2205722,1974540,SAME,alta,mismo tarro de creatina GMN 300 g y 100 porciones con tapa metálica,sobreparticion:cribado_same
+1893744-2265055,1893744,2265055,DIFFERENT,media,B ventosa negra con control remoto y 3 copas de repuesto; A roja sin control; otro modelo,sobreparticion:cribado_unsure
+217826-1950244,217826,1950244,DIFFERENT,alta,A reflector negro con panel solar aparte y control; B reflector amarillo portátil con panel integrado y asa,sobreparticion:accept_fuera
+914139-2242047,914139,2242047,SAME,media,misma báscula negra con curvas y panel Instructions idéntico; B pantalla azul y cable USB,sobreparticion:cribado_unsure
+484180-914139,914139,484180,SAME,alta,misma báscula bluetooth negra MAX 180 kg con instrucciones impresas; mismo render,sobreparticion:accept_fuera
+99787-1615395,99787,1615395,SAME,media,mismo gorro plateado con manguera para secador; misma foto de modelo; precio muy distinto sin pista de réplica,sobreparticion:cribado_same
+217826-667857,217826,667857,DIFFERENT,media,A reflector con un solo panel LED y control; B GD-756 con rejilla de 12 módulos LED; otro modelo,sobreparticion:accept_fuera
+2219358-2249800,2249800,2219358,SAME,alta,misma cinta antideslizante negra con franja central fotoluminiscente,sobreparticion:accept_fuera
+288743-2235106,2235106,288743,SAME,alta,mismo tendedero de pared de brazos plegables negro con ganchos; mismo render con otro fondo,sobreparticion:accept_fuera
+722332-1962176,1962176,722332,VARIANT,baja,A principal set floral ondulado con hachuela; tijera y pelador; B mismo set en negro; galería A mezcla set granito,sobreparticion:accept_fuera
+1637137-2031514,2031514,1637137,SAME,alta,mismo frasco Shilajit Ultra Fly New de 60 cápsulas,sobreparticion:cribado_same
+1986646-2277531,1986646,2277531,VARIANT,media,mismo morral Sprayground con boca de tiburón y cremallera roja dentada; cambian colores y cuadros,sobreparticion:cribado_variant
+396535-2226873,2226873,396535,DIFFERENT,alta,A luz de freno Meroca cilíndrica para tubo de sillín; B luz redonda con aro plateado y soporte de silicona,sobreparticion:accept_fuera
+456009-2141007,2141007,456009,SAME,alta,mismo intercomunicador BT-12 Wireless Earphone con micrófono y 2 parlantes; B trae diagrama de botones,sobreparticion:accept_fuera
+2085389-2210520,2085389,2210520,DIFFERENT,alta,A Movisun GaN 100 W negro y gris; B GaN 120 W amarillo con 2 USB y 2 PD; otra marca y modelo,sobreparticion:control_different
+2094141-2099606,2099606,2094141,SAME,media,mismos puños UFO para moto con logo lateral; ambos listados ofrecen varios colores,sobreparticion:cribado_same
+1611255-2141007,2141007,1611255,SAME,alta,mismo intercomunicador BT-12 Wireless Earphone con micrófono y 2 parlantes,sobreparticion:accept_fuera
+1256004-1859532,1256004,1859532,DIFFERENT,alta,A combo de 2 perfumes Sauvage más Invictus; B combo de 3 que añade One Million; otra composición,sobreparticion:control_different
+1408595-2120871,2120871,1408595,SAME,alta,misma mini máquina de coser SM-202A blanca y lila con dos perillas,sobreparticion:accept_fuera
+2238486-2243515,2238486,2243515,DIFFERENT,alta,A bici rosada Hengdi rin 12 con rines de aspas; B bici negra Previus rin 14 de radios; otro modelo y talla,sobreparticion:accept_fuera
+1876907-2228541,2228541,1876907,SAME,media,mismo lector de tarjetas de lados ondulados; B ofrece rosado y azul; A rosado en caja,sobreparticion:cribado_same
+2214110-2238486,2238486,2214110,DIFFERENT,media,A rin 12 rosada con rines de aspas sin canasta; B roja de rines de radios con canasta; otro modelo,sobreparticion:accept_fuera
+1515239-2228541,2228541,1515239,VARIANT,media,mismo lector de tarjetas de lados ondulados; A rosado en caja y B azul con 255 tarjetas,sobreparticion:cribado_variant
+2106962-2120871,2120871,2106962,SAME,media,misma mini máquina blanca y lila de volante grande; perilla lila y dial de tensión; B vista sin caja,sobreparticion:accept_fuera
+2031514-2248299,2031514,2248299,SAME,alta,mismo frasco Shilajit Ultra Fly New de 60 cápsulas; mismo render con logo del distribuidor,sobreparticion:accept_fuera
+1832955-1936984,1936984,1832955,DIFFERENT,alta,A soporte pequeño para tablet con marco octogonal; B base grande para portátil J29; otro tamaño y uso,sobreparticion:control_different
+2099606-2145256,2099606,2145256,SAME,media,mismos puños UFO de goma con logo lateral y tope; ambos en varios colores,sobreparticion:cribado_same
+2044567-2141007,2141007,2044567,SAME,alta,mismo intercomunicador BT-12 Wireless Earphone con micrófono y 2 parlantes; B muestra la caja,sobreparticion:accept_fuera
+2031514-2074324,2031514,2074324,SAME,media,mismo frasco Shilajit Ultra Fly New de 60 cápsulas; título B añade energizante sin otra pieza en foto,sobreparticion:cribado_same
+98316-2027360,2027360,98316,DIFFERENT,alta,A soporte rígido con estuche y brazo abatible para manubrio; B bolso con cremallera para espejo de moto,sobreparticion:control_different
+2031514-2104775,2031514,2104775,DIFFERENT,media,A Shilajit Ultra Fly New frasco verde; B otra marca en frasco negro con otra etiqueta; otra fórmula,sobreparticion:cribado_same
+588756-2149212,2149212,588756,DIFFERENT,media,A 5 cuchillos más pelador; B 4 cuchillos con hachuela más tijera y pelador en caja; otra composición,sobreparticion:accept_fuera
+566627-2116211,2116211,566627,DIFFERENT,media,A Bape Sta de charol con tiburón y suela tipo AF1; B Bape Sk8 Sta gris con suela de copa; otro modelo,sobreparticion:cribado_variant
+651725-1635037,651725,1635037,SAME,alta,misma mochila de silicona con orejas y pines; A muestra varios colores incluido el amarillo de B,sobreparticion:accept_fuera
+2236097-2238486,2238486,2236097,DIFFERENT,alta,A bici rosada simple Hengdi; B otro modelo con canasta; parrilla y ruedas de flor,sobreparticion:accept_fuera
+1940021-2017397,2017397,1940021,DIFFERENT,alta,misma marca Lerot pero A ref 61102 Feticcia y B ref 61101 Cortesana; encaje y forma distintos,sobreparticion:control_different
+2017397-2081545,2017397,2081545,DIFFERENT,media,A antifaz Feticcia estrecho; B otro diseño de encaje con pico central y volutas,sobreparticion:control_different
+581645-1252985,1252985,581645,SAME,alta,misma caja EELHOE V-shaped face stickers 40 pcs; cintas de lifting facial,sobreparticion:accept_fuera
+1732132-2099606,2099606,1732132,SAME,alta,mismos puños UFO bicolor con logo; varios colores en ambos,sobreparticion:cribado_same
+2126053-2270508,2126053,2270508,SAME,alta,mismo Lattafa Whipped Pleasure Give Me Gourmand; B añade perfumero de regalo menor,sobreparticion:cribado_variant
+1862965-2226873,2226873,1862965,DIFFERENT,alta,A luz de freno Meroca cilíndrica para tija; B barra LED DC-918 de 5 leds,sobreparticion:accept_fuera
+1772937-2096547,2096547,1772937,SAME,alta,mismo Rasasi Hawas for Him EDP; mismo frasco y caja,sobreparticion:cribado_same
+1716718-2226873,2226873,1716718,DIFFERENT,alta,A luz de freno Meroca cilíndrica; B luz redonda con aro plateado y soporte de goma,sobreparticion:accept_fuera
+387202-1062672,1062672,387202,SAME,alta,mismo combo Vélez: morral acolchado con cremallera + botín de hebilla; B muestra más colores,sobreparticion:cribado_variant
+1732131-2099606,2099606,1732131,SAME,alta,mismos puños UFO bicolor con logo; misma foto de B que en el par con 1732132,sobreparticion:cribado_same
+1734177-1962176,1962176,1734177,DIFFERENT,media,A set floral estampado mango plástico (y galería granito negro); B set negro de hoja corrugada,sobreparticion:control_different
+593390-1205024,1205024,593390,DIFFERENT,media,ambos short levantacola nude; A con encaje en la pierna y B con borde liso,sobreparticion:control_different
+2039665-2126053,2126053,2039665,SAME,alta,mismo Lattafa Whipped Pleasure Give Me Gourmand; mismo frasco cupcake y caja a rayas,sobreparticion:cribado_same
+2071764-2126053,2126053,2071764,SAME,alta,mismo Lattafa Whipped Pleasure Give Me Gourmand; misma caja y frasco,sobreparticion:cribado_same
+2096547-2099427,2096547,2099427,SAME,media,misma caja Hawas for Him; el frasco de B se ve rosado en foto casera; mismo precio,sobreparticion:cribado_unsure
+1342450-2228541,2228541,1342450,VARIANT,media,misma caja Card Early Education Device con tarjetas; A lector rosado y B azul,sobreparticion:cribado_variant
+1936856-2096547,2096547,1936856,SAME,alta,mismo Rasasi Hawas for Him; mismo frasco y caja,sobreparticion:cribado_same
+2107211-2235106,2235106,2107211,SAME,alta,mismo render del tendedero plegable de pared con tres brazos y ganchos,sobreparticion:accept_fuera
+217826-1237296,217826,1237296,DIFFERENT,media,ambos reflector solar 100W pero A carcasa plana con borde estriado y control blanco; B carcasa con copa y control negro,sobreparticion:accept_fuera
+2120871-2178183,2120871,2178183,SAME,alta,misma mini máquina de coser SM-202A con pedal; misma caja,sobreparticion:accept_fuera
+1936391-2117140,2117140,1936391,DIFFERENT,alta,A barbada fina y apretada tono pálido; B entrelazada doble gruesa de 9 mm,sobreparticion:control_different
+1893744-2252160,1893744,2252160,SAME,alta,misma ventosa eléctrica roja y negra con pantalla; la foto de B aparece en la galería de A,sobreparticion:cribado_same
+2228541-2277379,2228541,2277379,VARIANT,media,mismo molde de lector de tarjetas parlantes; A rosado en caja Card Early y B verde agua en caja bilingüe,sobreparticion:cribado_variant
+566625-2116211,2116211,566625,DIFFERENT,alta,A Bapesta de charol con estrella rayo; B otro modelo SK8 Sta 88 amarillo y café de gamuza,sobreparticion:cribado_variant
+99787-1031870,99787,1031870,SAME,media,mismo gorro plateado para secador; misma foto de modelo; precio A casi 5x sin otra pista,sobreparticion:cribado_same
+914139-2264681,914139,2264681,SAME,alta,misma báscula negra con curvas y panel de instrucciones; solo cambia el idioma impreso,sobreparticion:cribado_same
+1877656-2249800,2249800,1877656,SAME,media,misma cinta antideslizante negra con franja fotoluminiscente central; medidas no confirmadas,sobreparticion:accept_fuera
+888502-1948516,1948516,888502,DIFFERENT,alta,A Adidas Alphaboost sin rayas en la capellada; B Bounce con tres rayas grises; otra horma,sobreparticion:control_different
+1054330-1256004,1256004,1054330,DIFFERENT,alta,A combo de 2 perfumes Sauvage + Invictus; B kit de 3 con Eros; otro combo,sobreparticion:control_different
+721661-2141007,2141007,721661,SAME,alta,mismo intercomunicador BT-12 Wireless Earphone con micrófono de brazo y dos parlantes,sobreparticion:accept_fuera
+163598-217826,217826,163598,DIFFERENT,alta,A reflector solar 100W carcasa plana; B reflectores solares 25W y 60W de otro modelo,sobreparticion:cribado_variant
+99787-1973726,99787,1973726,SAME,media,mismo gorro plateado con manguera para secador y cordón; B foto de producto suelto,sobreparticion:cribado_same
+1936984-2233448,1936984,2233448,VARIANT,alta,mismo soporte metálico de tablet con base giratoria y marco octogonal; A plateado y B negro,sobreparticion:cribado_variant
+1938270-2031514,2031514,1938270,UNSURE,media,mismo título Shilajit Ultra pero B solo tiene foto PRIVADO y precio 2000; no se ve el frasco,sobreparticion:cribado_unsure
+1252985-2116972,1252985,2116972,SAME,alta,misma caja V-shapedthin face stickers 40 tiras; B con marco promocional Dropi Cup,sobreparticion:cribado_same
+1672479-1999974,1672479,1999974,DIFFERENT,alta,A paños de microfibra de colores x10; B paños de fibra metálica x5,sobreparticion:control_different
+599940-2120871,2120871,599940,SAME,alta,misma mini máquina de coser SM-202A con pedal y adaptador,sobreparticion:accept_fuera
+1880946-2226873,2226873,1880946,DIFFERENT,alta,A luz de freno Meroca cilíndrica; B luz triangular transparente con botón naranja,sobreparticion:accept_fuera
+2228541-2271481,2228541,2271481,SAME,media,mismo lector rosado de tarjetas parlantes con relieves laterales; ambos bilingües; A solo muestra la caja,sobreparticion:cribado_same
+2085389-2210527,2085389,2210527,DIFFERENT,alta,A cargador GaN 100W gris de 4 puertos; B cargador GaN 120W amarillo de otro diseño,sobreparticion:control_different
+914139-2226569,914139,2226569,DIFFERENT,media,A báscula negra con curvas y panel de instrucciones; B báscula con 4 electrodos y logo central sin curvas,sobreparticion:cribado_unsure
+2219431-2249800,2249800,2219431,SAME,media,misma cinta antideslizante negra con franja fotoluminiscente central; medidas no confirmadas,sobreparticion:accept_fuera
+1202617-2096547,2096547,1202617,SAME,media,mismo Rasasi Hawas for Him; B añade perfumero y probador de regalo menor,sobreparticion:cribado_same
+1904462-2099606,2099606,1904462,SAME,alta,mismos puños UFO bicolor con logo; misma foto de B que en otros pares,sobreparticion:cribado_same
+2149212-2279758,2149212,2279758,DIFFERENT,media,misma línea negra corrugada Everrich pero A 5 cuchillos + pelador y B 4 cuchillos con hacha + tijera + pelador,sobreparticion:cribado_same
+217826-1842173,217826,1842173,DIFFERENT,media,A reflector 100W carcasa plana y borde estriado; B 100W con reflector de copa y panel pequeño,sobreparticion:accept_fuera
+194641-914139,914139,194641,SAME,alta,misma foto de la báscula negra con curvas y panel de instrucciones y la app,sobreparticion:accept_fuera
+96976-2228541,2228541,96976,VARIANT,media,mismo lector rosado de tarjetas parlantes; B en caja Children's Preschool Cards; idioma de tarjetas puede variar,sobreparticion:cribado_same
+1962176-2051513,1962176,2051513,DIFFERENT,media,A set floral estampado mango plástico (y galería granito negro); B set negro corrugado 4 cuchillos + tijera + pelador,sobreparticion:cribado_variant
+2126053-2187382,2126053,2187382,SAME,media,mismo Lattafa Whipped Pleasure; misma caja y frasco cupcake; B titula 100 ml pero la foto es igual,sobreparticion:cribado_same
+1949385-2149212,2149212,1949385,DIFFERENT,alta,A set negro corrugado de 5 cuchillos + pelador; B set con mango de madera y hoja rombos con tijera,sobreparticion:accept_fuera
+1893744-2138073,1893744,2138073,SAME,alta,misma ventosa eléctrica roja y negra con pantalla LED; misma forma de copa,sobreparticion:cribado_same
+2141007-2207088,2141007,2207088,SAME,alta,mismo intercomunicador BT-12 Wireless Earphone con micrófono de brazo,sobreparticion:cribado_unsure
+582916-1929218,582916,1929218,DIFFERENT,alta,A toallero que se cuelga de la puerta del mueble; B soporte adhesivo de pared para rollo de papel,sobreparticion:control_different
+1252985-2226599,1252985,2226599,SAME,alta,misma caja V-shapedthin face stickers 40 tiras con bandas elásticas,sobreparticion:cribado_same
+1191332-2220763,1191332,2220763,DIFFERENT,alta,A Shure Beta 58A con estuche y cable; B Shure SM58; otro modelo de micrófono,sobreparticion:control_different
+1914291-2141007,2141007,1914291,SAME,alta,mismo intercomunicador BT-12 Wireless Earphone; misma carcasa y botones,sobreparticion:cribado_same
+99787-1685952,99787,1685952,VARIANT,media,mismo gorro con manguera para secador y cordón; A plateado o rosado y B negro,sobreparticion:cribado_variant

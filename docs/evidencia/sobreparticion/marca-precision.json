@@ -1,0 +1,561 @@
+{
+ "df_ceelike": 10,
+ "df_nanohydroxyapatite": 2,
+ "A_etiquetas_claude": {
+  "n": 2658,
+  "positivos": 407,
+  "recobrado_positivos_por_K": {
+   "5": 13,
+   "10": 32,
+   "20": 43,
+   "50": 71
+  },
+  "tabla": {
+   "df<=3|vis>=None": {
+    "P": 9,
+    "N": 2,
+    "U": 0,
+    "precision": 0.818,
+    "ej_N": [
+     "1480454-1674353:madeira,bano",
+     "2074309-2126398:oxylaky,pets"
+    ]
+   },
+   "df<=3|vis>=0.6": {
+    "P": 6,
+    "N": 2,
+    "U": 0,
+    "precision": 0.75,
+    "ej_N": [
+     "1480454-1674353:madeira,bano",
+     "2074309-2126398:oxylaky,pets"
+    ]
+   },
+   "df<=3|vis>=0.7": {
+    "P": 6,
+    "N": 2,
+    "U": 0,
+    "precision": 0.75,
+    "ej_N": [
+     "1480454-1674353:madeira,bano",
+     "2074309-2126398:oxylaky,pets"
+    ]
+   },
+   "df<=3|vis>=0.8": {
+    "P": 6,
+    "N": 2,
+    "U": 0,
+    "precision": 0.75,
+    "ej_N": [
+     "1480454-1674353:madeira,bano",
+     "2074309-2126398:oxylaky,pets"
+    ]
+   },
+   "df<=5|vis>=None": {
+    "P": 13,
+    "N": 2,
+    "U": 0,
+    "precision": 0.867,
+    "ej_N": [
+     "1480454-1674353:madeira,bano",
+     "2074309-2126398:oxylaky,pets"
+    ]
+   },
+   "df<=5|vis>=0.6": {
+    "P": 10,
+    "N": 2,
+    "U": 0,
+    "precision": 0.833,
+    "ej_N": [
+     "1480454-1674353:madeira,bano",
+     "2074309-2126398:oxylaky,pets"
+    ]
+   },
+   "df<=5|vis>=0.7": {
+    "P": 10,
+    "N": 2,
+    "U": 0,
+    "precision": 0.833,
+    "ej_N": [
+     "1480454-1674353:madeira,bano",
+     "2074309-2126398:oxylaky,pets"
+    ]
+   },
+   "df<=5|vis>=0.8": {
+    "P": 8,
+    "N": 2,
+    "U": 0,
+    "precision": 0.8,
+    "ej_N": [
+     "1480454-1674353:madeira,bano",
+     "2074309-2126398:oxylaky,pets"
+    ]
+   },
+   "df<=10|vis>=None": {
+    "P": 32,
+    "N": 8,
+    "U": 0,
+    "precision": 0.8,
+    "ej_N": [
+     "109525-1617189:lipoblue",
+     "304889-563029:truck",
+     "1480454-1674353:madeira,bano",
+     "1525271-1899012:chumis,calor",
+     "1822822-1865679:reposabrazos,ajustable",
+     "1822823-1865679:reposabrazos,ajustable"
+    ]
+   },
+   "df<=10|vis>=0.6": {
+    "P": 24,
+    "N": 7,
+    "U": 0,
+    "precision": 0.774,
+    "ej_N": [
+     "109525-1617189:lipoblue",
+     "1480454-1674353:madeira,bano",
+     "1525271-1899012:chumis,calor",
+     "1822822-1865679:reposabrazos,ajustable",
+     "1822823-1865679:reposabrazos,ajustable",
+     "1857302-2116227:palermo,puma"
+    ]
+   },
+   "df<=10|vis>=0.7": {
+    "P": 23,
+    "N": 6,
+    "U": 0,
+    "precision": 0.793,
+    "ej_N": [
+     "1480454-1674353:madeira,bano",
+     "1525271-1899012:chumis,calor",
+     "1822822-1865679:reposabrazos,ajustable",
+     "1822823-1865679:reposabrazos,ajustable",
+     "1857302-2116227:palermo,puma",
+     "2074309-2126398:oxylaky,pets"
+    ]
+   },
+   "df<=10|vis>=0.8": {
+    "P": 18,
+    "N": 3,
+    "U": 0,
+    "precision": 0.857,
+    "ej_N": [
+     "1480454-1674353:madeira,bano",
+     "1525271-1899012:chumis,calor",
+     "2074309-2126398:oxylaky,pets"
+    ]
+   },
+   "df<=20|vis>=None": {
+    "P": 43,
+    "N": 28,
+    "U": 0,
+    "precision": 0.606,
+    "ej_N": [
+     "84186-1970256:mariana",
+     "109525-1617189:lipoblue",
+     "304794-1985275:huecos,perforadora",
+     "304794-1985327:huecos,perforadora",
+     "304804-1985275:huecos,perforadora",
+     "304889-563029:truck"
+    ]
+   },
+   "df<=20|vis>=0.6": {
+    "P": 35,
+    "N": 20,
+    "U": 0,
+    "precision": 0.636,
+    "ej_N": [
+     "109525-1617189:lipoblue",
+     "304794-1985275:huecos,perforadora",
+     "304804-1985275:huecos,perforadora",
+     "437119-2139027:smilekit",
+     "499058-2120473:antimanchas",
+     "869426-1937020:20kg,mancuernas"
+    ]
+   },
+   "df<=20|vis>=0.7": {
+    "P": 34,
+    "N": 16,
+    "U": 0,
+    "precision": 0.68,
+    "ej_N": [
+     "304804-1985275:huecos,perforadora",
+     "437119-2139027:smilekit",
+     "869426-1937020:20kg,mancuernas",
+     "1092424-1917302:sonico,cepillo",
+     "1092424-2272901:sonico",
+     "1480454-1674353:madeira,bano"
+    ]
+   },
+   "df<=20|vis>=0.8": {
+    "P": 27,
+    "N": 7,
+    "U": 0,
+    "precision": 0.794,
+    "ej_N": [
+     "1480454-1674353:madeira,bano",
+     "1525271-1899012:chumis,calor",
+     "1901834-1904456:ashwaganda,shilajit",
+     "1901834-1904458:ashwaganda,shilajit",
+     "1901834-1904638:ashwaganda,shilajit",
+     "1966015-2017941:blocker"
+    ]
+   },
+   "df<=50|vis>=None": {
+    "P": 71,
+    "N": 94,
+    "U": 18,
+    "precision": 0.43,
+    "ej_N": [
+     "29499-1684859:palazzo,jean",
+     "29499-1999381:palazzo",
+     "29499-2195169:palazzo,jean",
+     "29499-2216728:palazzo",
+     "48832-1251509:mancuernas",
+     "83403-373362:gamuza,chaqueta"
+    ]
+   },
+   "df<=50|vis>=0.6": {
+    "P": 61,
+    "N": 63,
+    "U": 12,
+    "precision": 0.492,
+    "ej_N": [
+     "48832-1251509:mancuernas",
+     "83403-373362:gamuza,chaqueta",
+     "83403-822273:gamuza,chaqueta",
+     "83403-2110997:gamuza,chaqueta",
+     "109525-1617189:lipoblue",
+     "125545-1722433:unlimited,hugo,boss"
+    ]
+   },
+   "df<=50|vis>=0.7": {
+    "P": 59,
+    "N": 40,
+    "U": 6,
+    "precision": 0.596,
+    "ej_N": [
+     "48832-1251509:mancuernas",
+     "83403-373362:gamuza,chaqueta",
+     "83403-822273:gamuza,chaqueta",
+     "83403-2110997:gamuza,chaqueta",
+     "125545-1722433:unlimited,hugo,boss",
+     "304804-1985275:huecos,perforadora"
+    ]
+   },
+   "df<=50|vis>=0.8": {
+    "P": 51,
+    "N": 19,
+    "U": 1,
+    "precision": 0.729,
+    "ej_N": [
+     "83403-373362:gamuza,chaqueta",
+     "83403-822273:gamuza,chaqueta",
+     "125545-1722433:unlimited,hugo,boss",
+     "789067-2137177:pendientes",
+     "870734-1233963:pasteleria,piezas",
+     "911585-1867343:antigolpes,casco,bebe"
+    ]
+   },
+   "df<=100|vis>=None": {
+    "P": 101,
+    "N": 158,
+    "U": 26,
+    "precision": 0.39,
+    "ej_N": [
+     "29499-1684859:palazzo,jean",
+     "29499-1999381:palazzo",
+     "29499-2195169:palazzo,jean",
+     "29499-2216728:palazzo",
+     "48832-1251509:mancuernas",
+     "83403-373362:gamuza,chaqueta"
+    ]
+   },
+   "df<=100|vis>=0.6": {
+    "P": 89,
+    "N": 105,
+    "U": 16,
+    "precision": 0.459,
+    "ej_N": [
+     "48832-1251509:mancuernas",
+     "83403-373362:gamuza,chaqueta",
+     "83403-822273:gamuza,chaqueta",
+     "83403-2110997:gamuza,chaqueta",
+     "97060-569879:reutilizable",
+     "97062-305687:picar,tabla"
+    ]
+   },
+   "df<=100|vis>=0.7": {
+    "P": 87,
+    "N": 76,
+    "U": 10,
+    "precision": 0.534,
+    "ej_N": [
+     "48832-1251509:mancuernas",
+     "83403-373362:gamuza,chaqueta",
+     "83403-822273:gamuza,chaqueta",
+     "83403-2110997:gamuza,chaqueta",
+     "97060-569879:reutilizable",
+     "97062-305687:picar,tabla"
+    ]
+   },
+   "df<=100|vis>=0.8": {
+    "P": 78,
+    "N": 41,
+    "U": 4,
+    "precision": 0.655,
+    "ej_N": [
+     "83403-373362:gamuza,chaqueta",
+     "83403-822273:gamuza,chaqueta",
+     "97060-569879:reutilizable",
+     "104324-2202583:minoxidil",
+     "125545-1722433:unlimited,hugo,boss",
+     "233371-861558:temporizador,huevos"
+    ]
+   }
+  }
+ },
+ "B_sobreparticion": {
+  "n": 383,
+  "positivos": 215,
+  "recobrado_positivos_por_K": {
+   "5": 3,
+   "10": 13,
+   "20": 23,
+   "50": 42
+  },
+  "tabla": {
+   "df<=3|vis>=None": {
+    "P": 1,
+    "N": 0,
+    "U": 1,
+    "precision": 1.0,
+    "ej_N": []
+   },
+   "df<=3|vis>=0.6": {
+    "P": 1,
+    "N": 0,
+    "U": 0,
+    "precision": 1.0,
+    "ej_N": []
+   },
+   "df<=3|vis>=0.7": {
+    "P": 1,
+    "N": 0,
+    "U": 0,
+    "precision": 1.0,
+    "ej_N": []
+   },
+   "df<=3|vis>=0.8": {
+    "P": 1,
+    "N": 0,
+    "U": 0,
+    "precision": 1.0,
+    "ej_N": []
+   },
+   "df<=5|vis>=None": {
+    "P": 3,
+    "N": 0,
+    "U": 1,
+    "precision": 1.0,
+    "ej_N": []
+   },
+   "df<=5|vis>=0.6": {
+    "P": 3,
+    "N": 0,
+    "U": 0,
+    "precision": 1.0,
+    "ej_N": []
+   },
+   "df<=5|vis>=0.7": {
+    "P": 2,
+    "N": 0,
+    "U": 0,
+    "precision": 1.0,
+    "ej_N": []
+   },
+   "df<=5|vis>=0.8": {
+    "P": 1,
+    "N": 0,
+    "U": 0,
+    "precision": 1.0,
+    "ej_N": []
+   },
+   "df<=10|vis>=None": {
+    "P": 13,
+    "N": 0,
+    "U": 1,
+    "precision": 1.0,
+    "ej_N": []
+   },
+   "df<=10|vis>=0.6": {
+    "P": 12,
+    "N": 0,
+    "U": 0,
+    "precision": 1.0,
+    "ej_N": []
+   },
+   "df<=10|vis>=0.7": {
+    "P": 7,
+    "N": 0,
+    "U": 0,
+    "precision": 1.0,
+    "ej_N": []
+   },
+   "df<=10|vis>=0.8": {
+    "P": 4,
+    "N": 0,
+    "U": 0,
+    "precision": 1.0,
+    "ej_N": []
+   },
+   "df<=20|vis>=None": {
+    "P": 23,
+    "N": 1,
+    "U": 1,
+    "precision": 0.958,
+    "ej_N": [
+     "52573-582916:toallero"
+    ]
+   },
+   "df<=20|vis>=0.6": {
+    "P": 22,
+    "N": 1,
+    "U": 0,
+    "precision": 0.957,
+    "ej_N": [
+     "52573-582916:toallero"
+    ]
+   },
+   "df<=20|vis>=0.7": {
+    "P": 14,
+    "N": 1,
+    "U": 0,
+    "precision": 0.933,
+    "ej_N": [
+     "52573-582916:toallero"
+    ]
+   },
+   "df<=20|vis>=0.8": {
+    "P": 7,
+    "N": 1,
+    "U": 0,
+    "precision": 0.875,
+    "ej_N": [
+     "52573-582916:toallero"
+    ]
+   },
+   "df<=50|vis>=None": {
+    "P": 42,
+    "N": 14,
+    "U": 2,
+    "precision": 0.75,
+    "ej_N": [
+     "1853772-1935150:reversible,licuadora",
+     "1169738-1370159:jenga,bloques,madera",
+     "1817999-1853772:reversible,licuadora",
+     "1169156-1370159:jenga,torre,bloques",
+     "52573-582916:toallero",
+     "528492-779271:fila"
+    ]
+   },
+   "df<=50|vis>=0.6": {
+    "P": 41,
+    "N": 10,
+    "U": 1,
+    "precision": 0.804,
+    "ej_N": [
+     "1169738-1370159:jenga,bloques,madera",
+     "1817999-1853772:reversible,licuadora",
+     "1169156-1370159:jenga,torre,bloques",
+     "52573-582916:toallero",
+     "528492-779271:fila",
+     "1104816-1748315:cigarrera,cargador,moto"
+    ]
+   },
+   "df<=50|vis>=0.7": {
+    "P": 32,
+    "N": 10,
+    "U": 0,
+    "precision": 0.762,
+    "ej_N": [
+     "1169738-1370159:jenga,bloques,madera",
+     "1817999-1853772:reversible,licuadora",
+     "1169156-1370159:jenga,torre,bloques",
+     "52573-582916:toallero",
+     "528492-779271:fila",
+     "1104816-1748315:cigarrera,cargador,moto"
+    ]
+   },
+   "df<=50|vis>=0.8": {
+    "P": 20,
+    "N": 10,
+    "U": 0,
+    "precision": 0.667,
+    "ej_N": [
+     "1169738-1370159:jenga,bloques,madera",
+     "1817999-1853772:reversible,licuadora",
+     "1169156-1370159:jenga,torre,bloques",
+     "52573-582916:toallero",
+     "528492-779271:fila",
+     "1104816-1748315:cigarrera,cargador,moto"
+    ]
+   },
+   "df<=100|vis>=None": {
+    "P": 67,
+    "N": 26,
+    "U": 2,
+    "precision": 0.72,
+    "ej_N": [
+     "1853772-1935150:reversible,licuadora",
+     "2139665-2216088:reebok",
+     "311822-2266987:refrigerante,base",
+     "2017397-2150407:antifaz",
+     "1169738-1370159:jenga,bloques,madera",
+     "1817999-1853772:reversible,licuadora"
+    ]
+   },
+   "df<=100|vis>=0.6": {
+    "P": 64,
+    "N": 22,
+    "U": 1,
+    "precision": 0.744,
+    "ej_N": [
+     "2139665-2216088:reebok",
+     "311822-2266987:refrigerante,base",
+     "2017397-2150407:antifaz",
+     "1169738-1370159:jenga,bloques,madera",
+     "1817999-1853772:reversible,licuadora",
+     "408358-1205024:levantacola,invisible"
+    ]
+   },
+   "df<=100|vis>=0.7": {
+    "P": 54,
+    "N": 22,
+    "U": 0,
+    "precision": 0.711,
+    "ej_N": [
+     "2139665-2216088:reebok",
+     "311822-2266987:refrigerante,base",
+     "2017397-2150407:antifaz",
+     "1169738-1370159:jenga,bloques,madera",
+     "1817999-1853772:reversible,licuadora",
+     "408358-1205024:levantacola,invisible"
+    ]
+   },
+   "df<=100|vis>=0.8": {
+    "P": 36,
+    "N": 20,
+    "U": 0,
+    "precision": 0.643,
+    "ej_N": [
+     "2139665-2216088:reebok",
+     "311822-2266987:refrigerante,base",
+     "2017397-2150407:antifaz",
+     "1169738-1370159:jenga,bloques,madera",
+     "1817999-1853772:reversible,licuadora",
+     "408358-1205024:levantacola,invisible"
+    ]
+   }
+  }
+ }
+}
