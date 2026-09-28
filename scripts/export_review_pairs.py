@@ -26,6 +26,19 @@ SAME/VARIANT/UNSURE medido. Evidencia: ``docs/evidencia/2026-09-27-verif-queue-2
 * ``--verif-min-title`` / ``--verif-min-visual`` (0.0 = sin piso) — título (el mayor de MiniLM/bge, o el coseno del
   kNN en ``verif:text``) y visual mínimos para conservar un par; un visual desconocido siempre pasa.
 
+Sub-cola ``verif:nbr`` (D-475, H-495…H-499, agente-verif-3; propuesta): para cada miembro vendible de los ``--top``
+entregables, hasta ``--verif-nbr-visual``/``--verif-nbr-title`` (K, recomendado 3 cada uno) vecinos por **foto**
+(SigLIP) y por **título bge** de otra identidad, del catálogo activo vendible con foto, **sin piso de coseno**
+(D-455 no le aplica). Reproduce el hallazgo de la auditoría de recobrado (H-480: la copia de otro proveedor suele
+ser uno de los 3 primeros vecinos del ganador). Desactivada por defecto (``0``, ``0`` = sin cambio de comportamiento);
+se activa con ``--verif-nbr-visual``/``--verif-nbr-title`` > 0, o con el atajo ``--verif-nbr`` (ambos a 3):
+
+    py scripts/export_review_pairs.py --batch-id b09 --queues verif --build cv2.8 --top 100 --verif-nbr
+    py scripts/export_review_pairs.py --batch-id b09 --queues verif --build cv2.8 --top 100 \
+        --verif-nbr-visual 3 --verif-nbr-title 3 --verif-per-candidate 18  # sube el tope: (c) reserva sus huecos
+
+Evidencia: ``docs/evidencia/2026-09-28-verif-nbr.md``.
+
 Toma los pares con el mismo SQL que la UI (``views/v2/review.queue_pairs`` + ``enrich_pairs``), del build
 publicado por defecto (``build_registry``) o de ``--build``. Por defecto **excluye** los pares que ya tienen
 etiqueta HUMAN o CLAUDE (``--exclude-labeled``) y los pares de los otros lotes de ``--out-dir``
@@ -126,6 +139,15 @@ def parse_args(argv=None) -> argparse.Namespace:
     ap.add_argument("--verif-min-visual", type=float, default=d.min_visual,
                     help="cola verif: piso de visual_cos (solo si se conoce); 0.0 = sin piso "
                          f"(defecto {d.min_visual}; recomendado 0.28, D-455)")
+    ap.add_argument("--verif-nbr-visual", type=int, default=None,
+                    help="cola verif: activa la sub-cola verif:nbr, K vecinos por foto de otra identidad, sin piso "
+                         f"de coseno (defecto {d.nbr_visual} = desactivado; recomendado 3, D-475)")
+    ap.add_argument("--verif-nbr-title", type=int, default=None,
+                    help="cola verif: activa verif:nbr, K vecinos por título bge de otra identidad, sin piso "
+                         f"(defecto {d.nbr_title} = desactivado; recomendado 3, D-475)")
+    ap.add_argument("--verif-nbr", type=int, nargs="?", const=3, default=None,
+                    help="cola verif: atajo que activa --verif-nbr-visual y --verif-nbr-title al mismo K (sin "
+                         "valor = 3, D-475); una de las dos opciones de arriba, si se pasa, tiene prioridad")
     args = ap.parse_args(argv)
     if not args.batch_id or any(c not in "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789_.-"
                                 for c in args.batch_id):
@@ -153,12 +175,16 @@ def parse_args(argv=None) -> argparse.Namespace:
         ap.error("--image-max debe estar entre 64 y 2048")
     if not 0.0 <= args.vmin < args.vmax <= 1.0:
         ap.error("se requiere 0 <= vmin < vmax <= 1")
+    nbr_visual = args.verif_nbr_visual if args.verif_nbr_visual is not None else (
+        args.verif_nbr if args.verif_nbr is not None else d.nbr_visual)
+    nbr_title = args.verif_nbr_title if args.verif_nbr_title is not None else (
+        args.verif_nbr if args.verif_nbr is not None else d.nbr_title)
     args.verif = VerifOptions(top=args.top, per_candidate=args.verif_per_candidate, total=args.verif_total,
                               text_k=args.verif_text_k, text_min=args.verif_text_min,
                               strong_cos=args.verif_strong_cos, text_model=args.verif_text_model,
                               identity=args.verif_identity, chunk=max(1, args.top),
                               max_per_identity=args.verif_max_per_identity, min_title=args.verif_min_title,
-                              min_visual=args.verif_min_visual)
+                              min_visual=args.verif_min_visual, nbr_visual=nbr_visual, nbr_title=nbr_title)
     try:
         args.verif.validate()
     except ValueError as exc:
@@ -188,8 +214,10 @@ def main(argv=None) -> int:
     batch_dir = out_dir / args.batch_id
     cache_dir = (args.cache_dir if args.cache_dir.is_absolute() else Path.cwd() / args.cache_dir).resolve()
     skip_exported = set() if args.no_skip_exported else cl.exported_pair_keys(out_dir, exclude_batch=args.batch_id)
-    verif_note = (f" (verif: top {args.verif.top}, ≤ {args.verif.per_candidate} por candidato, ≤ {args.verif.total})"
-                  if "verif" in args.queue_list else "")
+    nbr_note = (f", nbr foto {args.verif.nbr_visual} + título {args.verif.nbr_title}"
+               if (args.verif.nbr_visual or args.verif.nbr_title) else "")
+    verif_note = (f" (verif: top {args.verif.top}, ≤ {args.verif.per_candidate} por candidato, "
+                  f"≤ {args.verif.total}{nbr_note})" if "verif" in args.queue_list else "")
     say(f"build {build}; colas {args.queue_list} × {args.per_queue}{verif_note}; excluye etiquetas "
         f"{list(args.excluded)}; pares de otros lotes excluidos: {len(skip_exported)}")
 

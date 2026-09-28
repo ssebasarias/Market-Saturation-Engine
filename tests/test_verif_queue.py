@@ -60,6 +60,11 @@ def _text(cid, me, other, cos, *, vis=None, ident=None, in_build=True):
             "other_in_build": in_build, "in_candidate_pairs": False, "band": None}
 
 
+def _nbr(cid, me, other, cos, *, lane="visual"):
+    """(c) verif:nbr (D-475): fila de :func:`vq.nbr_neighbours` ya con ``cluster_id`` añadido."""
+    return {"cluster_id": cid, "me": me, "other": other, "cos": cos, "lane": lane}
+
+
 def test_select_orders_caps_and_reserves_text_slots():
     c = _cand(1, 1)
     tops = [_top(1, 1, 10 + i, p=0.1 * i) for i in range(5)] + [_top(1, 1, 30, band="REJECT", p=0.99)]
@@ -104,9 +109,60 @@ def test_select_filters_identity_visual_pair_duplicates_and_total():
     assert len(out) == 2 and stats["total_cap_hit"] and stats["candidates_after_total_cap"] == 1
 
 
+def test_select_reserves_nbr_slots_and_dedups_lanes():
+    """(D-475) (c) reserva sus propios huecos (como (b)) y, si el mismo par aparece por foto y por título, se
+    elige una sola vez (queda la de mayor coseno)."""
+    c = _cand(1, 1)
+    tops = [_top(1, 1, 20, ident=50, p=0.9, vis=0.95, tmini=0.95),
+            _top(1, 1, 21, ident=51, p=0.5, vis=0.60, tmini=0.60)]
+    nbrs = [_nbr(1, 1, 7, 1.0, lane="visual"), _nbr(1, 1, 6, 0.9, lane="title"),
+            _nbr(1, 1, 7, 0.9, lane="title"), _nbr(1, 1, 6, 0.0, lane="visual")]
+    stats = vq.new_stats()
+    out = vq.select_verif_pairs([c], tops, [], vq.VerifOptions(per_candidate=10, nbr_visual=2, nbr_title=2),
+                                nbr_rows=nbrs, stats=stats)
+    nbr_out = [p for p in out if p["origin"] == "verif:nbr"]
+    assert [(p["pid_a"], p["pid_b"], p["nbr_lane"]) for p in nbr_out] == [(1, 7, "visual"), (1, 6, "title")]
+    assert nbr_out[0]["signals_fallback"]["visual_cos"] == 1.0 and nbr_out[0]["band"] is None
+    assert nbr_out[1]["signals_fallback"]["title_cos_bge"] == 0.9
+    assert stats["nbr_by_lane"] == {"visual": 1, "title": 1} and stats["by_origin"]["verif:nbr"] == 2
+    top_out = [p for p in out if p["origin"] == "verif:top"]
+    assert len(top_out) == 2  # (a) no perdió huecos: 10 - reserva de (c) (2) le alcanza para sus 2
+
+
+def test_select_nbr_dedups_against_top_text_and_exclude():
+    """(D-475) verif:nbr excluye lo que ya es par verif:top/verif:text del mismo candidato y lo etiquetado/omitido."""
+    c = _cand(1, 1)
+    tops = [_top(1, 1, 7, ident=6, p=0.9, vis=0.95)]  # (1,7) ya sale por verif:top
+    texts = [_text(1, 1, 6, 0.9, ident=5)]  # (1,6) ya sale por verif:text
+    nbrs = [_nbr(1, 1, 7, 1.0, lane="visual"), _nbr(1, 1, 6, 0.9, lane="title"), _nbr(1, 1, 30, 0.5, lane="visual")]
+    out = vq.select_verif_pairs([c], tops, texts, vq.VerifOptions(per_candidate=10, text_k=5, nbr_visual=2,
+                                                                   nbr_title=2),
+                                nbr_rows=nbrs, exclude={(1, 30)})
+    assert [(p["pid_a"], p["pid_b"], p["origin"]) for p in out] == [
+        (1, 7, "verif:top"), (1, 6, "verif:text")]  # nada de verif:nbr: (1,7)/(1,6) repetidos, (1,30) excluido
+
+
+def test_select_nbr_default_is_a_no_op():
+    """(D-475) Con nbr_visual=nbr_title=0 (por defecto), pasar nbr_rows no cambia el resultado (como D-455)."""
+    c = _cand(1, 1)
+    tops = [_top(1, 1, 20, ident=50, p=0.9, vis=0.95, tmini=0.95)]
+    nbrs = [_nbr(1, 1, 7, 1.0, lane="visual")]
+    out = vq.select_verif_pairs([c], tops, [], vq.VerifOptions(per_candidate=10), nbr_rows=nbrs)
+    assert [p["origin"] for p in out] == ["verif:top"]
+
+
 def test_options_validate():
     vq.VerifOptions().validate()
     for bad in (dict(top=0), dict(per_candidate=0), dict(text_model="clip"), dict(text_min=0), dict(total=0)):
+        with pytest.raises(ValueError):
+            vq.VerifOptions(**bad).validate()
+
+
+def test_options_validate_nbr_fields():
+    """(D-475) nbr_visual/nbr_title por defecto (0) no cambian el comportamiento; validan su propio rango."""
+    vq.VerifOptions(nbr_visual=0, nbr_title=0).validate()
+    vq.VerifOptions(nbr_visual=3, nbr_title=3).validate()
+    for bad in (dict(nbr_visual=-1), dict(nbr_title=-1), dict(nbr_visual=51), dict(nbr_title=51)):
         with pytest.raises(ValueError):
             vq.VerifOptions(**bad).validate()
 
@@ -297,6 +353,58 @@ def test_verif_pairs_on_a_build(vq_build):
     assert (1, 6, "verif:text", 1) in _pairs(mini) and info["stats"]["total_cap_hit"] is False
 
 
+@pytest.mark.django_db
+def test_nbr_neighbours_excludes_identity_inactive_no_photo_and_same_cluster(vq_build):
+    """(D-475) La consulta de (c) excluye la misma identidad, lo inactivo, lo sin foto y lo del mismo clúster del
+    build, sin piso de coseno (producto 6, coseno 0.0, sigue saliendo)."""
+    for sid, name in ((50, "Tienda 50"), (51, "Tienda 51"), (52, "Tienda 52")):
+        Supplier.objects.create(supplier_id=sid, store_name=name)
+    Product.objects.create(product_id=11, supplier_id=1, title="Producto 11", title_core="producto 11",
+                           is_active=True, listing_kind="PRODUCT", sale_price=Decimal(20000),
+                           suggested_price=Decimal(40000), url_image_s3="https://cdn.example/11.jpg", raw_data={})
+    ProductEmbedding.objects.create(product_id=11, embedding_visual=_unit(1152, {0: 1.0}))  # misma identidad (g1)
+    Product.objects.create(product_id=12, supplier_id=50, title="Producto 12", title_core="producto 12",
+                           is_active=False, listing_kind="PRODUCT", sale_price=Decimal(20000),
+                           suggested_price=Decimal(40000), url_image_s3="https://cdn.example/12.jpg", raw_data={})
+    ProductEmbedding.objects.create(product_id=12, embedding_visual=_unit(1152, {0: 1.0}))  # inactivo
+    Product.objects.create(product_id=13, supplier_id=51, title="Producto 13", title_core="producto 13",
+                           is_active=True, listing_kind="PRODUCT", sale_price=Decimal(20000),
+                           suggested_price=Decimal(40000), url_image_s3="", raw_data={})
+    ProductEmbedding.objects.create(product_id=13, embedding_visual=_unit(1152, {0: 1.0}))  # sin foto
+    Product.objects.create(product_id=14, supplier_id=52, title="Producto 14", title_core="producto 14",
+                           is_active=True, listing_kind="PRODUCT", sale_price=Decimal(20000),
+                           suggested_price=Decimal(40000), url_image_s3="https://cdn.example/14.jpg", raw_data={})
+    ProductEmbedding.objects.create(product_id=14, embedding_visual=_unit(1152, {0: 1.0}))
+    ClusterMembershipV2.objects.create(product_id=14, cluster=vq_build["A"], level=ClusterV2.LEVEL_PRODUCT,
+                                       join_method="AUTO_ACCEPT", build_version=BUILD)
+    out = vq.nbr_neighbours(OptionalTables(), BUILD, [1], {1: vq_build["A"].pk}, {vq_build["A"].pk: {1}},
+                            "sg-v1", 5, 0)
+    assert [(r["other"], round(r["cos"], 4)) for r in out] == [(7, 1.0), (6, 0.0)]
+    # sin la identidad (idents vacío para ese clúster) no consulta nada
+    assert vq.nbr_neighbours(OptionalTables(), BUILD, [1], {1: vq_build["A"].pk}, {}, "sg-v1", 5, 0) == []
+    # apagado (0/0) no consulta nada
+    assert vq.nbr_neighbours(OptionalTables(), BUILD, [1], {1: vq_build["A"].pk}, {vq_build["A"].pk: {1}},
+                             "sg-v1", 0, 0) == []
+
+
+@pytest.mark.django_db
+def test_verif_pairs_nbr_lane(vq_build):
+    """(D-475) La cola completa: (1,7) por foto (misma foto que 1, excluido de verif:text) y (1,6) por título bge
+    (empatado con 7 mismo lente, pero (1,7) ya se llevó ese par por foto: no se repite)."""
+    out, source, info = vq.verif_pairs(OptionalTables(), BUILD, 100, [],
+                                       vq.VerifOptions(top=1, text_k=0, nbr_visual=2, nbr_title=2),
+                                       label_sources=("HUMAN", "CLAUDE"))
+    nbr = [p for p in out if p["origin"] == "verif:nbr"]
+    assert [(p["pid_a"], p["pid_b"], p["nbr_lane"]) for p in nbr] == [(1, 7, "visual"), (1, 6, "title")]
+    assert nbr[0]["signals_fallback"]["visual_cos"] == pytest.approx(1.0, abs=1e-4)
+    assert nbr[1]["signals_fallback"]["title_cos_bge"] == pytest.approx(0.9, abs=1e-4)
+    assert info["stats"]["nbr_by_lane"] == {"visual": 1, "title": 1}
+    # default (0/0): no consulta ni aparece nada de verif:nbr
+    off, _, info_off = vq.verif_pairs(OptionalTables(), BUILD, 100, [], vq.VerifOptions(top=1, text_k=0),
+                                      label_sources=("HUMAN", "CLAUDE"))
+    assert all(p["origin"] != "verif:nbr" for p in off) and info_off["stats"]["nbr_by_lane"] == {}
+
+
 def _script(name):
     spec = importlib.util.spec_from_file_location(name, ROOT / "scripts" / f"{name}.py")
     mod = importlib.util.module_from_spec(spec)
@@ -343,6 +451,45 @@ def test_export_script_narrow_queue_flags():
     assert (args.verif.max_per_identity, args.verif.min_title, args.verif.min_visual) == (2, 0.65, 0.28)
     with pytest.raises(SystemExit):
         mod.parse_args(["--batch-id", "x", "--queues", "verif", "--verif-max-per-identity", "-1"])
+
+
+def test_export_script_nbr_flags():
+    """(D-475) ``--verif-nbr-visual``/``--verif-nbr-title`` (y el atajo ``--verif-nbr``) llegan a ``VerifOptions``;
+    sin pasarlas, siguen en 0/0 (sin cambio de comportamiento)."""
+    mod = _script("export_review_pairs")
+    args = mod.parse_args(["--batch-id", "x", "--queues", "verif"])
+    assert (args.verif.nbr_visual, args.verif.nbr_title) == (0, 0)
+    args = mod.parse_args(["--batch-id", "x", "--queues", "verif", "--verif-nbr"])  # atajo sin valor: 3 y 3
+    assert (args.verif.nbr_visual, args.verif.nbr_title) == (3, 3)
+    args = mod.parse_args(["--batch-id", "x", "--queues", "verif", "--verif-nbr", "5"])  # atajo con valor
+    assert (args.verif.nbr_visual, args.verif.nbr_title) == (5, 5)
+    args = mod.parse_args(["--batch-id", "x", "--queues", "verif", "--verif-nbr-visual", "4"])  # solo foto
+    assert (args.verif.nbr_visual, args.verif.nbr_title) == (4, 0)
+    # una opción explícita gana sobre el atajo
+    args = mod.parse_args(["--batch-id", "x", "--queues", "verif", "--verif-nbr", "--verif-nbr-title", "7"])
+    assert (args.verif.nbr_visual, args.verif.nbr_title) == (3, 7)
+    with pytest.raises(SystemExit):
+        mod.parse_args(["--batch-id", "x", "--queues", "verif", "--verif-nbr-visual", "-1"])
+
+
+@pytest.mark.django_db
+def test_export_script_verif_nbr_queue(vq_build):
+    """(D-475) Con ``--verif-nbr-visual``/``--verif-nbr-title`` activados, el lote trae ``verif:nbr``: (1,7) por foto
+    (mismo par que ya excluía verif:text por «misma foto»); (1,6) por título ya lo trae verif:text por defecto, así
+    que verif:nbr no lo repite."""
+    mod = _script("export_review_pairs")
+    with tempfile.TemporaryDirectory() as d:
+        out = Path(d)
+        rc = mod.main(["--batch-id", "n1", "--out-dir", str(out), "--queues", "verif", "--build", BUILD,
+                       "--top", "1", "--no-images", "--verif-nbr-visual", "2", "--verif-nbr-title", "2"])
+        assert rc == 0
+        recs = json.loads((out / "n1" / "pairs.json").read_text(encoding="utf-8"))
+        nbr = [r for r in recs if r["origin"] == "verif:nbr"]
+        assert [(r["pair_id"], r["context"]["relation"]) for r in nbr] == [("1-7", "verif_nbr")]
+        assert nbr[0]["signals"]["visual_cos"] == pytest.approx(1.0, abs=1e-4) and nbr[0]["context"]["band"] is None
+        assert any(r["pair_id"] == "1-6" and r["origin"] == "verif:text" for r in recs)  # ya cubierto por (b)
+        manifest = (out / "n1" / "manifest.md").read_text(encoding="utf-8")
+        assert "verif:nbr" in manifest
 
 
 @pytest.mark.django_db
