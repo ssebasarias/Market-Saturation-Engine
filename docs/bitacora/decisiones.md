@@ -2141,3 +2141,8 @@ Formato: **ID · Fecha · Título** → Contexto / Opciones / Decisión / Eviden
   3. El empate de `score_m` en la cabeza del explorador sat-v1 (H-513, coherente con H-483/H-501) necesita más granularidad en `winner_score_v2`/`score_m` (modelo de ranking), no un cambio de formato de tarjeta.
   4. Filtrar como foto principal los banners promocionales de tienda (H-514) — el filtro de fotos genéricas actual solo agrupa por pHash **exacto** (limitación ya documentada en `ui-v2.md`); ampliarlo (p. ej. Hamming ≤ 4, ya existe `find_generic_images`) es trabajo de backend/datos.
 - **Estado:** propuesta. Actor: agente-ux.
+
+## D-470 · 2026-09-28 · El explorador por proveedores es la vista inicial de `/v2/ganadores` (con «hasta 2» preseleccionado) y las filas de prueba evidentes salen por higiene
+- **Contexto:** petición del dueño (filtrar por número de proveedores, puntaje, margen), D-397, D-494 (propuesta del agente-ux; rama `feat/ux-explorador` fusionada a las 02:53), H-514 (el nº 1 de `cv2.7` por puntaje es «prueba 4 duplicación»); SQL de las 02:53: «prueba 2/4/6 duplicación», «PRUEBA NO PEDIR», «Prueba Envió» siguen `PRODUCT` con higiene h2, mientras «PRUEBA DE DIABETES 757» o «prueba Base moisture» son productos reales.
+- **Decisión:** (1) la vista inicial es el explorador con el chip «hasta 2 proveedores» (mismo conjunto que la lista del tester, D-397), manteniendo accesible la «Lista del tester»; lo implementa el agente-ux en su rama. (2) higiene h3: `^prueba\s*\d+( duplicaci[oó]n)?$`, «prueba no pedir», «prueba env[ií]o…» → `TEST_OR_PLACEHOLDER`, sin atrapar «prueba de …» de productos reales; lo implementa el agente-higiene-3 y entra en `cv2.8` si llega antes del paso 3.1 final.
+- **Estado:** vigente. Actor: orquestador-noche-27 (02:53).
