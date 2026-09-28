@@ -155,6 +155,47 @@ def test_rank_build_ranks_only_deliverable_candidates_with_tie_breaks():
     assert rows[6].is_deliverable is False and rows[6].breakdown["gate"]["failed"] == [rk.REASON_KIND]  # no members
 
 
+# ── ranking-v3 demand tie_break (D-468, H-500…H-504) ────────────────────────
+def test_rank_build_ranking_v3_ties_break_by_demand_then_p_low_then_product_id():
+    good = lambda cid, pid: feats(cid=cid, listings=[listing(pid)])  # noqa: E731
+    fs = {1: good(1, 30), 2: good(2, 10), 3: good(3, 20), 5: good(5, 50)}
+    inputs = [rk.RankInput(1, True, 0.9995), rk.RankInput(2, True, 0.9995), rk.RankInput(3, True, 0.9995),
+             rk.RankInput(5, True, 0.9995)]  # same p_low: the whole chain falls to demand, then product_id
+    demand = {
+        1: te.PrivateInventory(entries=2, users=frozenset({100, 101}), stock=10.0, rotation=50.0),
+        2: te.PrivateInventory(entries=1, users=frozenset({100, 101, 102}), stock=5.0, rotation=50.0),
+        3: te.PrivateInventory(entries=0, users=frozenset(), stock=0.0, rotation=0.0),
+        # 5 has no entry at all: an absent cluster counts as zero demand, same as 3's explicit zero
+    }
+    rows = {r.cluster_id: r for r in rk.rank_build(inputs, fs, CFG_V3, demand=demand)}
+    # 1 and 2 tie on rotation (50): 2 wins on more distinct users (3 > 2); 3 and 5 (rotation 0) fall to the oldest
+    # product_id (3's listing is 20, older than 5's 50)
+    assert [rows[c].rank_v2 for c in (2, 1, 3, 5)] == [1, 2, 3, 4]
+    tb1 = rows[1].breakdown["order"]["tie_break"]
+    assert tb1 == {"by": "demand_rotation desc, demand_users desc, p_low desc, product_id asc",
+                  "demand_rotation": 50.0, "demand_users": 2, "p_low": 0.9995, "product_id": 30}
+    tb3 = rows[3].breakdown["order"]["tie_break"]
+    assert (tb3["demand_rotation"], tb3["demand_users"], tb3["product_id"]) == (0.0, 0, 20)
+    tb5 = rows[5].breakdown["order"]["tie_break"]
+    assert (tb5["demand_rotation"], tb5["demand_users"], tb5["product_id"]) == (0.0, 0, 50)
+    assert "order" not in rows[2].breakdown or "tie_break" not in rows[2].breakdown["order"]  # first: no previous tie
+
+
+def test_rank_build_ranking_v2_and_v2m_ignore_demand_even_if_given():
+    # regression (D-468): every ranking except ranking-v3 must order exactly as before, whether or not a demand
+    # mapping is passed in — the same fixture as test_rank_build_ranks_only_deliverable_candidates_with_tie_breaks,
+    # this time with a demand dict that would reverse the order if it were used.
+    good = lambda cid, pid: feats(cid=cid, listings=[listing(pid)])  # noqa: E731
+    fs = {1: good(1, 30), 2: good(2, 10), 3: good(3, 20)}
+    inputs = [rk.RankInput(1, True, 0.9995), rk.RankInput(2, True, 0.9995), rk.RankInput(3, True, 0.9999)]
+    demand = {1: te.PrivateInventory(entries=1, users=frozenset({1}), stock=1.0, rotation=999.0)}  # would favour 1
+    for cfg in (CFG, rk.get_ranking(rk.RANKING_V2M)):
+        rows = {r.cluster_id: r for r in rk.rank_build(inputs, fs, cfg, demand=demand)}
+        assert [rows[c].rank_v2 for c in (3, 2, 1)] == [1, 2, 3]
+        assert rows[2].breakdown["order"]["tie_break"] == {"by": "p_low desc, product_id asc", "p_low": 0.9995,
+                                                            "product_id": 10}
+
+
 def test_get_ranking():
     assert rk.get_ranking("ranking-v1") is None and rk.get_ranking(None) is None
     cfg = rk.get_ranking("ranking-v2")
@@ -324,6 +365,24 @@ def test_load_value_features_from_the_database(build):
     assert fs[build["F"].cluster_id].n_accounts == 3
 
 
+def test_load_demand_features_from_the_database(build):
+    # D-468/H-414: rotation = sum(max(last_quantity_separed - stock, 0)); the listing's own supplier is left out
+    # (user_id 1 = A's own supplier_id) and only counts leave the database (reuses tester_export, not duplicated)
+    p = Product.objects.get(pk=101)
+    p.raw_data = {**p.raw_data, "private_product_inventories": [
+        {"user_id": 50, "stock": 5, "last_quantity_separed": 55},
+        {"user_id": 51, "stock": 0, "last_quantity_separed": 10},
+        {"user_id": 1, "stock": 999, "last_quantity_separed": 999},  # A's own supplier: excluded
+    ]}
+    p.save(update_fields=["raw_data"])
+    demand = rk.load_demand_features(BUILD)
+    a = demand[build["A"].cluster_id]
+    assert (a.entries, a.n_users, a.rotation) == (2, 2, 60.0)  # max(55-5,0) + max(10-0,0)
+    assert build["B"].cluster_id not in demand  # no private_product_inventories at all: not in the result
+    narrow = rk.load_demand_features(BUILD, [build["A"].cluster_id])
+    assert set(narrow) == {build["A"].cluster_id} and narrow[build["A"].cluster_id].rotation == 60.0
+
+
 def test_photo_evidence_of_today_beats_an_old_embedding(build):
     from saturation_engine.models import ImageHash, ProductEmbedding
 
@@ -382,6 +441,36 @@ def test_command_ranking_v3_drops_price_floor_and_adds_absolute_margin_floor(bui
     # ranking-v1 (default) rescoring leaves the columns NULL again
     _score()
     assert not WinnerV2.objects.filter(build_version=BUILD).exclude(ranking_version=None).exists()
+
+
+def test_command_ranking_v3_demand_tie_break(build):
+    # D-468/H-500…H-504: two extra, otherwise-identical candidates (same price/margin/established signals as each
+    # other, so a genuine winner_score_v2 tie) that only differ by private-inventory demand; ranking-v3 must rank
+    # the one with more rotation first and record the demand values used in ranking_breakdown.order.tie_break.
+    var = [{"stock": 100, "sale_price": 60000}, {"stock": 100}, {"stock": 100}]
+    for s in (10, 11):
+        Supplier.objects.create(supplier_id=s, plan_name="SUPPLIER PREMIUM")  # not verified: ties with each other,
+    hi = _product(9101, 10, "Producto empatado alta demanda", 60000, 150000, ptype="VARIABLE",  # not with A
+                  variations=var)
+    lo = _product(9102, 11, "Producto empatado baja demanda", 60000, 150000, ptype="VARIABLE", variations=var)
+    for pid in (9101, 9102):
+        for pos in range(4):
+            ProductImage.objects.create(product_id=pid, url=f"colombia/products/{pid}/{pos}.jpg", position=pos,
+                                        is_main=pos == 0)
+    hi.raw_data = {**hi.raw_data, "private_product_inventories": [{"user_id": 900, "stock": 0,
+                                                                   "last_quantity_separed": 500}]}
+    hi.save(update_fields=["raw_data"])
+    c_hi = _cluster("Producto empatado alta demanda", [9101])
+    c_lo = _cluster("Producto empatado baja demanda", [9102])
+    _score(ranking="ranking-v3")
+    w = {x.cluster_id: x for x in WinnerV2.objects.filter(build_version=BUILD)}
+    w_hi, w_lo = w[c_hi.cluster_id], w[c_lo.cluster_id]
+    assert w_hi.is_deliverable is True and w_lo.is_deliverable is True
+    assert w_hi.winner_score_v2 == w_lo.winner_score_v2  # genuine tie: identical value features otherwise
+    assert w_hi.rank_v2 < w_lo.rank_v2
+    tb = w_lo.ranking_breakdown["order"]["tie_break"]
+    assert tb["by"] == "demand_rotation desc, demand_users desc, p_low desc, product_id asc"
+    assert (tb["demand_rotation"], tb["demand_users"]) == (0.0, 0)  # lo has no private inventory at all
 
 
 def test_ranking_only_touches_only_the_new_columns(build):

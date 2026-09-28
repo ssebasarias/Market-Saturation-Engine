@@ -184,7 +184,10 @@ def load(build: str, ranking: str = rk.RANKING_V2):
     if cfg is None:  # ranking-v1: no gate to compute
         raise ValueError("ranking-v1 no tiene compuerta; use resolve_ranking() para elegir la referencia")
     feats = rk.load_value_features(build, cands, cfg)
-    rows = rk.rank_build([rk.RankInput(c, True, wins[c][2]) for c in cands], feats, cfg)
+    # ranking-v3 only (D-468): the demand tie_break needs the private-inventory hint, one extra query for the
+    # whole build (not per cluster); every other ranking ignores it.
+    demand = rk.load_demand_features(build, cands) if ranking == rk.RANKING_V3 else None
+    rows = rk.rank_build([rk.RankInput(c, True, wins[c][2]) for c in cands], feats, cfg, demand=demand)
     return wins, cands, feats, {r.cluster_id: r for r in rows}, cfg
 
 
