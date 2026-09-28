@@ -94,6 +94,16 @@ class Product(models.Model):
     # Version of the rules that produced the fields above (NULL = never processed).
     hygiene_version = models.CharField(max_length=16, null=True, blank=True)
 
+    # ──────────────────────────────────────────────────────────────────────
+    # Dropi category, cleaned (filled by `manage.py compute_product_categories`,
+    # see docs/ui-v2.md and saturation_engine/services/product_categories.py).
+    # Derived from raw_data['categories'] (Dropi's own tags), never taxonomy_concept
+    # (never computed, D-472 (b), H-515). Re-computable, not a change of the source listing.
+    # ──────────────────────────────────────────────────────────────────────
+    category_primary = models.CharField(max_length=100, null=True, blank=True)
+    # Version of the rules that produced category_primary (NULL = never processed).
+    category_version = models.CharField(max_length=16, null=True, blank=True)
+
     class Meta:
         db_table = 'products'
         # Clave compuesta: Un proveedor puede vender un producto solo UNA vez
