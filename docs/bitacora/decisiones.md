@@ -2540,3 +2540,39 @@ Formato: **ID · Fecha · Título** → Contexto / Opciones / Decisión / Eviden
 - Se usa como cota inferior junto a `concept_suppliers`.
 - Se valida contra las sondas de Dropi (`sonda-dropi-28/`, 44 consultas «Clásica»).
 - Por qué: H-540. La base ya tiene ≈ 90 % de esas publicaciones, y `concepto-v1` falla con las marcas.
+
+## D-565 · 2026-09-28 · `last_seen_max` = máximo entre los miembros **activos** del clúster, sin restringir por `listing_kind` (propuesta)
+- Alternativa descartada: solo `listing_kind = 'PRODUCT'` vendible (como `n_suppliers`/`ELIGIBLE_LISTING_KINDS`); se
+  prefirió cualquier listado activo del clúster porque la señal es «¿el censo pasó por aquí?», no «¿hay algo
+  vendible hoy?» — una fila de flete o servicio del mismo clúster también prueba que el scraper la vio.
+- Reversible en una línea (`services/winners_v2/vigencia.py`, `_UPDATE_SQL` y `compute`).
+- Por qué: H-544.
+
+## D-566 · 2026-09-28 · `vigencia` = `vista` si `last_seen_max ≥` el corte (inclusive), `sin_ver_censo` si es anterior o no hay evidencia (propuesta)
+- Corte por defecto `2026-09-25T00:00:00-05:00` (inicio de las pasadas `deep`, H-544); `--cutoff` acepta cualquier
+  ISO-8601 con zona, como `--created-before` (D-240).
+- Sin ningún miembro activo, o ninguno con `last_seen_at`, cuenta como `sin_ver_censo` (lo más conservador: es el
+  caso más parecido a los productos que la muestra por ID ya no encontró, 12 de 20 en H-544).
+- Un build sin `mark_vigencia` corrido (`vigencia` NULL) **nunca** se trata como `sin_ver_censo` en ningún filtro
+  ni orden: solo se degrada lo medido.
+- Por qué: H-544, H-587.
+
+## D-567 · 2026-09-28 · El orden degradado (`sin_ver_censo` después de `vista`) solo se aplica en `scope=todos` (nivel) y en el explorador (`?max_suppliers=m`, cualquier `ordering`); la lista simple (`ordering=score`, sin `max_suppliers`) no se toca (propuesta)
+- `x_vig` es el **primer** criterio de desempate dentro del nivel/banda de seguridad, así el orden entre las filas
+  `vista` no cambia (dos filas `vista` empatan en `x_vig` y el resto de los criterios decide igual que antes);
+  comprobado con un caso de la API que fuerza un `value_score` mejor en la fila `sin_ver_censo` y verifica que
+  igual queda después (H-586, `test_vigencia_card_meta_filter_and_order` /
+  `test_vigencia_degrades_within_the_same_level_without_reordering_vista_rows`).
+- Alcance elegido porque el encargo nombra «scope=todos» y «el explorador» explícitamente; la lista simple es la
+  vista más antigua (v1, anterior a `sat-v1`) y no se tocó.
+- Por qué: H-544, D-530…D-534 (vista «todos»).
+
+## D-568 · 2026-09-28 · `?vigentes=1` y la lista del tester conservan lo no medido (`vigencia` NULL); solo ocultan/excluyen `sin_ver_censo` (propuesta)
+- `vg.keep_q()`: `Q(vigencia__isnull=True) | Q(vigencia="vista")`, reutilizado en `/api/v2/winners/` y en
+  `export_winners_for_tester.py`.
+- Por qué: nunca hay que «castigar» un build en el que `mark_vigencia` no ha corrido; D-566.
+
+## D-569 · 2026-09-28 · La casilla «ocultar los que no vimos en el último censo» va en la barra de «todos» y del explorador, no en la de la lista del tester de la UI; la etiqueta de la tarjeta sale en los dos tipos de tarjeta (propuesta)
+- La «lista del tester» de la UI (`?vista=tester`) usa la lista simple, que no lleva el orden degradado (D-567); su
+  equivalente para el dropshipper real es `export_winners_for_tester.py`, que sí excluye `sin_ver_censo` (D-568).
+- Por qué: consistencia con D-567.
