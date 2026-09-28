@@ -723,3 +723,70 @@ py -m pytest -q tests/test_winners_v2_explorer.py tests/test_api_v2.py
 `--explorer-only` sobre `cv2.7` tardó 442 s (reconstrucción 131 s, re-puntuación de 3,398 truncados ≈ 197 s, compuerta de
 64,500 clústeres ≈ 50 s) más 639 s de escritura, con ≈ 2.4 GB de memoria; comprobar antes la memoria comprometida
 (regla del orquestador: lanzar solo con < 50 GB comprometidos).
+
+## 15. Competencia del tipo de producto `tipo-v1` y tipos «de catálogo» (**propuesta**, D-505…D-509)
+
+Pedido del dueño (D-472 (c), D-473, D-515): aunque el modelo exacto tenga 1 proveedor, el **tipo** (relojes de dama,
+combos reloj + perfume) lo venden cientos y el cliente compara con todos; y los modelos intercambiables de un mismo
+tipo («camisetas verdes, rojas y azules») son **catálogo**, no un producto único con el que casarse. Código:
+`services/winners_v2/type_competition.py`, comando `score_type_competition`, API `views/v2/winners.py` y
+`views/v2/catalog.py`, UI `SaturationExplorer.jsx`, `WinnersV2.jsx`, `CatalogV2.jsx`. Evidencia:
+[2026-09-28-competencia-tipo.md](evidencia/2026-09-28-competencia-tipo.md). No cambia v1, ranking ni `sat-v1`.
+
+### 15.1 Competencia del tipo (por clúster de las vistas)
+
+- **Sustantivo principal** del título (`head_noun`): la primera de sus 4 primeras palabras no genéricas (sin combo, kit,
+  x2, códigos, dama/hombre…) que abre títulos de ≥ 3 identidades del build, en singular. El del clúster es el
+  mayoritario de sus miembros. La familia `family-v1` no sirve (H-525) y una bola de embeddings sola la mandan las
+  palabras de ruido (H-527).
+- **Vecindario**: listados vendibles del build con el mismo sustantivo y coseno bge-m3 ≥ **0.62** al centroide de
+  títulos del clúster, o coseno ≥ **0.80** con cualquier sustantivo. `type_suppliers` = identidades de proveedor del
+  vecindario más las propias; `type_listings` = listados; `type_breakdown` guarda el sustantivo, las identidades de todo
+  el sustantivo («393 venden algún reloj»), la rejilla τ = 0.62 / 0.66 / 0.70, el otro proveedor más parecido y hasta
+  5 ejemplos.
+- **Nivel** (`type_level`): baja ≤ 10, media 11–40, alta > 40 (mediana y ≈ p80 de los entregables de `cv2.7`, H-526);
+  NULL («sin determinar») si el título no tiene sustantivo (9 %, H-528).
+- Revisión a mano de 30 tipos: 81 % de los vecinos son del mismo tipo; 19 + 2 parciales de 30 agrupaciones con sentido.
+
+### 15.2 Grupos de tipo: «de catálogo» o «héroe» (D-473)
+
+- **Grupo de tipo** (`type_group`): todos los clústeres PRODUCT del build con el mismo sustantivo, partidos por enlace
+  promedio (UPGMA) del coseno de sus centroides de título con corte **0.60** (separa consola de carro / de videojuegos,
+  peluche de juguete / que respira, reloj de pulso / smartwatch / de pared). Ids propios de cada medición.
+- **Clase** (`type_kind`): **catálogo** con ≥ 10 modelos, ≥ 6 proveedores y ≥ 1.6 modelos por proveedor (en un tipo de
+  catálogo cada proveedor ofrece varios modelos: relojes, camisetas, perfumes, bolsos, gorras); si no, **héroe**
+  (H-529: 25/30 en una muestra revisada a mano; 17/18 con los ejemplos del dueño).
+
+### 15.3 Uso en la lista (API y UI)
+
+| parámetro de `/api/v2/winners/` | qué hace |
+|---|---|
+| `type_level=low,mid,high` | nivel de competencia del tipo (también en los conteos de los chips) |
+| `max_type_suppliers=N` | como mucho N proveedores del tipo |
+| `ordering=score_type` | con `max_suppliers`: banda de seguridad, luego menos competencia del tipo, luego valor (D-506) |
+| `ordering=type` | menos proveedores del tipo primero |
+| `exclude_catalog=1` | quita los tipos de catálogo (la UI de Ganadores lo manda por defecto, D-515) |
+| `group_catalog=1` | una tarjeta por grupo de catálogo: su mejor fila en el orden de la lista, con `in_list` |
+| `type_group=<id>`, `type_kind=` | los modelos de un grupo; solo héroe o solo catálogo |
+
+`GET /api/v2/catalog/` («Catálogo por tipo», D-515): los grupos de catálogo con sus modelos únicos en las vistas
+(`max_suppliers`, `deliverable`, `min_margin`, `q`, `ordering=models|suppliers|price`). La UI: en Ganadores, línea
+«Competencia del tipo …» en la tarjeta, sección con ejemplos en el panel, selector de nivel, casilla «incluir tipos de
+catálogo»; ruta nueva `/v2/catalogo`.
+
+### 15.4 Resultado en `cv2.7`
+
+SECCION_WV2_RESULTADO
+
+### 15.5 Limitaciones y cómo re-ejecutar
+
+Sustantivo equivocado con marcas o palabras inglesas, sustantivos ambiguos, 9 % sin sustantivo, un solo corte de
+grupo para todos los sustantivos y la foto sin usar (evidencia §9; mejoras en D-509). Los grupos no dependen de la
+puntuación: `score_winners_v2` sin `--rebuild` los conserva; con `--rebuild` hay que volver a medir.
+
+```bash
+py manage.py migrate saturation_engine 0026
+OPENBLAS_NUM_THREADS=4 py manage.py score_type_competition --build cv2.8 [--dry-run] [--scope views|explorer|deliverable] --json-out r.json
+py scripts/analysis/type_competition_report.py --build cv2.8 --m 2 --min-margin 20000 --top 20 --out informe.md
+py -m pytest -q tests/test_type_competition.py tests/test_api_v2.py
+```

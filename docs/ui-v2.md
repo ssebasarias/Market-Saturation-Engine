@@ -177,9 +177,22 @@ del tipo primero, sin medir al final). Ambos filtros entran también en `explore
 traen `type_competition` (o `null`): `version`, `suppliers`, `listings`, `level` (`null` = tipo sin determinar),
 `noun`, `noun_suppliers`, `own_identities`, `nearest_other_sim`, `examples` (hasta 5 listados de otros proveedores:
 `product_id`, `title`, `sim`). El meta trae `type_version` y, con `max_suppliers` o `type_counts=1`,
-`type_counts = {"low", "mid", "high", "none"}` de la lista **sin** el filtro `type_level` (para el selector). La UI
-muestra la línea «Competencia del tipo …» en la tarjeta, la sección con ejemplos en el panel y el selector
-«Competencia del tipo» y dos órdenes nuevos en la barra del explorador.
+`type_counts = {"low", "mid", "high", "none", "kind_catalog", "kind_hero", "kind_none", "catalog_groups"}` de la lista
+**sin** el filtro `type_level` (para los selectores). La UI muestra la línea «Competencia del tipo …» en la tarjeta,
+la sección con ejemplos en el panel y el selector «Competencia del tipo» y dos órdenes nuevos en la barra del
+explorador.
+
+**Tipos «de catálogo» y «héroe» (D-473, D-515, D-507).** Cada clúster medido trae su grupo de tipo
+(`type_competition.group`: `id`, `noun`, `label` = título del modelo más central, `models`, `identities`, `mpi`,
+`kind` = `catalog` / `hero`, `in_list`) y `type_competition.kind`. Parámetros: `exclude_catalog=1` (quita los de
+catálogo; conserva los no medidos), `group_catalog=1` (una tarjeta por grupo de catálogo: su mejor fila en el orden de
+la lista, con `in_list` = filas del grupo en la lista), `type_group=<id>` (los modelos de un grupo; desactiva la
+agrupación) y `type_kind=catalog|hero`. La página de Ganadores manda `exclude_catalog=1` por defecto (casilla «incluir
+tipos de catálogo», que los muestra agrupados con «ver los N»). `GET /api/v2/catalog/` («Catálogo por tipo», ruta
+`/v2/catalogo`): una fila por grupo de catálogo con `models_in_list` (modelos en las vistas con los filtros),
+`deliverable`, `models_in_build`, `identities`, `mpi`, `price_min`, `price_max`, `image`, `example_title`,
+`example_cluster_id`; parámetros `max_suppliers`, `deliverable`, `min_margin`, `q` (sustantivo, etiqueta o título) y
+`ordering=models|suppliers|price`; al abrir un tipo, la UI pide `/api/v2/winners/?max_suppliers=m&type_group=<id>`.
 
 **Búsqueda (`q`, también en `families`).** El texto se parte en palabras (hasta 8) y **todas** deben coincidir, en
 cualquier orden, con el título canónico, el `concept_key`, o el título / `title_core` (sin acentos) del listado
