@@ -476,6 +476,10 @@ def verif_manifest_lines(v: Mapping, records: Sequence[Mapping]) -> list[str]:
         f"{st.get('text_with_visual_pair', 0)}.",
         f"- `verif:text`: {st.get('text_in_candidate_pairs', 0)} ya eran pares candidatos; "
         f"{st.get('text_other_outside_build', 0)} con el otro listado fuera del build (cargado después del corte).",
+        f"- Cola más estrecha (D-455): tope por identidad {opts.get('max_per_identity')} (0 = sin tope), piso de "
+        f"título {opts.get('min_title')}, piso de visual {opts.get('min_visual')} (0.0 = sin piso); pares "
+        f"descartados por el tope de identidad: {st.get('dropped_by_identity_cap', 0)}; por los pisos: "
+        f"{st.get('dropped_by_floor', 0)}.",
     ]
     if v.get("dropped_without_brief"):
         lines.append(f"- Pares sin ficha de producto (no exportados): {v['dropped_without_brief']}.")
