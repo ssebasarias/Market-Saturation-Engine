@@ -46,7 +46,7 @@ chain (continuous ``p_low`` = P(S ≤ 2) descending, oldest ``product_id``, ``cl
 Neither the gate nor bands nor deliverables change; only the order among ties.
 
 ``ranking-v4`` (D-472 (a), D-500…D-504, H-520…H-524; ``docs/winners-v2.md`` §12.10) never uses the supplier's
-**suggested** price to filter or order: the owner (28 sep) and H-520/H-521 show it is inflated and not a market price
+**suggested** price to filter or order: the owner (28 sep) and H-520 show it is inflated and not a market price
 (between suppliers of the same product it is *more* dispersed than the cost). Value comes from the **cost** (the
 supplier price the dropshipper pays, ``sale_price``) and its **price position** among products of the same type —
 title neighbours of ``candidate_pairs`` (lanes ``PEER_LANES``) from *other* supplier identities, outside the cluster
@@ -56,7 +56,7 @@ title neighbours of ``candidate_pairs`` (lanes ``PEER_LANES``) from *other* supp
 when they are comparable, else the own cost; waived with demonstrated demand) and ``caro_para_su_tipo`` (cost ≥
 ``overpriced_ratio`` × the median of ≥ ``min_peers_overpriced`` peers). Peers are *comparable* when there are ≥
 ``min_peers`` and the cost is ≥ ``comparable_min_ratio`` × their median (a supplier of the very same product is
-almost never cheaper than that, H-523): a product far cheaper than its title neighbours is another product (smaller,
+almost never cheaper than that, H-522): a product far cheaper than its title neighbours is another product (smaller,
 other quality, an accessory). Order: ``band + position_bucket/10 + established/100 + position_fraction/10⁴`` (5 =
 among the 20 % cheapest of its type … 1 = the 20 % most expensive; no comparable peers = neutral 0.5), with a fifth
 established signal ``demand`` (private-inventory rotation ≥ 1 unit) and the ranking-v3 demand tie-break. The suggested price and the margins are still computed and stored in
@@ -224,10 +224,10 @@ RANKINGS[RANKING_V4]["gate"].update({
         "max_markup": 3.2,
         "demand_exempt_rotation": 50.0,
         # a cost < 0.5 x the peer median: another product, not a cheaper supplier of the same type (only 1.1 % of
-        # the suppliers of the very same product are that cheap, H-523)
+        # the suppliers of the very same product are that cheap, H-522)
         "comparable_min_ratio": 0.5,
         # a supplier charging >= 2x the median of >= 10 same-type products from other suppliers; >= 2x the median is
-        # rare even among suppliers of the very same product (2.3 %, H-523)
+        # rare even among suppliers of the very same product (2.3 %, H-522)
         "overpriced_ratio": 2.0,
         "min_peers": MIN_PEERS_POSITION,
         "min_peers_overpriced": 10,
