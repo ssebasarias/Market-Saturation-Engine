@@ -41,7 +41,7 @@ Piezas puras de ``sg-v2``: ``parse_upload_name``, ``generic_upload_name``, ``tit
 la BD es ``load_catalog_evidence``.
 
 No son señal de identidad (no se usan): las bodegas (``warehouse_product``; la 7582 la comparten 20 cuentas, H-248;
-en ``mse_dev`` cada cuenta tiene la suya: ni las parejas del mismo teléfono comparten bodega, H-455), la categoría, el
+en ``mse_dev`` cada cuenta tiene la suya: 4 de las 157 parejas de ``sg-v1`` comparten una, H-455), la categoría, el
 plan ni el logo.
 """
 
@@ -397,8 +397,8 @@ GROUPING_V2: dict = {
     **GROUPING_V1,
     "version": "sg-v2",
     # co_upload: mínimo de productos (del lado con menos) subidos a la vez con la misma foto o el mismo archivo
-    # original por las dos cuentas; con 3 no se une ninguna de 60 parejas al azar que comparten una foto de fábrica
-    # y sí 11 de las 13 parejas de b08 (H-452); con 2 entran 17 parejas más, 11 dudosas (H-453)
+    # original por las dos cuentas; con 3 (y name_catalog) no se une ninguna de 60 parejas al azar que comparten una
+    # foto de fábrica y sí 12 de las 14 parejas de b08 (H-451, H-452); con 2 entran 17 enlaces más, 12 dudosos
     "link_co_upload": 3,
     "co_upload_window_s": 600,  # «a la vez»: primeras subidas a ≤ 10 min (H-450)
     # un pHash compartido por más cuentas que esto es una foto de plantilla / de fábrica muy repetida: no cuenta
