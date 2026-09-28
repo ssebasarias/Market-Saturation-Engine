@@ -12,7 +12,7 @@ import numpy as np
 import pytest
 
 from saturation_engine.services.clustering_v2 import bands as bd
-from saturation_engine.services.clustering_v2.config import BANDS_CONFIGS, BANDS_V3, BANDS_V4, SCORER_V2
+from saturation_engine.services.clustering_v2.config import BANDS_CONFIGS, BANDS_V3, BANDS_V4, BANDS_V4PG, SCORER_V2
 
 from .test_bands_v2 import CASES
 
@@ -224,3 +224,20 @@ def test_bands_v4_equals_bands_v3_on_the_other_rules():
     same = a.reason != "VISUAL_TITLE"
     assert a.band[same].tolist() == b.band[same].tolist() and a.reason[same].tolist() == b.reason[same].tolist()
     assert (b.band[~same] != bd.ACCEPT).all() or set(b.reason[~same & (b.band == bd.ACCEPT)]) <= {"VISUAL_JACCARD"}
+
+
+# =============================================================================
+# bands-v4pg: only the PRICE_GAP part (D-381)
+# =============================================================================
+def test_bands_v4pg_is_bands_v3_plus_the_price_gap_part():
+    assert BANDS_CONFIGS["bands-v4pg"] is BANDS_V4PG and BANDS_V4PG["version"] == "bands-v4pg"
+    diff = {k for k in set(BANDS_V3) | set(BANDS_V4PG) if BANDS_V3.get(k) != BANDS_V4PG.get(k)}
+    assert diff == {"version", "price_gap_same_photo_needs_text", "same_photo_price_blocks_scorer"}
+    assert BANDS_V4PG["visual_title_enabled"] is True
+
+
+def test_bands_v4pg_keeps_visual_title_and_rescues_same_photo_prices():
+    assert classify([VT_SAME, VT_DIFFERENT], BANDS_V4PG) == [("ACCEPT", "VISUAL_TITLE")] * 2
+    assert classify([ZAPATERO, TERMO], BANDS_V4PG) == [("GRAY", bd.R_GRAY_SAME_PHOTO_PRICE)] * 2
+    assert classify([COMBO, REPLICA, MARKER], BANDS_V4PG) == [("REJECT", "PRICE_GAP")] * 3
+    assert classify([PACK], BANDS_V4PG) == [("GRAY", bd.R_GRAY_PACK_PRICE)]

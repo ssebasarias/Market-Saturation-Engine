@@ -144,9 +144,19 @@ BANDS_V4: dict = {
     "same_photo_price_blocks_scorer": True,
 }
 
+#: Pair bands ``bands-v4pg`` — **proposal** of the agente-bandas-3 (D-381): only part (b) of ``bands-v4`` (the PRICE_GAP
+#: with the same photo) on top of ``bands-v3``; ``VISUAL_TITLE`` keeps accepting. The partition and the prior of the
+#: winners model barely move (docs/evidencia/2026-09-26-bands-v4.md §F-§G).
+BANDS_V4PG: dict = {
+    **copy.deepcopy(BANDS_V3),
+    "version": "bands-v4pg",
+    "price_gap_same_photo_needs_text": True,
+    "same_photo_price_blocks_scorer": True,
+}
+
 #: Named band configurations (``build_clusters_v2 --bands``).
 BANDS_CONFIGS: dict[str, dict] = {"bands-v1": BANDS_V1, "bands-v2": BANDS_V2, "bands-v2vt": BANDS_V2VT,
-                                  "bands-v3": BANDS_V3, "bands-v4": BANDS_V4}
+                                  "bands-v3": BANDS_V3, "bands-v4": BANDS_V4, "bands-v4pg": BANDS_V4PG}
 
 #: Agglomerative clustering (D-040/D-014 + D-061…D-064).
 CLUSTER_V1: dict = {
