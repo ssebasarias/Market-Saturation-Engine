@@ -1,0 +1,17 @@
+=== D-468 ranking-v3 demand tie_break: simulacion en memoria sobre cv2.7 (solo lectura) ===
+build=cv2.7 ranking_version persistido=ranking-v2m (formula de orden identica a ranking-v3)
+grupo de empate en el limite del top-100: score=3.5201, 140 filas (rangos 21..160)
+top-100 actual vs nuevo: 3 salen, 3 entran, 97 se mantienen (3/100 = 3.0% cambia)
+clusters con rotacion>0 -- actual top-100: 1  nuevo top-100: 1
+clusters con alguna entrada de inventario privado (entries>0) -- actual top-100: 4  nuevo top-100: 7
+clusters del grupo de 140 con rotacion>0: 1/140; con alguna entrada: 6/140
+cluster_id que salen del top-100: [528498, 529419, 530206]
+cluster_id que entran al top-100 (entries, n_users, rotation): [(534598, 1, 1, 0.0), (540346, 90, 1, 0.0), (566354, 1, 1, 0.0)]
+las 7 filas con alguna entrada de inventario privado en el rango 1..160 (rank_v2 actual, entries, n_users, stock, rotation):
+  cluster=510672 rank_v2_actual=70 entries=13 n_users=13 stock=20.0 rotation=36.0
+  cluster=482409 rank_v2_actual=6 entries=3 n_users=1 stock=598.0 rotation=0.0
+  cluster=517333 rank_v2_actual=83 entries=1 n_users=1 stock=800.0 rotation=0.0
+  cluster=520735 rank_v2_actual=85 entries=4 n_users=1 stock=200.0 rotation=0.0
+  cluster=534598 rank_v2_actual=105 entries=1 n_users=1 stock=500.0 rotation=0.0
+  cluster=540346 rank_v2_actual=114 entries=90 n_users=1 stock=4500.0 rotation=0.0
+  cluster=566354 rank_v2_actual=133 entries=1 n_users=1 stock=472.0 rotation=0.0
