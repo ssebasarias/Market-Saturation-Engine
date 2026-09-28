@@ -1,0 +1,27 @@
+-- 6.5 s
+build_version | n_clusters | with_category
+cv2.7 | 141166 | 114232
+cv2.8 | 172556 | 0
+-- 2 filas
+category_primary | v1 | v2 | v3 | v4
+Moda | 1998 | 2882 | 3304 | 3668
+Vehículos | 1737 | 2053 | 2167 | 2263
+Hogar | 1281 | 1876 | 2121 | 2289
+Belleza | 1311 | 1812 | 2103 | 2263
+Bienestar | 1241 | 1750 | 2048 | 2256
+Tecnologia | 1069 | 1687 | 1987 | 2197
+Jugueteria | 695 | 1190 | 1465 | 1649
+Bisutería | 658 | 1036 | 1165 | 1275
+Ropa Deportiva | 690 | 1019 | 1167 | 1261
+Salud | 727 | 942 | 1146 | 1241
+Otro | 694 | 941 | 1046 | 1120
+Herramientas | 496 | 842 | 1000 | 1092
+Deportes | 581 | 841 | 967 | 1047
+Sex Shop | 400 | 594 | 677 | 737
+Cocina | 308 | 567 | 678 | 767
+Bebé | 221 | 351 | 427 | 479
+Natural Home | 228 | 324 | 392 | 433
+Mascotas | 206 | 291 | 331 | 353
+Navidad | 117 | 165 | 190 | 203
+Aseo | 79 | 122 | 144 | 152
+-- 20 filas
