@@ -3,14 +3,17 @@
 // los productos que, con alta probabilidad, venden como mucho esos proveedores, con su costo, su posición de precio
 // frente a productos parecidos y un puntaje. D-472 (a): el precio sugerido del proveedor (y la «ganancia» que sale de
 // él) suele estar inflado: se muestra como dato secundario «no verificado» y ya no es filtro ni orden por defecto.
-import { Users, ShieldCheck, TrendingUp, Package, Info, Star, AlertTriangle, Layers, LayoutGrid } from 'lucide-react'
+import { Users, ShieldCheck, TrendingUp, Package, Info, Star, AlertTriangle, Layers, LayoutGrid, Search } from 'lucide-react'
 import { Img, fmtN, money, pct, plural, dominioLabel, GATE_LABEL } from './shared.jsx'
 
 export const MAX_SUPPLIERS = [1, 2, 3, 4]
 
+// D-541 (propuesta): por defecto, dentro de la misma seguridad, primero los conceptos que venden menos proveedores
 export const EXPLORER_ORDERINGS = [
+  ['score_concept', 'Puntaje, menos proveedores del concepto primero'],
   ['score_m', 'Puntaje (seguridad, precio, señales)'],
   ['score_type', 'Puntaje, menos competencia del tipo primero'],
+  ['concept', 'Menos proveedores del concepto'],
   ['type', 'Menos competencia del tipo'],
   ['p_m', 'Más seguro'],
   ['position', 'Más barato frente a parecidos'],
@@ -32,6 +35,47 @@ export const SEEN_OPTIONS = [['', 'Proveedores vistos: cualquiera'], ['1', 'Vist
 // Competencia del tipo tipo-v1 (D-505…D-506): proveedores que venden productos del mismo tipo, no del mismo modelo.
 export const TYPE_LEVEL_LABEL = { low: 'baja', mid: 'media', high: 'alta' }
 export const TYPE_LEVEL_OPTIONS = [['', 'cualquiera'], ['low', 'baja (≤ 10)'], ['low,mid', 'baja o media (≤ 40)'], ['mid', 'media (11–40)'], ['high', 'alta (> 40)']]
+
+// Competencia por concepto concepto-v1 (D-535, D-540…D-544): proveedores que venden lo que un dropshipper buscaría
+// en Dropi («pasta dental hidroxiapatita»), en todo el catálogo, aunque estén en otros clústeres o con otra marca.
+export const CONCEPT_LEVEL_LABEL = { low: '≤ 3', mid: '4–6', high: '7–12', saturated: '> 12' }
+export const CONCEPT_LEVEL_OPTIONS = [['', 'cualquiera'], ['low', '≤ 3 proveedores'], ['low,mid', '≤ 6 proveedores'],
+  ['low,mid,high', '≤ 12 proveedores'], ['saturated', 'saturado (> 12)'], ['unknown', 'sin determinar']]
+
+// «Buscando "pasta dental hidroxiapatita" en Dropi hay 13 proveedores»
+export function ConceptLine({ c, long = false }) {
+  if (!c) return null
+  const q = (c.queries || [])[0] || c.noun || ''
+  const others = (c.queries || []).slice(1)
+  const n = c.suppliers
+  const who = `${fmtN(n)} ${n === 1 ? 'proveedor' : 'proveedores'}`
+  if (!c.level) {
+    return (
+      <div className="sx-concept" title={`El título es un nombre o una marca: no reconocimos qué producto es, así que no sabemos cuántos venden algo equivalente. Buscando «${q}» hay ${who}.`}>
+        <Search size={13} /><span>Concepto <b>sin determinar</b>{q && <span className="v2-muted"> · buscando «{q}» hay {who}</span>}</span>
+      </div>
+    )
+  }
+  const tip = `Búsquedas de un dropshipper en Dropi: ${(c.queries || []).map((x) => `«${x}»`).join(', ')}. `
+    + `${who} venden este concepto en todo el catálogo (misma función y mismo gancho, de cualquier marca)`
+    + (c.clusters > 1 ? `, repartidos en ${fmtN(c.clusters)} productos distintos de la lista.` : '.')
+    + ' ≤ 3: poca competencia; 4–6: media; 7–12: alta; > 12: saturado.'
+  return (
+    <div className={`sx-concept ${c.level}`} title={tip}>
+      <Search size={13} />
+      <span>Buscando «{q}» en Dropi hay <b>{who}</b>
+        {c.clusters > 1 && <span className="v2-muted"> en {fmtN(c.clusters)} productos</span>}
+        {long && others.length > 0 && <span className="v2-muted"> · también: {others.map((x) => `«${x}»`).join(', ')}</span>}
+      </span>
+    </div>
+  )
+}
+
+export function conceptCountLabel(value, counts) {
+  if (!counts || value === '') return ''
+  const n = value.split(',').reduce((a, k) => a + (counts[k] || 0), 0)
+  return ` (${fmtN(n)})`
+}
 
 // Strip of a catalogue group on its representative card: «Tipo de catálogo «reloj»: 89 modelos de 23 proveedores · ver los 17»
 export function CatalogStrip({ g, onOpenGroup }) {
@@ -155,8 +199,9 @@ export function TodosHelp() {
           3–4; <b>alta</b> = pasa la compuerta de valor pero lo más probable es que haya más de 4 proveedores;
           <b>descartable</b> = la compuerta de valor lo rechazó (precio, margen, stock, título o foto) o ya se ve
           muy saturado (5 o más proveedores vistos, o sin listados vendibles: el explorador no lo evaluó).</li>
-        <li>Dentro de cada nivel, primero los de menos competencia del tipo (mismo criterio de «competencia del
-          tipo», ver abajo) y luego el puntaje ★ (seguridad de su propia vista + valor + señales).</li>
+        <li>Dentro de cada nivel, primero los conceptos que venden menos proveedores («buscando … en Dropi hay N»),
+          luego los de menos competencia del tipo y luego el puntaje ★ (seguridad de su propia vista + valor +
+          señales).</li>
         <li>«Todos» no es un límite de 20 o 50: trae cada clúster de producto del build con la compuerta de valor
           evaluada, paginado — usa el resumen de arriba para saltar directo a un nivel.</li>
         <li>Por defecto solo se listan productos <b>héroe</b> (no de catálogo); «incluir tipos de catálogo» los
@@ -200,6 +245,13 @@ export function ExplorerHelp({ m }) {
           que se vende sola). Relojes, camisetas, perfumes, bolsos, gorras… son tipos <b>de catálogo</b>: muchos modelos
           intercambiables (como camisetas verdes, rojas y azules); están en la página «Catálogo por tipo». Con «incluir
           tipos de catálogo» también aparecen aquí, una tarjeta por tipo («ver los N» abre sus modelos).</li>
+        <li><b>Buscando «…» en Dropi hay N proveedores</b> (competencia por concepto): lo que harías tú antes de
+          probar el producto. Buscamos el concepto (el tipo de producto + lo que lo hace único, con sinónimos, inglés y
+          errores de escritura: «pasta dental hidroxiapatita», «hydroxyapatite») en todo el catálogo y contamos los
+          proveedores que lo venden, aunque sean otra marca o estén en otra tarjeta. ≤ 3: poca competencia; 4–6: media;
+          7–12: alta; más de 12: saturado. «Sin determinar»: el título es un nombre o una marca y no sabemos qué
+          producto es. Por defecto la lista pone primero, dentro de la misma seguridad, los conceptos con menos
+          proveedores.</li>
         <li><b>Competencia del tipo</b>: cuántos proveedores venden productos del <i>mismo tipo</i> con un título
           parecido (p. ej. otros relojes de dama), aunque no sean el mismo modelo. El cliente compara con todos ellos:
           baja ≤ 10 proveedores, media 11–40, alta &gt; 40. «Orden: puntaje, menos competencia del tipo primero» pone,
@@ -274,6 +326,7 @@ export function ExplorerCard({ w, m, onOpen, onOpenGroup, nivelBadge }) {
         </div>
 
         <CatalogStrip g={w.type_competition?.group} onOpenGroup={onOpenGroup} />
+        <ConceptLine c={w.concept_competition} />
         <TypeLine t={w.type_competition} />
 
         {x.p_le && (
