@@ -170,6 +170,14 @@ class WinnersV2View(APIView):
             qs = qs.filter(cluster__dominio_uso__in=dominios)
             value_q &= Q(cluster__dominio_uso__in=dominios)
 
+        # D-472 (b): categoría de Dropi limpia del clúster (cluster.category_primary), no la
+        # taxonomía LLM de concept-v2 (dominio_uso, arriba). Varios valores separados por coma
+        # («Salud y Bienestar,Belleza»): el listado sale con cualquiera de ellas.
+        categorias = split_param(params.get("categoria"))
+        if categorias:
+            qs = qs.filter(cluster__category_primary__in=categorias)
+            value_q &= Q(cluster__category_primary__in=categorias)
+
         q = (params.get("q") or "").strip()
         if q:
             # Every word must match (in any order) the title, the concept key or the

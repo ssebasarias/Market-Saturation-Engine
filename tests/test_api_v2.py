@@ -1103,3 +1103,41 @@ class VerificationBasisTests(V2Base):
         fam = self.client.get(f"/api/v2/clusters/{self.fam_pets.pk}/").json()
         assert {c["cluster_id"]: c["winner"]["verification_basis"] for c in fam["children"]} == {
             self.c_brush.pk: "scorer", self.c_fountain.pk: "mixed"}
+
+
+@pytest.mark.django_db
+class CategoryPrimaryTests(V2Base):
+    """D-472 (b): clusters_v2.category_primary — the Dropi category filter, independent of
+    dominio_uso (concept-v2's LLM taxonomy, exercised elsewhere in this file)."""
+
+    @classmethod
+    def setUpTestData(cls):
+        super().setUpTestData()
+        ClusterV2.objects.filter(pk=cls.c_brush.pk).update(category_primary="Mascotas")
+        ClusterV2.objects.filter(pk=cls.c_fountain.pk).update(category_primary="Hogar")
+        # c_f9 stays without one (category_primary NULL): exercises "sin categoría" in the response.
+
+    def ids(self, url):
+        r = self.client.get(url)
+        assert r.status_code == 200, r.content
+        return [c["cluster_id"] for c in r.json()["results"]]
+
+    def test_card_carries_category_primary_independent_of_dominio_uso(self):
+        card = self.client.get("/api/v2/winners/").json()["results"][0]
+        assert card["cluster_id"] == self.c_brush.pk
+        assert card["category_primary"] == "Mascotas"
+        assert card["dominio_uso"] == "mascotas"  # both fields coexist (D-472 (b))
+
+        f9_card = next(c for c in self.client.get("/api/v2/winners/?candidate=0").json()["results"]
+                        if c["cluster_id"] == self.c_f9.pk)
+        assert f9_card["category_primary"] is None
+
+    def test_categoria_filter_single_and_multi_value(self):
+        assert self.ids("/api/v2/winners/?categoria=Mascotas") == [self.c_brush.pk]
+        assert set(self.ids("/api/v2/winners/?categoria=Mascotas,Hogar")) == {self.c_brush.pk, self.c_fountain.pk}
+        assert self.ids("/api/v2/winners/?categoria=No Existe") == []
+
+    def test_overview_categorias_list_mirrors_dominios_shape(self):
+        d = self.client.get("/api/v2/overview/").json()
+        by_cat = {x["category_primary"]: x["n_winners"] for x in d["categorias"]}
+        assert by_cat == {"Mascotas": 1, "Hogar": 1}  # c_f9 excluded: category_primary is NULL

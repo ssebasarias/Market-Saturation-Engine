@@ -61,6 +61,14 @@ class OverviewV2View(APIView):
             .annotate(n=Count("cluster_id"), n_winners=Count("winner", filter=Q(winner__is_candidate=True)))
             .order_by("-n", "dominio_uso")
         )
+        # D-472 (b): categorías de Dropi limpias (cluster.category_primary), no la taxonomía LLM de
+        # concept-v2 (dominios, arriba) — misma forma de respuesta para reusar la UI del filtro.
+        categorias = list(
+            product_clusters.exclude(category_primary=None)
+            .values("category_primary")
+            .annotate(n=Count("cluster_id"), n_winners=Count("winner", filter=Q(winner__is_candidate=True)))
+            .order_by("-n", "category_primary")
+        )
 
         concepts = {"available": False, "products_with_card": None, "products_with_concept": None,
                     "coverage_pct": None, "sellable_by_llm": None, "n_concepts": None}
@@ -118,6 +126,7 @@ class OverviewV2View(APIView):
                     "candidates_by_status": cand_status,
                 },
                 "dominios": dominios,
+                "categorias": categorias,
                 "concepts": concepts,
                 "candidate_pairs": _optional_count(ot, "candidate_pairs"),
                 "pair_judgments": _optional_count(ot, "pair_judgments"),
