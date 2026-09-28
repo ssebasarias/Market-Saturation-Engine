@@ -1,7 +1,9 @@
 # Informe del día y la noche del 25 al 26 de septiembre de 2026 (para el dueño)
 
-> Borrador vivo: se actualiza en cada hito y se entrega cuando el dueño lo pida. Última actualización: 2026-09-26 06:50 (build de la mañana `cv2.7` publicado y verificado).
+> Borrador vivo: se actualiza en cada hito y se entrega cuando el dueño lo pida. Última actualización: 2026-09-26 09:32 (cierre a petición tuya; ver §10).
 > Todo lo que se afirma tiene evidencia en `docs/evidencia/` o en la bitácora (`docs/bitacora/`). Lenguaje llano; los detalles técnicos están enlazados.
+
+> **Actualización 09:32:** paré todo de forma segura cuando lo pediste (§10). La lista que hay que probar sigue siendo la de `cv2.7` (§2 y §8). Lo nuevo de esta mañana está en §9 y §10: medimos las reglas automáticas con 400 pares más y una de ellas (la que fusiona por «foto parecida y título parecido») acierta solo 43 %; ya está diagnosticada y hay una rama a medias para corregirla.
 
 ## 1. En una página
 
@@ -37,7 +39,7 @@
 ## 5. Números (con fuente)
 | Qué | Anoche | Ahora | Fuente |
 |---|---|---|---|
-| Productos en la base | 25,958 | ≈ 200,000 (+ segunda pasada en curso) | logs del loader, `estado-actual.md` |
+| Productos en la base | 25,958 | 190,085 (+ segunda pasada en curso; corregido, ver §9) | logs del loader, `estado-actual.md` |
 | Catálogo real estimado | desconocido | 243,200 ± 1,500 | H-280, `05-anexo-mediciones` |
 | Cobertura del build | 11 % (`cv2.3`) | 45 % (`cv2.5`) → **69 % (`cv2.7`)** | H-214, H-280, refresco |
 | Etiquetas de pares | 0 | 1,554 (CLAUDE; 654 de ellas verifican los top-100 de `cv2.5` y `cv2.7`) | `2026-09-25-etiquetas-claude.md` |
@@ -75,3 +77,25 @@
 - Segunda pasada del catálogo: página 1,442 de ≈ 4,688 a las 08:41, cero bloqueos; termina hacia las 18:30. Después: vectorizar lo nuevo y construir `cv2.8` con ≈ 86 % del catálogo.
 - Cifra corregida: la base tiene 190,085 productos (no «≈ 205,000» como decía el borrador de las 06:45).
 
+- 09:02 **hallazgo importante del lote `b06`**: de las tres reglas automáticas medidas, la que descarta pares con poca señal acierta 96 % (bien), pero la que **fusiona** dos productos por «foto parecida y título parecido» acierta solo **43 %**: en el build actual eso son del orden de 80,000–130,000 fusiones falsas, que restan unicidad a candidatos reales. La regla que descarta «misma foto con precios muy distintos» acierta 64 %: falla sobre todo con perfumes originales frente a réplicas (misma foto, precio 4–7×) y con precios absurdos. Ya hay un agente ajustando las reglas (`bands-v4`) con estas 1,854 etiquetas; si mejora con datos, el build de la tarde (`cv2.8`) sale con las reglas nuevas. Nueva convención: original y réplica con la misma foto se etiquetan como productos distintos.
+
+- 09:11 lote `b07`: la otra regla de fusión automática («fotos casi idénticas») acierta 90 %: se mantiene. El foco queda en la regla de «foto parecida y título parecido» (43 %). Etiquetas acumuladas: 1,954.
+
+## 10. Cierre (09:32, a petición tuya)
+
+**Qué paré y cómo queda (todo reanudable sin perder trabajo):**
+- **Scraper (segunda pasada del catálogo):** iba por la página 1,671 de ≈ 4,688 (36 %), con 79,396 productos vistos en esta pasada y **cero bloqueos** en dos días. Guarda su posición cada 20 páginas; al relanzarlo sigue solo. Le quedan ≈ 9 horas de recorrido.
+- **Cargador a la base:** parado entre ciclos; quedan 11 archivos (≈ 9,000 productos) que entrarán en el primer ciclo cuando se relance.
+- **Vectorizador (fotos → vectores en la GPU):** estaba al día; nada pendiente.
+- **Corrección de huellas de fotos:** interrumpida a la mitad; se puede repetir sin riesgo (solo toca lo que falta).
+- **Sesión en Dropi del navegador:** cerrada. No queda ningún proceso corriendo en el PC (comprobado a las 09:23).
+- **Agentes:** el que ajustaba las reglas de fusión se detuvo con un informe parcial guardado en su rama (`feat/bands-v4`); no se fusionó nada a medias.
+
+**Estado de los resultados:**
+- La lista para el tester es la de `cv2.7` (§8): 22,710 productos «entregables», top-100 verificado foto a foto. No cambió esta mañana.
+- Etiquetas: 1,954 pares etiquetados con mi criterio (400 más que a las 06:45). Con ellas medimos por primera vez cada regla automática del sistema: las de «fotos casi idénticas» (90 %), «huella de foto igual» (90 %) y «poca señal, descartar» (96–98 %) funcionan; **la de «foto parecida + título parecido» fusiona mal más de la mitad de las veces** (43 %) y es el siguiente arreglo; la de «misma foto, precio muy distinto» descarta mal 1 de cada 3 (64 %), sobre todo con perfumes originales frente a réplicas y con precios absurdos.
+- Cifra corregida: la base tiene 190,085 productos (no ≈ 200,000 como decía este informe antes).
+
+**Lo que sigue cuando digas (en este orden):** relanzar cargador → scraper → vectorizador; anotar el lote `b08` (verificación de los 300 primeros candidatos, ya exportado); cuando acabe la segunda pasada, construir `cv2.8` con ≈ 86 % del catálogo; decidir si antes se completa la corrección de la regla de fusión (`bands-v4`).
+
+**Decisiones que solo puedes tomar tú:** están en §6 más dos nuevas de hoy: compactar el disco virtual de Docker (235 GB) y decidir si se completa `bands-v4` antes de `cv2.8`.

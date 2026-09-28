@@ -39,3 +39,7 @@ Muestra aleatoria por `md5(semilla:pid_a:pid_b)`, semilla `d314`. «población»
 | 1048954 | main | HTTP 403 |
 | 1822850 | g1 | HTTP 403 |
 | 1822850 | g2 | HTTP 403 |
+
+## Resultado (09:02)
+
+Anotado por 5 anotadores Opus (partes de 60) e importado con `import_claude_labels.py --strict`: 300 etiquetas (203 DIFFERENT, 59 SAME, 18 VARIANT, 20 UNSURE). Tres pares de la parte 1 reetiquetados a DIFFERENT/baja por D-370 (original vs réplica). Precisión por regla en `../../precision-reglas-cv2.7-b06.md`: `LOW_SIGNAL` 96 %, `VISUAL_TITLE` 43 % (H-390), `PRICE_GAP` misma foto 64 % (H-391).

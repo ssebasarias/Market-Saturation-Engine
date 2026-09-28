@@ -1,0 +1,61 @@
+pair_id,pid_a,pid_b,label,confidence,reason
+911585-1867343,911585,1867343,DIFFERENT,media,A casco tipo gorro acolchado con ranuras; B protector abierto de bandas con correas; otro diseño
+600056-1225289,600056,1225289,DIFFERENT,media,cinturón térmico rosado; A pantalla LED rectangular verde y correa gris; B display redondo y correa negra
+128972-419544,128972,419544,DIFFERENT,alta,proyector astronauta de pie con control vs astronauta sentado (título B lo dice); otro modelo
+1681183-2126594,1681183,2126594,SAME,alta,mismo quitamotas verde recargable; mismo cabezal y mango; misma serie de fotos
+599949-1831899,599949,1831899,SAME,media,misma almohada de rodillas forma corazón; funda blanca con ribete azul; A muestra además el núcleo azul
+343649-1675680,343649,1675680,DIFFERENT,media,misma foto del afilador rojo/negro pero título B es combo cuchillos + afilador + cepillo
+1748310-1776014,1748310,1776014,SAME,alta,mismo termo digital LED de acero en los mismos 6 colores; misma tapa con pantalla
+911809-2169463,911809,2169463,DIFFERENT,alta,A combo cinturón ciática + mini masajeador EMS; B solo el mini masajeador; combo vs componente
+1861648-1900825,1861648,1900825,UNSURE,alta,ambas fotos son marcador PRODUCTO PRIVADO; títulos crípticos PoSto p+o vs SB ML
+1310044-1767535,1310044,1767535,DIFFERENT,baja,misma foto Acqua di Gio EDT 100 ml; A de Perfumes Originales a 300k vs B 60k; original vs réplica probable
+2037043-2208580,2037043,2208580,SAME,media,misma aspiradora 3 en 1 AS-228 negra con la misma caja y boquillas; B muestra un tubo extra
+1675026-2030268,1675026,2030268,DIFFERENT,media,B solo candado marcador pero título AGOTADO PROTECTOR de Belleza a 2k vs lámpara solar Jortan 300W
+1845846-1881950,1845846,1881950,UNSURE,alta,ambas fotos son marcador PRODUCTO PRIVADO; títulos crípticos RM X5 vs KASA BOX RM
+917004-1876593,917004,1876593,DIFFERENT,media,mismo frasco 212 Men 100 ml pero A declara réplica 1.1 a 56k y B ORIGINAL a 295k
+167785-1674483,167785,1674483,DIFFERENT,media,corrector de postura con faja; A malla con varillas azules/grises; B panel negro triangular y cruzado
+30960-46726,30960,46726,SAME,alta,mismo mini masajeador Mimo de tres patas con tapa blanca; mismos colores
+2108180-2164881,2108180,2164881,DIFFERENT,alta,plantilla Dropi Cup en ambos; A audífonos AirPods 3 vs B spray Dr. Melaxin Peel Shot
+729196-1036853,729196,1036853,SAME,media,mismo kit de 11 piezas: 5 tubos de colores; 2 manijas; 2 tobilleras; anclaje y bolsa
+289768-1973496,289768,1973496,DIFFERENT,media,misma foto de bolsas Hot Wax pero título B es combo olla depiladora + cera 100 g
+1587515-1908708,1587515,1908708,SAME,media,misma mini plancha de viaje con botón redondo blanco y placas cerámicas; B en rosado con estuche
+1281884-1636495,1281884,1636495,DIFFERENT,media,fotos rotas (GIF en blanco) en ambos; texto inequívoco: ejercitador de mandíbula x2 vs audífonos AirPods Max
+2111901-2165232,2111901,2165232,VARIANT,media,mismo tenis réplica Adidas blanco de malla con talón curvo; A franjas celestes y B lilas
+1290569-1773033,1290569,1773033,DIFFERENT,baja,misma foto Le Beau Le Parfum; A de Perfumes Originales a 420k vs B 85k; original vs réplica probable
+1311796-1906472,1311796,1906472,UNSURE,alta,ambas fotos marcador PRODUCTO PRIVADO de Life & Natura; títulos Kasabox vs Alma Botánica x4
+803822-928661,803822,928661,DIFFERENT,alta,A perfume Eros Flame 100 ml + perfumero (combo) vs B solo perfumeros probadores 8 ml
+619543-680823,619543,680823,VARIANT,media,mismo bolso pecho antirrobo FASHION con USB y candado; A negro/café y B negro; precio B 569k anómalo
+626108-1876628,626108,1876628,DIFFERENT,media,misma foto 212 VIP Men; B declara ORIGINAL a 295k vs A a 55k; original vs réplica
+377405-1592779,377405,1592779,DIFFERENT,media,clones Apple Watch Ultra correa naranja; A T800 Ultra vs B Serie 9 Ultra; otra referencia y precio x4
+2189974-2197280,2189974,2197280,DIFFERENT,media,ambas fotos marcador PRIVADO; texto inequívoco: taladro DW con 54 accesorios vs kit de correas Drako
+1474545-1831184,1474545,1831184,DIFFERENT,media,cámara PTZ solar; A 4G con dos antenas vs B A251 WiFi; otra conectividad y modelo
+1751810-1974560,1751810,1974560,DIFFERENT,alta,luminaria solar de calle; A gris con 5 franjas LED (Ares 600) vs B negra con 3 módulos LED 90W
+1606007-1714212,1606007,1714212,DIFFERENT,alta,A mini masajeador EMS mariposa suelto vs B combo rueda abdominal + mini parche
+125545-1722433,125545,1722433,DIFFERENT,media,misma foto Boss Bottled Unlimited; B ORIGINAL 200 ml a 340k vs A 46k (réplica); otro tamaño
+919001-2153848,919001,2153848,SAME,alta,misma faja de maternidad negra con banda superior y franjas elásticas; misma foto de estudio
+1476367-1972888,1476367,1972888,SAME,alta,mismo cepillo secador One Step negro con rosado y cerdas mixtas
+2084867-2226941,2084867,2226941,DIFFERENT,media,rodillera larga; A con líneas verdes y banda de velcro arriba vs B patrón gris sin banda
+601755-1920672,601755,1920672,DIFFERENT,media,misma foto del bolso antirrobo FASHION pero título A es combo bolso + reloj x8
+1993552-2181913,1993552,2181913,DIFFERENT,media,ambas fotos sello PRIVADO genérico; texto inequívoco: tote bag personalizado vs barra facial rose
+1772924-2149733,1772924,2149733,DIFFERENT,media,foto Bad Boy negro en ambos; A dice Cobalt a 65k vs B de Perfumes Originales a 300k; réplica vs original
+1876390-1944492,1876390,1944492,UNSURE,alta,ambas fotos marcador PRODUCTO PRIVADO Life & Natura; títulos CONTRA ENTREGA vs COL X400
+1628566-1822439,1628566,1822439,SAME,media,mismo proyector astronauta de pie con parlante redondo en el pecho; base y control iguales
+374135-2003824,374135,2003824,SAME,alta,mismo bombillo parlante bluetooth RGB con control de 24 teclas; A añade adaptador socket
+1909494-2057485,1909494,2057485,DIFFERENT,alta,A arrancador de batería amarillo solo en maletín vs B kit arrancador + compresor de aire
+2002235-2116345,2002235,2116345,SAME,media,misma mochila de viaje con dos bolsillos frontales horizontales y hebillas laterales; A en 4 colores
+749779-1354638,749779,1354638,DIFFERENT,alta,dispensador de huevos rodante; A de 2 niveles blanco vs B de 4 niveles beige
+2108016-2201727,2108016,2201727,DIFFERENT,alta,Curren 8415 plateado con correa de acero vs Curren 8398 esfera verde y correa de cuero
+2035528-2217905,2035528,2217905,DIFFERENT,alta,A mini teclado i8 con touchpad vs B combo teclado de teclas redondas + mouse
+1093913-2082634,1093913,2082634,DIFFERENT,media,corrector de postura; A tirantes entrelazados en X con faja vs B chaleco de malla con varillas
+702727-1945434,702727,1945434,DIFFERENT,alta,fuente para mascotas; A transparente NPET con grifo vs B blanca con tapa de acero
+959386-1529351,959386,1529351,DIFFERENT,alta,Curren 8415 cronógrafo de hombre vs Curren 9095 de mujer esfera celeste; otro modelo
+2026313-2229074,2026313,2229074,DIFFERENT,alta,cargador de batería rojo; A Foxsur vertical compacto vs B cargador horizontal Intelligent Pulse Repair
+1063656-1671221,1063656,1671221,DIFFERENT,alta,proyector astronauta; A con traje verde azulado y diseño magnético vs B blanco XL731
+308961-2225779,308961,2225779,DIFFERENT,alta,A linterna llavero COB cuadrada vs B linterna llavero con encendedor y forma distinta
+1860246-2088654,1860246,2088654,DIFFERENT,media,taladro 48V 2 baterías; A percutor angular en maletín con brocas vs B IT BLUE de otro cuerpo
+1581885-2241917,1581885,2241917,DIFFERENT,alta,aspiradora de mano; A blanca 2021XX vs B plateada/morada 4 en 1 con más boquillas
+1877467-2025335,1877467,2025335,DIFFERENT,alta,A dispensador de granos redondo giratorio 7 L vs B dispensador triple de cereales con base negra
+1101593-2210492,1101593,2210492,DIFFERENT,alta,A inflador digital portátil con asa vs B compresor de doble cilindro en maletín
+2152099-2152115,2152099,2152115,VARIANT,alta,mismo corral octagonal plegable con huellas y malla; A rojo y B rosado
+1096765-1820389,1096765,1820389,SAME,media,misma hombrera térmica negra con botón y puerto USB en el brazo y correa al pecho con hebilla
+1591453-1946632,1591453,1946632,SAME,alta,mismo corrector de postura gris con sensor octagonal en la espalda

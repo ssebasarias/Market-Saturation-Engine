@@ -264,3 +264,6 @@ No hizo falta migración: `pair_labels.source` es un `CharField` libre y `band_s
   `TRUSTED_LABEL_SOURCES` (una línea, sin borrar filas) y se reconstruye el build.
 - **Fotos.** Algunas fotos ya no existen en el CDN (403 también para `compute_image_hashes`, H-220): esos pares se
   etiquetan por texto o como `UNSURE`; `manifest.md` los lista.
+
+### Convención D-370 (2026-09-26): original frente a réplica
+Si las dos fotos (y la caja) son iguales pero un lado cuesta varias veces más y un título dice «original», «1.1», «réplica» o el proveedor se llama «originales», el par es **DIFFERENT** (confianza media; baja si solo lo sugieren el precio y la marca), con la razón «original vs réplica». Son mercados distintos y el comprador no recibe lo mismo.

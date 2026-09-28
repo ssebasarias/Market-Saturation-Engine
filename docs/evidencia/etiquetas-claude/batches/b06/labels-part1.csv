@@ -1,0 +1,61 @@
+pair_id,pid_a,pid_b,label,confidence,reason
+362306-1883666,362306,1883666,SAME,media,mismo frasco dorado 212 VIP dama y misma caja; precio 7x distinto sin pack ni tamaño en el texto
+1900825-2030717,1900825,2030717,UNSURE,alta,ambos lados solo muestran placeholder PRODUCTO PRIVADO; títulos crípticos SB ML vs It viral P+O+L
+1653287-2232405,1653287,2232405,VARIANT,media,mismo Club de Nuit Intense Man de Armaf; A dice 200 ml EDP original y B sin tamaño; cantidad de consumible
+713721-2135146,713721,2135146,DIFFERENT,alta,A tapete de agua rectangular suelto; B combo gimnasio + tapete de agua redondo
+1869917-2134639,1869917,2134639,DIFFERENT,alta,A loción capilar en spray; B lápiz de acupuntura eléctrico W-912
+680823-1469791,680823,1469791,SAME,media,mismo bolso cruzado FASHION con candado de clave y puerto USB; precio A 17x mayor sin pack en el texto
+342906-1876697,342906,1876697,VARIANT,media,mismo Perry Ellis 360 Red for Men; B dice x 200 ml original y A sin tamaño; cantidad de consumible
+1101630-2029135,1101630,2029135,DIFFERENT,alta,A una almohada 3D suelta; B combo de 3 almohadas + mini masajeador
+1828340-1888320,1828340,1888320,DIFFERENT,alta,A trípode Yunteng 9928 con control sin luz; B palo selfie plegable con luz LED de otro diseño
+1674205-1685016,1674205,1685016,SAME,media,mismo zapatero metálico de 6 niveles con asas en arco y conectores negros; precio A 5x mayor sin pack
+680823-1964500,680823,1964500,VARIANT,media,mismo bolso cruzado FASHION con candado y USB; B es la versión con ribete dorado (color)
+1345118-2181848,1345118,2181848,DIFFERENT,media,ambas fotos son el sello genérico PRIVADO; títulos inequívocos: rebanador de verduras vs organizador de carro
+1847989-2212836,1847989,2212836,UNSURE,alta,ambos lados solo muestran placeholder PRODUCTO PRIVADO; títulos crípticos U J PRIV vs CIELO GTG
+1900825-1935605,1900825,1935605,UNSURE,alta,ambos lados solo muestran placeholder PRODUCTO PRIVADO; títulos crípticos SB ML vs VITAL VIDA x3
+1674205-1947172,1674205,1947172,SAME,media,mismo zapatero de 6 niveles con asas en arco y conectores negros; precio A 7x mayor sin pack
+979746-1742067,979746,1742067,DIFFERENT,media,fotos en blanco (lienzo vacío) en ambos lados; títulos inequívocos: olla filtradora vs gafas con lupa LED
+545705-2125488,545705,2125488,DIFFERENT,alta,A una tobillera suelta; B combo de 2 rodilleras + 2 tobilleras
+2015733-2026473,2015733,2026473,DIFFERENT,alta,A aro de luz de 26 cm con trípode; B aro de 55 cm sin trípode; otro tamaño y uso
+1678593-2129113,1678593,2129113,UNSURE,alta,ambos lados solo muestran placeholder PRODUCTO PRIVADO; títulos crípticos CMG vs COMBO PRIV ANIOXIDANTE
+1760380-1828464,1760380,1828464,SAME,media,misma cámara bombillo E27 blanca con domo y 8 LEDs; A 6x más cara con título en plural sin cantidad
+1944492-2129113,1944492,2129113,UNSURE,alta,ambos lados solo muestran placeholder PRODUCTO PRIVADO de LIFE & NATURA; títulos crípticos COL X400 vs COMBO PRIV
+1966873-2241234,1966873,2241234,DIFFERENT,media,ambas fotos son el mismo icono genérico de candado; títulos inequívocos: toalla de personajes vs pulsera
+425650-1621518,425650,1621518,DIFFERENT,alta,A corrector con tirantes cruzados elásticos y faja lumbar; B chaleco de neopreno liso de otro diseño
+1966873-2208809,1966873,2208809,DIFFERENT,media,ambas fotos son el mismo icono genérico de candado; títulos inequívocos: toalla de personajes vs bolso de mujer
+48354-1899265,48354,1899265,UNSURE,media,foto A muestra audífonos de cable tipo Samsung como B pero título A dice Airpods Pro 2 y precio 17x mayor
+241343-1921204,241343,1921204,SAME,media,mismo adhesivo de silicona con orejas de conejo y agujeros de corazón; precio B 4.7x mayor sin pack
+957853-1732745,957853,1732745,DIFFERENT,alta,A tapete de agua suelto; B combo gimnasio + tapete de agua
+1863236-1882059,1863236,1882059,UNSURE,alta,ambos lados solo muestran placeholder PRODUCTO PRIVADO; títulos crípticos CO 3 vs KASA BOX VE
+1678593-2209930,1678593,2209930,UNSURE,alta,ambos lados solo muestran placeholder PRODUCTO PRIVADO; títulos crípticos CMG vs CIELO MC
+623508-1820149,623508,1820149,SAME,media,mismos Redmi AirDots negros con estuche ovalado; título A genérico y precio 6x mayor sin pack
+1914175-1946323,1914175,1946323,UNSURE,alta,ambos lados solo muestran placeholder PRODUCTO PRIVADO; títulos crípticos COL X400 vs Open Quick combo 3
+620530-680823,620530,680823,SAME,media,misma pechera antirrobo FASHION con candado de clave y USB; precio B 14x mayor sin pack en el texto
+675955-2261422,675955,2261422,DIFFERENT,alta,A combo de cuchillos + afilador negro; B solo el afilador rojo y negro de 3 ranuras
+1577795-1741872,1577795,1741872,DIFFERENT,media,A kit 3 en 1 (abdomen + 2 parches de brazo); B solo el parche abdominal EMS según su galería
+885979-2178286,885979,2178286,DIFFERENT,media,foto A es la misma pechera FASHION pero el título A es un gran combo a 5x el precio; B pechera suelta
+96415-578972,96415,578972,SAME,media,misma mini lavadora de turbina blanca con aspas de 6 brazos; precio A 4x mayor sin pack
+2119236-2219648,2119236,2219648,DIFFERENT,media,misma foto de licuadora portátil pero A es combo 3x1 procesador + licuadora + afilador; B licuadora sola
+1688686-1848716,1688686,1848716,UNSURE,alta,ambos lados muestran placeholder PRODUCTO PRIVADO de LIFE & NATURA; títulos TPU priv vs producto priv
+1891788-2106019,1891788,2106019,VARIANT,media,misma patillera T9 con grabado de dragón y cuchilla T; A en tono bronce y B dorado
+99109-1864867,99109,1864867,SAME,media,misma mini cámara WiFi redonda negra tipo A9 con lente frontal; precio A 4.7x mayor sin pack
+1474545-2094463,1474545,2094463,DIFFERENT,alta,A cámara solar domo blanca de un lente; B cámara solar gris de doble lente y cuerpo distinto
+572709-1255524,572709,1255524,SAME,media,misma plancha Remington Keratin Therapy rosada con caja igual; B dice original a 4.4x el precio
+438953-532652,438953,532652,SAME,media,misma pechera antirrobo FASHION con candado de clave y USB; precio A 4x mayor sin pack
+772727-1201402,772727,1201402,SAME,media,misma careta facial completa de visor transparente y marco negro con filtros; precio B 4x sin pack
+2079448-2273161,2079448,2273161,UNSURE,media,ambas fotos son sellos genéricos PRIVATE & CONFIDENTIAL; título A críptico AR ROSADO vs pantalón de caballero
+1298054-1820024,1298054,1820024,DIFFERENT,alta,A dispensador eléctrico blanco básico; B dispensador metálico dorado con pantalla táctil
+2135146-2241929,2135146,2241929,DIFFERENT,alta,A combo gimnasio + tapete de agua redondo; B solo tapete de agua rectangular
+724720-835880,724720,835880,DIFFERENT,alta,A lámpara tipo cobra de 2 COB con panel y control; B lámpara con sensor PIR y otro cuerpo
+594861-1878088,594861,1878088,VARIANT,media,misma línea Ariana Grande Cloud y mismo frasco nube; A Cloud clásico lila y B Cloud Pink (otro aroma)
+1407598-1904226,1407598,1904226,DIFFERENT,alta,A combo de electroestimulador TENS + masajeador mariposa + tapete de pies; B solo el parche mariposa
+685692-1714212,685692,1714212,DIFFERENT,alta,A mini masajeador mariposa EMS suelto; B combo rueda abdominal + mini parche
+1674205-1877197,1674205,1877197,SAME,media,mismo zapatero metálico de 6 niveles con asas en arco y conectores negros; precio A 6x mayor sin pack
+327239-1020991,327239,1020991,VARIANT,baja,patillera T9 vintage; A grabado de Buda con cargador de batería; B título buda pero foto con dragón y cable USB
+1143076-2101192,1143076,2101192,DIFFERENT,media,fotos inútiles (icono de alerta; imágenes negras); títulos: zapatos LD vs Geemy 8036 en Tecnología
+1914128-1986338,1914128,1986338,UNSURE,alta,ambos lados solo muestran placeholder PRODUCTO PRIVADO; títulos crípticos MG LIFE vs Naturalmente Ob
+1407598-1696430,1407598,1696430,DIFFERENT,alta,A combo de electroestimulador TENS + masajeador mariposa + tapete de pies; B solo el masajeador mariposa
+1693684-2103669,1693684,2103669,UNSURE,alta,ambos lados muestran placeholder PRODUCTO PRIVADO de LIFE & NATURA; títulos Diversi MNC vs UPS ADVANCE
+1908421-2043743,1908421,2043743,DIFFERENT,alta,A filtro ahorrador para grifo (fotos en blanco); B perfumes Yara + 212 VIP Men; objetos distintos
+91887-1476367,91887,1476367,SAME,media,mismo cepillo secador One Step negro y rosado con caja; precio B 5x mayor sin pack
+274796-399371,274796,399371,SAME,alta,misma mini cámara WiFi A9 redonda negra en ambos títulos y fotos; precio A 5x mayor sin pack
