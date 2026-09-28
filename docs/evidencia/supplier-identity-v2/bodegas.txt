@@ -1,0 +1,9 @@
+-- 2.0 s
+bodegas_de | bodegas
+1 cuenta | 7128
+2-4 cuentas | 13
+> 4 cuentas | 9
+-- 3 filas
+parejas_sg1 | con_bodega_las_dos | comparten_bodega
+157 | 134 | 4
+-- 1 filas

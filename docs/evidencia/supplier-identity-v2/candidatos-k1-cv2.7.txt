@@ -1,0 +1,11 @@
+-- 3.9 s
+k | listados | clusteres | candidatos | p_media | mas_cuentas_que_identidades | de_ellos_candidatos
+1 | 1 | 88939 | 46630 | 0.636 | 0 | 0
+1 | 2 | 4745 | 2384 | 0.607 | 1022 | 338
+1 | 3+ | 1597 | 788 | 0.593 | 180 | 37
+2 | 2 | 12159 | 0 | 0.101 | 0 | 0
+2 | 3+ | 1473 | 0 | 0.105 | 424 | 0
+-- 5 filas
+mas_cuentas | mas_cuentas_candidatos
+1202 | 375
+-- 1 filas

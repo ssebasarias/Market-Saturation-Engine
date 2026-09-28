@@ -1,0 +1,6 @@
+-- 3.0 s
+formato | fotos
+hora + nombre | 5707
+hora + nombre que empieza por cifra | 2629
+sin hora (uuid u otro) | 1375
+-- 3 filas

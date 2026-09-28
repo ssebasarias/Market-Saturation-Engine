@@ -1871,3 +1871,28 @@ Formato: **ID · Fecha · Título** → Contexto / Opciones / Decisión / Eviden
 - **Medición del orquestador** (SQL de solo lectura sobre `cv2.7`, 23:18; consulta en `docs/evidencia/2026-09-27-d445-margen-acotado.sql`): de los 20,457 entregables simulados con `ranking-v3`, aplicar el piso de 20,000 COP al margen acotado (sugerido ≤ 3.2 × costo) quitaría **433 (2.1 %)**: 211 con sugerido > 5 × costo y 222 entre 3.2 y 5 ×. Entre ellos, productos con demanda demostrada como 136588 (6,000 → 49,900, 1,534 unidades rotadas, H-415).
 - **Decisión:** no se excluye por sugerido alto; la rotación muestra que esos productos se venden. En la ficha, la API y la lista del tester se marca «sugerido > 5 × el costo: verifique el precio de mercado» (lo implementa el explorador del agente-ui-filtros o, si no llega, el refresco de `cv2.8`). `caja blanca envios` y el pseudoproducto «pedido <nombre>» (H-469) pasan a la lista de higiene.
 - **Estado:** vigente. Actor: orquestador-noche-27.
+<!-- agente-proveedores-2: D-430 … D-439 (identidad de proveedor sg-v2; rama feat/supplier-identity-v2). Evidencia: docs/evidencia/2026-09-28-supplier-identity-v2.md -->
+
+## D-430 · 2026-09-27 · Identidad de proveedor `sg-v2`: `sg-v1` + co-subidas (≥ 3 a ≤ 10 min) + nombre común con catálogo
+- **Contexto:** H-413 (`sg-v1` une 2 de 13 parejas de `b08`), H-450 (la co-subida separa operación común de foto de fábrica), H-452, H-457.
+- **Opciones:** (a) proporción de catálogo idéntico: descartada, une perfumerías sin evidencia (H-453); (b) 2 co-subidas: +17 enlaces, 12 dudosos; (c) 4–5: pierde enlaces SAME y positivas por mención (H-452); (d) bodegas o SKU: no identifican (H-455).
+- **Decisión:** `GROUPINGS["sg-v2"]` = reglas de `sg-v1` sin cambios + `link_co_upload` 3 (productos del lado con menos, misma foto exacta de un pHash de ≤ `max_photo_share` 10 cuentas o mismo archivo original no genérico, primeras subidas a ≤ `co_upload_window_s` 600 s) + `link_name_catalog` (nombre distintivo común tienda/persona de ≤ 4 cuentas y ≥ 1 foto exacta o co-subida; solo persona: ≥ 1 listado idéntico con título de Jaccard ≥ 0.7 o co-subida). `sg-v1` sigue siendo la versión por defecto.
+- **Evidencia:** [evidencia](../evidencia/2026-09-28-supplier-identity-v2.md); `tests/test_supplier_identity_v2.py`, `tests/test_supplier_groups_db.py`.
+- **Estado:** propuesta. Actor: agente-proveedores-2.
+
+## D-431 · 2026-09-27 · `build_supplier_groups` no reemplaza las filas de otra versión sin `--replace-version`
+- **Contexto:** `supplier_groups` guarda una versión a la vez (`supplier_id` es la clave primaria); escribir `sg-v2` borraría las filas de `sg-v1` con las que se contó `cv2.7` (`score_winners_v2 --supplier-identity build` fallaría y la API mostraría otros `group_id`).
+- **Decisión:** si la tabla tiene filas de otra versión, el comando falla antes de escribir salvo con `--replace-version`; `--dry-run` y `--compare-version` miden sin escribir. La corrida de siempre (`--version sg-v1` sobre filas `sg-v1`) no cambia.
+- **Evidencia:** `test_sg_v2_does_not_replace_another_version_by_accident`.
+- **Estado:** propuesta. Actor: agente-proveedores-2.
+
+## D-432 · 2026-09-27 · Propuesta para `cv2.8`: contar identidades con `sg-v2`
+- **Contexto:** H-451, H-452, H-456 (2,129 clústeres de `cv2.7` pasarían a k = 1; 3,048 de los 4,062 que bajan de k lo hacen solo por uniones SAME), H-454 (riesgo: redes de aliados).
+- **Decisión propuesta:** `cv2.8` (o el primer build que todavía no haya empezado `build_clusters_v2`) usa `sg-v2`: `build_supplier_groups --version sg-v2 --replace-version --compare-version sg-v1 --report-out …` justo antes de `build_clusters_v2 --supplier-identity sg-v2`, y el informe del build cita las cifras de §6b. Si el orquestador prefiere no asumir el riesgo de H-454, la alternativa es seguir con `sg-v1` y medir `sg-v2` en un build de laboratorio. Un lote de etiquetas de **pares de cuentas** (las 32 UNSURE + los grupos de 4) decidiría las dudas.
+- **Evidencia:** [evidencia §4–§6](../evidencia/2026-09-28-supplier-identity-v2.md).
+- **Estado:** propuesta. Actor: agente-proveedores-2.
+
+## D-433 · 2026-09-27 · `sg-v2` no se escribe en `mse_dev` esta noche
+- **Contexto:** instrucción del orquestador (solo si el comando escribe filas nuevas con su propia versión sin tocar las de `sg-v1`); D-431; `cv2.7` publicado se contó con `sg-v1`.
+- **Decisión:** todo se mide en memoria (`--dry-run --compare-version`, guion de validación); la tabla sigue con `sg-v1`. Se escribe `sg-v2` solo cuando un build la vaya a usar (D-432). Guardar varias versiones a la vez exigiría cambiar la clave de `supplier_groups` (migración; la rama `feat/saturacion-n` ya trae una `0025`): queda como mejora posible, no hecha.
+- **Estado:** vigente para esta rama (no escribe nada). Actor: agente-proveedores-2.

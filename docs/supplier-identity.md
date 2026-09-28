@@ -1,4 +1,4 @@
-# Identidad de proveedor (`supplier_groups`, versión `sg-v1`)
+# Identidad de proveedor (`supplier_groups`, versión `sg-v1`; `sg-v2` propuesta en §5)
 
 Un mismo negocio aparece en Dropi con varias cuentas (`supplier_id` distintos): «GRAVIFLY» publica con 5076, 167740 y
 207761; «LIFE & NATURA», «Nutravida» y «Explora tu vida» son cinco cuentas con dos teléfonos. El motor medía la
@@ -26,7 +26,7 @@ comparten teléfono, URL de tienda o nombre de tienda (con persona o ciudad) son
 | `created_at` | cuándo se calculó la asignación actual de la fila (una fila que no cambia conserva su hora) |
 
 Solo hay **una versión materializada a la vez** (`supplier_id` es la clave primaria): construir otra versión reemplaza
-las filas. Una cuenta que el loader creó después de la última construcción no tiene fila y cuenta como **su propia
+las filas (desde `sg-v2`, solo con `--replace-version`, §5.4). Una cuenta que el loader creó después de la última construcción no tiene fila y cuenta como **su propia
 identidad** hasta la siguiente corrida.
 
 ## 2. Reglas `sg-v1`
@@ -138,3 +138,65 @@ dicen cuántas cuentas hay detrás y con qué versión.
   recuento de ganadores avisan si el conteo guardado ya no coincide).
 - **Umbrales sin etiquetas**: los topes (4 cuentas por clave, 10 por persona) y las listas de palabras salen de la
   inspección de los datos de hoy (4,805 cuentas), no de un conjunto etiquetado de pares de cuentas.
+
+## 5. `sg-v2`: cuentas del mismo negocio por catálogo compartido (propuesta D-430)
+
+`sg-v1` une solo 2 de las 13 parejas de cuentas que los anotadores del lote `b08` señalan como un mismo negocio
+(H-413): las demás no comparten teléfono ni nombre de tienda, pero publican **los mismos productos a la vez**.
+`sg-v2` = las reglas de `sg-v1` (sin cambios) + dos enlaces por catálogo (`GROUPINGS["sg-v2"]`,
+`load_catalog_evidence`). Evidencia: [`evidencia/2026-09-28-supplier-identity-v2.md`](evidencia/2026-09-28-supplier-identity-v2.md).
+
+### 5.1 La señal: co-subidas
+
+Dropi nombra cada foto de la galería `colombia/products/<id>/<epoch de 10 dígitos><nombre original>` (el 86 % de las
+fotos): la hora de subida y el archivo original salen del nombre. Una **co-subida** es un par de productos de dos
+cuentas con la misma foto exacta (pHash de ≤ 10 cuentas) o el mismo archivo original de nombre no genérico, cuyas
+primeras subidas distan ≤ 10 min. Dos negocios distintos comparten fotos de fábrica, pero no las suben en el mismo
+minuto: los pares de fotos compartidas a ≤ 10 min son ~1,000–3,000 veces más densos que el fondo de 6 h–7 días
+(H-450). `products.created_at` no sirve (es la hora de carga en MSE).
+
+### 5.2 Reglas nuevas
+
+| enlace | regla | por qué |
+|---|---|---|
+| `co_upload` | ≥ **3** productos (del lado con menos) co-subidos por las dos cuentas | con 3, 0 de 60 parejas al azar que comparten una foto de fábrica; 2 añade 17 enlaces, 12 dudosos (H-452) |
+| `name_catalog` | nombre distintivo común entre tienda y/o persona de contacto (≤ 4 cuentas; persona no genérica) **y** ≥ 1 foto exacta en común o una co-subida; si solo coincide la persona de contacto, un listado idéntico (foto + precio + título) o una co-subida | «UNMERCO» (tienda) = «Unmerco» (persona), «King Jackets», «TIENDA NIIX»: `sg-v1` solo compara tienda con tienda (H-457) |
+
+No se usan: la proporción de catálogo idéntico sin co-subidas (perfumerías con fotos de marca: 80 listados idénticos
+sin poder decidir, H-453), las bodegas (cada cuenta tiene la suya: 4 de 157 parejas de `sg-v1` comparten una, H-455),
+los SKU y las menciones del teléfono o el nombre de otra cuenta en las descripciones (un revendedor copia el texto
+de su mayorista; sirven para validar).
+
+`reason` de `supplier_groups` admite `co_upload` y `name_catalog` (la columna es texto; las `choices` del modelo no se
+tocaron para no crear una migración). `evidence.key` de un enlace `co_upload` = «N co-subidas».
+
+### 5.3 Validación (188 parejas revisadas a mano)
+
+| conjunto | parejas | `sg-v1` | `sg-v2` |
+|---|---:|---:|---:|
+| `b08` (el trío del reloj como 3 parejas) | 14 | 2 | 12 |
+| positivas por mención o ciudades (ninguna regla lo usa) | 10 | 0 | 6 |
+| negativas al azar (comparten una foto con otro precio o título) | 60 | 0 | 0 |
+
+De los 86 enlaces nuevos: 54 SAME, 32 UNSURE, 0 DIFF. Las UNSURE (co-subidas con minutos de diferencia y precios o
+títulos distintos) tienen el mismo perfil que las parejas que `sg-v1` ya une por teléfono (solo 7 de 28 pasarían el
+criterio estricto de la revisión, H-452); el riesgo que queda son redes de tiendas aliadas que publican el catálogo de
+un importador a la vez (la red de 4 cuentas de Cali, H-454). Frente a `sg-v1`: 71 identidades menos (7,603 → 7,532 con
+7,736 cuentas), grupos de ≤ 4 cuentas nuevas (H-456).
+
+### 5.4 Uso
+
+```bash
+py manage.py build_supplier_groups --version sg-v2 --dry-run --compare-version sg-v1 --impact-build cv2.7   # medir
+py manage.py build_supplier_groups --version sg-v2 --replace-version                                       # escribir
+py manage.py build_clusters_v2 ... --supplier-identity sg-v2
+```
+
+- La evidencia de catálogo se lee en cada corrida (≈ 10–25 s en `mse_dev`, ≈ 26,000 pares de productos).
+- `--compare-version` agrupa también con otra versión **en memoria** sobre las mismas cuentas: §6b del informe (qué
+  une de más) y, con `--impact-build`, §9 (transición de k por clúster con los listados de hoy).
+- **Una versión a la vez**: escribir una versión distinta de la que tiene la tabla exige `--replace-version` (D-431);
+  sin él, el comando falla antes de escribir. Reemplazar `sg-v1` por `sg-v2` deja a los builds contados con `sg-v1`
+  (hoy `cv2.7`) sin sus filas: `score_winners_v2 --supplier-identity build` falla y la API muestra los `group_id`
+  nuevos. Se hace justo antes del build que la use (D-433).
+- `sg-v1` sigue siendo la versión por defecto (`auto`).

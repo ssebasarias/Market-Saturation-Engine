@@ -2083,3 +2083,41 @@ Tamaño máximo de clúster según el método (T12):
 - De 8 candidatos de `cv2.7` con «despacho» o «pedido» en el título, 7 fallan `margen_bajo` o `titulo_generico` (sugerido ≈ venta en los pedidos personalizados reales, o título de una sola palabra) en ambos rankings. 1 (clúster 525985, «pedido arlethh», 18,000/58,000, margen absoluto 40,000) **ya es `is_deliverable = true` con `ranking-v2m` en `cv2.7` hoy** (`rank_v2` 10,687) y sigue siéndolo con `ranking-v3`: un nombre propio en el título no dispara `titulo_generico` (≥ 2 palabras informativas) ni ninguna otra regla.
 - No es un defecto introducido por `ranking-v3` (ya pasaba con `ranking-v2m`); la regla de higiene h2 de D-440 (title «PEDIDO» suelto → `SERVICE_OR_ADJUSTMENT`) tampoco lo alcanza porque el título no es solo «pedido». Queda para quien mantenga la higiene, fuera del alcance de esta tarea.
 - Evidencia: [2026-09-28-ranking-v3.md §4](../evidencia/2026-09-28-ranking-v3.md), SQL en [08-pseudo-productos-pedido.sql](../evidencia/2026-09-28-ranking-v3/08-pseudo-productos-pedido.sql).
+<!-- agente-proveedores-2: H-450 … H-459 (identidad de proveedor sg-v2 por catálogo compartido; rama feat/supplier-identity-v2). Evidencia: docs/evidencia/2026-09-28-supplier-identity-v2.md -->
+
+## H-450 · 2026-09-27 · [Proveedores] La hora de subida de cada foto está en su nombre de archivo, y dos cuentas que suben la misma foto en el mismo minuto son una operación común
+- Dropi nombra la galería `colombia/products/<id>/<epoch de 10 dígitos><nombre original>` (86 % de las fotos, muestra de 9,711 a las 23:20): el reloj de `b08` son `916378/1718472231X8 2.jpg`, `916381/1718472375…`, `916382/1718472385…` (3 cuentas, 154 s, IDs casi consecutivos). `products.created_at` es la hora de carga en MSE y no sirve.
+- Pares de productos de cuentas distintas con un pHash exacto común (pHash de 2–10 cuentas), cuentas que `sg-v1` no une: 19.1 pares/s a 0–1 min, 2.9 a 1–10 min, 0.37 a 10–60 min, 0.0031 a 6–24 h, 0.0014 a 1–7 días. En 10 min se esperan ≈ 1 par por azar y hay 2,694 (166 parejas de cuentas; 89 con ≥ 3 productos).
+- Consecuencia: la foto compartida sola no dice nada (fotos de fábrica), la co-subida repetida sí. Es la base de `co_upload` (D-430).
+- Evidencia: [evidencia §2.1](../evidencia/2026-09-28-supplier-identity-v2.md), [`densidad-co-subidas.txt`](../evidencia/supplier-identity-v2/densidad-co-subidas.txt).
+
+## H-451 · 2026-09-27 · [Proveedores] `sg-v2` une 12 de las 14 parejas de `b08` (`sg-v1`: 2); las dos que faltan no comparten nada medible
+- Con el trío del reloj como 3 parejas: `sg-v1` 2/14, `sg-v2` 12/14 (11/13 sin la pareja que el lote marca débil). Se pierden «pppp» / CUADRA2.DROP (ninguna foto ni archivo en común en la BD) y «estilo distribuidora» / «distribuidora estilo» (1 listado idéntico, nombre genérico «estilo», sin co-subidas).
+- Evidencia: [evaluación §1](../evidencia/supplier-identity-v2/evaluacion.md).
+
+## H-452 · 2026-09-27 · [Proveedores] Los 86 enlaces nuevos de `sg-v2`: 54 SAME, 32 UNSURE, 0 DIFF; 0 de 60 negativas al azar unidas
+- Revisión a mano de 188 parejas (títulos, precios, horas, IDs, nombres, ciudades, textos): enlaces nuevos 86 = 54 SAME / 32 UNSURE / 0 DIFF (precisión 0.63 contando UNSURE como error; 54/54 sobre las decididas). Positivas con evidencia que ninguna regla usa (mención del nombre o el teléfono de la otra cuenta, ciudades): `sg-v1` 0/10, `sg-v2` 6/10. 60 parejas al azar que comparten una foto con otro precio o título: 0 unidas.
+- Las 28 UNSURE de `co_upload` (co-subidas a minutos, precios o títulos distintos) tienen el perfil de las 28 parejas que `sg-v1` ya une por teléfono y tienen ≥ 3 co-subidas: solo 7 de estas pasarían el criterio estricto de la revisión (mediana Δt 174 s frente a 189 s; % idénticas 0.50 frente a 0.60). El criterio es conservador; las UNSURE se parecen a negocios confirmados.
+- Umbral: con 2 co-subidas entran 17 enlaces más (12 UNSURE); con 4 salen 8 (5 UNSURE, 3 SAME).
+- Evidencia: [evaluación §2–§3b](../evidencia/supplier-identity-v2/evaluacion.md), [`validacion-parejas.csv`](../evidencia/supplier-identity-v2/validacion-parejas.csv).
+
+## H-453 · 2026-09-27 · [Proveedores] Mucho catálogo idéntico sin co-subidas no se puede decidir: perfumerías con 80 listados iguales
+- 359 parejas de cuentas comparten ≥ 1 listado idéntico (foto + precio + título casi igual). Las que más, sin co-subidas, son perfumerías con fotos de marca (80 listados idénticos, 61 % del catálogo menor, subidos con meses de diferencia) y tiendas con 5–46 listados idénticos: 20 revisadas, todas UNSURE. Una regla por proporción de catálogo las uniría sin evidencia; `sg-v2` no la usa.
+- Evidencia: [evidencia §2.2](../evidencia/2026-09-28-supplier-identity-v2.md), conjunto `dificil` del CSV.
+
+## H-454 · 2026-09-27 · [Proveedores] Riesgo que queda en `co_upload`: redes de tiendas aliadas que publican el catálogo de un importador a la vez
+- TIENDAS TOP (75), MAEVA SHOP, PERLAZA SHOP y Discomercial (Cali) suben los mismos cosméticos importados con los mismos precios, intercalados en minutos (IDs 2137644–2137667 para el mismo producto en las 4), pero cada cuenta usa su esquema de SKU y su bodega. Puede ser un importador con 4 vitrinas o 4 revendedores; `sg-v2` los une (4 cuentas; `b08` marcaba débil la pareja 75 / 269883). Casos parecidos más pequeños: el trío de Cali CALISHOP / XPACEFY / tienda la herramienta y cuentas «IMPORTACIONES <apellido>» de 13–15 productos creadas a la vez.
+- Evidencia: [evidencia §4](../evidencia/2026-09-28-supplier-identity-v2.md).
+
+## H-455 · 2026-09-27 · [Proveedores] Las bodegas no identifican al negocio: cada cuenta tiene la suya
+- De 7,150 bodegas de `raw_data.warehouse_product`, 7,128 son de una sola cuenta y 9 de más de 4 (agencias). De las 157 parejas que `sg-v1` une (mismo teléfono en su mayoría), 134 tienen bodega las dos y solo 4 comparten una. Confirma que no se usen (H-248, D-220).
+- Evidencia: [`bodegas.txt`](../evidencia/supplier-identity-v2/bodegas.txt).
+
+## H-456 · 2026-09-27 · [Proveedores] Con `sg-v2`, 4,062 clústeres de `cv2.7` bajan de k y 2,129 llegan a k = 1 (1,952 de 2 a 1)
+- Mismas cuentas y listados de hoy, en memoria: 71 identidades menos (7,603 → 7,532 con 7,736 cuentas), 140 cuentas cambian de grupo, 98 parejas de cuentas pasan a ser el mismo proveedor, 0 dejan de serlo; los grupos nuevos tienen ≤ 4 cuentas.
+- En `cv2.7`: 4,062 clústeres bajan de k; 2,129 llegan a k = 1 (1,952 desde 2, 134 desde 3, 43 desde 4), 944 pasan de k > 2 a ≤ 2, 669 de 3 a 2. Por la unión que los baja: 3,048 solo por uniones SAME, 1,014 por alguna UNSURE. Ninguno es candidato hoy (con k = 2 no hay candidatos, H-410); cuántos lo serían **no se midió** (referencia: los k = 1 con 2 listados son candidatos en un 50 %, y los que ya tenían más cuentas que identidades por `sg-v1`, en un 33 %).
+- Evidencia: [evidencia §5–§6](../evidencia/2026-09-28-supplier-identity-v2.md), [`build-sg-v2-dryrun.md`](../evidencia/supplier-identity-v2/build-sg-v2-dryrun.md) §6b y §9.
+
+## H-457 · 2026-09-27 · [Proveedores] `sg-v1` solo compara nombre de tienda con nombre de tienda: pierde «UNMERCO» = persona «Unmerco» y parecidos
+- Casos: UNMERCO (22984 tienda / 556521 persona), King Jackets, TIENDA NIIX (persona de VYLEX), NITROX DETAILING, Nature Market, RIMA, IRGUS, SEENCOM FITOVIT; y mismo nombre de tienda sin persona ni ciudad común (GHORA MASTER, PRAIE, GOLVER, Laboratorio Distrinaturales, MODA LANDAZURY de H-253). `name_catalog` (nombre común + catálogo) da 27 enlaces nuevos: 23 SAME, 4 UNSURE (personas Francis, Salazar, josue; «innovatech» con una sola foto de fábrica).
+- Evidencia: [evaluación §2](../evidencia/supplier-identity-v2/evaluacion.md), conjunto `pos_indep` del CSV.
