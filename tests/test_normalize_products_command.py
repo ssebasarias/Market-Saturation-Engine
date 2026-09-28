@@ -12,10 +12,10 @@ from saturation_engine.management.commands.normalize_products import (
 )
 
 
-def test_hygiene_version_is_h2():
-    # h2 (H-415/H-46x): "despacho express|asegurado", bare "pedido" and the new
-    # DIGITAL kind in listing_filter.py.
-    assert HYGIENE_VERSION == "h2"
+def test_hygiene_version_is_h3():
+    # h3 (H-415/H-462): "prueba N duplicación", "prueba no pedir" and
+    # "prueba (de) envío…" -> TEST_OR_PLACEHOLDER in listing_filter.py.
+    assert HYGIENE_VERSION == "h3"
 
 
 def test_compute_hygiene_fields_is_pure_and_complete():
@@ -45,7 +45,7 @@ def test_compute_hygiene_fields_is_pure_and_complete():
         "listing_kind_reason": None,
         "weight_kg_norm": Decimal("0.250"),
         "volume_cm3_norm": Decimal("3000.00"),
-        "hygiene_version": "h2",
+        "hygiene_version": "h3",
     }
 
 
@@ -106,7 +106,7 @@ def test_command_fills_all_products(products):
     assert p13.weight_kg_norm == Decimal("0.250")
     assert p13.volume_cm3_norm == Decimal("3000.00")
 
-    assert set(products.objects.values_list("hygiene_version", flat=True)) == {"h2"}
+    assert set(products.objects.values_list("hygiene_version", flat=True)) == {"h3"}
     log = out.getvalue()
     assert "3/3" in log
     assert "SHIPPING_FEE" in log
