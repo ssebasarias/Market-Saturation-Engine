@@ -128,6 +128,8 @@ def test_use_words_and_type_nouns(cat):
     assert cs.use_words("Faja para Piernas hinchadas Vitality") == ["piernas", "hinchadas"]
     assert cs.use_words("BOLSA TERMICA DE COLICOS PELUCHE STITCH") == ["colicos", "peluche"]
     assert cs.use_words("Mata cucarachas 5 gramos") == ["cucarachas"]
+    assert [u for u in cs.use_words("CHAO CANAS HOME NATURAL") if bs.is_use_word(u, LEX, CFG)] == ["canas"]
+    assert not bs.is_use_word("perfect", LEX, CFG) and bs.is_use_word("peluche", LEX, CFG)
     assert cs.use_words("Filtro Eléctrico Silencioso para Acuario") == ["acuario"]
     assert cs.use_words("Blusa para mujer talla m") == []  # who it is for, not what for
     assert cs.use_words("Shampoo anticaspa") == ["anticaspa"]

@@ -1132,7 +1132,7 @@ def _ordinary(w: str) -> bool:
             _LEXICON = bs.Lexicon.load()
         except OSError:  # pragma: no cover - lexicon file missing: keep every word
             _LEXICON = bs.Lexicon()
-    return bs.word_class(w, _LEXICON) in ("es", "use", "generic", "short")
+    return bs.is_use_word(w, _LEXICON)
 
 
 def use_guard(titles: Sequence[str], concept: Concept, cnt: ConceptCount, own: Sequence[int], idx: SearchIndex,

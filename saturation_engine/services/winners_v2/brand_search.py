@@ -296,6 +296,12 @@ def word_class(w: str, lex: Lexicon, cfg: Mapping = BRAND_V1) -> str:
     return "name"
 
 
+def is_use_word(w: str, lex: Lexicon, cfg: Mapping = BRAND_V1) -> bool:
+    """A use word must be an ordinary Spanish word or a word of use: «henna para cejas Perfect» keeps «cejas», not the
+    brand-ish «perfect»; «chao canas home» keeps «canas», not the English «home». Pure."""
+    return w not in EN_GENERIC and word_class(w, lex, cfg) in ("es", "use", "generic", "short")
+
+
 def unit_class(u: Unit, lex: Lexicon, cfg: Mapping = BRAND_V1) -> str:
     """:func:`word_class` of a single word; a glued unit («g-shock», «ke-ma», «mini-shave») is a ``name`` when it has
     ≥ ``min_compound`` letters, no digits, is not itself a Spanish word and one of its parts is a name or all of them
@@ -496,7 +502,7 @@ def assess(titles: Sequence[str | None], own_rows: Sequence[int], cat: BrandCata
         return None
     use: list[str] = []
     for t in [title, *titles]:  # the title with the name, then the others (members: the same product)
-        use = [u for u in use_words(t) if word_class(u, lex, cfg) in ("es", "use", "generic", "short")]
+        use = [u for u in use_words(t) if is_use_word(u, lex, cfg)]
         if use:
             break
     types = cat.type_stems(title, lex, cfg)
