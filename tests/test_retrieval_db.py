@@ -260,6 +260,25 @@ def test_build_python_api_signature_and_no_hash_table(catalog, monkeypatch):
 
 
 @pytest.mark.django_db
+def test_build_keep_top_adds_first_neighbours_below_the_visual_floor(catalog, monkeypatch):
+    # D-461 / D-510: with a floor no cosine reaches, only --visual-keep-top produces visual pairs
+    _embed(monkeypatch)
+    off = r.build_candidate_pairs(k_visual=3, k_title=3, visual_min=1.01, title_min=1.01, title_min_bge=1.01,
+                                  include_same_supplier=False)
+    assert off.stats["lane_pairs"].get("visual_knn", 0) == 0
+    on = r.build_candidate_pairs(k_visual=3, k_title=3, visual_min=1.01, title_min=1.01, title_min_bge=1.01,
+                                 include_same_supplier=False, visual_keep_top=1)
+    n_vis = on.stats["lane_pairs"]["visual_knn"]
+    assert n_vis > 0 and on.stats["visual_directed_cross_keep_top"] == on.stats["visual_directed_cross"]
+    assert on.stats["lane_pairs"].get("title_knn_bge", 0) == 0  # the title lane keeps its floor
+    ranks = on.signals["rank_visual"][on.merged.has_lane("visual_knn")]
+    assert set(ranks.tolist()) == {1}  # every kept edge is somebody's neighbour no. 1
+    both = r.build_candidate_pairs(k_visual=3, k_title=3, visual_min=1.01, title_min=1.01, title_min_bge=1.01,
+                                   include_same_supplier=False, visual_keep_top=1, title_keep_top=1)
+    assert both.stats["lane_pairs"]["title_knn_bge"] > 0
+
+
+@pytest.mark.django_db
 def test_build_with_empty_hash_table_skips_phash_lane(catalog, monkeypatch):
     _embed(monkeypatch)
     assert r.image_hashes_available()  # migration 0004, no rows yet

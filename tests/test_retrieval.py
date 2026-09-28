@@ -101,6 +101,20 @@ def test_knn_edges_filters_threshold_and_padding_with_1_based_ranks():
     assert sim.dtype == np.float32
 
 
+def test_knn_edges_keep_top_keeps_first_neighbours_below_the_floor_but_never_padding():
+    # D-461 / D-510: the first neighbours stay whatever their cosine; the floor still filters the rest
+    idx = np.array([[2, 1, -1], [0, 2, -1], [-1, -1, -1]])
+    sims = np.array(
+        [[0.60, 0.95, -np.inf], [0.50, 0.40, -np.inf], [-np.inf, -np.inf, -np.inf]], dtype=np.float32
+    )
+    src, dst, rank, _ = r.knn_edges(idx, sims, min_sim=0.80, keep_top=1)
+    assert sorted(zip(src.tolist(), dst.tolist(), rank.tolist())) == [(0, 1, 2), (0, 2, 1), (1, 0, 1)]
+    src, dst, rank, _ = r.knn_edges(idx, sims, min_sim=0.80, keep_top=5)  # larger than k: all real neighbours
+    assert sorted(zip(src.tolist(), dst.tolist(), rank.tolist())) == [(0, 1, 2), (0, 2, 1), (1, 0, 1), (1, 2, 2)]
+    src, _, _, _ = r.knn_edges(idx, sims, min_sim=0.80)  # default: rv2.3 behaviour
+    assert src.tolist() == [0]
+
+
 def test_undirected_lane_ranks_and_mutual():
     # directed edges: 5->9 rank1, 9->5 rank3 (mutual); 5->7 rank2 (one way);
     # 12->3 rank1 (one way, reversed order).

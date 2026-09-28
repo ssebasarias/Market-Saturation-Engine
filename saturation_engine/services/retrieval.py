@@ -238,12 +238,16 @@ def knn_within_groups(matrix, groups, k: int) -> tuple[np.ndarray, np.ndarray]:
     return idx_out, val_out
 
 
-def knn_edges(idx: np.ndarray, sims: np.ndarray, min_sim: float):
+def knn_edges(idx: np.ndarray, sims: np.ndarray, min_sim: float, keep_top: int = 0):
     """Directed edges ``(src, dst, rank, sim)`` of a kNN list with ``sim >= min_sim``.
 
-    ``rank`` is the 1-based position of ``dst`` in ``src``'s list.
+    ``rank`` is the 1-based position of ``dst`` in ``src``'s list. ``keep_top`` > 0 also keeps the first
+    ``keep_top`` neighbours of every row whatever their similarity (D-461, D-510: a copy of a product with another
+    photo is often its visual neighbour no. 1 at a cosine below the floor, H-481).
     """
     ok = (idx >= 0) & (sims >= min_sim)
+    if keep_top and keep_top > 0:
+        ok[:, : min(int(keep_top), idx.shape[1])] |= idx[:, : min(int(keep_top), idx.shape[1])] >= 0
     src, col = np.nonzero(ok)
     return (
         src.astype(np.int64),
@@ -819,6 +823,10 @@ class BuildParams:
     phash_max: int = 6
     phash_hub_max: int = 50
     title_core_max_group: int = 200
+    # D-461 / D-510: keep the first N cross-supplier neighbours of each product in the visual / bge lanes whatever
+    # their cosine (0 = off, the rv2.3 behaviour)
+    visual_keep_top: int = 0
+    title_keep_top: int = 0
     include_same_supplier: bool = True
     only_sellable: bool = True
     limit: int | None = None
@@ -837,11 +845,13 @@ class BuildResult:
 
 
 def _knn_lane(space: VectorSpace, uni: Universe, k: int, k_same: int, min_sim: float,
-              include_same: bool, chunk: int, stats: dict) -> Lane:
+              include_same: bool, chunk: int, stats: dict, keep_top: int = 0) -> Lane:
     groups = uni.suppliers[space.items]
     idx_x, sim_x = knn_cosine(space.matrix, k, chunk, groups=groups, exclude_same_group=True)
-    src, dst, rank, _ = knn_edges(idx_x, sim_x, min_sim)
+    src, dst, rank, sim = knn_edges(idx_x, sim_x, min_sim, keep_top=keep_top)
     stats[f"{space.name}_directed_cross"] = int(len(src))
+    if keep_top:  # D-510: cross-supplier edges kept only by their rank (below the cosine floor)
+        stats[f"{space.name}_directed_cross_keep_top"] = int((sim < min_sim).sum())
     parts_src, parts_dst, parts_rank = [space.items[src]], [space.items[dst]], [rank]
     if include_same and k_same > 0:
         idx_s, sim_s = knn_within_groups(space.matrix, groups, k_same)
@@ -898,7 +908,7 @@ def build_candidate_pairs(
     lanes: dict[str, Lane] = {}
     if len(visual.items):
         lanes[LANE_VISUAL] = _knn_lane(visual, uni, p.k_visual, p.k_same, p.visual_min,
-                                       p.include_same_supplier, p.chunk, stats)
+                                       p.include_same_supplier, p.chunk, stats, keep_top=p.visual_keep_top)
         t = tick("lane_visual_knn", t)
     if len(minilm.items):
         lanes[LANE_TITLE_MINILM] = _knn_lane(minilm, uni, p.k_title, p.k_same, p.title_min,
@@ -907,7 +917,7 @@ def build_candidate_pairs(
     if len(bge.items):
         bge_min = p.title_min if p.title_min_bge is None else p.title_min_bge
         lanes[LANE_TITLE_BGE] = _knn_lane(bge, uni, p.k_title, p.k_same, bge_min,
-                                          p.include_same_supplier, p.chunk, stats)
+                                          p.include_same_supplier, p.chunk, stats, keep_top=p.title_keep_top)
         t = tick("lane_title_knn_bge", t)
     lo, hi = group_pairs(uni.title_core, max_group=p.title_core_max_group)
     if not p.include_same_supplier:

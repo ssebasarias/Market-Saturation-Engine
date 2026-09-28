@@ -46,6 +46,11 @@ class Command(BaseCommand):
         parser.add_argument("--title-min", type=float, default=0.70)
         parser.add_argument("--title-min-bge", type=float, default=0.65,
                             help="bge-m3 lane minimum (its cosine scale is lower than MiniLM, D-103)")
+        parser.add_argument("--visual-keep-top", type=int, default=0,
+                            help="keep the first N cross-supplier visual neighbours of each product whatever their "
+                                 "cosine (D-461/D-510; 0 = off, as rv2.3)")
+        parser.add_argument("--title-keep-top", type=int, default=0,
+                            help="the same for the bge-m3 title lane (D-510; 0 = off)")
         parser.add_argument("--phash-max", type=int, default=6)
         parser.add_argument("--phash-hub-max", type=int, default=50)
         parser.add_argument("--no-same-supplier", action="store_true")
@@ -85,7 +90,7 @@ class Command(BaseCommand):
             title_min=o["title_min"], include_same_supplier=not o["no_same_supplier"],
             only_sellable=not o["all_listings"], k_same=o["k_same"], title_min_bge=o["title_min_bge"],
             phash_max=o["phash_max"], phash_hub_max=o["phash_hub_max"], limit=o["limit"],
-            chunk=o["chunk"],
+            chunk=o["chunk"], visual_keep_top=o["visual_keep_top"], title_keep_top=o["title_keep_top"],
         )
         for name, secs in res.timings.items():
             self.log(f"  {name}: {secs}s")
