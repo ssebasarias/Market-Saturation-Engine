@@ -2,8 +2,13 @@
 // A *winner* is a candidate (is_candidate). By default only candidates are listed; "ver todos los
 // clústeres" shows every scored PRODUCT cluster with its tier (H-151).
 // Saturation explorer (sat-v1, D-420): the chips "1 / hasta 2 / 3 / 4 proveedores" switch to the view "≤ m
-// suppliers" with its own filters (safety, margin, price, category) and cards; "Lista del tester" is the default.
+// suppliers" with its own filters (safety, margin, price, category) and cards.
+// D-470: the initial view is the explorer with "hasta 2" preselected (same underlying set as the tester's
+// list, D-397) — a dropshipper lands on a page that already speaks in "proveedores/margen/observado", not on
+// the tester's raw candidate list. "Lista del tester" stays one chip-click away and keeps a direct URL
+// (?vista=tester) for whoever already links to it (scripts, bookmarks, D-494 (1)).
 import { useEffect, useState } from 'react'
+import { useSearchParams } from 'react-router-dom'
 import { Search, Users, Trophy } from 'lucide-react'
 import { fetchOverviewV2, fetchWinnersV2 } from '../../api.js'
 import ClusterDrawer from './ClusterDrawer.jsx'
@@ -92,8 +97,11 @@ export default function WinnersV2() {
   const [err, setErr] = useState(null)
   const [loading, setLoading] = useState(true)
   const [open, setOpen] = useState(null)
-  // saturation explorer (D-420): '' = the tester's list; '1'…'4' = the view "≤ m suppliers"
-  const [maxSup, setMaxSup] = useState('')
+  const [searchParams, setSearchParams] = useSearchParams()
+  // saturation explorer (D-420): '' = the tester's list; '1'…'4' = the view "≤ m suppliers".
+  // D-470: default '2' (the explorer, "hasta 2"); ?vista=tester opens the tester's list directly.
+  const [maxSup, setMaxSup] = useState(() => (searchParams.get('vista') === 'tester' ? '' : '2'))
+  const setView = (v) => { setMaxSup(v); setSeen(''); setSearchParams(v === '' ? { vista: 'tester' } : {}, { replace: true }) }
   const [xOrdering, setXOrdering] = useState('score_m')
   const [onlyValue, setOnlyValue] = useState(true) // "solo con margen real": the value gate (no trinkets)
   const [minP, setMinP] = useState('')
@@ -168,8 +176,7 @@ export default function WinnersV2() {
       <DemoBanner build={ov?.build_version} isDemo={ov?.is_demo} />
 
       {(hasExplorer || explorer) && (
-        <SupplierChips value={maxSup} counts={counts} onlyValue={explorer ? onlyValue : true}
-          onChange={(v) => { setMaxSup(v); setSeen('') }} />
+        <SupplierChips value={maxSup} counts={counts} onlyValue={explorer ? onlyValue : true} onChange={setView} />
       )}
       {explorer && <ExplorerHelp m={Number(maxSup)} />}
 
