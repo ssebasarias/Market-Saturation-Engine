@@ -182,6 +182,9 @@ PYTHONIOENCODING=utf-8 VECTORIZER_TEXT_PER_CYCLE=0 VECTORIZER_COMPILE=false   C:
 #     Como daemon (desde fix/refresco-2, §3.1): ciclos acotados en un bucle externo y, si hay corte T, primero lo anterior
 #     while true; do C:/Users/guerr/Documents/DropTools/venv/Scripts/python.exe manage.py unified_product_winner \
 #         --stage vectorizer --skip-checks --max-cycles 600 --prefer-created-before 2026-09-25T15:00:00-05:00; sleep 30; done
+# 1c) Fotos cambiadas (H-566, D-552): marca los embeddings de imagen cuya fila ya tiene otra foto (el vectorizador de
+#     1b los rehace solo). Idempotente, ≈ 30 s; hace falta mientras el loader corra sin el código de fix/reembed
+py manage.py mark_stale_embeddings --dry-run && py manage.py mark_stale_embeddings --apply
 # 2) Higiene solo de las filas nuevas o con otra versión de reglas
 py manage.py normalize_products --only-missing
 # 3) Hashes de las imágenes nuevas
@@ -267,7 +270,9 @@ Notas del refresco:
   vectorizer --skip-checks`.
 - **Variables:** `VECTORIZER_TEXT_PER_CYCLE=0` (el pase de texto v1 necesita `sentence_transformers`, que ese venv no
   tiene), `VECTORIZER_COMPILE=false`, `PYTHONIOENCODING=utf-8`. Opcionales: `VECTORIZER_MAX_CYCLES`,
-  `VECTORIZER_PREFER_BEFORE`, `VECTORIZER_GC_EVERY` (1 = `gc.collect` + `torch.cuda.empty_cache` cada ciclo; su
+  `VECTORIZER_PREFER_BEFORE`, `VECTORIZER_STALE_SHARE` (0.25: parte de cada ciclo para las imágenes marcadas como
+  foto cambiada; 1 = vaciar esa cola primero), `VECTORIZER_STALE_SCAN_EVERY` (100 ciclos entre escaneos de
+  `source_url`; D-551), `VECTORIZER_GC_EVERY` (1 = `gc.collect` + `torch.cuda.empty_cache` cada ciclo; su
   coste medido en la prueba de memoria, con torch y 500,000 objetos longevos, es ≈ 0.1–0.15 s por ciclo; con SigLIP
   cargado no se midió).
 - **Reinicios:** `--max-cycles N` sale con código 0 al completar N ciclos (con o sin trabajo; un ciclo son 50
@@ -404,6 +409,7 @@ py manage.py publish_build --build cv2.1
 | `migrate` falla con `duplicate key … django_migrations … id=1` | `django_migrations_id_seq` desincronizada (BD creada con `pg_dump -s` + filas copiadas) | `SELECT setval('django_migrations_id_seq', (SELECT max(id) FROM django_migrations));` y repetir `migrate` | H-087 |
 | `compute_image_hashes` reporta `http_403` | la clave ya no existe en S3 (1,544 imágenes) o tiene `#`/`%` sin codificar | las primeras no tienen arreglo; para las segundas se prueba la URL guardada y, tras el 4xx, la clave codificada entera (`image_url_candidates`) | H-080, H-081, H-220 |
 | `compute_image_hashes` o el vectorizador fallan el 100 % con `ClientConnectorDNSError`; `product_images.url` empieza por `https://cdn.example.com/` | el loader corrió sin `IMAGE_CDN_BASE` y guardó el dominio de relleno (el log de arranque del loader lo avisa con un WARNING) | los lectores ya lo resuelven al leer (`services/image_urls.py`); definir `IMAGE_CDN_BASE` en `.env` y reiniciar el loader. Corregir las filas es decisión del dueño: sentencia exacta en D-184 | H-216, D-184 |
+| El embedding visual, el centroide o la foto válida (`photo_content`) de un producto no corresponden a su foto de hoy | el loader reescribe `product_images.url` por posición y el vectorizador no rehacía productos ya vectorizados (sobre todo productos importados de DropTools que el scraper profundo recargó) | con `fix/reembed`: el loader marca `image_embeddings.stale_since` y el vectorizador los rehace (reiniciar ambos tras fusionar); para lo anterior, `py manage.py mark_stale_embeddings --dry-run` / `--apply` desde el checkout principal; después `mark_photo_content` | H-566, H-570, D-551, D-552 |
 | El POST de etiquetas devuelve 403 con sesión de Django | faltaba `X-CSRFToken` / origen de Vite no confiable | corregido; si sirve la UI desde otro origen, añádalo a `CSRF_TRUSTED_ORIGINS` | H-134, D-122 |
 | El POST de etiquetas devuelve 415 | se envió un formulario en vez de JSON | enviar `Content-Type: application/json` | H-122 |
 | La UI muestra el build `demo` | no hay otro build de clústeres | correr los pasos 6–8 de §2.3 o pasar `?build=` | D-111, D-119 |
