@@ -1,0 +1,66 @@
+pair_id,pid_a,pid_b,label,confidence,reason
+1944432-2261707,1944432,2261707,DIFFERENT,alta,A bolso pop-it infantil de pato; B bolso gótico en forma de ataúd con alas y cadena
+1944428-2261707,1944428,2261707,DIFFERENT,alta,A bolso pop-it infantil de conejo; B bolso gótico en forma de ataúd con alas
+2114185-2261707,2114185,2261707,DIFFERENT,alta,A bolso rectangular acolchado con correa ancha; B bolso ataúd con alas de murciélago
+2231887-2261707,2231887,2261707,DIFFERENT,alta,A bolso de solapa con correa estampada; B bolso ataúd con alas de murciélago
+1716067-2261707,1716067,2261707,DIFFERENT,alta,A bolso rígido tipo maleta geométrico; B bolso ataúd con alas de murciélago
+1344674-2261707,1344674,2261707,DIFFERENT,alta,A leggins deportivos con bolsillo; B bolso ataúd con alas; otro tipo de artículo
+1825777-2261707,1825777,2261707,DIFFERENT,alta,A tote de lona con texto bordado; B bolso ataúd con alas de murciélago
+698205-2261707,698205,2261707,DIFFERENT,alta,A morral antirrobo de un hombro con candado; B bolso ataúd con alas
+746910-2261707,746910,2261707,DIFFERENT,alta,A neceser colgante de viaje; B bolso ataúd con alas de murciélago
+2077133-2261707,2077133,2261707,DIFFERENT,alta,A mini bag rectangular tipo camera bag; B bolso ataúd con alas de murciélago
+2269936-2279353,2269936,2279353,DIFFERENT,alta,ambas baterías de madera con xilófono; A tipo mesa ovalada con patas; B sobre pedestal con platillos de bola roja
+2226488-2279353,2226488,2279353,DIFFERENT,alta,A batería plástica tipo jazz de 5 tambores con banco; B batería de madera con xilófono
+304556-2279353,304556,2279353,DIFFERENT,alta,A caja de batería plástica Jazz Drum con banco; B batería de madera con xilófono
+1760896-2147304,1760896,2147304,UNSURE,media,A solo muestra el logo JOEFOX sin reloj; B reloj Joefox 1948G concreto; no se puede comparar
+923013-2158348,923013,2158348,DIFFERENT,alta,A proteína de soya Entire 900 g; B Whey Pure Smart 2 lb; otra marca y fórmula
+923013-2125061,923013,2125061,DIFFERENT,alta,A proteína de soya Entire en tarro; B bolsa Protein Equipow con colágeno 454 g; otra marca
+186419-923013,186419,923013,DIFFERENT,alta,A Ultimate Protein iEnergy isolate; B proteína de soya Entire; otra marca y fórmula
+923013-2152238,923013,2152238,DIFFERENT,alta,A proteína en polvo Entire; B caja de 12 barras Pure Protein; otro producto
+923013-1676528,923013,1676528,DIFFERENT,alta,A proteína en polvo; B vasos mezcladores (shakers); accesorio frente a producto
+923013-1676530,923013,1676530,DIFFERENT,alta,A proteína en polvo; B vasos mezcladores con compartimentos; accesorio frente a producto
+1816557-1910374,1816557,1910374,DIFFERENT,alta,A tenis bajo de gamuza con plataforma café; B bota alta de caña con parche animal print
+1745302-1816557,1745302,1816557,DIFFERENT,alta,A tenis blanco de caballero con paneles; B tenis de gamuza beige de plataforma para dama
+1816557-2184361,1816557,2184361,DIFFERENT,alta,A tenis de gamuza beige de plataforma; B tenis blanco estilo Nike Sacai con doble swoosh
+664407-1816557,664407,1816557,DIFFERENT,alta,A tenis crema perforado con suela blanca; B tenis de gamuza beige con suela café apilada
+1816557-1945673,1816557,1945673,DIFFERENT,alta,A tenis gamuza beige suela café; B tenis bolichero blanco de cuero sintético suela blanca
+1816557-1923765,1816557,1923765,DIFFERENT,alta,A tenis gamuza beige de plataforma; B tenis blanco estilo Adidas de suela gruesa
+1816557-1946896,1816557,1946896,DIFFERENT,alta,A tenis de dama; B funda acolchada para raqueta; otro tipo de artículo
+1816557-2170031,1816557,2170031,DIFFERENT,alta,A tenis gamuza beige de plataforma; B tenis Lacoste negro y gris de running
+1816557-2230953,1816557,2230953,UNSURE,media,B solo muestra el logo V by Lourén sin producto; no se puede comparar con el tenis de A
+1693691-1816557,1693691,1816557,DIFFERENT,alta,A tenis estilo Nike Cortez café; B tenis de gamuza beige de plataforma
+1540504-1816557,1540504,1816557,DIFFERENT,alta,A tenis estilo Veja blanco con V lateral; B tenis de gamuza beige con plataforma café
+1816557-1956351,1816557,1956351,DIFFERENT,alta,A tenis de dama de gamuza con plataforma; B tenis de cuero azul para caballero
+721844-1957109,721844,1957109,DIFFERENT,alta,A G-Force AL179 análogo-digital con pantallas; B reloj tonel negro con insertos blancos y 3 subesferas
+1683932-1957109,1683932,1957109,DIFFERENT,media,ambos estilo Richard Mille; A esfera esqueleto azul sin insertos; B caja negra con insertos blancos
+1866712-1957109,1866712,1957109,DIFFERENT,alta,A caja roja efecto carbono esfera esqueleto; B caja negra con insertos blancos y numerales
+1957109-2230800,1957109,2230800,DIFFERENT,alta,A reloj tonel estilo Richard Mille; B reloj digital deportivo redondo
+934509-1957109,934509,1957109,DIFFERENT,alta,A caja de carbono con esfera de dragón dorado; B caja negra con insertos blancos
+1957109-2093720,1957109,2093720,DIFFERENT,alta,A caja negra con insertos blancos; B caja plateada esqueleto con tigre y correa roja
+745438-876425,745438,876425,DIFFERENT,alta,A morral negro de nylon con cremallera diagonal; B mini morral Nerea crema y denim
+386480-876425,386480,876425,DIFFERENT,alta,A bolso de solapa café efecto cocodrilo con broche BB; B mini morral Nerea crema y denim
+876425-2226483,876425,2226483,DIFFERENT,alta,A mini morral Nerea crema y denim; B morral infantil de capibara de peluche
+876425-1709087,876425,1709087,DIFFERENT,alta,A mini morral Nerea; B esquinero organizador de baño con tubo; otro tipo de artículo
+876425-1453639,876425,1453639,DIFFERENT,alta,A mini morral Nerea crema y denim; B morral de viaje lila tipo maleta con compartimentos
+876425-1176646,876425,1176646,DIFFERENT,alta,A mini morral Nerea; B saca parrilla de acero inoxidable; otro tipo de artículo
+609556-876425,609556,876425,DIFFERENT,alta,A bolso infantil Kuromi de peluche con asa de perlas; B mini morral Nerea crema y denim
+728599-876425,728599,876425,DIFFERENT,alta,A bolso baúl con monograma M y asa; B mini morral Nerea crema y denim
+728610-876425,728610,876425,DIFFERENT,alta,A bolso de solapa rojo y negro con tachas; B mini morral Nerea crema y denim
+876425-1482106,876425,1482106,DIFFERENT,alta,A mini morral Nerea; B bolso de cuero café con asas de aro metálico
+876425-1819620,876425,1819620,DIFFERENT,alta,A mini morral Nerea; B bolso bandolera negro con monedero redondo
+876425-2113817,876425,2113817,DIFFERENT,alta,A mini morral Nerea; B bolso de hombro de peluche azul tipo nube
+918320-1830043,918320,1830043,DIFFERENT,media,ambos clones Ultra; A referencia GS Ultra 8 en caja premium; B T800 Ultra genérico; otro modelo
+641143-918320,641143,918320,DIFFERENT,media,A T800 Ultra con 4 correas y caja T800; B GS Ultra 8 en caja premium; otra referencia
+438107-918320,438107,918320,DIFFERENT,media,A T800 Ultra según foto y título; B GS Ultra 8 en caja premium; otra referencia de clon
+918320-2008017,918320,2008017,DIFFERENT,media,A GS Ultra 8 con una correa; B Laxasfit Ultra 8 en 1 con 7 correas en bandeja; combo y otra marca
+916378-918320,916378,918320,DIFFERENT,alta,A combo X8 con reloj audífonos power bank y cargador; B solo reloj GS Ultra 8; combo vs componente
+916381-918320,916381,918320,DIFFERENT,alta,A combo X8 con reloj audífonos power bank y cargador; B solo reloj GS Ultra 8; combo vs componente
+916382-918320,916382,918320,DIFFERENT,alta,A combo X8 con reloj audífonos power bank y cargador; B solo reloj GS Ultra 8; combo vs componente
+918320-1082496,918320,1082496,DIFFERENT,alta,A GS Ultra 8; B caja Ultra 9 L99 con 2 correas; otra referencia y combo
+772176-918320,772176,918320,UNSURE,media,ambos clones de Ultra; A S8 Ultra con logo en pantalla sin caja; B GS Ultra 8 en caja; modelo no verificable
+299487-918320,299487,918320,UNSURE,media,ambos clones de Ultra; A foto sin caja con varias correas; B GS Ultra 8 en caja; no se identifica el modelo
+313901-918320,313901,918320,DIFFERENT,media,A caja KD99 Ultra Watch 8 con 2 correas; B GS Ultra 8 en caja premium; otra referencia de clon
+918320-1425920,918320,1425920,UNSURE,media,B render genérico de clon Ultra naranja S8 sin referencia; A GS Ultra 8 en caja; modelo no verificable
+834080-2252863,834080,2252863,DIFFERENT,alta,A tenis Playboy Pretty Woman con conejo; B tenis estilo Forum con tres rayas
+1858990-2129863,1858990,2129863,DIFFERENT,alta,A caña telescópica 2.1 m con carrete; B combo caña 2 cuerpos 180 cm con 100 anzuelos cebo y nylon
+2029730-2129863,2029730,2129863,DIFFERENT,alta,A caña telescópica 2.10 m con carrete; B combo caña 2 cuerpos 180 cm con anzuelos cebo y nylon

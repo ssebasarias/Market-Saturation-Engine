@@ -1779,3 +1779,18 @@ Formato: **ID · Fecha · Título** → Contexto / Opciones / Decisión / Eviden
 - **Contexto:** H-390 (ACCEPT `VISUAL_TITLE` al 43 %), H-391 (`PRICE_GAP` misma foto al 64 %), H-392 (marcadores por proveedor), D-283, D-353, D-361. El scorer solo no basta (48.5 % GRAY).
 - **Decisión:** el agente-bandas-2 (rama `feat/bands-v4`, IDs H-400…H-409 / D-380…D-389) busca, con la mitad de los pares para ajustar y la otra para medir, una sub-regla de `VISUAL_TITLE` con precisión ≥ 90 %, alternativas a `PRICE_GAP` misma foto (tokens de paquete/combo y original/réplica, o pasar al scorer), y marcadores por frecuencia; estima el impacto en candidatos con SQL sobre `cv2.7` sin correr la cadena (RAM). El orquestador adopta `bands-v4` para `cv2.8` solo si la precisión medida en la mitad de validación supera a `bands-v3` y el volumen que va al juez cabe en el presupuesto (`--judge-budget-minutes`). Si no hay resultado a tiempo, `cv2.8` sale con `bands-v3` y `VISUAL_TITLE` se degrada a GRAY solo para los pares que tocan candidatos (a decidir con los números del agente).
 - **Estado:** vigente, **parcial**: el agente-bandas-2 se detuvo a las 09:22 por petición del dueño con análisis (H-400, H-401) pero sin `BANDS_V4`, tests ni impacto medido; su recomendación y la del orquestador: `cv2.8` con `bands-v3` mientras no se mida. Retomar desde `feat/bands-v4@3b11fdf`. Actor: orquestador.
+
+## D-390 · 2026-09-27 · Las etiquetas CLAUDE que orquesta esta sesión llevan `labeled_by = claude-opus-5.5`
+- **Contexto:** D-182 (3) fija `labeled_by = claude-fable-5.1` porque el criterio es del orquestador; la skill `mse-etiquetado` §2 pide decidir en una decisión nueva si el orquestador es otro modelo. Esta sesión la orquesta Claude Opus 5.5.
+- **Decisión:** los lotes anotados desde el 2026-09-27 (empezando por `b08`) se importan con `--labeled-by claude-opus-5.5`. La fuente sigue siendo `CLAUDE` (misma confianza, D-191; misma retirada, D-194). Ningún código filtra por `labeled_by` salvo la idempotencia de `import_labels` (búsqueda en el código a las 22:20). Permite medir más adelante el acuerdo entre orquestadores.
+- **Estado:** vigente. Actor: orquestador-noche-27.
+
+## D-391 · 2026-09-27 · Los trabajos de GPU de MSE usan el venv propio `.venv` (CUDA), no el de DropTools
+- **Contexto:** orden del dueño del 27 (DropTools se puede leer y usar pero no modificar; antes de su aclaración de las 22:17 el clasificador había denegado leer DropTools); H-270 (el `py` global es solo CPU); H-411 (paridad de embeddings).
+- **Decisión:** `.venv` en la raíz de MSE (ignorado por git) con `torch` cu128 + `requirements.txt` + `imagehash`, `sentencepiece`, `protobuf`. El vectorizador y cualquier paso con PyTorch en GPU se lanzan con `.venv/Scripts/python.exe`; las skills `mse-refresco` y `mse-handoff` se actualizan. Ventajas: MSE no depende del entorno de otro proyecto y ahora el venv sí tiene `imagehash` y `sentence_transformers` (el de DropTools no). El scraper sigue en DropTools (se usa sin modificarlo).
+- **Estado:** vigente desde las 22:26 (bucle del vectorizador). Actor: orquestador-noche-27.
+
+## D-392 · 2026-09-27 · `cv2.7` no se repuntúa con `b08`: el lote entra en `cv2.8`
+- **Contexto:** D-362 (3) pide repuntuar el build tras importar un lote `verif`; H-412 (solo 4 VARIANT que tocan 3 candidatos); RAM (el vectorizador ocupa ≈ 9–10 GB y `score_winners_v2` es un paso pesado).
+- **Decisión:** no se repuntúa `cv2.7` esta noche; `b08` (y todo lo que se importe antes) se aplica en `cv2.8`. Motivo: el efecto esperado es de ≤ 3 candidatos y el paso compite por la RAM con el vectorizador y los agentes.
+- **Estado:** vigente. Actor: orquestador-noche-27.

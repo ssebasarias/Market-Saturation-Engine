@@ -1,0 +1,66 @@
+pair_id,pid_a,pid_b,label,confidence,reason
+1925240-1941999,1925240,1941999,DIFFERENT,alta,A Vomero 5 Roam con cordón de ajuste y talón en rejilla; B Vomero 5 clásico plateado; otro modelo
+1925240-1950949,1925240,1950949,DIFFERENT,alta,A Vomero 5 Roam blanco; B Vomero Plus malla con suela rosa; otro modelo de tenis
+1934420-2109938,1934420,2109938,DIFFERENT,alta,A tenis casual con escudo Ferrari; B ambientador en spray para carro; otro tipo de objeto
+1930308-1934420,1930308,1934420,VARIANT,media,mismo molde: cuello tejido; ojales dorados y suela con franja negra; A beige y B negro con escudo
+869426-1937020,869426,1937020,DIFFERENT,media,ambos kit PVC 20 kg; B añade mancuerna rusa y barra acolchada; A añade rutina impresa; otro combo
+1939257-2272733,1939257,2272733,DIFFERENT,alta,A reloj cuadrado con correa de eslabones; B caja combo con dos relojes; audífonos y correas
+1939257-2027769,1939257,2027769,DIFFERENT,alta,A reloj cuadrado analógico con eslabones; B tipo Apple Watch T500 con correa de silicona
+1652124-1939257,1652124,1939257,DIFFERENT,alta,A reloj rectangular con correa de silicona gris; B reloj cuadrado con correa de eslabones de acero
+1939257-2188712,1939257,2188712,DIFFERENT,alta,A reloj cuadrado de acero; B kit CN-RU11 con reloj; audífonos y correas en caja
+1939257-2275608,1939257,2275608,DIFFERENT,alta,A reloj cuadrado de acero con eslabones; B caja de Watch S11 tipo Apple Watch
+271075-1939257,271075,1939257,DIFFERENT,alta,A X7 tipo Apple Watch con correa de silicona y caja X7; B reloj cuadrado de acero con eslabones
+1473493-1939257,1473493,1939257,DIFFERENT,alta,A W11 tipo Ultra con correas de silicona en caja; B reloj cuadrado de acero con eslabones
+282726-1939257,282726,1939257,DIFFERENT,alta,A Ultra X2 caja titanio con correa naranja; B reloj cuadrado de acero con eslabones y esfera analógica
+1939257-1946844,1939257,1946844,DIFFERENT,alta,A reloj cuadrado de acero con eslabones; B reloj rectangular alargado con correa negra de silicona
+1815506-1939257,1815506,1939257,DIFFERENT,alta,A kit Ultra 2 JL99 con varias correas y audífonos; B reloj cuadrado de acero suelto
+1655880-1939257,1655880,1939257,DIFFERENT,alta,A Watch Ultra 2 réplica 1.1 con correa textil; B reloj cuadrado de acero con eslabones
+1754355-1939257,1754355,1939257,DIFFERENT,alta,A combo x2 de Y68 con correa de silicona; B reloj cuadrado de acero con eslabones
+1961686-2209944,1961686,2209944,DIFFERENT,alta,A batido verde marca CUGO en lata; B batido verde Linazamix en bolsa doypack; otra marca y fórmula
+1961686-2240641,1961686,2240641,DIFFERENT,alta,A batido verde CUGO en lata; B sobre individual de batido verde Linazamix; otra marca y fórmula
+1961686-2172089,1961686,2172089,DIFFERENT,alta,A batido verde en polvo; B masajeador de cuello en forma de manos; otro tipo de producto
+1961686-2000284,1961686,2000284,DIFFERENT,alta,A batido verde CUGO en lata; B batido verde Linazamix en bolsa doypack; otra marca y fórmula
+1961686-2030672,1961686,2030672,DIFFERENT,alta,A batido verde CUGO en lata; B sobre individual de batido verde Linazamix; otra marca y fórmula
+1871738-1967009,1871738,1967009,DIFFERENT,alta,A tablero acrílico LED 30x20 con marcadores; B tablero borrable cuadriculado 240x120 con marco
+1607991-1984195,1607991,1984195,DIFFERENT,alta,A chaqueta de gamuza café tipo bomber; B chaqueta acolchada gris con capucha
+1984195-2222862,1984195,2222862,DIFFERENT,alta,A chaqueta acolchada gris con capucha; B camiseta térmica deportiva ajustada de neopreno
+304804-1985275,304804,1985275,DIFFERENT,alta,A perforadora plástica pequeña DL Office de 12 hojas; B perforadora metálica de palanca de 70 hojas
+304794-1985275,304794,1985275,DIFFERENT,alta,A perforadora DL8230 de 12 hojas en caja; B perforadora metálica grande de 70 hojas
+304794-1985327,304794,1985327,DIFFERENT,alta,A perforadora DL8230 de 12 hojas; B perforadora industrial de palanca larga de 100 hojas
+1986787-1995529,1986787,1995529,DIFFERENT,alta,A elefante con canasta de baloncesto y portería; B regadera de baño con forma de elefante
+1949590-1986787,1949590,1986787,DIFFERENT,alta,A guitarra de juguete con forma de elefante; B elefante con canasta de baloncesto y portería
+481133-1986787,481133,1986787,DIFFERENT,alta,A elefante caminante rosa con luces; B elefante con canasta de baloncesto y portería
+1520251-1986787,1520251,1986787,DIFFERENT,alta,A peluche elefante gris musical; B elefante de plástico con canasta y portería
+481132-1986787,481132,1986787,DIFFERENT,alta,A elefante caminante azul con luces; B elefante con canasta de baloncesto y portería
+583198-1986787,583198,1986787,DIFFERENT,alta,A sonajero de tela con cabeza de elefante; B elefante de plástico con canasta y portería
+1550471-1986787,1550471,1986787,DIFFERENT,alta,A peluche elefante que respira con luz; B elefante de plástico con canasta y portería
+2011649-2029237,2011649,2029237,DIFFERENT,alta,A tablet Android K8 Pro con funda Labubu; B lector de tarjetas didácticas con pizarra LCD
+1999820-2011649,1999820,2011649,DIFFERENT,alta,A computadora de juguete con teclas y piano; B tablet Android K8 Pro con funda Labubu
+1873000-2011649,1873000,2011649,DIFFERENT,alta,A morral escolar estampado Labubu; B tablet Android K8 Pro con funda Labubu
+2004108-2016589,2004108,2016589,DIFFERENT,alta,A rifle M416 con mira y cargador recto; B G36 camuflado con cargador de tambor
+2016589-2017831,2016589,2017831,DIFFERENT,media,ambos G36 de hidrogel; A camuflado con tambor y cañón largo; B T18A compacto grafiti con cargador recto y humo
+2016589-2025222,2016589,2025222,DIFFERENT,alta,A G36 camuflado con tambor y mira; B tipo AK grafiti con tolva de bolitas arriba
+2016589-2019881,2016589,2019881,DIFFERENT,alta,A G36 camuflado con cargador de tambor; B MP5 T19B grafiti con cargador recto naranja
+2016589-2017829,2016589,2017829,DIFFERENT,alta,A G36 camuflado con cargador de tambor; B AK47 T17A grafiti con cargador recto naranja
+2016589-2017845,2016589,2017845,DIFFERENT,alta,A G36 camuflado con cargador de tambor; B M416 T14A grafiti con linterna y láser
+1320239-2016589,1320239,2016589,DIFFERENT,alta,A pistola corta tipo Glock con blancos; B rifle G36 camuflado con tambor
+2003268-2016589,2003268,2016589,DIFFERENT,alta,A rifle M416 negro con mira y linterna; B G36 camuflado con cargador de tambor
+293814-2096282,293814,2096282,DIFFERENT,alta,A funda de celular con billete de dólar; B cuadro decorativo de 120x50 cm; otro tipo de objeto
+293814-2096281,293814,2096281,DIFFERENT,alta,A funda de celular con billete de dólar; B cuadro decorativo de 120x50 cm; otro tipo de objeto
+2102886-2144265,2102886,2144265,DIFFERENT,media,A caja sorpresa de 5 a 20 accesorios de mujer; B caja de 5 productos virales con fotos genéricas
+2001412-2102886,2001412,2102886,DIFFERENT,media,A caja navideña con reloj; audífonos y billetera; B caja de accesorios de mujer: bolsos y joyería
+2102886-2140628,2102886,2140628,DIFFERENT,baja,A caja sorpresa de accesorios de mujer: bolsos y joyería; B caja regalo tipo spa con vela y reloj (render)
+638849-2102886,638849,2102886,UNSURE,media,A solo imagen genérica de caja Mystery Box sin descripción; no se sabe qué contiene
+1630218-2102886,1630218,2102886,DIFFERENT,media,A caja con mascarillas Bioaqua; cepillo y ventilador USB; B caja de bolsos; billeteras y joyería de mujer
+2000937-2102886,2000937,2102886,DIFFERENT,baja,A caja navideña de regalos con iconos de audífonos y reloj; B caja de bolsos y joyería de mujer
+144019-2102886,144019,2102886,UNSURE,media,A dibujo de audífonos de banco de imágenes con marca de agua; sin descripción de la caja
+190013-2102886,190013,2102886,UNSURE,media,A solo ilustración genérica de caja Mystery Box; título mini sin contenido declarado
+2117346-2233048,2117346,2233048,DIFFERENT,alta,A kit de 4 Macas en polvo + bebida Ellider Fem; B cápsulas Estroven + gotas de magnesio
+2093949-2117346,2093949,2117346,DIFFERENT,alta,A frasco de cápsulas Meno de OPositiv; B kit de 4 Macas en polvo + bebida Ellider Fem
+2093921-2117346,2093921,2117346,DIFFERENT,alta,A frasco de cápsulas Meno de OPositiv; B kit de 4 Macas en polvo + bebida Ellider Fem
+2093925-2117346,2093925,2117346,DIFFERENT,alta,A frasco de cápsulas Meno de OPositiv; B kit de 4 Macas en polvo + bebida Ellider Fem
+1857574-2117346,1857574,2117346,DIFFERENT,alta,A gomitas Wellys Black Cohosh 120 u; B kit de 4 Macas en polvo + bebida Ellider Fem
+1533479-2174296,1533479,2174296,DIFFERENT,alta,A tenis negro con suela de yute; B trío de tenis azul + correa + billetera; otro zapato y combo
+2114047-2217216,2114047,2217216,DIFFERENT,alta,A combo de 3 perfumes; B combo de 3 jeans skinny; solo coincide el título genérico de combo
+386486-2261707,386486,2261707,DIFFERENT,alta,A bolso negro rectangular con cadena y hebilla dorada; B mini bolso en forma de ataúd con alas
+448263-2261707,448263,2261707,DIFFERENT,alta,A bolso transparente cilíndrico con correa negra; B mini bolso en forma de ataúd con alas

@@ -1,0 +1,66 @@
+pair_id,pid_a,pid_b,label,confidence,reason
+192571-847200,192571,847200,DIFFERENT,alta,A cuadro de 5 piezas elefante en bosque; B lienzo único de elefante acuarela con alas de mariposa
+847200-1812152,847200,1812152,DIFFERENT,alta,A lienzo decorativo de elefante; B llavero de goma con figura de elefante
+192575-847200,192575,847200,DIFFERENT,alta,A cuadro de 5 piezas elefante con arquero en fondo rojo; B lienzo único acuarela con alas
+192572-847200,192572,847200,DIFFERENT,alta,A cuadro de 5 piezas manada de elefantes; B lienzo único de elefante acuarela con alas
+847200-1736786,847200,1736786,DIFFERENT,alta,A lienzo de elefante; B sandalias negras de tacón bajo con título ELEFANTE engañoso
+847200-2228614,847200,2228614,DIFFERENT,alta,A lienzo decorativo de elefante; B pantuflas de peluche con cara de elefante
+192573-847202,192573,847202,DIFFERENT,media,A cuadro de 5 piezas (foto repetida de ELEFANTE-02); B lienzo único de elefante bañándose
+192571-847202,192571,847202,DIFFERENT,alta,A cuadro de 5 piezas elefante en bosque; B lienzo único de elefante bañándose en río
+192572-847202,192572,847202,DIFFERENT,alta,A cuadro de 5 piezas manada de elefantes; B lienzo único de elefante bañándose
+192577-847202,192577,847202,DIFFERENT,alta,A cuadro de 5 piezas elefante rosa con globos; B lienzo único de elefante bañándose
+192578-847202,192578,847202,DIFFERENT,alta,A cuadro de 5 piezas elefantes en lago con templo; B lienzo único de elefante bañándose
+192579-847202,192579,847202,DIFFERENT,alta,A cuadro de 5 piezas elefante con polvo de colores; B lienzo único de elefante bañándose
+847202-1722104,847202,1722104,DIFFERENT,alta,A lienzo decorativo de elefante; B lonchera infantil con dibujo de elefante
+847202-1812152,847202,1812152,DIFFERENT,alta,A lienzo decorativo de elefante; B llavero de goma con figura de elefante
+847202-1736786,847202,1736786,DIFFERENT,alta,A lienzo de elefante; B sandalias negras de tacón bajo con título ELEFANTE engañoso
+847202-2228614,847202,2228614,DIFFERENT,alta,A lienzo decorativo de elefante; B pantuflas de peluche con cara de elefante
+192576-847202,192576,847202,DIFFERENT,alta,A cuadro de 5 piezas siluetas de elefantes al atardecer; B lienzo único de elefante bañándose
+680956-847202,680956,847202,DIFFERENT,alta,A peluche gigante de elefante de 1 m; B lienzo decorativo de elefante
+192579-847203,192579,847203,DIFFERENT,alta,A cuadro de 5 piezas elefante con polvo de colores; B lienzo único de cabeza de elefante con pintura
+192573-847203,192573,847203,DIFFERENT,media,A cuadro de 5 piezas (foto repetida de ELEFANTE-02); B lienzo único de elefante con salpicaduras de color
+192577-847203,192577,847203,DIFFERENT,alta,A cuadro de 5 piezas elefante rosa con globos; B lienzo único de cabeza de elefante con pintura
+847203-1722104,847203,1722104,DIFFERENT,alta,A lienzo decorativo de elefante; B lonchera infantil con dibujo de elefante
+192578-847203,192578,847203,DIFFERENT,alta,A cuadro de 5 piezas elefantes en lago con templo; B lienzo único de cabeza de elefante
+847203-1812152,847203,1812152,DIFFERENT,alta,A lienzo decorativo de elefante; B llavero de goma con figura de elefante
+192571-847203,192571,847203,DIFFERENT,alta,A cuadro de 5 piezas elefante en bosque; B lienzo único de cabeza de elefante con pintura
+847203-1736786,847203,1736786,DIFFERENT,alta,A lienzo de elefante; B sandalias negras de tacón bajo con título ELEFANTE engañoso
+847203-2228614,847203,2228614,DIFFERENT,alta,A lienzo decorativo de elefante; B pantuflas de peluche con cara de elefante
+192575-847203,192575,847203,DIFFERENT,alta,A cuadro de 5 piezas elefante con arquero en rojo; B lienzo único de cabeza de elefante
+680956-847203,680956,847203,DIFFERENT,alta,A peluche gigante de elefante de 1 m; B lienzo decorativo de elefante
+192576-847203,192576,847203,DIFFERENT,alta,A cuadro de 5 piezas siluetas de elefantes al atardecer; B lienzo único de cabeza de elefante
+192573-847204,192573,847204,DIFFERENT,media,A cuadro de 5 piezas (foto repetida de ELEFANTE-02); B lienzo único cómic de dos chicas con elefante
+192575-847204,192575,847204,DIFFERENT,alta,A cuadro de 5 piezas elefante con arquero en rojo; B lienzo único cómic de chicas con elefante
+192577-847204,192577,847204,DIFFERENT,alta,A cuadro de 5 piezas elefante rosa con globos; B lienzo único cómic de chicas con elefante
+847204-1722104,847204,1722104,DIFFERENT,alta,A lienzo cómic de chicas con elefante; B lonchera infantil con dibujo de elefante
+192574-847204,192574,847204,DIFFERENT,alta,A cuadro de 5 piezas manada de elefantes en tono sepia; B lienzo único cómic de chicas con elefante
+192571-847204,192571,847204,DIFFERENT,alta,A cuadro de 5 piezas elefante en bosque; B lienzo único cómic de chicas con elefante
+192579-847204,192579,847204,DIFFERENT,alta,A cuadro de 5 piezas elefante con polvo de colores; B lienzo único cómic de chicas con elefante
+192576-847204,192576,847204,DIFFERENT,alta,A cuadro de 5 piezas siluetas al atardecer; B lienzo único cómic de chicas con elefante
+847204-1736786,847204,1736786,DIFFERENT,alta,A lienzo cómic con elefante; B sandalias negras de tacón bajo con título ELEFANTE engañoso
+847204-1812152,847204,1812152,DIFFERENT,alta,A lienzo cómic con elefante; B llavero de goma con figura de elefante
+847204-2228614,847204,2228614,DIFFERENT,alta,A lienzo cómic con elefante; B pantuflas de peluche con cara de elefante
+192578-847204,192578,847204,DIFFERENT,alta,A cuadro de 5 piezas elefantes en lago con templo; B lienzo único cómic de chicas con elefante
+847208-1900859,847208,1900859,DIFFERENT,alta,A lienzo de rostro femenino en gris y dorado; B masajeador de papada V-face eléctrico
+85849-847208,85849,847208,DIFFERENT,alta,A combo cosmético de sérum y exfoliante facial; B lienzo decorativo de rostro
+47978-847208,47978,847208,DIFFERENT,alta,A mascarilla facial de colágeno dorada; B lienzo decorativo de rostro femenino
+847208-998304,847208,998304,DIFFERENT,alta,A lienzo decorativo de rostro; B faja mentonera de compresión facial
+847208-2216857,847208,2216857,DIFFERENT,alta,A lienzo decorativo de rostro; B varita LED de masaje facial y cuello
+88427-847208,88427,847208,DIFFERENT,alta,A dije de cruz con rostro de Cristo INRI; B lienzo decorativo de rostro femenino
+847209-1900859,847209,1900859,DIFFERENT,alta,A lienzo collage de rostro con pelo lila; B masajeador de papada V-face eléctrico
+847209-998304,847209,998304,DIFFERENT,alta,A lienzo collage de rostro con pelo lila; B faja mentonera de compresión facial
+85849-847209,85849,847209,DIFFERENT,alta,A combo cosmético de sérum y exfoliante facial; B lienzo collage de rostro con pelo lila
+47978-847209,47978,847209,DIFFERENT,alta,A mascarilla facial de colágeno dorada; B lienzo collage de rostro con pelo lila
+847212-1900859,847212,1900859,DIFFERENT,alta,A lienzo vertical collage de rostro; B masajeador de papada V-face eléctrico
+88427-847209,88427,847209,DIFFERENT,alta,A dije de cruz con rostro de Cristo INRI; B lienzo collage de rostro con pelo lila
+847209-2216857,847209,2216857,DIFFERENT,alta,A lienzo collage de rostro; B varita LED de masaje facial y cuello
+47978-847212,47978,847212,DIFFERENT,alta,A mascarilla facial de colágeno dorada; B lienzo vertical collage de rostro
+847212-998304,847212,998304,DIFFERENT,alta,A lienzo vertical collage de rostro; B faja mentonera de compresión facial
+85849-847212,85849,847212,DIFFERENT,alta,A combo cosmético de sérum y exfoliante facial; B lienzo vertical collage de rostro
+847209-2280601,847209,2280601,DIFFERENT,alta,A lienzo collage de rostro; B mascarillas faciales de tela Bioaqua surtidas
+847212-2216857,847212,2216857,DIFFERENT,alta,A lienzo vertical collage de rostro; B varita LED de masaje facial y cuello
+847210-1900859,847210,1900859,DIFFERENT,alta,A lienzo abstracto de rostros en rosa y amarillo; B masajeador de papada V-face eléctrico
+847211-1900859,847211,1900859,DIFFERENT,alta,A lienzo acuarela de rostro con pelo rosa; B masajeador de papada V-face eléctrico
+47978-847211,47978,847211,DIFFERENT,alta,A mascarilla facial de colágeno dorada; B lienzo acuarela de rostro femenino
+847211-998304,847211,998304,DIFFERENT,alta,A lienzo acuarela de rostro femenino; B faja mentonera de compresión facial
+85849-847211,85849,847211,DIFFERENT,alta,A combo cosmético de sérum y exfoliante facial; B lienzo acuarela de rostro femenino

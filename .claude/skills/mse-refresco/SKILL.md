@@ -45,12 +45,12 @@ powershell -NoProfile -Command "(Get-CimInstance Win32_PerfFormattedData_PerfOS_
 ```bash
 # 1) liberar la GPU: descargar cada modelo que liste /api/ps
 curl -s http://localhost:11434/api/generate -d '{"model":"qwen3:8b","keep_alive":0}'
-# 2) bucle en segundo plano (run_in_background) con el Python del venv de DropTools (torch CUDA); NUNCA con `py` (H-270)
+# 2) bucle en segundo plano (run_in_background) con el venv de MSE `.venv` (torch CUDA, D-391); NUNCA con `py` (H-270)
 cd C:/Users/guerr/Documents/market-saturation-engine && \
 export PYTHONIOENCODING=utf-8 PYTHONUTF8=1 VECTORIZER_TEXT_PER_CYCLE=0 VECTORIZER_COMPILE=false; \
 while true; do
   echo "=== vectorizer start $(date +%H:%M) ===" >> raw_data/logs/vectorizer-night.log
-  C:/Users/guerr/Documents/DropTools/venv/Scripts/python.exe manage.py unified_product_winner --stage vectorizer \
+  .venv/Scripts/python.exe manage.py unified_product_winner --stage vectorizer \
     --skip-checks --max-cycles 600 >> raw_data/logs/vectorizer-night.log 2>&1      # + --prefer-created-before T
   echo "=== vectorizer exit rc=$? $(date +%H:%M) ===" >> raw_data/logs/vectorizer-night.log
   sleep 30

@@ -1,0 +1,66 @@
+pair_id,pid_a,pid_b,label,confidence,reason
+1081573-1950632,1081573,1950632,DIFFERENT,alta,NEPIC dorado esfera azul y bisel festoneado vs Invicta Venom esfera blanca y bisel numerado; otro modelo
+1081573-2013187,1081573,2013187,DIFFERENT,alta,cronógrafo NEPIC tipo Venom vs reloj buceo tipo Submariner de acero TPW; otro modelo
+1081573-1824915,1081573,1824915,DIFFERENT,alta,NEPIC pulso metálico vs Liboger cronógrafo pulso silicona; otro modelo y material
+61410-1081573,61410,1081573,DIFFERENT,alta,Geneva minimalista malla negra vs NEPIC cronógrafo dorado tipo Venom; otro modelo
+1081573-1853272,1081573,1853272,DIFFERENT,alta,NEPIC cronógrafo hombre vs reloj dama trébol verde con pedrería; otro modelo
+1081573-2093713,1081573,2093713,DIFFERENT,alta,NEPIC tipo Venom vs reloj estilo Audemars Royal Oak pulso silicona; otro modelo
+1057473-1081573,1057473,1081573,DIFFERENT,alta,reloj dama cielo estrellado imán + pulsera (combo) vs NEPIC cronógrafo hombre; otro producto
+1081573-1277233,1081573,1277233,DIFFERENT,alta,reloj NEPIC completo vs correas sueltas para smartwatch; accesorio vs producto
+1081573-2241275,1081573,2241275,DIFFERENT,alta,NEPIC cronógrafo tipo Venom vs Q&Q dama esfera negra sencilla; otro modelo
+1081573-2238331,1081573,2238331,DIFFERENT,alta,NEPIC cronógrafo metálico vs Wokai minimalista pulso cuero; otro modelo
+1539376-2217773,1539376,2217773,DIFFERENT,media,ambos pack x3 jeans pero A skinny rotos de otra línea; B surtido de modelos anchos y cargo; otros artículos
+683894-2217773,683894,2217773,DIFFERENT,alta,combo maquillaje de pestañas (rizador y pestañina) vs combo de 3 jeans; solo coincide «combo #6»
+1647550-2217773,1647550,2217773,DIFFERENT,alta,combo maquillaje de pestañas (rizador y pestañina) vs combo de 3 jeans; solo coincide «combo #6»
+452614-1835454,452614,1835454,DIFFERENT,alta,JOEFOX 1953G metálico análogo-digital vs FOXBOX G10 deportivo de resina azul; otro modelo
+452614-827019,452614,827019,DIFFERENT,alta,JOEFOX análogo-digital negro vs Q&Q análogo plateado números verdes; otro modelo
+1846157-1918789,1846157,1918789,DIFFERENT,alta,combo reloj + perfume + gafas vs combo Casio Edifice + perfume sin gafas; otra composición
+1723163-1918789,1723163,1918789,DIFFERENT,media,lote de relojes tipo Submariner y perfumes árabes a 935 mil vs combo Edifice + perfume; otro contenido
+903671-1918789,903671,1918789,DIFFERENT,alta,combo reloj JOEFOX análogo-digital + perfume vs combo Casio Edifice + perfume; otro reloj
+1918789-2086358,1918789,2086358,DIFFERENT,alta,combo Edifice + 1 perfume vs combo 5 perfumes + 2 perfumeros + reloj tipo Rolex; otra composición
+1072672-1831912,1072672,1831912,DIFFERENT,alta,set x4 almohadas cervicales + cojín vs una almohada Silent Pillow mariposa gris; combo y otro modelo
+1072672-1831907,1072672,1831907,DIFFERENT,alta,set x4 almohadas contorno + cojín vs una almohada Elite Dreams rectangular; combo y otro modelo
+1072672-2147154,1072672,2147154,DIFFERENT,media,ambos x4 pero A almohada contorno lisa + cojín gratis; B almohada mariposa con panel gris; otro modelo
+1992305-2159022,1992305,2159022,DIFFERENT,alta,carro a control con mando pistola láser (juguete) vs pistola sopladora Mini Jet; otra función
+1992305-2003802,1992305,2003802,DIFFERENT,alta,carro a control con mando pistola (juguete) vs pistola de soldadura; B sin fotos pero texto inequívoco
+1992305-2250914,1992305,2250914,DIFFERENT,alta,carro a control con mando pistola (juguete) vs pistola remachadora de clavos; otra función
+1991570-1992305,1991570,1992305,DIFFERENT,alta,pistolas de hidrogel tipo AK vs carro a control con mando pistola; otro juguete
+670728-1992305,670728,1992305,DIFFERENT,alta,pistola masajeadora mini roja vs carro a control con mando pistola; otra función
+863998-1992305,863998,1992305,DIFFERENT,alta,pistola masajeadora gris vs carro a control con mando pistola; otra función
+899374-1992305,899374,1992305,DIFFERENT,alta,pistola masajeadora KH-320 roja vs carro a control con mando pistola; otra función
+998834-1992305,998834,1992305,DIFFERENT,alta,pistola masajeadora mini gris vs carro a control con mando pistola; otra función
+1924387-1992305,1924387,1992305,DIFFERENT,alta,pistola de espuma para lavar carro vs carro a control con mando pistola; otra función
+1915229-1992305,1915229,1992305,DIFFERENT,alta,Carwash Cannon pistola de espuma vs carro a control con mando pistola; otra función
+1992305-2190936,1992305,2190936,DIFFERENT,alta,carro a control con mando pistola vs pistola de arena Sand Blaster; otra función
+1992305-2165539,1992305,2165539,DIFFERENT,alta,carro a control con mando pistola vs acople de pistola engrasadora; otra función
+2095864-2096272,2095864,2096272,UNSURE,media,A sin fotos ni descripción; ambos cuadros dólar a 70 mil pero verde-morado vs morado degradado sin confirmar medida
+2095864-2096307,2095864,2096307,UNSURE,media,A sin fotos ni descripción; B cuadro dólar dorado con pato 120x50; posible otro estampado sin confirmar
+1678499-2124144,1678499,2124144,DIFFERENT,alta,camiseta Colombia amarilla local vs camiseta de portero gris 2026; otra prenda
+1579981-2124144,1579981,2124144,UNSURE,media,A sin fotos y título genérico «camiseta Colombia caballero»; B camiseta de portero gris 2026
+2124144-2158463,2124144,2158463,DIFFERENT,alta,camiseta de portero gris 2026 vs camiseta Colombia amarilla versión jugador; otra prenda
+2124144-2175315,2124144,2175315,DIFFERENT,alta,camiseta de portero Colombia vs camiseta negra de algodón «2026 Across North America»; otra prenda
+2124144-2172920,2124144,2172920,DIFFERENT,alta,camiseta de portero gris 2026 vs camiseta Colombia amarilla local; otra prenda
+1950481-2124144,1950481,2124144,DIFFERENT,alta,camiseta Colombia amarilla local vs camiseta de portero gris 2026; otra prenda
+1837355-2124144,1837355,2124144,DIFFERENT,alta,camiseta Colombia amarilla local vs camiseta de portero gris 2026; otra prenda
+2041336-2124144,2041336,2124144,DIFFERENT,alta,camiseta Colombia amarilla local vs camiseta de portero gris 2026; otra prenda
+2124144-2134273,2124144,2134273,DIFFERENT,alta,camiseta de portero gris 2026 vs camiseta Colombia amarilla local; otra prenda
+2124144-2134270,2124144,2134270,DIFFERENT,alta,camiseta de portero gris 2026 vs réplica local amarilla (3 fotos); otra prenda
+1653024-2124144,1653024,2124144,DIFFERENT,alta,camisetas Colombia amarillas local vs camiseta de portero gris 2026; otra prenda
+2042170-2124144,2042170,2124144,DIFFERENT,alta,camiseta Colombia amarilla local vs camiseta de portero gris 2026; otra prenda
+594600-2149908,594600,2149908,UNSURE,media,foto de A es una captura de un panel de ventas y no un tenis; título genérico «tenis Puma» vs Puma Raptor
+594600-2184361,594600,2184361,DIFFERENT,media,foto de A es un panel de ventas; pero título dice Puma y B es Nike Sacai blanco; otra marca y modelo
+594600-2195227,594600,2195227,DIFFERENT,media,foto de A es un panel de ventas; título A Puma vs B tenis Vélez negro de cuero; otra marca
+594600-2091496,594600,2091496,DIFFERENT,media,foto de A es un panel de ventas; título A Puma vs B tenis Beyota con monograma; otra marca
+594600-1889003,594600,1889003,DIFFERENT,media,foto de A es un panel de ventas; título A Puma vs B tenis Katya rojo de dama; otra marca
+594600-1841822,594600,1841822,DIFFERENT,media,foto de A es un panel de ventas; título A Puma vs B tenis Milan de cuero dama; otra marca
+594600-2133234,594600,2133234,DIFFERENT,media,foto de A es un panel de ventas; título A Puma vs B tenis tipo Adidas Adizero; otra marca
+594600-621875,594600,621875,UNSURE,media,foto de A es un panel de ventas y título genérico «tenis Puma»; B Puma GV negro; modelo de A desconocido
+594600-1673730,594600,1673730,UNSURE,media,foto de A es un panel de ventas y título genérico «tenis Puma»; B Puma blanco y rosa; modelo de A desconocido
+594600-1750150,594600,1750150,UNSURE,media,foto de A es un panel de ventas; B se titula Puma pero la foto muestra tenis blancos con etiqueta Versace
+594600-1847280,594600,1847280,UNSURE,media,foto de A es un panel de ventas y título genérico «tenis Puma»; B Puma blanco y azul suela goma; modelo desconocido
+594600-1904928,594600,1904928,UNSURE,media,foto de A es un panel de ventas y título genérico «tenis Puma»; B Puma negro gris y verde; modelo desconocido
+848044-2004271,848044,2004271,DIFFERENT,alta,lienzo Jesús en oración 110x70 vs políptico x4 de rostros cubistas 87x18; otro diseño y formato
+848036-2004215,848036,2004215,DIFFERENT,alta,lienzo Jesús de la Misericordia 110x70 vs lienzo astronauta botánico 60x43; otro diseño y medida
+848036-880108,848036,880108,DIFFERENT,alta,lienzo Jesús de la Misericordia vs dije placa dorado de Jesús; otro producto
+848036-2214674,848036,2214674,DIFFERENT,alta,lienzo Jesús de la Misericordia vs peluche de Jesús que respira; otro producto
+848036-1125756,848036,1125756,DIFFERENT,alta,lienzo Jesús de la Misericordia vs muñeco de peluche de Jesús; otro producto
