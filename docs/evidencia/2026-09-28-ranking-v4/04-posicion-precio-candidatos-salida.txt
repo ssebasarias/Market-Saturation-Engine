@@ -1,0 +1,3 @@
+candidatos_con_costo | con_5_pares | con_10_pares | pares_p50 | posicion_p50 | pos_lt_02 | pos_02_04 | pos_04_06 | pos_06_08 | pos_ge_08 | tipo_lt_5000 | tipo_lt_10000 | costo_gt_150k | costo_gt_90k | doble_del_tipo
+49797 | 46919 | 44846 | 67 | 0.500 | 10634 | 8602 | 8201 | 7946 | 11536 | 9 | 155 | 3580 | 8627 | 8555
+-- 1 filas

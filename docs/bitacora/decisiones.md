@@ -2161,3 +2161,30 @@ Formato: **ID · Fecha · Título** → Contexto / Opciones / Decisión / Eviden
 - **Contexto:** el dueño vio las capturas de `cv2.7` («hasta 2», ganancia ≥ 20,000) y señaló: (1) los productos son demasiado comunes y típicos: seguramente hay más de un proveedor y, si no, no son «top»; (2) falta filtrar por categoría (salud, belleza, juguetes…); (3) el precio sugerido y el margen del proveedor suelen estar **inflados**: solo es fiable el precio al que venden; (4) el reloj del panel aparece al 90 %+ con muchos otros clústeres: sospecha de clústeres partidos que hacen ver todo como único. Comprobado a las 08:23: el «93 %» del panel es la similitud más fuerte (visual o título), no una probabilidad (`views/v2/evidence.py` `strength`); el filtro de categoría usa `taxonomy_concept`, vacío en los 221,585 activos, mientras que las categorías de Dropi están en `raw_data->categories` para 218,221 (98.5 %). La auditoría H-480 ya medía ≈ 1/3 de «únicos» con copias.
 - **Decisión:** (a) el precio sugerido deja de usarse para puntuar o filtrar: valor por **costo** y posición de precio frente a productos del mismo tipo; el sugerido se muestra solo como «del proveedor, no verificado» (`ranking-v4`, agente-precio). (b) Categorías de Dropi limpias por producto y clúster, con filtro y en la tarjeta (agente-categorias). (c) Nueva medida: **competencia del tipo de producto** (identidades de proveedor que venden productos de la misma familia/concepto), como filtro y penalización (agente-competencia-tipo). (d) Sobre-partición: medirla y reducirla en `cv2.9`; el porcentaje del panel pasa a decir «parecido» y deja de parecer probabilidad (agente-fusion). `cv2.8` sigue construyéndose (clústeres ya en curso); (a)–(c) se le aplican después con `--ranking-only`/`--explorer-only` y (d) va en `cv2.9`.
 - **Estado:** vigente. Actor: orquestador-noche-27 (08:23).
+
+<!-- agente-precio: D-500 … D-504 (rama feat/ranking-v4; propuestas hasta que el orquestador las adopte) -->
+
+## D-500 · 2026-09-28 · (propuesta) `ranking-v4` para `cv2.8`: el valor se mide por el costo y la posición de precio, nunca por el precio sugerido
+- **Contexto:** D-472 (a); H-520 (el sugerido no es precio de mercado); H-523 (efecto en `cv2.7`).
+- **Decisión propuesta:** fusionar `feat/ranking-v4` y, cuando `cv2.8` esté puntuado, aplicar `score_winners_v2 --build cv2.8 --ranking ranking-v4 --ranking-only` y después `--explorer-only --explorer-gate ranking-v4` (sin repuntuar ni migrar). El sugerido y los márgenes quedan solo como dato secundario «del proveedor, no verificado». No se publica un «precio de mercado estimado»: no se puede derivar sin el sugerido (H-520); en su lugar se muestra la mediana de **costos** de productos parecidos.
+- **Estado:** propuesta. Actor: agente-precio. Evidencia: [2026-09-28-ranking-v4.md](../evidencia/2026-09-28-ranking-v4.md) §6.
+
+## D-501 · 2026-09-28 · (propuesta) Compuerta de costo de `ranking-v4`: sin reglas de margen; `costo_desconocido`, `costo_alto` (> 150,000), `baratija` por el costo de un pedido contraentrega y `caro_para_su_tipo` (≥ 2× sus parecidos)
+- **Contexto:** H-520, H-521, H-522, H-424 (economía contraentrega, research 06).
+- **Decisión propuesta:** `gate.cost` = {`min_known_cop` 1,000; `max_cop` 150,000; `cod_cost_cop` 30,500; `max_markup` 3.2; `demand_exempt_rotation` 50; `comparable_min_ratio` 0.5; `overpriced_ratio` 2.0 con `min_peers_overpriced` 10}. `baratija` = costo + 30,500 > 3.2 × costo de referencia (mediana de los parecidos comparables; si no hay, el propio costo), salvo rotación ≥ 50. Se mantienen `listing_kind`, `sin_stock`, `titulo_generico` y `sin_foto` de v2m. Sensibilidad en H-523 (el número de entregables depende sobre todo de `max_markup` y del costo por pedido).
+- **Estado:** propuesta. Actor: agente-precio.
+
+## D-502 · 2026-09-28 · (propuesta) Posición de precio: parecidos = vecinos por título de otras identidades; solo cuentan si son comparables; sin parecidos comparables la posición es neutra
+- **Contexto:** H-522, H-523 (el primer diseño premiaba artículos que eran otro producto).
+- **Decisión propuesta:** parecidos = vecinos de `candidate_pairs` por `title_knn_bge`, `title_knn_minilm` o `title_core_exact`, vendibles, fuera del clúster y de otra identidad; comparables si son ≥ 5 y el costo es ≥ 0.5 × su mediana. Orden `banda + cubeta_posición/10 + señales/100 + fracción/10⁴` (cubeta 5 = entre el 20 % más barato … 1 = el 20 % más caro; 3 = neutra). Los carriles visuales no cuentan (parecido por foto no es mismo tipo).
+- **Estado:** propuesta. Actor: agente-precio.
+
+## D-503 · 2026-09-28 · (propuesta) La demanda del inventario privado entra en `ranking-v4` como quinta señal, desempate y dispensa de `baratija`
+- **Contexto:** H-414, H-415, H-521, D-468/D-480 (desempate por demanda en v3).
+- **Decisión propuesta:** señal `demand` = rotación ≥ 1 unidad; desempate de D-468 (rotación, usuarios, P(S ≤ 2), `product_id`); rotación ≥ 50 dispensa `baratija` (80 candidatos de `cv2.7` pasan solo por eso; sin la dispensa, 248 de alta rotación en vez de 328). Sigue siendo un indicio de semántica inferida, no ventas confirmadas.
+- **Estado:** propuesta. Actor: agente-precio.
+
+## D-504 · 2026-09-28 · (propuesta) La UI del explorador lleva el costo y la posición de precio; la ganancia del proveedor deja de ser filtro por defecto; procesos Django con un hilo de BLAS
+- **Contexto:** D-472 (a); H-524.
+- **Decisión propuesta:** (1) tarjeta con **Costo**, **Parecidos** (mediana) y «más barato que el N % de M parecidos»; «Sugerido proveedor* — no verificado» y la ganancia en gris; sin filtro de ganancia por defecto (antes ≥ 20,000, D-393); filtro «Precio frente a parecidos» (`max_position`) y órdenes «Más barato frente a parecidos» (`position`) y «Costo más bajo» (`cost`); «solo con valor» en lugar de «solo con margen real». Implementado en `feat/ranking-v4`. (2) Lanzar los `manage.py` de ranking, explorador, informes y la API con `OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1` (≈ 1 GB menos comprometido por proceso, H-524).
+- **Estado:** propuesta (1 implementada en la rama, sin fusionar). Actor: agente-precio.

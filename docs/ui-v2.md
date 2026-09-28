@@ -154,17 +154,21 @@ P(S ≤ m) para m = 1…4, la vista mínima que lo contiene y la compuerta de va
 | `min_p` | con `max_suppliers` se aplica a P(S ≤ m); sin él, a P(S ≤ 2) como siempre |
 | `deliverable` = 1 · 0 | con `max_suppliers`, la compuerta de valor del explorador (`gate_passed`, evaluada en todo k ≤ 4); sin él, `is_deliverable` de ranking-v2 |
 | `suppliers` | k observado exacto (lista: `2,3`) |
-| `min_margin`, `min_margin_pct` | margen por venta en COP (mediana de sugerido − venta) y relativo (0–1); también sin `max_suppliers` (las filas sin explorador quedan fuera) |
+| `min_margin`, `min_margin_pct` | margen por venta en COP (mediana de sugerido − venta) y relativo (0–1); también sin `max_suppliers` (las filas sin explorador quedan fuera). Sale del sugerido del proveedor, no verificado (D-472 (a)): la UI ya no lo aplica por defecto |
+| `max_position` (0–1) | con la compuerta `ranking-v4`: posición de precio máxima entre productos parecidos de otros proveedores (`explorer_breakdown.gate.values.price_position`; 0 = el más barato); los clústeres sin parecidos comparables no tienen posición y quedan fuera (D-504) |
 | `min_price`, `max_price` | precio del proveedor (mediana de los listados vendibles, COP) |
 | `min_demand` | mínimo de dropshippers con inventario privado del producto |
-| `ordering` | `score_m` (defecto con `max_suppliers`: banda de riesgo de P(S ≤ m) + `value_score`, la forma de `winner_score_v2`), `p_m` (P(S ≤ m)), `margin_abs`, `margin_pct`, `demand`; `score_m`/`p_m` sin `max_suppliers` → 400 |
+| `ordering` | `score_m` (defecto con `max_suppliers`: banda de riesgo de P(S ≤ m) + `value_score`, la forma de `winner_score_v2`), `p_m` (P(S ≤ m)), `margin_abs`, `margin_pct`, `demand`, `cost` (costo ascendente) y `position` (posición de precio ascendente, sin posición al final; D-504); `score_m`/`p_m` sin `max_suppliers` → 400 |
 | `explorer_counts=1` | añade al meta los conteos por m (la UI lo pide una vez para los chips) |
 
 Cada tarjeta (y `winner_detail`) trae el bloque `explorer` (o `null`): `p_le` (`{"1": …, "4": …}`), `s_ci90` (intervalo
 creíble 90 % del número real de proveedores), `p_source`, `view_m`, `not_eligible` (motivo por m), `gate_passed`,
 `gate_failed`, `sale_price`, `suggested_price`, `margin_abs`, `margin_rel`, `margin_bounded`, `markup`, `stock`,
 `established`, `signals`, `value_score`, `score_m` (con `max_suppliers`), `demand_users`, `demand_units`, `image` (la
-foto que usó la compuerta; la tarjeta la toma si no tenía). El meta trae `explorer_version`, `max_suppliers` y, con
+foto que usó la compuerta; la tarjeta la toma si no tenía) y, con la compuerta `ranking-v4` (D-472 (a),
+[winners-v2.md §12.10](winners-v2.md)), `value_basis` (`price_position` o `margin`), `n_peers`, `peer_cost_median`,
+`price_position` y `price_ratio`. La tarjeta muestra **Costo**, **Parecidos** y la posición; el sugerido y la ganancia
+van en gris como «del proveedor, no verificado». El meta trae `explorer_version`, `max_suppliers` y, con
 `max_suppliers` o `explorer_counts=1`, `explorer_counts = {"1": {"view", "deliverable"}, …}`. Filtros y orden van
 sobre columnas (migración 0025, índice parcial `(build_version, sat_view_m)`).
 
