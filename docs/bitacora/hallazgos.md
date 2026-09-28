@@ -2632,3 +2632,29 @@ Tamaño máximo de clúster según el método (T12):
 - Proyección con todas las etiquetas de hoy (2,932 sin UNSURE): `cv2.8` 142,465 clústeres (117,388 de 1 identidad) → `bands-v5` 132,669 → `bands-v5` + `cluster-v2` 132,465 (111,667 de 1 identidad; máx. 120 listados). 5,265 «únicos» de `cv2.8` dejan de serlo. Entregables de `cv2.8` (26,890): 14 pasan a ≥ 3 identidades (0 del top-100), 57 únicos ganan un competidor y 321 comparten grupo con otro entregable. No es medida de precisión (usa las etiquetas).
 - Anomalía vista: el entregable nº 8 de `cv2.8` («chaqueta italiana importada», 639522) usa la foto de una gorra de su mismo proveedor (pHash 0, visual 1.0); `bands-v5` lo une a las dos gorras.
 - Evidencia: [§6–§7](../evidencia/2026-09-28-enlace-clustering.md), `enlace-clustering/proyeccion-cv2.9.json`.
+<!-- agente-foto: H-565 … H-569 (H-537, foto válida sin descarga). Evidencia: docs/evidencia/2026-09-28-foto-valida.md -->
+
+## H-565 · 2026-09-28 · [Fotos] Los embeddings SigLIP guardados por imagen sirven para clasificar por similitud texto-imagen, pero la clasificación directa (zero-shot) no basta: hace falta calibrarla con etiquetas
+- Mismo espacio por código: `image_embeddings` = `normalize(get_image_features(...).pooler_output)` (salida de la cabeza de visión = `image_embeds` de SigLIP) y `get_text_features` = `text_embeds`; `logit = cos · 112.33 − 16.546`. Las 4 fotos de H-537 tienen arriba la frase que las describe («a screenshot of a sales dashboard», «the words PRODUCTO PRIVADO», «a store logo with its name», «text that says PRIVADO»).
+- Zero-shot (máx. logit no-producto − máx. logit producto): AUC 0.977–0.982 sobre 514 imágenes etiquetadas, pero en la franja media confunde portadas de libro, lienzos y cajas blancas, telas, anuncios de perfume e infografías: precisión poblacional estimada 0.65 (42 frases) o 0.92 con recobrado 0.61 (64 frases) al margen ≥ 3.
+- Evidencia: [§1](../evidencia/2026-09-28-foto-valida.md).
+
+## H-566 · 2026-09-28 · [Fotos] El embedding de una imagen puede no ser el de su foto de hoy: el loader reescribe `product_images.url` por posición y el vectorizador no vuelve a vectorizar
+- De 5,898 pares de imágenes del mismo producto con la misma URL de hoy y vectorizadas en el mismo lote, 3,256 (55 %) tienen coseno < 0.9 (una misma foto da ≈ 1; 971 pares > 0.99). Con el mismo pHash de hoy: 2,871 de 6,295 < 0.9.
+- Afecta a todo uso por imagen de `image_embeddings` (también el emparejamiento visual), no solo a la foto válida. Relacionado con H-365 (hash de la foto principal desactualizado por el mismo upsert).
+- Evidencia: [§8](../evidencia/2026-09-28-foto-valida.md).
+
+## H-567 · 2026-09-28 · [Fotos] Detector `foto-siglip-lr-v1` (regresión logística sobre 64 frases, colapsada a un vector): AUC 0.996 fuera de muestra; con umbral 4, precisión 0.98 en una muestra apartada; 3,171 productos del catálogo sin ninguna foto real
+- 515 imágenes etiquetadas a mano sobre la foto de hoy (146 N). Validación cruzada por producto: umbral 4 → precisión 0.992, recobrado 0.877. Muestra apartada (107): 42 N y 1 P con score ≥ 4 (0.977, IC 0.88–1.00); 7 de 28 en [0, 2) son no-producto (guía de tallas, podio vacío, clip-art); 0 de 31 en [−3, 0); 0 de 93 al azar. Recobrado poblacional estimado ≈ 0.86 (cota débil por debajo de −3).
+- `mark_photo_content` en `mse_dev` (136 s la primera vez, segundos después): 245,349 imágenes, 3,642 no-producto (1.5 %), 3,171 de 219,170 productos sin ninguna foto real; 1,720 de ellos no los ve la regla por pHash (D-331/D-332).
+- Evidencia: [§2–4](../evidencia/2026-09-28-foto-valida.md), `foto-valida/etiquetas-imagenes.csv`.
+
+## H-568 · 2026-09-28 · [Fotos] Por producto, entre los entregables, el detector acierta menos que por imagen: 13 falsos positivos de 60 con umbral 2 (juguetes a escala, semillas, bandera, vinilo), 1 de 39 con umbral 4
+- 60 clústeres entregables de `cv2.8` marcados con umbral 2 (12 del top-1000 + 48 al azar), todas sus fotos de hoy revisadas: 46 aciertos, 13 falsos positivos con score 2.1–3.6 (salvo un sobre de semillas en la mano, 5.5), 1 dudoso. Con umbral 4: 38 aciertos y 1 falso positivo (0.97, IC ≈ 0.87–1.00); los 7 del top-1000 son aciertos.
+- Los entregables «parecen únicos» y concentran tipos raros cuya foto parece un gráfico. Los embeddings de esos falsos positivos son del 25–26 sep (no es H-566).
+- Evidencia: [§5](../evidencia/2026-09-28-foto-valida.md), `foto-valida/validacion-producto-cv2.8.csv` y sus hojas.
+
+## H-569 · 2026-09-28 · [Ganadores] En `cv2.8`, 175 de 26,890 entregables (0.7 %) no tienen ninguna foto real; en el top-100 son exactamente los 4 de H-537 y en el top-1000, 7
+- Ranking persistido `ranking-v3` + regla `exclude_non_product_photo` (umbral 4): caen los rangos 1 (1898059), 8 (639522), 28 (2203793), 41 (594600), 244 (750783, «Imagen para Logo»), 674 (1736332, logo) y 758 (1959369, «Captura.PNG»).
+- Con `ranking-v4` (D-474) los entregables cambian: la cifra con `ranking-v4f` queda sin medir hasta que la fase B de `cv2.8` pueda repuntuar (memoria).
+- Evidencia: [§6](../evidencia/2026-09-28-foto-valida.md), `foto-valida/caen-cv2.8.csv`, `foto-valida/informe-cv2.8.md`.

@@ -1,0 +1,61 @@
+rank_v2,cluster_id,title,n_imagenes_hoy,veredicto,score_min,nota
+1,687415,dropi cup tenis mcqueen stars + caja,1,sin foto real (acierto),5.91,
+8,633008,chaqueta italiana importada,1,sin foto real (acierto),10.09,
+28,735659,nuevas zapatillas dama comodas 2026,1,sin foto real (acierto),13.49,
+41,631379,tenis puma,1,sin foto real (acierto),7.76,
+151,720456,camiseta colombia portero 2026,1,tiene foto del producto (falso positivo),2.39,foto real: camiseta de portero puesta
+159,739012,combo super salud,1,sin foto real (acierto),3.53,
+244,636913,sombrero tradicional 21 fibras talla l,1,sin foto real (acierto),5.84,dibujo del sombrero; el archivo se llama «Imagen para Logo»
+520,647296,bus bolivariano,1,tiene foto del producto (falso positivo),2.83,foto real: bus de juguete
+522,647354,bus millonarios somos embajadores,1,tiene foto del producto (falso positivo),3.29,foto real: bus de juguete
+602,663164,bus brasilia,1,tiene foto del producto (falso positivo),2.71,foto real: bus de juguete
+674,671824,cuadro personalizado laminado brillante,1,sin foto real (acierto),7.86,
+758,696714,omega 369 x 6 un + uro cap x 4 uni,1,sin foto real (acierto),6.68,
+15163,668995,bateria de litio cr 2025 unidad sony,1,tiene foto del producto (falso positivo),2.37,foto real: pila Sony
+13146,714832,combo depilador laser y kit 4 en 1,1,sin foto real (acierto),6.17,
+24253,668941,conjunto elegante y versatil dama,2,sin foto real (acierto),7.22,
+5771,703687,kit 2 alisador 1 shampoo,1,sin foto real (acierto),5.61,
+15482,691220,cinturilla reloj de arena,1,sin foto real (acierto),8.17,
+19593,679415,multitoma extensión x3 enchufes,1,sin foto real (acierto),6.27,
+17794,679625,muñeco labubu luces genérico,1,sin foto real (acierto),5.11,
+21179,706348,conjunto elegante,1,sin foto real (acierto),9.56,
+1443,734970,zapatillas suela alta dama ultra comodas,1,sin foto real (acierto),13.49,
+3871,668828,enterizo ropa bonita colombia,1,sin foto real (acierto),8.16,
+2182,689168,calzado dama mafalda,1,sin foto real (acierto),6.92,
+25762,610675,camiseta oversize,1,sin foto real (acierto),2.95,
+9444,689529,200 semillas de fruta mora,2,tiene foto del producto (falso positivo),3.34,etiqueta de sobre de semillas con foto de la fruta
+7969,671854,catálogo variable,1,tiene foto del producto (falso positivo),2.1,collage de camisetas estampadas con logo
+14149,671861,50 semillas de flores besitos,1,tiene foto del producto (falso positivo),3.55,etiqueta de sobre de semillas con foto de la flor
+3547,674877,soporte ergonómico monitor y portátil,2,sin foto real (acierto),11.4,
+16477,631606,combo maquinas afeitadora,1,sin foto real (acierto),4.69,
+6995,735064,razuradora de nariz drops,1,tiene foto del producto (falso positivo),2.11,foto real: razuradora de nariz
+11895,656980,elixir + caja especial + parche,1,sin foto real (acierto),6.52,
+20787,663020,vinilo textura mármol negro,1,tiene foto del producto (falso positivo),2.82,textura de mármol = el vinilo que se vende
+25440,679896,maleta antirrobo carga usb,1,sin foto real (acierto),5.48,
+10047,637349,super kit de mascotas x10,1,sin foto real (acierto),2.99,
+1433,686683,calzado mcqueen upper + caja,1,sin foto real (acierto),5.28,
+5459,735210,priv par de stealth max con direccional,1,sin foto real (acierto),8.24,
+15022,617888,marcador fucsia,1,sin foto real (acierto),2.54,
+25892,679598,gramera mini digital portátil,1,sin foto real (acierto),6.33,
+8991,652898,combo drop x 5 perfume rionegro,4,sin foto real (acierto),4.54,
+14748,615447,billetera blu navy,1,sin foto real (acierto),7.51,
+13705,674777,tangas vs licradas,1,sin foto real (acierto),7.25,
+15057,668687,50 semillas de fruta uchuva para maceta,1,tiene foto del producto (falso positivo),2.45,etiqueta de sobre de semillas con foto de la fruta
+20151,739869,producto privado 3lv dms,3,sin foto real (acierto),2.66,
+12939,665368,bandera capital bogotá d c con escudo 1m,1,tiene foto del producto (falso positivo),2.48,foto real: bandera de Bogotá
+2308,703606,conjunto buzo crop + jogger dm,1,sin foto real (acierto),5.79,
+1575,629913,combo x2 parlante speaker 5w,1,sin foto real (acierto),6.28,
+3429,636504,gel punto final,1,sin foto real (acierto),8.1,
+5599,628396,privado julian 3 bn,1,sin foto real (acierto),2.84,
+13262,728288,saw palmeto,1,sin foto real (acierto),2.99,
+1178,667793,otros productos encargos,1,sin foto real (acierto),9.07,
+4800,664090,combo cyber,1,sin foto real (acierto),5.97,
+11174,652514,set para nevera de vegetales,1,sin foto real (acierto),2.72,
+14326,688492,semillas de mora,1,tiene foto del producto (falso positivo),5.54,foto real: sobre de semillas en la mano
+13738,659498,lavado nitrox,1,sin foto real (acierto),4.23,
+6044,611409,volantes full color,1,sin foto real (acierto),6.18,
+22968,671936,sosten 4 broches,1,sin foto real (acierto),7.22,
+3291,642495,kit millonario producto privado,1,sin foto real (acierto),9.91,
+23878,680203,masajeador cervical eléctrico,1,sin foto real (acierto),5.6,
+3846,642822,kit privado jose aldair,1,sin foto real (acierto),9.91,
+3318,710016,imanes para nevera usa,1,dudoso,2.08,silueta de zorro (¿diseño del imán?)

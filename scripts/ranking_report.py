@@ -131,7 +131,7 @@ def catalogue_reference() -> dict:
             "n_suppliers": n_sup[0], "n_verified": n_sup[1], "hygiene_null": hyg[0], "n_products": hyg[1]}
 
 
-RANKING_CHOICES = (rk.RANKING_V1, rk.RANKING_V2, rk.RANKING_V2M, rk.RANKING_V3, rk.RANKING_V4)
+RANKING_CHOICES = (rk.RANKING_V1, rk.RANKING_V2, rk.RANKING_V2M, rk.RANKING_V3, rk.RANKING_V4, rk.RANKING_V4F)
 
 
 class RankingChoice(NamedTuple):

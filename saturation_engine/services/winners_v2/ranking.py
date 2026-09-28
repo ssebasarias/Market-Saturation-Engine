@@ -61,6 +61,12 @@ other quality, an accessory). Order: ``band + position_bucket/10 + established/1
 among the 20 % cheapest of its type … 1 = the 20 % most expensive; no comparable peers = neutral 0.5), with a fifth
 established signal ``demand`` (private-inventory rotation ≥ 1 unit) and the ranking-v3 demand tie-break. The suggested price and the margins are still computed and stored in
 ``gate.values`` as secondary, unverified data («sugerido del proveedor, no verificado»).
+
+``ranking-v4f`` (**proposal**, D-545…D-547, H-537, H-565…H-569) is ``ranking-v4`` whose ``sin_foto`` rule also sees
+listings without a real photo of the product: every image of the listing that the SigLIP text-image detector classified
+(``photo_content``, ``services/photo_content.py``, filled by ``mark_photo_content``) is a logo, a «PRODUCTO PRIVADO»
+sign, a screenshot, text only or blank. Such a listing is skipped like a placeholder; a cluster left without a listing
+with a photo gets photo status ``no_producto``. Nothing else changes (same gate, order and tie-break as ranking-v4).
 """
 
 from __future__ import annotations
@@ -89,6 +95,9 @@ RANKING_V2M = "ranking-v2m"
 RANKING_V3 = "ranking-v3"
 #: value by cost and price position, never by the suggested price (D-472 (a), D-500…D-504)
 RANKING_V4 = "ranking-v4"
+#: ranking-v4 whose ``sin_foto`` rule also sees listings without a real photo of the product (logo, «PRIVADO»,
+#: screenshot, text only; SigLIP text-image detector, services/photo_content.py): proposal of the agente-foto (D-545)
+RANKING_V4F = "ranking-v4f"
 
 #: Gate and order parameters. Every number is justified in docs/winners-v2.md §12 with the figures of
 #: docs/evidencia/2026-09-25-ranking-v2.md (``scripts/ranking_report.py``).
@@ -176,6 +185,9 @@ PHOTO_UNCHECKED = "unchecked"  # a resolvable URL, never downloaded by the pipel
 PHOTO_BROKEN = "broken"    # every downloaded image of every listing failed (DOWNLOAD_ERROR / DECODE_ERROR)
 PHOTO_NONE = "none"        # no URL at all
 PHOTO_PLACEHOLDER = "placeholder"  # every listing with a URL has a placeholder main photo (ranking-v2m, D-332)
+#: every listing with a URL has a placeholder main photo or no real photo of the product, and at least one has the
+#: latter (ranking-v4f, D-545: logo / «PRIVADO» / screenshot / text only, services/photo_content.py)
+PHOTO_NOT_PRODUCT = "no_producto"
 
 
 #: ranking-v2m (**proposal**, D-332): ranking-v2 with the placeholder photos seen by ``sin_foto``. 240 deliverables of
@@ -248,6 +260,17 @@ RANKINGS[RANKING_V4]["order"].update({
     "peer_lanes": list(PEER_LANES),
 })
 
+#: ranking-v4f (**proposal**, D-545…D-547, H-537, H-565…H-569; docs/evidencia/2026-09-28-foto-valida.md): ranking-v4
+#: plus ``exclude_non_product_photo``: a listing none of whose classified images shows the product (the photo is a
+#: logo, a «PRODUCTO PRIVADO» sign, a screenshot, text only or blank; ``photo_content`` of ``photo_detector``) counts
+#: as having no photo, like a placeholder; a cluster whose listings with a URL are all like that fails ``sin_foto``
+#: (photo status ``no_producto``). Listings with no classified image are not judged by this rule. The other versions
+#: never read the key (``gate.get``), so their configs and results are unchanged.
+RANKINGS[RANKING_V4F] = copy.deepcopy(RANKINGS[RANKING_V4])
+RANKINGS[RANKING_V4F]["version"] = RANKING_V4F
+RANKINGS[RANKING_V4F]["gate"]["exclude_non_product_photo"] = True
+RANKINGS[RANKING_V4F]["gate"]["photo_detector"] = "foto-siglip-lr-v1"
+
 
 def get_ranking(name: str | None) -> dict | None:
     """Deep copy of a ranking config (``None`` for ranking-v1); ``ValueError`` on an unknown name."""
@@ -311,6 +334,9 @@ class Listing:
     #: the main photo is a placeholder ("PRODUCTO PRIVADO", "imagen no disponible", a logo; D-332). Only read when
     #: the gate has ``exclude_placeholder_photo``
     photo_placeholder: bool = False
+    #: none of the listing's classified images shows the product (ranking-v4f, D-545; photo_content). Only read when
+    #: the gate has ``exclude_non_product_photo``
+    photo_not_product: bool = False
 
     @property
     def eligible(self) -> bool:
@@ -400,6 +426,8 @@ class ValueFeatures:
     image_product_id: int | None = None
     title_tokens: list = field(default_factory=list)
     n_photo_placeholders: int = 0  # listings (of ``base``) whose main photo is a placeholder (D-332)
+    #: listings (of ``base``) without a real photo of the product (ranking-v4f); None = the gate does not look
+    n_photo_not_product: int | None = None
     min_product_id: int | None = None
     n_accounts: int = 0  # distinct supplier_id of the sellable listings
     n_identities: int = 0  # distinct supplier identities (= accounts without supplier_groups)
@@ -448,15 +476,21 @@ class ValueFeatures:
         ordered = sorted(base, key=lambda x: (x.product_id != self.representative_product_id, x.product_id))
         gate = (cfg or RANKINGS[RANKING_V2]).get("gate") or {}
         skip_placeholder = bool(gate.get("exclude_placeholder_photo"))
+        # ranking-v4f (D-545): a listing none of whose classified images shows the product has no photo either
+        skip_not_product = bool(gate.get("exclude_non_product_photo"))
         self.n_photo_placeholders = sum(1 for x in base if x.photo_placeholder)
+        self.n_photo_not_product = sum(1 for x in base if x.photo_not_product) if skip_not_product else None
         all_with_url = [x for x in ordered if x.image_url]
-        with_url = [x for x in all_with_url if not (skip_placeholder and x.photo_placeholder)]
+        with_url = [x for x in all_with_url if not (skip_placeholder and x.photo_placeholder)
+                    and not (skip_not_product and x.photo_not_product)]
         if any(x.photo_ok for x in with_url):
             self.photo_status = PHOTO_OK
         elif with_url and all(x.photo_failed for x in with_url):
             self.photo_status = PHOTO_BROKEN
         elif with_url:
             self.photo_status = PHOTO_UNCHECKED
+        elif all_with_url and skip_not_product and any(x.photo_not_product for x in all_with_url):
+            self.photo_status = PHOTO_NOT_PRODUCT
         elif all_with_url:
             self.photo_status = PHOTO_PLACEHOLDER
         else:
@@ -510,7 +544,7 @@ def value_gate(f: ValueFeatures, cfg: Mapping) -> list[str]:
         out.append(REASON_STOCK)
     if len(f.title_tokens) <= int(g["generic_title_max_tokens"]):
         out.append(REASON_GENERIC)
-    if g.get("require_photo") and f.photo_status in (PHOTO_NONE, PHOTO_BROKEN, PHOTO_PLACEHOLDER):
+    if g.get("require_photo") and f.photo_status in (PHOTO_NONE, PHOTO_BROKEN, PHOTO_PLACEHOLDER, PHOTO_NOT_PRODUCT):
         out.append(REASON_PHOTO)
     return out
 
@@ -675,7 +709,8 @@ def rank_build(inputs: Iterable[RankInput], features: Mapping[int, ValueFeatures
     stays byte-for-byte what it was before D-468 (regression,
     ``test_rank_build_ranks_only_deliverable_candidates_with_tie_breaks``).
     """
-    use_demand = cfg["version"] in (RANKING_V3, RANKING_V4)  # ranking-v4 keeps the D-468 tie-break
+    # ranking-v4 (and ranking-v4f, which only adds a photo rule) keep the D-468 tie-break
+    use_demand = cfg["version"] in (RANKING_V3, RANKING_V4, RANKING_V4F)
     rows: list[RankRow] = []
     ranked: list[tuple] = []
     for inp in inputs:
@@ -737,6 +772,8 @@ def gate_values(f: ValueFeatures) -> dict:
         "title_tokens": f.title_tokens,
         "photo_status": f.photo_status,
         "photo_placeholders": f.n_photo_placeholders,
+        # ranking-v4f only (the key is absent otherwise, so the other versions' values stay byte-for-byte the same)
+        **({} if f.n_photo_not_product is None else {"photo_not_product": f.n_photo_not_product}),
         "image_url": f.image_url,
         "representative_kind": f.representative_kind,
         "product_types": list(f.product_types),
@@ -907,6 +944,16 @@ def load_value_features(build: str, cluster_ids: Sequence[int] | None = None, cf
         if marked:
             for f in feats.values():
                 f.listings = [dataclasses.replace(x, photo_placeholder=True) if x.product_id in marked else x
+                              for x in f.listings]
+    if (cfg.get("gate") or {}).get("exclude_non_product_photo"):
+        # ranking-v4f (D-545): listings none of whose classified images shows the product (photo_content)
+        from saturation_engine.services.photo_content import products_without_real_photo
+
+        no_real = products_without_real_photo({x.product_id for f in feats.values() for x in f.listings},
+                                              cfg["gate"].get("photo_detector"))
+        if no_real:
+            for f in feats.values():
+                f.listings = [dataclasses.replace(x, photo_not_product=True) if x.product_id in no_real else x
                               for x in f.listings]
     for f in feats.values():
         f.finalize(cfg, price_min_cop=price_min_cop, margin_max_plausible=margin_max_plausible)
