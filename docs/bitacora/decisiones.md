@@ -2008,3 +2008,8 @@ Formato: **ID · Fecha · Título** → Contexto / Opciones / Decisión / Eviden
 - **Contexto:** H-478: exigir categoría compartida habría descartado 7 de los 41 positivos/UNSURE medidos, incluidos 2 VARIANT confirmados (piscinas de pelotas de distinto color, categorías de catálogo distintas).
 - **Decisión propuesta:** no agregar `--verif-same-category` (ni de las opciones sugeridas por el encargo). Restringido solo a banda GRAY sería seguro sobre los datos medidos pero la ganancia es marginal (5/29 GRAY-DIFFERENT) frente a llevar categorías a `verif_queue.py` (hoy no las consulta).
 - **Estado:** propuesta. Evidencia: [2026-09-27-verif-queue-2.md §2](../evidencia/2026-09-27-verif-queue-2.md). Actor: agente-verif-2.
+
+## D-465 · 2026-09-28 · La verificación de la cabeza de `cv2.8` usa la cola `verif` estrecha (D-455) y se prueba anotarla con Sonnet
+- **Contexto:** H-412, H-475…H-479, D-455, D-456 (agente-verif-2; rama `feat/verif-queue-2` fusionada a las 00:00). Con `--verif-max-per-identity 2 --verif-min-title 0.65 --verif-min-visual 0.28` sobre `b05`+`b08` quedan 820 de 938 pares (−12.6 %) conservando los 5 positivos y los 36 UNSURE; el filtro por categoría se descarta (D-456: perdería 2 de 4 VARIANT).
+- **Decisión:** se adopta D-455 con esos valores para la cola `verif` de `cv2.8`. Como el ahorro es pequeño, se mide además si un anotador Sonnet reproduce las etiquetas Opus de `b08` (parte 7, 65 pares): con acuerdo binario ≥ 95 % y sin perder positivos, los lotes `verif` se anotan con Sonnet y el orquestador hace el control de calidad D-182 (4).
+- **Estado:** vigente (la segunda parte, pendiente de la medición). Actor: orquestador-noche-27 (00:01).
