@@ -1,0 +1,5464 @@
+{
+ "variants": {
+  "cv2.8": {
+   "clusters": 142465,
+   "singletons": 105895,
+   "max_size": 90,
+   "clusters_ge21": 93,
+   "clusters_ge51": 1,
+   "clusters_ge101": 0,
+   "clusters_1_identity": 117388,
+   "clusters_le2_identities": 133505,
+   "new_clusters_joining_base_clusters": 0,
+   "base_clusters_absorbed": 0,
+   "base_clusters_split": 0,
+   "fusion_sample": {
+    "pos_pairs": 215,
+    "pos_coclustered": 1,
+    "neg_coclustered": 0,
+    "new_pos": 0,
+    "new_neg": 0,
+    "new_unsure": 0,
+    "new_pos_detail": 0,
+    "new_neg_detail": 0,
+    "lost_pos": 0,
+    "lost_neg": 0,
+    "split_clusters_S": 51,
+    "split_clusters_fixed_any": 0,
+    "split_clusters_fully_fixed": 0
+   },
+   "ceelike": {
+    "1935096": 83113,
+    "2030744": 97347,
+    "2036460": 97347,
+    "2092953": 97347,
+    "2074881": 101634,
+    "2099543": 105986
+   },
+   "ceelike_groups": [
+    3,
+    1,
+    1,
+    1
+   ],
+   "named": {
+    "633471": {
+     "copies": [
+      1635037
+     ],
+     "copies_joined": 0,
+     "cluster_size": 2,
+     "identities": 2
+    },
+    "691576": {
+     "copies": [
+      1870784,
+      1885328
+     ],
+     "copies_joined": 0,
+     "cluster_size": 1,
+     "identities": 1
+    }
+   },
+   "chains": {
+    "new_clusters_ge10": 0,
+    "suspicious": 0,
+    "suspicious_reject_ge_0.25": 0,
+    "suspicious_title_lt_0.5": 0,
+    "worst": []
+   },
+   "winners_cv28": {
+    "is_deliverable": {
+     "total": 26890,
+     "mapped": 26890,
+     "reach_ge3_identities": 0,
+     "share_cluster_with_another": 0,
+     "top100_reach_ge3": 0
+    },
+    "is_candidate": {
+     "total": 65430,
+     "mapped": 65430,
+     "reach_ge3_identities": 0,
+     "share_cluster_with_another": 0,
+     "top100_reach_ge3": 0
+    }
+   },
+   "config": {
+    "cluster": {},
+    "bands": "bands-v4pg"
+   },
+   "diag": {
+    "n_merges": 58874,
+    "n_veto_blocked": 3,
+    "tightened": [],
+    "n_attached_accepted": 0,
+    "must_link": null,
+    "linkage": {
+     "denominator": "all"
+    },
+    "seconds": 10.6
+   },
+   "seconds_total": 11.7,
+   "run": "r1a"
+  },
+  "v5": {
+   "clusters": 132724,
+   "singletons": 101279,
+   "max_size": 92,
+   "clusters_ge21": 229,
+   "clusters_ge51": 8,
+   "clusters_ge101": 0,
+   "clusters_1_identity": 111792,
+   "clusters_le2_identities": 122733,
+   "new_clusters_joining_base_clusters": 5632,
+   "base_clusters_absorbed": 9741,
+   "base_clusters_split": 0,
+   "fusion_sample": {
+    "pos_pairs": 215,
+    "pos_coclustered": 23,
+    "neg_coclustered": 7,
+    "new_pos": 22,
+    "new_neg": 7,
+    "new_unsure": 0,
+    "new_pos_detail": 22,
+    "new_neg_detail": 6,
+    "lost_pos": 0,
+    "lost_neg": 0,
+    "split_clusters_S": 51,
+    "split_clusters_fixed_any": 11,
+    "split_clusters_fully_fixed": 1
+   },
+   "ceelike": {
+    "1935096": 77140,
+    "2030744": 90524,
+    "2036460": 90524,
+    "2092953": 90524,
+    "2074881": 94525,
+    "2099543": 98595
+   },
+   "ceelike_groups": [
+    3,
+    1,
+    1,
+    1
+   ],
+   "named": {
+    "633471": {
+     "copies": [
+      1635037
+     ],
+     "copies_joined": 1,
+     "cluster_size": 3,
+     "identities": 3
+    },
+    "691576": {
+     "copies": [
+      1870784,
+      1885328
+     ],
+     "copies_joined": 1,
+     "cluster_size": 3,
+     "identities": 2
+    }
+   },
+   "chains": {
+    "new_clusters_ge10": 1237,
+    "suspicious": 23,
+    "suspicious_reject_ge_0.25": 5,
+    "suspicious_title_lt_0.5": 18,
+    "worst": [
+     {
+      "cluster": 2470,
+      "size": 38,
+      "identities": 30,
+      "base_clusters": 6,
+      "accept": 516,
+      "reject": 3,
+      "gray": 162,
+      "veto": 0,
+      "reject_share": 0.004,
+      "top_token": "trípode",
+      "top_token_share": 0.316,
+      "titles": [
+       "aro de luz rgb 26cm",
+       "aro de luz 30cm rgb + tripode 2 metros",
+       "aro de luz rgb 33 cm",
+       "aro de luz rbg 26 + trípode",
+       "aro luz rgb 33 cm + trípode",
+       "aro de luz rgb 26 cm"
+      ]
+     },
+     {
+      "cluster": 45807,
+      "size": 28,
+      "identities": 21,
+      "base_clusters": 7,
+      "accept": 176,
+      "reject": 14,
+      "gray": 176,
+      "veto": 0,
+      "reject_share": 0.038,
+      "top_token": "vaginal",
+      "top_token_share": 0.464,
+      "titles": [
+       "probioticos vaginales uro 60 capsulas",
+       "uro probiotico vaginal",
+       "uro probiotico vaginal",
+       "probioticos vaginales uro 60 cap x 2 und",
+       "uro probiotico combo x 2 und",
+       "uro probioticos combo 2 unidades"
+      ]
+     },
+     {
+      "cluster": 85265,
+      "size": 21,
+      "identities": 2,
+      "base_clusters": 2,
+      "accept": 6,
+      "reject": 66,
+      "gray": 0,
+      "veto": 0,
+      "reject_share": 0.917,
+      "top_token": "tratamiento",
+      "top_token_share": 1.0,
+      "titles": [
+       "prokpil tratamiento capilar x 150ml mok",
+       "prokpil tratamiento capilar x 150ml cen",
+       "prokpil tratamiento capilar x 150ml cob",
+       "prokpil tratamiento capilar x 150ml neg",
+       "prokpil tratamiento capilar x 150ml pla",
+       "prokpil tratamiento capilar x 150ml mal"
+      ]
+     },
+     {
+      "cluster": 988,
+      "size": 18,
+      "identities": 15,
+      "base_clusters": 3,
+      "accept": 109,
+      "reject": 3,
+      "gray": 40,
+      "veto": 0,
+      "reject_share": 0.02,
+      "top_token": "lámparas",
+      "top_token_share": 0.444,
+      "titles": [
+       "juego 3 luces led inalámbricas mando a d",
+       "lamparas luz led x3 portatil inalambrica",
+       "lámparas luz led x3 portátil inalámbrica",
+       "lámpara inalámbricas de luces led x3 und",
+       "lámparas luz led x3 portátil inalámbrica",
+       "lámparas luz led x3 portátil inalámbrica"
+      ]
+     },
+     {
+      "cluster": 19241,
+      "size": 16,
+      "identities": 16,
+      "base_clusters": 6,
+      "accept": 62,
+      "reject": 0,
+      "gray": 57,
+      "veto": 0,
+      "reject_share": 0.0,
+      "top_token": "organizador",
+      "top_token_share": 0.438,
+      "titles": [
+       "organizador de alimentos 7 recipientes",
+       "organizador de granos x7 compartimientos",
+       "set de contenedor de alimentos x7 cocina",
+       "organizador hermético para cocina set x7",
+       "organizador de alimentos",
+       "set de dispensador de condimentos x7"
+      ]
+     },
+     {
+      "cluster": 1197,
+      "size": 15,
+      "identities": 12,
+      "base_clusters": 4,
+      "accept": 60,
+      "reject": 2,
+      "gray": 32,
+      "veto": 0,
+      "reject_share": 0.021,
+      "top_token": "tripode",
+      "top_token_share": 0.333,
+      "titles": [
+       "aro de luz 26 cm con trípode",
+       "aro de luz 30cm",
+       "aro de luz led 26cm tripode dropi cup",
+       "aro de luz led 30cm tripode",
+       "aro de luz 32cm 320a",
+       "aro de luz led 26 cm con soporte para ce"
+      ]
+     },
+     {
+      "cluster": 8506,
+      "size": 15,
+      "identities": 14,
+      "base_clusters": 7,
+      "accept": 24,
+      "reject": 2,
+      "gray": 56,
+      "veto": 0,
+      "reject_share": 0.024,
+      "top_token": "patillera",
+      "top_token_share": 0.467,
+      "titles": [
+       "máquina patillera profesional",
+       "patillera vgr v228",
+       "maquina trimmer vgr 228 recargable",
+       "afeitadora patillera vgr",
+       "patillera vgr",
+       "maquina vgr profesional"
+      ]
+     },
+     {
+      "cluster": 7698,
+      "size": 14,
+      "identities": 9,
+      "base_clusters": 4,
+      "accept": 29,
+      "reject": 1,
+      "gray": 48,
+      "veto": 0,
+      "reject_share": 0.013,
+      "top_token": "mano",
+      "top_token_share": 0.429,
+      "titles": [
+       "kit set de grip para mano x 5 unidades",
+       "set de grip para mano",
+       "kit hand grip dedos mano muñeca brazo",
+       "ejercitadores mano muñeca antebrazo grad",
+       "set haand grip knd",
+       "fortalecedor de agarre 5 en 1 terapia"
+      ]
+     }
+    ]
+   },
+   "winners_cv28": {
+    "is_deliverable": {
+     "total": 26890,
+     "mapped": 26890,
+     "reach_ge3_identities": 0,
+     "share_cluster_with_another": 293,
+     "top100_reach_ge3": 0
+    },
+    "is_candidate": {
+     "total": 65430,
+     "mapped": 65430,
+     "reach_ge3_identities": 2,
+     "share_cluster_with_another": 437,
+     "top100_reach_ge3": 0
+    }
+   },
+   "config": {
+    "cluster": {},
+    "bands": "bands-v5"
+   },
+   "diag": {
+    "n_merges": 58874,
+    "n_veto_blocked": 3,
+    "tightened": [],
+    "n_attached_accepted": 9741,
+    "must_link": null,
+    "linkage": {
+     "denominator": "all"
+    },
+    "seconds": 9.9
+   },
+   "cv_labels": {
+    "tp": 112,
+    "fp": 13,
+    "fn": 295,
+    "new_tp": 25,
+    "new_fp": 3,
+    "base_tp": 87,
+    "base_fp": 10,
+    "precision": 0.896,
+    "recall": 0.2752,
+    "base_precision": 0.8969,
+    "base_recall": 0.2138
+   },
+   "seconds_total": 94.5,
+   "run": "r1a"
+  },
+  "A1_ml_post": {
+   "clusters": 132570,
+   "singletons": 101271,
+   "max_size": 120,
+   "clusters_ge21": 241,
+   "clusters_ge51": 18,
+   "clusters_ge101": 1,
+   "clusters_1_identity": 111756,
+   "clusters_le2_identities": 122684,
+   "new_clusters_joining_base_clusters": 5605,
+   "base_clusters_absorbed": 9900,
+   "base_clusters_split": 5,
+   "fusion_sample": {
+    "pos_pairs": 215,
+    "pos_coclustered": 22,
+    "neg_coclustered": 7,
+    "new_pos": 22,
+    "new_neg": 7,
+    "new_unsure": 0,
+    "new_pos_detail": 22,
+    "new_neg_detail": 6,
+    "lost_pos": 1,
+    "lost_neg": 0,
+    "split_clusters_S": 51,
+    "split_clusters_fixed_any": 11,
+    "split_clusters_fully_fixed": 1
+   },
+   "ceelike": {
+    "1935096": 77015,
+    "2030744": 90389,
+    "2036460": 90389,
+    "2092953": 90389,
+    "2074881": 94390,
+    "2099543": 98456
+   },
+   "ceelike_groups": [
+    3,
+    1,
+    1,
+    1
+   ],
+   "named": {
+    "633471": {
+     "copies": [
+      1635037
+     ],
+     "copies_joined": 1,
+     "cluster_size": 3,
+     "identities": 3
+    },
+    "691576": {
+     "copies": [
+      1870784,
+      1885328
+     ],
+     "copies_joined": 1,
+     "cluster_size": 3,
+     "identities": 2
+    }
+   },
+   "chains": {
+    "new_clusters_ge10": 1238,
+    "suspicious": 27,
+    "suspicious_reject_ge_0.25": 8,
+    "suspicious_title_lt_0.5": 19,
+    "worst": [
+     {
+      "cluster": 2465,
+      "size": 38,
+      "identities": 30,
+      "base_clusters": 6,
+      "accept": 516,
+      "reject": 3,
+      "gray": 162,
+      "veto": 0,
+      "reject_share": 0.004,
+      "top_token": "trípode",
+      "top_token_share": 0.316,
+      "titles": [
+       "aro de luz rgb 26cm",
+       "aro de luz 30cm rgb + tripode 2 metros",
+       "aro de luz rgb 33 cm",
+       "aro de luz rbg 26 + trípode",
+       "aro luz rgb 33 cm + trípode",
+       "aro de luz rgb 26 cm"
+      ]
+     },
+     {
+      "cluster": 4069,
+      "size": 29,
+      "identities": 25,
+      "base_clusters": 9,
+      "accept": 129,
+      "reject": 81,
+      "gray": 98,
+      "veto": 0,
+      "reject_share": 0.263,
+      "top_token": "plancha",
+      "top_token_share": 0.966,
+      "titles": [
+       "plancha remington argan oi",
+       "plancha keratina remlngton",
+       "plancha original keratina",
+       "plancha keratina",
+       "plancha keratina",
+       "plancha keratina"
+      ]
+     },
+     {
+      "cluster": 45709,
+      "size": 28,
+      "identities": 21,
+      "base_clusters": 7,
+      "accept": 176,
+      "reject": 14,
+      "gray": 176,
+      "veto": 0,
+      "reject_share": 0.038,
+      "top_token": "vaginal",
+      "top_token_share": 0.464,
+      "titles": [
+       "probioticos vaginales uro 60 capsulas",
+       "uro probiotico vaginal",
+       "uro probiotico vaginal",
+       "probioticos vaginales uro 60 cap x 2 und",
+       "uro probiotico combo x 2 und",
+       "uro probioticos combo 2 unidades"
+      ]
+     },
+     {
+      "cluster": 85132,
+      "size": 21,
+      "identities": 2,
+      "base_clusters": 2,
+      "accept": 6,
+      "reject": 66,
+      "gray": 0,
+      "veto": 0,
+      "reject_share": 0.917,
+      "top_token": "tratamiento",
+      "top_token_share": 1.0,
+      "titles": [
+       "prokpil tratamiento capilar x 150ml mok",
+       "prokpil tratamiento capilar x 150ml cen",
+       "prokpil tratamiento capilar x 150ml cob",
+       "prokpil tratamiento capilar x 150ml neg",
+       "prokpil tratamiento capilar x 150ml pla",
+       "prokpil tratamiento capilar x 150ml mal"
+      ]
+     },
+     {
+      "cluster": 987,
+      "size": 18,
+      "identities": 15,
+      "base_clusters": 3,
+      "accept": 109,
+      "reject": 3,
+      "gray": 40,
+      "veto": 0,
+      "reject_share": 0.02,
+      "top_token": "lámparas",
+      "top_token_share": 0.444,
+      "titles": [
+       "juego 3 luces led inalámbricas mando a d",
+       "lamparas luz led x3 portatil inalambrica",
+       "lámparas luz led x3 portátil inalámbrica",
+       "lámpara inalámbricas de luces led x3 und",
+       "lámparas luz led x3 portátil inalámbrica",
+       "lámparas luz led x3 portátil inalámbrica"
+      ]
+     },
+     {
+      "cluster": 1377,
+      "size": 18,
+      "identities": 17,
+      "base_clusters": 7,
+      "accept": 52,
+      "reject": 43,
+      "gray": 30,
+      "veto": 0,
+      "reject_share": 0.344,
+      "top_token": "vapor",
+      "top_token_share": 1.0,
+      "titles": [
+       "mini plancha a vapor",
+       "mini plancha a vapor",
+       "plancha a vapor",
+       "mini plancha a vapor",
+       "mini plancha vapor de mano portáti",
+       "plancha portátil a vapor ropa vertical"
+      ]
+     },
+     {
+      "cluster": 109969,
+      "size": 18,
+      "identities": 1,
+      "base_clusters": 10,
+      "accept": 53,
+      "reject": 0,
+      "gray": 27,
+      "veto": 0,
+      "reject_share": 0.0,
+      "top_token": "energia",
+      "top_token_share": 0.444,
+      "titles": [
+       "energia rendimiento maca ginseng",
+       "enfoque rhodiola melena de leon",
+       "masculinidad energia vitalidad",
+       "suplemento rhodiola energia",
+       "masculinidad enfoque maca",
+       "hombre melena de leon maca"
+      ]
+     },
+     {
+      "cluster": 10688,
+      "size": 17,
+      "identities": 12,
+      "base_clusters": 6,
+      "accept": 53,
+      "reject": 0,
+      "gray": 47,
+      "veto": 0,
+      "reject_share": 0.0,
+      "top_token": "bolso",
+      "top_token_share": 0.471,
+      "titles": [
+       "crossbody citycross",
+       "crossbody citycross",
+       "maleta morral de seguridad con clave",
+       "bolso antirrobo impermeable gh07",
+       "bolso antirrobo mini cangurera",
+       "bolso manos libres gh07"
+      ]
+     }
+    ]
+   },
+   "winners_cv28": {
+    "is_deliverable": {
+     "total": 26890,
+     "mapped": 26890,
+     "reach_ge3_identities": 2,
+     "share_cluster_with_another": 311,
+     "top100_reach_ge3": 0
+    },
+    "is_candidate": {
+     "total": 65430,
+     "mapped": 65430,
+     "reach_ge3_identities": 4,
+     "share_cluster_with_another": 459,
+     "top100_reach_ge3": 0
+    }
+   },
+   "config": {
+    "cluster": {
+     "must_link": {
+      "mode": "post",
+      "reasons": [
+       "HUMAN_SAME",
+       "HUMAN_VARIANT",
+       "JUDGE_SAME"
+      ]
+     }
+    },
+    "bands": "bands-v5"
+   },
+   "diag": {
+    "n_merges": 58874,
+    "n_veto_blocked": 3,
+    "tightened": [],
+    "n_attached_accepted": 9663,
+    "must_link": {
+     "mode": "post",
+     "reasons": [
+      "HUMAN_SAME",
+      "HUMAN_VARIANT",
+      "JUDGE_SAME"
+     ],
+     "pairs": 588,
+     "merged": 246,
+     "already_together": 324,
+     "veto_blocked": 18,
+     "size_blocked": 0
+    },
+    "linkage": {
+     "denominator": "all"
+    },
+    "seconds": 9.6
+   },
+   "cv_labels": {
+    "tp": 132,
+    "fp": 14,
+    "fn": 275,
+    "new_tp": 45,
+    "new_fp": 4,
+    "base_tp": 87,
+    "base_fp": 10,
+    "precision": 0.9041,
+    "recall": 0.3243,
+    "base_precision": 0.8969,
+    "base_recall": 0.2138
+   },
+   "seconds_total": 53.9,
+   "run": "r1a"
+  },
+  "A2_ml_pre": {
+   "clusters": 132708,
+   "singletons": 101278,
+   "max_size": 92,
+   "clusters_ge21": 233,
+   "clusters_ge51": 9,
+   "clusters_ge101": 0,
+   "clusters_1_identity": 111777,
+   "clusters_le2_identities": 122714,
+   "new_clusters_joining_base_clusters": 5781,
+   "base_clusters_absorbed": 10185,
+   "base_clusters_split": 361,
+   "fusion_sample": {
+    "pos_pairs": 215,
+    "pos_coclustered": 22,
+    "neg_coclustered": 8,
+    "new_pos": 22,
+    "new_neg": 8,
+    "new_unsure": 0,
+    "new_pos_detail": 22,
+    "new_neg_detail": 7,
+    "lost_pos": 1,
+    "lost_neg": 0,
+    "split_clusters_S": 51,
+    "split_clusters_fixed_any": 11,
+    "split_clusters_fully_fixed": 1
+   },
+   "ceelike": {
+    "1935096": 77136,
+    "2030744": 90511,
+    "2036460": 90511,
+    "2092953": 90511,
+    "2074881": 94517,
+    "2099543": 98585
+   },
+   "ceelike_groups": [
+    3,
+    1,
+    1,
+    1
+   ],
+   "named": {
+    "633471": {
+     "copies": [
+      1635037
+     ],
+     "copies_joined": 1,
+     "cluster_size": 3,
+     "identities": 3
+    },
+    "691576": {
+     "copies": [
+      1870784,
+      1885328
+     ],
+     "copies_joined": 1,
+     "cluster_size": 3,
+     "identities": 2
+    }
+   },
+   "chains": {
+    "new_clusters_ge10": 1247,
+    "suspicious": 25,
+    "suspicious_reject_ge_0.25": 6,
+    "suspicious_title_lt_0.5": 19,
+    "worst": [
+     {
+      "cluster": 2470,
+      "size": 38,
+      "identities": 30,
+      "base_clusters": 6,
+      "accept": 516,
+      "reject": 3,
+      "gray": 162,
+      "veto": 0,
+      "reject_share": 0.004,
+      "top_token": "trípode",
+      "top_token_share": 0.316,
+      "titles": [
+       "aro de luz rgb 26cm",
+       "aro de luz 30cm rgb + tripode 2 metros",
+       "aro de luz rgb 33 cm",
+       "aro de luz rbg 26 + trípode",
+       "aro luz rgb 33 cm + trípode",
+       "aro de luz rgb 26 cm"
+      ]
+     },
+     {
+      "cluster": 45811,
+      "size": 28,
+      "identities": 21,
+      "base_clusters": 7,
+      "accept": 176,
+      "reject": 14,
+      "gray": 176,
+      "veto": 0,
+      "reject_share": 0.038,
+      "top_token": "vaginal",
+      "top_token_share": 0.464,
+      "titles": [
+       "probioticos vaginales uro 60 capsulas",
+       "uro probiotico vaginal",
+       "uro probiotico vaginal",
+       "probioticos vaginales uro 60 cap x 2 und",
+       "uro probiotico combo x 2 und",
+       "uro probioticos combo 2 unidades"
+      ]
+     },
+     {
+      "cluster": 85253,
+      "size": 21,
+      "identities": 2,
+      "base_clusters": 2,
+      "accept": 6,
+      "reject": 66,
+      "gray": 0,
+      "veto": 0,
+      "reject_share": 0.917,
+      "top_token": "tratamiento",
+      "top_token_share": 1.0,
+      "titles": [
+       "prokpil tratamiento capilar x 150ml mok",
+       "prokpil tratamiento capilar x 150ml cen",
+       "prokpil tratamiento capilar x 150ml cob",
+       "prokpil tratamiento capilar x 150ml neg",
+       "prokpil tratamiento capilar x 150ml pla",
+       "prokpil tratamiento capilar x 150ml mal"
+      ]
+     },
+     {
+      "cluster": 988,
+      "size": 18,
+      "identities": 15,
+      "base_clusters": 3,
+      "accept": 109,
+      "reject": 3,
+      "gray": 40,
+      "veto": 0,
+      "reject_share": 0.02,
+      "top_token": "lámparas",
+      "top_token_share": 0.444,
+      "titles": [
+       "juego 3 luces led inalámbricas mando a d",
+       "lamparas luz led x3 portatil inalambrica",
+       "lámparas luz led x3 portátil inalámbrica",
+       "lámpara inalámbricas de luces led x3 und",
+       "lámparas luz led x3 portátil inalámbrica",
+       "lámparas luz led x3 portátil inalámbrica"
+      ]
+     },
+     {
+      "cluster": 19247,
+      "size": 16,
+      "identities": 16,
+      "base_clusters": 6,
+      "accept": 62,
+      "reject": 0,
+      "gray": 57,
+      "veto": 0,
+      "reject_share": 0.0,
+      "top_token": "organizador",
+      "top_token_share": 0.438,
+      "titles": [
+       "organizador de alimentos 7 recipientes",
+       "organizador de granos x7 compartimientos",
+       "set de contenedor de alimentos x7 cocina",
+       "organizador hermético para cocina set x7",
+       "organizador de alimentos",
+       "set de dispensador de condimentos x7"
+      ]
+     },
+     {
+      "cluster": 1198,
+      "size": 15,
+      "identities": 12,
+      "base_clusters": 4,
+      "accept": 60,
+      "reject": 2,
+      "gray": 32,
+      "veto": 0,
+      "reject_share": 0.021,
+      "top_token": "tripode",
+      "top_token_share": 0.333,
+      "titles": [
+       "aro de luz 26 cm con trípode",
+       "aro de luz 30cm",
+       "aro de luz led 26cm tripode dropi cup",
+       "aro de luz led 30cm tripode",
+       "aro de luz 32cm 320a",
+       "aro de luz led 26 cm con soporte para ce"
+      ]
+     },
+     {
+      "cluster": 8515,
+      "size": 15,
+      "identities": 14,
+      "base_clusters": 7,
+      "accept": 24,
+      "reject": 2,
+      "gray": 56,
+      "veto": 0,
+      "reject_share": 0.024,
+      "top_token": "patillera",
+      "top_token_share": 0.467,
+      "titles": [
+       "máquina patillera profesional",
+       "patillera vgr v228",
+       "maquina trimmer vgr 228 recargable",
+       "afeitadora patillera vgr",
+       "patillera vgr",
+       "maquina vgr profesional"
+      ]
+     },
+     {
+      "cluster": 7708,
+      "size": 14,
+      "identities": 9,
+      "base_clusters": 4,
+      "accept": 29,
+      "reject": 1,
+      "gray": 48,
+      "veto": 0,
+      "reject_share": 0.013,
+      "top_token": "mano",
+      "top_token_share": 0.429,
+      "titles": [
+       "kit set de grip para mano x 5 unidades",
+       "set de grip para mano",
+       "kit hand grip dedos mano muñeca brazo",
+       "ejercitadores mano muñeca antebrazo grad",
+       "set haand grip knd",
+       "fortalecedor de agarre 5 en 1 terapia"
+      ]
+     }
+    ]
+   },
+   "winners_cv28": {
+    "is_deliverable": {
+     "total": 26890,
+     "mapped": 26890,
+     "reach_ge3_identities": 2,
+     "share_cluster_with_another": 305,
+     "top100_reach_ge3": 0
+    },
+    "is_candidate": {
+     "total": 65430,
+     "mapped": 65430,
+     "reach_ge3_identities": 4,
+     "share_cluster_with_another": 453,
+     "top100_reach_ge3": 0
+    }
+   },
+   "config": {
+    "cluster": {
+     "must_link": {
+      "mode": "pre",
+      "reasons": [
+       "HUMAN_SAME",
+       "HUMAN_VARIANT",
+       "JUDGE_SAME"
+      ]
+     }
+    },
+    "bands": "bands-v5"
+   },
+   "diag": {
+    "n_merges": 58334,
+    "n_veto_blocked": 3,
+    "tightened": [],
+    "n_attached_accepted": 9754,
+    "must_link": {
+     "mode": "pre",
+     "reasons": [
+      "HUMAN_SAME",
+      "HUMAN_VARIANT",
+      "JUDGE_SAME"
+     ],
+     "pairs": 588,
+     "merged": 553,
+     "already_together": 33,
+     "veto_blocked": 2,
+     "size_blocked": 0
+    },
+    "linkage": {
+     "denominator": "all"
+    },
+    "seconds": 13.4
+   },
+   "cv_labels": {
+    "tp": 124,
+    "fp": 14,
+    "fn": 283,
+    "new_tp": 38,
+    "new_fp": 4,
+    "base_tp": 87,
+    "base_fp": 10,
+    "precision": 0.8986,
+    "recall": 0.3047,
+    "base_precision": 0.8969,
+    "base_recall": 0.2138
+   },
+   "seconds_total": 61.9,
+   "run": "r1a"
+  },
+  "B1_obs_RG": {
+   "clusters": 131388,
+   "singletons": 100651,
+   "max_size": 107,
+   "clusters_ge21": 233,
+   "clusters_ge51": 11,
+   "clusters_ge101": 1,
+   "clusters_1_identity": 110933,
+   "clusters_le2_identities": 121121,
+   "new_clusters_joining_base_clusters": 7021,
+   "base_clusters_absorbed": 12754,
+   "base_clusters_split": 1442,
+   "fusion_sample": {
+    "pos_pairs": 215,
+    "pos_coclustered": 21,
+    "neg_coclustered": 9,
+    "new_pos": 20,
+    "new_neg": 9,
+    "new_unsure": 0,
+    "new_pos_detail": 20,
+    "new_neg_detail": 7,
+    "lost_pos": 0,
+    "lost_neg": 0,
+    "split_clusters_S": 51,
+    "split_clusters_fixed_any": 10,
+    "split_clusters_fully_fixed": 1
+   },
+   "ceelike": {
+    "1935096": 76386,
+    "2030744": 89628,
+    "2036460": 89628,
+    "2092953": 89628,
+    "2074881": 93586,
+    "2099543": 97615
+   },
+   "ceelike_groups": [
+    3,
+    1,
+    1,
+    1
+   ],
+   "named": {
+    "633471": {
+     "copies": [
+      1635037
+     ],
+     "copies_joined": 1,
+     "cluster_size": 3,
+     "identities": 3
+    },
+    "691576": {
+     "copies": [
+      1870784,
+      1885328
+     ],
+     "copies_joined": 1,
+     "cluster_size": 3,
+     "identities": 2
+    }
+   },
+   "chains": {
+    "new_clusters_ge10": 1347,
+    "suspicious": 43,
+    "suspicious_reject_ge_0.25": 16,
+    "suspicious_title_lt_0.5": 27,
+    "worst": [
+     {
+      "cluster": 18672,
+      "size": 52,
+      "identities": 2,
+      "base_clusters": 9,
+      "accept": 20,
+      "reject": 29,
+      "gray": 2,
+      "veto": 0,
+      "reject_share": 0.569,
+      "top_token": "reloj",
+      "top_token_share": 1.0,
+      "titles": [
+       "reloj naviforce",
+       "reloj naviforce casual crono homb",
+       "reloj naviforce casual crono homb",
+       "reloj naviforce casual crono homb",
+       "reloj naviforce original analogo",
+       "reloj naviforce original analogo"
+      ]
+     },
+     {
+      "cluster": 17657,
+      "size": 47,
+      "identities": 2,
+      "base_clusters": 25,
+      "accept": 25,
+      "reject": 17,
+      "gray": 4,
+      "veto": 0,
+      "reject_share": 0.37,
+      "top_token": "promo",
+      "top_token_share": 1.0,
+      "titles": [
+       "promo 33 caballero x3",
+       "promo 31 caballero x3",
+       "promo 25 caballero x3",
+       "promo 37 caballero x3",
+       "promo 41 caballero x3",
+       "promo 46 caballero x4"
+      ]
+     },
+     {
+      "cluster": 15151,
+      "size": 46,
+      "identities": 25,
+      "base_clusters": 23,
+      "accept": 78,
+      "reject": 13,
+      "gray": 37,
+      "veto": 0,
+      "reject_share": 0.102,
+      "top_token": "tenis",
+      "top_token_share": 0.478,
+      "titles": [
+       "tenis reebok clasicos",
+       "ua tenis",
+       "tenis adidas fila",
+       "tenis skecher tenis mujer deportivo",
+       "tommy para dama color negro bh",
+       "tenis adidas caballero"
+      ]
+     },
+     {
+      "cluster": 2471,
+      "size": 38,
+      "identities": 30,
+      "base_clusters": 6,
+      "accept": 539,
+      "reject": 2,
+      "gray": 131,
+      "veto": 0,
+      "reject_share": 0.003,
+      "top_token": "trípode",
+      "top_token_share": 0.342,
+      "titles": [
+       "aro de luz rgb 26cm",
+       "aro de luz 30cm rgb + tripode 2 metros",
+       "aro de luz rgb 33 cm",
+       "aro de luz rbg 26 + trípode",
+       "aro luz rgb 33 cm + trípode",
+       "aro de luz rgb 26 cm"
+      ]
+     },
+     {
+      "cluster": 17668,
+      "size": 36,
+      "identities": 2,
+      "base_clusters": 21,
+      "accept": 9,
+      "reject": 15,
+      "gray": 11,
+      "veto": 0,
+      "reject_share": 0.429,
+      "top_token": "promo",
+      "top_token_share": 1.0,
+      "titles": [
+       "promo 13 caballero x3",
+       "promo 75 caballero x3",
+       "promo 79 caballero x3",
+       "promo 87 caballero x3",
+       "promo 89 caballero x3",
+       "promo 91 caballero x3"
+      ]
+     },
+     {
+      "cluster": 3040,
+      "size": 29,
+      "identities": 25,
+      "base_clusters": 17,
+      "accept": 42,
+      "reject": 4,
+      "gray": 56,
+      "veto": 0,
+      "reject_share": 0.039,
+      "top_token": "maquina",
+      "top_token_share": 0.448,
+      "titles": [
+       "máquina patillera afeitadora vgr recarga",
+       "maquina motilar patillera buda",
+       "afeitadora inalambrica vgr pro",
+       "maquina afeitadora buda touch",
+       "maquina afeitadora dorada",
+       "super combo buda y mini buda"
+      ]
+     },
+     {
+      "cluster": 20239,
+      "size": 27,
+      "identities": 2,
+      "base_clusters": 10,
+      "accept": 4,
+      "reject": 36,
+      "gray": 9,
+      "veto": 0,
+      "reject_share": 0.735,
+      "top_token": "promo",
+      "top_token_share": 1.0,
+      "titles": [
+       "promo 25 dama x3",
+       "promo 37 dama x4",
+       "promo 38 dama x4",
+       "promo 39 dama x4",
+       "promo 40 dama x4",
+       "promo 32 dama x4"
+      ]
+     },
+     {
+      "cluster": 8603,
+      "size": 24,
+      "identities": 17,
+      "base_clusters": 10,
+      "accept": 48,
+      "reject": 5,
+      "gray": 18,
+      "veto": 0,
+      "reject_share": 0.07,
+      "top_token": "armario",
+      "top_token_share": 0.333,
+      "titles": [
+       "organizador armario de tela 1,60 negro",
+       "tendedero doble plegable de piso",
+       "organizador de metal para ropa estante",
+       "organizador de metal grande closet",
+       "organizador perchero abierto 3 cuerpos",
+       "armario 3 cuerpos"
+      ]
+     }
+    ]
+   },
+   "winners_cv28": {
+    "is_deliverable": {
+     "total": 26890,
+     "mapped": 26890,
+     "reach_ge3_identities": 1,
+     "share_cluster_with_another": 326,
+     "top100_reach_ge3": 0
+    },
+    "is_candidate": {
+     "total": 65430,
+     "mapped": 65430,
+     "reach_ge3_identities": 5,
+     "share_cluster_with_another": 492,
+     "top100_reach_ge3": 0
+    }
+   },
+   "config": {
+    "cluster": {
+     "linkage": {
+      "denominator": "observed",
+      "observed_bands": [
+       "REJECT",
+       "GRAY"
+      ]
+     }
+    },
+    "bands": "bands-v5"
+   },
+   "diag": {
+    "n_merges": 61398,
+    "n_veto_blocked": 7,
+    "tightened": [],
+    "n_attached_accepted": 8705,
+    "must_link": null,
+    "linkage": {
+     "denominator": "observed",
+     "observed_bands": [
+      "REJECT",
+      "GRAY"
+     ],
+     "min_coverage": null
+    },
+    "seconds": 53.5
+   },
+   "cv_labels": {
+    "tp": 112,
+    "fp": 11,
+    "fn": 295,
+    "new_tp": 27,
+    "new_fp": 3,
+    "base_tp": 87,
+    "base_fp": 10,
+    "precision": 0.9106,
+    "recall": 0.2752,
+    "base_precision": 0.8969,
+    "base_recall": 0.2138
+   },
+   "seconds_total": 258.9,
+   "run": "r1a"
+  },
+  "B2_obs_R": {
+   "clusters": 124480,
+   "singletons": 99142,
+   "max_size": 200,
+   "clusters_ge21": 625,
+   "clusters_ge51": 122,
+   "clusters_ge101": 18,
+   "clusters_1_identity": 108967,
+   "clusters_le2_identities": 116589,
+   "new_clusters_joining_base_clusters": 8013,
+   "base_clusters_absorbed": 23398,
+   "base_clusters_split": 4919,
+   "fusion_sample": {
+    "pos_pairs": 215,
+    "pos_coclustered": 40,
+    "neg_coclustered": 23,
+    "new_pos": 40,
+    "new_neg": 23,
+    "new_unsure": 1,
+    "new_pos_detail": 40,
+    "new_neg_detail": 16,
+    "lost_pos": 1,
+    "lost_neg": 0,
+    "split_clusters_S": 51,
+    "split_clusters_fixed_any": 15,
+    "split_clusters_fully_fixed": 2
+   },
+   "ceelike": {
+    "1935096": 71244,
+    "2030744": 84013,
+    "2036460": 84013,
+    "2092953": 84013,
+    "2074881": 87784,
+    "2099543": 91670
+   },
+   "ceelike_groups": [
+    3,
+    1,
+    1,
+    1
+   ],
+   "named": {
+    "633471": {
+     "copies": [
+      1635037
+     ],
+     "copies_joined": 1,
+     "cluster_size": 3,
+     "identities": 3
+    },
+    "691576": {
+     "copies": [
+      1870784,
+      1885328
+     ],
+     "copies_joined": 1,
+     "cluster_size": 3,
+     "identities": 2
+    }
+   },
+   "chains": {
+    "new_clusters_ge10": 2151,
+    "suspicious": 83,
+    "suspicious_reject_ge_0.25": 24,
+    "suspicious_title_lt_0.5": 59,
+    "worst": [
+     {
+      "cluster": 1463,
+      "size": 72,
+      "identities": 52,
+      "base_clusters": 27,
+      "accept": 389,
+      "reject": 11,
+      "gray": 1042,
+      "veto": 0,
+      "reject_share": 0.008,
+      "top_token": "audifonos",
+      "top_token_share": 0.486,
+      "titles": [
+       "audífonos inalambricos x8 mega equipados",
+       "audífonos inalámbricos recargables f9",
+       "audifonos inhálambricos",
+       "audífonos f-9",
+       "audífonos f9-5 unispeak",
+       "audífonos inalámbricos recargables twsf9"
+      ]
+     },
+     {
+      "cluster": 2353,
+      "size": 61,
+      "identities": 39,
+      "base_clusters": 15,
+      "accept": 1025,
+      "reject": 6,
+      "gray": 644,
+      "veto": 0,
+      "reject_share": 0.004,
+      "top_token": "trípode",
+      "top_token_share": 0.23,
+      "titles": [
+       "aro de luz rgb 26cm",
+       "aro de luz rgb colores",
+       "aro de luz 30cm rgb + tripode 2 metros",
+       "aro de luz rgb led flash 26 cm",
+       "aro colores luz lampara led 26cm rgb",
+       "aro de luz rgb led flash 26 cm"
+      ]
+     },
+     {
+      "cluster": 2995,
+      "size": 57,
+      "identities": 42,
+      "base_clusters": 26,
+      "accept": 229,
+      "reject": 2,
+      "gray": 954,
+      "veto": 0,
+      "reject_share": 0.002,
+      "top_token": "viaje",
+      "top_token_share": 0.456,
+      "titles": [
+       "organizador viajero",
+       "organizador de viaje",
+       "juego de 6 bolsas impermeables de viaje",
+       "kit organizador de viaje",
+       "bolsas organizadoras de viaje",
+       "organizador viajero x6 pz"
+      ]
+     },
+     {
+      "cluster": 3940,
+      "size": 53,
+      "identities": 41,
+      "base_clusters": 27,
+      "accept": 156,
+      "reject": 22,
+      "gray": 369,
+      "veto": 0,
+      "reject_share": 0.04,
+      "top_token": "camara",
+      "top_token_share": 0.491,
+      "titles": [
+       "camara seguridad v380 + memoria 32 gb",
+       "camara de seguridad robot ip wifi hd 108",
+       "camara de seguridad ip wifi robotica 360",
+       "camara ip robot 1 antena app wifi visión",
+       "cámara de seguridad con wifi",
+       "camara de seguridad wifi 1 antena"
+      ]
+     },
+     {
+      "cluster": 17104,
+      "size": 52,
+      "identities": 2,
+      "base_clusters": 9,
+      "accept": 20,
+      "reject": 29,
+      "gray": 2,
+      "veto": 0,
+      "reject_share": 0.569,
+      "top_token": "reloj",
+      "top_token_share": 1.0,
+      "titles": [
+       "reloj naviforce",
+       "reloj naviforce casual crono homb",
+       "reloj naviforce casual crono homb",
+       "reloj naviforce casual crono homb",
+       "reloj naviforce original analogo",
+       "reloj naviforce original analogo"
+      ]
+     },
+     {
+      "cluster": 9913,
+      "size": 51,
+      "identities": 31,
+      "base_clusters": 34,
+      "accept": 76,
+      "reject": 9,
+      "gray": 97,
+      "veto": 0,
+      "reject_share": 0.049,
+      "top_token": "adidas",
+      "top_token_share": 0.471,
+      "titles": [
+       "tenis mujer r33b0k",
+       "adidas para caballeros negro nara md j",
+       "tenis reebok clasicos",
+       "tenis adidas trebol dama",
+       "adidas deportivo dama",
+       "caterpillar caña baja"
+      ]
+     },
+     {
+      "cluster": 16195,
+      "size": 47,
+      "identities": 2,
+      "base_clusters": 25,
+      "accept": 25,
+      "reject": 17,
+      "gray": 4,
+      "veto": 0,
+      "reject_share": 0.37,
+      "top_token": "promo",
+      "top_token_share": 1.0,
+      "titles": [
+       "promo 33 caballero x3",
+       "promo 31 caballero x3",
+       "promo 25 caballero x3",
+       "promo 37 caballero x3",
+       "promo 41 caballero x3",
+       "promo 46 caballero x4"
+      ]
+     },
+     {
+      "cluster": 2947,
+      "size": 45,
+      "identities": 35,
+      "base_clusters": 18,
+      "accept": 143,
+      "reject": 20,
+      "gray": 431,
+      "veto": 0,
+      "reject_share": 0.034,
+      "top_token": "maquina",
+      "top_token_share": 0.422,
+      "titles": [
+       "maquina afeitar eléctrica recargable sec",
+       "maquina de afeitar recargable vgr",
+       "máquina de afeitar rasuradora shaver sup",
+       "maquina de afeitar vgr eléctrica",
+       "máquina afeitadora vgr rasuradora",
+       "maquina de afeitar electrica recargable"
+      ]
+     }
+    ]
+   },
+   "winners_cv28": {
+    "is_deliverable": {
+     "total": 26890,
+     "mapped": 26890,
+     "reach_ge3_identities": 6,
+     "share_cluster_with_another": 343,
+     "top100_reach_ge3": 0
+    },
+    "is_candidate": {
+     "total": 65430,
+     "mapped": 65430,
+     "reach_ge3_identities": 17,
+     "share_cluster_with_another": 521,
+     "top100_reach_ge3": 0
+    }
+   },
+   "config": {
+    "cluster": {
+     "linkage": {
+      "denominator": "observed",
+      "observed_bands": [
+       "REJECT"
+      ]
+     }
+    },
+    "bands": "bands-v5"
+   },
+   "diag": {
+    "n_merges": 74101,
+    "n_veto_blocked": 51,
+    "tightened": [],
+    "n_attached_accepted": 2982,
+    "must_link": null,
+    "linkage": {
+     "denominator": "observed",
+     "observed_bands": [
+      "REJECT"
+     ],
+     "min_coverage": null
+    },
+    "seconds": 53.1
+   },
+   "cv_labels": {
+    "tp": 172,
+    "fp": 37,
+    "fn": 235,
+    "new_tp": 93,
+    "new_fp": 28,
+    "base_tp": 87,
+    "base_fp": 10,
+    "precision": 0.823,
+    "recall": 0.4226,
+    "base_precision": 0.8969,
+    "base_recall": 0.2138
+   },
+   "seconds_total": 234.3,
+   "run": "r1a"
+  },
+  "B3_obs_R_c50": {
+   "clusters": 128802,
+   "singletons": 99881,
+   "max_size": 115,
+   "clusters_ge21": 374,
+   "clusters_ge51": 37,
+   "clusters_ge101": 1,
+   "clusters_1_identity": 109927,
+   "clusters_le2_identities": 118271,
+   "new_clusters_joining_base_clusters": 9886,
+   "base_clusters_absorbed": 18161,
+   "base_clusters_split": 4138,
+   "fusion_sample": {
+    "pos_pairs": 215,
+    "pos_coclustered": 34,
+    "neg_coclustered": 15,
+    "new_pos": 34,
+    "new_neg": 15,
+    "new_unsure": 1,
+    "new_pos_detail": 34,
+    "new_neg_detail": 13,
+    "lost_pos": 1,
+    "lost_neg": 0,
+    "split_clusters_S": 51,
+    "split_clusters_fixed_any": 16,
+    "split_clusters_fully_fixed": 1
+   },
+   "ceelike": {
+    "1935096": 74660,
+    "2030744": 87670,
+    "2036460": 87670,
+    "2092953": 87670,
+    "2074881": 91548,
+    "2099543": 95494
+   },
+   "ceelike_groups": [
+    3,
+    1,
+    1,
+    1
+   ],
+   "named": {
+    "633471": {
+     "copies": [
+      1635037
+     ],
+     "copies_joined": 1,
+     "cluster_size": 3,
+     "identities": 3
+    },
+    "691576": {
+     "copies": [
+      1870784,
+      1885328
+     ],
+     "copies_joined": 1,
+     "cluster_size": 3,
+     "identities": 2
+    }
+   },
+   "chains": {
+    "new_clusters_ge10": 1557,
+    "suspicious": 35,
+    "suspicious_reject_ge_0.25": 15,
+    "suspicious_title_lt_0.5": 20,
+    "worst": [
+     {
+      "cluster": 3160,
+      "size": 53,
+      "identities": 44,
+      "base_clusters": 14,
+      "accept": 734,
+      "reject": 38,
+      "gray": 481,
+      "veto": 0,
+      "reject_share": 0.03,
+      "top_token": "bluetooth",
+      "top_token_share": 0.453,
+      "titles": [
+       "audífonos inalámbricos recargables f9",
+       "audifonos bluetooth f9 5c",
+       "auriculres inalambrico f9",
+       "audifonos bluetooth f9 power bank inalam",
+       "audifono inalambricos f9",
+       "audífonos f-9"
+      ]
+     },
+     {
+      "cluster": 2439,
+      "size": 44,
+      "identities": 34,
+      "base_clusters": 10,
+      "accept": 704,
+      "reject": 4,
+      "gray": 153,
+      "veto": 0,
+      "reject_share": 0.005,
+      "top_token": "trípode",
+      "top_token_share": 0.273,
+      "titles": [
+       "aro de luz rgb 26cm",
+       "aro de luz rgb colores",
+       "aro de luz 30cm rgb + tripode 2 metros",
+       "aro colores luz lampara led 26cm rgb",
+       "aro de luz rgb 33 cm",
+       "aro luz rgb 33 cm + trípode"
+      ]
+     },
+     {
+      "cluster": 7127,
+      "size": 29,
+      "identities": 24,
+      "base_clusters": 6,
+      "accept": 289,
+      "reject": 14,
+      "gray": 66,
+      "veto": 0,
+      "reject_share": 0.038,
+      "top_token": "solapa",
+      "top_token_share": 0.483,
+      "titles": [
+       "micrófono inalámbrico 2 en 1 de solapa p",
+       "micrófonos inalámbricos k9 tipo c",
+       "micrófonos dobles inalámbricos k9",
+       "microfono de solapa inalambrico k9",
+       "microfonos inhalambricos solapa k9",
+       "micrófono inalámbrico k9"
+      ]
+     },
+     {
+      "cluster": 1190,
+      "size": 26,
+      "identities": 21,
+      "base_clusters": 7,
+      "accept": 252,
+      "reject": 0,
+      "gray": 64,
+      "veto": 0,
+      "reject_share": 0.0,
+      "top_token": "tripode",
+      "top_token_share": 0.385,
+      "titles": [
+       "aro de luz 26 cm con trípode",
+       "aro de luz 30 cm con trípode",
+       "aro de luz 26 cm + trípode 2,10 metros",
+       "aro de luz 30cm",
+       "aro de luz de 26 cm iten 118",
+       "aro de luz led 30cm tripode"
+      ]
+     },
+     {
+      "cluster": 44385,
+      "size": 26,
+      "identities": 18,
+      "base_clusters": 7,
+      "accept": 208,
+      "reject": 14,
+      "gray": 88,
+      "veto": 0,
+      "reject_share": 0.045,
+      "top_token": "vaginal",
+      "top_token_share": 0.462,
+      "titles": [
+       "probioticos vaginales uro 60 capsulas",
+       "uro probiotico vaginal",
+       "uro probiotico vaginal",
+       "uro vaginal probioticos femeninos",
+       "uro probiotico vaginal",
+       "uro probioticos vaginales"
+      ]
+     },
+     {
+      "cluster": 17198,
+      "size": 23,
+      "identities": 2,
+      "base_clusters": 16,
+      "accept": 3,
+      "reject": 17,
+      "gray": 2,
+      "veto": 0,
+      "reject_share": 0.773,
+      "top_token": "promo",
+      "top_token_share": 1.0,
+      "titles": [
+       "promo 13 caballero x3",
+       "promo 63 caballero x3",
+       "promo 67 caballero x4",
+       "promo 71 caballero x4",
+       "promo 75 caballero x3",
+       "promo 76 caballero x3"
+      ]
+     },
+     {
+      "cluster": 60849,
+      "size": 23,
+      "identities": 17,
+      "base_clusters": 6,
+      "accept": 144,
+      "reject": 0,
+      "gray": 105,
+      "veto": 0,
+      "reject_share": 0.0,
+      "top_token": "manos",
+      "top_token_share": 0.435,
+      "titles": [
+       "calentador de cintura y manos",
+       "faja térmica de felpa con calor usb",
+       "calentador manos",
+       "calentador cintura almohadilla manta tér",
+       "cinturón de manos calefacción eléctrico",
+       "calentador de cintura y de manos"
+      ]
+     },
+     {
+      "cluster": 29998,
+      "size": 22,
+      "identities": 18,
+      "base_clusters": 6,
+      "accept": 127,
+      "reject": 0,
+      "gray": 98,
+      "veto": 0,
+      "reject_share": 0.0,
+      "top_token": "ejercicio",
+      "top_token_share": 0.455,
+      "titles": [
+       "kit de ejercicio para dedos puño y mano",
+       "kit ejercitador hand grip mano muñeca",
+       "kit ejercitador fortalecedor mano muñeca",
+       "set ejercitador de manos premium",
+       "kit ejercitador hand grip mano muñeca an",
+       "kit ejercitador hand grip mano muñeca an"
+      ]
+     }
+    ]
+   },
+   "winners_cv28": {
+    "is_deliverable": {
+     "total": 26890,
+     "mapped": 26890,
+     "reach_ge3_identities": 0,
+     "share_cluster_with_another": 341,
+     "top100_reach_ge3": 0
+    },
+    "is_candidate": {
+     "total": 65430,
+     "mapped": 65430,
+     "reach_ge3_identities": 4,
+     "share_cluster_with_another": 515,
+     "top100_reach_ge3": 0
+    }
+   },
+   "config": {
+    "cluster": {
+     "linkage": {
+      "denominator": "observed",
+      "observed_bands": [
+       "REJECT"
+      ],
+      "min_coverage": 0.5
+     }
+    },
+    "bands": "bands-v5"
+   },
+   "diag": {
+    "n_merges": 66831,
+    "n_veto_blocked": 35,
+    "tightened": [],
+    "n_attached_accepted": 5760,
+    "must_link": null,
+    "linkage": {
+     "denominator": "observed",
+     "observed_bands": [
+      "REJECT"
+     ],
+     "min_coverage": 0.5
+    },
+    "seconds": 34.7
+   },
+   "cv_labels": {
+    "tp": 146,
+    "fp": 31,
+    "fn": 261,
+    "new_tp": 61,
+    "new_fp": 21,
+    "base_tp": 87,
+    "base_fp": 10,
+    "precision": 0.8249,
+    "recall": 0.3587,
+    "base_precision": 0.8969,
+    "base_recall": 0.2138
+   },
+   "seconds_total": 170.4,
+   "run": "r1a"
+  },
+  "B4_obs_R_c75": {
+   "clusters": 131222,
+   "singletons": 101199,
+   "max_size": 92,
+   "clusters_ge21": 359,
+   "clusters_ge51": 23,
+   "clusters_ge101": 0,
+   "clusters_1_identity": 111662,
+   "clusters_le2_identities": 122210,
+   "new_clusters_joining_base_clusters": 6474,
+   "base_clusters_absorbed": 13144,
+   "base_clusters_split": 1760,
+   "fusion_sample": {
+    "pos_pairs": 215,
+    "pos_coclustered": 29,
+    "neg_coclustered": 9,
+    "new_pos": 28,
+    "new_neg": 9,
+    "new_unsure": 0,
+    "new_pos_detail": 28,
+    "new_neg_detail": 8,
+    "lost_pos": 0,
+    "lost_neg": 0,
+    "split_clusters_S": 51,
+    "split_clusters_fixed_any": 11,
+    "split_clusters_fully_fixed": 1
+   },
+   "ceelike": {
+    "1935096": 75905,
+    "2030744": 89229,
+    "2036460": 89229,
+    "2092953": 89229,
+    "2074881": 93209,
+    "2099543": 97245
+   },
+   "ceelike_groups": [
+    3,
+    1,
+    1,
+    1
+   ],
+   "named": {
+    "633471": {
+     "copies": [
+      1635037
+     ],
+     "copies_joined": 1,
+     "cluster_size": 3,
+     "identities": 3
+    },
+    "691576": {
+     "copies": [
+      1870784,
+      1885328
+     ],
+     "copies_joined": 1,
+     "cluster_size": 3,
+     "identities": 2
+    }
+   },
+   "chains": {
+    "new_clusters_ge10": 1576,
+    "suspicious": 27,
+    "suspicious_reject_ge_0.25": 7,
+    "suspicious_title_lt_0.5": 20,
+    "worst": [
+     {
+      "cluster": 2451,
+      "size": 49,
+      "identities": 36,
+      "base_clusters": 11,
+      "accept": 830,
+      "reject": 8,
+      "gray": 265,
+      "veto": 0,
+      "reject_share": 0.007,
+      "top_token": "trípode",
+      "top_token_share": 0.306,
+      "titles": [
+       "aro de luz rgb 26cm",
+       "aro de luz rgb colores",
+       "aro de luz 30cm rgb + tripode 2 metros",
+       "aro de luz rgb led flash 26 cm",
+       "aro colores luz lampara led 26cm rgb",
+       "aro de luz rgb led flash 26 cm"
+      ]
+     },
+     {
+      "cluster": 7187,
+      "size": 36,
+      "identities": 30,
+      "base_clusters": 10,
+      "accept": 320,
+      "reject": 28,
+      "gray": 195,
+      "veto": 0,
+      "reject_share": 0.052,
+      "top_token": "solapa",
+      "top_token_share": 0.472,
+      "titles": [
+       "micrófono inalámbrico 2 en 1 de solapa p",
+       "micrófonos inalámbricos k9 tipo c",
+       "microfono k8 tipo c o iphone",
+       "micrófonos dobles inalámbricos k9",
+       "microfono de solapa inalambrico k9",
+       "microfonos inhalambricos solapa k9"
+      ]
+     },
+     {
+      "cluster": 1194,
+      "size": 31,
+      "identities": 22,
+      "base_clusters": 10,
+      "accept": 267,
+      "reject": 13,
+      "gray": 157,
+      "veto": 0,
+      "reject_share": 0.03,
+      "top_token": "tripode",
+      "top_token_share": 0.355,
+      "titles": [
+       "aro de luz 26 cm con trípode",
+       "aro de luz 30 cm con trípode",
+       "aro de luz 26 cm + trípode 2,10 metros",
+       "aro de luz led 26cm + tripode 2metros",
+       "aro de luz 30cm",
+       "aro de luz de 26 cm iten 118"
+      ]
+     },
+     {
+      "cluster": 44924,
+      "size": 30,
+      "identities": 23,
+      "base_clusters": 9,
+      "accept": 193,
+      "reject": 19,
+      "gray": 204,
+      "veto": 0,
+      "reject_share": 0.046,
+      "top_token": "vaginal",
+      "top_token_share": 0.467,
+      "titles": [
+       "probioticos vaginales uro 60 capsulas",
+       "uro probiotico vaginal",
+       "uro probiotico vaginal",
+       "probioticos vaginales uro 60 cap x 2 und",
+       "uro probiotico combo x 2 und",
+       "uro probioticos combo 2 unidades"
+      ]
+     },
+     {
+      "cluster": 23513,
+      "size": 28,
+      "identities": 18,
+      "base_clusters": 6,
+      "accept": 219,
+      "reject": 6,
+      "gray": 103,
+      "veto": 0,
+      "reject_share": 0.018,
+      "top_token": "piezas",
+      "top_token_share": 0.464,
+      "titles": [
+       "kit reposteria boquillas accesorios 66ps",
+       "kit reposteria para decorar pastel 66pcs",
+       "kit reposteria para decorar pastel 66pcs",
+       "kit repostería pastelería decoración 66p",
+       "kit de pasteleria y decoracion 66 piezas",
+       "kit de pasteleria y decoracion 66 piezas"
+      ]
+     },
+     {
+      "cluster": 925,
+      "size": 21,
+      "identities": 19,
+      "base_clusters": 10,
+      "accept": 62,
+      "reject": 1,
+      "gray": 77,
+      "veto": 0,
+      "reject_share": 0.007,
+      "top_token": "patillera",
+      "top_token_share": 0.429,
+      "titles": [
+       "patillera peluquera w960 dorada",
+       "barbera inalambrica dorada geemy 6567",
+       "máquina afeitadora buda t99",
+       "máquina recortadora vgr dorada",
+       "barbera patillera vgr",
+       "maquina patillera trimmer"
+      ]
+     },
+     {
+      "cluster": 83997,
+      "size": 21,
+      "identities": 2,
+      "base_clusters": 2,
+      "accept": 6,
+      "reject": 66,
+      "gray": 0,
+      "veto": 0,
+      "reject_share": 0.917,
+      "top_token": "tratamiento",
+      "top_token_share": 1.0,
+      "titles": [
+       "prokpil tratamiento capilar x 150ml mok",
+       "prokpil tratamiento capilar x 150ml cen",
+       "prokpil tratamiento capilar x 150ml cob",
+       "prokpil tratamiento capilar x 150ml neg",
+       "prokpil tratamiento capilar x 150ml pla",
+       "prokpil tratamiento capilar x 150ml mal"
+      ]
+     },
+     {
+      "cluster": 61753,
+      "size": 20,
+      "identities": 16,
+      "base_clusters": 5,
+      "accept": 135,
+      "reject": 0,
+      "gray": 53,
+      "veto": 0,
+      "reject_share": 0.0,
+      "top_token": "manos",
+      "top_token_share": 0.35,
+      "titles": [
+       "calentador de cintura y manos",
+       "faja térmica de felpa con calor usb",
+       "calentador manos",
+       "calentador cintura almohadilla manta tér",
+       "cinturón de manos calefacción eléctrico",
+       "calentador de cintura y de manos"
+      ]
+     }
+    ]
+   },
+   "winners_cv28": {
+    "is_deliverable": {
+     "total": 26890,
+     "mapped": 26890,
+     "reach_ge3_identities": 0,
+     "share_cluster_with_another": 293,
+     "top100_reach_ge3": 0
+    },
+    "is_candidate": {
+     "total": 65430,
+     "mapped": 65430,
+     "reach_ge3_identities": 5,
+     "share_cluster_with_another": 437,
+     "top100_reach_ge3": 0
+    }
+   },
+   "config": {
+    "cluster": {
+     "linkage": {
+      "denominator": "observed",
+      "observed_bands": [
+       "REJECT"
+      ],
+      "min_coverage": 0.75
+     }
+    },
+    "bands": "bands-v5"
+   },
+   "diag": {
+    "n_merges": 60830,
+    "n_veto_blocked": 22,
+    "tightened": [],
+    "n_attached_accepted": 9291,
+    "must_link": null,
+    "linkage": {
+     "denominator": "observed",
+     "observed_bands": [
+      "REJECT"
+     ],
+     "min_coverage": 0.75
+    },
+    "seconds": 30.4
+   },
+   "cv_labels": {
+    "tp": 128,
+    "fp": 18,
+    "fn": 279,
+    "new_tp": 41,
+    "new_fp": 10,
+    "base_tp": 87,
+    "base_fp": 10,
+    "precision": 0.8767,
+    "recall": 0.3145,
+    "base_precision": 0.8969,
+    "base_recall": 0.2138
+   },
+   "seconds_total": 160.8,
+   "run": "r1a"
+  },
+  "A1+B1": {
+   "clusters": 131244,
+   "singletons": 100647,
+   "max_size": 147,
+   "clusters_ge21": 245,
+   "clusters_ge51": 19,
+   "clusters_ge101": 1,
+   "clusters_1_identity": 110905,
+   "clusters_le2_identities": 121084,
+   "new_clusters_joining_base_clusters": 6964,
+   "base_clusters_absorbed": 12888,
+   "base_clusters_split": 1438,
+   "fusion_sample": {
+    "pos_pairs": 215,
+    "pos_coclustered": 20,
+    "neg_coclustered": 9,
+    "new_pos": 20,
+    "new_neg": 9,
+    "new_unsure": 0,
+    "new_pos_detail": 20,
+    "new_neg_detail": 7,
+    "lost_pos": 1,
+    "lost_neg": 0,
+    "split_clusters_S": 51,
+    "split_clusters_fixed_any": 10,
+    "split_clusters_fully_fixed": 1
+   },
+   "ceelike": {
+    "1935096": 76267,
+    "2030744": 89501,
+    "2036460": 89501,
+    "2092953": 89501,
+    "2074881": 93459,
+    "2099543": 97486
+   },
+   "ceelike_groups": [
+    3,
+    1,
+    1,
+    1
+   ],
+   "named": {
+    "633471": {
+     "copies": [
+      1635037
+     ],
+     "copies_joined": 1,
+     "cluster_size": 3,
+     "identities": 3
+    },
+    "691576": {
+     "copies": [
+      1870784,
+      1885328
+     ],
+     "copies_joined": 1,
+     "cluster_size": 3,
+     "identities": 2
+    }
+   },
+   "chains": {
+    "new_clusters_ge10": 1339,
+    "suspicious": 46,
+    "suspicious_reject_ge_0.25": 19,
+    "suspicious_title_lt_0.5": 27,
+    "worst": [
+     {
+      "cluster": 18609,
+      "size": 52,
+      "identities": 2,
+      "base_clusters": 9,
+      "accept": 20,
+      "reject": 29,
+      "gray": 2,
+      "veto": 0,
+      "reject_share": 0.569,
+      "top_token": "reloj",
+      "top_token_share": 1.0,
+      "titles": [
+       "reloj naviforce",
+       "reloj naviforce casual crono homb",
+       "reloj naviforce casual crono homb",
+       "reloj naviforce casual crono homb",
+       "reloj naviforce original analogo",
+       "reloj naviforce original analogo"
+      ]
+     },
+     {
+      "cluster": 17597,
+      "size": 47,
+      "identities": 2,
+      "base_clusters": 25,
+      "accept": 25,
+      "reject": 17,
+      "gray": 4,
+      "veto": 0,
+      "reject_share": 0.37,
+      "top_token": "promo",
+      "top_token_share": 1.0,
+      "titles": [
+       "promo 33 caballero x3",
+       "promo 31 caballero x3",
+       "promo 25 caballero x3",
+       "promo 37 caballero x3",
+       "promo 41 caballero x3",
+       "promo 46 caballero x4"
+      ]
+     },
+     {
+      "cluster": 10849,
+      "size": 46,
+      "identities": 15,
+      "base_clusters": 26,
+      "accept": 122,
+      "reject": 6,
+      "gray": 46,
+      "veto": 0,
+      "reject_share": 0.034,
+      "top_token": "perfumes",
+      "top_token_share": 0.457,
+      "titles": [
+       "bleu de chanel",
+       "perfume bleu chanel hombre",
+       "promo 1 perfumes mas vendidos",
+       "bleu de chanel",
+       "promo 26 3 perfumes caballero",
+       "sauvage + invictus + 212men + versaceros"
+      ]
+     },
+     {
+      "cluster": 15100,
+      "size": 46,
+      "identities": 25,
+      "base_clusters": 23,
+      "accept": 78,
+      "reject": 13,
+      "gray": 37,
+      "veto": 0,
+      "reject_share": 0.102,
+      "top_token": "tenis",
+      "top_token_share": 0.478,
+      "titles": [
+       "tenis reebok clasicos",
+       "ua tenis",
+       "tenis adidas fila",
+       "tenis skecher tenis mujer deportivo",
+       "tommy para dama color negro bh",
+       "tenis adidas caballero"
+      ]
+     },
+     {
+      "cluster": 2464,
+      "size": 38,
+      "identities": 30,
+      "base_clusters": 6,
+      "accept": 539,
+      "reject": 2,
+      "gray": 131,
+      "veto": 0,
+      "reject_share": 0.003,
+      "top_token": "trípode",
+      "top_token_share": 0.342,
+      "titles": [
+       "aro de luz rgb 26cm",
+       "aro de luz 30cm rgb + tripode 2 metros",
+       "aro de luz rgb 33 cm",
+       "aro de luz rbg 26 + trípode",
+       "aro luz rgb 33 cm + trípode",
+       "aro de luz rgb 26 cm"
+      ]
+     },
+     {
+      "cluster": 17608,
+      "size": 36,
+      "identities": 2,
+      "base_clusters": 21,
+      "accept": 9,
+      "reject": 15,
+      "gray": 11,
+      "veto": 0,
+      "reject_share": 0.429,
+      "top_token": "promo",
+      "top_token_share": 1.0,
+      "titles": [
+       "promo 13 caballero x3",
+       "promo 75 caballero x3",
+       "promo 79 caballero x3",
+       "promo 87 caballero x3",
+       "promo 89 caballero x3",
+       "promo 91 caballero x3"
+      ]
+     },
+     {
+      "cluster": 3032,
+      "size": 27,
+      "identities": 23,
+      "base_clusters": 16,
+      "accept": 37,
+      "reject": 3,
+      "gray": 51,
+      "veto": 0,
+      "reject_share": 0.033,
+      "top_token": "patillera",
+      "top_token_share": 0.444,
+      "titles": [
+       "máquina patillera afeitadora vgr recarga",
+       "maquina motilar patillera buda",
+       "afeitadora inalambrica vgr pro",
+       "maquina afeitadora dorada",
+       "super combo buda y mini buda",
+       "maquina patillera vgr inalámbrica recarg"
+      ]
+     },
+     {
+      "cluster": 20173,
+      "size": 27,
+      "identities": 2,
+      "base_clusters": 10,
+      "accept": 4,
+      "reject": 36,
+      "gray": 9,
+      "veto": 0,
+      "reject_share": 0.735,
+      "top_token": "promo",
+      "top_token_share": 1.0,
+      "titles": [
+       "promo 25 dama x3",
+       "promo 37 dama x4",
+       "promo 38 dama x4",
+       "promo 39 dama x4",
+       "promo 40 dama x4",
+       "promo 32 dama x4"
+      ]
+     }
+    ]
+   },
+   "winners_cv28": {
+    "is_deliverable": {
+     "total": 26890,
+     "mapped": 26890,
+     "reach_ge3_identities": 3,
+     "share_cluster_with_another": 344,
+     "top100_reach_ge3": 0
+    },
+    "is_candidate": {
+     "total": 65430,
+     "mapped": 65430,
+     "reach_ge3_identities": 7,
+     "share_cluster_with_another": 512,
+     "top100_reach_ge3": 0
+    }
+   },
+   "config": {
+    "cluster": {
+     "must_link": {
+      "mode": "post",
+      "reasons": [
+       "HUMAN_SAME",
+       "HUMAN_VARIANT",
+       "JUDGE_SAME"
+      ]
+     },
+     "linkage": {
+      "denominator": "observed",
+      "observed_bands": [
+       "REJECT",
+       "GRAY"
+      ]
+     }
+    },
+    "bands": "bands-v5"
+   },
+   "diag": {
+    "n_merges": 61398,
+    "n_veto_blocked": 7,
+    "tightened": [],
+    "n_attached_accepted": 8637,
+    "must_link": {
+     "mode": "post",
+     "reasons": [
+      "HUMAN_SAME",
+      "HUMAN_VARIANT",
+      "JUDGE_SAME"
+     ],
+     "pairs": 588,
+     "merged": 227,
+     "already_together": 342,
+     "veto_blocked": 19,
+     "size_blocked": 0
+    },
+    "linkage": {
+     "denominator": "observed",
+     "observed_bands": [
+      "REJECT",
+      "GRAY"
+     ],
+     "min_coverage": null
+    },
+    "seconds": 38.1
+   },
+   "cv_labels": {
+    "tp": 128,
+    "fp": 12,
+    "fn": 279,
+    "new_tp": 43,
+    "new_fp": 4,
+    "base_tp": 87,
+    "base_fp": 10,
+    "precision": 0.9143,
+    "recall": 0.3145,
+    "base_precision": 0.8969,
+    "base_recall": 0.2138
+   },
+   "seconds_total": 197.8,
+   "run": "r1a"
+  },
+  "A1+B3": {
+   "clusters": 128697,
+   "singletons": 99882,
+   "max_size": 143,
+   "clusters_ge21": 371,
+   "clusters_ge51": 46,
+   "clusters_ge101": 2,
+   "clusters_1_identity": 109905,
+   "clusters_le2_identities": 118237,
+   "new_clusters_joining_base_clusters": 9822,
+   "base_clusters_absorbed": 18229,
+   "base_clusters_split": 4114,
+   "fusion_sample": {
+    "pos_pairs": 215,
+    "pos_coclustered": 34,
+    "neg_coclustered": 15,
+    "new_pos": 34,
+    "new_neg": 15,
+    "new_unsure": 1,
+    "new_pos_detail": 34,
+    "new_neg_detail": 13,
+    "lost_pos": 1,
+    "lost_neg": 0,
+    "split_clusters_S": 51,
+    "split_clusters_fixed_any": 16,
+    "split_clusters_fully_fixed": 1
+   },
+   "ceelike": {
+    "1935096": 74576,
+    "2030744": 87582,
+    "2036460": 87582,
+    "2092953": 87582,
+    "2074881": 91458,
+    "2099543": 95403
+   },
+   "ceelike_groups": [
+    3,
+    1,
+    1,
+    1
+   ],
+   "named": {
+    "633471": {
+     "copies": [
+      1635037
+     ],
+     "copies_joined": 1,
+     "cluster_size": 3,
+     "identities": 3
+    },
+    "691576": {
+     "copies": [
+      1870784,
+      1885328
+     ],
+     "copies_joined": 1,
+     "cluster_size": 3,
+     "identities": 2
+    }
+   },
+   "chains": {
+    "new_clusters_ge10": 1542,
+    "suspicious": 38,
+    "suspicious_reject_ge_0.25": 17,
+    "suspicious_title_lt_0.5": 21,
+    "worst": [
+     {
+      "cluster": 3153,
+      "size": 53,
+      "identities": 44,
+      "base_clusters": 14,
+      "accept": 734,
+      "reject": 38,
+      "gray": 481,
+      "veto": 0,
+      "reject_share": 0.03,
+      "top_token": "bluetooth",
+      "top_token_share": 0.453,
+      "titles": [
+       "audífonos inalámbricos recargables f9",
+       "audifonos bluetooth f9 5c",
+       "auriculres inalambrico f9",
+       "audifonos bluetooth f9 power bank inalam",
+       "audifono inalambricos f9",
+       "audífonos f-9"
+      ]
+     },
+     {
+      "cluster": 2285,
+      "size": 46,
+      "identities": 29,
+      "base_clusters": 16,
+      "accept": 270,
+      "reject": 17,
+      "gray": 327,
+      "veto": 0,
+      "reject_share": 0.028,
+      "top_token": "cámara",
+      "top_token_share": 0.457,
+      "titles": [
+       "cámara de seguridad mini cámara a9 con",
+       "cargador espia",
+       "camara a9",
+       "camara espia a9",
+       "camara a9",
+       "mini cámara de seguridad vigilancia a9"
+      ]
+     },
+     {
+      "cluster": 2436,
+      "size": 44,
+      "identities": 34,
+      "base_clusters": 10,
+      "accept": 704,
+      "reject": 4,
+      "gray": 153,
+      "veto": 0,
+      "reject_share": 0.005,
+      "top_token": "trípode",
+      "top_token_share": 0.273,
+      "titles": [
+       "aro de luz rgb 26cm",
+       "aro de luz rgb colores",
+       "aro de luz 30cm rgb + tripode 2 metros",
+       "aro colores luz lampara led 26cm rgb",
+       "aro de luz rgb 33 cm",
+       "aro luz rgb 33 cm + trípode"
+      ]
+     },
+     {
+      "cluster": 1188,
+      "size": 26,
+      "identities": 21,
+      "base_clusters": 7,
+      "accept": 252,
+      "reject": 0,
+      "gray": 64,
+      "veto": 0,
+      "reject_share": 0.0,
+      "top_token": "tripode",
+      "top_token_share": 0.385,
+      "titles": [
+       "aro de luz 26 cm con trípode",
+       "aro de luz 30 cm con trípode",
+       "aro de luz 26 cm + trípode 2,10 metros",
+       "aro de luz 30cm",
+       "aro de luz de 26 cm iten 118",
+       "aro de luz led 30cm tripode"
+      ]
+     },
+     {
+      "cluster": 44319,
+      "size": 26,
+      "identities": 18,
+      "base_clusters": 7,
+      "accept": 208,
+      "reject": 14,
+      "gray": 88,
+      "veto": 0,
+      "reject_share": 0.045,
+      "top_token": "vaginal",
+      "top_token_share": 0.462,
+      "titles": [
+       "probioticos vaginales uro 60 capsulas",
+       "uro probiotico vaginal",
+       "uro probiotico vaginal",
+       "uro vaginal probioticos femeninos",
+       "uro probiotico vaginal",
+       "uro probioticos vaginales"
+      ]
+     },
+     {
+      "cluster": 17156,
+      "size": 23,
+      "identities": 2,
+      "base_clusters": 16,
+      "accept": 3,
+      "reject": 17,
+      "gray": 2,
+      "veto": 0,
+      "reject_share": 0.773,
+      "top_token": "promo",
+      "top_token_share": 1.0,
+      "titles": [
+       "promo 13 caballero x3",
+       "promo 63 caballero x3",
+       "promo 67 caballero x4",
+       "promo 71 caballero x4",
+       "promo 75 caballero x3",
+       "promo 76 caballero x3"
+      ]
+     },
+     {
+      "cluster": 60769,
+      "size": 23,
+      "identities": 17,
+      "base_clusters": 6,
+      "accept": 144,
+      "reject": 0,
+      "gray": 105,
+      "veto": 0,
+      "reject_share": 0.0,
+      "top_token": "manos",
+      "top_token_share": 0.435,
+      "titles": [
+       "calentador de cintura y manos",
+       "faja térmica de felpa con calor usb",
+       "calentador manos",
+       "calentador cintura almohadilla manta tér",
+       "cinturón de manos calefacción eléctrico",
+       "calentador de cintura y de manos"
+      ]
+     },
+     {
+      "cluster": 29939,
+      "size": 22,
+      "identities": 18,
+      "base_clusters": 6,
+      "accept": 127,
+      "reject": 0,
+      "gray": 98,
+      "veto": 0,
+      "reject_share": 0.0,
+      "top_token": "ejercicio",
+      "top_token_share": 0.455,
+      "titles": [
+       "kit de ejercicio para dedos puño y mano",
+       "kit ejercitador hand grip mano muñeca",
+       "kit ejercitador fortalecedor mano muñeca",
+       "set ejercitador de manos premium",
+       "kit ejercitador hand grip mano muñeca an",
+       "kit ejercitador hand grip mano muñeca an"
+      ]
+     }
+    ]
+   },
+   "winners_cv28": {
+    "is_deliverable": {
+     "total": 26890,
+     "mapped": 26890,
+     "reach_ge3_identities": 2,
+     "share_cluster_with_another": 358,
+     "top100_reach_ge3": 0
+    },
+    "is_candidate": {
+     "total": 65430,
+     "mapped": 65430,
+     "reach_ge3_identities": 6,
+     "share_cluster_with_another": 534,
+     "top100_reach_ge3": 0
+    }
+   },
+   "config": {
+    "cluster": {
+     "must_link": {
+      "mode": "post",
+      "reasons": [
+       "HUMAN_SAME",
+       "HUMAN_VARIANT",
+       "JUDGE_SAME"
+      ]
+     },
+     "linkage": {
+      "denominator": "observed",
+      "observed_bands": [
+       "REJECT"
+      ],
+      "min_coverage": 0.5
+     }
+    },
+    "bands": "bands-v5"
+   },
+   "diag": {
+    "n_merges": 66831,
+    "n_veto_blocked": 35,
+    "tightened": [],
+    "n_attached_accepted": 5714,
+    "must_link": {
+     "mode": "post",
+     "reasons": [
+      "HUMAN_SAME",
+      "HUMAN_VARIANT",
+      "JUDGE_SAME"
+     ],
+     "pairs": 588,
+     "merged": 163,
+     "already_together": 394,
+     "veto_blocked": 31,
+     "size_blocked": 0
+    },
+    "linkage": {
+     "denominator": "observed",
+     "observed_bands": [
+      "REJECT"
+     ],
+     "min_coverage": 0.5
+    },
+    "seconds": 32.2
+   },
+   "cv_labels": {
+    "tp": 169,
+    "fp": 34,
+    "fn": 238,
+    "new_tp": 84,
+    "new_fp": 24,
+    "base_tp": 87,
+    "base_fp": 10,
+    "precision": 0.8325,
+    "recall": 0.4152,
+    "base_precision": 0.8969,
+    "base_recall": 0.2138
+   },
+   "seconds_total": 178.1,
+   "run": "r1a"
+  },
+  "A1_ml_post_v4pg": {
+   "clusters": 142233,
+   "singletons": 105850,
+   "max_size": 110,
+   "clusters_ge21": 108,
+   "clusters_ge51": 5,
+   "clusters_ge101": 1,
+   "clusters_1_identity": 117304,
+   "clusters_le2_identities": 133362,
+   "new_clusters_joining_base_clusters": 171,
+   "base_clusters_absorbed": 237,
+   "base_clusters_split": 5,
+   "fusion_sample": {
+    "pos_pairs": 215,
+    "pos_coclustered": 2,
+    "neg_coclustered": 0,
+    "new_pos": 2,
+    "new_neg": 0,
+    "new_unsure": 0,
+    "new_pos_detail": 2,
+    "new_neg_detail": 0,
+    "lost_pos": 1,
+    "lost_neg": 0,
+    "split_clusters_S": 51,
+    "split_clusters_fixed_any": 0,
+    "split_clusters_fully_fixed": 0
+   },
+   "ceelike": {
+    "1935096": 82933,
+    "2030744": 97150,
+    "2036460": 97150,
+    "2092953": 97150,
+    "2074881": 101432,
+    "2099543": 105779
+   },
+   "ceelike_groups": [
+    3,
+    1,
+    1,
+    1
+   ],
+   "named": {
+    "633471": {
+     "copies": [
+      1635037
+     ],
+     "copies_joined": 1,
+     "cluster_size": 3,
+     "identities": 3
+    },
+    "691576": {
+     "copies": [
+      1870784,
+      1885328
+     ],
+     "copies_joined": 1,
+     "cluster_size": 3,
+     "identities": 2
+    }
+   },
+   "chains": {
+    "new_clusters_ge10": 99,
+    "suspicious": 4,
+    "suspicious_reject_ge_0.25": 4,
+    "suspicious_title_lt_0.5": 0,
+    "worst": [
+     {
+      "cluster": 926,
+      "size": 20,
+      "identities": 18,
+      "base_clusters": 4,
+      "accept": 110,
+      "reject": 54,
+      "gray": 22,
+      "veto": 0,
+      "reject_share": 0.29,
+      "top_token": "maleta",
+      "top_token_share": 0.95,
+      "titles": [
+       "maleta morral antirrobo impermeable",
+       "maleta maletín antirrobo impermeable",
+       "maleta antirrobo mochila morral",
+       "maleta antirrobo",
+       "maleta antirrobo",
+       "maleta bolso antirrobo impermeable"
+      ]
+     },
+     {
+      "cluster": 5257,
+      "size": 19,
+      "identities": 17,
+      "base_clusters": 2,
+      "accept": 109,
+      "reject": 45,
+      "gray": 11,
+      "veto": 0,
+      "reject_share": 0.273,
+      "top_token": "plancha",
+      "top_token_share": 1.0,
+      "titles": [
+       "plancha keratina remlngton",
+       "plancha original keratina",
+       "plancha keratina",
+       "plancha keratina",
+       "plancha keratina",
+       "plancha keratina aaa"
+      ]
+     },
+     {
+      "cluster": 1393,
+      "size": 14,
+      "identities": 14,
+      "base_clusters": 4,
+      "accept": 42,
+      "reject": 28,
+      "gray": 16,
+      "veto": 0,
+      "reject_share": 0.326,
+      "top_token": "vapor",
+      "top_token_share": 1.0,
+      "titles": [
+       "mini plancha a vapor",
+       "mini plancha a vapor",
+       "plancha a vapor",
+       "mini plancha a vapor",
+       "mini plancha a vapor",
+       "mini plancha vapor"
+      ]
+     },
+     {
+      "cluster": 18423,
+      "size": 10,
+      "identities": 9,
+      "base_clusters": 3,
+      "accept": 16,
+      "reject": 19,
+      "gray": 10,
+      "veto": 0,
+      "reject_share": 0.422,
+      "top_token": "brochas",
+      "top_token_share": 1.0,
+      "titles": [
+       "mini lavadora para brochas",
+       "mini lavadora para brochas funcional",
+       "mini lavadora de brochas",
+       "mini lavadora de brochas 23072",
+       "mini lavadora de brochas",
+       "mini lavadora de esponjas y brochas"
+      ]
+     }
+    ]
+   },
+   "winners_cv28": {
+    "is_deliverable": {
+     "total": 26890,
+     "mapped": 26890,
+     "reach_ge3_identities": 2,
+     "share_cluster_with_another": 23,
+     "top100_reach_ge3": 0
+    },
+    "is_candidate": {
+     "total": 65430,
+     "mapped": 65430,
+     "reach_ge3_identities": 2,
+     "share_cluster_with_another": 37,
+     "top100_reach_ge3": 0
+    }
+   },
+   "config": {
+    "cluster": {
+     "must_link": {
+      "mode": "post",
+      "reasons": [
+       "HUMAN_SAME",
+       "HUMAN_VARIANT",
+       "JUDGE_SAME"
+      ]
+     }
+    },
+    "bands": "bands-v4pg"
+   },
+   "diag": {
+    "n_merges": 58874,
+    "n_veto_blocked": 3,
+    "tightened": [],
+    "n_attached_accepted": 0,
+    "must_link": {
+     "mode": "post",
+     "reasons": [
+      "HUMAN_SAME",
+      "HUMAN_VARIANT",
+      "JUDGE_SAME"
+     ],
+     "pairs": 588,
+     "merged": 246,
+     "already_together": 324,
+     "veto_blocked": 18,
+     "size_blocked": 0
+    },
+    "linkage": {
+     "denominator": "all"
+    },
+    "seconds": 10.4
+   },
+   "cv_labels": {
+    "tp": 108,
+    "fp": 10,
+    "fn": 299,
+    "new_tp": 21,
+    "new_fp": 0,
+    "base_tp": 87,
+    "base_fp": 10,
+    "precision": 0.9153,
+    "recall": 0.2654,
+    "base_precision": 0.8969,
+    "base_recall": 0.2138
+   },
+   "seconds_total": 52.4,
+   "run": "r1a"
+  },
+  "B3_obs_R_c50_v4pg": {
+   "clusters": 134562,
+   "singletons": 103449,
+   "max_size": 110,
+   "clusters_ge21": 282,
+   "clusters_ge51": 24,
+   "clusters_ge101": 1,
+   "clusters_1_identity": 114196,
+   "clusters_le2_identities": 124220,
+   "new_clusters_joining_base_clusters": 8999,
+   "base_clusters_absorbed": 12963,
+   "base_clusters_split": 4654,
+   "fusion_sample": {
+    "pos_pairs": 215,
+    "pos_coclustered": 26,
+    "neg_coclustered": 10,
+    "new_pos": 26,
+    "new_neg": 10,
+    "new_unsure": 1,
+    "new_pos_detail": 26,
+    "new_neg_detail": 9,
+    "lost_pos": 1,
+    "lost_neg": 0,
+    "split_clusters_S": 51,
+    "split_clusters_fixed_any": 13,
+    "split_clusters_fully_fixed": 0
+   },
+   "ceelike": {
+    "1935096": 77917,
+    "2030744": 91441,
+    "2036460": 91441,
+    "2092953": 91441,
+    "2074881": 95494,
+    "2099543": 99628
+   },
+   "ceelike_groups": [
+    3,
+    1,
+    1,
+    1
+   ],
+   "named": {
+    "633471": {
+     "copies": [
+      1635037
+     ],
+     "copies_joined": 1,
+     "cluster_size": 3,
+     "identities": 3
+    },
+    "691576": {
+     "copies": [
+      1870784,
+      1885328
+     ],
+     "copies_joined": 0,
+     "cluster_size": 1,
+     "identities": 1
+    }
+   },
+   "chains": {
+    "new_clusters_ge10": 1156,
+    "suspicious": 17,
+    "suspicious_reject_ge_0.25": 7,
+    "suspicious_title_lt_0.5": 10,
+    "worst": [
+     {
+      "cluster": 2464,
+      "size": 40,
+      "identities": 30,
+      "base_clusters": 6,
+      "accept": 669,
+      "reject": 1,
+      "gray": 81,
+      "veto": 0,
+      "reject_share": 0.001,
+      "top_token": "trípode",
+      "top_token_share": 0.3,
+      "titles": [
+       "aro de luz rgb 26cm",
+       "aro de luz rgb colores",
+       "aro de luz 30cm rgb + tripode 2 metros",
+       "aro colores luz lampara led 26cm rgb",
+       "aro de luz rgb 33 cm",
+       "aro luz rgb 33 cm + trípode"
+      ]
+     },
+     {
+      "cluster": 1195,
+      "size": 26,
+      "identities": 21,
+      "base_clusters": 7,
+      "accept": 252,
+      "reject": 0,
+      "gray": 64,
+      "veto": 0,
+      "reject_share": 0.0,
+      "top_token": "tripode",
+      "top_token_share": 0.385,
+      "titles": [
+       "aro de luz 26 cm con trípode",
+       "aro de luz 30 cm con trípode",
+       "aro de luz 26 cm + trípode 2,10 metros",
+       "aro de luz 30cm",
+       "aro de luz de 26 cm iten 118",
+       "aro de luz led 30cm tripode"
+      ]
+     },
+     {
+      "cluster": 17725,
+      "size": 23,
+      "identities": 2,
+      "base_clusters": 16,
+      "accept": 3,
+      "reject": 17,
+      "gray": 2,
+      "veto": 0,
+      "reject_share": 0.773,
+      "top_token": "promo",
+      "top_token_share": 1.0,
+      "titles": [
+       "promo 13 caballero x3",
+       "promo 63 caballero x3",
+       "promo 67 caballero x4",
+       "promo 71 caballero x4",
+       "promo 75 caballero x3",
+       "promo 76 caballero x3"
+      ]
+     },
+     {
+      "cluster": 20326,
+      "size": 21,
+      "identities": 2,
+      "base_clusters": 7,
+      "accept": 3,
+      "reject": 28,
+      "gray": 7,
+      "veto": 0,
+      "reject_share": 0.737,
+      "top_token": "promo",
+      "top_token_share": 1.0,
+      "titles": [
+       "promo 25 dama x3",
+       "promo 37 dama x4",
+       "promo 38 dama x4",
+       "promo 39 dama x4",
+       "promo 40 dama x4",
+       "promo 32 dama x4"
+      ]
+     },
+     {
+      "cluster": 45292,
+      "size": 19,
+      "identities": 2,
+      "base_clusters": 5,
+      "accept": 23,
+      "reject": 12,
+      "gray": 0,
+      "veto": 0,
+      "reject_share": 0.343,
+      "top_token": "madera",
+      "top_token_share": 1.0,
+      "titles": [
+       "rompecabezas en madera ingles juego dida",
+       "rompecabezas en madera ingles juego dida",
+       "rompecabezas en madera ingles juego dida",
+       "rompecabezas en madera ingles juego dida",
+       "rompecabezas en madera ingles juego dida",
+       "rompecabezas en madera ingles juego dida"
+      ]
+     },
+     {
+      "cluster": 17714,
+      "size": 18,
+      "identities": 2,
+      "base_clusters": 7,
+      "accept": 8,
+      "reject": 7,
+      "gray": 2,
+      "veto": 0,
+      "reject_share": 0.412,
+      "top_token": "promo",
+      "top_token_share": 1.0,
+      "titles": [
+       "promo 33 caballero x3",
+       "promo 31 caballero x3",
+       "promo 25 caballero x3",
+       "promo 37 caballero x3",
+       "promo 41 caballero x3",
+       "promo 46 caballero x4"
+      ]
+     },
+     {
+      "cluster": 3735,
+      "size": 17,
+      "identities": 14,
+      "base_clusters": 3,
+      "accept": 128,
+      "reject": 0,
+      "gray": 8,
+      "veto": 0,
+      "reject_share": 0.0,
+      "top_token": "lámparas",
+      "top_token_share": 0.471,
+      "titles": [
+       "lamparas luz led x3 portatil inalambrica",
+       "lámparas luz led x3 portátil inalámbrica",
+       "lámpara inalámbricas de luces led x3 und",
+       "luces led x3",
+       "lámparas luz led x3 portátil inalámbrica",
+       "lámparas luz led x3 portátil inalámbrica"
+      ]
+     },
+     {
+      "cluster": 68,
+      "size": 15,
+      "identities": 10,
+      "base_clusters": 5,
+      "accept": 72,
+      "reject": 0,
+      "gray": 28,
+      "veto": 0,
+      "reject_share": 0.0,
+      "top_token": "tripode",
+      "top_token_share": 0.267,
+      "titles": [
+       "aro de luz",
+       "https solucionesinformaticascali com p",
+       "aro para estudio ilumina tu creatividad",
+       "aro de luz led flash 36 cm fotografía s",
+       "aro de luz sin tripode",
+       "aro luz mj33"
+      ]
+     }
+    ]
+   },
+   "winners_cv28": {
+    "is_deliverable": {
+     "total": 26890,
+     "mapped": 26890,
+     "reach_ge3_identities": 0,
+     "share_cluster_with_another": 42,
+     "top100_reach_ge3": 0
+    },
+    "is_candidate": {
+     "total": 65430,
+     "mapped": 65430,
+     "reach_ge3_identities": 0,
+     "share_cluster_with_another": 107,
+     "top100_reach_ge3": 0
+    }
+   },
+   "config": {
+    "cluster": {
+     "linkage": {
+      "denominator": "observed",
+      "observed_bands": [
+       "REJECT"
+      ],
+      "min_coverage": 0.5
+     }
+    },
+    "bands": "bands-v4pg"
+   },
+   "diag": {
+    "n_merges": 66831,
+    "n_veto_blocked": 35,
+    "tightened": [],
+    "n_attached_accepted": 0,
+    "must_link": null,
+    "linkage": {
+     "denominator": "observed",
+     "observed_bands": [
+      "REJECT"
+     ],
+     "min_coverage": 0.5
+    },
+    "seconds": 39.6
+   },
+   "cv_labels": {
+    "tp": 129,
+    "fp": 27,
+    "fn": 278,
+    "new_tp": 46,
+    "new_fp": 17,
+    "base_tp": 87,
+    "base_fp": 10,
+    "precision": 0.8269,
+    "recall": 0.317,
+    "base_precision": 0.8969,
+    "base_recall": 0.2138
+   },
+   "seconds_total": 194.2,
+   "run": "r1a"
+  },
+  "B0_single_veto": {
+   "clusters": 115573,
+   "singletons": 95322,
+   "max_size": 200,
+   "clusters_ge21": 971,
+   "clusters_ge51": 396,
+   "clusters_ge101": 135,
+   "clusters_1_identity": 104791,
+   "clusters_le2_identities": 110528,
+   "new_clusters_joining_base_clusters": 5364,
+   "base_clusters_absorbed": 30128,
+   "base_clusters_split": 3022,
+   "fusion_sample": {
+    "pos_pairs": 215,
+    "pos_coclustered": 72,
+    "neg_coclustered": 62,
+    "new_pos": 72,
+    "new_neg": 62,
+    "new_unsure": 2,
+    "new_pos_detail": 72,
+    "new_neg_detail": 28,
+    "lost_pos": 1,
+    "lost_neg": 0,
+    "split_clusters_S": 51,
+    "split_clusters_fixed_any": 20,
+    "split_clusters_fully_fixed": 4
+   },
+   "ceelike": {
+    "1935096": 65238,
+    "2030744": 77330,
+    "2036460": 77330,
+    "2092953": 77330,
+    "2074881": 80904,
+    "2099543": 84545
+   },
+   "ceelike_groups": [
+    3,
+    1,
+    1,
+    1
+   ],
+   "named": {
+    "633471": {
+     "copies": [
+      1635037
+     ],
+     "copies_joined": 1,
+     "cluster_size": 3,
+     "identities": 3
+    },
+    "691576": {
+     "copies": [
+      1870784,
+      1885328
+     ],
+     "copies_joined": 1,
+     "cluster_size": 3,
+     "identities": 2
+    }
+   },
+   "chains": {
+    "new_clusters_ge10": 1855,
+    "suspicious": 610,
+    "suspicious_reject_ge_0.25": 555,
+    "suspicious_title_lt_0.5": 84,
+    "worst": [
+     {
+      "cluster": 1113,
+      "size": 199,
+      "identities": 119,
+      "base_clusters": 72,
+      "accept": 1732,
+      "reject": 992,
+      "gray": 2721,
+      "veto": 0,
+      "reject_share": 0.182,
+      "top_token": "tobillera",
+      "top_token_share": 0.397,
+      "titles": [
+       "medias de compresión anti",
+       "tobillera doble comprension elastica",
+       "tobillera doble compresión x 1",
+       "tobillera elástica abrazaderas x1 t-u",
+       "tobilleras de compresion y bandas 2",
+       "tobillera doble compresion elástica sopo"
+      ]
+     },
+     {
+      "cluster": 5905,
+      "size": 199,
+      "identities": 105,
+      "base_clusters": 79,
+      "accept": 1630,
+      "reject": 1422,
+      "gray": 2227,
+      "veto": 0,
+      "reject_share": 0.269,
+      "top_token": "organizador",
+      "top_token_share": 0.633,
+      "titles": [
+       "organizador de cosmeticos",
+       "perchero organizador zapatero estante",
+       "organizador maquillaje giratorio acrilic",
+       "organizador de maquillaje cosméticos",
+       "organizador maquillaje acrílico giratori",
+       "organizador de maquillaje cajón"
+      ]
+     },
+     {
+      "cluster": 1402,
+      "size": 189,
+      "identities": 105,
+      "base_clusters": 61,
+      "accept": 1201,
+      "reject": 1553,
+      "gray": 3196,
+      "veto": 0,
+      "reject_share": 0.261,
+      "top_token": "bluetooth",
+      "top_token_share": 0.481,
+      "titles": [
+       "audífonos inalambricos x8 mega equipados",
+       "audífonos inalambricos in-ear m19",
+       "audifonos bluetooth f9 5c",
+       "audifonos bluetooth f9 power bank inalam",
+       "audifonos gamer inalambricos g11",
+       "audifonos f9 bluetooth inalambricos tact"
+      ]
+     },
+     {
+      "cluster": 62,
+      "size": 187,
+      "identities": 113,
+      "base_clusters": 81,
+      "accept": 1142,
+      "reject": 1250,
+      "gray": 1253,
+      "veto": 0,
+      "reject_share": 0.343,
+      "top_token": "escurridor",
+      "top_token_share": 0.465,
+      "titles": [
+       "escurridor de platos",
+       "escurridor secador de platos enrrollable",
+       "escurridor de platos plegable",
+       "escurridor plegable de platos secaplatos",
+       "escurridor de platos enrollable multiuso",
+       "escurridor de platos con portavasos"
+      ]
+     },
+     {
+      "cluster": 223,
+      "size": 182,
+      "identities": 114,
+      "base_clusters": 85,
+      "accept": 783,
+      "reject": 1316,
+      "gray": 2257,
+      "veto": 0,
+      "reject_share": 0.302,
+      "top_token": "facial",
+      "top_token_share": 0.698,
+      "titles": [
+       "masajeador facial jade rodillo facial",
+       "flawless contorn masajeador antiedad",
+       "masajeador facial ice roller rodillo",
+       "ice roller facial rodillo hielo",
+       "depilador removedor vello facial",
+       "rodillo de hielo facial y corporal"
+      ]
+     },
+     {
+      "cluster": 885,
+      "size": 179,
+      "identities": 117,
+      "base_clusters": 92,
+      "accept": 382,
+      "reject": 836,
+      "gray": 1296,
+      "veto": 0,
+      "reject_share": 0.333,
+      "top_token": "depiladora",
+      "top_token_share": 0.302,
+      "titles": [
+       "patillera peluquera w960 dorada",
+       "maquina barbera trimmer",
+       "depiladora dama 4 en 1 recargable",
+       "patillera recortadora barbera buda",
+       "barbera patillera trimmer buda t99",
+       "maquina patillera remarcable vgr 228"
+      ]
+     },
+     {
+      "cluster": 1213,
+      "size": 177,
+      "identities": 113,
+      "base_clusters": 107,
+      "accept": 253,
+      "reject": 573,
+      "gray": 545,
+      "veto": 0,
+      "reject_share": 0.418,
+      "top_token": "tenis",
+      "top_token_share": 0.356,
+      "titles": [
+       "zapatos rf de caballero",
+       "tenis de mujer california negro",
+       "alexander mq clasico",
+       "deportivo dama",
+       "deportivo caucho s",
+       "tenis skechers clasicos"
+      ]
+     },
+     {
+      "cluster": 1622,
+      "size": 174,
+      "identities": 105,
+      "base_clusters": 71,
+      "accept": 1187,
+      "reject": 560,
+      "gray": 2625,
+      "veto": 0,
+      "reject_share": 0.128,
+      "top_token": "batidor",
+      "top_token_share": 0.46,
+      "titles": [
+       "batidor electrico portatil mezclador",
+       "batidor eléctrico portatil mezclador eco",
+       "batidora portátil mezclador batidor",
+       "batidor 2 en 1",
+       "eliminador sónico de sarro y cálculos",
+       "batidor recargable usb 2 en 1 mezclador"
+      ]
+     }
+    ]
+   },
+   "winners_cv28": {
+    "is_deliverable": {
+     "total": 26890,
+     "mapped": 26890,
+     "reach_ge3_identities": 15,
+     "share_cluster_with_another": 346,
+     "top100_reach_ge3": 0
+    },
+    "is_candidate": {
+     "total": 65430,
+     "mapped": 65430,
+     "reach_ge3_identities": 48,
+     "share_cluster_with_another": 532,
+     "top100_reach_ge3": 0
+    }
+   },
+   "config": {
+    "cluster": {
+     "linkage": {
+      "denominator": "observed",
+      "observed_bands": []
+     }
+    },
+    "bands": "bands-v5"
+   },
+   "diag": {
+    "n_merges": 84263,
+    "n_veto_blocked": 1096,
+    "tightened": [
+     [
+      212,
+      0.87
+     ],
+     [
+      377,
+      0.89
+     ],
+     [
+      228,
+      0.86
+     ],
+     [
+      245,
+      0.86
+     ],
+     [
+      278,
+      0.89
+     ],
+     [
+      227,
+      0.87
+     ],
+     [
+      217,
+      0.87
+     ],
+     [
+      228,
+      0.89
+     ],
+     [
+      290,
+      0.87
+     ],
+     [
+      230,
+      0.88
+     ],
+     [
+      250,
+      0.87
+     ],
+     [
+      247,
+      0.86
+     ],
+     [
+      258,
+      0.88
+     ],
+     [
+      298,
+      0.87
+     ],
+     [
+      218,
+      0.86
+     ]
+    ],
+    "n_attached_accepted": 1999,
+    "must_link": null,
+    "linkage": {
+     "denominator": "observed",
+     "observed_bands": [],
+     "min_coverage": null
+    },
+    "seconds": 20.6
+   },
+   "cv_labels": {
+    "tp": 226,
+    "fp": 99,
+    "fn": 181,
+    "new_tp": 139,
+    "new_fp": 90,
+    "base_tp": 87,
+    "base_fp": 10,
+    "precision": 0.6954,
+    "recall": 0.5553,
+    "base_precision": 0.8969,
+    "base_recall": 0.2138
+   },
+   "seconds_total": 149.0,
+   "run": "r1b"
+  },
+  "C1_attach_src5": {
+   "clusters": 131033,
+   "singletons": 101658,
+   "max_size": 92,
+   "clusters_ge21": 453,
+   "clusters_ge51": 40,
+   "clusters_ge101": 0,
+   "clusters_1_identity": 112137,
+   "clusters_le2_identities": 123103,
+   "new_clusters_joining_base_clusters": 5313,
+   "base_clusters_absorbed": 11432,
+   "base_clusters_split": 0,
+   "fusion_sample": {
+    "pos_pairs": 215,
+    "pos_coclustered": 35,
+    "neg_coclustered": 6,
+    "new_pos": 34,
+    "new_neg": 6,
+    "new_unsure": 0,
+    "new_pos_detail": 34,
+    "new_neg_detail": 6,
+    "lost_pos": 0,
+    "lost_neg": 0,
+    "split_clusters_S": 51,
+    "split_clusters_fixed_any": 12,
+    "split_clusters_fully_fixed": 1
+   },
+   "ceelike": {
+    "1935096": 75495,
+    "2030744": 88841,
+    "2036460": 88841,
+    "2092953": 88841,
+    "2074881": 92811,
+    "2099543": 96881
+   },
+   "ceelike_groups": [
+    3,
+    1,
+    1,
+    1
+   ],
+   "named": {
+    "633471": {
+     "copies": [
+      1635037
+     ],
+     "copies_joined": 1,
+     "cluster_size": 3,
+     "identities": 3
+    },
+    "691576": {
+     "copies": [
+      1870784,
+      1885328
+     ],
+     "copies_joined": 1,
+     "cluster_size": 3,
+     "identities": 2
+    }
+   },
+   "chains": {
+    "new_clusters_ge10": 1695,
+    "suspicious": 42,
+    "suspicious_reject_ge_0.25": 8,
+    "suspicious_title_lt_0.5": 35,
+    "worst": [
+     {
+      "cluster": 67,
+      "size": 71,
+      "identities": 46,
+      "base_clusters": 14,
+      "accept": 1265,
+      "reject": 135,
+      "gray": 773,
+      "veto": 0,
+      "reject_share": 0.062,
+      "top_token": "trípode",
+      "top_token_share": 0.268,
+      "titles": [
+       "aro de luz",
+       "aro de luz rgb 26cm",
+       "https solucionesinformaticascali com p",
+       "aro de luz rgb colores",
+       "aro de luz 30cm rgb + tripode 2 metros",
+       "aro de luz rgb led flash 26 cm"
+      ]
+     },
+     {
+      "cluster": 44515,
+      "size": 48,
+      "identities": 28,
+      "base_clusters": 13,
+      "accept": 382,
+      "reject": 66,
+      "gray": 624,
+      "veto": 0,
+      "reject_share": 0.062,
+      "top_token": "vaginal",
+      "top_token_share": 0.292,
+      "titles": [
+       "probioticos vaginales uro 60 capsulas",
+       "uro probiotico vaginal",
+       "uro probiotico vaginal",
+       "probioticos vaginales uro 60 cap x 2 und",
+       "uro probiotico combo x 2 und",
+       "uro probioticos combo 2 unidades"
+      ]
+     },
+     {
+      "cluster": 148,
+      "size": 43,
+      "identities": 30,
+      "base_clusters": 13,
+      "accept": 291,
+      "reject": 9,
+      "gray": 282,
+      "veto": 0,
+      "reject_share": 0.015,
+      "top_token": "wifi",
+      "top_token_share": 0.442,
+      "titles": [
+       "camara espia",
+       "camara mini bombilla inteligente wifi",
+       "mini cámara wifi espia redonda hd 1080p",
+       "mini cámara espía hd wifi 1080 monitoreo",
+       "mini camara wifi espia 1080p",
+       "camara seguridad wifi mini espia redonda"
+      ]
+     },
+     {
+      "cluster": 11793,
+      "size": 37,
+      "identities": 27,
+      "base_clusters": 14,
+      "accept": 183,
+      "reject": 29,
+      "gray": 392,
+      "veto": 0,
+      "reject_share": 0.048,
+      "top_token": "drone",
+      "top_token_share": 0.486,
+      "titles": [
+       "drone cámara dual 4k wifi 2.4ghz",
+       "flydron dron con camara",
+       "drone 889",
+       "con cámara",
+       "dron e88 1 bateria",
+       "dron"
+      ]
+     },
+     {
+      "cluster": 3083,
+      "size": 28,
+      "identities": 22,
+      "base_clusters": 9,
+      "accept": 102,
+      "reject": 18,
+      "gray": 189,
+      "veto": 0,
+      "reject_share": 0.058,
+      "top_token": "piezas",
+      "top_token_share": 0.464,
+      "titles": [
+       "organizador viajero",
+       "organizador de viaje",
+       "juego de 6 bolsas impermeables de viaje",
+       "organizadores de equipaje set de bolsas",
+       "organizador para viajes",
+       "set bolsas viajeras x 7 piezas organizad"
+      ]
+     },
+     {
+      "cluster": 1186,
+      "size": 25,
+      "identities": 17,
+      "base_clusters": 7,
+      "accept": 137,
+      "reject": 25,
+      "gray": 105,
+      "veto": 0,
+      "reject_share": 0.094,
+      "top_token": "tripode",
+      "top_token_share": 0.32,
+      "titles": [
+       "aro de luz 26 cm con trípode",
+       "aro de luz 30cm",
+       "aro de luz led grande 30 cm con soporte",
+       "aro de luz led 26cm tripode dropi cup",
+       "aro de luz led 30cm tripode",
+       "aro de luz 32cm 320a"
+      ]
+     },
+     {
+      "cluster": 83593,
+      "size": 24,
+      "identities": 2,
+      "base_clusters": 3,
+      "accept": 12,
+      "reject": 66,
+      "gray": 2,
+      "veto": 0,
+      "reject_share": 0.825,
+      "top_token": "capilar",
+      "top_token_share": 0.875,
+      "titles": [
+       "prokpil tratamiento capilar x 150ml mok",
+       "prokpil tratamiento capilar x 150ml cen",
+       "prokpil tratamiento capilar x 150ml cob",
+       "prokpil tratamiento capilar x 150ml neg",
+       "prokpil tratamiento capilar x 150ml pla",
+       "prokpil tratamiento capilar x 150ml mal"
+      ]
+     },
+     {
+      "cluster": 7423,
+      "size": 23,
+      "identities": 18,
+      "base_clusters": 7,
+      "accept": 88,
+      "reject": 1,
+      "gray": 128,
+      "veto": 0,
+      "reject_share": 0.005,
+      "top_token": "mano",
+      "top_token_share": 0.478,
+      "titles": [
+       "kit set de grip para mano x 5 unidades",
+       "set hand grip ejercitador mano antebrazo",
+       "set de grip para mano",
+       "hand grip ejercitador de manos",
+       "kit hand grip dedos mano muñeca brazo",
+       "ejercitadores mano muñeca antebrazo grad"
+      ]
+     }
+    ]
+   },
+   "winners_cv28": {
+    "is_deliverable": {
+     "total": 26890,
+     "mapped": 26890,
+     "reach_ge3_identities": 1,
+     "share_cluster_with_another": 292,
+     "top100_reach_ge3": 0
+    },
+    "is_candidate": {
+     "total": 65430,
+     "mapped": 65430,
+     "reach_ge3_identities": 3,
+     "share_cluster_with_another": 438,
+     "top100_reach_ge3": 0
+    }
+   },
+   "config": {
+    "cluster": {},
+    "bands": {
+     "version": "bands-v5",
+     "attach_accepted": {
+      "max_source_size": 5,
+      "min_member_share": 0.5,
+      "reasons": [
+       "VISUAL_HIGH",
+       "PHASH",
+       "TITLE_EXACT",
+       "SCORER_ACCEPT",
+       "JUDGE_SAME",
+       "HUMAN_SAME"
+      ]
+     }
+    }
+   },
+   "diag": {
+    "n_merges": 58874,
+    "n_veto_blocked": 3,
+    "tightened": [],
+    "n_attached_accepted": 11432,
+    "must_link": null,
+    "linkage": {
+     "denominator": "all"
+    },
+    "seconds": 10.6
+   },
+   "cv_labels": {
+    "tp": 137,
+    "fp": 26,
+    "fn": 270,
+    "new_tp": 50,
+    "new_fp": 16,
+    "base_tp": 87,
+    "base_fp": 10,
+    "precision": 0.8405,
+    "recall": 0.3366,
+    "base_precision": 0.8969,
+    "base_recall": 0.2138
+   },
+   "seconds_total": 54.6,
+   "run": "r1b"
+  },
+  "C2_attach_src200": {
+   "clusters": 131375,
+   "singletons": 101912,
+   "max_size": 153,
+   "clusters_ge21": 466,
+   "clusters_ge51": 97,
+   "clusters_ge101": 22,
+   "clusters_1_identity": 112427,
+   "clusters_le2_identities": 123729,
+   "new_clusters_joining_base_clusters": 5061,
+   "base_clusters_absorbed": 11090,
+   "base_clusters_split": 0,
+   "fusion_sample": {
+    "pos_pairs": 215,
+    "pos_coclustered": 43,
+    "neg_coclustered": 7,
+    "new_pos": 42,
+    "new_neg": 7,
+    "new_unsure": 0,
+    "new_pos_detail": 42,
+    "new_neg_detail": 7,
+    "lost_pos": 0,
+    "lost_neg": 0,
+    "split_clusters_S": 51,
+    "split_clusters_fixed_any": 12,
+    "split_clusters_fully_fixed": 1
+   },
+   "ceelike": {
+    "1935096": 75665,
+    "2030744": 89059,
+    "2036460": 89059,
+    "2092953": 89059,
+    "2074881": 93051,
+    "2099543": 97139
+   },
+   "ceelike_groups": [
+    3,
+    1,
+    1,
+    1
+   ],
+   "named": {
+    "633471": {
+     "copies": [
+      1635037
+     ],
+     "copies_joined": 1,
+     "cluster_size": 3,
+     "identities": 3
+    },
+    "691576": {
+     "copies": [
+      1870784,
+      1885328
+     ],
+     "copies_joined": 1,
+     "cluster_size": 3,
+     "identities": 2
+    }
+   },
+   "chains": {
+    "new_clusters_ge10": 1454,
+    "suspicious": 43,
+    "suspicious_reject_ge_0.25": 8,
+    "suspicious_title_lt_0.5": 36,
+    "worst": [
+     {
+      "cluster": 67,
+      "size": 77,
+      "identities": 47,
+      "base_clusters": 15,
+      "accept": 1406,
+      "reject": 152,
+      "gray": 1035,
+      "veto": 0,
+      "reject_share": 0.059,
+      "top_token": "trípode",
+      "top_token_share": 0.247,
+      "titles": [
+       "aro de luz",
+       "aro de luz rgb 26cm",
+       "https solucionesinformaticascali com p",
+       "aro de luz rgb colores",
+       "aro de luz 30cm rgb + tripode 2 metros",
+       "aro de luz rgb led flash 26 cm"
+      ]
+     },
+     {
+      "cluster": 3088,
+      "size": 62,
+      "identities": 52,
+      "base_clusters": 13,
+      "accept": 853,
+      "reject": 71,
+      "gray": 748,
+      "veto": 0,
+      "reject_share": 0.042,
+      "top_token": "audífonos",
+      "top_token_share": 0.419,
+      "titles": [
+       "audífonos inalámbricos recargables f9",
+       "audifonos bluetooth f9 5c",
+       "auriculres inalambrico f9",
+       "audifonos bluetooth f9 power bank inalam",
+       "audifono inalambricos f9",
+       "audífonos f-9"
+      ]
+     },
+     {
+      "cluster": 11685,
+      "size": 50,
+      "identities": 39,
+      "base_clusters": 10,
+      "accept": 450,
+      "reject": 8,
+      "gray": 656,
+      "veto": 0,
+      "reject_share": 0.007,
+      "top_token": "audifonos",
+      "top_token_share": 0.46,
+      "titles": [
+       "audifonos m10 bluetooth",
+       "audifonos inalambricos m10 super equipad",
+       "audifonos m10",
+       "audifonos m10 bt 5.1",
+       "audifonos m10 auriculares m10 bluetooth",
+       "audifonos bluetooth m10"
+      ]
+     },
+     {
+      "cluster": 44540,
+      "size": 48,
+      "identities": 28,
+      "base_clusters": 13,
+      "accept": 382,
+      "reject": 66,
+      "gray": 624,
+      "veto": 0,
+      "reject_share": 0.062,
+      "top_token": "vaginal",
+      "top_token_share": 0.292,
+      "titles": [
+       "probioticos vaginales uro 60 capsulas",
+       "uro probiotico vaginal",
+       "uro probiotico vaginal",
+       "probioticos vaginales uro 60 cap x 2 und",
+       "uro probiotico combo x 2 und",
+       "uro probioticos combo 2 unidades"
+      ]
+     },
+     {
+      "cluster": 23110,
+      "size": 31,
+      "identities": 18,
+      "base_clusters": 7,
+      "accept": 236,
+      "reject": 7,
+      "gray": 164,
+      "veto": 0,
+      "reject_share": 0.017,
+      "top_token": "piezas",
+      "top_token_share": 0.484,
+      "titles": [
+       "kit reposteria boquillas accesorios 66ps",
+       "kit reposteria para decorar pastel 66pcs",
+       "kit reposteria para decorar pastel 66pcs",
+       "kit repostería pastelería decoración 66p",
+       "kit de pasteleria y decoracion 66 piezas",
+       "kit de pasteleria y decoracion 66 piezas"
+      ]
+     },
+     {
+      "cluster": 3051,
+      "size": 28,
+      "identities": 22,
+      "base_clusters": 9,
+      "accept": 102,
+      "reject": 18,
+      "gray": 189,
+      "veto": 0,
+      "reject_share": 0.058,
+      "top_token": "piezas",
+      "top_token_share": 0.464,
+      "titles": [
+       "organizador viajero",
+       "organizador de viaje",
+       "juego de 6 bolsas impermeables de viaje",
+       "organizadores de equipaje set de bolsas",
+       "organizador para viajes",
+       "set bolsas viajeras x 7 piezas organizad"
+      ]
+     },
+     {
+      "cluster": 1178,
+      "size": 25,
+      "identities": 17,
+      "base_clusters": 7,
+      "accept": 137,
+      "reject": 25,
+      "gray": 105,
+      "veto": 0,
+      "reject_share": 0.094,
+      "top_token": "tripode",
+      "top_token_share": 0.32,
+      "titles": [
+       "aro de luz 26 cm con trípode",
+       "aro de luz 30cm",
+       "aro de luz led grande 30 cm con soporte",
+       "aro de luz led 26cm tripode dropi cup",
+       "aro de luz led 30cm tripode",
+       "aro de luz 32cm 320a"
+      ]
+     },
+     {
+      "cluster": 2369,
+      "size": 25,
+      "identities": 21,
+      "base_clusters": 7,
+      "accept": 87,
+      "reject": 14,
+      "gray": 199,
+      "veto": 0,
+      "reject_share": 0.047,
+      "top_token": "bluetooth",
+      "top_token_share": 0.4,
+      "titles": [
+       "audifonos",
+       "audifonos inalambricos i12",
+       "audífonos inalambricos i12 bluetooth",
+       "audifonos manos libres de bluetooth i12",
+       "audífonos inalambricos i12 bluetooth",
+       "audifonos inalámbricos i12"
+      ]
+     }
+    ]
+   },
+   "winners_cv28": {
+    "is_deliverable": {
+     "total": 26890,
+     "mapped": 26890,
+     "reach_ge3_identities": 1,
+     "share_cluster_with_another": 292,
+     "top100_reach_ge3": 0
+    },
+    "is_candidate": {
+     "total": 65430,
+     "mapped": 65430,
+     "reach_ge3_identities": 3,
+     "share_cluster_with_another": 438,
+     "top100_reach_ge3": 0
+    }
+   },
+   "config": {
+    "cluster": {},
+    "bands": {
+     "version": "bands-v5",
+     "attach_accepted": {
+      "max_source_size": 200,
+      "min_member_share": 0.5,
+      "reasons": [
+       "VISUAL_HIGH",
+       "PHASH",
+       "TITLE_EXACT",
+       "SCORER_ACCEPT",
+       "JUDGE_SAME",
+       "HUMAN_SAME"
+      ]
+     }
+    }
+   },
+   "diag": {
+    "n_merges": 58874,
+    "n_veto_blocked": 3,
+    "tightened": [],
+    "n_attached_accepted": 11090,
+    "must_link": null,
+    "linkage": {
+     "denominator": "all"
+    },
+    "seconds": 9.9
+   },
+   "cv_labels": {
+    "tp": 168,
+    "fp": 31,
+    "fn": 239,
+    "new_tp": 81,
+    "new_fp": 21,
+    "base_tp": 87,
+    "base_fp": 10,
+    "precision": 0.8442,
+    "recall": 0.4128,
+    "base_precision": 0.8969,
+    "base_recall": 0.2138
+   },
+   "seconds_total": 52.7,
+   "run": "r1b"
+  },
+  "A1+C1": {
+   "clusters": 130907,
+   "singletons": 101645,
+   "max_size": 146,
+   "clusters_ge21": 456,
+   "clusters_ge51": 53,
+   "clusters_ge101": 4,
+   "clusters_1_identity": 112094,
+   "clusters_le2_identities": 123043,
+   "new_clusters_joining_base_clusters": 5287,
+   "base_clusters_absorbed": 11563,
+   "base_clusters_split": 5,
+   "fusion_sample": {
+    "pos_pairs": 215,
+    "pos_coclustered": 34,
+    "neg_coclustered": 6,
+    "new_pos": 34,
+    "new_neg": 6,
+    "new_unsure": 0,
+    "new_pos_detail": 34,
+    "new_neg_detail": 6,
+    "lost_pos": 1,
+    "lost_neg": 0,
+    "split_clusters_S": 51,
+    "split_clusters_fixed_any": 12,
+    "split_clusters_fully_fixed": 1
+   },
+   "ceelike": {
+    "1935096": 75403,
+    "2030744": 88737,
+    "2036460": 88737,
+    "2092953": 88737,
+    "2074881": 92708,
+    "2099543": 96775
+   },
+   "ceelike_groups": [
+    3,
+    1,
+    1,
+    1
+   ],
+   "named": {
+    "633471": {
+     "copies": [
+      1635037
+     ],
+     "copies_joined": 1,
+     "cluster_size": 3,
+     "identities": 3
+    },
+    "691576": {
+     "copies": [
+      1870784,
+      1885328
+     ],
+     "copies_joined": 1,
+     "cluster_size": 3,
+     "identities": 2
+    }
+   },
+   "chains": {
+    "new_clusters_ge10": 1686,
+    "suspicious": 46,
+    "suspicious_reject_ge_0.25": 12,
+    "suspicious_title_lt_0.5": 35,
+    "worst": [
+     {
+      "cluster": 67,
+      "size": 71,
+      "identities": 46,
+      "base_clusters": 14,
+      "accept": 1265,
+      "reject": 135,
+      "gray": 773,
+      "veto": 0,
+      "reject_share": 0.062,
+      "top_token": "trípode",
+      "top_token_share": 0.268,
+      "titles": [
+       "aro de luz",
+       "aro de luz rgb 26cm",
+       "https solucionesinformaticascali com p",
+       "aro de luz rgb colores",
+       "aro de luz 30cm rgb + tripode 2 metros",
+       "aro de luz rgb led flash 26 cm"
+      ]
+     },
+     {
+      "cluster": 44443,
+      "size": 48,
+      "identities": 28,
+      "base_clusters": 13,
+      "accept": 382,
+      "reject": 66,
+      "gray": 624,
+      "veto": 0,
+      "reject_share": 0.062,
+      "top_token": "vaginal",
+      "top_token_share": 0.292,
+      "titles": [
+       "probioticos vaginales uro 60 capsulas",
+       "uro probiotico vaginal",
+       "uro probiotico vaginal",
+       "probioticos vaginales uro 60 cap x 2 und",
+       "uro probiotico combo x 2 und",
+       "uro probioticos combo 2 unidades"
+      ]
+     },
+     {
+      "cluster": 3961,
+      "size": 38,
+      "identities": 32,
+      "base_clusters": 12,
+      "accept": 202,
+      "reject": 149,
+      "gray": 230,
+      "veto": 0,
+      "reject_share": 0.256,
+      "top_token": "plancha",
+      "top_token_share": 0.974,
+      "titles": [
+       "plancha remington keratina-árgan",
+       "plancha remington argan oi",
+       "plancha keratina remlngton",
+       "plancha original keratina",
+       "plancha keratina",
+       "plancha keratina"
+      ]
+     },
+     {
+      "cluster": 11755,
+      "size": 37,
+      "identities": 27,
+      "base_clusters": 14,
+      "accept": 183,
+      "reject": 29,
+      "gray": 392,
+      "veto": 0,
+      "reject_share": 0.048,
+      "top_token": "drone",
+      "top_token_share": 0.486,
+      "titles": [
+       "drone cámara dual 4k wifi 2.4ghz",
+       "flydron dron con camara",
+       "drone 889",
+       "con cámara",
+       "dron e88 1 bateria",
+       "dron"
+      ]
+     },
+     {
+      "cluster": 3075,
+      "size": 28,
+      "identities": 22,
+      "base_clusters": 9,
+      "accept": 102,
+      "reject": 18,
+      "gray": 189,
+      "veto": 0,
+      "reject_share": 0.058,
+      "top_token": "piezas",
+      "top_token_share": 0.464,
+      "titles": [
+       "organizador viajero",
+       "organizador de viaje",
+       "juego de 6 bolsas impermeables de viaje",
+       "organizadores de equipaje set de bolsas",
+       "organizador para viajes",
+       "set bolsas viajeras x 7 piezas organizad"
+      ]
+     },
+     {
+      "cluster": 1184,
+      "size": 25,
+      "identities": 17,
+      "base_clusters": 7,
+      "accept": 137,
+      "reject": 25,
+      "gray": 105,
+      "veto": 0,
+      "reject_share": 0.094,
+      "top_token": "tripode",
+      "top_token_share": 0.32,
+      "titles": [
+       "aro de luz 26 cm con trípode",
+       "aro de luz 30cm",
+       "aro de luz led grande 30 cm con soporte",
+       "aro de luz led 26cm tripode dropi cup",
+       "aro de luz led 30cm tripode",
+       "aro de luz 32cm 320a"
+      ]
+     },
+     {
+      "cluster": 83491,
+      "size": 24,
+      "identities": 2,
+      "base_clusters": 3,
+      "accept": 12,
+      "reject": 66,
+      "gray": 2,
+      "veto": 0,
+      "reject_share": 0.825,
+      "top_token": "capilar",
+      "top_token_share": 0.875,
+      "titles": [
+       "prokpil tratamiento capilar x 150ml mok",
+       "prokpil tratamiento capilar x 150ml cen",
+       "prokpil tratamiento capilar x 150ml cob",
+       "prokpil tratamiento capilar x 150ml neg",
+       "prokpil tratamiento capilar x 150ml pla",
+       "prokpil tratamiento capilar x 150ml mal"
+      ]
+     },
+     {
+      "cluster": 7399,
+      "size": 23,
+      "identities": 18,
+      "base_clusters": 7,
+      "accept": 88,
+      "reject": 1,
+      "gray": 128,
+      "veto": 0,
+      "reject_share": 0.005,
+      "top_token": "mano",
+      "top_token_share": 0.478,
+      "titles": [
+       "kit set de grip para mano x 5 unidades",
+       "set hand grip ejercitador mano antebrazo",
+       "set de grip para mano",
+       "hand grip ejercitador de manos",
+       "kit hand grip dedos mano muñeca brazo",
+       "ejercitadores mano muñeca antebrazo grad"
+      ]
+     }
+    ]
+   },
+   "winners_cv28": {
+    "is_deliverable": {
+     "total": 26890,
+     "mapped": 26890,
+     "reach_ge3_identities": 3,
+     "share_cluster_with_another": 312,
+     "top100_reach_ge3": 0
+    },
+    "is_candidate": {
+     "total": 65430,
+     "mapped": 65430,
+     "reach_ge3_identities": 5,
+     "share_cluster_with_another": 462,
+     "top100_reach_ge3": 0
+    }
+   },
+   "config": {
+    "cluster": {
+     "must_link": {
+      "mode": "post",
+      "reasons": [
+       "HUMAN_SAME",
+       "HUMAN_VARIANT",
+       "JUDGE_SAME"
+      ]
+     }
+    },
+    "bands": {
+     "version": "bands-v5",
+     "attach_accepted": {
+      "max_source_size": 5,
+      "min_member_share": 0.5,
+      "reasons": [
+       "VISUAL_HIGH",
+       "PHASH",
+       "TITLE_EXACT",
+       "SCORER_ACCEPT",
+       "JUDGE_SAME",
+       "HUMAN_SAME"
+      ]
+     }
+    }
+   },
+   "diag": {
+    "n_merges": 58874,
+    "n_veto_blocked": 3,
+    "tightened": [],
+    "n_attached_accepted": 11326,
+    "must_link": {
+     "mode": "post",
+     "reasons": [
+      "HUMAN_SAME",
+      "HUMAN_VARIANT",
+      "JUDGE_SAME"
+     ],
+     "pairs": 588,
+     "merged": 246,
+     "already_together": 324,
+     "veto_blocked": 18,
+     "size_blocked": 0
+    },
+    "linkage": {
+     "denominator": "all"
+    },
+    "seconds": 9.5
+   },
+   "cv_labels": {
+    "tp": 158,
+    "fp": 29,
+    "fn": 249,
+    "new_tp": 71,
+    "new_fp": 19,
+    "base_tp": 87,
+    "base_fp": 10,
+    "precision": 0.8449,
+    "recall": 0.3882,
+    "base_precision": 0.8969,
+    "base_recall": 0.2138
+   },
+   "seconds_total": 53.3,
+   "run": "r1b"
+  },
+  "A3_ml_excl": {
+   "clusters": 132517,
+   "singletons": 101270,
+   "max_size": 120,
+   "clusters_ge21": 247,
+   "clusters_ge51": 19,
+   "clusters_ge101": 1,
+   "clusters_1_identity": 111744,
+   "clusters_le2_identities": 122637,
+   "new_clusters_joining_base_clusters": 5645,
+   "base_clusters_absorbed": 10057,
+   "base_clusters_split": 102,
+   "fusion_sample": {
+    "pos_pairs": 215,
+    "pos_coclustered": 23,
+    "neg_coclustered": 7,
+    "new_pos": 23,
+    "new_neg": 7,
+    "new_unsure": 0,
+    "new_pos_detail": 23,
+    "new_neg_detail": 6,
+    "lost_pos": 1,
+    "lost_neg": 0,
+    "split_clusters_S": 51,
+    "split_clusters_fixed_any": 11,
+    "split_clusters_fully_fixed": 1
+   },
+   "ceelike": {
+    "1935096": 76976,
+    "2030744": 90343,
+    "2036460": 90343,
+    "2092953": 90343,
+    "2074881": 94340,
+    "2099543": 98406
+   },
+   "ceelike_groups": [
+    3,
+    1,
+    1,
+    1
+   ],
+   "named": {
+    "633471": {
+     "copies": [
+      1635037
+     ],
+     "copies_joined": 1,
+     "cluster_size": 3,
+     "identities": 3
+    },
+    "691576": {
+     "copies": [
+      1870784,
+      1885328
+     ],
+     "copies_joined": 1,
+     "cluster_size": 3,
+     "identities": 2
+    }
+   },
+   "chains": {
+    "new_clusters_ge10": 1253,
+    "suspicious": 30,
+    "suspicious_reject_ge_0.25": 11,
+    "suspicious_title_lt_0.5": 19,
+    "worst": [
+     {
+      "cluster": 2466,
+      "size": 38,
+      "identities": 30,
+      "base_clusters": 6,
+      "accept": 516,
+      "reject": 3,
+      "gray": 162,
+      "veto": 0,
+      "reject_share": 0.004,
+      "top_token": "trípode",
+      "top_token_share": 0.316,
+      "titles": [
+       "aro de luz rgb 26cm",
+       "aro de luz 30cm rgb + tripode 2 metros",
+       "aro de luz rgb 33 cm",
+       "aro de luz rbg 26 + trípode",
+       "aro luz rgb 33 cm + trípode",
+       "aro de luz rgb 26 cm"
+      ]
+     },
+     {
+      "cluster": 4062,
+      "size": 29,
+      "identities": 25,
+      "base_clusters": 9,
+      "accept": 129,
+      "reject": 81,
+      "gray": 98,
+      "veto": 0,
+      "reject_share": 0.263,
+      "top_token": "plancha",
+      "top_token_share": 0.966,
+      "titles": [
+       "plancha remington argan oi",
+       "plancha keratina remlngton",
+       "plancha original keratina",
+       "plancha keratina",
+       "plancha keratina",
+       "plancha keratina"
+      ]
+     },
+     {
+      "cluster": 45683,
+      "size": 28,
+      "identities": 21,
+      "base_clusters": 7,
+      "accept": 176,
+      "reject": 14,
+      "gray": 176,
+      "veto": 0,
+      "reject_share": 0.038,
+      "top_token": "vaginal",
+      "top_token_share": 0.464,
+      "titles": [
+       "probioticos vaginales uro 60 capsulas",
+       "uro probiotico vaginal",
+       "uro probiotico vaginal",
+       "probioticos vaginales uro 60 cap x 2 und",
+       "uro probiotico combo x 2 und",
+       "uro probioticos combo 2 unidades"
+      ]
+     },
+     {
+      "cluster": 85088,
+      "size": 21,
+      "identities": 2,
+      "base_clusters": 2,
+      "accept": 6,
+      "reject": 66,
+      "gray": 0,
+      "veto": 0,
+      "reject_share": 0.917,
+      "top_token": "capilar",
+      "top_token_share": 1.0,
+      "titles": [
+       "prokpil tratamiento capilar x 150ml mok",
+       "prokpil tratamiento capilar x 150ml cen",
+       "prokpil tratamiento capilar x 150ml cob",
+       "prokpil tratamiento capilar x 150ml neg",
+       "prokpil tratamiento capilar x 150ml pla",
+       "prokpil tratamiento capilar x 150ml mal"
+      ]
+     },
+     {
+      "cluster": 4871,
+      "size": 20,
+      "identities": 16,
+      "base_clusters": 7,
+      "accept": 60,
+      "reject": 51,
+      "gray": 48,
+      "veto": 0,
+      "reject_share": 0.321,
+      "top_token": "ropa",
+      "top_token_share": 0.95,
+      "titles": [
+       "organizador de ropa talla m",
+       "organizador de ropa interior divisor caj",
+       "organizador de blusas medias y leggins",
+       "organizador de ropa interior divisor caj",
+       "organizador de ropa",
+       "organizador de medias ropa interior"
+      ]
+     },
+     {
+      "cluster": 987,
+      "size": 18,
+      "identities": 15,
+      "base_clusters": 3,
+      "accept": 109,
+      "reject": 3,
+      "gray": 40,
+      "veto": 0,
+      "reject_share": 0.02,
+      "top_token": "lámparas",
+      "top_token_share": 0.444,
+      "titles": [
+       "juego 3 luces led inalámbricas mando a d",
+       "lamparas luz led x3 portatil inalambrica",
+       "lámparas luz led x3 portátil inalámbrica",
+       "lámpara inalámbricas de luces led x3 und",
+       "lámparas luz led x3 portátil inalámbrica",
+       "lámparas luz led x3 portátil inalámbrica"
+      ]
+     },
+     {
+      "cluster": 109921,
+      "size": 18,
+      "identities": 1,
+      "base_clusters": 10,
+      "accept": 53,
+      "reject": 0,
+      "gray": 27,
+      "veto": 0,
+      "reject_share": 0.0,
+      "top_token": "energia",
+      "top_token_share": 0.444,
+      "titles": [
+       "energia rendimiento maca ginseng",
+       "enfoque rhodiola melena de leon",
+       "masculinidad energia vitalidad",
+       "suplemento rhodiola energia",
+       "masculinidad enfoque maca",
+       "hombre melena de leon maca"
+      ]
+     },
+     {
+      "cluster": 5216,
+      "size": 17,
+      "identities": 16,
+      "base_clusters": 7,
+      "accept": 35,
+      "reject": 33,
+      "gray": 61,
+      "veto": 0,
+      "reject_share": 0.256,
+      "top_token": "cristal",
+      "top_token_share": 0.647,
+      "titles": [
+       "borrador de cristal depilación",
+       "borrador de cristal depilación",
+       "piedra depiladora cristal",
+       "depiladora de vello",
+       "depilador corporal de cristal piedra",
+       "piedra depiladora generica epilator bd"
+      ]
+     }
+    ]
+   },
+   "winners_cv28": {
+    "is_deliverable": {
+     "total": 26890,
+     "mapped": 26890,
+     "reach_ge3_identities": 2,
+     "share_cluster_with_another": 313,
+     "top100_reach_ge3": 0
+    },
+    "is_candidate": {
+     "total": 65430,
+     "mapped": 65430,
+     "reach_ge3_identities": 4,
+     "share_cluster_with_another": 461,
+     "top100_reach_ge3": 0
+    }
+   },
+   "config": {
+    "cluster": {
+     "must_link": {
+      "mode": "post",
+      "reasons": [
+       "HUMAN_SAME",
+       "HUMAN_VARIANT",
+       "JUDGE_SAME"
+      ],
+      "exclude_from_linkage": true
+     }
+    },
+    "bands": "bands-v5"
+   },
+   "diag": {
+    "n_merges": 58804,
+    "n_veto_blocked": 2,
+    "tightened": [],
+    "n_attached_accepted": 9581,
+    "must_link": {
+     "mode": "post",
+     "reasons": [
+      "HUMAN_SAME",
+      "HUMAN_VARIANT",
+      "JUDGE_SAME"
+     ],
+     "exclude_from_linkage": true,
+     "pairs": 588,
+     "merged": 454,
+     "already_together": 86,
+     "veto_blocked": 48,
+     "size_blocked": 0
+    },
+    "linkage": {
+     "denominator": "all"
+    },
+    "seconds": 13.5
+   },
+   "cv_labels": {
+    "tp": 136,
+    "fp": 15,
+    "fn": 271,
+    "new_tp": 49,
+    "new_fp": 5,
+    "base_tp": 87,
+    "base_fp": 10,
+    "precision": 0.9007,
+    "recall": 0.3342,
+    "base_precision": 0.8969,
+    "base_recall": 0.2138
+   },
+   "seconds_total": 123.5,
+   "run": "r1c"
+  },
+  "A3_ml_excl_v4pg": {
+   "clusters": 142098,
+   "singletons": 105828,
+   "max_size": 110,
+   "clusters_ge21": 112,
+   "clusters_ge51": 6,
+   "clusters_ge101": 1,
+   "clusters_1_identity": 117264,
+   "clusters_le2_identities": 133218,
+   "new_clusters_joining_base_clusters": 326,
+   "base_clusters_absorbed": 489,
+   "base_clusters_split": 113,
+   "fusion_sample": {
+    "pos_pairs": 215,
+    "pos_coclustered": 3,
+    "neg_coclustered": 0,
+    "new_pos": 3,
+    "new_neg": 0,
+    "new_unsure": 0,
+    "new_pos_detail": 3,
+    "new_neg_detail": 0,
+    "lost_pos": 1,
+    "lost_neg": 0,
+    "split_clusters_S": 51,
+    "split_clusters_fixed_any": 1,
+    "split_clusters_fully_fixed": 0
+   },
+   "ceelike": {
+    "1935096": 82833,
+    "2030744": 97037,
+    "2036460": 97037,
+    "2092953": 97037,
+    "2074881": 101316,
+    "2099543": 105660
+   },
+   "ceelike_groups": [
+    3,
+    1,
+    1,
+    1
+   ],
+   "named": {
+    "633471": {
+     "copies": [
+      1635037
+     ],
+     "copies_joined": 1,
+     "cluster_size": 3,
+     "identities": 3
+    },
+    "691576": {
+     "copies": [
+      1870784,
+      1885328
+     ],
+     "copies_joined": 1,
+     "cluster_size": 3,
+     "identities": 2
+    }
+   },
+   "chains": {
+    "new_clusters_ge10": 129,
+    "suspicious": 5,
+    "suspicious_reject_ge_0.25": 5,
+    "suspicious_title_lt_0.5": 0,
+    "worst": [
+     {
+      "cluster": 5254,
+      "size": 19,
+      "identities": 17,
+      "base_clusters": 2,
+      "accept": 109,
+      "reject": 45,
+      "gray": 11,
+      "veto": 0,
+      "reject_share": 0.273,
+      "top_token": "plancha",
+      "top_token_share": 1.0,
+      "titles": [
+       "plancha keratina remlngton",
+       "plancha original keratina",
+       "plancha keratina",
+       "plancha keratina",
+       "plancha keratina",
+       "plancha keratina aaa"
+      ]
+     },
+     {
+      "cluster": 5078,
+      "size": 16,
+      "identities": 12,
+      "base_clusters": 5,
+      "accept": 51,
+      "reject": 34,
+      "gray": 17,
+      "veto": 0,
+      "reject_share": 0.333,
+      "top_token": "ropa",
+      "top_token_share": 1.0,
+      "titles": [
+       "organizador de ropa talla m",
+       "organizador de ropa interior divisor caj",
+       "organizador de ropa interior divisor caj",
+       "organizador de ropa",
+       "organizador de medias ropa interior",
+       "organizador de ropa"
+      ]
+     },
+     {
+      "cluster": 5457,
+      "size": 14,
+      "identities": 13,
+      "base_clusters": 5,
+      "accept": 25,
+      "reject": 23,
+      "gray": 38,
+      "veto": 0,
+      "reject_share": 0.267,
+      "top_token": "cristal",
+      "top_token_share": 0.643,
+      "titles": [
+       "borrador de cristal depilación",
+       "borrador de cristal depilación",
+       "depiladora de vello",
+       "depilador corporal de cristal piedra",
+       "piedra depilatoria de cristal",
+       "borrador de cristal depilación"
+      ]
+     },
+     {
+      "cluster": 7923,
+      "size": 14,
+      "identities": 12,
+      "base_clusters": 5,
+      "accept": 44,
+      "reject": 27,
+      "gray": 19,
+      "veto": 0,
+      "reject_share": 0.3,
+      "top_token": "maleta",
+      "top_token_share": 1.0,
+      "titles": [
+       "maleta antirrobo mochila morral",
+       "maleta antirobo",
+       "maleta antirrobo",
+       "maleta antirrobo",
+       "canguro maleta antirobo",
+       "maleta antirrobo mochila"
+      ]
+     },
+     {
+      "cluster": 18399,
+      "size": 12,
+      "identities": 11,
+      "base_clusters": 4,
+      "accept": 19,
+      "reject": 34,
+      "gray": 13,
+      "veto": 0,
+      "reject_share": 0.515,
+      "top_token": "lavadora",
+      "top_token_share": 1.0,
+      "titles": [
+       "mini lavadora para brochas",
+       "mini lavadora de brochas",
+       "mini lavadora para brochas funcional",
+       "mini lavadora de brochas",
+       "mini lavadora de brochas 23072",
+       "mini lavadora de brochas"
+      ]
+     }
+    ]
+   },
+   "winners_cv28": {
+    "is_deliverable": {
+     "total": 26890,
+     "mapped": 26890,
+     "reach_ge3_identities": 2,
+     "share_cluster_with_another": 34,
+     "top100_reach_ge3": 0
+    },
+    "is_candidate": {
+     "total": 65430,
+     "mapped": 65430,
+     "reach_ge3_identities": 2,
+     "share_cluster_with_another": 50,
+     "top100_reach_ge3": 0
+    }
+   },
+   "config": {
+    "cluster": {
+     "must_link": {
+      "mode": "post",
+      "reasons": [
+       "HUMAN_SAME",
+       "HUMAN_VARIANT",
+       "JUDGE_SAME"
+      ],
+      "exclude_from_linkage": true
+     }
+    },
+    "bands": "bands-v4pg"
+   },
+   "diag": {
+    "n_merges": 58804,
+    "n_veto_blocked": 2,
+    "tightened": [],
+    "n_attached_accepted": 0,
+    "must_link": {
+     "mode": "post",
+     "reasons": [
+      "HUMAN_SAME",
+      "HUMAN_VARIANT",
+      "JUDGE_SAME"
+     ],
+     "exclude_from_linkage": true,
+     "pairs": 588,
+     "merged": 454,
+     "already_together": 86,
+     "veto_blocked": 48,
+     "size_blocked": 0
+    },
+    "linkage": {
+     "denominator": "all"
+    },
+    "seconds": 10.9
+   },
+   "cv_labels": {
+    "tp": 111,
+    "fp": 10,
+    "fn": 296,
+    "new_tp": 24,
+    "new_fp": 0,
+    "base_tp": 87,
+    "base_fp": 10,
+    "precision": 0.9174,
+    "recall": 0.2727,
+    "base_precision": 0.8969,
+    "base_recall": 0.2138
+   },
+   "seconds_total": 61.4,
+   "run": "r1c"
+  },
+  "A3+C1": {
+   "clusters": 130830,
+   "singletons": 101641,
+   "max_size": 146,
+   "clusters_ge21": 464,
+   "clusters_ge51": 52,
+   "clusters_ge101": 4,
+   "clusters_1_identity": 112079,
+   "clusters_le2_identities": 122978,
+   "new_clusters_joining_base_clusters": 5317,
+   "base_clusters_absorbed": 11732,
+   "base_clusters_split": 92,
+   "fusion_sample": {
+    "pos_pairs": 215,
+    "pos_coclustered": 37,
+    "neg_coclustered": 6,
+    "new_pos": 37,
+    "new_neg": 6,
+    "new_unsure": 0,
+    "new_pos_detail": 37,
+    "new_neg_detail": 6,
+    "lost_pos": 1,
+    "lost_neg": 0,
+    "split_clusters_S": 51,
+    "split_clusters_fixed_any": 12,
+    "split_clusters_fully_fixed": 1
+   },
+   "ceelike": {
+    "1935096": 75339,
+    "2030744": 88666,
+    "2036460": 88666,
+    "2092953": 88666,
+    "2074881": 92634,
+    "2099543": 96701
+   },
+   "ceelike_groups": [
+    3,
+    1,
+    1,
+    1
+   ],
+   "named": {
+    "633471": {
+     "copies": [
+      1635037
+     ],
+     "copies_joined": 1,
+     "cluster_size": 3,
+     "identities": 3
+    },
+    "691576": {
+     "copies": [
+      1870784,
+      1885328
+     ],
+     "copies_joined": 1,
+     "cluster_size": 3,
+     "identities": 2
+    }
+   },
+   "chains": {
+    "new_clusters_ge10": 1702,
+    "suspicious": 52,
+    "suspicious_reject_ge_0.25": 14,
+    "suspicious_title_lt_0.5": 39,
+    "worst": [
+     {
+      "cluster": 67,
+      "size": 71,
+      "identities": 46,
+      "base_clusters": 14,
+      "accept": 1265,
+      "reject": 135,
+      "gray": 773,
+      "veto": 0,
+      "reject_share": 0.062,
+      "top_token": "trípode",
+      "top_token_share": 0.268,
+      "titles": [
+       "aro de luz",
+       "aro de luz rgb 26cm",
+       "https solucionesinformaticascali com p",
+       "aro de luz rgb colores",
+       "aro de luz 30cm rgb + tripode 2 metros",
+       "aro de luz rgb led flash 26 cm"
+      ]
+     },
+     {
+      "cluster": 44399,
+      "size": 48,
+      "identities": 28,
+      "base_clusters": 13,
+      "accept": 382,
+      "reject": 66,
+      "gray": 624,
+      "veto": 0,
+      "reject_share": 0.062,
+      "top_token": "vaginal",
+      "top_token_share": 0.292,
+      "titles": [
+       "probioticos vaginales uro 60 capsulas",
+       "uro probiotico vaginal",
+       "uro probiotico vaginal",
+       "probioticos vaginales uro 60 cap x 2 und",
+       "uro probiotico combo x 2 und",
+       "uro probioticos combo 2 unidades"
+      ]
+     },
+     {
+      "cluster": 3948,
+      "size": 38,
+      "identities": 32,
+      "base_clusters": 12,
+      "accept": 202,
+      "reject": 149,
+      "gray": 230,
+      "veto": 0,
+      "reject_share": 0.256,
+      "top_token": "plancha",
+      "top_token_share": 0.974,
+      "titles": [
+       "plancha remington keratina-árgan",
+       "plancha remington argan oi",
+       "plancha keratina remlngton",
+       "plancha original keratina",
+       "plancha keratina",
+       "plancha keratina"
+      ]
+     },
+     {
+      "cluster": 11739,
+      "size": 37,
+      "identities": 27,
+      "base_clusters": 14,
+      "accept": 183,
+      "reject": 29,
+      "gray": 392,
+      "veto": 0,
+      "reject_share": 0.048,
+      "top_token": "drone",
+      "top_token_share": 0.486,
+      "titles": [
+       "drone cámara dual 4k wifi 2.4ghz",
+       "flydron dron con camara",
+       "drone 889",
+       "con cámara",
+       "dron e88 1 bateria",
+       "dron"
+      ]
+     },
+     {
+      "cluster": 261,
+      "size": 35,
+      "identities": 30,
+      "base_clusters": 9,
+      "accept": 353,
+      "reject": 2,
+      "gray": 231,
+      "veto": 0,
+      "reject_share": 0.003,
+      "top_token": "levanta",
+      "top_token_share": 0.486,
+      "titles": [
+       "boob lift levanta busto brasier push up",
+       "brasier invisible",
+       "sujetador invisible levanta busto",
+       "levantador de senos",
+       "levanta busto invisible push up",
+       "levanta busto rabbit"
+      ]
+     },
+     {
+      "cluster": 3063,
+      "size": 28,
+      "identities": 22,
+      "base_clusters": 9,
+      "accept": 102,
+      "reject": 18,
+      "gray": 189,
+      "veto": 0,
+      "reject_share": 0.058,
+      "top_token": "piezas",
+      "top_token_share": 0.464,
+      "titles": [
+       "organizador viajero",
+       "organizador de viaje",
+       "juego de 6 bolsas impermeables de viaje",
+       "organizadores de equipaje set de bolsas",
+       "organizador para viajes",
+       "set bolsas viajeras x 7 piezas organizad"
+      ]
+     },
+     {
+      "cluster": 1184,
+      "size": 25,
+      "identities": 17,
+      "base_clusters": 7,
+      "accept": 137,
+      "reject": 25,
+      "gray": 105,
+      "veto": 0,
+      "reject_share": 0.094,
+      "top_token": "tripode",
+      "top_token_share": 0.32,
+      "titles": [
+       "aro de luz 26 cm con trípode",
+       "aro de luz 30cm",
+       "aro de luz led grande 30 cm con soporte",
+       "aro de luz led 26cm tripode dropi cup",
+       "aro de luz led 30cm tripode",
+       "aro de luz 32cm 320a"
+      ]
+     },
+     {
+      "cluster": 83422,
+      "size": 24,
+      "identities": 2,
+      "base_clusters": 3,
+      "accept": 12,
+      "reject": 66,
+      "gray": 2,
+      "veto": 0,
+      "reject_share": 0.825,
+      "top_token": "capilar",
+      "top_token_share": 0.875,
+      "titles": [
+       "prokpil tratamiento capilar x 150ml mok",
+       "prokpil tratamiento capilar x 150ml cen",
+       "prokpil tratamiento capilar x 150ml cob",
+       "prokpil tratamiento capilar x 150ml neg",
+       "prokpil tratamiento capilar x 150ml pla",
+       "prokpil tratamiento capilar x 150ml mal"
+      ]
+     }
+    ]
+   },
+   "winners_cv28": {
+    "is_deliverable": {
+     "total": 26890,
+     "mapped": 26890,
+     "reach_ge3_identities": 3,
+     "share_cluster_with_another": 314,
+     "top100_reach_ge3": 0
+    },
+    "is_candidate": {
+     "total": 65430,
+     "mapped": 65430,
+     "reach_ge3_identities": 5,
+     "share_cluster_with_another": 464,
+     "top100_reach_ge3": 0
+    }
+   },
+   "config": {
+    "cluster": {
+     "must_link": {
+      "mode": "post",
+      "reasons": [
+       "HUMAN_SAME",
+       "HUMAN_VARIANT",
+       "JUDGE_SAME"
+      ],
+      "exclude_from_linkage": true
+     }
+    },
+    "bands": {
+     "version": "bands-v5",
+     "attach_accepted": {
+      "max_source_size": 5,
+      "min_member_share": 0.5,
+      "reasons": [
+       "VISUAL_HIGH",
+       "PHASH",
+       "TITLE_EXACT",
+       "SCORER_ACCEPT",
+       "JUDGE_SAME",
+       "HUMAN_SAME"
+      ]
+     }
+    }
+   },
+   "diag": {
+    "n_merges": 58804,
+    "n_veto_blocked": 2,
+    "tightened": [],
+    "n_attached_accepted": 11268,
+    "must_link": {
+     "mode": "post",
+     "reasons": [
+      "HUMAN_SAME",
+      "HUMAN_VARIANT",
+      "JUDGE_SAME"
+     ],
+     "exclude_from_linkage": true,
+     "pairs": 588,
+     "merged": 454,
+     "already_together": 86,
+     "veto_blocked": 48,
+     "size_blocked": 0
+    },
+    "linkage": {
+     "denominator": "all"
+    },
+    "seconds": 14.7
+   },
+   "cv_labels": {
+    "tp": 162,
+    "fp": 29,
+    "fn": 245,
+    "new_tp": 75,
+    "new_fp": 19,
+    "base_tp": 87,
+    "base_fp": 10,
+    "precision": 0.8482,
+    "recall": 0.398,
+    "base_precision": 0.8969,
+    "base_recall": 0.2138
+   },
+   "seconds_total": 66.9,
+   "run": "r1c"
+  }
+ },
+ "labels_cv28": {
+  "pairs": 2551,
+  "positive": 407,
+  "folds": {
+   "3": 624,
+   "0": 632,
+   "1": 638,
+   "2": 657
+  }
+ }
+}

@@ -159,7 +159,7 @@ Opciones: `--no-judge`, `--judge-cache-only` (solo veredictos cacheados), `--jud
 `--judge-max-pairs`, `--judge-text-model`, `--judge-vision-model`, `--vision`, `--judge-classes a,b`,
 `--cut`, `--family-cut`, `--no-families`, `--no-variants`, `--limit-products N` (humo),
 `--pairs-build rv2.1`, `--rebuild` (borra **solo** las filas de ese build; nunca `demo`),
-`--dry-run`, `--summary-json`, `--merge-log`, `--bands bands-v1|bands-v2|bands-v2vt` (§10),
+`--dry-run`, `--summary-json`, `--merge-log`, `--bands bands-v1|bands-v2|bands-v2vt` (§10), `--cluster cluster-v1|cluster-v2|cluster-lab-obs|cluster-lab-obs-r75` (§12),
 `--scorer-version ps1|ps2` (§9), `--no-labels`, `--supplier-identity auto|none|sg-v1` (§11),
 `--created-before 2026-09-25T13:05:00-05:00` (foto del catálogo: solo listados con `products.created_at` hasta ese
 instante; con el loader en marcha, los que llegan después no tienen embeddings ni pares y entrarían como
@@ -410,3 +410,41 @@ Dropi del mismo negocio (mismo teléfono, misma URL de tienda o mismo nombre + p
   --no-families`, 49,725 listados): la partición es la misma con y sin identidad (45,764 clústeres); 97 clústeres
   tienen menos identidades que cuentas y 16 pasan a ≤ 2 proveedores; la cola gris de clase `a` pasa de 152,757 a
   153,013 pares ([evidencia](evidencia/2026-09-25-supplier-identity.md), H-252).
+
+## 12. Enlace: uniones obligatorias (`--cluster cluster-v2`, propuesta D-525/D-526) y enlaces de laboratorio (D-527)
+
+Contra la sobre-partición de `cv2.8` (D-516). Evidencia:
+[2026-09-28-enlace-clustering.md](evidencia/2026-09-28-enlace-clustering.md) (re-simulación de la partición con este código
+sobre las decisiones de `cv2.8`, validación cruzada con etiquetas apartadas y revisión ciega de las fusiones nuevas).
+
+- **Por qué el enlace promedio deja ACCEPT sin unir** (H-545): de los 102,340 pares de clústeres de `cv2.8` con ≥ 1 ACCEPT
+  entre ellos, 102,187 quedan separados porque la media sobre los |A|·|B| pares no llega a 0.85 (153 por veto, 0 por el tope).
+  En esos |A|·|B| pares (ponderado por aristas) hay 48 % aristas, **29 % GRAY** y 8 % REJECT, que valen 0, y solo **14 %
+  ausentes** (nunca recuperados). Una arista de etiqueta (0.95) o de juez (0.90) pesa más que casi todas las automáticas y
+  se fusiona primero.
+- **`cluster-v2` = `cluster-v1` + `must_link`** (`config.CLUSTER_V2`, `agglomerative.merge_must_links`): después del enlace
+  promedio (y antes de las variantes del mismo proveedor y de la unión de `bands-v5`), los dos clústeres que contienen los
+  extremos de un par obligatorio se unen, salvo que un par vetado (`HUMAN_DIFFERENT`, `JUDGE_DIFFERENT`) quede dentro o se
+  pase de `max_size` (200). Pares obligatorios: `HUMAN_SAME` (etiqueta HUMAN o CLAUDE SAME/VARIANT), `HUMAN_VARIANT` (dos
+  listados de un proveedor) y `JUDGE_SAME`. Van por peso (etiqueta antes que juez) y por nodo; los vetos se suman al unir,
+  así que ninguna unión posterior junta un par vetado. El primer pase del build (clases del juez) ya lleva las uniones.
+- **Medido** (sobre `bands-v5`): etiquetas apartadas en 4 pliegues P 0.896 → 0.904, R 0.275 → 0.324; un par al azar de
+  otra identidad en las fusiones nuevas es el mismo artículo 30/38 = 79 % (dentro de los clústeres de `cv2.8`: 24/40 = 60 %);
+  132,724 → 132,570 clústeres; máximo 92 → 120 listados.
+- **Opciones de la clave `must_link`:** `mode` `post` (la de `cluster-v2`) o `pre` (los pares son grupos iniciales;
+  `average_linkage(..., tighten_keeps_init=True)` para que el tope no los parta); `exclude_from_linkage` (la arista etiquetada
+  no entra al enlace). Medidas y no adoptadas: `pre` 0.899 / 0.305; `exclude_from_linkage` añade fusiones que son el mismo
+  artículo 18/30 = 60 %.
+- **Enlaces de laboratorio** (clave `linkage`, `average_linkage(denominator="observed", obs_i, obs_j, min_coverage)`): la
+  media sobre los pares *observados* (aristas + pares de `observed_bands`, peso 0) en vez de |A|·|B|; los pares que nunca
+  pueden quedar entre dos clústeres con arista se descartan antes (`observed_pairs_in_reach`). `cluster-lab-obs` (REJECT y
+  GRAY = 0, solo los ausentes fuera) apenas une más y suma cadenas; `cluster-lab-obs-r75` (GRAY desconocido, cobertura ≥ 75 %)
+  une más pero sus fusiones nuevas son el mismo artículo 15/30 = 50 %. Sin `observed_bands` es el enlace simple con vetos:
+  396 clústeres ≥ 51 listados (H-547). Ninguno se adopta (D-527).
+- **Cómo se usa:** `py manage.py build_clusters_v2 --build cv2.9 --bands bands-v5 --cluster cluster-v2 --scorer-version ps2
+  --supplier-identity sg-v2 --created-before <T> --pairs-build <rv2.x>`. El defecto del comando sigue siendo `cluster-v1`
+  (los builds anteriores se reproducen). Resumen: `options.cluster_version` y `clusters.partition.must_link` (`pairs`,
+  `merged`, `already_together`, `veto_blocked`, `size_blocked`); el informe imprime «uniones obligatorias (post): …».
+- **Lo que no arregla:** la sobre-partición que está en la zona gris (48 % de las copias, H-532) y Ceelike (H-549: sin ACCEPT
+  ni etiqueta entre sus clústeres; con sus 10 etiquetas ciegas queda en un grupo). Eso es trabajo del juez y de las
+  etiquetas (D-514, D-528, D-529).

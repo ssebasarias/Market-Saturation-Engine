@@ -1,0 +1,58 @@
+pair_id,pid_a,pid_b,label,confidence,reason
+1885521-2267540,1885521,2267540,DIFFERENT,media,cuerpo parecido pero A blanca solo café molido; B negra 3 en 1 con adaptadores de cápsulas y pantalla; precio 2x
+380766-1883626,380766,1883626,SAME,alta,mismo Versace Eros EDT 100 ml; misma caja y frasco
+1935096-2036460,1935096,2036460,SAME,alta,misma crema dental CEELIKE 7.5% nano-hidroxiapatita 120 ml; mismo tubo
+55827-2021884,55827,2021884,DIFFERENT,media,A zapatero-perchero ancho de 5 repisas y 4 ganchos; B más angosto de 4 repisas y 6 ganchos
+1048657-1421358,1048657,1421358,SAME,media,mismo Bombshell EDP 100 ml; mismo frasco y lazo; la caja de A está retocada
+1867223-1943460,1867223,1943460,SAME,media,mismo embutidor manual de émbolo con tubo blanco tapas negras y 3 boquillas; mango varía por foto
+470201-1922742,470201,1922742,VARIANT,media,misma línea Bleu de Chanel; frasco de A sin texto EDP (posible EDT); B es EDP
+281043-1863812,281043,1863812,DIFFERENT,alta,A kit de 2 espejos redondos 360 pequeños; B espejo auxiliar grande en forma de D para lateral
+725025-1642800,725025,1642800,DIFFERENT,alta,A extractor rosado XN-8030 sin pantalla; B blanco con pantalla LCD y 4 botones
+2208868-2232947,2208868,2232947,DIFFERENT,alta,A estantería negra con ruedas 80x118x33 y una puerta; B gabinete blanco con varias puertas y panel
+2012645-2194307,2012645,2194307,SAME,alta,misma barra de dominadas cromada con 2 espumas negras de rayas naranjas
+210010-457553,210010,457553,SAME,alta,mismas gafas lupa Big Vision 160% con 2 luces LED en las esquinas
+1935096-2099543,1935096,2099543,SAME,alta,misma crema dental CEELIKE 7.5% nano-hidroxiapatita; mismo tubo
+961234-2081885,961234,2081885,DIFFERENT,alta,A combo morral antirrobo tipo XD con 2 termos; B bolso de pecho rígido antirrobo
+1935096-2092953,1935096,2092953,SAME,media,misma pasta 7.5% nHAP 120 g con el mismo diseño; el tubo de B no muestra el logo CEELIKE
+2087860-2095052,2087860,2095052,SAME,media,mismo frasco Blood Sugar Complex 60 cápsulas 20 ingredientes; A tapa la marca Toplux
+2020322-2088722,2020322,2088722,SAME,alta,mismo frasco Rosabella Beetroot 60 cápsulas 1300 mg
+100177-2133324,100177,2133324,VARIANT,media,A ofrece Geemy 3 en 1 azul GM-566 o dorada GM-595; B es la dorada GM-595 en la misma caja
+642820-2272856,642820,2272856,SAME,media,mismo kit de 3 bandas de tela verde rosa y lila con bolsa; cambia la etiqueta de la foto
+2002135-2185109,2002135,2185109,DIFFERENT,alta,A pulidor de mesa rojo con pedal; B A643 portátil blanco recargable con pantalla
+2215121-2227021,2215121,2227021,DIFFERENT,media,A calentador vertical compacto con pantalla redonda; B cilindro horizontal con display rojo y botones
+2148878-2165008,2148878,2165008,VARIANT,alta,mismo candado de huella con el mismo cuerpo y arco; A plateado y B negro
+1760965-1828503,1760965,1828503,DIFFERENT,media,sillas gamer con reposapiés de respaldo y costuras distintas; A rosa Ying Zuan aunque el título dice negra
+2139542-2240841,2139542,2240841,SAME,alta,mismo cinturón térmico de peluche gris con bolsillos para manos; misma foto
+2003508-2109346,2003508,2109346,VARIANT,media,mismo kit teclado y mouse Bluetooth en la misma caja; A rosado y B varios colores; la caja cambia 150 h vs 40 h
+764664-807228,764664,807228,VARIANT,media,mismo rizador automático inalámbrico con textura de rombos; B ofrece 3 colores incluido el gris-fucsia de A
+1992084-2013510,1992084,2013510,DIFFERENT,media,hidrolavadoras 48V parecidas pero pistola y batería distintas; A incluye maletín
+2094130-2256470,2094130,2256470,SAME,alta,mismo limpiador a vapor amarillo y negro con los mismos accesorios
+2074881-2092953,2074881,2092953,VARIANT,media,misma pasta 7.5% nHAP 120 g; A pack x2 y B unidad (sin logo CEELIKE en el tubo)
+468358-2219784,468358,2219784,DIFFERENT,baja,misma consola Sup pero B incluye control de segundo jugador; A consola sola negra
+1618464-1849226,1618464,1849226,DIFFERENT,media,A encendedor de arco grueso con base plana y LEDs; B modelo delgado con cola en punta y 5 colores
+2205228-2216288,2205228,2216288,SAME,media,mismo picatodo 2 L de acero con sello SUS304 y motor igual; cambia el grabado del vaso
+667727-875870,667727,875870,DIFFERENT,alta,A organizador de fieltro gris de 14 gorras en 2 columnas; B de puerta negro de 24 bolsillos con 3 ganchos
+1247335-2089750,1247335,2089750,SAME,alta,mismo quitamotas recargable verde con cabezal redondo y mango largo
+121474-1890116,121474,1890116,DIFFERENT,baja,original vs réplica; misma caja Remington Keratin Therapy pero precio 4x y B omite la marca
+1964122-2226812,1964122,2226812,SAME,alta,misma minicámara WiFi X5 cilíndrica negra con soporte
+2210296-2215154,2210296,2215154,DIFFERENT,alta,A cepillo rodillo quitapelos en caja; B guantes quitapelos para mascotas
+1316684-1947086,1316684,1947086,VARIANT,media,mismo micrófono inalámbrico F11 TX con peluche; A 1+1 y B F11-2 sugiere versión de 2 micrófonos
+2074298-2157539,2074298,2157539,VARIANT,alta,misma tabla de pilates plegable con bandas y rodilleras; A lila y B negra
+1935096-2074881,1935096,2074881,VARIANT,alta,misma crema dental CEELIKE 7.5% 120 ml; B pack x2
+698142-1476433,698142,1476433,DIFFERENT,alta,A cámara exterior doble lente con antenas; B cámara de interior tipo domo con lente fija abajo
+765022-900236,765022,900236,SAME,alta,misma afeitadora VGR V-331 con la misma caja y accesorios; misma foto
+267972-1297972,267972,1297972,DIFFERENT,alta,A botella plegable delgada multicolor con mosquetón; B botella plegable ancha pastel con asa en la tapa
+2124267-2282081,2124267,2282081,SAME,media,misma careta facial completa con marco negro y filtro en el mentón
+882069-1363703,882069,1363703,SAME,alta,mismo tapete EMS Foot Massager con control redondo digital y el mismo estampado
+2125290-2219428,2125290,2219428,DIFFERENT,alta,A pistola hidrolavadora 48V con accesorios; B soplador-aspiradora GFJ-001
+443056-1958005,443056,1958005,SAME,alta,mismo zapatero Amazing Shoe Rack de 10 niveles y la misma caja
+2092704-2271452,2092704,2271452,DIFFERENT,alta,A limpiador a vapor de mano amarillo; B limpiador presurizado de tanque con pantalla y pistola
+402638-2230621,402638,2230621,VARIANT,media,mismo cepillo en U de silicona con mango de corazón; A rosado; B rosado y azul (posible x2)
+202131-1924378,202131,1924378,SAME,alta,misma linterna llavero COB recargable con abrebotellas y mosquetón
+1873740-2176074,1873740,2176074,DIFFERENT,alta,A transmisor FM con perilla y 2 USB; B bloque más grande con cables retráctiles Tipo C y Lightning
+724696-1849807,724696,1849807,VARIANT,media,misma crema Beevana Pain Relief con veneno de abeja; A etiqueta amarilla 28 g y B verde 56 g
+1836366-2209935,1836366,2209935,SAME,alta,mismo limpiador de oídos en espiral blanco y azul con puntas de silicona
+2124631-2165812,2124631,2165812,SAME,alta,mismo humidificador cilíndrico blanco con base y tapa de madera y control remoto
+48824-130746,48824,130746,SAME,media,mismo pulidor tipo lápiz fucsia con 6 fresas y lijas; A cable USB y B adaptador de pared
+434464-1901423,434464,1901423,SAME,media,mismo perfume 212 Sexy de mujer 100 ml al mismo precio; la foto de B es un montaje con frascos redondos
+1896782-1921956,1896782,1921956,DIFFERENT,media,A Phantom EDT frasco plateado; B Phantom Parfum/Night frasco negro; otra fragancia de la línea

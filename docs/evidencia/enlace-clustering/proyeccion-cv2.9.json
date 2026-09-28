@@ -1,0 +1,186 @@
+{
+ "cluster_config": "cluster-v2",
+ "labels_today": 2932,
+ "labels_proposed": 10,
+ "label_updates": {
+  "ya_en_cv28": 2551,
+  "nuevas_filas": 279,
+  "actualizadas": 102
+ },
+ "antes_cv28": {
+  "clusters": 142465,
+  "singletons": 105895,
+  "max_size": 90,
+  "clusters_1_identity": 117388,
+  "clusters_le2_identities": 133505,
+  "clusters_ge3_identities": 8960
+ },
+ "cv29_sin_enlace": {
+  "clusters": 132669,
+  "singletons": 101213,
+  "max_size": 92,
+  "clusters_1_identity": 111717,
+  "clusters_le2_identities": 122669,
+  "clusters_ge3_identities": 10000
+ },
+ "cv29": {
+  "clusters": 132465,
+  "singletons": 101192,
+  "max_size": 120,
+  "clusters_1_identity": 111667,
+  "clusters_le2_identities": 122596,
+  "clusters_ge3_identities": 9869
+ },
+ "cv29_diag": {
+  "n_attached_accepted": 9644,
+  "must_link": {
+   "mode": "post",
+   "reasons": [
+    "HUMAN_SAME",
+    "HUMAN_VARIANT",
+    "JUDGE_SAME"
+   ],
+   "exclude_from_linkage": false,
+   "pairs": 811,
+   "merged": 350,
+   "already_together": 434,
+   "veto_blocked": 27,
+   "size_blocked": 0
+  },
+  "linkage": {
+   "denominator": "all"
+  },
+  "seconds": 9.6
+ },
+ "cv29_sin_enlace_diag": {
+  "n_attached_accepted": 9770,
+  "must_link": null,
+  "seconds": 9.1
+ },
+ "cv29_sin_enlace_unicos_que_dejan_de_serlo": 5236,
+ "cv29_sin_enlace_le2_que_pasan_a_ge3": 9835,
+ "cv29_sin_enlace_ganadores_cv28": {
+  "is_deliverable": {
+   "total": 26890,
+   "pasan_a_ge3": 6,
+   "top100_pasan_a_ge3": 0,
+   "top1000_pasan_a_ge3": 0,
+   "unicos_que_ganan_competidor": 62,
+   "comparten_grupo_con_otro": 300
+  },
+  "is_candidate": {
+   "total": 65430,
+   "pasan_a_ge3": 15,
+   "top100_pasan_a_ge3": 0,
+   "top1000_pasan_a_ge3": 0,
+   "unicos_que_ganan_competidor": 117,
+   "comparten_grupo_con_otro": 461
+  }
+ },
+ "cv29_unicos_que_dejan_de_serlo": 5265,
+ "cv29_le2_que_pasan_a_ge3": 9900,
+ "cv29_ganadores_cv28": {
+  "is_deliverable": {
+   "total": 26890,
+   "pasan_a_ge3": 14,
+   "top100_pasan_a_ge3": 0,
+   "top1000_pasan_a_ge3": 0,
+   "unicos_que_ganan_competidor": 57,
+   "comparten_grupo_con_otro": 321
+  },
+  "is_candidate": {
+   "total": 65430,
+   "pasan_a_ge3": 26,
+   "top100_pasan_a_ge3": 0,
+   "top1000_pasan_a_ge3": 0,
+   "unicos_que_ganan_competidor": 112,
+   "comparten_grupo_con_otro": 488
+  }
+ },
+ "ceelike": {
+  "antes_cv28": [
+   83113,
+   97347,
+   97347,
+   97347,
+   101634,
+   105986
+  ],
+  "cv29_sin_enlace": [
+   77124,
+   77124,
+   77124,
+   77124,
+   77124,
+   77124
+  ],
+  "cv29": [
+   76963,
+   76963,
+   76963,
+   76963,
+   76963,
+   76963
+  ]
+ },
+ "ceelike_grupos": {
+  "antes_cv28": [
+   3,
+   1,
+   1,
+   1
+  ],
+  "cv29_sin_enlace": [
+   6
+  ],
+  "cv29": [
+   6
+  ]
+ },
+ "ejemplos_top500": [
+  {
+   "rank_v2": 8,
+   "cluster_cv28": 633008,
+   "rep_pid": 639522,
+   "titulo": "chaqueta italiana importada",
+   "identidades_antes": 1,
+   "identidades_despues": 1,
+   "listados_antes": 1,
+   "listados_despues": 3,
+   "se_une_a": [
+    "2179802: privada gorra agropecuaria yj con caja",
+    "2215436: privada gorra agropecuaria yj con caja"
+   ]
+  },
+  {
+   "rank_v2": 71,
+   "cluster_cv28": 648794,
+   "rep_pid": 1062672,
+   "titulo": "combo bolso bota vélez",
+   "identidades_antes": 1,
+   "identidades_despues": 2,
+   "listados_antes": 1,
+   "listados_despues": 2,
+   "se_une_a": [
+    "387202: combo bolso botin vélez"
+   ]
+  },
+  {
+   "rank_v2": 212,
+   "cluster_cv28": 621295,
+   "rep_pid": 2048112,
+   "titulo": "deshumificador absorbente de agua 2027",
+   "identidades_antes": 1,
+   "identidades_despues": 1,
+   "listados_antes": 2,
+   "listados_despues": 7,
+   "se_une_a": [
+    "1735160: deshumificador absorbente humedad 500 ml",
+    "2090458: mini deshumidificador fresco",
+    "2106782: mini deshumificador portatil 500 ml",
+    "2126461: mini deshumidificador portátil silencios"
+   ]
+  }
+ ],
+ "seconds": 30.6
+}
