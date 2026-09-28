@@ -1,0 +1,103 @@
+{
+  "version": "sg-v2",
+  "config": {
+    "version": "sg-v2",
+    "link_phone": true,
+    "link_url": true,
+    "link_name": "strong",
+    "max_phone_share": 4,
+    "max_url_share": 4,
+    "max_name_share": 4,
+    "max_person_share": 10,
+    "link_co_upload": 3,
+    "co_upload_window_s": 600,
+    "max_photo_share": 10,
+    "min_title_similarity": 0.7,
+    "link_name_catalog": true,
+    "migration_max_id_gap": 20
+  },
+  "generated": "2026-09-28T06:06:29",
+  "counts": {
+    "suppliers": 7947,
+    "groups": 7737,
+    "multi_groups": 168,
+    "accounts_in_multi": 378,
+    "redundant_accounts": 210,
+    "links_by_kind": {
+      "phone": 117,
+      "url": 2,
+      "name_person": 24,
+      "name_city": 35,
+      "co_upload": 94,
+      "name_catalog": 81,
+      "name": 0
+    }
+  },
+  "reasons": {
+    "self": 7569,
+    "name_person": 28,
+    "co_upload": 85,
+    "phone": 192,
+    "name_city": 27,
+    "name_catalog": 46
+  },
+  "hubs": {
+    "phone": 0,
+    "url": 0,
+    "name": 2
+  },
+  "excluded": {
+    "url_excluded_or_invalid": 69,
+    "name_links_generic_person": 9,
+    "name_links_generic_store_name": 4,
+    "name_catalog_hub_keys": 107,
+    "name_catalog_without_catalog": 7
+  },
+  "written": {
+    "new": 400,
+    "changed": 7547,
+    "unchanged": 0,
+    "removed": 0
+  },
+  "coverage": {
+    "phone": 2715,
+    "url": 249,
+    "name": 4923,
+    "name_distinctive": 4867,
+    "city": 3020,
+    "person": 7849,
+    "person_specific": 4049
+  },
+  "catalog": {
+    "pairs": 9002,
+    "photo": 8995,
+    "listing": 420,
+    "co_1": 162,
+    "co_2": 111,
+    "co_k": 94
+  },
+  "compare": {
+    "base_version": "sg-v1",
+    "base_counts": {
+      "suppliers": 7947,
+      "groups": 7814,
+      "multi_groups": 114,
+      "accounts_in_multi": 247,
+      "redundant_accounts": 133,
+      "links_by_kind": {
+        "phone": 117,
+        "url": 2,
+        "name_person": 24,
+        "name_city": 35,
+        "co_upload": 0,
+        "name_catalog": 0,
+        "name": 0
+      }
+    },
+    "accounts_changed": 151,
+    "extra_pairs": 107,
+    "lost_pairs": 0,
+    "groups_grown": 63
+  },
+  "impact": null
+}

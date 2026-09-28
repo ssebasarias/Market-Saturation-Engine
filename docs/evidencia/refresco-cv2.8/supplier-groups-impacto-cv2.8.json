@@ -1,0 +1,284 @@
+{
+  "version": "sg-v2",
+  "config": {
+    "version": "sg-v2",
+    "link_phone": true,
+    "link_url": true,
+    "link_name": "strong",
+    "max_phone_share": 4,
+    "max_url_share": 4,
+    "max_name_share": 4,
+    "max_person_share": 10,
+    "link_co_upload": 3,
+    "co_upload_window_s": 600,
+    "max_photo_share": 10,
+    "min_title_similarity": 0.7,
+    "link_name_catalog": true,
+    "migration_max_id_gap": 20
+  },
+  "generated": "2026-09-28T10:47:23",
+  "counts": {
+    "suppliers": 8040,
+    "groups": 7829,
+    "multi_groups": 169,
+    "accounts_in_multi": 380,
+    "redundant_accounts": 211,
+    "links_by_kind": {
+      "phone": 117,
+      "url": 2,
+      "name_person": 25,
+      "name_city": 35,
+      "co_upload": 94,
+      "name_catalog": 81,
+      "name": 0
+    }
+  },
+  "reasons": {
+    "self": 7660,
+    "name_person": 30,
+    "co_upload": 85,
+    "phone": 192,
+    "name_city": 27,
+    "name_catalog": 46
+  },
+  "hubs": {
+    "phone": 0,
+    "url": 0,
+    "name": 2
+  },
+  "excluded": {
+    "url_excluded_or_invalid": 69,
+    "name_links_generic_person": 9,
+    "name_links_generic_store_name": 4,
+    "name_catalog_hub_keys": 107,
+    "name_catalog_without_catalog": 7
+  },
+  "written": null,
+  "coverage": {
+    "phone": 2715,
+    "url": 249,
+    "name": 4964,
+    "name_distinctive": 4908,
+    "city": 3020,
+    "person": 7942,
+    "person_specific": 4096
+  },
+  "catalog": {
+    "pairs": 9005,
+    "photo": 8995,
+    "listing": 421,
+    "co_1": 169,
+    "co_2": 112,
+    "co_k": 94
+  },
+  "compare": {
+    "base_version": "sg-v1",
+    "base_counts": {
+      "suppliers": 8040,
+      "groups": 7906,
+      "multi_groups": 115,
+      "accounts_in_multi": 249,
+      "redundant_accounts": 134,
+      "links_by_kind": {
+        "phone": 117,
+        "url": 2,
+        "name_person": 25,
+        "name_city": 35,
+        "co_upload": 0,
+        "name_catalog": 0,
+        "name": 0
+      }
+    },
+    "accounts_changed": 151,
+    "extra_pairs": 107,
+    "lost_pairs": 0,
+    "groups_grown": 63
+  },
+  "impact": {
+    "build": "cv2.8",
+    "n_clusters": 142465,
+    "totals": {
+      "clusters": 142465,
+      "candidates": 65430,
+      "collapse": 8823,
+      "collapse_candidates": 1577,
+      "to_le2": 2402,
+      "to_1": 4649
+    },
+    "table": [
+      [
+        "1",
+        117386,
+        64669,
+        4649,
+        1532,
+        632,
+        4649
+      ],
+      [
+        "2",
+        16122,
+        761,
+        1770,
+        45,
+        1770,
+        0
+      ],
+      [
+        "3",
+        4604,
+        0,
+        819,
+        0,
+        0,
+        0
+      ],
+      [
+        "4",
+        1807,
+        0,
+        465,
+        0,
+        0,
+        0
+      ],
+      [
+        "5",
+        987,
+        0,
+        335,
+        0,
+        0,
+        0
+      ],
+      [
+        "6",
+        516,
+        0,
+        206,
+        0,
+        0,
+        0
+      ],
+      [
+        "> 6",
+        1043,
+        0,
+        579,
+        0,
+        0,
+        0
+      ]
+    ],
+    "transitions": {
+      "matrix": {
+        "1": {
+          "1": 114377
+        },
+        "2": {
+          "2": 14879,
+          "1": 2705
+        },
+        "3": {
+          "3": 3972,
+          "2": 1061,
+          "1": 206
+        },
+        "4": {
+          "3": 520,
+          "2": 130,
+          "4": 1422,
+          "1": 98
+        },
+        "5": {
+          "5": 703,
+          "3": 96,
+          "4": 296,
+          "2": 52
+        },
+        "6": {
+          "6": 351,
+          "5": 220,
+          "4": 74,
+          "3": 15
+        },
+        "> 6": {
+          "> 6": 1043,
+          "6": 165,
+          "5": 64,
+          "4": 15,
+          "3": 1
+        }
+      },
+      "rows": {
+        "1": {
+          "clusters": 114377,
+          "candidates": 63707
+        },
+        "2": {
+          "clusters": 17584,
+          "candidates": 1658,
+          "lower": 2705,
+          "lower_candidates": 917,
+          "to_1": 2705,
+          "to_1_not_candidate": 1788,
+          "to_le2": 0
+        },
+        "3": {
+          "clusters": 5239,
+          "candidates": 52,
+          "lower": 1267,
+          "lower_candidates": 52,
+          "to_1": 206,
+          "to_1_not_candidate": 173,
+          "to_le2": 1267
+        },
+        "4": {
+          "clusters": 2170,
+          "candidates": 13,
+          "lower": 748,
+          "lower_candidates": 13,
+          "to_1": 98,
+          "to_1_not_candidate": 86,
+          "to_le2": 228
+        },
+        "5": {
+          "clusters": 1147,
+          "candidates": 0,
+          "lower": 444,
+          "lower_candidates": 0,
+          "to_1": 0,
+          "to_1_not_candidate": 0,
+          "to_le2": 52
+        },
+        "6": {
+          "clusters": 660,
+          "candidates": 0,
+          "lower": 309,
+          "lower_candidates": 0,
+          "to_1": 0,
+          "to_1_not_candidate": 0,
+          "to_le2": 0
+        },
+        "> 6": {
+          "clusters": 1288,
+          "candidates": 0,
+          "lower": 752,
+          "lower_candidates": 0,
+          "to_1": 0,
+          "to_1_not_candidate": 0,
+          "to_le2": 0
+        }
+      },
+      "totals": {
+        "clusters": 142465,
+        "candidates": 65430,
+        "lower": 6225,
+        "lower_candidates": 982,
+        "to_1": 3009,
+        "to_1_not_candidate": 2047,
+        "to_le2": 1547
+      }
+    }
+  }
+}

@@ -1,0 +1,3 @@
+bd | cp | pd | ps | w
+28 GB | 4684 MB | 8989 MB | 6225 MB | 2594 MB
+-- 1 filas

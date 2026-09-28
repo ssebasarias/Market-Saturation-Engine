@@ -1,0 +1,6 @@
+destino | n | mejor_puesto | peor_puesto
+1 sigue en el top-100 | 70 | 3 | 100
+2 entregable fuera del top-100 | 26 | 101 | 23162
+3 candidato no entregable | 1 |  | 
+4b deja de ser candidato: k = 2 | 3 |  | 
+-- 4 filas

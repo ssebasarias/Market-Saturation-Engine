@@ -1,0 +1,77 @@
+{
+  "stats": {
+    "params": {
+      "k_visual": 50,
+      "k_title": 50,
+      "k_same": 10,
+      "visual_min": 0.78,
+      "title_min": 0.7,
+      "title_min_bge": 0.65,
+      "phash_max": 6,
+      "phash_hub_max": 50,
+      "title_core_max_group": 200,
+      "include_same_supplier": true,
+      "only_sellable": true,
+      "limit": null,
+      "chunk": 1024
+    },
+    "universe": 216363,
+    "with_visual": 207469,
+    "with_minilm": 215938,
+    "with_bge": 215938,
+    "image_hashes": 250957,
+    "generic_image_hashes_dropped": 2031,
+    "products_with_hash": 208311,
+    "visual_directed_cross": 5500236,
+    "visual_directed_same": 658361,
+    "emb_minilm_directed_cross": 8742000,
+    "emb_minilm_directed_same": 747977,
+    "emb_bge_directed_cross": 8284224,
+    "emb_bge_directed_same": 848330,
+    "lane_pairs": {
+      "visual_knn": 4257971,
+      "title_knn_minilm": 7071958,
+      "title_knn_bge": 6493159,
+      "title_core_exact": 263977,
+      "phash": 114950
+    },
+    "pairs": 14388805,
+    "enrich": {
+      "pairs": 14388805,
+      "visual_max_img": {
+        "images": 233629,
+        "filled": 13552339,
+        "seconds_load": 30.87,
+        "seconds_total": 47.98
+      },
+      "phash_min_hamming": {
+        "hashes": 250957,
+        "generic_dropped": 2031,
+        "from_lane": 114950,
+        "missing": 14273855,
+        "filled": 13477112,
+        "seconds_total": 4.56
+      }
+    }
+  },
+  "timings": {
+    "load_universe": 0.61,
+    "load_vectors": 129.43,
+    "lane_visual_knn": 274.58,
+    "lane_title_knn_minilm": 184.34,
+    "lane_title_knn_bge": 279.57,
+    "lane_title_core_exact": 1.29,
+    "lane_phash": 79.19,
+    "merge": 11.82,
+    "signals": 110.35,
+    "total_compute": 1071.17,
+    "enrich_visual_max_img": 47.98,
+    "enrich_phash": 4.56,
+    "enrich_total": 52.55,
+    "write": 224.2,
+    "total": 1348.1
+  },
+  "build_version": "rv2.3",
+  "enriched_in_build": true,
+  "dry_run": false
+}

@@ -1,0 +1,12 @@
+rank_v2 | cluster_id | titulo | costo | ganancia | mrel | k | cuentas | listados | p | estado | demand_users | demand_units | puesto_cv27 | ent_cv27
+1 | 687415 | dropi cup tenis mcqueen stars + caja | 55000.0 | 80000.0 | 0.593 | 1 | 1 | 1 | 0.9959 | VERIFIED | 1 | 1388.0 |  | 
+2 | 691245 | t5 deportivo cronógrafo set 4 p | 97000.0 | 113000.0 | 0.538 | 1 | 1 | 1 | 0.9959 | VERIFIED | 1 | 184.0 |  | 
+3 | 622147 | reloj kairos dama pulso en acero | 97580.0 | 127420.0 | 0.566 | 1 | 1 | 1 | 0.9959 | VERIFIED | 0 | 0.0 | 1 | True
+4 | 625955 | reloj reward metal cronografo | 90000.0 | 90000.0 | 0.500 | 1 | 1 | 1 | 0.9959 | VERIFIED | 0 | 0.0 | 2 | True
+5 | 627163 | dispensador papel dropi cup | 40000.0 | 160000.0 | 0.800 | 1 | 1 | 1 | 0.9959 | VERIFIED | 0 | 0.0 | 3 | True
+6 | 629302 | k5 reloj matrix + linterna y multiherram | 58000.0 | 81900.0 | 0.585 | 1 | 1 | 1 | 0.9959 | VERIFIED | 0 | 0.0 | 4 | True
+7 | 629603 | smarth g force | 190000.0 | 90000.0 | 0.321 | 1 | 1 | 1 | 0.9959 | VERIFIED | 0 | 0.0 | 5 | True
+8 | 633008 | chaqueta italiana importada | 100500.0 | 89500.0 | 0.471 | 1 | 1 | 1 | 0.9959 | VERIFIED | 0 | 0.0 | 18842 | True
+9 | 643093 | 2 combo reloj + perfume | 105000.0 | 125000.0 | 0.544 | 1 | 1 | 1 | 0.9959 | VERIFIED | 0 | 0.0 | 8 | True
+10 | 656761 | camilla masaje profesional plegable | 359900.0 | 240100.0 | 0.400 | 1 | 1 | 1 | 0.9959 | VERIFIED | 0 | 0.0 | 9 | True
+-- 10 filas

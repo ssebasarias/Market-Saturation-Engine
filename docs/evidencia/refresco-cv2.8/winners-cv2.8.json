@@ -1,0 +1,2152 @@
+{
+  "build": "cv2.8",
+  "clusters": 142465,
+  "with_suppliers": 142465,
+  "naive_winners": 133508,
+  "eligible": 132979,
+  "candidates": 65430,
+  "fdr": 0.03488,
+  "p_cutoff": 0.800000078163616,
+  "status": {
+    "PENDING": 102444,
+    "REJECTED": 110,
+    "UNVERIFIED": 2004,
+    "VERIFIED": 37907
+  },
+  "prior": {
+    "form": "1 + NegBin(r, mu)",
+    "method": "mle",
+    "n_obs": 136873,
+    "r": 0.134746,
+    "mu": 0.378017,
+    "mean_S": 1.378017,
+    "var_S": 1.438509,
+    "loglik": -96229.1904,
+    "fit_params": {
+      "rho": 0.88,
+      "lam": 0.03451520752814654,
+      "pi": 0.883,
+      "smax": 212,
+      "converged": true,
+      "counts_source": "build (estrato con embedding visual)"
+    }
+  },
+  "q_gray_tiers": [
+    0.597826,
+    0.085714,
+    0.244344
+  ],
+  "q_gray_fused_edges": [
+    0.75
+  ],
+  "q_accept_unmerged": 0.466102,
+  "q_source": "pair_decisions:cv2.8 + pair_judgments sobre pares de cv2.8",
+  "lfdr_max": 0.2,
+  "source": "pair_decisions",
+  "source_build": "cv2.8",
+  "recount_mismatches": 0,
+  "supplier_identity_version": "sg-v2",
+  "supplier_identity_source": "build",
+  "clusters_fewer_identities": 8823,
+  "candidates_with_more_accounts": 1577,
+  "label_overlay": {
+    "enabled": true,
+    "labels": 2551,
+    "overridden": 0,
+    "added": 0,
+    "by_source": {
+      "CLAUDE": 2551
+    }
+  },
+  "candidates_by_basis": {
+    "PENDING:claude": 123,
+    "PENDING:judge": 6,
+    "PENDING:mixed": 190,
+    "PENDING:none": 12975,
+    "PENDING:scorer": 12638,
+    "UNVERIFIED:none": 1682,
+    "UNVERIFIED:scorer": 299,
+    "VERIFIED:claude": 254,
+    "VERIFIED:mixed": 103,
+    "VERIFIED:none": 31559,
+    "VERIFIED:scorer": 5601
+  },
+  "timing_s": {
+    "load": 2748.23,
+    "score": 2090.39,
+    "ranking": 72.79,
+    "explorer": 32.57,
+    "persist": 2352.67
+  },
+  "pair_scores": {
+    "enabled": true,
+    "model_version": "ps2",
+    "features_version_expected": "psf-v1",
+    "available": true,
+    "n_rows": 13317401,
+    "n_rows_other_features": 0,
+    "provenance_available": true,
+    "pairs_builds_current": [
+      "rv2.3"
+    ],
+    "pairs_builds_of_scores": {
+      "rv2.3": 13317401
+    },
+    "n_rows_other_pairs_build": 0,
+    "n_rows_unknown_pairs_build": 0,
+    "n_evidence_pairs": 8613780,
+    "n_with_score": 8613220,
+    "n_gray_pending": 5407742,
+    "n_gray_pending_with_score": 5407742
+  },
+  "model_version": "wv2.4",
+  "ranking": {
+    "version": "ranking-v3",
+    "candidates": 65430,
+    "deliverable": 26890,
+    "excluded_by": {
+      "margen_absoluto_bajo": 26743,
+      "margen_bajo": 14405,
+      "margen_desconocido": 6317,
+      "sin_foto": 2230,
+      "sin_stock": 7,
+      "titulo_generico": 5024
+    },
+    "excluded_only_by": {
+      "margen_absoluto_bajo": 13482,
+      "margen_bajo": 1981,
+      "margen_desconocido": 5692,
+      "sin_foto": 687,
+      "titulo_generico": 2635
+    },
+    "photo_placeholder": {
+      "candidates_with_placeholder_listing": 752,
+      "candidates_all_placeholder": 727,
+      "counted_by_gate": true
+    },
+    "gate": {
+      "listing_kinds": [
+        "PRODUCT"
+      ],
+      "sale_price_min_cop": null,
+      "margin_rel_min": 0.2,
+      "require_stock": true,
+      "generic_title_max_tokens": 1,
+      "require_photo": true,
+      "exclude_placeholder_photo": true,
+      "margin_abs_min_cop": 20000.0
+    },
+    "order": {
+      "lfdr_edges": [
+        0.01,
+        0.02,
+        0.05,
+        0.1,
+        0.2
+      ],
+      "markup_cap": 3.2,
+      "margin_edges_cop": [
+        5000.0,
+        10000.0,
+        20000.0,
+        40000.0,
+        80000.0
+      ],
+      "min_variations": 2,
+      "min_photos": 3,
+      "min_stock_units": 100
+    },
+    "top10": [
+      {
+        "rank_v2": 1,
+        "cluster_id": 687415,
+        "winner_score_v2": 5.5301,
+        "sale_price": 55000.0,
+        "margin_bounded": 80000.0,
+        "established": 3
+      },
+      {
+        "rank_v2": 2,
+        "cluster_id": 691245,
+        "winner_score_v2": 5.5301,
+        "sale_price": 97000.0,
+        "margin_bounded": 113000.0,
+        "established": 3
+      },
+      {
+        "rank_v2": 3,
+        "cluster_id": 622147,
+        "winner_score_v2": 5.5301,
+        "sale_price": 97580.0,
+        "margin_bounded": 127420.0,
+        "established": 3
+      },
+      {
+        "rank_v2": 4,
+        "cluster_id": 625955,
+        "winner_score_v2": 5.5301,
+        "sale_price": 90000.0,
+        "margin_bounded": 90000.0,
+        "established": 3
+      },
+      {
+        "rank_v2": 5,
+        "cluster_id": 627163,
+        "winner_score_v2": 5.5301,
+        "sale_price": 40000.0,
+        "margin_bounded": 88000.0,
+        "established": 3
+      },
+      {
+        "rank_v2": 6,
+        "cluster_id": 629302,
+        "winner_score_v2": 5.5301,
+        "sale_price": 58000.0,
+        "margin_bounded": 81900.0,
+        "established": 3
+      },
+      {
+        "rank_v2": 7,
+        "cluster_id": 629603,
+        "winner_score_v2": 5.5301,
+        "sale_price": 190000.0,
+        "margin_bounded": 90000.0,
+        "established": 3
+      },
+      {
+        "rank_v2": 8,
+        "cluster_id": 633008,
+        "winner_score_v2": 5.5301,
+        "sale_price": 100500.0,
+        "margin_bounded": 89500.0,
+        "established": 3
+      },
+      {
+        "rank_v2": 9,
+        "cluster_id": 643093,
+        "winner_score_v2": 5.5301,
+        "sale_price": 105000.0,
+        "margin_bounded": 125000.0,
+        "established": 3
+      },
+      {
+        "rank_v2": 10,
+        "cluster_id": 656761,
+        "winner_score_v2": 5.5301,
+        "sale_price": 359900.0,
+        "margin_bounded": 240100.0,
+        "established": 3
+      }
+    ],
+    "written": {
+      "updated": 142465,
+      "deliverable": 26890,
+      "missing_rows": 0
+    }
+  },
+  "explorer": {
+    "version": "sat-v1",
+    "views": {
+      "alpha": 0.1,
+      "lfdr_max": 0.2,
+      "anchor_m2": true,
+      "by_m": {
+        "1": {
+          "n_eligible": 116911,
+          "n_selected": 54198,
+          "set_fdr": 0.063658,
+          "p_cutoff": 0.800013,
+          "view": 54198,
+          "view_fdr": 0.063658,
+          "view_min_p": 0.800013,
+          "view_by_k": {
+            "1": 54198
+          },
+          "added_by_nesting": 0
+        },
+        "2": {
+          "n_eligible": 132979,
+          "n_selected": 65430,
+          "anchored_to": "is_candidate",
+          "set_fdr": 0.03488,
+          "p_cutoff": 0.8,
+          "selected_not_eligible": 0,
+          "view": 65430,
+          "view_fdr": 0.03488,
+          "view_min_p": 0.8,
+          "view_by_k": {
+            "1": 64669,
+            "2": 761
+          },
+          "added_by_nesting": 0
+        },
+        "3": {
+          "n_eligible": 137557,
+          "n_selected": 72851,
+          "set_fdr": 0.025627,
+          "p_cutoff": 0.800016,
+          "view": 72851,
+          "view_fdr": 0.025627,
+          "view_min_p": 0.800016,
+          "view_by_k": {
+            "1": 71450,
+            "2": 1401
+          },
+          "added_by_nesting": 0
+        },
+        "4": {
+          "n_eligible": 139373,
+          "n_selected": 78700,
+          "set_fdr": 0.021084,
+          "p_cutoff": 0.800064,
+          "view": 78700,
+          "view_fdr": 0.021084,
+          "view_min_p": 0.800064,
+          "view_by_k": {
+            "1": 76721,
+            "2": 1934,
+            "3": 45
+          },
+          "added_by_nesting": 0
+        }
+      }
+    },
+    "by_m": {
+      "1": {
+        "view": 54198,
+        "deliverable": 22050,
+        "deliverable_with_demand": 608,
+        "deliverable_by_k": {
+          "1": 22050
+        },
+        "deliverable_new_at_m": 22050,
+        "gate_failed": {
+          "margen_absoluto_bajo": 22173,
+          "margen_bajo": 11840,
+          "margen_desconocido": 5291,
+          "sin_foto": 1897,
+          "sin_stock": 6,
+          "titulo_generico": 4281
+        },
+        "top": [
+          {
+            "cluster_id": 622147,
+            "title": "reloj kairos dama pulso en acero",
+            "k": 1,
+            "s_ci90": [
+              1,
+              1
+            ],
+            "p_le_m": 0.9634,
+            "view_m": 1,
+            "score_m": 3.5301,
+            "sale_price": 97580.0,
+            "suggested_price": 225000.0,
+            "margin_abs": 127420.0,
+            "margin_rel": 0.5663,
+            "stock": 285.0,
+            "demand_users": 0,
+            "demand_units": 0.0,
+            "p_source": "posterior"
+          },
+          {
+            "cluster_id": 625955,
+            "title": "reloj reward metal cronografo",
+            "k": 1,
+            "s_ci90": [
+              1,
+              1
+            ],
+            "p_le_m": 0.9634,
+            "view_m": 1,
+            "score_m": 3.5301,
+            "sale_price": 90000.0,
+            "suggested_price": 180000.0,
+            "margin_abs": 90000.0,
+            "margin_rel": 0.5,
+            "stock": 11.0,
+            "demand_users": 0,
+            "demand_units": 0.0,
+            "p_source": "posterior"
+          },
+          {
+            "cluster_id": 627163,
+            "title": "dispensador papel dropi cup",
+            "k": 1,
+            "s_ci90": [
+              1,
+              1
+            ],
+            "p_le_m": 0.9634,
+            "view_m": 1,
+            "score_m": 3.5301,
+            "sale_price": 40000.0,
+            "suggested_price": 200000.0,
+            "margin_abs": 160000.0,
+            "margin_rel": 0.8,
+            "stock": 165.0,
+            "demand_users": 0,
+            "demand_units": 0.0,
+            "p_source": "posterior"
+          },
+          {
+            "cluster_id": 629302,
+            "title": "k5 reloj matrix + linterna y multiherram",
+            "k": 1,
+            "s_ci90": [
+              1,
+              1
+            ],
+            "p_le_m": 0.9634,
+            "view_m": 1,
+            "score_m": 3.5301,
+            "sale_price": 58000.0,
+            "suggested_price": 139900.0,
+            "margin_abs": 81900.0,
+            "margin_rel": 0.5854,
+            "stock": 1.0,
+            "demand_users": 0,
+            "demand_units": 0.0,
+            "p_source": "posterior"
+          },
+          {
+            "cluster_id": 629603,
+            "title": "smarth g force",
+            "k": 1,
+            "s_ci90": [
+              1,
+              1
+            ],
+            "p_le_m": 0.9634,
+            "view_m": 1,
+            "score_m": 3.5301,
+            "sale_price": 190000.0,
+            "suggested_price": 280000.0,
+            "margin_abs": 90000.0,
+            "margin_rel": 0.3214,
+            "stock": 148.0,
+            "demand_users": 0,
+            "demand_units": 0.0,
+            "p_source": "posterior"
+          },
+          {
+            "cluster_id": 633008,
+            "title": "chaqueta italiana importada",
+            "k": 1,
+            "s_ci90": [
+              1,
+              1
+            ],
+            "p_le_m": 0.9634,
+            "view_m": 1,
+            "score_m": 3.5301,
+            "sale_price": 100500.0,
+            "suggested_price": 190000.0,
+            "margin_abs": 89500.0,
+            "margin_rel": 0.4711,
+            "stock": 538.0,
+            "demand_users": 0,
+            "demand_units": 0.0,
+            "p_source": "posterior"
+          },
+          {
+            "cluster_id": 643093,
+            "title": "2 combo reloj + perfume",
+            "k": 1,
+            "s_ci90": [
+              1,
+              1
+            ],
+            "p_le_m": 0.9634,
+            "view_m": 1,
+            "score_m": 3.5301,
+            "sale_price": 105000.0,
+            "suggested_price": 230000.0,
+            "margin_abs": 125000.0,
+            "margin_rel": 0.5435,
+            "stock": 894.0,
+            "demand_users": 0,
+            "demand_units": 0.0,
+            "p_source": "posterior"
+          },
+          {
+            "cluster_id": 656761,
+            "title": "camilla masaje profesional plegable",
+            "k": 1,
+            "s_ci90": [
+              1,
+              1
+            ],
+            "p_le_m": 0.9634,
+            "view_m": 1,
+            "score_m": 3.5301,
+            "sale_price": 359900.0,
+            "suggested_price": 600000.0,
+            "margin_abs": 240100.0,
+            "margin_rel": 0.4002,
+            "stock": 494.0,
+            "demand_users": 0,
+            "demand_units": 0.0,
+            "p_source": "posterior"
+          },
+          {
+            "cluster_id": 666892,
+            "title": "semi gaban formal grecia",
+            "k": 1,
+            "s_ci90": [
+              1,
+              1
+            ],
+            "p_le_m": 0.9634,
+            "view_m": 1,
+            "score_m": 3.5301,
+            "sale_price": 103000.0,
+            "suggested_price": 185000.0,
+            "margin_abs": 82000.0,
+            "margin_rel": 0.4432,
+            "stock": 734.0,
+            "demand_users": 0,
+            "demand_units": 0.0,
+            "p_source": "posterior"
+          },
+          {
+            "cluster_id": 669551,
+            "title": "chaqueta beisbolera california",
+            "k": 1,
+            "s_ci90": [
+              1,
+              1
+            ],
+            "p_le_m": 0.9634,
+            "view_m": 1,
+            "score_m": 3.5301,
+            "sale_price": 95500.0,
+            "suggested_price": 180000.0,
+            "margin_abs": 84500.0,
+            "margin_rel": 0.4694,
+            "stock": 370.0,
+            "demand_users": 0,
+            "demand_units": 0.0,
+            "p_source": "posterior"
+          }
+        ],
+        "top_new_at_m": [
+          {
+            "cluster_id": 622147,
+            "title": "reloj kairos dama pulso en acero",
+            "k": 1,
+            "s_ci90": [
+              1,
+              1
+            ],
+            "p_le_m": 0.9634,
+            "view_m": 1,
+            "score_m": 3.5301,
+            "sale_price": 97580.0,
+            "suggested_price": 225000.0,
+            "margin_abs": 127420.0,
+            "margin_rel": 0.5663,
+            "stock": 285.0,
+            "demand_users": 0,
+            "demand_units": 0.0,
+            "p_source": "posterior"
+          },
+          {
+            "cluster_id": 625955,
+            "title": "reloj reward metal cronografo",
+            "k": 1,
+            "s_ci90": [
+              1,
+              1
+            ],
+            "p_le_m": 0.9634,
+            "view_m": 1,
+            "score_m": 3.5301,
+            "sale_price": 90000.0,
+            "suggested_price": 180000.0,
+            "margin_abs": 90000.0,
+            "margin_rel": 0.5,
+            "stock": 11.0,
+            "demand_users": 0,
+            "demand_units": 0.0,
+            "p_source": "posterior"
+          },
+          {
+            "cluster_id": 627163,
+            "title": "dispensador papel dropi cup",
+            "k": 1,
+            "s_ci90": [
+              1,
+              1
+            ],
+            "p_le_m": 0.9634,
+            "view_m": 1,
+            "score_m": 3.5301,
+            "sale_price": 40000.0,
+            "suggested_price": 200000.0,
+            "margin_abs": 160000.0,
+            "margin_rel": 0.8,
+            "stock": 165.0,
+            "demand_users": 0,
+            "demand_units": 0.0,
+            "p_source": "posterior"
+          },
+          {
+            "cluster_id": 629302,
+            "title": "k5 reloj matrix + linterna y multiherram",
+            "k": 1,
+            "s_ci90": [
+              1,
+              1
+            ],
+            "p_le_m": 0.9634,
+            "view_m": 1,
+            "score_m": 3.5301,
+            "sale_price": 58000.0,
+            "suggested_price": 139900.0,
+            "margin_abs": 81900.0,
+            "margin_rel": 0.5854,
+            "stock": 1.0,
+            "demand_users": 0,
+            "demand_units": 0.0,
+            "p_source": "posterior"
+          },
+          {
+            "cluster_id": 629603,
+            "title": "smarth g force",
+            "k": 1,
+            "s_ci90": [
+              1,
+              1
+            ],
+            "p_le_m": 0.9634,
+            "view_m": 1,
+            "score_m": 3.5301,
+            "sale_price": 190000.0,
+            "suggested_price": 280000.0,
+            "margin_abs": 90000.0,
+            "margin_rel": 0.3214,
+            "stock": 148.0,
+            "demand_users": 0,
+            "demand_units": 0.0,
+            "p_source": "posterior"
+          },
+          {
+            "cluster_id": 633008,
+            "title": "chaqueta italiana importada",
+            "k": 1,
+            "s_ci90": [
+              1,
+              1
+            ],
+            "p_le_m": 0.9634,
+            "view_m": 1,
+            "score_m": 3.5301,
+            "sale_price": 100500.0,
+            "suggested_price": 190000.0,
+            "margin_abs": 89500.0,
+            "margin_rel": 0.4711,
+            "stock": 538.0,
+            "demand_users": 0,
+            "demand_units": 0.0,
+            "p_source": "posterior"
+          },
+          {
+            "cluster_id": 643093,
+            "title": "2 combo reloj + perfume",
+            "k": 1,
+            "s_ci90": [
+              1,
+              1
+            ],
+            "p_le_m": 0.9634,
+            "view_m": 1,
+            "score_m": 3.5301,
+            "sale_price": 105000.0,
+            "suggested_price": 230000.0,
+            "margin_abs": 125000.0,
+            "margin_rel": 0.5435,
+            "stock": 894.0,
+            "demand_users": 0,
+            "demand_units": 0.0,
+            "p_source": "posterior"
+          },
+          {
+            "cluster_id": 656761,
+            "title": "camilla masaje profesional plegable",
+            "k": 1,
+            "s_ci90": [
+              1,
+              1
+            ],
+            "p_le_m": 0.9634,
+            "view_m": 1,
+            "score_m": 3.5301,
+            "sale_price": 359900.0,
+            "suggested_price": 600000.0,
+            "margin_abs": 240100.0,
+            "margin_rel": 0.4002,
+            "stock": 494.0,
+            "demand_users": 0,
+            "demand_units": 0.0,
+            "p_source": "posterior"
+          },
+          {
+            "cluster_id": 666892,
+            "title": "semi gaban formal grecia",
+            "k": 1,
+            "s_ci90": [
+              1,
+              1
+            ],
+            "p_le_m": 0.9634,
+            "view_m": 1,
+            "score_m": 3.5301,
+            "sale_price": 103000.0,
+            "suggested_price": 185000.0,
+            "margin_abs": 82000.0,
+            "margin_rel": 0.4432,
+            "stock": 734.0,
+            "demand_users": 0,
+            "demand_units": 0.0,
+            "p_source": "posterior"
+          },
+          {
+            "cluster_id": 669551,
+            "title": "chaqueta beisbolera california",
+            "k": 1,
+            "s_ci90": [
+              1,
+              1
+            ],
+            "p_le_m": 0.9634,
+            "view_m": 1,
+            "score_m": 3.5301,
+            "sale_price": 95500.0,
+            "suggested_price": 180000.0,
+            "margin_abs": 84500.0,
+            "margin_rel": 0.4694,
+            "stock": 370.0,
+            "demand_users": 0,
+            "demand_units": 0.0,
+            "p_source": "posterior"
+          }
+        ]
+      },
+      "2": {
+        "view": 65430,
+        "deliverable": 26890,
+        "deliverable_with_demand": 757,
+        "deliverable_by_k": {
+          "1": 26483,
+          "2": 407
+        },
+        "deliverable_new_at_m": 4840,
+        "gate_failed": {
+          "margen_absoluto_bajo": 26743,
+          "margen_bajo": 14405,
+          "margen_desconocido": 6317,
+          "sin_foto": 2230,
+          "sin_stock": 7,
+          "titulo_generico": 5024
+        },
+        "top": [
+          {
+            "cluster_id": 622147,
+            "title": "reloj kairos dama pulso en acero",
+            "k": 1,
+            "s_ci90": [
+              1,
+              1
+            ],
+            "p_le_m": 0.9959,
+            "view_m": 1,
+            "score_m": 5.5301,
+            "sale_price": 97580.0,
+            "suggested_price": 225000.0,
+            "margin_abs": 127420.0,
+            "margin_rel": 0.5663,
+            "stock": 285.0,
+            "demand_users": 0,
+            "demand_units": 0.0,
+            "p_source": "posterior"
+          },
+          {
+            "cluster_id": 625955,
+            "title": "reloj reward metal cronografo",
+            "k": 1,
+            "s_ci90": [
+              1,
+              1
+            ],
+            "p_le_m": 0.9959,
+            "view_m": 1,
+            "score_m": 5.5301,
+            "sale_price": 90000.0,
+            "suggested_price": 180000.0,
+            "margin_abs": 90000.0,
+            "margin_rel": 0.5,
+            "stock": 11.0,
+            "demand_users": 0,
+            "demand_units": 0.0,
+            "p_source": "posterior"
+          },
+          {
+            "cluster_id": 627163,
+            "title": "dispensador papel dropi cup",
+            "k": 1,
+            "s_ci90": [
+              1,
+              1
+            ],
+            "p_le_m": 0.9959,
+            "view_m": 1,
+            "score_m": 5.5301,
+            "sale_price": 40000.0,
+            "suggested_price": 200000.0,
+            "margin_abs": 160000.0,
+            "margin_rel": 0.8,
+            "stock": 165.0,
+            "demand_users": 0,
+            "demand_units": 0.0,
+            "p_source": "posterior"
+          },
+          {
+            "cluster_id": 629302,
+            "title": "k5 reloj matrix + linterna y multiherram",
+            "k": 1,
+            "s_ci90": [
+              1,
+              1
+            ],
+            "p_le_m": 0.9959,
+            "view_m": 1,
+            "score_m": 5.5301,
+            "sale_price": 58000.0,
+            "suggested_price": 139900.0,
+            "margin_abs": 81900.0,
+            "margin_rel": 0.5854,
+            "stock": 1.0,
+            "demand_users": 0,
+            "demand_units": 0.0,
+            "p_source": "posterior"
+          },
+          {
+            "cluster_id": 629603,
+            "title": "smarth g force",
+            "k": 1,
+            "s_ci90": [
+              1,
+              1
+            ],
+            "p_le_m": 0.9959,
+            "view_m": 1,
+            "score_m": 5.5301,
+            "sale_price": 190000.0,
+            "suggested_price": 280000.0,
+            "margin_abs": 90000.0,
+            "margin_rel": 0.3214,
+            "stock": 148.0,
+            "demand_users": 0,
+            "demand_units": 0.0,
+            "p_source": "posterior"
+          },
+          {
+            "cluster_id": 633008,
+            "title": "chaqueta italiana importada",
+            "k": 1,
+            "s_ci90": [
+              1,
+              1
+            ],
+            "p_le_m": 0.9959,
+            "view_m": 1,
+            "score_m": 5.5301,
+            "sale_price": 100500.0,
+            "suggested_price": 190000.0,
+            "margin_abs": 89500.0,
+            "margin_rel": 0.4711,
+            "stock": 538.0,
+            "demand_users": 0,
+            "demand_units": 0.0,
+            "p_source": "posterior"
+          },
+          {
+            "cluster_id": 643093,
+            "title": "2 combo reloj + perfume",
+            "k": 1,
+            "s_ci90": [
+              1,
+              1
+            ],
+            "p_le_m": 0.9959,
+            "view_m": 1,
+            "score_m": 5.5301,
+            "sale_price": 105000.0,
+            "suggested_price": 230000.0,
+            "margin_abs": 125000.0,
+            "margin_rel": 0.5435,
+            "stock": 894.0,
+            "demand_users": 0,
+            "demand_units": 0.0,
+            "p_source": "posterior"
+          },
+          {
+            "cluster_id": 656761,
+            "title": "camilla masaje profesional plegable",
+            "k": 1,
+            "s_ci90": [
+              1,
+              1
+            ],
+            "p_le_m": 0.9959,
+            "view_m": 1,
+            "score_m": 5.5301,
+            "sale_price": 359900.0,
+            "suggested_price": 600000.0,
+            "margin_abs": 240100.0,
+            "margin_rel": 0.4002,
+            "stock": 494.0,
+            "demand_users": 0,
+            "demand_units": 0.0,
+            "p_source": "posterior"
+          },
+          {
+            "cluster_id": 666892,
+            "title": "semi gaban formal grecia",
+            "k": 1,
+            "s_ci90": [
+              1,
+              1
+            ],
+            "p_le_m": 0.9959,
+            "view_m": 1,
+            "score_m": 5.5301,
+            "sale_price": 103000.0,
+            "suggested_price": 185000.0,
+            "margin_abs": 82000.0,
+            "margin_rel": 0.4432,
+            "stock": 734.0,
+            "demand_users": 0,
+            "demand_units": 0.0,
+            "p_source": "posterior"
+          },
+          {
+            "cluster_id": 669551,
+            "title": "chaqueta beisbolera california",
+            "k": 1,
+            "s_ci90": [
+              1,
+              1
+            ],
+            "p_le_m": 0.9959,
+            "view_m": 1,
+            "score_m": 5.5301,
+            "sale_price": 95500.0,
+            "suggested_price": 180000.0,
+            "margin_abs": 84500.0,
+            "margin_rel": 0.4694,
+            "stock": 370.0,
+            "demand_users": 0,
+            "demand_units": 0.0,
+            "p_source": "posterior"
+          }
+        ],
+        "top_new_at_m": [
+          {
+            "cluster_id": 627168,
+            "title": "reloj joefox metalico hombre dig",
+            "k": 1,
+            "s_ci90": [
+              1,
+              2
+            ],
+            "p_le_m": 0.9559,
+            "view_m": 2,
+            "score_m": 3.5301,
+            "sale_price": 62000.0,
+            "suggested_price": 159900.0,
+            "margin_abs": 97900.0,
+            "margin_rel": 0.6123,
+            "stock": 90.0,
+            "demand_users": 0,
+            "demand_units": 0.0,
+            "p_source": "posterior"
+          },
+          {
+            "cluster_id": 627198,
+            "title": "reloj joefox metalico hombre dig",
+            "k": 1,
+            "s_ci90": [
+              1,
+              2
+            ],
+            "p_le_m": 0.9559,
+            "view_m": 2,
+            "score_m": 3.5301,
+            "sale_price": 62000.0,
+            "suggested_price": 159900.0,
+            "margin_abs": 97900.0,
+            "margin_rel": 0.6123,
+            "stock": 147.0,
+            "demand_users": 0,
+            "demand_units": 0.0,
+            "p_source": "posterior"
+          },
+          {
+            "cluster_id": 647749,
+            "title": "combo cloudy x2",
+            "k": 1,
+            "s_ci90": [
+              1,
+              2
+            ],
+            "p_le_m": 0.9559,
+            "view_m": 2,
+            "score_m": 3.5101,
+            "sale_price": 46000.0,
+            "suggested_price": 150000.0,
+            "margin_abs": 104000.0,
+            "margin_rel": 0.6933,
+            "stock": 300.0,
+            "demand_users": 0,
+            "demand_units": 0.0,
+            "p_source": "posterior"
+          },
+          {
+            "cluster_id": 658365,
+            "title": "set de baño de lujo dorado",
+            "k": 1,
+            "s_ci90": [
+              1,
+              2
+            ],
+            "p_le_m": 0.9512,
+            "view_m": 2,
+            "score_m": 3.5001,
+            "sale_price": 763333.0,
+            "suggested_price": 962000.0,
+            "margin_abs": 198667.0,
+            "margin_rel": 0.2065,
+            "stock": 20.0,
+            "demand_users": 0,
+            "demand_units": 0.0,
+            "p_source": "posterior"
+          },
+          {
+            "cluster_id": 702812,
+            "title": "piano con microfono y conexión mp3",
+            "k": 1,
+            "s_ci90": [
+              1,
+              2
+            ],
+            "p_le_m": 0.95,
+            "view_m": 2,
+            "score_m": 3.5001,
+            "sale_price": 320000.0,
+            "suggested_price": 430000.0,
+            "margin_abs": 110000.0,
+            "margin_rel": 0.2558,
+            "stock": 99.0,
+            "demand_users": 0,
+            "demand_units": 0.0,
+            "p_source": "posterior"
+          },
+          {
+            "cluster_id": 637411,
+            "title": "reloj joefox tablero magico mall",
+            "k": 1,
+            "s_ci90": [
+              1,
+              2
+            ],
+            "p_le_m": 0.9509,
+            "view_m": 2,
+            "score_m": 3.43009,
+            "sale_price": 46500.0,
+            "suggested_price": 110000.0,
+            "margin_abs": 72000.0,
+            "margin_rel": 0.6545,
+            "stock": 780.0,
+            "demand_users": 0,
+            "demand_units": 0.0,
+            "p_source": "posterior"
+          },
+          {
+            "cluster_id": 687138,
+            "title": "colección combo vélez dama",
+            "k": 1,
+            "s_ci90": [
+              1,
+              2
+            ],
+            "p_le_m": 0.9536,
+            "view_m": 2,
+            "score_m": 3.43008875,
+            "sale_price": 119000.0,
+            "suggested_price": 190000.0,
+            "margin_abs": 71000.0,
+            "margin_rel": 0.3737,
+            "stock": 89660.0,
+            "demand_users": 0,
+            "demand_units": 0.0,
+            "p_source": "posterior"
+          },
+          {
+            "cluster_id": 637589,
+            "title": "mini motosierra de mano portátil",
+            "k": 1,
+            "s_ci90": [
+              1,
+              2
+            ],
+            "p_le_m": 0.9559,
+            "view_m": 2,
+            "score_m": 3.4200625,
+            "sale_price": 80000.0,
+            "suggested_price": 130000.0,
+            "margin_abs": 50000.0,
+            "margin_rel": 0.3846,
+            "stock": 100.0,
+            "demand_users": 0,
+            "demand_units": 0.0,
+            "p_source": "posterior"
+          },
+          {
+            "cluster_id": 715261,
+            "title": "combo reloj q9 ultra 2 max",
+            "k": 1,
+            "s_ci90": [
+              1,
+              2
+            ],
+            "p_le_m": 0.9559,
+            "view_m": 2,
+            "score_m": 3.420050625,
+            "sale_price": 46500.0,
+            "suggested_price": 87000.0,
+            "margin_abs": 40500.0,
+            "margin_rel": 0.4655,
+            "stock": 250.0,
+            "demand_users": 0,
+            "demand_units": 0.0,
+            "p_source": "posterior"
+          },
+          {
+            "cluster_id": 708402,
+            "title": "ginseng duo + roll on set",
+            "k": 1,
+            "s_ci90": [
+              1,
+              2
+            ],
+            "p_le_m": 0.956,
+            "view_m": 2,
+            "score_m": 3.42005,
+            "sale_price": 25000.0,
+            "suggested_price": 65000.0,
+            "margin_abs": 40000.0,
+            "margin_rel": 0.6154,
+            "stock": 1839.0,
+            "demand_users": 1,
+            "demand_units": 214.0,
+            "p_source": "posterior"
+          }
+        ]
+      },
+      "3": {
+        "view": 72851,
+        "deliverable": 30138,
+        "deliverable_with_demand": 847,
+        "deliverable_by_k": {
+          "1": 29392,
+          "2": 746
+        },
+        "deliverable_new_at_m": 3248,
+        "gate_failed": {
+          "margen_absoluto_bajo": 29673,
+          "margen_bajo": 16182,
+          "margen_desconocido": 7035,
+          "sin_foto": 2358,
+          "sin_stock": 7,
+          "titulo_generico": 5468
+        },
+        "top": [
+          {
+            "cluster_id": 622147,
+            "title": "reloj kairos dama pulso en acero",
+            "k": 1,
+            "s_ci90": [
+              1,
+              1
+            ],
+            "p_le_m": 0.9995,
+            "view_m": 1,
+            "score_m": 5.5301,
+            "sale_price": 97580.0,
+            "suggested_price": 225000.0,
+            "margin_abs": 127420.0,
+            "margin_rel": 0.5663,
+            "stock": 285.0,
+            "demand_users": 0,
+            "demand_units": 0.0,
+            "p_source": "posterior"
+          },
+          {
+            "cluster_id": 625955,
+            "title": "reloj reward metal cronografo",
+            "k": 1,
+            "s_ci90": [
+              1,
+              1
+            ],
+            "p_le_m": 0.9995,
+            "view_m": 1,
+            "score_m": 5.5301,
+            "sale_price": 90000.0,
+            "suggested_price": 180000.0,
+            "margin_abs": 90000.0,
+            "margin_rel": 0.5,
+            "stock": 11.0,
+            "demand_users": 0,
+            "demand_units": 0.0,
+            "p_source": "posterior"
+          },
+          {
+            "cluster_id": 627163,
+            "title": "dispensador papel dropi cup",
+            "k": 1,
+            "s_ci90": [
+              1,
+              1
+            ],
+            "p_le_m": 0.9995,
+            "view_m": 1,
+            "score_m": 5.5301,
+            "sale_price": 40000.0,
+            "suggested_price": 200000.0,
+            "margin_abs": 160000.0,
+            "margin_rel": 0.8,
+            "stock": 165.0,
+            "demand_users": 0,
+            "demand_units": 0.0,
+            "p_source": "posterior"
+          },
+          {
+            "cluster_id": 629302,
+            "title": "k5 reloj matrix + linterna y multiherram",
+            "k": 1,
+            "s_ci90": [
+              1,
+              1
+            ],
+            "p_le_m": 0.9995,
+            "view_m": 1,
+            "score_m": 5.5301,
+            "sale_price": 58000.0,
+            "suggested_price": 139900.0,
+            "margin_abs": 81900.0,
+            "margin_rel": 0.5854,
+            "stock": 1.0,
+            "demand_users": 0,
+            "demand_units": 0.0,
+            "p_source": "posterior"
+          },
+          {
+            "cluster_id": 629603,
+            "title": "smarth g force",
+            "k": 1,
+            "s_ci90": [
+              1,
+              1
+            ],
+            "p_le_m": 0.9995,
+            "view_m": 1,
+            "score_m": 5.5301,
+            "sale_price": 190000.0,
+            "suggested_price": 280000.0,
+            "margin_abs": 90000.0,
+            "margin_rel": 0.3214,
+            "stock": 148.0,
+            "demand_users": 0,
+            "demand_units": 0.0,
+            "p_source": "posterior"
+          },
+          {
+            "cluster_id": 633008,
+            "title": "chaqueta italiana importada",
+            "k": 1,
+            "s_ci90": [
+              1,
+              1
+            ],
+            "p_le_m": 0.9995,
+            "view_m": 1,
+            "score_m": 5.5301,
+            "sale_price": 100500.0,
+            "suggested_price": 190000.0,
+            "margin_abs": 89500.0,
+            "margin_rel": 0.4711,
+            "stock": 538.0,
+            "demand_users": 0,
+            "demand_units": 0.0,
+            "p_source": "posterior"
+          },
+          {
+            "cluster_id": 643093,
+            "title": "2 combo reloj + perfume",
+            "k": 1,
+            "s_ci90": [
+              1,
+              1
+            ],
+            "p_le_m": 0.9995,
+            "view_m": 1,
+            "score_m": 5.5301,
+            "sale_price": 105000.0,
+            "suggested_price": 230000.0,
+            "margin_abs": 125000.0,
+            "margin_rel": 0.5435,
+            "stock": 894.0,
+            "demand_users": 0,
+            "demand_units": 0.0,
+            "p_source": "posterior"
+          },
+          {
+            "cluster_id": 656761,
+            "title": "camilla masaje profesional plegable",
+            "k": 1,
+            "s_ci90": [
+              1,
+              1
+            ],
+            "p_le_m": 0.9995,
+            "view_m": 1,
+            "score_m": 5.5301,
+            "sale_price": 359900.0,
+            "suggested_price": 600000.0,
+            "margin_abs": 240100.0,
+            "margin_rel": 0.4002,
+            "stock": 494.0,
+            "demand_users": 0,
+            "demand_units": 0.0,
+            "p_source": "posterior"
+          },
+          {
+            "cluster_id": 666892,
+            "title": "semi gaban formal grecia",
+            "k": 1,
+            "s_ci90": [
+              1,
+              1
+            ],
+            "p_le_m": 0.9995,
+            "view_m": 1,
+            "score_m": 5.5301,
+            "sale_price": 103000.0,
+            "suggested_price": 185000.0,
+            "margin_abs": 82000.0,
+            "margin_rel": 0.4432,
+            "stock": 734.0,
+            "demand_users": 0,
+            "demand_units": 0.0,
+            "p_source": "posterior"
+          },
+          {
+            "cluster_id": 669551,
+            "title": "chaqueta beisbolera california",
+            "k": 1,
+            "s_ci90": [
+              1,
+              1
+            ],
+            "p_le_m": 0.9995,
+            "view_m": 1,
+            "score_m": 5.5301,
+            "sale_price": 95500.0,
+            "suggested_price": 180000.0,
+            "margin_abs": 84500.0,
+            "margin_rel": 0.4694,
+            "stock": 370.0,
+            "demand_users": 0,
+            "demand_units": 0.0,
+            "p_source": "posterior"
+          }
+        ],
+        "top_new_at_m": [
+          {
+            "cluster_id": 665693,
+            "title": "combo shilajit electric original",
+            "k": 2,
+            "s_ci90": [
+              2,
+              3
+            ],
+            "p_le_m": 0.9552,
+            "view_m": 3,
+            "score_m": 3.5301,
+            "sale_price": 40000.0,
+            "suggested_price": 120000.0,
+            "margin_abs": 80000.0,
+            "margin_rel": 0.6667,
+            "stock": 1199.0,
+            "demand_users": 0,
+            "demand_units": 0.0,
+            "p_source": "posterior"
+          },
+          {
+            "cluster_id": 693917,
+            "title": "chocolatera portátil 4 en 1 eléctrica",
+            "k": 2,
+            "s_ci90": [
+              2,
+              3
+            ],
+            "p_le_m": 0.9552,
+            "view_m": 3,
+            "score_m": 3.5301,
+            "sale_price": 165950.0,
+            "suggested_price": 259950.0,
+            "margin_abs": 94000.0,
+            "margin_rel": 0.3376,
+            "stock": 299.0,
+            "demand_users": 0,
+            "demand_units": 0.0,
+            "p_source": "posterior"
+          },
+          {
+            "cluster_id": 636276,
+            "title": "piscina de pelotas grande",
+            "k": 2,
+            "s_ci90": [
+              2,
+              3
+            ],
+            "p_le_m": 0.9552,
+            "view_m": 3,
+            "score_m": 3.5101,
+            "sale_price": 764900.0,
+            "suggested_price": 979900.0,
+            "margin_abs": 250000.0,
+            "margin_rel": 0.2942,
+            "stock": 2100.0,
+            "demand_users": 0,
+            "demand_units": 0.0,
+            "p_source": "posterior"
+          },
+          {
+            "cluster_id": 721567,
+            "title": "tablet inteligente para niños",
+            "k": 2,
+            "s_ci90": [
+              1,
+              3
+            ],
+            "p_le_m": 0.9531,
+            "view_m": 3,
+            "score_m": 3.5101,
+            "sale_price": 185724.0,
+            "suggested_price": 290800.0,
+            "margin_abs": 105076.0,
+            "margin_rel": 0.3084,
+            "stock": 104.0,
+            "demand_users": 0,
+            "demand_units": 0.0,
+            "p_source": "posterior"
+          },
+          {
+            "cluster_id": 689068,
+            "title": "buzo cuello alto carro ferrari bordado",
+            "k": 2,
+            "s_ci90": [
+              1,
+              3
+            ],
+            "p_le_m": 0.9531,
+            "view_m": 3,
+            "score_m": 3.430065,
+            "sale_price": 78000.0,
+            "suggested_price": 130000.0,
+            "margin_abs": 52000.0,
+            "margin_rel": 0.4,
+            "stock": 5624.0,
+            "demand_users": 0,
+            "demand_units": 0.0,
+            "p_source": "posterior"
+          },
+          {
+            "cluster_id": 686318,
+            "title": "buzo cuello alto moto honda estampado",
+            "k": 2,
+            "s_ci90": [
+              1,
+              3
+            ],
+            "p_le_m": 0.9533,
+            "view_m": 3,
+            "score_m": 3.4300625,
+            "sale_price": 75000.0,
+            "suggested_price": 125000.0,
+            "margin_abs": 50000.0,
+            "margin_rel": 0.4,
+            "stock": 4595.0,
+            "demand_users": 0,
+            "demand_units": 0.0,
+            "p_source": "posterior"
+          },
+          {
+            "cluster_id": 732558,
+            "title": "falda short gris clasica rigida",
+            "k": 2,
+            "s_ci90": [
+              1,
+              3
+            ],
+            "p_le_m": 0.9531,
+            "view_m": 3,
+            "score_m": 3.4200875,
+            "sale_price": 65000.0,
+            "suggested_price": 135000.0,
+            "margin_abs": 70000.0,
+            "margin_rel": 0.5185,
+            "stock": 266.0,
+            "demand_users": 0,
+            "demand_units": 0.0,
+            "p_source": "posterior"
+          },
+          {
+            "cluster_id": 626452,
+            "title": "gafas mont blanc v99",
+            "k": 2,
+            "s_ci90": [
+              1,
+              3
+            ],
+            "p_le_m": 0.9509,
+            "view_m": 3,
+            "score_m": 3.4200825,
+            "sale_price": 34000.0,
+            "suggested_price": 100000.0,
+            "margin_abs": 70000.0,
+            "margin_rel": 0.7,
+            "stock": 699.0,
+            "demand_users": 0,
+            "demand_units": 0.0,
+            "p_source": "posterior"
+          },
+          {
+            "cluster_id": 653451,
+            "title": "rlx submariner dorado + aviator negra",
+            "k": 2,
+            "s_ci90": [
+              1,
+              3
+            ],
+            "p_le_m": 0.9531,
+            "view_m": 3,
+            "score_m": 3.410075,
+            "sale_price": 82500.0,
+            "suggested_price": 142500.0,
+            "margin_abs": 60000.0,
+            "margin_rel": 0.4196,
+            "stock": 541.0,
+            "demand_users": 0,
+            "demand_units": 0.0,
+            "p_source": "posterior"
+          },
+          {
+            "cluster_id": 660577,
+            "title": "guantes de boxeo everlast originales",
+            "k": 2,
+            "s_ci90": [
+              1,
+              3
+            ],
+            "p_le_m": 0.9531,
+            "view_m": 3,
+            "score_m": 3.410074969,
+            "sale_price": 169500.0,
+            "suggested_price": 229475.0,
+            "margin_abs": 59975.0,
+            "margin_rel": 0.2601,
+            "stock": 196.0,
+            "demand_users": 0,
+            "demand_units": 0.0,
+            "p_source": "posterior"
+          }
+        ]
+      },
+      "4": {
+        "view": 78700,
+        "deliverable": 32716,
+        "deliverable_with_demand": 943,
+        "deliverable_by_k": {
+          "1": 31688,
+          "2": 1001,
+          "3": 27
+        },
+        "deliverable_new_at_m": 2578,
+        "gate_failed": {
+          "margen_absoluto_bajo": 31959,
+          "margen_bajo": 17579,
+          "margen_desconocido": 7586,
+          "sin_foto": 2456,
+          "sin_stock": 8,
+          "titulo_generico": 5858
+        },
+        "top": [
+          {
+            "cluster_id": 622147,
+            "title": "reloj kairos dama pulso en acero",
+            "k": 1,
+            "s_ci90": [
+              1,
+              1
+            ],
+            "p_le_m": 0.9999,
+            "view_m": 1,
+            "score_m": 5.5301,
+            "sale_price": 97580.0,
+            "suggested_price": 225000.0,
+            "margin_abs": 127420.0,
+            "margin_rel": 0.5663,
+            "stock": 285.0,
+            "demand_users": 0,
+            "demand_units": 0.0,
+            "p_source": "posterior"
+          },
+          {
+            "cluster_id": 625955,
+            "title": "reloj reward metal cronografo",
+            "k": 1,
+            "s_ci90": [
+              1,
+              1
+            ],
+            "p_le_m": 0.9999,
+            "view_m": 1,
+            "score_m": 5.5301,
+            "sale_price": 90000.0,
+            "suggested_price": 180000.0,
+            "margin_abs": 90000.0,
+            "margin_rel": 0.5,
+            "stock": 11.0,
+            "demand_users": 0,
+            "demand_units": 0.0,
+            "p_source": "posterior"
+          },
+          {
+            "cluster_id": 627163,
+            "title": "dispensador papel dropi cup",
+            "k": 1,
+            "s_ci90": [
+              1,
+              1
+            ],
+            "p_le_m": 0.9999,
+            "view_m": 1,
+            "score_m": 5.5301,
+            "sale_price": 40000.0,
+            "suggested_price": 200000.0,
+            "margin_abs": 160000.0,
+            "margin_rel": 0.8,
+            "stock": 165.0,
+            "demand_users": 0,
+            "demand_units": 0.0,
+            "p_source": "posterior"
+          },
+          {
+            "cluster_id": 629302,
+            "title": "k5 reloj matrix + linterna y multiherram",
+            "k": 1,
+            "s_ci90": [
+              1,
+              1
+            ],
+            "p_le_m": 0.9999,
+            "view_m": 1,
+            "score_m": 5.5301,
+            "sale_price": 58000.0,
+            "suggested_price": 139900.0,
+            "margin_abs": 81900.0,
+            "margin_rel": 0.5854,
+            "stock": 1.0,
+            "demand_users": 0,
+            "demand_units": 0.0,
+            "p_source": "posterior"
+          },
+          {
+            "cluster_id": 629603,
+            "title": "smarth g force",
+            "k": 1,
+            "s_ci90": [
+              1,
+              1
+            ],
+            "p_le_m": 0.9999,
+            "view_m": 1,
+            "score_m": 5.5301,
+            "sale_price": 190000.0,
+            "suggested_price": 280000.0,
+            "margin_abs": 90000.0,
+            "margin_rel": 0.3214,
+            "stock": 148.0,
+            "demand_users": 0,
+            "demand_units": 0.0,
+            "p_source": "posterior"
+          },
+          {
+            "cluster_id": 633008,
+            "title": "chaqueta italiana importada",
+            "k": 1,
+            "s_ci90": [
+              1,
+              1
+            ],
+            "p_le_m": 0.9999,
+            "view_m": 1,
+            "score_m": 5.5301,
+            "sale_price": 100500.0,
+            "suggested_price": 190000.0,
+            "margin_abs": 89500.0,
+            "margin_rel": 0.4711,
+            "stock": 538.0,
+            "demand_users": 0,
+            "demand_units": 0.0,
+            "p_source": "posterior"
+          },
+          {
+            "cluster_id": 643093,
+            "title": "2 combo reloj + perfume",
+            "k": 1,
+            "s_ci90": [
+              1,
+              1
+            ],
+            "p_le_m": 0.9999,
+            "view_m": 1,
+            "score_m": 5.5301,
+            "sale_price": 105000.0,
+            "suggested_price": 230000.0,
+            "margin_abs": 125000.0,
+            "margin_rel": 0.5435,
+            "stock": 894.0,
+            "demand_users": 0,
+            "demand_units": 0.0,
+            "p_source": "posterior"
+          },
+          {
+            "cluster_id": 656761,
+            "title": "camilla masaje profesional plegable",
+            "k": 1,
+            "s_ci90": [
+              1,
+              1
+            ],
+            "p_le_m": 0.9999,
+            "view_m": 1,
+            "score_m": 5.5301,
+            "sale_price": 359900.0,
+            "suggested_price": 600000.0,
+            "margin_abs": 240100.0,
+            "margin_rel": 0.4002,
+            "stock": 494.0,
+            "demand_users": 0,
+            "demand_units": 0.0,
+            "p_source": "posterior"
+          },
+          {
+            "cluster_id": 666892,
+            "title": "semi gaban formal grecia",
+            "k": 1,
+            "s_ci90": [
+              1,
+              1
+            ],
+            "p_le_m": 0.9999,
+            "view_m": 1,
+            "score_m": 5.5301,
+            "sale_price": 103000.0,
+            "suggested_price": 185000.0,
+            "margin_abs": 82000.0,
+            "margin_rel": 0.4432,
+            "stock": 734.0,
+            "demand_users": 0,
+            "demand_units": 0.0,
+            "p_source": "posterior"
+          },
+          {
+            "cluster_id": 669551,
+            "title": "chaqueta beisbolera california",
+            "k": 1,
+            "s_ci90": [
+              1,
+              1
+            ],
+            "p_le_m": 0.9999,
+            "view_m": 1,
+            "score_m": 5.5301,
+            "sale_price": 95500.0,
+            "suggested_price": 180000.0,
+            "margin_abs": 84500.0,
+            "margin_rel": 0.4694,
+            "stock": 370.0,
+            "demand_users": 0,
+            "demand_units": 0.0,
+            "p_source": "posterior"
+          }
+        ],
+        "top_new_at_m": [
+          {
+            "cluster_id": 674772,
+            "title": "parasol doble tela varilla metalica 2,6",
+            "k": 1,
+            "s_ci90": [
+              1,
+              5
+            ],
+            "p_le_m": 0.9101,
+            "view_m": 4,
+            "score_m": 2.5301,
+            "sale_price": 149900.0,
+            "suggested_price": 246900.0,
+            "margin_abs": 97000.0,
+            "margin_rel": 0.3929,
+            "stock": 1718.0,
+            "demand_users": 0,
+            "demand_units": 0.0,
+            "p_source": "posterior"
+          },
+          {
+            "cluster_id": 652179,
+            "title": "reloj diesel 4 hours",
+            "k": 1,
+            "s_ci90": [
+              1,
+              5
+            ],
+            "p_le_m": 0.9232,
+            "view_m": 4,
+            "score_m": 2.5201,
+            "sale_price": 65000.0,
+            "suggested_price": 150000.0,
+            "margin_abs": 85000.0,
+            "margin_rel": 0.5667,
+            "stock": 1.0,
+            "demand_users": 0,
+            "demand_units": 0.0,
+            "p_source": "posterior"
+          },
+          {
+            "cluster_id": 673106,
+            "title": "barra led rgb",
+            "k": 2,
+            "s_ci90": [
+              1,
+              5
+            ],
+            "p_le_m": 0.9161,
+            "view_m": 4,
+            "score_m": 2.5201,
+            "sale_price": 85500.0,
+            "suggested_price": 171000.0,
+            "margin_abs": 85500.0,
+            "margin_rel": 0.5,
+            "stock": 695.0,
+            "demand_users": 0,
+            "demand_units": 0.0,
+            "p_source": "posterior"
+          },
+          {
+            "cluster_id": 708597,
+            "title": "x3und fenogreco x60und fitovit",
+            "k": 1,
+            "s_ci90": [
+              2,
+              5
+            ],
+            "p_le_m": 0.9149,
+            "view_m": 4,
+            "score_m": 2.5201,
+            "sale_price": 60500.0,
+            "suggested_price": 149900.0,
+            "margin_abs": 89400.0,
+            "margin_rel": 0.6004,
+            "stock": 19995.0,
+            "demand_users": 0,
+            "demand_units": 0.0,
+            "p_source": "posterior"
+          },
+          {
+            "cluster_id": 644504,
+            "title": "chaqueta urbana",
+            "k": 1,
+            "s_ci90": [
+              1,
+              5
+            ],
+            "p_le_m": 0.9056,
+            "view_m": 4,
+            "score_m": 2.5201,
+            "sale_price": 105000.0,
+            "suggested_price": 189000.0,
+            "margin_abs": 84000.0,
+            "margin_rel": 0.4444,
+            "stock": 398.0,
+            "demand_users": 0,
+            "demand_units": 0.0,
+            "p_source": "posterior"
+          },
+          {
+            "cluster_id": 687496,
+            "title": "cadena clip oro laminado 18k",
+            "k": 1,
+            "s_ci90": [
+              1,
+              5
+            ],
+            "p_le_m": 0.9039,
+            "view_m": 4,
+            "score_m": 2.5201,
+            "sale_price": 96000.0,
+            "suggested_price": 180000.0,
+            "margin_abs": 84000.0,
+            "margin_rel": 0.4667,
+            "stock": 299.0,
+            "demand_users": 0,
+            "demand_units": 0.0,
+            "p_source": "posterior"
+          },
+          {
+            "cluster_id": 717597,
+            "title": "enterizo 2 piezas con accesorio",
+            "k": 1,
+            "s_ci90": [
+              1,
+              5
+            ],
+            "p_le_m": 0.9012,
+            "view_m": 4,
+            "score_m": 2.5201,
+            "sale_price": 90000.0,
+            "suggested_price": 170000.0,
+            "margin_abs": 80000.0,
+            "margin_rel": 0.4706,
+            "stock": 14982.0,
+            "demand_users": 0,
+            "demand_units": 0.0,
+            "p_source": "posterior"
+          },
+          {
+            "cluster_id": 663099,
+            "title": "dolce gabbana",
+            "k": 1,
+            "s_ci90": [
+              1,
+              5
+            ],
+            "p_le_m": 0.9004,
+            "view_m": 4,
+            "score_m": 2.5201,
+            "sale_price": 100000.0,
+            "suggested_price": 180000.0,
+            "margin_abs": 80000.0,
+            "margin_rel": 0.4444,
+            "stock": 100.0,
+            "demand_users": 0,
+            "demand_units": 0.0,
+            "p_source": "posterior"
+          },
+          {
+            "cluster_id": 665711,
+            "title": "shilajit gold panty comestible donas",
+            "k": 2,
+            "s_ci90": [
+              1,
+              5
+            ],
+            "p_le_m": 0.9342,
+            "view_m": 4,
+            "score_m": 2.5101,
+            "sale_price": 65000.0,
+            "suggested_price": 190000.0,
+            "margin_abs": 125000.0,
+            "margin_rel": 0.6579,
+            "stock": 2200.0,
+            "demand_users": 0,
+            "demand_units": 0.0,
+            "p_source": "posterior"
+          },
+          {
+            "cluster_id": 702060,
+            "title": "cabina de sonido sonivox 8 2",
+            "k": 1,
+            "s_ci90": [
+              1,
+              5
+            ],
+            "p_le_m": 0.929,
+            "view_m": 4,
+            "score_m": 2.5101,
+            "sale_price": 380000.0,
+            "suggested_price": 500000.0,
+            "margin_abs": 120000.0,
+            "margin_rel": 0.24,
+            "stock": 101.0,
+            "demand_users": 0,
+            "demand_units": 0.0,
+            "p_source": "posterior"
+          }
+        ]
+      }
+    },
+    "p_source": {
+      "posterior": 139919
+    },
+    "gate": {
+      "reused_from_ranking": 65430,
+      "computed": 74489,
+      "no_members": 0,
+      "not_evaluated": 0,
+      "ranking_version": "ranking-v3"
+    },
+    "demand": {
+      "clusters_with_demand": 4597,
+      "clusters_with_rotation": 3154
+    },
+    "written": {
+      "written": 139919,
+      "cleared": 0,
+      "missing_rows": 0
+    }
+  },
+  "written": {
+    "created": 142465,
+    "updated": 0,
+    "deleted": 0,
+    "tiers_changed": 0
+  },
+  "top10": [
+    {
+      "rank": 1,
+      "cluster_id": 676890,
+      "title": "balinera koy koy dtj",
+      "n_suppliers": 1,
+      "n_accounts": 1,
+      "p_low": 0.9959,
+      "p_low_lb": 0.9937,
+      "status": "VERIFIED",
+      "margin": 0.847,
+      "score": 1.0317
+    },
+    {
+      "rank": 2,
+      "cluster_id": 645771,
+      "title": "pin de uñas",
+      "n_suppliers": 1,
+      "n_accounts": 1,
+      "p_low": 0.9959,
+      "p_low_lb": 0.9937,
+      "status": "VERIFIED",
+      "margin": 0.883,
+      "score": 1.0313
+    },
+    {
+      "rank": 3,
+      "cluster_id": 688650,
+      "title": "cuadros religiosos en mdf",
+      "n_suppliers": 1,
+      "n_accounts": 1,
+      "p_low": 0.9959,
+      "p_low_lb": 0.9937,
+      "status": "VERIFIED",
+      "margin": 0.895,
+      "score": 1.0302
+    },
+    {
+      "rank": 4,
+      "cluster_id": 658458,
+      "title": "caiman mini",
+      "n_suppliers": 1,
+      "n_accounts": 1,
+      "p_low": 0.9959,
+      "p_low_lb": 0.9937,
+      "status": "VERIFIED",
+      "margin": 0.818,
+      "score": 1.0301
+    },
+    {
+      "rank": 5,
+      "cluster_id": 645809,
+      "title": "pines de uñas",
+      "n_suppliers": 1,
+      "n_accounts": 1,
+      "p_low": 0.9959,
+      "p_low_lb": 0.9937,
+      "status": "VERIFIED",
+      "margin": 0.9,
+      "score": 1.03
+    },
+    {
+      "rank": 6,
+      "cluster_id": 663982,
+      "title": "balinera pfi 6004 pfi dtj 50107109",
+      "n_suppliers": 1,
+      "n_accounts": 1,
+      "p_low": 0.9959,
+      "p_low_lb": 0.9937,
+      "status": "VERIFIED",
+      "margin": 0.817,
+      "score": 1.03
+    },
+    {
+      "rank": 7,
+      "cluster_id": 642032,
+      "title": "roll on purpura x 1",
+      "n_suppliers": 1,
+      "n_accounts": 2,
+      "p_low": 0.9959,
+      "p_low_lb": 0.9937,
+      "status": "VERIFIED",
+      "margin": 0.883,
+      "score": 1.0298
+    },
+    {
+      "rank": 8,
+      "cluster_id": 660766,
+      "title": "audifonos manoslibres speed song sg 151",
+      "n_suppliers": 1,
+      "n_accounts": 2,
+      "p_low": 0.9959,
+      "p_low_lb": 0.9937,
+      "status": "VERIFIED",
+      "margin": 0.883,
+      "score": 1.0297
+    },
+    {
+      "rank": 9,
+      "cluster_id": 677387,
+      "title": "x6 unidad lubricante sexual caliente 5g",
+      "n_suppliers": 1,
+      "n_accounts": 1,
+      "p_low": 0.9959,
+      "p_low_lb": 0.9937,
+      "status": "VERIFIED",
+      "margin": 0.733,
+      "score": 1.0296
+    },
+    {
+      "rank": 10,
+      "cluster_id": 745028,
+      "title": "regalo de amor y amistad bolso para dama",
+      "n_suppliers": 1,
+      "n_accounts": 3,
+      "p_low": 0.9959,
+      "p_low_lb": 0.9937,
+      "status": "VERIFIED",
+      "margin": 0.75,
+      "score": 1.0296
+    }
+  ]
+}

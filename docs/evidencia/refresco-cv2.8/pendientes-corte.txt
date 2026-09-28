@@ -1,0 +1,3 @@
+hora | pend_t | productos_t | productos
+07:12:40 | 2547 | 215838 | 219089
+-- 1 filas

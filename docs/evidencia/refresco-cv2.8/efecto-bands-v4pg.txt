@@ -1,0 +1,6 @@
+band | band_source | pares
+GRAY |  | 3689
+-- 1 filas
+clusters_con_par_pendiente_v4pg | candidatos | entregables | en_top100 | pares_dentro_del_mismo_cluster
+2196 | 20 | 3 | 0 | 22
+-- 1 filas

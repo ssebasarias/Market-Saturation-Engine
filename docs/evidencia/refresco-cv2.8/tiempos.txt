@@ -1,0 +1,35 @@
+START 3.1-normalize 2026-09-28 05:52:48 :: py manage.py normalize_products --only-missing
+END   3.1-normalize 2026-09-28 05:53:05 rc=0 dur=17s
+START 3.2-hashes 2026-09-28 05:53:27 :: py manage.py compute_image_hashes --only-missing --limit 80000
+START 3.3-titulos 2026-09-28 05:53:27 :: py manage.py embed_titles --only-missing
+END   3.3-titulos 2026-09-28 05:58:13 rc=0 dur=286s
+{"model":"bge-m3","created_at":"2026-09-28T10:58:13.3274499Z","response":"","done":true,"done_reason":"unload"}UNLOAD bge-m3 05:58:13
+END   3.2-hashes 2026-09-28 06:04:56 rc=0 dur=690s
+START 3.2b-hashes 2026-09-28 06:05:25 :: py manage.py compute_image_hashes --only-missing --limit 80000
+END   3.2b-hashes 2026-09-28 06:05:47 rc=0 dur=22s
+START 3.4-sg-v2 2026-09-28 06:06:07 :: py manage.py build_supplier_groups --version sg-v2 --replace-version --compare-version sg-v1 --report-out docs/evidencia/refresco-cv2.8/supplier-groups-sg-v2.md --json-out docs/evidencia/refresco-cv2.8/supplier-groups-sg-v2.json
+END   3.4-sg-v2 2026-09-28 06:06:30 rc=0 dur=23s
+START 3.5-pares 2026-09-28 06:07:11 :: py manage.py build_candidate_pairs --rebuild --chunk 1024 --build-version rv2.3 --stats-json docs/evidencia/refresco-cv2.8/pairs-stats-rv2.3.json
+END   3.5-pares 2026-09-28 06:29:44 rc=0 dur=1352s
+START 3.6-ps2 2026-09-28 06:30:07 :: py manage.py score_candidate_pairs --version ps2 --pairs-build rv2.3 --summary-json docs/evidencia/refresco-cv2.8/ps2-rv2.3.json
+END   3.6-ps2 2026-09-28 06:45:47 rc=0 dur=939s
+START 3.7a-dryrun-v4pg 2026-09-28 06:46:19 :: py manage.py build_clusters_v2 --build cv2.8 --bands bands-v4pg --dry-run --scorer-version ps2 --supplier-identity sg-v2 --created-before 2026-09-28T05:40:00-05:00 --pairs-build rv2.3 --judge-cache-only --summary-json docs/evidencia/refresco-cv2.8/summary-cv2.8-dryrun.json
+END   3.7a-dryrun-v4pg 2026-09-28 06:58:45 rc=0 dur=746s
+START 3.7-clusters 2026-09-28 07:01:21 :: py manage.py build_clusters_v2 --build cv2.8 --bands bands-v4pg --scorer-version ps2 --supplier-identity sg-v2 --created-before 2026-09-28T05:40:00-05:00 --pairs-build rv2.3 --judge-budget-minutes 60 --summary-json docs/evidencia/refresco-cv2.8/summary-cv2.8.json
+{"model":"qwen3:8b","created_at":"2026-09-28T13:06:10.7711203Z","response":"","done":true,"done_reason":"unload"} UNLOAD qwen3:8b 08:06:10 (vigilante del juez)
+END   3.7-clusters 2026-09-28 08:23:09 rc=0 dur=4908s
+START 3.8-ganadores 2026-09-28 08:26:48 :: py manage.py score_winners_v2 --build cv2.8 --pair-scores-version ps2 --ranking ranking-v3 --explorer --pi 0.8830 --q-logit-shift 1.74 --json-out docs/evidencia/refresco-cv2.8/winners-cv2.8.json
+END   3.8-ganadores 2026-09-28 10:30:45 rc=0 dur=7437s
+START 9a-explorador 2026-09-28 10:31:24 :: py scripts/explorer_report.py --build cv2.8 --min-margin 20000 --sample 10 --out docs/evidencia/explorador-saturacion/informe-cv2.8.md
+END   9a-explorador 2026-09-28 10:31:35 rc=0 dur=11s
+START 9b-ranking 2026-09-28 10:31:43 :: py scripts/ranking_report.py --build cv2.8 --top 50 --out docs/evidencia/ranking-v2/informe-cv2.8.md
+END   9b-ranking 2026-09-28 10:32:31 rc=0 dur=48s
+START 9c-identidad 2026-09-28 10:32:50 :: py scripts/supplier_identity_report.py --build cv2.8 --sample 5000 --top 100 --out docs/evidencia/refresco-cv2.8/identidad-cv2.8.md
+END   9c-identidad 2026-09-28 10:42:49 rc=1 dur=599s
+START 9c-identidad-sg-v2 2026-09-28 10:43:07 :: py scripts/supplier_identity_report.py --build cv2.8 --version sg-v2 --sample 5000 --top 100 --out docs/evidencia/refresco-cv2.8/identidad-cv2.8.md
+START 9d-acuerdo 2026-09-28 10:43:25 :: py scripts/label_agreement_report.py --build cv2.8 --scorer-version ps2 --out docs/evidencia/etiquetas-claude/acuerdo-cv2.8.md
+END   9d-acuerdo 2026-09-28 10:44:43 rc=0 dur=77s
+START 9e-sg-impacto 2026-09-28 10:44:55 :: py manage.py build_supplier_groups --dry-run --version sg-v2 --compare-version sg-v1 --impact-build cv2.8 --report-out docs/evidencia/refresco-cv2.8/supplier-groups-impacto-cv2.8.md --json-out docs/evidencia/refresco-cv2.8/supplier-groups-impacto-cv2.8.json
+END   9e-sg-impacto 2026-09-28 10:47:27 rc=0 dur=152s
+START 10-export-b09 2026-09-28 10:50:11 :: py scripts/export_review_pairs.py --batch-id b09 --queues verif --build cv2.8 --top 100 --verif-max-per-identity 2 --verif-min-title 0.65 --verif-min-visual 0.28 --verif-nbr-visual 5 --verif-nbr-title 5 --verif-per-candidate 22 --cache-dir C:/Users/guerr/Documents/market-saturation-engine/raw_data/label_cache
+END   9c-identidad-sg-v2 2026-09-28 10:54:19 rc=0 dur=672s

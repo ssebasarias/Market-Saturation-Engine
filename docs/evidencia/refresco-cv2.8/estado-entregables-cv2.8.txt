@@ -1,0 +1,9 @@
+verification_status | candidatos | entregables | top100
+PENDING | 25932 | 10833 | 1
+REJECTED | 0 | 0 | 0
+UNVERIFIED | 1981 | 470 | 0
+VERIFIED | 37517 | 15587 | 99
+-- 4 filas
+top100_k2 | top100_con_demanda | p_min_top100
+0 | 10 | 0.9908
+-- 1 filas

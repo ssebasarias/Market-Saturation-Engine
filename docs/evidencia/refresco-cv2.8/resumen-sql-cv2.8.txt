@@ -1,0 +1,33 @@
+-- 3.8 s
+build_version | level | clusters | listings | de_1_listado | pct_1_listado
+cv2.7 | FAMILY | 24856 | 111550 | 2420 | 9.7
+cv2.7 | PRODUCT | 116310 | 167740 | 88939 | 76.5
+cv2.8 | FAMILY | 30091 | 147802 | 2146 | 7.1
+cv2.8 | PRODUCT | 142465 | 215511 | 105893 | 74.3
+-- 4 filas
+build_version | n_identidades | clusters | con_menos_identidades_que_cuentas
+cv2.7 | 1 | 95281 | 1202
+cv2.7 | 2 | 13632 | 424
+cv2.7 | 3 | 3838 | 159
+cv2.7 | 4 | 1551 | 92
+cv2.7 | 5+ | 2008 | 227
+cv2.8 | 1 | 117386 | 4649
+cv2.8 | 2 | 16122 | 1770
+cv2.8 | 3 | 4604 | 819
+cv2.8 | 4 | 1807 | 465
+cv2.8 | 5+ | 2546 | 1120
+-- 10 filas
+build_version | filas | candidatos | entregables | verified | pending | unverified | rejected
+cv2.7 | 116310 | 49802 | 22710 | 27505 | 19223 | 3074 | 49
+cv2.8 | 142465 | 65430 | 26890 | 37517 | 25932 | 1981 | 110
+-- 2 filas
+build_version | n_suppliers | n_listados | candidatos | entregables
+cv2.7 | 1 | 1 | 46630 | 21500
+cv2.7 | 1 | 2 | 2384 | 975
+cv2.7 | 1 | 3+ | 788 | 235
+cv2.8 | 1 | 1 | 59024 | 24436
+cv2.8 | 1 | 2 | 4321 | 1692
+cv2.8 | 1 | 3+ | 1324 | 355
+cv2.8 | 2 | 2 | 648 | 352
+cv2.8 | 2 | 3+ | 113 | 55
+-- 8 filas
