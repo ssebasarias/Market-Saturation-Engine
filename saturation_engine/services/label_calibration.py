@@ -95,6 +95,9 @@ def pair_table(df: pd.DataFrame) -> bd.PairTable:
     if "placeholder_photo" in df:  # bands-v3 (D-331): 1 / 0 / -1 unknown
         kw["placeholder_photo"] = pd.to_numeric(df["placeholder_photo"], errors="coerce").fillna(-1).to_numpy(
             dtype=np.int8)
+    for col in ("combo_signal", "replica_signal"):  # bands-v4 (D-380)
+        if col in df:
+            kw[col] = b(col)
     return bd.PairTable(
         pid_a=df["pid_a"].to_numpy(dtype=np.int64), pid_b=df["pid_b"].to_numpy(dtype=np.int64),
         supplier_a=i("supplier_a"), supplier_b=i("supplier_b"), same_supplier=b("same_supplier"),
@@ -372,6 +375,8 @@ def attach_context(df: pd.DataFrame, catalog) -> pd.DataFrame:
     out["model_conflict"] = pt.model_conflict
     out["pack_signal"] = pt.pack_signal
     out["placeholder_photo"] = pt.placeholder_photo
+    out["combo_signal"] = pt.combo_signal
+    out["replica_signal"] = pt.replica_signal
     return out
 
 
