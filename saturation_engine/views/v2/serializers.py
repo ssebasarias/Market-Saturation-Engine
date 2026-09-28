@@ -159,6 +159,9 @@ class WinnerDetailSerializer(WinnerMiniSerializer):
     concept_competition = ConceptCompetitionSerializer(allow_null=True, required=False)  # concepto-v1 (D-535)
     verification_log = serializers.ListField(child=serializers.JSONField())
     build_version = serializers.CharField()
+    # vigencia del censo vig-v1 (H-544): vista / sin_ver_censo; None = build no medido (mark_vigencia)
+    vigencia = serializers.CharField(allow_null=True, required=False)
+    last_seen_max = serializers.DateTimeField(allow_null=True, required=False)
 
 
 class ClusterSummarySerializer(serializers.Serializer):
@@ -238,6 +241,9 @@ class WinnerCardSerializer(serializers.Serializer):
     concept_competition = ConceptCompetitionSerializer(allow_null=True, required=False)
     # D-395: «sugerido > 5 × el costo: verifique el precio de mercado» (None = no gate values for this row)
     markup_warning = serializers.BooleanField(allow_null=True, required=False)
+    # vigencia del censo vig-v1 (H-544, agente-vigencia): vista / sin_ver_censo; None = build no medido
+    vigencia = serializers.CharField(allow_null=True, required=False)
+    last_seen_max = serializers.DateTimeField(allow_null=True, required=False)
 
 
 # ── evidence ──────────────────────────────────────────────────────────────────

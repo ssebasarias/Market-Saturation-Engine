@@ -11,6 +11,7 @@ from rest_framework.views import APIView
 
 from saturation_engine._compat.permissions import IsAdminRole
 from saturation_engine.models import WinnerV2
+from saturation_engine.services.winners_v2 import vigencia as vg
 
 from .builders import (
     EXPLORER_LFDR_EDGES,
@@ -89,18 +90,21 @@ def _band_expr(field: str):
 
 def _m_ordering(key: str, m: int):
     field = f"p_le{m}"
+    # H-544 (agente-vigencia, propuesta): x_vig first inside the safety band — the sin_ver_censo rows of a band go
+    # after the vista rows of the same band, without changing the order among the vista rows (they tie at x_vig and
+    # the rest of the criteria decides exactly as before).
     if key == "p_m":
-        return (F(field).desc(nulls_last=True), F("value_score").desc(nulls_last=True))
+        return (F("x_vig").asc(), F(field).desc(nulls_last=True), F("value_score").desc(nulls_last=True))
     if key == "score_type":
         # D-506: inside the same safety band, less type competition first, then the value order of score_m
-        return (F("x_band").desc(), F("x_type").asc(), F("value_score").desc(nulls_last=True),
+        return (F("x_band").desc(), F("x_vig").asc(), F("x_type").asc(), F("value_score").desc(nulls_last=True),
                 F(field).desc(nulls_last=True))
     if key == "score_concept":
         # D-541 (propuesta): inside the same safety band, fewer suppliers of the concept first (≤ 3, 4–6, 7–12, > 12;
         # undetermined as 4–6), then the value order of score_m
-        return (F("x_band").desc(), F("x_conc").asc(), F("value_score").desc(nulls_last=True),
+        return (F("x_band").desc(), F("x_vig").asc(), F("x_conc").asc(), F("value_score").desc(nulls_last=True),
                 F(field).desc(nulls_last=True))
-    return (F("x_band").desc(), F("value_score").desc(nulls_last=True), F(field).desc(nulls_last=True))
+    return (F("x_band").desc(), F("x_vig").asc(), F("value_score").desc(nulls_last=True), F(field).desc(nulls_last=True))
 
 
 def _type_rank_expr():
@@ -121,6 +125,16 @@ def _concept_rank_expr():
 def _concept_n_expr():
     """``concept_suppliers`` when the concept was determined, else NULL (sorted last by ``ordering=concept``)."""
     return Case(When(concept_level__isnull=False, then=F("concept_suppliers")), default=Value(None),
+                output_field=IntegerField())
+
+
+def _vigencia_rank_expr():
+    """0 ``vista`` o sin medir, 1 ``sin_ver_censo`` (H-544, agente-vigencia): puesto como el primer criterio de
+    desempate dentro de cada nivel/banda, así los ``sin_ver_censo`` van después de los vistos sin cambiar el orden
+    entre los vistos (dos filas ``vista`` empatan en ``x_vig`` y el resto de los criterios decide igual que antes).
+    Un clúster sin ``vigencia`` medida (build sin ``mark_vigencia``) cuenta como ``vista``: nunca se degrada algo
+    que no se ha medido."""
+    return Case(When(vigencia=WinnerV2.VIGENCIA_SIN_VER, then=Value(1)), default=Value(0),
                 output_field=IntegerField())
 
 
@@ -394,6 +408,15 @@ class WinnersV2View(APIView):
         elif candidate in ("0", "false", "no"):
             qs = qs.filter(is_candidate=False)
 
+        # H-544 (agente-vigencia, propuesta): ?vigentes=1 oculta los sin_ver_censo (never hides what was not
+        # measured — vg.keep_q keeps vigencia NULL too, same as the ordering degrade).
+        vigentes = (params.get("vigentes") or "").strip().lower()
+        if vigentes in ("1", "true", "yes"):
+            qs = qs.filter(vg.keep_q())
+            value_q &= vg.keep_q()
+        elif vigentes not in ("", "0", "false", "no"):
+            errors["vigentes"] = "Use 1 o 0."
+
         # ranking-v2 value gate (D-230): 1 = deliverable candidates; 0 = ranked but not deliverable. A build never
         # ranked with ranking-v2 has is_deliverable NULL: ?deliverable=1 returns nothing (meta.ranking says why).
         # With ?max_suppliers=m, "deliverable" is the value gate of the explorer (evaluated on every cluster with
@@ -488,18 +511,23 @@ class WinnersV2View(APIView):
             # de score_m/winner_score_v2 (§12.3), pero leída en el nivel de cada clúster, no en un m fijo.
             # x_type (competencia del tipo, D-505): dentro del mismo nivel, menos competencia de tipo primero —
             # el mismo criterio de score_type, pero como segundo desempate: el nivel de saturación manda primero.
-            qs = qs.annotate(eff_p=_effective_p_expr(), x_type=_type_rank_expr(), x_conc=_concept_rank_expr())
+            qs = qs.annotate(eff_p=_effective_p_expr(), x_type=_type_rank_expr(), x_conc=_concept_rank_expr(),
+                             x_vig=_vigencia_rank_expr())
             qs = qs.annotate(eff_band=_band_expr("eff_p"))
             qs = qs.annotate(score_vigente=Case(
                 When(gate_passed=True, then=F("eff_band") + Coalesce(F("value_score"), Value(0.0))),
                 default=Coalesce(F("value_score"), Value(-1_000_000.0)),
                 output_field=FloatField(),
             ))
-            # x_conc (competencia por concepto, D-541): dentro del mismo nivel, primero los conceptos que venden menos
-            # proveedores; luego la competencia del tipo.
-            order = (F("level").asc(), F("x_conc").asc(), F("x_type").asc(), F("score_vigente").desc(nulls_last=True),
-                     F("n_suppliers").asc(nulls_last=True), F("winner_score").desc(nulls_last=True))
+            # x_vig (vigencia del censo, H-544): dentro del mismo nivel, primero los sin_ver_censo van después de
+            # los vistos (x_vig es el primer criterio: no cambia el orden entre los vistos, que empatan en 0).
+            # x_conc (competencia por concepto, D-541): dentro del mismo nivel y vigencia, primero los conceptos que
+            # venden menos proveedores; luego la competencia del tipo.
+            order = (F("level").asc(), F("x_vig").asc(), F("x_conc").asc(), F("x_type").asc(),
+                     F("score_vigente").desc(nulls_last=True), F("n_suppliers").asc(nulls_last=True),
+                     F("winner_score").desc(nulls_last=True))
         elif key in M_ORDERINGS:
+            qs = qs.annotate(x_vig=_vigencia_rank_expr())
             if key in ("score_m", "score_type", "score_concept"):
                 qs = qs.annotate(x_band=_band_expr(f"p_le{m}"))
             if key == "score_type":
@@ -549,6 +577,10 @@ class WinnersV2View(APIView):
         meta["group_catalog"] = bool(group_catalog and type_group is None)
         meta["exclude_catalog"] = bool(exclude_catalog and type_group is None)
         meta["type_group"] = type_group
+        # vigencia del censo vig-v1 (H-544): version of the build (None = mark_vigencia never ran on it)
+        meta["vigencia_version"] = (WinnerV2.objects.filter(build_version=build, vigencia_version__isnull=False)
+                                    .values_list("vigencia_version", flat=True).first() if build else None)
+        meta["vigentes"] = vigentes in ("1", "true", "yes")
         paginator = V2Pagination(meta=meta)
         if todos and explorer:
             meta["nivel_resumen"] = _nivel_resumen(level_counts or {}, paginator.get_page_size(request))
