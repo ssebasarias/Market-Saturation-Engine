@@ -334,12 +334,14 @@ class Command(BaseCommand):
                "price_min_cop": float(params.get("price_min_cop", 1000.0))}
         alpha = float(opts["alpha"] if opts["alpha"] is not None else params["alpha"])
         lfdr_max = float(opts["lfdr_max"] if opts["lfdr_max"] is not None else params["lfdr_max"])
-        xrows = []
-        for cid, bd, ic, p_low, _rb, title, price_ok in stored["rows"]:
+        xrows, candidate_rb = [], {}
+        for cid, bd, ic, p_low, rb, title, price_ok in stored.pop("rows"):
             r = ex.row_from_stored(cid, bd, is_candidate=ic, p_low_stored=p_low, model=model, cfg=cfg,
                                    price_ok=price_ok)
             r.title = title
             xrows.append(r)
+            if ic and rb:
+                candidate_rb[cid] = rb
         t1 = time.monotonic()
         say(f"posteriors rebuilt from breakdown in {t1 - t0:.1f} s: {dict(Counter(r.p_source for r in xrows))}")
         reload_info = {"enabled": not opts["explorer_no_reload"]}
@@ -356,9 +358,7 @@ class Command(BaseCommand):
         stored_version = ex.stored_ranking_version(build)
         gate_name = opts["explorer_gate"] or stored_version or ex.DEFAULT_GATE
         gate_cfg = rk.get_ranking(gate_name)
-        stored_rb = None
-        if gate_name == stored_version:
-            stored_rb = {cid: rb for cid, _bd, ic, _p, rb, _t, _ok in stored["rows"] if ic and rb}
+        stored_rb = candidate_rb if gate_name == stored_version else None
         t2 = time.monotonic()
         gate_info = ex.attach_value(xrows, gate_cfg, stored=stored_rb,
                                     features_loader=self._features_loader(build, gate_cfg), progress=say)
@@ -411,7 +411,9 @@ class Command(BaseCommand):
         data = load_build(build, decisions_build=params.get("evidence_build"), cfg=cfg,
                           supplier_identity=params.get("supplier_identity_version") or "none",
                           cluster_ids=[r.cluster_id for r in rows], progress=say)
-        attach_pair_scores(data, cfg)
+        # only the rows of the sample's pairs (all of ps2 is 11.2 M rows: MemoryError on cv2.7 with the vectorizer
+        # running, 22:52)
+        attach_pair_scores(data, cfg, only_evidence_pairs=True)
         res = score_build(data, cfg, prior=model.prior)
         by_id = {r.cluster_id: r for r in rows}
         diffs, k_changed = [], 0

@@ -246,6 +246,24 @@ def test_explorer_only_touches_only_its_columns(build):  # noqa: F811
 
 
 @pytest.mark.django_db
+def test_explorer_only_rescores_truncated_clusters_with_the_build_parameters(build):  # noqa: F811
+    _score(ranking="ranking-v2m")
+    a = WinnerV2.objects.get(cluster_id=build["A"].cluster_id)
+    # pretend the stored pending units were truncated (more units than stored): only a bound, so it is re-scored
+    bd = dict(a.breakdown)
+    bd["pending"] = {**bd["pending"], "pending_units": 12}
+    WinnerV2.objects.filter(pk=a.pk).update(breakdown=bd)
+    _score(explorer_only=True)
+    a = WinnerV2.objects.get(pk=a.pk)
+    assert a.explorer_breakdown["p_source"] == ex.SRC_RELOADED
+    assert a.explorer_breakdown["p"]["k_reloaded"] == 1
+    # the build's P(S <= 2) stays the reference; the re-scored one equals it here (nothing changed since)
+    assert a.p_le2 == pytest.approx(a.p_low_saturation)
+    assert a.explorer_breakdown["p"]["p_le2_reloaded"] == pytest.approx(a.p_low_saturation, abs=1e-4)
+    assert a.p_le1 <= a.p_le2 <= a.p_le3
+
+
+@pytest.mark.django_db
 def test_explorer_only_dry_run_and_errors(build):  # noqa: F811
     with pytest.raises(CommandError):
         _score(explorer_only=True)  # nothing scored yet
