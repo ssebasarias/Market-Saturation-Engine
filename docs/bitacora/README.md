@@ -93,7 +93,8 @@ estaban en D-012 (H-145).
 | agente-enlace (enlace del clustering: pares SAME conocidos que quedan en clústeres distintos; etiquetas como unión obligatoria; `cv2.9`) | H-545…H-549 | D-525…D-529 | [cluster-v2.md](../cluster-v2.md) |
 | agente-lista (lista completa de ganadores sin límite, ordenada de menos a más saturados por niveles, paginada) | H-550…H-554 | D-530…D-534 | [ui-v2.md](../ui-v2.md) |
 | agente-investigacion-4 (cómo eligen y venden productos los dropshippers de COD en Colombia/LatAm; criterios operables para el puntaje) | H-555…H-559 | D-535…D-539 | `docs/research/07-…` |
-| **libres** | **H-155…H-159, H-177…H-179, H-560 en adelante** | **D-090…D-099, D-135…D-139, D-166…D-169, D-540 en adelante** | — |
+| agente-concepto (búsqueda por concepto como la haría un dropshipper: identidades que venden el concepto, D-535) | H-560…H-564 | D-540…D-544 | `docs/evidencia/2026-09-28-busqueda-concepto.md` |
+| **libres** | **H-155…H-159, H-177…H-179, H-565 en adelante** | **D-090…D-099, D-135…D-139, D-166…D-169, D-545 en adelante** | — |
 
 Una sesión nueva pide un rango libre al orquestador (o al dueño) y lo anota en esta tabla **antes** de escribir
 el primer ID. Si dos entradas comparten ID por error (ya pasó con H-003, ver H-146), no se renumera la antigua: se
