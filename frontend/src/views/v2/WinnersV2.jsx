@@ -8,7 +8,7 @@ import { Search, Users, Trophy } from 'lucide-react'
 import { fetchOverviewV2, fetchWinnersV2 } from '../../api.js'
 import ClusterDrawer from './ClusterDrawer.jsx'
 import {
-  DEFAULT_MIN_MARGIN, EXPLORER_ORDERINGS, ExplorerCard, ExplorerHelp, MIN_MARGIN_OPTIONS, MIN_MARGIN_PCT_OPTIONS, MIN_P_OPTIONS,
+  DEFAULT_MIN_MARGIN, EXPLORER_ORDERINGS, ExplorerCard, ExplorerHelp, MarkupWarning, MIN_MARGIN_OPTIONS, MIN_MARGIN_PCT_OPTIONS, MIN_P_OPTIONS,
   SEEN_OPTIONS, SupplierChips,
 } from './SaturationExplorer.jsx'
 import {
@@ -55,6 +55,7 @@ function WinnerCard({ w, onOpen }) {
               entregable{w.rank_v2 != null ? ` · v2 #${fmtN(w.rank_v2)}` : ''}
             </span>
           )}
+          {w.markup_warning && <MarkupWarning />}
           {w.is_candidate && w.is_deliverable === false && (w.gate_failed || []).length > 0 && (
             <span className="chip v2-muted" title="Reglas de la compuerta de valor (ranking-v2) que lo excluyen">
               excluido: {w.gate_failed.join(', ')}

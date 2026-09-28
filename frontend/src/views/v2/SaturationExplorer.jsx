@@ -1,7 +1,7 @@
 // Explorador por saturación (sat-v1, D-420…D-429; docs/ui-v2.md §«Explorador por saturación»).
 // "Pocos proveedores" es relativo: cada dropshipper elige cuántos acepta como máximo (1, 2, 3 o 4) y la lista muestra
 // los productos que, con alta probabilidad, venden como mucho esos proveedores, con su margen y un puntaje.
-import { Users, ShieldCheck, TrendingUp, Package, Info, Star } from 'lucide-react'
+import { Users, ShieldCheck, TrendingUp, Package, Info, Star, AlertTriangle } from 'lucide-react'
 import { Img, fmtN, money, pct, plural, dominioLabel } from './shared.jsx'
 
 export const MAX_SUPPLIERS = [1, 2, 3, 4]
@@ -71,6 +71,8 @@ export function ExplorerHelp({ m }) {
           aplica la compuerta de valor del build: descarta baratijas (precio del proveedor &lt; $17.000 en la versión
           actual), margen &lt; 20 %, sin sugerido, sin stock, título genérico o sin foto. Desmárcala para ver productos
           baratos que igual dejan buena ganancia.</li>
+        <li><b>«sugerido &gt; 5 × costo»</b>: el precio sugerido es más de 5 veces lo que cobra el proveedor; no se
+          descarta, pero verifica el precio de mercado antes de venderlo a ese precio (D-395).</li>
         <li><b>Puntaje ★</b> (ej. 5,43): el entero es la seguridad (5 = la más alta), el primer decimal el margen
           (0–5; cada punto duplica la ganancia: $5.000, $10.000 … $80.000) y el segundo las señales de producto
           establecido (variantes, proveedor verificado, ≥ 3 fotos, stock ≥ 100).</li>
@@ -78,6 +80,15 @@ export function ExplorerHelp({ m }) {
           salieron. Es un indicio, no ventas confirmadas, y también significa más competencia entre dropshippers.</li>
       </ul>
     </details>
+  )
+}
+
+// D-395: a suggested price above 5 × the supplier price is not excluded, but flagged
+export function MarkupWarning() {
+  return (
+    <span className="chip sx-markup" title="Sugerido > 5 × el costo: verifique el precio de mercado antes de venderlo a ese precio">
+      <AlertTriangle size={12} />sugerido &gt; 5 × costo
+    </span>
   )
 }
 
@@ -136,6 +147,7 @@ export function ExplorerCard({ w, m, onOpen }) {
               <TrendingUp size={12} />{plural(x.demand_users, 'dropshipper', 'dropshippers')}
             </span>
           )}
+          {w.markup_warning && <MarkupWarning />}
           {failed.length > 0 && (
             <span className="chip v2-muted" title="Reglas de la compuerta de valor que no pasa">
               descartado: {failed.map((f) => GATE_LABEL[f] || f).join(', ')}

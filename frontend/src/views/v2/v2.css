@@ -277,3 +277,4 @@
   .sx-chips-q { width: 100%; }
   .v2-search input { width: 150px; }
 }
+.chip.sx-markup { color: var(--amber); border-color: rgba(245, 158, 11, .5); background: rgba(245, 158, 11, .08); }

@@ -440,6 +440,14 @@ class WinnersV2Tests(V2Base):
             assert r.status_code == 400, qs
         det = self.client.get(f"/api/v2/clusters/{f}/").json()["winner_detail"]
         assert det["explorer"]["p_le"]["1"] == 0.8 and det["explorer"]["suggested_price"] == 45000
+        # D-395: suggested > 5 × supplier price -> a flag on the card (not an exclusion)
+        w = WinnerV2.objects.get(pk=self.w_f9.pk)
+        xb = dict(w.explorer_breakdown)
+        xb["gate"] = {**xb["gate"], "values": {**xb["gate"]["values"], "markup": 6.2}}
+        WinnerV2.objects.filter(pk=w.pk).update(explorer_breakdown=xb)
+        cards = {c["cluster_id"]: c for c in self.client.get("/api/v2/winners/?max_suppliers=4").json()["results"]}
+        assert cards[f9]["markup_warning"] is True and cards[f9]["explorer"]["markup_warning"] is True
+        assert cards[f]["markup_warning"] is None  # no markup value stored for it
 
     def test_invalid_params_are_400(self):
         for qs in ("status=FOO", "tier=HUGE", "min_p=abc", "min_p=1.5", "ordering=bogus"):

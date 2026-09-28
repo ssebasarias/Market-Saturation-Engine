@@ -184,6 +184,29 @@ def winner_identity_version(w: WinnerV2 | None, c: ClusterV2 | None = None) -> s
 #: Risk bands of the explorer order (ranking-v2 §12.3): lfdr = 1 − P(S ≤ m) ≤ 0.01 … 0.20 → 5 … 1
 EXPLORER_LFDR_EDGES: tuple[float, ...] = tuple(rk.RANKINGS[rk.RANKING_V2]["order"]["lfdr_edges"])
 EXPLORER_M = (1, 2, 3, 4)
+#: D-395: a suggested price above this multiple of the supplier price is not excluded but flagged on every card
+#: («sugerido > 5 × el costo: verifique el precio de mercado»)
+MARKUP_WARNING_RATIO = 5.0
+
+
+def markup_warning(markup) -> bool | None:
+    """``markup`` (median suggested / sale of the gate) above ``MARKUP_WARNING_RATIO``; None when unknown."""
+    try:
+        return None if markup is None else float(markup) > MARKUP_WARNING_RATIO
+    except (TypeError, ValueError):
+        return None
+
+
+def card_markup_warning(w: WinnerV2 | None) -> bool | None:
+    """D-395 flag of a card: the explorer's gate values, else the ranking's (candidates of a ranked build)."""
+    if w is None:
+        return None
+    for bd in (getattr(w, "explorer_breakdown", None), w.ranking_breakdown):
+        if isinstance(bd, dict):
+            m = ((bd.get("gate") or {}).get("values") or {}).get("markup")
+            if m is not None:
+                return markup_warning(m)
+    return None
 
 
 def winner_explorer(w: WinnerV2 | None, m: int | None = None) -> dict | None:
@@ -215,6 +238,7 @@ def winner_explorer(w: WinnerV2 | None, m: int | None = None) -> dict | None:
         "margin_rel": w.value_margin_rel,
         "margin_bounded": order.get("margin_bounded"),
         "markup": vals.get("markup"),
+        "markup_warning": markup_warning(vals.get("markup")),
         "stock": vals.get("stock_total"),
         "established": order.get("established"),
         "signals": order.get("signals"),
@@ -345,6 +369,7 @@ def winner_cards(winners: Sequence[WinnerV2], ot: OptionalTables, *, m: int | No
                 "family_title": parent.canonical_title if parent else None,
                 "build_version": c.build_version,
                 "explorer": xp,
+                "markup_warning": card_markup_warning(w),
             }
         )
         if xp is not None and not cards[-1]["image"] and xp.get("image"):

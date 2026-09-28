@@ -55,6 +55,7 @@ class ExplorerSerializer(serializers.Serializer):
     margin_rel = serializers.FloatField(allow_null=True)
     margin_bounded = serializers.FloatField(allow_null=True)
     markup = serializers.FloatField(allow_null=True)
+    markup_warning = serializers.BooleanField(allow_null=True)  # D-395: suggested > 5 × supplier price
     stock = serializers.FloatField(allow_null=True)
     established = serializers.IntegerField(allow_null=True)
     signals = serializers.DictField(child=serializers.BooleanField(), allow_null=True)
@@ -154,6 +155,8 @@ class WinnerCardSerializer(serializers.Serializer):
     build_version = serializers.CharField()
     # saturation explorer sat-v1 (D-420); None when the build was not scored with it
     explorer = ExplorerSerializer(allow_null=True, required=False)
+    # D-395: «sugerido > 5 × el costo: verifique el precio de mercado» (None = no gate values for this row)
+    markup_warning = serializers.BooleanField(allow_null=True, required=False)
 
 
 # ── evidence ──────────────────────────────────────────────────────────────────
