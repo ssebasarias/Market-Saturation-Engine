@@ -1,0 +1,16 @@
+  114,302 scored clusters with 1 ≤ k ≤ 4 read from winners_v2
+  posteriors rebuilt from breakdown in 142.7 s: {'breakdown': 73723, 'upper_bound': 40579}
+  value gate: 5,000/64,500 clusters evaluated
+  value gate: 10,000/64,500 clusters evaluated
+  value gate: 15,000/64,500 clusters evaluated
+  value gate: 20,000/64,500 clusters evaluated
+  value gate: 25,000/64,500 clusters evaluated
+  value gate: 30,000/64,500 clusters evaluated
+  value gate: 35,000/64,500 clusters evaluated
+  value gate: 40,000/64,500 clusters evaluated
+  value gate: 45,000/64,500 clusters evaluated
+  value gate: 50,000/64,500 clusters evaluated
+  value gate: 55,000/64,500 clusters evaluated
+  value gate: 60,000/64,500 clusters evaluated
+  value gate: 64,500/64,500 clusters evaluated
+build cv2.7: explorer sat-v1 <=1: 34144 en vista, 15730 entregables · <=2: 49802 en vista, 22710 entregables · <=3: 57608 en vista, 26612 entregables · <=4: 63332 en vista, 29376 entregables (dry-run)

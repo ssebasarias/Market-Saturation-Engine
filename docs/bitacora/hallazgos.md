@@ -1964,3 +1964,28 @@ Tamaño máximo de clúster según el método (T12):
 - Alternativa (a) del agente-bandas-2 sobre los 83 pares decididos de b06: rechazar solo si hay foto marcador, señal de combo (`combo`, `kit`, `promo`, `pack`, `set`, `docena`, `xN`, «+») o de réplica (`original`, `1.1`, `réplica`, `AAA`): 30/32 = 94 % [80–98], cubre 30 de los 53 DIFFERENT; 51 pares pasarían a GRAY (28 positivos). El «+» se añadió tras ver los datos (no validado fuera de muestra). Solo por cociente de precio ≥ 8: 69 %. Dejarlo al scorer: acepta 3 (2 correctos), rechaza 2.
 - Marcadores por frecuencia (pHash repetido en productos con títulos incoherentes): 1,530 listados (467 nuevos); revisión a ojo de 30 pHash: 8/15 verdaderos entre los más frecuentes, 1/14 en la cola (fondo blanco casi idéntico entre proveedores, frascos de plantilla). Variante por proveedor (pHash exacto en ≥ 4 productos de la misma cuenta): 1,026 listados sin revisar (`services/placeholder_frequency.py` en la rama).
 - Evidencia: informe parcial del agente-bandas-2 (rama `feat/bands-v4@3b11fdf`).
+
+<!-- agente-ui-filtros: H-440 … H-449 (rama feat/saturacion-n). Evidencia: docs/evidencia/2026-09-28-explorador-saturacion.md -->
+
+## H-440 · 2026-09-27 · [Ganadores] Con π = 0.6897 los productos de 2 proveedores solo entran en «hasta 3» y «hasta 4», y los de 3 o 4 no entran en ninguna vista
+- Explorador `sat-v1` escrito en `cv2.7` (23:21): P(S ≤ m) del mismo posterior de v1 y la FDR de v1 (α 0.10, lfdr ≤ 0.20) por m. Vista / entregables: **≤ 1: 34,144 / 15,730 · ≤ 2: 49,802 / 22,710 (la lista del tester) · ≤ 3: 56,567 / 26,166 · ≤ 4: 61,303 / 28,510**; con ganancia ≥ 20,000 COP: 12,614 / 18,194 / 20,896 / 22,745.
+- Entregables con k = 2: 0 en ≤ 2, **669 en ≤ 3, 959 en ≤ 4**. P(S ≤ 4) media por k: 0.751 (k = 1), 0.248 (k = 2), **0.049 (k = 3), 0.008 (k = 4)**; ningún k = 3 o 4 llega a 0.8. Un k = 1 sin parecidos pendientes tiene P(S ≤ 1…4) = 0.908 / 0.978 / 0.994 / 0.9985: lo que no vemos del catálogo (31 %) pesa más que el número observado.
+- En la cabeza de los k = 2 hay clústeres cuyas dos «identidades» parecen el mismo negocio («King Jackets» / «king Jackets COL»): refuerza H-413.
+- Evidencia: [evidencia §3](../evidencia/2026-09-28-explorador-saturacion.md), [informe-cv2.7.md](../evidencia/explorador-saturacion/informe-cv2.7.md).
+
+## H-441 · 2026-09-27 · [Ganadores] `winners_v2.breakdown` guarda como mucho 10 unidades pendientes: el 35.5 % de los clústeres con k ≤ 4 de `cv2.7` no se puede reconstruir exacto
+- 73,723 de 114,302 clústeres (1 ≤ k ≤ 4) tienen todas sus unidades: su P(S ≤ 2) reconstruida difiere de la guardada ≤ 1.9 × 10⁻⁴. Los otros **40,579** solo dan una cota superior de P(S ≤ m); 3,398 de ellos podían entrar en una vista y se re-puntuaron con los parámetros del build fijados (|ΔP(S ≤ 2)| mediana 0, p90 0, máx. 0.059 por las etiquetas `b08` importadas después; k igual en los 3,398). Los 37,181 restantes quedan fuera de las vistas 1, 3 y 4.
+- La primera corrida (22:43) dejaba seleccionar con la cota: m = 3 / 4 salían 57,608 / 63,332 en vez de 56,567 / 61,303.
+- Evidencia: [evidencia §3.2, §5](../evidencia/2026-09-28-explorador-saturacion.md).
+
+## H-442 · 2026-09-27 · [Ganadores] La vista «1 proveedor» la limita la FDR del conjunto y las de 2–4 el tope local; las cuatro salen anidadas sin forzar
+- m = 1: FDR del conjunto 0.100 (corte P = 0.837), los 34,144 son candidatos v1. m = 2 (anclada a `is_candidate`), 3 y 4: FDR 0.055 / 0.039 / 0.030 con corte 0.800 = el tope lfdr ≤ 0.20. Ningún clúster entra en una vista solo por la unión con las anteriores (`added_by_nesting = 0`).
+- Evidencia: [dry-run JSON](../evidencia/explorador-saturacion/explorer-cv2.7-dryrun.json) (`explorer.views`).
+
+## H-443 · 2026-09-27 · [Entorno] Re-puntuar una muestra de clústeres sin `only_evidence_pairs` carga las 11.2 M filas de `ps2`: MemoryError con el vectorizador vivo
+- 22:52: `score_winners_v2 --explorer-only` (re-puntuación de 3,398 clústeres, 148,075 pares) cayó en `load_pair_scores` con 2.3 GB de memoria comprometida libre (vectorizador 6.8 GB, VM de WSL 12 GB); `bash` no podía crear procesos. Con solo los pares de la muestra corrió en 197 s (commit `f2a9fb1`).
+- Evidencia: [log](../evidencia/explorador-saturacion/log-dryrun-memoryerror.txt).
+
+## H-444 · 2026-09-27 · [Demanda] Solo el 2.3–2.4 % de los entregables de cada vista tiene dropshippers con inventario privado
+- Clústeres con k ≤ 4 con inventario privado de otros usuarios (H-414): 3,608; con rotación > 0: 2,457. Entregables con demanda: 355 de 15,730 (≤ 1), 524 de 22,710 (≤ 2), 621 de 26,166 (≤ 3), 687 de 28,510 (≤ 4). Como filtro u orden («señal de demanda») sirve para destacar pocos productos, no para ordenar la lista entera.
+- Evidencia: [evidencia §3.3](../evidencia/2026-09-28-explorador-saturacion.md).

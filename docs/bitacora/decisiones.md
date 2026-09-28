@@ -1779,3 +1779,40 @@ Formato: **ID · Fecha · Título** → Contexto / Opciones / Decisión / Eviden
 - **Contexto:** H-390 (ACCEPT `VISUAL_TITLE` al 43 %), H-391 (`PRICE_GAP` misma foto al 64 %), H-392 (marcadores por proveedor), D-283, D-353, D-361. El scorer solo no basta (48.5 % GRAY).
 - **Decisión:** el agente-bandas-2 (rama `feat/bands-v4`, IDs H-400…H-409 / D-380…D-389) busca, con la mitad de los pares para ajustar y la otra para medir, una sub-regla de `VISUAL_TITLE` con precisión ≥ 90 %, alternativas a `PRICE_GAP` misma foto (tokens de paquete/combo y original/réplica, o pasar al scorer), y marcadores por frecuencia; estima el impacto en candidatos con SQL sobre `cv2.7` sin correr la cadena (RAM). El orquestador adopta `bands-v4` para `cv2.8` solo si la precisión medida en la mitad de validación supera a `bands-v3` y el volumen que va al juez cabe en el presupuesto (`--judge-budget-minutes`). Si no hay resultado a tiempo, `cv2.8` sale con `bands-v3` y `VISUAL_TITLE` se degrada a GRAY solo para los pares que tocan candidatos (a decidir con los números del agente).
 - **Estado:** vigente, **parcial**: el agente-bandas-2 se detuvo a las 09:22 por petición del dueño con análisis (H-400, H-401) pero sin `BANDS_V4`, tests ni impacto medido; su recomendación y la del orquestador: `cv2.8` con `bands-v3` mientras no se mida. Retomar desde `feat/bands-v4@3b11fdf`. Actor: orquestador.
+
+<!-- agente-ui-filtros: D-420 … D-429 (rama feat/saturacion-n; todas propuestas). Evidencia: docs/evidencia/2026-09-28-explorador-saturacion.md -->
+
+## D-420 · 2026-09-27 · (propuesta) Explorador por saturación `sat-v1`: P(S ≤ m) para m = 1…4 con el mismo modelo y una vista anidada por m
+- **Contexto:** pedido del dueño (27 sep, 22:00: «pocos» es 2, 3 o 4 según el dropshipper); H-410 (todos los candidatos de `cv2.7` tienen k = 1).
+- **Decisión propuesta:** P(S ≤ m) = la función de distribución del posterior de v1 en m (sin parámetros nuevos) e intervalo creíble 90 % de S; elegible para m = lo de v1 con umbral m (k ≤ m, no rechazado para m: k + juzgados iguales ≥ m + 1, precio plausible siempre comprobado); seleccionado para m = la FDR bayesiana de v1 (α 0.10, lfdr ≤ 0.20) con P(S ≤ m), **anclada a `is_candidate` para m = 2**; vista m = seleccionados para algún j ≤ m (`sat_view_m`). Columnas nuevas (migración 0025); nada de v1 ni del ranking cambia.
+- **Estado:** propuesta. Evidencia: H-440, H-442; [winners-v2.md §14](../winners-v2.md).
+
+## D-421 · 2026-09-27 · (propuesta) Compuerta de valor en todo clúster con k ≤ 4, con la versión de ranking del build; entregable en m = vista m ∧ compuerta
+- **Decisión propuesta:** `gate_passed` y los valores (precio, margen absoluto y relativo) para todo clúster con 1 ≤ k ≤ 4; los candidatos conservan la evaluación de su `ranking_breakdown` (los entregables de m = 2 son los `is_deliverable`); la versión se lee del build o de `--explorer-gate` (con `ranking-v3`, D-393, cambia sola). No se toca `value_gate` ni `RANKINGS`.
+- **Estado:** propuesta.
+
+## D-422 · 2026-09-27 · (propuesta) Orden de la vista m: banda de riesgo de P(S ≤ m) + parte de valor de `winner_score_v2`
+- **Decisión propuesta:** `score_m = banda(1 − P(S ≤ m)) + cubeta_margen/10 + señales/100 + fracción_margen/10⁴` (la forma lexicográfica de §12.3; sin pesos nuevos). La UI lo muestra como «puntaje ★» con su lectura (entero = seguridad, 1.er decimal = margen, 2.º = señales).
+- **Estado:** propuesta.
+
+## D-423 · 2026-09-27 · (propuesta) `--explorer` en builds nuevos; `--explorer-only` para builds ya puntuados, desde el `breakdown` y re-puntuando solo los truncados que podrían entrar
+- **Contexto:** H-441 (10 unidades por `breakdown`), H-443.
+- **Decisión propuesta:** `score_winners_v2 --explorer` calcula el explorador en la misma corrida (exacto). `--explorer-only` reconstruye cada posterior del `breakdown` guardado; los clústeres con unidades truncadas cuya cota podría entrar en una vista se re-puntúan con los parámetros fijados del build (solo los `p_same` de sus pares); los demás guardan la cota y no entran en las vistas 1, 3 y 4. En todos, P(S ≤ 2) es la guardada. Un `score_winners_v2` normal sin `--explorer` borra las columnas.
+- **Estado:** propuesta.
+
+## D-424 · 2026-09-27 · (propuesta) API y UI del explorador: `?max_suppliers=1…4` y chips en `/v2/ganadores`; la vista por defecto no cambia
+- **Decisión propuesta:** parámetros `max_suppliers`, `scope`, `min_p` (sobre P(S ≤ m)), `suppliers`, `min_margin`, `min_margin_pct`, `min_price`, `max_price`, `min_demand`, `deliverable` (= compuerta del explorador con m), órdenes `score_m`, `p_m`, `margin_abs`, `margin_pct`, `demand`; `explorer_counts` en el meta con los filtros de valor; `markup_warning` (D-395). UI: fila «¿Cuántos proveedores aceptas como máximo?» con «Lista del tester» por defecto; en el explorador «solo con margen real» marcada y ganancia ≥ 20,000 COP por defecto (D-393), proveedores vistos en grande con rango probable, seguridad ≤ m, costo / sugerido / ganancia, señales, demanda, avisos y ayuda en lenguaje de dropshipper.
+- **Estado:** propuesta. Evidencia: [evidencia §4](../evidencia/2026-09-28-explorador-saturacion.md), [ui-v2.md](../ui-v2.md).
+
+## D-425 · 2026-09-27 · (propuesta) Indicio de demanda por clúster: dropshippers con inventario privado y unidades que salieron, solo conteos y fuera del puntaje
+- **Contexto:** H-414 (SQL del orquestador de las 22:36), H-444.
+- **Decisión propuesta:** `demand_users` (usuarios distintos que no son el proveedor del listado) y `demand_units` (Σ max(`last_quantity_separed` − `stock`, 0)) sobre los listados vendibles del clúster, con `tester_export.summarize_private_inventory` (que ahora también suma la rotación); filtro `min_demand` y orden «señal de demanda»; nunca nombres ni ids de usuario; no entra en `score_m` (también es competencia entre dropshippers).
+- **Estado:** propuesta.
+
+## D-426 · 2026-09-27 · (acción hecha; el explorador sigue siendo propuesta) Columnas del explorador escritas en `cv2.7` sin tocar v1 ni el ranking
+- **Decisión:** la migración 0025 se aplicó en `mse_dev` a las 22:47 (solo ella) y `--explorer-only` escribió las columnas del explorador de los 114,302 clústeres con k ≤ 4 de `cv2.7` a las 23:21. Huella md5 de las columnas v1 + ranking de los 116,310 ganadores idéntica antes y después (`2c31f566…`); la API por defecto devuelve las mismas tarjetas. No reconstruye ni despublica `cv2.7`. Para deshacerlo: `explorer.clear_explorer("cv2.7")` o `migrate saturation_engine 0024` (borra las columnas).
+- **Estado:** hecho.
+
+## D-427 · 2026-09-27 · (propuesta) Para `cv2.8`: fusionar `feat/saturacion-n` y puntuar con `--explorer`
+- **Decisión propuesta:** tras fusionar (migración 0025 después de la hoja que haya en `desarrollo`; si otra rama numeró 0025, renumerar esta), `score_winners_v2 --build cv2.8 … --ranking ranking-v3 --explorer` y `scripts/explorer_report.py --build cv2.8`. Con `sg-v2` (D-430…D-433) y más censo, revisar si los k = 2 y 3 entran en «hasta 3/4» (H-440).
+- **Estado:** propuesta.

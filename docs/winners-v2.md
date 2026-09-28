@@ -495,3 +495,117 @@ py manage.py score_winners_v2 --build cv2.5 --ranking ranking-v2 --dry-run --jso
 py manage.py score_winners_v2 --build cv2.5 --ranking ranking-v2 [--no-label-overlay]
 py -m pytest -q tests/test_winners_v2_claude_basis.py tests/test_verif_queue.py
 ```
+
+## 14. Explorador por saturación `sat-v1`: P(S ≤ m) para m = 1…4 (**propuesta**, D-420…D-429)
+
+Propuesta del agente-ui-filtros (noche del 27→28 de septiembre). Pedido del dueño: «pocos proveedores» es relativo
+(unos dropshippers aceptan 2, otros 3 o 4) y la página debe dejar elegir y filtrar por puntaje, número de proveedores y
+margen, descartando baratijas. En `cv2.7` todos los candidatos tienen k = 1 (H-410): el producto solo ofrecía «un
+proveedor». No cambia nada de v1 ni de ranking-v2: `p_low_saturation`, `is_candidate`, `rank`, `winner_score`,
+`verification_status` y las columnas de ranking siguen como se escribieron. Código:
+`saturation_engine/services/winners_v2/explorer.py`, `stats.p_le` / `stats.s_credible_interval`, comando
+`score_winners_v2 --explorer | --explorer-only`, API `?max_suppliers=` ([ui-v2.md](ui-v2.md)). Evidencia:
+[2026-09-28-explorador-saturacion.md](evidencia/2026-09-28-explorador-saturacion.md).
+
+### 14.1 Modelo: el mismo posterior leído en m
+
+- **P(S ≤ m | datos)** = la función de distribución del posterior de la §2 en `m` (`stats.p_le`): mismo prior, π,
+  ρ, λ, unidades pendientes `q_j` e identidades `sg-v1`. `P(S ≤ 2)` es exactamente `p_low_saturation`. No hay
+  parámetros nuevos.
+- **Intervalo creíble 90 % del número real de proveedores** (`stats.s_credible_interval`, colas iguales): `[lo, hi]`
+  con `P(S < lo) ≤ 0.05` y `P(S ≤ hi) ≥ 0.95`. La UI lo muestra como «probable: 1–2 (90 %)». Con λ > 0 un clúster de
+  k = 2 puede empezar en 1 (un intruso).
+- **Elegible para m** (`explorer.eligibility`): lo de v1 con el umbral `m` en vez de 2: ≥ 1 proveedor vendible,
+  `min_listings`, algún listado vendible con precio ≥ 1,000 COP (v1 no lo comprobaba detrás de «k > 2»; aquí se
+  comprueba siempre), `k ≤ m` y no *rechazado para m* (`k + proveedores_juzgados_iguales ≥ m + 1`; para m = 2 es el
+  REJECTED de v1).
+- **Seleccionado para m**: la FDR bayesiana de la §4 (α = 0.10, tope local lfdr ≤ 2α = 0.20) sobre los elegibles con
+  `p = P(S ≤ m)`. **Para m = 2 la selección es la de v1 (`is_candidate`)**: la vista 2 contiene exactamente la lista
+  del tester.
+- **Vista «≤ m proveedores»** = clústeres seleccionados para algún `j ≤ m` (`sat_view_m` = el menor): las vistas están
+  anidadas, «hasta 3» siempre contiene todo lo de «1» y «hasta 2». La tasa esperada de falsos de la vista bajo «S ≤ m»
+  (media de `1 − P(S ≤ m)`) se informa por m (`view_fdr`); como cada miembro seleccionado para `j ≤ m` tiene
+  `P(S ≤ m) ≥ P(S ≤ j)`, nunca supera la del conjunto seleccionado para j.
+
+### 14.2 Valor, orden y demanda
+
+- **Compuerta de valor en todo clúster con 1 ≤ k ≤ 4** (la del `ranking_version` del build; `ranking-v2m` en `cv2.7`),
+  sea candidato o no: `gate_passed` y los valores (`value_sale_price`, `value_margin_abs`, `value_margin_rel`). Un
+  candidato ya evaluado por el ranking conserva esa evaluación (`ranking_breakdown`), así que los entregables de la vista
+  2 son los `is_deliverable` del build; el resto se evalúa con los listados de hoy (§12.6, límite 1).
+- **Orden de la vista m** (`score_m`, D-422): `banda(P(S ≤ m)) + value_score`, con `value_score = cubeta_margen/10 +
+  señales/100 + fracción_margen/10⁴`: la misma forma lexicográfica de `winner_score_v2` (§12.3) con la banda de riesgo
+  calculada sobre `1 − P(S ≤ m)`. Sin pesos nuevos. La UI lo llama «puntaje ★» (5,43 = seguridad 5, margen 4, 3 señales).
+- **Indicio de demanda** (D-425, H-414): por clúster, dropshippers distintos (que no son el proveedor del listado) con
+  el producto en un inventario privado de Dropi (`demand_users`) y unidades que salieron de esos inventarios
+  (`demand_units` = Σ max(`last_quantity_separed` − `stock`, 0); semántica inferida, no confirmada). Solo conteos:
+  los usuarios nunca salen de la BD. Es orden y filtro opcional (`ordering=demand`, `min_demand`), no entra en
+  `score_m`: muchos dropshippers con inventario también es más competencia entre dropshippers.
+
+### 14.3 Dos maneras de calcularlo
+
+1. `score_winners_v2 --explorer` (builds nuevos, p. ej. `cv2.8`): del posterior de la propia corrida; exacto. El
+   `breakdown` de cada ganador añade `p_le` y `s_ci90`.
+2. `score_winners_v2 --explorer-only` (build ya puntuado, **sin repuntuar**): reconstruye cada posterior desde el
+   `breakdown` guardado (k, ρ, λ, prior, π, soporte y las unidades `(q, tamaño)`). `breakdown.pending.units` guarda **como
+   mucho 10 unidades** (§8): para esos clústeres las unidades guardadas dan una **cota superior** de P(S ≤ m) (las que
+   faltan solo añaden proveedores). Un clúster truncado cuya cota todavía podría entrar en una vista se **re-puntúa**
+   con la evidencia de hoy y los parámetros fijados del build (prior, λ, `q` por tramo, `q_accept`, π, recalibración,
+   `ps2`; solo los `p_same` de sus pares); los demás conservan la cota (`p_source = upper_bound`) y **no entran en
+   ninguna vista** salvo la 2 (la de v1). En todos, `p_le2` es el `p_low_saturation` guardado (exacto). Escribe solo las
+   columnas del explorador; un `score_winners_v2` normal sin `--explorer` las borra (describirían otra puntuación).
+
+Persistencia: migración `0025_winner_saturation_explorer` (columnas nulas `p_le1…p_le4`, `sat_view_m`, `gate_passed`,
+`value_sale_price`, `value_margin_abs`, `value_margin_rel`, `value_score`, `demand_users`, `demand_units`,
+`explorer_version`, `explorer_breakdown`; índice parcial `(build_version, sat_view_m)` creado con `CONCURRENTLY`).
+`build_registry.summary["explorer"]` guarda los conteos por m.
+
+### 14.4 Resultado en `cv2.7` (escrito el 27 sep a las 23:21, [evidencia](evidencia/2026-09-28-explorador-saturacion.md))
+
+| m | en la vista | por k | entregables | … con ganancia ≥ 20,000 COP | FDR de la vista |
+|---:|---:|---|---:|---:|---:|
+| 1 | 34,144 | k=1 | 15,730 | 12,614 | 0.100 |
+| 2 | 49,802 (= candidatos v1) | k=1 | 22,710 (= `is_deliverable`) | 18,194 | 0.055 |
+| 3 | 56,567 | k=1: 55,486 · k=2: 1,081 | 26,166 | 20,896 | 0.039 |
+| 4 | 61,303 | k=1: 59,729 · k=2: 1,574 | 28,510 | 22,745 | 0.030 |
+
+- Con π = 0.69 un clúster de k = 1 sin parecidos pendientes tiene P(S ≤ 1, 2, 3, 4) = 0.908, 0.978, 0.994, 0.9985: el
+  catálogo que no vimos (31 %) puede esconder otro proveedor. Los k = 2 entran recién con m = 3 (669 entregables) y m = 4
+  (959). **Ningún k = 3 o 4 entra en «hasta 4»**: su P(S ≤ 4) media es 0.049 / 0.008 y ninguno llega a 0.8 (H-440). Para
+  verlos igual, «incluir los inseguros» (`scope=all`) los lista con su probabilidad.
+- m = 1 lo limita la FDR del conjunto (0.100, corte 0.837); m = 2…4, el tope local lfdr ≤ 0.20 (corte 0.800). Las vistas
+  salen anidadas sin necesidad de la unión (ningún clúster entra solo por anidamiento).
+- Huella md5 de las columnas v1 y ranking-v2 de los 116,310 ganadores igual antes y después de escribir; la API por
+  defecto devuelve las mismas tarjetas.
+
+### 14.5 Limitaciones
+
+1. **π manda.** Con π = 0.6897 (D-340, D-360) los k ≥ 3 nunca son «pocos» con 80 % de seguridad. Si π sube con el censo
+   (segunda pasada del scraper), las vistas 3 y 4 crecen solas; el explorador no fija π.
+2. **Identidades.** k cuenta identidades `sg-v1`, que une pocas cuentas del mismo negocio (H-413): algunos k = 2 son un
+   solo proveedor con dos cuentas («King Jackets» / «king Jackets COL»). `sg-v2` (D-430…D-433, fusionada después de esta
+   rama) debería mejorarlo al repuntuar.
+3. **`--explorer-only` sobre un build viejo** mezcla la foto del build (73,723 clústeres exactos) con la evidencia de hoy
+   en los 3,398 truncados re-puntuados (deriva de P(S ≤ 2) máx. 0.059 por etiquetas nuevas) y los 37,181 con cota que no
+   entran en ninguna vista salvo la 2: alguno podría entrar en la 1, 3 o 4 con la cuenta exacta. `--explorer` en el build
+   nuevo no tiene este límite.
+4. **La compuerta de los no candidatos** se evalúa con los listados de hoy (§12.6.1); los candidatos conservan la del
+   ranking. La compuerta es la de la versión de ranking del build (hoy `ranking-v2m`; con `ranking-v3`, D-393, cambia sola
+   al repuntuar): el código no la fija.
+5. **Demanda** es un indicio de semántica inferida (H-414) y también mide competencia entre dropshippers; no entra en el
+   puntaje.
+6. `winners_v2.breakdown` sigue guardando solo 10 unidades pendientes; el explorador de builds nuevos no lo necesita.
+
+### 14.6 Cómo re-ejecutar
+
+```bash
+py manage.py migrate saturation_engine 0025
+py manage.py score_winners_v2 --build cv2.8 --pair-scores-version ps2 --ranking ranking-v3 --pi <π> --q-logit-shift 1.73 --explorer
+py manage.py score_winners_v2 --build cv2.7 --explorer-only [--dry-run] [--explorer-no-reload] [--explorer-gate ranking-v2m] --json-out r.json
+py scripts/explorer_report.py --build cv2.7 --min-margin 20000 --sample 10 --out docs/evidencia/explorador-saturacion/informe-cv2.7.md
+py -m pytest -q tests/test_winners_v2_explorer.py tests/test_api_v2.py
+```
+
+`--explorer-only` sobre `cv2.7` tardó 442 s (reconstrucción 131 s, re-puntuación de 3,398 truncados ≈ 197 s, compuerta de
+64,500 clústeres ≈ 50 s) más 639 s de escritura, con ≈ 2.4 GB de memoria; comprobar antes la memoria comprometida
+(regla del orquestador: lanzar solo con < 50 GB comprometidos).
