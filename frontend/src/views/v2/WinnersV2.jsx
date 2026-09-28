@@ -12,7 +12,7 @@ import {
   SEEN_OPTIONS, SupplierChips,
 } from './SaturationExplorer.jsx'
 import {
-  BASES, BASIS_LABEL, CandidateBadge, DemoBanner, Img, PBar, Pager, STATUSES, STATUS_LABEL, StatusBadge, TIERS,
+  BASES, BASIS_LABEL, CandidateBadge, DemoBanner, GATE_LABEL, Img, PBar, Pager, STATUSES, STATUS_LABEL, StatusBadge, TIERS,
   TIER_LABEL, TierBadge,
   dominioLabel, fmtN, marginPct, num, plural, priceRange, showStatus, useDebounced,
 } from './shared.jsx'
@@ -32,7 +32,7 @@ function WinnerCard({ w, onOpen }) {
     <button className="card v2-card" onClick={() => onOpen(w.cluster_id)}>
       <div className="thumb">
         <Img src={w.image} alt={w.canonical_title} />
-        <div className={`ws ${w.winner_score >= 0.7 ? 'hot' : ''}`}>★ {num(w.winner_score)}</div>
+        <div className={`ws ${w.winner_score >= 0.7 ? 'hot' : ''}`}>★ {num(w.winner_score, 3)}</div>
         {w.is_candidate && w.rank != null && <div className="v2-rank">#{fmtN(w.rank)}</div>}
       </div>
       <div className="body">
@@ -40,8 +40,8 @@ function WinnerCard({ w, onOpen }) {
         <div className="chips">
           {w.is_candidate && <CandidateBadge />}
           <TierBadge tier={w.competition_tier} />
-          <span className="chip" title={w.supplier_names.join(' · ')}>
-            <Users size={12} />{plural(w.n_suppliers, 'proveedor', 'proveedores')}
+          <span className="chip" title={`${w.supplier_names.join(' · ')} — proveedores distintos que vimos vendiéndolo en Dropi, no una cuenta confirmada de que no haya más (D-467)`}>
+            <Users size={12} />{plural(w.n_suppliers, 'proveedor visto', 'proveedores vistos')}
             {w.n_accounts != null && w.n_accounts > w.n_suppliers && (
               <span className="v2-muted" title={`cuentas de Dropi; varias cuentas del mismo proveedor cuentan como uno (identidad ${w.supplier_identity_version || ''})`}>
                 {' '}({plural(w.n_accounts, 'cuenta', 'cuentas')})
@@ -58,7 +58,7 @@ function WinnerCard({ w, onOpen }) {
           {w.markup_warning && <MarkupWarning />}
           {w.is_candidate && w.is_deliverable === false && (w.gate_failed || []).length > 0 && (
             <span className="chip v2-muted" title="Reglas de la compuerta de valor (ranking-v2) que lo excluyen">
-              excluido: {w.gate_failed.join(', ')}
+              excluido: {w.gate_failed.map((c) => GATE_LABEL[c] || c).join(', ')}
             </span>
           )}
         </div>
@@ -68,7 +68,7 @@ function WinnerCard({ w, onOpen }) {
           <span className="chip margin">{marginPct(w.margin_est)} margen</span>
         </div>
         <div className="v2-card-foot">
-          <span>{dominioLabel(w.dominio_uso) || 'sin dominio'}</span>
+          <span>{dominioLabel(w.dominio_uso) || 'sin categoría'}</span>
           {(w.concept_name || w.concept_key) && <span title={w.concept_key}>· {w.concept_name || w.concept_key}</span>}
           <span className="v2-muted">· {plural(w.n_listings, 'listado', 'listados')}</span>
         </div>

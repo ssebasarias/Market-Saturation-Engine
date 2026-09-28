@@ -104,7 +104,7 @@ export default function ClusterDrawer({ clusterId, onClose }) {
             </div>
 
             <div className="v2-stats">
-              <Stat k="Proveedores" v={fmtN(d.n_suppliers)} sub={verifiedSub} />
+              <Stat k="Proveedores vistos" v={fmtN(d.n_suppliers)} sub={verifiedSub} />
               <Stat k="Listados" v={fmtN(d.n_listings)} />
               <Stat k="Precio" v={priceRange(d.price_min, d.price_max)} sub={d.price_median != null ? `mediana ${money(d.price_median)}` : null} />
               {w && <Stat k="Puntaje" v={num(w.winner_score, 3)} sub={w.is_candidate && w.rank ? `candidato #${fmtN(w.rank)}` : 'no candidato'} />}
