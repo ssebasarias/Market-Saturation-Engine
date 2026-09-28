@@ -8,7 +8,7 @@ import { Search, Users, Trophy } from 'lucide-react'
 import { fetchOverviewV2, fetchWinnersV2 } from '../../api.js'
 import ClusterDrawer from './ClusterDrawer.jsx'
 import {
-  EXPLORER_ORDERINGS, ExplorerCard, ExplorerHelp, MIN_MARGIN_OPTIONS, MIN_MARGIN_PCT_OPTIONS, MIN_P_OPTIONS,
+  DEFAULT_MIN_MARGIN, EXPLORER_ORDERINGS, ExplorerCard, ExplorerHelp, MIN_MARGIN_OPTIONS, MIN_MARGIN_PCT_OPTIONS, MIN_P_OPTIONS,
   SEEN_OPTIONS, SupplierChips,
 } from './SaturationExplorer.jsx'
 import {
@@ -96,7 +96,7 @@ export default function WinnersV2() {
   const [xOrdering, setXOrdering] = useState('score_m')
   const [onlyValue, setOnlyValue] = useState(true) // "solo con margen real": the value gate (no trinkets)
   const [minP, setMinP] = useState('')
-  const [minMargin, setMinMargin] = useState('')
+  const [minMargin, setMinMargin] = useState(DEFAULT_MIN_MARGIN)
   const [minMarginPct, setMinMarginPct] = useState('')
   const [minPrice, setMinPrice] = useState('')
   const [maxPrice, setMaxPrice] = useState('')
@@ -123,18 +123,30 @@ export default function WinnersV2() {
           min_price: dMinPrice === '' ? undefined : Number(dMinPrice), max_price: dMaxPrice === '' ? undefined : Number(dMaxPrice),
           suppliers: seen, scope: scopeAll ? 'all' : undefined, page,
         }
-      : { q: dq, status, basis, tier, dominio, ordering, candidate, deliverable, page, explorer_counts: counts ? undefined : 1 }
+      : { q: dq, status, basis, tier, dominio, ordering, candidate, deliverable, page }
     fetchWinnersV2(params, { signal: ctrl.signal })
       .then((d) => {
         if (ctrl.signal.aborted) return
         setData(d); setErr(null)
-        if (d.explorer_counts) setCounts(d.explorer_counts)
       })
       .catch((e) => { if (!ctrl.signal.aborted && e?.name !== 'AbortError') setErr(String(e)) })
       .finally(() => { if (!ctrl.signal.aborted) setLoading(false) })
     return () => ctrl.abort()
   }, [dq, status, basis, tier, dominio, ordering, candidate, deliverable, page, explorer, maxSup, xOrdering, onlyValue,
     minP, minMargin, minMarginPct, dMinPrice, dMaxPrice, seen, scopeAll])
+
+  // Chip counts (meta.explorer_counts) with the explorer's value filters, in both modes: one small request
+  useEffect(() => {
+    const ctrl = new AbortController()
+    fetchWinnersV2({
+      max_suppliers: maxSup || 1, page_size: 1, min_margin: minMargin, min_margin_pct: minMarginPct,
+      min_price: dMinPrice === '' ? undefined : Number(dMinPrice), max_price: dMaxPrice === '' ? undefined : Number(dMaxPrice),
+      dominio: explorer ? dominio : undefined,
+    }, { signal: ctrl.signal })
+      .then((d) => { if (!ctrl.signal.aborted) setCounts(d.explorer_counts || null) })
+      .catch(() => {})
+    return () => ctrl.abort()
+  }, [maxSup, explorer, minMargin, minMarginPct, dMinPrice, dMaxPrice, dominio])
 
   const byStatus = (candidate ? ov?.winners?.candidates_by_status : ov?.winners?.by_status) || {}
   const noun = explorer ? ['producto', 'productos'] : candidate ? ['ganador', 'ganadores'] : ['clúster', 'clústeres']
@@ -175,8 +187,8 @@ export default function WinnersV2() {
             title={`Probabilidad mínima de que lo vendan como máximo ${maxSup} proveedores`}>
             {MIN_P_OPTIONS.map(([v, l]) => <option key={v} value={v}>{l}</option>)}
           </select>
-          <select value={minMargin} onChange={(e) => setMinMargin(e.target.value)} aria-label="Margen mínimo en pesos"
-            title="Sugerido − precio del proveedor, por venta">
+          <select value={minMargin} onChange={(e) => setMinMargin(e.target.value)} aria-label="Ganancia mínima por venta"
+            title="Sugerido − precio del proveedor, por venta (mínimo $20.000, D-393)">
             {MIN_MARGIN_OPTIONS.map(([v, l]) => <option key={v} value={v}>{l}</option>)}
           </select>
           <select value={minMarginPct} onChange={(e) => setMinMarginPct(e.target.value)} aria-label="Margen mínimo en porcentaje">

@@ -412,6 +412,9 @@ class WinnersV2Tests(V2Base):
         assert d["ordering"] == "score_m" and d["explorer_version"] == "sat-v1"
         assert d["explorer_counts"] == {"1": {"view": 1, "deliverable": 1}, "2": {"view": 2, "deliverable": 1},
                                         "3": {"view": 3, "deliverable": 2}, "4": {"view": 3, "deliverable": 2}}
+        # the chips count with the value filters of the request (margin ≥ 10,000 drops the brush)
+        d10 = self.client.get("/api/v2/winners/?max_suppliers=1&min_margin=10000").json()
+        assert d10["explorer_counts"]["3"] == {"view": 2, "deliverable": 2}
         card = {c["cluster_id"]: c for c in d["results"]}[f9]
         x = card["explorer"]
         assert x["p_le"]["3"] == 0.85 and x["s_ci90"] == [3, 4] and x["view_m"] == 3 and x["gate_passed"] is True

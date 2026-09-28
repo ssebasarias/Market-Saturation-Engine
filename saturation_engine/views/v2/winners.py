@@ -84,11 +84,16 @@ def _float_param(params, name: str, errors: dict, *, lo: float = 0.0, hi: float 
         return None
 
 
-def explorer_counts(build: str | None) -> dict | None:
-    """``{m: {"view", "deliverable"}}`` of the build's explorer views (None when it has no explorer data)."""
+def explorer_counts(build: str | None, value_q: Q | None = None) -> dict | None:
+    """``{m: {"view", "deliverable"}}`` of the build's explorer views (None when it has no explorer data).
+
+    ``value_q``: the value filters of the request (margin, price, demand, category), so the chips count what the list
+    would show with them (only the view and the gate change between chips)."""
     if not build or not WinnerV2.objects.filter(build_version=build, explorer_version__isnull=False).exists():
         return None
     base = WinnerV2.objects.filter(cluster__build_version=build, sat_view_m__isnull=False)
+    if value_q is not None:
+        base = base.filter(value_q)
     agg = base.aggregate(**{f"v{m}": Count("id", filter=Q(sat_view_m__lte=m)) for m in EXPLORER_M},
                          **{f"d{m}": Count("id", filter=Q(sat_view_m__lte=m, gate_passed=True)) for m in EXPLORER_M})
     return {str(m): {"view": agg[f"v{m}"], "deliverable": agg[f"d{m}"]} for m in EXPLORER_M}
@@ -159,9 +164,11 @@ class WinnersV2View(APIView):
         elif tiers:
             qs = qs.filter(_tier_q(tiers))
 
+        value_q = Q()  # filters the explorer chips count too (explorer_counts)
         dominios = split_param(params.get("dominio"))
         if dominios:
             qs = qs.filter(cluster__dominio_uso__in=dominios)
+            value_q &= Q(cluster__dominio_uso__in=dominios)
 
         q = (params.get("q") or "").strip()
         if q:
@@ -226,6 +233,7 @@ class WinnersV2View(APIView):
             v = _float_param(params, name, errors, hi=hi)
             if v is not None:
                 qs = qs.filter(**{field: v})
+                value_q &= Q(**{field: v})
 
         bases = [b.lower() for b in split_param(params.get("basis"))]
         bad = [b for b in bases if b not in VERIFICATION_BASES]
@@ -281,7 +289,7 @@ class WinnersV2View(APIView):
         meta = {"build_version": build, "ordering": ordering, "ranking_version": ranking,
                 "explorer_version": explorer, "max_suppliers": m}
         if m is not None or (params.get("explorer_counts") or "").strip() in ("1", "true"):
-            meta["explorer_counts"] = explorer_counts(build) if explorer else None
+            meta["explorer_counts"] = explorer_counts(build, value_q) if explorer else None
         paginator = V2Pagination(meta=meta)
         page = paginator.paginate_queryset(qs, request, view=self)
         data = WinnerCardSerializer(winner_cards(page, ot, m=m), many=True).data

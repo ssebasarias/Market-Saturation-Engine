@@ -16,7 +16,9 @@ export const EXPLORER_ORDERINGS = [
 ]
 
 export const MIN_P_OPTIONS = [['', 'Seguridad: la de la lista (≥ 80 %)'], ['0.9', 'Seguridad ≥ 90 %'], ['0.95', 'Seguridad ≥ 95 %'], ['0.99', 'Seguridad ≥ 99 %']]
-export const MIN_MARGIN_OPTIONS = [['', 'Margen: cualquiera'], ['10000', 'Margen ≥ $10.000'], ['20000', 'Margen ≥ $20.000'], ['40000', 'Margen ≥ $40.000'], ['80000', 'Margen ≥ $80.000']]
+// D-393 (desarrollo): margen absoluto ≥ $20.000 por venta es el mínimo por defecto (ranking-v3); se puede subir
+export const DEFAULT_MIN_MARGIN = '20000'
+export const MIN_MARGIN_OPTIONS = [['20000', 'Ganancia ≥ $20.000'], ['30000', 'Ganancia ≥ $30.000'], ['40000', 'Ganancia ≥ $40.000'], ['60000', 'Ganancia ≥ $60.000'], ['80000', 'Ganancia ≥ $80.000']]
 export const MIN_MARGIN_PCT_OPTIONS = [['', 'Margen %: cualquiera'], ['0.3', 'Margen ≥ 30 %'], ['0.4', 'Margen ≥ 40 %'], ['0.5', 'Margen ≥ 50 %']]
 export const SEEN_OPTIONS = [['', 'Proveedores vistos: cualquiera'], ['1', 'Vistos: 1'], ['2', 'Vistos: 2'], ['3', 'Vistos: 3'], ['4', 'Vistos: 4']]
 
@@ -65,8 +67,10 @@ export function ExplorerHelp({ m }) {
           Solo salen productos con ≥ 80 % (y la lista entera, en promedio, ≥ 90 %).</li>
         <li><b>Costo / sugerido / ganancia</b>: lo que te cobra el proveedor, el precio de venta que él sugiere y la
           diferencia por venta (antes de flete y pauta). El sugerido lo pone el proveedor: verifícalo.</li>
-        <li><b>«Solo con margen real»</b> descarta baratijas: precio del proveedor &lt; $17.000, margen &lt; 20 %, sin
-          sugerido, sin stock, título genérico o sin foto.</li>
+        <li><b>Ganancia mínima</b>: por defecto $20.000 por venta (se puede subir). <b>«Solo con margen real»</b> además
+          aplica la compuerta de valor del build: descarta baratijas (precio del proveedor &lt; $17.000 en la versión
+          actual), margen &lt; 20 %, sin sugerido, sin stock, título genérico o sin foto. Desmárcala para ver productos
+          baratos que igual dejan buena ganancia.</li>
         <li><b>Puntaje ★</b> (ej. 5,43): el entero es la seguridad (5 = la más alta), el primer decimal el margen
           (0–5; cada punto duplica la ganancia: $5.000, $10.000 … $80.000) y el segundo las señales de producto
           establecido (variantes, proveedor verificado, ≥ 3 fotos, stock ≥ 100).</li>
