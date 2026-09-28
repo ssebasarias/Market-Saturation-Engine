@@ -349,8 +349,12 @@ def phrase_candidates(title: str | None, lex: Lexicon, cfg: Mapping = BRAND_V1) 
             continue
         key = u.key + v.key
         if key not in out:
+            # a name with an English partner word is one name («rainbow light», «love bombed»); with a Spanish word or
+            # a product noun («peluche stitch», «gummies soursop») the name alone wins a tie
+            partner = v if cu == "name" else u
+            rank = 2 if (cu == cv == "name" or partner.key in EN_GENERIC) else 0
             out[key] = Candidate(key, f"{u.surface} {v.surface}", 2,
-                                 frozenset(stem(p) for p in (*u.parts, *v.parts)), 0 if "es" in (cu, cv) else 2)
+                                 frozenset(stem(p) for p in (*u.parts, *v.parts)), rank)
     return list(out.values())
 
 

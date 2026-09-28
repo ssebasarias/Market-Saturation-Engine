@@ -788,6 +788,67 @@ class TodosLevelTests(V2Base):
             assert saturation_level(w) == expected
 
 
+    # ── D-561 (agente-marca): piso de nivel por marca o nombre propio (marca-v1) ────────────────────────────
+    def _set_brand(self, w, n, phrase="truly", **bd):
+        WinnerV2.objects.filter(pk=w.pk).update(
+            brand_phrase=phrase, brand_suppliers=n, brand_listings=(n or 0) + 2, brand_version="marca-v1",
+            brand_breakdown={"name": phrase is not None, "lexical_suppliers": (n or 0) + 10, "use_needed": [],
+                             "use_blocked": False, "type_blocked": False, "clusters": 4,
+                             "examples": [{"product_id": 2, "identity": 7, "cos": 0.8, "title": "Truly aceite"}],
+                             **bd})
+
+    def test_brand_floor_raises_the_level_and_python_matches_sql(self):
+        self._score_all()
+        f, b, f9, gf = self.c_fountain.pk, self.c_brush.pk, self.c_f9.pk, self.c_gate_false.pk
+        self._set_brand(self.w_fountain, 3)  # muy_baja -> media
+        self._set_brand(self.w_brush, 5)  # baja -> alta
+        self._set_brand(self.w_f9, 2)  # media: 2 identities are no floor
+        self._set_brand(self.w_gate_false, 9)  # descartable stays descartable (the gate failed)
+        d = self.client.get("/api/v2/winners/?scope=todos&page_size=50").json()
+        cards = {c["cluster_id"]: c for c in d["results"]}
+        assert d["brand_version"] == "marca-v1"
+        assert cards[f]["nivel"] == "media" and cards[b]["nivel"] == "alta" and cards[f9]["nivel"] == "media"
+        assert cards[gf]["nivel"] == "descartable"
+        bc = cards[f]["brand_competition"]
+        assert bc["phrase"] == "truly" and bc["suppliers"] == 3 and bc["raises_level"]
+        assert bc["level_without"] == "muy_baja" and bc["examples"][0]["title"] == "Truly aceite"
+        assert not cards[f9]["brand_competition"]["raises_level"] and cards[self.c_alta.pk]["brand_competition"] is None
+        # the order and the jump counts follow the raised level
+        by_level = {x["nivel"]: x["n"] for x in d["nivel_resumen"]}
+        assert by_level == {"muy_baja": 0, "baja": 0, "media": 2, "alta": 2, "descartable": 2}
+        ids = [c["cluster_id"] for c in d["results"]]
+        assert ids.index(f9) < ids.index(b) and ids.index(f) < ids.index(b)
+        for w in (self.w_fountain, self.w_brush, self.w_f9, self.w_gate_false, self.w_alta, self.w_desc_ne):
+            w.refresh_from_db()
+            assert saturation_level(w) == cards[w.cluster_id]["nivel"]
+        for gate, view, n, expected in ((True, 1, 3, "media"), (True, 1, 5, "alta"), (True, 2, 4, "media"),
+                                        (True, 3, 7, "alta"), (True, None, 3, "alta"), (True, 1, None, "muy_baja"),
+                                        (False, 1, 9, "descartable"), (None, None, 9, "descartable")):
+            assert saturation_level(WinnerV2(gate_passed=gate, sat_view_m=view, brand_suppliers=n)) == expected
+        det = self.client.get(f"/api/v2/clusters/{f}/").json()["winner_detail"]
+        assert det["brand_competition"]["phrase"] == "truly"
+
+    def test_concept_sold_for_another_use_is_neutral_in_the_order(self):
+        # the owner's colic heat pack: a crowded concept whose listings do not carry the product's use is not buried
+        self._score_all()
+        f, b = self.c_fountain.pk, self.c_brush.pk
+        WinnerV2.objects.filter(pk=self.w_brush.pk).update(sat_view_m=1)  # both muy_baja
+        WinnerV2.objects.filter(pk=self.w_fountain.pk).update(
+            concept_suppliers=31, concept_level="saturated", concept_version="concepto-v1.1", concept_queries=["bolsa agua"],
+            concept_breakdown={"kind": "noun", "use_needed": ["colicos"], "use_suppliers": 1, "use_mismatch": True})
+        WinnerV2.objects.filter(pk=self.w_brush.pk).update(
+            concept_suppliers=9, concept_level="high", concept_version="concepto-v1.1", concept_queries=["cepillo gato"],
+            concept_breakdown={"kind": "noun+hook", "use_mismatch": False})
+        ids = self.ids("/api/v2/winners/?scope=todos&page_size=50")
+        assert ids.index(f) < ids.index(b)  # «uso distinto» counts as 4–6, ahead of the 7–12 concept
+        card = {c["cluster_id"]: c for c in self.client.get("/api/v2/winners/?scope=todos&page_size=50")
+                .json()["results"]}[f]
+        cc = card["concept_competition"]
+        assert cc["use_mismatch"] and cc["use_words"] == ["colicos"] and cc["use_suppliers"] == 1
+        assert card["nivel"] == "muy_baja"  # the concept never moves the level
+        # ordering=concept uses the identities that sell it for the product's use
+        assert self.ids("/api/v2/winners/?max_suppliers=4&ordering=concept")[0] == f
+
 # ── cluster detail & families ─────────────────────────────────────────────────
 @pytest.mark.django_db
 class ClusterDetailTests(V2Base):
