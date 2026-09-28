@@ -1,0 +1,16 @@
+medida | count
+fase A en el top-100 de B | 0
+nuevos en el top-100 de B | 100
+fase A que dejan de ser entregables | 48
+fase A que dejan de ser candidatos | 0
+fase A ahora con k = 2 | 0
+-- 5 filas
+regla | count
+caro_para_su_tipo | 43
+baratija | 23
+costo_alto | 14
+sin_foto | 4
+-- 4 filas
+min | mediana | max
+1666 | 15648.0 | 19842
+-- 1 filas

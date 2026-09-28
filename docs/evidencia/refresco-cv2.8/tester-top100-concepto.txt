@@ -1,0 +1,7 @@
+concepto | n | de_catalogo | tipo_alta
+high | 15 | 3 | 4
+low | 23 | 9 | 2
+mid | 14 | 7 | 3
+saturated | 23 | 10 | 11
+sin determinar | 25 | 8 | 4
+-- 5 filas

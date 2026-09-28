@@ -1,6 +1,6 @@
 # Evidencia · Refresco `cv2.8`, fase A (hasta la cola `verif` `b09`) — 2026-09-28
 
-- **Actor:** agente-refresco-cv28 (Claude Opus 5.5; IDs H-430…H-439, D-410…D-419; usados H-430…H-436 y D-410…D-413).
+- **Actor:** agente-refresco-cv28 (Claude Opus 5.5; IDs H-430…H-439, D-410…D-419; usados H-430…H-438 y D-410…D-415).
   Checkout principal, rama `desarrollo`, **sin cambios de código**. HEAD al empezar: `b20a64e` («docs(bitacora): corte T
   de cv2.8 y arranque del refresco»). BD `mse_dev` (docker, puerto 5434); consultas por `sql_ro.py` (solo lectura).
 - **Encargo (orquestador-noche-27, 05:50):** fase A de `cv2.8` con corte **T = 2026-09-28T05:40:00-05:00**: pasos
@@ -308,3 +308,66 @@ son la misma medida; en «hasta 2» la comparable es 20,457 → 26,890.
   encargó.
 - Procesos ajenos observados y **no tocados**: scraper y loader (segunda pasada), `runserver :8011` del agente-ui-filtros,
   `confirmacion_descarte` de DropTools, y desde ≈ 09:00 los procesos de los agentes de D-472.
+
+## 11. Fase B (11:45–14:26): `ranking-v4f`, explorador, tipo, concepto, lista del tester — **sin publicar**
+
+Encargo del orquestador (11:45, con cambios a las 12:36 —`ranking-v4f`— y 13:35 —`score_concept_competition` y «no
+publiques sin avisarme»). Todos los comandos con `OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1`, uno a la vez, con
+`memwatch.ps1` y una guardia que termina solo el propio paso si la memoria comprometida libre baja del umbral
+([`espera-y-guardia.ps1`](refresco-cv2.8/espera-y-guardia.ps1); log `raw_data/logs/refresco-cv28-faseB-guardia.log`).
+
+| paso | comando | inicio | fin | duración | pico privado | cifra clave |
+|---|---|---|---|---:|---:|---|
+| 1 | repuntuación completa con las etiquetas de `b09` (`score_winners_v2 … --ranking ranking-v4f --explorer --explorer-gate ranking-v4f --pi 0.8830 --q-logit-shift 1.74`) | — | — | **no corrida** | (≈ 12 GB) | memoria comprometida 49–56 GB de 61.08 desde las 11:45: no cabe (H-432, D-414) |
+| B0 | `mark_photo_content` | 12:36:27 | 12:36:33 | 6 s | 0.11 GB | 277 imágenes nuevas; `foto-siglip-lr-v1`: 245,626 imágenes, 3,648 sin el producto; 3,177 productos sin foto real |
+| B2a | `score_winners_v2 --build cv2.8 --ranking ranking-v4f --ranking-only` | 12:47:08 | 13:07:55 | 1,247 s | 1.41 GB | **38,047 entregables** de 65,430 candidatos ([resumen](refresco-cv2.8/ranking-v4f-cv2.8.json)) |
+| B2b | `score_winners_v2 --build cv2.8 --explorer-only --explorer-gate ranking-v4f --pi 0.8830 --q-logit-shift 1.74 --pair-scores-version ps2` | 13:08:14 | 13:57:05 | 2,931 s | 3.88 GB | 139,919 clústeres (88,153 desde `breakdown`, 51,766 cota; 6,585 recargados con la capa de etiquetas de ahora: 25 decisiones cambiadas, 56 pares añadidos) |
+| B3 | `score_type_competition --build cv2.8` | 13:58:27 | 14:09:02 | 635 s | 1.17 GB | `tipo-v1` en 78,701 clústeres: baja 33,278 · media 21,747 · alta 17,230 · sin determinar 6,446 |
+| B4 | `score_concept_competition --build cv2.8` | 14:09:27 | 14:20:17 | 649 s | 1.15 GB | `concepto-v1` en 78,701: ≤ 3 13,141 · 4–6 9,123 · 7–12 9,850 · > 12 24,335 · sin determinar 22,252 |
+| B5 | `explorer_report.py` · `ranking_report.py --top 50` · `concept_head_report.py` | 14:09:35 | 14:21:27 | 9 + 539 + 51 s | — | [explorador](explorador-saturacion/informe-cv2.8-v4f.md), [ranking](ranking-v2/informe-cv2.8-v4f.md), [concepto](refresco-cv2.8/concepto-cabeza-cv2.8.md) |
+| B6 | `export_winners_for_tester.py --build cv2.8 --top 100 --deliverable-only` (rama `fix/tester-export-v4`) | 14:24 | 14:25 | 81 s | — | [lista](tester/cv2.8/ganadores.md); 100/100 fotos 200 a un `HEAD` ([resultado](refresco-cv2.8/fotos-head-tester-cv2.8.txt)) |
+| B7 | `pytest -q tests/test_api_v2.py` (desarrollo `f1a48b7`) | 14:25:55 | 14:26:18 | 23 s | — | **83 passed** (82 a las 11:55 con `a5a1ca5`) |
+
+### 11.1 Cifras de `cv2.8` tras la fase B ([SQL](refresco-cv2.8/faseB-cifras.sql) → [resultado](refresco-cv2.8/faseB-cifras.txt))
+
+- **65,430 candidatos** (sin cambio: la puntuación es la de la fase A) · **38,047 entregables `ranking-v4f`** (v3: 26,890).
+  Excluidos por v4f: baratija 19,181, caro para su tipo 11,084, título genérico 5,024, costo alto 4,518, sin foto 2,998, sin
+  stock 7. Los 4 sin foto real del orquestador (1898059, 639522, 2203793, 594600) salen por `sin_foto`.
+- Explorador con la compuerta v4f (entregables por vista; «héroe» / «catálogo» en 926–976 grupos):
+
+| m | entregables | … con ganancia ≥ 20,000 (sugerido) | k = 2 / 3 | héroe | catálogo |
+|---:|---:|---:|---|---:|---:|
+| 1 | 30,988 | 15,522 | 0 / 0 | 19,784 | 11,204 |
+| 2 | 38,047 | 19,127 | 489 / 0 | 23,928 | 14,119 |
+| 3 | 42,850 | 21,530 | 917 / 0 | 26,532 | 16,318 |
+| 4 | 46,686 | 23,483 | 1,282 / 26 | 28,564 | 18,122 |
+
+- Niveles de la lista completa (D-530): muy baja 30,988 · baja 7,059 · media 8,639 · alta 45,731 · descartable 50,048.
+- Vista por defecto de la API (héroe «hasta 2» con valor, `score_concept`): 23,928; concepto > 6 identidades 8,425 (35.2 %),
+  > 12 5,540; top-100 con ≥ 10 identidades en el concepto: 22 con `score_m` → **0** con `score_concept` (D-535).
+
+### 11.2 Top-100 frente a la fase A ([SQL](refresco-cv2.8/top100-faseA-vs-B.sql), [resultado](refresco-cv2.8/top100-faseA-vs-B-rankonly.txt), [foto de la fase A](refresco-cv2.8/top100-faseA.txt))
+
+**0 de los 100 primeros de la fase A (`ranking-v3`) siguen en el top-100 de `ranking-v4f`**; 48 dejan de ser entregables
+(caro para su tipo 43, baratija 23, costo alto 14, sin foto 4) y 52 bajan a los puestos 1,666–19,842. Los 7 ganadores con
+segundo proveedor de `b09` (H-538; [SQL](refresco-cv2.8/h538-siete.sql)) siguen con k = 1 y P(S ≤ 2) 0.98–1.00 porque
+sus etiquetas solo entran con la repuntuación completa, pero ya no están en la cabeza (puestos 2,171–21,288 o fuera).
+**La cabeza de v4f no está verificada con `verif:nbr`** (H-437, D-414).
+
+### 11.3 Lista del tester (D-464/D-467, D-474)
+
+`export_winners_for_tester.py` decía «venta / sugerido / margen», «prov. (cuentas)» y «VERIFIED». Corregido en la rama
+**`fix/tester-export-v4`** (worktree `../mse-wt-tester`; commit `4a3b137`, rebasado sobre `f1a48b7`): columna «costo ·
+posición de precio» (del `ranking_breakdown` de v4/v4f: «el 18 % de 97 parecidos cuesta menos · mediana 70,000»),
+«sugerido del proveedor, no verificado / «ganancia»», «prov. observados (cuentas)» y «revisión de parecidos»
+(revisado / pendiente / sin revisar); CSV con `costo`, `posicion_precio`, `parecidos`, `costo_mediana_parecidos`,
+`sugerido_no_verificado`, `proveedores_observados`, `revision_parecidos`, `ranking`. Tests: 2 nuevos
+(`test_winners_v2_ranking_v4.py`) y 1 ajustado (`test_winners_v2_claude_basis.py`); suite completa **1,557 passed**
+(14:23). **Sin fusionar.** La lista: 100 filas, 96 con 1 proveedor observado, 3 con 2, 1 con 3; 100 con posición de
+precio; 43 sin sugerido; 25 con inventario privado. **No es la cabeza de la API por defecto** (H-438, D-415).
+
+### 11.4 Lo que falta para publicar (no publicado: el orquestador pidió avisar antes)
+
+1. Repuntuación completa con las etiquetas (paso 1), con ≤ 48 GB comprometidos, y repetir B3, B4, B5 y B6 (≈ 3 h en total).
+2. Verificación `verif:nbr` de la cabeza de v4f (D-414) y decidir qué cabeza es la lista del tester (D-415).
+3. Fusionar `fix/tester-export-v4`; `publish_build --build cv2.8 --notes "agente-refresco-cv28: corte T=2026-09-28T05:40-05:00 (--created-before), rv2.3, ps2 psb-v2, bands-v4pg, sg-v2, juez en vivo qwen3:8b pj-v2 60 min (466 pares), wv2.4, pi 0.8830, q-logit-shift 1.74, ranking-v4f + explorador sat-v1 con su compuerta, tipo-v1, concepto-v1"`.

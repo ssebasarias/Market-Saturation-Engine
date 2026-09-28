@@ -78,3 +78,234 @@ b09: FIN priv_max_GB=0,20 ws_max_GB=0,14 commit_libre_min_GB=9.99
 08:05:03 commit_libre_GB=3,09 min=2,40 llama_priv_GB=6,64 build_priv_GB=9,84
 08:06:00 commit_libre_GB=2,86 min=2,40 llama_priv_GB=6,64 build_priv_GB=9,84
 08:06:11 fin de la fase del juez; guardia termina (descargas=0, minimo libre=2,40 GB)
+
+# Fase B
+fotos: FIN priv_max_GB=0,11 ws_max_GB=0,14
+ranking-v4f: FIN priv_max_GB=1,41 ws_max_GB=1,18
+explorer-v4f: FIN priv_max_GB=3,88 ws_max_GB=2,84
+tipo: FIN priv_max_GB=1,17 ws_max_GB=1,04
+concepto: FIN priv_max_GB=1,15 ws_max_GB=1,03
+
+﻿11:46:34 espera commit_usado_GB=55,61 (umbral 49)
+11:47:04 espera commit_usado_GB=54,09 (umbral 49)
+11:47:34 espera commit_usado_GB=53,81 (umbral 49)
+11:48:04 espera commit_usado_GB=53,97 (umbral 49)
+11:48:34 espera commit_usado_GB=55,00 (umbral 49)
+11:49:05 espera commit_usado_GB=53,85 (umbral 49)
+11:49:35 espera commit_usado_GB=54,52 (umbral 49)
+11:50:05 espera commit_usado_GB=55,10 (umbral 49)
+11:50:35 espera commit_usado_GB=53,79 (umbral 49)
+11:51:06 espera commit_usado_GB=54,29 (umbral 49)
+11:51:36 espera commit_usado_GB=53,81 (umbral 49)
+11:52:06 espera commit_usado_GB=53,73 (umbral 49)
+11:52:36 espera commit_usado_GB=53,47 (umbral 49)
+11:53:06 espera commit_usado_GB=54,04 (umbral 49)
+11:53:37 espera commit_usado_GB=53,76 (umbral 49)
+11:54:07 espera commit_usado_GB=54,86 (umbral 49)
+11:54:37 espera commit_usado_GB=53,41 (umbral 49)
+11:55:07 espera commit_usado_GB=53,46 (umbral 49)
+11:55:34 espera commit_usado_GB=53,44 (umbral 49, seguidas 0/3)
+11:56:04 espera commit_usado_GB=53,69 (umbral 49, seguidas 0/3)
+11:56:34 espera commit_usado_GB=53,90 (umbral 49, seguidas 0/3)
+11:57:05 espera commit_usado_GB=53,62 (umbral 49, seguidas 0/3)
+11:57:35 espera commit_usado_GB=53,83 (umbral 49, seguidas 0/3)
+11:58:05 espera commit_usado_GB=54,85 (umbral 49, seguidas 0/3)
+11:58:35 espera commit_usado_GB=57,98 (umbral 49, seguidas 0/3)
+11:59:06 espera commit_usado_GB=54,43 (umbral 49, seguidas 0/3)
+11:59:36 espera commit_usado_GB=54,82 (umbral 49, seguidas 0/3)
+12:00:06 espera commit_usado_GB=54,04 (umbral 49, seguidas 0/3)
+12:00:36 espera commit_usado_GB=53,95 (umbral 49, seguidas 0/3)
+12:01:06 espera commit_usado_GB=53,19 (umbral 49, seguidas 0/3)
+12:01:37 espera commit_usado_GB=53,06 (umbral 49, seguidas 0/3)
+12:02:07 espera commit_usado_GB=53,19 (umbral 49, seguidas 0/3)
+12:02:37 espera commit_usado_GB=53,37 (umbral 49, seguidas 0/3)
+12:03:07 espera commit_usado_GB=53,15 (umbral 49, seguidas 0/3)
+12:03:38 espera commit_usado_GB=52,97 (umbral 49, seguidas 0/3)
+12:04:08 espera commit_usado_GB=55,53 (umbral 49, seguidas 0/3)
+12:04:38 espera commit_usado_GB=53,74 (umbral 49, seguidas 0/3)
+12:05:08 espera commit_usado_GB=53,73 (umbral 49, seguidas 0/3)
+12:05:38 espera commit_usado_GB=53,02 (umbral 49, seguidas 0/3)
+12:06:09 espera commit_usado_GB=52,99 (umbral 49, seguidas 0/3)
+12:06:39 espera commit_usado_GB=53,73 (umbral 49, seguidas 0/3)
+12:07:09 espera commit_usado_GB=53,97 (umbral 49, seguidas 0/3)
+12:07:39 espera commit_usado_GB=53,70 (umbral 49, seguidas 0/3)
+12:08:09 espera commit_usado_GB=54,01 (umbral 49, seguidas 0/3)
+12:08:40 espera commit_usado_GB=54,84 (umbral 49, seguidas 0/3)
+12:09:10 espera commit_usado_GB=54,65 (umbral 49, seguidas 0/3)
+12:09:40 espera commit_usado_GB=54,90 (umbral 49, seguidas 0/3)
+12:10:10 espera commit_usado_GB=54,54 (umbral 49, seguidas 0/3)
+12:10:41 espera commit_usado_GB=54,58 (umbral 49, seguidas 0/3)
+12:11:11 espera commit_usado_GB=54,50 (umbral 49, seguidas 0/3)
+12:11:41 espera commit_usado_GB=54,04 (umbral 49, seguidas 0/3)
+12:12:11 espera commit_usado_GB=54,08 (umbral 49, seguidas 0/3)
+12:12:41 espera commit_usado_GB=54,07 (umbral 49, seguidas 0/3)
+12:13:12 espera commit_usado_GB=53,92 (umbral 49, seguidas 0/3)
+12:13:42 espera commit_usado_GB=53,50 (umbral 49, seguidas 0/3)
+12:14:12 espera commit_usado_GB=53,03 (umbral 49, seguidas 0/3)
+12:14:42 espera commit_usado_GB=53,01 (umbral 49, seguidas 0/3)
+12:15:12 espera commit_usado_GB=53,55 (umbral 49, seguidas 0/3)
+12:15:43 espera commit_usado_GB=53,91 (umbral 49, seguidas 0/3)
+12:16:13 espera commit_usado_GB=53,79 (umbral 49, seguidas 0/3)
+12:16:43 espera commit_usado_GB=53,87 (umbral 49, seguidas 0/3)
+12:17:13 espera commit_usado_GB=53,70 (umbral 49, seguidas 0/3)
+12:17:43 espera commit_usado_GB=53,98 (umbral 49, seguidas 0/3)
+12:18:14 espera commit_usado_GB=54,17 (umbral 49, seguidas 0/3)
+12:18:44 espera commit_usado_GB=54,08 (umbral 49, seguidas 0/3)
+12:19:14 espera commit_usado_GB=54,09 (umbral 49, seguidas 0/3)
+12:19:44 espera commit_usado_GB=56,00 (umbral 49, seguidas 0/3)
+12:20:15 espera commit_usado_GB=55,64 (umbral 49, seguidas 0/3)
+12:20:45 espera commit_usado_GB=55,77 (umbral 49, seguidas 0/3)
+12:21:15 espera commit_usado_GB=55,21 (umbral 49, seguidas 0/3)
+12:21:45 espera commit_usado_GB=55,61 (umbral 49, seguidas 0/3)
+12:22:16 espera commit_usado_GB=55,59 (umbral 49, seguidas 0/3)
+12:22:46 espera commit_usado_GB=54,62 (umbral 49, seguidas 0/3)
+12:23:16 espera commit_usado_GB=54,60 (umbral 49, seguidas 0/3)
+12:23:46 espera commit_usado_GB=54,53 (umbral 49, seguidas 0/3)
+12:24:16 espera commit_usado_GB=54,73 (umbral 49, seguidas 0/3)
+12:24:47 espera commit_usado_GB=55,45 (umbral 49, seguidas 0/3)
+12:25:17 espera commit_usado_GB=55,51 (umbral 49, seguidas 0/3)
+12:25:47 espera commit_usado_GB=54,87 (umbral 49, seguidas 0/3)
+12:26:18 espera commit_usado_GB=54,48 (umbral 49, seguidas 0/3)
+12:26:48 espera commit_usado_GB=54,45 (umbral 49, seguidas 0/3)
+12:27:18 espera commit_usado_GB=54,61 (umbral 49, seguidas 0/3)
+12:27:48 espera commit_usado_GB=55,05 (umbral 49, seguidas 0/3)
+12:28:19 espera commit_usado_GB=55,22 (umbral 49, seguidas 0/3)
+12:28:49 espera commit_usado_GB=55,02 (umbral 49, seguidas 0/3)
+12:29:19 espera commit_usado_GB=55,28 (umbral 49, seguidas 0/3)
+12:29:49 espera commit_usado_GB=54,98 (umbral 49, seguidas 0/3)
+12:30:19 espera commit_usado_GB=55,45 (umbral 49, seguidas 0/3)
+12:30:50 espera commit_usado_GB=55,22 (umbral 49, seguidas 0/3)
+12:31:20 espera commit_usado_GB=55,22 (umbral 49, seguidas 0/3)
+12:31:50 espera commit_usado_GB=55,29 (umbral 49, seguidas 0/3)
+12:32:20 espera commit_usado_GB=55,88 (umbral 49, seguidas 0/3)
+12:32:51 espera commit_usado_GB=55,64 (umbral 49, seguidas 0/3)
+12:33:21 espera commit_usado_GB=55,20 (umbral 49, seguidas 0/3)
+12:33:51 espera commit_usado_GB=55,54 (umbral 49, seguidas 0/3)
+12:34:21 espera commit_usado_GB=55,35 (umbral 49, seguidas 0/3)
+12:34:52 espera commit_usado_GB=54,48 (umbral 49, seguidas 0/3)
+12:35:22 espera commit_usado_GB=54,40 (umbral 49, seguidas 0/3)
+12:35:52 espera commit_usado_GB=54,40 (umbral 49, seguidas 0/3)
+espera vencida 12:36
+12:36:33 guardia commit_libre_GB=6,89 min=6,89
+12:36:38 guardia termina (minimo libre 6,89 GB)
+12:36:45 espera commit_usado_GB=54,27 (umbral 49, seguidas 0/3)
+12:37:15 espera commit_usado_GB=54,77 (umbral 49, seguidas 0/3)
+12:37:45 espera commit_usado_GB=55,37 (umbral 49, seguidas 0/3)
+12:38:16 espera commit_usado_GB=55,62 (umbral 49, seguidas 0/3)
+12:38:46 espera commit_usado_GB=56,55 (umbral 49, seguidas 0/3)
+12:39:16 espera commit_usado_GB=54,80 (umbral 49, seguidas 0/3)
+12:39:46 espera commit_usado_GB=54,03 (umbral 49, seguidas 0/3)
+12:40:17 espera commit_usado_GB=55,10 (umbral 49, seguidas 0/3)
+12:40:47 espera commit_usado_GB=54,92 (umbral 49, seguidas 0/3)
+12:41:17 espera commit_usado_GB=55,24 (umbral 49, seguidas 0/3)
+12:41:48 espera commit_usado_GB=55,10 (umbral 49, seguidas 0/3)
+12:42:18 espera commit_usado_GB=54,81 (umbral 49, seguidas 0/3)
+12:42:48 espera commit_usado_GB=55,21 (umbral 49, seguidas 0/3)
+12:43:18 espera commit_usado_GB=54,17 (umbral 49, seguidas 0/3)
+12:43:49 espera commit_usado_GB=56,63 (umbral 49, seguidas 0/3)
+12:44:19 espera commit_usado_GB=55,57 (umbral 49, seguidas 0/3)
+12:44:49 espera commit_usado_GB=56,01 (umbral 49, seguidas 0/3)
+12:45:20 espera commit_usado_GB=55,90 (umbral 49, seguidas 0/3)
+12:45:50 espera commit_usado_GB=55,31 (umbral 49, seguidas 0/3)
+12:46:20 espera commit_usado_GB=56,13 (umbral 49, seguidas 0/3)
+12:46:50 espera commit_usado_GB=55,29 (umbral 49, seguidas 0/3)
+espera vencida 12:47
+12:47:14 guardia commit_libre_GB=5,92 min=5,92
+12:48:03 guardia commit_libre_GB=5,29 min=3,39
+12:49:04 guardia commit_libre_GB=3,33 min=3,25
+12:50:04 guardia commit_libre_GB=4,40 min=2,56
+12:51:04 guardia commit_libre_GB=2,74 min=2,11
+12:52:05 guardia commit_libre_GB=2,53 min=2,11
+12:53:00 guardia commit_libre_GB=4,59 min=2,11
+12:54:00 guardia commit_libre_GB=5,54 min=2,11
+12:55:00 guardia commit_libre_GB=5,46 min=2,06
+12:56:00 guardia commit_libre_GB=4,10 min=2,06
+12:57:00 guardia commit_libre_GB=3,40 min=2,06
+12:58:00 guardia commit_libre_GB=3,30 min=2,06
+12:59:00 guardia commit_libre_GB=4,12 min=2,06
+13:00:00 guardia commit_libre_GB=3,95 min=2,06
+13:01:00 guardia commit_libre_GB=4,94 min=2,06
+13:02:00 guardia commit_libre_GB=5,04 min=2,06
+13:03:05 guardia commit_libre_GB=3,63 min=2,06
+13:04:00 guardia commit_libre_GB=4,17 min=2,06
+13:05:00 guardia commit_libre_GB=5,79 min=2,06
+13:06:00 guardia commit_libre_GB=5,06 min=2,06
+13:07:00 guardia commit_libre_GB=4,85 min=2,06
+13:07:59 guardia termina (minimo libre 2,06 GB)
+13:08:17 guardia commit_libre_GB=7,00 min=7,00
+13:09:00 guardia commit_libre_GB=5,12 min=5,12
+13:10:00 guardia commit_libre_GB=6,16 min=5,12
+13:11:00 guardia commit_libre_GB=4,41 min=4,36
+13:12:00 guardia commit_libre_GB=4,81 min=4,36
+13:13:05 guardia commit_libre_GB=4,75 min=4,36
+13:14:05 guardia commit_libre_GB=4,80 min=4,25
+13:15:05 guardia commit_libre_GB=4,25 min=4,25
+13:16:05 guardia commit_libre_GB=3,18 min=2,13
+13:17:05 guardia commit_libre_GB=3,97 min=2,13
+13:18:05 guardia commit_libre_GB=3,80 min=2,13
+13:19:04 guardia commit_libre_GB=4,21 min=2,13
+13:20:05 guardia commit_libre_GB=3,95 min=2,13
+13:21:05 guardia commit_libre_GB=3,90 min=2,13
+13:22:05 guardia commit_libre_GB=4,55 min=2,13
+13:23:04 guardia commit_libre_GB=4,09 min=2,13
+13:24:04 guardia commit_libre_GB=4,85 min=2,13
+13:25:04 guardia commit_libre_GB=4,46 min=2,13
+13:26:03 guardia commit_libre_GB=10,08 min=2,13
+13:27:02 guardia commit_libre_GB=9,89 min=2,13
+13:28:02 guardia commit_libre_GB=9,78 min=2,13
+13:29:01 guardia commit_libre_GB=8,94 min=2,13
+13:30:01 guardia commit_libre_GB=9,64 min=2,13
+13:31:00 guardia commit_libre_GB=10,06 min=2,13
+13:32:05 guardia commit_libre_GB=9,80 min=2,13
+13:33:04 guardia commit_libre_GB=10,05 min=2,13
+13:34:03 guardia commit_libre_GB=10,14 min=2,13
+13:35:02 guardia commit_libre_GB=10,12 min=2,13
+13:36:01 guardia commit_libre_GB=10,18 min=2,13
+13:37:00 guardia commit_libre_GB=10,21 min=2,13
+13:38:05 guardia commit_libre_GB=10,21 min=2,13
+13:39:04 guardia commit_libre_GB=10,34 min=2,13
+13:40:03 guardia commit_libre_GB=9,97 min=2,13
+13:41:02 guardia commit_libre_GB=10,04 min=2,13
+13:42:01 guardia commit_libre_GB=9,67 min=2,13
+13:43:00 guardia commit_libre_GB=9,86 min=2,13
+13:44:05 guardia commit_libre_GB=8,28 min=2,13
+13:45:04 guardia commit_libre_GB=8,23 min=2,13
+13:46:03 guardia commit_libre_GB=8,22 min=2,13
+13:47:02 guardia commit_libre_GB=7,77 min=2,13
+13:48:02 guardia commit_libre_GB=7,85 min=2,13
+13:49:01 guardia commit_libre_GB=7,86 min=2,13
+13:50:00 guardia commit_libre_GB=7,79 min=2,13
+13:51:05 guardia commit_libre_GB=7,63 min=2,13
+13:52:04 guardia commit_libre_GB=8,16 min=2,13
+13:53:03 guardia commit_libre_GB=7,54 min=2,13
+13:54:02 guardia commit_libre_GB=7,59 min=2,13
+13:55:02 guardia commit_libre_GB=7,68 min=2,13
+13:56:01 guardia commit_libre_GB=7,64 min=2,13
+13:57:00 guardia commit_libre_GB=9,66 min=2,13
+13:57:05 guardia termina (minimo libre 2,13 GB)
+13:58:33 guardia commit_libre_GB=4,36 min=4,36
+13:59:00 guardia commit_libre_GB=4,45 min=4,28
+14:00:00 guardia commit_libre_GB=6,11 min=4,28
+14:01:04 guardia commit_libre_GB=4,31 min=4,28
+14:02:04 guardia commit_libre_GB=6,04 min=4,28
+14:03:03 guardia commit_libre_GB=6,01 min=4,28
+14:04:03 guardia commit_libre_GB=4,47 min=4,28
+14:05:02 guardia commit_libre_GB=5,13 min=4,28
+14:06:02 guardia commit_libre_GB=5,10 min=3,94
+14:07:01 guardia commit_libre_GB=4,68 min=3,19
+14:08:01 guardia commit_libre_GB=3,78 min=3,19
+14:09:00 guardia commit_libre_GB=5,52 min=3,19
+14:09:05 guardia termina (minimo libre 3,19 GB)
+14:09:33 guardia commit_libre_GB=6,25 min=6,25
+14:10:00 guardia commit_libre_GB=4,11 min=4,11
+14:11:00 guardia commit_libre_GB=3,54 min=3,54
+14:12:00 guardia commit_libre_GB=3,56 min=2,37
+14:13:05 guardia commit_libre_GB=3,67 min=2,37
+14:14:05 guardia commit_libre_GB=4,79 min=2,37
+14:15:04 guardia commit_libre_GB=4,78 min=2,37
+14:16:04 guardia commit_libre_GB=2,76 min=2,37
+14:17:04 guardia commit_libre_GB=12,42 min=2,37
+14:18:03 guardia commit_libre_GB=12,26 min=2,37
+14:19:03 guardia commit_libre_GB=5,51 min=2,37
+14:20:03 guardia commit_libre_GB=3,71 min=2,37
+14:20:19 guardia termina (minimo libre 2,37 GB)

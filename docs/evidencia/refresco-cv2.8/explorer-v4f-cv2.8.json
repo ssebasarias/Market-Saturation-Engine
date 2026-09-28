@@ -1,0 +1,1976 @@
+{
+  "build": "cv2.8",
+  "mode": "explorer-only",
+  "params_used": {
+    "alpha": 0.1,
+    "lfdr_max": 0.2,
+    "min_listings": 1,
+    "price_min_cop": 1000.0,
+    "pi": 0.883,
+    "smax": 2070,
+    "gate": "ranking-v4f"
+  },
+  "rebuild_check": {
+    "clusters_exact": 88153,
+    "max_abs_diff_p_le2_vs_stored": 0.00016700000000002824
+  },
+  "reload": {
+    "enabled": true,
+    "truncated": 51766,
+    "could_enter_a_view": 6585,
+    "reloaded": 6585,
+    "pair_scores_version": "ps2",
+    "k_changed_since_build": 0,
+    "p_le2_abs_diff_vs_stored": {
+      "median": 0.0,
+      "p90": 1e-06,
+      "max": 0.135249
+    },
+    "seconds": 602.78,
+    "timing_s": 603.62
+  },
+  "explorer": {
+    "version": "sat-v1",
+    "views": {
+      "alpha": 0.1,
+      "lfdr_max": 0.2,
+      "anchor_m2": true,
+      "by_m": {
+        "1": {
+          "n_eligible": 89851,
+          "n_selected": 54198,
+          "set_fdr": 0.063655,
+          "p_cutoff": 0.800049,
+          "view": 54198,
+          "view_fdr": 0.063655,
+          "view_min_p": 0.800049,
+          "view_by_k": {
+            "1": 54198
+          },
+          "added_by_nesting": 0
+        },
+        "2": {
+          "n_eligible": 132979,
+          "n_selected": 65430,
+          "anchored_to": "is_candidate",
+          "set_fdr": 0.03488,
+          "p_cutoff": 0.8,
+          "selected_not_eligible": 0,
+          "view": 65430,
+          "view_fdr": 0.03488,
+          "view_min_p": 0.8,
+          "view_by_k": {
+            "1": 64669,
+            "2": 761
+          },
+          "added_by_nesting": 0
+        },
+        "3": {
+          "n_eligible": 94254,
+          "n_selected": 72855,
+          "set_fdr": 0.025634,
+          "p_cutoff": 0.800005,
+          "view": 72855,
+          "view_fdr": 0.025634,
+          "view_min_p": 0.800005,
+          "view_by_k": {
+            "1": 71454,
+            "2": 1401
+          },
+          "added_by_nesting": 0
+        },
+        "4": {
+          "n_eligible": 94359,
+          "n_selected": 78701,
+          "set_fdr": 0.021083,
+          "p_cutoff": 0.800033,
+          "view": 78701,
+          "view_fdr": 0.021083,
+          "view_min_p": 0.800033,
+          "view_by_k": {
+            "1": 76722,
+            "2": 1934,
+            "3": 45
+          },
+          "added_by_nesting": 0
+        }
+      }
+    },
+    "by_m": {
+      "1": {
+        "view": 54198,
+        "deliverable": 30988,
+        "deliverable_with_demand": 958,
+        "deliverable_by_k": {
+          "1": 30988
+        },
+        "deliverable_new_at_m": 30988,
+        "gate_failed": {
+          "baratija": 16445,
+          "caro_para_su_tipo": 9293,
+          "costo_alto": 3725,
+          "sin_foto": 2600,
+          "sin_stock": 6,
+          "titulo_generico": 4281
+        },
+        "top": [
+          {
+            "cluster_id": 637608,
+            "title": "938g reloj pulso bestwin metalico hombre",
+            "k": 1,
+            "s_ci90": [
+              1,
+              1
+            ],
+            "p_le_m": 0.9634,
+            "view_m": 1,
+            "score_m": 3.540082474,
+            "sale_price": 40000.0,
+            "suggested_price": null,
+            "margin_abs": null,
+            "margin_rel": null,
+            "stock": 130.0,
+            "demand_users": 0,
+            "price_position": 0.175258,
+            "peer_cost_median": 70000.0,
+            "demand_units": 0.0,
+            "p_source": "breakdown"
+          },
+          {
+            "cluster_id": 722755,
+            "title": "bolso mano libre multifuncional",
+            "k": 1,
+            "s_ci90": [
+              1,
+              1
+            ],
+            "p_le_m": 0.9634,
+            "view_m": 1,
+            "score_m": 3.540082174,
+            "sale_price": 25000.0,
+            "suggested_price": null,
+            "margin_abs": null,
+            "margin_rel": null,
+            "stock": 400.0,
+            "demand_users": 0,
+            "price_position": 0.178261,
+            "peer_cost_median": 36000.0,
+            "demand_units": 0.0,
+            "p_source": "breakdown"
+          },
+          {
+            "cluster_id": 672503,
+            "title": "135099 base de maquillaje serum 10",
+            "k": 1,
+            "s_ci90": [
+              1,
+              1
+            ],
+            "p_le_m": 0.9634,
+            "view_m": 1,
+            "score_m": 3.540080645,
+            "sale_price": 15970.0,
+            "suggested_price": 49900.0,
+            "margin_abs": 33930.0,
+            "margin_rel": 0.68,
+            "stock": 127.0,
+            "demand_users": 1,
+            "price_position": 0.193548,
+            "peer_cost_median": 27500.0,
+            "demand_units": 46.0,
+            "p_source": "breakdown"
+          },
+          {
+            "cluster_id": 642908,
+            "title": "set limpieza 3 cepillos clean + 1 toalla",
+            "k": 1,
+            "s_ci90": [
+              1,
+              1
+            ],
+            "p_le_m": 0.9634,
+            "view_m": 1,
+            "score_m": 3.540080392,
+            "sale_price": 16770.0,
+            "suggested_price": null,
+            "margin_abs": null,
+            "margin_rel": null,
+            "stock": 155.0,
+            "demand_users": 1,
+            "price_position": 0.196078,
+            "peer_cost_median": 30000.0,
+            "demand_units": 43.0,
+            "p_source": "breakdown"
+          },
+          {
+            "cluster_id": 686485,
+            "title": "faja para piernas hinchadas vitality",
+            "k": 1,
+            "s_ci90": [
+              1,
+              1
+            ],
+            "p_le_m": 0.9634,
+            "view_m": 1,
+            "score_m": 3.530098148,
+            "sale_price": 9500.0,
+            "suggested_price": 12000.0,
+            "margin_abs": 2500.0,
+            "margin_rel": 0.2083,
+            "stock": 1728.0,
+            "demand_users": 1,
+            "price_position": 0.018519,
+            "peer_cost_median": 18500.0,
+            "demand_units": 285.0,
+            "p_source": "breakdown"
+          },
+          {
+            "cluster_id": 711743,
+            "title": "brahma urban",
+            "k": 1,
+            "s_ci90": [
+              1,
+              1
+            ],
+            "p_le_m": 0.9634,
+            "view_m": 1,
+            "score_m": 3.530096774,
+            "sale_price": 55000.0,
+            "suggested_price": null,
+            "margin_abs": null,
+            "margin_rel": null,
+            "stock": 6975.0,
+            "demand_users": 1,
+            "price_position": 0.032258,
+            "peer_cost_median": 70000.0,
+            "demand_units": 25.0,
+            "p_source": "breakdown"
+          },
+          {
+            "cluster_id": 694481,
+            "title": "parasol para auto universal anti calor",
+            "k": 1,
+            "s_ci90": [
+              1,
+              1
+            ],
+            "p_le_m": 0.9634,
+            "view_m": 1,
+            "score_m": 3.530094805,
+            "sale_price": 12900.0,
+            "suggested_price": 25000.0,
+            "margin_abs": 12100.0,
+            "margin_rel": 0.484,
+            "stock": 440.0,
+            "demand_users": 1,
+            "price_position": 0.051948,
+            "peer_cost_median": 25000.0,
+            "demand_units": 60.0,
+            "p_source": "breakdown"
+          },
+          {
+            "cluster_id": 629647,
+            "title": "rompecabeza antiestres",
+            "k": 1,
+            "s_ci90": [
+              1,
+              1
+            ],
+            "p_le_m": 0.9634,
+            "view_m": 1,
+            "score_m": 3.530094444,
+            "sale_price": 8500.0,
+            "suggested_price": null,
+            "margin_abs": null,
+            "margin_rel": null,
+            "stock": 143.0,
+            "demand_users": 0,
+            "price_position": 0.055556,
+            "peer_cost_median": 15900.0,
+            "demand_units": 0.0,
+            "p_source": "breakdown"
+          },
+          {
+            "cluster_id": 687391,
+            "title": "collar flor tulipan colores + cajaregalo",
+            "k": 1,
+            "s_ci90": [
+              1,
+              1
+            ],
+            "p_le_m": 0.9634,
+            "view_m": 1,
+            "score_m": 3.530093939,
+            "sale_price": 10780.0,
+            "suggested_price": 15400.0,
+            "margin_abs": 4620.0,
+            "margin_rel": 0.3,
+            "stock": 1659.0,
+            "demand_users": 0,
+            "price_position": 0.060606,
+            "peer_cost_median": 16700.0,
+            "demand_units": 0.0,
+            "p_source": "breakdown"
+          },
+          {
+            "cluster_id": 653798,
+            "title": "proyector de estrellas astronauta led",
+            "k": 1,
+            "s_ci90": [
+              1,
+              1
+            ],
+            "p_le_m": 0.9634,
+            "view_m": 1,
+            "score_m": 3.530093814,
+            "sale_price": 26500.0,
+            "suggested_price": 60000.0,
+            "margin_abs": 33500.0,
+            "margin_rel": 0.5583,
+            "stock": 261.0,
+            "demand_users": 1,
+            "price_position": 0.061856,
+            "peer_cost_median": 42000.0,
+            "demand_units": 41.0,
+            "p_source": "breakdown"
+          }
+        ],
+        "top_new_at_m": [
+          {
+            "cluster_id": 637608,
+            "title": "938g reloj pulso bestwin metalico hombre",
+            "k": 1,
+            "s_ci90": [
+              1,
+              1
+            ],
+            "p_le_m": 0.9634,
+            "view_m": 1,
+            "score_m": 3.540082474,
+            "sale_price": 40000.0,
+            "suggested_price": null,
+            "margin_abs": null,
+            "margin_rel": null,
+            "stock": 130.0,
+            "demand_users": 0,
+            "price_position": 0.175258,
+            "peer_cost_median": 70000.0,
+            "demand_units": 0.0,
+            "p_source": "breakdown"
+          },
+          {
+            "cluster_id": 722755,
+            "title": "bolso mano libre multifuncional",
+            "k": 1,
+            "s_ci90": [
+              1,
+              1
+            ],
+            "p_le_m": 0.9634,
+            "view_m": 1,
+            "score_m": 3.540082174,
+            "sale_price": 25000.0,
+            "suggested_price": null,
+            "margin_abs": null,
+            "margin_rel": null,
+            "stock": 400.0,
+            "demand_users": 0,
+            "price_position": 0.178261,
+            "peer_cost_median": 36000.0,
+            "demand_units": 0.0,
+            "p_source": "breakdown"
+          },
+          {
+            "cluster_id": 672503,
+            "title": "135099 base de maquillaje serum 10",
+            "k": 1,
+            "s_ci90": [
+              1,
+              1
+            ],
+            "p_le_m": 0.9634,
+            "view_m": 1,
+            "score_m": 3.540080645,
+            "sale_price": 15970.0,
+            "suggested_price": 49900.0,
+            "margin_abs": 33930.0,
+            "margin_rel": 0.68,
+            "stock": 127.0,
+            "demand_users": 1,
+            "price_position": 0.193548,
+            "peer_cost_median": 27500.0,
+            "demand_units": 46.0,
+            "p_source": "breakdown"
+          },
+          {
+            "cluster_id": 642908,
+            "title": "set limpieza 3 cepillos clean + 1 toalla",
+            "k": 1,
+            "s_ci90": [
+              1,
+              1
+            ],
+            "p_le_m": 0.9634,
+            "view_m": 1,
+            "score_m": 3.540080392,
+            "sale_price": 16770.0,
+            "suggested_price": null,
+            "margin_abs": null,
+            "margin_rel": null,
+            "stock": 155.0,
+            "demand_users": 1,
+            "price_position": 0.196078,
+            "peer_cost_median": 30000.0,
+            "demand_units": 43.0,
+            "p_source": "breakdown"
+          },
+          {
+            "cluster_id": 686485,
+            "title": "faja para piernas hinchadas vitality",
+            "k": 1,
+            "s_ci90": [
+              1,
+              1
+            ],
+            "p_le_m": 0.9634,
+            "view_m": 1,
+            "score_m": 3.530098148,
+            "sale_price": 9500.0,
+            "suggested_price": 12000.0,
+            "margin_abs": 2500.0,
+            "margin_rel": 0.2083,
+            "stock": 1728.0,
+            "demand_users": 1,
+            "price_position": 0.018519,
+            "peer_cost_median": 18500.0,
+            "demand_units": 285.0,
+            "p_source": "breakdown"
+          },
+          {
+            "cluster_id": 711743,
+            "title": "brahma urban",
+            "k": 1,
+            "s_ci90": [
+              1,
+              1
+            ],
+            "p_le_m": 0.9634,
+            "view_m": 1,
+            "score_m": 3.530096774,
+            "sale_price": 55000.0,
+            "suggested_price": null,
+            "margin_abs": null,
+            "margin_rel": null,
+            "stock": 6975.0,
+            "demand_users": 1,
+            "price_position": 0.032258,
+            "peer_cost_median": 70000.0,
+            "demand_units": 25.0,
+            "p_source": "breakdown"
+          },
+          {
+            "cluster_id": 694481,
+            "title": "parasol para auto universal anti calor",
+            "k": 1,
+            "s_ci90": [
+              1,
+              1
+            ],
+            "p_le_m": 0.9634,
+            "view_m": 1,
+            "score_m": 3.530094805,
+            "sale_price": 12900.0,
+            "suggested_price": 25000.0,
+            "margin_abs": 12100.0,
+            "margin_rel": 0.484,
+            "stock": 440.0,
+            "demand_users": 1,
+            "price_position": 0.051948,
+            "peer_cost_median": 25000.0,
+            "demand_units": 60.0,
+            "p_source": "breakdown"
+          },
+          {
+            "cluster_id": 629647,
+            "title": "rompecabeza antiestres",
+            "k": 1,
+            "s_ci90": [
+              1,
+              1
+            ],
+            "p_le_m": 0.9634,
+            "view_m": 1,
+            "score_m": 3.530094444,
+            "sale_price": 8500.0,
+            "suggested_price": null,
+            "margin_abs": null,
+            "margin_rel": null,
+            "stock": 143.0,
+            "demand_users": 0,
+            "price_position": 0.055556,
+            "peer_cost_median": 15900.0,
+            "demand_units": 0.0,
+            "p_source": "breakdown"
+          },
+          {
+            "cluster_id": 687391,
+            "title": "collar flor tulipan colores + cajaregalo",
+            "k": 1,
+            "s_ci90": [
+              1,
+              1
+            ],
+            "p_le_m": 0.9634,
+            "view_m": 1,
+            "score_m": 3.530093939,
+            "sale_price": 10780.0,
+            "suggested_price": 15400.0,
+            "margin_abs": 4620.0,
+            "margin_rel": 0.3,
+            "stock": 1659.0,
+            "demand_users": 0,
+            "price_position": 0.060606,
+            "peer_cost_median": 16700.0,
+            "demand_units": 0.0,
+            "p_source": "breakdown"
+          },
+          {
+            "cluster_id": 653798,
+            "title": "proyector de estrellas astronauta led",
+            "k": 1,
+            "s_ci90": [
+              1,
+              1
+            ],
+            "p_le_m": 0.9634,
+            "view_m": 1,
+            "score_m": 3.530093814,
+            "sale_price": 26500.0,
+            "suggested_price": 60000.0,
+            "margin_abs": 33500.0,
+            "margin_rel": 0.5583,
+            "stock": 261.0,
+            "demand_users": 1,
+            "price_position": 0.061856,
+            "peer_cost_median": 42000.0,
+            "demand_units": 41.0,
+            "p_source": "breakdown"
+          }
+        ]
+      },
+      "2": {
+        "view": 65430,
+        "deliverable": 38047,
+        "deliverable_with_demand": 1199,
+        "deliverable_by_k": {
+          "1": 37558,
+          "2": 489
+        },
+        "deliverable_new_at_m": 7059,
+        "gate_failed": {
+          "baratija": 19181,
+          "caro_para_su_tipo": 11084,
+          "costo_alto": 4518,
+          "sin_foto": 2998,
+          "sin_stock": 7,
+          "titulo_generico": 5024
+        },
+        "top": [
+          {
+            "cluster_id": 637608,
+            "title": "938g reloj pulso bestwin metalico hombre",
+            "k": 1,
+            "s_ci90": [
+              1,
+              1
+            ],
+            "p_le_m": 0.9959,
+            "view_m": 1,
+            "score_m": 5.540082474,
+            "sale_price": 40000.0,
+            "suggested_price": null,
+            "margin_abs": null,
+            "margin_rel": null,
+            "stock": 130.0,
+            "demand_users": 0,
+            "price_position": 0.175258,
+            "peer_cost_median": 70000.0,
+            "demand_units": 0.0,
+            "p_source": "breakdown"
+          },
+          {
+            "cluster_id": 722755,
+            "title": "bolso mano libre multifuncional",
+            "k": 1,
+            "s_ci90": [
+              1,
+              1
+            ],
+            "p_le_m": 0.9959,
+            "view_m": 1,
+            "score_m": 5.540082174,
+            "sale_price": 25000.0,
+            "suggested_price": null,
+            "margin_abs": null,
+            "margin_rel": null,
+            "stock": 400.0,
+            "demand_users": 0,
+            "price_position": 0.178261,
+            "peer_cost_median": 36000.0,
+            "demand_units": 0.0,
+            "p_source": "breakdown"
+          },
+          {
+            "cluster_id": 672503,
+            "title": "135099 base de maquillaje serum 10",
+            "k": 1,
+            "s_ci90": [
+              1,
+              1
+            ],
+            "p_le_m": 0.9959,
+            "view_m": 1,
+            "score_m": 5.540080645,
+            "sale_price": 15970.0,
+            "suggested_price": 49900.0,
+            "margin_abs": 33930.0,
+            "margin_rel": 0.68,
+            "stock": 127.0,
+            "demand_users": 1,
+            "price_position": 0.193548,
+            "peer_cost_median": 27500.0,
+            "demand_units": 46.0,
+            "p_source": "breakdown"
+          },
+          {
+            "cluster_id": 642908,
+            "title": "set limpieza 3 cepillos clean + 1 toalla",
+            "k": 1,
+            "s_ci90": [
+              1,
+              1
+            ],
+            "p_le_m": 0.9959,
+            "view_m": 1,
+            "score_m": 5.540080392,
+            "sale_price": 16770.0,
+            "suggested_price": null,
+            "margin_abs": null,
+            "margin_rel": null,
+            "stock": 155.0,
+            "demand_users": 1,
+            "price_position": 0.196078,
+            "peer_cost_median": 30000.0,
+            "demand_units": 43.0,
+            "p_source": "breakdown"
+          },
+          {
+            "cluster_id": 686485,
+            "title": "faja para piernas hinchadas vitality",
+            "k": 1,
+            "s_ci90": [
+              1,
+              1
+            ],
+            "p_le_m": 0.9959,
+            "view_m": 1,
+            "score_m": 5.530098148,
+            "sale_price": 9500.0,
+            "suggested_price": 12000.0,
+            "margin_abs": 2500.0,
+            "margin_rel": 0.2083,
+            "stock": 1728.0,
+            "demand_users": 1,
+            "price_position": 0.018519,
+            "peer_cost_median": 18500.0,
+            "demand_units": 285.0,
+            "p_source": "breakdown"
+          },
+          {
+            "cluster_id": 711743,
+            "title": "brahma urban",
+            "k": 1,
+            "s_ci90": [
+              1,
+              1
+            ],
+            "p_le_m": 0.9959,
+            "view_m": 1,
+            "score_m": 5.530096774,
+            "sale_price": 55000.0,
+            "suggested_price": null,
+            "margin_abs": null,
+            "margin_rel": null,
+            "stock": 6975.0,
+            "demand_users": 1,
+            "price_position": 0.032258,
+            "peer_cost_median": 70000.0,
+            "demand_units": 25.0,
+            "p_source": "breakdown"
+          },
+          {
+            "cluster_id": 694481,
+            "title": "parasol para auto universal anti calor",
+            "k": 1,
+            "s_ci90": [
+              1,
+              1
+            ],
+            "p_le_m": 0.9959,
+            "view_m": 1,
+            "score_m": 5.530094805,
+            "sale_price": 12900.0,
+            "suggested_price": 25000.0,
+            "margin_abs": 12100.0,
+            "margin_rel": 0.484,
+            "stock": 440.0,
+            "demand_users": 1,
+            "price_position": 0.051948,
+            "peer_cost_median": 25000.0,
+            "demand_units": 60.0,
+            "p_source": "breakdown"
+          },
+          {
+            "cluster_id": 629647,
+            "title": "rompecabeza antiestres",
+            "k": 1,
+            "s_ci90": [
+              1,
+              1
+            ],
+            "p_le_m": 0.9959,
+            "view_m": 1,
+            "score_m": 5.530094444,
+            "sale_price": 8500.0,
+            "suggested_price": null,
+            "margin_abs": null,
+            "margin_rel": null,
+            "stock": 143.0,
+            "demand_users": 0,
+            "price_position": 0.055556,
+            "peer_cost_median": 15900.0,
+            "demand_units": 0.0,
+            "p_source": "breakdown"
+          },
+          {
+            "cluster_id": 687391,
+            "title": "collar flor tulipan colores + cajaregalo",
+            "k": 1,
+            "s_ci90": [
+              1,
+              1
+            ],
+            "p_le_m": 0.9959,
+            "view_m": 1,
+            "score_m": 5.530093939,
+            "sale_price": 10780.0,
+            "suggested_price": 15400.0,
+            "margin_abs": 4620.0,
+            "margin_rel": 0.3,
+            "stock": 1659.0,
+            "demand_users": 0,
+            "price_position": 0.060606,
+            "peer_cost_median": 16700.0,
+            "demand_units": 0.0,
+            "p_source": "breakdown"
+          },
+          {
+            "cluster_id": 653798,
+            "title": "proyector de estrellas astronauta led",
+            "k": 1,
+            "s_ci90": [
+              1,
+              1
+            ],
+            "p_le_m": 0.9959,
+            "view_m": 1,
+            "score_m": 5.530093814,
+            "sale_price": 26500.0,
+            "suggested_price": 60000.0,
+            "margin_abs": 33500.0,
+            "margin_rel": 0.5583,
+            "stock": 261.0,
+            "demand_users": 1,
+            "price_position": 0.061856,
+            "peer_cost_median": 42000.0,
+            "demand_units": 41.0,
+            "p_source": "breakdown"
+          }
+        ],
+        "top_new_at_m": [
+          {
+            "cluster_id": 745387,
+            "title": "reloj casio dama",
+            "k": 1,
+            "s_ci90": [
+              1,
+              2
+            ],
+            "p_le_m": 0.9559,
+            "view_m": 2,
+            "score_m": 3.520081429,
+            "sale_price": 42900.0,
+            "suggested_price": null,
+            "margin_abs": null,
+            "margin_rel": null,
+            "stock": 499.0,
+            "demand_users": 0,
+            "price_position": 0.185714,
+            "peer_cost_median": 75000.0,
+            "demand_units": 0.0,
+            "p_source": "breakdown"
+          },
+          {
+            "cluster_id": 637281,
+            "title": "gorra trucker tortugas ninja",
+            "k": 1,
+            "s_ci90": [
+              1,
+              2
+            ],
+            "p_le_m": 0.9559,
+            "view_m": 2,
+            "score_m": 3.510092308,
+            "sale_price": 16750.0,
+            "suggested_price": 37999.0,
+            "margin_abs": 21249.0,
+            "margin_rel": 0.5592,
+            "stock": 500.0,
+            "demand_users": 0,
+            "price_position": 0.076923,
+            "peer_cost_median": 30000.0,
+            "demand_units": 0.0,
+            "p_source": "breakdown"
+          },
+          {
+            "cluster_id": 666810,
+            "title": "maquina de boxeo musical + guantes",
+            "k": 1,
+            "s_ci90": [
+              1,
+              2
+            ],
+            "p_le_m": 0.9508,
+            "view_m": 2,
+            "score_m": 3.430074737,
+            "sale_price": 58500.0,
+            "suggested_price": 82500.0,
+            "margin_abs": 24000.0,
+            "margin_rel": 0.2926,
+            "stock": 269.0,
+            "demand_users": 2,
+            "price_position": 0.252632,
+            "peer_cost_median": 99500.0,
+            "demand_units": 200.0,
+            "p_source": "breakdown"
+          },
+          {
+            "cluster_id": 681292,
+            "title": "bolso para termo stanley 40oz",
+            "k": 1,
+            "s_ci90": [
+              1,
+              2
+            ],
+            "p_le_m": 0.9523,
+            "view_m": 2,
+            "score_m": 3.430074312,
+            "sale_price": 36000.0,
+            "suggested_price": 65000.0,
+            "margin_abs": 29000.0,
+            "margin_rel": 0.4462,
+            "stock": 456.0,
+            "demand_users": 0,
+            "price_position": 0.256881,
+            "peer_cost_median": 50000.0,
+            "demand_units": 0.0,
+            "p_source": "breakdown"
+          },
+          {
+            "cluster_id": 733832,
+            "title": "medias peluche",
+            "k": 1,
+            "s_ci90": [
+              1,
+              2
+            ],
+            "p_le_m": 0.9575,
+            "view_m": 2,
+            "score_m": 3.430074224,
+            "sale_price": 22000.0,
+            "suggested_price": null,
+            "margin_abs": null,
+            "margin_rel": null,
+            "stock": 20000.0,
+            "demand_users": 0,
+            "price_position": 0.257764,
+            "peer_cost_median": 35000.0,
+            "demand_units": 0.0,
+            "p_source": "breakdown"
+          },
+          {
+            "cluster_id": 708402,
+            "title": "ginseng duo + roll on set",
+            "k": 1,
+            "s_ci90": [
+              1,
+              2
+            ],
+            "p_le_m": 0.956,
+            "view_m": 2,
+            "score_m": 3.430063889,
+            "sale_price": 25000.0,
+            "suggested_price": 65000.0,
+            "margin_abs": 40000.0,
+            "margin_rel": 0.6154,
+            "stock": 1838.0,
+            "demand_users": 1,
+            "price_position": 0.361111,
+            "peer_cost_median": 28450.0,
+            "demand_units": 215.0,
+            "p_source": "breakdown"
+          },
+          {
+            "cluster_id": 627168,
+            "title": "reloj joefox metalico hombre dig",
+            "k": 1,
+            "s_ci90": [
+              1,
+              2
+            ],
+            "p_le_m": 0.9559,
+            "view_m": 2,
+            "score_m": 3.430062054,
+            "sale_price": 62000.0,
+            "suggested_price": 159900.0,
+            "margin_abs": 97900.0,
+            "margin_rel": 0.6123,
+            "stock": 90.0,
+            "demand_users": 0,
+            "price_position": 0.379464,
+            "peer_cost_median": 78000.0,
+            "demand_units": 0.0,
+            "p_source": "breakdown"
+          },
+          {
+            "cluster_id": 627198,
+            "title": "reloj joefox metalico hombre dig",
+            "k": 1,
+            "s_ci90": [
+              1,
+              2
+            ],
+            "p_le_m": 0.9559,
+            "view_m": 2,
+            "score_m": 3.430062054,
+            "sale_price": 62000.0,
+            "suggested_price": 159900.0,
+            "margin_abs": 97900.0,
+            "margin_rel": 0.6123,
+            "stock": 147.0,
+            "demand_users": 0,
+            "price_position": 0.379464,
+            "peer_cost_median": 78000.0,
+            "demand_units": 0.0,
+            "p_source": "breakdown"
+          },
+          {
+            "cluster_id": 715261,
+            "title": "combo reloj q9 ultra 2 max",
+            "k": 1,
+            "s_ci90": [
+              1,
+              2
+            ],
+            "p_le_m": 0.9559,
+            "view_m": 2,
+            "score_m": 3.420069524,
+            "sale_price": 46500.0,
+            "suggested_price": 87000.0,
+            "margin_abs": 40500.0,
+            "margin_rel": 0.4655,
+            "stock": 250.0,
+            "demand_users": 0,
+            "price_position": 0.304762,
+            "peer_cost_median": 60000.0,
+            "demand_units": 0.0,
+            "p_source": "breakdown"
+          },
+          {
+            "cluster_id": 653454,
+            "title": "cinta led de 5 metros de 12 v",
+            "k": 1,
+            "s_ci90": [
+              1,
+              2
+            ],
+            "p_le_m": 0.9509,
+            "view_m": 2,
+            "score_m": 3.420066892,
+            "sale_price": 18800.0,
+            "suggested_price": 26800.0,
+            "margin_abs": 8000.0,
+            "margin_rel": 0.2985,
+            "stock": 575.0,
+            "demand_users": 0,
+            "price_position": 0.331081,
+            "peer_cost_median": 26000.0,
+            "demand_units": 0.0,
+            "p_source": "breakdown"
+          }
+        ]
+      },
+      "3": {
+        "view": 72855,
+        "deliverable": 42850,
+        "deliverable_with_demand": 1341,
+        "deliverable_by_k": {
+          "1": 41933,
+          "2": 917
+        },
+        "deliverable_new_at_m": 4803,
+        "gate_failed": {
+          "baratija": 20877,
+          "caro_para_su_tipo": 12350,
+          "costo_alto": 5127,
+          "sin_foto": 3147,
+          "sin_stock": 7,
+          "titulo_generico": 5468
+        },
+        "top": [
+          {
+            "cluster_id": 718268,
+            "title": "muñeco volador labubu 619",
+            "k": 1,
+            "s_ci90": [
+              1,
+              2
+            ],
+            "p_le_m": 0.9963,
+            "view_m": 1,
+            "score_m": 5.540087931,
+            "sale_price": 14000.0,
+            "suggested_price": 20000.0,
+            "margin_abs": 6000.0,
+            "margin_rel": 0.3,
+            "stock": 800.0,
+            "demand_users": 0,
+            "price_position": 0.12069,
+            "peer_cost_median": 25000.0,
+            "demand_units": 0.0,
+            "p_source": "breakdown"
+          },
+          {
+            "cluster_id": 637608,
+            "title": "938g reloj pulso bestwin metalico hombre",
+            "k": 1,
+            "s_ci90": [
+              1,
+              1
+            ],
+            "p_le_m": 0.9995,
+            "view_m": 1,
+            "score_m": 5.540082474,
+            "sale_price": 40000.0,
+            "suggested_price": null,
+            "margin_abs": null,
+            "margin_rel": null,
+            "stock": 130.0,
+            "demand_users": 0,
+            "price_position": 0.175258,
+            "peer_cost_median": 70000.0,
+            "demand_units": 0.0,
+            "p_source": "breakdown"
+          },
+          {
+            "cluster_id": 722755,
+            "title": "bolso mano libre multifuncional",
+            "k": 1,
+            "s_ci90": [
+              1,
+              1
+            ],
+            "p_le_m": 0.9995,
+            "view_m": 1,
+            "score_m": 5.540082174,
+            "sale_price": 25000.0,
+            "suggested_price": null,
+            "margin_abs": null,
+            "margin_rel": null,
+            "stock": 400.0,
+            "demand_users": 0,
+            "price_position": 0.178261,
+            "peer_cost_median": 36000.0,
+            "demand_units": 0.0,
+            "p_source": "breakdown"
+          },
+          {
+            "cluster_id": 672503,
+            "title": "135099 base de maquillaje serum 10",
+            "k": 1,
+            "s_ci90": [
+              1,
+              1
+            ],
+            "p_le_m": 0.9995,
+            "view_m": 1,
+            "score_m": 5.540080645,
+            "sale_price": 15970.0,
+            "suggested_price": 49900.0,
+            "margin_abs": 33930.0,
+            "margin_rel": 0.68,
+            "stock": 127.0,
+            "demand_users": 1,
+            "price_position": 0.193548,
+            "peer_cost_median": 27500.0,
+            "demand_units": 46.0,
+            "p_source": "breakdown"
+          },
+          {
+            "cluster_id": 642908,
+            "title": "set limpieza 3 cepillos clean + 1 toalla",
+            "k": 1,
+            "s_ci90": [
+              1,
+              1
+            ],
+            "p_le_m": 0.9995,
+            "view_m": 1,
+            "score_m": 5.540080392,
+            "sale_price": 16770.0,
+            "suggested_price": null,
+            "margin_abs": null,
+            "margin_rel": null,
+            "stock": 155.0,
+            "demand_users": 1,
+            "price_position": 0.196078,
+            "peer_cost_median": 30000.0,
+            "demand_units": 43.0,
+            "p_source": "breakdown"
+          },
+          {
+            "cluster_id": 620557,
+            "title": "jabón de glicerina natural carbón activo",
+            "k": 1,
+            "s_ci90": [
+              1,
+              2
+            ],
+            "p_le_m": 0.9977,
+            "view_m": 1,
+            "score_m": 5.5301,
+            "sale_price": 8000.0,
+            "suggested_price": 45000.0,
+            "margin_abs": 37000.0,
+            "margin_rel": 0.8222,
+            "stock": 100.0,
+            "demand_users": 0,
+            "price_position": 0.0,
+            "peer_cost_median": 15800.0,
+            "demand_units": 0.0,
+            "p_source": "breakdown"
+          },
+          {
+            "cluster_id": 686485,
+            "title": "faja para piernas hinchadas vitality",
+            "k": 1,
+            "s_ci90": [
+              1,
+              1
+            ],
+            "p_le_m": 0.9995,
+            "view_m": 1,
+            "score_m": 5.530098148,
+            "sale_price": 9500.0,
+            "suggested_price": 12000.0,
+            "margin_abs": 2500.0,
+            "margin_rel": 0.2083,
+            "stock": 1728.0,
+            "demand_users": 1,
+            "price_position": 0.018519,
+            "peer_cost_median": 18500.0,
+            "demand_units": 285.0,
+            "p_source": "breakdown"
+          },
+          {
+            "cluster_id": 711743,
+            "title": "brahma urban",
+            "k": 1,
+            "s_ci90": [
+              1,
+              1
+            ],
+            "p_le_m": 0.9995,
+            "view_m": 1,
+            "score_m": 5.530096774,
+            "sale_price": 55000.0,
+            "suggested_price": null,
+            "margin_abs": null,
+            "margin_rel": null,
+            "stock": 6975.0,
+            "demand_users": 1,
+            "price_position": 0.032258,
+            "peer_cost_median": 70000.0,
+            "demand_units": 25.0,
+            "p_source": "breakdown"
+          },
+          {
+            "cluster_id": 694481,
+            "title": "parasol para auto universal anti calor",
+            "k": 1,
+            "s_ci90": [
+              1,
+              1
+            ],
+            "p_le_m": 0.9995,
+            "view_m": 1,
+            "score_m": 5.530094805,
+            "sale_price": 12900.0,
+            "suggested_price": 25000.0,
+            "margin_abs": 12100.0,
+            "margin_rel": 0.484,
+            "stock": 440.0,
+            "demand_users": 1,
+            "price_position": 0.051948,
+            "peer_cost_median": 25000.0,
+            "demand_units": 60.0,
+            "p_source": "breakdown"
+          },
+          {
+            "cluster_id": 629647,
+            "title": "rompecabeza antiestres",
+            "k": 1,
+            "s_ci90": [
+              1,
+              1
+            ],
+            "p_le_m": 0.9995,
+            "view_m": 1,
+            "score_m": 5.530094444,
+            "sale_price": 8500.0,
+            "suggested_price": null,
+            "margin_abs": null,
+            "margin_rel": null,
+            "stock": 143.0,
+            "demand_users": 0,
+            "price_position": 0.055556,
+            "peer_cost_median": 15900.0,
+            "demand_units": 0.0,
+            "p_source": "breakdown"
+          }
+        ],
+        "top_new_at_m": [
+          {
+            "cluster_id": 740517,
+            "title": "magnesium for women 20 en 1",
+            "k": 2,
+            "s_ci90": [
+              1,
+              3
+            ],
+            "p_le_m": 0.9509,
+            "view_m": 3,
+            "score_m": 3.510083594,
+            "sale_price": 22500.0,
+            "suggested_price": 28000.0,
+            "margin_abs": 5500.0,
+            "margin_rel": 0.1667,
+            "stock": 3523.0,
+            "demand_users": 0,
+            "price_position": 0.164062,
+            "peer_cost_median": 29500.0,
+            "demand_units": 0.0,
+            "p_source": "breakdown"
+          },
+          {
+            "cluster_id": 660263,
+            "title": "anillo sello san benito + cajaregalo",
+            "k": 2,
+            "s_ci90": [
+              1,
+              3
+            ],
+            "p_le_m": 0.9531,
+            "view_m": 3,
+            "score_m": 3.440065385,
+            "sale_price": 12300.0,
+            "suggested_price": 12400.0,
+            "margin_abs": 100.0,
+            "margin_rel": 0.008,
+            "stock": 807.0,
+            "demand_users": 0,
+            "price_position": 0.346154,
+            "peer_cost_median": 16000.0,
+            "demand_units": 0.0,
+            "p_source": "breakdown"
+          },
+          {
+            "cluster_id": 723425,
+            "title": "carro lanza discos",
+            "k": 2,
+            "s_ci90": [
+              1,
+              3
+            ],
+            "p_le_m": 0.9531,
+            "view_m": 3,
+            "score_m": 3.420069691,
+            "sale_price": 22000.0,
+            "suggested_price": 34500.0,
+            "margin_abs": 12500.0,
+            "margin_rel": 0.3439,
+            "stock": 200.0,
+            "demand_users": 0,
+            "price_position": 0.303089,
+            "peer_cost_median": 35000.0,
+            "demand_units": 0.0,
+            "p_source": "breakdown"
+          },
+          {
+            "cluster_id": 703172,
+            "title": "lector tarjetas bilingüe",
+            "k": 2,
+            "s_ci90": [
+              1,
+              3
+            ],
+            "p_le_m": 0.9531,
+            "view_m": 3,
+            "score_m": 3.420067442,
+            "sale_price": 17950.0,
+            "suggested_price": 21000.0,
+            "margin_abs": 3050.0,
+            "margin_rel": 0.1455,
+            "stock": 447.0,
+            "demand_users": 0,
+            "price_position": 0.325581,
+            "peer_cost_median": 23000.0,
+            "demand_units": 0.0,
+            "p_source": "breakdown"
+          },
+          {
+            "cluster_id": 653017,
+            "title": "colon detox limpieza y alivio digestivo",
+            "k": 2,
+            "s_ci90": [
+              1,
+              3
+            ],
+            "p_le_m": 0.9531,
+            "view_m": 3,
+            "score_m": 3.420062281,
+            "sale_price": 20000.0,
+            "suggested_price": 47450.0,
+            "margin_abs": 27450.0,
+            "margin_rel": 0.5414,
+            "stock": 290.0,
+            "demand_users": 0,
+            "price_position": 0.377193,
+            "peer_cost_median": 22000.0,
+            "demand_units": 0.0,
+            "p_source": "breakdown"
+          },
+          {
+            "cluster_id": 685192,
+            "title": "reloj casio pareja color",
+            "k": 2,
+            "s_ci90": [
+              1,
+              3
+            ],
+            "p_le_m": 0.9533,
+            "view_m": 3,
+            "score_m": 3.420061168,
+            "sale_price": 42500.0,
+            "suggested_price": 69000.0,
+            "margin_abs": 30000.0,
+            "margin_rel": 0.4348,
+            "stock": 6099.0,
+            "demand_users": 0,
+            "price_position": 0.388316,
+            "peer_cost_median": 49900.0,
+            "demand_units": 0.0,
+            "p_source": "breakdown"
+          },
+          {
+            "cluster_id": 692442,
+            "title": "isoflavonas workout",
+            "k": 2,
+            "s_ci90": [
+              2,
+              3
+            ],
+            "p_le_m": 0.9552,
+            "view_m": 3,
+            "score_m": 3.410068,
+            "sale_price": 30000.0,
+            "suggested_price": 84500.0,
+            "margin_abs": 54500.0,
+            "margin_rel": 0.644,
+            "stock": 1084.0,
+            "demand_users": 0,
+            "price_position": 0.32,
+            "peer_cost_median": 45100.0,
+            "demand_units": 0.0,
+            "p_source": "breakdown"
+          },
+          {
+            "cluster_id": 746254,
+            "title": "crema depilatoria veet + obs",
+            "k": 2,
+            "s_ci90": [
+              2,
+              3
+            ],
+            "p_le_m": 0.9552,
+            "view_m": 3,
+            "score_m": 3.410066667,
+            "sale_price": 16900.0,
+            "suggested_price": 79900.0,
+            "margin_abs": 63000.0,
+            "margin_rel": 0.7885,
+            "stock": 9996.0,
+            "demand_users": 0,
+            "price_position": 0.333333,
+            "peer_cost_median": 25000.0,
+            "demand_units": 0.0,
+            "p_source": "breakdown"
+          },
+          {
+            "cluster_id": 699106,
+            "title": "quiebrabarriga 3x fórmula ayurveda",
+            "k": 2,
+            "s_ci90": [
+              2,
+              3
+            ],
+            "p_le_m": 0.9552,
+            "view_m": 3,
+            "score_m": 3.33005,
+            "sale_price": 14000.0,
+            "suggested_price": 68900.0,
+            "margin_abs": 54900.0,
+            "margin_rel": 0.7968,
+            "stock": 1997.0,
+            "demand_users": 0,
+            "price_position": null,
+            "peer_cost_median": 27900.0,
+            "demand_units": 0.0,
+            "p_source": "breakdown"
+          },
+          {
+            "cluster_id": 665693,
+            "title": "combo shilajit electric original",
+            "k": 2,
+            "s_ci90": [
+              2,
+              3
+            ],
+            "p_le_m": 0.9552,
+            "view_m": 3,
+            "score_m": 3.330045,
+            "sale_price": 40000.0,
+            "suggested_price": 120000.0,
+            "margin_abs": 80000.0,
+            "margin_rel": 0.6667,
+            "stock": 1199.0,
+            "demand_users": 0,
+            "price_position": 0.55,
+            "peer_cost_median": 35000.0,
+            "demand_units": 0.0,
+            "p_source": "breakdown"
+          }
+        ]
+      },
+      "4": {
+        "view": 78701,
+        "deliverable": 46686,
+        "deliverable_with_demand": 1492,
+        "deliverable_by_k": {
+          "1": 45378,
+          "2": 1282,
+          "3": 26
+        },
+        "deliverable_new_at_m": 3836,
+        "gate_failed": {
+          "baratija": 22094,
+          "caro_para_su_tipo": 13307,
+          "costo_alto": 5619,
+          "sin_foto": 3258,
+          "sin_stock": 8,
+          "titulo_generico": 5858
+        },
+        "top": [
+          {
+            "cluster_id": 688746,
+            "title": "set de 2 raquetas bádminton 417-247",
+            "k": 1,
+            "s_ci90": [
+              1,
+              3
+            ],
+            "p_le_m": 0.9925,
+            "view_m": 1,
+            "score_m": 5.54009,
+            "sale_price": 15600.0,
+            "suggested_price": 35000.0,
+            "margin_abs": 19400.0,
+            "margin_rel": 0.5543,
+            "stock": 253.0,
+            "demand_users": 0,
+            "price_position": 0.1,
+            "peer_cost_median": 25500.0,
+            "demand_units": 0.0,
+            "p_source": "breakdown"
+          },
+          {
+            "cluster_id": 718268,
+            "title": "muñeco volador labubu 619",
+            "k": 1,
+            "s_ci90": [
+              1,
+              2
+            ],
+            "p_le_m": 0.9993,
+            "view_m": 1,
+            "score_m": 5.540087931,
+            "sale_price": 14000.0,
+            "suggested_price": 20000.0,
+            "margin_abs": 6000.0,
+            "margin_rel": 0.3,
+            "stock": 800.0,
+            "demand_users": 0,
+            "price_position": 0.12069,
+            "peer_cost_median": 25000.0,
+            "demand_units": 0.0,
+            "p_source": "breakdown"
+          },
+          {
+            "cluster_id": 637608,
+            "title": "938g reloj pulso bestwin metalico hombre",
+            "k": 1,
+            "s_ci90": [
+              1,
+              1
+            ],
+            "p_le_m": 0.9999,
+            "view_m": 1,
+            "score_m": 5.540082474,
+            "sale_price": 40000.0,
+            "suggested_price": null,
+            "margin_abs": null,
+            "margin_rel": null,
+            "stock": 130.0,
+            "demand_users": 0,
+            "price_position": 0.175258,
+            "peer_cost_median": 70000.0,
+            "demand_units": 0.0,
+            "p_source": "breakdown"
+          },
+          {
+            "cluster_id": 722755,
+            "title": "bolso mano libre multifuncional",
+            "k": 1,
+            "s_ci90": [
+              1,
+              1
+            ],
+            "p_le_m": 0.9999,
+            "view_m": 1,
+            "score_m": 5.540082174,
+            "sale_price": 25000.0,
+            "suggested_price": null,
+            "margin_abs": null,
+            "margin_rel": null,
+            "stock": 400.0,
+            "demand_users": 0,
+            "price_position": 0.178261,
+            "peer_cost_median": 36000.0,
+            "demand_units": 0.0,
+            "p_source": "breakdown"
+          },
+          {
+            "cluster_id": 672503,
+            "title": "135099 base de maquillaje serum 10",
+            "k": 1,
+            "s_ci90": [
+              1,
+              1
+            ],
+            "p_le_m": 0.9999,
+            "view_m": 1,
+            "score_m": 5.540080645,
+            "sale_price": 15970.0,
+            "suggested_price": 49900.0,
+            "margin_abs": 33930.0,
+            "margin_rel": 0.68,
+            "stock": 127.0,
+            "demand_users": 1,
+            "price_position": 0.193548,
+            "peer_cost_median": 27500.0,
+            "demand_units": 46.0,
+            "p_source": "breakdown"
+          },
+          {
+            "cluster_id": 642908,
+            "title": "set limpieza 3 cepillos clean + 1 toalla",
+            "k": 1,
+            "s_ci90": [
+              1,
+              1
+            ],
+            "p_le_m": 0.9999,
+            "view_m": 1,
+            "score_m": 5.540080392,
+            "sale_price": 16770.0,
+            "suggested_price": null,
+            "margin_abs": null,
+            "margin_rel": null,
+            "stock": 155.0,
+            "demand_users": 1,
+            "price_position": 0.196078,
+            "peer_cost_median": 30000.0,
+            "demand_units": 43.0,
+            "p_source": "breakdown"
+          },
+          {
+            "cluster_id": 620557,
+            "title": "jabón de glicerina natural carbón activo",
+            "k": 1,
+            "s_ci90": [
+              1,
+              2
+            ],
+            "p_le_m": 0.9996,
+            "view_m": 1,
+            "score_m": 5.5301,
+            "sale_price": 8000.0,
+            "suggested_price": 45000.0,
+            "margin_abs": 37000.0,
+            "margin_rel": 0.8222,
+            "stock": 100.0,
+            "demand_users": 0,
+            "price_position": 0.0,
+            "peer_cost_median": 15800.0,
+            "demand_units": 0.0,
+            "p_source": "breakdown"
+          },
+          {
+            "cluster_id": 686485,
+            "title": "faja para piernas hinchadas vitality",
+            "k": 1,
+            "s_ci90": [
+              1,
+              1
+            ],
+            "p_le_m": 0.9999,
+            "view_m": 1,
+            "score_m": 5.530098148,
+            "sale_price": 9500.0,
+            "suggested_price": 12000.0,
+            "margin_abs": 2500.0,
+            "margin_rel": 0.2083,
+            "stock": 1728.0,
+            "demand_users": 1,
+            "price_position": 0.018519,
+            "peer_cost_median": 18500.0,
+            "demand_units": 285.0,
+            "p_source": "breakdown"
+          },
+          {
+            "cluster_id": 711743,
+            "title": "brahma urban",
+            "k": 1,
+            "s_ci90": [
+              1,
+              1
+            ],
+            "p_le_m": 0.9999,
+            "view_m": 1,
+            "score_m": 5.530096774,
+            "sale_price": 55000.0,
+            "suggested_price": null,
+            "margin_abs": null,
+            "margin_rel": null,
+            "stock": 6975.0,
+            "demand_users": 1,
+            "price_position": 0.032258,
+            "peer_cost_median": 70000.0,
+            "demand_units": 25.0,
+            "p_source": "breakdown"
+          },
+          {
+            "cluster_id": 694481,
+            "title": "parasol para auto universal anti calor",
+            "k": 1,
+            "s_ci90": [
+              1,
+              1
+            ],
+            "p_le_m": 0.9999,
+            "view_m": 1,
+            "score_m": 5.530094805,
+            "sale_price": 12900.0,
+            "suggested_price": 25000.0,
+            "margin_abs": 12100.0,
+            "margin_rel": 0.484,
+            "stock": 440.0,
+            "demand_users": 1,
+            "price_position": 0.051948,
+            "peer_cost_median": 25000.0,
+            "demand_units": 60.0,
+            "p_source": "breakdown"
+          }
+        ],
+        "top_new_at_m": [
+          {
+            "cluster_id": 686832,
+            "title": "zapatero cubierta 5 niveles con perchero",
+            "k": 1,
+            "s_ci90": [
+              1,
+              5
+            ],
+            "p_le_m": 0.9131,
+            "view_m": 4,
+            "score_m": 2.530088272,
+            "sale_price": 29500.0,
+            "suggested_price": 49900.0,
+            "margin_abs": 20400.0,
+            "margin_rel": 0.4088,
+            "stock": 999.0,
+            "demand_users": 0,
+            "price_position": 0.117284,
+            "peer_cost_median": 41000.0,
+            "demand_units": 0.0,
+            "p_source": "breakdown"
+          },
+          {
+            "cluster_id": 706332,
+            "title": "morral totto trio 3x1",
+            "k": 1,
+            "s_ci90": [
+              1,
+              5
+            ],
+            "p_le_m": 0.9316,
+            "view_m": 4,
+            "score_m": 2.530087766,
+            "sale_price": 37000.0,
+            "suggested_price": null,
+            "margin_abs": null,
+            "margin_rel": null,
+            "stock": 53238.0,
+            "demand_users": 1,
+            "price_position": 0.12234,
+            "peer_cost_median": 40000.0,
+            "demand_units": 3256.0,
+            "p_source": "breakdown"
+          },
+          {
+            "cluster_id": 646785,
+            "title": "fibra capilar correctora",
+            "k": 1,
+            "s_ci90": [
+              1,
+              5
+            ],
+            "p_le_m": 0.9038,
+            "view_m": 4,
+            "score_m": 2.530084694,
+            "sale_price": 12900.0,
+            "suggested_price": null,
+            "margin_abs": null,
+            "margin_rel": null,
+            "stock": 89.0,
+            "demand_users": 1,
+            "price_position": 0.153061,
+            "peer_cost_median": 24000.0,
+            "demand_units": 400.0,
+            "p_source": "breakdown"
+          },
+          {
+            "cluster_id": 614687,
+            "title": "perfume lacoste red hombre",
+            "k": 1,
+            "s_ci90": [
+              1,
+              5
+            ],
+            "p_le_m": 0.9089,
+            "view_m": 4,
+            "score_m": 2.520096286,
+            "sale_price": 25000.0,
+            "suggested_price": 64900.0,
+            "margin_abs": 39900.0,
+            "margin_rel": 0.6148,
+            "stock": 180.0,
+            "demand_users": 0,
+            "price_position": 0.037143,
+            "peer_cost_median": 49000.0,
+            "demand_units": 0.0,
+            "p_source": "breakdown"
+          },
+          {
+            "cluster_id": 712158,
+            "title": "conjunto 125 años barcelona",
+            "k": 1,
+            "s_ci90": [
+              1,
+              5
+            ],
+            "p_le_m": 0.919,
+            "view_m": 4,
+            "score_m": 2.520090476,
+            "sale_price": 45000.0,
+            "suggested_price": 70000.0,
+            "margin_abs": 25000.0,
+            "margin_rel": 0.3571,
+            "stock": 119.0,
+            "demand_users": 0,
+            "price_position": 0.095238,
+            "peer_cost_median": 76000.0,
+            "demand_units": 0.0,
+            "p_source": "breakdown"
+          },
+          {
+            "cluster_id": 669530,
+            "title": "calzado dama tipo vans plataforma snoopy",
+            "k": 1,
+            "s_ci90": [
+              1,
+              5
+            ],
+            "p_le_m": 0.9077,
+            "view_m": 4,
+            "score_m": 2.520087705,
+            "sale_price": 48000.0,
+            "suggested_price": 80000.0,
+            "margin_abs": 32000.0,
+            "margin_rel": 0.4,
+            "stock": 400.0,
+            "demand_users": 0,
+            "price_position": 0.122951,
+            "peer_cost_median": 65000.0,
+            "demand_units": 0.0,
+            "p_source": "breakdown"
+          },
+          {
+            "cluster_id": 641368,
+            "title": "blusa lucia",
+            "k": 1,
+            "s_ci90": [
+              1,
+              5
+            ],
+            "p_le_m": 0.9069,
+            "view_m": 4,
+            "score_m": 2.52008697,
+            "sale_price": 19000.0,
+            "suggested_price": 40000.0,
+            "margin_abs": 21000.0,
+            "margin_rel": 0.525,
+            "stock": 300.0,
+            "demand_users": 0,
+            "price_position": 0.130303,
+            "peer_cost_median": 38000.0,
+            "demand_units": 0.0,
+            "p_source": "reloaded"
+          },
+          {
+            "cluster_id": 619657,
+            "title": "serum reductor estrias y celulitis",
+            "k": 2,
+            "s_ci90": [
+              1,
+              5
+            ],
+            "p_le_m": 0.9422,
+            "view_m": 4,
+            "score_m": 2.520085333,
+            "sale_price": 14950.0,
+            "suggested_price": 31500.0,
+            "margin_abs": 16550.0,
+            "margin_rel": 0.3678,
+            "stock": 669.0,
+            "demand_users": 0,
+            "price_position": 0.146667,
+            "peer_cost_median": 28900.0,
+            "demand_units": 0.0,
+            "p_source": "breakdown"
+          },
+          {
+            "cluster_id": 650331,
+            "title": "tijera con láser",
+            "k": 1,
+            "s_ci90": [
+              1,
+              5
+            ],
+            "p_le_m": 0.9445,
+            "view_m": 4,
+            "score_m": 2.52008494,
+            "sale_price": 15000.0,
+            "suggested_price": 37000.0,
+            "margin_abs": 22000.0,
+            "margin_rel": 0.5946,
+            "stock": 432.0,
+            "demand_users": 0,
+            "price_position": 0.150602,
+            "peer_cost_median": 26000.0,
+            "demand_units": 0.0,
+            "p_source": "breakdown"
+          },
+          {
+            "cluster_id": 650976,
+            "title": "gafa fashion versace",
+            "k": 1,
+            "s_ci90": [
+              1,
+              5
+            ],
+            "p_le_m": 0.9252,
+            "view_m": 4,
+            "score_m": 2.520084575,
+            "sale_price": 25000.0,
+            "suggested_price": 75999.0,
+            "margin_abs": 50999.0,
+            "margin_rel": 0.671,
+            "stock": 100.0,
+            "demand_users": 0,
+            "price_position": 0.154255,
+            "peer_cost_median": 40000.0,
+            "demand_units": 0.0,
+            "p_source": "breakdown"
+          }
+        ]
+      }
+    },
+    "p_source": {
+      "breakdown": 88153,
+      "upper_bound": 45181,
+      "reloaded": 6585
+    },
+    "gate": {
+      "reused_from_ranking": 65430,
+      "computed": 74489,
+      "no_members": 0,
+      "not_evaluated": 0,
+      "ranking_version": "ranking-v4f",
+      "timing_s": 1191.42
+    },
+    "demand": {
+      "clusters_with_demand": 4596,
+      "clusters_with_rotation": 3153
+    }
+  },
+  "timing_s": {
+    "total": 2029.97,
+    "persist": 891.0
+  },
+  "written": {
+    "written": 139919,
+    "cleared": 0,
+    "missing_rows": 0
+  }
+}

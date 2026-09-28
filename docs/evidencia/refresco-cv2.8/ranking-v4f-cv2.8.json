@@ -1,0 +1,204 @@
+{
+  "build": "cv2.8",
+  "mode": "ranking-only",
+  "ranking": {
+    "version": "ranking-v4f",
+    "candidates": 65430,
+    "deliverable": 38047,
+    "excluded_by": {
+      "baratija": 19181,
+      "caro_para_su_tipo": 11084,
+      "costo_alto": 4518,
+      "sin_foto": 2998,
+      "sin_stock": 7,
+      "titulo_generico": 5024
+    },
+    "excluded_only_by": {
+      "baratija": 9211,
+      "caro_para_su_tipo": 1567,
+      "costo_alto": 629,
+      "sin_foto": 1558,
+      "sin_stock": 4,
+      "titulo_generico": 3199
+    },
+    "photo_placeholder": {
+      "candidates_with_placeholder_listing": 750,
+      "candidates_all_placeholder": 126,
+      "counted_by_gate": true
+    },
+    "gate": {
+      "listing_kinds": [
+        "PRODUCT"
+      ],
+      "sale_price_min_cop": null,
+      "margin_rel_min": null,
+      "require_stock": true,
+      "generic_title_max_tokens": 1,
+      "require_photo": true,
+      "exclude_placeholder_photo": true,
+      "margin_abs_min_cop": null,
+      "cost": {
+        "min_known_cop": 1000.0,
+        "max_cop": 150000.0,
+        "cod_cost_cop": 30500.0,
+        "max_markup": 3.2,
+        "demand_exempt_rotation": 50.0,
+        "comparable_min_ratio": 0.5,
+        "overpriced_ratio": 2.0,
+        "min_peers": 5,
+        "min_peers_overpriced": 10
+      },
+      "exclude_non_product_photo": true,
+      "photo_detector": "foto-siglip-lr-v1"
+    },
+    "order": {
+      "lfdr_edges": [
+        0.01,
+        0.02,
+        0.05,
+        0.1,
+        0.2
+      ],
+      "markup_cap": 3.2,
+      "margin_edges_cop": [
+        5000.0,
+        10000.0,
+        20000.0,
+        40000.0,
+        80000.0
+      ],
+      "min_variations": 2,
+      "min_photos": 3,
+      "min_stock_units": 100,
+      "value": "price_position",
+      "position_edges": [
+        0.2,
+        0.4,
+        0.6,
+        0.8
+      ],
+      "min_peers": 5,
+      "comparable_min_ratio": 0.5,
+      "unknown_position": 0.5,
+      "demand_min_rotation": 1.0,
+      "peer_lanes": [
+        "title_knn_bge",
+        "title_knn_minilm",
+        "title_core_exact"
+      ]
+    },
+    "top10": [
+      {
+        "rank_v2": 1,
+        "cluster_id": 637608,
+        "winner_score_v2": 5.540082474,
+        "sale_price": 40000.0,
+        "margin_bounded": null,
+        "price_position": 0.175258,
+        "n_peers": 97,
+        "established": 4
+      },
+      {
+        "rank_v2": 2,
+        "cluster_id": 722755,
+        "winner_score_v2": 5.540082174,
+        "sale_price": 25000.0,
+        "margin_bounded": null,
+        "price_position": 0.178261,
+        "n_peers": 115,
+        "established": 4
+      },
+      {
+        "rank_v2": 3,
+        "cluster_id": 672503,
+        "winner_score_v2": 5.540080645,
+        "sale_price": 15970.0,
+        "margin_bounded": null,
+        "price_position": 0.193548,
+        "n_peers": 31,
+        "established": 4
+      },
+      {
+        "rank_v2": 4,
+        "cluster_id": 642908,
+        "winner_score_v2": 5.540080392,
+        "sale_price": 16770.0,
+        "margin_bounded": null,
+        "price_position": 0.196078,
+        "n_peers": 102,
+        "established": 4
+      },
+      {
+        "rank_v2": 5,
+        "cluster_id": 686485,
+        "winner_score_v2": 5.530098148,
+        "sale_price": 9500.0,
+        "margin_bounded": null,
+        "price_position": 0.018519,
+        "n_peers": 54,
+        "established": 3
+      },
+      {
+        "rank_v2": 6,
+        "cluster_id": 711743,
+        "winner_score_v2": 5.530096774,
+        "sale_price": 55000.0,
+        "margin_bounded": null,
+        "price_position": 0.032258,
+        "n_peers": 31,
+        "established": 3
+      },
+      {
+        "rank_v2": 7,
+        "cluster_id": 694481,
+        "winner_score_v2": 5.530094805,
+        "sale_price": 12900.0,
+        "margin_bounded": null,
+        "price_position": 0.051948,
+        "n_peers": 77,
+        "established": 3
+      },
+      {
+        "rank_v2": 8,
+        "cluster_id": 629647,
+        "winner_score_v2": 5.530094444,
+        "sale_price": 8500.0,
+        "margin_bounded": null,
+        "price_position": 0.055556,
+        "n_peers": 72,
+        "established": 3
+      },
+      {
+        "rank_v2": 9,
+        "cluster_id": 687391,
+        "winner_score_v2": 5.530093939,
+        "sale_price": 10780.0,
+        "margin_bounded": null,
+        "price_position": 0.060606,
+        "n_peers": 132,
+        "established": 3
+      },
+      {
+        "rank_v2": 10,
+        "cluster_id": 653798,
+        "winner_score_v2": 5.530093814,
+        "sale_price": 26500.0,
+        "margin_bounded": null,
+        "price_position": 0.061856,
+        "n_peers": 97,
+        "established": 3
+      }
+    ]
+  },
+  "timing_s": {
+    "rank": 966.77,
+    "persist": 271.59
+  },
+  "written": {
+    "ranking": {
+      "updated": 142465,
+      "deliverable": 38047,
+      "missing_rows": 0
+    }
+  }
+}

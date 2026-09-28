@@ -1,0 +1,30 @@
+ranking_version | candidatos | entregables | verified | pending | unverified | cand_k2
+ranking-v4f | 65430 | 38047 | 37517 | 25932 | 1981 | 761
+-- 1 filas
+nivel | clusters | heroe | catalogo | sin_tipo
+1 muy_baja | 30988 | 19784 | 11204 | 0
+2 baja | 7059 | 4144 | 2915 | 0
+3 media | 8639 | 4636 | 4003 | 0
+4 alta | 45731 | 0 | 0 | 45731
+5 descartable | 50048 | 21596 | 10419 | 18033
+-- 5 filas
+m | entregables_vista | heroe | catalogo | grupos_catalogo
+1 | 30988 | 19784 | 11204 | 926
+2 | 38047 | 23928 | 14119 | 951
+3 | 42850 | 26532 | 16318 | 967
+4 | 46686 | 28564 | 18122 | 976
+-- 4 filas
+type_level | clusters | entregables
+high | 17230 | 8554
+low | 33278 | 16543
+mid | 21747 | 10868
+ | 6446 | 2082
+-- 4 filas
+-- 0.1 s
+concept_level | clusters | entregables
+high | 9850 | 4850
+low | 13141 | 6943
+mid | 9123 | 4582
+saturated | 24335 | 11076
+ | 22252 | 10596
+-- 5 filas
