@@ -7,6 +7,7 @@ import {
   marginPct, money, num, pct, plural, priceRange, showStatus,
 } from './shared.jsx'
 import { decisionText, resemblance } from './outsideCandidate.js'
+import { TypeLine } from './SaturationExplorer.jsx'
 
 const Stat = ({ k, v, sub }) => (
   <div className="v2-stat"><div className="k">{k}</div><div className="v">{v}</div>{sub && <div className="s">{sub}</div>}</div>
@@ -131,6 +132,19 @@ export default function ClusterDrawer({ clusterId, onClose }) {
                 )}
                 {w.explorer.markup_warning && <span className="chip sx-markup">sugerido &gt; 5 × costo: casi seguro inflado, verifica el precio de mercado</span>}
               </div>
+            )}
+
+            {w?.type_competition && (
+              <section className="v2-sec" title="Competencia del tipo (tipo-v1): proveedores que venden productos del mismo tipo con título parecido, aunque no sean el mismo modelo">
+                <TypeLine t={w.type_competition} long />
+                {w.type_competition.examples?.length > 0 && (
+                  <ul className="sx-type-examples">
+                    {w.type_competition.examples.map((e) => (
+                      <li key={e.product_id}>{e.title || `#${e.product_id}`} <span className="v2-muted">· parecido {pct(e.sim)}</span></li>
+                    ))}
+                  </ul>
+                )}
+              </section>
             )}
 
             {d.children.length > 0 && (

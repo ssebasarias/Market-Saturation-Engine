@@ -1,0 +1,4764 @@
+{
+ "counts_all": {
+  "1": {
+   "total": 15730,
+   "none": 1092,
+   "catalog": 4957,
+   "hero": 10773,
+   "catalog_groups": 618,
+   "low": 8302,
+   "mid": 4000,
+   "high": 2336
+  },
+  "2": {
+   "total": 22710,
+   "none": 1332,
+   "catalog": 7370,
+   "hero": 15340,
+   "catalog_groups": 697,
+   "low": 11178,
+   "mid": 6159,
+   "high": 4041
+  },
+  "3": {
+   "total": 26166,
+   "none": 1444,
+   "catalog": 8648,
+   "hero": 17518,
+   "catalog_groups": 719,
+   "low": 12591,
+   "mid": 7198,
+   "high": 4933
+  },
+  "4": {
+   "total": 28510,
+   "none": 1491,
+   "catalog": 9635,
+   "hero": 18875,
+   "catalog_groups": 732,
+   "low": 13374,
+   "mid": 8026,
+   "high": 5619
+  }
+ },
+ "counts_min_margin": {
+  "1": {
+   "total": 12614,
+   "none": 894,
+   "catalog": 4081,
+   "hero": 8533,
+   "catalog_groups": 573,
+   "low": 6674,
+   "mid": 3148,
+   "high": 1898
+  },
+  "2": {
+   "total": 18194,
+   "none": 1102,
+   "catalog": 6030,
+   "hero": 12164,
+   "catalog_groups": 669,
+   "low": 8944,
+   "mid": 4852,
+   "high": 3296
+  },
+  "3": {
+   "total": 20896,
+   "none": 1205,
+   "catalog": 7037,
+   "hero": 13859,
+   "catalog_groups": 697,
+   "low": 10040,
+   "mid": 5662,
+   "high": 3989
+  },
+  "4": {
+   "total": 22745,
+   "none": 1242,
+   "catalog": 7813,
+   "hero": 14932,
+   "catalog_groups": 713,
+   "low": 10674,
+   "mid": 6316,
+   "high": 4513
+  }
+ },
+ "lists": {
+  "{}": {
+   "count": 18194,
+   "type_counts": {
+    "low": 8944,
+    "mid": 4852,
+    "high": 3296,
+    "none": 1102,
+    "kind_catalog": 6030,
+    "kind_hero": 12164,
+    "kind_none": 0,
+    "catalog_groups": 669
+   },
+   "results": [
+    {
+     "cluster_id": 473323,
+     "title": "reloj kairos dama pulso en acero",
+     "cost": 97580.0,
+     "margin": 127420.0,
+     "n_suppliers": 1,
+     "type": {
+      "version": "tipo-v1",
+      "suppliers": 49,
+      "listings": 148,
+      "level": "high",
+      "noun": "reloj",
+      "noun_suppliers": 393,
+      "own_identities": 1,
+      "nearest_other_sim": 0.8236,
+      "examples": [
+       {
+        "product_id": 2241275,
+        "title": "RELOJ Q&Q DAMA PULSO ACERO EN CUARZO",
+        "sim": 0.8236
+       },
+       {
+        "product_id": 826835,
+        "title": "Reloj Qyq Dama Qa43j002y Acero",
+        "sim": 0.7567
+       },
+       {
+        "product_id": 2143068,
+        "title": "Reloj QQ Pulso Cuero Dama Japan Brand",
+        "sim": 0.7466
+       },
+       {
+        "product_id": 2125458,
+        "title": "RELOJ CON PULSERA",
+        "sim": 0.7109
+       },
+       {
+        "product_id": 1853272,
+        "title": "RELOJ DE PULSERA",
+        "sim": 0.7071
+       }
+      ],
+      "kind": "catalog",
+      "group": {
+       "id": 12999,
+       "noun": "reloj",
+       "label": "reloj qyq dama acero",
+       "medoid_cluster_id": 487016,
+       "models": 89,
+       "identities": 23,
+       "mpi": 4.261,
+       "kind": "catalog",
+       "in_list": null
+      }
+     }
+    },
+    {
+     "cluster_id": 476360,
+     "title": "reloj reward metal cronografo",
+     "cost": 90000.0,
+     "margin": 90000.0,
+     "n_suppliers": 1,
+     "type": {
+      "version": "tipo-v1",
+      "suppliers": 153,
+      "listings": 530,
+      "level": "high",
+      "noun": "reloj",
+      "noun_suppliers": 393,
+      "own_identities": 1,
+      "nearest_other_sim": 0.7443,
+      "examples": [
+       {
+        "product_id": 1935766,
+        "title": "RELOJ WINNER CLASIC STEEL⌚🔥",
+        "sim": 0.7443
+       },
+       {
+        "product_id": 1036550,
+        "title": "Lujoso reloj de oro",
+        "sim": 0.7223
+       },
+       {
+        "product_id": 1772115,
+        "title": "RELOJ DEPORTIVO",
+        "sim": 0.7179
+       },
+       {
+        "product_id": 551316,
+        "title": "RELOJ DIGITAL",
+        "sim": 0.7169
+       },
+       {
+        "product_id": 1217032,
+        "title": "RELOJ  DIGITAL 3886N",
+        "sim": 0.7169
+       }
+      ],
+      "kind": "catalog",
+      "group": {
+       "id": 13017,
+       "noun": "reloj",
+       "label": "reloj chaxigo tipo joya metal",
+       "medoid_cluster_id": 480996,
+       "models": 41,
+       "identities": 9,
+       "mpi": 4.556,
+       "kind": "catalog",
+       "in_list": null
+      }
+     }
+    },
+    {
+     "cluster_id": 477334,
+     "title": "dispensador papel dropi cup",
+     "cost": 40000.0,
+     "margin": 160000.0,
+     "n_suppliers": 1,
+     "type": {
+      "version": "tipo-v1",
+      "suppliers": 65,
+      "listings": 89,
+      "level": "high",
+      "noun": "dispensador",
+      "noun_suppliers": 301,
+      "own_identities": 1,
+      "nearest_other_sim": 0.8108,
+      "examples": [
+       {
+        "product_id": 2146411,
+        "title": "Mug Prensa Coffee Dropi Cup",
+        "sim": 0.8108
+       },
+       {
+        "product_id": 1652294,
+        "title": "Dropi cup PERFUMERO",
+        "sim": 0.8088
+       },
+       {
+        "product_id": 1819968,
+        "title": "Dispensador Papel",
+        "sim": 0.7734
+       },
+       {
+        "product_id": 866265,
+        "title": "Dispensador de papel",
+        "sim": 0.7532
+       },
+       {
+        "product_id": 1868740,
+        "title": "DISPENSADOR DE PAPEL",
+        "sim": 0.7532
+       }
+      ],
+      "kind": "hero",
+      "group": {
+       "id": 5647,
+       "noun": "dispensador",
+       "label": "dispensador dropi cup",
+       "medoid_cluster_id": 489475,
+       "models": 10,
+       "identities": 2,
+       "mpi": 5.0,
+       "kind": "hero",
+       "in_list": null
+      }
+     }
+    },
+    {
+     "cluster_id": 479058,
+     "title": "k5 reloj matrix + linterna y multiherram",
+     "cost": 58000.0,
+     "margin": 81900.0,
+     "n_suppliers": 1,
+     "type": {
+      "version": "tipo-v1",
+      "suppliers": 35,
+      "listings": 53,
+      "level": "mid",
+      "noun": "reloj",
+      "noun_suppliers": 393,
+      "own_identities": 1,
+      "nearest_other_sim": 0.6958,
+      "examples": [
+       {
+        "product_id": 1007701,
+        "title": "KIT 5 COMBO CABALLERO + RELOJ ROLEX",
+        "sim": 0.6958
+       },
+       {
+        "product_id": 826699,
+        "title": "Reloj Qyq Mujer Vn17j404y Multicolor",
+        "sim": 0.6755
+       },
+       {
+        "product_id": 1144120,
+        "title": "Reloj Inteligente Redondo Con Luz L5",
+        "sim": 0.669
+       },
+       {
+        "product_id": 1057473,
+        "title": "Reloj + Pulsera",
+        "sim": 0.6667
+       },
+       {
+        "product_id": 2268378,
+        "title": "COMBO K5 RELOJ+PRO2+GAMEBOY CN",
+        "sim": 0.6629
+       }
+      ],
+      "kind": "catalog",
+      "group": {
+       "id": 13010,
+       "noun": "reloj",
+       "label": "combo watch + reloj + audifonos",
+       "medoid_cluster_id": 477697,
+       "models": 112,
+       "identities": 81,
+       "mpi": 1.654,
+       "kind": "catalog",
+       "in_list": null
+      }
+     }
+    },
+    {
+     "cluster_id": 479296,
+     "title": "smarth g force",
+     "cost": 190000.0,
+     "margin": 90000.0,
+     "n_suppliers": 1,
+     "type": {
+      "version": "tipo-v1",
+      "suppliers": 2,
+      "listings": 6,
+      "level": "low",
+      "noun": "force",
+      "noun_suppliers": 13,
+      "own_identities": 1,
+      "nearest_other_sim": 0.6624,
+      "examples": [
+       {
+        "product_id": 1568533,
+        "title": "G-FORCE RIN",
+        "sim": 0.6624
+       }
+      ],
+      "kind": "hero",
+      "group": {
+       "id": 6798,
+       "noun": "force",
+       "label": "g-force cubano o1",
+       "medoid_cluster_id": 523694,
+       "models": 8,
+       "identities": 2,
+       "mpi": 4.0,
+       "kind": "hero",
+       "in_list": null
+      }
+     }
+    },
+    {
+     "cluster_id": 482409,
+     "title": "bolso waterproof niños",
+     "cost": 60000.0,
+     "margin": 150000.0,
+     "n_suppliers": 1,
+     "type": {
+      "version": "tipo-v1",
+      "suppliers": 206,
+      "listings": 425,
+      "level": "high",
+      "noun": "bolso",
+      "noun_suppliers": 329,
+      "own_identities": 1,
+      "nearest_other_sim": 0.8038,
+      "examples": [
+       {
+        "product_id": 2137443,
+        "title": "BOLSO INFANTIL  A2503-106",
+        "sim": 0.8038
+       },
+       {
+        "product_id": 2226486,
+        "title": "Bolso infantil",
+        "sim": 0.8038
+       },
+       {
+        "product_id": 2043994,
+        "title": "Bolso Escolar niño",
+        "sim": 0.8002
+       },
+       {
+        "product_id": 1424635,
+        "title": "BOLSO VIAJERO IMPERMEABLE",
+        "sim": 0.7603
+       },
+       {
+        "product_id": 1345855,
+        "title": "BOLSO MALETA IMPERMEABLE REF-JQ01",
+        "sim": 0.7545
+       }
+      ],
+      "kind": "catalog",
+      "group": {
+       "id": 2160,
+       "noun": "bolso",
+       "label": "bolso",
+       "medoid_cluster_id": 484614,
+       "models": 560,
+       "identities": 258,
+       "mpi": 2.775,
+       "kind": "catalog",
+       "in_list": null
+      }
+     }
+    },
+    {
+     "cluster_id": 488816,
+     "title": "bolso para dama 20241",
+     "cost": 67000.0,
+     "margin": 83000.0,
+     "n_suppliers": 1,
+     "type": {
+      "version": "tipo-v1",
+      "suppliers": 116,
+      "listings": 294,
+      "level": "high",
+      "noun": "bolso",
+      "noun_suppliers": 329,
+      "own_identities": 1,
+      "nearest_other_sim": 0.8192,
+      "examples": [
+       {
+        "product_id": 1632228,
+        "title": "Bolso para dama",
+        "sim": 0.8192
+       },
+       {
+        "product_id": 1904540,
+        "title": "BOLSO PARA DAMA  REF. B08",
+        "sim": 0.8192
+       },
+       {
+        "product_id": 1799549,
+        "title": "Bolso dama",
+        "sim": 0.7647
+       },
+       {
+        "product_id": 2218918,
+        "title": "Bolso para dama portacelular",
+        "sim": 0.7639
+       },
+       {
+        "product_id": 317755,
+        "title": "BOLSO DE CUERO PARA DAMA",
+        "sim": 0.747
+       }
+      ],
+      "kind": "catalog",
+      "group": {
+       "id": 2160,
+       "noun": "bolso",
+       "label": "bolso",
+       "medoid_cluster_id": 484614,
+       "models": 560,
+       "identities": 258,
+       "mpi": 2.775,
+       "kind": "catalog",
+       "in_list": null
+      }
+     }
+    },
+    {
+     "cluster_id": 490238,
+     "title": "2 combo reloj + perfume",
+     "cost": 105000.0,
+     "margin": 125000.0,
+     "n_suppliers": 1,
+     "type": {
+      "version": "tipo-v1",
+      "suppliers": 146,
+      "listings": 330,
+      "level": "high",
+      "noun": "reloj",
+      "noun_suppliers": 393,
+      "own_identities": 1,
+      "nearest_other_sim": 0.8942,
+      "examples": [
+       {
+        "product_id": 903671,
+        "title": "COMBO HM RELOJ MÁS PERFUME + RELOJ",
+        "sim": 0.8942
+       },
+       {
+        "product_id": 955421,
+        "title": "COMBO 3 PERFUMES + 2 RELOJES+2 PERFUMERO",
+        "sim": 0.8903
+       },
+       {
+        "product_id": 1918789,
+        "title": "Combo Reloj + Perfume Supreme Pack",
+        "sim": 0.8684
+       },
+       {
+        "product_id": 466657,
+        "title": "COMBO WATCH + RELOJ+ Audifonos ✅",
+        "sim": 0.8107
+       },
+       {
+        "product_id": 1577805,
+        "title": "Combo 2pz Reloj Y Pulsera De Mujer",
+        "sim": 0.7935
+       }
+      ],
+      "kind": "catalog",
+      "group": {
+       "id": 13010,
+       "noun": "reloj",
+       "label": "combo watch + reloj + audifonos",
+       "medoid_cluster_id": 477697,
+       "models": 112,
+       "identities": 81,
+       "mpi": 1.654,
+       "kind": "catalog",
+       "in_list": null
+      }
+     }
+    },
+    {
+     "cluster_id": 501494,
+     "title": "camilla masaje profesional plegable",
+     "cost": 359900.0,
+     "margin": 240100.0,
+     "n_suppliers": 1,
+     "type": {
+      "version": "tipo-v1",
+      "suppliers": 6,
+      "listings": 7,
+      "level": "low",
+      "noun": "camilla",
+      "noun_suppliers": 11,
+      "own_identities": 1,
+      "nearest_other_sim": 0.7903,
+      "examples": [
+       {
+        "product_id": 182637,
+        "title": "camilla massajeadora",
+        "sim": 0.7903
+       },
+       {
+        "product_id": 2222968,
+        "title": "CAMILLA PARA  MECANICO PLEGABLE 2 EN 1",
+        "sim": 0.7389
+       },
+       {
+        "product_id": 2037996,
+        "title": "Camilla para Mecánico Plegable 2 en 1",
+        "sim": 0.7368
+       },
+       {
+        "product_id": 2204249,
+        "title": "camilla para mecanica",
+        "sim": 0.6652
+       },
+       {
+        "product_id": 756701,
+        "title": "Camilla Espalda Masaje Lumbar 3 Niveles",
+        "sim": 0.6548
+       }
+      ],
+      "kind": "hero",
+      "group": {
+       "id": 3019,
+       "noun": "camilla",
+       "label": "camilla para mecánico plegable 2 en 1",
+       "medoid_cluster_id": 544380,
+       "models": 5,
+       "identities": 6,
+       "mpi": 1.0,
+       "kind": "hero",
+       "in_list": null
+      }
+     }
+    },
+    {
+     "cluster_id": 506135,
+     "title": "sabana bambú 400 hilos gris oscuro",
+     "cost": 175430.0,
+     "margin": 128470.0,
+     "n_suppliers": 1,
+     "type": {
+      "version": "tipo-v1",
+      "suppliers": 32,
+      "listings": 88,
+      "level": "mid",
+      "noun": "sabana",
+      "noun_suppliers": 77,
+      "own_identities": 1,
+      "nearest_other_sim": 0.8344,
+      "examples": [
+       {
+        "product_id": 1919948,
+        "title": "SABANA 800 HILOS - AZUL OSCURO",
+        "sim": 0.8344
+       },
+       {
+        "product_id": 1534841,
+        "title": "SABANA 600 HILOS",
+        "sim": 0.7832
+       },
+       {
+        "product_id": 2215363,
+        "title": "SABANA DOBLE 800 HILOS",
+        "sim": 0.782
+       },
+       {
+        "product_id": 2185537,
+        "title": "Sábanas 100% Bambú 300 Hilos-Doble",
+        "sim": 0.7652
+       },
+       {
+        "product_id": 2236465,
+        "title": "SABANA ESTAMPADA 800 HILOS",
+        "sim": 0.7613
+       }
+      ],
+      "kind": "catalog",
+      "group": {
+       "id": 13471,
+       "noun": "sabana",
+       "label": "sabana 800 hilos blanco",
+       "medoid_cluster_id": 529549,
+       "models": 34,
+       "identities": 20,
+       "mpi": 2.3,
+       "kind": "catalog",
+       "in_list": null
+      }
+     }
+    },
+    {
+     "cluster_id": 508832,
+     "title": "combo shilajit electric original",
+     "cost": 40000.0,
+     "margin": 80000.0,
+     "n_suppliers": 1,
+     "type": {
+      "version": "tipo-v1",
+      "suppliers": 22,
+      "listings": 82,
+      "level": "mid",
+      "noun": "shilajit",
+      "noun_suppliers": 54,
+      "own_identities": 1,
+      "nearest_other_sim": 0.7992,
+      "examples": [
+       {
+        "product_id": 1056571,
+        "title": "COMBO SHILAJIT",
+        "sim": 0.7992
+       },
+       {
+        "product_id": 2099215,
+        "title": "shilajit ultra original",
+        "sim": 0.7266
+       },
+       {
+        "product_id": 2250410,
+        "title": "shilajit ultra original",
+        "sim": 0.7266
+       },
+       {
+        "product_id": 2035927,
+        "title": "SHILAJIT ZAMIA ORIGINAL",
+        "sim": 0.6915
+       },
+       {
+        "product_id": 1637136,
+        "title": "Kit dúo Shilajit ultra y + Energía",
+        "sim": 0.6869
+       }
+      ],
+      "kind": "catalog",
+      "group": {
+       "id": 13890,
+       "noun": "shilajit",
+       "label": "shilajit gold + sachet sck + gumies viking",
+       "medoid_cluster_id": 507030,
+       "models": 73,
+       "identities": 17,
+       "mpi": 4.824,
+       "kind": "catalog",
+       "in_list": null
+      }
+     }
+    },
+    {
+     "cluster_id": 509824,
+     "title": "semi gaban formal grecia",
+     "cost": 103000.0,
+     "margin": 82000.0,
+     "n_suppliers": 1,
+     "type": {
+      "version": "tipo-v1",
+      "suppliers": 1,
+      "listings": 2,
+      "level": "low",
+      "noun": "gaban",
+      "noun_suppliers": 6,
+      "own_identities": 1,
+      "nearest_other_sim": null,
+      "examples": [],
+      "kind": "hero",
+      "group": {
+       "id": 6992,
+       "noun": "gaban",
+       "label": "semi gaban formal grecia",
+       "medoid_cluster_id": 509824,
+       "models": 2,
+       "identities": 1,
+       "mpi": 2.0,
+       "kind": "hero",
+       "in_list": null
+      }
+     }
+    },
+    {
+     "cluster_id": 519827,
+     "title": "casco deportivo motocross enduro bicicle",
+     "cost": 274900.0,
+     "margin": 83000.0,
+     "n_suppliers": 1,
+     "type": {
+      "version": "tipo-v1",
+      "suppliers": 17,
+      "listings": 23,
+      "level": "mid",
+      "noun": "casco",
+      "noun_suppliers": 51,
+      "own_identities": 1,
+      "nearest_other_sim": 0.701,
+      "examples": [
+       {
+        "product_id": 666836,
+        "title": "CASCO PATINAJE CICLISMO NIÑO Y ADULTO",
+        "sim": 0.701
+       },
+       {
+        "product_id": 2221671,
+        "title": "Casco deportivo para boxeo volka",
+        "sim": 0.691
+       },
+       {
+        "product_id": 2083384,
+        "title": "CASCO DE SEGURIDAD",
+        "sim": 0.6904
+       },
+       {
+        "product_id": 1966713,
+        "title": "Casco para Bicicleta MTB Pbold Azul M",
+        "sim": 0.6832
+       },
+       {
+        "product_id": 1968957,
+        "title": "Casco para moto AAA",
+        "sim": 0.6674
+       }
+      ],
+      "kind": "hero",
+      "group": {
+       "id": 3575,
+       "noun": "casco",
+       "label": "casco ciclismo tope de gama ruta mtb m",
+       "medoid_cluster_id": 496366,
+       "models": 9,
+       "identities": 6,
+       "mpi": 1.5,
+       "kind": "hero",
+       "in_list": null
+      }
+     }
+    },
+    {
+     "cluster_id": 521082,
+     "title": "cubrelecho unifaz",
+     "cost": 54394.0,
+     "margin": 88917.0,
+     "n_suppliers": 1,
+     "type": {
+      "version": "tipo-v1",
+      "suppliers": 3,
+      "listings": 3,
+      "level": "low",
+      "noun": "cubrelecho",
+      "noun_suppliers": 5,
+      "own_identities": 1,
+      "nearest_other_sim": 0.6679,
+      "examples": [
+       {
+        "product_id": 2081692,
+        "title": "CUBRELECHO TERMICO PREMIUM",
+        "sim": 0.6679
+       },
+       {
+        "product_id": 1857499,
+        "title": "CUBRELECHO DOBLE EN GAMUZA",
+        "sim": 0.6296
+       }
+      ],
+      "kind": "hero",
+      "group": {
+       "id": 5108,
+       "noun": "cubrelecho",
+       "label": "cubrelecho doble en gamuza",
+       "medoid_cluster_id": 521558,
+       "models": 6,
+       "identities": 5,
+       "mpi": 1.2,
+       "kind": "hero",
+       "in_list": null
+      }
+     }
+    },
+    {
+     "cluster_id": 522460,
+     "title": "reposabrazos ajustable giratorio 360",
+     "cost": 90000.0,
+     "margin": 90000.0,
+     "n_suppliers": 1,
+     "type": {
+      "version": "tipo-v1",
+      "suppliers": 2,
+      "listings": 3,
+      "level": null,
+      "noun": null,
+      "noun_suppliers": null,
+      "own_identities": 1,
+      "nearest_other_sim": 0.8239,
+      "examples": [
+       {
+        "product_id": 1822822,
+        "title": "Reposabrazos ergonomico ajustable",
+        "sim": 0.8239
+       }
+      ],
+      "kind": "hero",
+      "group": {
+       "id": 19691,
+       "noun": null,
+       "label": "reposabrazos ajustable giratorio 360",
+       "medoid_cluster_id": 522460,
+       "models": 1,
+       "identities": 1,
+       "mpi": 1.0,
+       "kind": "hero",
+       "in_list": null
+      }
+     }
+    },
+    {
+     "cluster_id": 526584,
+     "title": "calzado enfermería fit 030",
+     "cost": 84000.0,
+     "margin": 96000.0,
+     "n_suppliers": 1,
+     "type": {
+      "version": "tipo-v1",
+      "suppliers": 24,
+      "listings": 36,
+      "level": "mid",
+      "noun": "calzado",
+      "noun_suppliers": 91,
+      "own_identities": 1,
+      "nearest_other_sim": 0.7132,
+      "examples": [
+       {
+        "product_id": 930281,
+        "title": "CALZADO, ZAPATO, DESCUENT FILA EPIC 0010",
+        "sim": 0.7132
+       },
+       {
+        "product_id": 1864392,
+        "title": "CALZADO DEPORTIVO MODA 0530-023",
+        "sim": 0.6955
+       },
+       {
+        "product_id": 1977770,
+        "title": "CALZADO DEPORTIVO UNISEX 530",
+        "sim": 0.6753
+       },
+       {
+        "product_id": 1381316,
+        "title": "CALZADO ERGONOMICO",
+        "sim": 0.6752
+       },
+       {
+        "product_id": 2148827,
+        "title": "CALZADO DEPORTIVO 153",
+        "sim": 0.672
+       }
+      ],
+      "kind": "catalog",
+      "group": {
+       "id": 2929,
+       "noun": "calzado",
+       "label": "calzado 9060",
+       "medoid_cluster_id": 549825,
+       "models": 10,
+       "identities": 6,
+       "mpi": 1.667,
+       "kind": "catalog",
+       "in_list": null
+      }
+     }
+    },
+    {
+     "cluster_id": 529418,
+     "title": "combo reloj casio edifice + perfume gold",
+     "cost": 120000.0,
+     "margin": 80000.0,
+     "n_suppliers": 1,
+     "type": {
+      "version": "tipo-v1",
+      "suppliers": 57,
+      "listings": 117,
+      "level": "high",
+      "noun": "reloj",
+      "noun_suppliers": 393,
+      "own_identities": 1,
+      "nearest_other_sim": 0.8148,
+      "examples": [
+       {
+        "product_id": 903797,
+        "title": "# 2 COMBO RELOJ +PERFUME",
+        "sim": 0.8148
+       },
+       {
+        "product_id": 903671,
+        "title": "COMBO HM RELOJ MÁS PERFUME + RELOJ",
+        "sim": 0.8089
+       },
+       {
+        "product_id": 2268863,
+        "title": "Reloj Hombre Casio Edifice + Calendario",
+        "sim": 0.8083
+       },
+       {
+        "product_id": 2124000,
+        "title": "RELOJ CASIO EDIFICE",
+        "sim": 0.7741
+       },
+       {
+        "product_id": 1473757,
+        "title": "RELOJ PLATA NEGRO + PERFUME VARIABLE",
+        "sim": 0.7686
+       }
+      ],
+      "kind": "catalog",
+      "group": {
+       "id": 13010,
+       "noun": "reloj",
+       "label": "combo watch + reloj + audifonos",
+       "medoid_cluster_id": 477697,
+       "models": 112,
+       "identities": 81,
+       "mpi": 1.654,
+       "kind": "catalog",
+       "in_list": null
+      }
+     }
+    },
+    {
+     "cluster_id": 532159,
+     "title": "chocolatera portátil 4 en 1 eléctrica",
+     "cost": 152000.0,
+     "margin": 148000.0,
+     "n_suppliers": 1,
+     "type": {
+      "version": "tipo-v1",
+      "suppliers": 10,
+      "listings": 11,
+      "level": "low",
+      "noun": "chocolatera",
+      "noun_suppliers": 10,
+      "own_identities": 1,
+      "nearest_other_sim": 0.7616,
+      "examples": [
+       {
+        "product_id": 2044566,
+        "title": "Chocolatera Eléctrica Para Fondue",
+        "sim": 0.7616
+       },
+       {
+        "product_id": 2145000,
+        "title": "Chocolatera Y Lechera Electrica",
+        "sim": 0.7602
+       },
+       {
+        "product_id": 1262985,
+        "title": "CHOCOLATERA ELÉCTRICA AMARILLA",
+        "sim": 0.7442
+       },
+       {
+        "product_id": 782993,
+        "title": "CHOCOLATERA ELECTRICA FONDUE",
+        "sim": 0.6994
+       },
+       {
+        "product_id": 1931419,
+        "title": "Chocolatera Eléctrica Rustik Black UNIV",
+        "sim": 0.689
+       }
+      ],
+      "kind": "hero",
+      "group": {
+       "id": 3855,
+       "noun": "chocolatera",
+       "label": "chocolatera eléctrica para fondue",
+       "medoid_cluster_id": 545252,
+       "models": 10,
+       "identities": 10,
+       "mpi": 1.1,
+       "kind": "hero",
+       "in_list": null
+      }
+     }
+    },
+    {
+     "cluster_id": 477331,
+     "title": "1973g reloj joefox ana-dig metalico",
+     "cost": 62000.0,
+     "margin": 97900.0,
+     "n_suppliers": 1,
+     "type": {
+      "version": "tipo-v1",
+      "suppliers": 7,
+      "listings": 66,
+      "level": "low",
+      "noun": "reloj",
+      "noun_suppliers": 393,
+      "own_identities": 1,
+      "nearest_other_sim": 0.7291,
+      "examples": [
+       {
+        "product_id": 1760896,
+        "title": "Reloj Joefox",
+        "sim": 0.7291
+       },
+       {
+        "product_id": 2259213,
+        "title": "1981G RELOJ JOEFOX TIPO TESLA",
+        "sim": 0.6875
+       },
+       {
+        "product_id": 1331666,
+        "title": "RELOJ G SHOCK METALICO GST",
+        "sim": 0.6519
+       },
+       {
+        "product_id": 316692,
+        "title": "RELOJ CASIO METALICO UNISEX DIGITAL",
+        "sim": 0.6483
+       },
+       {
+        "product_id": 896200,
+        "title": "Reloj Gfox Mujer en Acero Dorado Ref 2",
+        "sim": 0.6318
+       }
+      ],
+      "kind": "catalog",
+      "group": {
+       "id": 13003,
+       "noun": "reloj",
+       "label": "reloj joefox",
+       "medoid_cluster_id": 515793,
+       "models": 42,
+       "identities": 3,
+       "mpi": 14.0,
+       "kind": "catalog",
+       "in_list": null
+      }
+     }
+    },
+    {
+     "cluster_id": 477333,
+     "title": "1320g reloj joefox ana-dig metalico",
+     "cost": 62000.0,
+     "margin": 97900.0,
+     "n_suppliers": 1,
+     "type": {
+      "version": "tipo-v1",
+      "suppliers": 11,
+      "listings": 64,
+      "level": "mid",
+      "noun": "reloj",
+      "noun_suppliers": 393,
+      "own_identities": 1,
+      "nearest_other_sim": 0.7186,
+      "examples": [
+       {
+        "product_id": 1760896,
+        "title": "Reloj Joefox",
+        "sim": 0.7186
+       },
+       {
+        "product_id": 316692,
+        "title": "RELOJ CASIO METALICO UNISEX DIGITAL",
+        "sim": 0.6822
+       },
+       {
+        "product_id": 1331666,
+        "title": "RELOJ G SHOCK METALICO GST",
+        "sim": 0.6494
+       },
+       {
+        "product_id": 551316,
+        "title": "RELOJ DIGITAL",
+        "sim": 0.6329
+       },
+       {
+        "product_id": 1217032,
+        "title": "RELOJ  DIGITAL 3886N",
+        "sim": 0.6329
+       }
+      ],
+      "kind": "catalog",
+      "group": {
+       "id": 13003,
+       "noun": "reloj",
+       "label": "reloj joefox",
+       "medoid_cluster_id": 515793,
+       "models": 42,
+       "identities": 3,
+       "mpi": 14.0,
+       "kind": "catalog",
+       "in_list": null
+      }
+     }
+    }
+   ]
+  },
+  "{\"group_catalog\": 1}": {
+   "count": 12833,
+   "type_counts": {
+    "low": 8944,
+    "mid": 4852,
+    "high": 3296,
+    "none": 1102,
+    "kind_catalog": 6030,
+    "kind_hero": 12164,
+    "kind_none": 0,
+    "catalog_groups": 669
+   },
+   "results": [
+    {
+     "cluster_id": 473323,
+     "title": "reloj kairos dama pulso en acero",
+     "cost": 97580.0,
+     "margin": 127420.0,
+     "n_suppliers": 1,
+     "type": {
+      "version": "tipo-v1",
+      "suppliers": 49,
+      "listings": 148,
+      "level": "high",
+      "noun": "reloj",
+      "noun_suppliers": 393,
+      "own_identities": 1,
+      "nearest_other_sim": 0.8236,
+      "examples": [
+       {
+        "product_id": 2241275,
+        "title": "RELOJ Q&Q DAMA PULSO ACERO EN CUARZO",
+        "sim": 0.8236
+       },
+       {
+        "product_id": 826835,
+        "title": "Reloj Qyq Dama Qa43j002y Acero",
+        "sim": 0.7567
+       },
+       {
+        "product_id": 2143068,
+        "title": "Reloj QQ Pulso Cuero Dama Japan Brand",
+        "sim": 0.7466
+       },
+       {
+        "product_id": 2125458,
+        "title": "RELOJ CON PULSERA",
+        "sim": 0.7109
+       },
+       {
+        "product_id": 1853272,
+        "title": "RELOJ DE PULSERA",
+        "sim": 0.7071
+       }
+      ],
+      "kind": "catalog",
+      "group": {
+       "id": 12999,
+       "noun": "reloj",
+       "label": "reloj qyq dama acero",
+       "medoid_cluster_id": 487016,
+       "models": 89,
+       "identities": 23,
+       "mpi": 4.261,
+       "kind": "catalog",
+       "in_list": 17
+      }
+     }
+    },
+    {
+     "cluster_id": 476360,
+     "title": "reloj reward metal cronografo",
+     "cost": 90000.0,
+     "margin": 90000.0,
+     "n_suppliers": 1,
+     "type": {
+      "version": "tipo-v1",
+      "suppliers": 153,
+      "listings": 530,
+      "level": "high",
+      "noun": "reloj",
+      "noun_suppliers": 393,
+      "own_identities": 1,
+      "nearest_other_sim": 0.7443,
+      "examples": [
+       {
+        "product_id": 1935766,
+        "title": "RELOJ WINNER CLASIC STEEL⌚🔥",
+        "sim": 0.7443
+       },
+       {
+        "product_id": 1036550,
+        "title": "Lujoso reloj de oro",
+        "sim": 0.7223
+       },
+       {
+        "product_id": 1772115,
+        "title": "RELOJ DEPORTIVO",
+        "sim": 0.7179
+       },
+       {
+        "product_id": 551316,
+        "title": "RELOJ DIGITAL",
+        "sim": 0.7169
+       },
+       {
+        "product_id": 1217032,
+        "title": "RELOJ  DIGITAL 3886N",
+        "sim": 0.7169
+       }
+      ],
+      "kind": "catalog",
+      "group": {
+       "id": 13017,
+       "noun": "reloj",
+       "label": "reloj chaxigo tipo joya metal",
+       "medoid_cluster_id": 480996,
+       "models": 41,
+       "identities": 9,
+       "mpi": 4.556,
+       "kind": "catalog",
+       "in_list": 9
+      }
+     }
+    },
+    {
+     "cluster_id": 477334,
+     "title": "dispensador papel dropi cup",
+     "cost": 40000.0,
+     "margin": 160000.0,
+     "n_suppliers": 1,
+     "type": {
+      "version": "tipo-v1",
+      "suppliers": 65,
+      "listings": 89,
+      "level": "high",
+      "noun": "dispensador",
+      "noun_suppliers": 301,
+      "own_identities": 1,
+      "nearest_other_sim": 0.8108,
+      "examples": [
+       {
+        "product_id": 2146411,
+        "title": "Mug Prensa Coffee Dropi Cup",
+        "sim": 0.8108
+       },
+       {
+        "product_id": 1652294,
+        "title": "Dropi cup PERFUMERO",
+        "sim": 0.8088
+       },
+       {
+        "product_id": 1819968,
+        "title": "Dispensador Papel",
+        "sim": 0.7734
+       },
+       {
+        "product_id": 866265,
+        "title": "Dispensador de papel",
+        "sim": 0.7532
+       },
+       {
+        "product_id": 1868740,
+        "title": "DISPENSADOR DE PAPEL",
+        "sim": 0.7532
+       }
+      ],
+      "kind": "hero",
+      "group": {
+       "id": 5647,
+       "noun": "dispensador",
+       "label": "dispensador dropi cup",
+       "medoid_cluster_id": 489475,
+       "models": 10,
+       "identities": 2,
+       "mpi": 5.0,
+       "kind": "hero",
+       "in_list": 2
+      }
+     }
+    },
+    {
+     "cluster_id": 479058,
+     "title": "k5 reloj matrix + linterna y multiherram",
+     "cost": 58000.0,
+     "margin": 81900.0,
+     "n_suppliers": 1,
+     "type": {
+      "version": "tipo-v1",
+      "suppliers": 35,
+      "listings": 53,
+      "level": "mid",
+      "noun": "reloj",
+      "noun_suppliers": 393,
+      "own_identities": 1,
+      "nearest_other_sim": 0.6958,
+      "examples": [
+       {
+        "product_id": 1007701,
+        "title": "KIT 5 COMBO CABALLERO + RELOJ ROLEX",
+        "sim": 0.6958
+       },
+       {
+        "product_id": 826699,
+        "title": "Reloj Qyq Mujer Vn17j404y Multicolor",
+        "sim": 0.6755
+       },
+       {
+        "product_id": 1144120,
+        "title": "Reloj Inteligente Redondo Con Luz L5",
+        "sim": 0.669
+       },
+       {
+        "product_id": 1057473,
+        "title": "Reloj + Pulsera",
+        "sim": 0.6667
+       },
+       {
+        "product_id": 2268378,
+        "title": "COMBO K5 RELOJ+PRO2+GAMEBOY CN",
+        "sim": 0.6629
+       }
+      ],
+      "kind": "catalog",
+      "group": {
+       "id": 13010,
+       "noun": "reloj",
+       "label": "combo watch + reloj + audifonos",
+       "medoid_cluster_id": 477697,
+       "models": 112,
+       "identities": 81,
+       "mpi": 1.654,
+       "kind": "catalog",
+       "in_list": 23
+      }
+     }
+    },
+    {
+     "cluster_id": 479296,
+     "title": "smarth g force",
+     "cost": 190000.0,
+     "margin": 90000.0,
+     "n_suppliers": 1,
+     "type": {
+      "version": "tipo-v1",
+      "suppliers": 2,
+      "listings": 6,
+      "level": "low",
+      "noun": "force",
+      "noun_suppliers": 13,
+      "own_identities": 1,
+      "nearest_other_sim": 0.6624,
+      "examples": [
+       {
+        "product_id": 1568533,
+        "title": "G-FORCE RIN",
+        "sim": 0.6624
+       }
+      ],
+      "kind": "hero",
+      "group": {
+       "id": 6798,
+       "noun": "force",
+       "label": "g-force cubano o1",
+       "medoid_cluster_id": 523694,
+       "models": 8,
+       "identities": 2,
+       "mpi": 4.0,
+       "kind": "hero",
+       "in_list": 4
+      }
+     }
+    },
+    {
+     "cluster_id": 482409,
+     "title": "bolso waterproof niños",
+     "cost": 60000.0,
+     "margin": 150000.0,
+     "n_suppliers": 1,
+     "type": {
+      "version": "tipo-v1",
+      "suppliers": 206,
+      "listings": 425,
+      "level": "high",
+      "noun": "bolso",
+      "noun_suppliers": 329,
+      "own_identities": 1,
+      "nearest_other_sim": 0.8038,
+      "examples": [
+       {
+        "product_id": 2137443,
+        "title": "BOLSO INFANTIL  A2503-106",
+        "sim": 0.8038
+       },
+       {
+        "product_id": 2226486,
+        "title": "Bolso infantil",
+        "sim": 0.8038
+       },
+       {
+        "product_id": 2043994,
+        "title": "Bolso Escolar niño",
+        "sim": 0.8002
+       },
+       {
+        "product_id": 1424635,
+        "title": "BOLSO VIAJERO IMPERMEABLE",
+        "sim": 0.7603
+       },
+       {
+        "product_id": 1345855,
+        "title": "BOLSO MALETA IMPERMEABLE REF-JQ01",
+        "sim": 0.7545
+       }
+      ],
+      "kind": "catalog",
+      "group": {
+       "id": 2160,
+       "noun": "bolso",
+       "label": "bolso",
+       "medoid_cluster_id": 484614,
+       "models": 560,
+       "identities": 258,
+       "mpi": 2.775,
+       "kind": "catalog",
+       "in_list": 138
+      }
+     }
+    },
+    {
+     "cluster_id": 501494,
+     "title": "camilla masaje profesional plegable",
+     "cost": 359900.0,
+     "margin": 240100.0,
+     "n_suppliers": 1,
+     "type": {
+      "version": "tipo-v1",
+      "suppliers": 6,
+      "listings": 7,
+      "level": "low",
+      "noun": "camilla",
+      "noun_suppliers": 11,
+      "own_identities": 1,
+      "nearest_other_sim": 0.7903,
+      "examples": [
+       {
+        "product_id": 182637,
+        "title": "camilla massajeadora",
+        "sim": 0.7903
+       },
+       {
+        "product_id": 2222968,
+        "title": "CAMILLA PARA  MECANICO PLEGABLE 2 EN 1",
+        "sim": 0.7389
+       },
+       {
+        "product_id": 2037996,
+        "title": "Camilla para Mecánico Plegable 2 en 1",
+        "sim": 0.7368
+       },
+       {
+        "product_id": 2204249,
+        "title": "camilla para mecanica",
+        "sim": 0.6652
+       },
+       {
+        "product_id": 756701,
+        "title": "Camilla Espalda Masaje Lumbar 3 Niveles",
+        "sim": 0.6548
+       }
+      ],
+      "kind": "hero",
+      "group": {
+       "id": 3019,
+       "noun": "camilla",
+       "label": "camilla para mecánico plegable 2 en 1",
+       "medoid_cluster_id": 544380,
+       "models": 5,
+       "identities": 6,
+       "mpi": 1.0,
+       "kind": "hero",
+       "in_list": 2
+      }
+     }
+    },
+    {
+     "cluster_id": 506135,
+     "title": "sabana bambú 400 hilos gris oscuro",
+     "cost": 175430.0,
+     "margin": 128470.0,
+     "n_suppliers": 1,
+     "type": {
+      "version": "tipo-v1",
+      "suppliers": 32,
+      "listings": 88,
+      "level": "mid",
+      "noun": "sabana",
+      "noun_suppliers": 77,
+      "own_identities": 1,
+      "nearest_other_sim": 0.8344,
+      "examples": [
+       {
+        "product_id": 1919948,
+        "title": "SABANA 800 HILOS - AZUL OSCURO",
+        "sim": 0.8344
+       },
+       {
+        "product_id": 1534841,
+        "title": "SABANA 600 HILOS",
+        "sim": 0.7832
+       },
+       {
+        "product_id": 2215363,
+        "title": "SABANA DOBLE 800 HILOS",
+        "sim": 0.782
+       },
+       {
+        "product_id": 2185537,
+        "title": "Sábanas 100% Bambú 300 Hilos-Doble",
+        "sim": 0.7652
+       },
+       {
+        "product_id": 2236465,
+        "title": "SABANA ESTAMPADA 800 HILOS",
+        "sim": 0.7613
+       }
+      ],
+      "kind": "catalog",
+      "group": {
+       "id": 13471,
+       "noun": "sabana",
+       "label": "sabana 800 hilos blanco",
+       "medoid_cluster_id": 529549,
+       "models": 34,
+       "identities": 20,
+       "mpi": 2.3,
+       "kind": "catalog",
+       "in_list": 4
+      }
+     }
+    },
+    {
+     "cluster_id": 508832,
+     "title": "combo shilajit electric original",
+     "cost": 40000.0,
+     "margin": 80000.0,
+     "n_suppliers": 1,
+     "type": {
+      "version": "tipo-v1",
+      "suppliers": 22,
+      "listings": 82,
+      "level": "mid",
+      "noun": "shilajit",
+      "noun_suppliers": 54,
+      "own_identities": 1,
+      "nearest_other_sim": 0.7992,
+      "examples": [
+       {
+        "product_id": 1056571,
+        "title": "COMBO SHILAJIT",
+        "sim": 0.7992
+       },
+       {
+        "product_id": 2099215,
+        "title": "shilajit ultra original",
+        "sim": 0.7266
+       },
+       {
+        "product_id": 2250410,
+        "title": "shilajit ultra original",
+        "sim": 0.7266
+       },
+       {
+        "product_id": 2035927,
+        "title": "SHILAJIT ZAMIA ORIGINAL",
+        "sim": 0.6915
+       },
+       {
+        "product_id": 1637136,
+        "title": "Kit dúo Shilajit ultra y + Energía",
+        "sim": 0.6869
+       }
+      ],
+      "kind": "catalog",
+      "group": {
+       "id": 13890,
+       "noun": "shilajit",
+       "label": "shilajit gold + sachet sck + gumies viking",
+       "medoid_cluster_id": 507030,
+       "models": 73,
+       "identities": 17,
+       "mpi": 4.824,
+       "kind": "catalog",
+       "in_list": 19
+      }
+     }
+    },
+    {
+     "cluster_id": 509824,
+     "title": "semi gaban formal grecia",
+     "cost": 103000.0,
+     "margin": 82000.0,
+     "n_suppliers": 1,
+     "type": {
+      "version": "tipo-v1",
+      "suppliers": 1,
+      "listings": 2,
+      "level": "low",
+      "noun": "gaban",
+      "noun_suppliers": 6,
+      "own_identities": 1,
+      "nearest_other_sim": null,
+      "examples": [],
+      "kind": "hero",
+      "group": {
+       "id": 6992,
+       "noun": "gaban",
+       "label": "semi gaban formal grecia",
+       "medoid_cluster_id": 509824,
+       "models": 2,
+       "identities": 1,
+       "mpi": 2.0,
+       "kind": "hero",
+       "in_list": 1
+      }
+     }
+    },
+    {
+     "cluster_id": 519827,
+     "title": "casco deportivo motocross enduro bicicle",
+     "cost": 274900.0,
+     "margin": 83000.0,
+     "n_suppliers": 1,
+     "type": {
+      "version": "tipo-v1",
+      "suppliers": 17,
+      "listings": 23,
+      "level": "mid",
+      "noun": "casco",
+      "noun_suppliers": 51,
+      "own_identities": 1,
+      "nearest_other_sim": 0.701,
+      "examples": [
+       {
+        "product_id": 666836,
+        "title": "CASCO PATINAJE CICLISMO NIÑO Y ADULTO",
+        "sim": 0.701
+       },
+       {
+        "product_id": 2221671,
+        "title": "Casco deportivo para boxeo volka",
+        "sim": 0.691
+       },
+       {
+        "product_id": 2083384,
+        "title": "CASCO DE SEGURIDAD",
+        "sim": 0.6904
+       },
+       {
+        "product_id": 1966713,
+        "title": "Casco para Bicicleta MTB Pbold Azul M",
+        "sim": 0.6832
+       },
+       {
+        "product_id": 1968957,
+        "title": "Casco para moto AAA",
+        "sim": 0.6674
+       }
+      ],
+      "kind": "hero",
+      "group": {
+       "id": 3575,
+       "noun": "casco",
+       "label": "casco ciclismo tope de gama ruta mtb m",
+       "medoid_cluster_id": 496366,
+       "models": 9,
+       "identities": 6,
+       "mpi": 1.5,
+       "kind": "hero",
+       "in_list": 7
+      }
+     }
+    },
+    {
+     "cluster_id": 521082,
+     "title": "cubrelecho unifaz",
+     "cost": 54394.0,
+     "margin": 88917.0,
+     "n_suppliers": 1,
+     "type": {
+      "version": "tipo-v1",
+      "suppliers": 3,
+      "listings": 3,
+      "level": "low",
+      "noun": "cubrelecho",
+      "noun_suppliers": 5,
+      "own_identities": 1,
+      "nearest_other_sim": 0.6679,
+      "examples": [
+       {
+        "product_id": 2081692,
+        "title": "CUBRELECHO TERMICO PREMIUM",
+        "sim": 0.6679
+       },
+       {
+        "product_id": 1857499,
+        "title": "CUBRELECHO DOBLE EN GAMUZA",
+        "sim": 0.6296
+       }
+      ],
+      "kind": "hero",
+      "group": {
+       "id": 5108,
+       "noun": "cubrelecho",
+       "label": "cubrelecho doble en gamuza",
+       "medoid_cluster_id": 521558,
+       "models": 6,
+       "identities": 5,
+       "mpi": 1.2,
+       "kind": "hero",
+       "in_list": 1
+      }
+     }
+    },
+    {
+     "cluster_id": 522460,
+     "title": "reposabrazos ajustable giratorio 360",
+     "cost": 90000.0,
+     "margin": 90000.0,
+     "n_suppliers": 1,
+     "type": {
+      "version": "tipo-v1",
+      "suppliers": 2,
+      "listings": 3,
+      "level": null,
+      "noun": null,
+      "noun_suppliers": null,
+      "own_identities": 1,
+      "nearest_other_sim": 0.8239,
+      "examples": [
+       {
+        "product_id": 1822822,
+        "title": "Reposabrazos ergonomico ajustable",
+        "sim": 0.8239
+       }
+      ],
+      "kind": "hero",
+      "group": {
+       "id": 19691,
+       "noun": null,
+       "label": "reposabrazos ajustable giratorio 360",
+       "medoid_cluster_id": 522460,
+       "models": 1,
+       "identities": 1,
+       "mpi": 1.0,
+       "kind": "hero",
+       "in_list": 1
+      }
+     }
+    },
+    {
+     "cluster_id": 526584,
+     "title": "calzado enfermería fit 030",
+     "cost": 84000.0,
+     "margin": 96000.0,
+     "n_suppliers": 1,
+     "type": {
+      "version": "tipo-v1",
+      "suppliers": 24,
+      "listings": 36,
+      "level": "mid",
+      "noun": "calzado",
+      "noun_suppliers": 91,
+      "own_identities": 1,
+      "nearest_other_sim": 0.7132,
+      "examples": [
+       {
+        "product_id": 930281,
+        "title": "CALZADO, ZAPATO, DESCUENT FILA EPIC 0010",
+        "sim": 0.7132
+       },
+       {
+        "product_id": 1864392,
+        "title": "CALZADO DEPORTIVO MODA 0530-023",
+        "sim": 0.6955
+       },
+       {
+        "product_id": 1977770,
+        "title": "CALZADO DEPORTIVO UNISEX 530",
+        "sim": 0.6753
+       },
+       {
+        "product_id": 1381316,
+        "title": "CALZADO ERGONOMICO",
+        "sim": 0.6752
+       },
+       {
+        "product_id": 2148827,
+        "title": "CALZADO DEPORTIVO 153",
+        "sim": 0.672
+       }
+      ],
+      "kind": "catalog",
+      "group": {
+       "id": 2929,
+       "noun": "calzado",
+       "label": "calzado 9060",
+       "medoid_cluster_id": 549825,
+       "models": 10,
+       "identities": 6,
+       "mpi": 1.667,
+       "kind": "catalog",
+       "in_list": 5
+      }
+     }
+    },
+    {
+     "cluster_id": 532159,
+     "title": "chocolatera portátil 4 en 1 eléctrica",
+     "cost": 152000.0,
+     "margin": 148000.0,
+     "n_suppliers": 1,
+     "type": {
+      "version": "tipo-v1",
+      "suppliers": 10,
+      "listings": 11,
+      "level": "low",
+      "noun": "chocolatera",
+      "noun_suppliers": 10,
+      "own_identities": 1,
+      "nearest_other_sim": 0.7616,
+      "examples": [
+       {
+        "product_id": 2044566,
+        "title": "Chocolatera Eléctrica Para Fondue",
+        "sim": 0.7616
+       },
+       {
+        "product_id": 2145000,
+        "title": "Chocolatera Y Lechera Electrica",
+        "sim": 0.7602
+       },
+       {
+        "product_id": 1262985,
+        "title": "CHOCOLATERA ELÉCTRICA AMARILLA",
+        "sim": 0.7442
+       },
+       {
+        "product_id": 782993,
+        "title": "CHOCOLATERA ELECTRICA FONDUE",
+        "sim": 0.6994
+       },
+       {
+        "product_id": 1931419,
+        "title": "Chocolatera Eléctrica Rustik Black UNIV",
+        "sim": 0.689
+       }
+      ],
+      "kind": "hero",
+      "group": {
+       "id": 3855,
+       "noun": "chocolatera",
+       "label": "chocolatera eléctrica para fondue",
+       "medoid_cluster_id": 545252,
+       "models": 10,
+       "identities": 10,
+       "mpi": 1.1,
+       "kind": "hero",
+       "in_list": 3
+      }
+     }
+    },
+    {
+     "cluster_id": 477331,
+     "title": "1973g reloj joefox ana-dig metalico",
+     "cost": 62000.0,
+     "margin": 97900.0,
+     "n_suppliers": 1,
+     "type": {
+      "version": "tipo-v1",
+      "suppliers": 7,
+      "listings": 66,
+      "level": "low",
+      "noun": "reloj",
+      "noun_suppliers": 393,
+      "own_identities": 1,
+      "nearest_other_sim": 0.7291,
+      "examples": [
+       {
+        "product_id": 1760896,
+        "title": "Reloj Joefox",
+        "sim": 0.7291
+       },
+       {
+        "product_id": 2259213,
+        "title": "1981G RELOJ JOEFOX TIPO TESLA",
+        "sim": 0.6875
+       },
+       {
+        "product_id": 1331666,
+        "title": "RELOJ G SHOCK METALICO GST",
+        "sim": 0.6519
+       },
+       {
+        "product_id": 316692,
+        "title": "RELOJ CASIO METALICO UNISEX DIGITAL",
+        "sim": 0.6483
+       },
+       {
+        "product_id": 896200,
+        "title": "Reloj Gfox Mujer en Acero Dorado Ref 2",
+        "sim": 0.6318
+       }
+      ],
+      "kind": "catalog",
+      "group": {
+       "id": 13003,
+       "noun": "reloj",
+       "label": "reloj joefox",
+       "medoid_cluster_id": 515793,
+       "models": 42,
+       "identities": 3,
+       "mpi": 14.0,
+       "kind": "catalog",
+       "in_list": 25
+      }
+     }
+    },
+    {
+     "cluster_id": 465111,
+     "title": "smart watch serie 6 w 26 plus 2022",
+     "cost": 39000.0,
+     "margin": 110000.0,
+     "n_suppliers": 1,
+     "type": {
+      "version": "tipo-v1",
+      "suppliers": 12,
+      "listings": 15,
+      "level": "mid",
+      "noun": "smart",
+      "noun_suppliers": 85,
+      "own_identities": 1,
+      "nearest_other_sim": 0.8301,
+      "examples": [
+       {
+        "product_id": 4141,
+        "title": "Smart Watch Serie 6",
+        "sim": 0.8301
+       },
+       {
+        "product_id": 364612,
+        "title": "SMART WATCH CELEBRAT SW6 PRO",
+        "sim": 0.6913
+       },
+       {
+        "product_id": 142544,
+        "title": "SMART WATCH W 27 PRO",
+        "sim": 0.6844
+       },
+       {
+        "product_id": 1725472,
+        "title": "SMART WATCH T500",
+        "sim": 0.6688
+       },
+       {
+        "product_id": 1877033,
+        "title": "SMART WATCH ME-20",
+        "sim": 0.6688
+       }
+      ],
+      "kind": "hero",
+      "group": {
+       "id": 14095,
+       "noun": "smart",
+       "label": "smart watch serie 6 w 26 plus 2022",
+       "medoid_cluster_id": 465111,
+       "models": 1,
+       "identities": 1,
+       "mpi": 1.0,
+       "kind": "hero",
+       "in_list": 1
+      }
+     }
+    },
+    {
+     "cluster_id": 465316,
+     "title": "marcadores vinilo x9 punta plana",
+     "cost": 131139.0,
+     "margin": 80761.0,
+     "n_suppliers": 1,
+     "type": {
+      "version": "tipo-v1",
+      "suppliers": 43,
+      "listings": 71,
+      "level": "high",
+      "noun": "marcador",
+      "noun_suppliers": 133,
+      "own_identities": 1,
+      "nearest_other_sim": 0.6997,
+      "examples": [
+       {
+        "product_id": 2228899,
+        "title": "Marcador Permanente Punta Fina Negro x10",
+        "sim": 0.6997
+       },
+       {
+        "product_id": 1775254,
+        "title": "MARCADORES DOBLE PUNTA X262",
+        "sim": 0.6948
+       },
+       {
+        "product_id": 2043144,
+        "title": "Marcadores Doble punta X262",
+        "sim": 0.6948
+       },
+       {
+        "product_id": 1964893,
+        "title": "Marcador Permanente Punta Fina X4",
+        "sim": 0.6788
+       },
+       {
+        "product_id": 1651000,
+        "title": "MARCADORES DOBLE PUNTA X60",
+        "sim": 0.6757
+       }
+      ],
+      "kind": "hero",
+      "group": {
+       "id": 9698,
+       "noun": "marcador",
+       "label": "marcador permanente tinta negra x5",
+       "medoid_cluster_id": 534568,
+       "models": 15,
+       "identities": 5,
+       "mpi": 3.0,
+       "kind": "hero",
+       "in_list": 11
+      }
+     }
+    },
+    {
+     "cluster_id": 465512,
+     "title": "chaqueta en cuero tex m20 para hombre",
+     "cost": 70990.0,
+     "margin": 89000.0,
+     "n_suppliers": 1,
+     "type": {
+      "version": "tipo-v1",
+      "suppliers": 24,
+      "listings": 55,
+      "level": "mid",
+      "noun": "chaqueta",
+      "noun_suppliers": 92,
+      "own_identities": 1,
+      "nearest_other_sim": 0.7714,
+      "examples": [
+       {
+        "product_id": 1329426,
+        "title": "Chaqueta tipo cuero para hombre",
+        "sim": 0.7714
+       },
+       {
+        "product_id": 289824,
+        "title": "CHAQUETA DE HOMBRE",
+        "sim": 0.7202
+       },
+       {
+        "product_id": 597017,
+        "title": "chaqueta hombre",
+        "sim": 0.7085
+       },
+       {
+        "product_id": 1906083,
+        "title": "P10 Chaqueta deportiva para hombre",
+        "sim": 0.708
+       },
+       {
+        "product_id": 2270639,
+        "title": "Chaqueta oversize casual r20",
+        "sim": 0.6924
+       }
+      ],
+      "kind": "catalog",
+      "group": {
+       "id": 3779,
+       "noun": "chaqueta",
+       "label": "chaqueta laura",
+       "medoid_cluster_id": 499017,
+       "models": 120,
+       "identities": 60,
+       "mpi": 2.383,
+       "kind": "catalog",
+       "in_list": 22
+      }
+     }
+    },
+    {
+     "cluster_id": 465519,
+     "title": "chaqueta cazadora en gamuza para hombre",
+     "cost": 909990.0,
+     "margin": 690000.0,
+     "n_suppliers": 1,
+     "type": {
+      "version": "tipo-v1",
+      "suppliers": 28,
+      "listings": 46,
+      "level": "mid",
+      "noun": "chaqueta",
+      "noun_suppliers": 92,
+      "own_identities": 1,
+      "nearest_other_sim": 0.7686,
+      "examples": [
+       {
+        "product_id": 822273,
+        "title": "Chaqueta gamuza para dama",
+        "sim": 0.7686
+       },
+       {
+        "product_id": 2164530,
+        "title": "Chaqueta gamuza ovejera T21A",
+        "sim": 0.7381
+       },
+       {
+        "product_id": 289824,
+        "title": "CHAQUETA DE HOMBRE",
+        "sim": 0.7314
+       },
+       {
+        "product_id": 597017,
+        "title": "chaqueta hombre",
+        "sim": 0.7121
+       },
+       {
+        "product_id": 1948266,
+        "title": "Chaqueta Deportiva Con Capucha Para Hom",
+        "sim": 0.712
+       }
+      ],
+      "kind": "hero",
+      "group": {
+       "id": 3780,
+       "noun": "chaqueta",
+       "label": "chaqueta champion en gamuza para hombre",
+       "medoid_cluster_id": 465520,
+       "models": 5,
+       "identities": 3,
+       "mpi": 1.667,
+       "kind": "hero",
+       "in_list": 3
+      }
+     }
+    }
+   ]
+  },
+  "{\"type_kind\": \"hero\"}": {
+   "count": 12164,
+   "type_counts": {
+    "low": 8944,
+    "mid": 4852,
+    "high": 3296,
+    "none": 1102,
+    "kind_catalog": 6030,
+    "kind_hero": 12164,
+    "kind_none": 0,
+    "catalog_groups": 669
+   },
+   "results": [
+    {
+     "cluster_id": 477334,
+     "title": "dispensador papel dropi cup",
+     "cost": 40000.0,
+     "margin": 160000.0,
+     "n_suppliers": 1,
+     "type": {
+      "version": "tipo-v1",
+      "suppliers": 65,
+      "listings": 89,
+      "level": "high",
+      "noun": "dispensador",
+      "noun_suppliers": 301,
+      "own_identities": 1,
+      "nearest_other_sim": 0.8108,
+      "examples": [
+       {
+        "product_id": 2146411,
+        "title": "Mug Prensa Coffee Dropi Cup",
+        "sim": 0.8108
+       },
+       {
+        "product_id": 1652294,
+        "title": "Dropi cup PERFUMERO",
+        "sim": 0.8088
+       },
+       {
+        "product_id": 1819968,
+        "title": "Dispensador Papel",
+        "sim": 0.7734
+       },
+       {
+        "product_id": 866265,
+        "title": "Dispensador de papel",
+        "sim": 0.7532
+       },
+       {
+        "product_id": 1868740,
+        "title": "DISPENSADOR DE PAPEL",
+        "sim": 0.7532
+       }
+      ],
+      "kind": "hero",
+      "group": {
+       "id": 5647,
+       "noun": "dispensador",
+       "label": "dispensador dropi cup",
+       "medoid_cluster_id": 489475,
+       "models": 10,
+       "identities": 2,
+       "mpi": 5.0,
+       "kind": "hero",
+       "in_list": null
+      }
+     }
+    },
+    {
+     "cluster_id": 479296,
+     "title": "smarth g force",
+     "cost": 190000.0,
+     "margin": 90000.0,
+     "n_suppliers": 1,
+     "type": {
+      "version": "tipo-v1",
+      "suppliers": 2,
+      "listings": 6,
+      "level": "low",
+      "noun": "force",
+      "noun_suppliers": 13,
+      "own_identities": 1,
+      "nearest_other_sim": 0.6624,
+      "examples": [
+       {
+        "product_id": 1568533,
+        "title": "G-FORCE RIN",
+        "sim": 0.6624
+       }
+      ],
+      "kind": "hero",
+      "group": {
+       "id": 6798,
+       "noun": "force",
+       "label": "g-force cubano o1",
+       "medoid_cluster_id": 523694,
+       "models": 8,
+       "identities": 2,
+       "mpi": 4.0,
+       "kind": "hero",
+       "in_list": null
+      }
+     }
+    },
+    {
+     "cluster_id": 501494,
+     "title": "camilla masaje profesional plegable",
+     "cost": 359900.0,
+     "margin": 240100.0,
+     "n_suppliers": 1,
+     "type": {
+      "version": "tipo-v1",
+      "suppliers": 6,
+      "listings": 7,
+      "level": "low",
+      "noun": "camilla",
+      "noun_suppliers": 11,
+      "own_identities": 1,
+      "nearest_other_sim": 0.7903,
+      "examples": [
+       {
+        "product_id": 182637,
+        "title": "camilla massajeadora",
+        "sim": 0.7903
+       },
+       {
+        "product_id": 2222968,
+        "title": "CAMILLA PARA  MECANICO PLEGABLE 2 EN 1",
+        "sim": 0.7389
+       },
+       {
+        "product_id": 2037996,
+        "title": "Camilla para Mecánico Plegable 2 en 1",
+        "sim": 0.7368
+       },
+       {
+        "product_id": 2204249,
+        "title": "camilla para mecanica",
+        "sim": 0.6652
+       },
+       {
+        "product_id": 756701,
+        "title": "Camilla Espalda Masaje Lumbar 3 Niveles",
+        "sim": 0.6548
+       }
+      ],
+      "kind": "hero",
+      "group": {
+       "id": 3019,
+       "noun": "camilla",
+       "label": "camilla para mecánico plegable 2 en 1",
+       "medoid_cluster_id": 544380,
+       "models": 5,
+       "identities": 6,
+       "mpi": 1.0,
+       "kind": "hero",
+       "in_list": null
+      }
+     }
+    },
+    {
+     "cluster_id": 509824,
+     "title": "semi gaban formal grecia",
+     "cost": 103000.0,
+     "margin": 82000.0,
+     "n_suppliers": 1,
+     "type": {
+      "version": "tipo-v1",
+      "suppliers": 1,
+      "listings": 2,
+      "level": "low",
+      "noun": "gaban",
+      "noun_suppliers": 6,
+      "own_identities": 1,
+      "nearest_other_sim": null,
+      "examples": [],
+      "kind": "hero",
+      "group": {
+       "id": 6992,
+       "noun": "gaban",
+       "label": "semi gaban formal grecia",
+       "medoid_cluster_id": 509824,
+       "models": 2,
+       "identities": 1,
+       "mpi": 2.0,
+       "kind": "hero",
+       "in_list": null
+      }
+     }
+    },
+    {
+     "cluster_id": 519827,
+     "title": "casco deportivo motocross enduro bicicle",
+     "cost": 274900.0,
+     "margin": 83000.0,
+     "n_suppliers": 1,
+     "type": {
+      "version": "tipo-v1",
+      "suppliers": 17,
+      "listings": 23,
+      "level": "mid",
+      "noun": "casco",
+      "noun_suppliers": 51,
+      "own_identities": 1,
+      "nearest_other_sim": 0.701,
+      "examples": [
+       {
+        "product_id": 666836,
+        "title": "CASCO PATINAJE CICLISMO NIÑO Y ADULTO",
+        "sim": 0.701
+       },
+       {
+        "product_id": 2221671,
+        "title": "Casco deportivo para boxeo volka",
+        "sim": 0.691
+       },
+       {
+        "product_id": 2083384,
+        "title": "CASCO DE SEGURIDAD",
+        "sim": 0.6904
+       },
+       {
+        "product_id": 1966713,
+        "title": "Casco para Bicicleta MTB Pbold Azul M",
+        "sim": 0.6832
+       },
+       {
+        "product_id": 1968957,
+        "title": "Casco para moto AAA",
+        "sim": 0.6674
+       }
+      ],
+      "kind": "hero",
+      "group": {
+       "id": 3575,
+       "noun": "casco",
+       "label": "casco ciclismo tope de gama ruta mtb m",
+       "medoid_cluster_id": 496366,
+       "models": 9,
+       "identities": 6,
+       "mpi": 1.5,
+       "kind": "hero",
+       "in_list": null
+      }
+     }
+    },
+    {
+     "cluster_id": 521082,
+     "title": "cubrelecho unifaz",
+     "cost": 54394.0,
+     "margin": 88917.0,
+     "n_suppliers": 1,
+     "type": {
+      "version": "tipo-v1",
+      "suppliers": 3,
+      "listings": 3,
+      "level": "low",
+      "noun": "cubrelecho",
+      "noun_suppliers": 5,
+      "own_identities": 1,
+      "nearest_other_sim": 0.6679,
+      "examples": [
+       {
+        "product_id": 2081692,
+        "title": "CUBRELECHO TERMICO PREMIUM",
+        "sim": 0.6679
+       },
+       {
+        "product_id": 1857499,
+        "title": "CUBRELECHO DOBLE EN GAMUZA",
+        "sim": 0.6296
+       }
+      ],
+      "kind": "hero",
+      "group": {
+       "id": 5108,
+       "noun": "cubrelecho",
+       "label": "cubrelecho doble en gamuza",
+       "medoid_cluster_id": 521558,
+       "models": 6,
+       "identities": 5,
+       "mpi": 1.2,
+       "kind": "hero",
+       "in_list": null
+      }
+     }
+    },
+    {
+     "cluster_id": 522460,
+     "title": "reposabrazos ajustable giratorio 360",
+     "cost": 90000.0,
+     "margin": 90000.0,
+     "n_suppliers": 1,
+     "type": {
+      "version": "tipo-v1",
+      "suppliers": 2,
+      "listings": 3,
+      "level": null,
+      "noun": null,
+      "noun_suppliers": null,
+      "own_identities": 1,
+      "nearest_other_sim": 0.8239,
+      "examples": [
+       {
+        "product_id": 1822822,
+        "title": "Reposabrazos ergonomico ajustable",
+        "sim": 0.8239
+       }
+      ],
+      "kind": "hero",
+      "group": {
+       "id": 19691,
+       "noun": null,
+       "label": "reposabrazos ajustable giratorio 360",
+       "medoid_cluster_id": 522460,
+       "models": 1,
+       "identities": 1,
+       "mpi": 1.0,
+       "kind": "hero",
+       "in_list": null
+      }
+     }
+    },
+    {
+     "cluster_id": 532159,
+     "title": "chocolatera portátil 4 en 1 eléctrica",
+     "cost": 152000.0,
+     "margin": 148000.0,
+     "n_suppliers": 1,
+     "type": {
+      "version": "tipo-v1",
+      "suppliers": 10,
+      "listings": 11,
+      "level": "low",
+      "noun": "chocolatera",
+      "noun_suppliers": 10,
+      "own_identities": 1,
+      "nearest_other_sim": 0.7616,
+      "examples": [
+       {
+        "product_id": 2044566,
+        "title": "Chocolatera Eléctrica Para Fondue",
+        "sim": 0.7616
+       },
+       {
+        "product_id": 2145000,
+        "title": "Chocolatera Y Lechera Electrica",
+        "sim": 0.7602
+       },
+       {
+        "product_id": 1262985,
+        "title": "CHOCOLATERA ELÉCTRICA AMARILLA",
+        "sim": 0.7442
+       },
+       {
+        "product_id": 782993,
+        "title": "CHOCOLATERA ELECTRICA FONDUE",
+        "sim": 0.6994
+       },
+       {
+        "product_id": 1931419,
+        "title": "Chocolatera Eléctrica Rustik Black UNIV",
+        "sim": 0.689
+       }
+      ],
+      "kind": "hero",
+      "group": {
+       "id": 3855,
+       "noun": "chocolatera",
+       "label": "chocolatera eléctrica para fondue",
+       "medoid_cluster_id": 545252,
+       "models": 10,
+       "identities": 10,
+       "mpi": 1.1,
+       "kind": "hero",
+       "in_list": null
+      }
+     }
+    },
+    {
+     "cluster_id": 465111,
+     "title": "smart watch serie 6 w 26 plus 2022",
+     "cost": 39000.0,
+     "margin": 110000.0,
+     "n_suppliers": 1,
+     "type": {
+      "version": "tipo-v1",
+      "suppliers": 12,
+      "listings": 15,
+      "level": "mid",
+      "noun": "smart",
+      "noun_suppliers": 85,
+      "own_identities": 1,
+      "nearest_other_sim": 0.8301,
+      "examples": [
+       {
+        "product_id": 4141,
+        "title": "Smart Watch Serie 6",
+        "sim": 0.8301
+       },
+       {
+        "product_id": 364612,
+        "title": "SMART WATCH CELEBRAT SW6 PRO",
+        "sim": 0.6913
+       },
+       {
+        "product_id": 142544,
+        "title": "SMART WATCH W 27 PRO",
+        "sim": 0.6844
+       },
+       {
+        "product_id": 1725472,
+        "title": "SMART WATCH T500",
+        "sim": 0.6688
+       },
+       {
+        "product_id": 1877033,
+        "title": "SMART WATCH ME-20",
+        "sim": 0.6688
+       }
+      ],
+      "kind": "hero",
+      "group": {
+       "id": 14095,
+       "noun": "smart",
+       "label": "smart watch serie 6 w 26 plus 2022",
+       "medoid_cluster_id": 465111,
+       "models": 1,
+       "identities": 1,
+       "mpi": 1.0,
+       "kind": "hero",
+       "in_list": null
+      }
+     }
+    },
+    {
+     "cluster_id": 465316,
+     "title": "marcadores vinilo x9 punta plana",
+     "cost": 131139.0,
+     "margin": 80761.0,
+     "n_suppliers": 1,
+     "type": {
+      "version": "tipo-v1",
+      "suppliers": 43,
+      "listings": 71,
+      "level": "high",
+      "noun": "marcador",
+      "noun_suppliers": 133,
+      "own_identities": 1,
+      "nearest_other_sim": 0.6997,
+      "examples": [
+       {
+        "product_id": 2228899,
+        "title": "Marcador Permanente Punta Fina Negro x10",
+        "sim": 0.6997
+       },
+       {
+        "product_id": 1775254,
+        "title": "MARCADORES DOBLE PUNTA X262",
+        "sim": 0.6948
+       },
+       {
+        "product_id": 2043144,
+        "title": "Marcadores Doble punta X262",
+        "sim": 0.6948
+       },
+       {
+        "product_id": 1964893,
+        "title": "Marcador Permanente Punta Fina X4",
+        "sim": 0.6788
+       },
+       {
+        "product_id": 1651000,
+        "title": "MARCADORES DOBLE PUNTA X60",
+        "sim": 0.6757
+       }
+      ],
+      "kind": "hero",
+      "group": {
+       "id": 9698,
+       "noun": "marcador",
+       "label": "marcador permanente tinta negra x5",
+       "medoid_cluster_id": 534568,
+       "models": 15,
+       "identities": 5,
+       "mpi": 3.0,
+       "kind": "hero",
+       "in_list": null
+      }
+     }
+    },
+    {
+     "cluster_id": 465519,
+     "title": "chaqueta cazadora en gamuza para hombre",
+     "cost": 909990.0,
+     "margin": 690000.0,
+     "n_suppliers": 1,
+     "type": {
+      "version": "tipo-v1",
+      "suppliers": 28,
+      "listings": 46,
+      "level": "mid",
+      "noun": "chaqueta",
+      "noun_suppliers": 92,
+      "own_identities": 1,
+      "nearest_other_sim": 0.7686,
+      "examples": [
+       {
+        "product_id": 822273,
+        "title": "Chaqueta gamuza para dama",
+        "sim": 0.7686
+       },
+       {
+        "product_id": 2164530,
+        "title": "Chaqueta gamuza ovejera T21A",
+        "sim": 0.7381
+       },
+       {
+        "product_id": 289824,
+        "title": "CHAQUETA DE HOMBRE",
+        "sim": 0.7314
+       },
+       {
+        "product_id": 597017,
+        "title": "chaqueta hombre",
+        "sim": 0.7121
+       },
+       {
+        "product_id": 1948266,
+        "title": "Chaqueta Deportiva Con Capucha Para Hom",
+        "sim": 0.712
+       }
+      ],
+      "kind": "hero",
+      "group": {
+       "id": 3780,
+       "noun": "chaqueta",
+       "label": "chaqueta champion en gamuza para hombre",
+       "medoid_cluster_id": 465520,
+       "models": 5,
+       "identities": 3,
+       "mpi": 1.667,
+       "kind": "hero",
+       "in_list": null
+      }
+     }
+    },
+    {
+     "cluster_id": 471293,
+     "title": "kit mascotas-neceser canino",
+     "cost": 100000.0,
+     "margin": 98000.0,
+     "n_suppliers": 1,
+     "type": {
+      "version": "tipo-v1",
+      "suppliers": 20,
+      "listings": 22,
+      "level": "mid",
+      "noun": "mascota",
+      "noun_suppliers": 31,
+      "own_identities": 1,
+      "nearest_other_sim": 0.7547,
+      "examples": [
+       {
+        "product_id": 1696270,
+        "title": "Kit para motilar mascotas",
+        "sim": 0.7547
+       },
+       {
+        "product_id": 767363,
+        "title": "SUPER KIT DE MASCOTAS X10",
+        "sim": 0.7093
+       },
+       {
+        "product_id": 1143876,
+        "title": "Combo para mascotas",
+        "sim": 0.6836
+       },
+       {
+        "product_id": 1342856,
+        "title": "COMBO PARA MASCOTAS",
+        "sim": 0.6836
+       },
+       {
+        "product_id": 1868706,
+        "title": "COMBO PARA MASCOTAS",
+        "sim": 0.6836
+       }
+      ],
+      "kind": "hero",
+      "group": {
+       "id": 9816,
+       "noun": "mascota",
+       "label": "combo para mascotas",
+       "medoid_cluster_id": 468730,
+       "models": 20,
+       "identities": 22,
+       "mpi": 1.0,
+       "kind": "hero",
+       "in_list": null
+      }
+     }
+    },
+    {
+     "cluster_id": 479821,
+     "title": "camion montable truck andadera",
+     "cost": 114312.0,
+     "margin": 116588.0,
+     "n_suppliers": 1,
+     "type": {
+      "version": "tipo-v1",
+      "suppliers": 3,
+      "listings": 3,
+      "level": "low",
+      "noun": "camion",
+      "noun_suppliers": 16,
+      "own_identities": 1,
+      "nearest_other_sim": 0.6524,
+      "examples": [
+       {
+        "product_id": 1919223,
+        "title": "Camion Tractomula Contenedor Transporte",
+        "sim": 0.6524
+       },
+       {
+        "product_id": 304926,
+        "title": "Camion tracto mula",
+        "sim": 0.6256
+       }
+      ],
+      "kind": "hero",
+      "group": {
+       "id": 3033,
+       "noun": "camion",
+       "label": "camion montable truck andadera",
+       "medoid_cluster_id": 479821,
+       "models": 1,
+       "identities": 1,
+       "mpi": 1.0,
+       "kind": "hero",
+       "in_list": null
+      }
+     }
+    },
+    {
+     "cluster_id": 483872,
+     "title": "bolso bandolero + i8 ultrabig2.0",
+     "cost": 100000.0,
+     "margin": 80000.0,
+     "n_suppliers": 1,
+     "type": {
+      "version": "tipo-v1",
+      "suppliers": 102,
+      "listings": 214,
+      "level": "high",
+      "noun": "bolso",
+      "noun_suppliers": 329,
+      "own_identities": 1,
+      "nearest_other_sim": 0.7387,
+      "examples": [
+       {
+        "product_id": 1737298,
+        "title": "BOLSO BANDOLERO",
+        "sim": 0.7387
+       },
+       {
+        "product_id": 2149590,
+        "title": "BOLSO BANDOLERO",
+        "sim": 0.7387
+       },
+       {
+        "product_id": 2249692,
+        "title": "BOLSO BANDOLERO",
+        "sim": 0.7387
+       },
+       {
+        "product_id": 1942478,
+        "title": "BOLSO PREMIUM TIPO BANDOLERA + CAJA",
+        "sim": 0.7346
+       },
+       {
+        "product_id": 564970,
+        "title": "Bolso Bandolera",
+        "sim": 0.716
+       }
+      ],
+      "kind": "hero",
+      "group": {
+       "id": 2171,
+       "noun": "bolso",
+       "label": "bolso bandolero + i8 ultrabig2.0",
+       "medoid_cluster_id": 483872,
+       "models": 3,
+       "identities": 3,
+       "mpi": 1.0,
+       "kind": "hero",
+       "in_list": null
+      }
+     }
+    },
+    {
+     "cluster_id": 484501,
+     "title": "protector puerta carro anti portazo x1",
+     "cost": 171000.0,
+     "margin": 179000.0,
+     "n_suppliers": 1,
+     "type": {
+      "version": "tipo-v1",
+      "suppliers": 59,
+      "listings": 89,
+      "level": "high",
+      "noun": "protector",
+      "noun_suppliers": 263,
+      "own_identities": 1,
+      "nearest_other_sim": 0.7599,
+      "examples": [
+       {
+        "product_id": 252905,
+        "title": "PROTECTOR DE PUERTA",
+        "sim": 0.7599
+       },
+       {
+        "product_id": 1926551,
+        "title": "Protector de puerta",
+        "sim": 0.7599
+       },
+       {
+        "product_id": 919550,
+        "title": "Protector Puerta",
+        "sim": 0.7598
+       },
+       {
+        "product_id": 1747267,
+        "title": "PROTECTOR PUERTA",
+        "sim": 0.7598
+       },
+       {
+        "product_id": 1828472,
+        "title": "PROTECTOR DE PUERTAS",
+        "sim": 0.7522
+       }
+      ],
+      "kind": "hero",
+      "group": {
+       "id": 12460,
+       "noun": "protector",
+       "label": "protector de puerta",
+       "medoid_cluster_id": 470304,
+       "models": 70,
+       "identities": 72,
+       "mpi": 1.292,
+       "kind": "hero",
+       "in_list": null
+      }
+     }
+    },
+    {
+     "cluster_id": 486656,
+     "title": "combo gomas te matcha 3 unds",
+     "cost": 114000.0,
+     "margin": 85900.0,
+     "n_suppliers": 1,
+     "type": {
+      "version": "tipo-v1",
+      "suppliers": 5,
+      "listings": 6,
+      "level": "low",
+      "noun": "goma",
+      "noun_suppliers": 51,
+      "own_identities": 1,
+      "nearest_other_sim": 0.6929,
+      "examples": [
+       {
+        "product_id": 1817730,
+        "title": "GOMAS OMEGA 3",
+        "sim": 0.6929
+       },
+       {
+        "product_id": 1900897,
+        "title": "COMBOS GOMAS MELATONINA",
+        "sim": 0.6626
+       },
+       {
+        "product_id": 1751929,
+        "title": "DIVERSI G GOMAS  x3",
+        "sim": 0.6486
+       },
+       {
+        "product_id": 2195099,
+        "title": "GOMAS  VITAMINA D3+K2 + GOTAS MAGNESIO",
+        "sim": 0.6212
+       }
+      ],
+      "kind": "hero",
+      "group": {
+       "id": 7318,
+       "noun": "goma",
+       "label": "gomas omega 3",
+       "medoid_cluster_id": 517814,
+       "models": 3,
+       "identities": 3,
+       "mpi": 1.0,
+       "kind": "hero",
+       "in_list": null
+      }
+     }
+    },
+    {
+     "cluster_id": 487247,
+     "title": "homepod mini",
+     "cost": 399900.0,
+     "margin": 240000.0,
+     "n_suppliers": 1,
+     "type": {
+      "version": "tipo-v1",
+      "suppliers": 1,
+      "listings": 1,
+      "level": null,
+      "noun": null,
+      "noun_suppliers": null,
+      "own_identities": 1,
+      "nearest_other_sim": null,
+      "examples": [],
+      "kind": "hero",
+      "group": {
+       "id": 17219,
+       "noun": null,
+       "label": "homepod mini",
+       "medoid_cluster_id": 487247,
+       "models": 1,
+       "identities": 1,
+       "mpi": 1.0,
+       "kind": "hero",
+       "in_list": null
+      }
+     }
+    },
+    {
+     "cluster_id": 488282,
+     "title": "sagrada familia l 08",
+     "cost": 140000.0,
+     "margin": 100000.0,
+     "n_suppliers": 1,
+     "type": {
+      "version": "tipo-v1",
+      "suppliers": 4,
+      "listings": 12,
+      "level": "low",
+      "noun": "sagrada",
+      "noun_suppliers": 6,
+      "own_identities": 1,
+      "nearest_other_sim": 0.749,
+      "examples": [
+       {
+        "product_id": 410025,
+        "title": "Sagrada Familia 8\" 20cm",
+        "sim": 0.749
+       },
+       {
+        "product_id": 1996325,
+        "title": "Sagrada Familia",
+        "sim": 0.7454
+       },
+       {
+        "product_id": 192707,
+        "title": "SAGRADA FAMILIA -01",
+        "sim": 0.7188
+       }
+      ],
+      "kind": "hero",
+      "group": {
+       "id": 13522,
+       "noun": "sagrada",
+       "label": "sagrada familia 01",
+       "medoid_cluster_id": 468704,
+       "models": 8,
+       "identities": 4,
+       "mpi": 2.25,
+       "kind": "hero",
+       "in_list": null
+      }
+     }
+    },
+    {
+     "cluster_id": 489075,
+     "title": "combo ke-ma capsulas + drenador",
+     "cost": 69000.0,
+     "margin": 95000.0,
+     "n_suppliers": 1,
+     "type": {
+      "version": "tipo-v1",
+      "suppliers": 1,
+      "listings": 1,
+      "level": "low",
+      "noun": "capsula",
+      "noun_suppliers": 45,
+      "own_identities": 1,
+      "nearest_other_sim": null,
+      "examples": [],
+      "kind": "hero",
+      "group": {
+       "id": 3322,
+       "noun": "capsula",
+       "label": "combo ke-ma capsulas + drenador",
+       "medoid_cluster_id": 489075,
+       "models": 1,
+       "identities": 1,
+       "mpi": 1.0,
+       "kind": "hero",
+       "in_list": null
+      }
+     }
+    },
+    {
+     "cluster_id": 489188,
+     "title": "combo centro educativo",
+     "cost": 1799900.0,
+     "margin": 900000.0,
+     "n_suppliers": 1,
+     "type": {
+      "version": "tipo-v1",
+      "suppliers": 1,
+      "listings": 1,
+      "level": "low",
+      "noun": "centro",
+      "noun_suppliers": 7,
+      "own_identities": 1,
+      "nearest_other_sim": null,
+      "examples": [],
+      "kind": "hero",
+      "group": {
+       "id": 3686,
+       "noun": "centro",
+       "label": "combo centro educativo",
+       "medoid_cluster_id": 489188,
+       "models": 1,
+       "identities": 1,
+       "mpi": 1.0,
+       "kind": "hero",
+       "in_list": null
+      }
+     }
+    }
+   ]
+  },
+  "{\"type_level\": \"low\"}": {
+   "count": 8944,
+   "type_counts": {
+    "low": 8944,
+    "mid": 4852,
+    "high": 3296,
+    "none": 1102,
+    "kind_catalog": 6030,
+    "kind_hero": 12164,
+    "kind_none": 0,
+    "catalog_groups": 669
+   },
+   "results": [
+    {
+     "cluster_id": 479296,
+     "title": "smarth g force",
+     "cost": 190000.0,
+     "margin": 90000.0,
+     "n_suppliers": 1,
+     "type": {
+      "version": "tipo-v1",
+      "suppliers": 2,
+      "listings": 6,
+      "level": "low",
+      "noun": "force",
+      "noun_suppliers": 13,
+      "own_identities": 1,
+      "nearest_other_sim": 0.6624,
+      "examples": [
+       {
+        "product_id": 1568533,
+        "title": "G-FORCE RIN",
+        "sim": 0.6624
+       }
+      ],
+      "kind": "hero",
+      "group": {
+       "id": 6798,
+       "noun": "force",
+       "label": "g-force cubano o1",
+       "medoid_cluster_id": 523694,
+       "models": 8,
+       "identities": 2,
+       "mpi": 4.0,
+       "kind": "hero",
+       "in_list": null
+      }
+     }
+    },
+    {
+     "cluster_id": 501494,
+     "title": "camilla masaje profesional plegable",
+     "cost": 359900.0,
+     "margin": 240100.0,
+     "n_suppliers": 1,
+     "type": {
+      "version": "tipo-v1",
+      "suppliers": 6,
+      "listings": 7,
+      "level": "low",
+      "noun": "camilla",
+      "noun_suppliers": 11,
+      "own_identities": 1,
+      "nearest_other_sim": 0.7903,
+      "examples": [
+       {
+        "product_id": 182637,
+        "title": "camilla massajeadora",
+        "sim": 0.7903
+       },
+       {
+        "product_id": 2222968,
+        "title": "CAMILLA PARA  MECANICO PLEGABLE 2 EN 1",
+        "sim": 0.7389
+       },
+       {
+        "product_id": 2037996,
+        "title": "Camilla para Mecánico Plegable 2 en 1",
+        "sim": 0.7368
+       },
+       {
+        "product_id": 2204249,
+        "title": "camilla para mecanica",
+        "sim": 0.6652
+       },
+       {
+        "product_id": 756701,
+        "title": "Camilla Espalda Masaje Lumbar 3 Niveles",
+        "sim": 0.6548
+       }
+      ],
+      "kind": "hero",
+      "group": {
+       "id": 3019,
+       "noun": "camilla",
+       "label": "camilla para mecánico plegable 2 en 1",
+       "medoid_cluster_id": 544380,
+       "models": 5,
+       "identities": 6,
+       "mpi": 1.0,
+       "kind": "hero",
+       "in_list": null
+      }
+     }
+    },
+    {
+     "cluster_id": 509824,
+     "title": "semi gaban formal grecia",
+     "cost": 103000.0,
+     "margin": 82000.0,
+     "n_suppliers": 1,
+     "type": {
+      "version": "tipo-v1",
+      "suppliers": 1,
+      "listings": 2,
+      "level": "low",
+      "noun": "gaban",
+      "noun_suppliers": 6,
+      "own_identities": 1,
+      "nearest_other_sim": null,
+      "examples": [],
+      "kind": "hero",
+      "group": {
+       "id": 6992,
+       "noun": "gaban",
+       "label": "semi gaban formal grecia",
+       "medoid_cluster_id": 509824,
+       "models": 2,
+       "identities": 1,
+       "mpi": 2.0,
+       "kind": "hero",
+       "in_list": null
+      }
+     }
+    },
+    {
+     "cluster_id": 521082,
+     "title": "cubrelecho unifaz",
+     "cost": 54394.0,
+     "margin": 88917.0,
+     "n_suppliers": 1,
+     "type": {
+      "version": "tipo-v1",
+      "suppliers": 3,
+      "listings": 3,
+      "level": "low",
+      "noun": "cubrelecho",
+      "noun_suppliers": 5,
+      "own_identities": 1,
+      "nearest_other_sim": 0.6679,
+      "examples": [
+       {
+        "product_id": 2081692,
+        "title": "CUBRELECHO TERMICO PREMIUM",
+        "sim": 0.6679
+       },
+       {
+        "product_id": 1857499,
+        "title": "CUBRELECHO DOBLE EN GAMUZA",
+        "sim": 0.6296
+       }
+      ],
+      "kind": "hero",
+      "group": {
+       "id": 5108,
+       "noun": "cubrelecho",
+       "label": "cubrelecho doble en gamuza",
+       "medoid_cluster_id": 521558,
+       "models": 6,
+       "identities": 5,
+       "mpi": 1.2,
+       "kind": "hero",
+       "in_list": null
+      }
+     }
+    },
+    {
+     "cluster_id": 532159,
+     "title": "chocolatera portátil 4 en 1 eléctrica",
+     "cost": 152000.0,
+     "margin": 148000.0,
+     "n_suppliers": 1,
+     "type": {
+      "version": "tipo-v1",
+      "suppliers": 10,
+      "listings": 11,
+      "level": "low",
+      "noun": "chocolatera",
+      "noun_suppliers": 10,
+      "own_identities": 1,
+      "nearest_other_sim": 0.7616,
+      "examples": [
+       {
+        "product_id": 2044566,
+        "title": "Chocolatera Eléctrica Para Fondue",
+        "sim": 0.7616
+       },
+       {
+        "product_id": 2145000,
+        "title": "Chocolatera Y Lechera Electrica",
+        "sim": 0.7602
+       },
+       {
+        "product_id": 1262985,
+        "title": "CHOCOLATERA ELÉCTRICA AMARILLA",
+        "sim": 0.7442
+       },
+       {
+        "product_id": 782993,
+        "title": "CHOCOLATERA ELECTRICA FONDUE",
+        "sim": 0.6994
+       },
+       {
+        "product_id": 1931419,
+        "title": "Chocolatera Eléctrica Rustik Black UNIV",
+        "sim": 0.689
+       }
+      ],
+      "kind": "hero",
+      "group": {
+       "id": 3855,
+       "noun": "chocolatera",
+       "label": "chocolatera eléctrica para fondue",
+       "medoid_cluster_id": 545252,
+       "models": 10,
+       "identities": 10,
+       "mpi": 1.1,
+       "kind": "hero",
+       "in_list": null
+      }
+     }
+    },
+    {
+     "cluster_id": 477331,
+     "title": "1973g reloj joefox ana-dig metalico",
+     "cost": 62000.0,
+     "margin": 97900.0,
+     "n_suppliers": 1,
+     "type": {
+      "version": "tipo-v1",
+      "suppliers": 7,
+      "listings": 66,
+      "level": "low",
+      "noun": "reloj",
+      "noun_suppliers": 393,
+      "own_identities": 1,
+      "nearest_other_sim": 0.7291,
+      "examples": [
+       {
+        "product_id": 1760896,
+        "title": "Reloj Joefox",
+        "sim": 0.7291
+       },
+       {
+        "product_id": 2259213,
+        "title": "1981G RELOJ JOEFOX TIPO TESLA",
+        "sim": 0.6875
+       },
+       {
+        "product_id": 1331666,
+        "title": "RELOJ G SHOCK METALICO GST",
+        "sim": 0.6519
+       },
+       {
+        "product_id": 316692,
+        "title": "RELOJ CASIO METALICO UNISEX DIGITAL",
+        "sim": 0.6483
+       },
+       {
+        "product_id": 896200,
+        "title": "Reloj Gfox Mujer en Acero Dorado Ref 2",
+        "sim": 0.6318
+       }
+      ],
+      "kind": "catalog",
+      "group": {
+       "id": 13003,
+       "noun": "reloj",
+       "label": "reloj joefox",
+       "medoid_cluster_id": 515793,
+       "models": 42,
+       "identities": 3,
+       "mpi": 14.0,
+       "kind": "catalog",
+       "in_list": null
+      }
+     }
+    },
+    {
+     "cluster_id": 479821,
+     "title": "camion montable truck andadera",
+     "cost": 114312.0,
+     "margin": 116588.0,
+     "n_suppliers": 1,
+     "type": {
+      "version": "tipo-v1",
+      "suppliers": 3,
+      "listings": 3,
+      "level": "low",
+      "noun": "camion",
+      "noun_suppliers": 16,
+      "own_identities": 1,
+      "nearest_other_sim": 0.6524,
+      "examples": [
+       {
+        "product_id": 1919223,
+        "title": "Camion Tractomula Contenedor Transporte",
+        "sim": 0.6524
+       },
+       {
+        "product_id": 304926,
+        "title": "Camion tracto mula",
+        "sim": 0.6256
+       }
+      ],
+      "kind": "hero",
+      "group": {
+       "id": 3033,
+       "noun": "camion",
+       "label": "camion montable truck andadera",
+       "medoid_cluster_id": 479821,
+       "models": 1,
+       "identities": 1,
+       "mpi": 1.0,
+       "kind": "hero",
+       "in_list": null
+      }
+     }
+    },
+    {
+     "cluster_id": 485227,
+     "title": "5 paletas de sombras x 240.000 pesos",
+     "cost": 40600.0,
+     "margin": 229400.0,
+     "n_suppliers": 1,
+     "type": {
+      "version": "tipo-v1",
+      "suppliers": 10,
+      "listings": 25,
+      "level": "low",
+      "noun": "paleta",
+      "noun_suppliers": 29,
+      "own_identities": 1,
+      "nearest_other_sim": 0.7279,
+      "examples": [
+       {
+        "product_id": 2241121,
+        "title": "PALETA DE SOMBRAS",
+        "sim": 0.7279
+       },
+       {
+        "product_id": 1933755,
+        "title": "paleta sombras de 45",
+        "sim": 0.6942
+       },
+       {
+        "product_id": 2225655,
+        "title": "Paleta de Sombras con Rubor e Iluminador",
+        "sim": 0.6656
+       },
+       {
+        "product_id": 923945,
+        "title": "Paleta de rubor + iluminador bar2424",
+        "sim": 0.6647
+       },
+       {
+        "product_id": 2144607,
+        "title": "Paleta De Sombra Con Aplicador",
+        "sim": 0.6523
+       }
+      ],
+      "kind": "catalog",
+      "group": {
+       "id": 11019,
+       "noun": "paleta",
+       "label": "paleta de sombras",
+       "medoid_cluster_id": 573372,
+       "models": 45,
+       "identities": 15,
+       "mpi": 3.0,
+       "kind": "catalog",
+       "in_list": null
+      }
+     }
+    },
+    {
+     "cluster_id": 486656,
+     "title": "combo gomas te matcha 3 unds",
+     "cost": 114000.0,
+     "margin": 85900.0,
+     "n_suppliers": 1,
+     "type": {
+      "version": "tipo-v1",
+      "suppliers": 5,
+      "listings": 6,
+      "level": "low",
+      "noun": "goma",
+      "noun_suppliers": 51,
+      "own_identities": 1,
+      "nearest_other_sim": 0.6929,
+      "examples": [
+       {
+        "product_id": 1817730,
+        "title": "GOMAS OMEGA 3",
+        "sim": 0.6929
+       },
+       {
+        "product_id": 1900897,
+        "title": "COMBOS GOMAS MELATONINA",
+        "sim": 0.6626
+       },
+       {
+        "product_id": 1751929,
+        "title": "DIVERSI G GOMAS  x3",
+        "sim": 0.6486
+       },
+       {
+        "product_id": 2195099,
+        "title": "GOMAS  VITAMINA D3+K2 + GOTAS MAGNESIO",
+        "sim": 0.6212
+       }
+      ],
+      "kind": "hero",
+      "group": {
+       "id": 7318,
+       "noun": "goma",
+       "label": "gomas omega 3",
+       "medoid_cluster_id": 517814,
+       "models": 3,
+       "identities": 3,
+       "mpi": 1.0,
+       "kind": "hero",
+       "in_list": null
+      }
+     }
+    },
+    {
+     "cluster_id": 488282,
+     "title": "sagrada familia l 08",
+     "cost": 140000.0,
+     "margin": 100000.0,
+     "n_suppliers": 1,
+     "type": {
+      "version": "tipo-v1",
+      "suppliers": 4,
+      "listings": 12,
+      "level": "low",
+      "noun": "sagrada",
+      "noun_suppliers": 6,
+      "own_identities": 1,
+      "nearest_other_sim": 0.749,
+      "examples": [
+       {
+        "product_id": 410025,
+        "title": "Sagrada Familia 8\" 20cm",
+        "sim": 0.749
+       },
+       {
+        "product_id": 1996325,
+        "title": "Sagrada Familia",
+        "sim": 0.7454
+       },
+       {
+        "product_id": 192707,
+        "title": "SAGRADA FAMILIA -01",
+        "sim": 0.7188
+       }
+      ],
+      "kind": "hero",
+      "group": {
+       "id": 13522,
+       "noun": "sagrada",
+       "label": "sagrada familia 01",
+       "medoid_cluster_id": 468704,
+       "models": 8,
+       "identities": 4,
+       "mpi": 2.25,
+       "kind": "hero",
+       "in_list": null
+      }
+     }
+    },
+    {
+     "cluster_id": 488381,
+     "title": "lienzos modernos 04",
+     "cost": 140000.0,
+     "margin": 100000.0,
+     "n_suppliers": 1,
+     "type": {
+      "version": "tipo-v1",
+      "suppliers": 2,
+      "listings": 64,
+      "level": "low",
+      "noun": "lienzo",
+      "noun_suppliers": 6,
+      "own_identities": 1,
+      "nearest_other_sim": 0.6612,
+      "examples": [
+       {
+        "product_id": 2004044,
+        "title": "Lienzo Geometría Ecos de la Tierra X4",
+        "sim": 0.6612
+       }
+      ],
+      "kind": "catalog",
+      "group": {
+       "id": 8846,
+       "noun": "lienzo",
+       "label": "bodegones lienzo 05",
+       "medoid_cluster_id": 488154,
+       "models": 60,
+       "identities": 1,
+       "mpi": 60.0,
+       "kind": "catalog",
+       "in_list": null
+      }
+     }
+    },
+    {
+     "cluster_id": 489075,
+     "title": "combo ke-ma capsulas + drenador",
+     "cost": 69000.0,
+     "margin": 95000.0,
+     "n_suppliers": 1,
+     "type": {
+      "version": "tipo-v1",
+      "suppliers": 1,
+      "listings": 1,
+      "level": "low",
+      "noun": "capsula",
+      "noun_suppliers": 45,
+      "own_identities": 1,
+      "nearest_other_sim": null,
+      "examples": [],
+      "kind": "hero",
+      "group": {
+       "id": 3322,
+       "noun": "capsula",
+       "label": "combo ke-ma capsulas + drenador",
+       "medoid_cluster_id": 489075,
+       "models": 1,
+       "identities": 1,
+       "mpi": 1.0,
+       "kind": "hero",
+       "in_list": null
+      }
+     }
+    },
+    {
+     "cluster_id": 489188,
+     "title": "combo centro educativo",
+     "cost": 1799900.0,
+     "margin": 900000.0,
+     "n_suppliers": 1,
+     "type": {
+      "version": "tipo-v1",
+      "suppliers": 1,
+      "listings": 1,
+      "level": "low",
+      "noun": "centro",
+      "noun_suppliers": 7,
+      "own_identities": 1,
+      "nearest_other_sim": null,
+      "examples": [],
+      "kind": "hero",
+      "group": {
+       "id": 3686,
+       "noun": "centro",
+       "label": "combo centro educativo",
+       "medoid_cluster_id": 489188,
+       "models": 1,
+       "identities": 1,
+       "mpi": 1.0,
+       "kind": "hero",
+       "in_list": null
+      }
+     }
+    },
+    {
+     "cluster_id": 491371,
+     "title": "mast ram 12 inflable dong",
+     "cost": 97000.0,
+     "margin": 96900.0,
+     "n_suppliers": 1,
+     "type": {
+      "version": "tipo-v1",
+      "suppliers": 1,
+      "listings": 1,
+      "level": "low",
+      "noun": "mast",
+      "noun_suppliers": 3,
+      "own_identities": 1,
+      "nearest_other_sim": null,
+      "examples": [],
+      "kind": "hero",
+      "group": {
+       "id": 9823,
+       "noun": "mast",
+       "label": "mast ram 12 inflable dong",
+       "medoid_cluster_id": 491371,
+       "models": 1,
+       "identities": 1,
+       "mpi": 1.0,
+       "kind": "hero",
+       "in_list": null
+      }
+     }
+    },
+    {
+     "cluster_id": 492789,
+     "title": "tv stick netflix + disney + otros gratis",
+     "cost": 130000.0,
+     "margin": 120000.0,
+     "n_suppliers": 1,
+     "type": {
+      "version": "tipo-v1",
+      "suppliers": 5,
+      "listings": 7,
+      "level": "low",
+      "noun": "android",
+      "noun_suppliers": 7,
+      "own_identities": 1,
+      "nearest_other_sim": 0.6898,
+      "examples": [
+       {
+        "product_id": 1887695,
+        "title": "Android TV STICK",
+        "sim": 0.6898
+       },
+       {
+        "product_id": 2184765,
+        "title": "Android Tv Stick con magic",
+        "sim": 0.6743
+       },
+       {
+        "product_id": 2148265,
+        "title": "ANDROID TV STICK 4K ULTRA HD MAGIS",
+        "sim": 0.6415
+       },
+       {
+        "product_id": 2086560,
+        "title": "Android TV Stick 4K",
+        "sim": 0.6379
+       }
+      ],
+      "kind": "hero",
+      "group": {
+       "id": 623,
+       "noun": "android",
+       "label": "tv stick 4k android tv",
+       "medoid_cluster_id": 527624,
+       "models": 4,
+       "identities": 8,
+       "mpi": 1.0,
+       "kind": "hero",
+       "in_list": null
+      }
+     }
+    },
+    {
+     "cluster_id": 492854,
+     "title": "bus del deportivo cali",
+     "cost": 140000.0,
+     "margin": 80000.0,
+     "n_suppliers": 1,
+     "type": {
+      "version": "tipo-v1",
+      "suppliers": 1,
+      "listings": 21,
+      "level": "low",
+      "noun": "bus",
+      "noun_suppliers": 4,
+      "own_identities": 1,
+      "nearest_other_sim": null,
+      "examples": [],
+      "kind": "hero",
+      "group": {
+       "id": 2616,
+       "noun": "bus",
+       "label": "bus del deportivo cali",
+       "medoid_cluster_id": 492854,
+       "models": 4,
+       "identities": 1,
+       "mpi": 4.0,
+       "kind": "hero",
+       "in_list": null
+      }
+     }
+    },
+    {
+     "cluster_id": 493195,
+     "title": "bus nacional vamos todos juntos",
+     "cost": 140000.0,
+     "margin": 80000.0,
+     "n_suppliers": 1,
+     "type": {
+      "version": "tipo-v1",
+      "suppliers": 1,
+      "listings": 15,
+      "level": "low",
+      "noun": "bus",
+      "noun_suppliers": 4,
+      "own_identities": 1,
+      "nearest_other_sim": null,
+      "examples": [],
+      "kind": "hero",
+      "group": {
+       "id": 2614,
+       "noun": "bus",
+       "label": "bus brasilia",
+       "medoid_cluster_id": 506736,
+       "models": 20,
+       "identities": 1,
+       "mpi": 20.0,
+       "kind": "hero",
+       "in_list": null
+      }
+     }
+    },
+    {
+     "cluster_id": 493493,
+     "title": "bus cali estrellas",
+     "cost": 140000.0,
+     "margin": 80000.0,
+     "n_suppliers": 1,
+     "type": {
+      "version": "tipo-v1",
+      "suppliers": 1,
+      "listings": 7,
+      "level": "low",
+      "noun": "bus",
+      "noun_suppliers": 4,
+      "own_identities": 1,
+      "nearest_other_sim": null,
+      "examples": [],
+      "kind": "hero",
+      "group": {
+       "id": 2616,
+       "noun": "bus",
+       "label": "bus del deportivo cali",
+       "medoid_cluster_id": 492854,
+       "models": 4,
+       "identities": 1,
+       "mpi": 4.0,
+       "kind": "hero",
+       "in_list": null
+      }
+     }
+    },
+    {
+     "cluster_id": 493737,
+     "title": "bus nacional verede-blanco",
+     "cost": 140000.0,
+     "margin": 80000.0,
+     "n_suppliers": 1,
+     "type": {
+      "version": "tipo-v1",
+      "suppliers": 1,
+      "listings": 8,
+      "level": "low",
+      "noun": "bus",
+      "noun_suppliers": 4,
+      "own_identities": 1,
+      "nearest_other_sim": null,
+      "examples": [],
+      "kind": "hero",
+      "group": {
+       "id": 2614,
+       "noun": "bus",
+       "label": "bus brasilia",
+       "medoid_cluster_id": 506736,
+       "models": 20,
+       "identities": 1,
+       "mpi": 20.0,
+       "kind": "hero",
+       "in_list": null
+      }
+     }
+    },
+    {
+     "cluster_id": 493817,
+     "title": "bus junior tiburon caricatura",
+     "cost": 140000.0,
+     "margin": 80000.0,
+     "n_suppliers": 1,
+     "type": {
+      "version": "tipo-v1",
+      "suppliers": 1,
+      "listings": 5,
+      "level": "low",
+      "noun": "bus",
+      "noun_suppliers": 4,
+      "own_identities": 1,
+      "nearest_other_sim": null,
+      "examples": [],
+      "kind": "hero",
+      "group": {
+       "id": 2621,
+       "noun": "bus",
+       "label": "bus junior tiburon caricatura",
+       "medoid_cluster_id": 493817,
+       "models": 1,
+       "identities": 1,
+       "mpi": 1.0,
+       "kind": "hero",
+       "in_list": null
+      }
+     }
+    }
+   ]
+  },
+  "{\"group_catalog\": 1, \"ordering\": \"score_type\"}": {
+   "count": 12833,
+   "type_counts": {
+    "low": 8944,
+    "mid": 4852,
+    "high": 3296,
+    "none": 1102,
+    "kind_catalog": 6030,
+    "kind_hero": 12164,
+    "kind_none": 0,
+    "catalog_groups": 669
+   },
+   "results": [
+    {
+     "cluster_id": 479296,
+     "title": "smarth g force",
+     "cost": 190000.0,
+     "margin": 90000.0,
+     "n_suppliers": 1,
+     "type": {
+      "version": "tipo-v1",
+      "suppliers": 2,
+      "listings": 6,
+      "level": "low",
+      "noun": "force",
+      "noun_suppliers": 13,
+      "own_identities": 1,
+      "nearest_other_sim": 0.6624,
+      "examples": [
+       {
+        "product_id": 1568533,
+        "title": "G-FORCE RIN",
+        "sim": 0.6624
+       }
+      ],
+      "kind": "hero",
+      "group": {
+       "id": 6798,
+       "noun": "force",
+       "label": "g-force cubano o1",
+       "medoid_cluster_id": 523694,
+       "models": 8,
+       "identities": 2,
+       "mpi": 4.0,
+       "kind": "hero",
+       "in_list": 4
+      }
+     }
+    },
+    {
+     "cluster_id": 501494,
+     "title": "camilla masaje profesional plegable",
+     "cost": 359900.0,
+     "margin": 240100.0,
+     "n_suppliers": 1,
+     "type": {
+      "version": "tipo-v1",
+      "suppliers": 6,
+      "listings": 7,
+      "level": "low",
+      "noun": "camilla",
+      "noun_suppliers": 11,
+      "own_identities": 1,
+      "nearest_other_sim": 0.7903,
+      "examples": [
+       {
+        "product_id": 182637,
+        "title": "camilla massajeadora",
+        "sim": 0.7903
+       },
+       {
+        "product_id": 2222968,
+        "title": "CAMILLA PARA  MECANICO PLEGABLE 2 EN 1",
+        "sim": 0.7389
+       },
+       {
+        "product_id": 2037996,
+        "title": "Camilla para Mecánico Plegable 2 en 1",
+        "sim": 0.7368
+       },
+       {
+        "product_id": 2204249,
+        "title": "camilla para mecanica",
+        "sim": 0.6652
+       },
+       {
+        "product_id": 756701,
+        "title": "Camilla Espalda Masaje Lumbar 3 Niveles",
+        "sim": 0.6548
+       }
+      ],
+      "kind": "hero",
+      "group": {
+       "id": 3019,
+       "noun": "camilla",
+       "label": "camilla para mecánico plegable 2 en 1",
+       "medoid_cluster_id": 544380,
+       "models": 5,
+       "identities": 6,
+       "mpi": 1.0,
+       "kind": "hero",
+       "in_list": 2
+      }
+     }
+    },
+    {
+     "cluster_id": 509824,
+     "title": "semi gaban formal grecia",
+     "cost": 103000.0,
+     "margin": 82000.0,
+     "n_suppliers": 1,
+     "type": {
+      "version": "tipo-v1",
+      "suppliers": 1,
+      "listings": 2,
+      "level": "low",
+      "noun": "gaban",
+      "noun_suppliers": 6,
+      "own_identities": 1,
+      "nearest_other_sim": null,
+      "examples": [],
+      "kind": "hero",
+      "group": {
+       "id": 6992,
+       "noun": "gaban",
+       "label": "semi gaban formal grecia",
+       "medoid_cluster_id": 509824,
+       "models": 2,
+       "identities": 1,
+       "mpi": 2.0,
+       "kind": "hero",
+       "in_list": 1
+      }
+     }
+    },
+    {
+     "cluster_id": 521082,
+     "title": "cubrelecho unifaz",
+     "cost": 54394.0,
+     "margin": 88917.0,
+     "n_suppliers": 1,
+     "type": {
+      "version": "tipo-v1",
+      "suppliers": 3,
+      "listings": 3,
+      "level": "low",
+      "noun": "cubrelecho",
+      "noun_suppliers": 5,
+      "own_identities": 1,
+      "nearest_other_sim": 0.6679,
+      "examples": [
+       {
+        "product_id": 2081692,
+        "title": "CUBRELECHO TERMICO PREMIUM",
+        "sim": 0.6679
+       },
+       {
+        "product_id": 1857499,
+        "title": "CUBRELECHO DOBLE EN GAMUZA",
+        "sim": 0.6296
+       }
+      ],
+      "kind": "hero",
+      "group": {
+       "id": 5108,
+       "noun": "cubrelecho",
+       "label": "cubrelecho doble en gamuza",
+       "medoid_cluster_id": 521558,
+       "models": 6,
+       "identities": 5,
+       "mpi": 1.2,
+       "kind": "hero",
+       "in_list": 1
+      }
+     }
+    },
+    {
+     "cluster_id": 532159,
+     "title": "chocolatera portátil 4 en 1 eléctrica",
+     "cost": 152000.0,
+     "margin": 148000.0,
+     "n_suppliers": 1,
+     "type": {
+      "version": "tipo-v1",
+      "suppliers": 10,
+      "listings": 11,
+      "level": "low",
+      "noun": "chocolatera",
+      "noun_suppliers": 10,
+      "own_identities": 1,
+      "nearest_other_sim": 0.7616,
+      "examples": [
+       {
+        "product_id": 2044566,
+        "title": "Chocolatera Eléctrica Para Fondue",
+        "sim": 0.7616
+       },
+       {
+        "product_id": 2145000,
+        "title": "Chocolatera Y Lechera Electrica",
+        "sim": 0.7602
+       },
+       {
+        "product_id": 1262985,
+        "title": "CHOCOLATERA ELÉCTRICA AMARILLA",
+        "sim": 0.7442
+       },
+       {
+        "product_id": 782993,
+        "title": "CHOCOLATERA ELECTRICA FONDUE",
+        "sim": 0.6994
+       },
+       {
+        "product_id": 1931419,
+        "title": "Chocolatera Eléctrica Rustik Black UNIV",
+        "sim": 0.689
+       }
+      ],
+      "kind": "hero",
+      "group": {
+       "id": 3855,
+       "noun": "chocolatera",
+       "label": "chocolatera eléctrica para fondue",
+       "medoid_cluster_id": 545252,
+       "models": 10,
+       "identities": 10,
+       "mpi": 1.1,
+       "kind": "hero",
+       "in_list": 3
+      }
+     }
+    },
+    {
+     "cluster_id": 477331,
+     "title": "1973g reloj joefox ana-dig metalico",
+     "cost": 62000.0,
+     "margin": 97900.0,
+     "n_suppliers": 1,
+     "type": {
+      "version": "tipo-v1",
+      "suppliers": 7,
+      "listings": 66,
+      "level": "low",
+      "noun": "reloj",
+      "noun_suppliers": 393,
+      "own_identities": 1,
+      "nearest_other_sim": 0.7291,
+      "examples": [
+       {
+        "product_id": 1760896,
+        "title": "Reloj Joefox",
+        "sim": 0.7291
+       },
+       {
+        "product_id": 2259213,
+        "title": "1981G RELOJ JOEFOX TIPO TESLA",
+        "sim": 0.6875
+       },
+       {
+        "product_id": 1331666,
+        "title": "RELOJ G SHOCK METALICO GST",
+        "sim": 0.6519
+       },
+       {
+        "product_id": 316692,
+        "title": "RELOJ CASIO METALICO UNISEX DIGITAL",
+        "sim": 0.6483
+       },
+       {
+        "product_id": 896200,
+        "title": "Reloj Gfox Mujer en Acero Dorado Ref 2",
+        "sim": 0.6318
+       }
+      ],
+      "kind": "catalog",
+      "group": {
+       "id": 13003,
+       "noun": "reloj",
+       "label": "reloj joefox",
+       "medoid_cluster_id": 515793,
+       "models": 42,
+       "identities": 3,
+       "mpi": 14.0,
+       "kind": "catalog",
+       "in_list": 25
+      }
+     }
+    },
+    {
+     "cluster_id": 479821,
+     "title": "camion montable truck andadera",
+     "cost": 114312.0,
+     "margin": 116588.0,
+     "n_suppliers": 1,
+     "type": {
+      "version": "tipo-v1",
+      "suppliers": 3,
+      "listings": 3,
+      "level": "low",
+      "noun": "camion",
+      "noun_suppliers": 16,
+      "own_identities": 1,
+      "nearest_other_sim": 0.6524,
+      "examples": [
+       {
+        "product_id": 1919223,
+        "title": "Camion Tractomula Contenedor Transporte",
+        "sim": 0.6524
+       },
+       {
+        "product_id": 304926,
+        "title": "Camion tracto mula",
+        "sim": 0.6256
+       }
+      ],
+      "kind": "hero",
+      "group": {
+       "id": 3033,
+       "noun": "camion",
+       "label": "camion montable truck andadera",
+       "medoid_cluster_id": 479821,
+       "models": 1,
+       "identities": 1,
+       "mpi": 1.0,
+       "kind": "hero",
+       "in_list": 1
+      }
+     }
+    },
+    {
+     "cluster_id": 485227,
+     "title": "5 paletas de sombras x 240.000 pesos",
+     "cost": 40600.0,
+     "margin": 229400.0,
+     "n_suppliers": 1,
+     "type": {
+      "version": "tipo-v1",
+      "suppliers": 10,
+      "listings": 25,
+      "level": "low",
+      "noun": "paleta",
+      "noun_suppliers": 29,
+      "own_identities": 1,
+      "nearest_other_sim": 0.7279,
+      "examples": [
+       {
+        "product_id": 2241121,
+        "title": "PALETA DE SOMBRAS",
+        "sim": 0.7279
+       },
+       {
+        "product_id": 1933755,
+        "title": "paleta sombras de 45",
+        "sim": 0.6942
+       },
+       {
+        "product_id": 2225655,
+        "title": "Paleta de Sombras con Rubor e Iluminador",
+        "sim": 0.6656
+       },
+       {
+        "product_id": 923945,
+        "title": "Paleta de rubor + iluminador bar2424",
+        "sim": 0.6647
+       },
+       {
+        "product_id": 2144607,
+        "title": "Paleta De Sombra Con Aplicador",
+        "sim": 0.6523
+       }
+      ],
+      "kind": "catalog",
+      "group": {
+       "id": 11019,
+       "noun": "paleta",
+       "label": "paleta de sombras",
+       "medoid_cluster_id": 573372,
+       "models": 45,
+       "identities": 15,
+       "mpi": 3.0,
+       "kind": "catalog",
+       "in_list": 20
+      }
+     }
+    },
+    {
+     "cluster_id": 486656,
+     "title": "combo gomas te matcha 3 unds",
+     "cost": 114000.0,
+     "margin": 85900.0,
+     "n_suppliers": 1,
+     "type": {
+      "version": "tipo-v1",
+      "suppliers": 5,
+      "listings": 6,
+      "level": "low",
+      "noun": "goma",
+      "noun_suppliers": 51,
+      "own_identities": 1,
+      "nearest_other_sim": 0.6929,
+      "examples": [
+       {
+        "product_id": 1817730,
+        "title": "GOMAS OMEGA 3",
+        "sim": 0.6929
+       },
+       {
+        "product_id": 1900897,
+        "title": "COMBOS GOMAS MELATONINA",
+        "sim": 0.6626
+       },
+       {
+        "product_id": 1751929,
+        "title": "DIVERSI G GOMAS  x3",
+        "sim": 0.6486
+       },
+       {
+        "product_id": 2195099,
+        "title": "GOMAS  VITAMINA D3+K2 + GOTAS MAGNESIO",
+        "sim": 0.6212
+       }
+      ],
+      "kind": "hero",
+      "group": {
+       "id": 7318,
+       "noun": "goma",
+       "label": "gomas omega 3",
+       "medoid_cluster_id": 517814,
+       "models": 3,
+       "identities": 3,
+       "mpi": 1.0,
+       "kind": "hero",
+       "in_list": 1
+      }
+     }
+    },
+    {
+     "cluster_id": 488282,
+     "title": "sagrada familia l 08",
+     "cost": 140000.0,
+     "margin": 100000.0,
+     "n_suppliers": 1,
+     "type": {
+      "version": "tipo-v1",
+      "suppliers": 4,
+      "listings": 12,
+      "level": "low",
+      "noun": "sagrada",
+      "noun_suppliers": 6,
+      "own_identities": 1,
+      "nearest_other_sim": 0.749,
+      "examples": [
+       {
+        "product_id": 410025,
+        "title": "Sagrada Familia 8\" 20cm",
+        "sim": 0.749
+       },
+       {
+        "product_id": 1996325,
+        "title": "Sagrada Familia",
+        "sim": 0.7454
+       },
+       {
+        "product_id": 192707,
+        "title": "SAGRADA FAMILIA -01",
+        "sim": 0.7188
+       }
+      ],
+      "kind": "hero",
+      "group": {
+       "id": 13522,
+       "noun": "sagrada",
+       "label": "sagrada familia 01",
+       "medoid_cluster_id": 468704,
+       "models": 8,
+       "identities": 4,
+       "mpi": 2.25,
+       "kind": "hero",
+       "in_list": 5
+      }
+     }
+    },
+    {
+     "cluster_id": 488381,
+     "title": "lienzos modernos 04",
+     "cost": 140000.0,
+     "margin": 100000.0,
+     "n_suppliers": 1,
+     "type": {
+      "version": "tipo-v1",
+      "suppliers": 2,
+      "listings": 64,
+      "level": "low",
+      "noun": "lienzo",
+      "noun_suppliers": 6,
+      "own_identities": 1,
+      "nearest_other_sim": 0.6612,
+      "examples": [
+       {
+        "product_id": 2004044,
+        "title": "Lienzo Geometría Ecos de la Tierra X4",
+        "sim": 0.6612
+       }
+      ],
+      "kind": "catalog",
+      "group": {
+       "id": 8846,
+       "noun": "lienzo",
+       "label": "bodegones lienzo 05",
+       "medoid_cluster_id": 488154,
+       "models": 60,
+       "identities": 1,
+       "mpi": 60.0,
+       "kind": "catalog",
+       "in_list": 59
+      }
+     }
+    },
+    {
+     "cluster_id": 489075,
+     "title": "combo ke-ma capsulas + drenador",
+     "cost": 69000.0,
+     "margin": 95000.0,
+     "n_suppliers": 1,
+     "type": {
+      "version": "tipo-v1",
+      "suppliers": 1,
+      "listings": 1,
+      "level": "low",
+      "noun": "capsula",
+      "noun_suppliers": 45,
+      "own_identities": 1,
+      "nearest_other_sim": null,
+      "examples": [],
+      "kind": "hero",
+      "group": {
+       "id": 3322,
+       "noun": "capsula",
+       "label": "combo ke-ma capsulas + drenador",
+       "medoid_cluster_id": 489075,
+       "models": 1,
+       "identities": 1,
+       "mpi": 1.0,
+       "kind": "hero",
+       "in_list": 1
+      }
+     }
+    },
+    {
+     "cluster_id": 489188,
+     "title": "combo centro educativo",
+     "cost": 1799900.0,
+     "margin": 900000.0,
+     "n_suppliers": 1,
+     "type": {
+      "version": "tipo-v1",
+      "suppliers": 1,
+      "listings": 1,
+      "level": "low",
+      "noun": "centro",
+      "noun_suppliers": 7,
+      "own_identities": 1,
+      "nearest_other_sim": null,
+      "examples": [],
+      "kind": "hero",
+      "group": {
+       "id": 3686,
+       "noun": "centro",
+       "label": "combo centro educativo",
+       "medoid_cluster_id": 489188,
+       "models": 1,
+       "identities": 1,
+       "mpi": 1.0,
+       "kind": "hero",
+       "in_list": 1
+      }
+     }
+    },
+    {
+     "cluster_id": 491371,
+     "title": "mast ram 12 inflable dong",
+     "cost": 97000.0,
+     "margin": 96900.0,
+     "n_suppliers": 1,
+     "type": {
+      "version": "tipo-v1",
+      "suppliers": 1,
+      "listings": 1,
+      "level": "low",
+      "noun": "mast",
+      "noun_suppliers": 3,
+      "own_identities": 1,
+      "nearest_other_sim": null,
+      "examples": [],
+      "kind": "hero",
+      "group": {
+       "id": 9823,
+       "noun": "mast",
+       "label": "mast ram 12 inflable dong",
+       "medoid_cluster_id": 491371,
+       "models": 1,
+       "identities": 1,
+       "mpi": 1.0,
+       "kind": "hero",
+       "in_list": 1
+      }
+     }
+    },
+    {
+     "cluster_id": 492789,
+     "title": "tv stick netflix + disney + otros gratis",
+     "cost": 130000.0,
+     "margin": 120000.0,
+     "n_suppliers": 1,
+     "type": {
+      "version": "tipo-v1",
+      "suppliers": 5,
+      "listings": 7,
+      "level": "low",
+      "noun": "android",
+      "noun_suppliers": 7,
+      "own_identities": 1,
+      "nearest_other_sim": 0.6898,
+      "examples": [
+       {
+        "product_id": 1887695,
+        "title": "Android TV STICK",
+        "sim": 0.6898
+       },
+       {
+        "product_id": 2184765,
+        "title": "Android Tv Stick con magic",
+        "sim": 0.6743
+       },
+       {
+        "product_id": 2148265,
+        "title": "ANDROID TV STICK 4K ULTRA HD MAGIS",
+        "sim": 0.6415
+       },
+       {
+        "product_id": 2086560,
+        "title": "Android TV Stick 4K",
+        "sim": 0.6379
+       }
+      ],
+      "kind": "hero",
+      "group": {
+       "id": 623,
+       "noun": "android",
+       "label": "tv stick 4k android tv",
+       "medoid_cluster_id": 527624,
+       "models": 4,
+       "identities": 8,
+       "mpi": 1.0,
+       "kind": "hero",
+       "in_list": 2
+      }
+     }
+    },
+    {
+     "cluster_id": 492854,
+     "title": "bus del deportivo cali",
+     "cost": 140000.0,
+     "margin": 80000.0,
+     "n_suppliers": 1,
+     "type": {
+      "version": "tipo-v1",
+      "suppliers": 1,
+      "listings": 21,
+      "level": "low",
+      "noun": "bus",
+      "noun_suppliers": 4,
+      "own_identities": 1,
+      "nearest_other_sim": null,
+      "examples": [],
+      "kind": "hero",
+      "group": {
+       "id": 2616,
+       "noun": "bus",
+       "label": "bus del deportivo cali",
+       "medoid_cluster_id": 492854,
+       "models": 4,
+       "identities": 1,
+       "mpi": 4.0,
+       "kind": "hero",
+       "in_list": 4
+      }
+     }
+    },
+    {
+     "cluster_id": 493195,
+     "title": "bus nacional vamos todos juntos",
+     "cost": 140000.0,
+     "margin": 80000.0,
+     "n_suppliers": 1,
+     "type": {
+      "version": "tipo-v1",
+      "suppliers": 1,
+      "listings": 15,
+      "level": "low",
+      "noun": "bus",
+      "noun_suppliers": 4,
+      "own_identities": 1,
+      "nearest_other_sim": null,
+      "examples": [],
+      "kind": "hero",
+      "group": {
+       "id": 2614,
+       "noun": "bus",
+       "label": "bus brasilia",
+       "medoid_cluster_id": 506736,
+       "models": 20,
+       "identities": 1,
+       "mpi": 20.0,
+       "kind": "hero",
+       "in_list": 20
+      }
+     }
+    },
+    {
+     "cluster_id": 493493,
+     "title": "bus cali estrellas",
+     "cost": 140000.0,
+     "margin": 80000.0,
+     "n_suppliers": 1,
+     "type": {
+      "version": "tipo-v1",
+      "suppliers": 1,
+      "listings": 7,
+      "level": "low",
+      "noun": "bus",
+      "noun_suppliers": 4,
+      "own_identities": 1,
+      "nearest_other_sim": null,
+      "examples": [],
+      "kind": "hero",
+      "group": {
+       "id": 2616,
+       "noun": "bus",
+       "label": "bus del deportivo cali",
+       "medoid_cluster_id": 492854,
+       "models": 4,
+       "identities": 1,
+       "mpi": 4.0,
+       "kind": "hero",
+       "in_list": 4
+      }
+     }
+    },
+    {
+     "cluster_id": 493737,
+     "title": "bus nacional verede-blanco",
+     "cost": 140000.0,
+     "margin": 80000.0,
+     "n_suppliers": 1,
+     "type": {
+      "version": "tipo-v1",
+      "suppliers": 1,
+      "listings": 8,
+      "level": "low",
+      "noun": "bus",
+      "noun_suppliers": 4,
+      "own_identities": 1,
+      "nearest_other_sim": null,
+      "examples": [],
+      "kind": "hero",
+      "group": {
+       "id": 2614,
+       "noun": "bus",
+       "label": "bus brasilia",
+       "medoid_cluster_id": 506736,
+       "models": 20,
+       "identities": 1,
+       "mpi": 20.0,
+       "kind": "hero",
+       "in_list": 20
+      }
+     }
+    },
+    {
+     "cluster_id": 493817,
+     "title": "bus junior tiburon caricatura",
+     "cost": 140000.0,
+     "margin": 80000.0,
+     "n_suppliers": 1,
+     "type": {
+      "version": "tipo-v1",
+      "suppliers": 1,
+      "listings": 5,
+      "level": "low",
+      "noun": "bus",
+      "noun_suppliers": 4,
+      "own_identities": 1,
+      "nearest_other_sim": null,
+      "examples": [],
+      "kind": "hero",
+      "group": {
+       "id": 2621,
+       "noun": "bus",
+       "label": "bus junior tiburon caricatura",
+       "medoid_cluster_id": 493817,
+       "models": 1,
+       "identities": 1,
+       "mpi": 1.0,
+       "kind": "hero",
+       "in_list": 1
+      }
+     }
+    }
+   ]
+  }
+ }
+}

@@ -3,13 +3,15 @@
 // los productos que, con alta probabilidad, venden como mucho esos proveedores, con su costo, su posición de precio
 // frente a productos parecidos y un puntaje. D-472 (a): el precio sugerido del proveedor (y la «ganancia» que sale de
 // él) suele estar inflado: se muestra como dato secundario «no verificado» y ya no es filtro ni orden por defecto.
-import { Users, ShieldCheck, TrendingUp, Package, Info, Star, AlertTriangle } from 'lucide-react'
+import { Users, ShieldCheck, TrendingUp, Package, Info, Star, AlertTriangle, Layers, LayoutGrid } from 'lucide-react'
 import { Img, fmtN, money, pct, plural, dominioLabel, GATE_LABEL } from './shared.jsx'
 
 export const MAX_SUPPLIERS = [1, 2, 3, 4]
 
 export const EXPLORER_ORDERINGS = [
   ['score_m', 'Puntaje (seguridad, precio, señales)'],
+  ['score_type', 'Puntaje, menos competencia del tipo primero'],
+  ['type', 'Menos competencia del tipo'],
   ['p_m', 'Más seguro'],
   ['position', 'Más barato frente a parecidos'],
   ['cost', 'Costo más bajo'],
@@ -26,6 +28,60 @@ export const MIN_MARGIN_PCT_OPTIONS = [['', 'Margen s/ proveedor: cualquiera'], 
 // D-472 (a): posición de precio entre productos parecidos de otros proveedores (0 = el más barato)
 export const POSITION_OPTIONS = [['', 'Precio frente a parecidos: cualquiera'], ['0.2', 'Entre el 20 % más barato'], ['0.4', 'Entre el 40 % más barato'], ['0.6', 'Entre el 60 % más barato']]
 export const SEEN_OPTIONS = [['', 'Proveedores vistos: cualquiera'], ['1', 'Vistos: 1'], ['2', 'Vistos: 2'], ['3', 'Vistos: 3'], ['4', 'Vistos: 4']]
+
+// Competencia del tipo tipo-v1 (D-505…D-506): proveedores que venden productos del mismo tipo, no del mismo modelo.
+export const TYPE_LEVEL_LABEL = { low: 'baja', mid: 'media', high: 'alta' }
+export const TYPE_LEVEL_OPTIONS = [['', 'cualquiera'], ['low', 'baja (≤ 10)'], ['low,mid', 'baja o media (≤ 40)'], ['mid', 'media (11–40)'], ['high', 'alta (> 40)']]
+
+// Strip of a catalogue group on its representative card: «Tipo de catálogo «reloj»: 89 modelos de 23 proveedores · ver los 17»
+export function CatalogStrip({ g, onOpenGroup }) {
+  if (!g || g.kind !== 'catalog') return null
+  const more = g.in_list != null && g.in_list > 1
+  const open = (e) => { e.stopPropagation(); onOpenGroup?.(g) }
+  return (
+    <div className="sx-catalog" title={`Tipo de catálogo: muchos modelos intercambiables del mismo tipo (como camisetas de colores). ${fmtN(g.models)} modelos de ${fmtN(g.identities)} proveedores en el catálogo; se muestran agrupados para no ocupar la lista como si fueran productos únicos.`}>
+      <LayoutGrid size={13} />
+      <span>Tipo de catálogo «{g.noun}»: {fmtN(g.models)} modelos de {fmtN(g.identities)} proveedores</span>
+      {more && onOpenGroup && (
+        <span role="button" tabIndex={0} className="sx-catalog-open" onClick={open}
+          onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') open(e) }}>
+          ver los {fmtN(g.in_list)} de esta lista
+        </span>
+      )}
+    </div>
+  )
+}
+
+export function typeCountLabel(value, counts) {
+  if (!counts || value === '') return ''
+  const n = value.split(',').reduce((a, k) => a + (counts[k] || 0), 0)
+  return ` (${fmtN(n)})`
+}
+
+// "340 proveedores venden productos de este tipo": the product type (head noun + similar title), not the exact model
+export function TypeLine({ t, long = false }) {
+  if (!t) return null
+  if (!t.noun) {
+    return (
+      <div className="sx-type" title="No reconocimos en el título el tipo de producto (marca, código o palabra rara): no sabemos cuántos venden productos de este tipo">
+        <Layers size={13} /><span>Competencia del tipo <b>sin determinar</b></span>
+      </div>
+    )
+  }
+  const lvl = TYPE_LEVEL_LABEL[t.level] || '—'
+  const what = `«${t.noun}» parecidos`
+  const tip = `Competencia del tipo ${lvl}: ${fmtN(t.suppliers)} proveedores venden ${what} (mismo tipo de producto y título parecido, aunque no sea el mismo modelo)`
+    + (t.noun_suppliers != null ? `; ${fmtN(t.noun_suppliers)} venden algún «${t.noun}».` : '.')
+    + ' El cliente compara con todos ellos.'
+  return (
+    <div className={`sx-type ${t.level || ''}`} title={tip}>
+      <Layers size={13} />
+      <span>Competencia del tipo <b>{lvl}</b>: {fmtN(t.suppliers)} {t.suppliers === 1 ? 'proveedor vende' : 'proveedores venden'} {what}
+        {long && t.noun_suppliers != null && <span className="v2-muted"> · {fmtN(t.noun_suppliers)} venden algún «{t.noun}»</span>}
+      </span>
+    </div>
+  )
+}
 
 const SIGNAL_LABEL = { variable: 'variantes', verified_supplier: 'proveedor verificado', photos: '≥ 3 fotos', stock: 'stock ≥ 100', demand: 'demanda' }
 
@@ -85,6 +141,14 @@ export function ExplorerHelp({ m }) {
           segundo las señales de producto establecido (variantes, proveedor verificado, ≥ 3 fotos, stock ≥ 100 y, con
           <code>ranking-v4</code>, demanda). Con <code>ranking-v4</code> el valor es el precio frente a parecidos (5 = entre
           el 20 % más barato, 3 = sin parecidos para comparar); en builds anteriores era la ganancia según el proveedor.</li>
+        <li><b>Productos héroe y tipos de catálogo</b>: esta lista tiene productos <b>héroe</b> (una función distintiva
+          que se vende sola). Relojes, camisetas, perfumes, bolsos, gorras… son tipos <b>de catálogo</b>: muchos modelos
+          intercambiables (como camisetas verdes, rojas y azules); están en la página «Catálogo por tipo». Con «incluir
+          tipos de catálogo» también aparecen aquí, una tarjeta por tipo («ver los N» abre sus modelos).</li>
+        <li><b>Competencia del tipo</b>: cuántos proveedores venden productos del <i>mismo tipo</i> con un título
+          parecido (p. ej. otros relojes de dama), aunque no sean el mismo modelo. El cliente compara con todos ellos:
+          baja ≤ 10 proveedores, media 11–40, alta &gt; 40. «Orden: puntaje, menos competencia del tipo primero» pone,
+          dentro de la misma seguridad, primero los tipos menos comunes.</li>
         <li><b>Demanda</b>: dropshippers que separaron unidades del producto en un inventario propio y unidades que ya
           salieron. Es un indicio, no ventas confirmadas, y también significa más competencia entre dropshippers.</li>
       </ul>
@@ -119,7 +183,7 @@ export function positionText(x) {
     : `más caro que el ${pct(x.price_position)} de ${fmtN(x.n_peers)} parecidos`
 }
 
-export function ExplorerCard({ w, m, onOpen }) {
+export function ExplorerCard({ w, m, onOpen, onOpenGroup }) {
   const x = w.explorer || {}
   const p = x.p_le?.[String(m)]
   const ci = x.s_ci90
@@ -149,6 +213,9 @@ export function ExplorerCard({ w, m, onOpen }) {
             {ci && <div className="v2-muted">probable: {ci[0] === ci[1] ? fmtN(ci[0]) : `${fmtN(ci[0])}–${fmtN(ci[1])}`} (90 %)</div>}
           </div>
         </div>
+
+        <CatalogStrip g={w.type_competition?.group} onOpenGroup={onOpenGroup} />
+        <TypeLine t={w.type_competition} />
 
         <div className="v2-pbar" title={`Probabilidad de que lo vendan como máximo ${m} proveedores`}>
           <div className="v2-pbar-head">

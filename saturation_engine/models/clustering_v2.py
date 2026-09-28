@@ -183,6 +183,23 @@ class WinnerV2(models.Model):
     # k, intervalo creíble 90 % de S, origen de P, motivos por m, compuerta (fallos y valores) y términos del orden.
     explorer_breakdown = models.JSONField(null=True, blank=True)
 
+    # ── competencia del tipo de producto ``tipo-v1`` (D-472 (c), D-505…D-509; docs/winners-v2.md §15) ─────────────
+    # Nulos = no medido (``score_type_competition``). No cambian v1, ranking ni el explorador sat-v1.
+    # Identidades de proveedor distintas con algún listado vendible del build cuyo título (bge-m3) tiene coseno ≥ τ con
+    # el centroide de títulos del clúster, más las del propio clúster; y cuántos listados hay en ese vecindario.
+    type_suppliers = models.IntegerField(null=True, blank=True)
+    type_listings = models.IntegerField(null=True, blank=True)
+    # low / mid / high por ``type_suppliers`` (umbrales de ``TYPE_V1``).
+    type_level = models.CharField(max_length=8, null=True, blank=True)
+    type_version = models.CharField(max_length=16, null=True, blank=True)
+    # τ, identidades y listados por τ de la rejilla, identidades propias, similitud del otro proveedor más parecido y
+    # ejemplos (listados de otros proveedores) para mostrar qué es «el tipo».
+    type_breakdown = models.JSONField(null=True, blank=True)
+    # Grupo de tipo del clúster (D-473): mismo sustantivo principal y enlace promedio de los centroides de título; id
+    # propio de la medición del build (no comparable entre builds) y si el grupo es «de catálogo» o «héroe».
+    type_group = models.IntegerField(null=True, blank=True)
+    type_kind = models.CharField(max_length=8, null=True, blank=True)
+
     class Meta:
         db_table = "winners_v2"
         indexes = [

@@ -2,10 +2,10 @@
 
 from __future__ import annotations
 
-from django.db.models import Case, Count, F, FloatField, IntegerField, Q, Value, When
+from django.db.models import Case, Count, F, FloatField, IntegerField, Q, Value, When, Window
 from django.db.models.expressions import OrderBy
 from django.db.models.fields.json import KeyTextTransform, KeyTransform
-from django.db.models.functions import Cast, Coalesce
+from django.db.models.functions import Cast, Coalesce, RowNumber
 from rest_framework.response import Response
 from rest_framework.views import APIView
 
@@ -65,9 +65,15 @@ ORDERINGS = {
     # that are cheaper (explorer gate ranking-v4; clusters without enough peers go last)
     "cost": (F("value_sale_price").asc(nulls_last=True), F("value_score").desc(nulls_last=True)),
     "position": (_gate_value("price_position").asc(nulls_last=True), F("value_score").desc(nulls_last=True)),
+    # competencia del tipo tipo-v1 (D-505): fewer suppliers of the product type first; unmeasured rows last
+    "type": (F("type_suppliers").asc(nulls_last=True), F("value_score").desc(nulls_last=True)),
 }
 #: Orderings that read P(S ≤ m) of the chosen view.
-M_ORDERINGS = ("score_m", "p_m")
+M_ORDERINGS = ("score_m", "p_m", "score_type")
+#: ``?type_level=`` values (tipo-v1) and their order in ``score_type``.
+TYPE_LEVELS = ("low", "mid", "high")
+#: ``?type_kind=`` values (D-473): type group «de catálogo» or «héroe».
+TYPE_KINDS = ("catalog", "hero")
 
 
 def _band_expr(field: str):
@@ -81,7 +87,30 @@ def _m_ordering(key: str, m: int):
     field = f"p_le{m}"
     if key == "p_m":
         return (F(field).desc(nulls_last=True), F("value_score").desc(nulls_last=True))
+    if key == "score_type":
+        # D-506: inside the same safety band, less type competition first, then the value order of score_m
+        return (F("x_band").desc(), F("x_type").asc(), F("value_score").desc(nulls_last=True),
+                F(field).desc(nulls_last=True))
     return (F("x_band").desc(), F("value_score").desc(nulls_last=True), F(field).desc(nulls_last=True))
+
+
+def _type_rank_expr():
+    """0 / 1 / 2 for low / mid / high type competition; 1 (as mid) when the type was not determined or measured, so
+    ``score_type`` neither promotes nor buries an unknown type (D-506)."""
+    return Case(*(When(type_level=lv, then=Value(i)) for i, lv in enumerate(TYPE_LEVELS)), default=Value(1),
+                output_field=IntegerField())
+
+
+def type_counts(qs) -> dict:
+    """Rows of ``qs`` per type-competition level (``none`` = type not determined or not measured) and per type-group
+    kind (``kind_none`` = not measured), plus the distinct catalogue groups: the counts of the type selectors."""
+    agg = qs.aggregate(**{lv: Count("id", filter=Q(type_level=lv)) for lv in TYPE_LEVELS},
+                       none=Count("id", filter=Q(type_level__isnull=True)),
+                       **{f"kind_{k}": Count("id", filter=Q(type_kind=k)) for k in TYPE_KINDS},
+                       kind_none=Count("id", filter=Q(type_kind__isnull=True)),
+                       catalog_groups=Count("type_group", filter=Q(type_kind="catalog"), distinct=True))
+    return {k: agg[k] for k in (*TYPE_LEVELS, "none", *(f"kind_{k}" for k in TYPE_KINDS), "kind_none",
+                                "catalog_groups")}
 
 
 # ── D-530…D-534 (propuesta): vista «todos, de menos a más saturados» (scope=todos) ─────────────────────────
@@ -341,11 +370,47 @@ class WinnersV2View(APIView):
         elif deliverable:
             errors["deliverable"] = "Use 1 o 0."
 
-        # D-530 (propuesta): conteo por nivel de TODOS los filtros de arriba ya aplicados, antes de ordenar (el
-        # orden no cambia el conteo; se calcula aparte para no forzar dos consultas por página, solo una extra
-        # por respuesta). qs.order_by() limpia cualquier orden por defecto antes del GROUP BY.
-        level_counts = dict(qs.order_by().values_list("level").annotate(n=Count("id"))) \
-            if todos and explorer else None
+        # competencia del tipo tipo-v1 (D-505): ?type_level=low,mid (baja / media / alta) and ?max_type_suppliers=N;
+        # the explorer chips count with them too. type_counts (meta) is taken before the level filter.
+        qs_before_type = qs
+        levels = [x.lower() for x in split_param(params.get("type_level"))]
+        bad = [x for x in levels if x not in TYPE_LEVELS]
+        if bad:
+            errors["type_level"] = f"Valores inválidos {bad}; use {list(TYPE_LEVELS)}."
+        elif levels:
+            qs = qs.filter(type_level__in=levels)
+            value_q &= Q(type_level__in=levels)
+        v = _float_param(params, "max_type_suppliers", errors, lo=1.0)
+        if v is not None:
+            qs = qs.filter(type_suppliers__lte=v)
+            value_q &= Q(type_suppliers__lte=v)
+            qs_before_type = qs_before_type.filter(type_suppliers__lte=v)
+        # D-473: ?type_kind=hero|catalog, ?type_group=<id> (the models of one type group) and ?group_catalog=1 (one card
+        # per catalogue group: its best row in the list order, with how many of the group's rows the list has)
+        kinds = [x.lower() for x in split_param(params.get("type_kind"))]
+        bad = [x for x in kinds if x not in TYPE_KINDS]
+        if bad:
+            errors["type_kind"] = f"Valores inválidos {bad}; use {list(TYPE_KINDS)}."
+        elif kinds:
+            qs = qs.filter(type_kind__in=kinds)
+            value_q &= Q(type_kind__in=kinds)
+        raw_group = (params.get("type_group") or "").strip()
+        type_group = None
+        if raw_group:
+            try:
+                type_group = int(raw_group)
+                qs = qs.filter(type_group=type_group)
+                qs_before_type = qs_before_type.filter(type_group=type_group)
+            except ValueError:
+                errors["type_group"] = "Debe ser un entero (id del grupo de tipo)."
+        group_catalog = (params.get("group_catalog") or "").strip().lower() in ("1", "true", "yes")
+        # D-515: the winners page shows «héroe» products; ?exclude_catalog=1 drops the catalogue types (they have their
+        # own page, /api/v2/catalog/). Rows without a type group (not measured, no title vector) stay. The vista
+        # "todos" (D-530) uses the same param — the frontend sends it by default there too, not a second flag.
+        exclude_catalog = (params.get("exclude_catalog") or "").strip().lower() in ("1", "true", "yes")
+        if exclude_catalog and type_group is None:
+            qs = qs.filter(Q(type_kind__isnull=True) | ~Q(type_kind="catalog"))
+            value_q &= Q(type_kind__isnull=True) | ~Q(type_kind="catalog")
 
         ordering = (params.get("ordering")
                    or ("nivel" if todos else ("score" if m is None else "score_m"))).strip()
@@ -365,23 +430,39 @@ class WinnersV2View(APIView):
         if key == "nivel":
             # banda de riesgo de la vista propia de cada fila (o P(S≤4) en «alta») + value_score: la misma forma
             # de score_m/winner_score_v2 (§12.3), pero leída en el nivel de cada clúster, no en un m fijo.
-            qs = qs.annotate(eff_p=_effective_p_expr())
+            # x_type (competencia del tipo, D-505): dentro del mismo nivel, menos competencia de tipo primero —
+            # el mismo criterio de score_type, pero como segundo desempate: el nivel de saturación manda primero.
+            qs = qs.annotate(eff_p=_effective_p_expr(), x_type=_type_rank_expr())
             qs = qs.annotate(eff_band=_band_expr("eff_p"))
             qs = qs.annotate(score_vigente=Case(
                 When(gate_passed=True, then=F("eff_band") + Coalesce(F("value_score"), Value(0.0))),
                 default=Coalesce(F("value_score"), Value(-1_000_000.0)),
                 output_field=FloatField(),
             ))
-            order = (F("level").asc(), F("score_vigente").desc(nulls_last=True),
+            order = (F("level").asc(), F("x_type").asc(), F("score_vigente").desc(nulls_last=True),
                      F("n_suppliers").asc(nulls_last=True), F("winner_score").desc(nulls_last=True))
         elif key in M_ORDERINGS:
-            if key == "score_m":
+            if key in ("score_m", "score_type"):
                 qs = qs.annotate(x_band=_band_expr(f"p_le{m}"))
+            if key == "score_type":
+                qs = qs.annotate(x_type=_type_rank_expr())
             order = _m_ordering(key, m)
         else:
             order = ORDERINGS[key]
         if ordering.startswith("-"):
             order = (_flip(order[0]), *order[1:])
+        # D-530 (propuesta): conteo por nivel con TODOS los filtros de arriba ya aplicados (incluida la
+        # competencia del tipo), antes del agrupado por catálogo (una función de ventana no admite un GROUP BY
+        # en la misma consulta) y antes de ordenar (el orden no cambia el conteo). qs.order_by() limpia
+        # cualquier orden por defecto antes del GROUP BY; una consulta extra por respuesta, no por página.
+        level_counts = dict(qs.order_by().values_list("level").annotate(n=Count("id"))) \
+            if todos and explorer else None
+        if group_catalog and type_group is None:
+            # one row per catalogue group: the group's first row in the list order; x_grp_n = its rows in the list
+            qs = qs.annotate(
+                x_grp_rn=Window(RowNumber(), partition_by=[F("type_group")], order_by=[*order, F("id").asc()]),
+                x_grp_n=Window(Count("id"), partition_by=[F("type_group")]),
+            ).filter(Q(type_kind__isnull=True) | ~Q(type_kind="catalog") | Q(x_grp_rn=1))
         qs = qs.order_by(*order, "id")
 
         meta = {"build_version": build, "ordering": ordering, "ranking_version": ranking,
@@ -390,6 +471,15 @@ class WinnersV2View(APIView):
             meta["scope"] = "todos"
         if m is not None or (params.get("explorer_counts") or "").strip() in ("1", "true"):
             meta["explorer_counts"] = explorer_counts(build, value_q) if explorer else None
+        # competencia del tipo (D-505): version of the build and rows per level of this list (without ?type_level)
+        type_version = (WinnerV2.objects.filter(build_version=build, type_version__isnull=False)
+                        .values_list("type_version", flat=True).first() if build else None)
+        meta["type_version"] = type_version
+        if type_version and (m is not None or todos or (params.get("type_counts") or "").strip() in ("1", "true")):
+            meta["type_counts"] = type_counts(qs_before_type)
+        meta["group_catalog"] = bool(group_catalog and type_group is None)
+        meta["exclude_catalog"] = bool(exclude_catalog and type_group is None)
+        meta["type_group"] = type_group
         paginator = V2Pagination(meta=meta)
         if todos and explorer:
             meta["nivel_resumen"] = _nivel_resumen(level_counts or {}, paginator.get_page_size(request))
