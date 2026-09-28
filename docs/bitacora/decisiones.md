@@ -2540,3 +2540,33 @@ Formato: **ID · Fecha · Título** → Contexto / Opciones / Decisión / Eviden
 - Se usa como cota inferior junto a `concept_suppliers`.
 - Se valida contra las sondas de Dropi (`sonda-dropi-28/`, 44 consultas «Clásica»).
 - Por qué: H-540. La base ya tiene ≈ 90 % de esas publicaciones, y `concepto-v1` falla con las marcas.
+<!-- agente-marca: D-560 … D-564 (competencia por marca o nombre propio, guarda «uso distinto»). Evidencia: docs/evidencia/2026-09-28-competencia-marca.md -->
+## D-560 · 2026-09-28 · (propuesta) `marca-v1`: identidades que venden el producto con el mismo nombre propio o de modelo, con guardas de coherencia, tipo y uso, en las columnas `brand_*` de `winners_v2`
+- **Contexto:** D-524, H-540 (falsos únicos por marca), ampliación del dueño (28 sep: la marca solo cuenta si es un nombre propio o de modelo, nunca una palabra de uso o función), H-580, H-581.
+- **Opciones descartadas:** palabra de baja frecuencia sin más (8,937 cambios de nivel, H-581); exigir la foto (el fallo de H-540 es justo que la foto cambia); LLM por clúster (GPU compartida con el vectorizador; queda para la cabeza, D-564).
+- **Decisión:** nombre = unidad del título que no es español corriente (léxico `es_CO` ∩ catálogo, cognados, compuestos, terminaciones), ni genérica, ni de uso, ni código, con ≥ 4 letras; o par vecino con un nombre. Búsqueda por concatenación de 1–4 palabras (tolerante a guiones y espacios). Cuentan los listados de otras identidades con coseno bge-m3 ≥ 0.65 al representante, del mismo tipo de producto y con el uso del producto. Migración `0032_winner_brand_competition`; comando `score_brand_competition --build cv2.N` (alcance: compuerta aprobada), en cada refresco después de `score_concept_competition`. Versión `marca-v1`.
+- **Evidencia:** [§1–§3](../evidencia/2026-09-28-competencia-marca.md); `tests/test_brand_search.py`.
+- **Estado:** propuesta. Actor: agente-marca.
+
+## D-561 · 2026-09-28 · (propuesta) En la vista «todos», el nivel es el máximo del de `sat-v1` y el piso de la marca: ≥ 3 identidades con el mismo nombre → al menos «media»; ≥ 5 → al menos «alta»
+- **Contexto:** encargo (un clúster con `brand_suppliers` ≥ 3 no puede quedar en «muy baja»/«baja»), D-530, H-580.
+- **Decisión:** saturación efectiva = máx(`n_suppliers` del explorador, marca) solo con la compuerta aprobada; «descartable» no cambia. `builders.saturation_level` y `winners._level_expr` (`GREATEST`) implementan la misma regla; la tarjeta dice de qué nivel sube. Las guardas del dueño ya están en `brand_suppliers` (un listado sin el uso o con otro tipo de producto no cuenta), así que la marca nunca saca de «muy baja»/«baja» un clúster por listados que no llevan su uso.
+- **Evidencia:** [§3, §5](../evidencia/2026-09-28-competencia-marca.md); `tests/test_api_v2.py::TodosLevelTests::test_brand_floor_raises_the_level_and_python_matches_sql`.
+- **Estado:** propuesta. Actor: agente-marca.
+
+## D-562 · 2026-09-28 · (propuesta) La competencia por concepto no mueve el nivel; un concepto concurrido cuyos listados no llevan el uso del producto se marca «concepto concurrido, uso distinto» y cuenta como neutral en el orden (`concepto-v1.1`)
+- **Contexto:** pedido del dueño (ningún héroe enterrado por parecerse en concepto a algo saturado; caso del peluche térmico para cólicos), H-583. En las sondas, el concepto ≥ 3 da 9 falsas alarmas en los 28 únicos confirmados (19/28 quedan en ≤ 2, H-580): cuenta competencia del tipo, que el verificador no trata como saturación del producto.
+- **Decisión:** (1) el nivel solo lo mueven `sat-v1` y la marca (D-561); (2) `concept_breakdown.use_mismatch` = el concepto cuenta > 3 identidades pero ≤ 3 lo venden con las palabras de uso del título que la búsqueda no pide («para cólicos», `USE_WORDS`); con él, `x_conc` = 1 (como «4–6»), `ordering=concept` usa `use_suppliers` y la tarjeta lo dice; (3) `stem` conserva el género de «bolsa» y «medio» (la bolsa térmica ya no cuenta carteras) y `SYNONYM_VETO` quita los sinónimos cuando el título hace del sustantivo otro producto («reloj de pared», «suero oral», «saco de boxeo»…). Versión `concepto-v1.1`.
+- **Evidencia:** [§4](../evidencia/2026-09-28-competencia-marca.md); `tests/test_brand_search.py` (bolsa/bolso, vetos, uso distinto), `tests/test_api_v2.py::TodosLevelTests::test_concept_sold_for_another_use_is_neutral_in_the_order`.
+- **Estado:** propuesta. Actor: agente-marca.
+
+## D-563 · 2026-09-28 · (propuesta) `concepto-v1.1` se calcula en cada refresco con `--scope explorer` y se reescribe ya en `cv2.8`
+- **Contexto:** H-575 (la bolsa térmica de cólicos buscaba «cartera agua» en el build publicado; tres peluches de cólicos sin medir porque estaban en «alta»), H-583.
+- **Decisión:** `score_concept_competition --build cv2.N --scope explorer --identity-version sg-v2` (todos los clústeres con 1 ≤ k ≤ 4, no solo los de alguna vista), después `score_brand_competition --build cv2.N`. Hecho en `cv2.8` a las 16:52–17:04 con el código de `feat/marca` (sin cambios de esquema: el código de `desarrollo` lee las mismas columnas); el volcado previo de `concepto-v1` quedó en el scratchpad del agente. Reversible volviendo a correr el comando con el código de `desarrollo`.
+- **Evidencia:** [§4](../evidencia/2026-09-28-competencia-marca.md).
+- **Estado:** propuesta. Actor: agente-marca.
+
+## D-564 · 2026-09-28 · (propuesta) Mantenimiento de `marca-v1`: regenerar el léxico y revisar los nombres que más niveles suben en cada refresco; verificación con LLM o en Dropi solo para la cabeza
+- **Contexto:** H-581 (las listas de palabras de función y genéricas se revisaron a mano sobre los nombres que más subían), limitaciones de la evidencia §8.
+- **Decisión:** (1) `py scripts/analysis/build_brand_lexicon.py` cuando el catálogo crezca (necesita LibreOffice `dict-es`); (2) `py scripts/exp/brand_level_report.py --build cv2.N` tras cada `score_brand_competition` y revisar el top de nombres; (3) para la cabeza de la lista, confirmar que el nombre es propio con `qwen3:8b` (campo `marca`/`nombre_conocido` de `concept_search.LLM_SCHEMA`) o con la sonda «Clásica» de D-522 cuando haya sesión; (4) no admitir pares «español + palabra inglesa genérica» (azúcar glow, colon clean) sin esa verificación.
+- **Estado:** propuesta. Actor: agente-marca.

@@ -1,0 +1,3 @@
+k1_muybaja_baja | concepto_alto | alto_uso_distinto | alto_sin_marca
+37558 | 15751 | 585 | 13716
+-- 1 filas
