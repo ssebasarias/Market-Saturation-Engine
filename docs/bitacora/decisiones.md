@@ -2077,3 +2077,29 @@ Formato: **ID · Fecha · Título** → Contexto / Opciones / Decisión / Eviden
 - **Riesgo conocido:** el recobrado no llega al 100 % ni con K grande porque parte de las copias de la auditoría solo aparecían por palabras clave o búsqueda manual (H-481), fuera del alcance de un kNN por foto/título; la lista seguirá diciendo «observado», no «verificado» hasta que se mida sobre catálogo completo, no solo sobre esta sub-cola (D-467 (2)).
 - **Evidencia:** [2026-09-28-verif-nbr.md](../evidencia/2026-09-28-verif-nbr.md). Tests: 20 en `test_verif_queue.py` (8 nuevos); suite completa 1345 passed.
 - **Estado:** propuesta. Actor: agente-verif-3.
+
+## D-485 · 2026-09-28 · Propuesta: usar `qwen2.5vl:7b` como filtro previo a Claude en `verif:nbr`, no como juez
+- **Contexto:** H-505…H-509 (agente-vlm, rama `exp/vlm-judge`): con el prompt ganador (genérico corto, dos imágenes) sobre el 30 % apartado, exactitud 77.5 % [68–85], recobrado del positivo 92.0 % [81–97], pero especificidad en negativos duros solo 40.7 % [25–59] — demasiado bajo para decidir sin revisión (H-507).
+- **Propuesta:** integrar el juez visual **antes** de exportar los pares de `verif:nbr` (D-467/D-475) a la cola de Claude, como filtro de descarte, no como fuente de `pair_decisions`. Nunca escribir su salida directamente en `pair_decisions`/`winners_v2`.
+- **Estado:** propuesta. Actor: agente-vlm.
+
+## D-486 · 2026-09-28 · Propuesta: umbral de confianza de token 0.6 para descartar solo `DIFFERENT` de alta confianza
+- **Contexto:** H-508: la confianza verbalizada del modelo no sirve (siempre 0.8/0.9); la confianza por token (`exp(logprob)` del valor de `label`, H-282) sí separa aciertos de errores. Validado fuera de muestra: umbral 0.6 (elegido en el 70 % train) ahorra 21.3 % del volumen del 30 % apartado perdiendo 4.0 % de los positivos reales, y 24.0 %/3.8 % en el conjunto de auditoría (H-506, las copias con otra foto que motivaron el encargo).
+- **Propuesta:** en la sub-cola `verif:nbr`, descartar (no exportar a la cola de Claude) solo los pares donde el juez visual dice `DIFFERENT` con confianza de token ≥ 0.6; todo lo demás (SAME, VARIANT, UNSURE, y `DIFFERENT` con confianza < 0.6) sigue yendo a Claude sin cambios. Requiere exponer `logprobs`/`top_logprobs` en la llamada a Ollama y calcular la confianza de token como en `scripts/exp/vlm_judge_eval.py::label_token_confidence`.
+- **Riesgo conocido:** los IC de la pérdida de positivos son anchos (n=26 en el conjunto de auditoría); antes de fijarlo en producción conviene remedir con más pares reales de "otra foto" a medida que `verif:nbr` los vaya encontrando.
+- **Estado:** propuesta. Actor: agente-vlm.
+
+## D-487 · 2026-09-28 · Propuesta: NO usar el prompt con título (precisión primero) como filtro por defecto; documentarlo como alternativa
+- **Contexto:** H-507: el prompt protocolo+título sube la especificidad en negativos duros a 78–89 % pero baja el recobrado del positivo a 57.6–84.6 %, y en el conjunto de auditoría (el caso real) el recobrado con título (84.6 %) es parecido al del prompt ganador (80.8 %) mientras que la especificidad es peor (62.5 % vs. 79.2 %) — la ventaja de precisión del prompt con título no se sostiene en el conjunto que más importa.
+- **Propuesta:** mantener el prompt genérico sin título (D-485) como configuración por defecto del filtro. Si en el futuro se necesita un modo "precisión primero" (por ejemplo, para un segundo paso que si acepte escribir en `pair_decisions` con revisión humana), usar el prompt con título de este experimento (texto en `scripts/exp/vlm_judge_eval.py::PROMPT_C_TMPL`) como punto de partida, no el genérico.
+- **Estado:** propuesta. Actor: agente-vlm.
+
+## D-488 · 2026-09-28 · Propuesta: presupuesto de tiempo para verificar el top-500 con `verif:nbr` + juez visual: ≈ 3.7 h de cómputo local
+- **Contexto:** H-509: retrieval (`verif:nbr`, H-495…H-498) ≈ 61 min extrapolados para 500 candidatos + juicio visual (este experimento) ≈ 160 min sobre los ≈ 2,200 pares candidatos resultantes (razón medida ≈ 4.4 pares/candidato). Total secuencial ≈ 221 min.
+- **Propuesta:** si se decide correr `verif:nbr` + juez visual sobre el top-500 completo, reservar ≈ 4 h de ventana de GPU/CPU local (con margen sobre la extrapolación lineal, no medida directamente a esa escala) y aplicar el filtro de D-486 antes de entregar los pares restantes a Claude. Decide el orquestador si el presupuesto de esa noche lo permite frente a otras tareas que también usan la GPU (D-016).
+- **Estado:** propuesta. Actor: agente-vlm.
+
+## D-489 · 2026-09-28 · Propuesta: trabajo futuro no cubierto por el presupuesto de 2 h de GPU de este experimento
+- **Contexto:** H-505…H-509 cubrieron 2 modos de imagen (piloto de 50 pares) y 3 prompts (train de 209 pares) dentro de un presupuesto fijo de 2 h de GPU (cumplido: ≈ 68 min de cómputo activo, modelo descargado al terminar).
+- **Propuesta de trabajo futuro** (ninguno hecho aquí): (1) modo `composite` con imágenes de mayor resolución por celda (se probó a 320 px; pudo penalizar su recobrado, H-505); (2) más negativos duros por categoría para estrechar el IC de especificidad (hoy 24–27 por split); (3) medir el ahorro real de tokens de Claude corriendo el filtro de D-486 sobre un lote real de `verif:nbr` con llamadas reales a Claude (no hecho: este experimento no llamó a la API de Claude); (4) explorar un prompt few-shot con 2–3 ejemplos de "misma categoría, otro artículo" para subir la especificidad sin el costo de recobrado del prompt con título.
+- **Estado:** propuesta. Actor: agente-vlm.
