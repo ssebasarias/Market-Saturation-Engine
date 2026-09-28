@@ -1,0 +1,71 @@
+pair_id,pid_a,pid_b,label,confidence,reason
+921798-1771236,921798,1771236,DIFFERENT,alta,A dildo inflable RAM 12 con pera; B dildo doble en U; otro producto
+921798-2139451,921798,2139451,DIFFERENT,alta,A dildo inflable RAM con pera; B vibrador realista a pilas; otro producto
+921798-2183380,921798,2183380,DIFFERENT,alta,A juguete sexual inflable; B inflador portátil para llantas; otra categoría
+921798-1740887,921798,1740887,DIFFERENT,alta,A juguete sexual inflable; B máquina para 12 donas Sokany; otra categoría
+921798-2029014,921798,2029014,DIFFERENT,alta,A juguete sexual inflable; B dominó doble 12 en caja metálica; otra categoría
+921798-1574991,921798,1574991,DIFFERENT,alta,A juguete sexual inflable; B máquina de donas R.241; otra categoría
+921798-2273013,921798,2273013,DIFFERENT,alta,A juguete sexual inflable; B collarín cervical inflable; otra categoría
+923013-1655224,923013,1655224,DIFFERENT,alta,A tarro de proteína Entire 900 g; B vaso termo para avena/ensalada; otro producto
+561114-923013,561114,923013,DIFFERENT,alta,A Shake colágeno Disprovital 800 g; B proteína de soya Entire 900 g; otra marca y fórmula
+923013-1654932,923013,1654932,DIFFERENT,alta,A proteína Entire en tarro; B Fuxion Cool Age colágeno 28 sobres; otra marca
+923013-2004361,923013,2004361,DIFFERENT,alta,A proteína de soya Entire; B Glutation Nuclevit 700 g con calostro; otra marca y fórmula
+923013-1580696,923013,1580696,DIFFERENT,alta,A proteína Entire 900 g; B Megaplex Creatine Power 10 lbs; otra marca y tamaño
+738437-923013,738437,923013,DIFFERENT,alta,A proteína vegetal LiveGood 467 g; B proteína de soya Entire 900 g; otra marca
+923013-1520469,923013,1520469,DIFFERENT,alta,A proteína Entire; B Perfect Blend de Macroblends; otra marca y envase
+923013-1680742,923013,1680742,DIFFERENT,alta,A proteína en polvo; B protector solar Nevada SPF 90; otra categoría
+923013-1734865,923013,1734865,DIFFERENT,alta,A proteína en polvo; B camiseta estampada Fullmetal Alchemist; otra categoría
+926806-1657129,926806,1657129,DIFFERENT,alta,A SSD Kingston A400 480 GB; B SSD marca Wchudisk 480 GB; misma función otra marca
+926806-1657128,926806,1657128,DIFFERENT,alta,A SSD Kingston A400 480 GB; B SSD Wicgtyp 240 GB; otra marca y capacidad
+926806-1475302,926806,1475302,DIFFERENT,alta,A SSD interno Kingston 2.5; B disco duro externo Toshiba 2 TB; otro producto
+926806-1657122,926806,1657122,DIFFERENT,alta,A SSD SATA 2.5 Kingston; B SSD M.2 NVMe Wicgtyp 256 GB; otro formato y marca
+926806-1657125,926806,1657125,DIFFERENT,alta,A SSD SATA 2.5 Kingston 480 GB; B SSD M.2 NVMe Wicgtyp 1 TB; otro formato y marca
+926806-2249851,926806,2249851,DIFFERENT,alta,A SSD Kingston; B discos de pesas de 2.5 kg; otra categoría
+926806-2237767,926806,2237767,DIFFERENT,alta,A SSD Kingston; B caja externa USB 3.0 para disco 2.5; accesorio frente a producto
+926806-1553320,926806,1553320,DIFFERENT,alta,A SSD Kingston; B caja externa transparente para disco 2.5; accesorio frente a producto
+947366-983069,947366,983069,DIFFERENT,media,A cobija-peluche safari con cremallera; B peluches de personajes Disney con manta; otra línea
+947366-1507186,947366,1507186,SAME,media,mismo mico peluche-cobija con cara beige y cremallera de la línea safari de A; título idéntico
+947366-959610,947366,959610,DIFFERENT,alta,A cobija-peluche safari; B peluche Squirtle con manta doblada; otro diseño y construcción
+947366-1508249,947366,1508249,DIFFERENT,alta,A cobija-peluche safari; B panda de peluche acostado con manta; otro diseño
+947366-1961222,947366,1961222,DIFFERENT,alta,A cobija-peluche safari; B capibara de peluche sobre manta; otro diseño
+947366-2163276,947366,2163276,DIFFERENT,alta,A cobija-peluche safari; B almohada arrulladora oso para bebé; otro producto
+947366-2163284,947366,2163284,DIFFERENT,alta,A cobija-peluche safari; B almohada de palmaditas jirafa/conejo para bebé; otro producto
+947366-1986693,947366,1986693,DIFFERENT,alta,A cobija-peluche safari; B peluche arrullador recargable con control; otro producto
+947366-1947729,947366,1947729,DIFFERENT,media,A cabeza de peluche con cobija con cremallera; B elefante sentado 60 cm con cobija luminosa; otro diseño
+969773-1853697,969773,1853697,UNSURE,media,A solo muestra un televisor con la app Magis; no se ve el dispositivo; B TV stick en caja naranja
+969928-1853697,969928,1853697,UNSURE,media,A solo muestra un televisor con Magis y dice Android TV; no se ve el aparato; B TV stick
+969773-1648999,969773,1648999,UNSURE,media,A solo muestra pantalla con Magis; no se ve el stick; B TV stick genérico con control
+969928-1648999,969928,1648999,UNSURE,media,A solo muestra pantalla con Magis; no se ve el aparato; B TV stick genérico con control
+969773-1891384,969773,1891384,DIFFERENT,alta,A TV stick; B soporte de pared articulado para TV; otro producto
+969928-1891384,969928,1891384,DIFFERENT,alta,A Android TV; B soporte de pared articulado para TV; otro producto
+969773-1911619,969773,1911619,UNSURE,media,B sin fotos y descripción truncada; A solo muestra pantalla con Magis; ambos TV stick con Magis
+969928-1911619,969928,1911619,UNSURE,media,B sin fotos y descripción truncada; A solo muestra pantalla con Magis; no se puede comparar
+969773-2087331,969773,2087331,UNSURE,media,A solo muestra pantalla con Magis sin el aparato; B stick tipo Fire TV 4K; no se ve el modelo de A
+969928-2087331,969928,2087331,UNSURE,media,A solo muestra pantalla con Magis sin el aparato; B stick tipo Fire TV 4K; no se ve el modelo de A
+972016-2280674,972016,2280674,DIFFERENT,alta,A bus de colección a escala Deportivo Cali; B forro de puerta con escudo; otro producto
+972016-2240452,972016,2240452,DIFFERENT,alta,A bus de colección Deportivo Cali; B gorra verde con escudo; otro producto
+972016-2180332,972016,2180332,DIFFERENT,alta,A bus de colección Deportivo Cali; B tenis infantiles Boss; otra categoría
+972016-2211822,972016,2211822,DIFFERENT,alta,A bus de colección Deportivo Cali; B buso retro América de Cali; otra categoría
+972016-2211825,972016,2211825,DIFFERENT,alta,A bus de colección Deportivo Cali; B buso rojo América de Cali; otra categoría
+972016-1805348,972016,1805348,DIFFERENT,alta,A bus de colección Deportivo Cali; B morral negro con escudo; otro producto
+972016-1695497,972016,1695497,DIFFERENT,alta,A bus de colección Deportivo Cali; B buzo con capucha con escudo bordado; otro producto
+304139-972016,304139,972016,DIFFERENT,alta,A bus plástico genérico con luces y sonido; B bus de colección Deportivo Cali en MDF; otro producto
+972016-2122347,972016,2122347,DIFFERENT,alta,A bus de colección Deportivo Cali; B escudo acrílico con luz neón LED; otro producto
+993617-2103271,993617,2103271,DIFFERENT,alta,A bus de colección Atlético Nacional; B buso rojo con capucha; otra categoría
+91916-993617,91916,993617,DIFFERENT,media,A listado de transporte nacional a $100 con logo de tienda; no es un bus a escala; B bus de colección
+993617-2076089,993617,2076089,DIFFERENT,alta,A bus de colección Nacional; B buso de entrenamiento verde Nacional; otra categoría
+482336-993617,482336,993617,DIFFERENT,media,A listado de servicio de transporte a $100 con ilustración de camión; B bus de colección en MDF
+993617-1629703,993617,1629703,DIFFERENT,alta,A bus de colección Nacional; B botas de cuero café; otra categoría
+304139-993617,304139,993617,DIFFERENT,alta,A bus plástico genérico con luces y sonido; B bus de colección Nacional en MDF; otro producto
+304898-993617,304898,993617,DIFFERENT,alta,A bus a control remoto City Car; B bus de colección Nacional en MDF; otro producto
+993617-2008306,993617,2008306,DIFFERENT,alta,A bus de colección Nacional; B camión dinosaurio transportador de carros; otro juguete
+993617-2170481,993617,2170481,DIFFERENT,alta,A bus de colección Nacional; B llavero de Messi; otro producto
+100726-993617,100726,993617,DIFFERENT,alta,A camper rosado de Barbie; B bus de colección Nacional en MDF; otro juguete
+410564-1481331,410564,1481331,DIFFERENT,alta,A kit GDLITE GD8017MK linterna con panel y 3 bombillos; B reflector solar 600 W con control; otro producto
+1227919-1481331,1227919,1481331,DIFFERENT,alta,A lámpara solar colgante azul redonda; B reflector solar 600 W con panel y control; otro producto
+1481331-1907680,1481331,1907680,DIFFERENT,alta,A reflector solar 600 W con panel; B lámpara solar colgante azul redonda; otro producto
+1481331-2074106,1481331,2074106,DIFFERENT,alta,A reflector solar 600 W con panel; B lámpara solar colgante azul redonda; otro producto
+410564-996705,410564,996705,DIFFERENT,alta,A kit GDLITE linterna con panel y bombillos; B reflector solar 400 W con control; otro producto
+996705-1227919,996705,1227919,DIFFERENT,alta,A reflector solar 400 W con panel; B lámpara solar colgante azul redonda; otro producto
+996705-1907680,996705,1907680,DIFFERENT,alta,A reflector solar 400 W con panel; B lámpara solar colgante azul redonda; otro producto
+996705-2074106,996705,2074106,DIFFERENT,alta,A reflector solar 400 W con panel; B lámpara solar colgante azul redonda; otro producto

@@ -1,0 +1,71 @@
+pair_id,pid_a,pid_b,label,confidence,reason
+1481331-2150440,1481331,2150440,DIFFERENT,alta,A reflector 600W con panel solar aparte; B lámpara de pared integrada con sensor; otro diseño
+996705-1582344,996705,1582344,DIFFERENT,alta,A reflector 400W con panel separado; B lámpara hexagonal integrada con brazo; otro modelo
+1007765-2090994,1007765,2090994,DIFFERENT,alta,A bus a escala en MDF del Deportivo Cali; B mocasín de mujer; otro tipo de objeto
+1007765-1689367,1007765,1689367,DIFFERENT,alta,A bus a escala en MDF; B bota infantil Kuromi con luces; otro tipo de objeto
+1007765-2103271,1007765,2103271,DIFFERENT,alta,A bus a escala en MDF; B buso con capota rojo; otro tipo de objeto
+1007765-2211822,1007765,2211822,DIFFERENT,alta,A bus a escala en MDF; B buso retro del América de Cali; otro tipo de objeto
+1007765-2211825,1007765,2211825,DIFFERENT,alta,A bus a escala en MDF; B buso rojo retro del América; otro tipo de objeto
+1007765-2211829,1007765,2211829,DIFFERENT,alta,A bus a escala en MDF; B buso retro negro y blanco; otro tipo de objeto
+1007765-1665185,1007765,1665185,DIFFERENT,alta,A bus a escala en MDF; B dijes de equipos de fútbol; otro tipo de objeto
+427736-1007765,427736,1007765,DIFFERENT,alta,A portavasos artesanal forma de chiva; B bus a escala en MDF del Cali; otro objeto
+427737-1007765,427737,1007765,DIFFERENT,alta,A portavasos artesanal forma de chiva cafetera; B bus a escala en MDF del Cali; otro objeto
+357879-1007765,357879,1007765,DIFFERENT,alta,A brillos labiales en tubo; B bus a escala en MDF; otro tipo de objeto
+1007765-1805348,1007765,1805348,DIFFERENT,alta,A bus a escala en MDF del Cali; B morral negro con escudo del Cali; otro objeto
+1018145-2115987,1018145,2115987,DIFFERENT,alta,A bus a escala en MDF de Atlético Nacional; B buso de mujer estampado Prada; otro objeto
+1018145-2076089,1018145,2076089,DIFFERENT,alta,A bus a escala en MDF de Nacional; B buso de entrenamiento verde de Nacional; otro objeto
+91916-1018145,91916,1018145,DIFFERENT,media,A solo logo del proveedor; título y precio 100 indican cargo de transporte; B bus a escala MDF
+304139-1018145,304139,1018145,DIFFERENT,alta,A bus de juguete plástico con luces y sonido; B bus a escala en MDF de Nacional; otro modelo
+28784-1018145,28784,1018145,DIFFERENT,alta,A camibuso blanco WeedGreen; B bus a escala en MDF; otro tipo de objeto
+28787-1018145,28787,1018145,DIFFERENT,alta,A camibuso blanco WeedGreen; B bus a escala en MDF; otro tipo de objeto
+1018145-2103271,1018145,2103271,DIFFERENT,alta,A bus a escala en MDF de Nacional; B buso rojo con capota; otro tipo de objeto
+304898-1018145,304898,1018145,DIFFERENT,alta,A bus plástico a control remoto City Car; B bus a escala en MDF de Nacional; otro modelo
+1018145-2008306,1018145,2008306,DIFFERENT,alta,A bus a escala en MDF; B camión dinosaurio transportador de carros; otro juguete
+1018145-2170481,1018145,2170481,DIFFERENT,alta,A bus a escala en MDF; B llavero de figura de Messi; otro tipo de objeto
+1018145-2207236,1018145,2207236,DIFFERENT,alta,A bus a escala en MDF de Nacional; B bus escolar amarillo a control remoto; otro modelo
+1018870-2236375,1018870,2236375,DIFFERENT,alta,A kit capilar marca Selvática de 4 piezas; B kit Poción con otros envases; otra marca
+1018870-2044478,1018870,2044478,DIFFERENT,alta,A kit de productos capilares Selvática; B kit de cepillo; atomizador y aplicador; otro tipo
+939961-1018870,939961,1018870,DIFFERENT,alta,A kit capilar marca Sadah lila; B kit capilar marca Selvática; otra marca y envases
+1018870-2019484,1018870,2019484,DIFFERENT,alta,A kit capilar Selvática; B kit capilar marca Milagros; otra marca y envases
+1018870-2114335,1018870,2114335,DIFFERENT,alta,A kit de productos capilares Selvática; B kit de cepillo y atomizador; accesorios no cosmético
+1018870-2199124,1018870,2199124,DIFFERENT,alta,A kit capilar Selvática; B kit Sayii Rizo 3 en 1; otra marca y envases
+1018870-2199125,1018870,2199125,DIFFERENT,alta,A kit capilar Selvática; B kit Sayii Rizo 3 en 1 con mascarilla rosa; otra marca
+1018870-1733658,1018870,1733658,UNSURE,media,B foto en blanco sin producto; título genérico de kit capilar; no se puede comparar
+1018870-2234326,1018870,2234326,DIFFERENT,alta,A kit capilar Selvática; B kit corporal infantil Arrurrú; otra marca y uso
+1018870-2159931,1018870,2159931,DIFFERENT,alta,A kit capilar Selvática; B caja de higiene femenina con toallas y jabones; otro producto
+1021044-2039474,1021044,2039474,DIFFERENT,alta,A bus a escala en MDF del Junior; B buso con capota infantil estampado tiburón; otro objeto
+1021044-2039352,1021044,2039352,DIFFERENT,alta,A bus a escala en MDF del Junior; B buso con capota infantil rojo; otro tipo de objeto
+1021044-2039460,1021044,2039460,DIFFERENT,alta,A bus a escala en MDF del Junior; B buso con capota infantil negro; otro tipo de objeto
+1021044-2039350,1021044,2039350,DIFFERENT,alta,A bus a escala en MDF del Junior; B buso con capota infantil verde; otro tipo de objeto
+1021044-1811959,1021044,1811959,DIFFERENT,alta,A bus a escala en MDF del Junior; B monster truck de juguete forma tiburón; otro juguete
+304139-1021044,304139,1021044,DIFFERENT,alta,A bus plástico con luces y sonido; B bus a escala en MDF del Junior; otro modelo
+304898-1021044,304898,1021044,DIFFERENT,alta,A bus plástico a control remoto City Car; B bus a escala en MDF del Junior; otro modelo
+1021044-2207236,1021044,2207236,DIFFERENT,alta,A bus a escala en MDF del Junior; B bus escolar amarillo a control remoto; otro modelo
+100726-1021044,100726,1021044,DIFFERENT,alta,A camper rosado de Barbie; B bus a escala en MDF del Junior; otro juguete
+1021044-2008306,1021044,2008306,DIFFERENT,alta,A bus a escala en MDF; B camión dinosaurio transportador de carros; otro juguete
+1052717-1507782,1052717,1507782,UNSURE,media,A solo foto de prueba de tela 90% blackout sin medida ni ojales; B cortinas con ojales; no se puede comparar
+1052717-2129679,1052717,2129679,UNSURE,media,A solo foto de prueba de tela 90% blackout sin medida; B cortina negra 300x220 100%; no se puede comparar
+1057842-1894953,1057842,1894953,DIFFERENT,alta,A ropón liso rojo piel durazno con cojines; B cobija ovejera estampada de lunas; otro producto
+1057842-2244314,1057842,2244314,DIFFERENT,alta,A ropón liso piel durazno; B cobija con relieve trenzado; otra textura y producto
+214880-1057842,214880,1057842,DIFFERENT,alta,A sábana o manta rosada lisa; B ropón ovejero rojo con cojines; otro producto
+1057842-2135548,1057842,2135548,DIFFERENT,media,A ropón liso piel durazno; B edredón con relieve trenzado en rombos; otra tela y diseño
+1057842-1749224,1057842,1749224,DIFFERENT,alta,A ropón ovejero rojo con cojines; B toallones y juegos de sábanas; otro producto
+478409-1057842,478409,1057842,UNSURE,media,A foto de catálogo genérica de edredón con ovejero blanco; B ovejero rojo y cojines con volante; no confirmable
+1057842-2023134,1057842,2023134,UNSURE,media,B fotos de catálogo genéricas con ovejero blanco y cama queen; A ovejero rojo; talla de A truncada
+1025965-1057842,1025965,1057842,DIFFERENT,alta,A pijama infantil de unicornio; B ropón ovejero de cama; otro tipo de producto
+1057842-1826898,1057842,1826898,DIFFERENT,alta,A ropón ovejero de cama; B tapete estampado floral; otro tipo de producto
+1057842-1827133,1057842,1827133,DIFFERENT,alta,A ropón ovejero de cama; B tapete estampado floral; otro tipo de producto
+1057842-2261660,1057842,2261660,DIFFERENT,alta,A ropón ovejero de cama; B buso tejido de mujer; otro tipo de producto
+658655-1062672,658655,1062672,DIFFERENT,alta,A tenis dama perforado; B combo de bota y morral mostaza; combo y otro calzado
+1062672-2185373,1062672,2185373,DIFFERENT,alta,A combo de bota y morral; B sandalia plateada con hebilla; otro producto
+1062672-1637989,1062672,1637989,DIFFERENT,alta,A combo de bota y morral; B tenis blanco estilo Air Force; otro producto
+222756-1062672,222756,1062672,DIFFERENT,alta,A bota alta licrada negra; B combo de botín y morral mostaza; otro producto
+114082-1062672,114082,1062672,DIFFERENT,alta,A toallitas húmedas para limpiar zapatos; B combo de botín y morral; otro producto
+329799-1062672,329799,1062672,DIFFERENT,alta,A pulidor eléctrico de pies; B combo de botín y morral; otro producto
+1062672-2144283,1062672,2144283,DIFFERENT,alta,A combo de botín y morral; B tenis dorado de cuero para dama; otro producto
+1062672-1834643,1062672,1834643,DIFFERENT,alta,A combo de botín y morral; B zapato de cuero estilo CAT; otro producto
+1062672-1999415,1062672,1999415,DIFFERENT,alta,A combo de botín y morral de dama; B bota azul de caballero estilo CAT; otro producto
+1062672-2219743,1062672,2219743,DIFFERENT,alta,A combo de botín y morral; B parches desodorantes para calzado; otro producto
+1062672-2219764,1062672,2219764,DIFFERENT,alta,A combo de botín y morral; B parches desodorantes para calzado; otro producto
+1062672-1694640,1062672,1694640,DIFFERENT,alta,A combo de botín y morral; B sandalia plana con pedrería; otro producto
+1062672-2204621,1062672,2204621,DIFFERENT,alta,A combo de botín y morral; B tina plegable para pies; otro producto

@@ -1,0 +1,71 @@
+pair_id,pid_a,pid_b,label,confidence,reason
+577028-1530120,577028,1530120,DIFFERENT,alta,A protector de compuerta para llevar bicis en camioneta; B soporte de piso para una bici
+577028-2209742,577028,2209742,DIFFERENT,alta,A protector de compuerta para bicis en camioneta; B funda de gel para sillín
+593960-1947611,593960,1947611,DIFFERENT,alta,A lámpara colgante de 3 aros LED dorados; B lámpara figura de búho
+593960-1734731,593960,1734731,DIFFERENT,alta,A lámpara colgante de 3 aros LED; B lámpara de mesa portátil tipo farol
+593960-800445,593960,800445,DIFFERENT,alta,A colgante de 3 aros LED; B colgante vintage de campana negra con bombilla Edison
+593960-2034068,593960,2034068,DIFFERENT,alta,A colgante de 3 aros LED; B colgante vintage de campana negra en cocina
+593960-2073277,593960,2073277,DIFFERENT,alta,A 3 aros concéntricos dorados; B aros entrelazados en forma de flor/estrella
+593960-2269176,593960,2269176,DIFFERENT,alta,A colgante de 3 aros; B plafón de 4 cuadrados con ventilador y control 48W
+593960-2073253,593960,2073253,DIFFERENT,alta,A 3 aros LED dorados lisos; B aros negros con cristales en cascada de otro diseño
+593960-2265680,593960,2265680,DIFFERENT,alta,A colgante de 3 aros; B colgante de 3 cilindros negros tipo spot
+593960-1661794,593960,1661794,DIFFERENT,alta,A colgante de 3 aros LED; B lámpara de mesa de un solo aro con base
+594600-1844425,594600,1844425,UNSURE,media,foto A es una captura de panel de ventas sin producto; título solo dice Puma; B Puma Suede gris
+594600-1807343,594600,1807343,UNSURE,media,foto A es captura de panel de ventas sin producto; B Puma dama slip-on rosado; no se ve el modelo A
+594600-1754792,594600,1754792,UNSURE,media,foto A es captura de panel de ventas sin producto; B Puma blanco con franja negra; modelo A desconocido
+594600-1790431,594600,1790431,UNSURE,media,foto A es captura de panel de ventas sin producto; B Puma Suede negro; modelo A desconocido
+594600-2105655,594600,2105655,DIFFERENT,media,foto A inútil (panel de ventas); título A Puma frente a B tenis Amiri con logo Amiri
+594600-1540504,594600,1540504,DIFFERENT,media,foto A inútil (panel de ventas); título A Puma frente a B tenis estilo Veja con la V
+594600-1676129,594600,1676129,DIFFERENT,media,foto A inútil (panel de ventas); título A Puma frente a B tenis Sparta de plataforma tejida
+594600-2152588,594600,2152588,DIFFERENT,media,foto A inútil (panel de ventas); título A Puma frente a B tenis Kendal negro de dos franjas
+594600-2189053,594600,2189053,DIFFERENT,media,foto A inútil (panel de ventas); título A Puma frente a B Nike charol estilo Jordan
+594600-664407,594600,664407,DIFFERENT,baja,foto A inútil (panel de ventas); título A Puma frente a B tenis de cuero de plataforma sin marca Puma
+594600-1731349,594600,1731349,DIFFERENT,media,foto A inútil (panel de ventas); título A Puma frente a B tenis Vélez blanco con logo Vélez
+594600-1841580,594600,1841580,DIFFERENT,media,foto A inútil (panel de ventas); título A Puma frente a B tenis Seoul negro de cuero
+594600-2247129,594600,2247129,UNSURE,media,foto A es captura de panel de ventas sin producto; B Puma runner negro; modelo A desconocido
+594600-2252878,594600,2252878,UNSURE,media,foto A es captura de panel de ventas sin producto; B Puma blanco azul y rosa; modelo A desconocido
+594600-2211851,594600,2211851,UNSURE,media,foto A es captura de panel de ventas sin producto; B Puma Ferrari blanco; modelo A desconocido
+277846-594600,277846,594600,UNSURE,media,foto B es captura de panel de ventas sin producto; A Puma plataforma blanco; modelo B desconocido
+594600-1687252,594600,1687252,UNSURE,media,foto A es captura de panel de ventas sin producto; B Puma negro con suela caramelo; modelo A desconocido
+594600-1617398,594600,1617398,DIFFERENT,alta,título A tenis Puma frente a B pack de cepillos limpia ducha; foto B1 es de una app iTag
+594600-706726,594600,706726,UNSURE,media,foto A es panel de ventas y foto B es captura de un error de garantía; título B sin sentido
+417782-594600,417782,594600,DIFFERENT,alta,A disfraz de Elsa con accesorios; B título tenis Puma (foto B es un panel de ventas)
+594600-1653954,594600,1653954,UNSURE,media,foto A es panel de ventas y foto B captura de Falabella Seller Center; título B genérico
+594600-1874695,594600,1874695,DIFFERENT,alta,título A tenis Puma frente a B oxímetro de dedo; foto B1 es captura de la app de Dropi
+705084-907319,705084,907319,DIFFERENT,alta,A combo bolso bandolero + kit i8 Ultra; B solo el kit i8 Ultra Big 2.0 sin bolso
+455681-705084,455681,705084,DIFFERENT,alta,A solo kit i8 Ultra Big 2.0 reloj + audífonos; B combo bolso bandolero + kit
+705084-1771199,705084,1771199,DIFFERENT,alta,A combo bolso + kit i8 Ultra; B solo kits i8 Ultra Big 2.0 sin bolso
+705084-2093373,705084,2093373,DIFFERENT,media,mismo bolso FASHION pero B trae reloj T800 sin audífonos; A kit i8 Ultra con audífonos
+705084-1973065,705084,1973065,DIFFERENT,media,mismo tipo de bolso pero B trae reloj T800 y audífonos gamer M2; A kit i8 Ultra Big 2.0
+705084-1737298,705084,1737298,DIFFERENT,alta,A combo bolso antirrobo + reloj i8; B cartera de mano de dama sola
+705084-2149590,705084,2149590,UNSURE,media,foto B es un logo; título B solo bolso bandolero frente a combo A bolso + reloj
+705084-2249692,705084,2249692,DIFFERENT,alta,A combo bolso bandolero de pecho + reloj i8; B cartera de dama con correa tejida
+705084-1942478,705084,1942478,DIFFERENT,alta,A combo bolso bandolero de pecho + reloj i8; B cartera de mano de dama
+705084-1667683,705084,1667683,DIFFERENT,alta,A combo bolso + kit i8 Ultra; B solo kit reloj Big 2.0 + audífonos sin bolso
+252905-724783,252905,724783,UNSURE,media,foto A es una persona en una oficina sin producto; título A genérico protector de puerta
+659220-724783,659220,724783,DIFFERENT,alta,A burlete bajo puerta de casa; B fundas protectoras para puerta de carro
+724783-1693853,724783,1693853,DIFFERENT,alta,A fundas protectoras para puerta de carro; B burletes bajo puerta de casa
+724783-1926551,724783,1926551,DIFFERENT,alta,A fundas protectoras para puerta de carro; B burlete bajo puerta de casa
+724783-919550,724783,919550,DIFFERENT,alta,A fundas protectoras para puerta de carro; B burlete bajo puerta negro
+724783-1718902,724783,1718902,DIFFERENT,alta,A fundas protectoras para puerta de carro; B cubre parabrisas y espejos
+724783-1917998,724783,1917998,DIFFERENT,alta,A fundas protectoras para puerta de carro; B cubre parabrisas y espejos
+724783-1719611,724783,1719611,DIFFERENT,alta,A fundas protectoras para puerta de carro; B cubre parabrisas y espejos
+724783-1073229,724783,1073229,DIFFERENT,alta,A fundas protectoras para puerta de carro; B parasoles de malla para ventanas x4
+724783-1476988,724783,1476988,DIFFERENT,alta,A fundas protectoras para puerta de carro; B parasoles de malla para ventanas x4
+750254-2241121,750254,2241121,DIFFERENT,alta,A promo de 5 paletas W7 a elegir; B paletas Coco Urban de otra marca
+750254-1933755,750254,1933755,UNSURE,media,foto B es un sello PRIVATE & CONFIDENTIAL; título B una paleta de 45 tonos sin marca
+750254-889759,750254,889759,DIFFERENT,alta,A promo de 5 paletas W7; B estuche de maquillaje tipo billetera Engol
+750254-2225655,750254,2225655,DIFFERENT,alta,A promo de 5 paletas W7; B paleta pequeña Billion Beauty con rubor
+750254-923945,750254,923945,DIFFERENT,alta,A promo de 5 paletas de sombras W7; B paleta de rubor e iluminador
+750254-2092025,750254,2092025,DIFFERENT,alta,A promo de 5 paletas W7; B una paleta profesional de 48 tonos
+750254-2150957,750254,2150957,DIFFERENT,alta,A promo de 5 paletas de sombras W7; B maleta de maquillaje con espejo LED
+750254-2159006,750254,2159006,DIFFERENT,alta,A promo de 5 paletas W7; B combo emprendedor de 40 productos de maquillaje variados
+750254-2157318,750254,2157318,DIFFERENT,alta,A promo de 5 paletas W7; B combo emprendedor de 40 productos de maquillaje variados
+750254-2091975,750254,2091975,DIFFERENT,alta,A promo de 5 paletas de sombras W7; B paleta de iluminador de 8 tonos Mirely
+805501-2256924,805501,2256924,DIFFERENT,alta,A gomitas de té matcha Mattia; B trío de perfumes de hombre
+805501-1995170,805501,1995170,DIFFERENT,alta,A gomitas de té matcha Mattia en frasco; B té matcha en polvo en bolsa de 100 g de otra marca
+805501-2275690,805501,2275690,DIFFERENT,alta,A gomitas de té matcha Mattia; B combo de 3 gorras LA
+805501-2162695,805501,2162695,DIFFERENT,alta,A gomitas de té matcha Mattia; B combo de accesorios para moto
+805501-2114048,805501,2114048,DIFFERENT,alta,A gomitas de té matcha Mattia; B combo de 3 perfumes
+805501-1962735,805501,1962735,DIFFERENT,alta,A gomitas de té matcha Mattia; B cápsulas Yerba Magic de yerba mate de otra marca
+110277-805501,110277,805501,DIFFERENT,alta,A combo plancha + rizador + peine alisador de pelo; B gomitas de té matcha Mattia

@@ -1,0 +1,71 @@
+pair_id,pid_a,pid_b,label,confidence,reason
+1898059-1928694,1898059,1928694,DIFFERENT,media,ambas fotos son logo; títulos distintos: tenis McQueen frente a suplemento omega complex
+1898059-1995353,1898059,1995353,DIFFERENT,media,A foto logo con título tenis McQueen; B serums de ginseng día y noche
+1248103-1898059,1248103,1898059,DIFFERENT,media,A medias de dedos separadores; B foto logo con título tenis McQueen
+1739812-1898059,1739812,1898059,DIFFERENT,media,A tenis Puma blanco rojo y azul; B foto logo y título tenis McQueen Stars; otra marca y modelo
+1216200-1898059,1216200,1898059,DIFFERENT,media,A medias térmicas color piel; B foto logo con título tenis McQueen
+1334775-1898059,1334775,1898059,DIFFERENT,media,A medias térmicas color piel; B foto logo con título tenis McQueen
+1647871-1898059,1647871,1898059,UNSURE,media,ambas fotos son logo de proveedor; título A solo MILTON (hogar) sin producto identificable
+1898059-2190546,1898059,2190546,UNSURE,media,ambas fotos son marcador (logo y producto exclusivo); tenis McQueen frente a calzado TH sin foto del modelo
+1898059-2167944,1898059,2167944,UNSURE,alta,ambas fotos son marcador; B título genérico calzado importado exclusivo
+1898059-2280275,1898059,2280275,DIFFERENT,media,fotos logo y privado; títulos distintos: tenis McQueen frente a aceite de jengibre y té
+1923221-2259186,1923221,2259186,DIFFERENT,alta,ambos set T5 de 4 pulsos pero otra referencia (H4032G caja cuadrada frente a H4494G caja octogonal)
+1923221-1948472,1923221,1948472,DIFFERENT,alta,A reloj análogo T5 con 4 pulsos; B cronómetro deportivo de mano XL-009A
+723474-1923221,723474,1923221,DIFFERENT,alta,A relojes SMAEL digitales-análogos redondos; B set T5 H4032G caja cuadrada con 4 pulsos
+1772115-1923221,1772115,1923221,DIFFERENT,alta,A reloj SMAEL verde redondo; B set T5 H4032G caja cuadrada con 4 pulsos
+1923221-2230796,1923221,2230796,DIFFERENT,alta,A set T5 H4032G con 4 pulsos; B reloj digital negro redondo
+1923221-1941464,1923221,1941464,DIFFERENT,alta,A set T5 H4032G con 4 pulsos; B reloj Naviforce NF8070 tonneau azul y rojo
+1923221-2097884,1923221,2097884,DIFFERENT,alta,A set T5 H4032G con 4 pulsos; B reloj Curren 8442 suelto; otra marca y modelo
+1923221-2098194,1923221,2098194,DIFFERENT,alta,A set T5 H4032G con 4 pulsos; B reloj Curren 8442 con tarjeta de garantía
+1903819-1923221,1903819,1923221,DIFFERENT,alta,A smartwatch T500 doble pulso; B reloj análogo T5 H4032G con 4 pulsos
+349276-828605,349276,828605,DIFFERENT,alta,A Kairos cronógrafo dama esfera nácar; B Q&Q análogo esfera negra; otra marca y modelo
+349276-2227647,349276,2227647,DIFFERENT,alta,A Kairos AS157 cronógrafo esfera nácar; B reloj Geneva dorado esfera negra con pulsera; combo
+236061-349276,236061,349276,DIFFERENT,alta,A Curren 8426 buzo azul con bisel; B Kairos AS157 cronógrafo dama esfera nácar
+349276-1986394,349276,1986394,DIFFERENT,alta,A Kairos AS157 cronógrafo dama; B Poedagar POE-15 caja octogonal estilo Nautilus
+349276-897799,349276,897799,DIFFERENT,alta,A Kairos AS157 cronógrafo; B GFox dama esfera pequeña con brillantes y pulso delgado
+349276-2085804,349276,2085804,DIFFERENT,alta,A Kairos AS157 cronógrafo dama; B Curren 8473 dorado con bisel negro
+349276-1851846,349276,1851846,DIFFERENT,alta,A Kairos AS157 cronógrafo; B reloj trébol verde con pulsera de piedras
+349276-1277868,349276,1277868,DIFFERENT,alta,A Kairos AS157 cronógrafo dama; B Curren 8455 esfera azul con brújula
+349276-1752611,349276,1752611,DIFFERENT,alta,A reloj Kairos completo; B solo correa metálica negra tejida; accesorio
+349276-2223987,349276,2223987,DIFFERENT,alta,A Kairos AS157 cronógrafo; B reloj automático esqueleto Winner con taquímetro
+349276-1021000,349276,1021000,DIFFERENT,alta,A Kairos AS157 cronógrafo análogo; B Casio digital dorado retro
+349276-2147878,349276,2147878,DIFFERENT,alta,A reloj Kairos AS157; B pulsera de dama de 3 vueltas sin reloj; otro tipo de artículo
+349276-1881318,349276,1881318,DIFFERENT,alta,A Kairos AS157 cronógrafo esfera nácar; B Mini Focus MIN-17 oro rosa sin subesferas
+349276-1710166,349276,1710166,DIFFERENT,alta,A Kairos AS157 cronógrafo dama; B G-Force H3678G negro y oro rosa de hombre
+99769-349276,99769,349276,DIFFERENT,alta,A Curren 9051 dama esfera simple con brillantes; B Kairos AS157 cronógrafo esfera nácar
+349276-1690059,349276,1690059,DIFFERENT,alta,A Kairos AS157 cronógrafo dama; B G-Force H4231G plateado con taquímetro
+349276-2143068,349276,2143068,DIFFERENT,alta,A Kairos AS157 pulso acero; B Q&Q dama con pulso de cuero café
+349276-1710167,349276,1710167,DIFFERENT,alta,A Kairos AS157 cronógrafo dama; B G-Force H3678G azul y oro rosa de hombre
+426611-932782,426611,932782,DIFFERENT,alta,A Reward RD81070L análogo cronógrafo; B reloj binario LED de metal
+426611-1941610,426611,1941610,DIFFERENT,alta,A Reward RD81070L con números romanos; B Naviforce NF8076 cronógrafo; otra marca y modelo
+426611-1941617,426611,1941617,DIFFERENT,alta,A Reward RD81070L con números romanos; B Naviforce NF8076 dorado; otra marca y modelo
+426611-1941616,426611,1941616,DIFFERENT,alta,A Reward RD81070L con números romanos; B Naviforce NF8076 dorado; otra marca y modelo
+426611-1896939,426611,1896939,DIFFERENT,alta,A Reward RD81070L cronógrafo; B Curren 9106 dama esfera verde sin subesferas
+426611-2163996,426611,2163996,DIFFERENT,alta,A Reward RD81070L cronógrafo; B Curren C9095L dama sin subesferas; otra marca y modelo
+426611-1935766,426611,1935766,DIFFERENT,alta,A Reward RD81070L dama cronógrafo; B Winner automático esqueleto de hombre
+426611-2185722,426611,2185722,DIFFERENT,alta,A Reward RD81070L dama cronógrafo; B Winner automático esqueleto de hombre
+426611-2233584,426611,2233584,DIFFERENT,alta,A Reward RD81070L dama cronógrafo; B Winner automático esqueleto con taquímetro
+426611-1873720,426611,1873720,DIFFERENT,alta,A Reward RD81070L dama cronógrafo; B Winner automático esqueleto de hombre
+452569-2155162,452569,2155162,DIFFERENT,alta,A dispensador de papel PF150; B kit de perfumes árabes con atomizador
+452569-2155167,452569,2155167,DIFFERENT,alta,A dispensador de papel PF150; B combo de perfumes Armani y Chanel con atomizador
+452569-2157546,452569,2157546,DIFFERENT,alta,A dispensador de papel PF150; B sello de silicona para uñas
+452569-2182728,452569,2182728,DIFFERENT,alta,A dispensador de papel PF150; B molino manual para carne
+452569-1687141,452569,1687141,DIFFERENT,alta,A dispensador de papel PF150; B secador de ropa portátil con calefacción
+452569-2150969,452569,2150969,DIFFERENT,alta,A dispensador de papel PF150; B dispensador de jabón líquido de pared; otro artículo
+526259-1007701,526259,1007701,DIFFERENT,alta,A kit K5 reloj Matrix con linterna y multiherramienta en estuche; B combo de 4 perfumes y reloj
+526259-1719565,526259,1719565,DIFFERENT,alta,A kit K5 reloj Matrix con linterna y multiherramienta; B lámpara G con parlante y cargador inalámbrico
+526259-1904720,526259,1904720,DIFFERENT,alta,A kit K5 reloj Matrix con linterna y multiherramienta; B combo K5 smartwatch audífonos y consola
+526259-1638986,526259,1638986,DIFFERENT,alta,A kit reloj Matrix con linterna y multiherramienta; B solo linterna LED con multiherramienta; componente
+526259-1920020,526259,1920020,DIFFERENT,alta,A kit K5 reloj Matrix con linterna y multiherramienta; B linterna recargable en estuche verde
+526259-1328897,526259,1328897,DIFFERENT,alta,A kit K5 reloj Matrix con linterna y multiherramienta; B reloj Mitfing/Mifen suelto; otro modelo
+526259-1985209,526259,1985209,DIFFERENT,alta,A kit K5 reloj Matrix con linterna y multiherramienta; B kit de herramientas para reparar relojes
+526259-579014,526259,579014,DIFFERENT,alta,A kit K5 reloj Matrix con linterna y multiherramienta; B estuche relojero para 12 relojes
+349221-526259,349221,526259,DIFFERENT,alta,A Kairos AS174 cronógrafo dama; B kit K5 reloj Matrix con linterna y multiherramienta
+526259-1968115,526259,1968115,DIFFERENT,alta,A kit K5 reloj Matrix con linterna y multiherramienta; B llavero multiherramienta 5 en 1 suelto
+538171-1762813,538171,1762813,DIFFERENT,alta,A smartwatch G-Force GS-70 con 2 pulsos y estuche; B smartwatch ultra genérico con audífonos; combo
+438107-538171,438107,538171,DIFFERENT,alta,A smartwatch T800 Ultra genérico; B smartwatch G-Force GS-70 con 2 pulsos; otra marca y modelo
+538171-1305878,538171,1305878,DIFFERENT,alta,A smartwatch G-Force GS-70; B combo Ultra18 8+1 con audífonos y 7 correas
+538171-1607128,538171,1607128,DIFFERENT,alta,A smartwatch G-Force GS-70; B smartwatch T10 Ultra 2 DS con 2 correas; otra marca y modelo
+538171-722790,538171,722790,DIFFERENT,alta,A smartwatch G-Force GS-70; B reloj automático G-Force AT9813 buzo esfera verde
+538171-722791,538171,722791,DIFFERENT,alta,A smartwatch G-Force GS-70; B reloj automático G-Force AT9813 buzo bisel negro
+538171-722792,538171,722792,DIFFERENT,alta,A smartwatch G-Force GS-70; B reloj automático G-Force AT9813 buzo bisel naranja

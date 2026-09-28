@@ -1,0 +1,71 @@
+pair_id,pid_a,pid_b,label,confidence,reason
+1896649-1911647,1896649,1911647,DIFFERENT,alta,A mocasín blanco de enfermería suela mecedora; B slip-on con suela dentada y parche XXX
+722279-1896649,722279,1896649,DIFFERENT,alta,A zapato con hebilla y perforaciones suela marrón; B mocasín blanco enfermería suela mecedora
+1360145-1896649,1360145,1896649,DIFFERENT,alta,A mocasín de conducción con cordón y suela de tacos; B mocasín enfermería con suela mecedora
+1360357-1896649,1360357,1896649,DIFFERENT,alta,A mocasín liso de conducción; B mocasín enfermería con tira perforada y suela mecedora
+1655431-1896649,1655431,1896649,DIFFERENT,alta,A náutico negro con cordón y ojales; B mocasín blanco de enfermería suela mecedora
+930281-1896649,930281,1896649,DIFFERENT,alta,A tenis de cordones estilo Fila; B mocasín blanco de enfermería
+1864392-1896649,1864392,1896649,DIFFERENT,alta,A tenis deportivo gris de malla; B mocasín blanco de enfermería
+1896649-1977770,1896649,1977770,DIFFERENT,alta,A mocasín blanco de enfermería; B tenis negro estilo 530 de cordones
+1381316-1896649,1381316,1896649,DIFFERENT,alta,A tenis slip-on negro de malla; B mocasín blanco de enfermería de cuero
+1896649-2148827,1896649,2148827,DIFFERENT,alta,A mocasín blanco de enfermería; B tenis blanco de cordones con detalle dorado
+1903775-2011965,1903775,2011965,DIFFERENT,alta,A beisbolera tipo varsity gris y crema con parches; B chaqueta acolchada tipo puffer con capucha
+1904326-2011965,1904326,2011965,DIFFERENT,media,A foto PRIVADO pero título beisbolera; B puffer acolchada con capucha; otro tipo de prenda
+83408-1904326,83408,1904326,DIFFERENT,media,A chaqueta biker de dama con cierre cruzado; B foto PRIVADO con título beisbolera
+83408-1903775,83408,1903775,DIFFERENT,alta,A chaqueta biker de dama en cuerotex; B beisbolera varsity con parches y botones
+866144-1904326,866144,1904326,DIFFERENT,media,A blazer corto de tweed; B foto PRIVADO con título beisbolera; otro tipo de prenda
+866144-1903775,866144,1903775,DIFFERENT,alta,A blazer corto de tweed crema; B beisbolera varsity con parches
+1904326-2229333,1904326,2229333,DIFFERENT,media,A foto PRIVADO con título beisbolera; B chaqueta biker de cuero marrón con cuello alto
+1903775-2089401,1903775,2089401,DIFFERENT,alta,ambas beisboleras pero A gris y crema Grand Wear 48; B azul con parches Superior; otra referencia
+1904326-2089401,1904326,2089401,UNSURE,media,A solo foto PRIVADO; ambos títulos beisbolera; no se puede ver el diseño de A
+1654726-1904326,1654726,1904326,DIFFERENT,media,A chaqueta biker de cuero negra cuello alto; B foto PRIVADO con título beisbolera
+1903775-2034791,1903775,2034791,DIFFERENT,alta,A beisbolera gris y crema Grand Wear sin capucha; B beisbolera con capucha New York gris y negra
+270524-1903775,270524,1903775,DIFFERENT,alta,A ropa para perro con estampado de aguacates; B beisbolera varsity de adulto
+1903775-2034789,1903775,2034789,DIFFERENT,alta,A beisbolera gris y crema Grand Wear 48; B beisbolera ECKO verde botella y marfil; otra referencia
+1904326-2034789,1904326,2034789,UNSURE,media,A solo foto PRIVADO; ambos títulos beisbolera; no se ve si A es el diseño ECKO de B
+1903775-2216587,1903775,2216587,DIFFERENT,alta,A beisbolera varsity de adulto; B chaqueta acolchada infantil con cuello ovejero
+1904326-2216587,1904326,2216587,DIFFERENT,media,A foto PRIVADO con título beisbolera; B chaqueta acolchada infantil con cuello ovejero
+1903775-1961804,1903775,1961804,DIFFERENT,media,A beisbolera varsity; B solo tabla de tallas de chaqueta acolchada ovejera en nylon impermeable
+1904326-1961804,1904326,1961804,DIFFERENT,media,sin fotos útiles (PRIVADO y tabla de tallas); títulos beisbolera frente a acolchada ovejera nylon
+1903775-2139048,1903775,2139048,DIFFERENT,media,A beisbolera varsity; B icono de candado con título chaqueta acolchada ovejera; otra prenda
+1904326-2139048,1904326,2139048,DIFFERENT,media,sin fotos útiles (PRIVADO y candado); títulos beisbolera frente a chaqueta acolchada ovejera
+1904326-2133435,1904326,2133435,DIFFERENT,media,A foto PRIVADO con título beisbolera; B chaqueta aviadora de cuero con cuello de ovejero
+1123603-1904326,1123603,1904326,DIFFERENT,media,A chaqueta acolchada con capucha en varios colores; B foto PRIVADO con título beisbolera
+1723163-1918790,1723163,1918790,DIFFERENT,alta,A lote de varios relojes estilo Rolex y perfumes a 935000; B combo de un reloj Casio y un perfume
+611745-1918790,611745,1918790,DIFFERENT,alta,A combo reloj estilo Rolex más gafas aviador más Invictus; B combo reloj Casio Edifice más perfume árabe
+1837103-1918790,1837103,1918790,DIFFERENT,alta,A combo Daytona más Invictus más gafas en caja de madera; B combo Casio Edifice más perfume árabe
+659840-1918790,659840,1918790,DIFFERENT,alta,A kit de tres perfumes más reloj deportivo digital; B combo reloj Casio Edifice más un perfume
+2057103-2141712,2057103,2141712,DIFFERENT,alta,A colágeno en sobres Colagenvit con resveratrol; B tarro Extractos Mágicos con citrato x3
+2121621-2141712,2121621,2141712,DIFFERENT,alta,A tarro negro Collegen 1000 g; B tarro blanco Extractos Mágicos con citrato; otra marca
+1717654-2141712,1717654,2141712,DIFFERENT,alta,A colágeno puro Natural Health 300 g tarro negro; B Extractos Mágicos con citrato; otra marca
+1685291-2141712,1685291,2141712,DIFFERENT,alta,A Glucosartrim líquido en botella x2; B colágeno en polvo Extractos Mágicos en tarro
+832088-2141712,832088,2141712,DIFFERENT,alta,A colágeno líquido con cloruro de magnesio botella rosa 400 ml; B polvo Extractos Mágicos en tarro
+663291-2141712,663291,2141712,DIFFERENT,alta,A café molido Must con colágeno en caja x2; B colágeno con citrato Extractos Mágicos en tarro
+1685288-2141712,1685288,2141712,DIFFERENT,alta,A cloruro de magnesio en cápsulas Improfarme x2; B colágeno en polvo Extractos Mágicos
+1685312-2141712,1685312,2141712,DIFFERENT,alta,A Glucosartrim líquido 1000 ml; B colágeno en polvo Extractos Mágicos en tarro
+851403-2200286,851403,2200286,DIFFERENT,alta,A bolso acolchado con pompón más billetera y correa; B bolso crema con bolsillo marrón y cadena
+851403-1632232,851403,1632232,DIFFERENT,alta,A bolso de mano acolchado con pompón; B bolso porta celular con monedero redondo
+851403-1862990,851403,1862990,DIFFERENT,alta,A bolso de mano acolchado con pompón; B bandolera Glamour con solapa y relieve cuadriculado
+851403-1870218,851403,1870218,DIFFERENT,alta,A bolso acolchado con billetera; B set de tres bolsos crema tipo bucket con borla
+851403-2236055,851403,2236055,DIFFERENT,alta,A bolso de mano acolchado en cuerina; B bolso de hombro en nylon
+851403-1799549,851403,1799549,DIFFERENT,alta,A bolso acolchado con solapa y lágrima metálica; B bolso negro trapecio con pompones de colores
+1638798-1937591,1638798,1937591,DIFFERENT,alta,A reflector tipo proyector 1000W con panel; B lámpara de pared con matriz de LED y sensor de movimiento
+1638798-2191289,1638798,2191289,DIFFERENT,media,mismo tipo de reflector solar con panel y control; A 1000W genérico frente a B Jortan 500W
+410564-1684333,410564,1684333,DIFFERENT,alta,A kit GDLite con linterna y tres bombillos; B reflector solar 1000W con panel y control
+1227919-1684333,1227919,1684333,DIFFERENT,alta,A lámpara solar colgante redonda azul con gancho; B reflector solar 1000W con panel separado
+1684333-1907680,1684333,1907680,DIFFERENT,alta,A reflector solar 1000W con panel separado; B lámpara solar colgante redonda azul
+1684333-2074106,1684333,2074106,DIFFERENT,alta,A reflector solar 1000W con panel separado; B lámpara solar colgante redonda azul
+1638798-2137655,1638798,2137655,DIFFERENT,media,ambos reflector Solar Light con panel y control; A 1000W frente a B LY67100 rotulado 300W aprox
+1684333-2137655,1684333,2137655,DIFFERENT,media,ambos reflector Solar Light con panel y control; A 1000W frente a B LY67100 rotulado 300W aprox
+1638798-1951542,1638798,1951542,DIFFERENT,media,ambos 1000W con panel; B Jortan de marco gris y LED de lente grande; A carcasa negra con matriz SMD
+1638798-1966231,1638798,1966231,DIFFERENT,media,ambos 1000W con panel; B Jortan de marco gris y LED de lente grande; A carcasa negra con matriz SMD
+1685520-1889325,1685520,1889325,DIFFERENT,alta,A combo quemador y drenador Bye Bye Grasa; B grasa de cerdo Grassana para cocinar
+591820-1685520,591820,1685520,DIFFERENT,alta,A kit de cuidado facial Kore con agua de rosas; B combo quemador y drenador Bye Bye Grasa
+1685520-1889343,1685520,1889343,DIFFERENT,alta,A combo quemador y drenador Bye Bye Grasa; B grasa de res Grassana 1000 ml para cocinar
+1685520-1889339,1685520,1889339,DIFFERENT,alta,A combo quemador y drenador Bye Bye Grasa; B grasa de res Grassana 500 ml para cocinar
+1685520-2093028,1685520,2093028,DIFFERENT,alta,A combo Bye Bye Grasa tarro más gotero; B frasco de cápsulas Bye Belly de Almafit; otra marca
+672653-1685520,672653,1685520,DIFFERENT,alta,A aceite quemador de jengibre en gotero; B combo Bye Bye Grasa tarro más drenador
+1685520-2194192,1685520,2194192,DIFFERENT,alta,A combo Bye Bye Grasa; B combo creatina Creatine Boost más gotas Chupa Panza; otra marca
+1685520-2220576,1685520,2220576,DIFFERENT,alta,A suplemento quemador Bye Bye Grasa; B limpiador de cañerías Drenox 250 g
+1685520-2150955,1685520,2150955,DIFFERENT,alta,A combo quemador Bye Bye Grasa; B aceite capilar Oro Líquido Andross
+1685520-2023752,1685520,2023752,DIFFERENT,alta,A combo quemador Bye Bye Grasa; B suplemento Dbetsol para glucosa x2 frascos

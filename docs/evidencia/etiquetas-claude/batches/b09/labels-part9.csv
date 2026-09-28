@@ -1,0 +1,71 @@
+pair_id,pid_a,pid_b,label,confidence,reason
+866884-2037391,866884,2037391,DIFFERENT,alta,A parque blando con piscina de pelotas; B combo preescolar de vaso y morral
+866884-929581,866884,929581,DIFFERENT,alta,A parque blando con piscina de pelotas; B combo de parlantes JBL
+866884-932260,866884,932260,DIFFERENT,alta,A parque blando con piscina de pelotas; B combo de cámaras deportivas y parlante JBL
+716471-876425,716471,876425,DIFFERENT,alta,A bolso rosa acolchado con cadena; B morral Nerea de lona beige y jean
+728640-876425,728640,876425,DIFFERENT,alta,A bolso negro acolchado con apliques; B morral Nerea de lona beige y jean
+728642-876425,728642,876425,DIFFERENT,alta,A canguro de brillantes negro; B morral Nerea de lona beige y jean
+858165-876425,858165,876425,DIFFERENT,alta,A bolso porta celular beige con cadena; B morral Nerea de lona beige y jean
+876425-1065616,876425,1065616,DIFFERENT,alta,A morral Nerea de lona; B bolso sobre rosa con cadena dorada
+876425-1816358,876425,1816358,DIFFERENT,alta,A morral Nerea pequeño; B maletín de viaje portatrajes rosa
+876425-1873233,876425,1873233,DIFFERENT,alta,A morral Nerea de lona con solapa; B bolso pechera de nailon en varios colores
+876425-1873241,876425,1873241,DIFFERENT,alta,A morral Nerea de lona con solapa; B bolso de nailon con cordón en varios colores
+876425-2175699,876425,2175699,DIFFERENT,alta,A morral Nerea de lona; B bolso rígido tipo maleta naranja con margaritas
+876425-2212754,876425,2212754,DIFFERENT,alta,A morral Nerea de lona; B bolso bandolera de nailon en seis colores
+876425-2226481,876425,2226481,DIFFERENT,alta,A morral Nerea pequeño de dama; B morral negro de hombre para portátil
+876425-2226482,876425,2226482,DIFFERENT,alta,A morral Nerea de lona; B bolso pechera negro de hombre
+876425-2250677,876425,2250677,DIFFERENT,alta,A morral Nerea de lona; B bolso porta celular de nailon en nueve colores
+876425-1482139,876425,1482139,DIFFERENT,alta,A morral Nerea de lona; B bolso tote estampado con asas café
+876425-1994799,876425,1994799,DIFFERENT,alta,A morral Nerea de lona; B bolso de peluche Stitch
+876425-2152105,876425,2152105,DIFFERENT,alta,A morral Nerea pequeño; B maletín deportivo negro K-prichos
+613133-876425,613133,876425,DIFFERENT,alta,A bolso bandolera negro de cuero con cadena; B morral Nerea de lona
+438952-876425,438952,876425,DIFFERENT,alta,A morral lila de cuero con hebillas; B morral Nerea de lona beige y jean
+876425-1336409,876425,1336409,DIFFERENT,alta,A morral Nerea de lona; B bolso bandolera de pana beige
+876425-1453818,876425,1453818,DIFFERENT,alta,A morral Nerea pequeño de lona; B morral escolar fucsia acolchado
+876425-2105628,876425,2105628,DIFFERENT,alta,A morral Nerea de lona; B pañalera tipo morral gris con asas
+876425-1691810,876425,1691810,DIFFERENT,alta,A morral Nerea de lona; B canguro negro de pana con correa de rombos
+913853-2076276,913853,2076276,DIFFERENT,alta,A pulidor de uñas SML M7; B pulidora angular de herramienta con baterías
+913853-2162436,913853,2162436,DIFFERENT,alta,A pulidor de uñas SML M7; B pulidora angular Tektool con maletín
+913853-2282161,913853,2282161,DIFFERENT,alta,A pulidor de uñas SML M7; B mini pulidora angular con discos de corte
+913853-2225600,913853,2225600,DIFFERENT,alta,A pulidor de uñas SML M7; B dermapen Dr.pen Ultima M7 de microagujas
+913853-2056498,913853,2056498,DIFFERENT,alta,Ambos lima de uñas portátil 35000 rpm pero A SML M7 y B SG702 con otra carcasa y pantalla
+913853-1953931,913853,1953931,DIFFERENT,alta,Ambos pulidor de uñas portátil pero A SML M7 y B SG-702 con otra carcasa
+913853-1912986,913853,1912986,DIFFERENT,alta,Ambos pulidor de uñas portátil pero A SML M7 y B SG707 degradado con otra carcasa
+865988-913853,865988,913853,DIFFERENT,alta,A kit de uñas con drill SG702 y lámparas; B solo pulidor SML M7; combo vs componente
+913853-2056491,913853,2056491,DIFFERENT,alta,Misma marca SML pero A modelo M7 35000 rpm y B modelo M216 45000 rpm con pantalla
+899951-915510,899951,915510,DIFFERENT,alta,A hamaca de camping con toldillo; B combo osito cariñosito y carpa infantil
+656707-915510,656707,915510,DIFFERENT,alta,A carpa de playa o camping para adultos; B combo osito cariñosito y carpa casita infantil
+915510-2238884,915510,2238884,DIFFERENT,alta,A combo osito y carpa casita infantil; B carpa iglú de camping sola
+915510-2230771,915510,2230771,DIFFERENT,alta,A combo osito y carpa casita infantil; B carpa iglú de camping 200x150 sola
+915510-2011909,915510,2011909,DIFFERENT,alta,A combo osito cariñosito y carpa; B solo osito cariñosito; combo vs componente
+536228-915510,536228,915510,DIFFERENT,media,Ambos carpa infantil y peluche pero A carpa pirámide con estrellas y B casita Cry Babies con osito
+915510-1777080,915510,1777080,DIFFERENT,alta,A combo osito y carpa casita Cry Babies; B carpa infantil iglú azul espacial sola
+915510-990324,915510,990324,DIFFERENT,alta,A combo osito de 36 cm y carpa; B peluche cariñosito gigante de 110 cm solo
+915510-2281533,915510,2281533,DIFFERENT,alta,B es solo la carpa casita Cry Babies que A trae con un osito; combo vs componente
+771242-915510,771242,915510,DIFFERENT,alta,A peluche gruñón gigante de 155 cm solo; B combo osito de 36 cm y carpa
+915510-1917561,915510,1917561,DIFFERENT,alta,A combo osito y carpa infantil; B peluche gruñón de 75 cm solo
+661839-918320,661839,918320,DIFFERENT,alta,A kit Ultra con 7 manillas en caja naranja; B reloj GS Ultra 8 con una correa en caja blanca
+917842-918320,917842,918320,DIFFERENT,alta,Otra referencia: A smartwatch C90 Ultra 2 y B GS Ultra 8 con otra caja
+918320-1621554,918320,1621554,DIFFERENT,alta,Otra referencia: A GS Ultra 8 y B T500 Ultra con otra caja
+918320-1737188,918320,1737188,DIFFERENT,alta,A GS Ultra 8 con una correa; B kit S10 Ultra 2 con 7 manillas
+736494-918320,736494,918320,DIFFERENT,alta,A kit L99 Ultra 9 con dos correas y protector; B GS Ultra 8 en caja blanca
+916387-918320,916387,918320,DIFFERENT,alta,A kit L99 Ultra 9 con dos correas y protector; B GS Ultra 8 en caja blanca
+377405-918320,377405,918320,DIFFERENT,media,Otra referencia: A T800 Ultra y B GS Ultra 8; foto A sin caja para comparar
+918320-1065126,918320,1065126,DIFFERENT,alta,Otra referencia: A GS Ultra 8 y B Z69 Ultra RDFit con otra caja y dos correas
+282726-918320,282726,918320,DIFFERENT,baja,Título A Ultra X2 frente a B GS Ultra 8; foto A es render promocional que no deja comparar
+511074-918320,511074,918320,DIFFERENT,alta,Otra referencia: A HW8 Ultra Wearfit y B GS Ultra 8 con otra caja
+918320-1735883,918320,1735883,DIFFERENT,baja,Título B Ultra 8 Pro frente a GS Ultra 8; foto B render sin caja; clones parecidos
+918320-1718336,918320,1718336,UNSURE,media,Foto B es render oficial genérico de Apple Watch Ultra; título Serie 8 Ultra 2 no permite comparar
+918320-1901164,918320,1901164,DIFFERENT,alta,A GS Ultra 8 estilo Ultra; B smart bracelet Y68 barato de otra forma
+918320-1815506,918320,1815506,DIFFERENT,alta,A GS Ultra 8 con una correa; B kit JL99 Ultra 2 con muchas manillas
+918320-1874702,918320,1874702,DIFFERENT,alta,Otra referencia: A GS Ultra 8 y B T900 Ultra 2 Laxasfit
+912079-918320,912079,918320,DIFFERENT,media,Otra referencia: A Y800 Ultra y B GS Ultra 8; foto A sin caja para comparar
+511067-918320,511067,918320,DIFFERENT,alta,Otra referencia: A S8 Ultra Max con caja horizontal y B GS Ultra 8 en caja blanca
+436733-918320,436733,918320,DIFFERENT,alta,A kit Ultra con 7 manillas en caja naranja; B GS Ultra 8 con una correa
+918320-1305878,918320,1305878,DIFFERENT,alta,A GS Ultra 8 solo; B kit USE-Ultra18 8+1 con audífonos y ocho manillas
+918320-1592021,918320,1592021,DIFFERENT,alta,Otra referencia: A GS Ultra 8 y B T500 Ultra en caja Watch 8
+918320-1900108,918320,1900108,DIFFERENT,alta,Otra referencia: A GS Ultra 8 y B W10+ Ultra con Wearfit OS
+918320-1866132,918320,1866132,DIFFERENT,alta,Otra referencia: A GS Ultra 8 y B W10+ Ultra con Wearfit OS
+864109-921798,864109,921798,DIFFERENT,alta,A dildo realista de 6 pulgadas; B dong inflable RAM de 12 pulgadas con bomba
+301934-921798,301934,921798,DIFFERENT,alta,A vibrador Chuck Vibration de 9.4 pulgadas; B dong inflable RAM de 12 pulgadas
+921798-1880684,921798,1880684,DIFFERENT,alta,A dong inflable RAM de 12 pulgadas; B dildo realista Samy de 20.5 cm

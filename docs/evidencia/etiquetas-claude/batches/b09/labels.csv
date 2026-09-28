@@ -1,0 +1,1113 @@
+pair_id,pid_a,pid_b,label,confidence,reason
+1898059-1928694,1898059,1928694,DIFFERENT,media,ambas fotos son logo; títulos distintos: tenis McQueen frente a suplemento omega complex
+1898059-1995353,1898059,1995353,DIFFERENT,media,A foto logo con título tenis McQueen; B serums de ginseng día y noche
+1248103-1898059,1248103,1898059,DIFFERENT,media,A medias de dedos separadores; B foto logo con título tenis McQueen
+1739812-1898059,1739812,1898059,DIFFERENT,media,A tenis Puma blanco rojo y azul; B foto logo y título tenis McQueen Stars; otra marca y modelo
+1216200-1898059,1216200,1898059,DIFFERENT,media,A medias térmicas color piel; B foto logo con título tenis McQueen
+1334775-1898059,1334775,1898059,DIFFERENT,media,A medias térmicas color piel; B foto logo con título tenis McQueen
+1647871-1898059,1647871,1898059,UNSURE,media,ambas fotos son logo de proveedor; título A solo MILTON (hogar) sin producto identificable
+1898059-2190546,1898059,2190546,UNSURE,media,ambas fotos son marcador (logo y producto exclusivo); tenis McQueen frente a calzado TH sin foto del modelo
+1898059-2167944,1898059,2167944,UNSURE,alta,ambas fotos son marcador; B título genérico calzado importado exclusivo
+1898059-2280275,1898059,2280275,DIFFERENT,media,fotos logo y privado; títulos distintos: tenis McQueen frente a aceite de jengibre y té
+1923221-2259186,1923221,2259186,DIFFERENT,alta,ambos set T5 de 4 pulsos pero otra referencia (H4032G caja cuadrada frente a H4494G caja octogonal)
+1923221-1948472,1923221,1948472,DIFFERENT,alta,A reloj análogo T5 con 4 pulsos; B cronómetro deportivo de mano XL-009A
+723474-1923221,723474,1923221,DIFFERENT,alta,A relojes SMAEL digitales-análogos redondos; B set T5 H4032G caja cuadrada con 4 pulsos
+1772115-1923221,1772115,1923221,DIFFERENT,alta,A reloj SMAEL verde redondo; B set T5 H4032G caja cuadrada con 4 pulsos
+1923221-2230796,1923221,2230796,DIFFERENT,alta,A set T5 H4032G con 4 pulsos; B reloj digital negro redondo
+1923221-1941464,1923221,1941464,DIFFERENT,alta,A set T5 H4032G con 4 pulsos; B reloj Naviforce NF8070 tonneau azul y rojo
+1923221-2097884,1923221,2097884,DIFFERENT,alta,A set T5 H4032G con 4 pulsos; B reloj Curren 8442 suelto; otra marca y modelo
+1923221-2098194,1923221,2098194,DIFFERENT,alta,A set T5 H4032G con 4 pulsos; B reloj Curren 8442 con tarjeta de garantía
+1903819-1923221,1903819,1923221,DIFFERENT,alta,A smartwatch T500 doble pulso; B reloj análogo T5 H4032G con 4 pulsos
+349276-828605,349276,828605,DIFFERENT,alta,A Kairos cronógrafo dama esfera nácar; B Q&Q análogo esfera negra; otra marca y modelo
+349276-2227647,349276,2227647,DIFFERENT,alta,A Kairos AS157 cronógrafo esfera nácar; B reloj Geneva dorado esfera negra con pulsera; combo
+236061-349276,236061,349276,DIFFERENT,alta,A Curren 8426 buzo azul con bisel; B Kairos AS157 cronógrafo dama esfera nácar
+349276-1986394,349276,1986394,DIFFERENT,alta,A Kairos AS157 cronógrafo dama; B Poedagar POE-15 caja octogonal estilo Nautilus
+349276-897799,349276,897799,DIFFERENT,alta,A Kairos AS157 cronógrafo; B GFox dama esfera pequeña con brillantes y pulso delgado
+349276-2085804,349276,2085804,DIFFERENT,alta,A Kairos AS157 cronógrafo dama; B Curren 8473 dorado con bisel negro
+349276-1851846,349276,1851846,DIFFERENT,alta,A Kairos AS157 cronógrafo; B reloj trébol verde con pulsera de piedras
+349276-1277868,349276,1277868,DIFFERENT,alta,A Kairos AS157 cronógrafo dama; B Curren 8455 esfera azul con brújula
+349276-1752611,349276,1752611,DIFFERENT,alta,A reloj Kairos completo; B solo correa metálica negra tejida; accesorio
+349276-2223987,349276,2223987,DIFFERENT,alta,A Kairos AS157 cronógrafo; B reloj automático esqueleto Winner con taquímetro
+349276-1021000,349276,1021000,DIFFERENT,alta,A Kairos AS157 cronógrafo análogo; B Casio digital dorado retro
+349276-2147878,349276,2147878,DIFFERENT,alta,A reloj Kairos AS157; B pulsera de dama de 3 vueltas sin reloj; otro tipo de artículo
+349276-1881318,349276,1881318,DIFFERENT,alta,A Kairos AS157 cronógrafo esfera nácar; B Mini Focus MIN-17 oro rosa sin subesferas
+349276-1710166,349276,1710166,DIFFERENT,alta,A Kairos AS157 cronógrafo dama; B G-Force H3678G negro y oro rosa de hombre
+99769-349276,99769,349276,DIFFERENT,alta,A Curren 9051 dama esfera simple con brillantes; B Kairos AS157 cronógrafo esfera nácar
+349276-1690059,349276,1690059,DIFFERENT,alta,A Kairos AS157 cronógrafo dama; B G-Force H4231G plateado con taquímetro
+349276-2143068,349276,2143068,DIFFERENT,alta,A Kairos AS157 pulso acero; B Q&Q dama con pulso de cuero café
+349276-1710167,349276,1710167,DIFFERENT,alta,A Kairos AS157 cronógrafo dama; B G-Force H3678G azul y oro rosa de hombre
+426611-932782,426611,932782,DIFFERENT,alta,A Reward RD81070L análogo cronógrafo; B reloj binario LED de metal
+426611-1941610,426611,1941610,DIFFERENT,alta,A Reward RD81070L con números romanos; B Naviforce NF8076 cronógrafo; otra marca y modelo
+426611-1941617,426611,1941617,DIFFERENT,alta,A Reward RD81070L con números romanos; B Naviforce NF8076 dorado; otra marca y modelo
+426611-1941616,426611,1941616,DIFFERENT,alta,A Reward RD81070L con números romanos; B Naviforce NF8076 dorado; otra marca y modelo
+426611-1896939,426611,1896939,DIFFERENT,alta,A Reward RD81070L cronógrafo; B Curren 9106 dama esfera verde sin subesferas
+426611-2163996,426611,2163996,DIFFERENT,alta,A Reward RD81070L cronógrafo; B Curren C9095L dama sin subesferas; otra marca y modelo
+426611-1935766,426611,1935766,DIFFERENT,alta,A Reward RD81070L dama cronógrafo; B Winner automático esqueleto de hombre
+426611-2185722,426611,2185722,DIFFERENT,alta,A Reward RD81070L dama cronógrafo; B Winner automático esqueleto de hombre
+426611-2233584,426611,2233584,DIFFERENT,alta,A Reward RD81070L dama cronógrafo; B Winner automático esqueleto con taquímetro
+426611-1873720,426611,1873720,DIFFERENT,alta,A Reward RD81070L dama cronógrafo; B Winner automático esqueleto de hombre
+452569-2155162,452569,2155162,DIFFERENT,alta,A dispensador de papel PF150; B kit de perfumes árabes con atomizador
+452569-2155167,452569,2155167,DIFFERENT,alta,A dispensador de papel PF150; B combo de perfumes Armani y Chanel con atomizador
+452569-2157546,452569,2157546,DIFFERENT,alta,A dispensador de papel PF150; B sello de silicona para uñas
+452569-2182728,452569,2182728,DIFFERENT,alta,A dispensador de papel PF150; B molino manual para carne
+452569-1687141,452569,1687141,DIFFERENT,alta,A dispensador de papel PF150; B secador de ropa portátil con calefacción
+452569-2150969,452569,2150969,DIFFERENT,alta,A dispensador de papel PF150; B dispensador de jabón líquido de pared; otro artículo
+526259-1007701,526259,1007701,DIFFERENT,alta,A kit K5 reloj Matrix con linterna y multiherramienta en estuche; B combo de 4 perfumes y reloj
+526259-1719565,526259,1719565,DIFFERENT,alta,A kit K5 reloj Matrix con linterna y multiherramienta; B lámpara G con parlante y cargador inalámbrico
+526259-1904720,526259,1904720,DIFFERENT,alta,A kit K5 reloj Matrix con linterna y multiherramienta; B combo K5 smartwatch audífonos y consola
+526259-1638986,526259,1638986,DIFFERENT,alta,A kit reloj Matrix con linterna y multiherramienta; B solo linterna LED con multiherramienta; componente
+526259-1920020,526259,1920020,DIFFERENT,alta,A kit K5 reloj Matrix con linterna y multiherramienta; B linterna recargable en estuche verde
+526259-1328897,526259,1328897,DIFFERENT,alta,A kit K5 reloj Matrix con linterna y multiherramienta; B reloj Mitfing/Mifen suelto; otro modelo
+526259-1985209,526259,1985209,DIFFERENT,alta,A kit K5 reloj Matrix con linterna y multiherramienta; B kit de herramientas para reparar relojes
+526259-579014,526259,579014,DIFFERENT,alta,A kit K5 reloj Matrix con linterna y multiherramienta; B estuche relojero para 12 relojes
+349221-526259,349221,526259,DIFFERENT,alta,A Kairos AS174 cronógrafo dama; B kit K5 reloj Matrix con linterna y multiherramienta
+526259-1968115,526259,1968115,DIFFERENT,alta,A kit K5 reloj Matrix con linterna y multiherramienta; B llavero multiherramienta 5 en 1 suelto
+538171-1762813,538171,1762813,DIFFERENT,alta,A smartwatch G-Force GS-70 con 2 pulsos y estuche; B smartwatch ultra genérico con audífonos; combo
+438107-538171,438107,538171,DIFFERENT,alta,A smartwatch T800 Ultra genérico; B smartwatch G-Force GS-70 con 2 pulsos; otra marca y modelo
+538171-1305878,538171,1305878,DIFFERENT,alta,A smartwatch G-Force GS-70; B combo Ultra18 8+1 con audífonos y 7 correas
+538171-1607128,538171,1607128,DIFFERENT,alta,A smartwatch G-Force GS-70; B smartwatch T10 Ultra 2 DS con 2 correas; otra marca y modelo
+538171-722790,538171,722790,DIFFERENT,alta,A smartwatch G-Force GS-70; B reloj automático G-Force AT9813 buzo esfera verde
+538171-722791,538171,722791,DIFFERENT,alta,A smartwatch G-Force GS-70; B reloj automático G-Force AT9813 buzo bisel negro
+538171-722792,538171,722792,DIFFERENT,alta,A smartwatch G-Force GS-70; B reloj automático G-Force AT9813 buzo bisel naranja
+538171-722794,538171,722794,DIFFERENT,alta,A smartwatch cuadrado GS-70; B reloj automático analógico de acero; otro tipo de reloj
+538171-1568533,538171,1568533,DIFFERENT,alta,A smartwatch cuadrado GS-70; B reloj analógico con esfera de rin; otro producto
+182519-639522,182519,639522,DIFFERENT,media,ambas fotos PRIVADO; títulos de otro tipo de objeto: gel facial aloe vs chaqueta
+182517-639522,182517,639522,DIFFERENT,media,ambas fotos PRIVADO; títulos de otro tipo de objeto: gel facial de rosas vs chaqueta
+639522-750186,639522,750186,DIFFERENT,media,ambas fotos PRIVADO; títulos distintos: chaqueta italiana vs camiseta oversize
+639522-1878424,639522,1878424,DIFFERENT,media,ambas fotos PRIVADO; títulos distintos: chaqueta vs x3 panti faja moldeadora
+639522-2000524,639522,2000524,DIFFERENT,media,ambas fotos PRIVADO; títulos distintos: chaqueta vs x2 pantalón curve
+639522-1993186,639522,1993186,UNSURE,media,A foto PRIVADO sin modelo visible; B chaqueta North Face; no se puede comparar
+639522-1646196,639522,1646196,UNSURE,media,A foto PRIVADO sin modelo visible; B hoodie Rhude con cremallera; no se puede comparar
+219754-639522,219754,639522,UNSURE,media,A chaqueta de peluche en colores; B foto PRIVADO sin modelo visible; no se puede comparar
+367076-639522,367076,639522,UNSURE,media,A chaqueta corta con ojales; B foto PRIVADO sin modelo visible; no se puede comparar
+639522-1832988,639522,1832988,UNSURE,media,A foto PRIVADO sin modelo visible; B chaqueta corta rosa de cuero sintético; no se puede comparar
+903797-2123742,903797,2123742,DIFFERENT,alta,A caja de madera con reloj y 1 perfume; B combo 3 perfumes y reloj de mujer y atomizadores
+903797-1382244,903797,1382244,DIFFERENT,alta,A caja de madera con reloj azul y perfume; B reloj tipo Rolex dorado en estuche y perfume Victory
+903797-1473757,903797,1473757,DIFFERENT,alta,A caja regalo con reloj de correa; B reloj tipo Rolex de acero y perfume a elegir; otro combo
+903797-1745000,903797,1745000,DIFFERENT,alta,A combo reloj de pulsera y perfume; B reloj de pared adhesivo; otro producto
+903797-2216344,903797,2216344,DIFFERENT,alta,A caja de madera con reloj de correa; B reloj tipo Daytona y perfume 212 en caja de cartón
+903797-1828718,903797,1828718,DIFFERENT,alta,A 1 reloj y 1 perfume; B 3 perfumes y reloj tipo Rolex dorado; otro combo
+182637-1394174,182637,1394174,DIFFERENT,alta,A foto de soporte plegable para portátil; B camilla de masaje plegable con faz; otro producto
+870537-1394174,870537,1394174,DIFFERENT,alta,A estirador lumbar arqueado; B camilla de masaje profesional plegable
+904411-1394174,904411,1394174,DIFFERENT,alta,A mini pistola masajeadora con cabezales; B camilla de masaje plegable
+651728-1394174,651728,1394174,DIFFERENT,alta,A pistola de masaje con 4 cabezales; B camilla de masaje plegable
+1394174-1926905,1394174,1926905,DIFFERENT,alta,A camilla de masaje plegable; B mesa plegable para portátil de cama
+1394174-2220216,1394174,2220216,DIFFERENT,alta,A camilla de masaje de madera; B camilla de mecánico con ruedas 2 en 1; otro uso
+904528-1394174,904528,1394174,DIFFERENT,alta,A pistola masajeadora con cabezales; B camilla de masaje plegable
+1394174-1726508,1394174,1726508,DIFFERENT,alta,A camilla de masaje plegable; B pistola masajeadora plateada
+1394174-2222968,1394174,2222968,DIFFERENT,alta,A camilla de masaje de madera; B camilla de mecánico roja con ruedas 2 en 1; otro uso
+1394174-2037996,1394174,2037996,DIFFERENT,alta,A camilla de masaje de madera; B camilla de mecánico roja con ruedas 2 en 1; otro uso
+1674764-1762359,1674764,1762359,DIFFERENT,alta,A semi gabán de cuello alto con charreteras y bolsillos; B blazer de solapa en punta de roma
+1674764-1926995,1674764,1926995,DIFFERENT,alta,A semi gabán de cuello alto tipo chaqueta; B gabán largo de paño con solapa; otro corte
+1674764-1950807,1674764,1950807,DIFFERENT,alta,A semi gabán de cuello alto con botones; B chaqueta acolchada tipo puffer verde
+1674764-1817866,1674764,1817866,DIFFERENT,alta,A semi gabán de cuello alto; B conjunto de blazer y pantalón
+331564-1674764,331564,1674764,DIFFERENT,alta,A chaqueta piloto con cuello de ovejero; B semi gabán de cuello alto con botones
+1674764-1937901,1674764,1937901,DIFFERENT,media,A semi gabán; B foto de meme sin producto y título semitransparente de bisutería a 10 mil
+1674764-2240127,1674764,2240127,DIFFERENT,alta,A semi gabán de hombre; B sábana para cama semidoble
+1674764-1966936,1674764,1966936,DIFFERENT,alta,A semi gabán de hombre; B icono de oreja y título corrector de bisutería; otro producto
+424109-1674764,424109,1674764,DIFFERENT,alta,A vestido semi largo en tela acanalada; B semi gabán de hombre
+1674764-2223880,1674764,2223880,DIFFERENT,alta,A semi gabán de hombre; B falda short de jean
+1714635-2125926,1714635,2125926,DIFFERENT,alta,A chaqueta beisbolera roja y crema con número 48; B chaqueta corta amarilla de Colombia
+1714635-2175292,1714635,2175292,DIFFERENT,alta,A chaqueta beisbolera roja y crema; B rompevientos amarillo de la Selección Colombia con capucha
+219754-1714635,219754,1714635,DIFFERENT,alta,A chaqueta de peluche con cremallera; B chaqueta beisbolera roja y crema con número 48
+367076-1714635,367076,1714635,DIFFERENT,alta,A chaqueta corta de mujer con ojales; B chaqueta beisbolera roja y crema
+1714635-1832988,1714635,1832988,DIFFERENT,alta,A chaqueta beisbolera roja y crema; B chaqueta corta rosa de mujer en cuero sintético
+1714635-2089401,1714635,2089401,DIFFERENT,media,ambas beisboleras; A roja de cuero con 48 y Brand Weart; B azul con parches Superior; otro diseño
+1714635-2133435,1714635,2133435,DIFFERENT,alta,A chaqueta beisbolera roja y crema; B chaqueta aviadora marrón con cuello de ovejero
+1714635-2098344,1714635,2098344,DIFFERENT,alta,A beisbolera roja de cuero con parches; B bomber beige lisa con cremallera
+1714635-2124301,1714635,2124301,DIFFERENT,alta,A chaqueta beisbolera con botones; B hoodie liso con capucha y bolsillo canguro
+1714635-1890666,1714635,1890666,DIFFERENT,alta,A chaqueta beisbolera roja y crema; B buzo cuello alto con cremallera estampado Honda
+19748-1836801,19748,1836801,DIFFERENT,alta,A pasamontañas de tela; B casco de motocross; otro producto
+1836801-2161494,1836801,2161494,DIFFERENT,alta,A casco de motocross sin gafas; B gafas MX; accesorio frente a producto
+1836801-2161485,1836801,2161485,DIFFERENT,alta,A casco de motocross sin gafas; B gafas MX; accesorio frente a producto
+1836801-2161487,1836801,2161487,DIFFERENT,alta,A casco de motocross sin gafas; B gafas MX; accesorio frente a producto
+1836801-1933717,1836801,1933717,DIFFERENT,alta,A casco de motocross; B gafas clásicas de aviador para moto
+1836801-2073644,1836801,2073644,DIFFERENT,alta,A casco de motocross; B biker deportivo negro de licra
+1836801-2176337,1836801,2176337,DIFFERENT,alta,A casco de motocross; B biker deportivo lila de licra
+405387-1851089,405387,1851089,DIFFERENT,alta,A set funda de duvet queen en otra escena; B cubrelecho unifaz acolchado azul; otro producto
+124299-1851089,124299,1851089,DIFFERENT,alta,A plumón blanco queen; B cubrelecho unifaz acolchado azul
+120605-1851089,120605,1851089,DIFFERENT,alta,A juego de sábanas 1.20 estampado de círculos; B cubrelecho unifaz acolchado azul
+1851089-2222975,1851089,2222975,DIFFERENT,alta,A cubrelecho unifaz acolchado azul liso; B cobija estampada de jirafas
+1851089-2097449,1851089,2097449,DIFFERENT,alta,A cubrelecho unifaz; B tenis NB9060; otro producto
+1851089-2212764,1851089,2212764,DIFFERENT,alta,A cubrelecho unifaz; B jean unisex ref 26126; otro producto
+924627-1851089,924627,1851089,DIFFERENT,alta,A buzo cuello redondo unisex; B cubrelecho unifaz acolchado
+1851089-2214843,1851089,2214843,DIFFERENT,alta,A cubrelecho de cama acolchado; B protector cubre sofá acolchado; otro uso
+737693-1865679,737693,1865679,DIFFERENT,alta,A base giratoria 360 blanca; B reposabrazos de escritorio con prensa
+1858919-1865679,1858919,1865679,DIFFERENT,alta,A trapero giratorio con balde y 2 mopas; B reposabrazos de escritorio con prensa
+1865679-1936854,1865679,1936854,DIFFERENT,alta,A reposabrazos de escritorio con prensa; B vibrador rotativo de sex shop
+1865679-2140580,1865679,2140580,DIFFERENT,alta,A reposabrazos de escritorio con prensa; B vibrador rotativo de sex shop
+1865679-2253871,1865679,2253871,DIFFERENT,alta,A reposabrazos de escritorio con prensa; B cojín de apoyo lumbar
+1865679-2159188,1865679,2159188,DIFFERENT,alta,A reposabrazos de escritorio con prensa; B tobillera deportiva de compresión
+1552975-1865679,1552975,1865679,DIFFERENT,alta,A combo apoyamuñecas de gel y pad mouse; B reposabrazos giratorio con prensa de escritorio
+1896649-1911647,1896649,1911647,DIFFERENT,alta,A mocasín blanco de enfermería suela mecedora; B slip-on con suela dentada y parche XXX
+722279-1896649,722279,1896649,DIFFERENT,alta,A zapato con hebilla y perforaciones suela marrón; B mocasín blanco enfermería suela mecedora
+1360145-1896649,1360145,1896649,DIFFERENT,alta,A mocasín de conducción con cordón y suela de tacos; B mocasín enfermería con suela mecedora
+1360357-1896649,1360357,1896649,DIFFERENT,alta,A mocasín liso de conducción; B mocasín enfermería con tira perforada y suela mecedora
+1655431-1896649,1655431,1896649,DIFFERENT,alta,A náutico negro con cordón y ojales; B mocasín blanco de enfermería suela mecedora
+930281-1896649,930281,1896649,DIFFERENT,alta,A tenis de cordones estilo Fila; B mocasín blanco de enfermería
+1864392-1896649,1864392,1896649,DIFFERENT,alta,A tenis deportivo gris de malla; B mocasín blanco de enfermería
+1896649-1977770,1896649,1977770,DIFFERENT,alta,A mocasín blanco de enfermería; B tenis negro estilo 530 de cordones
+1381316-1896649,1381316,1896649,DIFFERENT,alta,A tenis slip-on negro de malla; B mocasín blanco de enfermería de cuero
+1896649-2148827,1896649,2148827,DIFFERENT,alta,A mocasín blanco de enfermería; B tenis blanco de cordones con detalle dorado
+1903775-2011965,1903775,2011965,DIFFERENT,alta,A beisbolera tipo varsity gris y crema con parches; B chaqueta acolchada tipo puffer con capucha
+1904326-2011965,1904326,2011965,DIFFERENT,media,A foto PRIVADO pero título beisbolera; B puffer acolchada con capucha; otro tipo de prenda
+83408-1904326,83408,1904326,DIFFERENT,media,A chaqueta biker de dama con cierre cruzado; B foto PRIVADO con título beisbolera
+83408-1903775,83408,1903775,DIFFERENT,alta,A chaqueta biker de dama en cuerotex; B beisbolera varsity con parches y botones
+866144-1904326,866144,1904326,DIFFERENT,media,A blazer corto de tweed; B foto PRIVADO con título beisbolera; otro tipo de prenda
+866144-1903775,866144,1903775,DIFFERENT,alta,A blazer corto de tweed crema; B beisbolera varsity con parches
+1904326-2229333,1904326,2229333,DIFFERENT,media,A foto PRIVADO con título beisbolera; B chaqueta biker de cuero marrón con cuello alto
+1903775-2089401,1903775,2089401,DIFFERENT,alta,ambas beisboleras pero A gris y crema Grand Wear 48; B azul con parches Superior; otra referencia
+1904326-2089401,1904326,2089401,UNSURE,media,A solo foto PRIVADO; ambos títulos beisbolera; no se puede ver el diseño de A
+1654726-1904326,1654726,1904326,DIFFERENT,media,A chaqueta biker de cuero negra cuello alto; B foto PRIVADO con título beisbolera
+1903775-2034791,1903775,2034791,DIFFERENT,alta,A beisbolera gris y crema Grand Wear sin capucha; B beisbolera con capucha New York gris y negra
+270524-1903775,270524,1903775,DIFFERENT,alta,A ropa para perro con estampado de aguacates; B beisbolera varsity de adulto
+1903775-2034789,1903775,2034789,DIFFERENT,alta,A beisbolera gris y crema Grand Wear 48; B beisbolera ECKO verde botella y marfil; otra referencia
+1904326-2034789,1904326,2034789,UNSURE,media,A solo foto PRIVADO; ambos títulos beisbolera; no se ve si A es el diseño ECKO de B
+1903775-2216587,1903775,2216587,DIFFERENT,alta,A beisbolera varsity de adulto; B chaqueta acolchada infantil con cuello ovejero
+1904326-2216587,1904326,2216587,DIFFERENT,media,A foto PRIVADO con título beisbolera; B chaqueta acolchada infantil con cuello ovejero
+1903775-1961804,1903775,1961804,DIFFERENT,media,A beisbolera varsity; B solo tabla de tallas de chaqueta acolchada ovejera en nylon impermeable
+1904326-1961804,1904326,1961804,DIFFERENT,media,sin fotos útiles (PRIVADO y tabla de tallas); títulos beisbolera frente a acolchada ovejera nylon
+1903775-2139048,1903775,2139048,DIFFERENT,media,A beisbolera varsity; B icono de candado con título chaqueta acolchada ovejera; otra prenda
+1904326-2139048,1904326,2139048,DIFFERENT,media,sin fotos útiles (PRIVADO y candado); títulos beisbolera frente a chaqueta acolchada ovejera
+1904326-2133435,1904326,2133435,DIFFERENT,media,A foto PRIVADO con título beisbolera; B chaqueta aviadora de cuero con cuello de ovejero
+1123603-1904326,1123603,1904326,DIFFERENT,media,A chaqueta acolchada con capucha en varios colores; B foto PRIVADO con título beisbolera
+1723163-1918790,1723163,1918790,DIFFERENT,alta,A lote de varios relojes estilo Rolex y perfumes a 935000; B combo de un reloj Casio y un perfume
+611745-1918790,611745,1918790,DIFFERENT,alta,A combo reloj estilo Rolex más gafas aviador más Invictus; B combo reloj Casio Edifice más perfume árabe
+1837103-1918790,1837103,1918790,DIFFERENT,alta,A combo Daytona más Invictus más gafas en caja de madera; B combo Casio Edifice más perfume árabe
+659840-1918790,659840,1918790,DIFFERENT,alta,A kit de tres perfumes más reloj deportivo digital; B combo reloj Casio Edifice más un perfume
+2057103-2141712,2057103,2141712,DIFFERENT,alta,A colágeno en sobres Colagenvit con resveratrol; B tarro Extractos Mágicos con citrato x3
+2121621-2141712,2121621,2141712,DIFFERENT,alta,A tarro negro Collegen 1000 g; B tarro blanco Extractos Mágicos con citrato; otra marca
+1717654-2141712,1717654,2141712,DIFFERENT,alta,A colágeno puro Natural Health 300 g tarro negro; B Extractos Mágicos con citrato; otra marca
+1685291-2141712,1685291,2141712,DIFFERENT,alta,A Glucosartrim líquido en botella x2; B colágeno en polvo Extractos Mágicos en tarro
+832088-2141712,832088,2141712,DIFFERENT,alta,A colágeno líquido con cloruro de magnesio botella rosa 400 ml; B polvo Extractos Mágicos en tarro
+663291-2141712,663291,2141712,DIFFERENT,alta,A café molido Must con colágeno en caja x2; B colágeno con citrato Extractos Mágicos en tarro
+1685288-2141712,1685288,2141712,DIFFERENT,alta,A cloruro de magnesio en cápsulas Improfarme x2; B colágeno en polvo Extractos Mágicos
+1685312-2141712,1685312,2141712,DIFFERENT,alta,A Glucosartrim líquido 1000 ml; B colágeno en polvo Extractos Mágicos en tarro
+851403-2200286,851403,2200286,DIFFERENT,alta,A bolso acolchado con pompón más billetera y correa; B bolso crema con bolsillo marrón y cadena
+851403-1632232,851403,1632232,DIFFERENT,alta,A bolso de mano acolchado con pompón; B bolso porta celular con monedero redondo
+851403-1862990,851403,1862990,DIFFERENT,alta,A bolso de mano acolchado con pompón; B bandolera Glamour con solapa y relieve cuadriculado
+851403-1870218,851403,1870218,DIFFERENT,alta,A bolso acolchado con billetera; B set de tres bolsos crema tipo bucket con borla
+851403-2236055,851403,2236055,DIFFERENT,alta,A bolso de mano acolchado en cuerina; B bolso de hombro en nylon
+851403-1799549,851403,1799549,DIFFERENT,alta,A bolso acolchado con solapa y lágrima metálica; B bolso negro trapecio con pompones de colores
+1638798-1937591,1638798,1937591,DIFFERENT,alta,A reflector tipo proyector 1000W con panel; B lámpara de pared con matriz de LED y sensor de movimiento
+1638798-2191289,1638798,2191289,DIFFERENT,media,mismo tipo de reflector solar con panel y control; A 1000W genérico frente a B Jortan 500W
+410564-1684333,410564,1684333,DIFFERENT,alta,A kit GDLite con linterna y tres bombillos; B reflector solar 1000W con panel y control
+1227919-1684333,1227919,1684333,DIFFERENT,alta,A lámpara solar colgante redonda azul con gancho; B reflector solar 1000W con panel separado
+1684333-1907680,1684333,1907680,DIFFERENT,alta,A reflector solar 1000W con panel separado; B lámpara solar colgante redonda azul
+1684333-2074106,1684333,2074106,DIFFERENT,alta,A reflector solar 1000W con panel separado; B lámpara solar colgante redonda azul
+1638798-2137655,1638798,2137655,DIFFERENT,media,ambos reflector Solar Light con panel y control; A 1000W frente a B LY67100 rotulado 300W aprox
+1684333-2137655,1684333,2137655,DIFFERENT,media,ambos reflector Solar Light con panel y control; A 1000W frente a B LY67100 rotulado 300W aprox
+1638798-1951542,1638798,1951542,DIFFERENT,media,ambos 1000W con panel; B Jortan de marco gris y LED de lente grande; A carcasa negra con matriz SMD
+1638798-1966231,1638798,1966231,DIFFERENT,media,ambos 1000W con panel; B Jortan de marco gris y LED de lente grande; A carcasa negra con matriz SMD
+1685520-1889325,1685520,1889325,DIFFERENT,alta,A combo quemador y drenador Bye Bye Grasa; B grasa de cerdo Grassana para cocinar
+591820-1685520,591820,1685520,DIFFERENT,alta,A kit de cuidado facial Kore con agua de rosas; B combo quemador y drenador Bye Bye Grasa
+1685520-1889343,1685520,1889343,DIFFERENT,alta,A combo quemador y drenador Bye Bye Grasa; B grasa de res Grassana 1000 ml para cocinar
+1685520-1889339,1685520,1889339,DIFFERENT,alta,A combo quemador y drenador Bye Bye Grasa; B grasa de res Grassana 500 ml para cocinar
+1685520-2093028,1685520,2093028,DIFFERENT,alta,A combo Bye Bye Grasa tarro más gotero; B frasco de cápsulas Bye Belly de Almafit; otra marca
+672653-1685520,672653,1685520,DIFFERENT,alta,A aceite quemador de jengibre en gotero; B combo Bye Bye Grasa tarro más drenador
+1685520-2194192,1685520,2194192,DIFFERENT,alta,A combo Bye Bye Grasa; B combo creatina Creatine Boost más gotas Chupa Panza; otra marca
+1685520-2220576,1685520,2220576,DIFFERENT,alta,A suplemento quemador Bye Bye Grasa; B limpiador de cañerías Drenox 250 g
+1685520-2150955,1685520,2150955,DIFFERENT,alta,A combo quemador Bye Bye Grasa; B aceite capilar Oro Líquido Andross
+1685520-2023752,1685520,2023752,DIFFERENT,alta,A combo quemador Bye Bye Grasa; B suplemento Dbetsol para glucosa x2 frascos
+1411251-2151133,1411251,2151133,VARIANT,media,mismo reflector Solar Light negro con panel; B kit 2x1 del mismo; foto A dice 300W y título 200W
+1953601-2151133,1953601,2151133,DIFFERENT,alta,A reflector gris con LEDs a la vista (otro molde); B kit 2x1 Solar Light negro
+2007880-2151133,2007880,2151133,VARIANT,media,mismo Solar Light 200W negro con panel y control; B es kit 2x1 del mismo
+2151133-2236135,2151133,2236135,DIFFERENT,media,B marca GDTIMES GD-757 con otro frente y caja; A kit 2x1 Solar Light genérico
+2135289-2151133,2135289,2151133,UNSURE,media,foto A es un icono genérico de caja; no se ve el reflector
+1964529-2151133,1964529,2151133,DIFFERENT,alta,A reflector gris de LEDs expuestos con control azul; B kit 2x1 Solar Light negro
+2007885-2151144,2007885,2151144,DIFFERENT,media,A marca Jortan 400W suelto con caja propia; B kit 2x1 Solar Light genérico sin marca
+2151144-2156217,2151144,2156217,VARIANT,media,mismo Solar Light 400W negro de lente escalonado; A kit 2x1 frente a B unidad suelta
+1751640-2151144,1751640,2151144,DIFFERENT,alta,A lámpara de emergencia portátil con asa verde azulado; B kit 2x1 reflector con panel
+2130602-2158173,2130602,2158173,DIFFERENT,alta,A lámpara solar de pared 6W con focos; B kit 2x1 reflector 600W con panel aparte
+410564-2158173,410564,2158173,DIFFERENT,alta,A sistema solar GDLITE GD8017MK con linterna y 3 bombillos; B kit 2x1 reflector 600W
+1227919-2158173,1227919,2158173,DIFFERENT,alta,A lámpara solar colgante redonda celeste con gancho; B kit 2x1 reflector 600W con panel
+1907680-2158173,1907680,2158173,DIFFERENT,alta,A lámpara solar colgante redonda celeste con gancho; B kit 2x1 reflector 600W con panel
+2074106-2158173,2074106,2158173,DIFFERENT,alta,A lámpara solar colgante redonda celeste con gancho; B kit 2x1 reflector 600W con panel
+1117629-2158181,1117629,2158181,DIFFERENT,alta,A estacas solares de jardín tipo farol; B kit 2x1 reflector solar 400W con panel
+1472510-1812683,1472510,1812683,DIFFERENT,alta,A juego de ollas de aluminio con tapas rojas; B combo x5 lubricante íntimo Instant Virgin
+1812683-2057512,1812683,2057512,DIFFERENT,alta,A combo x5 lubricante íntimo Instant Virgin; B combo de 5 perfumes de marcas distintas
+1812683-2073025,1812683,2073025,DIFFERENT,alta,A combo x5 lubricante íntimo Instant Virgin; B combo de 5 perfumes de marcas distintas
+1812683-2100204,1812683,2100204,DIFFERENT,alta,A combo x5 lubricante íntimo Instant Virgin; B combo de 5 perfumes de marcas distintas
+1812683-2102265,1812683,2102265,DIFFERENT,alta,A combo x5 lubricante íntimo Instant Virgin; B combo de 5 perfumes con atomizadores
+671869-1812683,671869,1812683,DIFFERENT,alta,A estrechante Sen Íntimo 10 ml en caja de corazón; B combo x5 Instant Virgin (otra marca)
+1812683-2011128,1812683,2011128,DIFFERENT,alta,A combo x5 Instant Virgin; B estrechante Sen Íntimo 30 ml suelto (otra marca)
+1812683-2225697,1812683,2225697,DIFFERENT,alta,A combo x5 Instant Virgin; B estrechante Sen Íntimo 30 ml suelto (otra marca)
+94638-1812683,94638,1812683,DIFFERENT,alta,A estrechante Sen Íntimo 30 ml; B combo x5 Instant Virgin (otra marca)
+1812683-1828066,1812683,1828066,DIFFERENT,alta,A combo x5 Instant Virgin; B lubricante Pocket Pleasure Like a Virgin 4 ml (otra marca)
+979349-1847030,979349,1847030,DIFFERENT,alta,A preentreno Pri-Up tarro negro; B Nusport Pre Energy tarro blanco (otra marca)
+1394660-1847030,1394660,1847030,DIFFERENT,alta,A C4 Sport preentreno sandía; B Nusport Pre Energy (otra marca)
+1847030-2121437,1847030,2121437,DIFFERENT,alta,A Nusport Pre Energy; B preentreno Pase de Fitmafia con embudo (otra marca)
+1079938-1847030,1079938,1847030,DIFFERENT,alta,A preentreno Power Cocktail sandía; B Nusport Pre Energy (otra marca)
+440922-1847030,440922,1847030,DIFFERENT,alta,A USN 3XT Max Energy; B Nusport Pre Energy (otra marca)
+1847030-2083710,1847030,2083710,DIFFERENT,alta,A Nusport Pre Energy; B Optimum Nutrition Amino Energy (otra marca y fórmula)
+1847030-2279109,1847030,2279109,DIFFERENT,alta,A preentreno Nusport; B perfume Nox 30 ml (otro tipo de producto)
+186478-1847030,186478,1847030,DIFFERENT,alta,A ATP Energetic preworkout tapa dorada; B Nusport Pre Energy (otra marca)
+1606065-1847030,1606065,1847030,DIFFERENT,alta,A ganador de peso Proscience Smart 3.25 lb; B preentreno Nusport Pre Energy
+1412624-1847030,1412624,1847030,DIFFERENT,alta,A C4 Original preentreno amarillo; B Nusport Pre Energy (otra marca)
+1960580-2260538,1960580,2260538,DIFFERENT,alta,A bebida Super Gol 500 ml; B set de perfume Yum Yum Armaf con crema y splash
+1960580-2134706,1960580,2134706,DIFFERENT,alta,A bebida Super Gol POB; B bebida Berpen for Men 500 ml (otra marca y botella)
+1960580-2098431,1960580,2098431,DIFFERENT,alta,A bebida Super Gol 500 ml; B perfume Khamrah con crema
+1905134-1960580,1905134,1960580,DIFFERENT,alta,A bebida X10 Supreme botella roja; B Super Gol POB botella negra (otra marca)
+1960580-2057633,1960580,2057633,DIFFERENT,alta,A bebida Super Gol 500 ml; B set perfume Yum Yum con crema Love Spell
+641005-1960580,641005,1960580,DIFFERENT,alta,A bebida PK Max botella roja; B Super Gol POB botella negra (otra marca)
+274752-1960580,274752,1960580,DIFFERENT,alta,A bebida Bull 500 ml botella blanca; B Super Gol POB botella negra (otra marca)
+1960580-2156425,1960580,2156425,DIFFERENT,alta,A bebida Super Gol 500 ml; B gotero potencializador XXL tópico
+1723732-1960580,1723732,1960580,DIFFERENT,alta,A crema para dolor articular 60 g; B bebida Super Gol 500 ml
+1960580-2057640,1960580,2057640,DIFFERENT,alta,A bebida Super Gol 500 ml; B set crema Love Spell y perfume One Million Lucky
+1405426-2003064,1405426,2003064,DIFFERENT,alta,A solo maleta Totto de acentos turquesa; B combo maleta roja más tenis Force One
+1820069-2003064,1820069,2003064,DIFFERENT,alta,A solo tenis Force One blancos; B combo maleta Totto más tenis
+2003064-2262782,2003064,2262782,DIFFERENT,alta,A combo maleta más tenis; B solo tenis Force One blanco con verde
+867780-2003064,867780,2003064,DIFFERENT,alta,A tenis Air Force con suela verde neón; B combo maleta Totto más tenis blancos
+2003064-2177680,2003064,2177680,DIFFERENT,alta,A combo maleta más tenis; B solo tenis tipo Dunk Supreme con caja
+1627431-2003064,1627431,2003064,DIFFERENT,alta,A trío Totto rosa maleta lonchera y cartuchera; B combo maleta Totto roja más tenis
+1861462-2003064,1861462,2003064,DIFFERENT,alta,A mochila Totto de estrellas más cartuchera; B combo maleta Totto roja más tenis
+1647405-2003064,1647405,2003064,DIFFERENT,alta,A trío Totto negro maleta lonchera y cartuchera; B combo maleta más tenis Force One
+1355252-2003064,1355252,2003064,DIFFERENT,alta,A morral de camping Neo Force 50 L gris; B combo maleta Totto más tenis
+2003064-2205213,2003064,2205213,DIFFERENT,alta,A combo maleta Totto más tenis; B combo maleta lisa más sombrilla
+182519-2203793,182519,2203793,DIFFERENT,media,ambas fotos PRIVADO; títulos de tipo distinto: gel facial aloe frente a zapatillas de dama
+182517-2203793,182517,2203793,DIFFERENT,media,ambas fotos PRIVADO; títulos de tipo distinto: gel facial de rosas frente a zapatillas de dama
+750186-2203793,750186,2203793,DIFFERENT,media,ambas fotos PRIVADO; títulos de tipo distinto: camiseta oversize frente a zapatillas de dama
+2203793-2265666,2203793,2265666,DIFFERENT,media,ambas fotos PRIVADO; títulos de tipo distinto: zapatillas de dama frente a rompecabezas
+2037265-2203793,2037265,2203793,DIFFERENT,media,ambas fotos PRIVADO; títulos de tipo distinto: Vitalfer agotado frente a zapatillas de dama
+2165476-2203793,2165476,2203793,UNSURE,media,foto B es logo PRIVADO; título genérico zapatillas dama; no se puede comparar con el Converse de A
+1731452-2203793,1731452,2203793,UNSURE,media,foto B es logo PRIVADO; título genérico zapatillas dama; no se ve el modelo
+2046533-2203793,2046533,2203793,UNSURE,media,foto B es logo PRIVADO; título genérico zapatillas dama; no se ve el modelo
+179913-2203793,179913,2203793,UNSURE,media,foto B es logo PRIVADO; título genérico zapatillas dama; no se ve el modelo
+1173530-2203793,1173530,2203793,UNSURE,media,foto B es logo PRIVADO; A zapato de cuña con correa; B sin modelo visible
+69933-2038157,69933,2038157,DIFFERENT,alta,A reloj W26+ solo con cargador; B combo W26 Pro Max con audífonos y correas
+69933-1173420,69933,1173420,DIFFERENT,alta,A smartwatch W26+ cuadrado; B reloj WS-6 tipo tonel transparente
+69933-392553,69933,392553,DIFFERENT,alta,A reloj W26+ solo con cargador; B combo W26 Pro Max con audífonos
+69933-656702,69933,656702,DIFFERENT,media,A reloj W26+ solo; B combo con audífonos y caja T55 Pro Max aunque el título dice W26 Pro
+69933-715084,69933,715084,DIFFERENT,alta,A reloj W26+ solo con cargador; B combo W26 Pro Max con audífonos
+69933-1962719,69933,1962719,DIFFERENT,media,A W26 Plus (foto solo caja y cable) vs B T500; otro modelo de reloj
+69933-1906048,69933,1906048,DIFFERENT,alta,B combo reloj W26 Pro Max + audífonos + correa vs A reloj W26+ suelto
+77835-2118628,77835,2118628,DIFFERENT,alta,misma marca Eterna pero A punta jumbo 30 mm vs B vinilo pastel punta 6 mm
+77835-1955973,77835,1955973,DIFFERENT,alta,B marcadores graffiti x10 de cuerpo negro; A vinilo Eterna jumbo 30 mm x9
+77835-2056050,77835,2056050,DIFFERENT,alta,B marcadores doble trazo x8 de punta fina; A vinilo jumbo 30 mm
+77835-2115316,77835,2115316,DIFFERENT,alta,B Eterna neón x8 de cuerpo negro; A vinilo jumbo 30 mm x9
+77835-2061825,77835,2061825,DIFFERENT,alta,B marcadores escolares Grafigel x8; A vinilo jumbo 30 mm
+77835-2228899,77835,2228899,DIFFERENT,alta,B marcador permanente Klipp negro x10; A vinilo jumbo de colores
+77835-2269122,77835,2269122,DIFFERENT,alta,B marcadores de alcohol doble punta en estuche; A vinilo jumbo 30 mm
+77835-1775254,77835,1775254,DIFFERENT,alta,B estuche Touch 262 marcadores doble punta; A vinilo jumbo x9
+77835-2043144,77835,2043144,DIFFERENT,alta,B estuche de 262 marcadores doble punta; A vinilo jumbo 30 mm x9
+77835-659192,77835,659192,DIFFERENT,alta,B maletín 262 marcadores doble punta; A vinilo Eterna jumbo x9
+83382-625315,83382,625315,DIFFERENT,alta,A franjas rojas y blancas en mangas y ribete; B Bj14 azul lisa con otros bolsillos
+83382-415911,83382,415911,DIFFERENT,alta,B pack x2 de pareja con otro diseño acolchado; A chaqueta con franjas en mangas
+83382-2270637,83382,2270637,DIFFERENT,alta,B aviadora con cuello de borrego; A chaqueta con franjas en mangas
+83382-625766,83382,625766,DIFFERENT,alta,B chaqueta de jean azul claro; A cuero tex negra con franjas
+83382-107315,83382,107315,DIFFERENT,alta,B chaqueta de jean corta de mujer forrada; A cuero tex de hombre
+83382-1820787,83382,1820787,DIFFERENT,media,foto B negra (rota); título acolchada deportiva vs A cuero tex con franjas
+83382-2227181,83382,2227181,DIFFERENT,alta,B impermeable translúcido con capucha; A cuero tex con franjas
+83382-1952484,83382,1952484,DIFFERENT,alta,B gabardina cruzada beige con cinturón; A chaqueta corta cuero tex
+83382-639592,83382,639592,DIFFERENT,alta,B aviadora con cuello de peluche y parche Extreme Blue; A cuero tex con franjas en mangas
+83382-1774193,83382,1774193,DIFFERENT,alta,B rompevientos de nylon negro liso; A cuero tex con franjas rojas y blancas
+83382-1908099,83382,1908099,DIFFERENT,alta,B chaqueta de jean con capucha y mangas de buso; A cuero tex con franjas
+83382-1838416,83382,1838416,DIFFERENT,alta,B piloto impermeable térmico con capucha; A cuero tex con franjas
+83382-1688180,83382,1688180,DIFFERENT,alta,B chaqueta de mujer en malla transparente; A cuero tex de hombre
+83382-835046,83382,835046,DIFFERENT,alta,B chaqueta corta de mujer con botones; A cuero tex de hombre con franjas
+83382-2057076,83382,2057076,DIFFERENT,alta,B impermeable negra con paneles mostaza; A cuero tex con franjas
+83382-1906617,83382,1906617,DIFFERENT,alta,B chaqueta corta de mujer tipo Levis con botones; A cuero tex de hombre
+83382-1003155,83382,1003155,DIFFERENT,alta,B cuero negra lisa sin franjas ni ribete blanco; A con franjas rojas en mangas
+83382-1137056,83382,1137056,DIFFERENT,alta,B biker con hombros acolchados y cremalleras diagonales; A con franjas en mangas
+83382-2229337,83382,2229337,DIFFERENT,alta,B cuero negra lisa con broche en cuello; A con franjas rojas y blancas en mangas
+83382-289824,83382,289824,DIFFERENT,alta,B chaqueta negra con estampado rojo en manga y botones; A cuero tex con franjas
+83382-1906083,83382,1906083,DIFFERENT,alta,B deportiva náutica con paneles de color; A cuero tex con franjas en mangas
+83382-2270639,83382,2270639,DIFFERENT,alta,B oversize café con cuello camisero; A cuero tex negra con franjas
+83398-1376896,83398,1376896,DIFFERENT,alta,B bomber negra lisa de nylon; A beisbolera de gamuza con mangas de cuero y parche B
+83398-1904326,83398,1904326,UNSURE,media,foto B es logo PRODUCTO PRIVADO; título beisbolera Oklahoma sin forma de comparar
+83398-1685057,83398,1685057,DIFFERENT,alta,B chaqueta acolchada beige con capucha; A beisbolera de gamuza con parche
+83398-1774193,83398,1774193,DIFFERENT,alta,B rompevientos negro liso; A beisbolera de gamuza con parche B
+83398-1741027,83398,1741027,DIFFERENT,alta,B conjunto buso y gorra Boss; A beisbolera de gamuza
+83398-1873605,83398,1873605,DIFFERENT,alta,B bolso bandolera de cuero; A chaqueta beisbolera
+83398-1155908,83398,1155908,DIFFERENT,alta,B bolso bandolera negro; A chaqueta beisbolera de gamuza
+83398-2230766,83398,2230766,DIFFERENT,alta,B bolso bandolera gris; A chaqueta beisbolera de gamuza
+83398-2077243,83398,2077243,DIFFERENT,alta,B tenis bolichero de gamuza negra; A chaqueta beisbolera
+83398-1476577,83398,1476577,DIFFERENT,alta,B mochila bandolera con puerto USB; A chaqueta beisbolera
+83403-1907543,83403,1907543,DIFFERENT,alta,B chaqueta corta de dama negra; A cazadora de gamuza camel con cuello de borrego
+83403-2232464,83403,2232464,DIFFERENT,alta,B bomber azul marino de nylon; A cazadora de gamuza camel con borrego
+83403-1731573,83403,1731573,DIFFERENT,alta,B rompevientos negro con capucha y cordones; A cazadora de gamuza camel
+83403-1731585,83403,1731585,DIFFERENT,alta,B rompevientos negro y rojo; A cazadora de gamuza camel con borrego
+83403-2209365,83403,2209365,DIFFERENT,alta,B chaqueta corta de dama en pana beige; A cazadora de hombre en gamuza
+83403-2083444,83403,2083444,DIFFERENT,alta,B beisbolera de dama azul bebé con parches; A cazadora de gamuza camel
+83403-2164530,83403,2164530,DIFFERENT,baja,mismo estilo cazadora gamuza con ovejero; botones cobre vs plateados y B forrada entera; foto B tipo render
+83403-373385,83403,373385,DIFFERENT,alta,B chaqueta de jean azul desgastada; A cazadora de gamuza camel con borrego
+83403-2222853,83403,2222853,DIFFERENT,alta,B chaqueta deportiva ligera con capucha; A cazadora de gamuza camel
+224169-293526,224169,293526,DIFFERENT,alta,A cepillo autolimpiable para mascota; B neceser con estampado de huellas
+293526-2096615,293526,2096615,DIFFERENT,alta,B arnés para perro; A neceser azul con estampado de huellas
+293526-1628643,293526,1628643,DIFFERENT,alta,B kit de peluquería Gemei con máquina en maletín; A neceser de tela con huellas
+293526-1856541,293526,1856541,DIFFERENT,alta,B sombrilla para mascota; A neceser con estampado de huellas
+293526-2241469,293526,2241469,DIFFERENT,alta,B kit de peluquería con máquina recargable; A neceser de tela con huellas
+293526-1948545,293526,1948545,DIFFERENT,alta,B fuente de agua USB para mascota; A neceser con estampado de huellas
+293526-2242413,293526,2242413,DIFFERENT,alta,B tapete de césped Doggy Patch; A neceser con estampado de huellas
+293526-1591363,293526,1591363,DIFFERENT,alta,B pala recogedora de arena para gato; A neceser con estampado de huellas
+293526-2275861,293526,2275861,DIFFERENT,alta,B pañoletas para mascota; A neceser con estampado de huellas
+293526-1908690,293526,1908690,DIFFERENT,alta,B tazón comedero para mascota; A neceser con estampado de huellas
+293526-1908691,293526,1908691,DIFFERENT,alta,B tazón comedero para mascota; A neceser con estampado de huellas
+293526-922036,293526,922036,DIFFERENT,alta,B corral plegable octogonal; A neceser con estampado de huellas
+293526-1689104,293526,1689104,DIFFERENT,alta,B set de 4 tijeras de peluquería en estuche; A neceser de tela con huellas
+293526-490724,293526,490724,DIFFERENT,alta,B hamaca de sujeción para aseo de mascotas; A neceser con huellas
+293526-1905650,293526,1905650,DIFFERENT,alta,B hamaca de ventana con ventosas para gato; A neceser con huellas
+293526-1892647,293526,1892647,DIFFERENT,alta,B morral transportador tipo cápsula Hello Kitty; A neceser con huellas
+293526-2150134,293526,2150134,DIFFERENT,alta,B alimento para perro Ronik 500 g; A neceser con estampado de huellas
+270930-293526,270930,293526,DIFFERENT,alta,A kit de tijeras en estuche negro; B neceser rígido azul con huellas; otro artículo
+293526-467539,293526,467539,DIFFERENT,alta,A neceser rígido con huellas; B guacal transportador plegable de EVA con gatos
+293526-642346,293526,642346,DIFFERENT,alta,A neceser canino rígido; B morral escolar estampado con cartuchera
+293526-2164957,293526,2164957,DIFFERENT,alta,A neceser canino rígido; B bolso guacal de tela con malla para transportar mascota
+277940-293526,277940,293526,DIFFERENT,alta,A lonchera térmica de gatos con asas; B neceser canino rígido con huellas
+349190-2013187,349190,2013187,DIFFERENT,alta,A Kairos cronógrafo dorado esfera blanca; B reloj tipo submariner con bisel de colores
+349190-827009,349190,827009,DIFFERENT,alta,A Kairos cronógrafo esfera blanca; B Q&Q analógico simple esfera dorada
+122048-349190,122048,349190,DIFFERENT,media,A sin foto; títulos con marca y modelo distintos: Curren 8412 vs Kairos AS175
+349190-826690,349190,826690,DIFFERENT,alta,A Kairos cronógrafo dorado; B Q&Q plateado esfera celeste sin subesferas
+349190-2241275,349190,2241275,DIFFERENT,alta,A Kairos cronógrafo esfera blanca; B Q&Q dorado esfera negra de tres agujas
+349190-2244251,349190,2244251,DIFFERENT,alta,A Kairos cronógrafo esfera blanca; B Orlando bicolor esfera negra con dos subesferas
+349190-577121,349190,577121,DIFFERENT,alta,A Kairos dorado esfera blanca; B Curren 8391 plateado esfera calada de hombre
+349190-1081573,349190,1081573,DIFFERENT,alta,A Kairos de dama; B Nepic grande tipo Invicta con esfera azul
+349190-2227647,349190,2227647,DIFFERENT,alta,A Kairos esfera blanca; B Geneva esfera negra en caja con pulsera; combo
+236061-349190,236061,349190,DIFFERENT,alta,A Curren 8426 azul tipo buceo; B Kairos dorado cronógrafo esfera blanca
+349190-897823,349190,897823,DIFFERENT,alta,A Kairos dorado de dama; B Loto de hombre con bisel negro y correa
+349190-1986394,349190,1986394,DIFFERENT,alta,A Kairos cronógrafo redondo; B Poedagar plateado caja octogonal tipo Nautilus
+349190-897799,349190,897799,DIFFERENT,alta,A Kairos cronógrafo dorado; B GFox plateado delgado con brillantes
+349190-2147878,349190,2147878,DIFFERENT,alta,A reloj Kairos; B pulsera de tres vueltas sin reloj
+349190-826835,349190,826835,DIFFERENT,alta,A Kairos cronógrafo esfera blanca; B Q&Q dama esfera negra de tres agujas
+349190-828778,349190,828778,DIFFERENT,alta,A Kairos dorado cronógrafo; B Q&Q plateado esfera negra con números verdes
+349190-2143068,349190,2143068,DIFFERENT,alta,A Kairos pulso de acero cronógrafo; B Q&Q con correa de cuero marrón
+349190-1690059,349190,1690059,DIFFERENT,alta,A Kairos dorado de dama; B G-Force plateado con taquímetro de hombre
+349190-1881318,349190,1881318,DIFFERENT,alta,A Kairos cronógrafo esfera blanca; B Mini Focus oro rosa con números romanos
+349190-1710166,349190,1710166,DIFFERENT,alta,A Kairos dorado de dama; B G-Force negro y oro rosa cronógrafo grande
+349190-1690003,349190,1690003,DIFFERENT,alta,A Kairos dorado de dama; B G-Force plateado esfera blanca con subesferas negras
+349190-1710167,349190,1710167,DIFFERENT,alta,A Kairos dorado de dama; B G-Force azul y oro rosa cronógrafo grande
+452614-1760896,452614,1760896,UNSURE,media,B solo muestra el logo Joefox y el título es genérico; no se ve el modelo
+262279-452614,262279,452614,DIFFERENT,alta,A Sanda 3302 de caucho tipo G-Shock; B Joefox 1953G metálico analógico-digital
+452614-2263290,452614,2263290,DIFFERENT,alta,A Joefox 1953G metálico; B Joefox 2324 digital cuadrado con linterna
+452614-1941666,452614,1941666,DIFFERENT,alta,A Joefox 1953G con pantallas azules; B Naviforce NF9232 negro de otra esfera y marca
+452614-1481713,452614,1481713,DIFFERENT,alta,A Joefox 1953G metálico; B Sanda 3302 de caucho con bisel tornasol
+452614-2259260,452614,2259260,DIFFERENT,alta,A Joefox 1953G analógico-digital; B Joefox digital octogonal blanco tipo cómic
+452614-2259213,452614,2259213,DIFFERENT,alta,A Joefox 1953G redondo; B Joefox 1981G digital trapezoidal tipo Tesla
+452614-1799533,452614,1799533,DIFFERENT,alta,A Joefox 1953G con pantallas digitales; B Curren cronógrafo plateado con acentos celestes
+452614-1799552,452614,1799552,DIFFERENT,alta,A Joefox 1953G negro de hombre; B Curren dorado de dama con números romanos
+422886-563029,422886,563029,DIFFERENT,alta,A tractomula niñera con carritos y herramientas; B camión montable andadera para niña
+563029-908360,563029,908360,DIFFERENT,alta,A camión montable andadera; B camión maletín con 6 vehículos de construcción
+485290-563029,485290,563029,DIFFERENT,alta,A tractomula con pista y parqueadero; B camión montable andadera para niña
+415640-563029,415640,563029,DIFFERENT,alta,A carro tipo jeep rojo Stunt Car; B camión montable andadera lila
+304879-563029,304879,563029,DIFFERENT,alta,A volqueta a control remoto pequeña; B camión montable andadera para niña
+563029-1814976,563029,1814976,DIFFERENT,alta,A camión montable de juguete; B barra de luces LED roja y azul para vehículo
+486063-563029,486063,563029,DIFFERENT,alta,A luces laterales LED para camión; B camión montable de juguete
+563029-1728629,563029,1728629,DIFFERENT,alta,A camión montable de juguete; B cámara de reversa para camión
+421927-563029,421927,563029,DIFFERENT,alta,A excavadora de juguete a fricción en caja; B camión montable andadera lila
+563029-2054814,563029,2054814,DIFFERENT,alta,A camión montable lila; B andadera caminador tipo tren con panel didáctico
+563029-2162571,563029,2162571,DIFFERENT,alta,A camión montable; B andador circular tipo moto con sombrilla y juguetes
+422948-563029,422948,563029,DIFFERENT,alta,A volqueta de juguete roja y amarilla; B camión montable andadera lila
+563029-1812117,563029,1812117,DIFFERENT,alta,A camión montable lila para niña; B volqueta amarilla de construcción de juguete
+422923-563029,422923,563029,DIFFERENT,alta,A cargador frontal de juguete amarillo; B camión montable andadera lila
+422949-563029,422949,563029,DIFFERENT,alta,A volqueta pequeña roja y amarilla; B camión montable andadera lila
+563029-1474962,563029,1474962,DIFFERENT,alta,A camión montable lila; B carro montable de limpieza con cepillos y timón
+563029-2253074,563029,2253074,DIFFERENT,alta,A camión montable; B caminador andadera rosado con panel didáctico
+563029-1826261,563029,1826261,DIFFERENT,alta,A camión montable; B andador circular con sombrilla y bandeja de juguetes
+372316-565973,372316,565973,DIFFERENT,alta,A soplete de cocina dorado y negro con base ancha; B Floppi FL-FG02 tipo pistola café
+96468-565973,96468,565973,DIFFERENT,alta,A encendedores de llama tipo jet de colores; B soplete Floppi FL-FG02 de cocina
+565973-1142702,565973,1142702,DIFFERENT,alta,A soplete Floppi FL-FG02 autónomo; B boquilla Flame Gun para cartucho de gas
+565973-1069037,565973,1069037,DIFFERENT,alta,A soplete de cocina Floppi; B encendedor jet de bolsillo con tapa
+565973-2269692,565973,2269692,DIFFERENT,alta,A soplete de mano Floppi; B soplete de tres salidas montado en lata de gas butano
+565973-1069086,565973,1069086,DIFFERENT,alta,A soplete Floppi FL-FG02; B encendedor dorado de bolsillo con tapa
+565973-1142090,565973,1142090,DIFFERENT,alta,A soplete de cocina Floppi FL-FG02; B encendedor Floppi de bolsillo rojo con tapa
+162638-577028,162638,577028,DIFFERENT,alta,A soporte de celular para manubrio; B protector de compuerta de camioneta para bicicletas
+577028-911904,577028,911904,DIFFERENT,alta,A protector de compuerta para llevar bicis en camioneta; B gancho de pared azul para bicicleta
+577028-709241,577028,709241,DIFFERENT,alta,A protector de compuerta de camioneta; B alforja cilíndrica para manubrio
+43404-577028,43404,577028,DIFFERENT,alta,A gancho de pared negro para colgar bicicleta; B protector de compuerta de camioneta
+577028-1823026,577028,1823026,DIFFERENT,alta,A protector de compuerta de camioneta; B par de ganchos de pared para bicicleta
+577028-2263296,577028,2263296,DIFFERENT,alta,A protector de compuerta de camioneta; B soporte de pared plegable para bicicleta
+577028-898441,577028,898441,DIFFERENT,alta,A protector de compuerta de camioneta; B combo soporte de celular y forro de sillín
+577028-1052872,577028,1052872,DIFFERENT,alta,A protector de compuerta de camioneta; B soporte de celular impermeable para manubrio
+20131-577028,20131,577028,DIFFERENT,alta,A parrilla trasera de bicicleta 50 kg; B protector de compuerta de camioneta para bicis
+577028-1530120,577028,1530120,DIFFERENT,alta,A protector de compuerta para llevar bicis en camioneta; B soporte de piso para una bici
+577028-2209742,577028,2209742,DIFFERENT,alta,A protector de compuerta para bicis en camioneta; B funda de gel para sillín
+593960-1947611,593960,1947611,DIFFERENT,alta,A lámpara colgante de 3 aros LED dorados; B lámpara figura de búho
+593960-1734731,593960,1734731,DIFFERENT,alta,A lámpara colgante de 3 aros LED; B lámpara de mesa portátil tipo farol
+593960-800445,593960,800445,DIFFERENT,alta,A colgante de 3 aros LED; B colgante vintage de campana negra con bombilla Edison
+593960-2034068,593960,2034068,DIFFERENT,alta,A colgante de 3 aros LED; B colgante vintage de campana negra en cocina
+593960-2073277,593960,2073277,DIFFERENT,alta,A 3 aros concéntricos dorados; B aros entrelazados en forma de flor/estrella
+593960-2269176,593960,2269176,DIFFERENT,alta,A colgante de 3 aros; B plafón de 4 cuadrados con ventilador y control 48W
+593960-2073253,593960,2073253,DIFFERENT,alta,A 3 aros LED dorados lisos; B aros negros con cristales en cascada de otro diseño
+593960-2265680,593960,2265680,DIFFERENT,alta,A colgante de 3 aros; B colgante de 3 cilindros negros tipo spot
+593960-1661794,593960,1661794,DIFFERENT,alta,A colgante de 3 aros LED; B lámpara de mesa de un solo aro con base
+594600-1844425,594600,1844425,UNSURE,media,foto A es una captura de panel de ventas sin producto; título solo dice Puma; B Puma Suede gris
+594600-1807343,594600,1807343,UNSURE,media,foto A es captura de panel de ventas sin producto; B Puma dama slip-on rosado; no se ve el modelo A
+594600-1754792,594600,1754792,UNSURE,media,foto A es captura de panel de ventas sin producto; B Puma blanco con franja negra; modelo A desconocido
+594600-1790431,594600,1790431,UNSURE,media,foto A es captura de panel de ventas sin producto; B Puma Suede negro; modelo A desconocido
+594600-2105655,594600,2105655,DIFFERENT,media,foto A inútil (panel de ventas); título A Puma frente a B tenis Amiri con logo Amiri
+594600-1540504,594600,1540504,DIFFERENT,media,foto A inútil (panel de ventas); título A Puma frente a B tenis estilo Veja con la V
+594600-1676129,594600,1676129,DIFFERENT,media,foto A inútil (panel de ventas); título A Puma frente a B tenis Sparta de plataforma tejida
+594600-2152588,594600,2152588,DIFFERENT,media,foto A inútil (panel de ventas); título A Puma frente a B tenis Kendal negro de dos franjas
+594600-2189053,594600,2189053,DIFFERENT,media,foto A inútil (panel de ventas); título A Puma frente a B Nike charol estilo Jordan
+594600-664407,594600,664407,DIFFERENT,baja,foto A inútil (panel de ventas); título A Puma frente a B tenis de cuero de plataforma sin marca Puma
+594600-1731349,594600,1731349,DIFFERENT,media,foto A inútil (panel de ventas); título A Puma frente a B tenis Vélez blanco con logo Vélez
+594600-1841580,594600,1841580,DIFFERENT,media,foto A inútil (panel de ventas); título A Puma frente a B tenis Seoul negro de cuero
+594600-2247129,594600,2247129,UNSURE,media,foto A es captura de panel de ventas sin producto; B Puma runner negro; modelo A desconocido
+594600-2252878,594600,2252878,UNSURE,media,foto A es captura de panel de ventas sin producto; B Puma blanco azul y rosa; modelo A desconocido
+594600-2211851,594600,2211851,UNSURE,media,foto A es captura de panel de ventas sin producto; B Puma Ferrari blanco; modelo A desconocido
+277846-594600,277846,594600,UNSURE,media,foto B es captura de panel de ventas sin producto; A Puma plataforma blanco; modelo B desconocido
+594600-1687252,594600,1687252,UNSURE,media,foto A es captura de panel de ventas sin producto; B Puma negro con suela caramelo; modelo A desconocido
+594600-1617398,594600,1617398,DIFFERENT,alta,título A tenis Puma frente a B pack de cepillos limpia ducha; foto B1 es de una app iTag
+594600-706726,594600,706726,UNSURE,media,foto A es panel de ventas y foto B es captura de un error de garantía; título B sin sentido
+417782-594600,417782,594600,DIFFERENT,alta,A disfraz de Elsa con accesorios; B título tenis Puma (foto B es un panel de ventas)
+594600-1653954,594600,1653954,UNSURE,media,foto A es panel de ventas y foto B captura de Falabella Seller Center; título B genérico
+594600-1874695,594600,1874695,DIFFERENT,alta,título A tenis Puma frente a B oxímetro de dedo; foto B1 es captura de la app de Dropi
+705084-907319,705084,907319,DIFFERENT,alta,A combo bolso bandolero + kit i8 Ultra; B solo el kit i8 Ultra Big 2.0 sin bolso
+455681-705084,455681,705084,DIFFERENT,alta,A solo kit i8 Ultra Big 2.0 reloj + audífonos; B combo bolso bandolero + kit
+705084-1771199,705084,1771199,DIFFERENT,alta,A combo bolso + kit i8 Ultra; B solo kits i8 Ultra Big 2.0 sin bolso
+705084-2093373,705084,2093373,DIFFERENT,media,mismo bolso FASHION pero B trae reloj T800 sin audífonos; A kit i8 Ultra con audífonos
+705084-1973065,705084,1973065,DIFFERENT,media,mismo tipo de bolso pero B trae reloj T800 y audífonos gamer M2; A kit i8 Ultra Big 2.0
+705084-1737298,705084,1737298,DIFFERENT,alta,A combo bolso antirrobo + reloj i8; B cartera de mano de dama sola
+705084-2149590,705084,2149590,UNSURE,media,foto B es un logo; título B solo bolso bandolero frente a combo A bolso + reloj
+705084-2249692,705084,2249692,DIFFERENT,alta,A combo bolso bandolero de pecho + reloj i8; B cartera de dama con correa tejida
+705084-1942478,705084,1942478,DIFFERENT,alta,A combo bolso bandolero de pecho + reloj i8; B cartera de mano de dama
+705084-1667683,705084,1667683,DIFFERENT,alta,A combo bolso + kit i8 Ultra; B solo kit reloj Big 2.0 + audífonos sin bolso
+252905-724783,252905,724783,UNSURE,media,foto A es una persona en una oficina sin producto; título A genérico protector de puerta
+659220-724783,659220,724783,DIFFERENT,alta,A burlete bajo puerta de casa; B fundas protectoras para puerta de carro
+724783-1693853,724783,1693853,DIFFERENT,alta,A fundas protectoras para puerta de carro; B burletes bajo puerta de casa
+724783-1926551,724783,1926551,DIFFERENT,alta,A fundas protectoras para puerta de carro; B burlete bajo puerta de casa
+724783-919550,724783,919550,DIFFERENT,alta,A fundas protectoras para puerta de carro; B burlete bajo puerta negro
+724783-1718902,724783,1718902,DIFFERENT,alta,A fundas protectoras para puerta de carro; B cubre parabrisas y espejos
+724783-1917998,724783,1917998,DIFFERENT,alta,A fundas protectoras para puerta de carro; B cubre parabrisas y espejos
+724783-1719611,724783,1719611,DIFFERENT,alta,A fundas protectoras para puerta de carro; B cubre parabrisas y espejos
+724783-1073229,724783,1073229,DIFFERENT,alta,A fundas protectoras para puerta de carro; B parasoles de malla para ventanas x4
+724783-1476988,724783,1476988,DIFFERENT,alta,A fundas protectoras para puerta de carro; B parasoles de malla para ventanas x4
+750254-2241121,750254,2241121,DIFFERENT,alta,A promo de 5 paletas W7 a elegir; B paletas Coco Urban de otra marca
+750254-1933755,750254,1933755,UNSURE,media,foto B es un sello PRIVATE & CONFIDENTIAL; título B una paleta de 45 tonos sin marca
+750254-889759,750254,889759,DIFFERENT,alta,A promo de 5 paletas W7; B estuche de maquillaje tipo billetera Engol
+750254-2225655,750254,2225655,DIFFERENT,alta,A promo de 5 paletas W7; B paleta pequeña Billion Beauty con rubor
+750254-923945,750254,923945,DIFFERENT,alta,A promo de 5 paletas de sombras W7; B paleta de rubor e iluminador
+750254-2092025,750254,2092025,DIFFERENT,alta,A promo de 5 paletas W7; B una paleta profesional de 48 tonos
+750254-2150957,750254,2150957,DIFFERENT,alta,A promo de 5 paletas de sombras W7; B maleta de maquillaje con espejo LED
+750254-2159006,750254,2159006,DIFFERENT,alta,A promo de 5 paletas W7; B combo emprendedor de 40 productos de maquillaje variados
+750254-2157318,750254,2157318,DIFFERENT,alta,A promo de 5 paletas W7; B combo emprendedor de 40 productos de maquillaje variados
+750254-2091975,750254,2091975,DIFFERENT,alta,A promo de 5 paletas de sombras W7; B paleta de iluminador de 8 tonos Mirely
+805501-2256924,805501,2256924,DIFFERENT,alta,A gomitas de té matcha Mattia; B trío de perfumes de hombre
+805501-1995170,805501,1995170,DIFFERENT,alta,A gomitas de té matcha Mattia en frasco; B té matcha en polvo en bolsa de 100 g de otra marca
+805501-2275690,805501,2275690,DIFFERENT,alta,A gomitas de té matcha Mattia; B combo de 3 gorras LA
+805501-2162695,805501,2162695,DIFFERENT,alta,A gomitas de té matcha Mattia; B combo de accesorios para moto
+805501-2114048,805501,2114048,DIFFERENT,alta,A gomitas de té matcha Mattia; B combo de 3 perfumes
+805501-1962735,805501,1962735,DIFFERENT,alta,A gomitas de té matcha Mattia; B cápsulas Yerba Magic de yerba mate de otra marca
+110277-805501,110277,805501,DIFFERENT,alta,A combo plancha + rizador + peine alisador de pelo; B gomitas de té matcha Mattia
+805501-2065103,805501,2065103,DIFFERENT,alta,A gomitas Mattia en frasco combo x3; B té matcha en polvo bolsa 100 g; otra marca y formato
+772051-805501,772051,805501,DIFFERENT,alta,A bolsa matcha en polvo Vitae x2; B gomitas Mattia en frasco combo x3; otra marca y formato
+805501-1971585,805501,1971585,DIFFERENT,alta,A gomitas Mattia en frasco combo x3; B té matcha en polvo bolsa 100 g; otra marca y formato
+805501-1971586,805501,1971586,DIFFERENT,alta,A gomitas Mattia en frasco combo x3; B té matcha en polvo bolsa 100 g; otra marca y formato
+834080-1374563,834080,1374563,DIFFERENT,alta,A tenis blanco Pretty Woman con conejo; B tenis rosado con cordones dobles; otro modelo
+834080-2158676,834080,2158676,DIFFERENT,alta,A tenis blanco Pretty Woman con conejo; B tenis blanco con detalles azul marino; otro modelo
+834080-1731452,834080,1731452,DIFFERENT,alta,A tenis blanco Pretty Woman con conejo; B tenis blanco negro y beige con corazones; otro modelo
+834080-932815,834080,932815,DIFFERENT,alta,A tenis blanco Pretty Woman con conejo; B tenis Ou Xing suela gruesa con ribete negro; otro modelo
+834080-2210911,834080,2210911,DIFFERENT,alta,A tenis de mujer; B consola portátil Sup con control; otro tipo de producto
+834080-1995974,834080,1995974,DIFFERENT,alta,A tenis de mujer; B juego electrónico Basta 2.0; otro tipo de producto
+834080-1853928,834080,1853928,DIFFERENT,alta,A tenis de mujer; B juego electrónico Basta 2.0; otro tipo de producto
+834080-2098985,834080,2098985,DIFFERENT,alta,A tenis de mujer; B juego electrónico Basta 2.0; otro tipo de producto
+834080-2106535,834080,2106535,DIFFERENT,alta,A tenis de mujer; B juego electrónico Basta 2.0; otro tipo de producto
+837182-2238668,837182,2238668,DIFFERENT,alta,A HomePod mini malla blanca Apple; B parlante esférico genérico estilo Echo con aro azul; otro modelo
+837182-2240547,837182,2240547,DIFFERENT,alta,A HomePod mini malla blanca Apple; B parlante esférico genérico estilo Echo con aro azul; otro modelo
+837182-2075216,837182,2075216,DIFFERENT,alta,A HomePod mini Apple; B parlante negro estilo Echo Dot con aro azul; otro modelo y marca
+837182-2075214,837182,2075214,DIFFERENT,alta,A HomePod mini Apple; B parlante negro estilo Echo Dot con aro azul; otro modelo y marca
+837182-2075215,837182,2075215,DIFFERENT,alta,A HomePod mini Apple; B parlante negro estilo Echo Dot con aro azul; otro modelo y marca
+837182-2056837,837182,2056837,DIFFERENT,alta,A parlante HomePod mini; B piano xilófono de juguete para bebé; otro tipo de producto
+837182-2051598,837182,2051598,DIFFERENT,alta,A parlante HomePod mini; B micrófono inalámbrico de solapa ANC; otro tipo de producto
+642690-837182,642690,837182,DIFFERENT,alta,A humidificador aromático de madera; B parlante HomePod mini; otro tipo de producto
+837182-1945707,837182,1945707,DIFFERENT,alta,A parlante HomePod mini; B mini aire acondicionado de agua; otro tipo de producto
+656555-837182,656555,837182,DIFFERENT,alta,A mini mop escurridor; B parlante HomePod mini; otro tipo de producto
+847970-2270568,847970,2270568,DIFFERENT,media,A cuadro lienzo Sagrada Familia; B sin fotos y título pulsera con novena (bisutería); otro tipo
+847970-2004215,847970,2004215,DIFFERENT,alta,A lienzo Sagrada Familia; B lienzo astronauta botánico; otra imagen impresa y otra medida
+847970-2050878,847970,2050878,DIFFERENT,alta,A cuadro impreso Sagrada Familia; B lienzo en blanco 35x45 para pintar; otro producto
+847970-2004271,847970,2004271,DIFFERENT,alta,A lienzo único Sagrada Familia; B set de 4 lienzos rostros cubistas; otra imagen y combo
+847970-2002129,847970,2002129,DIFFERENT,alta,A lienzo único Sagrada Familia; B tríptico floral; otra imagen y combo de 3 piezas
+847970-2050873,847970,2050873,DIFFERENT,alta,A cuadro impreso Sagrada Familia; B lienzo en blanco 35x40 para pintar; otro producto
+410025-847970,410025,847970,DIFFERENT,alta,A figura de resina Sagrada Familia 20 cm; B cuadro en lienzo Sagrada Familia; otro tipo de producto
+192352-847970,192352,847970,DIFFERENT,alta,A cuadro políptico 5 piezas Sagrado Corazón; B lienzo único Sagrada Familia; otra imagen y formato
+192503-847970,192503,847970,DIFFERENT,alta,A políptico 5 piezas de caballos; B lienzo único Sagrada Familia; otra imagen y formato
+192587-847970,192587,847970,DIFFERENT,alta,A políptico 5 piezas luna sobre mar; B lienzo único Sagrada Familia; otra imagen y formato
+848044-2004215,848044,2004215,DIFFERENT,alta,A lienzo Jesús orando en el huerto; B lienzo astronauta botánico; otra imagen impresa
+848036-2050878,848036,2050878,DIFFERENT,alta,A cuadro impreso Jesús de la Misericordia 70x110; B lienzo en blanco 35x45 para pintar; otro producto
+848036-2004271,848036,2004271,DIFFERENT,alta,A lienzo único Jesús de la Misericordia; B set de 4 lienzos rostros cubistas; otra imagen y combo
+848036-2050873,848036,2050873,DIFFERENT,alta,A cuadro impreso Jesús de la Misericordia 70x110; B lienzo en blanco 35x40 para pintar; otro producto
+848044-2050878,848044,2050878,DIFFERENT,alta,A cuadro impreso Jesús en el huerto; B lienzo en blanco 35x45 para pintar; otro producto
+848036-2002129,848036,2002129,DIFFERENT,alta,A lienzo único Jesús de la Misericordia; B tríptico floral 3 piezas; otra imagen y combo
+848044-2002129,848044,2002129,DIFFERENT,alta,A lienzo único Jesús en el huerto; B tríptico floral 3 piezas; otra imagen y combo
+848044-2050873,848044,2050873,DIFFERENT,alta,A cuadro impreso Jesús en el huerto; B lienzo en blanco 35x40 para pintar; otro producto
+192508-848036,192508,848036,DIFFERENT,alta,A políptico 5 piezas caballos blancos; B lienzo único Jesús de la Misericordia; otra imagen y formato
+848044-1911860,848044,1911860,UNSURE,media,B solo muestra logo de la tienda y título «21»; categoría belleza sugiere otro producto pero no se ve
+375165-848211,375165,848211,DIFFERENT,alta,A tríptico Red mafia 120x70 con rosas; B lienzo único Rico McPato gánster; otra imagen y formato
+848211-2004215,848211,2004215,DIFFERENT,alta,A lienzo Rico McPato gánster; B lienzo astronauta botánico; otra imagen impresa
+848211-2003980,848211,2003980,DIFFERENT,alta,A lienzo único Rico McPato; B set de 3 lienzos arte pop mujeres; otra imagen y combo
+848211-2050878,848211,2050878,DIFFERENT,alta,A cuadro impreso Rico McPato; B lienzo en blanco 35x45 para pintar; otro producto
+848211-2050873,848211,2050873,DIFFERENT,alta,A cuadro impreso Rico McPato; B lienzo en blanco 35x40 para pintar; otro producto
+192700-848211,192700,848211,DIFFERENT,alta,A políptico 5 piezas paisaje de playa en vinilo; B lienzo único Rico McPato; otra imagen y formato
+193882-848211,193882,848211,DIFFERENT,alta,A políptico 5 piezas abstracto; B lienzo único Rico McPato; otra imagen y formato
+192617-848211,192617,848211,DIFFERENT,alta,A políptico 5 piezas figuras humanas doradas; B lienzo único Rico McPato; otra imagen y formato
+848211-1908542,848211,1908542,DIFFERENT,alta,A lienzo Rico McPato gánster; B cuadro Virgen estilo pop ref 04; otra imagen impresa
+192627-848211,192627,848211,DIFFERENT,alta,A políptico 5 piezas hojas doradas; B lienzo único Rico McPato; otra imagen y formato
+863490-1812977,863490,1812977,DIFFERENT,alta,A combo KE-MA cápsulas y gotero drenador; B frasco Redumax Black suelto; otra marca y sin combo
+863490-2101149,863490,2101149,DIFFERENT,alta,A combo KE-MA cápsulas y gotero drenador; B frasco Lemme Burn; otra marca y sin combo
+863490-911688,863490,911688,DIFFERENT,alta,A combo KE-MA quemador y drenador; B combo GO fibra en polvo y drenador; otra marca y otra fórmula
+863490-1844703,863490,1844703,DIFFERENT,alta,A combo KE-MA quemador y drenador; B combo URO probiótico vaginal y jabón; otro producto
+863490-1831040,863490,1831040,DIFFERENT,alta,A combo suplementos KE-MA; B combo plancha Remington y secador; otro tipo de producto
+681606-863490,681606,863490,DIFFERENT,alta,A combo XS de 3 frascos drenador detox carb blocker; B combo KE-MA de 2 frascos; otra marca
+863490-2145766,863490,2145766,DIFFERENT,alta,A combo KE-MA cápsulas y gotero drenador; B Lemme Burn x2; otra marca y otro combo
+863490-1852443,863490,1852443,DIFFERENT,alta,A combo suplementos KE-MA; B combo plancha Remington y cepillo; otro tipo de producto
+863490-1886204,863490,1886204,DIFFERENT,alta,A combo KE-MA cápsulas y gotero; B frasco Xtreme Supreme 30 cápsulas; otra marca y sin combo
+863490-1978848,863490,1978848,DIFFERENT,alta,A combo quemador y drenador KE-MA; B sobres Ereqmax potenciador sexual; otro producto
+730369-866884,730369,866884,DIFFERENT,alta,A piscina de pelotas cuadrada suelta; B combo centro educativo con piscina y módulos de espuma
+866884-2051145,866884,2051145,DIFFERENT,alta,A combo gimnasio de espuma con piscina de pelotas; B loncheras y termos escolares; otro producto
+866884-2162782,866884,2162782,DIFFERENT,alta,A combo módulos de espuma y piscina rígida; B corral de tela con pelotas y tapete; otro producto
+866884-1961796,866884,1961796,DIFFERENT,alta,A combo módulos de espuma y piscina rígida; B carpa castillo con túnel y piscina de tela
+866884-2039478,866884,2039478,DIFFERENT,alta,A combo gimnasio de espuma infantil; B combo morral juvenil; otro tipo de producto
+866884-1472257,866884,1472257,DIFFERENT,alta,A combo módulos de espuma y piscina rígida; B corral de tela azul con 50 pelotas; otro producto
+866884-2015332,866884,2015332,DIFFERENT,alta,A combo módulos de espuma y piscina rígida; B corral cuadrado de tela con aro; otro producto
+866884-2037391,866884,2037391,DIFFERENT,alta,A parque blando con piscina de pelotas; B combo preescolar de vaso y morral
+866884-929581,866884,929581,DIFFERENT,alta,A parque blando con piscina de pelotas; B combo de parlantes JBL
+866884-932260,866884,932260,DIFFERENT,alta,A parque blando con piscina de pelotas; B combo de cámaras deportivas y parlante JBL
+716471-876425,716471,876425,DIFFERENT,alta,A bolso rosa acolchado con cadena; B morral Nerea de lona beige y jean
+728640-876425,728640,876425,DIFFERENT,alta,A bolso negro acolchado con apliques; B morral Nerea de lona beige y jean
+728642-876425,728642,876425,DIFFERENT,alta,A canguro de brillantes negro; B morral Nerea de lona beige y jean
+858165-876425,858165,876425,DIFFERENT,alta,A bolso porta celular beige con cadena; B morral Nerea de lona beige y jean
+876425-1065616,876425,1065616,DIFFERENT,alta,A morral Nerea de lona; B bolso sobre rosa con cadena dorada
+876425-1816358,876425,1816358,DIFFERENT,alta,A morral Nerea pequeño; B maletín de viaje portatrajes rosa
+876425-1873233,876425,1873233,DIFFERENT,alta,A morral Nerea de lona con solapa; B bolso pechera de nailon en varios colores
+876425-1873241,876425,1873241,DIFFERENT,alta,A morral Nerea de lona con solapa; B bolso de nailon con cordón en varios colores
+876425-2175699,876425,2175699,DIFFERENT,alta,A morral Nerea de lona; B bolso rígido tipo maleta naranja con margaritas
+876425-2212754,876425,2212754,DIFFERENT,alta,A morral Nerea de lona; B bolso bandolera de nailon en seis colores
+876425-2226481,876425,2226481,DIFFERENT,alta,A morral Nerea pequeño de dama; B morral negro de hombre para portátil
+876425-2226482,876425,2226482,DIFFERENT,alta,A morral Nerea de lona; B bolso pechera negro de hombre
+876425-2250677,876425,2250677,DIFFERENT,alta,A morral Nerea de lona; B bolso porta celular de nailon en nueve colores
+876425-1482139,876425,1482139,DIFFERENT,alta,A morral Nerea de lona; B bolso tote estampado con asas café
+876425-1994799,876425,1994799,DIFFERENT,alta,A morral Nerea de lona; B bolso de peluche Stitch
+876425-2152105,876425,2152105,DIFFERENT,alta,A morral Nerea pequeño; B maletín deportivo negro K-prichos
+613133-876425,613133,876425,DIFFERENT,alta,A bolso bandolera negro de cuero con cadena; B morral Nerea de lona
+438952-876425,438952,876425,DIFFERENT,alta,A morral lila de cuero con hebillas; B morral Nerea de lona beige y jean
+876425-1336409,876425,1336409,DIFFERENT,alta,A morral Nerea de lona; B bolso bandolera de pana beige
+876425-1453818,876425,1453818,DIFFERENT,alta,A morral Nerea pequeño de lona; B morral escolar fucsia acolchado
+876425-2105628,876425,2105628,DIFFERENT,alta,A morral Nerea de lona; B pañalera tipo morral gris con asas
+876425-1691810,876425,1691810,DIFFERENT,alta,A morral Nerea de lona; B canguro negro de pana con correa de rombos
+913853-2076276,913853,2076276,DIFFERENT,alta,A pulidor de uñas SML M7; B pulidora angular de herramienta con baterías
+913853-2162436,913853,2162436,DIFFERENT,alta,A pulidor de uñas SML M7; B pulidora angular Tektool con maletín
+913853-2282161,913853,2282161,DIFFERENT,alta,A pulidor de uñas SML M7; B mini pulidora angular con discos de corte
+913853-2225600,913853,2225600,DIFFERENT,alta,A pulidor de uñas SML M7; B dermapen Dr.pen Ultima M7 de microagujas
+913853-2056498,913853,2056498,DIFFERENT,alta,Ambos lima de uñas portátil 35000 rpm pero A SML M7 y B SG702 con otra carcasa y pantalla
+913853-1953931,913853,1953931,DIFFERENT,alta,Ambos pulidor de uñas portátil pero A SML M7 y B SG-702 con otra carcasa
+913853-1912986,913853,1912986,DIFFERENT,alta,Ambos pulidor de uñas portátil pero A SML M7 y B SG707 degradado con otra carcasa
+865988-913853,865988,913853,DIFFERENT,alta,A kit de uñas con drill SG702 y lámparas; B solo pulidor SML M7; combo vs componente
+913853-2056491,913853,2056491,DIFFERENT,alta,Misma marca SML pero A modelo M7 35000 rpm y B modelo M216 45000 rpm con pantalla
+899951-915510,899951,915510,DIFFERENT,alta,A hamaca de camping con toldillo; B combo osito cariñosito y carpa infantil
+656707-915510,656707,915510,DIFFERENT,alta,A carpa de playa o camping para adultos; B combo osito cariñosito y carpa casita infantil
+915510-2238884,915510,2238884,DIFFERENT,alta,A combo osito y carpa casita infantil; B carpa iglú de camping sola
+915510-2230771,915510,2230771,DIFFERENT,alta,A combo osito y carpa casita infantil; B carpa iglú de camping 200x150 sola
+915510-2011909,915510,2011909,DIFFERENT,alta,A combo osito cariñosito y carpa; B solo osito cariñosito; combo vs componente
+536228-915510,536228,915510,DIFFERENT,media,Ambos carpa infantil y peluche pero A carpa pirámide con estrellas y B casita Cry Babies con osito
+915510-1777080,915510,1777080,DIFFERENT,alta,A combo osito y carpa casita Cry Babies; B carpa infantil iglú azul espacial sola
+915510-990324,915510,990324,DIFFERENT,alta,A combo osito de 36 cm y carpa; B peluche cariñosito gigante de 110 cm solo
+915510-2281533,915510,2281533,DIFFERENT,alta,B es solo la carpa casita Cry Babies que A trae con un osito; combo vs componente
+771242-915510,771242,915510,DIFFERENT,alta,A peluche gruñón gigante de 155 cm solo; B combo osito de 36 cm y carpa
+915510-1917561,915510,1917561,DIFFERENT,alta,A combo osito y carpa infantil; B peluche gruñón de 75 cm solo
+661839-918320,661839,918320,DIFFERENT,alta,A kit Ultra con 7 manillas en caja naranja; B reloj GS Ultra 8 con una correa en caja blanca
+917842-918320,917842,918320,DIFFERENT,alta,Otra referencia: A smartwatch C90 Ultra 2 y B GS Ultra 8 con otra caja
+918320-1621554,918320,1621554,DIFFERENT,alta,Otra referencia: A GS Ultra 8 y B T500 Ultra con otra caja
+918320-1737188,918320,1737188,DIFFERENT,alta,A GS Ultra 8 con una correa; B kit S10 Ultra 2 con 7 manillas
+736494-918320,736494,918320,DIFFERENT,alta,A kit L99 Ultra 9 con dos correas y protector; B GS Ultra 8 en caja blanca
+916387-918320,916387,918320,DIFFERENT,alta,A kit L99 Ultra 9 con dos correas y protector; B GS Ultra 8 en caja blanca
+377405-918320,377405,918320,DIFFERENT,media,Otra referencia: A T800 Ultra y B GS Ultra 8; foto A sin caja para comparar
+918320-1065126,918320,1065126,DIFFERENT,alta,Otra referencia: A GS Ultra 8 y B Z69 Ultra RDFit con otra caja y dos correas
+282726-918320,282726,918320,DIFFERENT,baja,Título A Ultra X2 frente a B GS Ultra 8; foto A es render promocional que no deja comparar
+511074-918320,511074,918320,DIFFERENT,alta,Otra referencia: A HW8 Ultra Wearfit y B GS Ultra 8 con otra caja
+918320-1735883,918320,1735883,DIFFERENT,baja,Título B Ultra 8 Pro frente a GS Ultra 8; foto B render sin caja; clones parecidos
+918320-1718336,918320,1718336,UNSURE,media,Foto B es render oficial genérico de Apple Watch Ultra; título Serie 8 Ultra 2 no permite comparar
+918320-1901164,918320,1901164,DIFFERENT,alta,A GS Ultra 8 estilo Ultra; B smart bracelet Y68 barato de otra forma
+918320-1815506,918320,1815506,DIFFERENT,alta,A GS Ultra 8 con una correa; B kit JL99 Ultra 2 con muchas manillas
+918320-1874702,918320,1874702,DIFFERENT,alta,Otra referencia: A GS Ultra 8 y B T900 Ultra 2 Laxasfit
+912079-918320,912079,918320,DIFFERENT,media,Otra referencia: A Y800 Ultra y B GS Ultra 8; foto A sin caja para comparar
+511067-918320,511067,918320,DIFFERENT,alta,Otra referencia: A S8 Ultra Max con caja horizontal y B GS Ultra 8 en caja blanca
+436733-918320,436733,918320,DIFFERENT,alta,A kit Ultra con 7 manillas en caja naranja; B GS Ultra 8 con una correa
+918320-1305878,918320,1305878,DIFFERENT,alta,A GS Ultra 8 solo; B kit USE-Ultra18 8+1 con audífonos y ocho manillas
+918320-1592021,918320,1592021,DIFFERENT,alta,Otra referencia: A GS Ultra 8 y B T500 Ultra en caja Watch 8
+918320-1900108,918320,1900108,DIFFERENT,alta,Otra referencia: A GS Ultra 8 y B W10+ Ultra con Wearfit OS
+918320-1866132,918320,1866132,DIFFERENT,alta,Otra referencia: A GS Ultra 8 y B W10+ Ultra con Wearfit OS
+864109-921798,864109,921798,DIFFERENT,alta,A dildo realista de 6 pulgadas; B dong inflable RAM de 12 pulgadas con bomba
+301934-921798,301934,921798,DIFFERENT,alta,A vibrador Chuck Vibration de 9.4 pulgadas; B dong inflable RAM de 12 pulgadas
+921798-1880684,921798,1880684,DIFFERENT,alta,A dong inflable RAM de 12 pulgadas; B dildo realista Samy de 20.5 cm
+921798-1771236,921798,1771236,DIFFERENT,alta,A dildo inflable RAM 12 con pera; B dildo doble en U; otro producto
+921798-2139451,921798,2139451,DIFFERENT,alta,A dildo inflable RAM con pera; B vibrador realista a pilas; otro producto
+921798-2183380,921798,2183380,DIFFERENT,alta,A juguete sexual inflable; B inflador portátil para llantas; otra categoría
+921798-1740887,921798,1740887,DIFFERENT,alta,A juguete sexual inflable; B máquina para 12 donas Sokany; otra categoría
+921798-2029014,921798,2029014,DIFFERENT,alta,A juguete sexual inflable; B dominó doble 12 en caja metálica; otra categoría
+921798-1574991,921798,1574991,DIFFERENT,alta,A juguete sexual inflable; B máquina de donas R.241; otra categoría
+921798-2273013,921798,2273013,DIFFERENT,alta,A juguete sexual inflable; B collarín cervical inflable; otra categoría
+923013-1655224,923013,1655224,DIFFERENT,alta,A tarro de proteína Entire 900 g; B vaso termo para avena/ensalada; otro producto
+561114-923013,561114,923013,DIFFERENT,alta,A Shake colágeno Disprovital 800 g; B proteína de soya Entire 900 g; otra marca y fórmula
+923013-1654932,923013,1654932,DIFFERENT,alta,A proteína Entire en tarro; B Fuxion Cool Age colágeno 28 sobres; otra marca
+923013-2004361,923013,2004361,DIFFERENT,alta,A proteína de soya Entire; B Glutation Nuclevit 700 g con calostro; otra marca y fórmula
+923013-1580696,923013,1580696,DIFFERENT,alta,A proteína Entire 900 g; B Megaplex Creatine Power 10 lbs; otra marca y tamaño
+738437-923013,738437,923013,DIFFERENT,alta,A proteína vegetal LiveGood 467 g; B proteína de soya Entire 900 g; otra marca
+923013-1520469,923013,1520469,DIFFERENT,alta,A proteína Entire; B Perfect Blend de Macroblends; otra marca y envase
+923013-1680742,923013,1680742,DIFFERENT,alta,A proteína en polvo; B protector solar Nevada SPF 90; otra categoría
+923013-1734865,923013,1734865,DIFFERENT,alta,A proteína en polvo; B camiseta estampada Fullmetal Alchemist; otra categoría
+926806-1657129,926806,1657129,DIFFERENT,alta,A SSD Kingston A400 480 GB; B SSD marca Wchudisk 480 GB; misma función otra marca
+926806-1657128,926806,1657128,DIFFERENT,alta,A SSD Kingston A400 480 GB; B SSD Wicgtyp 240 GB; otra marca y capacidad
+926806-1475302,926806,1475302,DIFFERENT,alta,A SSD interno Kingston 2.5; B disco duro externo Toshiba 2 TB; otro producto
+926806-1657122,926806,1657122,DIFFERENT,alta,A SSD SATA 2.5 Kingston; B SSD M.2 NVMe Wicgtyp 256 GB; otro formato y marca
+926806-1657125,926806,1657125,DIFFERENT,alta,A SSD SATA 2.5 Kingston 480 GB; B SSD M.2 NVMe Wicgtyp 1 TB; otro formato y marca
+926806-2249851,926806,2249851,DIFFERENT,alta,A SSD Kingston; B discos de pesas de 2.5 kg; otra categoría
+926806-2237767,926806,2237767,DIFFERENT,alta,A SSD Kingston; B caja externa USB 3.0 para disco 2.5; accesorio frente a producto
+926806-1553320,926806,1553320,DIFFERENT,alta,A SSD Kingston; B caja externa transparente para disco 2.5; accesorio frente a producto
+947366-983069,947366,983069,DIFFERENT,media,A cobija-peluche safari con cremallera; B peluches de personajes Disney con manta; otra línea
+947366-1507186,947366,1507186,SAME,media,mismo mico peluche-cobija con cara beige y cremallera de la línea safari de A; título idéntico
+947366-959610,947366,959610,DIFFERENT,alta,A cobija-peluche safari; B peluche Squirtle con manta doblada; otro diseño y construcción
+947366-1508249,947366,1508249,DIFFERENT,alta,A cobija-peluche safari; B panda de peluche acostado con manta; otro diseño
+947366-1961222,947366,1961222,DIFFERENT,alta,A cobija-peluche safari; B capibara de peluche sobre manta; otro diseño
+947366-2163276,947366,2163276,DIFFERENT,alta,A cobija-peluche safari; B almohada arrulladora oso para bebé; otro producto
+947366-2163284,947366,2163284,DIFFERENT,alta,A cobija-peluche safari; B almohada de palmaditas jirafa/conejo para bebé; otro producto
+947366-1986693,947366,1986693,DIFFERENT,alta,A cobija-peluche safari; B peluche arrullador recargable con control; otro producto
+947366-1947729,947366,1947729,DIFFERENT,media,A cabeza de peluche con cobija con cremallera; B elefante sentado 60 cm con cobija luminosa; otro diseño
+969773-1853697,969773,1853697,UNSURE,media,A solo muestra un televisor con la app Magis; no se ve el dispositivo; B TV stick en caja naranja
+969928-1853697,969928,1853697,UNSURE,media,A solo muestra un televisor con Magis y dice Android TV; no se ve el aparato; B TV stick
+969773-1648999,969773,1648999,UNSURE,media,A solo muestra pantalla con Magis; no se ve el stick; B TV stick genérico con control
+969928-1648999,969928,1648999,UNSURE,media,A solo muestra pantalla con Magis; no se ve el aparato; B TV stick genérico con control
+969773-1891384,969773,1891384,DIFFERENT,alta,A TV stick; B soporte de pared articulado para TV; otro producto
+969928-1891384,969928,1891384,DIFFERENT,alta,A Android TV; B soporte de pared articulado para TV; otro producto
+969773-1911619,969773,1911619,UNSURE,media,B sin fotos y descripción truncada; A solo muestra pantalla con Magis; ambos TV stick con Magis
+969928-1911619,969928,1911619,UNSURE,media,B sin fotos y descripción truncada; A solo muestra pantalla con Magis; no se puede comparar
+969773-2087331,969773,2087331,UNSURE,media,A solo muestra pantalla con Magis sin el aparato; B stick tipo Fire TV 4K; no se ve el modelo de A
+969928-2087331,969928,2087331,UNSURE,media,A solo muestra pantalla con Magis sin el aparato; B stick tipo Fire TV 4K; no se ve el modelo de A
+972016-2280674,972016,2280674,DIFFERENT,alta,A bus de colección a escala Deportivo Cali; B forro de puerta con escudo; otro producto
+972016-2240452,972016,2240452,DIFFERENT,alta,A bus de colección Deportivo Cali; B gorra verde con escudo; otro producto
+972016-2180332,972016,2180332,DIFFERENT,alta,A bus de colección Deportivo Cali; B tenis infantiles Boss; otra categoría
+972016-2211822,972016,2211822,DIFFERENT,alta,A bus de colección Deportivo Cali; B buso retro América de Cali; otra categoría
+972016-2211825,972016,2211825,DIFFERENT,alta,A bus de colección Deportivo Cali; B buso rojo América de Cali; otra categoría
+972016-1805348,972016,1805348,DIFFERENT,alta,A bus de colección Deportivo Cali; B morral negro con escudo; otro producto
+972016-1695497,972016,1695497,DIFFERENT,alta,A bus de colección Deportivo Cali; B buzo con capucha con escudo bordado; otro producto
+304139-972016,304139,972016,DIFFERENT,alta,A bus plástico genérico con luces y sonido; B bus de colección Deportivo Cali en MDF; otro producto
+972016-2122347,972016,2122347,DIFFERENT,alta,A bus de colección Deportivo Cali; B escudo acrílico con luz neón LED; otro producto
+993617-2103271,993617,2103271,DIFFERENT,alta,A bus de colección Atlético Nacional; B buso rojo con capucha; otra categoría
+91916-993617,91916,993617,DIFFERENT,media,A listado de transporte nacional a $100 con logo de tienda; no es un bus a escala; B bus de colección
+993617-2076089,993617,2076089,DIFFERENT,alta,A bus de colección Nacional; B buso de entrenamiento verde Nacional; otra categoría
+482336-993617,482336,993617,DIFFERENT,media,A listado de servicio de transporte a $100 con ilustración de camión; B bus de colección en MDF
+993617-1629703,993617,1629703,DIFFERENT,alta,A bus de colección Nacional; B botas de cuero café; otra categoría
+304139-993617,304139,993617,DIFFERENT,alta,A bus plástico genérico con luces y sonido; B bus de colección Nacional en MDF; otro producto
+304898-993617,304898,993617,DIFFERENT,alta,A bus a control remoto City Car; B bus de colección Nacional en MDF; otro producto
+993617-2008306,993617,2008306,DIFFERENT,alta,A bus de colección Nacional; B camión dinosaurio transportador de carros; otro juguete
+993617-2170481,993617,2170481,DIFFERENT,alta,A bus de colección Nacional; B llavero de Messi; otro producto
+100726-993617,100726,993617,DIFFERENT,alta,A camper rosado de Barbie; B bus de colección Nacional en MDF; otro juguete
+410564-1481331,410564,1481331,DIFFERENT,alta,A kit GDLITE GD8017MK linterna con panel y 3 bombillos; B reflector solar 600 W con control; otro producto
+1227919-1481331,1227919,1481331,DIFFERENT,alta,A lámpara solar colgante azul redonda; B reflector solar 600 W con panel y control; otro producto
+1481331-1907680,1481331,1907680,DIFFERENT,alta,A reflector solar 600 W con panel; B lámpara solar colgante azul redonda; otro producto
+1481331-2074106,1481331,2074106,DIFFERENT,alta,A reflector solar 600 W con panel; B lámpara solar colgante azul redonda; otro producto
+410564-996705,410564,996705,DIFFERENT,alta,A kit GDLITE linterna con panel y bombillos; B reflector solar 400 W con control; otro producto
+996705-1227919,996705,1227919,DIFFERENT,alta,A reflector solar 400 W con panel; B lámpara solar colgante azul redonda; otro producto
+996705-1907680,996705,1907680,DIFFERENT,alta,A reflector solar 400 W con panel; B lámpara solar colgante azul redonda; otro producto
+996705-2074106,996705,2074106,DIFFERENT,alta,A reflector solar 400 W con panel; B lámpara solar colgante azul redonda; otro producto
+1481331-2150440,1481331,2150440,DIFFERENT,alta,A reflector 600W con panel solar aparte; B lámpara de pared integrada con sensor; otro diseño
+996705-1582344,996705,1582344,DIFFERENT,alta,A reflector 400W con panel separado; B lámpara hexagonal integrada con brazo; otro modelo
+1007765-2090994,1007765,2090994,DIFFERENT,alta,A bus a escala en MDF del Deportivo Cali; B mocasín de mujer; otro tipo de objeto
+1007765-1689367,1007765,1689367,DIFFERENT,alta,A bus a escala en MDF; B bota infantil Kuromi con luces; otro tipo de objeto
+1007765-2103271,1007765,2103271,DIFFERENT,alta,A bus a escala en MDF; B buso con capota rojo; otro tipo de objeto
+1007765-2211822,1007765,2211822,DIFFERENT,alta,A bus a escala en MDF; B buso retro del América de Cali; otro tipo de objeto
+1007765-2211825,1007765,2211825,DIFFERENT,alta,A bus a escala en MDF; B buso rojo retro del América; otro tipo de objeto
+1007765-2211829,1007765,2211829,DIFFERENT,alta,A bus a escala en MDF; B buso retro negro y blanco; otro tipo de objeto
+1007765-1665185,1007765,1665185,DIFFERENT,alta,A bus a escala en MDF; B dijes de equipos de fútbol; otro tipo de objeto
+427736-1007765,427736,1007765,DIFFERENT,alta,A portavasos artesanal forma de chiva; B bus a escala en MDF del Cali; otro objeto
+427737-1007765,427737,1007765,DIFFERENT,alta,A portavasos artesanal forma de chiva cafetera; B bus a escala en MDF del Cali; otro objeto
+357879-1007765,357879,1007765,DIFFERENT,alta,A brillos labiales en tubo; B bus a escala en MDF; otro tipo de objeto
+1007765-1805348,1007765,1805348,DIFFERENT,alta,A bus a escala en MDF del Cali; B morral negro con escudo del Cali; otro objeto
+1018145-2115987,1018145,2115987,DIFFERENT,alta,A bus a escala en MDF de Atlético Nacional; B buso de mujer estampado Prada; otro objeto
+1018145-2076089,1018145,2076089,DIFFERENT,alta,A bus a escala en MDF de Nacional; B buso de entrenamiento verde de Nacional; otro objeto
+91916-1018145,91916,1018145,DIFFERENT,media,A solo logo del proveedor; título y precio 100 indican cargo de transporte; B bus a escala MDF
+304139-1018145,304139,1018145,DIFFERENT,alta,A bus de juguete plástico con luces y sonido; B bus a escala en MDF de Nacional; otro modelo
+28784-1018145,28784,1018145,DIFFERENT,alta,A camibuso blanco WeedGreen; B bus a escala en MDF; otro tipo de objeto
+28787-1018145,28787,1018145,DIFFERENT,alta,A camibuso blanco WeedGreen; B bus a escala en MDF; otro tipo de objeto
+1018145-2103271,1018145,2103271,DIFFERENT,alta,A bus a escala en MDF de Nacional; B buso rojo con capota; otro tipo de objeto
+304898-1018145,304898,1018145,DIFFERENT,alta,A bus plástico a control remoto City Car; B bus a escala en MDF de Nacional; otro modelo
+1018145-2008306,1018145,2008306,DIFFERENT,alta,A bus a escala en MDF; B camión dinosaurio transportador de carros; otro juguete
+1018145-2170481,1018145,2170481,DIFFERENT,alta,A bus a escala en MDF; B llavero de figura de Messi; otro tipo de objeto
+1018145-2207236,1018145,2207236,DIFFERENT,alta,A bus a escala en MDF de Nacional; B bus escolar amarillo a control remoto; otro modelo
+1018870-2236375,1018870,2236375,DIFFERENT,alta,A kit capilar marca Selvática de 4 piezas; B kit Poción con otros envases; otra marca
+1018870-2044478,1018870,2044478,DIFFERENT,alta,A kit de productos capilares Selvática; B kit de cepillo; atomizador y aplicador; otro tipo
+939961-1018870,939961,1018870,DIFFERENT,alta,A kit capilar marca Sadah lila; B kit capilar marca Selvática; otra marca y envases
+1018870-2019484,1018870,2019484,DIFFERENT,alta,A kit capilar Selvática; B kit capilar marca Milagros; otra marca y envases
+1018870-2114335,1018870,2114335,DIFFERENT,alta,A kit de productos capilares Selvática; B kit de cepillo y atomizador; accesorios no cosmético
+1018870-2199124,1018870,2199124,DIFFERENT,alta,A kit capilar Selvática; B kit Sayii Rizo 3 en 1; otra marca y envases
+1018870-2199125,1018870,2199125,DIFFERENT,alta,A kit capilar Selvática; B kit Sayii Rizo 3 en 1 con mascarilla rosa; otra marca
+1018870-1733658,1018870,1733658,UNSURE,media,B foto en blanco sin producto; título genérico de kit capilar; no se puede comparar
+1018870-2234326,1018870,2234326,DIFFERENT,alta,A kit capilar Selvática; B kit corporal infantil Arrurrú; otra marca y uso
+1018870-2159931,1018870,2159931,DIFFERENT,alta,A kit capilar Selvática; B caja de higiene femenina con toallas y jabones; otro producto
+1021044-2039474,1021044,2039474,DIFFERENT,alta,A bus a escala en MDF del Junior; B buso con capota infantil estampado tiburón; otro objeto
+1021044-2039352,1021044,2039352,DIFFERENT,alta,A bus a escala en MDF del Junior; B buso con capota infantil rojo; otro tipo de objeto
+1021044-2039460,1021044,2039460,DIFFERENT,alta,A bus a escala en MDF del Junior; B buso con capota infantil negro; otro tipo de objeto
+1021044-2039350,1021044,2039350,DIFFERENT,alta,A bus a escala en MDF del Junior; B buso con capota infantil verde; otro tipo de objeto
+1021044-1811959,1021044,1811959,DIFFERENT,alta,A bus a escala en MDF del Junior; B monster truck de juguete forma tiburón; otro juguete
+304139-1021044,304139,1021044,DIFFERENT,alta,A bus plástico con luces y sonido; B bus a escala en MDF del Junior; otro modelo
+304898-1021044,304898,1021044,DIFFERENT,alta,A bus plástico a control remoto City Car; B bus a escala en MDF del Junior; otro modelo
+1021044-2207236,1021044,2207236,DIFFERENT,alta,A bus a escala en MDF del Junior; B bus escolar amarillo a control remoto; otro modelo
+100726-1021044,100726,1021044,DIFFERENT,alta,A camper rosado de Barbie; B bus a escala en MDF del Junior; otro juguete
+1021044-2008306,1021044,2008306,DIFFERENT,alta,A bus a escala en MDF; B camión dinosaurio transportador de carros; otro juguete
+1052717-1507782,1052717,1507782,UNSURE,media,A solo foto de prueba de tela 90% blackout sin medida ni ojales; B cortinas con ojales; no se puede comparar
+1052717-2129679,1052717,2129679,UNSURE,media,A solo foto de prueba de tela 90% blackout sin medida; B cortina negra 300x220 100%; no se puede comparar
+1057842-1894953,1057842,1894953,DIFFERENT,alta,A ropón liso rojo piel durazno con cojines; B cobija ovejera estampada de lunas; otro producto
+1057842-2244314,1057842,2244314,DIFFERENT,alta,A ropón liso piel durazno; B cobija con relieve trenzado; otra textura y producto
+214880-1057842,214880,1057842,DIFFERENT,alta,A sábana o manta rosada lisa; B ropón ovejero rojo con cojines; otro producto
+1057842-2135548,1057842,2135548,DIFFERENT,media,A ropón liso piel durazno; B edredón con relieve trenzado en rombos; otra tela y diseño
+1057842-1749224,1057842,1749224,DIFFERENT,alta,A ropón ovejero rojo con cojines; B toallones y juegos de sábanas; otro producto
+478409-1057842,478409,1057842,UNSURE,media,A foto de catálogo genérica de edredón con ovejero blanco; B ovejero rojo y cojines con volante; no confirmable
+1057842-2023134,1057842,2023134,UNSURE,media,B fotos de catálogo genéricas con ovejero blanco y cama queen; A ovejero rojo; talla de A truncada
+1025965-1057842,1025965,1057842,DIFFERENT,alta,A pijama infantil de unicornio; B ropón ovejero de cama; otro tipo de producto
+1057842-1826898,1057842,1826898,DIFFERENT,alta,A ropón ovejero de cama; B tapete estampado floral; otro tipo de producto
+1057842-1827133,1057842,1827133,DIFFERENT,alta,A ropón ovejero de cama; B tapete estampado floral; otro tipo de producto
+1057842-2261660,1057842,2261660,DIFFERENT,alta,A ropón ovejero de cama; B buso tejido de mujer; otro tipo de producto
+658655-1062672,658655,1062672,DIFFERENT,alta,A tenis dama perforado; B combo de bota y morral mostaza; combo y otro calzado
+1062672-2185373,1062672,2185373,DIFFERENT,alta,A combo de bota y morral; B sandalia plateada con hebilla; otro producto
+1062672-1637989,1062672,1637989,DIFFERENT,alta,A combo de bota y morral; B tenis blanco estilo Air Force; otro producto
+222756-1062672,222756,1062672,DIFFERENT,alta,A bota alta licrada negra; B combo de botín y morral mostaza; otro producto
+114082-1062672,114082,1062672,DIFFERENT,alta,A toallitas húmedas para limpiar zapatos; B combo de botín y morral; otro producto
+329799-1062672,329799,1062672,DIFFERENT,alta,A pulidor eléctrico de pies; B combo de botín y morral; otro producto
+1062672-2144283,1062672,2144283,DIFFERENT,alta,A combo de botín y morral; B tenis dorado de cuero para dama; otro producto
+1062672-1834643,1062672,1834643,DIFFERENT,alta,A combo de botín y morral; B zapato de cuero estilo CAT; otro producto
+1062672-1999415,1062672,1999415,DIFFERENT,alta,A combo de botín y morral de dama; B bota azul de caballero estilo CAT; otro producto
+1062672-2219743,1062672,2219743,DIFFERENT,alta,A combo de botín y morral; B parches desodorantes para calzado; otro producto
+1062672-2219764,1062672,2219764,DIFFERENT,alta,A combo de botín y morral; B parches desodorantes para calzado; otro producto
+1062672-1694640,1062672,1694640,DIFFERENT,alta,A combo de botín y morral; B sandalia plana con pedrería; otro producto
+1062672-2204621,1062672,2204621,DIFFERENT,alta,A combo de botín y morral; B tina plegable para pies; otro producto
+1062672-2216580,1062672,2216580,DIFFERENT,alta,combo bota+morral mostaza vs solo morral Vélez bicolor de otro diseño
+1062672-1649253,1062672,1649253,DIFFERENT,alta,combo bota+morral de dama vs tenis azul de hombre suelto
+1062672-1731173,1062672,1731173,DIFFERENT,alta,combo bota+morral vs botín de dama con suela blanca suelto; otro modelo
+1062672-1812614,1062672,1812614,DIFFERENT,alta,combo bota+morral vs bota suelta de otro diseño (sin hebilla)
+1062672-2031710,1062672,2031710,DIFFERENT,alta,combo Vélez bota+morral vs combo CAT bota+bolso manos libres; otra marca y diseño
+407977-1062672,407977,1062672,DIFFERENT,alta,trío bolso manguera+billetera+zapato de gamuza vs combo bota+morral Vélez
+1062672-1890894,1062672,1890894,DIFFERENT,alta,combo bota+morral Vélez vs trío bolso manguera+billetera+zapato de gamuza
+1062672-1144137,1062672,1144137,DIFFERENT,alta,combo bota+morral vs combo morral+billetera sin calzado; otro morral
+369227-1081573,369227,1081573,DIFFERENT,alta,reloj digital deportivo de caucho surtido vs cronógrafo dorado metálico Nepic
+348434-1081573,348434,1081573,DIFFERENT,alta,reloj de dama plateado con cristales Kairos vs cronógrafo dorado Nepic de hombre
+1081573-1752611,1081573,1752611,DIFFERENT,alta,reloj cronógrafo dorado Nepic vs correa metálica negra suelta; accesorio vs producto
+1081573-2085804,1081573,2085804,DIFFERENT,alta,cronógrafo Nepic esfera azul vs Curren 8473 esfera negra de tres agujas; otra marca
+1081573-1425994,1081573,1425994,DIFFERENT,alta,reloj análogo metálico Nepic vs smartwatch redondo con correa de silicona
+579030-1081573,579030,1081573,DIFFERENT,alta,pulso para Garmin Fenix (reloj deportivo) vs reloj cronógrafo dorado Nepic
+1081573-2000325,1081573,2000325,DIFFERENT,alta,Nepic pulso metálico dorado vs Curren 8301 con pulso de cuero; otra marca
+1081573-1846193,1081573,1846193,DIFFERENT,alta,Nepic dorado esfera azul vs Invicta Zeus bicolor esfera blanca; otra marca y caja
+1081573-1950641,1081573,1950641,DIFFERENT,alta,Nepic esfera azul vs Invicta Venom dorado esfera champán; otra marca y esfera
+1081573-2140941,1081573,2140941,DIFFERENT,alta,Nepic pulso metálico vs Invicta con pulso de goma y bisel numerado
+1081573-2092435,1081573,2092435,DIFFERENT,alta,Nepic esfera azul pulso metálico vs Invicta Bolt dorado con pulso blanco de goma
+139469-1081573,139469,1081573,DIFFERENT,alta,smartwatch T500 cuadrado vs reloj análogo cronógrafo dorado Nepic
+431484-1081573,431484,1081573,DIFFERENT,alta,smartwatch T500 cuadrado con correa de silicona vs reloj análogo dorado Nepic
+370624-1121182,370624,1121182,DIFFERENT,alta,buso con capota de algodón perchado vs bus de colección en MDF; solo coincide «bus»
+1121182-2103271,1121182,2103271,DIFFERENT,alta,bus de colección en MDF vs buso urbano con capota; prendas vs juguete
+304139-1121182,304139,1121182,DIFFERENT,alta,bus plástico de juguete con luces y sonido vs bus de colección en MDF personalizado
+1121182-2037665,1121182,2037665,DIFFERENT,alta,bus de colección en MDF vs buso infantil con capota de Cars
+1121182-2122456,1121182,2122456,DIFFERENT,alta,bus de colección en MDF vs buso cuello redondo doble línea
+304898-1121182,304898,1121182,DIFFERENT,alta,bus a control remoto en caja City Car vs bus de colección en MDF
+304535-1121182,304535,1121182,DIFFERENT,alta,autobús musical de dos pisos plástico vs bus de colección de un piso en MDF
+1121182-2008306,1121182,2008306,DIFFERENT,alta,bus de colección en MDF vs camión transportador dinosaurio con rampa
+421979-1121182,421979,1121182,DIFFERENT,alta,chiva típica plástica de juguete vs bus intermunicipal de colección en MDF
+1168012-1740747,1168012,1740747,DIFFERENT,alta,combo reloj G-Force blanco+perfume Versace vs combo de 3 perfumes árabes+perfumero
+1168012-2101320,1168012,2101320,DIFFERENT,alta,combo reloj G-Force+perfume vs set de reloj dorado con joyería en estuche
+1168012-1663223,1168012,1663223,DIFFERENT,alta,combo reloj+perfume vs conjunto de ropa de dama de 3 piezas
+1168012-1756053,1168012,1756053,DIFFERENT,alta,combo reloj+perfume vs conjunto de dama de 3 piezas (chaqueta y pantalón)
+1168012-1874856,1168012,1874856,DIFFERENT,alta,combo reloj+perfume vs conjunto de ropa de dama de 3 piezas
+1168012-2099776,1168012,2099776,DIFFERENT,alta,combo reloj G-Force+Versace Bright Crystal vs solo el perfume; combo vs componente
+1030098-1168012,1030098,1168012,DIFFERENT,alta,combo 3 perfumes Versace+mascarilla vs combo reloj G-Force+un perfume Versace
+1168012-1900595,1168012,1900595,DIFFERENT,alta,combo reloj+perfume vs solo Versace Bright Crystal 90 ml; combo vs componente
+1168012-2149488,1168012,2149488,DIFFERENT,alta,combo reloj+perfume vs solo loción Versace Bright Crystal; combo vs componente
+1168012-2189123,1168012,2189123,DIFFERENT,alta,combo reloj+perfume vs combo de 3 perfumes (Moschino; Good Girl; Versace) con rolones
+722790-1224490,722790,1224490,DIFFERENT,alta,G-Force AT9813 buceo con bisel verde vs G-Force de vestir esfera azul con números romanos
+722791-1224490,722791,1224490,DIFFERENT,alta,G-Force AT9813 buceo bisel negro vs G-Force de vestir esfera azul romana; otro modelo
+722792-1224490,722792,1224490,DIFFERENT,alta,G-Force AT9813 buceo bisel naranja vs G-Force de vestir esfera azul romana; otro modelo
+722794-1224490,722794,1224490,DIFFERENT,alta,G-Force AT9813 negro de buceo vs G-Force plateado de vestir esfera azul romana
+1224490-2152127,1224490,2152127,DIFFERENT,alta,G-Force esfera azul romana vs Kosmo esqueleto turquesa sin romanos; otra marca
+722146-1224490,722146,1224490,DIFFERENT,alta,G-Force AT8661 azul estilo Big Bang con goma vs G-Force de vestir con pulso de acero
+1224490-1935766,1224490,1935766,DIFFERENT,alta,G-Force romano esfera azul vs Winner esqueleto con bisel taquímetro; otra marca
+1224490-2235838,1224490,2235838,DIFFERENT,alta,G-Force romano esfera azul vs Winner esqueleto con bisel taquímetro; otra marca
+1224490-2217555,1224490,2217555,DIFFERENT,alta,G-Force romano esfera azul vs tipo Rolex con bisel de buceo y engranajes dorados
+1224490-2217553,1224490,2217553,DIFFERENT,alta,G-Force plateado esfera azul vs tipo Rolex dorado con bisel negro de buceo
+1182752-1244444,1182752,1244444,DIFFERENT,alta,escalera de inodoro suelta vs combo escalera+tapete de agua; combo vs componente
+1244444-1848657,1244444,1848657,DIFFERENT,alta,combo escalera de inodoro+tapete de agua vs combo gimnasio con piano+tapete de agua
+559316-1244444,559316,1244444,DIFFERENT,alta,escalera de entrenamiento suelta vs combo escalera+tapete de agua; combo vs componente
+1139110-1244444,1139110,1244444,DIFFERENT,alta,combo tapete de agua+cojín moldeador vs combo escalera de inodoro+tapete de agua
+907022-1244444,907022,1244444,DIFFERENT,alta,escalera 3 en 1 plegable suelta vs combo escalera+tapete de agua; otro modelo y combo
+1244444-1524477,1244444,1524477,DIFFERENT,alta,combo escalera+tapete de agua vs escalera con ojos de rana suelta; combo vs componente
+1244444-1707546,1244444,1707546,DIFFERENT,media,misma escalera de asas grises pero A añade tapete de agua; combo vs componente
+1244444-2135146,1244444,2135146,DIFFERENT,alta,combo escalera+tapete de agua vs combo gimnasio+tapete redondo de agua
+946908-1244444,946908,1244444,DIFFERENT,media,escalera plegable parecida suelta vs combo escalera+tapete de agua; combo vs componente
+1244444-2162782,1244444,2162782,DIFFERENT,alta,combo escalera+tapete de agua vs combo corral+pelotas+tapete de espuma
+1244444-1753439,1244444,1753439,DIFFERENT,alta,combo escalera de inodoro+tapete de agua vs gimnasio rosado con piano (combo con tapete)
+329899-1275963,329899,1275963,DIFFERENT,alta,combo 2 depiladoras faciales tipo labial vs masajeador frío/calor+crema depilatoria
+6289-1275963,6289,1275963,DIFFERENT,alta,kit spray depilatorio+aceite vs kit masajeador facial frío/calor+crema depilatoria
+1275963-2124788,1275963,2124788,DIFFERENT,alta,combo masajeador frío/calor+crema vs masajeador de cuello en T suelto; otro aparato
+1275963-2216442,1275963,2216442,DIFFERENT,alta,combo masajeador frío/calor+crema vs masajeador rosado de radiofrecuencia suelto
+1275963-1856607,1275963,1856607,DIFFERENT,alta,combo masajeador frío/calor+crema vs masajeador de cuello en T para papada
+1275963-1640405,1275963,1640405,DIFFERENT,alta,combo masajeador frío/calor+crema depilatoria vs combo masajeador de cuello+molde de hielo
+1275963-1844783,1275963,1844783,DIFFERENT,alta,combo masajeador frío/calor+crema vs masajeador de cuello en T reductor de papada
+1325719-2280973,1325719,2280973,DIFFERENT,alta,combo de 3 máscaras+2 pistolas de hidrogel vs proyector LED de figuras
+1325719-1953806,1325719,1953806,DIFFERENT,alta,combo de máscaras+pistolas de hidrogel vs gemas adhesivas para el rostro
+1325719-2244406,1325719,2244406,DIFFERENT,alta,combo de 3 máscaras y 2 pistolas de hidrogel vs capa roja de terciopelo suelta
+1325719-2077207,1325719,2077207,DIFFERENT,alta,combo de máscaras y pistolas vs perfume Halloween de J. del Pozo; solo comparten la palabra
+1325719-2145614,1325719,2145614,DIFFERENT,alta,combo de máscaras y pistolas vs enterizo disfraz de Los Increíbles
+1325719-2250010,1325719,2250010,DIFFERENT,alta,combo de máscaras y pistolas vs enterizo disfraz de demonia
+834090-1325719,834090,1325719,DIFFERENT,alta,perfume Halloween de J. del Pozo vs combo de máscaras y pistolas de hidrogel
+1325719-2267528,1325719,2267528,DIFFERENT,alta,combo de máscaras y pistolas vs capa roja con capucha suelta
+1325719-2266836,1325719,2266836,DIFFERENT,alta,combo de 3 máscaras y 2 pistolas vs una máscara de payaso de látex distinta
+1325719-2234336,1325719,2234336,DIFFERENT,alta,combo de máscaras y pistolas vs body disfraz de Los Increíbles
+1317880-1325719,1317880,1325719,DIFFERENT,alta,diadema BOO con telaraña vs combo de máscaras y pistolas de hidrogel
+1325719-1926934,1325719,1926934,DIFFERENT,alta,combo de máscaras y pistolas vs funda decorativa para puerta con arañas
+1325719-1478127,1325719,1478127,DIFFERENT,alta,combo de máscaras y pistolas vs combo de ollas de aluminio con cucharón
+929581-1325719,929581,1325719,DIFFERENT,alta,combo de dos parlantes tipo JBL vs combo de máscaras y pistolas de hidrogel
+932260-1325719,932260,1325719,DIFFERENT,alta,combo cámara de acción y parlante tipo JBL vs combo de máscaras y pistolas de hidrogel
+1325719-1961983,1325719,1961983,DIFFERENT,alta,combo de máscaras y pistolas vs combo KR-718 de reloj; audífonos y consola Hello Kitty
+1325719-2023038,1325719,2023038,DIFFERENT,alta,combo de máscaras y pistolas vs combo PW-002 de consola; diadema y reloj Stitch
+1241838-1325719,1241838,1325719,DIFFERENT,alta,máscara LED suelta de otros diseños vs combo de 3 máscaras y 2 pistolas de hidrogel
+1325719-1965945,1325719,1965945,DIFFERENT,alta,combo fijo de máscaras y pistolas vs caja sorpresa de máscaras LED al azar
+1325719-1935045,1325719,1935045,DIFFERENT,alta,máscara conejo neón suelta vs combo que la incluye con otras 2 máscaras y 2 pistolas; componente
+1325719-2133771,1325719,2133771,DIFFERENT,alta,pistola de hidrogel suelta de otro estampado vs combo de 3 máscaras y 2 pistolas
+1325719-2270022,1325719,2270022,DIFFERENT,alta,pistola de hidrogel mini suelta con gafas vs combo de máscaras y pistolas; componente
+1383691-1970666,1383691,1970666,DIFFERENT,alta,combo espátula ultrasónica y rasuradora 4 en 1 vs cepillo facial de silicona sónico suelto
+13234-1383691,13234,1383691,DIFFERENT,alta,limpiador de silicona en forma de huella vs combo espátula ultrasónica y rasuradora 4 en 1
+99025-1383691,99025,1383691,DIFFERENT,alta,cepillo masajeador 5 en 1 de cabezales rotatorios vs combo espátula ultrasónica y rasuradora
+722098-1383691,722098,1383691,DIFFERENT,alta,rodillo de hielo facial de silicona vs combo espátula ultrasónica y rasuradora 4 en 1
+1383691-1826654,1383691,1826654,DIFFERENT,alta,combo de aparatos faciales vs loción facial limpiadora Herbacol 250 ml
+1206763-1383691,1206763,1383691,DIFFERENT,alta,espátula ultrasónica suelta vs combo que la suma a una rasuradora 4 en 1; componente vs combo
+1383691-1577939,1383691,1577939,DIFFERENT,alta,combo espátula ultrasónica y rasuradora 4 en 1 vs la espátula sola; combo vs componente
+820483-1383691,820483,1383691,DIFFERENT,alta,combo rizador de pestañas y depiladora Flawless vs combo espátula ultrasónica y rasuradora
+1383691-1929007,1383691,1929007,DIFFERENT,alta,combo con rasuradora 4 en 1 vs espátula ultrasónica sola con 2 fundas; combo vs componente
+1383691-2204475,1383691,2204475,DIFFERENT,alta,combo con rasuradora 4 en 1 vs espátula ultrasónica suelta; combo vs componente
+1383691-2176021,1383691,2176021,DIFFERENT,alta,combo espátula ultrasónica y rasuradora 4 en 1 vs combo cojín masajeador cervical y depiladora
+1383691-1835716,1383691,1835716,DIFFERENT,alta,combo con rasuradora 4 en 1 vs espátula peeling ultrasónica suelta; combo vs componente
+1383691-1868582,1383691,1868582,DIFFERENT,alta,combo espátula y rasuradora 4 en 1 vs combo de depiladoras tipo Flawless facial y de cejas
+1383691-2228232,1383691,2228232,DIFFERENT,alta,combo espátula y rasuradora 4 en 1 vs combo depiladora de cejas y lápiz labial 4 colores
+596064-1426029,596064,1426029,DIFFERENT,alta,mochila rígida facetada tipo casco con ojos LED vs morral con pantalla LED y tela estampada
+1426029-1620367,1426029,1620367,DIFFERENT,alta,morral con pantalla LED vs estuche de maquillaje con espejo LED
+1426029-1451260,1426029,1451260,DIFFERENT,alta,morral con pantalla LED vs mochila infantil de peluche conejo con luces y orejas
+1426029-2025248,1426029,2025248,DIFFERENT,alta,morral con pantalla LED vs mochila de peluche levanta orejas infantil
+926330-1426029,926330,1426029,DIFFERENT,alta,lámpara despertador Q con luz RGB y parlante vs morral con pantalla LED
+1276578-1426029,1276578,1426029,DIFFERENT,media,ambos morrales con pantalla LED de píxeles; A cuerpo gris liso con logo y B tela monograma con tachas
+1426029-1667233,1426029,1667233,DIFFERENT,alta,morral con pantalla LED rectangular vs bolso pechero antirrobo con pantalla LED redonda
+1426029-2239683,1426029,2239683,DIFFERENT,alta,morral con pantalla LED vs pechera tipo Dior sin pantalla; solo comparten la tela monograma
+1426029-1873644,1426029,1873644,DIFFERENT,alta,morral con pantalla LED vs morrales de cuero sintético estampados sin pantalla
+613158-1426029,613158,1426029,DIFFERENT,alta,morral de denim con hebillas vs morral con pantalla LED
+1481549-1923974,1481549,1923974,DIFFERENT,alta,combo organeta y tableta LCD dinosaurio vs combo teclado y mouse inalámbrico WB-216
+1481549-2171575,1481549,2171575,DIFFERENT,alta,combo organeta y tableta LCD dinosaurio vs combo teclado y mouse inalámbrico WB-900
+1481549-2074244,1481549,2074244,DIFFERENT,alta,combo organeta y tableta LCD dinosaurio vs combo teclado y mouse de computador
+1481549-1690607,1481549,1690607,DIFFERENT,alta,combo organeta y tableta LCD dinosaurio vs combo teclado y mouse inalámbrico de colores
+1481549-1896927,1481549,1896927,DIFFERENT,alta,combo organeta y tableta LCD dinosaurio vs caja fuerte digital con teclado
+1481549-1591130,1481549,1591130,DIFFERENT,alta,combo organeta y tableta LCD dinosaurio vs combo teclado y mouse alámbrico Teclop
+1481549-1726737,1481549,1726737,DIFFERENT,alta,combo organeta y tableta LCD dinosaurio vs combo teclado y mouse alámbrico Teclop
+1481549-1606839,1481549,1606839,DIFFERENT,alta,combo organeta y tableta LCD dinosaurio vs combo teclado y mouse inalámbrico TJ-808
+1481549-2135184,1481549,2135184,DIFFERENT,alta,tableta LCD dinosaurio suelta vs combo que la suma a una organeta; componente vs combo
+1481549-2099814,1481549,2099814,DIFFERENT,alta,combo organeta y tableta LCD vs piano de 61 teclas MQ-6106 con micrófono suelto
+1481549-1900853,1481549,1900853,DIFFERENT,alta,combo organeta y tableta LCD vs piano infantil rosado con patas; banco y micrófono
+1481549-1987804,1481549,1987804,DIFFERENT,alta,combo organeta y tableta LCD vs teclado electrónico de 61 teclas con atril suelto
+538258-1481549,538258,1481549,DIFFERENT,alta,tabletas LCD dinosaurio y unicornio sueltas vs combo de organeta y tableta dinosaurio
+502819-1481549,502819,1481549,DIFFERENT,alta,organeta de 37 teclas con micrófono suelta vs combo organeta y tableta LCD dinosaurio
+924725-1481549,924725,1481549,DIFFERENT,alta,organeta blanca estampada suelta vs combo organeta negra y tableta LCD dinosaurio
+1481549-2212056,1481549,2212056,DIFFERENT,alta,combo organeta y tableta LCD vs combo tabla de picar y taza mezcladora de cocina
+1077069-1550475,1077069,1550475,VARIANT,media,misma estrella de peluche saltarina con la cara enojada bordada; B pack de 6 colores vs A por unidad
+1550475-1956384,1550475,1956384,DIFFERENT,alta,estrellas de peluche enojadas vs cepillo limpiador de película de aceite para vidrios; solo comparten marco Dropi Cup
+1550475-1851825,1550475,1851825,DIFFERENT,alta,estrellas de peluche enojadas vs body splash Kattobitas Sofi; solo comparten marco Dropi Cup
+1550475-1963396,1550475,1963396,DIFFERENT,alta,estrellas de peluche enojadas vs pistolas de confeti x50; solo comparten marco Dropi Cup
+987008-1550475,987008,1550475,DIFFERENT,alta,jabón de feromonas en barra vs estrellas de peluche enojadas; solo comparten marco Dropi Cup
+1550475-1963388,1550475,1963388,DIFFERENT,alta,estrellas de peluche enojadas vs blíster de confeti para fiesta; solo comparten marco Dropi Cup
+1550475-1987453,1550475,1987453,DIFFERENT,alta,estrellas de peluche enojadas vs lámpara estrella de 6 barras LED con trípode
+1550475-2060295,1550475,2060295,DIFFERENT,alta,estrellas de peluche enojadas vs lámpara estrella de 6 barras LED con trípode
+1550475-2060717,1550475,2060717,DIFFERENT,alta,estrellas de peluche enojadas vs lámpara estrella de 6 barras LED con trípode
+1550475-2078302,1550475,2078302,DIFFERENT,alta,estrellas de peluche enojadas vs lámpara estrella de 6 barras LED con trípode
+1566074-2091229,1566074,2091229,DIFFERENT,alta,A bandolera de corcho estampado con tapa; B bolso de mano de cuero liso con asa superior
+1566074-1750408,1566074,1750408,DIFFERENT,alta,A bandolera de corcho estampado; B bolso de cuero liso con borlas; otro diseño
+1566074-2238219,1566074,2238219,DIFFERENT,alta,A bandolera de corcho estampado; B bolso de cuero liso con correa tejida; otro modelo
+1566074-1997128,1566074,1997128,DIFFERENT,alta,A bandolera de corcho; B bolso tipo tote con asas cortas; otro modelo
+1556561-1566074,1556561,1566074,DIFFERENT,alta,A botín de cuero; B cartera de corcho; otro tipo de artículo
+1566074-2187180,1566074,2187180,DIFFERENT,alta,A cartera de corcho; B zapatilla de plataforma con cordones; otro tipo de artículo
+1566074-2192826,1566074,2192826,DIFFERENT,alta,A cartera de corcho; B zapatilla de plataforma con cordones; otro tipo de artículo
+1566074-1951140,1566074,1951140,DIFFERENT,alta,A cartera de corcho; B babucha estampada; otro tipo de artículo
+1566074-2144010,1566074,2144010,DIFFERENT,alta,A cartera de corcho; B botín chelsea con tachas; otro tipo de artículo
+1566074-2042690,1566074,2042690,DIFFERENT,alta,A cartera de corcho; B blusa de mujer; otro tipo de artículo
+1566074-2152856,1566074,2152856,DIFFERENT,alta,A cartera de corcho; B tenis deportivos; otro tipo de artículo
+1566074-1820416,1566074,1820416,DIFFERENT,alta,A cartera de corcho; B tenis deportivos; otro tipo de artículo
+1566074-2179724,1566074,2179724,DIFFERENT,alta,A cartera de corcho; B tenis deportivos; otro tipo de artículo
+1566074-1826333,1566074,1826333,DIFFERENT,alta,A cartera de corcho; B tenis deportivos; otro tipo de artículo
+1566074-2074328,1566074,2074328,DIFFERENT,alta,A cartera de corcho; B tenis blancos; otro tipo de artículo
+223690-1566074,223690,1566074,DIFFERENT,alta,A bota de cordones y cremallera; B cartera de corcho; otro tipo de artículo
+1566074-2213498,1566074,2213498,DIFFERENT,alta,A cartera de corcho; B tenis blancos; otro tipo de artículo
+376576-1566074,376576,1566074,DIFFERENT,alta,A cartera acolchada con cadena y broche dorado; B bandolera de corcho estampado; otro diseño
+1566074-2187561,1566074,2187561,DIFFERENT,alta,A cartera de corcho; B joyero de corcho con cremallera; otro tipo de artículo
+1071508-1566074,1071508,1566074,DIFFERENT,alta,A bolso de paja con tapa negra y aro dorado; B bandolera de corcho estampado; otro diseño
+1566074-1993755,1566074,1993755,DIFFERENT,alta,A bandolera de corcho con tapa; B bolso de hombro con asas y estampado tribal; otro modelo
+896725-1566074,896725,1566074,DIFFERENT,alta,A bolso café liso con pespunte y medalla; B bandolera de corcho estampado; otro diseño
+1573726-1593587,1573726,1593587,DIFFERENT,alta,A funda negra con figuras Karl y gato en relieve; B funda cebra con cordón iPhone 16 Pro; otro diseño
+123629-1593587,123629,1593587,DIFFERENT,alta,A funda transparente lisa iPhone 12; B funda cebra Karl Lagerfeld con cordón iPhone 16 Pro
+283735-1593587,283735,1593587,DIFFERENT,alta,A funda transparente con marco rojo y estampado Karol G; B funda cebra Karl Lagerfeld; otro diseño
+284526-1593587,284526,1593587,DIFFERENT,alta,A funda con marco rojo y estampado Karol G; B funda cebra Karl Lagerfeld con cordón; otro diseño
+283742-1593587,283742,1593587,DIFFERENT,alta,A funda con marco rojo y estampado Karol G; B funda cebra Karl Lagerfeld con cordón; otro diseño
+1593587-1655265,1593587,1655265,DIFFERENT,alta,A funda cebra Karl Lagerfeld iPhone 16 Pro; B funda transparente lisa iPhone 11 Pro Max
+1593587-2238163,1593587,2238163,DIFFERENT,alta,A funda cebra Karl Lagerfeld iPhone 16 Pro; B funda transparente MagSafe iPhone 17 Pro Max
+1593587-2238164,1593587,2238164,DIFFERENT,alta,A funda cebra Karl Lagerfeld iPhone 16 Pro; B funda transparente MagSafe iPhone 17 Pro
+1593587-2220343,1593587,2220343,DIFFERENT,alta,A funda de celular cebra Karl Lagerfeld; B tenis blancos Karl; otro tipo de artículo
+1572283-1593587,1572283,1593587,DIFFERENT,alta,A kit de fundas con borde de color; B funda cebra Karl Lagerfeld con cordón; otro producto
+1623918-1895046,1623918,1895046,DIFFERENT,alta,A tenis Balenciaga Cargo tipo trail; B tenis Skechers blancos con logo S; otro modelo y marca
+1623918-2151674,1623918,2151674,DIFFERENT,alta,A tenis Balenciaga Cargo blanco hueso; B New Balance 530 negro y lila; otro modelo y marca
+1061680-1623918,1061680,1623918,DIFFERENT,alta,A pantalón cargo blanco; B tenis Balenciaga Cargo; otro tipo de artículo
+1623918-2083279,1623918,2083279,DIFFERENT,alta,A tenis Balenciaga Cargo; B braga pantalón blanca; otro tipo de artículo
+1623918-2106529,1623918,2106529,DIFFERENT,alta,A Balenciaga Cargo tipo trail; B tenis chunky Balenciaga ref 2-198 con velcro; otro modelo
+891802-1623918,891802,1623918,DIFFERENT,alta,A New Balance 9060 arena; B tenis Balenciaga Cargo; otro modelo y marca
+1623918-1740669,1623918,1740669,DIFFERENT,alta,A Balenciaga Cargo; B New Balance 9060 blanco y negro caballero; otro modelo y marca
+1623918-1903951,1623918,1903951,DIFFERENT,alta,A Balenciaga Cargo; B Nike V2K gris; otro modelo y marca
+825441-1623918,825441,1623918,DIFFERENT,alta,A pantalón cargo de mujer; B tenis Balenciaga Cargo; otro tipo de artículo
+304139-1626471,304139,1626471,DIFFERENT,alta,A bus de juguete genérico con luces; B bus de colección Cootransmayo decorado; otro producto
+1626471-2103271,1626471,2103271,DIFFERENT,alta,A bus de colección Cootransmayo; B buso con capota; otro tipo de artículo
+304898-1626471,304898,1626471,DIFFERENT,alta,A bus a control remoto en caja City Car; B bus de colección Cootransmayo; otro producto
+1626471-2122456,1626471,2122456,DIFFERENT,alta,A bus de colección Cootransmayo; B buso de franja; otro tipo de artículo
+902997-1626471,902997,1626471,DIFFERENT,alta,A tetero o botella infantil en forma de bus; B bus de colección Cootransmayo; otro tipo
+414899-1626471,414899,1626471,DIFFERENT,alta,A lámpara de escritorio con base de bus; B bus de colección Cootransmayo; otro tipo
+304923-1626471,304923,1626471,DIFFERENT,alta,A camión cisterna de juguete en caja; B bus de colección Cootransmayo; otro producto
+421979-1626471,421979,1626471,DIFFERENT,alta,A chiva típica de plástico; B bus de colección Cootransmayo; otro producto
+304868-1626471,304868,1626471,DIFFERENT,alta,A camión cisterna a control remoto; B bus de colección Cootransmayo; otro producto
+304139-1637331,304139,1637331,DIFFERENT,alta,A bus de juguete genérico con luces; B bus de colección DIM Medellín; otro producto
+1637331-1851963,1637331,1851963,DIFFERENT,alta,A bus de colección DIM Medellín; B chaqueta cuello alto del DIM; otro tipo de artículo
+1637331-1851913,1637331,1851913,DIFFERENT,alta,A bus de colección DIM Medellín; B buzo con capota del DIM; otro tipo de artículo
+1637331-1902243,1637331,1902243,DIFFERENT,alta,A bus de colección DIM Medellín; B tractomula de juguete con contenedor; otro producto
+304898-1637331,304898,1637331,DIFFERENT,alta,A bus a control remoto City Car; B bus de colección DIM Medellín; otro producto
+1637331-1760126,1637331,1760126,DIFFERENT,alta,A bus de colección DIM Medellín; B balón de peluche Millonarios; otro tipo de artículo
+1637331-1903867,1637331,1903867,DIFFERENT,alta,A bus de colección DIM Medellín; B tractomula niñera con carritos; otro producto
+899222-1637331,899222,1637331,DIFFERENT,alta,A señuelo de pesca; B bus de colección DIM Medellín; otro tipo de artículo
+1637331-2122456,1637331,2122456,DIFFERENT,alta,A bus de colección DIM Medellín; B buso de franja; otro tipo de artículo
+304535-1637331,304535,1637331,DIFFERENT,alta,A bus musical de dos pisos en caja; B bus de colección DIM Medellín de un piso; otro producto
+1577728-1637408,1577728,1637408,DIFFERENT,alta,A gorra verde de Atlético Nacional; B bus de colección de Nacional; otro tipo de artículo
+1637408-2263596,1637408,2263596,DIFFERENT,alta,A bus de colección de Nacional; B camiseta de Nacional 1.1; otro tipo de artículo
+1637408-2186029,1637408,2186029,DIFFERENT,alta,A bus de colección de Nacional; B plumón o cubrelecho de Nacional; otro tipo de artículo
+1637408-1646128,1637408,1646128,DIFFERENT,alta,A bus de colección de Nacional; B camiseta de Nacional para niño; otro tipo de artículo
+1637408-2087195,1637408,2087195,DIFFERENT,alta,A bus de colección de Nacional; B camiseta verde de Nacional; otro tipo de artículo
+1637408-2104505,1637408,2104505,DIFFERENT,alta,A bus de colección de Nacional; B camiseta local de Nacional 1.1; otro tipo de artículo
+1637408-2149864,1637408,2149864,DIFFERENT,alta,A bus de colección de Nacional; B buso Nike tres colores; otro tipo de artículo
+304139-1637408,304139,1637408,DIFFERENT,alta,A bus de juguete genérico con luces; B bus de colección de Nacional; otro producto
+1637408-2216634,1637408,2216634,DIFFERENT,alta,A bus de colección de Nacional; B combo de jarro escarchado y llaveros de Nacional; otro producto
+1637408-2155532,1637408,2155532,DIFFERENT,alta,A bus de colección de Nacional; B camiseta de Nacional tipo jugador; otro tipo de artículo
+803445-1646564,803445,1646564,DIFFERENT,alta,girasol de crochet suelto vs ramo de tulipanes con muñeco Spiderman de crochet
+1646564-2089754,1646564,2089754,DIFFERENT,alta,ramo de crochet Spiderman vs botas de cuero Brahma
+386370-1646564,386370,1646564,DIFFERENT,alta,cuadro de 5 paneles con ciervo vs ramo de crochet Spiderman
+673150-1646564,673150,1646564,DIFFERENT,alta,globo burbuja con rosa y luces vs ramo de crochet Spiderman
+540212-1646564,540212,1646564,DIFFERENT,alta,guante lanzador de dardos Spiderman vs ramo de crochet
+845260-1646564,845260,1646564,DIFFERENT,alta,cuadro de 5 paneles de perro vs ramo de crochet Spiderman
+847190-1646564,847190,1646564,DIFFERENT,alta,lienzo de elefante acuarela vs ramo de crochet Spiderman
+847208-1646564,847208,1646564,DIFFERENT,alta,lienzo de rostro vs ramo de crochet Spiderman
+133696-1646564,133696,1646564,DIFFERENT,alta,globo metalizado 4D de Spiderman vs ramo de crochet
+779980-1646564,779980,1646564,DIFFERENT,alta,llavero de figura Spiderman vs ramo de crochet
+1648845-1843539,1648845,1843539,DIFFERENT,alta,2 frascos de mascarilla íntima Derman vs combo de perfumes de marca y atomizadores
+1648845-2017696,1648845,2017696,DIFFERENT,alta,mascarilla íntima Derman x2 vs combo de bolso antirrobo; audífonos y smartwatch
+1648845-1655107,1648845,1655107,DIFFERENT,alta,mascarilla íntima Derman x2 vs audífonos inalámbricos con estuche
+1648845-2161102,1648845,2161102,DIFFERENT,alta,mascarilla íntima Derman x2 vs combo de smartwatch y audífonos
+768704-1648845,768704,1648845,DIFFERENT,alta,combo deportivo de bandas y masajeador vs mascarilla íntima Derman x2
+1648845-1734022,1648845,1734022,DIFFERENT,alta,mascarilla íntima Derman vs crema antiverrugas Luminiix; otra marca y función
+1648845-2198089,1648845,2198089,DIFFERENT,alta,mascarilla íntima Derman vs gotero antiverrugas Berruguin; otra marca y función
+241872-1648845,241872,1648845,DIFFERENT,alta,crema antiverrugas Luminiix vs mascarilla íntima Derman x2
+1114094-1648845,1114094,1648845,DIFFERENT,alta,espuma despigmentante Luminia con caja vs mascarilla íntima Derman x2
+1648845-1853376,1648845,1853376,DIFFERENT,alta,mascarilla íntima Derman x2 vs espuma despigmentante Luminia
+1654151-1672812,1654151,1672812,DIFFERENT,alta,gabán largo de paño vs blazer corto de dril con pañuelo
+1654151-1926995,1654151,1926995,DIFFERENT,media,mismo estilo genérico de gabán de paño pero otra confección y otras fotos; nada confirma la misma prenda
+1654151-1762359,1654151,1762359,DIFFERENT,alta,gabán largo de paño vs blazer corto en punta de roma
+1654151-1906083,1654151,1906083,DIFFERENT,alta,gabán de paño vs chaqueta deportiva impermeable con franjas
+1654151-2050917,1654151,2050917,DIFFERENT,alta,gabán de paño suelto vs conjunto blazer más pantalón
+1654151-2214620,1654151,2214620,DIFFERENT,alta,gabán de paño vs jean clásico de hombre
+1654151-2214670,1654151,2214670,DIFFERENT,alta,gabán de paño vs jean skinny negro
+215101-1654151,215101,1654151,DIFFERENT,alta,café con ganoderma en sobres vs gabán de paño de hombre
+1654151-2214270,1654151,2214270,DIFFERENT,alta,gabán de paño vs tenis tipo Vans
+1654586-2260643,1654586,2260643,DIFFERENT,media,chaqueta de gamuza con ovejera blanca vs chaqueta de cuero con cuello ovejero negro
+1654586-1900321,1654586,1900321,DIFFERENT,alta,chaqueta trucker de gamuza con ovejera vs buzo gris con capota y forro ovejero
+83403-1654586,83403,1654586,DIFFERENT,media,mismo estilo trucker de gamuza con cuello ovejero; otra confección; botones cobre vs broches plateados
+1654586-2228019,1654586,2228019,DIFFERENT,alta,trucker de hombre con botones vs chaqueta de dama con cremallera y ovejera en puños
+1654586-1909271,1654586,1909271,DIFFERENT,alta,trucker con botones de gamuza negra vs chaqueta camel con cremallera frontal
+1654586-2270637,1654586,2270637,DIFFERENT,alta,trucker de gamuza con botones vs aviadora de cuero tex con cremallera y correas
+954508-1654586,954508,1654586,DIFFERENT,alta,chaqueta ovejera en jean vs chaqueta ovejera en gamuza; otro material
+822273-1654586,822273,1654586,DIFFERENT,alta,chaqueta corta de dama con cremallera y ovejera vs trucker de hombre con botones
+89293-1654586,89293,1654586,DIFFERENT,alta,sandalia de gamuza con lazo vs chaqueta de gamuza ovejera
+1654586-1907543,1654586,1907543,DIFFERENT,alta,trucker de hombre con ovejera vs chaqueta corta de dama sin ovejera
+1654586-1670509,1654586,1670509,DIFFERENT,alta,chaqueta de gamuza ovejera vs tenis Converse de plataforma
+83273-1654776,83273,1654776,DIFFERENT,alta,chaqueta de cuero tex blanca con bolsillos de cremallera vs chaqueta acolchada tipo Columbia
+106995-1654776,106995,1654776,DIFFERENT,alta,chaqueta de dama tipo jean forrada vs chaqueta acolchada de hombre
+107315-1654776,107315,1654776,DIFFERENT,alta,chaqueta corta de dama tipo torero vs chaqueta acolchada de hombre
+83386-1654776,83386,1654776,DIFFERENT,alta,chaqueta de cuero tex con franjas en manga vs chaqueta acolchada tipo Columbia
+1654776-2271816,1654776,2271816,DIFFERENT,alta,chaqueta acolchada mostaza vs bomber negra con cinta estampada en manga
+1654776-2279783,1654776,2279783,DIFFERENT,alta,chaqueta acolchada de hombre vs parka impermeable de dama con capota
+1654776-2083444,1654776,2083444,DIFFERENT,alta,chaqueta acolchada de hombre vs chaqueta beisbolera corta de dama
+1654776-1755491,1654776,1755491,DIFFERENT,alta,chaqueta acolchada de nylon vs chaqueta de cuerotex tipo moto
+1654776-1728861,1654776,1728861,DIFFERENT,alta,acolchada tipo Columbia mostaza vs acolchada Polo azul con otro acolchado y parche
+1654776-1906083,1654776,1906083,DIFFERENT,alta,chaqueta acolchada lisa vs chaqueta deportiva bicolor con franjas
+1329426-1654776,1329426,1654776,DIFFERENT,alta,chaqueta tipo cuero estilo moto vs chaqueta acolchada de nylon tipo Columbia
+1123603-1654776,1123603,1654776,DIFFERENT,alta,acolchada con capota gris y franjas vs acolchada de cuello alto sin capota
+1654776-1924950,1654776,1924950,DIFFERENT,alta,acolchada sin capota tipo Columbia vs impermeable con capota y ovejero
+289824-1654776,289824,1654776,DIFFERENT,alta,chaqueta tipo jean negra con manga estampada vs chaqueta acolchada
+1654776-1837003,1654776,1837003,DIFFERENT,alta,acolchada lisa sin capota vs impermeable negra con capota y parche
+1654776-2118527,1654776,2118527,DIFFERENT,alta,acolchada tipo Columbia vs cortavientos de la Selección Colombia con capota
+597017-1654776,597017,1654776,DIFFERENT,alta,acolchadas con capota tipo The North Face vs acolchada sin capota tipo Columbia
+1654776-2020745,1654776,2020745,DIFFERENT,alta,chaqueta acolchada vs camiseta de fútbol de Colombia
+1655922-1900321,1655922,1900321,VARIANT,media,mismo buso acolchado con capota ovejera y bordado 79 INSPIRED; cambia el color rojo vs gris
+1655922-1906083,1655922,1906083,DIFFERENT,alta,buso acolchado rojo con capota vs chaqueta deportiva bicolor con franjas
+1655922-1685057,1655922,1685057,DIFFERENT,alta,buso acolchado rojo con bordado 79 vs chaqueta impermeable beige con capota y cremallera cubierta
+1655922-1837003,1655922,1837003,DIFFERENT,alta,buso acolchado con bordado 79 vs impermeable negra con parche y bolsillos de pecho
+1655922-1900398,1655922,1900398,DIFFERENT,alta,buso acolchado rojo con bordado 79 vs impermeable azul con capota negra
+846973-1655922,846973,1655922,DIFFERENT,alta,cuadro navideño de 5 piezas vs buso ovejero de hombre
+1655922-2002101,1655922,2002101,DIFFERENT,alta,buso ovejero con capota vs ruana de lana a rayas
+1655922-2142710,1655922,2142710,DIFFERENT,alta,buso ovejero vs afeitadora VGR V-390
+1655922-2142711,1655922,2142711,DIFFERENT,alta,buso ovejero vs afeitadora VGR V-390
+107315-1663024,107315,1663024,DIFFERENT,alta,chaqueta jean negra corta forrada en ovejero vs chaqueta jean licrada azul claro sin forro
+1663024-2270637,1663024,2270637,DIFFERENT,alta,chaqueta jean licrada de dama vs aviadora de cuero tex de hombre
+106995-1663024,106995,1663024,DIFFERENT,alta,chaqueta jean negra con cuello ovejero vs chaqueta jean licrada azul claro sin forro
+1663024-2271485,1663024,2271485,DIFFERENT,alta,chaqueta jean azul clara vs chaqueta aviadora cuerotex café con cuello ovejero
+83414-1663024,83414,1663024,DIFFERENT,alta,chaqueta cuerotex negra con cremallera vs chaqueta jean azul clara con botones
+1663024-2083444,1663024,2083444,DIFFERENT,alta,chaqueta jean clásica vs chaqueta beisbolera con parches y mangas marfil
+1663024-2217876,1663024,2217876,DIFFERENT,media,jean claro liso vs jean oscuro con pliegues verticales tipo trucker; otro modelo
+1663024-1906617,1663024,1906617,DIFFERENT,alta,chaqueta jean azul clara vs chaqueta cuerotex negra
+1653454-1663024,1653454,1663024,DIFFERENT,media,A crop con dobladillo deshilachado y rotos; B jean liso más largo sin rotos
+655570-1663024,655570,1663024,DIFFERENT,media,A jean con rotos y desgastes; B jean claro liso sin rotos; otro diseño
+1663024-2260643,1663024,2260643,DIFFERENT,alta,chaqueta jean de dama vs chaqueta de cuero negra de hombre con cuello ovejero
+643489-1663024,643489,1663024,DIFFERENT,alta,camisa blusa de jean entallada vs chaqueta jean
+655574-1663024,655574,1663024,DIFFERENT,alta,chaleco jean sin mangas con rotos vs chaqueta jean de manga larga
+1663024-2271694,1663024,2271694,DIFFERENT,alta,chaqueta jean azul clara vs chaqueta de gamuza café con bolsillos cargo
+1663024-2263610,1663024,2263610,DIFFERENT,alta,chaqueta jean de dama vs combo x2 pantalón jean Levis 511
+1663024-2200198,1663024,2200198,DIFFERENT,alta,chaqueta jean manga larga vs chaqueta crop manga corta froster con bermuda biker
+1689564-1843256,1689564,1843256,DIFFERENT,alta,peluche gata blanca con moño vs pantalón jogger rosado
+1128808-1689564,1128808,1689564,DIFFERENT,alta,oso gigante lila (y Angela rosada) vs peluche gata blanca con moño fucsia
+1689564-2262801,1689564,2262801,DIFFERENT,alta,peluche gata blanca con moño vs oso gigante rosado con lazo
+569185-1689564,569185,1689564,DIFFERENT,alta,oso gigante crema vs peluche gata blanca con moño fucsia
+614179-1689564,614179,1689564,DIFFERENT,alta,oso gigante rosado vs peluche gata blanca con moño fucsia
+1689564-2126323,1689564,2126323,DIFFERENT,alta,peluche gata blanca vs peluches Stitch y Angela
+1689564-2240810,1689564,2240810,DIFFERENT,alta,peluche gata blanca grande vs morral peluche gato negro y blanco
+1689564-2240829,1689564,2240829,DIFFERENT,alta,peluche gata blanca grande vs morrales peluche gato gris y negro
+457288-1689564,457288,1689564,DIFFERENT,alta,pijama navideña camiseta y pantalón vs peluche gata blanca
+1689564-2138270,1689564,2138270,DIFFERENT,alta,peluche gata blanca vs tapete peludo de rayas en zigzag
+1113180-1716439,1113180,1716439,DIFFERENT,alta,combo bolso Vélez + correa + billetera + reloj digital vs reloj SKMEI suelto
+1716439-1911164,1716439,1911164,DIFFERENT,alta,esfera 3TIME con subesfera cuadrada vs reloj rojo América con tres subesferas; otro modelo
+1716439-1971776,1716439,1971776,VARIANT,media,mismo SKMEI 3TIME 3BAR: subesfera cuadrada y correa estriada; A esferas rojizas B grises
+1253331-1716439,1253331,1716439,DIFFERENT,alta,SKMEI tipo G-shock con números 12 3 9 vs SKMEI 3TIME de subesfera cuadrada
+723916-1716439,723916,1716439,DIFFERENT,alta,cronógrafo G-Force con bisel plateado vs SKMEI 3TIME negro
+459129-1716439,459129,1716439,DIFFERENT,alta,SKMEI rectangular con pulso metálico vs SKMEI redondo con correa de silicona
+1716439-2143241,1716439,2143241,DIFFERENT,alta,reloj deportivo vs gafas Oakley con estuche
+1716439-1728777,1716439,1728777,DIFFERENT,alta,SKMEI redondo 3TIME vs Naviforce octagonal con correa roja; otra marca y modelo
+1716439-2146138,1716439,2146138,DIFFERENT,alta,SKMEI redondo de silicona vs reloj cuadrado tipo Oakley con pulso metálico
+1716439-2240044,1716439,2240044,DIFFERENT,alta,SKMEI analógico digital 3TIME vs reloj digital sport watch correa verde
+1716439-1799533,1716439,1799533,DIFFERENT,alta,SKMEI de silicona vs cronógrafo Curren con pulso metálico
+1725477-1893044,1725477,1893044,DIFFERENT,alta,combo reloj Marine encendedor dorado vs combo smartwatch Q10 Ultra + audífonos
+1057473-1725477,1057473,1725477,DIFFERENT,alta,reloj de dama esfera estrellada + pulsera vs combo reloj Marine encendedor dorado
+1725477-2280566,1725477,2280566,DIFFERENT,alta,combo reloj Marine encendedor vs reloj Poedagar + llavero
+1725477-1985640,1725477,1985640,DIFFERENT,alta,combo reloj Marine encendedor dorado vs smartwatch redondo de dama (foto diminuta)
+1725477-2169582,1725477,2169582,DIFFERENT,alta,combo reloj Marine encendedor vs combo smartwatch + canguro + audífonos + termo
+202925-1725477,202925,1725477,DIFFERENT,alta,reloj encendedor de gas plateado vs combo reloj Marine dorado con encendedor USB + DR-10
+337108-1725477,337108,1725477,DIFFERENT,alta,reloj encendedor de gas plateado vs combo reloj Marine dorado con encendedor USB + DR-10
+1725477-1970234,1725477,1970234,DIFFERENT,alta,combo reloj Marine encendedor dorado vs reloj tipo Rolex con correa de goma
+1725477-2217555,1725477,2217555,DIFFERENT,alta,combo reloj Marine encendedor vs reloj automático tipo Rolex esqueleto con pulso metálico
+1725477-1993121,1725477,1993121,DIFFERENT,alta,combo reloj de pulsera con encendedor vs encendedor plasma de bolsillo con reloj
+1734627-2194392,1734627,2194392,DIFFERENT,alta,combo taladro + pulidora 68V naranja vs combo pistola de impacto + taladro 48V rojo
+1734627-2179631,1734627,2179631,DIFFERENT,alta,combo taladro + pulidora 68V vs taladro 24V amarillo solo con maletín
+1734627-1970280,1734627,1970280,DIFFERENT,alta,combo taladro + pulidora 68V vs taladro 128V amarillo con kit de brocas
+1734627-2017882,1734627,2017882,DIFFERENT,alta,combo taladro + pulidora 68V vs taladro 24V amarillo con kit de brocas
+1734627-2017879,1734627,2017879,DIFFERENT,alta,combo taladro + pulidora 68V vs taladro 24V azul con maletín de brocas
+1734627-2055030,1734627,2055030,DIFFERENT,alta,combo taladro + pulidora 68V vs taladro 24V azul con maletín de brocas
+1749687-2202118,1749687,2202118,DIFFERENT,alta,combo cepillo LED rojo/azul + quita horquillas vs cepillo de vapor blanco suelto
+1749687-1988852,1749687,1988852,DIFFERENT,alta,combo cepillo LED + quita horquillas vs combo plancha + cepillo secador aguacate
+502007-1749687,502007,1749687,DIFFERENT,alta,combo plancha + cepillo secador aguacate vs combo cepillo LED + quita horquillas
+1705937-1749687,1705937,1749687,DIFFERENT,alta,combo cepillo de vapor para mascota + pelota para gato vs combo capilar LED + quita horquillas
+947870-1749687,947870,1749687,DIFFERENT,alta,combo cepillo secador + onduladores en espiral vs combo cepillo LED + quita horquillas
+1636868-1749687,1636868,1749687,DIFFERENT,alta,combo cepillo secador + plancha nano titanium vs combo cepillo LED + quita horquillas
+1749687-1967785,1749687,1967785,DIFFERENT,alta,combo capilar cepillo LED + quita horquillas vs combo con mini cámara espía
+1749687-2055472,1749687,2055472,DIFFERENT,alta,mismo cepillo LED con vapor pero A es combo + quita horquillas; B cepillo suelto
+1749687-1953669,1749687,1953669,DIFFERENT,alta,mismo cepillo LED con vapor pero A es combo + quita horquillas; B cepillo suelto
+1749687-2268285,1749687,2268285,DIFFERENT,alta,mismo cepillo LED con vapor pero A es combo + quita horquillas; B cepillo suelto
+1720702-1749687,1720702,1749687,DIFFERENT,alta,A cepillo LED con vapor suelto; B el mismo cepillo en combo + quita horquillas
+1749687-1893546,1749687,1893546,DIFFERENT,alta,mismo cepillo LED con vapor pero A es combo + quita horquillas; B cepillo suelto

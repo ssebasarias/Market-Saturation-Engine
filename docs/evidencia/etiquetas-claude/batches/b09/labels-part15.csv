@@ -1,0 +1,71 @@
+pair_id,pid_a,pid_b,label,confidence,reason
+803445-1646564,803445,1646564,DIFFERENT,alta,girasol de crochet suelto vs ramo de tulipanes con muñeco Spiderman de crochet
+1646564-2089754,1646564,2089754,DIFFERENT,alta,ramo de crochet Spiderman vs botas de cuero Brahma
+386370-1646564,386370,1646564,DIFFERENT,alta,cuadro de 5 paneles con ciervo vs ramo de crochet Spiderman
+673150-1646564,673150,1646564,DIFFERENT,alta,globo burbuja con rosa y luces vs ramo de crochet Spiderman
+540212-1646564,540212,1646564,DIFFERENT,alta,guante lanzador de dardos Spiderman vs ramo de crochet
+845260-1646564,845260,1646564,DIFFERENT,alta,cuadro de 5 paneles de perro vs ramo de crochet Spiderman
+847190-1646564,847190,1646564,DIFFERENT,alta,lienzo de elefante acuarela vs ramo de crochet Spiderman
+847208-1646564,847208,1646564,DIFFERENT,alta,lienzo de rostro vs ramo de crochet Spiderman
+133696-1646564,133696,1646564,DIFFERENT,alta,globo metalizado 4D de Spiderman vs ramo de crochet
+779980-1646564,779980,1646564,DIFFERENT,alta,llavero de figura Spiderman vs ramo de crochet
+1648845-1843539,1648845,1843539,DIFFERENT,alta,2 frascos de mascarilla íntima Derman vs combo de perfumes de marca y atomizadores
+1648845-2017696,1648845,2017696,DIFFERENT,alta,mascarilla íntima Derman x2 vs combo de bolso antirrobo; audífonos y smartwatch
+1648845-1655107,1648845,1655107,DIFFERENT,alta,mascarilla íntima Derman x2 vs audífonos inalámbricos con estuche
+1648845-2161102,1648845,2161102,DIFFERENT,alta,mascarilla íntima Derman x2 vs combo de smartwatch y audífonos
+768704-1648845,768704,1648845,DIFFERENT,alta,combo deportivo de bandas y masajeador vs mascarilla íntima Derman x2
+1648845-1734022,1648845,1734022,DIFFERENT,alta,mascarilla íntima Derman vs crema antiverrugas Luminiix; otra marca y función
+1648845-2198089,1648845,2198089,DIFFERENT,alta,mascarilla íntima Derman vs gotero antiverrugas Berruguin; otra marca y función
+241872-1648845,241872,1648845,DIFFERENT,alta,crema antiverrugas Luminiix vs mascarilla íntima Derman x2
+1114094-1648845,1114094,1648845,DIFFERENT,alta,espuma despigmentante Luminia con caja vs mascarilla íntima Derman x2
+1648845-1853376,1648845,1853376,DIFFERENT,alta,mascarilla íntima Derman x2 vs espuma despigmentante Luminia
+1654151-1672812,1654151,1672812,DIFFERENT,alta,gabán largo de paño vs blazer corto de dril con pañuelo
+1654151-1926995,1654151,1926995,DIFFERENT,media,mismo estilo genérico de gabán de paño pero otra confección y otras fotos; nada confirma la misma prenda
+1654151-1762359,1654151,1762359,DIFFERENT,alta,gabán largo de paño vs blazer corto en punta de roma
+1654151-1906083,1654151,1906083,DIFFERENT,alta,gabán de paño vs chaqueta deportiva impermeable con franjas
+1654151-2050917,1654151,2050917,DIFFERENT,alta,gabán de paño suelto vs conjunto blazer más pantalón
+1654151-2214620,1654151,2214620,DIFFERENT,alta,gabán de paño vs jean clásico de hombre
+1654151-2214670,1654151,2214670,DIFFERENT,alta,gabán de paño vs jean skinny negro
+215101-1654151,215101,1654151,DIFFERENT,alta,café con ganoderma en sobres vs gabán de paño de hombre
+1654151-2214270,1654151,2214270,DIFFERENT,alta,gabán de paño vs tenis tipo Vans
+1654586-2260643,1654586,2260643,DIFFERENT,media,chaqueta de gamuza con ovejera blanca vs chaqueta de cuero con cuello ovejero negro
+1654586-1900321,1654586,1900321,DIFFERENT,alta,chaqueta trucker de gamuza con ovejera vs buzo gris con capota y forro ovejero
+83403-1654586,83403,1654586,DIFFERENT,media,mismo estilo trucker de gamuza con cuello ovejero; otra confección; botones cobre vs broches plateados
+1654586-2228019,1654586,2228019,DIFFERENT,alta,trucker de hombre con botones vs chaqueta de dama con cremallera y ovejera en puños
+1654586-1909271,1654586,1909271,DIFFERENT,alta,trucker con botones de gamuza negra vs chaqueta camel con cremallera frontal
+1654586-2270637,1654586,2270637,DIFFERENT,alta,trucker de gamuza con botones vs aviadora de cuero tex con cremallera y correas
+954508-1654586,954508,1654586,DIFFERENT,alta,chaqueta ovejera en jean vs chaqueta ovejera en gamuza; otro material
+822273-1654586,822273,1654586,DIFFERENT,alta,chaqueta corta de dama con cremallera y ovejera vs trucker de hombre con botones
+89293-1654586,89293,1654586,DIFFERENT,alta,sandalia de gamuza con lazo vs chaqueta de gamuza ovejera
+1654586-1907543,1654586,1907543,DIFFERENT,alta,trucker de hombre con ovejera vs chaqueta corta de dama sin ovejera
+1654586-1670509,1654586,1670509,DIFFERENT,alta,chaqueta de gamuza ovejera vs tenis Converse de plataforma
+83273-1654776,83273,1654776,DIFFERENT,alta,chaqueta de cuero tex blanca con bolsillos de cremallera vs chaqueta acolchada tipo Columbia
+106995-1654776,106995,1654776,DIFFERENT,alta,chaqueta de dama tipo jean forrada vs chaqueta acolchada de hombre
+107315-1654776,107315,1654776,DIFFERENT,alta,chaqueta corta de dama tipo torero vs chaqueta acolchada de hombre
+83386-1654776,83386,1654776,DIFFERENT,alta,chaqueta de cuero tex con franjas en manga vs chaqueta acolchada tipo Columbia
+1654776-2271816,1654776,2271816,DIFFERENT,alta,chaqueta acolchada mostaza vs bomber negra con cinta estampada en manga
+1654776-2279783,1654776,2279783,DIFFERENT,alta,chaqueta acolchada de hombre vs parka impermeable de dama con capota
+1654776-2083444,1654776,2083444,DIFFERENT,alta,chaqueta acolchada de hombre vs chaqueta beisbolera corta de dama
+1654776-1755491,1654776,1755491,DIFFERENT,alta,chaqueta acolchada de nylon vs chaqueta de cuerotex tipo moto
+1654776-1728861,1654776,1728861,DIFFERENT,alta,acolchada tipo Columbia mostaza vs acolchada Polo azul con otro acolchado y parche
+1654776-1906083,1654776,1906083,DIFFERENT,alta,chaqueta acolchada lisa vs chaqueta deportiva bicolor con franjas
+1329426-1654776,1329426,1654776,DIFFERENT,alta,chaqueta tipo cuero estilo moto vs chaqueta acolchada de nylon tipo Columbia
+1123603-1654776,1123603,1654776,DIFFERENT,alta,acolchada con capota gris y franjas vs acolchada de cuello alto sin capota
+1654776-1924950,1654776,1924950,DIFFERENT,alta,acolchada sin capota tipo Columbia vs impermeable con capota y ovejero
+289824-1654776,289824,1654776,DIFFERENT,alta,chaqueta tipo jean negra con manga estampada vs chaqueta acolchada
+1654776-1837003,1654776,1837003,DIFFERENT,alta,acolchada lisa sin capota vs impermeable negra con capota y parche
+1654776-2118527,1654776,2118527,DIFFERENT,alta,acolchada tipo Columbia vs cortavientos de la Selección Colombia con capota
+597017-1654776,597017,1654776,DIFFERENT,alta,acolchadas con capota tipo The North Face vs acolchada sin capota tipo Columbia
+1654776-2020745,1654776,2020745,DIFFERENT,alta,chaqueta acolchada vs camiseta de fútbol de Colombia
+1655922-1900321,1655922,1900321,VARIANT,media,mismo buso acolchado con capota ovejera y bordado 79 INSPIRED; cambia el color rojo vs gris
+1655922-1906083,1655922,1906083,DIFFERENT,alta,buso acolchado rojo con capota vs chaqueta deportiva bicolor con franjas
+1655922-1685057,1655922,1685057,DIFFERENT,alta,buso acolchado rojo con bordado 79 vs chaqueta impermeable beige con capota y cremallera cubierta
+1655922-1837003,1655922,1837003,DIFFERENT,alta,buso acolchado con bordado 79 vs impermeable negra con parche y bolsillos de pecho
+1655922-1900398,1655922,1900398,DIFFERENT,alta,buso acolchado rojo con bordado 79 vs impermeable azul con capota negra
+846973-1655922,846973,1655922,DIFFERENT,alta,cuadro navideño de 5 piezas vs buso ovejero de hombre
+1655922-2002101,1655922,2002101,DIFFERENT,alta,buso ovejero con capota vs ruana de lana a rayas
+1655922-2142710,1655922,2142710,DIFFERENT,alta,buso ovejero vs afeitadora VGR V-390
+1655922-2142711,1655922,2142711,DIFFERENT,alta,buso ovejero vs afeitadora VGR V-390
+107315-1663024,107315,1663024,DIFFERENT,alta,chaqueta jean negra corta forrada en ovejero vs chaqueta jean licrada azul claro sin forro
+1663024-2270637,1663024,2270637,DIFFERENT,alta,chaqueta jean licrada de dama vs aviadora de cuero tex de hombre
+106995-1663024,106995,1663024,DIFFERENT,alta,chaqueta jean negra con cuello ovejero vs chaqueta jean licrada azul claro sin forro

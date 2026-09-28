@@ -1,0 +1,71 @@
+pair_id,pid_a,pid_b,label,confidence,reason
+805501-2065103,805501,2065103,DIFFERENT,alta,A gomitas Mattia en frasco combo x3; B té matcha en polvo bolsa 100 g; otra marca y formato
+772051-805501,772051,805501,DIFFERENT,alta,A bolsa matcha en polvo Vitae x2; B gomitas Mattia en frasco combo x3; otra marca y formato
+805501-1971585,805501,1971585,DIFFERENT,alta,A gomitas Mattia en frasco combo x3; B té matcha en polvo bolsa 100 g; otra marca y formato
+805501-1971586,805501,1971586,DIFFERENT,alta,A gomitas Mattia en frasco combo x3; B té matcha en polvo bolsa 100 g; otra marca y formato
+834080-1374563,834080,1374563,DIFFERENT,alta,A tenis blanco Pretty Woman con conejo; B tenis rosado con cordones dobles; otro modelo
+834080-2158676,834080,2158676,DIFFERENT,alta,A tenis blanco Pretty Woman con conejo; B tenis blanco con detalles azul marino; otro modelo
+834080-1731452,834080,1731452,DIFFERENT,alta,A tenis blanco Pretty Woman con conejo; B tenis blanco negro y beige con corazones; otro modelo
+834080-932815,834080,932815,DIFFERENT,alta,A tenis blanco Pretty Woman con conejo; B tenis Ou Xing suela gruesa con ribete negro; otro modelo
+834080-2210911,834080,2210911,DIFFERENT,alta,A tenis de mujer; B consola portátil Sup con control; otro tipo de producto
+834080-1995974,834080,1995974,DIFFERENT,alta,A tenis de mujer; B juego electrónico Basta 2.0; otro tipo de producto
+834080-1853928,834080,1853928,DIFFERENT,alta,A tenis de mujer; B juego electrónico Basta 2.0; otro tipo de producto
+834080-2098985,834080,2098985,DIFFERENT,alta,A tenis de mujer; B juego electrónico Basta 2.0; otro tipo de producto
+834080-2106535,834080,2106535,DIFFERENT,alta,A tenis de mujer; B juego electrónico Basta 2.0; otro tipo de producto
+837182-2238668,837182,2238668,DIFFERENT,alta,A HomePod mini malla blanca Apple; B parlante esférico genérico estilo Echo con aro azul; otro modelo
+837182-2240547,837182,2240547,DIFFERENT,alta,A HomePod mini malla blanca Apple; B parlante esférico genérico estilo Echo con aro azul; otro modelo
+837182-2075216,837182,2075216,DIFFERENT,alta,A HomePod mini Apple; B parlante negro estilo Echo Dot con aro azul; otro modelo y marca
+837182-2075214,837182,2075214,DIFFERENT,alta,A HomePod mini Apple; B parlante negro estilo Echo Dot con aro azul; otro modelo y marca
+837182-2075215,837182,2075215,DIFFERENT,alta,A HomePod mini Apple; B parlante negro estilo Echo Dot con aro azul; otro modelo y marca
+837182-2056837,837182,2056837,DIFFERENT,alta,A parlante HomePod mini; B piano xilófono de juguete para bebé; otro tipo de producto
+837182-2051598,837182,2051598,DIFFERENT,alta,A parlante HomePod mini; B micrófono inalámbrico de solapa ANC; otro tipo de producto
+642690-837182,642690,837182,DIFFERENT,alta,A humidificador aromático de madera; B parlante HomePod mini; otro tipo de producto
+837182-1945707,837182,1945707,DIFFERENT,alta,A parlante HomePod mini; B mini aire acondicionado de agua; otro tipo de producto
+656555-837182,656555,837182,DIFFERENT,alta,A mini mop escurridor; B parlante HomePod mini; otro tipo de producto
+847970-2270568,847970,2270568,DIFFERENT,media,A cuadro lienzo Sagrada Familia; B sin fotos y título pulsera con novena (bisutería); otro tipo
+847970-2004215,847970,2004215,DIFFERENT,alta,A lienzo Sagrada Familia; B lienzo astronauta botánico; otra imagen impresa y otra medida
+847970-2050878,847970,2050878,DIFFERENT,alta,A cuadro impreso Sagrada Familia; B lienzo en blanco 35x45 para pintar; otro producto
+847970-2004271,847970,2004271,DIFFERENT,alta,A lienzo único Sagrada Familia; B set de 4 lienzos rostros cubistas; otra imagen y combo
+847970-2002129,847970,2002129,DIFFERENT,alta,A lienzo único Sagrada Familia; B tríptico floral; otra imagen y combo de 3 piezas
+847970-2050873,847970,2050873,DIFFERENT,alta,A cuadro impreso Sagrada Familia; B lienzo en blanco 35x40 para pintar; otro producto
+410025-847970,410025,847970,DIFFERENT,alta,A figura de resina Sagrada Familia 20 cm; B cuadro en lienzo Sagrada Familia; otro tipo de producto
+192352-847970,192352,847970,DIFFERENT,alta,A cuadro políptico 5 piezas Sagrado Corazón; B lienzo único Sagrada Familia; otra imagen y formato
+192503-847970,192503,847970,DIFFERENT,alta,A políptico 5 piezas de caballos; B lienzo único Sagrada Familia; otra imagen y formato
+192587-847970,192587,847970,DIFFERENT,alta,A políptico 5 piezas luna sobre mar; B lienzo único Sagrada Familia; otra imagen y formato
+848044-2004215,848044,2004215,DIFFERENT,alta,A lienzo Jesús orando en el huerto; B lienzo astronauta botánico; otra imagen impresa
+848036-2050878,848036,2050878,DIFFERENT,alta,A cuadro impreso Jesús de la Misericordia 70x110; B lienzo en blanco 35x45 para pintar; otro producto
+848036-2004271,848036,2004271,DIFFERENT,alta,A lienzo único Jesús de la Misericordia; B set de 4 lienzos rostros cubistas; otra imagen y combo
+848036-2050873,848036,2050873,DIFFERENT,alta,A cuadro impreso Jesús de la Misericordia 70x110; B lienzo en blanco 35x40 para pintar; otro producto
+848044-2050878,848044,2050878,DIFFERENT,alta,A cuadro impreso Jesús en el huerto; B lienzo en blanco 35x45 para pintar; otro producto
+848036-2002129,848036,2002129,DIFFERENT,alta,A lienzo único Jesús de la Misericordia; B tríptico floral 3 piezas; otra imagen y combo
+848044-2002129,848044,2002129,DIFFERENT,alta,A lienzo único Jesús en el huerto; B tríptico floral 3 piezas; otra imagen y combo
+848044-2050873,848044,2050873,DIFFERENT,alta,A cuadro impreso Jesús en el huerto; B lienzo en blanco 35x40 para pintar; otro producto
+192508-848036,192508,848036,DIFFERENT,alta,A políptico 5 piezas caballos blancos; B lienzo único Jesús de la Misericordia; otra imagen y formato
+848044-1911860,848044,1911860,UNSURE,media,B solo muestra logo de la tienda y título «21»; categoría belleza sugiere otro producto pero no se ve
+375165-848211,375165,848211,DIFFERENT,alta,A tríptico Red mafia 120x70 con rosas; B lienzo único Rico McPato gánster; otra imagen y formato
+848211-2004215,848211,2004215,DIFFERENT,alta,A lienzo Rico McPato gánster; B lienzo astronauta botánico; otra imagen impresa
+848211-2003980,848211,2003980,DIFFERENT,alta,A lienzo único Rico McPato; B set de 3 lienzos arte pop mujeres; otra imagen y combo
+848211-2050878,848211,2050878,DIFFERENT,alta,A cuadro impreso Rico McPato; B lienzo en blanco 35x45 para pintar; otro producto
+848211-2050873,848211,2050873,DIFFERENT,alta,A cuadro impreso Rico McPato; B lienzo en blanco 35x40 para pintar; otro producto
+192700-848211,192700,848211,DIFFERENT,alta,A políptico 5 piezas paisaje de playa en vinilo; B lienzo único Rico McPato; otra imagen y formato
+193882-848211,193882,848211,DIFFERENT,alta,A políptico 5 piezas abstracto; B lienzo único Rico McPato; otra imagen y formato
+192617-848211,192617,848211,DIFFERENT,alta,A políptico 5 piezas figuras humanas doradas; B lienzo único Rico McPato; otra imagen y formato
+848211-1908542,848211,1908542,DIFFERENT,alta,A lienzo Rico McPato gánster; B cuadro Virgen estilo pop ref 04; otra imagen impresa
+192627-848211,192627,848211,DIFFERENT,alta,A políptico 5 piezas hojas doradas; B lienzo único Rico McPato; otra imagen y formato
+863490-1812977,863490,1812977,DIFFERENT,alta,A combo KE-MA cápsulas y gotero drenador; B frasco Redumax Black suelto; otra marca y sin combo
+863490-2101149,863490,2101149,DIFFERENT,alta,A combo KE-MA cápsulas y gotero drenador; B frasco Lemme Burn; otra marca y sin combo
+863490-911688,863490,911688,DIFFERENT,alta,A combo KE-MA quemador y drenador; B combo GO fibra en polvo y drenador; otra marca y otra fórmula
+863490-1844703,863490,1844703,DIFFERENT,alta,A combo KE-MA quemador y drenador; B combo URO probiótico vaginal y jabón; otro producto
+863490-1831040,863490,1831040,DIFFERENT,alta,A combo suplementos KE-MA; B combo plancha Remington y secador; otro tipo de producto
+681606-863490,681606,863490,DIFFERENT,alta,A combo XS de 3 frascos drenador detox carb blocker; B combo KE-MA de 2 frascos; otra marca
+863490-2145766,863490,2145766,DIFFERENT,alta,A combo KE-MA cápsulas y gotero drenador; B Lemme Burn x2; otra marca y otro combo
+863490-1852443,863490,1852443,DIFFERENT,alta,A combo suplementos KE-MA; B combo plancha Remington y cepillo; otro tipo de producto
+863490-1886204,863490,1886204,DIFFERENT,alta,A combo KE-MA cápsulas y gotero; B frasco Xtreme Supreme 30 cápsulas; otra marca y sin combo
+863490-1978848,863490,1978848,DIFFERENT,alta,A combo quemador y drenador KE-MA; B sobres Ereqmax potenciador sexual; otro producto
+730369-866884,730369,866884,DIFFERENT,alta,A piscina de pelotas cuadrada suelta; B combo centro educativo con piscina y módulos de espuma
+866884-2051145,866884,2051145,DIFFERENT,alta,A combo gimnasio de espuma con piscina de pelotas; B loncheras y termos escolares; otro producto
+866884-2162782,866884,2162782,DIFFERENT,alta,A combo módulos de espuma y piscina rígida; B corral de tela con pelotas y tapete; otro producto
+866884-1961796,866884,1961796,DIFFERENT,alta,A combo módulos de espuma y piscina rígida; B carpa castillo con túnel y piscina de tela
+866884-2039478,866884,2039478,DIFFERENT,alta,A combo gimnasio de espuma infantil; B combo morral juvenil; otro tipo de producto
+866884-1472257,866884,1472257,DIFFERENT,alta,A combo módulos de espuma y piscina rígida; B corral de tela azul con 50 pelotas; otro producto
+866884-2015332,866884,2015332,DIFFERENT,alta,A combo módulos de espuma y piscina rígida; B corral cuadrado de tela con aro; otro producto

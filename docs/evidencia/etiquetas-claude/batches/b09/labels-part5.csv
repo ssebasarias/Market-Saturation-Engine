@@ -1,0 +1,71 @@
+pair_id,pid_a,pid_b,label,confidence,reason
+69933-1962719,69933,1962719,DIFFERENT,media,A W26 Plus (foto solo caja y cable) vs B T500; otro modelo de reloj
+69933-1906048,69933,1906048,DIFFERENT,alta,B combo reloj W26 Pro Max + audífonos + correa vs A reloj W26+ suelto
+77835-2118628,77835,2118628,DIFFERENT,alta,misma marca Eterna pero A punta jumbo 30 mm vs B vinilo pastel punta 6 mm
+77835-1955973,77835,1955973,DIFFERENT,alta,B marcadores graffiti x10 de cuerpo negro; A vinilo Eterna jumbo 30 mm x9
+77835-2056050,77835,2056050,DIFFERENT,alta,B marcadores doble trazo x8 de punta fina; A vinilo jumbo 30 mm
+77835-2115316,77835,2115316,DIFFERENT,alta,B Eterna neón x8 de cuerpo negro; A vinilo jumbo 30 mm x9
+77835-2061825,77835,2061825,DIFFERENT,alta,B marcadores escolares Grafigel x8; A vinilo jumbo 30 mm
+77835-2228899,77835,2228899,DIFFERENT,alta,B marcador permanente Klipp negro x10; A vinilo jumbo de colores
+77835-2269122,77835,2269122,DIFFERENT,alta,B marcadores de alcohol doble punta en estuche; A vinilo jumbo 30 mm
+77835-1775254,77835,1775254,DIFFERENT,alta,B estuche Touch 262 marcadores doble punta; A vinilo jumbo x9
+77835-2043144,77835,2043144,DIFFERENT,alta,B estuche de 262 marcadores doble punta; A vinilo jumbo 30 mm x9
+77835-659192,77835,659192,DIFFERENT,alta,B maletín 262 marcadores doble punta; A vinilo Eterna jumbo x9
+83382-625315,83382,625315,DIFFERENT,alta,A franjas rojas y blancas en mangas y ribete; B Bj14 azul lisa con otros bolsillos
+83382-415911,83382,415911,DIFFERENT,alta,B pack x2 de pareja con otro diseño acolchado; A chaqueta con franjas en mangas
+83382-2270637,83382,2270637,DIFFERENT,alta,B aviadora con cuello de borrego; A chaqueta con franjas en mangas
+83382-625766,83382,625766,DIFFERENT,alta,B chaqueta de jean azul claro; A cuero tex negra con franjas
+83382-107315,83382,107315,DIFFERENT,alta,B chaqueta de jean corta de mujer forrada; A cuero tex de hombre
+83382-1820787,83382,1820787,DIFFERENT,media,foto B negra (rota); título acolchada deportiva vs A cuero tex con franjas
+83382-2227181,83382,2227181,DIFFERENT,alta,B impermeable translúcido con capucha; A cuero tex con franjas
+83382-1952484,83382,1952484,DIFFERENT,alta,B gabardina cruzada beige con cinturón; A chaqueta corta cuero tex
+83382-639592,83382,639592,DIFFERENT,alta,B aviadora con cuello de peluche y parche Extreme Blue; A cuero tex con franjas en mangas
+83382-1774193,83382,1774193,DIFFERENT,alta,B rompevientos de nylon negro liso; A cuero tex con franjas rojas y blancas
+83382-1908099,83382,1908099,DIFFERENT,alta,B chaqueta de jean con capucha y mangas de buso; A cuero tex con franjas
+83382-1838416,83382,1838416,DIFFERENT,alta,B piloto impermeable térmico con capucha; A cuero tex con franjas
+83382-1688180,83382,1688180,DIFFERENT,alta,B chaqueta de mujer en malla transparente; A cuero tex de hombre
+83382-835046,83382,835046,DIFFERENT,alta,B chaqueta corta de mujer con botones; A cuero tex de hombre con franjas
+83382-2057076,83382,2057076,DIFFERENT,alta,B impermeable negra con paneles mostaza; A cuero tex con franjas
+83382-1906617,83382,1906617,DIFFERENT,alta,B chaqueta corta de mujer tipo Levis con botones; A cuero tex de hombre
+83382-1003155,83382,1003155,DIFFERENT,alta,B cuero negra lisa sin franjas ni ribete blanco; A con franjas rojas en mangas
+83382-1137056,83382,1137056,DIFFERENT,alta,B biker con hombros acolchados y cremalleras diagonales; A con franjas en mangas
+83382-2229337,83382,2229337,DIFFERENT,alta,B cuero negra lisa con broche en cuello; A con franjas rojas y blancas en mangas
+83382-289824,83382,289824,DIFFERENT,alta,B chaqueta negra con estampado rojo en manga y botones; A cuero tex con franjas
+83382-1906083,83382,1906083,DIFFERENT,alta,B deportiva náutica con paneles de color; A cuero tex con franjas en mangas
+83382-2270639,83382,2270639,DIFFERENT,alta,B oversize café con cuello camisero; A cuero tex negra con franjas
+83398-1376896,83398,1376896,DIFFERENT,alta,B bomber negra lisa de nylon; A beisbolera de gamuza con mangas de cuero y parche B
+83398-1904326,83398,1904326,UNSURE,media,foto B es logo PRODUCTO PRIVADO; título beisbolera Oklahoma sin forma de comparar
+83398-1685057,83398,1685057,DIFFERENT,alta,B chaqueta acolchada beige con capucha; A beisbolera de gamuza con parche
+83398-1774193,83398,1774193,DIFFERENT,alta,B rompevientos negro liso; A beisbolera de gamuza con parche B
+83398-1741027,83398,1741027,DIFFERENT,alta,B conjunto buso y gorra Boss; A beisbolera de gamuza
+83398-1873605,83398,1873605,DIFFERENT,alta,B bolso bandolera de cuero; A chaqueta beisbolera
+83398-1155908,83398,1155908,DIFFERENT,alta,B bolso bandolera negro; A chaqueta beisbolera de gamuza
+83398-2230766,83398,2230766,DIFFERENT,alta,B bolso bandolera gris; A chaqueta beisbolera de gamuza
+83398-2077243,83398,2077243,DIFFERENT,alta,B tenis bolichero de gamuza negra; A chaqueta beisbolera
+83398-1476577,83398,1476577,DIFFERENT,alta,B mochila bandolera con puerto USB; A chaqueta beisbolera
+83403-1907543,83403,1907543,DIFFERENT,alta,B chaqueta corta de dama negra; A cazadora de gamuza camel con cuello de borrego
+83403-2232464,83403,2232464,DIFFERENT,alta,B bomber azul marino de nylon; A cazadora de gamuza camel con borrego
+83403-1731573,83403,1731573,DIFFERENT,alta,B rompevientos negro con capucha y cordones; A cazadora de gamuza camel
+83403-1731585,83403,1731585,DIFFERENT,alta,B rompevientos negro y rojo; A cazadora de gamuza camel con borrego
+83403-2209365,83403,2209365,DIFFERENT,alta,B chaqueta corta de dama en pana beige; A cazadora de hombre en gamuza
+83403-2083444,83403,2083444,DIFFERENT,alta,B beisbolera de dama azul bebé con parches; A cazadora de gamuza camel
+83403-2164530,83403,2164530,DIFFERENT,baja,mismo estilo cazadora gamuza con ovejero; botones cobre vs plateados y B forrada entera; foto B tipo render
+83403-373385,83403,373385,DIFFERENT,alta,B chaqueta de jean azul desgastada; A cazadora de gamuza camel con borrego
+83403-2222853,83403,2222853,DIFFERENT,alta,B chaqueta deportiva ligera con capucha; A cazadora de gamuza camel
+224169-293526,224169,293526,DIFFERENT,alta,A cepillo autolimpiable para mascota; B neceser con estampado de huellas
+293526-2096615,293526,2096615,DIFFERENT,alta,B arnés para perro; A neceser azul con estampado de huellas
+293526-1628643,293526,1628643,DIFFERENT,alta,B kit de peluquería Gemei con máquina en maletín; A neceser de tela con huellas
+293526-1856541,293526,1856541,DIFFERENT,alta,B sombrilla para mascota; A neceser con estampado de huellas
+293526-2241469,293526,2241469,DIFFERENT,alta,B kit de peluquería con máquina recargable; A neceser de tela con huellas
+293526-1948545,293526,1948545,DIFFERENT,alta,B fuente de agua USB para mascota; A neceser con estampado de huellas
+293526-2242413,293526,2242413,DIFFERENT,alta,B tapete de césped Doggy Patch; A neceser con estampado de huellas
+293526-1591363,293526,1591363,DIFFERENT,alta,B pala recogedora de arena para gato; A neceser con estampado de huellas
+293526-2275861,293526,2275861,DIFFERENT,alta,B pañoletas para mascota; A neceser con estampado de huellas
+293526-1908690,293526,1908690,DIFFERENT,alta,B tazón comedero para mascota; A neceser con estampado de huellas
+293526-1908691,293526,1908691,DIFFERENT,alta,B tazón comedero para mascota; A neceser con estampado de huellas
+293526-922036,293526,922036,DIFFERENT,alta,B corral plegable octogonal; A neceser con estampado de huellas
+293526-1689104,293526,1689104,DIFFERENT,alta,B set de 4 tijeras de peluquería en estuche; A neceser de tela con huellas
+293526-490724,293526,490724,DIFFERENT,alta,B hamaca de sujeción para aseo de mascotas; A neceser con huellas
+293526-1905650,293526,1905650,DIFFERENT,alta,B hamaca de ventana con ventosas para gato; A neceser con huellas
+293526-1892647,293526,1892647,DIFFERENT,alta,B morral transportador tipo cápsula Hello Kitty; A neceser con huellas
+293526-2150134,293526,2150134,DIFFERENT,alta,B alimento para perro Ronik 500 g; A neceser con estampado de huellas

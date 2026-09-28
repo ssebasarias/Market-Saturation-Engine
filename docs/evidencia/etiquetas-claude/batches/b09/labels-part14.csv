@@ -1,0 +1,71 @@
+pair_id,pid_a,pid_b,label,confidence,reason
+1566074-2091229,1566074,2091229,DIFFERENT,alta,A bandolera de corcho estampado con tapa; B bolso de mano de cuero liso con asa superior
+1566074-1750408,1566074,1750408,DIFFERENT,alta,A bandolera de corcho estampado; B bolso de cuero liso con borlas; otro diseño
+1566074-2238219,1566074,2238219,DIFFERENT,alta,A bandolera de corcho estampado; B bolso de cuero liso con correa tejida; otro modelo
+1566074-1997128,1566074,1997128,DIFFERENT,alta,A bandolera de corcho; B bolso tipo tote con asas cortas; otro modelo
+1556561-1566074,1556561,1566074,DIFFERENT,alta,A botín de cuero; B cartera de corcho; otro tipo de artículo
+1566074-2187180,1566074,2187180,DIFFERENT,alta,A cartera de corcho; B zapatilla de plataforma con cordones; otro tipo de artículo
+1566074-2192826,1566074,2192826,DIFFERENT,alta,A cartera de corcho; B zapatilla de plataforma con cordones; otro tipo de artículo
+1566074-1951140,1566074,1951140,DIFFERENT,alta,A cartera de corcho; B babucha estampada; otro tipo de artículo
+1566074-2144010,1566074,2144010,DIFFERENT,alta,A cartera de corcho; B botín chelsea con tachas; otro tipo de artículo
+1566074-2042690,1566074,2042690,DIFFERENT,alta,A cartera de corcho; B blusa de mujer; otro tipo de artículo
+1566074-2152856,1566074,2152856,DIFFERENT,alta,A cartera de corcho; B tenis deportivos; otro tipo de artículo
+1566074-1820416,1566074,1820416,DIFFERENT,alta,A cartera de corcho; B tenis deportivos; otro tipo de artículo
+1566074-2179724,1566074,2179724,DIFFERENT,alta,A cartera de corcho; B tenis deportivos; otro tipo de artículo
+1566074-1826333,1566074,1826333,DIFFERENT,alta,A cartera de corcho; B tenis deportivos; otro tipo de artículo
+1566074-2074328,1566074,2074328,DIFFERENT,alta,A cartera de corcho; B tenis blancos; otro tipo de artículo
+223690-1566074,223690,1566074,DIFFERENT,alta,A bota de cordones y cremallera; B cartera de corcho; otro tipo de artículo
+1566074-2213498,1566074,2213498,DIFFERENT,alta,A cartera de corcho; B tenis blancos; otro tipo de artículo
+376576-1566074,376576,1566074,DIFFERENT,alta,A cartera acolchada con cadena y broche dorado; B bandolera de corcho estampado; otro diseño
+1566074-2187561,1566074,2187561,DIFFERENT,alta,A cartera de corcho; B joyero de corcho con cremallera; otro tipo de artículo
+1071508-1566074,1071508,1566074,DIFFERENT,alta,A bolso de paja con tapa negra y aro dorado; B bandolera de corcho estampado; otro diseño
+1566074-1993755,1566074,1993755,DIFFERENT,alta,A bandolera de corcho con tapa; B bolso de hombro con asas y estampado tribal; otro modelo
+896725-1566074,896725,1566074,DIFFERENT,alta,A bolso café liso con pespunte y medalla; B bandolera de corcho estampado; otro diseño
+1573726-1593587,1573726,1593587,DIFFERENT,alta,A funda negra con figuras Karl y gato en relieve; B funda cebra con cordón iPhone 16 Pro; otro diseño
+123629-1593587,123629,1593587,DIFFERENT,alta,A funda transparente lisa iPhone 12; B funda cebra Karl Lagerfeld con cordón iPhone 16 Pro
+283735-1593587,283735,1593587,DIFFERENT,alta,A funda transparente con marco rojo y estampado Karol G; B funda cebra Karl Lagerfeld; otro diseño
+284526-1593587,284526,1593587,DIFFERENT,alta,A funda con marco rojo y estampado Karol G; B funda cebra Karl Lagerfeld con cordón; otro diseño
+283742-1593587,283742,1593587,DIFFERENT,alta,A funda con marco rojo y estampado Karol G; B funda cebra Karl Lagerfeld con cordón; otro diseño
+1593587-1655265,1593587,1655265,DIFFERENT,alta,A funda cebra Karl Lagerfeld iPhone 16 Pro; B funda transparente lisa iPhone 11 Pro Max
+1593587-2238163,1593587,2238163,DIFFERENT,alta,A funda cebra Karl Lagerfeld iPhone 16 Pro; B funda transparente MagSafe iPhone 17 Pro Max
+1593587-2238164,1593587,2238164,DIFFERENT,alta,A funda cebra Karl Lagerfeld iPhone 16 Pro; B funda transparente MagSafe iPhone 17 Pro
+1593587-2220343,1593587,2220343,DIFFERENT,alta,A funda de celular cebra Karl Lagerfeld; B tenis blancos Karl; otro tipo de artículo
+1572283-1593587,1572283,1593587,DIFFERENT,alta,A kit de fundas con borde de color; B funda cebra Karl Lagerfeld con cordón; otro producto
+1623918-1895046,1623918,1895046,DIFFERENT,alta,A tenis Balenciaga Cargo tipo trail; B tenis Skechers blancos con logo S; otro modelo y marca
+1623918-2151674,1623918,2151674,DIFFERENT,alta,A tenis Balenciaga Cargo blanco hueso; B New Balance 530 negro y lila; otro modelo y marca
+1061680-1623918,1061680,1623918,DIFFERENT,alta,A pantalón cargo blanco; B tenis Balenciaga Cargo; otro tipo de artículo
+1623918-2083279,1623918,2083279,DIFFERENT,alta,A tenis Balenciaga Cargo; B braga pantalón blanca; otro tipo de artículo
+1623918-2106529,1623918,2106529,DIFFERENT,alta,A Balenciaga Cargo tipo trail; B tenis chunky Balenciaga ref 2-198 con velcro; otro modelo
+891802-1623918,891802,1623918,DIFFERENT,alta,A New Balance 9060 arena; B tenis Balenciaga Cargo; otro modelo y marca
+1623918-1740669,1623918,1740669,DIFFERENT,alta,A Balenciaga Cargo; B New Balance 9060 blanco y negro caballero; otro modelo y marca
+1623918-1903951,1623918,1903951,DIFFERENT,alta,A Balenciaga Cargo; B Nike V2K gris; otro modelo y marca
+825441-1623918,825441,1623918,DIFFERENT,alta,A pantalón cargo de mujer; B tenis Balenciaga Cargo; otro tipo de artículo
+304139-1626471,304139,1626471,DIFFERENT,alta,A bus de juguete genérico con luces; B bus de colección Cootransmayo decorado; otro producto
+1626471-2103271,1626471,2103271,DIFFERENT,alta,A bus de colección Cootransmayo; B buso con capota; otro tipo de artículo
+304898-1626471,304898,1626471,DIFFERENT,alta,A bus a control remoto en caja City Car; B bus de colección Cootransmayo; otro producto
+1626471-2122456,1626471,2122456,DIFFERENT,alta,A bus de colección Cootransmayo; B buso de franja; otro tipo de artículo
+902997-1626471,902997,1626471,DIFFERENT,alta,A tetero o botella infantil en forma de bus; B bus de colección Cootransmayo; otro tipo
+414899-1626471,414899,1626471,DIFFERENT,alta,A lámpara de escritorio con base de bus; B bus de colección Cootransmayo; otro tipo
+304923-1626471,304923,1626471,DIFFERENT,alta,A camión cisterna de juguete en caja; B bus de colección Cootransmayo; otro producto
+421979-1626471,421979,1626471,DIFFERENT,alta,A chiva típica de plástico; B bus de colección Cootransmayo; otro producto
+304868-1626471,304868,1626471,DIFFERENT,alta,A camión cisterna a control remoto; B bus de colección Cootransmayo; otro producto
+304139-1637331,304139,1637331,DIFFERENT,alta,A bus de juguete genérico con luces; B bus de colección DIM Medellín; otro producto
+1637331-1851963,1637331,1851963,DIFFERENT,alta,A bus de colección DIM Medellín; B chaqueta cuello alto del DIM; otro tipo de artículo
+1637331-1851913,1637331,1851913,DIFFERENT,alta,A bus de colección DIM Medellín; B buzo con capota del DIM; otro tipo de artículo
+1637331-1902243,1637331,1902243,DIFFERENT,alta,A bus de colección DIM Medellín; B tractomula de juguete con contenedor; otro producto
+304898-1637331,304898,1637331,DIFFERENT,alta,A bus a control remoto City Car; B bus de colección DIM Medellín; otro producto
+1637331-1760126,1637331,1760126,DIFFERENT,alta,A bus de colección DIM Medellín; B balón de peluche Millonarios; otro tipo de artículo
+1637331-1903867,1637331,1903867,DIFFERENT,alta,A bus de colección DIM Medellín; B tractomula niñera con carritos; otro producto
+899222-1637331,899222,1637331,DIFFERENT,alta,A señuelo de pesca; B bus de colección DIM Medellín; otro tipo de artículo
+1637331-2122456,1637331,2122456,DIFFERENT,alta,A bus de colección DIM Medellín; B buso de franja; otro tipo de artículo
+304535-1637331,304535,1637331,DIFFERENT,alta,A bus musical de dos pisos en caja; B bus de colección DIM Medellín de un piso; otro producto
+1577728-1637408,1577728,1637408,DIFFERENT,alta,A gorra verde de Atlético Nacional; B bus de colección de Nacional; otro tipo de artículo
+1637408-2263596,1637408,2263596,DIFFERENT,alta,A bus de colección de Nacional; B camiseta de Nacional 1.1; otro tipo de artículo
+1637408-2186029,1637408,2186029,DIFFERENT,alta,A bus de colección de Nacional; B plumón o cubrelecho de Nacional; otro tipo de artículo
+1637408-1646128,1637408,1646128,DIFFERENT,alta,A bus de colección de Nacional; B camiseta de Nacional para niño; otro tipo de artículo
+1637408-2087195,1637408,2087195,DIFFERENT,alta,A bus de colección de Nacional; B camiseta verde de Nacional; otro tipo de artículo
+1637408-2104505,1637408,2104505,DIFFERENT,alta,A bus de colección de Nacional; B camiseta local de Nacional 1.1; otro tipo de artículo
+1637408-2149864,1637408,2149864,DIFFERENT,alta,A bus de colección de Nacional; B buso Nike tres colores; otro tipo de artículo
+304139-1637408,304139,1637408,DIFFERENT,alta,A bus de juguete genérico con luces; B bus de colección de Nacional; otro producto
+1637408-2216634,1637408,2216634,DIFFERENT,alta,A bus de colección de Nacional; B combo de jarro escarchado y llaveros de Nacional; otro producto
+1637408-2155532,1637408,2155532,DIFFERENT,alta,A bus de colección de Nacional; B camiseta de Nacional tipo jugador; otro tipo de artículo

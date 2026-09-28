@@ -1,0 +1,71 @@
+pair_id,pid_a,pid_b,label,confidence,reason
+270930-293526,270930,293526,DIFFERENT,alta,A kit de tijeras en estuche negro; B neceser rígido azul con huellas; otro artículo
+293526-467539,293526,467539,DIFFERENT,alta,A neceser rígido con huellas; B guacal transportador plegable de EVA con gatos
+293526-642346,293526,642346,DIFFERENT,alta,A neceser canino rígido; B morral escolar estampado con cartuchera
+293526-2164957,293526,2164957,DIFFERENT,alta,A neceser canino rígido; B bolso guacal de tela con malla para transportar mascota
+277940-293526,277940,293526,DIFFERENT,alta,A lonchera térmica de gatos con asas; B neceser canino rígido con huellas
+349190-2013187,349190,2013187,DIFFERENT,alta,A Kairos cronógrafo dorado esfera blanca; B reloj tipo submariner con bisel de colores
+349190-827009,349190,827009,DIFFERENT,alta,A Kairos cronógrafo esfera blanca; B Q&Q analógico simple esfera dorada
+122048-349190,122048,349190,DIFFERENT,media,A sin foto; títulos con marca y modelo distintos: Curren 8412 vs Kairos AS175
+349190-826690,349190,826690,DIFFERENT,alta,A Kairos cronógrafo dorado; B Q&Q plateado esfera celeste sin subesferas
+349190-2241275,349190,2241275,DIFFERENT,alta,A Kairos cronógrafo esfera blanca; B Q&Q dorado esfera negra de tres agujas
+349190-2244251,349190,2244251,DIFFERENT,alta,A Kairos cronógrafo esfera blanca; B Orlando bicolor esfera negra con dos subesferas
+349190-577121,349190,577121,DIFFERENT,alta,A Kairos dorado esfera blanca; B Curren 8391 plateado esfera calada de hombre
+349190-1081573,349190,1081573,DIFFERENT,alta,A Kairos de dama; B Nepic grande tipo Invicta con esfera azul
+349190-2227647,349190,2227647,DIFFERENT,alta,A Kairos esfera blanca; B Geneva esfera negra en caja con pulsera; combo
+236061-349190,236061,349190,DIFFERENT,alta,A Curren 8426 azul tipo buceo; B Kairos dorado cronógrafo esfera blanca
+349190-897823,349190,897823,DIFFERENT,alta,A Kairos dorado de dama; B Loto de hombre con bisel negro y correa
+349190-1986394,349190,1986394,DIFFERENT,alta,A Kairos cronógrafo redondo; B Poedagar plateado caja octogonal tipo Nautilus
+349190-897799,349190,897799,DIFFERENT,alta,A Kairos cronógrafo dorado; B GFox plateado delgado con brillantes
+349190-2147878,349190,2147878,DIFFERENT,alta,A reloj Kairos; B pulsera de tres vueltas sin reloj
+349190-826835,349190,826835,DIFFERENT,alta,A Kairos cronógrafo esfera blanca; B Q&Q dama esfera negra de tres agujas
+349190-828778,349190,828778,DIFFERENT,alta,A Kairos dorado cronógrafo; B Q&Q plateado esfera negra con números verdes
+349190-2143068,349190,2143068,DIFFERENT,alta,A Kairos pulso de acero cronógrafo; B Q&Q con correa de cuero marrón
+349190-1690059,349190,1690059,DIFFERENT,alta,A Kairos dorado de dama; B G-Force plateado con taquímetro de hombre
+349190-1881318,349190,1881318,DIFFERENT,alta,A Kairos cronógrafo esfera blanca; B Mini Focus oro rosa con números romanos
+349190-1710166,349190,1710166,DIFFERENT,alta,A Kairos dorado de dama; B G-Force negro y oro rosa cronógrafo grande
+349190-1690003,349190,1690003,DIFFERENT,alta,A Kairos dorado de dama; B G-Force plateado esfera blanca con subesferas negras
+349190-1710167,349190,1710167,DIFFERENT,alta,A Kairos dorado de dama; B G-Force azul y oro rosa cronógrafo grande
+452614-1760896,452614,1760896,UNSURE,media,B solo muestra el logo Joefox y el título es genérico; no se ve el modelo
+262279-452614,262279,452614,DIFFERENT,alta,A Sanda 3302 de caucho tipo G-Shock; B Joefox 1953G metálico analógico-digital
+452614-2263290,452614,2263290,DIFFERENT,alta,A Joefox 1953G metálico; B Joefox 2324 digital cuadrado con linterna
+452614-1941666,452614,1941666,DIFFERENT,alta,A Joefox 1953G con pantallas azules; B Naviforce NF9232 negro de otra esfera y marca
+452614-1481713,452614,1481713,DIFFERENT,alta,A Joefox 1953G metálico; B Sanda 3302 de caucho con bisel tornasol
+452614-2259260,452614,2259260,DIFFERENT,alta,A Joefox 1953G analógico-digital; B Joefox digital octogonal blanco tipo cómic
+452614-2259213,452614,2259213,DIFFERENT,alta,A Joefox 1953G redondo; B Joefox 1981G digital trapezoidal tipo Tesla
+452614-1799533,452614,1799533,DIFFERENT,alta,A Joefox 1953G con pantallas digitales; B Curren cronógrafo plateado con acentos celestes
+452614-1799552,452614,1799552,DIFFERENT,alta,A Joefox 1953G negro de hombre; B Curren dorado de dama con números romanos
+422886-563029,422886,563029,DIFFERENT,alta,A tractomula niñera con carritos y herramientas; B camión montable andadera para niña
+563029-908360,563029,908360,DIFFERENT,alta,A camión montable andadera; B camión maletín con 6 vehículos de construcción
+485290-563029,485290,563029,DIFFERENT,alta,A tractomula con pista y parqueadero; B camión montable andadera para niña
+415640-563029,415640,563029,DIFFERENT,alta,A carro tipo jeep rojo Stunt Car; B camión montable andadera lila
+304879-563029,304879,563029,DIFFERENT,alta,A volqueta a control remoto pequeña; B camión montable andadera para niña
+563029-1814976,563029,1814976,DIFFERENT,alta,A camión montable de juguete; B barra de luces LED roja y azul para vehículo
+486063-563029,486063,563029,DIFFERENT,alta,A luces laterales LED para camión; B camión montable de juguete
+563029-1728629,563029,1728629,DIFFERENT,alta,A camión montable de juguete; B cámara de reversa para camión
+421927-563029,421927,563029,DIFFERENT,alta,A excavadora de juguete a fricción en caja; B camión montable andadera lila
+563029-2054814,563029,2054814,DIFFERENT,alta,A camión montable lila; B andadera caminador tipo tren con panel didáctico
+563029-2162571,563029,2162571,DIFFERENT,alta,A camión montable; B andador circular tipo moto con sombrilla y juguetes
+422948-563029,422948,563029,DIFFERENT,alta,A volqueta de juguete roja y amarilla; B camión montable andadera lila
+563029-1812117,563029,1812117,DIFFERENT,alta,A camión montable lila para niña; B volqueta amarilla de construcción de juguete
+422923-563029,422923,563029,DIFFERENT,alta,A cargador frontal de juguete amarillo; B camión montable andadera lila
+422949-563029,422949,563029,DIFFERENT,alta,A volqueta pequeña roja y amarilla; B camión montable andadera lila
+563029-1474962,563029,1474962,DIFFERENT,alta,A camión montable lila; B carro montable de limpieza con cepillos y timón
+563029-2253074,563029,2253074,DIFFERENT,alta,A camión montable; B caminador andadera rosado con panel didáctico
+563029-1826261,563029,1826261,DIFFERENT,alta,A camión montable; B andador circular con sombrilla y bandeja de juguetes
+372316-565973,372316,565973,DIFFERENT,alta,A soplete de cocina dorado y negro con base ancha; B Floppi FL-FG02 tipo pistola café
+96468-565973,96468,565973,DIFFERENT,alta,A encendedores de llama tipo jet de colores; B soplete Floppi FL-FG02 de cocina
+565973-1142702,565973,1142702,DIFFERENT,alta,A soplete Floppi FL-FG02 autónomo; B boquilla Flame Gun para cartucho de gas
+565973-1069037,565973,1069037,DIFFERENT,alta,A soplete de cocina Floppi; B encendedor jet de bolsillo con tapa
+565973-2269692,565973,2269692,DIFFERENT,alta,A soplete de mano Floppi; B soplete de tres salidas montado en lata de gas butano
+565973-1069086,565973,1069086,DIFFERENT,alta,A soplete Floppi FL-FG02; B encendedor dorado de bolsillo con tapa
+565973-1142090,565973,1142090,DIFFERENT,alta,A soplete de cocina Floppi FL-FG02; B encendedor Floppi de bolsillo rojo con tapa
+162638-577028,162638,577028,DIFFERENT,alta,A soporte de celular para manubrio; B protector de compuerta de camioneta para bicicletas
+577028-911904,577028,911904,DIFFERENT,alta,A protector de compuerta para llevar bicis en camioneta; B gancho de pared azul para bicicleta
+577028-709241,577028,709241,DIFFERENT,alta,A protector de compuerta de camioneta; B alforja cilíndrica para manubrio
+43404-577028,43404,577028,DIFFERENT,alta,A gancho de pared negro para colgar bicicleta; B protector de compuerta de camioneta
+577028-1823026,577028,1823026,DIFFERENT,alta,A protector de compuerta de camioneta; B par de ganchos de pared para bicicleta
+577028-2263296,577028,2263296,DIFFERENT,alta,A protector de compuerta de camioneta; B soporte de pared plegable para bicicleta
+577028-898441,577028,898441,DIFFERENT,alta,A protector de compuerta de camioneta; B combo soporte de celular y forro de sillín
+577028-1052872,577028,1052872,DIFFERENT,alta,A protector de compuerta de camioneta; B soporte de celular impermeable para manubrio
+20131-577028,20131,577028,DIFFERENT,alta,A parrilla trasera de bicicleta 50 kg; B protector de compuerta de camioneta para bicis

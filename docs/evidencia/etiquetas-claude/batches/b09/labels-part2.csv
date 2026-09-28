@@ -1,0 +1,71 @@
+pair_id,pid_a,pid_b,label,confidence,reason
+538171-722794,538171,722794,DIFFERENT,alta,A smartwatch cuadrado GS-70; B reloj automático analógico de acero; otro tipo de reloj
+538171-1568533,538171,1568533,DIFFERENT,alta,A smartwatch cuadrado GS-70; B reloj analógico con esfera de rin; otro producto
+182519-639522,182519,639522,DIFFERENT,media,ambas fotos PRIVADO; títulos de otro tipo de objeto: gel facial aloe vs chaqueta
+182517-639522,182517,639522,DIFFERENT,media,ambas fotos PRIVADO; títulos de otro tipo de objeto: gel facial de rosas vs chaqueta
+639522-750186,639522,750186,DIFFERENT,media,ambas fotos PRIVADO; títulos distintos: chaqueta italiana vs camiseta oversize
+639522-1878424,639522,1878424,DIFFERENT,media,ambas fotos PRIVADO; títulos distintos: chaqueta vs x3 panti faja moldeadora
+639522-2000524,639522,2000524,DIFFERENT,media,ambas fotos PRIVADO; títulos distintos: chaqueta vs x2 pantalón curve
+639522-1993186,639522,1993186,UNSURE,media,A foto PRIVADO sin modelo visible; B chaqueta North Face; no se puede comparar
+639522-1646196,639522,1646196,UNSURE,media,A foto PRIVADO sin modelo visible; B hoodie Rhude con cremallera; no se puede comparar
+219754-639522,219754,639522,UNSURE,media,A chaqueta de peluche en colores; B foto PRIVADO sin modelo visible; no se puede comparar
+367076-639522,367076,639522,UNSURE,media,A chaqueta corta con ojales; B foto PRIVADO sin modelo visible; no se puede comparar
+639522-1832988,639522,1832988,UNSURE,media,A foto PRIVADO sin modelo visible; B chaqueta corta rosa de cuero sintético; no se puede comparar
+903797-2123742,903797,2123742,DIFFERENT,alta,A caja de madera con reloj y 1 perfume; B combo 3 perfumes y reloj de mujer y atomizadores
+903797-1382244,903797,1382244,DIFFERENT,alta,A caja de madera con reloj azul y perfume; B reloj tipo Rolex dorado en estuche y perfume Victory
+903797-1473757,903797,1473757,DIFFERENT,alta,A caja regalo con reloj de correa; B reloj tipo Rolex de acero y perfume a elegir; otro combo
+903797-1745000,903797,1745000,DIFFERENT,alta,A combo reloj de pulsera y perfume; B reloj de pared adhesivo; otro producto
+903797-2216344,903797,2216344,DIFFERENT,alta,A caja de madera con reloj de correa; B reloj tipo Daytona y perfume 212 en caja de cartón
+903797-1828718,903797,1828718,DIFFERENT,alta,A 1 reloj y 1 perfume; B 3 perfumes y reloj tipo Rolex dorado; otro combo
+182637-1394174,182637,1394174,DIFFERENT,alta,A foto de soporte plegable para portátil; B camilla de masaje plegable con faz; otro producto
+870537-1394174,870537,1394174,DIFFERENT,alta,A estirador lumbar arqueado; B camilla de masaje profesional plegable
+904411-1394174,904411,1394174,DIFFERENT,alta,A mini pistola masajeadora con cabezales; B camilla de masaje plegable
+651728-1394174,651728,1394174,DIFFERENT,alta,A pistola de masaje con 4 cabezales; B camilla de masaje plegable
+1394174-1926905,1394174,1926905,DIFFERENT,alta,A camilla de masaje plegable; B mesa plegable para portátil de cama
+1394174-2220216,1394174,2220216,DIFFERENT,alta,A camilla de masaje de madera; B camilla de mecánico con ruedas 2 en 1; otro uso
+904528-1394174,904528,1394174,DIFFERENT,alta,A pistola masajeadora con cabezales; B camilla de masaje plegable
+1394174-1726508,1394174,1726508,DIFFERENT,alta,A camilla de masaje plegable; B pistola masajeadora plateada
+1394174-2222968,1394174,2222968,DIFFERENT,alta,A camilla de masaje de madera; B camilla de mecánico roja con ruedas 2 en 1; otro uso
+1394174-2037996,1394174,2037996,DIFFERENT,alta,A camilla de masaje de madera; B camilla de mecánico roja con ruedas 2 en 1; otro uso
+1674764-1762359,1674764,1762359,DIFFERENT,alta,A semi gabán de cuello alto con charreteras y bolsillos; B blazer de solapa en punta de roma
+1674764-1926995,1674764,1926995,DIFFERENT,alta,A semi gabán de cuello alto tipo chaqueta; B gabán largo de paño con solapa; otro corte
+1674764-1950807,1674764,1950807,DIFFERENT,alta,A semi gabán de cuello alto con botones; B chaqueta acolchada tipo puffer verde
+1674764-1817866,1674764,1817866,DIFFERENT,alta,A semi gabán de cuello alto; B conjunto de blazer y pantalón
+331564-1674764,331564,1674764,DIFFERENT,alta,A chaqueta piloto con cuello de ovejero; B semi gabán de cuello alto con botones
+1674764-1937901,1674764,1937901,DIFFERENT,media,A semi gabán; B foto de meme sin producto y título semitransparente de bisutería a 10 mil
+1674764-2240127,1674764,2240127,DIFFERENT,alta,A semi gabán de hombre; B sábana para cama semidoble
+1674764-1966936,1674764,1966936,DIFFERENT,alta,A semi gabán de hombre; B icono de oreja y título corrector de bisutería; otro producto
+424109-1674764,424109,1674764,DIFFERENT,alta,A vestido semi largo en tela acanalada; B semi gabán de hombre
+1674764-2223880,1674764,2223880,DIFFERENT,alta,A semi gabán de hombre; B falda short de jean
+1714635-2125926,1714635,2125926,DIFFERENT,alta,A chaqueta beisbolera roja y crema con número 48; B chaqueta corta amarilla de Colombia
+1714635-2175292,1714635,2175292,DIFFERENT,alta,A chaqueta beisbolera roja y crema; B rompevientos amarillo de la Selección Colombia con capucha
+219754-1714635,219754,1714635,DIFFERENT,alta,A chaqueta de peluche con cremallera; B chaqueta beisbolera roja y crema con número 48
+367076-1714635,367076,1714635,DIFFERENT,alta,A chaqueta corta de mujer con ojales; B chaqueta beisbolera roja y crema
+1714635-1832988,1714635,1832988,DIFFERENT,alta,A chaqueta beisbolera roja y crema; B chaqueta corta rosa de mujer en cuero sintético
+1714635-2089401,1714635,2089401,DIFFERENT,media,ambas beisboleras; A roja de cuero con 48 y Brand Weart; B azul con parches Superior; otro diseño
+1714635-2133435,1714635,2133435,DIFFERENT,alta,A chaqueta beisbolera roja y crema; B chaqueta aviadora marrón con cuello de ovejero
+1714635-2098344,1714635,2098344,DIFFERENT,alta,A beisbolera roja de cuero con parches; B bomber beige lisa con cremallera
+1714635-2124301,1714635,2124301,DIFFERENT,alta,A chaqueta beisbolera con botones; B hoodie liso con capucha y bolsillo canguro
+1714635-1890666,1714635,1890666,DIFFERENT,alta,A chaqueta beisbolera roja y crema; B buzo cuello alto con cremallera estampado Honda
+19748-1836801,19748,1836801,DIFFERENT,alta,A pasamontañas de tela; B casco de motocross; otro producto
+1836801-2161494,1836801,2161494,DIFFERENT,alta,A casco de motocross sin gafas; B gafas MX; accesorio frente a producto
+1836801-2161485,1836801,2161485,DIFFERENT,alta,A casco de motocross sin gafas; B gafas MX; accesorio frente a producto
+1836801-2161487,1836801,2161487,DIFFERENT,alta,A casco de motocross sin gafas; B gafas MX; accesorio frente a producto
+1836801-1933717,1836801,1933717,DIFFERENT,alta,A casco de motocross; B gafas clásicas de aviador para moto
+1836801-2073644,1836801,2073644,DIFFERENT,alta,A casco de motocross; B biker deportivo negro de licra
+1836801-2176337,1836801,2176337,DIFFERENT,alta,A casco de motocross; B biker deportivo lila de licra
+405387-1851089,405387,1851089,DIFFERENT,alta,A set funda de duvet queen en otra escena; B cubrelecho unifaz acolchado azul; otro producto
+124299-1851089,124299,1851089,DIFFERENT,alta,A plumón blanco queen; B cubrelecho unifaz acolchado azul
+120605-1851089,120605,1851089,DIFFERENT,alta,A juego de sábanas 1.20 estampado de círculos; B cubrelecho unifaz acolchado azul
+1851089-2222975,1851089,2222975,DIFFERENT,alta,A cubrelecho unifaz acolchado azul liso; B cobija estampada de jirafas
+1851089-2097449,1851089,2097449,DIFFERENT,alta,A cubrelecho unifaz; B tenis NB9060; otro producto
+1851089-2212764,1851089,2212764,DIFFERENT,alta,A cubrelecho unifaz; B jean unisex ref 26126; otro producto
+924627-1851089,924627,1851089,DIFFERENT,alta,A buzo cuello redondo unisex; B cubrelecho unifaz acolchado
+1851089-2214843,1851089,2214843,DIFFERENT,alta,A cubrelecho de cama acolchado; B protector cubre sofá acolchado; otro uso
+737693-1865679,737693,1865679,DIFFERENT,alta,A base giratoria 360 blanca; B reposabrazos de escritorio con prensa
+1858919-1865679,1858919,1865679,DIFFERENT,alta,A trapero giratorio con balde y 2 mopas; B reposabrazos de escritorio con prensa
+1865679-1936854,1865679,1936854,DIFFERENT,alta,A reposabrazos de escritorio con prensa; B vibrador rotativo de sex shop
+1865679-2140580,1865679,2140580,DIFFERENT,alta,A reposabrazos de escritorio con prensa; B vibrador rotativo de sex shop
+1865679-2253871,1865679,2253871,DIFFERENT,alta,A reposabrazos de escritorio con prensa; B cojín de apoyo lumbar
+1865679-2159188,1865679,2159188,DIFFERENT,alta,A reposabrazos de escritorio con prensa; B tobillera deportiva de compresión
+1552975-1865679,1552975,1865679,DIFFERENT,alta,A combo apoyamuñecas de gel y pad mouse; B reposabrazos giratorio con prensa de escritorio

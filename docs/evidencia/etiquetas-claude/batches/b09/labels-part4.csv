@@ -1,0 +1,71 @@
+pair_id,pid_a,pid_b,label,confidence,reason
+1411251-2151133,1411251,2151133,VARIANT,media,mismo reflector Solar Light negro con panel; B kit 2x1 del mismo; foto A dice 300W y título 200W
+1953601-2151133,1953601,2151133,DIFFERENT,alta,A reflector gris con LEDs a la vista (otro molde); B kit 2x1 Solar Light negro
+2007880-2151133,2007880,2151133,VARIANT,media,mismo Solar Light 200W negro con panel y control; B es kit 2x1 del mismo
+2151133-2236135,2151133,2236135,DIFFERENT,media,B marca GDTIMES GD-757 con otro frente y caja; A kit 2x1 Solar Light genérico
+2135289-2151133,2135289,2151133,UNSURE,media,foto A es un icono genérico de caja; no se ve el reflector
+1964529-2151133,1964529,2151133,DIFFERENT,alta,A reflector gris de LEDs expuestos con control azul; B kit 2x1 Solar Light negro
+2007885-2151144,2007885,2151144,DIFFERENT,media,A marca Jortan 400W suelto con caja propia; B kit 2x1 Solar Light genérico sin marca
+2151144-2156217,2151144,2156217,VARIANT,media,mismo Solar Light 400W negro de lente escalonado; A kit 2x1 frente a B unidad suelta
+1751640-2151144,1751640,2151144,DIFFERENT,alta,A lámpara de emergencia portátil con asa verde azulado; B kit 2x1 reflector con panel
+2130602-2158173,2130602,2158173,DIFFERENT,alta,A lámpara solar de pared 6W con focos; B kit 2x1 reflector 600W con panel aparte
+410564-2158173,410564,2158173,DIFFERENT,alta,A sistema solar GDLITE GD8017MK con linterna y 3 bombillos; B kit 2x1 reflector 600W
+1227919-2158173,1227919,2158173,DIFFERENT,alta,A lámpara solar colgante redonda celeste con gancho; B kit 2x1 reflector 600W con panel
+1907680-2158173,1907680,2158173,DIFFERENT,alta,A lámpara solar colgante redonda celeste con gancho; B kit 2x1 reflector 600W con panel
+2074106-2158173,2074106,2158173,DIFFERENT,alta,A lámpara solar colgante redonda celeste con gancho; B kit 2x1 reflector 600W con panel
+1117629-2158181,1117629,2158181,DIFFERENT,alta,A estacas solares de jardín tipo farol; B kit 2x1 reflector solar 400W con panel
+1472510-1812683,1472510,1812683,DIFFERENT,alta,A juego de ollas de aluminio con tapas rojas; B combo x5 lubricante íntimo Instant Virgin
+1812683-2057512,1812683,2057512,DIFFERENT,alta,A combo x5 lubricante íntimo Instant Virgin; B combo de 5 perfumes de marcas distintas
+1812683-2073025,1812683,2073025,DIFFERENT,alta,A combo x5 lubricante íntimo Instant Virgin; B combo de 5 perfumes de marcas distintas
+1812683-2100204,1812683,2100204,DIFFERENT,alta,A combo x5 lubricante íntimo Instant Virgin; B combo de 5 perfumes de marcas distintas
+1812683-2102265,1812683,2102265,DIFFERENT,alta,A combo x5 lubricante íntimo Instant Virgin; B combo de 5 perfumes con atomizadores
+671869-1812683,671869,1812683,DIFFERENT,alta,A estrechante Sen Íntimo 10 ml en caja de corazón; B combo x5 Instant Virgin (otra marca)
+1812683-2011128,1812683,2011128,DIFFERENT,alta,A combo x5 Instant Virgin; B estrechante Sen Íntimo 30 ml suelto (otra marca)
+1812683-2225697,1812683,2225697,DIFFERENT,alta,A combo x5 Instant Virgin; B estrechante Sen Íntimo 30 ml suelto (otra marca)
+94638-1812683,94638,1812683,DIFFERENT,alta,A estrechante Sen Íntimo 30 ml; B combo x5 Instant Virgin (otra marca)
+1812683-1828066,1812683,1828066,DIFFERENT,alta,A combo x5 Instant Virgin; B lubricante Pocket Pleasure Like a Virgin 4 ml (otra marca)
+979349-1847030,979349,1847030,DIFFERENT,alta,A preentreno Pri-Up tarro negro; B Nusport Pre Energy tarro blanco (otra marca)
+1394660-1847030,1394660,1847030,DIFFERENT,alta,A C4 Sport preentreno sandía; B Nusport Pre Energy (otra marca)
+1847030-2121437,1847030,2121437,DIFFERENT,alta,A Nusport Pre Energy; B preentreno Pase de Fitmafia con embudo (otra marca)
+1079938-1847030,1079938,1847030,DIFFERENT,alta,A preentreno Power Cocktail sandía; B Nusport Pre Energy (otra marca)
+440922-1847030,440922,1847030,DIFFERENT,alta,A USN 3XT Max Energy; B Nusport Pre Energy (otra marca)
+1847030-2083710,1847030,2083710,DIFFERENT,alta,A Nusport Pre Energy; B Optimum Nutrition Amino Energy (otra marca y fórmula)
+1847030-2279109,1847030,2279109,DIFFERENT,alta,A preentreno Nusport; B perfume Nox 30 ml (otro tipo de producto)
+186478-1847030,186478,1847030,DIFFERENT,alta,A ATP Energetic preworkout tapa dorada; B Nusport Pre Energy (otra marca)
+1606065-1847030,1606065,1847030,DIFFERENT,alta,A ganador de peso Proscience Smart 3.25 lb; B preentreno Nusport Pre Energy
+1412624-1847030,1412624,1847030,DIFFERENT,alta,A C4 Original preentreno amarillo; B Nusport Pre Energy (otra marca)
+1960580-2260538,1960580,2260538,DIFFERENT,alta,A bebida Super Gol 500 ml; B set de perfume Yum Yum Armaf con crema y splash
+1960580-2134706,1960580,2134706,DIFFERENT,alta,A bebida Super Gol POB; B bebida Berpen for Men 500 ml (otra marca y botella)
+1960580-2098431,1960580,2098431,DIFFERENT,alta,A bebida Super Gol 500 ml; B perfume Khamrah con crema
+1905134-1960580,1905134,1960580,DIFFERENT,alta,A bebida X10 Supreme botella roja; B Super Gol POB botella negra (otra marca)
+1960580-2057633,1960580,2057633,DIFFERENT,alta,A bebida Super Gol 500 ml; B set perfume Yum Yum con crema Love Spell
+641005-1960580,641005,1960580,DIFFERENT,alta,A bebida PK Max botella roja; B Super Gol POB botella negra (otra marca)
+274752-1960580,274752,1960580,DIFFERENT,alta,A bebida Bull 500 ml botella blanca; B Super Gol POB botella negra (otra marca)
+1960580-2156425,1960580,2156425,DIFFERENT,alta,A bebida Super Gol 500 ml; B gotero potencializador XXL tópico
+1723732-1960580,1723732,1960580,DIFFERENT,alta,A crema para dolor articular 60 g; B bebida Super Gol 500 ml
+1960580-2057640,1960580,2057640,DIFFERENT,alta,A bebida Super Gol 500 ml; B set crema Love Spell y perfume One Million Lucky
+1405426-2003064,1405426,2003064,DIFFERENT,alta,A solo maleta Totto de acentos turquesa; B combo maleta roja más tenis Force One
+1820069-2003064,1820069,2003064,DIFFERENT,alta,A solo tenis Force One blancos; B combo maleta Totto más tenis
+2003064-2262782,2003064,2262782,DIFFERENT,alta,A combo maleta más tenis; B solo tenis Force One blanco con verde
+867780-2003064,867780,2003064,DIFFERENT,alta,A tenis Air Force con suela verde neón; B combo maleta Totto más tenis blancos
+2003064-2177680,2003064,2177680,DIFFERENT,alta,A combo maleta más tenis; B solo tenis tipo Dunk Supreme con caja
+1627431-2003064,1627431,2003064,DIFFERENT,alta,A trío Totto rosa maleta lonchera y cartuchera; B combo maleta Totto roja más tenis
+1861462-2003064,1861462,2003064,DIFFERENT,alta,A mochila Totto de estrellas más cartuchera; B combo maleta Totto roja más tenis
+1647405-2003064,1647405,2003064,DIFFERENT,alta,A trío Totto negro maleta lonchera y cartuchera; B combo maleta más tenis Force One
+1355252-2003064,1355252,2003064,DIFFERENT,alta,A morral de camping Neo Force 50 L gris; B combo maleta Totto más tenis
+2003064-2205213,2003064,2205213,DIFFERENT,alta,A combo maleta Totto más tenis; B combo maleta lisa más sombrilla
+182519-2203793,182519,2203793,DIFFERENT,media,ambas fotos PRIVADO; títulos de tipo distinto: gel facial aloe frente a zapatillas de dama
+182517-2203793,182517,2203793,DIFFERENT,media,ambas fotos PRIVADO; títulos de tipo distinto: gel facial de rosas frente a zapatillas de dama
+750186-2203793,750186,2203793,DIFFERENT,media,ambas fotos PRIVADO; títulos de tipo distinto: camiseta oversize frente a zapatillas de dama
+2203793-2265666,2203793,2265666,DIFFERENT,media,ambas fotos PRIVADO; títulos de tipo distinto: zapatillas de dama frente a rompecabezas
+2037265-2203793,2037265,2203793,DIFFERENT,media,ambas fotos PRIVADO; títulos de tipo distinto: Vitalfer agotado frente a zapatillas de dama
+2165476-2203793,2165476,2203793,UNSURE,media,foto B es logo PRIVADO; título genérico zapatillas dama; no se puede comparar con el Converse de A
+1731452-2203793,1731452,2203793,UNSURE,media,foto B es logo PRIVADO; título genérico zapatillas dama; no se ve el modelo
+2046533-2203793,2046533,2203793,UNSURE,media,foto B es logo PRIVADO; título genérico zapatillas dama; no se ve el modelo
+179913-2203793,179913,2203793,UNSURE,media,foto B es logo PRIVADO; título genérico zapatillas dama; no se ve el modelo
+1173530-2203793,1173530,2203793,UNSURE,media,foto B es logo PRIVADO; A zapato de cuña con correa; B sin modelo visible
+69933-2038157,69933,2038157,DIFFERENT,alta,A reloj W26+ solo con cargador; B combo W26 Pro Max con audífonos y correas
+69933-1173420,69933,1173420,DIFFERENT,alta,A smartwatch W26+ cuadrado; B reloj WS-6 tipo tonel transparente
+69933-392553,69933,392553,DIFFERENT,alta,A reloj W26+ solo con cargador; B combo W26 Pro Max con audífonos
+69933-656702,69933,656702,DIFFERENT,media,A reloj W26+ solo; B combo con audífonos y caja T55 Pro Max aunque el título dice W26 Pro
+69933-715084,69933,715084,DIFFERENT,alta,A reloj W26+ solo con cargador; B combo W26 Pro Max con audífonos

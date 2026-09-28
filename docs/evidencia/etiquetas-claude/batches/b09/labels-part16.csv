@@ -1,0 +1,63 @@
+pair_id,pid_a,pid_b,label,confidence,reason
+1663024-2271485,1663024,2271485,DIFFERENT,alta,chaqueta jean azul clara vs chaqueta aviadora cuerotex café con cuello ovejero
+83414-1663024,83414,1663024,DIFFERENT,alta,chaqueta cuerotex negra con cremallera vs chaqueta jean azul clara con botones
+1663024-2083444,1663024,2083444,DIFFERENT,alta,chaqueta jean clásica vs chaqueta beisbolera con parches y mangas marfil
+1663024-2217876,1663024,2217876,DIFFERENT,media,jean claro liso vs jean oscuro con pliegues verticales tipo trucker; otro modelo
+1663024-1906617,1663024,1906617,DIFFERENT,alta,chaqueta jean azul clara vs chaqueta cuerotex negra
+1653454-1663024,1653454,1663024,DIFFERENT,media,A crop con dobladillo deshilachado y rotos; B jean liso más largo sin rotos
+655570-1663024,655570,1663024,DIFFERENT,media,A jean con rotos y desgastes; B jean claro liso sin rotos; otro diseño
+1663024-2260643,1663024,2260643,DIFFERENT,alta,chaqueta jean de dama vs chaqueta de cuero negra de hombre con cuello ovejero
+643489-1663024,643489,1663024,DIFFERENT,alta,camisa blusa de jean entallada vs chaqueta jean
+655574-1663024,655574,1663024,DIFFERENT,alta,chaleco jean sin mangas con rotos vs chaqueta jean de manga larga
+1663024-2271694,1663024,2271694,DIFFERENT,alta,chaqueta jean azul clara vs chaqueta de gamuza café con bolsillos cargo
+1663024-2263610,1663024,2263610,DIFFERENT,alta,chaqueta jean de dama vs combo x2 pantalón jean Levis 511
+1663024-2200198,1663024,2200198,DIFFERENT,alta,chaqueta jean manga larga vs chaqueta crop manga corta froster con bermuda biker
+1689564-1843256,1689564,1843256,DIFFERENT,alta,peluche gata blanca con moño vs pantalón jogger rosado
+1128808-1689564,1128808,1689564,DIFFERENT,alta,oso gigante lila (y Angela rosada) vs peluche gata blanca con moño fucsia
+1689564-2262801,1689564,2262801,DIFFERENT,alta,peluche gata blanca con moño vs oso gigante rosado con lazo
+569185-1689564,569185,1689564,DIFFERENT,alta,oso gigante crema vs peluche gata blanca con moño fucsia
+614179-1689564,614179,1689564,DIFFERENT,alta,oso gigante rosado vs peluche gata blanca con moño fucsia
+1689564-2126323,1689564,2126323,DIFFERENT,alta,peluche gata blanca vs peluches Stitch y Angela
+1689564-2240810,1689564,2240810,DIFFERENT,alta,peluche gata blanca grande vs morral peluche gato negro y blanco
+1689564-2240829,1689564,2240829,DIFFERENT,alta,peluche gata blanca grande vs morrales peluche gato gris y negro
+457288-1689564,457288,1689564,DIFFERENT,alta,pijama navideña camiseta y pantalón vs peluche gata blanca
+1689564-2138270,1689564,2138270,DIFFERENT,alta,peluche gata blanca vs tapete peludo de rayas en zigzag
+1113180-1716439,1113180,1716439,DIFFERENT,alta,combo bolso Vélez + correa + billetera + reloj digital vs reloj SKMEI suelto
+1716439-1911164,1716439,1911164,DIFFERENT,alta,esfera 3TIME con subesfera cuadrada vs reloj rojo América con tres subesferas; otro modelo
+1716439-1971776,1716439,1971776,VARIANT,media,mismo SKMEI 3TIME 3BAR: subesfera cuadrada y correa estriada; A esferas rojizas B grises
+1253331-1716439,1253331,1716439,DIFFERENT,alta,SKMEI tipo G-shock con números 12 3 9 vs SKMEI 3TIME de subesfera cuadrada
+723916-1716439,723916,1716439,DIFFERENT,alta,cronógrafo G-Force con bisel plateado vs SKMEI 3TIME negro
+459129-1716439,459129,1716439,DIFFERENT,alta,SKMEI rectangular con pulso metálico vs SKMEI redondo con correa de silicona
+1716439-2143241,1716439,2143241,DIFFERENT,alta,reloj deportivo vs gafas Oakley con estuche
+1716439-1728777,1716439,1728777,DIFFERENT,alta,SKMEI redondo 3TIME vs Naviforce octagonal con correa roja; otra marca y modelo
+1716439-2146138,1716439,2146138,DIFFERENT,alta,SKMEI redondo de silicona vs reloj cuadrado tipo Oakley con pulso metálico
+1716439-2240044,1716439,2240044,DIFFERENT,alta,SKMEI analógico digital 3TIME vs reloj digital sport watch correa verde
+1716439-1799533,1716439,1799533,DIFFERENT,alta,SKMEI de silicona vs cronógrafo Curren con pulso metálico
+1725477-1893044,1725477,1893044,DIFFERENT,alta,combo reloj Marine encendedor dorado vs combo smartwatch Q10 Ultra + audífonos
+1057473-1725477,1057473,1725477,DIFFERENT,alta,reloj de dama esfera estrellada + pulsera vs combo reloj Marine encendedor dorado
+1725477-2280566,1725477,2280566,DIFFERENT,alta,combo reloj Marine encendedor vs reloj Poedagar + llavero
+1725477-1985640,1725477,1985640,DIFFERENT,alta,combo reloj Marine encendedor dorado vs smartwatch redondo de dama (foto diminuta)
+1725477-2169582,1725477,2169582,DIFFERENT,alta,combo reloj Marine encendedor vs combo smartwatch + canguro + audífonos + termo
+202925-1725477,202925,1725477,DIFFERENT,alta,reloj encendedor de gas plateado vs combo reloj Marine dorado con encendedor USB + DR-10
+337108-1725477,337108,1725477,DIFFERENT,alta,reloj encendedor de gas plateado vs combo reloj Marine dorado con encendedor USB + DR-10
+1725477-1970234,1725477,1970234,DIFFERENT,alta,combo reloj Marine encendedor dorado vs reloj tipo Rolex con correa de goma
+1725477-2217555,1725477,2217555,DIFFERENT,alta,combo reloj Marine encendedor vs reloj automático tipo Rolex esqueleto con pulso metálico
+1725477-1993121,1725477,1993121,DIFFERENT,alta,combo reloj de pulsera con encendedor vs encendedor plasma de bolsillo con reloj
+1734627-2194392,1734627,2194392,DIFFERENT,alta,combo taladro + pulidora 68V naranja vs combo pistola de impacto + taladro 48V rojo
+1734627-2179631,1734627,2179631,DIFFERENT,alta,combo taladro + pulidora 68V vs taladro 24V amarillo solo con maletín
+1734627-1970280,1734627,1970280,DIFFERENT,alta,combo taladro + pulidora 68V vs taladro 128V amarillo con kit de brocas
+1734627-2017882,1734627,2017882,DIFFERENT,alta,combo taladro + pulidora 68V vs taladro 24V amarillo con kit de brocas
+1734627-2017879,1734627,2017879,DIFFERENT,alta,combo taladro + pulidora 68V vs taladro 24V azul con maletín de brocas
+1734627-2055030,1734627,2055030,DIFFERENT,alta,combo taladro + pulidora 68V vs taladro 24V azul con maletín de brocas
+1749687-2202118,1749687,2202118,DIFFERENT,alta,combo cepillo LED rojo/azul + quita horquillas vs cepillo de vapor blanco suelto
+1749687-1988852,1749687,1988852,DIFFERENT,alta,combo cepillo LED + quita horquillas vs combo plancha + cepillo secador aguacate
+502007-1749687,502007,1749687,DIFFERENT,alta,combo plancha + cepillo secador aguacate vs combo cepillo LED + quita horquillas
+1705937-1749687,1705937,1749687,DIFFERENT,alta,combo cepillo de vapor para mascota + pelota para gato vs combo capilar LED + quita horquillas
+947870-1749687,947870,1749687,DIFFERENT,alta,combo cepillo secador + onduladores en espiral vs combo cepillo LED + quita horquillas
+1636868-1749687,1636868,1749687,DIFFERENT,alta,combo cepillo secador + plancha nano titanium vs combo cepillo LED + quita horquillas
+1749687-1967785,1749687,1967785,DIFFERENT,alta,combo capilar cepillo LED + quita horquillas vs combo con mini cámara espía
+1749687-2055472,1749687,2055472,DIFFERENT,alta,mismo cepillo LED con vapor pero A es combo + quita horquillas; B cepillo suelto
+1749687-1953669,1749687,1953669,DIFFERENT,alta,mismo cepillo LED con vapor pero A es combo + quita horquillas; B cepillo suelto
+1749687-2268285,1749687,2268285,DIFFERENT,alta,mismo cepillo LED con vapor pero A es combo + quita horquillas; B cepillo suelto
+1720702-1749687,1720702,1749687,DIFFERENT,alta,A cepillo LED con vapor suelto; B el mismo cepillo en combo + quita horquillas
+1749687-1893546,1749687,1893546,DIFFERENT,alta,mismo cepillo LED con vapor pero A es combo + quita horquillas; B cepillo suelto

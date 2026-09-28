@@ -1,0 +1,71 @@
+pair_id,pid_a,pid_b,label,confidence,reason
+1062672-2216580,1062672,2216580,DIFFERENT,alta,combo bota+morral mostaza vs solo morral Vélez bicolor de otro diseño
+1062672-1649253,1062672,1649253,DIFFERENT,alta,combo bota+morral de dama vs tenis azul de hombre suelto
+1062672-1731173,1062672,1731173,DIFFERENT,alta,combo bota+morral vs botín de dama con suela blanca suelto; otro modelo
+1062672-1812614,1062672,1812614,DIFFERENT,alta,combo bota+morral vs bota suelta de otro diseño (sin hebilla)
+1062672-2031710,1062672,2031710,DIFFERENT,alta,combo Vélez bota+morral vs combo CAT bota+bolso manos libres; otra marca y diseño
+407977-1062672,407977,1062672,DIFFERENT,alta,trío bolso manguera+billetera+zapato de gamuza vs combo bota+morral Vélez
+1062672-1890894,1062672,1890894,DIFFERENT,alta,combo bota+morral Vélez vs trío bolso manguera+billetera+zapato de gamuza
+1062672-1144137,1062672,1144137,DIFFERENT,alta,combo bota+morral vs combo morral+billetera sin calzado; otro morral
+369227-1081573,369227,1081573,DIFFERENT,alta,reloj digital deportivo de caucho surtido vs cronógrafo dorado metálico Nepic
+348434-1081573,348434,1081573,DIFFERENT,alta,reloj de dama plateado con cristales Kairos vs cronógrafo dorado Nepic de hombre
+1081573-1752611,1081573,1752611,DIFFERENT,alta,reloj cronógrafo dorado Nepic vs correa metálica negra suelta; accesorio vs producto
+1081573-2085804,1081573,2085804,DIFFERENT,alta,cronógrafo Nepic esfera azul vs Curren 8473 esfera negra de tres agujas; otra marca
+1081573-1425994,1081573,1425994,DIFFERENT,alta,reloj análogo metálico Nepic vs smartwatch redondo con correa de silicona
+579030-1081573,579030,1081573,DIFFERENT,alta,pulso para Garmin Fenix (reloj deportivo) vs reloj cronógrafo dorado Nepic
+1081573-2000325,1081573,2000325,DIFFERENT,alta,Nepic pulso metálico dorado vs Curren 8301 con pulso de cuero; otra marca
+1081573-1846193,1081573,1846193,DIFFERENT,alta,Nepic dorado esfera azul vs Invicta Zeus bicolor esfera blanca; otra marca y caja
+1081573-1950641,1081573,1950641,DIFFERENT,alta,Nepic esfera azul vs Invicta Venom dorado esfera champán; otra marca y esfera
+1081573-2140941,1081573,2140941,DIFFERENT,alta,Nepic pulso metálico vs Invicta con pulso de goma y bisel numerado
+1081573-2092435,1081573,2092435,DIFFERENT,alta,Nepic esfera azul pulso metálico vs Invicta Bolt dorado con pulso blanco de goma
+139469-1081573,139469,1081573,DIFFERENT,alta,smartwatch T500 cuadrado vs reloj análogo cronógrafo dorado Nepic
+431484-1081573,431484,1081573,DIFFERENT,alta,smartwatch T500 cuadrado con correa de silicona vs reloj análogo dorado Nepic
+370624-1121182,370624,1121182,DIFFERENT,alta,buso con capota de algodón perchado vs bus de colección en MDF; solo coincide «bus»
+1121182-2103271,1121182,2103271,DIFFERENT,alta,bus de colección en MDF vs buso urbano con capota; prendas vs juguete
+304139-1121182,304139,1121182,DIFFERENT,alta,bus plástico de juguete con luces y sonido vs bus de colección en MDF personalizado
+1121182-2037665,1121182,2037665,DIFFERENT,alta,bus de colección en MDF vs buso infantil con capota de Cars
+1121182-2122456,1121182,2122456,DIFFERENT,alta,bus de colección en MDF vs buso cuello redondo doble línea
+304898-1121182,304898,1121182,DIFFERENT,alta,bus a control remoto en caja City Car vs bus de colección en MDF
+304535-1121182,304535,1121182,DIFFERENT,alta,autobús musical de dos pisos plástico vs bus de colección de un piso en MDF
+1121182-2008306,1121182,2008306,DIFFERENT,alta,bus de colección en MDF vs camión transportador dinosaurio con rampa
+421979-1121182,421979,1121182,DIFFERENT,alta,chiva típica plástica de juguete vs bus intermunicipal de colección en MDF
+1168012-1740747,1168012,1740747,DIFFERENT,alta,combo reloj G-Force blanco+perfume Versace vs combo de 3 perfumes árabes+perfumero
+1168012-2101320,1168012,2101320,DIFFERENT,alta,combo reloj G-Force+perfume vs set de reloj dorado con joyería en estuche
+1168012-1663223,1168012,1663223,DIFFERENT,alta,combo reloj+perfume vs conjunto de ropa de dama de 3 piezas
+1168012-1756053,1168012,1756053,DIFFERENT,alta,combo reloj+perfume vs conjunto de dama de 3 piezas (chaqueta y pantalón)
+1168012-1874856,1168012,1874856,DIFFERENT,alta,combo reloj+perfume vs conjunto de ropa de dama de 3 piezas
+1168012-2099776,1168012,2099776,DIFFERENT,alta,combo reloj G-Force+Versace Bright Crystal vs solo el perfume; combo vs componente
+1030098-1168012,1030098,1168012,DIFFERENT,alta,combo 3 perfumes Versace+mascarilla vs combo reloj G-Force+un perfume Versace
+1168012-1900595,1168012,1900595,DIFFERENT,alta,combo reloj+perfume vs solo Versace Bright Crystal 90 ml; combo vs componente
+1168012-2149488,1168012,2149488,DIFFERENT,alta,combo reloj+perfume vs solo loción Versace Bright Crystal; combo vs componente
+1168012-2189123,1168012,2189123,DIFFERENT,alta,combo reloj+perfume vs combo de 3 perfumes (Moschino; Good Girl; Versace) con rolones
+722790-1224490,722790,1224490,DIFFERENT,alta,G-Force AT9813 buceo con bisel verde vs G-Force de vestir esfera azul con números romanos
+722791-1224490,722791,1224490,DIFFERENT,alta,G-Force AT9813 buceo bisel negro vs G-Force de vestir esfera azul romana; otro modelo
+722792-1224490,722792,1224490,DIFFERENT,alta,G-Force AT9813 buceo bisel naranja vs G-Force de vestir esfera azul romana; otro modelo
+722794-1224490,722794,1224490,DIFFERENT,alta,G-Force AT9813 negro de buceo vs G-Force plateado de vestir esfera azul romana
+1224490-2152127,1224490,2152127,DIFFERENT,alta,G-Force esfera azul romana vs Kosmo esqueleto turquesa sin romanos; otra marca
+722146-1224490,722146,1224490,DIFFERENT,alta,G-Force AT8661 azul estilo Big Bang con goma vs G-Force de vestir con pulso de acero
+1224490-1935766,1224490,1935766,DIFFERENT,alta,G-Force romano esfera azul vs Winner esqueleto con bisel taquímetro; otra marca
+1224490-2235838,1224490,2235838,DIFFERENT,alta,G-Force romano esfera azul vs Winner esqueleto con bisel taquímetro; otra marca
+1224490-2217555,1224490,2217555,DIFFERENT,alta,G-Force romano esfera azul vs tipo Rolex con bisel de buceo y engranajes dorados
+1224490-2217553,1224490,2217553,DIFFERENT,alta,G-Force plateado esfera azul vs tipo Rolex dorado con bisel negro de buceo
+1182752-1244444,1182752,1244444,DIFFERENT,alta,escalera de inodoro suelta vs combo escalera+tapete de agua; combo vs componente
+1244444-1848657,1244444,1848657,DIFFERENT,alta,combo escalera de inodoro+tapete de agua vs combo gimnasio con piano+tapete de agua
+559316-1244444,559316,1244444,DIFFERENT,alta,escalera de entrenamiento suelta vs combo escalera+tapete de agua; combo vs componente
+1139110-1244444,1139110,1244444,DIFFERENT,alta,combo tapete de agua+cojín moldeador vs combo escalera de inodoro+tapete de agua
+907022-1244444,907022,1244444,DIFFERENT,alta,escalera 3 en 1 plegable suelta vs combo escalera+tapete de agua; otro modelo y combo
+1244444-1524477,1244444,1524477,DIFFERENT,alta,combo escalera+tapete de agua vs escalera con ojos de rana suelta; combo vs componente
+1244444-1707546,1244444,1707546,DIFFERENT,media,misma escalera de asas grises pero A añade tapete de agua; combo vs componente
+1244444-2135146,1244444,2135146,DIFFERENT,alta,combo escalera+tapete de agua vs combo gimnasio+tapete redondo de agua
+946908-1244444,946908,1244444,DIFFERENT,media,escalera plegable parecida suelta vs combo escalera+tapete de agua; combo vs componente
+1244444-2162782,1244444,2162782,DIFFERENT,alta,combo escalera+tapete de agua vs combo corral+pelotas+tapete de espuma
+1244444-1753439,1244444,1753439,DIFFERENT,alta,combo escalera de inodoro+tapete de agua vs gimnasio rosado con piano (combo con tapete)
+329899-1275963,329899,1275963,DIFFERENT,alta,combo 2 depiladoras faciales tipo labial vs masajeador frío/calor+crema depilatoria
+6289-1275963,6289,1275963,DIFFERENT,alta,kit spray depilatorio+aceite vs kit masajeador facial frío/calor+crema depilatoria
+1275963-2124788,1275963,2124788,DIFFERENT,alta,combo masajeador frío/calor+crema vs masajeador de cuello en T suelto; otro aparato
+1275963-2216442,1275963,2216442,DIFFERENT,alta,combo masajeador frío/calor+crema vs masajeador rosado de radiofrecuencia suelto
+1275963-1856607,1275963,1856607,DIFFERENT,alta,combo masajeador frío/calor+crema vs masajeador de cuello en T para papada
+1275963-1640405,1275963,1640405,DIFFERENT,alta,combo masajeador frío/calor+crema depilatoria vs combo masajeador de cuello+molde de hielo
+1275963-1844783,1275963,1844783,DIFFERENT,alta,combo masajeador frío/calor+crema vs masajeador de cuello en T reductor de papada
+1325719-2280973,1325719,2280973,DIFFERENT,alta,combo de 3 máscaras+2 pistolas de hidrogel vs proyector LED de figuras
+1325719-1953806,1325719,1953806,DIFFERENT,alta,combo de máscaras+pistolas de hidrogel vs gemas adhesivas para el rostro
