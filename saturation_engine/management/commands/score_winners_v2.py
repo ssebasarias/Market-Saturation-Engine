@@ -41,7 +41,9 @@ without changing its v1 ``rank``, ``winner_score``, ``is_candidate`` or ``verifi
 then distinct dropshippers holding it) before ``p_low``; one extra read-only query per build (not per cluster).
 ``ranking-v4`` (D-472 (a), ``docs/winners-v2.md`` §12.10) never reads the supplier's suggested price: cost gate and
 price position among same-type products (title neighbours of ``candidate_pairs``), demand as a fifth signal and the
-v3 tie-break; its features load the peers and the demand in chunks (read-only).
+v3 tie-break; its features load the peers and the demand in chunks (read-only). ``ranking-v4f`` (D-545, proposal) is
+``ranking-v4`` whose ``sin_foto`` rule also excludes clusters whose listings have no real photo of the product (logo,
+«PRIVADO», screenshot; ``photo_content``, filled by ``mark_photo_content``).
 """
 
 from __future__ import annotations
@@ -103,7 +105,9 @@ class Command(BaseCommand):
                                  "ranking-v2m (ranking-v2 whose sin_foto rule also excludes placeholder main photos, "
                                  "D-332), ranking-v3 (ranking-v2m without a supplier-price floor, with an "
                                  "absolute-margin floor of 20,000 COP instead; D-393) or ranking-v4 (value by cost "
-                                 "and price position among same-type products, never the suggested price; D-472)")
+                                 "and price position among same-type products, never the suggested price; D-472) or "
+                                 "ranking-v4f (ranking-v4 whose sin_foto rule also excludes listings without a real "
+                                 "photo of the product: logo, PRIVADO, screenshot; photo_content, D-545)")
         parser.add_argument("--ranking-only", action="store_true",
                             help="with --ranking ranking-v2: do not rescore; rank the persisted WinnerV2 rows of the "
                                  "build and write only the ranking-v2 columns")
