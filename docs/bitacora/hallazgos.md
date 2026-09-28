@@ -2413,3 +2413,8 @@ Tamaño máximo de clúster según el método (T12):
 - La primera corrida de la simulación de `ranking-v4` llegó a 1,391 MB privados con la memoria comprometida del sistema en 52.9 GB y se detuvo (regla de la sesión: nada > 500 MB con ≥ 50 GB comprometidos); con un hilo de BLAS y filas en lotes (`fetchmany`) terminó con 257 MB de pico.
 - Aplica a cualquier `manage.py` que no use BLAS multihilo (ranking, explorador, informes, API): exportar esas variables antes de lanzarlos libera ≈ 1 GB por proceso. No medido en los pasos que sí multiplican matrices grandes (scorer, clusterizador).
 - Evidencia: [§5](../evidencia/2026-09-28-ranking-v4.md), `sim-v4-cv2.7.log`.
+
+## H-535 · 2026-09-28 · [Dueño] Primera valoración humana de la lista: los productos «héroe» con 1–2 proveedores y demanda le parecen el objetivo; el brasier reafirmante y el irrigador oral probablemente tienen más proveedores (virales)
+- Hoja `docs/evidencia/informe-28/05-heroe-con-demanda.png` (12 productos de `cv2.7`, 1–2 proveedores vistos, rotación ≥ 1,000). Valoración del dueño (09:43): «ya son productos más únicos con baja saturación»; «el brasier y el irrigador estoy seguro de que hay más que los venden porque ya están muy virales».
+- El modelo coincidía: P(S≤2) del irrigador oral 0.00 y del brasier 0.60 (los dos más bajos de la hoja junto al cojín de coxis, 0.00, y la depiladora, 0.19). Primera señal humana de que P(S≤2) separa lo viral de lo único.
+- Pide además: muchos más resultados (no un top-20) con el mismo nivel, y una **sección aparte de catálogo** para tiendas de variedad (p. ej. todos los relojes únicos), fuera de la lista de ganadores.

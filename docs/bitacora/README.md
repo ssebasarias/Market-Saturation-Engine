@@ -89,7 +89,8 @@ estaban en D-012 (H-145).
 | agente-precio (valor sin el precio sugerido del proveedor: `ranking-v4` por costo y posición de precio) | H-520…H-524 | D-500…D-504 | [winners-v2.md §12](../winners-v2.md) |
 | agente-competencia-tipo (saturación del tipo de producto: proveedores de la misma familia/concepto) | H-525…H-529 | D-505…D-509 | [winners-v2.md](../winners-v2.md) |
 | agente-fusion (sobre-partición: clústeres de un mismo producto sin unir; etiqueta engañosa del 90 %) | H-530…H-534 | D-510…D-514 | [cluster-v2.md](../cluster-v2.md) |
-| **libres** | **H-155…H-159, H-177…H-179, H-535 en adelante** | **D-090…D-099, D-135…D-139, D-166…D-169, D-515 en adelante** | — |
+| orquestador-noche-27 (segunda ampliación, 28 sep) | H-535…H-544 | D-515…D-524 | [cronología](cronologia.md) |
+| **libres** | **H-155…H-159, H-177…H-179, H-545 en adelante** | **D-090…D-099, D-135…D-139, D-166…D-169, D-525 en adelante** | — |
 
 Una sesión nueva pide un rango libre al orquestador (o al dueño) y lo anota en esta tabla **antes** de escribir
 el primer ID. Si dos entradas comparten ID por error (ya pasó con H-003, ver H-146), no se renumera la antigua: se
