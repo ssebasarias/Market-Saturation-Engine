@@ -86,6 +86,8 @@ py manage.py publish_build --build cv2.N
 | `--verif-text-k` / `--verif-text-min` / `--verif-text-model` | 5 / 0.80 / `bge` | cola `verif`: vecinos de título por candidato (0 = sin kNN), coseno mínimo y embedding (`bge` o `minilm`) |
 | `--verif-strong-cos` | 0.85 | cola `verif`: umbral de visual o título para que entre un REJECT, y de «par visual» para excluir un vecino de texto |
 | `--verif-identity` | `build` | cola `verif`: identidad de proveedor (la que contó el build; `auto`, `none` o una versión) |
+| `--verif-max-per-identity` | 0 (sin tope) | cola `verif`: tope de pares `verif:top` por (candidato, identidad rival); conserva los más fuertes en el orden ya usado por la cola (§2.5, D-455) |
+| `--verif-min-title` / `--verif-min-visual` | 0.0 / 0.0 (sin piso) | cola `verif`: título mínimo (máx. de MiniLM/bge en `verif:top`, coseno del kNN en `verif:text`) y visual mínimo (solo si se conoce) para conservar un par (§2.5, D-455) |
 | `--exclude-labeled` | `HUMAN,CLAUDE` | fuentes cuyas etiquetas sacan el par del lote (`none` = ninguna) |
 | `--no-skip-exported` | — | por defecto se saltan los pares de los otros lotes de `--out-dir` (evita repetir pares aún sin importar) |
 | `--include-judged` | — | cola `winners`: incluye pares con veredicto del juez ≥ 0.8 (como el interruptor de la UI) |
@@ -211,6 +213,19 @@ por `rank`) y por cada candidato:
 - **`b04`** (`cv2.5`, top-100, 2026-09-25 23:39): 362 pares (`verif:top` 325, `verif:text` 37) de 56 candidatos; 44
   candidatos no tienen nada que revisar con estos criterios; 529 fotos (10 fallidas, 7 pares con un lado sin foto).
   Detalle en la [evidencia](evidencia/2026-09-26-verif-queue.md).
+- **Cola más estrecha (H-412, H-475…H-479, D-455, propuesta, agente-verif-2).** `b05` (top-100) + `b08` (top-300) de
+  `cv2.7` dieron 938 pares etiquetados: 5 positivos confirmados (1 SAME, 4 VARIANT), 36 UNSURE, 897 DIFFERENT
+  (tasa de positivos 0.6 %). La mayoría de los DIFFERENT triviales ya pasa el piso `strong_cos` por diseño (95 %
+  está en banda REJECT), así que un piso de visual/título por sí solo apenas filtra (H-475, H-476); el ahorro grande
+  es que `verif:top` no deduplica por identidad rival (a diferencia de `verif:text`, que ya trae
+  `text_per_identity=1`): un candidato con varios miembros puede traer varios pares contra el mismo proveedor rival,
+  casi siempre con el mismo veredicto (H-477). Tres opciones nuevas en `VerifOptions`, todas con default = sin
+  cambio de comportamiento: `--verif-max-per-identity` (tope de pares `verif:top` por candidato+identidad rival,
+  recomendado **2**), `--verif-min-title` (piso de título, recomendado **0.65**), `--verif-min-visual` (piso de
+  visual solo si se conoce, recomendado **0.28**). Con los tres: de los 938 pares medidos quedan 820 (-12.6 %); de
+  los 897 DIFFERENT quedan 779 (-13.2 %); los 5 positivos y los 36 UNSURE se conservan todos. No se implementa un
+  filtro de categoría compartida: habría descartado 2 de los 4 VARIANT confirmados (H-478). Detalle, soporte y
+  riesgo: [evidencia](evidencia/2026-09-27-verif-queue-2.md).
 
 **Después de anotar** (lo hace el orquestador): `import_claude_labels.py` como siempre (el `origin` sale de `pairs.json`)
 y repuntuar el build: `score_winners_v2` de `wv2.4` superpone las etiquetas de `pair_labels` a las decisiones del build

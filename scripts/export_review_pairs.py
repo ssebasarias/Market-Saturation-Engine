@@ -17,6 +17,15 @@ identidad en cualquier banda (``verif:top``; los REJECT solo con visual o títul
 ``--verif-text-k`` vecinos de título sin par visual (``verif:text``); ``--verif-per-candidate`` (12) y ``--verif-total``
 (1,600) son los topes (``--per-queue`` no se aplica a esta cola).
 
+Cola ``verif`` más estrecha (H-412, H-475…H-479, D-455, propuesta; ver el docstring de ``verif_queue``): tres opciones
+nuevas, **todas sin efecto por defecto** (mismo comportamiento que antes de D-455). Con las etiquetas de ``b05``+``b08``
+(938 pares de la verificación de ``cv2.7``), los valores recomendados son ``--verif-max-per-identity 2``
+``--verif-min-title 0.65`` ``--verif-min-visual 0.28``: quitan 118/897 DIFFERENT (13.2 %) sin perder ningún
+SAME/VARIANT/UNSURE medido. Evidencia: ``docs/evidencia/2026-09-27-verif-queue-2.md``.
+* ``--verif-max-per-identity`` (0 = sin tope) — tope de pares ``verif:top`` por (candidato, identidad rival).
+* ``--verif-min-title`` / ``--verif-min-visual`` (0.0 = sin piso) — título (el mayor de MiniLM/bge, o el coseno del
+  kNN en ``verif:text``) y visual mínimos para conservar un par; un visual desconocido siempre pasa.
+
 Toma los pares con el mismo SQL que la UI (``views/v2/review.queue_pairs`` + ``enrich_pairs``), del build
 publicado por defecto (``build_registry``) o de ``--build``. Por defecto **excluye** los pares que ya tienen
 etiqueta HUMAN o CLAUDE (``--exclude-labeled``) y los pares de los otros lotes de ``--out-dir``
@@ -108,6 +117,15 @@ def parse_args(argv=None) -> argparse.Namespace:
                     help=f"cola verif: umbral de visual/título de los REJECT y del «par visual» (defecto {d.strong_cos})")
     ap.add_argument("--verif-identity", default=d.identity,
                     help="cola verif: identidad de proveedor (build = la que contó el build; auto, none o una versión)")
+    ap.add_argument("--verif-max-per-identity", type=int, default=d.max_per_identity,
+                    help="cola verif: tope de pares verif:top por (candidato, identidad rival); 0 = sin tope "
+                         f"(defecto {d.max_per_identity}; recomendado 2, D-455)")
+    ap.add_argument("--verif-min-title", type=float, default=d.min_title,
+                    help="cola verif: piso de título (máx. MiniLM/bge en verif:top, coseno del kNN en verif:text); "
+                         f"0.0 = sin piso (defecto {d.min_title}; recomendado 0.65, D-455)")
+    ap.add_argument("--verif-min-visual", type=float, default=d.min_visual,
+                    help="cola verif: piso de visual_cos (solo si se conoce); 0.0 = sin piso "
+                         f"(defecto {d.min_visual}; recomendado 0.28, D-455)")
     args = ap.parse_args(argv)
     if not args.batch_id or any(c not in "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789_.-"
                                 for c in args.batch_id):
@@ -138,7 +156,9 @@ def parse_args(argv=None) -> argparse.Namespace:
     args.verif = VerifOptions(top=args.top, per_candidate=args.verif_per_candidate, total=args.verif_total,
                               text_k=args.verif_text_k, text_min=args.verif_text_min,
                               strong_cos=args.verif_strong_cos, text_model=args.verif_text_model,
-                              identity=args.verif_identity, chunk=max(1, args.top))
+                              identity=args.verif_identity, chunk=max(1, args.top),
+                              max_per_identity=args.verif_max_per_identity, min_title=args.verif_min_title,
+                              min_visual=args.verif_min_visual)
     try:
         args.verif.validate()
     except ValueError as exc:
