@@ -2276,3 +2276,29 @@ Formato: **ID · Fecha · Título** → Contexto / Opciones / Decisión / Eviden
 - **Contexto:** H-530…H-534 (agente-fusion; rama `feat/sobreparticion` fusionada a las 10:12): el 44 % [34–54] de los clústeres de `cv2.8` tiene el mismo artículo en otro clúster (≈ 101.5k grupos reales frente a 142,465); causas: 48 % GRAY, **33 % ACCEPT que el enlace promedio no une** (486,248 de 653,555 ACCEPT de `cv2.8` quedan entre clústeres distintos, incluso con `HUMAN_SAME`), 14 % `LOW_SIGNAL`, 3 % no recuperados. `bands-v5` (81 % de precisión) arregla el 10.5 %. H-536 (Ceelike). 383 pares juzgados a ciegas importados (3,039 etiquetas CLAUDE).
 - **Decisión:** (1) `cv2.9` = `bands-v5` + corrección del enlace: las etiquetas SAME/VARIANT (HUMAN y CLAUDE) y `JUDGE_SAME` son **uniones obligatorias** (respetando vetos DIFFERENT y el tope de tamaño), y se mide una variante del enlace promedio que no cuente como 0 las aristas ausentes; lo diseña y mide el agente-enlace (H-545…H-549 / D-525…D-529). (2) La marca rara compartida ordena al juez y a `verif:nbr`, no une (D-514). (3) Se construye `cv2.9` reutilizando `rv2.3` y `ps2` de `cv2.8` y se entrega al dueño el antes/después (número de grupos, «únicos» que dejan de serlo, ejemplos con fotos).
 - **Estado:** vigente. Actor: orquestador-noche-27 (10:12).
+
+## D-525 · 2026-09-28 · (propuesta) `cv2.9` se construye con `--bands bands-v5 --cluster cluster-v2`
+- **Contexto:** D-516 (1); H-545 (la dilución la causan sobre todo los GRAY), H-546 (uniones obligatorias: etiquetas P 0.896 → 0.904, R 0.275 → 0.324; 79 % de sus fusiones nuevas son el mismo artículo frente al 60 % de la línea base, H-548), H-547 (las variantes de enlace sobre pares observados no llegan).
+- **Decisión propuesta:** `py manage.py build_clusters_v2 --build cv2.9 --bands bands-v5 --cluster cluster-v2 --scorer-version ps2 --supplier-identity sg-v2 --created-before <T> --pairs-build <rv2.x>` (resto como `cv2.8`). El resumen trae `clusters.partition.must_link` (pares, fusiones, bloqueadas por veto y por tamaño) y `options.cluster_version`. Repetir la medición de sobre-partición (D-514 (2)) y la de pureza (D-529) sobre `cv2.9`.
+- **Evidencia:** [2026-09-28-enlace-clustering.md §5](../evidencia/2026-09-28-enlace-clustering.md).
+- **Estado:** propuesta. Actor: agente-enlace.
+
+## D-526 · 2026-09-28 · Implementada: uniones obligatorias en el clustering PRODUCT (`cluster-v2`)
+- **Contexto:** D-516 (1), H-545.
+- **Decisión:** `agglomerative.merge_must_links` (union-find por clúster; pares por peso y por nodo; conteo de vetos sumado al fusionar; tope de tamaño) y la clave `must_link` de la configuración de clúster: `mode` `post` (después del enlace, la adoptada) o `pre` (grupos iniciales, con `tighten_keeps_init`); `reasons` = `HUMAN_SAME` (HUMAN y CLAUDE), `HUMAN_VARIANT`, `JUDGE_SAME`; `exclude_from_linkage` opcional. `CLUSTER_V2` = `CLUSTER_V1` + `must_link` post; `build_clusters_v2 --cluster` (defecto `cluster-v1`: los builds anteriores se reproducen). Commits `dc8b6ee`, `e9385f8`; `tests/test_enlace_clustering.py`.
+- **Estado:** implementada en `feat/enlace-clustering`, pendiente de fusión. Actor: agente-enlace.
+
+## D-527 · 2026-09-28 · (propuesta) No se adoptan: enlace sobre pares observados, enlace simple con vetos, unión de `bands-v5` para fuentes mayores, uniones obligatorias fuera del enlace o como grupos iniciales
+- **Contexto:** H-546, H-547 (B1 no gana recobrado y suma cadenas; B2–B4 ≈ 50 % en sus fusiones nuevas; B0 encadena; C1/C2 68–72 % con etiquetas P 0.84; `exclude_from_linkage` 60 %; `pre` por debajo de `post`).
+- **Decisión propuesta:** el código de `denominator="observed"` (`observed_bands`, `min_coverage`) queda como laboratorio con nombre (`--cluster cluster-lab-obs` y `cluster-lab-obs-r75`); `attach_accepted.max_source_size` > 2 no se usa en ninguna configuración con nombre. Se re-evalúan si cambia la zona gris (juez o scorer nuevos).
+- **Estado:** propuesta. Actor: agente-enlace.
+
+## D-528 · 2026-09-28 · (propuesta) Importar antes de `cv2.9` las 275 etiquetas ciegas de la revisión del enlace (incluidas las 10 de Ceelike)
+- **Contexto:** H-549 (Ceelike solo se une con etiquetas), H-546 (con `cluster-v2` cada SAME une sus dos clústeres y cada DIFFERENT es un veto).
+- **Decisión propuesta:** `py scripts/import_claude_labels.py docs/evidencia/enlace-clustering/revision-etiquetas.csv --labeled-by claude-opus-5.5 --dry-run` y luego sin `--dry-run` (275 pares; `origin` = `enlace:<estrato>`). Son pares de fusiones de variantes no adoptadas y de la línea base: sus DIFFERENT también separan mezclas actuales.
+- **Estado:** propuesta, no importadas (el agente no escribe en la BD). Actor: agente-enlace.
+
+## D-529 · 2026-09-28 · (propuesta) Medir la pureza además de la sobre-partición; lo que queda partido necesita juez o etiquetas, no otro enlace
+- **Contexto:** H-548 (pares al azar de otra identidad dentro de clústeres de `cv2.8`: 60 % mismo artículo; `bands-v5` 55 % a nivel de miembro), H-545 (lo que diluye es la zona gris: 29 %).
+- **Decisión propuesta:** (1) en cada build, junto a la medición de sobre-partición (D-514 (2)), una muestra ciega de pares al azar dentro de clústeres de ≥ 2 identidades (`enlace-clustering/scripts/h1_muestra.py --intra 40`) y su pureza por motivo de unión; (2) revisar con esa medida el papel de `VISUAL_TITLE` en el enlace (43 %, H-390) con la `q` recalibrada; (3) la sobre-partición restante está en los GRAY (48 %, H-532): prioridad del juez (D-514 (1)) y etiquetas, no otra regla de enlace.
+- **Estado:** propuesta. Actor: agente-enlace.
