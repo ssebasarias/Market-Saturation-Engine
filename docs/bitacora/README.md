@@ -78,7 +78,8 @@ estaban en D-012 (H-145).
 | agente-higiene-3 (listing_kind: «despacho …» como flete, productos digitales; H-415) | H-460…H-464 | D-440…D-444 | [hygiene.md](../hygiene.md) |
 | agente-ranking-3 (`ranking-v3`: piso de margen absoluto, sin piso de precio; D-393) | H-465…H-469 | D-445…D-449 | [winners-v2.md §12](../winners-v2.md) |
 | agente-cuentas (verificación de los enlaces dudosos de `sg-v2`, D-396) | H-470…H-474 | D-450…D-454 | [supplier-identity.md §5](../supplier-identity.md) |
-| **libres** | **H-155…H-159, H-177…H-179, H-475 en adelante** | **D-090…D-099, D-135…D-139, D-166…D-169, D-455 en adelante** | — |
+| agente-verif-2 (cola `verif` más estrecha: menos pares triviales, H-412) | H-475…H-479 | D-455…D-459 | [etiquetas-claude.md §2.5](../etiquetas-claude.md) |
+| **libres** | **H-155…H-159, H-177…H-179, H-480 en adelante** | **D-090…D-099, D-135…D-139, D-166…D-169, D-460 en adelante** | — |
 
 Una sesión nueva pide un rango libre al orquestador (o al dueño) y lo anota en esta tabla **antes** de escribir
 el primer ID. Si dos entradas comparten ID por error (ya pasó con H-003, ver H-146), no se renumera la antigua: se
