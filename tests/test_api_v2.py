@@ -17,12 +17,14 @@ from __future__ import annotations
 
 import os
 from contextlib import contextmanager
+from datetime import timedelta
 from decimal import Decimal
 from unittest import mock
 
 import pytest
 from django.contrib.auth import get_user_model
 from django.db import connection
+from django.utils import timezone
 from rest_framework.test import APITestCase
 
 from saturation_engine.models import (
@@ -30,6 +32,7 @@ from saturation_engine.models import (
     WinnerV2,
 )
 from saturation_engine.models.warehouse import Supplier
+from saturation_engine.services.winners_v2 import vigencia as vg
 from saturation_engine.views.v2.builders import LEVEL_LABEL, LEVEL_ORDER, saturation_level
 from tests.optional_tables import ad_hoc_table, tables_hidden
 
@@ -573,6 +576,43 @@ class WinnersV2Tests(V2Base):
                                 "id": group, "noun": "fuente", "label": "fuente de agua", "medoid_cluster_id": 1,
                                 "models": 40, "identities": 12, "mpi": 2.5, "share3": 0.3, "kind": kind}})
 
+    def test_vigencia_card_meta_filter_and_order(self):
+        # H-544 (agente-vigencia, propuesta): vigencia / last_seen_max on the card, ?vigentes=1 and the order
+        # degrade inside the safety band (sin_ver_censo after vista, without disturbing the order among vista).
+        self._explorer_rows()
+        f, b, f9 = self.c_fountain.pk, self.c_brush.pk, self.c_f9.pk
+        d = self.client.get("/api/v2/winners/?max_suppliers=3").json()
+        assert d["vigencia_version"] is None and d["vigentes"] is False
+        card = {c["cluster_id"]: c for c in d["results"]}[f]
+        assert card["vigencia"] is None and card["last_seen_max"] is None  # build never measured
+
+        # put f9 in the fountain's band (5, p_le3 >= 0.99) with a much higher value_score than the fountain's
+        # (0.31): without the vigencia degrade it would sort first.
+        WinnerV2.objects.filter(pk=self.w_f9.pk).update(p_le3=0.99, value_score=0.99)
+        assert self.ids("/api/v2/winners/?max_suppliers=3&ordering=score_m") == [f9, f, b]
+
+        seen = timezone.now()
+        old = seen - timedelta(days=200)
+        WinnerV2.objects.filter(pk=self.w_fountain.pk).update(
+            vigencia=vg.VISTA, last_seen_max=seen, vigencia_version=vg.VIGENCIA_VERSION)
+        WinnerV2.objects.filter(pk=self.w_f9.pk).update(
+            vigencia=vg.SIN_VER, last_seen_max=old, vigencia_version=vg.VIGENCIA_VERSION)
+        # brush stays unmeasured (vigencia NULL): never degraded, counts like "vista"
+        d = self.client.get("/api/v2/winners/?max_suppliers=3").json()
+        assert d["vigencia_version"] == vg.VIGENCIA_VERSION
+        cards = {c["cluster_id"]: c for c in d["results"]}
+        assert cards[f]["vigencia"] == "vista" and cards[f]["last_seen_max"] is not None
+        assert cards[f9]["vigencia"] == "sin_ver_censo" and cards[b]["vigencia"] is None
+        # same band (5): f9 now goes after the fountain despite its higher value_score; brush (band 3) unaffected
+        assert self.ids("/api/v2/winners/?max_suppliers=3&ordering=score_m") == [f, f9, b]
+        # ?vigentes=1 hides sin_ver_censo (keeps vista + unmeasured)
+        assert self.ids("/api/v2/winners/?max_suppliers=3&vigentes=1") == [f, b]
+        d = self.client.get("/api/v2/winners/?max_suppliers=3&vigentes=1").json()
+        assert d["vigentes"] is True
+        assert self.client.get("/api/v2/winners/?vigentes=bogus").status_code == 400
+        det = self.client.get(f"/api/v2/clusters/{f}/").json()["winner_detail"]
+        assert det["vigencia"] == "vista" and det["last_seen_max"] is not None
+
     def test_catalog_groups_collapse_filter_and_card(self):
         # D-473: type groups «de catálogo» collapse into one card (the group's best row in the list order)
         self._explorer_rows()
@@ -709,6 +749,35 @@ class TodosLevelTests(V2Base):
         levels = [c["nivel"] for c in self.client.get("/api/v2/winners/?scope=todos&page_size=50").json()["results"]]
         rank = {k: i for i, k in enumerate(LEVEL_ORDER)}
         assert levels == sorted(levels, key=lambda k: rank[k])  # nunca "sube" de nivel
+
+    def test_vigencia_degrades_within_the_same_level_without_reordering_vista_rows(self):
+        # H-544 (agente-vigencia, propuesta): two extra "alta" winners with a clear value_score gap establish a
+        # deterministic baseline order; marking the best one sin_ver_censo must push it after the other two
+        # without changing their relative order (both stay "vista"-like: one measured, one never measured).
+        p_hi = mk_product(12, self.s[3], "Lampara solar jardin", "lampara solar jardin", 15000, 25000)
+        c_hi = mk_cluster(ClusterV2.LEVEL_PRODUCT, "Lampara solar jardin alta", [p_hi], dominio="hogar",
+                          concept_key="hogar/lampara")
+        w_hi = mk_winner(c_hi, "UNVERIFIED", 0.0, 0.40, None, candidate=False)
+        p_lo = mk_product(13, self.s[4], "Lampara solar patio", "lampara solar patio", 16000, 26000)
+        c_lo = mk_cluster(ClusterV2.LEVEL_PRODUCT, "Lampara solar patio alta", [p_lo], dominio="hogar",
+                          concept_key="hogar/lampara")
+        w_lo = mk_winner(c_lo, "UNVERIFIED", 0.0, 0.20, None, candidate=False)
+        self._score_all()
+        self._score(w_hi, p=(0.0, 0.0, 0.20, 0.40), view=None, gate=True, value_score=0.40)  # best
+        self._score(w_lo, p=(0.0, 0.0, 0.10, 0.30), view=None, gate=True, value_score=0.10)  # middle
+        # self.w_alta (value_score 0.05, "alta") is the worst of the three; never touched -> unmeasured vigencia
+        a = self.c_alta.pk
+        results = self.client.get("/api/v2/winners/?scope=todos&page_size=50").json()["results"]
+        alta_before = [c["cluster_id"] for c in results if c["cluster_id"] in (c_hi.pk, c_lo.pk, a)]
+        assert alta_before == [c_hi.pk, c_lo.pk, a]  # baseline: by value_score, best first
+        WinnerV2.objects.filter(pk=w_hi.pk).update(vigencia=vg.SIN_VER, vigencia_version=vg.VIGENCIA_VERSION)
+        WinnerV2.objects.filter(pk=w_lo.pk).update(vigencia=vg.VISTA, vigencia_version=vg.VIGENCIA_VERSION)
+        results = self.client.get("/api/v2/winners/?scope=todos&page_size=50").json()["results"]
+        alta_after = [c["cluster_id"] for c in results if c["cluster_id"] in (c_hi.pk, c_lo.pk, a)]
+        # lo (vista) and w_alta (unmeasured) keep their baseline order; hi (sin_ver_censo) moves to the end
+        assert alta_after == [c_lo.pk, a, c_hi.pk]
+        cards = {c["cluster_id"]: c for c in results}
+        assert cards[c_hi.pk]["nivel"] == cards[c_lo.pk]["nivel"] == cards[a]["nivel"] == "alta"
 
     def test_nivel_resumen_counts_and_jump_pages(self):
         self._score_all()
