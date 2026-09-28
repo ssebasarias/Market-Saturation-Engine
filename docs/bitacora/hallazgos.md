@@ -2857,3 +2857,8 @@ Tamaño máximo de clúster según el método (T12):
   (H-217, H-544).
 - No se usa: cambiar de ruta o de orden lo decide el dueño (skill `mse-scraper-dropi` §1).
 - Evidencia: [§2.3](../evidencia/2026-09-28-censo-proveedor.md), `censo-proveedor/bundle-extractos.txt`.
+
+## H-576 · 2026-09-28 · [Dropi] El filtro «Con órdenes» del catálogo no consulta el catálogo: probablemente es personal (pedidos de la cuenta), no una señal de demanda global
+- Al activarlo con la búsqueda «colicos», la URL pasa a `…&orders=true` y la web no hace ninguna llamada a `v4/index` ni a otro endpoint de productos. Recargar la página tampoco la hace: solo pide el usuario, las categorías y la lista de proveedores.
+- Sin el filtro, «colicos» (Clásica) devuelve 52 publicaciones: el concepto de bolsa térmica para cólicos está hoy muy concurrido.
+- Queda sin verificar qué hace con una cuenta que sí tiene pedidos. No se usa como señal (H-539 lo había listado como candidata).
