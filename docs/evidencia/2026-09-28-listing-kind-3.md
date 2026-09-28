@@ -226,7 +226,7 @@ SELECT product_id, title, sale_price FROM products
 WHERE is_active AND listing_kind = 'PRODUCT' AND lower(title) ~ '^\s*(?:x\s+|\+\s*)?prueba'
 ORDER BY product_id;
 ```
-**16 filas, idénticas en ambas corridas** (≈ 23:0x del 27 y 02:53 del 28, hora de Bogotá; el agente escribió 02:53 (hora de Bogotá; el agente escribió 07:53 UTC) en UTC; no entró ningún «prueba» nuevo al catálogo en el
+**16 filas, idénticas en ambas corridas** (≈ 23:0x del 27 y 02:53 del 28, hora de Bogotá; el agente escribió 07:53, que era UTC; no entró ningún «prueba» nuevo al catálogo en el
 intervalo):
 
 | product_id | title | sale_price | queda |
