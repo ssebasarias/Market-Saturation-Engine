@@ -3,6 +3,10 @@
     py manage.py build_supplier_groups --version sg-v1 --dry-run            # informe, no escribe
     py manage.py build_supplier_groups --version sg-v1                      # escribe / actualiza supplier_groups
     py manage.py build_supplier_groups --version sg-v1 --impact-build cv2.3 --report-out docs/evidencia/x.md
+    py manage.py build_supplier_groups --version sg-v3 --dry-run --compare-version sg-v2 --impact-build cv2.8
+
+``sg-v3`` (propuesta D-595) añade el catálogo espejo (§5c del informe) y, con ``--impact-build``, cuenta también los
+entregables (``winners_v2.is_deliverable``) que bajan de k (§9).
 
 Lee ``suppliers`` (y ``raw_data->'user'`` del último producto de las cuentas sin nombre), agrupa las cuentas con las
 reglas de ``services/supplier_identity.GROUPINGS[version]`` (mismo teléfono, misma URL de tienda, o mismo nombre de
@@ -33,8 +37,8 @@ from saturation_engine.services import supplier_identity as si
 from saturation_engine.services.saturation_metrics import ELIGIBLE_LISTING_KINDS
 
 REASON_ORDER = [si.LINK_PHONE, si.LINK_URL, si.LINK_NAME_PERSON, si.LINK_NAME_CITY, si.LINK_CO_UPLOAD,
-                si.LINK_NAME_CATALOG, si.REASON_SELF]
-SG_V2_REASONS = (si.LINK_CO_UPLOAD, si.LINK_NAME_CATALOG)  # only listed when a version uses them
+                si.LINK_NAME_CATALOG, si.LINK_CATALOG_MIRROR, si.REASON_SELF]
+SG_V2_REASONS = (si.LINK_CO_UPLOAD, si.LINK_NAME_CATALOG, si.LINK_CATALOG_MIRROR)  # listed only when a version uses them
 REASON_LABEL = {
     si.LINK_PHONE: "mismo teléfono",
     si.LINK_URL: "misma URL de tienda",
@@ -42,6 +46,7 @@ REASON_LABEL = {
     si.LINK_NAME_CITY: "mismo nombre de tienda + ciudad",
     si.LINK_CO_UPLOAD: "productos subidos a la vez con la misma foto o archivo (sg-v2)",
     si.LINK_NAME_CATALOG: "nombre común (tienda o persona) + catálogo en común (sg-v2)",
+    si.LINK_CATALOG_MIRROR: "catálogo espejo (mismo título y precio) + stock, co-subida o nombre (sg-v3)",
     si.REASON_SELF: "cuenta sola",
 }
 
@@ -72,19 +77,20 @@ def _active_listings() -> dict[int, int]:
 
 
 def _build_cluster_accounts(build: str) -> list[tuple]:
-    """(cluster_id, n_suppliers guardado, es candidato, [cuentas con listados vendibles activos hoy]) de cada clúster
-    PRODUCT de ``build``."""
+    """(cluster_id, n_suppliers guardado, es candidato, [cuentas con listados vendibles activos hoy], es entregable)
+    de cada clúster PRODUCT de ``build``."""
     with connection.cursor() as cur:
         cur.execute(
             """SELECT c.cluster_id, c.n_suppliers, COALESCE(w.is_candidate, false),
                       array_agg(DISTINCT p.supplier_id) FILTER (
-                          WHERE p.is_active AND p.listing_kind = ANY(%s) AND p.supplier_id IS NOT NULL)
+                          WHERE p.is_active AND p.listing_kind = ANY(%s) AND p.supplier_id IS NOT NULL),
+                      COALESCE(w.is_deliverable, false)
                FROM clusters_v2 c
                JOIN cluster_membership_v2 m ON m.cluster_id = c.cluster_id AND m.level = 'PRODUCT'
                JOIN products p ON p.product_id = m.product_id
                LEFT JOIN winners_v2 w ON w.cluster_id = c.cluster_id
                WHERE c.build_version = %s AND c.level = 'PRODUCT'
-               GROUP BY c.cluster_id, c.n_suppliers, w.is_candidate""",
+               GROUP BY c.cluster_id, c.n_suppliers, w.is_candidate, w.is_deliverable""",
             [list(ELIGIBLE_LISTING_KINDS), build])
         return cur.fetchall()
 
@@ -102,7 +108,10 @@ def k_transitions(rows: list[tuple], group_of: dict[int, int], baseline: dict[in
     matrix: dict[str, Counter] = defaultdict(Counter)
     per_row: dict[str, Counter] = defaultdict(Counter)
     examples: list[tuple] = []
-    for cid, _ns, cand, sups in rows:
+    deliverable_examples: list[tuple] = []
+    for row in rows:
+        cid, _ns, cand, sups = row[:4]
+        deliv = bool(row[4]) if len(row) > 4 else False
         accts = sorted({int(s) for s in (sups or []) if s is not None})
         if not accts:
             continue
@@ -112,20 +121,24 @@ def k_transitions(rows: list[tuple], group_of: dict[int, int], baseline: dict[in
         matrix[b][n] += 1
         per_row[b]["clusters"] += 1
         per_row[b]["candidates"] += bool(cand)
+        per_row[b]["deliverables"] += deliv
         if kn < kb:
             per_row[b]["lower"] += 1
             per_row[b]["lower_candidates"] += bool(cand)
+            per_row[b]["lower_deliverables"] += deliv
             per_row[b]["to_1"] += kn == 1
             per_row[b]["to_1_not_candidate"] += kn == 1 and not cand
             per_row[b]["to_le2"] += kn <= 2 < kb
             if len(examples) < 20 and kn == 1:
                 examples.append((cid, kb, kn, bool(cand), accts))
+            if deliv:
+                deliverable_examples.append((cid, kb, kn, accts))
     totals = Counter()
     for c in per_row.values():
         totals.update(c)
     return {"matrix": {b: dict(matrix[b]) for b in K_BUCKETS if matrix[b]},
             "rows": {b: dict(per_row[b]) for b in K_BUCKETS if per_row[b]},
-            "totals": dict(totals), "examples": examples}
+            "totals": dict(totals), "examples": examples, "deliverable_examples": deliverable_examples}
 
 
 def impact_on_build(build: str, group_of: dict[int, int], baseline: dict[int, int] | None = None) -> dict:
@@ -134,7 +147,8 @@ def impact_on_build(build: str, group_of: dict[int, int], baseline: dict[int, in
     rows = _build_cluster_accounts(build)
     by = defaultdict(Counter)
     examples = []
-    for cid, ns, cand, sups in rows:
+    for row in rows:
+        cid, ns, cand, sups = row[:4]
         accts = sorted({int(s) for s in (sups or []) if s is not None})
         idents = {group_of.get(s, s) for s in accts}
         k = "> 6" if ns > 6 else str(ns)
@@ -161,7 +175,7 @@ def impact_on_build(build: str, group_of: dict[int, int], baseline: dict[int, in
 
 
 class Command(BaseCommand):
-    help = "Group supplier accounts into supplier identities (supplier_groups, sg-v1)."
+    help = "Group supplier accounts into supplier identities (supplier_groups, sg-v1 / sg-v2 / sg-v3)."
 
     def add_arguments(self, parser):
         # --version is the grouping version here: it replaces Django's own --version (which prints Django's)
@@ -203,8 +217,14 @@ class Command(BaseCommand):
             tc = time.perf_counter()
             catalog = si.load_catalog_evidence(cat_cfg)
             t_catalog = time.perf_counter() - tc
-        g = si.group_suppliers(recs, cfg, catalog)
-        base = si.group_suppliers(recs, si.GROUPINGS[compare], catalog) if compare else None
+        mirror, t_mirror = None, None
+        mir_cfg = cfg if si.needs_mirror(cfg) else (si.GROUPINGS[compare] if compare else None)
+        if mir_cfg is not None and si.needs_mirror(mir_cfg):
+            tm = time.perf_counter()
+            mirror = si.load_mirror_evidence(mir_cfg)
+            t_mirror = time.perf_counter() - tm
+        g = si.group_suppliers(recs, cfg, catalog, mirror)
+        base = si.group_suppliers(recs, si.GROUPINGS[compare], catalog, mirror) if compare else None
         rows = si.identity_rows(g)
         t_group = time.perf_counter() - t0
         active = _active_listings()
@@ -213,7 +233,8 @@ class Command(BaseCommand):
         if not opts["dry_run"]:
             written = self._write(rows, version)
         report, summary = self._report(opts, version, cfg, recs, meta, g, rows, active, written, started, t_group,
-                                       catalog=catalog, t_catalog=t_catalog, base=base)
+                                       catalog=catalog, t_catalog=t_catalog, base=base, mirror=mirror,
+                                       t_mirror=t_mirror)
         text = "\n".join(report).rstrip() + "\n"
         self.stdout.write(text)
         if opts["report_out"]:
@@ -270,7 +291,7 @@ class Command(BaseCommand):
 
     # ------------------------------------------------------------------ report
     def _report(self, opts, version, cfg, recs, meta, g, rows, active, written, started, t_group, catalog=None,
-                t_catalog=None, base=None):
+                t_catalog=None, base=None, mirror=None, t_mirror=None):
         out: list[str] = []
         w = out.append
         db = settings.DATABASES["default"]["NAME"]
@@ -284,7 +305,9 @@ class Command(BaseCommand):
         w(f"- Generado: {started:%Y-%m-%d %H:%M} (hora local) · BD `{db}` · {len(recs):,} cuentas en `suppliers` al "
           f"leer · agrupación en {t_group:.1f} s"
           + (f" (evidencia de catálogo: {len(catalog):,} parejas de cuentas con una foto o un archivo en común, "
-             f"{t_catalog:.1f} s)" if catalog is not None else ""))
+             f"{t_catalog:.1f} s)" if catalog is not None else "")
+          + (f" (catálogo espejo: {len(mirror):,} parejas de cuentas con un listado casi igual, {t_mirror:.1f} s)"
+             if mirror is not None else ""))
         w(f"- Comando: `{cmd}`" + (" (**dry-run**: no escribe)" if opts["dry_run"] else ""))
         w(f"- Reglas: `services/supplier_identity.GROUPINGS['{version}']` = `{json.dumps(cfg, ensure_ascii=False)}`")
         w("- Teléfonos enmascarados (4 últimos dígitos). Listados activos = `products` activos de tipo PRODUCT de la "
@@ -404,6 +427,11 @@ class Command(BaseCommand):
         cat_summary = None
         if catalog is not None:
             cat_summary = self._report_catalog(w, out, cfg, catalog, g, meta)
+        mirror_summary = None
+        if mirror is not None:
+            mir_cfg = cfg if si.needs_mirror(cfg) else si.GROUPINGS[opts["compare_version"]]
+            mirror_summary = self._report_mirror(w, out, mir_cfg, mirror, catalog or {}, recs, g, meta,
+                                                 base_group_of=base.group_of if base is not None else None)
 
         # 6. what changed
         if written is not None:
@@ -437,7 +465,7 @@ class Command(BaseCommand):
         summary = {"version": version, "config": cfg, "generated": datetime.now().isoformat(timespec="seconds"),
                    "counts": c, "reasons": dict(reasons), "hubs": {k: len(v) for k, v in g.hubs.items()},
                    "excluded": g.excluded, "written": written, "coverage": dict(cov), "catalog": cat_summary,
-                   "compare": cmp_summary,
+                   "mirror": mirror_summary, "compare": cmp_summary,
                    "impact": None if impact is None else {k: impact[k] for k in ("build", "n_clusters", "totals",
                                                                                    "table", "transitions")
                                                           if k in impact}}
@@ -445,6 +473,83 @@ class Command(BaseCommand):
             summary["impact"]["transitions"] = {k: v for k, v in summary["impact"]["transitions"].items()
                                                 if k != "examples"}
         return out, summary
+
+    @staticmethod
+    def _report_mirror(w, out, cfg, mirror, catalog, recs, g, meta, base_group_of=None) -> dict:
+        """Sección 5c: el catálogo espejo, sus apoyos y qué enlaza (sg-v3). Lista también las parejas con mucho espejo
+        y sin apoyo (no enlazan) para revisarlas a mano."""
+        by_id = {int(r.supplier_id): r for r in recs}
+        pfreq = Counter(si.normalize_person(r.person_name) for r in recs)
+        pfreq.pop("", None)
+        max_person = cfg.get("max_person_share")
+        tfreq: Counter = Counter()
+        for r in recs:
+            tfreq.update(si.name_tokens(r, pfreq, max_person))
+        k_min, f_min = int(cfg.get("mirror_min_listings") or 3), float(cfg.get("mirror_min_frac") or 0.3)
+        cnt = Counter()
+        pairs = []
+        for (a, b), ev in sorted(mirror.items()):
+            if a not in by_id or b not in by_id:
+                continue
+            cnt["pairs"] += 1
+            cnt["n_ge_1"] += ev.n_mirror >= 1
+            cnt["n_ge_k"] += ev.n_mirror >= k_min
+            cnt["n_ge_k_frac"] += ev.n_mirror >= k_min and ev.frac >= f_min
+            if ev.n_mirror < k_min:
+                continue
+            co = catalog.get((a, b))
+            support, name, person = si.pair_mirror_support(by_id[a], by_id[b], ev, co, cfg, tfreq, pfreq)
+            decision = si.mirror_decision(ev, support, cfg)
+            cnt[f"decision_{decision}"] += 1
+            if decision == "weak":
+                continue
+            same_before = base_group_of is not None and base_group_of.get(a, a) == base_group_of.get(b, b)
+            pairs.append({"a": a, "b": b, "decision": decision, "support": support, "name": name or person,
+                          "co_upload": co.n_co_upload if co else 0, "same_before": same_before, **ev.as_dict()})
+        links = [p for p in pairs if p["decision"] == "link"]
+        for p in links:
+            for s in p["support"]:
+                cnt[f"support_{s}"] += 1
+            cnt["links_new"] += not p["same_before"]
+        w("## 5c. Catálogo espejo (sg-v3)")
+        w("")
+        out += md_table(["parejas con un listado espejo", f"… con ≥ {k_min}", f"… y ≥ {100 * f_min:.0f} % del catálogo "
+                         "menor", "enlaces `catalog_mirror`", "… nuevos (otra identidad antes)", "apoyo stock",
+                         "apoyo co-subida", "apoyo nombre", "apoyo persona", "espejo alto sin apoyo (no enlaza)"],
+                        [[cnt["n_ge_1"], cnt["n_ge_k"], cnt["n_ge_k_frac"], len(links), cnt["links_new"],
+                          cnt["support_stock"], cnt["support_co_upload"], cnt["support_name"],
+                          cnt["support_person"], cnt["decision_no_support"]]], left=0)
+        w(f"Listado espejo = título con Jaccard de palabras ≥ {cfg.get('mirror_min_title_jaccard')} y precio a ≤ "
+          f"{100 * float(cfg.get('mirror_max_price_diff')):.0f} %, sin los comunes (espejo en > "
+          f"{cfg.get('mirror_max_listing_share')} cuentas). Enlaza con ≥ {k_min} espejos y ≥ {100 * f_min:.0f} % del "
+          f"catálogo menor y un apoyo: ≥ {cfg.get('mirror_stock_twins')} con el mismo stock informativo (≥ "
+          f"{cfg.get('mirror_stock_min')} y no múltiplo de {cfg.get('mirror_stock_round')}), ≥ "
+          f"{cfg.get('mirror_co_upload')} co-subida, un nombre distintivo en común o la misma persona de contacto; "
+          f"con nombre distintivo basta ≥ {100 * float(cfg.get('mirror_min_frac_name')):.0f} %. «antes» = misma "
+          "identidad con la versión comparada.")
+        w("")
+
+        def lab(s):
+            return f"{s} «{meta.get(s, {}).get('store', '')[:20]}» [{meta.get(s, {}).get('person', '')[:12]}]"
+
+        def trow(p):
+            return [lab(p["a"]), lab(p["b"]), p["n_mirror"], f"{100 * p['frac']:.0f} %", p["n_stock_twin"],
+                    f"{p['n_stock_equal']}/{p['n_stock_known']}", p["n_same_photo"], p["co_upload"], p["name"],
+                    "sí" if p["same_before"] else "no"]
+
+        header = ["cuenta A", "cuenta B", "espejos", "% catálogo menor", "stock gemelo", "stock igual / conocido",
+                  "foto igual", "co-subidas", "nombre o persona común", "antes"]
+        order = lambda p: (p["same_before"], -p["frac"], -p["n_mirror"], p["a"], p["b"])  # noqa: E731
+        if links:
+            w(f"Enlaces `catalog_mirror` ({len(links)}; primero los nuevos):")
+            w("")
+            out += md_table(header, [trow(p) for p in sorted(links, key=order)[:120]], left=2)
+        nosup = [p for p in pairs if p["decision"] == "no_support"]
+        if nosup:
+            w(f"Espejo alto sin apoyo (no enlazan; {len(nosup)}):")
+            w("")
+            out += md_table(header, [trow(p) for p in sorted(nosup, key=order)[:60]], left=2)
+        return {"counts": dict(cnt), "pairs": pairs}
 
     @staticmethod
     def _report_catalog(w, out, cfg, catalog, g, meta) -> dict:
@@ -544,26 +649,36 @@ class Command(BaseCommand):
         """Sección 9: k (identidades por clúster) con ``base_version`` → con ``version`` en ``build``."""
         w(f"## 9. `{build}`: k con `{base_version}` → k con `{version}` (listados vendibles activos de hoy)")
         w("")
-        header = ["k antes \\ k después", *K_BUCKETS, "clústeres", "candidatos", "bajan de k", "… candidatos",
-                  "llegan a k = 1", "… no candidatos hoy", "de > 2 a ≤ 2"]
+        header = ["k antes \\ k después", *K_BUCKETS, "clústeres", "candidatos", "entregables", "bajan de k",
+                  "… candidatos", "… entregables", "llegan a k = 1", "… no candidatos hoy", "de > 2 a ≤ 2"]
         trows = []
         for b in K_BUCKETS:
             if b not in tr["rows"]:
                 continue
             r = tr["rows"][b]
             trows.append([b, *[tr["matrix"].get(b, {}).get(n, 0) for n in K_BUCKETS], r.get("clusters", 0),
-                          r.get("candidates", 0), r.get("lower", 0), r.get("lower_candidates", 0), r.get("to_1", 0),
+                          r.get("candidates", 0), r.get("deliverables", 0), r.get("lower", 0),
+                          r.get("lower_candidates", 0), r.get("lower_deliverables", 0), r.get("to_1", 0),
                           r.get("to_1_not_candidate", 0), r.get("to_le2", 0)])
         t = tr["totals"]
         trows.append(["**total**", *["" for _ in K_BUCKETS], t.get("clusters", 0), t.get("candidates", 0),
-                      t.get("lower", 0), t.get("lower_candidates", 0), t.get("to_1", 0),
-                      t.get("to_1_not_candidate", 0), t.get("to_le2", 0)])
+                      t.get("deliverables", 0), t.get("lower", 0), t.get("lower_candidates", 0),
+                      t.get("lower_deliverables", 0), t.get("to_1", 0), t.get("to_1_not_candidate", 0),
+                      t.get("to_le2", 0)])
         out += md_table(header, trows)
         w("k = identidades distintas entre las cuentas con listados vendibles activos hoy del clúster (las dos "
-          "agrupaciones sobre las mismas cuentas y los mismos listados). «candidatos» = `winners_v2.is_candidate` "
-          "guardado del build; no se vuelve a puntuar: si un clúster que llega a k = 1 pasaría la FDR **no se mide** "
-          "aquí.")
+          "agrupaciones sobre las mismas cuentas y los mismos listados). «candidatos» y «entregables» = "
+          "`winners_v2.is_candidate` / `is_deliverable` guardados del build; no se vuelve a puntuar: si un clúster "
+          "que llega a k = 1 pasaría la FDR **no se mide** aquí.")
         w("")
+        dex = tr.get("deliverable_examples") or []
+        if dex:
+            w(f"Entregables que bajan de k ({len(dex)}; los 40 primeros por cluster_id):")
+            w("")
+            out += md_table(["cluster_id", "k antes", "k después", "cuentas"],
+                            [[str(cid), kb, kn, " · ".join(f"{s} «{meta.get(s, {}).get('store', '')[:18]}»"
+                                                           for s in accts)]
+                             for cid, kb, kn, accts in sorted(dex)[:40]])
         if tr["examples"]:
             out += md_table(["cluster_id", "k antes", "k después", "candidato hoy", "cuentas"],
                             [[str(cid), kb, kn, cand, " · ".join(f"{s} «{meta.get(s, {}).get('store', '')[:18]}»"

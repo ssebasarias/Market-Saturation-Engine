@@ -43,6 +43,13 @@ la BD es ``load_catalog_evidence``.
 No son señal de identidad (no se usan): las bodegas (``warehouse_product``; la 7582 la comparten 20 cuentas, H-248;
 en ``mse_dev`` cada cuenta tiene la suya: 4 de las 157 parejas de ``sg-v1`` comparten una, H-455), la categoría, el
 plan ni el logo.
+
+``sg-v3`` (propuesta, H-615…H-619, D-595…D-599) añade a ``sg-v2`` el enlace ``catalog_mirror`` («catálogo espejo»):
+dos cuentas publican **muchos** listados casi idénticos (título casi igual y el mismo precio) y además hay un apoyo
+que un revendedor no tiene: el mismo **stock** no redondo en varios listados (inventario compartido), una co-subida o
+un nombre en común. El catálogo espejo sin apoyo no enlaza (perfumerías con fotos de marca, H-453). Piezas puras:
+``ListingRecord``, ``informative_stock``, ``mirror_candidate_pairs``, ``mirror_evidence`` (``MirrorPair``),
+``name_tokens`` y ``shared_name``; la lectura de la BD es ``load_mirror_evidence``.
 """
 
 from __future__ import annotations
@@ -232,10 +239,13 @@ class SupplierRecord:
 LINK_PHONE, LINK_URL, LINK_NAME_PERSON, LINK_NAME_CITY, LINK_NAME = "phone", "url", "name_person", "name_city", "name"
 #: enlaces por catálogo de ``sg-v2`` (D-430)
 LINK_CO_UPLOAD, LINK_NAME_CATALOG = "co_upload", "name_catalog"
+#: enlace por catálogo espejo de ``sg-v3`` (propuesta D-595)
+LINK_CATALOG_MIRROR = "catalog_mirror"
 REASON_SELF = "self"
 LINK_PRIORITY = {LINK_PHONE: 0, LINK_URL: 1, LINK_NAME_PERSON: 2, LINK_NAME_CITY: 3, LINK_CO_UPLOAD: 4,
-                 LINK_NAME_CATALOG: 5, LINK_NAME: 6}
-LINK_KINDS = (LINK_PHONE, LINK_URL, LINK_NAME_PERSON, LINK_NAME_CITY, LINK_CO_UPLOAD, LINK_NAME_CATALOG, LINK_NAME)
+                 LINK_NAME_CATALOG: 5, LINK_CATALOG_MIRROR: 6, LINK_NAME: 7}
+LINK_KINDS = (LINK_PHONE, LINK_URL, LINK_NAME_PERSON, LINK_NAME_CITY, LINK_CO_UPLOAD, LINK_NAME_CATALOG,
+              LINK_CATALOG_MIRROR, LINK_NAME)
 
 
 # -----------------------------------------------------------------------------
@@ -391,6 +401,201 @@ def name_keys(rec: "SupplierRecord", person_freq: Mapping[str, int] | None = Non
     return dict(out)
 
 
+# -----------------------------------------------------------------------------
+# Catálogo espejo (sg-v3): cuentas gemelas que publican los mismos listados
+# -----------------------------------------------------------------------------
+@dataclass(frozen=True)
+class ListingRecord:
+    """Un listado activo para el catálogo espejo: título, precio de proveedor (``sale_price``), stock (suma de las
+    bodegas de ``raw_data->'warehouse_product'``; None si no hay) y los pHash de sus fotos (enteros de 64 bits)."""
+    product_id: int
+    supplier_id: int
+    title: str | None = None
+    price: float | None = None
+    stock: float | None = None
+    phashes: tuple = ()
+
+
+def informative_stock(stock: float | None, min_stock: int = 20, round_to: int = 50) -> bool:
+    """¿Un stock igual en dos listados dice algo? No si es un valor de relleno redondo (100, 200, 1000, 4500, 10000:
+    múltiplo de ``round_to``; 100 es el stock del 17 % de los listados) ni uno pequeño (< ``min_stock``: 1–19
+    unidades, casi agotado, son frecuentes). Sí 265, 364, 980: el mismo inventario visto desde dos cuentas."""
+    if stock is None:
+        return False
+    s = float(stock)
+    return s >= min_stock and s == int(s) and int(s) % int(round_to) != 0
+
+
+def _hamming64(a: int, b: int) -> int:
+    return bin((int(a) ^ int(b)) & 0xFFFFFFFFFFFFFFFF).count("1")
+
+
+def mirror_candidate_pairs(listings: list[ListingRecord], min_jaccard: float = 0.8,
+                           max_price_diff: float = 0.03) -> list[tuple[int, int]]:
+    """Pares ``(i, j)`` (``i < j``, índices de ``listings``) de cuentas distintas con título casi igual (Jaccard de
+    palabras ≥ ``min_jaccard``) y precio casi igual (diferencia relativa ≤ ``max_price_diff``; los dos > 0). Pura y
+    exacta: filtro de prefijo (dos conjuntos con Jaccard ≥ t comparten al menos una de las |x| − ⌈t·|x|⌉ + 1 palabras
+    más raras de cada uno), y en cada lista de palabra, ventana por precio."""
+    import math
+
+    toks = [frozenset(_tokens(x.title)) for x in listings]
+    df: Counter = Counter()
+    for t in toks:
+        df.update(t)
+    index: dict[str, list[int]] = defaultdict(list)
+    for i, t in enumerate(toks):
+        if not t or not listings[i].price or float(listings[i].price) <= 0:
+            continue
+        s = sorted(t, key=lambda w: (df[w], w))
+        # ⌈t·|x|⌉ with a tolerance: 0.8 · 15 is 12.000000000000002 in floating point and must stay 12
+        for w in s[:len(s) - math.ceil(min_jaccard * len(s) - 1e-9) + 1]:
+            index[w].append(i)
+    out: set[tuple[int, int]] = set()
+    for ids in index.values():
+        ids.sort(key=lambda i: float(listings[i].price))
+        for p, i in enumerate(ids):
+            pi = float(listings[i].price)
+            for j in ids[p + 1:]:
+                pj = float(listings[j].price)
+                if (pj - pi) / pj > max_price_diff:
+                    break
+                if listings[i].supplier_id == listings[j].supplier_id:
+                    continue
+                a, b = (i, j) if i < j else (j, i)
+                if (a, b) in out:
+                    continue
+                if len(toks[a] & toks[b]) / len(toks[a] | toks[b]) >= min_jaccard:
+                    out.add((a, b))
+    return sorted(out)
+
+
+@dataclass
+class MirrorPair:
+    """Catálogo espejo entre dos cuentas (cada cifra = productos distintos del lado con menos)."""
+    n_mirror: int = 0  # listados espejo: título casi igual y el mismo precio (sin los comunes)
+    n_same_photo: int = 0  # … con una foto casi igual (pHash a Hamming ≤ mirror_photo_max_hamming)
+    n_stock_known: int = 0  # … con stock conocido en las dos cuentas
+    n_stock_equal: int = 0  # … con el mismo stock (cualquiera)
+    n_stock_twin: int = 0  # … con el mismo stock informativo (``informative_stock``): inventario compartido
+    n_common: int = 0  # listados espejo descartados por comunes (el título y precio lo tienen > N cuentas)
+    catalog_a: int = 0  # listados activos de cada cuenta
+    catalog_b: int = 0
+
+    @property
+    def frac(self) -> float:
+        """Fracción del catálogo de la cuenta menor que es espejo de la otra."""
+        return self.n_mirror / max(1, min(self.catalog_a, self.catalog_b))
+
+    def as_dict(self) -> dict:
+        return {"n_mirror": self.n_mirror, "n_same_photo": self.n_same_photo, "n_stock_known": self.n_stock_known,
+                "n_stock_equal": self.n_stock_equal, "n_stock_twin": self.n_stock_twin, "n_common": self.n_common,
+                "catalog_a": self.catalog_a, "catalog_b": self.catalog_b, "frac": round(self.frac, 4)}
+
+
+def mirror_evidence(listings: Iterable[ListingRecord], cfg: Mapping | None = None) -> dict[tuple[int, int], MirrorPair]:
+    """Catálogo espejo por pareja de cuentas ``(menor, mayor)`` (pura, determinista).
+
+    Un **listado espejo** es un par de listados de dos cuentas con título casi igual y el mismo precio
+    (``mirror_candidate_pairs``). Si uno de los dos listados tiene espejo en más de ``mirror_max_listing_share``
+    cuentas, es un producto común (el mismo título y precio en muchas tiendas: «mini shaver» a 15,000) y no cuenta.
+    El catálogo de cada cuenta = sus listados en ``listings``."""
+    cfg = cfg or GROUPING_V3
+    L = list(listings)
+    catalog = Counter(int(x.supplier_id) for x in L)
+    pairs = mirror_candidate_pairs(L, float(cfg.get("mirror_min_title_jaccard", 0.8)),
+                                   float(cfg.get("mirror_max_price_diff", 0.03)))
+    deg: dict[int, set] = defaultdict(set)
+    for i, j in pairs:
+        deg[i].add(int(L[j].supplier_id))
+        deg[j].add(int(L[i].supplier_id))
+    cap = cfg.get("mirror_max_listing_share")
+    max_ham = int(cfg.get("mirror_photo_max_hamming", 4))
+    s_min, s_round = int(cfg.get("mirror_stock_min", 20)), int(cfg.get("mirror_stock_round", 50))
+    acc: dict[tuple[int, int], dict[str, list]] = defaultdict(lambda: defaultdict(list))
+    for i, j in pairs:
+        x, y = L[i], L[j]
+        if int(x.supplier_id) > int(y.supplier_id):
+            x, y, i, j = y, x, j, i
+        d = acc[(int(x.supplier_id), int(y.supplier_id))]
+        pp = (int(x.product_id), int(y.product_id))
+        if cap and (len(deg[i]) > int(cap) or len(deg[j]) > int(cap)):
+            d["common"].append(pp)
+            continue
+        d["mirror"].append(pp)
+        if x.phashes and y.phashes and min(_hamming64(a, b) for a in x.phashes for b in y.phashes) <= max_ham:
+            d["photo"].append(pp)
+        if x.stock is not None and y.stock is not None:
+            d["known"].append(pp)
+            if float(x.stock) == float(y.stock):
+                d["equal"].append(pp)
+                if informative_stock(x.stock, s_min, s_round):
+                    d["twin"].append(pp)
+
+    def n_min(items: list) -> int:
+        return min(len({a for a, _ in items}), len({b for _, b in items})) if items else 0
+
+    return {k: MirrorPair(n_mirror=n_min(d["mirror"]), n_same_photo=n_min(d["photo"]), n_stock_known=n_min(d["known"]),
+                          n_stock_equal=n_min(d["equal"]), n_stock_twin=n_min(d["twin"]), n_common=n_min(d["common"]),
+                          catalog_a=catalog[k[0]], catalog_b=catalog[k[1]])
+            for k, d in sorted(acc.items())}
+
+
+def name_tokens(rec: "SupplierRecord", person_freq: Mapping[str, int] | None = None,
+                max_person_share: int | None = None) -> set[str]:
+    """Palabras distintivas del nombre de una cuenta (tienda y persona de contacto no genérica): ≥ 4 letras, no
+    palabras de razón social, genéricas de tienda ni nombres de pila comunes. «Todonovedad» → {todonovedad};
+    «MUBARAK PROVEEDOR» → {mubarak}; «Stockeado + Andrey Business» → {stockeado, andrey, business}."""
+    names = [rec.store_name]
+    person = normalize_person(rec.person_name)
+    if person and not generic_person(person, person_freq, max_person_share):
+        names.append(rec.person_name)
+    out: set[str] = set()
+    for n in names:
+        for t in normalize_name(n).split():
+            if len(t) >= 4 and not t.isdigit() and t not in GENERIC_STORE_WORDS and t not in GENERIC_FIRST_NAMES:
+                out.add(t)
+    return out
+
+
+def _compact_names(rec: "SupplierRecord", person_freq, max_person_share) -> set[str]:
+    out = set()
+    store = normalize_name(rec.store_name)
+    if store and distinctive_name(store):
+        out.add(store.replace(" ", ""))
+    person = normalize_person(rec.person_name)
+    if person and not generic_person(person, person_freq, max_person_share):
+        pkey = normalize_name(rec.person_name)
+        if pkey and distinctive_name(pkey):
+            out.add(pkey.replace(" ", ""))
+    return out
+
+
+def shared_name(a: "SupplierRecord", b: "SupplierRecord", token_freq: Mapping[str, int] | None = None,
+                person_freq: Mapping[str, int] | None = None, max_person_share: int | None = 10,
+                max_token_share: int | None = 4, min_contained: int = 6) -> str:
+    """Nombre en común entre dos cuentas, como apoyo del catálogo espejo ('' si no hay; pura):
+
+    1. la misma persona de contacto no genérica («Gustavo» / «GUSTAVO»; no «Juan» ni un nombre de > 10 cuentas);
+    2. un nombre compacto (tienda o persona, sin espacios) contenido en el otro, de ≥ ``min_contained`` letras
+       («todonovedad» ⊂ «todonovedadcentro», «distridrop» ⊂ «distridroplatam», «naturalhealth» ⊂ «alimentos…»);
+    3. una palabra distintiva en común (``name_tokens``) que no usan más de ``max_token_share`` cuentas
+       («mubarak», «kamelia», «xapitec»)."""
+    pa, pb = normalize_person(a.person_name), normalize_person(b.person_name)
+    if pa and pa == pb and not generic_person(pa, person_freq, max_person_share):
+        return pa
+    ca, cb = _compact_names(a, person_freq, max_person_share), _compact_names(b, person_freq, max_person_share)
+    for x in sorted(ca):
+        for y in sorted(cb):
+            s, l = (x, y) if len(x) <= len(y) else (y, x)
+            if len(s) >= min_contained and s in l:
+                return s
+    common = name_tokens(a, person_freq, max_person_share) & name_tokens(b, person_freq, max_person_share)
+    for t in sorted(common):
+        if token_freq is None or not max_token_share or token_freq.get(t, 0) <= int(max_token_share):
+            return t
+    return ""
+
+
 @dataclass
 class Grouping:
     group_of: dict[int, int]  # supplier_id -> group_id (min id of the component)
@@ -444,8 +649,36 @@ GROUPING_V2: dict = {
     "migration_max_id_gap": 20,
 }
 
+#: reglas ``sg-v3`` (propuesta D-595): las de ``sg-v2`` + el enlace ``catalog_mirror`` (H-615…H-619)
+GROUPING_V3: dict = {
+    **GROUPING_V2,
+    "version": "sg-v3",
+    "link_mirror": True,
+    # listado espejo: Jaccard de las palabras del título ≥ 0.8 y precio a ≤ 3 % (los gemelos cambian 1,000 pesos)
+    "mirror_min_title_jaccard": 0.8,
+    "mirror_max_price_diff": 0.03,
+    # un listado con espejo en más de 4 cuentas es un producto común (mismo título y precio en muchas tiendas)
+    "mirror_max_listing_share": 4,
+    # foto casi igual (solo se informa: las gemelas vuelven a fotografiar, Botania / VitalEcoms, H-615)
+    "mirror_photo_max_hamming": 4,
+    # enlace: ≥ 3 listados espejo y ≥ 30 % del catálogo de la cuenta menor, con al menos un apoyo:
+    "mirror_min_listings": 3,
+    "mirror_min_frac": 0.30,
+    #   - ≥ 3 listados espejo con el mismo stock informativo (≥ 20 y no múltiplo de 50): inventario compartido
+    "mirror_stock_twins": 3,
+    "mirror_stock_min": 20,
+    "mirror_stock_round": 50,
+    #   - ≥ 1 co-subida (sg-v2 exige 3 sin catálogo espejo)
+    "mirror_co_upload": 1,
+    #   - la misma persona de contacto, aunque sea un nombre de pila común (solo con ≥ 30 % de espejo)
+    "mirror_support_person": True,
+    #   - un nombre en común (``shared_name``); con nombre basta el 10 % del catálogo menor («Todonovedad» / «Todo
+    #     Novedad Centro»: 48 espejos, 13 %)
+    "mirror_min_frac_name": 0.10,
+}
+
 #: versiones de las reglas (``build_supplier_groups --version``)
-GROUPINGS: dict[str, dict] = {"sg-v1": GROUPING_V1, "sg-v2": GROUPING_V2}
+GROUPINGS: dict[str, dict] = {"sg-v1": GROUPING_V1, "sg-v2": GROUPING_V2, "sg-v3": GROUPING_V3}
 DEFAULT_IDENTITY_VERSION = "sg-v1"
 
 
@@ -454,11 +687,18 @@ def needs_catalog(cfg: Mapping) -> bool:
     return bool(cfg.get("link_co_upload") or cfg.get("link_name_catalog"))
 
 
+def needs_mirror(cfg: Mapping) -> bool:
+    """¿Las reglas usan el catálogo espejo (``load_mirror_evidence``)?"""
+    return bool(cfg.get("link_mirror"))
+
+
 def group_suppliers(records: Iterable[SupplierRecord], cfg: Mapping = GROUPING_V1,
-                    catalog: Mapping[tuple[int, int], CatalogPair] | None = None) -> Grouping:
-    """Componentes conexas de las cuentas enlazadas por teléfono / URL / nombre (criterios ``cfg``) y, en ``sg-v2``,
-    por catálogo compartido (``catalog`` = ``catalog_evidence``; None = sin evidencia de catálogo). Pura y
-    determinista: el resultado no depende del orden de ``records``."""
+                    catalog: Mapping[tuple[int, int], CatalogPair] | None = None,
+                    mirror: Mapping[tuple[int, int], MirrorPair] | None = None) -> Grouping:
+    """Componentes conexas de las cuentas enlazadas por teléfono / URL / nombre (criterios ``cfg``), en ``sg-v2``
+    por catálogo compartido (``catalog`` = ``catalog_evidence``; None = sin evidencia de catálogo) y en ``sg-v3`` por
+    catálogo espejo (``mirror`` = ``mirror_evidence``). Pura y determinista: el resultado no depende del orden de
+    ``records``."""
     recs = sorted(records, key=lambda r: int(r.supplier_id))
     uf = UnionFind()
     for r in recs:
@@ -504,10 +744,14 @@ def group_suppliers(records: Iterable[SupplierRecord], cfg: Mapping = GROUPING_V
                             continue
                     links.append((min(a, b), max(a, b), link_kind, key))
                     uf.union(a, b)
-    if needs_catalog(cfg):
+    if needs_catalog(cfg) or needs_mirror(cfg):
         known = {int(r.supplier_id) for r in recs}
         cat = {k: v for k, v in (catalog or {}).items() if k[0] in known and k[1] in known}
-        for a, b, kind, key in _catalog_links(recs, cfg, cat, person_freq, excluded):
+        new_links = _catalog_links(recs, cfg, cat, person_freq, excluded) if needs_catalog(cfg) else []
+        if needs_mirror(cfg):
+            mir = {k: v for k, v in (mirror or {}).items() if k[0] in known and k[1] in known}
+            new_links += _mirror_links(recs, cfg, mir, cat, person_freq, excluded)
+        for a, b, kind, key in new_links:
             links.append((a, b, kind, key))
             uf.union(a, b)
     group_of = {int(r.supplier_id): uf.find(int(r.supplier_id)) for r in recs}
@@ -558,6 +802,80 @@ def _catalog_links(recs: list[SupplierRecord], cfg: Mapping, catalog: Mapping[tu
                         out.append((a, b, LINK_NAME_CATALOG, key))
                     else:
                         excluded["name_catalog_without_catalog"] += 1
+    return out
+
+
+def mirror_support(ev: MirrorPair, co: CatalogPair | None, name: str, cfg: Mapping, person: str = "") -> list[str]:
+    """Apoyos del catálogo espejo de una pareja (pura): ``stock`` (≥ ``mirror_stock_twins`` listados con el mismo
+    stock informativo), ``co_upload`` (≥ ``mirror_co_upload`` co-subidas de ``sg-v2``), ``name`` (``shared_name``) y
+    ``person`` (la misma persona de contacto aunque sea un nombre de pila común: dos cuentas al azar la comparten con
+    probabilidad 0.37 %, y 6 de las 36 parejas de espejo alto sin otro apoyo la comparten, H-616)."""
+    out = []
+    if ev.n_stock_twin >= int(cfg.get("mirror_stock_twins") or 3):
+        out.append("stock")
+    if co is not None and co.n_co_upload >= int(cfg.get("mirror_co_upload") or 1):
+        out.append("co_upload")
+    if name:
+        out.append("name")
+    elif person and cfg.get("mirror_support_person", True):
+        out.append("person")
+    return out
+
+
+def pair_mirror_support(a: "SupplierRecord", b: "SupplierRecord", ev: MirrorPair, co: CatalogPair | None,
+                        cfg: Mapping, token_freq: Mapping[str, int] | None = None,
+                        person_freq: Mapping[str, int] | None = None) -> tuple[list[str], str, str]:
+    """(apoyos, nombre en común, persona en común) de una pareja con catálogo espejo (pura)."""
+    name = shared_name(a, b, token_freq, person_freq, cfg.get("max_person_share"), cfg.get("max_name_share"))
+    pa, pb = normalize_person(a.person_name), normalize_person(b.person_name)
+    person = pa if pa and pa == pb else ""
+    return mirror_support(ev, co, name, cfg, person), name, person
+
+
+def mirror_decision(ev: MirrorPair, support: list[str], cfg: Mapping) -> str:
+    """Qué hace ``sg-v3`` con una pareja con catálogo espejo (pura): ``link`` (≥ ``mirror_min_listings`` espejos y
+    ≥ ``mirror_min_frac`` del catálogo menor con algún apoyo, o ≥ ``mirror_min_frac_name`` con un nombre en común),
+    ``no_support`` (espejo alto sin apoyo: no enlaza, H-453) o ``weak`` (poco espejo)."""
+    if ev.n_mirror < int(cfg.get("mirror_min_listings") or 3):
+        return "weak"
+    frac = ev.frac
+    if frac >= float(cfg.get("mirror_min_frac") or 0.30):
+        return "link" if support else "no_support"
+    if "name" in support and frac >= float(cfg.get("mirror_min_frac_name") or 1.0):
+        return "link"
+    return "weak"
+
+
+def _mirror_links(recs: list[SupplierRecord], cfg: Mapping, mirror: Mapping[tuple[int, int], MirrorPair],
+                  catalog: Mapping[tuple[int, int], CatalogPair], person_freq: Mapping[str, int],
+                  excluded: Counter) -> list[tuple[int, int, str, str]]:
+    """Enlaces ``catalog_mirror`` de ``sg-v3`` (ordenados, deterministas). La clave dice cuántos listados espejo, qué
+    fracción del catálogo menor y qué apoyo («171 espejo (84 %): stock 110»)."""
+    by_id = {int(r.supplier_id): r for r in recs}
+    max_person = cfg.get("max_person_share")
+    token_freq: Counter = Counter()
+    for r in recs:
+        token_freq.update(name_tokens(r, person_freq, max_person))
+    out: list[tuple[int, int, str, str]] = []
+    for (a, b), ev in sorted(mirror.items()):
+        if ev.n_mirror < int(cfg.get("mirror_min_listings") or 3):
+            continue
+        co = catalog.get((a, b))
+        support, name, person = pair_mirror_support(by_id[a], by_id[b], ev, co, cfg, token_freq, person_freq)
+        decision = mirror_decision(ev, support, cfg)
+        if decision != "link":
+            excluded[f"mirror_{decision}"] += 1
+            continue
+        parts = []
+        if "stock" in support:
+            parts.append(f"stock {ev.n_stock_twin}")
+        if "co_upload" in support:
+            parts.append(f"co-subidas {co.n_co_upload}")
+        if "name" in support:
+            parts.append(f"nombre «{name}»")
+        if "person" in support:
+            parts.append(f"persona «{person}»")
+        out.append((a, b, LINK_CATALOG_MIRROR, f"{ev.n_mirror} espejo ({100 * ev.frac:.0f} %): " + ", ".join(parts)))
     return out
 
 
@@ -728,6 +1046,40 @@ def load_catalog_evidence(cfg: Mapping = GROUPING_V2) -> dict[tuple[int, int], C
     pairs = load_product_pairs(int(cfg.get("max_photo_share") or 10), max(3600, window))
     return catalog_evidence(pairs, window, float(cfg.get("min_title_similarity") or 0.7),
                             migration_max_id_gap=cfg.get("migration_max_id_gap"))
+
+
+#: listados vendibles activos con el stock total de sus bodegas (``raw_data->'warehouse_product'``; NULL si no hay)
+LISTINGS_SQL = r"""
+SELECT p.product_id, p.supplier_id, p.title, p.sale_price,
+       (SELECT sum((w->>'stock')::numeric)
+          FROM jsonb_array_elements(CASE WHEN jsonb_typeof(p.raw_data->'warehouse_product') = 'array'
+                                         THEN p.raw_data->'warehouse_product' ELSE '[]'::jsonb END) w
+         WHERE (w->>'stock') ~ '^-?[0-9]+(\.[0-9]+)?$')
+FROM products p
+WHERE p.is_active AND p.listing_kind = ANY(%s) AND p.supplier_id IS NOT NULL
+"""
+
+
+def load_listing_records() -> list[ListingRecord]:
+    """Los listados vendibles activos (``products``) con su stock y los pHash de sus fotos (``image_hashes``). En
+    ``mse_dev`` (≈ 239,000 listados): ≈ 10 s."""
+    from saturation_engine.services.saturation_metrics import ELIGIBLE_LISTING_KINDS
+
+    with _cursor() as cur:
+        cur.execute(LISTINGS_SQL, [list(ELIGIBLE_LISTING_KINDS)])
+        rows = cur.fetchall()
+        cur.execute("""SELECT ih.product_id, array_agg(DISTINCT ih.phash_int) FROM image_hashes ih
+                       JOIN products p USING (product_id)
+                       WHERE ih.phash_int IS NOT NULL AND p.is_active GROUP BY 1""")
+        hashes = {int(pid): tuple(int(h) for h in hs) for pid, hs in cur.fetchall()}
+    f = lambda x: None if x is None else float(x)  # noqa: E731
+    return [ListingRecord(int(pid), int(sid), title, f(price), f(stock), hashes.get(int(pid), ()))
+            for pid, sid, title, price, stock in rows]
+
+
+def load_mirror_evidence(cfg: Mapping | None = None) -> dict[tuple[int, int], MirrorPair]:
+    """Catálogo espejo por pareja de cuentas con los parámetros de ``cfg`` (``mirror_evidence``)."""
+    return mirror_evidence(load_listing_records(), cfg or GROUPING_V3)
 
 
 def rows_count(version: str | None = None) -> int:
