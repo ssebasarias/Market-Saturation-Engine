@@ -2851,3 +2851,8 @@ Formato: **ID · Fecha · Título** → Contexto / Opciones / Decisión / Eviden
   4. Los tonos de maquillaje por código («base stay mate 420/525/535») salen como línea; son variantes.
   5. Tras `sg-v3` (agente-identidad-3) hay que volver a correr `tipo-v2`: las líneas dependen de la identidad.
 - **Estado:** propuesta. Actor: agente-catalogo-2.
+
+## D-576 · 2026-09-30 · Adopta `tipo-v2` (D-590, D-591, D-592, D-593) en `cv2.8` y `cv2.9`; las preguntas de D-594 quedan para el dueño
+- `feat/tipo-v2` fusionada. `score_type_competition --type-version tipo-v2` ya se corrió sobre `cv2.8` y se correrá sobre `cv2.9` justo después de `tipo-v1`.
+- En la vista por defecto, `exclude_catalog=1` saca también los insumos y repuestos (`type_kind='insumo'`).
+- Por qué: con el control a ciegas, la precisión de «fuera de héroes» pasa de 11/14 a 18/22 y el recobrado de 11/36 a 18/36. Los seis casos fijos del dueño siguen como héroe y DermaMag vuelve a la vista (H-610…H-614).
