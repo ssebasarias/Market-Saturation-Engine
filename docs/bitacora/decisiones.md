@@ -2700,3 +2700,87 @@ Formato: **ID · Fecha · Título** → Contexto / Opciones / Decisión / Eviden
   5. Estas etiquetas no se usan para medir un scorer entrenado con ellas.
   6. Las sondas del 30 sep (`sonda-dropi-30/`) pueden ser el lote `b11` con el mismo comando.
 - **Estado:** propuesta. Actor: agente-cola-dropi.
+
+<!-- agente-catalogo-2: D-590 … D-594 (tipo-v2; propuestas hasta que el orquestador las adopte). Evidencia: docs/evidencia/2026-09-30-catalogo-2.md -->
+
+## D-590 · 2026-09-30 · (propuesta) `tipo-v2`: familias de variedad, líneas y surtidos de un proveedor, e insumos, aplicados encima de `tipo-v1`
+- **Contexto:** H-610, H-613; D-473, D-507 y D-517.
+- **Decisión:** `services/winners_v2/variety.py` decide por clúster, en este orden. Una clase vale si la tiene ≥ 50 %
+  de los miembros vendibles.
+  1. **Insumo:** repuestos de máquina y de moto o carro por modelo, agro y veterinarios (con los proveedores
+     agro-veterinarios: ≥ 10 listados y ≥ 25 %), granel y empaques, componentes eléctricos.
+  2. **Familia de variedad:** 14 familias con nombre legible (fundas por modelo, vinilos, llaveros, individuales,
+     cuadros, libros, ropa estampada, cuadernos, mugs, fragancias, ropa de cama, peluches, bisutería, decoración).
+  3. **Línea de un proveedor:** ≥ 5 títulos con la misma plantilla y ≥ 3 variantes de modelo, diseño, personaje, letra
+     o código, con ≥ 2 palabras de producto. También el **surtido**: ≥ 8 títulos del mismo sustantivo de moda,
+     bisutería, decoración o juguete.
+  4. **Protección de héroes** (D-592).
+  5. Si no, `tipo-v1`.
+- `TYPE_V2` guarda los parámetros. Los conteos de competencia del tipo no cambian.
+- **Por qué reglas y no embeddings:** H-613.
+- **Evidencia:** [§1, §3](../evidencia/2026-09-30-catalogo-2.md); 86 tests en `tests/test_type_variety.py`.
+- **Estado:** propuesta. Actor: agente-catalogo-2.
+
+## D-591 · 2026-09-30 · (propuesta) `type_kind = 'insumo'`: fuera de la vista por defecto como el catálogo, visible con un filtro
+- **Contexto:** H-610 (cabeza de Herramientas) y H-612.
+- **Decisión:**
+  - API:
+    - `exclude_catalog=1` saca `catalog` e `insumo`;
+    - `include_insumo=1` los deja;
+    - `exclude_insumo=1` saca solo los insumos;
+    - `type_kind=insumo` los lista;
+    - `meta.excluded_kinds` y `type_counts.kind_insumo`;
+    - `/api/v2/catalog/?kind=insumo` da los grupos.
+  - UI: casilla «incluir insumos y repuestos (N fuera)».
+  - Sin migración: `type_kind` es `varchar(8)`. Los ids de grupo de `tipo-v2` empiezan en 1,000,000 (familias),
+    1,100,000 (insumo) y 2,000,000 (líneas); el nombre va en `type_breakdown.group.label`.
+- **Evidencia:** [§6](../evidencia/2026-09-30-catalogo-2.md); `test_insumo_kind_out_of_the_default_list_and_filter`.
+- **Estado:** propuesta. Actor: agente-catalogo-2.
+
+## D-592 · 2026-09-30 · (propuesta) Protección de héroes en `tipo-v2`: el uso propio impide la variedad y devuelve a héroe un catálogo de `tipo-v1`; la forma rara también
+- **Contexto:** D-555 y H-575. DermaMag estaba oculto como catálogo (H-610).
+- **Decisión:**
+  1. Un título con uso propio no entra en familias ni en líneas. Cuenta como uso propio:
+     - una condición o plaga;
+     - un «anti…» de salud;
+     - una parte del cuerpo después de «para / de / dolor / soporte…», salvo un corte de prenda como «cuello alto»;
+     - un gancho (térmico, rastreador, mágico, sensorial, moldeador, ortopédico, masajeador, silencioso…).
+  2. Un catálogo de `tipo-v1` con uso propio vuelve a héroe: 128 entregables.
+  3. También vuelve a héroe un consumible de Salud, Bienestar, Belleza o Natural Home que no es combo, si su forma
+     (spray, parche, gotas, gomitas, roll-on, efervescente) la tiene ≤ 15 % de su grupo de `tipo-v1` (≥ 10 filas):
+     9 entregables, entre ellos DermaMag.
+  4. Los seis casos fijos (1941117, 1891878, 2023726, 1944096, 1829898, 494596) son tests.
+- **Evidencia:** [§3.5](../evidencia/2026-09-30-catalogo-2.md).
+- **Estado:** propuesta. Actor: agente-catalogo-2.
+
+## D-593 · 2026-09-30 · (propuesta) Se aplica con `score_type_competition --type-version tipo-v2`, después de `tipo-v1`, en cada build; ya aplicado a `cv2.8`
+- **Contexto:** H-612 y H-614.
+- **Decisión:**
+  - El orden de un build es `score_type_competition --build <b>` (tipo-v1) y luego `--type-version tipo-v2`. Si el
+    build no tiene `tipo-v1`, el comando lo mide primero.
+  - Es idempotente: `type_breakdown.v1` guarda lo de `tipo-v1`. `--dry-run` no escribe; `--undo` restaura `tipo-v1`.
+  - Un `score_winners_v2 --rebuild` o un `tipo-v1` nuevo borran `tipo-v2`, y hay que volver a correrlo. Tarda ≈ 100 s
+    y ≈ 0.2 GB.
+  - `cv2.8` ya tiene `tipo-v2` (14:54). **Efecto en :8013 hasta la fusión:** esa API corre el código de `desarrollo`,
+    cuyo `exclude_catalog` solo saca `catalog`. Ya oculta los 6,886 entregables nuevos de catálogo, pero **vuelve a
+    mostrar los 422 que pasaron de catálogo a insumo** (397 en muy baja o baja; casi todos repuestos de moto) y sigue
+    mostrando los 672 insumos que antes eran héroe o no se medían.
+  - Para quitarlos: fusionar `feat/tipo-v2` y reiniciar :8013/:5187, o `--undo` si la fusión se retrasa.
+- **Evidencia:** [§4](../evidencia/2026-09-30-catalogo-2.md); `test_command_tipo_v2_is_idempotent_and_reversible`.
+- **Estado:** propuesta; los datos de `cv2.8` ya están escritos. Actor: agente-catalogo-2.
+
+## D-594 · 2026-09-30 · (propuesta) Pendientes de `tipo-v2`, que el dueño debe validar antes de ampliar las reglas
+- **Contexto:** H-611 (errores que quedan) y la auditoría de §3.4.
+- **Propuesta:**
+  1. Que el dueño valide las clases dudosas:
+     - ¿los repuestos de moto por modelo son insumo o catálogo?
+     - ¿las fragancias y la bisutería van todas a catálogo?
+     - ¿son insumo la bota pantanera, el balde agrícola y la careta?
+  2. Los falsos catálogos de `tipo-v1` sin uso ni forma propios (moringa, gata botella, robot musical, comedero) piden
+     separar «tipo concurrido» de «catálogo»: la competencia del tipo ya los penaliza en el orden. Queda para
+     `tipo-v3`.
+  3. Faltan las líneas cuyo diseño es una palabra común sin marcador: móvil artesanal, sombrillas con motivos.
+     Candidatos: la foto de plantilla dentro de una misma identidad, o un LLM que diga qué palabra cambia.
+  4. Los tonos de maquillaje por código («base stay mate 420/525/535») salen como línea; son variantes.
+  5. Tras `sg-v3` (agente-identidad-3) hay que volver a correr `tipo-v2`: las líneas dependen de la identidad.
+- **Estado:** propuesta. Actor: agente-catalogo-2.

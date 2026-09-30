@@ -862,6 +862,36 @@ py scripts/analysis/type_competition_report.py --build cv2.8 --m 2 --min-margin 
 py -m pytest -q tests/test_type_competition.py tests/test_api_v2.py
 ```
 
+### 15.6 `tipo-v2`: líneas de variedad de un proveedor e insumos B2B (**propuesta**, D-590…D-594)
+
+`services/winners_v2/variety.py` se aplica encima del `tipo-v1` guardado. Solo cambia `type_kind`, `type_group`,
+`type_version` y `type_breakdown`; los conteos de competencia no se tocan. Por clúster, en este orden:
+
+1. **Insumo** (`type_kind = 'insumo'`, nuevo): repuestos de máquina y de moto o carro por modelo, agro y veterinarios,
+   granel y empaques, componentes eléctricos.
+2. **Familia de variedad** con nombre legible: fundas por modelo, vinilos, llaveros, individuales, cuadros, libros,
+   ropa estampada, cuadernos, mugs, fragancias, ropa de cama, peluches, bisutería y decoración.
+3. **Línea o surtido de un proveedor:** misma plantilla de título que solo cambia en un modelo, diseño, personaje,
+   letra o código; o ≥ 8 títulos del mismo sustantivo de moda.
+4. **Protección de héroes (D-555):** el uso propio o una forma rara en su grupo devuelven a «héroe».
+5. Si no, `tipo-v1`.
+
+En la API, `exclude_catalog=1` saca también los insumos; `include_insumo=1`, `exclude_insumo=1` y `type_kind=insumo`
+los manejan, y `/api/v2/catalog/?kind=insumo` lista sus grupos. En la UI hay una casilla «incluir insumos y repuestos».
+
+Medido a ciegas: precisión 0.82 y recobrado 0.50 de lo que no es héroe, frente a 0.79 y 0.31 con `tipo-v1`. En
+`cv2.8`: 3,714 entregables salen de la vista de héroes y 137 vuelven
+([evidencia](evidencia/2026-09-30-catalogo-2.md)).
+
+```bash
+py manage.py score_type_competition --build cv2.8 --type-version tipo-v2 [--dry-run | --undo] --json-out r.json
+py scripts/analysis/type_v2_eval.py --build cv2.8        # precisión y recobrado sobre la muestra etiquetada
+py -m pytest -q tests/test_type_variety.py
+```
+
+Se corre después de `tipo-v1`, y otra vez tras un `tipo-v1` nuevo o un `score_winners_v2 --rebuild`. Es idempotente:
+guarda `tipo-v1` en `type_breakdown.v1`.
+
 ## 16. Vista «todos, de menos a más saturados» (**propuesta**, D-530…D-534)
 
 Pedido del dueño (28 sep, 10:20): «que no haya un límite… primero los mejores, y de ahí vaya bajando… hasta llegar

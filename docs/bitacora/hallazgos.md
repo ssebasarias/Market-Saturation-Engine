@@ -2956,3 +2956,78 @@ Tamaño máximo de clúster según el método (T12):
   - tiras colorantes (2208962, confianza baja);
   - Colla Smile (VARIANT frente a Colla Gum).
 - **Lectura:** hay dos saturaciones distintas. La del **mismo artículo** es identidad: la corrigen estas etiquetas y el scorer. La de la **misma marca o el mismo concepto** es competencia de mercado: la miden `marca-v1` y `concepto-v1.1`. La verificación en Dropi debe informar las dos por separado.
+
+<!-- agente-catalogo-2: H-610 … H-614 (tipo-v2: líneas de variedad e insumos). Evidencia: docs/evidencia/2026-09-30-catalogo-2.md -->
+
+## H-610 · 2026-09-30 · [Tipo] La cabeza de «todos» de `cv2.8` estaba llena de líneas de catálogo de un solo proveedor, porque `tipo-v1` exige ≥ 6 identidades o ≥ 30 modelos para llamar «catálogo» a un grupo
+- A las 13:55, en `scope=todos&exclude_catalog=1&deliverable=1`:
+  - Tecnología: 7 de los 12 primeros eran fundas o carcasas por modelo o diseño;
+  - Hogar: 6 de 12 eran llaveros de tractor, individuales, un cuadro navideño y papel estilo vitral;
+  - Herramientas: 4 de 12 eran repuestos o insumos, y 10 más del 13 al 30.
+- Causas:
+  - la línea de 17 vinilos «papel estilo vitral» es un grupo de 17 modelos con 1 identidad: «héroe» por D-507;
+  - las fundas se parten en grupos pequeños porque el modelo del celular domina el coseno bge (carcasa Xiaomi: grupo de
+    2 modelos).
+- Al revés, `tipo-v1` ocultaba **DermaMag** (2023726) como catálogo, dentro del grupo de suplementos de magnesio (53
+  modelos, 46 identidades). Es uno de los casos fijos de D-555.
+- Evidencia: [§1, §5](../evidencia/2026-09-30-catalogo-2.md), `catalogo-2/cabeza-antes-tipo-v1.txt`.
+
+## H-611 · 2026-09-30 · [Tipo] `tipo-v2` saca de la vista de héroes lo que es variedad o insumo con una precisión de 0.82 a ciegas (0.95 dentro de muestra) y el doble de recobrado que `tipo-v1`, sin perder ningún héroe que `tipo-v1` conservara
+- Métrica: «fuera de héroes» = variedad ∪ insumo. Etiquetas a mano, escritas antes de ver cada predicción.
+- **Control a ciegas** (60 de las cabezas de Bisutería, Deportes, Ropa Deportiva, Bebé, Mascotas y Otro):
+  - precisión 18/22 frente a 11/14 de `tipo-v1`;
+  - recobrado 18/36 frente a 11/36.
+- **Muestra principal** (72 del plan de sondas y 100 al azar de 10 categorías):
+  - pasada 1: precisión 43/47 y recobrado 43/73, frente a 15/19 y 15/73 de `tipo-v1`;
+  - final: precisión 55/58 y recobrado 55/73;
+  - insumo: 18/18 de precisión y 18/21 de recobrado;
+  - plan de sondas: 22/22 de precisión y 22/25 de recobrado (`tipo-v1`: 0/25).
+- **Auditoría** de 60 cambios al azar en todo el build: 56 correctos.
+- **Héroes conservados:** 96/99 y 21/24. Los que se pierden ya los perdía `tipo-v1` (gata botella, moringa, robot
+  musical, comedero…).
+- **Los seis casos fijos del dueño salen héroe;** DermaMag vuelve por la regla de forma.
+- Las cifras finales están **dentro de muestra**: las reglas se ajustaron viendo los fallos. La del control a ciegas es
+  la de referencia.
+- Evidencia: [§3](../evidencia/2026-09-30-catalogo-2.md), `catalogo-2/evaluacion*.txt` y `auditoria-cambios.csv`.
+
+## H-612 · 2026-09-30 · [Tipo] En `cv2.8`, `tipo-v2` saca de la vista por defecto 3,714 entregables que `tipo-v1` mostraba como héroe (3,094 a catálogo y 620 a insumo) y devuelve 137
+- `score_type_competition --build cv2.8 --type-version tipo-v2`, a las 14:50 y 14:54, escribe 83,745 filas en 103 s.
+- **Entregables:** 3,792 no medidos por `tipo-v1` (nivel «alta») pasan a catálogo y 52 a insumo; 422 pasan de
+  catálogo a insumo.
+- **Resultado:** catálogo 24,449 (antes 18,122), insumo 1,094, héroe 24,987 (antes 28,564).
+- **Insumo por clase:**
+  - repuestos de moto y carro por modelo 775;
+  - repuestos de máquina 170;
+  - agro y veterinarios 101;
+  - granel 37;
+  - eléctricos 11.
+- **Filas de la vista por defecto:**
+  - Tecnología 7,304 → 6,967;
+  - Hogar 6,993 → 6,456;
+  - Herramientas 2,979 → 2,746;
+  - Belleza 8,781 → 8,078.
+- **Cabeza:** ninguna funda en los 17 primeros de Tecnología, y ningún repuesto ni agroquímico de los 30 primeros de
+  Herramientas de antes. Belleza no cambia en los 8 primeros.
+- **API en caliente:** 2.0–2.3 s por categoría, igual que antes.
+- Evidencia: [§4, §5, §6](../evidencia/2026-09-30-catalogo-2.md).
+
+## H-613 · 2026-09-30 · [Tipo] Lo que separa «variante de catálogo» de «otro producto» es qué palabra cambia en el título, no cuánto se parecen los títulos o las fotos
+- Una línea de catálogo cambia un modelo de dispositivo, un diseño tras un marcador, un personaje, una letra o un
+  código: «estuche 360 para # », «decorativo # diseño #», «letra led # cálida decorativa».
+- Una línea de productos distintos cambia la función («gotas energía / flexa / focus», «corrector de postura / de
+  juanete / de papada»). Una variante del mismo producto cambia el color o la medida.
+- Con ≥ 5 títulos de una identidad con la misma plantilla y ≥ 3 variantes que no son color ni medida salen 447 líneas
+  (11,340 listados) en `cv2.8`. Con una plantilla de una sola palabra de producto («proyector #»), la línea tomaría
+  héroes como el proyector astronauta; por eso se exigen dos.
+- El coseno de título no sirve para esto (H-607). La foto tampoco: una línea de suplementos de una marca comparte
+  frasco.
+- Evidencia: [§1](../evidencia/2026-09-30-catalogo-2.md), `tests/test_type_variety.py`.
+
+## H-614 · 2026-09-30 · [Código] Por un cursor crudo de Django el `jsonb` llega como texto, y `--version` choca con la opción de Django
+- En `variety.measure`, `type_breakdown` leído con `connection.cursor()` es una cadena. La primera ejecución de las
+  14:37 era correcta. En la segunda, `measure` no veía el `tipo-v1` guardado en `type_breakdown.v1` e informaba 0
+  transiciones. Las columnas finales coincidían, pero el informe y los títulos de grupo de la regla de forma no.
+- Corregido en `03a4833` (`json.loads`), con test. A las 14:40 la re-ejecución da las mismas transiciones.
+- `score_type_competition --version` no se puede añadir: `BaseCommand` ya define `--version` y argparse lo rechaza.
+  Se usa `--type-version`.
+- Evidencia: [§2, §4](../evidencia/2026-09-30-catalogo-2.md).

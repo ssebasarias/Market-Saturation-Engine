@@ -1,0 +1,4109 @@
+[
+ {
+  "source": "plan-cabeza",
+  "categoria_plan": "Belleza",
+  "cluster_id": 707005,
+  "pid": 2026715,
+  "title": "juan del dinero original + amuleto",
+  "categoria": "Belleza",
+  "v1_kind": "hero",
+  "v1_version": "tipo-v1",
+  "gate": true,
+  "listing_title": "Juan del dinero original+amuleto",
+  "supplier_id": 151037,
+  "supplier": "JEASENSE",
+  "supplier_active": 393,
+  "same_first_word": {
+   "word": "juan",
+   "n": 0,
+   "examples": []
+  }
+ },
+ {
+  "source": "plan-cabeza",
+  "categoria_plan": "Belleza",
+  "cluster_id": 697286,
+  "pid": 1963490,
+  "title": "pincel angular makeup factory",
+  "categoria": "Belleza",
+  "v1_kind": "hero",
+  "v1_version": "tipo-v1",
+  "gate": true,
+  "listing_title": "PINCEL ANGULAR | MAKEUP FACTORY",
+  "supplier_id": 655940,
+  "supplier": "Make up factory",
+  "supplier_active": 28,
+  "same_first_word": {
+   "word": "pincel",
+   "n": 1,
+   "examples": [
+    "PINCEL XL | MAKEUP FACTORY"
+   ]
+  }
+ },
+ {
+  "source": "plan-cabeza",
+  "categoria_plan": "Belleza",
+  "cluster_id": 724429,
+  "pid": 2143614,
+  "title": "lip gloss magic cherry girl huda matte",
+  "categoria": "Belleza",
+  "v1_kind": "hero",
+  "v1_version": "tipo-v1",
+  "gate": true,
+  "listing_title": "Lip Gloss Magic Cherry Girl Huda Matte",
+  "supplier_id": 233898,
+  "supplier": "LOVELY COSMETIC",
+  "supplier_active": 534,
+  "same_first_word": {
+   "word": "lip",
+   "n": 12,
+   "examples": [
+    "Lip Drip Fat Oil 4 en 1 – Waterproof y L",
+    "Lip gloss con destello | Engol Collectio",
+    "Lip gloss con destello | Engol Collectio",
+    "Lip Gloss Frut Juice",
+    "Lipgloss Glisten piña",
+    "Lipgloss Glisten piña MIO",
+    "Lip Gloss Hidratante Mágico con Tapa – T",
+    "Lip gloss mini en cápsula | La Catelrra"
+   ]
+  }
+ },
+ {
+  "source": "plan-cabeza",
+  "categoria_plan": "Belleza",
+  "cluster_id": 695621,
+  "pid": 1948977,
+  "title": "pure dreams mini splash",
+  "categoria": "Belleza",
+  "v1_kind": "hero",
+  "v1_version": "tipo-v1",
+  "gate": true,
+  "listing_title": "PURE DREAMS - MINI SPLASH",
+  "supplier_id": 194239,
+  "supplier": "VIDAN DREAMS",
+  "supplier_active": 31,
+  "same_first_word": {
+   "word": "pure",
+   "n": 1,
+   "examples": [
+    "PURE DREAMS - SPLASH DIAMOND"
+   ]
+  }
+ },
+ {
+  "source": "plan-cabeza",
+  "categoria_plan": "Belleza",
+  "cluster_id": 724926,
+  "pid": 2145907,
+  "title": "shimmer body mist coconut 200ml gembliss",
+  "categoria": "Belleza",
+  "v1_kind": "hero",
+  "v1_version": "tipo-v1",
+  "gate": true,
+  "listing_title": "Shimmer Body Mist Coconut 200ml Gembliss",
+  "supplier_id": 233898,
+  "supplier": "LOVELY COSMETIC",
+  "supplier_active": 534,
+  "same_first_word": {
+   "word": "shimmer",
+   "n": 0,
+   "examples": []
+  }
+ },
+ {
+  "source": "plan-cabeza",
+  "categoria_plan": "Belleza",
+  "cluster_id": 726675,
+  "pid": 2154722,
+  "title": "bolsa en yute mirka",
+  "categoria": "Belleza",
+  "v1_kind": "hero",
+  "v1_version": "tipo-v1",
+  "gate": true,
+  "listing_title": "Bolsa en Yute Mirka",
+  "supplier_id": 900680,
+  "supplier": "Promarca",
+  "supplier_active": 20,
+  "same_first_word": {
+   "word": "bolsa",
+   "n": 0,
+   "examples": []
+  }
+ },
+ {
+  "source": "plan-cabeza",
+  "categoria_plan": "Belleza",
+  "cluster_id": 731860,
+  "pid": 2182308,
+  "title": "skala tratamiento gelatina x1000gr",
+  "categoria": "Belleza",
+  "v1_kind": "hero",
+  "v1_version": "tipo-v1",
+  "gate": true,
+  "listing_title": "SKALA TRATAMIENTO GELATINA X1000GR",
+  "supplier_id": 556357,
+  "supplier": "FOCUS",
+  "supplier_active": 244,
+  "same_first_word": {
+   "word": "skala",
+   "n": 3,
+   "examples": [
+    "SKALA TRATAMIENTO MAIS CACHINHO X1K",
+    "SKALA TRATAMIENTO MAIS LISOS X 1000 ML",
+    "SKALA TRATAMIENTOS LAMA NEGRA X 1000 ML"
+   ]
+  }
+ },
+ {
+  "source": "plan-cabeza",
+  "categoria_plan": "Belleza",
+  "cluster_id": 724355,
+  "pid": 2143250,
+  "title": "pestañina con ácido hialurónico + aplica",
+  "categoria": "Belleza",
+  "v1_kind": "hero",
+  "v1_version": "tipo-v1",
+  "gate": true,
+  "listing_title": "PESTAÑINA CON ÁCIDO HIALURÓNICO + APLICA",
+  "supplier_id": 23873,
+  "supplier": "FERRETEROS DIGITALES",
+  "supplier_active": 139,
+  "same_first_word": {
+   "word": "pestañina",
+   "n": 1,
+   "examples": [
+    "Pestañina 2 en 1 – Transparente + Negro"
+   ]
+  }
+ },
+ {
+  "source": "plan-cabeza",
+  "categoria_plan": "Belleza",
+  "cluster_id": 679286,
+  "pid": 1839443,
+  "title": "exfoliante de naranja durazno 1000ml",
+  "categoria": "Belleza",
+  "v1_kind": "hero",
+  "v1_version": "tipo-v1",
+  "gate": true,
+  "listing_title": "Exfoliante De Naranja & Durazno 1000mL",
+  "supplier_id": 16652,
+  "supplier": "Ruben dario",
+  "supplier_active": 3,
+  "same_first_word": {
+   "word": "exfoliante",
+   "n": 1,
+   "examples": [
+    "Exfoliante De Frutos Rojos 1000mL"
+   ]
+  }
+ },
+ {
+  "source": "plan-cabeza",
+  "categoria_plan": "Belleza",
+  "cluster_id": 708305,
+  "pid": 2036035,
+  "title": "jabón despicmentant aclarante de glúteos",
+  "categoria": "Belleza",
+  "v1_kind": "hero",
+  "v1_version": "tipo-v1",
+  "gate": true,
+  "listing_title": "Jabón despicmentant aclarante de glúteos",
+  "supplier_id": 70647,
+  "supplier": "Colombia Digital",
+  "supplier_active": 46,
+  "same_first_word": {
+   "word": "jabón",
+   "n": 2,
+   "examples": [
+    "Jabón De Arroz Aclarante",
+    "JABÓN FACIAL ANTIACNÉ BIOAQUA"
+   ]
+  }
+ },
+ {
+  "source": "plan-cabeza",
+  "categoria_plan": "Belleza",
+  "cluster_id": 646600,
+  "pid": 987008,
+  "title": "dropi cup jabon de feromonas for her",
+  "categoria": "Belleza",
+  "v1_kind": "hero",
+  "v1_version": "tipo-v1",
+  "gate": true,
+  "listing_title": "DROPI CUP JABON DE FEROMONAS FOR HER",
+  "supplier_id": 22786,
+  "supplier": "ADMA",
+  "supplier_active": 201,
+  "same_first_word": {
+   "word": "dropi",
+   "n": 58,
+   "examples": [
+    "DROPI CUP 7 DAYS CRECIMIENTO CABELLO",
+    "DROPI CUP ACEITE DE JENGIBRE EELHOE",
+    "DROPI CUP ACIDO HIALURONICO",
+    "DROPI CUP AUTOBRONCEADOR ISOUL",
+    "DROPI CUP BAZEEC TM TRIPLE COMPLEJO MAGN",
+    "DROPI CUP BEAUTY BLOOM COLAGENO CHOCOLAT",
+    "DROPI CUP BENEVOLENT CHLOROPHYLL 60ML CO",
+    "DROPI CUP BIOTINA 120CAPS"
+   ]
+  }
+ },
+ {
+  "source": "plan-cabeza",
+  "categoria_plan": "Belleza",
+  "cluster_id": 646601,
+  "pid": 987012,
+  "title": "dropi cup jabon de feromonas for men",
+  "categoria": "Belleza",
+  "v1_kind": "hero",
+  "v1_version": "tipo-v1",
+  "gate": true,
+  "listing_title": "DROPI CUP JABON DE FEROMONAS FOR MEN",
+  "supplier_id": 22786,
+  "supplier": "ADMA",
+  "supplier_active": 201,
+  "same_first_word": {
+   "word": "dropi",
+   "n": 58,
+   "examples": [
+    "DROPI CUP 7 DAYS CRECIMIENTO CABELLO",
+    "DROPI CUP ACEITE DE JENGIBRE EELHOE",
+    "DROPI CUP ACIDO HIALURONICO",
+    "DROPI CUP AUTOBRONCEADOR ISOUL",
+    "DROPI CUP BAZEEC TM TRIPLE COMPLEJO MAGN",
+    "DROPI CUP BEAUTY BLOOM COLAGENO CHOCOLAT",
+    "DROPI CUP BENEVOLENT CHLOROPHYLL 60ML CO",
+    "DROPI CUP BIOTINA 120CAPS"
+   ]
+  }
+ },
+ {
+  "source": "plan-cabeza",
+  "categoria_plan": "Bienestar",
+  "cluster_id": 737065,
+  "pid": 2208510,
+  "title": "circulan x1000 ml total nuticion",
+  "categoria": "Bienestar",
+  "v1_kind": "hero",
+  "v1_version": "tipo-v1",
+  "gate": true,
+  "listing_title": "circulan x1000 ml total nuticion",
+  "supplier_id": 833898,
+  "supplier": "NS NATURALES",
+  "supplier_active": 822,
+  "same_first_word": {
+   "word": "circulan",
+   "n": 0,
+   "examples": []
+  }
+ },
+ {
+  "source": "plan-cabeza",
+  "categoria_plan": "Bienestar",
+  "cluster_id": 729641,
+  "pid": 2170771,
+  "title": "santa cruz paleo zinc + cooper caps",
+  "categoria": "Bienestar",
+  "v1_kind": "hero",
+  "v1_version": "tipo-v1",
+  "gate": true,
+  "listing_title": "SANTA CRUZ PALEO, ZINC + COOPER CAPS",
+  "supplier_id": 844431,
+  "supplier": "Botania",
+  "supplier_active": 436,
+  "same_first_word": {
+   "word": "santa",
+   "n": 2,
+   "examples": [
+    "SANTA CRUZ NOOTROPIC CAPS",
+    "SANTA CRUZ PALEO ZINC + COPPER"
+   ]
+  }
+ },
+ {
+  "source": "plan-cabeza",
+  "categoria_plan": "Bienestar",
+  "cluster_id": 736419,
+  "pid": 2206040,
+  "title": "acondicionador biotina colageno elasti",
+  "categoria": "Bienestar",
+  "v1_kind": "hero",
+  "v1_version": "tipo-v1",
+  "gate": true,
+  "listing_title": "acondicionador biotina colageno elasti",
+  "supplier_id": 833898,
+  "supplier": "NS NATURALES",
+  "supplier_active": 822,
+  "same_first_word": {
+   "word": "acondicionador",
+   "n": 0,
+   "examples": []
+  }
+ },
+ {
+  "source": "plan-cabeza",
+  "categoria_plan": "Bienestar",
+  "cluster_id": 736237,
+  "pid": 2205376,
+  "title": "enfermedad de la mujer cap x100 natura",
+  "categoria": "Bienestar",
+  "v1_kind": "hero",
+  "v1_version": "tipo-v1",
+  "gate": true,
+  "listing_title": "enfermedad de la mujer cap x100 natura",
+  "supplier_id": 833898,
+  "supplier": "NS NATURALES",
+  "supplier_active": 822,
+  "same_first_word": {
+   "word": "enfermedad",
+   "n": 1,
+   "examples": [
+    "enfermedades de la mujer x 1 litro tot"
+   ]
+  }
+ },
+ {
+  "source": "plan-cabeza",
+  "categoria_plan": "Bienestar",
+  "cluster_id": 657263,
+  "pid": 1415000,
+  "title": "fit tea hca",
+  "categoria": "Bienestar",
+  "v1_kind": "hero",
+  "v1_version": "tipo-v1",
+  "gate": true,
+  "listing_title": "FIT TEA HCA",
+  "supplier_id": 330792,
+  "supplier": "Juan Camilo",
+  "supplier_active": 8,
+  "same_first_word": {
+   "word": "fit",
+   "n": 0,
+   "examples": []
+  }
+ },
+ {
+  "source": "plan-cabeza",
+  "categoria_plan": "Bienestar",
+  "cluster_id": 728397,
+  "pid": 2162740,
+  "title": "energia rendimiento maca ginseng",
+  "categoria": "Bienestar",
+  "v1_kind": "hero",
+  "v1_version": "tipo-v1",
+  "gate": true,
+  "listing_title": "Energia rendimiento maca ginseng",
+  "supplier_id": 37945,
+  "supplier": "MejorOnline",
+  "supplier_active": 423,
+  "same_first_word": {
+   "word": "energia",
+   "n": 1,
+   "examples": [
+    "Energia rhodiola hombre"
+   ]
+  }
+ },
+ {
+  "source": "plan-cabeza",
+  "categoria_plan": "Bienestar",
+  "cluster_id": 737101,
+  "pid": 2208567,
+  "title": "lutein 20mg x100 caps herbalic",
+  "categoria": "Bienestar",
+  "v1_kind": "hero",
+  "v1_version": "tipo-v1",
+  "gate": true,
+  "listing_title": "lutein 20mg x100 caps. herbalic",
+  "supplier_id": 833898,
+  "supplier": "NS NATURALES",
+  "supplier_active": 822,
+  "same_first_word": {
+   "word": "lutein",
+   "n": 0,
+   "examples": []
+  }
+ },
+ {
+  "source": "plan-cabeza",
+  "categoria_plan": "Bienestar",
+  "cluster_id": 745518,
+  "pid": 2246641,
+  "title": "barberine clean nutrition",
+  "categoria": "Bienestar",
+  "v1_kind": "hero",
+  "v1_version": "tipo-v1",
+  "gate": true,
+  "listing_title": "BARBERINE - CLEAN NUTRITION",
+  "supplier_id": 941554,
+  "supplier": "BODEGA DE BELLEZA SEVENTY",
+  "supplier_active": 36,
+  "same_first_word": {
+   "word": "barberine",
+   "n": 0,
+   "examples": []
+  }
+ },
+ {
+  "source": "plan-cabeza",
+  "categoria_plan": "Bienestar",
+  "cluster_id": 731100,
+  "pid": 2177665,
+  "title": "uisin tratamiento anti reflujo acido",
+  "categoria": "Bienestar",
+  "v1_kind": "hero",
+  "v1_version": "tipo-v1",
+  "gate": true,
+  "listing_title": "UISIN TRATAMIENTO ANTI REFLUJO -ACIDO",
+  "supplier_id": 815932,
+  "supplier": "Tao a la Vida",
+  "supplier_active": 7,
+  "same_first_word": {
+   "word": "uisin",
+   "n": 0,
+   "examples": []
+  }
+ },
+ {
+  "source": "plan-cabeza",
+  "categoria_plan": "Bienestar",
+  "cluster_id": 736166,
+  "pid": 2205277,
+  "title": "super macho jarabe x1000 ml total nut",
+  "categoria": "Bienestar",
+  "v1_kind": "hero",
+  "v1_version": "tipo-v1",
+  "gate": true,
+  "listing_title": "super macho jarabe x1000 ml. total nut",
+  "supplier_id": 833898,
+  "supplier": "NS NATURALES",
+  "supplier_active": 822,
+  "same_first_word": {
+   "word": "super",
+   "n": 6,
+   "examples": [
+    "super flex x60 caps. naturally",
+    "super magnesium 400 mg sof x100 health",
+    "super mega gainer bolsa 1 lb gmn",
+    "super mega gainer bolsa 2 lbs gmn",
+    "super mega gainer tarro 5 lbs gmn",
+    "super multivitaminico jarabe 1000 ml."
+   ]
+  }
+ },
+ {
+  "source": "plan-cabeza",
+  "categoria_plan": "Bienestar",
+  "cluster_id": 699445,
+  "pid": 1977891,
+  "title": "cubierta de pitillo para termo x2",
+  "categoria": "Bienestar",
+  "v1_kind": "hero",
+  "v1_version": "tipo-v1",
+  "gate": true,
+  "listing_title": "CUBIERTA DE PITILLO PARA TERMO (x2)",
+  "supplier_id": 72962,
+  "supplier": "Tu San Victorino",
+  "supplier_active": 946,
+  "same_first_word": {
+   "word": "cubierta",
+   "n": 0,
+   "examples": []
+  }
+ },
+ {
+  "source": "plan-cabeza",
+  "categoria_plan": "Bienestar",
+  "cluster_id": 733721,
+  "pid": 2191011,
+  "title": "cosamin asu joint healt",
+  "categoria": "Bienestar",
+  "v1_kind": "hero",
+  "v1_version": "tipo-v1",
+  "gate": true,
+  "listing_title": "COSAMIN ASU JOINT HEALT",
+  "supplier_id": 844431,
+  "supplier": "Botania",
+  "supplier_active": 436,
+  "same_first_word": {
+   "word": "cosamin",
+   "n": 0,
+   "examples": []
+  }
+ },
+ {
+  "source": "plan-cabeza",
+  "categoria_plan": "Salud",
+  "cluster_id": 719094,
+  "pid": 2116789,
+  "title": "jarabe vita kids x 400 ml",
+  "categoria": "Salud",
+  "v1_kind": "hero",
+  "v1_version": "tipo-v1",
+  "gate": true,
+  "listing_title": "Jarabe Vita Kids X 400 ML",
+  "supplier_id": 463062,
+  "supplier": "BIODROP LABORATORY",
+  "supplier_active": 102,
+  "same_first_word": {
+   "word": "jarabe",
+   "n": 1,
+   "examples": [
+    "JARABE DE CURCUMA X400 ML"
+   ]
+  }
+ },
+ {
+  "source": "plan-cabeza",
+  "categoria_plan": "Salud",
+  "cluster_id": 686964,
+  "pid": 1894557,
+  "title": "pain relief spray de abeja",
+  "categoria": "Salud",
+  "v1_kind": "hero",
+  "v1_version": "tipo-v1",
+  "gate": true,
+  "listing_title": "Pain Relief spray de abeja",
+  "supplier_id": 197958,
+  "supplier": "Zamia Naturaleza Latina",
+  "supplier_active": 1135,
+  "same_first_word": {
+   "word": "pain",
+   "n": 2,
+   "examples": [
+    "Pain Relief Crema Abeja 120g Colapsible",
+    "Pain Relief spray REGALO - OBSEQUIO"
+   ]
+  }
+ },
+ {
+  "source": "plan-cabeza",
+  "categoria_plan": "Salud",
+  "cluster_id": 732203,
+  "pid": 2184090,
+  "title": "melenadeleon x 60 discos mastivables",
+  "categoria": "Salud",
+  "v1_kind": "hero",
+  "v1_version": "tipo-v1",
+  "gate": true,
+  "listing_title": "MELENADELEON X 60 DISCOS MASTIVABLES",
+  "supplier_id": 205131,
+  "supplier": "BIOSALUDABLE",
+  "supplier_active": 46,
+  "same_first_word": {
+   "word": "melenadeleon",
+   "n": 0,
+   "examples": []
+  }
+ },
+ {
+  "source": "plan-cabeza",
+  "categoria_plan": "Salud",
+  "cluster_id": 739546,
+  "pid": 2217964,
+  "title": "gotas flora digestion ligera",
+  "categoria": "Salud",
+  "v1_kind": "hero",
+  "v1_version": "tipo-v1",
+  "gate": true,
+  "listing_title": "Gotas FLORA Digestion Ligera",
+  "supplier_id": 29636,
+  "supplier": "LUXURY MARKET",
+  "supplier_active": 61,
+  "same_first_word": {
+   "word": "gotas",
+   "n": 7,
+   "examples": [
+    "Gotas Energia Vital",
+    "Gotas FLEXA movilidad vital",
+    "Gotas FOCUS concentracion activa",
+    "GOTAS OFTALMIEL ADIÓS CATARATAS",
+    "Gotas SERENITY control ansiedad",
+    "Gotas SOMNIA descanso profundo",
+    "Gotas VASOPURE bienestar cardiovascular"
+   ]
+  }
+ },
+ {
+  "source": "plan-cabeza",
+  "categoria_plan": "Salud",
+  "cluster_id": 747147,
+  "pid": 2255457,
+  "title": "capsulas berberine + biox-cell",
+  "categoria": "Salud",
+  "v1_kind": "hero",
+  "v1_version": "tipo-v1",
+  "gate": true,
+  "listing_title": "CAPSULAS BERBERINE + BIOX-CELL",
+  "supplier_id": 958690,
+  "supplier": "ELITE MASTER WINNERS",
+  "supplier_active": 18,
+  "same_first_word": {
+   "word": "capsulas",
+   "n": 1,
+   "examples": [
+    "CAPSULAS QB MAXX + GOTAS QV MAXX"
+   ]
+  }
+ },
+ {
+  "source": "plan-cabeza",
+  "categoria_plan": "Salud",
+  "cluster_id": 734080,
+  "pid": 2193700,
+  "title": "inositol equilibrio hormonal + obsequio",
+  "categoria": "Salud",
+  "v1_kind": "hero",
+  "v1_version": "tipo-v1",
+  "gate": true,
+  "listing_title": "INOSITOL EQUILIBRIO HORMONAL +OBSEQUIO",
+  "supplier_id": 833801,
+  "supplier": "null",
+  "supplier_active": 81,
+  "same_first_word": {
+   "word": "inositol",
+   "n": 1,
+   "examples": [
+    "INOSITOL ACIDO FOLICO + GOTAS MAGNENSIO"
+   ]
+  }
+ },
+ {
+  "source": "plan-cabeza",
+  "categoria_plan": "Salud",
+  "cluster_id": 747341,
+  "pid": 2256307,
+  "title": "enf-fem prame x 100 cápsulas",
+  "categoria": "Salud",
+  "v1_kind": "hero",
+  "v1_version": "tipo-v1",
+  "gate": true,
+  "listing_title": "Enf-fem Prame X 100 Cápsulas",
+  "supplier_id": 658886,
+  "supplier": "Natural armony",
+  "supplier_active": 47,
+  "same_first_word": {
+   "word": "enf-fem",
+   "n": 0,
+   "examples": []
+  }
+ },
+ {
+  "source": "plan-cabeza",
+  "categoria_plan": "Salud",
+  "cluster_id": 704067,
+  "pid": 2007782,
+  "title": "spirulina chlorella microingredients",
+  "categoria": "Salud",
+  "v1_kind": "hero",
+  "v1_version": "tipo-v1",
+  "gate": true,
+  "listing_title": "spirulina chlorella Microingredients",
+  "supplier_id": 662314,
+  "supplier": "Diego",
+  "supplier_active": 3,
+  "same_first_word": {
+   "word": "spirulina",
+   "n": 0,
+   "examples": []
+  }
+ },
+ {
+  "source": "plan-cabeza",
+  "categoria_plan": "Salud",
+  "cluster_id": 633488,
+  "pid": 651925,
+  "title": "cuellero barberia x5",
+  "categoria": "Salud",
+  "v1_kind": "hero",
+  "v1_version": "tipo-v1",
+  "gate": true,
+  "listing_title": "CUELLERO BARBERIA x5",
+  "supplier_id": 55394,
+  "supplier": "FYA",
+  "supplier_active": 531,
+  "same_first_word": {
+   "word": "cuellero",
+   "n": 0,
+   "examples": []
+  }
+ },
+ {
+  "source": "plan-cabeza",
+  "categoria_plan": "Salud",
+  "cluster_id": 724673,
+  "pid": 2144668,
+  "title": "serum elevador de gluteos",
+  "categoria": "Salud",
+  "v1_kind": "hero",
+  "v1_version": "tipo-v1",
+  "gate": true,
+  "listing_title": "Serum elevador de Gluteos",
+  "supplier_id": 54262,
+  "supplier": "Stockeado Andrey Business",
+  "supplier_active": 208,
+  "same_first_word": {
+   "word": "serum",
+   "n": 1,
+   "examples": [
+    "Serum corrector de manchas - cúrcuma"
+   ]
+  }
+ },
+ {
+  "source": "plan-cabeza",
+  "categoria_plan": "Salud",
+  "cluster_id": 660422,
+  "pid": 1550388,
+  "title": "artrefin articulaciones fuertes",
+  "categoria": "Salud",
+  "v1_kind": "hero",
+  "v1_version": "tipo-v1",
+  "gate": true,
+  "listing_title": "ARTREFIN | Articulaciones Fuertes",
+  "supplier_id": 10581,
+  "supplier": "DiazNaturals",
+  "supplier_active": 65,
+  "same_first_word": {
+   "word": "artrefin",
+   "n": 0,
+   "examples": []
+  }
+ },
+ {
+  "source": "plan-cabeza",
+  "categoria_plan": "Salud",
+  "cluster_id": 746908,
+  "pid": 2253093,
+  "title": "rubor mate og daily crush",
+  "categoria": "Salud",
+  "v1_kind": "hero",
+  "v1_version": "tipo-v1",
+  "gate": true,
+  "listing_title": "RUBOR MATE OG DAILY - CRUSH",
+  "supplier_id": 520562,
+  "supplier": "PRO CLICK",
+  "supplier_active": 481,
+  "same_first_word": {
+   "word": "rubor",
+   "n": 10,
+   "examples": [
+    "RUBOR LIQUIDO GLOW FILTER ACAI 2.0 MONTO",
+    "RUBOR LIQUIDO GLOW FILTER DURAZNO 1.5 MO",
+    "RUBOR LIQUIDO GLOW FILTER GUAYABA 1.0 MO",
+    "RUBOR LIQUIDO GLOW FILTER PITAYA 3.0 MON",
+    "RUBOR LIQUIDO GLOW FILTER TAMARINDO 2.5M",
+    "RUBOR MATE OG DAILY - CORAY-",
+    "RUBOR MATE OG DAILY - MUSE-",
+    "RUBOR MINERAL OG DAILY - DOLL"
+   ]
+  }
+ },
+ {
+  "source": "plan-cabeza",
+  "categoria_plan": "Herramientas",
+  "cluster_id": 717619,
+  "pid": 2107804,
+  "title": "sobre maiz vitaminico x10 tabletas",
+  "categoria": "Herramientas",
+  "v1_kind": "hero",
+  "v1_version": "tipo-v1",
+  "gate": true,
+  "listing_title": "SOBRE MAIZ VITAMINICO (x10 TABLETAS)",
+  "supplier_id": 276952,
+  "supplier": "Zupertools",
+  "supplier_active": 371,
+  "same_first_word": {
+   "word": "sobre",
+   "n": 0,
+   "examples": []
+  }
+ },
+ {
+  "source": "plan-cabeza",
+  "categoria_plan": "Herramientas",
+  "cluster_id": 624165,
+  "pid": 393473,
+  "title": "cuña bomba aire para abrir puerta carro",
+  "categoria": "Herramientas",
+  "v1_kind": "hero",
+  "v1_version": "tipo-v1",
+  "gate": true,
+  "listing_title": "CUÑA BOMBA AIRE PARA ABRIR PUERTA CARRO",
+  "supplier_id": 21392,
+  "supplier": "tienda gongo",
+  "supplier_active": 14,
+  "same_first_word": {
+   "word": "cuña",
+   "n": 0,
+   "examples": []
+  }
+ },
+ {
+  "source": "plan-cabeza",
+  "categoria_plan": "Herramientas",
+  "cluster_id": 687227,
+  "pid": 1896645,
+  "title": "sonda pasacables pesca de cables",
+  "categoria": "Herramientas",
+  "v1_kind": "hero",
+  "v1_version": "tipo-v1",
+  "gate": true,
+  "listing_title": "SONDA PASACABLES - PESCA DE CABLES",
+  "supplier_id": 39222,
+  "supplier": "COMERCIALIZADORA SUKI S.A.S",
+  "supplier_active": 63,
+  "same_first_word": {
+   "word": "sonda",
+   "n": 0,
+   "examples": []
+  }
+ },
+ {
+  "source": "plan-cabeza",
+  "categoria_plan": "Herramientas",
+  "cluster_id": 620729,
+  "pid": 1819616,
+  "title": "aerosol limpiador electrónico removedor",
+  "categoria": "Herramientas",
+  "v1_kind": "hero",
+  "v1_version": "tipo-v1",
+  "gate": true,
+  "listing_title": "Aerosol Limpiador Electrónico Removedor",
+  "supplier_id": 147195,
+  "supplier": "Wopi Bodega",
+  "supplier_active": 871,
+  "same_first_word": {
+   "word": "aerosol",
+   "n": 1,
+   "examples": [
+    "Aerosol Limpiador Carburador Residuos"
+   ]
+  }
+ },
+ {
+  "source": "plan-cabeza",
+  "categoria_plan": "Herramientas",
+  "cluster_id": 725646,
+  "pid": 2149613,
+  "title": "toallero con ventosa y barra expandible",
+  "categoria": "Herramientas",
+  "v1_kind": "hero",
+  "v1_version": "tipo-v1",
+  "gate": true,
+  "listing_title": "TOALLERO CON VENTOSA Y BARRA EXPANDIBLE",
+  "supplier_id": 833510,
+  "supplier": "MUNDO TOTAL MEDELLIN",
+  "supplier_active": 43,
+  "same_first_word": {
+   "word": "toallero",
+   "n": 0,
+   "examples": []
+  }
+ },
+ {
+  "source": "plan-cabeza",
+  "categoria_plan": "Herramientas",
+  "cluster_id": 643412,
+  "pid": 907816,
+  "title": "cautin maquina para soldaduras 30w profe",
+  "categoria": "Herramientas",
+  "v1_kind": "hero",
+  "v1_version": "tipo-v1",
+  "gate": true,
+  "listing_title": "Cautin Maquina Para Soldaduras 30w Profe",
+  "supplier_id": 147195,
+  "supplier": "Wopi Bodega",
+  "supplier_active": 871,
+  "same_first_word": {
+   "word": "cautin",
+   "n": 0,
+   "examples": []
+  }
+ },
+ {
+  "source": "plan-cabeza",
+  "categoria_plan": "Herramientas",
+  "cluster_id": 692924,
+  "pid": 1933462,
+  "title": "balde recolector de 18 litros herragro",
+  "categoria": "Herramientas",
+  "v1_kind": "hero",
+  "v1_version": "tipo-v1",
+  "gate": true,
+  "listing_title": "BALDE RECOLECTOR DE 18 LITROS HERRAGRO",
+  "supplier_id": 170628,
+  "supplier": "Agrogar Distribuciones",
+  "supplier_active": 167,
+  "same_first_word": {
+   "word": "balde",
+   "n": 3,
+   "examples": [
+    "BALDE DE CONSTRUCCION 12 LITROS BELLOTA",
+    "BALDE DE CONSTRUCCION 8 LITROS BELLOTA",
+    "Balde Recolector Agricola de 18 Litros"
+   ]
+  }
+ },
+ {
+  "source": "plan-cabeza",
+  "categoria_plan": "Herramientas",
+  "cluster_id": 705371,
+  "pid": 2015081,
+  "title": "careta esmerilar policarbonato total",
+  "categoria": "Herramientas",
+  "v1_kind": "hero",
+  "v1_version": "tipo-v1",
+  "gate": true,
+  "listing_title": "CARETA ESMERILAR POLICARBONATO TOTAL",
+  "supplier_id": 9908,
+  "supplier": "Ferreteria Ferreto",
+  "supplier_active": 205,
+  "same_first_word": {
+   "word": "careta",
+   "n": 2,
+   "examples": [
+    "CARETA SOLDAR INTELIGENTE EPIC-120 UDUKE",
+    "CARETA SOLDAR INTELIGENTE TOTAL"
+   ]
+  }
+ },
+ {
+  "source": "plan-cabeza",
+  "categoria_plan": "Herramientas",
+  "cluster_id": 642558,
+  "pid": 892995,
+  "title": "cautin tipo lapiz de 60w naranja",
+  "categoria": "Herramientas",
+  "v1_kind": "hero",
+  "v1_version": "tipo-v1",
+  "gate": true,
+  "listing_title": "Cautin Tipo Lapiz de 60W Naranja",
+  "supplier_id": 170628,
+  "supplier": "Agrogar Distribuciones",
+  "supplier_active": 167,
+  "same_first_word": {
+   "word": "cautin",
+   "n": 1,
+   "examples": [
+    "Cautin Tipo Lapiz de 40W Kit Estudiante"
+   ]
+  }
+ },
+ {
+  "source": "plan-cabeza",
+  "categoria_plan": "Herramientas",
+  "cluster_id": 671659,
+  "pid": 1735400,
+  "title": "valvula solenoide abierta 12v 1/2",
+  "categoria": "Herramientas",
+  "v1_kind": "hero",
+  "v1_version": "tipo-v1",
+  "gate": true,
+  "listing_title": "Valvula Solenoide Abierta 12v 1/2\" H134",
+  "supplier_id": 109737,
+  "supplier": "HCO HERRAMIENTAS Y HOGAR",
+  "supplier_active": 149,
+  "same_first_word": {
+   "word": "valvula",
+   "n": 1,
+   "examples": [
+    "Valvula Solenoide Cerrada 110v 1/2\" H135"
+   ]
+  }
+ },
+ {
+  "source": "plan-cabeza",
+  "categoria_plan": "Herramientas",
+  "cluster_id": 723819,
+  "pid": 2140630,
+  "title": "tapa tanque fumigadora tu26",
+  "categoria": "Herramientas",
+  "v1_kind": "hero",
+  "v1_version": "tipo-v1",
+  "gate": true,
+  "listing_title": "TAPA TANQUE FUMIGADORA TU26",
+  "supplier_id": 589952,
+  "supplier": "Agrostock Group",
+  "supplier_active": 242,
+  "same_first_word": {
+   "word": "tapa",
+   "n": 12,
+   "examples": [
+    "TAPA ARRANQUE COMPLETA MOTOSIERRA MS660",
+    "TAPA ARRANQUE COMPLETA PINES CG-430",
+    "Tapa arranque motosierra china 5200",
+    "Tapa boca filtro",
+    "TAPA DE ARRANQUE HUSQVARNA 143 CHINA",
+    "TAPA DE ARRANQUE MS382",
+    "TAPA DE CARBURADOR SHINDAIWA B45",
+    "TAPA DEPOSITO GASOLINA GUADAÑA FS280"
+   ]
+  }
+ },
+ {
+  "source": "plan-cabeza",
+  "categoria_plan": "Herramientas",
+  "cluster_id": 646975,
+  "pid": 1003764,
+  "title": "mimbre plastico x 50 metros y 500gramos",
+  "categoria": "Herramientas",
+  "v1_kind": "hero",
+  "v1_version": "tipo-v1",
+  "gate": true,
+  "listing_title": "MIMBRE PLASTICO X 50 METROS Y 500GRAMOS",
+  "supplier_id": 170628,
+  "supplier": "Agrogar Distribuciones",
+  "supplier_active": 167,
+  "same_first_word": {
+   "word": "mimbre",
+   "n": 0,
+   "examples": []
+  }
+ },
+ {
+  "source": "plan-cabeza",
+  "categoria_plan": "Tecnologia",
+  "cluster_id": 613073,
+  "pid": 95092,
+  "title": "adhesivo refelectivo para carros",
+  "categoria": "Tecnologia",
+  "v1_kind": "hero",
+  "v1_version": "tipo-v1",
+  "gate": true,
+  "listing_title": "ADHESIVO REFELECTIVO PARA CARROS",
+  "supplier_id": 1452,
+  "supplier": "Commpralo",
+  "supplier_active": 89,
+  "same_first_word": {
+   "word": "adhesivo",
+   "n": 1,
+   "examples": [
+    "ADHESIVO REFELECTIVO PARA CARROS"
+   ]
+  }
+ },
+ {
+  "source": "plan-cabeza",
+  "categoria_plan": "Tecnologia",
+  "cluster_id": 635858,
+  "pid": 722210,
+  "title": "cases de diseños para iphone",
+  "categoria": "Tecnologia",
+  "v1_kind": "hero",
+  "v1_version": "tipo-v1",
+  "gate": true,
+  "listing_title": "CASES DE DISEÑOS PARA IPHONE",
+  "supplier_id": 117559,
+  "supplier": "SANGOD IMPORTACIONES",
+  "supplier_active": 3,
+  "same_first_word": {
+   "word": "cases",
+   "n": 0,
+   "examples": []
+  }
+ },
+ {
+  "source": "plan-cabeza",
+  "categoria_plan": "Tecnologia",
+  "cluster_id": 621415,
+  "pid": 333897,
+  "title": "estuche 360 para oppo reno 6 lite",
+  "categoria": "Tecnologia",
+  "v1_kind": "hero",
+  "v1_version": "tipo-v1",
+  "gate": true,
+  "listing_title": "Estuche 360 Para Oppo Reno 6 Lite",
+  "supplier_id": 4011,
+  "supplier": "Productos Maw",
+  "supplier_active": 140,
+  "same_first_word": {
+   "word": "estuche",
+   "n": 7,
+   "examples": [
+    "Estuche 360 Gkk para Iphone",
+    "Estuche 360 Para Oppo A54 4g",
+    "Estuche 360 Samsung Galaxy A50/A50s/A30s",
+    "Estuche Armor Iphone 13 pro max",
+    "Estuche de Lujo para Z Flip5",
+    "Estuche forro 360 para samsung s22",
+    "Estuche forro 360 para Samsung s22 plus"
+   ]
+  }
+ },
+ {
+  "source": "plan-cabeza",
+  "categoria_plan": "Tecnologia",
+  "cluster_id": 630334,
+  "pid": 565973,
+  "title": "soplete encendedor antorcha flameador fl",
+  "categoria": "Tecnologia",
+  "v1_kind": "hero",
+  "v1_version": "tipo-v1",
+  "gate": true,
+  "listing_title": "Soplete Encendedor Antorcha Flameador FL",
+  "supplier_id": 106656,
+  "supplier": "IMPONOVEDADES",
+  "supplier_active": 1222,
+  "same_first_word": {
+   "word": "soplete",
+   "n": 8,
+   "examples": [
+    "Soplete Encendedor Flameador Giratorio R",
+    "Soplete Encendedor Flameador Recargable",
+    "Soplete Encendedor Flameador Recargable",
+    "Soplete Encendedor Master Torch Automati",
+    "Soplete Encendedor Mini Gas Butano Recar",
+    "Soplete Flameador Encendedor 504C",
+    "Soplete Flameador Encendedor  Floppi Fl-",
+    "Soplete Flameador Encendedor Gf-901"
+   ]
+  }
+ },
+ {
+  "source": "plan-cabeza",
+  "categoria_plan": "Tecnologia",
+  "cluster_id": 646687,
+  "pid": 991531,
+  "title": "case con correa diseño flores-caritas",
+  "categoria": "Tecnologia",
+  "v1_kind": "hero",
+  "v1_version": "tipo-v1",
+  "gate": true,
+  "listing_title": "Case con correa Diseño FLORES-CARITAS",
+  "supplier_id": 264143,
+  "supplier": "Ecom+",
+  "supplier_active": 18,
+  "same_first_word": {
+   "word": "case",
+   "n": 11,
+   "examples": [
+    "Case anti golpe diseño DINO-MULTICOLOR",
+    "Case Antigolpes Ticket de avion iphone",
+    "Case con protección grado milita IPHONE",
+    "Case con protección grado milita SAMSUNG",
+    "Case con protección grado milita XIAOMI",
+    "Case diseño arcoiris para iphone",
+    "CASE DISEÑO ASTRONAUTA PARA IPHONE",
+    "CASE DISEÑO NASA PARA IPHONE"
+   ]
+  }
+ },
+ {
+  "source": "plan-cabeza",
+  "categoria_plan": "Tecnologia",
+  "cluster_id": 752303,
+  "pid": 2280682,
+  "title": "aire comprimido air duster 450ml",
+  "categoria": "Tecnologia",
+  "v1_kind": "hero",
+  "v1_version": "tipo-v1",
+  "gate": true,
+  "listing_title": "Aire Comprimido Air Duster 450ml",
+  "supplier_id": 679250,
+  "supplier": "CC.ACCESORIOS",
+  "supplier_active": 16,
+  "same_first_word": {
+   "word": "aire",
+   "n": 0,
+   "examples": []
+  }
+ },
+ {
+  "source": "plan-cabeza",
+  "categoria_plan": "Tecnologia",
+  "cluster_id": 637357,
+  "pid": 767460,
+  "title": "luxury iphone case estuche para iphone",
+  "categoria": "Tecnologia",
+  "v1_kind": "hero",
+  "v1_version": "tipo-v1",
+  "gate": true,
+  "listing_title": "LUXURY IPHONE CASE, ESTUCHE PARA IPHONE",
+  "supplier_id": 155139,
+  "supplier": "null",
+  "supplier_active": 2,
+  "same_first_word": {
+   "word": "luxury",
+   "n": 0,
+   "examples": []
+  }
+ },
+ {
+  "source": "plan-cabeza",
+  "categoria_plan": "Tecnologia",
+  "cluster_id": 610765,
+  "pid": 20957,
+  "title": "carcasa xiaomi redmi note 9s pro pro max",
+  "categoria": "Tecnologia",
+  "v1_kind": "hero",
+  "v1_version": "tipo-v1",
+  "gate": true,
+  "listing_title": "Carcasa Xiaomi Redmi Note 9s/Pro/Pro Max",
+  "supplier_id": 4011,
+  "supplier": "Productos Maw",
+  "supplier_active": 140,
+  "same_first_word": {
+   "word": "carcasa",
+   "n": 71,
+   "examples": [
+    "Carcasa 360 Huawei Mate 20 Lite",
+    "Carcasa 360 iPhone 12 Pro Max",
+    "Carcasa 360 iPhone 7 / iPhone 8",
+    "Carcasa 360 Para Huawei P20 Lite",
+    "Carcasa 360 Para iPhone 12",
+    "Carcasa 360 Para iPhone 12 Pro",
+    "Carcasa 360 Para Samsung A32",
+    "Carcasa 360 Para Samsung Galaxy A12"
+   ]
+  }
+ },
+ {
+  "source": "plan-cabeza",
+  "categoria_plan": "Tecnologia",
+  "cluster_id": 619394,
+  "pid": 283751,
+  "title": "huawei y9 prime funda estuche forro kr g",
+  "categoria": "Tecnologia",
+  "v1_kind": "hero",
+  "v1_version": "tipo-v1",
+  "gate": true,
+  "listing_title": "HUAWEI Y9 PRIME FUNDA ESTUCHE FORRO KR G",
+  "supplier_id": 38886,
+  "supplier": "HAROLD",
+  "supplier_active": 214,
+  "same_first_word": {
+   "word": "huawei",
+   "n": 0,
+   "examples": []
+  }
+ },
+ {
+  "source": "plan-cabeza",
+  "categoria_plan": "Tecnologia",
+  "cluster_id": 750580,
+  "pid": 2270058,
+  "title": "peluche zorrito naranja con vestido",
+  "categoria": "Tecnologia",
+  "v1_kind": "hero",
+  "v1_version": "tipo-v1",
+  "gate": true,
+  "listing_title": "Peluche Zorrito Naranja con Vestido",
+  "supplier_id": 834096,
+  "supplier": "hamilton",
+  "supplier_active": 60,
+  "same_first_word": {
+   "word": "peluche",
+   "n": 26,
+   "examples": [
+    "Peluche Animalito Bluey y Bingo",
+    "Peluche Arrullador Palmitas",
+    "Peluche Azul Stitch con muñeca 30cm",
+    "Peluche Azul Stitch con pato 30cm",
+    "Peluche Azul Stitch tacita 23cm",
+    "Peluche Capibara con Flotador y Gafas",
+    "Peluche Chimuelo con Corazón 35cm",
+    "Peluche Conejita Blanca con Moños Rosado"
+   ]
+  }
+ },
+ {
+  "source": "plan-cabeza",
+  "categoria_plan": "Tecnologia",
+  "cluster_id": 690426,
+  "pid": 1917733,
+  "title": "tarjeta adaptadora jeyi m 2 pcie x4",
+  "categoria": "Tecnologia",
+  "v1_kind": "hero",
+  "v1_version": "tipo-v1",
+  "gate": true,
+  "listing_title": "Tarjeta Adaptadora Jeyi M.2 PCIe X4",
+  "supplier_id": 634013,
+  "supplier": "ColTechnology Shop",
+  "supplier_active": 1,
+  "same_first_word": {
+   "word": "tarjeta",
+   "n": 0,
+   "examples": []
+  }
+ },
+ {
+  "source": "plan-cabeza",
+  "categoria_plan": "Tecnologia",
+  "cluster_id": 722759,
+  "pid": 2135481,
+  "title": "carcasa macbook pro 13 touchbar mate",
+  "categoria": "Tecnologia",
+  "v1_kind": "hero",
+  "v1_version": "tipo-v1",
+  "gate": true,
+  "listing_title": "Carcasa MacBook Pro 13 Touchbar Mate",
+  "supplier_id": 842193,
+  "supplier": "DIMEGATEC CIA",
+  "supplier_active": 85,
+  "same_first_word": {
+   "word": "carcasa",
+   "n": 7,
+   "examples": [
+    "Carcasa Genérica MacBook Air 13 2018+",
+    "Carcasa Genérica Mate MacBook Pro 13",
+    "Carcasa MacBook Air 13 A1466 A1237 A1304",
+    "Carcasa MacBook Air 13 M2-M5 Mate",
+    "Carcasa MacBook Pro 13 A1278 Mate",
+    "Carcasa MacBook Pro 14 M1-M5 Mate",
+    "Carcasa Mate MacBook Air 13 M2-M5"
+   ]
+  }
+ },
+ {
+  "source": "plan-cabeza",
+  "categoria_plan": "Hogar",
+  "cluster_id": 696331,
+  "pid": 1953676,
+  "title": "llavero tractor case ih autonomous conce",
+  "categoria": "Hogar",
+  "v1_kind": "hero",
+  "v1_version": "tipo-v1",
+  "gate": true,
+  "listing_title": "Llavero Tractor Case Ih Autonomous Conce",
+  "supplier_id": 257112,
+  "supplier": "Innova Store",
+  "supplier_active": 937,
+  "same_first_word": {
+   "word": "llavero",
+   "n": 16,
+   "examples": [
+    "Llavero Cargador Frontal Komatsu Wa 470",
+    "Llavero Coleccionable Diecast Masters Ca",
+    "Llavero De Excavadora Cat Caterpillar 32",
+    "Llavero De Micro Excavadora Cat ® Caterp",
+    "Llavero Diecast Masters Cat 950m Cargado",
+    "Llavero Excavadora Cat 320 Envio Gratis",
+    "Llavero Excavadora Caterpillar - Cat 320",
+    "Llavero Metálico De Tractor Kubota Con G"
+   ]
+  }
+ },
+ {
+  "source": "plan-cabeza",
+  "categoria_plan": "Hogar",
+  "cluster_id": 635957,
+  "pid": 723600,
+  "title": "desmanchador de pisos y juntas ion",
+  "categoria": "Hogar",
+  "v1_kind": "hero",
+  "v1_version": "tipo-v1",
+  "gate": true,
+  "listing_title": "desmanchador de pisos y juntas ION",
+  "supplier_id": 184561,
+  "supplier": "duvan",
+  "supplier_active": 4,
+  "same_first_word": {
+   "word": "desmanchador",
+   "n": 1,
+   "examples": [
+    "desmanchador de pisos y juntas ION"
+   ]
+  }
+ },
+ {
+  "source": "plan-cabeza",
+  "categoria_plan": "Hogar",
+  "cluster_id": 726806,
+  "pid": 2155137,
+  "title": "abre botellas",
+  "categoria": "Hogar",
+  "v1_kind": "hero",
+  "v1_version": "tipo-v1",
+  "gate": true,
+  "listing_title": "Abre Botellas",
+  "supplier_id": 250051,
+  "supplier": "Todo Novedad Centro",
+  "supplier_active": 368,
+  "same_first_word": {
+   "word": "abre",
+   "n": 0,
+   "examples": []
+  }
+ },
+ {
+  "source": "plan-cabeza",
+  "categoria_plan": "Hogar",
+  "cluster_id": 645199,
+  "pid": 929192,
+  "title": "cordones elásticos broche sin amarrar",
+  "categoria": "Hogar",
+  "v1_kind": "hero",
+  "v1_version": "tipo-v1",
+  "gate": true,
+  "listing_title": "Cordones Elásticos Broche Sin Amarrar",
+  "supplier_id": 7165,
+  "supplier": "MVMarcas.com",
+  "supplier_active": 332,
+  "same_first_word": {
+   "word": "cordones",
+   "n": 0,
+   "examples": []
+  }
+ },
+ {
+  "source": "plan-cabeza",
+  "categoria_plan": "Hogar",
+  "cluster_id": 697420,
+  "pid": 1964197,
+  "title": "brilla pisos lt",
+  "categoria": "Hogar",
+  "v1_kind": "hero",
+  "v1_version": "tipo-v1",
+  "gate": true,
+  "listing_title": "Brilla pisos LT",
+  "supplier_id": 599882,
+  "supplier": "PINTÓN",
+  "supplier_active": 31,
+  "same_first_word": {
+   "word": "brilla",
+   "n": 2,
+   "examples": [
+    "Brilla Muebles + BROCHA  pinton",
+    "Brilla pisos Aplicador Pinton"
+   ]
+  }
+ },
+ {
+  "source": "plan-cabeza",
+  "categoria_plan": "Hogar",
+  "cluster_id": 733533,
+  "pid": 2190248,
+  "title": "individuales diseño nature",
+  "categoria": "Hogar",
+  "v1_kind": "hero",
+  "v1_version": "tipo-v1",
+  "gate": true,
+  "listing_title": "Individuales Diseño Nature",
+  "supplier_id": 550884,
+  "supplier": "La Tiendita Online",
+  "supplier_active": 70,
+  "same_first_word": {
+   "word": "individuales",
+   "n": 24,
+   "examples": [
+    "Individuales Circular Calado de Sol",
+    "Individuales Circular con Flecos",
+    "Individuales Diseño Abstracto",
+    "Individuales Diseño calado concéntrico",
+    "Individuales Diseño Calado tipo Destello",
+    "Individuales Diseño de Encaje Troquelado",
+    "Individuales Diseño de Lujo Calado",
+    "Individuales Diseño de Sol"
+   ]
+  }
+ },
+ {
+  "source": "plan-cabeza",
+  "categoria_plan": "Hogar",
+  "cluster_id": 622961,
+  "pid": 369240,
+  "title": "fruta manzana decorativa de cerámica pe",
+  "categoria": "Hogar",
+  "v1_kind": "hero",
+  "v1_version": "tipo-v1",
+  "gate": true,
+  "listing_title": "Fruta Manzana decorativa de cerámica Pe",
+  "supplier_id": 53474,
+  "supplier": "Fantasías New York",
+  "supplier_active": 2645,
+  "same_first_word": {
+   "word": "fruta",
+   "n": 2,
+   "examples": [
+    "Fruta Manzana Decorativa de Cerámica",
+    "Frutas - Masillas de colores"
+   ]
+  }
+ },
+ {
+  "source": "plan-cabeza",
+  "categoria_plan": "Hogar",
+  "cluster_id": 695399,
+  "pid": 1947466,
+  "title": "cuadro navideño 01",
+  "categoria": "Hogar",
+  "v1_kind": "hero",
+  "v1_version": "tipo-v1",
+  "gate": true,
+  "listing_title": "CUADRO NAVIDEÑO 01",
+  "supplier_id": 34099,
+  "supplier": "Marka Store 84",
+  "supplier_active": 20,
+  "same_first_word": {
+   "word": "cuadro",
+   "n": 8,
+   "examples": [
+    "CUADRO DOLAR 120X50",
+    "CUADRO MOTIVACIONAL",
+    "Cuadros Religiosos 01",
+    "Cuadros Religiosos 02",
+    "Cuadros Religiosos 03",
+    "Cuadros Religiosos 04",
+    "Cuadros Religiosos 05",
+    "Cuadros Religiosos En MDF"
+   ]
+  }
+ },
+ {
+  "source": "plan-cabeza",
+  "categoria_plan": "Hogar",
+  "cluster_id": 738322,
+  "pid": 2213907,
+  "title": "individuales rectangulares arte moderno",
+  "categoria": "Hogar",
+  "v1_kind": "hero",
+  "v1_version": "tipo-v1",
+  "gate": true,
+  "listing_title": "Individuales Rectangulares Arte Moderno",
+  "supplier_id": 550884,
+  "supplier": "La Tiendita Online",
+  "supplier_active": 70,
+  "same_first_word": {
+   "word": "individuales",
+   "n": 24,
+   "examples": [
+    "Individuales Circular Calado de Sol",
+    "Individuales Circular con Flecos",
+    "Individuales Diseño Abstracto",
+    "Individuales Diseño calado concéntrico",
+    "Individuales Diseño Calado tipo Destello",
+    "Individuales Diseño de Encaje Troquelado",
+    "Individuales Diseño de Lujo Calado",
+    "Individuales Diseño de Sol"
+   ]
+  }
+ },
+ {
+  "source": "plan-cabeza",
+  "categoria_plan": "Hogar",
+  "cluster_id": 738075,
+  "pid": 2212361,
+  "title": "papel estilo vitra arboles",
+  "categoria": "Hogar",
+  "v1_kind": "hero",
+  "v1_version": "tipo-v1",
+  "gate": true,
+  "listing_title": "Papel Estilo Vitra Arboles WF-16429",
+  "supplier_id": 21996,
+  "supplier": "Worldsport.co",
+  "supplier_active": 668,
+  "same_first_word": {
+   "word": "papel",
+   "n": 247,
+   "examples": [
+    "PAPEL 18142 Madera liston v 10mx45cm",
+    "PAPEL ADHESIVO 10mx45cm  VA 15200",
+    "Papel adhesivo brillante azul con dorado",
+    "Papel adhesivo brillante dorado",
+    "Papel adhesivo brillante VA-18699",
+    "Papel adhesivo brillante VA-18700",
+    "Papel Adhesivo Brillante VAG-19016",
+    "Papel Adhesivo Brillante VAG-19018"
+   ]
+  }
+ },
+ {
+  "source": "plan-cabeza",
+  "categoria_plan": "Hogar",
+  "cluster_id": 691417,
+  "pid": 1924472,
+  "title": "llavero tractor massey ferguson 7499",
+  "categoria": "Hogar",
+  "v1_kind": "hero",
+  "v1_version": "tipo-v1",
+  "gate": true,
+  "listing_title": "Llavero Tractor Massey Ferguson 7499",
+  "supplier_id": 257112,
+  "supplier": "Innova Store",
+  "supplier_active": 937,
+  "same_first_word": {
+   "word": "llavero",
+   "n": 16,
+   "examples": [
+    "Llavero Cargador Frontal Komatsu Wa 470",
+    "Llavero Coleccionable Diecast Masters Ca",
+    "Llavero De Excavadora Cat Caterpillar 32",
+    "Llavero De Micro Excavadora Cat ® Caterp",
+    "Llavero Diecast Masters Cat 950m Cargado",
+    "Llavero Excavadora Cat 320 Envio Gratis",
+    "Llavero Excavadora Caterpillar - Cat 320",
+    "Llavero Metálico De Tractor Kubota Con G"
+   ]
+  }
+ },
+ {
+  "source": "plan-cabeza",
+  "categoria_plan": "Hogar",
+  "cluster_id": 738706,
+  "pid": 2215091,
+  "title": "all cleaning rosa xlitro",
+  "categoria": "Hogar",
+  "v1_kind": "hero",
+  "v1_version": "tipo-v1",
+  "gate": true,
+  "listing_title": "all cleaning rosa xlitro",
+  "supplier_id": 670985,
+  "supplier": "Importaciones Diaz",
+  "supplier_active": 3,
+  "same_first_word": {
+   "word": "all",
+   "n": 0,
+   "examples": []
+  }
+ },
+ {
+  "source": "azar-Tecnologia",
+  "categoria_plan": "Tecnologia",
+  "cluster_id": 719842,
+  "pid": 2120416,
+  "title": "modem wifi portátil 4g lte 5g",
+  "categoria": "Tecnologia",
+  "v1_kind": "hero",
+  "v1_version": "tipo-v1",
+  "gate": true,
+  "listing_title": "🚀 MODEM WIFI PORTÁTIL 4G LTE/ 5G",
+  "supplier_id": 848894,
+  "supplier": "galviustech",
+  "supplier_active": 7,
+  "same_first_word": {
+   "word": "modem",
+   "n": 2,
+   "examples": [
+    "MODEM 4G 5G N/B",
+    "Modem inalámbrico, portatil"
+   ]
+  }
+ },
+ {
+  "source": "azar-Tecnologia",
+  "categoria_plan": "Tecnologia",
+  "cluster_id": 658079,
+  "pid": 1453199,
+  "title": "mono de peluche fc-chn",
+  "categoria": "Tecnologia",
+  "v1_kind": "hero",
+  "v1_version": "tipo-v1",
+  "gate": true,
+  "listing_title": "MONO DE PELUCHE FC-CHN",
+  "supplier_id": 6338,
+  "supplier": "tecnologia mundial el paisa",
+  "supplier_active": 960,
+  "same_first_word": {
+   "word": "mono",
+   "n": 0,
+   "examples": []
+  }
+ },
+ {
+  "source": "azar-Tecnologia",
+  "categoria_plan": "Tecnologia",
+  "cluster_id": 688669,
+  "pid": 1905973,
+  "title": "kit escarchador de micheladas",
+  "categoria": "Tecnologia",
+  "v1_kind": "hero",
+  "v1_version": "tipo-v1",
+  "gate": true,
+  "listing_title": "KIT ESCARCHADOR  DE MICHELADAS",
+  "supplier_id": 17053,
+  "supplier": "BGZ ONLINE",
+  "supplier_active": 1235,
+  "same_first_word": {
+   "word": "kit",
+   "n": 17,
+   "examples": [
+    "Kit Aseo Bebe Pequeño",
+    "KIT BLANQUIAMENTO DENTAL",
+    "KIT DE BELLEZA 4 EN 1",
+    "KIT DE BROCAS ESCALONADAS",
+    "KIT DE CEPILLOS DE LIMPIEZA",
+    "KIT DE CORTAUÑAS",
+    "KIT DE LIMPIEZA PARA TENIS",
+    "KIT DE REPOSTERÍA PARA NIÑOS"
+   ]
+  }
+ },
+ {
+  "source": "azar-Tecnologia",
+  "categoria_plan": "Tecnologia",
+  "cluster_id": 702497,
+  "pid": 1994239,
+  "title": "bateria sellada de 7 amp 12v para alarma",
+  "categoria": "Tecnologia",
+  "v1_kind": "hero",
+  "v1_version": "tipo-v1",
+  "gate": true,
+  "listing_title": "BATERIA SELLADA DE 7 AMP 12V PARA ALARMA",
+  "supplier_id": 442277,
+  "supplier": "EXONICA SAS",
+  "supplier_active": 183,
+  "same_first_word": {
+   "word": "bateria",
+   "n": 1,
+   "examples": [
+    "BATERIA CARGA SECA 12V 4AMP AMPERIOS NEG"
+   ]
+  }
+ },
+ {
+  "source": "azar-Tecnologia",
+  "categoria_plan": "Tecnologia",
+  "cluster_id": 732589,
+  "pid": 2185575,
+  "title": "combo cine en casa proyector x2 vasos",
+  "categoria": "Tecnologia",
+  "v1_kind": "hero",
+  "v1_version": "tipo-v1",
+  "gate": true,
+  "listing_title": "COMBO CINE EN CASA PROYECTOR X2 VASOS",
+  "supplier_id": 6338,
+  "supplier": "tecnologia mundial el paisa",
+  "supplier_active": 960,
+  "same_first_word": {
+   "word": "combo",
+   "n": 27,
+   "examples": [
+    "COMBO AGUACATE 3 EN 1 RE-2513",
+    "COMBO AGUACATE PLANCHA+SECADOR RE-2516",
+    "COMBO AGUACAT SECADOR + RIZADORA RE-2507",
+    "COMBO BABY LISS + SECADOR ONE STEP",
+    "COMBO BEBE STITCH MAS RASCADOR OBSEQUIO",
+    "COMBO COCINA ORGANIZA Y TRANFORMA",
+    "COMBO DE AGUACATE PLACHA+CEPILLO RE-2501",
+    "COMBO FIT DEPORTIVO"
+   ]
+  }
+ },
+ {
+  "source": "azar-Tecnologia",
+  "categoria_plan": "Tecnologia",
+  "cluster_id": 619434,
+  "pid": 284492,
+  "title": "xioami mi 11 lite funda estuche forro kg",
+  "categoria": "Tecnologia",
+  "v1_kind": "hero",
+  "v1_version": "tipo-v1",
+  "gate": true,
+  "listing_title": "XIOAMI MI 11 LITE FUNDA ESTUCHE FORRO KG",
+  "supplier_id": 38886,
+  "supplier": "HAROLD",
+  "supplier_active": 214,
+  "same_first_word": {
+   "word": "xioami",
+   "n": 12,
+   "examples": [
+    "XIOAMI MI 12 T FUNDA ESTUCHE FORRO KR G",
+    "XIOAMI NOTE 10 10S FUNDA ESTUCHE FORRO",
+    "XIOAMI NOTE 10 4G FUNDA ESTUCHE FORRO KG",
+    "XIOAMI NOTE 11 4G FUNDA ESTUCHE FORRO KG",
+    "XIOAMI NOTE 12 4G FUNDA ESTUCHE FORRO KG",
+    "XIOAMI NOTE 12 C FUNDA ESTUCHE FORRO KG",
+    "XIOAMI NOTE 12 PRO FUNDA ESTUCHE FORRO K",
+    "XIOAMI NOTE 8 FUNDA ESTUCHE FORRO KAROL"
+   ]
+  }
+ },
+ {
+  "source": "azar-Tecnologia",
+  "categoria_plan": "Tecnologia",
+  "cluster_id": 725865,
+  "pid": 2150611,
+  "title": "tractor parlante new holland t8",
+  "categoria": "Tecnologia",
+  "v1_kind": "hero",
+  "v1_version": "tipo-v1",
+  "gate": true,
+  "listing_title": "Tractor Parlante New Holland T8 WS-560",
+  "supplier_id": 8705,
+  "supplier": "Soluciones Shop",
+  "supplier_active": 1519,
+  "same_first_word": {
+   "word": "tractor",
+   "n": 0,
+   "examples": []
+  }
+ },
+ {
+  "source": "azar-Tecnologia",
+  "categoria_plan": "Tecnologia",
+  "cluster_id": 617325,
+  "pid": 217083,
+  "title": "motorola g60s funda chismoso minnie",
+  "categoria": "Tecnologia",
+  "v1_kind": "hero",
+  "v1_version": "tipo-v1",
+  "gate": true,
+  "listing_title": "MOTOROLA G60S  FUNDA CHISMOSO MINNIE",
+  "supplier_id": 38886,
+  "supplier": "HAROLD",
+  "supplier_active": 214,
+  "same_first_word": {
+   "word": "motorola",
+   "n": 1,
+   "examples": [
+    "MOTOROLA G60S FUNDA CHISMOSO HELLO KYTY"
+   ]
+  }
+ },
+ {
+  "source": "azar-Tecnologia",
+  "categoria_plan": "Tecnologia",
+  "cluster_id": 729086,
+  "pid": 2167613,
+  "title": "xiaomi redmi note 15",
+  "categoria": "Tecnologia",
+  "v1_kind": "hero",
+  "v1_version": "tipo-v1",
+  "gate": true,
+  "listing_title": "Xiaomi Redmi Note 15",
+  "supplier_id": 859919,
+  "supplier": "Blackzone",
+  "supplier_active": 2,
+  "same_first_word": {
+   "word": "xiaomi",
+   "n": 0,
+   "examples": []
+  }
+ },
+ {
+  "source": "azar-Tecnologia",
+  "categoria_plan": "Tecnologia",
+  "cluster_id": 664738,
+  "pid": 1644205,
+  "title": "cabezote carga rapida vex original 20w",
+  "categoria": "Tecnologia",
+  "v1_kind": "hero",
+  "v1_version": "tipo-v1",
+  "gate": true,
+  "listing_title": "Cabezote Carga Rapida Vex Original 20W",
+  "supplier_id": 106656,
+  "supplier": "IMPONOVEDADES",
+  "supplier_active": 1222,
+  "same_first_word": {
+   "word": "cabezote",
+   "n": 2,
+   "examples": [
+    "Cabezote cargador  45W tipo Samsung",
+    "Cabezote Cargador De Pared 2 Puertos Usb"
+   ]
+  }
+ },
+ {
+  "source": "azar-Hogar",
+  "categoria_plan": "Hogar",
+  "cluster_id": 716130,
+  "pid": 2099690,
+  "title": "vinilo estilo vitral cuadro pixel",
+  "categoria": "Hogar",
+  "v1_kind": "catalog",
+  "v1_version": "tipo-v1",
+  "gate": true,
+  "listing_title": "Vinilo Estilo Vitral Cuadro Pixel S010",
+  "supplier_id": 21996,
+  "supplier": "Worldsport.co",
+  "supplier_active": 668,
+  "same_first_word": {
+   "word": "vinilo",
+   "n": 24,
+   "examples": [
+    "Vinilo Decorativo Estilo Vitral 60601",
+    "Vinilo Estilo Vitral Bambu Blanco E001",
+    "Vinilo Estilo Vitral Bambu TR T-066",
+    "Vinilo Estilo Vitral Cartucho T045",
+    "Vinilo Estilo Vitral Cuadro Geo S042",
+    "Vinilo Estilo Vitral Floral P011",
+    "Vinilo Estilo Vitral Flor De Leon P-001",
+    "Vinilo Estilo Vitral Flor Mariposa Y040"
+   ]
+  }
+ },
+ {
+  "source": "azar-Hogar",
+  "categoria_plan": "Hogar",
+  "cluster_id": 620441,
+  "pid": 310524,
+  "title": "funda para control lg lite 2021",
+  "categoria": "Hogar",
+  "v1_kind": "hero",
+  "v1_version": "tipo-v1",
+  "gate": true,
+  "listing_title": "Funda Para Control LG Lite 2021 ⚡",
+  "supplier_id": 45331,
+  "supplier": "DEROCHA STORE SAS",
+  "supplier_active": 1289,
+  "same_first_word": {
+   "word": "funda",
+   "n": 2,
+   "examples": [
+    "funda de silicona para pene",
+    "Funda Peneana Realista Engrosador"
+   ]
+  }
+ },
+ {
+  "source": "azar-Hogar",
+  "categoria_plan": "Hogar",
+  "cluster_id": 661056,
+  "pid": 1574341,
+  "title": "ropa de cama sleep confort set fundas",
+  "categoria": "Hogar",
+  "v1_kind": "hero",
+  "v1_version": "tipo-v1",
+  "gate": true,
+  "listing_title": "ROPA DE CAMA SLEEP Confort SET FUNDAS",
+  "supplier_id": 106656,
+  "supplier": "IMPONOVEDADES",
+  "supplier_active": 1222,
+  "same_first_word": {
+   "word": "ropa",
+   "n": 1,
+   "examples": [
+    "ROPA DE CAMA SLEEP CONFORT SET"
+   ]
+  }
+ },
+ {
+  "source": "azar-Hogar",
+  "categoria_plan": "Hogar",
+  "cluster_id": 685963,
+  "pid": 1888217,
+  "title": "móvil artesanal campana estrella decorat",
+  "categoria": "Hogar",
+  "v1_kind": "hero",
+  "v1_version": "tipo-v1",
+  "gate": true,
+  "listing_title": "Móvil Artesanal Campana Estrella Decorat",
+  "supplier_id": 12108,
+  "supplier": "Alanashop",
+  "supplier_active": 7222,
+  "same_first_word": {
+   "word": "móvil",
+   "n": 11,
+   "examples": [
+    "Móvil Artesanal Campana Arbol Decorativo",
+    "Móvil Artesanal Campana Arbol Decorativo",
+    "Móvil Artesanal Campana Dragon Chino Dec",
+    "Móvil Artesanal Campana Dragon Chino Dec",
+    "Móvil Artesanal Campana Dragon Chino Dec",
+    "Móvil Artesanal Campana Dragon Chino Dec",
+    "Móvil Artesanal Campana Mano Jamsa Decor",
+    "Móvil Artesanal Con Estrella Turca Decor"
+   ]
+  }
+ },
+ {
+  "source": "azar-Hogar",
+  "categoria_plan": "Hogar",
+  "cluster_id": 665749,
+  "pid": 1654933,
+  "title": "decorativo v diseño gallito",
+  "categoria": "Hogar",
+  "v1_kind": "hero",
+  "v1_version": "tipo-v1",
+  "gate": true,
+  "listing_title": "Decorativo V Diseño Gallito",
+  "supplier_id": 415969,
+  "supplier": "DANIEL",
+  "supplier_active": 35,
+  "same_first_word": {
+   "word": "decorativo",
+   "n": 34,
+   "examples": [
+    "Decorativo H Diseño Búhos",
+    "Decorativo H Diseño Elefantes",
+    "Decorativo H Diseño Ovejas",
+    "Decorativo H Diseño Perros",
+    "Decorativo H Diseño Playa",
+    "Decorativo H Diseño Pony",
+    "Decorativo H Diseño Pulpos",
+    "Decorativo H Diseño Rex"
+   ]
+  }
+ },
+ {
+  "source": "azar-Hogar",
+  "categoria_plan": "Hogar",
+  "cluster_id": 689379,
+  "pid": 1910815,
+  "title": "agenda anime tematica diario portable mu",
+  "categoria": "Hogar",
+  "v1_kind": "catalog",
+  "v1_version": "tipo-v1",
+  "gate": true,
+  "listing_title": "Agenda Anime Tematica Diario Portable Mu",
+  "supplier_id": 12108,
+  "supplier": "Alanashop",
+  "supplier_active": 7222,
+  "same_first_word": {
+   "word": "agenda",
+   "n": 86,
+   "examples": [
+    "Agenda Anime Astronauta Diario Multicolo",
+    "Agenda Anime Astronauta Diario Multicolo",
+    "Agenda Anime Astronauta Diario Multicolo",
+    "Agenda Anime Astronauta Diario Multicolo",
+    "Agenda Anime Cinnamoroll Diario Multicol",
+    "Agenda Anime Cinnamoroll Diario Multicol",
+    "Agenda Anime Comida Rapida Diario Portab",
+    "Agenda Anime Comida Rapida Diario Portab"
+   ]
+  }
+ },
+ {
+  "source": "azar-Hogar",
+  "categoria_plan": "Hogar",
+  "cluster_id": 665739,
+  "pid": 1654756,
+  "title": "decorativo v diseño pollito",
+  "categoria": "Hogar",
+  "v1_kind": "hero",
+  "v1_version": "tipo-v1",
+  "gate": true,
+  "listing_title": "Decorativo V Diseño Pollito",
+  "supplier_id": 415969,
+  "supplier": "DANIEL",
+  "supplier_active": 35,
+  "same_first_word": {
+   "word": "decorativo",
+   "n": 34,
+   "examples": [
+    "Decorativo H Diseño Búhos",
+    "Decorativo H Diseño Elefantes",
+    "Decorativo H Diseño Ovejas",
+    "Decorativo H Diseño Perros",
+    "Decorativo H Diseño Playa",
+    "Decorativo H Diseño Pony",
+    "Decorativo H Diseño Pulpos",
+    "Decorativo H Diseño Rex"
+   ]
+  }
+ },
+ {
+  "source": "azar-Hogar",
+  "categoria_plan": "Hogar",
+  "cluster_id": 657892,
+  "pid": 1444119,
+  "title": "velo tricord",
+  "categoria": "Hogar",
+  "v1_kind": "catalog",
+  "v1_version": "tipo-v1",
+  "gate": true,
+  "listing_title": "VELO TRICORD",
+  "supplier_id": 374573,
+  "supplier": "SABANAS SÁBANAS Y LENCERIA HOGAR",
+  "supplier_active": 38,
+  "same_first_word": {
+   "word": "velo",
+   "n": 1,
+   "examples": [
+    "VELO SUIZO"
+   ]
+  }
+ },
+ {
+  "source": "azar-Hogar",
+  "categoria_plan": "Hogar",
+  "cluster_id": 707423,
+  "pid": 2030500,
+  "title": "individual decorativo geométrico x4und",
+  "categoria": "Hogar",
+  "v1_kind": "catalog",
+  "v1_version": "tipo-v1",
+  "gate": true,
+  "listing_title": "Individual Decorativo Geométrico X4UND",
+  "supplier_id": 197159,
+  "supplier": "INDOOR DECORACION",
+  "supplier_active": 103,
+  "same_first_word": {
+   "word": "individual",
+   "n": 4,
+   "examples": [
+    "Individual Decorativo con Borde x4 Und",
+    "Individuales Decorativos Diseño de Hoja",
+    "Individuales para Mesa X4UND",
+    "Individuales Redondos Tejidos para Mesa"
+   ]
+  }
+ },
+ {
+  "source": "azar-Hogar",
+  "categoria_plan": "Hogar",
+  "cluster_id": 665793,
+  "pid": 1655238,
+  "title": "decorativo h diseño playa",
+  "categoria": "Hogar",
+  "v1_kind": "hero",
+  "v1_version": "tipo-v1",
+  "gate": true,
+  "listing_title": "Decorativo H Diseño Playa",
+  "supplier_id": 415969,
+  "supplier": "DANIEL",
+  "supplier_active": 35,
+  "same_first_word": {
+   "word": "decorativo",
+   "n": 34,
+   "examples": [
+    "Decorativo H Diseño Búhos",
+    "Decorativo H Diseño Elefantes",
+    "Decorativo H Diseño Ovejas",
+    "Decorativo H Diseño Perros",
+    "Decorativo H Diseño Pony",
+    "Decorativo H Diseño Pulpos",
+    "Decorativo H Diseño Rex",
+    "Decorativo H Diseño Tiburón"
+   ]
+  }
+ },
+ {
+  "source": "azar-Herramientas",
+  "categoria_plan": "Herramientas",
+  "cluster_id": 735468,
+  "pid": 2202126,
+  "title": "gato botella 4 ton industrial total",
+  "categoria": "Herramientas",
+  "v1_kind": "catalog",
+  "v1_version": "tipo-v1",
+  "gate": true,
+  "listing_title": "GATO BOTELLA 4 TON INDUSTRIAL TOTAL",
+  "supplier_id": 9908,
+  "supplier": "Ferreteria Ferreto",
+  "supplier_active": 205,
+  "same_first_word": {
+   "word": "gato",
+   "n": 2,
+   "examples": [
+    "GATO BOTELLA 10 TON INDUSTRIAL TOTAL",
+    "GATO BOTELLA 2 TON INDUSTRIAL TOTAL"
+   ]
+  }
+ },
+ {
+  "source": "azar-Herramientas",
+  "categoria_plan": "Herramientas",
+  "cluster_id": 675684,
+  "pid": 1805563,
+  "title": "bota pantanera eco en pvc bellota",
+  "categoria": "Herramientas",
+  "v1_kind": "hero",
+  "v1_version": "tipo-v1",
+  "gate": true,
+  "listing_title": "BOTA PANTANERA ECO EN PVC - BELLOTA",
+  "supplier_id": 170628,
+  "supplier": "Agrogar Distribuciones",
+  "supplier_active": 167,
+  "same_first_word": {
+   "word": "bota",
+   "n": 3,
+   "examples": [
+    "BOTA GASOL AMARILLA CON PUNTERA",
+    "BOTA PANTANERA PLASTICA AGRICOLA - BATA",
+    "BOTA PANTANERA PLASTICA AGRO - BATA"
+   ]
+  }
+ },
+ {
+  "source": "azar-Herramientas",
+  "categoria_plan": "Herramientas",
+  "cluster_id": 744633,
+  "pid": 2242524,
+  "title": "bateria para fumigadora alterman 20 lt",
+  "categoria": "Herramientas",
+  "v1_kind": "hero",
+  "v1_version": "tipo-v1",
+  "gate": true,
+  "listing_title": "Bateria para fumigadora Alterman 20 LT",
+  "supplier_id": 589952,
+  "supplier": "Agrostock Group",
+  "supplier_active": 242,
+  "same_first_word": {
+   "word": "bateria",
+   "n": 0,
+   "examples": []
+  }
+ },
+ {
+  "source": "azar-Herramientas",
+  "categoria_plan": "Herramientas",
+  "cluster_id": 659398,
+  "pid": 1501010,
+  "title": "lijadora de palma 4 3/8 x 4 indus total",
+  "categoria": "Herramientas",
+  "v1_kind": "hero",
+  "v1_version": "tipo-v1",
+  "gate": true,
+  "listing_title": "LIJADORA DE PALMA 4 3/8\"X 4\" INDUS TOTAL",
+  "supplier_id": 9908,
+  "supplier": "Ferreteria Ferreto",
+  "supplier_active": 205,
+  "same_first_word": {
+   "word": "lijadora",
+   "n": 3,
+   "examples": [
+    "LIJADORA DE PALMA 4 3/8\"X 4\" 240W DYLLU",
+    "LIJADORA ORBITAL 5 320W INDUSTRIAL TOTAL",
+    "LIJADORA PALMA 3- 1/2 X 7 320W IND TOTAL"
+   ]
+  }
+ },
+ {
+  "source": "azar-Herramientas",
+  "categoria_plan": "Herramientas",
+  "cluster_id": 718196,
+  "pid": 2110572,
+  "title": "probador de sensores de inductancia xa5",
+  "categoria": "Herramientas",
+  "v1_kind": "hero",
+  "v1_version": "tipo-v1",
+  "gate": true,
+  "listing_title": "PROBADOR DE SENSORES DE INDUCTANCIA XA5",
+  "supplier_id": 227133,
+  "supplier": "Bodega",
+  "supplier_active": 14,
+  "same_first_word": {
+   "word": "probador",
+   "n": 1,
+   "examples": [
+    "PROBADOR DE BUJIAS"
+   ]
+  }
+ },
+ {
+  "source": "azar-Herramientas",
+  "categoria_plan": "Herramientas",
+  "cluster_id": 743873,
+  "pid": 2239671,
+  "title": "navaja tactica manual",
+  "categoria": "Herramientas",
+  "v1_kind": "catalog",
+  "v1_version": "tipo-v1",
+  "gate": true,
+  "listing_title": "Navaja Tactica Manual AZ9936",
+  "supplier_id": 106656,
+  "supplier": "IMPONOVEDADES",
+  "supplier_active": 1222,
+  "same_first_word": {
+   "word": "navaja",
+   "n": 11,
+   "examples": [
+    "Navaja Automatica Stainless 8340",
+    "Navaja Automatica Stainless-8340",
+    "Navaja Automatica Tactica F-822 5 Huecos",
+    "Navaja Multifuncional 2 en 1 Llave #14 A",
+    "Navaja Multiusos Alicate  Atomic MT981",
+    "Navaja Multiusos  Multifuncional 15477",
+    "Navaja Tactica Automatica Cacha Madera",
+    "Navaja Tactica Manual Llavero AZ9941"
+   ]
+  }
+ },
+ {
+  "source": "azar-Herramientas",
+  "categoria_plan": "Herramientas",
+  "cluster_id": 642557,
+  "pid": 892993,
+  "title": "cautin tipo lapiz de 40w kit estudiante",
+  "categoria": "Herramientas",
+  "v1_kind": "hero",
+  "v1_version": "tipo-v1",
+  "gate": true,
+  "listing_title": "Cautin Tipo Lapiz de 40W Kit Estudiante",
+  "supplier_id": 170628,
+  "supplier": "Agrogar Distribuciones",
+  "supplier_active": 167,
+  "same_first_word": {
+   "word": "cautin",
+   "n": 1,
+   "examples": [
+    "Cautin Tipo Lapiz de 60W Naranja"
+   ]
+  }
+ },
+ {
+  "source": "azar-Herramientas",
+  "categoria_plan": "Herramientas",
+  "cluster_id": 638274,
+  "pid": 794471,
+  "title": "pinzas de precisión negras de 20cm",
+  "categoria": "Herramientas",
+  "v1_kind": "hero",
+  "v1_version": "tipo-v1",
+  "gate": true,
+  "listing_title": "Pinzas de precisión negras de 20cm",
+  "supplier_id": 190279,
+  "supplier": "luis adrian",
+  "supplier_active": 4,
+  "same_first_word": {
+   "word": "pinzas",
+   "n": 2,
+   "examples": [
+    "Pinzas de precisión profesionales",
+    "Pinzas negras 30 cm"
+   ]
+  }
+ },
+ {
+  "source": "azar-Herramientas",
+  "categoria_plan": "Herramientas",
+  "cluster_id": 733108,
+  "pid": 2188414,
+  "title": "beltur multivitaminico complejo b",
+  "categoria": "Herramientas",
+  "v1_kind": "hero",
+  "v1_version": "tipo-v1",
+  "gate": true,
+  "listing_title": "BELTUR MULTIVITAMINICO COMPLEJO B",
+  "supplier_id": 276952,
+  "supplier": "Zupertools",
+  "supplier_active": 371,
+  "same_first_word": {
+   "word": "beltur",
+   "n": 0,
+   "examples": []
+  }
+ },
+ {
+  "source": "azar-Herramientas",
+  "categoria_plan": "Herramientas",
+  "cluster_id": 726107,
+  "pid": 2151625,
+  "title": "matarriera mata hormigas",
+  "categoria": "Herramientas",
+  "v1_kind": "hero",
+  "v1_version": "tipo-v1",
+  "gate": true,
+  "listing_title": "MATARRIERA MATA HORMIGAS",
+  "supplier_id": 276952,
+  "supplier": "Zupertools",
+  "supplier_active": 371,
+  "same_first_word": {
+   "word": "matarriera",
+   "n": 0,
+   "examples": []
+  }
+ },
+ {
+  "source": "azar-Belleza",
+  "categoria_plan": "Belleza",
+  "cluster_id": 739608,
+  "pid": 2218247,
+  "title": "shampo quita sal",
+  "categoria": "Belleza",
+  "v1_kind": "hero",
+  "v1_version": "tipo-v1",
+  "gate": true,
+  "listing_title": "shampo quita sal",
+  "supplier_id": 111956,
+  "supplier": "marketing globall",
+  "supplier_active": 94,
+  "same_first_word": {
+   "word": "shampo",
+   "n": 5,
+   "examples": [
+    "SHAMPO +ACEITE BATANA",
+    "SHAMPO BATANA 300ML",
+    "Shampo pajaro macua 300ml",
+    "Shampo+perfume+dece",
+    "Shampo + Perfume macua"
+   ]
+  }
+ },
+ {
+  "source": "azar-Belleza",
+  "categoria_plan": "Belleza",
+  "cluster_id": 627095,
+  "pid": 450728,
+  "title": "choco shampo varita magica",
+  "categoria": "Belleza",
+  "v1_kind": "hero",
+  "v1_version": "tipo-v1",
+  "gate": true,
+  "listing_title": "CHOCO SHAMPO VARITA MAGICA",
+  "supplier_id": 48929,
+  "supplier": "loviparati",
+  "supplier_active": 22,
+  "same_first_word": {
+   "word": "choco",
+   "n": 1,
+   "examples": [
+    "CHOCO TRATAMIENTO"
+   ]
+  }
+ },
+ {
+  "source": "azar-Belleza",
+  "categoria_plan": "Belleza",
+  "cluster_id": 610604,
+  "pid": 13437,
+  "title": "base 2 en 1 con aloe vera karité",
+  "categoria": "Belleza",
+  "v1_kind": "hero",
+  "v1_version": "tipo-v1",
+  "gate": true,
+  "listing_title": "BASE 2 EN 1 CON ALOE VERA KARITÉ",
+  "supplier_id": 2857,
+  "supplier": "Colibri",
+  "supplier_active": 167,
+  "same_first_word": {
+   "word": "base",
+   "n": 2,
+   "examples": [
+    "BASE DEW YOU TUTTI FRUTTI",
+    "BASE KARITÉ CON FILTRO SOLAR Y COLAGENO"
+   ]
+  }
+ },
+ {
+  "source": "azar-Belleza",
+  "categoria_plan": "Belleza",
+  "cluster_id": 716551,
+  "pid": 2101840,
+  "title": "elimina ojeras y patas de gallo sérum",
+  "categoria": "Belleza",
+  "v1_kind": "hero",
+  "v1_version": "tipo-v1",
+  "gate": true,
+  "listing_title": "Elimina Ojeras y patas de gallo Sérum",
+  "supplier_id": 19662,
+  "supplier": "Ecomlab Desarrollos",
+  "supplier_active": 126,
+  "same_first_word": {
+   "word": "elimina",
+   "n": 3,
+   "examples": [
+    "Elimina celulas muertas |Renueva la piel",
+    "Elimina el mal aliento Well Fresh Gotas",
+    "ELIMINA MANCHAS BACTERIAS EN COLCHONES"
+   ]
+  }
+ },
+ {
+  "source": "azar-Belleza",
+  "categoria_plan": "Belleza",
+  "cluster_id": 724631,
+  "pid": 2144495,
+  "title": "polvos banana boom",
+  "categoria": "Belleza",
+  "v1_kind": "hero",
+  "v1_version": "tipo-v1",
+  "gate": true,
+  "listing_title": "Polvos Banana Boom",
+  "supplier_id": 233898,
+  "supplier": "LOVELY COSMETIC",
+  "supplier_active": 534,
+  "same_first_word": {
+   "word": "polvos",
+   "n": 4,
+   "examples": [
+    "Polvos Compactos Trendy",
+    "Polvos Sueltos Master Touch",
+    "Polvos Sueltos Master Touch",
+    "Polvos Sueltos Y Compactos Jack"
+   ]
+  }
+ },
+ {
+  "source": "azar-Belleza",
+  "categoria_plan": "Belleza",
+  "cluster_id": 724915,
+  "pid": 2145853,
+  "title": "pegante de pestañas doble",
+  "categoria": "Belleza",
+  "v1_kind": "hero",
+  "v1_version": "tipo-v1",
+  "gate": true,
+  "listing_title": "Pegante de pestañas doble",
+  "supplier_id": 233898,
+  "supplier": "LOVELY COSMETIC",
+  "supplier_active": 534,
+  "same_first_word": {
+   "word": "pegante",
+   "n": 1,
+   "examples": [
+    "Pegante de Pestaña Transparente – Empaqu"
+   ]
+  }
+ },
+ {
+  "source": "azar-Belleza",
+  "categoria_plan": "Belleza",
+  "cluster_id": 724664,
+  "pid": 2144632,
+  "title": "sombra en polvo x12 urban paleta 12 to",
+  "categoria": "Belleza",
+  "v1_kind": "hero",
+  "v1_version": "tipo-v1",
+  "gate": true,
+  "listing_title": "Sombra En Polvo X12 Urban – Paleta 12 To",
+  "supplier_id": 233898,
+  "supplier": "LOVELY COSMETIC",
+  "supplier_active": 534,
+  "same_first_word": {
+   "word": "sombra",
+   "n": 47,
+   "examples": [
+    "Sombra Amor-Ex",
+    "Sombra Beauty 24 Tonos – Paleta Profesio",
+    "Sombra Bloom",
+    "Sombra Bloom – Trendy",
+    "Sombra Brownie – Beauty Glazed",
+    "Sombra Candy",
+    "Sombra Cartera Perfect Trendy Ref AP01",
+    "Sombra Cartera Teddy"
+   ]
+  }
+ },
+ {
+  "source": "azar-Belleza",
+  "categoria_plan": "Belleza",
+  "cluster_id": 647825,
+  "pid": 1031494,
+  "title": "vitaglow extra aclarante capilar",
+  "categoria": "Belleza",
+  "v1_kind": "hero",
+  "v1_version": "tipo-v1",
+  "gate": true,
+  "listing_title": "VITAGLOW EXTRA ACLARANTE CAPILAR",
+  "supplier_id": 272780,
+  "supplier": "Samuel",
+  "supplier_active": 9,
+  "same_first_word": {
+   "word": "vitaglow",
+   "n": 4,
+   "examples": [
+    "VITAGLOW ACLARANTE",
+    "VITAGLOW SHAMPOO VEGANO",
+    "VITAGLOW SOFT",
+    "VITAGLOW TRADICIONAL"
+   ]
+  }
+ },
+ {
+  "source": "azar-Belleza",
+  "categoria_plan": "Belleza",
+  "cluster_id": 691135,
+  "pid": 1922257,
+  "title": "silky hair + roll on set",
+  "categoria": "Belleza",
+  "v1_kind": "hero",
+  "v1_version": "tipo-v1",
+  "gate": true,
+  "listing_title": "SILKY HAIR+ ROLL ON SET",
+  "supplier_id": 62086,
+  "supplier": "XPACEFY",
+  "supplier_active": 105,
+  "same_first_word": {
+   "word": "silky",
+   "n": 0,
+   "examples": []
+  }
+ },
+ {
+  "source": "azar-Belleza",
+  "categoria_plan": "Belleza",
+  "cluster_id": 699869,
+  "pid": 1980103,
+  "title": "sombra fashion colors trendy",
+  "categoria": "Belleza",
+  "v1_kind": "catalog",
+  "v1_version": "tipo-v1",
+  "gate": true,
+  "listing_title": "Sombra Fashion Colors – Trendy",
+  "supplier_id": 233898,
+  "supplier": "LOVELY COSMETIC",
+  "supplier_active": 534,
+  "same_first_word": {
+   "word": "sombra",
+   "n": 47,
+   "examples": [
+    "Sombra Amor-Ex",
+    "Sombra Beauty 24 Tonos – Paleta Profesio",
+    "Sombra Bloom",
+    "Sombra Bloom – Trendy",
+    "Sombra Brownie – Beauty Glazed",
+    "Sombra Candy",
+    "Sombra Cartera Perfect Trendy Ref AP01",
+    "Sombra Cartera Teddy"
+   ]
+  }
+ },
+ {
+  "source": "azar-Bienestar",
+  "categoria_plan": "Bienestar",
+  "cluster_id": 647378,
+  "pid": 1018789,
+  "title": "cera moldeadora cubre canas black x250m",
+  "categoria": "Bienestar",
+  "v1_kind": "hero",
+  "v1_version": "tipo-v1",
+  "gate": true,
+  "listing_title": "Cera Moldeadora Cubre Canas Black  X250M",
+  "supplier_id": 11500,
+  "supplier": "Fusion Selvatica",
+  "supplier_active": 75,
+  "same_first_word": {
+   "word": "cera",
+   "n": 0,
+   "examples": []
+  }
+ },
+ {
+  "source": "azar-Bienestar",
+  "categoria_plan": "Bienestar",
+  "cluster_id": 727062,
+  "pid": 2156288,
+  "title": "force factor volcano",
+  "categoria": "Bienestar",
+  "v1_kind": "hero",
+  "v1_version": "tipo-v1",
+  "gate": true,
+  "listing_title": "FORCE FACTOR VOLCANO",
+  "supplier_id": 844431,
+  "supplier": "Botania",
+  "supplier_active": 436,
+  "same_first_word": {
+   "word": "force",
+   "n": 2,
+   "examples": [
+    "FORCE FACTOR LEANFIRE PM",
+    "FORCE FACTOR LONGJACK TONGKAT ALI"
+   ]
+  }
+ },
+ {
+  "source": "azar-Bienestar",
+  "categoria_plan": "Bienestar",
+  "cluster_id": 617803,
+  "pid": 234815,
+  "title": "barba jabòn carbón activado",
+  "categoria": "Bienestar",
+  "v1_kind": "hero",
+  "v1_version": "tipo-v1",
+  "gate": true,
+  "listing_title": "Barba Jabòn Carbón Activado",
+  "supplier_id": 43500,
+  "supplier": "Barba Shop",
+  "supplier_active": 5,
+  "same_first_word": {
+   "word": "barba",
+   "n": 1,
+   "examples": [
+    "Barba Shampoo"
+   ]
+  }
+ },
+ {
+  "source": "azar-Bienestar",
+  "categoria_plan": "Bienestar",
+  "cluster_id": 737047,
+  "pid": 2208482,
+  "title": "propoleo extracto x30 ml medick",
+  "categoria": "Bienestar",
+  "v1_kind": "hero",
+  "v1_version": "tipo-v1",
+  "gate": true,
+  "listing_title": "propoleo extracto x30 ml medick",
+  "supplier_id": 833898,
+  "supplier": "NS NATURALES",
+  "supplier_active": 822,
+  "same_first_word": {
+   "word": "propoleo",
+   "n": 4,
+   "examples": [
+    "propoleo adultos x300 gr savifar",
+    "propoleo jalea 350gr. natural fresly",
+    "propoleo jarabe x300 ml. nt labas",
+    "propoleo kids  x300 gr savifar"
+   ]
+  }
+ },
+ {
+  "source": "azar-Bienestar",
+  "categoria_plan": "Bienestar",
+  "cluster_id": 728407,
+  "pid": 2162762,
+  "title": "masculinidad enfoque maca",
+  "categoria": "Bienestar",
+  "v1_kind": "hero",
+  "v1_version": "tipo-v1",
+  "gate": true,
+  "listing_title": "Masculinidad enfoque maca",
+  "supplier_id": 37945,
+  "supplier": "MejorOnline",
+  "supplier_active": 423,
+  "same_first_word": {
+   "word": "masculinidad",
+   "n": 1,
+   "examples": [
+    "Masculinidad energia vitalidad"
+   ]
+  }
+ },
+ {
+  "source": "azar-Bienestar",
+  "categoria_plan": "Bienestar",
+  "cluster_id": 672999,
+  "pid": 1749333,
+  "title": "combo 2 cannabis cbd",
+  "categoria": "Bienestar",
+  "v1_kind": "hero",
+  "v1_version": "tipo-v1",
+  "gate": true,
+  "listing_title": "COMBO 2 CANNABIS CBD",
+  "supplier_id": 97791,
+  "supplier": "FORTUNA DROP",
+  "supplier_active": 21,
+  "same_first_word": {
+   "word": "combo",
+   "n": 3,
+   "examples": [
+    "COMBO 1 TERMICO CBD CANABIS",
+    "COMBO 3 TERMICO CANNABIS CBD",
+    "COMBO TERMICO CANNABIS CBD"
+   ]
+  }
+ },
+ {
+  "source": "azar-Bienestar",
+  "categoria_plan": "Bienestar",
+  "cluster_id": 717776,
+  "pid": 2108583,
+  "title": "rapifiber 100 gramos fibra insoluble",
+  "categoria": "Bienestar",
+  "v1_kind": "hero",
+  "v1_version": "tipo-v1",
+  "gate": true,
+  "listing_title": "Rapifiber 100 gramos (FIBRA INSOLUBLE)",
+  "supplier_id": 47559,
+  "supplier": "SALUD SEMILLAS",
+  "supplier_active": 46,
+  "same_first_word": {
+   "word": "rapifiber",
+   "n": 1,
+   "examples": [
+    "Rapifiber 500 gramos (FIBRA INSOLUBLE)"
+   ]
+  }
+ },
+ {
+  "source": "azar-Bienestar",
+  "categoria_plan": "Bienestar",
+  "cluster_id": 747942,
+  "pid": 2258911,
+  "title": "flora digestion ligera 30ml",
+  "categoria": "Bienestar",
+  "v1_kind": "hero",
+  "v1_version": "tipo-v1",
+  "gate": true,
+  "listing_title": "FLORA DIGESTION LIGERA 30ML",
+  "supplier_id": 660848,
+  "supplier": "jhoan",
+  "supplier_active": 37,
+  "same_first_word": {
+   "word": "flora",
+   "n": 0,
+   "examples": []
+  }
+ },
+ {
+  "source": "azar-Bienestar",
+  "categoria_plan": "Bienestar",
+  "cluster_id": 611051,
+  "pid": 34195,
+  "title": "fibra digestiva flax fiber",
+  "categoria": "Bienestar",
+  "v1_kind": "hero",
+  "v1_version": "tipo-v1",
+  "gate": true,
+  "listing_title": "Fibra digestiva Flax Fiber",
+  "supplier_id": 2748,
+  "supplier": "Total Planet SAS",
+  "supplier_active": 2,
+  "same_first_word": {
+   "word": "fibra",
+   "n": 0,
+   "examples": []
+  }
+ },
+ {
+  "source": "azar-Bienestar",
+  "categoria_plan": "Bienestar",
+  "cluster_id": 742374,
+  "pid": 2233291,
+  "title": "jarabe colageno cabello uñas piel + obseq",
+  "categoria": "Bienestar",
+  "v1_kind": "hero",
+  "v1_version": "tipo-v1",
+  "gate": true,
+  "listing_title": "JARABE COLAGENO CABELLO UÑAS PIEL +OBSEQ",
+  "supplier_id": 958664,
+  "supplier": "productosviralab",
+  "supplier_active": 36,
+  "same_first_word": {
+   "word": "jarabe",
+   "n": 0,
+   "examples": []
+  }
+ },
+ {
+  "source": "azar-Salud",
+  "categoria_plan": "Salud",
+  "cluster_id": 747452,
+  "pid": 2256828,
+  "title": "lippie balm fresa montoc",
+  "categoria": "Salud",
+  "v1_kind": "hero",
+  "v1_version": "tipo-v1",
+  "gate": true,
+  "listing_title": "LIPPIE BALM FRESA MONTOC",
+  "supplier_id": 520562,
+  "supplier": "PRO CLICK",
+  "supplier_active": 481,
+  "same_first_word": {
+   "word": "lippie",
+   "n": 5,
+   "examples": [
+    "LIPPIE BALM CEREZA MONTOC",
+    "LIPPIE BALM COCO / COCONUT MONTOC",
+    "LIPPIE BALM DURAZNO MONTOC",
+    "LIPPIE BALM FRAMBUESA MONTOC",
+    "LIPPIE BALM MENTA MONTOC"
+   ]
+  }
+ },
+ {
+  "source": "azar-Salud",
+  "categoria_plan": "Salud",
+  "cluster_id": 744230,
+  "pid": 2240917,
+  "title": "gomitas adios varices",
+  "categoria": "Salud",
+  "v1_kind": "catalog",
+  "v1_version": "tipo-v1",
+  "gate": true,
+  "listing_title": "GOMITAS ADIOS VARICES",
+  "supplier_id": 545443,
+  "supplier": "VITAMIN IMPORTADOS",
+  "supplier_active": 46,
+  "same_first_word": {
+   "word": "gomitas",
+   "n": 21,
+   "examples": [
+    "GOMITAS ACEITE DE COCO + OREGANO FRANK S",
+    "GOMITAS ADIOS VARICES + GOTERO",
+    "GOMITAS BETACAROTENO BRONZEO",
+    "GOMITAS BIOTINA + COLAGENO",
+    "GOMITAS CITRATO SLEEP",
+    "GOMITAS COLAGENO Y RESVERATROL",
+    "GOMITAS CoQ10 SALUD CARDIACA",
+    "GOMITAS GANODERMA"
+   ]
+  }
+ },
+ {
+  "source": "azar-Salud",
+  "categoria_plan": "Salud",
+  "cluster_id": 746402,
+  "pid": 2250716,
+  "title": "papeles quita grasa absorbentes og",
+  "categoria": "Salud",
+  "v1_kind": "hero",
+  "v1_version": "tipo-v1",
+  "gate": true,
+  "listing_title": "PAPELES QUITA GRASA ABSORBENTES OG",
+  "supplier_id": 520562,
+  "supplier": "PRO CLICK",
+  "supplier_active": 481,
+  "same_first_word": {
+   "word": "papeles",
+   "n": 0,
+   "examples": []
+  }
+ },
+ {
+  "source": "azar-Salud",
+  "categoria_plan": "Salud",
+  "cluster_id": 697104,
+  "pid": 1962717,
+  "title": "emagrass 60 discos masticables",
+  "categoria": "Salud",
+  "v1_kind": "hero",
+  "v1_version": "tipo-v1",
+  "gate": true,
+  "listing_title": "EMAGRASS 60 DISCOS MASTICABLES",
+  "supplier_id": 571419,
+  "supplier": "FARMAVIT",
+  "supplier_active": 13,
+  "same_first_word": {
+   "word": "emagrass",
+   "n": 0,
+   "examples": []
+  }
+ },
+ {
+  "source": "azar-Salud",
+  "categoria_plan": "Salud",
+  "cluster_id": 653266,
+  "pid": 1266257,
+  "title": "echinacea sistema inmune",
+  "categoria": "Salud",
+  "v1_kind": "hero",
+  "v1_version": "tipo-v1",
+  "gate": true,
+  "listing_title": "Echinacea (SISTEMA INMUNE)",
+  "supplier_id": 47559,
+  "supplier": "SALUD SEMILLAS",
+  "supplier_active": 46,
+  "same_first_word": {
+   "word": "echinacea",
+   "n": 0,
+   "examples": []
+  }
+ },
+ {
+  "source": "azar-Salud",
+  "categoria_plan": "Salud",
+  "cluster_id": 737966,
+  "pid": 2211823,
+  "title": "multivit energia",
+  "categoria": "Salud",
+  "v1_kind": "hero",
+  "v1_version": "tipo-v1",
+  "gate": true,
+  "listing_title": "Multivit energia",
+  "supplier_id": 956442,
+  "supplier": "ricardo",
+  "supplier_active": 2,
+  "same_first_word": {
+   "word": "multivit",
+   "n": 1,
+   "examples": [
+    "Multivit energia"
+   ]
+  }
+ },
+ {
+  "source": "azar-Salud",
+  "categoria_plan": "Salud",
+  "cluster_id": 729174,
+  "pid": 2168243,
+  "title": "panoxyl tratamiento 40 parches",
+  "categoria": "Salud",
+  "v1_kind": "hero",
+  "v1_version": "tipo-v1",
+  "gate": true,
+  "listing_title": "Panoxyl Tratamiento 40 Parches",
+  "supplier_id": 37945,
+  "supplier": "MejorOnline",
+  "supplier_active": 423,
+  "same_first_word": {
+   "word": "panoxyl",
+   "n": 4,
+   "examples": [
+    "Panoxyl 40 Parches Acne",
+    "Panoxyl 40 Parches Acne Cara",
+    "Panoxyl Acne Cara 40 Parches",
+    "Panoxyl Cara 40 Parches"
+   ]
+  }
+ },
+ {
+  "source": "azar-Salud",
+  "categoria_plan": "Salud",
+  "cluster_id": 729598,
+  "pid": 2170632,
+  "title": "pasta sin fluor himalaya 150g simply",
+  "categoria": "Salud",
+  "v1_kind": "hero",
+  "v1_version": "tipo-v1",
+  "gate": true,
+  "listing_title": "Pasta Sin Fluor Himalaya 150g Simply",
+  "supplier_id": 37945,
+  "supplier": "MejorOnline",
+  "supplier_active": 423,
+  "same_first_word": {
+   "word": "pasta",
+   "n": 8,
+   "examples": [
+    "Pasta Dentadura Parodontax Encias 96.4GR",
+    "Pasta Dental Himalaya Simply Mint 150g",
+    "Pasta Dental Himalaya Simply Peppermint",
+    "Pasta Dental Himalaya Simply Peppermint",
+    "Pasta Himalaya 150g SimplyMint SinFluor",
+    "Pasta Himalaya 150g Simply Peppermint",
+    "Pasta Himalaya Simply Mint SinFluor 150g",
+    "Pasta Parodontax Dientes Encias 96.4GR"
+   ]
+  }
+ },
+ {
+  "source": "azar-Salud",
+  "categoria_plan": "Salud",
+  "cluster_id": 730895,
+  "pid": 2176567,
+  "title": "moringa oleifera suplemento natural 180c",
+  "categoria": "Salud",
+  "v1_kind": "catalog",
+  "v1_version": "tipo-v1",
+  "gate": true,
+  "listing_title": "Moringa Oleifera Suplemento Natural 180c",
+  "supplier_id": 37945,
+  "supplier": "MejorOnline",
+  "supplier_active": 423,
+  "same_first_word": {
+   "word": "moringa",
+   "n": 7,
+   "examples": [
+    "Moringa 180 Capsulas Importada",
+    "Moringa 6000MG Suplemento Natural",
+    "Moringa Natural 6000MG 180 Capsulas",
+    "Moringa Oleifera 6000 Mg",
+    "Moringa Oleifera Importada 180cap",
+    "Moringa Oleifera Natural 180 Caps",
+    "Moringa Oleifera Natural 6000MG"
+   ]
+  }
+ },
+ {
+  "source": "azar-Salud",
+  "categoria_plan": "Salud",
+  "cluster_id": 702042,
+  "pid": 1991025,
+  "title": "x3 reafirmante contorno de ojos 루테인",
+  "categoria": "Salud",
+  "v1_kind": "hero",
+  "v1_version": "tipo-v1",
+  "gate": true,
+  "listing_title": "(X3) Reafirmante Contorno De Ojos 루테인",
+  "supplier_id": 197958,
+  "supplier": "Zamia Naturaleza Latina",
+  "supplier_active": 1135,
+  "same_first_word": {
+   "word": "(x3)",
+   "n": 18,
+   "examples": [
+    "(X3) 24 Horas Original Manchas",
+    "(X3) Aceite Levanta busto y glúteos",
+    "(X3) ARBUTIN WHITE (X1) CREMA ACLARANTE",
+    "(x3) Bee Venom BSWELL - VENENO DE ABEJA",
+    "(X3) BODY SCULPT GEL REAFIRMANTE",
+    "(X3) Breatify + (X1) FOAM Smilekit 150mL",
+    "(x3) Destapa cañería marca WILDTORNADO",
+    "(x3) Destapa cañería marca WILDTORNADO"
+   ]
+  }
+ },
+ {
+  "source": "azar-Moda",
+  "categoria_plan": "Moda",
+  "cluster_id": 647636,
+  "pid": 1025940,
+  "title": "delantal escolar niña hellokitty",
+  "categoria": "Moda",
+  "v1_kind": "catalog",
+  "v1_version": "tipo-v1",
+  "gate": true,
+  "listing_title": "Delantal Escolar Niña HelloKitty",
+  "supplier_id": 277112,
+  "supplier": "Bryke kids Ropa infantil y disfraces",
+  "supplier_active": 522,
+  "same_first_word": {
+   "word": "delantal",
+   "n": 33,
+   "examples": [
+    "Delantal Escolar Astronauta Azul",
+    "Delantal Escolar Baby Shark",
+    "Delantal escolar baby shark niño-niña",
+    "Delantal Escolar Barbie Niña",
+    "delantal escolar bluey y bingo niño y ni",
+    "Delantal Escolar Cars",
+    "Delantal Escolar Dinosaurios",
+    "Delantal escolar dinosaurios niño"
+   ]
+  }
+ },
+ {
+  "source": "azar-Moda",
+  "categoria_plan": "Moda",
+  "cluster_id": 725673,
+  "pid": 2149760,
+  "title": "poncho mulera yeison jiménez",
+  "categoria": "Moda",
+  "v1_kind": "hero",
+  "v1_version": "tipo-v1",
+  "gate": true,
+  "listing_title": "PONCHO/ MULERA YEISON JIMÉNEZ",
+  "supplier_id": 248897,
+  "supplier": "GERICK  SHOES",
+  "supplier_active": 101,
+  "same_first_word": {
+   "word": "poncho/",
+   "n": 0,
+   "examples": []
+  }
+ },
+ {
+  "source": "azar-Moda",
+  "categoria_plan": "Moda",
+  "cluster_id": 661862,
+  "pid": 1593369,
+  "title": "sosten espalda descubierta",
+  "categoria": "Moda",
+  "v1_kind": "hero",
+  "v1_version": "tipo-v1",
+  "gate": true,
+  "listing_title": "sosten espalda descubierta",
+  "supplier_id": 87251,
+  "supplier": "Fajas Xapitec",
+  "supplier_active": 53,
+  "same_first_word": {
+   "word": "sosten",
+   "n": 0,
+   "examples": []
+  }
+ },
+ {
+  "source": "azar-Moda",
+  "categoria_plan": "Moda",
+  "cluster_id": 726815,
+  "pid": 2155188,
+  "title": "topo estrella plata 925",
+  "categoria": "Moda",
+  "v1_kind": "hero",
+  "v1_version": "tipo-v1",
+  "gate": true,
+  "listing_title": "TOPO ESTRELLA PLATA 925",
+  "supplier_id": 218726,
+  "supplier": "MOTO STEEL SAS",
+  "supplier_active": 2411,
+  "same_first_word": {
+   "word": "topo",
+   "n": 20,
+   "examples": [
+    "TOPO ALAS DE ANGEL PLATA 925",
+    "TOPO ANGEL DE LA GUARDA PLATA 925",
+    "TOPO AVION  PLATA 925",
+    "TOPO CLAVE DE SOL PLATA 925",
+    "TOPO CORAZON MACIZO PLATA 925",
+    "TOPO CORAZON PERFORADO PLATA 925",
+    "TOPO CORONA ROLEX GRANDE PLATA 925",
+    "TOPO CORONA ROLEX PEQUEÑO PLATA 925"
+   ]
+  }
+ },
+ {
+  "source": "azar-Moda",
+  "categoria_plan": "Moda",
+  "cluster_id": 711864,
+  "pid": 2075326,
+  "title": "paleta artística x 32 gr",
+  "categoria": "Moda",
+  "v1_kind": "hero",
+  "v1_version": "tipo-v1",
+  "gate": true,
+  "listing_title": "Paleta Artística x 32 Gr",
+  "supplier_id": 766626,
+  "supplier": "GRUPO BELLAFORMA S.A.S",
+  "supplier_active": 21,
+  "same_first_word": {
+   "word": "paleta",
+   "n": 5,
+   "examples": [
+    "Paleta Brow Pro Palette x8 Tonos",
+    "Paleta De Labiales Kiss Me  x 8 tonos",
+    "PALETA DE SOMBRAS COSMETICAS COLECCIÓN E",
+    "Paleta Highlighther Pro Palete X8",
+    "Paleta Mariposa X13 Tonos"
+   ]
+  }
+ },
+ {
+  "source": "azar-Moda",
+  "categoria_plan": "Moda",
+  "cluster_id": 636955,
+  "pid": 751759,
+  "title": "buso en hilo para caballero",
+  "categoria": "Moda",
+  "v1_kind": "hero",
+  "v1_version": "tipo-v1",
+  "gate": true,
+  "listing_title": "BUSO EN HILO PARA CABALLERO",
+  "supplier_id": 195561,
+  "supplier": "bodega futurestile",
+  "supplier_active": 3,
+  "same_first_word": {
+   "word": "buso",
+   "n": 0,
+   "examples": []
+  }
+ },
+ {
+  "source": "azar-Moda",
+  "categoria_plan": "Moda",
+  "cluster_id": 657847,
+  "pid": 1442441,
+  "title": "buso rojo navidad luces reno guirnaldas",
+  "categoria": "Moda",
+  "v1_kind": "hero",
+  "v1_version": "tipo-v1",
+  "gate": true,
+  "listing_title": "BUSO ROJO NAVIDAD  LUCES RENO GUIRNALDAS",
+  "supplier_id": 277112,
+  "supplier": "Bryke kids Ropa infantil y disfraces",
+  "supplier_active": 522,
+  "same_first_word": {
+   "word": "buso",
+   "n": 47,
+   "examples": [
+    "Buso adulto Navidad Motivos Variados",
+    "Buso Algodon Perchado Capybara Niño Negr",
+    "Buso Algodon Perchado Niña Capybara Lila",
+    "Buso Algodon Perchado Niña Capybara Negr",
+    "Buso Algodon Perchado Niña Capybara Palo",
+    "Buso Algodon Perchado Niña Capybara Rosa",
+    "Buso Algodon Perchado Niña Capyflor Negr",
+    "Buso Algodon Perchado Niña Capyflor Palo"
+   ]
+  }
+ },
+ {
+  "source": "azar-Moda",
+  "categoria_plan": "Moda",
+  "cluster_id": 647630,
+  "pid": 1025931,
+  "title": "delantal escolar dragon ball goku",
+  "categoria": "Moda",
+  "v1_kind": "catalog",
+  "v1_version": "tipo-v1",
+  "gate": true,
+  "listing_title": "Delantal Escolar Dragon Ball Goku",
+  "supplier_id": 277112,
+  "supplier": "Bryke kids Ropa infantil y disfraces",
+  "supplier_active": 522,
+  "same_first_word": {
+   "word": "delantal",
+   "n": 33,
+   "examples": [
+    "Delantal Escolar Astronauta Azul",
+    "Delantal Escolar Baby Shark",
+    "Delantal escolar baby shark niño-niña",
+    "Delantal Escolar Barbie Niña",
+    "delantal escolar bluey y bingo niño y ni",
+    "Delantal Escolar Cars",
+    "Delantal Escolar Dinosaurios",
+    "Delantal escolar dinosaurios niño"
+   ]
+  }
+ },
+ {
+  "source": "azar-Moda",
+  "categoria_plan": "Moda",
+  "cluster_id": 690960,
+  "pid": 1921168,
+  "title": "camiseta green day mano",
+  "categoria": "Moda",
+  "v1_kind": "hero",
+  "v1_version": "tipo-v1",
+  "gate": true,
+  "listing_title": "Camiseta Green Day Mano",
+  "supplier_id": 645769,
+  "supplier": "Tu en ti",
+  "supplier_active": 20,
+  "same_first_word": {
+   "word": "camiseta",
+   "n": 19,
+   "examples": [
+    "Camiseta Artic Monkeys",
+    "Camiseta Catrina Flor Roja",
+    "Camiseta Catrina Ojos Girasol",
+    "Camiseta Guns N Roses Clasica",
+    "Camiseta Guns N Roses Pistola",
+    "Camiseta Huesitos",
+    "Camiseta Nirvana Catrina Utero",
+    "Camiseta Nirvana Clasica"
+   ]
+  }
+ },
+ {
+  "source": "azar-Moda",
+  "categoria_plan": "Moda",
+  "cluster_id": 671315,
+  "pid": 1733598,
+  "title": "death note 3",
+  "categoria": "Moda",
+  "v1_kind": "hero",
+  "v1_version": "tipo-v1",
+  "gate": true,
+  "listing_title": "DEATH NOTE #3",
+  "supplier_id": 307150,
+  "supplier": "Envivo Estampados",
+  "supplier_active": 308,
+  "same_first_word": {
+   "word": "death",
+   "n": 2,
+   "examples": [
+    "DEATHNOTE #1 SPC",
+    "DEATH NOTE REM"
+   ]
+  }
+ },
+ {
+  "source": "azar-Cocina",
+  "categoria_plan": "Cocina",
+  "cluster_id": 742459,
+  "pid": 2233555,
+  "title": "jarra medidora borosilicato 100ml m mad",
+  "categoria": "Cocina",
+  "v1_kind": "hero",
+  "v1_version": "tipo-v1",
+  "gate": true,
+  "listing_title": "jarra medidora borosilicato 100ml m/mad",
+  "supplier_id": 965595,
+  "supplier": "comercializadora el Hueco",
+  "supplier_active": 138,
+  "same_first_word": {
+   "word": "jarra",
+   "n": 8,
+   "examples": [
+    "jarra acero inoxidable 1l ref jhil-304",
+    "jarra borosilicato 1,5 lts, c/tapa acero",
+    "jarra borosilicato 1,8 lts tapa acero re",
+    "jarra borosilicato 2 lts tapa acero ref",
+    "jarra borosilicato c/tapa 800ml ref 1550",
+    "jarra borosilicato especial para filtrad",
+    "jarra doble pared borosilicato coctelero",
+    "jarra infusora de borosilicato , acero 3"
+   ]
+  }
+ },
+ {
+  "source": "azar-Cocina",
+  "categoria_plan": "Cocina",
+  "cluster_id": 657310,
+  "pid": 1416465,
+  "title": "perilla para palanca de cambios 95mm",
+  "categoria": "Cocina",
+  "v1_kind": "hero",
+  "v1_version": "tipo-v1",
+  "gate": true,
+  "listing_title": "PERILLA PARA PALANCA DE CAMBIOS 95MM",
+  "supplier_id": 176113,
+  "supplier": "JM STORE",
+  "supplier_active": 86,
+  "same_first_word": {
+   "word": "perilla",
+   "n": 1,
+   "examples": [
+    "PERILLA DE PALANCA DE CAMBIOS UNIVERSAL"
+   ]
+  }
+ },
+ {
+  "source": "azar-Cocina",
+  "categoria_plan": "Cocina",
+  "cluster_id": 690062,
+  "pid": 1915556,
+  "title": "cuchara de cocina ranurada mango ergonom",
+  "categoria": "Cocina",
+  "v1_kind": "hero",
+  "v1_version": "tipo-v1",
+  "gate": true,
+  "listing_title": "Cuchara De Cocina Ranurada Mango Ergonom",
+  "supplier_id": 12108,
+  "supplier": "Alanashop",
+  "supplier_active": 7222,
+  "same_first_word": {
+   "word": "cuchara",
+   "n": 5,
+   "examples": [
+    "Cuchara De Cocina Con Mango Ergonomico",
+    "Cuchara Gramera Bascula Cocina Digital G",
+    "Cuchara Gramera Bascula Cocina Digital G",
+    "Cuchara Gramera Bascula Cocina Digital G",
+    "Cuchara Ranurada De Cocina Con Mango Erg"
+   ]
+  }
+ },
+ {
+  "source": "azar-Cocina",
+  "categoria_plan": "Cocina",
+  "cluster_id": 686446,
+  "pid": 1891551,
+  "title": "tapa oster all drive nueva con visor",
+  "categoria": "Cocina",
+  "v1_kind": "hero",
+  "v1_version": "tipo-v1",
+  "gate": true,
+  "listing_title": "Tapa Oster All Drive Nueva - Con Visor -",
+  "supplier_id": 257112,
+  "supplier": "Innova Store",
+  "supplier_active": 937,
+  "same_first_word": {
+   "word": "tapa",
+   "n": 33,
+   "examples": [
+    "Tapabocas",
+    "Tapabocas Antifluido 3 Capas Con Filtro",
+    "Tapabocas Lavable Ajustable AntiVirus",
+    "Tapabocas Lavable Ajustable Ant - Unidad",
+    "Tapabocas Para Hacer Ejercicio Con Filtr",
+    "Tapabocas Para Niño / Niña 3 Capas Tela",
+    "Tapabocas Para Niños",
+    "Tapabocas Por Unidad"
+   ]
+  }
+ },
+ {
+  "source": "azar-Cocina",
+  "categoria_plan": "Cocina",
+  "cluster_id": 662709,
+  "pid": 1617664,
+  "title": "separador yema clara huevo acero inox",
+  "categoria": "Cocina",
+  "v1_kind": "hero",
+  "v1_version": "tipo-v1",
+  "gate": true,
+  "listing_title": "Separador Yema Clara Huevo Acero Inox",
+  "supplier_id": 109737,
+  "supplier": "HCO HERRAMIENTAS Y HOGAR",
+  "supplier_active": 149,
+  "same_first_word": {
+   "word": "separador",
+   "n": 0,
+   "examples": []
+  }
+ },
+ {
+  "source": "azar-Cocina",
+  "categoria_plan": "Cocina",
+  "cluster_id": 711001,
+  "pid": 2061892,
+  "title": "cuchara escurridora",
+  "categoria": "Cocina",
+  "v1_kind": "hero",
+  "v1_version": "tipo-v1",
+  "gate": true,
+  "listing_title": "CUCHARA ESCURRIDORA",
+  "supplier_id": 558398,
+  "supplier": "SPAZIOS",
+  "supplier_active": 142,
+  "same_first_word": {
+   "word": "cuchara",
+   "n": 2,
+   "examples": [
+    "CUCHARA ESPATULA BAMBU/ SILICONA",
+    "CUCHARA RANURADA BAMBU / ESCURRIDOR"
+   ]
+  }
+ },
+ {
+  "source": "azar-Cocina",
+  "categoria_plan": "Cocina",
+  "cluster_id": 742544,
+  "pid": 2233862,
+  "title": "cuchara helado x6 carton",
+  "categoria": "Cocina",
+  "v1_kind": "hero",
+  "v1_version": "tipo-v1",
+  "gate": true,
+  "listing_title": "cuchara helado x6 carton ref 1010-is-r",
+  "supplier_id": 965595,
+  "supplier": "comercializadora el Hueco",
+  "supplier_active": 138,
+  "same_first_word": {
+   "word": "cuchara",
+   "n": 2,
+   "examples": [
+    "cuchara arrocera metal lisa , acero 201",
+    "cucharas medidoras de plastico m/acero s"
+   ]
+  }
+ },
+ {
+  "source": "azar-Cocina",
+  "categoria_plan": "Cocina",
+  "cluster_id": 623924,
+  "pid": 389723,
+  "title": "jabón hoja papel 50 und estuche",
+  "categoria": "Cocina",
+  "v1_kind": "hero",
+  "v1_version": "tipo-v1",
+  "gate": true,
+  "listing_title": "Jabón Hoja Papel 50 Und Estuche",
+  "supplier_id": 47659,
+  "supplier": "jadam",
+  "supplier_active": 59,
+  "same_first_word": {
+   "word": "jabón",
+   "n": 0,
+   "examples": []
+  }
+ },
+ {
+  "source": "azar-Cocina",
+  "categoria_plan": "Cocina",
+  "cluster_id": 704379,
+  "pid": 2009467,
+  "title": "tarro de bolas de hidrogel x 60.000 unid",
+  "categoria": "Cocina",
+  "v1_kind": "hero",
+  "v1_version": "tipo-v1",
+  "gate": true,
+  "listing_title": "Tarro De Bolas De Hidrogel X 60.000 Unid",
+  "supplier_id": 55384,
+  "supplier": "Grupo GAJ",
+  "supplier_active": 80,
+  "same_first_word": {
+   "word": "tarro",
+   "n": 0,
+   "examples": []
+  }
+ },
+ {
+  "source": "azar-Cocina",
+  "categoria_plan": "Cocina",
+  "cluster_id": 743568,
+  "pid": 2238716,
+  "title": "jarra borosilicato 1,8 lts tapa acero re",
+  "categoria": "Cocina",
+  "v1_kind": "hero",
+  "v1_version": "tipo-v1",
+  "gate": true,
+  "listing_title": "jarra borosilicato 1,8 lts tapa acero re",
+  "supplier_id": 965595,
+  "supplier": "comercializadora el Hueco",
+  "supplier_active": 138,
+  "same_first_word": {
+   "word": "jarra",
+   "n": 8,
+   "examples": [
+    "jarra acero inoxidable 1l ref jhil-304",
+    "jarra borosilicato 1,5 lts, c/tapa acero",
+    "jarra borosilicato 2 lts tapa acero ref",
+    "jarra borosilicato c/tapa 800ml ref 1550",
+    "jarra borosilicato especial para filtrad",
+    "jarra doble pared borosilicato coctelero",
+    "jarra infusora de borosilicato , acero 3",
+    "jarra medidora borosilicato 100ml m/mad"
+   ]
+  }
+ },
+ {
+  "source": "azar-Jugueteria",
+  "categoria_plan": "Jugueteria",
+  "cluster_id": 702275,
+  "pid": 1992681,
+  "title": "robot musical con luz y movimiento",
+  "categoria": "Jugueteria",
+  "v1_kind": "catalog",
+  "v1_version": "tipo-v1",
+  "gate": true,
+  "listing_title": "Robot Musical Con Luz Y Movimiento",
+  "supplier_id": 8705,
+  "supplier": "Soluciones Shop",
+  "supplier_active": 1519,
+  "same_first_word": {
+   "word": "robot",
+   "n": 0,
+   "examples": []
+  }
+ },
+ {
+  "source": "azar-Jugueteria",
+  "categoria_plan": "Jugueteria",
+  "cluster_id": 692904,
+  "pid": 1933230,
+  "title": "moto gp de carrera de metal coleccionabl",
+  "categoria": "Jugueteria",
+  "v1_kind": "hero",
+  "v1_version": "tipo-v1",
+  "gate": true,
+  "listing_title": "Moto Gp De Carrera De Metal Coleccionabl",
+  "supplier_id": 12108,
+  "supplier": "Alanashop",
+  "supplier_active": 7222,
+  "same_first_word": {
+   "word": "moto",
+   "n": 28,
+   "examples": [
+    "Motocicleta Moto Carreras Deportivas Col",
+    "Motocicleta Moto Carreras Deportivas Col",
+    "Motocicleta Moto Carreras Deportivas Col",
+    "Motocicleta Moto Carreras Deportivas Col",
+    "Moto Deportiva Coleccionable Juguete Niñ",
+    "Moto Deportiva Coleccionable Juguete Niñ",
+    "Moto Deportiva Coleccionable Juguete Niñ",
+    "Moto Deportiva Juguete Armable Didactico"
+   ]
+  }
+ },
+ {
+  "source": "azar-Jugueteria",
+  "categoria_plan": "Jugueteria",
+  "cluster_id": 691578,
+  "pid": 1925247,
+  "title": "sonajero pato peluche felpa juguete bebe",
+  "categoria": "Jugueteria",
+  "v1_kind": "catalog",
+  "v1_version": "tipo-v1",
+  "gate": true,
+  "listing_title": "Sonajero Pato Peluche Felpa Juguete Bebe",
+  "supplier_id": 12108,
+  "supplier": "Alanashop",
+  "supplier_active": 7222,
+  "same_first_word": {
+   "word": "sonajero",
+   "n": 27,
+   "examples": [
+    "Sonajero Carro Leon Juguete Interactivo",
+    "Sonajero Dinosaurio Estimulación Tempran",
+    "Sonajero Dinosaurio Estimulación Tempran",
+    "Sonajero Estimulación Temprana Bebé Jugu",
+    "Sonajero Estimulación Temprana Bebé Jugu",
+    "Sonajero Estimulación Temprana Bebé Jugu",
+    "Sonajero Estimulación Temprana Bebé Jugu",
+    "Sonajero Maraca Estimulación Temprana Be"
+   ]
+  }
+ },
+ {
+  "source": "azar-Jugueteria",
+  "categoria_plan": "Jugueteria",
+  "cluster_id": 750591,
+  "pid": 2270089,
+  "title": "lego porta combate",
+  "categoria": "Jugueteria",
+  "v1_kind": "catalog",
+  "v1_version": "tipo-v1",
+  "gate": true,
+  "listing_title": "lego porta combate",
+  "supplier_id": 657885,
+  "supplier": "casuality colombia",
+  "supplier_active": 42,
+  "same_first_word": {
+   "word": "lego",
+   "n": 2,
+   "examples": [
+    "LEGO DISEÑOS DISNEY",
+    "LEGO LEGENDARY DEPORTIVO 405 PIEZAS"
+   ]
+  }
+ },
+ {
+  "source": "azar-Jugueteria",
+  "categoria_plan": "Jugueteria",
+  "cluster_id": 670264,
+  "pid": 1723925,
+  "title": "lego grande diferentes motivos 3000 piez",
+  "categoria": "Jugueteria",
+  "v1_kind": "hero",
+  "v1_version": "tipo-v1",
+  "gate": true,
+  "listing_title": "LEGO GRANDE DIFERENTES MOTIVOS 3000 PIEZ",
+  "supplier_id": 469966,
+  "supplier": "KETAL BUSINESS",
+  "supplier_active": 305,
+  "same_first_word": {
+   "word": "lego",
+   "n": 0,
+   "examples": []
+  }
+ },
+ {
+  "source": "azar-Jugueteria",
+  "categoria_plan": "Jugueteria",
+  "cluster_id": 691786,
+  "pid": 1926151,
+  "title": "helicoptero de combate militar 3 en 1 ar",
+  "categoria": "Jugueteria",
+  "v1_kind": "hero",
+  "v1_version": "tipo-v1",
+  "gate": true,
+  "listing_title": "Helicoptero De Combate Militar 3 En 1 Ar",
+  "supplier_id": 12108,
+  "supplier": "Alanashop",
+  "supplier_active": 7222,
+  "same_first_word": {
+   "word": "helicoptero",
+   "n": 9,
+   "examples": [
+    "Helicoptero Andadera Arrastre Juguete Ni",
+    "Helicoptero Andadera Arrastre Juguete Ni",
+    "Helicoptero Juguete Armable Interactivo",
+    "Helicoptero Juguete Luces Sonido",
+    "Helicoptero Juguete Multicolor De Cuerda",
+    "Helicoptero Juguete Multicolor De Cuerda",
+    "Helicoptero Juguete Multicolor De Cuerda",
+    "Helicoptero Policia Luces Sonido Movimie"
+   ]
+  }
+ },
+ {
+  "source": "azar-Jugueteria",
+  "categoria_plan": "Jugueteria",
+  "cluster_id": 619589,
+  "pid": 290768,
+  "title": "placa base lego 25x25 color gris oscuro",
+  "categoria": "Jugueteria",
+  "v1_kind": "hero",
+  "v1_version": "tipo-v1",
+  "gate": true,
+  "listing_title": "PLACA BASE LEGO 25X25 COLOR GRIS OSCURO",
+  "supplier_id": 21746,
+  "supplier": "EXCLUSIVITY GADGETS",
+  "supplier_active": 12,
+  "same_first_word": {
+   "word": "placa",
+   "n": 2,
+   "examples": [
+    "PLACA BASE LEGO 25X25 COLOR GRIS CLARO",
+    "PLACA BASE LEGO 25X25 COLOR VERDE"
+   ]
+  }
+ },
+ {
+  "source": "azar-Jugueteria",
+  "categoria_plan": "Jugueteria",
+  "cluster_id": 702876,
+  "pid": 1996326,
+  "title": "stitch en patineta a control remoto",
+  "categoria": "Jugueteria",
+  "v1_kind": "hero",
+  "v1_version": "tipo-v1",
+  "gate": true,
+  "listing_title": "Stitch en Patineta a Control Remoto",
+  "supplier_id": 155146,
+  "supplier": "JM Importaciones",
+  "supplier_active": 158,
+  "same_first_word": {
+   "word": "stitch",
+   "n": 0,
+   "examples": []
+  }
+ },
+ {
+  "source": "azar-Jugueteria",
+  "categoria_plan": "Jugueteria",
+  "cluster_id": 689419,
+  "pid": 1911397,
+  "title": "agenda anime kuromi diario multicolor po",
+  "categoria": "Jugueteria",
+  "v1_kind": "catalog",
+  "v1_version": "tipo-v1",
+  "gate": true,
+  "listing_title": "Agenda Anime Kuromi Diario Multicolor Po",
+  "supplier_id": 12108,
+  "supplier": "Alanashop",
+  "supplier_active": 7222,
+  "same_first_word": {
+   "word": "agenda",
+   "n": 86,
+   "examples": [
+    "Agenda Anime Astronauta Diario Multicolo",
+    "Agenda Anime Astronauta Diario Multicolo",
+    "Agenda Anime Astronauta Diario Multicolo",
+    "Agenda Anime Astronauta Diario Multicolo",
+    "Agenda Anime Cinnamoroll Diario Multicol",
+    "Agenda Anime Cinnamoroll Diario Multicol",
+    "Agenda Anime Comida Rapida Diario Portab",
+    "Agenda Anime Comida Rapida Diario Portab"
+   ]
+  }
+ },
+ {
+  "source": "azar-Jugueteria",
+  "categoria_plan": "Jugueteria",
+  "cluster_id": 708503,
+  "pid": 2037207,
+  "title": "lanzador de trompo f733",
+  "categoria": "Jugueteria",
+  "v1_kind": "hero",
+  "v1_version": "tipo-v1",
+  "gate": true,
+  "listing_title": "LANZADOR DE TROMPO F733",
+  "supplier_id": 35040,
+  "supplier": "DTS IMPORTADORES",
+  "supplier_active": 1860,
+  "same_first_word": {
+   "word": "lanzador",
+   "n": 1,
+   "examples": [
+    "LANZADOR DE MESA"
+   ]
+  }
+ },
+ {
+  "source": "azar-Vehículos",
+  "categoria_plan": "Vehículos",
+  "cluster_id": 640952,
+  "pid": 849568,
+  "title": "guarda cadena nkd",
+  "categoria": "Vehículos",
+  "v1_kind": "catalog",
+  "v1_version": "tipo-v1",
+  "gate": true,
+  "listing_title": "GUARDA CADENA NKD",
+  "supplier_id": 218726,
+  "supplier": "MOTO STEEL SAS",
+  "supplier_active": 2411,
+  "same_first_word": {
+   "word": "guarda",
+   "n": 135,
+   "examples": [
+    "GUARDA BARRO DELANTERO SYM ADXTG 150 PAR",
+    "GUARDA BARRO FZ3.0",
+    "GUARDA BARRO HUNK 125R",
+    "GUARDA BARRO HUNK 125R 3D",
+    "GUARDA BARRO LATERAL GIXXER 150 FI - 250",
+    "GUARDA BARRO LATERAL GIXXER 150FI -250",
+    "GUARDA BARRO LATERAL GIXXER 150FI-250 3D",
+    "GUARDA BARRO LATERAL GIXXER150 FI-250 3D"
+   ]
+  }
+ },
+ {
+  "source": "azar-Vehículos",
+  "categoria_plan": "Vehículos",
+  "cluster_id": 641165,
+  "pid": 849971,
+  "title": "protector bomba trasera dominar 2.0",
+  "categoria": "Vehículos",
+  "v1_kind": "catalog",
+  "v1_version": "tipo-v1",
+  "gate": true,
+  "listing_title": "PROTECTOR BOMBA TRASERA DOMINAR 2.0",
+  "supplier_id": 218726,
+  "supplier": "MOTO STEEL SAS",
+  "supplier_active": 2411,
+  "same_first_word": {
+   "word": "protector",
+   "n": 258,
+   "examples": [
+    "PROTECTOR ABS DR 160",
+    "PROTECTOR ACELERADOR DR 160",
+    "PROTECTOR ACELERADOR DR 160 3D",
+    "PROTECTOR AMORTIGUADORES BWS X - FI",
+    "PROTECTOR BOMBA DELANTERA AEROX 155",
+    "PROTECTOR BOMBA DELANTERA AGILITY",
+    "PROTECTOR BOMBA DELANTERA APACHE 310RR",
+    "PROTECTOR BOMBA DELANTERA APACHE RAIDER"
+   ]
+  }
+ },
+ {
+  "source": "azar-Vehículos",
+  "categoria_plan": "Vehículos",
+  "cluster_id": 719074,
+  "pid": 2116720,
+  "title": "bomba trasera plana dr 160",
+  "categoria": "Vehículos",
+  "v1_kind": "catalog",
+  "v1_version": "tipo-v1",
+  "gate": true,
+  "listing_title": "BOMBA TRASERA PLANA DR 160",
+  "supplier_id": 218726,
+  "supplier": "MOTO STEEL SAS",
+  "supplier_active": 2411,
+  "same_first_word": {
+   "word": "bomba",
+   "n": 67,
+   "examples": [
+    "BOMBA DELANTERA AKT DINAMYK RX ( PAR )",
+    "BOMBA DELANTERA AKT TT",
+    "BOMBA DELANTERA CF DUAL 250",
+    "BOMBA DELANTERA CF DUAL 250 3D",
+    "BOMBA DELANTERA NS 160 PRO",
+    "BOMBA DELANTERA NS 160 PRO 3D",
+    "BOMBA FRENO DELANTERA NS 400Z",
+    "BOMBA FRENO DELANTERA NS 400Z 3D"
+   ]
+  }
+ },
+ {
+  "source": "azar-Vehículos",
+  "categoria_plan": "Vehículos",
+  "cluster_id": 641010,
+  "pid": 849636,
+  "title": "farola pulsar n 160 250",
+  "categoria": "Vehículos",
+  "v1_kind": "hero",
+  "v1_version": "tipo-v1",
+  "gate": true,
+  "listing_title": "FAROLA PULSAR N 160 - 250",
+  "supplier_id": 218726,
+  "supplier": "MOTO STEEL SAS",
+  "supplier_active": 2411,
+  "same_first_word": {
+   "word": "farola",
+   "n": 33,
+   "examples": [
+    "FAROLA AX4 ABS 3D",
+    "FAROLA BOXER",
+    "FAROLA BOXER 125",
+    "FAROLA BOXER CT 100",
+    "FAROLA DOMINAR",
+    "FAROLA FZ 2.0",
+    "FAROLA FZ 2.0",
+    "FAROLA FZ 3.0"
+   ]
+  }
+ },
+ {
+  "source": "azar-Vehículos",
+  "categoria_plan": "Vehículos",
+  "cluster_id": 664379,
+  "pid": 1638776,
+  "title": "refrigerante radiador simoniz galon",
+  "categoria": "Vehículos",
+  "v1_kind": "hero",
+  "v1_version": "tipo-v1",
+  "gate": true,
+  "listing_title": "REFRIGERANTE RADIADOR SIMONIZ GALON",
+  "supplier_id": 245925,
+  "supplier": "IPBK_MOTORS",
+  "supplier_active": 285,
+  "same_first_word": {
+   "word": "refrigerante",
+   "n": 2,
+   "examples": [
+    "Refrigerante 2 litros mas cera brillo",
+    "Refrigerante 2 litros simoniz"
+   ]
+  }
+ },
+ {
+  "source": "azar-Vehículos",
+  "categoria_plan": "Vehículos",
+  "cluster_id": 682619,
+  "pid": 1867687,
+  "title": "guarda cadena gn 125 3d",
+  "categoria": "Vehículos",
+  "v1_kind": "catalog",
+  "v1_version": "tipo-v1",
+  "gate": true,
+  "listing_title": "GUARDA CADENA GN 125 3D",
+  "supplier_id": 218726,
+  "supplier": "MOTO STEEL SAS",
+  "supplier_active": 2411,
+  "same_first_word": {
+   "word": "guarda",
+   "n": 135,
+   "examples": [
+    "GUARDA BARRO DELANTERO SYM ADXTG 150 PAR",
+    "GUARDA BARRO FZ3.0",
+    "GUARDA BARRO HUNK 125R",
+    "GUARDA BARRO HUNK 125R 3D",
+    "GUARDA BARRO LATERAL GIXXER 150 FI - 250",
+    "GUARDA BARRO LATERAL GIXXER 150FI -250",
+    "GUARDA BARRO LATERAL GIXXER 150FI-250 3D",
+    "GUARDA BARRO LATERAL GIXXER150 FI-250 3D"
+   ]
+  }
+ },
+ {
+  "source": "azar-Vehículos",
+  "categoria_plan": "Vehículos",
+  "cluster_id": 640947,
+  "pid": 849563,
+  "title": "filtro aceite honda twister 300",
+  "categoria": "Vehículos",
+  "v1_kind": "hero",
+  "v1_version": "tipo-v1",
+  "gate": true,
+  "listing_title": "FILTRO ACEITE HONDA TWISTER 300",
+  "supplier_id": 218726,
+  "supplier": "MOTO STEEL SAS",
+  "supplier_active": 2411,
+  "same_first_word": {
+   "word": "filtro",
+   "n": 16,
+   "examples": [
+    "FILTRO ACEITE DOMINAR 400 - 2.0",
+    "FILTRO ACEITE FZ 2.0",
+    "FILTRO ACEITE FZ 25",
+    "FILTRO ACEITE GIXXER 250",
+    "FILTRO ACEITE HONDA TWISTER 300",
+    "FILTRO ACEITE KTM",
+    "FILTRO ACEITE MT15 REF1",
+    "FILTRO ACEITE MT15 REF2"
+   ]
+  }
+ },
+ {
+  "source": "azar-Vehículos",
+  "categoria_plan": "Vehículos",
+  "cluster_id": 664669,
+  "pid": 1643449,
+  "title": "banda freno boxer baj",
+  "categoria": "Vehículos",
+  "v1_kind": "hero",
+  "v1_version": "tipo-v1",
+  "gate": true,
+  "listing_title": "BANDA FRENO BOXER CT100 BAJ 31151060-DTJ",
+  "supplier_id": 318232,
+  "supplier": "HO Speedshopmedellin",
+  "supplier_active": 197,
+  "same_first_word": {
+   "word": "banda",
+   "n": 2,
+   "examples": [
+    "BANDA FRENO BOXER CT 100 BAJAJ ORIGINAL",
+    "BANDA FRENO PULSAR 180  BAJAJ ORIGINAL 3"
+   ]
+  }
+ },
+ {
+  "source": "azar-Vehículos",
+  "categoria_plan": "Vehículos",
+  "cluster_id": 653244,
+  "pid": 1264473,
+  "title": "kit mantenimiento de cadena 2",
+  "categoria": "Vehículos",
+  "v1_kind": "hero",
+  "v1_version": "tipo-v1",
+  "gate": true,
+  "listing_title": "Kit: Mantenimiento de cadena 2",
+  "supplier_id": 30068,
+  "supplier": "Dissan Store Col",
+  "supplier_active": 9,
+  "same_first_word": {
+   "word": "kit:",
+   "n": 1,
+   "examples": [
+    "KIT: Mantenimiento Cadenas Premium"
+   ]
+  }
+ },
+ {
+  "source": "azar-Vehículos",
+  "categoria_plan": "Vehículos",
+  "cluster_id": 661320,
+  "pid": 1581499,
+  "title": "gato lateral boxer ct 100",
+  "categoria": "Vehículos",
+  "v1_kind": "hero",
+  "v1_version": "tipo-v1",
+  "gate": true,
+  "listing_title": "GATO LATERAL BOXER CT 100 DL161048",
+  "supplier_id": 318232,
+  "supplier": "HO Speedshopmedellin",
+  "supplier_active": 197,
+  "same_first_word": {
+   "word": "gato",
+   "n": 2,
+   "examples": [
+    "GATO LATERAL BOXER CT 100/125 DY113200",
+    "GATO LATERAL PULSAR 150/200 NS JL113201"
+   ]
+  }
+ }
+]

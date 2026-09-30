@@ -1,0 +1,173 @@
+idx,cluster_id,etiqueta,dudoso,nota
+0,707005,H,,amuleto esotérico
+1,697286,H,,pincel de maquillaje
+2,724429,H,,lip gloss (producto cosmético)
+3,695621,V,,body splash: fragancia (colonias = variedad)
+4,724926,V,,body mist de aroma coco: fragancia
+5,726675,V,,bolso de yute (bolsos = variedad)
+6,731860,H,,tratamiento capilar Skala
+7,724355,H,,pestañina
+8,679286,H,,exfoliante (aroma = variante del mismo producto)
+9,708305,H,,jabón aclarante de glúteos (uso)
+10,646600,H,,jabón de feromonas; ADMA vende 58 productos distintos
+11,646601,H,,jabón de feromonas
+12,737065,H,,suplemento en jarabe
+13,729641,H,,suplemento
+14,736419,H,,acondicionador
+15,736237,H,,suplemento natural
+16,657263,H,,té
+17,728397,H,,suplemento
+18,737101,H,,suplemento
+19,745518,H,,suplemento
+20,731100,H,,tratamiento antirreflujo
+21,736166,H,,jarabe
+22,699445,H,,accesorio de termo
+23,733721,H,,suplemento
+24,719094,H,,jarabe
+25,686964,H,,spray para el dolor
+26,732203,H,,suplemento
+27,739546,H,,gotas; la línea «Gotas X» tiene usos distintos
+28,747147,H,,suplemento
+29,734080,H,,suplemento
+30,747341,H,,suplemento
+31,704067,H,,suplemento
+32,633488,I,,cuellero de barbería: insumo de peluquería
+33,724673,H,,sérum
+34,660422,H,,suplemento
+35,746908,H,,rubor
+36,717619,I,1,proveedor agro-veterinario; probable vitamina veterinaria
+37,624165,H,,cuña inflable para abrir puertas
+38,687227,H,1,herramienta de electricista (no es repuesto)
+39,620729,H,1,limpiador en aerosol (consumible de uso general)
+40,725646,H,,toallero
+41,643412,H,,cautín (herramienta)
+42,692924,I,,balde recolector agrícola
+43,705371,H,1,careta de protección (herramienta / EPP)
+44,642558,H,,cautín
+45,671659,I,,válvula solenoide
+46,723819,I,,tapa de tanque de fumigadora TU26
+47,646975,I,,mimbre por rollo
+48,613073,H,,adhesivo reflectivo para carro
+49,635858,V,,cases por diseño para iPhone
+50,621415,V,,estuche por modelo de celular
+51,630334,H,,soplete de cocina
+52,646687,V,,case por diseño
+53,752303,H,,aire comprimido
+54,637357,V,,case de iPhone
+55,610765,V,,carcasa por modelo
+56,619394,V,,funda por modelo
+57,750580,V,,peluche por personaje; el proveedor tiene 26 peluches
+58,690426,I,1,tarjeta adaptadora (componente de PC)
+59,722759,V,,carcasa de MacBook por modelo
+60,696331,V,,llavero de tractor por marca
+61,635957,H,,desmanchador de pisos
+62,726806,H,,abrebotellas
+63,645199,H,,cordones elásticos
+64,697420,H,,brilla pisos
+65,733533,V,,individuales por diseño
+66,622961,V,1,fruta decorativa de cerámica (decoración de catálogo)
+67,695399,V,,cuadro navideño 01
+68,738322,V,,individuales por diseño
+69,738075,V,,papel estilo vitral por diseño
+70,691417,V,,llavero de tractor por marca
+71,738706,H,,limpiador
+72,719842,H,,módem portátil
+73,658079,V,,peluche
+74,688669,H,,escarchador de micheladas
+75,702497,I,,batería sellada 12 V de repuesto para alarma
+76,732589,H,,combo proyector
+77,619434,V,,funda por modelo
+78,725865,H,1,parlante con forma de tractor
+79,617325,V,,funda por modelo y personaje
+80,729086,V,1,teléfono Xiaomi (modelos intercambiables)
+81,664738,H,,cargador
+82,716130,V,,vinilo estilo vitral por diseño
+83,620441,V,,funda para control remoto por modelo de TV
+84,661056,V,,ropa de cama (tendidos = variedad)
+85,685963,V,,móvil decorativo por diseño
+86,665749,V,,decorativo por diseño
+87,689379,V,,agenda por diseño
+88,665739,V,,decorativo por diseño
+89,657892,V,1,velo para cortina (textil de hogar)
+90,707423,V,,individuales
+91,665793,V,,decorativo por diseño
+92,735468,H,,gato hidráulico (herramienta)
+93,675684,H,1,bota pantanera (calzado de trabajo)
+94,744633,I,,batería para fumigadora (repuesto)
+95,659398,H,,lijadora (herramienta)
+96,718196,H,1,probador de sensores (herramienta de mecánico)
+97,743873,V,1,navaja; el proveedor tiene 11 modelos
+98,642557,H,,cautín
+99,638274,H,,pinzas
+100,733108,I,1,proveedor agro-veterinario; complejo B probablemente veterinario
+101,726107,I,1,hormiguicida agrícola (arrieras)
+102,739608,H,,champú
+103,627095,H,,champú
+104,610604,H,,base de maquillaje
+105,716551,H,,sérum
+106,724631,H,,polvos
+107,724915,H,,pegante de pestañas
+108,724664,V,1,paleta de sombras; el proveedor tiene 47 sombras
+109,647825,H,,aclarante capilar
+110,691135,H,,set capilar
+111,699869,V,1,paleta de sombras
+112,647378,H,,cera cubre canas
+113,727062,H,,suplemento
+114,617803,H,,jabón de barba
+115,737047,H,,propóleo
+116,728407,H,,suplemento
+117,672999,H,,combo CBD
+118,717776,H,,fibra
+119,747942,H,,gotas digestivas
+120,611051,H,,fibra
+121,742374,H,,jarabe de colágeno
+122,747452,V,1,bálsamo labial en 5 sabores (misma línea)
+123,744230,H,,gomitas para várices
+124,746402,H,,papeles absorbentes
+125,697104,H,,suplemento
+126,653266,H,,suplemento
+127,737966,H,,multivitamínico
+128,729174,H,,parches para acné
+129,729598,H,,crema dental
+130,730895,H,,moringa
+131,702042,H,,contorno de ojos
+132,647636,V,,delantal escolar por personaje
+133,725673,V,,poncho estampado con un cantante
+134,661862,H,,sostén de espalda descubierta (función)
+135,726815,V,,topo de plata por diseño
+136,711864,V,1,paleta (maquillaje)
+137,636955,V,,buso (prenda)
+138,657847,V,,buso navideño estampado
+139,647630,V,,delantal escolar por personaje
+140,690960,V,,camiseta de banda
+141,671315,V,,manga (libro)
+142,742459,H,,jarra medidora
+143,657310,H,,perilla de palanca de cambios
+144,690062,H,,cuchara de cocina
+145,686446,I,,tapa de repuesto de licuadora Oster
+146,662709,H,,separador de huevo
+147,711001,H,,cuchara escurridora
+148,742544,I,1,cucharas de helado por cajas (insumo de heladería)
+149,623924,H,,jabón en hojas
+150,704379,H,,bolas de hidrogel
+151,743568,H,,jarra
+152,702275,H,,robot musical
+153,692904,V,,moto de colección por modelo
+154,691578,V,,sonajero por diseño; el proveedor tiene 27
+155,750591,V,,set de bloques por modelo
+156,670264,V,,set de bloques
+157,691786,V,1,helicóptero armable por modelo
+158,619589,V,1,placa base de bloques por color
+159,702876,H,,Stitch en patineta a control remoto
+160,689419,V,,agenda por personaje
+161,708503,H,,lanzador de trompo
+162,640952,I,,guarda cadena de moto por modelo (NKD)
+163,641165,I,,protector de bomba de moto por modelo
+164,719074,I,,bomba de freno de moto por modelo
+165,641010,I,,farola de moto por modelo
+166,664379,H,,refrigerante de radiador
+167,682619,I,,guarda cadena de moto por modelo
+168,640947,I,,filtro de aceite de moto por modelo
+169,664669,I,,banda de freno de moto por modelo
+170,653244,H,,kit de mantenimiento de cadena
+171,661320,I,,gato lateral de moto por modelo

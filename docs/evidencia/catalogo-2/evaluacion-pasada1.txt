@@ -1,0 +1,60 @@
+
+## todo (172)
+sistema                               fuera P  fuera R    V P    V R    I P    I R  héroes ok  exact.
+tipo-v1                                 0.789    0.205  0.579  0.212   None    0.0   95/99      0.616
+tipo-v2                                 0.915    0.589  0.903  0.538  0.938  0.714   95/99      0.802
+tipo-v2 sin repuestos de vehículo       0.907    0.534    0.8  0.538  0.875  0.333   95/99      0.756
+
+## plan-cabeza (72)
+sistema                               fuera P  fuera R    V P    V R    I P    I R  héroes ok  exact.
+tipo-v1                                  None      0.0   None    0.0   None    0.0   47/47      0.653
+tipo-v2                                   1.0     0.68    1.0  0.722    1.0  0.571   47/47      0.889
+tipo-v2 sin repuestos de vehículo         1.0     0.68    1.0  0.722    1.0  0.571   47/47      0.889
+
+## azar por categoría (100)
+sistema                               fuera P  fuera R    V P    V R    I P    I R  héroes ok  exact.
+tipo-v1                                 0.789    0.312  0.579  0.324   None    0.0   48/52       0.59
+tipo-v2                                 0.867    0.542  0.833  0.441  0.917  0.786   48/52       0.74
+tipo-v2 sin repuestos de vehículo       0.846    0.458  0.682  0.441   0.75  0.214   48/52       0.66
+
+## sin dudosos
+sistema                               fuera P  fuera R    V P    V R    I P    I R  héroes ok  exact.
+tipo-v1                                  0.75    0.207    0.5   0.19   None    0.0   89/93      0.642
+tipo-v2                                 0.929    0.672  0.893  0.595    1.0  0.875   90/93      0.854
+tipo-v2 sin repuestos de vehículo       0.921    0.603  0.781  0.595    1.0  0.375   90/93      0.801
+
+## errores de tipo-v2 (etiqueta ≠ predicción)
+    3 V→H (v1 H) v1        pure dreams mini splash                             
+    4 V→H (v1 H) v1        shimmer body mist coconut 200ml gembliss            
+    5 V→H (v1 H) v1        bolsa en yute mirka                                 
+   32 I→H (v1 H) v1        cuellero barberia x5                                
+   36 I→H (v1 H) v1        sobre maiz vitaminico x10 tabletas                 (dudoso) 
+   42 I→H (v1 H) v1        balde recolector de 18 litros herragro              
+   57 V→H (v1 H) v1        peluche zorrito naranja con vestido                 
+   66 V→H (v1 H) v1        fruta manzana decorativa de cerámica pe            (dudoso) 
+   73 V→H (v1 H) v1        mono de peluche fc-chn                              
+   77 V→H (v1 H) v1        xioami mi 11 lite funda estuche forro kg            
+   80 V→H (v1 H) v1        xiaomi redmi note 15                               (dudoso) 
+   83 V→H (v1 H) v1        funda para control lg lite 2021                     
+   84 V→H (v1 H) v1        ropa de cama sleep confort set fundas               
+   85 V→H (v1 H) v1        móvil artesanal campana estrella decorat            
+   92 H→V (v1 V) v1        gato botella 4 ton industrial total                 
+   96 H→I (v1 H) insumo    probador de sensores de inductancia xa5            (dudoso) Componentes eléctricos y electrónicos
+  100 I→H (v1 H) v1        beltur multivitaminico complejo b                  (dudoso) 
+  101 I→H (v1 H) v1        matarriera mata hormigas                           (dudoso) 
+  108 V→H (v1 H) v1        sombra en polvo x12 urban paleta 12 to             (dudoso) 
+  122 V→H (v1 H) v1        lippie balm fresa montoc                           (dudoso) 
+  130 H→V (v1 V) v1        moringa oleifera suplemento natural 180c            
+  133 V→H (v1 H) v1        poncho mulera yeison jiménez                        
+  135 V→H (v1 H) v1        topo estrella plata 925                             
+  136 V→H (v1 H) v1        paleta artística x 32 gr                           (dudoso) 
+  137 V→H (v1 H) v1        buso en hilo para caballero                         
+  138 V→H (v1 H) v1        buso rojo navidad luces reno guirnaldas             
+  140 V→H (v1 H) v1        camiseta green day mano                             
+  141 V→H (v1 H) v1        death note 3                                        
+  148 I→H (v1 H) v1        cuchara helado x6 carton                           (dudoso) 
+  152 H→V (v1 V) v1        robot musical con luz y movimiento                  
+  153 V→H (v1 H) v1        moto gp de carrera de metal coleccionabl            
+  156 V→H (v1 H) v1        lego grande diferentes motivos 3000 piez            
+  157 V→H (v1 H) v1        helicoptero de combate militar 3 en 1 ar           (dudoso) 
+  158 V→H (v1 H) v1        placa base lego 25x25 color gris oscuro            (dudoso) 

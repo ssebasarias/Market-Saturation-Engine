@@ -1,0 +1,280 @@
+{
+  "build": "cv2.8",
+  "config": {
+    "version": "tipo-v2",
+    "line_min_models": 5,
+    "line_min_variety": 3,
+    "cluster_share": 0.5,
+    "form_share_max": 0.15,
+    "form_group_min": 10,
+    "group_base_family": 1000000,
+    "group_base_insumo": 1100000,
+    "group_base_line": 2000000,
+    "vehicle_parts": true,
+    "assortment_min": 8,
+    "agro_supplier_min": 10,
+    "agro_supplier_share": 0.25
+  },
+  "measure": {
+    "version": "tipo-v2",
+    "info": {
+      "identity_version": "sg-v2",
+      "universe": {
+        "version": "sg-v2",
+        "accounts": 7900,
+        "identities": 7690,
+        "listings": 215511
+      },
+      "winners": 142465,
+      "agro_suppliers": 2,
+      "listings_family": 12331,
+      "listings_insumo": 1968,
+      "lines": 447,
+      "listings_in_lines": 11340
+    },
+    "timing_s": {
+      "load_s": 0.8,
+      "classify_s": 15.0,
+      "decide_s": 2.0
+    },
+    "transitions": {
+      "sin medir → sin medir": 58720,
+      "hero → hero": 44653,
+      "catalog → catalog": 27681,
+      "sin medir → catalog": 4950,
+      "hero → catalog": 4617,
+      "hero → insumo": 890,
+      "catalog → insumo": 638,
+      "catalog → hero": 222,
+      "sin medir → insumo": 94
+    },
+    "transitions_deliverable": {
+      "sin medir → sin medir": 41887,
+      "hero → hero": 24850,
+      "catalog → catalog": 17563,
+      "sin medir → catalog": 3792,
+      "hero → catalog": 3094,
+      "hero → insumo": 620,
+      "catalog → insumo": 422,
+      "catalog → hero": 137,
+      "sin medir → insumo": 52
+    },
+    "rules": {
+      "v1": 65933,
+      "none": 58720,
+      "family": 8527,
+      "line": 7441,
+      "insumo": 1622,
+      "hero_use": 207,
+      "hero_form": 15
+    },
+    "top_groups": [
+      {
+        "kind": "catalog",
+        "label": "Bisutería y joyería",
+        "winners": 2699
+      },
+      {
+        "kind": "catalog",
+        "label": "Perfumes, colonias y splash",
+        "winners": 2058
+      },
+      {
+        "kind": "insumo",
+        "label": "Repuestos de moto y carro por modelo",
+        "winners": 1116
+      },
+      {
+        "kind": "catalog",
+        "label": "Ropa estampada: camisetas, busos, medias, disfraces",
+        "winners": 766
+      },
+      {
+        "kind": "catalog",
+        "label": "Libros",
+        "winners": 547
+      },
+      {
+        "kind": "catalog",
+        "label": "Ropa de cama y tendidos",
+        "winners": 513
+      },
+      {
+        "kind": "catalog",
+        "label": "Decoración: floreros, centros de mesa, adornos",
+        "winners": 493
+      },
+      {
+        "kind": "catalog",
+        "label": "Línea de variedad: reloj … (Alanashop)",
+        "winners": 425
+      },
+      {
+        "kind": "catalog",
+        "label": "Fundas y carcasas de celular",
+        "winners": 360
+      },
+      {
+        "kind": "catalog",
+        "label": "Vinilos y papel decorativo",
+        "winners": 272
+      },
+      {
+        "kind": "insumo",
+        "label": "Repuestos de máquinas y herramientas",
+        "winners": 265
+      },
+      {
+        "kind": "catalog",
+        "label": "Peluches de juguete",
+        "winners": 264
+      },
+      {
+        "kind": "catalog",
+        "label": "Llaveros",
+        "winners": 219
+      },
+      {
+        "kind": "catalog",
+        "label": "Línea de variedad: reloj … (KINO COMPANY SAS)",
+        "winners": 186
+      },
+      {
+        "kind": "catalog",
+        "label": "Línea de variedad: gorra … (Eladio)",
+        "winners": 173
+      },
+      {
+        "kind": "catalog",
+        "label": "Línea de variedad: sandalia … (Antorima)",
+        "winners": 171
+      },
+      {
+        "kind": "catalog",
+        "label": "Cuadros y láminas decorativas",
+        "winners": 152
+      },
+      {
+        "kind": "catalog",
+        "label": "Línea de variedad: camisa … (Deusero Camisas)",
+        "winners": 152
+      },
+      {
+        "kind": "insumo",
+        "label": "Agroquímicos y productos veterinarios",
+        "winners": 152
+      },
+      {
+        "kind": "catalog",
+        "label": "Línea de variedad: tenis … (Brothers Shoes)",
+        "winners": 147
+      },
+      {
+        "kind": "catalog",
+        "label": "Línea de variedad: conjunto … (Colombia moda Online)",
+        "winners": 115
+      },
+      {
+        "kind": "catalog",
+        "label": "Cuadernos y agendas",
+        "winners": 108
+      },
+      {
+        "kind": "catalog",
+        "label": "Línea de variedad: bolso … (GRAVIFLY)",
+        "winners": 99
+      },
+      {
+        "kind": "catalog",
+        "label": "Línea de variedad: camiseta pantalonetas oversize … (Zona Vip Urban)",
+        "winners": 93
+      },
+      {
+        "kind": "catalog",
+        "label": "Línea de variedad: reloj … (LA RELOJERIA)",
+        "winners": 80
+      },
+      {
+        "kind": "catalog",
+        "label": "Línea de variedad: enterizo … (Colombia moda Online)",
+        "winners": 79
+      },
+      {
+        "kind": "catalog",
+        "label": "Línea de variedad: camiseta oversize … (Zona Vip Urban)",
+        "winners": 71
+      },
+      {
+        "kind": "insumo",
+        "label": "Materiales a granel y empaques",
+        "winners": 68
+      },
+      {
+        "kind": "catalog",
+        "label": "Línea de variedad: chaqueta … (Colombia moda Online)",
+        "winners": 68
+      },
+      {
+        "kind": "catalog",
+        "label": "Línea de variedad: perfumes … (AROMA DE PRIMERA)",
+        "winners": 64
+      },
+      {
+        "kind": "catalog",
+        "label": "Línea de variedad: tenis … (Tentaciones)",
+        "winners": 63
+      },
+      {
+        "kind": "catalog",
+        "label": "Individuales y manteles",
+        "winners": 61
+      },
+      {
+        "kind": "catalog",
+        "label": "Línea de variedad: vestido … (Colombia moda Online)",
+        "winners": 58
+      },
+      {
+        "kind": "catalog",
+        "label": "Línea de variedad: tenis … (FANTASTIC SHOP)",
+        "winners": 58
+      },
+      {
+        "kind": "catalog",
+        "label": "Línea de variedad: tenis … (2024Store)",
+        "winners": 57
+      },
+      {
+        "kind": "catalog",
+        "label": "Línea de variedad: gorra … (PrintyHub)",
+        "winners": 54
+      },
+      {
+        "kind": "catalog",
+        "label": "Línea de variedad: conjunto … (DYG Distribuidora)",
+        "winners": 53
+      },
+      {
+        "kind": "catalog",
+        "label": "Línea de variedad: reloj … (GRAVIFLY)",
+        "winners": 53
+      },
+      {
+        "kind": "catalog",
+        "label": "Línea de variedad: reloj … (J-K STORE)",
+        "winners": 52
+      },
+      {
+        "kind": "catalog",
+        "label": "Línea de variedad: pijama … (Bryke kids Ropa infantil y disfraces)",
+        "winners": 50
+      }
+    ]
+  },
+  "written": {
+    "written": 83745,
+    "untouched": 58720
+  },
+  "timing_s_apply": 84.0,
+  "timing_s_total": 102.8
+}

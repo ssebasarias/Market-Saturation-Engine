@@ -1,0 +1,1399 @@
+[
+ {
+  "categoria": "Tecnologia",
+  "count": 6967,
+  "seconds": 9.64,
+  "type_version": "tipo-v2",
+  "type_counts": {
+   "low": 890,
+   "mid": 840,
+   "high": 1522,
+   "none": 5568,
+   "kind_catalog": 1845,
+   "kind_hero": 1609,
+   "kind_insumo": 8,
+   "kind_none": 5358,
+   "catalog_groups": 233
+  },
+  "rows": [
+   {
+    "cluster_id": 664738,
+    "title": "cabezote carga rapida vex original 20w",
+    "suppliers": [
+     "IMPONOVEDADES"
+    ],
+    "nivel": "muy_baja",
+    "type_kind": "hero",
+    "type_version": "tipo-v2",
+    "group_label": "cabezote carga rapida vex original 20w"
+   },
+   {
+    "cluster_id": 613073,
+    "title": "adhesivo refelectivo para carros",
+    "suppliers": [
+     "Commpralo"
+    ],
+    "nivel": "muy_baja",
+    "type_kind": "hero",
+    "type_version": "tipo-v2",
+    "group_label": "adhesivo de cuero"
+   },
+   {
+    "cluster_id": 630334,
+    "title": "soplete encendedor antorcha flameador fl",
+    "suppliers": [
+     "IMPONOVEDADES"
+    ],
+    "nivel": "muy_baja",
+    "type_kind": "hero",
+    "type_version": "tipo-v2",
+    "group_label": "soplete encendedor flameador recargable"
+   },
+   {
+    "cluster_id": 752303,
+    "title": "aire comprimido air duster 450ml",
+    "suppliers": [
+     "CC.ACCESORIOS"
+    ],
+    "nivel": "muy_baja",
+    "type_kind": "hero",
+    "type_version": "tipo-v2",
+    "group_label": "camo aire comprimido 5.5"
+   },
+   {
+    "cluster_id": 693781,
+    "title": "diadema d-40 sonido estéreo potente",
+    "suppliers": [
+     "FLY"
+    ],
+    "nivel": "muy_baja",
+    "type_kind": "hero",
+    "type_version": "tipo-v2",
+    "group_label": "diadema d-40 sonido estéreo potente"
+   },
+   {
+    "cluster_id": 704074,
+    "title": "escudo pistola capitan america black day",
+    "suppliers": [
+     "One tech"
+    ],
+    "nivel": "muy_baja",
+    "type_kind": "hero",
+    "type_version": "tipo-v2",
+    "group_label": "escudo capitán américa gel"
+   },
+   {
+    "cluster_id": 717320,
+    "title": "tarjeta rastreadora de billetera objetos",
+    "suppliers": [
+     "Zococio tienda"
+    ],
+    "nivel": "muy_baja",
+    "type_kind": "hero",
+    "type_version": "tipo-v2",
+    "group_label": "tarjeta rastreadora de billetera objetos"
+   },
+   {
+    "cluster_id": 698873,
+    "title": "portajuegos cubo 16 card nintendo switch",
+    "suppliers": [
+     "TONATEK"
+    ],
+    "nivel": "muy_baja",
+    "type_kind": "hero",
+    "type_version": "tipo-v2",
+    "group_label": "portajuegos cubo 16 card nintendo switch"
+   },
+   {
+    "cluster_id": 725817,
+    "title": "despinador de cadena",
+    "suppliers": [
+     "Rueda Bikers"
+    ],
+    "nivel": "muy_baja",
+    "type_kind": "hero",
+    "type_version": "tipo-v2",
+    "group_label": "despinador de cadena"
+   },
+   {
+    "cluster_id": 700078,
+    "title": "joystick analogo antidrift para play 5",
+    "suppliers": [
+     "TONATEK"
+    ],
+    "nivel": "muy_baja",
+    "type_kind": "hero",
+    "type_version": "tipo-v2",
+    "group_label": "joystick analogo antidrift para play 5"
+   },
+   {
+    "cluster_id": 666734,
+    "title": "vntilador tiburon",
+    "suppliers": [
+     "Maties"
+    ],
+    "nivel": "muy_baja",
+    "type_kind": "hero",
+    "type_version": "tipo-v2",
+    "group_label": "tiburon control remoto"
+   },
+   {
+    "cluster_id": 658079,
+    "title": "mono de peluche fc-chn",
+    "suppliers": [
+     "tecnologia mundial el paisa"
+    ],
+    "nivel": "muy_baja",
+    "type_kind": "hero",
+    "type_version": "tipo-v2",
+    "group_label": "mono de peluche fc-chn"
+   },
+   {
+    "cluster_id": 729086,
+    "title": "xiaomi redmi note 15",
+    "suppliers": [
+     "Blackzone"
+    ],
+    "nivel": "muy_baja",
+    "type_kind": "hero",
+    "type_version": "tipo-v2",
+    "group_label": "xiaomi redmi note 15"
+   },
+   {
+    "cluster_id": 730956,
+    "title": "carcasa para ssd m 2 compatible con uasp",
+    "suppliers": [
+     "Astrid"
+    ],
+    "nivel": "muy_baja",
+    "type_kind": "hero",
+    "type_version": "tipo-v2",
+    "group_label": "carcasa para ssd m 2 compatible con uasp"
+   },
+   {
+    "cluster_id": 751590,
+    "title": "monitor magnético selfiecam hd",
+    "suppliers": [
+     "TOONS MAYORISTA"
+    ],
+    "nivel": "muy_baja",
+    "type_kind": "hero",
+    "type_version": "tipo-v2",
+    "group_label": "monitor magnético selfiecam hd"
+   },
+   {
+    "cluster_id": 719842,
+    "title": "modem wifi portátil 4g lte 5g",
+    "suppliers": [
+     "galviustech"
+    ],
+    "nivel": "muy_baja",
+    "type_kind": "hero",
+    "type_version": "tipo-v2",
+    "group_label": "modem wifi portátil"
+   },
+   {
+    "cluster_id": 741215,
+    "title": "bandeja deslizable negra escritorio",
+    "suppliers": [
+     "Twimo"
+    ],
+    "nivel": "muy_baja",
+    "type_kind": "hero",
+    "type_version": "tipo-v2",
+    "group_label": "bandeja de papel desechable redondo para"
+   },
+   {
+    "cluster_id": 705343,
+    "title": "funda carcasa asus rog ally xbox",
+    "suppliers": [
+     "TONATEK"
+    ],
+    "nivel": "muy_baja",
+    "type_kind": "hero",
+    "type_version": "tipo-v2",
+    "group_label": "funda carcasa samsung galaxy z fold 2"
+   },
+   {
+    "cluster_id": 716481,
+    "title": "mousepad para raton en forma de nube",
+    "suppliers": [
+     "Link Game"
+    ],
+    "nivel": "muy_baja",
+    "type_kind": "hero",
+    "type_version": "tipo-v2",
+    "group_label": "mousepad para raton en forma de nube"
+   },
+   {
+    "cluster_id": 689195,
+    "title": "combo tecnonnek sec nova",
+    "suppliers": [
+     "TECNONNEK NICOL"
+    ],
+    "nivel": "muy_baja",
+    "type_kind": "hero",
+    "type_version": "tipo-v2",
+    "group_label": "combo tecnonnek sec nova"
+   },
+   {
+    "cluster_id": 688669,
+    "title": "kit escarchador de micheladas",
+    "suppliers": [
+     "BGZ ONLINE"
+    ],
+    "nivel": "muy_baja",
+    "type_kind": "hero",
+    "type_version": "tipo-v2",
+    "group_label": "escarchador copas 3 niveles bar vasos"
+   },
+   {
+    "cluster_id": 732589,
+    "title": "combo cine en casa proyector x2 vasos",
+    "suppliers": [
+     "tecnologia mundial el paisa"
+    ],
+    "nivel": "muy_baja",
+    "type_kind": "hero",
+    "type_version": "tipo-v2",
+    "group_label": "combo cine en casa proyector x2 vasos"
+   },
+   {
+    "cluster_id": 725865,
+    "title": "tractor parlante new holland t8",
+    "suppliers": [
+     "Soluciones Shop"
+    ],
+    "nivel": "muy_baja",
+    "type_kind": "hero",
+    "type_version": "tipo-v2",
+    "group_label": "tractor parlante new holland t8"
+   },
+   {
+    "cluster_id": 747575,
+    "title": "combo dúo potencia total",
+    "suppliers": [
+     "TOONS MAYORISTA"
+    ],
+    "nivel": "muy_baja",
+    "type_kind": "hero",
+    "type_version": "tipo-v2",
+    "group_label": "combo dúo potencia total"
+   },
+   {
+    "cluster_id": 713974,
+    "title": "enfriador de celular gamer universal",
+    "suppliers": [
+     "PerduOutlet"
+    ],
+    "nivel": "muy_baja",
+    "type_kind": "hero",
+    "type_version": "tipo-v2",
+    "group_label": "maquina para aire frio c-7"
+   },
+   {
+    "cluster_id": 645371,
+    "title": "lector de código de barras bluetooth",
+    "suppliers": [
+     "Daseb Proveedor"
+    ],
+    "nivel": "muy_baja",
+    "type_kind": "hero",
+    "type_version": "tipo-v2",
+    "group_label": "lector escaner usb código de barras 1d"
+   },
+   {
+    "cluster_id": 742036,
+    "title": "toner mic mlt-d 111s para",
+    "suppliers": [
+     "ALHUM LTDA"
+    ],
+    "nivel": "muy_baja",
+    "type_kind": "hero",
+    "type_version": "tipo-v2",
+    "group_label": "toner generico para kyocera"
+   },
+   {
+    "cluster_id": 734226,
+    "title": "3 tapones para botella de vino",
+    "suppliers": [
+     "Importaciónes Magia"
+    ],
+    "nivel": "muy_baja",
+    "type_kind": "hero",
+    "type_version": "tipo-v2",
+    "group_label": "tapon sellador seguro dropi cup"
+   },
+   {
+    "cluster_id": 725755,
+    "title": "smart case magnético pro air 10.5",
+    "suppliers": [
+     "DIMEGATEC CIA"
+    ],
+    "nivel": "muy_baja",
+    "type_kind": "hero",
+    "type_version": "tipo-v2",
+    "group_label": "smart case ipad air 11 m2 m3 m4"
+   },
+   {
+    "cluster_id": 747536,
+    "title": "termo doble compartimiento lotso",
+    "suppliers": [
+     "hamilton"
+    ],
+    "nivel": "muy_baja",
+    "type_kind": "hero",
+    "type_version": "tipo-v2",
+    "group_label": "termo para gym doble compartimiento"
+   }
+  ]
+ },
+ {
+  "categoria": "Hogar",
+  "count": 6456,
+  "seconds": 2.65,
+  "type_version": "tipo-v2",
+  "type_counts": {
+   "low": 1179,
+   "mid": 789,
+   "high": 980,
+   "none": 5202,
+   "kind_catalog": 1672,
+   "kind_hero": 1568,
+   "kind_insumo": 22,
+   "kind_none": 4888,
+   "catalog_groups": 236
+  },
+  "rows": [
+   {
+    "cluster_id": 635957,
+    "title": "desmanchador de pisos y juntas ion",
+    "suppliers": [
+     "duvan"
+    ],
+    "nivel": "muy_baja",
+    "type_kind": "hero",
+    "type_version": "tipo-v2",
+    "group_label": "kit desmanchador de vidrios"
+   },
+   {
+    "cluster_id": 726806,
+    "title": "abre botellas",
+    "suppliers": [
+     "Todo Novedad Centro"
+    ],
+    "nivel": "muy_baja",
+    "type_kind": "hero",
+    "type_version": "tipo-v2",
+    "group_label": "abre latas em"
+   },
+   {
+    "cluster_id": 645199,
+    "title": "cordones elásticos broche sin amarrar",
+    "suppliers": [
+     "MVMarcas.com"
+    ],
+    "nivel": "muy_baja",
+    "type_kind": "hero",
+    "type_version": "tipo-v2",
+    "group_label": "juego amarrar los cordones"
+   },
+   {
+    "cluster_id": 697420,
+    "title": "brilla pisos lt",
+    "suppliers": [
+     "PINTÓN"
+    ],
+    "nivel": "muy_baja",
+    "type_kind": "hero",
+    "type_version": "tipo-v2",
+    "group_label": "brilla pisos aplicador pinton"
+   },
+   {
+    "cluster_id": 738706,
+    "title": "all cleaning rosa xlitro",
+    "suppliers": [
+     "Importaciones Diaz"
+    ],
+    "nivel": "muy_baja",
+    "type_kind": "hero",
+    "type_version": "tipo-v2",
+    "group_label": "all cleaning limpiador pisos y juntas"
+   },
+   {
+    "cluster_id": 646072,
+    "title": "álbum fotográfico neutro textura fotos",
+    "suppliers": [
+     "Alanashop"
+    ],
+    "nivel": "muy_baja",
+    "type_kind": "hero",
+    "type_version": "tipo-v2",
+    "group_label": "álbum fotográfico neutro textura fotos"
+   },
+   {
+    "cluster_id": 685963,
+    "title": "móvil artesanal campana estrella decorat",
+    "suppliers": [
+     "Alanashop"
+    ],
+    "nivel": "muy_baja",
+    "type_kind": "hero",
+    "type_version": "tipo-v2",
+    "group_label": "móvil artesanal campana estrella decorat"
+   },
+   {
+    "cluster_id": 711698,
+    "title": "porta servilletas copa y corazon",
+    "suppliers": [
+     "Worldsport.co"
+    ],
+    "nivel": "muy_baja",
+    "type_kind": "hero",
+    "type_version": "tipo-v2",
+    "group_label": "porta servilletas copa y corazon"
+   },
+   {
+    "cluster_id": 620441,
+    "title": "funda para control lg lite 2021",
+    "suppliers": [
+     "DEROCHA STORE SAS"
+    ],
+    "nivel": "muy_baja",
+    "type_kind": "hero",
+    "type_version": "tipo-v2",
+    "group_label": "funda para control lg lite 2021"
+   },
+   {
+    "cluster_id": 699163,
+    "title": "sombrillas labubu 8 motivos disponib",
+    "suppliers": [
+     "marketshop"
+    ],
+    "nivel": "muy_baja",
+    "type_kind": "hero",
+    "type_version": "tipo-v2",
+    "group_label": "sombrillas stich 4 motivos disponibles"
+   },
+   {
+    "cluster_id": 622087,
+    "title": "bandeja artesanal cuadrada 38x38cm",
+    "suppliers": [
+     "Fantasías New York"
+    ],
+    "nivel": "muy_baja",
+    "type_kind": "hero",
+    "type_version": "tipo-v2",
+    "group_label": "bandeja artesanal circular 40cm de diam"
+   },
+   {
+    "cluster_id": 708993,
+    "title": "rollos wpc",
+    "suppliers": [
+     "La bodega del PVC"
+    ],
+    "nivel": "muy_baja",
+    "type_kind": "hero",
+    "type_version": "tipo-v2",
+    "group_label": "rollos wpc"
+   },
+   {
+    "cluster_id": 745531,
+    "title": "multipelador de mango madera x2",
+    "suppliers": [
+     "Worldsport.co"
+    ],
+    "nivel": "muy_baja",
+    "type_kind": "hero",
+    "type_version": "tipo-v2",
+    "group_label": "multipelador de mango madera x2"
+   },
+   {
+    "cluster_id": 637161,
+    "title": "gabinete para baño inmensa publico",
+    "suppliers": [
+     "Inmensa"
+    ],
+    "nivel": "muy_baja",
+    "type_kind": "hero",
+    "type_version": "tipo-v2",
+    "group_label": "gabinete organizador cocina con puertas"
+   },
+   {
+    "cluster_id": 683941,
+    "title": "sobrecama termosellado cama king 2x2",
+    "suppliers": [
+     "Lencera San José"
+    ],
+    "nivel": "muy_baja",
+    "type_kind": "hero",
+    "type_version": "tipo-v2",
+    "group_label": "sobrecama termosellado cama doble"
+   },
+   {
+    "cluster_id": 634120,
+    "title": "bus portavasos chiva colombiana vasos",
+    "suppliers": [
+     "Alanashop"
+    ],
+    "nivel": "muy_baja",
+    "type_kind": "hero",
+    "type_version": "tipo-v2",
+    "group_label": "bus cootranshuila"
+   },
+   {
+    "cluster_id": 644473,
+    "title": "árbol cuarzo amatista encapsulado energe",
+    "suppliers": [
+     "Alanashop"
+    ],
+    "nivel": "muy_baja",
+    "type_kind": "hero",
+    "type_version": "tipo-v2",
+    "group_label": "árbol cuarzo amatista encapsulado energe"
+   },
+   {
+    "cluster_id": 642556,
+    "title": "asiento sanitario beige",
+    "suppliers": [
+     "Agrogar Distribuciones"
+    ],
+    "nivel": "muy_baja",
+    "type_kind": "hero",
+    "type_version": "tipo-v2",
+    "group_label": "asiento sanitario beige"
+   },
+   {
+    "cluster_id": 644470,
+    "title": "árbol cuarzo rosa amor encapsulado energ",
+    "suppliers": [
+     "Alanashop"
+    ],
+    "nivel": "muy_baja",
+    "type_kind": "hero",
+    "type_version": "tipo-v2",
+    "group_label": "árbol cuarzo amatista encapsulado energe"
+   },
+   {
+    "cluster_id": 648584,
+    "title": "ropon equipo millonarios doble",
+    "suppliers": [
+     "MC - HOGAR"
+    ],
+    "nivel": "muy_baja",
+    "type_kind": "hero",
+    "type_version": "tipo-v2",
+    "group_label": "ropon equipo millonarios doble"
+   },
+   {
+    "cluster_id": 622085,
+    "title": "bandeja artesanal ovalada 37x46",
+    "suppliers": [
+     "Fantasías New York"
+    ],
+    "nivel": "muy_baja",
+    "type_kind": "hero",
+    "type_version": "tipo-v2",
+    "group_label": "bandeja artesanal circular 40cm de diam"
+   },
+   {
+    "cluster_id": 626576,
+    "title": "album de fotos x240 hojas",
+    "suppliers": [
+     "Fantasías New York"
+    ],
+    "nivel": "muy_baja",
+    "type_kind": "hero",
+    "type_version": "tipo-v2",
+    "group_label": "album familiar x 20 hojas"
+   },
+   {
+    "cluster_id": 626604,
+    "title": "album familiar x 20 hojas",
+    "suppliers": [
+     "Fantasías New York"
+    ],
+    "nivel": "muy_baja",
+    "type_kind": "hero",
+    "type_version": "tipo-v2",
+    "group_label": "album familiar x 20 hojas"
+   },
+   {
+    "cluster_id": 685968,
+    "title": "móvil artesanal con estrella turca decor",
+    "suppliers": [
+     "Alanashop"
+    ],
+    "nivel": "muy_baja",
+    "type_kind": "hero",
+    "type_version": "tipo-v2",
+    "group_label": "móvil artesanal campana estrella decorat"
+   },
+   {
+    "cluster_id": 688963,
+    "title": "marcador probador billetes falsos luz uv",
+    "suppliers": [
+     "Alanashop"
+    ],
+    "nivel": "muy_baja",
+    "type_kind": "hero",
+    "type_version": "tipo-v2",
+    "group_label": "marcador probador billetes falsos portab"
+   },
+   {
+    "cluster_id": 688964,
+    "title": "marcador probador billetes falsos luz uv",
+    "suppliers": [
+     "Alanashop"
+    ],
+    "nivel": "muy_baja",
+    "type_kind": "hero",
+    "type_version": "tipo-v2",
+    "group_label": "marcador probador billetes falsos portab"
+   },
+   {
+    "cluster_id": 644476,
+    "title": "árbol cuarzo jade verde encapsulado ener",
+    "suppliers": [
+     "Alanashop"
+    ],
+    "nivel": "muy_baja",
+    "type_kind": "hero",
+    "type_version": "tipo-v2",
+    "group_label": "árbol cuarzo amatista encapsulado energe"
+   },
+   {
+    "cluster_id": 686597,
+    "title": "chimenea lujosa decortiva hogar",
+    "suppliers": [
+     "GRAVIFLY"
+    ],
+    "nivel": "muy_baja",
+    "type_kind": "hero",
+    "type_version": "tipo-v2",
+    "group_label": "chimenea decoracion hogar y eventos"
+   },
+   {
+    "cluster_id": 743780,
+    "title": "rollo wpc teka",
+    "suppliers": [
+     "La bodega del PVC"
+    ],
+    "nivel": "muy_baja",
+    "type_kind": "hero",
+    "type_version": "tipo-v2",
+    "group_label": "rollos wpc"
+   },
+   {
+    "cluster_id": 645337,
+    "title": "portaretrato fotos conejo rabbit niños p",
+    "suppliers": [
+     "Alanashop"
+    ],
+    "nivel": "muy_baja",
+    "type_kind": "hero",
+    "type_version": "tipo-v2",
+    "group_label": "portaretrato fotos conejo rabbit niños p"
+   }
+  ]
+ },
+ {
+  "categoria": "Herramientas",
+  "count": 2746,
+  "seconds": 2.4,
+  "type_version": "tipo-v2",
+  "type_counts": {
+   "low": 691,
+   "mid": 385,
+   "high": 326,
+   "none": 1883,
+   "kind_catalog": 331,
+   "kind_hero": 1015,
+   "kind_insumo": 208,
+   "kind_none": 1731,
+   "catalog_groups": 98
+  },
+  "rows": [
+   {
+    "cluster_id": 624165,
+    "title": "cuña bomba aire para abrir puerta carro",
+    "suppliers": [
+     "tienda gongo"
+    ],
+    "nivel": "muy_baja",
+    "type_kind": "hero",
+    "type_version": "tipo-v2",
+    "group_label": "cuña bomba aire para abrir puerta carro"
+   },
+   {
+    "cluster_id": 687227,
+    "title": "sonda pasacables pesca de cables",
+    "suppliers": [
+     "COMERCIALIZADORA SUKI S.A.S"
+    ],
+    "nivel": "muy_baja",
+    "type_kind": "hero",
+    "type_version": "tipo-v2",
+    "group_label": "sonda pasacables pesca de cables"
+   },
+   {
+    "cluster_id": 620729,
+    "title": "aerosol limpiador electrónico removedor",
+    "suppliers": [
+     "DEROCHA STORE SAS",
+     "Wopi Bodega"
+    ],
+    "nivel": "muy_baja",
+    "type_kind": "hero",
+    "type_version": "tipo-v2",
+    "group_label": "aerosol blanco mate"
+   },
+   {
+    "cluster_id": 725646,
+    "title": "toallero con ventosa y barra expandible",
+    "suppliers": [
+     "MUNDO TOTAL MEDELLIN"
+    ],
+    "nivel": "muy_baja",
+    "type_kind": "hero",
+    "type_version": "tipo-v2",
+    "group_label": "toallero con ventosa y barra expandible"
+   },
+   {
+    "cluster_id": 643412,
+    "title": "cautin maquina para soldaduras 30w profe",
+    "suppliers": [
+     "Wopi Bodega"
+    ],
+    "nivel": "muy_baja",
+    "type_kind": "hero",
+    "type_version": "tipo-v2",
+    "group_label": "cautin pistola para soldar premium"
+   },
+   {
+    "cluster_id": 692924,
+    "title": "balde recolector de 18 litros herragro",
+    "suppliers": [
+     "Agrogar Distribuciones"
+    ],
+    "nivel": "muy_baja",
+    "type_kind": "hero",
+    "type_version": "tipo-v2",
+    "group_label": "balde recolector agricola de 18 litros"
+   },
+   {
+    "cluster_id": 705371,
+    "title": "careta esmerilar policarbonato total",
+    "suppliers": [
+     "Ferreteria Ferreto"
+    ],
+    "nivel": "muy_baja",
+    "type_kind": "hero",
+    "type_version": "tipo-v2",
+    "group_label": "careta de protección"
+   },
+   {
+    "cluster_id": 642558,
+    "title": "cautin tipo lapiz de 60w naranja",
+    "suppliers": [
+     "Agrogar Distribuciones"
+    ],
+    "nivel": "muy_baja",
+    "type_kind": "hero",
+    "type_version": "tipo-v2",
+    "group_label": "cautin tipo lapiz de 60w naranja"
+   },
+   {
+    "cluster_id": 675684,
+    "title": "bota pantanera eco en pvc bellota",
+    "suppliers": [
+     "Agrogar Distribuciones"
+    ],
+    "nivel": "muy_baja",
+    "type_kind": "hero",
+    "type_version": "tipo-v2",
+    "group_label": "bota pantanera no 42 bellota"
+   },
+   {
+    "cluster_id": 646147,
+    "title": "guadañadora accesorios una bateria cyber",
+    "suppliers": [
+     "COLOMBIA DE COMPRAS TV"
+    ],
+    "nivel": "muy_baja",
+    "type_kind": "hero",
+    "type_version": "tipo-v2",
+    "group_label": "guadañadora 3 en 1 2 baterías acces cyber"
+   },
+   {
+    "cluster_id": 733002,
+    "title": "juego de extractores de tuercas 14 pcs",
+    "suppliers": [
+     "AGROTECNOLOGIA GROUP S.A.S."
+    ],
+    "nivel": "muy_baja",
+    "type_kind": "hero",
+    "type_version": "tipo-v2",
+    "group_label": "extractor de puntos negros y espinillas"
+   },
+   {
+    "cluster_id": 704755,
+    "title": "flexometro 8 metros 1und uniqflex cromad",
+    "suppliers": [
+     "Javier"
+    ],
+    "nivel": "muy_baja",
+    "type_kind": "hero",
+    "type_version": "tipo-v2",
+    "group_label": "flexometro 5m lufkin"
+   },
+   {
+    "cluster_id": 638274,
+    "title": "pinzas de precisión negras de 20cm",
+    "suppliers": [
+     "luis adrian"
+    ],
+    "nivel": "muy_baja",
+    "type_kind": "hero",
+    "type_version": "tipo-v2",
+    "group_label": "pinzas de precisión negras de 20cm"
+   },
+   {
+    "cluster_id": 718196,
+    "title": "probador de sensores de inductancia xa5",
+    "suppliers": [
+     "Bodega"
+    ],
+    "nivel": "muy_baja",
+    "type_kind": "hero",
+    "type_version": "tipo-v2",
+    "group_label": "probador de sensores de inductancia xa5"
+   },
+   {
+    "cluster_id": 718131,
+    "title": "balde de construccion 12 litros bellota",
+    "suppliers": [
+     "Agrogar Distribuciones"
+    ],
+    "nivel": "muy_baja",
+    "type_kind": "hero",
+    "type_version": "tipo-v2",
+    "group_label": "balde de construccion 8 litros bellota"
+   },
+   {
+    "cluster_id": 642557,
+    "title": "cautin tipo lapiz de 40w kit estudiante",
+    "suppliers": [
+     "Agrogar Distribuciones"
+    ],
+    "nivel": "muy_baja",
+    "type_kind": "hero",
+    "type_version": "tipo-v2",
+    "group_label": "cautin tipo lapiz de 60w naranja"
+   },
+   {
+    "cluster_id": 741128,
+    "title": "llave lvpl pared cuello flexible",
+    "suppliers": [
+     "Zupertools"
+    ],
+    "nivel": "muy_baja",
+    "type_kind": "hero",
+    "type_version": "tipo-v2",
+    "group_label": "llave lavaplatos pared cuello flexible"
+   },
+   {
+    "cluster_id": 652646,
+    "title": "tiralíneas plástico con gis y nivel 30 m",
+    "suppliers": [
+     "Distribuciones 55"
+    ],
+    "nivel": "muy_baja",
+    "type_kind": "hero",
+    "type_version": "tipo-v2",
+    "group_label": "tiralíneas plástico con gis 15 m 50 ft"
+   },
+   {
+    "cluster_id": 741130,
+    "title": "llave lvpl pared fija cromada",
+    "suppliers": [
+     "Zupertools"
+    ],
+    "nivel": "muy_baja",
+    "type_kind": "hero",
+    "type_version": "tipo-v2",
+    "group_label": "llave lavaplatos pared cuello flexible"
+   },
+   {
+    "cluster_id": 736023,
+    "title": "cuchilla titanio especial para porcelana",
+    "suppliers": [
+     "JK VARIEDADES"
+    ],
+    "nivel": "muy_baja",
+    "type_kind": "hero",
+    "type_version": "tipo-v2",
+    "group_label": "cuchilla orignal b d para vaso de plasti"
+   },
+   {
+    "cluster_id": 750832,
+    "title": "sensor para electro bomba con pesa uduke",
+    "suppliers": [
+     "Ferreteria Ferreto"
+    ],
+    "nivel": "muy_baja",
+    "type_kind": "hero",
+    "type_version": "tipo-v2",
+    "group_label": "sensor para electro bomba con pesa uduke"
+   },
+   {
+    "cluster_id": 659398,
+    "title": "lijadora de palma 4 3/8 x 4 indus total",
+    "suppliers": [
+     "Ferreteria Ferreto"
+    ],
+    "nivel": "muy_baja",
+    "type_kind": "hero",
+    "type_version": "tipo-v2",
+    "group_label": "lijadora palma 3 1/2 x 7 320w ind total"
+   },
+   {
+    "cluster_id": 705337,
+    "title": "confianza diaria candado hermex 36mm met",
+    "suppliers": [
+     "Galaxiatel Electronics"
+    ],
+    "nivel": "muy_baja",
+    "type_kind": "hero",
+    "type_version": "tipo-v2",
+    "group_label": "confianza diaria candado hermex 36mm met"
+   },
+   {
+    "cluster_id": 738116,
+    "title": "set clavos doble cabeza x40",
+    "suppliers": [
+     "¡Lo Quiero De Una!"
+    ],
+    "nivel": "muy_baja",
+    "type_kind": "hero",
+    "type_version": "tipo-v2",
+    "group_label": "clavos doble cabeza kit 50 drops"
+   },
+   {
+    "cluster_id": 716846,
+    "title": "prensa de banco 4 tipo europeo cabeza g",
+    "suppliers": [
+     "FERREIMPACTO SAS"
+    ],
+    "nivel": "muy_baja",
+    "type_kind": "hero",
+    "type_version": "tipo-v2",
+    "group_label": "prensa de banco 3 cabeza giratoria uyus"
+   },
+   {
+    "cluster_id": 740230,
+    "title": "clip fijacion corte madera fk",
+    "suppliers": [
+     "DTS IMPORTADORES"
+    ],
+    "nivel": "muy_baja",
+    "type_kind": "hero",
+    "type_version": "tipo-v2",
+    "group_label": "clips de fijación"
+   },
+   {
+    "cluster_id": 665595,
+    "title": "pala cuadrada 4 sin cabo bellota",
+    "suppliers": [
+     "Agrogar Distribuciones"
+    ],
+    "nivel": "muy_baja",
+    "type_kind": "hero",
+    "type_version": "tipo-v2",
+    "group_label": "pala cuadrada 2 sin cabo arama"
+   },
+   {
+    "cluster_id": 698090,
+    "title": "folder doblador metálico para máquina",
+    "suppliers": [
+     "MEROM SAS"
+    ],
+    "nivel": "muy_baja",
+    "type_kind": "hero",
+    "type_version": "tipo-v2",
+    "group_label": "folder doblador metálico para máquina"
+   },
+   {
+    "cluster_id": 712471,
+    "title": "podadora de ramas altas bellota",
+    "suppliers": [
+     "Zupertools"
+    ],
+    "nivel": "muy_baja",
+    "type_kind": "hero",
+    "type_version": "tipo-v2",
+    "group_label": "podadora de ramas altas bellota"
+   },
+   {
+    "cluster_id": 689488,
+    "title": "tijera ramas altas 21 herragro",
+    "suppliers": [
+     "Agrogar Distribuciones"
+    ],
+    "nivel": "muy_baja",
+    "type_kind": "hero",
+    "type_version": "tipo-v2",
+    "group_label": "tijera de poda cabo madera herragro"
+   }
+  ]
+ },
+ {
+  "categoria": "Belleza",
+  "count": 8078,
+  "seconds": 2.85,
+  "type_version": "tipo-v2",
+  "type_counts": {
+   "low": 2136,
+   "mid": 1373,
+   "high": 620,
+   "none": 5755,
+   "kind_catalog": 1806,
+   "kind_hero": 3252,
+   "kind_insumo": 0,
+   "kind_none": 4826,
+   "catalog_groups": 274
+  },
+  "rows": [
+   {
+    "cluster_id": 610604,
+    "title": "base 2 en 1 con aloe vera karité",
+    "suppliers": [
+     "Colibri"
+    ],
+    "nivel": "muy_baja",
+    "type_kind": "hero",
+    "type_version": "tipo-v2",
+    "group_label": "base karité con filtro solar y colageno"
+   },
+   {
+    "cluster_id": 660460,
+    "title": "nails nature repair x2",
+    "suppliers": [
+     "XPACEFY"
+    ],
+    "nivel": "muy_baja",
+    "type_kind": "hero",
+    "type_version": "tipo-v2",
+    "group_label": "nails repailing"
+   },
+   {
+    "cluster_id": 739608,
+    "title": "shampo quita sal",
+    "suppliers": [
+     "marketing globall"
+    ],
+    "nivel": "muy_baja",
+    "type_kind": "hero",
+    "type_version": "tipo-v2",
+    "group_label": "shampo antera"
+   },
+   {
+    "cluster_id": 650252,
+    "title": "dropi cup elevador de gluteos hip lift",
+    "suppliers": [
+     "ADMA"
+    ],
+    "nivel": "muy_baja",
+    "type_kind": "hero",
+    "type_version": "tipo-v2",
+    "group_label": "dropi cup elevador de gluteos hip lift"
+   },
+   {
+    "cluster_id": 631766,
+    "title": "azucar glow",
+    "suppliers": [
+     "BELLEZA PRO"
+    ],
+    "nivel": "muy_baja",
+    "type_kind": "hero",
+    "type_version": "tipo-v2",
+    "group_label": "azucar glow"
+   },
+   {
+    "cluster_id": 707005,
+    "title": "juan del dinero original + amuleto",
+    "suppliers": [
+     "JEASENSE"
+    ],
+    "nivel": "muy_baja",
+    "type_kind": "hero",
+    "type_version": "tipo-v2",
+    "group_label": "juan del dinero original + amuleto"
+   },
+   {
+    "cluster_id": 697286,
+    "title": "pincel angular makeup factory",
+    "suppliers": [
+     "Make up factory"
+    ],
+    "nivel": "muy_baja",
+    "type_kind": "hero",
+    "type_version": "tipo-v2",
+    "group_label": "pincel angular makeup factory"
+   },
+   {
+    "cluster_id": 724429,
+    "title": "lip gloss magic cherry girl huda matte",
+    "suppliers": [
+     "LOVELY COSMETIC"
+    ],
+    "nivel": "muy_baja",
+    "type_kind": "hero",
+    "type_version": "tipo-v2",
+    "group_label": "lip gloss con destello engol collectio"
+   },
+   {
+    "cluster_id": 726675,
+    "title": "bolsa en yute mirka",
+    "suppliers": [
+     "Promarca"
+    ],
+    "nivel": "muy_baja",
+    "type_kind": "hero",
+    "type_version": "tipo-v2",
+    "group_label": "bolsa panda"
+   },
+   {
+    "cluster_id": 731860,
+    "title": "skala tratamiento gelatina x1000gr",
+    "suppliers": [
+     "FOCUS"
+    ],
+    "nivel": "muy_baja",
+    "type_kind": "hero",
+    "type_version": "tipo-v2",
+    "group_label": "skala tratamientos lama negra x 1000 ml"
+   },
+   {
+    "cluster_id": 724355,
+    "title": "pestañina con ácido hialurónico + aplica",
+    "suppliers": [
+     "FERRETEROS DIGITALES"
+    ],
+    "nivel": "muy_baja",
+    "type_kind": "hero",
+    "type_version": "tipo-v2",
+    "group_label": "pestañina con ácido hialurónico + aplica"
+   },
+   {
+    "cluster_id": 679286,
+    "title": "exfoliante de naranja durazno 1000ml",
+    "suppliers": [
+     "Ruben dario"
+    ],
+    "nivel": "muy_baja",
+    "type_kind": "hero",
+    "type_version": "tipo-v2",
+    "group_label": "exfoliante"
+   },
+   {
+    "cluster_id": 708305,
+    "title": "jabón despicmentant aclarante de glúteos",
+    "suppliers": [
+     "Colombia Digital"
+    ],
+    "nivel": "muy_baja",
+    "type_kind": "hero",
+    "type_version": "tipo-v2",
+    "group_label": "jabon desengrasante industrial ion"
+   },
+   {
+    "cluster_id": 646600,
+    "title": "dropi cup jabon de feromonas for her",
+    "suppliers": [
+     "ADMA"
+    ],
+    "nivel": "muy_baja",
+    "type_kind": "hero",
+    "type_version": "tipo-v2",
+    "group_label": "dropi cup jabon de feromonas for men"
+   },
+   {
+    "cluster_id": 646601,
+    "title": "dropi cup jabon de feromonas for men",
+    "suppliers": [
+     "ADMA"
+    ],
+    "nivel": "muy_baja",
+    "type_kind": "hero",
+    "type_version": "tipo-v2",
+    "group_label": "dropi cup jabon de feromonas for men"
+   },
+   {
+    "cluster_id": 683390,
+    "title": "alma serum kit",
+    "suppliers": [
+     "AMORELLA"
+    ],
+    "nivel": "muy_baja",
+    "type_kind": "hero",
+    "type_version": "tipo-v2",
+    "group_label": "alma"
+   },
+   {
+    "cluster_id": 691135,
+    "title": "silky hair + roll on set",
+    "suppliers": [
+     "XPACEFY"
+    ],
+    "nivel": "muy_baja",
+    "type_kind": "hero",
+    "type_version": "tipo-v2",
+    "group_label": "hair + bigvital"
+   },
+   {
+    "cluster_id": 646315,
+    "title": "tonico feromones silky dropi cup",
+    "suppliers": [
+     "XPACEFY"
+    ],
+    "nivel": "muy_baja",
+    "type_kind": "hero",
+    "type_version": "tipo-v2",
+    "group_label": "tonico feromones silky dropi cup"
+   },
+   {
+    "cluster_id": 633972,
+    "title": "root labs gomitas shilajit",
+    "suppliers": [
+     "BELLEZA PRO"
+    ],
+    "nivel": "muy_baja",
+    "type_kind": "hero",
+    "type_version": "tipo-v2",
+    "group_label": "root labs gomitas shilajit"
+   },
+   {
+    "cluster_id": 637167,
+    "title": "root labs gomitas shilajit",
+    "suppliers": [
+     "BELLEZA PRO"
+    ],
+    "nivel": "muy_baja",
+    "type_kind": "hero",
+    "type_version": "tipo-v2",
+    "group_label": "root labs gomitas shilajit"
+   },
+   {
+    "cluster_id": 738026,
+    "title": "im g-reset soporte intestinal metabolico",
+    "suppliers": [
+     "VitalEcoms Prov"
+    ],
+    "nivel": "muy_baja",
+    "type_kind": "hero",
+    "type_version": "tipo-v2",
+    "group_label": "im g-reset soporte intestinal metabolico"
+   },
+   {
+    "cluster_id": 718778,
+    "title": "bio ink crema post-tatuajes",
+    "suppliers": [
+     "DM Lab"
+    ],
+    "nivel": "muy_baja",
+    "type_kind": "hero",
+    "type_version": "tipo-v2",
+    "group_label": "bio ink crema post-tatuajes"
+   },
+   {
+    "cluster_id": 735093,
+    "title": "libro de sombras iman of noble",
+    "suppliers": [
+     "Nani Makeup"
+    ],
+    "nivel": "muy_baja",
+    "type_kind": "hero",
+    "type_version": "tipo-v2",
+    "group_label": "libro de sombras iman of noble"
+   },
+   {
+    "cluster_id": 627095,
+    "title": "choco shampo varita magica",
+    "suppliers": [
+     "loviparati"
+    ],
+    "nivel": "muy_baja",
+    "type_kind": "hero",
+    "type_version": "tipo-v2",
+    "group_label": "kit choco varita + obsequio"
+   },
+   {
+    "cluster_id": 720210,
+    "title": "noil-gel corporal",
+    "suppliers": [
+     "Rcimportaciones"
+    ],
+    "nivel": "muy_baja",
+    "type_kind": "hero",
+    "type_version": "tipo-v2",
+    "group_label": "noil-crema hidratante para el cuerpo"
+   },
+   {
+    "cluster_id": 724631,
+    "title": "polvos banana boom",
+    "suppliers": [
+     "LOVELY COSMETIC"
+    ],
+    "nivel": "muy_baja",
+    "type_kind": "hero",
+    "type_version": "tipo-v2",
+    "group_label": "polvos banana boom"
+   },
+   {
+    "cluster_id": 747330,
+    "title": "exactitud pestañina fibras alargadoras",
+    "suppliers": [
+     "Jonny alexander"
+    ],
+    "nivel": "muy_baja",
+    "type_kind": "hero",
+    "type_version": "tipo-v2",
+    "group_label": "pestañina 4d extensiones de seda"
+   },
+   {
+    "cluster_id": 724089,
+    "title": "profesional hair care-minoxidil 5%",
+    "suppliers": [
+     "Rcimportaciones"
+    ],
+    "nivel": "muy_baja",
+    "type_kind": "hero",
+    "type_version": "tipo-v2",
+    "group_label": "profesional hair care-minoxidil 5%"
+   },
+   {
+    "cluster_id": 684625,
+    "title": "secret love",
+    "suppliers": [
+     "LE VITAL"
+    ],
+    "nivel": "muy_baja",
+    "type_kind": "hero",
+    "type_version": "tipo-v2",
+    "group_label": "secret love"
+   },
+   {
+    "cluster_id": 740106,
+    "title": "retinol serum tree of life + regalo",
+    "suppliers": [
+     "BODEGA MARKET"
+    ],
+    "nivel": "muy_baja",
+    "type_kind": "hero",
+    "type_version": "tipo-v2",
+    "group_label": "retinol + peeling the ordinary"
+   }
+  ]
+ }
+]

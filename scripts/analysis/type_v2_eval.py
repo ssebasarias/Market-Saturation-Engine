@@ -82,9 +82,11 @@ def main() -> int:
                 row["grupo"] = dec.group_label
         rows.append(row)
     systems = ["tipo-v1", *runs]
-    subsets = {"todo (172)": rows, "plan-cabeza (72)": [r for r in rows if r["source"] == "plan-cabeza"],
-               "azar por categoría (100)": [r for r in rows if r["source"] != "plan-cabeza"],
-               "sin dudosos": [r for r in rows if not r["dudoso"]]}
+    plan = [r for r in rows if r["source"] == "plan-cabeza"]
+    rand = [r for r in rows if r["source"] != "plan-cabeza"]
+    sure = [r for r in rows if not r["dudoso"]]
+    subsets = {f"todo ({len(rows)})": rows, **({f"plan-cabeza ({len(plan)})": plan} if plan else {}),
+               f"azar por categoría ({len(rand)})": rand, f"sin dudosos ({len(sure)})": sure}
     res = {name: {s: metrics([r["etiqueta"] for r in sub], [r[s] for r in sub]) for s in systems}
            for name, sub in subsets.items()}
     for name, by in res.items():

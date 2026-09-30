@@ -1,5 +1,5 @@
 """Tipo de producto ``tipo-v2``: líneas de variedad de un mismo proveedor e insumos B2B (agente-catalogo-2, 30 sep;
-``docs/winners-v2.md`` §15.5).
+``docs/winners-v2.md`` §15.6).
 
 Why. The orchestrator probed in Dropi (30 Sep) the head of the default view of ``cv2.8`` (``scope=todos``,
 deliverable, catalogue types excluded by ``tipo-v1``): in Tecnología the head was **phone cases model by model**

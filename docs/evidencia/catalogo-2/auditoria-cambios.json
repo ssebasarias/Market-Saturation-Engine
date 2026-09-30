@@ -1,0 +1,1076 @@
+[
+ {
+  "idx": 0,
+  "estrato": "hero→fuera",
+  "cluster_id": 750955,
+  "title": "chaqueta buffalo rabbit r29",
+  "categoria": "Cyber Days",
+  "v1": "hero",
+  "v2": "catalog",
+  "rule": "line",
+  "group": "Línea de variedad: chaqueta … (Jhon)",
+  "detail": {
+   "line": 407,
+   "template": "chaqueta …",
+   "identity": 626280,
+   "models": 25,
+   "variety": 25,
+   "examples": [
+    "chaqueta impermeable con ovejero r4",
+    "chaqueta impermeable con ovejero r1",
+    "chaqueta gaban florencia r3",
+    "chaqueta cuero buffalo sherpa r17",
+    "chaqueta cuero buffalo rabbit r18",
+    "chaqueta cuero tex aviadora r19",
+    "chaqueta oversize casual r20",
+    "chaqueta vintage sherpa r21"
+   ]
+  }
+ },
+ {
+  "idx": 1,
+  "estrato": "hero→fuera",
+  "cluster_id": 691506,
+  "title": "tendido unifaz cama doble 1.40x1.90",
+  "categoria": "Moda",
+  "v1": "hero",
+  "v2": "catalog",
+  "rule": "family",
+  "group": "Ropa de cama y tendidos",
+  "detail": {
+   "family": "ropa_cama"
+  }
+ },
+ {
+  "idx": 2,
+  "estrato": "hero→fuera",
+  "cluster_id": 637825,
+  "title": "llavero comics figura spiderman portatil",
+  "categoria": "Moda",
+  "v1": "hero",
+  "v2": "catalog",
+  "rule": "family",
+  "group": "Llaveros",
+  "detail": {
+   "family": "llaveros"
+  }
+ },
+ {
+  "idx": 3,
+  "estrato": "hero→fuera",
+  "cluster_id": 617601,
+  "title": "perfume galaxy concept naughtygirl spray",
+  "categoria": "Moda",
+  "v1": "hero",
+  "v2": "catalog",
+  "rule": "family",
+  "group": "Perfumes, colonias y splash",
+  "detail": {
+   "family": "fragancias"
+  }
+ },
+ {
+  "idx": 4,
+  "estrato": "hero→fuera",
+  "cluster_id": 716627,
+  "title": "reloj kairos original del atletico nacio",
+  "categoria": "Otro",
+  "v1": "hero",
+  "v2": "catalog",
+  "rule": "line",
+  "group": "Línea de variedad: reloj … (jhoan)",
+  "detail": {
+   "line": 311,
+   "template": "reloj …",
+   "identity": 205515,
+   "models": 21,
+   "variety": 21,
+   "examples": [
+    "reloj invicta pro diver funcional",
+    "reloj invicta bolt funcional crono",
+    "reloj bulgary para hombre",
+    "reloj cartier torbillon para hombre",
+    "reloj casio edifice 550d funcional hombr",
+    "reloj casio g shock para hombre",
+    "reloj casio unisex retro vintage f 91",
+    "reloj cat para hombre"
+   ]
+  }
+ },
+ {
+  "idx": 5,
+  "estrato": "hero→fuera",
+  "cluster_id": 685967,
+  "title": "resistencia para greca de 1100 w con rac",
+  "categoria": "Cocina",
+  "v1": "hero",
+  "v2": "insumo",
+  "rule": "insumo",
+  "group": "Repuestos de máquinas y herramientas",
+  "detail": {
+   "class": "repuestos",
+   "reason": "resistencia + greca"
+  }
+ },
+ {
+  "idx": 6,
+  "estrato": "hero→fuera",
+  "cluster_id": 684680,
+  "title": "reloj forsining 117 original",
+  "categoria": "Otro",
+  "v1": "hero",
+  "v2": "catalog",
+  "rule": "line",
+  "group": "Línea de variedad: reloj … (PATRICIO)",
+  "detail": {
+   "line": 402,
+   "template": "reloj …",
+   "identity": 599130,
+   "models": 32,
+   "variety": 32,
+   "examples": [
+    "reloj megir 2064 original",
+    "reloj curren 8225 original plomo",
+    "reloj sanda original",
+    "reloj forsining original",
+    "reloj sanda 6024 original",
+    "reloj sanda 2145 goma plomo",
+    "reloj hannah martin original",
+    "reloj forsining 117 original"
+   ]
+  }
+ },
+ {
+  "idx": 7,
+  "estrato": "hero→fuera",
+  "cluster_id": 678016,
+  "title": "sandalia 2 hebillas tres puntadas",
+  "categoria": "Otro",
+  "v1": "hero",
+  "v2": "catalog",
+  "rule": "line",
+  "group": "Línea de variedad: sandalia … (John)",
+  "detail": {
+   "line": 387,
+   "template": "sandalia …",
+   "identity": 515522,
+   "models": 9,
+   "variety": 9,
+   "examples": [
+    "sandalia de resorte",
+    "sandalia en cuero",
+    "sandalia casquito",
+    "sandalia dos resortes",
+    "sandalia doble velcro",
+    "sandalia de nudo",
+    "sandalia de correa",
+    "sandalia en cuero doble hebilla"
+   ]
+  }
+ },
+ {
+  "idx": 8,
+  "estrato": "hero→fuera",
+  "cluster_id": 670794,
+  "title": "conjunto deportivo monastery",
+  "categoria": "Moda",
+  "v1": "hero",
+  "v2": "catalog",
+  "rule": "line",
+  "group": "Línea de variedad: conjunto … (Nancy)",
+  "detail": {
+   "line": 283,
+   "template": "conjunto …",
+   "identity": 106453,
+   "models": 13,
+   "variety": 13,
+   "examples": [
+    "conjunto trenzado suplex",
+    "conjunto trenzado plus",
+    "conjunto chinzado suplex",
+    "conjunto chizado suplex",
+    "conjunto deportivo tela galleta",
+    "conjunto deportivo monastery",
+    "conjunto deportivo givenchy",
+    "conjunto deportivo yankees ny"
+   ]
+  }
+ },
+ {
+  "idx": 9,
+  "estrato": "hero→fuera",
+  "cluster_id": 651994,
+  "title": "libro cómo ganar amigos e influir sobr",
+  "categoria": "Libros",
+  "v1": "hero",
+  "v2": "catalog",
+  "rule": "family",
+  "group": "Libros",
+  "detail": {
+   "family": "libros"
+  }
+ },
+ {
+  "idx": 10,
+  "estrato": "hero→fuera",
+  "cluster_id": 703961,
+  "title": "lienzo la población y el mundo 60x43cm",
+  "categoria": "Natural Home",
+  "v1": "hero",
+  "v2": "catalog",
+  "rule": "family",
+  "group": "Cuadros y láminas decorativas",
+  "detail": {
+   "family": "cuadros"
+  }
+ },
+ {
+  "idx": 11,
+  "estrato": "hero→fuera",
+  "cluster_id": 700563,
+  "title": "libro harry potter las reliquias de la",
+  "categoria": "Libros",
+  "v1": "hero",
+  "v2": "catalog",
+  "rule": "family",
+  "group": "Libros",
+  "detail": {
+   "family": "libros"
+  }
+ },
+ {
+  "idx": 12,
+  "estrato": "hero→fuera",
+  "cluster_id": 616639,
+  "title": "anillo huella de patita",
+  "categoria": "Bisutería",
+  "v1": "hero",
+  "v2": "catalog",
+  "rule": "family",
+  "group": "Bisutería y joyería",
+  "detail": {
+   "family": "bisuteria"
+  }
+ },
+ {
+  "idx": 13,
+  "estrato": "hero→fuera",
+  "cluster_id": 743518,
+  "title": "gorra ocean vintage",
+  "categoria": "Gorras",
+  "v1": "hero",
+  "v2": "catalog",
+  "rule": "line",
+  "group": "Línea de variedad: gorra … (ALFONSO)",
+  "detail": {
+   "line": 444,
+   "template": "gorra …",
+   "identity": 959261,
+   "models": 57,
+   "variety": 57,
+   "examples": [
+    "gorra gc monograma menta",
+    "gorra boss bordada",
+    "gorra virgen",
+    "gorra animal",
+    "gorra alo premium",
+    "gorra california vintage",
+    "gorra ocean vintage",
+    "gorra canada vintage"
+   ]
+  }
+ },
+ {
+  "idx": 14,
+  "estrato": "hero→fuera",
+  "cluster_id": 700377,
+  "title": "libro pequeño cerdo capitalista sofia m",
+  "categoria": "Libros",
+  "v1": "hero",
+  "v2": "catalog",
+  "rule": "family",
+  "group": "Libros",
+  "detail": {
+   "family": "libros"
+  }
+ },
+ {
+  "idx": 15,
+  "estrato": "hero→fuera",
+  "cluster_id": 643785,
+  "title": "caja estuche x6 collar aretes joyas",
+  "categoria": "Moda",
+  "v1": "hero",
+  "v2": "catalog",
+  "rule": "family",
+  "group": "Bisutería y joyería",
+  "detail": {
+   "family": "bisuteria"
+  }
+ },
+ {
+  "idx": 16,
+  "estrato": "hero→fuera",
+  "cluster_id": 642987,
+  "title": "aretes claw de garra",
+  "categoria": "Bisutería",
+  "v1": "hero",
+  "v2": "catalog",
+  "rule": "family",
+  "group": "Bisutería y joyería",
+  "detail": {
+   "family": "bisuteria"
+  }
+ },
+ {
+  "idx": 17,
+  "estrato": "hero→fuera",
+  "cluster_id": 710938,
+  "title": "j adore + pure seduction splash + p",
+  "categoria": "Bisutería",
+  "v1": "hero",
+  "v2": "catalog",
+  "rule": "family",
+  "group": "Perfumes, colonias y splash",
+  "detail": {
+   "family": "fragancias"
+  }
+ },
+ {
+  "idx": 18,
+  "estrato": "hero→fuera",
+  "cluster_id": 736797,
+  "title": "pisa eau de parfum",
+  "categoria": "Bisutería",
+  "v1": "hero",
+  "v2": "catalog",
+  "rule": "family",
+  "group": "Perfumes, colonias y splash",
+  "detail": {
+   "family": "fragancias"
+  }
+ },
+ {
+  "idx": 19,
+  "estrato": "hero→fuera",
+  "cluster_id": 724941,
+  "title": "cdi varroc original moto pulsar 180 repu",
+  "categoria": "Vehículos",
+  "v1": "hero",
+  "v2": "insumo",
+  "rule": "insumo",
+  "group": "Repuestos de moto y carro por modelo",
+  "detail": {
+   "class": "vehiculo",
+   "reason": "cdi + pulsar"
+  }
+ },
+ {
+  "idx": 20,
+  "estrato": "hero→fuera",
+  "cluster_id": 700408,
+  "title": "libro ruge daniel habif",
+  "categoria": "Libros",
+  "v1": "hero",
+  "v2": "catalog",
+  "rule": "family",
+  "group": "Libros",
+  "detail": {
+   "family": "libros"
+  }
+ },
+ {
+  "idx": 21,
+  "estrato": "hero→fuera",
+  "cluster_id": 635858,
+  "title": "cases de diseños para iphone",
+  "categoria": "Tecnologia",
+  "v1": "hero",
+  "v2": "catalog",
+  "rule": "family",
+  "group": "Fundas y carcasas de celular",
+  "detail": {
+   "family": "fundas"
+  }
+ },
+ {
+  "idx": 22,
+  "estrato": "hero→fuera",
+  "cluster_id": 617494,
+  "title": "botella perfume loción recargable 8ml",
+  "categoria": "Belleza",
+  "v1": "hero",
+  "v2": "catalog",
+  "rule": "family",
+  "group": "Perfumes, colonias y splash",
+  "detail": {
+   "family": "fragancias"
+  }
+ },
+ {
+  "idx": 23,
+  "estrato": "hero→fuera",
+  "cluster_id": 637340,
+  "title": "funda de cojín perfume no 5 en flor",
+  "categoria": "Hogar",
+  "v1": "hero",
+  "v2": "catalog",
+  "rule": "family",
+  "group": "Perfumes, colonias y splash",
+  "detail": {
+   "family": "fragancias"
+  }
+ },
+ {
+  "idx": 24,
+  "estrato": "hero→fuera",
+  "cluster_id": 703512,
+  "title": "carburador motosierra",
+  "categoria": "Herramientas",
+  "v1": "hero",
+  "v2": "insumo",
+  "rule": "insumo",
+  "group": "Repuestos de máquinas y herramientas",
+  "detail": {
+   "class": "repuestos",
+   "reason": "carburador + motosierra"
+  }
+ },
+ {
+  "idx": 25,
+  "estrato": "hero→fuera",
+  "cluster_id": 640890,
+  "title": "figura humana 04",
+  "categoria": "Hogar",
+  "v1": "hero",
+  "v2": "catalog",
+  "rule": "line",
+  "group": "Línea de variedad: figura humana … (JORGE)",
+  "detail": {
+   "line": 36,
+   "template": "figura humana …",
+   "identity": 32448,
+   "models": 11,
+   "variety": 11,
+   "examples": [
+    "02",
+    "03",
+    "04",
+    "05",
+    "06",
+    "07",
+    "08",
+    "09"
+   ]
+  }
+ },
+ {
+  "idx": 26,
+  "estrato": "hero→fuera",
+  "cluster_id": 651433,
+  "title": "30ml fragancia femenina chance x1",
+  "categoria": "Belleza",
+  "v1": "hero",
+  "v2": "catalog",
+  "rule": "family",
+  "group": "Perfumes, colonias y splash",
+  "detail": {
+   "family": "fragancias"
+  }
+ },
+ {
+  "idx": 27,
+  "estrato": "hero→fuera",
+  "cluster_id": 681221,
+  "title": "tapa + vaso + cuchilla + base licuadora oster",
+  "categoria": "Cocina",
+  "v1": "hero",
+  "v2": "insumo",
+  "rule": "insumo",
+  "group": "Repuestos de máquinas y herramientas",
+  "detail": {
+   "class": "repuestos",
+   "reason": "tapa + licuadora"
+  }
+ },
+ {
+  "idx": 28,
+  "estrato": "hero→fuera",
+  "cluster_id": 636107,
+  "title": "libro de trazos tomo 4",
+  "categoria": "Jugueteria",
+  "v1": "hero",
+  "v2": "catalog",
+  "rule": "family",
+  "group": "Libros",
+  "detail": {
+   "family": "libros"
+  }
+ },
+ {
+  "idx": 29,
+  "estrato": "hero→fuera",
+  "cluster_id": 648180,
+  "title": "slider suzuki address",
+  "categoria": "Vehículos",
+  "v1": "hero",
+  "v2": "insumo",
+  "rule": "insumo",
+  "group": "Repuestos de moto y carro por modelo",
+  "detail": {
+   "class": "vehiculo",
+   "reason": "slider + suzuki"
+  }
+ },
+ {
+  "idx": 30,
+  "estrato": "hero→fuera",
+  "cluster_id": 731038,
+  "title": "reloj bisel ultima version multifuncion",
+  "categoria": "Bisutería",
+  "v1": "hero",
+  "v2": "catalog",
+  "rule": "line",
+  "group": "Línea de variedad: reloj … (ANDREW)",
+  "detail": {
+   "line": 164,
+   "template": "reloj …",
+   "identity": 5076,
+   "models": 84,
+   "variety": 84,
+   "examples": [
+    "reloj automatico winner original",
+    "reloj pulso clasico elegante geneva",
+    "nuevo reloj elegante movimiento cuarzo",
+    "reloj binario skmei acero inoxidable",
+    "reloj binbond en acero luminoso",
+    "reloj sportwath deportivo promo",
+    "reloj deportivo multifuncion 2027",
+    "reloj electronico binario para hombre"
+   ]
+  }
+ },
+ {
+  "idx": 31,
+  "estrato": "hero→fuera",
+  "cluster_id": 662324,
+  "title": "juego completo collar y aretes rodio",
+  "categoria": "Bisutería",
+  "v1": "hero",
+  "v2": "catalog",
+  "rule": "family",
+  "group": "Bisutería y joyería",
+  "detail": {
+   "family": "bisuteria"
+  }
+ },
+ {
+  "idx": 32,
+  "estrato": "hero→fuera",
+  "cluster_id": 750969,
+  "title": "brazalete running premium porta celular",
+  "categoria": "Deportes",
+  "v1": "hero",
+  "v2": "catalog",
+  "rule": "family",
+  "group": "Bisutería y joyería",
+  "detail": {
+   "family": "bisuteria"
+  }
+ },
+ {
+  "idx": 33,
+  "estrato": "hero→fuera",
+  "cluster_id": 726823,
+  "title": "topo elefante plata 925",
+  "categoria": "Moda",
+  "v1": "hero",
+  "v2": "catalog",
+  "rule": "family",
+  "group": "Bisutería y joyería",
+  "detail": {
+   "family": "bisuteria"
+  }
+ },
+ {
+  "idx": 34,
+  "estrato": "hero→fuera",
+  "cluster_id": 710092,
+  "title": "lienzo artistico formato 35x45 bastidor",
+  "categoria": "Papelería",
+  "v1": "hero",
+  "v2": "catalog",
+  "rule": "family",
+  "group": "Cuadros y láminas decorativas",
+  "detail": {
+   "family": "cuadros"
+  }
+ },
+ {
+  "idx": 35,
+  "estrato": "hero→fuera",
+  "cluster_id": 724771,
+  "title": "topos aretes corazon",
+  "categoria": "Bisutería",
+  "v1": "hero",
+  "v2": "catalog",
+  "rule": "family",
+  "group": "Bisutería y joyería",
+  "detail": {
+   "family": "bisuteria"
+  }
+ },
+ {
+  "idx": 36,
+  "estrato": "hero→fuera",
+  "cluster_id": 718447,
+  "title": "edredon acolchado primavera gris",
+  "categoria": "Hogar",
+  "v1": "hero",
+  "v2": "catalog",
+  "rule": "family",
+  "group": "Ropa de cama y tendidos",
+  "detail": {
+   "family": "ropa_cama"
+  }
+ },
+ {
+  "idx": 37,
+  "estrato": "hero→fuera",
+  "cluster_id": 661321,
+  "title": "gato lateral boxer ct 100/125",
+  "categoria": "Vehículos",
+  "v1": "hero",
+  "v2": "insumo",
+  "rule": "insumo",
+  "group": "Repuestos de moto y carro por modelo",
+  "detail": {
+   "class": "vehiculo",
+   "reason": "gato + boxer"
+  }
+ },
+ {
+  "idx": 38,
+  "estrato": "hero→fuera",
+  "cluster_id": 698569,
+  "title": "bolso longchamp le pliage energy xs",
+  "categoria": "Bisutería",
+  "v1": "hero",
+  "v2": "catalog",
+  "rule": "line",
+  "group": "Línea de variedad: bolso … (Jaime)",
+  "detail": {
+   "line": 401,
+   "template": "bolso …",
+   "identity": 583009,
+   "models": 9,
+   "variety": 9,
+   "examples": [
+    "bolso prada re edition con pouche",
+    "bolso cartera camera bag karl lagerfeld",
+    "bolso crossbody tous",
+    "bolso prada vitello daino",
+    "bolso marc jacobs the snapshot",
+    "bolso longchamp le pliage energy",
+    "bolso longchamp le pliage tradicional",
+    "bolso marc jacobs tote bag natural"
+   ]
+  }
+ },
+ {
+  "idx": 39,
+  "estrato": "hero→fuera",
+  "cluster_id": 624382,
+  "title": "boquillas soldador",
+  "categoria": "Herramientas",
+  "v1": "hero",
+  "v2": "insumo",
+  "rule": "insumo",
+  "group": "Repuestos de máquinas y herramientas",
+  "detail": {
+   "class": "repuestos",
+   "reason": "boquillas + soldador"
+  }
+ },
+ {
+  "idx": 40,
+  "estrato": "sin medir→fuera",
+  "cluster_id": 748225,
+  "title": "meow perfume contratipo",
+  "categoria": "Aseo",
+  "v1": null,
+  "v2": "catalog",
+  "rule": "family",
+  "group": "Perfumes, colonias y splash",
+  "detail": {
+   "family": "fragancias"
+  }
+ },
+ {
+  "idx": 41,
+  "estrato": "sin medir→fuera",
+  "cluster_id": 648991,
+  "title": "conjunto raya",
+  "categoria": "Moda",
+  "v1": null,
+  "v2": "catalog",
+  "rule": "line",
+  "group": "Línea de variedad: conjunto … (Paola alexandra)",
+  "detail": {
+   "line": 183,
+   "template": "conjunto …",
+   "identity": 11179,
+   "models": 16,
+   "variety": 16,
+   "examples": [
+    "conjunto polilicra",
+    "conjunto de falda short",
+    "hermoso conjunto",
+    "conjunto 2 prendas",
+    "conjunto de short y chaleco tipo cargo",
+    "lindo conjunto efecto cuero",
+    "conjunto falda short y basica",
+    "conjunto short blazer"
+   ]
+  }
+ },
+ {
+  "idx": 42,
+  "estrato": "sin medir→fuera",
+  "cluster_id": 658737,
+  "title": "cobertor para bebes saco de dormir slee",
+  "categoria": "Bebé",
+  "v1": null,
+  "v2": "catalog",
+  "rule": "family",
+  "group": "Ropa de cama y tendidos",
+  "detail": {
+   "family": "ropa_cama"
+  }
+ },
+ {
+  "idx": 43,
+  "estrato": "sin medir→fuera",
+  "cluster_id": 611573,
+  "title": "bota caterpillar 016 sin puntera beige",
+  "categoria": "Moda",
+  "v1": null,
+  "v2": "catalog",
+  "rule": "line",
+  "group": "Línea de variedad: bota caterpillar … sin puntera (NOHELIS)",
+  "detail": {
+   "line": 3,
+   "template": "bota caterpillar … sin puntera",
+   "identity": 4719,
+   "models": 5,
+   "variety": 5,
+   "examples": [
+    "1343",
+    "1309",
+    "016",
+    "014",
+    "1371"
+   ]
+  }
+ },
+ {
+  "idx": 44,
+  "estrato": "sin medir→fuera",
+  "cluster_id": 654623,
+  "title": "morral bolso cuero multiusos",
+  "categoria": "Moda",
+  "v1": null,
+  "v2": "catalog",
+  "rule": "line",
+  "group": "Línea de variedad: morral … (NEIRAN)",
+  "detail": {
+   "line": 222,
+   "template": "morral …",
+   "identity": 50965,
+   "models": 8,
+   "variety": 8,
+   "examples": [
+    "morral multiusos 2909",
+    "morral set lonchera cartuchera",
+    "morral boslo dama",
+    "morral y bandolera doble uso",
+    "morral maleta bolso infantil",
+    "morral bolso para ninos",
+    "morral bolso cuero multiusos",
+    "morral multiusos 870"
+   ]
+  }
+ },
+ {
+  "idx": 45,
+  "estrato": "sin medir→fuera",
+  "cluster_id": 743614,
+  "title": "camiseta boss box premium",
+  "categoria": "Camisetas",
+  "v1": null,
+  "v2": "catalog",
+  "rule": "line",
+  "group": "Línea de variedad: camiseta … (ALFONSO)",
+  "detail": {
+   "line": 443,
+   "template": "camiseta …",
+   "identity": 959261,
+   "models": 15,
+   "variety": 15,
+   "examples": [
+    "camiseta oversize premium",
+    "camiseta tank premium",
+    "camiseta adidas premium",
+    "camiseta loewe premium",
+    "camiseta boss premium",
+    "camiseta polo sport premium",
+    "camiseta speed premium",
+    "camiseta boss box premium"
+   ]
+  }
+ },
+ {
+  "idx": 46,
+  "estrato": "sin medir→fuera",
+  "cluster_id": 637626,
+  "title": "1980 reloj 3 hrs joefox ana-dig dep",
+  "categoria": "Bisutería",
+  "v1": null,
+  "v2": "catalog",
+  "rule": "line",
+  "group": "Línea de variedad: reloj … (ELKIN)",
+  "detail": {
+   "line": 198,
+   "template": "reloj …",
+   "identity": 23306,
+   "models": 127,
+   "variety": 127,
+   "examples": [
+    "reloj joefox led silicona hom 2019 6",
+    "reloj pared estilo poliptico 3 piez",
+    "reloj pared estilo poliptico 3 pie",
+    "reloj pared estilo poliptico 3 pi",
+    "8402 reloj curren metal cronografo",
+    "reloj sanse digital estuche",
+    "reloj sanse estuche",
+    "3001 5 reloj joefox fechero metal hombre"
+   ]
+  }
+ },
+ {
+  "idx": 47,
+  "estrato": "sin medir→fuera",
+  "cluster_id": 682504,
+  "title": "anillo retarda con estimulación anal",
+  "categoria": "Sex Shop",
+  "v1": null,
+  "v2": "catalog",
+  "rule": "family",
+  "group": "Bisutería y joyería",
+  "detail": {
+   "family": "bisuteria"
+  }
+ },
+ {
+  "idx": 48,
+  "estrato": "sin medir→fuera",
+  "cluster_id": 658736,
+  "title": "cobertor para bebes saco de dormir slee",
+  "categoria": "Bebé",
+  "v1": null,
+  "v2": "catalog",
+  "rule": "family",
+  "group": "Ropa de cama y tendidos",
+  "detail": {
+   "family": "ropa_cama"
+  }
+ },
+ {
+  "idx": 49,
+  "estrato": "sin medir→fuera",
+  "cluster_id": 710561,
+  "title": "camiseta polo azul oscura colombia",
+  "categoria": "Ropa Deportiva",
+  "v1": null,
+  "v2": "catalog",
+  "rule": "line",
+  "group": "Línea de variedad: camiseta … (Julian)",
+  "detail": {
+   "line": 374,
+   "template": "camiseta …",
+   "identity": 444372,
+   "models": 10,
+   "variety": 10,
+   "examples": [
+    "camiseta colombia mujer mundial 2026",
+    "camiseta de colombia hombre mundial 2026",
+    "caja camiseta mundial 2026",
+    "camiseta colombia manga larga mundial",
+    "camiseta colombia tipo polo hombre",
+    "camiseta colombia entreno hombre",
+    "camiseta colombia dama entreno",
+    "camiseta colombia nino tipo polo"
+   ]
+  }
+ },
+ {
+  "idx": 50,
+  "estrato": "catálogo→héroe",
+  "cluster_id": 722994,
+  "title": "chao canas 5 en 1 aguacate f-cc-03",
+  "categoria": "Belleza",
+  "v1": "catalog",
+  "v2": "hero",
+  "rule": "hero_use",
+  "group": null,
+  "detail": {
+   "use": [
+    "canas"
+   ]
+  }
+ },
+ {
+  "idx": 51,
+  "estrato": "catálogo→héroe",
+  "cluster_id": 729718,
+  "title": "parches para el dolor magneticos",
+  "categoria": "Salud",
+  "v1": "catalog",
+  "v2": "hero",
+  "rule": "hero_use",
+  "group": null,
+  "detail": {
+   "use": [
+    "dolor"
+   ]
+  }
+ },
+ {
+  "idx": 52,
+  "estrato": "catálogo→héroe",
+  "cluster_id": 731549,
+  "title": "masajeador de cuello y espalda",
+  "categoria": "Salud",
+  "v1": "catalog",
+  "v2": "hero",
+  "rule": "hero_use",
+  "group": null,
+  "detail": {
+   "use": [
+    "cuello"
+   ]
+  }
+ },
+ {
+  "idx": 53,
+  "estrato": "catálogo→héroe",
+  "cluster_id": 717957,
+  "title": "3 shampoo anticaida + shot crecimiento",
+  "categoria": "Bienestar",
+  "v1": "catalog",
+  "v2": "hero",
+  "rule": "hero_use",
+  "group": null,
+  "detail": {
+   "use": [
+    "anticaida"
+   ]
+  }
+ },
+ {
+  "idx": 54,
+  "estrato": "catálogo→héroe",
+  "cluster_id": 715468,
+  "title": "masajeador de cuello con electrodos",
+  "categoria": "Bienestar",
+  "v1": "catalog",
+  "v2": "hero",
+  "rule": "hero_use",
+  "group": null,
+  "detail": {
+   "use": [
+    "cuello"
+   ]
+  }
+ },
+ {
+  "idx": 55,
+  "estrato": "catálogo→héroe",
+  "cluster_id": 673225,
+  "title": "corrector de postura inteligente",
+  "categoria": "Defensa personal",
+  "v1": "catalog",
+  "v2": "hero",
+  "rule": "hero_use",
+  "group": null,
+  "detail": {
+   "use": [
+    "postura"
+   ]
+  }
+ },
+ {
+  "idx": 56,
+  "estrato": "catálogo→héroe",
+  "cluster_id": 722740,
+  "title": "dispensador de papel para el cuello",
+  "categoria": "Belleza",
+  "v1": "catalog",
+  "v2": "hero",
+  "rule": "hero_use",
+  "group": null,
+  "detail": {
+   "use": [
+    "cuello"
+   ]
+  }
+ },
+ {
+  "idx": 57,
+  "estrato": "catálogo→héroe",
+  "cluster_id": 744230,
+  "title": "gomitas adios varices",
+  "categoria": "Salud",
+  "v1": "catalog",
+  "v2": "hero",
+  "rule": "hero_use",
+  "group": null,
+  "detail": {
+   "use": [
+    "varices"
+   ]
+  }
+ },
+ {
+  "idx": 58,
+  "estrato": "catálogo→héroe",
+  "cluster_id": 698379,
+  "title": "limpiador de agua para acuario",
+  "categoria": "Mascotas",
+  "v1": "catalog",
+  "v2": "hero",
+  "rule": "hero_use",
+  "group": null,
+  "detail": {
+   "use": [
+    "acuario"
+   ]
+  }
+ },
+ {
+  "idx": 59,
+  "estrato": "catálogo→héroe",
+  "cluster_id": 734285,
+  "title": "masajeador de rodilla inalámbrico",
+  "categoria": "Deportes",
+  "v1": "catalog",
+  "v2": "hero",
+  "rule": "hero_use",
+  "group": null,
+  "detail": {
+   "use": [
+    "rodilla"
+   ]
+  }
+ }
+]

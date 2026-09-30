@@ -72,7 +72,9 @@ def main() -> int:
             title, cat, kind, ver, gate, rep = cur.fetchone()
             it.update({"title": title, "categoria": cat, "v1_kind": kind, "v1_version": ver, "gate": gate})
             pid = it["pid"] or rep
-            cur.execute("""SELECT p.product_id, p.title, p.supplier_id, s.name FROM products p
+            # the store name (what Dropi shows), not the person behind the account
+            cur.execute("""SELECT p.product_id, p.title, p.supplier_id, COALESCE(NULLIF(s.store_name, ''), s.name)
+                           FROM products p
                            LEFT JOIN suppliers s ON s.supplier_id = p.supplier_id WHERE p.product_id = %s""", [pid])
             row = cur.fetchone()
             it.update({"pid": row[0], "listing_title": row[1], "supplier_id": row[2], "supplier": row[3]})
