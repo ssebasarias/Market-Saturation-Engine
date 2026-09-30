@@ -56,6 +56,8 @@ def main():
     ap.add_argument("--candidates", required=True)
     ap.add_argument("--out", required=True)
     ap.add_argument("--json", default=None)
+    ap.add_argument("--max-tries", type=int, default=1,
+                    help="consultas por candidato que cuentan (1 = la principal; 2 incluye el sustantivo, H-642)")
     a = ap.parse_args()
     cfg = TRENDS_V1
     data = json.loads(Path(a.candidates).read_text(encoding="utf-8"))
@@ -65,13 +67,13 @@ def main():
 
     out_rows = []
     for i, c in enumerate(cands, 1):
-        tries = [query_key(q) for q in (c.get("tries") or c.get("queries") or [])]
+        tries = [query_key(q) for q in (c.get("tries") or c.get("queries") or [])][: a.max_tries]
         measured = [(q, rows[q]) for q in tries if q in rows]
         chosen = next(((q, r) for q, r in measured if r.status == "ok"), None)
         first = measured[0][1] if measured else None
         role = None
         if chosen:
-            role = "concepto" if chosen[0] == tries[0] else "sustantivo"
+            role = c.get("role") or ("concepto" if chosen[0] == tries[0] else "sustantivo")
         r = chosen[1] if chosen else None
         season = (r.season or {}) if r else {}
         rising = (r.related_rising or []) if r else []
@@ -79,6 +81,7 @@ def main():
             "i": i, "category": c.get("category_asked") or c.get("category"), "title": c.get("title"),
             "winner_id": c.get("winner_id"), "cluster_id": c.get("cluster_id"), "nivel": c.get("nivel"),
             "concept_suppliers": c.get("concept_suppliers"), "tries": tries,
+            "concept_query": c.get("concept_query") or (c.get("queries") or [None])[0],
             "primary_status": first.status if first else "sin_pedir",
             "query": chosen[0] if chosen else None, "role": role,
             "interest": r.anchor_index if r else None, "resolution": r.anchor_resolution if r else None,
@@ -95,7 +98,7 @@ def main():
         })
 
     n = len(out_rows)
-    prim_ok = sum(1 for r in out_rows if r["role"] == "concepto")
+    prim_ok = sum(1 for r in out_rows if r["role"] and r["role"] != "sustantivo")
     noun_ok = sum(1 for r in out_rows if r["role"] == "sustantivo")
     none = sum(1 for r in out_rows if r["role"] is None and not r["errors"] and r["primary_status"] != "sin_pedir")
     failed = sum(1 for r in out_rows if r["role"] is None and r["errors"])
@@ -117,7 +120,7 @@ def main():
              f"Lista: `{a.candidates}`.\n")
     L.append("## Cobertura\n")
     L.append("| | candidatos |\n|---|---:|")
-    L.append(f"| con datos con la consulta del concepto | {prim_ok} |")
+    L.append(f"| con datos con la consulta pedida (concepto, título o manual) | {prim_ok} |")
     L.append(f"| sin datos con el concepto, con datos con el sustantivo solo | {noun_ok} |")
     L.append(f"| sin datos con ninguna (demasiado nicho) | {none} |")
     L.append(f"| fallidos (429 u otro error) | {failed} |")
@@ -133,7 +136,7 @@ def main():
     for r in out_rows:
         by[r["category"]].append(r)
     for cat, rs in by.items():
-        L.append(f"| {cat} | {len(rs)} | {sum(1 for r in rs if r['role'] == 'concepto')} | "
+        L.append(f"| {cat} | {len(rs)} | {sum(1 for r in rs if r['role'] and r['role'] != 'sustantivo')} | "
                  f"{sum(1 for r in rs if r['role'] == 'sustantivo')} | "
                  f"{sum(1 for r in rs if r['role'] is None and not r['errors'] and r['primary_status'] != 'sin_pedir')} | "
                  f"{sum(1 for r in rs if r['errors'] and r['role'] is None)} |")

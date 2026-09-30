@@ -140,6 +140,8 @@ def _cached_status(q: str, cfg: Mapping) -> str | None:
 
 
 def query_role(cand: Mapping, q: str, i: int) -> str:
+    if cand.get("role"):  # lista hecha a mano (p. ej. consultas naturales escritas por un anotador: «manual»)
+        return str(cand["role"])
     if i == 0:
         return "concepto" if cand.get("concept_kind") and cand.get("concept_kind") != "none" else "titulo"
     noun = query_key((cand.get("noun") or "")) if cand.get("noun") else None
