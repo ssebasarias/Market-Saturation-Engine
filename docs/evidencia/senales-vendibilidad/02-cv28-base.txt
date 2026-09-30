@@ -1,0 +1,18 @@
+-- 3.2 s
+build_version | ganadores | candidatos | entregables | en_vista_sat | compuerta_ok | con_demand | ranking | explorer | tipo | concepto | vig | marca
+cv2.1 | 21464 | 13427 | 0 | 0 | 0 | 0 |  |  |  |  |  | 
+cv2.1-nj | 21470 | 13290 | 0 | 0 | 0 | 0 |  |  |  |  |  | 
+cv2.2 | 21436 | 16961 | 0 | 0 | 0 | 0 |  |  |  |  |  | 
+cv2.3 | 21436 | 16961 | 9182 | 0 | 0 | 0 | ranking-v2 |  |  |  |  | 
+cv2.4-lab | 35147 | 30454 | 0 | 0 | 0 | 0 |  |  |  |  |  | 
+cv2.4-lab-v1 | 32004 | 27479 | 0 | 0 | 0 | 0 |  |  |  |  |  | 
+cv2.5 | 78619 | 51298 | 24791 | 0 | 0 | 0 | ranking-v2 |  |  |  |  | 
+cv2.7 | 116310 | 49802 | 22710 | 61303 | 59382 | 114302 | ranking-v2m | sat-v1 | tipo-v1 | concepto-v1 |  | 
+cv2.8 | 142465 | 65430 | 38047 | 78701 | 92417 | 139919 | ranking-v4f | sat-v1 | tipo-v2 | concepto-v1.1 | vig-v1 | marca-v1
+demo | 15 | 0 | 0 | 0 | 0 | 0 |  |  |  |  |  | 
+-- 10 filas
+type_kind | count
+hero | 20742
+catalog | 16317
+insumo | 988
+-- 3 filas

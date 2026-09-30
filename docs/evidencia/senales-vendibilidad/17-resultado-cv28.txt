@@ -1,0 +1,67 @@
+entregables | stock_medible | pct_stock_medible | stock_baja | pct_stock_baja | privado | pct_privado | alguna_demanda | pct_alguna_demanda | ambas | precio_en_banda | categoria_conocida | dropi_cup
+38047 | 29304 | 77.0 | 1169 | 3.07 | 1198 | 3.15 | 2188 | 5.75 | 179 | 28018 | 38047 | 318
+-- 1 filas
+k | clusters | pct_baja_entre_medibles | pct_privado | puntuacion_media
+1 | 117386 | 4.11 | 2.90 | 33.7
+2 | 16122 | 7.30 | 4.67 | 37.5
+3 | 4604 | 9.67 | 6.08 | 39.1
+4 | 1807 | 12.56 | 8.52 | 40.6
+5+ | 2546 | 19.25 | 12.92 | 43.2
+-- 5 filas
+tipo | entregables | p10_p50_p90 | pct_demanda
+hero | 20742 | [25.0, 38.6, 55.0] | 6.70
+catalog | 16317 | [25.3, 38.6, 50.2] | 4.74
+insumo | 988 | [15.0, 25.0, 29.6] | 2.53
+-- 3 filas
+categoria | entregables | p10_p50_p90 | categoria_media | pct_demanda
+Bienestar | 2868 | [45.0, 55.0, 55.0] | 1.00 | 7.60
+Salud | 1513 | [44.8, 54.8, 54.8] | 0.99 | 10.58
+Libros | 417 | [40.4, 50.4, 50.4] | 0.85 | 6.00
+Bisutería | 2451 | [34.0, 44.0, 44.0] | 0.63 | 6.20
+Mascotas | 455 | [33.6, 43.6, 43.6] | 0.62 | 9.67
+Natural Home | 531 | [32.8, 42.8, 42.8] | 0.59 | 6.97
+Belleza | 3650 | [32.0, 42.0, 42.0] | 0.57 | 7.92
+Hogar | 2423 | [30.4, 40.4, 40.4] | 0.51 | 6.64
+Bebé | 582 | [30.3, 40.3, 40.3] | 0.51 | 3.95
+Ropa Deportiva | 2014 | [29.7, 39.7, 39.7] | 0.49 | 5.51
+Herramientas | 1234 | [29.6, 55.0, 55.0] | 0.89 | 8.59
+Moda | 5324 | [28.6, 38.6, 38.6] | 0.45 | 5.63
+Cocina | 823 | [27.4, 37.4, 37.4] | 0.40 | 6.08
+Deportes | 1393 | [26.5, 36.5, 36.5] | 0.38 | 3.73
+Tecnologia | 2560 | [24.8, 34.8, 34.8] | 0.33 | 3.16
+Sex Shop | 1033 | [22.9, 33.0, 33.0] | 0.26 | 4.94
+Otro | 1335 | [18.5, 28.5, 28.5] | 0.11 | 3.52
+(sin categoría) | 760 | [17.8, 27.8, 27.8] | 0.09 | 3.29
+Jugueteria | 2009 | [16.8, 26.8, 26.8] | 0.06 | 2.04
+Vehículos | 2618 | [15.0, 32.5, 32.5] | 0.18 | 4.35
+-- 20 filas
+cluster_id | rank_v2 | k | punt | stock | priv | precio | cat | u_bajadas | usuarios | category_primary | titulo
+726150 | 54 | 1 | 100.0 | 0.0 | 1.0 | 1.0 | 1.0 | 0.0 | 1 | Bienestar | mascarilla labial glizen x 1
+750426 | 509 | 1 | 100.0 | 1.0 | 0.0 | 1.0 | 1.0 | 111.0 | 0 | Bienestar | clean nutra thyroid support tiroide
+750443 | 4190 | 1 | 100.0 | 1.0 | 0.0 | 1.0 | 1.0 | 152.0 | 0 | Bienestar | micro ingredients testosterone + 15 en 1
+738309 | 6008 | 1 | 100.0 | 1.0 | 0.0 | 1.0 | 1.0 | 99.0 | 0 | Bienestar | yacón 500ml
+749468 | 6438 | 1 | 100.0 | 1.0 | 0.751 | 1.0 | 1.0 | 191.0 | 1 | Bienestar | cayenne pepper
+741877 | 9226 | 1 | 100.0 | 1.0 | 0.0 | 1.0 | 1.0 | 103.0 | 0 | Herramientas | máscara de soldadura well star
+732051 | 26503 | 1 | 100.0 | 1.0 | 0.0 | 1.0 | 1.0 | 183.0 | 0 | Herramientas | caja de clavo roscado x100 para remachad
+727201 | 27486 | 1 | 100.0 | 1.0 | 0.0 | 1.0 | 1.0 | 116.0 | 0 | Bienestar | dr melaxin balsamo calcium
+721990 | 29373 | 1 | 100.0 | 1.0 | 0.732 | 1.0 | 1.0 | 169.0 | 3 | Bienestar | kit regeneración capilar-microinfusión
+638179 | 33209 | 1 | 100.0 | 0.0 | 1.0 | 1.0 | 1.0 | 0.0 | 1 | Herramientas | gafas de soldadura paga 1 lleva 2
+710973 | 34375 | 1 | 100.0 | 1.0 | 0.0 | 1.0 | 1.0 | 300.0 | 0 | Herramientas | kit reparador de bisagras pro x 8 und
+696024 | 35006 | 1 | 100.0 | 1.0 | 0.0 | 1.0 | 1.0 | 157.0 | 0 | Herramientas | combo raches de 46 y cargador de bateria
+725068 | 1683 | 1 | 99.8 | 0.588 | 1.0 | 1.0 | 0.993 | 14.0 | 1 | Salud | suplemento rainbow light 90caps
+722181 | 1822 | 1 | 99.8 | 1.0 | 0.843 | 1.0 | 0.993 | 180.0 | 1 | Salud | caja sorpresa perfumes mini dama
+749784 | 3751 | 1 | 99.8 | 1.0 | 0.0 | 1.0 | 0.993 | 184.0 | 0 | Salud | berberina gotas
+745395 | 30193 | 1 | 99.4 | 0.9866 | 0.0 | 1.0 | 1.0 | 93.0 | 0 | Herramientas | adhesivos para uñas de pies y manos mmm
+741407 | 10130 | 1 | 99.3 | 0.9795 | 0.4407 | 1.0 | 0.993 | 90.0 | 1 | Salud | balsamo barubt pdrn pink
+693443 | 32602 | 1 | 99.3 | 0.0 | 0.9881 | 1.0 | 0.993 | 0.0 | 2 | Salud | vitamina d3k2 goli
+752138 | 7058 | 1 | 99.0 | 0.9404 | 0.6325 | 1.0 | 1.0 | 75.0 | 3 | Bienestar | magicrelax yesnap x 30 sachets
+720793 | 36820 | 1 | 99.0 | 0.772 | 0.8999 | 1.0 | 1.0 | 34.0 | 1 | Herramientas | multimetro digital con medidor de contin
+731722 | 2146 | 1 | 98.9 | 0.7157 | 0.9113 | 1.0 | 1.0 | 26.0 | 3 | Bienestar | colla smile collagen powder 60ml
+651809 | 6560 | 1 | 98.7 | 0.8997 | 0.7195 | 1.0 | 1.0 | 62.0 | 2 | Herramientas | afilador d cadena para motosierra
+708959 | 6869 | 1 | 97.9 | 0.6021 | 0.8922 | 1.0 | 0.993 | 15.0 | 1 | Salud | spray de algas
+680168 | 33421 | 1 | 97.8 | 0.699 | 0.8386 | 1.0 | 1.0 | 24.0 | 3 | Bienestar | gomas de fenogreco
+723295 | 7160 | 1 | 97.4 |  | 0.9412 | 1.0 | 1.0 | 0.0 | 7 | Bienestar | umex bálsamo reparador
+-- 25 filas
+pearson_con_orden_actual | media_top100 | media_top1000 | media_todos
+0.07289127850588915 | 44.1 | 40.1 | 37.8
+-- 1 filas

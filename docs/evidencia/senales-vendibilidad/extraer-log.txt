@@ -1,0 +1,9 @@
+0/722 archivos, 94 observaciones, 0 s
+100/722 archivos, 82084 observaciones, 19 s
+200/722 archivos, 164730 observaciones, 38 s
+300/722 archivos, 244367 observaciones, 56 s
+400/722 archivos, 334086 observaciones, 75 s
+500/722 archivos, 417852 observaciones, 94 s
+600/722 archivos, 504169 observaciones, 115 s
+700/722 archivos, 593969 observaciones, 137 s
+FIN: 722 archivos, 611592 observaciones, 0 líneas descartadas, 141 s

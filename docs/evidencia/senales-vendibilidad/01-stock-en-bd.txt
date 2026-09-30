@@ -1,0 +1,8 @@
+-- 1.9 s
+tabla | filas
+product_stock_log | 0
+-- 1 filas
+epoca | productos | con_warehouse_product | wp_no_vacio | con_variaciones | con_stock_top | con_total_stock | con_description_raw | con_ppi
+solo_junio | 7870 | 7870 | 6619 | 1251 | 0 | 0 | 0 | 7870
+visto_deep | 232804 | 232804 | 189566 | 43291 | 0 | 0 | 0 | 232804
+-- 2 filas
