@@ -22,7 +22,6 @@ IMG_DIR = ".playwright-mcp/img"
 # producto entre los 20 más parecidos por foto.
 CUIDADO = [
     (256322, "2 cuentas de Unmerco = 1 proveedor. El concepto «potenciador masculino» sí está concurrido (17 en IA)."),
-    (2181660, "Solo full kbellos. Parecidos no iguales: Colla Gum (FOLICOIL, Zamia)."),
     (2137858, "Solo VITAL MAGIC. «umex» por nombre solo trae Redumex (otro producto)."),
     (2222301, "Único sérum NAD+ en la búsqueda IA; el resto son sérums de niacinamida."),
     (1891878, "Una sola publicación con ese nombre; la foto no trae otra igual."),
@@ -40,16 +39,12 @@ GADGETS = [
     (932016, "Único con ese nombre; hay otros lectores (5 proveedores) de modelos distintos."),
     (1929226, "Solo Impulsa; los «4 en 1 retráctiles» de carro son otro producto."),
     (2054923, "Solo Versus shop; la foto no trae otro igual."),
-    (1562046, "Una sola publicación en todo Dropi."),
     (1671237, "ALUCASA con 2 cuentas = 1 proveedor."),
     (1723556, "El «dispensador automático» de Pitawa es otro producto."),
-    (2208962, "Solo Bodega Simple."),
     (1342992, "Solo Zococio (ojo: stock 1)."),
     (2004308, "Solo Impulsa; parecido: Iron Seal de GOLDBOX."),
     (618148, "Solo Tienda Caprishop's."),
-    (1871450, "Solo Tecnología Mundial El Paisa (2 presentaciones)."),
     (2039946, "Una sola publicación."),
-    (1920577, "Por nombre, 1; hay un «cortador manual de cerámica» parecido en Unimarket."),
 ]
 # Único el modelo o la marca, pero el tipo de producto está lleno de proveedores.
 MODELO_UNICO = [
@@ -65,6 +60,14 @@ RESCATADOS = [
     (494596, "Spray para el inodoro antes de usarlo: en IA solo salen cepillos, limpiadores y protectores; nadie más vende este uso. El concepto «eliminador de olor» (13) lo enterraba."),
     (1829898, "Moldeador de brazos: en IA el único con ese uso es CREACIONES JQ; los demás chalecos son de torso. El concepto «chaleco moldeador» (7) lo enterraba."),
     (1924860, "Probable: 2.000 uds en inventario privado y la IA no trae otro amuleto de pájaro macuaco (tampoco trajo el propio: sin concluir)."),
+]
+# Corregidos por las etiquetas b10 (30 sep, H-595): el mismo artículo aparece en otra identidad (foto o IA).
+CORREGIDOS = [
+    (1920577, "cortador de cerámica: el mismo cortador en 3 proveedores más (Stockeado, Unimarket, JUSBUNNY)"),
+    (1871450, "vaso snack dúo: el mismo vaso en Todo Novedad Centro"),
+    (1562046, "esqueleto armable: el mismo modelo anatómico en CALISHOP"),
+    (2208962, "tiras colorantes: las mismas hojas para ropa negra en otra caja (Savel)"),
+    (2181660, "Colla Smile: variante del mismo polvo (Colla Gum de FOLICOIL)"),
 ]
 # Falsos únicos: el sistema los daba con 1 proveedor y Dropi muestra el mismo producto en varios.
 SATURADOS = [
@@ -138,7 +141,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--out", required=True)
     a = ap.parse_args()
-    pids = [p for p, _ in CUIDADO + GADGETS + RESCATADOS] + [p for p, _ in MODELO_UNICO] + [p for p, *_ in SATURADOS]
+    pids = [p for p, _ in CUIDADO + GADGETS + RESCATADOS] + [p for p, _ in MODELO_UNICO] + [p for p, _ in CORREGIDOS] + [p for p, *_ in SATURADOS]
     data = fetch(pids)
     tpl = open(os.path.join(os.path.dirname(__file__), "dropi_probe_page.tpl.html"), encoding="utf-8").read()
 
@@ -151,6 +154,7 @@ def main():
     out = tpl.replace("{{CUIDADO}}", "".join(card(p, n, data) for p, n in CUIDADO))
     out = out.replace("{{RESCATADOS}}", "".join(card(p, n, data) for p, n in RESCATADOS))
     out = out.replace("{{GADGETS}}", "".join(card(p, n, data) for p, n in GADGETS))
+    out = out.replace("{{CORREGIDOS}}", "".join(small(p, html.escape(n)) for p, n in CORREGIDOS))
     out = out.replace("{{MODELO}}", "".join(small(p, html.escape(n)) for p, n in MODELO_UNICO))
     out = out.replace("{{SATURADOS}}", "".join(
         small(p, f'<b class="num">{k}</b> proveedores<br><small>«{html.escape(q)}»</small>') for p, k, q in SATURADOS))
