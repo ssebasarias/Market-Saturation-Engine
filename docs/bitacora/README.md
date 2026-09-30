@@ -100,7 +100,9 @@ estaban en D-012 (H-145).
 | agente-marca (competencia por marca en la base local, D-524; validación contra las sondas de Dropi) | H-580…H-584 | D-560…D-564 | `docs/evidencia/2026-09-28-competencia-marca.md` |
 | agente-vigencia (productos sin ver desde junio, H-544: señal en la API/UI y degradación en el orden) | H-585…H-589 | D-565…D-569 | `docs/evidencia/2026-09-28-vigencia.md` |
 | agente-censo (censo del catálogo por proveedor en el scraper de DropTools, D-523) | H-590…H-594 | D-570…D-574 | `docs/evidencia/2026-09-28-censo-proveedor.md` |
-| **libres** | **H-155…H-159, H-177…H-179, H-595 en adelante** | **D-090…D-099, D-135…D-139, D-166…D-169, D-575 en adelante** | — |
+| orquestador-30sep (sesión del 30 sep: reanudación, sondas de Dropi, `cv2.9`) | H-595…H-604 | D-575…D-584 | [cronología](cronologia.md) |
+| agente-cola-dropi (pares de etiquetas a partir de las sondas de Dropi; lote `b10`) | H-605…H-609 | D-585…D-589 | `docs/evidencia/2026-09-30-cola-dropi.md` |
+| **libres** | **H-155…H-159, H-177…H-179, H-610 en adelante** | **D-090…D-099, D-135…D-139, D-166…D-169, D-590 en adelante** | — |
 
 Una sesión nueva pide un rango libre al orquestador (o al dueño) y lo anota en esta tabla **antes** de escribir
 el primer ID. Si dos entradas comparten ID por error (ya pasó con H-003, ver H-146), no se renumera la antigua: se
