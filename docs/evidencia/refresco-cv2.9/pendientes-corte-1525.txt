@@ -1,0 +1,4 @@
+-- 1.5 s
+hora | pend_t | productos_t | productos
+15:24:26 | 2839 | 240674 | 240674
+-- 1 filas

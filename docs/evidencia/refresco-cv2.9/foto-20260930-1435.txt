@@ -1,0 +1,36 @@
+-- 40.9 s
+hora_local
+2026-09-30 14:35:37
+-- 1 filas
+productos | nuevos_desde | activos | sin_higiene | vendibles
+239938 | 47612 | 239938 | 239938 | 239610
+-- 1 filas
+cuentas_proveedor
+8176
+-- 1 filas
+model_version | embeddings_visuales
+siglip-so400m-patch14-384-fp16-v1 | 230913
+-- 1 filas
+con_fotos_sin_embedding_fp16
+3251
+-- 1 filas
+imagenes | hashes | hashes_no_ok | urls_con_relleno_h216
+278403 | 255096 | 1771 | 2661
+-- 1 filas
+titulos_minilm | titulos_bge
+216266 | 216266
+-- 1 filas
+build_version | candidate_pairs | creado
+rv2.3 | 14388805 | 2026-09-28 11:25:57.197859+00:00
+-- 1 filas
+model_version | pair_scores | pares | puntuado
+ps1 | 701545 | rv2.1 | 2026-09-25 09:09:41.342305+00:00
+ps2 | 13317401 | rv2.3 | 2026-09-28 11:38:18.647752+00:00
+-- 2 filas
+fichas_concepto
+18974
+-- 1 filas
+
+real	0m41.606s
+user	0m0.062s
+sys	0m0.030s

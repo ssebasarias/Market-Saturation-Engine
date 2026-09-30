@@ -1,0 +1,260 @@
+{
+ "occasions": {
+  "o0": {
+   "files": 6,
+   "unique": 1257,
+   "accounts": 692
+  },
+  "o1": {
+   "files": 88,
+   "unique": 75467,
+   "accounts": 5530
+  },
+  "o2": {
+   "files": 149,
+   "unique": 113296,
+   "accounts": 6390
+  },
+  "o3": {
+   "files": 237,
+   "unique": 154353,
+   "accounts": 7038
+  },
+  "o4": {
+   "files": 237,
+   "unique": 154651,
+   "accounts": 7065
+  }
+ },
+ "union": 232832,
+ "union_accounts": 7997,
+ "chapman": [
+  {
+   "pair": "o0\u00d7o1",
+   "n1": 1257,
+   "n2": 75467,
+   "m": 400,
+   "N": 236753.97256857855,
+   "sd": 9720.291357068345,
+   "N_sup": 5719.870149253731,
+   "sd_sup": 37.718908113972
+  },
+  {
+   "pair": "o0\u00d7o2",
+   "n1": 1257,
+   "n2": 113296,
+   "m": 578,
+   "N": 246160.70293609673,
+   "sd": 7490.115065014893,
+   "N_sup": 6493.080645161291,
+   "sd_sup": 29.589161868031383
+  },
+  {
+   "pair": "o0\u00d7o3",
+   "n1": 1257,
+   "n2": 154353,
+   "m": 799,
+   "N": 242720.665,
+   "sd": 5161.266993362126,
+   "N_sup": 7099.475982532751,
+   "sd_sup": 23.927758327460047
+  },
+  {
+   "pair": "o0\u00d7o4",
+   "n1": 1257,
+   "n2": 154651,
+   "m": 807,
+   "N": 240781.44554455444,
+   "sd": 5049.85615988773,
+   "N_sup": 7126.711790393013,
+   "sd_sup": 24.02450254936516
+  },
+  {
+   "pair": "o1\u00d7o2",
+   "n1": 75467,
+   "n2": 113296,
+   "m": 35156,
+   "N": 243202.28799385612,
+   "sd": 787.2546328216848,
+   "N_sup": 7273.875694587364,
+   "sd_sup": 17.808823244544758
+  },
+  {
+   "pair": "o1\u00d7o3",
+   "n1": 75467,
+   "n2": 154353,
+   "m": 47558,
+   "N": 244932.40213208855,
+   "sd": 568.1124740421484,
+   "N_sup": 7566.096015549077,
+   "sd_sup": 14.455086054478079
+  },
+  {
+   "pair": "o1\u00d7o4",
+   "n1": 75467,
+   "n2": 154651,
+   "m": 47555,
+   "N": 245420.75826394145,
+   "sd": 569.545927126795,
+   "N_sup": 7593.6455499417025,
+   "sd_sup": 14.558705428584657
+  },
+  {
+   "pair": "o2\u00d7o3",
+   "n1": 113296,
+   "n2": 154353,
+   "m": 71589,
+   "N": 244276.76418494203,
+   "sd": 405.6129241589948,
+   "N_sup": 7694.218782073212,
+   "sd_sup": 12.098541162491086
+  },
+  {
+   "pair": "o2\u00d7o4",
+   "n1": 113296,
+   "n2": 154651,
+   "m": 71261,
+   "N": 245874.8895905251,
+   "sd": 411.9641561308554,
+   "N_sup": 7685.605276595745,
+   "sd_sup": 11.69777307881749
+  },
+  {
+   "pair": "o3\u00d7o4",
+   "n1": 154353,
+   "n2": 154651,
+   "m": 97289,
+   "N": 245359.82647754138,
+   "sd": 291.2898994892009,
+   "N_sup": 7861.404995257667,
+   "sd_sup": 10.180633872429732
+  }
+ ],
+ "schnabel": 244854.3011435355,
+ "freqs": {
+  "3": 63495,
+  "4": 14289,
+  "2": 96043,
+  "1": 58932,
+  "5": 73
+ },
+ "chao_mh_main": 246432.81046216827,
+ "main_occasions": [
+  "o1",
+  "o2",
+  "o3",
+  "o4"
+ ],
+ "logs": {
+  "scraper-deep-full-20260925-082332.log": {
+   "pages": 1745,
+   "sightings": 90367,
+   "unique": 75467,
+   "repeats": 14900,
+   "n_occupancy": 243001.35485388123,
+   "n_schnabel_last300": 242555.83792871554,
+   "last_start": 104640,
+   "last_page": 1745
+  },
+  "scraper-deep-full-20260925-135301-resume.log": {
+   "pages": 2943,
+   "sightings": 152400,
+   "unique": 113184,
+   "repeats": 39216,
+   "n_occupancy": 242784.89896734653,
+   "n_schnabel_last300": 238605.40957897712,
+   "last_start": 281520,
+   "last_page": 4693
+  },
+  "scraper-deep-pass2-20260925-230629.log": {
+   "pages": 2,
+   "sightings": 103,
+   "unique": 103,
+   "repeats": 0,
+   "n_occupancy": Infinity,
+   "n_schnabel_last300": NaN,
+   "last_start": 60,
+   "last_page": 2
+  },
+  "scraper-deep-pass2-20260925-235918-resume.log": {
+   "pages": 827,
+   "sightings": 42972,
+   "unique": 39310,
+   "repeats": 3662,
+   "n_occupancy": 237591.74670151225,
+   "n_schnabel_last300": 231475.06318181817,
+   "last_start": 49680,
+   "last_page": 829
+  },
+  "scraper-deep-pass2-20260926-064006-resume.log": {
+   "pages": 849,
+   "sightings": 44065,
+   "unique": 40282,
+   "repeats": 3783,
+   "n_occupancy": 241729.4365881834,
+   "n_schnabel_last300": 242994.95488372093,
+   "last_start": 100200,
+   "last_page": 1671
+  },
+  "scraper-deep-pass2-20260927-221724-resume.log": {
+   "pages": 2353,
+   "sightings": 122136,
+   "unique": 96163,
+   "repeats": 25973,
+   "n_occupancy": 244821.31915487332,
+   "n_schnabel_last300": 246176.18975069252,
+   "last_start": 240840,
+   "last_page": 4015
+  },
+  "scraper-deep-pass2-20260928-053849-resume.log": {
+   "pages": 689,
+   "sightings": 35770,
+   "unique": 33257,
+   "repeats": 2513,
+   "n_occupancy": 242506.3571030203,
+   "n_schnabel_last300": 235927.77675489068,
+   "last_start": 282180,
+   "last_page": 4704
+  },
+  "scraper-deep-pass3-20260928-074953.log": {
+   "pages": 1808,
+   "sightings": 93795,
+   "unique": 77785,
+   "repeats": 16010,
+   "n_occupancy": 242504.24964723177,
+   "n_schnabel_last300": 245253.39934497816,
+   "last_start": 108420,
+   "last_page": 1808
+  },
+  "scraper-deep-pass3b-20260928-141907.log": {
+   "pages": 1585,
+   "sightings": 82177,
+   "unique": 69786,
+   "repeats": 12391,
+   "n_occupancy": 244356.21211954247,
+   "n_schnabel_last300": 245534.93374384235,
+   "last_start": 203520,
+   "last_page": 3393
+  },
+  "scraper-deep-pass3c-20260928-193415.log": {
+   "pages": 633,
+   "sightings": 32793,
+   "unique": 30682,
+   "repeats": 2111,
+   "n_occupancy": 243656.38430325018,
+   "n_schnabel_last300": 236816.8142673522,
+   "last_start": 241500,
+   "last_page": 4026
+  },
+  "scraper-deep-pass3d-20260930-125555.log": {
+   "pages": 148,
+   "sightings": 7648,
+   "unique": 7521,
+   "repeats": 127,
+   "n_occupancy": 227726.6345385029,
+   "n_schnabel_last300": 226046.70078740158,
+   "last_start": 249600,
+   "last_page": 4161
+  }
+ }
+}

@@ -1,0 +1,35 @@
+# refresco cv2.9 (agente-refresco-cv29) — tiempos por paso; horas de date (Bogotá)
+START higiene1 2026-09-30 14:39:01 :: py manage.py normalize_products --only-missing
+END   higiene1 2026-09-30 14:39:40 rc=0 dur=39s
+START titulos1 2026-09-30 14:39:46 :: py manage.py embed_titles --only-missing
+START hashes1 2026-09-30 14:39:46 :: py manage.py compute_image_hashes --only-missing --limit 80000
+END   titulos1 2026-09-30 14:45:10 rc=0 dur=324s
+START titulos2 2026-09-30 14:46:13 :: py manage.py embed_titles --only-missing
+END   titulos2 2026-09-30 14:52:24 rc=0 dur=371s
+END   hashes1 2026-09-30 14:57:34 rc=0 dur=1068s
+CORTE T=2026-09-30T15:25:00-05:00 (pasada 3 completa 15:21:01, página vacía en start=282180; último archivo archivado por el loader 15:24:09) fijado 2026-09-30 15:24:26
+START higiene2 2026-09-30 15:24:38 :: py manage.py normalize_products --only-missing
+END   higiene2 2026-09-30 15:24:42 rc=0 dur=4s
+START titulos3 2026-09-30 15:24:49 :: py manage.py embed_titles --only-missing
+START hashes2 2026-09-30 15:24:49 :: py manage.py compute_image_hashes --only-missing --limit 80000
+START captura 2026-09-30 15:24:56 :: py scripts/exp/capture_recapture.py --raw-dir raw_data --out docs/evidencia/refresco-cv2.9/captura-recaptura.md --json-out docs/evidencia/refresco-cv2.9/captura-recaptura.json
+END   hashes2 2026-09-30 15:25:23 rc=0 dur=34s
+END   captura 2026-09-30 15:25:24 rc=0 dur=28s
+END   titulos3 2026-09-30 15:25:30 rc=0 dur=41s
+START universo-deep 2026-09-30 15:26:11 :: py docs/evidencia/refresco-cv2.9/universo_vs_deep.py
+END   universo-deep 2026-09-30 15:26:33 rc=0 dur=22s
+START sg-v3 2026-09-30 15:26:57 :: py manage.py build_supplier_groups --version sg-v3 --replace-version --compare-version sg-v2 --report-out docs/evidencia/refresco-cv2.9/supplier-groups-sg-v3.md --json-out docs/evidencia/refresco-cv2.9/supplier-groups-sg-v3.json
+END   sg-v3 2026-09-30 15:27:21 rc=0 dur=24s
+START pares 2026-09-30 15:27:38 :: py manage.py build_candidate_pairs --rebuild --chunk 1024 --build-version rv2.4 --stats-json docs/evidencia/refresco-cv2.9/pairs-stats-rv2.4.json
+END   pares 2026-09-30 16:23:48 rc=0 dur=3370s
+START ps2 2026-09-30 16:24:18 :: py manage.py score_candidate_pairs --version ps2 --pairs-build rv2.4 --summary-json docs/evidencia/refresco-cv2.9/ps2-rv2.4.json
+END   ps2 2026-09-30 16:34:35 rc=127 dur=616s
+START ps2b 2026-09-30 16:38:51 :: py manage.py score_candidate_pairs --version ps2 --pairs-build rv2.4 --chunk 1000000 --model-dir C:/Users/guerr/Documents/market-saturation-engine/models/pair_scorer/ps2 --summary-json C:/Users/guerr/Documents/market-saturation-engine/docs/evidencia/refresco-cv2.9/ps2-rv2.4.json
+END   ps2b 2026-09-30 16:56:01 rc=0 dur=1030s
+START verifica-ps2 2026-09-30 16:56:21 :: py C:/Users/guerr/Documents/market-saturation-engine/docs/evidencia/refresco-cv2.9/verifica_ps2_trozos.py
+END   verifica-ps2 2026-09-30 17:02:15 rc=0 dur=354s
+START clusters 2026-09-30 17:02:35 :: py manage.py build_clusters_v2 --build cv2.9 --bands bands-v5 --cluster cluster-v2 --scorer-version ps2 --supplier-identity sg-v3 --created-before 2026-09-30T15:25:00-05:00 --pairs-build rv2.4 --judge-cache-only --summary-json docs/evidencia/refresco-cv2.9/summary-cv2.9.json
+END   clusters 2026-09-30 17:32:48 rc=0 dur=1813s
+START q-recal 2026-09-30 17:33:22 :: py scripts/exp/q_recalibration.py --build cv2.9 --pairs-csv docs/evidencia/exp-fusion-psf2/e1-pares-oof.csv --out docs/evidencia/refresco-cv2.9/recalibracion-q-cv2.9.md --json-out docs/evidencia/refresco-cv2.9/recalibracion-q-cv2.9.json
+END   q-recal 2026-09-30 17:34:54 rc=0 dur=92s
+START ganadores 2026-09-30 17:35:31 :: py manage.py score_winners_v2 --build cv2.9 --pair-scores-version ps2 --ranking ranking-v4f --explorer --explorer-gate ranking-v4f --pi 0.9545 --q-logit-shift 1.87 --json-out docs/evidencia/refresco-cv2.9/winners-cv2.9.json

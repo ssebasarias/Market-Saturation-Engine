@@ -1,0 +1,7 @@
+### START 2026-09-30 16:56:21 :: py C:/Users/guerr/Documents/market-saturation-engine/docs/evidencia/refresco-cv2.9/verifica_ps2_trozos.py
+muestra=200,000 de 15,178,294 pares entre proveedores; en pair_scores=200,000; faltan=0
+max |p_same(BD) - p_same(una llamada)| = 4.990e-09; features_hash distintos = 0
+pairs_build_version={'rv2.4'}; model_sha1={'fccb9d051814b5fec540a0caea568f99625a42f5'}; scorer.model_sha1=fccb9d051814b5fec540a0caea568f99625a42f5
+349 s
+### END 2026-09-30 17:02:15 rc=0 dur=354s
+EXIT=0
