@@ -1,0 +1,14 @@
+Sonda del ancla, 2026-09-30 16:24 (agente-tendencias), cliente de services/trends/client.py, pausa 3–5 s.
+comparación 12 m CO: ['lonchera', 'humidificador', 'termo', 'balaclava', 'carillas dentales']
+  lonchera               media  15.75  máx  37  semanas>0 52/52
+  humidificador          media   8.08  máx  11  semanas>0 52/52
+  termo                  media  62.31  máx 100  semanas>0 52/52
+  balaclava              media   3.52  máx   5  semanas>0 52/52
+  carillas dentales      media   1.54  máx   3  semanas>0 43/52
+comparación 12 m CO: ['lonchera', 'cabezote carga', 'volcan burbujas', 'sosten espalda', 'king wax']
+  lonchera               media  42.13  máx 100  semanas>0 52/52
+  cabezote carga         media   0.08  máx   3  semanas>0 2/52
+  volcan burbujas        media   0.00  máx   0  semanas>0 0/52
+  sosten espalda         media   0.00  máx   0  semanas>0 0/52
+  king wax               media   0.00  máx   0  semanas>0 0/52
+peticiones: 5 429: 0

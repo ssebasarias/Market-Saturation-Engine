@@ -151,6 +151,22 @@ cd frontend && npm install && npm run dev    # UI en http://localhost:5174 (prox
   `VITE_API_TARGET=http://127.0.0.1:8011` (el proxy apunta a `localhost:8011`, que Node puede resolver a IPv6);
   esta variante no se probó.
 
+### 2.4.1 Tendencias de Google Trends (`tr-v1`, opcional; agente-tendencias, D-620…D-624 propuestas)
+
+```bash
+py manage.py migrate saturation_engine 0034                       # tabla concept_trends
+py manage.py fetch_trends --api http://localhost:8013 --n 60 \
+    --save-candidates docs/evidencia/tendencias/candidatos-60.json  # candidatos de la vista por defecto, 17 categorías
+py manage.py fetch_trends --candidates-file docs/evidencia/tendencias/candidatos-60.json   # reanuda: salta la caché
+py scripts/trends_report.py --candidates docs/evidencia/tendencias/candidatos-60.json --out informe.md
+```
+
+- Sin credenciales: endpoints públicos de la web de Trends. Google corta con 429 tras unas decenas de peticiones
+  seguidas y el bloqueo puede durar más de una hora (H-641): lance corridas largas como proceso independiente
+  (`Start-Process`, las tareas de fondo de la sesión se cortan a los 30 min) y no más de una a la vez.
+- La tarjeta del ganador muestra la línea «Google Trends (CO, 12 m)» cuando `concept_trends` tiene la consulta de su
+  concepto; no cambia el orden ([evidencia](evidencia/2026-09-30-tendencias.md)).
+
 ### 2.5 Tests
 
 ```bash

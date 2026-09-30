@@ -1,0 +1,31 @@
+Sondas de acceso a Google Trends, 2026-09-30 (agente-tendencias). Salidas copiadas a mano de la terminal
+(los scripts están al lado: sonda-pytrends.py, sonda-endpoints.py). Python 3.14.2 (`py`), pytrends 4.9.2
+ya instalado (no se instaló nada), requests 2.34.2, pandas 3.0.0.
+
+== 16:17 · py sonda-pytrends.py (3 peticiones: cookie, explore, multiline) ==
+init ok 0.7 s; cookies: ['NID']
+payload ok; widgets: ['TIMESERIES']
+iot rows: 53             cepillo alisador  isPartial
+date
+2026-09-13                14      False
+2026-09-20                22      False
+2026-09-27                22       True
+total 1.8 s
+
+== 16:18 · py sonda-endpoints.py (≈ 6 peticiones: cookie, explore ×2, multiline ×2, relatedsearches) ==
+cookie 404 ['NID']
+explore 200 9529
+[('TIMESERIES', 'Interés a lo largo del tiempo'), ('GEO_MAP', 'Desglose comparativo por subregión'), ('TITLE_0', ''), ('GEO_MAP_0', 'Interés por subregión'), ('RELATED_QUERIES_0', 'Búsquedas relacionadas'), ('TITLE_1', ''), ('GEO_MAP_1', 'Interés por subregión'), ('RELATED_QUERIES_1', 'Búsquedas relacionadas')]
+multiline 200 9512
+53 {"time": "1759017600", "formattedTime": "28 de sept – 4 de oct de 2025", ..., "value": [3, 83], ...} {"time": "1790467200", "formattedTime": "27 de sept – 3 de oct de 2026", ..., "value": [2, 85], ..., "isPartial": true}
+averages [3, 85]
+relatedsearches 200 2688
+ranked lists 2
+0 [('cepillo alisador de cabello', 100, '100'), ('cepillo secador alisador', 80, '80'), ('cepillo secador', 78, '78'), ('tymo cepillo alisador', 44, '44'), ('cepillo plancha alisador', 38, '38'), ('cepillo alisador remington', 30, '30'), ('wavytalk', 23, '23'), ('cepillo alisador revlon', 17, '17')]
+1 [('wavytalk', 250, '+250%')]
+explore 200 5996
+multiline 200 43865
+5y points 262 26 de sept – 2 de oct de 2021 27 de sept – 3 de oct de 2026 True
+
+(la comparación era «cepillo alisador» contra «licuadora»: 3 frente a 85 de media; «licuadora» es demasiado grande
+para ancla, ver sonda-ancla.txt)

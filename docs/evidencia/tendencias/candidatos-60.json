@@ -1,0 +1,1474 @@
+{
+ "api": "http://localhost:8013",
+ "params": {
+  "scope": "todos",
+  "exclude_catalog": "1",
+  "deliverable": "1",
+  "page_size": "24"
+ },
+ "categories": [
+  "Moda",
+  "Belleza",
+  "Bienestar",
+  "Vehículos",
+  "Tecnologia",
+  "Bisutería",
+  "Hogar",
+  "Ropa Deportiva",
+  "Jugueteria",
+  "Salud",
+  "Deportes",
+  "Herramientas",
+  "Cocina",
+  "Bebé",
+  "Mascotas",
+  "Navidad",
+  "Halloween"
+ ],
+ "n": 60,
+ "saved_at": "2026-09-30 16:29",
+ "candidates": [
+  {
+   "winner_id": 497228,
+   "cluster_id": 661862,
+   "build_version": "cv2.8",
+   "category": "Moda",
+   "category_asked": "Moda",
+   "position": 1,
+   "title": "sosten espalda descubierta",
+   "nivel": "muy_baja",
+   "n_suppliers": 1,
+   "concept_suppliers": 3,
+   "concept_level": "low",
+   "concept_kind": "noun+hook",
+   "noun": "sosten",
+   "queries": [
+    "sosten espalda",
+    "brasier espalda",
+    "sosten",
+    "sosten espalda descubierta"
+   ],
+   "tries": [
+    "sosten espalda",
+    "sosten"
+   ]
+  },
+  {
+   "winner_id": 445970,
+   "cluster_id": 610604,
+   "build_version": "cv2.8",
+   "category": "Belleza",
+   "category_asked": "Belleza",
+   "position": 1,
+   "title": "base 2 en 1 con aloe vera karité",
+   "nivel": "muy_baja",
+   "n_suppliers": 1,
+   "concept_suppliers": 2,
+   "concept_level": "low",
+   "concept_kind": "noun+hook",
+   "noun": "base",
+   "queries": [
+    "base aloe",
+    "base",
+    "base aloe vera"
+   ],
+   "tries": [
+    "base aloe",
+    "base"
+   ]
+  },
+  {
+   "winner_id": 551303,
+   "cluster_id": 715937,
+   "build_version": "cv2.8",
+   "category": "Bienestar",
+   "category_asked": "Bienestar",
+   "position": 1,
+   "title": "alpha bites gomas 60 uni",
+   "nivel": "muy_baja",
+   "n_suppliers": 1,
+   "concept_suppliers": 2,
+   "concept_level": "low",
+   "concept_kind": "noun+hook",
+   "noun": "alpha",
+   "queries": [
+    "alpha gomas",
+    "alpha",
+    "alpha bites gomas"
+   ],
+   "tries": [
+    "alpha gomas",
+    "alpha"
+   ]
+  },
+  {
+   "winner_id": 467360,
+   "cluster_id": 631994,
+   "build_version": "cv2.8",
+   "category": "Vehículos",
+   "category_asked": "Vehículos",
+   "position": 1,
+   "title": "negro perfecto king wax",
+   "nivel": "muy_baja",
+   "n_suppliers": 1,
+   "concept_suppliers": 2,
+   "concept_level": "low",
+   "concept_kind": "noun+hook",
+   "noun": "king",
+   "queries": [
+    "king wax",
+    "king"
+   ],
+   "tries": [
+    "king wax",
+    "king"
+   ]
+  },
+  {
+   "winner_id": 500104,
+   "cluster_id": 664738,
+   "build_version": "cv2.8",
+   "category": "Tecnologia",
+   "category_asked": "Tecnologia",
+   "position": 1,
+   "title": "cabezote carga rapida vex original 20w",
+   "nivel": "muy_baja",
+   "n_suppliers": 1,
+   "concept_suppliers": 2,
+   "concept_level": "low",
+   "concept_kind": "noun+hook",
+   "noun": "cabezote",
+   "queries": [
+    "cabezote carga",
+    "cabezote",
+    "cabezote carga rapida"
+   ],
+   "tries": [
+    "cabezote carga",
+    "cabezote"
+   ]
+  },
+  {
+   "winner_id": 447458,
+   "cluster_id": 612092,
+   "build_version": "cv2.8",
+   "category": "Bisutería",
+   "category_asked": "Bisutería",
+   "position": 1,
+   "title": "combo lluvia de oro",
+   "nivel": "muy_baja",
+   "n_suppliers": 1,
+   "concept_suppliers": 3,
+   "concept_level": "low",
+   "concept_kind": "noun+hook",
+   "noun": "lluvia",
+   "queries": [
+    "lluvia oro",
+    "lluvia"
+   ],
+   "tries": [
+    "lluvia oro",
+    "lluvia"
+   ]
+  },
+  {
+   "winner_id": 471323,
+   "cluster_id": 635957,
+   "build_version": "cv2.8",
+   "category": "Hogar",
+   "category_asked": "Hogar",
+   "position": 1,
+   "title": "desmanchador de pisos y juntas ion",
+   "nivel": "muy_baja",
+   "n_suppliers": 1,
+   "concept_suppliers": 2,
+   "concept_level": "low",
+   "concept_kind": "noun+hook",
+   "noun": "desmanchador",
+   "queries": [
+    "desmanchador juntas",
+    "desmanchador",
+    "desmanchador pisos juntas"
+   ],
+   "tries": [
+    "desmanchador juntas",
+    "desmanchador"
+   ]
+  },
+  {
+   "winner_id": 569121,
+   "cluster_id": 733755,
+   "build_version": "cv2.8",
+   "category": "Ropa Deportiva",
+   "category_asked": "Ropa Deportiva",
+   "position": 1,
+   "title": "buso de hombre poly licra 2105",
+   "nivel": "muy_baja",
+   "n_suppliers": 1,
+   "concept_suppliers": 3,
+   "concept_level": "low",
+   "concept_kind": "noun+hook",
+   "noun": "buso",
+   "queries": [
+    "buso licra",
+    "hoodie licra",
+    "buso",
+    "buso poly licra"
+   ],
+   "tries": [
+    "buso licra",
+    "buso"
+   ]
+  },
+  {
+   "winner_id": 544288,
+   "cluster_id": 708922,
+   "build_version": "cv2.8",
+   "category": "Jugueteria",
+   "category_asked": "Jugueteria",
+   "position": 1,
+   "title": "tablero tiro al blanco puntaje digital",
+   "nivel": "muy_baja",
+   "n_suppliers": 1,
+   "concept_suppliers": 3,
+   "concept_level": "low",
+   "concept_kind": "noun+hook",
+   "noun": "tablero",
+   "queries": [
+    "tablero tiro",
+    "pizarra tiro",
+    "tablero",
+    "tablero tiro puntaje"
+   ],
+   "tries": [
+    "tablero tiro",
+    "tablero"
+   ]
+  },
+  {
+   "winner_id": 515975,
+   "cluster_id": 680609,
+   "build_version": "cv2.8",
+   "category": "Salud",
+   "category_asked": "Salud",
+   "position": 1,
+   "title": "carillas dentales snapon smile",
+   "nivel": "muy_baja",
+   "n_suppliers": 1,
+   "concept_suppliers": 2,
+   "concept_level": "low",
+   "concept_kind": "noun+hook",
+   "noun": "carillas",
+   "queries": [
+    "carillas smile",
+    "carillas",
+    "carillas dentales snapon"
+   ],
+   "tries": [
+    "carillas smile",
+    "carillas"
+   ]
+  },
+  {
+   "winner_id": 578037,
+   "cluster_id": 742671,
+   "build_version": "cv2.8",
+   "category": "Deportes",
+   "category_asked": "Deportes",
+   "position": 1,
+   "title": "balaclava moto o bicicleta",
+   "nivel": "muy_baja",
+   "n_suppliers": 1,
+   "concept_suppliers": 3,
+   "concept_level": "low",
+   "concept_kind": "noun+hook",
+   "noun": "balaclava",
+   "queries": [
+    "balaclava moto",
+    "balaclava",
+    "balaclava moto bicicleta"
+   ],
+   "tries": [
+    "balaclava moto",
+    "balaclava"
+   ]
+  },
+  {
+   "winner_id": 459531,
+   "cluster_id": 624165,
+   "build_version": "cv2.8",
+   "category": "Herramientas",
+   "category_asked": "Herramientas",
+   "position": 1,
+   "title": "cuña bomba aire para abrir puerta carro",
+   "nivel": "muy_baja",
+   "n_suppliers": 1,
+   "concept_suppliers": 2,
+   "concept_level": "low",
+   "concept_kind": "noun+hook",
+   "noun": "cuña",
+   "queries": [
+    "cuña aire",
+    "cuña",
+    "cuña bomba aire"
+   ],
+   "tries": [
+    "cuña aire",
+    "cuña"
+   ]
+  },
+  {
+   "winner_id": 512329,
+   "cluster_id": 676963,
+   "build_version": "cv2.8",
+   "category": "Cocina",
+   "category_asked": "Cocina",
+   "position": 1,
+   "title": "combo picador manzana + balanza diigtal pe",
+   "nivel": "muy_baja",
+   "n_suppliers": 1,
+   "concept_suppliers": 3,
+   "concept_level": "low",
+   "concept_kind": "noun+hook",
+   "noun": "picador",
+   "queries": [
+    "picador manzana",
+    "picador"
+   ],
+   "tries": [
+    "picador manzana",
+    "picador"
+   ]
+  },
+  {
+   "winner_id": 556208,
+   "cluster_id": 720842,
+   "build_version": "cv2.8",
+   "category": "Bebé",
+   "category_asked": "Bebé",
+   "position": 1,
+   "title": "body tipo polo marcas martinas",
+   "nivel": "muy_baja",
+   "n_suppliers": 1,
+   "concept_suppliers": 3,
+   "concept_level": "low",
+   "concept_kind": "noun+hook",
+   "noun": "body",
+   "queries": [
+    "body polo",
+    "body",
+    "body polo marcas"
+   ],
+   "tries": [
+    "body polo",
+    "body"
+   ]
+  },
+  {
+   "winner_id": 577488,
+   "cluster_id": 742122,
+   "build_version": "cv2.8",
+   "category": "Mascotas",
+   "category_asked": "Mascotas",
+   "position": 1,
+   "title": "gomas calcio huesos articulaciones",
+   "nivel": "muy_baja",
+   "n_suppliers": 1,
+   "concept_suppliers": 3,
+   "concept_level": "low",
+   "concept_kind": "noun+hook",
+   "noun": "gomas",
+   "queries": [
+    "gomas calcio",
+    "gomitas calcio",
+    "gomas",
+    "gomas calcio huesos"
+   ],
+   "tries": [
+    "gomas calcio",
+    "gomas"
+   ]
+  },
+  {
+   "winner_id": 538450,
+   "cluster_id": 703084,
+   "build_version": "cv2.8",
+   "category": "Navidad",
+   "category_asked": "Navidad",
+   "position": 1,
+   "title": "volcan de burbujas black days",
+   "nivel": "muy_baja",
+   "n_suppliers": 1,
+   "concept_suppliers": 2,
+   "concept_level": "low",
+   "concept_kind": "noun+hook",
+   "noun": "volcan",
+   "queries": [
+    "volcan burbujas",
+    "volcan"
+   ],
+   "tries": [
+    "volcan burbujas",
+    "volcan"
+   ]
+  },
+  {
+   "winner_id": 528073,
+   "cluster_id": 692707,
+   "build_version": "cv2.8",
+   "category": "Halloween",
+   "category_asked": "Halloween",
+   "position": 1,
+   "title": "garras de freddy kueger accesorio disfra",
+   "nivel": "muy_baja",
+   "n_suppliers": 1,
+   "concept_suppliers": 2,
+   "concept_level": "low",
+   "concept_kind": "noun+hook",
+   "noun": "garras",
+   "queries": [
+    "garras disfra",
+    "garras",
+    "garras freddy kueger"
+   ],
+   "tries": [
+    "garras disfra",
+    "garras"
+   ]
+  },
+  {
+   "winner_id": 507370,
+   "cluster_id": 672004,
+   "build_version": "cv2.8",
+   "category": "Moda",
+   "category_asked": "Moda",
+   "position": 2,
+   "title": "attack on titan 3",
+   "nivel": "muy_baja",
+   "n_suppliers": 1,
+   "concept_suppliers": 3,
+   "concept_level": "low",
+   "concept_kind": "noun+hook",
+   "noun": "titan",
+   "queries": [
+    "titan attack",
+    "attack",
+    "titan",
+    "attack titan"
+   ],
+   "tries": [
+    "titan attack",
+    "titan"
+   ]
+  },
+  {
+   "winner_id": 495826,
+   "cluster_id": 660460,
+   "build_version": "cv2.8",
+   "category": "Belleza",
+   "category_asked": "Belleza",
+   "position": 2,
+   "title": "nails nature repair x2",
+   "nivel": "muy_baja",
+   "n_suppliers": 1,
+   "concept_suppliers": 3,
+   "concept_level": "low",
+   "concept_kind": "noun+hook",
+   "noun": "nails",
+   "queries": [
+    "nails nature",
+    "nails",
+    "nails nature repair"
+   ],
+   "tries": [
+    "nails nature",
+    "nails"
+   ]
+  },
+  {
+   "winner_id": 564132,
+   "cluster_id": 728766,
+   "build_version": "cv2.8",
+   "category": "Bienestar",
+   "category_asked": "Bienestar",
+   "position": 2,
+   "title": "the ordinary caffeine",
+   "nivel": "muy_baja",
+   "n_suppliers": 1,
+   "concept_suppliers": 3,
+   "concept_level": "low",
+   "concept_kind": "noun+hook",
+   "noun": "ordinary",
+   "queries": [
+    "ordinary caffeine",
+    "ordinary"
+   ],
+   "tries": [
+    "ordinary caffeine",
+    "ordinary"
+   ]
+  },
+  {
+   "winner_id": 499745,
+   "cluster_id": 664379,
+   "build_version": "cv2.8",
+   "category": "Vehículos",
+   "category_asked": "Vehículos",
+   "position": 2,
+   "title": "refrigerante radiador simoniz galon",
+   "nivel": "muy_baja",
+   "n_suppliers": 1,
+   "concept_suppliers": 2,
+   "concept_level": "low",
+   "concept_kind": "noun+hook",
+   "noun": "refrigerante",
+   "queries": [
+    "refrigerante radiador",
+    "refrigerante",
+    "refrigerante radiador simoniz"
+   ],
+   "tries": [
+    "refrigerante radiador",
+    "refrigerante"
+   ]
+  },
+  {
+   "winner_id": 448439,
+   "cluster_id": 613073,
+   "build_version": "cv2.8",
+   "category": "Tecnologia",
+   "category_asked": "Tecnologia",
+   "position": 2,
+   "title": "adhesivo refelectivo para carros",
+   "nivel": "muy_baja",
+   "n_suppliers": 1,
+   "concept_suppliers": 2,
+   "concept_level": "low",
+   "concept_kind": "noun+hook",
+   "noun": "adhesivo",
+   "queries": [
+    "adhesivo refelectivo",
+    "adhesivo",
+    "adhesivo refelectivo carros"
+   ],
+   "tries": [
+    "adhesivo refelectivo",
+    "adhesivo"
+   ]
+  },
+  {
+   "winner_id": 556791,
+   "cluster_id": 721425,
+   "build_version": "cv2.8",
+   "category": "Bisutería",
+   "category_asked": "Bisutería",
+   "position": 2,
+   "title": "orgonita árbol de la vida cuarzo cristal",
+   "nivel": "muy_baja",
+   "n_suppliers": 1,
+   "concept_suppliers": 2,
+   "concept_level": "low",
+   "concept_kind": "noun+hook",
+   "noun": "arbol",
+   "queries": [
+    "arbol orgonita",
+    "orgonita",
+    "arbol",
+    "orgonita arbol vida"
+   ],
+   "tries": [
+    "arbol orgonita",
+    "arbol"
+   ]
+  },
+  {
+   "winner_id": 562172,
+   "cluster_id": 726806,
+   "build_version": "cv2.8",
+   "category": "Hogar",
+   "category_asked": "Hogar",
+   "position": 2,
+   "title": "abre botellas",
+   "nivel": "muy_baja",
+   "n_suppliers": 1,
+   "concept_suppliers": 2,
+   "concept_level": "low",
+   "concept_kind": "noun+hook",
+   "noun": "abre",
+   "queries": [
+    "abre botellas",
+    "abre"
+   ],
+   "tries": [
+    "abre botellas",
+    "abre"
+   ]
+  },
+  {
+   "winner_id": 574261,
+   "cluster_id": 738895,
+   "build_version": "cv2.8",
+   "category": "Ropa Deportiva",
+   "category_asked": "Ropa Deportiva",
+   "position": 2,
+   "title": "duo korven billetera gorra cap01 y tula",
+   "nivel": "muy_baja",
+   "n_suppliers": 1,
+   "concept_suppliers": 2,
+   "concept_level": "low",
+   "concept_kind": "noun+hook",
+   "noun": "billetera",
+   "queries": [
+    "billetera gorra",
+    "billetera",
+    "korven billetera gorra"
+   ],
+   "tries": [
+    "billetera gorra",
+    "billetera"
+   ]
+  },
+  {
+   "winner_id": 527152,
+   "cluster_id": 691786,
+   "build_version": "cv2.8",
+   "category": "Jugueteria",
+   "category_asked": "Jugueteria",
+   "position": 2,
+   "title": "helicoptero de combate militar 3 en 1 ar",
+   "nivel": "muy_baja",
+   "n_suppliers": 1,
+   "concept_suppliers": 3,
+   "concept_level": "low",
+   "concept_kind": "noun+hook",
+   "noun": "helicoptero",
+   "queries": [
+    "helicoptero militar",
+    "helicoptero",
+    "helicoptero combate militar"
+   ],
+   "tries": [
+    "helicoptero militar",
+    "helicoptero"
+   ]
+  },
+  {
+   "winner_id": 554460,
+   "cluster_id": 719094,
+   "build_version": "cv2.8",
+   "category": "Salud",
+   "category_asked": "Salud",
+   "position": 2,
+   "title": "jarabe vita kids x 400 ml",
+   "nivel": "muy_baja",
+   "n_suppliers": 1,
+   "concept_suppliers": 3,
+   "concept_level": "low",
+   "concept_kind": "noun+hook",
+   "noun": "jarabe",
+   "queries": [
+    "jarabe vita",
+    "jarabe"
+   ],
+   "tries": [
+    "jarabe vita",
+    "jarabe"
+   ]
+  },
+  {
+   "winner_id": 459354,
+   "cluster_id": 623988,
+   "build_version": "cv2.8",
+   "category": "Deportes",
+   "category_asked": "Deportes",
+   "position": 2,
+   "title": "guayos phantom gt elite talla 42",
+   "nivel": "muy_baja",
+   "n_suppliers": 1,
+   "concept_suppliers": 2,
+   "concept_level": "low",
+   "concept_kind": "noun+hook",
+   "noun": "guayos",
+   "queries": [
+    "guayos phantom",
+    "guayos",
+    "guayos phantom elite"
+   ],
+   "tries": [
+    "guayos phantom",
+    "guayos"
+   ]
+  },
+  {
+   "winner_id": 522593,
+   "cluster_id": 687227,
+   "build_version": "cv2.8",
+   "category": "Herramientas",
+   "category_asked": "Herramientas",
+   "position": 2,
+   "title": "sonda pasacables pesca de cables",
+   "nivel": "muy_baja",
+   "n_suppliers": 1,
+   "concept_suppliers": 2,
+   "concept_level": "low",
+   "concept_kind": "noun+hook",
+   "noun": "sonda",
+   "queries": [
+    "sonda cables",
+    "sonda",
+    "sonda pasacables pesca"
+   ],
+   "tries": [
+    "sonda cables",
+    "sonda"
+   ]
+  },
+  {
+   "winner_id": 527326,
+   "cluster_id": 691960,
+   "build_version": "cv2.8",
+   "category": "Cocina",
+   "category_asked": "Cocina",
+   "position": 2,
+   "title": "base rosca paralicuadora oster 4902",
+   "nivel": "muy_baja",
+   "n_suppliers": 1,
+   "concept_suppliers": 2,
+   "concept_level": "low",
+   "concept_kind": "noun+hook",
+   "noun": "base",
+   "queries": [
+    "base rosca",
+    "base",
+    "base rosca paralicuadora"
+   ],
+   "tries": [
+    "base rosca",
+    "base"
+   ]
+  },
+  {
+   "winner_id": 468040,
+   "cluster_id": 632674,
+   "build_version": "cv2.8",
+   "category": "Bebé",
+   "category_asked": "Bebé",
+   "position": 2,
+   "title": "chupete con cadena sujetadora chupo",
+   "nivel": "muy_baja",
+   "n_suppliers": 1,
+   "concept_suppliers": 3,
+   "concept_level": "low",
+   "concept_kind": "noun+hook",
+   "noun": "cadena",
+   "queries": [
+    "cadena chupete",
+    "chupete",
+    "cadena",
+    "chupete cadena sujetadora"
+   ],
+   "tries": [
+    "cadena chupete",
+    "cadena"
+   ]
+  },
+  {
+   "winner_id": 582518,
+   "cluster_id": 747152,
+   "build_version": "cv2.8",
+   "category": "Mascotas",
+   "category_asked": "Mascotas",
+   "position": 2,
+   "title": "proteina calostro bovino para perros",
+   "nivel": "muy_baja",
+   "n_suppliers": 1,
+   "concept_suppliers": 2,
+   "concept_level": "low",
+   "concept_kind": "noun+hook",
+   "noun": "proteina",
+   "queries": [
+    "proteina perros",
+    "whey perros",
+    "proteina",
+    "proteina calostro bovino"
+   ],
+   "tries": [
+    "proteina perros",
+    "proteina"
+   ]
+  },
+  {
+   "winner_id": 460885,
+   "cluster_id": 625519,
+   "build_version": "cv2.8",
+   "category": "Navidad",
+   "category_asked": "Navidad",
+   "position": 2,
+   "title": "angel pequeño gloria en goma",
+   "nivel": "muy_baja",
+   "n_suppliers": 1,
+   "concept_suppliers": 2,
+   "concept_level": "low",
+   "concept_kind": "noun+hook",
+   "noun": "angel",
+   "queries": [
+    "angel gloria",
+    "gloria",
+    "angel",
+    "angel gloria goma"
+   ],
+   "tries": [
+    "angel gloria",
+    "angel"
+   ]
+  },
+  {
+   "winner_id": 581454,
+   "cluster_id": 746088,
+   "build_version": "cv2.8",
+   "category": "Halloween",
+   "category_asked": "Halloween",
+   "position": 2,
+   "title": "enterizo mujer araña negro hallowwen",
+   "nivel": "muy_baja",
+   "n_suppliers": 1,
+   "concept_suppliers": 2,
+   "concept_level": "low",
+   "concept_kind": "noun+hook",
+   "noun": "enterizo",
+   "queries": [
+    "enterizo hallowwen",
+    "enterizo",
+    "enterizo araña hallowwen"
+   ],
+   "tries": [
+    "enterizo hallowwen",
+    "enterizo"
+   ]
+  },
+  {
+   "winner_id": 461372,
+   "cluster_id": 626006,
+   "build_version": "cv2.8",
+   "category": "Moda",
+   "category_asked": "Moda",
+   "position": 3,
+   "title": "tanga control abdomen",
+   "nivel": "muy_baja",
+   "n_suppliers": 1,
+   "concept_suppliers": 2,
+   "concept_level": "low",
+   "concept_kind": "noun+hook",
+   "noun": "tanga",
+   "queries": [
+    "tanga control",
+    "tanga",
+    "tanga control abdomen"
+   ],
+   "tries": [
+    "tanga control",
+    "tanga"
+   ]
+  },
+  {
+   "winner_id": 574974,
+   "cluster_id": 739608,
+   "build_version": "cv2.8",
+   "category": "Belleza",
+   "category_asked": "Belleza",
+   "position": 3,
+   "title": "shampo quita sal",
+   "nivel": "muy_baja",
+   "n_suppliers": 1,
+   "concept_suppliers": 3,
+   "concept_level": "low",
+   "concept_kind": "noun+hook",
+   "noun": "shampoo",
+   "queries": [
+    "shampoo sal",
+    "champu sal",
+    "shampoo",
+    "shampo quita sal"
+   ],
+   "tries": [
+    "shampoo sal",
+    "shampoo"
+   ]
+  },
+  {
+   "winner_id": 510733,
+   "cluster_id": 675367,
+   "build_version": "cv2.8",
+   "category": "Bienestar",
+   "category_asked": "Bienestar",
+   "position": 3,
+   "title": "gomas glicinato de magnesio 90 u",
+   "nivel": "muy_baja",
+   "n_suppliers": 1,
+   "concept_suppliers": 2,
+   "concept_level": "low",
+   "concept_kind": "noun+hook",
+   "noun": "gomas",
+   "queries": [
+    "gomas glicinato",
+    "gomitas glicinato",
+    "gomas",
+    "gomas glicinato magnesio"
+   ],
+   "tries": [
+    "gomas glicinato",
+    "gomas"
+   ]
+  },
+  {
+   "winner_id": 516419,
+   "cluster_id": 681053,
+   "build_version": "cv2.8",
+   "category": "Vehículos",
+   "category_asked": "Vehículos",
+   "position": 3,
+   "title": "herramienta de extraccion drops",
+   "nivel": "muy_baja",
+   "n_suppliers": 1,
+   "concept_suppliers": 2,
+   "concept_level": "low",
+   "concept_kind": "noun+hook",
+   "noun": "herramienta",
+   "queries": [
+    "herramienta extraccion",
+    "herramienta",
+    "herramienta extraccion drops"
+   ],
+   "tries": [
+    "herramienta extraccion",
+    "herramienta"
+   ]
+  },
+  {
+   "winner_id": 465700,
+   "cluster_id": 630334,
+   "build_version": "cv2.8",
+   "category": "Tecnologia",
+   "category_asked": "Tecnologia",
+   "position": 3,
+   "title": "soplete encendedor antorcha flameador fl",
+   "nivel": "muy_baja",
+   "n_suppliers": 1,
+   "concept_suppliers": 2,
+   "concept_level": "low",
+   "concept_kind": "noun+hook",
+   "noun": "soplete",
+   "queries": [
+    "soplete antorcha",
+    "soplete",
+    "soplete encendedor antorcha"
+   ],
+   "tries": [
+    "soplete antorcha",
+    "soplete"
+   ]
+  },
+  {
+   "winner_id": 560095,
+   "cluster_id": 724729,
+   "build_version": "cv2.8",
+   "category": "Bisutería",
+   "category_asked": "Bisutería",
+   "position": 3,
+   "title": "medalla san benito premium de protección",
+   "nivel": "muy_baja",
+   "n_suppliers": 1,
+   "concept_suppliers": 2,
+   "concept_level": "low",
+   "concept_kind": "noun+hook",
+   "noun": "medalla",
+   "queries": [
+    "medalla proteccion",
+    "medalla",
+    "medalla san benito"
+   ],
+   "tries": [
+    "medalla proteccion",
+    "medalla"
+   ]
+  },
+  {
+   "winner_id": 480565,
+   "cluster_id": 645199,
+   "build_version": "cv2.8",
+   "category": "Hogar",
+   "category_asked": "Hogar",
+   "position": 3,
+   "title": "cordones elásticos broche sin amarrar",
+   "nivel": "muy_baja",
+   "n_suppliers": 1,
+   "concept_suppliers": 2,
+   "concept_level": "low",
+   "concept_kind": "noun+hook",
+   "noun": "cordones",
+   "queries": [
+    "cordones elasticos",
+    "cordones",
+    "cordones elasticos broche"
+   ],
+   "tries": [
+    "cordones elasticos",
+    "cordones"
+   ]
+  },
+  {
+   "winner_id": 459201,
+   "cluster_id": 623835,
+   "build_version": "cv2.8",
+   "category": "Jugueteria",
+   "category_asked": "Jugueteria",
+   "position": 3,
+   "title": "trompo pistola lanzador juguete interact",
+   "nivel": "muy_baja",
+   "n_suppliers": 1,
+   "concept_suppliers": 2,
+   "concept_level": "low",
+   "concept_kind": "noun+hook",
+   "noun": "trompo",
+   "queries": [
+    "trompo lanzador",
+    "trompo",
+    "trompo pistola lanzador"
+   ],
+   "tries": [
+    "trompo lanzador",
+    "trompo"
+   ]
+  },
+  {
+   "winner_id": 522330,
+   "cluster_id": 686964,
+   "build_version": "cv2.8",
+   "category": "Salud",
+   "category_asked": "Salud",
+   "position": 3,
+   "title": "pain relief spray de abeja",
+   "nivel": "muy_baja",
+   "n_suppliers": 1,
+   "concept_suppliers": 2,
+   "concept_level": "low",
+   "concept_kind": "noun+hook",
+   "noun": "pain",
+   "queries": [
+    "pain abeja",
+    "pain",
+    "pain relief spray"
+   ],
+   "tries": [
+    "pain abeja",
+    "pain"
+   ]
+  },
+  {
+   "winner_id": 478387,
+   "cluster_id": 643021,
+   "build_version": "cv2.8",
+   "category": "Deportes",
+   "category_asked": "Deportes",
+   "position": 3,
+   "title": "puching ball inflable niños porfiado",
+   "nivel": "muy_baja",
+   "n_suppliers": 1,
+   "concept_suppliers": 2,
+   "concept_level": "low",
+   "concept_kind": "noun+hook",
+   "noun": "ball",
+   "queries": [
+    "ball puching",
+    "puching",
+    "ball",
+    "puching ball inflable"
+   ],
+   "tries": [
+    "ball puching",
+    "ball"
+   ]
+  },
+  {
+   "winner_id": 456095,
+   "cluster_id": 620729,
+   "build_version": "cv2.8",
+   "category": "Herramientas",
+   "category_asked": "Herramientas",
+   "position": 3,
+   "title": "aerosol limpiador electrónico removedor",
+   "nivel": "muy_baja",
+   "n_suppliers": 1,
+   "concept_suppliers": 2,
+   "concept_level": "low",
+   "concept_kind": "noun+hook",
+   "noun": "aerosol",
+   "queries": [
+    "aerosol removedor",
+    "aerosol",
+    "aerosol limpiador electronico"
+   ],
+   "tries": [
+    "aerosol removedor",
+    "aerosol"
+   ]
+  },
+  {
+   "winner_id": 499113,
+   "cluster_id": 663747,
+   "build_version": "cv2.8",
+   "category": "Cocina",
+   "category_asked": "Cocina",
+   "position": 3,
+   "title": "jabón brillo total 2 galones x1.000 grs",
+   "nivel": "muy_baja",
+   "n_suppliers": 1,
+   "concept_suppliers": 3,
+   "concept_level": "low",
+   "concept_kind": "noun+hook",
+   "noun": "jabon",
+   "queries": [
+    "jabon brillo",
+    "jabon",
+    "jabon brillo total"
+   ],
+   "tries": [
+    "jabon brillo",
+    "jabon"
+   ]
+  },
+  {
+   "winner_id": 532312,
+   "cluster_id": 696946,
+   "build_version": "cv2.8",
+   "category": "Bebé",
+   "category_asked": "Bebé",
+   "position": 3,
+   "title": "mordedor sensorial para bebé",
+   "nivel": "muy_baja",
+   "n_suppliers": 1,
+   "concept_suppliers": 2,
+   "concept_level": "low",
+   "concept_kind": "noun+hook",
+   "noun": "mordedor",
+   "queries": [
+    "mordedor sensorial",
+    "mordedor"
+   ],
+   "tries": [
+    "mordedor sensorial",
+    "mordedor"
+   ]
+  },
+  {
+   "winner_id": 545431,
+   "cluster_id": 710065,
+   "build_version": "cv2.8",
+   "category": "Mascotas",
+   "category_asked": "Mascotas",
+   "position": 3,
+   "title": "baño semi seco para perros con espuma",
+   "nivel": "muy_baja",
+   "n_suppliers": 1,
+   "concept_suppliers": 2,
+   "concept_level": "low",
+   "concept_kind": "noun+hook",
+   "noun": "baño",
+   "queries": [
+    "baño seco",
+    "baño",
+    "baño seco perros"
+   ],
+   "tries": [
+    "baño seco",
+    "baño"
+   ]
+  },
+  {
+   "winner_id": 460327,
+   "cluster_id": 624961,
+   "build_version": "cv2.8",
+   "category": "Navidad",
+   "category_asked": "Navidad",
+   "position": 3,
+   "title": "pie de arbol cara de reno de 90cm estam",
+   "nivel": "muy_baja",
+   "n_suppliers": 1,
+   "concept_suppliers": 2,
+   "concept_level": "low",
+   "concept_kind": "noun+hook",
+   "noun": "pie",
+   "queries": [
+    "pie arbol",
+    "pie",
+    "pie arbol cara"
+   ],
+   "tries": [
+    "pie arbol"
+   ]
+  },
+  {
+   "winner_id": 586687,
+   "cluster_id": 751321,
+   "build_version": "cv2.8",
+   "category": "Halloween",
+   "category_asked": "Halloween",
+   "position": 3,
+   "title": "trenza para disfraz guerreras kpop morad",
+   "nivel": "muy_baja",
+   "n_suppliers": 1,
+   "concept_suppliers": 2,
+   "concept_level": "low",
+   "concept_kind": "noun+hook",
+   "noun": "trenza",
+   "queries": [
+    "trenza disfraz",
+    "trenza",
+    "trenza disfraz guerreras"
+   ],
+   "tries": [
+    "trenza disfraz",
+    "trenza"
+   ]
+  },
+  {
+   "winner_id": 519575,
+   "cluster_id": 684209,
+   "build_version": "cv2.8",
+   "category": "Moda",
+   "category_asked": "Moda",
+   "position": 4,
+   "title": "calzado sueco tipo crocs moda 0235-001",
+   "nivel": "muy_baja",
+   "n_suppliers": 1,
+   "concept_suppliers": 3,
+   "concept_level": "low",
+   "concept_kind": "noun+hook",
+   "noun": "calzado",
+   "queries": [
+    "calzado sueco",
+    "calzado",
+    "calzado sueco crocs"
+   ],
+   "tries": [
+    "calzado sueco",
+    "calzado"
+   ]
+  },
+  {
+   "winner_id": 485618,
+   "cluster_id": 650252,
+   "build_version": "cv2.8",
+   "category": "Belleza",
+   "category_asked": "Belleza",
+   "position": 4,
+   "title": "dropi cup elevador de gluteos hip lift",
+   "nivel": "muy_baja",
+   "n_suppliers": 1,
+   "concept_suppliers": 2,
+   "concept_level": "low",
+   "concept_kind": "noun+hook",
+   "noun": "elevador",
+   "queries": [
+    "elevador gluteos",
+    "elevador",
+    "elevador gluteos hip"
+   ],
+   "tries": [
+    "elevador gluteos",
+    "elevador"
+   ]
+  },
+  {
+   "winner_id": 568452,
+   "cluster_id": 733086,
+   "build_version": "cv2.8",
+   "category": "Bienestar",
+   "category_asked": "Bienestar",
+   "position": 4,
+   "title": "remolacha vital health",
+   "nivel": "muy_baja",
+   "n_suppliers": 1,
+   "concept_suppliers": 2,
+   "concept_level": "low",
+   "concept_kind": "noun+hook",
+   "noun": "remolacha",
+   "queries": [
+    "remolacha health",
+    "remolacha",
+    "remolacha vital health"
+   ],
+   "tries": [
+    "remolacha health",
+    "remolacha"
+   ]
+  },
+  {
+   "winner_id": 512599,
+   "cluster_id": 677233,
+   "build_version": "cv2.8",
+   "category": "Vehículos",
+   "category_asked": "Vehículos",
+   "position": 4,
+   "title": "mando swich 7 botones moto domino luces",
+   "nivel": "muy_baja",
+   "n_suppliers": 1,
+   "concept_suppliers": 2,
+   "concept_level": "low",
+   "concept_kind": "noun+hook",
+   "noun": "mando",
+   "queries": [
+    "mando luces",
+    "mando",
+    "mando swich botones"
+   ],
+   "tries": [
+    "mando luces",
+    "mando"
+   ]
+  },
+  {
+   "winner_id": 587669,
+   "cluster_id": 752303,
+   "build_version": "cv2.8",
+   "category": "Tecnologia",
+   "category_asked": "Tecnologia",
+   "position": 4,
+   "title": "aire comprimido air duster 450ml",
+   "nivel": "muy_baja",
+   "n_suppliers": 1,
+   "concept_suppliers": 3,
+   "concept_level": "low",
+   "concept_kind": "noun+hook",
+   "noun": "aire",
+   "queries": [
+    "aire comprimido",
+    "aire",
+    "aire comprimido air"
+   ],
+   "tries": [
+    "aire comprimido",
+    "aire"
+   ]
+  },
+  {
+   "winner_id": 514994,
+   "cluster_id": 679628,
+   "build_version": "cv2.8",
+   "category": "Bisutería",
+   "category_asked": "Bisutería",
+   "position": 4,
+   "title": "puls balin segu dor eq",
+   "nivel": "muy_baja",
+   "n_suppliers": 1,
+   "concept_suppliers": 2,
+   "concept_level": "low",
+   "concept_kind": "noun+hook",
+   "noun": "puls",
+   "queries": [
+    "puls balin",
+    "puls",
+    "puls balin segu"
+   ],
+   "tries": [
+    "puls balin",
+    "puls"
+   ]
+  },
+  {
+   "winner_id": 532786,
+   "cluster_id": 697420,
+   "build_version": "cv2.8",
+   "category": "Hogar",
+   "category_asked": "Hogar",
+   "position": 4,
+   "title": "brilla pisos lt",
+   "nivel": "muy_baja",
+   "n_suppliers": 1,
+   "concept_suppliers": 2,
+   "concept_level": "low",
+   "concept_kind": "noun+hook",
+   "noun": "brilla",
+   "queries": [
+    "brilla pisos",
+    "brilla"
+   ],
+   "tries": [
+    "brilla pisos",
+    "brilla"
+   ]
+  },
+  {
+   "winner_id": 573335,
+   "cluster_id": 737969,
+   "build_version": "cv2.8",
+   "category": "Ropa Deportiva",
+   "category_asked": "Ropa Deportiva",
+   "position": 4,
+   "title": "duo korven correa cuero gorra cap01 tula",
+   "nivel": "muy_baja",
+   "n_suppliers": 1,
+   "concept_suppliers": 3,
+   "concept_level": "low",
+   "concept_kind": "noun+hook",
+   "noun": "correa",
+   "queries": [
+    "correa gorra",
+    "correa",
+    "korven correa cuero"
+   ],
+   "tries": [
+    "correa gorra",
+    "correa"
+   ]
+  },
+  {
+   "winner_id": 458548,
+   "cluster_id": 623182,
+   "build_version": "cv2.8",
+   "category": "Jugueteria",
+   "category_asked": "Jugueteria",
+   "position": 4,
+   "title": "porta juegos nintendo switch x 24 juegos",
+   "nivel": "muy_baja",
+   "n_suppliers": 1,
+   "concept_suppliers": 2,
+   "concept_level": "low",
+   "concept_kind": "noun+hook",
+   "noun": "porta",
+   "queries": [
+    "porta nintendo",
+    "porta",
+    "porta nintendo switch"
+   ],
+   "tries": [
+    "porta nintendo",
+    "porta"
+   ]
+  },
+  {
+   "winner_id": 567569,
+   "cluster_id": 732203,
+   "build_version": "cv2.8",
+   "category": "Salud",
+   "category_asked": "Salud",
+   "position": 4,
+   "title": "melenadeleon x 60 discos mastivables",
+   "nivel": "muy_baja",
+   "n_suppliers": 1,
+   "concept_suppliers": 2,
+   "concept_level": "low",
+   "concept_kind": "noun+hook",
+   "noun": "discos",
+   "queries": [
+    "discos mastivables",
+    "discos",
+    "melenadeleon discos mastivables"
+   ],
+   "tries": [
+    "discos mastivables",
+    "discos"
+   ]
+  }
+ ]
+}
