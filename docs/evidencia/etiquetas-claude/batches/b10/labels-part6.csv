@@ -1,0 +1,66 @@
+pair_id,pid_a,pid_b,label,confidence,reason
+2098020-2233043,2098020,2233043,DIFFERENT,alta,A top de seda fría con tiras finas WL938; B brasier de tiras anchas con soporte lateral; otro modelo
+2175001-2222301,2175001,2222301,DIFFERENT,alta,A sérum Neocell niacinamida frasco azul; B sérum Eqqual Berry NAD+ péptidos frasco rosa; otra marca y fórmula
+1317418-1723556,1317418,1723556,DIFFERENT,alta,A palillos con hilo dental x50; B dispensador de palillos con pájaro; otro producto
+315069-1920162,315069,1920162,DIFFERENT,media,A Chak-Gel jeringa 14 g; B otra marca (La Patrona) y su foto solo muestra cucarachas muertas
+1306883-1706482,1306883,1706482,DIFFERENT,alta,A astronauta sentado con antena; B astronauta de pie sobre base lunar; otro modelo de proyector
+448688-1818508,448688,1818508,SAME,media,misma barra magnética negra con dos rieles plateados; ningún título da el largo
+1867478-2184322,1867478,2184322,DIFFERENT,alta,A aceite Truly (título dice aceite y crema); B kit Truly de 5 piezas en caja; combo distinto
+256322-2176761,256322,2176761,DIFFERENT,alta,A crema voluminizante Mammoth 30 ml; B suplemento Vigormax en frasco de cápsulas; otro producto
+636655-2181660,636655,2181660,DIFFERENT,alta,A gel frío para masajes Confort 300 g; B colágeno en polvo Colla Gum 60 g; otro producto
+2109226-2225355,2109226,2225355,DIFFERENT,alta,A fragancia ambiental manzana verde en spray; B minoxidil 5% 60 ml con gotero; otro producto
+83216-2240702,83216,2240702,DIFFERENT,alta,A kit de puente con ventosas y pistola de silicona; B martillo deslizante con tacos azules; otro sistema
+2146601-2244539,2146601,2244539,DIFFERENT,media,A Rainbow Light Men's One 50+ 90 tabletas; B Men's One sin 50+ de 150 tabletas; otra fórmula
+2217542-2273116,2217542,2273116,DIFFERENT,alta,A gomitas de guanábana Qizfyzz x60; B gotas líquidas de guanábana 60 ml; otra presentación y marca
+326888-1478125,326888,1478125,SAME,media,misma mini afeitadora tipo guijarro con cabezal redondo; B muestra varios colores
+1382785-2004308,1382785,2004308,DIFFERENT,alta,A masilla orgánica para madera Madecril; B masilla de hierro para metal x2; otro producto
+1723556-2198914,1723556,2198914,DIFFERENT,alta,A dispensador de palillos con pájaro; B cepillo dental eléctrico en U blanqueador; otro producto
+727876-2270703,727876,2270703,DIFFERENT,alta,A almohada en H para dormir en el carro estampada; B kit de cabecera y lumbar de espuma; otro producto
+727876-2105232,727876,2105232,DIFFERENT,alta,A almohada en H para dormir en el carro estampada; B set de cabecera y lumbar negro; otro producto
+679892-2135468,679892,2135468,DIFFERENT,alta,A bolso ovalado pequeño con estampado étnico; B bolso cuadrado de nailon con asa y bolsillos; otro modelo
+1478125-2170064,1478125,2170064,SAME,media,misma mini afeitadora tipo guijarro en negro verde y plata; mismo cabezal redondo y botón
+2130096-2267452,2130096,2267452,DIFFERENT,alta,A champú tinte Hair Dye 3 en 1 en frasco negro 500 ml; B spray Chao Chao Canas Maturyal 120 ml; otra marca
+1861303-2098020,1861303,2098020,DIFFERENT,alta,A brasier adhesivo en U sin tiras; B top de seda fría con tiras WL938; otro producto
+1221921-1919232,1221921,1919232,DIFFERENT,alta,A ventosa eléctrica inteligente con pantalla; B set manual de 6 ventosas con pistola; otro mecanismo
+448688-1877546,448688,1877546,DIFFERENT,alta,A barra magnética para cuchillos; B organizador de cuchillos para cajón con ranuras; otro producto
+1105533-1919232,1105533,1919232,DIFFERENT,alta,A kit de ventosas con bomba eléctrica USB y 12 copas; B set manual de 6 ventosas; otro mecanismo
+2074881-2280977,2074881,2280977,VARIANT,alta,misma crema dental Ceelike 7.5% nano-hidroxiapatita 120 ml; A kit x2 y B x1
+2095923-2265958,2095923,2265958,DIFFERENT,media,A reloj GT1 con correa de silicona; B GT3 Pro con correa de cuadros y correa extra; otro modelo
+1790358-1817743,1790358,1817743,DIFFERENT,alta,A gomitas Wellys glicinato de magnesio x90 en bolsa; B Gumieskits con B2 y cafeína x60; otra fórmula
+1824322-1891878,1824322,1891878,DIFFERENT,alta,A mascarilla Atomy en cajas; B venda de compresión Beltwell para piernas; otro producto
+1336853-2053992,1336853,2053992,DIFFERENT,alta,A aceite de romero Armonía y Salud 30 ml suelto; B combo champú en barra x2 más aceite Aliver
+1478125-2157333,1478125,2157333,SAME,media,misma mini afeitadora tipo guijarro con cabezal redondo y botón; ambos en varios colores
+604471-2164771,604471,2164771,DIFFERENT,baja,original vs réplica: ambos The Ordinary cafeína 5%; precio 4.2x; foto B solo textura sin frasco
+2073074-2095923,2073074,2095923,DIFFERENT,alta,A GT6 Pro con bisel octogonal robusto; B GT1 de caja redonda lisa plateada; otro modelo
+2034712-2230402,2034712,2230402,DIFFERENT,alta,A Sai-Clorofil concentrado en botella; B clorofila líquida Benevolent 59 ml con gotero en 2x1; otra marca
+1445818-2151741,1445818,2151741,DIFFERENT,alta,A sérum de arroz Bioaqua 15 ml; B mascarilla labial Glizen 30 g; otro producto
+1453186-2201724,1453186,2201724,DIFFERENT,alta,A tapete de felpa con gatos 60x40; B tapete ovalado de diatomita Shower Room; otro diseño
+1604959-1642464,1604959,1642464,DIFFERENT,media,A Love Bombed de Roxelis 50 ml etiqueta crema; B Love Bombed de Top Shelf 100 ml etiqueta negra; otra marca
+1670418-2098795,1670418,2098795,DIFFERENT,alta,A gomitas BBL para glúteos x60; B AlphaBites gomitas de rendimiento masculino x60; otro producto
+1739794-2050496,1739794,2050496,DIFFERENT,alta,A pantimedias térmicas lisas en caja; B medias largas de peluche esponjoso; otro producto
+1474093-2054923,1474093,2054923,DIFFERENT,media,A mandolina cortadora de verduras; B foto PRIVADO pero título dice tirador de mano con cable (herramienta)
+604375-2147392,604375,2147392,DIFFERENT,alta,A exfoliante Azúcar Glow suelto 100 g; B combo Azúcar Glow más Truly más obsequio; combo vs componente
+1951906-2252898,1951906,2252898,DIFFERENT,alta,A bebida líquida Fort.Plus Edervit 1000 ml; B Vitafort Plus Nativa en polvo 1000 g; otro producto
+494596-631595,494596,631595,DIFFERENT,alta,A gotas bloqueadoras de olor Petit Poo 14 ml; B pastilla limpiadora de tanque con forma de sirena; otro producto
+1924860-1963304,1924860,1963304,DIFFERENT,alta,A loción amuleto Pájaro Macuá; B multiherramienta con martillo y alicate; otro producto
+1944096-2265097,1944096,2265097,DIFFERENT,alta,A filtro eléctrico sumergible para acuario; B filtro giratorio para llave de cocina; otro producto
+1731249-2098020,1731249,2098020,DIFFERENT,alta,A brasier de tiras anchas con marco lateral de soporte; B top de seda fría con tiras finas WL938; otro modelo
+307214-1891878,307214,1891878,DIFFERENT,alta,A gel limpiador de zapatos Neo 114 ml; B venda de compresión Beltwell para piernas; otro producto
+1342992-1972926,1342992,1972926,DIFFERENT,alta,A caja de 20 rompecabezas de metal; B correa de muñeca para control Wii; otro producto
+896144-2130096,896144,2130096,DIFFERENT,alta,A combo Secreto de Ángeles cubre canas 120 ml más tónico; B kit champú tinte Hair Dye 3 en 1; otra marca
+1306883-1973029,1306883,1973029,DIFFERENT,alta,A astronauta sentado con antena; B astronauta de pie sobre base lunar con cabeza giratoria; otro modelo
+1790358-1974750,1790358,1974750,DIFFERENT,alta,A gomitas Wellys glicinato de magnesio en bolsa; B tabletas Vitalcom bisglicinato con calcio y zinc; otra fórmula
+1862306-1888310,1862306,1888310,VARIANT,media,mismo mini joyero cuadrado con cremallera y compartimentos; A estampado monograma y B negro liso
+2205377-2269739,2205377,2269739,DIFFERENT,alta,A Colon Clean Natural Medix 100 cápsulas; B Oxy-Powder limpiador de colon; otra marca y fórmula
+1899597-2098020,1899597,2098020,DIFFERENT,alta,A brasier push up de tiras anchas con dije; B top de seda fría con tiras finas WL938; otro modelo
+313938-2139226,313938,2139226,DIFFERENT,alta,A gel Roach Expert 5 g en caja amarilla; B Chak-Gel jeringa 14 g; otra marca
+2050496-2182175,2050496,2182175,DIFFERENT,alta,A medias largas de peluche esponjoso; B pantimedias térmicas negras opacas; otro producto
+1821159-2004308,1821159,2004308,DIFFERENT,media,A frasco Iron Seal restaurador de óxido color amarillo; B masilla de hierro gris x2; otra presentación
+1478125-2186129,1478125,2186129,UNSURE,media,B sin fotos; título mini shaver depiladora no basta para confirmar el mismo modelo de A
+1853746-1929226,1853746,1929226,DIFFERENT,alta,A cargador de carro 4 en 1 con cables retráctiles; B extensión multitoma redonda enrollable; otro producto
+1987829-2099449,1987829,2099449,UNSURE,media,foto B PRIVADO; título GA-2300 frente a G-Shock G-Lide cuadrado de A sin foto para confirmar
+1306883-1845379,1306883,1845379,DIFFERENT,alta,A astronauta sentado con antena; B astronauta de pie con parlante y control remoto; otro modelo
+2928-2130096,2928,2130096,DIFFERENT,alta,A caja de 10 sobres Black Hair Shampoo 25 ml; B kit champú tinte Hair Dye 500 ml en frasco; otro producto
+2146601-2160596,2146601,2160596,DIFFERENT,media,A Rainbow Light Men's One 50+ tabletas; B Men's One+ Real Food Nutrients cápsulas; otra fórmula
+903500-2053992,903500,2053992,DIFFERENT,alta,A champú en barra de jengibre en lata suelto; B combo barra polygonum x2 más aceite de romero
+1562046-2281671,1562046,2281671,DIFFERENT,alta,A esqueleto humano armable con órganos; B vela LED de mano esqueleto con calavera 21 cm; otro producto

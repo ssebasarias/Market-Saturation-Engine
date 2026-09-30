@@ -1,0 +1,66 @@
+pair_id,pid_a,pid_b,label,confidence,reason
+2203057-2208962,2203057,2208962,DIFFERENT,alta,A filtro atrapa pelusas flotante para lavadora; B hojas colorantes para ropa; otro producto
+390751-535357,390751,535357,DIFFERENT,alta,A dispensador de jabón con 4 cabezales intercambiables; B set de 3 cepillos para ranuras; otro producto
+2146601-2196356,2146601,2196356,SAME,alta,mismo frasco Rainbow Light Men's One 50+ de 90 unidades; misma etiqueta
+1306883-2270086,1306883,2270086,SAME,alta,mismo proyector astronauta sentado con antena y cable; mismo molde y estrellas en el pecho
+183938-2137858,183938,2137858,DIFFERENT,alta,A champú intensivo en botella; B crema calmante Umex en tarro; otro producto
+1085004-2023085,1085004,2023085,DIFFERENT,alta,A cápsulas Super MG con ashwagandha; B gotero Super Liver detox; otra fórmula
+1007520-1642464,1007520,1642464,DIFFERENT,alta,A perfume Sen Intimo dama gotero 10 ml; B colonia Top Shelf Love Bombed 100 ml; otra marca y fórmula
+1078576-2125196,1078576,2125196,SAME,alta,mismos audífonos Ultrapods Pro con estuche transparente y pantalla digital redonda
+2074881-2149209,2074881,2149209,SAME,alta,mismo combo x2 crema dental Ceelike nanohidroxiapatita 120 ml
+618148-1934635,618148,1934635,DIFFERENT,alta,A espejo tocador con luz LED; B lonchera eléctrica; otro producto
+727876-1662886,727876,1662886,DIFFERENT,alta,A almohada en H para cinturón de niño; B set cojín cabecero y lumbar negro; otro producto
+1862306-2209754,1862306,2209754,VARIANT,media,mismo mini joyero cuadrado con cremallera y ganchos; A estampado monograma y B liso de colores
+145282-2240702,145282,2240702,DIFFERENT,alta,A kit puente con ventosa y pistola de silicona; B martillo deslizante con 18 tacos; otro mecanismo
+1944096-2269234,1944096,2269234,DIFFERENT,alta,A filtro sumergible para acuario; B filtro de cerámica para grifo; otro producto
+2146601-2214384,2146601,2214384,DIFFERENT,alta,A Rainbow Light Men's One 50+; B Women's One 50+ de 60 caplets; otra fórmula
+932016-1260475,932016,1260475,DIFFERENT,alta,A lector de código de barras CipherLab; B escáner OBD2 para carro; otro producto
+1977045-2188255,1977045,2188255,DIFFERENT,alta,A caramelo Remolacha Plus FitoVit; B tabletas masticables NutraNova; otra marca y fórmula
+1961126-2135468,1961126,2135468,DIFFERENT,alta,A bolso de hombro con cadena y monedero; B bolso cruzado cuadrado de lona; otro modelo
+303258-1756185,303258,1756185,DIFFERENT,alta,A solo trampas de pegante; B combo de pegantes con trampas de golpe y cebo; combo vs componente
+1306883-1973335,1306883,1973335,SAME,media,mismo proyector astronauta sentado con antena y estrella; B muestra control remoto
+1867478-1962761,1867478,1962761,DIFFERENT,media,A aceite y crema Truly Unicorn Fruit; B caja regalo Truly con varios productos; combo mayor vs dúo
+2125196-2176586,2125196,2176586,SAME,alta,mismos audífonos Ultrapods Pro con estuche transparente y pantalla; B muestra varias cajas de colores
+715617-1478125,715617,1478125,SAME,media,misma mini afeitadora de bolsillo con cabezal redondo; B muestra negra y colores metalizados
+2146601-2244511,2146601,2244511,DIFFERENT,alta,A Rainbow Light Men's One 50+; B Women's One; otra fórmula
+1862306-2096168,1862306,2096168,VARIANT,media,mismo mini joyero cuadrado con cremallera; A estampado monograma y B rosado liso
+926108-1453186,926108,1453186,DIFFERENT,alta,A tapete ovalado absorbente liso; B tapete rectangular peludo con gatos 60x40; otro modelo
+1731251-2098020,1731251,2098020,DIFFERENT,alta,A brasier reafirmante con banda de soporte; B foto de top en seda fría de tiras WL938; otro modelo
+1191127-2269067,1191127,2269067,DIFFERENT,alta,A short cinturilla de neopreno; B pijama vestido de encaje; otro producto
+2050496-2260677,2050496,2260677,DIFFERENT,alta,A medias largas peludas tipo sherpa; B pantimedias forradas translúcidas; otro producto
+1085004-2146851,1085004,2146851,DIFFERENT,alta,A Super MG Life Element con ashwagandha; B Magnesium Complex Toplux; otra marca y fórmula
+2074881-2281120,2074881,2281120,VARIANT,media,misma crema dental Ceelike 7.5% nHAP 120 ml; A kit x2 y B una unidad
+2054923-2236133,2054923,2236133,UNSURE,media,A solo foto PRIVADO; título tirador con cable ambiguo frente al combo de ejercitadores de B
+313938-2129817,313938,2129817,DIFFERENT,alta,A gel Roach Expert en caja amarilla; B Chak-Gel Max; otra marca y fórmula
+1790358-1963908,1790358,1963908,DIFFERENT,alta,A gomitas Wellys en bolsa de 90; B Naturalsplash masticables en frasco de 100; otra marca
+1670952-2135468,1670952,2135468,DIFFERENT,alta,A bolso de hombro con cadena y monedero; B bolso cruzado cuadrado de lona; otro modelo
+76597-449132,76597,449132,DIFFERENT,alta,A combo pulsera y péndulo de piedra lluvia de oro; B collar de corazón; combo vs otra pieza
+2095427-2125196,2095427,2125196,DIFFERENT,alta,A estuche transparente rectangular con pantalla; B estuche redondo Ultrapods Pro; otro modelo
+202170-2240702,202170,2240702,DIFFERENT,alta,A ventosa sencilla para golpes; B kit martillo deslizante con tacos; otro producto
+2032959-2083540,2032959,2083540,DIFFERENT,alta,A mini ventilador llavero astronauta; B ventilador de mano con humidificador; otro producto
+1790358-2082486,1790358,2082486,DIFFERENT,alta,A gomitas Wellys en bolsa; B cápsulas Supranut 500 mg en frasco; otra marca y forma
+410545-1851530,410545,1851530,DIFFERENT,alta,A solo chaleco moldeador beige; B kit de faja con aceite reductor y papel osmótico; combo vs componente
+1717961-2032959,1717961,2032959,DIFFERENT,alta,A ventilador de pie telescópico plegable; B mini ventilador llavero astronauta; otro producto
+2074881-2157890,2074881,2157890,VARIANT,media,misma pasta dental 7.5% nHAP 120 ml con el mismo texto; A kit x2 Ceelike y B una unidad con caja
+1929226-2109035,1929226,2109035,DIFFERENT,alta,A extensión multitoma retráctil redonda; B cargador de carro con cables retráctiles; otro producto
+2095923-2141234,2095923,2141234,DIFFERENT,alta,A reloj GT1 de caja lisa plateada; B reloj rudo DTG1 con bisel y tornillos; otro modelo
+925086-1642464,925086,1642464,DIFFERENT,alta,A perfume Potion Bull rojo 80 ml; B colonia Top Shelf Love Bombed 100 ml; otra marca
+1867478-2032233,1867478,2032233,DIFFERENT,media,A aceite y crema Truly Unicorn Fruit; B aceite after shave Truly Soft Serve; otra fórmula de la marca
+1919232-2198900,1919232,2198900,DIFFERENT,alta,A 6 ventosas manuales de bomba; B ventosa eléctrica recargable con pantalla; otro mecanismo
+1790358-2213437,1790358,2213437,DIFFERENT,alta,A gomitas Wellys en bolsa de 90; B gomitas bisglicinato en frasco de 60; otra marca
+777112-1453186,777112,1453186,DIFFERENT,alta,A tapete absorbente rectangular liso; B tapete peludo con gatos; otro modelo
+727876-1949361,727876,1949361,DIFFERENT,alta,A almohada en H para cinturón de niño; B set cojín cabecero y lumbar negro; otro producto
+1085004-1869728,1085004,1869728,DIFFERENT,alta,A un frasco Super MG con ambos activos; B combo de dos frascos citrato y ashwagandha; otra marca
+1867478-2115624,1867478,2115624,UNSURE,media,B titula mantequilla 90 ml pero la foto muestra sérum y aceite Unicorn Fruit; A dúo aceite y crema
+740175-932016,740175,932016,DIFFERENT,alta,A lector USB tipo pistola con gatillo; B lector de bolsillo CipherLab 1663 Bluetooth; otro modelo
+2183308-2196198,2183308,2196198,DIFFERENT,alta,A kit henna Piluss con activador y pincel; B frascos de henna Perfect Eyebrows; otra marca
+1961536-2089650,1961536,2089650,DIFFERENT,alta,A lonchera eléctrica con 4 recipientes de acero; B lonchera infantil plástica no eléctrica; otro producto
+618148-979933,618148,979933,DIFFERENT,alta,A espejo tocador con luz LED; B lonchera eléctrica; otro producto
+1084719-1634871,1084719,1634871,DIFFERENT,alta,A sobres KE-MA Burner de 7 cápsulas; B maca negra AO Black en polvo; otro producto
+1983859-2188255,1983859,2188255,DIFFERENT,alta,A caramelo de remolacha VTCOM 60 und; B tabletas masticables NutraNova; otra marca y forma
+1905751-1919232,1905751,1919232,DIFFERENT,alta,A ventosa eléctrica recargable con pantalla; B 6 ventosas manuales de bomba; otro mecanismo
+2039946-2082124,2039946,2082124,DIFFERENT,alta,A foto de spray masculino de fenogreco 30 ml pese al título algas; B bruma facial Ana María; otro producto
+1642464-1920163,1642464,1920163,VARIANT,media,misma colonia Top Shelf Love Bombed con feromonas; A 100 ml y B 60 ml con frasco de tapa dorada
+1453186-1906416,1453186,1906416,DIFFERENT,alta,A tapete peludo con gatos; B tapete de espuma azul con relieve de piedras; otro modelo
+2151741-2162876,2151741,2162876,DIFFERENT,alta,A mascarilla labial Glizen; B combo crema Bioaqua rosa con rodillo de hielo facial; otro producto
+919020-1453186,919020,1453186,DIFFERENT,alta,A juego de tapetes de cocina absorbentes lisos; B tapete peludo con gatos; otro modelo

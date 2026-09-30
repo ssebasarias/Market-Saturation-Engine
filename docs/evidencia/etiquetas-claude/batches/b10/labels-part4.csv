@@ -1,0 +1,65 @@
+pair_id,pid_a,pid_b,label,confidence,reason
+1829898-1942331,1829898,1942331,DIFFERENT,alta,A faja de brazos tipo bolero; B chaleco corset con cremallera y tirantes
+1870199-2103724,1870199,2103724,DIFFERENT,alta,A multicolágeno en cápsulas; B multivitamínico líquido Colvid; otra fórmula
+2077774-2125196,2077774,2125196,DIFFERENT,media,A estuche con pantalla rectangular L-R y 95; B Ultrapods pro con pantalla circular; otro modelo
+1772423-1867478,1772423,1867478,DIFFERENT,media,A foto after shave serum Truly; B body butter Truly y título aceite y crema; otra fórmula o combo
+918277-2050496,918277,2050496,DIFFERENT,alta,A pantimedias térmicas translúcidas; B medias largas de peluche esponjosas
+1918244-2130096,1918244,2130096,DIFFERENT,alta,A shampoo chao canas 250 ml otra marca; B kit Hair Dye 500 ml con frascos pequeños
+2014852-2145366,2014852,2145366,DIFFERENT,alta,A semillas de hostas; B ganchos de pelo en forma de flor
+651592-1744080,651592,1744080,DIFFERENT,alta,A cushion CC cream con esponja hongo; B base líquida Serum 10 frasco 40 ml
+2026457-2222301,2026457,2222301,DIFFERENT,alta,A serum niacinamida Vanyr; B serum rosa NAD+ peptide; otra fórmula
+313938-1807285,313938,1807285,DIFFERENT,alta,A gel en jeringa Roach Expert 5 g; B sobres de polvo Green Rives
+1720096-2053992,1720096,2053992,DIFFERENT,alta,A shampoo líquido Elixir de Romero 550 ml; B combo 2 jabones en barra + aceite de romero
+1222166-1919232,1222166,1919232,DIFFERENT,alta,A ventosa eléctrica con pantalla; B set manual de 6 ventosas plásticas
+2098020-2232640,2098020,2232640,DIFFERENT,media,A top seda fría WL938 tirante fino; B brasier rojo tejido con tirante ancho y escote en V
+617378-1738138,617378,1738138,DIFFERENT,alta,A collar con dije de Attack on Titan; B camiseta estampada Attack on Titan
+2185542-2208962,2185542,2208962,DIFFERENT,alta,A filtros flotantes atrapapelusas; B tiras oscurecedoras de ropa para lavadora
+1642464-1688284,1642464,1688284,DIFFERENT,media,Ambos Love Bombed 100 ml pero A frasco cuadrado transparente Top Shelf; B frasco blanco y estuche cilíndrico
+1453186-1565928,1453186,1565928,DIFFERENT,alta,A tapete peludo de gatos 60x40; B tapete rectangular gris con letras HOME
+1453186-2241963,1453186,2241963,DIFFERENT,alta,A tapete peludo de gatos 60x40; B tapete ovalado azul HOME
+1992650-2135468,1992650,2135468,DIFFERENT,alta,A bolso de solapa perforado negro; B bolso manos libres de lona con bolsillos y cremalleras
+2217542-2235869,2217542,2235869,DIFFERENT,alta,Misma marca Qizfyzz soursop pero A gomitas x60; B gotas líquidas; otra presentación
+2188255-2228265,2188255,2228265,DIFFERENT,alta,A remolacha NutraNova en tabletas masticables 60 g; B R-Plus polvo de remolacha 400 g
+1138929-2014852,1138929,2014852,DIFFERENT,alta,A guirnalda solar de libélulas LED; B semillas de hostas
+1851530-2141854,1851530,2141854,DIFFERENT,alta,A kit faja femenina + aceite + papel osmótico; B chaleco moldeador de hombre suelto
+1620153-1744080,1620153,1744080,DIFFERENT,alta,A cushion Moisture con esponja hongo; B base líquida Serum 10 en frasco 40 ml
+2181660-2242528,2181660,2242528,DIFFERENT,media,A Colla Gum para sonrisa 60 g frasco de vidrio; B Vivarel Colla Gum cítrico 300 g; otra marca y fórmula
+2032959-2169629,2032959,2169629,DIFFERENT,alta,A ventilador llavero de astronauta; B ventilador de mano con base y diseño de fruta
+2130096-2135961,2130096,2135961,DIFFERENT,alta,A kit Hair Dye 3 en 1 500 ml; B Chao Canas 5 en 1 400 ml con activadores; otra marca
+1728831-2240702,1728831,2240702,DIFFERENT,alta,A ventosa sacagolpes; B kit martillo deslizante con tacos de pegamento
+2040961-2188255,2040961,2188255,DIFFERENT,media,A sin fotos pero título softgel con guaraná; B remolacha en tabletas masticables NutraNova
+1790358-1869405,1790358,1869405,DIFFERENT,alta,A gomitas Wellys x90 sabor arándano; B GreenWorld softgels 1330 mg x100
+1920162-2111355,1920162,2111355,UNSURE,media,Foto A solo muestra cucarachas muertas en el piso sin el producto; B cebo en discos verdes
+1767654-2240702,1767654,2240702,DIFFERENT,alta,A kit Pops-a-Dent de puente adhesivo; B martillo deslizante con tacos azules
+2053992-2157559,2053992,2157559,DIFFERENT,alta,A combo 2 jabones en barra + aceite de romero; B shampoo líquido Batana Oil en frasco dosificador
+1909230-2053992,1909230,2053992,DIFFERENT,alta,A aceite de batana en gotero VXHDAG; B combo 2 jabones en barra + aceite de romero
+1633088-2050496,1633088,2050496,DIFFERENT,alta,A pantimedias transparentes con corazones; B medias largas de peluche esponjosas
+2053992-2260956,2053992,2260956,DIFFERENT,alta,A combo 2 jabones + aceite de romero; B un jabón Natural Darkening Jaysuing suelto
+1306883-2272122,1306883,2272122,SAME,alta,Mismo proyector astronauta sentado con antena y estrella en las manos
+1866839-2240702,1866839,2240702,DIFFERENT,alta,A ventosa doble manija; B martillo deslizante con tacos azules
+1920577-2109004,1920577,2109004,SAME,alta,Mismo cortador de cerámica cuerpo dorado; mango azul y manija en T negra
+1862306-1975184,1862306,1975184,VARIANT,media,Mismo mini joyero cuadrado con cremallera y compartimentos; A estampado monograma y B liso
+1085004-2176515,1085004,2176515,DIFFERENT,alta,A Super MG magnesio con ashwagandha 60 cápsulas; B moringa Carlyle 180 cápsulas
+1867478-2228297,1867478,2228297,DIFFERENT,media,A Truly Unicorn Fruit body butter con título aceite y crema; B Truly Soft Serve aceite post afeitado 90 ml
+1917098-1932918,1917098,1932918,DIFFERENT,alta,A G-Shock análogo-digital de resina naranja; B Casio digital cuadrado con correa metálica
+2074881-2163347,2074881,2163347,DIFFERENT,media,A kit x2 pasta Ceelike Repair+ 120 ml; B una pasta nHAP Recovery+ de diseño azul con caja
+2146601-2246220,2146601,2246220,DIFFERENT,media,A Rainbow Light Men's One 50+ tabletas; B Rainbow Light Men's One+ caplets; otra fórmula
+1566570-1642464,1566570,1642464,DIFFERENT,alta,A loción con feromonas roll-on pequeña; B colonia Love Bombed Top Shelf 100 ml
+2109226-2214244,2109226,2214244,DIFFERENT,alta,A fragancia ambiental manzana verde; B loción termoactiva en spray
+2023726-2185300,2023726,2185300,DIFFERENT,alta,A spray de magnesio DermaMag; B spray de ácido hipocloroso Magic Molecule
+1858387-1867478,1858387,1867478,DIFFERENT,media,A Truly Soft Serve aceite post afeitado; B Truly Unicorn Fruit body butter con título aceite y crema
+1944096-1972966,1944096,1972966,DIFFERENT,alta,A filtro interno eléctrico para acuario; B filtro de grifo para agua potable
+1974611-2125196,1974611,2125196,VARIANT,media,Mismo estuche transparente redondeado con pantalla circular Ultrapods pro; A verde y B transparente
+1867478-2138322,1867478,2138322,DIFFERENT,media,A Truly Unicorn Fruit body butter con título aceite y crema; B aceites post afeitado Truly 60 ml
+448688-572264,448688,572264,SAME,media,Mismo soporte magnético negro de dos rieles metálicos; largo de A no indicado y B 38 cm
+2130096-2226977,2130096,2226977,DIFFERENT,alta,A kit Hair Dye 3 en 1 500 ml; B Zahid Chao Canas 5 en 1 250 ml + activador; otra marca
+2205377-2279427,2205377,2279427,DIFFERENT,alta,A Colon Clean cápsulas x100; B Linazamix en polvo bolsas x2 sabor limón
+1990093-2196198,1990093,2196198,DIFFERENT,media,A sin fotos; título henna Piluss café claro; B henna Perfect Eyebrows; otra marca
+2103724-2216370,2103724,2216370,DIFFERENT,alta,A multivitamínico líquido Colvid; B kit de serums faciales Muqi vitamina C y colágeno
+1946854-1987829,1946854,1987829,DIFFERENT,alta,A G-Shock octogonal análogo-digital negro; B G-Shock G-Lide cuadrado digital correa blanca
+313938-706580,313938,706580,DIFFERENT,alta,A gel Roach Expert 5 g x1; B gel El Eficaz 14 g x3; otra marca
+2172320-2217542,2172320,2217542,DIFFERENT,alta,A gotas Vyxion soursop 60 ml; B gomitas Qizfyzz soursop x60; otra presentación
+1331666-1917098,1331666,1917098,DIFFERENT,alta,A G-Shock GST con correa metálica; B G-Shock de resina naranja Ref 015
+494596-1545123,494596,1545123,DIFFERENT,alta,A gotas bloqueadoras de olor Petit Poo; B pastilla limpiadora de inodoro con forma de oso
+1085004-2019047,1085004,2019047,DIFFERENT,alta,A Super MG magnesio con ashwagandha cápsulas; B gomitas de ashwagandha x60
+1987829-2135509,1987829,2135509,DIFFERENT,alta,A G-Shock G-Lide cuadrado digital; B G-Shock octogonal metálico con correa azul

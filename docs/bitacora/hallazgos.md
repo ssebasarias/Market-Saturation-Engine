@@ -2935,3 +2935,24 @@ Tamaño máximo de clúster según el método (T12):
   - por foto: 0.42–0.51.
 - Las fotos y las etiquetas tienen que decidir estos pares. Un umbral de título más bajo uniría también los otros modelos del tipo (FAN-20, GT1, YBH-13…).
 - Evidencia: [§5](../evidencia/2026-09-30-cola-dropi.md), `cola-dropi/comprobacion-b10.md`.
+
+## H-595 · 2026-09-30 · [Etiquetas b10] Casi todos los «falsos únicos» por marca son la misma marca o el mismo concepto con otro producto; solo 16 % de sus pares son el mismo artículo. Y 5 de los 27 «únicos confirmados» sí tienen el mismo artículo en otra identidad
+- Lote `b10`: 386 pares construidos desde las sondas de Dropi (`feat/cola-dropi`) y anotados por 6 anotadores Opus. Resultado: DIFFERENT 332, SAME 29, VARIANT 16, UNSURE 9. Control del orquestador a ciegas: 6/6 de acuerdo. Importado como CLAUDE `claude-opus-5.5`; el total de etiquetas CLAUDE pasa a 4,812.
+- **Por grupo** (`docs/evidencia/cola-dropi/estratos-b10.csv`):
+
+  | Grupo | Pares SAME/VARIANT |
+  |---|---:|
+  | Falsos únicos | 37/232 (16 %) |
+  | Únicos confirmados | 7/87 |
+  | Tipo saturado | 0/15 |
+  | Otros | 1/52 |
+
+- **El mismo artículo en varias identidades:** mini shaver 9/10, Ceelike 7/10, mini joyero 5/10, Ultrapods 5/10, proyector astronauta 4/10, barra magnética 3/10.
+- **La misma marca o concepto con otro artículo** (0–1 de 10 pares SAME): Truly, Rainbow Light, medias térmicas, chao canas, glicinato, remolacha, colon clean, shampoo en barra, bolso manos libres, G-Shock y extractor de golpes.
+- **Únicos corregidos por la foto o la IA:**
+  - cortador de cerámica (1920577): SAME con 3 identidades (Stockeado, Unimarket, JUSBUNNY);
+  - vaso snack dúo (1871450);
+  - esqueleto humano (1562046, con CALISHOP);
+  - tiras colorantes (2208962, confianza baja);
+  - Colla Smile (VARIANT frente a Colla Gum).
+- **Lectura:** hay dos saturaciones distintas. La del **mismo artículo** es identidad: la corrigen estas etiquetas y el scorer. La de la **misma marca o el mismo concepto** es competencia de mercado: la miden `marca-v1` y `concepto-v1.1`. La verificación en Dropi debe informar las dos por separado.

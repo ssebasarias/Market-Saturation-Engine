@@ -1,0 +1,65 @@
+pair_id,pid_a,pid_b,label,confidence,reason
+1821411-2190024,1821411,2190024,DIFFERENT,alta,A combo picador + balanza digital; B solo el picador (otro color); combo vs componente
+390867-2240702,390867,2240702,DIFFERENT,alta,A ventosa de mano; B martillo deslizante con tacos de pegamento; otro mecanismo
+2146601-2241644,2146601,2241644,DIFFERENT,alta,A Rainbow Light Men's One 50+; B Women's One; otra fórmula
+2130096-2281614,2130096,2281614,DIFFERENT,alta,A frascos Hair Dye 3 en 1; B caja Imagencit Mi Color; otra marca y fórmula
+448688-922317,448688,922317,DIFFERENT,alta,A barra magnética porta cuchillos; B navaja barbera con cuchillas; otro producto
+644159-1478125,644159,1478125,SAME,media,misma mini afeitadora redonda de bolsillo; B muestra varios colores en caja Mini Shaver
+2130823-2205377,2130823,2205377,DIFFERENT,alta,A Linazamix polvo sabor piña 450 g; B Colon Clean cápsulas Natural Medix; otro producto
+1920577-2131324,1920577,2131324,SAME,alta,mismo cortador de vidrio/cerámica cuerpo dorado; mango T negro y mango azul
+1790358-2184107,1790358,2184107,DIFFERENT,alta,A gomitas Wellys glicinato; B Teknik bisglicinato masticable con D3; otra marca y fórmula
+1113195-2089650,1113195,2089650,DIFFERENT,alta,A lonchera eléctrica con asa naranja; B lonchera infantil plástica sin calefacción
+448688-1403933,448688,1403933,DIFFERENT,media,A solo barra magnética; B título set de cuchillos con imán a 50000 (4x); combo vs componente
+1690327-2103724,1690327,2103724,DIFFERENT,alta,A cápsulas Vitamina A Max Health; B multivitamínico líquido Colvid; otra fórmula
+1991749-2029218,1991749,2029218,DIFFERENT,alta,A Fox40 Caul silbato de dedo; B Fox40 Sharx con cordón; otro modelo
+313938-777098,313938,777098,DIFFERENT,alta,A gel Roach Expert jeringa 5 g; B polvo mata cucarachas en frasco 350 g; otra fórmula
+535357-1831224,535357,1831224,DIFFERENT,alta,A cepillos grises para ranuras CleanHome; B set 3 cepillos de alambre latón/acero/nylon
+2023726-2101775,2023726,2101775,DIFFERENT,alta,A DermaMag Timilk spray 60 ml para picazón; B MagniZen Valeo aceite de magnesio 250 ml
+812946-973647,812946,973647,DIFFERENT,alta,A vestido corto negro; B gorra con peluca Travel Hair; otro producto
+964535-1342992,964535,1342992,DIFFERENT,alta,A pulseras magnéticas de pareja; B caja de 20 rompecabezas de metal
+1642464-2242841,1642464,2242841,DIFFERENT,media,A Love Bombed Top Shelf frasco cuadrado 100 ml; B otro frasco 120 ml 'uno a uno'; otra presentación
+1084719-2015017,1084719,2015017,DIFFERENT,alta,A sobres cápsulas KE-MA 7 días; B combo antipinchazos para llantas
+1989080-2125196,1989080,2125196,DIFFERENT,media,A estuche transparente rectangular con pantalla tipo Air31; B Ultrapods Pro estuche redondo con pantalla circular
+1085004-2244246,1085004,2244246,DIFFERENT,alta,A frasco Super MG Life Element; B combo 2 frascos Nawhi ashwagandha + ultra magnesio
+1847013-1871450,1847013,1871450,DIFFERENT,alta,A crispetera eléctrica de aire; B vaso snack 2 en 1 con pitillo
+2130096-2152776,2130096,2152776,DIFFERENT,alta,A frascos Hair Dye con etiqueta dorada; B Shampoo Chao Canas con franja naranja; otra marca
+932016-1738171,932016,1738171,DIFFERENT,alta,A lector bolsillo CipherLab 1663 Bluetooth; B pistola lectora K-211 con base; otro modelo
+1425197-2050496,1425197,2050496,DIFFERENT,media,A medias peludas con apliques de animal y puño blanco; B medias largas peludas lisas
+1861917-2269067,1861917,2269067,DIFFERENT,alta,A vestido midi con abertura en cintura; B pijama vestido de encaje transparente
+1807285-1920162,1807285,1920162,UNSURE,media,A sobres Green River Powder; B foto solo de cucarachas muertas sin producto; título La Patrona
+1562046-1772330,1562046,1772330,SAME,media,mismo modelo anatómico armable de cuerpo transparente con esqueleto y órganos
+1615434-2240702,1615434,2240702,DIFFERENT,alta,A ventosa de mano naranja; B martillo deslizante con tacos de pegamento; otro mecanismo
+2089650-2100866,2089650,2100866,DIFFERENT,alta,A lonchera infantil plástica con estampado; B set de portacomidas térmicos con bolso Lunch Box
+1790358-1828708,1790358,1828708,DIFFERENT,alta,A gomitas Wellys 90 sabor arándano; B GreenWorld glicinato 100 softgels; otra marca y forma
+1880549-2205377,1880549,2205377,DIFFERENT,alta,A combo 2 frascos Life Colon Cleanse + Herbal Laxative; B frasco Colon Clean Natural Medix
+1549525-1891878,1549525,1891878,DIFFERENT,alta,A sillón inflable con puff; B faja de compresión para piernas Beltwell
+1946728-1987829,1946728,1987829,DIFFERENT,alta,A G-Shock octagonal análogo-digital; B G-Shock G-Lide digital cuadrado; otro modelo
+1453186-1866974,1453186,1866974,DIFFERENT,alta,A tapete Happy con gatos 60x40; B juego de 2 tapetes azules Sweet Home; otro diseño
+1828461-1951906,1828461,1951906,DIFFERENT,alta,A almohadas acolchadas x4; B bebida Fort Plus 1000 ml; otro producto
+1756185-2107172,1756185,2107172,DIFFERENT,alta,A combo trampas de golpe + tablas + cebo; B una trampa de pegamento; combo vs componente
+1231913-2135468,1231913,2135468,DIFFERENT,alta,A cartera blanca acolchada con broche dorado; B bolso bandolera de lona tipo mensajero
+621969-1756185,621969,1756185,DIFFERENT,alta,A una tabla pegante negra larga; B combo trampas de golpe + tablas + cebo; componente vs combo
+1890852-1919232,1890852,1919232,DIFFERENT,alta,A ventosa eléctrica inteligente con panel; B set de 6 copas manuales de vacío; otro mecanismo
+2053992-2076241,2053992,2076241,DIFFERENT,alta,A combo 2 jabones en barra + aceite romero Aliver; B aceite Hair Growth Elixir solo
+1206737-2135468,1206737,2135468,DIFFERENT,alta,A bolso de cuero blanco textura croco; B bolso bandolera de lona tipo mensajero
+2192655-2205377,2192655,2205377,DIFFERENT,alta,A Dr Vitz 15 Day Colon Cleanse; B Colon Clean Natural Medix; otra marca y fórmula
+1652740-2240702,1652740,2240702,DIFFERENT,alta,A ventosa negra de mano; B martillo deslizante con tacos de pegamento; otro mecanismo
+256322-2166029,256322,2166029,DIFFERENT,alta,A crema voluminizante Mammoth; B frasco suplemento Vigormax; otro producto
+2053992-2240796,2053992,2240796,DIFFERENT,alta,A combo 2 jabones Polygonum + aceite romero; B 2 barras Lush Zamia; otra marca y combo
+2020322-2188255,2020322,2188255,DIFFERENT,alta,A Rosabella Beetroot 60 cápsulas; B NutraNova remolacha masticable; otra marca y forma
+880929-2137858,880929,2137858,DIFFERENT,alta,A bálsamo labial Bioaqua aguacate; B crema Umex Soothing Relief; otro producto
+648030-921808,648030,921808,DIFFERENT,media,A dispensador de pared abierto con interior bambú; B tubo cerrado blanco con cortador; otro diseño
+1862306-1892575,1862306,1892575,DIFFERENT,alta,A joyero cuadrado con cremallera y monograma M; B joyero rectangular rosa con broche y panel abatible
+928139-2004308,928139,2004308,UNSURE,media,A blíster Líder Epoxi XS 30 g; B solo foto de masilla en uso sin empaque ni marca; título x2
+557231-2074881,557231,2074881,VARIANT,media,mismo tubo nano hidroxiapatita 7.5% nHAP 120 ml; B kit x2 Ceelike frente a una unidad
+2236067-2269067,2236067,2269067,DIFFERENT,alta,A conjunto brasier y panty de encaje rojo; B vestido lencería de encaje transparente blanco
+1821411-2134443,1821411,2134443,DIFFERENT,alta,A combo picador verde + balanza digital; B solo picador rojo/blanco; combo vs componente
+595785-1453186,595785,1453186,DIFFERENT,alta,A tapete ovalado diatomita Bathroom azul; B tapete Happy con gatos 60x40
+1334775-2050496,1334775,2050496,DIFFERENT,alta,A medias térmicas color piel forradas; B medias largas peludas tipo calentador; otro diseño
+1084719-2260893,1084719,2260893,DIFFERENT,alta,A sobres cápsulas KE-MA 7 días; B bolsa Docteat aceite de orégano; otro producto
+613338-2050496,613338,2050496,DIFFERENT,alta,A pantimedias térmicas forradas; B medias largas peludas tipo calentador; otro producto
+1971046-2130096,1971046,2130096,DIFFERENT,alta,A caja de sobres Black Hair Shampoo 25 ml; B frascos Hair Dye 3 en 1; otra marca y formato
+2074881-2097525,2074881,2097525,VARIANT,media,mismo tubo nano hidroxiapatita 7.5% nHAP 120 g; A kit x2 Ceelike frente a B una unidad con caja
+2096724-2205377,2096724,2205377,DIFFERENT,alta,A Life Colon Cleanse & Liver Detox 90 cápsulas; B Colon Clean Natural Medix; otra marca y fórmula
+1642464-2134589,1642464,2134589,DIFFERENT,alta,A colonia Love Bombed Top Shelf; B sprays Flavor Sx Splash Feroz; otro producto
+2010788-2034712,2010788,2034712,DIFFERENT,alta,A clorofila líquida Benevolent gotero 59 ml; B frasco Sai-Clorofil; otra marca y presentación

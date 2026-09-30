@@ -1,0 +1,65 @@
+pair_id,pid_a,pid_b,label,confidence,reason
+448688-2082732,448688,2082732,DIFFERENT,alta,A barra magnética simple; B organizador de pared con compartimentos y ganchos para utensilios
+448688-1186126,448688,1186126,SAME,media,misma barra magnética negra con dos rieles para cuchillos; largo de B no indicado
+2125196-2176651,2125196,2176651,SAME,media,mismo Ultrapods Pro de estuche transparente con pantalla digital; B muestra varios colores
+2098020-2233991,2098020,2233991,DIFFERENT,alta,A top seda fría de tiras finas WL938; B brasier escote V de tiras anchas estampado y fruncido
+406376-1342992,406376,1342992,DIFFERENT,alta,A juego de copas y rache 40 piezas; B rompecabezas de metal 20 piezas
+2043766-2135468,2043766,2135468,DIFFERENT,alta,A bolso pecho antirrobo con USB; B bolso bandolera cuadrado de tela con bolsillos
+2039946-2244493,2039946,2244493,DIFFERENT,alta,A spray potenciador masculino 30 ml; B sérum antiacné Bioaqua con gotero
+313938-1909299,313938,1909299,DIFFERENT,media,ambos gel matacucarachas en jeringa pero marcas distintas: Roach Expert 5 g vs Kill Gel
+2205377-2275249,2205377,2275249,DIFFERENT,alta,A cápsulas Colon Clean Natural Medix; B Linazamix en polvo en bolsa
+2146601-2164920,2146601,2164920,DIFFERENT,media,Rainbow Light Men's One 50+ tabletas vs Men's One Real Food caplets; otra fórmula
+1843654-1919232,1843654,1919232,DIFFERENT,alta,A ventosa eléctrica inteligente con pantalla; B set de 6 ventosas manuales de plástico
+1085004-2081181,1085004,2081181,DIFFERENT,alta,A cápsulas Super MG Life Element; B gomitas de ashwagandha con magnesio y vitamina C
+581950-2050496,581950,2050496,DIFFERENT,alta,A pantimedias térmicas translúcidas forradas; B medias largas de peluche tipo calentador
+1418809-2135468,1418809,2135468,DIFFERENT,alta,A bolso mochila redondeado con asas; B bolso bandolera cuadrado de tela
+618148-826663,618148,826663,DIFFERENT,alta,A espejo LED con base organizadora; B joyero pequeño de cuero con broche
+2039946-2244492,2039946,2244492,DIFFERENT,alta,A spray potenciador masculino 30 ml; B sérum antiacné Bioaqua con gotero
+2096143-2098020,2096143,2098020,DIFFERENT,alta,A masajeador eléctrico de busto con calor; B top de seda fría con tiras
+271085-341796,271085,341796,DIFFERENT,alta,misma marca G-mass pero A micro SD 64 GB y B memoria USB 4 GB
+2054923-2055897,2054923,2055897,UNSURE,media,A solo foto PRIVADO; título tirador con cable 80 mil vs aro de agarre con contador; no se ve A
+1139062-1453186,1139062,1453186,DIFFERENT,alta,A tapete ovalado liso Bath Room azul; B tapete afelpado con gatos 60x40
+1343372-1744080,1343372,1744080,DIFFERENT,alta,A base cushion CC Moisture con esponja; B base líquida Serum 10 en frasco 40 ml
+1790358-1986534,1790358,1986534,DIFFERENT,alta,A gomitas Wellys de glicinato 90 u; B cápsulas blandas Green World 100 u; otra marca y forma
+2078542-2188255,2078542,2188255,DIFFERENT,alta,A cápsulas Garden of Life remolacha 600 mg; B tabletas masticables NutraNova
+1918539-2146601,1918539,2146601,DIFFERENT,alta,A cápsulas para menopausia; B multivitamínico Rainbow Light Men's One 50+
+2074881-2196430,2074881,2196430,DIFFERENT,media,A kit x2 Ceelike nHAP Repair+; B un tubo nHAP Prevention sin marca clara; combo y fórmula distintos
+448688-2200002,448688,2200002,DIFFERENT,alta,A barra magnética para cuchillos; B barra extensible de armario con ventosas
+1867478-1941979,1867478,1941979,DIFFERENT,media,A Truly Unicorn Fruit aceite y crema corporal; B Truly Unicorn Fruit sérum after shave solo
+448688-2276973,448688,2276973,DIFFERENT,media,misma barra magnética negra de dos rieles pero A caja 55 cm y B 38 cm
+2137858-2160534,2137858,2160534,DIFFERENT,alta,A crema calmante Umex madreselva y menta; B bálsamo de sebo Forge Skin
+1919232-2215572,1919232,2215572,DIFFERENT,alta,A set de 6 ventosas manuales; B ventosa eléctrica recargable con pantalla
+1237582-1829898,1237582,1829898,DIFFERENT,alta,A chaleco térmico de hombre sin mangas; B faja moldeadora de brazos para mujer
+2023726-2256100,2023726,2256100,DIFFERENT,alta,A spray DermaMag Timilk 60 ml contra picazón; B Magnesio Puro 250 ml con gatillo; otra marca
+2130096-2140385,2130096,2140385,DIFFERENT,alta,A kit Hair Dye shampoo 3 en 1; B Dinar Chao Canas 5 en 1 con activador; otra marca
+1671237-2269794,1671237,2269794,DIFFERENT,alta,A arepera de aluminio para estufa con mangos; B arepera eléctrica de 5 puestos
+2054503-2188255,2054503,2188255,DIFFERENT,alta,A Remolacha Plus Naturalsplast 100 u; B tabletas masticables NutraNova
+313938-917217,313938,917217,DIFFERENT,alta,A gel Roach Expert en jeringa 5 g; B frasco Fincuc más jeringa; otra marca
+465461-2053992,465461,2053992,DIFFERENT,alta,A aceite de romero en botella; B combo 2 jabones en barra más aceite esencial de romero
+1589362-1862306,1589362,1862306,VARIANT,media,mismo mini joyero cuadrado con cierre ganchos y bolsillo; A liso blanco y B estampado M
+604375-1967949,604375,1967949,UNSURE,media,mismo nombre Azúcar Glow 100 g y lema pero marca VB vs Koec y frasco distinto; posible rebrand
+1152888-1876203,1152888,1876203,DIFFERENT,alta,A zueco infantil lila con agujeros en sonrisa; B zueco adulto amarillo con otro patrón
+898986-2135468,898986,2135468,DIFFERENT,alta,A riñonera Caterpillar de cintura; B bolso bandolera cuadrado vertical
+313938-2107801,313938,2107801,DIFFERENT,alta,A gel Roach Expert 5 g; B combo Palmera gel en jeringa 12 g más spray; otra marca
+606250-2014852,606250,2014852,DIFFERENT,alta,A molino de viento girasol decorativo; B semillas de hostas
+2020878-2240702,2020878,2240702,DIFFERENT,alta,A ventosa simple saca golpes; B kit martillo deslizante con tacos para abolladuras
+1988151-2098795,1988151,2098795,DIFFERENT,alta,A cápsulas Hair Growth biotina 120; B gomitas AlphaBites rendimiento masculino
+448688-2259258,448688,2259258,DIFFERENT,media,A barra magnética negra para cuchillos; B barra magnética roja para herramientas de taller
+1851530-2220217,1851530,2220217,DIFFERENT,alta,A kit faja más aceite reductor más papel osmótico; B solo chaleco térmico tipo sauna
+1289957-2053992,1289957,2053992,DIFFERENT,alta,A aceite de crecimiento Afriz con gotero; B combo 2 jabones más aceite de romero
+1694940-1790358,1694940,1790358,DIFFERENT,alta,A glicinato de magnesio líquido 1000 ml; B gomitas Wellys 90 u
+422564-1862306,422564,1862306,DIFFERENT,alta,A joyero plástico rígido con espejo; B mini joyero de cuero con cierre y estampado M
+2074881-2109805,2074881,2109805,DIFFERENT,alta,A kit x2 Ceelike nHAP Repair+; B un tubo Oralhoe 7.5% HAP; otra marca y combo vs suelto
+2208962-2240803,2208962,2240803,SAME,baja,mismas hojas tinte para ropa negra en caja de 10; diseño de caja distinto
+1989616-2196198,1989616,2196198,DIFFERENT,media,A sin fotos; título marca Piluss café claro vs B henna Perfect Eyebrows; otra marca
+361979-1665076,361979,1665076,DIFFERENT,alta,A mordazas de repuesto para berbiquí; B brocas helicoidales para berbiquí
+1478125-2156303,1478125,2156303,SAME,media,mismo mini shaver redondo de bolsillo con cabezal circular y carga USB; varios colores
+417476-1306883,417476,1306883,DIFFERENT,alta,A astronauta de pie sobre base lunar; B astronauta sentado con antena; otro modelo
+2101759-2109226,2101759,2109226,DIFFERENT,alta,A fertilizante Green Drop para plantas; B fragancia manzana verde en spray
+256322-2156763,256322,2156763,DIFFERENT,alta,A crema voluminizante Mammoth 30 ml; B cápsulas Bururan
+2088882-2109226,2088882,2109226,DIFFERENT,alta,A aceite Plant Pwr con gotero; B fragancia manzana verde en spray
+2125196-2177834,2125196,2177834,VARIANT,media,mismo Ultrapods Pro de estuche transparente con pantalla; A transparente y B azul
+410545-1829898,410545,1829898,DIFFERENT,alta,A chaleco corsé de cintura con tirantes; B faja moldeadora de brazos
+535357-1735793,535357,1735793,DIFFERENT,alta,A set de 3 cepillos para ranuras; B kit dispensador de jabón con cabezales y base
+1862306-2263367,1862306,2263367,DIFFERENT,media,ambos mini joyero de viaje pero B modelo LD-1006 con otra distribución interior; solo se ve la caja
+1986807-2194162,1986807,2194162,DIFFERENT,alta,A riñonera elástica para correr con bolsillos; B riñonera con franja LED recargable
