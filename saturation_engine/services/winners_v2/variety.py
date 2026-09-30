@@ -919,8 +919,9 @@ def measure(build: str, cfg: Mapping = TYPE_V2, *, identity_version: str | None 
     idents = {lines[i].identity for i in range(len(lines))}
     names = {}
     if idents:
-        names = dict(_rows("SELECT supplier_id, name FROM suppliers WHERE supplier_id = ANY(%s)", [sorted(idents)]))
-        # an identity of sg-v2 is its root account: name it after the root account
+        # an identity of sg-v2 is its root account: named after its store (what Dropi shows), else the person
+        names = dict(_rows("SELECT supplier_id, COALESCE(NULLIF(store_name, ''), name) FROM suppliers "
+                           "WHERE supplier_id = ANY(%s)", [sorted(idents)]))
     t2 = time.monotonic()
     decisions: dict[int, Decision] = {}
     for cid, title, cat, *_ in win:
