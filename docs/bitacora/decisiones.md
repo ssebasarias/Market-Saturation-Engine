@@ -2700,3 +2700,62 @@ Formato: **ID · Fecha · Título** → Contexto / Opciones / Decisión / Eviden
   5. Estas etiquetas no se usan para medir un scorer entrenado con ellas.
   6. Las sondas del 30 sep (`sonda-dropi-30/`) pueden ser el lote `b11` con el mismo comando.
 - **Estado:** propuesta. Actor: agente-cola-dropi.
+
+## D-595 · 2026-09-30 · (propuesta) Identidad de proveedor `sg-v3`: `sg-v2` + catálogo espejo con apoyo
+- **Contexto:** H-615 (gemelas de las sondas que `sg-v2` no une), H-616 y H-453.
+- **Decisión:** `GROUPINGS["sg-v3"]` = las reglas de `sg-v2` sin cambios + el enlace `catalog_mirror`.
+  - **Listado espejo:**
+    - título con Jaccard de palabras ≥ 0.8;
+    - precio a ≤ 3 %;
+    - sin los listados con espejo en > 4 cuentas.
+    - La foto no se exige, solo se informa.
+  - **Enlace:** ≥ 3 listados espejo (del lado con menos) y una de estas condiciones:
+    - ≥ 30 % del catálogo menor con un apoyo:
+      - ≥ 3 stocks iguales informativos (≥ 20 y no múltiplo de 50);
+      - ≥ 1 co-subida;
+      - un nombre en común (`shared_name`);
+      - o la misma persona de contacto;
+    - ≥ 10 % con un nombre distintivo en común.
+  - `reason` = `catalog_mirror`. `sg-v1` sigue siendo la versión por defecto.
+- **Evidencia:** [evidencia](../evidencia/2026-09-30-identidad-3.md); `tests/test_supplier_identity_v3.py` (27) y
+  `tests/test_supplier_groups_v3_db.py` (2); commit `f0d941f`.
+- **Estado:** propuesta. Actor: agente-identidad-3.
+
+## D-596 · 2026-09-30 · (propuesta) El catálogo espejo sin apoyo no une cuentas
+- **Contexto:** H-616. El umbral de ejemplo del encargo (≥ 3 espejos y ≥ 30 %) sin nada más da 2 DIFF de 10 en la
+  muestra sin apoyo. En la variante medida, 52 entregables más de `cv2.8` bajarían de k (H-618).
+- **Decisión:**
+  - el espejo solo enlaza con apoyo (D-595);
+  - la persona de contacto común (aunque sea un nombre de pila) apoya solo con ≥ 30 %;
+  - las parejas de espejo alto sin apoyo se listan en la §5c del informe para revisarlas, no para unirlas.
+- **Estado:** propuesta. Actor: agente-identidad-3.
+
+## D-597 · 2026-09-30 · (propuesta) `sg-v3` no se escribe en `mse_dev` mientras `cv2.8` cuente con `sg-v2`
+- **Contexto:** H-619. El encargo pedía escribir `sg-v3` sin tocar `sg-v2`, pero la clave primaria lo impide. Hacer
+  que convivan exige una migración (clave `(supplier_id, version)`), que también es escribir en la BD.
+- **Decisión:**
+  - Queda el dry-run y la asignación completa (`sg-v3-grupos.csv`).
+  - Si se adopta, se escribe con `build_supplier_groups --version sg-v3 --replace-version` justo antes del build que
+    la use (patrón de D-433).
+  - Si hace falta que dos versiones convivan, la migración es una decisión aparte del orquestador.
+- **Estado:** propuesta. Actor: agente-identidad-3.
+
+## D-598 · 2026-09-30 · (propuesta) `cv2.9` cuenta identidades con `sg-v3`
+- **Contexto:** H-617 y H-618. De los 135 entregables de `cv2.8` que pasarían de k = 2 a k = 1, 123 vienen de uniones
+  SAME, 12 de UNSURE y ninguno de DIFF.
+- **Decisión:** `build_supplier_groups --version sg-v3 --replace-version` antes de `build_clusters_v2 …
+  --supplier-identity sg-v3`.
+- **Riesgos a revisar en la lista del tester:**
+  - los 12 entregables de 768955 «Natural Health» y TULASTORE / TAHIMA;
+  - los grupos de 5 cuentas (red IMPORTACIONES, familia ···0259).
+- **Estado:** propuesta. Actor: agente-identidad-3.
+
+## D-599 · 2026-09-30 · (propuesta) Siguiente paso: el SKU privado como apoyo del espejo (`sg-v3.1`), medido en una muestra nueva
+- **Contexto:** H-619. Los SKU privados iguales marcan a 4 de las 5 SAME sin apoyo, pero los EAN y los códigos de
+  mayorista no identifican al vendedor.
+- **Decisión:** probar como apoyo:
+  - ≥ 2 listados espejo con el mismo SKU;
+  - el SKU no puede ser solo palabras del título, ni un GTIN/EAN de 8, 12, 13 o 14 dígitos, ni un código que usen más
+    de 4 cuentas.
+- **Medición:** con una muestra que no sea la de H-616, para no medir con los mismos ojos.
+- **Estado:** propuesta. Actor: agente-identidad-3.
