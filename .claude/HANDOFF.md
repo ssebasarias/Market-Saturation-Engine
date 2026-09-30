@@ -30,7 +30,7 @@ y ya no se lanza una cuarta (memoria `feedback-scraping-cadence`).
 | `fix/refresco-scorer-memoria` (`mse-wt-refresco-cv29`) | `76dc037`, `77acf7a` | `score_candidate_pairs` con cursor de servidor y `--chunk` (sin él, `ps2` de 16 M de pares se queda sin memoria); evidencia de `cv2.9` | fusionar primero: hace falta para reanudar |
 | `feat/vendibilidad` (`mse-wt-senales`) | `19a40a1`, `71402b6` | `vend-v1`: 4 de las 5 señales (rotación de stock, inventario privado, banda de precio, categoría) y `score_sellability`; H-630…634, D-610…614 | la migración `0034_winner_sellability` ya está aplicada en `mse_dev` |
 | `feat/muestra-votos` (`mse-wt-votos`) | `4ef0347`…`fa7773d` | muestra de 200 productos, `pagina-ids.json`, `votos_analisis.py` y los primeros votos reales (dueño y un comprador); H-635…637, D-615…618 | — |
-| `feat/tendencias` (`mse-wt-tendencias`) | `5f5e28e`…`466bcf2` y lo que haya añadido al cerrar | Google Trends `tr-v1` por concepto, `concept_trends`, `fetch_trends`, bloque en la API | trae **otra `0034`** (`0034_concept_trends`): hay que añadir una `0035_merge` al fusionar |
+| `feat/tendencias` (`mse-wt-tendencias`) | `5f5e28e`…`98480b5` (8) | Google Trends `tr-v1` por concepto, `concept_trends`, `fetch_trends`, bloque en la API; **a medias**: 11 de 60 candidatos medidos, solo 1 con serie útil; Google bloqueó 47 min tras ≈ 95 peticiones en 9 min (ahora 10–16 s entre peticiones); H-640…644 y D-620…624 sin escribir; reanudar con el §0 de su evidencia | trae **otra `0034`** (`0034_concept_trends`, también aplicada en `mse_dev`): hay que añadir una `0035_merge` al fusionar |
 
 Tras fusionar: `py -m pytest -q` (la última cifra fue de 1,733 passed en `feat/vendibilidad`) y el lint de la bitácora.
 
