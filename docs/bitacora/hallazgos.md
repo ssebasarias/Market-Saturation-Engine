@@ -2956,3 +2956,68 @@ Tamaño máximo de clúster según el método (T12):
   - tiras colorantes (2208962, confianza baja);
   - Colla Smile (VARIANT frente a Colla Gum).
 - **Lectura:** hay dos saturaciones distintas. La del **mismo artículo** es identidad: la corrigen estas etiquetas y el scorer. La de la **misma marca o el mismo concepto** es competencia de mercado: la miden `marca-v1` y `concepto-v1.1`. La verificación en Dropi debe informar las dos por separado.
+
+## H-615 · 2026-09-30 · [Proveedores] `sg-v2` no une a las gemelas sin foto común: Botania / VitalEcoms (171 listados espejo, 108 stocks y 173 SKU iguales), Todonovedad / Todo Novedad Centro y DISTRIDROP LATAM / «omar»
+- **Ya las une `sg-v2`:** MejorOnline / Luis, Stockeado, ALUCASA, UNMERCO y CREACIONES JQ.
+- **No las une:**
+  - Botania 844431 / VitalEcoms 651177;
+  - Todonovedad 197931 / Todo Novedad Centro 250051;
+  - la familia DISTRIDROP (4 identidades);
+  - la red «Cebo Cucarachas» (11 cuentas en 6 identidades).
+- **Botania y VitalEcoms no comparten ninguna foto.** Botania sube imágenes generadas (`hf_…png`, coincidencia
+  visual 0.87) y la co-subida no las ve. Sí tienen los mismos SKU con las mismas erratas (`NUTRICOSTCOLUSTRUM`) y 108
+  stocks no redondos iguales.
+- **Casos sin datos:**
+  - 214636 (Agrogar) no está en `suppliers`;
+  - de FAJAS GERENA las sondas solo muestran 15927;
+  - DISTRIDROP 56278 y DistriDrop AP 756981 casi no comparten catálogo con DISTRIDROP LATAM: 1 y 0 listados espejo.
+- Evidencia: [§1](../evidencia/2026-09-30-identidad-3.md), [`familias.md`](../evidencia/identidad-3/familias.md).
+
+## H-616 · 2026-09-30 · [Proveedores] El catálogo espejo con apoyo acierta 25 de 25 decididas; sin apoyo, 5 de 7 (2 DIFF de 10)
+- **Muestra de 40 parejas** revisadas a mano con dossiers que incluyen evidencia que la regla no usa (SKU, archivos,
+  `product_id`, horas de subida, stocks):
+  - los 30 enlaces `catalog_mirror` nuevos: 25 SAME, 5 UNSURE y 0 DIFF. Precisión sobre las decididas 1.00, con un
+    intervalo de Wilson de [0.87, 1]; estricta 0.83;
+  - 10 al azar de las 30 parejas de espejo alto (≥ 3 y ≥ 30 %) sin apoyo: 5 SAME, 3 UNSURE y 2 DIFF. Las DIFF son dos
+    revendedores de perfumes de marca y dos de la marca Ritual Botánico.
+- **Estimación para la regla sin apoyo** (≥ 3 y ≥ 30 %): 55 parejas nuevas, con ≈ 6 DIFF y una precisión sobre las
+  decididas ≈ 0.86.
+- **La persona común como apoyo:**
+  - dos cuentas al azar comparten persona de contacto con probabilidad 0.37 %;
+  - en las parejas de espejo débil (1–2 listados), 1.1 %;
+  - en las 36 de espejo alto sin otro apoyo, 6 (17 %); por azar se esperarían 0.13.
+- Evidencia: [§3, §4](../evidencia/2026-09-30-identidad-3.md), [`validacion-parejas.csv`](../evidencia/identidad-3/validacion-parejas.csv) (escrita a mano).
+
+## H-617 · 2026-09-30 · [Proveedores] `sg-v3` une 25 identidades de `sg-v2` (7,964 → 7,939 con 8,175 cuentas): 30 enlaces nuevos y grupos de ≤ 5 cuentas
+- **Enlaces `catalog_mirror`:** 107. De ellos, 77 repiten uniones que `sg-v2` ya hacía por otra vía y 30 son nuevos.
+- **Apoyos de los 107** (un enlace puede tener varios): stock 23, co-subida 74, nombre 48 y persona 13.
+- **Qué cambia frente a `sg-v2`:**
+  - 59 cuentas cambian de grupo;
+  - 36 parejas de cuentas pasan a ser el mismo proveedor y 0 dejan de serlo;
+  - 25 grupos crecen o aparecen.
+- **Los mayores tienen 5 cuentas:** la red IMPORTACIONES (300238…) y la familia del teléfono ···0259 (Sex Love
+  Potion, Natural One World…).
+- **Coste:** el catálogo espejo tarda 6.5 s.
+- Evidencia: [§5](../evidencia/2026-09-30-identidad-3.md), [informe](../evidencia/identidad-3/build-sg-v3-dryrun.md) §5c y §6b.
+
+## H-618 · 2026-09-30 · [Proveedores] Con `sg-v3`, 135 de los 489 entregables de `cv2.8` con k = 2 pasan a k = 1 (123 por uniones SAME, 12 por UNSURE, 0 por DIFF)
+- **Recuento con los listados de hoy, sin repuntuar:**
+  - 398 clústeres pasan de 2 a 1 (165 candidatos, 135 entregables) y 91 de 3 a 2;
+  - 562 bajan de k en total.
+- **No hay entregables con k = 3.**
+- **Dónde están hoy.** Los 135 están en la cola del orden: `rank_v2` de 32,586 a 37,924 (de 38,047).
+- **Por unión:** 87 de Botania / VitalEcoms, 11 de DISTRIDROP LATAM / «omar», 8 de MUBARAK, 8 de 768955 «Natural
+  Health» (UNSURE), 6 de «amarantta»…
+- **Variante sin exigir apoyo:** bajarían 52 entregables más (187) y 1,107 clústeres. 14 de esos entregables vienen de
+  CONTAINER / IMPERIO7, que es UNSURE.
+- Evidencia: [§7](../evidencia/2026-09-30-identidad-3.md), [`impacto-por-union.md`](../evidencia/identidad-3/impacto-por-union.md).
+
+## H-619 · 2026-09-30 · [Proveedores] `supplier_groups` no admite dos versiones a la vez (clave primaria `supplier_id`), y los SKU privados iguales son una señal que ninguna regla usa
+- **Una sola versión.** `supplier_groups_pkey PRIMARY KEY (supplier_id)`. Escribir `sg-v3` reemplaza las 7,947 filas
+  `sg-v2` con las que se contó el `cv2.8` publicado (D-431). `sg-v3` no se escribió en `mse_dev`.
+- **SKU privados iguales.** Aparecen en 4 de las 5 SAME sin apoyo de la muestra: TUIMPORTADOR / TuSombrilla.co,
+  HobbiesDMO / 92196, KOMPRAS PLUS / IMPORT PLUS y 322336 / 434757.
+- **Pero no todo SKU igual identifica al vendedor:**
+  - los EAN son del producto (perfumerías 527312 / 645088: 128 iguales);
+  - los códigos `bqy…` de CEREZA, Quimera e IMPORTADORA MATTY pueden venir del catálogo de un mayorista.
+- Evidencia: [§4, §6](../evidencia/2026-09-30-identidad-3.md).

@@ -1,4 +1,4 @@
-# Identidad de proveedor (`supplier_groups`, versión `sg-v1`; `sg-v2` propuesta en §5)
+# Identidad de proveedor (`supplier_groups`, versión `sg-v1`; `sg-v2` propuesta en §5, `sg-v3` propuesta en §6)
 
 Un mismo negocio aparece en Dropi con varias cuentas (`supplier_id` distintos): «GRAVIFLY» publica con 5076, 167740 y
 207761; «LIFE & NATURA», «Nutravida» y «Explora tu vida» son cinco cuentas con dos teléfonos. El motor medía la
@@ -206,3 +206,58 @@ py manage.py build_clusters_v2 ... --supplier-identity sg-v2
   (hoy `cv2.7`) sin sus filas: `score_winners_v2 --supplier-identity build` falla y la API muestra los `group_id`
   nuevos. Se hace justo antes del build que la use (D-433).
 - `sg-v1` sigue siendo la versión por defecto (`auto`).
+
+## 6. `sg-v3`: cuentas gemelas por catálogo espejo (propuesta D-595…D-599)
+
+En las sondas de Dropi del 28 y el 30 de septiembre aparecen cuentas gemelas: el mismo título, precio y stock en dos
+cuentas. `sg-v2` no une a varias porque no comparten ninguna foto: Botania sube imágenes generadas y VitalEcoms fotos
+propias (H-615). `sg-v3` = las reglas de `sg-v2` (sin cambios) + el enlace `catalog_mirror` (`GROUPINGS["sg-v3"]`,
+`load_mirror_evidence`). Evidencia: [`evidencia/2026-09-30-identidad-3.md`](evidencia/2026-09-30-identidad-3.md).
+
+### 6.1 La señal y la regla
+
+- **Listado espejo:**
+  - título casi igual: Jaccard de palabras ≥ 0.8;
+  - precio de proveedor a ≤ 3 %;
+  - sin los productos comunes (espejo en más de 4 cuentas).
+- **La foto no se exige.** Las gemelas vuelven a fotografiar; solo se informa (`n_same_photo`).
+- **Stock informativo:** igual en las dos cuentas, ≥ 20 y no múltiplo de 50. 100, 200, 1000 o 4500 son stocks de
+  relleno que usan también revendedores distintos.
+- **Enlace:** ≥ 3 listados espejo (del lado con menos) y una de estas dos condiciones:
+  - **≥ 30 % del catálogo de la cuenta menor** y un apoyo:
+    - ≥ 3 stocks informativos iguales (inventario compartido);
+    - ≥ 1 co-subida de `sg-v2`;
+    - un nombre en común (`shared_name`);
+    - o la misma persona de contacto, aunque sea un nombre de pila común;
+  - **≥ 10 % con un nombre distintivo en común**:
+    - la misma persona no genérica;
+    - un nombre compacto contenido en el otro, de ≥ 6 letras;
+    - o una palabra distintiva de ≤ 4 cuentas.
+- **El espejo sin apoyo no enlaza.** En la revisión, 2 DIFF de 10, y las perfumerías con fotos de marca caen ahí
+  (H-453).
+- **`reason`** de `supplier_groups` admite `catalog_mirror`. `evidence.key` = «171 espejo (84 %): stock 108».
+
+### 6.2 Validación y efecto (H-616…H-618)
+
+- **Revisión a mano de 40 parejas:**
+  - los 30 enlaces nuevos: 25 SAME, 5 UNSURE y 0 DIFF;
+  - 10 de las 30 parejas de espejo alto sin apoyo: 5 SAME, 3 UNSURE y 2 DIFF.
+- **Frente a `sg-v2`:** 25 identidades menos (7,964 → 7,939 con 8,175 cuentas), 36 parejas de cuentas nuevas y grupos
+  de ≤ 5 cuentas.
+- **En `cv2.8`, sin repuntuar:**
+  - 135 de los 489 entregables con k = 2 pasan a k = 1: 123 por uniones SAME y 12 por UNSURE;
+  - 398 clústeres pasan de 2 a 1 y 91 de 3 a 2.
+
+### 6.3 Uso
+
+```bash
+py manage.py build_supplier_groups --version sg-v3 --dry-run --compare-version sg-v2 --impact-build cv2.8   # medir
+py manage.py build_supplier_groups --version sg-v3 --replace-version                                       # escribir
+py manage.py build_clusters_v2 ... --supplier-identity sg-v3
+```
+
+- El catálogo espejo se calcula en cada corrida: ≈ 7 s en `mse_dev`, sobre ≈ 239,000 listados.
+- **Una versión a la vez.** `supplier_id` es la clave primaria. Escribir `sg-v3` reemplaza las filas `sg-v2` que usa
+  `cv2.8`, así que se hace justo antes del build que lo use (D-433, D-597).
+- **Informe.** La §5c lista los enlaces y el espejo alto sin apoyo. Con `--impact-build`, la §9 cuenta también los
+  entregables que bajan de k.

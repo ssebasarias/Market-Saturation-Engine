@@ -1,0 +1,4368 @@
+{
+  "version": "sg-v3",
+  "config": {
+    "version": "sg-v3",
+    "link_phone": true,
+    "link_url": true,
+    "link_name": "strong",
+    "max_phone_share": 4,
+    "max_url_share": 4,
+    "max_name_share": 4,
+    "max_person_share": 10,
+    "link_co_upload": 3,
+    "co_upload_window_s": 600,
+    "max_photo_share": 10,
+    "min_title_similarity": 0.7,
+    "link_name_catalog": true,
+    "migration_max_id_gap": 20,
+    "link_mirror": true,
+    "mirror_min_title_jaccard": 0.8,
+    "mirror_max_price_diff": 0.03,
+    "mirror_max_listing_share": 4,
+    "mirror_photo_max_hamming": 4,
+    "mirror_min_listings": 3,
+    "mirror_min_frac": 0.3,
+    "mirror_stock_twins": 3,
+    "mirror_stock_min": 20,
+    "mirror_stock_round": 50,
+    "mirror_co_upload": 1,
+    "mirror_support_person": true,
+    "mirror_min_frac_name": 0.1
+  },
+  "generated": "2026-09-30T14:23:33",
+  "counts": {
+    "suppliers": 8175,
+    "groups": 7939,
+    "multi_groups": 187,
+    "accounts_in_multi": 423,
+    "redundant_accounts": 236,
+    "links_by_kind": {
+      "phone": 117,
+      "url": 2,
+      "name_person": 24,
+      "name_city": 35,
+      "co_upload": 96,
+      "name_catalog": 81,
+      "catalog_mirror": 107,
+      "name": 0
+    }
+  },
+  "reasons": {
+    "self": 7752,
+    "name_person": 28,
+    "co_upload": 88,
+    "phone": 192,
+    "catalog_mirror": 44,
+    "name_city": 27,
+    "name_catalog": 44
+  },
+  "hubs": {
+    "phone": 0,
+    "url": 0,
+    "name": 2
+  },
+  "excluded": {
+    "url_excluded_or_invalid": 69,
+    "name_links_generic_person": 12,
+    "name_links_generic_store_name": 4,
+    "name_catalog_hub_keys": 113,
+    "name_catalog_without_catalog": 7,
+    "mirror_weak": 438,
+    "mirror_no_support": 35
+  },
+  "written": null,
+  "coverage": {
+    "phone": 2715,
+    "url": 249,
+    "name": 5015,
+    "name_distinctive": 4958,
+    "city": 3020,
+    "person": 8076,
+    "person_specific": 4152
+  },
+  "catalog": {
+    "pairs": 9008,
+    "photo": 8995,
+    "listing": 421,
+    "co_1": 173,
+    "co_2": 119,
+    "co_k": 96
+  },
+  "mirror": {
+    "counts": {
+      "pairs": 7554,
+      "n_ge_1": 6597,
+      "n_ge_k": 580,
+      "n_ge_k_frac": 129,
+      "decision_weak": 438,
+      "decision_link": 107,
+      "decision_no_support": 35,
+      "support_stock": 23,
+      "support_name": 48,
+      "links_new": 30,
+      "support_co_upload": 74,
+      "support_person": 13
+    },
+    "pairs": [
+      {
+        "a": 115,
+        "b": 227772,
+        "decision": "link",
+        "support": [
+          "stock",
+          "name"
+        ],
+        "name": "resiland",
+        "co_upload": 0,
+        "same_before": true,
+        "n_mirror": 32,
+        "n_same_photo": 20,
+        "n_stock_known": 29,
+        "n_stock_equal": 4,
+        "n_stock_twin": 4,
+        "n_common": 0,
+        "catalog_a": 86,
+        "catalog_b": 57,
+        "frac": 0.5614
+      },
+      {
+        "a": 2775,
+        "b": 671538,
+        "decision": "link",
+        "support": [
+          "co_upload",
+          "name"
+        ],
+        "name": "cardi",
+        "co_upload": 9,
+        "same_before": true,
+        "n_mirror": 14,
+        "n_same_photo": 10,
+        "n_stock_known": 10,
+        "n_stock_equal": 3,
+        "n_stock_twin": 0,
+        "n_common": 0,
+        "catalog_a": 38,
+        "catalog_b": 78,
+        "frac": 0.3684
+      },
+      {
+        "a": 3598,
+        "b": 10929,
+        "decision": "link",
+        "support": [
+          "co_upload"
+        ],
+        "name": "",
+        "co_upload": 47,
+        "same_before": true,
+        "n_mirror": 245,
+        "n_same_photo": 37,
+        "n_stock_known": 208,
+        "n_stock_equal": 73,
+        "n_stock_twin": 0,
+        "n_common": 1,
+        "catalog_a": 449,
+        "catalog_b": 424,
+        "frac": 0.5778
+      },
+      {
+        "a": 5407,
+        "b": 55820,
+        "decision": "link",
+        "support": [
+          "person"
+        ],
+        "name": "alvaro",
+        "co_upload": 0,
+        "same_before": false,
+        "n_mirror": 3,
+        "n_same_photo": 2,
+        "n_stock_known": 3,
+        "n_stock_equal": 0,
+        "n_stock_twin": 0,
+        "n_common": 0,
+        "catalog_a": 13,
+        "catalog_b": 6,
+        "frac": 0.5
+      },
+      {
+        "a": 5935,
+        "b": 109032,
+        "decision": "link",
+        "support": [
+          "stock",
+          "co_upload"
+        ],
+        "name": "",
+        "co_upload": 33,
+        "same_before": true,
+        "n_mirror": 196,
+        "n_same_photo": 84,
+        "n_stock_known": 180,
+        "n_stock_equal": 57,
+        "n_stock_twin": 3,
+        "n_common": 0,
+        "catalog_a": 1186,
+        "catalog_b": 326,
+        "frac": 0.6012
+      },
+      {
+        "a": 5935,
+        "b": 333643,
+        "decision": "link",
+        "support": [
+          "stock",
+          "co_upload"
+        ],
+        "name": "",
+        "co_upload": 17,
+        "same_before": true,
+        "n_mirror": 289,
+        "n_same_photo": 122,
+        "n_stock_known": 265,
+        "n_stock_equal": 83,
+        "n_stock_twin": 5,
+        "n_common": 0,
+        "catalog_a": 1186,
+        "catalog_b": 509,
+        "frac": 0.5678
+      },
+      {
+        "a": 6257,
+        "b": 83113,
+        "decision": "link",
+        "support": [
+          "co_upload",
+          "name"
+        ],
+        "name": "jackeline",
+        "co_upload": 1,
+        "same_before": false,
+        "n_mirror": 6,
+        "n_same_photo": 2,
+        "n_stock_known": 3,
+        "n_stock_equal": 1,
+        "n_stock_twin": 0,
+        "n_common": 0,
+        "catalog_a": 22,
+        "catalog_b": 16,
+        "frac": 0.375
+      },
+      {
+        "a": 6276,
+        "b": 87570,
+        "decision": "link",
+        "support": [
+          "co_upload",
+          "name"
+        ],
+        "name": "maryeri",
+        "co_upload": 1,
+        "same_before": true,
+        "n_mirror": 15,
+        "n_same_photo": 5,
+        "n_stock_known": 1,
+        "n_stock_equal": 0,
+        "n_stock_twin": 0,
+        "n_common": 0,
+        "catalog_a": 84,
+        "catalog_b": 46,
+        "frac": 0.3261
+      },
+      {
+        "a": 6577,
+        "b": 288572,
+        "decision": "link",
+        "support": [
+          "name"
+        ],
+        "name": "axes",
+        "co_upload": 0,
+        "same_before": false,
+        "n_mirror": 10,
+        "n_same_photo": 2,
+        "n_stock_known": 0,
+        "n_stock_equal": 0,
+        "n_stock_twin": 0,
+        "n_common": 0,
+        "catalog_a": 30,
+        "catalog_b": 16,
+        "frac": 0.625
+      },
+      {
+        "a": 7494,
+        "b": 11471,
+        "decision": "link",
+        "support": [
+          "name"
+        ],
+        "name": "directo",
+        "co_upload": 0,
+        "same_before": true,
+        "n_mirror": 3,
+        "n_same_photo": 2,
+        "n_stock_known": 0,
+        "n_stock_equal": 0,
+        "n_stock_twin": 0,
+        "n_common": 0,
+        "catalog_a": 116,
+        "catalog_b": 14,
+        "frac": 0.2143
+      },
+      {
+        "a": 10156,
+        "b": 12067,
+        "decision": "no_support",
+        "support": [],
+        "name": "",
+        "co_upload": 0,
+        "same_before": false,
+        "n_mirror": 4,
+        "n_same_photo": 3,
+        "n_stock_known": 4,
+        "n_stock_equal": 3,
+        "n_stock_twin": 0,
+        "n_common": 0,
+        "catalog_a": 13,
+        "catalog_b": 11,
+        "frac": 0.3636
+      },
+      {
+        "a": 10349,
+        "b": 250072,
+        "decision": "no_support",
+        "support": [],
+        "name": "",
+        "co_upload": 0,
+        "same_before": false,
+        "n_mirror": 24,
+        "n_same_photo": 2,
+        "n_stock_known": 0,
+        "n_stock_equal": 0,
+        "n_stock_twin": 0,
+        "n_common": 0,
+        "catalog_a": 127,
+        "catalog_b": 71,
+        "frac": 0.338
+      },
+      {
+        "a": 10962,
+        "b": 157343,
+        "decision": "link",
+        "support": [
+          "name"
+        ],
+        "name": "prendascontrol",
+        "co_upload": 0,
+        "same_before": true,
+        "n_mirror": 12,
+        "n_same_photo": 4,
+        "n_stock_known": 0,
+        "n_stock_equal": 0,
+        "n_stock_twin": 0,
+        "n_common": 0,
+        "catalog_a": 41,
+        "catalog_b": 20,
+        "frac": 0.6
+      },
+      {
+        "a": 12108,
+        "b": 44131,
+        "decision": "link",
+        "support": [
+          "co_upload"
+        ],
+        "name": "",
+        "co_upload": 15,
+        "same_before": true,
+        "n_mirror": 141,
+        "n_same_photo": 0,
+        "n_stock_known": 141,
+        "n_stock_equal": 132,
+        "n_stock_twin": 1,
+        "n_common": 0,
+        "catalog_a": 7228,
+        "catalog_b": 176,
+        "frac": 0.8011
+      },
+      {
+        "a": 13790,
+        "b": 31067,
+        "decision": "link",
+        "support": [
+          "co_upload",
+          "name"
+        ],
+        "name": "flex",
+        "co_upload": 2,
+        "same_before": true,
+        "n_mirror": 3,
+        "n_same_photo": 3,
+        "n_stock_known": 2,
+        "n_stock_equal": 1,
+        "n_stock_twin": 0,
+        "n_common": 0,
+        "catalog_a": 7,
+        "catalog_b": 51,
+        "frac": 0.4286
+      },
+      {
+        "a": 14341,
+        "b": 480734,
+        "decision": "link",
+        "support": [
+          "co_upload",
+          "name"
+        ],
+        "name": "modalandazury",
+        "co_upload": 2,
+        "same_before": true,
+        "n_mirror": 4,
+        "n_same_photo": 3,
+        "n_stock_known": 0,
+        "n_stock_equal": 0,
+        "n_stock_twin": 0,
+        "n_common": 0,
+        "catalog_a": 9,
+        "catalog_b": 7,
+        "frac": 0.5714
+      },
+      {
+        "a": 19698,
+        "b": 160694,
+        "decision": "no_support",
+        "support": [],
+        "name": "",
+        "co_upload": 0,
+        "same_before": false,
+        "n_mirror": 17,
+        "n_same_photo": 9,
+        "n_stock_known": 17,
+        "n_stock_equal": 3,
+        "n_stock_twin": 2,
+        "n_common": 0,
+        "catalog_a": 35,
+        "catalog_b": 109,
+        "frac": 0.4857
+      },
+      {
+        "a": 22984,
+        "b": 556521,
+        "decision": "link",
+        "support": [
+          "name"
+        ],
+        "name": "unmerco",
+        "co_upload": 0,
+        "same_before": true,
+        "n_mirror": 26,
+        "n_same_photo": 18,
+        "n_stock_known": 5,
+        "n_stock_equal": 0,
+        "n_stock_twin": 0,
+        "n_common": 0,
+        "catalog_a": 55,
+        "catalog_b": 47,
+        "frac": 0.5532
+      },
+      {
+        "a": 23739,
+        "b": 625816,
+        "decision": "no_support",
+        "support": [],
+        "name": "",
+        "co_upload": 0,
+        "same_before": false,
+        "n_mirror": 9,
+        "n_same_photo": 0,
+        "n_stock_known": 9,
+        "n_stock_equal": 0,
+        "n_stock_twin": 0,
+        "n_common": 0,
+        "catalog_a": 117,
+        "catalog_b": 18,
+        "frac": 0.5
+      },
+      {
+        "a": 23739,
+        "b": 899060,
+        "decision": "no_support",
+        "support": [],
+        "name": "",
+        "co_upload": 0,
+        "same_before": false,
+        "n_mirror": 15,
+        "n_same_photo": 0,
+        "n_stock_known": 15,
+        "n_stock_equal": 0,
+        "n_stock_twin": 0,
+        "n_common": 0,
+        "catalog_a": 117,
+        "catalog_b": 45,
+        "frac": 0.3333
+      },
+      {
+        "a": 29756,
+        "b": 366908,
+        "decision": "link",
+        "support": [
+          "co_upload"
+        ],
+        "name": "",
+        "co_upload": 1,
+        "same_before": false,
+        "n_mirror": 23,
+        "n_same_photo": 10,
+        "n_stock_known": 0,
+        "n_stock_equal": 0,
+        "n_stock_twin": 0,
+        "n_common": 0,
+        "catalog_a": 70,
+        "catalog_b": 49,
+        "frac": 0.4694
+      },
+      {
+        "a": 30427,
+        "b": 742176,
+        "decision": "no_support",
+        "support": [],
+        "name": "",
+        "co_upload": 0,
+        "same_before": false,
+        "n_mirror": 11,
+        "n_same_photo": 6,
+        "n_stock_known": 11,
+        "n_stock_equal": 9,
+        "n_stock_twin": 0,
+        "n_common": 0,
+        "catalog_a": 106,
+        "catalog_b": 33,
+        "frac": 0.3333
+      },
+      {
+        "a": 31067,
+        "b": 62106,
+        "decision": "no_support",
+        "support": [],
+        "name": "",
+        "co_upload": 0,
+        "same_before": false,
+        "n_mirror": 14,
+        "n_same_photo": 9,
+        "n_stock_known": 14,
+        "n_stock_equal": 2,
+        "n_stock_twin": 0,
+        "n_common": 0,
+        "catalog_a": 51,
+        "catalog_b": 20,
+        "frac": 0.7
+      },
+      {
+        "a": 33580,
+        "b": 112177,
+        "decision": "link",
+        "support": [
+          "co_upload"
+        ],
+        "name": "",
+        "co_upload": 21,
+        "same_before": true,
+        "n_mirror": 36,
+        "n_same_photo": 18,
+        "n_stock_known": 35,
+        "n_stock_equal": 12,
+        "n_stock_twin": 1,
+        "n_common": 1,
+        "catalog_a": 240,
+        "catalog_b": 118,
+        "frac": 0.3051
+      },
+      {
+        "a": 34338,
+        "b": 74094,
+        "decision": "link",
+        "support": [
+          "co_upload"
+        ],
+        "name": "",
+        "co_upload": 8,
+        "same_before": true,
+        "n_mirror": 10,
+        "n_same_photo": 7,
+        "n_stock_known": 9,
+        "n_stock_equal": 2,
+        "n_stock_twin": 0,
+        "n_common": 0,
+        "catalog_a": 28,
+        "catalog_b": 196,
+        "frac": 0.3571
+      },
+      {
+        "a": 35040,
+        "b": 298547,
+        "decision": "link",
+        "support": [
+          "co_upload",
+          "name"
+        ],
+        "name": "dtsimportadores",
+        "co_upload": 113,
+        "same_before": true,
+        "n_mirror": 103,
+        "n_same_photo": 77,
+        "n_stock_known": 103,
+        "n_stock_equal": 24,
+        "n_stock_twin": 1,
+        "n_common": 0,
+        "catalog_a": 1859,
+        "catalog_b": 271,
+        "frac": 0.3801
+      },
+      {
+        "a": 35271,
+        "b": 271783,
+        "decision": "link",
+        "support": [
+          "co_upload"
+        ],
+        "name": "",
+        "co_upload": 2,
+        "same_before": false,
+        "n_mirror": 9,
+        "n_same_photo": 1,
+        "n_stock_known": 6,
+        "n_stock_equal": 1,
+        "n_stock_twin": 1,
+        "n_common": 0,
+        "catalog_a": 74,
+        "catalog_b": 29,
+        "frac": 0.3103
+      },
+      {
+        "a": 37945,
+        "b": 796149,
+        "decision": "link",
+        "support": [
+          "stock",
+          "co_upload",
+          "person"
+        ],
+        "name": "luis",
+        "co_upload": 374,
+        "same_before": true,
+        "n_mirror": 383,
+        "n_same_photo": 312,
+        "n_stock_known": 383,
+        "n_stock_equal": 355,
+        "n_stock_twin": 265,
+        "n_common": 0,
+        "catalog_a": 424,
+        "catalog_b": 429,
+        "frac": 0.9033
+      },
+      {
+        "a": 38193,
+        "b": 46410,
+        "decision": "link",
+        "support": [
+          "co_upload"
+        ],
+        "name": "",
+        "co_upload": 2,
+        "same_before": false,
+        "n_mirror": 3,
+        "n_same_photo": 1,
+        "n_stock_known": 0,
+        "n_stock_equal": 0,
+        "n_stock_twin": 0,
+        "n_common": 0,
+        "catalog_a": 7,
+        "catalog_b": 10,
+        "frac": 0.4286
+      },
+      {
+        "a": 38537,
+        "b": 177132,
+        "decision": "link",
+        "support": [
+          "stock",
+          "co_upload",
+          "name"
+        ],
+        "name": "bogoclock",
+        "co_upload": 88,
+        "same_before": true,
+        "n_mirror": 144,
+        "n_same_photo": 92,
+        "n_stock_known": 138,
+        "n_stock_equal": 48,
+        "n_stock_twin": 9,
+        "n_common": 0,
+        "catalog_a": 496,
+        "catalog_b": 272,
+        "frac": 0.5294
+      },
+      {
+        "a": 39425,
+        "b": 157185,
+        "decision": "link",
+        "support": [
+          "co_upload",
+          "name"
+        ],
+        "name": "cosmeticosskincare",
+        "co_upload": 2,
+        "same_before": true,
+        "n_mirror": 17,
+        "n_same_photo": 6,
+        "n_stock_known": 16,
+        "n_stock_equal": 2,
+        "n_stock_twin": 0,
+        "n_common": 0,
+        "catalog_a": 112,
+        "catalog_b": 39,
+        "frac": 0.4359
+      },
+      {
+        "a": 39510,
+        "b": 97015,
+        "decision": "link",
+        "support": [
+          "name"
+        ],
+        "name": "dtechtecnologia",
+        "co_upload": 0,
+        "same_before": true,
+        "n_mirror": 5,
+        "n_same_photo": 2,
+        "n_stock_known": 0,
+        "n_stock_equal": 0,
+        "n_stock_twin": 0,
+        "n_common": 0,
+        "catalog_a": 138,
+        "catalog_b": 22,
+        "frac": 0.2273
+      },
+      {
+        "a": 39512,
+        "b": 78620,
+        "decision": "link",
+        "support": [
+          "stock",
+          "co_upload"
+        ],
+        "name": "",
+        "co_upload": 218,
+        "same_before": true,
+        "n_mirror": 331,
+        "n_same_photo": 245,
+        "n_stock_known": 289,
+        "n_stock_equal": 82,
+        "n_stock_twin": 21,
+        "n_common": 3,
+        "catalog_a": 467,
+        "catalog_b": 409,
+        "frac": 0.8093
+      },
+      {
+        "a": 39512,
+        "b": 125258,
+        "decision": "link",
+        "support": [
+          "stock",
+          "co_upload"
+        ],
+        "name": "",
+        "co_upload": 154,
+        "same_before": true,
+        "n_mirror": 300,
+        "n_same_photo": 211,
+        "n_stock_known": 256,
+        "n_stock_equal": 48,
+        "n_stock_twin": 5,
+        "n_common": 3,
+        "catalog_a": 467,
+        "catalog_b": 371,
+        "frac": 0.8086
+      },
+      {
+        "a": 43033,
+        "b": 88669,
+        "decision": "link",
+        "support": [
+          "name"
+        ],
+        "name": "traigo",
+        "co_upload": 0,
+        "same_before": false,
+        "n_mirror": 6,
+        "n_same_photo": 3,
+        "n_stock_known": 0,
+        "n_stock_equal": 0,
+        "n_stock_twin": 0,
+        "n_common": 0,
+        "catalog_a": 15,
+        "catalog_b": 14,
+        "frac": 0.4286
+      },
+      {
+        "a": 43728,
+        "b": 144205,
+        "decision": "link",
+        "support": [
+          "stock",
+          "co_upload"
+        ],
+        "name": "",
+        "co_upload": 564,
+        "same_before": true,
+        "n_mirror": 1014,
+        "n_same_photo": 584,
+        "n_stock_known": 925,
+        "n_stock_equal": 175,
+        "n_stock_twin": 36,
+        "n_common": 3,
+        "catalog_a": 1520,
+        "catalog_b": 1499,
+        "frac": 0.6765
+      },
+      {
+        "a": 48587,
+        "b": 88099,
+        "decision": "link",
+        "support": [
+          "co_upload"
+        ],
+        "name": "",
+        "co_upload": 23,
+        "same_before": true,
+        "n_mirror": 122,
+        "n_same_photo": 15,
+        "n_stock_known": 103,
+        "n_stock_equal": 48,
+        "n_stock_twin": 0,
+        "n_common": 0,
+        "catalog_a": 350,
+        "catalog_b": 337,
+        "frac": 0.362
+      },
+      {
+        "a": 49589,
+        "b": 418089,
+        "decision": "link",
+        "support": [
+          "co_upload",
+          "name"
+        ],
+        "name": "creacionesjq",
+        "co_upload": 3,
+        "same_before": true,
+        "n_mirror": 36,
+        "n_same_photo": 15,
+        "n_stock_known": 0,
+        "n_stock_equal": 0,
+        "n_stock_twin": 0,
+        "n_common": 0,
+        "catalog_a": 114,
+        "catalog_b": 60,
+        "frac": 0.6
+      },
+      {
+        "a": 65024,
+        "b": 65102,
+        "decision": "no_support",
+        "support": [],
+        "name": "",
+        "co_upload": 0,
+        "same_before": false,
+        "n_mirror": 9,
+        "n_same_photo": 6,
+        "n_stock_known": 9,
+        "n_stock_equal": 0,
+        "n_stock_twin": 0,
+        "n_common": 0,
+        "catalog_a": 109,
+        "catalog_b": 27,
+        "frac": 0.3333
+      },
+      {
+        "a": 65292,
+        "b": 65298,
+        "decision": "no_support",
+        "support": [],
+        "name": "",
+        "co_upload": 0,
+        "same_before": true,
+        "n_mirror": 4,
+        "n_same_photo": 0,
+        "n_stock_known": 3,
+        "n_stock_equal": 0,
+        "n_stock_twin": 0,
+        "n_common": 0,
+        "catalog_a": 7,
+        "catalog_b": 13,
+        "frac": 0.5714
+      },
+      {
+        "a": 65831,
+        "b": 85659,
+        "decision": "link",
+        "support": [
+          "person"
+        ],
+        "name": "hector",
+        "co_upload": 0,
+        "same_before": false,
+        "n_mirror": 4,
+        "n_same_photo": 3,
+        "n_stock_known": 4,
+        "n_stock_equal": 0,
+        "n_stock_twin": 0,
+        "n_common": 0,
+        "catalog_a": 14,
+        "catalog_b": 9,
+        "frac": 0.4444
+      },
+      {
+        "a": 66141,
+        "b": 285431,
+        "decision": "link",
+        "support": [
+          "co_upload"
+        ],
+        "name": "",
+        "co_upload": 1,
+        "same_before": false,
+        "n_mirror": 28,
+        "n_same_photo": 7,
+        "n_stock_known": 1,
+        "n_stock_equal": 0,
+        "n_stock_twin": 0,
+        "n_common": 0,
+        "catalog_a": 186,
+        "catalog_b": 78,
+        "frac": 0.359
+      },
+      {
+        "a": 68963,
+        "b": 235134,
+        "decision": "no_support",
+        "support": [],
+        "name": "",
+        "co_upload": 0,
+        "same_before": false,
+        "n_mirror": 4,
+        "n_same_photo": 3,
+        "n_stock_known": 4,
+        "n_stock_equal": 3,
+        "n_stock_twin": 1,
+        "n_common": 0,
+        "catalog_a": 4,
+        "catalog_b": 7,
+        "frac": 1.0
+      },
+      {
+        "a": 72892,
+        "b": 642613,
+        "decision": "no_support",
+        "support": [],
+        "name": "",
+        "co_upload": 0,
+        "same_before": false,
+        "n_mirror": 3,
+        "n_same_photo": 0,
+        "n_stock_known": 1,
+        "n_stock_equal": 0,
+        "n_stock_twin": 0,
+        "n_common": 0,
+        "catalog_a": 11,
+        "catalog_b": 7,
+        "frac": 0.4286
+      },
+      {
+        "a": 73779,
+        "b": 215864,
+        "decision": "link",
+        "support": [
+          "stock",
+          "co_upload"
+        ],
+        "name": "",
+        "co_upload": 430,
+        "same_before": true,
+        "n_mirror": 903,
+        "n_same_photo": 639,
+        "n_stock_known": 899,
+        "n_stock_equal": 609,
+        "n_stock_twin": 12,
+        "n_common": 1,
+        "catalog_a": 1167,
+        "catalog_b": 1121,
+        "frac": 0.8055
+      },
+      {
+        "a": 73965,
+        "b": 106766,
+        "decision": "link",
+        "support": [
+          "co_upload",
+          "name"
+        ],
+        "name": "auge",
+        "co_upload": 1,
+        "same_before": true,
+        "n_mirror": 13,
+        "n_same_photo": 4,
+        "n_stock_known": 3,
+        "n_stock_equal": 1,
+        "n_stock_twin": 0,
+        "n_common": 0,
+        "catalog_a": 74,
+        "catalog_b": 41,
+        "frac": 0.3171
+      },
+      {
+        "a": 73965,
+        "b": 496158,
+        "decision": "link",
+        "support": [
+          "person"
+        ],
+        "name": "julio",
+        "co_upload": 0,
+        "same_before": true,
+        "n_mirror": 22,
+        "n_same_photo": 9,
+        "n_stock_known": 0,
+        "n_stock_equal": 0,
+        "n_stock_twin": 0,
+        "n_common": 0,
+        "catalog_a": 74,
+        "catalog_b": 36,
+        "frac": 0.6111
+      },
+      {
+        "a": 74030,
+        "b": 74094,
+        "decision": "link",
+        "support": [
+          "co_upload"
+        ],
+        "name": "",
+        "co_upload": 10,
+        "same_before": true,
+        "n_mirror": 15,
+        "n_same_photo": 11,
+        "n_stock_known": 10,
+        "n_stock_equal": 2,
+        "n_stock_twin": 0,
+        "n_common": 0,
+        "catalog_a": 26,
+        "catalog_b": 196,
+        "frac": 0.5769
+      },
+      {
+        "a": 75139,
+        "b": 162214,
+        "decision": "no_support",
+        "support": [],
+        "name": "",
+        "co_upload": 0,
+        "same_before": false,
+        "n_mirror": 3,
+        "n_same_photo": 0,
+        "n_stock_known": 3,
+        "n_stock_equal": 1,
+        "n_stock_twin": 0,
+        "n_common": 0,
+        "catalog_a": 9,
+        "catalog_b": 61,
+        "frac": 0.3333
+      },
+      {
+        "a": 75361,
+        "b": 923772,
+        "decision": "no_support",
+        "support": [],
+        "name": "",
+        "co_upload": 0,
+        "same_before": false,
+        "n_mirror": 22,
+        "n_same_photo": 13,
+        "n_stock_known": 22,
+        "n_stock_equal": 15,
+        "n_stock_twin": 1,
+        "n_common": 2,
+        "catalog_a": 45,
+        "catalog_b": 36,
+        "frac": 0.6111
+      },
+      {
+        "a": 78620,
+        "b": 125258,
+        "decision": "link",
+        "support": [
+          "stock",
+          "co_upload"
+        ],
+        "name": "",
+        "co_upload": 167,
+        "same_before": true,
+        "n_mirror": 304,
+        "n_same_photo": 218,
+        "n_stock_known": 265,
+        "n_stock_equal": 47,
+        "n_stock_twin": 5,
+        "n_common": 4,
+        "catalog_a": 409,
+        "catalog_b": 371,
+        "frac": 0.8194
+      },
+      {
+        "a": 83054,
+        "b": 92196,
+        "decision": "no_support",
+        "support": [],
+        "name": "",
+        "co_upload": 0,
+        "same_before": false,
+        "n_mirror": 10,
+        "n_same_photo": 4,
+        "n_stock_known": 7,
+        "n_stock_equal": 5,
+        "n_stock_twin": 0,
+        "n_common": 0,
+        "catalog_a": 80,
+        "catalog_b": 33,
+        "frac": 0.303
+      },
+      {
+        "a": 85343,
+        "b": 216010,
+        "decision": "link",
+        "support": [
+          "stock",
+          "co_upload"
+        ],
+        "name": "",
+        "co_upload": 49,
+        "same_before": true,
+        "n_mirror": 247,
+        "n_same_photo": 166,
+        "n_stock_known": 240,
+        "n_stock_equal": 140,
+        "n_stock_twin": 4,
+        "n_common": 3,
+        "catalog_a": 415,
+        "catalog_b": 299,
+        "frac": 0.8261
+      },
+      {
+        "a": 85343,
+        "b": 537179,
+        "decision": "link",
+        "support": [
+          "stock",
+          "co_upload"
+        ],
+        "name": "",
+        "co_upload": 117,
+        "same_before": true,
+        "n_mirror": 332,
+        "n_same_photo": 236,
+        "n_stock_known": 324,
+        "n_stock_equal": 197,
+        "n_stock_twin": 3,
+        "n_common": 3,
+        "catalog_a": 415,
+        "catalog_b": 389,
+        "frac": 0.8535
+      },
+      {
+        "a": 85343,
+        "b": 553114,
+        "decision": "link",
+        "support": [
+          "co_upload"
+        ],
+        "name": "",
+        "co_upload": 46,
+        "same_before": true,
+        "n_mirror": 251,
+        "n_same_photo": 156,
+        "n_stock_known": 244,
+        "n_stock_equal": 145,
+        "n_stock_twin": 2,
+        "n_common": 3,
+        "catalog_a": 415,
+        "catalog_b": 463,
+        "frac": 0.6048
+      },
+      {
+        "a": 85702,
+        "b": 86117,
+        "decision": "link",
+        "support": [
+          "name"
+        ],
+        "name": "dayron",
+        "co_upload": 0,
+        "same_before": true,
+        "n_mirror": 6,
+        "n_same_photo": 1,
+        "n_stock_known": 0,
+        "n_stock_equal": 0,
+        "n_stock_twin": 0,
+        "n_common": 0,
+        "catalog_a": 9,
+        "catalog_b": 7,
+        "frac": 0.8571
+      },
+      {
+        "a": 87251,
+        "b": 237006,
+        "decision": "link",
+        "support": [
+          "name"
+        ],
+        "name": "xapitec",
+        "co_upload": 0,
+        "same_before": false,
+        "n_mirror": 9,
+        "n_same_photo": 2,
+        "n_stock_known": 0,
+        "n_stock_equal": 0,
+        "n_stock_twin": 0,
+        "n_common": 0,
+        "catalog_a": 53,
+        "catalog_b": 11,
+        "frac": 0.8182
+      },
+      {
+        "a": 92193,
+        "b": 231393,
+        "decision": "link",
+        "support": [
+          "name"
+        ],
+        "name": "orux",
+        "co_upload": 0,
+        "same_before": true,
+        "n_mirror": 46,
+        "n_same_photo": 7,
+        "n_stock_known": 37,
+        "n_stock_equal": 0,
+        "n_stock_twin": 0,
+        "n_common": 0,
+        "catalog_a": 104,
+        "catalog_b": 92,
+        "frac": 0.5
+      },
+      {
+        "a": 95718,
+        "b": 178340,
+        "decision": "link",
+        "support": [
+          "stock",
+          "co_upload",
+          "name"
+        ],
+        "name": "roman",
+        "co_upload": 50,
+        "same_before": true,
+        "n_mirror": 79,
+        "n_same_photo": 39,
+        "n_stock_known": 61,
+        "n_stock_equal": 24,
+        "n_stock_twin": 5,
+        "n_common": 0,
+        "catalog_a": 200,
+        "catalog_b": 185,
+        "frac": 0.427
+      },
+      {
+        "a": 96165,
+        "b": 100837,
+        "decision": "link",
+        "support": [
+          "stock",
+          "co_upload"
+        ],
+        "name": "",
+        "co_upload": 6,
+        "same_before": true,
+        "n_mirror": 68,
+        "n_same_photo": 32,
+        "n_stock_known": 68,
+        "n_stock_equal": 16,
+        "n_stock_twin": 8,
+        "n_common": 0,
+        "catalog_a": 388,
+        "catalog_b": 148,
+        "frac": 0.4595
+      },
+      {
+        "a": 100837,
+        "b": 520562,
+        "decision": "link",
+        "support": [
+          "stock",
+          "co_upload"
+        ],
+        "name": "",
+        "co_upload": 2,
+        "same_before": true,
+        "n_mirror": 84,
+        "n_same_photo": 35,
+        "n_stock_known": 84,
+        "n_stock_equal": 10,
+        "n_stock_twin": 7,
+        "n_common": 0,
+        "catalog_a": 148,
+        "catalog_b": 482,
+        "frac": 0.5676
+      },
+      {
+        "a": 106656,
+        "b": 279610,
+        "decision": "link",
+        "support": [
+          "co_upload"
+        ],
+        "name": "",
+        "co_upload": 2,
+        "same_before": false,
+        "n_mirror": 9,
+        "n_same_photo": 7,
+        "n_stock_known": 8,
+        "n_stock_equal": 0,
+        "n_stock_twin": 0,
+        "n_common": 0,
+        "catalog_a": 1223,
+        "catalog_b": 18,
+        "frac": 0.5
+      },
+      {
+        "a": 107843,
+        "b": 611336,
+        "decision": "no_support",
+        "support": [],
+        "name": "",
+        "co_upload": 0,
+        "same_before": false,
+        "n_mirror": 25,
+        "n_same_photo": 0,
+        "n_stock_known": 25,
+        "n_stock_equal": 1,
+        "n_stock_twin": 0,
+        "n_common": 0,
+        "catalog_a": 89,
+        "catalog_b": 74,
+        "frac": 0.3378
+      },
+      {
+        "a": 109032,
+        "b": 333643,
+        "decision": "link",
+        "support": [
+          "stock",
+          "co_upload"
+        ],
+        "name": "",
+        "co_upload": 38,
+        "same_before": true,
+        "n_mirror": 224,
+        "n_same_photo": 103,
+        "n_stock_known": 215,
+        "n_stock_equal": 149,
+        "n_stock_twin": 5,
+        "n_common": 0,
+        "catalog_a": 326,
+        "catalog_b": 509,
+        "frac": 0.6871
+      },
+      {
+        "a": 114790,
+        "b": 268744,
+        "decision": "link",
+        "support": [
+          "co_upload",
+          "name"
+        ],
+        "name": "king jackets",
+        "co_upload": 1,
+        "same_before": true,
+        "n_mirror": 3,
+        "n_same_photo": 1,
+        "n_stock_known": 0,
+        "n_stock_equal": 0,
+        "n_stock_twin": 0,
+        "n_common": 0,
+        "catalog_a": 44,
+        "catalog_b": 16,
+        "frac": 0.1875
+      },
+      {
+        "a": 121731,
+        "b": 166172,
+        "decision": "link",
+        "support": [
+          "stock",
+          "co_upload",
+          "name"
+        ],
+        "name": "tecnogar",
+        "co_upload": 45,
+        "same_before": true,
+        "n_mirror": 60,
+        "n_same_photo": 33,
+        "n_stock_known": 56,
+        "n_stock_equal": 7,
+        "n_stock_twin": 3,
+        "n_common": 0,
+        "catalog_a": 204,
+        "catalog_b": 195,
+        "frac": 0.3077
+      },
+      {
+        "a": 147804,
+        "b": 229638,
+        "decision": "link",
+        "support": [
+          "name"
+        ],
+        "name": "yuly",
+        "co_upload": 0,
+        "same_before": false,
+        "n_mirror": 6,
+        "n_same_photo": 0,
+        "n_stock_known": 1,
+        "n_stock_equal": 0,
+        "n_stock_twin": 0,
+        "n_common": 0,
+        "catalog_a": 68,
+        "catalog_b": 18,
+        "frac": 0.3333
+      },
+      {
+        "a": 157733,
+        "b": 269883,
+        "decision": "link",
+        "support": [
+          "co_upload"
+        ],
+        "name": "",
+        "co_upload": 12,
+        "same_before": true,
+        "n_mirror": 83,
+        "n_same_photo": 30,
+        "n_stock_known": 76,
+        "n_stock_equal": 35,
+        "n_stock_twin": 2,
+        "n_common": 0,
+        "catalog_a": 307,
+        "catalog_b": 223,
+        "frac": 0.3722
+      },
+      {
+        "a": 166172,
+        "b": 449814,
+        "decision": "link",
+        "support": [
+          "co_upload"
+        ],
+        "name": "",
+        "co_upload": 60,
+        "same_before": true,
+        "n_mirror": 94,
+        "n_same_photo": 57,
+        "n_stock_known": 91,
+        "n_stock_equal": 35,
+        "n_stock_twin": 0,
+        "n_common": 1,
+        "catalog_a": 195,
+        "catalog_b": 207,
+        "frac": 0.4821
+      },
+      {
+        "a": 174332,
+        "b": 269883,
+        "decision": "link",
+        "support": [
+          "stock",
+          "co_upload"
+        ],
+        "name": "",
+        "co_upload": 15,
+        "same_before": true,
+        "n_mirror": 82,
+        "n_same_photo": 28,
+        "n_stock_known": 75,
+        "n_stock_equal": 39,
+        "n_stock_twin": 3,
+        "n_common": 0,
+        "catalog_a": 329,
+        "catalog_b": 223,
+        "frac": 0.3677
+      },
+      {
+        "a": 179249,
+        "b": 308761,
+        "decision": "link",
+        "support": [
+          "stock",
+          "co_upload"
+        ],
+        "name": "",
+        "co_upload": 127,
+        "same_before": true,
+        "n_mirror": 808,
+        "n_same_photo": 638,
+        "n_stock_known": 806,
+        "n_stock_equal": 697,
+        "n_stock_twin": 7,
+        "n_common": 7,
+        "catalog_a": 1094,
+        "catalog_b": 1025,
+        "frac": 0.7883
+      },
+      {
+        "a": 184231,
+        "b": 220482,
+        "decision": "link",
+        "support": [
+          "stock",
+          "co_upload",
+          "name"
+        ],
+        "name": "alucasa",
+        "co_upload": 55,
+        "same_before": true,
+        "n_mirror": 60,
+        "n_same_photo": 36,
+        "n_stock_known": 60,
+        "n_stock_equal": 16,
+        "n_stock_twin": 4,
+        "n_common": 0,
+        "catalog_a": 158,
+        "catalog_b": 188,
+        "frac": 0.3797
+      },
+      {
+        "a": 187562,
+        "b": 857830,
+        "decision": "no_support",
+        "support": [],
+        "name": "",
+        "co_upload": 0,
+        "same_before": false,
+        "n_mirror": 5,
+        "n_same_photo": 0,
+        "n_stock_known": 5,
+        "n_stock_equal": 0,
+        "n_stock_twin": 0,
+        "n_common": 0,
+        "catalog_a": 49,
+        "catalog_b": 8,
+        "frac": 0.625
+      },
+      {
+        "a": 195754,
+        "b": 263354,
+        "decision": "link",
+        "support": [
+          "name"
+        ],
+        "name": "niix",
+        "co_upload": 0,
+        "same_before": true,
+        "n_mirror": 34,
+        "n_same_photo": 27,
+        "n_stock_known": 25,
+        "n_stock_equal": 0,
+        "n_stock_twin": 0,
+        "n_common": 0,
+        "catalog_a": 60,
+        "catalog_b": 218,
+        "frac": 0.5667
+      },
+      {
+        "a": 197931,
+        "b": 250051,
+        "decision": "link",
+        "support": [
+          "name"
+        ],
+        "name": "todonovedad",
+        "co_upload": 0,
+        "same_before": false,
+        "n_mirror": 48,
+        "n_same_photo": 6,
+        "n_stock_known": 45,
+        "n_stock_equal": 22,
+        "n_stock_twin": 1,
+        "n_common": 0,
+        "catalog_a": 508,
+        "catalog_b": 368,
+        "frac": 0.1304
+      },
+      {
+        "a": 205052,
+        "b": 281694,
+        "decision": "link",
+        "support": [
+          "co_upload",
+          "name"
+        ],
+        "name": "lifenatura",
+        "co_upload": 71,
+        "same_before": true,
+        "n_mirror": 67,
+        "n_same_photo": 50,
+        "n_stock_known": 67,
+        "n_stock_equal": 5,
+        "n_stock_twin": 1,
+        "n_common": 5,
+        "catalog_a": 467,
+        "catalog_b": 211,
+        "frac": 0.3175
+      },
+      {
+        "a": 205052,
+        "b": 346800,
+        "decision": "no_support",
+        "support": [],
+        "name": "",
+        "co_upload": 0,
+        "same_before": true,
+        "n_mirror": 31,
+        "n_same_photo": 0,
+        "n_stock_known": 31,
+        "n_stock_equal": 8,
+        "n_stock_twin": 0,
+        "n_common": 4,
+        "catalog_a": 467,
+        "catalog_b": 93,
+        "frac": 0.3333
+      },
+      {
+        "a": 205895,
+        "b": 332703,
+        "decision": "no_support",
+        "support": [],
+        "name": "",
+        "co_upload": 0,
+        "same_before": false,
+        "n_mirror": 4,
+        "n_same_photo": 0,
+        "n_stock_known": 4,
+        "n_stock_equal": 0,
+        "n_stock_twin": 0,
+        "n_common": 0,
+        "catalog_a": 231,
+        "catalog_b": 10,
+        "frac": 0.4
+      },
+      {
+        "a": 213548,
+        "b": 451796,
+        "decision": "no_support",
+        "support": [],
+        "name": "",
+        "co_upload": 0,
+        "same_before": false,
+        "n_mirror": 3,
+        "n_same_photo": 0,
+        "n_stock_known": 0,
+        "n_stock_equal": 0,
+        "n_stock_twin": 0,
+        "n_common": 0,
+        "catalog_a": 33,
+        "catalog_b": 7,
+        "frac": 0.4286
+      },
+      {
+        "a": 216010,
+        "b": 537179,
+        "decision": "link",
+        "support": [
+          "co_upload"
+        ],
+        "name": "",
+        "co_upload": 12,
+        "same_before": true,
+        "n_mirror": 243,
+        "n_same_photo": 156,
+        "n_stock_known": 238,
+        "n_stock_equal": 195,
+        "n_stock_twin": 1,
+        "n_common": 3,
+        "catalog_a": 299,
+        "catalog_b": 389,
+        "frac": 0.8127
+      },
+      {
+        "a": 216010,
+        "b": 553114,
+        "decision": "link",
+        "support": [
+          "co_upload"
+        ],
+        "name": "",
+        "co_upload": 129,
+        "same_before": true,
+        "n_mirror": 238,
+        "n_same_photo": 174,
+        "n_stock_known": 238,
+        "n_stock_equal": 199,
+        "n_stock_twin": 0,
+        "n_common": 3,
+        "catalog_a": 299,
+        "catalog_b": 463,
+        "frac": 0.796
+      },
+      {
+        "a": 216262,
+        "b": 288741,
+        "decision": "link",
+        "support": [
+          "name"
+        ],
+        "name": "fitovit",
+        "co_upload": 0,
+        "same_before": true,
+        "n_mirror": 8,
+        "n_same_photo": 1,
+        "n_stock_known": 8,
+        "n_stock_equal": 1,
+        "n_stock_twin": 0,
+        "n_common": 0,
+        "catalog_a": 125,
+        "catalog_b": 50,
+        "frac": 0.16
+      },
+      {
+        "a": 216262,
+        "b": 639381,
+        "decision": "link",
+        "support": [
+          "name"
+        ],
+        "name": "seencom",
+        "co_upload": 0,
+        "same_before": true,
+        "n_mirror": 13,
+        "n_same_photo": 1,
+        "n_stock_known": 13,
+        "n_stock_equal": 0,
+        "n_stock_twin": 0,
+        "n_common": 0,
+        "catalog_a": 125,
+        "catalog_b": 53,
+        "frac": 0.2453
+      },
+      {
+        "a": 229367,
+        "b": 522561,
+        "decision": "no_support",
+        "support": [],
+        "name": "",
+        "co_upload": 0,
+        "same_before": true,
+        "n_mirror": 11,
+        "n_same_photo": 6,
+        "n_stock_known": 4,
+        "n_stock_equal": 2,
+        "n_stock_twin": 2,
+        "n_common": 0,
+        "catalog_a": 46,
+        "catalog_b": 34,
+        "frac": 0.3235
+      },
+      {
+        "a": 245830,
+        "b": 245925,
+        "decision": "link",
+        "support": [
+          "stock",
+          "co_upload",
+          "name"
+        ],
+        "name": "ipbkmotors",
+        "co_upload": 154,
+        "same_before": true,
+        "n_mirror": 242,
+        "n_same_photo": 136,
+        "n_stock_known": 190,
+        "n_stock_equal": 91,
+        "n_stock_twin": 30,
+        "n_common": 0,
+        "catalog_a": 317,
+        "catalog_b": 284,
+        "frac": 0.8521
+      },
+      {
+        "a": 271415,
+        "b": 308968,
+        "decision": "no_support",
+        "support": [],
+        "name": "",
+        "co_upload": 0,
+        "same_before": false,
+        "n_mirror": 26,
+        "n_same_photo": 15,
+        "n_stock_known": 26,
+        "n_stock_equal": 21,
+        "n_stock_twin": 0,
+        "n_common": 0,
+        "catalog_a": 51,
+        "catalog_b": 33,
+        "frac": 0.7879
+      },
+      {
+        "a": 274752,
+        "b": 277521,
+        "decision": "link",
+        "support": [
+          "name"
+        ],
+        "name": "mubarak",
+        "co_upload": 0,
+        "same_before": false,
+        "n_mirror": 17,
+        "n_same_photo": 8,
+        "n_stock_known": 17,
+        "n_stock_equal": 12,
+        "n_stock_twin": 0,
+        "n_common": 0,
+        "catalog_a": 18,
+        "catalog_b": 18,
+        "frac": 0.9444
+      },
+      {
+        "a": 281694,
+        "b": 281764,
+        "decision": "link",
+        "support": [
+          "co_upload",
+          "name"
+        ],
+        "name": "helmunt",
+        "co_upload": 86,
+        "same_before": true,
+        "n_mirror": 61,
+        "n_same_photo": 45,
+        "n_stock_known": 61,
+        "n_stock_equal": 17,
+        "n_stock_twin": 1,
+        "n_common": 4,
+        "catalog_a": 211,
+        "catalog_b": 232,
+        "frac": 0.2891
+      },
+      {
+        "a": 287377,
+        "b": 565107,
+        "decision": "no_support",
+        "support": [],
+        "name": "",
+        "co_upload": 0,
+        "same_before": false,
+        "n_mirror": 8,
+        "n_same_photo": 5,
+        "n_stock_known": 3,
+        "n_stock_equal": 0,
+        "n_stock_twin": 0,
+        "n_common": 0,
+        "catalog_a": 17,
+        "catalog_b": 20,
+        "frac": 0.4706
+      },
+      {
+        "a": 288741,
+        "b": 639381,
+        "decision": "link",
+        "support": [
+          "co_upload",
+          "name"
+        ],
+        "name": "fitovit",
+        "co_upload": 19,
+        "same_before": true,
+        "n_mirror": 31,
+        "n_same_photo": 22,
+        "n_stock_known": 31,
+        "n_stock_equal": 15,
+        "n_stock_twin": 2,
+        "n_common": 0,
+        "catalog_a": 50,
+        "catalog_b": 53,
+        "frac": 0.62
+      },
+      {
+        "a": 289273,
+        "b": 350805,
+        "decision": "link",
+        "support": [
+          "co_upload"
+        ],
+        "name": "",
+        "co_upload": 33,
+        "same_before": true,
+        "n_mirror": 115,
+        "n_same_photo": 54,
+        "n_stock_known": 115,
+        "n_stock_equal": 1,
+        "n_stock_twin": 0,
+        "n_common": 2,
+        "catalog_a": 248,
+        "catalog_b": 400,
+        "frac": 0.4637
+      },
+      {
+        "a": 290771,
+        "b": 859966,
+        "decision": "link",
+        "support": [
+          "stock",
+          "co_upload",
+          "person"
+        ],
+        "name": "santiago",
+        "co_upload": 15,
+        "same_before": true,
+        "n_mirror": 204,
+        "n_same_photo": 129,
+        "n_stock_known": 204,
+        "n_stock_equal": 44,
+        "n_stock_twin": 31,
+        "n_common": 0,
+        "catalog_a": 572,
+        "catalog_b": 531,
+        "frac": 0.3842
+      },
+      {
+        "a": 291496,
+        "b": 447041,
+        "decision": "link",
+        "support": [
+          "name"
+        ],
+        "name": "cycjeans",
+        "co_upload": 0,
+        "same_before": true,
+        "n_mirror": 13,
+        "n_same_photo": 7,
+        "n_stock_known": 0,
+        "n_stock_equal": 0,
+        "n_stock_twin": 0,
+        "n_common": 0,
+        "catalog_a": 37,
+        "catalog_b": 43,
+        "frac": 0.3514
+      },
+      {
+        "a": 300238,
+        "b": 303392,
+        "decision": "no_support",
+        "support": [],
+        "name": "",
+        "co_upload": 0,
+        "same_before": true,
+        "n_mirror": 8,
+        "n_same_photo": 3,
+        "n_stock_known": 8,
+        "n_stock_equal": 5,
+        "n_stock_twin": 1,
+        "n_common": 0,
+        "catalog_a": 18,
+        "catalog_b": 17,
+        "frac": 0.4706
+      },
+      {
+        "a": 300238,
+        "b": 303430,
+        "decision": "link",
+        "support": [
+          "co_upload"
+        ],
+        "name": "",
+        "co_upload": 2,
+        "same_before": false,
+        "n_mirror": 10,
+        "n_same_photo": 4,
+        "n_stock_known": 10,
+        "n_stock_equal": 1,
+        "n_stock_twin": 0,
+        "n_common": 1,
+        "catalog_a": 18,
+        "catalog_b": 17,
+        "frac": 0.5882
+      },
+      {
+        "a": 300238,
+        "b": 303448,
+        "decision": "no_support",
+        "support": [],
+        "name": "",
+        "co_upload": 0,
+        "same_before": false,
+        "n_mirror": 12,
+        "n_same_photo": 8,
+        "n_stock_known": 12,
+        "n_stock_equal": 4,
+        "n_stock_twin": 0,
+        "n_common": 1,
+        "catalog_a": 18,
+        "catalog_b": 19,
+        "frac": 0.6667
+      },
+      {
+        "a": 302330,
+        "b": 303430,
+        "decision": "link",
+        "support": [
+          "co_upload"
+        ],
+        "name": "",
+        "co_upload": 4,
+        "same_before": true,
+        "n_mirror": 7,
+        "n_same_photo": 5,
+        "n_stock_known": 7,
+        "n_stock_equal": 3,
+        "n_stock_twin": 0,
+        "n_common": 0,
+        "catalog_a": 17,
+        "catalog_b": 17,
+        "frac": 0.4118
+      },
+      {
+        "a": 302330,
+        "b": 303448,
+        "decision": "link",
+        "support": [
+          "co_upload"
+        ],
+        "name": "",
+        "co_upload": 1,
+        "same_before": true,
+        "n_mirror": 6,
+        "n_same_photo": 4,
+        "n_stock_known": 6,
+        "n_stock_equal": 1,
+        "n_stock_twin": 0,
+        "n_common": 0,
+        "catalog_a": 17,
+        "catalog_b": 19,
+        "frac": 0.3529
+      },
+      {
+        "a": 302619,
+        "b": 348116,
+        "decision": "link",
+        "support": [
+          "co_upload",
+          "name"
+        ],
+        "name": "helmunt",
+        "co_upload": 9,
+        "same_before": true,
+        "n_mirror": 80,
+        "n_same_photo": 37,
+        "n_stock_known": 80,
+        "n_stock_equal": 43,
+        "n_stock_twin": 0,
+        "n_common": 0,
+        "catalog_a": 144,
+        "catalog_b": 184,
+        "frac": 0.5556
+      },
+      {
+        "a": 302619,
+        "b": 768955,
+        "decision": "link",
+        "support": [
+          "name"
+        ],
+        "name": "naturalhealth",
+        "co_upload": 0,
+        "same_before": false,
+        "n_mirror": 17,
+        "n_same_photo": 0,
+        "n_stock_known": 17,
+        "n_stock_equal": 0,
+        "n_stock_twin": 0,
+        "n_common": 0,
+        "catalog_a": 144,
+        "catalog_b": 160,
+        "frac": 0.1181
+      },
+      {
+        "a": 303392,
+        "b": 303430,
+        "decision": "link",
+        "support": [
+          "co_upload"
+        ],
+        "name": "",
+        "co_upload": 1,
+        "same_before": false,
+        "n_mirror": 10,
+        "n_same_photo": 4,
+        "n_stock_known": 10,
+        "n_stock_equal": 1,
+        "n_stock_twin": 0,
+        "n_common": 0,
+        "catalog_a": 17,
+        "catalog_b": 17,
+        "frac": 0.5882
+      },
+      {
+        "a": 303392,
+        "b": 303448,
+        "decision": "link",
+        "support": [
+          "co_upload"
+        ],
+        "name": "",
+        "co_upload": 1,
+        "same_before": false,
+        "n_mirror": 10,
+        "n_same_photo": 5,
+        "n_stock_known": 10,
+        "n_stock_equal": 3,
+        "n_stock_twin": 0,
+        "n_common": 0,
+        "catalog_a": 17,
+        "catalog_b": 19,
+        "frac": 0.5882
+      },
+      {
+        "a": 303430,
+        "b": 303448,
+        "decision": "link",
+        "support": [
+          "co_upload"
+        ],
+        "name": "",
+        "co_upload": 3,
+        "same_before": true,
+        "n_mirror": 13,
+        "n_same_photo": 8,
+        "n_stock_known": 13,
+        "n_stock_equal": 3,
+        "n_stock_twin": 0,
+        "n_common": 1,
+        "catalog_a": 17,
+        "catalog_b": 19,
+        "frac": 0.7647
+      },
+      {
+        "a": 303527,
+        "b": 303542,
+        "decision": "no_support",
+        "support": [],
+        "name": "",
+        "co_upload": 0,
+        "same_before": true,
+        "n_mirror": 6,
+        "n_same_photo": 1,
+        "n_stock_known": 6,
+        "n_stock_equal": 2,
+        "n_stock_twin": 0,
+        "n_common": 0,
+        "catalog_a": 19,
+        "catalog_b": 21,
+        "frac": 0.3158
+      },
+      {
+        "a": 310270,
+        "b": 517953,
+        "decision": "link",
+        "support": [
+          "name"
+        ],
+        "name": "femaleboutiqueprov",
+        "co_upload": 0,
+        "same_before": false,
+        "n_mirror": 3,
+        "n_same_photo": 1,
+        "n_stock_known": 0,
+        "n_stock_equal": 0,
+        "n_stock_twin": 0,
+        "n_common": 0,
+        "catalog_a": 21,
+        "catalog_b": 13,
+        "frac": 0.2308
+      },
+      {
+        "a": 320651,
+        "b": 322336,
+        "decision": "link",
+        "support": [
+          "co_upload"
+        ],
+        "name": "",
+        "co_upload": 6,
+        "same_before": true,
+        "n_mirror": 77,
+        "n_same_photo": 54,
+        "n_stock_known": 67,
+        "n_stock_equal": 19,
+        "n_stock_twin": 2,
+        "n_common": 0,
+        "catalog_a": 217,
+        "catalog_b": 141,
+        "frac": 0.5461
+      },
+      {
+        "a": 320651,
+        "b": 434757,
+        "decision": "link",
+        "support": [
+          "person"
+        ],
+        "name": "david",
+        "co_upload": 0,
+        "same_before": false,
+        "n_mirror": 11,
+        "n_same_photo": 2,
+        "n_stock_known": 9,
+        "n_stock_equal": 0,
+        "n_stock_twin": 0,
+        "n_common": 0,
+        "catalog_a": 217,
+        "catalog_b": 26,
+        "frac": 0.4231
+      },
+      {
+        "a": 320651,
+        "b": 472000,
+        "decision": "link",
+        "support": [
+          "co_upload",
+          "person"
+        ],
+        "name": "david",
+        "co_upload": 7,
+        "same_before": true,
+        "n_mirror": 82,
+        "n_same_photo": 59,
+        "n_stock_known": 75,
+        "n_stock_equal": 19,
+        "n_stock_twin": 1,
+        "n_common": 0,
+        "catalog_a": 217,
+        "catalog_b": 132,
+        "frac": 0.6212
+      },
+      {
+        "a": 320651,
+        "b": 548225,
+        "decision": "link",
+        "support": [
+          "co_upload"
+        ],
+        "name": "",
+        "co_upload": 1,
+        "same_before": true,
+        "n_mirror": 33,
+        "n_same_photo": 18,
+        "n_stock_known": 22,
+        "n_stock_equal": 1,
+        "n_stock_twin": 0,
+        "n_common": 0,
+        "catalog_a": 217,
+        "catalog_b": 58,
+        "frac": 0.569
+      },
+      {
+        "a": 322336,
+        "b": 434757,
+        "decision": "no_support",
+        "support": [],
+        "name": "",
+        "co_upload": 0,
+        "same_before": false,
+        "n_mirror": 15,
+        "n_same_photo": 5,
+        "n_stock_known": 15,
+        "n_stock_equal": 0,
+        "n_stock_twin": 0,
+        "n_common": 0,
+        "catalog_a": 141,
+        "catalog_b": 26,
+        "frac": 0.5769
+      },
+      {
+        "a": 322336,
+        "b": 472000,
+        "decision": "link",
+        "support": [
+          "co_upload"
+        ],
+        "name": "",
+        "co_upload": 11,
+        "same_before": true,
+        "n_mirror": 91,
+        "n_same_photo": 67,
+        "n_stock_known": 87,
+        "n_stock_equal": 26,
+        "n_stock_twin": 1,
+        "n_common": 0,
+        "catalog_a": 141,
+        "catalog_b": 132,
+        "frac": 0.6894
+      },
+      {
+        "a": 322336,
+        "b": 548225,
+        "decision": "link",
+        "support": [
+          "co_upload"
+        ],
+        "name": "",
+        "co_upload": 5,
+        "same_before": true,
+        "n_mirror": 30,
+        "n_same_photo": 15,
+        "n_stock_known": 21,
+        "n_stock_equal": 6,
+        "n_stock_twin": 1,
+        "n_common": 0,
+        "catalog_a": 141,
+        "catalog_b": 58,
+        "frac": 0.5172
+      },
+      {
+        "a": 348116,
+        "b": 768955,
+        "decision": "link",
+        "support": [
+          "name"
+        ],
+        "name": "naturalhealth",
+        "co_upload": 0,
+        "same_before": false,
+        "n_mirror": 29,
+        "n_same_photo": 0,
+        "n_stock_known": 29,
+        "n_stock_equal": 0,
+        "n_stock_twin": 0,
+        "n_common": 0,
+        "catalog_a": 184,
+        "catalog_b": 160,
+        "frac": 0.1812
+      },
+      {
+        "a": 348182,
+        "b": 358493,
+        "decision": "link",
+        "support": [
+          "co_upload",
+          "name"
+        ],
+        "name": "kamelia",
+        "co_upload": 2,
+        "same_before": false,
+        "n_mirror": 12,
+        "n_same_photo": 6,
+        "n_stock_known": 0,
+        "n_stock_equal": 0,
+        "n_stock_twin": 0,
+        "n_common": 0,
+        "catalog_a": 147,
+        "catalog_b": 30,
+        "frac": 0.4
+      },
+      {
+        "a": 348182,
+        "b": 979968,
+        "decision": "link",
+        "support": [
+          "name"
+        ],
+        "name": "kamelia",
+        "co_upload": 0,
+        "same_before": true,
+        "n_mirror": 25,
+        "n_same_photo": 13,
+        "n_stock_known": 0,
+        "n_stock_equal": 0,
+        "n_stock_twin": 0,
+        "n_common": 0,
+        "catalog_a": 147,
+        "catalog_b": 42,
+        "frac": 0.5952
+      },
+      {
+        "a": 350805,
+        "b": 355798,
+        "decision": "link",
+        "support": [
+          "co_upload",
+          "name"
+        ],
+        "name": "almaverdenaturals",
+        "co_upload": 23,
+        "same_before": true,
+        "n_mirror": 48,
+        "n_same_photo": 32,
+        "n_stock_known": 48,
+        "n_stock_equal": 0,
+        "n_stock_twin": 0,
+        "n_common": 0,
+        "catalog_a": 400,
+        "catalog_b": 202,
+        "frac": 0.2376
+      },
+      {
+        "a": 354615,
+        "b": 464743,
+        "decision": "link",
+        "support": [
+          "co_upload"
+        ],
+        "name": "",
+        "co_upload": 2,
+        "same_before": false,
+        "n_mirror": 44,
+        "n_same_photo": 31,
+        "n_stock_known": 44,
+        "n_stock_equal": 34,
+        "n_stock_twin": 0,
+        "n_common": 0,
+        "catalog_a": 49,
+        "catalog_b": 47,
+        "frac": 0.9362
+      },
+      {
+        "a": 358493,
+        "b": 979968,
+        "decision": "link",
+        "support": [
+          "name"
+        ],
+        "name": "kamelia",
+        "co_upload": 0,
+        "same_before": false,
+        "n_mirror": 6,
+        "n_same_photo": 3,
+        "n_stock_known": 0,
+        "n_stock_equal": 0,
+        "n_stock_twin": 0,
+        "n_common": 0,
+        "catalog_a": 30,
+        "catalog_b": 42,
+        "frac": 0.2
+      },
+      {
+        "a": 367888,
+        "b": 418080,
+        "decision": "link",
+        "support": [
+          "co_upload",
+          "name"
+        ],
+        "name": "rima",
+        "co_upload": 5,
+        "same_before": true,
+        "n_mirror": 28,
+        "n_same_photo": 21,
+        "n_stock_known": 26,
+        "n_stock_equal": 5,
+        "n_stock_twin": 2,
+        "n_common": 0,
+        "catalog_a": 70,
+        "catalog_b": 63,
+        "frac": 0.4444
+      },
+      {
+        "a": 386113,
+        "b": 538860,
+        "decision": "link",
+        "support": [
+          "co_upload"
+        ],
+        "name": "",
+        "co_upload": 5,
+        "same_before": true,
+        "n_mirror": 56,
+        "n_same_photo": 46,
+        "n_stock_known": 43,
+        "n_stock_equal": 0,
+        "n_stock_twin": 0,
+        "n_common": 0,
+        "catalog_a": 226,
+        "catalog_b": 79,
+        "frac": 0.7089
+      },
+      {
+        "a": 431965,
+        "b": 435473,
+        "decision": "link",
+        "support": [
+          "co_upload",
+          "name"
+        ],
+        "name": "puntocalzado",
+        "co_upload": 1,
+        "same_before": true,
+        "n_mirror": 29,
+        "n_same_photo": 7,
+        "n_stock_known": 0,
+        "n_stock_equal": 0,
+        "n_stock_twin": 0,
+        "n_common": 0,
+        "catalog_a": 51,
+        "catalog_b": 48,
+        "frac": 0.6042
+      },
+      {
+        "a": 434757,
+        "b": 472000,
+        "decision": "link",
+        "support": [
+          "co_upload",
+          "person"
+        ],
+        "name": "david",
+        "co_upload": 2,
+        "same_before": false,
+        "n_mirror": 18,
+        "n_same_photo": 6,
+        "n_stock_known": 18,
+        "n_stock_equal": 0,
+        "n_stock_twin": 0,
+        "n_common": 0,
+        "catalog_a": 26,
+        "catalog_b": 132,
+        "frac": 0.6923
+      },
+      {
+        "a": 434826,
+        "b": 442804,
+        "decision": "link",
+        "support": [
+          "person"
+        ],
+        "name": "julian",
+        "co_upload": 0,
+        "same_before": true,
+        "n_mirror": 11,
+        "n_same_photo": 5,
+        "n_stock_known": 11,
+        "n_stock_equal": 0,
+        "n_stock_twin": 0,
+        "n_common": 0,
+        "catalog_a": 260,
+        "catalog_b": 24,
+        "frac": 0.4583
+      },
+      {
+        "a": 441247,
+        "b": 625426,
+        "decision": "no_support",
+        "support": [],
+        "name": "",
+        "co_upload": 0,
+        "same_before": false,
+        "n_mirror": 86,
+        "n_same_photo": 62,
+        "n_stock_known": 82,
+        "n_stock_equal": 27,
+        "n_stock_twin": 2,
+        "n_common": 0,
+        "catalog_a": 179,
+        "catalog_b": 155,
+        "frac": 0.5548
+      },
+      {
+        "a": 472000,
+        "b": 548225,
+        "decision": "link",
+        "support": [
+          "co_upload"
+        ],
+        "name": "",
+        "co_upload": 1,
+        "same_before": true,
+        "n_mirror": 29,
+        "n_same_photo": 18,
+        "n_stock_known": 24,
+        "n_stock_equal": 5,
+        "n_stock_twin": 1,
+        "n_common": 0,
+        "catalog_a": 132,
+        "catalog_b": 58,
+        "frac": 0.5
+      },
+      {
+        "a": 473766,
+        "b": 910723,
+        "decision": "no_support",
+        "support": [],
+        "name": "",
+        "co_upload": 0,
+        "same_before": false,
+        "n_mirror": 8,
+        "n_same_photo": 0,
+        "n_stock_known": 8,
+        "n_stock_equal": 6,
+        "n_stock_twin": 0,
+        "n_common": 0,
+        "catalog_a": 59,
+        "catalog_b": 17,
+        "frac": 0.4706
+      },
+      {
+        "a": 501369,
+        "b": 911736,
+        "decision": "no_support",
+        "support": [],
+        "name": "",
+        "co_upload": 0,
+        "same_before": false,
+        "n_mirror": 8,
+        "n_same_photo": 4,
+        "n_stock_known": 7,
+        "n_stock_equal": 0,
+        "n_stock_twin": 0,
+        "n_common": 0,
+        "catalog_a": 119,
+        "catalog_b": 13,
+        "frac": 0.6154
+      },
+      {
+        "a": 513124,
+        "b": 537023,
+        "decision": "link",
+        "support": [
+          "name"
+        ],
+        "name": "duvian",
+        "co_upload": 0,
+        "same_before": true,
+        "n_mirror": 19,
+        "n_same_photo": 12,
+        "n_stock_known": 19,
+        "n_stock_equal": 5,
+        "n_stock_twin": 0,
+        "n_common": 0,
+        "catalog_a": 186,
+        "catalog_b": 181,
+        "frac": 0.105
+      },
+      {
+        "a": 513124,
+        "b": 608117,
+        "decision": "link",
+        "support": [
+          "name"
+        ],
+        "name": "duvian",
+        "co_upload": 0,
+        "same_before": true,
+        "n_mirror": 108,
+        "n_same_photo": 58,
+        "n_stock_known": 108,
+        "n_stock_equal": 8,
+        "n_stock_twin": 0,
+        "n_common": 0,
+        "catalog_a": 186,
+        "catalog_b": 140,
+        "frac": 0.7714
+      },
+      {
+        "a": 527312,
+        "b": 606227,
+        "decision": "link",
+        "support": [
+          "person"
+        ],
+        "name": "jose",
+        "co_upload": 0,
+        "same_before": false,
+        "n_mirror": 46,
+        "n_same_photo": 38,
+        "n_stock_known": 0,
+        "n_stock_equal": 0,
+        "n_stock_twin": 0,
+        "n_common": 0,
+        "catalog_a": 254,
+        "catalog_b": 95,
+        "frac": 0.4842
+      },
+      {
+        "a": 527312,
+        "b": 645088,
+        "decision": "no_support",
+        "support": [],
+        "name": "",
+        "co_upload": 0,
+        "same_before": false,
+        "n_mirror": 156,
+        "n_same_photo": 108,
+        "n_stock_known": 156,
+        "n_stock_equal": 47,
+        "n_stock_twin": 0,
+        "n_common": 0,
+        "catalog_a": 254,
+        "catalog_b": 166,
+        "frac": 0.9398
+      },
+      {
+        "a": 537179,
+        "b": 553114,
+        "decision": "link",
+        "support": [
+          "co_upload"
+        ],
+        "name": "",
+        "co_upload": 15,
+        "same_before": true,
+        "n_mirror": 238,
+        "n_same_photo": 149,
+        "n_stock_known": 233,
+        "n_stock_equal": 196,
+        "n_stock_twin": 0,
+        "n_common": 3,
+        "catalog_a": 389,
+        "catalog_b": 463,
+        "frac": 0.6118
+      },
+      {
+        "a": 545991,
+        "b": 799540,
+        "decision": "no_support",
+        "support": [],
+        "name": "",
+        "co_upload": 0,
+        "same_before": false,
+        "n_mirror": 10,
+        "n_same_photo": 0,
+        "n_stock_known": 10,
+        "n_stock_equal": 10,
+        "n_stock_twin": 0,
+        "n_common": 0,
+        "catalog_a": 13,
+        "catalog_b": 88,
+        "frac": 0.7692
+      },
+      {
+        "a": 568330,
+        "b": 634398,
+        "decision": "link",
+        "support": [
+          "person"
+        ],
+        "name": "lizeth",
+        "co_upload": 0,
+        "same_before": false,
+        "n_mirror": 6,
+        "n_same_photo": 1,
+        "n_stock_known": 0,
+        "n_stock_equal": 0,
+        "n_stock_twin": 0,
+        "n_common": 0,
+        "catalog_a": 12,
+        "catalog_b": 16,
+        "frac": 0.5
+      },
+      {
+        "a": 579070,
+        "b": 641228,
+        "decision": "link",
+        "support": [
+          "co_upload",
+          "name"
+        ],
+        "name": "naturemarket",
+        "co_upload": 3,
+        "same_before": true,
+        "n_mirror": 14,
+        "n_same_photo": 12,
+        "n_stock_known": 14,
+        "n_stock_equal": 5,
+        "n_stock_twin": 1,
+        "n_common": 0,
+        "catalog_a": 38,
+        "catalog_b": 44,
+        "frac": 0.3684
+      },
+      {
+        "a": 603344,
+        "b": 797211,
+        "decision": "no_support",
+        "support": [],
+        "name": "",
+        "co_upload": 0,
+        "same_before": false,
+        "n_mirror": 7,
+        "n_same_photo": 0,
+        "n_stock_known": 0,
+        "n_stock_equal": 0,
+        "n_stock_twin": 0,
+        "n_common": 0,
+        "catalog_a": 17,
+        "catalog_b": 18,
+        "frac": 0.4118
+      },
+      {
+        "a": 645402,
+        "b": 991864,
+        "decision": "link",
+        "support": [
+          "person"
+        ],
+        "name": "omar",
+        "co_upload": 0,
+        "same_before": false,
+        "n_mirror": 53,
+        "n_same_photo": 26,
+        "n_stock_known": 53,
+        "n_stock_equal": 18,
+        "n_stock_twin": 1,
+        "n_common": 0,
+        "catalog_a": 71,
+        "catalog_b": 61,
+        "frac": 0.8689
+      },
+      {
+        "a": 651177,
+        "b": 844431,
+        "decision": "link",
+        "support": [
+          "stock"
+        ],
+        "name": "",
+        "co_upload": 0,
+        "same_before": false,
+        "n_mirror": 172,
+        "n_same_photo": 0,
+        "n_stock_known": 172,
+        "n_stock_equal": 112,
+        "n_stock_twin": 109,
+        "n_common": 0,
+        "catalog_a": 204,
+        "catalog_b": 437,
+        "frac": 0.8431
+      },
+      {
+        "a": 769027,
+        "b": 769033,
+        "decision": "no_support",
+        "support": [],
+        "name": "",
+        "co_upload": 0,
+        "same_before": false,
+        "n_mirror": 3,
+        "n_same_photo": 0,
+        "n_stock_known": 0,
+        "n_stock_equal": 0,
+        "n_stock_twin": 0,
+        "n_common": 0,
+        "catalog_a": 6,
+        "catalog_b": 4,
+        "frac": 0.75
+      },
+      {
+        "a": 844553,
+        "b": 844628,
+        "decision": "link",
+        "support": [
+          "co_upload",
+          "person"
+        ],
+        "name": "luis",
+        "co_upload": 2,
+        "same_before": false,
+        "n_mirror": 3,
+        "n_same_photo": 2,
+        "n_stock_known": 3,
+        "n_stock_equal": 3,
+        "n_stock_twin": 0,
+        "n_common": 0,
+        "catalog_a": 4,
+        "catalog_b": 7,
+        "frac": 0.75
+      },
+      {
+        "a": 898670,
+        "b": 939978,
+        "decision": "no_support",
+        "support": [],
+        "name": "",
+        "co_upload": 0,
+        "same_before": false,
+        "n_mirror": 4,
+        "n_same_photo": 2,
+        "n_stock_known": 4,
+        "n_stock_equal": 2,
+        "n_stock_twin": 0,
+        "n_common": 0,
+        "catalog_a": 60,
+        "catalog_b": 5,
+        "frac": 0.8
+      },
+      {
+        "a": 971456,
+        "b": 972118,
+        "decision": "no_support",
+        "support": [],
+        "name": "",
+        "co_upload": 0,
+        "same_before": false,
+        "n_mirror": 13,
+        "n_same_photo": 5,
+        "n_stock_known": 13,
+        "n_stock_equal": 9,
+        "n_stock_twin": 0,
+        "n_common": 0,
+        "catalog_a": 14,
+        "catalog_b": 15,
+        "frac": 0.9286
+      }
+    ]
+  },
+  "compare": {
+    "base_version": "sg-v2",
+    "base_counts": {
+      "suppliers": 8175,
+      "groups": 7964,
+      "multi_groups": 168,
+      "accounts_in_multi": 379,
+      "redundant_accounts": 211,
+      "links_by_kind": {
+        "phone": 117,
+        "url": 2,
+        "name_person": 24,
+        "name_city": 35,
+        "co_upload": 96,
+        "name_catalog": 81,
+        "catalog_mirror": 0,
+        "name": 0
+      }
+    },
+    "accounts_changed": 59,
+    "extra_pairs": 36,
+    "lost_pairs": 0,
+    "groups_grown": 25
+  },
+  "impact": {
+    "build": "cv2.8",
+    "n_clusters": 142465,
+    "totals": {
+      "clusters": 142465,
+      "candidates": 65430,
+      "collapse": 9325,
+      "collapse_candidates": 1736,
+      "to_le2": 2495,
+      "to_1": 5051
+    },
+    "table": [
+      [
+        "1",
+        117386,
+        64669,
+        4649,
+        1532,
+        632,
+        4649
+      ],
+      [
+        "2",
+        16122,
+        761,
+        2137,
+        204,
+        1770,
+        402
+      ],
+      [
+        "3",
+        4604,
+        0,
+        901,
+        0,
+        93,
+        0
+      ],
+      [
+        "4",
+        1807,
+        0,
+        490,
+        0,
+        0,
+        0
+      ],
+      [
+        "5",
+        987,
+        0,
+        347,
+        0,
+        0,
+        0
+      ],
+      [
+        "6",
+        516,
+        0,
+        213,
+        0,
+        0,
+        0
+      ],
+      [
+        "> 6",
+        1043,
+        0,
+        588,
+        0,
+        0,
+        0
+      ]
+    ],
+    "transitions": {
+      "matrix": {
+        "1": {
+          "1": 117390
+        },
+        "2": {
+          "2": 15722,
+          "1": 398
+        },
+        "3": {
+          "3": 4508,
+          "2": 91
+        },
+        "4": {
+          "4": 1781,
+          "3": 30
+        },
+        "5": {
+          "5": 970,
+          "4": 17
+        },
+        "6": {
+          "6": 507,
+          "5": 8
+        },
+        "> 6": {
+          "> 6": 1037,
+          "6": 6
+        }
+      },
+      "rows": {
+        "1": {
+          "clusters": 117390,
+          "candidates": 64669,
+          "deliverables": 37558
+        },
+        "2": {
+          "clusters": 16120,
+          "candidates": 761,
+          "deliverables": 489,
+          "lower": 398,
+          "lower_candidates": 165,
+          "lower_deliverables": 135,
+          "to_1": 398,
+          "to_1_not_candidate": 233,
+          "to_le2": 0
+        },
+        "3": {
+          "clusters": 4599,
+          "candidates": 0,
+          "deliverables": 0,
+          "lower": 91,
+          "lower_candidates": 0,
+          "lower_deliverables": 0,
+          "to_1": 0,
+          "to_1_not_candidate": 0,
+          "to_le2": 91
+        },
+        "4": {
+          "clusters": 1811,
+          "candidates": 0,
+          "deliverables": 0,
+          "lower": 30,
+          "lower_candidates": 0,
+          "lower_deliverables": 0,
+          "to_1": 0,
+          "to_1_not_candidate": 0,
+          "to_le2": 0
+        },
+        "5": {
+          "clusters": 987,
+          "candidates": 0,
+          "deliverables": 0,
+          "lower": 17,
+          "lower_candidates": 0,
+          "lower_deliverables": 0,
+          "to_1": 0,
+          "to_1_not_candidate": 0,
+          "to_le2": 0
+        },
+        "6": {
+          "clusters": 515,
+          "candidates": 0,
+          "deliverables": 0,
+          "lower": 8,
+          "lower_candidates": 0,
+          "lower_deliverables": 0,
+          "to_1": 0,
+          "to_1_not_candidate": 0,
+          "to_le2": 0
+        },
+        "> 6": {
+          "clusters": 1043,
+          "candidates": 0,
+          "deliverables": 0,
+          "lower": 18,
+          "lower_candidates": 0,
+          "lower_deliverables": 0,
+          "to_1": 0,
+          "to_1_not_candidate": 0,
+          "to_le2": 0
+        }
+      },
+      "totals": {
+        "clusters": 142465,
+        "candidates": 65430,
+        "deliverables": 38047,
+        "lower": 562,
+        "lower_candidates": 165,
+        "lower_deliverables": 135,
+        "to_1": 398,
+        "to_1_not_candidate": 233,
+        "to_le2": 91
+      },
+      "deliverable_examples": [
+        [
+          623605,
+          2,
+          1,
+          [
+            43033,
+            88669
+          ]
+        ],
+        [
+          623808,
+          2,
+          1,
+          [
+            65831,
+            85659
+          ]
+        ],
+        [
+          649052,
+          2,
+          1,
+          [
+            274752,
+            277521
+          ]
+        ],
+        [
+          649058,
+          2,
+          1,
+          [
+            274752,
+            277521
+          ]
+        ],
+        [
+          649107,
+          2,
+          1,
+          [
+            274752,
+            277521
+          ]
+        ],
+        [
+          649124,
+          2,
+          1,
+          [
+            274752,
+            277521
+          ]
+        ],
+        [
+          649130,
+          2,
+          1,
+          [
+            274752,
+            277521
+          ]
+        ],
+        [
+          649147,
+          2,
+          1,
+          [
+            274752,
+            277521
+          ]
+        ],
+        [
+          649207,
+          2,
+          1,
+          [
+            274752,
+            277521
+          ]
+        ],
+        [
+          649209,
+          2,
+          1,
+          [
+            274752,
+            277521
+          ]
+        ],
+        [
+          654419,
+          2,
+          1,
+          [
+            302619,
+            348116,
+            768955
+          ]
+        ],
+        [
+          654660,
+          2,
+          1,
+          [
+            348116,
+            768955
+          ]
+        ],
+        [
+          660103,
+          2,
+          1,
+          [
+            348116,
+            768955
+          ]
+        ],
+        [
+          663150,
+          2,
+          1,
+          [
+            434757,
+            472000
+          ]
+        ],
+        [
+          663585,
+          2,
+          1,
+          [
+            322336,
+            434757,
+            472000
+          ]
+        ],
+        [
+          663804,
+          2,
+          1,
+          [
+            348116,
+            768955
+          ]
+        ],
+        [
+          663809,
+          2,
+          1,
+          [
+            348116,
+            768955
+          ]
+        ],
+        [
+          665729,
+          2,
+          1,
+          [
+            43033,
+            88669
+          ]
+        ],
+        [
+          666972,
+          2,
+          1,
+          [
+            354615,
+            464743
+          ]
+        ],
+        [
+          667310,
+          2,
+          1,
+          [
+            322336,
+            434757,
+            472000
+          ]
+        ],
+        [
+          670570,
+          2,
+          1,
+          [
+            302619,
+            348116,
+            768955
+          ]
+        ],
+        [
+          674192,
+          2,
+          1,
+          [
+            302619,
+            348116,
+            768955
+          ]
+        ],
+        [
+          675271,
+          2,
+          1,
+          [
+            354615,
+            464743
+          ]
+        ],
+        [
+          675275,
+          2,
+          1,
+          [
+            354615,
+            464743
+          ]
+        ],
+        [
+          675276,
+          2,
+          1,
+          [
+            354615,
+            464743
+          ]
+        ],
+        [
+          675680,
+          2,
+          1,
+          [
+            354615,
+            464743
+          ]
+        ],
+        [
+          675689,
+          2,
+          1,
+          [
+            354615,
+            464743
+          ]
+        ],
+        [
+          688649,
+          2,
+          1,
+          [
+            66141,
+            285431
+          ]
+        ],
+        [
+          693576,
+          2,
+          1,
+          [
+            43033,
+            88669
+          ]
+        ],
+        [
+          707859,
+          2,
+          1,
+          [
+            645402,
+            991864
+          ]
+        ],
+        [
+          709167,
+          2,
+          1,
+          [
+            302619,
+            768955
+          ]
+        ],
+        [
+          717533,
+          2,
+          1,
+          [
+            645402,
+            991864
+          ]
+        ],
+        [
+          717542,
+          2,
+          1,
+          [
+            645402,
+            991864
+          ]
+        ],
+        [
+          717563,
+          2,
+          1,
+          [
+            645402,
+            991864
+          ]
+        ],
+        [
+          717573,
+          2,
+          1,
+          [
+            645402,
+            991864
+          ]
+        ],
+        [
+          717761,
+          2,
+          1,
+          [
+            645402,
+            991864
+          ]
+        ],
+        [
+          717777,
+          2,
+          1,
+          [
+            645402,
+            991864
+          ]
+        ],
+        [
+          717787,
+          2,
+          1,
+          [
+            645402,
+            991864
+          ]
+        ],
+        [
+          719887,
+          2,
+          1,
+          [
+            651177,
+            844431
+          ]
+        ],
+        [
+          719918,
+          2,
+          1,
+          [
+            651177,
+            844431
+          ]
+        ],
+        [
+          719957,
+          2,
+          1,
+          [
+            651177,
+            844431
+          ]
+        ],
+        [
+          720822,
+          2,
+          1,
+          [
+            66141,
+            285431
+          ]
+        ],
+        [
+          721045,
+          2,
+          1,
+          [
+            645402,
+            991864
+          ]
+        ],
+        [
+          721649,
+          2,
+          1,
+          [
+            651177,
+            844431
+          ]
+        ],
+        [
+          722464,
+          2,
+          1,
+          [
+            651177,
+            844431
+          ]
+        ],
+        [
+          722643,
+          2,
+          1,
+          [
+            651177,
+            844431
+          ]
+        ],
+        [
+          722652,
+          2,
+          1,
+          [
+            651177,
+            844431
+          ]
+        ],
+        [
+          722864,
+          2,
+          1,
+          [
+            651177,
+            844431
+          ]
+        ],
+        [
+          723000,
+          2,
+          1,
+          [
+            651177,
+            844431
+          ]
+        ],
+        [
+          723007,
+          2,
+          1,
+          [
+            651177,
+            844431
+          ]
+        ],
+        [
+          723067,
+          2,
+          1,
+          [
+            651177,
+            844431
+          ]
+        ],
+        [
+          723073,
+          2,
+          1,
+          [
+            651177,
+            844431
+          ]
+        ],
+        [
+          723074,
+          2,
+          1,
+          [
+            651177,
+            844431
+          ]
+        ],
+        [
+          723093,
+          2,
+          1,
+          [
+            651177,
+            844431
+          ]
+        ],
+        [
+          723252,
+          2,
+          1,
+          [
+            651177,
+            844431
+          ]
+        ],
+        [
+          723457,
+          2,
+          1,
+          [
+            651177,
+            844431
+          ]
+        ],
+        [
+          723458,
+          2,
+          1,
+          [
+            651177,
+            844431
+          ]
+        ],
+        [
+          723459,
+          2,
+          1,
+          [
+            651177,
+            844431
+          ]
+        ],
+        [
+          723460,
+          2,
+          1,
+          [
+            651177,
+            844431
+          ]
+        ],
+        [
+          723471,
+          2,
+          1,
+          [
+            651177,
+            844431
+          ]
+        ],
+        [
+          723473,
+          2,
+          1,
+          [
+            651177,
+            844431
+          ]
+        ],
+        [
+          723474,
+          2,
+          1,
+          [
+            651177,
+            844431
+          ]
+        ],
+        [
+          723477,
+          2,
+          1,
+          [
+            651177,
+            844431
+          ]
+        ],
+        [
+          724212,
+          2,
+          1,
+          [
+            651177,
+            844431
+          ]
+        ],
+        [
+          724847,
+          2,
+          1,
+          [
+            29756,
+            366908
+          ]
+        ],
+        [
+          724889,
+          2,
+          1,
+          [
+            651177,
+            844431
+          ]
+        ],
+        [
+          724989,
+          2,
+          1,
+          [
+            651177,
+            844431
+          ]
+        ],
+        [
+          725128,
+          2,
+          1,
+          [
+            651177,
+            844431
+          ]
+        ],
+        [
+          725286,
+          2,
+          1,
+          [
+            66141,
+            285431
+          ]
+        ],
+        [
+          725336,
+          2,
+          1,
+          [
+            651177,
+            844431
+          ]
+        ],
+        [
+          725341,
+          2,
+          1,
+          [
+            651177,
+            844431
+          ]
+        ],
+        [
+          725347,
+          2,
+          1,
+          [
+            651177,
+            844431
+          ]
+        ],
+        [
+          725360,
+          2,
+          1,
+          [
+            651177,
+            844431
+          ]
+        ],
+        [
+          727066,
+          2,
+          1,
+          [
+            651177,
+            844431
+          ]
+        ],
+        [
+          727078,
+          2,
+          1,
+          [
+            651177,
+            844431
+          ]
+        ],
+        [
+          727090,
+          2,
+          1,
+          [
+            651177,
+            844431
+          ]
+        ],
+        [
+          727091,
+          2,
+          1,
+          [
+            651177,
+            844431
+          ]
+        ],
+        [
+          727094,
+          2,
+          1,
+          [
+            651177,
+            844431
+          ]
+        ],
+        [
+          727099,
+          2,
+          1,
+          [
+            651177,
+            844431
+          ]
+        ],
+        [
+          727212,
+          2,
+          1,
+          [
+            651177,
+            844431
+          ]
+        ],
+        [
+          727214,
+          2,
+          1,
+          [
+            651177,
+            844431
+          ]
+        ],
+        [
+          727780,
+          2,
+          1,
+          [
+            651177,
+            844431
+          ]
+        ],
+        [
+          727861,
+          2,
+          1,
+          [
+            651177,
+            844431
+          ]
+        ],
+        [
+          727894,
+          2,
+          1,
+          [
+            651177,
+            844431
+          ]
+        ],
+        [
+          727977,
+          2,
+          1,
+          [
+            651177,
+            844431
+          ]
+        ],
+        [
+          727997,
+          2,
+          1,
+          [
+            651177,
+            844431
+          ]
+        ],
+        [
+          728024,
+          2,
+          1,
+          [
+            651177,
+            844431
+          ]
+        ],
+        [
+          728040,
+          2,
+          1,
+          [
+            29756,
+            366908
+          ]
+        ],
+        [
+          728041,
+          2,
+          1,
+          [
+            29756,
+            366908
+          ]
+        ],
+        [
+          728050,
+          2,
+          1,
+          [
+            29756,
+            366908
+          ]
+        ],
+        [
+          728438,
+          2,
+          1,
+          [
+            651177,
+            844431
+          ]
+        ],
+        [
+          728703,
+          2,
+          1,
+          [
+            651177,
+            844431
+          ]
+        ],
+        [
+          728708,
+          2,
+          1,
+          [
+            651177,
+            844431
+          ]
+        ],
+        [
+          728717,
+          2,
+          1,
+          [
+            651177,
+            844431
+          ]
+        ],
+        [
+          728743,
+          2,
+          1,
+          [
+            651177,
+            844431
+          ]
+        ],
+        [
+          728762,
+          2,
+          1,
+          [
+            651177,
+            844431
+          ]
+        ],
+        [
+          728929,
+          2,
+          1,
+          [
+            651177,
+            844431
+          ]
+        ],
+        [
+          728957,
+          2,
+          1,
+          [
+            651177,
+            844431
+          ]
+        ],
+        [
+          729078,
+          2,
+          1,
+          [
+            651177,
+            844431
+          ]
+        ],
+        [
+          729126,
+          2,
+          1,
+          [
+            651177,
+            844431
+          ]
+        ],
+        [
+          729608,
+          2,
+          1,
+          [
+            651177,
+            844431
+          ]
+        ],
+        [
+          729656,
+          2,
+          1,
+          [
+            651177,
+            844431
+          ]
+        ],
+        [
+          729668,
+          2,
+          1,
+          [
+            651177,
+            844431
+          ]
+        ],
+        [
+          730103,
+          2,
+          1,
+          [
+            651177,
+            844431
+          ]
+        ],
+        [
+          731280,
+          2,
+          1,
+          [
+            651177,
+            844431
+          ]
+        ],
+        [
+          733272,
+          2,
+          1,
+          [
+            651177,
+            844431
+          ]
+        ],
+        [
+          733286,
+          2,
+          1,
+          [
+            651177,
+            844431
+          ]
+        ],
+        [
+          733327,
+          2,
+          1,
+          [
+            651177,
+            844431
+          ]
+        ],
+        [
+          733340,
+          2,
+          1,
+          [
+            651177,
+            844431
+          ]
+        ],
+        [
+          733505,
+          2,
+          1,
+          [
+            651177,
+            844431
+          ]
+        ],
+        [
+          733665,
+          2,
+          1,
+          [
+            651177,
+            844431
+          ]
+        ],
+        [
+          733694,
+          2,
+          1,
+          [
+            651177,
+            844431
+          ]
+        ],
+        [
+          734183,
+          2,
+          1,
+          [
+            651177,
+            844431
+          ]
+        ],
+        [
+          734187,
+          2,
+          1,
+          [
+            651177,
+            844431
+          ]
+        ],
+        [
+          734193,
+          2,
+          1,
+          [
+            651177,
+            844431
+          ]
+        ],
+        [
+          734429,
+          2,
+          1,
+          [
+            651177,
+            844431
+          ]
+        ],
+        [
+          734538,
+          2,
+          1,
+          [
+            651177,
+            844431
+          ]
+        ],
+        [
+          734604,
+          2,
+          1,
+          [
+            651177,
+            844431
+          ]
+        ],
+        [
+          734618,
+          2,
+          1,
+          [
+            651177,
+            844431
+          ]
+        ],
+        [
+          734620,
+          2,
+          1,
+          [
+            651177,
+            844431
+          ]
+        ],
+        [
+          734626,
+          2,
+          1,
+          [
+            651177,
+            844431
+          ]
+        ],
+        [
+          734692,
+          2,
+          1,
+          [
+            651177,
+            844431
+          ]
+        ],
+        [
+          734716,
+          2,
+          1,
+          [
+            651177,
+            844431
+          ]
+        ],
+        [
+          734717,
+          2,
+          1,
+          [
+            651177,
+            844431
+          ]
+        ],
+        [
+          735331,
+          2,
+          1,
+          [
+            651177,
+            844431
+          ]
+        ],
+        [
+          735870,
+          2,
+          1,
+          [
+            651177,
+            844431
+          ]
+        ],
+        [
+          735878,
+          2,
+          1,
+          [
+            651177,
+            844431
+          ]
+        ],
+        [
+          735884,
+          2,
+          1,
+          [
+            651177,
+            844431
+          ]
+        ],
+        [
+          735973,
+          2,
+          1,
+          [
+            651177,
+            844431
+          ]
+        ],
+        [
+          736019,
+          2,
+          1,
+          [
+            651177,
+            844431
+          ]
+        ],
+        [
+          736127,
+          2,
+          1,
+          [
+            651177,
+            844431
+          ]
+        ],
+        [
+          736561,
+          2,
+          1,
+          [
+            651177,
+            844431
+          ]
+        ],
+        [
+          742620,
+          2,
+          1,
+          [
+            645402,
+            991864
+          ]
+        ],
+        [
+          745834,
+          2,
+          1,
+          [
+            645402,
+            991864
+          ]
+        ],
+        [
+          749130,
+          2,
+          1,
+          [
+            66141,
+            285431
+          ]
+        ]
+      ]
+    }
+  }
+}
