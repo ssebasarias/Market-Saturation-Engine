@@ -409,6 +409,24 @@ def winner_brand(w: WinnerV2 | None) -> dict | None:
     }
 
 
+def winner_sellability(w: WinnerV2 | None) -> dict | None:
+    """Vendibilidad ``vend-v1`` of a winner (agente-senales, H-630…H-634, propuesta): the combined score (0–100), one
+    0–1 value per signal (stock rotation between scraper passes, private inventory, cost band, category affinity) and
+    the raw values behind them. Only exposed: it does not change the order or the filters of the API. None when the
+    build was not measured (``score_sellability``)."""
+    if w is None or getattr(w, "sellability_version", None) is None:
+        return None
+    return {
+        "version": w.sellability_version,
+        "score": w.sellability_score,
+        "stock": w.sellability_stock,
+        "private": w.sellability_private,
+        "price": w.sellability_price,
+        "category": w.sellability_category,
+        "breakdown": w.sellability_breakdown if isinstance(w.sellability_breakdown, dict) else None,
+    }
+
+
 def _type_group(g, in_list: int | None) -> dict | None:
     if not isinstance(g, dict):
         return None
@@ -434,6 +452,7 @@ def winner_detail(w: WinnerV2 | None) -> dict | None:
         "vigencia": w.vigencia,
         "last_seen_max": w.last_seen_max,
         "brand_competition": winner_brand(w),
+        "sellability": winner_sellability(w),
     }
 
 
@@ -556,6 +575,8 @@ def winner_cards(winners: Sequence[WinnerV2], ot: OptionalTables, *, m: int | No
                 # vigencia del censo vig-v1 (H-544, agente-vigencia); None = build no medido (mark_vigencia)
                 "vigencia": w.vigencia,
                 "last_seen_max": w.last_seen_max,
+                # vendibilidad vend-v1 (agente-senales, propuesta); None = build no medido (score_sellability)
+                "sellability": winner_sellability(w),
             }
         )
         if xp is not None and not cards[-1]["image"] and xp.get("image"):

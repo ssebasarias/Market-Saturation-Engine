@@ -192,6 +192,9 @@ class WinnerDetailSerializer(WinnerMiniSerializer):
     # vigencia del censo vig-v1 (H-544): vista / sin_ver_censo; None = build no medido (mark_vigencia)
     vigencia = serializers.CharField(allow_null=True, required=False)
     last_seen_max = serializers.DateTimeField(allow_null=True, required=False)
+    # vendibilidad vend-v1 (agente-senales, propuesta): {version, score, stock, private, price, category, breakdown};
+    # None = build no medido (score_sellability). Solo informativa: no cambia el orden ni los filtros.
+    sellability = serializers.DictField(allow_null=True, required=False)
 
 
 class ClusterSummarySerializer(serializers.Serializer):
@@ -276,6 +279,8 @@ class WinnerCardSerializer(serializers.Serializer):
     # vigencia del censo vig-v1 (H-544, agente-vigencia): vista / sin_ver_censo; None = build no medido
     vigencia = serializers.CharField(allow_null=True, required=False)
     last_seen_max = serializers.DateTimeField(allow_null=True, required=False)
+    # vendibilidad vend-v1 (agente-senales, propuesta); None = build no medido. No cambia el orden ni los filtros.
+    sellability = serializers.DictField(allow_null=True, required=False)
 
 
 # ── evidence ──────────────────────────────────────────────────────────────────
