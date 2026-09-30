@@ -274,7 +274,10 @@ def test_command_tipo_v2_is_idempotent_and_reversible(v2_build):
     assert WinnerV2.objects.get(cluster=v2_build[301]).type_breakdown["group"]["label"] == \
         "Fundas y carcasas de celular"
     assert w.type_suppliers == 1 and w.type_level == "low"  # the tipo-v1 counts do not change
-    # idempotent: a second run gives the same columns and keeps the original tipo-v1 values
+    # idempotent: a second run starts from the stored tipo-v1 values (the report says the same transitions), gives
+    # the same columns and keeps the original tipo-v1 values
+    run = v.measure(V2_BUILD, v.TYPE_V2, identity_version=None)
+    assert run.v1[v2_build[310].pk][0] == "hero" and v.summarize(run)["transitions"]["hero → catalog"] == 10
     call_command("score_type_competition", "--build", V2_BUILD, "--type-version", "tipo-v2",
                  "--identity-version", "none")
     assert _kinds() == k

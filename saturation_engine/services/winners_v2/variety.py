@@ -39,6 +39,7 @@ the command is idempotent and reversible).
 
 from __future__ import annotations
 
+import json
 import re
 import time
 from collections import Counter, defaultdict
@@ -787,7 +788,12 @@ class V2Run:
 
 def _v1_values(tb: Mapping | None, kind: str | None, group: int | None, version: str | None):
     """The tipo-v1 (kind, group, version) of a row: from ``type_breakdown.v1`` when a tipo-v2 run already wrote the row
-    (idempotency), else the current columns."""
+    (idempotency), else the current columns. ``tb`` may be the raw JSON text (a raw cursor returns jsonb as text)."""
+    if isinstance(tb, str):
+        try:
+            tb = json.loads(tb)
+        except ValueError:
+            tb = None
     if isinstance(tb, Mapping) and isinstance(tb.get("v1"), Mapping):
         v1 = tb["v1"]
         return v1.get("kind"), v1.get("group"), v1.get("version")
