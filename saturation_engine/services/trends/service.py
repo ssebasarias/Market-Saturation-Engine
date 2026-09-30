@@ -1,6 +1,7 @@
 """Pedir, guardar y leer tendencias de Google Trends por consulta de concepto (``tr-v1``).
 
-Por consulta con datos, 7 peticiones (en este orden, para que lo más útil llegue primero si Google corta):
+Por consulta con datos, 7 peticiones (en este orden, para que lo más útil llegue primero si Google corta; 4 si la
+serie de 12 meses es escasa: sin relacionadas ni 5 años):
 
 1. 12 meses, la consulta sola: ``explore`` + ``multiline`` (serie) + ``relatedsearches`` (consultas «top» y
    «rising», clasificadas por :mod:`.needs`). Sin datos aquí, la consulta queda ``sin_datos`` y no se pide nada más
@@ -40,11 +41,15 @@ def fetch_query(query: str, client: TrendsClient, cfg: Mapping = TRENDS_V1) -> d
         row.update(status="sin_datos", n_requests=client.n_requests - n0, nonzero_share=0.0)
         return row
     s5: list = []
+    # Serie escasa (< 50 % de semanas con dato): sin consultas relacionadas (Trends no las da sin volumen) ni serie de
+    # 5 años (no hay temporada que medir); solo el índice frente al ancla. 4 peticiones en vez de 7 (H-641).
+    sparse = tm.nonzero_share(s12) < cfg["sparse_nonzero_share"]
     try:
-        rel = client.related_queries(widgets, 0)
-        row["related_top"] = classify_all(rel["top"])
-        row["related_rising"] = classify_all(rel["rising"])
-        row["needs"] = needs_summary(row["related_rising"], row["related_top"])
+        if not sparse:
+            rel = client.related_queries(widgets, 0)
+            row["related_top"] = classify_all(rel["top"])
+            row["related_rising"] = classify_all(rel["rising"])
+            row["needs"] = needs_summary(row["related_rising"], row["related_top"])
         if query_key(cfg["anchor"]) != q:
             pair = client.timeline(client.explore([q, cfg["anchor"]], cfg["timeframe_12m"]))
             row["anchor_index"], row["anchor_resolution"] = tm.anchor_index(pair, 0, 1)
@@ -52,8 +57,9 @@ def fetch_query(query: str, client: TrendsClient, cfg: Mapping = TRENDS_V1) -> d
             row["series_anchor"] = [[d, v, a] for (d, v), (_, a) in zip(qs, an)]
         else:
             row["anchor_index"], row["anchor_resolution"] = 100.0, max(v for _, v in s12)
-        s5 = tm.parse_timeline(client.timeline(client.explore([q], cfg["timeframe_5y"])), 0)
-        row["series_5y"] = [[d, v] for d, v in s5]
+        if not sparse:
+            s5 = tm.parse_timeline(client.timeline(client.explore([q], cfg["timeframe_5y"])), 0)
+            row["series_5y"] = [[d, v] for d, v in s5]
         row["status"] = "ok"
     except TrendsError as e:
         row["status"] = "fallido"

@@ -12,7 +12,7 @@ r"""Tendencias de Google Trends (``tr-v1``) de los mejores candidatos, con cach�
     py manage.py fetch_trends --candidates-file c.json --dry-run
 
 Sin credenciales: los endpoints públicos de la web de Trends (``services/trends/client.py``). Ritmo respetuoso: pausa
-aleatoria de 4–7 s entre peticiones, esperas de 1, 3 y 7 min ante un 429 y, tras 3 conceptos seguidos fallidos, una
+aleatoria de 10–16 s entre peticiones, esperas de 1, 3 y 7 min ante un 429 y, tras 3 conceptos seguidos fallidos, una
 pausa de 15 min (dos como máximo; luego la corrida se detiene y el resto queda sin pedir). Cada consulta se guarda al
 terminarla: cortar la corrida no pierde lo pedido, y volver a lanzarla salta lo que ya está (``--max-age-days``).
 

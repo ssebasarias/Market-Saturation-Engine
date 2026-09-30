@@ -19,8 +19,9 @@ TRENDS_V1: dict = {
     "anchor": "humidificador",
     "timeframe_12m": "today 12-m",
     "timeframe_5y": "today 5-y",
-    # Ritmo respetuoso: pausa aleatoria entre peticiones y espera creciente ante 429 / 5xx.
-    "pause_s": (4.0, 7.0),
+    # Ritmo respetuoso: pausa aleatoria entre peticiones y espera creciente ante 429 / 5xx. Con 4–7 s el primer 429
+    # llegó tras ≈ 35 peticiones en 3.5 min y luego cada ≈ 8 (corrida de las 16:31, H-641): 10–16 s ≈ 4–5 por minuto.
+    "pause_s": (10.0, 16.0),
     "retry_waits_s": (60, 180, 420),
     "cooldown_after_failures": 3,  # conceptos seguidos fallidos por 429 antes de una pausa larga
     "cooldown_s": 900,

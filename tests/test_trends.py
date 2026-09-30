@@ -223,6 +223,16 @@ def test_fetch_query_with_data_fills_every_metric():
     assert row["related_top"][0]["need"] == "precio"
 
 
+def test_fetch_query_sparse_series_skips_related_and_five_years():
+    from saturation_engine.services.trends.service import fetch_query
+
+    c = FakeClient([0] * 45 + [3] * 7, s5=[1] * 262, pair_anchor=[40] * 52, rising=["x precio"])
+    row = fetch_query("x", c)
+    assert row["status"] == "ok" and row["sparse"] and c.n_requests == 4
+    assert row.get("related_rising") is None and row.get("series_5y") is None and row["season"] is None
+    assert row["anchor_index"] is not None
+
+
 def test_pick_trend_prefers_the_first_query_with_data():
     from saturation_engine.services.trends.service import option_role, pick_trend, trend_block
 
