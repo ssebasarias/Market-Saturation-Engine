@@ -408,6 +408,9 @@ def manifest_markdown(meta: Mapping, records: Sequence[Mapping], images: Sequenc
     rules = [(q, info["rule"]) for q, info in meta["queue_info"].items() if info.get("rule")]
     if rules:
         lines += rule_manifest_lines(rules, by_queue)
+    for q, info in meta["queue_info"].items():
+        if info.get("csv"):
+            lines += csv_manifest_lines(q, info["csv"], by_queue.get(q, 0))
     notes = [f"- {q}: {i['note']}" for q, i in meta["queue_info"].items() if i.get("note")]
     if notes:
         lines += ["", "## Notas de las colas", "", *notes]
@@ -424,6 +427,33 @@ def manifest_markdown(meta: Mapping, records: Sequence[Mapping], images: Sequenc
 
 def _md_cell(text) -> str:
     return " ".join(str(text if text is not None else "—").replace("|", "/").split())
+
+
+def csv_manifest_lines(queue: str, c: Mapping, n_batch: int) -> list[str]:
+    """Sección de una cola de CSV (``dropi``, D-585): el embudo de las filas del CSV hasta los pares del lote."""
+    lines = [
+        "",
+        f"## Cola `{queue}` (pares de un CSV)",
+        "",
+        f"- CSV: `{c.get('path')}`; el orden del lote es el del CSV.",
+        "",
+        "| paso | pares |",
+        "|---|---:|",
+        f"| filas del CSV | {c.get('rows', 0)} |",
+        f"| inválidas | {c.get('invalid', 0)} |",
+        f"| repetidas | {c.get('duplicates', 0)} |",
+        f"| con etiqueta | {c.get('excluded_labeled', 0)} |",
+        f"| en otro lote | {c.get('excluded_other_batch', 0)} |",
+        f"| con un lado fuera de `products` | {c.get('missing_product', 0)} |",
+        f"| con un lado no vendible | {c.get('not_sellable', 0)} |",
+        f"| misma cuenta | {c.get('same_supplier', 0)} |",
+        f"| sin ficha al enriquecer | {c.get('dropped_without_brief', 0)} |",
+        f"| **en el lote** | **{n_batch}** |",
+    ]
+    if c.get("invalid_examples"):
+        lines += ["", "Filas inválidas (línea: motivo): "
+                  + "; ".join(f"{line}: {why}" for line, why in c["invalid_examples"])]
+    return lines
 
 
 def rule_manifest_lines(rules: Sequence[tuple[str, Mapping]], by_queue: Mapping[str, int]) -> list[str]:

@@ -2904,3 +2904,34 @@ Tamaño máximo de clúster según el método (T12):
 - **Corrección:** «super magnesio y ashwagandha» (1085004) no es único. Con IA salen ≥ 6 proveedores con el mismo combo; en H-541 se había contado entre los únicos porque solo se buscó por nombre. La página del dueño está corregida (versión 2).
 - **Marca a medias:** «G SHOCK PLUS» (1917098) tiene 4 identidades con «g shock» en Clásica, pero `brand_suppliers` < 3 en su clúster.
 - **Concepto que tenía razón (mismo uso, marca única):** ToroX (vigorizante), Muqi (despigmentante), Colvid (multivitamínico) y Base Serum 10 (base de maquillaje).
+
+## H-605 · 2026-09-30 · [Cola dropi] Las sondas del 28 sep dan 1,523 pares «candidato frente a otra identidad» de 80 candidatos que nunca habían llegado a un anotador
+- Embudo de 2,267 filas (209 consultas de 141 candidatos):
+  - 146 son el propio candidato;
+  - 278 listados no están en `mse_dev`;
+  - 296 son de la misma identidad `sg-v2`;
+  - 0 no son vendibles hoy.
+- Quedan 1,523 pares distintos. Solo 2 tenían etiqueta y 0 estaban en `b01`…`b09`.
+- De los 386 elegidos para `b10`, solo 1 comparte clúster en `cv2.8`.
+- 61 candidatos no dan ningún par:
+  - 20 solo se buscaron por ID;
+  - 41 tienen búsquedas por nombre sin otra identidad vendible.
+- Evidencia: [§4](../evidencia/2026-09-30-cola-dropi.md), `cola-dropi/resumen-b10.md`.
+
+## H-606 · 2026-09-30 · [Cola dropi] Lote `b10`: 386 pares, 102 de ellos negativos (26.4 %); 3 fotos con 403 y 4 listados sin foto en la BD
+- Por grupo: 232 de falsos únicos, 52 de candidatos sin veredicto, 87 de únicos confirmados y 15 de únicos por modelo en un tipo saturado.
+- Por modo: 200 Clásica, 131 IA y 55 foto.
+- Fotos: 497 de 500 disponibles. Las 3 fallidas dieron HTTP 403 (`2100866/g1`, `2136078/g1`, `2136078/g2`).
+- 4 pares tienen un lado sin URL de imagen (1989616, 1990093, 2040961, 2186129).
+- 725 de los 772 lados traen una sola foto. No se midió por qué.
+- Las 64 hojas de contacto de la parte 1 cargan sin marcas `FALTA` ni `ERR`.
+- Evidencia: [§4, §6](../evidencia/2026-09-30-cola-dropi.md), `batches/b10/manifest.md`, `cola-dropi/comprobacion-b10.md`.
+
+## H-607 · 2026-09-30 · [Cola dropi] El título no separa «mismo producto» de «mismo tipo»: los negativos de tipo se parecen en título casi tanto como los falsos únicos por nombre
+- Coseno bge mediano de los pares elegidos:
+  - `neg:tipo` por IA: 0.701 (p25–p75 0.621–0.754);
+  - `pos:falso_unico` por Clásica: 0.730 (0.668–0.831);
+  - `neg:unico` por IA: 0.607;
+  - por foto: 0.42–0.51.
+- Las fotos y las etiquetas tienen que decidir estos pares. Un umbral de título más bajo uniría también los otros modelos del tipo (FAN-20, GT1, YBH-13…).
+- Evidencia: [§5](../evidencia/2026-09-30-cola-dropi.md), `cola-dropi/comprobacion-b10.md`.

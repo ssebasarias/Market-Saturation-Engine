@@ -39,6 +39,18 @@ se activa con ``--verif-nbr-visual``/``--verif-nbr-title`` > 0, o con el atajo `
 
 Evidencia: ``docs/evidencia/2026-09-28-verif-nbr.md``.
 
+Cola ``dropi`` (``views/v2/csv_queue``, D-585, agente-cola-dropi; propuesta): los pares vienen de un CSV
+``pid_a,pid_b,origin`` (``--pairs-csv``, obligatorio con esta cola) que se construye fuera, p. ej. con
+``scripts/exp/dropi_probe_pairs.py`` a partir de las sondas del buscador de Dropi. Se respeta el orden del CSV y se
+toman todas sus filas (``--per-queue`` no se aplica); fuera los pares con etiqueta, los de otros lotes, los que tienen
+un lado ausente o no vendible y los de la misma cuenta, con sus conteos en el manifiesto:
+
+    py scripts/export_review_pairs.py --batch-id b10 --queues dropi --build cv2.8 \
+        --pairs-csv docs/evidencia/cola-dropi/pares-b10.csv \
+        --cache-dir C:/Users/guerr/Documents/market-saturation-engine/raw_data/label_cache
+
+Evidencia: ``docs/evidencia/2026-09-30-cola-dropi.md``.
+
 Toma los pares con el mismo SQL que la UI (``views/v2/review.queue_pairs`` + ``enrich_pairs``), del build
 publicado por defecto (``build_registry``) o de ``--build``. Por defecto **excluye** los pares que ya tienen
 etiqueta HUMAN o CLAUDE (``--exclude-labeled``) y los pares de los otros lotes de ``--out-dir``
@@ -80,6 +92,7 @@ from django.conf import settings  # noqa: E402
 from saturation_engine.services import claude_labels as cl  # noqa: E402
 from saturation_engine.services import labels_common as lc  # noqa: E402
 from saturation_engine.views.v2.common import OptionalTables, latest_build  # noqa: E402
+from saturation_engine.views.v2 import csv_queue as cq  # noqa: E402
 from saturation_engine.views.v2 import rule_queue as rq  # noqa: E402
 from saturation_engine.views.v2.review import DEFAULT_BAND, STRATEGIES, enrich_pairs, queue_pairs  # noqa: E402
 from saturation_engine.views.v2.verif_queue import TEXT_MODELS, VerifOptions  # noqa: E402
@@ -92,7 +105,10 @@ def parse_args(argv=None) -> argparse.Namespace:
     ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     ap.add_argument("--build", help="build de clústeres (por defecto el publicado en build_registry)")
     ap.add_argument("--queues", default="winners,random,gray",
-                    help="colas en orden: winners,random,gray,verif o rule:<MOTIVO> (p. ej. rule:VISUAL_HIGH)")
+                    help="colas en orden: winners,random,gray,verif, rule:<MOTIVO> (p. ej. rule:VISUAL_HIGH) o "
+                         "dropi (pares de --pairs-csv)")
+    ap.add_argument("--pairs-csv", type=Path, default=None,
+                    help="cola dropi: CSV con pid_a,pid_b[,origin]; se toman todas sus filas en su orden")
     ap.add_argument("--per-queue", type=int, default=50, help="pares por cola (defecto 50)")
     ap.add_argument("--out-dir", type=Path, default=DEFAULT_OUT, help=f"carpeta de lotes (defecto {DEFAULT_OUT})")
     ap.add_argument("--batch-id", required=True, help="nombre del lote: [A-Za-z0-9_.-]")
@@ -158,9 +174,18 @@ def parse_args(argv=None) -> argparse.Namespace:
             args.queue_list.append(rq.normalize(q) if rq.is_rule_queue(q) else q.lower())
         except ValueError as exc:
             ap.error(str(exc))
-    bad = [q for q in args.queue_list if q not in STRATEGIES and not rq.is_rule_queue(q)]
+    bad = [q for q in args.queue_list if q not in STRATEGIES and not rq.is_rule_queue(q) and not cq.is_csv_queue(q)]
     if bad or not args.queue_list:
-        ap.error(f"colas desconocidas {bad}; use {list(STRATEGIES)} o rule:<MOTIVO>")
+        ap.error(f"colas desconocidas {bad}; use {list(STRATEGIES)}, rule:<MOTIVO> o {list(cq.CSV_QUEUES)}")
+    csv_queues = [q for q in args.queue_list if cq.is_csv_queue(q)]
+    if csv_queues and args.pairs_csv is None:
+        ap.error(f"la cola {csv_queues[0]} necesita --pairs-csv")
+    if args.pairs_csv is not None and not csv_queues:
+        ap.error(f"--pairs-csv solo sirve con una cola {list(cq.CSV_QUEUES)}")
+    if len(csv_queues) > 1:
+        ap.error("una sola cola de CSV por lote")
+    if args.pairs_csv is not None and not args.pairs_csv.is_file():
+        ap.error(f"no existe el CSV {args.pairs_csv}")
     args.rule = rq.RuleOptions(seed=str(args.seed) if args.seed is not None else rq.RuleOptions.seed,
                                low_signal_visual_min=args.rule_visual_min, low_signal_title_min=args.rule_title_min,
                                price_gap_visual_min=args.rule_price_gap_visual_min,
@@ -226,13 +251,20 @@ def main(argv=None) -> int:
     enriched: list[tuple[str, dict]] = []
     queue_info: dict[str, dict] = {}
     for q in args.queue_list:
-        n_want = args.verif.total if q == "verif" else args.per_queue
-        res = queue_pairs(ot, q, build, n_want, skip, band=(args.vmin, args.vmax),
-                          include_judged=args.include_judged, label_sources=args.excluded, seed=args.seed,
-                          verif=args.verif, progress=say, rule=args.rule)
+        if cq.is_csv_queue(q):
+            raw, source, csv_info = cq.csv_pairs(args.pairs_csv, q, 0, skip, label_sources=args.excluded)
+            res = {"raw": raw, "source": source, "fallback": False, "note": None, "winners": None, "csv": csv_info}
+            n_want = len(raw)
+        else:
+            n_want = args.verif.total if q == "verif" else args.per_queue
+            res = queue_pairs(ot, q, build, n_want, skip, band=(args.vmin, args.vmax),
+                              include_judged=args.include_judged, label_sources=args.excluded, seed=args.seed,
+                              verif=args.verif, progress=say, rule=args.rule)
         pairs = enrich_pairs(ot, res["raw"], build)[:n_want]
         queue_info[q] = {"source": res["source"], "fallback": res["fallback"], "note": res["note"],
                          "winners": res["winners"], "n": len(pairs), "requested": n_want}
+        if res.get("csv") is not None:
+            queue_info[q]["csv"] = {**res["csv"], "dropped_without_brief": len(res["raw"]) - len(pairs)}
         if res.get("rule") is not None:
             queue_info[q]["rule"] = res["rule"]
         if res.get("verif") is not None:
