@@ -3102,3 +3102,84 @@ Tamaño máximo de clúster según el método (T12):
 - `score_type_competition --version` no se puede añadir: `BaseCommand` ya define `--version` y argparse lo rechaza.
   Se usa `--type-version`.
 - Evidencia: [§2, §4](../evidencia/2026-09-30-catalogo-2.md).
+
+<!-- agente-investigacion-anuncios: H-645 … H-649 (research 08). Evidencia: docs/research/08-senales-externas-anuncios.md -->
+
+## H-645 · 2026-09-30 · [Investigación 08] La API `ads_archive` no devuelve anuncios comerciales de Colombia; la web pública sí muestra todos los activos, sin sesión, pero sin gasto, alcance ni interacciones
+- **Qué dice la referencia oficial del endpoint** (leída): «Ads that did not reach any location in the EU will only
+  return if they are about social issues, elections or politics».
+  - El Transparency Center limita la API a anuncios políticos y a los «that deliver to the EU and associated
+    territories».
+  - Gasto e impresiones solo existen para anuncios políticos; alcance y segmentación, solo para la UE y el Reino Unido.
+  - Research 07 tenía esto como [B]; queda verificado.
+- **Acceso a la API:** confirmar identidad con un documento (1–2 días), cuenta de desarrollador, app y token (el
+  persistente dura 60 días) (Radlibrary, de facebookresearch). No compensa: para CO solo daría anuncios políticos.
+- **Web pública:** «anuncios de cualquier tipo que estén activos actualmente» (ayuda de Facebook). Sin sesión, filtros
+  de país, estado, plataforma, medio e idioma, y búsqueda por palabra clave o frase exacta.
+  - Cada tarjeta muestra la página anunciante, la fecha de inicio, las versiones y las plataformas.
+  - La cabecera «~N resultados» cuenta **creativos, no anunciantes** (guía secundaria).
+  - «Cuántos anuncian» sale de contar páginas distintas entre las tarjetas relevantes. El «sentimiento» no está.
+- Evidencia: [research 08 §1.1–§1.3](../research/08-senales-externas-anuncios.md).
+
+## H-646 · 2026-09-30 · [Investigación 08] Los términos de Meta prohíben la recolección automatizada aun sin sesión; las APIs de terceros que raspan la Biblioteca son scraping por encargo
+- **Condiciones de Meta, cláusula 3.2.3** (vigencia mostrada: 1-01-2025): «No puedes acceder a datos desde nuestros
+  Productos ni recopilarlos usando medios automatizados (sin nuestro permiso previo)… independientemente de si dicho
+  acceso o recopilación automatizada se realiza mientras tienes la sesión iniciada».
+- **Automated Data Collection Terms** (7-10-2024): hace falta «express written permission». El `robots.txt` de
+  facebook.com repite la prohibición en su cabecera.
+- **Contexto:** en *Meta v. Bright Data* (N. D. Cal., 23-01-2024) el juez resolvió que los términos de entonces no
+  prohibían el scraping sin sesión. La redacción actual lo cierra. Es derecho de EE. UU.; el colombiano no se revisó.
+- **Precios de raspar por encargo:** SearchAPI, 40 USD/mes por 10,000 búsquedas; Apify, 5.80 USD por 1,000 anuncios
+  (≈ 26 USD por ronda de 150 conceptos, cálculo propio). Son baratos y dan fecha, página y versiones, pero contradicen
+  3.2.3.
+- **Vía limpia y gratuita:** una persona que consulta en su navegador.
+- Evidencia: [research 08 §1.4–§1.5](../research/08-senales-externas-anuncios.md).
+
+## H-647 · 2026-09-30 · [Investigación 08] Mercado Libre cerró la búsqueda por palabra clave de su API; sus términos exigen autorización para derivar ventas o precio promedio y prohíben el scraping
+- **Documentación:** «Ítems y Búsquedas» (actualizada el 10/09/2026) documenta `/sites/$SITE_ID/search` solo por
+  vendedor, con token, y **sin `q=`**.
+  - Desde el 1-04-2025, `/sites/MLB/search?q=celular` responde 403 «forbidden» con un token que funciona en `/users/me`
+    (issue de `mercadolibre/golang-restclient`).
+  - `sold_quantity` público va en rangos: 1–5 real; `RANGO_6_25` → 5 … `RANGO_501_5000` → 500 (Global Selling,
+    15/01/2026).
+- **Con token siguen disponibles:** `/trends/MCO` (50 búsquedas por semana; Colombia incluida), `/highlights/MCO/…`
+  (top-20 por categoría), `/products/search?q=` (solo catálogo oficial) y `/reviews/item/…`.
+- **Términos de desarrollador:**
+  - Uso «únicamente para facilitar, mejorar el uso y la funcionalidad del Sitio».
+  - **5.4.3–5.4.4:** hace falta autorización expresa para derivar «ventas» o «el precio de venta promedio o el volumen
+    de artículos vendidos».
+  - **7.6:** prohíbe robots y scraping. La guía de buenas prácticas dice: «No hacer web crawling».
+- **`robots.txt` de `www.mercadolibre.com.co`:** excluye `Claude-User`, `ClaudeBot`, `GPTBot` y otros agentes de IA.
+- **Consecuencia:** la consulta enfocada por candidato solo es limpia si la hace una persona en la web.
+- Evidencia: [research 08 §3](../research/08-senales-externas-anuncios.md).
+
+## H-648 · 2026-09-30 · [Investigación 08] Las herramientas espía cuestan 13–149 USD/mes, no publican método y solo dos tienen evidencia de cobertura de Colombia; son la única vía a likes y comentarios de los anuncios
+- **Precios leídos:**
+  - Dropkiller: desde 13.25 USD/mes. Hecha para Dropi: «Catálogo LATAM (Dropi, DropLatam +6)», «Anuncios Facebook +
+    TikTok»; sin API mencionada.
+  - Minea: 49/99/199 por mes (la página no muestra la moneda); tiene filtro de país con Colombia, según Andrey
+    Business.
+  - AdSpy: 149 USD/mes; «225 countries»; busca en los comentarios; API como complemento de pago (fuente secundaria).
+  - Dropispy: 29.90 USD/mes (fuente secundaria); cobertura de Colombia no verificada.
+  - PiPiADS: 49–99 o 78 USD/mes, según la fuente; centrada en TikTok.
+- **Cobertura y método:** ninguna explica cómo recoge los anuncios. AdSpy dice «network of contributors», es decir, ve
+  lo que ven sus colaboradores.
+- **Umbrales (práctica, E3):** «anuncio activo 30+ días = producto rentable», «Likes > 1000», «Comentarios > 100»
+  (Andrey Business).
+- Evidencia: [research 08 §1.5](../research/08-senales-externas-anuncios.md).
+
+## H-649 · 2026-09-30 · [Investigación 08] La señal de pauta es una cota inferior con reglas de práctica; el sentimiento sin bots sale de los textos de los anuncios y de las opiniones de Mercado Libre leídas a mano
+- **La biblioteca pierde anuncios:** «many cases where ads in the user interface were not found in the ad repository»
+  (Mozilla/CheckFirst, 2024). La de Meta es madura pero con «big gaps».
+- **Edad como rentabilidad:** 30, 60 o 90 días es práctica, E3. La cifra «11.3 % sobreviven 60 días» no está en su
+  fuente → no verificada.
+- **Términos de búsqueda:** el mismo concepto con otras palabras da otro número (en Dropi, H-561 y H-564). Hay que fijar
+  y guardar los términos.
+- **Sentimiento y necesidad:**
+  - La API de YouTube prohíbe «create new or derived data or metrics» (políticas del 14-09-2026).
+  - Meta Content Library no incluye anuncios y es solo para entidades sin ánimo de lucro.
+  - El Planificador de palabras clave da volúmenes absolutos, pero pide una cuenta de Google Ads con facturación.
+  - Las tendencias públicas de Mercado Libre para Colombia listan sobre todo electrónica.
+  - Lo viable y gratuito: los ángulos de los anuncios y las opiniones y preguntas de Mercado Libre leídas por una
+    persona.
+- Evidencia: [research 08 §1.6, §2.5, §4](../research/08-senales-externas-anuncios.md).

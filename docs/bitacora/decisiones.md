@@ -2856,3 +2856,99 @@ Formato: **ID · Fecha · Título** → Contexto / Opciones / Decisión / Eviden
 - `feat/tipo-v2` fusionada. `score_type_competition --type-version tipo-v2` ya se corrió sobre `cv2.8` y se correrá sobre `cv2.9` justo después de `tipo-v1`.
 - En la vista por defecto, `exclude_catalog=1` saca también los insumos y repuestos (`type_kind='insumo'`).
 - Por qué: con el control a ciegas, la precisión de «fuera de héroes» pasa de 11/14 a 18/22 y el recobrado de 11/36 a 18/36. Los seis casos fijos del dueño siguen como héroe y DermaMag vuelve a la vista (H-610…H-614).
+
+<!-- agente-investigacion-anuncios: D-625 … D-629 (propuestas de research 08; las adopta o no el orquestador). Evidencia: docs/research/08-senales-externas-anuncios.md -->
+
+## D-625 · 2026-09-30 · (propuesta) Piloto manual de la sonda de pauta en Meta: 50 conceptos consultados por una persona, con protocolo fijo
+- **Contexto:** H-645 (la API no cubre Colombia), H-646 (automatizar contradice los términos de Meta), H-559 (el
+  brasier «viral» tiene 4 identidades), D-539 (reabierta por el dueño el 30 sep a las 16:09).
+- **Decisión propuesta:**
+  - Una persona (el dueño o un ayudante; **nunca un agente de IA**) consulta 50 conceptos en la Biblioteca de anuncios:
+    los 12 de H-535 y los 38 primeros héroe de `cv2.9`.
+  - Filtros: país CO, anuncios activos, frase exacta del término de D-535/D-540 y un término amplio.
+  - Por concepto se anotan: la cabecera «~N resultados»; y, de las ≤ 30 primeras tarjetas relevantes, página, fecha de
+    inicio, versiones, destino, precio en COP y 1–3 ángulos (protocolo de research 08 §2.2). Límite: 5 min.
+  - Otra persona repite 20 conceptos a ciegas.
+- **Experimento:** rama `exp/sonda-anuncios` (plantilla y `scripts/exp/ad_probe_summary.py`).
+  - Éxito: irrigador y brasier con pauta alta (≥ 6 páginas); ≤ 20 % de alertas en los 8 que le gustaron al dueño;
+    acuerdo de nivel (0 / 1–2 / 3–5 / ≥ 6) ≥ 80 % en los 20 repetidos; ≤ 4 min por concepto.
+  - Se informa la **tasa de falsos héroes por pauta**: cuántos «1–2 proveedores» de la cabeza tienen pauta alta.
+- **Costo:** 0 USD; sin GPU; ≈ 4 h humanas: 50 conceptos a 3–4 min más 20 repetidos (estimación que el piloto mide).
+- **Estado:** propuesta. Actor: agente-investigacion-anuncios. Evidencia:
+  [research 08 §2.2, §5.1](../research/08-senales-externas-anuncios.md).
+
+## D-626 · 2026-09-30 · (propuesta) Sonda asistida en el explorador: URL armada, formulario y tabla `ad_probe`, sin peticiones desde el servidor
+- **Contexto:** D-625; H-646 (la petición debe hacerla el navegador de una persona).
+- **Decisión propuesta:**
+  - En `/v2/ganadores`, un botón «Ver en la Biblioteca (CO)» abre en el navegador de la persona la URL con los
+    términos del concepto.
+  - Un formulario guarda en `ad_probe` estos campos: concepto, términos, fecha y persona, `R_c`, `P_c`, `P30_c`,
+    `Pnew_c`, `edad_max_c`, `ver_max_c`, `precio_pub_c`, destino, ángulos y `fuente` (`meta` o `ml`, D-628).
+  - Opcional: «pegar el texto visible» y un analizador local que extrae páginas y fechas.
+  - **Prohibido** que el servidor o un agente pida páginas a Meta.
+  - Ángulos opcionales con qwen3:8b local sobre el texto pegado.
+- **Experimento:** rama `feat/sonda-anuncios`, después del piloto. Éxito: ≤ 2.5 min por concepto y los mismos niveles
+  que la hoja del piloto en 20 conceptos repetidos.
+- **Costo:** ≈ 1 día de desarrollo; sin GPU. Ángulos: 1,500 textos ≈ 1.3 h de GPU (cálculo a ≈ 1,140 ítems/h).
+- **Estado:** propuesta. Actor: agente-investigacion-anuncios. Evidencia:
+  [research 08 §5.1](../research/08-senales-externas-anuncios.md).
+
+## D-627 · 2026-09-30 · (propuesta) Tabla oferta en Dropi × pauta en Meta: insignia informativa, cola de revisión contra H-018 y penalización solo tras validar
+- **Contexto:** H-018, H-556, H-559, H-560, H-649 (la pauta es una cota inferior y la edad es regla de práctica).
+- **Decisión propuesta:**
+  - **Niveles de pauta:** 0 / baja (1–2 páginas) / media (3–5) / alta (≥ 6; umbral de Andrey, E3, a calibrar).
+  - **Estados** (oferta S por concepto, D-535):
+    - «sin validar»: S ≤ 3 y pauta 0;
+    - «oportunidad»: S ≤ 3, pauta baja o media y `P30` ≥ 1;
+    - «saturado en pauta»: S ≤ 3 y pauta alta;
+    - «sobreoferta sin pauta»: S > 3 y pauta 0;
+    - «saturado en todo»: S > 12 y pauta alta.
+  - Primero, solo insignia en la ficha.
+  - Los «S ≤ 3 con pauta alta» van a una cola de revisión: con los nombres y las fotos de los anuncios se buscan copias
+    no fusionadas; los pares encontrados van a un lote de etiquetas.
+  - Se penaliza el orden solo si AUC ≥ 0.75 de `P_c` frente al voto «ya lo vi anunciado o viral» del «Tinder»
+    (D-615…D-619), con ≥ 100 conceptos.
+- **Experimento:** build `-lab` de `cv2.9` con `score_winners_v2 --ranking-only`, cuando haya ≥ 100 conceptos
+  consultados.
+- **Costo:** CPU, minutos.
+- **Estado:** propuesta. Actor: agente-investigacion-anuncios. Evidencia:
+  [research 08 §2.3–§2.6](../research/08-senales-externas-anuncios.md).
+
+## D-628 · 2026-09-30 · (propuesta) Mercado Libre enfocado: una consulta manual por candidato con 6 campos; la API solo con autorización escrita y solo para tendencias por categoría
+- **Contexto:** H-647 (la búsqueda por palabra clave ya no existe en la API; los términos 5.4 y 7.6; el `robots.txt`
+  excluye a los agentes de IA).
+- **Decisión propuesta:**
+  - Para los mismos candidatos que la sonda de Meta, una persona busca el término principal en `mercadolibre.com.co` y
+    anota seis campos:
+    1. si existe el mismo producto (y con qué nombres);
+    2. el número de resultados;
+    3. el precio mínimo, mediano y máximo de los 10 primeros relevantes;
+    4. el mayor «+N vendidos» y cuántos vendedores tienen ≥ «+100»;
+    5. las estrellas y las 2–3 quejas más repetidas;
+    6. el envío (Full, gratis o internacional).
+  - Los datos se usan solo dentro de MSE; se guardan en `ad_probe` con `fuente='ml'`.
+  - **API:** solo si el dueño crea una app **y** Mercado Libre autoriza por escrito el uso de 5.4. En ese caso,
+    `/trends/MCO/<categoría>` y `/highlights` semanales como señal de necesidad por categoría. Nunca para buscar por
+    candidato ni para raspar.
+- **Experimento:** los 50 del piloto (D-625), en la misma sesión.
+  - Se informa la razón precio mediano de ML / costo en Dropi frente al precio sugerido del proveedor.
+  - Se informa cuántos «héroes» existen en ML con ≥ «+500 vendidos» en ≥ 3 vendedores.
+  - Éxito: ≤ 3 min por candidato y los 6 campos completos en ≥ 90 %.
+- **Costo:** 0 USD; ≈ 2.5 h humanas para los 50 (estimación).
+- **Estado:** propuesta. Actor: agente-investigacion-anuncios. Evidencia:
+  [research 08 §3.4, §5.2](../research/08-senales-externas-anuncios.md).
+
+## D-629 · 2026-09-30 · (propuesta) Qué no se hace y qué queda condicionado: sin API `ads_archive`, sin scraping propio ni por encargo, sin API de YouTube; herramienta de pago solo si el piloto no escala
+- **Contexto:** H-645, H-646, H-648, H-649.
+- **Decisión propuesta:**
+  1. **Se descartan:** la API `ads_archive` para CO (solo anuncios políticos); el scraping propio de la Biblioteca o de
+     Mercado Libre; los proveedores que raspan por encargo (SearchAPI, Apify); la API de YouTube para medir sentimiento
+     (sus políticas prohíben métricas derivadas).
+  2. **Herramienta de pago, condicionada:** un mes de Dropkiller (13.25–24.99 USD) o de Minea Starter (49) si el piloto
+     no escala o si el dueño quiere likes y comentarios. Se contrasta con las hojas manuales de D-625. Se adopta si
+     encuentra ≥ 80 % de los anunciantes vistos a mano y trae interacciones.
+  3. **Planificador de palabras clave de Google** (volumen absoluto por país) solo si el dueño abre una cuenta de
+     Google Ads.
+  4. Todo lo que exige cuenta, pago o riesgo contractual lo decide el dueño (research 08 §6).
+- **Estado:** propuesta. Actor: agente-investigacion-anuncios. Evidencia:
+  [research 08 §1.5, §4, §6](../research/08-senales-externas-anuncios.md).
