@@ -1,0 +1,29 @@
+
+## todo (60)
+sistema                               fuera P  fuera R    V P    V R    I P    I R  héroes ok  exact.
+tipo-v1                                 0.786    0.306  0.786  0.306   None   None   21/24      0.533
+tipo-v2                                 0.909    0.833  0.909  0.833   None   None   21/24       0.85
+tipo-v2 sin repuestos de vehículo       0.909    0.833  0.909  0.833   None   None   21/24       0.85
+
+## azar por categoría (60)
+sistema                               fuera P  fuera R    V P    V R    I P    I R  héroes ok  exact.
+tipo-v1                                 0.786    0.306  0.786  0.306   None   None   21/24      0.533
+tipo-v2                                 0.909    0.833  0.909  0.833   None   None   21/24       0.85
+tipo-v2 sin repuestos de vehículo       0.909    0.833  0.909  0.833   None   None   21/24       0.85
+
+## sin dudosos (55)
+sistema                               fuera P  fuera R    V P    V R    I P    I R  héroes ok  exact.
+tipo-v1                                 0.917    0.314  0.917  0.314   None   None   19/20      0.545
+tipo-v2                                 0.968    0.857  0.968  0.857   None   None   19/20      0.891
+tipo-v2 sin repuestos de vehículo       0.968    0.857  0.968  0.857   None   None   19/20      0.891
+
+## errores de tipo-v2 (etiqueta ≠ predicción)
+    2 V→H (v1 H) v1        orgonita árbol de la vida con cuarzos               
+    5 V→H (v1 H) v1        orgonita ojo de tigre arbol de la vida              
+    7 V→H (v1 H) v1        orgonita árbol de la vida cuarzo cristal            
+   11 V→H (v1 H) v1        sudadera oversize ufc                               
+   33 V→H (v1 H) v1        esquimal burbuja m                                 (dudoso) 
+   41 H→V (v1 V) v1        chaqueta semy reflectiva dama                      (dudoso) 
+   49 H→V (v1 V) v1        comedero alto en cerámica                           
+   51 H→V (v1 V) v1        plastilina play doy con moldes de dinos            (dudoso) 
+   58 V→H (v1 H) v1        títere motivo animales de peluche                   

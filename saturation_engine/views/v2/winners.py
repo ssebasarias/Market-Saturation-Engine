@@ -77,8 +77,11 @@ ORDERINGS = {
 M_ORDERINGS = ("score_m", "p_m", "score_type", "score_concept")
 #: ``?type_level=`` values (tipo-v1) and their order in ``score_type``.
 TYPE_LEVELS = ("low", "mid", "high")
-#: ``?type_kind=`` values (D-473): type group «de catálogo» or «héroe».
-TYPE_KINDS = ("catalog", "hero")
+#: ``?type_kind=`` values (D-473): type group «de catálogo» or «héroe»; ``insumo`` (tipo-v2, agente-catalogo-2): spare
+#: parts and B2B supplies, out of the default list like the catalogue types.
+TYPE_KINDS = ("catalog", "hero", "insumo")
+#: Kinds that ``?exclude_catalog=1`` takes out of the list (``?include_insumo=1`` keeps the insumos).
+EXCLUDED_KINDS = ("catalog", "insumo")
 #: ``?concept_level=`` values (concepto-v1, D-535) in ``score_concept`` order; ``unknown`` = measured, undetermined.
 CONCEPT_LEVELS = ("low", "mid", "high", "saturated")
 
@@ -492,9 +495,19 @@ class WinnersV2View(APIView):
         # own page, /api/v2/catalog/). Rows without a type group (not measured, no title vector) stay. The vista
         # "todos" (D-530) uses the same param — the frontend sends it by default there too, not a second flag.
         exclude_catalog = (params.get("exclude_catalog") or "").strip().lower() in ("1", "true", "yes")
+        # tipo-v2 (agente-catalogo-2): exclude_catalog also takes out the insumos (spare parts, agrochemicals, bulk
+        # materials) unless ?include_insumo=1; ?exclude_insumo=1 takes them out alone (with the catalogue shown).
+        include_insumo = (params.get("include_insumo") or "").strip().lower() in ("1", "true", "yes")
+        exclude_insumo = (params.get("exclude_insumo") or "").strip().lower() in ("1", "true", "yes")
+        dropped = set()
         if exclude_catalog and type_group is None:
-            qs = qs.filter(Q(type_kind__isnull=True) | ~Q(type_kind="catalog"))
-            value_q &= Q(type_kind__isnull=True) | ~Q(type_kind="catalog")
+            dropped |= {"catalog"} if include_insumo else set(EXCLUDED_KINDS)
+        if exclude_insumo and type_group is None and not include_insumo:
+            dropped.add("insumo")
+        if dropped:
+            keep_q = Q(type_kind__isnull=True) | ~Q(type_kind__in=sorted(dropped))
+            qs = qs.filter(keep_q)
+            value_q &= keep_q
         # competencia por concepto concepto-v1 (D-535, D-541): ?concept_level=low,mid (unknown = undetermined) and
         # ?max_concept_suppliers=N (only determined concepts); the explorer chips count with them too.
         qs_before_concept = qs
@@ -603,6 +616,7 @@ class WinnersV2View(APIView):
             meta["concept_counts"] = concept_counts(qs_before_concept)
         meta["group_catalog"] = bool(group_catalog and type_group is None)
         meta["exclude_catalog"] = bool(exclude_catalog and type_group is None)
+        meta["excluded_kinds"] = sorted(dropped)
         meta["type_group"] = type_group
         # vigencia del censo vig-v1 (H-544): version of the build (None = mark_vigencia never ran on it)
         meta["vigencia_version"] = (WinnerV2.objects.filter(build_version=build, vigencia_version__isnull=False)

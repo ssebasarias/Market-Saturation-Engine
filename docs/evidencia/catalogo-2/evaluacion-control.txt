@@ -1,0 +1,48 @@
+
+## todo (172)
+sistema                               fuera P  fuera R    V P    V R    I P    I R  héroes ok  exact.
+tipo-v1                                 0.786    0.306  0.786  0.306   None   None   21/24      0.533
+tipo-v2                                 0.818      0.5  0.818    0.5   None   None   20/24      0.633
+tipo-v2 sin repuestos de vehículo       0.818      0.5  0.818    0.5   None   None   20/24      0.633
+
+## plan-cabeza (72)
+sistema                               fuera P  fuera R    V P    V R    I P    I R  héroes ok  exact.
+tipo-v1                                  None     None   None   None   None   None    0/0        None
+tipo-v2                                  None     None   None   None   None   None    0/0        None
+tipo-v2 sin repuestos de vehículo        None     None   None   None   None   None    0/0        None
+
+## azar por categoría (100)
+sistema                               fuera P  fuera R    V P    V R    I P    I R  héroes ok  exact.
+tipo-v1                                 0.786    0.306  0.786  0.306   None   None   21/24      0.533
+tipo-v2                                 0.818      0.5  0.818    0.5   None   None   20/24      0.633
+tipo-v2 sin repuestos de vehículo       0.818      0.5  0.818    0.5   None   None   20/24      0.633
+
+## sin dudosos
+sistema                               fuera P  fuera R    V P    V R    I P    I R  héroes ok  exact.
+tipo-v1                                 0.917    0.314  0.917  0.314   None   None   19/20      0.545
+tipo-v2                                   0.9    0.514    0.9  0.514   None   None   18/20      0.655
+tipo-v2 sin repuestos de vehículo         0.9    0.514    0.9  0.514   None   None   18/20      0.655
+
+## errores de tipo-v2 (etiqueta ≠ predicción)
+    1 V→H (v1 H) v1        kit colgante y pulsera amatista                     
+    2 V→H (v1 H) v1        orgonita árbol de la vida con cuarzos               
+    3 V→H (v1 H) v1        equipo america combo cadena y pulsera               
+    5 V→H (v1 H) v1        orgonita ojo de tigre arbol de la vida              
+    7 V→H (v1 H) v1        orgonita árbol de la vida cuarzo cristal            
+   11 V→H (v1 H) v1        sudadera oversize ufc                               
+   14 V→H (v1 H) v1        poncho seleccion colombia                           
+   21 V→H (v1 H) v1        body vaquera jessie halloween                       
+   22 V→H (v1 H) v1        buso america de cali retro                          
+   28 V→H (v1 H) v1        buso america de cali retro                          
+   29 V→H (v1 H) v1        body harley queen halloween                         
+   30 V→H (v1 H) v1        medias locas stitch                                 
+   32 V→H (v1 H) v1        sleeping single mascotas m                          
+   33 V→H (v1 H) v1        esquimal burbuja m                                 (dudoso) 
+   34 H→V (v1 H) family    peluche choco bear con palmaditas automá            Peluches de juguete
+   41 H→V (v1 V) v1        chaqueta semy reflectiva dama                      (dudoso) 
+   49 H→V (v1 V) v1        comedero alto en cerámica                           
+   51 H→V (v1 V) v1        plastilina play doy con moldes de dinos            (dudoso) 
+   55 V→H (v1 H) v1        florero en arte cerámica minimalista                
+   56 V→H (v1 H) v1        referencia queen sandalia plana                     
+   58 V→H (v1 H) v1        títere motivo animales de peluche                   
+   59 V→H (v1 H) v1        lego flor con matero 257 pcs                        

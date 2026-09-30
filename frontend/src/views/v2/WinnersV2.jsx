@@ -140,6 +140,8 @@ export default function WinnersV2() {
   // D-515: the winners are «héroe» products; the catalogue types have their own page (/v2/catalogo). «incluir tipos de
   // catálogo» shows them here too, one card per type group
   const [withCatalog, setWithCatalog] = useState(false)
+  // tipo-v2 (agente-catalogo-2): repuestos, agroquímicos e insumos B2B (type_kind «insumo») fuera por defecto
+  const [withInsumo, setWithInsumo] = useState(false)
   const [typeGroup, setTypeGroup] = useState(null) // {id, noun, label}
   // D-530: "todos" muestra hasta los descartables por diseño (el dueño quiere ver el rango completo); este
   // interruptor los oculta (gate_passed aprobado: igual que "solo con valor" del explorador por m).
@@ -157,7 +159,7 @@ export default function WinnersV2() {
   useEffect(() => { fetchOverviewV2().then(setOv).catch(() => setOv(null)) }, [])
   useEffect(() => { setPage(1) }, [dq, status, basis, tier, dominio, categoriaParam, ordering, candidate, deliverable,
     maxSup, xOrdering, onlyValue, minP, minMargin, minMarginPct, maxPosition, dMinPrice, dMaxPrice, seen, scopeAll,
-    typeLevel, conceptLevel, withCatalog, typeGroup, hideDescartable, hideNoVistos])
+    typeLevel, conceptLevel, withCatalog, withInsumo, typeGroup, hideDescartable, hideNoVistos])
   useEffect(() => {
     // Cancel the previous request: a slower answer (or the 404 of page N with new filters, before the
     // page resets to 1) must not overwrite the newer one (H-195).
@@ -172,6 +174,8 @@ export default function WinnersV2() {
           type_group: typeGroup ? typeGroup.id : undefined,
           exclude_catalog: !withCatalog && !typeGroup ? 1 : undefined,
           group_catalog: withCatalog && !typeGroup ? 1 : undefined,
+          include_insumo: withInsumo && !withCatalog && !typeGroup ? 1 : undefined,
+          exclude_insumo: !withInsumo && withCatalog && !typeGroup ? 1 : undefined,
           concept_level: conceptLevel || undefined,
           deliverable: hideDescartable ? 1 : undefined,
           vigentes: hideNoVistos ? 1 : undefined, page,
@@ -187,6 +191,8 @@ export default function WinnersV2() {
           type_group: typeGroup ? typeGroup.id : undefined,
           exclude_catalog: !withCatalog && !typeGroup ? 1 : undefined,
           group_catalog: withCatalog && !typeGroup ? 1 : undefined,
+          include_insumo: withInsumo && !withCatalog && !typeGroup ? 1 : undefined,
+          exclude_insumo: !withInsumo && withCatalog && !typeGroup ? 1 : undefined,
           vigentes: hideNoVistos ? 1 : undefined, page,
         }
       : { q: dq, status, basis, tier, dominio, ordering, candidate, deliverable, page }
@@ -200,7 +206,7 @@ export default function WinnersV2() {
     return () => ctrl.abort()
   }, [dq, status, basis, tier, dominio, categoriaParam, ordering, candidate, deliverable, page, explorer, todos, maxSup,
     xOrdering, onlyValue, minP, minMargin, minMarginPct, maxPosition, dMinPrice, dMaxPrice, seen, scopeAll,
-    typeLevel, conceptLevel, withCatalog, typeGroup, hideDescartable, hideNoVistos])
+    typeLevel, conceptLevel, withCatalog, withInsumo, typeGroup, hideDescartable, hideNoVistos])
 
   // Chip counts (meta.explorer_counts) with the explorer's value filters, in both modes: one small request
   // (not for "todos": it has its own meta.nivel_resumen, fetched with the main list — no max_suppliers to send).
@@ -213,12 +219,14 @@ export default function WinnersV2() {
       categoria: explorer ? categoriaParam : undefined, type_level: explorer && typeLevel ? typeLevel : undefined,
       concept_level: explorer && conceptLevel ? conceptLevel : undefined,
       exclude_catalog: explorer && !withCatalog ? 1 : undefined,
+      include_insumo: explorer && withInsumo && !withCatalog ? 1 : undefined,
+      exclude_insumo: explorer && !withInsumo && withCatalog ? 1 : undefined,
     }, { signal: ctrl.signal })
       .then((d) => { if (!ctrl.signal.aborted) setCounts(d.explorer_counts || null) })
       .catch(() => {})
     return () => ctrl.abort()
   }, [maxSup, explorer, todos, minMargin, minMarginPct, maxPosition, dMinPrice, dMaxPrice, categoriaParam, typeLevel,
-    conceptLevel, withCatalog])
+    conceptLevel, withCatalog, withInsumo])
 
   const byStatus = (candidate ? ov?.winners?.candidates_by_status : ov?.winners?.by_status) || {}
   const noun = (todos || explorer) ? ['producto', 'productos'] : candidate ? ['ganador', 'ganadores'] : ['clúster', 'clústeres']
@@ -286,6 +294,11 @@ export default function WinnersV2() {
               <input type="checkbox" checked={withCatalog} onChange={(e) => setWithCatalog(e.target.checked)} />incluir tipos de catálogo
               {!withCatalog && data?.type_counts?.kind_catalog > 0 && <span className="v2-muted"> ({fmtN(data.type_counts.kind_catalog)} fuera)</span>}</label>
           )}
+          {data?.type_version && (data?.type_counts?.kind_insumo > 0 || withInsumo) && (
+            <label className="v2-check" title="Repuestos de una máquina o de un modelo de moto, agroquímicos y veterinarios, materiales a granel y componentes eléctricos: productos que compra un negocio o un técnico, no un cliente final (tipo-v2). Por defecto no salen; marcado: también aparecen aquí">
+              <input type="checkbox" checked={withInsumo} onChange={(e) => setWithInsumo(e.target.checked)} />incluir insumos y repuestos
+              {!withInsumo && data?.type_counts?.kind_insumo > 0 && <span className="v2-muted"> ({fmtN(data.type_counts.kind_insumo)} fuera)</span>}</label>
+          )}
           {(data?.concept_version || conceptLevel) && (
             <select value={conceptLevel} onChange={(e) => setConceptLevel(e.target.value)} aria-label="Proveedores del concepto"
               title="Proveedores que venden el concepto buscándolo como un dropshipper en Dropi (tipo de producto + lo que lo hace único, con sinónimos), en todo el catálogo">
@@ -344,6 +357,11 @@ export default function WinnersV2() {
             <label className="v2-check" title="Por defecto la lista solo tiene productos héroe; los tipos de catálogo (relojes, camisetas, bolsos… muchos modelos intercambiables) están en «Catálogo por tipo». Marcado: también aparecen aquí, una tarjeta por tipo">
               <input type="checkbox" checked={withCatalog} onChange={(e) => setWithCatalog(e.target.checked)} />incluir tipos de catálogo
               {!withCatalog && data?.type_counts?.kind_catalog > 0 && <span className="v2-muted"> ({fmtN(data.type_counts.kind_catalog)} fuera)</span>}</label>
+          )}
+          {data?.type_version && (data?.type_counts?.kind_insumo > 0 || withInsumo) && (
+            <label className="v2-check" title="Repuestos de una máquina o de un modelo de moto, agroquímicos y veterinarios, materiales a granel y componentes eléctricos: productos que compra un negocio o un técnico, no un cliente final (tipo-v2). Por defecto no salen; marcado: también aparecen aquí">
+              <input type="checkbox" checked={withInsumo} onChange={(e) => setWithInsumo(e.target.checked)} />incluir insumos y repuestos
+              {!withInsumo && data?.type_counts?.kind_insumo > 0 && <span className="v2-muted"> ({fmtN(data.type_counts.kind_insumo)} fuera)</span>}</label>
           )}
           {(data?.concept_version || conceptLevel) && (
             <select value={conceptLevel} onChange={(e) => setConceptLevel(e.target.value)} aria-label="Proveedores del concepto"
