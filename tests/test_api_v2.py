@@ -495,7 +495,7 @@ class WinnersV2Tests(V2Base):
         d = self.client.get("/api/v2/winners/?max_suppliers=3").json()
         assert d["type_version"] == "tipo-v1"
         assert d["type_counts"] == {"low": 1, "mid": 0, "high": 1, "none": 1, "kind_catalog": 1, "kind_hero": 1,
-                                    "kind_none": 1, "catalog_groups": 1}
+                                    "kind_insumo": 0, "kind_none": 1, "catalog_groups": 1}
         assert [c["cluster_id"] for c in d["results"]] == [f, b, f9]  # default order unchanged
         card = {c["cluster_id"]: c for c in d["results"]}[f]
         tcomp = card["type_competition"]
@@ -655,6 +655,31 @@ class WinnersV2Tests(V2Base):
         assert self.client.get("/api/v2/catalog/?q=reloj").json()["count"] == 0
         for qs in ("max_suppliers=9", "ordering=bogus", "min_margin=x"):
             assert self.client.get(f"/api/v2/catalog/?{qs}").status_code == 400, qs
+
+    def test_insumo_kind_out_of_the_default_list_and_filter(self):
+        # tipo-v2 (agente-catalogo-2): type_kind «insumo» (spare parts, agrochemicals…) leaves the default list with
+        # exclude_catalog=1, comes back with include_insumo=1 and is listed alone with type_kind=insumo
+        self._explorer_rows()
+        f, b, f9 = self.c_fountain.pk, self.c_brush.pk, self.c_f9.pk
+        self._set_type(self.w_fountain, 120, "high", group=5, kind="catalog")
+        self._set_type(self.w_brush, 3, "low", group=1_100_001, kind="insumo")
+        self._set_type(self.w_f9, 4, "low", group=6, kind="hero")
+        d = self.client.get("/api/v2/winners/?max_suppliers=3&exclude_catalog=1").json()
+        assert [c["cluster_id"] for c in d["results"]] == [f9]
+        assert d["excluded_kinds"] == ["catalog", "insumo"] and d["type_counts"]["kind_insumo"] == 1
+        assert d["explorer_counts"]["3"] == {"view": 1, "deliverable": 1}
+        assert self.ids("/api/v2/winners/?max_suppliers=3&exclude_catalog=1&include_insumo=1") == [b, f9]
+        assert self.ids("/api/v2/winners/?max_suppliers=3&exclude_insumo=1") == [f, f9]
+        assert self.ids("/api/v2/winners/?max_suppliers=3&type_kind=insumo") == [b]
+        assert self.ids("/api/v2/winners/?max_suppliers=3") == [f, b, f9]  # without exclusions: every row
+        # scope=todos: the default view (exclude_catalog=1) drops it; the filter lists it
+        assert b not in self.ids("/api/v2/winners/?scope=todos&exclude_catalog=1")
+        assert self.ids("/api/v2/winners/?scope=todos&type_kind=insumo") == [b]
+        # the insumo groups on the catalogue page
+        d = self.client.get("/api/v2/catalog/?kind=insumo").json()
+        assert d["count"] == 1 and d["kind"] == "insumo" and d["results"][0]["type_group"] == 1_100_001
+        assert self.client.get("/api/v2/catalog/").json()["count"] == 1  # the catalogue groups (fountain)
+        assert self.client.get("/api/v2/catalog/?kind=hero").status_code == 400
 
     def test_invalid_params_are_400(self):
         for qs in ("status=FOO", "tier=HUGE", "min_p=abc", "min_p=1.5", "ordering=bogus"):

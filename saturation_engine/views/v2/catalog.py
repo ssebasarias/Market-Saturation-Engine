@@ -37,8 +37,12 @@ class CatalogTypesV2View(APIView):
         params = request.query_params
         build = resolve_build(request)
         errors: dict[str, str] = {}
-        qs = WinnerV2.objects.filter(cluster__build_version=build, type_kind="catalog", sat_view_m__isnull=False) \
-            if build else WinnerV2.objects.none()
+        # ?kind=insumo (tipo-v2, agente-catalogo-2): the insumo groups (spare parts, agrochemicals…) instead
+        kind = (params.get("kind") or "catalog").strip().lower()
+        if kind not in ("catalog", "insumo"):
+            errors["kind"] = "Use catalog o insumo."
+        qs = WinnerV2.objects.filter(cluster__build_version=build, type_kind=kind, sat_view_m__isnull=False) \
+            if build and not errors else WinnerV2.objects.none()
         raw_m = (params.get("max_suppliers") or "").strip()
         m = None
         if raw_m:
@@ -77,7 +81,7 @@ class CatalogTypesV2View(APIView):
         type_version = (WinnerV2.objects.filter(build_version=build, type_version__isnull=False)
                         .values_list("type_version", flat=True).first() if build else None)
         paginator = V2Pagination(meta={"build_version": build, "type_version": type_version, "max_suppliers": m,
-                                       "ordering": ordering})
+                                       "ordering": ordering, "kind": kind})
         page = paginator.paginate_queryset(groups, request, view=self)
         ids = [g["type_group"] for g in page]
         # representative of each group: its best model by value (the card image and title)
