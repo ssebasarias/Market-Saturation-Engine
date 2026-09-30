@@ -104,7 +104,8 @@ estaban en D-012 (H-145).
 | agente-cola-dropi (pares de etiquetas a partir de las sondas de Dropi; lote `b10`) | H-605…H-609 | D-585…D-589 | `docs/evidencia/2026-09-30-cola-dropi.md` |
 | agente-catalogo-2 (líneas de variedad de un mismo proveedor —fundas por modelo, vinilos, llaveros, libros, estampados— como catálogo; insumos y repuestos B2B) | H-610…H-614 | D-590…D-594 | `docs/evidencia/2026-09-30-catalogo-2.md` |
 | agente-identidad-3 (cuentas gemelas que publican los mismos productos: `sg-v3`) | H-615…H-619 | D-595…D-599 | `docs/evidencia/2026-09-30-identidad-3.md` |
-| **libres** | **H-155…H-159, H-177…H-179, H-620 en adelante** | **D-090…D-099, D-135…D-139, D-166…D-169, D-600 en adelante** | — |
+| agente-refresco-cv29 (build `cv2.9`: `bands-v5` + `cluster-v2` + `sg-v3` + etiquetas `b10`, datos de la pasada 3) | H-620…H-629 | D-600…D-609 | `docs/evidencia/2026-09-30-refresco-cv2.9.md` |
+| **libres** | **H-155…H-159, H-177…H-179, H-630 en adelante** | **D-090…D-099, D-135…D-139, D-166…D-169, D-610 en adelante** | — |
 
 Una sesión nueva pide un rango libre al orquestador (o al dueño) y lo anota en esta tabla **antes** de escribir
 el primer ID. Si dos entradas comparten ID por error (ya pasó con H-003, ver H-146), no se renumera la antigua: se

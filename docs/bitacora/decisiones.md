@@ -2759,3 +2759,12 @@ Formato: **ID · Fecha · Título** → Contexto / Opciones / Decisión / Eviden
     de 4 cuentas.
 - **Medición:** con una muestra que no sea la de H-616, para no medir con los mismos ojos.
 - **Estado:** propuesta. Actor: agente-identidad-3.
+
+## D-575 · 2026-09-30 · Receta de `cv2.9`: adopta D-511, D-525, D-528, D-595, D-596, D-598 y el lote `b10`
+- `cv2.9` se construye con los datos que queden cargados al terminar la pasada 3, usando `--created-before` en el corte.
+- Identidad `sg-v3` (D-595, D-596, D-598), escrita con `--replace-version` justo antes del build.
+- `--bands bands-v5 --cluster cluster-v2` (D-511, D-525), con las etiquetas CLAUDE vigentes (4,812, `b10` incluido). Antes se importan las 275 etiquetas ciegas del enlace si aún no están (D-528).
+- Scorer `ps2` y `ranking-v4f` con el explorador `sat-v1` y su compuerta.
+- Después se aplican tipo, concepto, marca, vigencia y foto.
+- No se publica sin comparar la cabeza con `cv2.8` y sin que el orquestador la cruce con Dropi (D-522).
+- Por qué: H-545…H-549 (sobre-partición), H-595 (`b10`) y H-615…H-619 (cuentas gemelas).
