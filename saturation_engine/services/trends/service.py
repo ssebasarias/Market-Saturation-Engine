@@ -113,11 +113,13 @@ def fetch_candidate(cand: Mapping, client: TrendsClient, cfg: Mapping = TRENDS_V
             if _cached_status(q, cfg) == "ok":
                 return out
             continue
+        n0 = client.n_requests
         try:
             row = fetch_query(q, client, cfg)
         except TrendsError as e:  # RateLimited incluido: se guarda como fallido y se sigue con el siguiente
             row = {"query": query_key(q), "geo": cfg["geo"], "version": cfg["version"], "anchor": cfg["anchor"],
-                   "status": "fallido", "error": f"{type(e).__name__}: {e}"[:500]}
+                   "status": "fallido", "error": f"{type(e).__name__}: {e}"[:500],
+                   "n_requests": client.n_requests - n0}
         row["context"] = {"role": role, "try": i + 1, **{k: cand.get(k) for k in (
             "winner_id", "cluster_id", "build_version", "category", "category_asked", "position", "title", "nivel",
             "n_suppliers", "concept_suppliers", "concept_level", "concept_kind")}}
