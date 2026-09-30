@@ -1,0 +1,42 @@
+pid | rank_v2 | conc | consultas | costo | uds | titulo
+1744080 | 3 | 26 | ["base maquillaje"] | 15970.0 | 46.0 | 135099- BASE DE MAQUILLAJE SERUM 10
+535357 | 32 | 667 | ["cepillo", "brush"] | 11502.0 | 162.0 | SET X3 DE CEPILLOS CLEANHOME
+357473 | 38 | 64 | ["despigmentante"] | 14000.0 | 662.0 | DESPIGMENTANTE MUQI + OBSEQUIO
+2132277 | 40 | 45 | ["camiseta oversize", "franela oversize"] | 39900.0 | 62.0 | Camiseta Oversize Michael Jackson™ –  Re
+2113545 | 70 | 7 | ["vigorizante"] | 14000.0 | 483.0 | ToroX Vigorizante 125mL
+1085004 | 90 | 10 | ["magnesio ashwagandha"] | 18000.0 | 100.0 | super  magnesio  y ashwagandha IMVIMA
+1924860 | 128 | 25 | ["pajaro"] | 13500.0 | 2000.0 | Dropi cuporiginal pájaro macuaconamuleto
+792713 | 197 | 48 | ["carro moto"] | 8000.0 | 717.0 | ANTIOXIDO CARRO Y MOTO WINOXID
+1383693 | 1532 | 364 | ["cocina"] | 21850.0 | 10.0 | DUO COCINA ESPECIAL pv
+2071833 | 1539 | 19 | ["pandora"] | 16500.0 | 266.0 | PANDORA + REGALO (ACCESORIO CABELLO)
+746440 | 1551 | 22 | ["barcelona"] | 50000.0 | 3.0 | BARCELONA 1 - BLANCA
+2100437 | 1555 | 12 | ["escurridor magico"] | 10000.0 | 150.0 | ESCURRIDOR MÁGICO DE SILICONA D05 - 36CM
+1951232 | 1596 | 46 | ["vital"] | 44000.0 | 1000.0 | COMBO VITAL  KIT
+1756185 | 1597 | 7 | ["trampas raton"] | 18000.0 | 438.0 | Trampas Ratones Ratas y Roedores + Cebo
+2129937 | 1646 | 12 | ["escurridor magico"] | 11000.0 | 200.0 | ESCURRIDOR MÁGICO DE SILICONA D04 - 48CM
+2253773 | 1657 | 25 | ["guantes artritis", "artritis"] | 15000.0 | 44.0 | GUANTES PARA ARTRITIS PIEL
+2099528 | 1662 | 22 | ["gomas colageno", "gomitas colageno"] | 19500.0 | 6.0 | Gomas de Colágeno Hidrolizado Zupi
+730745 | 1667 | 27 | ["peine plancha"] | 21000.0 | 22.0 | Peine Plancha Alisador Antifrizz
+1896621 | 1691 | 13 | ["afilador brocas"] | 18000.0 | 46.0 | AFILADOR DE BROCAS
+1903356 | 1695 | 19 | ["pandora"] | 18000.0 | 360.0 | PANDORA CON REGALO
+1869940 | 1710 | 94 | ["doble faz"] | 25000.0 | 3.0 | ESQUIMAL DOBLE FAZ (M)
+2096351 | 1823 | 202 | ["pestañas"] | 12000.0 | 21.0 | SET DE PESTAÑAS MAS PEGANTE A2503-2008
+640519 | 1889 | 113 | ["tonico"] | 17550.0 | 31.0 | Tónico Mechudos   X110ml
+1921983 | 1894 | 25 | ["aceite jengibre", "jengibre"] | 14000.0 | 190.0 | ACEITE JENGIBRE+GUASHA COMBO QUEMA GRASA
+2265005 | 1955 | 154 | ["bella"] | 34500.0 | 15.0 | 1 BELLA PIEL300ML+BELLA SKIN FRESA 100X2
+2161426 | 2073 | 37 | ["pistola remachadora"] | 32000.0 | 98.0 | Pistola remachadora mas 10 clavos
+2199440 | 2118 | 22 | ["cera cabello"] | 18500.0 | 1.0 | Cera Para Cabello Gentleman's Club
+2144075 | 2220 | 11 | ["montura"] | 21000.0 | 5.0 | MONTURA EVORA
+992251 | 2247 | 121 | ["basicas"] | 36000.0 | 315.0 | combo basicas
+2086487 | 2458 | 17 | ["labial magico"] | 8500.0 | 101.0 | Labial Magico Gloss Flor Encapsulada
+1747685 | 2628 | 17 | ["serum cafeina", "suero cafeina", "cafeina"] | 15500.0 | 83.0 | SERUM CAFEINA 5% – GEL CONTORNO DE OJOS
+776500 | 2629 | 10 | ["golden lure", "lure"] | 24000.0 | 2.0 | GOLDEN LURE BLANCA + VIVIDADAME X3
+446504 | 2723 | 12 | ["jabon arroz"] | 25500.0 | 7.0 | jabón de arroz super premium pack x 3
+2028113 | 2764 | 48 | ["cabina"] | 80000.0 | 1.0 | Cabina de sonido 6 pulgadas
+2119712 | 2837 | 31 | ["cofre"] | 28000.0 | 48.0 | cofre regalo mama deco
+2161363 | 2852 | 25 | ["crecimiento cabellos"] | 39900.0 | 10.0 | Combox4 Crecimiento Cabellos oscuros
+2223853 | 2874 | 10 | ["medicube"] | 20000.0 | 162.0 | Medicube Desodorante Roll-on 120ml
+2109206 | 3754 | 176 | ["gomas", "gomitas"] | 25000.0 | 8.0 | Goma pro
+1920426 | 4021 | 11 | ["enhebrador"] | 31580.0 | 10.0 | Enhebrador automático para máquina de co
+647520 | 4688 | 352 | ["base"] | 18600.0 | 11.0 | BASE MAGICA CON PROTECTOR SOLAR SPF15
+-- 40 filas

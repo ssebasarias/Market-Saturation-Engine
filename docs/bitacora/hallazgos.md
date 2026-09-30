@@ -3021,3 +3021,10 @@ Tamaño máximo de clúster según el método (T12):
   - los EAN son del producto (perfumerías 527312 / 645088: 128 iguales);
   - los códigos `bqy…` de CEREZA, Quimera e IMPORTADORA MATTY pueden venir del catálogo de un mayorista.
 - Evidencia: [§4, §6](../evidencia/2026-09-30-identidad-3.md).
+
+## H-596 · 2026-09-30 · [Héroes escondidos] Segunda tanda de la cola D-555 (11 productos con demanda): ningún rescatado; el concepto acertaba
+- Cola: `sonda-dropi-30/heroes-escondidos-2.sql` y `.txt`; búsquedas en `lote4-heroes-escondidos-2.json`.
+- **Saturados de verdad**, con el mismo uso en muchas identidades: escurridor de silicona, guantes para artritis (8), afilador de brocas (15+), pistola remachadora (15+), labial mágico con flor (8+), aceite de jengibre, enhebrador.
+- **Medicube:** la marca la venden muchos (full kbellos y otros), aunque el roll-on solo full kbellos.
+- **Casi únicos:** antióxido WINOXID (1 parecido) y el accesorio Pandora (1 por nombre).
+- Rendimiento de la cola: 2 de 8 en la primera tanda (H-577) y 0 de 11 en esta. Es rara y cara: hay que priorizarla por uso distintivo (una palabra de uso en el título que el concepto no cuenta), no solo por demanda.
