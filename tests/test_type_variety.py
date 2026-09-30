@@ -286,3 +286,27 @@ def test_command_tipo_v2_is_idempotent_and_reversible(v2_build):
     call_command("score_type_competition", "--build", V2_BUILD, "--type-version", "tipo-v2", "--undo")
     assert _kinds() == before
     assert "v1" not in WinnerV2.objects.get(cluster=v2_build[310]).type_breakdown
+
+
+@pytest.mark.parametrize("title,cat,family", [
+    ("jarrón decorativo minimalista rosa", "Hogar", "decoracion"),
+    ("centro de mesa decorativo circular", "Hogar", "decoracion"),
+    ("fruta manzana decorativa de cerámica", "Hogar", "decoracion"),
+    ("proyector navideño multi figuras", "Navidad", None),  # a gadget
+    ("juego spot it navideño con lata", "Navidad", None),  # a game
+    ("lampara decorativa de mesa", "Hogar", None), ("reloj de pared decorativo", "Hogar", None),
+    ("organizador decorativo de maquillaje", "Hogar", None),
+])
+def test_decor_family(title, cat, family):
+    assert v.family_of(title, cat) == family
+
+
+def test_agro_supplier_items():
+    ins = [("agro", "herbicida")] * 12 + [None] * 20
+    assert v.agro_suppliers([1] * 32, ins) == {1}  # 12 of 32 = 37 %
+    assert v.agro_suppliers([1] * 60, ins + [None] * 28) == set()  # 12 of 60 = 20 %
+    for title in ("sobre maiz vitaminico x10 tabletas", "caja enrovet 50mg x10 tabletas", "beltur multivitaminico "
+                  "complejo b", "matarriera mata hormigas", "colivet inyectable"):
+        assert v.agro_supplier_item(title), title
+    for title in ("motosierra 2t 72cc espada 30", "candado intemperie negro thor", "llave lvpl pared fija cromada"):
+        assert v.agro_supplier_item(title) is None, title

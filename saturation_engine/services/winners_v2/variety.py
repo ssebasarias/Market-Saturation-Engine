@@ -65,6 +65,8 @@ TYPE_V2: dict = {
     "group_base_line": 2_000_000,
     "vehicle_parts": True,  # insumo «vehiculo»: parts that fit one motorcycle or car model
     "assortment_min": 8,  # supplier assortments of a fashion / jewelry / decor noun (0 = off)
+    "agro_supplier_min": 10,  # agro-veterinary stores: ≥ 10 agro listings …
+    "agro_supplier_share": 0.25,  # … and ≥ 25 % of the identity's listings (0 = off)
 }
 
 _TOKEN_RE = re.compile(r"[a-zñ0-9]+")
@@ -197,6 +199,7 @@ FAMILIES = {f.key: f for f in (
     Family("ropa_cama", "Ropa de cama y tendidos", 11),
     Family("peluches", "Peluches de juguete", 12),
     Family("bisuteria", "Bisutería y joyería", 13),
+    Family("decoracion", "Decoración: floreros, centros de mesa, adornos", 14),
 )}
 _CASE_NOUNS = _set("funda fundas carcasa carcasas case cases forro forros estuche estuches protector protectores cover "
                    "bumper vidrio mica")
@@ -247,6 +250,16 @@ _PLUSH = _set("peluche peluches")
 _PLUSH_NOT = _set("respira respiracion dormir relajante calmante ruido proyector grabadora interactivo musical luz "
                   "calentador bolsa agua camina salta sonido mueve colorear apego mordedor convertible estres "
                   "palmaditas automatico automatica arrullador arrulla calma")
+#: Decor pieces: a vase, a centrepiece, an ornament, artificial flowers (many interchangeable designs).
+_DECOR_HEAD = _set("florero floreros jarron jarrones portavela portavelas adorno adornos escultura esculturas figura "
+                   "figuras centro arreglo arreglos flor flores planta plantas jardin jardines")
+_DECOR_WORDS = _set("decorativo decorativa decorativos decorativas decoracion artificial artificiales navideno "
+                    "navidena navidenos navidenas")
+#: Decor words on a product with a function (a lamp, a clock, an organizer, a mirror, a bin) do not make it decor.
+_DECOR_NOT = _set("lampara lamparas luz luces reloj organizador organizadores espejo caneca papelera cesta canasta "
+                  "perchero repisa estante soporte dispensador humidificador difusor ambientador proyector juego "
+                  "juegos sonido musical bailarin")
+_DECOR_CATEGORIES = frozenset({"Hogar", "Natural Home", "Navidad", "Otro"})
 _STATIONERY = _set("cuaderno cuadernos block carpeta carpetas lamina acetato colores lapiz lapices boligrafo marcador "
                    "marcadores resaltador cartulina papel pliego regla borrador tijeras")
 
@@ -311,6 +324,12 @@ def family_of(title: str | None, category: str | None = None) -> str | None:
     lead3 = set(_first_content(ws, n=3))
     if (lead3 & _JEWELRY or (category == "Bisutería" and "cadena" in lead3)) and not (wset & _JEWELRY_NOT):
         return "bisuteria"
+    if not (wset & _DECOR_NOT) and (
+            (head in _DECOR_HEAD and (wset & _DECOR_WORDS or head in _set("florero floreros jarron jarrones "
+                                                                           "portavela portavelas adorno adornos")
+                                      or (head == "centro" and "mesa" in wset)))
+            or (category in _DECOR_CATEGORIES and wset & _DECOR_WORDS and head not in _set("kit set combo"))):
+        return "decoracion"
     return None
 
 
@@ -493,6 +512,46 @@ def insumo_of(title: str | None, category: str | None = None, *, vehicle: bool =
         if w == "x" and ws[i + 1].isdigit() and int(ws[i + 1]) >= 25 and i + 2 < len(ws) and ws[i + 2] in _BULK_LENGTH:
             return "granel", f"x {ws[i + 1]} {ws[i + 2]}"
     return None
+
+
+#: An identity whose catalogue is ≥ ``agro_supplier_share`` agrochemicals / vet drugs (with ≥ ``agro_supplier_min`` of
+#: them) is an agro-veterinary store: its listings with a dose or a pack («x10 tabletas», «x 50ml»), vitamins or pest
+#: killers are supplies too (Zupertools: «Sobre maíz vitamínico x10 tabletas», «Beltur multivitamínico»), not its
+#: tools, padlocks or hardware.
+_AGRO_ITEM_WORDS = _set("vitaminico vitaminica vitaminas multivitaminico vitaminado tabletas ovulos inyectable "
+                        "sobre sobres bolo frasco dosis mata matarriera cebo hormiguicida raticida")
+_AGRO_DOSE_RE = re.compile(r"^(?:x\d+|\d+(?:ml|gr|g|kg|cc|mg|ui|lt|l))$")
+_AGRO_ITEM_NOT = _set("""
+motosierra guadana guadanadora fumigadora candado llave malla pala machete bomba taladro pulidora manguera tijera
+tijeras serrucho martillo alicate destornillador bota botas guante guantes
+""")
+
+
+def agro_supplier_item(title: str | None) -> str | None:
+    """The reason a listing of an agro-veterinary store is a supply (a dose, a pack, a vitamin, a pest killer), or
+    None. Pure."""
+    ws = tokens(title)
+    if not ws or set(ws) & _AGRO_ITEM_NOT:
+        return None
+    hit = set(ws) & _AGRO_ITEM_WORDS
+    if hit:
+        return sorted(hit)[0]
+    for i, w in enumerate(ws):
+        if _AGRO_DOSE_RE.match(w) or (w == "x" and i + 1 < len(ws) and ws[i + 1].isdigit()):
+            return "dosis"
+    return None
+
+
+def agro_suppliers(identities: Sequence[int], insumos: Sequence[tuple[str, str] | None], *, min_items: int = 10,
+                   min_share: float = 0.25) -> set[int]:
+    """Identities whose listings are ≥ ``min_share`` agro supplies, with ≥ ``min_items`` of them. Pure."""
+    tot: Counter = Counter()
+    agro: Counter = Counter()
+    for ident, ins in zip(identities, insumos):
+        tot[int(ident)] += 1
+        if ins and ins[0] == "agro":
+            agro[int(ident)] += 1
+    return {i for i, n in agro.items() if n >= min_items and n / tot[i] >= min_share}
 
 
 # ── variety slots and templates (supplier lines) ─────────────────────────────
@@ -819,6 +878,14 @@ def measure(build: str, cfg: Mapping = TYPE_V2, *, identity_version: str | None 
     families = [family_of(t, c) for t, c in zip(uni.titles, cats)]
     veh = bool(cfg.get("vehicle_parts", True))
     insumos = [insumo_of(t, c, vehicle=veh) for t, c in zip(uni.titles, cats)]
+    agro_ids = agro_suppliers(uni.identities.tolist(), insumos, min_items=int(cfg.get("agro_supplier_min", 10)),
+                              min_share=float(cfg.get("agro_supplier_share", 0.25))) \
+        if cfg.get("agro_supplier_min") else set()
+    for r, ident in enumerate(uni.identities.tolist()):
+        if insumos[r] is None and int(ident) in agro_ids:
+            why = agro_supplier_item(uni.titles[r])
+            if why:
+                insumos[r] = ("agro", f"proveedor agro-veterinario: {why}")
     blocked = [bool(has_hero_hook(t)) or ins is not None for t, ins in zip(uni.titles, insumos)]
     line_of, lines = find_lines(uni.identities.tolist(), uni.titles, min_models=int(cfg["line_min_models"]),
                                 min_variety=int(cfg["line_min_variety"]), blocked=blocked)
@@ -862,7 +929,7 @@ def measure(build: str, cfg: Mapping = TYPE_V2, *, identity_version: str | None 
             rows_of.get(int(cid), []), title=title, category=cat, families=families, insumos=insumos,
             line_of=line_of, lines=lines, v1_kind=k, v1_group_titles=group_titles.get(int(g)) if g is not None
             else None, cfg=cfg, supplier_names=names)
-    info = {"identity_version": ver, "universe": uni.group_info, "winners": len(win),
+    info = {"identity_version": ver, "universe": uni.group_info, "winners": len(win), "agro_suppliers": len(agro_ids),
             "listings_family": sum(1 for f in families if f), "listings_insumo": sum(1 for i in insumos if i),
             "lines": len(lines), "listings_in_lines": sum(1 for x in line_of if x >= 0)}
     return V2Run(build=build, cfg=dict(cfg), decisions=decisions, v1=v1, lines=lines, info=info,
