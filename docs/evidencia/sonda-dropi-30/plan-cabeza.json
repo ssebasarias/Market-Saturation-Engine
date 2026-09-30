@@ -1,0 +1,1442 @@
+[
+ {
+  "categoria": "Belleza",
+  "cluster_id": 707005,
+  "pid": 2026715,
+  "titulo": "juan del dinero original + amuleto",
+  "nivel": "muy_baja",
+  "costo": 14000.0,
+  "brand": null,
+  "concepto": "juan dinero",
+  "consultas": [
+   {
+    "mode": "cls",
+    "q": "juan dinero amuleto"
+   },
+   {
+    "mode": "sem",
+    "q": "juan del dinero original amuleto"
+   }
+  ]
+ },
+ {
+  "categoria": "Belleza",
+  "cluster_id": 697286,
+  "pid": 1963490,
+  "titulo": "pincel angular makeup factory",
+  "nivel": "muy_baja",
+  "costo": 14040.0,
+  "brand": null,
+  "concepto": "pincel angular",
+  "consultas": [
+   {
+    "mode": "cls",
+    "q": "pincel angular makeup"
+   },
+   {
+    "mode": "sem",
+    "q": "pincel angular makeup factory"
+   }
+  ]
+ },
+ {
+  "categoria": "Belleza",
+  "cluster_id": 724429,
+  "pid": 2143614,
+  "titulo": "lip gloss magic cherry girl huda matte",
+  "nivel": "muy_baja",
+  "costo": 8000.0,
+  "brand": "girl huda",
+  "concepto": "lip gloss magic",
+  "consultas": [
+   {
+    "mode": "cls",
+    "q": "lip gloss magic"
+   },
+   {
+    "mode": "sem",
+    "q": "lip gloss magic cherry girl huda matte"
+   }
+  ]
+ },
+ {
+  "categoria": "Belleza",
+  "cluster_id": 695621,
+  "pid": 1948977,
+  "titulo": "pure dreams mini splash",
+  "nivel": "muy_baja",
+  "costo": 12000.0,
+  "brand": null,
+  "concepto": "pure splash",
+  "consultas": [
+   {
+    "mode": "cls",
+    "q": "pure dreams mini"
+   },
+   {
+    "mode": "sem",
+    "q": "pure dreams mini splash"
+   }
+  ]
+ },
+ {
+  "categoria": "Belleza",
+  "cluster_id": 724926,
+  "pid": 2145907,
+  "titulo": "shimmer body mist coconut 200ml gembliss",
+  "nivel": "muy_baja",
+  "costo": 18000.0,
+  "brand": "shimmer body",
+  "concepto": "body shimmer",
+  "consultas": [
+   {
+    "mode": "cls",
+    "q": "shimmer body mist"
+   },
+   {
+    "mode": "sem",
+    "q": "shimmer body mist coconut 200ml gembliss"
+   }
+  ]
+ },
+ {
+  "categoria": "Belleza",
+  "cluster_id": 726675,
+  "pid": 2154722,
+  "titulo": "bolsa en yute mirka",
+  "nivel": "muy_baja",
+  "costo": 19792.0,
+  "brand": "mirka",
+  "concepto": "bolsa yute",
+  "consultas": [
+   {
+    "mode": "cls",
+    "q": "bolsa yute mirka"
+   },
+   {
+    "mode": "sem",
+    "q": "bolsa en yute mirka"
+   }
+  ]
+ },
+ {
+  "categoria": "Belleza",
+  "cluster_id": 731860,
+  "pid": 2182308,
+  "titulo": "skala tratamiento gelatina x1000gr",
+  "nivel": "muy_baja",
+  "costo": 25000.0,
+  "brand": "skala",
+  "concepto": "skala gelatina",
+  "consultas": [
+   {
+    "mode": "cls",
+    "q": "skala tratamiento gelatina"
+   },
+   {
+    "mode": "sem",
+    "q": "skala tratamiento gelatina x1000gr"
+   }
+  ]
+ },
+ {
+  "categoria": "Belleza",
+  "cluster_id": 724355,
+  "pid": 2143250,
+  "titulo": "pestañina con ácido hialurónico + aplica",
+  "nivel": "muy_baja",
+  "costo": 9900.0,
+  "brand": null,
+  "concepto": "pestañina acido",
+  "consultas": [
+   {
+    "mode": "cls",
+    "q": "pestanina acido hialuronico"
+   },
+   {
+    "mode": "sem",
+    "q": "pestanina con acido hialuronico aplica"
+   }
+  ]
+ },
+ {
+  "categoria": "Belleza",
+  "cluster_id": 679286,
+  "pid": 1839443,
+  "titulo": "exfoliante de naranja durazno 1000ml",
+  "nivel": "muy_baja",
+  "costo": 21500.0,
+  "brand": null,
+  "concepto": "exfoliante durazno",
+  "consultas": [
+   {
+    "mode": "cls",
+    "q": "exfoliante naranja durazno"
+   },
+   {
+    "mode": "sem",
+    "q": "exfoliante de naranja durazno 1000ml"
+   }
+  ]
+ },
+ {
+  "categoria": "Belleza",
+  "cluster_id": 708305,
+  "pid": 2036035,
+  "titulo": "jabón despicmentant aclarante de glúteos",
+  "nivel": "muy_baja",
+  "costo": 7800.0,
+  "brand": "despicmentant",
+  "concepto": "jabon despigmentante",
+  "consultas": [
+   {
+    "mode": "cls",
+    "q": "jabon despicmentant aclarante"
+   },
+   {
+    "mode": "sem",
+    "q": "jabon despicmentant aclarante de gluteos"
+   }
+  ]
+ },
+ {
+  "categoria": "Belleza",
+  "cluster_id": 646600,
+  "pid": 987008,
+  "titulo": "dropi cup jabon de feromonas for her",
+  "nivel": "muy_baja",
+  "costo": 13000.0,
+  "brand": null,
+  "concepto": "jabon feromonas",
+  "consultas": [
+   {
+    "mode": "cls",
+    "q": "jabon feromonas for"
+   },
+   {
+    "mode": "sem",
+    "q": "dropi cup jabon de feromonas for her"
+   }
+  ]
+ },
+ {
+  "categoria": "Belleza",
+  "cluster_id": 646601,
+  "pid": 987012,
+  "titulo": "dropi cup jabon de feromonas for men",
+  "nivel": "muy_baja",
+  "costo": 13000.0,
+  "brand": null,
+  "concepto": "jabon feromonas",
+  "consultas": [
+   {
+    "mode": "cls",
+    "q": "jabon feromonas for"
+   },
+   {
+    "mode": "sem",
+    "q": "dropi cup jabon de feromonas for men"
+   }
+  ]
+ },
+ {
+  "categoria": "Bienestar",
+  "cluster_id": 737065,
+  "pid": 2208510,
+  "titulo": "circulan x1000 ml total nuticion",
+  "nivel": "muy_baja",
+  "costo": 16000.0,
+  "brand": null,
+  "concepto": "total circulan",
+  "consultas": [
+   {
+    "mode": "cls",
+    "q": "circulan ml total"
+   },
+   {
+    "mode": "sem",
+    "q": "circulan x1000 ml total nuticion"
+   }
+  ]
+ },
+ {
+  "categoria": "Bienestar",
+  "cluster_id": 729641,
+  "pid": 2170771,
+  "titulo": "santa cruz paleo zinc + cooper caps",
+  "nivel": "muy_baja",
+  "costo": 24000.0,
+  "brand": "cooper",
+  "concepto": "santa cruz",
+  "consultas": [
+   {
+    "mode": "cls",
+    "q": "santa cruz paleo"
+   },
+   {
+    "mode": "sem",
+    "q": "santa cruz paleo zinc cooper caps"
+   }
+  ]
+ },
+ {
+  "categoria": "Bienestar",
+  "cluster_id": 736419,
+  "pid": 2206040,
+  "titulo": "acondicionador biotina colageno elasti",
+  "nivel": "muy_baja",
+  "costo": 17600.0,
+  "brand": "elasti",
+  "concepto": "acondicionador biotina",
+  "consultas": [
+   {
+    "mode": "cls",
+    "q": "acondicionador biotina colageno"
+   },
+   {
+    "mode": "sem",
+    "q": "acondicionador biotina colageno elasti"
+   }
+  ]
+ },
+ {
+  "categoria": "Bienestar",
+  "cluster_id": 736237,
+  "pid": 2205376,
+  "titulo": "enfermedad de la mujer cap x100 natura",
+  "nivel": "muy_baja",
+  "costo": 14500.0,
+  "brand": null,
+  "concepto": "cap natura",
+  "consultas": [
+   {
+    "mode": "cls",
+    "q": "enfermedad mujer cap"
+   },
+   {
+    "mode": "sem",
+    "q": "enfermedad de la mujer cap x100 natura"
+   }
+  ]
+ },
+ {
+  "categoria": "Bienestar",
+  "cluster_id": 657263,
+  "pid": 1415000,
+  "titulo": "fit tea hca",
+  "nivel": "muy_baja",
+  "costo": 25000.0,
+  "brand": null,
+  "concepto": "fit tea",
+  "consultas": [
+   {
+    "mode": "cls",
+    "q": "fit tea hca"
+   },
+   {
+    "mode": "sem",
+    "q": "fit tea hca"
+   }
+  ]
+ },
+ {
+  "categoria": "Bienestar",
+  "cluster_id": 728397,
+  "pid": 2162740,
+  "titulo": "energia rendimiento maca ginseng",
+  "nivel": "muy_baja",
+  "costo": 24000.0,
+  "brand": null,
+  "concepto": "energia rendimiento",
+  "consultas": [
+   {
+    "mode": "cls",
+    "q": "energia rendimiento maca"
+   },
+   {
+    "mode": "sem",
+    "q": "energia rendimiento maca ginseng"
+   }
+  ]
+ },
+ {
+  "categoria": "Bienestar",
+  "cluster_id": 737101,
+  "pid": 2208567,
+  "titulo": "lutein 20mg x100 caps herbalic",
+  "nivel": "muy_baja",
+  "costo": 35000.0,
+  "brand": "herbalic",
+  "concepto": "lutein caps",
+  "consultas": [
+   {
+    "mode": "cls",
+    "q": "lutein caps herbalic"
+   },
+   {
+    "mode": "sem",
+    "q": "lutein 20mg x100 caps herbalic"
+   }
+  ]
+ },
+ {
+  "categoria": "Bienestar",
+  "cluster_id": 745518,
+  "pid": 2246641,
+  "titulo": "barberine clean nutrition",
+  "nivel": "muy_baja",
+  "costo": 17500.0,
+  "brand": "barberine clean",
+  "concepto": "clean barberine",
+  "consultas": [
+   {
+    "mode": "cls",
+    "q": "barberine clean nutrition"
+   },
+   {
+    "mode": "sem",
+    "q": "barberine clean nutrition"
+   }
+  ]
+ },
+ {
+  "categoria": "Bienestar",
+  "cluster_id": 731100,
+  "pid": 2177665,
+  "titulo": "uisin tratamiento anti reflujo acido",
+  "nivel": "muy_baja",
+  "costo": 10500.0,
+  "brand": "uisin",
+  "concepto": "tratamiento acido",
+  "consultas": [
+   {
+    "mode": "cls",
+    "q": "uisin tratamiento anti"
+   },
+   {
+    "mode": "sem",
+    "q": "uisin tratamiento anti reflujo acido"
+   }
+  ]
+ },
+ {
+  "categoria": "Bienestar",
+  "cluster_id": 736166,
+  "pid": 2205277,
+  "titulo": "super macho jarabe x1000 ml total nut",
+  "nivel": "muy_baja",
+  "costo": 15000.0,
+  "brand": null,
+  "concepto": "macho jarabe",
+  "consultas": [
+   {
+    "mode": "cls",
+    "q": "super macho jarabe"
+   },
+   {
+    "mode": "sem",
+    "q": "super macho jarabe x1000 ml total nut"
+   }
+  ]
+ },
+ {
+  "categoria": "Bienestar",
+  "cluster_id": 699445,
+  "pid": 1977891,
+  "titulo": "cubierta de pitillo para termo x2",
+  "nivel": "muy_baja",
+  "costo": 15000.0,
+  "brand": null,
+  "concepto": "cubierta pitillo",
+  "consultas": [
+   {
+    "mode": "cls",
+    "q": "cubierta pitillo termo"
+   },
+   {
+    "mode": "sem",
+    "q": "cubierta de pitillo para termo x2"
+   }
+  ]
+ },
+ {
+  "categoria": "Bienestar",
+  "cluster_id": 733721,
+  "pid": 2191011,
+  "titulo": "cosamin asu joint healt",
+  "nivel": "muy_baja",
+  "costo": 26000.0,
+  "brand": "joint healt",
+  "concepto": "joint cosamin",
+  "consultas": [
+   {
+    "mode": "cls",
+    "q": "cosamin asu joint"
+   },
+   {
+    "mode": "sem",
+    "q": "cosamin asu joint healt"
+   }
+  ]
+ },
+ {
+  "categoria": "Salud",
+  "cluster_id": 719094,
+  "pid": 2116789,
+  "titulo": "jarabe vita kids x 400 ml",
+  "nivel": "muy_baja",
+  "costo": 15000.0,
+  "brand": null,
+  "concepto": "jarabe vita",
+  "consultas": [
+   {
+    "mode": "cls",
+    "q": "jarabe vita kids"
+   },
+   {
+    "mode": "sem",
+    "q": "jarabe vita kids 400 ml"
+   }
+  ]
+ },
+ {
+  "categoria": "Salud",
+  "cluster_id": 686964,
+  "pid": 1894557,
+  "titulo": "pain relief spray de abeja",
+  "nivel": "muy_baja",
+  "costo": 7900.0,
+  "brand": "pain relief",
+  "concepto": "pain abeja",
+  "consultas": [
+   {
+    "mode": "cls",
+    "q": "pain relief spray"
+   },
+   {
+    "mode": "sem",
+    "q": "pain relief spray de abeja"
+   }
+  ]
+ },
+ {
+  "categoria": "Salud",
+  "cluster_id": 732203,
+  "pid": 2184090,
+  "titulo": "melenadeleon x 60 discos mastivables",
+  "nivel": "muy_baja",
+  "costo": 22000.0,
+  "brand": "melenadeleon",
+  "concepto": "discos mastivables",
+  "consultas": [
+   {
+    "mode": "cls",
+    "q": "melenadeleon discos mastivables"
+   },
+   {
+    "mode": "sem",
+    "q": "melenadeleon 60 discos mastivables"
+   }
+  ]
+ },
+ {
+  "categoria": "Salud",
+  "cluster_id": 739546,
+  "pid": 2217964,
+  "titulo": "gotas flora digestion ligera",
+  "nivel": "muy_baja",
+  "costo": 17000.0,
+  "brand": null,
+  "concepto": "gotas flora",
+  "consultas": [
+   {
+    "mode": "cls",
+    "q": "gotas flora digestion"
+   },
+   {
+    "mode": "sem",
+    "q": "gotas flora digestion ligera"
+   }
+  ]
+ },
+ {
+  "categoria": "Salud",
+  "cluster_id": 747147,
+  "pid": 2255457,
+  "titulo": "capsulas berberine + biox-cell",
+  "nivel": "muy_baja",
+  "costo": 21900.0,
+  "brand": "biox-cell",
+  "concepto": "capsulas berberine",
+  "consultas": [
+   {
+    "mode": "cls",
+    "q": "capsulas berberine biox-cell"
+   },
+   {
+    "mode": "sem",
+    "q": "capsulas berberine biox-cell"
+   }
+  ]
+ },
+ {
+  "categoria": "Salud",
+  "cluster_id": 734080,
+  "pid": 2193700,
+  "titulo": "inositol equilibrio hormonal + obsequio",
+  "nivel": "muy_baja",
+  "costo": 17900.0,
+  "brand": null,
+  "concepto": "inositol equilibrio",
+  "consultas": [
+   {
+    "mode": "cls",
+    "q": "inositol equilibrio hormonal"
+   },
+   {
+    "mode": "sem",
+    "q": "inositol equilibrio hormonal obsequio"
+   }
+  ]
+ },
+ {
+  "categoria": "Salud",
+  "cluster_id": 747341,
+  "pid": 2256307,
+  "titulo": "enf-fem prame x 100 cápsulas",
+  "nivel": "muy_baja",
+  "costo": 20000.0,
+  "brand": "enf-fem prame",
+  "concepto": "fem capsulas",
+  "consultas": [
+   {
+    "mode": "cls",
+    "q": "enf-fem prame capsulas"
+   },
+   {
+    "mode": "sem",
+    "q": "enf-fem prame 100 capsulas"
+   }
+  ]
+ },
+ {
+  "categoria": "Salud",
+  "cluster_id": 704067,
+  "pid": 2007782,
+  "titulo": "spirulina chlorella microingredients",
+  "nivel": "muy_baja",
+  "costo": 15000.0,
+  "brand": "chlorella",
+  "concepto": "spirulina chlorella",
+  "consultas": [
+   {
+    "mode": "cls",
+    "q": "spirulina chlorella microingredients"
+   },
+   {
+    "mode": "sem",
+    "q": "spirulina chlorella microingredients"
+   }
+  ]
+ },
+ {
+  "categoria": "Salud",
+  "cluster_id": 633488,
+  "pid": 651925,
+  "titulo": "cuellero barberia x5",
+  "nivel": "muy_baja",
+  "costo": 20000.0,
+  "brand": "cuellero",
+  "concepto": "cuellero barberia",
+  "consultas": [
+   {
+    "mode": "cls",
+    "q": "cuellero barberia"
+   },
+   {
+    "mode": "sem",
+    "q": "cuellero barberia x5"
+   }
+  ]
+ },
+ {
+  "categoria": "Salud",
+  "cluster_id": 724673,
+  "pid": 2144668,
+  "titulo": "serum elevador de gluteos",
+  "nivel": "muy_baja",
+  "costo": 13500.0,
+  "brand": null,
+  "concepto": "serum gluteos",
+  "consultas": [
+   {
+    "mode": "cls",
+    "q": "serum elevador gluteos"
+   },
+   {
+    "mode": "sem",
+    "q": "serum elevador de gluteos"
+   }
+  ]
+ },
+ {
+  "categoria": "Salud",
+  "cluster_id": 660422,
+  "pid": 1550388,
+  "titulo": "artrefin articulaciones fuertes",
+  "nivel": "muy_baja",
+  "costo": 15000.0,
+  "brand": "artrefin",
+  "concepto": "fuertes articulaciones",
+  "consultas": [
+   {
+    "mode": "cls",
+    "q": "artrefin articulaciones fuertes"
+   },
+   {
+    "mode": "sem",
+    "q": "artrefin articulaciones fuertes"
+   }
+  ]
+ },
+ {
+  "categoria": "Salud",
+  "cluster_id": 746908,
+  "pid": 2253093,
+  "titulo": "rubor mate og daily crush",
+  "nivel": "muy_baja",
+  "costo": 37100.0,
+  "brand": "daily crush",
+  "concepto": "rubor mate",
+  "consultas": [
+   {
+    "mode": "cls",
+    "q": "rubor mate og"
+   },
+   {
+    "mode": "sem",
+    "q": "rubor mate og daily crush"
+   }
+  ]
+ },
+ {
+  "categoria": "Herramientas",
+  "cluster_id": 717619,
+  "pid": 2107804,
+  "titulo": "sobre maiz vitaminico x10 tabletas",
+  "nivel": "muy_baja",
+  "costo": 19000.0,
+  "brand": null,
+  "concepto": "sobre vitaminico",
+  "consultas": [
+   {
+    "mode": "cls",
+    "q": "sobre maiz vitaminico"
+   },
+   {
+    "mode": "sem",
+    "q": "sobre maiz vitaminico x10 tabletas"
+   }
+  ]
+ },
+ {
+  "categoria": "Herramientas",
+  "cluster_id": 624165,
+  "pid": 393473,
+  "titulo": "cuña bomba aire para abrir puerta carro",
+  "nivel": "muy_baja",
+  "costo": 19500.0,
+  "brand": null,
+  "concepto": "cuña aire",
+  "consultas": [
+   {
+    "mode": "cls",
+    "q": "cuna bomba aire"
+   },
+   {
+    "mode": "sem",
+    "q": "cuna bomba aire para abrir puerta carro"
+   }
+  ]
+ },
+ {
+  "categoria": "Herramientas",
+  "cluster_id": 687227,
+  "pid": 1896645,
+  "titulo": "sonda pasacables pesca de cables",
+  "nivel": "muy_baja",
+  "costo": 8600.0,
+  "brand": null,
+  "concepto": "sonda cables",
+  "consultas": [
+   {
+    "mode": "cls",
+    "q": "sonda pasacables pesca"
+   },
+   {
+    "mode": "sem",
+    "q": "sonda pasacables pesca de cables"
+   }
+  ]
+ },
+ {
+  "categoria": "Herramientas",
+  "cluster_id": 620729,
+  "pid": 1819616,
+  "titulo": "aerosol limpiador electrónico removedor",
+  "nivel": "muy_baja",
+  "costo": 20000.0,
+  "brand": null,
+  "concepto": "aerosol removedor",
+  "consultas": [
+   {
+    "mode": "cls",
+    "q": "aerosol limpiador electronico"
+   },
+   {
+    "mode": "sem",
+    "q": "aerosol limpiador electronico removedor"
+   }
+  ]
+ },
+ {
+  "categoria": "Herramientas",
+  "cluster_id": 725646,
+  "pid": 2149613,
+  "titulo": "toallero con ventosa y barra expandible",
+  "nivel": "muy_baja",
+  "costo": 17900.0,
+  "brand": null,
+  "concepto": "toallero ventosa",
+  "consultas": [
+   {
+    "mode": "cls",
+    "q": "toallero ventosa barra"
+   },
+   {
+    "mode": "sem",
+    "q": "toallero con ventosa barra expandible"
+   }
+  ]
+ },
+ {
+  "categoria": "Herramientas",
+  "cluster_id": 643412,
+  "pid": 907816,
+  "titulo": "cautin maquina para soldaduras 30w profe",
+  "nivel": "muy_baja",
+  "costo": 22900.0,
+  "brand": null,
+  "concepto": "cautin soldaduras",
+  "consultas": [
+   {
+    "mode": "cls",
+    "q": "cautin maquina soldaduras"
+   },
+   {
+    "mode": "sem",
+    "q": "cautin maquina para soldaduras 30w profe"
+   }
+  ]
+ },
+ {
+  "categoria": "Herramientas",
+  "cluster_id": 692924,
+  "pid": 1933462,
+  "titulo": "balde recolector de 18 litros herragro",
+  "nivel": "muy_baja",
+  "costo": 22000.0,
+  "brand": "herragro",
+  "concepto": "balde recolector",
+  "consultas": [
+   {
+    "mode": "cls",
+    "q": "balde recolector litros"
+   },
+   {
+    "mode": "sem",
+    "q": "balde recolector de 18 litros herragro"
+   }
+  ]
+ },
+ {
+  "categoria": "Herramientas",
+  "cluster_id": 705371,
+  "pid": 2015081,
+  "titulo": "careta esmerilar policarbonato total",
+  "nivel": "muy_baja",
+  "costo": 21000.0,
+  "brand": "policarbonato",
+  "concepto": "careta esmerilar",
+  "consultas": [
+   {
+    "mode": "cls",
+    "q": "careta esmerilar policarbonato"
+   },
+   {
+    "mode": "sem",
+    "q": "careta esmerilar policarbonato total"
+   }
+  ]
+ },
+ {
+  "categoria": "Herramientas",
+  "cluster_id": 642558,
+  "pid": 892995,
+  "titulo": "cautin tipo lapiz de 60w naranja",
+  "nivel": "muy_baja",
+  "costo": 25000.0,
+  "brand": null,
+  "concepto": "cautin lapiz",
+  "consultas": [
+   {
+    "mode": "cls",
+    "q": "cautin tipo lapiz"
+   },
+   {
+    "mode": "sem",
+    "q": "cautin tipo lapiz de 60w naranja"
+   }
+  ]
+ },
+ {
+  "categoria": "Herramientas",
+  "cluster_id": 671659,
+  "pid": 1735400,
+  "titulo": "valvula solenoide abierta 12v 1/2",
+  "nivel": "muy_baja",
+  "costo": 36000.0,
+  "brand": null,
+  "concepto": "valvula solenoide",
+  "consultas": [
+   {
+    "mode": "cls",
+    "q": "valvula solenoide abierta"
+   },
+   {
+    "mode": "sem",
+    "q": "valvula solenoide abierta 12v"
+   }
+  ]
+ },
+ {
+  "categoria": "Herramientas",
+  "cluster_id": 723819,
+  "pid": 2140630,
+  "titulo": "tapa tanque fumigadora tu26",
+  "nivel": "muy_baja",
+  "costo": 25000.0,
+  "brand": null,
+  "concepto": "tapa tanque",
+  "consultas": [
+   {
+    "mode": "cls",
+    "q": "tapa tanque fumigadora"
+   },
+   {
+    "mode": "sem",
+    "q": "tapa tanque fumigadora tu26"
+   }
+  ]
+ },
+ {
+  "categoria": "Herramientas",
+  "cluster_id": 646975,
+  "pid": 1003764,
+  "titulo": "mimbre plastico x 50 metros y 500gramos",
+  "nivel": "muy_baja",
+  "costo": 13600.0,
+  "brand": null,
+  "concepto": "metros mimbre",
+  "consultas": [
+   {
+    "mode": "cls",
+    "q": "mimbre plastico metros"
+   },
+   {
+    "mode": "sem",
+    "q": "mimbre plastico 50 metros 500gramos"
+   }
+  ]
+ },
+ {
+  "categoria": "Tecnologia",
+  "cluster_id": 613073,
+  "pid": 95092,
+  "titulo": "adhesivo refelectivo para carros",
+  "nivel": "muy_baja",
+  "costo": 2400.0,
+  "brand": null,
+  "concepto": "adhesivo refelectivo",
+  "consultas": [
+   {
+    "mode": "cls",
+    "q": "adhesivo refelectivo carros"
+   },
+   {
+    "mode": "sem",
+    "q": "adhesivo refelectivo para carros"
+   }
+  ]
+ },
+ {
+  "categoria": "Tecnologia",
+  "cluster_id": 635858,
+  "pid": 722210,
+  "titulo": "cases de diseños para iphone",
+  "nivel": "muy_baja",
+  "costo": 10000.0,
+  "brand": null,
+  "concepto": "cases iphone",
+  "consultas": [
+   {
+    "mode": "cls",
+    "q": "cases disenos iphone"
+   },
+   {
+    "mode": "sem",
+    "q": "cases de disenos para iphone"
+   }
+  ]
+ },
+ {
+  "categoria": "Tecnologia",
+  "cluster_id": 621415,
+  "pid": 333897,
+  "titulo": "estuche 360 para oppo reno 6 lite",
+  "nivel": "muy_baja",
+  "costo": 19900.0,
+  "brand": null,
+  "concepto": "estuche oppo",
+  "consultas": [
+   {
+    "mode": "cls",
+    "q": "estuche oppo reno"
+   },
+   {
+    "mode": "sem",
+    "q": "estuche 360 para oppo reno lite"
+   }
+  ]
+ },
+ {
+  "categoria": "Tecnologia",
+  "cluster_id": 630334,
+  "pid": 565973,
+  "titulo": "soplete encendedor antorcha flameador fl",
+  "nivel": "muy_baja",
+  "costo": 38000.0,
+  "brand": null,
+  "concepto": "soplete antorcha",
+  "consultas": [
+   {
+    "mode": "cls",
+    "q": "soplete encendedor antorcha"
+   },
+   {
+    "mode": "sem",
+    "q": "soplete encendedor antorcha flameador fl"
+   }
+  ]
+ },
+ {
+  "categoria": "Tecnologia",
+  "cluster_id": 646687,
+  "pid": 991531,
+  "titulo": "case con correa diseño flores-caritas",
+  "nivel": "muy_baja",
+  "costo": 15000.0,
+  "brand": "flores-caritas",
+  "concepto": "case correa",
+  "consultas": [
+   {
+    "mode": "cls",
+    "q": "case correa diseno"
+   },
+   {
+    "mode": "sem",
+    "q": "case con correa diseno flores-caritas"
+   }
+  ]
+ },
+ {
+  "categoria": "Tecnologia",
+  "cluster_id": 752303,
+  "pid": 2280682,
+  "titulo": "aire comprimido air duster 450ml",
+  "nivel": "muy_baja",
+  "costo": 20000.0,
+  "brand": "duster",
+  "concepto": "aire comprimido",
+  "consultas": [
+   {
+    "mode": "cls",
+    "q": "aire comprimido air"
+   },
+   {
+    "mode": "sem",
+    "q": "aire comprimido air duster 450ml"
+   }
+  ]
+ },
+ {
+  "categoria": "Tecnologia",
+  "cluster_id": 637357,
+  "pid": 767460,
+  "titulo": "luxury iphone case estuche para iphone",
+  "nivel": "muy_baja",
+  "costo": 15000.0,
+  "brand": "luxury iphone",
+  "concepto": "luxury estuche",
+  "consultas": [
+   {
+    "mode": "cls",
+    "q": "luxury iphone case"
+   },
+   {
+    "mode": "sem",
+    "q": "luxury iphone case estuche para iphone"
+   }
+  ]
+ },
+ {
+  "categoria": "Tecnologia",
+  "cluster_id": 610765,
+  "pid": 20957,
+  "titulo": "carcasa xiaomi redmi note 9s pro pro max",
+  "nivel": "muy_baja",
+  "costo": 19900.0,
+  "brand": "xiaomi redmi",
+  "concepto": "carcasa note",
+  "consultas": [
+   {
+    "mode": "cls",
+    "q": "carcasa xiaomi redmi"
+   },
+   {
+    "mode": "sem",
+    "q": "carcasa xiaomi redmi note 9s pro pro max"
+   }
+  ]
+ },
+ {
+  "categoria": "Tecnologia",
+  "cluster_id": 619394,
+  "pid": 283751,
+  "titulo": "huawei y9 prime funda estuche forro kr g",
+  "nivel": "muy_baja",
+  "costo": 25000.0,
+  "brand": "huawei",
+  "concepto": "prime huawei",
+  "consultas": [
+   {
+    "mode": "cls",
+    "q": "huawei prime funda"
+   },
+   {
+    "mode": "sem",
+    "q": "huawei y9 prime funda estuche forro kr"
+   }
+  ]
+ },
+ {
+  "categoria": "Tecnologia",
+  "cluster_id": 750580,
+  "pid": 2270058,
+  "titulo": "peluche zorrito naranja con vestido",
+  "nivel": "muy_baja",
+  "costo": 58153.0,
+  "brand": "zorrito",
+  "concepto": "peluche vestido",
+  "consultas": [
+   {
+    "mode": "cls",
+    "q": "peluche zorrito naranja"
+   },
+   {
+    "mode": "sem",
+    "q": "peluche zorrito naranja con vestido"
+   }
+  ]
+ },
+ {
+  "categoria": "Tecnologia",
+  "cluster_id": 690426,
+  "pid": 1917733,
+  "titulo": "tarjeta adaptadora jeyi m 2 pcie x4",
+  "nivel": "muy_baja",
+  "costo": 28000.0,
+  "brand": "jeyi",
+  "concepto": "tarjeta adaptadora",
+  "consultas": [
+   {
+    "mode": "cls",
+    "q": "tarjeta adaptadora jeyi"
+   },
+   {
+    "mode": "sem",
+    "q": "tarjeta adaptadora jeyi pcie x4"
+   }
+  ]
+ },
+ {
+  "categoria": "Tecnologia",
+  "cluster_id": 722759,
+  "pid": 2135481,
+  "titulo": "carcasa macbook pro 13 touchbar mate",
+  "nivel": "muy_baja",
+  "costo": 26990.0,
+  "brand": "touchbar",
+  "concepto": "carcasa mate",
+  "consultas": [
+   {
+    "mode": "cls",
+    "q": "carcasa macbook pro"
+   },
+   {
+    "mode": "sem",
+    "q": "carcasa macbook pro 13 touchbar mate"
+   }
+  ]
+ },
+ {
+  "categoria": "Hogar",
+  "cluster_id": 696331,
+  "pid": 1953676,
+  "titulo": "llavero tractor case ih autonomous conce",
+  "nivel": "muy_baja",
+  "costo": 45000.0,
+  "brand": "autonomous conce",
+  "concepto": "llavero tractor",
+  "consultas": [
+   {
+    "mode": "cls",
+    "q": "llavero tractor case"
+   },
+   {
+    "mode": "sem",
+    "q": "llavero tractor case ih autonomous conce"
+   }
+  ]
+ },
+ {
+  "categoria": "Hogar",
+  "cluster_id": 635957,
+  "pid": 723600,
+  "titulo": "desmanchador de pisos y juntas ion",
+  "nivel": "muy_baja",
+  "costo": 12000.0,
+  "brand": null,
+  "concepto": "desmanchador juntas",
+  "consultas": [
+   {
+    "mode": "cls",
+    "q": "desmanchador pisos juntas"
+   },
+   {
+    "mode": "sem",
+    "q": "desmanchador de pisos juntas ion"
+   }
+  ]
+ },
+ {
+  "categoria": "Hogar",
+  "cluster_id": 726806,
+  "pid": 2155137,
+  "titulo": "abre botellas",
+  "nivel": "muy_baja",
+  "costo": 10000.0,
+  "brand": null,
+  "concepto": "abre botellas",
+  "consultas": [
+   {
+    "mode": "cls",
+    "q": "abre botellas"
+   },
+   {
+    "mode": "sem",
+    "q": "abre botellas"
+   }
+  ]
+ },
+ {
+  "categoria": "Hogar",
+  "cluster_id": 645199,
+  "pid": 929192,
+  "titulo": "cordones elásticos broche sin amarrar",
+  "nivel": "muy_baja",
+  "costo": 9900.0,
+  "brand": null,
+  "concepto": "cordones elasticos",
+  "consultas": [
+   {
+    "mode": "cls",
+    "q": "cordones elasticos broche"
+   },
+   {
+    "mode": "sem",
+    "q": "cordones elasticos broche sin amarrar"
+   }
+  ]
+ },
+ {
+  "categoria": "Hogar",
+  "cluster_id": 697420,
+  "pid": 1964197,
+  "titulo": "brilla pisos lt",
+  "nivel": "muy_baja",
+  "costo": 24000.0,
+  "brand": null,
+  "concepto": "brilla pisos",
+  "consultas": [
+   {
+    "mode": "cls",
+    "q": "brilla pisos lt"
+   },
+   {
+    "mode": "sem",
+    "q": "brilla pisos lt"
+   }
+  ]
+ },
+ {
+  "categoria": "Hogar",
+  "cluster_id": 733533,
+  "pid": 2190248,
+  "titulo": "individuales diseño nature",
+  "nivel": "muy_baja",
+  "costo": 24000.0,
+  "brand": null,
+  "concepto": "individuales diseño",
+  "consultas": [
+   {
+    "mode": "cls",
+    "q": "individuales diseno nature"
+   },
+   {
+    "mode": "sem",
+    "q": "individuales diseno nature"
+   }
+  ]
+ },
+ {
+  "categoria": "Hogar",
+  "cluster_id": 622961,
+  "pid": 369240,
+  "titulo": "fruta manzana decorativa de cerámica pe",
+  "nivel": "muy_baja",
+  "costo": 18000.0,
+  "brand": null,
+  "concepto": "fruta manzana",
+  "consultas": [
+   {
+    "mode": "cls",
+    "q": "fruta manzana decorativa"
+   },
+   {
+    "mode": "sem",
+    "q": "fruta manzana decorativa de ceramica pe"
+   }
+  ]
+ },
+ {
+  "categoria": "Hogar",
+  "cluster_id": 695399,
+  "pid": 1947466,
+  "titulo": "cuadro navideño 01",
+  "nivel": "muy_baja",
+  "costo": 95000.0,
+  "brand": null,
+  "concepto": "cuadro navideño",
+  "consultas": [
+   {
+    "mode": "cls",
+    "q": "cuadro navideno"
+   },
+   {
+    "mode": "sem",
+    "q": "cuadro navideno 01"
+   }
+  ]
+ },
+ {
+  "categoria": "Hogar",
+  "cluster_id": 738322,
+  "pid": 2213907,
+  "titulo": "individuales rectangulares arte moderno",
+  "nivel": "muy_baja",
+  "costo": 24000.0,
+  "brand": null,
+  "concepto": "individuales rectangulares",
+  "consultas": [
+   {
+    "mode": "cls",
+    "q": "individuales rectangulares arte"
+   },
+   {
+    "mode": "sem",
+    "q": "individuales rectangulares arte moderno"
+   }
+  ]
+ },
+ {
+  "categoria": "Hogar",
+  "cluster_id": 738075,
+  "pid": 2212361,
+  "titulo": "papel estilo vitra arboles",
+  "nivel": "muy_baja",
+  "costo": 14000.0,
+  "brand": "vitra",
+  "concepto": "papel arboles",
+  "consultas": [
+   {
+    "mode": "cls",
+    "q": "papel estilo vitra"
+   },
+   {
+    "mode": "sem",
+    "q": "papel estilo vitra arboles"
+   }
+  ]
+ },
+ {
+  "categoria": "Hogar",
+  "cluster_id": 691417,
+  "pid": 1924472,
+  "titulo": "llavero tractor massey ferguson 7499",
+  "nivel": "muy_baja",
+  "costo": 40500.0,
+  "brand": "massey ferguson",
+  "concepto": "llavero tractor",
+  "consultas": [
+   {
+    "mode": "cls",
+    "q": "llavero tractor massey"
+   },
+   {
+    "mode": "sem",
+    "q": "llavero tractor massey ferguson 7499"
+   }
+  ]
+ },
+ {
+  "categoria": "Hogar",
+  "cluster_id": 738706,
+  "pid": 2215091,
+  "titulo": "all cleaning rosa xlitro",
+  "nivel": "muy_baja",
+  "costo": 15000.0,
+  "brand": "cleaning",
+  "concepto": "all cleaning",
+  "consultas": [
+   {
+    "mode": "cls",
+    "q": "all cleaning rosa"
+   },
+   {
+    "mode": "sem",
+    "q": "all cleaning rosa xlitro"
+   }
+  ]
+ }
+]
