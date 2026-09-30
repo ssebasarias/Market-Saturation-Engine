@@ -8,6 +8,8 @@ from rest_framework.pagination import PageNumberPagination
 from rest_framework.response import Response
 
 from saturation_engine.models import ClusterV2, WinnerV2
+from saturation_engine.services.trends import queries as trq
+from saturation_engine.services.trends import service as trs
 from saturation_engine.services.winners_v2 import brand_search as bs
 from saturation_engine.services.winners_v2 import evidence as ev_basis
 from saturation_engine.services.winners_v2 import ranking as rk
@@ -409,6 +411,30 @@ def winner_brand(w: WinnerV2 | None) -> dict | None:
     }
 
 
+def _trend_options(w: WinnerV2, title: str | None) -> tuple[list[str], str | None]:
+    bd = w.concept_breakdown if isinstance(getattr(w, "concept_breakdown", None), dict) else {}
+    noun = bd.get("noun")
+    return trq.query_options([str(q) for q in (getattr(w, "concept_queries", None) or [])], noun, title), noun
+
+
+def winner_trends_map(winners: Sequence[WinnerV2], ot: OptionalTables | None) -> dict[int, dict | None]:
+    """Bloque ``trends`` (Google Trends ``tr-v1``, agente-tendencias; D-620…D-624) de cada ganador, por ``pk``, con
+    una sola consulta a ``concept_trends``: la primera consulta del ganador (concepto, sustantivo, título limpio) que
+    tenga datos. {} si la tabla no existe o está vacía. No cambia el orden ni el nivel (D-623)."""
+    if not winners or ot is None or not ot.has_rows("concept_trends"):
+        return {}
+    opts = {}
+    for w in winners:
+        title = w.cluster.canonical_title if getattr(w, "cluster", None) is not None else None
+        opts[w.pk] = _trend_options(w, title)
+    found = trs.trends_by_query([q for qs, _ in opts.values() for q in qs])
+    out = {}
+    for pk, (qs, noun) in opts.items():
+        row, i = trs.pick_trend(qs, found)
+        out[pk] = trs.trend_block(row, trs.option_role(i, row["query"] if row else None, noun))
+    return out
+
+
 def _type_group(g, in_list: int | None) -> dict | None:
     if not isinstance(g, dict):
         return None
@@ -416,9 +442,10 @@ def _type_group(g, in_list: int | None) -> dict | None:
     return {**{k: g.get(k) for k in keep}, "in_list": in_list}
 
 
-def winner_detail(w: WinnerV2 | None) -> dict | None:
+def winner_detail(w: WinnerV2 | None, ot: OptionalTables | None = None) -> dict | None:
     if w is None:
         return None
+    trends = winner_trends_map([w], ot if ot is not None else OptionalTables()).get(w.pk)
     return {
         **winner_mini(w),
         "n_suppliers": w.n_suppliers,
@@ -434,6 +461,7 @@ def winner_detail(w: WinnerV2 | None) -> dict | None:
         "vigencia": w.vigencia,
         "last_seen_max": w.last_seen_max,
         "brand_competition": winner_brand(w),
+        "trends": trends,
     }
 
 
@@ -501,6 +529,7 @@ def winner_cards(winners: Sequence[WinnerV2], ot: OptionalTables, *, m: int | No
         s["cluster_id"]: s
         for s in cluster_summaries(clusters, ot, winners={w.cluster_id: w for w in winners})
     }
+    trends = winner_trends_map(winners, ot)
     cards = []
     for w in winners:
         c = w.cluster
@@ -556,6 +585,8 @@ def winner_cards(winners: Sequence[WinnerV2], ot: OptionalTables, *, m: int | No
                 # vigencia del censo vig-v1 (H-544, agente-vigencia); None = build no medido (mark_vigencia)
                 "vigencia": w.vigencia,
                 "last_seen_max": w.last_seen_max,
+                # Google Trends tr-v1 (agente-tendencias, D-620…D-624); None = sin consulta medida. No cambia el orden
+                "trends": trends.get(w.pk),
             }
         )
         if xp is not None and not cards[-1]["image"] and xp.get("image"):
