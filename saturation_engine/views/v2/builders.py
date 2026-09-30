@@ -411,16 +411,16 @@ def winner_brand(w: WinnerV2 | None) -> dict | None:
     }
 
 
-def _trend_options(w: WinnerV2, title: str | None) -> tuple[list[str], str | None]:
-    bd = w.concept_breakdown if isinstance(getattr(w, "concept_breakdown", None), dict) else {}
-    noun = bd.get("noun")
-    return trq.query_options([str(q) for q in (getattr(w, "concept_queries", None) or [])], noun, title), noun
+def _trend_options(w: WinnerV2, title: str | None) -> tuple[list[str], bool]:
+    """(consultas de Trends del ganador, tiene concepto): ver ``services/trends/queries.trend_queries``."""
+    concept = [str(q) for q in (getattr(w, "concept_queries", None) or [])]
+    return trq.trend_queries(concept, title), bool(concept)
 
 
 def winner_trends_map(winners: Sequence[WinnerV2], ot: OptionalTables | None) -> dict[int, dict | None]:
     """Bloque ``trends`` (Google Trends ``tr-v1``, agente-tendencias; D-620…D-624) de cada ganador, por ``pk``, con
-    una sola consulta a ``concept_trends``: la primera consulta del ganador (concepto, sustantivo, título limpio) que
-    tenga datos. {} si la tabla no existe o está vacía. No cambia el orden ni el nivel (D-623)."""
+    una sola consulta a ``concept_trends``: la consulta principal del concepto o, si no está medida o no tiene datos, el
+    título limpio. {} si la tabla no existe o está vacía. No cambia el orden ni el nivel (D-623)."""
     if not winners or ot is None or not ot.has_rows("concept_trends"):
         return {}
     opts = {}
@@ -429,9 +429,9 @@ def winner_trends_map(winners: Sequence[WinnerV2], ot: OptionalTables | None) ->
         opts[w.pk] = _trend_options(w, title)
     found = trs.trends_by_query([q for qs, _ in opts.values() for q in qs])
     out = {}
-    for pk, (qs, noun) in opts.items():
+    for pk, (qs, has_concept) in opts.items():
         row, i = trs.pick_trend(qs, found)
-        out[pk] = trs.trend_block(row, trs.option_role(i, row["query"] if row else None, noun))
+        out[pk] = trs.trend_block(row, trs.option_role(i, has_concept))
     return out
 
 

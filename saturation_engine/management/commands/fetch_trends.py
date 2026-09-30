@@ -49,8 +49,9 @@ class Command(BaseCommand):
         parser.add_argument("--candidates-file", default=None, help="JSON con la lista (de --save-candidates)")
         parser.add_argument("--save-candidates", default=None)
         parser.add_argument("--query", action="append", default=[], help="consulta suelta (repetible)")
-        parser.add_argument("--max-tries", type=int, default=2,
-                            help="consultas por candidato: la principal y, sin datos, el sustantivo")
+        parser.add_argument("--max-tries", type=int, default=1,
+                            help="consultas por candidato (defecto 1: solo la principal; H-642: el sustantivo suelto "
+                                 "es ambiguo en Google)")
         parser.add_argument("--max-age-days", type=float, default=None,
                             help="no volver a pedir filas ok/sin_datos más nuevas "
                                  f"(defecto {TRENDS_V1['max_age_days']})")

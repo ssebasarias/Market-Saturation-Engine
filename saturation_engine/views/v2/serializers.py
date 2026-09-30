@@ -175,7 +175,7 @@ class TrendsSerializer(serializers.Serializer):
     version = serializers.CharField()
     geo = serializers.CharField()
     query = serializers.CharField()  # the search sent to Trends
-    query_role = serializers.CharField(allow_null=True)  # concepto / sustantivo (product type) / alternativa
+    query_role = serializers.CharField(allow_null=True)  # concepto (concept search) / titulo (clean title)
     status = serializers.CharField()  # ok / sin_datos (too niche) / fallido
     anchor = serializers.CharField(allow_null=True)
     interest = serializers.FloatField(allow_null=True)  # 100 × Σ query / Σ anchor, 12 months (comparable)

@@ -97,7 +97,7 @@ function signedPct(x) {
 export function TrendsLine({ t, long = false }) {
   if (!t) return null
   const q = t.query
-  const general = t.query_role === 'sustantivo' ? ' (tipo de producto)' : ''
+  const general = t.query_role === 'titulo' ? ' (título)' : ''
   if (t.status !== 'ok') {
     const why = t.status === 'sin_datos'
       ? `Google Trends no tiene búsquedas suficientes en Colombia para «${q}»: demasiado nicho para medirlo.`

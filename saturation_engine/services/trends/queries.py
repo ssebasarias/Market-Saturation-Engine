@@ -3,8 +3,8 @@
 La consulta es la **búsqueda de concepto** de ``concepto-v1`` (``concept_queries[0]``: «cartuchera universitaria»,
 «pasta dental hidroxiapatita»), que ya es lo que un dropshipper escribiría. Sin concepto, una versión limpia del
 título en español (:func:`clean_title_query`: el producto principal del título sin combos, códigos, colores ni
-palabras de marketing, 3 palabras como máximo). Las alternativas (las demás consultas del concepto y el sustantivo)
-se prueban cuando la principal no tiene datos en Trends.
+palabras de marketing, 3 palabras como máximo). El sustantivo suelto no se usa por defecto (H-642: es ambiguo en
+Google); :func:`fetch_order` lo deja como opción explícita.
 
 La misma función (:func:`query_key`) normaliza la consulta al guardarla en ``concept_trends`` y al buscarla desde la
 tarjeta del ganador, así la tendencia se encuentra en cualquier build que tenga el mismo concepto.
@@ -102,14 +102,29 @@ def fetch_candidates(api: str, *, n: int = 60, categories: Sequence[str] | None 
     return out
 
 
-def fetch_order(options: Sequence[str], noun: str | None, min_noun_len: int = 4) -> list[str]:
-    """Qué pedir a Trends y en qué orden: la consulta principal y, si no tiene datos, el sustantivo del concepto solo
-    (la tendencia del tipo de producto: «balaclava», «carillas»), si es distinto y tiene ``min_noun_len`` letras o más.
-    Las demás consultas del concepto son más largas que la principal y tienen aún menos volumen: no se piden."""
+def fetch_order(options: Sequence[str], noun: str | None, min_noun_len: int = 4, *,
+                include_noun: bool = False) -> list[str]:
+    """Qué pedir a Trends y en qué orden: la consulta principal (la del concepto o el título limpio).
+
+    ``include_noun`` añade el sustantivo del concepto solo como segundo intento cuando la principal no tiene datos.
+    Desactivado por defecto desde la corrida del 2026-09-30 16:31 (H-642): un sustantivo suelto es ambiguo en Google
+    («king» → Burger King y Stephen King; «alpha» → Wolfram Alpha; «sostén» → «sinónimo de sostén»), así que su
+    tendencia no es la del tipo de producto."""
     out = list(options[:1])
     n = query_key(noun)
-    if n and len(n) >= min_noun_len and n not in out:
+    if include_noun and n and len(n) >= min_noun_len and n not in out:
         out.append(n)
+    return out
+
+
+def trend_queries(concept_queries: Sequence[str] | None, title: str | None) -> list[str]:
+    """Consultas que la tarjeta de un ganador busca en ``concept_trends``, en orden: la principal del concepto y el
+    título limpio. Nunca el sustantivo suelto ni las demás consultas del concepto (a veces son el sustantivo solo)."""
+    out: list[str] = []
+    for q in list(concept_queries or [])[:1] + [clean_title_query(title)]:
+        k = query_key(q)
+        if k and len(k) >= 3 and k not in out:
+            out.append(k)
     return out
 
 

@@ -95,8 +95,8 @@ def fresh_queries(queries: Iterable[str], cfg: Mapping = TRENDS_V1, max_age_days
 def fetch_candidate(cand: Mapping, client: TrendsClient, cfg: Mapping = TRENDS_V1, *, max_tries: int = 2,
                     skip: set[str] | None = None, log=lambda msg: None) -> list[dict]:
     """Pide las consultas de un candidato en orden hasta que una tenga datos (``max_tries`` como máximo). Guarda
-    cada fila con el contexto del candidato y el papel de la consulta (``concepto`` / ``sustantivo`` / ``titulo`` /
-    ``alternativa``). Devuelve las filas pedidas; un 429 tras los reintentos deja la fila ``fallido`` (con el error) y
+    cada fila con el contexto del candidato y el papel de la consulta (``concepto`` / ``titulo`` / ``sustantivo`` —
+    solo con ``fetch_order(include_noun=True)``— / ``alternativa``). Devuelve las filas pedidas; un 429 tras los reintentos deja la fila ``fallido`` (con el error) y
     corta el candidato, sin excepción: el que llama cuenta los fallidos seguidos."""
     skip = skip or set()
     out = []
@@ -133,7 +133,7 @@ def _cached_status(q: str, cfg: Mapping) -> str | None:
 
 def query_role(cand: Mapping, q: str, i: int) -> str:
     if i == 0:
-        return "concepto" if cand.get("concept_kind") else "titulo"
+        return "concepto" if cand.get("concept_kind") and cand.get("concept_kind") != "none" else "titulo"
     noun = query_key((cand.get("noun") or "")) if cand.get("noun") else None
     if noun and q == noun:
         return "sustantivo"
@@ -183,16 +183,12 @@ def pick_trend(options: Sequence[str], found: Mapping[str, Mapping]) -> tuple[di
     return first if first else (None, None)
 
 
-def option_role(option_index: int | None, query: str | None, noun: str | None) -> str | None:
-    """Papel de la consulta elegida para la tarjeta: la principal (``concepto``), el sustantivo solo (``sustantivo``:
-    la tendencia del tipo de producto, no del producto) u otra (``alternativa``)."""
+def option_role(option_index: int | None, has_concept: bool = True) -> str | None:
+    """Papel de la consulta elegida para la tarjeta (ver ``queries.trend_queries``): ``concepto`` (la búsqueda de
+    concepto) o ``titulo`` (el título limpio)."""
     if option_index is None:
         return None
-    if option_index == 0:
-        return "concepto"
-    if noun and query_key(noun) == query_key(query):
-        return "sustantivo"
-    return "alternativa"
+    return "concepto" if option_index == 0 and has_concept else "titulo"
 
 
 def trend_block(row: Mapping | None, role: str | None, cfg: Mapping = TRENDS_V1) -> dict | None:

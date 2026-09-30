@@ -118,8 +118,13 @@ def test_query_options_and_fetch_order():
     assert tq.clean_title_query("COMBO x2 Cepillo Alisador 3 en 1 + regalo") == "cepillo alisador"
     opts = tq.query_options(["Pasta dental  hidroxiapatita", "pasta dental hidroxiapatita"], "pasta", "Pasta Colgate")
     assert opts == ["pasta dental hidroxiapatita", "pasta", "pasta colgate"]
-    assert tq.fetch_order(["balaclava moto", "balaclava"], "balaclava") == ["balaclava moto", "balaclava"]
-    assert tq.fetch_order(["pie arbol"], "pie") == ["pie arbol"]  # sustantivo de menos de 4 letras
+    assert tq.fetch_order(["balaclava moto", "balaclava"], "balaclava") == ["balaclava moto"]  # H-642
+    assert tq.fetch_order(["balaclava moto"], "balaclava", include_noun=True) == ["balaclava moto", "balaclava"]
+    assert tq.fetch_order(["pie arbol"], "pie", include_noun=True) == ["pie arbol"]  # menos de 4 letras
+    # la tarjeta: la consulta principal del concepto y el título limpio; nunca el sustantivo suelto
+    assert tq.trend_queries(["sosten espalda", "brasier espalda", "sosten"], "Sostén espalda descubierta") == [
+        "sosten espalda", "sosten espalda descubierta"]
+    assert tq.trend_queries(None, "COMBO Faja colombiana x2") == ["faja colombiana"]
     assert tq.card_queries({"concept_competition": None, "canonical_title": "Faja colombiana"}) == [
         "faja colombiana"]
 
@@ -223,7 +228,8 @@ def test_pick_trend_prefers_the_first_query_with_data():
 
     found = {"a b": {"query": "a b", "status": "sin_datos"}, "a": {"query": "a", "status": "ok"}}
     row, i = pick_trend(["a b", "a", "c"], found)
-    assert row["query"] == "a" and i == 1 and option_role(i, "a", "a") == "sustantivo"
+    assert row["query"] == "a" and i == 1 and option_role(i, True) == "titulo"
+    assert option_role(0, True) == "concepto" and option_role(0, False) == "titulo" and option_role(None) is None
     row, i = pick_trend(["a b", "z"], found)
     assert row["status"] == "sin_datos" and i == 0
     assert pick_trend(["z"], found) == (None, None)
@@ -253,22 +259,25 @@ class TrendsApiTests(V2Base):
         cfg = TRENDS_V1
         persist({"query": "fuente de agua gato", "geo": cfg["geo"], "version": cfg["version"],
                  "status": "sin_datos"})
+        # el sustantivo suelto medido (p. ej. por una corrida con --max-tries 2) nunca se muestra (H-642)
         persist({"query": "fuente", "geo": cfg["geo"], "version": cfg["version"], "status": "ok",
+                 "anchor_index": 999.0})
+        persist({"query": "fuente agua", "geo": cfg["geo"], "version": cfg["version"], "status": "ok",
                  "anchor": cfg["anchor"], "anchor_index": 42.0, "anchor_resolution": 60, "level_12m": 55.0,
                  "slope_3m": 0.35, "yoy": 0.1, "recent_yoy": 0.05, "sparse": False, "peak_months_12m": [12],
                  "season": {"peak_months": [12], "seasonal": True, "strength": 1.9},
                  "related_rising": [{"query": "fuente para gatos como limpiar", "formatted": "+120 %",
                                      "need": "necesidad", "need_sub": "pregunta"}],
                  "needs": {"rising": {"necesidad": 1}}})
-        assert ConceptTrend.objects.count() == 2
+        assert ConceptTrend.objects.count() == 3
         d = self.client.get("/api/v2/winners/").json()
         assert [c["cluster_id"] for c in d["results"]] == before  # D-623: no cambia el orden
         card = {c["cluster_id"]: c for c in d["results"]}[self.c_fountain.pk]
         t = card["trends"]
-        assert t["query"] == "fuente" and t["query_role"] == "sustantivo" and t["interest"] == 42.0
+        assert t["query"] == "fuente agua" and t["query_role"] == "titulo" and t["interest"] == 42.0
         assert t["slope_3m"] == 0.35 and t["seasonal"] and t["season_peak_months"] == [12]
         assert t["rising"][0]["need"] == "necesidad"
         other = {c["cluster_id"]: c for c in d["results"]}[self.c_brush.pk]
         assert other["trends"] is None
         det = self.client.get(f"/api/v2/clusters/{self.c_fountain.pk}/").json()["winner_detail"]
-        assert det["trends"]["query"] == "fuente" and det["trends"]["interest"] == 42.0
+        assert det["trends"]["query"] == "fuente agua" and det["trends"]["interest"] == 42.0
