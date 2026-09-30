@@ -1,0 +1,706 @@
+{
+ "lectura": {
+  "filas": 400,
+  "votos_validos": 400
+ },
+ "votantes": [
+  "Sebas",
+  "Sergio"
+ ],
+ "productos_con_voto": 200,
+ "muestra": 200,
+ "generado": "2026-09-30 17:58",
+ "acuerdo_3": {
+  "productos": 200,
+  "fleiss_kappa": -0.08301928213384091,
+  "fleiss_ic95": [
+   -0.17729180294583208,
+   0.017728217607658175
+  ],
+  "krippendorff_alpha": -0.08031173392850621,
+  "productos_completos": 200,
+  "fleiss_kappa_completos": -0.08301928213384091
+ },
+ "acuerdo_2": {
+  "productos": 185,
+  "fleiss_kappa": -0.10113493064312722,
+  "fleiss_ic95": [
+   -0.2052117263843645,
+   0.013333333333333171
+  ],
+  "krippendorff_alpha": -0.09815889029003788,
+  "productos_completos": 185,
+  "fleiss_kappa_completos": -0.10113493064312722
+ },
+ "pares": [
+  {
+   "a": "Sebas",
+   "b": "Sergio",
+   "n": 200,
+   "acuerdo": 0.63,
+   "kappa": -0.06017191977077336,
+   "kappa_bin": -0.06748166259168724,
+   "n_bin": 185,
+   "acuerdo_bin": 0.6810810810810811
+  }
+ ],
+ "consenso": {
+  "dividido": 74,
+  "todos_no": 123,
+  "todos_si": 3
+ },
+ "votantes_perfil": [
+  {
+   "votante": "Sebas",
+   "votos": 200,
+   "cobertura": 1.0,
+   "si": 0.24,
+   "no": 0.755,
+   "duda": 0.005,
+   "acuerdo_mayoria_demas": 0.6810810810810811,
+   "n_acuerdo": 185,
+   "kappa_mayoria_demas": -0.06748166259168724,
+   "sesgo_si": 0.13513513513513514,
+   "seg_mediana_entre_votos": NaN,
+   "con_razon": 0,
+   "si_dueno_bueno": 0.5416666666666666,
+   "si_variedades": 0.15,
+   "si_estratificado": 0.2064516129032258,
+   "rol": "dueno",
+   "experiencia": 0,
+   "visto_anunciado": 0.0,
+   "fuentes": "codigos-2026-09-30.txt"
+  },
+  {
+   "votante": "Sergio",
+   "votos": 200,
+   "cobertura": 1.0,
+   "si": 0.1,
+   "no": 0.83,
+   "duda": 0.07,
+   "acuerdo_mayoria_demas": 0.6810810810810811,
+   "n_acuerdo": 185,
+   "kappa_mayoria_demas": -0.06748166259168724,
+   "sesgo_si": -0.13513513513513514,
+   "seg_mediana_entre_votos": NaN,
+   "con_razon": 0,
+   "si_dueno_bueno": 0.125,
+   "si_variedades": 0.16666666666666666,
+   "si_estratificado": 0.09722222222222222,
+   "rol": "comprador",
+   "experiencia": 0,
+   "visto_anunciado": 0.0,
+   "fuentes": "codigos-2026-09-30.txt"
+  }
+ ],
+ "roles": {
+  "por_rol": [
+   [
+    "dueno",
+    1,
+    200,
+    0.24120603015075376,
+    NaN
+   ],
+   [
+    "comprador",
+    1,
+    200,
+    0.10752688172043011,
+    NaN
+   ]
+  ],
+  "entre_roles": [
+   [
+    "comprador",
+    "dueno",
+    185,
+    0.6810810810810811,
+    -0.06748166259168724
+   ]
+  ]
+ },
+ "visto_anunciado": {
+  "votos_con_dato": 400,
+  "tasa_visto": 0.0,
+  "voto_por_visto": [
+   [
+    "ya lo vio anunciado",
+    0,
+    0,
+    0,
+    0,
+    NaN,
+    "[—, —]"
+   ],
+   [
+    "no lo ha visto",
+    400,
+    68,
+    317,
+    15,
+    0.17662337662337663,
+    "[0.14, 0.22]"
+   ]
+  ],
+  "por_saturacion": [
+   [
+    "muy_baja",
+    40,
+    0.0
+   ],
+   [
+    "baja",
+    40,
+    0.0
+   ],
+   [
+    "media",
+    40,
+    0.0
+   ],
+   [
+    "alta",
+    40,
+    0.0
+   ],
+   [
+    "descartable",
+    40,
+    0.0
+   ]
+  ],
+  "spearman_visto_nproveedores": [
+   NaN,
+   NaN
+  ],
+  "spearman_visto_puntaje": [
+   NaN,
+   NaN
+  ]
+ },
+ "rasgos": {
+  "grupo": {
+   "tabla": [
+    {
+     "valor": "estratificado",
+     "productos": 156,
+     "si": 46,
+     "no": 253,
+     "duda": 13,
+     "p_si": 4,
+     "p_no": 111,
+     "tasa_si": 0.15384615384615385,
+     "ic_lo": 0.11736412757816764,
+     "ic_hi": 0.19911022733212216
+    },
+    {
+     "valor": "dueno_bueno",
+     "productos": 24,
+     "si": 16,
+     "no": 32,
+     "duda": 0,
+     "p_si": 2,
+     "p_no": 10,
+     "tasa_si": 0.3333333333333333,
+     "ic_lo": 0.2167660137089678,
+     "ic_hi": 0.47460153667527943
+    },
+    {
+     "valor": "variedades",
+     "productos": 20,
+     "si": 6,
+     "no": 32,
+     "duda": 2,
+     "p_si": 0,
+     "p_no": 14,
+     "tasa_si": 0.15789473684210525,
+     "ic_lo": 0.07443762223722684,
+     "ic_hi": 0.3041712263727689
+    }
+   ],
+   "prueba": {
+    "chi2": 5.329694041867955,
+    "p": 0.06961000159181256,
+    "cramer_v": 0.194420288354601,
+    "n_productos": 141,
+    "p_holm": 0.3480500079590628
+   }
+  },
+  "categoria": {
+   "tabla": [
+    {
+     "valor": "hogar",
+     "productos": 25,
+     "si": 8,
+     "no": 39,
+     "duda": 3,
+     "p_si": 0,
+     "p_no": 17,
+     "tasa_si": 0.1702127659574468,
+     "ic_lo": 0.0888625809126393,
+     "ic_hi": 0.3014005107288512
+    },
+    {
+     "valor": "moda",
+     "productos": 25,
+     "si": 3,
+     "no": 45,
+     "duda": 2,
+     "p_si": 0,
+     "p_no": 22,
+     "tasa_si": 0.0625,
+     "ic_lo": 0.021482843131227225,
+     "ic_hi": 0.1683569766274222
+    },
+    {
+     "valor": "belleza",
+     "productos": 20,
+     "si": 11,
+     "no": 25,
+     "duda": 4,
+     "p_si": 2,
+     "p_no": 9,
+     "tasa_si": 0.3055555555555556,
+     "ic_lo": 0.18004270282805354,
+     "ic_hi": 0.46856578679083716
+    },
+    {
+     "valor": "tecnologia",
+     "productos": 18,
+     "si": 7,
+     "no": 28,
+     "duda": 1,
+     "p_si": 1,
+     "p_no": 12,
+     "tasa_si": 0.2,
+     "ic_lo": 0.10042319445900802,
+     "ic_hi": 0.35891936609462516
+    },
+    {
+     "valor": "deportes",
+     "productos": 16,
+     "si": 0,
+     "no": 30,
+     "duda": 2,
+     "p_si": 0,
+     "p_no": 16,
+     "tasa_si": 0.0,
+     "ic_lo": -1.3877787807814457e-17,
+     "ic_hi": 0.113517091390478
+    },
+    {
+     "valor": "otros",
+     "productos": 15,
+     "si": 8,
+     "no": 21,
+     "duda": 1,
+     "p_si": 2,
+     "p_no": 8,
+     "tasa_si": 0.27586206896551724,
+     "ic_lo": 0.1469858133850274,
+     "ic_hi": 0.4571747634443597
+    },
+    {
+     "valor": "bienestar",
+     "productos": 14,
+     "si": 10,
+     "no": 17,
+     "duda": 1,
+     "p_si": 0,
+     "p_no": 4,
+     "tasa_si": 0.37037037037037035,
+     "ic_lo": 0.21532287067936856,
+     "ic_hi": 0.5577109537655369
+    },
+    {
+     "valor": "jugueteria",
+     "productos": 14,
+     "si": 2,
+     "no": 26,
+     "duda": 0,
+     "p_si": 0,
+     "p_no": 12,
+     "tasa_si": 0.07142857142857142,
+     "ic_lo": 0.019811647447770794,
+     "ic_hi": 0.2264573842591786
+    },
+    {
+     "valor": "vehiculos",
+     "productos": 13,
+     "si": 3,
+     "no": 22,
+     "duda": 1,
+     "p_si": 0,
+     "p_no": 10,
+     "tasa_si": 0.12,
+     "ic_lo": 0.04166741357068093,
+     "ic_hi": 0.2995619218337349
+    },
+    {
+     "valor": "herramientas",
+     "productos": 13,
+     "si": 5,
+     "no": 21,
+     "duda": 0,
+     "p_si": 0,
+     "p_no": 8,
+     "tasa_si": 0.19230769230769232,
+     "ic_lo": 0.08506935771788268,
+     "ic_hi": 0.3787663615465
+    },
+    {
+     "valor": "salud",
+     "productos": 12,
+     "si": 8,
+     "no": 16,
+     "duda": 0,
+     "p_si": 1,
+     "p_no": 5,
+     "tasa_si": 0.3333333333333333,
+     "ic_lo": 0.17971978688379642,
+     "ic_hi": 0.5329404050591954
+    },
+    {
+     "valor": "bebe",
+     "productos": 8,
+     "si": 0,
+     "no": 16,
+     "duda": 0,
+     "p_si": 0,
+     "p_no": 8,
+     "tasa_si": 0.0,
+     "ic_lo": 0.0,
+     "ic_hi": 0.19361341827271994
+    },
+    {
+     "valor": "mascotas",
+     "productos": 7,
+     "si": 3,
+     "no": 11,
+     "duda": 0,
+     "p_si": 0,
+     "p_no": 4,
+     "tasa_si": 0.21428571428571427,
+     "ic_lo": 0.0757124833691637,
+     "ic_hi": 0.4758972377320828
+    }
+   ],
+   "prueba": {
+    "chi2": 18.45513856513856,
+    "p": 0.10255357838704429,
+    "cramer_v": 0.36178378564299174,
+    "n_productos": 141,
+    "p_holm": 0.41021431354817717
+   }
+  },
+  "banda_costo": {
+   "tabla": [
+    {
+     "valor": "baja",
+     "productos": 67,
+     "si": 26,
+     "no": 104,
+     "duda": 4,
+     "p_si": 2,
+     "p_no": 43,
+     "tasa_si": 0.2,
+     "ic_lo": 0.140298557361553,
+     "ic_hi": 0.27692299408433524
+    },
+    {
+     "valor": "media",
+     "productos": 67,
+     "si": 21,
+     "no": 108,
+     "duda": 5,
+     "p_si": 1,
+     "p_no": 46,
+     "tasa_si": 0.16279069767441862,
+     "ic_lo": 0.10900955524451719,
+     "ic_hi": 0.23607511702681952
+    },
+    {
+     "valor": "alta",
+     "productos": 66,
+     "si": 21,
+     "no": 105,
+     "duda": 6,
+     "p_si": 3,
+     "p_no": 46,
+     "tasa_si": 0.16666666666666666,
+     "ic_lo": 0.11167105726171629,
+     "ic_hi": 0.24138682249330834
+    }
+   ],
+   "prueba": {
+    "chi2": 0.9454472159234064,
+    "p": 0.623302323171598,
+    "cramer_v": 0.08188589258054224,
+    "n_productos": 141,
+    "p_holm": 1.0
+   }
+  },
+  "tipo": {
+   "tabla": [
+    {
+     "valor": "hero",
+     "productos": 79,
+     "si": 38,
+     "no": 116,
+     "duda": 4,
+     "p_si": 2,
+     "p_no": 43,
+     "tasa_si": 0.24675324675324675,
+     "ic_lo": 0.18537679419928935,
+     "ic_hi": 0.3204569023673952
+    },
+    {
+     "valor": "catalog",
+     "productos": 51,
+     "si": 4,
+     "no": 98,
+     "duda": 0,
+     "p_si": 0,
+     "p_no": 47,
+     "tasa_si": 0.0392156862745098,
+     "ic_lo": 0.015353823095438889,
+     "ic_hi": 0.09652657175875834
+    },
+    {
+     "valor": "sin_medir",
+     "productos": 50,
+     "si": 24,
+     "no": 67,
+     "duda": 9,
+     "p_si": 4,
+     "p_no": 27,
+     "tasa_si": 0.26373626373626374,
+     "ic_lo": 0.18410473382523007,
+     "ic_hi": 0.3625077231556729
+    },
+    {
+     "valor": "insumo",
+     "productos": 20,
+     "si": 2,
+     "no": 36,
+     "duda": 2,
+     "p_si": 0,
+     "p_no": 18,
+     "tasa_si": 0.05263157894736842,
+     "ic_lo": 0.014553902448536798,
+     "ic_hi": 0.17285766881068843
+    }
+   ],
+   "prueba": {
+    "chi2": 8.583162086818001,
+    "p": 0.03537840149963207,
+    "cramer_v": 0.24672553572225278,
+    "n_productos": 141,
+    "p_holm": 0.21227040899779243
+   }
+  },
+  "saturacion": {
+   "tabla": [
+    {
+     "valor": "muy_baja",
+     "productos": 40,
+     "si": 20,
+     "no": 59,
+     "duda": 1,
+     "p_si": 2,
+     "p_no": 22,
+     "tasa_si": 0.25316455696202533,
+     "ic_lo": 0.17027736048946782,
+     "ic_hi": 0.3589446728850687
+    },
+    {
+     "valor": "descartable",
+     "productos": 40,
+     "si": 15,
+     "no": 57,
+     "duda": 8,
+     "p_si": 3,
+     "p_no": 25,
+     "tasa_si": 0.20833333333333334,
+     "ic_lo": 0.1305194089904011,
+     "ic_hi": 0.3156948058995801
+    },
+    {
+     "valor": "media",
+     "productos": 40,
+     "si": 6,
+     "no": 73,
+     "duda": 1,
+     "p_si": 0,
+     "p_no": 34,
+     "tasa_si": 0.0759493670886076,
+     "ic_lo": 0.03527156793366646,
+     "ic_hi": 0.15595602786361415
+    },
+    {
+     "valor": "baja",
+     "productos": 40,
+     "si": 7,
+     "no": 71,
+     "duda": 2,
+     "p_si": 0,
+     "p_no": 33,
+     "tasa_si": 0.08974358974358974,
+     "ic_lo": 0.044152447186411065,
+     "ic_hi": 0.1738491559103026
+    },
+    {
+     "valor": "alta",
+     "productos": 40,
+     "si": 20,
+     "no": 57,
+     "duda": 3,
+     "p_si": 1,
+     "p_no": 21,
+     "tasa_si": 0.2597402597402597,
+     "ic_lo": 0.17489066479540777,
+     "ic_hi": 0.3674241830057244
+    }
+   ],
+   "prueba": {
+    "chi2": 6.829016354016355,
+    "p": 0.14520456359849618,
+    "cramer_v": 0.2200743967375732,
+    "n_productos": 141,
+    "p_holm": 0.4356136907954885
+   }
+  },
+  "demanda": {
+   "tabla": [
+    {
+     "valor": "sin_demanda",
+     "productos": 131,
+     "si": 43,
+     "no": 207,
+     "duda": 12,
+     "p_si": 4,
+     "p_no": 90,
+     "tasa_si": 0.172,
+     "ic_lo": 0.13027404955334546,
+     "ic_hi": 0.22365375424240744
+    },
+    {
+     "valor": "con_demanda",
+     "productos": 69,
+     "si": 25,
+     "no": 110,
+     "duda": 3,
+     "p_si": 2,
+     "p_no": 45,
+     "tasa_si": 0.18518518518518517,
+     "ic_lo": 0.12869695822609414,
+     "ic_hi": 0.2590945970426438
+    }
+   ],
+   "prueba": {
+    "chi2": 0.0,
+    "p": 1.0,
+    "cramer_v": 0.0,
+    "n_productos": 141,
+    "p_holm": 1.0
+   }
+  }
+ },
+ "costo": {
+  "mediana_si": 68750.0,
+  "mediana_no": 34000.0,
+  "mann_whitney_p": 0.48408723766056694,
+  "spearman_rho": -0.004675221709842987,
+  "spearman_p": 0.9476138465601769
+ },
+ "modelo": {
+  "etiqueta": "producto con más sí que no (1) frente a más no que sí (0); empates fuera",
+  "n": 141,
+  "positivos": 6,
+  "titulo_modelo": "bge-m3",
+  "sin_embedding": {
+   "imagen": 0,
+   "titulo": 0
+  },
+  "resultados": {
+   "estratos": {
+    "auc": 0.7333333333333334,
+    "auc_sd_repeticiones": 0.06155283677197698,
+    "auc_p05": 0.6757407407407408,
+    "auc_p95": 0.8338888888888888,
+    "auc_sd_pliegues": 0.2357895413688445,
+    "bacc": 0.6814814814814816,
+    "brier": 0.04192855191204949,
+    "brier_base": 0.040742417383431415,
+    "n": 141,
+    "positivos": 6,
+    "pliegues": 5,
+    "repeticiones": 10
+   },
+   "imagen": {
+    "auc": 0.7703703703703704,
+    "auc_sd_repeticiones": 0.023888171106069778,
+    "auc_p05": 0.74,
+    "auc_p95": 0.8085185185185184,
+    "auc_sd_pliegues": 0.18979448852324382,
+    "bacc": 0.5557407407407406,
+    "brier": 0.04064229811944069,
+    "brier_base": 0.040742417383431415,
+    "n": 141,
+    "positivos": 6,
+    "pliegues": 5,
+    "repeticiones": 10
+   },
+   "titulo": {
+    "auc": 0.6407407407407407,
+    "auc_sd_repeticiones": 0.03859678657811268,
+    "auc_p05": 0.5824074074074075,
+    "auc_p95": 0.6916666666666667,
+    "auc_sd_pliegues": 0.13603235312745893,
+    "bacc": 0.5248148148148147,
+    "brier": 0.04093503521594381,
+    "brier_base": 0.040742417383431415,
+    "n": 141,
+    "positivos": 6,
+    "pliegues": 5,
+    "repeticiones": 10
+   },
+   "imagen+titulo": {
+    "auc": 0.758888888888889,
+    "auc_sd_repeticiones": 0.04162178652886725,
+    "auc_p05": 0.7127777777777777,
+    "auc_p95": 0.8242592592592592,
+    "auc_sd_pliegues": 0.17729448195962935,
+    "bacc": 0.6151851851851851,
+    "brier": 0.04066618563773126,
+    "brier_base": 0.040742417383431415,
+    "n": 141,
+    "positivos": 6,
+    "pliegues": 5,
+    "repeticiones": 10
+   },
+   "todo": {
+    "auc": 0.7448148148148148,
+    "auc_sd_repeticiones": 0.057028618907401185,
+    "auc_p05": 0.6807407407407408,
+    "auc_p95": 0.8405555555555555,
+    "auc_sd_pliegues": 0.23600149961161274,
+    "bacc": 0.6333333333333333,
+    "brier": 0.04011430555258044,
+    "brier_base": 0.040742417383431415,
+    "n": 141,
+    "positivos": 6,
+    "pliegues": 5,
+    "repeticiones": 10
+   }
+  },
+  "mejor": "imagen",
+  "permutacion": {
+   "permutaciones": 100,
+   "auc_nula_media": 0.6641666666666667,
+   "auc_nula_p95": 0.8428703703703703,
+   "p_valor": 0.21782178217821782
+  }
+ }
+}
