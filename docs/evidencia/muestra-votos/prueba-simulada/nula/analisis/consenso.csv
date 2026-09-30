@@ -1,0 +1,201 @@
+id,product_id,titulo,grupo,categoria,costo_cop,tipo,saturacion,demanda,si,no,duda,n,score,clase
+v001,2137858,umex Bálsamo Reparador,dueno_bueno,bienestar,21000,hero,muy_baja,con_demanda,3,0,3,6,0.500,dividido
+v002,916119,Kit cilindro twister 250 /revo tp origi,estratificado,vehiculos,193300,insumo,descartable,sin_demanda,1,3,2,6,-0.333,dividido
+v003,2050406,Combo de taladro y pulidora AM dewalt,estratificado,herramientas,128000,sin_medir,descartable,con_demanda,2,2,2,6,0.000,dividido
+v004,1985787,Crema Forge,estratificado,belleza,18000,hero,media,con_demanda,1,1,4,6,0.000,dividido
+v005,2029945,Alas led Alta gama para moto y carro,estratificado,vehiculos,28500,hero,baja,con_demanda,5,1,0,6,0.667,mayoria_si
+v006,1656357,Magnesio L-threonato - Satoomi,estratificado,bienestar,30000,hero,media,con_demanda,1,3,2,6,-0.333,dividido
+v007,2254371,Olla pitadora de 6 litros,estratificado,hogar,145900,sin_medir,alta,con_demanda,4,1,1,6,0.500,mayoria_si
+v008,2109597,Pets Vision x 10ml LM,estratificado,otros,35000,hero,media,con_demanda,0,1,5,6,-0.167,dividido
+v009,2124822,Resina Epóxica 2 a 1 por 3 Kg,estratificado,moda,120900,insumo,descartable,sin_demanda,1,2,3,6,-0.167,dividido
+v010,1836912,Cyber days enterizo atletic largo 5691,estratificado,moda,29900,catalog,baja,con_demanda,1,2,3,6,-0.167,dividido
+v011,1927124,Cojines navideños x 4 unidades,estratificado,hogar,72000,catalog,baja,sin_demanda,1,0,4,5,0.200,dividido
+v012,1775872,Caminador Musical Bebe Guia Dino 344B,estratificado,bebe,225000,catalog,descartable,sin_demanda,0,3,3,6,-0.500,dividido
+v013,1938923,Difusor efecto llama piedras arriba,estratificado,otros,45000,hero,descartable,sin_demanda,3,2,1,6,0.167,dividido
+v014,2123156,Conjunto biker y top nike,estratificado,deportes,29000,catalog,baja,sin_demanda,0,1,5,6,-0.167,dividido
+v015,1645561,Promo - 270 dama x3,estratificado,moda,125000,hero,descartable,sin_demanda,0,4,2,6,-0.667,mayoria_no
+v016,2092865,Abaco Infantil de Madera,estratificado,otros,19100,hero,baja,sin_demanda,0,2,4,6,-0.333,dividido
+v017,2045536,Cauchos para peinar X1000 unidades,estratificado,bebe,9900,hero,baja,sin_demanda,1,0,4,5,0.200,dividido
+v018,2201137,Bota Rebook Nano X1 Adventure,estratificado,moda,75000,hero,descartable,con_demanda,1,3,2,6,-0.333,dividido
+v019,2195787,Repuesto de guadaña profesional,variedades,herramientas,349990,insumo,descartable,sin_demanda,2,0,3,5,0.400,dividido
+v020,2263580,Kit de bandas de ejercicio 11 pcs,estratificado,deportes,16000,sin_medir,descartable,sin_demanda,0,4,2,6,-0.667,mayoria_no
+v021,693389,Jogger dama vinotinto,estratificado,deportes,15000,catalog,media,sin_demanda,1,0,4,5,0.200,dividido
+v022,1831711,exploradora led intermitente roja blanco,estratificado,vehiculos,85000,catalog,media,sin_demanda,2,1,3,6,0.167,dividido
+v023,1915059,Gotas rco kit 3 goteros de 30ml,estratificado,salud,387000,catalog,descartable,sin_demanda,2,2,2,6,0.000,dividido
+v024,920063,Botas Cartelo Hombre Cómodas Casuales,estratificado,deportes,45900,catalog,baja,sin_demanda,0,3,3,6,-0.500,dividido
+v025,2225528,Atornillador inalambrico 3.6v,estratificado,herramientas,47000,sin_medir,alta,sin_demanda,1,1,4,6,0.000,dividido
+v026,671774,CALZADO INFALTIN tenis infantil unisex,estratificado,otros,60000,catalog,baja,sin_demanda,1,2,3,6,-0.167,dividido
+v027,2236897,Scooter Infantil Musical con Luces,estratificado,jugueteria,88000,catalog,muy_baja,sin_demanda,1,3,2,6,-0.333,dividido
+v028,932016,Lector de Código de Barras Bluetooth,dueno_bueno,tecnologia,70000,hero,muy_baja,con_demanda,0,1,5,6,-0.167,dividido
+v029,494596,Eliminador Olor baño Peti Poop-Unidad,dueno_bueno,otros,15000,hero,muy_baja,sin_demanda,0,5,0,5,-1.000,todos_no
+v030,2110964,Cabina De Sonidoox Profesional VS-SS502,estratificado,tecnologia,368000,sin_medir,descartable,sin_demanda,1,2,3,6,-0.167,dividido
+v031,399792,repuesto,variedades,moda,280000,sin_medir,descartable,sin_demanda,2,3,1,6,-0.167,dividido
+v032,1627516,Recolector de cacas de mascotas talla l,estratificado,mascotas,25000,sin_medir,alta,sin_demanda,1,2,3,6,-0.167,dividido
+v033,256322,Mammoth,dueno_bueno,bienestar,29900,hero,descartable,con_demanda,0,2,3,5,-0.400,dividido
+v034,2217542,Gummies soursop,dueno_bueno,salud,20000,hero,muy_baja,con_demanda,0,2,4,6,-0.333,dividido
+v035,582147,Gorro Sombrero Pescador Doble Faz,estratificado,deportes,38000,sin_medir,alta,sin_demanda,2,0,3,5,0.400,dividido
+v036,1580874,Conjunto GAP ROJO Mickey,estratificado,deportes,65000,catalog,media,con_demanda,0,1,4,5,-0.200,dividido
+v037,825551,Reloj Hombre Qyq Qa42j004y Dorado + Estu,estratificado,moda,90900,catalog,baja,sin_demanda,2,2,2,6,0.000,dividido
+v038,1944096,Filtro Eléctrico Silencioso para Acuario,dueno_bueno,mascotas,38500,hero,descartable,con_demanda,1,1,4,6,0.000,dividido
+v039,2095639,Cinta adhesiva ancha transparente x300mt,estratificado,herramientas,7400,insumo,alta,sin_demanda,1,4,1,6,-0.500,mayoria_no
+v040,2245007,Cojin sillon bebe modelos 2027,estratificado,bebe,49900,catalog,baja,sin_demanda,0,1,3,4,-0.250,dividido
+v041,1978922,Plantillas de aumento altura invisibles,estratificado,bebe,12000,sin_medir,alta,sin_demanda,1,3,1,5,-0.400,dividido
+v042,2237709,Control Remoto Universal L501 TV LED LCD,variedades,tecnologia,11500,catalog,media,sin_demanda,1,4,1,6,-0.500,mayoria_no
+v043,2162791,Plantilla Ortopédica Con Soporte Para El,estratificado,deportes,10000,sin_medir,alta,con_demanda,1,3,2,6,-0.333,dividido
+v044,2206433,Bicicletero,estratificado,deportes,16000,catalog,media,sin_demanda,1,1,3,5,0.000,dividido
+v045,1941117,Bolsa Agua Térmica Para Colicos Peluche,dueno_bueno,belleza,19900,hero,media,sin_demanda,1,1,2,4,0.000,dividido
+v046,1989396,Fumigadora de lanza baña ganado alterman,estratificado,herramientas,580000,insumo,descartable,sin_demanda,2,2,1,5,0.000,dividido
+v047,2051553,Ferox Drop,estratificado,salud,15000,hero,alta,con_demanda,0,4,1,5,-0.800,mayoria_no
+v048,300668,Disco de lana para pulidora CL R,estratificado,hogar,23100,insumo,media,sin_demanda,2,2,2,6,0.000,dividido
+v049,2198751,chaqueta hombre black PREMIUN,estratificado,otros,85000,catalog,baja,sin_demanda,1,2,3,6,-0.167,dividido
+v050,676550,Set de arte de lujo x145 metalico,estratificado,jugueteria,37900,sin_medir,alta,sin_demanda,3,0,2,5,0.600,dividido
+v051,1680899,Conjunto Sef Dilians - Dropshippers,estratificado,moda,50000,catalog,alta,con_demanda,0,3,3,6,-0.500,dividido
+v052,1914185,Jg btr gll men,estratificado,moda,27700,hero,media,con_demanda,1,1,4,6,0.000,dividido
+v053,2206198,vinagre de manzana 750 ml. natural fre,estratificado,bienestar,16000,catalog,media,sin_demanda,0,3,3,6,-0.500,dividido
+v054,1875306,Isseymen+tommymen+goodgirl+leparfumlt+pe,estratificado,belleza,168000,sin_medir,descartable,sin_demanda,1,1,4,6,0.000,dividido
+v055,2151501,Set Carros Chocones Speed Racing Control,estratificado,jugueteria,82000,hero,media,con_demanda,2,1,2,5,0.200,dividido
+v056,2116046,Magnesio complex x 60 caps,estratificado,bienestar,18250,sin_medir,alta,con_demanda,3,1,2,6,0.333,dividido
+v057,2219798,Esquinero Baño Acero Inoxidable 2.60MTS,estratificado,hogar,24500,hero,media,sin_demanda,0,2,3,5,-0.400,dividido
+v058,2115375,Dropi cup Sérum Capilar Be Bodywise,estratificado,belleza,15000,hero,alta,con_demanda,1,4,1,6,-0.500,mayoria_no
+v059,1526453,Balde para hielo acero inoxidable,variedades,hogar,40000,hero,baja,sin_demanda,0,3,3,6,-0.500,dividido
+v060,2250118,Chanel N5,estratificado,belleza,40000,sin_medir,descartable,sin_demanda,3,2,1,6,0.167,dividido
+v061,1123796,Nova 600w,estratificado,tecnologia,340000,sin_medir,descartable,con_demanda,3,3,0,6,0.000,dividido
+v062,2280952,Promoción Pantufla Suela Track Unisex,estratificado,deportes,20000,hero,baja,sin_demanda,1,2,3,6,-0.167,dividido
+v063,1864431,conjuntos de minnie largos,estratificado,moda,68000,catalog,media,con_demanda,2,1,2,5,0.200,dividido
+v064,46962,Repuesto Filamento Impresora Lápiz 3D,variedades,jugueteria,70000,sin_medir,descartable,sin_demanda,1,0,4,5,0.200,dividido
+v065,1342992,Rompecabezas Metal Puzzle 20 Pcs Iq Test,dueno_bueno,jugueteria,32000,catalog,muy_baja,con_demanda,0,3,3,6,-0.500,dividido
+v066,2222301,Serum Premium NAD+ Peptide,dueno_bueno,bienestar,17500,hero,muy_baja,sin_demanda,1,3,2,6,-0.333,dividido
+v067,304695,Juguete forma escorpión para perro,estratificado,mascotas,2200,catalog,descartable,sin_demanda,1,1,4,6,0.000,dividido
+v068,1888872,minoxidil kirkland x 3 unidades,estratificado,belleza,72900,sin_medir,alta,con_demanda,3,0,3,6,0.500,dividido
+v069,2242049,Cable USB Apple,variedades,otros,140000,sin_medir,descartable,sin_demanda,0,4,2,6,-0.667,mayoria_no
+v070,733354,Kit Libros de caligrafia Montessori,estratificado,hogar,9000,sin_medir,alta,con_demanda,3,1,2,6,0.333,dividido
+v071,1688342,Parche Para Dormir x30 Und,estratificado,salud,11000,hero,media,sin_demanda,0,3,3,6,-0.500,dividido
+v072,2139804,2 X 1 Pelador en julianas,estratificado,hogar,15300,hero,media,con_demanda,1,2,3,6,-0.167,dividido
+v073,618148,Espejo Joyero Con Luz LED,dueno_bueno,hogar,15000,catalog,muy_baja,sin_demanda,0,3,2,5,-0.600,dividido
+v074,1627613,Corta Vientos De Lujo Universal Hand Sav,estratificado,vehiculos,49900,sin_medir,alta,sin_demanda,1,0,4,5,0.200,dividido
+v075,1639128,Cable Hdmi Irm 5m 8k Ultra Hd V2.1,variedades,tecnologia,65000,sin_medir,alta,sin_demanda,3,2,1,6,0.167,dividido
+v076,1863032,Mini Lampara Secador De Uñas,estratificado,belleza,19000,catalog,baja,sin_demanda,1,1,4,6,0.000,dividido
+v077,1564906,Peluche Nutria Elefante Respi Black Days,estratificado,jugueteria,38000,catalog,baja,sin_demanda,0,4,1,5,-0.800,mayoria_no
+v078,2159221,Celular multiactividades,estratificado,tecnologia,18900,hero,media,con_demanda,3,2,1,6,0.167,dividido
+v079,1033031,Herramienta 5 en1 con estuche,estratificado,herramientas,29900,sin_medir,alta,con_demanda,0,4,2,6,-0.667,mayoria_no
+v080,1929226,Extensión Multicarg Enrollable,dueno_bueno,moda,30500,hero,muy_baja,con_demanda,1,1,4,6,0.000,dividido
+v081,499472,Adeus e.d.y,estratificado,hogar,11900,sin_medir,descartable,con_demanda,1,1,3,5,0.000,dividido
+v082,2046606,Audífonos Traductor 140 idiomas,estratificado,deportes,60000,sin_medir,alta,sin_demanda,0,4,2,6,-0.667,mayoria_no
+v083,2182368,Super combo camiseta bubucela y copa,estratificado,hogar,50000,hero,baja,sin_demanda,0,4,2,6,-0.667,mayoria_no
+v084,1857663,Camara de reversa espejo,estratificado,hogar,13000,sin_medir,alta,con_demanda,2,0,3,5,0.400,dividido
+v085,2144427,Gel De Aloe Vera Rosado Hidratante Y Ref,estratificado,belleza,15000,hero,baja,sin_demanda,2,2,1,5,0.000,dividido
+v086,4727,Limpiador de Pantallas Sticky Roll,estratificado,tecnologia,14000,hero,baja,sin_demanda,1,3,2,6,-0.333,dividido
+v087,2184696,CREMA 345 Dr. Althea 30ML,estratificado,bienestar,16000,hero,alta,con_demanda,0,5,1,6,-0.833,mayoria_no
+v088,2029948,Stop integrado moto AKT NKD,estratificado,vehiculos,32000,insumo,muy_baja,con_demanda,1,1,4,6,0.000,dividido
+v089,1835493,Sonic combinado azul/negro,estratificado,deportes,55000,hero,baja,sin_demanda,2,1,3,6,0.167,dividido
+v090,1829898,Chaleco moldeador de brazos 3 en 1,dueno_bueno,deportes,21000,hero,muy_baja,sin_demanda,0,4,1,5,-0.800,mayoria_no
+v091,2191727,Reloj Inteligente HT46,estratificado,tecnologia,80000,catalog,media,con_demanda,0,1,4,5,-0.200,dividido
+v092,1641982,Combo special arabe advance x6+2perfumer,estratificado,belleza,295000,sin_medir,descartable,sin_demanda,2,0,4,6,0.333,dividido
+v093,1488423,Adidas shita niñ@,estratificado,moda,65000,catalog,media,sin_demanda,4,1,1,6,0.500,mayoria_si
+v094,932328,Supreme abs,estratificado,salud,40000,hero,media,sin_demanda,0,1,5,6,-0.167,dividido
+v095,2035493,Conjunto falda short + buzo dm,estratificado,deportes,33000,catalog,media,con_demanda,1,2,3,6,-0.167,dividido
+v096,1709171,Diadema kubite gamer t-591,estratificado,tecnologia,31100,catalog,media,sin_demanda,1,3,2,6,-0.333,dividido
+v097,2241096,Pulsar canotillo vrg guadalpe,estratificado,moda,138000,hero,baja,sin_demanda,0,3,3,6,-0.500,dividido
+v098,1475324,Depiladora Eléctrica Para Dama,estratificado,belleza,347100,catalog,descartable,sin_demanda,1,2,3,6,-0.167,dividido
+v099,1087980,Balde plegable 10 litros,variedades,hogar,26240,sin_medir,alta,sin_demanda,1,2,3,6,-0.167,dividido
+v100,1723556,Pato Dispensador de Palillos de Dientes,dueno_bueno,moda,15000,hero,muy_baja,con_demanda,0,5,1,6,-0.833,mayoria_no
+v101,1894684,control remoto para bebe,variedades,jugueteria,25000,hero,baja,sin_demanda,2,3,1,6,-0.167,dividido
+v102,2086790,Tapete Entrenador XL Para Perros X 100 U,estratificado,mascotas,160000,catalog,descartable,sin_demanda,0,3,3,6,-0.500,dividido
+v103,2164385,Audífonos Inalámbricos X62pro Sleep Head,estratificado,bienestar,42000,hero,muy_baja,sin_demanda,1,1,4,6,0.000,dividido
+v104,2242627,Lámpara decorativa de cristal,estratificado,belleza,32000,catalog,baja,sin_demanda,2,1,3,6,0.167,dividido
+v105,2177411,Body steffany - azul,estratificado,moda,25000,catalog,baja,con_demanda,3,1,1,5,0.400,dividido
+v106,1948305,Control Remoto Para Wii / Wii U Con Con,variedades,tecnologia,70000,sin_medir,alta,sin_demanda,1,2,2,5,-0.200,dividido
+v107,1995148,Aceite corporal y capilar de chocolate,estratificado,tecnologia,4900,hero,descartable,sin_demanda,1,2,3,6,-0.167,dividido
+v108,973647,Gorra de mujer travel hair,dueno_bueno,belleza,9900,hero,muy_baja,sin_demanda,2,1,3,6,0.167,dividido
+v109,1986693,Muñeco abraza bebe recargable usb,estratificado,bebe,65000,hero,baja,sin_demanda,1,3,2,6,-0.333,dividido
+v110,1219182,Kit hombre g,estratificado,belleza,120000,sin_medir,descartable,con_demanda,2,2,2,6,0.000,dividido
+v111,1859539,Creed Aventus + Club De Nuit Intense,estratificado,belleza,140000,sin_medir,alta,con_demanda,1,2,3,6,-0.167,dividido
+v112,2145060,Celular Juguete Musical y Luces de Bebe,estratificado,bebe,21000,sin_medir,alta,con_demanda,0,3,3,6,-0.500,dividido
+v113,1102487,Proyector Hy300 110v/220v SMART,estratificado,tecnologia,98000,sin_medir,alta,con_demanda,0,3,3,6,-0.500,dividido
+v114,540769,polos tela pima,estratificado,otros,55000,catalog,baja,sin_demanda,0,2,4,6,-0.333,dividido
+v115,833711,Comb compresorairecarro y hidrolavadora,estratificado,vehiculos,115000,sin_medir,alta,sin_demanda,3,0,2,5,0.600,dividido
+v116,1015139,Radio Retro NNS Ns-6618Bt Am Fm Sw Mp3 B,estratificado,tecnologia,79000,catalog,media,sin_demanda,0,0,6,6,0.000,dividido
+v117,1971823,Kit emprendedor velitas 2025,estratificado,hogar,70000,hero,muy_baja,sin_demanda,1,2,2,5,-0.200,dividido
+v118,1723060,Truly beauty 90ml d,estratificado,belleza,21900,sin_medir,alta,con_demanda,0,1,5,6,-0.167,dividido
+v119,2090362,Calciplus con glucosmina american x 800,estratificado,hogar,25500,hero,muy_baja,con_demanda,3,1,2,6,0.333,dividido
+v120,115568,Kit shampoo / rinse / shampoo 500ml,estratificado,mascotas,38000,hero,media,sin_demanda,3,0,3,6,0.500,dividido
+v121,1637106,Shampoo de rizos 500ml,estratificado,otros,29000,hero,muy_baja,sin_demanda,1,1,3,5,0.000,dividido
+v122,2217102,Nmn nad,estratificado,bienestar,25000,hero,baja,sin_demanda,2,1,3,6,0.167,dividido
+v123,1793441,Parlante Koleer S819 10W LED Metálico,estratificado,tecnologia,52000,catalog,baja,sin_demanda,0,1,5,6,-0.167,dividido
+v124,2023726,DermaMag Magnesium Spray,dueno_bueno,salud,11900,hero,muy_baja,sin_demanda,1,2,2,5,-0.200,dividido
+v125,1902472,Combo Gafas Cartier Negro Y Cafe,estratificado,moda,25000,sin_medir,alta,con_demanda,1,1,3,5,0.000,dividido
+v126,9647,Toalla de enfriamiento dropi cup,estratificado,bienestar,12000,hero,baja,sin_demanda,1,1,3,5,0.000,dividido
+v127,1881774,Escobilla Licuadora Oster,estratificado,hogar,11700,insumo,descartable,sin_demanda,3,0,2,5,0.600,dividido
+v128,2184134,Juego para Aprender las tablas,estratificado,jugueteria,24000,sin_medir,alta,con_demanda,0,4,2,6,-0.667,mayoria_no
+v129,2103724,Multivitaminico colvid,dueno_bueno,salud,17000,hero,muy_baja,sin_demanda,1,3,2,6,-0.333,dividido
+v130,1969025,Semillas de rosa trepadora m,estratificado,hogar,25000,catalog,baja,con_demanda,0,2,4,6,-0.333,dividido
+v131,947587,Collar saturno + caja r,estratificado,moda,16900,catalog,media,con_demanda,2,1,1,4,0.250,dividido
+v132,2199068,Camisa manga con copa,estratificado,moda,27000,catalog,baja,sin_demanda,3,1,2,6,0.333,dividido
+v133,2039946,Spray de Algas,dueno_bueno,salud,15000,hero,muy_baja,con_demanda,1,1,4,6,0.000,dividido
+v134,1475738,Camara De Seguridad Ip Wifi Panel Solar,estratificado,tecnologia,403659,sin_medir,descartable,sin_demanda,1,3,2,6,-0.333,dividido
+v135,1534469,Cable clutch discover 125 jz161203,variedades,vehiculos,53000,insumo,media,sin_demanda,2,3,1,6,-0.167,dividido
+v136,2212297,Fertilizante Para Plantas de Hostas,estratificado,hogar,16000,insumo,muy_baja,sin_demanda,2,0,4,6,0.333,dividido
+v137,778477,Reloj elegante con detalles,estratificado,moda,9000,catalog,baja,con_demanda,2,0,3,5,0.400,dividido
+v138,1773060,Cables Para Iniciar Baterías 1000 Amp X2,variedades,vehiculos,38000,sin_medir,alta,sin_demanda,0,2,3,5,-0.400,dividido
+v139,1957277,Tijeras marca truper,estratificado,mascotas,30000,catalog,media,sin_demanda,1,2,3,6,-0.167,dividido
+v140,311746,Cuaderno magico,variedades,bebe,12000,sin_medir,alta,sin_demanda,0,2,2,4,-0.500,dividido
+v141,387587,Base moisture cushion,estratificado,belleza,15900,sin_medir,alta,con_demanda,2,3,1,6,-0.167,dividido
+v142,2261027,Gatillos Para Celular Ak66 + 1 par dedal,estratificado,tecnologia,17900,catalog,media,sin_demanda,2,2,2,6,0.000,dividido
+v143,2004308,Adhesivo de Masilla de Hierro x2,dueno_bueno,herramientas,14900,hero,muy_baja,con_demanda,1,3,2,6,-0.333,dividido
+v144,1389000,Estuco trio x 25 impadoc,estratificado,herramientas,29800,insumo,muy_baja,sin_demanda,2,2,1,5,0.000,dividido
+v145,1998185,Módulo usb carplay android inalam,estratificado,vehiculos,90000,hero,alta,sin_demanda,1,4,1,6,-0.500,mayoria_no
+v146,1716319,Combo adhesivo marmolizado negro x4,estratificado,hogar,48000,hero,baja,con_demanda,1,1,4,6,0.000,dividido
+v147,1976623,Muñeca Doctora Veterinaria Con Mascota,estratificado,jugueteria,39900,insumo,media,sin_demanda,1,1,2,4,0.000,dividido
+v148,1638605,Hoddie busos cargo y chaquetas,estratificado,deportes,90000,hero,muy_baja,sin_demanda,2,3,1,6,-0.167,dividido
+v149,1928907,Hair + bigvital x2,estratificado,salud,38000,hero,baja,sin_demanda,0,4,1,5,-0.800,mayoria_no
+v150,2129284,Guante texturizado naranja,estratificado,hogar,26000,hero,media,con_demanda,0,3,2,5,-0.600,dividido
+v151,1061680,Pantalon cargo,estratificado,deportes,60000,hero,media,sin_demanda,1,1,4,6,0.000,dividido
+v152,1875876,Tapa gasolina n 160 - 250 pulsar,estratificado,vehiculos,13200,insumo,descartable,sin_demanda,3,0,2,5,0.600,dividido
+v153,1171380,Cuaderno Kit Caligrafia Set,variedades,bebe,16783,sin_medir,alta,sin_demanda,1,3,2,6,-0.333,dividido
+v154,920927,Disco Corte De Guadaña Portatil Repuesto,estratificado,moda,9900,insumo,descartable,sin_demanda,1,5,0,6,-0.667,mayoria_no
+v155,772941,Cama Mascota (Perro/Gato),estratificado,mascotas,72000,hero,media,con_demanda,1,1,4,6,0.000,dividido
+v156,96402,Manito rascadora de espalda de colores,estratificado,otros,5460,hero,descartable,sin_demanda,1,3,2,6,-0.333,dividido
+v157,1744080,Base de maquillaje serum 10,dueno_bueno,belleza,15970,hero,muy_baja,con_demanda,4,0,2,6,0.667,mayoria_si
+v158,2098795,Alpha bites gomas 60 uni,dueno_bueno,bienestar,25000,hero,muy_baja,con_demanda,4,0,2,6,0.667,mayoria_si
+v159,1979392,Banda Anticólico Digital,estratificado,salud,23000,sin_medir,alta,sin_demanda,3,0,3,6,0.500,dividido
+v160,646395,Reloj DOM Magnético Acero,estratificado,moda,88000,catalog,baja,con_demanda,3,0,3,6,0.500,dividido
+v161,2085920,Miu miu,estratificado,moda,79000,hero,descartable,con_demanda,3,1,2,6,0.333,dividido
+v162,1675121,Tenis Calzado Importado New York,estratificado,deportes,75302,catalog,media,sin_demanda,2,1,3,6,0.167,dividido
+v163,245311,Silicon case,estratificado,tecnologia,15000,hero,baja,sin_demanda,2,1,3,6,0.167,dividido
+v164,1825983,BODY X3 + OBSEQUIO (Mira la descripción),estratificado,belleza,70200,hero,muy_baja,sin_demanda,1,3,2,6,-0.333,dividido
+v165,2239108,Maleta t99,estratificado,otros,39500,sin_medir,descartable,sin_demanda,0,2,4,6,-0.333,dividido
+v166,2249684,Kit Caja De Lujo Retinol Bioaqua X6,estratificado,belleza,45000,sin_medir,alta,sin_demanda,0,3,3,6,-0.500,dividido
+v167,1574602,Contorno ojos acido hialuronico bioaqua,estratificado,bienestar,8600,sin_medir,alta,con_demanda,1,1,4,6,0.000,dividido
+v168,1533721,Cable clutch boxer ct125/es dy161201,variedades,vehiculos,33000,insumo,media,sin_demanda,1,1,3,5,0.000,dividido
+v169,1051782,Balde trapero con base metalizada,variedades,herramientas,40000,sin_medir,alta,sin_demanda,0,2,4,6,-0.333,dividido
+v170,1635830,Alfombrilla antideslizante,estratificado,vehiculos,17000,hero,baja,con_demanda,1,2,3,6,-0.167,dividido
+v171,1639387,Nivel Laser 16 Líneas 360 Rojo,estratificado,herramientas,300000,sin_medir,descartable,con_demanda,1,2,2,5,-0.200,dividido
+v172,1750552,Kit arrastre 14x40 akt cr4 162 /oem,estratificado,vehiculos,53823,catalog,baja,sin_demanda,2,1,3,6,0.167,dividido
+v173,2210648,Juego thermo encogible,estratificado,herramientas,32500,hero,baja,sin_demanda,2,3,1,6,-0.167,dividido
+v174,307639,Piedra Volcánica Para Asar Cortes,estratificado,hogar,80000,hero,muy_baja,sin_demanda,1,0,5,6,0.167,dividido
+v175,1880549,Combo Colon Cleanse + Herbal Laxative,estratificado,bienestar,40000,hero,media,con_demanda,0,3,2,5,-0.600,dividido
+v176,2244885,Boquilla Giratoria Hidrolavadora Karcher,estratificado,herramientas,30000,insumo,muy_baja,sin_demanda,0,2,3,5,-0.400,dividido
+v177,1553807,Mopa Limpiadora Con Espuma Exprimible,estratificado,hogar,27000,hero,alta,sin_demanda,0,4,2,6,-0.667,mayoria_no
+v178,290766,Placa base lego 25x25 color verde,estratificado,jugueteria,12900,hero,baja,sin_demanda,0,1,4,5,-0.200,dividido
+v179,1671237,Arepera 6 puestos,dueno_bueno,hogar,35500,hero,muy_baja,con_demanda,0,6,0,6,-1.000,todos_no
+v180,1938226,F-250 | Audífonos Inalámbricos Premium,estratificado,tecnologia,61000,catalog,muy_baja,sin_demanda,1,1,3,5,0.000,dividido
+v181,1891878,Faja para Piernas hinchadas Vitality,dueno_bueno,salud,9500,hero,muy_baja,con_demanda,2,2,2,6,0.000,dividido
+v182,1606654,Planeador man+agenda+ boligrafos premium,variedades,otros,72800,hero,muy_baja,sin_demanda,1,2,2,5,-0.200,dividido
+v183,2270652,Chaqueta Meliss sherpa 23,estratificado,otros,86000,catalog,media,sin_demanda,1,1,3,5,0.000,dividido
+v184,122724,Lego helicoptero,estratificado,jugueteria,34000,catalog,muy_baja,sin_demanda,0,3,1,4,-0.750,mayoria_no
+v185,2265043,Alas grandes doradas,estratificado,jugueteria,40000,catalog,media,sin_demanda,3,1,2,6,0.333,dividido
+v186,50503,Botas Caterpillar 1343 Negra Sin puntera,estratificado,moda,159900,insumo,descartable,sin_demanda,1,1,3,5,0.000,dividido
+v187,1812009,Oso corazon love 120 cm,estratificado,jugueteria,128000,catalog,muy_baja,sin_demanda,1,2,3,6,-0.167,dividido
+v188,1945846,100 Bolsas Blancas Seguridad 50x55 Lisas,estratificado,hogar,122400,insumo,descartable,sin_demanda,0,4,1,5,-0.800,mayoria_no
+v189,1883534,Cat dielectrico,estratificado,moda,77000,sin_medir,descartable,con_demanda,3,1,2,6,0.333,dividido
+v190,1084719,Sachet 7 dias capsulas ke-ma,dueno_bueno,salud,13500,hero,muy_baja,sin_demanda,0,4,1,5,-0.800,mayoria_no
+v191,2182471,Caja milpro cat 16mg (x4 tabletas),estratificado,herramientas,61000,insumo,muy_baja,sin_demanda,0,3,3,6,-0.500,dividido
+v192,1593383,Kit de abolladura ah-088,estratificado,otros,30000,hero,media,con_demanda,2,2,2,6,0.000,dividido
+v193,1881324,Nike infinity,estratificado,moda,90000,sin_medir,alta,con_demanda,1,3,2,6,-0.333,dividido
+v194,362651,Nike minnie kids,estratificado,moda,58000,catalog,baja,sin_demanda,1,5,0,6,-0.667,mayoria_no
+v195,1766479,X1 Rollos de Etiquetas Térmicas 10x15,estratificado,otros,32000,insumo,muy_baja,sin_demanda,4,0,1,5,0.800,mayoria_si
+v196,1627263,Cuaderno Cosido Cuadriculado X 10 Niño,variedades,hogar,70900,catalog,descartable,sin_demanda,1,2,3,6,-0.167,dividido
+v197,2151741,Mascarilla labial glizen x 1,dueno_bueno,bienestar,16000,hero,muy_baja,con_demanda,0,4,1,5,-0.800,mayoria_no
+v198,2239276,Juguete plantas vs zombis 777-101,estratificado,jugueteria,65000,hero,media,sin_demanda,0,2,4,6,-0.333,dividido
+v199,2144621,Planeador Semanal Ecológico,variedades,hogar,15200,hero,muy_baja,sin_demanda,2,2,2,6,0.000,dividido
+v200,2265266,Balde de pies plegable con masajeador,variedades,belleza,62300,sin_medir,descartable,sin_demanda,2,1,3,6,0.167,dividido
