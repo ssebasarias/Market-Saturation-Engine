@@ -9,7 +9,91 @@
   ese interés sube, para priorizar a los candidatos. El sistema ya da la competencia en Dropi por clúster; faltaba la
   demanda.
 
-<!-- RESUMEN -->
+## 0. Estado al detener (2026-09-30 18:10, orden del orquestador: el dueño necesita el computador libre)
+
+**Hecho:**
+
+- Acceso probado y elegido (§1): endpoints públicos de la web de Trends, sin credenciales ni pago.
+- Módulo `saturation_engine/services/trends/`, tabla `concept_trends` (migración `0034_concept_trends`, aplicada en
+  `mse_dev`), comando `fetch_trends`, informe `scripts/trends_report.py`, bloque `trends` en la API y línea en la
+  tarjeta y en el cajón (§3, §9). No cambia el orden (test). 29 tests en `tests/test_trends.py`; suite completa del
+  worktree 1,749 passed.
+- Clasificador de necesidades por reglas (`needs.py`; `qwen3:8b` no se usó: el vectorizador ocupa la GPU).
+- Sentimiento: qué cubre Trends y qué no (§8).
+- Candidatos: `docs/evidencia/tendencias/candidatos-60.json` (60, 17 categorías) y `candidatos-manual.json` (una
+  consulta natural de Google escrita a mano por candidato, para comparar cobertura; sin pedir todavía).
+
+**Medido hasta ahora (11 de 60 candidatos; filas de `concept_trends` a las 17:28):**
+
+| consulta del concepto | estado | nota |
+|---|---|---|
+| sosten espalda | sin datos | |
+| base aloe | ok, escasa | 1 semana con dato de 52 |
+| alpha gomas | sin datos | |
+| king wax | sin datos | |
+| cabezote carga | ok, escasa | 3 semanas con dato |
+| lluvia oro | **ok** | interés 12 (humidificador = 100), ↑ 26 % en 3 meses, ↑ 28 % frente al mismo trimestre de 2025, pico en febrero; sin consultas relacionadas |
+| desmanchador juntas | ok, escasa | 1 semana con dato |
+| buso licra | ok, escasa | 2 semanas con dato |
+| tablero tiro | fallido (429) | |
+| carillas smile | fallido (429) | |
+| cuña aire | sin guardar | estaba en sus esperas al detener la corrida |
+
+Lectura provisional (11 casos, no concluyente): la consulta de concepto de Dropi (sustantivo + gancho) casi nunca
+tiene volumen en Google; 1 de 11 da una serie útil. Varias series escasas tienen su única semana con dato en la del
+20-09-2026: posible artefacto de las semanas recientes, **no verificado**. El sustantivo suelto como segundo intento
+da tendencias ajenas al producto («king» → Burger King y Stephen King, índice 2,307; «alpha» → Wolfram Alpha;
+«sostén» → «sinónimo de sostén»): se desactivó (`--max-tries 1` por defecto).
+
+**Falta:**
+
+1. Pedir los 49 candidatos restantes (y reintentar los 2 fallidos) y luego la lista manual, con la IP descansada.
+   Google devolvió 429 de 16:41 a por lo menos 17:28 (47 min) tras ≈ 95 peticiones en ≈ 9 min con pausa de 4–7 s;
+   la configuración ya usa 10–16 s. El relanzador programado para las 18:27 ya no existía a las 18:09 y no lanzó
+   nada: **ninguna petición a Google después de las 17:28**.
+2. Generar el informe, validar por categoría y temporada (Navidad, Halloween) y escribir H-640…H-644 y D-620…D-624
+   (rango reservado; aún sin entradas en `hallazgos.md` ni `decisiones.md`).
+3. **Migración:** `feat/vendibilidad` también trae una `0034`. No se renumeró nada: al fusionar, el orquestador añade
+   la migración de unión (`makemigrations --merge`) o renumera la de una de las dos ramas. `0034_concept_trends` ya
+   está aplicada en `mse_dev` (tabla nueva, no toca otras).
+
+**Cómo reanudar** (desde el worktree `../mse-wt-tendencias`; un solo proceso, independiente, con log en
+`raw_data/logs/` del checkout principal):
+
+```powershell
+$env:OPENBLAS_NUM_THREADS='1'; $env:OMP_NUM_THREADS='1'; $env:PYTHONIOENCODING='utf-8'; $env:PYTHONUNBUFFERED='1'
+$log = "C:/Users/guerr/Documents/market-saturation-engine/raw_data/logs/trends-$(Get-Date -Format yyyyMMdd-HHmm).log"
+Start-Process py -ArgumentList 'manage.py','fetch_trends','--candidates-file','docs/evidencia/tendencias/candidatos-60.json' `
+  -WorkingDirectory C:/Users/guerr/Documents/mse-wt-tendencias -RedirectStandardOutput $log -RedirectStandardError "$log.err" -WindowStyle Hidden
+# al terminar, lo mismo con candidatos-manual.json; después:
+py scripts/trends_report.py --candidates docs/evidencia/tendencias/candidatos-60.json --out docs/evidencia/tendencias/informe-60.md --json docs/evidencia/tendencias/resultados-60.json
+py scripts/trends_report.py --candidates docs/evidencia/tendencias/candidatos-manual.json --out docs/evidencia/tendencias/informe-manual.md
+```
+
+La caché salta lo ya pedido (`ok` y `sin_datos` de menos de 7 días); los `fallido` se vuelven a pedir. Estimado con
+10–16 s de pausa y sin 429: ≈ 49 × 4.5 ≈ 220 peticiones ≈ 50 min por lista.
+
+**Límites observados:** sin cuota publicada; con 4–7 s entre peticiones el primer 429 llegó tras ≈ 35 peticiones
+(16:35) y, tras ≈ 95 en ≈ 9 min, Google bloqueó todas las rutas (también `autocomplete`) durante 47 min o más.
+Costo: 0.
+
+## Corridas (16:31–17:28)
+
+| hora | log (`raw_data/logs/`) | qué pasó |
+|---|---|---|
+| 16:30 | — | prueba de extremo a extremo con `--query "cepillo alisador"`: 8 peticiones, `ok` (fila borrada al rehacer la migración con `recent_yoy`) |
+| 16:31–16:40 | `trends-20260930-1631.log` | 8 candidatos; 429 a las 16:35 y 16:37, recuperados tras 1 min. Detenida por el agente: el sustantivo suelto da tendencias ajenas |
+| 16:40–16:52 | `docs/evidencia/tendencias/sonda-autocomplete.txt` | autocompletar de temas para 5 sustantivos: 429 en los tres reintentos |
+| 16:52–16:55 | `trends-20260930-1652.log` | segunda corrida, una consulta por candidato: 429 en el candidato 9; detenida para añadir el ahorro de las series escasas |
+| 16:55–17:28 | `trends-20260930-1655.log` | tercera corrida: «tablero tiro» y «carillas smile» `fallido` tras 1, 3 y 7 min de espera cada uno; detenida para dejar la IP en silencio |
+
+## Tests
+
+- `tests/test_trends.py` (29): métricas, clases de necesidad (13 casos), consultas de la tarjeta, cliente sin red
+  (prefijo anti-JSON, 429 → reintento → `RateLimited`, 400), `fetch_query` con cliente falso (2 peticiones sin datos,
+  7 con datos, 4 con serie escasa) y la API (bloque en tarjeta y detalle; el sustantivo suelto nunca se muestra; el
+  orden no cambia).
+- `py -m pytest -q` en el worktree: **1,749 passed** en 117 s. `npx vite build` a una carpeta temporal: ok.
 
 ## 1. Acceso: qué funciona hoy sin pagar
 
@@ -36,7 +120,7 @@ los reintentos; `pytrends` está archivado y fija la forma de pandas. **Alternat
 cuando el dueño consiga acceso (datos con escala consistente: se quitaría el ancla), o SerpApi si hace falta volumen
 (el plan gratis de 250 búsquedas/mes alcanza para ≈ 80 conceptos al mes con 3 peticiones cada uno).
 
-<!-- LIMITES -->
+
 
 ## 2. El término ancla
 
@@ -92,7 +176,7 @@ el doble de grande. Con el ancla cerca de los conceptos, la consulta no redondea
   y 7 min ante un 429 con cookie nueva, pausa de 15 min tras 3 conceptos seguidos fallidos (dos como máximo, luego la
   corrida se detiene). Cada consulta se guarda al terminar; un fallo queda `fallido` con el error y se sigue.
 
-<!-- CORRIDAS -->
+
 
 ## 8. Sentimiento: qué cubre Trends y qué no
 
@@ -143,5 +227,5 @@ Para el plan del orquestador con la Biblioteca de anuncios (agente-investigacion
 - Captura (API del worktree en :8024 con `DEMO_OPEN_API=1` solo en ese proceso, Vite en :5194, búsqueda «lluvia de
   oro», 16:54): `docs/evidencia/tendencias/captura-tarjeta-lluvia-oro.png`.
 
-<!-- TESTS -->
+
 
