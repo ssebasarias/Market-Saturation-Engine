@@ -30,7 +30,16 @@ py scripts/export_review_pairs.py --batch-id b06 --build cv2.7 --per-queue 100 -
     --queues rule:PRICE_GAP,rule:VISUAL_TITLE,rule:LOW_SIGNAL --rule-visual-min 0.68 --rule-title-min 0.85
 # colas de siempre
 py scripts/export_review_pairs.py --batch-id b0N --queues winners,gray --per-queue 150 --seed N --build cv2.7 --cache-dir $C
+# pares elegidos fuera (D-585, feat/cola-dropi): CSV pid_a,pid_b,origin; b10 = sondas de Dropi del 28 sep
+py scripts/exp/dropi_probe_pairs.py --out-csv docs/evidencia/cola-dropi/pares-b10.csv \
+    --out-strata docs/evidencia/cola-dropi/estratos-b10.csv --out-summary docs/evidencia/cola-dropi/resumen-b10.md
+py scripts/export_review_pairs.py --batch-id b10 --queues dropi --build cv2.8 \
+    --pairs-csv docs/evidencia/cola-dropi/pares-b10.csv --cache-dir $C
 ```
+
+- `dropi` (D-585): toma todas las filas del CSV en su orden (`--per-queue` no se aplica) y quita las que tienen
+  etiqueta, están en otro lote, tienen un lado ausente o no vendible, o son de la misma cuenta. El grupo esperado
+  (positivo o negativo) no va en el lote: está en `docs/evidencia/cola-dropi/estratos-b10.csv` (D-193).
 
 - Las rutas de `image_paths` son **absolutas**: exporte desde el checkout principal o pase
   `--cache-dir C:/Users/guerr/Documents/market-saturation-engine/raw_data/label_cache` (así se exportaron `b05` y `b06`

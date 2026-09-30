@@ -1,0 +1,387 @@
+pair_id,candidato,otro,grupo,nombre_candidato,modo,consulta,puesto,sim,sim_src,identidad_candidato,identidad_otro,mismo_cluster_cv2.8,sonda
+386371-1924860,1924860,386371,pos:otro,Dropi cuporiginal pájaro macuaconamuleto,sem,amuleto pajaro macuaco,3,0.5085,bge,g151037,g88430,0,lote10-heroes-escondidos.json
+1929226-2236576,1929226,2236576,neg:unico,Extensión multicarga,sem,cable cargador retractil multiple 3 en 1,13,0.5959,bge,g38458,g932443,0,lote2-herramientas.json
+1862306-2031534,1862306,2031534,pos:falso_unico,Mini joyero,cls,mini joyero,2,0.6996,bge,g106656,g73779,0,lote4-cv28-cuidado.json
+2074881-2180079,2074881,2180079,pos:falso_unico,Ceelike,cls,ceelike,8,0.5808,bge,g44666,g680494,0,lote1-cuidado.json
+1642464-2014624,1642464,2014624,pos:falso_unico,Love Bombed,sem,perfume con feromonas para atraer,7,0.6487,bge,g111095,g681711,0,lote1-cuidado.json
+973647-1063900,973647,1063900,neg:unico,Gorra Travel Hair,img,img:973647,7,0.4827,bge,g1452,g288201,0,lote6-cv28-imagen.json
+904693-1924860,1924860,904693,pos:otro,Dropi cuporiginal pájaro macuaconamuleto,sem,amuleto pajaro macuaco,6,0.4273,bge,g151037,g127128,0,lote10-heroes-escondidos.json
+313938-2207487,313938,2207487,pos:falso_unico,Mata cucarachas,cls,mata cucarachas,14,0.683,bge,g2507,g12557,0,lote5-cv28-herramientas-hogar-tec.json
+2014852-2106412,2014852,2106412,pos:otro,Hostas Exoticas Multicolor,img,img:2014852,4,0.3509,bge,g250912,g198801,0,lote3-imagen.json
+1939510-2146601,2146601,1939510,pos:falso_unico,Rainbow Light,sem,multivitaminico para mujer en capsulas,9,0.5698,bge,g17053,g653173,0,lote1-cuidado.json
+2025806-2125196,2125196,2025806,pos:falso_unico,Ultrapods,cls,ultrapods,19,0.7093,bge,g78900,g597539,0,lote5-cv28-herramientas-hogar-tec.json
+1306883-1945619,1306883,1945619,pos:falso_unico,Proyector astronauta,cls,proyector astronauta,4,0.8408,bge,g74080,g73761,0,lote5-cv28-herramientas-hogar-tec.json
+1874688-2098020,2098020,1874688,pos:falso_unico,Brasier reafirmante (IA),sem,brasier reafirmante sin varilla,13,0.6073,bge,g32665,g42478,0,lote1-cuidado.json
+313938-315069,313938,315069,pos:falso_unico,Mata cucarachas,cls,mata cucarachas,9,0.6819,bge,g2507,g6150,0,lote5-cv28-herramientas-hogar-tec.json
+1562046-1719077,1562046,1719077,neg:unico,Esqueleto humano,img,img:1562046,1,0.544,bge,g65383,g13704,0,lote3-imagen.json
+1478125-2210574,1478125,2210574,pos:falso_unico,Mini shaver,cls,mini shave,20,0.7513,bge,g67745,g68644,0,lote4-cv28-cuidado.json
+398085-1478125,1478125,398085,pos:falso_unico,Mini shaver,cls,mini shave,1,0.7687,bge,g67745,g22343,0,lote4-cv28-cuidado.json
+1987829-2238326,1987829,2238326,pos:falso_unico,G-Shock (l7),cls,g-shock,9,0.7085,bge,g308743,g420691,0,lote7-cv28-cabeza-todos.json
+1872197-2034712,2034712,1872197,pos:otro,04V DESINTOXICANTE Y OXIGENANTE CLOROFIL,cls,clorofila,14,0.6113,bge,g30427,g120213,0,lote4-cv28-cuidado.json
+1973954-2050496,2050496,1973954,pos:falso_unico,Medias térmicas,cls,medias termicas,10,0.6666,bge,g49589,g54262,0,lote2-herramientas.json
+1671237-2066763,1671237,2066763,neg:unico,Arepera 6 puestos,img,img:1671237,17,0.4703,bge,g184231,g40223,0,lote3-imagen.json
+604375-2126946,604375,2126946,pos:falso_unico,Azúcar glow (l7),cls,azucar glow,4,0.8608,bge,g5381,g660848,0,lote7-cv28-cabeza-todos.json
+1988213-2188255,2188255,1988213,pos:falso_unico,Remolacha (l7),cls,remolacha,9,0.6577,bge,g19662,g35040,0,lote7-cv28-cabeza-todos.json
+853834-973647,973647,853834,neg:unico,Gorra Travel Hair,img,img:973647,19,0.4652,bge,g1452,g220997,0,lote6-cv28-imagen.json
+1085004-2099848,1085004,2099848,pos:falso_unico,Magnesio + ashwagandha (H-577),img,img:1085004,2,0.5695,bge,g25788,g31053,0,lote6-cv28-imagen.json
+1911657-2098795,2098795,1911657,neg:unico,Alpha Bites,img,img:2098795,7,0.4686,bge,g47,g2507,0,lote6-cv28-imagen.json
+1919232-2232027,1919232,2232027,pos:falso_unico,Vacumterapia,cls,vacumterapia,4,0.8285,bge,g32318,g317816,0,lote4-cv28-cuidado.json
+1085004-1987330,1085004,1987330,pos:falso_unico,Magnesio + ashwagandha (H-577),sem,magnesio con ashwagandha,6,0.6767,bge,g25788,g386113,0,lote10-heroes-escondidos.json
+76597-428174,76597,428174,pos:otro,Combo Lluvia de Oro,cls,lluvia de oro,5,0.765,bge,g115,g12108,0,lote7-cv28-cabeza-todos.json
+1987829-2187581,1987829,2187581,pos:falso_unico,G-Shock (l7),cls,g-shock,11,0.5838,bge,g308743,g635706,0,lote7-cv28-cabeza-todos.json
+1671237-2012001,1671237,2012001,neg:unico,Arepera 6 puestos,img,img:1671237,6,0.6818,difflib,g184231,g43728,0,lote3-imagen.json
+776206-2196198,2196198,776206,pos:falso_unico,Henna para cejas,cls,henna para cejas,13,0.6272,bge,g942533,g184977,0,lote4-cv28-cuidado.json
+1642464-1876964,1642464,1876964,pos:falso_unico,Love Bombed,sem,perfume con feromonas para atraer,13,0.6833,bge,g111095,g601726,0,lote1-cuidado.json
+1744715-2125196,2125196,1744715,pos:falso_unico,Ultrapods,cls,ultrapods,5,0.7093,bge,g78900,g516317,0,lote5-cv28-herramientas-hogar-tec.json
+2182903-2196198,2196198,2182903,pos:falso_unico,Henna para cejas,cls,henna para cejas,9,0.7453,bge,g942533,g250051,0,lote4-cv28-cuidado.json
+96403-1871450,1871450,96403,neg:unico,Vaso snack dúo,img,img:1871450,10,0.3436,bge,g6338,g8705,0,lote6-cv28-imagen.json
+579491-1723556,1723556,579491,neg:unico,Pato dispensador palillos,sem,palillero automatico de dientes,7,0.5736,bge,g65383,g39095,0,lote2-herramientas.json
+1083304-1306883,1306883,1083304,pos:falso_unico,Proyector astronauta,cls,proyector astronauta,10,0.8818,bge,g74080,g210347,0,lote5-cv28-herramientas-hogar-tec.json
+1478125-1846404,1478125,1846404,pos:falso_unico,Mini shaver,cls,mini shave,19,0.7731,bge,g67745,g302862,0,lote4-cv28-cuidado.json
+2032708-2188255,2188255,2032708,pos:falso_unico,Remolacha (l7),cls,remolacha,19,0.7531,bge,g19662,g386113,0,lote7-cv28-cabeza-todos.json
+1620674-2194162,2194162,1620674,pos:otro,Riñonera Deportiva Canguro NA-BELT05,cls,riñonera deportiva,2,0.6666,bge,g106656,g40107,0,lote5-cv28-herramientas-hogar-tec.json
+1920577-2100796,1920577,2100796,neg:unico,Cortador de cerámica,sem,cortador manual de baldosas y azulejos,4,0.7779,bge,g122530,g54262,0,lote2-herramientas.json
+2099354-2188255,2188255,2099354,pos:falso_unico,Remolacha (l7),cls,remolacha,10,0.6763,bge,g19662,g302619,0,lote7-cv28-cabeza-todos.json
+1085004-1872683,1085004,1872683,pos:falso_unico,Magnesio + ashwagandha (H-577),sem,magnesio con ashwagandha,13,0.7704,bge,g25788,g289273,0,lote10-heroes-escondidos.json
+494596-2136078,494596,2136078,neg:unico,Peti Poop (H-577),sem,spray para eliminar el olor del inodoro antes de usarlo,5,0.5969,bge,g45331,g45561,0,lote10-heroes-escondidos.json
+917683-1756185,1756185,917683,pos:otro,Trampas Ratones Ratas y Roedores + Cebo,sem,trampa para ratones,4,0.7381,bge,g291755,g11358,0,lote2-herramientas.json
+1851527-2260748,1851527,2260748,pos:otro,CARILLAS DENTALES SNAPON SMILE,cls,snap on smile,1,0.869,bge,g17053,g2521,0,lote7-cv28-cabeza-todos.json
+1847475-1919232,1919232,1847475,pos:falso_unico,Vacumterapia,cls,vacumterapia,7,0.7366,bge,g32318,g92800,0,lote4-cv28-cuidado.json
+76597-1952718,76597,1952718,pos:otro,Combo Lluvia de Oro,cls,lluvia de oro,8,0.8052,bge,g115,g111956,0,lote7-cv28-cabeza-todos.json
+1871450-2040185,1871450,2040185,neg:unico,Vaso snack dúo,img,img:1871450,5,0.5695,bge,g6338,g250051,0,lote6-cv28-imagen.json
+1979719-2098020,2098020,1979719,pos:falso_unico,Brasier reafirmante (IA),sem,brasier reafirmante sin varilla,12,0.4495,bge,g32665,g10962,0,lote1-cuidado.json
+482353-2269067,2269067,482353,pos:otro,Pijama Vestido Sexy Lenceria,img,img:2269067,18,0.4604,bge,g99206,g115190,0,lote6-cv28-imagen.json
+2135468-2260026,2135468,2260026,pos:falso_unico,Bolso manos libres,cls,bolso manos libres,6,0.8636,bge,g2498,g179249,0,lote5-cv28-herramientas-hogar-tec.json
+2205377-2267402,2205377,2267402,pos:falso_unico,Colon clean (l7),cls,colon clean,9,0.6887,bge,g833898,g991864,0,lote7-cv28-cabeza-todos.json
+2181660-2239339,2181660,2239339,neg:unico,Colla Smile,img,img:2181660,16,0.7931,bge,g44666,g383592,0,lote3-imagen.json
+1867478-2154445,1867478,2154445,pos:falso_unico,Truly,cls,truly,2,0.6329,bge,g4203,g312280,0,lote1-cuidado.json
+1991737-2029218,2029218,1991737,pos:otro,Silbato Pito Fox40,cls,fox40,2,0.7302,bge,g650866,g629316,0,lote10-heroes-escondidos.json
+1045313-2222301,2222301,1045313,neg:unico,Serum NAD+ Peptide,sem,serum facial con nad y peptidos,7,0.6067,bge,g39425,g280527,0,lote4-cv28-cuidado.json
+2009252-2034712,2034712,2009252,pos:otro,04V DESINTOXICANTE Y OXIGENANTE CLOROFIL,cls,clorofila,18,0.6144,bge,g30427,g514281,0,lote4-cv28-cuidado.json
+1924860-2193350,1924860,2193350,pos:otro,Dropi cuporiginal pájaro macuaconamuleto,sem,amuleto pajaro macuaco,7,0.4663,bge,g151037,g38458,0,lote10-heroes-escondidos.json
+1306883-1956101,1306883,1956101,pos:falso_unico,Proyector astronauta,cls,proyector astronauta,49,0.8638,bge,g74080,g640540,0,lote5-cv28-herramientas-hogar-tec.json
+1862306-2001527,1862306,2001527,pos:falso_unico,Mini joyero,cls,mini joyero,17,0.6504,bge,g106656,g6606,0,lote4-cv28-cuidado.json
+1494483-1851530,1851530,1494483,pos:otro,KIT MOLDEADOR CHALECO-ACEITE-PAPEL OSMOT,sem,chaleco moldeador reductor con aceite y papel osmotico,8,0.6265,bge,g15927,g35271,0,lote1-cuidado.json
+2075278-2151741,2151741,2075278,neg:unico,Glizen,img,img:2151741,3,0.4326,bge,g3803,g5935,0,lote6-cv28-imagen.json
+448688-2082732,448688,2082732,pos:falso_unico,Barra magnética cuchillos (IA),sem,barra magnetica para colgar cuchillos,12,0.637,bge,g3195,g95718,0,lote5-cv28-herramientas-hogar-tec.json
+448688-1186126,448688,1186126,pos:falso_unico,Barra magnética cuchillos (IA),sem,barra magnetica para colgar cuchillos,6,0.7789,bge,g3195,g32016,0,lote5-cv28-herramientas-hogar-tec.json
+2125196-2176651,2125196,2176651,pos:falso_unico,Ultrapods,cls,ultrapods,2,0.8944,bge,g78900,g923772,0,lote5-cv28-herramientas-hogar-tec.json
+2098020-2233991,2098020,2233991,pos:falso_unico,Brasier reafirmante (IA),sem,brasier reafirmante sin varilla,14,0.4606,bge,g32665,g147804,0,lote1-cuidado.json
+406376-1342992,1342992,406376,neg:unico,Rompecabezas metal,img,img:1342992,18,0.6045,bge,g36082,g3598,0,lote3-imagen.json
+2043766-2135468,2135468,2043766,pos:falso_unico,Bolso manos libres,cls,bolso manos libres,32,0.8636,bge,g2498,g52856,0,lote5-cv28-herramientas-hogar-tec.json
+2039946-2244493,2039946,2244493,neg:unico,Spray de algas,img,img:2039946,3,0.4535,bge,g745577,g386253,0,lote3-imagen.json
+313938-1909299,313938,1909299,pos:falso_unico,Mata cucarachas,cls,mata cucarachas,6,0.7006,bge,g2507,g23873,0,lote5-cv28-herramientas-hogar-tec.json
+2205377-2275249,2205377,2275249,pos:falso_unico,Colon clean (l7),cls,colon clean,13,0.6656,bge,g833898,g119848,0,lote7-cv28-cabeza-todos.json
+2146601-2164920,2146601,2164920,pos:falso_unico,Rainbow Light,cls,rainbow light,12,0.8598,bge,g17053,g835301,0,lote1-cuidado.json
+1843654-1919232,1919232,1843654,pos:falso_unico,Vacumterapia,cls,vacumterapia,15,0.7651,bge,g32318,g17053,0,lote4-cv28-cuidado.json
+1085004-2081181,1085004,2081181,pos:falso_unico,Magnesio + ashwagandha (H-577),sem,magnesio con ashwagandha,4,0.7608,bge,g25788,g205052,0,lote10-heroes-escondidos.json
+581950-2050496,2050496,581950,pos:falso_unico,Medias térmicas,cls,medias termicas,9,0.75,difflib,g49589,g42564,0,lote2-herramientas.json
+1418809-2135468,2135468,1418809,pos:falso_unico,Bolso manos libres,cls,bolso manos libres,9,0.8636,bge,g2498,g14116,0,lote5-cv28-herramientas-hogar-tec.json
+618148-826663,618148,826663,neg:unico,Espejo joyero LED,img,img:618148,1,0.5852,bge,g11060,g43728,0,lote6-cv28-imagen.json
+2039946-2244492,2039946,2244492,neg:unico,Spray de algas,img,img:2039946,10,0.4535,bge,g745577,g243946,0,lote3-imagen.json
+2096143-2098020,2098020,2096143,pos:falso_unico,Brasier reafirmante (IA),sem,brasier reafirmante sin varilla,11,0.5896,bge,g32665,g54262,0,lote1-cuidado.json
+271085-341796,341796,271085,pos:otro,MEMORIA USB MARCA G-MASS DE 4G,cls,g-mass,2,0.6952,bge,g69935,g34018,0,lote5-cv28-herramientas-hogar-tec.json
+2054923-2055897,2054923,2055897,neg:unico,Tirador de mano,sem,tirador de mano con cable multifuncion,7,0.6311,bge,g488584,g102652,0,lote2-herramientas.json
+1139062-1453186,1453186,1139062,pos:falso_unico,Tapete antideslizante,cls,tapete antideslizante,43,1.0,bge,g6338,g115342,0,lote4-cv28-cuidado.json
+1343372-1744080,1744080,1343372,neg:unico,Base Serum 10,sem,base de maquillaje liquida con serum,6,0.6295,bge,g43339,g73211,0,lote4-cv28-cuidado.json
+1790358-1986534,1790358,1986534,pos:falso_unico,Glicinato de magnesio (l7),cls,glicinato de magnesio,26,0.6903,bge,g495438,g498287,0,lote7-cv28-cabeza-todos.json
+2078542-2188255,2188255,2078542,pos:falso_unico,Remolacha (l7),cls,remolacha,6,0.6223,bge,g19662,g366548,0,lote7-cv28-cabeza-todos.json
+1918539-2146601,2146601,1918539,pos:falso_unico,Rainbow Light,sem,multivitaminico para mujer en capsulas,11,0.5576,bge,g17053,g579070,0,lote1-cuidado.json
+2074881-2196430,2074881,2196430,pos:falso_unico,Ceelike,cls,hidroxiapatita,2,0.5646,bge,g44666,g941554,0,lote1-cuidado.json
+448688-2200002,448688,2200002,pos:falso_unico,Barra magnética cuchillos (IA),sem,barra magnetica para colgar cuchillos,11,0.497,bge,g3195,g35040,0,lote5-cv28-herramientas-hogar-tec.json
+1867478-1941979,1867478,1941979,pos:falso_unico,Truly,cls,truly,27,0.6344,bge,g4203,g652141,0,lote1-cuidado.json
+448688-2276973,448688,2276973,pos:falso_unico,Barra magnética cuchillos (IA),sem,barra magnetica para colgar cuchillos,5,0.631,bge,g3195,g39858,0,lote5-cv28-herramientas-hogar-tec.json
+2137858-2160534,2137858,2160534,neg:unico,umex Bálsamo,sem,balsamo reparador para piel agrietada,12,0.5107,bge,g120213,g197958,0,lote1-cuidado.json
+1919232-2215572,1919232,2215572,pos:falso_unico,Vacumterapia,cls,vacumterapia,2,0.7333,difflib,g32318,g75231,0,lote4-cv28-cuidado.json
+1237582-1829898,1829898,1237582,neg:unico,Chaleco moldeador de brazos (H-577),sem,chaleco moldeador de brazos,14,0.7139,bge,g49589,g6276,0,lote10-heroes-escondidos.json
+2023726-2256100,2023726,2256100,neg:unico,DermaMag,sem,spray de magnesio para la piel,1,0.6992,bge,g54262,g111956,0,lote4-cv28-cuidado.json
+2130096-2140385,2130096,2140385,pos:falso_unico,Chao Canas,cls,chao canas,23,0.5981,bge,g545443,g833836,0,lote1-cuidado.json
+1671237-2269794,1671237,2269794,neg:unico,Arepera 6 puestos,cls,arepera,6,0.5298,bge,g184231,g539491,0,lote2-herramientas.json
+2054503-2188255,2188255,2054503,pos:falso_unico,Remolacha (l7),cls,remolacha,17,0.6365,bge,g19662,g498287,0,lote7-cv28-cabeza-todos.json
+313938-917217,313938,917217,pos:falso_unico,Mata cucarachas,cls,mata cucarachas,8,0.678,bge,g2507,g239903,0,lote5-cv28-herramientas-hogar-tec.json
+465461-2053992,2053992,465461,pos:falso_unico,Shampoo en barra,sem,aceite de romero para el crecimiento del cabello,1,0.5057,bge,g839,g112647,0,lote1-cuidado.json
+1589362-1862306,1862306,1589362,pos:falso_unico,Mini joyero,cls,mini joyero,11,0.7521,bge,g106656,g54262,0,lote4-cv28-cuidado.json
+604375-1967949,604375,1967949,pos:falso_unico,Azúcar glow (l7),cls,azucar glow,1,0.8727,bge,g5381,g4203,0,lote7-cv28-cabeza-todos.json
+1152888-1876203,1876203,1152888,pos:otro,CALZADO SUECO TIPO CROCS MODA 0235-001,cls,tipo crocs,1,0.5936,bge,g570997,g90214,0,lote7-cv28-cabeza-todos.json
+898986-2135468,2135468,898986,pos:falso_unico,Bolso manos libres,cls,bolso manos libres,29,0.8636,bge,g2498,g214180,0,lote5-cv28-herramientas-hogar-tec.json
+313938-2107801,313938,2107801,pos:falso_unico,Mata cucarachas,cls,mata cucarachas,4,0.6487,bge,g2507,g276952,0,lote5-cv28-herramientas-hogar-tec.json
+606250-2014852,2014852,606250,pos:otro,Hostas Exoticas Multicolor,img,img:2014852,26,0.317,bge,g250912,g3195,0,lote3-imagen.json
+2020878-2240702,2240702,2020878,pos:falso_unico,Extractor de golpes,sem,saca abolladuras para carro,8,0.761,bge,g367018,g409447,0,lote2-herramientas.json
+1988151-2098795,2098795,1988151,neg:unico,Alpha Bites,img,img:2098795,2,0.4919,bge,g47,g35040,0,lote6-cv28-imagen.json
+448688-2259258,448688,2259258,pos:falso_unico,Barra magnética cuchillos (IA),sem,barra magnetica para colgar cuchillos,10,0.5996,bge,g3195,g432393,0,lote5-cv28-herramientas-hogar-tec.json
+1851530-2220217,1851530,2220217,pos:otro,KIT MOLDEADOR CHALECO-ACEITE-PAPEL OSMOT,sem,chaleco moldeador reductor con aceite y papel osmotico,5,0.6147,bge,g15927,g322681,0,lote1-cuidado.json
+1289957-2053992,2053992,1289957,pos:falso_unico,Shampoo en barra,sem,aceite de romero para el crecimiento del cabello,5,0.5079,bge,g839,g37472,0,lote1-cuidado.json
+1694940-1790358,1790358,1694940,pos:falso_unico,Glicinato de magnesio (l7),cls,glicinato de magnesio,59,0.875,difflib,g495438,g21876,0,lote7-cv28-cabeza-todos.json
+422564-1862306,1862306,422564,pos:falso_unico,Mini joyero,cls,mini joyero,10,0.7369,bge,g106656,g3195,0,lote4-cv28-cuidado.json
+2074881-2109805,2074881,2109805,pos:falso_unico,Ceelike,sem,crema dental con nano hidroxiapatita,2,0.7272,bge,g44666,g608010,0,lote1-cuidado.json
+2208962-2240803,2208962,2240803,neg:unico,Tiras colorantes x10,sem,hojas atrapa color para lavadora,6,0.5083,bge,g65383,g159749,0,lote2-herramientas.json
+1989616-2196198,2196198,1989616,pos:falso_unico,Henna para cejas,cls,henna para cejas,8,0.7116,bge,g942533,g668240,0,lote4-cv28-cuidado.json
+361979-1665076,361979,1665076,pos:otro,Muelas unicas berbiquí prof Bc-12M,cls,berbiqui,1,0.4747,bge,g4757,g170628,0,lote5-cv28-herramientas-hogar-tec.json
+1478125-2156303,1478125,2156303,pos:falso_unico,Mini shaver,cls,mini shave,12,0.7687,bge,g67745,g35040,0,lote4-cv28-cuidado.json
+417476-1306883,1306883,417476,pos:falso_unico,Proyector astronauta,cls,proyector astronauta,3,0.8408,bge,g74080,g99884,0,lote5-cv28-herramientas-hogar-tec.json
+2101759-2109226,2109226,2101759,pos:otro,fragancia manzana verde,img,img:2109226,2,0.4736,bge,g33677,g47,0,lote6-cv28-imagen.json
+256322-2156763,256322,2156763,neg:unico,Mammoth,sem,potenciador masculino natural,15,0.447,bge,g22984,g25788,0,lote1-cuidado.json
+2088882-2109226,2109226,2088882,pos:otro,fragancia manzana verde,img,img:2109226,7,0.3192,bge,g33677,g43388,0,lote6-cv28-imagen.json
+2125196-2177834,2125196,2177834,pos:falso_unico,Ultrapods,cls,ultrapods,6,0.7074,bge,g78900,g228310,0,lote5-cv28-herramientas-hogar-tec.json
+410545-1829898,1829898,410545,neg:unico,Chaleco moldeador de brazos (H-577),sem,chaleco moldeador de brazos,9,0.6492,bge,g49589,g54027,0,lote10-heroes-escondidos.json
+535357-1735793,535357,1735793,neg:tipo,Set Cleanhome,sem,set de cepillos de limpieza para el hogar,5,0.7366,bge,g1452,g17053,0,lote5-cv28-herramientas-hogar-tec.json
+1862306-2263367,1862306,2263367,pos:falso_unico,Mini joyero,cls,mini joyero,15,0.7414,bge,g106656,g96165,0,lote4-cv28-cuidado.json
+1986807-2194162,2194162,1986807,pos:otro,Riñonera Deportiva Canguro NA-BELT05,cls,riñonera deportiva,3,0.6749,bge,g106656,g196952,0,lote5-cv28-herramientas-hogar-tec.json
+1821411-2190024,1821411,2190024,pos:otro,combo picador manzana+balanza diigtal pe,cls,picador de manzana,1,0.5791,bge,g45331,g27764,0,lote7-cv28-cabeza-todos.json
+390867-2240702,2240702,390867,pos:falso_unico,Extractor de golpes,cls,extractor de golpes,1,0.9043,bge,g367018,g53009,0,lote2-herramientas.json
+2146601-2241644,2146601,2241644,pos:falso_unico,Rainbow Light,cls,rainbow light,28,0.7896,bge,g17053,g608238,0,lote1-cuidado.json
+2130096-2281614,2130096,2281614,pos:falso_unico,Chao Canas,sem,shampoo para cubrir canas,2,0.4607,bge,g545443,g1005375,0,lote1-cuidado.json
+448688-922317,448688,922317,pos:falso_unico,Barra magnética cuchillos (IA),img,img:448688,22,0.5429,bge,g3195,g239803,0,lote6-cv28-imagen.json
+644159-1478125,1478125,644159,pos:falso_unico,Mini shaver,cls,mini shave,24,0.834,bge,g67745,g75,0,lote4-cv28-cuidado.json
+2130823-2205377,2205377,2130823,pos:falso_unico,Colon clean (l7),cls,colon clean,18,0.5944,bge,g833898,g658886,0,lote7-cv28-cabeza-todos.json
+1920577-2131324,1920577,2131324,neg:unico,Cortador de cerámica,sem,cortador manual de baldosas y azulejos,6,0.9144,bge,g122530,g96165,0,lote2-herramientas.json
+1790358-2184107,1790358,2184107,pos:falso_unico,Glicinato de magnesio (l7),cls,glicinato de magnesio,39,0.7169,bge,g495438,g815883,0,lote7-cv28-cabeza-todos.json
+1113195-2089650,2089650,1113195,neg:tipo,Lonchera YBH-13,sem,lonchera compacta practica,10,0.6239,bge,g641459,g3195,0,lote5-cv28-herramientas-hogar-tec.json
+448688-1403933,448688,1403933,pos:falso_unico,Barra magnética cuchillos (IA),sem,barra magnetica para colgar cuchillos,8,0.5855,bge,g3195,g363103,0,lote5-cv28-herramientas-hogar-tec.json
+1690327-2103724,2103724,1690327,neg:unico,Colvid,img,img:2103724,13,0.5721,bge,g10581,g18762,0,lote6-cv28-imagen.json
+1991749-2029218,2029218,1991749,pos:otro,Silbato Pito Fox40,cls,fox40,3,0.7379,bge,g650866,g629316,0,lote10-heroes-escondidos.json
+313938-777098,313938,777098,pos:falso_unico,Mata cucarachas,cls,mata cucarachas,17,0.6816,bge,g2507,g202070,0,lote5-cv28-herramientas-hogar-tec.json
+535357-1831224,535357,1831224,neg:tipo,Set Cleanhome,sem,set de cepillos de limpieza para el hogar,15,0.7638,bge,g1452,g280985,0,lote5-cv28-herramientas-hogar-tec.json
+2023726-2101775,2023726,2101775,neg:unico,DermaMag,sem,spray de magnesio para la piel,3,0.6866,bge,g54262,g47,0,lote4-cv28-cuidado.json
+812946-973647,973647,812946,neg:unico,Gorra Travel Hair,img,img:973647,27,0.5083,bge,g1452,g126041,0,lote6-cv28-imagen.json
+964535-1342992,1342992,964535,neg:unico,Rompecabezas metal,img,img:1342992,14,0.4445,bge,g36082,g39095,0,lote3-imagen.json
+1642464-2242841,1642464,2242841,pos:falso_unico,Love Bombed,cls,love bombed,19,0.7436,bge,g111095,g197958,0,lote1-cuidado.json
+1084719-2015017,1084719,2015017,neg:unico,KE-MA,img,img:1084719,7,0.4406,bge,g10135,g549303,0,lote6-cv28-imagen.json
+1989080-2125196,2125196,1989080,pos:falso_unico,Ultrapods,cls,ultrapods,17,0.7547,bge,g78900,g311856,0,lote5-cv28-herramientas-hogar-tec.json
+1085004-2244246,1085004,2244246,pos:falso_unico,Magnesio + ashwagandha (H-577),sem,magnesio con ashwagandha,9,0.4495,bge,g25788,g10135,0,lote10-heroes-escondidos.json
+1847013-1871450,1871450,1847013,neg:unico,Vaso snack dúo,img,img:1871450,8,0.3859,bge,g6338,g302862,0,lote6-cv28-imagen.json
+2130096-2152776,2130096,2152776,pos:falso_unico,Chao Canas,cls,chao canas,16,0.7113,bge,g545443,g833801,0,lote1-cuidado.json
+932016-1738171,932016,1738171,neg:unico,Lector código de barras,sem,escaner de codigo de barras inalambrico,10,0.7341,bge,g258673,g265732,0,lote2-herramientas.json
+1425197-2050496,2050496,1425197,pos:falso_unico,Medias térmicas,cls,medias termicas,22,0.7085,bge,g49589,g13615,0,lote2-herramientas.json
+1861917-2269067,2269067,1861917,pos:otro,Pijama Vestido Sexy Lenceria,img,img:2269067,9,0.4669,bge,g99206,g579980,0,lote6-cv28-imagen.json
+1807285-1920162,1920162,1807285,neg:tipo,Matacucarachas La Patrona,sem,veneno para matar cucarachas,23,0.526,bge,g177895,g464853,0,lote2-herramientas.json
+1562046-1772330,1562046,1772330,neg:unico,Esqueleto humano,img,img:1562046,15,0.5293,bge,g65383,g839,0,lote3-imagen.json
+1615434-2240702,2240702,1615434,pos:falso_unico,Extractor de golpes,sem,saca abolladuras para carro,9,0.7194,bge,g367018,g206654,0,lote2-herramientas.json
+2089650-2100866,2089650,2100866,neg:tipo,Lonchera YBH-13,sem,lonchera compacta practica,4,0.6758,bge,g641459,g43728,0,lote5-cv28-herramientas-hogar-tec.json
+1790358-1828708,1790358,1828708,pos:falso_unico,Glicinato de magnesio (l7),cls,glicinato de magnesio,12,0.701,bge,g495438,g205052,0,lote7-cv28-cabeza-todos.json
+1880549-2205377,2205377,1880549,pos:falso_unico,Colon clean (l7),cls,colon clean,12,0.6349,bge,g833898,g56278,0,lote7-cv28-cabeza-todos.json
+1549525-1891878,1891878,1549525,neg:unico,Faja Vitality,img,img:1891878,8,0.4513,bge,g311856,g231330,0,lote6-cv28-imagen.json
+1946728-1987829,1987829,1946728,pos:falso_unico,G-Shock (l7),cls,g-shock,5,0.4286,difflib,g308743,g633914,0,lote7-cv28-cabeza-todos.json
+1453186-1866974,1453186,1866974,pos:falso_unico,Tapete antideslizante,cls,tapete antideslizante,28,1.0,bge,g6338,g115279,0,lote4-cv28-cuidado.json
+1828461-1951906,1951906,1828461,pos:otro,FORT.PLUS 1000ML,cls,fort plus,1,0.5528,bge,g199820,g359739,0,lote4-cv28-cuidado.json
+1756185-2107172,1756185,2107172,pos:otro,Trampas Ratones Ratas y Roedores + Cebo,sem,trampa para ratones,3,0.7442,bge,g291755,g556357,0,lote2-herramientas.json
+1231913-2135468,2135468,1231913,pos:falso_unico,Bolso manos libres,cls,bolso manos libres,24,0.837,bge,g2498,g7494,0,lote5-cv28-herramientas-hogar-tec.json
+621969-1756185,1756185,621969,pos:otro,Trampas Ratones Ratas y Roedores + Cebo,sem,trampa para ratones,6,0.7208,bge,g291755,g39095,0,lote2-herramientas.json
+1890852-1919232,1919232,1890852,pos:falso_unico,Vacumterapia,cls,vacumterapia,17,0.7143,bge,g32318,g69989,0,lote4-cv28-cuidado.json
+2053992-2076241,2053992,2076241,pos:falso_unico,Shampoo en barra,sem,aceite de romero para el crecimiento del cabello,11,0.4965,bge,g839,g608010,0,lote1-cuidado.json
+1206737-2135468,2135468,1206737,pos:falso_unico,Bolso manos libres,cls,bolso manos libres,16,0.8636,bge,g2498,g253752,0,lote5-cv28-herramientas-hogar-tec.json
+2192655-2205377,2205377,2192655,pos:falso_unico,Colon clean (l7),cls,colon clean,4,0.6068,bge,g833898,g844431,0,lote7-cv28-cabeza-todos.json
+1652740-2240702,2240702,1652740,pos:falso_unico,Extractor de golpes,sem,saca abolladuras para carro,11,0.6506,bge,g367018,g8705,0,lote2-herramientas.json
+256322-2166029,256322,2166029,neg:unico,Mammoth,sem,potenciador masculino natural,9,0.4281,bge,g22984,g611336,0,lote1-cuidado.json
+2053992-2240796,2053992,2240796,pos:falso_unico,Shampoo en barra,cls,shampoo en barra,6,0.7297,bge,g839,g197958,0,lote1-cuidado.json
+2020322-2188255,2188255,2020322,pos:falso_unico,Remolacha (l7),cls,remolacha,25,0.6922,bge,g19662,g663723,0,lote7-cv28-cabeza-todos.json
+880929-2137858,2137858,880929,neg:unico,umex Bálsamo,sem,balsamo reparador para piel agrietada,4,0.6239,bge,g120213,g229143,0,lote1-cuidado.json
+648030-921808,648030,921808,pos:otro,Corta vinipel,cls,corta vinipel,2,1.0,difflib,g75721,g97530,0,lote7-cv28-cabeza-todos.json
+1862306-1892575,1862306,1892575,pos:falso_unico,Mini joyero,cls,mini joyero,20,0.7556,bge,g106656,g92800,0,lote4-cv28-cuidado.json
+928139-2004308,2004308,928139,neg:unico,Masilla de hierro,sem,masilla epoxica para reparar metal,3,0.6259,bge,g38458,g45331,0,lote5-cv28-herramientas-hogar-tec.json
+557231-2074881,2074881,557231,pos:falso_unico,Ceelike,sem,crema dental con nano hidroxiapatita,1,0.6319,bge,g44666,g5381,0,lote1-cuidado.json
+2236067-2269067,2269067,2236067,pos:otro,Pijama Vestido Sexy Lenceria,img,img:2269067,16,0.6251,bge,g99206,g171017,0,lote6-cv28-imagen.json
+1821411-2134443,1821411,2134443,pos:otro,combo picador manzana+balanza diigtal pe,cls,picador de manzana,2,0.5889,bge,g45331,g28373,0,lote7-cv28-cabeza-todos.json
+595785-1453186,1453186,595785,pos:falso_unico,Tapete antideslizante,cls,tapete antideslizante,32,0.92,bge,g6338,g10928,0,lote4-cv28-cuidado.json
+1334775-2050496,2050496,1334775,pos:falso_unico,Medias térmicas,cls,medias termicas,11,0.96,bge,g49589,g786,1,lote2-herramientas.json
+1084719-2260893,1084719,2260893,neg:unico,KE-MA,img,img:1084719,5,0.4461,bge,g10135,g29151,0,lote6-cv28-imagen.json
+613338-2050496,2050496,613338,pos:falso_unico,Medias térmicas,cls,medias termicas,12,0.7085,bge,g49589,g78385,0,lote2-herramientas.json
+1971046-2130096,2130096,1971046,pos:falso_unico,Chao Canas,sem,shampoo para cubrir canas,6,0.4986,bge,g545443,g676764,0,lote1-cuidado.json
+2074881-2097525,2074881,2097525,pos:falso_unico,Ceelike,sem,crema dental con nano hidroxiapatita,3,0.5614,difflib,g44666,g756981,0,lote1-cuidado.json
+2096724-2205377,2205377,2096724,pos:falso_unico,Colon clean (l7),cls,colon clean,19,0.6887,bge,g833898,g645402,0,lote7-cv28-cabeza-todos.json
+1642464-2134589,1642464,2134589,pos:falso_unico,Love Bombed,sem,perfume con feromonas para atraer,1,0.6678,bge,g111095,g290771,0,lote1-cuidado.json
+2010788-2034712,2034712,2010788,pos:otro,04V DESINTOXICANTE Y OXIGENANTE CLOROFIL,cls,clorofila,31,0.6113,bge,g30427,g312280,0,lote4-cv28-cuidado.json
+1829898-1942331,1829898,1942331,neg:unico,Chaleco moldeador de brazos (H-577),sem,chaleco moldeador de brazos,8,0.5916,bge,g49589,g15927,0,lote10-heroes-escondidos.json
+1870199-2103724,2103724,1870199,neg:unico,Colvid,img,img:2103724,6,0.5849,bge,g10581,g312280,0,lote6-cv28-imagen.json
+2077774-2125196,2125196,2077774,pos:falso_unico,Ultrapods,cls,ultrapods,14,0.7779,bge,g78900,g7494,0,lote5-cv28-herramientas-hogar-tec.json
+1772423-1867478,1867478,1772423,pos:falso_unico,Truly,cls,truly,18,0.6724,bge,g4203,g5560,0,lote1-cuidado.json
+918277-2050496,2050496,918277,pos:falso_unico,Medias térmicas,cls,medias termicas,1,0.75,difflib,g49589,g148155,0,lote2-herramientas.json
+1918244-2130096,2130096,1918244,pos:falso_unico,Chao Canas,cls,chao canas,17,0.6586,bge,g545443,g44666,0,lote1-cuidado.json
+2014852-2145366,2014852,2145366,pos:otro,Hostas Exoticas Multicolor,img,img:2014852,6,0.3246,bge,g250912,g233898,0,lote3-imagen.json
+651592-1744080,1744080,651592,neg:unico,Base Serum 10,sem,base de maquillaje liquida con serum,13,0.6831,bge,g43339,g917,0,lote4-cv28-cuidado.json
+2026457-2222301,2222301,2026457,neg:unico,Serum NAD+ Peptide,sem,serum facial con nad y peptidos,2,0.5985,bge,g39425,g698703,0,lote4-cv28-cuidado.json
+313938-1807285,313938,1807285,pos:falso_unico,Mata cucarachas,cls,mata cucarachas,19,0.7094,bge,g2507,g464853,0,lote5-cv28-herramientas-hogar-tec.json
+1720096-2053992,2053992,1720096,pos:falso_unico,Shampoo en barra,sem,aceite de romero para el crecimiento del cabello,10,0.6126,bge,g839,g437663,0,lote1-cuidado.json
+1222166-1919232,1919232,1222166,pos:falso_unico,Vacumterapia,cls,vacumterapia,21,0.7201,bge,g32318,g49927,0,lote4-cv28-cuidado.json
+2098020-2232640,2098020,2232640,pos:falso_unico,Brasier reafirmante (IA),sem,brasier reafirmante sin varilla,7,0.6957,difflib,g32665,g311856,0,lote1-cuidado.json
+617378-1738138,1738138,617378,pos:otro,ATTACK ON TITAN #3,cls,attack on titan,5,0.6853,bge,g307150,g39095,0,lote7-cv28-cabeza-todos.json
+2185542-2208962,2208962,2185542,neg:unico,Tiras colorantes x10,sem,hojas atrapa color para lavadora,1,0.4851,bge,g65383,g37637,0,lote2-herramientas.json
+1642464-1688284,1642464,1688284,pos:falso_unico,Love Bombed,cls,love bombed,15,0.8857,bge,g111095,g162728,0,lote1-cuidado.json
+1453186-1565928,1453186,1565928,pos:falso_unico,Tapete antideslizante,cls,tapete antideslizante,23,1.0,bge,g6338,g400584,0,lote4-cv28-cuidado.json
+1453186-2241963,1453186,2241963,pos:falso_unico,Tapete antideslizante,cls,tapete antideslizante,21,0.92,bge,g6338,g179249,0,lote4-cv28-cuidado.json
+1992650-2135468,2135468,1992650,pos:falso_unico,Bolso manos libres,cls,bolso manos libres,8,0.7689,bge,g2498,g359363,0,lote5-cv28-herramientas-hogar-tec.json
+2217542-2235869,2217542,2235869,neg:unico,Gummies Soursop,cls,soursop,5,0.6099,bge,g545443,g844431,0,lote4-cv28-cuidado.json
+2188255-2228265,2188255,2228265,pos:falso_unico,Remolacha (l7),cls,remolacha,30,0.6284,bge,g19662,g514281,0,lote7-cv28-cabeza-todos.json
+1138929-2014852,2014852,1138929,pos:otro,Hostas Exoticas Multicolor,img,img:2014852,7,0.4191,bge,g250912,g36082,0,lote3-imagen.json
+1851530-2141854,1851530,2141854,pos:otro,KIT MOLDEADOR CHALECO-ACEITE-PAPEL OSMOT,sem,chaleco moldeador reductor con aceite y papel osmotico,17,0.6126,bge,g15927,g49589,0,lote1-cuidado.json
+1620153-1744080,1744080,1620153,neg:unico,Base Serum 10,sem,base de maquillaje liquida con serum,11,0.6244,bge,g43339,g98,0,lote4-cv28-cuidado.json
+2181660-2242528,2181660,2242528,neg:unico,Colla Smile,img,img:2181660,17,0.6238,bge,g44666,g197958,0,lote3-imagen.json
+2032959-2169629,2032959,2169629,neg:tipo,Ventilador FAN-20,sem,ventilador portatil abanico de mano,3,0.6801,bge,g596817,g376574,0,lote5-cv28-herramientas-hogar-tec.json
+2130096-2135961,2130096,2135961,pos:falso_unico,Chao Canas,cls,chao canas,15,0.5914,bge,g545443,g320572,0,lote1-cuidado.json
+1728831-2240702,2240702,1728831,pos:falso_unico,Extractor de golpes,sem,saca abolladuras para carro,1,0.6764,bge,g367018,g22343,0,lote2-herramientas.json
+2040961-2188255,2188255,2040961,pos:falso_unico,Remolacha (l7),cls,remolacha,15,0.6461,bge,g19662,g768955,0,lote7-cv28-cabeza-todos.json
+1790358-1869405,1790358,1869405,pos:falso_unico,Glicinato de magnesio (l7),cls,glicinato de magnesio,53,0.7182,bge,g495438,g25788,0,lote7-cv28-cabeza-todos.json
+1920162-2111355,1920162,2111355,neg:tipo,Matacucarachas La Patrona,sem,veneno para matar cucarachas,1,0.6118,bge,g177895,g232067,0,lote2-herramientas.json
+1767654-2240702,2240702,1767654,pos:falso_unico,Extractor de golpes,sem,saca abolladuras para carro,2,0.776,bge,g367018,g61333,0,lote2-herramientas.json
+2053992-2157559,2053992,2157559,pos:falso_unico,Shampoo en barra,sem,aceite de romero para el crecimiento del cabello,21,0.5331,bge,g839,g813088,0,lote1-cuidado.json
+1909230-2053992,2053992,1909230,pos:falso_unico,Shampoo en barra,sem,aceite de romero para el crecimiento del cabello,14,0.5862,bge,g839,g406297,0,lote1-cuidado.json
+1633088-2050496,2050496,1633088,pos:falso_unico,Medias térmicas,cls,medias termicas,25,0.6131,bge,g49589,g440511,0,lote2-herramientas.json
+2053992-2260956,2053992,2260956,pos:falso_unico,Shampoo en barra,cls,shampoo en barra,18,0.6451,bge,g839,g29151,0,lote1-cuidado.json
+1306883-2272122,1306883,2272122,pos:falso_unico,Proyector astronauta,cls,proyector astronauta,25,0.8408,bge,g74080,g85343,0,lote5-cv28-herramientas-hogar-tec.json
+1866839-2240702,2240702,1866839,pos:falso_unico,Extractor de golpes,cls,extractor de golpes,4,0.7308,difflib,g367018,g2507,0,lote2-herramientas.json
+1920577-2109004,1920577,2109004,neg:unico,Cortador de cerámica,sem,cortador manual de baldosas y azulejos,10,0.7361,bge,g122530,g248350,0,lote2-herramientas.json
+1862306-1975184,1862306,1975184,pos:falso_unico,Mini joyero,cls,mini joyero,4,0.8855,bge,g106656,g7151,0,lote4-cv28-cuidado.json
+1085004-2176515,1085004,2176515,pos:falso_unico,Magnesio + ashwagandha (H-577),img,img:1085004,6,0.4858,bge,g25788,g37945,0,lote6-cv28-imagen.json
+1867478-2228297,1867478,2228297,pos:falso_unico,Truly,cls,truly,12,0.6375,bge,g4203,g141975,0,lote1-cuidado.json
+1917098-1932918,1917098,1932918,pos:otro,G SHOCK PLUS,cls,g shock,6,0.6586,bge,g635706,g205515,0,lote10-heroes-escondidos.json
+2074881-2163347,2074881,2163347,pos:falso_unico,Ceelike,cls,hidroxiapatita,3,0.6198,bge,g44666,g312280,0,lote1-cuidado.json
+2146601-2246220,2146601,2246220,pos:falso_unico,Rainbow Light,cls,rainbow light,21,0.8146,bge,g17053,g596479,0,lote1-cuidado.json
+1566570-1642464,1642464,1566570,pos:falso_unico,Love Bombed,sem,perfume con feromonas para atraer,3,0.6756,bge,g111095,g401300,0,lote1-cuidado.json
+2109226-2214244,2109226,2214244,pos:otro,fragancia manzana verde,img,img:2109226,9,0.4169,bge,g33677,g22984,0,lote6-cv28-imagen.json
+2023726-2185300,2023726,2185300,neg:unico,DermaMag,sem,spray de magnesio para la piel,6,0.5814,bge,g54262,g90729,0,lote4-cv28-cuidado.json
+1858387-1867478,1867478,1858387,pos:falso_unico,Truly,cls,truly,13,0.6837,bge,g4203,g570121,0,lote1-cuidado.json
+1944096-1972966,1944096,1972966,neg:unico,Filtro acuario,sem,filtro silencioso para pecera,12,0.6785,bge,g38458,g6606,0,lote2-herramientas.json
+1974611-2125196,2125196,1974611,pos:falso_unico,Ultrapods,cls,ultrapods,1,0.7785,bge,g78900,g55384,0,lote5-cv28-herramientas-hogar-tec.json
+1867478-2138322,1867478,2138322,pos:falso_unico,Truly,cls,truly,34,0.6685,bge,g4203,g75,0,lote1-cuidado.json
+448688-572264,448688,572264,pos:falso_unico,Barra magnética cuchillos (IA),sem,barra magnetica para colgar cuchillos,4,0.6258,bge,g3195,g37637,0,lote5-cv28-herramientas-hogar-tec.json
+2130096-2226977,2130096,2226977,pos:falso_unico,Chao Canas,cls,chao canas,20,0.6262,bge,g545443,g560296,0,lote1-cuidado.json
+2205377-2279427,2205377,2279427,pos:falso_unico,Colon clean (l7),cls,colon clean,15,0.655,bge,g833898,g119848,0,lote7-cv28-cabeza-todos.json
+1990093-2196198,2196198,1990093,pos:falso_unico,Henna para cejas,cls,henna para cejas,14,0.7116,bge,g942533,g668240,0,lote4-cv28-cuidado.json
+2103724-2216370,2103724,2216370,neg:unico,Colvid,img,img:2103724,14,0.6346,bge,g10581,g5381,0,lote6-cv28-imagen.json
+1946854-1987829,1987829,1946854,pos:falso_unico,G-Shock (l7),cls,g-shock,6,0.6249,bge,g308743,g633914,0,lote7-cv28-cabeza-todos.json
+313938-706580,313938,706580,pos:falso_unico,Mata cucarachas,cls,mata cucarachas,18,0.6661,bge,g2507,g97296,0,lote5-cv28-herramientas-hogar-tec.json
+2172320-2217542,2217542,2172320,neg:unico,Gummies Soursop,cls,soursop,4,0.6713,bge,g545443,g463062,0,lote4-cv28-cuidado.json
+1331666-1917098,1917098,1331666,pos:otro,G SHOCK PLUS,cls,g shock,4,0.6417,bge,g635706,g123365,0,lote10-heroes-escondidos.json
+494596-1545123,494596,1545123,neg:unico,Peti Poop (H-577),sem,spray para eliminar el olor del inodoro antes de usarlo,2,0.6017,bge,g45331,g2521,0,lote10-heroes-escondidos.json
+1085004-2019047,1085004,2019047,pos:falso_unico,Magnesio + ashwagandha (H-577),sem,magnesio con ashwagandha,14,0.5422,bge,g25788,g287689,0,lote10-heroes-escondidos.json
+1987829-2135509,1987829,2135509,pos:falso_unico,G-Shock (l7),cls,g-shock,8,0.6365,bge,g308743,g635706,0,lote7-cv28-cabeza-todos.json
+2203057-2208962,2208962,2203057,neg:unico,Tiras colorantes x10,sem,hojas atrapa color para lavadora,7,0.4787,bge,g65383,g600636,0,lote2-herramientas.json
+390751-535357,535357,390751,neg:tipo,Set Cleanhome,sem,set de cepillos de limpieza para el hogar,7,0.721,bge,g1452,g77919,0,lote5-cv28-herramientas-hogar-tec.json
+2146601-2196356,2146601,2196356,pos:falso_unico,Rainbow Light,cls,rainbow light,3,0.8221,bge,g17053,g197958,0,lote1-cuidado.json
+1306883-2270086,1306883,2270086,pos:falso_unico,Proyector astronauta,cls,proyector astronauta,32,0.8981,bge,g74080,g661724,0,lote5-cv28-herramientas-hogar-tec.json
+183938-2137858,2137858,183938,neg:unico,umex Bálsamo,sem,balsamo reparador para piel agrietada,8,0.6552,bge,g120213,g36210,0,lote1-cuidado.json
+1085004-2023085,1085004,2023085,pos:falso_unico,Magnesio + ashwagandha (H-577),img,img:1085004,9,0.5031,bge,g25788,g839,0,lote6-cv28-imagen.json
+1007520-1642464,1642464,1007520,pos:falso_unico,Love Bombed,sem,perfume con feromonas para atraer,23,0.642,bge,g111095,g10582,0,lote1-cuidado.json
+1078576-2125196,2125196,1078576,pos:falso_unico,Ultrapods,cls,ultrapods,15,0.8484,bge,g78900,g205238,0,lote5-cv28-herramientas-hogar-tec.json
+2074881-2149209,2074881,2149209,pos:falso_unico,Ceelike,cls,ceelike,6,0.6898,bge,g44666,g90729,0,lote1-cuidado.json
+618148-1934635,618148,1934635,neg:unico,Espejo joyero LED,img,img:618148,12,0.4609,bge,g11060,g6338,0,lote6-cv28-imagen.json
+727876-1662886,727876,1662886,pos:otro,Cojín De Viaje Carro,sem,cojin almohada de viaje para carro,5,0.7978,bge,g3803,g74080,0,lote2-herramientas.json
+1862306-2209754,1862306,2209754,pos:falso_unico,Mini joyero,cls,mini joyero,16,0.7414,bge,g106656,g32318,0,lote4-cv28-cuidado.json
+145282-2240702,2240702,145282,pos:falso_unico,Extractor de golpes,sem,saca abolladuras para carro,4,0.6183,bge,g367018,g3598,0,lote2-herramientas.json
+1944096-2269234,1944096,2269234,neg:unico,Filtro acuario,sem,filtro silencioso para pecera,11,0.6394,bge,g38458,g39095,0,lote2-herramientas.json
+2146601-2214384,2146601,2214384,pos:falso_unico,Rainbow Light,cls,rainbow light,19,0.7145,bge,g17053,g844431,0,lote1-cuidado.json
+932016-1260475,932016,1260475,neg:unico,Lector código de barras,sem,escaner de codigo de barras inalambrico,15,0.7006,bge,g258673,g303527,0,lote2-herramientas.json
+1977045-2188255,2188255,1977045,pos:falso_unico,Remolacha (l7),cls,remolacha,1,0.6107,bge,g19662,g216262,0,lote7-cv28-cabeza-todos.json
+1961126-2135468,2135468,1961126,pos:falso_unico,Bolso manos libres,cls,bolso manos libres,1,0.7891,bge,g2498,g7151,0,lote5-cv28-herramientas-hogar-tec.json
+303258-1756185,1756185,303258,pos:otro,Trampas Ratones Ratas y Roedores + Cebo,sem,trampa para ratones,5,0.7694,bge,g291755,g6150,0,lote2-herramientas.json
+1306883-1973335,1306883,1973335,pos:falso_unico,Proyector astronauta,cls,proyector astronauta,53,0.8408,bge,g74080,g67745,0,lote5-cv28-herramientas-hogar-tec.json
+1867478-1962761,1867478,1962761,pos:falso_unico,Truly,cls,truly,7,0.6124,bge,g4203,g147199,0,lote1-cuidado.json
+2125196-2176586,2125196,2176586,pos:falso_unico,Ultrapods,cls,ultrapods,22,0.7857,difflib,g78900,g75361,0,lote5-cv28-herramientas-hogar-tec.json
+715617-1478125,1478125,715617,pos:falso_unico,Mini shaver,cls,mini shave,29,0.8257,bge,g67745,g40749,0,lote4-cv28-cuidado.json
+2146601-2244511,2146601,2244511,pos:falso_unico,Rainbow Light,cls,rainbow light,7,0.7107,bge,g17053,g862580,0,lote1-cuidado.json
+1862306-2096168,1862306,2096168,pos:falso_unico,Mini joyero,cls,mini joyero,6,0.7187,bge,g106656,g17053,0,lote4-cv28-cuidado.json
+926108-1453186,1453186,926108,pos:falso_unico,Tapete antideslizante,cls,tapete antideslizante,24,0.92,bge,g6338,g13615,0,lote4-cv28-cuidado.json
+1731251-2098020,2098020,1731251,pos:falso_unico,Brasier reafirmante (IA),sem,brasier reafirmante sin varilla,2,0.8927,bge,g32665,g43728,0,lote1-cuidado.json
+1191127-2269067,2269067,1191127,pos:otro,Pijama Vestido Sexy Lenceria,img,img:2269067,19,0.4664,bge,g99206,g6276,0,lote6-cv28-imagen.json
+2050496-2260677,2050496,2260677,pos:falso_unico,Medias térmicas,cls,medias termicas,2,0.6809,difflib,g49589,g15048,0,lote2-herramientas.json
+1085004-2146851,1085004,2146851,pos:falso_unico,Magnesio + ashwagandha (H-577),img,img:1085004,5,0.509,bge,g25788,g4203,0,lote6-cv28-imagen.json
+2074881-2281120,2074881,2281120,pos:falso_unico,Ceelike,cls,ceelike,1,0.9175,bge,g44666,g383592,0,lote1-cuidado.json
+2054923-2236133,2054923,2236133,neg:unico,Tirador de mano,sem,tirador de mano con cable multifuncion,4,0.6296,bge,g488584,g122530,0,lote2-herramientas.json
+313938-2129817,313938,2129817,pos:falso_unico,Mata cucarachas,cls,mata cucarachas,1,0.7346,bge,g2507,g197931,0,lote5-cv28-herramientas-hogar-tec.json
+1790358-1963908,1790358,1963908,pos:falso_unico,Glicinato de magnesio (l7),cls,glicinato de magnesio,42,0.6769,difflib,g495438,g216262,0,lote7-cv28-cabeza-todos.json
+1670952-2135468,2135468,1670952,pos:falso_unico,Bolso manos libres,cls,bolso manos libres,10,0.7891,bge,g2498,g43728,0,lote5-cv28-herramientas-hogar-tec.json
+76597-449132,76597,449132,pos:otro,Combo Lluvia de Oro,cls,lluvia de oro,10,0.7648,bge,g115,g12108,0,lote7-cv28-cabeza-todos.json
+2095427-2125196,2125196,2095427,pos:falso_unico,Ultrapods,cls,ultrapods,16,0.7489,bge,g78900,g58998,0,lote5-cv28-herramientas-hogar-tec.json
+202170-2240702,2240702,202170,pos:falso_unico,Extractor de golpes,cls,extractor de golpes,3,0.8601,bge,g367018,g36954,0,lote2-herramientas.json
+2032959-2083540,2032959,2083540,neg:tipo,Ventilador FAN-20,sem,ventilador portatil abanico de mano,10,0.6769,difflib,g596817,g250051,0,lote5-cv28-herramientas-hogar-tec.json
+1790358-2082486,1790358,2082486,pos:falso_unico,Glicinato de magnesio (l7),cls,glicinato de magnesio,38,0.7182,bge,g495438,g593915,0,lote7-cv28-cabeza-todos.json
+410545-1851530,1851530,410545,pos:otro,KIT MOLDEADOR CHALECO-ACEITE-PAPEL OSMOT,sem,chaleco moldeador reductor con aceite y papel osmotico,3,0.6307,bge,g15927,g54027,0,lote1-cuidado.json
+1717961-2032959,2032959,1717961,neg:tipo,Ventilador FAN-20,sem,ventilador portatil abanico de mano,6,0.7268,bge,g596817,g12108,0,lote5-cv28-herramientas-hogar-tec.json
+2074881-2157890,2074881,2157890,pos:falso_unico,Ceelike,sem,crema dental con nano hidroxiapatita,4,0.738,bge,g44666,g47,0,lote1-cuidado.json
+1929226-2109035,1929226,2109035,neg:unico,Extensión multicarga,sem,cable cargador retractil multiple 3 en 1,12,0.5945,bge,g38458,g7165,0,lote2-herramientas.json
+2095923-2141234,2095923,2141234,neg:tipo,Reloj GT1,sem,reloj inteligente gt1,20,0.7513,bge,g17053,g13508,0,lote5-cv28-herramientas-hogar-tec.json
+925086-1642464,1642464,925086,pos:falso_unico,Love Bombed,sem,perfume con feromonas para atraer,17,0.6498,bge,g111095,g23987,0,lote1-cuidado.json
+1867478-2032233,1867478,2032233,pos:falso_unico,Truly,cls,truly,31,0.6069,bge,g4203,g642797,0,lote1-cuidado.json
+1919232-2198900,1919232,2198900,pos:falso_unico,Vacumterapia,cls,vacumterapia,5,0.7073,bge,g32318,g32580,0,lote4-cv28-cuidado.json
+1790358-2213437,1790358,2213437,pos:falso_unico,Glicinato de magnesio (l7),cls,glicinato de magnesio,3,0.7376,bge,g495438,g302619,0,lote7-cv28-cabeza-todos.json
+777112-1453186,1453186,777112,pos:falso_unico,Tapete antideslizante,cls,tapete antideslizante,8,0.92,bge,g6338,g7689,0,lote4-cv28-cuidado.json
+727876-1949361,727876,1949361,pos:otro,Cojín De Viaje Carro,sem,cojin almohada de viaje para carro,3,0.7777,bge,g3803,g624246,0,lote2-herramientas.json
+1085004-1869728,1085004,1869728,pos:falso_unico,Magnesio + ashwagandha (H-577),sem,magnesio con ashwagandha,1,0.7298,bge,g25788,g353696,0,lote10-heroes-escondidos.json
+1867478-2115624,1867478,2115624,pos:falso_unico,Truly,cls,truly,50,0.6313,bge,g4203,g5935,0,lote1-cuidado.json
+740175-932016,932016,740175,neg:unico,Lector código de barras,sem,escaner de codigo de barras inalambrico,2,0.7418,bge,g258673,g191523,0,lote2-herramientas.json
+2183308-2196198,2196198,2183308,pos:falso_unico,Henna para cejas,cls,henna para cejas,12,0.7453,bge,g942533,g248350,0,lote4-cv28-cuidado.json
+1961536-2089650,2089650,1961536,neg:tipo,Lonchera YBH-13,sem,lonchera compacta practica,7,0.6284,bge,g641459,g36223,0,lote5-cv28-herramientas-hogar-tec.json
+618148-979933,618148,979933,neg:unico,Espejo joyero LED,img,img:618148,5,0.4677,bge,g11060,g95718,0,lote6-cv28-imagen.json
+1084719-1634871,1084719,1634871,neg:unico,KE-MA,img,img:1084719,13,0.4595,bge,g10135,g339423,0,lote6-cv28-imagen.json
+1983859-2188255,2188255,1983859,pos:falso_unico,Remolacha (l7),cls,remolacha,5,0.7189,bge,g19662,g405636,0,lote7-cv28-cabeza-todos.json
+1905751-1919232,1919232,1905751,pos:falso_unico,Vacumterapia,cls,vacumterapia,18,0.7143,bge,g32318,g13615,0,lote4-cv28-cuidado.json
+2039946-2082124,2039946,2082124,neg:unico,Spray de algas,img,img:2039946,12,0.4525,bge,g745577,g475263,0,lote3-imagen.json
+1642464-1920163,1642464,1920163,pos:falso_unico,Love Bombed,cls,love bombed,23,0.5556,difflib,g111095,g111956,0,lote1-cuidado.json
+1453186-1906416,1453186,1906416,pos:falso_unico,Tapete antideslizante,cls,tapete antideslizante,33,1.0,bge,g6338,g432393,0,lote4-cv28-cuidado.json
+2151741-2162876,2151741,2162876,neg:unico,Glizen,img,img:2151741,11,0.5006,bge,g3803,g23873,0,lote6-cv28-imagen.json
+919020-1453186,1453186,919020,pos:falso_unico,Tapete antideslizante,cls,tapete antideslizante,42,1.0,bge,g6338,g197931,0,lote4-cv28-cuidado.json
+2098020-2233043,2098020,2233043,pos:falso_unico,Brasier reafirmante (IA),sem,brasier reafirmante sin varilla,3,0.931,difflib,g32665,g13704,0,lote1-cuidado.json
+2175001-2222301,2222301,2175001,neg:unico,Serum NAD+ Peptide,sem,serum facial con nad y peptidos,12,0.5948,bge,g39425,g19662,0,lote4-cv28-cuidado.json
+1317418-1723556,1723556,1317418,neg:unico,Pato dispensador palillos,sem,palillero automatico de dientes,8,0.5892,bge,g65383,g206654,0,lote2-herramientas.json
+315069-1920162,1920162,315069,neg:tipo,Matacucarachas La Patrona,sem,veneno para matar cucarachas,16,0.5005,bge,g177895,g6150,0,lote2-herramientas.json
+1306883-1706482,1306883,1706482,pos:falso_unico,Proyector astronauta,cls,proyector astronauta,9,0.8408,bge,g74080,g432393,0,lote5-cv28-herramientas-hogar-tec.json
+448688-1818508,448688,1818508,pos:falso_unico,Barra magnética cuchillos (IA),sem,barra magnetica para colgar cuchillos,1,0.8083,bge,g3195,g112586,0,lote5-cv28-herramientas-hogar-tec.json
+1867478-2184322,1867478,2184322,pos:falso_unico,Truly,cls,truly,30,0.6039,bge,g4203,g837922,0,lote1-cuidado.json
+256322-2176761,256322,2176761,neg:unico,Mammoth,sem,potenciador masculino natural,6,0.4281,bge,g22984,g5326,0,lote1-cuidado.json
+636655-2181660,2181660,636655,neg:unico,Colla Smile,img,img:2181660,12,0.479,bge,g44666,g50649,0,lote3-imagen.json
+2109226-2225355,2109226,2225355,pos:otro,fragancia manzana verde,img,img:2109226,13,0.4295,bge,g33677,g197958,0,lote6-cv28-imagen.json
+83216-2240702,2240702,83216,pos:falso_unico,Extractor de golpes,sem,saca abolladuras para carro,17,0.7144,bge,g367018,g12510,0,lote2-herramientas.json
+2146601-2244539,2146601,2244539,pos:falso_unico,Rainbow Light,cls,rainbow light,6,0.8099,bge,g17053,g978481,0,lote1-cuidado.json
+2217542-2273116,2217542,2273116,neg:unico,Gummies Soursop,cls,soursop,1,0.589,bge,g545443,g345873,0,lote4-cv28-cuidado.json
+326888-1478125,1478125,326888,pos:falso_unico,Mini shaver,cls,mini shave,27,0.7995,bge,g67745,g32318,0,lote4-cv28-cuidado.json
+1382785-2004308,2004308,1382785,neg:unico,Masilla de hierro,sem,masilla epoxica para reparar metal,1,0.5778,bge,g38458,g3929,0,lote5-cv28-herramientas-hogar-tec.json
+1723556-2198914,1723556,2198914,neg:unico,Pato dispensador palillos,sem,palillero automatico de dientes,1,0.5705,bge,g65383,g35040,0,lote2-herramientas.json
+727876-2270703,727876,2270703,pos:otro,Cojín De Viaje Carro,sem,cojin almohada de viaje para carro,10,0.7519,bge,g3803,g33580,0,lote2-herramientas.json
+727876-2105232,727876,2105232,pos:otro,Cojín De Viaje Carro,sem,cojin almohada de viaje para carro,12,0.6825,bge,g3803,g106656,0,lote2-herramientas.json
+679892-2135468,2135468,679892,pos:falso_unico,Bolso manos libres,cls,bolso manos libres,18,0.8636,bge,g2498,g102824,0,lote5-cv28-herramientas-hogar-tec.json
+1478125-2170064,1478125,2170064,pos:falso_unico,Mini shaver,cls,mini shave,43,0.7687,bge,g67745,g153610,0,lote4-cv28-cuidado.json
+2130096-2267452,2130096,2267452,pos:falso_unico,Chao Canas,cls,chao canas,14,0.7304,bge,g545443,g197958,0,lote1-cuidado.json
+1861303-2098020,2098020,1861303,pos:falso_unico,Brasier reafirmante (IA),sem,brasier reafirmante sin varilla,10,0.4532,bge,g32665,g28386,0,lote1-cuidado.json
+1221921-1919232,1919232,1221921,pos:falso_unico,Vacumterapia,cls,vacumterapia,10,0.759,bge,g32318,g20055,0,lote4-cv28-cuidado.json
+448688-1877546,448688,1877546,pos:falso_unico,Barra magnética cuchillos (IA),sem,barra magnetica para colgar cuchillos,13,0.6325,bge,g3195,g6885,0,lote5-cv28-herramientas-hogar-tec.json
+1105533-1919232,1919232,1105533,pos:falso_unico,Vacumterapia,cls,vacumterapia,20,0.7502,bge,g32318,g250051,0,lote4-cv28-cuidado.json
+2074881-2280977,2074881,2280977,pos:falso_unico,Ceelike,cls,ceelike,7,0.8301,bge,g44666,g992559,0,lote1-cuidado.json
+2095923-2265958,2095923,2265958,neg:tipo,Reloj GT1,sem,reloj inteligente gt1,15,0.7645,bge,g17053,g680217,0,lote5-cv28-herramientas-hogar-tec.json
+1790358-1817743,1790358,1817743,pos:falso_unico,Glicinato de magnesio (l7),cls,glicinato de magnesio,6,0.73,bge,g495438,g386113,0,lote7-cv28-cabeza-todos.json
+1824322-1891878,1891878,1824322,neg:unico,Faja Vitality,img,img:1891878,17,0.4427,bge,g311856,g457568,0,lote6-cv28-imagen.json
+1336853-2053992,2053992,1336853,pos:falso_unico,Shampoo en barra,sem,aceite de romero para el crecimiento del cabello,4,0.4893,bge,g839,g171017,0,lote1-cuidado.json
+1478125-2157333,1478125,2157333,pos:falso_unico,Mini shaver,cls,mini shave,22,0.8071,bge,g67745,g93766,0,lote4-cv28-cuidado.json
+604471-2164771,2164771,604471,pos:otro,The ordinary caffeine,cls,the ordinary caffeine,2,0.7905,bge,g39425,g94556,0,lote7-cv28-cabeza-todos.json
+2073074-2095923,2095923,2073074,neg:tipo,Reloj GT1,sem,reloj inteligente gt1,5,0.7694,bge,g17053,g3242,0,lote5-cv28-herramientas-hogar-tec.json
+2034712-2230402,2034712,2230402,pos:otro,04V DESINTOXICANTE Y OXIGENANTE CLOROFIL,cls,clorofila,10,0.6287,bge,g30427,g4203,0,lote4-cv28-cuidado.json
+1445818-2151741,2151741,1445818,neg:unico,Glizen,img,img:2151741,7,0.4229,bge,g3803,g107918,0,lote6-cv28-imagen.json
+1453186-2201724,1453186,2201724,pos:falso_unico,Tapete antideslizante,cls,tapete antideslizante,3,0.9079,bge,g6338,g797199,0,lote4-cv28-cuidado.json
+1604959-1642464,1642464,1604959,pos:falso_unico,Love Bombed,cls,love bombed,5,0.9038,bge,g111095,g151037,0,lote1-cuidado.json
+1670418-2098795,2098795,1670418,neg:unico,Alpha Bites,img,img:2098795,9,0.6741,bge,g47,g25788,0,lote6-cv28-imagen.json
+1739794-2050496,2050496,1739794,pos:falso_unico,Medias térmicas,cls,medias termicas,13,0.6185,bge,g49589,g21472,0,lote2-herramientas.json
+1474093-2054923,2054923,1474093,neg:unico,Tirador de mano,sem,tirador de mano con cable multifuncion,15,0.7091,bge,g488584,g325736,0,lote2-herramientas.json
+604375-2147392,604375,2147392,pos:falso_unico,Azúcar glow (l7),cls,azucar glow,2,0.7465,bge,g5381,g4203,0,lote7-cv28-cabeza-todos.json
+1951906-2252898,1951906,2252898,pos:otro,FORT.PLUS 1000ML,cls,fort plus,3,0.6628,bge,g199820,g325661,0,lote4-cv28-cuidado.json
+494596-631595,494596,631595,neg:unico,Peti Poop (H-577),sem,spray para eliminar el olor del inodoro antes de usarlo,4,0.5631,bge,g45331,g109054,0,lote10-heroes-escondidos.json
+1924860-1963304,1924860,1963304,pos:otro,Dropi cuporiginal pájaro macuaconamuleto,sem,amuleto pajaro macuaco,9,0.389,bge,g151037,g39510,0,lote10-heroes-escondidos.json
+1944096-2265097,1944096,2265097,neg:unico,Filtro acuario,sem,filtro silencioso para pecera,9,0.6167,bge,g38458,g13615,0,lote2-herramientas.json
+1731249-2098020,2098020,1731249,pos:falso_unico,Brasier reafirmante (IA),sem,brasier reafirmante sin varilla,1,0.931,difflib,g32665,g43728,0,lote1-cuidado.json
+307214-1891878,1891878,307214,neg:unico,Faja Vitality,img,img:1891878,13,0.4809,bge,g311856,g22378,0,lote6-cv28-imagen.json
+1342992-1972926,1342992,1972926,neg:unico,Rompecabezas metal,img,img:1342992,16,0.4507,bge,g36082,g551207,0,lote3-imagen.json
+896144-2130096,2130096,896144,pos:falso_unico,Chao Canas,sem,shampoo para cubrir canas,16,0.5142,bge,g545443,g10715,0,lote1-cuidado.json
+1306883-1973029,1306883,1973029,pos:falso_unico,Proyector astronauta,cls,proyector astronauta,11,0.8441,bge,g74080,g6606,0,lote5-cv28-herramientas-hogar-tec.json
+1790358-1974750,1790358,1974750,pos:falso_unico,Glicinato de magnesio (l7),cls,glicinato de magnesio,37,0.7444,bge,g495438,g35040,0,lote7-cv28-cabeza-todos.json
+1862306-1888310,1862306,1888310,pos:falso_unico,Mini joyero,cls,mini joyero,21,0.7187,bge,g106656,g38458,0,lote4-cv28-cuidado.json
+2205377-2269739,2205377,2269739,pos:falso_unico,Colon clean (l7),cls,colon clean,1,0.6462,bge,g833898,g844431,0,lote7-cv28-cabeza-todos.json
+1899597-2098020,2098020,1899597,pos:falso_unico,Brasier reafirmante (IA),sem,brasier reafirmante sin varilla,9,0.6883,bge,g32665,g50965,0,lote1-cuidado.json
+313938-2139226,313938,2139226,pos:falso_unico,Mata cucarachas,cls,mata cucarachas,10,0.6992,bge,g2507,g250051,0,lote5-cv28-herramientas-hogar-tec.json
+2050496-2182175,2050496,2182175,pos:falso_unico,Medias térmicas,cls,medias termicas,5,0.6511,bge,g49589,g228310,0,lote2-herramientas.json
+1821159-2004308,2004308,1821159,neg:unico,Masilla de hierro,sem,masilla epoxica para reparar metal,7,0.5167,bge,g38458,g205895,0,lote5-cv28-herramientas-hogar-tec.json
+1478125-2186129,1478125,2186129,pos:falso_unico,Mini shaver,cls,mini shave,8,0.7619,bge,g67745,g345709,0,lote4-cv28-cuidado.json
+1853746-1929226,1929226,1853746,neg:unico,Extensión multicarga,sem,cable cargador retractil multiple 3 en 1,17,0.6007,bge,g38458,g13615,0,lote2-herramientas.json
+1987829-2099449,1987829,2099449,pos:falso_unico,G-Shock (l7),cls,g-shock,2,0.7146,bge,g308743,g488584,0,lote7-cv28-cabeza-todos.json
+1306883-1845379,1306883,1845379,pos:falso_unico,Proyector astronauta,cls,proyector astronauta,12,0.8408,bge,g74080,g575149,0,lote5-cv28-herramientas-hogar-tec.json
+2928-2130096,2130096,2928,pos:falso_unico,Chao Canas,sem,shampoo para cubrir canas,3,0.4821,bge,g545443,g917,0,lote1-cuidado.json
+2146601-2160596,2146601,2160596,pos:falso_unico,Rainbow Light,cls,rainbow light,30,0.637,bge,g17053,g713772,0,lote1-cuidado.json
+903500-2053992,2053992,903500,pos:falso_unico,Shampoo en barra,cls,shampoo en barra,17,0.5963,bge,g839,g43339,0,lote1-cuidado.json
+1562046-2281671,1562046,2281671,neg:unico,Esqueleto humano,img,img:1562046,18,0.5079,difflib,g65383,g634692,0,lote3-imagen.json

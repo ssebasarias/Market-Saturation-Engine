@@ -2667,3 +2667,36 @@ Formato: **ID · Fecha · Título** → Contexto / Opciones / Decisión / Eviden
 - La marca pone un piso de nivel en la vista «todos»: ≥ 3 identidades lleva a «media» y ≥ 5 a «alta». El concepto no mueve el nivel (D-562) y la guarda de «uso distinto» cumple D-555.
 - El censo por proveedor (rama `feat/scraper-census-supplier` de DropTools, sin fusionar) se prueba con 3 proveedores cuando termine la pasada 3b. Antes de usarlo de forma regular hay que confirmar con el dueño que se puede usar desde esa rama.
 - Por qué: validación de marca contra las sondas con 0 falsas alarmas en los 28 únicos y los 8 casos del dueño protegidos (H-580…H-584). Vigencia medida en H-585…H-589.
+
+## D-585 · 2026-09-30 · (propuesta) Cola `dropi` en `export_review_pairs.py`: pares de un CSV `pid_a,pid_b,origin` (`--queues dropi --pairs-csv FILE`)
+- **Contexto:** H-540 y H-605. Los pares que el sistema no une se encuentran fuera (sondas de Dropi) y ninguna cola los proponía.
+- **Decisión:** el módulo `views/v2/csv_queue.py` lee el CSV y toma todas sus filas en su orden (`--per-queue` no se aplica).
+  - Quita las inválidas y repetidas, las que tienen etiqueta HUMAN/CLAUDE, las de otros lotes, las de un lado ausente o no vendible y las de la misma cuenta. Cuenta cada caso en el manifiesto.
+  - `origin` = `dropi:cls|sem|img` (va a `pair_labels.origin`). El grupo esperado (positivo o negativo) **no** entra en el lote; se guarda en `docs/evidencia/cola-dropi/estratos-b10.csv` (D-193).
+  - La API no ofrece esta cola.
+- **Evidencia:** [§3, §9](../evidencia/2026-09-30-cola-dropi.md); `tests/test_csv_queue.py` (6 tests).
+- **Estado:** propuesta. Actor: agente-cola-dropi.
+
+## D-586 · 2026-09-30 · (propuesta) Lote `b10`: candidato frente a otra identidad, con la prioridad por modo según el grupo, un listado por identidad rival primero y ≈ 25 % de negativos
+- **Contexto:** H-540, H-541, H-577 y H-605.
+- **Decisión:** `scripts/exp/dropi_probe_pairs.py` construye el lote así:
+  - Falsos únicos (24 y 1085004): Clásica > IA > foto, tope 10.
+  - Candidatos sin veredicto: el mismo orden, tope 4.
+  - Únicos confirmados (27), héroes rescatados (2) y únicos por modelo en un tipo saturado (5): IA > Clásica > foto, tope 3.
+  - Dentro de cada modo, primero el título más parecido (coseno bge; `difflib` sin embedding).
+  - Como mucho 2 listados por identidad rival, y el segundo solo si sobran huecos.
+  - Orden pseudoaleatorio con la semilla `b10` y 6 partes de 64–65 pares.
+  - Resultado: 386 pares.
+- **Evidencia:** [§3, §4, §6](../evidencia/2026-09-30-cola-dropi.md).
+- **Estado:** propuesta. Actor: agente-cola-dropi.
+
+## D-587 · 2026-09-30 · (propuesta) Qué hacer con las etiquetas de `b10`
+- **Contexto:** H-606 y H-607; D-189 y D-362 (3) (capa de etiquetas en los ganadores); H-221 (circularidad).
+- **Decisión:**
+  1. Las partes se unen con `merge_parts.py` y se importan con `import_claude_labels.py --batch-dir …/b10`.
+  2. El acuerdo se mide por grupo y modo cruzando `labels.csv` con `estratos-b10.csv`. Hay que saber qué fracción de los «falsos únicos» por Clásica es SAME/VARIANT, frente a IA y foto, y cuántos negativos resultan positivos.
+  3. Los ganadores de `cv2.8` se repuntúan con la capa `wv2.4`, para que un SAME con otra identidad saque de la lista a los falsos únicos.
+  4. En el siguiente build, SAME/VARIANT entran como aristas.
+  5. Estas etiquetas no se usan para medir un scorer entrenado con ellas.
+  6. Las sondas del 30 sep (`sonda-dropi-30/`) pueden ser el lote `b11` con el mismo comando.
+- **Estado:** propuesta. Actor: agente-cola-dropi.
