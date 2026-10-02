@@ -3057,3 +3057,24 @@ Formato: **ID · Fecha · Título** → Contexto / Opciones / Decisión / Eviden
     de contacto (`REVISION_VISUAL`).
   - Lo que se pierde es que el modelo no aprende nada de las categorías adultas.
 - Evidencia: [§2](../evidencia/2026-09-30-muestra-votos.md).
+<!-- agente-hotfix-vigilante: D-630 … D-632 (propuestas, 2026-10-02). Evidencia: docs/evidencia/2026-10-02-vigilante.md -->
+
+## D-630 · 2026-10-02 · (propuesta) El vigilante para el vectorizador ante cualquier paso pesado; la regla es por exclusión
+- **Contexto:** H-650.
+- **Decisión propuesta:**
+  - Paso pesado = proceso `python`/`py` con `manage.py <cmd>` salvo `unified_product_winner --stage loader|vectorizer`
+    y `runserver`; o cualquier `scripts/**/*.py` salvo `vectorizer_memory_probe`.
+  - Con un paso pesado vivo el vigilante para el vectorizador (aunque la memoria esté bien) y no lo arranca.
+  - Excluye su propio PowerShell; el log dice por qué para o arranca y qué proceso vio.
+  - La decisión es una función pura (`scripts/ops/vectorizer_watch_lib.ps1`) con pruebas
+    (`vectorizer_watch.tests.ps1 -Smoke`).
+- **Costo conocido:** un `manage.py` ligero y largo (p. ej. un `fetch_trends`) también para el vectorizador; es la
+  opción segura. Se afina añadiendo la excepción a la regla, no un nombre a una lista.
+
+## D-631 · 2026-10-02 · (propuesta) `embed_titles` falla (CommandError, rc 1) si Ollama no responde o no escribió nada habiendo pendientes
+- **Contexto:** H-651.
+- **Decisión propuesta:** lo ya escrito (MiniLM, lotes bge previos) se conserva; se relanza con `--only-missing`.
+
+## D-632 · 2026-10-02 · (propuesta) Pruebas de scripts PowerShell: script plano `*.tests.ps1` con PASS/FAIL mientras Pester sea 3.4
+- **Contexto:** H-652.
+

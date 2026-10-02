@@ -3316,3 +3316,23 @@ Tamaño máximo de clúster según el método (T12):
 - La AUC de una sola partición varía 0.05–0.10 entre pliegues: con 200 productos hay que repetir la validación.
 - La página no exporta la hora de cada voto, solo `actualizado` por votante. El ritmo de voto no se puede medir.
 - Evidencia: [§6](../evidencia/2026-09-30-muestra-votos.md), `muestra-votos/prueba-simulada/{senal,nula}/`.
+<!-- agente-hotfix-vigilante: H-650 … H-652 (2026-10-02). Evidencia: docs/evidencia/2026-10-02-vigilante.md -->
+
+## H-650 · 2026-10-02 · El vigilante del vectorizador solo paraba por memoria y no reconocía `score_candidate_pairs`
+- El 30 sep el vigilante (`-StartBelowGB 50.5 -StopAboveGB 58.5`) solo paraba el vectorizador si el commit pasaba de
+  58.5 GB; un paso pesado vivo con memoria libre no lo paraba.
+- Su patrón era una lista de nombres (`score_winners_v2|build_clusters_v2|…`) sin `score_candidate_pairs`: a las 17:50
+  relanzó el vectorizador con `score_winners_v2` en marcha (0 pasos pesados vistos).
+- El vectorizador inactivo retiene 4.9–6.7 GB de RAM y ≈ 3 GB de VRAM, justo lo que necesita el paso pesado.
+- Evidencia: [§1](../evidencia/2026-10-02-vigilante.md).
+
+## H-651 · 2026-10-02 · `embed_titles` salía con rc 0 sin escribir nada si Ollama no respondía
+- Tras el reinicio del PC Ollama no estaba corriendo: el comando agotaba los reintentos, marcaba `bge_failed` en el
+  resumen y terminaba con rc 0, así que ninguna cadena (`&&`, scripts de ciclo) se enteraba.
+- Evidencia: [§2](../evidencia/2026-10-02-vigilante.md).
+
+## H-652 · 2026-10-02 · Pester instalado es 3.4: las pruebas de scripts PowerShell van como script plano PASS/FAIL
+- `Get-Module -ListAvailable Pester` da 3.4.0; la sintaxis `Should -Be` es de 4+. Además `R`, `Cls` y similares son
+  alias de PowerShell: una función con ese nombre no se ejecuta (costó dos fallos de la primera corrida de pruebas).
+- Evidencia: [§3](../evidencia/2026-10-02-vigilante.md).
+
