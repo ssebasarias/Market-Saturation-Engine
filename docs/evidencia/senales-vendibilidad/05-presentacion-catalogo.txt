@@ -1,0 +1,112 @@
+activos | fotos_0 | fotos_1 | fotos_2a4 | fotos_5mas | raw_gallery_2mas | desc_gt50 | desc_gt300 | app_desc_gt50
+240317 | 5772 | 220261 | 10505 | 3779 | 0 | 6494 | 5695 | 363
+-- 1 filas
+origen | activos | fotos_media | con_2mas | pct_2mas
+alta_deep | 214413 | 0.99 | 33 | 0.0
+importado_mayo_junio | 25904 | 2.59 | 14251 | 55.0
+-- 2 filas
+dropi_cup | verificado | premium | exclusivo | original | promo_combo
+1039 | 1 | 1142 | 61 | 1433 | 8777
+-- 1 filas
+plan_name | cuentas | is_verified | user_verified
+SUPPLIER PREMIUM | 7978 | 0 | 220
+Plan1000 | 106 | 0 | 15
+SUPPLIER AUTO FILL | 14 | 0 | 1
+Plan3000 | 9 | 0 | 0
+GGP PREMIUM | 8 | 0 | 0
+Plan2000 | 7 | 0 | 0
+Plan 10% | 6 | 0 | 0
+SUPPLIER PRO | 5 | 0 | 0
+Fullfillment | 4 | 0 | 0
+PROVEEDOR FULLFILMENT | 3 | 0 | 0
+No poner | 2 | 0 | 0
+Free | 2 | 0 | 0
+PLAN CHAQUETAS | 2 | 0 | 2
+Fullfilment Spanky Pets | 1 | 0 | 0
+plan fullfilment -gerenciabeautylovers | 1 | 0 | 0
+EspecialLovi | 1 | 0 | 0
+Plan4000 | 1 | 0 | 1
+Plan500 | 1 | 0 | 0
+Proveedores Premium | 1 | 0 | 0
+fullfilment BacanoYa | 1 | 0 | 0
+Sebastian | 1 | 0 | 0
+PROVEEDOR ALIADO | 1 | 0 | 0
+EspecialCarblock | 1 | 0 | 1
+pla fullfilment proveedor el jabon | 1 | 0 | 0
+Plan Fullfilment Perfume Besame | 1 | 0 | 0
+Perfumes Del Cielo | 1 | 0 | 0
+PROVEEDOR FREE | 1 | 0 | 0
+SUPPLIER FREE | 1 | 0 | 0
+6% | 1 | 0 | 0
+plan FULLFILMENT  MATTIA | 1 | 0 | 1
+Plan GGP PREMIUM | 1 | 0 | 0
+Fullfilmet Lovevivashop | 1 | 0 | 0
+Confirmaciones | 1 | 0 | 0
+Aumento proveedor | 1 | 0 | 0
+Luis Carlos | 1 | 0 | 0
+Fullfilment Daniela | 1 | 0 | 0
+Victor Espinel | 1 | 0 | 0
+Fullfilment Comercializadora MH | 1 | 0 | 0
+Fullfilment Estrella de mar | 1 | 0 | 0
+fullfilment  biotek | 1 | 0 | 0
+PLAN 2000 PESOS | 1 | 0 | 0
+Fulfilment Makromundo | 1 | 0 | 0
+ | 1 | 0 | 0
+CINTURONES | 1 | 0 | 0
+plan fullfilment -bodega renueva tu belleza | 1 | 0 | 0
+SUPPLIER SICOMMER | 1 | 0 | 0
+William Morales | 1 | 0 | 0
+PLAN ATOMAX | 1 | 0 | 1
+-- 48 filas
+plan_raw | productos
+SUPPLIER PREMIUM | 234424
+Plan1000 | 4414
+No poner | 521
+GGP PREMIUM | 356
+SUPPLIER AUTO FILL | 103
+Plan3000 | 98
+PROVEEDOR FREE | 91
+Plan2000 | 47
+PLAN CHAQUETAS | 45
+Plan 10% | 39
+6% | 27
+EspecialLovi | 21
+PROVEEDOR ALIADO | 16
+Fullfillment | 11
+SUPPLIER PRO | 11
+Free | 9
+EspecialCarblock | 9
+PROVEEDOR FULLFILMENT | 9
+plan FULLFILMENT  MATTIA | 8
+PLAN 2000 PESOS | 6
+Confirmaciones | 6
+Fullfilment Estrella de mar | 6
+William Morales | 4
+Plan4000 | 4
+Plan500 | 3
+SUPPLIER FREE | 2
+Sebastian | 2
+plan fullfilment -gerenciabeautylovers | 2
+SUPPLIER SICOMMER | 2
+PLAN ATOMAX | 2
+Fullfilment Comercializadora MH | 2
+CINTURONES | 2
+ | 1
+Victor Espinel | 1
+fullfilment BacanoYa | 1
+plan fullfilment -bodega renueva tu belleza | 1
+Luis Carlos | 1
+Plan GGP PREMIUM | 1
+Perfumes Del Cielo | 1
+Fullfilmet Lovevivashop | 1
+fullfilment  biotek | 1
+Fullfilment Daniela | 1
+Fulfilment Makromundo | 1
+pla fullfilment proveedor el jabon | 1
+Plan Fullfilment Perfume Besame | 1
+Proveedores Premium | 1
+Fullfilment Spanky Pets | 1
+-- 47 filas
+detector_version | imagenes | productos | no_es_foto_producto
+foto-siglip-lr-v1 | 245626 | 219447 | 3648
+-- 1 filas

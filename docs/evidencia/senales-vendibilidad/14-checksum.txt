@@ -1,0 +1,3 @@
+filas | medidas | huella
+142465 | 142465 | d70f71fe1a9d86e97e48f0ab6570f290
+-- 1 filas

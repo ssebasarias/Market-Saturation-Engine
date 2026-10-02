@@ -1,0 +1,23 @@
+-- 0.0 s
+k | n
+private_product_inventories | 2500
+dropi_percent_product_supplier | 2500
+warehouse_product | 2500
+type | 2500
+sku | 2500
+privated_product | 2500
+external_id | 2500
+name | 2500
+gallery | 2500
+categories | 2500
+sale_price | 2500
+user | 2500
+id | 2500
+variations | 2500
+suggested_price | 2500
+import_list | 2500
+combo_combinations | 2467
+-- 17 filas
+muestra
+2478
+-- 1 filas

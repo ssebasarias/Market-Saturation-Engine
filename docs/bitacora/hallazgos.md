@@ -3183,3 +3183,78 @@ Tamaño máximo de clúster según el método (T12):
   - Lo viable y gratuito: los ángulos de los anuncios y las opiniones y preguntas de Mercado Libre leídas por una
     persona.
 - Evidencia: [research 08 §1.6, §2.5, §4](../research/08-senales-externas-anuncios.md).
+<!-- agente-senales: H-630 … H-634 (señales de vendibilidad desde Dropi, vend-v1). Evidencia: docs/evidencia/2026-09-30-senales-vendibilidad.md -->
+
+## H-630 · 2026-09-30 · [Demanda] La rotación de stock entre pasadas se puede medir en el 77 % de los entregables, pero en 5 días solo el 3.1 % muestra alguna baja; donde la hay, casi siempre es una venta
+- **Dónde está el dato:**
+  - La BD solo guarda la última foto (`raw_data`); `product_stock_log` tiene 0 filas.
+  - La historia está en los 719 JSONL archivados: 611,592 observaciones de 233,045 productos.
+  - Stock = Σ `warehouse_product[].stock`, o Σ `variations[].stock` en los VARIABLE. No hay `stock` ni `total_stock`
+    de primer nivel.
+- **Cobertura:**
+  - ≥ 2 pasadas: 72.6 % de los productos. Entregables de `cv2.8`: 77.1 % con algún listado medible (pares ≥ 6 h, sin
+    relleno).
+  - Pares válidos: 96.6 % iguales, 2.9 % bajan, 0.5 % suben.
+  - Productos con alguna baja: 3.9 % (6,634); con ≥ 10 u: 1.2 %. Entregables con baja: 3.07 % (1,169).
+- **Calidad:**
+  - Relleno (≥ 10,000 o 999/1000/9999): 5.9 % de los productos.
+  - **No se ve ninguna caída a 0:** solo 1 producto tiene stock 0 en su última observación. El índice no lista lo
+    agotado.
+  - Cargas en bloque de un proveedor: 2.4 % de las bajas.
+  - Stock idéntico en todas las variaciones: 0.3 % de las bajas; esos productos casi nunca bajan (0.2 %).
+  - Ruido a 4 h: 1.2 %.
+- **Validación:**
+  - Con rotación de inventario privado ≥ 50 bajan el 31.3 % de los listados, frente a 3.6 % sin inventario privado
+    (8.7×); con ≥ 10 u, 18.9 % frente a 1.0 %.
+  - Por listado, la rotación no crece con k (3.0–4.3 %). Por clúster, sí: 4.1 % con k = 1 y 19.3 % con k ≥ 5.
+  - Héroe 4.3 %, catálogo 3.2 %, insumo 2.9 %.
+- **Riesgo:** mide ventas por cualquier canal. En la cabeza salen repuestos B2B con 100–300 u bajadas.
+- Evidencia: [§1](../evidencia/2026-09-30-senales-vendibilidad.md), `senales-vendibilidad/07-rotacion.md`, `08-*`, `18-*`.
+
+## H-631 · 2026-09-30 · [Demanda] El inventario privado cubre el 3.15 % de los entregables y ahora lo corrobora el stock: donde la rotación privada es alta, el stock del proveedor baja 8.7 veces más
+- **Campos:** `user_id`, `user`, `stock`, `last_quantity_separed`, `variation_id`, `product_id`.
+- **Catálogo activo `PRODUCT`:**
+  - 5,688 productos (2.37 %), 22,560 entradas, 3,366 usuarios.
+  - Stock igual a lo separado en 12,479 entradas (rotación 0); menor en 9,901; mayor en 178.
+- **Entregables de `cv2.8`:** 1,199 con usuarios (3.15 %), 822 con rotación > 0, 421 con ≥ 50 u. En la mediana,
+  1 usuario.
+- **Relación con la rotación:** el stock **privado** baja entre pasadas en el 7.0 % de los pares (543 de 7,756). La
+  semántica sigue inferida (H-414, H-421), pero dos mediciones independientes coinciden (H-630).
+- Evidencia: [§2](../evidencia/2026-09-30-senales-vendibilidad.md), `senales-vendibilidad/03-*`.
+
+## H-632 · 2026-09-30 · [Precio] El 73.6 % de los entregables cuesta 15,000–60,000 COP; la banda es un prior económico, no una señal de demanda: lo barato rota más
+- **Entregables de `cv2.8`:** 28,018 en la banda, 2,976 bajo 15k, 5,773 entre 60 y 100k, 1,280 sobre 100k.
+- **Por categoría:** Bienestar 85.6 % en la banda, Moda 66.3 % (mediana 46,000), Deportes 61.5 %; Belleza tiene 533
+  bajo 15k.
+- **Demanda por banda:**
+  - Rotación privada ≥ 50 (clústeres k 1–4): < 15k 1.65 %, 15–60k 1.14 %, 60–100k 0.63 %, > 150k 0.32 %.
+  - Bajas de stock: 10–15k 5.1 %, 30–60k 3.6 %, 100–150k 2.7 %.
+- En la validación, el precio separa consumo de variedades/B2B **al revés** (AUC 0.43): 8 de las 11 cabezas de consumo
+  de Belleza cuestan 7,800–14,040.
+- Evidencia: [§3, §8](../evidencia/2026-09-30-senales-vendibilidad.md), `senales-vendibilidad/04-*`.
+
+## H-633 · 2026-09-30 · [Presentación] No hay una señal de presentación confiable: `deep` no trae galería ni descripción, el índice no trae video ni `image_ia`, y «SUPPLIER PREMIUM» es el 97.5 %
+- **Galería y descripción:**
+  - Altas `deep`: 0.0 % con ≥ 2 fotos (33 de 214,413). Importación de junio: 55 %.
+  - Descripción > 50 caracteres: 0 de 611,592 ítems `deep`; 2.7 % del catálogo (junio).
+  - `image_ia` y `total_stock` solo vienen en la búsqueda IA (H-539).
+- **Insignias:**
+  - «Dropi Cup» en el título: 0.4 % del catálogo, 318 entregables; bajas de stock 7.5 % frente a 3.9 %.
+  - `user_verified`: NULL en 7,908 de 8,181 cuentas.
+- **`photo_content`:** la marca «no es foto de producto» (1.4 %) va **con** más ventas (8.6 % con bajas, 10.7 % con
+  inventario privado): son fotos «PRIVADO» de productos reservados, no mala presentación.
+- Evidencia: [§4](../evidencia/2026-09-30-senales-vendibilidad.md), `senales-vendibilidad/05-*`, `10-*`, `11-*`.
+
+## H-634 · 2026-09-30 · [Categoría] La afinidad medida de la categoría separa consumo de variedades/B2B (AUC 0.79 en 72 cabezas), pero pone Herramientas arriba: balde, cautín y careta puntúan como un suplemento
+- **Afinidad** = √(razón de inventario privado × razón de bajas de stock), encogida hacia la global:
+  - arriba: Herramientas 1.59, Bienestar 1.51, Salud 1.49; Belleza 1.07; Tecnología 0.83;
+  - abajo: Juguetería 0.56, Piñatería 0.46, Ferretería y Cacharro 0.20.
+- **Público (`tipo-v2`):** insumo 0.41 (0.49 % con inventario privado frente a 3.54 % en héroe).
+- **Concentración:** la tasa de Herramientas no depende de pocos proveedores (155 con inventario privado, top-1 6 %).
+- **Validación de `vend-v1`:**
+  - Consumo frente a variedades/B2B en las cabezas: AUC 0.67.
+  - Falsos únicos saturados frente a todos los entregables: 0.71.
+  - Únicos confirmados: 0.87–0.95, con sesgo de selección (lote «héroe con demanda»).
+  - Las cabezas de Belleza (p50 32.0) quedan bajo las de Herramientas (55.0). Solo bajan los 4 repuestos que
+    `tipo-v2` marca insumo.
+- Evidencia: [§5, §8](../evidencia/2026-09-30-senales-vendibilidad.md), `senales-vendibilidad/13-*`, `15-*`, `16-*`.

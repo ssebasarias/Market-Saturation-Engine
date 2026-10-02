@@ -1,0 +1,22 @@
+-- 2.7 s
+conjunto | n | medidos | con_usuarios | pct_usuarios | con_rotacion | pct_rotacion | rot_ge50
+entregables | 38047 | 38047 | 1199 | 3.15 | 822 | 2.16 | 421
+ganadores_k1a4 | 139919 | 139919 | 4596 | 3.28 | 3153 | 2.25 | 1444
+-- 2 filas
+usuarios_p25_50_75_90_99 | unidades_p25_50_75_90_99
+[1, 1, 1, 2, 6] | [0.0, 11.0, 98.0, 300.0, 1925.0]
+-- 1 filas
+activos_product | con_ppi | pct
+240317 | 5688 | 2.37
+-- 1 filas
+k | n
+last_quantity_separed | 22560
+product_id | 22560
+stock | 22560
+user | 22560
+user_id | 22560
+variation_id | 22560
+-- 6 filas
+entradas | usuarios | stock_menor_sep | stock_igual_sep | stock_mayor_sep | stock_cero | del_propio_proveedor | sep_p50 | sep_p90
+22560 | 3366 | 9901 | 12479 | 178 | 1922 | 3 | 100 | 1000
+-- 1 filas

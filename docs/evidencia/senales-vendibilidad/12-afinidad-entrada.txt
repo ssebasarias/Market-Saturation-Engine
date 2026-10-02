@@ -1,0 +1,95 @@
+categoria | clusters | n_inv_privado | n_rot50 | entregables
+Moda | 17363 | 493 | 157 | 5324
+Belleza | 15505 | 642 | 200 | 3650
+Hogar | 13365 | 426 | 126 | 2423
+Tecnologia | 13016 | 383 | 118 | 2560
+Bienestar | 8184 | 402 | 124 | 2868
+Cocina | 6754 | 207 | 82 | 823
+Jugueteria | 6653 | 138 | 26 | 2009
+Bisutería | 6460 | 217 | 70 | 2451
+Vehículos | 6429 | 144 | 44 | 2618
+Otro | 6116 | 110 | 34 | 1335
+Herramientas | 5857 | 298 | 111 | 1234
+Salud | 5319 | 281 | 115 | 1513
+Ropa Deportiva | 4654 | 137 | 49 | 2014
+Deportes | 4579 | 123 | 37 | 1393
+Sex Shop | 3143 | 126 | 21 | 1033
+Bebé | 2634 | 61 | 15 | 582
+ | 2476 | 80 | 10 | 760
+Mascotas | 2068 | 92 | 31 | 455
+Natural Home | 1528 | 48 | 19 | 531
+Aseo | 1231 | 38 | 16 | 236
+Ferretería y Cacharro | 1195 | 1 | 0 | 399
+Navidad | 887 | 32 | 10 | 246
+Piñateria | 867 | 8 | 3 | 200
+Camping | 786 | 27 | 8 | 149
+Libros | 560 | 27 | 12 | 417
+Halloween | 407 | 15 | 0 | 171
+Papelería | 322 | 1 | 0 | 165
+Vaporizadores | 250 | 5 | 2 | 92
+Defensa personal | 129 | 6 | 0 | 34
+Otros | 104 | 0 | 0 | 7
+Pesca | 97 | 0 | 0 | 36
+Ropa | 83 | 0 | 0 | 17
+Electronica | 80 | 0 | 0 | 10
+Accesorios | 64 | 1 | 0 | 7
+Juguetes | 60 | 1 | 0 | 19
+Importados | 56 | 5 | 0 | 12
+Gorras | 56 | 0 | 0 | 46
+Cyber Days | 51 | 0 | 0 | 35
+Novedades | 41 | 0 | 0 | 14
+Calzado | 41 | 0 | 0 | 4
+Textiles | 40 | 0 | 0 | 26
+Mad | 38 | 1 | 0 | 12
+Tenis | 33 | 1 | 1 | 13
+General | 31 | 0 | 0 | 0
+Casual | 28 | 0 | 0 | 9
+Salud y Bienestar | 23 | 1 | 0 | 12
+Moda Funcional | 21 | 0 | 0 | 8
+Sandalias | 19 | 0 | 0 | 5
+Camisetas | 18 | 1 | 0 | 8
+Bolsos | 16 | 0 | 0 | 8
+Fitness | 14 | 0 | 0 | 4
+Alimentos y Bebidas | 11 | 5 | 2 | 10
+Automóvil | 10 | 0 | 0 | 2
+Botines | 9 | 0 | 0 | 5
+Tecnología (TG) | 9 | 0 | 0 | 3
+Cuidado Personal y Salud | 9 | 0 | 0 | 3
+Mocasines | 9 | 0 | 0 | 4
+Bebés | 8 | 0 | 0 | 2
+Gadgets | 8 | 1 | 0 | 1
+Decoración | 7 | 0 | 0 | 0
+Accesorios para Vehículos | 7 | 0 | 0 | 1
+Aceites para masajes | 4 | 0 | 0 | 0
+Desarrollo | 4 | 0 | 0 | 3
+Capilar | 4 | 0 | 0 | 1
+Juegos | 4 | 0 | 0 | 1
+Cadenas | 4 | 0 | 0 | 0
+Juguetes para Niños | 4 | 0 | 0 | 1
+Belleza y Cuidado Personal | 4 | 1 | 0 | 0
+Corporal | 4 | 0 | 0 | 2
+Accesorios de Moda | 4 | 2 | 0 | 0
+Automotriz | 3 | 0 | 0 | 1
+Electrodomésticos | 3 | 0 | 0 | 0
+Salud y Belleza | 3 | 0 | 0 | 1
+Zapatos Casuales Mujer | 3 | 0 | 0 | 0
+Combo | 3 | 0 | 0 | 3
+Cosmetología erótica | 3 | 0 | 0 | 0
+Lubricantes | 3 | 0 | 0 | 0
+Salud y Nutrición | 3 | 3 | 0 | 3
+Higiene y Limpieza | 2 | 2 | 1 | 0
+Perfumes | 2 | 1 | 0 | 0
+Infantil | 2 | 0 | 0 | 0
+Hogar y Accesorios | 2 | 2 | 0 | 1
+Electrónicos | 2 | 0 | 0 | 0
+Suplementos | 2 | 0 | 0 | 0
+Limpieza y Aseo | 1 | 0 | 0 | 1
+Motos | 1 | 0 | 0 | 1
+Perfumería | 1 | 0 | 0 | 0
+Bolsos y Morrales | 1 | 0 | 0 | 0
+Combos | 1 | 0 | 0 | 0
+Decoración para el hogar | 1 | 0 | 0 | 0
+Billeteras | 1 | 0 | 0 | 0
+Importados (TG) | 1 | 0 | 0 | 0
+Bienestar Sexual | 1 | 0 | 0 | 0
+-- 93 filas

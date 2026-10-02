@@ -1,0 +1,2 @@
+Productos con alguna baja: 6,634; de ellos VARIABLE con stock idéntico en todas las variaciones: 23 (0.3 %); unidades bajadas: 1,675 de 145,996 (1.1 %).
+Tasa de baja: stock compartido 0.2 % frente a VARIABLE no compartido 8.8 % y SIMPLE 3.4 %.

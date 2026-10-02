@@ -2952,3 +2952,59 @@ Formato: **ID · Fecha · Título** → Contexto / Opciones / Decisión / Eviden
   4. Todo lo que exige cuenta, pago o riesgo contractual lo decide el dueño (research 08 §6).
 - **Estado:** propuesta. Actor: agente-investigacion-anuncios. Evidencia:
   [research 08 §1.5, §4, §6](../research/08-senales-externas-anuncios.md).
+## D-610 · 2026-09-30 · (propuesta) `vend-v1` implementa 4 de las 5 señales de vendibilidad; la presentación del proveedor no
+- **Contexto:** H-630…H-634. El dueño aprobó medir las cinco señales antes de implementarlas (cronología 16:09).
+- **Propuesta:**
+  - Se implementan en `winners_v2` (migración `0034`):
+    - rotación de stock entre pasadas (`sellability_stock`);
+    - inventario privado (`sellability_private`);
+    - banda de costo (`sellability_price`);
+    - afinidad medida de la categoría con el factor de público B2B (`sellability_category`);
+    - la puntuación combinada (`sellability_score`).
+  - La presentación no se implementa: no hay dato con cobertura (H-633). «Dropi Cup» queda solo como dato en
+    `sellability_breakdown.info`.
+- **Estado:** propuesta; `cv2.8` ya está medido (16:37). Actor: agente-senales.
+
+## D-611 · 2026-09-30 · (propuesta) Reglas y fórmula de `vend-v1`
+- **Rotación:**
+  - Pares de observaciones del mismo listado separados ≥ 6 h. Sin pares con relleno (≥ 10,000 o 999/1000/9999).
+  - Una caída a 0 desde > 20 no cuenta como venta.
+  - Suma por clúster de sus listados vendibles activos → `min(1, log10(1+u)/2)`.
+- **Inventario privado:** `min(1, log10(1+rot)/3)`, con piso 0.2 si hay algún usuario.
+- **Precio:** 15–60k → 1; 10–15k y 60–100k → 0.6; 5–10k y 100–150k → 0.3; resto → 0.1.
+- **Categoría:** `clip((afinidad × factor − 0.5)/1.0, 0, 1)`. Tabla en
+  `services/sellability_params/vend-v1.json`, generada por `afinidad_categoria.py`.
+- **Puntuación:** `100·(0.45·demanda + 0.30·categoría + 0.25·precio)`, con demanda = 1 − (1 − stock)(1 − privado).
+  - Una señal de demanda sin medir cuenta como 0, y el desglose lo dice.
+  - Los pesos son **prior**, no ajustados a la validación.
+- **Estado:** propuesta. Actor: agente-senales.
+
+## D-612 · 2026-09-30 · (propuesta) `vend-v1` solo se expone; el orden y los filtros de la API no cambian; cómo correrlo en cada build
+- `sellability` va en la tarjeta y en `winner_detail`; no hay ni orden ni filtro nuevos. El test lo comprueba.
+- Cada build: `score_sellability --build <b>` después de `score_winners_v2`, sat-v1 y `tipo-v2`, desde el checkout
+  principal. Necesita `raw_data/processed`; sin esa carpeta deja el stock en NULL.
+  - Tarda ≈ 1 min.
+  - Idempotente: huella md5 igual en dos corridas.
+  - Un `score_winners_v2 --rebuild` borra las columnas.
+- **Pendiente:** `cv2.9` (lo corre quien cierre ese refresco, o el orquestador tras fusionar).
+- **Estado:** propuesta. Actor: agente-senales.
+
+## D-613 · 2026-09-30 · (propuesta) Recalibrar los pesos y el piso de precio con los votos humanos, no con las 72 cabezas
+- **Contexto:** H-632 (el precio separa al revés en las cabezas) y H-634 (Herramientas arriba).
+- **Propuesta:**
+  - Con ≥ 150 votos del «Tinder de productos» (agente-muestra-votos), ajustar una regresión logística de «¿lo
+    probarías?» sobre las cuatro señales (y `type_kind`).
+  - Publicarla como `vend-v2`.
+  - Hasta entonces no se tocan los pesos: con 72 casos etiquetados por el agente se sobreajustaría.
+- **Estado:** propuesta. Actor: agente-senales.
+
+## D-614 · 2026-09-30 · (propuesta) Siguientes pasos de las señales
+1. Guardar el stock de cada pasada (o del censo diario por proveedor, D-523) en una tabla propia, para que la rotación
+   no dependa de leer los JSONL archivados y la ventana pase de 5 días a semanas. El recobrado de la señal 1 depende
+   de eso.
+2. Que el dueño diga si balde recolector, careta de esmerilar, cautín y sonda pasacables son insumo (misma pregunta
+   que D-594 (1)). Si lo son, `tipo-v2` los marca y `vend-v1` los baja sin cambiar la afinidad de Herramientas, que
+   los datos respaldan (H-634).
+3. Presentación: medirla solo si se obtiene el detalle del producto (galería, video, descripción) o la búsqueda IA
+   (`image_ia`).
+- **Estado:** propuesta. Actor: agente-senales.

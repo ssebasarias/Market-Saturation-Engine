@@ -245,6 +245,23 @@ class WinnerV2(models.Model):
     # Conteo léxico y coherente, palabras de uso, candidatos evaluados y ejemplos de otros proveedores.
     brand_breakdown = models.JSONField(null=True, blank=True)
 
+    # ── vendibilidad ``vend-v1`` (agente-senales; H-630…H-634, D-610…D-614, propuestas) ───────────────────────
+    # Nulos = build no medido (``score_sellability``). No cambian el orden ni los filtros de la API: solo se exponen
+    # en el JSON del ganador. Cada señal en 0–1; la puntuación combinada en 0–100 (services/winners_v2/sellability).
+    # Puntuación combinada: 100·(0.45·demanda + 0.30·categoría + 0.25·precio), demanda = 1 − (1 − stock)(1 − privado).
+    sellability_score = models.FloatField(null=True, blank=True)
+    # Rotación de stock entre pasadas del scraper (bajas de stock de sus listados); NULL = ningún listado medible.
+    sellability_stock = models.FloatField(null=True, blank=True)
+    # Inventario privado de dropshippers (rotación Σ max(last_quantity_separed − stock, 0), usuarios distintos).
+    sellability_private = models.FloatField(null=True, blank=True)
+    # Banda de costo que paga la pauta contraentrega (15,000–60,000 COP → 1).
+    sellability_price = models.FloatField(null=True, blank=True)
+    # Afinidad medida de la categoría de Dropi con el dropshipping × factor de público B2B (insumos de tipo-v2).
+    sellability_category = models.FloatField(null=True, blank=True)
+    sellability_version = models.CharField(max_length=16, null=True, blank=True)
+    # Valores crudos de cada señal (unidades, días, usuarios, costo, categoría, afinidad), pesos e insignias.
+    sellability_breakdown = models.JSONField(null=True, blank=True)
+
     class Meta:
         db_table = "winners_v2"
         indexes = [
