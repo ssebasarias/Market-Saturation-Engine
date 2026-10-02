@@ -3258,3 +3258,61 @@ Tamaño máximo de clúster según el método (T12):
   - Las cabezas de Belleza (p50 32.0) quedan bajo las de Herramientas (55.0). Solo bajan los 4 repuestos que
     `tipo-v2` marca insumo.
 - Evidencia: [§5, §8](../evidencia/2026-09-30-senales-vendibilidad.md), `senales-vendibilidad/13-*`, `15-*`, `16-*`.
+<!-- agente-muestra-votos: H-635 … H-639 (muestra de 200 para el «Tinder de productos» y análisis de los votos). Evidencia: docs/evidencia/2026-09-30-muestra-votos.md -->
+
+## H-635 · 2026-09-30 · [Votos] La muestra de 200 cumple las metas de los cinco estratos con ±1; el universo elegible de `cv2.8` son 128,379 clústeres
+- **Universo:** clústeres de `cv2.8` con vigencia `vista` y un listado que cumple:
+  - activo, `PRODUCT` y visto desde el 25 sep;
+  - costo del proveedor ≥ 1,000 COP;
+  - foto principal real según `foto-siglip-lr-v1`, sobre un embedding vigente.
+
+  Son 131,572 clústeres; sin contenido adulto quedan 128,379.
+- **Composición:**
+  - 24 buenos del dueño y 20 de tienda de variedades;
+  - 156 estratificados, voraz con semilla 20260930;
+  - **costo:** 67 / 67 / 66 (terciles del universo: 25,000 / 39,600 / 59,000 COP);
+  - **tipo:** héroe 79, catálogo 51, insumo 20, sin medir 50;
+  - **saturación:** 40 por nivel;
+  - **demanda:** con 69, sin 131;
+  - **categoría:** 13 grupos, de 7 (mascotas) a 25 (hogar, moda).
+- **Límites del universo:**
+  - `tipo-v2` solo tiene 5 grupos de insumo en `cv2.8`, así que la regla «un clúster por grupo de tipo» se relajó a
+    ≤ 5 para los insumos;
+  - «planeador» al principio del título solo da 2 candidatos (cable 393, repuesto 98).
+- De los 25 buenos del dueño entran 24. El tirador de mano con cable (2054923) tiene como única foto
+  `PRIVADO 3.webp`, que el detector rechaza con razón.
+- Evidencia: [§2, §3](../evidencia/2026-09-30-muestra-votos.md), `muestra-votos/composicion.md`.
+
+## H-636 · 2026-09-30 · [Foto] El detector `foto-siglip-lr-v1` dejó pasar 2 de 216 fotos principales que no muestran el producto
+- En la revisión a ojo de las hojas de contacto aparecieron dos fotos aceptadas que no muestran el producto:
+  - el logo de la tienda Zococio como foto del «proyector de puntos láser» (1343241);
+  - una caja negra cerrada en la mano como foto del «reloj deportivo Millonarios» (2187998).
+- Las marcas de promoción («Dropi Cup», marcos «Black Days») sí dejan ver el producto y se quedaron.
+- Ninguna foto falló al descargar. Sobre las 200 finales:
+  - 0 repetidas por sha1;
+  - pHash mínimo entre pares: 14;
+  - coseno SigLIP máximo entre fotos principales: 0.913.
+- Solo un candidato cayó por duplicado SigLIP (0.943).
+- Evidencia: [§2, §3](../evidencia/2026-09-30-muestra-votos.md), `muestra-votos/seleccion-log.json`.
+
+## H-637 · 2026-09-30 · [Votos] Con votos simulados, el análisis recupera la señal plantada y no inventa nada sin ella; los cuatro formatos de la página dan el mismo resultado
+- **Datos:** 6 votantes simulados (dueño, cuatro dropshippers, una compradora; uno vota al azar) sobre los 200
+  productos, escritos en los cuatro formatos de la página: CSV individual, CSV consolidado, códigos `LV1` y JSON de
+  la colección.
+  - Cada formato por separado y los cuatro juntos dan el mismo κ, consenso y perfil.
+  - Juntos se leen 4,384 filas y quedan 1,096 votos: 3,288 repetidos que se funden.
+- **Con señal:**
+  - **Acuerdo:** κ de Fleiss sí/no 0.413 [0.331, 0.499].
+  - **Votante al azar:** κ −0.099 frente a la mayoría de los demás; los otros, 0.52–0.81.
+  - **Modelo:** AUC 5 × 10 de 0.798 con estratos, 0.701 con la imagen SigLIP y 0.803 con todo. La permutación con
+    el máximo de los cinco conjuntos da p = 0.0099.
+  - **Rasgos:** los 6 son significativos con Holm.
+- **Sin señal:**
+  - **Acuerdo:** κ sí/no 0.084.
+  - **Modelo:** la mejor AUC es 0.564 (título), igual a la media nula de los máximos (0.563), con p = 0.495.
+  - **Rasgos:** ninguno es significativo con Holm.
+  - **Por qué hace falta la corrección:** hay seis pruebas de rasgos y cinco conjuntos de rasgos. Sin Holm ni la
+    permutación sobre el máximo, la mejor AUC nula (≈ 0.56) parecería señal.
+- La AUC de una sola partición varía 0.05–0.10 entre pliegues: con 200 productos hay que repetir la validación.
+- La página no exporta la hora de cada voto, solo `actualizado` por votante. El ritmo de voto no se puede medir.
+- Evidencia: [§6](../evidencia/2026-09-30-muestra-votos.md), `muestra-votos/prueba-simulada/{senal,nula}/`.

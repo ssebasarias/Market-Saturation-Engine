@@ -1,0 +1,581 @@
+{
+ "descartes": [
+  {
+   "product_id": 1627268,
+   "cluster_id": 663313,
+   "grupo": "variedades",
+   "motivo": "grupo_tipo_repetido"
+  },
+  {
+   "product_id": 1379169,
+   "cluster_id": 655324,
+   "grupo": "variedades",
+   "motivo": "grupo_tipo_repetido"
+  },
+  {
+   "product_id": 1679380,
+   "cluster_id": 667417,
+   "grupo": "variedades",
+   "motivo": "grupo_tipo_repetido"
+  },
+  {
+   "product_id": 392731,
+   "cluster_id": 624094,
+   "grupo": "variedades",
+   "motivo": "grupo_tipo_repetido"
+  },
+  {
+   "product_id": 123861,
+   "cluster_id": 614448,
+   "grupo": "variedades",
+   "motivo": "grupo_tipo_repetido"
+  },
+  {
+   "product_id": 368989,
+   "cluster_id": 622858,
+   "grupo": "variedades",
+   "motivo": "grupo_tipo_repetido"
+  },
+  {
+   "product_id": 368978,
+   "cluster_id": 622850,
+   "grupo": "variedades",
+   "motivo": "grupo_tipo_repetido"
+  },
+  {
+   "product_id": 2266265,
+   "cluster_id": 749778,
+   "grupo": "estratificado",
+   "motivo": "grupo_tipo_repetido"
+  },
+  {
+   "product_id": 392829,
+   "cluster_id": 624138,
+   "grupo": "estratificado",
+   "motivo": "grupo_tipo_repetido"
+  },
+  {
+   "product_id": 1934957,
+   "cluster_id": 693200,
+   "grupo": "estratificado",
+   "motivo": "tope_proveedor"
+  },
+  {
+   "product_id": 999298,
+   "cluster_id": 646847,
+   "grupo": "estratificado",
+   "motivo": "grupo_tipo_repetido"
+  },
+  {
+   "product_id": 1848094,
+   "cluster_id": 680269,
+   "grupo": "estratificado",
+   "motivo": "tope_proveedor"
+  },
+  {
+   "product_id": 57875,
+   "cluster_id": 611662,
+   "grupo": "estratificado",
+   "motivo": "tope_proveedor"
+  },
+  {
+   "product_id": 1965222,
+   "cluster_id": 697575,
+   "grupo": "estratificado",
+   "motivo": "tope_proveedor"
+  },
+  {
+   "product_id": 1888710,
+   "cluster_id": 686055,
+   "grupo": "estratificado",
+   "motivo": "tope_proveedor"
+  },
+  {
+   "product_id": 10785,
+   "cluster_id": 610465,
+   "grupo": "estratificado",
+   "motivo": "tope_proveedor"
+  },
+  {
+   "product_id": 2279050,
+   "cluster_id": 751764,
+   "grupo": "estratificado",
+   "motivo": "grupo_tipo_repetido"
+  },
+  {
+   "product_id": 2210728,
+   "cluster_id": 737756,
+   "grupo": "estratificado",
+   "motivo": "tope_proveedor"
+  },
+  {
+   "product_id": 1925075,
+   "cluster_id": 686200,
+   "grupo": "estratificado",
+   "motivo": "tope_proveedor"
+  },
+  {
+   "product_id": 1224521,
+   "cluster_id": 652525,
+   "grupo": "estratificado",
+   "motivo": "tope_proveedor"
+  },
+  {
+   "product_id": 2019342,
+   "cluster_id": 706063,
+   "grupo": "estratificado",
+   "motivo": "grupo_tipo_repetido"
+  },
+  {
+   "product_id": 1869074,
+   "cluster_id": 682914,
+   "grupo": "estratificado",
+   "motivo": "grupo_tipo_repetido"
+  },
+  {
+   "product_id": 2029513,
+   "cluster_id": 707260,
+   "grupo": "estratificado",
+   "motivo": "tope_proveedor"
+  },
+  {
+   "product_id": 2037567,
+   "cluster_id": 708583,
+   "grupo": "estratificado",
+   "motivo": "grupo_tipo_repetido"
+  },
+  {
+   "product_id": 2019885,
+   "cluster_id": 706158,
+   "grupo": "estratificado",
+   "motivo": "grupo_tipo_repetido"
+  },
+  {
+   "product_id": 1870058,
+   "cluster_id": 683130,
+   "grupo": "estratificado",
+   "motivo": "grupo_tipo_repetido"
+  },
+  {
+   "product_id": 1375417,
+   "cluster_id": 655238,
+   "grupo": "estratificado",
+   "motivo": "tope_proveedor"
+  },
+  {
+   "product_id": 1403787,
+   "cluster_id": 657000,
+   "grupo": "estratificado",
+   "motivo": "tope_proveedor"
+  },
+  {
+   "product_id": 1656477,
+   "cluster_id": 665890,
+   "grupo": "estratificado",
+   "motivo": "tope_proveedor"
+  },
+  {
+   "product_id": 2233531,
+   "cluster_id": 742446,
+   "grupo": "estratificado",
+   "motivo": "grupo_tipo_repetido"
+  },
+  {
+   "product_id": 1963824,
+   "cluster_id": 697350,
+   "grupo": "estratificado",
+   "motivo": "tope_proveedor"
+  },
+  {
+   "product_id": 1856889,
+   "cluster_id": 681047,
+   "grupo": "estratificado",
+   "motivo": "tope_proveedor"
+  },
+  {
+   "product_id": 1946708,
+   "cluster_id": 695292,
+   "grupo": "estratificado",
+   "motivo": "tope_proveedor"
+  },
+  {
+   "product_id": 2148971,
+   "cluster_id": 725513,
+   "grupo": "estratificado",
+   "motivo": "grupo_tipo_repetido"
+  },
+  {
+   "product_id": 2034010,
+   "cluster_id": 707928,
+   "grupo": "estratificado",
+   "motivo": "grupo_tipo_repetido"
+  },
+  {
+   "product_id": 1869945,
+   "cluster_id": 683092,
+   "grupo": "estratificado",
+   "motivo": "grupo_tipo_repetido"
+  },
+  {
+   "product_id": 1084121,
+   "cluster_id": 649439,
+   "grupo": "estratificado",
+   "motivo": "tope_proveedor"
+  },
+  {
+   "product_id": 849998,
+   "cluster_id": 641190,
+   "grupo": "estratificado",
+   "motivo": "grupo_tipo_repetido"
+  },
+  {
+   "product_id": 1865183,
+   "cluster_id": 682122,
+   "grupo": "estratificado",
+   "motivo": "grupo_tipo_repetido"
+  },
+  {
+   "product_id": 849674,
+   "cluster_id": 641042,
+   "grupo": "estratificado",
+   "motivo": "grupo_tipo_repetido"
+  },
+  {
+   "product_id": 1635693,
+   "cluster_id": 663982,
+   "grupo": "estratificado",
+   "motivo": "tope_proveedor"
+  },
+  {
+   "product_id": 1346444,
+   "cluster_id": 654636,
+   "grupo": "estratificado",
+   "motivo": "grupo_tipo_repetido"
+  },
+  {
+   "product_id": 1084193,
+   "cluster_id": 649481,
+   "grupo": "estratificado",
+   "motivo": "tope_proveedor"
+  },
+  {
+   "product_id": 96683,
+   "cluster_id": 613196,
+   "grupo": "estratificado",
+   "motivo": "grupo_tipo_repetido"
+  },
+  {
+   "product_id": 2012535,
+   "cluster_id": 704947,
+   "grupo": "estratificado",
+   "motivo": "grupo_tipo_repetido"
+  },
+  {
+   "product_id": 45694,
+   "cluster_id": 611176,
+   "grupo": "estratificado",
+   "motivo": "grupo_tipo_repetido"
+  },
+  {
+   "product_id": 1042831,
+   "cluster_id": 648176,
+   "grupo": "estratificado",
+   "motivo": "grupo_tipo_repetido"
+  },
+  {
+   "product_id": 1865146,
+   "cluster_id": 682115,
+   "grupo": "estratificado",
+   "motivo": "grupo_tipo_repetido"
+  },
+  {
+   "product_id": 2208051,
+   "cluster_id": 736955,
+   "grupo": "estratificado",
+   "motivo": "grupo_tipo_repetido"
+  },
+  {
+   "product_id": 1190476,
+   "cluster_id": 651791,
+   "grupo": "estratificado",
+   "motivo": "grupo_tipo_repetido"
+  },
+  {
+   "product_id": 1870105,
+   "cluster_id": 683140,
+   "grupo": "estratificado",
+   "motivo": "grupo_tipo_repetido"
+  },
+  {
+   "product_id": 1084103,
+   "cluster_id": 649429,
+   "grupo": "estratificado",
+   "motivo": "tope_proveedor"
+  },
+  {
+   "product_id": 2034140,
+   "cluster_id": 707955,
+   "grupo": "estratificado",
+   "motivo": "grupo_tipo_repetido"
+  },
+  {
+   "product_id": 849618,
+   "cluster_id": 640994,
+   "grupo": "estratificado",
+   "motivo": "grupo_tipo_repetido"
+  },
+  {
+   "product_id": 1872389,
+   "cluster_id": 683591,
+   "grupo": "estratificado",
+   "motivo": "grupo_tipo_repetido"
+  },
+  {
+   "product_id": 2018935,
+   "cluster_id": 706015,
+   "grupo": "estratificado",
+   "motivo": "grupo_tipo_repetido"
+  },
+  {
+   "product_id": 1084202,
+   "cluster_id": 649489,
+   "grupo": "estratificado",
+   "motivo": "tope_proveedor"
+  },
+  {
+   "product_id": 2037288,
+   "cluster_id": 708520,
+   "grupo": "estratificado",
+   "motivo": "grupo_tipo_repetido"
+  },
+  {
+   "product_id": 1872856,
+   "cluster_id": 683692,
+   "grupo": "estratificado",
+   "motivo": "grupo_tipo_repetido"
+  },
+  {
+   "product_id": 2280670,
+   "cluster_id": 752299,
+   "grupo": "estratificado",
+   "motivo": "grupo_tipo_repetido"
+  },
+  {
+   "product_id": 850191,
+   "cluster_id": 641262,
+   "grupo": "estratificado",
+   "motivo": "grupo_tipo_repetido"
+  },
+  {
+   "product_id": 1872972,
+   "cluster_id": 683712,
+   "grupo": "estratificado",
+   "motivo": "grupo_tipo_repetido"
+  },
+  {
+   "product_id": 849567,
+   "cluster_id": 640951,
+   "grupo": "estratificado",
+   "motivo": "grupo_tipo_repetido"
+  },
+  {
+   "product_id": 2236735,
+   "cluster_id": 743211,
+   "grupo": "estratificado",
+   "motivo": "grupo_tipo_repetido"
+  },
+  {
+   "product_id": 2253096,
+   "cluster_id": 746909,
+   "grupo": "estratificado",
+   "motivo": "grupo_tipo_repetido"
+  },
+  {
+   "product_id": 850045,
+   "cluster_id": 641217,
+   "grupo": "estratificado",
+   "motivo": "grupo_tipo_repetido"
+  },
+  {
+   "product_id": 2039184,
+   "cluster_id": 708820,
+   "grupo": "estratificado",
+   "motivo": "grupo_tipo_repetido"
+  },
+  {
+   "product_id": 2043122,
+   "cluster_id": 709510,
+   "grupo": "estratificado",
+   "motivo": "grupo_tipo_repetido"
+  },
+  {
+   "product_id": 2041945,
+   "cluster_id": 709329,
+   "grupo": "estratificado",
+   "motivo": "grupo_tipo_repetido"
+  },
+  {
+   "product_id": 2039187,
+   "cluster_id": 708823,
+   "grupo": "estratificado",
+   "motivo": "grupo_tipo_repetido"
+  },
+  {
+   "product_id": 1865181,
+   "cluster_id": 682121,
+   "grupo": "estratificado",
+   "motivo": "grupo_tipo_repetido"
+  },
+  {
+   "product_id": 1084100,
+   "cluster_id": 649428,
+   "grupo": "estratificado",
+   "motivo": "tope_proveedor"
+  },
+  {
+   "product_id": 2039040,
+   "cluster_id": 708782,
+   "grupo": "estratificado",
+   "motivo": "tope_proveedor"
+  },
+  {
+   "product_id": 1875680,
+   "cluster_id": 684115,
+   "grupo": "estratificado",
+   "motivo": "grupo_tipo_repetido"
+  },
+  {
+   "product_id": 1872384,
+   "cluster_id": 683589,
+   "grupo": "estratificado",
+   "motivo": "grupo_tipo_repetido"
+  },
+  {
+   "product_id": 133691,
+   "cluster_id": 614843,
+   "grupo": "estratificado",
+   "motivo": "grupo_tipo_repetido"
+  },
+  {
+   "product_id": 225789,
+   "cluster_id": 614430,
+   "grupo": "estratificado",
+   "motivo": "tope_proveedor"
+  },
+  {
+   "product_id": 1872752,
+   "cluster_id": 683664,
+   "grupo": "estratificado",
+   "motivo": "grupo_tipo_repetido"
+  },
+  {
+   "product_id": 916007,
+   "cluster_id": 643913,
+   "grupo": "estratificado",
+   "motivo": "tope_proveedor"
+  },
+  {
+   "product_id": 2125969,
+   "cluster_id": 720831,
+   "grupo": "estratificado",
+   "motivo": "duplicado_siglip:1945846:0.943"
+  },
+  {
+   "product_id": 1368222,
+   "cluster_id": 655077,
+   "grupo": "estratificado",
+   "motivo": "grupo_tipo_repetido"
+  },
+  {
+   "product_id": 1869064,
+   "cluster_id": 682911,
+   "grupo": "estratificado",
+   "motivo": "grupo_tipo_repetido"
+  },
+  {
+   "product_id": 850194,
+   "cluster_id": 641265,
+   "grupo": "estratificado",
+   "motivo": "grupo_tipo_repetido"
+  },
+  {
+   "product_id": 2037209,
+   "cluster_id": 708505,
+   "grupo": "estratificado",
+   "motivo": "grupo_tipo_repetido"
+  },
+  {
+   "product_id": 1953772,
+   "cluster_id": 696344,
+   "grupo": "estratificado",
+   "motivo": "tope_proveedor"
+  },
+  {
+   "product_id": 1084160,
+   "cluster_id": 649459,
+   "grupo": "estratificado",
+   "motivo": "tope_proveedor"
+  },
+  {
+   "product_id": 1943788,
+   "cluster_id": 694781,
+   "grupo": "estratificado",
+   "motivo": "tope_proveedor"
+  },
+  {
+   "product_id": 1211123,
+   "cluster_id": 652207,
+   "grupo": "estratificado",
+   "motivo": "tope_proveedor"
+  },
+  {
+   "product_id": 1933820,
+   "cluster_id": 692984,
+   "grupo": "estratificado",
+   "motivo": "tope_proveedor"
+  },
+  {
+   "product_id": 1343241,
+   "cluster_id": 654540,
+   "grupo": "estratificado",
+   "motivo": "revision_visual"
+  },
+  {
+   "product_id": 1983470,
+   "cluster_id": 700596,
+   "grupo": "estratificado",
+   "motivo": "tope_proveedor"
+  },
+  {
+   "product_id": 902993,
+   "cluster_id": 643038,
+   "grupo": "estratificado",
+   "motivo": "tope_proveedor"
+  },
+  {
+   "product_id": 1774113,
+   "cluster_id": 673226,
+   "grupo": "estratificado",
+   "motivo": "grupo_tipo_repetido"
+  },
+  {
+   "product_id": 2270034,
+   "cluster_id": 750573,
+   "grupo": "estratificado",
+   "motivo": "grupo_tipo_repetido"
+  },
+  {
+   "product_id": 2187998,
+   "cluster_id": 733018,
+   "grupo": "estratificado",
+   "motivo": "revision_visual"
+  }
+ ],
+ "dueno_excluidos": [
+  {
+   "product_id": 2054923,
+   "nombre": "tirador de mano con cable",
+   "motivo": "foto no real (foto-siglip-lr-v1: False)"
+  }
+ ]
+}

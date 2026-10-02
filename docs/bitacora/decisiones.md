@@ -3008,3 +3008,52 @@ Formato: **ID · Fecha · Título** → Contexto / Opciones / Decisión / Eviden
 3. Presentación: medirla solo si se obtiene el detalle del producto (galería, video, descripción) o la búsqueda IA
    (`image_ia`).
 - **Estado:** propuesta. Actor: agente-senales.
+<!-- agente-muestra-votos: D-615 … D-619 (muestra de 200 para el «Tinder de productos» y análisis de los votos). Evidencia: docs/evidencia/2026-09-30-muestra-votos.md -->
+
+## D-615 · 2026-09-30 · (propuesta) La muestra de votos queda congelada: `muestra-200.json` (cv2.8, semilla 20260930) y el mapa `pagina-ids.json` de la página
+- **Contexto:** H-635 y H-636. El orquestador publicó la página a las 16:55 con los 200 productos del JSON de las
+  16:30 y pidió no cambiar su composición.
+- **Decisión:**
+  - Los votos se cruzan con `product_id` a través de `pagina-ids.json`, copia sin editar de `productos.json` de la
+    página. Hoy coincide 200/200 con los `id` de la muestra.
+  - `votos_muestra.py` no se vuelve a correr sobre `muestra-200.json`. Reproduce la muestra con la misma semilla
+    solo sobre el mismo estado de la BD; una muestra nueva va a otro archivo.
+  - La tarjeta no muestra `estrato` ni `senales`.
+  - `cluster_id` es de `cv2.8`; para cruzar con `cv2.9` se usa `product_id`.
+- **Por qué:** comparar criterios exige que todos voten exactamente los mismos productos.
+- Evidencia: [§2, §5](../evidencia/2026-09-30-muestra-votos.md).
+
+## D-616 · 2026-09-30 · (propuesta) Etiqueta y lectura de los votos
+- **Contexto:** H-637.
+- **Decisión:**
+  - **Etiqueta de producto:** signo de (sí − no). Los empates y los productos con solo «duda» quedan fuera. En el κ
+    de sí/no la duda es un hueco.
+  - **Criterio compartido:** con κ de Fleiss sí/no < 0.4 no hay un criterio común para un solo modelo. Entonces se
+    entrena por rol o por votante (`--roles`).
+  - **Votantes sin criterio:** uno con κ ≈ 0 frente a la mayoría de los demás no entra en la etiqueta común.
+  - **«Ya lo vio anunciado»:** se informa como señal declarada de saturación, contrastada con el nivel del build.
+    No es rasgo del modelo, porque no existe para un producto nuevo.
+  - **Controles:** `dueno_bueno` y `variedades` se leen aparte. Para el dueño no son a ciegas.
+- Evidencia: [§5, §6](../evidencia/2026-09-30-muestra-votos.md).
+
+## D-617 · 2026-09-30 · (propuesta) Evaluación honesta del modelo de votos antes de usarlo en el orden
+- **Contexto:** H-637. Con ≈ 180 productos etiquetados, la AUC de una sola partición varía ± 0.05–0.11.
+- **Decisión:**
+  - **Modelo y validación:** regresión logística L2 sobre estratos, centroide SigLIP y título bge-m3, y sus
+    combinaciones (cada bloque pesa 1/√dim). Validación estratificada 5 × 10, con C elegida dentro de cada pliegue.
+  - **Prueba de permutación:** 100 barajados; en cada uno cuenta la AUC **máxima** de los cinco conjuntos.
+  - **Rasgos:** los p van con Holm.
+  - **Umbral para usarlo** en el orden del explorador: AUC p5 ≥ 0.65 entre repeticiones y permutación p < 0.05.
+  - **Si no llega:** el modelo no se usa y se piden más votos o más votantes.
+- Evidencia: [§6](../evidencia/2026-09-30-muestra-votos.md), `scripts/analysis/votos_analisis.py`.
+
+## D-618 · 2026-09-30 · (propuesta) Qué no entra en una página de votos compartida
+- **Contexto:** H-635 y H-636.
+- **Decisión:**
+  - Fuera el contenido adulto: las categorías Sex Shop, Cosmetología erótica y Bienestar sexual, y los títulos con
+    erótico, sexual, vibrador, lubricante íntimo, etc.
+  - Fuera los precios de relleno: costo del proveedor < 1,000 COP.
+  - Fuera las fotos que no muestran el producto, aunque el detector las acepte. Hay que revisarlas a ojo en hojas
+    de contacto (`REVISION_VISUAL`).
+  - Lo que se pierde es que el modelo no aprende nada de las categorías adultas.
+- Evidencia: [§2](../evidencia/2026-09-30-muestra-votos.md).

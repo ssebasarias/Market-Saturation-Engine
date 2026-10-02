@@ -1,0 +1,3 @@
+votante,votos,cobertura,si,no,duda,acuerdo_mayoria_demas,n_acuerdo,kappa_mayoria_demas,sesgo_si,seg_mediana_entre_votos,con_razon,si_dueno_bueno,si_variedades,si_estratificado,rol,experiencia,visto_anunciado,fuentes
+Sebas,200,1.0,0.24,0.755,0.005,0.6810810810810811,185,-0.06748166259168724,0.13513513513513514,nan,0,0.5416666666666666,0.15,0.2064516129032258,dueno,0,0.0,codigos-2026-09-30.txt
+Sergio,200,1.0,0.1,0.83,0.07,0.6810810810810811,185,-0.06748166259168724,-0.13513513513513514,nan,0,0.125,0.16666666666666666,0.09722222222222222,comprador,0,0.0,codigos-2026-09-30.txt

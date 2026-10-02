@@ -1,0 +1,958 @@
+{
+ "lectura": {
+  "filas": 4384,
+  "sobrescritos": 3288,
+  "votos_validos": 1096
+ },
+ "votantes": [
+  "Andrés",
+  "Azar",
+  "Caro, dropshipper de Cali",
+  "Compradora",
+  "Lu Medellín",
+  "Sebas"
+ ],
+ "productos_con_voto": 200,
+ "muestra": 200,
+ "generado": "2026-09-30 16:59",
+ "acuerdo_3": {
+  "productos": 200,
+  "fleiss_kappa": 0.22258430914919597,
+  "fleiss_ic95": [
+   0.17670864049585416,
+   0.27005873333119723
+  ],
+  "krippendorff_alpha": 0.22243257313588993,
+  "productos_completos": 117,
+  "fleiss_kappa_completos": 0.22206759443339966
+ },
+ "acuerdo_2": {
+  "productos": 195,
+  "fleiss_kappa": 0.41318647482245907,
+  "fleiss_ic95": [
+   0.3306893209383294,
+   0.4986266499159192
+  ],
+  "krippendorff_alpha": 0.45077424612876926,
+  "productos_completos": 25,
+  "fleiss_kappa_completos": 0.6095560706008202
+ },
+ "pares": [
+  {
+   "a": "Andrés",
+   "b": "Azar",
+   "n": 175,
+   "acuerdo": 0.32571428571428573,
+   "kappa": -0.014592443374441075,
+   "kappa_bin": -0.09373381667529784,
+   "n_bin": 88,
+   "acuerdo_bin": 0.45454545454545453
+  },
+  {
+   "a": "Andrés",
+   "b": "Caro, dropshipper de Cali",
+   "n": 167,
+   "acuerdo": 0.5868263473053892,
+   "kappa": 0.3817801384194431,
+   "kappa_bin": 0.8166666666666667,
+   "n_bin": 88,
+   "acuerdo_bin": 0.9090909090909091
+  },
+  {
+   "a": "Andrés",
+   "b": "Compradora",
+   "n": 168,
+   "acuerdo": 0.5476190476190477,
+   "kappa": 0.32005538395995325,
+   "kappa_bin": 0.6300201929549023,
+   "n_bin": 97,
+   "acuerdo_bin": 0.8247422680412371
+  },
+  {
+   "a": "Andrés",
+   "b": "Lu Medellín",
+   "n": 181,
+   "acuerdo": 0.6022099447513812,
+   "kappa": 0.40093775857313607,
+   "kappa_bin": 0.7921131590227176,
+   "n_bin": 97,
+   "acuerdo_bin": 0.8969072164948454
+  },
+  {
+   "a": "Andrés",
+   "b": "Sebas",
+   "n": 176,
+   "acuerdo": 0.5625,
+   "kappa": 0.32784445987501243,
+   "kappa_bin": 0.7652173913043477,
+   "n_bin": 93,
+   "acuerdo_bin": 0.9032258064516129
+  },
+  {
+   "a": "Azar",
+   "b": "Caro, dropshipper de Cali",
+   "n": 158,
+   "acuerdo": 0.37341772151898733,
+   "kappa": 0.07163629889014186,
+   "kappa_bin": 0.0027307482250137167,
+   "n_bin": 83,
+   "acuerdo_bin": 0.46987951807228917
+  },
+  {
+   "a": "Azar",
+   "b": "Compradora",
+   "n": 159,
+   "acuerdo": 0.3333333333333333,
+   "kappa": -0.01701665459811729,
+   "kappa_bin": 0.022211492032834318,
+   "n_bin": 90,
+   "acuerdo_bin": 0.5
+  },
+  {
+   "a": "Azar",
+   "b": "Lu Medellín",
+   "n": 172,
+   "acuerdo": 0.3372093023255814,
+   "kappa": 0.004771089229519869,
+   "kappa_bin": -0.04702549575070817,
+   "n_bin": 84,
+   "acuerdo_bin": 0.47619047619047616
+  },
+  {
+   "a": "Azar",
+   "b": "Sebas",
+   "n": 167,
+   "acuerdo": 0.3413173652694611,
+   "kappa": -0.0021822149481722686,
+   "kappa_bin": -0.124856156501726,
+   "n_bin": 85,
+   "acuerdo_bin": 0.4588235294117647
+  },
+  {
+   "a": "Caro, dropshipper de Cali",
+   "b": "Compradora",
+   "n": 155,
+   "acuerdo": 0.6451612903225806,
+   "kappa": 0.40897115917914584,
+   "kappa_bin": 0.905395935529082,
+   "n_bin": 90,
+   "acuerdo_bin": 0.9666666666666667
+  },
+  {
+   "a": "Caro, dropshipper de Cali",
+   "b": "Lu Medellín",
+   "n": 164,
+   "acuerdo": 0.6036585365853658,
+   "kappa": 0.4031354983202688,
+   "kappa_bin": 0.8745519713261649,
+   "n_bin": 84,
+   "acuerdo_bin": 0.9404761904761905
+  },
+  {
+   "a": "Caro, dropshipper de Cali",
+   "b": "Sebas",
+   "n": 160,
+   "acuerdo": 0.44375,
+   "kappa": 0.21360724541639053,
+   "kappa_bin": 0.6184340931615462,
+   "n_bin": 77,
+   "acuerdo_bin": 0.8051948051948052
+  },
+  {
+   "a": "Compradora",
+   "b": "Lu Medellín",
+   "n": 166,
+   "acuerdo": 0.5903614457831325,
+   "kappa": 0.37538733953076575,
+   "kappa_bin": 0.8080495356037151,
+   "n_bin": 93,
+   "acuerdo_bin": 0.9139784946236559
+  },
+  {
+   "a": "Compradora",
+   "b": "Sebas",
+   "n": 159,
+   "acuerdo": 0.3584905660377358,
+   "kappa": 0.12890750886239125,
+   "kappa_bin": 0.4430082256169214,
+   "n_bin": 79,
+   "acuerdo_bin": 0.6962025316455697
+  },
+  {
+   "a": "Lu Medellín",
+   "b": "Sebas",
+   "n": 176,
+   "acuerdo": 0.5965909090909091,
+   "kappa": 0.3890681529285225,
+   "kappa_bin": 0.823271130625686,
+   "n_bin": 92,
+   "acuerdo_bin": 0.9239130434782609
+  }
+ ],
+ "consenso": {
+  "dividido": 102,
+  "mayoria_si": 42,
+  "todos_si": 12,
+  "mayoria_no": 31,
+  "todos_no": 13
+ },
+ "votantes_perfil": [
+  {
+   "votante": "Andrés",
+   "votos": 191,
+   "cobertura": 0.955,
+   "si": 0.34554973821989526,
+   "no": 0.3717277486910995,
+   "duda": 0.28272251308900526,
+   "acuerdo_mayoria_demas": 0.8467741935483871,
+   "n_acuerdo": 124,
+   "kappa_mayoria_demas": 0.6940259740259741,
+   "sesgo_si": -0.0161800486618005,
+   "seg_mediana_entre_votos": NaN,
+   "con_razon": 0,
+   "si_dueno_bueno": 1.0,
+   "si_variedades": 0.0,
+   "si_estratificado": 0.45714285714285713,
+   "rol": "dropshipper",
+   "experiencia": 3,
+   "visto_anunciado": 0.5445026178010471,
+   "fuentes": "votos-coleccion.json"
+  },
+  {
+   "votante": "Azar",
+   "votos": 183,
+   "cobertura": 0.915,
+   "si": 0.33879781420765026,
+   "no": 0.3551912568306011,
+   "duda": 0.30601092896174864,
+   "acuerdo_mayoria_demas": 0.4482758620689655,
+   "n_acuerdo": 116,
+   "kappa_mayoria_demas": -0.09854986682450437,
+   "sesgo_si": -0.05436507936507932,
+   "seg_mediana_entre_votos": NaN,
+   "con_razon": 0,
+   "si_dueno_bueno": 0.4444444444444444,
+   "si_variedades": 0.2727272727272727,
+   "si_estratificado": 0.5204081632653061,
+   "rol": "dropshipper",
+   "experiencia": 0,
+   "visto_anunciado": 0.3224043715846995,
+   "fuentes": "votos-coleccion.json"
+  },
+  {
+   "votante": "Caro, dropshipper de Cali",
+   "votos": 174,
+   "cobertura": 0.87,
+   "si": 0.47701149425287354,
+   "no": 0.22988505747126436,
+   "duda": 0.29310344827586204,
+   "acuerdo_mayoria_demas": 0.8928571428571429,
+   "n_acuerdo": 112,
+   "kappa_mayoria_demas": 0.7733558178752109,
+   "sesgo_si": 0.11504065040650377,
+   "seg_mediana_entre_votos": NaN,
+   "con_razon": 0,
+   "si_dueno_bueno": 1.0,
+   "si_variedades": 0.14285714285714285,
+   "si_estratificado": 0.6853932584269663,
+   "rol": "dropshipper",
+   "experiencia": 2,
+   "visto_anunciado": 0.4540229885057471,
+   "fuentes": "votos-coleccion.json"
+  },
+  {
+   "votante": "Compradora",
+   "votos": 175,
+   "cobertura": 0.875,
+   "si": 0.6114285714285714,
+   "no": 0.1657142857142857,
+   "duda": 0.22285714285714286,
+   "acuerdo_mayoria_demas": 0.8048780487804879,
+   "n_acuerdo": 123,
+   "kappa_mayoria_demas": 0.5739030023094689,
+   "sesgo_si": 0.21839506172839496,
+   "seg_mediana_entre_votos": NaN,
+   "con_razon": 0,
+   "si_dueno_bueno": 1.0,
+   "si_variedades": 0.2222222222222222,
+   "si_estratificado": 0.7904761904761904,
+   "rol": "comprador",
+   "experiencia": 0,
+   "visto_anunciado": 0.3657142857142857,
+   "fuentes": "votos-coleccion.json"
+  },
+  {
+   "votante": "Lu Medellín",
+   "votos": 189,
+   "cobertura": 0.945,
+   "si": 0.3386243386243386,
+   "no": 0.35978835978835977,
+   "duda": 0.30158730158730157,
+   "acuerdo_mayoria_demas": 0.9024390243902439,
+   "n_acuerdo": 123,
+   "kappa_mayoria_demas": 0.805225653206651,
+   "sesgo_si": -0.0293893129770993,
+   "seg_mediana_entre_votos": NaN,
+   "con_razon": 0,
+   "si_dueno_bueno": 1.0,
+   "si_variedades": 0.0,
+   "si_estratificado": 0.4742268041237113,
+   "rol": "dropshipper",
+   "experiencia": 1,
+   "visto_anunciado": 0.4021164021164021,
+   "fuentes": "votos-coleccion.json"
+  },
+  {
+   "votante": "Sebas",
+   "votos": 184,
+   "cobertura": 0.92,
+   "si": 0.16304347826086957,
+   "no": 0.5597826086956522,
+   "duda": 0.27717391304347827,
+   "acuerdo_mayoria_demas": 0.7666666666666667,
+   "n_acuerdo": 120,
+   "kappa_mayoria_demas": 0.5254237288135594,
+   "sesgo_si": -0.23447837150127232,
+   "seg_mediana_entre_votos": NaN,
+   "con_razon": 0,
+   "si_dueno_bueno": 0.9375,
+   "si_variedades": 0.0,
+   "si_estratificado": 0.15306122448979592,
+   "rol": "dueno",
+   "experiencia": 3,
+   "visto_anunciado": 0.5760869565217391,
+   "fuentes": "votos-coleccion.json"
+  }
+ ],
+ "roles": {
+  "por_rol": [
+   [
+    "dropshipper",
+    4,
+    737,
+    0.5298651252408478,
+    0.3349449666818575
+   ],
+   [
+    "comprador",
+    1,
+    175,
+    0.7867647058823529,
+    NaN
+   ],
+   [
+    "dueno",
+    1,
+    184,
+    0.22556390977443608,
+    NaN
+   ]
+  ],
+  "entre_roles": [
+   [
+    "comprador",
+    "dropshipper",
+    116,
+    0.896551724137931,
+    0.7535410764872522
+   ],
+   [
+    "comprador",
+    "dueno",
+    79,
+    0.6962025316455697,
+    0.4430082256169214
+   ],
+   [
+    "dropshipper",
+    "dueno",
+    110,
+    0.8545454545454545,
+    0.6817359855334537
+   ]
+  ]
+ },
+ "visto_anunciado": {
+  "votos_con_dato": 1096,
+  "tasa_visto": 0.44525547445255476,
+  "voto_por_visto": [
+   [
+    "ya lo vio anunciado",
+    488,
+    161,
+    184,
+    143,
+    0.4666666666666667,
+    "[0.41, 0.52]"
+   ],
+   [
+    "no lo ha visto",
+    608,
+    251,
+    192,
+    165,
+    0.5665914221218962,
+    "[0.52, 0.61]"
+   ]
+  ],
+  "por_saturacion": [
+   [
+    "muy_baja",
+    40,
+    0.26875
+   ],
+   [
+    "baja",
+    40,
+    0.26875
+   ],
+   [
+    "media",
+    40,
+    0.35333333333333333
+   ],
+   [
+    "alta",
+    40,
+    0.6849999999999999
+   ],
+   [
+    "descartable",
+    40,
+    0.63625
+   ]
+  ],
+  "spearman_visto_nproveedores": [
+   0.25894217192613433,
+   0.00021357800426004037
+  ],
+  "spearman_visto_puntaje": [
+   -0.13121465360292106,
+   0.06402013366905575
+  ]
+ },
+ "rasgos": {
+  "grupo": {
+   "tabla": [
+    {
+     "valor": "estratificado",
+     "productos": 156,
+     "si": 304,
+     "no": 288,
+     "duda": 266,
+     "p_si": 73,
+     "p_no": 62,
+     "tasa_si": 0.5135135135135135,
+     "ic_lo": 0.47329325887770335,
+     "ic_hi": 0.5535595154166729
+    },
+    {
+     "valor": "dueno_bueno",
+     "productos": 24,
+     "si": 101,
+     "no": 11,
+     "duda": 16,
+     "p_si": 23,
+     "p_no": 0,
+     "tasa_si": 0.9017857142857143,
+     "ic_lo": 0.8326521529910131,
+     "ic_hi": 0.9442708176861876
+    },
+    {
+     "valor": "variedades",
+     "productos": 20,
+     "si": 7,
+     "no": 77,
+     "duda": 26,
+     "p_si": 1,
+     "p_no": 18,
+     "tasa_si": 0.08333333333333333,
+     "ic_lo": 0.04095202982832851,
+     "ic_hi": 0.16215902461512421
+    }
+   ],
+   "prueba": {
+    "chi2": 37.82295894375113,
+    "p": 6.121372677423683e-09,
+    "cramer_v": 0.4622651117924809,
+    "n_productos": 177,
+    "p_holm": 3.6728236064542096e-08
+   }
+  },
+  "categoria": {
+   "tabla": [
+    {
+     "valor": "hogar",
+     "productos": 25,
+     "si": 53,
+     "no": 43,
+     "duda": 42,
+     "p_si": 11,
+     "p_no": 7,
+     "tasa_si": 0.5520833333333334,
+     "ic_lo": 0.45251459064008087,
+     "ic_hi": 0.6476440606635844
+    },
+    {
+     "valor": "moda",
+     "productos": 25,
+     "si": 46,
+     "no": 55,
+     "duda": 36,
+     "p_si": 10,
+     "p_no": 12,
+     "tasa_si": 0.45544554455445546,
+     "ic_lo": 0.36173444762795837,
+     "ic_hi": 0.5524217651730671
+    },
+    {
+     "valor": "belleza",
+     "productos": 20,
+     "si": 53,
+     "no": 30,
+     "duda": 31,
+     "p_si": 10,
+     "p_no": 6,
+     "tasa_si": 0.6385542168674698,
+     "ic_lo": 0.5311948002881205,
+     "ic_hi": 0.7336552255059688
+    },
+    {
+     "valor": "tecnologia",
+     "productos": 18,
+     "si": 27,
+     "no": 48,
+     "duda": 25,
+     "p_si": 5,
+     "p_no": 10,
+     "tasa_si": 0.36,
+     "ic_lo": 0.26064766399338823,
+     "ic_hi": 0.4729954888599277
+    },
+    {
+     "valor": "deportes",
+     "productos": 16,
+     "si": 19,
+     "no": 37,
+     "duda": 28,
+     "p_si": 5,
+     "p_no": 10,
+     "tasa_si": 0.3392857142857143,
+     "ic_lo": 0.22919799319334652,
+     "ic_hi": 0.4700079103921191
+    },
+    {
+     "valor": "otros",
+     "productos": 15,
+     "si": 34,
+     "no": 29,
+     "duda": 19,
+     "p_si": 8,
+     "p_no": 6,
+     "tasa_si": 0.5396825396825397,
+     "ic_lo": 0.41789036921596123,
+     "ic_hi": 0.656913345835743
+    },
+    {
+     "valor": "bienestar",
+     "productos": 14,
+     "si": 45,
+     "no": 11,
+     "duda": 24,
+     "p_si": 11,
+     "p_no": 1,
+     "tasa_si": 0.8035714285714286,
+     "ic_lo": 0.6815514267252283,
+     "ic_hi": 0.8866151998355589
+    },
+    {
+     "valor": "jugueteria",
+     "productos": 14,
+     "si": 20,
+     "no": 32,
+     "duda": 24,
+     "p_si": 4,
+     "p_no": 10,
+     "tasa_si": 0.38461538461538464,
+     "ic_lo": 0.26470271334885215,
+     "ic_hi": 0.5204037305925822
+    },
+    {
+     "valor": "vehiculos",
+     "productos": 13,
+     "si": 23,
+     "no": 23,
+     "duda": 22,
+     "p_si": 8,
+     "p_no": 5,
+     "tasa_si": 0.5,
+     "ic_lo": 0.3611870167007236,
+     "ic_hi": 0.6388129832992764
+    },
+    {
+     "valor": "herramientas",
+     "productos": 13,
+     "si": 22,
+     "no": 36,
+     "duda": 14,
+     "p_si": 4,
+     "p_no": 7,
+     "tasa_si": 0.3793103448275862,
+     "ic_lo": 0.2656408890260369,
+     "ic_hi": 0.5079742826383442
+    },
+    {
+     "valor": "salud",
+     "productos": 12,
+     "si": 43,
+     "no": 8,
+     "duda": 16,
+     "p_si": 11,
+     "p_no": 1,
+     "tasa_si": 0.8431372549019608,
+     "ic_lo": 0.7198929160164018,
+     "ic_hi": 0.9183087411197868
+    },
+    {
+     "valor": "bebe",
+     "productos": 8,
+     "si": 14,
+     "no": 15,
+     "duda": 14,
+     "p_si": 5,
+     "p_no": 3,
+     "tasa_si": 0.4827586206896552,
+     "ic_lo": 0.3138581933079522,
+     "ic_hi": 0.6556926202943085
+    },
+    {
+     "valor": "mascotas",
+     "productos": 7,
+     "si": 13,
+     "no": 9,
+     "duda": 13,
+     "p_si": 5,
+     "p_no": 2,
+     "tasa_si": 0.5909090909090909,
+     "ic_lo": 0.38734477382893806,
+     "ic_hi": 0.7674444033117963
+    }
+   ],
+   "prueba": {
+    "chi2": 26.83886530672935,
+    "p": 0.00815056550796845,
+    "cramer_v": 0.3893995472296439,
+    "n_productos": 177,
+    "p_holm": 0.00815056550796845
+   }
+  },
+  "banda_costo": {
+   "tabla": [
+    {
+     "valor": "baja",
+     "productos": 67,
+     "si": 172,
+     "no": 105,
+     "duda": 96,
+     "p_si": 38,
+     "p_no": 22,
+     "tasa_si": 0.6209386281588448,
+     "ic_lo": 0.5625182360985697,
+     "ic_hi": 0.6760504090024411
+    },
+    {
+     "valor": "media",
+     "productos": 67,
+     "si": 145,
+     "no": 104,
+     "duda": 109,
+     "p_si": 38,
+     "p_no": 21,
+     "tasa_si": 0.5823293172690763,
+     "ic_lo": 0.5202754235434919,
+     "ic_hi": 0.6418814367200092
+    },
+    {
+     "valor": "alta",
+     "productos": 66,
+     "si": 95,
+     "no": 167,
+     "duda": 103,
+     "p_si": 21,
+     "p_no": 37,
+     "tasa_si": 0.36259541984732824,
+     "ic_lo": 0.3067554957279582,
+     "ic_hi": 0.4224065315845467
+    }
+   ],
+   "prueba": {
+    "chi2": 12.057220494134373,
+    "p": 0.002408839345009098,
+    "cramer_v": 0.2609978731663715,
+    "n_productos": 177,
+    "p_holm": 0.004817678690018196
+   }
+  },
+  "tipo": {
+   "tabla": [
+    {
+     "valor": "hero",
+     "productos": 79,
+     "si": 232,
+     "no": 94,
+     "duda": 105,
+     "p_si": 56,
+     "p_no": 16,
+     "tasa_si": 0.7116564417177914,
+     "ic_lo": 0.6602421761753255,
+     "ic_hi": 0.7581404656745806
+    },
+    {
+     "valor": "catalog",
+     "productos": 51,
+     "si": 80,
+     "no": 103,
+     "duda": 98,
+     "p_si": 18,
+     "p_no": 25,
+     "tasa_si": 0.4371584699453552,
+     "ic_lo": 0.36731224405874385,
+     "ic_hi": 0.5095888315047281
+    },
+    {
+     "valor": "sin_medir",
+     "productos": 50,
+     "si": 73,
+     "no": 116,
+     "duda": 83,
+     "p_si": 17,
+     "p_no": 27,
+     "tasa_si": 0.3862433862433862,
+     "ic_lo": 0.3197519922448836,
+     "ic_hi": 0.45726707418061796
+    },
+    {
+     "valor": "insumo",
+     "productos": 20,
+     "si": 27,
+     "no": 63,
+     "duda": 22,
+     "p_si": 6,
+     "p_no": 12,
+     "tasa_si": 0.3,
+     "ic_lo": 0.2151077805125653,
+     "ic_hi": 0.4012670468561069
+    }
+   ],
+   "prueba": {
+    "chi2": 26.243806736448636,
+    "p": 8.479598989040486e-06,
+    "cramer_v": 0.3850585599051227,
+    "n_productos": 177,
+    "p_holm": 3.3918395956161945e-05
+   }
+  },
+  "saturacion": {
+   "tabla": [
+    {
+     "valor": "muy_baja",
+     "productos": 40,
+     "si": 134,
+     "no": 36,
+     "duda": 53,
+     "p_si": 33,
+     "p_no": 4,
+     "tasa_si": 0.788235294117647,
+     "ic_lo": 0.720798415284065,
+     "ic_hi": 0.8429331656493824
+    },
+    {
+     "valor": "descartable",
+     "productos": 40,
+     "si": 47,
+     "no": 119,
+     "duda": 51,
+     "p_si": 8,
+     "p_no": 27,
+     "tasa_si": 0.28313253012048195,
+     "ic_lo": 0.22010437345816786,
+     "ic_hi": 0.35597121697432926
+    },
+    {
+     "valor": "media",
+     "productos": 40,
+     "si": 67,
+     "no": 84,
+     "duda": 68,
+     "p_si": 15,
+     "p_no": 20,
+     "tasa_si": 0.44370860927152317,
+     "ic_lo": 0.36683768567985287,
+     "ic_hi": 0.5233726970596692
+    },
+    {
+     "valor": "baja",
+     "productos": 40,
+     "si": 93,
+     "no": 59,
+     "duda": 66,
+     "p_si": 22,
+     "p_no": 11,
+     "tasa_si": 0.6118421052631579,
+     "ic_lo": 0.5325219333033981,
+     "ic_hi": 0.6856483113552809
+    },
+    {
+     "valor": "alta",
+     "productos": 40,
+     "si": 71,
+     "no": 78,
+     "duda": 70,
+     "p_si": 19,
+     "p_no": 18,
+     "tasa_si": 0.47651006711409394,
+     "ic_lo": 0.3979164521163135,
+     "ic_hi": 0.5562844984102446
+    }
+   ],
+   "prueba": {
+    "chi2": 36.15272379890936,
+    "p": 2.6917289600180216e-07,
+    "cramer_v": 0.45194322301589657,
+    "n_productos": 177,
+    "p_holm": 1.3458644800090107e-06
+   }
+  },
+  "demanda": {
+   "tabla": [
+    {
+     "valor": "sin_demanda",
+     "productos": 131,
+     "si": 216,
+     "no": 296,
+     "duda": 198,
+     "p_si": 50,
+     "p_no": 63,
+     "tasa_si": 0.421875,
+     "ic_lo": 0.3798340996942667,
+     "ic_hi": 0.46507953270761787
+    },
+    {
+     "valor": "con_demanda",
+     "productos": 69,
+     "si": 196,
+     "no": 80,
+     "duda": 110,
+     "p_si": 47,
+     "p_no": 17,
+     "tasa_si": 0.7101449275362319,
+     "ic_lo": 0.6540244676251953,
+     "ic_hi": 0.7604957466674619
+    }
+   ],
+   "prueba": {
+    "chi2": 12.901202385339218,
+    "p": 0.00032837111537161666,
+    "cramer_v": 0.26997805294081423,
+    "n_productos": 177,
+    "p_holm": 0.00098511334611485
+   }
+  }
+ },
+ "costo": {
+  "mediana_si": 29900.0,
+  "mediana_no": 45450.0,
+  "mann_whitney_p": 0.002235491871981265,
+  "spearman_rho": -0.2899113989874196,
+  "spearman_p": 3.126543985581279e-05
+ },
+ "modelo": {
+  "etiqueta": "producto con más sí que no (1) frente a más no que sí (0); empates fuera",
+  "n": 177,
+  "positivos": 97,
+  "titulo_modelo": "bge-m3",
+  "sin_embedding": {
+   "imagen": 0,
+   "titulo": 0
+  },
+  "resultados": {
+   "estratos": {
+    "auc": 0.7978947368421053,
+    "auc_sd_repeticiones": 0.013028143146681182,
+    "auc_p05": 0.780891447368421,
+    "auc_p95": 0.8163371710526316,
+    "auc_sd_pliegues": 0.05324543339372231,
+    "bacc": 0.696717105263158,
+    "brier": 0.20025325014287604,
+    "brier_base": 0.24769382999776565,
+    "n": 177,
+    "positivos": 97,
+    "pliegues": 5,
+    "repeticiones": 10
+   },
+   "imagen": {
+    "auc": 0.7006085526315788,
+    "auc_sd_repeticiones": 0.018250948930382167,
+    "auc_p05": 0.6754884868421053,
+    "auc_p95": 0.7284259868421052,
+    "auc_sd_pliegues": 0.06596520321658324,
+    "bacc": 0.6236776315789474,
+    "brier": 0.23782267684189834,
+    "brier_base": 0.24769382999776565,
+    "n": 177,
+    "positivos": 97,
+    "pliegues": 5,
+    "repeticiones": 10
+   },
+   "titulo": {
+    "auc": 0.6086348684210525,
+    "auc_sd_repeticiones": 0.02144400426674978,
+    "auc_p05": 0.5750723684210526,
+    "auc_p95": 0.6381891447368421,
+    "auc_sd_pliegues": 0.08022515986067622,
+    "bacc": 0.5785197368421053,
+    "brier": 0.252109155568393,
+    "brier_base": 0.24769382999776565,
+    "n": 177,
+    "positivos": 97,
+    "pliegues": 5,
+    "repeticiones": 10
+   },
+   "imagen+titulo": {
+    "auc": 0.6979243421052632,
+    "auc_sd_repeticiones": 0.020353589912260706,
+    "auc_p05": 0.6643996710526316,
+    "auc_p95": 0.7199342105263157,
+    "auc_sd_pliegues": 0.06314391198354105,
+    "bacc": 0.6445592105263158,
+    "brier": 0.2321987556624454,
+    "brier_base": 0.24769382999776565,
+    "n": 177,
+    "positivos": 97,
+    "pliegues": 5,
+    "repeticiones": 10
+   },
+   "todo": {
+    "auc": 0.8032434210526315,
+    "auc_sd_repeticiones": 0.01669239977295222,
+    "auc_p05": 0.7761825657894736,
+    "auc_p95": 0.8211990131578947,
+    "auc_sd_pliegues": 0.052361602389330984,
+    "bacc": 0.7156052631578949,
+    "brier": 0.19282158634141439,
+    "brier_base": 0.24769382999776565,
+    "n": 177,
+    "positivos": 97,
+    "pliegues": 5,
+    "repeticiones": 10
+   }
+  },
+  "mejor": "todo",
+  "permutacion": {
+   "permutaciones": 100,
+   "auc_nula_media": 0.5478996710526315,
+   "auc_nula_p95": 0.6182401315789473,
+   "p_valor": 0.009900990099009901
+  }
+ }
+}
