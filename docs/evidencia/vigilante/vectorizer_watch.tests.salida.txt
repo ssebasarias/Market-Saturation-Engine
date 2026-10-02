@@ -1,0 +1,32 @@
+PASS  score_winners_v2
+PASS  score_candidate_pairs
+PASS  comando nuevo desconocido
+PASS  embed_titles
+PASS  unified stage cluster
+PASS  unified sin stage
+PASS  unified loader
+PASS  unified vectorizer
+PASS  unified --stage=vectorizer
+PASS  runserver
+PASS  manage.py entre comillas
+PASS  explorer_report.py
+PASS  script con barra /
+PASS  sonda del vectorizador
+PASS  otra cosa (pytest)
+PASS  linea vacia
+PASS  cuenta pesados
+PASS  se excluye a si mismo (SelfPid)
+PASS  sin procesos
+PASS  corre + pesado + memoria bien -> para
+PASS  corre + memoria alta -> para
+PASS  corre + todo bien -> nada
+PASS  parado + pesado + memoria baja -> espera
+PASS  parado + memoria >= arranque -> espera
+PASS  parado + libre + memoria baja -> arranca
+humo: pesados falsos vistos = 20084:manage.py score_winners_v2, 33084:manage.py score_winners_v2
+PASS  humo: el falso se detecta como pesado
+PASS  humo: motivo
+PASS  humo: con el falso vivo y vectorizador corriendo -> para
+PASS  humo: con el falso vivo y parado -> no arranca
+PASS  humo: el falso muerto ya no se ve
+TODO PASS

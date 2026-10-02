@@ -16,7 +16,7 @@ y ya no se lanza una cuarta (memoria `feedback-scraping-cadence`).
 |---|---|---|
 | Scraper deep | pasada 3 `completo` (`state.json` start 282,180; 550 páginas, 27,054 nuevos, 0×429) | no relanzar: solo el censo por proveedor y el incremental nocturno, cuando el dueño confirme |
 | Loader | detenido; `raw_data/*.jsonl` vacío (lo último se archivó a las 15:24) | `scripts/ops/flujo/iniciar.ps1 -Solo loader` |
-| Vectorizador y su vigilante `vectorizer_watch.ps1` | detenidos | **no** relanzar el vigilante mientras corra un paso pesado (§5, incidente) |
+| Vectorizador y su vigilante `vectorizer_watch.ps1` | detenidos | relanzar solo tras fusionar `fix/vigilante-2` (ahora para ante cualquier paso pesado; H-650, D-630) |
 | `score_winners_v2 --build cv2.9` | detenido a las ≈ 18:03, 0 filas | §4 |
 | API y vite (`:8013`/`:5187` de MSE, `:8024`/`:5194` de tendencias) | detenidos | `iniciar.ps1 -Solo api,web` |
 | Navegador del MCP (sesión de Dropi) | cerrado | el dueño vuelve a iniciar sesión (captura como prueba) |
