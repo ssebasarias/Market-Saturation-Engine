@@ -599,3 +599,4 @@
 | 2026-10-02 14:06 | agente-tendencias-2 | Segunda corrida (13:46) cortada por 429 seguidos en el candidato 40/60; espera de 30 min (H-641) | [evidencia](../evidencia/tendencias/comparacion.md) |
 | 2026-10-02 14:56 | agente-tendencias-2 | Tercera corrida (14:37) completa: 60/60, 0 fallidos (los 2 por 429 y «cuña aire» ahora `sin_datos`). Lista manual lanzada (PID 26440) | [evidencia](../evidencia/tendencias/informe-60.md) |
 | 2026-10-02 15:41 | agente-tendencias-2 | Lista manual completa: 60/60, 197 peticiones en 45 min. Informes y comparación generados; H-640…H-644 y D-620…D-622 escritos. Sin push ni fusión | [comparación](../evidencia/tendencias/comparacion.md) |
+| 2026-10-02 15:50 | orquestador-02oct | Fusión `feat/tendencias-2`: Trends medido en 60 candidatos y lista manual; serie útil en el 10–15 %; Trends queda como dato informativo (H-640…H-644, D-620…D-622 propuestas). `test_trends` + `test_api_v2`: 117 passed. HANDOFF intermedio. |
