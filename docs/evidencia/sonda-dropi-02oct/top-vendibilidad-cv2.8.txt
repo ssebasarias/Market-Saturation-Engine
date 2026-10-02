@@ -1,0 +1,32 @@
+cluster_id | pid | prov | type_kind | vend | stock | priv | cat | costo | rank_v2 | titulo
+710973 | 2061076 | 1 | hero | 100.0 | 1.00 | 0.00 | Herramientas | 17850.00 | 34375 | kit reparador de bisagras pro x 8 und
+738309 | 2213871 | 1 | hero | 100.0 | 1.00 | 0.00 | Bienestar | 19000.00 | 6008 | yacón 500ml
+721990 | 2131469 | 1 | hero | 100.0 | 1.00 | 0.73 | Bienestar | 32900.00 | 29373 | kit regeneración capilar-microinfusión
+749468 | 2265079 | 1 | hero | 100.0 | 1.00 | 0.75 | Bienestar | 23000.00 | 6438 | cayenne pepper
+696024 | 1951497 | 1 | hero | 100.0 | 1.00 | 0.00 | Herramientas | 43900.00 | 35006 | combo raches de 46 y cargador de bateria
+750426 | 2269433 | 1 | hero | 100.0 | 1.00 | 0.00 | Bienestar | 17500.00 | 509 | clean nutra thyroid support tiroide
+750443 | 2269508 | 1 | hero | 100.0 | 1.00 | 0.00 | Bienestar | 25000.00 | 4190 | micro ingredients testosterone + 15 en 1
+726150 | 2151741 | 1 | hero | 100.0 | 0.00 | 1.00 | Bienestar | 16000.00 | 54 | mascarilla labial glizen x 1
+725068 | 2146601 | 1 | hero | 99.8 | 0.59 | 1.00 | Salud | 23500.00 | 1683 | suplemento rainbow light 90caps
+749784 | 2266875 | 1 | hero | 99.8 | 1.00 | 0.00 | Salud | 16000.00 | 3751 | berberina gotas
+745395 | 2246213 | 1 | hero | 99.4 | 0.99 | 0.00 | Herramientas | 20900.00 | 30193 | adhesivos para uñas de pies y manos mmm
+741407 | 2228224 | 1 | hero | 99.3 | 0.98 | 0.44 | Salud | 15800.00 | 10130 | balsamo barubt pdrn pink
+752138 | 2280062 | 1 | hero | 99.0 | 0.94 | 0.63 | Bienestar | 28000.00 | 7058 | magicrelax yesnap x 30 sachets
+720793 | 2125791 | 1 | hero | 99.0 | 0.77 | 0.90 | Herramientas | 35000.00 | 36820 | multimetro digital con medidor de contin
+731722 | 2181660 | 1 | hero | 98.9 | 0.72 | 0.91 | Bienestar | 18000.00 | 2146 | colla smile collagen powder 60ml
+651809 | 1190988 | 1 | hero | 98.7 | 0.90 | 0.72 | Herramientas | 28000.00 | 6560 | afilador d cadena para motosierra
+708959 | 2039946 | 1 | hero | 97.9 | 0.60 | 0.89 | Salud | 15000.00 | 6869 | spray de algas
+680168 | 1847189 | 1 | hero | 97.8 | 0.70 | 0.84 | Bienestar | 23000.00 | 33421 | gomas de fenogreco
+723295 | 2137858 | 1 | hero | 97.4 |  | 0.94 | Bienestar | 21000.00 | 7160 | umex bálsamo reparador
+728509 | 2163428 | 1 | hero | 97.1 | 0.85 | 0.58 | Bienestar | 16000.00 | 2701 | lingo leap dropi cup
+728288 | 2162297 | 1 | hero | 96.3 | 0.92 | 0.00 | Salud | 32000.00 | 12897 | saw palmeto
+751364 | 2273152 | 1 | hero | 96.2 | 0.92 | 0.00 | Salud | 18700.00 | 8241 | yeast infection carmelie
+665884 | 1656357 | 1 | hero | 95.5 | 0.00 | 0.90 | Bienestar | 30000.00 | 29902 | magnesio l-threonato satoomi
+747602 | 2257581 | 1 | hero | 95.2 | 1.00 | 0.00 | Navidad | 50000.00 | 32391 | luz de hada navideña 20m 600 luces
+751025 | 2271955 | 1 | hero | 95.2 | 1.00 | 0.00 | Navidad | 37000.00 | 8783 | luz estrella cascada y 2 platos navidad
+730484 | 2174929 | 1 | hero | 95.0 | 0.89 | 0.00 | Salud | 15200.00 | 32748 | detox digestivo estreñimiento
+735287 | 2201196 | 2 | hero | 94.9 |  | 0.89 | Bienestar | 24500.00 | 34550 | omega kids dha
+660739 | 1565338 | 1 | hero | 94.9 |  | 0.89 | Bienestar | 23900.00 | 6337 | instant virgin
+680254 | 1847935 | 1 | hero | 94.8 |  | 0.89 | Bienestar | 28000.00 | 34327 | hair + bigvital
+746978 | 2253773 | 1 | hero | 94.6 | 0.72 | 0.58 | Bienestar | 15000.00 | 1657 | guantes para artritis piel
+-- 30 filas

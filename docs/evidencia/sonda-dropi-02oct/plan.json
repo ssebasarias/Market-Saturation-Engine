@@ -1,0 +1,302 @@
+[
+ {
+  "cluster": 710973,
+  "pid": 2061076,
+  "cat": "Herramientas",
+  "vend": "100.0",
+  "rank_v2": 34375,
+  "titulo": "kit reparador de bisagras pro x 8 und",
+  "cls": "reparador bisagras pro",
+  "sem": "kit reparador de bisagras de puerta"
+ },
+ {
+  "cluster": 738309,
+  "pid": 2213871,
+  "cat": "Bienestar",
+  "vend": "100.0",
+  "rank_v2": 6008,
+  "titulo": "yacón 500ml",
+  "cls": "yacon",
+  "sem": "jarabe de yacon"
+ },
+ {
+  "cluster": 721990,
+  "pid": 2131469,
+  "cat": "Bienestar",
+  "vend": "100.0",
+  "rank_v2": 29373,
+  "titulo": "kit regeneración capilar-microinfusión",
+  "cls": "regeneracion capilar-microinfusion",
+  "sem": "kit microinfusion capilar"
+ },
+ {
+  "cluster": 749468,
+  "pid": 2265079,
+  "cat": "Bienestar",
+  "vend": "100.0",
+  "rank_v2": 6438,
+  "titulo": "cayenne pepper",
+  "cls": "cayenne pepper",
+  "sem": "capsulas de pimienta cayena"
+ },
+ {
+  "cluster": 696024,
+  "pid": 1951497,
+  "cat": "Herramientas",
+  "vend": "100.0",
+  "rank_v2": 35006,
+  "titulo": "combo raches de 46 y cargador de bateria",
+  "cls": "raches cargador bateria",
+  "sem": "rachet inalambrico con bateria"
+ },
+ {
+  "cluster": 750426,
+  "pid": 2269433,
+  "cat": "Bienestar",
+  "vend": "100.0",
+  "rank_v2": 509,
+  "titulo": "clean nutra thyroid support tiroide",
+  "cls": "clean nutra thyroid",
+  "sem": "suplemento para la tiroides"
+ },
+ {
+  "cluster": 750443,
+  "pid": 2269508,
+  "cat": "Bienestar",
+  "vend": "100.0",
+  "rank_v2": 4190,
+  "titulo": "micro ingredients testosterone + 15 en 1",
+  "cls": "micro ingredients testosterone",
+  "sem": "suplemento de testosterona"
+ },
+ {
+  "cluster": 726150,
+  "pid": 2151741,
+  "cat": "Bienestar",
+  "vend": "100.0",
+  "rank_v2": 54,
+  "titulo": "mascarilla labial glizen x 1",
+  "cls": "mascarilla labial glizen",
+  "sem": "mascarilla labial"
+ },
+ {
+  "cluster": 725068,
+  "pid": 2146601,
+  "cat": "Salud",
+  "vend": "99.8",
+  "rank_v2": 1683,
+  "titulo": "suplemento rainbow light 90caps",
+  "cls": "suplemento rainbow light",
+  "sem": "multivitaminico en capsulas"
+ },
+ {
+  "cluster": 749784,
+  "pid": 2266875,
+  "cat": "Salud",
+  "vend": "99.8",
+  "rank_v2": 3751,
+  "titulo": "berberina gotas",
+  "cls": "berberina gotas",
+  "sem": "berberina en gotas"
+ },
+ {
+  "cluster": 745395,
+  "pid": 2246213,
+  "cat": "Herramientas",
+  "vend": "99.4",
+  "rank_v2": 30193,
+  "titulo": "adhesivos para uñas de pies y manos mmm",
+  "cls": "adhesivos unas pies",
+  "sem": "parches para hongos de unas"
+ },
+ {
+  "cluster": 741407,
+  "pid": 2228224,
+  "cat": "Salud",
+  "vend": "99.3",
+  "rank_v2": 10130,
+  "titulo": "balsamo barubt pdrn pink",
+  "cls": "balsamo barubt pdrn",
+  "sem": "balsamo pdrn"
+ },
+ {
+  "cluster": 752138,
+  "pid": 2280062,
+  "cat": "Bienestar",
+  "vend": "99.0",
+  "rank_v2": 7058,
+  "titulo": "magicrelax yesnap x 30 sachets",
+  "cls": "magicrelax yesnap sachets",
+  "sem": "sobres relajantes para dormir"
+ },
+ {
+  "cluster": 720793,
+  "pid": 2125791,
+  "cat": "Herramientas",
+  "vend": "99.0",
+  "rank_v2": 36820,
+  "titulo": "multimetro digital con medidor de contin",
+  "cls": "multimetro digital medidor",
+  "sem": "multimetro digital"
+ },
+ {
+  "cluster": 731722,
+  "pid": 2181660,
+  "cat": "Bienestar",
+  "vend": "98.9",
+  "rank_v2": 2146,
+  "titulo": "colla smile collagen powder 60ml",
+  "cls": "colla smile collagen",
+  "sem": "colageno en polvo"
+ },
+ {
+  "cluster": 651809,
+  "pid": 1190988,
+  "cat": "Herramientas",
+  "vend": "98.7",
+  "rank_v2": 6560,
+  "titulo": "afilador d cadena para motosierra",
+  "cls": "afilador cadena motosierra",
+  "sem": "afilador de cadena de motosierra"
+ },
+ {
+  "cluster": 708959,
+  "pid": 2039946,
+  "cat": "Salud",
+  "vend": "97.9",
+  "rank_v2": 6869,
+  "titulo": "spray de algas",
+  "cls": "spray algas",
+  "sem": "spray de algas marinas"
+ },
+ {
+  "cluster": 680168,
+  "pid": 1847189,
+  "cat": "Bienestar",
+  "vend": "97.8",
+  "rank_v2": 33421,
+  "titulo": "gomas de fenogreco",
+  "cls": "gomas fenogreco",
+  "sem": "gomitas de fenogreco"
+ },
+ {
+  "cluster": 723295,
+  "pid": 2137858,
+  "cat": "Bienestar",
+  "vend": "97.4",
+  "rank_v2": 7160,
+  "titulo": "umex bálsamo reparador",
+  "cls": "umex balsamo reparador",
+  "sem": "balsamo reparador"
+ },
+ {
+  "cluster": 728509,
+  "pid": 2163428,
+  "cat": "Bienestar",
+  "vend": "97.1",
+  "rank_v2": 2701,
+  "titulo": "lingo leap",
+  "cls": "lingo leap",
+  "sem": "lingo leap"
+ },
+ {
+  "cluster": 728288,
+  "pid": 2162297,
+  "cat": "Salud",
+  "vend": "96.3",
+  "rank_v2": 12897,
+  "titulo": "saw palmeto",
+  "cls": "saw palmeto",
+  "sem": "saw palmetto capsulas"
+ },
+ {
+  "cluster": 751364,
+  "pid": 2273152,
+  "cat": "Salud",
+  "vend": "96.2",
+  "rank_v2": 8241,
+  "titulo": "yeast infection carmelie",
+  "cls": "yeast infection carmelie",
+  "sem": "suplemento para infeccion vaginal"
+ },
+ {
+  "cluster": 665884,
+  "pid": 1656357,
+  "cat": "Bienestar",
+  "vend": "95.5",
+  "rank_v2": 29902,
+  "titulo": "magnesio l-threonato satoomi",
+  "cls": "magnesio l-threonato satoomi",
+  "sem": "magnesio l treonato"
+ },
+ {
+  "cluster": 747602,
+  "pid": 2257581,
+  "cat": "Navidad",
+  "vend": "95.2",
+  "rank_v2": 32391,
+  "titulo": "luz de hada navideña 20m 600 luces",
+  "cls": "luz hada navidena",
+  "sem": "luces de hada navidenas"
+ },
+ {
+  "cluster": 751025,
+  "pid": 2271955,
+  "cat": "Navidad",
+  "vend": "95.2",
+  "rank_v2": 8783,
+  "titulo": "luz estrella cascada y 2 platos navidad",
+  "cls": "luz estrella cascada",
+  "sem": "luces cascada estrella navidad"
+ },
+ {
+  "cluster": 730484,
+  "pid": 2174929,
+  "cat": "Salud",
+  "vend": "95.0",
+  "rank_v2": 32748,
+  "titulo": "detox digestivo estreñimiento",
+  "cls": "detox digestivo estrenimiento",
+  "sem": "detox para el estrenimiento"
+ },
+ {
+  "cluster": 735287,
+  "pid": 2201196,
+  "cat": "Bienestar",
+  "vend": "94.9",
+  "rank_v2": 34550,
+  "titulo": "omega kids dha",
+  "cls": "omega kids dha",
+  "sem": "omega 3 para ninos"
+ },
+ {
+  "cluster": 660739,
+  "pid": 1565338,
+  "cat": "Bienestar",
+  "vend": "94.9",
+  "rank_v2": 6337,
+  "titulo": "instant virgin",
+  "cls": "instant virgin",
+  "sem": "gel tensor vaginal"
+ },
+ {
+  "cluster": 680254,
+  "pid": 1847935,
+  "cat": "Bienestar",
+  "vend": "94.8",
+  "rank_v2": 34327,
+  "titulo": "hair + bigvital",
+  "cls": "hair bigvital",
+  "sem": "vitaminas para el cabello"
+ },
+ {
+  "cluster": 746978,
+  "pid": 2253773,
+  "cat": "Bienestar",
+  "vend": "94.6",
+  "rank_v2": 1657,
+  "titulo": "guantes para artritis piel",
+  "cls": "guantes artritis piel",
+  "sem": "guantes de compresion para artritis"
+ }
+]

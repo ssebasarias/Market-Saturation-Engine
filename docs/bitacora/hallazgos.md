@@ -3336,3 +3336,18 @@ Tamaño máximo de clúster según el método (T12):
   alias de PowerShell: una función con ese nombre no se ejecuta (costó dos fallos de la primera corrida de pruebas).
 - Evidencia: [§3](../evidencia/2026-10-02-vigilante.md).
 
+
+## H-653 — La cabeza de `cv2.8` por vendibilidad `vend-v1` es de consumo personal, pero solo el 30 % sale único en Dropi (2026-10-02, orquestador-02oct)
+
+Evidencia: [`2026-10-02-sonda-vendibilidad.md`](../evidencia/2026-10-02-sonda-vendibilidad.md); datos crudos y SQL en `docs/evidencia/sonda-dropi-02oct/`.
+
+- **Muestra:** los 30 primeros por `sellability_score` dentro de la vista por defecto, con 1–4 proveedores y evidencia de demanda.
+- **Composición:** 30 de 30 son de consumo con un uso claro: 24 de Bienestar o Salud, 4 de Herramientas y 2 de Navidad. Ninguno es de tienda de variedades.
+- **Orden actual:** su `rank_v2` tiene mediana ≈ 7,100; casi todos quedan fuera de la cabeza.
+- **Unicidad en Dropi:** 60 sondas, sin ningún 429. Clasificación a mano:
+  - 9 únicos confirmados;
+  - 11 con la marca única pero el concepto lleno;
+  - 7 falsos únicos: el mismo artículo en otras identidades, p. ej. Lingo Leap en 5 identidades y los guantes para artritis en ≥ 6;
+  - 1 de mercancía común;
+  - 2 con dos identidades.
+- **Señal de demanda:** el producto con baja de stock 0.98 (bálsamo PDRN) aparece agotado en Dropi.
