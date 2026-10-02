@@ -19,7 +19,7 @@ from __future__ import annotations
 
 import time
 
-from django.core.management.base import BaseCommand
+from django.core.management.base import BaseCommand, CommandError
 from django.db import connection
 
 from saturation_engine.services import title_embeddings as te
@@ -146,5 +146,15 @@ class Command(BaseCommand):
                 bge_texts_per_s=round(done / max(time.perf_counter() - t, 1e-9), 1),
             )
             self.log(f"bge: { {k: v for k, v in stats.items() if k.startswith('bge')} }")
+            # A silent rc 0 hid a down Ollama after the PC restart (2026-10-02): fail loudly.
+            if failed:
+                raise CommandError(
+                    f"bge-m3: Ollama no responde; se escribieron {written} de {len(todo)} embeddings pendientes. "
+                    "Arranca Ollama (ollama serve) y repite con --only-missing."
+                )
+            if todo and written == 0:
+                raise CommandError(
+                    f"bge-m3: habia {len(todo)} embeddings pendientes y no se escribio ninguno."
+                )
         stats["total_seconds"] = round(time.perf_counter() - t0, 1)
         self.log(f"done: {stats}")

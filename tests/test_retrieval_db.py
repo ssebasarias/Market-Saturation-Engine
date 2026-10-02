@@ -157,8 +157,8 @@ def test_embed_titles_minilm_and_bge(catalog, monkeypatch):
 def test_embed_titles_only_missing_skips_done_rows_and_bge_failure_is_tolerated(catalog, monkeypatch):
     from saturation_engine.models import Product, ProductTitleEmbedding
 
-    out = _embed(monkeypatch, True)  # bge down
-    assert "'bge_failed': True" in out
+    with pytest.raises(CommandError, match="Ollama no responde"):
+        _embed(monkeypatch, True)  # bge down: MiniLM stays stored, the command fails (rc != 0)
     assert ProductTitleEmbedding.objects.count() == 6
     assert ProductTitleEmbedding.objects.filter(emb_bge__isnull=True).count() == 6
 
@@ -172,6 +172,35 @@ def test_embed_titles_only_missing_skips_done_rows_and_bge_failure_is_tolerated(
     assert ProductTitleEmbedding.objects.get(product_id=104).text_used_bge == "lampara lunar"
     # model_versions keeps both keys after partial updates
     assert set(ProductTitleEmbedding.objects.get(product_id=101).model_versions) == {"minilm", "bge"}
+
+
+@pytest.mark.django_db
+def test_embed_titles_fails_when_ollama_unreachable_without_network(catalog, monkeypatch):
+    """Real OllamaEmbedder with a faked transport: connection refused -> CommandError, nothing written for bge."""
+    from saturation_engine.management.commands import embed_titles as cmd
+    from saturation_engine.models import ProductTitleEmbedding
+
+    def refuse(self, path, payload):
+        raise urllib.error.URLError("[WinError 10061] connection refused")
+
+    monkeypatch.setattr(te.OllamaEmbedder, "_post", refuse)
+    monkeypatch.setattr(cmd, "get_minilm_encoder", lambda: FakeMiniLM())
+    monkeypatch.setattr(cmd, "get_bge_embedder",
+                        lambda keep_alive, timeout=1.0, retries=2: te.OllamaEmbedder(
+                            keep_alive=keep_alive, max_retries=1, sleep=lambda s: None))
+    monkeypatch.setattr(te.OllamaEmbedder, "info", lambda self: {"model": "bge-m3"})
+    with pytest.raises(CommandError, match="Ollama no responde"):
+        call_command("embed_titles", stdout=StringIO(), stderr=StringIO())
+    assert ProductTitleEmbedding.objects.filter(emb_bge__isnull=False).count() == 0
+
+
+@pytest.mark.django_db
+def test_embed_titles_fails_when_nothing_written_with_pending(catalog, monkeypatch):
+    from saturation_engine.management.commands import embed_titles as cmd
+
+    monkeypatch.setattr(cmd.te, "update_bge", lambda *a, **k: 0)
+    with pytest.raises(CommandError, match="ninguno"):
+        _embed(monkeypatch)
 
 
 def test_ollama_embedder_retries_with_backoff_then_succeeds():
