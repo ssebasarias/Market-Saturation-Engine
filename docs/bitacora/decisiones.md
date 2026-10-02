@@ -3057,3 +3057,31 @@ Formato: **ID · Fecha · Título** → Contexto / Opciones / Decisión / Eviden
     de contacto (`REVISION_VISUAL`).
   - Lo que se pierde es que el modelo no aprende nada de las categorías adultas.
 - Evidencia: [§2](../evidencia/2026-09-30-muestra-votos.md).
+
+<!-- agente-tendencias-2: D-620 … D-622 (propuestas de la medición de Trends del 2 oct; las adopta o no el orquestador). Evidencia: docs/evidencia/tendencias/comparacion.md -->
+
+## D-620 · 2026-10-02 · (propuesta) Trends es dato informativo en la tarjeta, no señal del orden ni filtro de la lista
+- **Contexto:** H-640 (6 de 60 con serie útil, 10 %), H-642, H-643 (26 de las 32 series con datos son escasas).
+- **Decisión propuesta:**
+  - Mantener el bloque `trends` y la línea de la tarjeta como están (no cambia el orden; ya probado).
+  - **No** usar Trends para subir ni bajar candidatos: para el 90 % no hay serie útil, y la ausencia no significa
+    «nadie lo busca», significa «marca blanca sin nombre propio».
+  - Cuando haya serie útil, mostrarla: es información para el dueño al decidir.
+- **Costo:** 0. **Estado:** propuesta. Actor: agente-tendencias-2.
+
+## D-621 · 2026-10-02 · (propuesta) Segunda consulta natural por candidato: el nombre genérico que la gente escribiría
+- **Contexto:** H-642 (solo 3 útiles en ambas; unión con volumen 47 de 60 frente a 32).
+- **Decisión propuesta:** la segunda consulta no es el sustantivo suelto (H-642 del 30 sep) sino una frase natural
+  corta con el nombre del ingrediente o del producto genérico («glicinato de magnesio», «crocs»). Escribirla a mano
+  para los ≈ 40 héroes; no con un LLM sin revisar.
+- **Experimento:** repetir con los héroes de `cv2.9`; éxito: ≥ 40 % con serie útil y ≥ 80 % de las consultas revisadas
+  como «el producto, no otra cosa».
+- **Costo:** ≈ 5 peticiones por héroe, ≈ 1 h con pausa de 10–16 s. **Estado:** propuesta.
+
+## D-622 · 2026-10-02 · (propuesta) Ritmo de Trends: tandas de ≤ 60 conceptos, pausa de 10–16 s y parada tras dos 429 seguidos
+- **Contexto:** H-641.
+- **Decisión propuesta:** una tanda de ≤ 60 conceptos cada 7 días (la caché lo permite), sin acelerar la pausa, y que
+  `fetch_trends` pare solo tras dos 429 seguidos con espera 2/3 en vez de seguir con el candidato siguiente (cambio de
+  código pequeño pendiente). La API oficial de Trends (alfa, solicitud del dueño) o SerpApi quedan como alternativa
+  si se quiere volumen.
+- **Costo:** 0. **Estado:** propuesta.

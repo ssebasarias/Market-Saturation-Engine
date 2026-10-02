@@ -3316,3 +3316,52 @@ Tamaño máximo de clúster según el método (T12):
 - La AUC de una sola partición varía 0.05–0.10 entre pliegues: con 200 productos hay que repetir la validación.
 - La página no exporta la hora de cada voto, solo `actualizado` por votante. El ritmo de voto no se puede medir.
 - Evidencia: [§6](../evidencia/2026-09-30-muestra-votos.md), `muestra-votos/prueba-simulada/{senal,nula}/`.
+
+<!-- agente-tendencias-2: H-640 … H-644 (Google Trends tr-v1, medición completa del 2 oct). Evidencia: docs/evidencia/tendencias/comparacion.md -->
+
+## H-640 · 2026-10-02 · [Trends] Con el concepto de Dropi, 32 de 60 candidatos tienen alguna búsqueda en Google Colombia, pero solo 6 (10 %) dan una serie útil
+- **Medido** (60 candidatos, 17 categorías, 12 meses, ancla «humidificador»): 32 con volumen (53 %), 28 sin datos (47 %),
+  0 fallidos. De los 32, **26 son series escasas** (< 50 % de semanas con dato) y 6 son útiles (interés ≥ 1 frente al
+  ancla): «lluvia oro» 12, «titan attack» 167, «refrigerante radiador» 13, «shampoo sal» 112, «baño seco» 11 y «aire
+  comprimido» 41.
+- Por categoría (concepto): Bienestar 0/4 y Bebé 0/3 con volumen; Ropa Deportiva y Deportes 3/3 pero todas escasas;
+  Navidad 2/3 y Halloween 1/3, todas escasas.
+- Los productos con serie útil son los de **nombre genérico o de marca conocida**; los de marca blanca de Dropi
+  («king wax», «alpha gomas», «cabezote carga») casi nunca la tienen.
+- Evidencia: [comparación](../evidencia/tendencias/comparacion.md), [informe-60](../evidencia/tendencias/informe-60.md).
+
+## H-641 · 2026-10-02 · [Trends] Ritmo: con pausa de 10–16 s Google devuelve un 429 cada ≈ 20–25 peticiones; dos corridas se detuvieron por 429 seguido
+- Corridas del 2 oct: 13:03 (cortada por mí a las 13:13: 429 con espera de 67 s y de 212 s seguidos), 13:46 (cortada a
+  las 14:06 por lo mismo) y 14:37 (completa, 79 peticiones, 4 × 429 recuperados con 1 reintento, 19 min); manual 14:56
+  (197 peticiones, 4 × 429, 45 min). Tras cada corte se esperó ≥ 30 min.
+- Ningún bloqueo largo como el del 30 sep (47 min): la IP descansada 2 días aguantó ≈ 280 peticiones en 3 h. Costo: 0.
+  Medir 60 candidatos pide ≈ 80–200 peticiones; las dos listas salieron en ≈ 65 min de corrida efectiva, más 2 h de
+  esperas por los cortes.
+
+## H-642 · 2026-10-02 · [Trends] La consulta natural escrita a mano ayuda, pero poco; las dos consultas se complementan
+- Manual: 33 de 60 con volumen (55 %) y 9 útiles (15 %), frente a 32 y 6 del concepto.
+- Pares: **solo 3 son útiles en ambas**; 3 solo con el concepto y 3 solo con la manual. Con volumen en alguna de las
+  dos: 47 de 60 (78 %); en ninguna: 13.
+- La manual gana cuando el producto tiene un nombre que la gente escribe («glicinato de magnesio» 188, «crocs» 277,
+  «melena de leon» 109, «medalla san benito» 58, «calostro bovino» 37, «vitaminas para niños» 22) y pierde cuando el
+  concepto era más específico («lluvia oro», «titan attack», «baño seco»).
+- El sustantivo suelto como segundo intento sigue descartado (ya medido el 30 sep). La manual no escala (una persona
+  por candidato).
+- Evidencia: [comparación](../evidencia/tendencias/comparacion.md).
+
+## H-643 · 2026-10-02 · [Trends] El dato de las series escasas se concentra en las últimas 4 semanas: probable artefacto de la ventana reciente, no verificado
+- 33 de las 50 series escasas (concepto + manual) tienen la mitad o más de sus semanas con dato en las últimas 4 de la
+  ventana de 12 meses; con datos repartidos al azar serían ≈ 8 % (4 de 52). El «pico» de 12 meses cae en septiembre u
+  octubre en la mayoría.
+- Una serie escasa no dice si el interés sube o es ruido; por eso la tarjeta muestra «búsquedas escasas» y no la
+  pendiente. No se verificó la causa (¿Google oculta por privacidad el volumen bajo de los meses viejos?).
+- Pendiente: pedir la misma consulta a 90 días y a 12 meses y comparar.
+
+## H-644 · 2026-10-02 · [Trends] La temporada no se puede validar con los conceptos de Navidad y Halloween: todas las series son escasas
+- Navidad: «pie arbol» (interés 13, pico en noviembre, −94 % en 3 meses) y «pie de arbol navidad» (1) son las únicas
+  con forma estacional; «angel gloria» y «maquina de burbujas» son escasas con pico en septiembre (artefacto de H-643).
+  Halloween: «disfraz guerreras kpop» (interés 15) y «disfraz mujer araña» (1) con pico en octubre.
+- Con series escasas no se calcula la temporada de 5 años (ahorro de peticiones): solo 3 de 60 candidatos tienen perfil
+  de temporada, y dos de ellos («cabezote carga», «buso licra») son un único mes de datos (fuerza 12.00), no
+  estacionalidad real. «Día de la Madre» no tiene categoría en la lista: sin datos.
+- Para validar la temporada hace falta pedir 5 años de 6–10 conceptos de temporada conocida (≈ 3 peticiones cada uno).
