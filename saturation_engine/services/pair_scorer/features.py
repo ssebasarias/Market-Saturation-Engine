@@ -363,16 +363,24 @@ ORDER BY pid_a, pid_b
 
 
 def load_pair_frame(build_version: str | None = None, chunk: int = 100_000) -> pd.DataFrame:
-    """All ``candidate_pairs`` rows (optionally of one build) as a pair frame (``PAIR_COLUMNS``)."""
+    """All ``candidate_pairs`` rows (optionally of one build) as a pair frame (``PAIR_COLUMNS``).
+
+    Read through a server-side cursor, as ``retrieval.fetch_vectors``: with a client cursor libpq
+    buffered the whole result on top of the numpy copies, and ``score_candidate_pairs`` ran out of
+    commit memory on ``rv2.4`` (16.4 M pairs, 16.5 GB private; H-621). Each column is concatenated
+    and its parts freed one at a time, and the frame is built without pandas' block consolidation
+    (one more full copy). Same values, dtypes and row order as before.
+    """
     import psycopg
-    from django.db import connection
+    from django.db import connection, transaction
 
     where, params = "", None
     if build_version:
         where, params = "WHERE build_version = %s", [build_version]
     connection.ensure_connection()
     cols: dict[str, list] = {c: [] for c in PAIR_COLUMNS}
-    with psycopg.Cursor(connection.connection) as cur:
+    # a named (server-side) cursor needs a transaction block
+    with transaction.atomic(), psycopg.ServerCursor(connection.connection, "mse_pair_frame") as cur:
         cur.execute(_PAIR_SQL.format(where=where), params)
         while True:
             rows = cur.fetchmany(chunk)
@@ -392,13 +400,15 @@ def load_pair_frame(build_version: str | None = None, chunk: int = 100_000) -> p
             del arr, rows
     empty = {"pid_a": np.int64, "pid_b": np.int64, "supplier_a": np.int64, "supplier_b": np.int64}
     data = {}
-    for col, parts in cols.items():
+    for col in PAIR_COLUMNS:
+        parts = cols.pop(col)
         if parts:
             data[col] = np.concatenate(parts)
         else:
             dt = empty.get(col, bool if col in _FLAG_COLUMNS else (np.int32 if col in _INT_COLUMNS else np.float32))
             data[col] = np.zeros(0, dtype=dt)
-    return pd.DataFrame(data)
+        del parts
+    return pd.DataFrame(data, copy=False)
 
 
 def normalise_category(name) -> str:

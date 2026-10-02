@@ -24,6 +24,25 @@ from saturation_engine.services.pair_scorer import predict as P
 from saturation_engine.services.pair_scorer import train as T
 
 
+def score_in_chunks(pairs, products, scorer, chunk: int, say=lambda msg: None):
+    """``P.score_pairs`` over the cross-supplier pairs, ``chunk`` rows at a time, same order and values.
+
+    ``build_features`` of a frame with only cross-supplier pairs is per row (the pseudo-ranks only
+    rewrite same-supplier rows) and ``Scorer.p_same`` is per row, so the chunks give the scores of a
+    single call with a fraction of its peak memory (features, float32 copy and hashes of every pair).
+    """
+    import pandas as pd
+
+    cross = np.flatnonzero(~pairs["same_supplier"].to_numpy(dtype=bool))
+    if not chunk or chunk <= 0 or len(cross) <= chunk:
+        return P.score_pairs(pairs, products, scorer)
+    parts = []
+    for start in range(0, len(cross), chunk):
+        parts.append(P.score_pairs(pairs.iloc[cross[start:start + chunk]], products, scorer))
+        say(f"puntuados {min(start + chunk, len(cross)):,} de {len(cross):,} pares entre proveedores")
+    return pd.concat(parts, ignore_index=True)
+
+
 class Command(BaseCommand):
     help = "Write P(same product) of every cross-supplier candidate pair to pair_scores."
 
@@ -39,6 +58,9 @@ class Command(BaseCommand):
         parser.add_argument("--model-dir", default=None, help="default models/pair_scorer/<version>")
         parser.add_argument("--dry-run", action="store_true", help="score and summarise, write nothing")
         parser.add_argument("--summary-json", default=None, help="write the summary to this path")
+        parser.add_argument("--chunk", type=int, default=1_000_000,
+                            help="cross-supplier pairs scored per chunk (0 = all at once); the features are "
+                                 "per pair, so the scores do not depend on it (H-621)")
 
     def handle(self, *args, **opts):
         logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(name)s: %(message)s")
@@ -57,7 +79,8 @@ class Command(BaseCommand):
                                f"{current_pairs_builds() or 'none'} (pass it with --pairs-build)")
         products = F.load_product_table()
         say(f"{len(pairs):,} pares en {opts['pairs_build']}; puntuando los entre proveedores con {version}")
-        scores = P.score_pairs(pairs, products, scorer)
+        scores = score_in_chunks(pairs, products, scorer, opts["chunk"], say)
+        del pairs
         p = scores["p_same"].to_numpy()
         hv = scores["has_visual"].to_numpy()
         b = scorer.bands

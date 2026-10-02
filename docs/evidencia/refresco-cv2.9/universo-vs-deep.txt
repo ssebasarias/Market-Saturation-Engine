@@ -1,0 +1,7 @@
+### START 2026-09-30 15:26:11 :: py docs/evidencia/refresco-cv2.9/universo_vs_deep.py
+union_deep=232,851 universo_vendible_T=240,317
+('antes_deep', 'no_visto_deep') 7,868
+('antes_deep', 'visto_deep') 18,120
+('desde_deep', 'visto_deep') 214,329
+universo visto por deep=232,449 (0.9673); deep no en universo=402
+### END 2026-09-30 15:26:33 rc=0 dur=22s
