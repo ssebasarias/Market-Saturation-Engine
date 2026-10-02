@@ -1,0 +1,9 @@
+sonda 2026-09-30 16:40 — autocompletar de Trends (temas) para sustantivos
+HTTP 429: espera 70 s (reintento 1/3)
+HTTP 429: espera 200 s (reintento 2/3)
+HTTP 429: espera 378 s (reintento 3/3)
+Traceback (most recent call last):
+  File "<stdin>", line 8, in <module>
+  File "C:\Users\guerr\Documents\mse-wt-tendencias\saturation_engine\services\trends\client.py", line 113, in _request
+    raise RateLimited(f"HTTP {status} tras {attempt} reintentos")
+saturation_engine.services.trends.client.RateLimited: HTTP 429 tras 3 reintentos

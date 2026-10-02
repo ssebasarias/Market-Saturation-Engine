@@ -7,7 +7,7 @@ import {
   marginPct, money, num, pct, plural, priceRange, showStatus,
 } from './shared.jsx'
 import { decisionText, resemblance } from './outsideCandidate.js'
-import { TypeLine } from './SaturationExplorer.jsx'
+import { TrendsLine, TypeLine } from './SaturationExplorer.jsx'
 
 const Stat = ({ k, v, sub }) => (
   <div className="v2-stat"><div className="k">{k}</div><div className="v">{v}</div>{sub && <div className="s">{sub}</div>}</div>
@@ -132,6 +132,12 @@ export default function ClusterDrawer({ clusterId, onClose }) {
                 )}
                 {w.explorer.markup_warning && <span className="chip sx-markup">sugerido &gt; 5 × costo: casi seguro inflado, verifica el precio de mercado</span>}
               </div>
+            )}
+
+            {w?.trends && (
+              <section className="v2-sec" title="Google Trends (tr-v1): interés en Colombia frente a un término ancla, pendiente, temporada y búsquedas en ascenso. Solo informa: no cambia el orden">
+                <TrendsLine t={w.trends} long />
+              </section>
             )}
 
             {w?.type_competition && (

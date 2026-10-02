@@ -82,6 +82,69 @@ export function ConceptLine({ c, long = false }) {
   )
 }
 
+// Google Trends tr-v1 (agente-tendencias, D-620…D-624): «Google Trends (CO, 12 m): interés 42 · ↑ 35 % en 3 meses ·
+// pico en diciembre». Interés = 100 × búsquedas de la consulta / búsquedas del ancla fija en los mismos 12 meses
+// (comparable entre productos). Solo informa: no cambia el orden (D-623).
+export const MONTHS_ES = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre',
+  'octubre', 'noviembre', 'diciembre']
+const NEED_LABEL = { necesidad: 'necesidad', producto_marca: 'producto o marca', precio: 'precio', compra: 'dónde comprar' }
+
+function signedPct(x) {
+  const v = Math.round(x * 100)
+  return `${v > 0 ? '↑' : v < 0 ? '↓' : '='} ${Math.abs(v)} %`
+}
+
+export function TrendsLine({ t, long = false }) {
+  if (!t) return null
+  const q = t.query
+  const general = t.query_role === 'titulo' ? ' (título)' : ''
+  if (t.status !== 'ok') {
+    const why = t.status === 'sin_datos'
+      ? `Google Trends no tiene búsquedas suficientes en Colombia para «${q}»: demasiado nicho para medirlo.`
+      : `La consulta a Google Trends falló (se reintenta en la próxima corrida).`
+    return (
+      <div className="sx-concept sx-trends none" title={why}>
+        <TrendingUp size={13} /><span>Google Trends (CO): <b>{t.status === 'sin_datos' ? 'sin búsquedas' : 'sin dato'}</b>
+          <span className="v2-muted"> · «{q}»{general}</span></span>
+      </div>
+    )
+  }
+  const interest = t.interest == null ? null : t.interest < 1 ? '< 1' : fmtN(Math.round(t.interest))
+  const peaks = (t.seasonal && t.season_peak_months?.length ? t.season_peak_months : t.peak_months_12m) || []
+  const peak = peaks.slice(0, 2).map((m) => MONTHS_ES[m - 1]).join(' y ')
+  const cls = t.slope_3m == null || t.sparse ? '' : t.slope_3m >= 0.15 ? 'up' : t.slope_3m <= -0.15 ? 'down' : ''
+  const rising = (t.rising || []).slice(0, long ? 8 : 3)
+  const needs = rising.filter((r) => r.need === 'necesidad')
+  const tip = [
+    `Google Trends, Colombia, últimos 12 meses, búsqueda «${q}»${general}.`,
+    interest != null ? `Interés ${interest}: búsquedas frente a «${t.anchor}» = 100 en los mismos meses (comparable entre productos).` : null,
+    t.slope_3m != null ? `Últimos 3 meses frente al promedio del año: ${signedPct(t.slope_3m)}.` : null,
+    t.recent_yoy != null ? `Frente a los mismos 3 meses del año pasado: ${signedPct(t.recent_yoy)}.` : null,
+    t.yoy != null ? `Último año frente al anterior: ${signedPct(t.yoy)}.` : null,
+    t.seasonal ? `Estacional (5 años): pico en ${peak}.` : null,
+    t.sparse ? 'Serie con muchas semanas en cero: la pendiente es poco fiable.' : null,
+    rising.length ? `En ascenso: ${rising.map((r) => `«${r.query}» (${NEED_LABEL[r.need] || r.need})`).join(', ')}.` : null,
+  ].filter(Boolean).join(' ')
+  return (
+    <div className={`sx-concept sx-trends ${cls}`} title={tip}>
+      <TrendingUp size={13} />
+      <span>Google Trends (CO, 12 m){general && <span className="v2-muted">{general}</span>}:
+        {interest != null && <> interés <b>{interest}</b></>}
+        {t.sparse
+          ? <span className="v2-muted"> · búsquedas escasas (muchas semanas en cero)</span>
+          : <>
+            {t.slope_3m != null && <> · <b className="sx-trend-slope">{signedPct(t.slope_3m)}</b> en 3 meses</>}
+            {peak && <> · pico en {peak}</>}
+          </>}
+        {needs.length > 0 && <span className="v2-muted"> · buscan «{needs[0].query}»</span>}
+        {long && rising.length > 0 && (
+          <span className="v2-muted"> · en ascenso: {rising.map((r) => `«${r.query}»`).join(', ')}</span>
+        )}
+      </span>
+    </div>
+  )
+}
+
 // D-560…D-564 (agente-marca): «Con el nombre «truly» hay 28 proveedores en el catálogo»: identidades que venden el
 // producto con el mismo nombre propio o de modelo (listados coherentes con este, del mismo tipo y para el mismo uso).
 export function BrandLine({ b }) {
@@ -360,6 +423,7 @@ export function ExplorerCard({ w, m, onOpen, onOpenGroup, nivelBadge }) {
         <CatalogStrip g={w.type_competition?.group} onOpenGroup={onOpenGroup} />
         <BrandLine b={w.brand_competition} />
         <ConceptLine c={w.concept_competition} />
+        <TrendsLine t={w.trends} />
         <TypeLine t={w.type_competition} />
 
         {x.p_le && (

@@ -337,6 +337,11 @@
 .sx-concept.mid b { color: var(--amber); }
 .sx-concept.high b, .sx-concept.saturated b { color: var(--rose); }
 .sx-concept.use b { color: var(--text); }
+/* Google Trends tr-v1 (agente-tendencias): interés en negrita neutra; la pendiente en verde si sube, rosa si baja */
+.sx-trends b { color: var(--text); }
+.sx-trends.up .sx-trend-slope { color: var(--primary); }
+.sx-trends.down .sx-trend-slope { color: var(--rose); }
+.sx-trends.none b { color: var(--text-dim); }
 /* D-560 (agente-marca): competencia por marca o nombre propio */
 .sx-brand { display: flex; align-items: flex-start; gap: 6px; font-size: 12.5px; line-height: 1.35; color: var(--text-dim); }
 .sx-brand svg { flex: none; margin-top: 2px; }

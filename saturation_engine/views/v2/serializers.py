@@ -161,6 +161,39 @@ class BrandCompetitionSerializer(serializers.Serializer):
     examples = BrandExampleSerializer(many=True)
 
 
+class TrendRisingSerializer(serializers.Serializer):
+    query = serializers.CharField()
+    formatted = serializers.CharField(allow_null=True, required=False)  # «+250 %» o «Aumento puntual» (Breakout)
+    need = serializers.CharField(allow_null=True, required=False)  # necesidad / producto_marca / precio / compra
+    need_sub = serializers.CharField(allow_null=True, required=False)  # problema / uso / pregunta
+
+
+class TrendsSerializer(serializers.Serializer):
+    """Google Trends ``tr-v1`` of a winner (agente-tendencias, D-620…D-624): see ``services/trends/service.trend_block``.
+    Informative only: it does not change the order or the level (D-623)."""
+
+    version = serializers.CharField()
+    geo = serializers.CharField()
+    query = serializers.CharField()  # the search sent to Trends
+    query_role = serializers.CharField(allow_null=True)  # concepto (concept search) / titulo (clean title)
+    status = serializers.CharField()  # ok / sin_datos (too niche) / fallido
+    anchor = serializers.CharField(allow_null=True)
+    interest = serializers.FloatField(allow_null=True)  # 100 × Σ query / Σ anchor, 12 months (comparable)
+    interest_resolution = serializers.IntegerField(allow_null=True)  # weekly max of the query next to the anchor
+    level_own = serializers.FloatField(allow_null=True)  # mean on its own 0–100 scale (shape, not volume)
+    slope_3m = serializers.FloatField(allow_null=True)  # last 13 weeks / last 52 − 1
+    yoy = serializers.FloatField(allow_null=True)  # last 52 weeks / previous 52 − 1
+    recent_yoy = serializers.FloatField(allow_null=True)  # last 13 weeks / same weeks a year earlier − 1
+    sparse = serializers.BooleanField(allow_null=True)
+    peak_months_12m = serializers.ListField(child=serializers.IntegerField())
+    season_peak_months = serializers.ListField(child=serializers.IntegerField())
+    seasonal = serializers.BooleanField()
+    season_strength = serializers.FloatField(allow_null=True)
+    rising = TrendRisingSerializer(many=True)
+    needs = serializers.DictField()
+    fetched_at = serializers.DateTimeField(allow_null=True)
+
+
 class WinnerMiniSerializer(serializers.Serializer):
     winner_id = serializers.IntegerField()
     verification_status = serializers.CharField()
@@ -195,6 +228,7 @@ class WinnerDetailSerializer(WinnerMiniSerializer):
     # vendibilidad vend-v1 (agente-senales, propuesta): {version, score, stock, private, price, category, breakdown};
     # None = build no medido (score_sellability). Solo informativa: no cambia el orden ni los filtros.
     sellability = serializers.DictField(allow_null=True, required=False)
+    trends = TrendsSerializer(allow_null=True, required=False)  # Google Trends tr-v1 (D-620…D-624)
 
 
 class ClusterSummarySerializer(serializers.Serializer):
@@ -281,6 +315,8 @@ class WinnerCardSerializer(serializers.Serializer):
     last_seen_max = serializers.DateTimeField(allow_null=True, required=False)
     # vendibilidad vend-v1 (agente-senales, propuesta); None = build no medido. No cambia el orden ni los filtros.
     sellability = serializers.DictField(allow_null=True, required=False)
+    # Google Trends tr-v1 (agente-tendencias, D-620…D-624); None = no query of the winner was measured
+    trends = TrendsSerializer(allow_null=True, required=False)
 
 
 # ── evidence ──────────────────────────────────────────────────────────────────
