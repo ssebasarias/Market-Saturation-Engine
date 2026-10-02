@@ -45,6 +45,7 @@ def main():
     ap.add_argument("--categorias", required=True)
     ap.add_argument("--top", type=int, default=12)
     ap.add_argument("--api", default="http://localhost:8013")
+    ap.add_argument("--build", help="build a pedir a la API (por defecto, el publicado)")
     ap.add_argument("--skip-json", nargs="*", default=[], help="sondas previas: no repetir pids ya sondeados")
     ap.add_argument("--out", required=True)
     a = ap.parse_args()
@@ -57,7 +58,7 @@ def main():
     plan = []
     for cat in a.categorias.split(","):
         qs = urllib.parse.urlencode({"scope": "todos", "page_size": 48, "exclude_catalog": 1, "deliverable": 1,
-                                     "categoria": cat, "vigentes": 1})
+                                     "categoria": cat, "vigentes": 1, **({"build": a.build} if a.build else {})})
         d = json.load(urllib.request.urlopen(f"{a.api}/api/v2/winners/?{qs}", timeout=300))
         rep = representatives([r["cluster_id"] for r in d["results"]])
         n = 0

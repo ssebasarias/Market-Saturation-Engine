@@ -1,0 +1,26 @@
+{
+  "build": "cv2.9",
+  "cutoff": "2026-09-25T00:00:00-05:00",
+  "version": "vig-v1",
+  "clusters_total": 144843,
+  "written": 144843,
+  "total": {
+    "vista": 140361,
+    "sin_ver_censo": 4482,
+    "none": 0,
+    "total": 144843
+  },
+  "entregables": {
+    "vista": 39209,
+    "sin_ver_censo": 1232,
+    "none": 0,
+    "total": 40441
+  },
+  "top_1000": {
+    "vista": 973,
+    "sin_ver_censo": 27,
+    "none": 0,
+    "total": 1000
+  },
+  "timing_s": 46.2
+}

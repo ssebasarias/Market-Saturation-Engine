@@ -1,0 +1,42 @@
+{
+  "build": "cv2.9",
+  "version": "vend-v1",
+  "mode": "write",
+  "stock": {
+    "history_dir": "C:\\Users\\guerr\\Documents\\market-saturation-engine\\raw_data\\processed",
+    "files": 719,
+    "listings": 169023
+  },
+  "total": {
+    "n": 144843,
+    "stock_measured": 108787,
+    "stock_down": 5913,
+    "private_any": 5321,
+    "price_in_band": 78129,
+    "category_known": 144843,
+    "dropi_cup": 954,
+    "score_p10_p50_p90_max": [
+      17.8,
+      34.8,
+      54.8,
+      100.0
+    ]
+  },
+  "entregables": {
+    "n": 40441,
+    "stock_measured": 29254,
+    "stock_down": 1153,
+    "private_any": 1271,
+    "price_in_band": 29744,
+    "category_known": 40441,
+    "dropi_cup": 339,
+    "score_p10_p50_p90_max": [
+      25.0,
+      38.6,
+      55.0,
+      100.0
+    ]
+  },
+  "written": 144843,
+  "timing_s": 99.7
+}

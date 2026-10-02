@@ -3351,3 +3351,31 @@ Evidencia: [`2026-10-02-sonda-vendibilidad.md`](../evidencia/2026-10-02-sonda-ve
   - 1 de mercancía común;
   - 2 con dos identidades.
 - **Señal de demanda:** el producto con baja de stock 0.98 (bálsamo PDRN) aparece agotado en Dropi.
+
+## H-654 — Cabeza de `cv2.9` cruzada con Dropi: 30 recién llegados a los 12 primeros, sin retroceso frente a `cv2.8` (2026-10-02, orquestador-02oct)
+
+Evidencia: `docs/evidencia/refresco-cv2.9/cabeza-api-cv2.8-vs-cv2.9.md` (`cabeza_api.py`) y `docs/evidencia/sonda-dropi-02oct/plan-cabeza-cv2.9.json` con `lote3-cabeza-cv29.json` y `lote4-cabeza-cv29.json` (60 sondas Clásica + IA, 0×429).
+
+- **Estabilidad de la cabeza:** de los 12 primeros de `cv2.8`, siguen 8 en global, 8 en Belleza, 7 en Bienestar, 6 en Salud, 7 en Herramientas, 9 en Tecnología y 8 en Hogar.
+- **Recién llegados en Dropi (clasificación a mano):**
+  - la mayoría sale única o con 1–2 identidades;
+  - con el mismo artículo en ≥ 3 identidades: pala redonda #4 Bellota (AGROGAR, Zupertools, Ferretería Jamun);
+  - con 2 identidades: calzado zueco 0235-001, protectora de puntera, medidor TDS e iced coffee;
+  - con marca única y concepto lleno: magnesio glicinato, berberina, orégano y jabón de feromonas.
+- **Fallas de tipo que siguen (como en `cv2.8`):**
+  - Herramientas mantiene ferretería y repuestos (disco de lija x2, placa base de máquina de corte, tiralíneas, pala);
+  - «letra led h» es una línea de variedad (abecedario);
+  - «xiaomi redmi note 15» cuesta 60,000 COP, cuando Dropi lo vende a 750,000: precio anómalo.
+
+## H-655 — La cadena de refresco no llenaba `clusters_v2.category_primary`: filtros por categoría vacíos y tipo-v2 sin insumos (2026-10-02, orquestador-02oct)
+
+- **Qué pasó:** en `cv2.9` los 144,843 clústeres quedaron con `category_primary` NULL, y `?categoria=` devolvía 0 filas (primera corrida de `cabeza_api.py`, 14:58). D-498 dejó `compute_category_rollup` fuera del pipeline y el runbook no lo tenía.
+- **Pasos que leen la categoría:**
+  - `tipo-v2`: `variety.measure`, para familias e insumos;
+  - `vend-v1`: afinidad de la categoría.
+- **Arreglo, todo idempotente:**
+  - `compute_product_categories --only-missing`: 14,179 productos;
+  - `compute_category_rollup --build cv2.9`: cobertura 98.2 %;
+  - repetir `tipo-v2` y `score_sellability`.
+- **Efecto de repetir tipo-v2:** entre los entregables, «hero → catalog» 3,241, «hero → insumo» 651 y «catalog → insumo» 442. Quedan 21,720 héroes, 17,680 de catálogo y 1,041 insumos, proporciones parecidas a `cv2.8`.
+- **Guía de refresco:** se añadió el paso 3.9 a la skill `mse-refresco`.

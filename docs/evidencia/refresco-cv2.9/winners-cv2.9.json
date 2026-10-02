@@ -1,0 +1,2362 @@
+{
+  "build": "cv2.9",
+  "clusters": 144843,
+  "with_suppliers": 144843,
+  "naive_winners": 133752,
+  "eligible": 133274,
+  "candidates": 69948,
+  "fdr": 0.028387,
+  "p_cutoff": 0.8000081055901125,
+  "status": {
+    "PENDING": 101886,
+    "REJECTED": 10,
+    "UNVERIFIED": 1970,
+    "VERIFIED": 40977
+  },
+  "prior": {
+    "form": "1 + NegBin(r, mu)",
+    "method": "mle",
+    "n_obs": 139267,
+    "r": 0.073812,
+    "mu": 0.457283,
+    "mean_S": 1.457283,
+    "var_S": 3.290271,
+    "loglik": -100448.5357,
+    "fit_params": {
+      "rho": 0.88,
+      "lam": 0.04369448613095708,
+      "pi": 0.9545,
+      "smax": 488,
+      "converged": true,
+      "counts_source": "build (estrato con embedding visual)"
+    }
+  },
+  "q_gray_tiers": [
+    0.642023,
+    0.086957,
+    0.233184
+  ],
+  "q_gray_fused_edges": [
+    0.75
+  ],
+  "q_accept_unmerged": 0.451613,
+  "q_source": "pair_decisions:cv2.9 + pair_judgments sobre pares de cv2.9",
+  "lfdr_max": 0.2,
+  "source": "pair_decisions",
+  "source_build": "cv2.9",
+  "recount_mismatches": 0,
+  "supplier_identity_version": "sg-v3",
+  "supplier_identity_source": "build",
+  "clusters_fewer_identities": 10437,
+  "candidates_with_more_accounts": 1903,
+  "label_overlay": {
+    "enabled": true,
+    "labels": 4635,
+    "overridden": 0,
+    "added": 0,
+    "by_source": {
+      "CLAUDE": 4635
+    }
+  },
+  "candidates_by_basis": {
+    "PENDING:claude": 229,
+    "PENDING:judge": 6,
+    "PENDING:mixed": 291,
+    "PENDING:none": 13536,
+    "PENDING:scorer": 13391,
+    "UNVERIFIED:none": 1661,
+    "UNVERIFIED:scorer": 288,
+    "VERIFIED:claude": 527,
+    "VERIFIED:mixed": 159,
+    "VERIFIED:none": 33871,
+    "VERIFIED:scorer": 5989
+  },
+  "timing_s": {
+    "load": 949.96,
+    "score": 1197.66,
+    "ranking": 230.03,
+    "explorer": 713.39,
+    "persist": 3030.83
+  },
+  "pair_scores": {
+    "enabled": true,
+    "model_version": "ps2",
+    "features_version_expected": "psf-v1",
+    "available": true,
+    "n_rows": 15178294,
+    "n_rows_other_features": 0,
+    "provenance_available": true,
+    "pairs_builds_current": [
+      "rv2.4"
+    ],
+    "pairs_builds_of_scores": {
+      "rv2.4": 15178294
+    },
+    "n_rows_other_pairs_build": 0,
+    "n_rows_unknown_pairs_build": 0,
+    "n_evidence_pairs": 9713440,
+    "n_with_score": 9711588,
+    "n_gray_pending": 6114706,
+    "n_gray_pending_with_score": 6114706
+  },
+  "model_version": "wv2.4",
+  "ranking": {
+    "version": "ranking-v4f",
+    "candidates": 69948,
+    "deliverable": 40441,
+    "excluded_by": {
+      "baratija": 20637,
+      "caro_para_su_tipo": 12022,
+      "costo_alto": 4870,
+      "sin_foto": 3133,
+      "sin_stock": 7,
+      "titulo_generico": 5469
+    },
+    "excluded_only_by": {
+      "baratija": 9904,
+      "caro_para_su_tipo": 1760,
+      "costo_alto": 674,
+      "sin_foto": 1640,
+      "sin_stock": 3,
+      "titulo_generico": 3490
+    },
+    "photo_placeholder": {
+      "candidates_with_placeholder_listing": 843,
+      "candidates_all_placeholder": 188,
+      "counted_by_gate": true
+    },
+    "gate": {
+      "listing_kinds": [
+        "PRODUCT"
+      ],
+      "sale_price_min_cop": null,
+      "margin_rel_min": null,
+      "require_stock": true,
+      "generic_title_max_tokens": 1,
+      "require_photo": true,
+      "exclude_placeholder_photo": true,
+      "margin_abs_min_cop": null,
+      "cost": {
+        "min_known_cop": 1000.0,
+        "max_cop": 150000.0,
+        "cod_cost_cop": 30500.0,
+        "max_markup": 3.2,
+        "demand_exempt_rotation": 50.0,
+        "comparable_min_ratio": 0.5,
+        "overpriced_ratio": 2.0,
+        "min_peers": 5,
+        "min_peers_overpriced": 10
+      },
+      "exclude_non_product_photo": true,
+      "photo_detector": "foto-siglip-lr-v1"
+    },
+    "order": {
+      "lfdr_edges": [
+        0.01,
+        0.02,
+        0.05,
+        0.1,
+        0.2
+      ],
+      "markup_cap": 3.2,
+      "margin_edges_cop": [
+        5000.0,
+        10000.0,
+        20000.0,
+        40000.0,
+        80000.0
+      ],
+      "min_variations": 2,
+      "min_photos": 3,
+      "min_stock_units": 100,
+      "value": "price_position",
+      "position_edges": [
+        0.2,
+        0.4,
+        0.6,
+        0.8
+      ],
+      "min_peers": 5,
+      "comparable_min_ratio": 0.5,
+      "unknown_position": 0.5,
+      "demand_min_rotation": 1.0,
+      "peer_lanes": [
+        "title_knn_bge",
+        "title_knn_minilm",
+        "title_core_exact"
+      ]
+    },
+    "top10": [
+      {
+        "rank_v2": 1,
+        "cluster_id": 850445,
+        "winner_score_v2": 5.540094074,
+        "sale_price": 10780.0,
+        "margin_bounded": null,
+        "price_position": 0.059259,
+        "n_peers": 135,
+        "established": 4
+      },
+      {
+        "rank_v2": 2,
+        "cluster_id": 799328,
+        "winner_score_v2": 5.54008375,
+        "sale_price": 14872.0,
+        "margin_bounded": null,
+        "price_position": 0.1625,
+        "n_peers": 80,
+        "established": 4
+      },
+      {
+        "rank_v2": 3,
+        "cluster_id": 811112,
+        "winner_score_v2": 5.540082075,
+        "sale_price": 40000.0,
+        "margin_bounded": null,
+        "price_position": 0.179245,
+        "n_peers": 106,
+        "established": 4
+      },
+      {
+        "rank_v2": 4,
+        "cluster_id": 846153,
+        "winner_score_v2": 5.54008125,
+        "sale_price": 15970.0,
+        "margin_bounded": null,
+        "price_position": 0.1875,
+        "n_peers": 32,
+        "established": 4
+      },
+      {
+        "rank_v2": 5,
+        "cluster_id": 828976,
+        "winner_score_v2": 5.540080952,
+        "sale_price": 21850.0,
+        "margin_bounded": null,
+        "price_position": 0.190476,
+        "n_peers": 21,
+        "established": 4
+      },
+      {
+        "rank_v2": 6,
+        "cluster_id": 896897,
+        "winner_score_v2": 5.540080172,
+        "sale_price": 25000.0,
+        "margin_bounded": null,
+        "price_position": 0.198276,
+        "n_peers": 116,
+        "established": 4
+      },
+      {
+        "rank_v2": 7,
+        "cluster_id": 825405,
+        "winner_score_v2": 5.5301,
+        "sale_price": 18900.0,
+        "margin_bounded": null,
+        "price_position": 0.0,
+        "n_peers": 5,
+        "established": 3
+      },
+      {
+        "rank_v2": 8,
+        "cluster_id": 860155,
+        "winner_score_v2": 5.530098148,
+        "sale_price": 9500.0,
+        "margin_bounded": null,
+        "price_position": 0.018519,
+        "n_peers": 54,
+        "established": 3
+      },
+      {
+        "rank_v2": 9,
+        "cluster_id": 868167,
+        "winner_score_v2": 5.530097297,
+        "sale_price": 12900.0,
+        "margin_bounded": null,
+        "price_position": 0.027027,
+        "n_peers": 74,
+        "established": 3
+      },
+      {
+        "rank_v2": 10,
+        "cluster_id": 922149,
+        "winner_score_v2": 5.530094805,
+        "sale_price": 23900.0,
+        "margin_bounded": null,
+        "price_position": 0.051948,
+        "n_peers": 154,
+        "established": 3
+      }
+    ],
+    "written": {
+      "updated": 144843,
+      "deliverable": 40441,
+      "missing_rows": 0
+    }
+  },
+  "explorer": {
+    "version": "sat-v1",
+    "views": {
+      "alpha": 0.1,
+      "lfdr_max": 0.2,
+      "anchor_m2": true,
+      "by_m": {
+        "1": {
+          "n_eligible": 121428,
+          "n_selected": 60350,
+          "set_fdr": 0.043811,
+          "p_cutoff": 0.800033,
+          "view": 60350,
+          "view_fdr": 0.043811,
+          "view_min_p": 0.800033,
+          "view_by_k": {
+            "1": 60350
+          },
+          "added_by_nesting": 0
+        },
+        "2": {
+          "n_eligible": 133274,
+          "n_selected": 69948,
+          "anchored_to": "is_candidate",
+          "set_fdr": 0.028387,
+          "p_cutoff": 0.800008,
+          "selected_not_eligible": 0,
+          "view": 69948,
+          "view_fdr": 0.028387,
+          "view_min_p": 0.800008,
+          "view_by_k": {
+            "1": 69089,
+            "2": 859
+          },
+          "added_by_nesting": 0
+        },
+        "3": {
+          "n_eligible": 137727,
+          "n_selected": 76793,
+          "set_fdr": 0.023129,
+          "p_cutoff": 0.800005,
+          "view": 76793,
+          "view_fdr": 0.023129,
+          "view_min_p": 0.800005,
+          "view_by_k": {
+            "1": 75409,
+            "2": 1384
+          },
+          "added_by_nesting": 0
+        },
+        "4": {
+          "n_eligible": 139796,
+          "n_selected": 82125,
+          "set_fdr": 0.019623,
+          "p_cutoff": 0.800032,
+          "view": 82125,
+          "view_fdr": 0.019623,
+          "view_min_p": 0.800032,
+          "view_by_k": {
+            "1": 80158,
+            "2": 1880,
+            "3": 87
+          },
+          "added_by_nesting": 0
+        }
+      }
+    },
+    "by_m": {
+      "1": {
+        "view": 60350,
+        "deliverable": 34524,
+        "deliverable_with_demand": 1041,
+        "deliverable_by_k": {
+          "1": 34524
+        },
+        "deliverable_new_at_m": 34524,
+        "gate_failed": {
+          "baratija": 18153,
+          "caro_para_su_tipo": 10396,
+          "costo_alto": 4120,
+          "sin_foto": 2869,
+          "sin_stock": 6,
+          "titulo_generico": 4819
+        },
+        "top": [
+          {
+            "cluster_id": 850445,
+            "title": "collar flor tulipan colores + cajaregalo",
+            "k": 1,
+            "s_ci90": [
+              1,
+              1
+            ],
+            "p_le_m": 0.986,
+            "view_m": 1,
+            "score_m": 4.540094074,
+            "sale_price": 10780.0,
+            "suggested_price": 15400.0,
+            "margin_abs": 4620.0,
+            "margin_rel": 0.3,
+            "stock": 1676.0,
+            "demand_users": 1,
+            "price_position": 0.059259,
+            "peer_cost_median": 16500.0,
+            "demand_units": 64.0,
+            "p_source": "posterior"
+          },
+          {
+            "cluster_id": 799328,
+            "title": "tutu de telaraña niñas falda",
+            "k": 1,
+            "s_ci90": [
+              1,
+              1
+            ],
+            "p_le_m": 0.986,
+            "view_m": 1,
+            "score_m": 4.54008375,
+            "sale_price": 14872.0,
+            "suggested_price": 26900.0,
+            "margin_abs": 12028.0,
+            "margin_rel": 0.4471,
+            "stock": 400.0,
+            "demand_users": 0,
+            "price_position": 0.1625,
+            "peer_cost_median": 29500.0,
+            "demand_units": 0.0,
+            "p_source": "posterior"
+          },
+          {
+            "cluster_id": 811112,
+            "title": "938g reloj pulso bestwin metalico hombre",
+            "k": 1,
+            "s_ci90": [
+              1,
+              1
+            ],
+            "p_le_m": 0.986,
+            "view_m": 1,
+            "score_m": 4.540082075,
+            "sale_price": 40000.0,
+            "suggested_price": null,
+            "margin_abs": null,
+            "margin_rel": null,
+            "stock": 130.0,
+            "demand_users": 0,
+            "price_position": 0.179245,
+            "peer_cost_median": 66000.0,
+            "demand_units": 0.0,
+            "p_source": "posterior"
+          },
+          {
+            "cluster_id": 846153,
+            "title": "135099 base de maquillaje serum 10",
+            "k": 1,
+            "s_ci90": [
+              1,
+              1
+            ],
+            "p_le_m": 0.986,
+            "view_m": 1,
+            "score_m": 4.54008125,
+            "sale_price": 15970.0,
+            "suggested_price": 49900.0,
+            "margin_abs": 33930.0,
+            "margin_rel": 0.68,
+            "stock": 126.0,
+            "demand_users": 1,
+            "price_position": 0.1875,
+            "peer_cost_median": 27750.0,
+            "demand_units": 46.0,
+            "p_source": "posterior"
+          },
+          {
+            "cluster_id": 828976,
+            "title": "duo cocina especial pv",
+            "k": 1,
+            "s_ci90": [
+              1,
+              1
+            ],
+            "p_le_m": 0.986,
+            "view_m": 1,
+            "score_m": 4.540080952,
+            "sale_price": 21850.0,
+            "suggested_price": 22000.0,
+            "margin_abs": 150.0,
+            "margin_rel": 0.0068,
+            "stock": 2090.0,
+            "demand_users": 3,
+            "price_position": 0.190476,
+            "peer_cost_median": 40000.0,
+            "demand_units": 10.0,
+            "p_source": "posterior"
+          },
+          {
+            "cluster_id": 896897,
+            "title": "bolso mano libre multifuncional",
+            "k": 1,
+            "s_ci90": [
+              1,
+              1
+            ],
+            "p_le_m": 0.986,
+            "view_m": 1,
+            "score_m": 4.540080172,
+            "sale_price": 25000.0,
+            "suggested_price": null,
+            "margin_abs": null,
+            "margin_rel": null,
+            "stock": 400.0,
+            "demand_users": 0,
+            "price_position": 0.198276,
+            "peer_cost_median": 36450.0,
+            "demand_units": 0.0,
+            "p_source": "posterior"
+          },
+          {
+            "cluster_id": 825405,
+            "title": "leggings realce pro premium 5828",
+            "k": 1,
+            "s_ci90": [
+              1,
+              1
+            ],
+            "p_le_m": 0.986,
+            "view_m": 1,
+            "score_m": 4.5301,
+            "sale_price": 18900.0,
+            "suggested_price": 29900.0,
+            "margin_abs": 11000.0,
+            "margin_rel": 0.3679,
+            "stock": 258.0,
+            "demand_users": 0,
+            "price_position": 0.0,
+            "peer_cost_median": 24000.0,
+            "demand_units": 0.0,
+            "p_source": "posterior"
+          },
+          {
+            "cluster_id": 860155,
+            "title": "faja para piernas hinchadas vitality",
+            "k": 1,
+            "s_ci90": [
+              1,
+              1
+            ],
+            "p_le_m": 0.986,
+            "view_m": 1,
+            "score_m": 4.530098148,
+            "sale_price": 9500.0,
+            "suggested_price": 12000.0,
+            "margin_abs": 2500.0,
+            "margin_rel": 0.2083,
+            "stock": 1728.0,
+            "demand_users": 1,
+            "price_position": 0.018519,
+            "peer_cost_median": 18000.0,
+            "demand_units": 285.0,
+            "p_source": "posterior"
+          },
+          {
+            "cluster_id": 868167,
+            "title": "parasol para auto universal anti calor",
+            "k": 1,
+            "s_ci90": [
+              1,
+              1
+            ],
+            "p_le_m": 0.986,
+            "view_m": 1,
+            "score_m": 4.530097297,
+            "sale_price": 12900.0,
+            "suggested_price": 25000.0,
+            "margin_abs": 12100.0,
+            "margin_rel": 0.484,
+            "stock": 429.0,
+            "demand_users": 1,
+            "price_position": 0.027027,
+            "peer_cost_median": 25000.0,
+            "demand_units": 71.0,
+            "p_source": "posterior"
+          },
+          {
+            "cluster_id": 803100,
+            "title": "rompecabeza antiestres",
+            "k": 1,
+            "s_ci90": [
+              1,
+              1
+            ],
+            "p_le_m": 0.986,
+            "view_m": 1,
+            "score_m": 4.530094667,
+            "sale_price": 8500.0,
+            "suggested_price": null,
+            "margin_abs": null,
+            "margin_rel": null,
+            "stock": 143.0,
+            "demand_users": 0,
+            "price_position": 0.053333,
+            "peer_cost_median": 15900.0,
+            "demand_units": 0.0,
+            "p_source": "posterior"
+          }
+        ],
+        "top_new_at_m": [
+          {
+            "cluster_id": 850445,
+            "title": "collar flor tulipan colores + cajaregalo",
+            "k": 1,
+            "s_ci90": [
+              1,
+              1
+            ],
+            "p_le_m": 0.986,
+            "view_m": 1,
+            "score_m": 4.540094074,
+            "sale_price": 10780.0,
+            "suggested_price": 15400.0,
+            "margin_abs": 4620.0,
+            "margin_rel": 0.3,
+            "stock": 1676.0,
+            "demand_users": 1,
+            "price_position": 0.059259,
+            "peer_cost_median": 16500.0,
+            "demand_units": 64.0,
+            "p_source": "posterior"
+          },
+          {
+            "cluster_id": 799328,
+            "title": "tutu de telaraña niñas falda",
+            "k": 1,
+            "s_ci90": [
+              1,
+              1
+            ],
+            "p_le_m": 0.986,
+            "view_m": 1,
+            "score_m": 4.54008375,
+            "sale_price": 14872.0,
+            "suggested_price": 26900.0,
+            "margin_abs": 12028.0,
+            "margin_rel": 0.4471,
+            "stock": 400.0,
+            "demand_users": 0,
+            "price_position": 0.1625,
+            "peer_cost_median": 29500.0,
+            "demand_units": 0.0,
+            "p_source": "posterior"
+          },
+          {
+            "cluster_id": 811112,
+            "title": "938g reloj pulso bestwin metalico hombre",
+            "k": 1,
+            "s_ci90": [
+              1,
+              1
+            ],
+            "p_le_m": 0.986,
+            "view_m": 1,
+            "score_m": 4.540082075,
+            "sale_price": 40000.0,
+            "suggested_price": null,
+            "margin_abs": null,
+            "margin_rel": null,
+            "stock": 130.0,
+            "demand_users": 0,
+            "price_position": 0.179245,
+            "peer_cost_median": 66000.0,
+            "demand_units": 0.0,
+            "p_source": "posterior"
+          },
+          {
+            "cluster_id": 846153,
+            "title": "135099 base de maquillaje serum 10",
+            "k": 1,
+            "s_ci90": [
+              1,
+              1
+            ],
+            "p_le_m": 0.986,
+            "view_m": 1,
+            "score_m": 4.54008125,
+            "sale_price": 15970.0,
+            "suggested_price": 49900.0,
+            "margin_abs": 33930.0,
+            "margin_rel": 0.68,
+            "stock": 126.0,
+            "demand_users": 1,
+            "price_position": 0.1875,
+            "peer_cost_median": 27750.0,
+            "demand_units": 46.0,
+            "p_source": "posterior"
+          },
+          {
+            "cluster_id": 828976,
+            "title": "duo cocina especial pv",
+            "k": 1,
+            "s_ci90": [
+              1,
+              1
+            ],
+            "p_le_m": 0.986,
+            "view_m": 1,
+            "score_m": 4.540080952,
+            "sale_price": 21850.0,
+            "suggested_price": 22000.0,
+            "margin_abs": 150.0,
+            "margin_rel": 0.0068,
+            "stock": 2090.0,
+            "demand_users": 3,
+            "price_position": 0.190476,
+            "peer_cost_median": 40000.0,
+            "demand_units": 10.0,
+            "p_source": "posterior"
+          },
+          {
+            "cluster_id": 896897,
+            "title": "bolso mano libre multifuncional",
+            "k": 1,
+            "s_ci90": [
+              1,
+              1
+            ],
+            "p_le_m": 0.986,
+            "view_m": 1,
+            "score_m": 4.540080172,
+            "sale_price": 25000.0,
+            "suggested_price": null,
+            "margin_abs": null,
+            "margin_rel": null,
+            "stock": 400.0,
+            "demand_users": 0,
+            "price_position": 0.198276,
+            "peer_cost_median": 36450.0,
+            "demand_units": 0.0,
+            "p_source": "posterior"
+          },
+          {
+            "cluster_id": 825405,
+            "title": "leggings realce pro premium 5828",
+            "k": 1,
+            "s_ci90": [
+              1,
+              1
+            ],
+            "p_le_m": 0.986,
+            "view_m": 1,
+            "score_m": 4.5301,
+            "sale_price": 18900.0,
+            "suggested_price": 29900.0,
+            "margin_abs": 11000.0,
+            "margin_rel": 0.3679,
+            "stock": 258.0,
+            "demand_users": 0,
+            "price_position": 0.0,
+            "peer_cost_median": 24000.0,
+            "demand_units": 0.0,
+            "p_source": "posterior"
+          },
+          {
+            "cluster_id": 860155,
+            "title": "faja para piernas hinchadas vitality",
+            "k": 1,
+            "s_ci90": [
+              1,
+              1
+            ],
+            "p_le_m": 0.986,
+            "view_m": 1,
+            "score_m": 4.530098148,
+            "sale_price": 9500.0,
+            "suggested_price": 12000.0,
+            "margin_abs": 2500.0,
+            "margin_rel": 0.2083,
+            "stock": 1728.0,
+            "demand_users": 1,
+            "price_position": 0.018519,
+            "peer_cost_median": 18000.0,
+            "demand_units": 285.0,
+            "p_source": "posterior"
+          },
+          {
+            "cluster_id": 868167,
+            "title": "parasol para auto universal anti calor",
+            "k": 1,
+            "s_ci90": [
+              1,
+              1
+            ],
+            "p_le_m": 0.986,
+            "view_m": 1,
+            "score_m": 4.530097297,
+            "sale_price": 12900.0,
+            "suggested_price": 25000.0,
+            "margin_abs": 12100.0,
+            "margin_rel": 0.484,
+            "stock": 429.0,
+            "demand_users": 1,
+            "price_position": 0.027027,
+            "peer_cost_median": 25000.0,
+            "demand_units": 71.0,
+            "p_source": "posterior"
+          },
+          {
+            "cluster_id": 803100,
+            "title": "rompecabeza antiestres",
+            "k": 1,
+            "s_ci90": [
+              1,
+              1
+            ],
+            "p_le_m": 0.986,
+            "view_m": 1,
+            "score_m": 4.530094667,
+            "sale_price": 8500.0,
+            "suggested_price": null,
+            "margin_abs": null,
+            "margin_rel": null,
+            "stock": 143.0,
+            "demand_users": 0,
+            "price_position": 0.053333,
+            "peer_cost_median": 15900.0,
+            "demand_units": 0.0,
+            "p_source": "posterior"
+          }
+        ]
+      },
+      "2": {
+        "view": 69948,
+        "deliverable": 40441,
+        "deliverable_with_demand": 1271,
+        "deliverable_by_k": {
+          "1": 39923,
+          "2": 518
+        },
+        "deliverable_new_at_m": 5917,
+        "gate_failed": {
+          "baratija": 20637,
+          "caro_para_su_tipo": 12022,
+          "costo_alto": 4870,
+          "sin_foto": 3133,
+          "sin_stock": 7,
+          "titulo_generico": 5469
+        },
+        "top": [
+          {
+            "cluster_id": 850445,
+            "title": "collar flor tulipan colores + cajaregalo",
+            "k": 1,
+            "s_ci90": [
+              1,
+              1
+            ],
+            "p_le_m": 0.9989,
+            "view_m": 1,
+            "score_m": 5.540094074,
+            "sale_price": 10780.0,
+            "suggested_price": 15400.0,
+            "margin_abs": 4620.0,
+            "margin_rel": 0.3,
+            "stock": 1676.0,
+            "demand_users": 1,
+            "price_position": 0.059259,
+            "peer_cost_median": 16500.0,
+            "demand_units": 64.0,
+            "p_source": "posterior"
+          },
+          {
+            "cluster_id": 799328,
+            "title": "tutu de telaraña niñas falda",
+            "k": 1,
+            "s_ci90": [
+              1,
+              1
+            ],
+            "p_le_m": 0.9989,
+            "view_m": 1,
+            "score_m": 5.54008375,
+            "sale_price": 14872.0,
+            "suggested_price": 26900.0,
+            "margin_abs": 12028.0,
+            "margin_rel": 0.4471,
+            "stock": 400.0,
+            "demand_users": 0,
+            "price_position": 0.1625,
+            "peer_cost_median": 29500.0,
+            "demand_units": 0.0,
+            "p_source": "posterior"
+          },
+          {
+            "cluster_id": 811112,
+            "title": "938g reloj pulso bestwin metalico hombre",
+            "k": 1,
+            "s_ci90": [
+              1,
+              1
+            ],
+            "p_le_m": 0.9989,
+            "view_m": 1,
+            "score_m": 5.540082075,
+            "sale_price": 40000.0,
+            "suggested_price": null,
+            "margin_abs": null,
+            "margin_rel": null,
+            "stock": 130.0,
+            "demand_users": 0,
+            "price_position": 0.179245,
+            "peer_cost_median": 66000.0,
+            "demand_units": 0.0,
+            "p_source": "posterior"
+          },
+          {
+            "cluster_id": 846153,
+            "title": "135099 base de maquillaje serum 10",
+            "k": 1,
+            "s_ci90": [
+              1,
+              1
+            ],
+            "p_le_m": 0.9989,
+            "view_m": 1,
+            "score_m": 5.54008125,
+            "sale_price": 15970.0,
+            "suggested_price": 49900.0,
+            "margin_abs": 33930.0,
+            "margin_rel": 0.68,
+            "stock": 126.0,
+            "demand_users": 1,
+            "price_position": 0.1875,
+            "peer_cost_median": 27750.0,
+            "demand_units": 46.0,
+            "p_source": "posterior"
+          },
+          {
+            "cluster_id": 828976,
+            "title": "duo cocina especial pv",
+            "k": 1,
+            "s_ci90": [
+              1,
+              1
+            ],
+            "p_le_m": 0.9989,
+            "view_m": 1,
+            "score_m": 5.540080952,
+            "sale_price": 21850.0,
+            "suggested_price": 22000.0,
+            "margin_abs": 150.0,
+            "margin_rel": 0.0068,
+            "stock": 2090.0,
+            "demand_users": 3,
+            "price_position": 0.190476,
+            "peer_cost_median": 40000.0,
+            "demand_units": 10.0,
+            "p_source": "posterior"
+          },
+          {
+            "cluster_id": 896897,
+            "title": "bolso mano libre multifuncional",
+            "k": 1,
+            "s_ci90": [
+              1,
+              1
+            ],
+            "p_le_m": 0.9989,
+            "view_m": 1,
+            "score_m": 5.540080172,
+            "sale_price": 25000.0,
+            "suggested_price": null,
+            "margin_abs": null,
+            "margin_rel": null,
+            "stock": 400.0,
+            "demand_users": 0,
+            "price_position": 0.198276,
+            "peer_cost_median": 36450.0,
+            "demand_units": 0.0,
+            "p_source": "posterior"
+          },
+          {
+            "cluster_id": 825405,
+            "title": "leggings realce pro premium 5828",
+            "k": 1,
+            "s_ci90": [
+              1,
+              1
+            ],
+            "p_le_m": 0.9989,
+            "view_m": 1,
+            "score_m": 5.5301,
+            "sale_price": 18900.0,
+            "suggested_price": 29900.0,
+            "margin_abs": 11000.0,
+            "margin_rel": 0.3679,
+            "stock": 258.0,
+            "demand_users": 0,
+            "price_position": 0.0,
+            "peer_cost_median": 24000.0,
+            "demand_units": 0.0,
+            "p_source": "posterior"
+          },
+          {
+            "cluster_id": 860155,
+            "title": "faja para piernas hinchadas vitality",
+            "k": 1,
+            "s_ci90": [
+              1,
+              1
+            ],
+            "p_le_m": 0.9989,
+            "view_m": 1,
+            "score_m": 5.530098148,
+            "sale_price": 9500.0,
+            "suggested_price": 12000.0,
+            "margin_abs": 2500.0,
+            "margin_rel": 0.2083,
+            "stock": 1728.0,
+            "demand_users": 1,
+            "price_position": 0.018519,
+            "peer_cost_median": 18000.0,
+            "demand_units": 285.0,
+            "p_source": "posterior"
+          },
+          {
+            "cluster_id": 868167,
+            "title": "parasol para auto universal anti calor",
+            "k": 1,
+            "s_ci90": [
+              1,
+              1
+            ],
+            "p_le_m": 0.9989,
+            "view_m": 1,
+            "score_m": 5.530097297,
+            "sale_price": 12900.0,
+            "suggested_price": 25000.0,
+            "margin_abs": 12100.0,
+            "margin_rel": 0.484,
+            "stock": 429.0,
+            "demand_users": 1,
+            "price_position": 0.027027,
+            "peer_cost_median": 25000.0,
+            "demand_units": 71.0,
+            "p_source": "posterior"
+          },
+          {
+            "cluster_id": 922149,
+            "title": "conjunto blusa cruzada + biker",
+            "k": 1,
+            "s_ci90": [
+              1,
+              2
+            ],
+            "p_le_m": 0.9911,
+            "view_m": 1,
+            "score_m": 5.530094805,
+            "sale_price": 23900.0,
+            "suggested_price": null,
+            "margin_abs": null,
+            "margin_rel": null,
+            "stock": 35905.0,
+            "demand_users": 1,
+            "price_position": 0.051948,
+            "peer_cost_median": 38725.0,
+            "demand_units": 95.0,
+            "p_source": "posterior"
+          }
+        ],
+        "top_new_at_m": [
+          {
+            "cluster_id": 893073,
+            "title": "casio g shock premium 02",
+            "k": 1,
+            "s_ci90": [
+              1,
+              2
+            ],
+            "p_le_m": 0.9526,
+            "view_m": 2,
+            "score_m": 3.53009,
+            "sale_price": 39997.0,
+            "suggested_price": null,
+            "margin_abs": null,
+            "margin_rel": null,
+            "stock": 136.0,
+            "demand_users": 0,
+            "price_position": 0.1,
+            "peer_cost_median": 64900.0,
+            "demand_units": 0.0,
+            "p_source": "posterior"
+          },
+          {
+            "cluster_id": 906581,
+            "title": "nerve support plus 120 caps herbgreat",
+            "k": 1,
+            "s_ci90": [
+              1,
+              2
+            ],
+            "p_le_m": 0.9577,
+            "view_m": 2,
+            "score_m": 3.530082143,
+            "sale_price": 18000.0,
+            "suggested_price": 60000.0,
+            "margin_abs": 42000.0,
+            "margin_rel": 0.7,
+            "stock": 198.0,
+            "demand_users": 2,
+            "price_position": 0.178571,
+            "peer_cost_median": 25000.0,
+            "demand_units": 2.0,
+            "p_source": "posterior"
+          },
+          {
+            "cluster_id": 885297,
+            "title": "biker deportivo negro talla l",
+            "k": 1,
+            "s_ci90": [
+              1,
+              2
+            ],
+            "p_le_m": 0.9625,
+            "view_m": 2,
+            "score_m": 3.520093351,
+            "sale_price": 15000.0,
+            "suggested_price": 20000.0,
+            "margin_abs": 5000.0,
+            "margin_rel": 0.25,
+            "stock": 639.0,
+            "demand_users": 0,
+            "price_position": 0.066489,
+            "peer_cost_median": 21245.0,
+            "demand_units": 0.0,
+            "p_source": "posterior"
+          },
+          {
+            "cluster_id": 809054,
+            "title": "nuevos tenis cartelo caballero",
+            "k": 1,
+            "s_ci90": [
+              1,
+              2
+            ],
+            "p_le_m": 0.9665,
+            "view_m": 2,
+            "score_m": 3.520092391,
+            "sale_price": 55900.0,
+            "suggested_price": 124900.0,
+            "margin_abs": 69000.0,
+            "margin_rel": 0.5524,
+            "stock": 92.0,
+            "demand_users": 0,
+            "price_position": 0.076087,
+            "peer_cost_median": 65000.0,
+            "demand_units": 0.0,
+            "p_source": "posterior"
+          },
+          {
+            "cluster_id": 899414,
+            "title": "cepillo metálico antipiojo con mango",
+            "k": 1,
+            "s_ci90": [
+              1,
+              2
+            ],
+            "p_le_m": 0.9535,
+            "view_m": 2,
+            "score_m": 3.520087647,
+            "sale_price": 9000.0,
+            "suggested_price": 19000.0,
+            "margin_abs": 10000.0,
+            "margin_rel": 0.5263,
+            "stock": 200.0,
+            "demand_users": 0,
+            "price_position": 0.123529,
+            "peer_cost_median": 18000.0,
+            "demand_units": 0.0,
+            "p_source": "posterior"
+          },
+          {
+            "cluster_id": 889244,
+            "title": "balaca inalámbrica p9 max",
+            "k": 1,
+            "s_ci90": [
+              1,
+              2
+            ],
+            "p_le_m": 0.956,
+            "view_m": 2,
+            "score_m": 3.520086842,
+            "sale_price": 23900.0,
+            "suggested_price": 47000.0,
+            "margin_abs": 23100.0,
+            "margin_rel": 0.4915,
+            "stock": 196.0,
+            "demand_users": 0,
+            "price_position": 0.131579,
+            "peer_cost_median": 31000.0,
+            "demand_units": 0.0,
+            "p_source": "posterior"
+          },
+          {
+            "cluster_id": 879397,
+            "title": "toalla capa kids",
+            "k": 1,
+            "s_ci90": [
+              1,
+              2
+            ],
+            "p_le_m": 0.9671,
+            "view_m": 2,
+            "score_m": 3.520086364,
+            "sale_price": 18000.0,
+            "suggested_price": null,
+            "margin_abs": null,
+            "margin_rel": null,
+            "stock": 991.0,
+            "demand_users": 0,
+            "price_position": 0.136364,
+            "peer_cost_median": 35000.0,
+            "demand_units": 0.0,
+            "p_source": "posterior"
+          },
+          {
+            "cluster_id": 816636,
+            "title": "soplete encendedor flameador giratorio r",
+            "k": 1,
+            "s_ci90": [
+              1,
+              2
+            ],
+            "p_le_m": 0.9665,
+            "view_m": 2,
+            "score_m": 3.520085714,
+            "sale_price": 11000.0,
+            "suggested_price": 42000.0,
+            "margin_abs": 31000.0,
+            "margin_rel": 0.7381,
+            "stock": 149.0,
+            "demand_users": 0,
+            "price_position": 0.142857,
+            "peer_cost_median": 15000.0,
+            "demand_units": 0.0,
+            "p_source": "posterior"
+          },
+          {
+            "cluster_id": 801634,
+            "title": "sebo grasa de res beef tallow",
+            "k": 1,
+            "s_ci90": [
+              1,
+              2
+            ],
+            "p_le_m": 0.9632,
+            "view_m": 2,
+            "score_m": 3.520083099,
+            "sale_price": 14000.0,
+            "suggested_price": null,
+            "margin_abs": null,
+            "margin_rel": null,
+            "stock": 21748.0,
+            "demand_users": 0,
+            "price_position": 0.169014,
+            "peer_cost_median": 27500.0,
+            "demand_units": 0.0,
+            "p_source": "posterior"
+          },
+          {
+            "cluster_id": 869451,
+            "title": "gel de cannabis 200gr",
+            "k": 1,
+            "s_ci90": [
+              1,
+              2
+            ],
+            "p_le_m": 0.9526,
+            "view_m": 2,
+            "score_m": 3.520081915,
+            "sale_price": 15000.0,
+            "suggested_price": 33000.0,
+            "margin_abs": 18000.0,
+            "margin_rel": 0.5455,
+            "stock": 165.0,
+            "demand_users": 0,
+            "price_position": 0.180851,
+            "peer_cost_median": 29900.0,
+            "demand_units": 0.0,
+            "p_source": "posterior"
+          }
+        ]
+      },
+      "3": {
+        "view": 76793,
+        "deliverable": 44854,
+        "deliverable_with_demand": 1411,
+        "deliverable_by_k": {
+          "1": 44014,
+          "2": 840
+        },
+        "deliverable_new_at_m": 4413,
+        "gate_failed": {
+          "baratija": 22166,
+          "caro_para_su_tipo": 13208,
+          "costo_alto": 5430,
+          "sin_foto": 3261,
+          "sin_stock": 7,
+          "titulo_generico": 5896
+        },
+        "top": [
+          {
+            "cluster_id": 850445,
+            "title": "collar flor tulipan colores + cajaregalo",
+            "k": 1,
+            "s_ci90": [
+              1,
+              1
+            ],
+            "p_le_m": 0.9999,
+            "view_m": 1,
+            "score_m": 5.540094074,
+            "sale_price": 10780.0,
+            "suggested_price": 15400.0,
+            "margin_abs": 4620.0,
+            "margin_rel": 0.3,
+            "stock": 1676.0,
+            "demand_users": 1,
+            "price_position": 0.059259,
+            "peer_cost_median": 16500.0,
+            "demand_units": 64.0,
+            "p_source": "posterior"
+          },
+          {
+            "cluster_id": 799328,
+            "title": "tutu de telaraña niñas falda",
+            "k": 1,
+            "s_ci90": [
+              1,
+              1
+            ],
+            "p_le_m": 0.9999,
+            "view_m": 1,
+            "score_m": 5.54008375,
+            "sale_price": 14872.0,
+            "suggested_price": 26900.0,
+            "margin_abs": 12028.0,
+            "margin_rel": 0.4471,
+            "stock": 400.0,
+            "demand_users": 0,
+            "price_position": 0.1625,
+            "peer_cost_median": 29500.0,
+            "demand_units": 0.0,
+            "p_source": "posterior"
+          },
+          {
+            "cluster_id": 831710,
+            "title": "lámpara 3d giratoria acrílica",
+            "k": 1,
+            "s_ci90": [
+              1,
+              2
+            ],
+            "p_le_m": 0.9966,
+            "view_m": 1,
+            "score_m": 5.540083626,
+            "sale_price": 17000.0,
+            "suggested_price": 24000.0,
+            "margin_abs": 7000.0,
+            "margin_rel": 0.2333,
+            "stock": 563.0,
+            "demand_users": 0,
+            "price_position": 0.163743,
+            "peer_cost_median": 28000.0,
+            "demand_units": 0.0,
+            "p_source": "posterior"
+          },
+          {
+            "cluster_id": 797684,
+            "title": "amarres plásticos 40 cm tensión 50lb",
+            "k": 1,
+            "s_ci90": [
+              1,
+              2
+            ],
+            "p_le_m": 0.9974,
+            "view_m": 1,
+            "score_m": 5.540082857,
+            "sale_price": 8321.0,
+            "suggested_price": 52245.0,
+            "margin_abs": 43924.0,
+            "margin_rel": 0.1453,
+            "stock": 600.0,
+            "demand_users": 0,
+            "price_position": 0.171429,
+            "peer_cost_median": 15200.0,
+            "demand_units": 0.0,
+            "p_source": "posterior"
+          },
+          {
+            "cluster_id": 811112,
+            "title": "938g reloj pulso bestwin metalico hombre",
+            "k": 1,
+            "s_ci90": [
+              1,
+              1
+            ],
+            "p_le_m": 0.9999,
+            "view_m": 1,
+            "score_m": 5.540082075,
+            "sale_price": 40000.0,
+            "suggested_price": null,
+            "margin_abs": null,
+            "margin_rel": null,
+            "stock": 130.0,
+            "demand_users": 0,
+            "price_position": 0.179245,
+            "peer_cost_median": 66000.0,
+            "demand_units": 0.0,
+            "p_source": "posterior"
+          },
+          {
+            "cluster_id": 846153,
+            "title": "135099 base de maquillaje serum 10",
+            "k": 1,
+            "s_ci90": [
+              1,
+              1
+            ],
+            "p_le_m": 0.9999,
+            "view_m": 1,
+            "score_m": 5.54008125,
+            "sale_price": 15970.0,
+            "suggested_price": 49900.0,
+            "margin_abs": 33930.0,
+            "margin_rel": 0.68,
+            "stock": 126.0,
+            "demand_users": 1,
+            "price_position": 0.1875,
+            "peer_cost_median": 27750.0,
+            "demand_units": 46.0,
+            "p_source": "posterior"
+          },
+          {
+            "cluster_id": 828976,
+            "title": "duo cocina especial pv",
+            "k": 1,
+            "s_ci90": [
+              1,
+              1
+            ],
+            "p_le_m": 0.9999,
+            "view_m": 1,
+            "score_m": 5.540080952,
+            "sale_price": 21850.0,
+            "suggested_price": 22000.0,
+            "margin_abs": 150.0,
+            "margin_rel": 0.0068,
+            "stock": 2090.0,
+            "demand_users": 3,
+            "price_position": 0.190476,
+            "peer_cost_median": 40000.0,
+            "demand_units": 10.0,
+            "p_source": "posterior"
+          },
+          {
+            "cluster_id": 896897,
+            "title": "bolso mano libre multifuncional",
+            "k": 1,
+            "s_ci90": [
+              1,
+              1
+            ],
+            "p_le_m": 0.9999,
+            "view_m": 1,
+            "score_m": 5.540080172,
+            "sale_price": 25000.0,
+            "suggested_price": null,
+            "margin_abs": null,
+            "margin_rel": null,
+            "stock": 400.0,
+            "demand_users": 0,
+            "price_position": 0.198276,
+            "peer_cost_median": 36450.0,
+            "demand_units": 0.0,
+            "p_source": "posterior"
+          },
+          {
+            "cluster_id": 825405,
+            "title": "leggings realce pro premium 5828",
+            "k": 1,
+            "s_ci90": [
+              1,
+              1
+            ],
+            "p_le_m": 0.9999,
+            "view_m": 1,
+            "score_m": 5.5301,
+            "sale_price": 18900.0,
+            "suggested_price": 29900.0,
+            "margin_abs": 11000.0,
+            "margin_rel": 0.3679,
+            "stock": 258.0,
+            "demand_users": 0,
+            "price_position": 0.0,
+            "peer_cost_median": 24000.0,
+            "demand_units": 0.0,
+            "p_source": "posterior"
+          },
+          {
+            "cluster_id": 860155,
+            "title": "faja para piernas hinchadas vitality",
+            "k": 1,
+            "s_ci90": [
+              1,
+              1
+            ],
+            "p_le_m": 0.9999,
+            "view_m": 1,
+            "score_m": 5.530098148,
+            "sale_price": 9500.0,
+            "suggested_price": 12000.0,
+            "margin_abs": 2500.0,
+            "margin_rel": 0.2083,
+            "stock": 1728.0,
+            "demand_users": 1,
+            "price_position": 0.018519,
+            "peer_cost_median": 18000.0,
+            "demand_units": 285.0,
+            "p_source": "posterior"
+          }
+        ],
+        "top_new_at_m": [
+          {
+            "cluster_id": 876045,
+            "title": "bichota jarabe",
+            "k": 2,
+            "s_ci90": [
+              1,
+              3
+            ],
+            "p_le_m": 0.9518,
+            "view_m": 3,
+            "score_m": 3.410074138,
+            "sale_price": 20000.0,
+            "suggested_price": 50000.0,
+            "margin_abs": 30000.0,
+            "margin_rel": 0.6,
+            "stock": 2000.0,
+            "demand_users": 0,
+            "price_position": 0.258621,
+            "peer_cost_median": 30000.0,
+            "demand_units": 0.0,
+            "p_source": "posterior"
+          },
+          {
+            "cluster_id": 845544,
+            "title": "agujas crochet set x 22 piezas",
+            "k": 1,
+            "s_ci90": [
+              1,
+              3
+            ],
+            "p_le_m": 0.9513,
+            "view_m": 3,
+            "score_m": 3.32005,
+            "sale_price": 19000.0,
+            "suggested_price": 19100.0,
+            "margin_abs": 100.0,
+            "margin_rel": 0.0052,
+            "stock": 245.0,
+            "demand_users": 0,
+            "price_position": null,
+            "peer_cost_median": 55450.0,
+            "demand_units": 0.0,
+            "p_source": "posterior"
+          },
+          {
+            "cluster_id": 877193,
+            "title": "uniforme de futbol borussia dortmund",
+            "k": 1,
+            "s_ci90": [
+              1,
+              3
+            ],
+            "p_le_m": 0.9506,
+            "view_m": 3,
+            "score_m": 3.32005,
+            "sale_price": 35000.0,
+            "suggested_price": 58000.0,
+            "margin_abs": 23000.0,
+            "margin_rel": 0.3966,
+            "stock": 180.0,
+            "demand_users": 0,
+            "price_position": 0.5,
+            "peer_cost_median": 35000.0,
+            "demand_units": 0.0,
+            "p_source": "posterior"
+          },
+          {
+            "cluster_id": 922168,
+            "title": "uro vital world con invima",
+            "k": 1,
+            "s_ci90": [
+              1,
+              3
+            ],
+            "p_le_m": 0.9507,
+            "view_m": 3,
+            "score_m": 3.31005,
+            "sale_price": 33900.0,
+            "suggested_price": 58000.0,
+            "margin_abs": 24100.0,
+            "margin_rel": 0.4155,
+            "stock": 221.0,
+            "demand_users": 0,
+            "price_position": null,
+            "peer_cost_median": 72500.0,
+            "demand_units": 0.0,
+            "p_source": "posterior"
+          },
+          {
+            "cluster_id": 869640,
+            "title": "disfraz enfermera sex tipo body",
+            "k": 1,
+            "s_ci90": [
+              1,
+              3
+            ],
+            "p_le_m": 0.9518,
+            "view_m": 3,
+            "score_m": 3.30005,
+            "sale_price": 50000.0,
+            "suggested_price": 85000.0,
+            "margin_abs": 35000.0,
+            "margin_rel": 0.4118,
+            "stock": 83.0,
+            "demand_users": 0,
+            "price_position": 0.5,
+            "peer_cost_median": 50000.0,
+            "demand_units": 0.0,
+            "p_source": "posterior"
+          },
+          {
+            "cluster_id": 815514,
+            "title": "tónico capilar crecimiento intensivo kab",
+            "k": 1,
+            "s_ci90": [
+              1,
+              3
+            ],
+            "p_le_m": 0.9513,
+            "view_m": 3,
+            "score_m": 3.210036066,
+            "sale_price": 36790.0,
+            "suggested_price": 44900.0,
+            "margin_abs": 8110.0,
+            "margin_rel": 0.1806,
+            "stock": 644.0,
+            "demand_users": 0,
+            "price_position": 0.639344,
+            "peer_cost_median": 26000.0,
+            "demand_units": 0.0,
+            "p_source": "posterior"
+          },
+          {
+            "cluster_id": 884167,
+            "title": "muñeco volador labubu 619",
+            "k": 2,
+            "s_ci90": [
+              1,
+              4
+            ],
+            "p_le_m": 0.9491,
+            "view_m": 3,
+            "score_m": 2.540085593,
+            "sale_price": 16500.0,
+            "suggested_price": 19500.0,
+            "margin_abs": 3000.0,
+            "margin_rel": 0.15,
+            "stock": 900.0,
+            "demand_users": 0,
+            "price_position": 0.144068,
+            "peer_cost_median": 30000.0,
+            "demand_units": 0.0,
+            "p_source": "posterior"
+          },
+          {
+            "cluster_id": 862259,
+            "title": "body halloween paquete x 3",
+            "k": 2,
+            "s_ci90": [
+              1,
+              4
+            ],
+            "p_le_m": 0.9445,
+            "view_m": 3,
+            "score_m": 2.540084431,
+            "sale_price": 15000.0,
+            "suggested_price": 79990.0,
+            "margin_abs": 34990.0,
+            "margin_rel": 0.4374,
+            "stock": 3282.0,
+            "demand_users": 0,
+            "price_position": 0.155689,
+            "peer_cost_median": 30000.0,
+            "demand_units": 0.0,
+            "p_source": "posterior"
+          },
+          {
+            "cluster_id": 805538,
+            "title": "sueco tejido deysy carriazo",
+            "k": 1,
+            "s_ci90": [
+              1,
+              4
+            ],
+            "p_le_m": 0.9241,
+            "view_m": 3,
+            "score_m": 2.5301,
+            "sale_price": 55400.0,
+            "suggested_price": 89900.0,
+            "margin_abs": 34500.0,
+            "margin_rel": 0.3838,
+            "stock": 102.0,
+            "demand_users": 0,
+            "price_position": 0.0,
+            "peer_cost_median": 63000.0,
+            "demand_units": 0.0,
+            "p_source": "posterior"
+          },
+          {
+            "cluster_id": 843317,
+            "title": "camiseta burda hombre karen",
+            "k": 1,
+            "s_ci90": [
+              1,
+              4
+            ],
+            "p_le_m": 0.9077,
+            "view_m": 3,
+            "score_m": 2.530093333,
+            "sale_price": 22700.0,
+            "suggested_price": 40700.0,
+            "margin_abs": 18000.0,
+            "margin_rel": 0.4423,
+            "stock": 997.0,
+            "demand_users": 0,
+            "price_position": 0.066667,
+            "peer_cost_median": 39000.0,
+            "demand_units": 0.0,
+            "p_source": "posterior"
+          }
+        ]
+      },
+      "4": {
+        "view": 82125,
+        "deliverable": 48410,
+        "deliverable_with_demand": 1533,
+        "deliverable_by_k": {
+          "1": 47169,
+          "2": 1186,
+          "3": 55
+        },
+        "deliverable_new_at_m": 3556,
+        "gate_failed": {
+          "baratija": 23268,
+          "caro_para_su_tipo": 14065,
+          "costo_alto": 5883,
+          "sin_foto": 3346,
+          "sin_stock": 8,
+          "titulo_generico": 6224
+        },
+        "top": [
+          {
+            "cluster_id": 850445,
+            "title": "collar flor tulipan colores + cajaregalo",
+            "k": 1,
+            "s_ci90": [
+              1,
+              1
+            ],
+            "p_le_m": 1.0,
+            "view_m": 1,
+            "score_m": 5.540094074,
+            "sale_price": 10780.0,
+            "suggested_price": 15400.0,
+            "margin_abs": 4620.0,
+            "margin_rel": 0.3,
+            "stock": 1676.0,
+            "demand_users": 1,
+            "price_position": 0.059259,
+            "peer_cost_median": 16500.0,
+            "demand_units": 64.0,
+            "p_source": "posterior"
+          },
+          {
+            "cluster_id": 799328,
+            "title": "tutu de telaraña niñas falda",
+            "k": 1,
+            "s_ci90": [
+              1,
+              1
+            ],
+            "p_le_m": 1.0,
+            "view_m": 1,
+            "score_m": 5.54008375,
+            "sale_price": 14872.0,
+            "suggested_price": 26900.0,
+            "margin_abs": 12028.0,
+            "margin_rel": 0.4471,
+            "stock": 400.0,
+            "demand_users": 0,
+            "price_position": 0.1625,
+            "peer_cost_median": 29500.0,
+            "demand_units": 0.0,
+            "p_source": "posterior"
+          },
+          {
+            "cluster_id": 831710,
+            "title": "lámpara 3d giratoria acrílica",
+            "k": 1,
+            "s_ci90": [
+              1,
+              2
+            ],
+            "p_le_m": 0.9995,
+            "view_m": 1,
+            "score_m": 5.540083626,
+            "sale_price": 17000.0,
+            "suggested_price": 24000.0,
+            "margin_abs": 7000.0,
+            "margin_rel": 0.2333,
+            "stock": 563.0,
+            "demand_users": 0,
+            "price_position": 0.163743,
+            "peer_cost_median": 28000.0,
+            "demand_units": 0.0,
+            "p_source": "posterior"
+          },
+          {
+            "cluster_id": 862682,
+            "title": "herramienta recolectora de fruta",
+            "k": 1,
+            "s_ci90": [
+              1,
+              3
+            ],
+            "p_le_m": 0.994,
+            "view_m": 1,
+            "score_m": 5.54008287,
+            "sale_price": 15900.0,
+            "suggested_price": 15900.0,
+            "margin_abs": 0.0,
+            "margin_rel": 0.0,
+            "stock": 479.0,
+            "demand_users": 1,
+            "price_position": 0.171296,
+            "peer_cost_median": 28800.0,
+            "demand_units": 50.0,
+            "p_source": "posterior"
+          },
+          {
+            "cluster_id": 797684,
+            "title": "amarres plásticos 40 cm tensión 50lb",
+            "k": 1,
+            "s_ci90": [
+              1,
+              2
+            ],
+            "p_le_m": 0.9996,
+            "view_m": 1,
+            "score_m": 5.540082857,
+            "sale_price": 8321.0,
+            "suggested_price": 52245.0,
+            "margin_abs": 43924.0,
+            "margin_rel": 0.1453,
+            "stock": 600.0,
+            "demand_users": 0,
+            "price_position": 0.171429,
+            "peer_cost_median": 15200.0,
+            "demand_units": 0.0,
+            "p_source": "posterior"
+          },
+          {
+            "cluster_id": 811112,
+            "title": "938g reloj pulso bestwin metalico hombre",
+            "k": 1,
+            "s_ci90": [
+              1,
+              1
+            ],
+            "p_le_m": 1.0,
+            "view_m": 1,
+            "score_m": 5.540082075,
+            "sale_price": 40000.0,
+            "suggested_price": null,
+            "margin_abs": null,
+            "margin_rel": null,
+            "stock": 130.0,
+            "demand_users": 0,
+            "price_position": 0.179245,
+            "peer_cost_median": 66000.0,
+            "demand_units": 0.0,
+            "p_source": "posterior"
+          },
+          {
+            "cluster_id": 846153,
+            "title": "135099 base de maquillaje serum 10",
+            "k": 1,
+            "s_ci90": [
+              1,
+              1
+            ],
+            "p_le_m": 1.0,
+            "view_m": 1,
+            "score_m": 5.54008125,
+            "sale_price": 15970.0,
+            "suggested_price": 49900.0,
+            "margin_abs": 33930.0,
+            "margin_rel": 0.68,
+            "stock": 126.0,
+            "demand_users": 1,
+            "price_position": 0.1875,
+            "peer_cost_median": 27750.0,
+            "demand_units": 46.0,
+            "p_source": "posterior"
+          },
+          {
+            "cluster_id": 828976,
+            "title": "duo cocina especial pv",
+            "k": 1,
+            "s_ci90": [
+              1,
+              1
+            ],
+            "p_le_m": 1.0,
+            "view_m": 1,
+            "score_m": 5.540080952,
+            "sale_price": 21850.0,
+            "suggested_price": 22000.0,
+            "margin_abs": 150.0,
+            "margin_rel": 0.0068,
+            "stock": 2090.0,
+            "demand_users": 3,
+            "price_position": 0.190476,
+            "peer_cost_median": 40000.0,
+            "demand_units": 10.0,
+            "p_source": "posterior"
+          },
+          {
+            "cluster_id": 896897,
+            "title": "bolso mano libre multifuncional",
+            "k": 1,
+            "s_ci90": [
+              1,
+              1
+            ],
+            "p_le_m": 1.0,
+            "view_m": 1,
+            "score_m": 5.540080172,
+            "sale_price": 25000.0,
+            "suggested_price": null,
+            "margin_abs": null,
+            "margin_rel": null,
+            "stock": 400.0,
+            "demand_users": 0,
+            "price_position": 0.198276,
+            "peer_cost_median": 36450.0,
+            "demand_units": 0.0,
+            "p_source": "posterior"
+          },
+          {
+            "cluster_id": 825405,
+            "title": "leggings realce pro premium 5828",
+            "k": 1,
+            "s_ci90": [
+              1,
+              1
+            ],
+            "p_le_m": 1.0,
+            "view_m": 1,
+            "score_m": 5.5301,
+            "sale_price": 18900.0,
+            "suggested_price": 29900.0,
+            "margin_abs": 11000.0,
+            "margin_rel": 0.3679,
+            "stock": 258.0,
+            "demand_users": 0,
+            "price_position": 0.0,
+            "peer_cost_median": 24000.0,
+            "demand_units": 0.0,
+            "p_source": "posterior"
+          }
+        ],
+        "top_new_at_m": [
+          {
+            "cluster_id": 851101,
+            "title": "kit x3 crema retardante tiger woods",
+            "k": 2,
+            "s_ci90": [
+              1,
+              4
+            ],
+            "p_le_m": 0.9501,
+            "view_m": 4,
+            "score_m": 3.5200824,
+            "sale_price": 10500.0,
+            "suggested_price": 54900.0,
+            "margin_abs": 39900.0,
+            "margin_rel": 0.6148,
+            "stock": 20194.0,
+            "demand_users": 0,
+            "price_position": 0.176,
+            "peer_cost_median": 21000.0,
+            "demand_units": 0.0,
+            "p_source": "posterior"
+          },
+          {
+            "cluster_id": 925878,
+            "title": "betterbrand mullein 60ml gotero ambar",
+            "k": 1,
+            "s_ci90": [
+              1,
+              4
+            ],
+            "p_le_m": 0.9527,
+            "view_m": 4,
+            "score_m": 3.5101,
+            "sale_price": 8900.0,
+            "suggested_price": 10000.0,
+            "margin_abs": 1100.0,
+            "margin_rel": 0.11,
+            "stock": 468541.0,
+            "demand_users": 0,
+            "price_position": 0.0,
+            "peer_cost_median": 15000.0,
+            "demand_units": 0.0,
+            "p_source": "posterior"
+          },
+          {
+            "cluster_id": 878444,
+            "title": "libro cuidate para crecer ana pérez",
+            "k": 1,
+            "s_ci90": [
+              1,
+              4
+            ],
+            "p_le_m": 0.9503,
+            "view_m": 4,
+            "score_m": 3.5101,
+            "sale_price": 14900.0,
+            "suggested_price": 25900.0,
+            "margin_abs": 11000.0,
+            "margin_rel": 0.4247,
+            "stock": 110.0,
+            "demand_users": 0,
+            "price_position": 0.0,
+            "peer_cost_median": 27000.0,
+            "demand_units": 0.0,
+            "p_source": "posterior"
+          },
+          {
+            "cluster_id": 830797,
+            "title": "lupa 60x aumento celular led luz uv clip",
+            "k": 1,
+            "s_ci90": [
+              1,
+              4
+            ],
+            "p_le_m": 0.9546,
+            "view_m": 4,
+            "score_m": 3.500085088,
+            "sale_price": 17000.0,
+            "suggested_price": 33000.0,
+            "margin_abs": 16000.0,
+            "margin_rel": 0.4848,
+            "stock": 49.0,
+            "demand_users": 0,
+            "price_position": 0.149123,
+            "peer_cost_median": 28000.0,
+            "demand_units": 0.0,
+            "p_source": "posterior"
+          },
+          {
+            "cluster_id": 820775,
+            "title": "limpiador de juguetes elixir neutro 60 m",
+            "k": 2,
+            "s_ci90": [
+              1,
+              4
+            ],
+            "p_le_m": 0.9508,
+            "view_m": 4,
+            "score_m": 3.420071287,
+            "sale_price": 12109.5,
+            "suggested_price": 18150.0,
+            "margin_abs": 6040.5,
+            "margin_rel": 0.3031,
+            "stock": 193.0,
+            "demand_users": 1,
+            "price_position": 0.287129,
+            "peer_cost_median": 17900.0,
+            "demand_units": 0.0,
+            "p_source": "posterior"
+          },
+          {
+            "cluster_id": 828518,
+            "title": "cinta led neon 5mt",
+            "k": 1,
+            "s_ci90": [
+              1,
+              4
+            ],
+            "p_le_m": 0.9501,
+            "view_m": 4,
+            "score_m": 3.420067803,
+            "sale_price": 20000.0,
+            "suggested_price": 28000.0,
+            "margin_abs": 8000.0,
+            "margin_rel": 0.2857,
+            "stock": 70.0,
+            "demand_users": 0,
+            "price_position": 0.32197,
+            "peer_cost_median": 28000.0,
+            "demand_units": 0.0,
+            "p_source": "posterior"
+          },
+          {
+            "cluster_id": 914609,
+            "title": "jarabe potenciador erogan",
+            "k": 2,
+            "s_ci90": [
+              1,
+              4
+            ],
+            "p_le_m": 0.9501,
+            "view_m": 4,
+            "score_m": 3.410078704,
+            "sale_price": 15000.0,
+            "suggested_price": 60000.0,
+            "margin_abs": 45000.0,
+            "margin_rel": 0.7483,
+            "stock": 20000.0,
+            "demand_users": 0,
+            "price_position": 0.212963,
+            "peer_cost_median": 30000.0,
+            "demand_units": 0.0,
+            "p_source": "posterior"
+          },
+          {
+            "cluster_id": 925093,
+            "title": "lemme debloat v l",
+            "k": 1,
+            "s_ci90": [
+              1,
+              4
+            ],
+            "p_le_m": 0.9517,
+            "view_m": 4,
+            "score_m": 3.410078169,
+            "sale_price": 13900.0,
+            "suggested_price": 13900.0,
+            "margin_abs": 0.0,
+            "margin_rel": 0.0,
+            "stock": 231.0,
+            "demand_users": 0,
+            "price_position": 0.21831,
+            "peer_cost_median": 25900.0,
+            "demand_units": 0.0,
+            "p_source": "posterior"
+          },
+          {
+            "cluster_id": 922053,
+            "title": "factor de tranferencia premium 700 gr",
+            "k": 1,
+            "s_ci90": [
+              1,
+              4
+            ],
+            "p_le_m": 0.9513,
+            "view_m": 4,
+            "score_m": 3.410064,
+            "sale_price": 34350.0,
+            "suggested_price": 89900.0,
+            "margin_abs": 55550.0,
+            "margin_rel": 0.6179,
+            "stock": 100.0,
+            "demand_users": 0,
+            "price_position": 0.36,
+            "peer_cost_median": 35000.0,
+            "demand_units": 0.0,
+            "p_source": "posterior"
+          },
+          {
+            "cluster_id": 827429,
+            "title": "dexe champú tinte negro en 5 minutos",
+            "k": 2,
+            "s_ci90": [
+              1,
+              4
+            ],
+            "p_le_m": 0.9529,
+            "view_m": 4,
+            "score_m": 3.41006028,
+            "sale_price": 15000.0,
+            "suggested_price": 45000.0,
+            "margin_abs": 30000.0,
+            "margin_rel": 0.6667,
+            "stock": 1097.0,
+            "demand_users": 0,
+            "price_position": 0.397196,
+            "peer_cost_median": 19900.0,
+            "demand_units": 0.0,
+            "p_source": "posterior"
+          }
+        ]
+      }
+    },
+    "p_source": {
+      "posterior": 140279
+    },
+    "gate": {
+      "reused_from_ranking": 69948,
+      "computed": 70331,
+      "no_members": 0,
+      "not_evaluated": 0,
+      "ranking_version": "ranking-v4f"
+    },
+    "demand": {
+      "clusters_with_demand": 4606,
+      "clusters_with_rotation": 3174
+    },
+    "written": {
+      "written": 140279,
+      "cleared": 0,
+      "missing_rows": 0
+    }
+  },
+  "written": {
+    "created": 144843,
+    "updated": 0,
+    "deleted": 0,
+    "tiers_changed": 0
+  },
+  "top10": [
+    {
+      "rank": 1,
+      "cluster_id": 903935,
+      "title": "inhalador nasal combo forel",
+      "n_suppliers": 1,
+      "n_accounts": 2,
+      "p_low": 0.9989,
+      "p_low_lb": 0.9977,
+      "status": "VERIFIED",
+      "margin": 0.837,
+      "score": 1.0394
+    },
+    {
+      "rank": 2,
+      "cluster_id": 902397,
+      "title": "suplemento hombre vitalidad maca",
+      "n_suppliers": 1,
+      "n_accounts": 2,
+      "p_low": 0.9989,
+      "p_low_lb": 0.9977,
+      "status": "VERIFIED",
+      "margin": 0.657,
+      "score": 1.0382
+    },
+    {
+      "rank": 3,
+      "cluster_id": 906343,
+      "title": "planta ashwagandha polvo natural 100gr",
+      "n_suppliers": 1,
+      "n_accounts": 2,
+      "p_low": 0.9989,
+      "p_low_lb": 0.9977,
+      "status": "VERIFIED",
+      "margin": 0.667,
+      "score": 1.0379
+    },
+    {
+      "rank": 4,
+      "cluster_id": 903937,
+      "title": "forel inhalador portable nasal",
+      "n_suppliers": 1,
+      "n_accounts": 2,
+      "p_low": 0.9989,
+      "p_low_lb": 0.9977,
+      "status": "VERIFIED",
+      "margin": 0.837,
+      "score": 1.0363
+    },
+    {
+      "rank": 5,
+      "cluster_id": 850558,
+      "title": "balinera koy koy dtj",
+      "n_suppliers": 1,
+      "n_accounts": 1,
+      "p_low": 0.9989,
+      "p_low_lb": 0.9977,
+      "status": "VERIFIED",
+      "margin": 0.84,
+      "score": 1.0355
+    },
+    {
+      "rank": 6,
+      "cluster_id": 904336,
+      "title": "crema a + d bebés original tubo 113gr",
+      "n_suppliers": 1,
+      "n_accounts": 2,
+      "p_low": 0.9989,
+      "p_low_lb": 0.9977,
+      "status": "VERIFIED",
+      "margin": 0.51,
+      "score": 1.0351
+    },
+    {
+      "rank": 7,
+      "cluster_id": 905142,
+      "title": "moringa natural 6000mg 180 capsulas",
+      "n_suppliers": 1,
+      "n_accounts": 2,
+      "p_low": 0.9989,
+      "p_low_lb": 0.9977,
+      "status": "VERIFIED",
+      "margin": 0.506,
+      "score": 1.035
+    },
+    {
+      "rank": 8,
+      "cluster_id": 819381,
+      "title": "pin de uñas",
+      "n_suppliers": 1,
+      "n_accounts": 1,
+      "p_low": 0.9989,
+      "p_low_lb": 0.9977,
+      "status": "VERIFIED",
+      "margin": 0.883,
+      "score": 1.0343
+    },
+    {
+      "rank": 9,
+      "cluster_id": 843651,
+      "title": "probioticos 120 billion 36 cepas cfu",
+      "n_suppliers": 1,
+      "n_accounts": 2,
+      "p_low": 0.9989,
+      "p_low_lb": 0.9977,
+      "status": "VERIFIED",
+      "margin": 0.458,
+      "score": 1.0343
+    },
+    {
+      "rank": 10,
+      "cluster_id": 784935,
+      "title": "shampoo + rosemary combo crecimiento",
+      "n_suppliers": 1,
+      "n_accounts": 3,
+      "p_low": 0.9989,
+      "p_low_lb": 0.9977,
+      "status": "VERIFIED",
+      "margin": 0.757,
+      "score": 1.034
+    }
+  ]
+}

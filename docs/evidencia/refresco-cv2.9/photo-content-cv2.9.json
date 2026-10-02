@@ -1,0 +1,20 @@
+{
+  "detector": "foto-siglip-lr-v1",
+  "threshold": 4.0,
+  "embedding_model_version": "siglip-so400m-patch14-384-fp16-v1",
+  "mark": {
+    "detector": "foto-siglip-lr-v1",
+    "pending": 33985,
+    "written": 33985,
+    "orphans_deleted": 0,
+    "dry_run": false,
+    "seconds": 16.2
+  },
+  "summary": {
+    "detector": "foto-siglip-lr-v1",
+    "images": 258361,
+    "images_not_product": 3793,
+    "products": 232089,
+    "products_without_real_photo": 3358
+  }
+}

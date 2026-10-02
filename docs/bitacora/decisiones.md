@@ -3078,3 +3078,12 @@ Formato: **ID · Fecha · Título** → Contexto / Opciones / Decisión / Eviden
 ## D-632 · 2026-10-02 · (propuesta) Pruebas de scripts PowerShell: script plano `*.tests.ps1` con PASS/FAIL mientras Pester sea 3.4
 - **Contexto:** H-652.
 
+
+## D-633 · 2026-10-02 · Se publica `cv2.9`
+- **Contexto:** `cv2.9` (corte T 2026-09-30 15:25, pasada 3 completa) terminó la cadena a las 15:08. Con categorías, tipo-v2 y vend-v1 repetidos (H-655), la cabeza cruzada con Dropi no retrocede frente a `cv2.8` (H-654). Los tests de la API pasan (88).
+- **Decisión:** `publish_build --build cv2.9` (20:33 UTC); se mantiene π = 0.9545, propuesto por el agente-refresco-cv29. `cv2.8` queda `ready`; para volver: `publish_build --build cv2.8`.
+- **Pendiente:**
+  - insumos de Herramientas que tipo-v2 no detecta (disco de lija, placa base, pala) y líneas de letras;
+  - aviso de precio anómalo, p. ej. un celular a 60,000 COP;
+  - los IDs reservados del agente-refresco-cv29 (H-620…629, D-600…609) siguen sin escribir; su evidencia es `docs/evidencia/2026-09-30-refresco-cv2.9.md`.
+- **Estado:** vigente. Actor: orquestador-02oct.

@@ -102,6 +102,7 @@ comprometida libre baja de ≈ 10 GB (H-274).
 | 3.7a | `py manage.py build_clusters_v2 --build cv2.N --bands bands-v3 --dry-run --scorer-version ps2 --supplier-identity sg-v1 --created-before <T> --pairs-build rv2.N --judge-cache-only --summary-json docs/evidencia/<c>/summary-cv2.N-dryrun.json` | 469 s | 10.72 GB | bloque `bands_v3` del resumen (marcadores, pares rescatados `GRAY_PACK_PRICE`) frente a la evidencia de `bands-v3` (D-333) |
 | 3.7 | igual sin `--dry-run` y con `--judge-budget-minutes 60` en vez de `--judge-cache-only` (+ vigilante de abajo) | 4,295 s (juez 3,609 s: 346 pares, 10.4 s/par) | 10.87 GB | % de un solo listado, GRAY, veredictos obsoletos; `build_registry` en `ready` |
 | 3.8 | `py manage.py score_winners_v2 --build cv2.N --pair-scores-version ps2 --ranking ranking-v2m --pi <π> --q-logit-shift 1.73 --json-out docs/evidencia/<c>/winners-cv2.N.json` | 1,383 s | 7.84 GB | candidatos, entregables, `UNVERIFIED`, `candidates_by_basis` |
+| 3.9 | `py manage.py compute_product_categories --only-missing` y `py manage.py compute_category_rollup --build cv2.N` (D-498) | 24 s + 47 s (`cv2.9`) | — | **antes** de `score_type_competition --type-version tipo-v2` y de `score_sellability`: los dos leen `clusters_v2.category_primary`. Sin él, la API filtra 0 filas por categoría y tipo-v2 no ve insumos ni familias (H-655) |
 
 Vigilante del juez (D-341; Git Bash en segundo plano, `L` = log del paso 3.7, `T` = log de tiempos): el juez retiene
 6.8 GB privados del host y la fase siguiente del build llega a 10.9 GB (H-374).
