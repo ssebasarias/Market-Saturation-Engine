@@ -109,7 +109,10 @@ estaban en D-012 (H-145).
 | agente-muestra-votos (muestra variada de ≈ 200 productos para el «Tinder de productos» multiusuario y análisis de acuerdo) | H-635…H-639 | D-615…D-619 | `docs/evidencia/2026-09-30-muestra-votos.md` |
 | agente-tendencias (Google Trends: interés, pendiente, estacionalidad y consultas en ascenso por concepto) | H-640…H-644 | D-620…D-624 | `docs/evidencia/2026-09-30-tendencias.md` |
 | agente-investigacion-anuncios (cómo obtener datos de la Biblioteca de anuncios de Meta y de Mercado Libre de forma enfocada) | H-645…H-649 | D-625…D-629 | `docs/research/08-…` |
-| **libres** | **H-155…H-159, H-177…H-179, H-650 en adelante** | **D-090…D-099, D-135…D-139, D-166…D-169, D-630 en adelante** | — |
+| agente-tendencias-2 (continúa la medición de Trends del 30 sep en `feat/tendencias-2`; usa el rango sin escribir del agente-tendencias) | H-640…H-644 | D-620…D-624 | `docs/evidencia/2026-09-30-tendencias.md` |
+| orquestador-02oct (reanudación de cv2.9, fusiones del 2 oct) | H-653…H-659 | D-633…D-639 | `.claude/HANDOFF.md` |
+| agente-hotfix-vigilante (el vigilante del vectorizador para ante cualquier paso pesado; `embed_titles` sin Ollama sale con error) | H-650…H-652 | D-630…D-632 | `docs/evidencia/2026-10-02-vigilante.md` |
+| **libres** | **H-155…H-159, H-177…H-179, H-660 en adelante** | **D-090…D-099, D-135…D-139, D-166…D-169, D-640 en adelante** | — |
 
 Una sesión nueva pide un rango libre al orquestador (o al dueño) y lo anota en esta tabla **antes** de escribir
 el primer ID. Si dos entradas comparten ID por error (ya pasó con H-003, ver H-146), no se renumera la antigua: se
