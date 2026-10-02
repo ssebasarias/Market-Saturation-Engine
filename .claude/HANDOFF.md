@@ -1,98 +1,62 @@
-# HANDOFF · 2026-09-30 18:10 (hora de Bogotá) — cierre: todo detenido por petición del dueño
+# HANDOFF · 2026-10-02 15:50 (hora de Bogotá) — intermedio, sesión viva
 
-**Escrito por:** orquestador-30sep (Claude Opus 5.5, rama `desarrollo`). A las 17:58 el dueño pidió «páralo de forma
-segura y ya lo reanudaremos en otro día» porque necesitaba el computador libre. Las cifras y el porqué están en
-[`docs/bitacora/`](../docs/bitacora/README.md) (cronología del 30 sep) y en la evidencia de cada rama.
+**Escrito por:** orquestador-02oct (Claude Opus 5.5, rama `desarrollo`). Las cifras y el porqué están en
+[`docs/bitacora/`](../docs/bitacora/README.md): cronología del 2 oct, H-640…H-644, H-650…H-655, D-620…D-622 y D-630…D-633.
 
 ## 1. En una frase
 
-`cv2.8` sigue publicado. `cv2.9` tiene los clústeres construidos (`ready`), pero `score_winners_v2` se cortó en la carga
-y dejó 0 ganadores. Cuatro ramas terminadas esperan fusión y tests. La pasada 3 del scraper terminó completa a las 15:21
-y ya no se lanza una cuarta (memoria `feedback-scraping-cadence`).
+**`cv2.9` está publicado** (D-633, 20:33 UTC) después de cruzar su cabeza con Dropi (H-654). Todas las ramas del 30 sep y
+del 2 oct están fusionadas en `desarrollo`, sin push y con `main` intacto. No queda ningún proceso pesado vivo. El dueño
+tiene que decidir sobre los insumos de Herramientas y el orden por vendibilidad.
 
-## 2. Procesos: ninguno vivo (comprobado a las 18:02–18:06)
+## 2. Procesos vivos (15:50)
 
-| Proceso | Estado | Reanudar |
-|---|---|---|
-| Scraper deep | pasada 3 `completo` (`state.json` start 282,180; 550 páginas, 27,054 nuevos, 0×429) | no relanzar: solo el censo por proveedor y el incremental nocturno, cuando el dueño confirme |
-| Loader | detenido; `raw_data/*.jsonl` vacío (lo último se archivó a las 15:24) | `scripts/ops/flujo/iniciar.ps1 -Solo loader` |
-| Vectorizador y su vigilante `vectorizer_watch.ps1` | detenidos | relanzar solo tras fusionar `fix/vigilante-2` (ahora para ante cualquier paso pesado; H-650, D-630) |
-| `score_winners_v2 --build cv2.9` | detenido a las ≈ 18:03, 0 filas | §4 |
-| API y vite (`:8013`/`:5187` de MSE, `:8024`/`:5194` de tendencias) | detenidos | `iniciar.ps1 -Solo api,web` |
-| Navegador del MCP (sesión de Dropi) | cerrado | el dueño vuelve a iniciar sesión (captura como prueba) |
-| Ollama | sin modelos cargados; la app queda abierta | — |
-| Docker | contenedor `market-saturation-engine-db-1` detenido al cerrar; los de DropTools siguen (no se tocan) | `docker start market-saturation-engine-db-1` |
+| Proceso | Cómo reanudar si muere |
+|---|---|
+| API `:8013` y web `:5187`, que sirven `cv2.9` | `iniciar.ps1 -Solo api` y luego `-Solo web`, un valor por llamada (`-Solo api,web` llega como un solo texto y no lanza nada) |
+| Navegador del MCP: pestaña 0 Dropi con la sesión que el dueño inició a las 13:10; pestaña 1 la UI local | el dueño vuelve a iniciar sesión si caduca (captura como prueba) |
+| Docker: `market-saturation-engine-db-1` y los contenedores de DropTools | `docker start market-saturation-engine-db-1` |
 
-## 3. Ramas por fusionar en `desarrollo` (todas sin push; `main` intacto)
+**Detenidos a propósito:**
+- **Scraper:** la pasada 3 está `completo`; queda el incremental nocturno o el censo por proveedor cuando el dueño confirme.
+- **Loader:** no hay JSONL nuevos.
+- **Vigilante del vectorizador:** ya está corregido (H-650, D-630). Lanzarlo solo cuando haga falta vectorizar productos nuevos:
+  ```
+  powershell -File scripts/ops/vectorizer_watch.ps1 -StartBelowGB 50.5 -StopAboveGB 58.5 -IntervalSec 120
+  ```
 
-| Rama (worktree) | Commits | Qué trae | Ojo |
-|---|---|---|---|
-| `fix/refresco-scorer-memoria` (`mse-wt-refresco-cv29`) | `76dc037`, `77acf7a` | `score_candidate_pairs` con cursor de servidor y `--chunk` (sin él, `ps2` de 16 M de pares se queda sin memoria); evidencia de `cv2.9` | fusionar primero: hace falta para reanudar |
-| `feat/vendibilidad` (`mse-wt-senales`) | `19a40a1`, `71402b6` | `vend-v1`: 4 de las 5 señales (rotación de stock, inventario privado, banda de precio, categoría) y `score_sellability`; H-630…634, D-610…614 | la migración `0034_winner_sellability` ya está aplicada en `mse_dev` |
-| `feat/muestra-votos` (`mse-wt-votos`) | `4ef0347`…`fa7773d` | muestra de 200 productos, `pagina-ids.json`, `votos_analisis.py` y los primeros votos reales (dueño y un comprador); H-635…637, D-615…618 | — |
-| `feat/tendencias` (`mse-wt-tendencias`) | `5f5e28e`…`98480b5` (8) | Google Trends `tr-v1` por concepto, `concept_trends`, `fetch_trends`, bloque en la API; **a medias**: 11 de 60 candidatos medidos, solo 1 con serie útil; Google bloqueó 47 min tras ≈ 95 peticiones en 9 min (ahora 10–16 s entre peticiones); H-640…644 y D-620…624 sin escribir; reanudar con el §0 de su evidencia | trae **otra `0034`** (`0034_concept_trends`, también aplicada en `mse_dev`): hay que añadir una `0035_merge` al fusionar |
+## 3. Hecho hoy
 
-Tras fusionar: `py -m pytest -q` (la última cifra fue de 1,733 passed en `feat/vendibilidad`) y el lint de la bitácora.
+- **Fusiones:**
+  - `fix/refresco-scorer-memoria`, `feat/vendibilidad`, `feat/muestra-votos` y `feat/tendencias`, con la migración
+    `0035_merge_…` aplicada;
+  - `fix/vigilante-2`;
+  - `feat/tendencias-2`.
+- **`cv2.9`:**
+  - la cadena `scripts/ops/flujo/cadena-cv29.sh` corrió de 12:59 a 15:08;
+  - faltaba la categoría de los clústeres (H-655). Se corrió `compute_category_rollup` y se repitieron tipo-v2 y vend-v1;
+  - se añadió el paso 3.9 a la skill `mse-refresco`;
+  - se publicó.
+- **Sondas en Dropi:** 120 en total, ninguna con 429.
+  - **Cabeza por vendibilidad de `cv2.8` (H-653):** 30 de 30 son de consumo personal; solo 9 son únicos de verdad y 7 son falsos únicos.
+  - **Recién llegados a la cabeza de `cv2.9` (H-654):** no hay retroceso.
+- **Trends:** medido en 60 candidatos más la lista manual. Solo el 10–15 % tiene una serie útil, así que queda como dato informativo en la tarjeta (D-620, propuesta).
 
-## 4. Reanudar `cv2.9` (evidencia `docs/evidencia/2026-09-30-refresco-cv2.9.md` §3, en la rama del fix)
+## 4. Pendientes del dueño
 
-1. `docker start market-saturation-engine-db-1`; fusionar el fix. `ps2` de `rv2.4` ya está escrito en la BD.
-2. `py manage.py score_winners_v2 --build cv2.9 --pair-scores-version ps2 --ranking ranking-v4f --explorer
-   --explorer-gate ranking-v4f --pi 0.9545 --q-logit-shift 1.87 --json-out docs/evidencia/refresco-cv2.9/winners-cv2.9.json`.
-   Lánzalo con `Start-Process`, porque las tareas en segundo plano mueren a los 30 min.
-3. Después, en este orden:
-   - `mark_photo_content`;
-   - `score_type_competition`, primero con tipo-v1 y luego con `--type-version tipo-v2`;
-   - `score_concept_competition --scope explorer`;
-   - `score_brand_competition`;
-   - `mark_vigencia`;
-   - `score_sellability --build cv2.9 --version vend-v1`, con `feat/vendibilidad` fusionada;
-   - los informes, `cabeza_api.py` y `pytest tests/test_api_v2.py`.
-4. **No publicar** sin la verificación en Dropi de la cabeza de `cv2.9` (D-575); necesita que el dueño inicie sesión.
-   Después, mandar al dueño el antes y el después con capturas.
-5. Revisar dos decisiones del agente:
-   - π = 0.9545 en vez de 0.9815, porque 7,868 listados no salieron en ninguna pasada;
-   - no se hizo juez en vivo ni dry-run.
+1. **Insumos de Herramientas:** ¿el balde recolector, la careta, el cautín, el disco de lija y la pala cuentan como insumo
+   (D-594)? Con su sí, se amplía tipo-v2.
+2. **Orden por vendibilidad:** ¿se añade a la UI, combinado con el filtro de concepto y la sonda Clásica (H-653)?
+3. **Censo por proveedor:** confirmar la rama del censo (DropTools) y la prueba con 3 proveedores.
+4. **Meta (research 08):** quién consulta y cuántas horas; confirmar que no se automatiza; la prueba de Dropkiller.
+5. **Votos:** los del dropshipper en la página del Tinder (https://claude.ai/artifact/EgcXMnPTWb5sRNtR6THFPC). Hoy hay 2
+   votantes (dueño y comprador).
 
-   Los IDs H-620…629 y D-600…609 están reservados y aún no se han escrito.
+## 5. Ideas sin lanzar (esperan decisión o turno)
 
-## 5. Incidentes del día
-
-- **Tareas largas:** las tareas en segundo plano de Bash/PowerShell de esta sesión mueren a los 30 min. Los procesos
-  largos se lanzan desacoplados con `scripts/ops/flujo/iniciar.ps1` o con `Start-Process`.
-- **Vigilante del vectorizador:**
-  - relanzó el vectorizador a las 17:50 con `score_winners_v2` en marcha;
-  - solo lo para si el commit pasa de 58.5 GB y no reconoce `score_candidate_pairs`;
-  - el vectorizador inactivo retiene 4.9–6.7 GB de RAM y ≈ 3 GB de VRAM.
-
-  Hay que arreglarlo antes de volver a usarlo: que pare ante cualquier paso pesado.
-- **`embed_titles`:** sale con rc 0 sin escribir nada cuando Ollama no está corriendo (pasó tras el reinicio del PC).
-
-## 6. Páginas publicadas (artifacts)
-
-- **«¿Lo venderías?»** (Tinder de productos): https://claude.ai/artifact/EgcXMnPTWb5sRNtR6THFPC. Es pública con
-  el enlace.
-  - Colecciones de la base de datos: `votos` (automático, solo con invitados), `externos` (códigos pegados en el panel
-    del dueño).
-  - Votos recibidos: dueño y Sergio (comprador), en `docs/evidencia/muestra-votos/votos-reales/`.
-  - Pendiente: los votos del dropshipper.
-  - Análisis: `votos_analisis.py --votos <códigos/CSV>`.
-  - Mejora ofrecida al dueño sin respuesta: guardar el tiempo por voto.
-- **Verificación en Dropi del 30 sep:** https://claude.ai/artifact/9xyqSnFC6Vuuc1YdTYRoHX (versión 3).
-
-## 7. Pendientes del dueño
-
-1. D-594 y la pregunta de vendibilidad: ¿el balde recolector, la careta de soldar y el cautín son insumos?
-2. Confirmar el uso de la rama del censo por proveedor (DropTools) y la prueba con 3 proveedores.
-3. Meta (research 08): quién consulta y cuántas horas; confirmar que no se automatiza; prueba de Dropkiller.
-4. La banda de precio: `vend-v1` usa 15–60k con peso 0.25; en Belleza va al revés.
-5. Memoria de Docker/WSL: sin cerrar Docker Desktop quedaban 1.9 GB libres de 15.3.
-
-## 8. Primer paso de la sesión siguiente
-
-Aplicar la skill `mse-handoff` §2. Luego:
-1. `docker start market-saturation-engine-db-1`;
-2. fusionar las ramas de §3 en ese orden, con la `0035_merge`, y correr los tests;
-3. reanudar `cv2.9` (§4);
-4. pedir al dueño el login de Dropi para la verificación de la cabeza;
-5. sumar los votos nuevos del Tinder.
+- **Aviso de precio anómalo:** p. ej. un «xiaomi redmi note 15» a 60k en `cv2.9`, cuando Dropi lo vende a 750k.
+- **Trends:**
+  - D-621: una segunda consulta escrita a mano para los héroes;
+  - D-622: que `fetch_trends` pare tras dos 429 seguidos;
+  - H-643 y H-644: verificar el artefacto de las series escasas y la temporada.
+- **IDs sin escribir:** H-620…629 y D-600…609 del agente-refresco-cv29; la evidencia está en `2026-09-30-refresco-cv2.9.md`.
