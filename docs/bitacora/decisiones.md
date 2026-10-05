@@ -3171,6 +3171,13 @@ Formato: **ID · Fecha · Título** → Contexto / Opciones / Decisión / Eviden
   - Añadir `score_exito --build <b>` a la cadena de refresco, después de vend-v1 (paso nuevo de la skill
     `mse-refresco`, que este agente no editó).
 - **Costo:** 10–25 s por build. **Estado:** propuesta.
+- **Adenda 16:13 (exito-v1, propuesta):** `exito-v1` = reglas sobre la etiqueta graduada (0.75·dueño +
+  0.25·dropshipper; el comprador fuera) × INVIMA de `exito-v0.1` × concepto (alto ×0.9, saturado ×0.8), el factor más
+  fuerte de la rejilla que empata con v0.1 en los votos (AUC dueño 0.751, p5 0.734; C graduada 0.715; permutación
+  p = 0.005) con menos conceptos llenos en la cabeza (1 de 48 frente a 5). Escrito en `cv2.9`; es la versión por
+  defecto de `score_exito` y lo que lee `?orden=exito`. Antes de darlo por mejor: sondear en Dropi los 11 recién
+  llegados a los 20 primeros (casi todos por INVIMA declarado). Evidencia:
+  [2026-10-05-exito-v1](../evidencia/2026-10-05-exito-v1.md).
 
 ## D-647 · 2026-10-05 · (propuesta) Mezcla por categoría en el orden «éxito»: `exito_score / √k`
 - **Contexto:** H-668 (2,376 empates de Bienestar al frente del orden puro).

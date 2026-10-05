@@ -3489,6 +3489,9 @@ Evidencia: `docs/evidencia/refresco-cv2.9/cabeza-api-cv2.8-vs-cv2.9.md` (`cabeza
   dueño, 79 % en Bienestar y 8 % en Herramientas.
 - Con dos votantes no se puede saber cuál criterio se parece más al de un dropshipper; falta ese votante.
 - Evidencia: [§3](../evidencia/2026-10-05-exito.md).
+- **Adenda 16:02 (exito-v1):** el dropshipper (10 sí, 23 dudas) confirma al dueño: 8 de sus 10 sí son sí del dueño.
+  Una etiqueta graduada (0.75·dueño + 0.25·dropshipper) empata con la del dueño (C graduada 0.721 las dos; AUC frente
+  al dropshipper 0.777 con v0.1). Evidencia: [exito-v1 §2](../evidencia/2026-10-05-exito-v1.md).
 
 ## H-667 · 2026-10-05 · [Votos] Tasas de sí del dueño: consumo personal arriba, moda, deportes y bebé abajo; el costo alto y el catálogo restan
 - Categoría (Wilson 95 %): Bienestar 11/14 (0.79), Salud 6/11, Belleza 10/20, Mascotas 3/7, otras 6/15; Hogar 4/24,
@@ -3508,6 +3511,11 @@ Evidencia: `docs/evidencia/refresco-cv2.9/cabeza-api-cv2.8-vs-cv2.9.md` (`cabeza
   deportes**. Ferretería y variedades: 0 en las dos (el defecto ya quita catálogo e insumos). Coinciden 0 de 20.
 - El #8 («torox vigorizante», Sex Shop) entra con la tasa global: la muestra excluyó las categorías adultas.
 - Evidencia: [§5](../evidencia/2026-10-05-exito.md), `docs/evidencia/exito/cabeza-cv2.9.md`.
+- **Adenda 16:02 (exito-v1, merece ID propio; rango agotado):** de los 8 «concepto lleno» de la sonda H-675, ninguno
+  es `high` ni `saturated` en `concept_level` (6 `low`, 2 `mid`): la consulta de concepto-v1 es demasiado literal
+  («hair care» para el minoxidil). Un factor sobre `concept_level` no corrige H-675; el factor solo baja lo que
+  concepto-v1 ya ve lleno. Con los votos, el a priori 0.7/0.5 cuesta 0.024 de AUC del dueño (el dueño no ve la
+  competencia al votar); 0.9/0.8 empata (−0.008). Evidencia: [exito-v1 §2–3](../evidencia/2026-10-05-exito-v1.md).
 
 ## H-669 · 2026-10-05 · [Orden] `score_exito` puntúa `cv2.9` en 10–25 s y la API responde en ≈ 6.8 s con la mezcla (5.6 s el orden por defecto)
 - 144,843 filas; una sola consulta y un `UPDATE` por lote de 5,000. Idempotente (test y dos corridas seguidas).
