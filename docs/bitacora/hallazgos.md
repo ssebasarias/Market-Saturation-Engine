@@ -3632,3 +3632,8 @@ Evidencia: [`2026-10-05-sonda-exito.md`](../evidencia/2026-10-05-sonda-exito.md)
 - El #23 (Well Fresh) quedó `ok` con 0 tiendas porque su consulta no estaba en el archivo de resultados; con su
   consulta tiene 2 competidores vivos. Corregido: si ninguna consulta responde, el producto queda `fallido` (no medido)
   y la API no muestra bloque. Evidencia: [§5](../evidencia/2026-10-05-competencia.md).
+
+## H-676 — `concept_level` no ve los conceptos llenos que la sonda encontró en Dropi; `/dev/shm` de 64 MB rompe las consultas paralelas (2026-10-05, orquestador-05oct)
+
+- **Concepto:** de los 8 productos con el concepto lleno según la sonda de H-675, ninguno tiene `concept_level` alto o saturado (6 son `low` y 2 `mid`). La consulta de concepto-v1 es demasiado literal; por ejemplo, busca «hair care» para el minoxidil. El arreglo va en la medición del concepto (concepto-v2), no en el orden. Fuente: agente-exito, `docs/evidencia/2026-10-05-exito-v1.md`.
+- **Base de datos:** el contenedor `market-saturation-engine-db-1` tiene `/dev/shm` de 64 MB, y las consultas paralelas de la lista fallan con «could not resize shared memory segment». Se aplicó `ALTER DATABASE mse_dev SET max_parallel_workers_per_gather = 0` (reversible con `RESET`). El arreglo de fondo es `shm_size` en el compose al recrear el contenedor; queda como acción del dueño o de una ventana sin procesos.
