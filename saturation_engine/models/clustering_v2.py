@@ -262,6 +262,15 @@ class WinnerV2(models.Model):
     # Valores crudos de cada señal (unidades, días, usuarios, costo, categoría, afinidad), pesos e insignias.
     sellability_breakdown = models.JSONField(null=True, blank=True)
 
+    # ── orden «éxito» ``exito-v0`` (agente-exito; H-665…H-669, D-645…D-649, propuestas) ───────────────────────
+    # Nulos = build no medido (``score_exito``). No cambian el orden por defecto ni los filtros: la API ordena por
+    # ``exito_score`` solo con ``?orden=exito``, dentro de lo que ya pasa los filtros (services/winners_v2/exito).
+    # 100·P(sí del dueño) estimada con los votos del «Tinder de productos» (reglas o modelo, según exito_params).
+    exito_score = models.FloatField(null=True, blank=True)
+    exito_version = models.CharField(max_length=16, null=True, blank=True)
+    # Partes (tasa de la categoría, factores o contribuciones del modelo) y «por_que», el comentario de la tarjeta.
+    exito_breakdown = models.JSONField(null=True, blank=True)
+
     class Meta:
         db_table = "winners_v2"
         indexes = [

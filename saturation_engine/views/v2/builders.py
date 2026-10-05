@@ -430,6 +430,16 @@ def winner_sellability(w: WinnerV2 | None) -> dict | None:
     }
 
 
+def winner_exito(w: WinnerV2 | None) -> dict | None:
+    """Orden «éxito» ``exito-v0`` (agente-exito, propuesta): 0–100 = 100·P(sí del dueño) estimada con los votos del
+    «Tinder de productos», y el comentario «por qué». Solo ordena con ``?orden=exito``. None = build no medido
+    (``score_exito``)."""
+    if w is None or getattr(w, "exito_version", None) is None:
+        return None
+    bd = w.exito_breakdown if isinstance(w.exito_breakdown, dict) else {}
+    return {"version": w.exito_version, "score": w.exito_score, "por_que": bd.get("por_que"), "breakdown": bd}
+
+
 def _trend_options(w: WinnerV2, title: str | None) -> tuple[list[str], bool]:
     """(consultas de Trends del ganador, tiene concepto): ver ``services/trends/queries.trend_queries``."""
     concept = [str(q) for q in (getattr(w, "concept_queries", None) or [])]
@@ -481,6 +491,7 @@ def winner_detail(w: WinnerV2 | None, ot: OptionalTables | None = None) -> dict 
         "last_seen_max": w.last_seen_max,
         "brand_competition": winner_brand(w),
         "sellability": winner_sellability(w),
+        "exito": winner_exito(w),
         "trends": trends,
     }
 
@@ -611,6 +622,8 @@ def winner_cards(winners: Sequence[WinnerV2], ot: OptionalTables, *, m: int | No
                 "last_seen_max": w.last_seen_max,
                 # vendibilidad vend-v1 (agente-senales, propuesta); None = build no medido (score_sellability)
                 "sellability": winner_sellability(w),
+                # orden «éxito» exito-v0 (agente-exito, propuesta); None = build no medido (score_exito)
+                "exito": winner_exito(w),
                 # Google Trends tr-v1 (agente-tendencias, D-620…D-624); None = sin consulta medida. No cambia el orden
                 "trends": trends.get(w.pk),
             }

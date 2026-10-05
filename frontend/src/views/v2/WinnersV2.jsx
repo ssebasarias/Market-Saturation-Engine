@@ -15,7 +15,7 @@ import { Search, Users, Trophy } from 'lucide-react'
 import { fetchOverviewV2, fetchWinnersV2 } from '../../api.js'
 import ClusterDrawer from './ClusterDrawer.jsx'
 import {
-  DEFAULT_MIN_MARGIN, EXPLORER_ORDERINGS, ExplorerCard, ExplorerHelp, MarkupWarning, PriceAnomalyWarning, MIN_MARGIN_OPTIONS, MIN_MARGIN_PCT_OPTIONS, MIN_P_OPTIONS,
+  DEFAULT_MIN_MARGIN, EXPLORER_ORDERINGS, ExplorerCard, ORDEN_OPTIONS, ExplorerHelp, MarkupWarning, PriceAnomalyWarning, MIN_MARGIN_OPTIONS, MIN_MARGIN_PCT_OPTIONS, MIN_P_OPTIONS,
   NivelHeader, NivelResumen, POSITION_OPTIONS, SEEN_OPTIONS, SupplierChips, TodosHelp, TYPE_LEVEL_OPTIONS, typeCountLabel,
   CONCEPT_LEVEL_OPTIONS, conceptCountLabel,
 } from './SaturationExplorer.jsx'
@@ -121,10 +121,20 @@ export default function WinnersV2() {
   })
   const setView = (v) => {
     setMaxSup(v); setSeen('')
-    setSearchParams(v === '' ? { vista: 'tester' } : v === 'todos' ? {} : { vista: v }, { replace: true })
+    const keep = searchParams.get('orden') === 'exito' ? { orden: 'exito' } : {}
+    setSearchParams(v === '' ? { vista: 'tester' } : v === 'todos' ? keep : { vista: v, ...keep }, { replace: true })
   }
   // D-541 (propuesta): dentro de la misma seguridad, primero los conceptos que venden menos proveedores
   const [xOrdering, setXOrdering] = useState('score_concept')
+  // Orden «éxito» exito-v0 (agente-exito, propuesta D-646): opcional; el defecto no cambia. ?orden=exito en la URL.
+  const [orden, setOrdenState] = useState(() => (searchParams.get('orden') === 'exito' ? 'exito' : ''))
+  const setOrden = (v) => {
+    setOrdenState(v)
+    const next = new URLSearchParams(searchParams)
+    if (v) next.set('orden', v); else next.delete('orden')
+    setSearchParams(next, { replace: true })
+  }
+  const exito = orden === 'exito'
   const [onlyValue, setOnlyValue] = useState(true) // "solo con valor": the value gate of the build (no trinkets)
   const [minP, setMinP] = useState('')
   const [minMargin, setMinMargin] = useState(DEFAULT_MIN_MARGIN)
@@ -160,7 +170,7 @@ export default function WinnersV2() {
   useEffect(() => { fetchOverviewV2().then(setOv).catch(() => setOv(null)) }, [])
   useEffect(() => { setPage(1) }, [dq, status, basis, tier, dominio, categoriaParam, ordering, candidate, deliverable,
     maxSup, xOrdering, onlyValue, minP, minMargin, minMarginPct, maxPosition, dMinPrice, dMaxPrice, seen, scopeAll,
-    typeLevel, conceptLevel, withCatalog, withInsumo, typeGroup, hideDescartable, hideNoVistos])
+    typeLevel, conceptLevel, withCatalog, withInsumo, typeGroup, hideDescartable, hideNoVistos, orden])
   useEffect(() => {
     // Cancel the previous request: a slower answer (or the 404 of page N with new filters, before the
     // page resets to 1) must not overwrite the newer one (H-195).
@@ -179,7 +189,7 @@ export default function WinnersV2() {
           exclude_insumo: !withInsumo && withCatalog && !typeGroup ? 1 : undefined,
           concept_level: conceptLevel || undefined,
           deliverable: hideDescartable ? 1 : undefined,
-          vigentes: hideNoVistos ? 1 : undefined, page,
+          vigentes: hideNoVistos ? 1 : undefined, orden: exito ? 'exito' : undefined, page,
         }
       : explorer
       ? {
@@ -194,7 +204,7 @@ export default function WinnersV2() {
           group_catalog: withCatalog && !typeGroup ? 1 : undefined,
           include_insumo: withInsumo && !withCatalog && !typeGroup ? 1 : undefined,
           exclude_insumo: !withInsumo && withCatalog && !typeGroup ? 1 : undefined,
-          vigentes: hideNoVistos ? 1 : undefined, page,
+          vigentes: hideNoVistos ? 1 : undefined, orden: exito ? 'exito' : undefined, page,
         }
       : { q: dq, status, basis, tier, dominio, ordering, candidate, deliverable, page }
     fetchWinnersV2(params, { signal: ctrl.signal })
@@ -207,7 +217,7 @@ export default function WinnersV2() {
     return () => ctrl.abort()
   }, [dq, status, basis, tier, dominio, categoriaParam, ordering, candidate, deliverable, page, explorer, todos, maxSup,
     xOrdering, onlyValue, minP, minMargin, minMarginPct, maxPosition, dMinPrice, dMaxPrice, seen, scopeAll,
-    typeLevel, conceptLevel, withCatalog, withInsumo, typeGroup, hideDescartable, hideNoVistos])
+    typeLevel, conceptLevel, withCatalog, withInsumo, typeGroup, hideDescartable, hideNoVistos, orden])
 
   // Chip counts (meta.explorer_counts) with the explorer's value filters, in both modes: one small request
   // (not for "todos": it has its own meta.nivel_resumen, fetched with the main list — no max_suppliers to send).
@@ -258,13 +268,26 @@ export default function WinnersV2() {
           <button type="button" className="v2-link" onClick={() => setTypeGroup(null)}>✕ volver a la lista</button>
         </div>
       )}
-      {todos && <NivelResumen resumen={data?.nivel_resumen} page={page} onJump={setPage} />}
+      {todos && !exito && <NivelResumen resumen={data?.nivel_resumen} page={page} onJump={setPage} />}
+      {(todos || explorer) && exito && (
+        <div className="sx-group-banner sx-exito-banner">
+          Orden <b>«éxito»</b> (propuesta): primero lo que más probablemente dirías que vendes, según tus votos del
+          Tinder de productos (categoría, vendibilidad y tipo). Solo reordena lo que ya pasa los filtros: 1–4
+          proveedores vistos, compuerta de valor aprobada{!withCatalog ? ', sin tipos de catálogo' : ''}{!withInsumo ? ' ni insumos' : ''}.
+          {data && !data.exito_version && <> Este build todavía no tiene el puntaje (score_exito).</>}
+          <button type="button" className="v2-link" onClick={() => setOrden('')}>✕ volver al orden por defecto</button>
+        </div>
+      )}
 
       {todos ? (
         <div className="toolbar v2-toolbar sx-toolbar">
           <label className="v2-search"><Search size={15} />
             <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Buscar producto…" />
           </label>
+          <select value={orden} onChange={(e) => setOrden(e.target.value)} aria-label="Orden de la lista"
+            title="«Éxito» (propuesta): ordena por la probabilidad de que digas «sí, lo vendería», aprendida de tus votos. Solo reordena lo que ya pasa los filtros (1–4 proveedores, con valor, sin catálogo ni insumos)">
+            {ORDEN_OPTIONS.map(([v, l]) => <option key={v} value={v}>{l}</option>)}
+          </select>
           <MultiSelect
             ariaLabel="Categoría"
             placeholder="Todas las categorías"
@@ -376,8 +399,10 @@ export default function WinnersV2() {
               {TYPE_LEVEL_OPTIONS.map(([v, l]) => <option key={v} value={v}>Competencia del tipo: {l}{typeCountLabel(v, data?.type_counts)}</option>)}
             </select>
           )}
-          <select value={xOrdering} onChange={(e) => setXOrdering(e.target.value)} aria-label="Orden">
+          <select value={exito ? 'exito' : xOrdering} aria-label="Orden"
+            onChange={(e) => { if (e.target.value === 'exito') { setOrden('exito') } else { setOrden(''); setXOrdering(e.target.value) } }}>
             {EXPLORER_ORDERINGS.map(([v, l]) => <option key={v} value={v}>Orden: {l}</option>)}
+            <option value="exito">Orden: éxito — lo que más probablemente venderías</option>
           </select>
           <label className="v2-check" title="Compuerta de valor del build. Con ranking-v4: sin costo, costo > $150.000, baratija (no cubre un pedido contraentrega), el doble o más que sus parecidos, sin stock, título genérico o sin foto">
             <input type="checkbox" checked={onlyValue} onChange={(e) => setOnlyValue(e.target.checked)} />solo con valor</label>
@@ -440,9 +465,9 @@ export default function WinnersV2() {
         <div className={`grid ${loading ? 'v2-dim' : ''}`}>
           {data.results.map((w, i) => (
             <Fragment key={w.winner_id}>
-              {todos && (i === 0 || data.results[i - 1].nivel !== w.nivel) && <NivelHeader label={w.nivel_label} />}
+              {todos && !exito && (i === 0 || data.results[i - 1].nivel !== w.nivel) && <NivelHeader label={w.nivel_label} />}
               {(explorer && w.explorer) || todos
-                ? <ExplorerCard w={w} m={todos ? null : Number(maxSup)} onOpen={setOpen}
+                ? <ExplorerCard w={w} m={todos ? null : Number(maxSup)} onOpen={setOpen} showExito={exito}
                     onOpenGroup={(g) => setTypeGroup({ id: g.id, noun: g.noun, label: g.label })} />
                 : <WinnerCard w={w} onOpen={setOpen} />}
             </Fragment>
