@@ -2,6 +2,7 @@
 
 * ``GET``: filas de ``ad_probes`` (``?query=``, ``?cluster_id=``, ``?limit=``, de la más nueva a la más vieja).
 * ``POST``: una persona anota lo que vio en la Biblioteca (cuerpo en ``services/meta/probe.clean_probe``).
+``/api/v2/meta/queue/``: ``GET`` la cola pendiente (``?limit=``); ``POST {query, action: saltar|reabrir}``.
 La lista de trabajo (los primeros del orden «éxito» sin consultar) es ``manage.py meta_worklist``.
 
 Nada de aquí llama a Meta; solo guarda lo que escribió la persona (research 08, H-646). No cambia ningún orden ni filtro.
@@ -16,6 +17,7 @@ from rest_framework.views import APIView
 from saturation_engine._compat.permissions import IsAdminRole
 from saturation_engine.models import AdProbe
 from saturation_engine.services.meta import probe as mp
+from saturation_engine.services.meta import queue as mq
 from saturation_engine.services.trends.queries import query_key
 
 
@@ -50,5 +52,27 @@ class AdProbesView(APIView):
             user = getattr(request, "user", None)
             clean["probed_by"] = (getattr(user, "get_username", lambda: "")() or "")[:80]
         row = AdProbe.objects.create(**clean)
+        mq.mark(row.query, "hecha")  # D-675: la consulta anotada sale de la cola
         block = mp.meta_block(row.query, None, mp.probes_by_query([row.query]).get(row.query))
         return Response({**mp.probe_dict(row), "query": row.query, "meta": block}, status=status.HTTP_201_CREATED)
+
+
+class AdProbeQueueView(APIView):
+    """Cola diaria de la sonda (D-675, propuesta): la arma ``manage.py meta_queue``; aquí solo se lee y se salta."""
+
+    permission_classes = [IsAdminRole]
+
+    def get(self, request):
+        items = mq.pending_items(_int(request.query_params.get("limit"), 100, 1, 500))
+        from saturation_engine.models import AdProbeQueue
+
+        counts = {s: AdProbeQueue.objects.filter(status=s).count() for s, _ in AdProbeQueue.STATUS}
+        return Response({"version": mp.META_VERSION, "pending": counts["pendiente"], "counts": counts,
+                         "results": items})
+
+    def post(self, request):
+        q, action = request.data.get("query"), str(request.data.get("action") or "")
+        if not q or action not in ("saltar", "reabrir"):
+            return Response({"errors": {"detail": "Hace falta query y action (saltar o reabrir)."}}, status=400)
+        n = mq.mark(q, "saltada" if action == "saltar" else "pendiente")
+        return Response({"updated": n})

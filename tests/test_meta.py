@@ -164,3 +164,68 @@ def test_worklist_takes_unconsulted_in_exito_order_without_repeats():
     assert s.calls[0][1]["orden"] == "exito" and s.calls[0][0] == "http://api/api/v2/winners/"
     assert [r["cluster_id"] for r in pending_cards("http://api", n=2, skip=1, session=FakeSession())] == [4, 5]
     assert len(pending_cards("http://api", n=1, session=FakeSession())) == 1
+
+
+# ── cola diaria (D-675) ──────────────────────────────────────────────────────
+def _card(i, q, consulted=False):
+    return {"cluster_id": i, "winner_id": 100 + i, "canonical_title": f"P{i}", "category_primary": "Hogar",
+            "build_version": "cv2.9", "concept_competition": {"level": "low"}, "exito": {"score": 90 - i},
+            "meta": {"query": q, "consulted": consulted, "url": mp.library_url(q)}}
+
+
+def _pages(cards):
+    def gen(params):
+        assert params["orden"] == "exito" and "saturated" not in params["concept_level"]
+        yield cards[:3]
+        yield cards[3:]
+    return gen
+
+
+@pytest.mark.django_db
+def test_queue_fills_n_skips_consulted_and_keeps_state_between_runs():
+    from saturation_engine.models import AdProbe, AdProbeQueue
+    from saturation_engine.services.meta import queue as mq
+
+    cards = [_card(i, f"producto {i}", consulted=(i == 2)) for i in range(1, 8)]
+    r = mq.refresh_queue(3, pages=_pages(cards))
+    assert r["pending"] == 3 and r["added"] == 3
+    assert [x["query"] for x in mq.pending_items()] == ["producto 1", "producto 3", "producto 4"]
+    assert mq.refresh_queue(3, pages=_pages(cards))["added"] == 0  # idempotente
+    AdProbe.objects.create(query="producto 1", advertisers=2)  # anotada por otra vía
+    mq.mark("producto 3", "saltada")
+    r = mq.refresh_queue(3, pages=_pages(cards))
+    assert r["done"] == 1 and r["pending"] == 3
+    assert [x["query"] for x in mq.pending_items()] == ["producto 4", "producto 5", "producto 6"]  # lo saltado no vuelve
+    assert AdProbeQueue.objects.get(query="producto 1").status == "hecha"
+    assert mq.pending_items()[0]["url"].startswith("https://www.facebook.com/ads/library/?")
+
+
+@pytest.mark.django_db
+class MetaQueueApiTests(V2Base):
+    def test_inprocess_queue_excludes_saturated_follows_exito_and_posting_a_probe_closes_the_item(self):
+        from saturation_engine.models import WinnerV2
+        from saturation_engine.services.meta import queue as mq
+
+        for w, view in ((self.w_fountain, 1), (self.w_brush, 2)):
+            WinnerV2.objects.filter(pk=w.pk).update(gate_passed=True, sat_view_m=view, explorer_version="sat-v1",
+                                                    value_score=0.2, type_kind="hero", concept_level="low",
+                                                    concept_version="concepto-v1", concept_suppliers=2)
+        before = self.client.get("/api/v2/winners/?orden=exito").json()
+        assert before["results"], before
+        r = mq.refresh_queue(20)
+        assert r["pending"] >= 1
+        items = self.client.get("/api/v2/meta/queue/").json()
+        assert items["pending"] == r["pending"]
+        first = items["results"][0]
+        assert first["url"].startswith("https://www.facebook.com/ads/library/?") and first["status"] == "pendiente"
+        ids = [c["cluster_id"] for c in before["results"]]
+        queued = [x["cluster_id"] for x in items["results"]]
+        assert queued == [c for c in ids if c in queued]  # mismo orden «éxito»
+        assert self.client.post("/api/v2/meta/probes/", {"query": first["query"], "advertisers": 1},
+                                format="json").status_code == 201
+        assert self.client.get("/api/v2/meta/queue/").json()["pending"] == r["pending"] - 1
+        second = self.client.get("/api/v2/meta/queue/").json()["results"][0]
+        assert self.client.post("/api/v2/meta/queue/", {"query": second["query"], "action": "saltar"},
+                                format="json").json()["updated"] == 1
+        assert self.client.post("/api/v2/meta/queue/", {"query": "x"}, format="json").status_code == 400
+        assert WinnerV2.objects.count() > 0
