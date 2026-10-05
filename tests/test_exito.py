@@ -35,6 +35,15 @@ def test_category_group_and_cost_band():
     assert ex.cost_band(None) is None and ex.cost_band(0) is None
 
 
+def test_adult_categories_take_the_global_rate():
+    assert ex.category_group("Sex Shop") == "adulto" and ex.category_group("Bienestar sexual") == "adulto"
+    params = {**RULES, "counts": {"cat": {"adulto": [0, 0], "bienestar": [7, 10]}}, "cat_rate": {
+        **RULES["cat_rate"], "adulto": 0.25}}
+    p, parts = ex.score_rules({"category_primary": "Sex Shop", "sellability_score": 40, "type_kind": "none"}, params)
+    assert parts["cat_votada"] is False and parts["cat_rate"] == 0.25
+    assert "sin votos" in ex.score_row({"cluster_id": 1, "category_primary": "Sex Shop"}, params).breakdown["por_que"]
+
+
 def test_features_are_one_hot_and_complete():
     f = ex.features({"category_primary": "Belleza", "cost": 30_000, "sellability_score": 50, "type_kind": "hero",
                      "concept_level": "low", "gate_passed": True, "sat_view_m": 1, "brand_suppliers": 3,
@@ -149,6 +158,22 @@ class ExitoApiTests(V2Base):
         assert d["ordering"] == "exito" and d["orden"] == "exito" and d["exito_version"] == ex.EXITO_VERSION
         assert d["exito_filtros"] == {"gate_passed": True, "min_suppliers": 1, "max_suppliers": 4}
         assert d["results"][0]["exito"]["por_que"].startswith("Bienestar")
+
+    def test_orden_exito_mixes_categories_and_exito_puro_does_not(self):
+        # Bienestar ×2 (0.85 y 0.74) y Belleza (0.71): la mezcla pone Belleza antes del 2.º de Bienestar (0.74/√2)
+        WinnerV2.objects.filter(pk=self.w_f9.pk).update(sellability_score=40)
+        ClusterV2.objects.filter(pk=self.c_f9.pk).update(category_primary="Bienestar")
+        ClusterV2.objects.filter(pk=self.c_fountain.pk).update(category_primary="Belleza")
+        WinnerV2.objects.filter(pk=self.w_fountain.pk).update(sellability_score=50)
+        self._run()
+        b, f9, f = self.c_brush.pk, self.c_f9.pk, self.c_fountain.pk
+        mix = self.client.get("/api/v2/winners/?scope=todos&orden=exito&page_size=50").json()
+        assert [c["cluster_id"] for c in mix["results"]] == [b, f, f9]
+        assert mix["orden"] == "exito" and mix["exito_mezcla"]["exp"] == ex.MIX_EXP
+        pure = self.client.get("/api/v2/winners/?scope=todos&orden=exito_puro&page_size=50").json()
+        assert [c["cluster_id"] for c in pure["results"]] == [b, f9, f]
+        assert pure["orden"] == "exito_puro" and pure["exito_mezcla"] is None
+        assert self.ids("/api/v2/winners/?scope=todos&ordering=exito&page_size=50") == [b, f9, f]
 
     def test_orden_exito_works_on_every_view_and_keeps_the_hard_filter(self):
         self._run()

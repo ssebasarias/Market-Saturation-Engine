@@ -1,6 +1,6 @@
 # Orden «éxito» `exito-v0`: validación con los votos del dueño
 
-- Generado por `scripts/analysis/exito_modelo.py` el 2026-10-05 07:26 (hora local); build de rasgos `cv2.9`.
+- Generado por `scripts/analysis/exito_modelo.py` el 2026-10-05 07:38 (hora local); build de rasgos `cv2.9`.
 - Etiqueta: voto del dueño, sí = 1 y no = 0 (duda fuera): **199 productos, 48 sí** (24.1%).
 - Votos leídos: {"('comprador', 'D')": 14, "('comprador', 'N')": 166, "('comprador', 'S')": 20, "('dueno', 'D')": 1, "('dueno', 'N')": 151, "('dueno', 'S')": 48}.
 
@@ -8,11 +8,11 @@
 
 | conjunto | dim. | AUC media | sd | p5 | p95 | Brier | Brier base | AUC frente al comprador |
 |---|---|---|---|---|---|---|---|---|
-| categoria | 13 | 0.741 | 0.024 | 0.716 | 0.777 | 0.1691 | 0.1830 | 0.466 |
-| vendibilidad | 5 | 0.647 | 0.021 | 0.617 | 0.680 | 0.1882 | 0.1830 | 0.409 |
-| cat+vend+tipo | 22 | 0.757 | 0.026 | 0.717 | 0.795 | 0.1711 | 0.1830 | 0.499 |
-| todo | 37 | 0.756 | 0.028 | 0.706 | 0.797 | 0.1732 | 0.1830 | 0.486 |
-| reglas | 3 | 0.763 | 0.013 | 0.742 | 0.780 | 0.1499 | 0.1830 | 0.531 |
+| categoria | 14 | 0.740 | 0.024 | 0.716 | 0.776 | 0.1691 | 0.1830 | 0.463 |
+| vendibilidad | 5 | 0.657 | 0.017 | 0.623 | 0.682 | 0.1782 | 0.1830 | 0.415 |
+| cat+vend+tipo | 23 | 0.756 | 0.028 | 0.709 | 0.796 | 0.1698 | 0.1830 | 0.496 |
+| todo | 38 | 0.762 | 0.023 | 0.723 | 0.799 | 0.1723 | 0.1830 | 0.480 |
+| reglas | 3 | 0.764 | 0.013 | 0.740 | 0.780 | 0.1497 | 0.1830 | 0.534 |
 
 Regresión logística L2 estandarizada, C ∈ [0.01, 0.03, 0.1, 0.3, 1.0] elegido por validación interna (3 pliegues) dentro de cada pliegue. «reglas» = tasa de sí por categoría suavizada (m = 10) × razón de odds por tercil de vendibilidad × razón de odds por `type_kind`, ajustadas dentro de cada pliegue. AUC por repetición con las predicciones fuera de pliegue juntas.
 
@@ -21,14 +21,14 @@ Regresión logística L2 estandarizada, C ∈ [0.01, 0.03, 0.1, 0.3, 1.0] elegid
 | conjunto | AUC media | sd | p5 |
 |---|---|---|---|
 | categoria | 0.690 | 0.034 | 0.636 |
-| vendibilidad | 0.588 | 0.023 | 0.557 |
-| cat+vend+tipo | 0.703 | 0.033 | 0.665 |
-| todo | 0.696 | 0.037 | 0.648 |
-| reglas | 0.726 | 0.027 | 0.686 |
+| vendibilidad | 0.593 | 0.022 | 0.566 |
+| cat+vend+tipo | 0.708 | 0.032 | 0.668 |
+| todo | 0.703 | 0.038 | 0.651 |
+| reglas | 0.727 | 0.020 | 0.696 |
 
 ## 2. Prueba de permutación
 
-200 barajados de la etiqueta; en cada uno T = la AUC media (3 repeticiones) **máxima** entre los 5 conjuntos. T observado 0.777; nula media 0.534, p95 0.611; **p = 0.0050**.
+200 barajados de la etiqueta; en cada uno T = la AUC media (3 repeticiones) **máxima** entre los 5 conjuntos. T observado 0.777; nula media 0.534, p95 0.608; **p = 0.0050**.
 
 ## 3. Decisión (umbral D-617: AUC p5 ≥ 0.65 y permutación p < 0.05)
 
@@ -98,9 +98,9 @@ Conjuntos que pasan (p5 ≥ 0.65 y permutación p < 0.05): ['categoria', 'cat+ve
 
 | valor | productos | sí | tasa de sí | IC 95 % (Wilson) |
 |---|---|---|---|---|
-| ≥ 51.8 | 67 | 22 | 0.33 | [0.23, 0.45] |
-| 29.7–51.8 | 68 | 15 | 0.22 | [0.14, 0.33] |
-| < 29.7 | 64 | 11 | 0.17 | [0.10, 0.28] |
+| ≥ 49.1 | 67 | 22 | 0.33 | [0.23, 0.45] |
+| 29.7–49.1 | 66 | 15 | 0.23 | [0.14, 0.34] |
+| < 29.7 | 66 | 11 | 0.17 | [0.10, 0.27] |
 
 ### Por `type_kind`
 
@@ -139,4 +139,4 @@ Conjuntos que pasan (p5 ≥ 0.65 y permutación p < 0.05): ['categoria', 'cat+ve
 | high | 25 | 4 | 0.16 | [0.06, 0.35] |
 | mid | 24 | 3 | 0.12 | [0.04, 0.31] |
 
-Tiempo: 218 s.
+Tiempo: 270 s.

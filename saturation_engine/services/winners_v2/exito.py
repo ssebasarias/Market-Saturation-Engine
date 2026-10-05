@@ -30,6 +30,12 @@ from typing import Mapping, Sequence
 EXITO_VERSION = "exito-v0"
 PARAMS_DIR = Path(__file__).resolve().parent.parent / "exito_params"
 EXITO_FIELDS = ["exito_score", "exito_version", "exito_breakdown"]
+#: Mezcla por categoría de ``?orden=exito`` (D-647, propuesta): la API ordena por ``exito_score / k^MIX_EXP``, con k
+#: el puesto del clúster dentro de su grupo de categoría (``exito_breakdown.cat``) en el orden puro. Dentro de una
+#: categoría el orden no cambia; entre categorías evita que la de mayor tasa (Bienestar, ≈ 2,400 empates en cv2.9)
+#: llene decenas de páginas. 0 = orden puro (``?orden=exito_puro``). No validado con votos: es una regla de
+#: presentación.
+MIX_EXP = 0.5
 
 # ── categorías: la misma agrupación que la muestra de votos (scripts/analysis/votos_muestra.py, CAT_GROUPS) ─────────
 CAT_GROUPS = {
@@ -51,7 +57,9 @@ CAT_GROUPS = {
              "zapatos casuales mujer", "billeteras"],
 }
 CAT_OF = {name: g for g, names in CAT_GROUPS.items() for name in names}
-CATEGORIES = (*CAT_GROUPS, "otros")
+#: Fuera de la muestra de votos (página compartida, votos_muestra.EXCLUDED_CATS): sin votos, toman la tasa global.
+ADULT_CATS = frozenset({"sex shop", "cosmetologia erotica", "bienestar sexual"})
+CATEGORIES = (*CAT_GROUPS, "otros", "adulto")
 #: Costo del proveedor (COP): las bandas de la muestra de votos.
 COST_BANDS = (("baja", 0, 25_000), ("media", 25_000, 60_000), ("alta", 60_000, float("inf")))
 KINDS = ("hero", "catalog", "insumo", "none")
@@ -62,7 +70,7 @@ BRAND_FLOOR_MEDIA, BRAND_FLOOR_ALTA = 3, 5   # marca-v1 (D-561), como views/v2/b
 CAT_LABEL = {"belleza": "Belleza", "bienestar": "Bienestar", "salud": "Salud", "hogar": "Hogar",
              "tecnologia": "Tecnología", "herramientas": "Herramientas", "vehiculos": "Vehículos",
              "jugueteria": "Juguetería", "mascotas": "Mascotas", "bebe": "Bebé", "deportes": "Deportes",
-             "moda": "Moda", "otros": "otras categorías"}
+             "moda": "Moda", "otros": "otras categorías", "adulto": "Adulto"}
 
 
 def fold(s: str | None) -> str:
@@ -71,8 +79,12 @@ def fold(s: str | None) -> str:
 
 
 def category_group(cat: str | None) -> str:
-    """Grupo de la muestra de votos para una categoría de Dropi (``otros`` = el resto o sin categoría)."""
-    return CAT_OF.get(fold(cat), "otros")
+    """Grupo de la muestra de votos para una categoría de Dropi (``otros`` = el resto o sin categoría; ``adulto`` =
+    las categorías que la muestra excluyó)."""
+    f = fold(cat)
+    if f in ADULT_CATS:
+        return "adulto"
+    return CAT_OF.get(f, "otros")
 
 
 def cost_band(cost: float | None) -> str | None:
@@ -174,14 +186,15 @@ def score_rules(row: Mapping, params: Mapping) -> tuple[float, dict]:
     ``sellability_score``) y ``sell_factor`` (razón de odds por banda, suavizada), ``kind_factor`` (idem por
     ``type_kind``). Devuelve la probabilidad combinada y sus partes."""
     cat = category_group(row.get("category_primary"))
-    base = float(params["cat_rate"].get(cat, params["global_rate"]))
+    voted = cat in params["cat_rate"] and int((params.get("counts", {}).get("cat", {}).get(cat) or [0, 1])[1]) > 0
+    base = float(params["cat_rate"][cat]) if voted else float(params["global_rate"])
     band = sell_band(row.get("sellability_score"), params["sell_edges"])
     sf = float(params["sell_factor"][band])
     kind = row.get("type_kind") or "none"
     kf = float(params.get("kind_factor", {}).get(kind, 1.0))
     odds = base / max(1e-9, 1.0 - base) * sf * kf
     p = odds / (1.0 + odds)
-    return p, {"cat": cat, "cat_rate": round(base, 4), "sell_band": band, "sell_factor": round(sf, 3),
+    return p, {"cat": cat, "cat_rate": round(base, 4), "cat_votada": voted, "sell_band": band, "sell_factor": round(sf, 3),
                "type_kind": kind, "kind_factor": round(kf, 3)}
 
 
@@ -214,7 +227,10 @@ def explain(row: Mapping, p: float, parts, params: Mapping) -> str:
     """Comentario corto («por qué está aquí») para la tarjeta y la evidencia."""
     if params["kind"] == "rules":
         cat = CAT_LABEL.get(parts["cat"], parts["cat"])
-        txt = f"{cat}: el dueño dijo sí al {parts['cat_rate']:.0%} (suavizado)"
+        if parts.get("cat_votada", True):
+            txt = f"{cat}: el dueño dijo sí al {parts['cat_rate']:.0%} (suavizado)"
+        else:
+            txt = f"{cat}: sin votos en la categoría, tasa global {parts['cat_rate']:.0%}"
         if parts["sell_factor"] > 1.05:
             txt += f"; vendibilidad alta (×{parts['sell_factor']:.2f})"
         elif parts["sell_factor"] < 0.95:
@@ -240,7 +256,7 @@ class ExitoRow:
 def score_row(row: Mapping, params: Mapping) -> ExitoRow:
     if params["kind"] == "logit":
         p, contrib = score_logit(features(row), params)
-        bd = {"kind": "logit", "p": round(p, 4),
+        bd = {"kind": "logit", "p": round(p, 4), "cat": category_group(row.get("category_primary")),
               "top": [[n, round(c, 3)] for n, c in contrib[:6]],
               "por_que": explain(row, p, contrib, params)}
     else:

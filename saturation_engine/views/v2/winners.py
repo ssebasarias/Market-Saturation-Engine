@@ -5,12 +5,13 @@ from __future__ import annotations
 from django.db.models import Case, Count, F, FloatField, IntegerField, Q, Value, When, Window
 from django.db.models.expressions import OrderBy
 from django.db.models.fields.json import KeyTextTransform, KeyTransform
-from django.db.models.functions import Cast, Coalesce, Greatest, RowNumber
+from django.db.models.functions import Cast, Coalesce, Greatest, Power, RowNumber
 from rest_framework.response import Response
 from rest_framework.views import APIView
 
 from saturation_engine._compat.permissions import IsAdminRole
 from saturation_engine.models import WinnerV2
+from saturation_engine.services.winners_v2 import exito as ex
 from saturation_engine.services.winners_v2 import vigencia as vg
 
 from .builders import (
@@ -49,7 +50,7 @@ def _gate_value(key: str):
 
 
 #: ``?orden=`` values: only the orden «éxito» exito-v0 (agente-exito, D-646 propuesta); it never changes the default.
-EXITO_ORDENES = ("exito",)
+EXITO_ORDENES = ("exito", "exito_puro")
 #: Hard filter of ``?orden=exito``: it reorders only clusters with 1…this many suppliers seen and the value gate passed.
 EXITO_MAX_SUPPLIERS = 4
 
@@ -311,7 +312,10 @@ class WinnersV2View(APIView):
         orden = (params.get("orden") or "").strip().lower()
         if orden and orden not in EXITO_ORDENES:
             errors["orden"] = f"Valor inválido '{orden}'; use {list(EXITO_ORDENES)}."
-        exito = orden == "exito" or (params.get("ordering") or "").strip().lstrip("-") == "exito"
+        exito = orden in EXITO_ORDENES or (params.get("ordering") or "").strip().lstrip("-") == "exito"
+        # D-647 (propuesta): ?orden=exito mezcla las categorías (puntaje / √puesto dentro de su categoría);
+        # ?orden=exito_puro (o ?ordering=exito) ordena solo por la probabilidad.
+        exito_mix = orden == "exito"
 
         qs = WinnerV2.objects.select_related("cluster", "cluster__parent")
         # D-531 (H-551, agente-lista): el build se filtra por la columna propia de winners_v2 (indexada,
@@ -544,7 +548,7 @@ class WinnersV2View(APIView):
             value_q &= cq
             qs_before_concept = qs_before_concept.filter(cq)
 
-        ordering = ("exito" if orden == "exito" else (params.get("ordering")
+        ordering = ("exito" if orden in EXITO_ORDENES else (params.get("ordering")
                    or ("nivel" if todos else ("score" if m is None else "score_m")))).strip()
         key = ordering.lstrip("-")
         if key not in ORDERINGS and key not in M_ORDERINGS and key not in ("nivel", "exito"):
@@ -571,6 +575,14 @@ class WinnersV2View(APIView):
             order = (F("exito_score").desc(nulls_last=True), F("x_vig").asc(), F("x_lvl").asc(), F("x_conc").asc(),
                      F("sellability_score").desc(nulls_last=True), F("value_score").desc(nulls_last=True),
                      F("n_suppliers").asc(nulls_last=True))
+            if exito_mix:
+                # D-647: puesto k dentro del grupo de categoría (exito_breakdown.cat) en el orden puro; la lista va por
+                # exito_score / k^MIX_EXP — dentro de una categoría el orden no cambia.
+                qs = qs.annotate(x_crank=Window(RowNumber(), partition_by=[KeyTextTransform("cat", "exito_breakdown")],
+                                                order_by=[*order, F("id").asc()]))
+                qs = qs.annotate(x_mix=Coalesce(F("exito_score"), Value(-1.0)) / Power(
+                    Cast(F("x_crank"), FloatField()), Value(ex.MIX_EXP)))
+                order = (F("x_mix").desc(), *order)
         elif key == "nivel":
             # banda de riesgo de la vista propia de cada fila (o P(S≤4) en «alta») + value_score: la misma forma
             # de score_m/winner_score_v2 (§12.3), pero leída en el nivel de cada clúster, no en un m fijo.
@@ -626,7 +638,8 @@ class WinnersV2View(APIView):
         meta["exito_version"] = (WinnerV2.objects.filter(build_version=build, exito_version__isnull=False)
                                  .values_list("exito_version", flat=True).first() if build else None)
         if key == "exito":
-            meta["orden"] = "exito"
+            meta["orden"] = "exito" if exito_mix else "exito_puro"
+            meta["exito_mezcla"] = {"exp": ex.MIX_EXP, "por": "exito_breakdown.cat"} if exito_mix else None
             meta["exito_filtros"] = {"gate_passed": True, "min_suppliers": 1, "max_suppliers": EXITO_MAX_SUPPLIERS}
         if todos:
             meta["scope"] = "todos"
