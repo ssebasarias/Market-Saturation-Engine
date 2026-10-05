@@ -1,0 +1,222 @@
+[
+ {
+  "pos": 1,
+  "cluster_id": 900320,
+  "pid": 2151741,
+  "titulo": "mascarilla labial glizen x 1",
+  "cat": "Bienestar",
+  "costo": 16000.0,
+  "exito": 76.84,
+  "cls": "mascarilla labial glizen",
+  "sem": "mascarilla labial glizen x 1"
+ },
+ {
+  "pos": 2,
+  "cluster_id": 857065,
+  "pid": 1871168,
+  "titulo": "alma serum kit",
+  "cat": "Belleza",
+  "costo": 18000.0,
+  "exito": 64.89,
+  "cls": "alma serum",
+  "sem": "alma serum kit"
+ },
+ {
+  "pos": 3,
+  "cluster_id": 788059,
+  "pid": 136588,
+  "titulo": "medias terapia magnética",
+  "cat": "Salud",
+  "costo": 6000.0,
+  "exito": 63.64,
+  "cls": "medias terapia magnetica",
+  "sem": "medias terapia magnetica"
+ },
+ {
+  "pos": 4,
+  "cluster_id": 825100,
+  "pid": 1180835,
+  "titulo": "rebanador de queso",
+  "cat": "Importados",
+  "costo": 32000.0,
+  "exito": 57.05,
+  "cls": "rebanador queso",
+  "sem": "rebanador de queso"
+ },
+ {
+  "pos": 5,
+  "cluster_id": 903991,
+  "pid": 2171416,
+  "titulo": "mobika suplemento articular",
+  "cat": "Mascotas",
+  "costo": 21000.0,
+  "exito": 55.02,
+  "cls": "mobika suplemento articular",
+  "sem": "mobika suplemento articular"
+ },
+ {
+  "pos": 6,
+  "cluster_id": 878658,
+  "pid": 2011689,
+  "titulo": "elimina celulas muertas renueva la piel",
+  "cat": "Bienestar",
+  "costo": 13200.0,
+  "exito": 76.84,
+  "cls": "elimina celulas muertas",
+  "sem": "elimina celulas muertas renueva la piel"
+ },
+ {
+  "pos": 7,
+  "cluster_id": 898252,
+  "pid": 2141783,
+  "titulo": "profesional hair care-minoxidil 5%",
+  "cat": "Belleza",
+  "costo": 17000.0,
+  "exito": 64.89,
+  "cls": "profesional hair care-minoxidil",
+  "sem": "profesional hair care-minoxidil 5"
+ },
+ {
+  "pos": 8,
+  "cluster_id": 892527,
+  "pid": 2113545,
+  "titulo": "torox vigorizante 125ml",
+  "cat": "Sex Shop",
+  "costo": 14000.0,
+  "exito": 45.43,
+  "cls": "torox vigorizante",
+  "sem": "torox vigorizante 125ml"
+ },
+ {
+  "pos": 9,
+  "cluster_id": 830645,
+  "pid": 1404760,
+  "titulo": "clarité despigmentante aclarador",
+  "cat": "Salud",
+  "costo": 14200.0,
+  "exito": 63.64,
+  "cls": "clarite despigmentante aclarador",
+  "sem": "clarite despigmentante aclarador"
+ },
+ {
+  "pos": 10,
+  "cluster_id": 879791,
+  "pid": 2018344,
+  "titulo": "limpiador higado y vesicula 90 caps",
+  "cat": "Bienestar",
+  "costo": 23000.0,
+  "exito": 76.84,
+  "cls": "limpiador higado vesicula",
+  "sem": "limpiador higado y vesicula 90 caps"
+ },
+ {
+  "pos": 11,
+  "cluster_id": 909835,
+  "pid": 2203082,
+  "titulo": "vysion plus privado c",
+  "cat": "Alimentos y Bebidas",
+  "costo": 22000.0,
+  "exito": 57.05,
+  "cls": "vysion plus privado",
+  "sem": "vysion plus privado c"
+ },
+ {
+  "pos": 12,
+  "cluster_id": 906797,
+  "pid": 2185499,
+  "titulo": "collar abrazo eterno mascota perro",
+  "cat": "Mascotas",
+  "costo": 14900.0,
+  "exito": 55.02,
+  "cls": "collar abrazo eterno",
+  "sem": "collar abrazo eterno mascota perro"
+ },
+ {
+  "pos": 13,
+  "cluster_id": 830793,
+  "pid": 1411762,
+  "titulo": "limpiador de papaya 60 capsulas",
+  "cat": "Bienestar",
+  "costo": 30000.0,
+  "exito": 76.84,
+  "cls": "limpiador papaya capsulas",
+  "sem": "limpiador de papaya 60 capsulas"
+ },
+ {
+  "pos": 14,
+  "cluster_id": 870755,
+  "pid": 1962005,
+  "titulo": "semillas de jazmin agua luz y mil aromas",
+  "cat": "Natural Home",
+  "costo": 25000.0,
+  "exito": 37.84,
+  "cls": "semillas jazmin agua",
+  "sem": "semillas de jazmin agua luz y mil aromas"
+ },
+ {
+  "pos": 15,
+  "cluster_id": 851367,
+  "pid": 1827695,
+  "titulo": "mascara de labios tratamiento",
+  "cat": "Belleza",
+  "costo": 19500.0,
+  "exito": 64.89,
+  "cls": "mascara labios tratamiento",
+  "sem": "mascara de labios tratamiento"
+ },
+ {
+  "pos": 16,
+  "cluster_id": 828068,
+  "pid": 1342992,
+  "titulo": "rompecabezas metal puzzle 20 pcs iq test",
+  "cat": "Jugueteria",
+  "costo": 32000.0,
+  "exito": 37.11,
+  "cls": "rompecabezas metal puzzle",
+  "sem": "rompecabezas metal puzzle 20 pcs iq test"
+ },
+ {
+  "pos": 17,
+  "cluster_id": 878258,
+  "pid": 2009727,
+  "titulo": "spray natural para alivio de encías",
+  "cat": "Salud",
+  "costo": 12800.0,
+  "exito": 63.64,
+  "cls": "spray natural alivio",
+  "sem": "spray natural para alivio de encias"
+ },
+ {
+  "pos": 18,
+  "cluster_id": 828165,
+  "pid": 1346235,
+  "titulo": "guantes y medias hidratantes de spa",
+  "cat": "Bienestar",
+  "costo": 22000.0,
+  "exito": 76.84,
+  "cls": "guantes medias hidratantes",
+  "sem": "guantes y medias hidratantes de spa"
+ },
+ {
+  "pos": 19,
+  "cluster_id": 886366,
+  "pid": 2078117,
+  "titulo": "set interactivo y educativo infantill",
+  "cat": "Libros",
+  "costo": 31200.0,
+  "exito": 57.05,
+  "cls": "interactivo educativo infantill",
+  "sem": "set interactivo y educativo infantill"
+ },
+ {
+  "pos": 20,
+  "cluster_id": 818970,
+  "pid": 932016,
+  "titulo": "lector de código de barras bluetooth",
+  "cat": "Tecnologia",
+  "costo": 70000.0,
+  "exito": 32.88,
+  "cls": "lector codigo barras",
+  "sem": "lector de codigo de barras bluetooth"
+ }
+]

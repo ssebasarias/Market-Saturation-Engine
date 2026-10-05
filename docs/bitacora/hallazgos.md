@@ -3514,3 +3514,16 @@ Evidencia: `docs/evidencia/refresco-cv2.9/cabeza-api-cv2.8-vs-cv2.9.md` (`cabeza
 - La ventana `ROW_NUMBER() OVER (PARTITION BY exito_breakdown->>'cat')` añade ≈ 1 s a una lista que ya tardaba ≈ 5.5 s
   (medido una vez con curl, API del worktree en :8014).
 - Evidencia: [§4](../evidencia/2026-10-05-exito.md).
+
+## H-675 — Los 20 primeros del orden «éxito» en Dropi: 7 candidatos fuertes, 8 con el concepto lleno (2026-10-05, orquestador-05oct)
+
+Evidencia: [`2026-10-05-sonda-exito.md`](../evidencia/2026-10-05-sonda-exito.md). 40 sondas con la cuenta de dropshipper, sin ningún 429.
+
+- **Candidatos fuertes (7):** Glizen, medias magnéticas, rebanador de queso, Mobika, papaya, jazmín y spray para encías.
+- **Concepto lleno (8):** la marca es única, pero el concepto tiene ≥ 5 tiendas.
+- **Mismo artículo en otra identidad (3):** k = 2–3.
+- **No encajan (2).**
+
+**Propuesta:** que exito-v0 multiplique por un factor de `concept_level` (alto ×0.7, saturado ×0.5) y que el factor se mida con los votos.
+
+**Otro dato:** «Caza productos», en la cuenta de dropshipper, es un mercado al revés (publicar lo que se busca para recibir ofertas de proveedores). No trae ventas.
