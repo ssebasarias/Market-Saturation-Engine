@@ -403,3 +403,17 @@ def test_store_status_and_closed_store():
     f = StoreFetcher(session=s, sleep=lambda x: None)
     out = f.inspect("https://cerrada.co/products/x", ["x"])
     assert out["status"] == "cerrada" and out["products"] == []
+
+
+def test_scan_product_without_any_answer_is_not_measured():
+    from saturation_engine.services.competition.search import SearchError
+
+    class _Dead:
+        name, n_requests = "fake", 0
+
+        def search(self, q, n):
+            raise SearchError("consulta sin resultados en el archivo")
+
+    cand = {"product_id": 1, "title": "x y z", "concept": None, "cost": 1000, "cluster_hashes": []}
+    with pytest.raises(SearchError):
+        cs.scan_product(cand, _Dead(), _FakeFetcher(), _fake_embedder())
