@@ -45,3 +45,4 @@ from .build_registry import BuildRegistry  # noqa: F401
 from .supplier_identity import SupplierGroup  # noqa: F401
 from .photo_content import PhotoContent  # noqa: F401
 from .trends import ConceptTrend  # noqa: F401
+from .ad_probe import AdProbe  # noqa: F401

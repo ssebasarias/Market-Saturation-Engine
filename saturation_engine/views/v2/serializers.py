@@ -194,6 +194,36 @@ class TrendsSerializer(serializers.Serializer):
     fetched_at = serializers.DateTimeField(allow_null=True)
 
 
+class MetaProbeSerializer(serializers.Serializer):
+    id = serializers.IntegerField()
+    active_ads = serializers.IntegerField(allow_null=True)  # cabecera «~N resultados» (aprox.; cuenta creativos)
+    advertisers = serializers.IntegerField(allow_null=True)  # páginas anunciantes distintas
+    oldest_ad_date = serializers.CharField(allow_null=True)
+    age_days = serializers.IntegerField(allow_null=True)
+    uses_video = serializers.BooleanField(allow_null=True)
+    notes = serializers.CharField(allow_blank=True)
+    probed_by = serializers.CharField(allow_blank=True)
+    probed_at = serializers.DateTimeField()
+    pauta = serializers.CharField(allow_null=True)  # ninguna / baja / media / alta por anunciantes (a calibrar)
+    cluster_id = serializers.IntegerField(allow_null=True)
+    build_version = serializers.CharField(allow_null=True)
+
+
+class MetaSerializer(serializers.Serializer):
+    """Sonda de pauta en Meta ``meta-v0`` of a winner (agente-meta-2, D-670…D-674, propuestas): the search and the
+    Ad Library URL (CO, active, exact phrase) the browser opens, plus the latest probe a person wrote down.
+    Informative only: it does not change the order or the filters."""
+
+    version = serializers.CharField()
+    query = serializers.CharField()
+    query_role = serializers.CharField(allow_null=True)  # concepto / titulo
+    country = serializers.CharField()
+    url = serializers.CharField(allow_null=True)
+    consulted = serializers.BooleanField()
+    n_probes = serializers.IntegerField()
+    probe = MetaProbeSerializer(allow_null=True)
+
+
 class WinnerMiniSerializer(serializers.Serializer):
     winner_id = serializers.IntegerField()
     verification_status = serializers.CharField()
@@ -233,6 +263,7 @@ class WinnerDetailSerializer(WinnerMiniSerializer):
     # INVIMA invima-v0 (agente-invima, propuesta): {version, nivel, declarado, verificado, numero, titular, vence, por_que}
     invima = serializers.DictField(allow_null=True, required=False)
     trends = TrendsSerializer(allow_null=True, required=False)  # Google Trends tr-v1 (D-620…D-624)
+    meta = MetaSerializer(allow_null=True, required=False)  # sonda de pauta en Meta meta-v0 (D-670…D-674)
 
 
 class ClusterSummarySerializer(serializers.Serializer):
@@ -328,6 +359,7 @@ class WinnerCardSerializer(serializers.Serializer):
     invima = serializers.DictField(allow_null=True, required=False)
     # Google Trends tr-v1 (agente-tendencias, D-620…D-624); None = no query of the winner was measured
     trends = TrendsSerializer(allow_null=True, required=False)
+    meta = MetaSerializer(allow_null=True, required=False)  # sonda de pauta en Meta meta-v0 (D-670…D-674)
 
 
 # ── evidence ──────────────────────────────────────────────────────────────────

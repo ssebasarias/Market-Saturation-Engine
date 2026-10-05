@@ -3544,3 +3544,25 @@ Evidencia: [`2026-10-05-sonda-exito.md`](../evidencia/2026-10-05-sonda-exito.md)
 
 ## H-698 · 2026-10-05 · [Infra] `ALTER TABLE winners_v2` falla con `lock timeout` mientras la API de otras sesiones corre consultas de 40–60 s sobre la tabla
 - Una `0037` con siete `AddField` falló dos veces; un único `ALTER ... ADD COLUMN IF NOT EXISTS` (idempotente) pasó. `0037_ad_probes` ya estaba aplicada: conflicto de nombre al fusionar.
+<!-- agente-meta-2: H-690 … H-694. Evidencia: docs/evidencia/2026-10-05-meta.md -->
+
+## H-690 · 2026-10-05 · [Meta] Los parámetros de la URL de la Biblioteca (`active_status`, `ad_type`, `country`, `q`, `search_type=keyword_exact_phrase`, `media_type`) coinciden con guías de terceros; la apertura en vivo la hace una persona
+- La URL que arma el botón es `https://www.facebook.com/ads/library/?active_status=active&ad_type=all&country=CO&q=<consulta>&search_type=keyword_exact_phrase&media_type=all` (tildes y espacios codificados; máximo 100 caracteres).
+- Se comprobó con una búsqueda web (guías de Apify y de admapix: nombres y valores de cada parámetro) y con el test `test_library_url_is_exact_phrase_active_colombia`. **No** se abrió la Biblioteca con un agente: el research 08 §1.4 prohíbe que un agente de MSE navegue facebook.com (robots.txt y términos 3.2.3) y la tarea pedía «sin automatizar Meta». La comprobación visual queda como **un clic del dueño** en «Ver en Meta» de la primera tarjeta.
+- Evidencia: [§2](../evidencia/2026-10-05-meta.md).
+
+## H-691 · 2026-10-05 · [Migraciones] Choque de números: `feat/invima` también crea `0037` (`0037_winner_invima`)
+- Ambas dependen de `0036_winner_exito`. Al fusionar las dos ramas en `desarrollo` Django verá dos hojas: hace falta `py manage.py makemigrations --merge` (migración `0038_merge_…`), sin tocar ninguna de las dos. Mi `0037_ad_probes` solo crea una tabla nueva, así que el orden de aplicación da igual.
+- La tabla `ad_probes` ya está aplicada en `mse_dev` (la migración se corrió desde el worktree `feat/meta`).
+
+## H-692 · 2026-10-05 · [Meta] La API de ganadores tarda 4–7 min en frío con el PC cargado; el formulario de la tarjeta no añade consultas pesadas
+- `/api/v2/winners/?orden=exito&scope=todos&exclude_catalog=1&deliverable=1&page_size=6` tardó 269 s en la primera petición (RAM corta, scraper y otras sesiones en marcha); la página de 48 tarjetas tardó ≈ 4 min. El bloque `meta` añade **una** consulta indexada a `ad_probes` por respuesta (y solo si la tabla tiene filas); `QueryCountTests` sigue pasando.
+- Consecuencia para la lista de trabajo: `meta_worklist` usa un tiempo de espera de 900 s por página.
+
+## H-693 · 2026-10-05 · [Meta] Tiempo estimado por consulta manual: 2.5–4 min; una tanda de 20 ≈ 50–80 min, 100 candidatos ≈ 4–7 h
+- Sale del research 08: objetivo ≤ 2.5 min por concepto con la herramienta asistida (D-626) y ≤ 4 min en el piloto de hoja, 5 min de tope (§2.2). Con el botón y el formulario se ahorran copiar la consulta, armar la URL y pasar a una hoja; falta el tiempo de revisar hasta 30 tarjetas y contar páginas distintas.
+- **Es una estimación, no una medida.** Se mide con la primera tanda (D-671): cronometrar 5 consultas del dueño o del ayudante.
+
+## H-694 · 2026-10-05 · [Meta] Anotar sondas no cambia el orden ni los filtros: test sobre 7 vistas y 139 tests pasan
+- `test_card_has_the_url_and_the_probe_without_changing_order_or_filters` compara ids y conteos de `/api/v2/winners/` (defecto, `orden=exito`, `exito_puro`, vista todos, `ordering=suppliers`, `max_suppliers=2`, búsqueda) antes y después de guardar dos sondas.
+- `test_api_v2` + `test_meta` + `test_trends` + `test_exito`: 139 passed (68 s, `OPENBLAS_NUM_THREADS=1`, sin GPU).

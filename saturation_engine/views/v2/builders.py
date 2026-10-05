@@ -8,6 +8,7 @@ from rest_framework.pagination import PageNumberPagination
 from rest_framework.response import Response
 
 from saturation_engine.models import ClusterV2, WinnerV2
+from saturation_engine.services.meta import probe as mpr
 from saturation_engine.services.trends import queries as trq
 from saturation_engine.services.trends import service as trs
 from saturation_engine.services.winners_v2 import brand_search as bs
@@ -478,6 +479,21 @@ def winner_trends_map(winners: Sequence[WinnerV2], ot: OptionalTables | None) ->
     return out
 
 
+def winner_meta_map(winners: Sequence[WinnerV2], ot: OptionalTables | None) -> dict[int, dict | None]:
+    """Bloque ``meta`` (sonda de pauta ``meta-v0``, agente-meta-2; D-670…D-674, propuestas) de cada ganador, por ``pk``:
+    la consulta (la de Google Trends), la URL de la Biblioteca de anuncios (CO, activos, frase exacta) y la sonda más
+    reciente anotada por una persona (``ad_probes``), si la hay. Siempre trae la URL aunque la tabla no exista. Solo
+    informa: no cambia el orden ni los filtros."""
+    if not winners:
+        return {}
+    opts = {}
+    for w in winners:
+        title = w.cluster.canonical_title if getattr(w, "cluster", None) is not None else None
+        opts[w.pk] = mpr.winner_query(getattr(w, "concept_queries", None), title)
+    found = mpr.probes_by_query([q for q, _ in opts.values() if q]) if ot is not None and ot.has_rows("ad_probes") else {}
+    return {pk: mpr.meta_block(q, role, found.get(q)) for pk, (q, role) in opts.items()}
+
+
 def _type_group(g, in_list: int | None) -> dict | None:
     if not isinstance(g, dict):
         return None
@@ -489,6 +505,7 @@ def winner_detail(w: WinnerV2 | None, ot: OptionalTables | None = None) -> dict 
     if w is None:
         return None
     trends = winner_trends_map([w], ot if ot is not None else OptionalTables()).get(w.pk)
+    meta = winner_meta_map([w], ot if ot is not None else OptionalTables()).get(w.pk)
     return {
         **winner_mini(w),
         "n_suppliers": w.n_suppliers,
@@ -508,6 +525,7 @@ def winner_detail(w: WinnerV2 | None, ot: OptionalTables | None = None) -> dict 
         "exito": winner_exito(w),
         "invima": winner_invima(w),
         "trends": trends,
+        "meta": meta,
     }
 
 
@@ -576,6 +594,7 @@ def winner_cards(winners: Sequence[WinnerV2], ot: OptionalTables, *, m: int | No
         for s in cluster_summaries(clusters, ot, winners={w.cluster_id: w for w in winners})
     }
     trends = winner_trends_map(winners, ot)
+    metas = winner_meta_map(winners, ot)
     cards = []
     for w in winners:
         c = w.cluster
@@ -642,6 +661,8 @@ def winner_cards(winners: Sequence[WinnerV2], ot: OptionalTables, *, m: int | No
                 "invima": winner_invima(w),
                 # Google Trends tr-v1 (agente-tendencias, D-620…D-624); None = sin consulta medida. No cambia el orden
                 "trends": trends.get(w.pk),
+                # sonda de pauta en Meta meta-v0 (agente-meta-2, D-670…D-674); informativa, no cambia el orden
+                "meta": metas.get(w.pk),
             }
         )
         if xp is not None and not cards[-1]["image"] and xp.get("image"):

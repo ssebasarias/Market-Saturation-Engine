@@ -56,3 +56,7 @@ export const fetchCatalogV2 = (params, opts) => get(`/v2/catalog/${qs(params)}`,
 export const fetchReviewPairs = (params, opts) => get(`/v2/review/pairs/${qs(params)}`, opts)
 export const postPairLabel = (body) => post('/v2/review/pairs/', body)
 export const fetchReviewStats = (opts) => get('/v2/review/stats/', opts)
+
+// Sonda de pauta en Meta meta-v0 (agente-meta-2, D-670…D-674): una persona anota lo que ve en la Biblioteca de anuncios.
+export const postAdProbe = (body) => post('/v2/meta/probes/', body)
+export const fetchAdProbes = (params, opts) => get(`/v2/meta/probes/${qs(params)}`, opts)

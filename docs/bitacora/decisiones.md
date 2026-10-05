@@ -3217,3 +3217,31 @@ Formato: **ID · Fecha · Título** → Contexto / Opciones / Decisión / Eviden
 ## D-679 · 2026-10-05 · (propuesta) Migración de fusión entre `0037_ad_probes` y `0037_winner_invima`
 - **Contexto:** H-698. **Decisión propuesta:** el orquestador añade una migración de fusión al integrar `feat/invima` y la rama meta.
 - **Estado:** propuesta. Actor: orquestador.
+<!-- agente-meta-2: D-670 … D-674 (propuestas). Evidencia: docs/evidencia/2026-10-05-meta.md -->
+
+## D-670 · 2026-10-05 · (propuesta) `meta-v0`: sonda de pauta anotada a mano, tabla `ad_probes` y bloque `meta` en la tarjeta
+- **Contexto:** D-626 (research 08), H-646: MSE no puede consultar a Meta; el dueño pidió usar la Biblioteca como señal «sí o sí».
+- **Decisión propuesta:** la tarjeta de `/v2/ganadores` trae el botón «Ver en Meta» (URL armada: CO, activos, frase exacta de la consulta de Google Trends: concepto o título limpio) y un mini formulario (anuncios activos aprox., anunciantes distintos, fecha del anuncio más antiguo, ¿video?, notas, quién). Cada envío es una fila de `ad_probes` (migración `0037`), con `cluster_id` y build de origen; se guardan todas y la tarjeta muestra la más reciente. API: `POST` y `GET /api/v2/meta/probes/`; bloque `meta` en tarjeta y detalle.
+- **Nivel de pauta mostrado** (a calibrar, D-627): anunciantes 0 ninguna, 1–2 baja, 3–5 media, ≥ 6 alta.
+- **Estado:** propuesta; implementada en `feat/meta`, sin fusionar. Evidencia: [evidencia](../evidencia/2026-10-05-meta.md).
+
+## D-671 · 2026-10-05 · (propuesta) Lista de trabajo: `manage.py meta_worklist`, tandas de 20 del orden «éxito» sin consultar
+- **Decisión propuesta:** `py manage.py meta_worklist --api <url> --n 20 --tanda K --csv lista.csv` lee `?orden=exito` (vista por defecto del explorador), salta lo que ya tiene sonda y lo repetido, y escribe el CSV con la URL y columnas vacías. El dueño o un ayudante hace una tanda por sesión (≈ 50–80 min, H-693). La primera tanda sirve para **medir** el tiempo por consulta.
+- **Estado:** propuesta; implementada.
+
+## D-672 · 2026-10-05 · (propuesta) La señal de Meta es informativa: no entra en el orden, los filtros ni el nivel
+- **Decisión propuesta:** igual que Google Trends (D-623). Un test fija que anotar sondas no cambia ids ni conteos en siete vistas. Entra en el puntaje solo después de validarla (D-674).
+- **Estado:** propuesta; implementada y con test.
+
+## D-673 · 2026-10-05 · (propuesta) Ningún agente ni el servidor abre ni raspa la Biblioteca; las herramientas de pago (Dropkiller, Minea) siguen condicionadas
+- **Decisión propuesta:** se mantiene D-629. La comprobación de la URL la hace una persona con un clic; la sonda manual se evalúa con la primera tanda y, si no escala (más de ≈ 4 min por consulta o desacuerdo entre dos personas), se prueba un mes de Dropkiller (13–25 USD) o Minea (49 USD) contra las hojas manuales.
+- **Estado:** propuesta.
+
+## D-674 · 2026-10-05 · (propuesta) Cómo combinar después Meta, Google Trends, competencia en Shopify y el orden «éxito» (no implementado)
+Ver el detalle en [evidencia §5](../evidencia/2026-10-05-meta.md). Resumen: cuatro señales con papeles distintos, no un promedio.
+1. **El orden «éxito» sigue siendo la base** (probabilidad del «sí» del dueño, AUC 0.764). Las señales externas lo ajustan en la escala logit, con un coeficiente por señal, **ajustado con una ronda nueva de votos** (D-649) y limitado en tamaño; sin dato = efecto 0 (nunca penaliza lo no medido).
+2. **Meta mide demanda y validación** (anunciantes, edad del anuncio más antiguo): pauta ≥ 3 anunciantes con un anuncio de ≥ 30 días suma; pauta nula con 1–4 proveedores en Dropi es «sin validar», no resta.
+3. **Shopify mide competencia real** (tiendas distintas que lo venden y su precio): muchas tiendas restan, y combinado con Meta alta da «saturado en todo».
+4. **Trends solo desempata** (pendiente y `recent_yoy`; series escasas): no entra en el puntaje por su ruido (H-641).
+5. **Tabla de estados** (oferta Dropi × pauta Meta × tiendas Shopify) como insignia, antes que como número.
+- **Criterio de adopción:** AUC ≥ +0.03 sobre `exito-v0` en una ronda ciega, sin empeorar la mezcla de categorías de la cabeza. **Estado:** propuesta, sin código.
