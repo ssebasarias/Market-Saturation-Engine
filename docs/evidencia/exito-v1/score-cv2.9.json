@@ -1,0 +1,16 @@
+{
+  "build": "cv2.9",
+  "version": "exito-v1",
+  "kind": "rules",
+  "set": "v1-g+C90/80",
+  "mode": "write",
+  "rows": 144843,
+  "score_p10_p50_p90_max": [
+    4.32,
+    12.97,
+    41.35,
+    78.46
+  ],
+  "written": 144843,
+  "timing_s": 219.1
+}

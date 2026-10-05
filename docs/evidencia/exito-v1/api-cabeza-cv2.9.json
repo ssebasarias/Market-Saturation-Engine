@@ -1,0 +1,5481 @@
+{
+ "count": 63604,
+ "page": 1,
+ "num_pages": 3181,
+ "page_size": 20,
+ "next": "http://testserver/api/v2/winners/?exclude_catalog=1&orden=exito&page=2&page_size=20&scope=todos",
+ "previous": null,
+ "build_version": "cv2.9",
+ "ordering": "exito",
+ "ranking_version": "ranking-v4f",
+ "explorer_version": "sat-v1",
+ "max_suppliers": null,
+ "exito_version": "exito-v1",
+ "orden": "exito",
+ "exito_mezcla": {
+  "exp": 0.5,
+  "por": "exito_breakdown.cat"
+ },
+ "exito_filtros": {
+  "gate_passed": true,
+  "min_suppliers": 1,
+  "max_suppliers": 4
+ },
+ "scope": "todos",
+ "type_version": "tipo-v2.1",
+ "type_counts": {
+  "low": 34282,
+  "mid": 22427,
+  "high": 18651,
+  "none": 69483,
+  "kind_catalog": 39359,
+  "kind_hero": 45594,
+  "kind_insumo": 2658,
+  "kind_none": 57232,
+  "catalog_groups": 1480
+ },
+ "concept_version": "concepto-v1.1",
+ "brand_version": "marca-v1",
+ "concept_counts": {
+  "low": 11771,
+  "mid": 10365,
+  "high": 11506,
+  "saturated": 42191,
+  "unknown": 22680,
+  "none": 4313
+ },
+ "group_catalog": false,
+ "exclude_catalog": true,
+ "excluded_kinds": [
+  "catalog",
+  "insumo"
+ ],
+ "type_group": null,
+ "vigencia_version": "vig-v1",
+ "vigentes": false,
+ "nivel_resumen": [
+  {
+   "nivel": "muy_baja",
+   "etiqueta": "Muy baja (casi seguro 1 proveedor)",
+   "n": 16629,
+   "pagina_inicio": 1
+  },
+  {
+   "nivel": "baja",
+   "etiqueta": "Baja (hasta 2 proveedores)",
+   "n": 2502,
+   "pagina_inicio": 832
+  },
+  {
+   "nivel": "media",
+   "etiqueta": "Media (hasta 3–4 proveedores)",
+   "n": 4457,
+   "pagina_inicio": 957
+  },
+  {
+   "nivel": "alta",
+   "etiqueta": "Alta (probablemente más de 4 proveedores)",
+   "n": 40016,
+   "pagina_inicio": 1180
+  },
+  {
+   "nivel": "descartable",
+   "etiqueta": "Descartable (compuerta de valor fallida o ya muy saturado)",
+   "n": 0,
+   "pagina_inicio": null
+  }
+ ],
+ "results": [
+  {
+   "nivel": "media",
+   "nivel_label": "Media (hasta 3–4 proveedores)",
+   "winner_id": 632653,
+   "cluster_id": 827752,
+   "canonical_title": "gomitas potenc chontaduro dropi cup",
+   "image": "https://d39ru7awumhhs2.cloudfront.net/colombia/products/1331074/1779979665Captura de pantalla 2024-10-09 094942-dropicup.png",
+   "n_suppliers": 1,
+   "n_suppliers_verified": null,
+   "n_accounts": 1,
+   "supplier_identity_version": "sg-v3",
+   "competition_tier": "UNIQUE",
+   "p_low_saturation": 0.665192,
+   "s_upper90": 4.0,
+   "verification_status": "PENDING",
+   "verification_basis": "none",
+   "n_pairs_claude": 0,
+   "price_min": 23481.0,
+   "price_median": 23481.0,
+   "price_max": 23481.0,
+   "margin_est": 0.70612,
+   "winner_score": 0.693138074,
+   "rank": null,
+   "is_candidate": false,
+   "is_deliverable": false,
+   "winner_score_v2": null,
+   "rank_v2": null,
+   "ranking_version": "ranking-v4f",
+   "gate_failed": [],
+   "dominio_uso": null,
+   "category_primary": "Bienestar",
+   "concept_key": null,
+   "concept_name": null,
+   "n_listings": 1,
+   "supplier_names": [
+    "INTERNATURAL WORLD SAS"
+   ],
+   "family_id": 768068,
+   "family_title": "goma de mascar de frutos rojos",
+   "build_version": "cv2.9",
+   "explorer": {
+    "version": "sat-v1",
+    "p_le": {
+     "1": 0.43598,
+     "2": 0.665192,
+     "3": 0.784655,
+     "4": 0.924069
+    },
+    "s_ci90": [
+     1,
+     5
+    ],
+    "p_source": "posterior",
+    "view_m": 4,
+    "not_eligible": {},
+    "gate_passed": true,
+    "gate_failed": [],
+    "sale_price": 23481.0,
+    "suggested_price": 79900.0,
+    "margin_abs": 56419.0,
+    "margin_rel": 0.7061,
+    "margin_bounded": null,
+    "markup": 3.403,
+    "markup_warning": false,
+    "value_basis": "price_position",
+    "n_peers": 88,
+    "peer_cost_median": 20000.0,
+    "price_position": 0.613636,
+    "price_ratio": 1.1741,
+    "stock": 26.0,
+    "established": 1,
+    "signals": {
+     "stock": false,
+     "demand": false,
+     "photos": true,
+     "variable": false,
+     "verified_supplier": false
+    },
+    "value_score": 0.210038636,
+    "score_m": 2.210039,
+    "demand_users": 0,
+    "demand_units": 0.0,
+    "image": "https://d39ru7awumhhs2.cloudfront.net/colombia/products/1331074/1779979665Captura de pantalla 2024-10-09 094942-dropicup.png"
+   },
+   "type_competition": {
+    "version": "tipo-v2.1",
+    "suppliers": 2,
+    "listings": 14,
+    "level": "low",
+    "noun": "gomita",
+    "noun_suppliers": 53,
+    "own_identities": 1,
+    "nearest_other_sim": 0.7251,
+    "examples": [
+     {
+      "product_id": 1696595,
+      "title": "Gomitas BBL aguaje Dropi Cup",
+      "sim": 0.7251
+     }
+    ],
+    "kind": "hero",
+    "group": {
+     "id": 8525,
+     "noun": "gomita",
+     "label": "gomitas de probióticos dropi cup",
+     "medoid_cluster_id": 827791,
+     "models": 13,
+     "identities": 2,
+     "mpi": 6.5,
+     "kind": "hero",
+     "in_list": null
+    }
+   },
+   "concept_competition": {
+    "version": "concepto-v1.1",
+    "suppliers": 5,
+    "listings": 6,
+    "level": "mid",
+    "queries": [
+     "gomitas potenciador",
+     "gummies potenciador"
+    ],
+    "kind": "noun+hook",
+    "method": "rules",
+    "noun": "gomitas",
+    "hook": "potenciador",
+    "clusters": 5,
+    "own_suppliers": 1,
+    "examples": [
+     {
+      "product_id": 2015394,
+      "identity": 701559,
+      "cluster_id": 879258,
+      "title": "Gomitas Potenciadoras x 2 Unidades"
+     },
+     {
+      "product_id": 2123556,
+      "identity": 290771,
+      "cluster_id": 894435,
+      "title": "X2 Goma Potenciador Sexual Unisex POT033"
+     },
+     {
+      "product_id": 2136998,
+      "identity": 827800,
+      "cluster_id": 897263,
+      "title": "Gomas ALPHA potencia el rendimiento"
+     },
+     {
+      "product_id": 2283104,
+      "identity": 798474,
+      "cluster_id": 851549,
+      "title": "Potenciador Gummies ViKing Bor energi X2"
+     }
+    ],
+    "use_words": [],
+    "use_suppliers": 5,
+    "use_mismatch": false
+   },
+   "brand_competition": {
+    "version": "marca-v1",
+    "phrase": "potenc",
+    "suppliers": 1,
+    "listings": 1,
+    "lexical_suppliers": 1,
+    "use_words": [],
+    "protected": false,
+    "raises_level": false,
+    "level_without": "media",
+    "clusters": 1,
+    "examples": []
+   },
+   "markup_warning": false,
+   "price_anomaly": null,
+   "vigencia": "vista",
+   "last_seen_max": "2026-09-29T02:30:56.241587Z",
+   "sellability": {
+    "version": "vend-v1",
+    "score": 55.0,
+    "stock": null,
+    "private": 0.0,
+    "price": 1.0,
+    "category": 1.0,
+    "breakdown": {
+     "info": {
+      "dropi_cup": true
+     },
+     "price": {
+      "band": "15000-60000",
+      "cost": 23481.0,
+      "source": "value_sale_price"
+     },
+     "stock": null,
+     "demand": 0.0,
+     "private": {
+      "users": 0,
+      "rotation": 0.0
+     },
+     "version": "vend-v1",
+     "weights": {
+      "price": 0.25,
+      "demand": 0.45,
+      "category": 0.3
+     },
+     "category": {
+      "name": "Bienestar",
+      "known": true,
+      "affinity": 1.511,
+      "type_kind": "hero",
+      "public_factor": 1.0
+     }
+    }
+   },
+   "exito": {
+    "version": "exito-v1",
+    "score": 78.46,
+    "por_que": "Bienestar: sí del dueño, confirmado por el dropshipper, al 49% (suavizado); vendibilidad alta (×1.47); INVIMA verificado (×1.50)",
+    "breakdown": {
+     "p": 0.7846,
+     "cat": "bienestar",
+     "kind": "rules",
+     "invima": "verificado",
+     "por_que": "Bienestar: sí del dueño, confirmado por el dropshipper, al 49% (suavizado); vendibilidad alta (×1.47); INVIMA verificado (×1.50)",
+     "cat_rate": 0.4877,
+     "sell_band": 2,
+     "type_kind": "hero",
+     "cat_votada": true,
+     "kind_factor": 1.733,
+     "sell_factor": 1.471,
+     "concept_level": "mid",
+     "invima_factor": 1.5,
+     "concept_factor": 1.0
+    }
+   },
+   "invima": {
+    "version": "invima-v0",
+    "nivel": "verificado",
+    "declarado": "codigo",
+    "verificado": "vigente",
+    "numero": "RSA-0029266-2024",
+    "titular": "BRYAN NICOLAS BARRERA CUBIDES PROPIETARIO DEL ESTABELCIMIENTO DE COMERCIO LABORATORIOS INTERLIGHT NUTRITIONS",
+    "vence": "2029-01-09",
+    "por_que": "Registro RSA-0029266-2024 vigente hasta 2029-01-09 (titular BRYAN NICOLAS BARRERA CUBIDES PROPIETARIO DEL ESTABELCIMIENTO DE COMERCIO LABORATORIOS INTERLIGHT NUTRITIONS), verificado en datos.gov.co",
+    "fuente": "ui32-p9f2",
+    "detalle": {
+     "grupo": "ALIMENTOS",
+     "nivel": "verificado",
+     "texto": "do para adultos. Registro sanitario n°: RSA-0029266-2024   GC   GOMITAS POTENC CHONTADURO DROPI",
+     "fuente": "ui32-p9f2",
+     "codigos": [
+      "RSA-0029266-2024"
+     ],
+     "por_que": "Registro RSA-0029266-2024 vigente hasta 2029-01-09 (titular BRYAN NICOLAS BARRERA CUBIDES PROPIETARIO DEL ESTABELCIMIENTO DE COMERCIO LABORATORIOS INTERLIGHT NUTRITIONS), verificado en datos.gov.co",
+     "listados": 1,
+     "product_id": 1331074,
+     "producto_registro": "GOMAS MASTICABLES VARIEDAD 1) CON VITAMINA C Y ZINC; VARIEDAD 2) CON COLAGENO HIDROLIZADO, BIOTINA Y VITAMINA E; VARIEDAD 3) CON VITAMINA B1, B2, B3, B6, B12, C, HIERRO, CALCIO, ZINC, FOSFORO; VARIEDAD 4) CON CALOSTRO BOVINO, PREBIOTICOS, VITAMINA C Y ZINC; VARIEDAD 5) CON PROPOLEO, VITAMINA C Y ZINC; VARIEDAD 6) CON VITAMINA B1, B2, B3, B5, B6, B8, B9, B12; VARIEDAD 7) CON VINAGRE DE MANZANA, CAFEINA Y ALCACHOFA; VARIEDAD 8) CON BIOTINA, ACIDO FOLICO, CALCIO, VITAMINA E; VARIEDAD 9) CON OMEGA 3 Y VITAMINA E; VARIEDAD 10) CON CIDRON , MANZANILLA, CEREZA, NUECES; VARIEDAD 11) CON CHONTADURO, BOROJO, GUARANA, NUECES DE BRASIL; VARIEDAD 12) CON MANGO, PAPAYA, ZANAHORIA, VITAMINA A, BETACAROTENO; VARIEDAD 13) CON PIMIENTA NEGRA, SEMILLAS DE AJONJOLI, TE VERDE, CITRATO DE MAGNESIO, CITRATO DE ZINC; VARIEDAD 14) CON COLAGENO HIDROLIZADO, FENOGRECO, ARANDANO ROJO, ACIDO FOLICO; VARIEDAD 15) CON TOMATE DE ARBOL, NISPERO, LICOPENO, ARANDANO ROJO, VITAMINA A; VARIEDAD 16) CON TE MATCHA, MACA, ALBAHACA, NUECES, SESAMO, VITAMINA B12; VARIEDAD 17) CON RAIZ DE KONJAC, FRIJOL, CROMO; VARIEDAD 18) CON BETAGLUCANOS DE GANODERMA LUCIDUM, OMEGA 3, TE VERDE, CAMU - CAMU, MACA, ALBAHACA, VITAMINA C; VARIEDAD 19) CON PROBIOTICOS, FRUTOOLIGOSACARIDO, PIÑA, VITAMINA C; VARIEDAD 20) CON PROTEINA DE SOYA, VITAMINA B1, B2, B3, B6, B12, VITAMINA C, ZINC; VARIEDAD 21) CON COLAGENO HIDROLIZADO, LICOPENO, BIOTINA, SEMILLAS DE SESAMO, CEREZA, SEMILLAS DE CALABAZA, VARIEDAD 22) CON CURCUMA, CLORURO DE MAGNESIO, VITAMINA D3; VARIEDAD 23) CON  BLISGLICINATO DE MAGNESIO, VITAMINA B2, CAFEINA;   VARIEDAD 25) CON REMOLACHA, GUARANA,  SANDIA CON VITAMINA B3; VARIEDAD 26) CON COLAGENO  HIDROLIZADO, RESVERATROL CON BISGLICINATO DE  MAGNESIO, CITRATO DE MAGNESIO, BIOTINA, OMEGA 3;  VARIEDAD 28) CON NICOTINAMIDA. VARIEDAD 29) CON COLAGENO HIDROLIZADO FORTIFICADO CON BIOTINA, ACIDO FOLICO, CALCIO, VITAMINA E, ZINC, SELENIO, VITAMINA D3, VITAMINA B3, ACIDO PANTOTENICO; VARIEDAD 30) CON CURCUMA, JENGIBRE, CANELA, PIMIENTA NEGRA FORTIFICADO CON CROMO; VARIEDAD 31) CON INOSITOL, XILOOGOSACARIDOS, PROBIOTICOS FORTIFICADO CON ACIDO FOLICO, VITAMINA D3.",
+     "listados_que_declaran": 1
+    }
+   },
+   "trends": null,
+   "meta": {
+    "version": "meta-v0",
+    "query": "gomitas potenciador",
+    "query_role": "concepto",
+    "country": "CO",
+    "url": "https://www.facebook.com/ads/library/?active_status=active&ad_type=all&country=CO&q=gomitas+potenciador&search_type=keyword_exact_phrase&media_type=all",
+    "consulted": false,
+    "n_probes": 0,
+    "probe": null
+   },
+   "market": null
+  },
+  {
+   "nivel": "muy_baja",
+   "nivel_label": "Muy baja (casi seguro 1 proveedor)",
+   "winner_id": 606297,
+   "cluster_id": 801396,
+   "canonical_title": "clorofila alogreen con invima",
+   "image": "https://d39ru7awumhhs2.cloudfront.net/colombia/products/474137/17761808145.jpg",
+   "n_suppliers": 1,
+   "n_suppliers_verified": 1,
+   "n_accounts": 1,
+   "supplier_identity_version": "sg-v3",
+   "competition_tier": "UNIQUE",
+   "p_low_saturation": 0.998877,
+   "s_upper90": 1.0,
+   "verification_status": "VERIFIED",
+   "verification_basis": "none",
+   "n_pairs_claude": 0,
+   "price_min": 18900.0,
+   "price_median": 18900.0,
+   "price_max": 18900.0,
+   "margin_est": 0.0,
+   "winner_score": 1.013082975,
+   "rank": 37921,
+   "is_candidate": true,
+   "is_deliverable": true,
+   "winner_score_v2": 5.420060909,
+   "rank_v2": 3591,
+   "ranking_version": "ranking-v4f",
+   "gate_failed": [],
+   "dominio_uso": null,
+   "category_primary": "Belleza",
+   "concept_key": null,
+   "concept_name": null,
+   "n_listings": 1,
+   "supplier_names": [
+    "BELLEZA PRO"
+   ],
+   "family_id": null,
+   "family_title": null,
+   "build_version": "cv2.9",
+   "explorer": {
+    "version": "sat-v1",
+    "p_le": {
+     "1": 0.985997,
+     "2": 0.998877,
+     "3": 0.99989,
+     "4": 0.999988
+    },
+    "s_ci90": [
+     1,
+     1
+    ],
+    "p_source": "posterior",
+    "view_m": 1,
+    "not_eligible": {},
+    "gate_passed": true,
+    "gate_failed": [],
+    "sale_price": 18900.0,
+    "suggested_price": 18900.0,
+    "margin_abs": 0.0,
+    "margin_rel": 0.0,
+    "margin_bounded": null,
+    "markup": 1.0,
+    "markup_warning": false,
+    "value_basis": "price_position",
+    "n_peers": 55,
+    "peer_cost_median": 24300.0,
+    "price_position": 0.390909,
+    "price_ratio": 0.7778,
+    "stock": 911.0,
+    "established": 2,
+    "signals": {
+     "stock": true,
+     "demand": false,
+     "photos": false,
+     "variable": false,
+     "verified_supplier": true
+    },
+    "value_score": 0.420060909,
+    "score_m": 4.420061,
+    "demand_users": 1,
+    "demand_units": 0.0,
+    "image": "https://d39ru7awumhhs2.cloudfront.net/colombia/products/474137/17761808145.jpg"
+   },
+   "type_competition": {
+    "version": "tipo-v2.1",
+    "suppliers": 28,
+    "listings": 38,
+    "level": "mid",
+    "noun": "clorofila",
+    "noun_suppliers": 38,
+    "own_identities": 1,
+    "nearest_other_sim": 0.7299,
+    "examples": [
+     {
+      "product_id": 1827324,
+      "title": "CLOROFILA",
+      "sim": 0.7299
+     },
+     {
+      "product_id": 2063767,
+      "title": "CLOROFILA",
+      "sim": 0.7299
+     },
+     {
+      "product_id": 2086583,
+      "title": "Clorofila",
+      "sim": 0.7299
+     },
+     {
+      "product_id": 2116664,
+      "title": "Clorofila",
+      "sim": 0.7299
+     },
+     {
+      "product_id": 2192863,
+      "title": "CLOROFILA",
+      "sim": 0.7299
+     }
+    ],
+    "kind": "hero",
+    "group": {
+     "id": 4625,
+     "noun": "clorofila",
+     "label": "clorofila x1000ml fitovit",
+     "medoid_cluster_id": 851019,
+     "models": 41,
+     "identities": 39,
+     "mpi": 1.308,
+     "kind": "hero",
+     "in_list": null
+    }
+   },
+   "concept_competition": {
+    "version": "concepto-v1.1",
+    "suppliers": 1,
+    "listings": 2,
+    "level": null,
+    "queries": [
+     "clorofila invima"
+    ],
+    "kind": "noun+unique",
+    "method": "rules",
+    "noun": "clorofila",
+    "hook": "invima",
+    "clusters": 2,
+    "own_suppliers": 1,
+    "examples": [],
+    "use_words": [],
+    "use_suppliers": 1,
+    "use_mismatch": false
+   },
+   "brand_competition": {
+    "version": "marca-v1",
+    "phrase": "alogreen",
+    "suppliers": 1,
+    "listings": 1,
+    "lexical_suppliers": 1,
+    "use_words": [],
+    "protected": false,
+    "raises_level": false,
+    "level_without": "muy_baja",
+    "clusters": 1,
+    "examples": []
+   },
+   "markup_warning": false,
+   "price_anomaly": null,
+   "vigencia": "vista",
+   "last_seen_max": "2026-09-30T18:29:08.020843Z",
+   "sellability": {
+    "version": "vend-v1",
+    "score": 51.0,
+    "stock": null,
+    "private": 0.2,
+    "price": 1.0,
+    "category": 0.566,
+    "breakdown": {
+     "info": {
+      "dropi_cup": false
+     },
+     "price": {
+      "band": "15000-60000",
+      "cost": 18900.0,
+      "source": "value_sale_price"
+     },
+     "stock": null,
+     "demand": 0.2,
+     "private": {
+      "users": 1,
+      "rotation": 0.0
+     },
+     "version": "vend-v1",
+     "weights": {
+      "price": 0.25,
+      "demand": 0.45,
+      "category": 0.3
+     },
+     "category": {
+      "name": "Belleza",
+      "known": true,
+      "affinity": 1.066,
+      "type_kind": "hero",
+      "public_factor": 1.0
+     }
+    }
+   },
+   "exito": {
+    "version": "exito-v1",
+    "score": 61.51,
+    "por_que": "Belleza: sí del dueño, confirmado por el dropshipper, al 35% (suavizado); vendibilidad alta (×1.47); INVIMA declarado (×1.15)",
+    "breakdown": {
+     "p": 0.6151,
+     "cat": "belleza",
+     "kind": "rules",
+     "invima": "declarado",
+     "por_que": "Belleza: sí del dueño, confirmado por el dropshipper, al 35% (suavizado); vendibilidad alta (×1.47); INVIMA declarado (×1.15)",
+     "cat_rate": 0.3526,
+     "sell_band": 2,
+     "type_kind": "hero",
+     "cat_votada": true,
+     "kind_factor": 1.733,
+     "sell_factor": 1.471,
+     "concept_level": "unknown",
+     "invima_factor": 1.15,
+     "concept_factor": 1.0
+    }
+   },
+   "invima": {
+    "version": "invima-v0",
+    "nivel": "declarado",
+    "declarado": "mencion",
+    "verificado": null,
+    "numero": null,
+    "titular": null,
+    "vence": null,
+    "por_que": "El listado dice «con INVIMA» pero no da número: no verificable",
+    "fuente": null,
+    "detalle": {
+     "nivel": "declarado",
+     "texto": "CLOROFILA ALOGREEN CON INVIMA   CLRF   CLOROFILA ALOGREEN CON INVIMA",
+     "codigos": [],
+     "por_que": "El listado dice «con INVIMA» pero no da número: no verificable",
+     "listados": 1,
+     "product_id": 474137,
+     "listados_que_declaran": 1
+    }
+   },
+   "trends": null,
+   "meta": {
+    "version": "meta-v0",
+    "query": "clorofila invima",
+    "query_role": "concepto",
+    "country": "CO",
+    "url": "https://www.facebook.com/ads/library/?active_status=active&ad_type=all&country=CO&q=clorofila+invima&search_type=keyword_exact_phrase&media_type=all",
+    "consulted": false,
+    "n_probes": 0,
+    "probe": null
+   },
+   "market": null
+  },
+  {
+   "nivel": "muy_baja",
+   "nivel_label": "Muy baja (casi seguro 1 proveedor)",
+   "winner_id": 675752,
+   "cluster_id": 870851,
+   "canonical_title": "emagrass 60 discos masticables",
+   "image": "https://d39ru7awumhhs2.cloudfront.net/colombia/products/1962717/1760480198IMG_9782.PNG",
+   "n_suppliers": 1,
+   "n_suppliers_verified": 1,
+   "n_accounts": 1,
+   "supplier_identity_version": "sg-v3",
+   "competition_tier": "UNIQUE",
+   "p_low_saturation": 0.998877,
+   "s_upper90": 1.0,
+   "verification_status": "VERIFIED",
+   "verification_basis": "none",
+   "n_pairs_claude": 0,
+   "price_min": 33000.0,
+   "price_median": 33000.0,
+   "price_max": 33000.0,
+   "margin_est": 0.0,
+   "winner_score": 1.012843983,
+   "rank": 40867,
+   "is_candidate": true,
+   "is_deliverable": true,
+   "winner_score_v2": 5.320047619,
+   "rank_v2": 10145,
+   "ranking_version": "ranking-v4f",
+   "gate_failed": [],
+   "dominio_uso": null,
+   "category_primary": "Salud",
+   "concept_key": null,
+   "concept_name": null,
+   "n_listings": 1,
+   "supplier_names": [
+    "FARMAVIT"
+   ],
+   "family_id": 776977,
+   "family_title": "bilberry 60 discos masticables",
+   "build_version": "cv2.9",
+   "explorer": {
+    "version": "sat-v1",
+    "p_le": {
+     "1": 0.985997,
+     "2": 0.998877,
+     "3": 0.99989,
+     "4": 0.999988
+    },
+    "s_ci90": [
+     1,
+     1
+    ],
+    "p_source": "posterior",
+    "view_m": 1,
+    "not_eligible": {},
+    "gate_passed": true,
+    "gate_failed": [],
+    "sale_price": 33000.0,
+    "suggested_price": 33000.0,
+    "margin_abs": 0.0,
+    "margin_rel": 0.0,
+    "margin_bounded": null,
+    "markup": 1.0,
+    "markup_warning": false,
+    "value_basis": "price_position",
+    "n_peers": 21,
+    "peer_cost_median": 22000.0,
+    "price_position": 0.52381,
+    "price_ratio": 1.5,
+    "stock": 100.0,
+    "established": 2,
+    "signals": {
+     "stock": true,
+     "demand": false,
+     "photos": true,
+     "variable": false,
+     "verified_supplier": false
+    },
+    "value_score": 0.320047619,
+    "score_m": 4.320048,
+    "demand_users": 0,
+    "demand_units": 0.0,
+    "image": "https://d39ru7awumhhs2.cloudfront.net/colombia/products/1962717/1760480198IMG_9782.PNG"
+   },
+   "type_competition": {
+    "version": "tipo-v2.1",
+    "suppliers": 4,
+    "listings": 5,
+    "level": "low",
+    "noun": "disco",
+    "noun_suppliers": 88,
+    "own_identities": 1,
+    "nearest_other_sim": 0.7366,
+    "examples": [
+     {
+      "product_id": 2184090,
+      "title": "MELENADELEON X 60 DISCOS MASTIVABLES",
+      "sim": 0.7366
+     },
+     {
+      "product_id": 1902405,
+      "title": "Pack de 60 discos de repuesto QUITCALLOS",
+      "sim": 0.6235
+     },
+     {
+      "product_id": 748523,
+      "title": "Disco para corte madera 7\" (40 dientes)",
+      "sim": 0.6209
+     }
+    ],
+    "kind": "hero",
+    "group": {
+     "id": 6491,
+     "noun": "disco",
+     "label": "bilberry 60 discos masticables",
+     "medoid_cluster_id": 870842,
+     "models": 4,
+     "identities": 3,
+     "mpi": 1.333,
+     "kind": "hero",
+     "in_list": null
+    }
+   },
+   "concept_competition": {
+    "version": "concepto-v1.1",
+    "suppliers": 2,
+    "listings": 3,
+    "level": "low",
+    "queries": [
+     "discos masticables"
+    ],
+    "kind": "noun+hook",
+    "method": "rules",
+    "noun": "discos",
+    "hook": "masticables",
+    "clusters": 3,
+    "own_suppliers": 1,
+    "examples": [
+     {
+      "product_id": 2184090,
+      "identity": 205131,
+      "cluster_id": 906427,
+      "title": "MELENADELEON X 60 DISCOS MASTIVABLES"
+     }
+    ],
+    "use_words": [],
+    "use_suppliers": 2,
+    "use_mismatch": false
+   },
+   "brand_competition": {
+    "version": "marca-v1",
+    "phrase": "emagrass",
+    "suppliers": 2,
+    "listings": 2,
+    "lexical_suppliers": 2,
+    "use_words": [],
+    "protected": false,
+    "raises_level": false,
+    "level_without": "muy_baja",
+    "clusters": 2,
+    "examples": [
+     {
+      "product_id": 1034412,
+      "identity": 266092,
+      "cos": 0.698,
+      "title": "EMAGRASS QUEMAGRASA x 60 Cap"
+     }
+    ]
+   },
+   "markup_warning": false,
+   "price_anomaly": null,
+   "vigencia": "vista",
+   "last_seen_max": "2026-09-30T20:14:08.628839Z",
+   "sellability": {
+    "version": "vend-v1",
+    "score": 54.8,
+    "stock": null,
+    "private": 0.0,
+    "price": 1.0,
+    "category": 0.993,
+    "breakdown": {
+     "info": {
+      "dropi_cup": false
+     },
+     "price": {
+      "band": "15000-60000",
+      "cost": 33000.0,
+      "source": "value_sale_price"
+     },
+     "stock": null,
+     "demand": 0.0,
+     "private": {
+      "users": 0,
+      "rotation": 0.0
+     },
+     "version": "vend-v1",
+     "weights": {
+      "price": 0.25,
+      "demand": 0.45,
+      "category": 0.3
+     },
+     "category": {
+      "name": "Salud",
+      "known": true,
+      "affinity": 1.493,
+      "type_kind": "hero",
+      "public_factor": 1.0
+     }
+    }
+   },
+   "exito": {
+    "version": "exito-v1",
+    "score": 60.5,
+    "por_que": "Salud: sí del dueño, confirmado por el dropshipper, al 34% (suavizado); vendibilidad alta (×1.47); INVIMA declarado (×1.15)",
+    "breakdown": {
+     "p": 0.605,
+     "cat": "salud",
+     "kind": "rules",
+     "invima": "declarado",
+     "por_que": "Salud: sí del dueño, confirmado por el dropshipper, al 34% (suavizado); vendibilidad alta (×1.47); INVIMA declarado (×1.15)",
+     "cat_rate": 0.3431,
+     "sell_band": 2,
+     "type_kind": "hero",
+     "cat_votada": true,
+     "kind_factor": 1.733,
+     "sell_factor": 1.471,
+     "concept_level": "low",
+     "invima_factor": 1.15,
+     "concept_factor": 1.0
+    }
+   },
+   "invima": {
+    "version": "invima-v0",
+    "nivel": "declarado",
+    "declarado": "mencion",
+    "verificado": null,
+    "numero": null,
+    "titular": null,
+    "vence": null,
+    "por_que": "El listado dice «con INVIMA» pero no da número: no verificable",
+    "fuente": null,
+    "detalle": {
+     "nivel": "declarado",
+     "texto": "l día, media hora antes del almuerzo y la cena. • Registro Sanitario INVIMA: N5A-0012557 • Vía de administración: Oral. • Apto p",
+     "codigos": [],
+     "por_que": "El listado dice «con INVIMA» pero no da número: no verificable",
+     "listados": 1,
+     "product_id": 1962717,
+     "listados_que_declaran": 1
+    }
+   },
+   "trends": null,
+   "meta": {
+    "version": "meta-v0",
+    "query": "discos masticables",
+    "query_role": "concepto",
+    "country": "CO",
+    "url": "https://www.facebook.com/ads/library/?active_status=active&ad_type=all&country=CO&q=discos+masticables&search_type=keyword_exact_phrase&media_type=all",
+    "consulted": false,
+    "n_probes": 0,
+    "probe": null
+   },
+   "market": null
+  },
+  {
+   "nivel": "media",
+   "nivel_label": "Media (hasta 3–4 proveedores)",
+   "winner_id": 655211,
+   "cluster_id": 850310,
+   "canonical_title": "gomas kids multivitaminico",
+   "image": "https://d39ru7awumhhs2.cloudfront.net/colombia/products/1817741/1747065994WhatsApp Image 2025-05-09 at 11.22.58 AM (2).jpeg",
+   "n_suppliers": 1,
+   "n_suppliers_verified": null,
+   "n_accounts": 2,
+   "supplier_identity_version": "sg-v3",
+   "competition_tier": "UNIQUE",
+   "p_low_saturation": 0.340195,
+   "s_upper90": 5.0,
+   "verification_status": "PENDING",
+   "verification_basis": "scorer",
+   "n_pairs_claude": 0,
+   "price_min": 25000.0,
+   "price_median": 25000.0,
+   "price_max": 25000.0,
+   "margin_est": 0.335526,
+   "winner_score": 0.363010601,
+   "rank": null,
+   "is_candidate": false,
+   "is_deliverable": false,
+   "winner_score_v2": null,
+   "rank_v2": null,
+   "ranking_version": "ranking-v4f",
+   "gate_failed": [],
+   "dominio_uso": null,
+   "category_primary": "Bienestar",
+   "concept_key": null,
+   "concept_name": null,
+   "n_listings": 2,
+   "supplier_names": [
+    "Naturals Productos SAS",
+    "OSCAR"
+   ],
+   "family_id": 773498,
+   "family_title": "goma de mascar multivitamínica para niños",
+   "build_version": "cv2.9",
+   "explorer": {
+    "version": "sat-v1",
+    "p_le": {
+     "1": 0.155506,
+     "2": 0.340195,
+     "3": 0.656498,
+     "4": 0.840335
+    },
+    "s_ci90": [
+     1,
+     6
+    ],
+    "p_source": "posterior",
+    "view_m": 4,
+    "not_eligible": {},
+    "gate_passed": true,
+    "gate_failed": [],
+    "sale_price": 25000.0,
+    "suggested_price": 50500.0,
+    "margin_abs": 25500.0,
+    "margin_rel": 0.3355,
+    "margin_bounded": null,
+    "markup": 2.02,
+    "markup_warning": false,
+    "value_basis": "price_position",
+    "n_peers": 59,
+    "peer_cost_median": 29000.0,
+    "price_position": 0.389831,
+    "price_ratio": 0.8621,
+    "stock": 279.0,
+    "established": 1,
+    "signals": {
+     "stock": true,
+     "demand": false,
+     "photos": false,
+     "variable": false,
+     "verified_supplier": false
+    },
+    "value_score": 0.410061017,
+    "score_m": 1.410061,
+    "demand_users": 0,
+    "demand_units": 0.0,
+    "image": "https://d39ru7awumhhs2.cloudfront.net/colombia/products/1817741/1747065994WhatsApp Image 2025-05-09 at 11.22.58 AM (2).jpeg"
+   },
+   "type_competition": {
+    "version": "tipo-v2.1",
+    "suppliers": 22,
+    "listings": 56,
+    "level": "mid",
+    "noun": "goma",
+    "noun_suppliers": 59,
+    "own_identities": 1,
+    "nearest_other_sim": 0.8426,
+    "examples": [
+     {
+      "product_id": 2011544,
+      "title": "Multivitamínico en gomas para niños",
+      "sim": 0.8426
+     },
+     {
+      "product_id": 2057468,
+      "title": "GOMITAS MULTIVITAMINICO",
+      "sim": 0.8387
+     },
+     {
+      "product_id": 2108527,
+      "title": "GOMITAS MULTIVITAMINICAS",
+      "sim": 0.8128
+     },
+     {
+      "product_id": 1805543,
+      "title": "MULTIVITAMINICO X 60 GOMAS",
+      "sim": 0.8071
+     },
+     {
+      "product_id": 2240517,
+      "title": "GOMAS VISION KIDS",
+      "sim": 0.7518
+     }
+    ],
+    "kind": "hero",
+    "group": {
+     "id": 8500,
+     "noun": "goma",
+     "label": "gomas kids multivitaminico",
+     "medoid_cluster_id": 850310,
+     "models": 3,
+     "identities": 4,
+     "mpi": 1.0,
+     "kind": "hero",
+     "in_list": null
+    }
+   },
+   "concept_competition": {
+    "version": "concepto-v1.1",
+    "suppliers": 9,
+    "listings": 15,
+    "level": "high",
+    "queries": [
+     "gomas multivitaminico",
+     "gomitas multivitaminico"
+    ],
+    "kind": "noun+hook",
+    "method": "rules",
+    "noun": "gomas",
+    "hook": "multivitaminico",
+    "clusters": 12,
+    "own_suppliers": 1,
+    "examples": [
+     {
+      "product_id": 1055876,
+      "identity": 286245,
+      "cluster_id": 822134,
+      "title": "Gomitas Multivitamínicos Niños DROPI CUP"
+     },
+     {
+      "product_id": 1805543,
+      "identity": 354615,
+      "cluster_id": 849339,
+      "title": "MULTIVITAMINICO X 60 GOMAS"
+     },
+     {
+      "product_id": 2011544,
+      "identity": 498287,
+      "cluster_id": 878624,
+      "title": "Multivitamínico en gomas para niños"
+     },
+     {
+      "product_id": 2057468,
+      "identity": 545443,
+      "cluster_id": 884876,
+      "title": "GOMITAS MULTIVITAMINICO"
+     },
+     {
+      "product_id": 2073650,
+      "identity": 10581,
+      "cluster_id": 885486,
+      "title": "RUNERGY MULTIVITAMÍNICO GUMMIES| Energía"
+     }
+    ],
+    "use_words": [],
+    "use_suppliers": 9,
+    "use_mismatch": false
+   },
+   "brand_competition": {
+    "version": "marca-v1",
+    "phrase": null,
+    "suppliers": null,
+    "listings": null,
+    "lexical_suppliers": null,
+    "use_words": [],
+    "protected": false,
+    "raises_level": false,
+    "level_without": "media",
+    "clusters": null,
+    "examples": []
+   },
+   "markup_warning": false,
+   "price_anomaly": null,
+   "vigencia": "vista",
+   "last_seen_max": "2026-09-28T23:00:54.391949Z",
+   "sellability": {
+    "version": "vend-v1",
+    "score": 55.0,
+    "stock": null,
+    "private": 0.0,
+    "price": 1.0,
+    "category": 1.0,
+    "breakdown": {
+     "info": {
+      "dropi_cup": false
+     },
+     "price": {
+      "band": "15000-60000",
+      "cost": 25000.0,
+      "source": "value_sale_price"
+     },
+     "stock": null,
+     "demand": 0.0,
+     "private": {
+      "users": 0,
+      "rotation": 0.0
+     },
+     "version": "vend-v1",
+     "weights": {
+      "price": 0.25,
+      "demand": 0.45,
+      "category": 0.3
+     },
+     "category": {
+      "name": "Bienestar",
+      "known": true,
+      "affinity": 1.511,
+      "type_kind": "hero",
+      "public_factor": 1.0
+     }
+    }
+   },
+   "exito": {
+    "version": "exito-v1",
+    "score": 76.62,
+    "por_que": "Bienestar: sí del dueño, confirmado por el dropshipper, al 49% (suavizado); vendibilidad alta (×1.47); concepto concurrido (7–12) (×0.90); INVIMA verificado (×1.50)",
+    "breakdown": {
+     "p": 0.7662,
+     "cat": "bienestar",
+     "kind": "rules",
+     "invima": "verificado",
+     "por_que": "Bienestar: sí del dueño, confirmado por el dropshipper, al 49% (suavizado); vendibilidad alta (×1.47); concepto concurrido (7–12) (×0.90); INVIMA verificado (×1.50)",
+     "cat_rate": 0.4877,
+     "sell_band": 2,
+     "type_kind": "hero",
+     "cat_votada": true,
+     "kind_factor": 1.733,
+     "sell_factor": 1.471,
+     "concept_level": "high",
+     "invima_factor": 1.5,
+     "concept_factor": 0.9
+    }
+   },
+   "invima": {
+    "version": "invima-v0",
+    "nivel": "verificado",
+    "declarado": "codigo",
+    "verificado": "vigente",
+    "numero": "RSA-0029266-2024",
+    "titular": "BRYAN NICOLAS BARRERA CUBIDES PROPIETARIO DEL ESTABELCIMIENTO DE COMERCIO LABORATORIOS INTERLIGHT NUTRITIONS",
+    "vence": "2029-01-09",
+    "por_que": "Registro RSA-0029266-2024 vigente hasta 2029-01-09 (titular BRYAN NICOLAS BARRERA CUBIDES PROPIETARIO DEL ESTABELCIMIENTO DE COMERCIO LABORATORIOS INTERLIGHT NUTRITIONS), verificado en datos.gov.co",
+    "fuente": "ui32-p9f2",
+    "detalle": {
+     "grupo": "ALIMENTOS",
+     "nivel": "verificado",
+     "texto": "do para adultos. Registro sanitario n°: RSA-0029266-2024 !!!! IMPORTANTE !!! PESO 180 GR ( GOMAS",
+     "fuente": "ui32-p9f2",
+     "codigos": [
+      "RSA-0029266-2024"
+     ],
+     "por_que": "Registro RSA-0029266-2024 vigente hasta 2029-01-09 (titular BRYAN NICOLAS BARRERA CUBIDES PROPIETARIO DEL ESTABELCIMIENTO DE COMERCIO LABORATORIOS INTERLIGHT NUTRITIONS), verificado en datos.gov.co",
+     "listados": 2,
+     "product_id": 1817741,
+     "producto_registro": "GOMAS MASTICABLES VARIEDAD 1) CON VITAMINA C Y ZINC; VARIEDAD 2) CON COLAGENO HIDROLIZADO, BIOTINA Y VITAMINA E; VARIEDAD 3) CON VITAMINA B1, B2, B3, B6, B12, C, HIERRO, CALCIO, ZINC, FOSFORO; VARIEDAD 4) CON CALOSTRO BOVINO, PREBIOTICOS, VITAMINA C Y ZINC; VARIEDAD 5) CON PROPOLEO, VITAMINA C Y ZINC; VARIEDAD 6) CON VITAMINA B1, B2, B3, B5, B6, B8, B9, B12; VARIEDAD 7) CON VINAGRE DE MANZANA, CAFEINA Y ALCACHOFA; VARIEDAD 8) CON BIOTINA, ACIDO FOLICO, CALCIO, VITAMINA E; VARIEDAD 9) CON OMEGA 3 Y VITAMINA E; VARIEDAD 10) CON CIDRON , MANZANILLA, CEREZA, NUECES; VARIEDAD 11) CON CHONTADURO, BOROJO, GUARANA, NUECES DE BRASIL; VARIEDAD 12) CON MANGO, PAPAYA, ZANAHORIA, VITAMINA A, BETACAROTENO; VARIEDAD 13) CON PIMIENTA NEGRA, SEMILLAS DE AJONJOLI, TE VERDE, CITRATO DE MAGNESIO, CITRATO DE ZINC; VARIEDAD 14) CON COLAGENO HIDROLIZADO, FENOGRECO, ARANDANO ROJO, ACIDO FOLICO; VARIEDAD 15) CON TOMATE DE ARBOL, NISPERO, LICOPENO, ARANDANO ROJO, VITAMINA A; VARIEDAD 16) CON TE MATCHA, MACA, ALBAHACA, NUECES, SESAMO, VITAMINA B12; VARIEDAD 17) CON RAIZ DE KONJAC, FRIJOL, CROMO; VARIEDAD 18) CON BETAGLUCANOS DE GANODERMA LUCIDUM, OMEGA 3, TE VERDE, CAMU - CAMU, MACA, ALBAHACA, VITAMINA C; VARIEDAD 19) CON PROBIOTICOS, FRUTOOLIGOSACARIDO, PIÑA, VITAMINA C; VARIEDAD 20) CON PROTEINA DE SOYA, VITAMINA B1, B2, B3, B6, B12, VITAMINA C, ZINC; VARIEDAD 21) CON COLAGENO HIDROLIZADO, LICOPENO, BIOTINA, SEMILLAS DE SESAMO, CEREZA, SEMILLAS DE CALABAZA, VARIEDAD 22) CON CURCUMA, CLORURO DE MAGNESIO, VITAMINA D3; VARIEDAD 23) CON  BLISGLICINATO DE MAGNESIO, VITAMINA B2, CAFEINA;   VARIEDAD 25) CON REMOLACHA, GUARANA,  SANDIA CON VITAMINA B3; VARIEDAD 26) CON COLAGENO  HIDROLIZADO, RESVERATROL CON BISGLICINATO DE  MAGNESIO, CITRATO DE MAGNESIO, BIOTINA, OMEGA 3;  VARIEDAD 28) CON NICOTINAMIDA. VARIEDAD 29) CON COLAGENO HIDROLIZADO FORTIFICADO CON BIOTINA, ACIDO FOLICO, CALCIO, VITAMINA E, ZINC, SELENIO, VITAMINA D3, VITAMINA B3, ACIDO PANTOTENICO; VARIEDAD 30) CON CURCUMA, JENGIBRE, CANELA, PIMIENTA NEGRA FORTIFICADO CON CROMO; VARIEDAD 31) CON INOSITOL, XILOOGOSACARIDOS, PROBIOTICOS FORTIFICADO CON ACIDO FOLICO, VITAMINA D3.",
+     "listados_que_declaran": 1
+    }
+   },
+   "trends": null,
+   "meta": {
+    "version": "meta-v0",
+    "query": "gomas multivitaminico",
+    "query_role": "concepto",
+    "country": "CO",
+    "url": "https://www.facebook.com/ads/library/?active_status=active&ad_type=all&country=CO&q=gomas+multivitaminico&search_type=keyword_exact_phrase&media_type=all",
+    "consulted": false,
+    "n_probes": 0,
+    "probe": null
+   },
+   "market": null
+  },
+  {
+   "nivel": "muy_baja",
+   "nivel_label": "Muy baja (casi seguro 1 proveedor)",
+   "winner_id": 630001,
+   "cluster_id": 825100,
+   "canonical_title": "rebanador de queso",
+   "image": "https://d39ru7awumhhs2.cloudfront.net/colombia/products/1180835/1725984091rebanadordequeso.jpg",
+   "n_suppliers": 1,
+   "n_suppliers_verified": 1,
+   "n_accounts": 1,
+   "supplier_identity_version": "sg-v3",
+   "competition_tier": "UNIQUE",
+   "p_low_saturation": 0.998877,
+   "s_upper90": 1.0,
+   "verification_status": "VERIFIED",
+   "verification_basis": "scorer",
+   "n_pairs_claude": 0,
+   "price_min": 32000.0,
+   "price_median": 32000.0,
+   "price_max": 32000.0,
+   "margin_est": 0.398496,
+   "winner_score": 1.020999365,
+   "rank": 16921,
+   "is_candidate": true,
+   "is_deliverable": true,
+   "winner_score_v2": 5.320050581,
+   "rank_v2": 8867,
+   "ranking_version": "ranking-v4f",
+   "gate_failed": [],
+   "dominio_uso": null,
+   "category_primary": "Importados",
+   "concept_key": null,
+   "concept_name": null,
+   "n_listings": 1,
+   "supplier_names": [
+    "Asiati"
+   ],
+   "family_id": 767308,
+   "family_title": "rebanador de queso",
+   "build_version": "cv2.9",
+   "explorer": {
+    "version": "sat-v1",
+    "p_le": {
+     "1": 0.985997,
+     "2": 0.998877,
+     "3": 0.99989,
+     "4": 0.999988
+    },
+    "s_ci90": [
+     1,
+     1
+    ],
+    "p_source": "posterior",
+    "view_m": 1,
+    "not_eligible": {},
+    "gate_passed": true,
+    "gate_failed": [],
+    "sale_price": 32000.0,
+    "suggested_price": 53200.0,
+    "margin_abs": 21200.0,
+    "margin_rel": 0.3985,
+    "margin_bounded": null,
+    "markup": 1.663,
+    "markup_warning": false,
+    "value_basis": "price_position",
+    "n_peers": 86,
+    "peer_cost_median": 32250.0,
+    "price_position": 0.494186,
+    "price_ratio": 0.9922,
+    "stock": 556.0,
+    "established": 2,
+    "signals": {
+     "stock": true,
+     "demand": false,
+     "photos": true,
+     "variable": false,
+     "verified_supplier": false
+    },
+    "value_score": 0.320050581,
+    "score_m": 4.320051,
+    "demand_users": 0,
+    "demand_units": 0.0,
+    "image": "https://d39ru7awumhhs2.cloudfront.net/colombia/products/1180835/1725984091rebanadordequeso.jpg"
+   },
+   "type_competition": {
+    "version": "tipo-v2.1",
+    "suppliers": 26,
+    "listings": 39,
+    "level": "mid",
+    "noun": "rebanador",
+    "noun_suppliers": 26,
+    "own_identities": 1,
+    "nearest_other_sim": 0.8715,
+    "examples": [
+     {
+      "product_id": 1344471,
+      "title": "Cortador De Queso Rebanador Manual",
+      "sim": 0.8715
+     },
+     {
+      "product_id": 2129184,
+      "title": "REBANADOR DE CARNE",
+      "sim": 0.8616
+     },
+     {
+      "product_id": 1939291,
+      "title": "REBANADOR DE HUEVOS",
+      "sim": 0.8127
+     },
+     {
+      "product_id": 2216513,
+      "title": "Rebanadora de carne",
+      "sim": 0.8097
+     },
+     {
+      "product_id": 1345118,
+      "title": "Rebanador de verduras",
+      "sim": 0.807
+     }
+    ],
+    "kind": "hero",
+    "group": {
+     "id": 14865,
+     "noun": "rebanador",
+     "label": "rebanador 3 en 1",
+     "medoid_cluster_id": 810543,
+     "models": 15,
+     "identities": 18,
+     "mpi": 1.389,
+     "kind": "hero",
+     "in_list": null
+    }
+   },
+   "concept_competition": {
+    "version": "concepto-v1.1",
+    "suppliers": 3,
+    "listings": 3,
+    "level": "low",
+    "queries": [
+     "rebanador queso"
+    ],
+    "kind": "noun+hook",
+    "method": "rules",
+    "noun": "rebanador",
+    "hook": "queso",
+    "clusters": 3,
+    "own_suppliers": 1,
+    "examples": [
+     {
+      "product_id": 1344471,
+      "identity": 49927,
+      "cluster_id": 828114,
+      "title": "Cortador De Queso Rebanador Manual"
+     },
+     {
+      "product_id": 2129184,
+      "identity": 35040,
+      "cluster_id": 858749,
+      "title": "REBANADOR DE CARNE"
+     }
+    ],
+    "use_words": [],
+    "use_suppliers": 3,
+    "use_mismatch": false
+   },
+   "brand_competition": {
+    "version": "marca-v1",
+    "phrase": null,
+    "suppliers": null,
+    "listings": null,
+    "lexical_suppliers": null,
+    "use_words": [],
+    "protected": false,
+    "raises_level": false,
+    "level_without": "muy_baja",
+    "clusters": null,
+    "examples": []
+   },
+   "markup_warning": false,
+   "price_anomaly": null,
+   "vigencia": "vista",
+   "last_seen_max": "2026-09-28T16:33:21.516442Z",
+   "sellability": {
+    "version": "vend-v1",
+    "score": 51.7,
+    "stock": null,
+    "private": 0.0,
+    "price": 1.0,
+    "category": 0.889,
+    "breakdown": {
+     "info": {
+      "dropi_cup": false
+     },
+     "price": {
+      "band": "15000-60000",
+      "cost": 32000.0,
+      "source": "value_sale_price"
+     },
+     "stock": null,
+     "demand": 0.0,
+     "private": {
+      "users": 0,
+      "rotation": 0.0
+     },
+     "version": "vend-v1",
+     "weights": {
+      "price": 0.25,
+      "demand": 0.45,
+      "category": 0.3
+     },
+     "category": {
+      "name": "Importados",
+      "known": true,
+      "affinity": 1.389,
+      "type_kind": "hero",
+      "public_factor": 1.0
+     }
+    }
+   },
+   "exito": {
+    "version": "exito-v1",
+    "score": 48.94,
+    "por_que": "otras categorías: sí del dueño, confirmado por el dropshipper, al 27% (suavizado); vendibilidad alta (×1.47)",
+    "breakdown": {
+     "p": 0.4894,
+     "cat": "otros",
+     "kind": "rules",
+     "invima": null,
+     "por_que": "otras categorías: sí del dueño, confirmado por el dropshipper, al 27% (suavizado); vendibilidad alta (×1.47)",
+     "cat_rate": 0.2732,
+     "sell_band": 2,
+     "type_kind": "hero",
+     "cat_votada": true,
+     "kind_factor": 1.733,
+     "sell_factor": 1.471,
+     "concept_level": "low",
+     "invima_factor": 1.0,
+     "concept_factor": 1.0
+    }
+   },
+   "invima": null,
+   "trends": null,
+   "meta": {
+    "version": "meta-v0",
+    "query": "rebanador queso",
+    "query_role": "concepto",
+    "country": "CO",
+    "url": "https://www.facebook.com/ads/library/?active_status=active&ad_type=all&country=CO&q=rebanador+queso&search_type=keyword_exact_phrase&media_type=all",
+    "consulted": false,
+    "n_probes": 0,
+    "probe": null
+   },
+   "market": {
+    "version": "comp-v0",
+    "engine": "file:websearch",
+    "fetched_at": "2026-10-05T18:47:40.195408Z",
+    "n_competitors": 0,
+    "n_shopify": 0,
+    "n_similar": 0,
+    "n_meta_pixel": 0,
+    "n_tiktok_pixel": 0,
+    "n_closed_stores": 0,
+    "no_competitors": true,
+    "price_min": null,
+    "price_median": null,
+    "price_max": null,
+    "competitors": [],
+    "pricing": {
+     "econ_version": "econ-v0",
+     "cost": 32000,
+     "label": "sin_competidores",
+     "breakeven_price": 89902,
+     "floor_price": 113560,
+     "suggested_price": 113900,
+     "competitor_median": null,
+     "profit_per_delivered": 23038,
+     "margin_pct": 0.202,
+     "cpa_breakeven": 34687,
+     "markup": 3.56,
+     "at_competitor_median": null,
+     "assumptions": {
+      "freight_cop": 14000.0,
+      "cpa_cop": 20000.0,
+      "delivery_rate": 0.75,
+      "return_cost_cop": 14000.0,
+      "target_margin": 0.2,
+      "confirm_rate": 0.85
+     }
+    },
+    "queries": [
+     "rebanador de queso contra entrega colombia",
+     "rebanador queso envio gratis colombia"
+    ]
+   }
+  },
+  {
+   "nivel": "muy_baja",
+   "nivel_label": "Muy baja (casi seguro 1 proveedor)",
+   "winner_id": 708892,
+   "cluster_id": 903991,
+   "canonical_title": "mobika suplemento articular",
+   "image": "https://d39ru7awumhhs2.cloudfront.net/colombia/products/2171416/1781118168MOBIKA_60TABS_2.png",
+   "n_suppliers": 1,
+   "n_suppliers_verified": 1,
+   "n_accounts": 1,
+   "supplier_identity_version": "sg-v3",
+   "competition_tier": "UNIQUE",
+   "p_low_saturation": 0.998877,
+   "s_upper90": 1.0,
+   "verification_status": "VERIFIED",
+   "verification_basis": "none",
+   "n_pairs_claude": 0,
+   "price_min": 21000.0,
+   "price_median": 21000.0,
+   "price_max": 21000.0,
+   "margin_est": 0.7,
+   "winner_score": 1.026796207,
+   "rank": 2433,
+   "is_candidate": true,
+   "is_deliverable": true,
+   "winner_score_v2": 5.32005625,
+   "rank_v2": 8409,
+   "ranking_version": "ranking-v4f",
+   "gate_failed": [],
+   "dominio_uso": null,
+   "category_primary": "Mascotas",
+   "concept_key": null,
+   "concept_name": null,
+   "n_listings": 1,
+   "supplier_names": [
+    "NUTRACEUTICALS LAB"
+   ],
+   "family_id": null,
+   "family_title": null,
+   "build_version": "cv2.9",
+   "explorer": {
+    "version": "sat-v1",
+    "p_le": {
+     "1": 0.985997,
+     "2": 0.998877,
+     "3": 0.99989,
+     "4": 0.999988
+    },
+    "s_ci90": [
+     1,
+     1
+    ],
+    "p_source": "posterior",
+    "view_m": 1,
+    "not_eligible": {},
+    "gate_passed": true,
+    "gate_failed": [],
+    "sale_price": 21000.0,
+    "suggested_price": 70000.0,
+    "margin_abs": 49000.0,
+    "margin_rel": 0.7,
+    "margin_bounded": null,
+    "markup": 3.333,
+    "markup_warning": false,
+    "value_basis": "price_position",
+    "n_peers": 32,
+    "peer_cost_median": 24300.0,
+    "price_position": 0.4375,
+    "price_ratio": 0.8642,
+    "stock": 64.0,
+    "established": 2,
+    "signals": {
+     "stock": false,
+     "demand": true,
+     "photos": false,
+     "variable": true,
+     "verified_supplier": false
+    },
+    "value_score": 0.32005625,
+    "score_m": 4.320056,
+    "demand_users": 1,
+    "demand_units": 58.0,
+    "image": "https://d39ru7awumhhs2.cloudfront.net/colombia/products/2171416/1781118168MOBIKA_60TABS_2.png"
+   },
+   "type_competition": {
+    "version": "tipo-v2.1",
+    "suppliers": 9,
+    "listings": 14,
+    "level": "low",
+    "noun": "suplemento",
+    "noun_suppliers": 45,
+    "own_identities": 1,
+    "nearest_other_sim": 0.6868,
+    "examples": [
+     {
+      "product_id": 2246483,
+      "title": "Suplemento Articular Funrich Glucosamina",
+      "sim": 0.6868
+     },
+     {
+      "product_id": 2104228,
+      "title": "Suplemento Alimenticio",
+      "sim": 0.6668
+     },
+     {
+      "product_id": 2157556,
+      "title": "Suplemento Muscle Peptide",
+      "sim": 0.663
+     },
+     {
+      "product_id": 2054915,
+      "title": "Suplemento",
+      "sim": 0.6607
+     },
+     {
+      "product_id": 2219459,
+      "title": "SUPLEMENTO LYMPHATIC",
+      "sim": 0.6391
+     }
+    ],
+    "kind": "hero",
+    "group": {
+     "id": 16893,
+     "noun": "suplemento",
+     "label": "mobika suplemento articular",
+     "medoid_cluster_id": 903991,
+     "models": 2,
+     "identities": 2,
+     "mpi": 1.0,
+     "kind": "hero",
+     "in_list": null
+    }
+   },
+   "concept_competition": {
+    "version": "concepto-v1.1",
+    "suppliers": 2,
+    "listings": 4,
+    "level": "low",
+    "queries": [
+     "suplemento articular"
+    ],
+    "kind": "noun+hook",
+    "method": "rules",
+    "noun": "suplemento",
+    "hook": "articular",
+    "clusters": 2,
+    "own_suppliers": 1,
+    "examples": [
+     {
+      "product_id": 2246483,
+      "identity": 75,
+      "cluster_id": 920189,
+      "title": "Suplemento Articular Funrich Glucosamina"
+     }
+    ],
+    "use_words": [],
+    "use_suppliers": 2,
+    "use_mismatch": false
+   },
+   "brand_competition": {
+    "version": "marca-v1",
+    "phrase": "mobika",
+    "suppliers": 1,
+    "listings": 1,
+    "lexical_suppliers": 1,
+    "use_words": [],
+    "protected": false,
+    "raises_level": false,
+    "level_without": "muy_baja",
+    "clusters": 1,
+    "examples": []
+   },
+   "markup_warning": false,
+   "price_anomaly": null,
+   "vigencia": "vista",
+   "last_seen_max": "2026-09-28T20:25:53.052274Z",
+   "sellability": {
+    "version": "vend-v1",
+    "score": 70.2,
+    "stock": null,
+    "private": 0.5903,
+    "price": 1.0,
+    "category": 0.62,
+    "breakdown": {
+     "info": {
+      "dropi_cup": false
+     },
+     "price": {
+      "band": "15000-60000",
+      "cost": 21000.0,
+      "source": "value_sale_price"
+     },
+     "stock": null,
+     "demand": 0.5903,
+     "private": {
+      "users": 1,
+      "rotation": 58.0
+     },
+     "version": "vend-v1",
+     "weights": {
+      "price": 0.25,
+      "demand": 0.45,
+      "category": 0.3
+     },
+     "category": {
+      "name": "Mascotas",
+      "known": true,
+      "affinity": 1.12,
+      "type_kind": "hero",
+      "public_factor": 1.0
+     }
+    }
+   },
+   "exito": {
+    "version": "exito-v1",
+    "score": 48.46,
+    "por_que": "Mascotas: sí del dueño, confirmado por el dropshipper, al 27% (suavizado); vendibilidad alta (×1.47)",
+    "breakdown": {
+     "p": 0.4846,
+     "cat": "mascotas",
+     "kind": "rules",
+     "invima": null,
+     "por_que": "Mascotas: sí del dueño, confirmado por el dropshipper, al 27% (suavizado); vendibilidad alta (×1.47)",
+     "cat_rate": 0.2694,
+     "sell_band": 2,
+     "type_kind": "hero",
+     "cat_votada": true,
+     "kind_factor": 1.733,
+     "sell_factor": 1.471,
+     "concept_level": "low",
+     "invima_factor": 1.0,
+     "concept_factor": 1.0
+    }
+   },
+   "invima": null,
+   "trends": null,
+   "meta": {
+    "version": "meta-v0",
+    "query": "suplemento articular",
+    "query_role": "concepto",
+    "country": "CO",
+    "url": "https://www.facebook.com/ads/library/?active_status=active&ad_type=all&country=CO&q=suplemento+articular&search_type=keyword_exact_phrase&media_type=all",
+    "consulted": false,
+    "n_probes": 0,
+    "probe": null
+   },
+   "market": {
+    "version": "comp-v0",
+    "engine": "file:websearch",
+    "fetched_at": "2026-10-05T18:48:50.573028Z",
+    "n_competitors": 0,
+    "n_shopify": 0,
+    "n_similar": 0,
+    "n_meta_pixel": 0,
+    "n_tiktok_pixel": 0,
+    "n_closed_stores": 0,
+    "no_competitors": true,
+    "price_min": null,
+    "price_median": null,
+    "price_max": null,
+    "competitors": [],
+    "pricing": {
+     "econ_version": "econ-v0",
+     "cost": 21000,
+     "label": "sin_competidores",
+     "breakeven_price": 77871,
+     "floor_price": 98363,
+     "suggested_price": 98900,
+     "competitor_median": null,
+     "profit_per_delivered": 20188,
+     "margin_pct": 0.204,
+     "cpa_breakeven": 32870,
+     "markup": 4.71,
+     "at_competitor_median": null,
+     "assumptions": {
+      "freight_cop": 14000.0,
+      "cpa_cop": 20000.0,
+      "delivery_rate": 0.75,
+      "return_cost_cop": 14000.0,
+      "target_margin": 0.2,
+      "confirm_rate": 0.85
+     }
+    },
+    "queries": [
+     "mobika suplemento articular contra entrega colombia",
+     "suplemento articular envio gratis colombia"
+    ]
+   }
+  },
+  {
+   "nivel": "media",
+   "nivel_label": "Media (hasta 3–4 proveedores)",
+   "winner_id": 716196,
+   "cluster_id": 911295,
+   "canonical_title": "ashwan d life con invima",
+   "image": "https://d39ru7awumhhs2.cloudfront.net/colombia/products/2207936/1784650225ASHWAN-D LIFE .png",
+   "n_suppliers": 2,
+   "n_suppliers_verified": null,
+   "n_accounts": 6,
+   "supplier_identity_version": "sg-v3",
+   "competition_tier": "LOW",
+   "p_low_saturation": 0.080295,
+   "s_upper90": 5.0,
+   "verification_status": "PENDING",
+   "verification_basis": "scorer",
+   "n_pairs_claude": 0,
+   "price_min": 28000.0,
+   "price_median": 29500.0,
+   "price_max": 30000.0,
+   "margin_est": 0.703237,
+   "winner_score": 0.115016406,
+   "rank": null,
+   "is_candidate": false,
+   "is_deliverable": false,
+   "winner_score_v2": null,
+   "rank_v2": null,
+   "ranking_version": "ranking-v4f",
+   "gate_failed": [],
+   "dominio_uso": null,
+   "category_primary": "Salud",
+   "concept_key": null,
+   "concept_name": null,
+   "n_listings": 6,
+   "supplier_names": [
+    "LIFE & NATURA",
+    "LIFE & NATURA",
+    "Nutravida"
+   ],
+   "family_id": null,
+   "family_title": null,
+   "build_version": "cv2.9",
+   "explorer": {
+    "version": "sat-v1",
+    "p_le": {
+     "1": 0.023212,
+     "2": 0.080295,
+     "3": 0.596657,
+     "4": 0.812403
+    },
+    "s_ci90": [
+     2,
+     7
+    ],
+    "p_source": "posterior",
+    "view_m": 4,
+    "not_eligible": {
+     "1": "2 proveedores (> 1)"
+    },
+    "gate_passed": true,
+    "gate_failed": [],
+    "sale_price": 29500.0,
+    "suggested_price": 98950.0,
+    "margin_abs": 69900.0,
+    "margin_rel": 0.7032,
+    "margin_bounded": null,
+    "markup": 3.37,
+    "markup_warning": false,
+    "value_basis": "price_position",
+    "n_peers": 0,
+    "peer_cost_median": null,
+    "price_position": null,
+    "price_ratio": null,
+    "stock": 5099.0,
+    "established": 1,
+    "signals": {
+     "stock": true,
+     "demand": false,
+     "photos": false,
+     "variable": false,
+     "verified_supplier": false
+    },
+    "value_score": 0.31005,
+    "score_m": 1.31005,
+    "demand_users": 0,
+    "demand_units": 0.0,
+    "image": "https://d39ru7awumhhs2.cloudfront.net/colombia/products/2207936/1784650225ASHWAN-D LIFE .png"
+   },
+   "type_competition": {
+    "version": "tipo-v2.1",
+    "suppliers": 2,
+    "listings": 6,
+    "level": "low",
+    "noun": "ashwan",
+    "noun_suppliers": 3,
+    "own_identities": 2,
+    "nearest_other_sim": null,
+    "examples": [],
+    "kind": "hero",
+    "group": {
+     "id": 1214,
+     "noun": "ashwan",
+     "label": "ashwan d life con invima",
+     "medoid_cluster_id": 911295,
+     "models": 1,
+     "identities": 2,
+     "mpi": 1.0,
+     "kind": "hero",
+     "in_list": null
+    }
+   },
+   "concept_competition": {
+    "version": "concepto-v1.1",
+    "suppliers": 2,
+    "listings": 6,
+    "level": "low",
+    "queries": [
+     "ashwan life"
+    ],
+    "kind": "noun",
+    "method": "rules",
+    "noun": "ashwan life",
+    "hook": null,
+    "clusters": 1,
+    "own_suppliers": 2,
+    "examples": [],
+    "use_words": [],
+    "use_suppliers": 2,
+    "use_mismatch": false
+   },
+   "brand_competition": {
+    "version": "marca-v1",
+    "phrase": "ashwan",
+    "suppliers": 2,
+    "listings": 6,
+    "lexical_suppliers": 3,
+    "use_words": [],
+    "protected": false,
+    "raises_level": false,
+    "level_without": "media",
+    "clusters": 1,
+    "examples": []
+   },
+   "markup_warning": false,
+   "price_anomaly": null,
+   "vigencia": "vista",
+   "last_seen_max": "2026-09-28T22:15:53.025141Z",
+   "sellability": {
+    "version": "vend-v1",
+    "score": 54.8,
+    "stock": null,
+    "private": 0.0,
+    "price": 1.0,
+    "category": 0.993,
+    "breakdown": {
+     "info": {
+      "dropi_cup": false
+     },
+     "price": {
+      "band": "15000-60000",
+      "cost": 29500.0,
+      "source": "value_sale_price"
+     },
+     "stock": null,
+     "demand": 0.0,
+     "private": {
+      "users": 0,
+      "rotation": 0.0
+     },
+     "version": "vend-v1",
+     "weights": {
+      "price": 0.25,
+      "demand": 0.45,
+      "category": 0.3
+     },
+     "category": {
+      "name": "Salud",
+      "known": true,
+      "affinity": 1.493,
+      "type_kind": "hero",
+      "public_factor": 1.0
+     }
+    }
+   },
+   "exito": {
+    "version": "exito-v1",
+    "score": 60.5,
+    "por_que": "Salud: sí del dueño, confirmado por el dropshipper, al 34% (suavizado); vendibilidad alta (×1.47); INVIMA declarado (×1.15)",
+    "breakdown": {
+     "p": 0.605,
+     "cat": "salud",
+     "kind": "rules",
+     "invima": "declarado",
+     "por_que": "Salud: sí del dueño, confirmado por el dropshipper, al 34% (suavizado); vendibilidad alta (×1.47); INVIMA declarado (×1.15)",
+     "cat_rate": 0.3431,
+     "sell_band": 2,
+     "type_kind": "hero",
+     "cat_votada": true,
+     "kind_factor": 1.733,
+     "sell_factor": 1.471,
+     "concept_level": "low",
+     "invima_factor": 1.15,
+     "concept_factor": 1.0
+    }
+   },
+   "invima": {
+    "version": "invima-v0",
+    "nivel": "declarado",
+    "declarado": "mencion",
+    "verificado": null,
+    "numero": null,
+    "titular": null,
+    "vence": null,
+    "por_que": "El listado dice «con INVIMA» pero no da número: no verificable",
+    "fuente": null,
+    "detalle": {
+     "nivel": "declarado",
+     "texto": "ASHWAN- D LIFE CON INVIMA   000591   ASHWAN- D LIFE CON INVIMA",
+     "codigos": [],
+     "por_que": "El listado dice «con INVIMA» pero no da número: no verificable",
+     "listados": 6,
+     "product_id": 2207936,
+     "listados_que_declaran": 6
+    }
+   },
+   "trends": null,
+   "meta": {
+    "version": "meta-v0",
+    "query": "ashwan life",
+    "query_role": "concepto",
+    "country": "CO",
+    "url": "https://www.facebook.com/ads/library/?active_status=active&ad_type=all&country=CO&q=ashwan+life&search_type=keyword_exact_phrase&media_type=all",
+    "consulted": false,
+    "n_probes": 0,
+    "probe": null
+   },
+   "market": null
+  },
+  {
+   "nivel": "muy_baja",
+   "nivel_label": "Muy baja (casi seguro 1 proveedor)",
+   "winner_id": 725446,
+   "cluster_id": 920545,
+   "canonical_title": "carduus mar con invima",
+   "image": "https://d39ru7awumhhs2.cloudfront.net/colombia/products/2248423/c39699a8-bc22-493b-93ad-88e480cc151c.jpg",
+   "n_suppliers": 1,
+   "n_suppliers_verified": null,
+   "n_accounts": 1,
+   "supplier_identity_version": "sg-v3",
+   "competition_tier": "UNIQUE",
+   "p_low_saturation": 0.984375,
+   "s_upper90": 2.0,
+   "verification_status": "PENDING",
+   "verification_basis": "none",
+   "n_pairs_claude": 0,
+   "price_min": 30000.0,
+   "price_median": 30000.0,
+   "price_max": 30000.0,
+   "margin_est": 0.69697,
+   "winner_score": 1.01228168,
+   "rank": 43182,
+   "is_candidate": true,
+   "is_deliverable": true,
+   "winner_score_v2": 4.310043182,
+   "rank_v2": 27143,
+   "ranking_version": "ranking-v4f",
+   "gate_failed": [],
+   "dominio_uso": null,
+   "category_primary": "Bienestar",
+   "concept_key": null,
+   "concept_name": null,
+   "n_listings": 1,
+   "supplier_names": [
+    "NATURESMITH"
+   ],
+   "family_id": null,
+   "family_title": null,
+   "build_version": "cv2.9",
+   "explorer": {
+    "version": "sat-v1",
+    "p_le": {
+     "1": 0.899299,
+     "2": 0.984375,
+     "3": 0.997692,
+     "4": 0.999668
+    },
+    "s_ci90": [
+     1,
+     2
+    ],
+    "p_source": "posterior",
+    "view_m": 1,
+    "not_eligible": {},
+    "gate_passed": true,
+    "gate_failed": [],
+    "sale_price": 30000.0,
+    "suggested_price": 99000.0,
+    "margin_abs": 69000.0,
+    "margin_rel": 0.697,
+    "margin_bounded": null,
+    "markup": 3.3,
+    "markup_warning": false,
+    "value_basis": "price_position",
+    "n_peers": 22,
+    "peer_cost_median": 24450.0,
+    "price_position": 0.568182,
+    "price_ratio": 1.227,
+    "stock": 100.0,
+    "established": 1,
+    "signals": {
+     "stock": true,
+     "demand": false,
+     "photos": false,
+     "variable": false,
+     "verified_supplier": false
+    },
+    "value_score": 0.310043182,
+    "score_m": 1.310043,
+    "demand_users": 0,
+    "demand_units": 0.0,
+    "image": "https://d39ru7awumhhs2.cloudfront.net/colombia/products/2248423/c39699a8-bc22-493b-93ad-88e480cc151c.jpg"
+   },
+   "type_competition": {
+    "version": "tipo-v2.1",
+    "suppliers": 1,
+    "listings": 1,
+    "level": "low",
+    "noun": "mar",
+    "noun_suppliers": 7,
+    "own_identities": 1,
+    "nearest_other_sim": null,
+    "examples": [],
+    "kind": "hero",
+    "group": {
+     "id": 11208,
+     "noun": "mar",
+     "label": "carduus mar con invima",
+     "medoid_cluster_id": 920545,
+     "models": 1,
+     "identities": 1,
+     "mpi": 1.0,
+     "kind": "hero",
+     "in_list": null
+    }
+   },
+   "concept_competition": {
+    "version": "concepto-v1.1",
+    "suppliers": 2,
+    "listings": 2,
+    "level": "low",
+    "queries": [
+     "carduus mar"
+    ],
+    "kind": "noun+hook",
+    "method": "rules",
+    "noun": "carduus",
+    "hook": "mar",
+    "clusters": 2,
+    "own_suppliers": 1,
+    "examples": [
+     {
+      "product_id": 1869738,
+      "identity": 353696,
+      "cluster_id": 856720,
+      "title": "Carduss MAR 6X x 100 Capsulas"
+     }
+    ],
+    "use_words": [],
+    "use_suppliers": 2,
+    "use_mismatch": false
+   },
+   "brand_competition": {
+    "version": "marca-v1",
+    "phrase": "carduus",
+    "suppliers": 1,
+    "listings": 1,
+    "lexical_suppliers": 2,
+    "use_words": [],
+    "protected": false,
+    "raises_level": false,
+    "level_without": "muy_baja",
+    "clusters": 1,
+    "examples": []
+   },
+   "markup_warning": false,
+   "price_anomaly": null,
+   "vigencia": "vista",
+   "last_seen_max": "2026-09-28T22:10:52.957103Z",
+   "sellability": {
+    "version": "vend-v1",
+    "score": 55.0,
+    "stock": null,
+    "private": 0.0,
+    "price": 1.0,
+    "category": 1.0,
+    "breakdown": {
+     "info": {
+      "dropi_cup": false
+     },
+     "price": {
+      "band": "15000-60000",
+      "cost": 30000.0,
+      "source": "value_sale_price"
+     },
+     "stock": null,
+     "demand": 0.0,
+     "private": {
+      "users": 0,
+      "rotation": 0.0
+     },
+     "version": "vend-v1",
+     "weights": {
+      "price": 0.25,
+      "demand": 0.45,
+      "category": 0.3
+     },
+     "category": {
+      "name": "Bienestar",
+      "known": true,
+      "affinity": 1.511,
+      "type_kind": "hero",
+      "public_factor": 1.0
+     }
+    }
+   },
+   "exito": {
+    "version": "exito-v1",
+    "score": 73.63,
+    "por_que": "Bienestar: sí del dueño, confirmado por el dropshipper, al 49% (suavizado); vendibilidad alta (×1.47); INVIMA declarado (×1.15)",
+    "breakdown": {
+     "p": 0.7363,
+     "cat": "bienestar",
+     "kind": "rules",
+     "invima": "declarado",
+     "por_que": "Bienestar: sí del dueño, confirmado por el dropshipper, al 49% (suavizado); vendibilidad alta (×1.47); INVIMA declarado (×1.15)",
+     "cat_rate": 0.4877,
+     "sell_band": 2,
+     "type_kind": "hero",
+     "cat_votada": true,
+     "kind_factor": 1.733,
+     "sell_factor": 1.471,
+     "concept_level": "low",
+     "invima_factor": 1.15,
+     "concept_factor": 1.0
+    }
+   },
+   "invima": {
+    "version": "invima-v0",
+    "nivel": "declarado",
+    "declarado": "mencion",
+    "verificado": null,
+    "numero": null,
+    "titular": null,
+    "vence": null,
+    "por_que": "El listado dice «con INVIMA» pero no da número: no verificable",
+    "fuente": null,
+    "detalle": {
+     "nivel": "declarado",
+     "texto": "CARDUUS MAR CON INVIMA   CARDUUS MAR CON INVIMA   CARDUUS MAR CON INVIMA",
+     "codigos": [],
+     "por_que": "El listado dice «con INVIMA» pero no da número: no verificable",
+     "listados": 1,
+     "product_id": 2248423,
+     "listados_que_declaran": 1
+    }
+   },
+   "trends": null,
+   "meta": {
+    "version": "meta-v0",
+    "query": "carduus mar",
+    "query_role": "concepto",
+    "country": "CO",
+    "url": "https://www.facebook.com/ads/library/?active_status=active&ad_type=all&country=CO&q=carduus+mar&search_type=keyword_exact_phrase&media_type=all",
+    "consulted": false,
+    "n_probes": 0,
+    "probe": null
+   },
+   "market": null
+  },
+  {
+   "nivel": "muy_baja",
+   "nivel_label": "Muy baja (casi seguro 1 proveedor)",
+   "winner_id": 661966,
+   "cluster_id": 857065,
+   "canonical_title": "alma serum kit",
+   "image": "https://d39ru7awumhhs2.cloudfront.net/colombia/products/1871168/1752076733ChatGPT Image 9 jul 2025, 10_58_00.png",
+   "n_suppliers": 1,
+   "n_suppliers_verified": 1,
+   "n_accounts": 1,
+   "supplier_identity_version": "sg-v3",
+   "competition_tier": "UNIQUE",
+   "p_low_saturation": 0.998877,
+   "s_upper90": 1.0,
+   "verification_status": "VERIFIED",
+   "verification_basis": "none",
+   "n_pairs_claude": 0,
+   "price_min": 18000.0,
+   "price_median": 18000.0,
+   "price_max": 18000.0,
+   "margin_est": 0.0,
+   "winner_score": 1.012955539,
+   "rank": 39399,
+   "is_candidate": true,
+   "is_deliverable": true,
+   "winner_score_v2": 5.32005,
+   "rank_v2": 8907,
+   "ranking_version": "ranking-v4f",
+   "gate_failed": [],
+   "dominio_uso": null,
+   "category_primary": "Belleza",
+   "concept_key": null,
+   "concept_name": null,
+   "n_listings": 1,
+   "supplier_names": [
+    "AMORELLA"
+   ],
+   "family_id": null,
+   "family_title": null,
+   "build_version": "cv2.9",
+   "explorer": {
+    "version": "sat-v1",
+    "p_le": {
+     "1": 0.985997,
+     "2": 0.998877,
+     "3": 0.99989,
+     "4": 0.999988
+    },
+    "s_ci90": [
+     1,
+     1
+    ],
+    "p_source": "posterior",
+    "view_m": 1,
+    "not_eligible": {},
+    "gate_passed": true,
+    "gate_failed": [],
+    "sale_price": 18000.0,
+    "suggested_price": 18000.0,
+    "margin_abs": 0.0,
+    "margin_rel": 0.0,
+    "margin_bounded": null,
+    "markup": 1.0,
+    "markup_warning": false,
+    "value_basis": "price_position",
+    "n_peers": 26,
+    "peer_cost_median": 39577.0,
+    "price_position": null,
+    "price_ratio": 0.4548,
+    "stock": 281.0,
+    "established": 2,
+    "signals": {
+     "stock": true,
+     "demand": true,
+     "photos": false,
+     "variable": false,
+     "verified_supplier": false
+    },
+    "value_score": 0.32005,
+    "score_m": 4.32005,
+    "demand_users": 1,
+    "demand_units": 119.0,
+    "image": "https://d39ru7awumhhs2.cloudfront.net/colombia/products/1871168/1752076733ChatGPT Image 9 jul 2025, 10_58_00.png"
+   },
+   "type_competition": {
+    "version": "tipo-v2.1",
+    "suppliers": 7,
+    "listings": 8,
+    "level": "low",
+    "noun": "alma",
+    "noun_suppliers": 13,
+    "own_identities": 1,
+    "nearest_other_sim": 0.7334,
+    "examples": [
+     {
+      "product_id": 2124965,
+      "title": "ALMA",
+      "sim": 0.7334
+     },
+     {
+      "product_id": 1714238,
+      "title": "ALMA BOX",
+      "sim": 0.6984
+     },
+     {
+      "product_id": 2239931,
+      "title": "ALMA BOX",
+      "sim": 0.6984
+     },
+     {
+      "product_id": 2261291,
+      "title": "Alma Cafe",
+      "sim": 0.6617
+     },
+     {
+      "product_id": 2214149,
+      "title": "Lunera_Alma",
+      "sim": 0.6389
+     }
+    ],
+    "kind": "hero",
+    "group": {
+     "id": 591,
+     "noun": "alma",
+     "label": "alma",
+     "medoid_cluster_id": 894727,
+     "models": 6,
+     "identities": 6,
+     "mpi": 1.333,
+     "kind": "hero",
+     "in_list": null
+    }
+   },
+   "concept_competition": {
+    "version": "concepto-v1.1",
+    "suppliers": 2,
+    "listings": 7,
+    "level": "low",
+    "queries": [
+     "alma serum"
+    ],
+    "kind": "noun+hook",
+    "method": "rules",
+    "noun": "alma",
+    "hook": "serum",
+    "clusters": 7,
+    "own_suppliers": 1,
+    "examples": [
+     {
+      "product_id": 1925770,
+      "identity": 625816,
+      "cluster_id": 865355,
+      "title": "DUO SERUM ALMA VITAMINA C"
+     }
+    ],
+    "use_words": [],
+    "use_suppliers": 2,
+    "use_mismatch": false
+   },
+   "brand_competition": {
+    "version": "marca-v1",
+    "phrase": null,
+    "suppliers": null,
+    "listings": null,
+    "lexical_suppliers": null,
+    "use_words": [],
+    "protected": false,
+    "raises_level": false,
+    "level_without": "muy_baja",
+    "clusters": null,
+    "examples": []
+   },
+   "markup_warning": false,
+   "price_anomaly": null,
+   "vigencia": "vista",
+   "last_seen_max": "2026-09-29T01:45:56.210615Z",
+   "sellability": {
+    "version": "vend-v1",
+    "score": 73.2,
+    "stock": null,
+    "private": 0.6931,
+    "price": 1.0,
+    "category": 0.566,
+    "breakdown": {
+     "info": {
+      "dropi_cup": false
+     },
+     "price": {
+      "band": "15000-60000",
+      "cost": 18000.0,
+      "source": "value_sale_price"
+     },
+     "stock": null,
+     "demand": 0.6931,
+     "private": {
+      "users": 1,
+      "rotation": 119.0
+     },
+     "version": "vend-v1",
+     "weights": {
+      "price": 0.25,
+      "demand": 0.45,
+      "category": 0.3
+     },
+     "category": {
+      "name": "Belleza",
+      "known": true,
+      "affinity": 1.066,
+      "type_kind": "hero",
+      "public_factor": 1.0
+     }
+    }
+   },
+   "exito": {
+    "version": "exito-v1",
+    "score": 58.15,
+    "por_que": "Belleza: sí del dueño, confirmado por el dropshipper, al 35% (suavizado); vendibilidad alta (×1.47)",
+    "breakdown": {
+     "p": 0.5815,
+     "cat": "belleza",
+     "kind": "rules",
+     "invima": null,
+     "por_que": "Belleza: sí del dueño, confirmado por el dropshipper, al 35% (suavizado); vendibilidad alta (×1.47)",
+     "cat_rate": 0.3526,
+     "sell_band": 2,
+     "type_kind": "hero",
+     "cat_votada": true,
+     "kind_factor": 1.733,
+     "sell_factor": 1.471,
+     "concept_level": "low",
+     "invima_factor": 1.0,
+     "concept_factor": 1.0
+    }
+   },
+   "invima": {
+    "version": "invima-v0",
+    "nivel": null,
+    "declarado": null,
+    "verificado": null,
+    "numero": null,
+    "titular": null,
+    "vence": null,
+    "por_que": "",
+    "fuente": null,
+    "detalle": {
+     "nivel": null,
+     "por_que": ""
+    }
+   },
+   "trends": null,
+   "meta": {
+    "version": "meta-v0",
+    "query": "alma serum",
+    "query_role": "concepto",
+    "country": "CO",
+    "url": "https://www.facebook.com/ads/library/?active_status=active&ad_type=all&country=CO&q=alma+serum&search_type=keyword_exact_phrase&media_type=all",
+    "consulted": false,
+    "n_probes": 0,
+    "probe": null
+   },
+   "market": {
+    "version": "comp-v0",
+    "engine": "file:websearch",
+    "fetched_at": "2026-10-05T18:46:22.873393Z",
+    "n_competitors": 0,
+    "n_shopify": 0,
+    "n_similar": 1,
+    "n_meta_pixel": 0,
+    "n_tiktok_pixel": 0,
+    "n_closed_stores": 2,
+    "no_competitors": true,
+    "price_min": null,
+    "price_median": null,
+    "price_max": null,
+    "competitors": [],
+    "pricing": {
+     "econ_version": "econ-v0",
+     "cost": 18000,
+     "label": "sin_competidores",
+     "breakeven_price": 74606,
+     "floor_price": 94218,
+     "suggested_price": 94900,
+     "competitor_median": null,
+     "profit_per_delivered": 19498,
+     "margin_pct": 0.205,
+     "cpa_breakeven": 32430,
+     "markup": 5.27,
+     "at_competitor_median": null,
+     "assumptions": {
+      "freight_cop": 14000.0,
+      "cpa_cop": 20000.0,
+      "delivery_rate": 0.75,
+      "return_cost_cop": 14000.0,
+      "target_margin": 0.2,
+      "confirm_rate": 0.85
+     }
+    },
+    "queries": [
+     "alma serum kit contra entrega colombia",
+     "alma serum envio gratis colombia"
+    ]
+   }
+  },
+  {
+   "nivel": "muy_baja",
+   "nivel_label": "Muy baja (casi seguro 1 proveedor)",
+   "winner_id": 697428,
+   "cluster_id": 892527,
+   "canonical_title": "torox vigorizante 125ml",
+   "image": "https://d39ru7awumhhs2.cloudfront.net/colombia/products/2113545/1774046844torox envase 4.png",
+   "n_suppliers": 1,
+   "n_suppliers_verified": 1,
+   "n_accounts": 1,
+   "supplier_identity_version": "sg-v3",
+   "competition_tier": "UNIQUE",
+   "p_low_saturation": 0.998877,
+   "s_upper90": 1.0,
+   "verification_status": "VERIFIED",
+   "verification_basis": "none",
+   "n_pairs_claude": 0,
+   "price_min": 14000.0,
+   "price_median": 14000.0,
+   "price_max": 14000.0,
+   "margin_est": 0.844444,
+   "winner_score": 1.030118437,
+   "rank": 229,
+   "is_candidate": true,
+   "is_deliverable": true,
+   "winner_score_v2": 5.5201,
+   "rank_v2": 80,
+   "ranking_version": "ranking-v4f",
+   "gate_failed": [],
+   "dominio_uso": null,
+   "category_primary": "Sex Shop",
+   "concept_key": null,
+   "concept_name": null,
+   "n_listings": 1,
+   "supplier_names": [
+    "Ekolove"
+   ],
+   "family_id": null,
+   "family_title": null,
+   "build_version": "cv2.9",
+   "explorer": {
+    "version": "sat-v1",
+    "p_le": {
+     "1": 0.985997,
+     "2": 0.998877,
+     "3": 0.99989,
+     "4": 0.999988
+    },
+    "s_ci90": [
+     1,
+     1
+    ],
+    "p_source": "posterior",
+    "view_m": 1,
+    "not_eligible": {},
+    "gate_passed": true,
+    "gate_failed": [],
+    "sale_price": 14000.0,
+    "suggested_price": 90000.0,
+    "margin_abs": 76000.0,
+    "margin_rel": 0.8444,
+    "margin_bounded": null,
+    "markup": 6.429,
+    "markup_warning": true,
+    "value_basis": "price_position",
+    "n_peers": 12,
+    "peer_cost_median": 19750.0,
+    "price_position": 0.0,
+    "price_ratio": 0.7089,
+    "stock": 3517.0,
+    "established": 2,
+    "signals": {
+     "stock": true,
+     "demand": true,
+     "photos": false,
+     "variable": false,
+     "verified_supplier": false
+    },
+    "value_score": 0.5201,
+    "score_m": 4.5201,
+    "demand_users": 2,
+    "demand_units": 483.0,
+    "image": "https://d39ru7awumhhs2.cloudfront.net/colombia/products/2113545/1774046844torox envase 4.png"
+   },
+   "type_competition": {
+    "version": "tipo-v2.1",
+    "suppliers": 3,
+    "listings": 9,
+    "level": "low",
+    "noun": "vigorizante",
+    "noun_suppliers": 4,
+    "own_identities": 1,
+    "nearest_other_sim": 0.7365,
+    "examples": [
+     {
+      "product_id": 2231508,
+      "title": "VIGORIZANTE VIREX CAPSULAS",
+      "sim": 0.7365
+     },
+     {
+      "product_id": 2233696,
+      "title": "VIGORIZANTE VIREX CAPSULA",
+      "sim": 0.7263
+     }
+    ],
+    "kind": "hero",
+    "group": {
+     "id": 18457,
+     "noun": "vigorizante",
+     "label": "vigorizante erogan capsula",
+     "medoid_cluster_id": 917114,
+     "models": 3,
+     "identities": 3,
+     "mpi": 1.0,
+     "kind": "hero",
+     "in_list": null
+    }
+   },
+   "concept_competition": {
+    "version": "concepto-v1.1",
+    "suppliers": 6,
+    "listings": 18,
+    "level": "mid",
+    "queries": [
+     "vigorizante"
+    ],
+    "kind": "noun",
+    "method": "rules",
+    "noun": "vigorizante",
+    "hook": null,
+    "clusters": 15,
+    "own_suppliers": 1,
+    "examples": [
+     {
+      "product_id": 1624032,
+      "identity": 320651,
+      "cluster_id": 836760,
+      "title": "Gummies vi king - Gomas vigorizantes"
+     },
+     {
+      "product_id": 1754397,
+      "identity": 7029,
+      "cluster_id": 847183,
+      "title": "EL PATRON –Vigorizante Masculino Natural"
+     },
+     {
+      "product_id": 1872028,
+      "identity": 596390,
+      "cluster_id": 857204,
+      "title": "Ultra100 Vigorizante Natural -Whisky"
+     },
+     {
+      "product_id": 2231465,
+      "identity": 625426,
+      "cluster_id": 783179,
+      "title": "CAPSULA VIGORIZANTE POWER SEX"
+     },
+     {
+      "product_id": 2233683,
+      "identity": 441247,
+      "cluster_id": 911521,
+      "title": "VIGORIZANTE MAXIMUS GLADIATOR"
+     }
+    ],
+    "use_words": [],
+    "use_suppliers": 6,
+    "use_mismatch": false
+   },
+   "brand_competition": {
+    "version": "marca-v1",
+    "phrase": "torox",
+    "suppliers": 1,
+    "listings": 1,
+    "lexical_suppliers": 2,
+    "use_words": [],
+    "protected": false,
+    "raises_level": false,
+    "level_without": "muy_baja",
+    "clusters": 1,
+    "examples": []
+   },
+   "markup_warning": true,
+   "price_anomaly": null,
+   "vigencia": "vista",
+   "last_seen_max": "2026-09-28T07:48:20.644925Z",
+   "sellability": {
+    "version": "vend-v1",
+    "score": 63.2,
+    "stock": null,
+    "private": 0.8949,
+    "price": 0.6,
+    "category": 0.265,
+    "breakdown": {
+     "info": {
+      "dropi_cup": false
+     },
+     "price": {
+      "band": null,
+      "cost": 14000.0,
+      "source": "value_sale_price"
+     },
+     "stock": null,
+     "demand": 0.8949,
+     "private": {
+      "users": 2,
+      "rotation": 483.0
+     },
+     "version": "vend-v1",
+     "weights": {
+      "price": 0.25,
+      "demand": 0.45,
+      "category": 0.3
+     },
+     "category": {
+      "name": "Sex Shop",
+      "known": true,
+      "affinity": 0.765,
+      "type_kind": "hero",
+      "public_factor": 1.0
+     }
+    }
+   },
+   "exito": {
+    "version": "exito-v1",
+    "score": 40.1,
+    "por_que": "Adulto: sin votos en la categoría, tasa global 21%; vendibilidad alta (×1.47)",
+    "breakdown": {
+     "p": 0.401,
+     "cat": "adulto",
+     "kind": "rules",
+     "invima": null,
+     "por_que": "Adulto: sin votos en la categoría, tasa global 21%; vendibilidad alta (×1.47)",
+     "cat_rate": 0.2079,
+     "sell_band": 2,
+     "type_kind": "hero",
+     "cat_votada": false,
+     "kind_factor": 1.733,
+     "sell_factor": 1.471,
+     "concept_level": "mid",
+     "invima_factor": 1.0,
+     "concept_factor": 1.0
+    }
+   },
+   "invima": null,
+   "trends": null,
+   "meta": {
+    "version": "meta-v0",
+    "query": "vigorizante",
+    "query_role": "concepto",
+    "country": "CO",
+    "url": "https://www.facebook.com/ads/library/?active_status=active&ad_type=all&country=CO&q=vigorizante&search_type=keyword_exact_phrase&media_type=all",
+    "consulted": false,
+    "n_probes": 0,
+    "probe": null
+   },
+   "market": {
+    "version": "comp-v0",
+    "engine": "file:websearch",
+    "fetched_at": "2026-10-05T18:51:01.670258Z",
+    "n_competitors": 0,
+    "n_shopify": 0,
+    "n_similar": 0,
+    "n_meta_pixel": 0,
+    "n_tiktok_pixel": 0,
+    "n_closed_stores": 0,
+    "no_competitors": true,
+    "price_min": null,
+    "price_median": null,
+    "price_max": null,
+    "competitors": [],
+    "pricing": {
+     "econ_version": "econ-v0",
+     "cost": 14000,
+     "label": "sin_competidores",
+     "breakeven_price": 70406,
+     "floor_price": 88692,
+     "suggested_price": 88900,
+     "competitor_median": null,
+     "profit_per_delivered": 17938,
+     "margin_pct": 0.202,
+     "cpa_breakeven": 31436,
+     "markup": 6.35,
+     "at_competitor_median": null,
+     "assumptions": {
+      "freight_cop": 14000.0,
+      "cpa_cop": 20000.0,
+      "delivery_rate": 0.75,
+      "return_cost_cop": 14000.0,
+      "target_margin": 0.2,
+      "confirm_rate": 0.85
+     }
+    },
+    "queries": [
+     "torox vigorizante contra entrega colombia",
+     "vigorizante envio gratis colombia"
+    ]
+   }
+  },
+  {
+   "nivel": "muy_baja",
+   "nivel_label": "Muy baja (casi seguro 1 proveedor)",
+   "winner_id": 704578,
+   "cluster_id": 899677,
+   "canonical_title": "pumosan día caja x 24 sobres invima",
+   "image": "https://d39ru7awumhhs2.cloudfront.net/colombia/products/2148858/1778535489WhatsApp Image 2026-05-11 at 4.00.07 PM (1).jpeg",
+   "n_suppliers": 1,
+   "n_suppliers_verified": 1,
+   "n_accounts": 1,
+   "supplier_identity_version": "sg-v3",
+   "competition_tier": "UNIQUE",
+   "p_low_saturation": 0.998877,
+   "s_upper90": 1.0,
+   "verification_status": "VERIFIED",
+   "verification_basis": "none",
+   "n_pairs_claude": 0,
+   "price_min": 32000.0,
+   "price_median": 32000.0,
+   "price_max": 32000.0,
+   "margin_est": 0.542203,
+   "winner_score": 1.023922541,
+   "rank": 7199,
+   "is_candidate": true,
+   "is_deliverable": true,
+   "winner_score_v2": 5.410066667,
+   "rank_v2": 5611,
+   "ranking_version": "ranking-v4f",
+   "gate_failed": [],
+   "dominio_uso": null,
+   "category_primary": "Bienestar",
+   "concept_key": null,
+   "concept_name": null,
+   "n_listings": 1,
+   "supplier_names": [
+    "Alma Verde Naturals"
+   ],
+   "family_id": 780653,
+   "family_title": "pumosan noche caja x 24 sobres invima",
+   "build_version": "cv2.9",
+   "explorer": {
+    "version": "sat-v1",
+    "p_le": {
+     "1": 0.985997,
+     "2": 0.998877,
+     "3": 0.99989,
+     "4": 0.999988
+    },
+    "s_ci90": [
+     1,
+     1
+    ],
+    "p_source": "posterior",
+    "view_m": 1,
+    "not_eligible": {},
+    "gate_passed": true,
+    "gate_failed": [],
+    "sale_price": 32000.0,
+    "suggested_price": 69900.0,
+    "margin_abs": 37900.0,
+    "margin_rel": 0.5422,
+    "margin_bounded": null,
+    "markup": 2.184,
+    "markup_warning": false,
+    "value_basis": "price_position",
+    "n_peers": 48,
+    "peer_cost_median": 47500.0,
+    "price_position": 0.333333,
+    "price_ratio": 0.6737,
+    "stock": 874.0,
+    "established": 1,
+    "signals": {
+     "stock": true,
+     "demand": false,
+     "photos": false,
+     "variable": false,
+     "verified_supplier": false
+    },
+    "value_score": 0.410066667,
+    "score_m": 4.410067,
+    "demand_users": 0,
+    "demand_units": 0.0,
+    "image": "https://d39ru7awumhhs2.cloudfront.net/colombia/products/2148858/1778535489WhatsApp Image 2026-05-11 at 4.00.07 PM (1).jpeg"
+   },
+   "type_competition": {
+    "version": "tipo-v2.1",
+    "suppliers": 1,
+    "listings": 2,
+    "level": "low",
+    "noun": "dia",
+    "noun_suppliers": 25,
+    "own_identities": 1,
+    "nearest_other_sim": null,
+    "examples": [],
+    "kind": "hero",
+    "group": {
+     "id": 6298,
+     "noun": "dia",
+     "label": "pumosan día caja x 24 sobres invima",
+     "medoid_cluster_id": 899677,
+     "models": 1,
+     "identities": 1,
+     "mpi": 1.0,
+     "kind": "hero",
+     "in_list": null
+    }
+   },
+   "concept_competition": {
+    "version": "concepto-v1.1",
+    "suppliers": 1,
+    "listings": 1,
+    "level": null,
+    "queries": [
+     "dia sobres"
+    ],
+    "kind": "noun+unique",
+    "method": "rules",
+    "noun": "dia",
+    "hook": "sobres",
+    "clusters": 1,
+    "own_suppliers": 1,
+    "examples": [],
+    "use_words": [],
+    "use_suppliers": 1,
+    "use_mismatch": false
+   },
+   "brand_competition": {
+    "version": "marca-v1",
+    "phrase": null,
+    "suppliers": null,
+    "listings": null,
+    "lexical_suppliers": null,
+    "use_words": [],
+    "protected": false,
+    "raises_level": false,
+    "level_without": "muy_baja",
+    "clusters": null,
+    "examples": []
+   },
+   "markup_warning": false,
+   "price_anomaly": null,
+   "vigencia": "vista",
+   "last_seen_max": "2026-09-29T02:10:56.208625Z",
+   "sellability": {
+    "version": "vend-v1",
+    "score": 55.0,
+    "stock": null,
+    "private": 0.0,
+    "price": 1.0,
+    "category": 1.0,
+    "breakdown": {
+     "info": {
+      "dropi_cup": false
+     },
+     "price": {
+      "band": "15000-60000",
+      "cost": 32000.0,
+      "source": "value_sale_price"
+     },
+     "stock": null,
+     "demand": 0.0,
+     "private": {
+      "users": 0,
+      "rotation": 0.0
+     },
+     "version": "vend-v1",
+     "weights": {
+      "price": 0.25,
+      "demand": 0.45,
+      "category": 0.3
+     },
+     "category": {
+      "name": "Bienestar",
+      "known": true,
+      "affinity": 1.511,
+      "type_kind": "hero",
+      "public_factor": 1.0
+     }
+    }
+   },
+   "exito": {
+    "version": "exito-v1",
+    "score": 73.63,
+    "por_que": "Bienestar: sí del dueño, confirmado por el dropshipper, al 49% (suavizado); vendibilidad alta (×1.47); INVIMA declarado (×1.15)",
+    "breakdown": {
+     "p": 0.7363,
+     "cat": "bienestar",
+     "kind": "rules",
+     "invima": "declarado",
+     "por_que": "Bienestar: sí del dueño, confirmado por el dropshipper, al 49% (suavizado); vendibilidad alta (×1.47); INVIMA declarado (×1.15)",
+     "cat_rate": 0.4877,
+     "sell_band": 2,
+     "type_kind": "hero",
+     "cat_votada": true,
+     "kind_factor": 1.733,
+     "sell_factor": 1.471,
+     "concept_level": "unknown",
+     "invima_factor": 1.15,
+     "concept_factor": 1.0
+    }
+   },
+   "invima": {
+    "version": "invima-v0",
+    "nivel": "declarado",
+    "declarado": "mencion",
+    "verificado": null,
+    "numero": null,
+    "titular": null,
+    "vence": null,
+    "por_que": "El listado dice «con INVIMA» pero no da número: no verificable",
+    "fuente": null,
+    "detalle": {
+     "nivel": "declarado",
+     "texto": "PUMOSAN DÍA CAJA x 24 sobres INVIMA   54184   PUMOSAN DÍA CAJA x 24 sobres INVIMA",
+     "codigos": [],
+     "por_que": "El listado dice «con INVIMA» pero no da número: no verificable",
+     "listados": 1,
+     "product_id": 2148858,
+     "listados_que_declaran": 1
+    }
+   },
+   "trends": null,
+   "meta": {
+    "version": "meta-v0",
+    "query": "dia sobres",
+    "query_role": "concepto",
+    "country": "CO",
+    "url": "https://www.facebook.com/ads/library/?active_status=active&ad_type=all&country=CO&q=dia+sobres&search_type=keyword_exact_phrase&media_type=all",
+    "consulted": false,
+    "n_probes": 0,
+    "probe": null
+   },
+   "market": null
+  },
+  {
+   "nivel": "muy_baja",
+   "nivel_label": "Muy baja (casi seguro 1 proveedor)",
+   "winner_id": 653402,
+   "cluster_id": 848501,
+   "canonical_title": "natural system castaño de indias 500 mg",
+   "image": "https://d39ru7awumhhs2.cloudfront.net/colombia/products/1773993/1745850979CastañoDeIndias2000.png",
+   "n_suppliers": 1,
+   "n_suppliers_verified": 1,
+   "n_accounts": 1,
+   "supplier_identity_version": "sg-v3",
+   "competition_tier": "UNIQUE",
+   "p_low_saturation": 0.998877,
+   "s_upper90": 1.0,
+   "verification_status": "VERIFIED",
+   "verification_basis": "none",
+   "n_pairs_claude": 0,
+   "price_min": 23600.0,
+   "price_median": 23600.0,
+   "price_max": 23600.0,
+   "margin_est": 0.599993,
+   "winner_score": 1.025092623,
+   "rank": 4776,
+   "is_candidate": true,
+   "is_deliverable": true,
+   "winner_score_v2": 5.510092308,
+   "rank_v2": 744,
+   "ranking_version": "ranking-v4f",
+   "gate_failed": [],
+   "dominio_uso": null,
+   "category_primary": "Salud",
+   "concept_key": null,
+   "concept_name": null,
+   "n_listings": 1,
+   "supplier_names": [
+    "GUSTAVO"
+   ],
+   "family_id": 773076,
+   "family_title": "suplemento natural para venas",
+   "build_version": "cv2.9",
+   "explorer": {
+    "version": "sat-v1",
+    "p_le": {
+     "1": 0.985997,
+     "2": 0.998877,
+     "3": 0.99989,
+     "4": 0.999988
+    },
+    "s_ci90": [
+     1,
+     1
+    ],
+    "p_source": "posterior",
+    "view_m": 1,
+    "not_eligible": {},
+    "gate_passed": true,
+    "gate_failed": [],
+    "sale_price": 23600.0,
+    "suggested_price": 58999.0,
+    "margin_abs": 35399.0,
+    "margin_rel": 0.6,
+    "margin_bounded": null,
+    "markup": 2.5,
+    "markup_warning": false,
+    "value_basis": "price_position",
+    "n_peers": 13,
+    "peer_cost_median": 31000.0,
+    "price_position": 0.076923,
+    "price_ratio": 0.7613,
+    "stock": 997.0,
+    "established": 1,
+    "signals": {
+     "stock": true,
+     "demand": false,
+     "photos": false,
+     "variable": false,
+     "verified_supplier": false
+    },
+    "value_score": 0.510092308,
+    "score_m": 4.510092,
+    "demand_users": 0,
+    "demand_units": 0.0,
+    "image": "https://d39ru7awumhhs2.cloudfront.net/colombia/products/1773993/1746027199castaño de indias.jpeg"
+   },
+   "type_competition": {
+    "version": "tipo-v2.1",
+    "suppliers": 1,
+    "listings": 1,
+    "level": "low",
+    "noun": "natural",
+    "noun_suppliers": 23,
+    "own_identities": 1,
+    "nearest_other_sim": null,
+    "examples": [],
+    "kind": "hero",
+    "group": {
+     "id": 12205,
+     "noun": "natural",
+     "label": "natural system castaño de indias 500 mg",
+     "medoid_cluster_id": 848501,
+     "models": 2,
+     "identities": 1,
+     "mpi": 2.0,
+     "kind": "hero",
+     "in_list": null
+    }
+   },
+   "concept_competition": {
+    "version": "concepto-v1.1",
+    "suppliers": 1,
+    "listings": 1,
+    "level": null,
+    "queries": [
+     "system castaño"
+    ],
+    "kind": "noun+unique",
+    "method": "rules",
+    "noun": "system",
+    "hook": "castaño",
+    "clusters": 1,
+    "own_suppliers": 1,
+    "examples": [],
+    "use_words": [],
+    "use_suppliers": 1,
+    "use_mismatch": false
+   },
+   "brand_competition": {
+    "version": "marca-v1",
+    "phrase": "natural system",
+    "suppliers": 1,
+    "listings": 1,
+    "lexical_suppliers": 1,
+    "use_words": [],
+    "protected": false,
+    "raises_level": false,
+    "level_without": "muy_baja",
+    "clusters": 1,
+    "examples": []
+   },
+   "markup_warning": false,
+   "price_anomaly": null,
+   "vigencia": "sin_ver_censo",
+   "last_seen_max": "2026-06-02T07:18:34.077745Z",
+   "sellability": {
+    "version": "vend-v1",
+    "score": 54.8,
+    "stock": null,
+    "private": 0.0,
+    "price": 1.0,
+    "category": 0.993,
+    "breakdown": {
+     "info": {
+      "dropi_cup": false
+     },
+     "price": {
+      "band": "15000-60000",
+      "cost": 23600.0,
+      "source": "value_sale_price"
+     },
+     "stock": null,
+     "demand": 0.0,
+     "private": {
+      "users": 0,
+      "rotation": 0.0
+     },
+     "version": "vend-v1",
+     "weights": {
+      "price": 0.25,
+      "demand": 0.45,
+      "category": 0.3
+     },
+     "category": {
+      "name": "Salud",
+      "known": true,
+      "affinity": 1.493,
+      "type_kind": "hero",
+      "public_factor": 1.0
+     }
+    }
+   },
+   "exito": {
+    "version": "exito-v1",
+    "score": 60.5,
+    "por_que": "Salud: sí del dueño, confirmado por el dropshipper, al 34% (suavizado); vendibilidad alta (×1.47); INVIMA declarado (×1.15)",
+    "breakdown": {
+     "p": 0.605,
+     "cat": "salud",
+     "kind": "rules",
+     "invima": "declarado",
+     "por_que": "Salud: sí del dueño, confirmado por el dropshipper, al 34% (suavizado); vendibilidad alta (×1.47); INVIMA declarado (×1.15)",
+     "cat_rate": 0.3431,
+     "sell_band": 2,
+     "type_kind": "hero",
+     "cat_votada": true,
+     "kind_factor": 1.733,
+     "sell_factor": 1.471,
+     "concept_level": "unknown",
+     "invima_factor": 1.15,
+     "concept_factor": 1.0
+    }
+   },
+   "invima": {
+    "version": "invima-v0",
+    "nivel": "declarado",
+    "declarado": "mencion",
+    "verificado": null,
+    "numero": null,
+    "titular": null,
+    "vence": null,
+    "por_que": "El listado dice «con INVIMA» pero no da número: no verificable",
+    "fuente": null,
+    "detalle": {
+     "nivel": "declarado",
+     "texto": "tural System CASTAÑO DE INDIAS 500 mg*   REGISTRO INVIMA: PFM2021-0001732-R1 Ayuda a aliviar los síntomas relacionad",
+     "codigos": [],
+     "por_que": "El listado dice «con INVIMA» pero no da número: no verificable",
+     "listados": 1,
+     "product_id": 1773993,
+     "listados_que_declaran": 1
+    }
+   },
+   "trends": null,
+   "meta": {
+    "version": "meta-v0",
+    "query": "system castaño",
+    "query_role": "concepto",
+    "country": "CO",
+    "url": "https://www.facebook.com/ads/library/?active_status=active&ad_type=all&country=CO&q=system+casta%C3%B1o&search_type=keyword_exact_phrase&media_type=all",
+    "consulted": false,
+    "n_probes": 0,
+    "probe": null
+   },
+   "market": null
+  },
+  {
+   "nivel": "muy_baja",
+   "nivel_label": "Muy baja (casi seguro 1 proveedor)",
+   "winner_id": 714736,
+   "cluster_id": 909835,
+   "canonical_title": "vysion plus privado c",
+   "image": "https://d39ru7awumhhs2.cloudfront.net/colombia/products/2203082/1784749733istockphoto-1414451080-612x612.jpg",
+   "n_suppliers": 1,
+   "n_suppliers_verified": 1,
+   "n_accounts": 1,
+   "supplier_identity_version": "sg-v3",
+   "competition_tier": "UNIQUE",
+   "p_low_saturation": 0.998877,
+   "s_upper90": 1.0,
+   "verification_status": "VERIFIED",
+   "verification_basis": "scorer",
+   "n_pairs_claude": 0,
+   "price_min": 22000.0,
+   "price_median": 22000.0,
+   "price_max": 22000.0,
+   "margin_est": 0.266667,
+   "winner_score": 1.018286537,
+   "rank": 25250,
+   "is_candidate": true,
+   "is_deliverable": true,
+   "winner_score_v2": 5.4200625,
+   "rank_v2": 3459,
+   "ranking_version": "ranking-v4f",
+   "gate_failed": [],
+   "dominio_uso": null,
+   "category_primary": "Alimentos y Bebidas",
+   "concept_key": null,
+   "concept_name": null,
+   "n_listings": 1,
+   "supplier_names": [
+    "Drupow Prime"
+   ],
+   "family_id": null,
+   "family_title": null,
+   "build_version": "cv2.9",
+   "explorer": {
+    "version": "sat-v1",
+    "p_le": {
+     "1": 0.985997,
+     "2": 0.998877,
+     "3": 0.99989,
+     "4": 0.999988
+    },
+    "s_ci90": [
+     1,
+     1
+    ],
+    "p_source": "posterior",
+    "view_m": 1,
+    "not_eligible": {},
+    "gate_passed": true,
+    "gate_failed": [],
+    "sale_price": 22000.0,
+    "suggested_price": 30000.0,
+    "margin_abs": 8000.0,
+    "margin_rel": 0.2667,
+    "margin_bounded": null,
+    "markup": 1.364,
+    "markup_warning": false,
+    "value_basis": "price_position",
+    "n_peers": 28,
+    "peer_cost_median": 40000.0,
+    "price_position": 0.375,
+    "price_ratio": 0.55,
+    "stock": 275.0,
+    "established": 2,
+    "signals": {
+     "stock": true,
+     "demand": true,
+     "photos": false,
+     "variable": false,
+     "verified_supplier": false
+    },
+    "value_score": 0.4200625,
+    "score_m": 4.420063,
+    "demand_users": 1,
+    "demand_units": 161.0,
+    "image": "https://d39ru7awumhhs2.cloudfront.net/colombia/products/2203082/1784749733istockphoto-1414451080-612x612.jpg"
+   },
+   "type_competition": {
+    "version": "tipo-v2.1",
+    "suppliers": 6,
+    "listings": 7,
+    "level": "low",
+    "noun": "privado",
+    "noun_suppliers": 48,
+    "own_identities": 1,
+    "nearest_other_sim": 0.7017,
+    "examples": [
+     {
+      "product_id": 1834335,
+      "title": "V. MOON PRIVADO",
+      "sim": 0.7017
+     },
+     {
+      "product_id": 2191310,
+      "title": "PRIVADO CH",
+      "sim": 0.6527
+     },
+     {
+      "product_id": 2269026,
+      "title": "P Privado",
+      "sim": 0.633
+     },
+     {
+      "product_id": 1804856,
+      "title": "COMBO PRIVADO TIENDA VICTOR",
+      "sim": 0.6307
+     },
+     {
+      "product_id": 2103770,
+      "title": "PRIVADO MV",
+      "sim": 0.621
+     }
+    ],
+    "kind": "hero",
+    "group": {
+     "id": 14321,
+     "noun": "privado",
+     "label": "vysion plus privado c",
+     "medoid_cluster_id": 909835,
+     "models": 1,
+     "identities": 1,
+     "mpi": 1.0,
+     "kind": "hero",
+     "in_list": null
+    }
+   },
+   "concept_competition": {
+    "version": "concepto-v1.1",
+    "suppliers": 1,
+    "listings": 1,
+    "level": null,
+    "queries": [
+     "vysion privado"
+    ],
+    "kind": "noun+unique",
+    "method": "rules",
+    "noun": "vysion",
+    "hook": "privado",
+    "clusters": 1,
+    "own_suppliers": 1,
+    "examples": [],
+    "use_words": [],
+    "use_suppliers": 1,
+    "use_mismatch": false
+   },
+   "brand_competition": {
+    "version": "marca-v1",
+    "phrase": "vysion",
+    "suppliers": 1,
+    "listings": 1,
+    "lexical_suppliers": 2,
+    "use_words": [],
+    "protected": false,
+    "raises_level": false,
+    "level_without": "muy_baja",
+    "clusters": 1,
+    "examples": []
+   },
+   "markup_warning": false,
+   "price_anomaly": null,
+   "vigencia": "vista",
+   "last_seen_max": "2026-09-26T06:00:11.271010Z",
+   "sellability": {
+    "version": "vend-v1",
+    "score": 80.1,
+    "stock": null,
+    "private": 0.7365,
+    "price": 1.0,
+    "category": 0.731,
+    "breakdown": {
+     "info": {
+      "dropi_cup": false
+     },
+     "price": {
+      "band": "15000-60000",
+      "cost": 22000.0,
+      "source": "value_sale_price"
+     },
+     "stock": null,
+     "demand": 0.7365,
+     "private": {
+      "users": 1,
+      "rotation": 161.0
+     },
+     "version": "vend-v1",
+     "weights": {
+      "price": 0.25,
+      "demand": 0.45,
+      "category": 0.3
+     },
+     "category": {
+      "name": "Alimentos y Bebidas",
+      "known": true,
+      "affinity": 1.231,
+      "type_kind": "hero",
+      "public_factor": 1.0
+     }
+    }
+   },
+   "exito": {
+    "version": "exito-v1",
+    "score": 48.94,
+    "por_que": "otras categorías: sí del dueño, confirmado por el dropshipper, al 27% (suavizado); vendibilidad alta (×1.47)",
+    "breakdown": {
+     "p": 0.4894,
+     "cat": "otros",
+     "kind": "rules",
+     "invima": null,
+     "por_que": "otras categorías: sí del dueño, confirmado por el dropshipper, al 27% (suavizado); vendibilidad alta (×1.47)",
+     "cat_rate": 0.2732,
+     "sell_band": 2,
+     "type_kind": "hero",
+     "cat_votada": true,
+     "kind_factor": 1.733,
+     "sell_factor": 1.471,
+     "concept_level": "unknown",
+     "invima_factor": 1.0,
+     "concept_factor": 1.0
+    }
+   },
+   "invima": null,
+   "trends": null,
+   "meta": {
+    "version": "meta-v0",
+    "query": "vysion privado",
+    "query_role": "concepto",
+    "country": "CO",
+    "url": "https://www.facebook.com/ads/library/?active_status=active&ad_type=all&country=CO&q=vysion+privado&search_type=keyword_exact_phrase&media_type=all",
+    "consulted": false,
+    "n_probes": 0,
+    "probe": null
+   },
+   "market": {
+    "version": "comp-v0",
+    "engine": "file:websearch",
+    "fetched_at": "2026-10-05T18:54:14.562209Z",
+    "n_competitors": 0,
+    "n_shopify": 0,
+    "n_similar": 0,
+    "n_meta_pixel": 0,
+    "n_tiktok_pixel": 0,
+    "n_closed_stores": 0,
+    "no_competitors": true,
+    "price_min": null,
+    "price_median": null,
+    "price_max": null,
+    "competitors": [],
+    "pricing": {
+     "econ_version": "econ-v0",
+     "cost": 22000,
+     "label": "sin_competidores",
+     "breakeven_price": 78964,
+     "floor_price": 99745,
+     "suggested_price": 99900,
+     "competitor_median": null,
+     "profit_per_delivered": 20098,
+     "margin_pct": 0.201,
+     "cpa_breakeven": 32813,
+     "markup": 4.54,
+     "at_competitor_median": null,
+     "assumptions": {
+      "freight_cop": 14000.0,
+      "cpa_cop": 20000.0,
+      "delivery_rate": 0.75,
+      "return_cost_cop": 14000.0,
+      "target_margin": 0.2,
+      "confirm_rate": 0.85
+     }
+    },
+    "queries": [
+     "vysion plus privado c contra entrega colombia",
+     "vysion privado envio gratis colombia"
+    ]
+   }
+  },
+  {
+   "nivel": "muy_baja",
+   "nivel_label": "Muy baja (casi seguro 1 proveedor)",
+   "winner_id": 711698,
+   "cluster_id": 906797,
+   "canonical_title": "collar abrazo eterno mascota perro",
+   "image": "https://d39ru7awumhhs2.cloudfront.net/colombia/products/2185499/1782491636ChatGPTImage10.3.2026_12_18_17.webp",
+   "n_suppliers": 1,
+   "n_suppliers_verified": null,
+   "n_accounts": 1,
+   "supplier_identity_version": "sg-v3",
+   "competition_tier": "UNIQUE",
+   "p_low_saturation": 0.957106,
+   "s_upper90": 2.0,
+   "verification_status": "PENDING",
+   "verification_basis": "none",
+   "n_pairs_claude": 0,
+   "price_min": 14900.0,
+   "price_median": 14900.0,
+   "price_max": 14900.0,
+   "margin_est": 0.626566,
+   "winner_score": 0.98388668,
+   "rank": 51723,
+   "is_candidate": true,
+   "is_deliverable": true,
+   "winner_score_v2": 3.440064737,
+   "rank_v2": 28362,
+   "ranking_version": "ranking-v4f",
+   "gate_failed": [],
+   "dominio_uso": null,
+   "category_primary": "Mascotas",
+   "concept_key": null,
+   "concept_name": null,
+   "n_listings": 1,
+   "supplier_names": [
+    "ARTES Y DECORACION"
+   ],
+   "family_id": 781348,
+   "family_title": "collar abrazo eterno mascota perro",
+   "build_version": "cv2.9",
+   "explorer": {
+    "version": "sat-v1",
+    "p_le": {
+     "1": 0.828398,
+     "2": 0.957106,
+     "3": 0.990739,
+     "4": 0.998174
+    },
+    "s_ci90": [
+     1,
+     2
+    ],
+    "p_source": "posterior",
+    "view_m": 1,
+    "not_eligible": {},
+    "gate_passed": true,
+    "gate_failed": [],
+    "sale_price": 14900.0,
+    "suggested_price": 39900.0,
+    "margin_abs": 25000.0,
+    "margin_rel": 0.6266,
+    "margin_bounded": null,
+    "markup": 2.678,
+    "markup_warning": false,
+    "value_basis": "price_position",
+    "n_peers": 95,
+    "peer_cost_median": 17900.0,
+    "price_position": 0.352632,
+    "price_ratio": 0.8324,
+    "stock": 1359.0,
+    "established": 4,
+    "signals": {
+     "stock": true,
+     "demand": true,
+     "photos": false,
+     "variable": true,
+     "verified_supplier": true
+    },
+    "value_score": 0.440064737,
+    "score_m": 1.440065,
+    "demand_users": 1,
+    "demand_units": 61.0,
+    "image": "https://d39ru7awumhhs2.cloudfront.net/colombia/products/2185499/1782491636ChatGPTImage10.3.2026_12_18_17.webp"
+   },
+   "type_competition": {
+    "version": "tipo-v2.1",
+    "suppliers": 44,
+    "listings": 120,
+    "level": "high",
+    "noun": "collar",
+    "noun_suppliers": 150,
+    "own_identities": 1,
+    "nearest_other_sim": 0.8714,
+    "examples": [
+     {
+      "product_id": 1935226,
+      "title": "Collar Abrazo Eterno",
+      "sim": 0.8714
+     },
+     {
+      "product_id": 304690,
+      "title": "COLLAR PARA MASCOTA",
+      "sim": 0.7921
+     },
+     {
+      "product_id": 2213853,
+      "title": "COLLAR MASCOTAS",
+      "sim": 0.7789
+     },
+     {
+      "product_id": 2115689,
+      "title": "Collar Infinito Amor Eterno",
+      "sim": 0.764
+     },
+     {
+      "product_id": 104710,
+      "title": "Collar Metalico Para Mascotas",
+      "sim": 0.7456
+     }
+    ],
+    "kind": "hero",
+    "group": {
+     "id": 4921,
+     "noun": "collar",
+     "label": "collar cadena abrazo eterno pareja",
+     "medoid_cluster_id": 866937,
+     "models": 8,
+     "identities": 7,
+     "mpi": 1.429,
+     "kind": "hero",
+     "in_list": null
+    }
+   },
+   "concept_competition": {
+    "version": "concepto-v1.1",
+    "suppliers": 3,
+    "listings": 6,
+    "level": "low",
+    "queries": [
+     "collar abrazo"
+    ],
+    "kind": "noun+hook",
+    "method": "rules",
+    "noun": "collar",
+    "hook": "abrazo",
+    "clusters": 5,
+    "own_suppliers": 1,
+    "examples": [
+     {
+      "product_id": 1935226,
+      "identity": 574035,
+      "cluster_id": 866937,
+      "title": "Collar Abrazo Eterno"
+     },
+     {
+      "product_id": 2109791,
+      "identity": 121023,
+      "cluster_id": 892102,
+      "title": "Collar Mama e Hijo Abrazo Amor Infinito"
+     }
+    ],
+    "use_words": [
+     "mascota",
+     "perro"
+    ],
+    "use_suppliers": 1,
+    "use_mismatch": false
+   },
+   "brand_competition": {
+    "version": "marca-v1",
+    "phrase": null,
+    "suppliers": null,
+    "listings": null,
+    "lexical_suppliers": null,
+    "use_words": [],
+    "protected": false,
+    "raises_level": false,
+    "level_without": "muy_baja",
+    "clusters": null,
+    "examples": []
+   },
+   "markup_warning": false,
+   "price_anomaly": null,
+   "vigencia": "vista",
+   "last_seen_max": "2026-09-28T06:43:25.748110Z",
+   "sellability": {
+    "version": "vend-v1",
+    "score": 60.5,
+    "stock": null,
+    "private": 0.5975,
+    "price": 0.6,
+    "category": 0.62,
+    "breakdown": {
+     "info": {
+      "dropi_cup": false
+     },
+     "price": {
+      "band": null,
+      "cost": 14900.0,
+      "source": "value_sale_price"
+     },
+     "stock": null,
+     "demand": 0.5975,
+     "private": {
+      "users": 1,
+      "rotation": 61.0
+     },
+     "version": "vend-v1",
+     "weights": {
+      "price": 0.25,
+      "demand": 0.45,
+      "category": 0.3
+     },
+     "category": {
+      "name": "Mascotas",
+      "known": true,
+      "affinity": 1.12,
+      "type_kind": "hero",
+      "public_factor": 1.0
+     }
+    }
+   },
+   "exito": {
+    "version": "exito-v1",
+    "score": 48.46,
+    "por_que": "Mascotas: sí del dueño, confirmado por el dropshipper, al 27% (suavizado); vendibilidad alta (×1.47)",
+    "breakdown": {
+     "p": 0.4846,
+     "cat": "mascotas",
+     "kind": "rules",
+     "invima": null,
+     "por_que": "Mascotas: sí del dueño, confirmado por el dropshipper, al 27% (suavizado); vendibilidad alta (×1.47)",
+     "cat_rate": 0.2694,
+     "sell_band": 2,
+     "type_kind": "hero",
+     "cat_votada": true,
+     "kind_factor": 1.733,
+     "sell_factor": 1.471,
+     "concept_level": "low",
+     "invima_factor": 1.0,
+     "concept_factor": 1.0
+    }
+   },
+   "invima": null,
+   "trends": null,
+   "meta": {
+    "version": "meta-v0",
+    "query": "collar abrazo",
+    "query_role": "concepto",
+    "country": "CO",
+    "url": "https://www.facebook.com/ads/library/?active_status=active&ad_type=all&country=CO&q=collar+abrazo&search_type=keyword_exact_phrase&media_type=all",
+    "consulted": false,
+    "n_probes": 0,
+    "probe": null
+   },
+   "market": {
+    "version": "comp-v0",
+    "engine": "file:websearch",
+    "fetched_at": "2026-10-05T18:56:03.950212Z",
+    "n_competitors": 1,
+    "n_shopify": 1,
+    "n_similar": 1,
+    "n_meta_pixel": 1,
+    "n_tiktok_pixel": 1,
+    "n_closed_stores": 0,
+    "no_competitors": false,
+    "price_min": 67900.0,
+    "price_median": 67900.0,
+    "price_max": 67900.0,
+    "competitors": [
+     {
+      "domain": "zeajewerly.com",
+      "price": 67900.0,
+      "compare_at": 99900.0,
+      "url": "https://zeajewerly.com/products/collar-abrazo-eterno-mascota",
+      "title": "Collar abrazo eterno mascota",
+      "platform": "shopify",
+      "is_shopify": true,
+      "title_cos": 0.9585,
+      "phash_hamming": null,
+      "has_meta_pixel": true,
+      "has_tiktok_pixel": true
+     }
+    ],
+    "pricing": {
+     "econ_version": "econ-v0",
+     "cost": 14900,
+     "label": "no_rentable",
+     "breakeven_price": 71351,
+     "floor_price": 89935,
+     "suggested_price": 90900,
+     "competitor_median": 67900,
+     "profit_per_delivered": 18913,
+     "margin_pct": 0.208,
+     "cpa_breakeven": 32057,
+     "markup": 6.1,
+     "at_competitor_median": {
+      "price": 67900,
+      "margin_pct": -0.051,
+      "profit_per_delivered": -3451,
+      "cpa_breakeven": 17800
+     },
+     "assumptions": {
+      "freight_cop": 14000.0,
+      "cpa_cop": 20000.0,
+      "delivery_rate": 0.75,
+      "return_cost_cop": 14000.0,
+      "target_margin": 0.2,
+      "confirm_rate": 0.85
+     }
+    },
+    "queries": [
+     "collar abrazo eterno mascota perro contra entrega colombia",
+     "collar abrazo envio gratis colombia"
+    ]
+   }
+  },
+  {
+   "nivel": "muy_baja",
+   "nivel_label": "Muy baja (casi seguro 1 proveedor)",
+   "winner_id": 703153,
+   "cluster_id": 898252,
+   "canonical_title": "profesional hair care-minoxidil 5%",
+   "image": "https://d39ru7awumhhs2.cloudfront.net/colombia/products/2141783/747779b9-4225-4aeb-988b-2df8d83ebdff.png",
+   "n_suppliers": 1,
+   "n_suppliers_verified": 1,
+   "n_accounts": 1,
+   "supplier_identity_version": "sg-v3",
+   "competition_tier": "UNIQUE",
+   "p_low_saturation": 0.998877,
+   "s_upper90": 1.0,
+   "verification_status": "VERIFIED",
+   "verification_basis": "none",
+   "n_pairs_claude": 0,
+   "price_min": 17000.0,
+   "price_median": 17000.0,
+   "price_max": 17000.0,
+   "margin_est": 0.317269,
+   "winner_score": 1.019144879,
+   "rank": 22908,
+   "is_candidate": true,
+   "is_deliverable": true,
+   "winner_score_v2": 5.410072667,
+   "rank_v2": 4653,
+   "ranking_version": "ranking-v4f",
+   "gate_failed": [],
+   "dominio_uso": null,
+   "category_primary": "Belleza",
+   "concept_key": null,
+   "concept_name": null,
+   "n_listings": 1,
+   "supplier_names": [
+    "Rcimportaciones"
+   ],
+   "family_id": null,
+   "family_title": null,
+   "build_version": "cv2.9",
+   "explorer": {
+    "version": "sat-v1",
+    "p_le": {
+     "1": 0.985997,
+     "2": 0.998877,
+     "3": 0.99989,
+     "4": 0.999988
+    },
+    "s_ci90": [
+     1,
+     1
+    ],
+    "p_source": "posterior",
+    "view_m": 1,
+    "not_eligible": {},
+    "gate_passed": true,
+    "gate_failed": [],
+    "sale_price": 17000.0,
+    "suggested_price": 24900.0,
+    "margin_abs": 7900.0,
+    "margin_rel": 0.3173,
+    "margin_bounded": null,
+    "markup": 1.465,
+    "markup_warning": false,
+    "value_basis": "price_position",
+    "n_peers": 75,
+    "peer_cost_median": 29500.0,
+    "price_position": 0.273333,
+    "price_ratio": 0.5763,
+    "stock": 66.0,
+    "established": 1,
+    "signals": {
+     "stock": false,
+     "demand": true,
+     "photos": false,
+     "variable": false,
+     "verified_supplier": false
+    },
+    "value_score": 0.410072667,
+    "score_m": 4.410073,
+    "demand_users": 1,
+    "demand_units": 108.0,
+    "image": "https://d39ru7awumhhs2.cloudfront.net/colombia/products/2141783/747779b9-4225-4aeb-988b-2df8d83ebdff.png"
+   },
+   "type_competition": {
+    "version": "tipo-v2.1",
+    "suppliers": 1,
+    "listings": 1,
+    "level": "low",
+    "noun": "profesional",
+    "noun_suppliers": 35,
+    "own_identities": 1,
+    "nearest_other_sim": null,
+    "examples": [],
+    "kind": "hero",
+    "group": {
+     "id": 14393,
+     "noun": "profesional",
+     "label": "profesional hair care-minoxidil 5%",
+     "medoid_cluster_id": 898252,
+     "models": 1,
+     "identities": 1,
+     "mpi": 1.0,
+     "kind": "hero",
+     "in_list": null
+    }
+   },
+   "concept_competition": {
+    "version": "concepto-v1.1",
+    "suppliers": 3,
+    "listings": 3,
+    "level": "low",
+    "queries": [
+     "hair care"
+    ],
+    "kind": "noun+hook",
+    "method": "rules",
+    "noun": "hair",
+    "hook": "care",
+    "clusters": 3,
+    "own_suppliers": 1,
+    "examples": [
+     {
+      "product_id": 549880,
+      "identity": 128182,
+      "cluster_id": 803374,
+      "title": "Dronal Hair Care"
+     },
+     {
+      "product_id": 2283285,
+      "identity": 565308,
+      "cluster_id": 927715,
+      "title": "VITASEI HAIR CARE ACTI CAPILAR Y BARBA"
+     }
+    ],
+    "use_words": [],
+    "use_suppliers": 3,
+    "use_mismatch": false
+   },
+   "brand_competition": {
+    "version": "marca-v1",
+    "phrase": null,
+    "suppliers": null,
+    "listings": null,
+    "lexical_suppliers": null,
+    "use_words": [],
+    "protected": false,
+    "raises_level": false,
+    "level_without": "muy_baja",
+    "clusters": null,
+    "examples": []
+   },
+   "markup_warning": false,
+   "price_anomaly": null,
+   "vigencia": "vista",
+   "last_seen_max": "2026-09-26T05:15:09.276436Z",
+   "sellability": {
+    "version": "vend-v1",
+    "score": 72.5,
+    "stock": null,
+    "private": 0.6791,
+    "price": 1.0,
+    "category": 0.566,
+    "breakdown": {
+     "info": {
+      "dropi_cup": false
+     },
+     "price": {
+      "band": "15000-60000",
+      "cost": 17000.0,
+      "source": "value_sale_price"
+     },
+     "stock": null,
+     "demand": 0.6791,
+     "private": {
+      "users": 1,
+      "rotation": 108.0
+     },
+     "version": "vend-v1",
+     "weights": {
+      "price": 0.25,
+      "demand": 0.45,
+      "category": 0.3
+     },
+     "category": {
+      "name": "Belleza",
+      "known": true,
+      "affinity": 1.066,
+      "type_kind": "hero",
+      "public_factor": 1.0
+     }
+    }
+   },
+   "exito": {
+    "version": "exito-v1",
+    "score": 58.15,
+    "por_que": "Belleza: sí del dueño, confirmado por el dropshipper, al 35% (suavizado); vendibilidad alta (×1.47)",
+    "breakdown": {
+     "p": 0.5815,
+     "cat": "belleza",
+     "kind": "rules",
+     "invima": null,
+     "por_que": "Belleza: sí del dueño, confirmado por el dropshipper, al 35% (suavizado); vendibilidad alta (×1.47)",
+     "cat_rate": 0.3526,
+     "sell_band": 2,
+     "type_kind": "hero",
+     "cat_votada": true,
+     "kind_factor": 1.733,
+     "sell_factor": 1.471,
+     "concept_level": "low",
+     "invima_factor": 1.0,
+     "concept_factor": 1.0
+    }
+   },
+   "invima": {
+    "version": "invima-v0",
+    "nivel": null,
+    "declarado": null,
+    "verificado": null,
+    "numero": null,
+    "titular": null,
+    "vence": null,
+    "por_que": "",
+    "fuente": null,
+    "detalle": {
+     "nivel": null,
+     "por_que": ""
+    }
+   },
+   "trends": null,
+   "meta": {
+    "version": "meta-v0",
+    "query": "hair care",
+    "query_role": "concepto",
+    "country": "CO",
+    "url": "https://www.facebook.com/ads/library/?active_status=active&ad_type=all&country=CO&q=hair+care&search_type=keyword_exact_phrase&media_type=all",
+    "consulted": false,
+    "n_probes": 0,
+    "probe": null
+   },
+   "market": {
+    "version": "comp-v0",
+    "engine": "file:websearch",
+    "fetched_at": "2026-10-05T18:50:32.682920Z",
+    "n_competitors": 0,
+    "n_shopify": 0,
+    "n_similar": 2,
+    "n_meta_pixel": 0,
+    "n_tiktok_pixel": 0,
+    "n_closed_stores": 0,
+    "no_competitors": true,
+    "price_min": null,
+    "price_median": null,
+    "price_max": null,
+    "competitors": [],
+    "pricing": {
+     "econ_version": "econ-v0",
+     "cost": 17000,
+     "label": "sin_competidores",
+     "breakeven_price": 73556,
+     "floor_price": 92837,
+     "suggested_price": 92900,
+     "competitor_median": null,
+     "profit_per_delivered": 18628,
+     "margin_pct": 0.201,
+     "cpa_breakeven": 31875,
+     "markup": 5.46,
+     "at_competitor_median": null,
+     "assumptions": {
+      "freight_cop": 14000.0,
+      "cpa_cop": 20000.0,
+      "delivery_rate": 0.75,
+      "return_cost_cop": 14000.0,
+      "target_margin": 0.2,
+      "confirm_rate": 0.85
+     }
+    },
+    "queries": [
+     "profesional hair care-minoxidil contra entrega colombia",
+     "hair care envio gratis colombia"
+    ]
+   }
+  },
+  {
+   "nivel": "muy_baja",
+   "nivel_label": "Muy baja (casi seguro 1 proveedor)",
+   "winner_id": 704575,
+   "cluster_id": 899674,
+   "canonical_title": "pumosan noche caja x 24 sobres invima",
+   "image": "https://d39ru7awumhhs2.cloudfront.net/colombia/products/2148848/1778535084WhatsApp Image 2026-05-11 at 3.59.56 PM (1).jpeg",
+   "n_suppliers": 1,
+   "n_suppliers_verified": 1,
+   "n_accounts": 1,
+   "supplier_identity_version": "sg-v3",
+   "competition_tier": "UNIQUE",
+   "p_low_saturation": 0.998877,
+   "s_upper90": 1.0,
+   "verification_status": "VERIFIED",
+   "verification_basis": "none",
+   "n_pairs_claude": 0,
+   "price_min": 32000.0,
+   "price_median": 32000.0,
+   "price_max": 32000.0,
+   "margin_est": 0.542203,
+   "winner_score": 1.023925358,
+   "rank": 7194,
+   "is_candidate": true,
+   "is_deliverable": true,
+   "winner_score_v2": 5.310054902,
+   "rank_v2": 11655,
+   "ranking_version": "ranking-v4f",
+   "gate_failed": [],
+   "dominio_uso": null,
+   "category_primary": "Bienestar",
+   "concept_key": null,
+   "concept_name": null,
+   "n_listings": 1,
+   "supplier_names": [
+    "Alma Verde Naturals"
+   ],
+   "family_id": 780653,
+   "family_title": "pumosan noche caja x 24 sobres invima",
+   "build_version": "cv2.9",
+   "explorer": {
+    "version": "sat-v1",
+    "p_le": {
+     "1": 0.985997,
+     "2": 0.998877,
+     "3": 0.99989,
+     "4": 0.999988
+    },
+    "s_ci90": [
+     1,
+     1
+    ],
+    "p_source": "posterior",
+    "view_m": 1,
+    "not_eligible": {},
+    "gate_passed": true,
+    "gate_failed": [],
+    "sale_price": 32000.0,
+    "suggested_price": 69900.0,
+    "margin_abs": 37900.0,
+    "margin_rel": 0.5422,
+    "margin_bounded": null,
+    "markup": 2.184,
+    "markup_warning": false,
+    "value_basis": "price_position",
+    "n_peers": 51,
+    "peer_cost_median": 40000.0,
+    "price_position": 0.45098,
+    "price_ratio": 0.8,
+    "stock": 897.0,
+    "established": 1,
+    "signals": {
+     "stock": true,
+     "demand": false,
+     "photos": false,
+     "variable": false,
+     "verified_supplier": false
+    },
+    "value_score": 0.310054902,
+    "score_m": 4.310055,
+    "demand_users": 0,
+    "demand_units": 0.0,
+    "image": "https://d39ru7awumhhs2.cloudfront.net/colombia/products/2148848/1778535084WhatsApp Image 2026-05-11 at 3.59.56 PM (1).jpeg"
+   },
+   "type_competition": {
+    "version": "tipo-v2.1",
+    "suppliers": 1,
+    "listings": 2,
+    "level": "low",
+    "noun": "noche",
+    "noun_suppliers": 6,
+    "own_identities": 1,
+    "nearest_other_sim": null,
+    "examples": [],
+    "kind": "hero",
+    "group": {
+     "id": 12374,
+     "noun": "noche",
+     "label": "pumosan noche caja x 24 sobres invima",
+     "medoid_cluster_id": 899674,
+     "models": 1,
+     "identities": 1,
+     "mpi": 1.0,
+     "kind": "hero",
+     "in_list": null
+    }
+   },
+   "concept_competition": {
+    "version": "concepto-v1.1",
+    "suppliers": 1,
+    "listings": 1,
+    "level": null,
+    "queries": [
+     "noche sobres"
+    ],
+    "kind": "noun+unique",
+    "method": "rules",
+    "noun": "noche",
+    "hook": "sobres",
+    "clusters": 1,
+    "own_suppliers": 1,
+    "examples": [],
+    "use_words": [],
+    "use_suppliers": 1,
+    "use_mismatch": false
+   },
+   "brand_competition": {
+    "version": "marca-v1",
+    "phrase": null,
+    "suppliers": null,
+    "listings": null,
+    "lexical_suppliers": null,
+    "use_words": [],
+    "protected": false,
+    "raises_level": false,
+    "level_without": "muy_baja",
+    "clusters": null,
+    "examples": []
+   },
+   "markup_warning": false,
+   "price_anomaly": null,
+   "vigencia": "vista",
+   "last_seen_max": "2026-09-28T19:30:53.058173Z",
+   "sellability": {
+    "version": "vend-v1",
+    "score": 55.0,
+    "stock": null,
+    "private": 0.0,
+    "price": 1.0,
+    "category": 1.0,
+    "breakdown": {
+     "info": {
+      "dropi_cup": false
+     },
+     "price": {
+      "band": "15000-60000",
+      "cost": 32000.0,
+      "source": "value_sale_price"
+     },
+     "stock": null,
+     "demand": 0.0,
+     "private": {
+      "users": 0,
+      "rotation": 0.0
+     },
+     "version": "vend-v1",
+     "weights": {
+      "price": 0.25,
+      "demand": 0.45,
+      "category": 0.3
+     },
+     "category": {
+      "name": "Bienestar",
+      "known": true,
+      "affinity": 1.511,
+      "type_kind": "hero",
+      "public_factor": 1.0
+     }
+    }
+   },
+   "exito": {
+    "version": "exito-v1",
+    "score": 73.63,
+    "por_que": "Bienestar: sí del dueño, confirmado por el dropshipper, al 49% (suavizado); vendibilidad alta (×1.47); INVIMA declarado (×1.15)",
+    "breakdown": {
+     "p": 0.7363,
+     "cat": "bienestar",
+     "kind": "rules",
+     "invima": "declarado",
+     "por_que": "Bienestar: sí del dueño, confirmado por el dropshipper, al 49% (suavizado); vendibilidad alta (×1.47); INVIMA declarado (×1.15)",
+     "cat_rate": 0.4877,
+     "sell_band": 2,
+     "type_kind": "hero",
+     "cat_votada": true,
+     "kind_factor": 1.733,
+     "sell_factor": 1.471,
+     "concept_level": "unknown",
+     "invima_factor": 1.15,
+     "concept_factor": 1.0
+    }
+   },
+   "invima": {
+    "version": "invima-v0",
+    "nivel": "declarado",
+    "declarado": "mencion",
+    "verificado": null,
+    "numero": null,
+    "titular": null,
+    "vence": null,
+    "por_que": "El listado dice «con INVIMA» pero no da número: no verificable",
+    "fuente": null,
+    "detalle": {
+     "nivel": "declarado",
+     "texto": "PUMOSAN NOCHE CAJA x 24 sobres INVIMA   24751   PUMOSAN NOCHE CAJA x 24 sobres INVIMA",
+     "codigos": [],
+     "por_que": "El listado dice «con INVIMA» pero no da número: no verificable",
+     "listados": 1,
+     "product_id": 2148848,
+     "listados_que_declaran": 1
+    }
+   },
+   "trends": null,
+   "meta": {
+    "version": "meta-v0",
+    "query": "noche sobres",
+    "query_role": "concepto",
+    "country": "CO",
+    "url": "https://www.facebook.com/ads/library/?active_status=active&ad_type=all&country=CO&q=noche+sobres&search_type=keyword_exact_phrase&media_type=all",
+    "consulted": false,
+    "n_probes": 0,
+    "probe": null
+   },
+   "market": null
+  },
+  {
+   "nivel": "muy_baja",
+   "nivel_label": "Muy baja (casi seguro 1 proveedor)",
+   "winner_id": 675656,
+   "cluster_id": 870755,
+   "canonical_title": "semillas de jazmin agua luz y mil aromas",
+   "image": "https://d39ru7awumhhs2.cloudfront.net/colombia/products/1962005/1760453171029d1661-ce9d-4c32-8ede-838495d4646c.jpeg",
+   "n_suppliers": 1,
+   "n_suppliers_verified": 1,
+   "n_accounts": 1,
+   "supplier_identity_version": "sg-v3",
+   "competition_tier": "UNIQUE",
+   "p_low_saturation": 0.998877,
+   "s_upper90": 1.0,
+   "verification_status": "VERIFIED",
+   "verification_basis": "none",
+   "n_pairs_claude": 0,
+   "price_min": 25000.0,
+   "price_median": 25000.0,
+   "price_max": 25000.0,
+   "margin_est": 0.537037,
+   "winner_score": 1.023475771,
+   "rank": 8226,
+   "is_candidate": true,
+   "is_deliverable": true,
+   "winner_score_v2": 5.410068868,
+   "rank_v2": 5270,
+   "ranking_version": "ranking-v4f",
+   "gate_failed": [],
+   "dominio_uso": null,
+   "category_primary": "Natural Home",
+   "concept_key": null,
+   "concept_name": null,
+   "n_listings": 1,
+   "supplier_names": [
+    "PRO POSTAL IMPORTS"
+   ],
+   "family_id": null,
+   "family_title": null,
+   "build_version": "cv2.9",
+   "explorer": {
+    "version": "sat-v1",
+    "p_le": {
+     "1": 0.985997,
+     "2": 0.998877,
+     "3": 0.99989,
+     "4": 0.999988
+    },
+    "s_ci90": [
+     1,
+     1
+    ],
+    "p_source": "posterior",
+    "view_m": 1,
+    "not_eligible": {},
+    "gate_passed": true,
+    "gate_failed": [],
+    "sale_price": 25000.0,
+    "suggested_price": 54000.0,
+    "margin_abs": 29000.0,
+    "margin_rel": 0.537,
+    "margin_bounded": null,
+    "markup": 2.16,
+    "markup_warning": false,
+    "value_basis": "price_position",
+    "n_peers": 53,
+    "peer_cost_median": 40000.0,
+    "price_position": 0.311321,
+    "price_ratio": 0.625,
+    "stock": 36.0,
+    "established": 1,
+    "signals": {
+     "stock": false,
+     "demand": true,
+     "photos": false,
+     "variable": false,
+     "verified_supplier": false
+    },
+    "value_score": 0.410068868,
+    "score_m": 4.410069,
+    "demand_users": 2,
+    "demand_units": 200.0,
+    "image": "https://d39ru7awumhhs2.cloudfront.net/colombia/products/1962005/1760453171029d1661-ce9d-4c32-8ede-838495d4646c.jpeg"
+   },
+   "type_competition": {
+    "version": "tipo-v2.1",
+    "suppliers": 2,
+    "listings": 6,
+    "level": "low",
+    "noun": "semilla",
+    "noun_suppliers": 15,
+    "own_identities": 1,
+    "nearest_other_sim": 0.6589,
+    "examples": [
+     {
+      "product_id": 2262019,
+      "title": "100 Semillas Mix de Flores de colores",
+      "sim": 0.6589
+     }
+    ],
+    "kind": "hero",
+    "group": {
+     "id": 15892,
+     "noun": "semilla",
+     "label": "semillas de jazmin agua luz y mil aromas",
+     "medoid_cluster_id": 870755,
+     "models": 1,
+     "identities": 1,
+     "mpi": 1.0,
+     "kind": "hero",
+     "in_list": null
+    }
+   },
+   "concept_competition": {
+    "version": "concepto-v1.1",
+    "suppliers": 2,
+    "listings": 2,
+    "level": "low",
+    "queries": [
+     "semillas jazmin"
+    ],
+    "kind": "noun+hook",
+    "method": "rules",
+    "noun": "semillas",
+    "hook": "jazmin",
+    "clusters": 2,
+    "own_suppliers": 1,
+    "examples": [
+     {
+      "product_id": 2147574,
+      "identity": 250912,
+      "cluster_id": 899439,
+      "title": "Dropi Cup Semillas de Jazmin Trepador"
+     }
+    ],
+    "use_words": [],
+    "use_suppliers": 2,
+    "use_mismatch": false
+   },
+   "brand_competition": {
+    "version": "marca-v1",
+    "phrase": null,
+    "suppliers": null,
+    "listings": null,
+    "lexical_suppliers": null,
+    "use_words": [],
+    "protected": false,
+    "raises_level": false,
+    "level_without": "muy_baja",
+    "clusters": null,
+    "examples": []
+   },
+   "markup_warning": false,
+   "price_anomaly": null,
+   "vigencia": "vista",
+   "last_seen_max": "2026-09-28T23:40:58.031858Z",
+   "sellability": {
+    "version": "vend-v1",
+    "score": 77.3,
+    "stock": null,
+    "private": 0.7677,
+    "price": 1.0,
+    "category": 0.592,
+    "breakdown": {
+     "info": {
+      "dropi_cup": false
+     },
+     "price": {
+      "band": "15000-60000",
+      "cost": 25000.0,
+      "source": "value_sale_price"
+     },
+     "stock": null,
+     "demand": 0.7677,
+     "private": {
+      "users": 2,
+      "rotation": 200.0
+     },
+     "version": "vend-v1",
+     "weights": {
+      "price": 0.25,
+      "demand": 0.45,
+      "category": 0.3
+     },
+     "category": {
+      "name": "Natural Home",
+      "known": true,
+      "affinity": 1.092,
+      "type_kind": "hero",
+      "public_factor": 1.0
+     }
+    }
+   },
+   "exito": {
+    "version": "exito-v1",
+    "score": 32.16,
+    "por_que": "Hogar: sí del dueño, confirmado por el dropshipper, al 16% (suavizado); vendibilidad alta (×1.47)",
+    "breakdown": {
+     "p": 0.3216,
+     "cat": "hogar",
+     "kind": "rules",
+     "invima": null,
+     "por_que": "Hogar: sí del dueño, confirmado por el dropshipper, al 16% (suavizado); vendibilidad alta (×1.47)",
+     "cat_rate": 0.1567,
+     "sell_band": 2,
+     "type_kind": "hero",
+     "cat_votada": true,
+     "kind_factor": 1.733,
+     "sell_factor": 1.471,
+     "concept_level": "low",
+     "invima_factor": 1.0,
+     "concept_factor": 1.0
+    }
+   },
+   "invima": null,
+   "trends": null,
+   "meta": {
+    "version": "meta-v0",
+    "query": "semillas jazmin",
+    "query_role": "concepto",
+    "country": "CO",
+    "url": "https://www.facebook.com/ads/library/?active_status=active&ad_type=all&country=CO&q=semillas+jazmin&search_type=keyword_exact_phrase&media_type=all",
+    "consulted": false,
+    "n_probes": 0,
+    "probe": null
+   },
+   "market": {
+    "version": "comp-v0",
+    "engine": "file:websearch",
+    "fetched_at": "2026-10-05T18:58:19.144517Z",
+    "n_competitors": 0,
+    "n_shopify": 0,
+    "n_similar": 1,
+    "n_meta_pixel": 0,
+    "n_tiktok_pixel": 0,
+    "n_closed_stores": 0,
+    "no_competitors": true,
+    "price_min": null,
+    "price_median": null,
+    "price_max": null,
+    "competitors": [],
+    "pricing": {
+     "econ_version": "econ-v0",
+     "cost": 25000,
+     "label": "sin_competidores",
+     "breakeven_price": 82246,
+     "floor_price": 103889,
+     "suggested_price": 103900,
+     "competitor_median": null,
+     "profit_per_delivered": 20788,
+     "margin_pct": 0.2,
+     "cpa_breakeven": 33252,
+     "markup": 4.16,
+     "at_competitor_median": null,
+     "assumptions": {
+      "freight_cop": 14000.0,
+      "cpa_cop": 20000.0,
+      "delivery_rate": 0.75,
+      "return_cost_cop": 14000.0,
+      "target_margin": 0.2,
+      "confirm_rate": 0.85
+     }
+    },
+    "queries": [
+     "semillas de jazmin agua luz y mil aromas contra entrega colombia",
+     "semillas jazmin envio gratis colombia"
+    ]
+   }
+  },
+  {
+   "nivel": "muy_baja",
+   "nivel_label": "Muy baja (casi seguro 1 proveedor)",
+   "winner_id": 632969,
+   "cluster_id": 828068,
+   "canonical_title": "rompecabezas metal puzzle 20 pcs iq test",
+   "image": "https://d39ru7awumhhs2.cloudfront.net/colombia/products/1342992/1728758363metal puzzle3.jpg",
+   "n_suppliers": 1,
+   "n_suppliers_verified": 1,
+   "n_accounts": 1,
+   "supplier_identity_version": "sg-v3",
+   "competition_tier": "UNIQUE",
+   "p_low_saturation": 0.998877,
+   "s_upper90": 1.0,
+   "verification_status": "VERIFIED",
+   "verification_basis": "claude",
+   "n_pairs_claude": 3,
+   "price_min": 32000.0,
+   "price_median": 32000.0,
+   "price_max": 32000.0,
+   "margin_est": 0.2,
+   "winner_score": 1.016629513,
+   "rank": 29691,
+   "is_candidate": true,
+   "is_deliverable": true,
+   "winner_score_v2": 5.320046429,
+   "rank_v2": 10252,
+   "ranking_version": "ranking-v4f",
+   "gate_failed": [],
+   "dominio_uso": null,
+   "category_primary": "Jugueteria",
+   "concept_key": null,
+   "concept_name": null,
+   "n_listings": 1,
+   "supplier_names": [
+    "Zococio tienda"
+   ],
+   "family_id": null,
+   "family_title": null,
+   "build_version": "cv2.9",
+   "explorer": {
+    "version": "sat-v1",
+    "p_le": {
+     "1": 0.985997,
+     "2": 0.998877,
+     "3": 0.99989,
+     "4": 0.999988
+    },
+    "s_ci90": [
+     1,
+     1
+    ],
+    "p_source": "posterior",
+    "view_m": 1,
+    "not_eligible": {},
+    "gate_passed": true,
+    "gate_failed": [],
+    "sale_price": 32000.0,
+    "suggested_price": 40000.0,
+    "margin_abs": 8000.0,
+    "margin_rel": 0.2,
+    "margin_bounded": null,
+    "markup": 1.25,
+    "markup_warning": false,
+    "value_basis": "price_position",
+    "n_peers": 14,
+    "peer_cost_median": 31000.0,
+    "price_position": 0.535714,
+    "price_ratio": 1.0323,
+    "stock": 13.0,
+    "established": 2,
+    "signals": {
+     "stock": false,
+     "demand": true,
+     "photos": false,
+     "variable": false,
+     "verified_supplier": true
+    },
+    "value_score": 0.320046429,
+    "score_m": 4.320046,
+    "demand_users": 1,
+    "demand_units": 259.0,
+    "image": "https://d39ru7awumhhs2.cloudfront.net/colombia/products/1342992/1728758363metal puzzle3.jpg"
+   },
+   "type_competition": {
+    "version": "tipo-v2.1",
+    "suppliers": 16,
+    "listings": 59,
+    "level": "mid",
+    "noun": "rompecabeza",
+    "noun_suppliers": 41,
+    "own_identities": 1,
+    "nearest_other_sim": 0.6882,
+    "examples": [
+     {
+      "product_id": 2076194,
+      "title": "ROMPECABEZAS DE 1000 PCS 🎈🕹️",
+      "sim": 0.6882
+     },
+     {
+      "product_id": 2236399,
+      "title": "ROMPECABEZAS",
+      "sim": 0.6626
+     },
+     {
+      "product_id": 2265666,
+      "title": "Rompecabezas",
+      "sim": 0.6626
+     },
+     {
+      "product_id": 1455988,
+      "title": "Rompecabezas De Madera",
+      "sim": 0.6615
+     },
+     {
+      "product_id": 99140,
+      "title": "Rompecabezas de numeros",
+      "sim": 0.6594
+     }
+    ],
+    "kind": "hero",
+    "group": {
+     "id": 15428,
+     "noun": "rompecabeza",
+     "label": "rompecabezas de 1000 pcs ️",
+     "medoid_cluster_id": 886008,
+     "models": 6,
+     "identities": 8,
+     "mpi": 1.0,
+     "kind": "hero",
+     "in_list": null
+    }
+   },
+   "concept_competition": {
+    "version": "concepto-v1.1",
+    "suppliers": 3,
+    "listings": 16,
+    "level": "low",
+    "queries": [
+     "rompecabezas puzzle"
+    ],
+    "kind": "noun+hook",
+    "method": "rules",
+    "noun": "rompecabezas",
+    "hook": "puzzle",
+    "clusters": 12,
+    "own_suppliers": 1,
+    "examples": [
+     {
+      "product_id": 502375,
+      "identity": 4454,
+      "cluster_id": 802271,
+      "title": "Juego Spiner Rompecabezas Puzzle Magico"
+     },
+     {
+      "product_id": 780315,
+      "identity": 12108,
+      "cluster_id": 811345,
+      "title": "Rompecabezas Puzzle Figuras Animales"
+     }
+    ],
+    "use_words": [],
+    "use_suppliers": 3,
+    "use_mismatch": false
+   },
+   "brand_competition": {
+    "version": "marca-v1",
+    "phrase": null,
+    "suppliers": null,
+    "listings": null,
+    "lexical_suppliers": null,
+    "use_words": [],
+    "protected": false,
+    "raises_level": false,
+    "level_without": "muy_baja",
+    "clusters": null,
+    "examples": []
+   },
+   "markup_warning": false,
+   "price_anomaly": null,
+   "vigencia": "vista",
+   "last_seen_max": "2026-09-25T21:41:49.452076Z",
+   "sellability": {
+    "version": "vend-v1",
+    "score": 63.1,
+    "stock": null,
+    "private": 0.805,
+    "price": 1.0,
+    "category": 0.061,
+    "breakdown": {
+     "info": {
+      "dropi_cup": false
+     },
+     "price": {
+      "band": "15000-60000",
+      "cost": 32000.0,
+      "source": "value_sale_price"
+     },
+     "stock": null,
+     "demand": 0.805,
+     "private": {
+      "users": 1,
+      "rotation": 259.0
+     },
+     "version": "vend-v1",
+     "weights": {
+      "price": 0.25,
+      "demand": 0.45,
+      "category": 0.3
+     },
+     "category": {
+      "name": "Jugueteria",
+      "known": true,
+      "affinity": 0.561,
+      "type_kind": "hero",
+      "public_factor": 1.0
+     }
+    }
+   },
+   "exito": {
+    "version": "exito-v1",
+    "score": 31.76,
+    "por_que": "Juguetería: sí del dueño, confirmado por el dropshipper, al 15% (suavizado); vendibilidad alta (×1.47)",
+    "breakdown": {
+     "p": 0.3176,
+     "cat": "jugueteria",
+     "kind": "rules",
+     "invima": null,
+     "por_que": "Juguetería: sí del dueño, confirmado por el dropshipper, al 15% (suavizado); vendibilidad alta (×1.47)",
+     "cat_rate": 0.1543,
+     "sell_band": 2,
+     "type_kind": "hero",
+     "cat_votada": true,
+     "kind_factor": 1.733,
+     "sell_factor": 1.471,
+     "concept_level": "low",
+     "invima_factor": 1.0,
+     "concept_factor": 1.0
+    }
+   },
+   "invima": null,
+   "trends": null,
+   "meta": {
+    "version": "meta-v0",
+    "query": "rompecabezas puzzle",
+    "query_role": "concepto",
+    "country": "CO",
+    "url": "https://www.facebook.com/ads/library/?active_status=active&ad_type=all&country=CO&q=rompecabezas+puzzle&search_type=keyword_exact_phrase&media_type=all",
+    "consulted": false,
+    "n_probes": 0,
+    "probe": null
+   },
+   "market": {
+    "version": "comp-v0",
+    "engine": "file:websearch",
+    "fetched_at": "2026-10-05T18:59:50.046079Z",
+    "n_competitors": 0,
+    "n_shopify": 0,
+    "n_similar": 0,
+    "n_meta_pixel": 0,
+    "n_tiktok_pixel": 0,
+    "n_closed_stores": 0,
+    "no_competitors": true,
+    "price_min": null,
+    "price_median": null,
+    "price_max": null,
+    "competitors": [],
+    "pricing": {
+     "econ_version": "econ-v0",
+     "cost": 32000,
+     "label": "sin_competidores",
+     "breakeven_price": 89902,
+     "floor_price": 113560,
+     "suggested_price": 113900,
+     "competitor_median": null,
+     "profit_per_delivered": 23038,
+     "margin_pct": 0.202,
+     "cpa_breakeven": 34687,
+     "markup": 3.56,
+     "at_competitor_median": null,
+     "assumptions": {
+      "freight_cop": 14000.0,
+      "cpa_cop": 20000.0,
+      "delivery_rate": 0.75,
+      "return_cost_cop": 14000.0,
+      "target_margin": 0.2,
+      "confirm_rate": 0.85
+     }
+    },
+    "queries": [
+     "rompecabezas metal puzzle iq test contra entrega colombia",
+     "rompecabezas puzzle envio gratis colombia"
+    ]
+   }
+  },
+  {
+   "nivel": "muy_baja",
+   "nivel_label": "Muy baja (casi seguro 1 proveedor)",
+   "winner_id": 588130,
+   "cluster_id": 783229,
+   "canonical_title": "pastillas goji + ginger",
+   "image": "https://d39ru7awumhhs2.cloudfront.net/colombia/products/6805/1706129061GINJER.png",
+   "n_suppliers": 1,
+   "n_suppliers_verified": 1,
+   "n_accounts": 1,
+   "supplier_identity_version": "sg-v3",
+   "competition_tier": "UNIQUE",
+   "p_low_saturation": 0.998877,
+   "s_upper90": 1.0,
+   "verification_status": "VERIFIED",
+   "verification_basis": "none",
+   "n_pairs_claude": 0,
+   "price_min": 18500.0,
+   "price_median": 18500.0,
+   "price_max": 18500.0,
+   "margin_est": 0.735336,
+   "winner_score": 1.02772466,
+   "rank": 1539,
+   "is_candidate": true,
+   "is_deliverable": true,
+   "winner_score_v2": 5.32005,
+   "rank_v2": 8955,
+   "ranking_version": "ranking-v4f",
+   "gate_failed": [],
+   "dominio_uso": null,
+   "category_primary": "Salud",
+   "concept_key": null,
+   "concept_name": null,
+   "n_listings": 1,
+   "supplier_names": [
+    "ULTRALOGI"
+   ],
+   "family_id": 752674,
+   "family_title": "pastillas goji y ginger",
+   "build_version": "cv2.9",
+   "explorer": {
+    "version": "sat-v1",
+    "p_le": {
+     "1": 0.985997,
+     "2": 0.998877,
+     "3": 0.99989,
+     "4": 0.999988
+    },
+    "s_ci90": [
+     1,
+     1
+    ],
+    "p_source": "posterior",
+    "view_m": 1,
+    "not_eligible": {},
+    "gate_passed": true,
+    "gate_failed": [],
+    "sale_price": 18500.0,
+    "suggested_price": 69900.0,
+    "margin_abs": 51400.0,
+    "margin_rel": 0.7353,
+    "margin_bounded": null,
+    "markup": 3.778,
+    "markup_warning": false,
+    "value_basis": "price_position",
+    "n_peers": 1,
+    "peer_cost_median": 15000.0,
+    "price_position": null,
+    "price_ratio": 1.2333,
+    "stock": 500.0,
+    "established": 2,
+    "signals": {
+     "stock": true,
+     "demand": false,
+     "photos": false,
+     "variable": false,
+     "verified_supplier": true
+    },
+    "value_score": 0.32005,
+    "score_m": 4.32005,
+    "demand_users": 0,
+    "demand_units": 0.0,
+    "image": "https://d39ru7awumhhs2.cloudfront.net/colombia/products/6805/1706129061GINJER.png"
+   },
+   "type_competition": {
+    "version": "tipo-v2.1",
+    "suppliers": 1,
+    "listings": 1,
+    "level": "low",
+    "noun": "pastilla",
+    "noun_suppliers": 23,
+    "own_identities": 1,
+    "nearest_other_sim": null,
+    "examples": [],
+    "kind": "hero",
+    "group": {
+     "id": 13071,
+     "noun": "pastilla",
+     "label": "pastillas goji + ginger",
+     "medoid_cluster_id": 783229,
+     "models": 1,
+     "identities": 1,
+     "mpi": 1.0,
+     "kind": "hero",
+     "in_list": null
+    }
+   },
+   "concept_competition": {
+    "version": "concepto-v1.1",
+    "suppliers": 1,
+    "listings": 1,
+    "level": null,
+    "queries": [
+     "pastillas goji"
+    ],
+    "kind": "noun+unique",
+    "method": "rules",
+    "noun": "pastillas",
+    "hook": "goji",
+    "clusters": 1,
+    "own_suppliers": 1,
+    "examples": [],
+    "use_words": [],
+    "use_suppliers": 1,
+    "use_mismatch": false
+   },
+   "brand_competition": {
+    "version": "marca-v1",
+    "phrase": "goji ginger",
+    "suppliers": 1,
+    "listings": 1,
+    "lexical_suppliers": 1,
+    "use_words": [],
+    "protected": false,
+    "raises_level": false,
+    "level_without": "muy_baja",
+    "clusters": 1,
+    "examples": []
+   },
+   "markup_warning": false,
+   "price_anomaly": null,
+   "vigencia": "sin_ver_censo",
+   "last_seen_max": "2026-06-02T10:39:28.864093Z",
+   "sellability": {
+    "version": "vend-v1",
+    "score": 54.8,
+    "stock": null,
+    "private": 0.0,
+    "price": 1.0,
+    "category": 0.993,
+    "breakdown": {
+     "info": {
+      "dropi_cup": false
+     },
+     "price": {
+      "band": "15000-60000",
+      "cost": 18500.0,
+      "source": "value_sale_price"
+     },
+     "stock": null,
+     "demand": 0.0,
+     "private": {
+      "users": 0,
+      "rotation": 0.0
+     },
+     "version": "vend-v1",
+     "weights": {
+      "price": 0.25,
+      "demand": 0.45,
+      "category": 0.3
+     },
+     "category": {
+      "name": "Salud",
+      "known": true,
+      "affinity": 1.493,
+      "type_kind": "hero",
+      "public_factor": 1.0
+     }
+    }
+   },
+   "exito": {
+    "version": "exito-v1",
+    "score": 60.5,
+    "por_que": "Salud: sí del dueño, confirmado por el dropshipper, al 34% (suavizado); vendibilidad alta (×1.47); INVIMA declarado (×1.15)",
+    "breakdown": {
+     "p": 0.605,
+     "cat": "salud",
+     "kind": "rules",
+     "invima": "declarado",
+     "por_que": "Salud: sí del dueño, confirmado por el dropshipper, al 34% (suavizado); vendibilidad alta (×1.47); INVIMA declarado (×1.15)",
+     "cat_rate": 0.3431,
+     "sell_band": 2,
+     "type_kind": "hero",
+     "cat_votada": true,
+     "kind_factor": 1.733,
+     "sell_factor": 1.471,
+     "concept_level": "unknown",
+     "invima_factor": 1.15,
+     "concept_factor": 1.0
+    }
+   },
+   "invima": {
+    "version": "invima-v0",
+    "nivel": "declarado",
+    "declarado": "mencion",
+    "verificado": null,
+    "numero": null,
+    "titular": null,
+    "vence": null,
+    "por_que": "El listado dice «con INVIMA» pero no da número: no verificable",
+    "fuente": null,
+    "detalle": {
+     "nivel": "declarado",
+     "texto": "PASTILLAS GOJI + GINGER   REGISTRO INVIMA: NSA-0009109-2020 CANTIDAD: 35 gr - 150 pastillas DESCRIPCI",
+     "codigos": [],
+     "por_que": "El listado dice «con INVIMA» pero no da número: no verificable",
+     "listados": 1,
+     "product_id": 6805,
+     "listados_que_declaran": 1
+    }
+   },
+   "trends": null,
+   "meta": {
+    "version": "meta-v0",
+    "query": "pastillas goji",
+    "query_role": "concepto",
+    "country": "CO",
+    "url": "https://www.facebook.com/ads/library/?active_status=active&ad_type=all&country=CO&q=pastillas+goji&search_type=keyword_exact_phrase&media_type=all",
+    "consulted": false,
+    "n_probes": 0,
+    "probe": null
+   },
+   "market": null
+  },
+  {
+   "nivel": "muy_baja",
+   "nivel_label": "Muy baja (casi seguro 1 proveedor)",
+   "winner_id": 639904,
+   "cluster_id": 835003,
+   "canonical_title": "batido morado lipofiber x 500 invima",
+   "image": "https://d39ru7awumhhs2.cloudfront.net/colombia/products/1582242/1733932181batido morado1.png",
+   "n_suppliers": 1,
+   "n_suppliers_verified": 1,
+   "n_accounts": 1,
+   "supplier_identity_version": "sg-v3",
+   "competition_tier": "UNIQUE",
+   "p_low_saturation": 0.998877,
+   "s_upper90": 1.0,
+   "verification_status": "VERIFIED",
+   "verification_basis": "none",
+   "n_pairs_claude": 0,
+   "price_min": 16700.0,
+   "price_median": 16700.0,
+   "price_max": 16700.0,
+   "margin_est": 0.721202,
+   "winner_score": 1.027440887,
+   "rank": 1815,
+   "is_candidate": true,
+   "is_deliverable": true,
+   "winner_score_v2": 5.31005,
+   "rank_v2": 13082,
+   "ranking_version": "ranking-v4f",
+   "gate_failed": [],
+   "dominio_uso": null,
+   "category_primary": "Bienestar",
+   "concept_key": null,
+   "concept_name": null,
+   "n_listings": 1,
+   "supplier_names": [
+    "Pronavida"
+   ],
+   "family_id": null,
+   "family_title": null,
+   "build_version": "cv2.9",
+   "explorer": {
+    "version": "sat-v1",
+    "p_le": {
+     "1": 0.985997,
+     "2": 0.998877,
+     "3": 0.99989,
+     "4": 0.999988
+    },
+    "s_ci90": [
+     1,
+     1
+    ],
+    "p_source": "posterior",
+    "view_m": 1,
+    "not_eligible": {},
+    "gate_passed": true,
+    "gate_failed": [],
+    "sale_price": 16700.0,
+    "suggested_price": 59900.0,
+    "margin_abs": 43200.0,
+    "margin_rel": 0.7212,
+    "margin_bounded": null,
+    "markup": 3.587,
+    "markup_warning": false,
+    "value_basis": "price_position",
+    "n_peers": 16,
+    "peer_cost_median": 42450.0,
+    "price_position": null,
+    "price_ratio": 0.3934,
+    "stock": 495.0,
+    "established": 1,
+    "signals": {
+     "stock": true,
+     "demand": false,
+     "photos": false,
+     "variable": false,
+     "verified_supplier": false
+    },
+    "value_score": 0.31005,
+    "score_m": 4.31005,
+    "demand_users": 0,
+    "demand_units": 0.0,
+    "image": "https://d39ru7awumhhs2.cloudfront.net/colombia/products/1582242/1733932181batido morado1.png"
+   },
+   "type_competition": {
+    "version": "tipo-v2.1",
+    "suppliers": 3,
+    "listings": 4,
+    "level": "low",
+    "noun": "batido",
+    "noun_suppliers": 20,
+    "own_identities": 1,
+    "nearest_other_sim": 0.6421,
+    "examples": [
+     {
+      "product_id": 1629199,
+      "title": "Batido de Clorofila 500 gr",
+      "sim": 0.6421
+     },
+     {
+      "product_id": 1054541,
+      "title": "BATIDO VERDE X400 GRAMOS",
+      "sim": 0.6265
+     }
+    ],
+    "kind": "hero",
+    "group": {
+     "id": 1905,
+     "noun": "batido",
+     "label": "batido verde x 400 gramos",
+     "medoid_cluster_id": 822128,
+     "models": 18,
+     "identities": 18,
+     "mpi": 1.167,
+     "kind": "hero",
+     "in_list": null
+    }
+   },
+   "concept_competition": {
+    "version": "concepto-v1.1",
+    "suppliers": 1,
+    "listings": 2,
+    "level": null,
+    "queries": [
+     "batido lipofiber"
+    ],
+    "kind": "noun+unique",
+    "method": "rules",
+    "noun": "batido",
+    "hook": "lipofiber",
+    "clusters": 2,
+    "own_suppliers": 1,
+    "examples": [],
+    "use_words": [],
+    "use_suppliers": 1,
+    "use_mismatch": false
+   },
+   "brand_competition": {
+    "version": "marca-v1",
+    "phrase": "lipofiber",
+    "suppliers": 2,
+    "listings": 2,
+    "lexical_suppliers": 2,
+    "use_words": [],
+    "protected": false,
+    "raises_level": false,
+    "level_without": "muy_baja",
+    "clusters": 2,
+    "examples": [
+     {
+      "product_id": 2207176,
+      "identity": 833898,
+      "cos": 0.677,
+      "title": "lipo fiber batido verde x450 gr quemad"
+     }
+    ]
+   },
+   "markup_warning": false,
+   "price_anomaly": null,
+   "vigencia": "vista",
+   "last_seen_max": "2026-09-30T20:09:08.729433Z",
+   "sellability": {
+    "version": "vend-v1",
+    "score": 55.0,
+    "stock": null,
+    "private": 0.0,
+    "price": 1.0,
+    "category": 1.0,
+    "breakdown": {
+     "info": {
+      "dropi_cup": false
+     },
+     "price": {
+      "band": "15000-60000",
+      "cost": 16700.0,
+      "source": "value_sale_price"
+     },
+     "stock": null,
+     "demand": 0.0,
+     "private": {
+      "users": 0,
+      "rotation": 0.0
+     },
+     "version": "vend-v1",
+     "weights": {
+      "price": 0.25,
+      "demand": 0.45,
+      "category": 0.3
+     },
+     "category": {
+      "name": "Bienestar",
+      "known": true,
+      "affinity": 1.511,
+      "type_kind": "hero",
+      "public_factor": 1.0
+     }
+    }
+   },
+   "exito": {
+    "version": "exito-v1",
+    "score": 73.63,
+    "por_que": "Bienestar: sí del dueño, confirmado por el dropshipper, al 49% (suavizado); vendibilidad alta (×1.47); INVIMA declarado (×1.15)",
+    "breakdown": {
+     "p": 0.7363,
+     "cat": "bienestar",
+     "kind": "rules",
+     "invima": "declarado",
+     "por_que": "Bienestar: sí del dueño, confirmado por el dropshipper, al 49% (suavizado); vendibilidad alta (×1.47); INVIMA declarado (×1.15)",
+     "cat_rate": 0.4877,
+     "sell_band": 2,
+     "type_kind": "hero",
+     "cat_votada": true,
+     "kind_factor": 1.733,
+     "sell_factor": 1.471,
+     "concept_level": "unknown",
+     "invima_factor": 1.15,
+     "concept_factor": 1.0
+    }
+   },
+   "invima": {
+    "version": "invima-v0",
+    "nivel": "declarado",
+    "declarado": "mencion",
+    "verificado": null,
+    "numero": null,
+    "titular": null,
+    "vence": null,
+    "por_que": "El listado dice «con INVIMA» pero no da número: no verificable",
+    "fuente": null,
+    "detalle": {
+     "nivel": "declarado",
+     "texto": "BATIDO MORADO LIPOFIBER X 500 (INVIMA)   0004   BATIDO MORADO LIPOFIBER X 500 (INVIMA)",
+     "codigos": [],
+     "por_que": "El listado dice «con INVIMA» pero no da número: no verificable",
+     "listados": 1,
+     "product_id": 1582242,
+     "listados_que_declaran": 1
+    }
+   },
+   "trends": null,
+   "meta": {
+    "version": "meta-v0",
+    "query": "batido lipofiber",
+    "query_role": "concepto",
+    "country": "CO",
+    "url": "https://www.facebook.com/ads/library/?active_status=active&ad_type=all&country=CO&q=batido+lipofiber&search_type=keyword_exact_phrase&media_type=all",
+    "consulted": false,
+    "n_probes": 0,
+    "probe": null
+   },
+   "market": null
+  }
+ ]
+}
