@@ -1,62 +1,41 @@
-# HANDOFF · 2026-10-02 15:50 (hora de Bogotá) — intermedio, sesión viva
+# HANDOFF · 2026-10-05 17:40 (hora de Bogotá) — cierre: todo detenido por petición del dueño
 
-**Escrito por:** orquestador-02oct (Claude Opus 5.5, rama `desarrollo`). Las cifras y el porqué están en
-[`docs/bitacora/`](../docs/bitacora/README.md): cronología del 2 oct, H-640…H-644, H-650…H-655, D-620…D-622 y D-630…D-633.
+**Escrito por:** orquestador-05oct (Claude Opus 5.5, rama `desarrollo`). Las cifras y el porqué están en
+[`docs/bitacora/`](../docs/bitacora/README.md): cronología del 5 oct, H-640…H-699 y D-620…D-679.
 
-## 1. En una frase
+## 1. Estado
 
-**`cv2.9` está publicado** (D-633, 20:33 UTC) después de cruzar su cabeza con Dropi (H-654). Todas las ramas del 30 sep y
-del 2 oct están fusionadas en `desarrollo`, sin push y con `main` intacto. No queda ningún proceso pesado vivo. El dueño
-tiene que decidir sobre los insumos de Herramientas y el orden por vendibilidad.
+- **Build publicado:** `cv2.9`.
+- **Escrito sobre `cv2.9`:**
+  - tipo-v2.1: la ferretería de Herramientas pasa a insumo «oficio»;
+  - aviso `precio-v1`;
+  - `exito-v1`, que es el que usa `?orden=exito`: votos del dueño + dropshipper, factor de concepto y prioridad INVIMA;
+  - `invima-v0`;
+  - `meta-v0`: cola asistida y `ad_probes`;
+  - `comp-v0`: competidores y precio competitivo.
+- **Ramas:** todas fusionadas en `desarrollo`, sin push y con `main` intacto. Migraciones hasta `0040_merge`.
+- **BD:** `ALTER DATABASE mse_dev SET max_parallel_workers_per_gather = 0`, porque `/dev/shm` tiene 64 MB (H-676).
 
-## 2. Procesos vivos (15:50)
+## 2. Procesos: ninguno vivo (17:40)
 
-| Proceso | Cómo reanudar si muere |
-|---|---|
-| API `:8013` y web `:5187`, que sirven `cv2.9` | `iniciar.ps1 -Solo api` y luego `-Solo web`, un valor por llamada (`-Solo api,web` llega como un solo texto y no lanza nada) |
-| Navegador del MCP: pestaña 0 Dropi con la sesión que el dueño inició a las 13:10; pestaña 1 la UI local | el dueño vuelve a iniciar sesión si caduca (captura como prueba) |
-| Docker: `market-saturation-engine-db-1` y los contenedores de DropTools | `docker start market-saturation-engine-db-1` |
+| Proceso | Estado | Reanudar |
+|---|---|---|
+| Pasada 4 del scraper `deep` | murió a las 16:27 sin error en el log; esta sesión no lo detuvo. `state.json` en_curso, start 60,000 | `powershell -File scripts/ops/flujo/iniciar.ps1 -Solo scraper` (reanuda) |
+| Loader | muerto a las 16:27; **18 JSONL sin cargar** en `raw_data/` | `iniciar.ps1 -Solo loader` |
+| API `:8013` y vite `:5187` | detenidos | `iniciar.ps1 -Solo api`, luego `-Solo web`, uno por llamada; si React da «Invalid hook call», borrar `frontend/node_modules/.vite` |
+| BD `market-saturation-engine-db-1` | detenida | `docker start market-saturation-engine-db-1` (antes, arrancar Docker Desktop si está apagado) |
+| Navegador del MCP | cerrado; la sesión de Dropi de la cuenta 2 (dropshipper «Sebastian») caduca | el dueño vuelve a iniciar sesión |
 
-**Detenidos a propósito:**
-- **Scraper:** la pasada 3 está `completo`; queda el incremental nocturno o el censo por proveedor cuando el dueño confirme.
-- **Loader:** no hay JSONL nuevos.
-- **Vigilante del vectorizador:** ya está corregido (H-650, D-630). Lanzarlo solo cuando haga falta vectorizar productos nuevos:
-  ```
-  powershell -File scripts/ops/vectorizer_watch.ps1 -StartBelowGB 50.5 -StopAboveGB 58.5 -IntervalSec 120
-  ```
+## 3. Pendientes del dueño
 
-## 3. Hecho hoy
+1. **Ronda 2 del Tinder (200 productos por muestreo activo):** apuestas 50, zona de duda 70, parecidos a los 8 ganadores 40, probables «no» 25, control 15. Está propuesta y espera su visto bueno sobre el reparto y sobre el botón «¿por qué no?». Después: generar la página nueva, con prefijo de código `LV2`.
+2. **Meta y Shopify:** en pausa. El dueño tiene ideas para el buscador y para Meta. Lo hecho queda listo; falta la clave `BRAVE_SEARCH_API_KEY` si se usa Brave.
+3. **Censo por proveedor:** necesita que el dueño copie `DropTools-wt-scraper/.env` a `DropTools-wt-censo/.env`. El clasificador lo denegó a un agente el 5 oct a las 07:14.
+4. **Supuestos de precio:** ¿20,000 COP de pauta por venta? ¿Peso de INVIMA en el orden «éxito» (hoy mueve mucho la cabeza)?
 
-- **Fusiones:**
-  - `fix/refresco-scorer-memoria`, `feat/vendibilidad`, `feat/muestra-votos` y `feat/tendencias`, con la migración
-    `0035_merge_…` aplicada;
-  - `fix/vigilante-2`;
-  - `feat/tendencias-2`.
-- **`cv2.9`:**
-  - la cadena `scripts/ops/flujo/cadena-cv29.sh` corrió de 12:59 a 15:08;
-  - faltaba la categoría de los clústeres (H-655). Se corrió `compute_category_rollup` y se repitieron tipo-v2 y vend-v1;
-  - se añadió el paso 3.9 a la skill `mse-refresco`;
-  - se publicó.
-- **Sondas en Dropi:** 120 en total, ninguna con 429.
-  - **Cabeza por vendibilidad de `cv2.8` (H-653):** 30 de 30 son de consumo personal; solo 9 son únicos de verdad y 7 son falsos únicos.
-  - **Recién llegados a la cabeza de `cv2.9` (H-654):** no hay retroceso.
-- **Trends:** medido en 60 candidatos más la lista manual. Solo el 10–15 % tiene una serie útil, así que queda como dato informativo en la tarjeta (D-620, propuesta).
+## 4. Siguiente trabajo (fase 1, solo Dropi)
 
-## 4. Pendientes del dueño
-
-1. **Insumos de Herramientas:** ¿el balde recolector, la careta, el cautín, el disco de lija y la pala cuentan como insumo
-   (D-594)? Con su sí, se amplía tipo-v2.
-2. **Orden por vendibilidad:** ¿se añade a la UI, combinado con el filtro de concepto y la sonda Clásica (H-653)?
-3. **Censo por proveedor:** confirmar la rama del censo (DropTools) y la prueba con 3 proveedores.
-4. **Meta (research 08):** quién consulta y cuántas horas; confirmar que no se automatiza; la prueba de Dropkiller.
-5. **Votos:** los del dropshipper en la página del Tinder (https://claude.ai/artifact/EgcXMnPTWb5sRNtR6THFPC). Hoy hay 2
-   votantes (dueño y comprador).
-
-## 5. Ideas sin lanzar (esperan decisión o turno)
-
-- **Aviso de precio anómalo:** p. ej. un «xiaomi redmi note 15» a 60k en `cv2.9`, cuando Dropi lo vende a 750k.
-- **Trends:**
-  - D-621: una segunda consulta escrita a mano para los héroes;
-  - D-622: que `fetch_trends` pare tras dos 429 seguidos;
-  - H-643 y H-644: verificar el artefacto de las series escasas y la temporada.
-- **IDs sin escribir:** H-620…629 y D-600…609 del agente-refresco-cv29; la evidencia está en `2026-09-30-refresco-cv2.9.md`.
+- **concepto-v2:** `concept_level` no ve los conceptos llenos (H-676).
+- **Ronda 2 de votos** y reajuste de `exito`.
+- **Sondear en Dropi** los 11 recién llegados a la cabeza de `exito-v1`.
+- **Al reanudar:** cargar los 18 JSONL y reanudar la pasada 4. Al terminarla, refrescar `cv2.10` con la skill `mse-refresco`: paso 3.9 de categorías, tipo-v2.1, vend-v1, `score_exito`, `mark_invima`.
