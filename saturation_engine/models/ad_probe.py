@@ -36,3 +36,31 @@ class AdProbe(models.Model):
 
     def __str__(self):
         return f"AdProbe «{self.query}» {self.country} {self.probed_at:%Y-%m-%d}"
+
+
+class AdProbeQueue(models.Model):
+    """Cola diaria de la sonda de pauta (``meta-v0``, D-671; propuesta): los primeros del orden «éxito» con concepto no
+    saturado que todavía no tienen ninguna sonda. La arma y mantiene ``manage.py meta_queue`` (nunca llama a Meta); una
+    persona la recorre con «abrir siguiente». Una fila por consulta: ``pendiente`` hasta que se anota una sonda
+    (``hecha``) o se salta (``saltada``).
+    """
+
+    STATUS = (("pendiente", "pendiente"), ("hecha", "hecha"), ("saltada", "saltada"))
+
+    query = models.CharField(max_length=200, unique=True)
+    status = models.CharField(max_length=10, choices=STATUS, default="pendiente")
+    position = models.IntegerField(null=True, blank=True)  # puesto en el orden «éxito» al armarla
+    winner_id = models.IntegerField(null=True, blank=True)
+    cluster_id = models.IntegerField(null=True, blank=True)
+    build_version = models.CharField(max_length=32, null=True, blank=True)
+    title = models.CharField(max_length=300, blank=True, default="")
+    category = models.CharField(max_length=100, null=True, blank=True)
+    concept_level = models.CharField(max_length=16, null=True, blank=True)
+    exito_score = models.FloatField(null=True, blank=True)
+    url = models.TextField(blank=True, default="")
+    queued_on = models.DateField(default=timezone.localdate)
+    updated_at = models.DateTimeField(default=timezone.now)
+
+    class Meta:
+        db_table = "ad_probe_queue"
+        indexes = [models.Index(fields=["status", "position"], name="ad_probe_queue_st_pos_idx")]

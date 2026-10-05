@@ -9,6 +9,7 @@
 // list, D-397) — a dropshipper lands on a page that already speaks in "proveedores/margen/observado", not on
 // the tester's raw candidate list. "Lista del tester" stays one chip-click away and keeps a direct URL
 // (?vista=tester) for whoever already links to it (scripts, bookmarks, D-494 (1)).
+import { MetaQueue } from './MetaProbe.jsx'
 import { Fragment, useEffect, useState } from 'react'
 import { useSearchParams } from 'react-router-dom'
 import { Search, Users, Trophy } from 'lucide-react'
@@ -263,6 +264,7 @@ export default function WinnersV2() {
       )}
       {explorer && <ExplorerHelp m={Number(maxSup)} />}
       {todos && <TodosHelp />}
+      {(todos || explorer) && <MetaQueue />}
       {(explorer || todos) && typeGroup && (
         <div className="sx-group-banner">
           Viendo los modelos del tipo de catálogo <b>«{typeGroup.noun}»</b>{typeGroup.label ? <> (como «{typeGroup.label}»)</> : null}
