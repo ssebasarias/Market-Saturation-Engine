@@ -2,10 +2,10 @@
 
 * **Título:** coseno bge-m3 (Ollama ``/api/embed``, el mismo modelo de ``tipo-v1``/``marca-v1``) entre el título
   canónico del clúster y el del competidor. ≥ ``tau_same`` → ``mismo``.
-* **Foto:** solo si el coseno cae en ``[tau_maybe, tau_same)``: se descarga la foto principal del competidor (en
-  memoria, como ``compute_image_hashes``) y se compara su pHash con los de las fotos del clúster (``image_hashes``);
-  Hamming ≤ ``phash_max`` → ``mismo`` (la misma foto del proveedor chino re-subida), si no ``parecido``.
-* Debajo de ``tau_maybe`` → ``distinto``.
+* **Foto:** si el coseno cae en ``[tau_photo, tau_same)``: se descarga la foto principal del competidor (en memoria,
+  como ``compute_image_hashes``) y se compara su pHash con los de las fotos del clúster (``image_hashes``); Hamming ≤
+  ``phash_max`` → ``mismo`` (la misma foto del proveedor re-subida). Sin foto igual: ``parecido`` desde ``tau_maybe``,
+  ``distinto`` debajo.
 
 bge-m3 corre en la GPU de 8 GB compartida: se pide en lotes pequeños y se descarga al terminar (``unload``).
 """
@@ -85,6 +85,6 @@ def classify(title_cos: float | None, ham: int | None, cfg: dict) -> str:
         return "distinto"
     if title_cos >= cfg["tau_same"]:
         return "mismo"
-    if title_cos >= cfg["tau_maybe"]:
-        return "mismo" if ham is not None and ham <= cfg["phash_max"] else "parecido"
-    return "distinto"
+    if ham is not None and ham <= cfg["phash_max"] and title_cos >= cfg.get("tau_photo", cfg["tau_maybe"]):
+        return "mismo"
+    return "parecido" if title_cos >= cfg["tau_maybe"] else "distinto"

@@ -118,6 +118,9 @@ class Command(BaseCommand):
         parser.add_argument("--max-age-days", type=float, default=None)
         parser.add_argument("--cooldown", type=float, default=180.0, help="espera tras un bloqueo (s)")
         parser.add_argument("--ollama-url", default=os.environ.get("OLLAMA_BASE_URL") or "http://localhost:11434")
+        parser.add_argument("--refine-photos", action="store_true",
+                            help="sin buscar: compara las fotos de los competidores ya guardados en la franja dudosa y "
+                                 "reclasifica con los umbrales actuales")
         parser.add_argument("--dry-run", action="store_true", help="lista las consultas; no sale a la red")
 
     def handle(self, *args, **o):
@@ -152,6 +155,12 @@ class Command(BaseCommand):
         def log(msg):
             self.stdout.write(f"{time.strftime('%H:%M:%S')} {msg}")
             self.stdout.flush()
+
+        if o["refine_photos"]:
+            fetcher = StoreFetcher(pause_s=tuple(cfg["store_pause_s"]), timeout=tuple(cfg["timeout"]))
+            n = cs.refine_photos(cands, fetcher, cfg, log)
+            self.stdout.write(self.style.SUCCESS(f"{n} filas reclasificadas · {fetcher.n_requests} fotos pedidas"))
+            return
 
         from saturation_engine.services.title_embeddings import OllamaEmbedder
 

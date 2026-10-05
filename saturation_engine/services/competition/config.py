@@ -34,7 +34,10 @@ COMP_V0: dict = {
     # ── coincidencia (D-663) ────────────────────────────────────────────────────────────────────────────────────
     # Título: coseno bge-m3 (Ollama) entre el título canónico del clúster y el del competidor.
     "tau_same": 0.80,  # ≥ τ_same: el mismo producto por título
-    "tau_maybe": 0.68,  # [τ_maybe, τ_same): el mismo solo si la foto también coincide
+    "tau_maybe": 0.68,  # [τ_maybe, τ_same) sin foto que lo confirme: «parecido»
+    # Desde τ_photo se compara la foto: el dropshipper suele subir la foto del proveedor, así que una foto igual
+    # (pHash) confirma el mismo producto aunque el título se escriba distinto («alma box» / «alma serum kit»).
+    "tau_photo": 0.55,
     "phash_max": 12,  # distancia Hamming del pHash 64 bits con alguna foto del clúster (image_hashes)
     "lexical_top": 4,  # productos de un catálogo /products.json que se embeben (los de más palabras en común)
     # ── precios ─────────────────────────────────────────────────────────────────────────────────────────────────

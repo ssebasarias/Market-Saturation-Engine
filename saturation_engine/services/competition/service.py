@@ -136,7 +136,7 @@ def scan_product(cand: Mapping, search, fetcher: StoreFetcher, embedder: CachedE
         for p in prods:
             cos = embedder.cos(title, p["title"])
             ham = None
-            if cos is not None and cfg["tau_maybe"] <= cos < cfg["tau_same"] and cand.get("cluster_hashes"):
+            if cos is not None and cfg["tau_photo"] <= cos < cfg["tau_same"] and cand.get("cluster_hashes"):
                 ham = min_hamming(image_phash(fetcher.get_image(p.get("image")) or b""), cand["cluster_hashes"])
             currency = info.get("currency") or p.get("currency")
             comps.append({
@@ -306,3 +306,34 @@ def market_line(block: Mapping | None) -> str | None:
     if p:
         head += f" · sugerido ${p['suggested_price']:,.0f} (margen {p['margin_pct'] * 100:.0f} %)"
     return head.replace(",", ".")
+
+
+def refine_photos(cands: Sequence[Mapping], fetcher: StoreFetcher, cfg: Mapping = COMP_V0,
+                  log: Callable[[str], None] = lambda m: None) -> int:
+    """Compara la foto de los competidores ya guardados con coseno en ``[tau_photo, tau_same)`` y sin pHash (filas de
+    una corrida con umbrales anteriores) y reclasifica todas las filas con la configuración actual. Sin buscador: solo
+    descarga esas fotos. Devuelve las filas cambiadas."""
+    from saturation_engine.models import MarketCompetitor, MarketScan
+
+    changed = 0
+    for cand in cands:
+        rows = list(MarketCompetitor.objects.filter(product_id=cand["product_id"], version=cfg["version"]))
+        if not rows:
+            continue
+        for r in rows:
+            ham = r.phash_hamming
+            if (ham is None and r.title_cos is not None and cfg["tau_photo"] <= r.title_cos < cfg["tau_same"]
+                    and cand.get("cluster_hashes") and r.image_url):
+                ham = min_hamming(image_phash(fetcher.get_image(r.image_url) or b""), cand["cluster_hashes"])
+            m = classify(r.title_cos, ham, cfg)
+            if m != r.match or ham != r.phash_hamming:
+                log(f"  {r.domain}: {r.match} → {m} (cos {r.title_cos}, pHash {ham}) «{(r.title or '')[:50]}»")
+                r.match, r.phash_hamming = m, ham
+                r.save(update_fields=["match", "phash_hamming"])
+                changed += 1
+        comps = list(MarketCompetitor.objects.filter(product_id=cand["product_id"], version=cfg["version"]).values())
+        s = summarize(comps, cfg)
+        MarketScan.objects.filter(product_id=cand["product_id"], version=cfg["version"]).update(
+            n_competitors=s["n_competitors"], n_shopify=s["n_shopify"], n_meta_pixel=s["n_meta_pixel"],
+            n_tiktok_pixel=s["n_tiktok_pixel"])
+    return changed

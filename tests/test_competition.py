@@ -169,7 +169,8 @@ def test_classify():
     assert classify(0.9, None, cfg) == "mismo"
     assert classify(0.72, 5, cfg) == "mismo"
     assert classify(0.72, 30, cfg) == "parecido" and classify(0.72, None, cfg) == "parecido"
-    assert classify(0.5, 0, cfg) == "distinto" and classify(None, 0, cfg) == "distinto"
+    assert classify(0.60, 4, cfg) == "mismo" and classify(0.60, None, cfg) == "distinto"  # la foto igual decide
+    assert classify(0.45, 0, cfg) == "distinto" and classify(None, 0, cfg) == "distinto"
 
 
 def test_cached_embedder_reuses_vectors():
