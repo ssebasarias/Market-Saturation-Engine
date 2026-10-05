@@ -3514,3 +3514,62 @@ Evidencia: `docs/evidencia/refresco-cv2.9/cabeza-api-cv2.8-vs-cv2.9.md` (`cabeza
 - La ventana `ROW_NUMBER() OVER (PARTITION BY exito_breakdown->>'cat')` añade ≈ 1 s a una lista que ya tardaba ≈ 5.5 s
   (medido una vez con curl, API del worktree en :8014).
 - Evidencia: [§4](../evidencia/2026-10-05-exito.md).
+
+## H-680 · 2026-10-05 · [Competencia] DuckDuckGo HTML reta al cliente con User-Agent honesto desde la primera consulta: no sirve como buscador automático
+- `robots.txt` de `html.duckduckgo.com`: `Allow: /`; términos y política de uso aceptable: sin prohibición expresa de
+  consultas automáticas, sí de «interferir con el rendimiento».
+- 5 intentos honestos: POST (13:12) reto; GET con `curl` (13:14) **200 y 10 resultados de Colombia**; `lite` (13:14)
+  reto; `fetch_competitors` (13:28 y 13:31, 3 min entre ellas) reto las dos veces y alto por 2 bloqueos seguidos; una
+  consulta de diagnóstico (13:34) reto. No se probó esquivar el reto (regla del dueño).
+- Evidencia: [§1](../evidencia/2026-10-05-competencia.md).
+
+## H-681 · 2026-10-05 · [Competencia] Sin clave no queda buscador web permitido: Brave pasó a crédito con tarjeta y los demás prohíben `/search`
+- Brave Search API: desde feb. 2026, 5 USD de crédito al mes (≈ 1,000 consultas) con tarjeta; 50 productos × 2
+  consultas al día ≈ 3,000/mes ≈ 10 USD/mes por encima del crédito.
+- `robots.txt` de `search.brave.com`, Mojeek, Startpage, Yahoo y Bing prohíben `/search`; Google Custom Search JSON
+  cerrada a clientes nuevos; Bing Search API retirada (11-08-2025).
+- Evidencia: [§1](../evidencia/2026-10-05-competencia.md).
+
+## H-682 · 2026-10-05 · [Competencia] El píxel de Meta de una tienda Shopify suele no llevar `fbq(`: está en la configuración de la app («facebook_pixel»)
+- `innovalifestore.com` (Well Fresh) tiene el píxel 2866280913750252 solo como `"pixel_type":"facebook_pixel"` en
+  `webPixelsConfigList`, y el de TikTok como `"pixelCode"`; buscar solo `fbq(` lo perdería.
+- En las 258 tiendas visitadas hoy, 93 tienen píxel de Meta. Evidencia: [§4, §5](../evidencia/2026-10-05-competencia.md).
+
+## H-683 · 2026-10-05 · [Competencia] Muchas tiendas de dropshipping halladas ya cerraron: 14 de 258, y 5 de 8 en Well Fresh
+- Shopify responde 402 a una tienda cerrada o sin pagar; otros dominios ya no resuelven. Se guardan como `cerrada` /
+  `sin_dns` en `market_scans.stores` y la API las cuenta aparte (`n_closed_stores`): competencia que no aguantó.
+- Evidencia: [§5](../evidencia/2026-10-05-competencia.md), [`run-1-30.log`](../evidencia/competencia/run-1-30.log).
+
+## H-684 · 2026-10-05 · [Competencia] De los 49 primeros del orden «éxito» de `cv2.9`, 6 (12 %) tienen una tienda que vende el mismo producto en COP; 5 en Shopify y 6 con píxel de Meta
+- Con la búsqueda web del agente (índice en EE. UU.) y una consulta por producto; 43 sin competidores hallados.
+- Es una **cota inferior**: la búsqueda falla con títulos que son nombres internos de Dropi y devuelve basura en
+  algunos («gelivr gol» → fútbol). Evidencia: [§5](../evidencia/2026-10-05-competencia.md),
+  [`medicion.md`](../evidencia/competencia/medicion.md).
+
+## H-685 · 2026-10-05 · [Competencia] Coincidencia: 10 de 13 «mismo» son el producto exacto y 2 la misma marca en otra presentación; el título solo pierde las marcas y el pHash pierde fotos recortadas
+- Revisión a ojo con fotos ([`revision-pares.jpg`](../evidencia/competencia/revision-pares.jpg)): 1 dudoso (pechera).
+- Well Fresh tiene coseno bge-m3 0.67–0.69 frente a «Well Fresh - Tratamiento para el mal aliento»: el título corto de
+  Dropi y el largo de la tienda no se parecen; la regla de marca (`brand_phrase` de marca-v1 en el título) lo rescata.
+- Se escapan 3 mismos productos con otra foto o recorte (pHash 20–32 > 12): limpiador de hígado, Papaya Cleanse,
+  Timilk. Evidencia: [§5.2](../evidencia/2026-10-05-competencia.md).
+
+## H-686 · 2026-10-05 · [Competencia] La competencia vende a 4.75× el costo de Dropi (mediana, n = 6); con CPA 20,000 los productos de ≈ 15,000 necesitan ≈ 6× para un margen del 20 %
+- Effaclar 2.3–2.6×, inositol 11×, Well Fresh 5.9–6.7×, collar 4.6×.
+- A la mediana de la competencia, Well Fresh deja 8.9 % (CPA de equilibrio 24,271) y el collar −5 % (17,800): con los
+  supuestos de research 06/07 la pauta decide si un producto barato es rentable.
+- Evidencia: [§3, §5.1](../evidencia/2026-10-05-competencia.md).
+
+## H-687 · 2026-10-05 · [Competencia] Los títulos de Dropi que son nombres internos no se encuentran en la web
+- «priv menoybiotic vil», «vysion plus privado c», «biox-cell», «gelivr gol» devolvieron páginas genéricas o de otra
+  cosa; la consulta por concepto (2.ª plantilla) no se midió hoy. Evidencia: [§7](../evidencia/2026-10-05-competencia.md).
+
+## H-688 · 2026-10-05 · [Competencia] La búsqueda de competidores trae alertas del INVIMA de productos de la cabeza
+- #28 «beauty bloom colágeno coco»: alerta del INVIMA por comercialización fraudulenta del colágeno Beauty Bloom
+  (Infobae, 30-07-2026; EcoFarma). #49 «glucen control de glucosa»: resultados con la alerta del INVIMA sobre GlucoMax.
+  #31 «priv menoybiotic vil» (probiótico vaginal): resultados con la alerta 115-2025 de probióticos vaginales.
+- Para el agente-invima (H-695…). Evidencia: [`serp-websearch-b3/b4.json`](../evidencia/competencia/).
+
+## H-689 · 2026-10-05 · [Competencia] Un producto cuyas consultas no respondieron se guardaba como «sin competidores»
+- El #23 (Well Fresh) quedó `ok` con 0 tiendas porque su consulta no estaba en el archivo de resultados; con su
+  consulta tiene 2 competidores vivos. Corregido: si ninguna consulta responde, el producto queda `fallido` (no medido)
+  y la API no muestra bloque. Evidencia: [§5](../evidencia/2026-10-05-competencia.md).

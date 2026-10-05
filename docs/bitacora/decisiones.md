@@ -3193,3 +3193,62 @@ Formato: **ID · Fecha · Título** → Contexto / Opciones / Decisión / Eviden
   de sí del dueño en la cabeza «éxito» ≥ la del defecto + 15 puntos. Con los votos nuevos, volver a correr
   `exito_modelo.py` (exito-v1) con el mismo umbral de D-617.
 - **Costo:** ≈ 15 min de votos por persona; 5 min de ajuste. **Estado:** propuesta.
+
+## D-660 · 2026-10-05 · (propuesta) Buscador de `comp-v0`: Brave Search API con la clave del dueño; DuckDuckGo solo como respaldo con alto automático
+- **Contexto:** H-680, H-681.
+- **Decisión propuesta:** `fetch_competitors --engine brave` lee `BRAVE_SEARCH_API_KEY` del `.env` (`country=CO`,
+  `search_lang=es`, 8–12 s entre consultas). DuckDuckGo HTML (`--engine ddg`) queda con User-Agent honesto y alto tras
+  2 bloqueos seguidos. `--engine file` importa resultados de otro medio.
+- **Costo:** ≈ 10 USD/mes a 100 consultas diarias. **Estado:** propuesta; **pendiente del dueño** (clave). Actor:
+  agente-competencia.
+
+## D-661 · 2026-10-05 · (propuesta) Tablas `market_scans` / `market_competitors` (0037) por producto representativo y bloque `market` informativo
+- **Decisión propuesta:** una búsqueda por producto representativo del clúster (sirve a todos los builds) y versión; los
+  competidores guardan URL, plataforma, país, moneda, precio, píxeles, coseno, pHash y clase. La tarjeta y el detalle
+  llevan `market`; **no cambia el orden ni los filtros**. Choque de numeración con `0037_winner_invima` y
+  `0037_ad_probes`: migración de unión al fusionar.
+- **Estado:** propuesta.
+
+## D-662 · 2026-10-05 · (propuesta) Dos consultas por producto: «título corto + contra entrega colombia» y «concepto + envio gratis colombia»
+- **Contexto:** H-687. Título corto: hasta 6 palabras sin medidas, cantidades, códigos ni «3 en 1».
+- **Estado:** propuesta; medir la 2.ª con Brave.
+
+## D-663 · 2026-10-05 · (propuesta) Mismo producto = coseno bge-m3 ≥ 0.80, o ≥ 0.55 con la misma foto (pHash ≤ 12) o con la marca de marca-v1 en el título
+- **Contexto:** H-685. Desde 0.68 sin confirmación: «parecido» (se cuenta aparte, no entra al precio).
+- **Siguiente:** comparar la foto con SigLIP (ya en el pipeline) en vez de pHash para no perder fotos recortadas.
+- **Estado:** propuesta.
+
+## D-664 · 2026-10-05 · (propuesta) Precio sugerido con margen real `econ-v0`
+- **Contexto:** H-686; supuestos y fuentes en la evidencia §3 (flete 14,000, CPA 20,000, entrega 75 %, devolución
+  14,000, plataforma 5 %, recaudo 4 %, confirmación 85 % y 2,000, margen 20 %).
+- **Decisión propuesta:** sugerido = precio …900 más alto ≤ la mediana de la competencia si deja ≥ 20 %; si no, el
+  piso del 20 % con `margen_bajo` (a la mediana aún gana) o `no_rentable` (a la mediana pierde); sin competencia, el
+  piso con `sin_competidores`. Se informa el margen y el CPA de equilibrio al sugerido y a la mediana. La API aplica la
+  economía al leer: cambiar un supuesto no obliga a buscar de nuevo. El sugerido del proveedor no se usa (D-472 (a)).
+- **Estado:** propuesta; el dueño puede corregir los supuestos (sobre todo el CPA).
+
+## D-665 · 2026-10-05 · (propuesta) Cola por defecto: los 50 primeros de `?orden=exito` con concepto no saturado, una vez al día
+- **Contexto:** pedido del dueño (5 oct). `--concept-levels low,mid,high,unknown`; lo buscado en los últimos 14 días se
+  salta, así que relanzarlo cada día busca solo los candidatos nuevos.
+- **Estado:** propuesta.
+
+## D-666 · 2026-10-05 · (propuesta) Las tiendas cerradas (402) o sin DNS se cuentan aparte
+- **Contexto:** H-683. No suman competidores ni precio; `n_closed_stores` en `market`.
+- **Estado:** propuesta.
+
+## D-667 · 2026-10-05 · (propuesta) Señal automática de pauta: píxel de Meta y de TikTok en el HTML público de cada competidor
+- **Contexto:** H-682; pedido del dueño. Meta: `fbq(`, `fbevents.js` o `facebook_pixel` de Shopify; TikTok:
+  `analytics.tiktok.com`, `ttq.load(`, `pixelCode`. Por competidor y sumado en `market` (`n_meta_pixel`,
+  `n_tiktok_pixel`); los ids se guardan para agrupar tiendas de un dueño. La Biblioteca de anuncios de Meta no se
+  automatiza.
+- **Estado:** propuesta.
+
+## D-668 · 2026-10-05 · (propuesta) «Sin competidores» solo cuando alguna consulta respondió
+- **Contexto:** H-689. Si ninguna consulta responde, el producto queda `fallido` y la tarjeta no muestra bloque.
+- **Estado:** propuesta.
+
+## D-669 · 2026-10-05 · (propuesta) `market` no entra al orden «éxito» hasta medirlo contra los votos del dueño
+- **Contexto:** H-684 (cobertura 12 %, cota inferior), H-686.
+- **Decisión propuesta:** con Brave y ≥ 200 productos medidos, probar si «sin competidores» / «competitivo» / píxel
+  predicen el «sí» del dueño fuera de pliegue (como D-617) antes de usarlo para ordenar.
+- **Estado:** propuesta.
