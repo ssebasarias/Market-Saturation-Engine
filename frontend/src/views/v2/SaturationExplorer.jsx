@@ -96,8 +96,8 @@ function signedPct(x) {
 
 const MARKET_LABEL = {
   competitivo: 'con margen al precio de la competencia',
-  margen_bajo: 'margen bajo: hay que vender por encima de la mediana',
-  no_rentable: 'no rentable al precio de la competencia',
+  margen_bajo: 'margen bajo al precio de la competencia',
+  no_rentable: 'a la mediana de la competencia se pierde plata con estos supuestos',
   sin_competidores: 'sin competencia: precio por costos',
 }
 

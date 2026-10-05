@@ -15,8 +15,8 @@ entregado ``π/e`` y margen neto ``π/(e·P)``. Precios que salen de ahí:
 * **CPA de equilibrio** a un precio: el CPA máximo que deja ``π = 0`` (research 07 §4.6).
 
 **Precio sugerido competitivo:** con competidores, el precio «psicológico» (…900) más alto que no pasa de su mediana;
-si queda por debajo de ``P_m`` se sube a ``P_m`` y se marca ``margen_bajo`` (aún ≤ máximo de la competencia) o
-``no_rentable`` (por encima del máximo: nadie vende a ese precio). Sin competidores: ``P_m`` redondeado hacia arriba
+si queda por debajo de ``P_m`` se sube a ``P_m`` y se marca ``margen_bajo`` (a la mediana de la competencia aún queda
+utilidad, menos que el objetivo) o ``no_rentable`` (a la mediana se pierde plata con estos supuestos). Sin competidores: ``P_m`` redondeado hacia arriba
 y la etiqueta ``sin_competidores`` (señal buena: producto nuevo). El precio sugerido del proveedor nunca se usa (D-472 (a)).
 
 Supuestos (``ECON_V0``): cifras de blogs especializados, **no oficiales de Dropi ni medidas por MSE** — research 06
@@ -119,7 +119,9 @@ def suggest(cost: float | None, competitor_prices: Sequence[float], p: Mapping =
             label = "competitivo"
         else:
             sug = charm_up(floor_m, step)
-            label = "margen_bajo" if sug <= prices[-1] else "no_rentable"
+            # «no_rentable»: al precio mediano de la competencia se pierde plata con estos supuestos; si no, el margen
+            # existe pero es menor que el objetivo (o exige vender por encima de la mediana)
+            label = "margen_bajo" if expected_profit(med, cost, p) > 0 else "no_rentable"
     else:
         med = None
         sug = charm_up(floor_m, step)

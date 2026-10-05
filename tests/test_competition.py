@@ -207,9 +207,10 @@ def test_suggest_labels():
     fm = econ.price_floor(cost, econ.ECON_V0["target_margin"])
     s = econ.suggest(cost, [fm * 1.3, fm * 1.5, fm * 1.6])
     assert s["label"] == "competitivo" and s["suggested_price"] <= fm * 1.5 and s["margin_pct"] >= 0.2
-    s = econ.suggest(cost, [fm * 0.7, fm * 0.8, fm * 1.2])
+    f0 = econ.price_floor(cost, 0.0)
+    s = econ.suggest(cost, [f0 * 1.05, f0 * 1.1, fm * 1.2])
     assert s["label"] == "margen_bajo" and s["suggested_price"] >= fm
-    s = econ.suggest(cost, [fm * 0.5, fm * 0.6])
+    s = econ.suggest(cost, [f0 * 0.8, f0 * 0.9])
     assert s["label"] == "no_rentable"
     assert s["at_competitor_median"]["cpa_breakeven"] < econ.ECON_V0["cpa_cop"]
     s = econ.suggest(cost, [])
