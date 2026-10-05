@@ -93,8 +93,10 @@ def brand_hit(brand: str | None, title: str | None) -> bool:
     b = fold(brand)
     if len(b.replace(" ", "")) < 5:
         return False
-    t = fold(title)
-    return b in t or b.replace(" ", "") in t.replace(" ", "")
+    words = fold(title).split()
+    target = b.replace(" ", "")
+    # palabras completas: «shampo» no es «shampoo»; «wellfresh» = «well fresh» (1–3 palabras seguidas)
+    return any("".join(words[i:i + k]) == target for k in (1, 2, 3) for i in range(len(words) - k + 1))
 
 
 def classify(title_cos: float | None, ham: int | None, cfg: dict, brand: bool = False) -> str:
