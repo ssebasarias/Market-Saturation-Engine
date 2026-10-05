@@ -7,7 +7,7 @@ import {
   marginPct, money, num, pct, plural, priceRange, showStatus,
 } from './shared.jsx'
 import { decisionText, resemblance } from './outsideCandidate.js'
-import { TrendsLine, TypeLine } from './SaturationExplorer.jsx'
+import { MarketLine, TrendsLine, TypeLine } from './SaturationExplorer.jsx'
 
 const Stat = ({ k, v, sub }) => (
   <div className="v2-stat"><div className="k">{k}</div><div className="v">{v}</div>{sub && <div className="s">{sub}</div>}</div>
@@ -137,6 +137,12 @@ export default function ClusterDrawer({ clusterId, onClose }) {
             {w?.trends && (
               <section className="v2-sec" title="Google Trends (tr-v1): interés en Colombia frente a un término ancla, pendiente, temporada y búsquedas en ascenso. Solo informa: no cambia el orden">
                 <TrendsLine t={w.trends} long />
+              </section>
+            )}
+
+            {w?.market && (
+              <section className="v2-sec" title="Competidores reales (comp-v0): tiendas que ya venden este producto en Colombia, su precio, píxeles de anuncios y el precio sugerido con margen. Solo informa: no cambia el orden">
+                <MarketLine m={w.market} long />
               </section>
             )}
 
