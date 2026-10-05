@@ -12,6 +12,7 @@ from saturation_engine.services.trends import queries as trq
 from saturation_engine.services.trends import service as trs
 from saturation_engine.services.winners_v2 import brand_search as bs
 from saturation_engine.services.winners_v2 import evidence as ev_basis
+from saturation_engine.services.winners_v2 import price_anomaly as pa
 from saturation_engine.services.winners_v2 import ranking as rk
 
 from .common import (
@@ -601,6 +602,10 @@ def winner_cards(winners: Sequence[WinnerV2], ot: OptionalTables, *, m: int | No
                 "concept_competition": winner_concept(w),
                 "brand_competition": winner_brand(w),
                 "markup_warning": card_markup_warning(w),
+                # precio anómalo precio-v1 (agente-insumos-2, H-672, propuesta): solo aviso, no cambia orden ni filtros
+                "price_anomaly": pa.assess(c.canonical_title, w.value_sale_price,
+                                           n_peers=(xp or {}).get("n_peers"),
+                                           peer_median=(xp or {}).get("peer_cost_median")),
                 # vigencia del censo vig-v1 (H-544, agente-vigencia); None = build no medido (mark_vigencia)
                 "vigencia": w.vigencia,
                 "last_seen_max": w.last_seen_max,

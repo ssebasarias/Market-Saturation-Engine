@@ -482,6 +482,39 @@ class WinnersV2Tests(V2Base):
         for qs in ("max_position=2", "max_position=-0.1", "max_position=x"):
             assert self.client.get(f"/api/v2/winners/?max_suppliers=4&{qs}").status_code == 400, qs
 
+    def test_price_anomaly_is_a_card_warning_and_never_changes_order_or_filters(self):
+        # precio-v1 (agente-insumos-2, H-672): «xiaomi redmi note 15» at 30,000 COP gets an informational block on its
+        # card; the order, the filters and the counts are exactly those of the same data without the warning
+        self._explorer_rows()
+        f, b, f9 = self.c_fountain.pk, self.c_brush.pk, self.c_f9.pk
+        ClusterV2.objects.filter(pk=f).update(canonical_title="xiaomi redmi note 15")
+        queries = ["max_suppliers=4", "max_suppliers=4&ordering=score_m", "max_suppliers=4&ordering=-score_m",
+                   "max_suppliers=4&ordering=p_m", "max_suppliers=4&ordering=cost", "max_suppliers=4&ordering=demand",
+                   "max_suppliers=4&deliverable=1", "max_suppliers=3&min_p=0.9", "max_suppliers=4&min_price=20000",
+                   "max_suppliers=4&min_margin=10000", "scope=todos&exclude_catalog=1", "scope=todos&deliverable=1",
+                   "ordering=score"]
+
+        def snapshot():
+            out = {}
+            for qs in queries:
+                d = self.client.get(f"/api/v2/winners/?{qs}").json()
+                out[qs] = (d.get("count"), [c["cluster_id"] for c in d["results"]], d.get("explorer_counts"),
+                           d.get("nivel_resumen"), d.get("type_counts"))
+            return out
+
+        with mock.patch("saturation_engine.views.v2.builders.pa.assess", return_value=None):
+            without = snapshot()
+            plain = {c["cluster_id"]: c for c in self.client.get("/api/v2/winners/?max_suppliers=4").json()["results"]}
+        assert all(c["price_anomaly"] is None for c in plain.values())
+        with_warning = snapshot()
+        assert with_warning == without  # same order, same filters, same counts
+        cards = {c["cluster_id"]: c for c in self.client.get("/api/v2/winners/?max_suppliers=4").json()["results"]}
+        a = cards[f]["price_anomaly"]
+        assert a["rule"] == "piso_gama_alta" and a["device"] == "celular" and a["cost"] == 30000.0             and a["reference"] == 150000.0 and "Precio anómalo" in a["label"]
+        assert cards[b]["price_anomaly"] is None and cards[f9]["price_anomaly"] is None
+        # there is no filter or ordering on the warning
+        assert self.client.get("/api/v2/winners/?max_suppliers=4&price_anomaly=1").json()["count"] ==             self.client.get("/api/v2/winners/?max_suppliers=4").json()["count"]
+
     def test_type_competition_filter_order_and_card(self):
         # D-505…D-506 (tipo-v1): filter by type level, order by type competition inside the safety band, card block
         self._explorer_rows()
