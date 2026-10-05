@@ -3193,3 +3193,27 @@ Formato: **ID · Fecha · Título** → Contexto / Opciones / Decisión / Eviden
   de sí del dueño en la cabeza «éxito» ≥ la del defecto + 15 puntos. Con los votos nuevos, volver a correr
   `exito_modelo.py` (exito-v1) con el mismo umbral de D-617.
 - **Costo:** ≈ 15 min de votos por persona; 5 min de ajuste. **Estado:** propuesta.
+
+## D-675 · 2026-10-05 · (propuesta) La señal INVIMA se guarda en columnas `invima_*` de `winners_v2` y se llena con `mark_invima`
+- **Contexto:** H-695. El dueño quiere priorizar Belleza, Salud y Bienestar con registro o notificación.
+- **Decisión propuesta:** migración 0037 (7 columnas nulas), comando idempotente, bloque `invima` en la tarjeta y chip; informativa, sin filtros ni orden propio.
+  Añadir `mark_invima` al refresco después de `score_sellability` y antes de `score_exito`.
+- **Costo:** 40–90 s por build y 1 petición a datos.gov.co. **Estado:** propuesta. Actor: agente-invima.
+
+## D-676 · 2026-10-05 · (propuesta) Niveles verificado / vencido / probable / declarado; «verificado» solo por número en datos abiertos
+- **Contexto:** H-695, H-696. **Decisión propuesta:** «INVIMA ✓» solo con número vigente hallado; la marca con registro vigente es «probable»; «con INVIMA» sin número es «declarado»
+  (punteado), no verificable. Comunicar que el registro es el del producto original.
+- **Estado:** propuesta. Actor: agente-invima.
+
+## D-677 · 2026-10-05 · (propuesta) `exito-v0.1` = `exito-v0` por factor INVIMA, opt-in; el valor por defecto sigue `exito-v0`
+- **Contexto:** H-697. **Decisión propuesta:** factores a priori verificado x1.5, probable x1.25, declarado x1.15, vencido x0.8, solo Belleza, Salud y Bienestar.
+  No escribir `exito-v0.1` en `cv2.9` hasta que el dueño elija la magnitud; con menos salto, «declarado» x1.05.
+- **Estado:** propuesta. Actor: agente-invima.
+
+## D-678 · 2026-10-05 · (propuesta) Subir la cobertura con la etiqueta de la foto o el campo del proveedor, no con más texto
+- **Contexto:** H-695 (0.5 % declara). **Decisión propuesta:** evaluar OCR de la etiqueta (GPU: fuera de este turno) o consultar en Dropi el campo de registro de los entregables de estas categorías.
+- **Estado:** propuesta. Actor: agente-invima.
+
+## D-679 · 2026-10-05 · (propuesta) Migración de fusión entre `0037_ad_probes` y `0037_winner_invima`
+- **Contexto:** H-698. **Decisión propuesta:** el orquestador añade una migración de fusión al integrar `feat/invima` y la rama meta.
+- **Estado:** propuesta. Actor: orquestador.

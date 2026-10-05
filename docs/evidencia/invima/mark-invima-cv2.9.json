@@ -9,19 +9,19 @@
   "mencion": 218
  },
  "verified": {
-  "vigente": 11,
+  "vigente": 10,
   "vencido": 6,
-  "marca": 24,
-  "no_encontrado": 5
+  "marca": 8,
+  "no_encontrado": 6
  },
  "level": {
-  "verificado": 11,
+  "verificado": 10,
   "vencido": 6,
-  "probable": 24,
-  "declarado": 223
+  "probable": 8,
+  "declarado": 224
  },
  "written": 0,
- "timing_s": 65.9,
+ "timing_s": 42.7,
  "rows": [
   {
    "cluster_id": 783218,
@@ -2592,25 +2592,6 @@
    }
   },
   {
-   "cluster_id": 859036,
-   "group": "salud",
-   "declared": null,
-   "verified": "marca",
-   "level": "probable",
-   "number": "SD2024-0004724",
-   "holder": "LABORATORIOS FUNAT S A S",
-   "expires": "2034-03-20",
-   "detail": {
-    "fuente": "uqkt-7tia",
-    "marca": "turmeric",
-    "palabras": [
-     "curcuma"
-    ],
-    "producto_registro": "SUPLEMENTO DIETARIO CON CÚRCUMA",
-    "product_id": 1901852
-   }
-  },
-  {
    "cluster_id": 861319,
    "group": "bienestar",
    "declared": "mencion",
@@ -2987,44 +2968,6 @@
    }
   },
   {
-   "cluster_id": 871136,
-   "group": "bienestar",
-   "declared": null,
-   "verified": "marca",
-   "level": "probable",
-   "number": "SD2024-0004724",
-   "holder": "LABORATORIOS FUNAT S A S",
-   "expires": "2034-03-20",
-   "detail": {
-    "fuente": "uqkt-7tia",
-    "marca": "turmeric",
-    "palabras": [
-     "curcuma"
-    ],
-    "producto_registro": "SUPLEMENTO DIETARIO CON CÚRCUMA",
-    "product_id": 1965109
-   }
-  },
-  {
-   "cluster_id": 871138,
-   "group": "bienestar",
-   "declared": null,
-   "verified": "marca",
-   "level": "probable",
-   "number": "SD2024-0004724",
-   "holder": "LABORATORIOS FUNAT S A S",
-   "expires": "2034-03-20",
-   "detail": {
-    "fuente": "uqkt-7tia",
-    "marca": "turmeric",
-    "palabras": [
-     "curcuma"
-    ],
-    "producto_registro": "SUPLEMENTO DIETARIO CON CÚRCUMA",
-    "product_id": 1963926
-   }
-  },
-  {
    "cluster_id": 871139,
    "group": "salud",
    "declared": "mencion",
@@ -3039,25 +2982,6 @@
     "product_id": 1965116,
     "listados_que_declaran": 1,
     "listados": 3
-   }
-  },
-  {
-   "cluster_id": 872141,
-   "group": "salud",
-   "declared": null,
-   "verified": "marca",
-   "level": "probable",
-   "number": "SD2024-0004724",
-   "holder": "LABORATORIOS FUNAT S A S",
-   "expires": "2034-03-20",
-   "detail": {
-    "fuente": "uqkt-7tia",
-    "marca": "turmeric",
-    "palabras": [
-     "suplemento"
-    ],
-    "producto_registro": "SUPLEMENTO DIETARIO CON CÚRCUMA",
-    "product_id": 2170976
    }
   },
   {
@@ -3098,22 +3022,19 @@
    "cluster_id": 877474,
    "group": "adulto",
    "declared": "codigo",
-   "verified": "vigente",
-   "level": "verificado",
-   "number": "INVIMA 2021DM-0023208",
-   "holder": "KOSMELAB S.A.S",
-   "expires": "2031-03-24",
+   "verified": "no_encontrado",
+   "level": "declarado",
+   "number": "INVIMA2021DM-0023208",
+   "holder": null,
+   "expires": null,
    "detail": {
     "codigos": [
-     "INVIMA:2021DM-0023208"
+     "INVIMA2021DM-0023208"
     ],
     "texto": "SEX UP. Multiorgasmos. Contiene: 5 ml. INVIMA: 2021DM-0023208. Recuerda que puedes armar tu propio ki",
     "product_id": 2002258,
     "listados_que_declaran": 1,
-    "listados": 2,
-    "fuente": "ui32-p9f2",
-    "grupo": "MEDICO QUIRURGICOS",
-    "producto_registro": "LUBRICANTE INTIMO MULTIORGASMOS"
+    "listados": 2
    }
   },
   {
@@ -3597,25 +3518,6 @@
    }
   },
   {
-   "cluster_id": 891822,
-   "group": "bienestar",
-   "declared": null,
-   "verified": "marca",
-   "level": "probable",
-   "number": "SD2024-0004724",
-   "holder": "LABORATORIOS FUNAT S A S",
-   "expires": "2034-03-20",
-   "detail": {
-    "fuente": "uqkt-7tia",
-    "marca": "turmeric",
-    "palabras": [
-     "curcuma"
-    ],
-    "producto_registro": "SUPLEMENTO DIETARIO CON CÚRCUMA",
-    "product_id": 2108473
-   }
-  },
-  {
    "cluster_id": 894654,
    "group": "bienestar",
    "declared": "mencion",
@@ -3954,189 +3856,17 @@
    "declared": null,
    "verified": "marca",
    "level": "probable",
-   "number": "PFM2018-0002609",
+   "number": "PFM2017-0002576",
    "holder": "LABORATORIOS MEDICK S A S",
-   "expires": "2028-08-03",
+   "expires": "2027-09-04",
    "detail": {
     "fuente": "k3he-53cu",
     "marca": "botanitas",
     "palabras": [
-     "alcachofa",
-     "gotas"
+     "alcachofa"
     ],
-    "producto_registro": "ALCACHOFA GOTAS",
+    "producto_registro": "TABLETAS DE ALCACHOFA MARCA BOTANITAS",
     "product_id": 2206898
-   }
-  },
-  {
-   "cluster_id": 910944,
-   "group": "bienestar",
-   "declared": null,
-   "verified": "marca",
-   "level": "probable",
-   "number": "PFM2018-0002609",
-   "holder": "LABORATORIOS MEDICK S A S",
-   "expires": "2028-08-03",
-   "detail": {
-    "fuente": "k3he-53cu",
-    "marca": "botanitas",
-    "palabras": [
-     "gotas"
-    ],
-    "producto_registro": "ALCACHOFA GOTAS",
-    "product_id": 2206904
-   }
-  },
-  {
-   "cluster_id": 910949,
-   "group": "bienestar",
-   "declared": null,
-   "verified": "marca",
-   "level": "probable",
-   "number": "PFM2018-0002609",
-   "holder": "LABORATORIOS MEDICK S A S",
-   "expires": "2028-08-03",
-   "detail": {
-    "fuente": "k3he-53cu",
-    "marca": "botanitas",
-    "palabras": [
-     "gotas"
-    ],
-    "producto_registro": "ALCACHOFA GOTAS",
-    "product_id": 2206909
-   }
-  },
-  {
-   "cluster_id": 910959,
-   "group": "bienestar",
-   "declared": null,
-   "verified": "marca",
-   "level": "probable",
-   "number": "PFM2016-0000341-R1",
-   "holder": "LABORATORIOS NATURFAR S A S",
-   "expires": "2026-11-23",
-   "detail": {
-    "fuente": "k3he-53cu",
-    "marca": "sagrax",
-    "palabras": [
-     "extracto"
-    ],
-    "producto_registro": "SAGRAX® EXTRACTO",
-    "product_id": 2206919
-   }
-  },
-  {
-   "cluster_id": 910974,
-   "group": "bienestar",
-   "declared": null,
-   "verified": "marca",
-   "level": "probable",
-   "number": "PFM2022-0001933-R1",
-   "holder": "LABORATORIOS NATURFAR S A S",
-   "expires": "2032-12-02",
-   "detail": {
-    "fuente": "k3he-53cu",
-    "marca": "zerotox",
-    "palabras": [
-     "jarabe"
-    ],
-    "producto_registro": "JARABE DE HIEDRA MARCA ZEROTOX",
-    "product_id": 2206936
-   }
-  },
-  {
-   "cluster_id": 910975,
-   "group": "bienestar",
-   "declared": null,
-   "verified": "marca",
-   "level": "probable",
-   "number": "PFM2017-0002578",
-   "holder": "LABORATORIOS NATURFAR S A S",
-   "expires": "2027-10-09",
-   "detail": {
-    "fuente": "k3he-53cu",
-    "marca": "bidesan",
-    "palabras": [
-     "oral"
-    ],
-    "producto_registro": "BIDENS PILOSA SOLUCION ORAL MARCA BIDESAN",
-    "product_id": 2206938
-   }
-  },
-  {
-   "cluster_id": 911082,
-   "group": "bienestar",
-   "declared": null,
-   "verified": "marca",
-   "level": "probable",
-   "number": "PFM2018-0002609",
-   "holder": "LABORATORIOS MEDICK S A S",
-   "expires": "2028-08-03",
-   "detail": {
-    "fuente": "k3he-53cu",
-    "marca": "botanitas",
-    "palabras": [
-     "gotas"
-    ],
-    "producto_registro": "ALCACHOFA GOTAS",
-    "product_id": 2207156
-   }
-  },
-  {
-   "cluster_id": 911083,
-   "group": "bienestar",
-   "declared": null,
-   "verified": "marca",
-   "level": "probable",
-   "number": "PFM2018-0002609",
-   "holder": "LABORATORIOS MEDICK S A S",
-   "expires": "2028-08-03",
-   "detail": {
-    "fuente": "k3he-53cu",
-    "marca": "botanitas",
-    "palabras": [
-     "gotas"
-    ],
-    "producto_registro": "ALCACHOFA GOTAS",
-    "product_id": 2207157
-   }
-  },
-  {
-   "cluster_id": 911084,
-   "group": "bienestar",
-   "declared": null,
-   "verified": "marca",
-   "level": "probable",
-   "number": "PFM2018-0002609",
-   "holder": "LABORATORIOS MEDICK S A S",
-   "expires": "2028-08-03",
-   "detail": {
-    "fuente": "k3he-53cu",
-    "marca": "botanitas",
-    "palabras": [
-     "gotas"
-    ],
-    "producto_registro": "ALCACHOFA GOTAS",
-    "product_id": 2207158
-   }
-  },
-  {
-   "cluster_id": 911085,
-   "group": "bienestar",
-   "declared": null,
-   "verified": "marca",
-   "level": "probable",
-   "number": "PFM2018-0002609",
-   "holder": "LABORATORIOS MEDICK S A S",
-   "expires": "2028-08-03",
-   "detail": {
-    "fuente": "k3he-53cu",
-    "marca": "botanitas",
-    "palabras": [
-     "gotas"
-    ],
-    "producto_registro": "ALCACHOFA GOTAS",
-    "product_id": 2207160
    }
   },
   {
@@ -4209,44 +3939,6 @@
     ],
     "producto_registro": "EXTRACTO DE ALCACHOFA",
     "product_id": 2208423
-   }
-  },
-  {
-   "cluster_id": 911454,
-   "group": "bienestar",
-   "declared": null,
-   "verified": "marca",
-   "level": "probable",
-   "number": "PFT2022-0002839",
-   "holder": "LABORATORIOS FUNAT S A S",
-   "expires": "2032-07-29",
-   "detail": {
-    "fuente": "k3he-53cu",
-    "marca": "passycalm",
-    "palabras": [
-     "extracto"
-    ],
-    "producto_registro": "VALERIANA PASIFLORA Y TORONJIL EXTRACTO",
-    "product_id": 2208515
-   }
-  },
-  {
-   "cluster_id": 911456,
-   "group": "bienestar",
-   "declared": null,
-   "verified": "marca",
-   "level": "probable",
-   "number": "SD2024-0004724",
-   "holder": "LABORATORIOS FUNAT S A S",
-   "expires": "2034-03-20",
-   "detail": {
-    "fuente": "uqkt-7tia",
-    "marca": "turmeric",
-    "palabras": [
-     "curcuma"
-    ],
-    "producto_registro": "SUPLEMENTO DIETARIO CON CÚRCUMA",
-    "product_id": 2208517
    }
   },
   {
