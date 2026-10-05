@@ -211,6 +211,7 @@ def test_suggest_labels():
     assert s["label"] == "margen_bajo" and s["suggested_price"] >= fm
     s = econ.suggest(cost, [fm * 0.5, fm * 0.6])
     assert s["label"] == "no_rentable"
+    assert s["at_competitor_median"]["cpa_breakeven"] < econ.ECON_V0["cpa_cop"]
     s = econ.suggest(cost, [])
     assert s["label"] == "sin_competidores" and s["competitor_median"] is None and s["margin_pct"] >= 0.2
     assert econ.suggest(None, [1]) is None

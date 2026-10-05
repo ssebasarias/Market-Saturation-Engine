@@ -114,6 +114,7 @@ export function MarketLine({ m, long = false }) {
       : `Tiendas que ya venden este mismo producto en Colombia (título bge-m3 y foto): ${m.competitors.map((c) => `${c.domain} ${money(c.price)}${c.has_meta_pixel ? ' (píxel Meta)' : ''}`).join(', ')}.`,
     m.n_similar ? `${m.n_similar} tienda(s) más con un producto parecido, no confirmado.` : null,
     m.n_closed_stores ? `${m.n_closed_stores} tienda(s) halladas ya cerraron.` : null,
+    p.at_competitor_median ? `A la mediana de la competencia (${money(p.at_competitor_median.price)}) el margen sería ${pct(p.at_competitor_median.margin_pct)} y la pauta aguanta un CPA de ${money(p.at_competitor_median.cpa_breakeven)}.` : null,
     p.suggested_price != null ? `Precio sugerido ${money(p.suggested_price)} con costo ${money(p.cost)}: utilidad ${money(p.profit_per_delivered)} por pedido entregado (${pct(p.margin_pct)}), CPA de equilibrio ${money(p.cpa_breakeven)}. Supuestos: flete ${money(a.freight_cop)}, CPA ${money(a.cpa_cop)}, entrega ${pct(a.delivery_rate)}, devolución ${money(a.return_cost_cop)}.` : null,
   ].filter(Boolean).join(' ')
   return (
@@ -129,6 +130,7 @@ export function MarketLine({ m, long = false }) {
         {m.n_tiktok_pixel > 0 && <> · <b className="sx-pixel">TikTok {m.n_tiktok_pixel}</b></>}
         {p.suggested_price != null && <> · sugerido <b>{money(p.suggested_price)}</b> ({pct(p.margin_pct)} margen)</>}
         {long && p.label && <span className="v2-muted"> · {MARKET_LABEL[p.label] || p.label}</span>}
+        {long && p.at_competitor_median && <span className="v2-muted"> · a {money(p.at_competitor_median.price)}: margen {pct(p.at_competitor_median.margin_pct)}, CPA máx. {money(p.at_competitor_median.cpa_breakeven)}</span>}
         {long && m.competitors?.length > 0 && (
           <ul className="sx-market-list">
             {m.competitors.map((c) => (

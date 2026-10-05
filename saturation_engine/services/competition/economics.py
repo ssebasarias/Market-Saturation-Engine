@@ -133,6 +133,11 @@ def suggest(cost: float | None, competitor_prices: Sequence[float], p: Mapping =
         "margin_pct": round(net_margin(sug, cost, p), 3),
         "cpa_breakeven": round(cpa_breakeven(sug, cost, p)),
         "markup": round(sug / cost, 2),
+        # al precio mediano de la competencia: cuánto deja y cuánta pauta aguanta (para leer un «no_rentable»)
+        "at_competitor_median": None if med is None else {
+            "price": round(med), "margin_pct": round(net_margin(med, cost, p), 3),
+            "profit_per_delivered": round(expected_profit(med, cost, p) / p["delivery_rate"]),
+            "cpa_breakeven": round(cpa_breakeven(med, cost, p))},
         "assumptions": {k: p[k] for k in ("freight_cop", "cpa_cop", "delivery_rate", "return_cost_cop",
                                           "target_margin", "confirm_rate")},
     }
