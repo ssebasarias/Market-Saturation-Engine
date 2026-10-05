@@ -1,0 +1,688 @@
+{
+ "mix": {
+  "comunes": 34,
+  "entran": [
+   [
+    827752,
+    "gomitas potenc chontaduro dropi cup",
+    "verificado",
+    1491,
+    1
+   ],
+   [
+    801396,
+    "clorofila alogreen con invima",
+    "declarado",
+    594,
+    2
+   ],
+   [
+    783229,
+    "pastillas goji + ginger",
+    "declarado",
+    504,
+    3
+   ],
+   [
+    850310,
+    "gomas kids multivitaminico",
+    "verificado",
+    2482,
+    4
+   ],
+   [
+    848501,
+    "natural system castaño de indias 500 mg",
+    "declarado",
+    2366,
+    7
+   ],
+   [
+    911099,
+    "aceite esencial romero x10 ml funat",
+    "probable",
+    6592,
+    8
+   ],
+   [
+    911388,
+    "alcachofa compuesta cap x100 funat",
+    "probable",
+    6688,
+    12
+   ],
+   [
+    870851,
+    "emagrass 60 discos masticables",
+    "declarado",
+    3174,
+    14
+   ],
+   [
+    826408,
+    "renavitta riñones",
+    "declarado",
+    1424,
+    18
+   ],
+   [
+    911295,
+    "ashwan d life con invima",
+    "declarado",
+    4985,
+    19
+   ],
+   [
+    831346,
+    "betacaroteno con registro invima",
+    "declarado",
+    1593,
+    23
+   ],
+   [
+    831363,
+    "l arginina con registro invima",
+    "declarado",
+    1599,
+    28
+   ],
+   [
+    831890,
+    "te matcha lipofiber x 500 invima",
+    "declarado",
+    1626,
+    33
+   ],
+   [
+    835003,
+    "batido morado lipofiber x 500 invima",
+    "declarado",
+    1715,
+    37
+   ],
+   [
+    837423,
+    "oscal 700 gr con invima x2",
+    "declarado",
+    1866,
+    43
+   ],
+   [
+    838481,
+    "fenogreco dropi cup",
+    "declarado",
+    1892,
+    47
+   ]
+  ],
+  "salen": [
+   [
+    897506,
+    "crevip relieve sciatica",
+    null,
+    1,
+    160
+   ],
+   [
+    900320,
+    "mascarilla labial glizen x 1",
+    null,
+    6,
+    164
+   ],
+   [
+    897446,
+    "umex bálsamo reparador",
+    null,
+    10,
+    168
+   ],
+   [
+    905953,
+    "colla smile collagen powder 60ml",
+    null,
+    13,
+    172
+   ],
+   [
+    839535,
+    "magnesio l-threonato satoomi",
+    null,
+    18,
+    178
+   ],
+   [
+    804632,
+    "gotas lumify",
+    null,
+    23,
+    53
+   ],
+   [
+    834360,
+    "instant virgin",
+    null,
+    25,
+    184
+   ],
+   [
+    909555,
+    "omega kids dha",
+    null,
+    28,
+    187
+   ],
+   [
+    899204,
+    "suplemento ethiopian black dropi cup",
+    null,
+    32,
+    63
+   ],
+   [
+    853858,
+    "hair + bigvital",
+    null,
+    34,
+    192
+   ],
+   [
+    887200,
+    "jabón kojic ácid x 2",
+    null,
+    40,
+    71
+   ],
+   [
+    853777,
+    "gomas de fenogreco",
+    null,
+    41,
+    196
+   ],
+   [
+    870752,
+    "gordolobo sabor mandarina 60 gomas",
+    null,
+    45,
+    199
+   ],
+   [
+    908400,
+    "catakor privado",
+    null,
+    46,
+    76
+   ],
+   [
+    849978,
+    "l-treonato x 100 softgels",
+    null,
+    49,
+    206
+   ],
+   [
+    790992,
+    "set 12 lapices delineadores de alta fija",
+    null,
+    50,
+    60
+   ]
+  ]
+ },
+ "puro": {
+  "comunes": 18,
+  "entran": [
+   [
+    827752,
+    "gomitas potenc chontaduro dropi cup",
+    "verificado",
+    373,
+    1
+   ],
+   [
+    850310,
+    "gomas kids multivitaminico",
+    "verificado",
+    624,
+    2
+   ],
+   [
+    911099,
+    "aceite esencial romero x10 ml funat",
+    "probable",
+    1890,
+    3
+   ],
+   [
+    911388,
+    "alcachofa compuesta cap x100 funat",
+    "probable",
+    1925,
+    4
+   ],
+   [
+    826408,
+    "renavitta riñones",
+    "declarado",
+    356,
+    5
+   ],
+   [
+    831346,
+    "betacaroteno con registro invima",
+    "declarado",
+    399,
+    6
+   ],
+   [
+    831363,
+    "l arginina con registro invima",
+    "declarado",
+    400,
+    7
+   ],
+   [
+    831890,
+    "te matcha lipofiber x 500 invima",
+    "declarado",
+    407,
+    8
+   ],
+   [
+    835003,
+    "batido morado lipofiber x 500 invima",
+    "declarado",
+    429,
+    9
+   ],
+   [
+    837423,
+    "oscal 700 gr con invima x2",
+    "declarado",
+    467,
+    10
+   ],
+   [
+    838481,
+    "fenogreco dropi cup",
+    "declarado",
+    474,
+    11
+   ],
+   [
+    839602,
+    "vitcalpro para niños x 1000ml invima",
+    "declarado",
+    489,
+    12
+   ],
+   [
+    851105,
+    "te matcha x 100 und con invima",
+    "declarado",
+    645,
+    13
+   ],
+   [
+    882439,
+    "gomitas l-argenina con invima",
+    "declarado",
+    983,
+    14
+   ],
+   [
+    884677,
+    "serenia bebida funcional 600ml",
+    "declarado",
+    1023,
+    15
+   ],
+   [
+    885025,
+    "inositol 450 mg x100 cáps garden invima",
+    "declarado",
+    1028,
+    16
+   ],
+   [
+    885026,
+    "deos menta 550mg x100 cap garden invima",
+    "declarado",
+    1029,
+    17
+   ],
+   [
+    885038,
+    "curcuma y pimienta negra garden of life",
+    "declarado",
+    1030,
+    18
+   ],
+   [
+    885046,
+    "orégano 450 mg x 100 sof garden invima",
+    "declarado",
+    1031,
+    19
+   ],
+   [
+    886438,
+    "beet root remolacha 600 mg garden invima",
+    "declarado",
+    1060,
+    20
+   ],
+   [
+    899671,
+    "gotas valeriana invima",
+    "declarado",
+    1294,
+    21
+   ],
+   [
+    899674,
+    "pumosan noche caja x 24 sobres invima",
+    "declarado",
+    1296,
+    22
+   ],
+   [
+    899677,
+    "pumosan día caja x 24 sobres invima",
+    "declarado",
+    1297,
+    23
+   ],
+   [
+    912723,
+    "hiptobil purgante 400 ml con invima",
+    "declarado",
+    1990,
+    24
+   ],
+   [
+    918665,
+    "vital world calm magnesio con invima",
+    "declarado",
+    2150,
+    25
+   ],
+   [
+    920545,
+    "carduus mar con invima",
+    "declarado",
+    2191,
+    26
+   ],
+   [
+    922170,
+    "myo d-chiro inositol invima",
+    "declarado",
+    2227,
+    27
+   ],
+   [
+    923820,
+    "suprana sleep con invima",
+    "declarado",
+    2250,
+    28
+   ],
+   [
+    926980,
+    "suprana balance con invima",
+    "declarado",
+    2350,
+    29
+   ],
+   [
+    926984,
+    "nitric oxide preentreno natural invima",
+    "declarado",
+    2351,
+    30
+   ],
+   [
+    927105,
+    "berberina x 900mg x100softg con invima",
+    "declarado",
+    2363,
+    31
+   ],
+   [
+    927548,
+    "organic beet root con invima",
+    "declarado",
+    2367,
+    32
+   ]
+  ],
+  "salen": [
+   [
+    797523,
+    "tratamiento antihongos 30ml",
+    null,
+    19,
+    51
+   ],
+   [
+    806815,
+    "2x1 crema + sérum eliminador de verrugas",
+    null,
+    20,
+    52
+   ],
+   [
+    851119,
+    "crema corporal luma",
+    null,
+    21,
+    53
+   ],
+   [
+    892340,
+    "calmify joyspring",
+    null,
+    22,
+    54
+   ],
+   [
+    898115,
+    "glutey glow",
+    null,
+    23,
+    55
+   ],
+   [
+    908699,
+    "crema luvora",
+    null,
+    24,
+    56
+   ],
+   [
+    862837,
+    "cajita truly x 5 piezas",
+    null,
+    25,
+    57
+   ],
+   [
+    907302,
+    "kit de emergencia anti atragantamien",
+    null,
+    26,
+    58
+   ],
+   [
+    872593,
+    "himalayan shilajit honey sticks 7onz",
+    null,
+    27,
+    59
+   ],
+   [
+    849208,
+    "acondicionador no más frizz esencia m",
+    null,
+    28,
+    60
+   ],
+   [
+    888192,
+    "triquetra lmethylfolate 5-mthf 60ml caja",
+    null,
+    29,
+    61
+   ],
+   [
+    927060,
+    "magicrelax yesnap x 30 sachets",
+    null,
+    30,
+    62
+   ],
+   [
+    860552,
+    "peptonas incremento de glúteos",
+    null,
+    31,
+    63
+   ],
+   [
+    877938,
+    "combo x2 multipeptido ordinary privado",
+    null,
+    32,
+    64
+   ],
+   [
+    898940,
+    "zero breath clorofila 60 caps",
+    null,
+    33,
+    65
+   ],
+   [
+    898128,
+    "bbl pastillas",
+    null,
+    34,
+    66
+   ],
+   [
+    923047,
+    "pads de cuidado facial jiyu",
+    null,
+    35,
+    67
+   ],
+   [
+    792334,
+    "herbacure herbal anti hongos",
+    null,
+    36,
+    68
+   ],
+   [
+    889579,
+    "megneta maca ashwagandha 60 caps",
+    null,
+    37,
+    69
+   ],
+   [
+    925344,
+    "lymphatic drainage con caja",
+    null,
+    38,
+    70
+   ],
+   [
+    902735,
+    "lingo leap dropi cup",
+    null,
+    39,
+    71
+   ],
+   [
+    921727,
+    "guantes para artritis piel",
+    null,
+    40,
+    72
+   ],
+   [
+    897162,
+    "lázaro levántate 60 gomitas",
+    null,
+    41,
+    73
+   ],
+   [
+    887700,
+    "sleep berry priv",
+    null,
+    42,
+    74
+   ],
+   [
+    882972,
+    "anti acido urico",
+    null,
+    43,
+    75
+   ],
+   [
+    896855,
+    "spicy cubes 60 gummies",
+    null,
+    44,
+    76
+   ],
+   [
+    881441,
+    "luvora breast hip enhancing cream",
+    null,
+    45,
+    77
+   ],
+   [
+    898646,
+    "vaylora nad + pro max",
+    null,
+    46,
+    78
+   ],
+   [
+    879322,
+    "m3-naturals anti-cellulite oil 250ml 2x1",
+    null,
+    47,
+    79
+   ],
+   [
+    806519,
+    "tónico mechudos x110ml",
+    null,
+    48,
+    80
+   ],
+   [
+    833503,
+    "liquido para gafas premium",
+    null,
+    49,
+    81
+   ],
+   [
+    830793,
+    "limpiador de papaya 60 capsulas",
+    null,
+    50,
+    82
+   ]
+  ]
+ }
+}

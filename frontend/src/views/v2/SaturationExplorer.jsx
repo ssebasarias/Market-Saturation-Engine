@@ -378,6 +378,23 @@ export function PriceAnomalyWarning({ w }) {
   )
 }
 
+// INVIMA invima-v0 (agente-invima, H-696, propuesta): chip del registro sanitario o la notificación del INVIMA que
+// declara el listado de Dropi y su verificación en datos.gov.co. Solo informa; no ordena ni filtra.
+export const INVIMA_CHIP = {
+  verificado: { text: 'INVIMA ✓', cls: 'sx-invima-ok' },
+  probable: { text: 'INVIMA probable', cls: 'sx-invima-prob' },
+  declarado: { text: 'INVIMA declarado', cls: 'sx-invima-decl' },
+  vencido: { text: 'INVIMA vencido', cls: 'sx-markup' },
+}
+export function InvimaChip({ w }) {
+  const iv = w?.invima
+  const c = iv && INVIMA_CHIP[iv.nivel]
+  if (!c) return null
+  const tip = [iv.por_que, iv.numero && `Registro ${iv.numero}`, iv.titular && `Titular: ${iv.titular}`,
+    iv.vence && `Vence: ${iv.vence}`].filter(Boolean).join(' · ')
+  return <span className={`chip ${c.cls}`} title={tip || c.text} data-testid="invima-chip"><ShieldCheck size={12} />{c.text}</span>
+}
+
 const pClass = (p) => (p == null ? '' : p >= 0.95 ? 'hi' : p >= 0.8 ? 'mid' : 'lo')
 
 // D-472 (a): «más barato que el 80 % de 40 parecidos» (price_position = share of same-type products that are cheaper)
@@ -496,6 +513,7 @@ export function ExplorerCard({ w, m, onOpen, onOpenGroup, nivelBadge, showExito 
           )}
           {w.markup_warning && <MarkupWarning />}
           <PriceAnomalyWarning w={w} />
+          <InvimaChip w={w} />
           <VigenciaBadge w={w} />
           {failed.length > 0 && (
             <span className="chip v2-muted" title="Reglas de la compuerta de valor que no pasa">

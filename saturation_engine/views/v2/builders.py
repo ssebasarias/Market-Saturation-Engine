@@ -440,6 +440,20 @@ def winner_exito(w: WinnerV2 | None) -> dict | None:
     return {"version": w.exito_version, "score": w.exito_score, "por_que": bd.get("por_que"), "breakdown": bd}
 
 
+def winner_invima(w: WinnerV2 | None) -> dict | None:
+    """Señal INVIMA ``invima-v0`` (agente-invima, propuesta): registro sanitario o notificación que declara el listado de
+    Dropi y su verificación en datos.gov.co. ``nivel``: verificado (número vigente) | vencido | probable (marca con
+    registro vigente) | declarado (sin número o no hallado) | None (medido, sin señal). Solo informativa: no cambia
+    el orden por defecto ni los filtros (la usa el orden «éxito» ``exito-v0.1``). None = build no medido
+    (``mark_invima``)."""
+    if w is None or getattr(w, "invima_version", None) is None:
+        return None
+    d = w.invima_detail if isinstance(w.invima_detail, dict) else {}
+    return {"version": w.invima_version, "nivel": d.get("nivel"), "declarado": w.invima_declared,
+            "verificado": w.invima_verified, "numero": w.invima_number, "titular": w.invima_holder,
+            "vence": w.invima_expires, "por_que": d.get("por_que"), "fuente": d.get("fuente"), "detalle": d}
+
+
 def _trend_options(w: WinnerV2, title: str | None) -> tuple[list[str], bool]:
     """(consultas de Trends del ganador, tiene concepto): ver ``services/trends/queries.trend_queries``."""
     concept = [str(q) for q in (getattr(w, "concept_queries", None) or [])]
@@ -492,6 +506,7 @@ def winner_detail(w: WinnerV2 | None, ot: OptionalTables | None = None) -> dict 
         "brand_competition": winner_brand(w),
         "sellability": winner_sellability(w),
         "exito": winner_exito(w),
+        "invima": winner_invima(w),
         "trends": trends,
     }
 
@@ -624,6 +639,7 @@ def winner_cards(winners: Sequence[WinnerV2], ot: OptionalTables, *, m: int | No
                 "sellability": winner_sellability(w),
                 # orden «éxito» exito-v0 (agente-exito, propuesta); None = build no medido (score_exito)
                 "exito": winner_exito(w),
+                "invima": winner_invima(w),
                 # Google Trends tr-v1 (agente-tendencias, D-620…D-624); None = sin consulta medida. No cambia el orden
                 "trends": trends.get(w.pk),
             }

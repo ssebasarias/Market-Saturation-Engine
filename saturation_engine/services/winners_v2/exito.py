@@ -28,6 +28,12 @@ from pathlib import Path
 from typing import Mapping, Sequence
 
 EXITO_VERSION = "exito-v0"
+#: ``exito-v0.1`` (agente-invima, H-697, D-677, propuesta): ``exito-v0`` + un factor de razón de odds por la señal INVIMA
+#: (``services/winners_v2/invima``, columnas ``invima_*``) solo para Belleza, Salud y Bienestar. Es opt-in
+#: (``score_exito --version exito-v0.1``): el valor por defecto sigue siendo ``exito-v0`` y el orden por defecto de la
+#: API no cambia. Los factores son un a priori del dueño («venden con menos riesgo, la pauta los rechaza menos»), no se
+#: estiman con votos (no hay votos sobre INVIMA).
+EXITO_VERSION_INVIMA = "exito-v0.1"
 PARAMS_DIR = Path(__file__).resolve().parent.parent / "exito_params"
 EXITO_FIELDS = ["exito_score", "exito_version", "exito_breakdown"]
 #: Mezcla por categoría de ``?orden=exito`` (D-647, propuesta): la API ordena por ``exito_score / k^MIX_EXP``, con k
@@ -193,9 +199,17 @@ def score_rules(row: Mapping, params: Mapping) -> tuple[float, dict]:
     kind = row.get("type_kind") or "none"
     kf = float(params.get("kind_factor", {}).get(kind, 1.0))
     odds = base / max(1e-9, 1.0 - base) * sf * kf
+    parts = {"cat": cat, "cat_rate": round(base, 4), "cat_votada": voted, "sell_band": band, "sell_factor": round(sf, 3),
+             "type_kind": kind, "kind_factor": round(kf, 3)}
+    if params.get("invima_factor"):   # exito-v0.1: factor INVIMA solo en las categorías de la lista
+        from saturation_engine.services.winners_v2.invima import level_of
+
+        lvl = level_of(row.get("invima_declared"), row.get("invima_verified"))
+        invf = float(params["invima_factor"].get(lvl, 1.0)) if lvl and cat in params.get("invima_cats", ()) else 1.0
+        odds *= invf
+        parts.update({"invima": lvl if invf != 1.0 else None, "invima_factor": round(invf, 3)})
     p = odds / (1.0 + odds)
-    return p, {"cat": cat, "cat_rate": round(base, 4), "cat_votada": voted, "sell_band": band, "sell_factor": round(sf, 3),
-               "type_kind": kind, "kind_factor": round(kf, 3)}
+    return p, parts
 
 
 _FEATURE_TEXT = {
@@ -237,6 +251,8 @@ def explain(row: Mapping, p: float, parts, params: Mapping) -> str:
             txt += f"; vendibilidad baja (×{parts['sell_factor']:.2f})"
         if parts["kind_factor"] < 0.95:
             txt += f"; {_feature_text('kind_' + parts['type_kind'])} (×{parts['kind_factor']:.2f})"
+        if parts.get("invima"):
+            txt += f"; INVIMA {parts['invima']} (×{parts['invima_factor']:.2f})"
         return txt
     pos = [(_feature_text(n), c) for n, c in parts if c > 0][:3]
     neg = [(_feature_text(n), c) for n, c in parts if c < 0][:2]
@@ -275,17 +291,22 @@ WHERE w.build_version = %s
 """
 
 
-def load_inputs(build: str) -> list[dict]:
+#: ``exito-v0.1``: las mismas columnas más la señal INVIMA (migración 0037); ``exito-v0`` no las pide.
+INPUT_SQL_INVIMA = INPUT_SQL.replace(
+    "w.vigencia", "w.vigencia, w.invima_declared, w.invima_verified")
+
+
+def load_inputs(build: str, *, invima: bool = False) -> list[dict]:
     from django.db import connection
 
     with connection.cursor() as cur:
-        cur.execute(INPUT_SQL, [build])
+        cur.execute(INPUT_SQL_INVIMA if invima else INPUT_SQL, [build])
         cols = [d[0] for d in cur.description]
         return [dict(zip(cols, r)) for r in cur.fetchall()]
 
 
 def compute(build: str, params: Mapping) -> list[ExitoRow]:
-    return [score_row(r, params) for r in load_inputs(build)]
+    return [score_row(r, params) for r in load_inputs(build, invima=bool(params.get("invima_factor")))]
 
 
 _UPDATE_SQL = """

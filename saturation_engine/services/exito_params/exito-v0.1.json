@@ -1,0 +1,205 @@
+{
+  "kind": "rules",
+  "global_rate": 0.24120603015075376,
+  "cat_rate": {
+    "belleza": 0.4137353433835846,
+    "bienestar": 0.5588358458961474,
+    "salud": 0.4005743000717875,
+    "hogar": 0.18859000886786875,
+    "tecnologia": 0.15757358219669776,
+    "herramientas": 0.14835044789163207,
+    "vehiculos": 0.14835044789163207,
+    "jugueteria": 0.1838358458961474,
+    "mascotas": 0.3183564883239728,
+    "bebe": 0.13400335008375208,
+    "deportes": 0.0964824120603015,
+    "moda": 0.11924487301371722,
+    "otros": 0.3364824120603015,
+    "adulto": 0.24120603015075376
+  },
+  "sell_edges": [
+    29.7,
+    49.1
+  ],
+  "sell_factor": [
+    0.674125183995718,
+    0.9349268805214856,
+    1.4603400222965441
+  ],
+  "kind_factor": {
+    "hero": 1.7935478764854864,
+    "catalog": 0.43511854526131544,
+    "insumo": 0.4194856310552501,
+    "none": 1.0827766464686601
+  },
+  "smooth_m": 10.0,
+  "counts": {
+    "cat": {
+      "belleza": [
+        10,
+        20
+      ],
+      "bienestar": [
+        11,
+        14
+      ],
+      "salud": [
+        6,
+        11
+      ],
+      "hogar": [
+        4,
+        24
+      ],
+      "tecnologia": [
+        2,
+        18
+      ],
+      "herramientas": [
+        1,
+        13
+      ],
+      "vehiculos": [
+        1,
+        13
+      ],
+      "jugueteria": [
+        2,
+        14
+      ],
+      "mascotas": [
+        3,
+        7
+      ],
+      "bebe": [
+        0,
+        8
+      ],
+      "deportes": [
+        0,
+        15
+      ],
+      "moda": [
+        2,
+        27
+      ],
+      "otros": [
+        6,
+        15
+      ],
+      "adulto": [
+        0,
+        0
+      ]
+    },
+    "sell_band": {
+      "0": [
+        11,
+        66
+      ],
+      "1": [
+        15,
+        66
+      ],
+      "2": [
+        22,
+        67
+      ]
+    },
+    "kind": {
+      "hero": [
+        27,
+        71
+      ],
+      "none": [
+        15,
+        58
+      ],
+      "catalog": [
+        5,
+        51
+      ],
+      "insumo": [
+        1,
+        19
+      ]
+    }
+  },
+  "set": "reglas",
+  "version": "exito-v0.1",
+  "build_entrenamiento": "cv2.9",
+  "n": 199,
+  "positivos": 48,
+  "etiqueta": "voto del dueño (sí = 1, no = 0, duda fuera)",
+  "validacion": {
+    "categoria": {
+      "auc_mean": 0.7405,
+      "auc_sd": 0.0235,
+      "auc_p5": 0.7158,
+      "auc_p95": 0.7757,
+      "brier": 0.1691,
+      "brier_base": 0.183,
+      "dim": 14
+    },
+    "vendibilidad": {
+      "auc_mean": 0.6566,
+      "auc_sd": 0.0173,
+      "auc_p5": 0.623,
+      "auc_p95": 0.6817,
+      "brier": 0.1782,
+      "brier_base": 0.183,
+      "dim": 5
+    },
+    "cat+vend+tipo": {
+      "auc_mean": 0.7564,
+      "auc_sd": 0.0277,
+      "auc_p5": 0.7092,
+      "auc_p95": 0.7955,
+      "brier": 0.1698,
+      "brier_base": 0.183,
+      "dim": 23
+    },
+    "todo": {
+      "auc_mean": 0.7623,
+      "auc_sd": 0.0229,
+      "auc_p5": 0.7233,
+      "auc_p95": 0.7989,
+      "brier": 0.1723,
+      "brier_base": 0.183,
+      "dim": 38
+    },
+    "reglas": {
+      "auc_mean": 0.7638,
+      "auc_sd": 0.013,
+      "auc_p5": 0.7405,
+      "auc_p95": 0.7799,
+      "brier": 0.1497,
+      "brier_base": 0.183,
+      "dim": 3
+    }
+  },
+  "permutacion": {
+    "T_obs": 0.7773,
+    "p": 0.005,
+    "perms": 200,
+    "nula_media": 0.534,
+    "nula_p95": 0.6082
+  },
+  "umbral": {
+    "auc_p5": 0.65,
+    "perm_p": 0.05
+  },
+  "generado": "2026-10-05 07:38",
+  "invima_factor": {
+    "verificado": 1.5,
+    "probable": 1.25,
+    "declarado": 1.15,
+    "vencido": 0.8
+  },
+  "invima_cats": [
+    "belleza",
+    "salud",
+    "bienestar"
+  ],
+  "invima_nota": "a priori del dueño (2026-10-05), no estimado con votos; razón de odds sobre exito-v0"
+}

@@ -3527,3 +3527,20 @@ Evidencia: [`2026-10-05-sonda-exito.md`](../evidencia/2026-10-05-sonda-exito.md)
 **Propuesta:** que exito-v0 multiplique por un factor de `concept_level` (alto ×0.7, saturado ×0.5) y que el factor se mida con los votos.
 
 **Otro dato:** «Caza productos», en la cuenta de dropshipper, es un mercado al revés (publicar lo que se busca para recibir ofertas de proveedores). No trae ventas.
+## H-695 · 2026-10-05 · [INVIMA] Solo el 0.5 % de los entregables de Belleza, Salud y Bienestar declara INVIMA, casi siempre sin número
+- `cv2.9`: 46 de 8,625 entregables declaran (Belleza 3/3,948; Salud 8/1,584; Bienestar 35/3,093); solo 4 dan un número y los 4 se verifican en datos.gov.co (1 vigente).
+  En todos los clústeres: 196 de 29,813; 17 con número, 13 verificados, 9 vigentes.
+- Los conjuntos abiertos son `ui32-p9f2` (RS y NSO, 1.38 M filas, por número), `uqkt-7tia` y `k3he-53cu` (con marca).
+- Evidencia: [§1 y §3](../evidencia/2026-10-05-invima.md).
+
+## H-696 · 2026-10-05 · [INVIMA] Un número verificado es el de la marca original, no prueba que el listado sea ese producto
+- Perfumes de Dropi citan el NSOC de Armani, Paco Rabanne, Versace o Montblanc. «Verificado» es del registro, no del producto.
+- Los cosméticos no traen marca en el dato abierto; los suplementos y fitoterapéuticos sí (8 clústeres «probable» por marca).
+- Evidencia: [§4 y §6](../evidencia/2026-10-05-invima.md).
+
+## H-697 · 2026-10-05 · [INVIMA] Con las reglas de `exito-v0` un factor INVIMA cambia 16 de los 50 primeros (mezcla) y 32 (orden puro)
+- Hay muchos empates exactos; los 40 clústeres con señal del conjunto saltan (del puesto 594 al 2) aunque el factor sea ×1.15.
+- Evidencia: [§5](../evidencia/2026-10-05-invima.md).
+
+## H-698 · 2026-10-05 · [Infra] `ALTER TABLE winners_v2` falla con `lock timeout` mientras la API de otras sesiones corre consultas de 40–60 s sobre la tabla
+- Una `0037` con siete `AddField` falló dos veces; un único `ALTER ... ADD COLUMN IF NOT EXISTS` (idempotente) pasó. `0037_ad_probes` ya estaba aplicada: conflicto de nombre al fusionar.

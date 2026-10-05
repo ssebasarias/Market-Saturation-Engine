@@ -271,6 +271,20 @@ class WinnerV2(models.Model):
     # Partes (tasa de la categoría, factores o contribuciones del modelo) y «por_que», el comentario de la tarjeta.
     exito_breakdown = models.JSONField(null=True, blank=True)
 
+    # ── señal INVIMA ``invima-v0`` (agente-invima; H-695…H-699, D-675…D-679, propuestas) ────────────────────────
+    # Nulos = build no medido (``mark_invima``). No cambian el orden ni los filtros de la API: se exponen en la tarjeta
+    # y solo el orden «éxito» ``exito-v0.1`` las usa (services/winners_v2/invima).
+    # Declaración de los listados de Dropi: ``codigo`` (número con formato INVIMA) | ``mencion`` («con INVIMA» sin número).
+    invima_declared = models.CharField(max_length=12, null=True, blank=True)
+    # Verificación en datos.gov.co: ``vigente`` | ``vencido`` | ``marca`` (probable) | ``no_encontrado``; NULL = nada que verificar.
+    invima_verified = models.CharField(max_length=16, null=True, blank=True)
+    invima_number = models.CharField(max_length=64, null=True, blank=True)
+    invima_holder = models.CharField(max_length=255, null=True, blank=True)
+    invima_expires = models.DateField(null=True, blank=True)
+    invima_version = models.CharField(max_length=16, null=True, blank=True)
+    # Códigos hallados, texto de la declaración, fuente (conjunto de datos), marca y producto del registro.
+    invima_detail = models.JSONField(null=True, blank=True)
+
     class Meta:
         db_table = "winners_v2"
         indexes = [

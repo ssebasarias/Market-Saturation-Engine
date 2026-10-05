@@ -230,6 +230,8 @@ class WinnerDetailSerializer(WinnerMiniSerializer):
     sellability = serializers.DictField(allow_null=True, required=False)
     # orden «éxito» exito-v0 (agente-exito, propuesta): {version, score, por_que, breakdown}; None = no medido
     exito = serializers.DictField(allow_null=True, required=False)
+    # INVIMA invima-v0 (agente-invima, propuesta): {version, nivel, declarado, verificado, numero, titular, vence, por_que}
+    invima = serializers.DictField(allow_null=True, required=False)
     trends = TrendsSerializer(allow_null=True, required=False)  # Google Trends tr-v1 (D-620…D-624)
 
 
@@ -322,6 +324,8 @@ class WinnerCardSerializer(serializers.Serializer):
     sellability = serializers.DictField(allow_null=True, required=False)
     # orden «éxito» exito-v0 (agente-exito, propuesta): {version, score, por_que, breakdown}; None = no medido
     exito = serializers.DictField(allow_null=True, required=False)
+    # INVIMA invima-v0 (agente-invima, propuesta): {version, nivel, declarado, verificado, numero, titular, vence, por_que}
+    invima = serializers.DictField(allow_null=True, required=False)
     # Google Trends tr-v1 (agente-tendencias, D-620…D-624); None = no query of the winner was measured
     trends = TrendsSerializer(allow_null=True, required=False)
 

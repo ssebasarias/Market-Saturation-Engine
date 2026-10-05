@@ -321,6 +321,10 @@
   .v2-search input { width: 150px; }
 }
 .chip.sx-markup { color: var(--amber); border-color: rgba(245, 158, 11, .5); background: rgba(245, 158, 11, .08); }
+/* INVIMA invima-v0: verificado en datos abiertos (verde), probable por marca, declarado sin verificar */
+.chip.sx-invima-ok { color: var(--primary); border-color: rgba(16, 185, 129, .55); background: rgba(16, 185, 129, .1); font-weight: 700; }
+.chip.sx-invima-prob { color: var(--primary); border-color: rgba(16, 185, 129, .35); border-style: dashed; }
+.chip.sx-invima-decl { color: var(--text-dim); border-style: dashed; }
 .sx-dp { display: flex; flex-wrap: wrap; gap: 6px; margin: -4px 0 14px; }
 
 /* Competencia del tipo tipo-v1 (D-505): card line and drawer section */
