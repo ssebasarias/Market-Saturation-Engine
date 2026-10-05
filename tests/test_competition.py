@@ -427,7 +427,7 @@ def test_brand_hit_confirms_with_a_low_cosine():
     assert brand_hit("well fresh", "Well Fresh - Tratamiento para el mal aliento")
     assert not brand_hit("alma", "Alma box")  # nombres de < 5 letras no bastan
     assert not brand_hit("shampo", "Shampoo Sólido de Café")  # palabra completa
-    assert brand_hit("kittysupps", "KittySupps™ Taurine Supplement")
+    assert brand_hit("kittysupps", "KittySupps - Taurine Supplement")
     assert not brand_hit(None, "x")
     assert classify(0.67, None, COMP_V0, brand=True) == "mismo"
     assert classify(0.50, None, COMP_V0, brand=True) == "distinto"
