@@ -28,8 +28,8 @@ class Command(BaseCommand):
     def add_arguments(self, parser):
         parser.add_argument("--build", required=True)
         parser.conflict_handler = parser._optionals.conflict_handler = "resolve"
-        parser.add_argument("--version", dest="exito_version", default=ex.EXITO_VERSION,
-                            help=f"parámetros exito_params/<versión>.json (defecto {ex.EXITO_VERSION})")
+        parser.add_argument("--version", dest="exito_version", default=ex.EXITO_DEFAULT,
+                            help=f"parámetros exito_params/<versión>.json (defecto {ex.EXITO_DEFAULT})")
         parser.add_argument("--batch-size", type=int, default=5000)
         parser.add_argument("--dry-run", action="store_true", help="calcula y muestra el resumen; no escribe")
         parser.add_argument("--clear", action="store_true", help="borra las columnas exito_* del build")

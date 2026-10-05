@@ -44,6 +44,18 @@ def test_adult_categories_take_the_global_rate():
     assert "sin votos" in ex.score_row({"cluster_id": 1, "category_primary": "Sex Shop"}, params).breakdown["por_que"]
 
 
+def test_concept_factor_lowers_crowded_concepts_and_use_mismatch_counts_as_mid():
+    params = {**RULES, "concept_factor": {"low": 1.0, "mid": 1.0, "high": 0.7, "saturated": 0.5, "unknown": 1.0}}
+    row = {"category_primary": "Bienestar", "sellability_score": 50, "type_kind": "hero"}
+    p_low, _ = ex.score_rules({**row, "concept_level": "low"}, params)
+    p_sat, parts = ex.score_rules({**row, "concept_level": "saturated"}, params)
+    p_mis, parts_mis = ex.score_rules({**row, "concept_level": "saturated", "concept_use_mismatch": True}, params)
+    assert p_sat < p_low and parts["concept_factor"] == 0.5 and p_mis == p_low and parts_mis["concept_level"] == "mid"
+    why = ex.score_row({"cluster_id": 1, **row, "concept_level": "saturated"}, params).breakdown["por_que"]
+    assert "concepto lleno" in why and "×0.50" in why
+    assert ex.score_rules({**row, "concept_level": "saturated"}, RULES)[0] == p_low   # sin factor: v0 no cambia
+
+
 def test_features_are_one_hot_and_complete():
     f = ex.features({"category_primary": "Belleza", "cost": 30_000, "sellability_score": 50, "type_kind": "hero",
                      "concept_level": "low", "gate_passed": True, "sat_view_m": 1, "brand_suppliers": 3,
@@ -128,7 +140,7 @@ class ExitoApiTests(V2Base):
         second = dict(WinnerV2.objects.filter(build_version=BUILD).values_list("cluster_id", "exito_score"))
         assert first == second and all(v is not None for v in first.values())
         assert WinnerV2.objects.filter(build_version="demo", exito_score__isnull=False).count() == 0
-        assert WinnerV2.objects.get(pk=self.w_brush.pk).exito_version == ex.EXITO_VERSION
+        assert WinnerV2.objects.get(pk=self.w_brush.pk).exito_version == ex.EXITO_DEFAULT
         self._run("--clear")
         assert WinnerV2.objects.filter(build_version=BUILD, exito_version__isnull=False).count() == 0
 
@@ -155,7 +167,7 @@ class ExitoApiTests(V2Base):
         assert set(ids) == {self.c_brush.pk, self.c_fountain.pk, self.c_f9.pk}
         scores = [c["exito"]["score"] for c in d["results"]]
         assert scores == sorted(scores, reverse=True)
-        assert d["ordering"] == "exito" and d["orden"] == "exito" and d["exito_version"] == ex.EXITO_VERSION
+        assert d["ordering"] == "exito" and d["orden"] == "exito" and d["exito_version"] == ex.EXITO_DEFAULT
         assert d["exito_filtros"] == {"gate_passed": True, "min_suppliers": 1, "max_suppliers": 4}
         assert d["results"][0]["exito"]["por_que"].startswith("Bienestar")
 
