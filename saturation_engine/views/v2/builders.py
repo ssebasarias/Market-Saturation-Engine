@@ -8,6 +8,7 @@ from rest_framework.pagination import PageNumberPagination
 from rest_framework.response import Response
 
 from saturation_engine.models import ClusterV2, WinnerV2
+from saturation_engine.services.competition import service as cms
 from saturation_engine.services.trends import queries as trq
 from saturation_engine.services.trends import service as trs
 from saturation_engine.services.winners_v2 import brand_search as bs
@@ -464,6 +465,23 @@ def winner_trends_map(winners: Sequence[WinnerV2], ot: OptionalTables | None) ->
     return out
 
 
+def winner_market_map(winners: Sequence[WinnerV2], ot: OptionalTables | None) -> dict[int, dict | None]:
+    """Bloque ``market`` (competidores reales ``comp-v0``, agente-competencia; D-660…D-669, propuestas) de cada ganador,
+    por ``pk``: tiendas que ya venden el producto representativo del clúster en Colombia, rango de precios y precio
+    sugerido con margen al costo actual del proveedor (``value_sale_price``). Dos consultas por página; {} si la tabla
+    no existe o está vacía. Informativo: no cambia el orden ni los filtros."""
+    if not winners or ot is None or not ot.has_rows("market_scans"):
+        return {}
+    reps = {}
+    for w in winners:
+        c = getattr(w, "cluster", None)
+        rep = getattr(c, "representative_product_id", None) if c is not None else None
+        if rep is not None:
+            reps[w.pk] = (rep, w.value_sale_price)
+    blocks = cms.market_blocks({rep: cost for rep, cost in reps.values()})
+    return {pk: blocks.get(rep) for pk, (rep, _) in reps.items()}
+
+
 def _type_group(g, in_list: int | None) -> dict | None:
     if not isinstance(g, dict):
         return None
@@ -474,7 +492,9 @@ def _type_group(g, in_list: int | None) -> dict | None:
 def winner_detail(w: WinnerV2 | None, ot: OptionalTables | None = None) -> dict | None:
     if w is None:
         return None
-    trends = winner_trends_map([w], ot if ot is not None else OptionalTables()).get(w.pk)
+    ot = ot if ot is not None else OptionalTables()
+    trends = winner_trends_map([w], ot).get(w.pk)
+    market = winner_market_map([w], ot).get(w.pk)
     return {
         **winner_mini(w),
         "n_suppliers": w.n_suppliers,
@@ -493,6 +513,7 @@ def winner_detail(w: WinnerV2 | None, ot: OptionalTables | None = None) -> dict 
         "sellability": winner_sellability(w),
         "exito": winner_exito(w),
         "trends": trends,
+        "market": market,
     }
 
 
@@ -561,6 +582,7 @@ def winner_cards(winners: Sequence[WinnerV2], ot: OptionalTables, *, m: int | No
         for s in cluster_summaries(clusters, ot, winners={w.cluster_id: w for w in winners})
     }
     trends = winner_trends_map(winners, ot)
+    market = winner_market_map(winners, ot)
     cards = []
     for w in winners:
         c = w.cluster
@@ -626,6 +648,8 @@ def winner_cards(winners: Sequence[WinnerV2], ot: OptionalTables, *, m: int | No
                 "exito": winner_exito(w),
                 # Google Trends tr-v1 (agente-tendencias, D-620…D-624); None = sin consulta medida. No cambia el orden
                 "trends": trends.get(w.pk),
+                # competidores reales comp-v0 (agente-competencia, propuesta); None = nunca buscado. No cambia el orden
+                "market": market.get(w.pk),
             }
         )
         if xp is not None and not cards[-1]["image"] and xp.get("image"):

@@ -231,6 +231,8 @@ class WinnerDetailSerializer(WinnerMiniSerializer):
     # orden «éxito» exito-v0 (agente-exito, propuesta): {version, score, por_que, breakdown}; None = no medido
     exito = serializers.DictField(allow_null=True, required=False)
     trends = TrendsSerializer(allow_null=True, required=False)  # Google Trends tr-v1 (D-620…D-624)
+    # competidores reales comp-v0 (agente-competencia, propuesta): ver services/competition/service.market_block
+    market = serializers.DictField(allow_null=True, required=False)
 
 
 class ClusterSummarySerializer(serializers.Serializer):
@@ -324,6 +326,10 @@ class WinnerCardSerializer(serializers.Serializer):
     exito = serializers.DictField(allow_null=True, required=False)
     # Google Trends tr-v1 (agente-tendencias, D-620…D-624); None = no query of the winner was measured
     trends = TrendsSerializer(allow_null=True, required=False)
+    # competidores reales comp-v0 (agente-competencia, propuesta): {version, n_competitors, n_shopify, n_similar,
+    # no_competitors, price_min/median/max, competitors[≤5], pricing{suggested_price, margin_pct, label, …}}; None =
+    # nunca buscado (fetch_competitors). Informativo: no cambia el orden ni los filtros.
+    market = serializers.DictField(allow_null=True, required=False)
 
 
 # ── evidence ──────────────────────────────────────────────────────────────────
