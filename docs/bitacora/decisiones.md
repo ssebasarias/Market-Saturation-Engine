@@ -3115,3 +3115,47 @@ Formato: **ID · Fecha · Título** → Contexto / Opciones / Decisión / Eviden
   código pequeño pendiente). La API oficial de Trends (alfa, solicitud del dueño) o SerpApi quedan como alternativa
   si se quiere volumen.
 - **Costo:** 0. **Estado:** propuesta.
+
+<!-- agente-exito: D-645 … D-649 (orden «éxito» exito-v0). Evidencia: docs/evidencia/2026-10-05-exito.md -->
+
+## D-645 · 2026-10-05 · (propuesta) La etiqueta del orden «éxito» es el voto del dueño; el del comprador solo se reporta
+- **Contexto:** H-665, H-666 (criterios opuestos; el modelo del dueño no predice al comprador).
+- **Decisión propuesta:** ajustar solo con el voto del dueño (sí = 1, no = 0, duda fuera). El comprador queda como
+  comprobación en el informe (tasa de sí y AUC fuera de pliegue), sin mezclarlo en la etiqueta. Cuando vote el
+  dropshipper, medir con quién coincide antes de decidir si entra.
+- **Costo:** 0. **Estado:** propuesta. Actor: agente-exito.
+
+## D-646 · 2026-10-05 · (propuesta) `exito-v0` = reglas transparentes y `?orden=exito` opcional, solo dentro de los filtros
+- **Contexto:** H-665 (las reglas pasan D-617 con la mayor AUC y el mejor Brier), H-667.
+- **Decisión propuesta:**
+  - Puntaje = P(sí del dueño) por reglas: tasa de la categoría suavizada (m = 10) × razón de odds del tercil de
+    vend-v1 × razón de odds de `type_kind` (`services/exito_params/exito-v0.json`, `score_exito`, columnas `exito_*`
+    de la migración 0036).
+  - `/api/v2/winners/?orden=exito` y la opción «Orden: éxito» de `/v2/ganadores`. Restricción dura: compuerta de
+    valor aprobada y 1–4 proveedores vistos; sin catálogo ni insumos salvo que se pidan. El orden por defecto no
+    cambia (test).
+  - Añadir `score_exito --build <b>` a la cadena de refresco, después de vend-v1 (paso nuevo de la skill
+    `mse-refresco`, que este agente no editó).
+- **Costo:** 10–25 s por build. **Estado:** propuesta.
+
+## D-647 · 2026-10-05 · (propuesta) Mezcla por categoría en el orden «éxito»: `exito_score / √k`
+- **Contexto:** H-668 (2,376 empates de Bienestar al frente del orden puro).
+- **Decisión propuesta:** `?orden=exito` ordena por `exito_score / √k`, con k el puesto dentro del grupo de categoría
+  en el orden puro; dentro de una categoría nada cambia. `?orden=exito_puro` deja el orden por probabilidad. Es una
+  regla de presentación sin validar con votos: se valida con D-649.
+- **Costo:** ≈ 1 s más por página. **Estado:** propuesta.
+
+## D-648 · 2026-10-05 · (propuesta) Categorías sin votos (adultas) toman la tasa global; el dueño decide si salen del orden «éxito»
+- **Contexto:** H-668 (#8 de la cabeza es de Sex Shop). La muestra excluyó Sex Shop, Cosmetología erótica y Bienestar
+  sexual.
+- **Decisión propuesta:** grupo «adulto» con la tasa global (24 %) y el «por qué» lo dice («sin votos en la
+  categoría»). Pregunta al dueño: ¿se quitan del orden «éxito» por defecto?
+- **Costo:** 0. **Estado:** propuesta; pendiente del dueño.
+
+## D-649 · 2026-10-05 · (propuesta) Validar el orden «éxito» con una ronda ciega de votos sobre las dos cabezas
+- **Contexto:** H-665 se mide con productos de una muestra estratificada, no con la cabeza que el orden produce.
+- **Decisión propuesta:** una ronda nueva del Tinder con 48 productos de la cabeza de `orden=exito` y 48 del orden
+  por defecto, barajados y sin decir de cuál lista vienen; votan el dueño y, si se puede, un dropshipper. Éxito: tasa
+  de sí del dueño en la cabeza «éxito» ≥ la del defecto + 15 puntos. Con los votos nuevos, volver a correr
+  `exito_modelo.py` (exito-v1) con el mismo umbral de D-617.
+- **Costo:** ≈ 15 min de votos por persona; 5 min de ajuste. **Estado:** propuesta.

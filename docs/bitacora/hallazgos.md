@@ -3428,3 +3428,48 @@ Evidencia: `docs/evidencia/refresco-cv2.9/cabeza-api-cv2.8-vs-cv2.9.md` (`cabeza
   de temporada, y dos de ellos («cabezote carga», «buso licra») son un único mes de datos (fuerza 12.00), no
   estacionalidad real. «Día de la Madre» no tiene categoría en la lista: sin datos.
 - Para validar la temporada hace falta pedir 5 años de 6–10 conceptos de temporada conocida (≈ 3 peticiones cada uno).
+
+<!-- agente-exito: H-665 … H-669 (orden «éxito» exito-v0 con los votos del Tinder). Evidencia: docs/evidencia/2026-10-05-exito.md -->
+
+## H-665 · 2026-10-05 · [Votos] El «sí» del dueño se predice con la categoría, la vendibilidad y el tipo: AUC 0.764 (p5 0.740), permutación p = 0.005
+- Etiqueta: voto del dueño, 199 productos (48 sí). 5 pliegues × 20 repeticiones; rasgos de `cv2.9` que todo el build
+  tiene.
+- **Reglas** (tasa por categoría suavizada × tercil de vendibilidad × `type_kind`): AUC 0.764 ± 0.013, p5 0.740,
+  Brier 0.150 (base 0.183). Logístico «todo» (38 rasgos): 0.762, p5 0.723, Brier 0.172. Solo la categoría: 0.740.
+  Solo vend-v1: 0.657, p5 **0.623** (no llega al umbral sola).
+- Permutación (200 barajados, máximo de los 5 conjuntos): T 0.777 frente a una nula de media 0.534 y p95 0.608;
+  p = 0.005.
+- Sin los 24 «buenos del dueño» (no son al azar): reglas 0.726, p5 0.686; categoría sola, p5 0.636.
+- Evidencia: [§2](../evidencia/2026-10-05-exito.md), `docs/evidencia/exito/informe.md`.
+
+## H-666 · 2026-10-05 · [Votos] El comprador tiene el criterio contrario al del dueño: el modelo del dueño no predice sus votos (AUC 0.42–0.53)
+- 185 productos con voto sí/no de los dos; acuerdo 68.1 %, casi todo por los «no» compartidos (κ ≈ −0.07).
+- El comprador dice sí a Herramientas (31 %) y Tecnología (29 %) y a 0 % de Bienestar, Mascotas y Juguetería; el
+  dueño, 79 % en Bienestar y 8 % en Herramientas.
+- Con dos votantes no se puede saber cuál criterio se parece más al de un dropshipper; falta ese votante.
+- Evidencia: [§3](../evidencia/2026-10-05-exito.md).
+
+## H-667 · 2026-10-05 · [Votos] Tasas de sí del dueño: consumo personal arriba, moda, deportes y bebé abajo; el costo alto y el catálogo restan
+- Categoría (Wilson 95 %): Bienestar 11/14 (0.79), Salud 6/11, Belleza 10/20, Mascotas 3/7, otras 6/15; Hogar 4/24,
+  Tecnología 2/18, Herramientas 1/13, Vehículos 1/13, Moda 2/27; Deportes 0/15, Bebé 0/8.
+- `type_kind`: hero 0.38, sin medir 0.26, catálogo 0.10, insumo 0.05. Vendibilidad por tercil: 0.33 / 0.22 / 0.17.
+  Costo: baja 0.33, media 0.26, alta (≥ 60,000) 0.12.
+- El nivel de saturación no es monótono (muy_baja 0.37, media 0.10, alta 0.26): el dueño no ve los proveedores al
+  votar; la saturación sigue siendo filtro, no rasgo de gusto.
+- Evidencia: `docs/evidencia/exito/informe.md` §5.
+
+## H-668 · 2026-10-05 · [Orden] Con el orden «éxito» puro, los 2,376 primeros de `cv2.9` son Bienestar; mezclado, la cabeza tiene 11 de 20 de consumo personal y ninguna prenda
+- Las reglas dan pocos valores distintos: 2,376 filas empatan a 76.8 (Bienestar, vendibilidad alta y héroe),
+  ≈ 50 páginas de una sola categoría. El #20 de esa lista es «obsequio titan coffe» (costo 1,000 COP): un
+  regalo que pasa la compuerta de valor.
+- Con la mezcla `exito_score / √k` (D-647), los 20 primeros: 8 suplementos y salud, 3 belleza, 1 hogar, 2 mascotas,
+  2 tecnología y juguetería, 1 adulto, 3 «otras»; el orden por defecto: 5, 3, 2, 0, 2, 0, 0 y **8 de moda y
+  deportes**. Ferretería y variedades: 0 en las dos (el defecto ya quita catálogo e insumos). Coinciden 0 de 20.
+- El #8 («torox vigorizante», Sex Shop) entra con la tasa global: la muestra excluyó las categorías adultas.
+- Evidencia: [§5](../evidencia/2026-10-05-exito.md), `docs/evidencia/exito/cabeza-cv2.9.md`.
+
+## H-669 · 2026-10-05 · [Orden] `score_exito` puntúa `cv2.9` en 10–25 s y la API responde en ≈ 6.8 s con la mezcla (5.6 s el orden por defecto)
+- 144,843 filas; una sola consulta y un `UPDATE` por lote de 5,000. Idempotente (test y dos corridas seguidas).
+- La ventana `ROW_NUMBER() OVER (PARTITION BY exito_breakdown->>'cat')` añade ≈ 1 s a una lista que ya tardaba ≈ 5.5 s
+  (medido una vez con curl, API del worktree en :8014).
+- Evidencia: [§4](../evidencia/2026-10-05-exito.md).
