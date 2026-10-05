@@ -166,7 +166,7 @@ def test_worklist_takes_unconsulted_in_exito_order_without_repeats():
     assert len(pending_cards("http://api", n=1, session=FakeSession())) == 1
 
 
-# ── cola diaria (D-675) ──────────────────────────────────────────────────────
+# ── cola diaria (D-671) ──────────────────────────────────────────────────────
 def _card(i, q, consulted=False):
     return {"cluster_id": i, "winner_id": 100 + i, "canonical_title": f"P{i}", "category_primary": "Hogar",
             "build_version": "cv2.9", "concept_competition": {"level": "low"}, "exito": {"score": 90 - i},

@@ -52,13 +52,13 @@ class AdProbesView(APIView):
             user = getattr(request, "user", None)
             clean["probed_by"] = (getattr(user, "get_username", lambda: "")() or "")[:80]
         row = AdProbe.objects.create(**clean)
-        mq.mark(row.query, "hecha")  # D-675: la consulta anotada sale de la cola
+        mq.mark(row.query, "hecha")  # D-671: la consulta anotada sale de la cola
         block = mp.meta_block(row.query, None, mp.probes_by_query([row.query]).get(row.query))
         return Response({**mp.probe_dict(row), "query": row.query, "meta": block}, status=status.HTTP_201_CREATED)
 
 
 class AdProbeQueueView(APIView):
-    """Cola diaria de la sonda (D-675, propuesta): la arma ``manage.py meta_queue``; aquí solo se lee y se salta."""
+    """Cola diaria de la sonda (D-671, propuesta): la arma ``manage.py meta_queue``; aquí solo se lee y se salta."""
 
     permission_classes = [IsAdminRole]
 

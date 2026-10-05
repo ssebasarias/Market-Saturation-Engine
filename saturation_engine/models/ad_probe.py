@@ -39,7 +39,7 @@ class AdProbe(models.Model):
 
 
 class AdProbeQueue(models.Model):
-    """Cola diaria de la sonda de pauta (``meta-v0``, D-675; propuesta): los primeros del orden «éxito» con concepto no
+    """Cola diaria de la sonda de pauta (``meta-v0``, D-671; propuesta): los primeros del orden «éxito» con concepto no
     saturado que todavía no tienen ninguna sonda. La arma y mantiene ``manage.py meta_queue`` (nunca llama a Meta); una
     persona la recorre con «abrir siguiente». Una fila por consulta: ``pendiente`` hasta que se anota una sonda
     (``hecha``) o se salta (``saltada``).

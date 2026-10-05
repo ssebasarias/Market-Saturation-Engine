@@ -1,4 +1,4 @@
-"""Cola diaria de la sonda de pauta en Meta (``meta-v0``, D-675; propuesta). Sin red: lee el orden «éxito» de la propia
+"""Cola diaria de la sonda de pauta en Meta (``meta-v0``, D-671; propuesta). Sin red: lee el orden «éxito» de la propia
 API v2 **dentro del proceso** (el mismo código que el explorador, así orden y filtros son idénticos) y guarda las filas en
 ``ad_probe_queue``. Nunca llama a Meta."""
 

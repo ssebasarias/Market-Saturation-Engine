@@ -3202,8 +3202,10 @@ Formato: **ID · Fecha · Título** → Contexto / Opciones / Decisión / Eviden
 - **Nivel de pauta mostrado** (a calibrar, D-627): anunciantes 0 ninguna, 1–2 baja, 3–5 media, ≥ 6 alta.
 - **Estado:** propuesta; implementada en `feat/meta`, sin fusionar. Evidencia: [evidencia](../evidencia/2026-10-05-meta.md).
 
-## D-671 · 2026-10-05 · (propuesta) Lista de trabajo: `manage.py meta_worklist`, tandas de 20 del orden «éxito» sin consultar
-- **Decisión propuesta:** `py manage.py meta_worklist --api <url> --n 20 --tanda K --csv lista.csv` lee `?orden=exito` (vista por defecto del explorador), salta lo que ya tiene sonda y lo repetido, y escribe el CSV con la URL y columnas vacías. El dueño o un ayudante hace una tanda por sesión (≈ 50–80 min, H-693). La primera tanda sirve para **medir** el tiempo por consulta.
+## D-671 · 2026-10-05 · (propuesta) Cola diaria automática (`meta_queue`, `ad_probe_queue`, «Abrir siguiente») y lista de trabajo por tandas
+- **Pedido del dueño (5 oct):** que el sistema arme y mantenga solo la cola, no sobre todo el catálogo. Meta no se puede automatizar, así que lo automático es la **cola**; la consulta sigue siendo humana.
+- **Cola:** `py manage.py meta_queue [--n 20]` (una vez al día: programador de tareas o último paso del refresco) lee `?orden=exito` **dentro del proceso** con `concept_level=low,mid,high,unknown` (todo menos saturado), salta lo que ya tiene sonda o ya está en la cola y deja `n` filas `pendiente` en `ad_probe_queue` (migración `0038`) con la URL armada. Anotar una sonda cierra la fila (`hecha`); «saltar» no vuelve solo. API `GET/POST /api/v2/meta/queue/`. En `/v2/ganadores` (vista todos y explorador): «Cola de Meta», **Abrir siguiente** (abre la Biblioteca en otra pestaña con un clic de la persona y muestra el formulario), «Saltar y abrir otra» y la lista.
+- **Lista por tandas:** `py manage.py meta_worklist --api <url> --n 20 --tanda K --csv lista.csv` lee `?orden=exito` (vista por defecto del explorador), salta lo que ya tiene sonda y lo repetido, y escribe el CSV con la URL y columnas vacías. El dueño o un ayudante hace una tanda por sesión (≈ 50–80 min, H-693). La primera tanda sirve para **medir** el tiempo por consulta.
 - **Estado:** propuesta; implementada.
 
 ## D-672 · 2026-10-05 · (propuesta) La señal de Meta es informativa: no entra en el orden, los filtros ni el nivel
@@ -3221,4 +3223,10 @@ Ver el detalle en [evidencia §5](../evidencia/2026-10-05-meta.md). Resumen: cua
 3. **Shopify mide competencia real** (tiendas distintas que lo venden y su precio): muchas tiendas restan, y combinado con Meta alta da «saturado en todo».
 4. **Trends solo desempata** (pendiente y `recent_yoy`; series escasas): no entra en el puntaje por su ruido (H-641).
 5. **Tabla de estados** (oferta Dropi × pauta Meta × tiendas Shopify) como insignia, antes que como número.
+6. **Píxeles de Meta y de TikTok detectados por el agente-competencia en las tiendas Shopify rivales (señal automática):**
+   - Es un **proxy** de pauta: la tienda instaló el píxel, no prueba que haya anuncios activos hoy ni de este producto. Se guarda por concepto: `n_tiendas`, `n_con_pixel_meta`, `n_con_pixel_tiktok` y `share_pixel`.
+   - **Cuando no hay sonda manual**, `share_pixel` llena el hueco de «pauta» con un nivel propio y marcado como `auto` (≥ 2 tiendas con píxel Meta o TikTok = «hay pauta probable»; 0 de ≥ 3 tiendas = «sin pauta probable»). Con muestra de ≤ 2 tiendas queda NULL.
+   - **Cuando hay sonda manual, manda la manual** (anunciantes y edad en la Biblioteca); el píxel solo sirve para auditarla: píxel alto con 0 anunciantes en la Biblioteca (o al revés) va a una cola de revisión (¿consulta mal escrita, nombre comercial distinto, anuncios por WhatsApp?).
+   - **Calibración:** con las primeras 50 sondas manuales, Spearman entre `share_pixel` y anunciantes. Si ρ < 0.3, el píxel no se usa como sustituto, solo como insignia. TikTok va aparte (la Biblioteca de Meta no lo ve): su píxel mide un canal distinto, no corrobora a Meta.
+   - Ambas entran al mismo ajuste logit de la regla 1, con un coeficiente por canal y el mismo tope; la señal automática pesa menos que la manual (coeficiente fijado en la ronda de votos, D-649).
 - **Criterio de adopción:** AUC ≥ +0.03 sobre `exito-v0` en una ronda ciega, sin empeorar la mezcla de categorías de la cabeza. **Estado:** propuesta, sin código.

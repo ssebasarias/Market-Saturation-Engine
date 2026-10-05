@@ -1,4 +1,4 @@
-"""Cola diaria de la sonda de pauta en Meta (``meta-v0``; D-675, propuesta).
+"""Cola diaria de la sonda de pauta en Meta (``meta-v0``; D-671, propuesta).
 
     py manage.py meta_queue                 # arma/mantiene la cola: 20 pendientes (orden «éxito», concepto no saturado)
     py manage.py meta_queue --n 30 --csv cola.csv
