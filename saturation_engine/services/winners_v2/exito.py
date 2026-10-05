@@ -34,6 +34,12 @@ EXITO_VERSION = "exito-v0"
 #: API no cambia. Los factores son un a priori del dueño («venden con menos riesgo, la pauta los rechaza menos»), no se
 #: estiman con votos (no hay votos sobre INVIMA).
 EXITO_VERSION_INVIMA = "exito-v0.1"
+#: ``exito-v1`` (agente-exito, 2026-10-05 tarde; propuesta): reglas ajustadas a una etiqueta graduada (dueño como base,
+#: dropshipper como confirmación: 0.75·dueño + 0.25·dropshipper, con su duda = 0.5), el factor INVIMA de
+#: ``exito-v0.1`` y un factor a priori por ``concept_level`` (H-675: concepto lleno en Dropi). Es la versión por defecto
+#: de ``score_exito`` (``EXITO_DEFAULT``); ``EXITO_VERSION`` sigue nombrando los parámetros de ``exito_modelo.py``.
+EXITO_VERSION_V1 = "exito-v1"
+EXITO_DEFAULT = EXITO_VERSION_V1
 PARAMS_DIR = Path(__file__).resolve().parent.parent / "exito_params"
 EXITO_FIELDS = ["exito_score", "exito_version", "exito_breakdown"]
 #: Mezcla por categoría de ``?orden=exito`` (D-647, propuesta): la API ordena por ``exito_score / k^MIX_EXP``, con k
@@ -208,9 +214,17 @@ def score_rules(row: Mapping, params: Mapping) -> tuple[float, dict]:
         invf = float(params["invima_factor"].get(lvl, 1.0)) if lvl and cat in params.get("invima_cats", ()) else 1.0
         odds *= invf
         parts.update({"invima": lvl if invf != 1.0 else None, "invima_factor": round(invf, 3)})
+    if params.get("concept_factor"):   # exito-v1: a priori por la competencia del concepto (H-675)
+        clvl = "mid" if row.get("concept_use_mismatch") else (row.get("concept_level") or "unknown")
+        cf = float(params["concept_factor"].get(clvl, 1.0))
+        odds *= cf
+        parts.update({"concept_level": clvl, "concept_factor": round(cf, 3)})
     p = odds / (1.0 + odds)
     return p, parts
 
+
+CONCEPT_TEXT = {"low": "con pocos proveedores", "mid": "con 4–6 proveedores", "high": "concurrido (7–12)",
+                "saturated": "lleno (> 12 proveedores)"}
 
 _FEATURE_TEXT = {
     "sell_score": "vendibilidad vend-v1", "sell_stock": "rotación de stock", "sell_private": "inventario privado",
@@ -242,7 +256,7 @@ def explain(row: Mapping, p: float, parts, params: Mapping) -> str:
     if params["kind"] == "rules":
         cat = CAT_LABEL.get(parts["cat"], parts["cat"])
         if parts.get("cat_votada", True):
-            txt = f"{cat}: el dueño dijo sí al {parts['cat_rate']:.0%} (suavizado)"
+            txt = f"{cat}: {params.get('rate_text', 'el dueño dijo sí al')} {parts['cat_rate']:.0%} (suavizado)"
         else:
             txt = f"{cat}: sin votos en la categoría, tasa global {parts['cat_rate']:.0%}"
         if parts["sell_factor"] > 1.05:
@@ -251,6 +265,10 @@ def explain(row: Mapping, p: float, parts, params: Mapping) -> str:
             txt += f"; vendibilidad baja (×{parts['sell_factor']:.2f})"
         if parts["kind_factor"] < 0.95:
             txt += f"; {_feature_text('kind_' + parts['type_kind'])} (×{parts['kind_factor']:.2f})"
+        if parts.get("concept_factor", 1.0) < 0.95:
+            txt += f"; concepto {CONCEPT_TEXT.get(parts['concept_level'], parts['concept_level'])} "                    f"(×{parts['concept_factor']:.2f})"
+        elif parts.get("concept_factor", 1.0) > 1.05:
+            txt += f"; concepto con pocos proveedores (×{parts['concept_factor']:.2f})"
         if parts.get("invima"):
             txt += f"; INVIMA {parts['invima']} (×{parts['invima_factor']:.2f})"
         return txt
@@ -285,7 +303,8 @@ def score_row(row: Mapping, params: Mapping) -> ExitoRow:
 INPUT_SQL = """
 SELECT w.cluster_id, c.category_primary, COALESCE(w.value_sale_price, c.price_median::float8) AS cost,
        w.sellability_score, w.sellability_stock, w.sellability_private, w.sellability_price, w.sellability_category,
-       w.type_kind, w.concept_level, w.gate_passed, w.sat_view_m, w.brand_suppliers, w.vigencia
+       w.type_kind, w.concept_level, COALESCE((w.concept_breakdown->>'use_mismatch')::boolean, false)
+       AS concept_use_mismatch, w.gate_passed, w.sat_view_m, w.brand_suppliers, w.vigencia
 FROM winners_v2 w JOIN clusters_v2 c ON c.cluster_id = w.cluster_id
 WHERE w.build_version = %s
 """

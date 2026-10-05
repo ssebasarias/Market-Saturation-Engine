@@ -1,0 +1,154 @@
+{
+  "kind": "rules",
+  "global_rate": 0.2079145728643216,
+  "cat_rate": {
+    "belleza": 0.35263819095477383,
+    "bienestar": 0.48767273869346733,
+    "salud": 0.34305455850681976,
+    "hogar": 0.15673958025421222,
+    "tecnologia": 0.13229091888011485,
+    "herramientas": 0.12844111863666158,
+    "vehiculos": 0.13387590124535723,
+    "jugueteria": 0.154339405360134,
+    "mascotas": 0.2693615134496009,
+    "bebe": 0.12939698492462312,
+    "deportes": 0.10816582914572864,
+    "moda": 0.10011204672008692,
+    "otros": 0.2731658291457286,
+    "adulto": 0.2079145728643216
+  },
+  "sell_edges": [
+    29.7,
+    49.1
+  ],
+  "sell_factor": [
+    0.6587469564836653,
+    0.9332382395241765,
+    1.4714539279622114
+  ],
+  "kind_factor": {
+    "hero": 1.7333239977763735,
+    "catalog": 0.4605653317770667,
+    "insumo": 0.41183619437444596,
+    "none": 1.0739826203762874
+  },
+  "smooth_m": 10.0,
+  "counts": {
+    "cat": {
+      "belleza": [
+        8.5,
+        20
+      ],
+      "bienestar": [
+        9.625,
+        14
+      ],
+      "salud": [
+        5.125,
+        11
+      ],
+      "hogar": [
+        3.25,
+        24
+      ],
+      "tecnologia": [
+        1.625,
+        18
+      ],
+      "herramientas": [
+        0.875,
+        13
+      ],
+      "vehiculos": [
+        1.0,
+        13
+      ],
+      "jugueteria": [
+        1.625,
+        14
+      ],
+      "mascotas": [
+        2.5,
+        7
+      ],
+      "bebe": [
+        0.25,
+        8
+      ],
+      "deportes": [
+        0.625,
+        15
+      ],
+      "moda": [
+        1.625,
+        27
+      ],
+      "otros": [
+        4.75,
+        15
+      ],
+      "adulto": [
+        0.0,
+        0
+      ]
+    }
+  },
+  "invima_factor": {
+    "verificado": 1.5,
+    "probable": 1.25,
+    "declarado": 1.15,
+    "vencido": 0.8
+  },
+  "invima_cats": [
+    "belleza",
+    "salud",
+    "bienestar"
+  ],
+  "concept_factor": {
+    "low": 1.0,
+    "mid": 1.0,
+    "high": 0.9,
+    "saturated": 0.8,
+    "unknown": 1.0
+  },
+  "version": "exito-v1",
+  "set": "v1-g+C90/80",
+  "rate_text": "sí del dueño, confirmado por el dropshipper, al",
+  "build_entrenamiento": "cv2.9",
+  "n": 199,
+  "etiqueta": "0.75·dueño + 0.25·dropshipper (sí 1, duda 0.5, no 0); comprador fuera",
+  "concept_nota": "factor de la rejilla (H-675 proponía alto ×0.7, saturado ×0.5): el más fuerte que empata con v0.1 en los votos; no estimado con votos",
+  "invima_nota": "a priori del dueño (2026-10-05), no estimado con votos; razón de odds sobre exito-v0",
+  "validacion": {
+    "auc_dueno": {
+      "media": 0.7512969094922737,
+      "sd": 0.012299581221341508,
+      "p5": 0.7336230684326712,
+      "p95": 0.7722233719646799
+    },
+    "auc_dropshipper": {
+      "media": 0.7651355421686747,
+      "sd": 0.011988148970888624,
+      "p5": 0.7489006024096385,
+      "p95": 0.7850753012048193
+    },
+    "auc_ambos": {
+      "media": 0.7956969895287959,
+      "sd": 0.01262627352287817,
+      "p5": 0.7761616492146598,
+      "p95": 0.8089659685863874
+    },
+    "c_graduada": {
+      "media": 0.7153890678477954,
+      "sd": 0.01032757713296305,
+      "p5": 0.7027632373666197,
+      "p95": 0.7295500301993155
+    }
+  },
+  "permutacion": {
+    "p_c_graduada": 0.004975124378109453,
+    "p_auc_dueno": 0.004975124378109453,
+    "perms": 200
+  },
+  "generado": "2026-10-05 16:05"
+}

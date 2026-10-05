@@ -1,0 +1,3476 @@
+{
+ "v0.1": [
+  {
+   "cluster_id": 827752,
+   "titulo": "gomitas potenc chontaduro dropi cup",
+   "categoria": "Bienestar",
+   "concepto": "mid",
+   "exito": 83.27,
+   "por_que": "Bienestar: el dueño dijo sí al 56% (suavizado); vendibilidad alta (×1.46); INVIMA verificado (×1.50)"
+  },
+  {
+   "cluster_id": 801396,
+   "titulo": "clorofila alogreen con invima",
+   "categoria": "Belleza",
+   "concepto": "—",
+   "exito": 68.01,
+   "por_que": "Belleza: el dueño dijo sí al 41% (suavizado); vendibilidad alta (×1.46); INVIMA declarado (×1.15)"
+  },
+  {
+   "cluster_id": 870851,
+   "titulo": "emagrass 60 discos masticables",
+   "categoria": "Salud",
+   "concepto": "low",
+   "exito": 66.81,
+   "por_que": "Salud: el dueño dijo sí al 40% (suavizado); vendibilidad alta (×1.46); INVIMA declarado (×1.15)"
+  },
+  {
+   "cluster_id": 850310,
+   "titulo": "gomas kids multivitaminico",
+   "categoria": "Bienestar",
+   "concepto": "high",
+   "exito": 83.27,
+   "por_que": "Bienestar: el dueño dijo sí al 56% (suavizado); vendibilidad alta (×1.46); INVIMA verificado (×1.50)"
+  },
+  {
+   "cluster_id": 825100,
+   "titulo": "rebanador de queso",
+   "categoria": "Importados",
+   "concepto": "low",
+   "exito": 57.05,
+   "por_que": "otras categorías: el dueño dijo sí al 34% (suavizado); vendibilidad alta (×1.46)"
+  },
+  {
+   "cluster_id": 903991,
+   "titulo": "mobika suplemento articular",
+   "categoria": "Mascotas",
+   "concepto": "low",
+   "exito": 55.02,
+   "por_que": "Mascotas: el dueño dijo sí al 32% (suavizado); vendibilidad alta (×1.46)"
+  },
+  {
+   "cluster_id": 911295,
+   "titulo": "ashwan d life con invima",
+   "categoria": "Salud",
+   "concepto": "low",
+   "exito": 66.81,
+   "por_que": "Salud: el dueño dijo sí al 40% (suavizado); vendibilidad alta (×1.46); INVIMA declarado (×1.15)"
+  },
+  {
+   "cluster_id": 911388,
+   "titulo": "alcachofa compuesta cap x100 funat",
+   "categoria": "Bienestar",
+   "concepto": "high",
+   "exito": 80.57,
+   "por_que": "Bienestar: el dueño dijo sí al 56% (suavizado); vendibilidad alta (×1.46); INVIMA probable (×1.25)"
+  },
+  {
+   "cluster_id": 857065,
+   "titulo": "alma serum kit",
+   "categoria": "Belleza",
+   "concepto": "low",
+   "exito": 64.89,
+   "por_que": "Belleza: el dueño dijo sí al 41% (suavizado); vendibilidad alta (×1.46)"
+  },
+  {
+   "cluster_id": 892527,
+   "titulo": "torox vigorizante 125ml",
+   "categoria": "Sex Shop",
+   "concepto": "mid",
+   "exito": 45.43,
+   "por_que": "Adulto: sin votos en la categoría, tasa global 24%; vendibilidad alta (×1.46)"
+  },
+  {
+   "cluster_id": 909835,
+   "titulo": "vysion plus privado c",
+   "categoria": "Alimentos y Bebidas",
+   "concepto": "—",
+   "exito": 57.05,
+   "por_que": "otras categorías: el dueño dijo sí al 34% (suavizado); vendibilidad alta (×1.46)"
+  },
+  {
+   "cluster_id": 911099,
+   "titulo": "aceite esencial romero x10 ml funat",
+   "categoria": "Bienestar",
+   "concepto": "saturated",
+   "exito": 80.57,
+   "por_que": "Bienestar: el dueño dijo sí al 56% (suavizado); vendibilidad alta (×1.46); INVIMA probable (×1.25)"
+  },
+  {
+   "cluster_id": 906797,
+   "titulo": "collar abrazo eterno mascota perro",
+   "categoria": "Mascotas",
+   "concepto": "low",
+   "exito": 55.02,
+   "por_que": "Mascotas: el dueño dijo sí al 32% (suavizado); vendibilidad alta (×1.46)"
+  },
+  {
+   "cluster_id": 848501,
+   "titulo": "natural system castaño de indias 500 mg",
+   "categoria": "Salud",
+   "concepto": "—",
+   "exito": 66.81,
+   "por_que": "Salud: el dueño dijo sí al 40% (suavizado); vendibilidad alta (×1.46); INVIMA declarado (×1.15)"
+  },
+  {
+   "cluster_id": 870755,
+   "titulo": "semillas de jazmin agua luz y mil aromas",
+   "categoria": "Natural Home",
+   "concepto": "low",
+   "exito": 37.84,
+   "por_que": "Hogar: el dueño dijo sí al 19% (suavizado); vendibilidad alta (×1.46)"
+  },
+  {
+   "cluster_id": 898252,
+   "titulo": "profesional hair care-minoxidil 5%",
+   "categoria": "Belleza",
+   "concepto": "low",
+   "exito": 64.89,
+   "por_que": "Belleza: el dueño dijo sí al 41% (suavizado); vendibilidad alta (×1.46)"
+  },
+  {
+   "cluster_id": 828068,
+   "titulo": "rompecabezas metal puzzle 20 pcs iq test",
+   "categoria": "Jugueteria",
+   "concepto": "low",
+   "exito": 37.11,
+   "por_que": "Juguetería: el dueño dijo sí al 18% (suavizado); vendibilidad alta (×1.46)"
+  },
+  {
+   "cluster_id": 920545,
+   "titulo": "carduus mar con invima",
+   "categoria": "Bienestar",
+   "concepto": "low",
+   "exito": 79.23,
+   "por_que": "Bienestar: el dueño dijo sí al 56% (suavizado); vendibilidad alta (×1.46); INVIMA declarado (×1.15)"
+  },
+  {
+   "cluster_id": 783229,
+   "titulo": "pastillas goji + ginger",
+   "categoria": "Salud",
+   "concepto": "—",
+   "exito": 66.81,
+   "por_que": "Salud: el dueño dijo sí al 40% (suavizado); vendibilidad alta (×1.46); INVIMA declarado (×1.15)"
+  },
+  {
+   "cluster_id": 886366,
+   "titulo": "set interactivo y educativo infantill",
+   "categoria": "Libros",
+   "concepto": "mid",
+   "exito": 57.05,
+   "por_que": "otras categorías: el dueño dijo sí al 34% (suavizado); vendibilidad alta (×1.46)"
+  },
+  {
+   "cluster_id": 818970,
+   "titulo": "lector de código de barras bluetooth",
+   "categoria": "Tecnologia",
+   "concepto": "low",
+   "exito": 32.88,
+   "por_que": "Tecnología: el dueño dijo sí al 16% (suavizado); vendibilidad alta (×1.46)"
+  },
+  {
+   "cluster_id": 851367,
+   "titulo": "mascara de labios tratamiento",
+   "categoria": "Belleza",
+   "concepto": "low",
+   "exito": 64.89,
+   "por_que": "Belleza: el dueño dijo sí al 41% (suavizado); vendibilidad alta (×1.46)"
+  },
+  {
+   "cluster_id": 899677,
+   "titulo": "pumosan día caja x 24 sobres invima",
+   "categoria": "Bienestar",
+   "concepto": "—",
+   "exito": 79.23,
+   "por_que": "Bienestar: el dueño dijo sí al 56% (suavizado); vendibilidad alta (×1.46); INVIMA declarado (×1.15)"
+  },
+  {
+   "cluster_id": 823267,
+   "titulo": "gelivr gol",
+   "categoria": "Sex Shop",
+   "concepto": "—",
+   "exito": 45.43,
+   "por_que": "Adulto: sin votos en la categoría, tasa global 24%; vendibilidad alta (×1.46)"
+  },
+  {
+   "cluster_id": 927070,
+   "titulo": "taurine para gatos kittysupps",
+   "categoria": "Mascotas",
+   "concepto": "mid*",
+   "exito": 55.02,
+   "por_que": "Mascotas: el dueño dijo sí al 32% (suavizado); vendibilidad alta (×1.46)"
+  },
+  {
+   "cluster_id": 825369,
+   "titulo": "afilador d cadena para motosierra",
+   "categoria": "Herramientas",
+   "concepto": "low",
+   "exito": 31.33,
+   "por_que": "Herramientas: el dueño dijo sí al 15% (suavizado); vendibilidad alta (×1.46)"
+  },
+  {
+   "cluster_id": 837224,
+   "titulo": "pechera porta celular reflectiva imperme",
+   "categoria": "Vehículos",
+   "concepto": "low",
+   "exito": 31.33,
+   "por_que": "Vehículos: el dueño dijo sí al 15% (suavizado); vendibilidad alta (×1.46)"
+  },
+  {
+   "cluster_id": 899674,
+   "titulo": "pumosan noche caja x 24 sobres invima",
+   "categoria": "Bienestar",
+   "concepto": "—",
+   "exito": 79.23,
+   "por_que": "Bienestar: el dueño dijo sí al 56% (suavizado); vendibilidad alta (×1.46); INVIMA declarado (×1.15)"
+  },
+  {
+   "cluster_id": 809342,
+   "titulo": "kit regeneración capilar",
+   "categoria": "Belleza",
+   "concepto": "low",
+   "exito": 64.89,
+   "por_que": "Belleza: el dueño dijo sí al 41% (suavizado); vendibilidad alta (×1.46)"
+  },
+  {
+   "cluster_id": 878581,
+   "titulo": "pasitos monster",
+   "categoria": "Bebé",
+   "concepto": "—",
+   "exito": 28.84,
+   "por_que": "Bebé: el dueño dijo sí al 13% (suavizado); vendibilidad alta (×1.46)"
+  },
+  {
+   "cluster_id": 922381,
+   "titulo": "priv menoybiotic vil",
+   "categoria": "Alimentos y Bebidas",
+   "concepto": "—",
+   "exito": 57.05,
+   "por_que": "otras categorías: el dueño dijo sí al 34% (suavizado); vendibilidad alta (×1.46)"
+  },
+  {
+   "cluster_id": 788059,
+   "titulo": "medias terapia magnética",
+   "categoria": "Salud",
+   "concepto": "low",
+   "exito": 63.64,
+   "por_que": "Salud: el dueño dijo sí al 40% (suavizado); vendibilidad alta (×1.46)"
+  },
+  {
+   "cluster_id": 835003,
+   "titulo": "batido morado lipofiber x 500 invima",
+   "categoria": "Bienestar",
+   "concepto": "—",
+   "exito": 79.23,
+   "por_que": "Bienestar: el dueño dijo sí al 56% (suavizado); vendibilidad alta (×1.46); INVIMA declarado (×1.15)"
+  },
+  {
+   "cluster_id": 800627,
+   "titulo": "spray bucal para mascotas",
+   "categoria": "Mascotas",
+   "concepto": "mid*",
+   "exito": 55.02,
+   "por_que": "Mascotas: el dueño dijo sí al 32% (suavizado); vendibilidad alta (×1.46)"
+  },
+  {
+   "cluster_id": 918818,
+   "titulo": "kit accesorios repuestos guadaña 3 en 1",
+   "categoria": "Natural Home",
+   "concepto": "low",
+   "exito": 37.84,
+   "por_que": "Hogar: el dueño dijo sí al 19% (suavizado); vendibilidad alta (×1.46)"
+  },
+  {
+   "cluster_id": 914094,
+   "titulo": "shampo quita sal",
+   "categoria": "Belleza",
+   "concepto": "low",
+   "exito": 64.89,
+   "por_que": "Belleza: el dueño dijo sí al 41% (suavizado); vendibilidad alta (×1.46)"
+  },
+  {
+   "cluster_id": 837423,
+   "titulo": "oscal 700 gr con invima x2",
+   "categoria": "Bienestar",
+   "concepto": "—",
+   "exito": 79.23,
+   "por_que": "Bienestar: el dueño dijo sí al 56% (suavizado); vendibilidad alta (×1.46); INVIMA declarado (×1.15)"
+  },
+  {
+   "cluster_id": 881193,
+   "titulo": "dragon pop out eyes toys juguete para a",
+   "categoria": "Jugueteria",
+   "concepto": "low",
+   "exito": 37.11,
+   "por_que": "Juguetería: el dueño dijo sí al 18% (suavizado); vendibilidad alta (×1.46)"
+  },
+  {
+   "cluster_id": 844726,
+   "titulo": "combo macho k-brio",
+   "categoria": "Sex Shop",
+   "concepto": "saturated",
+   "exito": 45.43,
+   "por_que": "Adulto: sin votos en la categoría, tasa global 24%; vendibilidad alta (×1.46)"
+  },
+  {
+   "cluster_id": 843842,
+   "titulo": "pato dispensador de palillos de dientes",
+   "categoria": "Bisutería",
+   "concepto": "low",
+   "exito": 26.18,
+   "por_que": "Moda: el dueño dijo sí al 12% (suavizado); vendibilidad alta (×1.46)"
+  },
+  {
+   "cluster_id": 830645,
+   "titulo": "clarité despigmentante aclarador",
+   "categoria": "Salud",
+   "concepto": "low",
+   "exito": 63.64,
+   "por_que": "Salud: el dueño dijo sí al 40% (suavizado); vendibilidad alta (×1.46)"
+  },
+  {
+   "cluster_id": 848221,
+   "titulo": "cuchillo ultra afilado",
+   "categoria": "Otro",
+   "concepto": "—",
+   "exito": 57.05,
+   "por_que": "otras categorías: el dueño dijo sí al 34% (suavizado); vendibilidad alta (×1.46)"
+  },
+  {
+   "cluster_id": 912723,
+   "titulo": "hiptobil purgante 400 ml con invima",
+   "categoria": "Bienestar",
+   "concepto": "high",
+   "exito": 79.23,
+   "por_que": "Bienestar: el dueño dijo sí al 56% (suavizado); vendibilidad alta (×1.46); INVIMA declarado (×1.15)"
+  },
+  {
+   "cluster_id": 880752,
+   "titulo": "guante electrostático quita motas",
+   "categoria": "Mascotas",
+   "concepto": "mid",
+   "exito": 55.02,
+   "por_que": "Mascotas: el dueño dijo sí al 32% (suavizado); vendibilidad alta (×1.46)"
+  },
+  {
+   "cluster_id": 908858,
+   "titulo": "x1 kit serum activador hilos radar",
+   "categoria": "Belleza",
+   "concepto": "low",
+   "exito": 64.89,
+   "por_que": "Belleza: el dueño dijo sí al 41% (suavizado); vendibilidad alta (×1.46)"
+  },
+  {
+   "cluster_id": 878258,
+   "titulo": "spray natural para alivio de encías",
+   "categoria": "Salud",
+   "concepto": "low",
+   "exito": 63.64,
+   "por_que": "Salud: el dueño dijo sí al 40% (suavizado); vendibilidad alta (×1.46)"
+  },
+  {
+   "cluster_id": 851105,
+   "titulo": "te matcha x 100 und con invima",
+   "categoria": "Bienestar",
+   "concepto": "low",
+   "exito": 79.23,
+   "por_que": "Bienestar: el dueño dijo sí al 56% (suavizado); vendibilidad alta (×1.46); INVIMA declarado (×1.15)"
+  },
+  {
+   "cluster_id": 839781,
+   "titulo": "guia para maquina de coser x3",
+   "categoria": "Otro",
+   "concepto": "mid*",
+   "exito": 57.05,
+   "por_que": "otras categorías: el dueño dijo sí al 34% (suavizado); vendibilidad alta (×1.46)"
+  }
+ ],
+ "v1-g": [
+  {
+   "cluster_id": 827752,
+   "titulo": "gomitas potenc chontaduro dropi cup",
+   "categoria": "Bienestar",
+   "concepto": "mid",
+   "exito": 78.46,
+   "por_que": "Bienestar: el dueño dijo sí al 49% (suavizado); vendibilidad alta (×1.47); INVIMA verificado (×1.50)"
+  },
+  {
+   "cluster_id": 801396,
+   "titulo": "clorofila alogreen con invima",
+   "categoria": "Belleza",
+   "concepto": "—",
+   "exito": 61.51,
+   "por_que": "Belleza: el dueño dijo sí al 35% (suavizado); vendibilidad alta (×1.47); INVIMA declarado (×1.15)"
+  },
+  {
+   "cluster_id": 870851,
+   "titulo": "emagrass 60 discos masticables",
+   "categoria": "Salud",
+   "concepto": "low",
+   "exito": 60.5,
+   "por_que": "Salud: el dueño dijo sí al 34% (suavizado); vendibilidad alta (×1.47); INVIMA declarado (×1.15)"
+  },
+  {
+   "cluster_id": 850310,
+   "titulo": "gomas kids multivitaminico",
+   "categoria": "Bienestar",
+   "concepto": "high",
+   "exito": 78.46,
+   "por_que": "Bienestar: el dueño dijo sí al 49% (suavizado); vendibilidad alta (×1.47); INVIMA verificado (×1.50)"
+  },
+  {
+   "cluster_id": 825100,
+   "titulo": "rebanador de queso",
+   "categoria": "Importados",
+   "concepto": "low",
+   "exito": 48.94,
+   "por_que": "otras categorías: el dueño dijo sí al 27% (suavizado); vendibilidad alta (×1.47)"
+  },
+  {
+   "cluster_id": 903991,
+   "titulo": "mobika suplemento articular",
+   "categoria": "Mascotas",
+   "concepto": "low",
+   "exito": 48.46,
+   "por_que": "Mascotas: el dueño dijo sí al 27% (suavizado); vendibilidad alta (×1.47)"
+  },
+  {
+   "cluster_id": 911388,
+   "titulo": "alcachofa compuesta cap x100 funat",
+   "categoria": "Bienestar",
+   "concepto": "high",
+   "exito": 75.22,
+   "por_que": "Bienestar: el dueño dijo sí al 49% (suavizado); vendibilidad alta (×1.47); INVIMA probable (×1.25)"
+  },
+  {
+   "cluster_id": 911295,
+   "titulo": "ashwan d life con invima",
+   "categoria": "Salud",
+   "concepto": "low",
+   "exito": 60.5,
+   "por_que": "Salud: el dueño dijo sí al 34% (suavizado); vendibilidad alta (×1.47); INVIMA declarado (×1.15)"
+  },
+  {
+   "cluster_id": 857065,
+   "titulo": "alma serum kit",
+   "categoria": "Belleza",
+   "concepto": "low",
+   "exito": 58.15,
+   "por_que": "Belleza: el dueño dijo sí al 35% (suavizado); vendibilidad alta (×1.47)"
+  },
+  {
+   "cluster_id": 892527,
+   "titulo": "torox vigorizante 125ml",
+   "categoria": "Sex Shop",
+   "concepto": "mid",
+   "exito": 40.1,
+   "por_que": "Adulto: sin votos en la categoría, tasa global 21%; vendibilidad alta (×1.47)"
+  },
+  {
+   "cluster_id": 911099,
+   "titulo": "aceite esencial romero x10 ml funat",
+   "categoria": "Bienestar",
+   "concepto": "saturated",
+   "exito": 75.22,
+   "por_que": "Bienestar: el dueño dijo sí al 49% (suavizado); vendibilidad alta (×1.47); INVIMA probable (×1.25)"
+  },
+  {
+   "cluster_id": 848501,
+   "titulo": "natural system castaño de indias 500 mg",
+   "categoria": "Salud",
+   "concepto": "—",
+   "exito": 60.5,
+   "por_que": "Salud: el dueño dijo sí al 34% (suavizado); vendibilidad alta (×1.47); INVIMA declarado (×1.15)"
+  },
+  {
+   "cluster_id": 909835,
+   "titulo": "vysion plus privado c",
+   "categoria": "Alimentos y Bebidas",
+   "concepto": "—",
+   "exito": 48.94,
+   "por_que": "otras categorías: el dueño dijo sí al 27% (suavizado); vendibilidad alta (×1.47)"
+  },
+  {
+   "cluster_id": 906797,
+   "titulo": "collar abrazo eterno mascota perro",
+   "categoria": "Mascotas",
+   "concepto": "low",
+   "exito": 48.46,
+   "por_que": "Mascotas: el dueño dijo sí al 27% (suavizado); vendibilidad alta (×1.47)"
+  },
+  {
+   "cluster_id": 898252,
+   "titulo": "profesional hair care-minoxidil 5%",
+   "categoria": "Belleza",
+   "concepto": "low",
+   "exito": 58.15,
+   "por_que": "Belleza: el dueño dijo sí al 35% (suavizado); vendibilidad alta (×1.47)"
+  },
+  {
+   "cluster_id": 920545,
+   "titulo": "carduus mar con invima",
+   "categoria": "Bienestar",
+   "concepto": "low",
+   "exito": 73.63,
+   "por_que": "Bienestar: el dueño dijo sí al 49% (suavizado); vendibilidad alta (×1.47); INVIMA declarado (×1.15)"
+  },
+  {
+   "cluster_id": 870755,
+   "titulo": "semillas de jazmin agua luz y mil aromas",
+   "categoria": "Natural Home",
+   "concepto": "low",
+   "exito": 32.16,
+   "por_que": "Hogar: el dueño dijo sí al 16% (suavizado); vendibilidad alta (×1.47)"
+  },
+  {
+   "cluster_id": 828068,
+   "titulo": "rompecabezas metal puzzle 20 pcs iq test",
+   "categoria": "Jugueteria",
+   "concepto": "low",
+   "exito": 31.76,
+   "por_que": "Juguetería: el dueño dijo sí al 15% (suavizado); vendibilidad alta (×1.47)"
+  },
+  {
+   "cluster_id": 783229,
+   "titulo": "pastillas goji + ginger",
+   "categoria": "Salud",
+   "concepto": "—",
+   "exito": 60.5,
+   "por_que": "Salud: el dueño dijo sí al 34% (suavizado); vendibilidad alta (×1.47); INVIMA declarado (×1.15)"
+  },
+  {
+   "cluster_id": 899677,
+   "titulo": "pumosan día caja x 24 sobres invima",
+   "categoria": "Bienestar",
+   "concepto": "—",
+   "exito": 73.63,
+   "por_que": "Bienestar: el dueño dijo sí al 49% (suavizado); vendibilidad alta (×1.47); INVIMA declarado (×1.15)"
+  },
+  {
+   "cluster_id": 851367,
+   "titulo": "mascara de labios tratamiento",
+   "categoria": "Belleza",
+   "concepto": "low",
+   "exito": 58.15,
+   "por_que": "Belleza: el dueño dijo sí al 35% (suavizado); vendibilidad alta (×1.47)"
+  },
+  {
+   "cluster_id": 823267,
+   "titulo": "gelivr gol",
+   "categoria": "Sex Shop",
+   "concepto": "—",
+   "exito": 40.1,
+   "por_que": "Adulto: sin votos en la categoría, tasa global 21%; vendibilidad alta (×1.47)"
+  },
+  {
+   "cluster_id": 837224,
+   "titulo": "pechera porta celular reflectiva imperme",
+   "categoria": "Vehículos",
+   "concepto": "low",
+   "exito": 28.28,
+   "por_que": "Vehículos: el dueño dijo sí al 13% (suavizado); vendibilidad alta (×1.47)"
+  },
+  {
+   "cluster_id": 886366,
+   "titulo": "set interactivo y educativo infantill",
+   "categoria": "Libros",
+   "concepto": "mid",
+   "exito": 48.94,
+   "por_que": "otras categorías: el dueño dijo sí al 27% (suavizado); vendibilidad alta (×1.47)"
+  },
+  {
+   "cluster_id": 818970,
+   "titulo": "lector de código de barras bluetooth",
+   "categoria": "Tecnologia",
+   "concepto": "low",
+   "exito": 28.0,
+   "por_que": "Tecnología: el dueño dijo sí al 13% (suavizado); vendibilidad alta (×1.47)"
+  },
+  {
+   "cluster_id": 927070,
+   "titulo": "taurine para gatos kittysupps",
+   "categoria": "Mascotas",
+   "concepto": "mid*",
+   "exito": 48.46,
+   "por_que": "Mascotas: el dueño dijo sí al 27% (suavizado); vendibilidad alta (×1.47)"
+  },
+  {
+   "cluster_id": 899674,
+   "titulo": "pumosan noche caja x 24 sobres invima",
+   "categoria": "Bienestar",
+   "concepto": "—",
+   "exito": 73.63,
+   "por_que": "Bienestar: el dueño dijo sí al 49% (suavizado); vendibilidad alta (×1.47); INVIMA declarado (×1.15)"
+  },
+  {
+   "cluster_id": 878581,
+   "titulo": "pasitos monster",
+   "categoria": "Bebé",
+   "concepto": "—",
+   "exito": 27.49,
+   "por_que": "Bebé: el dueño dijo sí al 13% (suavizado); vendibilidad alta (×1.47)"
+  },
+  {
+   "cluster_id": 825369,
+   "titulo": "afilador d cadena para motosierra",
+   "categoria": "Herramientas",
+   "concepto": "low",
+   "exito": 27.32,
+   "por_que": "Herramientas: el dueño dijo sí al 13% (suavizado); vendibilidad alta (×1.47)"
+  },
+  {
+   "cluster_id": 835003,
+   "titulo": "batido morado lipofiber x 500 invima",
+   "categoria": "Bienestar",
+   "concepto": "—",
+   "exito": 73.63,
+   "por_que": "Bienestar: el dueño dijo sí al 49% (suavizado); vendibilidad alta (×1.47); INVIMA declarado (×1.15)"
+  },
+  {
+   "cluster_id": 809342,
+   "titulo": "kit regeneración capilar",
+   "categoria": "Belleza",
+   "concepto": "low",
+   "exito": 58.15,
+   "por_que": "Belleza: el dueño dijo sí al 35% (suavizado); vendibilidad alta (×1.47)"
+  },
+  {
+   "cluster_id": 788059,
+   "titulo": "medias terapia magnética",
+   "categoria": "Salud",
+   "concepto": "low",
+   "exito": 57.12,
+   "por_que": "Salud: el dueño dijo sí al 34% (suavizado); vendibilidad alta (×1.47)"
+  },
+  {
+   "cluster_id": 837423,
+   "titulo": "oscal 700 gr con invima x2",
+   "categoria": "Bienestar",
+   "concepto": "—",
+   "exito": 73.63,
+   "por_que": "Bienestar: el dueño dijo sí al 49% (suavizado); vendibilidad alta (×1.47); INVIMA declarado (×1.15)"
+  },
+  {
+   "cluster_id": 922381,
+   "titulo": "priv menoybiotic vil",
+   "categoria": "Alimentos y Bebidas",
+   "concepto": "—",
+   "exito": 48.94,
+   "por_que": "otras categorías: el dueño dijo sí al 27% (suavizado); vendibilidad alta (×1.47)"
+  },
+  {
+   "cluster_id": 800627,
+   "titulo": "spray bucal para mascotas",
+   "categoria": "Mascotas",
+   "concepto": "mid*",
+   "exito": 48.46,
+   "por_que": "Mascotas: el dueño dijo sí al 27% (suavizado); vendibilidad alta (×1.47)"
+  },
+  {
+   "cluster_id": 914094,
+   "titulo": "shampo quita sal",
+   "categoria": "Belleza",
+   "concepto": "low",
+   "exito": 58.15,
+   "por_que": "Belleza: el dueño dijo sí al 35% (suavizado); vendibilidad alta (×1.47)"
+  },
+  {
+   "cluster_id": 892847,
+   "titulo": "rastrillo deshierbe df",
+   "categoria": "Camping",
+   "concepto": "low",
+   "exito": 23.63,
+   "por_que": "Deportes: el dueño dijo sí al 11% (suavizado); vendibilidad alta (×1.47)"
+  },
+  {
+   "cluster_id": 830645,
+   "titulo": "clarité despigmentante aclarador",
+   "categoria": "Salud",
+   "concepto": "low",
+   "exito": 57.12,
+   "por_que": "Salud: el dueño dijo sí al 34% (suavizado); vendibilidad alta (×1.47)"
+  },
+  {
+   "cluster_id": 912723,
+   "titulo": "hiptobil purgante 400 ml con invima",
+   "categoria": "Bienestar",
+   "concepto": "high",
+   "exito": 73.63,
+   "por_que": "Bienestar: el dueño dijo sí al 49% (suavizado); vendibilidad alta (×1.47); INVIMA declarado (×1.15)"
+  },
+  {
+   "cluster_id": 844726,
+   "titulo": "combo macho k-brio",
+   "categoria": "Sex Shop",
+   "concepto": "saturated",
+   "exito": 40.1,
+   "por_que": "Adulto: sin votos en la categoría, tasa global 21%; vendibilidad alta (×1.47)"
+  },
+  {
+   "cluster_id": 918818,
+   "titulo": "kit accesorios repuestos guadaña 3 en 1",
+   "categoria": "Natural Home",
+   "concepto": "low",
+   "exito": 32.16,
+   "por_que": "Hogar: el dueño dijo sí al 16% (suavizado); vendibilidad alta (×1.47)"
+  },
+  {
+   "cluster_id": 881193,
+   "titulo": "dragon pop out eyes toys juguete para a",
+   "categoria": "Jugueteria",
+   "concepto": "low",
+   "exito": 31.76,
+   "por_que": "Juguetería: el dueño dijo sí al 15% (suavizado); vendibilidad alta (×1.47)"
+  },
+  {
+   "cluster_id": 851105,
+   "titulo": "te matcha x 100 und con invima",
+   "categoria": "Bienestar",
+   "concepto": "low",
+   "exito": 73.63,
+   "por_que": "Bienestar: el dueño dijo sí al 49% (suavizado); vendibilidad alta (×1.47); INVIMA declarado (×1.15)"
+  },
+  {
+   "cluster_id": 843842,
+   "titulo": "pato dispensador de palillos de dientes",
+   "categoria": "Bisutería",
+   "concepto": "low",
+   "exito": 22.1,
+   "por_que": "Moda: el dueño dijo sí al 10% (suavizado); vendibilidad alta (×1.47)"
+  },
+  {
+   "cluster_id": 908858,
+   "titulo": "x1 kit serum activador hilos radar",
+   "categoria": "Belleza",
+   "concepto": "low",
+   "exito": 58.15,
+   "por_que": "Belleza: el dueño dijo sí al 35% (suavizado); vendibilidad alta (×1.47)"
+  },
+  {
+   "cluster_id": 848221,
+   "titulo": "cuchillo ultra afilado",
+   "categoria": "Otro",
+   "concepto": "—",
+   "exito": 48.94,
+   "por_que": "otras categorías: el dueño dijo sí al 27% (suavizado); vendibilidad alta (×1.47)"
+  },
+  {
+   "cluster_id": 880752,
+   "titulo": "guante electrostático quita motas",
+   "categoria": "Mascotas",
+   "concepto": "mid",
+   "exito": 48.46,
+   "por_que": "Mascotas: el dueño dijo sí al 27% (suavizado); vendibilidad alta (×1.47)"
+  },
+  {
+   "cluster_id": 878258,
+   "titulo": "spray natural para alivio de encías",
+   "categoria": "Salud",
+   "concepto": "low",
+   "exito": 57.12,
+   "por_que": "Salud: el dueño dijo sí al 34% (suavizado); vendibilidad alta (×1.47)"
+  }
+ ],
+ "v1-g+C90/80": [
+  {
+   "cluster_id": 827752,
+   "titulo": "gomitas potenc chontaduro dropi cup",
+   "categoria": "Bienestar",
+   "concepto": "mid",
+   "exito": 78.46,
+   "por_que": "Bienestar: el dueño dijo sí al 49% (suavizado); vendibilidad alta (×1.47); INVIMA verificado (×1.50)"
+  },
+  {
+   "cluster_id": 801396,
+   "titulo": "clorofila alogreen con invima",
+   "categoria": "Belleza",
+   "concepto": "—",
+   "exito": 61.51,
+   "por_que": "Belleza: el dueño dijo sí al 35% (suavizado); vendibilidad alta (×1.47); INVIMA declarado (×1.15)"
+  },
+  {
+   "cluster_id": 870851,
+   "titulo": "emagrass 60 discos masticables",
+   "categoria": "Salud",
+   "concepto": "low",
+   "exito": 60.5,
+   "por_que": "Salud: el dueño dijo sí al 34% (suavizado); vendibilidad alta (×1.47); INVIMA declarado (×1.15)"
+  },
+  {
+   "cluster_id": 850310,
+   "titulo": "gomas kids multivitaminico",
+   "categoria": "Bienestar",
+   "concepto": "high",
+   "exito": 76.62,
+   "por_que": "Bienestar: el dueño dijo sí al 49% (suavizado); vendibilidad alta (×1.47); concepto concurrido (7–12) (×0.90); INVIMA verificado (×1.50)"
+  },
+  {
+   "cluster_id": 825100,
+   "titulo": "rebanador de queso",
+   "categoria": "Importados",
+   "concepto": "low",
+   "exito": 48.94,
+   "por_que": "otras categorías: el dueño dijo sí al 27% (suavizado); vendibilidad alta (×1.47)"
+  },
+  {
+   "cluster_id": 903991,
+   "titulo": "mobika suplemento articular",
+   "categoria": "Mascotas",
+   "concepto": "low",
+   "exito": 48.46,
+   "por_que": "Mascotas: el dueño dijo sí al 27% (suavizado); vendibilidad alta (×1.47)"
+  },
+  {
+   "cluster_id": 911295,
+   "titulo": "ashwan d life con invima",
+   "categoria": "Salud",
+   "concepto": "low",
+   "exito": 60.5,
+   "por_que": "Salud: el dueño dijo sí al 34% (suavizado); vendibilidad alta (×1.47); INVIMA declarado (×1.15)"
+  },
+  {
+   "cluster_id": 920545,
+   "titulo": "carduus mar con invima",
+   "categoria": "Bienestar",
+   "concepto": "low",
+   "exito": 73.63,
+   "por_que": "Bienestar: el dueño dijo sí al 49% (suavizado); vendibilidad alta (×1.47); INVIMA declarado (×1.15)"
+  },
+  {
+   "cluster_id": 857065,
+   "titulo": "alma serum kit",
+   "categoria": "Belleza",
+   "concepto": "low",
+   "exito": 58.15,
+   "por_que": "Belleza: el dueño dijo sí al 35% (suavizado); vendibilidad alta (×1.47)"
+  },
+  {
+   "cluster_id": 892527,
+   "titulo": "torox vigorizante 125ml",
+   "categoria": "Sex Shop",
+   "concepto": "mid",
+   "exito": 40.1,
+   "por_que": "Adulto: sin votos en la categoría, tasa global 21%; vendibilidad alta (×1.47)"
+  },
+  {
+   "cluster_id": 899677,
+   "titulo": "pumosan día caja x 24 sobres invima",
+   "categoria": "Bienestar",
+   "concepto": "—",
+   "exito": 73.63,
+   "por_que": "Bienestar: el dueño dijo sí al 49% (suavizado); vendibilidad alta (×1.47); INVIMA declarado (×1.15)"
+  },
+  {
+   "cluster_id": 848501,
+   "titulo": "natural system castaño de indias 500 mg",
+   "categoria": "Salud",
+   "concepto": "—",
+   "exito": 60.5,
+   "por_que": "Salud: el dueño dijo sí al 34% (suavizado); vendibilidad alta (×1.47); INVIMA declarado (×1.15)"
+  },
+  {
+   "cluster_id": 909835,
+   "titulo": "vysion plus privado c",
+   "categoria": "Alimentos y Bebidas",
+   "concepto": "—",
+   "exito": 48.94,
+   "por_que": "otras categorías: el dueño dijo sí al 27% (suavizado); vendibilidad alta (×1.47)"
+  },
+  {
+   "cluster_id": 906797,
+   "titulo": "collar abrazo eterno mascota perro",
+   "categoria": "Mascotas",
+   "concepto": "low",
+   "exito": 48.46,
+   "por_que": "Mascotas: el dueño dijo sí al 27% (suavizado); vendibilidad alta (×1.47)"
+  },
+  {
+   "cluster_id": 898252,
+   "titulo": "profesional hair care-minoxidil 5%",
+   "categoria": "Belleza",
+   "concepto": "low",
+   "exito": 58.15,
+   "por_que": "Belleza: el dueño dijo sí al 35% (suavizado); vendibilidad alta (×1.47)"
+  },
+  {
+   "cluster_id": 899674,
+   "titulo": "pumosan noche caja x 24 sobres invima",
+   "categoria": "Bienestar",
+   "concepto": "—",
+   "exito": 73.63,
+   "por_que": "Bienestar: el dueño dijo sí al 49% (suavizado); vendibilidad alta (×1.47); INVIMA declarado (×1.15)"
+  },
+  {
+   "cluster_id": 870755,
+   "titulo": "semillas de jazmin agua luz y mil aromas",
+   "categoria": "Natural Home",
+   "concepto": "low",
+   "exito": 32.16,
+   "por_que": "Hogar: el dueño dijo sí al 16% (suavizado); vendibilidad alta (×1.47)"
+  },
+  {
+   "cluster_id": 828068,
+   "titulo": "rompecabezas metal puzzle 20 pcs iq test",
+   "categoria": "Jugueteria",
+   "concepto": "low",
+   "exito": 31.76,
+   "por_que": "Juguetería: el dueño dijo sí al 15% (suavizado); vendibilidad alta (×1.47)"
+  },
+  {
+   "cluster_id": 783229,
+   "titulo": "pastillas goji + ginger",
+   "categoria": "Salud",
+   "concepto": "—",
+   "exito": 60.5,
+   "por_que": "Salud: el dueño dijo sí al 34% (suavizado); vendibilidad alta (×1.47); INVIMA declarado (×1.15)"
+  },
+  {
+   "cluster_id": 835003,
+   "titulo": "batido morado lipofiber x 500 invima",
+   "categoria": "Bienestar",
+   "concepto": "—",
+   "exito": 73.63,
+   "por_que": "Bienestar: el dueño dijo sí al 49% (suavizado); vendibilidad alta (×1.47); INVIMA declarado (×1.15)"
+  },
+  {
+   "cluster_id": 851367,
+   "titulo": "mascara de labios tratamiento",
+   "categoria": "Belleza",
+   "concepto": "low",
+   "exito": 58.15,
+   "por_que": "Belleza: el dueño dijo sí al 35% (suavizado); vendibilidad alta (×1.47)"
+  },
+  {
+   "cluster_id": 823267,
+   "titulo": "gelivr gol",
+   "categoria": "Sex Shop",
+   "concepto": "—",
+   "exito": 40.1,
+   "por_que": "Adulto: sin votos en la categoría, tasa global 21%; vendibilidad alta (×1.47)"
+  },
+  {
+   "cluster_id": 837224,
+   "titulo": "pechera porta celular reflectiva imperme",
+   "categoria": "Vehículos",
+   "concepto": "low",
+   "exito": 28.28,
+   "por_que": "Vehículos: el dueño dijo sí al 13% (suavizado); vendibilidad alta (×1.47)"
+  },
+  {
+   "cluster_id": 886366,
+   "titulo": "set interactivo y educativo infantill",
+   "categoria": "Libros",
+   "concepto": "mid",
+   "exito": 48.94,
+   "por_que": "otras categorías: el dueño dijo sí al 27% (suavizado); vendibilidad alta (×1.47)"
+  },
+  {
+   "cluster_id": 818970,
+   "titulo": "lector de código de barras bluetooth",
+   "categoria": "Tecnologia",
+   "concepto": "low",
+   "exito": 28.0,
+   "por_que": "Tecnología: el dueño dijo sí al 13% (suavizado); vendibilidad alta (×1.47)"
+  },
+  {
+   "cluster_id": 927070,
+   "titulo": "taurine para gatos kittysupps",
+   "categoria": "Mascotas",
+   "concepto": "mid*",
+   "exito": 48.46,
+   "por_que": "Mascotas: el dueño dijo sí al 27% (suavizado); vendibilidad alta (×1.47)"
+  },
+  {
+   "cluster_id": 837423,
+   "titulo": "oscal 700 gr con invima x2",
+   "categoria": "Bienestar",
+   "concepto": "—",
+   "exito": 73.63,
+   "por_que": "Bienestar: el dueño dijo sí al 49% (suavizado); vendibilidad alta (×1.47); INVIMA declarado (×1.15)"
+  },
+  {
+   "cluster_id": 878581,
+   "titulo": "pasitos monster",
+   "categoria": "Bebé",
+   "concepto": "—",
+   "exito": 27.49,
+   "por_que": "Bebé: el dueño dijo sí al 13% (suavizado); vendibilidad alta (×1.47)"
+  },
+  {
+   "cluster_id": 825369,
+   "titulo": "afilador d cadena para motosierra",
+   "categoria": "Herramientas",
+   "concepto": "low",
+   "exito": 27.32,
+   "por_que": "Herramientas: el dueño dijo sí al 13% (suavizado); vendibilidad alta (×1.47)"
+  },
+  {
+   "cluster_id": 851105,
+   "titulo": "te matcha x 100 und con invima",
+   "categoria": "Bienestar",
+   "concepto": "low",
+   "exito": 73.63,
+   "por_que": "Bienestar: el dueño dijo sí al 49% (suavizado); vendibilidad alta (×1.47); INVIMA declarado (×1.15)"
+  },
+  {
+   "cluster_id": 809342,
+   "titulo": "kit regeneración capilar",
+   "categoria": "Belleza",
+   "concepto": "low",
+   "exito": 58.15,
+   "por_que": "Belleza: el dueño dijo sí al 35% (suavizado); vendibilidad alta (×1.47)"
+  },
+  {
+   "cluster_id": 788059,
+   "titulo": "medias terapia magnética",
+   "categoria": "Salud",
+   "concepto": "low",
+   "exito": 57.12,
+   "por_que": "Salud: el dueño dijo sí al 34% (suavizado); vendibilidad alta (×1.47)"
+  },
+  {
+   "cluster_id": 882439,
+   "titulo": "gomitas l-argenina con invima",
+   "categoria": "Bienestar",
+   "concepto": "low",
+   "exito": 73.63,
+   "por_que": "Bienestar: el dueño dijo sí al 49% (suavizado); vendibilidad alta (×1.47); INVIMA declarado (×1.15)"
+  },
+  {
+   "cluster_id": 922381,
+   "titulo": "priv menoybiotic vil",
+   "categoria": "Alimentos y Bebidas",
+   "concepto": "—",
+   "exito": 48.94,
+   "por_que": "otras categorías: el dueño dijo sí al 27% (suavizado); vendibilidad alta (×1.47)"
+  },
+  {
+   "cluster_id": 800627,
+   "titulo": "spray bucal para mascotas",
+   "categoria": "Mascotas",
+   "concepto": "mid*",
+   "exito": 48.46,
+   "por_que": "Mascotas: el dueño dijo sí al 27% (suavizado); vendibilidad alta (×1.47)"
+  },
+  {
+   "cluster_id": 914094,
+   "titulo": "shampo quita sal",
+   "categoria": "Belleza",
+   "concepto": "low",
+   "exito": 58.15,
+   "por_que": "Belleza: el dueño dijo sí al 35% (suavizado); vendibilidad alta (×1.47)"
+  },
+  {
+   "cluster_id": 892847,
+   "titulo": "rastrillo deshierbe df",
+   "categoria": "Camping",
+   "concepto": "low",
+   "exito": 23.63,
+   "por_que": "Deportes: el dueño dijo sí al 11% (suavizado); vendibilidad alta (×1.47)"
+  },
+  {
+   "cluster_id": 830645,
+   "titulo": "clarité despigmentante aclarador",
+   "categoria": "Salud",
+   "concepto": "low",
+   "exito": 57.12,
+   "por_que": "Salud: el dueño dijo sí al 34% (suavizado); vendibilidad alta (×1.47)"
+  },
+  {
+   "cluster_id": 885026,
+   "titulo": "deos menta 550mg x100 cap garden invima",
+   "categoria": "Bienestar",
+   "concepto": "low",
+   "exito": 73.63,
+   "por_que": "Bienestar: el dueño dijo sí al 49% (suavizado); vendibilidad alta (×1.47); INVIMA declarado (×1.15)"
+  },
+  {
+   "cluster_id": 898009,
+   "titulo": "kit personal fun",
+   "categoria": "Sex Shop",
+   "concepto": "—",
+   "exito": 40.1,
+   "por_que": "Adulto: sin votos en la categoría, tasa global 21%; vendibilidad alta (×1.47)"
+  },
+  {
+   "cluster_id": 918818,
+   "titulo": "kit accesorios repuestos guadaña 3 en 1",
+   "categoria": "Natural Home",
+   "concepto": "low",
+   "exito": 32.16,
+   "por_que": "Hogar: el dueño dijo sí al 16% (suavizado); vendibilidad alta (×1.47)"
+  },
+  {
+   "cluster_id": 881193,
+   "titulo": "dragon pop out eyes toys juguete para a",
+   "categoria": "Jugueteria",
+   "concepto": "low",
+   "exito": 31.76,
+   "por_que": "Juguetería: el dueño dijo sí al 15% (suavizado); vendibilidad alta (×1.47)"
+  },
+  {
+   "cluster_id": 885046,
+   "titulo": "orégano 450 mg x 100 sof garden invima",
+   "categoria": "Bienestar",
+   "concepto": "low",
+   "exito": 73.63,
+   "por_que": "Bienestar: el dueño dijo sí al 49% (suavizado); vendibilidad alta (×1.47); INVIMA declarado (×1.15)"
+  },
+  {
+   "cluster_id": 843842,
+   "titulo": "pato dispensador de palillos de dientes",
+   "categoria": "Bisutería",
+   "concepto": "low",
+   "exito": 22.1,
+   "por_que": "Moda: el dueño dijo sí al 10% (suavizado); vendibilidad alta (×1.47)"
+  },
+  {
+   "cluster_id": 908858,
+   "titulo": "x1 kit serum activador hilos radar",
+   "categoria": "Belleza",
+   "concepto": "low",
+   "exito": 58.15,
+   "por_que": "Belleza: el dueño dijo sí al 35% (suavizado); vendibilidad alta (×1.47)"
+  },
+  {
+   "cluster_id": 848221,
+   "titulo": "cuchillo ultra afilado",
+   "categoria": "Otro",
+   "concepto": "—",
+   "exito": 48.94,
+   "por_que": "otras categorías: el dueño dijo sí al 27% (suavizado); vendibilidad alta (×1.47)"
+  },
+  {
+   "cluster_id": 880752,
+   "titulo": "guante electrostático quita motas",
+   "categoria": "Mascotas",
+   "concepto": "mid",
+   "exito": 48.46,
+   "por_que": "Mascotas: el dueño dijo sí al 27% (suavizado); vendibilidad alta (×1.47)"
+  },
+  {
+   "cluster_id": 878258,
+   "titulo": "spray natural para alivio de encías",
+   "categoria": "Salud",
+   "concepto": "low",
+   "exito": 57.12,
+   "por_que": "Salud: el dueño dijo sí al 34% (suavizado); vendibilidad alta (×1.47)"
+  }
+ ],
+ "v1-g+C85/70": [
+  {
+   "cluster_id": 827752,
+   "titulo": "gomitas potenc chontaduro dropi cup",
+   "categoria": "Bienestar",
+   "concepto": "mid",
+   "exito": 78.46,
+   "por_que": "Bienestar: el dueño dijo sí al 49% (suavizado); vendibilidad alta (×1.47); INVIMA verificado (×1.50)"
+  },
+  {
+   "cluster_id": 801396,
+   "titulo": "clorofila alogreen con invima",
+   "categoria": "Belleza",
+   "concepto": "—",
+   "exito": 61.51,
+   "por_que": "Belleza: el dueño dijo sí al 35% (suavizado); vendibilidad alta (×1.47); INVIMA declarado (×1.15)"
+  },
+  {
+   "cluster_id": 870851,
+   "titulo": "emagrass 60 discos masticables",
+   "categoria": "Salud",
+   "concepto": "low",
+   "exito": 60.5,
+   "por_que": "Salud: el dueño dijo sí al 34% (suavizado); vendibilidad alta (×1.47); INVIMA declarado (×1.15)"
+  },
+  {
+   "cluster_id": 850310,
+   "titulo": "gomas kids multivitaminico",
+   "categoria": "Bienestar",
+   "concepto": "high",
+   "exito": 75.58,
+   "por_que": "Bienestar: el dueño dijo sí al 49% (suavizado); vendibilidad alta (×1.47); concepto concurrido (7–12) (×0.85); INVIMA verificado (×1.50)"
+  },
+  {
+   "cluster_id": 825100,
+   "titulo": "rebanador de queso",
+   "categoria": "Importados",
+   "concepto": "low",
+   "exito": 48.94,
+   "por_que": "otras categorías: el dueño dijo sí al 27% (suavizado); vendibilidad alta (×1.47)"
+  },
+  {
+   "cluster_id": 903991,
+   "titulo": "mobika suplemento articular",
+   "categoria": "Mascotas",
+   "concepto": "low",
+   "exito": 48.46,
+   "por_que": "Mascotas: el dueño dijo sí al 27% (suavizado); vendibilidad alta (×1.47)"
+  },
+  {
+   "cluster_id": 911295,
+   "titulo": "ashwan d life con invima",
+   "categoria": "Salud",
+   "concepto": "low",
+   "exito": 60.5,
+   "por_que": "Salud: el dueño dijo sí al 34% (suavizado); vendibilidad alta (×1.47); INVIMA declarado (×1.15)"
+  },
+  {
+   "cluster_id": 920545,
+   "titulo": "carduus mar con invima",
+   "categoria": "Bienestar",
+   "concepto": "low",
+   "exito": 73.63,
+   "por_que": "Bienestar: el dueño dijo sí al 49% (suavizado); vendibilidad alta (×1.47); INVIMA declarado (×1.15)"
+  },
+  {
+   "cluster_id": 857065,
+   "titulo": "alma serum kit",
+   "categoria": "Belleza",
+   "concepto": "low",
+   "exito": 58.15,
+   "por_que": "Belleza: el dueño dijo sí al 35% (suavizado); vendibilidad alta (×1.47)"
+  },
+  {
+   "cluster_id": 892527,
+   "titulo": "torox vigorizante 125ml",
+   "categoria": "Sex Shop",
+   "concepto": "mid",
+   "exito": 40.1,
+   "por_que": "Adulto: sin votos en la categoría, tasa global 21%; vendibilidad alta (×1.47)"
+  },
+  {
+   "cluster_id": 899677,
+   "titulo": "pumosan día caja x 24 sobres invima",
+   "categoria": "Bienestar",
+   "concepto": "—",
+   "exito": 73.63,
+   "por_que": "Bienestar: el dueño dijo sí al 49% (suavizado); vendibilidad alta (×1.47); INVIMA declarado (×1.15)"
+  },
+  {
+   "cluster_id": 848501,
+   "titulo": "natural system castaño de indias 500 mg",
+   "categoria": "Salud",
+   "concepto": "—",
+   "exito": 60.5,
+   "por_que": "Salud: el dueño dijo sí al 34% (suavizado); vendibilidad alta (×1.47); INVIMA declarado (×1.15)"
+  },
+  {
+   "cluster_id": 909835,
+   "titulo": "vysion plus privado c",
+   "categoria": "Alimentos y Bebidas",
+   "concepto": "—",
+   "exito": 48.94,
+   "por_que": "otras categorías: el dueño dijo sí al 27% (suavizado); vendibilidad alta (×1.47)"
+  },
+  {
+   "cluster_id": 906797,
+   "titulo": "collar abrazo eterno mascota perro",
+   "categoria": "Mascotas",
+   "concepto": "low",
+   "exito": 48.46,
+   "por_que": "Mascotas: el dueño dijo sí al 27% (suavizado); vendibilidad alta (×1.47)"
+  },
+  {
+   "cluster_id": 898252,
+   "titulo": "profesional hair care-minoxidil 5%",
+   "categoria": "Belleza",
+   "concepto": "low",
+   "exito": 58.15,
+   "por_que": "Belleza: el dueño dijo sí al 35% (suavizado); vendibilidad alta (×1.47)"
+  },
+  {
+   "cluster_id": 899674,
+   "titulo": "pumosan noche caja x 24 sobres invima",
+   "categoria": "Bienestar",
+   "concepto": "—",
+   "exito": 73.63,
+   "por_que": "Bienestar: el dueño dijo sí al 49% (suavizado); vendibilidad alta (×1.47); INVIMA declarado (×1.15)"
+  },
+  {
+   "cluster_id": 870755,
+   "titulo": "semillas de jazmin agua luz y mil aromas",
+   "categoria": "Natural Home",
+   "concepto": "low",
+   "exito": 32.16,
+   "por_que": "Hogar: el dueño dijo sí al 16% (suavizado); vendibilidad alta (×1.47)"
+  },
+  {
+   "cluster_id": 828068,
+   "titulo": "rompecabezas metal puzzle 20 pcs iq test",
+   "categoria": "Jugueteria",
+   "concepto": "low",
+   "exito": 31.76,
+   "por_que": "Juguetería: el dueño dijo sí al 15% (suavizado); vendibilidad alta (×1.47)"
+  },
+  {
+   "cluster_id": 783229,
+   "titulo": "pastillas goji + ginger",
+   "categoria": "Salud",
+   "concepto": "—",
+   "exito": 60.5,
+   "por_que": "Salud: el dueño dijo sí al 34% (suavizado); vendibilidad alta (×1.47); INVIMA declarado (×1.15)"
+  },
+  {
+   "cluster_id": 835003,
+   "titulo": "batido morado lipofiber x 500 invima",
+   "categoria": "Bienestar",
+   "concepto": "—",
+   "exito": 73.63,
+   "por_que": "Bienestar: el dueño dijo sí al 49% (suavizado); vendibilidad alta (×1.47); INVIMA declarado (×1.15)"
+  },
+  {
+   "cluster_id": 851367,
+   "titulo": "mascara de labios tratamiento",
+   "categoria": "Belleza",
+   "concepto": "low",
+   "exito": 58.15,
+   "por_que": "Belleza: el dueño dijo sí al 35% (suavizado); vendibilidad alta (×1.47)"
+  },
+  {
+   "cluster_id": 823267,
+   "titulo": "gelivr gol",
+   "categoria": "Sex Shop",
+   "concepto": "—",
+   "exito": 40.1,
+   "por_que": "Adulto: sin votos en la categoría, tasa global 21%; vendibilidad alta (×1.47)"
+  },
+  {
+   "cluster_id": 837224,
+   "titulo": "pechera porta celular reflectiva imperme",
+   "categoria": "Vehículos",
+   "concepto": "low",
+   "exito": 28.28,
+   "por_que": "Vehículos: el dueño dijo sí al 13% (suavizado); vendibilidad alta (×1.47)"
+  },
+  {
+   "cluster_id": 886366,
+   "titulo": "set interactivo y educativo infantill",
+   "categoria": "Libros",
+   "concepto": "mid",
+   "exito": 48.94,
+   "por_que": "otras categorías: el dueño dijo sí al 27% (suavizado); vendibilidad alta (×1.47)"
+  },
+  {
+   "cluster_id": 818970,
+   "titulo": "lector de código de barras bluetooth",
+   "categoria": "Tecnologia",
+   "concepto": "low",
+   "exito": 28.0,
+   "por_que": "Tecnología: el dueño dijo sí al 13% (suavizado); vendibilidad alta (×1.47)"
+  },
+  {
+   "cluster_id": 927070,
+   "titulo": "taurine para gatos kittysupps",
+   "categoria": "Mascotas",
+   "concepto": "mid*",
+   "exito": 48.46,
+   "por_que": "Mascotas: el dueño dijo sí al 27% (suavizado); vendibilidad alta (×1.47)"
+  },
+  {
+   "cluster_id": 837423,
+   "titulo": "oscal 700 gr con invima x2",
+   "categoria": "Bienestar",
+   "concepto": "—",
+   "exito": 73.63,
+   "por_que": "Bienestar: el dueño dijo sí al 49% (suavizado); vendibilidad alta (×1.47); INVIMA declarado (×1.15)"
+  },
+  {
+   "cluster_id": 878581,
+   "titulo": "pasitos monster",
+   "categoria": "Bebé",
+   "concepto": "—",
+   "exito": 27.49,
+   "por_que": "Bebé: el dueño dijo sí al 13% (suavizado); vendibilidad alta (×1.47)"
+  },
+  {
+   "cluster_id": 825369,
+   "titulo": "afilador d cadena para motosierra",
+   "categoria": "Herramientas",
+   "concepto": "low",
+   "exito": 27.32,
+   "por_que": "Herramientas: el dueño dijo sí al 13% (suavizado); vendibilidad alta (×1.47)"
+  },
+  {
+   "cluster_id": 851105,
+   "titulo": "te matcha x 100 und con invima",
+   "categoria": "Bienestar",
+   "concepto": "low",
+   "exito": 73.63,
+   "por_que": "Bienestar: el dueño dijo sí al 49% (suavizado); vendibilidad alta (×1.47); INVIMA declarado (×1.15)"
+  },
+  {
+   "cluster_id": 809342,
+   "titulo": "kit regeneración capilar",
+   "categoria": "Belleza",
+   "concepto": "low",
+   "exito": 58.15,
+   "por_que": "Belleza: el dueño dijo sí al 35% (suavizado); vendibilidad alta (×1.47)"
+  },
+  {
+   "cluster_id": 788059,
+   "titulo": "medias terapia magnética",
+   "categoria": "Salud",
+   "concepto": "low",
+   "exito": 57.12,
+   "por_que": "Salud: el dueño dijo sí al 34% (suavizado); vendibilidad alta (×1.47)"
+  },
+  {
+   "cluster_id": 882439,
+   "titulo": "gomitas l-argenina con invima",
+   "categoria": "Bienestar",
+   "concepto": "low",
+   "exito": 73.63,
+   "por_que": "Bienestar: el dueño dijo sí al 49% (suavizado); vendibilidad alta (×1.47); INVIMA declarado (×1.15)"
+  },
+  {
+   "cluster_id": 922381,
+   "titulo": "priv menoybiotic vil",
+   "categoria": "Alimentos y Bebidas",
+   "concepto": "—",
+   "exito": 48.94,
+   "por_que": "otras categorías: el dueño dijo sí al 27% (suavizado); vendibilidad alta (×1.47)"
+  },
+  {
+   "cluster_id": 800627,
+   "titulo": "spray bucal para mascotas",
+   "categoria": "Mascotas",
+   "concepto": "mid*",
+   "exito": 48.46,
+   "por_que": "Mascotas: el dueño dijo sí al 27% (suavizado); vendibilidad alta (×1.47)"
+  },
+  {
+   "cluster_id": 914094,
+   "titulo": "shampo quita sal",
+   "categoria": "Belleza",
+   "concepto": "low",
+   "exito": 58.15,
+   "por_que": "Belleza: el dueño dijo sí al 35% (suavizado); vendibilidad alta (×1.47)"
+  },
+  {
+   "cluster_id": 892847,
+   "titulo": "rastrillo deshierbe df",
+   "categoria": "Camping",
+   "concepto": "low",
+   "exito": 23.63,
+   "por_que": "Deportes: el dueño dijo sí al 11% (suavizado); vendibilidad alta (×1.47)"
+  },
+  {
+   "cluster_id": 830645,
+   "titulo": "clarité despigmentante aclarador",
+   "categoria": "Salud",
+   "concepto": "low",
+   "exito": 57.12,
+   "por_que": "Salud: el dueño dijo sí al 34% (suavizado); vendibilidad alta (×1.47)"
+  },
+  {
+   "cluster_id": 885026,
+   "titulo": "deos menta 550mg x100 cap garden invima",
+   "categoria": "Bienestar",
+   "concepto": "low",
+   "exito": 73.63,
+   "por_que": "Bienestar: el dueño dijo sí al 49% (suavizado); vendibilidad alta (×1.47); INVIMA declarado (×1.15)"
+  },
+  {
+   "cluster_id": 898009,
+   "titulo": "kit personal fun",
+   "categoria": "Sex Shop",
+   "concepto": "—",
+   "exito": 40.1,
+   "por_que": "Adulto: sin votos en la categoría, tasa global 21%; vendibilidad alta (×1.47)"
+  },
+  {
+   "cluster_id": 918818,
+   "titulo": "kit accesorios repuestos guadaña 3 en 1",
+   "categoria": "Natural Home",
+   "concepto": "low",
+   "exito": 32.16,
+   "por_que": "Hogar: el dueño dijo sí al 16% (suavizado); vendibilidad alta (×1.47)"
+  },
+  {
+   "cluster_id": 881193,
+   "titulo": "dragon pop out eyes toys juguete para a",
+   "categoria": "Jugueteria",
+   "concepto": "low",
+   "exito": 31.76,
+   "por_que": "Juguetería: el dueño dijo sí al 15% (suavizado); vendibilidad alta (×1.47)"
+  },
+  {
+   "cluster_id": 885046,
+   "titulo": "orégano 450 mg x 100 sof garden invima",
+   "categoria": "Bienestar",
+   "concepto": "low",
+   "exito": 73.63,
+   "por_que": "Bienestar: el dueño dijo sí al 49% (suavizado); vendibilidad alta (×1.47); INVIMA declarado (×1.15)"
+  },
+  {
+   "cluster_id": 843842,
+   "titulo": "pato dispensador de palillos de dientes",
+   "categoria": "Bisutería",
+   "concepto": "low",
+   "exito": 22.1,
+   "por_que": "Moda: el dueño dijo sí al 10% (suavizado); vendibilidad alta (×1.47)"
+  },
+  {
+   "cluster_id": 908858,
+   "titulo": "x1 kit serum activador hilos radar",
+   "categoria": "Belleza",
+   "concepto": "low",
+   "exito": 58.15,
+   "por_que": "Belleza: el dueño dijo sí al 35% (suavizado); vendibilidad alta (×1.47)"
+  },
+  {
+   "cluster_id": 848221,
+   "titulo": "cuchillo ultra afilado",
+   "categoria": "Otro",
+   "concepto": "—",
+   "exito": 48.94,
+   "por_que": "otras categorías: el dueño dijo sí al 27% (suavizado); vendibilidad alta (×1.47)"
+  },
+  {
+   "cluster_id": 880752,
+   "titulo": "guante electrostático quita motas",
+   "categoria": "Mascotas",
+   "concepto": "mid",
+   "exito": 48.46,
+   "por_que": "Mascotas: el dueño dijo sí al 27% (suavizado); vendibilidad alta (×1.47)"
+  },
+  {
+   "cluster_id": 878258,
+   "titulo": "spray natural para alivio de encías",
+   "categoria": "Salud",
+   "concepto": "low",
+   "exito": 57.12,
+   "por_que": "Salud: el dueño dijo sí al 34% (suavizado); vendibilidad alta (×1.47)"
+  }
+ ],
+ "v1-g+C80/60": [
+  {
+   "cluster_id": 827752,
+   "titulo": "gomitas potenc chontaduro dropi cup",
+   "categoria": "Bienestar",
+   "concepto": "mid",
+   "exito": 78.46,
+   "por_que": "Bienestar: el dueño dijo sí al 49% (suavizado); vendibilidad alta (×1.47); INVIMA verificado (×1.50)"
+  },
+  {
+   "cluster_id": 801396,
+   "titulo": "clorofila alogreen con invima",
+   "categoria": "Belleza",
+   "concepto": "—",
+   "exito": 61.51,
+   "por_que": "Belleza: el dueño dijo sí al 35% (suavizado); vendibilidad alta (×1.47); INVIMA declarado (×1.15)"
+  },
+  {
+   "cluster_id": 870851,
+   "titulo": "emagrass 60 discos masticables",
+   "categoria": "Salud",
+   "concepto": "low",
+   "exito": 60.5,
+   "por_que": "Salud: el dueño dijo sí al 34% (suavizado); vendibilidad alta (×1.47); INVIMA declarado (×1.15)"
+  },
+  {
+   "cluster_id": 850310,
+   "titulo": "gomas kids multivitaminico",
+   "categoria": "Bienestar",
+   "concepto": "high",
+   "exito": 74.45,
+   "por_que": "Bienestar: el dueño dijo sí al 49% (suavizado); vendibilidad alta (×1.47); concepto concurrido (7–12) (×0.80); INVIMA verificado (×1.50)"
+  },
+  {
+   "cluster_id": 825100,
+   "titulo": "rebanador de queso",
+   "categoria": "Importados",
+   "concepto": "low",
+   "exito": 48.94,
+   "por_que": "otras categorías: el dueño dijo sí al 27% (suavizado); vendibilidad alta (×1.47)"
+  },
+  {
+   "cluster_id": 903991,
+   "titulo": "mobika suplemento articular",
+   "categoria": "Mascotas",
+   "concepto": "low",
+   "exito": 48.46,
+   "por_que": "Mascotas: el dueño dijo sí al 27% (suavizado); vendibilidad alta (×1.47)"
+  },
+  {
+   "cluster_id": 911295,
+   "titulo": "ashwan d life con invima",
+   "categoria": "Salud",
+   "concepto": "low",
+   "exito": 60.5,
+   "por_que": "Salud: el dueño dijo sí al 34% (suavizado); vendibilidad alta (×1.47); INVIMA declarado (×1.15)"
+  },
+  {
+   "cluster_id": 920545,
+   "titulo": "carduus mar con invima",
+   "categoria": "Bienestar",
+   "concepto": "low",
+   "exito": 73.63,
+   "por_que": "Bienestar: el dueño dijo sí al 49% (suavizado); vendibilidad alta (×1.47); INVIMA declarado (×1.15)"
+  },
+  {
+   "cluster_id": 857065,
+   "titulo": "alma serum kit",
+   "categoria": "Belleza",
+   "concepto": "low",
+   "exito": 58.15,
+   "por_que": "Belleza: el dueño dijo sí al 35% (suavizado); vendibilidad alta (×1.47)"
+  },
+  {
+   "cluster_id": 892527,
+   "titulo": "torox vigorizante 125ml",
+   "categoria": "Sex Shop",
+   "concepto": "mid",
+   "exito": 40.1,
+   "por_que": "Adulto: sin votos en la categoría, tasa global 21%; vendibilidad alta (×1.47)"
+  },
+  {
+   "cluster_id": 899677,
+   "titulo": "pumosan día caja x 24 sobres invima",
+   "categoria": "Bienestar",
+   "concepto": "—",
+   "exito": 73.63,
+   "por_que": "Bienestar: el dueño dijo sí al 49% (suavizado); vendibilidad alta (×1.47); INVIMA declarado (×1.15)"
+  },
+  {
+   "cluster_id": 848501,
+   "titulo": "natural system castaño de indias 500 mg",
+   "categoria": "Salud",
+   "concepto": "—",
+   "exito": 60.5,
+   "por_que": "Salud: el dueño dijo sí al 34% (suavizado); vendibilidad alta (×1.47); INVIMA declarado (×1.15)"
+  },
+  {
+   "cluster_id": 909835,
+   "titulo": "vysion plus privado c",
+   "categoria": "Alimentos y Bebidas",
+   "concepto": "—",
+   "exito": 48.94,
+   "por_que": "otras categorías: el dueño dijo sí al 27% (suavizado); vendibilidad alta (×1.47)"
+  },
+  {
+   "cluster_id": 906797,
+   "titulo": "collar abrazo eterno mascota perro",
+   "categoria": "Mascotas",
+   "concepto": "low",
+   "exito": 48.46,
+   "por_que": "Mascotas: el dueño dijo sí al 27% (suavizado); vendibilidad alta (×1.47)"
+  },
+  {
+   "cluster_id": 898252,
+   "titulo": "profesional hair care-minoxidil 5%",
+   "categoria": "Belleza",
+   "concepto": "low",
+   "exito": 58.15,
+   "por_que": "Belleza: el dueño dijo sí al 35% (suavizado); vendibilidad alta (×1.47)"
+  },
+  {
+   "cluster_id": 899674,
+   "titulo": "pumosan noche caja x 24 sobres invima",
+   "categoria": "Bienestar",
+   "concepto": "—",
+   "exito": 73.63,
+   "por_que": "Bienestar: el dueño dijo sí al 49% (suavizado); vendibilidad alta (×1.47); INVIMA declarado (×1.15)"
+  },
+  {
+   "cluster_id": 870755,
+   "titulo": "semillas de jazmin agua luz y mil aromas",
+   "categoria": "Natural Home",
+   "concepto": "low",
+   "exito": 32.16,
+   "por_que": "Hogar: el dueño dijo sí al 16% (suavizado); vendibilidad alta (×1.47)"
+  },
+  {
+   "cluster_id": 828068,
+   "titulo": "rompecabezas metal puzzle 20 pcs iq test",
+   "categoria": "Jugueteria",
+   "concepto": "low",
+   "exito": 31.76,
+   "por_que": "Juguetería: el dueño dijo sí al 15% (suavizado); vendibilidad alta (×1.47)"
+  },
+  {
+   "cluster_id": 783229,
+   "titulo": "pastillas goji + ginger",
+   "categoria": "Salud",
+   "concepto": "—",
+   "exito": 60.5,
+   "por_que": "Salud: el dueño dijo sí al 34% (suavizado); vendibilidad alta (×1.47); INVIMA declarado (×1.15)"
+  },
+  {
+   "cluster_id": 835003,
+   "titulo": "batido morado lipofiber x 500 invima",
+   "categoria": "Bienestar",
+   "concepto": "—",
+   "exito": 73.63,
+   "por_que": "Bienestar: el dueño dijo sí al 49% (suavizado); vendibilidad alta (×1.47); INVIMA declarado (×1.15)"
+  },
+  {
+   "cluster_id": 851367,
+   "titulo": "mascara de labios tratamiento",
+   "categoria": "Belleza",
+   "concepto": "low",
+   "exito": 58.15,
+   "por_que": "Belleza: el dueño dijo sí al 35% (suavizado); vendibilidad alta (×1.47)"
+  },
+  {
+   "cluster_id": 823267,
+   "titulo": "gelivr gol",
+   "categoria": "Sex Shop",
+   "concepto": "—",
+   "exito": 40.1,
+   "por_que": "Adulto: sin votos en la categoría, tasa global 21%; vendibilidad alta (×1.47)"
+  },
+  {
+   "cluster_id": 837224,
+   "titulo": "pechera porta celular reflectiva imperme",
+   "categoria": "Vehículos",
+   "concepto": "low",
+   "exito": 28.28,
+   "por_que": "Vehículos: el dueño dijo sí al 13% (suavizado); vendibilidad alta (×1.47)"
+  },
+  {
+   "cluster_id": 886366,
+   "titulo": "set interactivo y educativo infantill",
+   "categoria": "Libros",
+   "concepto": "mid",
+   "exito": 48.94,
+   "por_que": "otras categorías: el dueño dijo sí al 27% (suavizado); vendibilidad alta (×1.47)"
+  },
+  {
+   "cluster_id": 818970,
+   "titulo": "lector de código de barras bluetooth",
+   "categoria": "Tecnologia",
+   "concepto": "low",
+   "exito": 28.0,
+   "por_que": "Tecnología: el dueño dijo sí al 13% (suavizado); vendibilidad alta (×1.47)"
+  },
+  {
+   "cluster_id": 927070,
+   "titulo": "taurine para gatos kittysupps",
+   "categoria": "Mascotas",
+   "concepto": "mid*",
+   "exito": 48.46,
+   "por_que": "Mascotas: el dueño dijo sí al 27% (suavizado); vendibilidad alta (×1.47)"
+  },
+  {
+   "cluster_id": 837423,
+   "titulo": "oscal 700 gr con invima x2",
+   "categoria": "Bienestar",
+   "concepto": "—",
+   "exito": 73.63,
+   "por_que": "Bienestar: el dueño dijo sí al 49% (suavizado); vendibilidad alta (×1.47); INVIMA declarado (×1.15)"
+  },
+  {
+   "cluster_id": 878581,
+   "titulo": "pasitos monster",
+   "categoria": "Bebé",
+   "concepto": "—",
+   "exito": 27.49,
+   "por_que": "Bebé: el dueño dijo sí al 13% (suavizado); vendibilidad alta (×1.47)"
+  },
+  {
+   "cluster_id": 825369,
+   "titulo": "afilador d cadena para motosierra",
+   "categoria": "Herramientas",
+   "concepto": "low",
+   "exito": 27.32,
+   "por_que": "Herramientas: el dueño dijo sí al 13% (suavizado); vendibilidad alta (×1.47)"
+  },
+  {
+   "cluster_id": 851105,
+   "titulo": "te matcha x 100 und con invima",
+   "categoria": "Bienestar",
+   "concepto": "low",
+   "exito": 73.63,
+   "por_que": "Bienestar: el dueño dijo sí al 49% (suavizado); vendibilidad alta (×1.47); INVIMA declarado (×1.15)"
+  },
+  {
+   "cluster_id": 809342,
+   "titulo": "kit regeneración capilar",
+   "categoria": "Belleza",
+   "concepto": "low",
+   "exito": 58.15,
+   "por_que": "Belleza: el dueño dijo sí al 35% (suavizado); vendibilidad alta (×1.47)"
+  },
+  {
+   "cluster_id": 788059,
+   "titulo": "medias terapia magnética",
+   "categoria": "Salud",
+   "concepto": "low",
+   "exito": 57.12,
+   "por_que": "Salud: el dueño dijo sí al 34% (suavizado); vendibilidad alta (×1.47)"
+  },
+  {
+   "cluster_id": 882439,
+   "titulo": "gomitas l-argenina con invima",
+   "categoria": "Bienestar",
+   "concepto": "low",
+   "exito": 73.63,
+   "por_que": "Bienestar: el dueño dijo sí al 49% (suavizado); vendibilidad alta (×1.47); INVIMA declarado (×1.15)"
+  },
+  {
+   "cluster_id": 922381,
+   "titulo": "priv menoybiotic vil",
+   "categoria": "Alimentos y Bebidas",
+   "concepto": "—",
+   "exito": 48.94,
+   "por_que": "otras categorías: el dueño dijo sí al 27% (suavizado); vendibilidad alta (×1.47)"
+  },
+  {
+   "cluster_id": 800627,
+   "titulo": "spray bucal para mascotas",
+   "categoria": "Mascotas",
+   "concepto": "mid*",
+   "exito": 48.46,
+   "por_que": "Mascotas: el dueño dijo sí al 27% (suavizado); vendibilidad alta (×1.47)"
+  },
+  {
+   "cluster_id": 914094,
+   "titulo": "shampo quita sal",
+   "categoria": "Belleza",
+   "concepto": "low",
+   "exito": 58.15,
+   "por_que": "Belleza: el dueño dijo sí al 35% (suavizado); vendibilidad alta (×1.47)"
+  },
+  {
+   "cluster_id": 892847,
+   "titulo": "rastrillo deshierbe df",
+   "categoria": "Camping",
+   "concepto": "low",
+   "exito": 23.63,
+   "por_que": "Deportes: el dueño dijo sí al 11% (suavizado); vendibilidad alta (×1.47)"
+  },
+  {
+   "cluster_id": 830645,
+   "titulo": "clarité despigmentante aclarador",
+   "categoria": "Salud",
+   "concepto": "low",
+   "exito": 57.12,
+   "por_que": "Salud: el dueño dijo sí al 34% (suavizado); vendibilidad alta (×1.47)"
+  },
+  {
+   "cluster_id": 885026,
+   "titulo": "deos menta 550mg x100 cap garden invima",
+   "categoria": "Bienestar",
+   "concepto": "low",
+   "exito": 73.63,
+   "por_que": "Bienestar: el dueño dijo sí al 49% (suavizado); vendibilidad alta (×1.47); INVIMA declarado (×1.15)"
+  },
+  {
+   "cluster_id": 898009,
+   "titulo": "kit personal fun",
+   "categoria": "Sex Shop",
+   "concepto": "—",
+   "exito": 40.1,
+   "por_que": "Adulto: sin votos en la categoría, tasa global 21%; vendibilidad alta (×1.47)"
+  },
+  {
+   "cluster_id": 918818,
+   "titulo": "kit accesorios repuestos guadaña 3 en 1",
+   "categoria": "Natural Home",
+   "concepto": "low",
+   "exito": 32.16,
+   "por_que": "Hogar: el dueño dijo sí al 16% (suavizado); vendibilidad alta (×1.47)"
+  },
+  {
+   "cluster_id": 881193,
+   "titulo": "dragon pop out eyes toys juguete para a",
+   "categoria": "Jugueteria",
+   "concepto": "low",
+   "exito": 31.76,
+   "por_que": "Juguetería: el dueño dijo sí al 15% (suavizado); vendibilidad alta (×1.47)"
+  },
+  {
+   "cluster_id": 885046,
+   "titulo": "orégano 450 mg x 100 sof garden invima",
+   "categoria": "Bienestar",
+   "concepto": "low",
+   "exito": 73.63,
+   "por_que": "Bienestar: el dueño dijo sí al 49% (suavizado); vendibilidad alta (×1.47); INVIMA declarado (×1.15)"
+  },
+  {
+   "cluster_id": 843842,
+   "titulo": "pato dispensador de palillos de dientes",
+   "categoria": "Bisutería",
+   "concepto": "low",
+   "exito": 22.1,
+   "por_que": "Moda: el dueño dijo sí al 10% (suavizado); vendibilidad alta (×1.47)"
+  },
+  {
+   "cluster_id": 908858,
+   "titulo": "x1 kit serum activador hilos radar",
+   "categoria": "Belleza",
+   "concepto": "low",
+   "exito": 58.15,
+   "por_que": "Belleza: el dueño dijo sí al 35% (suavizado); vendibilidad alta (×1.47)"
+  },
+  {
+   "cluster_id": 848221,
+   "titulo": "cuchillo ultra afilado",
+   "categoria": "Otro",
+   "concepto": "—",
+   "exito": 48.94,
+   "por_que": "otras categorías: el dueño dijo sí al 27% (suavizado); vendibilidad alta (×1.47)"
+  },
+  {
+   "cluster_id": 880752,
+   "titulo": "guante electrostático quita motas",
+   "categoria": "Mascotas",
+   "concepto": "mid",
+   "exito": 48.46,
+   "por_que": "Mascotas: el dueño dijo sí al 27% (suavizado); vendibilidad alta (×1.47)"
+  },
+  {
+   "cluster_id": 878258,
+   "titulo": "spray natural para alivio de encías",
+   "categoria": "Salud",
+   "concepto": "low",
+   "exito": 57.12,
+   "por_que": "Salud: el dueño dijo sí al 34% (suavizado); vendibilidad alta (×1.47)"
+  }
+ ],
+ "v1-g+C70/50": [
+  {
+   "cluster_id": 827752,
+   "titulo": "gomitas potenc chontaduro dropi cup",
+   "categoria": "Bienestar",
+   "concepto": "mid",
+   "exito": 78.46,
+   "por_que": "Bienestar: el dueño dijo sí al 49% (suavizado); vendibilidad alta (×1.47); INVIMA verificado (×1.50)"
+  },
+  {
+   "cluster_id": 801396,
+   "titulo": "clorofila alogreen con invima",
+   "categoria": "Belleza",
+   "concepto": "—",
+   "exito": 61.51,
+   "por_que": "Belleza: el dueño dijo sí al 35% (suavizado); vendibilidad alta (×1.47); INVIMA declarado (×1.15)"
+  },
+  {
+   "cluster_id": 870851,
+   "titulo": "emagrass 60 discos masticables",
+   "categoria": "Salud",
+   "concepto": "low",
+   "exito": 60.5,
+   "por_que": "Salud: el dueño dijo sí al 34% (suavizado); vendibilidad alta (×1.47); INVIMA declarado (×1.15)"
+  },
+  {
+   "cluster_id": 920545,
+   "titulo": "carduus mar con invima",
+   "categoria": "Bienestar",
+   "concepto": "low",
+   "exito": 73.63,
+   "por_que": "Bienestar: el dueño dijo sí al 49% (suavizado); vendibilidad alta (×1.47); INVIMA declarado (×1.15)"
+  },
+  {
+   "cluster_id": 825100,
+   "titulo": "rebanador de queso",
+   "categoria": "Importados",
+   "concepto": "low",
+   "exito": 48.94,
+   "por_que": "otras categorías: el dueño dijo sí al 27% (suavizado); vendibilidad alta (×1.47)"
+  },
+  {
+   "cluster_id": 903991,
+   "titulo": "mobika suplemento articular",
+   "categoria": "Mascotas",
+   "concepto": "low",
+   "exito": 48.46,
+   "por_que": "Mascotas: el dueño dijo sí al 27% (suavizado); vendibilidad alta (×1.47)"
+  },
+  {
+   "cluster_id": 911295,
+   "titulo": "ashwan d life con invima",
+   "categoria": "Salud",
+   "concepto": "low",
+   "exito": 60.5,
+   "por_que": "Salud: el dueño dijo sí al 34% (suavizado); vendibilidad alta (×1.47); INVIMA declarado (×1.15)"
+  },
+  {
+   "cluster_id": 899677,
+   "titulo": "pumosan día caja x 24 sobres invima",
+   "categoria": "Bienestar",
+   "concepto": "—",
+   "exito": 73.63,
+   "por_que": "Bienestar: el dueño dijo sí al 49% (suavizado); vendibilidad alta (×1.47); INVIMA declarado (×1.15)"
+  },
+  {
+   "cluster_id": 857065,
+   "titulo": "alma serum kit",
+   "categoria": "Belleza",
+   "concepto": "low",
+   "exito": 58.15,
+   "por_que": "Belleza: el dueño dijo sí al 35% (suavizado); vendibilidad alta (×1.47)"
+  },
+  {
+   "cluster_id": 892527,
+   "titulo": "torox vigorizante 125ml",
+   "categoria": "Sex Shop",
+   "concepto": "mid",
+   "exito": 40.1,
+   "por_que": "Adulto: sin votos en la categoría, tasa global 21%; vendibilidad alta (×1.47)"
+  },
+  {
+   "cluster_id": 899674,
+   "titulo": "pumosan noche caja x 24 sobres invima",
+   "categoria": "Bienestar",
+   "concepto": "—",
+   "exito": 73.63,
+   "por_que": "Bienestar: el dueño dijo sí al 49% (suavizado); vendibilidad alta (×1.47); INVIMA declarado (×1.15)"
+  },
+  {
+   "cluster_id": 848501,
+   "titulo": "natural system castaño de indias 500 mg",
+   "categoria": "Salud",
+   "concepto": "—",
+   "exito": 60.5,
+   "por_que": "Salud: el dueño dijo sí al 34% (suavizado); vendibilidad alta (×1.47); INVIMA declarado (×1.15)"
+  },
+  {
+   "cluster_id": 909835,
+   "titulo": "vysion plus privado c",
+   "categoria": "Alimentos y Bebidas",
+   "concepto": "—",
+   "exito": 48.94,
+   "por_que": "otras categorías: el dueño dijo sí al 27% (suavizado); vendibilidad alta (×1.47)"
+  },
+  {
+   "cluster_id": 906797,
+   "titulo": "collar abrazo eterno mascota perro",
+   "categoria": "Mascotas",
+   "concepto": "low",
+   "exito": 48.46,
+   "por_que": "Mascotas: el dueño dijo sí al 27% (suavizado); vendibilidad alta (×1.47)"
+  },
+  {
+   "cluster_id": 898252,
+   "titulo": "profesional hair care-minoxidil 5%",
+   "categoria": "Belleza",
+   "concepto": "low",
+   "exito": 58.15,
+   "por_que": "Belleza: el dueño dijo sí al 35% (suavizado); vendibilidad alta (×1.47)"
+  },
+  {
+   "cluster_id": 835003,
+   "titulo": "batido morado lipofiber x 500 invima",
+   "categoria": "Bienestar",
+   "concepto": "—",
+   "exito": 73.63,
+   "por_que": "Bienestar: el dueño dijo sí al 49% (suavizado); vendibilidad alta (×1.47); INVIMA declarado (×1.15)"
+  },
+  {
+   "cluster_id": 870755,
+   "titulo": "semillas de jazmin agua luz y mil aromas",
+   "categoria": "Natural Home",
+   "concepto": "low",
+   "exito": 32.16,
+   "por_que": "Hogar: el dueño dijo sí al 16% (suavizado); vendibilidad alta (×1.47)"
+  },
+  {
+   "cluster_id": 828068,
+   "titulo": "rompecabezas metal puzzle 20 pcs iq test",
+   "categoria": "Jugueteria",
+   "concepto": "low",
+   "exito": 31.76,
+   "por_que": "Juguetería: el dueño dijo sí al 15% (suavizado); vendibilidad alta (×1.47)"
+  },
+  {
+   "cluster_id": 783229,
+   "titulo": "pastillas goji + ginger",
+   "categoria": "Salud",
+   "concepto": "—",
+   "exito": 60.5,
+   "por_que": "Salud: el dueño dijo sí al 34% (suavizado); vendibilidad alta (×1.47); INVIMA declarado (×1.15)"
+  },
+  {
+   "cluster_id": 837423,
+   "titulo": "oscal 700 gr con invima x2",
+   "categoria": "Bienestar",
+   "concepto": "—",
+   "exito": 73.63,
+   "por_que": "Bienestar: el dueño dijo sí al 49% (suavizado); vendibilidad alta (×1.47); INVIMA declarado (×1.15)"
+  },
+  {
+   "cluster_id": 851367,
+   "titulo": "mascara de labios tratamiento",
+   "categoria": "Belleza",
+   "concepto": "low",
+   "exito": 58.15,
+   "por_que": "Belleza: el dueño dijo sí al 35% (suavizado); vendibilidad alta (×1.47)"
+  },
+  {
+   "cluster_id": 823267,
+   "titulo": "gelivr gol",
+   "categoria": "Sex Shop",
+   "concepto": "—",
+   "exito": 40.1,
+   "por_que": "Adulto: sin votos en la categoría, tasa global 21%; vendibilidad alta (×1.47)"
+  },
+  {
+   "cluster_id": 837224,
+   "titulo": "pechera porta celular reflectiva imperme",
+   "categoria": "Vehículos",
+   "concepto": "low",
+   "exito": 28.28,
+   "por_que": "Vehículos: el dueño dijo sí al 13% (suavizado); vendibilidad alta (×1.47)"
+  },
+  {
+   "cluster_id": 886366,
+   "titulo": "set interactivo y educativo infantill",
+   "categoria": "Libros",
+   "concepto": "mid",
+   "exito": 48.94,
+   "por_que": "otras categorías: el dueño dijo sí al 27% (suavizado); vendibilidad alta (×1.47)"
+  },
+  {
+   "cluster_id": 818970,
+   "titulo": "lector de código de barras bluetooth",
+   "categoria": "Tecnologia",
+   "concepto": "low",
+   "exito": 28.0,
+   "por_que": "Tecnología: el dueño dijo sí al 13% (suavizado); vendibilidad alta (×1.47)"
+  },
+  {
+   "cluster_id": 927070,
+   "titulo": "taurine para gatos kittysupps",
+   "categoria": "Mascotas",
+   "concepto": "mid*",
+   "exito": 48.46,
+   "por_que": "Mascotas: el dueño dijo sí al 27% (suavizado); vendibilidad alta (×1.47)"
+  },
+  {
+   "cluster_id": 851105,
+   "titulo": "te matcha x 100 und con invima",
+   "categoria": "Bienestar",
+   "concepto": "low",
+   "exito": 73.63,
+   "por_que": "Bienestar: el dueño dijo sí al 49% (suavizado); vendibilidad alta (×1.47); INVIMA declarado (×1.15)"
+  },
+  {
+   "cluster_id": 878581,
+   "titulo": "pasitos monster",
+   "categoria": "Bebé",
+   "concepto": "—",
+   "exito": 27.49,
+   "por_que": "Bebé: el dueño dijo sí al 13% (suavizado); vendibilidad alta (×1.47)"
+  },
+  {
+   "cluster_id": 825369,
+   "titulo": "afilador d cadena para motosierra",
+   "categoria": "Herramientas",
+   "concepto": "low",
+   "exito": 27.32,
+   "por_que": "Herramientas: el dueño dijo sí al 13% (suavizado); vendibilidad alta (×1.47)"
+  },
+  {
+   "cluster_id": 882439,
+   "titulo": "gomitas l-argenina con invima",
+   "categoria": "Bienestar",
+   "concepto": "low",
+   "exito": 73.63,
+   "por_que": "Bienestar: el dueño dijo sí al 49% (suavizado); vendibilidad alta (×1.47); INVIMA declarado (×1.15)"
+  },
+  {
+   "cluster_id": 809342,
+   "titulo": "kit regeneración capilar",
+   "categoria": "Belleza",
+   "concepto": "low",
+   "exito": 58.15,
+   "por_que": "Belleza: el dueño dijo sí al 35% (suavizado); vendibilidad alta (×1.47)"
+  },
+  {
+   "cluster_id": 788059,
+   "titulo": "medias terapia magnética",
+   "categoria": "Salud",
+   "concepto": "low",
+   "exito": 57.12,
+   "por_que": "Salud: el dueño dijo sí al 34% (suavizado); vendibilidad alta (×1.47)"
+  },
+  {
+   "cluster_id": 885026,
+   "titulo": "deos menta 550mg x100 cap garden invima",
+   "categoria": "Bienestar",
+   "concepto": "low",
+   "exito": 73.63,
+   "por_que": "Bienestar: el dueño dijo sí al 49% (suavizado); vendibilidad alta (×1.47); INVIMA declarado (×1.15)"
+  },
+  {
+   "cluster_id": 922381,
+   "titulo": "priv menoybiotic vil",
+   "categoria": "Alimentos y Bebidas",
+   "concepto": "—",
+   "exito": 48.94,
+   "por_que": "otras categorías: el dueño dijo sí al 27% (suavizado); vendibilidad alta (×1.47)"
+  },
+  {
+   "cluster_id": 800627,
+   "titulo": "spray bucal para mascotas",
+   "categoria": "Mascotas",
+   "concepto": "mid*",
+   "exito": 48.46,
+   "por_que": "Mascotas: el dueño dijo sí al 27% (suavizado); vendibilidad alta (×1.47)"
+  },
+  {
+   "cluster_id": 914094,
+   "titulo": "shampo quita sal",
+   "categoria": "Belleza",
+   "concepto": "low",
+   "exito": 58.15,
+   "por_que": "Belleza: el dueño dijo sí al 35% (suavizado); vendibilidad alta (×1.47)"
+  },
+  {
+   "cluster_id": 892847,
+   "titulo": "rastrillo deshierbe df",
+   "categoria": "Camping",
+   "concepto": "low",
+   "exito": 23.63,
+   "por_que": "Deportes: el dueño dijo sí al 11% (suavizado); vendibilidad alta (×1.47)"
+  },
+  {
+   "cluster_id": 830645,
+   "titulo": "clarité despigmentante aclarador",
+   "categoria": "Salud",
+   "concepto": "low",
+   "exito": 57.12,
+   "por_que": "Salud: el dueño dijo sí al 34% (suavizado); vendibilidad alta (×1.47)"
+  },
+  {
+   "cluster_id": 885046,
+   "titulo": "orégano 450 mg x 100 sof garden invima",
+   "categoria": "Bienestar",
+   "concepto": "low",
+   "exito": 73.63,
+   "por_que": "Bienestar: el dueño dijo sí al 49% (suavizado); vendibilidad alta (×1.47); INVIMA declarado (×1.15)"
+  },
+  {
+   "cluster_id": 898009,
+   "titulo": "kit personal fun",
+   "categoria": "Sex Shop",
+   "concepto": "—",
+   "exito": 40.1,
+   "por_que": "Adulto: sin votos en la categoría, tasa global 21%; vendibilidad alta (×1.47)"
+  },
+  {
+   "cluster_id": 918818,
+   "titulo": "kit accesorios repuestos guadaña 3 en 1",
+   "categoria": "Natural Home",
+   "concepto": "low",
+   "exito": 32.16,
+   "por_que": "Hogar: el dueño dijo sí al 16% (suavizado); vendibilidad alta (×1.47)"
+  },
+  {
+   "cluster_id": 881193,
+   "titulo": "dragon pop out eyes toys juguete para a",
+   "categoria": "Jugueteria",
+   "concepto": "low",
+   "exito": 31.76,
+   "por_que": "Juguetería: el dueño dijo sí al 15% (suavizado); vendibilidad alta (×1.47)"
+  },
+  {
+   "cluster_id": 831346,
+   "titulo": "betacaroteno con registro invima",
+   "categoria": "Bienestar",
+   "concepto": "mid",
+   "exito": 73.63,
+   "por_que": "Bienestar: el dueño dijo sí al 49% (suavizado); vendibilidad alta (×1.47); INVIMA declarado (×1.15)"
+  },
+  {
+   "cluster_id": 843842,
+   "titulo": "pato dispensador de palillos de dientes",
+   "categoria": "Bisutería",
+   "concepto": "low",
+   "exito": 22.1,
+   "por_que": "Moda: el dueño dijo sí al 10% (suavizado); vendibilidad alta (×1.47)"
+  },
+  {
+   "cluster_id": 908858,
+   "titulo": "x1 kit serum activador hilos radar",
+   "categoria": "Belleza",
+   "concepto": "low",
+   "exito": 58.15,
+   "por_que": "Belleza: el dueño dijo sí al 35% (suavizado); vendibilidad alta (×1.47)"
+  },
+  {
+   "cluster_id": 848221,
+   "titulo": "cuchillo ultra afilado",
+   "categoria": "Otro",
+   "concepto": "—",
+   "exito": 48.94,
+   "por_que": "otras categorías: el dueño dijo sí al 27% (suavizado); vendibilidad alta (×1.47)"
+  },
+  {
+   "cluster_id": 880752,
+   "titulo": "guante electrostático quita motas",
+   "categoria": "Mascotas",
+   "concepto": "mid",
+   "exito": 48.46,
+   "por_que": "Mascotas: el dueño dijo sí al 27% (suavizado); vendibilidad alta (×1.47)"
+  },
+  {
+   "cluster_id": 878258,
+   "titulo": "spray natural para alivio de encías",
+   "categoria": "Salud",
+   "concepto": "low",
+   "exito": 57.12,
+   "por_que": "Salud: el dueño dijo sí al 34% (suavizado); vendibilidad alta (×1.47)"
+  }
+ ],
+ "v0.1+C70/50": [
+  {
+   "cluster_id": 827752,
+   "titulo": "gomitas potenc chontaduro dropi cup",
+   "categoria": "Bienestar",
+   "concepto": "mid",
+   "exito": 83.27,
+   "por_que": "Bienestar: el dueño dijo sí al 56% (suavizado); vendibilidad alta (×1.46); INVIMA verificado (×1.50)"
+  },
+  {
+   "cluster_id": 801396,
+   "titulo": "clorofila alogreen con invima",
+   "categoria": "Belleza",
+   "concepto": "—",
+   "exito": 68.01,
+   "por_que": "Belleza: el dueño dijo sí al 41% (suavizado); vendibilidad alta (×1.46); INVIMA declarado (×1.15)"
+  },
+  {
+   "cluster_id": 870851,
+   "titulo": "emagrass 60 discos masticables",
+   "categoria": "Salud",
+   "concepto": "low",
+   "exito": 66.81,
+   "por_que": "Salud: el dueño dijo sí al 40% (suavizado); vendibilidad alta (×1.46); INVIMA declarado (×1.15)"
+  },
+  {
+   "cluster_id": 825100,
+   "titulo": "rebanador de queso",
+   "categoria": "Importados",
+   "concepto": "low",
+   "exito": 57.05,
+   "por_que": "otras categorías: el dueño dijo sí al 34% (suavizado); vendibilidad alta (×1.46)"
+  },
+  {
+   "cluster_id": 920545,
+   "titulo": "carduus mar con invima",
+   "categoria": "Bienestar",
+   "concepto": "low",
+   "exito": 79.23,
+   "por_que": "Bienestar: el dueño dijo sí al 56% (suavizado); vendibilidad alta (×1.46); INVIMA declarado (×1.15)"
+  },
+  {
+   "cluster_id": 903991,
+   "titulo": "mobika suplemento articular",
+   "categoria": "Mascotas",
+   "concepto": "low",
+   "exito": 55.02,
+   "por_que": "Mascotas: el dueño dijo sí al 32% (suavizado); vendibilidad alta (×1.46)"
+  },
+  {
+   "cluster_id": 911295,
+   "titulo": "ashwan d life con invima",
+   "categoria": "Salud",
+   "concepto": "low",
+   "exito": 66.81,
+   "por_que": "Salud: el dueño dijo sí al 40% (suavizado); vendibilidad alta (×1.46); INVIMA declarado (×1.15)"
+  },
+  {
+   "cluster_id": 857065,
+   "titulo": "alma serum kit",
+   "categoria": "Belleza",
+   "concepto": "low",
+   "exito": 64.89,
+   "por_que": "Belleza: el dueño dijo sí al 41% (suavizado); vendibilidad alta (×1.46)"
+  },
+  {
+   "cluster_id": 899677,
+   "titulo": "pumosan día caja x 24 sobres invima",
+   "categoria": "Bienestar",
+   "concepto": "—",
+   "exito": 79.23,
+   "por_que": "Bienestar: el dueño dijo sí al 56% (suavizado); vendibilidad alta (×1.46); INVIMA declarado (×1.15)"
+  },
+  {
+   "cluster_id": 892527,
+   "titulo": "torox vigorizante 125ml",
+   "categoria": "Sex Shop",
+   "concepto": "mid",
+   "exito": 45.43,
+   "por_que": "Adulto: sin votos en la categoría, tasa global 24%; vendibilidad alta (×1.46)"
+  },
+  {
+   "cluster_id": 909835,
+   "titulo": "vysion plus privado c",
+   "categoria": "Alimentos y Bebidas",
+   "concepto": "—",
+   "exito": 57.05,
+   "por_que": "otras categorías: el dueño dijo sí al 34% (suavizado); vendibilidad alta (×1.46)"
+  },
+  {
+   "cluster_id": 899674,
+   "titulo": "pumosan noche caja x 24 sobres invima",
+   "categoria": "Bienestar",
+   "concepto": "—",
+   "exito": 79.23,
+   "por_que": "Bienestar: el dueño dijo sí al 56% (suavizado); vendibilidad alta (×1.46); INVIMA declarado (×1.15)"
+  },
+  {
+   "cluster_id": 906797,
+   "titulo": "collar abrazo eterno mascota perro",
+   "categoria": "Mascotas",
+   "concepto": "low",
+   "exito": 55.02,
+   "por_que": "Mascotas: el dueño dijo sí al 32% (suavizado); vendibilidad alta (×1.46)"
+  },
+  {
+   "cluster_id": 848501,
+   "titulo": "natural system castaño de indias 500 mg",
+   "categoria": "Salud",
+   "concepto": "—",
+   "exito": 66.81,
+   "por_que": "Salud: el dueño dijo sí al 40% (suavizado); vendibilidad alta (×1.46); INVIMA declarado (×1.15)"
+  },
+  {
+   "cluster_id": 870755,
+   "titulo": "semillas de jazmin agua luz y mil aromas",
+   "categoria": "Natural Home",
+   "concepto": "low",
+   "exito": 37.84,
+   "por_que": "Hogar: el dueño dijo sí al 19% (suavizado); vendibilidad alta (×1.46)"
+  },
+  {
+   "cluster_id": 898252,
+   "titulo": "profesional hair care-minoxidil 5%",
+   "categoria": "Belleza",
+   "concepto": "low",
+   "exito": 64.89,
+   "por_que": "Belleza: el dueño dijo sí al 41% (suavizado); vendibilidad alta (×1.46)"
+  },
+  {
+   "cluster_id": 828068,
+   "titulo": "rompecabezas metal puzzle 20 pcs iq test",
+   "categoria": "Jugueteria",
+   "concepto": "low",
+   "exito": 37.11,
+   "por_que": "Juguetería: el dueño dijo sí al 18% (suavizado); vendibilidad alta (×1.46)"
+  },
+  {
+   "cluster_id": 835003,
+   "titulo": "batido morado lipofiber x 500 invima",
+   "categoria": "Bienestar",
+   "concepto": "—",
+   "exito": 79.23,
+   "por_que": "Bienestar: el dueño dijo sí al 56% (suavizado); vendibilidad alta (×1.46); INVIMA declarado (×1.15)"
+  },
+  {
+   "cluster_id": 783229,
+   "titulo": "pastillas goji + ginger",
+   "categoria": "Salud",
+   "concepto": "—",
+   "exito": 66.81,
+   "por_que": "Salud: el dueño dijo sí al 40% (suavizado); vendibilidad alta (×1.46); INVIMA declarado (×1.15)"
+  },
+  {
+   "cluster_id": 886366,
+   "titulo": "set interactivo y educativo infantill",
+   "categoria": "Libros",
+   "concepto": "mid",
+   "exito": 57.05,
+   "por_que": "otras categorías: el dueño dijo sí al 34% (suavizado); vendibilidad alta (×1.46)"
+  },
+  {
+   "cluster_id": 818970,
+   "titulo": "lector de código de barras bluetooth",
+   "categoria": "Tecnologia",
+   "concepto": "low",
+   "exito": 32.88,
+   "por_que": "Tecnología: el dueño dijo sí al 16% (suavizado); vendibilidad alta (×1.46)"
+  },
+  {
+   "cluster_id": 851367,
+   "titulo": "mascara de labios tratamiento",
+   "categoria": "Belleza",
+   "concepto": "low",
+   "exito": 64.89,
+   "por_que": "Belleza: el dueño dijo sí al 41% (suavizado); vendibilidad alta (×1.46)"
+  },
+  {
+   "cluster_id": 837423,
+   "titulo": "oscal 700 gr con invima x2",
+   "categoria": "Bienestar",
+   "concepto": "—",
+   "exito": 79.23,
+   "por_que": "Bienestar: el dueño dijo sí al 56% (suavizado); vendibilidad alta (×1.46); INVIMA declarado (×1.15)"
+  },
+  {
+   "cluster_id": 823267,
+   "titulo": "gelivr gol",
+   "categoria": "Sex Shop",
+   "concepto": "—",
+   "exito": 45.43,
+   "por_que": "Adulto: sin votos en la categoría, tasa global 24%; vendibilidad alta (×1.46)"
+  },
+  {
+   "cluster_id": 927070,
+   "titulo": "taurine para gatos kittysupps",
+   "categoria": "Mascotas",
+   "concepto": "mid*",
+   "exito": 55.02,
+   "por_que": "Mascotas: el dueño dijo sí al 32% (suavizado); vendibilidad alta (×1.46)"
+  },
+  {
+   "cluster_id": 825369,
+   "titulo": "afilador d cadena para motosierra",
+   "categoria": "Herramientas",
+   "concepto": "low",
+   "exito": 31.33,
+   "por_que": "Herramientas: el dueño dijo sí al 15% (suavizado); vendibilidad alta (×1.46)"
+  },
+  {
+   "cluster_id": 837224,
+   "titulo": "pechera porta celular reflectiva imperme",
+   "categoria": "Vehículos",
+   "concepto": "low",
+   "exito": 31.33,
+   "por_que": "Vehículos: el dueño dijo sí al 15% (suavizado); vendibilidad alta (×1.46)"
+  },
+  {
+   "cluster_id": 851105,
+   "titulo": "te matcha x 100 und con invima",
+   "categoria": "Bienestar",
+   "concepto": "low",
+   "exito": 79.23,
+   "por_que": "Bienestar: el dueño dijo sí al 56% (suavizado); vendibilidad alta (×1.46); INVIMA declarado (×1.15)"
+  },
+  {
+   "cluster_id": 809342,
+   "titulo": "kit regeneración capilar",
+   "categoria": "Belleza",
+   "concepto": "low",
+   "exito": 64.89,
+   "por_que": "Belleza: el dueño dijo sí al 41% (suavizado); vendibilidad alta (×1.46)"
+  },
+  {
+   "cluster_id": 878581,
+   "titulo": "pasitos monster",
+   "categoria": "Bebé",
+   "concepto": "—",
+   "exito": 28.84,
+   "por_que": "Bebé: el dueño dijo sí al 13% (suavizado); vendibilidad alta (×1.46)"
+  },
+  {
+   "cluster_id": 922381,
+   "titulo": "priv menoybiotic vil",
+   "categoria": "Alimentos y Bebidas",
+   "concepto": "—",
+   "exito": 57.05,
+   "por_que": "otras categorías: el dueño dijo sí al 34% (suavizado); vendibilidad alta (×1.46)"
+  },
+  {
+   "cluster_id": 788059,
+   "titulo": "medias terapia magnética",
+   "categoria": "Salud",
+   "concepto": "low",
+   "exito": 63.64,
+   "por_que": "Salud: el dueño dijo sí al 40% (suavizado); vendibilidad alta (×1.46)"
+  },
+  {
+   "cluster_id": 882439,
+   "titulo": "gomitas l-argenina con invima",
+   "categoria": "Bienestar",
+   "concepto": "low",
+   "exito": 79.23,
+   "por_que": "Bienestar: el dueño dijo sí al 56% (suavizado); vendibilidad alta (×1.46); INVIMA declarado (×1.15)"
+  },
+  {
+   "cluster_id": 800627,
+   "titulo": "spray bucal para mascotas",
+   "categoria": "Mascotas",
+   "concepto": "mid*",
+   "exito": 55.02,
+   "por_que": "Mascotas: el dueño dijo sí al 32% (suavizado); vendibilidad alta (×1.46)"
+  },
+  {
+   "cluster_id": 918818,
+   "titulo": "kit accesorios repuestos guadaña 3 en 1",
+   "categoria": "Natural Home",
+   "concepto": "low",
+   "exito": 37.84,
+   "por_que": "Hogar: el dueño dijo sí al 19% (suavizado); vendibilidad alta (×1.46)"
+  },
+  {
+   "cluster_id": 914094,
+   "titulo": "shampo quita sal",
+   "categoria": "Belleza",
+   "concepto": "low",
+   "exito": 64.89,
+   "por_que": "Belleza: el dueño dijo sí al 41% (suavizado); vendibilidad alta (×1.46)"
+  },
+  {
+   "cluster_id": 885026,
+   "titulo": "deos menta 550mg x100 cap garden invima",
+   "categoria": "Bienestar",
+   "concepto": "low",
+   "exito": 79.23,
+   "por_que": "Bienestar: el dueño dijo sí al 56% (suavizado); vendibilidad alta (×1.46); INVIMA declarado (×1.15)"
+  },
+  {
+   "cluster_id": 881193,
+   "titulo": "dragon pop out eyes toys juguete para a",
+   "categoria": "Jugueteria",
+   "concepto": "low",
+   "exito": 37.11,
+   "por_que": "Juguetería: el dueño dijo sí al 18% (suavizado); vendibilidad alta (×1.46)"
+  },
+  {
+   "cluster_id": 898009,
+   "titulo": "kit personal fun",
+   "categoria": "Sex Shop",
+   "concepto": "—",
+   "exito": 45.43,
+   "por_que": "Adulto: sin votos en la categoría, tasa global 24%; vendibilidad alta (×1.46)"
+  },
+  {
+   "cluster_id": 843842,
+   "titulo": "pato dispensador de palillos de dientes",
+   "categoria": "Bisutería",
+   "concepto": "low",
+   "exito": 26.18,
+   "por_que": "Moda: el dueño dijo sí al 12% (suavizado); vendibilidad alta (×1.46)"
+  },
+  {
+   "cluster_id": 830645,
+   "titulo": "clarité despigmentante aclarador",
+   "categoria": "Salud",
+   "concepto": "low",
+   "exito": 63.64,
+   "por_que": "Salud: el dueño dijo sí al 40% (suavizado); vendibilidad alta (×1.46)"
+  },
+  {
+   "cluster_id": 848221,
+   "titulo": "cuchillo ultra afilado",
+   "categoria": "Otro",
+   "concepto": "—",
+   "exito": 57.05,
+   "por_que": "otras categorías: el dueño dijo sí al 34% (suavizado); vendibilidad alta (×1.46)"
+  },
+  {
+   "cluster_id": 885046,
+   "titulo": "orégano 450 mg x 100 sof garden invima",
+   "categoria": "Bienestar",
+   "concepto": "low",
+   "exito": 79.23,
+   "por_que": "Bienestar: el dueño dijo sí al 56% (suavizado); vendibilidad alta (×1.46); INVIMA declarado (×1.15)"
+  },
+  {
+   "cluster_id": 880752,
+   "titulo": "guante electrostático quita motas",
+   "categoria": "Mascotas",
+   "concepto": "mid",
+   "exito": 55.02,
+   "por_que": "Mascotas: el dueño dijo sí al 32% (suavizado); vendibilidad alta (×1.46)"
+  },
+  {
+   "cluster_id": 908858,
+   "titulo": "x1 kit serum activador hilos radar",
+   "categoria": "Belleza",
+   "concepto": "low",
+   "exito": 64.89,
+   "por_que": "Belleza: el dueño dijo sí al 41% (suavizado); vendibilidad alta (×1.46)"
+  },
+  {
+   "cluster_id": 878258,
+   "titulo": "spray natural para alivio de encías",
+   "categoria": "Salud",
+   "concepto": "low",
+   "exito": 63.64,
+   "por_que": "Salud: el dueño dijo sí al 40% (suavizado); vendibilidad alta (×1.46)"
+  },
+  {
+   "cluster_id": 831346,
+   "titulo": "betacaroteno con registro invima",
+   "categoria": "Bienestar",
+   "concepto": "mid",
+   "exito": 79.23,
+   "por_que": "Bienestar: el dueño dijo sí al 56% (suavizado); vendibilidad alta (×1.46); INVIMA declarado (×1.15)"
+  },
+  {
+   "cluster_id": 839781,
+   "titulo": "guia para maquina de coser x3",
+   "categoria": "Otro",
+   "concepto": "mid*",
+   "exito": 57.05,
+   "por_que": "otras categorías: el dueño dijo sí al 34% (suavizado); vendibilidad alta (×1.46)"
+  }
+ ],
+ "v1-g+Ccal": [
+  {
+   "cluster_id": 920545,
+   "titulo": "carduus mar con invima",
+   "categoria": "Bienestar",
+   "concepto": "low",
+   "exito": 79.21,
+   "por_que": "Bienestar: el dueño dijo sí al 49% (suavizado); vendibilidad alta (×1.47); concepto con pocos proveedores (×1.36); INVIMA declarado (×1.15)"
+  },
+  {
+   "cluster_id": 870851,
+   "titulo": "emagrass 60 discos masticables",
+   "categoria": "Salud",
+   "concepto": "low",
+   "exito": 67.64,
+   "por_que": "Salud: el dueño dijo sí al 34% (suavizado); vendibilidad alta (×1.47); concepto con pocos proveedores (×1.36); INVIMA declarado (×1.15)"
+  },
+  {
+   "cluster_id": 857065,
+   "titulo": "alma serum kit",
+   "categoria": "Belleza",
+   "concepto": "low",
+   "exito": 65.47,
+   "por_que": "Belleza: el dueño dijo sí al 35% (suavizado); vendibilidad alta (×1.47); concepto con pocos proveedores (×1.36)"
+  },
+  {
+   "cluster_id": 825100,
+   "titulo": "rebanador de queso",
+   "categoria": "Importados",
+   "concepto": "low",
+   "exito": 56.68,
+   "por_que": "otras categorías: el dueño dijo sí al 27% (suavizado); vendibilidad alta (×1.47); concepto con pocos proveedores (×1.36)"
+  },
+  {
+   "cluster_id": 903991,
+   "titulo": "mobika suplemento articular",
+   "categoria": "Mascotas",
+   "concepto": "low",
+   "exito": 56.2,
+   "por_que": "Mascotas: el dueño dijo sí al 27% (suavizado); vendibilidad alta (×1.47); concepto con pocos proveedores (×1.36)"
+  },
+  {
+   "cluster_id": 851105,
+   "titulo": "te matcha x 100 und con invima",
+   "categoria": "Bienestar",
+   "concepto": "low",
+   "exito": 79.21,
+   "por_que": "Bienestar: el dueño dijo sí al 49% (suavizado); vendibilidad alta (×1.47); concepto con pocos proveedores (×1.36); INVIMA declarado (×1.15)"
+  },
+  {
+   "cluster_id": 911295,
+   "titulo": "ashwan d life con invima",
+   "categoria": "Salud",
+   "concepto": "low",
+   "exito": 67.64,
+   "por_que": "Salud: el dueño dijo sí al 34% (suavizado); vendibilidad alta (×1.47); concepto con pocos proveedores (×1.36); INVIMA declarado (×1.15)"
+  },
+  {
+   "cluster_id": 900580,
+   "titulo": "the unicorn rider 2x1 aceite y suplement",
+   "categoria": "Sex Shop",
+   "concepto": "low",
+   "exito": 47.75,
+   "por_que": "Adulto: sin votos en la categoría, tasa global 21%; vendibilidad alta (×1.47); concepto con pocos proveedores (×1.36)"
+  },
+  {
+   "cluster_id": 898252,
+   "titulo": "profesional hair care-minoxidil 5%",
+   "categoria": "Belleza",
+   "concepto": "low",
+   "exito": 65.47,
+   "por_que": "Belleza: el dueño dijo sí al 35% (suavizado); vendibilidad alta (×1.47); concepto con pocos proveedores (×1.36)"
+  },
+  {
+   "cluster_id": 882439,
+   "titulo": "gomitas l-argenina con invima",
+   "categoria": "Bienestar",
+   "concepto": "low",
+   "exito": 79.21,
+   "por_que": "Bienestar: el dueño dijo sí al 49% (suavizado); vendibilidad alta (×1.47); concepto con pocos proveedores (×1.36); INVIMA declarado (×1.15)"
+  },
+  {
+   "cluster_id": 892073,
+   "titulo": "pets vision x 10ml lm",
+   "categoria": "Otro",
+   "concepto": "low",
+   "exito": 56.68,
+   "por_que": "otras categorías: el dueño dijo sí al 27% (suavizado); vendibilidad alta (×1.47); concepto con pocos proveedores (×1.36)"
+  },
+  {
+   "cluster_id": 906797,
+   "titulo": "collar abrazo eterno mascota perro",
+   "categoria": "Mascotas",
+   "concepto": "low",
+   "exito": 56.2,
+   "por_que": "Mascotas: el dueño dijo sí al 27% (suavizado); vendibilidad alta (×1.47); concepto con pocos proveedores (×1.36)"
+  },
+  {
+   "cluster_id": 885026,
+   "titulo": "deos menta 550mg x100 cap garden invima",
+   "categoria": "Bienestar",
+   "concepto": "low",
+   "exito": 79.21,
+   "por_que": "Bienestar: el dueño dijo sí al 49% (suavizado); vendibilidad alta (×1.47); concepto con pocos proveedores (×1.36); INVIMA declarado (×1.15)"
+  },
+  {
+   "cluster_id": 870755,
+   "titulo": "semillas de jazmin agua luz y mil aromas",
+   "categoria": "Natural Home",
+   "concepto": "low",
+   "exito": 39.28,
+   "por_que": "Hogar: el dueño dijo sí al 16% (suavizado); vendibilidad alta (×1.47); concepto con pocos proveedores (×1.36)"
+  },
+  {
+   "cluster_id": 828068,
+   "titulo": "rompecabezas metal puzzle 20 pcs iq test",
+   "categoria": "Jugueteria",
+   "concepto": "low",
+   "exito": 38.85,
+   "por_que": "Juguetería: el dueño dijo sí al 15% (suavizado); vendibilidad alta (×1.47); concepto con pocos proveedores (×1.36)"
+  },
+  {
+   "cluster_id": 851367,
+   "titulo": "mascara de labios tratamiento",
+   "categoria": "Belleza",
+   "concepto": "low",
+   "exito": 65.47,
+   "por_que": "Belleza: el dueño dijo sí al 35% (suavizado); vendibilidad alta (×1.47); concepto con pocos proveedores (×1.36)"
+  },
+  {
+   "cluster_id": 788059,
+   "titulo": "medias terapia magnética",
+   "categoria": "Salud",
+   "concepto": "low",
+   "exito": 64.51,
+   "por_que": "Salud: el dueño dijo sí al 34% (suavizado); vendibilidad alta (×1.47); concepto con pocos proveedores (×1.36)"
+  },
+  {
+   "cluster_id": 885046,
+   "titulo": "orégano 450 mg x 100 sof garden invima",
+   "categoria": "Bienestar",
+   "concepto": "low",
+   "exito": 79.21,
+   "por_que": "Bienestar: el dueño dijo sí al 49% (suavizado); vendibilidad alta (×1.47); concepto con pocos proveedores (×1.36); INVIMA declarado (×1.15)"
+  },
+  {
+   "cluster_id": 837224,
+   "titulo": "pechera porta celular reflectiva imperme",
+   "categoria": "Vehículos",
+   "concepto": "low",
+   "exito": 34.98,
+   "por_que": "Vehículos: el dueño dijo sí al 13% (suavizado); vendibilidad alta (×1.47); concepto con pocos proveedores (×1.36)"
+  },
+  {
+   "cluster_id": 818970,
+   "titulo": "lector de código de barras bluetooth",
+   "categoria": "Tecnologia",
+   "concepto": "low",
+   "exito": 34.67,
+   "por_que": "Tecnología: el dueño dijo sí al 13% (suavizado); vendibilidad alta (×1.47); concepto con pocos proveedores (×1.36)"
+  },
+  {
+   "cluster_id": 818308,
+   "titulo": "bola sonajero de estimulación temprana",
+   "categoria": "Bebé",
+   "concepto": "low",
+   "exito": 34.1,
+   "por_que": "Bebé: el dueño dijo sí al 13% (suavizado); vendibilidad alta (×1.47); concepto con pocos proveedores (×1.36)"
+  },
+  {
+   "cluster_id": 825369,
+   "titulo": "afilador d cadena para motosierra",
+   "categoria": "Herramientas",
+   "concepto": "low",
+   "exito": 33.91,
+   "por_que": "Herramientas: el dueño dijo sí al 13% (suavizado); vendibilidad alta (×1.47); concepto con pocos proveedores (×1.36)"
+  },
+  {
+   "cluster_id": 809342,
+   "titulo": "kit regeneración capilar",
+   "categoria": "Belleza",
+   "concepto": "low",
+   "exito": 65.47,
+   "por_que": "Belleza: el dueño dijo sí al 35% (suavizado); vendibilidad alta (×1.47); concepto con pocos proveedores (×1.36)"
+  },
+  {
+   "cluster_id": 888274,
+   "titulo": "12 carpetas legajadora plastificada esco",
+   "categoria": "Libros",
+   "concepto": "low",
+   "exito": 56.68,
+   "por_que": "otras categorías: el dueño dijo sí al 27% (suavizado); vendibilidad alta (×1.47); concepto con pocos proveedores (×1.36)"
+  },
+  {
+   "cluster_id": 884845,
+   "titulo": "toallitas limpieza doble mascotas",
+   "categoria": "Mascotas",
+   "concepto": "low",
+   "exito": 56.2,
+   "por_que": "Mascotas: el dueño dijo sí al 27% (suavizado); vendibilidad alta (×1.47); concepto con pocos proveedores (×1.36)"
+  },
+  {
+   "cluster_id": 884677,
+   "titulo": "serenia bebida funcional 600ml",
+   "categoria": "Bienestar",
+   "concepto": "low",
+   "exito": 79.21,
+   "por_que": "Bienestar: el dueño dijo sí al 49% (suavizado); vendibilidad alta (×1.47); concepto con pocos proveedores (×1.36); INVIMA declarado (×1.15)"
+  },
+  {
+   "cluster_id": 830645,
+   "titulo": "clarité despigmentante aclarador",
+   "categoria": "Salud",
+   "concepto": "low",
+   "exito": 64.51,
+   "por_que": "Salud: el dueño dijo sí al 34% (suavizado); vendibilidad alta (×1.47); concepto con pocos proveedores (×1.36)"
+  },
+  {
+   "cluster_id": 844726,
+   "titulo": "combo macho k-brio",
+   "categoria": "Sex Shop",
+   "concepto": "saturated",
+   "exito": 43.59,
+   "por_que": "Adulto: sin votos en la categoría, tasa global 21%; vendibilidad alta (×1.47); concepto con pocos proveedores (×1.15)"
+  },
+  {
+   "cluster_id": 831890,
+   "titulo": "te matcha lipofiber x 500 invima",
+   "categoria": "Bienestar",
+   "concepto": "low",
+   "exito": 79.21,
+   "por_que": "Bienestar: el dueño dijo sí al 49% (suavizado); vendibilidad alta (×1.47); concepto con pocos proveedores (×1.36); INVIMA declarado (×1.15)"
+  },
+  {
+   "cluster_id": 892847,
+   "titulo": "rastrillo deshierbe df",
+   "categoria": "Camping",
+   "concepto": "low",
+   "exito": 29.69,
+   "por_que": "Deportes: el dueño dijo sí al 11% (suavizado); vendibilidad alta (×1.47); concepto con pocos proveedores (×1.36)"
+  },
+  {
+   "cluster_id": 914094,
+   "titulo": "shampo quita sal",
+   "categoria": "Belleza",
+   "concepto": "low",
+   "exito": 65.47,
+   "por_que": "Belleza: el dueño dijo sí al 35% (suavizado); vendibilidad alta (×1.47); concepto con pocos proveedores (×1.36)"
+  },
+  {
+   "cluster_id": 878258,
+   "titulo": "spray natural para alivio de encías",
+   "categoria": "Salud",
+   "concepto": "low",
+   "exito": 64.51,
+   "por_que": "Salud: el dueño dijo sí al 34% (suavizado); vendibilidad alta (×1.47); concepto con pocos proveedores (×1.36)"
+  },
+  {
+   "cluster_id": 882345,
+   "titulo": "boligrafo retractil escritura escolar az",
+   "categoria": "Libros",
+   "concepto": "low",
+   "exito": 56.68,
+   "por_que": "otras categorías: el dueño dijo sí al 27% (suavizado); vendibilidad alta (×1.47); concepto con pocos proveedores (×1.36)"
+  },
+  {
+   "cluster_id": 898003,
+   "titulo": "plant pwr calma panico polvora mascotas",
+   "categoria": "Mascotas",
+   "concepto": "low",
+   "exito": 56.2,
+   "por_que": "Mascotas: el dueño dijo sí al 27% (suavizado); vendibilidad alta (×1.47); concepto con pocos proveedores (×1.36)"
+  },
+  {
+   "cluster_id": 926980,
+   "titulo": "suprana balance con invima",
+   "categoria": "Bienestar",
+   "concepto": "low",
+   "exito": 79.21,
+   "por_que": "Bienestar: el dueño dijo sí al 49% (suavizado); vendibilidad alta (×1.47); concepto con pocos proveedores (×1.36); INVIMA declarado (×1.15)"
+  },
+  {
+   "cluster_id": 843842,
+   "titulo": "pato dispensador de palillos de dientes",
+   "categoria": "Bisutería",
+   "concepto": "low",
+   "exito": 27.92,
+   "por_que": "Moda: el dueño dijo sí al 10% (suavizado); vendibilidad alta (×1.47); concepto con pocos proveedores (×1.36)"
+  },
+  {
+   "cluster_id": 918818,
+   "titulo": "kit accesorios repuestos guadaña 3 en 1",
+   "categoria": "Natural Home",
+   "concepto": "low",
+   "exito": 39.28,
+   "por_que": "Hogar: el dueño dijo sí al 16% (suavizado); vendibilidad alta (×1.47); concepto con pocos proveedores (×1.36)"
+  },
+  {
+   "cluster_id": 881193,
+   "titulo": "dragon pop out eyes toys juguete para a",
+   "categoria": "Jugueteria",
+   "concepto": "low",
+   "exito": 38.85,
+   "por_que": "Juguetería: el dueño dijo sí al 15% (suavizado); vendibilidad alta (×1.47); concepto con pocos proveedores (×1.36)"
+  },
+  {
+   "cluster_id": 908858,
+   "titulo": "x1 kit serum activador hilos radar",
+   "categoria": "Belleza",
+   "concepto": "low",
+   "exito": 65.47,
+   "por_que": "Belleza: el dueño dijo sí al 35% (suavizado); vendibilidad alta (×1.47); concepto con pocos proveedores (×1.36)"
+  },
+  {
+   "cluster_id": 923820,
+   "titulo": "suprana sleep con invima",
+   "categoria": "Bienestar",
+   "concepto": "low",
+   "exito": 79.21,
+   "por_que": "Bienestar: el dueño dijo sí al 49% (suavizado); vendibilidad alta (×1.47); concepto con pocos proveedores (×1.36); INVIMA declarado (×1.15)"
+  },
+  {
+   "cluster_id": 834148,
+   "titulo": "elimina el mal aliento well fresh gotas",
+   "categoria": "Salud",
+   "concepto": "low",
+   "exito": 64.51,
+   "por_que": "Salud: el dueño dijo sí al 34% (suavizado); vendibilidad alta (×1.47); concepto con pocos proveedores (×1.36)"
+  },
+  {
+   "cluster_id": 888778,
+   "titulo": "2 paquetes carpeta lomo carta 5 und verd",
+   "categoria": "Libros",
+   "concepto": "low",
+   "exito": 56.68,
+   "por_que": "otras categorías: el dueño dijo sí al 27% (suavizado); vendibilidad alta (×1.47); concepto con pocos proveedores (×1.36)"
+  },
+  {
+   "cluster_id": 903420,
+   "titulo": "gomas manzana",
+   "categoria": "Sex Shop",
+   "concepto": "saturated",
+   "exito": 43.59,
+   "por_que": "Adulto: sin votos en la categoría, tasa global 21%; vendibilidad alta (×1.47); concepto con pocos proveedores (×1.15)"
+  },
+  {
+   "cluster_id": 886438,
+   "titulo": "beet root remolacha 600 mg garden invima",
+   "categoria": "Bienestar",
+   "concepto": "low",
+   "exito": 79.21,
+   "por_que": "Bienestar: el dueño dijo sí al 49% (suavizado); vendibilidad alta (×1.47); concepto con pocos proveedores (×1.36); INVIMA declarado (×1.15)"
+  },
+  {
+   "cluster_id": 898068,
+   "titulo": "paquetes de pomos de maquillaje",
+   "categoria": "Belleza",
+   "concepto": "low",
+   "exito": 65.47,
+   "por_que": "Belleza: el dueño dijo sí al 35% (suavizado); vendibilidad alta (×1.47); concepto con pocos proveedores (×1.36)"
+  },
+  {
+   "cluster_id": 846349,
+   "titulo": "accesorio tubo escape coche",
+   "categoria": "Vehículos",
+   "concepto": "low",
+   "exito": 34.98,
+   "por_que": "Vehículos: el dueño dijo sí al 13% (suavizado); vendibilidad alta (×1.47); concepto con pocos proveedores (×1.36)"
+  },
+  {
+   "cluster_id": 825752,
+   "titulo": "juguete alas de angel 813-67",
+   "categoria": "Tecnologia",
+   "concepto": "low",
+   "exito": 34.67,
+   "por_que": "Tecnología: el dueño dijo sí al 13% (suavizado); vendibilidad alta (×1.47); concepto con pocos proveedores (×1.36)"
+  },
+  {
+   "cluster_id": 918137,
+   "titulo": "biox-cell",
+   "categoria": "Salud",
+   "concepto": "low",
+   "exito": 64.51,
+   "por_que": "Salud: el dueño dijo sí al 34% (suavizado); vendibilidad alta (×1.47); concepto con pocos proveedores (×1.36)"
+  }
+ ],
+ "v0.1 (cv2.9 hoy)": [
+  {
+   "cluster_id": 827752,
+   "titulo": "gomitas potenc chontaduro dropi cup",
+   "categoria": "Bienestar",
+   "concepto": "mid",
+   "exito": 83.27,
+   "por_que": "Bienestar: el dueño dijo sí al 56% (suavizado); vendibilidad alta (×1.46); INVIMA verificado (×1.50)"
+  },
+  {
+   "cluster_id": 801396,
+   "titulo": "clorofila alogreen con invima",
+   "categoria": "Belleza",
+   "concepto": "—",
+   "exito": 68.01,
+   "por_que": "Belleza: el dueño dijo sí al 41% (suavizado); vendibilidad alta (×1.46); INVIMA declarado (×1.15)"
+  },
+  {
+   "cluster_id": 870851,
+   "titulo": "emagrass 60 discos masticables",
+   "categoria": "Salud",
+   "concepto": "low",
+   "exito": 66.81,
+   "por_que": "Salud: el dueño dijo sí al 40% (suavizado); vendibilidad alta (×1.46); INVIMA declarado (×1.15)"
+  },
+  {
+   "cluster_id": 850310,
+   "titulo": "gomas kids multivitaminico",
+   "categoria": "Bienestar",
+   "concepto": "high",
+   "exito": 83.27,
+   "por_que": "Bienestar: el dueño dijo sí al 56% (suavizado); vendibilidad alta (×1.46); INVIMA verificado (×1.50)"
+  },
+  {
+   "cluster_id": 825100,
+   "titulo": "rebanador de queso",
+   "categoria": "Importados",
+   "concepto": "low",
+   "exito": 57.05,
+   "por_que": "otras categorías: el dueño dijo sí al 34% (suavizado); vendibilidad alta (×1.46)"
+  },
+  {
+   "cluster_id": 903991,
+   "titulo": "mobika suplemento articular",
+   "categoria": "Mascotas",
+   "concepto": "low",
+   "exito": 55.02,
+   "por_que": "Mascotas: el dueño dijo sí al 32% (suavizado); vendibilidad alta (×1.46)"
+  },
+  {
+   "cluster_id": 911295,
+   "titulo": "ashwan d life con invima",
+   "categoria": "Salud",
+   "concepto": "low",
+   "exito": 66.81,
+   "por_que": "Salud: el dueño dijo sí al 40% (suavizado); vendibilidad alta (×1.46); INVIMA declarado (×1.15)"
+  },
+  {
+   "cluster_id": 911388,
+   "titulo": "alcachofa compuesta cap x100 funat",
+   "categoria": "Bienestar",
+   "concepto": "high",
+   "exito": 80.57,
+   "por_que": "Bienestar: el dueño dijo sí al 56% (suavizado); vendibilidad alta (×1.46); INVIMA probable (×1.25)"
+  },
+  {
+   "cluster_id": 857065,
+   "titulo": "alma serum kit",
+   "categoria": "Belleza",
+   "concepto": "low",
+   "exito": 64.89,
+   "por_que": "Belleza: el dueño dijo sí al 41% (suavizado); vendibilidad alta (×1.46)"
+  },
+  {
+   "cluster_id": 892527,
+   "titulo": "torox vigorizante 125ml",
+   "categoria": "Sex Shop",
+   "concepto": "mid",
+   "exito": 45.43,
+   "por_que": "Adulto: sin votos en la categoría, tasa global 24%; vendibilidad alta (×1.46)"
+  },
+  {
+   "cluster_id": 909835,
+   "titulo": "vysion plus privado c",
+   "categoria": "Alimentos y Bebidas",
+   "concepto": "—",
+   "exito": 57.05,
+   "por_que": "otras categorías: el dueño dijo sí al 34% (suavizado); vendibilidad alta (×1.46)"
+  },
+  {
+   "cluster_id": 911099,
+   "titulo": "aceite esencial romero x10 ml funat",
+   "categoria": "Bienestar",
+   "concepto": "saturated",
+   "exito": 80.57,
+   "por_que": "Bienestar: el dueño dijo sí al 56% (suavizado); vendibilidad alta (×1.46); INVIMA probable (×1.25)"
+  },
+  {
+   "cluster_id": 906797,
+   "titulo": "collar abrazo eterno mascota perro",
+   "categoria": "Mascotas",
+   "concepto": "low",
+   "exito": 55.02,
+   "por_que": "Mascotas: el dueño dijo sí al 32% (suavizado); vendibilidad alta (×1.46)"
+  },
+  {
+   "cluster_id": 848501,
+   "titulo": "natural system castaño de indias 500 mg",
+   "categoria": "Salud",
+   "concepto": "—",
+   "exito": 66.81,
+   "por_que": "Salud: el dueño dijo sí al 40% (suavizado); vendibilidad alta (×1.46); INVIMA declarado (×1.15)"
+  },
+  {
+   "cluster_id": 870755,
+   "titulo": "semillas de jazmin agua luz y mil aromas",
+   "categoria": "Natural Home",
+   "concepto": "low",
+   "exito": 37.84,
+   "por_que": "Hogar: el dueño dijo sí al 19% (suavizado); vendibilidad alta (×1.46)"
+  },
+  {
+   "cluster_id": 898252,
+   "titulo": "profesional hair care-minoxidil 5%",
+   "categoria": "Belleza",
+   "concepto": "low",
+   "exito": 64.89,
+   "por_que": "Belleza: el dueño dijo sí al 41% (suavizado); vendibilidad alta (×1.46)"
+  },
+  {
+   "cluster_id": 828068,
+   "titulo": "rompecabezas metal puzzle 20 pcs iq test",
+   "categoria": "Jugueteria",
+   "concepto": "low",
+   "exito": 37.11,
+   "por_que": "Juguetería: el dueño dijo sí al 18% (suavizado); vendibilidad alta (×1.46)"
+  },
+  {
+   "cluster_id": 920545,
+   "titulo": "carduus mar con invima",
+   "categoria": "Bienestar",
+   "concepto": "low",
+   "exito": 79.23,
+   "por_que": "Bienestar: el dueño dijo sí al 56% (suavizado); vendibilidad alta (×1.46); INVIMA declarado (×1.15)"
+  },
+  {
+   "cluster_id": 783229,
+   "titulo": "pastillas goji + ginger",
+   "categoria": "Salud",
+   "concepto": "—",
+   "exito": 66.81,
+   "por_que": "Salud: el dueño dijo sí al 40% (suavizado); vendibilidad alta (×1.46); INVIMA declarado (×1.15)"
+  },
+  {
+   "cluster_id": 886366,
+   "titulo": "set interactivo y educativo infantill",
+   "categoria": "Libros",
+   "concepto": "mid",
+   "exito": 57.05,
+   "por_que": "otras categorías: el dueño dijo sí al 34% (suavizado); vendibilidad alta (×1.46)"
+  },
+  {
+   "cluster_id": 818970,
+   "titulo": "lector de código de barras bluetooth",
+   "categoria": "Tecnologia",
+   "concepto": "low",
+   "exito": 32.88,
+   "por_que": "Tecnología: el dueño dijo sí al 16% (suavizado); vendibilidad alta (×1.46)"
+  },
+  {
+   "cluster_id": 851367,
+   "titulo": "mascara de labios tratamiento",
+   "categoria": "Belleza",
+   "concepto": "low",
+   "exito": 64.89,
+   "por_que": "Belleza: el dueño dijo sí al 41% (suavizado); vendibilidad alta (×1.46)"
+  },
+  {
+   "cluster_id": 899677,
+   "titulo": "pumosan día caja x 24 sobres invima",
+   "categoria": "Bienestar",
+   "concepto": "—",
+   "exito": 79.23,
+   "por_que": "Bienestar: el dueño dijo sí al 56% (suavizado); vendibilidad alta (×1.46); INVIMA declarado (×1.15)"
+  },
+  {
+   "cluster_id": 823267,
+   "titulo": "gelivr gol",
+   "categoria": "Sex Shop",
+   "concepto": "—",
+   "exito": 45.43,
+   "por_que": "Adulto: sin votos en la categoría, tasa global 24%; vendibilidad alta (×1.46)"
+  },
+  {
+   "cluster_id": 927070,
+   "titulo": "taurine para gatos kittysupps",
+   "categoria": "Mascotas",
+   "concepto": "mid*",
+   "exito": 55.02,
+   "por_que": "Mascotas: el dueño dijo sí al 32% (suavizado); vendibilidad alta (×1.46)"
+  },
+  {
+   "cluster_id": 825369,
+   "titulo": "afilador d cadena para motosierra",
+   "categoria": "Herramientas",
+   "concepto": "low",
+   "exito": 31.33,
+   "por_que": "Herramientas: el dueño dijo sí al 15% (suavizado); vendibilidad alta (×1.46)"
+  },
+  {
+   "cluster_id": 837224,
+   "titulo": "pechera porta celular reflectiva imperme",
+   "categoria": "Vehículos",
+   "concepto": "low",
+   "exito": 31.33,
+   "por_que": "Vehículos: el dueño dijo sí al 15% (suavizado); vendibilidad alta (×1.46)"
+  },
+  {
+   "cluster_id": 899674,
+   "titulo": "pumosan noche caja x 24 sobres invima",
+   "categoria": "Bienestar",
+   "concepto": "—",
+   "exito": 79.23,
+   "por_que": "Bienestar: el dueño dijo sí al 56% (suavizado); vendibilidad alta (×1.46); INVIMA declarado (×1.15)"
+  },
+  {
+   "cluster_id": 809342,
+   "titulo": "kit regeneración capilar",
+   "categoria": "Belleza",
+   "concepto": "low",
+   "exito": 64.89,
+   "por_que": "Belleza: el dueño dijo sí al 41% (suavizado); vendibilidad alta (×1.46)"
+  },
+  {
+   "cluster_id": 878581,
+   "titulo": "pasitos monster",
+   "categoria": "Bebé",
+   "concepto": "—",
+   "exito": 28.84,
+   "por_que": "Bebé: el dueño dijo sí al 13% (suavizado); vendibilidad alta (×1.46)"
+  },
+  {
+   "cluster_id": 922381,
+   "titulo": "priv menoybiotic vil",
+   "categoria": "Alimentos y Bebidas",
+   "concepto": "—",
+   "exito": 57.05,
+   "por_que": "otras categorías: el dueño dijo sí al 34% (suavizado); vendibilidad alta (×1.46)"
+  },
+  {
+   "cluster_id": 788059,
+   "titulo": "medias terapia magnética",
+   "categoria": "Salud",
+   "concepto": "low",
+   "exito": 63.64,
+   "por_que": "Salud: el dueño dijo sí al 40% (suavizado); vendibilidad alta (×1.46)"
+  },
+  {
+   "cluster_id": 835003,
+   "titulo": "batido morado lipofiber x 500 invima",
+   "categoria": "Bienestar",
+   "concepto": "—",
+   "exito": 79.23,
+   "por_que": "Bienestar: el dueño dijo sí al 56% (suavizado); vendibilidad alta (×1.46); INVIMA declarado (×1.15)"
+  },
+  {
+   "cluster_id": 800627,
+   "titulo": "spray bucal para mascotas",
+   "categoria": "Mascotas",
+   "concepto": "mid*",
+   "exito": 55.02,
+   "por_que": "Mascotas: el dueño dijo sí al 32% (suavizado); vendibilidad alta (×1.46)"
+  },
+  {
+   "cluster_id": 918818,
+   "titulo": "kit accesorios repuestos guadaña 3 en 1",
+   "categoria": "Natural Home",
+   "concepto": "low",
+   "exito": 37.84,
+   "por_que": "Hogar: el dueño dijo sí al 19% (suavizado); vendibilidad alta (×1.46)"
+  },
+  {
+   "cluster_id": 914094,
+   "titulo": "shampo quita sal",
+   "categoria": "Belleza",
+   "concepto": "low",
+   "exito": 64.89,
+   "por_que": "Belleza: el dueño dijo sí al 41% (suavizado); vendibilidad alta (×1.46)"
+  },
+  {
+   "cluster_id": 837423,
+   "titulo": "oscal 700 gr con invima x2",
+   "categoria": "Bienestar",
+   "concepto": "—",
+   "exito": 79.23,
+   "por_que": "Bienestar: el dueño dijo sí al 56% (suavizado); vendibilidad alta (×1.46); INVIMA declarado (×1.15)"
+  },
+  {
+   "cluster_id": 881193,
+   "titulo": "dragon pop out eyes toys juguete para a",
+   "categoria": "Jugueteria",
+   "concepto": "low",
+   "exito": 37.11,
+   "por_que": "Juguetería: el dueño dijo sí al 18% (suavizado); vendibilidad alta (×1.46)"
+  },
+  {
+   "cluster_id": 844726,
+   "titulo": "combo macho k-brio",
+   "categoria": "Sex Shop",
+   "concepto": "saturated",
+   "exito": 45.43,
+   "por_que": "Adulto: sin votos en la categoría, tasa global 24%; vendibilidad alta (×1.46)"
+  },
+  {
+   "cluster_id": 843842,
+   "titulo": "pato dispensador de palillos de dientes",
+   "categoria": "Bisutería",
+   "concepto": "low",
+   "exito": 26.18,
+   "por_que": "Moda: el dueño dijo sí al 12% (suavizado); vendibilidad alta (×1.46)"
+  },
+  {
+   "cluster_id": 830645,
+   "titulo": "clarité despigmentante aclarador",
+   "categoria": "Salud",
+   "concepto": "low",
+   "exito": 63.64,
+   "por_que": "Salud: el dueño dijo sí al 40% (suavizado); vendibilidad alta (×1.46)"
+  },
+  {
+   "cluster_id": 848221,
+   "titulo": "cuchillo ultra afilado",
+   "categoria": "Otro",
+   "concepto": "—",
+   "exito": 57.05,
+   "por_que": "otras categorías: el dueño dijo sí al 34% (suavizado); vendibilidad alta (×1.46)"
+  },
+  {
+   "cluster_id": 912723,
+   "titulo": "hiptobil purgante 400 ml con invima",
+   "categoria": "Bienestar",
+   "concepto": "high",
+   "exito": 79.23,
+   "por_que": "Bienestar: el dueño dijo sí al 56% (suavizado); vendibilidad alta (×1.46); INVIMA declarado (×1.15)"
+  },
+  {
+   "cluster_id": 880752,
+   "titulo": "guante electrostático quita motas",
+   "categoria": "Mascotas",
+   "concepto": "mid",
+   "exito": 55.02,
+   "por_que": "Mascotas: el dueño dijo sí al 32% (suavizado); vendibilidad alta (×1.46)"
+  },
+  {
+   "cluster_id": 908858,
+   "titulo": "x1 kit serum activador hilos radar",
+   "categoria": "Belleza",
+   "concepto": "low",
+   "exito": 64.89,
+   "por_que": "Belleza: el dueño dijo sí al 41% (suavizado); vendibilidad alta (×1.46)"
+  },
+  {
+   "cluster_id": 878258,
+   "titulo": "spray natural para alivio de encías",
+   "categoria": "Salud",
+   "concepto": "low",
+   "exito": 63.64,
+   "por_que": "Salud: el dueño dijo sí al 40% (suavizado); vendibilidad alta (×1.46)"
+  },
+  {
+   "cluster_id": 851105,
+   "titulo": "te matcha x 100 und con invima",
+   "categoria": "Bienestar",
+   "concepto": "low",
+   "exito": 79.23,
+   "por_que": "Bienestar: el dueño dijo sí al 56% (suavizado); vendibilidad alta (×1.46); INVIMA declarado (×1.15)"
+  },
+  {
+   "cluster_id": 839781,
+   "titulo": "guia para maquina de coser x3",
+   "categoria": "Otro",
+   "concepto": "mid*",
+   "exito": 57.05,
+   "por_que": "otras categorías: el dueño dijo sí al 34% (suavizado); vendibilidad alta (×1.46)"
+  }
+ ]
+}
