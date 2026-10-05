@@ -1,0 +1,847 @@
+{
+ "build": "cv2.9",
+ "top": 50,
+ "orden": "exito",
+ "source": "GET /api/v2/winners/?orden=exito&page_size=50 (13:12-13:19)",
+ "saved_at": "2026-10-05 13:27",
+ "candidates": [
+  {
+   "rank": 1,
+   "cluster_id": 900320,
+   "product_id": 2151741,
+   "build_version": "cv2.9",
+   "title": "mascarilla labial glizen x 1",
+   "concept": "mascarilla labial",
+   "category": "Bienestar",
+   "cost": 16000.0,
+   "exito": 76.84,
+   "image": "https://d39ru7awumhhs2.cloudfront.net/colombia/products/2151741/4e3a7cd7-af0a-4c78-8f38-607a9adcff57.jpg",
+   "cluster_hashes": [
+    "f1cb8b34c18bf443"
+   ],
+   "concept_level": "low",
+   "brand": "glizen"
+  },
+  {
+   "rank": 2,
+   "cluster_id": 857065,
+   "product_id": 1871168,
+   "build_version": "cv2.9",
+   "title": "alma serum kit",
+   "concept": "alma serum",
+   "category": "Belleza",
+   "cost": 18000.0,
+   "exito": 64.89,
+   "image": "https://d39ru7awumhhs2.cloudfront.net/colombia/products/1871168/1752076733ChatGPT Image 9 jul 2025, 10_58_00.png",
+   "cluster_hashes": [
+    "ef82907d906e3bc4"
+   ],
+   "concept_level": "low",
+   "brand": null
+  },
+  {
+   "rank": 3,
+   "cluster_id": 788059,
+   "product_id": 136588,
+   "build_version": "cv2.9",
+   "title": "medias terapia magnética",
+   "concept": "medias terapia",
+   "category": "Salud",
+   "cost": 6000.0,
+   "exito": 63.64,
+   "image": "https://d39ru7awumhhs2.cloudfront.net/colombia/products/136588/aaf77692-ad1e-4ba9-ae11-7c5405acff83.png",
+   "cluster_hashes": [
+    "b38f207b14b719a5"
+   ],
+   "concept_level": "low",
+   "brand": null
+  },
+  {
+   "rank": 4,
+   "cluster_id": 825100,
+   "product_id": 1180835,
+   "build_version": "cv2.9",
+   "title": "rebanador de queso",
+   "concept": "rebanador queso",
+   "category": "Importados",
+   "cost": 32000.0,
+   "exito": 57.05,
+   "image": "https://d39ru7awumhhs2.cloudfront.net/colombia/products/1180835/1725984091rebanadordequeso.jpg",
+   "cluster_hashes": [
+    "abb48761fcc6301d",
+    "ebb085351e83698f",
+    "faa4c12a94c97a8f"
+   ],
+   "concept_level": "low",
+   "brand": null
+  },
+  {
+   "rank": 5,
+   "cluster_id": 903991,
+   "product_id": 2171416,
+   "build_version": "cv2.9",
+   "title": "mobika suplemento articular",
+   "concept": "suplemento articular",
+   "category": "Mascotas",
+   "cost": 21000.0,
+   "exito": 55.02,
+   "image": "https://d39ru7awumhhs2.cloudfront.net/colombia/products/2171416/1781118168MOBIKA_60TABS_2.png",
+   "cluster_hashes": [
+    "f3a6cc1933645933"
+   ],
+   "concept_level": "low",
+   "brand": "mobika"
+  },
+  {
+   "rank": 6,
+   "cluster_id": 878658,
+   "product_id": 2011689,
+   "build_version": "cv2.9",
+   "title": "elimina celulas muertas renueva la piel",
+   "concept": "elimina celulas",
+   "category": "Bienestar",
+   "cost": 13200.0,
+   "exito": 76.84,
+   "image": "https://d39ru7awumhhs2.cloudfront.net/colombia/products/2011689/9a052ff3-1532-42c5-8435-cef96550d338.png",
+   "cluster_hashes": [
+    "e61ddc8278f41437"
+   ],
+   "concept_level": "low",
+   "brand": null
+  },
+  {
+   "rank": 7,
+   "cluster_id": 898252,
+   "product_id": 2141783,
+   "build_version": "cv2.9",
+   "title": "profesional hair care-minoxidil 5%",
+   "concept": "hair care",
+   "category": "Belleza",
+   "cost": 17000.0,
+   "exito": 64.89,
+   "image": "https://d39ru7awumhhs2.cloudfront.net/colombia/products/2141783/747779b9-4225-4aeb-988b-2df8d83ebdff.png",
+   "cluster_hashes": [
+    "b5c1c9f0642776d8"
+   ],
+   "concept_level": "low",
+   "brand": null
+  },
+  {
+   "rank": 8,
+   "cluster_id": 892527,
+   "product_id": 2113545,
+   "build_version": "cv2.9",
+   "title": "torox vigorizante 125ml",
+   "concept": "vigorizante",
+   "category": "Sex Shop",
+   "cost": 14000.0,
+   "exito": 45.43,
+   "image": "https://d39ru7awumhhs2.cloudfront.net/colombia/products/2113545/1774046844torox envase 4.png",
+   "cluster_hashes": [
+    "b3c7c698c930ce65"
+   ],
+   "concept_level": "mid",
+   "brand": "torox"
+  },
+  {
+   "rank": 9,
+   "cluster_id": 830645,
+   "product_id": 1404760,
+   "build_version": "cv2.9",
+   "title": "clarité despigmentante aclarador",
+   "concept": "despigmentante aclarador",
+   "category": "Salud",
+   "cost": 14200.0,
+   "exito": 63.64,
+   "image": "https://d39ru7awumhhs2.cloudfront.net/colombia/products/1404760/1751474525clairite-bodega.png",
+   "cluster_hashes": [
+    "a6cb9919ccccce31",
+    "fe82858375167a63"
+   ],
+   "concept_level": "low",
+   "brand": null
+  },
+  {
+   "rank": 10,
+   "cluster_id": 879791,
+   "product_id": 2018344,
+   "build_version": "cv2.9",
+   "title": "limpiador higado y vesicula 90 caps",
+   "concept": "limpiador higado",
+   "category": "Bienestar",
+   "cost": 23000.0,
+   "exito": 76.84,
+   "image": "https://d39ru7awumhhs2.cloudfront.net/colombia/products/2018344/1765302604175805270561ebNzSu8HL._AC_SL1500_.jpg",
+   "cluster_hashes": [
+    "bfd0c0273f68d095"
+   ],
+   "concept_level": "low",
+   "brand": null
+  },
+  {
+   "rank": 11,
+   "cluster_id": 909835,
+   "product_id": 2203082,
+   "build_version": "cv2.9",
+   "title": "vysion plus privado c",
+   "concept": "vysion privado",
+   "category": "Alimentos y Bebidas",
+   "cost": 22000.0,
+   "exito": 57.05,
+   "image": "https://d39ru7awumhhs2.cloudfront.net/colombia/products/2203082/1784749733istockphoto-1414451080-612x612.jpg",
+   "cluster_hashes": [
+    "acc3d12c2ed3d32c"
+   ],
+   "concept_level": null,
+   "brand": "vysion"
+  },
+  {
+   "rank": 12,
+   "cluster_id": 906797,
+   "product_id": 2185499,
+   "build_version": "cv2.9",
+   "title": "collar abrazo eterno mascota perro",
+   "concept": "collar abrazo",
+   "category": "Mascotas",
+   "cost": 14900.0,
+   "exito": 55.02,
+   "image": "https://d39ru7awumhhs2.cloudfront.net/colombia/products/2185499/1782491636ChatGPTImage10.3.2026_12_18_17.webp",
+   "cluster_hashes": [
+    "e6d959649bcd2432"
+   ],
+   "concept_level": "low",
+   "brand": null
+  },
+  {
+   "rank": 13,
+   "cluster_id": 830793,
+   "product_id": 1411762,
+   "build_version": "cv2.9",
+   "title": "limpiador de papaya 60 capsulas",
+   "concept": "limpiador papaya",
+   "category": "Bienestar",
+   "cost": 30000.0,
+   "exito": 76.84,
+   "image": "https://d39ru7awumhhs2.cloudfront.net/colombia/products/1411762/17302170561(1).png",
+   "cluster_hashes": [
+    "b299c966dc336499"
+   ],
+   "concept_level": "low",
+   "brand": null
+  },
+  {
+   "rank": 14,
+   "cluster_id": 870755,
+   "product_id": 1962005,
+   "build_version": "cv2.9",
+   "title": "semillas de jazmin agua luz y mil aromas",
+   "concept": "semillas jazmin",
+   "category": "Natural Home",
+   "cost": 25000.0,
+   "exito": 37.84,
+   "image": "https://d39ru7awumhhs2.cloudfront.net/colombia/products/1962005/1760453171029d1661-ce9d-4c32-8ede-838495d4646c.jpeg",
+   "cluster_hashes": [
+    "9a73e6da9cc49027"
+   ],
+   "concept_level": "low",
+   "brand": null
+  },
+  {
+   "rank": 15,
+   "cluster_id": 851367,
+   "product_id": 1827695,
+   "build_version": "cv2.9",
+   "title": "mascara de labios tratamiento",
+   "concept": "mascara labios",
+   "category": "Belleza",
+   "cost": 19500.0,
+   "exito": 64.89,
+   "image": "https://d39ru7awumhhs2.cloudfront.net/colombia/products/1827695/1747843600Untitled - 2025-05-21T110607.821.png",
+   "cluster_hashes": [
+    "bee4c496646864cf"
+   ],
+   "concept_level": "low",
+   "brand": null
+  },
+  {
+   "rank": 16,
+   "cluster_id": 828068,
+   "product_id": 1342992,
+   "build_version": "cv2.9",
+   "title": "rompecabezas metal puzzle 20 pcs iq test",
+   "concept": "rompecabezas puzzle",
+   "category": "Jugueteria",
+   "cost": 32000.0,
+   "exito": 37.11,
+   "image": "https://d39ru7awumhhs2.cloudfront.net/colombia/products/1342992/1728758363metal puzzle3.jpg",
+   "cluster_hashes": [
+    "b7cac32c92f16724"
+   ],
+   "concept_level": "low",
+   "brand": null
+  },
+  {
+   "rank": 17,
+   "cluster_id": 878258,
+   "product_id": 2009727,
+   "build_version": "cv2.9",
+   "title": "spray natural para alivio de encías",
+   "concept": "spray alivio",
+   "category": "Salud",
+   "cost": 12800.0,
+   "exito": 63.64,
+   "image": "https://d39ru7awumhhs2.cloudfront.net/colombia/products/2009727/177100047465783f56-99f3-4474-a77a-854a943a95e8.png",
+   "cluster_hashes": [
+    "a60dc9f6f4f4880b"
+   ],
+   "concept_level": "low",
+   "brand": null
+  },
+  {
+   "rank": 18,
+   "cluster_id": 828165,
+   "product_id": 1346235,
+   "build_version": "cv2.9",
+   "title": "guantes y medias hidratantes de spa",
+   "concept": "guantes spa",
+   "category": "Bienestar",
+   "cost": 22000.0,
+   "exito": 76.84,
+   "image": "https://d39ru7awumhhs2.cloudfront.net/colombia/products/1346235/1729087623IMG_6222.JPG",
+   "cluster_hashes": [
+    "bb1b8578f881e278"
+   ],
+   "concept_level": "low",
+   "brand": null
+  },
+  {
+   "rank": 19,
+   "cluster_id": 886366,
+   "product_id": 2078117,
+   "build_version": "cv2.9",
+   "title": "set interactivo y educativo infantill",
+   "concept": "interactivo educativo",
+   "category": "Libros",
+   "cost": 31200.0,
+   "exito": 57.05,
+   "image": "https://d39ru7awumhhs2.cloudfront.net/colombia/products/2078117/1770491417unnamed (7).jpg",
+   "cluster_hashes": [
+    "eb60941fb0b3638e"
+   ],
+   "concept_level": "mid",
+   "brand": "infantill"
+  },
+  {
+   "rank": 20,
+   "cluster_id": 818970,
+   "product_id": 932016,
+   "build_version": "cv2.9",
+   "title": "lector de código de barras bluetooth",
+   "concept": "lector codigo",
+   "category": "Tecnologia",
+   "cost": 70000.0,
+   "exito": 32.88,
+   "image": "https://d39ru7awumhhs2.cloudfront.net/colombia/products/932016/1720017414Lectora-CipherLab.jpg",
+   "cluster_hashes": [
+    "c0971f3ad26de132"
+   ],
+   "concept_level": "low",
+   "brand": null
+  },
+  {
+   "rank": 21,
+   "cluster_id": 809342,
+   "product_id": 720291,
+   "build_version": "cv2.9",
+   "title": "kit regeneración capilar",
+   "concept": "regeneracion capilar",
+   "category": "Belleza",
+   "cost": 10000.0,
+   "exito": 64.89,
+   "image": "https://d39ru7awumhhs2.cloudfront.net/colombia/products/720291/1710812769WhatsApp Image 2024-03-13 at 12.11.27 AM (3).jpeg",
+   "cluster_hashes": [
+    "ede54e96825690ab"
+   ],
+   "concept_level": "low",
+   "brand": null
+  },
+  {
+   "rank": 22,
+   "cluster_id": 823267,
+   "product_id": 1091538,
+   "build_version": "cv2.9",
+   "title": "gelivr gol",
+   "concept": "gelivr gol",
+   "category": "Sex Shop",
+   "cost": 19000.0,
+   "exito": 45.43,
+   "image": "https://d39ru7awumhhs2.cloudfront.net/colombia/products/1091538/17793862631730299355WhatsApp Image 2024-10-22 at 9.51.27 AM-dropicup.png",
+   "cluster_hashes": [
+    "efb590c4c0586e5e"
+   ],
+   "concept_level": null,
+   "brand": "gelivr"
+  },
+  {
+   "rank": 23,
+   "cluster_id": 834148,
+   "product_id": 1554081,
+   "build_version": "cv2.9",
+   "title": "elimina el mal aliento well fresh gotas",
+   "concept": "elimina mal",
+   "category": "Salud",
+   "cost": 11900.0,
+   "exito": 63.64,
+   "image": "https://d39ru7awumhhs2.cloudfront.net/colombia/products/1554081/8a75ef30-e4e9-43be-9bfe-6bf129a5aa8b.png",
+   "cluster_hashes": [
+    "e51acb73de28a885"
+   ],
+   "concept_level": "low",
+   "brand": "well fresh"
+  },
+  {
+   "rank": 24,
+   "cluster_id": 927070,
+   "product_id": 2280113,
+   "build_version": "cv2.9",
+   "title": "taurine para gatos kittysupps",
+   "concept": "taurine",
+   "category": "Mascotas",
+   "cost": 27000.0,
+   "exito": 55.02,
+   "image": "https://d39ru7awumhhs2.cloudfront.net/colombia/products/2280113/c46dbfd9-cbd6-4ccd-90cd-555399eaf8c7.jpeg",
+   "cluster_hashes": [
+    "b2d4cd4af1679c18"
+   ],
+   "concept_level": "mid",
+   "brand": "kittysupps"
+  },
+  {
+   "rank": 25,
+   "cluster_id": 889955,
+   "product_id": 2098795,
+   "build_version": "cv2.9",
+   "title": "alpha bites gomas 60 uni",
+   "concept": "alpha gomas",
+   "category": "Bienestar",
+   "cost": 25000.0,
+   "exito": 76.84,
+   "image": "https://d39ru7awumhhs2.cloudfront.net/colombia/products/2098795/177256672620667 (1).png",
+   "cluster_hashes": [
+    "eec1b542906a97e6"
+   ],
+   "concept_level": "low",
+   "brand": "alpha"
+  },
+  {
+   "rank": 26,
+   "cluster_id": 825369,
+   "product_id": 1190988,
+   "build_version": "cv2.9",
+   "title": "afilador d cadena para motosierra",
+   "concept": "afilador motosierra",
+   "category": "Herramientas",
+   "cost": 28000.0,
+   "exito": 31.33,
+   "image": "https://d39ru7awumhhs2.cloudfront.net/colombia/products/1190988/741033ab-90a8-4fac-9f0d-ca655c07ec1e.webp",
+   "cluster_hashes": [
+    "bed8c31bc126d827"
+   ],
+   "concept_level": "low",
+   "brand": null
+  },
+  {
+   "rank": 27,
+   "cluster_id": 837224,
+   "product_id": 1630551,
+   "build_version": "cv2.9",
+   "title": "pechera porta celular reflectiva imperme",
+   "concept": "pechera porta",
+   "category": "Vehículos",
+   "cost": 38000.0,
+   "exito": 31.33,
+   "image": "https://d39ru7awumhhs2.cloudfront.net/colombia/products/1630551/1737142808image-0-compressed-9-600x600 (1).jpg",
+   "cluster_hashes": [
+    "b1c3c3936ccc668b"
+   ],
+   "concept_level": "low",
+   "brand": "imperme"
+  },
+  {
+   "rank": 28,
+   "cluster_id": 862519,
+   "product_id": 1907915,
+   "build_version": "cv2.9",
+   "title": "beauty bloom colágeno coco 600gr",
+   "concept": "beauty bloom",
+   "category": "Bienestar",
+   "cost": 28450.0,
+   "exito": 76.84,
+   "image": "https://d39ru7awumhhs2.cloudfront.net/colombia/products/1907915/1756225351Untitled - 2025-08-26T112004.662.png",
+   "cluster_hashes": [
+    "bfc0a43bc83ab643"
+   ],
+   "concept_level": "low",
+   "brand": null
+  },
+  {
+   "rank": 29,
+   "cluster_id": 914094,
+   "product_id": 2218247,
+   "build_version": "cv2.9",
+   "title": "shampo quita sal",
+   "concept": "shampoo sal",
+   "category": "Belleza",
+   "cost": 16000.0,
+   "exito": 64.89,
+   "image": "https://d39ru7awumhhs2.cloudfront.net/colombia/products/2218247/aaaa6367-6dde-43c7-9a6f-3fce55fcc7ec.png",
+   "cluster_hashes": [
+    "b58d0be91c47a0f6"
+   ],
+   "concept_level": "low",
+   "brand": "shampo"
+  },
+  {
+   "rank": 30,
+   "cluster_id": 878581,
+   "product_id": 2011358,
+   "build_version": "cv2.9",
+   "title": "pasitos monster",
+   "concept": "monster pasitos",
+   "category": "Bebé",
+   "cost": 13500.0,
+   "exito": 28.84,
+   "image": "https://d39ru7awumhhs2.cloudfront.net/colombia/products/2011358/176436417420251128_1241_Dinosaur Sandal Showcase_remix_01kb5rse1ve559exehx73c062q.png",
+   "cluster_hashes": [
+    "b69bcdc19c2cb22c"
+   ],
+   "concept_level": null,
+   "brand": "pasitos monster"
+  },
+  {
+   "rank": 31,
+   "cluster_id": 922381,
+   "product_id": 2257593,
+   "build_version": "cv2.9",
+   "title": "priv menoybiotic vil",
+   "concept": "priv vil",
+   "category": "Alimentos y Bebidas",
+   "cost": 23900.0,
+   "exito": 57.05,
+   "image": "https://d39ru7awumhhs2.cloudfront.net/colombia/products/2257593/17124540-8139-4a78-8ba4-e79fb3162fd3.png",
+   "cluster_hashes": [
+    "ce9c3973c610cf98"
+   ],
+   "concept_level": null,
+   "brand": "menoybiotic"
+  },
+  {
+   "rank": 32,
+   "cluster_id": 918137,
+   "product_id": 2238353,
+   "build_version": "cv2.9",
+   "title": "biox-cell",
+   "concept": "cell biox",
+   "category": "Salud",
+   "cost": 21000.0,
+   "exito": 63.64,
+   "image": "https://d39ru7awumhhs2.cloudfront.net/colombia/products/2238353/31d0fc4f-a92d-4ce5-a77c-2a5e7a2309dc.jpeg",
+   "cluster_hashes": [
+    "ec713084c39e9b4f"
+   ],
+   "concept_level": "low",
+   "brand": "biox-cell"
+  },
+  {
+   "rank": 33,
+   "cluster_id": 800627,
+   "product_id": 453111,
+   "build_version": "cv2.9",
+   "title": "spray bucal para mascotas",
+   "concept": "spray bucal",
+   "category": "Mascotas",
+   "cost": 20000.0,
+   "exito": 55.02,
+   "image": "https://d39ru7awumhhs2.cloudfront.net/colombia/products/453111/1697904041Untitled - 2023-10-21T105926.016.jpg",
+   "cluster_hashes": [
+    "bc9b93c669c29986",
+    "c1b035e7705f642e"
+   ],
+   "concept_level": "high",
+   "brand": null
+  },
+  {
+   "rank": 34,
+   "cluster_id": 894676,
+   "product_id": 2124674,
+   "build_version": "cv2.9",
+   "title": "gomas balance femenino 120 u",
+   "concept": "gomas balance",
+   "category": "Bienestar",
+   "cost": 18000.0,
+   "exito": 76.84,
+   "image": "https://d39ru7awumhhs2.cloudfront.net/colombia/products/2124674/75c26b80-f060-45a2-8951-8473dccbd5f0.png",
+   "cluster_hashes": [
+    "ebc8c434c9c93793"
+   ],
+   "concept_level": "low",
+   "brand": null
+  },
+  {
+   "rank": 35,
+   "cluster_id": 918818,
+   "product_id": 2240638,
+   "build_version": "cv2.9",
+   "title": "kit accesorios repuestos guadaña 3 en 1",
+   "concept": "accesorios guadaña",
+   "category": "Natural Home",
+   "cost": 34900.0,
+   "exito": 37.84,
+   "image": "https://d39ru7awumhhs2.cloudfront.net/colombia/products/2240638/0880f733-992a-443d-894d-a17f3105f47e.jpg",
+   "cluster_hashes": [
+    "e38c33f2c9649cb1"
+   ],
+   "concept_level": "low",
+   "brand": null
+  },
+  {
+   "rank": 36,
+   "cluster_id": 908858,
+   "product_id": 2196448,
+   "build_version": "cv2.9",
+   "title": "x1 kit serum activador hilos radar",
+   "concept": "serum activador",
+   "category": "Belleza",
+   "cost": 42000.0,
+   "exito": 64.89,
+   "image": "https://d39ru7awumhhs2.cloudfront.net/colombia/products/2196448/1783612781kit 1.png",
+   "cluster_hashes": [
+    "df519b88c4a4b5b2"
+   ],
+   "concept_level": "low",
+   "brand": null
+  },
+  {
+   "rank": 37,
+   "cluster_id": 881193,
+   "product_id": 2029894,
+   "build_version": "cv2.9",
+   "title": "dragon pop out eyes toys juguete para a",
+   "concept": "dragon juguete",
+   "category": "Jugueteria",
+   "cost": 15000.0,
+   "exito": 37.11,
+   "image": "https://d39ru7awumhhs2.cloudfront.net/colombia/products/2029894/17671784182.jpeg",
+   "cluster_hashes": [
+    "bfdd54419da61a81"
+   ],
+   "concept_level": "low",
+   "brand": "eyes toys"
+  },
+  {
+   "rank": 39,
+   "cluster_id": 843842,
+   "product_id": 1723556,
+   "build_version": "cv2.9",
+   "title": "pato dispensador de palillos de dientes",
+   "concept": "pato dispensador",
+   "category": "Bisutería",
+   "cost": 15000.0,
+   "exito": 26.18,
+   "image": "https://d39ru7awumhhs2.cloudfront.net/colombia/products/1723556/1742310896kjhkl_1ffe2528-a2a7-4948-9d7d-65d198d4f5ce.png",
+   "cluster_hashes": [
+    "f897c46e941a9559"
+   ],
+   "concept_level": "low",
+   "brand": null
+  },
+  {
+   "rank": 40,
+   "cluster_id": 903581,
+   "product_id": 2169441,
+   "build_version": "cv2.9",
+   "title": "balsamo para piel seca pies-manos-codos",
+   "concept": "balsamo piel",
+   "category": "Salud",
+   "cost": 20000.0,
+   "exito": 63.64,
+   "image": "https://d39ru7awumhhs2.cloudfront.net/colombia/products/2169441/aea38896-3277-41d1-bb4c-db17246acb18.jpeg",
+   "cluster_hashes": [
+    "e9329669699a9c87"
+   ],
+   "concept_level": "low",
+   "brand": null
+  },
+  {
+   "rank": 41,
+   "cluster_id": 892775,
+   "product_id": 2114798,
+   "build_version": "cv2.9",
+   "title": "inositol microingredients mg",
+   "concept": "inositol microingredients",
+   "category": "Bienestar",
+   "cost": 15909.0,
+   "exito": 76.84,
+   "image": "https://d39ru7awumhhs2.cloudfront.net/colombia/products/2114798/1783634177banner-103094-optimized.webp",
+   "cluster_hashes": [
+    "b99720cba8ce6556"
+   ],
+   "concept_level": "low",
+   "brand": "microingredients"
+  },
+  {
+   "rank": 42,
+   "cluster_id": 848221,
+   "product_id": 1770532,
+   "build_version": "cv2.9",
+   "title": "cuchillo ultra afilado",
+   "concept": "cuchillo afilado",
+   "category": "Otro",
+   "cost": 12200.0,
+   "exito": 57.05,
+   "image": "https://d39ru7awumhhs2.cloudfront.net/colombia/products/1770532/17630473421749830816WhatsApp Image 2025-06 (3).jpg",
+   "cluster_hashes": [
+    "9163678b4476a9b9"
+   ],
+   "concept_level": null,
+   "brand": null
+  },
+  {
+   "rank": 43,
+   "cluster_id": 880752,
+   "product_id": 2025681,
+   "build_version": "cv2.9",
+   "title": "guante electrostático quita motas",
+   "concept": "guante electrostatico",
+   "category": "Mascotas",
+   "cost": 12000.0,
+   "exito": 55.02,
+   "image": "https://d39ru7awumhhs2.cloudfront.net/colombia/products/2025681/17661184081.jpeg",
+   "cluster_hashes": [
+    "eaca906f2839e62d"
+   ],
+   "concept_level": "mid",
+   "brand": null
+  },
+  {
+   "rank": 44,
+   "cluster_id": 898068,
+   "product_id": 2140967,
+   "build_version": "cv2.9",
+   "title": "paquetes de pomos de maquillaje",
+   "concept": "pomos maquillaje",
+   "category": "Belleza",
+   "cost": 10000.0,
+   "exito": 64.89,
+   "image": "https://d39ru7awumhhs2.cloudfront.net/colombia/products/2140967/1777473279FP-3427-2 (1).webp",
+   "cluster_hashes": [
+    "fbc68431cc3a39c6"
+   ],
+   "concept_level": "low",
+   "brand": null
+  },
+  {
+   "rank": 45,
+   "cluster_id": 849014,
+   "product_id": 1790358,
+   "build_version": "cv2.9",
+   "title": "gomas glicinato de magnesio 90 u",
+   "concept": "gomas glicinato",
+   "category": "Bienestar",
+   "cost": 18000.0,
+   "exito": 76.84,
+   "image": "https://d39ru7awumhhs2.cloudfront.net/colombia/products/1790358/b5ae405b-825b-4b31-b8b6-14b260d37371.png",
+   "cluster_hashes": [
+    "ebc0c42dc8f8378e"
+   ],
+   "concept_level": "low",
+   "brand": null
+  },
+  {
+   "rank": 46,
+   "cluster_id": 799450,
+   "product_id": 428264,
+   "build_version": "cv2.9",
+   "title": "desintoxicante nasal",
+   "concept": "desintoxicante nasal",
+   "category": "Salud",
+   "cost": 18500.0,
+   "exito": 63.64,
+   "image": "https://d39ru7awumhhs2.cloudfront.net/colombia/products/428264/1709667412ANTES (6).png",
+   "cluster_hashes": [
+    "dee3a11ca114eb1d"
+   ],
+   "concept_level": "low",
+   "brand": null
+  },
+  {
+   "rank": 47,
+   "cluster_id": 839781,
+   "product_id": 1663781,
+   "build_version": "cv2.9",
+   "title": "guia para maquina de coser x3",
+   "concept": "guia maquina",
+   "category": "Otro",
+   "cost": 16500.0,
+   "exito": 57.05,
+   "image": "https://d39ru7awumhhs2.cloudfront.net/colombia/products/1663781/71e63227-e3d4-45fb-b12b-580ed34c5ce0.webp",
+   "cluster_hashes": [
+    "f82787d87a072c78"
+   ],
+   "concept_level": "mid",
+   "brand": null
+  },
+  {
+   "rank": 48,
+   "cluster_id": 825752,
+   "product_id": 1210006,
+   "build_version": "cv2.9",
+   "title": "juguete alas de angel 813-67",
+   "concept": "juguete alas",
+   "category": "Tecnologia",
+   "cost": 39000.0,
+   "exito": 32.88,
+   "image": "https://d39ru7awumhhs2.cloudfront.net/colombia/products/1210006/bb1c6001-a78c-4703-ac93-8cd3e69286eb.jpg",
+   "cluster_hashes": [
+    "843de2eb2a5ad991"
+   ],
+   "concept_level": "low",
+   "brand": null
+  },
+  {
+   "rank": 49,
+   "cluster_id": 926301,
+   "product_id": 2275139,
+   "build_version": "cv2.9",
+   "title": "glucen control de glucosa rf",
+   "concept": "control glucosa",
+   "category": "Bienestar",
+   "cost": 18900.0,
+   "exito": 76.84,
+   "image": "https://d39ru7awumhhs2.cloudfront.net/colombia/products/2275139/1dba9976-dc1a-4b9f-92c6-68913241e8de.png",
+   "cluster_hashes": [
+    "8965ec2a96693b63"
+   ],
+   "concept_level": "low",
+   "brand": "glucen"
+  },
+  {
+   "rank": 50,
+   "cluster_id": 838211,
+   "product_id": 1642111,
+   "build_version": "cv2.9",
+   "title": "effaclar serum ultra 30 ml la roche posa",
+   "concept": "serum effaclar",
+   "category": "Belleza",
+   "cost": 68000.0,
+   "exito": 64.89,
+   "image": "https://d39ru7awumhhs2.cloudfront.net/colombia/products/1642111/1737766907WhatsApp Image 2025-01-19 at 3.10.06 PM (1).jpeg",
+   "cluster_hashes": [
+    "b3cccccccc338c33"
+   ],
+   "concept_level": "low",
+   "brand": "effaclar serum"
+  }
+ ],
+ "concept_levels": "low,mid,high,unknown"
+}

@@ -264,6 +264,8 @@ class WinnerDetailSerializer(WinnerMiniSerializer):
     invima = serializers.DictField(allow_null=True, required=False)
     trends = TrendsSerializer(allow_null=True, required=False)  # Google Trends tr-v1 (D-620…D-624)
     meta = MetaSerializer(allow_null=True, required=False)  # sonda de pauta en Meta meta-v0 (D-670…D-674)
+    # competidores reales comp-v0 (agente-competencia, propuesta): ver services/competition/service.market_block
+    market = serializers.DictField(allow_null=True, required=False)
 
 
 class ClusterSummarySerializer(serializers.Serializer):
@@ -360,6 +362,10 @@ class WinnerCardSerializer(serializers.Serializer):
     # Google Trends tr-v1 (agente-tendencias, D-620…D-624); None = no query of the winner was measured
     trends = TrendsSerializer(allow_null=True, required=False)
     meta = MetaSerializer(allow_null=True, required=False)  # sonda de pauta en Meta meta-v0 (D-670…D-674)
+    # competidores reales comp-v0 (agente-competencia, propuesta): {version, n_competitors, n_shopify, n_similar,
+    # no_competitors, price_min/median/max, competitors[≤5], pricing{suggested_price, margin_pct, label, …}}; None =
+    # nunca buscado (fetch_competitors). Informativo: no cambia el orden ni los filtros.
+    market = serializers.DictField(allow_null=True, required=False)
 
 
 # ── evidence ──────────────────────────────────────────────────────────────────

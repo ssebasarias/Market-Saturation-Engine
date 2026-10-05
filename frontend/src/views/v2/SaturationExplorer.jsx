@@ -3,7 +3,7 @@
 // los productos que, con alta probabilidad, venden como mucho esos proveedores, con su costo, su posición de precio
 // frente a productos parecidos y un puntaje. D-472 (a): el precio sugerido del proveedor (y la «ganancia» que sale de
 // él) suele estar inflado: se muestra como dato secundario «no verificado» y ya no es filtro ni orden por defecto.
-import { Users, ShieldCheck, TrendingUp, Package, Info, Star, AlertTriangle, Layers, LayoutGrid, Search, Tag } from 'lucide-react'
+import { Users, ShieldCheck, TrendingUp, Package, Info, Star, AlertTriangle, Layers, LayoutGrid, Search, Tag, Store } from 'lucide-react'
 import { MetaProbe } from './MetaProbe.jsx'
 import { Img, fmtN, money, pct, plural, dominioLabel, GATE_LABEL, VigenciaBadge } from './shared.jsx'
 
@@ -93,6 +93,59 @@ const NEED_LABEL = { necesidad: 'necesidad', producto_marca: 'producto o marca',
 function signedPct(x) {
   const v = Math.round(x * 100)
   return `${v > 0 ? '↑' : v < 0 ? '↓' : '='} ${Math.abs(v)} %`
+}
+
+const MARKET_LABEL = {
+  competitivo: 'con margen al precio de la competencia',
+  margen_bajo: 'margen bajo al precio de la competencia',
+  no_rentable: 'a la mediana de la competencia se pierde plata con estos supuestos',
+  sin_competidores: 'sin competencia: precio por costos',
+}
+
+// Competidores reales comp-v0 (agente-competencia, propuesta): tiendas que ya venden el producto en Colombia, su
+// precio, píxeles de anuncios y el precio sugerido con margen. Informativo: no cambia el orden.
+export function MarketLine({ m, long = false }) {
+  if (!m) return null
+  const p = m.pricing || {}
+  const a = p.assumptions || {}
+  const cls = m.no_competitors ? 'low' : p.label === 'competitivo' ? 'low' : p.label === 'margen_bajo' ? 'mid' : 'high'
+  const tip = [
+    m.no_competitors
+      ? 'No se hallaron tiendas que vendan este mismo producto en Colombia (búsqueda web + lectura de cada tienda): señal buena, producto nuevo.'
+      : `Tiendas que ya venden este mismo producto en Colombia (título bge-m3 y foto): ${m.competitors.map((c) => `${c.domain} ${money(c.price)}${c.has_meta_pixel ? ' (píxel Meta)' : ''}`).join(', ')}.`,
+    m.n_similar ? `${m.n_similar} tienda(s) más con un producto parecido, no confirmado.` : null,
+    m.n_closed_stores ? `${m.n_closed_stores} tienda(s) halladas ya cerraron.` : null,
+    p.at_competitor_median ? `A la mediana de la competencia (${money(p.at_competitor_median.price)}) el margen sería ${pct(p.at_competitor_median.margin_pct)} y la pauta aguanta un CPA de ${money(p.at_competitor_median.cpa_breakeven)}.` : null,
+    p.suggested_price != null ? `Precio sugerido ${money(p.suggested_price)} con costo ${money(p.cost)}: utilidad ${money(p.profit_per_delivered)} por pedido entregado (${pct(p.margin_pct)}), CPA de equilibrio ${money(p.cpa_breakeven)}. Supuestos: flete ${money(a.freight_cop)}, CPA ${money(a.cpa_cop)}, entrega ${pct(a.delivery_rate)}, devolución ${money(a.return_cost_cop)}.` : null,
+  ].filter(Boolean).join(' ')
+  return (
+    <div className={`sx-concept sx-market ${cls}`} title={tip}>
+      <Store size={13} />
+      <span>
+        {m.no_competitors
+          ? <><b>Sin competidores</b> hallados en tiendas</>
+          : <>Competencia: <b>{plural(m.n_competitors, 'tienda', 'tiendas')}</b>
+            {m.n_shopify > 0 && <span className="v2-muted"> ({m.n_shopify} Shopify)</span>}
+            {' '}a <b>{m.price_min === m.price_max ? money(m.price_min) : `${money(m.price_min)}–${money(m.price_max)}`}</b></>}
+        {m.n_meta_pixel > 0 && <> · <b className="sx-pixel">píxel Meta {m.n_meta_pixel}</b></>}
+        {m.n_tiktok_pixel > 0 && <> · <b className="sx-pixel">TikTok {m.n_tiktok_pixel}</b></>}
+        {p.suggested_price != null && <> · sugerido <b>{money(p.suggested_price)}</b> ({pct(p.margin_pct)} margen)</>}
+        {long && p.label && <span className="v2-muted"> · {MARKET_LABEL[p.label] || p.label}</span>}
+        {long && p.at_competitor_median && <span className="v2-muted"> · a {money(p.at_competitor_median.price)}: margen {pct(p.at_competitor_median.margin_pct)}, CPA máx. {money(p.at_competitor_median.cpa_breakeven)}</span>}
+        {long && m.competitors?.length > 0 && (
+          <ul className="sx-market-list">
+            {m.competitors.map((c) => (
+              <li key={c.url}><a href={c.url} target="_blank" rel="noreferrer">{c.domain}</a> {money(c.price)}
+                {c.is_shopify && <span className="v2-muted"> · Shopify</span>}
+                {c.has_meta_pixel && <span className="v2-muted"> · píxel Meta</span>}
+                {c.has_tiktok_pixel && <span className="v2-muted"> · píxel TikTok</span>}
+                <span className="v2-muted"> · «{(c.title || '').slice(0, 60)}»</span></li>
+            ))}
+          </ul>
+        )}
+      </span>
+    </div>
+  )
 }
 
 export function TrendsLine({ t, long = false }) {
@@ -472,6 +525,7 @@ export function ExplorerCard({ w, m, onOpen, onOpenGroup, nivelBadge, showExito 
         <BrandLine b={w.brand_competition} />
         <ConceptLine c={w.concept_competition} />
         <TrendsLine t={w.trends} />
+        <MarketLine m={w.market} />
         <TypeLine t={w.type_competition} />
 
         {x.p_le && (
