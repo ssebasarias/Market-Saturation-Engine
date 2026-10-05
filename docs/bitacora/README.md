@@ -112,7 +112,11 @@ estaban en D-012 (H-145).
 | agente-tendencias-2 (continúa la medición de Trends del 30 sep en `feat/tendencias-2`; usa el rango sin escribir del agente-tendencias) | H-640…H-644 | D-620…D-624 | `docs/evidencia/2026-09-30-tendencias.md` |
 | orquestador-02oct (reanudación de cv2.9, fusiones del 2 oct) | H-653…H-659 | D-633…D-639 | `.claude/HANDOFF.md` |
 | agente-hotfix-vigilante (el vigilante del vectorizador para ante cualquier paso pesado; `embed_titles` sin Ollama sale con error) | H-650…H-652 | D-630…D-632 | `docs/evidencia/2026-10-02-vigilante.md` |
-| **libres** | **H-155…H-159, H-177…H-179, H-660 en adelante** | **D-090…D-099, D-135…D-139, D-166…D-169, D-640 en adelante** | — |
+| agente-censo (censo del catálogo por proveedor con el modo `census` de DropTools; cobertura medida en la BD) | H-660…H-664 | D-640…D-644 | `docs/evidencia/2026-10-05-censo.md` |
+| agente-exito (orden «probabilidad de éxito» con los votos del Tinder, vendibilidad y saturación) | H-665…H-669 | D-645…D-649 | `docs/evidencia/2026-10-05-exito.md` |
+| agente-insumos-2 (ferretería y repuestos de Herramientas como insumo; aviso de precio anómalo) | H-670…H-674 | D-650…D-654 | `docs/evidencia/2026-10-05-insumos-2.md` |
+| orquestador-05oct | H-675…H-679 | D-655…D-659 | `.claude/HANDOFF.md` |
+| **libres** | **H-155…H-159, H-177…H-179, H-680 en adelante** | **D-090…D-099, D-135…D-139, D-166…D-169, D-660 en adelante** | — |
 
 Una sesión nueva pide un rango libre al orquestador (o al dueño) y lo anota en esta tabla **antes** de escribir
 el primer ID. Si dos entradas comparten ID por error (ya pasó con H-003, ver H-146), no se renumera la antigua: se
