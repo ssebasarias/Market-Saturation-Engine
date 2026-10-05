@@ -310,6 +310,9 @@ class WinnerCardSerializer(serializers.Serializer):
     brand_competition = BrandCompetitionSerializer(allow_null=True, required=False)
     # D-395: «sugerido > 5 × el costo: verifique el precio de mercado» (None = no gate values for this row)
     markup_warning = serializers.BooleanField(allow_null=True, required=False)
+    # precio anómalo precio-v1 (agente-insumos-2, propuesta): aviso informativo {version, rule, device, cost,
+    # reference, ratio, n_peers, label}; None = sin aviso. No cambia el orden ni los filtros.
+    price_anomaly = serializers.DictField(allow_null=True, required=False)
     # vigencia del censo vig-v1 (H-544, agente-vigencia): vista / sin_ver_censo; None = build no medido
     vigencia = serializers.CharField(allow_null=True, required=False)
     last_seen_max = serializers.DateTimeField(allow_null=True, required=False)

@@ -66,7 +66,7 @@ class Command(BaseCommand):
         parser.add_argument("--dry-run", action="store_true")
         parser.add_argument("--clear", action="store_true", help="solo borra las columnas type_* del build")
         parser.add_argument("--json-out", default=None)
-        parser.add_argument("--type-version", choices=[tc.TYPE_VERSION, tv2.TYPE_VERSION_V2], default=tc.TYPE_VERSION,
+        parser.add_argument("--type-version", choices=[tc.TYPE_VERSION, tv2.TYPE_VERSION_V2, tv2.TYPE_VERSION_V21], default=tc.TYPE_VERSION,
                             help="tipo-v1 (defecto): mide la competencia del tipo; tipo-v2: líneas de variedad e "
                                  "insumos sobre el tipo-v1 guardado")
         parser.add_argument("--undo", action="store_true", help="con --type-version tipo-v2: restaura los valores de tipo-v1")
@@ -75,7 +75,7 @@ class Command(BaseCommand):
 
     def handle(self, *args, **opts):
         build = opts["build"]
-        if opts["type_version"] == tv2.TYPE_VERSION_V2:
+        if opts["type_version"] in tv2.TYPE_CONFIGS:
             return self._handle_v2(build, opts)
         if opts["undo"]:
             raise CommandError("--undo va con --type-version tipo-v2")
@@ -147,7 +147,7 @@ class Command(BaseCommand):
                     run1 = tc.measure(build, tc.get_config(), clusters=clusters,
                                       identity_version=None if ident == "none" else ident, progress=say)
                     tc.persist(build, run1)
-        cfg = dict(tv2.TYPE_V2)
+        cfg = dict(tv2.TYPE_CONFIGS[opts["type_version"]])
         if opts["line_min_models"]:
             cfg["line_min_models"] = int(opts["line_min_models"])
         ident = opts["identity_version"]
@@ -167,6 +167,6 @@ class Command(BaseCommand):
                 json.dump(summary, fh, ensure_ascii=False, indent=2, default=str)
         td = summary["measure"]["transitions_deliverable"]
         self.stdout.write(self.style.SUCCESS(
-            f"build {build}: {tv2.TYPE_VERSION_V2} en {len(run.decisions):,} ganadores; entregables que cambian: "
+            f"build {build}: {cfg['version']} en {len(run.decisions):,} ganadores; entregables que cambian: "
             + ", ".join(f"{k} {v:,}" for k, v in td.items() if k.split(" → ")[0] != k.split(" → ")[1])
             + ("" if opts["dry_run"] else f"; escritas {summary['written']['written']:,} filas")))

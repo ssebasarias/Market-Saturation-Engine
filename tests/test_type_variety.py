@@ -310,3 +310,54 @@ def test_agro_supplier_items():
         assert v.agro_supplier_item(title), title
     for title in ("motosierra 2t 72cc espada 30", "candado intemperie negro thor", "llave lvpl pared fija cromada"):
         assert v.agro_supplier_item(title) is None, title
+
+
+# ── tipo-v2.1: insumo «oficio» (agente-insumos-2, H-670) ─────────────────────
+@pytest.mark.parametrize("title,cat,why", [
+    ("sonda pasacables pesca de cables", "Herramientas", "sonda"),
+    ("aerosol limpiador electrónico removedor", "Herramientas", "aerosol"),
+    ("pala redonda 4 sin cabo bellota", "Herramientas", "pala"),
+    ("balde recolector de 18 litros herragro", "Herramientas", "balde"),
+    ("x2 disco lija", "Herramientas", "disco"),
+    ("cautin tipo lapiz de 60w naranja", "Herramientas", "cautin"),
+    ("careta esmerilar policarbonato total", "Herramientas", "careta"),
+    ("placa base de maquina de corte", "Herramientas", "placa"),
+    ("tiralíneas plástico con gis 15 m 50 ft", "Herramientas", "tiralineas"),
+    ("guadaña accesorios una batería cyber", "Herramientas", "guadana"),  # the battery word is the machine's
+    ("flexometro 5m truper", "Ferretería y Cacharro", "flexometro"),
+])
+def test_oficio_is_ferreteria_and_trade_items(title, cat, why):
+    r = v.oficio_of(title, cat)
+    assert r is not None and r[0] == "oficio" and r[1].endswith(why)
+    assert v.insumo_of(title, cat, oficio=True)[0] in ("oficio", "repuestos", "granel", "agro", "electrico", "vehiculo")
+    assert v.insumo_of(title, cat) is None or v.insumo_of(title, cat)[0] != "oficio"  # off without the flag
+
+
+@pytest.mark.parametrize("title,cat", [
+    ("taladro inalambrico 18v dewalt", "Herramientas"), ("combo de taladro y pulidora dewalt", "Herramientas"),
+    ("kit herramientas 46 piezas", "Herramientas"), ("nivel laser 16 lineas 360", "Herramientas"),
+    ("reparador de bisagras", "Herramientas"), ("juego de destornilladores 24 en 1", "Herramientas"),
+    ("cinta para goteras", "Herramientas"), ("cinta sellador flex", "Herramientas"),
+    ("sellador impermeabilizante magico", "Herramientas"), ("kit pintura pared hogar", "Herramientas"),
+    ("mini sellador al vacío portátil", "Herramientas"), ("lampara solar led", "Herramientas"),
+    ("destapa cañerías sonda", "Herramientas"), ("linterna recargable", "Herramientas"),
+    # the same nouns in another category are not hardware
+    ("pala para pizza de acero", "Cocina"), ("disco de maquillaje", "Belleza"), ("cinta para el pelo", "Moda"),
+    ("rodillo masajeador facial", "Belleza"), ("lima de uñas", "Belleza"), (None, "Herramientas"),
+])
+def test_oficio_protects_heroes_and_other_categories(title, cat):
+    assert v.oficio_of(title, cat) is None
+    assert v.insumo_of(title, cat, oficio=True) is None
+
+
+def test_oficio_decide_cluster_and_versions():
+    assert v.TYPE_V21["version"] == "tipo-v2.1" and v.TYPE_V21["oficio"] and not v.TYPE_V2["oficio"]
+    assert v.TYPE_CONFIGS["tipo-v2.1"] is v.TYPE_V21 and v.INSUMO_CLASSES["oficio"][1] == 6
+    ins = [("oficio", "x")] * 3
+    kw = dict(title="pala redonda bellota", category="Herramientas", families=[None] * 3, insumos=ins,
+              line_of=[-1] * 3, lines=[], v1_kind="hero", v1_group_titles=None)
+    d = v.decide_cluster([0, 1, 2], cfg=v.TYPE_V21, **kw)
+    assert d.kind == "insumo" and d.group_id == v.TYPE_V2["group_base_insumo"] + 6 and d.detail["class"] == "oficio"
+    # the members' vote does not override a title that is a consumer gadget
+    kw["title"] = "pala solar led para jardin"
+    assert v.decide_cluster([0, 1, 2], cfg=v.TYPE_V21, **kw).kind is None

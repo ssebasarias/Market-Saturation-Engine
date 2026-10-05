@@ -3428,3 +3428,45 @@ Evidencia: `docs/evidencia/refresco-cv2.9/cabeza-api-cv2.8-vs-cv2.9.md` (`cabeza
   de temporada, y dos de ellos («cabezote carga», «buso licra») son un único mes de datos (fuerza 12.00), no
   estacionalidad real. «Día de la Madre» no tiene categoría en la lista: sin datos.
 - Para validar la temporada hace falta pedir 5 años de 6–10 conceptos de temporada conocida (≈ 3 peticiones cada uno).
+
+<!-- agente-insumos-2: H-670 … H-674 (ferretería de oficio y precio anómalo, 5 oct). Evidencia: docs/evidencia/2026-10-05-insumos-2.md -->
+
+## H-670 · 2026-10-05 · [Insumos 2] La cabeza de Herramientas de `cv2.9` era ferretería: 242 de 2,586 entregables (9.4 %) y 89 de 395 de Ferretería y Cacharro (22.5 %) son material de oficio
+- **Medido** (dry-run y escritura en `cv2.9`, vista por defecto): por el primer sustantivo del título (pala, disco, cinta, cautín,
+  careta, aerosol, sonda, flexómetro, guadaña, accesorios de máquina …) en las dos categorías de ferretería, 331 entregables de
+  63,935 (0.5 %) pasan a `insumo`. Ninguna otra categoría se toca. Salen 10 de los 12 primeros de Herramientas.
+- Sin puerta de categoría la misma lista tocaba 144 de Belleza, 105 de Hogar, 76 de Sex Shop y 70 de Cocina (los sustantivos
+  «lima», «pala», «rodillo», «cinta» significan otra cosa allí).
+- **Costo:** 0. **Estado:** medido y escrito en `cv2.9` (`tipo-v2.1`).
+
+## H-671 · 2026-10-05 · [Insumos 2] Los héroes de la categoría se protegen con palabras de producto de consumo, y el título canónico manda sobre el voto de los miembros
+- **Medido** (tres muestras de 20 mientras se ajustaba la regla): salían como oficio «cinta para goteras», «soldadura epóxica
+  2 en 1», «lubricante de cadena de moto», «cinta butil», «cinta sellador flex» y «sonda destapa cañería»: productos de anuncio
+  de reparación del hogar. Se protegen por palabra (goteras, epóxica, impermeabilizante, pegamento, moto, butil, destapa,
+  cañería, cadena, flex, además de inalámbrico, recargable, láser, solar, led, portátil, hogar, bricolaje, reparador …).
+- Los juegos de herramientas de mano (alicates, llaves, destornilladores, copas, raches) no son oficio: el dueño votó «sí» a
+  taladro, atornillador y nivel láser (Tinder 30 sep); de los 4 títulos de la muestra de votos que caen, los 4 fueron «no».
+- Revisión final: 1 dudosa de 20 (**≈ 5 %**).
+- **Costo:** 0. **Estado:** medido.
+
+## H-672 · 2026-10-05 · [Insumos 2] «Costo menor a 0.2 × la mediana de los parecidos» no sirve como aviso de precio anómalo: 152 disparos y 0 de 40 revisados eran un precio anómalo
+- **Medido** (`cv2.9`, 63,604 entregables): los parecidos del título son con frecuencia otro producto (perfume contra set de
+  regalo, radio contra TV, oso de 25 cm contra uno de 80). El caso del dueño, «xiaomi redmi note 15» a 60,000, tiene mediana de
+  parecidos 179,900 (accesorios): razón 0.33, no lo atrapa.
+- Lo que sí se defiende: un **piso de gama alta** por clase de dispositivo (celular 150,000, portátil 400,000, tableta 200,000,
+  consola 400,000, TV 200,000, dron/GoPro 400,000) con título de dispositivo sin palabra de accesorio ni juguete: 3 entregables
+  (Redmi Note 15 a 60,000, «iphone discodia 3» a 20,000, «gopro hero 4k» a 22,499), los 3 defendibles. De 35 celulares del
+  catálogo activo, los reales cuestan 370,000 o más.
+- **Costo:** 0. **Estado:** medido; el aviso va en la tarjeta como `price_anomaly`.
+
+## H-673 · 2026-10-05 · [Insumos 2] El aviso de precio anómalo no cambia el orden, los filtros ni los conteos
+- **Medido** (`tests/test_api_v2.py`): 13 consultas (órdenes `score_m`, `p_m`, `cost`, `demand`, filtros de precio, margen y
+  `deliverable`, scope `todos`) dan los mismos ids, conteos y resúmenes con el aviso activo y con `assess` forzado a `None`; no
+  hay parámetro de filtro por aviso.
+- **Costo:** 0. **Estado:** probado.
+
+## H-674 · 2026-10-05 · [Insumos 2] El refresco debe correr `tipo-v2.1`, no `tipo-v2`, o la clase `oficio` se pierde en los builds nuevos
+- **Medido** (lectura del comando): `score_type_competition --type-version tipo-v2` aplica `TYPE_V2` (`oficio: False`) sobre el
+  `tipo-v1` guardado. Un `cv2.10` puntuado con `tipo-v2` devuelve la ferretería a la cabeza. Hay que sustituirlo en el
+  procedimiento del refresco (`mse-refresco`) y volver a correr `score_sellability`, que lee `type_kind`.
+- **Costo:** 0. **Estado:** propuesta de procedimiento (D-653).

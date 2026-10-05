@@ -367,6 +367,17 @@ export function MarkupWarning() {
   )
 }
 
+// precio-v1 (agente-insumos-2, H-672, propuesta): aviso pequeño de «precio anómalo»; solo informa, no ordena ni filtra
+export function PriceAnomalyWarning({ w }) {
+  const a = w?.price_anomaly
+  if (!a) return null
+  return (
+    <span className="chip sx-markup" title={a.label}>
+      <AlertTriangle size={12} />precio anómalo
+    </span>
+  )
+}
+
 const pClass = (p) => (p == null ? '' : p >= 0.95 ? 'hi' : p >= 0.8 ? 'mid' : 'lo')
 
 // D-472 (a): «más barato que el 80 % de 40 parecidos» (price_position = share of same-type products that are cheaper)
@@ -466,6 +477,7 @@ export function ExplorerCard({ w, m, onOpen, onOpenGroup, nivelBadge }) {
             </span>
           )}
           {w.markup_warning && <MarkupWarning />}
+          <PriceAnomalyWarning w={w} />
           <VigenciaBadge w={w} />
           {failed.length > 0 && (
             <span className="chip v2-muted" title="Reglas de la compuerta de valor que no pasa">

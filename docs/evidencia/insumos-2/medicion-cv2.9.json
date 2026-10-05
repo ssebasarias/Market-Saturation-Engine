@@ -1,0 +1,777 @@
+{
+ "build": "cv2.9",
+ "config": {
+  "version": "tipo-v2.1",
+  "line_min_models": 5,
+  "line_min_variety": 3,
+  "cluster_share": 0.5,
+  "form_share_max": 0.15,
+  "form_group_min": 10,
+  "group_base_family": 1000000,
+  "group_base_insumo": 1100000,
+  "group_base_line": 2000000,
+  "vehicle_parts": true,
+  "assortment_min": 8,
+  "agro_supplier_min": 10,
+  "agro_supplier_share": 0.25,
+  "oficio": true
+ },
+ "clusters_nuevos_insumo_oficio": 897,
+ "entregables_vista_por_defecto_que_cambian": 331,
+ "por_categoria": {
+  "Herramientas": {
+   "cambian": 242,
+   "entregables_antes": 2586,
+   "pct": 9.4
+  },
+  "Ferretería y Cacharro": {
+   "cambian": 89,
+   "entregables_antes": 395,
+   "pct": 22.5
+  }
+ },
+ "heads": {
+  "Herramientas": {
+   "antes": [
+    [
+     860876,
+     "sonda pasacables pesca de cables",
+     null
+    ],
+    [
+     793933,
+     "aerosol limpiador electrónico removedor",
+     null
+    ],
+    [
+     839200,
+     "pala redonda 4 sin cabo bellota",
+     null
+    ],
+    [
+     899831,
+     "toallero con ventosa y barra expandible",
+     null
+    ],
+    [
+     866597,
+     "balde recolector de 18 litros herragro",
+     null
+    ],
+    [
+     840571,
+     "x2 disco lija",
+     null
+    ],
+    [
+     816169,
+     "cautin tipo lapiz de 60w naranja",
+     null
+    ],
+    [
+     879203,
+     "careta esmerilar policarbonato total",
+     null
+    ],
+    [
+     865488,
+     "placa base de maquina de corte",
+     null
+    ],
+    [
+     875091,
+     "tds medidor solidos disueltos agua",
+     null
+    ],
+    [
+     826214,
+     "tiralíneas plástico con gis 15 m 50 ft",
+     null
+    ],
+    [
+     819755,
+     "guadañadora accesorios una bateria cyber",
+     null
+    ]
+   ],
+   "despues": [
+    [
+     899831,
+     "toallero con ventosa y barra expandible",
+     null
+    ],
+    [
+     875091,
+     "tds medidor solidos disueltos agua",
+     null
+    ],
+    [
+     907229,
+     "juego de extractores de tuercas 14 pcs",
+     null
+    ],
+    [
+     811764,
+     "pinzas de precisión negras de 20cm",
+     null
+    ],
+    [
+     925694,
+     "sensor para electro bomba con pesa uduke",
+     null
+    ],
+    [
+     879167,
+     "confianza diaria candado hermex 36mm met",
+     null
+    ],
+    [
+     890900,
+     "prensa de banco 4 tipo europeo cabeza g",
+     null
+    ],
+    [
+     848081,
+     "lima y cadena motosierra",
+     null
+    ],
+    [
+     871860,
+     "folder doblador metálico para máquina",
+     null
+    ],
+    [
+     863106,
+     "tijera ramas altas 21 herragro",
+     null
+    ],
+    [
+     878158,
+     "tubo para guadaña",
+     null
+    ],
+    [
+     901968,
+     "lindopel suplemento nutricional x120ml",
+     null
+    ]
+   ],
+   "salen_de_los_12": [
+    [
+     860876,
+     "sonda pasacables pesca de cables",
+     null
+    ],
+    [
+     793933,
+     "aerosol limpiador electrónico removedor",
+     null
+    ],
+    [
+     839200,
+     "pala redonda 4 sin cabo bellota",
+     null
+    ],
+    [
+     866597,
+     "balde recolector de 18 litros herragro",
+     null
+    ],
+    [
+     840571,
+     "x2 disco lija",
+     null
+    ],
+    [
+     816169,
+     "cautin tipo lapiz de 60w naranja",
+     null
+    ],
+    [
+     879203,
+     "careta esmerilar policarbonato total",
+     null
+    ],
+    [
+     865488,
+     "placa base de maquina de corte",
+     null
+    ],
+    [
+     826214,
+     "tiralíneas plástico con gis 15 m 50 ft",
+     null
+    ],
+    [
+     819755,
+     "guadañadora accesorios una bateria cyber",
+     null
+    ]
+   ]
+  },
+  "Ferretería y Cacharro": {
+   "antes": [
+    [
+     829326,
+     "electrodo calentador metalico",
+     null
+    ],
+    [
+     829086,
+     "sifon lavaplatos gerfor",
+     null
+    ],
+    [
+     829087,
+     "canastilla lavaplatos 4 gricol grival",
+     null
+    ],
+    [
+     830078,
+     "aerosol aluminio alta temperatura",
+     null
+    ],
+    [
+     830070,
+     "aerosol negro brillante alta temperatur",
+     null
+    ],
+    [
+     829515,
+     "chapa vera derecha vf6",
+     null
+    ],
+    [
+     829076,
+     "valvula salida gerfor",
+     null
+    ],
+    [
+     829585,
+     "lavaplatos inox 62 x 48 para mezclado",
+     null
+    ],
+    [
+     829429,
+     "concertina 18 inox x 6m rollo",
+     null
+    ],
+    [
+     829688,
+     "cimbra pretul tira lineas",
+     null
+    ],
+    [
+     829995,
+     "esmalte t1 1/4 negro mate",
+     null
+    ],
+    [
+     830168,
+     "llanta buggy c n sin rin",
+     null
+    ]
+   ],
+   "despues": [
+    [
+     829087,
+     "canastilla lavaplatos 4 gricol grival",
+     null
+    ],
+    [
+     829515,
+     "chapa vera derecha vf6",
+     null
+    ],
+    [
+     829076,
+     "valvula salida gerfor",
+     null
+    ],
+    [
+     829585,
+     "lavaplatos inox 62 x 48 para mezclado",
+     null
+    ],
+    [
+     829429,
+     "concertina 18 inox x 6m rollo",
+     null
+    ],
+    [
+     829688,
+     "cimbra pretul tira lineas",
+     null
+    ],
+    [
+     830168,
+     "llanta buggy c n sin rin",
+     null
+    ],
+    [
+     829803,
+     "ceramica piso x m2",
+     null
+    ],
+    [
+     829814,
+     "mueble sanitario blanco",
+     null
+    ],
+    [
+     829149,
+     "registro ducha gerfor",
+     null
+    ],
+    [
+     829118,
+     "registro ducha grival balta palanca an",
+     null
+    ],
+    [
+     829124,
+     "valvula salida doble descarga grival d",
+     null
+    ]
+   ],
+   "salen_de_los_12": [
+    [
+     829326,
+     "electrodo calentador metalico",
+     null
+    ],
+    [
+     829086,
+     "sifon lavaplatos gerfor",
+     null
+    ],
+    [
+     830078,
+     "aerosol aluminio alta temperatura",
+     null
+    ],
+    [
+     830070,
+     "aerosol negro brillante alta temperatur",
+     null
+    ],
+    [
+     829995,
+     "esmalte t1 1/4 negro mate",
+     null
+    ]
+   ]
+  },
+  "global": {
+   "antes": [
+    [
+     889955,
+     "alpha bites gomas 60 uni",
+     null
+    ],
+    [
+     835485,
+     "sosten espalda descubierta",
+     null
+    ],
+    [
+     869774,
+     "fito prost 30 caps x 480mg",
+     null
+    ],
+    [
+     908001,
+     "buso de hombre poly licra 2105",
+     null
+    ],
+    [
+     845662,
+     "attack on titan 3",
+     null
+    ],
+    [
+     913346,
+     "duo korven billetera gorra cap01 y tula",
+     null
+    ],
+    [
+     783566,
+     "base 2 en 1 con aloe vera karité",
+     null
+    ],
+    [
+     838361,
+     "cabezote carga rapida vex original 20w",
+     null
+    ],
+    [
+     799374,
+     "tanga control abdomen",
+     null
+    ],
+    [
+     848616,
+     "combo recortador vello n + sparring encias",
+     null
+    ],
+    [
+     795138,
+     "letra led h cálida decorativo",
+     null
+    ],
+    [
+     857906,
+     "calzado sueco tipo crocs moda 0235-001",
+     null
+    ]
+   ],
+   "despues": [
+    [
+     889955,
+     "alpha bites gomas 60 uni",
+     null
+    ],
+    [
+     835485,
+     "sosten espalda descubierta",
+     null
+    ],
+    [
+     869774,
+     "fito prost 30 caps x 480mg",
+     null
+    ],
+    [
+     908001,
+     "buso de hombre poly licra 2105",
+     null
+    ],
+    [
+     845662,
+     "attack on titan 3",
+     null
+    ],
+    [
+     913346,
+     "duo korven billetera gorra cap01 y tula",
+     null
+    ],
+    [
+     783566,
+     "base 2 en 1 con aloe vera karité",
+     null
+    ],
+    [
+     838361,
+     "cabezote carga rapida vex original 20w",
+     null
+    ],
+    [
+     799374,
+     "tanga control abdomen",
+     null
+    ],
+    [
+     848616,
+     "combo recortador vello n + sparring encias",
+     null
+    ],
+    [
+     795138,
+     "letra led h cálida decorativo",
+     null
+    ],
+    [
+     857906,
+     "calzado sueco tipo crocs moda 0235-001",
+     null
+    ]
+   ],
+   "salen_de_los_12": []
+  }
+ },
+ "muestra_20": [
+  [
+   830224,
+   "cubierta machete no 18",
+   "Ferretería y Cacharro",
+   "herramienta o material de oficio: cubierta"
+  ],
+  [
+   888554,
+   "cabo para pala",
+   "Herramientas",
+   "herramienta o material de oficio: cabo"
+  ],
+  [
+   830277,
+   "llana de espuma",
+   "Ferretería y Cacharro",
+   "herramienta o material de oficio: llana"
+  ],
+  [
+   849151,
+   "espuma expansiva corneta 500 ml",
+   "Herramientas",
+   "herramienta o material de oficio: espuma"
+  ],
+  [
+   829425,
+   "teja zinc 3,60m",
+   "Ferretería y Cacharro",
+   "herramienta o material de oficio: teja"
+  ],
+  [
+   819660,
+   "guadaña accesorios una bateria cyber",
+   "Herramientas",
+   "herramienta o material de oficio: guadana"
+  ],
+  [
+   889801,
+   "azadon multifuncional",
+   "Herramientas",
+   "herramienta o material de oficio: azadon"
+  ],
+  [
+   885947,
+   "cautin mango de pasta 60w",
+   "Herramientas",
+   "herramienta o material de oficio: cautin"
+  ],
+  [
+   797602,
+   "seguetas sierra sable 6 6dpp madera",
+   "Herramientas",
+   "herramienta o material de oficio: seguetas"
+  ],
+  [
+   816168,
+   "cautin tipo lapiz de 40w kit estudiante",
+   "Herramientas",
+   "herramienta o material de oficio: cautin"
+  ],
+  [
+   826734,
+   "rejilla de desague",
+   "Herramientas",
+   "herramienta o material de oficio: rejilla"
+  ],
+  [
+   830256,
+   "pala redonda 2",
+   "Ferretería y Cacharro",
+   "herramienta o material de oficio: pala"
+  ],
+  [
+   887827,
+   "careta fotosencible american force",
+   "Herramientas",
+   "herramienta o material de oficio: careta"
+  ],
+  [
+   830249,
+   "llana dentada m plastico uduke",
+   "Ferretería y Cacharro",
+   "herramienta o material de oficio: llana"
+  ],
+  [
+   860658,
+   "disco de vidrio multiproposito 4.5",
+   "Herramientas",
+   "herramienta o material de oficio: disco"
+  ],
+  [
+   927663,
+   "careta para guadañar en malla",
+   "Herramientas",
+   "herramienta o material de oficio: careta"
+  ],
+  [
+   853015,
+   "desengrasante renovador lava motor remue",
+   "Herramientas",
+   "herramienta o material de oficio: desengrasante"
+  ],
+  [
+   906350,
+   "guadaña portátil",
+   "Herramientas",
+   "herramienta o material de oficio: guadana"
+  ],
+  [
+   840571,
+   "x2 disco lija",
+   "Herramientas",
+   "herramienta o material de oficio: disco"
+  ],
+  [
+   830087,
+   "hacha 3,1/2 agrotek",
+   "Ferretería y Cacharro",
+   "herramienta o material de oficio: hacha"
+  ]
+ ],
+ "razones": [
+  [
+   "herramienta o material de oficio: cinta",
+   120
+  ],
+  [
+   "herramienta o material de oficio: guadana",
+   84
+  ],
+  [
+   "herramienta o material de oficio: disco",
+   80
+  ],
+  [
+   "herramienta o material de oficio: fumigadora",
+   57
+  ],
+  [
+   "herramienta o material de oficio: rejilla",
+   28
+  ],
+  [
+   "herramienta o material de oficio: pala",
+   27
+  ],
+  [
+   "herramienta o material de oficio: clavos",
+   19
+  ],
+  [
+   "herramienta o material de oficio: careta",
+   16
+  ],
+  [
+   "herramienta o material de oficio: rodillo",
+   15
+  ],
+  [
+   "herramienta o material de oficio: acople",
+   15
+  ],
+  [
+   "herramienta o material de oficio: grapa",
+   15
+  ],
+  [
+   "herramienta o material de oficio: remachadora",
+   14
+  ],
+  [
+   "herramienta o material de oficio: teja",
+   13
+  ],
+  [
+   "herramienta o material de oficio: silicona",
+   12
+  ],
+  [
+   "herramienta o material de oficio: cautin",
+   11
+  ],
+  [
+   "herramienta o material de oficio: esmalte",
+   11
+  ],
+  [
+   "herramienta o material de oficio: tornillo",
+   11
+  ],
+  [
+   "herramienta o material de oficio: sifon",
+   11
+  ],
+  [
+   "herramienta o material de oficio: lija",
+   11
+  ],
+  [
+   "herramienta o material de oficio: aerosol",
+   10
+  ],
+  [
+   "herramienta o material de oficio: espada",
+   10
+  ],
+  [
+   "herramienta o material de oficio: serrucho",
+   10
+  ],
+  [
+   "herramienta o material de oficio: abrazadera",
+   10
+  ],
+  [
+   "herramienta o material de oficio: flexometro",
+   10
+  ],
+  [
+   "herramienta o material de oficio: espatula",
+   10
+  ],
+  [
+   "herramienta o material de oficio: guadanadora",
+   9
+  ],
+  [
+   "herramienta o material de oficio: sonda",
+   9
+  ],
+  [
+   "herramienta o material de oficio: perfil",
+   9
+  ],
+  [
+   "herramienta o material de oficio: machete",
+   9
+  ],
+  [
+   "herramienta o material de oficio: escuadra",
+   9
+  ],
+  [
+   "herramienta o material de oficio: azadon",
+   8
+  ],
+  [
+   "herramienta o material de oficio: carretilla",
+   8
+  ],
+  [
+   "herramienta o material de oficio: cincel",
+   8
+  ],
+  [
+   "herramienta o material de oficio: rodachin",
+   8
+  ],
+  [
+   "herramienta o material de oficio: tanque",
+   8
+  ],
+  [
+   "herramienta o material de oficio: soldadura",
+   7
+  ],
+  [
+   "herramienta o material de oficio: chazo",
+   7
+  ],
+  [
+   "herramienta o material de oficio: cuchilla",
+   7
+  ],
+  [
+   "herramienta o material de oficio: clavo",
+   7
+  ],
+  [
+   "herramienta o material de oficio: brocha",
+   7
+  ]
+ ]
+}
