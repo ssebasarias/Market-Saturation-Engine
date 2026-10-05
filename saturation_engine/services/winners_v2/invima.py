@@ -69,6 +69,7 @@ def normalize_code(code: str) -> str:
     """Forma canónica para comparar con ``rsynso``: mayúsculas, sin espacios, «NSOCO6285» → «NSOC06285»."""
     c = re.sub(r"\s+", "", code.upper())
     c = re.sub(r"^(NSO[A-Z])O(?=\d)", r"\g<1>0", c)
+    c = re.sub(r"^INVIMA[:#.]+", "INVIMA", c)
     return c
 
 
@@ -77,8 +78,7 @@ def code_variants(code: str) -> list[str]:
     c = normalize_code(code)
     out = [c]
     if c.startswith("INVIMA"):
-        out += ["INVIMA " + c[6:].lstrip(":#.")]
-        out.append(c[6:].lstrip(":#."))
+        out += ["INVIMA " + c[6:], c[6:]]
     return list(dict.fromkeys(out))
 
 
@@ -216,7 +216,9 @@ GENERIC = frozenset("""natural naturales natura vida vital health salud life car
  productos producto organico organica plus total super mega ultra premium gold silver original classic forte max
  vitamina vitaminas colageno omega magnesio calcio zinc hierro proteina creatina cafe te aceite crema gel capsulas
  tabletas sin marca generico generica dietary supplement nutrition nutricion fit fitness bio eco pure dia noche
- men women kids ninos mujer hombre labs lab group sas ltda colombia import imports import""".split())
+ men women kids ninos mujer hombre labs lab group sas ltda colombia import imports turmeric curcuma extracto
+ extractos gotas oral jarabe solucion suplemento dietario tabletas polvo liquido forma presentacion mezcla bebida
+ alimento base contiene frasco""".split())
 
 
 def tokens(s: str | None) -> list[str]:

@@ -15,7 +15,7 @@ import { Search, Users, Trophy } from 'lucide-react'
 import { fetchOverviewV2, fetchWinnersV2 } from '../../api.js'
 import ClusterDrawer from './ClusterDrawer.jsx'
 import {
-  DEFAULT_MIN_MARGIN, EXPLORER_ORDERINGS, ExplorerCard, ORDEN_OPTIONS, ExplorerHelp, MarkupWarning, PriceAnomalyWarning, MIN_MARGIN_OPTIONS, MIN_MARGIN_PCT_OPTIONS, MIN_P_OPTIONS,
+  DEFAULT_MIN_MARGIN, EXPLORER_ORDERINGS, ExplorerCard, ORDEN_OPTIONS, ExplorerHelp, MarkupWarning, PriceAnomalyWarning, InvimaChip, MIN_MARGIN_OPTIONS, MIN_MARGIN_PCT_OPTIONS, MIN_P_OPTIONS,
   NivelHeader, NivelResumen, POSITION_OPTIONS, SEEN_OPTIONS, SupplierChips, TodosHelp, TYPE_LEVEL_OPTIONS, typeCountLabel,
   CONCEPT_LEVEL_OPTIONS, conceptCountLabel,
 } from './SaturationExplorer.jsx'
@@ -65,6 +65,7 @@ function WinnerCard({ w, onOpen }) {
           )}
           {w.markup_warning && <MarkupWarning />}
           <PriceAnomalyWarning w={w} />
+          <InvimaChip w={w} />
           <VigenciaBadge w={w} />
           {w.is_candidate && w.is_deliverable === false && (w.gate_failed || []).length > 0 && (
             <span className="chip v2-muted" title="Reglas de la compuerta de valor (ranking-v2) que lo excluyen">

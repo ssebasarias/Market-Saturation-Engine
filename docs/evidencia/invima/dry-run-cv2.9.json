@@ -1,0 +1,4661 @@
+{
+ "build": "cv2.9",
+ "version": "invima-v0",
+ "mode": "dry-run",
+ "clusters": 29857,
+ "codes_queried": 20,
+ "declared": {
+  "codigo": 22,
+  "mencion": 218
+ },
+ "verified": {
+  "vigente": 11,
+  "vencido": 6,
+  "marca": 24,
+  "no_encontrado": 5
+ },
+ "level": {
+  "verificado": 11,
+  "vencido": 6,
+  "probable": 24,
+  "declarado": 223
+ },
+ "written": 0,
+ "timing_s": 65.9,
+ "rows": [
+  {
+   "cluster_id": 783218,
+   "group": "salud",
+   "declared": "codigo",
+   "verified": "vencido",
+   "level": "vencido",
+   "number": "RSA-0010130-2020",
+   "holder": "VITALIAH  SAS",
+   "expires": "2025-07-03",
+   "detail": {
+    "codigos": [
+     "RSA-0010130-2020"
+    ],
+    "texto": "o Hidrolizado de Fresa REGISTRO INVIMA: RSA-0010130-2020 – (categoría: alimentos) CANTIDAD: 700",
+    "product_id": 6371,
+    "listados_que_declaran": 1,
+    "listados": 1,
+    "fuente": "ui32-p9f2",
+    "grupo": "ALIMENTOS",
+    "producto_registro": "ALIMENTO EN POLVO A BASE DE CREMA DE COCO ADICIONADO CON VITAMINAS Y MINERALES VARIEDADES: 1. GENERICA, 2. CON COLÁGENO, 3. CON PROTEÍNA DE SUERO, CHONTADURO, BOROJÓ Y MACA, 4. CON CALOSTRO BOVINO, 5. CON CÚRCUMA, 6. SALVADO DE TRIGO. PAPAYA LIOFILIZADA, MANZANA LIOFILIZADA, AVENA Y PITAHAYA LIOFILIZADA. 7. CON BETAGLUCANOS DE GANODERMA LUCIDUM, 8. CON CAFÉ TOSTADO Y MOLIDO EN POLVO Y TE VERDE EN POLVO, 9. CON CHIA EN POLVO, 10. CON ESPIRULINA, 11. CON COLAGENO MARINO, 12. CON PREBIÓTICOS, 13. CON AVENA Y CALOSTRO BOVINO, 14. CON QUINOA Y CALOSTRO BOVINO, 15. PROTEINA VEGETAL, 16. CON COLAGENO Y CAFE SOLUBLE, 17. CON COLAGENO Y COCOA, 18. CON MACA, CHONTADURO, BOROJÓ Y COLÁGENO, 20. CON CHONTADURO, BOROJO Y MACA, 22. CON CURCUMA, Y CALOSTRO BOVINO, 23. CON COLÁGENO, TE VERDE, CAFE E INULINA, 24. CON COLAGENO MARINO Y COLAGENO BOVINO, 25. CON COLAGENO Y UVA LIOFILIZADA, 26. CON FRESA, 27. CON COLAGENO MARINO, CITRATO DE MAGNESIO, CLORURO DE MAGNESIO,Y CURCUMA, 30: CON CÚRCUMA, MACA Y JENGIBRE. VARIEDAD 31: CON TÉ NEGRO, JENGIBRE, CARDAMOMO Y ANÍS 32: CON COLÁGENO, MAKA, CHONTADURO Y BOROJÓ VARIEDAD 33: CON CAFÉ SOLUBLE (SABORES: VAINILLA, FRESA, COCO, CHOCOLATE, LIMÓN, NARANJA, GUARANÁ, FRUTOS ROJOS, MANZANA, ALMENDRAS, UVA, MANDARINA, CAFÉ, CARAMELO, BROWNIE, AREQUIPE, LIMONADA DE COCO, CAPPUCCINO, FRUTOS TROPICALES, LIMA LIMÓN, CEREZA, ARÁNDANOS, GOJI, HIERBABUENA, MENTA, MIEL, UVA, CIRUELA, PIÑA, NONI, PITAYA, GUANÁBANA, AVENA, KIWI, CAPPUCCINO, FLOR DE JAMAICA, TÉ VERDE, MARACUYÁ, FLOR DE JAMAICA, CHÍA, MENTA AZUL, MENTA FRESCA, MANGO, SANDÍA, BANANO, FRUTOS VERDES, PERA, DURAZNO, MORA, MORINGA). VARIEDAD 34: CON MACA, CHONTADURO, BOROJÓ Y CAFÉ SOLUBLE. VARIEDAD 35: CON BETAGLUCANOS DE HERICIUM ERINACEUS. VARIEDAD 36: CON COLAGENO HIDROLIZADO, UVA LIOFILIZADA, ALMENDRAS, PROTEINA DE SUERO DE LECHE, HONGO SHITAKE, AMINOACIDOS Y ARANDANOS."
+   }
+  },
+  {
+   "cluster_id": 783229,
+   "group": "salud",
+   "declared": "mencion",
+   "verified": null,
+   "level": "declarado",
+   "number": null,
+   "holder": null,
+   "expires": null,
+   "detail": {
+    "codigos": [],
+    "texto": "PASTILLAS GOJI + GINGER   REGISTRO INVIMA: NSA-0009109-2020 CANTIDAD: 35 gr - 150 pastillas DESCRIPCI",
+    "product_id": 6805,
+    "listados_que_declaran": 1,
+    "listados": 1
+   }
+  },
+  {
+   "cluster_id": 783445,
+   "group": "salud",
+   "declared": "codigo",
+   "verified": "vencido",
+   "level": "vencido",
+   "number": "RSA-0010130-2020",
+   "holder": "VITALIAH  SAS",
+   "expires": "2025-07-03",
+   "detail": {
+    "codigos": [
+     "RSA-0010130-2020"
+    ],
+    "texto": "VITALIAH SMOOTH   REGISTRO INVIMA: RSA-0010130-2020 CANTIDAD: 700 gr.- Trae cuchara medidor",
+    "product_id": 12606,
+    "listados_que_declaran": 1,
+    "listados": 1,
+    "fuente": "ui32-p9f2",
+    "grupo": "ALIMENTOS",
+    "producto_registro": "ALIMENTO EN POLVO A BASE DE CREMA DE COCO ADICIONADO CON VITAMINAS Y MINERALES VARIEDADES: 1. GENERICA, 2. CON COLÁGENO, 3. CON PROTEÍNA DE SUERO, CHONTADURO, BOROJÓ Y MACA, 4. CON CALOSTRO BOVINO, 5. CON CÚRCUMA, 6. SALVADO DE TRIGO. PAPAYA LIOFILIZADA, MANZANA LIOFILIZADA, AVENA Y PITAHAYA LIOFILIZADA. 7. CON BETAGLUCANOS DE GANODERMA LUCIDUM, 8. CON CAFÉ TOSTADO Y MOLIDO EN POLVO Y TE VERDE EN POLVO, 9. CON CHIA EN POLVO, 10. CON ESPIRULINA, 11. CON COLAGENO MARINO, 12. CON PREBIÓTICOS, 13. CON AVENA Y CALOSTRO BOVINO, 14. CON QUINOA Y CALOSTRO BOVINO, 15. PROTEINA VEGETAL, 16. CON COLAGENO Y CAFE SOLUBLE, 17. CON COLAGENO Y COCOA, 18. CON MACA, CHONTADURO, BOROJÓ Y COLÁGENO, 20. CON CHONTADURO, BOROJO Y MACA, 22. CON CURCUMA, Y CALOSTRO BOVINO, 23. CON COLÁGENO, TE VERDE, CAFE E INULINA, 24. CON COLAGENO MARINO Y COLAGENO BOVINO, 25. CON COLAGENO Y UVA LIOFILIZADA, 26. CON FRESA, 27. CON COLAGENO MARINO, CITRATO DE MAGNESIO, CLORURO DE MAGNESIO,Y CURCUMA, 30: CON CÚRCUMA, MACA Y JENGIBRE. VARIEDAD 31: CON TÉ NEGRO, JENGIBRE, CARDAMOMO Y ANÍS 32: CON COLÁGENO, MAKA, CHONTADURO Y BOROJÓ VARIEDAD 33: CON CAFÉ SOLUBLE (SABORES: VAINILLA, FRESA, COCO, CHOCOLATE, LIMÓN, NARANJA, GUARANÁ, FRUTOS ROJOS, MANZANA, ALMENDRAS, UVA, MANDARINA, CAFÉ, CARAMELO, BROWNIE, AREQUIPE, LIMONADA DE COCO, CAPPUCCINO, FRUTOS TROPICALES, LIMA LIMÓN, CEREZA, ARÁNDANOS, GOJI, HIERBABUENA, MENTA, MIEL, UVA, CIRUELA, PIÑA, NONI, PITAYA, GUANÁBANA, AVENA, KIWI, CAPPUCCINO, FLOR DE JAMAICA, TÉ VERDE, MARACUYÁ, FLOR DE JAMAICA, CHÍA, MENTA AZUL, MENTA FRESCA, MANGO, SANDÍA, BANANO, FRUTOS VERDES, PERA, DURAZNO, MORA, MORINGA). VARIEDAD 34: CON MACA, CHONTADURO, BOROJÓ Y CAFÉ SOLUBLE. VARIEDAD 35: CON BETAGLUCANOS DE HERICIUM ERINACEUS. VARIEDAD 36: CON COLAGENO HIDROLIZADO, UVA LIOFILIZADA, ALMENDRAS, PROTEINA DE SUERO DE LECHE, HONGO SHITAKE, AMINOACIDOS Y ARANDANOS."
+   }
+  },
+  {
+   "cluster_id": 784805,
+   "group": "belleza",
+   "declared": "codigo",
+   "verified": "vigente",
+   "level": "verificado",
+   "number": "NSOC08897-21CO",
+   "holder": "BPC LAB S.A.S",
+   "expires": "2028-09-27",
+   "detail": {
+    "codigos": [
+     "NSOC08897-21CO"
+    ],
+    "texto": "IONES TECNICAS: Contenido: 30ml Invima: NSOC08897-21CO En el siguiente enlace encontraras todo",
+    "product_id": 64269,
+    "listados_que_declaran": 1,
+    "listados": 1,
+    "fuente": "ui32-p9f2",
+    "grupo": "COSMETICOS",
+    "producto_registro": "SÉRUM ANTIEDAD"
+   }
+  },
+  {
+   "cluster_id": 787665,
+   "group": "belleza",
+   "declared": "codigo",
+   "verified": "no_encontrado",
+   "level": "declarado",
+   "number": "NSOC46132-13CO",
+   "holder": null,
+   "expires": null,
+   "detail": {
+    "codigos": [
+     "NSOC46132-13CO"
+    ],
+    "texto": "No testeado en animales Registro INVIMA NSOC46132-13CO Calidad 1.1 UN TOQUE DE FRESCURA Y VITA",
+    "product_id": 1741575,
+    "listados_que_declaran": 1,
+    "listados": 11
+   }
+  },
+  {
+   "cluster_id": 787676,
+   "group": "belleza",
+   "declared": "codigo",
+   "verified": "vigente",
+   "level": "verificado",
+   "number": "NSOC35618-96CO",
+   "holder": "L'OREAL COLOMBIA S.A.S",
+   "expires": "2030-02-03",
+   "detail": {
+    "codigos": [
+     "NSOC35618-96CO"
+    ],
+    "texto": "Testeado en animales No Registro INVIMA NSOC35618-96CO Nombre comercial Agua de Gio Calidad 1.",
+    "product_id": 1767535,
+    "listados_que_declaran": 1,
+    "listados": 13,
+    "fuente": "ui32-p9f2",
+    "grupo": "COSMETICOS",
+    "producto_registro": "GIORGIO ARMANI ACQUA DI GIO EAU DE TOILETTE"
+   }
+  },
+  {
+   "cluster_id": 787724,
+   "group": "belleza",
+   "declared": "codigo",
+   "verified": "vigente",
+   "level": "verificado",
+   "number": "NSOC02866-20CO",
+   "holder": "ANTONIO PUIG S.A",
+   "expires": "2027-11-13",
+   "detail": {
+    "codigos": [
+     "NSOC02866-20CO"
+    ],
+    "texto": "n del producto Nuevo Registro sanitario NSOC02866-20CO Género Hombre Calidad 1.1 INVICTUS ONYX",
+    "product_id": 1739590,
+    "listados_que_declaran": 1,
+    "listados": 12,
+    "fuente": "ui32-p9f2",
+    "grupo": "COSMETICOS",
+    "producto_registro": "PACO RABANNE INVICTUS VICTORY EAU DE PARFUM EXTRÊME"
+   }
+  },
+  {
+   "cluster_id": 789042,
+   "group": "deportes",
+   "declared": "mencion",
+   "verified": null,
+   "level": "declarado",
+   "number": null,
+   "holder": null,
+   "expires": null,
+   "detail": {
+    "codigos": [],
+    "texto": "Vinagre de manzana pastillas con INVIMA   41651895664   Vinagre de manzana pastillas con INVIMA",
+    "product_id": 2040980,
+    "listados_que_declaran": 1,
+    "listados": 2
+   }
+  },
+  {
+   "cluster_id": 791955,
+   "group": "hogar",
+   "declared": "mencion",
+   "verified": null,
+   "level": "declarado",
+   "number": null,
+   "holder": null,
+   "expires": null,
+   "detail": {
+    "codigos": [],
+    "texto": "FLOWSOFT ACID INVIMA X19L   FVVP1001   FLOWSOFT ACID INVIMA X19L",
+    "product_id": 264454,
+    "listados_que_declaran": 1,
+    "listados": 1
+   }
+  },
+  {
+   "cluster_id": 791959,
+   "group": "hogar",
+   "declared": "mencion",
+   "verified": null,
+   "level": "declarado",
+   "number": null,
+   "holder": null,
+   "expires": null,
+   "detail": {
+    "codigos": [],
+    "texto": "STERIXYME XGAL INVIMA   FSNP0503   STERIXYME XGAL INVIMA",
+    "product_id": 264461,
+    "listados_que_declaran": 1,
+    "listados": 1
+   }
+  },
+  {
+   "cluster_id": 791966,
+   "group": "hogar",
+   "declared": "mencion",
+   "verified": null,
+   "level": "declarado",
+   "number": null,
+   "holder": null,
+   "expires": null,
+   "detail": {
+    "codigos": [],
+    "texto": "PURE DESINFECTANTE INVIMA  XGAL   FLDP1303   PURE DESINFECTANTE INVIMA  XGAL",
+    "product_id": 264471,
+    "listados_que_declaran": 1,
+    "listados": 2
+   }
+  },
+  {
+   "cluster_id": 793086,
+   "group": "bienestar",
+   "declared": "codigo",
+   "verified": "vigente",
+   "level": "verificado",
+   "number": "NSOC06285-21CO",
+   "holder": "MARLLO GROUP SAS",
+   "expires": "2028-05-24",
+   "detail": {
+    "codigos": [
+     "NSOC06285-21CO"
+    ],
+    "texto": "Esplendor   NSOCO6285-21CO   Esplendor",
+    "product_id": 303797,
+    "listados_que_declaran": 1,
+    "listados": 3,
+    "fuente": "ui32-p9f2",
+    "grupo": "COSMETICOS",
+    "producto_registro": "HEATCOVERY CBD HOT MASSAGE CREAM"
+   }
+  },
+  {
+   "cluster_id": 793593,
+   "group": "moda",
+   "declared": "codigo",
+   "verified": "vencido",
+   "level": "vencido",
+   "number": "NSOC73283-16CO",
+   "holder": "ANTONIO PUIG S.A",
+   "expires": "2023-07-28",
+   "detail": {
+    "codigos": [
+     "NSOC73283-16CO"
+    ],
+    "texto": "Testeado en animales No Registro INVIMA NSOC73283-16CO Calidad 1.1 FEMINIDAD MULTIFACÉTICA Goo",
+    "product_id": 1766505,
+    "listados_que_declaran": 1,
+    "listados": 18,
+    "fuente": "ui32-p9f2",
+    "grupo": "COSMETICOS",
+    "producto_registro": "GOOD GIRL EAU DE PARFUM"
+   }
+  },
+  {
+   "cluster_id": 793790,
+   "group": "bienestar",
+   "declared": "mencion",
+   "verified": null,
+   "level": "declarado",
+   "number": null,
+   "holder": null,
+   "expires": null,
+   "detail": {
+    "codigos": [],
+    "texto": "MACA NEGRA CON REGISTRO INVIMA   0031   MACA NEGRA CON REGISTRO INVIMA",
+    "product_id": 1437125,
+    "listados_que_declaran": 1,
+    "listados": 5
+   }
+  },
+  {
+   "cluster_id": 794757,
+   "group": "hogar",
+   "declared": "codigo",
+   "verified": "vigente",
+   "level": "verificado",
+   "number": "NSOC73962-16CO",
+   "holder": "GRYNTEC S.A.S.",
+   "expires": "2030-06-30",
+   "detail": {
+    "codigos": [
+     "NSOC73962-16CO"
+    ],
+    "texto": "ar con abundante agua REGISTRO INVIMA : NSOC 73962-16CO CONTENIDO : 120ml\" *(DEVOLUCIONES) * El",
+    "product_id": 338986,
+    "listados_que_declaran": 1,
+    "listados": 2,
+    "fuente": "ui32-p9f2",
+    "grupo": "COSMETICOS",
+    "producto_registro": "CREMA DEPILATORIA"
+   }
+  },
+  {
+   "cluster_id": 801024,
+   "group": "bienestar",
+   "declared": "codigo",
+   "verified": "no_encontrado",
+   "level": "declarado",
+   "number": "SD2012-0002442",
+   "holder": null,
+   "expires": null,
+   "detail": {
+    "codigos": [
+     "SD2012-0002442"
+    ],
+    "texto": "Fabricado en Colombia Registro INVIMA N°SD2012-0002442 Conserve el producto en un lugar fresco",
+    "product_id": 467081,
+    "listados_que_declaran": 1,
+    "listados": 1
+   }
+  },
+  {
+   "cluster_id": 801396,
+   "group": "belleza",
+   "declared": "mencion",
+   "verified": null,
+   "level": "declarado",
+   "number": null,
+   "holder": null,
+   "expires": null,
+   "detail": {
+    "codigos": [],
+    "texto": "CLOROFILA ALOGREEN CON INVIMA   CLRF   CLOROFILA ALOGREEN CON INVIMA",
+    "product_id": 474137,
+    "listados_que_declaran": 1,
+    "listados": 1
+   }
+  },
+  {
+   "cluster_id": 802526,
+   "group": "belleza",
+   "declared": "mencion",
+   "verified": null,
+   "level": "declarado",
+   "number": null,
+   "holder": null,
+   "expires": null,
+   "detail": {
+    "codigos": [],
+    "texto": "CLOROFILA DETOX CON INVIMA M.P   W6000875-01   CLOROFILA DETOX CON INVIMA M.P",
+    "product_id": 515449,
+    "listados_que_declaran": 1,
+    "listados": 1
+   }
+  },
+  {
+   "cluster_id": 812050,
+   "group": "belleza",
+   "declared": "codigo",
+   "verified": "vencido",
+   "level": "vencido",
+   "number": "NSOC87953-18CO",
+   "holder": "INTERPARFUMS",
+   "expires": "2025-09-17",
+   "detail": {
+    "codigos": [
+     "NSOC87953-18CO"
+    ],
+    "texto": "n del producto Nuevo Registro sanitario NSOC87953-18CO Género Hombre Calidad 1.1 FRAGANCIA VER",
+    "product_id": 1772980,
+    "listados_que_declaran": 1,
+    "listados": 7,
+    "fuente": "ui32-p9f2",
+    "grupo": "COSMETICOS",
+    "producto_registro": "EXPLORER MONTBLANC EAU DE PARFUM"
+   }
+  },
+  {
+   "cluster_id": 815339,
+   "group": "salud",
+   "declared": "mencion",
+   "verified": null,
+   "level": "declarado",
+   "number": null,
+   "holder": null,
+   "expires": null,
+   "detail": {
+    "codigos": [],
+    "texto": "CBD 500 Ml   *The Header está registrado ante el INVIMA, cumpliendo con la legislación colombiana y ofreciendo un p",
+    "product_id": 865277,
+    "listados_que_declaran": 1,
+    "listados": 1
+   }
+  },
+  {
+   "cluster_id": 819830,
+   "group": "hogar",
+   "declared": "codigo",
+   "verified": "no_encontrado",
+   "level": "declarado",
+   "number": "RSA-0013518-2021",
+   "holder": null,
+   "expires": null,
+   "detail": {
+    "codigos": [
+     "RSA-0013518-2021"
+    ],
+    "texto": "N ENVIA NI COORDINADORA REGISTRO INVIMA RSA-0013518-2021   Batidoverde000   Batido verde adicion",
+    "product_id": 970401,
+    "listados_que_declaran": 1,
+    "listados": 1
+   }
+  },
+  {
+   "cluster_id": 820051,
+   "group": "bienestar",
+   "declared": "mencion",
+   "verified": null,
+   "level": "declarado",
+   "number": null,
+   "holder": null,
+   "expires": null,
+   "detail": {
+    "codigos": [],
+    "texto": "Shilajit x 125 Jalea con REGISTRO INVIMA   00000087   Shilajit x 125 Jalea con REGISTRO INVIMA",
+    "product_id": 1766267,
+    "listados_que_declaran": 1,
+    "listados": 6
+   }
+  },
+  {
+   "cluster_id": 821536,
+   "group": "salud",
+   "declared": "codigo",
+   "verified": "vencido",
+   "level": "vencido",
+   "number": "SD2010-0001481",
+   "holder": "FARMAVIT EMPRESA ASOCIATIVA DE TRABAJO",
+   "expires": "2021-10-01",
+   "detail": {
+    "codigos": [
+     "SD2010-0001481"
+    ],
+    "texto": "ylium……100mg Registro Sanitario INVIMA :SD2010-0001481 EMAGREN - Inhibidor de lipasas (Grasa)R",
+    "product_id": 1034501,
+    "listados_que_declaran": 1,
+    "listados": 1,
+    "fuente": "ui32-p9f2",
+    "grupo": "SUPLEMENTO DIETARIO",
+    "producto_registro": "CITRUS MAX - MAGRITINA - EMAGREN"
+   }
+  },
+  {
+   "cluster_id": 821684,
+   "group": "moda",
+   "declared": "codigo",
+   "verified": "vencido",
+   "level": "vencido",
+   "number": "NSOC80713-17CO",
+   "holder": "ANTONIO PUIG S.A",
+   "expires": "2024-08-18",
+   "detail": {
+    "codigos": [
+     "NSOC80713-17CO"
+    ],
+    "texto": "No testeado en animales Registro INVIMA NSOC80713-17CO Nombre comercial Scandal Calidad 1.1 SC",
+    "product_id": 1752978,
+    "listados_que_declaran": 1,
+    "listados": 6,
+    "fuente": "ui32-p9f2",
+    "grupo": "COSMETICOS",
+    "producto_registro": "JEAN PAUL GAULTIER SCANDAL EAU DE PARFUM"
+   }
+  },
+  {
+   "cluster_id": 821920,
+   "group": "bienestar",
+   "declared": "mencion",
+   "verified": null,
+   "level": "declarado",
+   "number": null,
+   "holder": null,
+   "expires": null,
+   "detail": {
+    "codigos": [],
+    "texto": "Citrato de magnesio x 100 uds CON INVIMA   PF942   Citrato de magnesio x 100 uds CON INVIMA",
+    "product_id": 1607461,
+    "listados_que_declaran": 2,
+    "listados": 11
+   }
+  },
+  {
+   "cluster_id": 822137,
+   "group": "bienestar",
+   "declared": "mencion",
+   "verified": null,
+   "level": "declarado",
+   "number": null,
+   "holder": null,
+   "expires": null,
+   "detail": {
+    "codigos": [],
+    "texto": "SHILAJIT CON INVIMA COMBO X2 UND   1017   SHILAJIT CON INVIMA COMBO X2 UND",
+    "product_id": 1319862,
+    "listados_que_declaran": 2,
+    "listados": 5
+   }
+  },
+  {
+   "cluster_id": 822522,
+   "group": "bienestar",
+   "declared": "mencion",
+   "verified": null,
+   "level": "declarado",
+   "number": null,
+   "holder": null,
+   "expires": null,
+   "detail": {
+    "codigos": [],
+    "texto": "SHILAJIT CON INVIMA   1014   SHILAJIT CON INVIMA",
+    "product_id": 1277240,
+    "listados_que_declaran": 4,
+    "listados": 7
+   }
+  },
+  {
+   "cluster_id": 823649,
+   "group": "bienestar",
+   "declared": "mencion",
+   "verified": null,
+   "level": "declarado",
+   "number": null,
+   "holder": null,
+   "expires": null,
+   "detail": {
+    "codigos": [],
+    "texto": "NAD + RESVERATROL CON INVIMA GREEN   NAD + RESVERATROL CON INVIMA GREEN   NAD + RESVERAT",
+    "product_id": 1109990,
+    "listados_que_declaran": 1,
+    "listados": 1
+   }
+  },
+  {
+   "cluster_id": 823654,
+   "group": "bienestar",
+   "declared": "mencion",
+   "verified": null,
+   "level": "declarado",
+   "number": null,
+   "holder": null,
+   "expires": null,
+   "detail": {
+    "codigos": [],
+    "texto": "RESVERATROL CON INVIMA   RESVERATROL CON INVIMA   RESVERATROL CON INVIMA",
+    "product_id": 1110080,
+    "listados_que_declaran": 3,
+    "listados": 6
+   }
+  },
+  {
+   "cluster_id": 825788,
+   "group": "adulto",
+   "declared": "mencion",
+   "verified": null,
+   "level": "declarado",
+   "number": null,
+   "holder": null,
+   "expires": null,
+   "detail": {
+    "codigos": [],
+    "texto": "Shilajit Original con Invima   708602461467   Shilajit Original con Invima",
+    "product_id": 1212619,
+    "listados_que_declaran": 5,
+    "listados": 6
+   }
+  },
+  {
+   "cluster_id": 825831,
+   "group": "adulto",
+   "declared": "mencion",
+   "verified": null,
+   "level": "declarado",
+   "number": null,
+   "holder": null,
+   "expires": null,
+   "detail": {
+    "codigos": [],
+    "texto": "Shilajit Original Con Invima Promo X2und   0745853374969   Shilajit Original Con Invima",
+    "product_id": 1214314,
+    "listados_que_declaran": 3,
+    "listados": 3
+   }
+  },
+  {
+   "cluster_id": 825849,
+   "group": "adulto",
+   "declared": "mencion",
+   "verified": null,
+   "level": "declarado",
+   "number": null,
+   "holder": null,
+   "expires": null,
+   "detail": {
+    "codigos": [],
+    "texto": "Shilajit Original Con Invima Promo X2und   0745853375003   Shilajit Original Con Invima",
+    "product_id": 1215259,
+    "listados_que_declaran": 3,
+    "listados": 5
+   }
+  },
+  {
+   "cluster_id": 825850,
+   "group": "adulto",
+   "declared": "mencion",
+   "verified": null,
+   "level": "declarado",
+   "number": null,
+   "holder": null,
+   "expires": null,
+   "detail": {
+    "codigos": [],
+    "texto": "Shilajit Gold Con Invima Promo X2und   0745853375010   Shilajit Gold Con Invima Prom",
+    "product_id": 1215273,
+    "listados_que_declaran": 4,
+    "listados": 5
+   }
+  },
+  {
+   "cluster_id": 826408,
+   "group": "bienestar",
+   "declared": "mencion",
+   "verified": null,
+   "level": "declarado",
+   "number": null,
+   "holder": null,
+   "expires": null,
+   "detail": {
+    "codigos": [],
+    "texto": "ext\",\"marks\":[{\"type\":\"strong\"}],\"text\":\"registro INVIMA\"},{\"type\":\"text\",\"text\":\".\"}]}]}   220043E   Renavitta (RIÑ",
+    "product_id": 1239947,
+    "listados_que_declaran": 1,
+    "listados": 1
+   }
+  },
+  {
+   "cluster_id": 827070,
+   "group": "belleza",
+   "declared": "mencion",
+   "verified": null,
+   "level": "declarado",
+   "number": null,
+   "holder": null,
+   "expires": null,
+   "detail": {
+    "codigos": [],
+    "texto": "RESVERATROL (REGISTRO INVIMA)   0044   RESVERATROL (REGISTRO INVIMA)",
+    "product_id": 1437150,
+    "listados_que_declaran": 1,
+    "listados": 2
+   }
+  },
+  {
+   "cluster_id": 827442,
+   "group": "bienestar",
+   "declared": "mencion",
+   "verified": null,
+   "level": "declarado",
+   "number": null,
+   "holder": null,
+   "expires": null,
+   "detail": {
+    "codigos": [],
+    "texto": "SHILAJIT CON INVIMA X3 UND   1015   SHILAJIT CON INVIMA X3 UND",
+    "product_id": 1314686,
+    "listados_que_declaran": 3,
+    "listados": 3
+   }
+  },
+  {
+   "cluster_id": 827752,
+   "group": "bienestar",
+   "declared": "codigo",
+   "verified": "vigente",
+   "level": "verificado",
+   "number": "RSA-0029266-2024",
+   "holder": "BRYAN NICOLAS BARRERA CUBIDES PROPIETARIO DEL ESTABELCIMIENTO DE COMERCIO LABORATORIOS INTERLIGHT NUTRITIONS",
+   "expires": "2029-01-09",
+   "detail": {
+    "codigos": [
+     "RSA-0029266-2024"
+    ],
+    "texto": "do para adultos. Registro sanitario n°: RSA-0029266-2024   GC   GOMITAS POTENC CHONTADURO DROPI",
+    "product_id": 1331074,
+    "listados_que_declaran": 1,
+    "listados": 1,
+    "fuente": "ui32-p9f2",
+    "grupo": "ALIMENTOS",
+    "producto_registro": "GOMAS MASTICABLES VARIEDAD 1) CON VITAMINA C Y ZINC; VARIEDAD 2) CON COLAGENO HIDROLIZADO, BIOTINA Y VITAMINA E; VARIEDAD 3) CON VITAMINA B1, B2, B3, B6, B12, C, HIERRO, CALCIO, ZINC, FOSFORO; VARIEDAD 4) CON CALOSTRO BOVINO, PREBIOTICOS, VITAMINA C Y ZINC; VARIEDAD 5) CON PROPOLEO, VITAMINA C Y ZINC; VARIEDAD 6) CON VITAMINA B1, B2, B3, B5, B6, B8, B9, B12; VARIEDAD 7) CON VINAGRE DE MANZANA, CAFEINA Y ALCACHOFA; VARIEDAD 8) CON BIOTINA, ACIDO FOLICO, CALCIO, VITAMINA E; VARIEDAD 9) CON OMEGA 3 Y VITAMINA E; VARIEDAD 10) CON CIDRON , MANZANILLA, CEREZA, NUECES; VARIEDAD 11) CON CHONTADURO, BOROJO, GUARANA, NUECES DE BRASIL; VARIEDAD 12) CON MANGO, PAPAYA, ZANAHORIA, VITAMINA A, BETACAROTENO; VARIEDAD 13) CON PIMIENTA NEGRA, SEMILLAS DE AJONJOLI, TE VERDE, CITRATO DE MAGNESIO, CITRATO DE ZINC; VARIEDAD 14) CON COLAGENO HIDROLIZADO, FENOGRECO, ARANDANO ROJO, ACIDO FOLICO; VARIEDAD 15) CON TOMATE DE ARBOL, NISPERO, LICOPENO, ARANDANO ROJO, VITAMINA A; VARIEDAD 16) CON TE MATCHA, MACA, ALBAHACA, NUECES, SESAMO, VITAMINA B12; VARIEDAD 17) CON RAIZ DE KONJAC, FRIJOL, CROMO; VARIEDAD 18) CON BETAGLUCANOS DE GANODERMA LUCIDUM, OMEGA 3, TE VERDE, CAMU - CAMU, MACA, ALBAHACA, VITAMINA C; VARIEDAD 19) CON PROBIOTICOS, FRUTOOLIGOSACARIDO, PIÑA, VITAMINA C; VARIEDAD 20) CON PROTEINA DE SOYA, VITAMINA B1, B2, B3, B6, B12, VITAMINA C, ZINC; VARIEDAD 21) CON COLAGENO HIDROLIZADO, LICOPENO, BIOTINA, SEMILLAS DE SESAMO, CEREZA, SEMILLAS DE CALABAZA, VARIEDAD 22) CON CURCUMA, CLORURO DE MAGNESIO, VITAMINA D3; VARIEDAD 23) CON  BLISGLICINATO DE MAGNESIO, VITAMINA B2, CAFEINA;   VARIEDAD 25) CON REMOLACHA, GUARANA,  SANDIA CON VITAMINA B3; VARIEDAD 26) CON COLAGENO  HIDROLIZADO, RESVERATROL CON BISGLICINATO DE  MAGNESIO, CITRATO DE MAGNESIO, BIOTINA, OMEGA 3;  VARIEDAD 28) CON NICOTINAMIDA. VARIEDAD 29) CON COLAGENO HIDROLIZADO FORTIFICADO CON BIOTINA, ACIDO FOLICO, CALCIO, VITAMINA E, ZINC, SELENIO, VITAMINA D3, VITAMINA B3, ACIDO PANTOTENICO; VARIEDAD 30) CON CURCUMA, JENGIBRE, CANELA, PIMIENTA NEGRA FORTIFICADO CON CROMO; VARIEDAD 31) CON INOSITOL, XILOOGOSACARIDOS, PROBIOTICOS FORTIFICADO CON ACIDO FOLICO, VITAMINA D3."
+   }
+  },
+  {
+   "cluster_id": 828936,
+   "group": "bienestar",
+   "declared": "mencion",
+   "verified": null,
+   "level": "declarado",
+   "number": null,
+   "holder": null,
+   "expires": null,
+   "detail": {
+    "codigos": [],
+    "texto": "Nad resveratrol Invima x 2 und   558800   Nad resveratrol Invima x 2 und",
+    "product_id": 1959381,
+    "listados_que_declaran": 2,
+    "listados": 8
+   }
+  },
+  {
+   "cluster_id": 830479,
+   "group": "bienestar",
+   "declared": "mencion",
+   "verified": null,
+   "level": "declarado",
+   "number": null,
+   "holder": null,
+   "expires": null,
+   "detail": {
+    "codigos": [],
+    "texto": "CURCUMA X 100 X 2 UNIDADES invima   1008   CURCUMA X 100 X 2 UNIDADES invima",
+    "product_id": 1696543,
+    "listados_que_declaran": 1,
+    "listados": 4
+   }
+  },
+  {
+   "cluster_id": 831136,
+   "group": "salud",
+   "declared": "mencion",
+   "verified": null,
+   "level": "declarado",
+   "number": null,
+   "holder": null,
+   "expires": null,
+   "detail": {
+    "codigos": [],
+    "texto": "RESVERATROL X 500 ML CON INVIMA   PF218   RESVERATROL X 500 ML CON INVIMA",
+    "product_id": 1425808,
+    "listados_que_declaran": 2,
+    "listados": 4
+   }
+  },
+  {
+   "cluster_id": 831346,
+   "group": "bienestar",
+   "declared": "mencion",
+   "verified": null,
+   "level": "declarado",
+   "number": null,
+   "holder": null,
+   "expires": null,
+   "detail": {
+    "codigos": [],
+    "texto": "BETACAROTENO CON REGISTRO INVIMA   0007   BETACAROTENO CON REGISTRO INVIMA",
+    "product_id": 1436299,
+    "listados_que_declaran": 1,
+    "listados": 1
+   }
+  },
+  {
+   "cluster_id": 831347,
+   "group": "bienestar",
+   "declared": "mencion",
+   "verified": null,
+   "level": "declarado",
+   "number": null,
+   "holder": null,
+   "expires": null,
+   "detail": {
+    "codigos": [],
+    "texto": "BIOTINA CON REGISTRO INVIMA   0008   BIOTINA CON REGISTRO INVIMA",
+    "product_id": 1436325,
+    "listados_que_declaran": 1,
+    "listados": 5
+   }
+  },
+  {
+   "cluster_id": 831348,
+   "group": "bienestar",
+   "declared": "mencion",
+   "verified": null,
+   "level": "declarado",
+   "number": null,
+   "holder": null,
+   "expires": null,
+   "detail": {
+    "codigos": [],
+    "texto": "CITRATO DE MAGNESIO CON REGISTRO INVIMA   0011   CITRATO DE MAGNESIO CON REGISTRO INVIMA",
+    "product_id": 1436327,
+    "listados_que_declaran": 2,
+    "listados": 6
+   }
+  },
+  {
+   "cluster_id": 831350,
+   "group": "bienestar",
+   "declared": "mencion",
+   "verified": null,
+   "level": "declarado",
+   "number": null,
+   "holder": null,
+   "expires": null,
+   "detail": {
+    "codigos": [],
+    "texto": "CITRATO DE POTASIO CON REGISTRO INVIMA   0013   CITRATO DE POTASIO CON REGISTRO INVIMA",
+    "product_id": 1436335,
+    "listados_que_declaran": 1,
+    "listados": 1
+   }
+  },
+  {
+   "cluster_id": 831357,
+   "group": "bienestar",
+   "declared": "mencion",
+   "verified": null,
+   "level": "declarado",
+   "number": null,
+   "holder": null,
+   "expires": null,
+   "detail": {
+    "codigos": [],
+    "texto": "CITRATO DE MAGNESIO Y POTASIO CON INVIMA   0012   CITRATO DE MAGNESIO Y POTASIO CON INVIMA",
+    "product_id": 1436700,
+    "listados_que_declaran": 2,
+    "listados": 9
+   }
+  },
+  {
+   "cluster_id": 831358,
+   "group": "bienestar",
+   "declared": "mencion",
+   "verified": null,
+   "level": "declarado",
+   "number": null,
+   "holder": null,
+   "expires": null,
+   "detail": {
+    "codigos": [],
+    "texto": "COLAGENO Y BIOTINA CON INVIMA   0018   COLAGENO Y BIOTINA CON INVIMA",
+    "product_id": 1436715,
+    "listados_que_declaran": 1,
+    "listados": 1
+   }
+  },
+  {
+   "cluster_id": 831359,
+   "group": "bienestar",
+   "declared": "mencion",
+   "verified": null,
+   "level": "declarado",
+   "number": null,
+   "holder": null,
+   "expires": null,
+   "detail": {
+    "codigos": [],
+    "texto": "COLAGENO HIDROLIZADO CON INVIMA   0016   COLAGENO HIDROLIZADO CON INVIMA",
+    "product_id": 1436745,
+    "listados_que_declaran": 1,
+    "listados": 2
+   }
+  },
+  {
+   "cluster_id": 831360,
+   "group": "bienestar",
+   "declared": "mencion",
+   "verified": null,
+   "level": "declarado",
+   "number": null,
+   "holder": null,
+   "expires": null,
+   "detail": {
+    "codigos": [],
+    "texto": "GLICINATO DE MAGNESIO CON INVIMA   0028   GLICINATO DE MAGNESIO CON INVIMA",
+    "product_id": 1436785,
+    "listados_que_declaran": 1,
+    "listados": 1
+   }
+  },
+  {
+   "cluster_id": 831363,
+   "group": "bienestar",
+   "declared": "mencion",
+   "verified": null,
+   "level": "declarado",
+   "number": null,
+   "holder": null,
+   "expires": null,
+   "detail": {
+    "codigos": [],
+    "texto": "L - ARGININA CON REGISTRO INVIMA   0030   L - ARGININA CON REGISTRO INVIMA",
+    "product_id": 1436876,
+    "listados_que_declaran": 1,
+    "listados": 1
+   }
+  },
+  {
+   "cluster_id": 831371,
+   "group": "bienestar",
+   "declared": "mencion",
+   "verified": null,
+   "level": "declarado",
+   "number": null,
+   "holder": null,
+   "expires": null,
+   "detail": {
+    "codigos": [],
+    "texto": "OMEGA 3 CON REGISTRO INVIMA   0036   OMEGA 3 CON REGISTRO INVIMA",
+    "product_id": 1437136,
+    "listados_que_declaran": 2,
+    "listados": 12
+   }
+  },
+  {
+   "cluster_id": 831374,
+   "group": "bienestar",
+   "declared": "mencion",
+   "verified": null,
+   "level": "declarado",
+   "number": null,
+   "holder": null,
+   "expires": null,
+   "detail": {
+    "codigos": [],
+    "texto": "VITAMINA E X 1000 (REGISTRO INVIMA   0053   VITAMINA E X 1000 (REGISTRO INVIMA",
+    "product_id": 1437156,
+    "listados_que_declaran": 1,
+    "listados": 2
+   }
+  },
+  {
+   "cluster_id": 831375,
+   "group": "bienestar",
+   "declared": "mencion",
+   "verified": null,
+   "level": "declarado",
+   "number": null,
+   "holder": null,
+   "expires": null,
+   "detail": {
+    "codigos": [],
+    "texto": "VITAMINA C (registro Invima)   0052   VITAMINA C (registro Invima)",
+    "product_id": 1437160,
+    "listados_que_declaran": 1,
+    "listados": 3
+   }
+  },
+  {
+   "cluster_id": 831553,
+   "group": "bienestar",
+   "declared": "mencion",
+   "verified": null,
+   "level": "declarado",
+   "number": null,
+   "holder": null,
+   "expires": null,
+   "detail": {
+    "codigos": [],
+    "texto": "Resveratrol x 100 und con invima   PF987   Resveratrol x 100 und con invima",
+    "product_id": 1445937,
+    "listados_que_declaran": 3,
+    "listados": 3
+   }
+  },
+  {
+   "cluster_id": 831890,
+   "group": "bienestar",
+   "declared": "mencion",
+   "verified": null,
+   "level": "declarado",
+   "number": null,
+   "holder": null,
+   "expires": null,
+   "detail": {
+    "codigos": [],
+    "texto": "TE MATCHA LIPOFIBER x 500 (Invima)   0047   TE MATCHA LIPOFIBER x 500 (Invima)",
+    "product_id": 1459418,
+    "listados_que_declaran": 1,
+    "listados": 1
+   }
+  },
+  {
+   "cluster_id": 832090,
+   "group": "bienestar",
+   "declared": "mencion",
+   "verified": null,
+   "level": "declarado",
+   "number": null,
+   "holder": null,
+   "expires": null,
+   "detail": {
+    "codigos": [],
+    "texto": "RESVERATROL NATURAL H CON INVIMA x 2   6566   RESVERATROL NATURAL H CON INVIMA x 2",
+    "product_id": 1924359,
+    "listados_que_declaran": 2,
+    "listados": 4
+   }
+  },
+  {
+   "cluster_id": 832091,
+   "group": "bienestar",
+   "declared": "mencion",
+   "verified": null,
+   "level": "declarado",
+   "number": null,
+   "holder": null,
+   "expires": null,
+   "detail": {
+    "codigos": [],
+    "texto": "RESVERATROL NATURAL H CON INVIMA   6555   RESVERATROL NATURAL H CON INVIMA",
+    "product_id": 1924351,
+    "listados_que_declaran": 1,
+    "listados": 3
+   }
+  },
+  {
+   "cluster_id": 833083,
+   "group": "bienestar",
+   "declared": "mencion",
+   "verified": null,
+   "level": "declarado",
+   "number": null,
+   "holder": null,
+   "expires": null,
+   "detail": {
+    "codigos": [],
+    "texto": "Prostate  plus con Invima x 90 Capsulas   9165   Prostate  plus con Invima x 90 Capsu",
+    "product_id": 1723987,
+    "listados_que_declaran": 1,
+    "listados": 6
+   }
+  },
+  {
+   "cluster_id": 833477,
+   "group": "bienestar",
+   "declared": "mencion",
+   "verified": null,
+   "level": "declarado",
+   "number": null,
+   "holder": null,
+   "expires": null,
+   "detail": {
+    "codigos": [],
+    "texto": "OMEGA 3 CON INVIMA X 3 UND   OMEGA 3 CON INVIMA X 3 UND   OMEGA 3 CON INVIMA X",
+    "product_id": 1829615,
+    "listados_que_declaran": 1,
+    "listados": 5
+   }
+  },
+  {
+   "cluster_id": 833480,
+   "group": "bienestar",
+   "declared": "mencion",
+   "verified": null,
+   "level": "declarado",
+   "number": null,
+   "holder": null,
+   "expires": null,
+   "detail": {
+    "codigos": [],
+    "texto": "OMEGA 3 CON INVIMA X1   OMEGA 3 CON INVIMA   OMEGA 3 CON INVIMA X1",
+    "product_id": 1525277,
+    "listados_que_declaran": 1,
+    "listados": 3
+   }
+  },
+  {
+   "cluster_id": 833630,
+   "group": "bienestar",
+   "declared": "mencion",
+   "verified": null,
+   "level": "declarado",
+   "number": null,
+   "holder": null,
+   "expires": null,
+   "detail": {
+    "codigos": [],
+    "texto": "Prostate plus con invima x 2 und   6987   Prostate plus con invima x 2 und",
+    "product_id": 1724004,
+    "listados_que_declaran": 1,
+    "listados": 2
+   }
+  },
+  {
+   "cluster_id": 833633,
+   "group": "bienestar",
+   "declared": "mencion",
+   "verified": null,
+   "level": "declarado",
+   "number": null,
+   "holder": null,
+   "expires": null,
+   "detail": {
+    "codigos": [],
+    "texto": "Prostate Plus con invima x 3 und   5748   Prostate Plus con invima x 3 und",
+    "product_id": 1724015,
+    "listados_que_declaran": 1,
+    "listados": 2
+   }
+  },
+  {
+   "cluster_id": 833784,
+   "group": "salud",
+   "declared": "mencion",
+   "verified": null,
+   "level": "declarado",
+   "number": null,
+   "holder": null,
+   "expires": null,
+   "detail": {
+    "codigos": [],
+    "texto": "Nad Resveratrol Original con Invima   NAD1   Nad Resveratrol Original con Invima",
+    "product_id": 1627768,
+    "listados_que_declaran": 2,
+    "listados": 20
+   }
+  },
+  {
+   "cluster_id": 833786,
+   "group": "adulto",
+   "declared": "mencion",
+   "verified": null,
+   "level": "declarado",
+   "number": null,
+   "holder": null,
+   "expires": null,
+   "detail": {
+    "codigos": [],
+    "texto": "Nad Resveratrol Original con Invima   NADCLICK   Nad Resveratrol Original con Invima",
+    "product_id": 1846981,
+    "listados_que_declaran": 1,
+    "listados": 4
+   }
+  },
+  {
+   "cluster_id": 834085,
+   "group": "otros",
+   "declared": "mencion",
+   "verified": null,
+   "level": "declarado",
+   "number": null,
+   "holder": null,
+   "expires": null,
+   "detail": {
+    "codigos": [],
+    "texto": "Citrato magnesio x 100 perlas con invima   0008   Citrato magnesio x 100 perlas con invima",
+    "product_id": 1551769,
+    "listados_que_declaran": 1,
+    "listados": 1
+   }
+  },
+  {
+   "cluster_id": 834086,
+   "group": "otros",
+   "declared": "mencion",
+   "verified": null,
+   "level": "declarado",
+   "number": null,
+   "holder": null,
+   "expires": null,
+   "detail": {
+    "codigos": [],
+    "texto": "MACA NEGRA X 100 PERLAS INVIMA   0009   MACA NEGRA X 100 PERLAS INVIMA",
+    "product_id": 1551773,
+    "listados_que_declaran": 1,
+    "listados": 1
+   }
+  },
+  {
+   "cluster_id": 834234,
+   "group": "bienestar",
+   "declared": "mencion",
+   "verified": null,
+   "level": "declarado",
+   "number": null,
+   "holder": null,
+   "expires": null,
+   "detail": {
+    "codigos": [],
+    "texto": "NAD + RESVERATROL CON INVIMA   000004   NAD + RESVERATROL CON INVIMA",
+    "product_id": 1559627,
+    "listados_que_declaran": 4,
+    "listados": 4
+   }
+  },
+  {
+   "cluster_id": 834235,
+   "group": "bienestar",
+   "declared": "mencion",
+   "verified": null,
+   "level": "declarado",
+   "number": null,
+   "holder": null,
+   "expires": null,
+   "detail": {
+    "codigos": [],
+    "texto": "NAD + RESVERATROL CON INVIMA X 2   000004   NAD + RESVERATROL CON INVIMA X 2",
+    "product_id": 1559643,
+    "listados_que_declaran": 4,
+    "listados": 4
+   }
+  },
+  {
+   "cluster_id": 834249,
+   "group": "bienestar",
+   "declared": "mencion",
+   "verified": null,
+   "level": "declarado",
+   "number": null,
+   "holder": null,
+   "expires": null,
+   "detail": {
+    "codigos": [],
+    "texto": "NAD + RESVERATROL CON INVIMA X 3   000005   NAD + RESVERATROL CON INVIMA X 3",
+    "product_id": 1560206,
+    "listados_que_declaran": 4,
+    "listados": 4
+   }
+  },
+  {
+   "cluster_id": 834894,
+   "group": "bienestar",
+   "declared": "mencion",
+   "verified": null,
+   "level": "declarado",
+   "number": null,
+   "holder": null,
+   "expires": null,
+   "detail": {
+    "codigos": [],
+    "texto": "RESVERATROL (REGISTRO INVIMA) X 2   0001   RESVERATROL (REGISTRO INVIMA) X 2",
+    "product_id": 1580154,
+    "listados_que_declaran": 2,
+    "listados": 3
+   }
+  },
+  {
+   "cluster_id": 834942,
+   "group": "bienestar",
+   "declared": "mencion",
+   "verified": null,
+   "level": "declarado",
+   "number": null,
+   "holder": null,
+   "expires": null,
+   "detail": {
+    "codigos": [],
+    "texto": "Ashawanda X 60 GOMAS CON INVIMA   PF1001   Ashawanda X 60 GOMAS CON INVIMA",
+    "product_id": 1580841,
+    "listados_que_declaran": 3,
+    "listados": 4
+   }
+  },
+  {
+   "cluster_id": 835003,
+   "group": "bienestar",
+   "declared": "mencion",
+   "verified": null,
+   "level": "declarado",
+   "number": null,
+   "holder": null,
+   "expires": null,
+   "detail": {
+    "codigos": [],
+    "texto": "BATIDO MORADO LIPOFIBER X 500 (INVIMA)   0004   BATIDO MORADO LIPOFIBER X 500 (INVIMA)",
+    "product_id": 1582242,
+    "listados_que_declaran": 1,
+    "listados": 1
+   }
+  },
+  {
+   "cluster_id": 835303,
+   "group": "bienestar",
+   "declared": "mencion",
+   "verified": null,
+   "level": "declarado",
+   "number": null,
+   "holder": null,
+   "expires": null,
+   "detail": {
+    "codigos": [],
+    "texto": "Resveratrol x 100 unidades con invima x3   1034   Resveratrol x 100 unidades con invima x3",
+    "product_id": 1589586,
+    "listados_que_declaran": 1,
+    "listados": 2
+   }
+  },
+  {
+   "cluster_id": 835304,
+   "group": "bienestar",
+   "declared": "mencion",
+   "verified": null,
+   "level": "declarado",
+   "number": null,
+   "holder": null,
+   "expires": null,
+   "detail": {
+    "codigos": [],
+    "texto": "Resveratrol x500 ml con invima x3   1035   Resveratrol x500 ml con invima x3",
+    "product_id": 1589598,
+    "listados_que_declaran": 1,
+    "listados": 2
+   }
+  },
+  {
+   "cluster_id": 835314,
+   "group": "bienestar",
+   "declared": "mencion",
+   "verified": null,
+   "level": "declarado",
+   "number": null,
+   "holder": null,
+   "expires": null,
+   "detail": {
+    "codigos": [],
+    "texto": "RESVERATROL X 700 gr con invima x3   1038   RESVERATROL X 700 gr con invima x3",
+    "product_id": 1589806,
+    "listados_que_declaran": 1,
+    "listados": 1
+   }
+  },
+  {
+   "cluster_id": 835860,
+   "group": "bienestar",
+   "declared": "codigo",
+   "verified": "vigente",
+   "level": "verificado",
+   "number": "RSA-002405-2016",
+   "holder": "ROJAS TRUJILLO OCTAVIO PROPIETARIO DEL ESTABLECIMIENTO DE COMERCIO GMN",
+   "expires": "2026-09-09",
+   "detail": {
+    "codigos": [
+     "RSA-002405-2016"
+    ],
+    "texto": "una vez preparado. Registro sanitario: RSA-002405-2016 RECETA Agregue 3 cucharadas medidoras (",
+    "product_id": 1607260,
+    "listados_que_declaran": 1,
+    "listados": 5,
+    "fuente": "ui32-p9f2",
+    "grupo": "ALIMENTOS",
+    "producto_registro": "MEZCLA EN POLVO A BASE DE PROTEINA AISLADA DE SUERO DE LECHE PARA PREPARAR BEBIDA, SIN COLORANTES ADICIONADOS, SIN AZÚCAR AÑADIDO Y SIN CONSERVANTES. VARIEDAD 1: SABOR VAINILLA. VARIEDAD 2: SABOR CHOCOLATE. VARIEDAD 3. CON GLUTAMINA. SABOR VAINILLA. VARIEDAD 4. CON  GLUTAMINA. SABOR CHOCOLATE. VARIEDAD 5: CON ÁCIDO LINOLEICO CONJUGADO Y TE VERDE. SABOR VAINILLA. VARIEDAD 6: CON ÁCIDO LINOLEICO CONJUGADO Y TE VERDE. SABOR CHOCOLATE. VARIEDAD 7: CON ÁCIDO LINOLEICO CONJUGADO, GLUTAMINA, TE VERDE. SABOR VAINILLA GOURMET. VARIEDAD 8: CON ÁCIDO LINOLEICO CONJUGADO, GLUTAMINA, TE VERDE. SABOR CHOCOLATE. VARIEDAD 9: CON CASEINATO DE CALCIO Y GLUTAMINA. SABOR VAINILLA GOURMET. VARIEDAD 10: CON CASEINATO DE CALCIO Y GLUTAMINA. SABOR CHOCOLATE, 11: CON AVENA MOLIDA, HARINA DE ARROZ, ALMIDÓN DE MAÍZ CEROSO (AMILOPECTINA) Y MCT (TRIGLICÉRIDOS DE CADENA MEDIA), 12: CON AVENA MOLIDA, ALMIDÓN DE MAÍZ CEROSO (AMILOPECTINA), PALATINOSA, HARINA DE ARROZ, HARINA DE QUINUA Y MCT (TRIGLICÉRIDOS DE CADENA MEDIA), 13: CON AVENA MOLIDA, HARINA DE ARROZ Y MCT (TRIGLICÉRIDOS DE CADENA MEDIA), 14: CON AVENA MOLIDA, ALMIDÓN DE MAÍZ CEROSO (AMILOPECTINA), PALATINOSA, HARINA DE ARROZ, HARINA DE QUINUA Y MCT (TRIGLICÉRIDOS DE CADENA MEDIA), 15: CON ALTERNATIVA DE SABORES, 16: CON CASEÍNA MICELAR Y ENZIMAS DIGESTIVAS (LACTASA), 17: CON AVENA EN POLVO, HARINA DE ALMENDRAS Y MCT (TRIGLICÉRIDOS DE CADENA MEDIA), 18: CON AVENA EN POLVO, HARINA DE ALMENDRAS, MCT (TRIGLICÉRIDOS DE CADENA MEDIA), CHIPS DE CHOCOLATE Y POLVO DE MANTEQUILLA DE MANÍ, 19: CON AVENA EN POLVO, HARINA DE ALMENDRAS, CACAO EN POLVO, MCT (TRIGLICÉRIDOS DE CADENA MEDIA), CHIPS DE CHOCOLATE Y POLVO DE MANTEQUILLA DE MANÍ, 20: CON AVENA MOLIDA, PALATINOSA, INULINA Y PREMEZCLA DE VITAMINAS Y MINERALES; VARIEDAD 21: CON SABOR ARTIFICIAL A VAINILLA GOURMET; VARIEDAD 22: CON PROTEINA DE SOJA Y VARIEDAD 23: CON EDULCORANTE ARTIFICIAL . NOMBRE DE FANTASÍA: NUTRITION, EXAFIT, GN, MONTAIN, RAPTOR, HAMMER, PUSH, BOMBER, WAR, BOSS, G4IN3RPR0, SUPER MEG4 G4INNER, MEG4 G4INER, REAL MASS, G4IN WHEY, HIGHER, MASTERY, MUTANT WHEY, KRONOZ, CRONOS, HIGHER, QUICK, OPTIMUS, MUTANT,ALIEN, STURDY, HAMMER , GAINER PRO, SUPER MEGA GAINER, STONE, BEAST, MISSION, EXTREME, BUILD, STORM, , NITRO MASS, BODY RIPPED, NITRO M4SS , S11M PRO, PLATINUM, ALPHA, NITROTEIN, NICE PRO, ALLOUT, BLAST, PRIME, REBEL, STROLL, GOLD WHEY, ISO BEST, MASTER, DASH, PREDATOR, WHEY , ISO WHEY, BE ONE,GOLD WHEY, XERO 2CLA, ZERO, SUPRO, ONE DELUXE, MULTI DELUX, GOLD DELUX, WHEY LIFE, GOLD WHEY, B0D1 RIPP3D, DELICIOUS, SKIPPER, RESOLUTION, TRAINING, BRAWELL, WHISK, HAPPY, BROWEELL, FUNNY, MORNING, NIGHT, WELL, BOWLS, GALAXY, YUMMY, GOOD DAY, FUNNY, MORNING, WELL, QUICKLY, GET UP, RUSE, BEK, FANTASY, SUNRISE, MATICES, WO, CRUMB, VIBES, CHEERS, CHARGE, EXOTIC, CORN, DOIT, COLORS, YELLOW, SHARMYN, WAKE UP, BOCADO , CRUNCH, MOVE, VENTURA, CHOP-CHOP, BOCADO, CRUNCH, MOVE, KOBE, BARKY, KUKI, MIXTURE, BALANCE, MELODY, OPALO, PRISMA, RUNNY´S, TASTYS, FELICITY, WONDER, BLISS, RELISH, SPACE, BITES, MOODY, KOBE, BARKY, DELITY, WELL, MASH, DELLY, SUNSET, SMILE, MORE, BAKE, FLAVOR, WACKY, SMASH, SMELL, WISH, STAR, MOON, SUN, MEGA KIDS, MEGA JUNIOR, MEGA SURE, MEGA WHEY, KIDS PRO, JUNIOR PRO, SURE PRO, EXAVIT, GOLD KIDS, GOLD JUNIOR, GOLD SURE, BRIGTH, FIRTS.       SABORES:* VAINILLA, VAINILLA GOURMET, VAINILLA FRANCESA, COOKIES AND CREAM, CHOCOLATE, CHOCOLATE AMERICANO, COFFE, CAFÉ, CAPUCHINO, TÉ CHAI, FRESA, HELADO DE FRESA, VAINILLA CARAMELO, COCO, LIMONADA DE COCO, GALLETA, STARBERRY, FUSIÓN, JUMP, CHOCOPOP, CHEESECAKE (MORA, FRESA, FRAMBUESA). VAINILLA LIGHT, VAINILLA ITALIANA, HELADO DE VAINILLA, VOLCÁN DE CHOCOLATE, AVELLANA, CARAMELO SALADO, PIE DE LIMÓN, MANTEQUILLA DE MANÍ, BANANA, COCO, BROWNIE CHOCOLATE, NARANJA, ROLLO DE CANELA, MILKSHAKE, TIRAMISÚ, CREAMY CHOCOLATE, CHOCOLATE GOURMET, BROWNIE, CANELA ROLL, CANELA BITES, CITRUS VIBES, COCONUT SHAKE, PASSION CARAMEL, HELADO DE BROWNIE, BROWNIE MILKSHAKE, PUDIN DE NATILLA, MOKA, VAINILLA MILKSHAKE, TRES LECHES, CHOCOLATE CROCANTE, VAINILLA CROCANTE, VETEADO (VAINILLA, CARAMELO, AREQUIPE, CHOCOLATE, FRESA), VAINILLA CHIPS, MACADAMIA, CHOCO MENTA, FONDUE DE CHOCOLATE, MOKA, COCOA, FRUTOS ROJOS, CHOCO PASIÓN, RED VELVET, MORA AZUL, CHEESECAKE (FRUTOS ROJOS, LIMÓN, MARACUYÁ), PUDÍN DE VAINILLA, PUDÍN DE CHOCOLATE, PIE DE ARÁNDANOS, VETEADO DE ARÁNDANOS, CHOCO FRESA, MOKAMOKA, GUINEO."
+   }
+  },
+  {
+   "cluster_id": 835878,
+   "group": "bienestar",
+   "declared": "mencion",
+   "verified": null,
+   "level": "declarado",
+   "number": null,
+   "holder": null,
+   "expires": null,
+   "detail": {
+    "codigos": [],
+    "texto": "Resveratrol liquido x1000ML con invima   PF1004   Resveratrol liquido x1000ML con invima",
+    "product_id": 1607733,
+    "listados_que_declaran": 2,
+    "listados": 2
+   }
+  },
+  {
+   "cluster_id": 835883,
+   "group": "bienestar",
+   "declared": "mencion",
+   "verified": null,
+   "level": "declarado",
+   "number": null,
+   "holder": null,
+   "expires": null,
+   "detail": {
+    "codigos": [],
+    "texto": "Resveratrolx 1000ml x2 con invima   1032   Resveratrolx 1000ml x2 con invima",
+    "product_id": 1607770,
+    "listados_que_declaran": 2,
+    "listados": 2
+   }
+  },
+  {
+   "cluster_id": 836798,
+   "group": "bienestar",
+   "declared": "mencion",
+   "verified": null,
+   "level": "declarado",
+   "number": null,
+   "holder": null,
+   "expires": null,
+   "detail": {
+    "codigos": [],
+    "texto": "Lumbartrin X 1 unidad registro invima   PF826   Lumbartrin X 1 unidad registro invima",
+    "product_id": 1645692,
+    "listados_que_declaran": 3,
+    "listados": 6
+   }
+  },
+  {
+   "cluster_id": 836799,
+   "group": "bienestar",
+   "declared": "mencion",
+   "verified": null,
+   "level": "declarado",
+   "number": null,
+   "holder": null,
+   "expires": null,
+   "detail": {
+    "codigos": [],
+    "texto": "artritis, tendinitis y lumbalgias. ✅ Aprobado por INVIMA 💚 Fórmula herbal – Venta libre 📦 Presentación: 30 cápsulas",
+    "product_id": 1977262,
+    "listados_que_declaran": 1,
+    "listados": 5
+   }
+  },
+  {
+   "cluster_id": 836896,
+   "group": "salud",
+   "declared": null,
+   "verified": "marca",
+   "level": "probable",
+   "number": "SD2016-0003915",
+   "holder": "4 LIFE RESEARCH COLOMBIA LLC",
+   "expires": "2026-11-21",
+   "detail": {
+    "fuente": "uqkt-7tia",
+    "marca": "4life",
+    "palabras": [
+     "factor",
+     "transfer"
+    ],
+    "producto_registro": "4 LIFE TRANSFER FACTOR RENUVO",
+    "product_id": 1627025
+   }
+  },
+  {
+   "cluster_id": 837126,
+   "group": "adulto",
+   "declared": "mencion",
+   "verified": null,
+   "level": "declarado",
+   "number": null,
+   "holder": null,
+   "expires": null,
+   "detail": {
+    "codigos": [],
+    "texto": "Combo Shilajit Gold Original Con Invima   0609143538083   Combo Shilajit Gold Original Con Invima",
+    "product_id": 1629332,
+    "listados_que_declaran": 2,
+    "listados": 9
+   }
+  },
+  {
+   "cluster_id": 837342,
+   "group": "adulto",
+   "declared": "mencion",
+   "verified": null,
+   "level": "declarado",
+   "number": null,
+   "holder": null,
+   "expires": null,
+   "detail": {
+    "codigos": [],
+    "texto": "Resveratrol X 3000mg Original con Invima   0732535917545   Resveratrol X 3000mg Original con Invima",
+    "product_id": 1632712,
+    "listados_que_declaran": 1,
+    "listados": 1
+   }
+  },
+  {
+   "cluster_id": 837352,
+   "group": "adulto",
+   "declared": "mencion",
+   "verified": null,
+   "level": "declarado",
+   "number": null,
+   "holder": null,
+   "expires": null,
+   "detail": {
+    "codigos": [],
+    "texto": "Shilajit Gold Con Invima Promo X2und   A17   Shilajit Gold Con Invima Promo X2und",
+    "product_id": 1632826,
+    "listados_que_declaran": 3,
+    "listados": 3
+   }
+  },
+  {
+   "cluster_id": 837353,
+   "group": "adulto",
+   "declared": "mencion",
+   "verified": null,
+   "level": "declarado",
+   "number": null,
+   "holder": null,
+   "expires": null,
+   "detail": {
+    "codigos": [],
+    "texto": "Shilajit Original Con Invima Promo X2und   A18   Shilajit Original Con Invima Promo X2un",
+    "product_id": 1632828,
+    "listados_que_declaran": 3,
+    "listados": 4
+   }
+  },
+  {
+   "cluster_id": 837354,
+   "group": "adulto",
+   "declared": "mencion",
+   "verified": null,
+   "level": "declarado",
+   "number": null,
+   "holder": null,
+   "expires": null,
+   "detail": {
+    "codigos": [],
+    "texto": "Shilajit Original Con Invima Promo X2und   A18   Shilajit Original Con Invima Promo X2un",
+    "product_id": 1632829,
+    "listados_que_declaran": 3,
+    "listados": 3
+   }
+  },
+  {
+   "cluster_id": 837418,
+   "group": "otros",
+   "declared": "mencion",
+   "verified": null,
+   "level": "declarado",
+   "number": null,
+   "holder": null,
+   "expires": null,
+   "detail": {
+    "codigos": [],
+    "texto": "Calcio Oscal  700 gr con invima   PF37   Calcio Oscal  700 gr con invima",
+    "product_id": 1634008,
+    "listados_que_declaran": 3,
+    "listados": 3
+   }
+  },
+  {
+   "cluster_id": 837423,
+   "group": "bienestar",
+   "declared": "mencion",
+   "verified": null,
+   "level": "declarado",
+   "number": null,
+   "holder": null,
+   "expires": null,
+   "detail": {
+    "codigos": [],
+    "texto": "Oscal 700 gr con invima x2   1027   Oscal 700 gr con invima x2",
+    "product_id": 1634025,
+    "listados_que_declaran": 2,
+    "listados": 2
+   }
+  },
+  {
+   "cluster_id": 837477,
+   "group": "adulto",
+   "declared": "mencion",
+   "verified": null,
+   "level": "declarado",
+   "number": null,
+   "holder": null,
+   "expires": null,
+   "detail": {
+    "codigos": [],
+    "texto": "Shilajit GOLD x2 original con invima   SHGOLMERCHOGUM   Shilajit GOLD x2 original con invima",
+    "product_id": 1634433,
+    "listados_que_declaran": 5,
+    "listados": 6
+   }
+  },
+  {
+   "cluster_id": 837695,
+   "group": "bienestar",
+   "declared": "mencion",
+   "verified": null,
+   "level": "declarado",
+   "number": null,
+   "holder": null,
+   "expires": null,
+   "detail": {
+    "codigos": [],
+    "texto": "VITAMINA E + Selenio Invima x 2   2031   VITAMINA E + Selenio Invima x 2",
+    "product_id": 1636530,
+    "listados_que_declaran": 3,
+    "listados": 3
+   }
+  },
+  {
+   "cluster_id": 837696,
+   "group": "bienestar",
+   "declared": "mencion",
+   "verified": null,
+   "level": "declarado",
+   "number": null,
+   "holder": null,
+   "expires": null,
+   "detail": {
+    "codigos": [],
+    "texto": "VITAMINA E + Selenio Invima X 1 und   2024   VITAMINA E + Selenio Invima X 1 und",
+    "product_id": 1636531,
+    "listados_que_declaran": 4,
+    "listados": 5
+   }
+  },
+  {
+   "cluster_id": 837697,
+   "group": "bienestar",
+   "declared": "mencion",
+   "verified": null,
+   "level": "declarado",
+   "number": null,
+   "holder": null,
+   "expires": null,
+   "detail": {
+    "codigos": [],
+    "texto": "VITAMINA E + Selenio  Invima x 3 UND   2031   VITAMINA E + Selenio  Invima x 3 UND",
+    "product_id": 1636534,
+    "listados_que_declaran": 3,
+    "listados": 3
+   }
+  },
+  {
+   "cluster_id": 838013,
+   "group": "bienestar",
+   "declared": "mencion",
+   "verified": null,
+   "level": "declarado",
+   "number": null,
+   "holder": null,
+   "expires": null,
+   "detail": {
+    "codigos": [],
+    "texto": "Combo Shilajit original con invima   7708602461467   Combo Shilajit original con invima",
+    "product_id": 1638897,
+    "listados_que_declaran": 3,
+    "listados": 3
+   }
+  },
+  {
+   "cluster_id": 838239,
+   "group": "adulto",
+   "declared": "mencion",
+   "verified": null,
+   "level": "declarado",
+   "number": null,
+   "holder": null,
+   "expires": null,
+   "detail": {
+    "codigos": [],
+    "texto": "COMBO GOLD SHILAJIT GOMAS INVIMA   SHIGOLDGOMRHI   COMBO GOLD SHILAJIT GOMAS INVIMA",
+    "product_id": 1642512,
+    "listados_que_declaran": 1,
+    "listados": 1
+   }
+  },
+  {
+   "cluster_id": 838262,
+   "group": "adulto",
+   "declared": "mencion",
+   "verified": null,
+   "level": "declarado",
+   "number": null,
+   "holder": null,
+   "expires": null,
+   "detail": {
+    "codigos": [],
+    "texto": "Shilajit Original con Invima   708602461467   Shilajit Original con Invima",
+    "product_id": 1642767,
+    "listados_que_declaran": 1,
+    "listados": 1
+   }
+  },
+  {
+   "cluster_id": 838481,
+   "group": "bienestar",
+   "declared": "mencion",
+   "verified": null,
+   "level": "declarado",
+   "number": null,
+   "holder": null,
+   "expires": null,
+   "detail": {
+    "codigos": [],
+    "texto": "pi Cup   ¡Siente la transformación!\" con registro invima Nuestras pastillas, con fenogreco, colágeno, maca y aguaje,",
+    "product_id": 1645412,
+    "listados_que_declaran": 1,
+    "listados": 1
+   }
+  },
+  {
+   "cluster_id": 839061,
+   "group": "salud",
+   "declared": "mencion",
+   "verified": null,
+   "level": "declarado",
+   "number": null,
+   "holder": null,
+   "expires": null,
+   "detail": {
+    "codigos": [],
+    "texto": "Citrato de Magnesio con invima   4030   Citrato de Magnesio con invima",
+    "product_id": 1651251,
+    "listados_que_declaran": 1,
+    "listados": 3
+   }
+  },
+  {
+   "cluster_id": 839251,
+   "group": "belleza",
+   "declared": "mencion",
+   "verified": null,
+   "level": "declarado",
+   "number": null,
+   "holder": null,
+   "expires": null,
+   "detail": {
+    "codigos": [],
+    "texto": "Shilajit Original x2 con invima   I08   Shilajit Original x2 con invima",
+    "product_id": 1653489,
+    "listados_que_declaran": 3,
+    "listados": 3
+   }
+  },
+  {
+   "cluster_id": 839323,
+   "group": "adulto",
+   "declared": "mencion",
+   "verified": null,
+   "level": "declarado",
+   "number": null,
+   "holder": null,
+   "expires": null,
+   "detail": {
+    "codigos": [],
+    "texto": "Shilajits Orig y Gold Con Invima Promo   I11   Shilajits Orig y Gold Con Invima Promo",
+    "product_id": 1653937,
+    "listados_que_declaran": 4,
+    "listados": 11
+   }
+  },
+  {
+   "cluster_id": 839602,
+   "group": "bienestar",
+   "declared": "mencion",
+   "verified": null,
+   "level": "declarado",
+   "number": null,
+   "holder": null,
+   "expires": null,
+   "detail": {
+    "codigos": [],
+    "texto": "Vitcalpro(para niños) x 1000ml INVIMA   PF926   Vitcalpro(para niños) x 1000ml INVIMA",
+    "product_id": 1657310,
+    "listados_que_declaran": 2,
+    "listados": 3
+   }
+  },
+  {
+   "cluster_id": 840011,
+   "group": "bienestar",
+   "declared": "mencion",
+   "verified": null,
+   "level": "declarado",
+   "number": null,
+   "holder": null,
+   "expires": null,
+   "detail": {
+    "codigos": [],
+    "texto": "NAD + RESVERATROL liquido con INVIMA   PF1010   NAD + RESVERATROL liquido con INVIMA",
+    "product_id": 1667704,
+    "listados_que_declaran": 5,
+    "listados": 6
+   }
+  },
+  {
+   "cluster_id": 840056,
+   "group": "bienestar",
+   "declared": "mencion",
+   "verified": null,
+   "level": "declarado",
+   "number": null,
+   "holder": null,
+   "expires": null,
+   "detail": {
+    "codigos": [],
+    "texto": "NAD + RESVERATROL CON INVIMA liquidoX2   1015   NAD + RESVERATROL CON INVIMA liquidoX2",
+    "product_id": 1669219,
+    "listados_que_declaran": 2,
+    "listados": 2
+   }
+  },
+  {
+   "cluster_id": 840667,
+   "group": "adulto",
+   "declared": "mencion",
+   "verified": null,
+   "level": "declarado",
+   "number": null,
+   "holder": null,
+   "expires": null,
+   "detail": {
+    "codigos": [],
+    "texto": "Shilajit Original con invima Promo   I18   Shilajit Original con invima Promo",
+    "product_id": 1675773,
+    "listados_que_declaran": 3,
+    "listados": 4
+   }
+  },
+  {
+   "cluster_id": 840692,
+   "group": "otros",
+   "declared": "mencion",
+   "verified": null,
+   "level": "declarado",
+   "number": null,
+   "holder": null,
+   "expires": null,
+   "detail": {
+    "codigos": [],
+    "texto": "NAD+ Resveratrol pastas con INVIMA x3   875313513   NAD+ Resveratrol pastas con INVIMA x3",
+    "product_id": 1675930,
+    "listados_que_declaran": 3,
+    "listados": 3
+   }
+  },
+  {
+   "cluster_id": 840850,
+   "group": "adulto",
+   "declared": "mencion",
+   "verified": null,
+   "level": "declarado",
+   "number": null,
+   "holder": null,
+   "expires": null,
+   "detail": {
+    "codigos": [],
+    "texto": "Shilajit Original con invima Promo x2Und   I18   Shilajit Original con invima Promo x2Un",
+    "product_id": 1677471,
+    "listados_que_declaran": 2,
+    "listados": 2
+   }
+  },
+  {
+   "cluster_id": 842270,
+   "group": "bienestar",
+   "declared": "mencion",
+   "verified": null,
+   "level": "declarado",
+   "number": null,
+   "holder": null,
+   "expires": null,
+   "detail": {
+    "codigos": [],
+    "texto": "CALOSTRO BOVINO SOFTGEL CON INVIMA   000013   CALOSTRO BOVINO SOFTGEL CON INVIMA",
+    "product_id": 1692257,
+    "listados_que_declaran": 5,
+    "listados": 5
+   }
+  },
+  {
+   "cluster_id": 842271,
+   "group": "bienestar",
+   "declared": "mencion",
+   "verified": null,
+   "level": "declarado",
+   "number": null,
+   "holder": null,
+   "expires": null,
+   "detail": {
+    "codigos": [],
+    "texto": "Calostro bovino softgel con invima x3   000013   Calostro bovino softgel con invima x3",
+    "product_id": 1692279,
+    "listados_que_declaran": 4,
+    "listados": 6
+   }
+  },
+  {
+   "cluster_id": 842272,
+   "group": "bienestar",
+   "declared": "mencion",
+   "verified": null,
+   "level": "declarado",
+   "number": null,
+   "holder": null,
+   "expires": null,
+   "detail": {
+    "codigos": [],
+    "texto": "Calostro bovino softgel con invima X 2   000013   Calostro bovino softgel con invima X 2",
+    "product_id": 1692276,
+    "listados_que_declaran": 4,
+    "listados": 4
+   }
+  },
+  {
+   "cluster_id": 842273,
+   "group": "bienestar",
+   "declared": "mencion",
+   "verified": null,
+   "level": "declarado",
+   "number": null,
+   "holder": null,
+   "expires": null,
+   "detail": {
+    "codigos": [],
+    "texto": "Cramberry softgel con invima X 1   000016   Cramberry softgel con invima X 1",
+    "product_id": 1692286,
+    "listados_que_declaran": 1,
+    "listados": 6
+   }
+  },
+  {
+   "cluster_id": 842274,
+   "group": "bienestar",
+   "declared": "mencion",
+   "verified": null,
+   "level": "declarado",
+   "number": null,
+   "holder": null,
+   "expires": null,
+   "detail": {
+    "codigos": [],
+    "texto": "Cramberry softgel con invima x2   000016   Cramberry softgel con invima x2",
+    "product_id": 1692294,
+    "listados_que_declaran": 5,
+    "listados": 5
+   }
+  },
+  {
+   "cluster_id": 842275,
+   "group": "bienestar",
+   "declared": "mencion",
+   "verified": null,
+   "level": "declarado",
+   "number": null,
+   "holder": null,
+   "expires": null,
+   "detail": {
+    "codigos": [],
+    "texto": "Cramberry softgel con invima x3   000016   Cramberry softgel con invima x3",
+    "product_id": 1692300,
+    "listados_que_declaran": 7,
+    "listados": 10
+   }
+  },
+  {
+   "cluster_id": 842413,
+   "group": "bienestar",
+   "declared": "mencion",
+   "verified": null,
+   "level": "declarado",
+   "number": null,
+   "holder": null,
+   "expires": null,
+   "detail": {
+    "codigos": [],
+    "texto": "Gomitas BBL aguaje con INVIMA   PF1018   Gomitas BBL aguaje con INVIMA",
+    "product_id": 1694572,
+    "listados_que_declaran": 3,
+    "listados": 6
+   }
+  },
+  {
+   "cluster_id": 842476,
+   "group": "bienestar",
+   "declared": "mencion",
+   "verified": null,
+   "level": "declarado",
+   "number": null,
+   "holder": null,
+   "expires": null,
+   "detail": {
+    "codigos": [],
+    "texto": "BBL GUMMIES CON FENOGRECO CON INVIMA   000237   BBL GUMMIES CON FENOGRECO CON INVIMA",
+    "product_id": 1695139,
+    "listados_que_declaran": 6,
+    "listados": 8
+   }
+  },
+  {
+   "cluster_id": 842480,
+   "group": "bienestar",
+   "declared": "mencion",
+   "verified": null,
+   "level": "declarado",
+   "number": null,
+   "holder": null,
+   "expires": null,
+   "detail": {
+    "codigos": [],
+    "texto": "Bisglicinato de magnesio CON INVIMA   PF1019   Bisglicinato de magnesio CON INVIMA",
+    "product_id": 1695185,
+    "listados_que_declaran": 2,
+    "listados": 2
+   }
+  },
+  {
+   "cluster_id": 842569,
+   "group": "bienestar",
+   "declared": "mencion",
+   "verified": null,
+   "level": "declarado",
+   "number": null,
+   "holder": null,
+   "expires": null,
+   "detail": {
+    "codigos": [],
+    "texto": "CURCUMA X 100 X 3 con invima   1009   CURCUMA X 100 X 3 con invima",
+    "product_id": 1696548,
+    "listados_que_declaran": 2,
+    "listados": 2
+   }
+  },
+  {
+   "cluster_id": 842630,
+   "group": "salud",
+   "declared": "mencion",
+   "verified": null,
+   "level": "declarado",
+   "number": null,
+   "holder": null,
+   "expires": null,
+   "detail": {
+    "codigos": [],
+    "texto": "NAD POLVO X700GR CON INVIMA   000291   NAD POLVO X700GR CON INVIMA",
+    "product_id": 1706201,
+    "listados_que_declaran": 2,
+    "listados": 2
+   }
+  },
+  {
+   "cluster_id": 843664,
+   "group": "bienestar",
+   "declared": "mencion",
+   "verified": null,
+   "level": "declarado",
+   "number": null,
+   "holder": null,
+   "expires": null,
+   "detail": {
+    "codigos": [],
+    "texto": "MAGNESIUM COMPLEX CON INVIMA   MAGNESIUM COMPLEX CON INVIMA",
+    "product_id": 2282394,
+    "listados_que_declaran": 1,
+    "listados": 32
+   }
+  },
+  {
+   "cluster_id": 844774,
+   "group": "salud",
+   "declared": "mencion",
+   "verified": null,
+   "level": "declarado",
+   "number": null,
+   "holder": null,
+   "expires": null,
+   "detail": {
+    "codigos": [],
+    "texto": "asticables con Uva, Zanahoria, Naranja y Espinaca Registro Sanitario: NSA-0016633-2024 Contenido: Pastillero x 45 g Presentación",
+    "product_id": 1732396,
+    "listados_que_declaran": 1,
+    "listados": 1
+   }
+  },
+  {
+   "cluster_id": 845416,
+   "group": "bienestar",
+   "declared": "mencion",
+   "verified": null,
+   "level": "declarado",
+   "number": null,
+   "holder": null,
+   "expires": null,
+   "detail": {
+    "codigos": [],
+    "texto": "OMEGA 3 INVIMA X 100 SOFTGELS   004485   OMEGA 3 INVIMA X 100 SOFTGELS",
+    "product_id": 1958083,
+    "listados_que_declaran": 1,
+    "listados": 7
+   }
+  },
+  {
+   "cluster_id": 845757,
+   "group": "belleza",
+   "declared": "codigo",
+   "verified": "vigente",
+   "level": "verificado",
+   "number": "NSOC92668-19CO",
+   "holder": "DISTRIBEAUTE COLOMBIA S.A.S.",
+   "expires": "2033-05-06",
+   "detail": {
+    "codigos": [
+     "NSOC92668-19CO"
+    ],
+    "texto": "No testeado en animales Registro INVIMA NSOC92668-19CO Calidad 1.1 UNA ENERGÍA QUE TE ENVUELVE",
+    "product_id": 1921698,
+    "listados_que_declaran": 1,
+    "listados": 6,
+    "fuente": "ui32-p9f2",
+    "grupo": "COSMETICOS",
+    "producto_registro": "VERSACE EROS FLAME EAU DE PARFUM"
+   }
+  },
+  {
+   "cluster_id": 846780,
+   "group": "bienestar",
+   "declared": "mencion",
+   "verified": null,
+   "level": "declarado",
+   "number": null,
+   "holder": null,
+   "expires": null,
+   "detail": {
+    "codigos": [],
+    "texto": "ISOFLAVONAS CON INVIMA   ISOFLAVONAS CON INVIMA   ISOFLAVONAS CON INVIMA",
+    "product_id": 1750444,
+    "listados_que_declaran": 1,
+    "listados": 1
+   }
+  },
+  {
+   "cluster_id": 847238,
+   "group": "hogar",
+   "declared": "mencion",
+   "verified": null,
+   "level": "declarado",
+   "number": null,
+   "holder": null,
+   "expires": null,
+   "detail": {
+    "codigos": [],
+    "texto": "-HONGO SHITAKE -VITAMINA C -CURCUMA -CEBOLLA ROJA REGISTRO SANITARIO INVIMA: NSA-004320-2018..Factor De Transferencia de Nativa",
+    "product_id": 1754846,
+    "listados_que_declaran": 1,
+    "listados": 1
+   }
+  },
+  {
+   "cluster_id": 847735,
+   "group": "bienestar",
+   "declared": "mencion",
+   "verified": null,
+   "level": "declarado",
+   "number": null,
+   "holder": null,
+   "expires": null,
+   "detail": {
+    "codigos": [],
+    "texto": "CREATINA MONOHIDRATADA INVIMA   Creatina Maracuyá Natural Health x400g Energía, Rendimien",
+    "product_id": 2148904,
+    "listados_que_declaran": 1,
+    "listados": 2
+   }
+  },
+  {
+   "cluster_id": 848501,
+   "group": "salud",
+   "declared": "mencion",
+   "verified": null,
+   "level": "declarado",
+   "number": null,
+   "holder": null,
+   "expires": null,
+   "detail": {
+    "codigos": [],
+    "texto": "tural System CASTAÑO DE INDIAS 500 mg*   REGISTRO INVIMA: PFM2021-0001732-R1 Ayuda a aliviar los síntomas relacionad",
+    "product_id": 1773993,
+    "listados_que_declaran": 1,
+    "listados": 1
+   }
+  },
+  {
+   "cluster_id": 849790,
+   "group": "bienestar",
+   "declared": "codigo",
+   "verified": "no_encontrado",
+   "level": "declarado",
+   "number": "RSA-0030470-2024",
+   "holder": null,
+   "expires": null,
+   "detail": {
+    "codigos": [
+     "RSA-0030470-2024"
+    ],
+    "texto": "sultados Certificación: Registro INVIMA RSA-0030470-2024   000021   Gomitas Siemprebell Adulto",
+    "product_id": 1921418,
+    "listados_que_declaran": 1,
+    "listados": 4
+   }
+  },
+  {
+   "cluster_id": 849901,
+   "group": "hogar",
+   "declared": "mencion",
+   "verified": null,
+   "level": "declarado",
+   "number": null,
+   "holder": null,
+   "expires": null,
+   "detail": {
+    "codigos": [],
+    "texto": "celente alimento natural, original, con excelente registro sanitario Invima. Ante cualquier duda pregunte, revise las fotos de l",
+    "product_id": 1814902,
+    "listados_que_declaran": 1,
+    "listados": 1
+   }
+  },
+  {
+   "cluster_id": 849954,
+   "group": "salud",
+   "declared": "mencion",
+   "verified": null,
+   "level": "declarado",
+   "number": null,
+   "holder": null,
+   "expires": null,
+   "detail": {
+    "codigos": [],
+    "texto": "NAD CON INVIMA X 3   000004   NAD CON INVIMA X 3",
+    "product_id": 1815265,
+    "listados_que_declaran": 1,
+    "listados": 1
+   }
+  },
+  {
+   "cluster_id": 849983,
+   "group": "bienestar",
+   "declared": "mencion",
+   "verified": null,
+   "level": "declarado",
+   "number": null,
+   "holder": null,
+   "expires": null,
+   "detail": {
+    "codigos": [],
+    "texto": "Nad Invima x 1 und   3208   Nad Invima x 1 und",
+    "product_id": 1815455,
+    "listados_que_declaran": 4,
+    "listados": 5
+   }
+  },
+  {
+   "cluster_id": 850310,
+   "group": "bienestar",
+   "declared": "codigo",
+   "verified": "vigente",
+   "level": "verificado",
+   "number": "RSA-0029266-2024",
+   "holder": "BRYAN NICOLAS BARRERA CUBIDES PROPIETARIO DEL ESTABELCIMIENTO DE COMERCIO LABORATORIOS INTERLIGHT NUTRITIONS",
+   "expires": "2029-01-09",
+   "detail": {
+    "codigos": [
+     "RSA-0029266-2024"
+    ],
+    "texto": "do para adultos. Registro sanitario n°: RSA-0029266-2024 !!!! IMPORTANTE !!! PESO 180 GR ( GOMAS",
+    "product_id": 1817741,
+    "listados_que_declaran": 1,
+    "listados": 2,
+    "fuente": "ui32-p9f2",
+    "grupo": "ALIMENTOS",
+    "producto_registro": "GOMAS MASTICABLES VARIEDAD 1) CON VITAMINA C Y ZINC; VARIEDAD 2) CON COLAGENO HIDROLIZADO, BIOTINA Y VITAMINA E; VARIEDAD 3) CON VITAMINA B1, B2, B3, B6, B12, C, HIERRO, CALCIO, ZINC, FOSFORO; VARIEDAD 4) CON CALOSTRO BOVINO, PREBIOTICOS, VITAMINA C Y ZINC; VARIEDAD 5) CON PROPOLEO, VITAMINA C Y ZINC; VARIEDAD 6) CON VITAMINA B1, B2, B3, B5, B6, B8, B9, B12; VARIEDAD 7) CON VINAGRE DE MANZANA, CAFEINA Y ALCACHOFA; VARIEDAD 8) CON BIOTINA, ACIDO FOLICO, CALCIO, VITAMINA E; VARIEDAD 9) CON OMEGA 3 Y VITAMINA E; VARIEDAD 10) CON CIDRON , MANZANILLA, CEREZA, NUECES; VARIEDAD 11) CON CHONTADURO, BOROJO, GUARANA, NUECES DE BRASIL; VARIEDAD 12) CON MANGO, PAPAYA, ZANAHORIA, VITAMINA A, BETACAROTENO; VARIEDAD 13) CON PIMIENTA NEGRA, SEMILLAS DE AJONJOLI, TE VERDE, CITRATO DE MAGNESIO, CITRATO DE ZINC; VARIEDAD 14) CON COLAGENO HIDROLIZADO, FENOGRECO, ARANDANO ROJO, ACIDO FOLICO; VARIEDAD 15) CON TOMATE DE ARBOL, NISPERO, LICOPENO, ARANDANO ROJO, VITAMINA A; VARIEDAD 16) CON TE MATCHA, MACA, ALBAHACA, NUECES, SESAMO, VITAMINA B12; VARIEDAD 17) CON RAIZ DE KONJAC, FRIJOL, CROMO; VARIEDAD 18) CON BETAGLUCANOS DE GANODERMA LUCIDUM, OMEGA 3, TE VERDE, CAMU - CAMU, MACA, ALBAHACA, VITAMINA C; VARIEDAD 19) CON PROBIOTICOS, FRUTOOLIGOSACARIDO, PIÑA, VITAMINA C; VARIEDAD 20) CON PROTEINA DE SOYA, VITAMINA B1, B2, B3, B6, B12, VITAMINA C, ZINC; VARIEDAD 21) CON COLAGENO HIDROLIZADO, LICOPENO, BIOTINA, SEMILLAS DE SESAMO, CEREZA, SEMILLAS DE CALABAZA, VARIEDAD 22) CON CURCUMA, CLORURO DE MAGNESIO, VITAMINA D3; VARIEDAD 23) CON  BLISGLICINATO DE MAGNESIO, VITAMINA B2, CAFEINA;   VARIEDAD 25) CON REMOLACHA, GUARANA,  SANDIA CON VITAMINA B3; VARIEDAD 26) CON COLAGENO  HIDROLIZADO, RESVERATROL CON BISGLICINATO DE  MAGNESIO, CITRATO DE MAGNESIO, BIOTINA, OMEGA 3;  VARIEDAD 28) CON NICOTINAMIDA. VARIEDAD 29) CON COLAGENO HIDROLIZADO FORTIFICADO CON BIOTINA, ACIDO FOLICO, CALCIO, VITAMINA E, ZINC, SELENIO, VITAMINA D3, VITAMINA B3, ACIDO PANTOTENICO; VARIEDAD 30) CON CURCUMA, JENGIBRE, CANELA, PIMIENTA NEGRA FORTIFICADO CON CROMO; VARIEDAD 31) CON INOSITOL, XILOOGOSACARIDOS, PROBIOTICOS FORTIFICADO CON ACIDO FOLICO, VITAMINA D3."
+   }
+  },
+  {
+   "cluster_id": 851105,
+   "group": "bienestar",
+   "declared": "mencion",
+   "verified": null,
+   "level": "declarado",
+   "number": null,
+   "holder": null,
+   "expires": null,
+   "detail": {
+    "codigos": [],
+    "texto": "TE MATCHA X 100 UND CON INVIMA   PF1048   TE MATCHA X 100 UND CON INVIMA",
+    "product_id": 1825598,
+    "listados_que_declaran": 2,
+    "listados": 2
+   }
+  },
+  {
+   "cluster_id": 851331,
+   "group": "bienestar",
+   "declared": "mencion",
+   "verified": null,
+   "level": "declarado",
+   "number": null,
+   "holder": null,
+   "expires": null,
+   "detail": {
+    "codigos": [],
+    "texto": "su rutina con un solo producto! ✨🛌 ✅PRODUCTO CON REGISTRO SANITARIO, 100% GARANTIZADO Si necesitas mas información no dudes en",
+    "product_id": 1827444,
+    "listados_que_declaran": 1,
+    "listados": 1
+   }
+  },
+  {
+   "cluster_id": 851339,
+   "group": "bienestar",
+   "declared": "mencion",
+   "verified": null,
+   "level": "declarado",
+   "number": null,
+   "holder": null,
+   "expires": null,
+   "detail": {
+    "codigos": [],
+    "texto": "a terapéutica confiable y ligera 🧠💡 ✅PRODUCTO CON REGISTRO SANITARIO, 100% GARANTIZADO Si necesitas mas información no dudes en",
+    "product_id": 1827477,
+    "listados_que_declaran": 1,
+    "listados": 1
+   }
+  },
+  {
+   "cluster_id": 851517,
+   "group": "bienestar",
+   "declared": "mencion",
+   "verified": null,
+   "level": "declarado",
+   "number": null,
+   "holder": null,
+   "expires": null,
+   "detail": {
+    "codigos": [],
+    "texto": "Cramberry softgel con invima   000016   Cramberry softgel con invima",
+    "product_id": 1828647,
+    "listados_que_declaran": 3,
+    "listados": 3
+   }
+  },
+  {
+   "cluster_id": 852017,
+   "group": "bienestar",
+   "declared": "mencion",
+   "verified": null,
+   "level": "declarado",
+   "number": null,
+   "holder": null,
+   "expires": null,
+   "detail": {
+    "codigos": [],
+    "texto": "COMBO MACA NEGRA + L ARGININA CON INVIMA   ¿VENDES POR MERCADO LIBRE?.. Te despachamos por agencia y",
+    "product_id": 1831944,
+    "listados_que_declaran": 1,
+    "listados": 1
+   }
+  },
+  {
+   "cluster_id": 852157,
+   "group": "bienestar",
+   "declared": "mencion",
+   "verified": null,
+   "level": "declarado",
+   "number": null,
+   "holder": null,
+   "expires": null,
+   "detail": {
+    "codigos": [],
+    "texto": "n y soporte postural confiable 💆♀️. ✅PRODUCTO CON REGISTRO SANITARIO, 100% GARANTIZADO Si necesitas mas información no dudes en",
+    "product_id": 1832674,
+    "listados_que_declaran": 1,
+    "listados": 1
+   }
+  },
+  {
+   "cluster_id": 852730,
+   "group": "bienestar",
+   "declared": "mencion",
+   "verified": null,
+   "level": "declarado",
+   "number": null,
+   "holder": null,
+   "expires": null,
+   "detail": {
+    "codigos": [],
+    "texto": "da para quienes más lo necesitan 💖. ✅PRODUCTO CON REGISTRO SANITARIO, 100% GARANTIZADO Si necesitas mas información no dudes en",
+    "product_id": 1837108,
+    "listados_que_declaran": 1,
+    "listados": 1
+   }
+  },
+  {
+   "cluster_id": 852808,
+   "group": "adulto",
+   "declared": "mencion",
+   "verified": null,
+   "level": "declarado",
+   "number": null,
+   "holder": null,
+   "expires": null,
+   "detail": {
+    "codigos": [],
+    "texto": "Rhino Dorado Crema 5g con Invima   A26   Rhino Dorado Crema 5g con Invima",
+    "product_id": 1838256,
+    "listados_que_declaran": 1,
+    "listados": 1
+   }
+  },
+  {
+   "cluster_id": 853675,
+   "group": "belleza",
+   "declared": "mencion",
+   "verified": null,
+   "level": "declarado",
+   "number": null,
+   "holder": null,
+   "expires": null,
+   "detail": {
+    "codigos": [],
+    "texto": "Creatina Cr7-ine monohidrat Regis Invima   CR7   Creatina Cr7-ine monohidrat Regis Invima",
+    "product_id": 1846381,
+    "listados_que_declaran": 1,
+    "listados": 1
+   }
+  },
+  {
+   "cluster_id": 854412,
+   "group": "bienestar",
+   "declared": "mencion",
+   "verified": null,
+   "level": "declarado",
+   "number": null,
+   "holder": null,
+   "expires": null,
+   "detail": {
+    "codigos": [],
+    "texto": "COLAGENO HIDROLIZADO CON INVIMA   COLAGENO HIDROLIZADO CON INVIMA   COLAGENO HIDROLIZADO CO",
+    "product_id": 1852975,
+    "listados_que_declaran": 1,
+    "listados": 1
+   }
+  },
+  {
+   "cluster_id": 854913,
+   "group": "adulto",
+   "declared": "mencion",
+   "verified": null,
+   "level": "declarado",
+   "number": null,
+   "holder": null,
+   "expires": null,
+   "detail": {
+    "codigos": [],
+    "texto": "Shilajit GOLD 130mL con invima combo   priv   Shilajit GOLD 130mL con invima combo",
+    "product_id": 1859259,
+    "listados_que_declaran": 1,
+    "listados": 1
+   }
+  },
+  {
+   "cluster_id": 855280,
+   "group": "adulto",
+   "declared": "mencion",
+   "verified": null,
+   "level": "declarado",
+   "number": null,
+   "holder": null,
+   "expires": null,
+   "detail": {
+    "codigos": [],
+    "texto": "Shilajit satoomi Original con invima   SATOOMI-O-GIFT   Shilajit satoomi Original con invima",
+    "product_id": 1876912,
+    "listados_que_declaran": 1,
+    "listados": 3
+   }
+  },
+  {
+   "cluster_id": 855287,
+   "group": "adulto",
+   "declared": "mencion",
+   "verified": null,
+   "level": "declarado",
+   "number": null,
+   "holder": null,
+   "expires": null,
+   "detail": {
+    "codigos": [],
+    "texto": "Shilajit satoomi GOLD con invima   SATOOMI-G-GIFT   Shilajit satoomi GOLD con invima",
+    "product_id": 1876928,
+    "listados_que_declaran": 1,
+    "listados": 3
+   }
+  },
+  {
+   "cluster_id": 857584,
+   "group": "bienestar",
+   "declared": "mencion",
+   "verified": null,
+   "level": "declarado",
+   "number": null,
+   "holder": null,
+   "expires": null,
+   "detail": {
+    "codigos": [],
+    "texto": "ESPIRULINA INVIMA x2   000005631   ESPIRULINA INVIMA x2",
+    "product_id": 1965021,
+    "listados_que_declaran": 1,
+    "listados": 5
+   }
+  },
+  {
+   "cluster_id": 857994,
+   "group": "otros",
+   "declared": "mencion",
+   "verified": null,
+   "level": "declarado",
+   "number": null,
+   "holder": null,
+   "expires": null,
+   "detail": {
+    "codigos": [],
+    "texto": "x2 Shilajit satoomi GOLD con invima   SATOOMI-G-GIFTX2   x2 Shilajit satoomi GOLD con invima",
+    "product_id": 1876968,
+    "listados_que_declaran": 2,
+    "listados": 2
+   }
+  },
+  {
+   "cluster_id": 858013,
+   "group": "adulto",
+   "declared": "mencion",
+   "verified": null,
+   "level": "declarado",
+   "number": null,
+   "holder": null,
+   "expires": null,
+   "detail": {
+    "codigos": [],
+    "texto": "Duo Shilajit Original invima con Mero   SHIOMERCHO2   Duo Shilajit Original invima con M",
+    "product_id": 1877209,
+    "listados_que_declaran": 3,
+    "listados": 3
+   }
+  },
+  {
+   "cluster_id": 858383,
+   "group": "adulto",
+   "declared": "mencion",
+   "verified": null,
+   "level": "declarado",
+   "number": null,
+   "holder": null,
+   "expires": null,
+   "detail": {
+    "codigos": [],
+    "texto": "t Gold, Gumi, Rino, Jarabe120   Shilajit Gold Con Invima 01 Shilajit Gold + Sachet Sck Chocolate + Gummies Vi King (",
+    "product_id": 1879474,
+    "listados_que_declaran": 1,
+    "listados": 1
+   }
+  },
+  {
+   "cluster_id": 858542,
+   "group": "bienestar",
+   "declared": "mencion",
+   "verified": null,
+   "level": "declarado",
+   "number": null,
+   "holder": null,
+   "expires": null,
+   "detail": {
+    "codigos": [],
+    "texto": "COMBO NAD INVIMA + MELENA DE LEON LIFE   220003   COMBO NAD INVIMA + MELENA",
+    "product_id": 1880802,
+    "listados_que_declaran": 1,
+    "listados": 2
+   }
+  },
+  {
+   "cluster_id": 859036,
+   "group": "salud",
+   "declared": null,
+   "verified": "marca",
+   "level": "probable",
+   "number": "SD2024-0004724",
+   "holder": "LABORATORIOS FUNAT S A S",
+   "expires": "2034-03-20",
+   "detail": {
+    "fuente": "uqkt-7tia",
+    "marca": "turmeric",
+    "palabras": [
+     "curcuma"
+    ],
+    "producto_registro": "SUPLEMENTO DIETARIO CON CÚRCUMA",
+    "product_id": 1901852
+   }
+  },
+  {
+   "cluster_id": 861319,
+   "group": "bienestar",
+   "declared": "mencion",
+   "verified": null,
+   "level": "declarado",
+   "number": null,
+   "holder": null,
+   "expires": null,
+   "detail": {
+    "codigos": [],
+    "texto": "Mary Ruth con REGISTRO INVIMA   000125   Mary Ruth con REGISTRO INVIMA",
+    "product_id": 1899875,
+    "listados_que_declaran": 4,
+    "listados": 4
+   }
+  },
+  {
+   "cluster_id": 861351,
+   "group": "bienestar",
+   "declared": "mencion",
+   "verified": null,
+   "level": "declarado",
+   "number": null,
+   "holder": null,
+   "expires": null,
+   "detail": {
+    "codigos": [],
+    "texto": "OIL OF OREANO BOLSA INVIMA- 100 CAP   17   OIL OF OREANO BOLSA INVIMA- 100 CAP",
+    "product_id": 2256544,
+    "listados_que_declaran": 1,
+    "listados": 14
+   }
+  },
+  {
+   "cluster_id": 863252,
+   "group": "bienestar",
+   "declared": "mencion",
+   "verified": null,
+   "level": "declarado",
+   "number": null,
+   "holder": null,
+   "expires": null,
+   "detail": {
+    "codigos": [],
+    "texto": "VITAMINA D CON INVIMA   6221   VITAMINA D CON INVIMA",
+    "product_id": 1938392,
+    "listados_que_declaran": 2,
+    "listados": 4
+   }
+  },
+  {
+   "cluster_id": 863585,
+   "group": "bienestar",
+   "declared": "mencion",
+   "verified": null,
+   "level": "declarado",
+   "number": null,
+   "holder": null,
+   "expires": null,
+   "detail": {
+    "codigos": [],
+    "texto": "VITAMINA D INVIMA X2 UND   0102030405   VITAMINA D INVIMA X2 UND",
+    "product_id": 1967895,
+    "listados_que_declaran": 3,
+    "listados": 9
+   }
+  },
+  {
+   "cluster_id": 864546,
+   "group": "salud",
+   "declared": "codigo",
+   "verified": "no_encontrado",
+   "level": "declarado",
+   "number": "SD2013-0002937",
+   "holder": null,
+   "expires": null,
+   "detail": {
+    "codigos": [
+     "SD2013-0002937"
+    ],
+    "texto": "DIAVEKOL 360ML JRB   SD2013-0002937   DIAVEKOL 360ML JRB",
+    "product_id": 1920913,
+    "listados_que_declaran": 1,
+    "listados": 1
+   }
+  },
+  {
+   "cluster_id": 864621,
+   "group": "bienestar",
+   "declared": "mencion",
+   "verified": null,
+   "level": "declarado",
+   "number": null,
+   "holder": null,
+   "expires": null,
+   "detail": {
+    "codigos": [],
+    "texto": "Nad Resveratrol Pastas Con Invima   000029   Nad Resveratrol Pastas Con Invima",
+    "product_id": 1921333,
+    "listados_que_declaran": 3,
+    "listados": 3
+   }
+  },
+  {
+   "cluster_id": 864623,
+   "group": "bienestar",
+   "declared": "mencion",
+   "verified": null,
+   "level": "declarado",
+   "number": null,
+   "holder": null,
+   "expires": null,
+   "detail": {
+    "codigos": [],
+    "texto": "Nad Resveratrol Pastas Con Invima X 3   000031   Nad Resveratrol Pastas Con Invima X 3",
+    "product_id": 1921338,
+    "listados_que_declaran": 3,
+    "listados": 6
+   }
+  },
+  {
+   "cluster_id": 864625,
+   "group": "bienestar",
+   "declared": "mencion",
+   "verified": null,
+   "level": "declarado",
+   "number": null,
+   "holder": null,
+   "expires": null,
+   "detail": {
+    "codigos": [],
+    "texto": "MULTI COLLAGEN PEPTIDES con invima   MULTI COLLAGEN PEPTIDES con invima",
+    "product_id": 2282400,
+    "listados_que_declaran": 1,
+    "listados": 8
+   }
+  },
+  {
+   "cluster_id": 865523,
+   "group": "bienestar",
+   "declared": "mencion",
+   "verified": null,
+   "level": "declarado",
+   "number": null,
+   "holder": null,
+   "expires": null,
+   "detail": {
+    "codigos": [],
+    "texto": "CALCIO + VITAMINA D3 CON INVIMA   3102   CALCIO + VITAMINA D3 CON INVIMA",
+    "product_id": 1946586,
+    "listados_que_declaran": 4,
+    "listados": 17
+   }
+  },
+  {
+   "cluster_id": 865541,
+   "group": "bienestar",
+   "declared": "mencion",
+   "verified": null,
+   "level": "declarado",
+   "number": null,
+   "holder": null,
+   "expires": null,
+   "detail": {
+    "codigos": [],
+    "texto": "OREGANO INVIMA   9874   OREGANO INVIMA",
+    "product_id": 1926677,
+    "listados_que_declaran": 2,
+    "listados": 2
+   }
+  },
+  {
+   "cluster_id": 865543,
+   "group": "bienestar",
+   "declared": "mencion",
+   "verified": null,
+   "level": "declarado",
+   "number": null,
+   "holder": null,
+   "expires": null,
+   "detail": {
+    "codigos": [],
+    "texto": "OREGANO INVIMA x 2 und   5299   OREGANO INVIMA x 2 und",
+    "product_id": 1926679,
+    "listados_que_declaran": 2,
+    "listados": 2
+   }
+  },
+  {
+   "cluster_id": 865544,
+   "group": "bienestar",
+   "declared": "mencion",
+   "verified": null,
+   "level": "declarado",
+   "number": null,
+   "holder": null,
+   "expires": null,
+   "detail": {
+    "codigos": [],
+    "texto": "OREGANO INVIMA x 3 und   6263   OREGANO INVIMA x 3 und",
+    "product_id": 1926680,
+    "listados_que_declaran": 2,
+    "listados": 2
+   }
+  },
+  {
+   "cluster_id": 866966,
+   "group": "bienestar",
+   "declared": "mencion",
+   "verified": null,
+   "level": "declarado",
+   "number": null,
+   "holder": null,
+   "expires": null,
+   "detail": {
+    "codigos": [],
+    "texto": "Ginkgo biloba 120 mg R invima   Ginkgo biloba 120 mg R invima   Ginkgo biloba 120 mg R in",
+    "product_id": 1935395,
+    "listados_que_declaran": 1,
+    "listados": 1
+   }
+  },
+  {
+   "cluster_id": 867096,
+   "group": "bienestar",
+   "declared": "mencion",
+   "verified": null,
+   "level": "declarado",
+   "number": null,
+   "holder": null,
+   "expires": null,
+   "detail": {
+    "codigos": [],
+    "texto": "Resveratrol  con registro invima   000001   Resveratrol  con registro invima",
+    "product_id": 1936228,
+    "listados_que_declaran": 6,
+    "listados": 6
+   }
+  },
+  {
+   "cluster_id": 867102,
+   "group": "bienestar",
+   "declared": "mencion",
+   "verified": null,
+   "level": "declarado",
+   "number": null,
+   "holder": null,
+   "expires": null,
+   "detail": {
+    "codigos": [],
+    "texto": "RESVERATROL CON INVIMA X  3   000003   RESVERATROL CON INVIMA X  3",
+    "product_id": 1936260,
+    "listados_que_declaran": 4,
+    "listados": 4
+   }
+  },
+  {
+   "cluster_id": 867110,
+   "group": "bienestar",
+   "declared": "mencion",
+   "verified": null,
+   "level": "declarado",
+   "number": null,
+   "holder": null,
+   "expires": null,
+   "detail": {
+    "codigos": [],
+    "texto": "CITRATO DE POTASIO Y MAGNESIO INVIMA X3   005630   CITRATO DE POTASIO Y MAGNESIO INVIMA X3",
+    "product_id": 1959563,
+    "listados_que_declaran": 2,
+    "listados": 8
+   }
+  },
+  {
+   "cluster_id": 867479,
+   "group": "bienestar",
+   "declared": "mencion",
+   "verified": null,
+   "level": "declarado",
+   "number": null,
+   "holder": null,
+   "expires": null,
+   "detail": {
+    "codigos": [],
+    "texto": "CALCIO + VITAMINA D3 CON INVIMA X 2 UND   010203070403   CALCIO + VITAMINA D3 CON INVIMA X",
+    "product_id": 1967988,
+    "listados_que_declaran": 1,
+    "listados": 4
+   }
+  },
+  {
+   "cluster_id": 870323,
+   "group": "bienestar",
+   "declared": "mencion",
+   "verified": null,
+   "level": "declarado",
+   "number": null,
+   "holder": null,
+   "expires": null,
+   "detail": {
+    "codigos": [],
+    "texto": "Melena De León 100 Cápsulas con Invima   000183   Melena De León 100 Cápsulas con Invima",
+    "product_id": 2034684,
+    "listados_que_declaran": 1,
+    "listados": 6
+   }
+  },
+  {
+   "cluster_id": 870367,
+   "group": "bienestar",
+   "declared": "mencion",
+   "verified": null,
+   "level": "declarado",
+   "number": null,
+   "holder": null,
+   "expires": null,
+   "detail": {
+    "codigos": [],
+    "texto": "COMBO OMEGA 3 INVIMA SOFTGELS X 2 UND   0066551   COMBO OMEGA 3 INVIMA SOFTGELS",
+    "product_id": 1958067,
+    "listados_que_declaran": 2,
+    "listados": 2
+   }
+  },
+  {
+   "cluster_id": 870368,
+   "group": "bienestar",
+   "declared": "mencion",
+   "verified": null,
+   "level": "declarado",
+   "number": null,
+   "holder": null,
+   "expires": null,
+   "detail": {
+    "codigos": [],
+    "texto": "COMBO OMEGA 3 INVIMA SOFTGELS X 3 UND   006655   COMBO OMEGA 3 INVIMA SOFTGELS X",
+    "product_id": 1958076,
+    "listados_que_declaran": 2,
+    "listados": 2
+   }
+  },
+  {
+   "cluster_id": 870851,
+   "group": "salud",
+   "declared": "mencion",
+   "verified": null,
+   "level": "declarado",
+   "number": null,
+   "holder": null,
+   "expires": null,
+   "detail": {
+    "codigos": [],
+    "texto": "l día, media hora antes del almuerzo y la cena. • Registro Sanitario INVIMA: N5A-0012557 • Vía de administración: Oral. • Apto p",
+    "product_id": 1962717,
+    "listados_que_declaran": 1,
+    "listados": 1
+   }
+  },
+  {
+   "cluster_id": 871127,
+   "group": "salud",
+   "declared": "mencion",
+   "verified": null,
+   "level": "declarado",
+   "number": null,
+   "holder": null,
+   "expires": null,
+   "detail": {
+    "codigos": [],
+    "texto": "ado con stevia, sin azúcar añadida y con registro INVIMA respaldado por Laboratorios Naturalsplast S.A.S. 🎯 Ángulos",
+    "product_id": 1963895,
+    "listados_que_declaran": 1,
+    "listados": 3
+   }
+  },
+  {
+   "cluster_id": 871136,
+   "group": "bienestar",
+   "declared": null,
+   "verified": "marca",
+   "level": "probable",
+   "number": "SD2024-0004724",
+   "holder": "LABORATORIOS FUNAT S A S",
+   "expires": "2034-03-20",
+   "detail": {
+    "fuente": "uqkt-7tia",
+    "marca": "turmeric",
+    "palabras": [
+     "curcuma"
+    ],
+    "producto_registro": "SUPLEMENTO DIETARIO CON CÚRCUMA",
+    "product_id": 1965109
+   }
+  },
+  {
+   "cluster_id": 871138,
+   "group": "bienestar",
+   "declared": null,
+   "verified": "marca",
+   "level": "probable",
+   "number": "SD2024-0004724",
+   "holder": "LABORATORIOS FUNAT S A S",
+   "expires": "2034-03-20",
+   "detail": {
+    "fuente": "uqkt-7tia",
+    "marca": "turmeric",
+    "palabras": [
+     "curcuma"
+    ],
+    "producto_registro": "SUPLEMENTO DIETARIO CON CÚRCUMA",
+    "product_id": 1963926
+   }
+  },
+  {
+   "cluster_id": 871139,
+   "group": "salud",
+   "declared": "mencion",
+   "verified": null,
+   "level": "declarado",
+   "number": null,
+   "holder": null,
+   "expires": null,
+   "detail": {
+    "codigos": [],
+    "texto": "ulzado con stevia, libre de azúcar y con registro INVIMA, respaldado por Laboratorios Naturalsplast S.A.S. 🎯 Ángulos",
+    "product_id": 1965116,
+    "listados_que_declaran": 1,
+    "listados": 3
+   }
+  },
+  {
+   "cluster_id": 872141,
+   "group": "salud",
+   "declared": null,
+   "verified": "marca",
+   "level": "probable",
+   "number": "SD2024-0004724",
+   "holder": "LABORATORIOS FUNAT S A S",
+   "expires": "2034-03-20",
+   "detail": {
+    "fuente": "uqkt-7tia",
+    "marca": "turmeric",
+    "palabras": [
+     "suplemento"
+    ],
+    "producto_registro": "SUPLEMENTO DIETARIO CON CÚRCUMA",
+    "product_id": 2170976
+   }
+  },
+  {
+   "cluster_id": 875002,
+   "group": "bienestar",
+   "declared": "mencion",
+   "verified": null,
+   "level": "declarado",
+   "number": null,
+   "holder": null,
+   "expires": null,
+   "detail": {
+    "codigos": [],
+    "texto": "Resveratrol NAD x100 con invima   000025   Resveratrol NAD x100 con invima",
+    "product_id": 1987092,
+    "listados_que_declaran": 2,
+    "listados": 2
+   }
+  },
+  {
+   "cluster_id": 875329,
+   "group": "belleza",
+   "declared": "mencion",
+   "verified": null,
+   "level": "declarado",
+   "number": null,
+   "holder": null,
+   "expires": null,
+   "detail": {
+    "codigos": [],
+    "texto": "ud y bienestar e importadores certificados por el INVIMA y comprometidos con los más altos estándares de calidad. So",
+    "product_id": 2131543,
+    "listados_que_declaran": 1,
+    "listados": 2
+   }
+  },
+  {
+   "cluster_id": 877474,
+   "group": "adulto",
+   "declared": "codigo",
+   "verified": "vigente",
+   "level": "verificado",
+   "number": "INVIMA 2021DM-0023208",
+   "holder": "KOSMELAB S.A.S",
+   "expires": "2031-03-24",
+   "detail": {
+    "codigos": [
+     "INVIMA:2021DM-0023208"
+    ],
+    "texto": "SEX UP. Multiorgasmos. Contiene: 5 ml. INVIMA: 2021DM-0023208. Recuerda que puedes armar tu propio ki",
+    "product_id": 2002258,
+    "listados_que_declaran": 1,
+    "listados": 2,
+    "fuente": "ui32-p9f2",
+    "grupo": "MEDICO QUIRURGICOS",
+    "producto_registro": "LUBRICANTE INTIMO MULTIORGASMOS"
+   }
+  },
+  {
+   "cluster_id": 877863,
+   "group": "hogar",
+   "declared": "mencion",
+   "verified": null,
+   "level": "declarado",
+   "number": null,
+   "holder": null,
+   "expires": null,
+   "detail": {
+    "codigos": [],
+    "texto": "celente alimento natural, original, con excelente registro sanitario Invima. Antes de comprar y Ante cualquier duda pregunte, re",
+    "product_id": 2004361,
+    "listados_que_declaran": 1,
+    "listados": 2
+   }
+  },
+  {
+   "cluster_id": 878625,
+   "group": "salud",
+   "declared": "mencion",
+   "verified": null,
+   "level": "declarado",
+   "number": null,
+   "holder": null,
+   "expires": null,
+   "detail": {
+    "codigos": [],
+    "texto": "CITRATO DE MAGNESIO (REGISTRO INVIMA)   FULFLU4888   CITRATO DE MAGNESIO (REGISTRO INVIMA)",
+    "product_id": 2011545,
+    "listados_que_declaran": 1,
+    "listados": 1
+   }
+  },
+  {
+   "cluster_id": 878626,
+   "group": "salud",
+   "declared": "mencion",
+   "verified": null,
+   "level": "declarado",
+   "number": null,
+   "holder": null,
+   "expires": null,
+   "detail": {
+    "codigos": [],
+    "texto": "COLÁGENO HIDROLIZADO (REGISTRO INVIMA)   ✨ Colágeno Hidrolizado BICOLLÁ 6 – Salud y belleza desde",
+    "product_id": 2011547,
+    "listados_que_declaran": 1,
+    "listados": 1
+   }
+  },
+  {
+   "cluster_id": 880607,
+   "group": "salud",
+   "declared": "mencion",
+   "verified": null,
+   "level": "declarado",
+   "number": null,
+   "holder": null,
+   "expires": null,
+   "detail": {
+    "codigos": [],
+    "texto": "Uro Probioticos Con Invima   Uro Probioticos Con Invima",
+    "product_id": 2024765,
+    "listados_que_declaran": 1,
+    "listados": 1
+   }
+  },
+  {
+   "cluster_id": 882436,
+   "group": "bienestar",
+   "declared": "mencion",
+   "verified": null,
+   "level": "declarado",
+   "number": null,
+   "holder": null,
+   "expires": null,
+   "detail": {
+    "codigos": [],
+    "texto": "Gomitas Magnesio y melatonina INVIMA   PF1116   Gomitas Magnesio y melatonina INVIMA",
+    "product_id": 2037392,
+    "listados_que_declaran": 2,
+    "listados": 3
+   }
+  },
+  {
+   "cluster_id": 882439,
+   "group": "bienestar",
+   "declared": "mencion",
+   "verified": null,
+   "level": "declarado",
+   "number": null,
+   "holder": null,
+   "expires": null,
+   "detail": {
+    "codigos": [],
+    "texto": "Gomitas L-argenina con invima   PF1117   Gomitas L-argenina con invima",
+    "product_id": 2037406,
+    "listados_que_declaran": 3,
+    "listados": 3
+   }
+  },
+  {
+   "cluster_id": 882679,
+   "group": "bienestar",
+   "declared": "mencion",
+   "verified": null,
+   "level": "declarado",
+   "number": null,
+   "holder": null,
+   "expires": null,
+   "detail": {
+    "codigos": [],
+    "texto": "al (Colombia) mencionando: “Producto con registro INVIMA” (al menos se dice en la página) Nota de responsabilidad: “",
+    "product_id": 2038933,
+    "listados_que_declaran": 1,
+    "listados": 1
+   }
+  },
+  {
+   "cluster_id": 883046,
+   "group": "bienestar",
+   "declared": "mencion",
+   "verified": null,
+   "level": "declarado",
+   "number": null,
+   "holder": null,
+   "expires": null,
+   "detail": {
+    "codigos": [],
+    "texto": "Bisglicinato de magnesio INVIMA 100uni   4153186136   Bisglicinato de magnesio INVIMA 100un",
+    "product_id": 2040776,
+    "listados_que_declaran": 2,
+    "listados": 2
+   }
+  },
+  {
+   "cluster_id": 883055,
+   "group": "otros",
+   "declared": "mencion",
+   "verified": null,
+   "level": "declarado",
+   "number": null,
+   "holder": null,
+   "expires": null,
+   "detail": {
+    "codigos": [],
+    "texto": "Aguaje power con alove con INVIMA   113611   Aguaje power con alove con INVIMA",
+    "product_id": 2040824,
+    "listados_que_declaran": 1,
+    "listados": 1
+   }
+  },
+  {
+   "cluster_id": 883072,
+   "group": "otros",
+   "declared": "mencion",
+   "verified": null,
+   "level": "declarado",
+   "number": null,
+   "holder": null,
+   "expires": null,
+   "detail": {
+    "codigos": [],
+    "texto": "COMPLEJO B SOFTGELS CON INVIMA   4745223   COMPLEJO B SOFTGELS CON INVIMA",
+    "product_id": 2040873,
+    "listados_que_declaran": 1,
+    "listados": 1
+   }
+  },
+  {
+   "cluster_id": 883077,
+   "group": "otros",
+   "declared": "mencion",
+   "verified": null,
+   "level": "declarado",
+   "number": null,
+   "holder": null,
+   "expires": null,
+   "detail": {
+    "codigos": [],
+    "texto": "prebioticos probioticos pastas invima   65168545   prebioticos probioticos pastas invima",
+    "product_id": 2040949,
+    "listados_que_declaran": 1,
+    "listados": 4
+   }
+  },
+  {
+   "cluster_id": 883103,
+   "group": "otros",
+   "declared": "mencion",
+   "verified": null,
+   "level": "declarado",
+   "number": null,
+   "holder": null,
+   "expires": null,
+   "detail": {
+    "codigos": [],
+    "texto": "RESVERATROL X 700 gr con invima x3   14641416165   RESVERATROL X 700 gr con invima x3",
+    "product_id": 2040972,
+    "listados_que_declaran": 1,
+    "listados": 1
+   }
+  },
+  {
+   "cluster_id": 884677,
+   "group": "bienestar",
+   "declared": "mencion",
+   "verified": null,
+   "level": "declarado",
+   "number": null,
+   "holder": null,
+   "expires": null,
+   "detail": {
+    "codigos": [],
+    "texto": "a. Menopausia en calma. Bienestar sin edad. ✔️con Registro Sanitario INVIMA   serenia_600   Serenia Bebida funcional 600ml",
+    "product_id": 2056572,
+    "listados_que_declaran": 1,
+    "listados": 2
+   }
+  },
+  {
+   "cluster_id": 885025,
+   "group": "bienestar",
+   "declared": "mencion",
+   "verified": null,
+   "level": "declarado",
+   "number": null,
+   "holder": null,
+   "expires": null,
+   "detail": {
+    "codigos": [],
+    "texto": "INOSITOL 450 MG  x100 Cáps GARDEN INVIMA   0091   INOSITOL 450 MG  x100 Cáps GARDEN INVIMA",
+    "product_id": 2063873,
+    "listados_que_declaran": 1,
+    "listados": 1
+   }
+  },
+  {
+   "cluster_id": 885026,
+   "group": "bienestar",
+   "declared": "mencion",
+   "verified": null,
+   "level": "declarado",
+   "number": null,
+   "holder": null,
+   "expires": null,
+   "detail": {
+    "codigos": [],
+    "texto": "DEOS Menta 550mg x100 cap. Garden INVIMA   0092   DEOS Menta 550mg x100 cap. Garden INVIMA",
+    "product_id": 2063924,
+    "listados_que_declaran": 2,
+    "listados": 2
+   }
+  },
+  {
+   "cluster_id": 885033,
+   "group": "bienestar",
+   "declared": "mencion",
+   "verified": null,
+   "level": "declarado",
+   "number": null,
+   "holder": null,
+   "expires": null,
+   "detail": {
+    "codigos": [],
+    "texto": "Vitamina D3 + Vitamina K2, Garden INVIMA   0093   Vitamina D3 + Vitamina K2, Garden INVIMA",
+    "product_id": 2064055,
+    "listados_que_declaran": 1,
+    "listados": 3
+   }
+  },
+  {
+   "cluster_id": 885038,
+   "group": "bienestar",
+   "declared": "mencion",
+   "verified": null,
+   "level": "declarado",
+   "number": null,
+   "holder": null,
+   "expires": null,
+   "detail": {
+    "codigos": [],
+    "texto": "CURCUMA + PIMIENTA NEGRA 1000mg | INVIMA   0094   CURCUMA + PIMIENTA NEGRA 1000mg | INVIMA",
+    "product_id": 2064298,
+    "listados_que_declaran": 1,
+    "listados": 2
+   }
+  },
+  {
+   "cluster_id": 885046,
+   "group": "bienestar",
+   "declared": "mencion",
+   "verified": null,
+   "level": "declarado",
+   "number": null,
+   "holder": null,
+   "expires": null,
+   "detail": {
+    "codigos": [],
+    "texto": "ORÉGANO 450 mg X 100 Sof. GARDEN| INVIMA   0095   ORÉGANO 450 mg X 100 Sof. GARDEN| INVIMA",
+    "product_id": 2064668,
+    "listados_que_declaran": 1,
+    "listados": 1
+   }
+  },
+  {
+   "cluster_id": 885157,
+   "group": "bienestar",
+   "declared": "mencion",
+   "verified": null,
+   "level": "declarado",
+   "number": null,
+   "holder": null,
+   "expires": null,
+   "detail": {
+    "codigos": [],
+    "texto": "MELENA DE LEON GREENSOFG CON INVIMA   MELENA DE LEON GREENSOFG CON INVIMA   MELENA DE LEON GREE",
+    "product_id": 2144324,
+    "listados_que_declaran": 1,
+    "listados": 4
+   }
+  },
+  {
+   "cluster_id": 886438,
+   "group": "bienestar",
+   "declared": "mencion",
+   "verified": null,
+   "level": "declarado",
+   "number": null,
+   "holder": null,
+   "expires": null,
+   "detail": {
+    "codigos": [],
+    "texto": "BEET ROOT REMOLACHA 600 mg Garden INVIMA   0098   BEET ROOT REMOLACHA 600 mg Garden INVIMA",
+    "product_id": 2078542,
+    "listados_que_declaran": 1,
+    "listados": 1
+   }
+  },
+  {
+   "cluster_id": 887857,
+   "group": "bienestar",
+   "declared": "mencion",
+   "verified": null,
+   "level": "declarado",
+   "number": null,
+   "holder": null,
+   "expires": null,
+   "detail": {
+    "codigos": [],
+    "texto": "NAD+RESVERATROL CON R INVIMA   NAD+RESVERATROL GARDEN OF LIFE   NAD+RESVERATROL CON R IN",
+    "product_id": 2087126,
+    "listados_que_declaran": 1,
+    "listados": 1
+   }
+  },
+  {
+   "cluster_id": 887859,
+   "group": "bienestar",
+   "declared": "mencion",
+   "verified": null,
+   "level": "declarado",
+   "number": null,
+   "holder": null,
+   "expires": null,
+   "detail": {
+    "codigos": [],
+    "texto": "VITAMINA D3+K2 CON R INVIMA GARDEN OF LI   VITAMINA D3+K2 CON R INVIMA GARDEN OF LI   V",
+    "product_id": 2087137,
+    "listados_que_declaran": 1,
+    "listados": 1
+   }
+  },
+  {
+   "cluster_id": 887860,
+   "group": "bienestar",
+   "declared": "mencion",
+   "verified": null,
+   "level": "declarado",
+   "number": null,
+   "holder": null,
+   "expires": null,
+   "detail": {
+    "codigos": [],
+    "texto": "MELENA DE LEON CON R INVIMA GARDEN OF LI   MELENA DE LEON CON R INVIMA GARDEN OF LI   M",
+    "product_id": 2087142,
+    "listados_que_declaran": 1,
+    "listados": 1
+   }
+  },
+  {
+   "cluster_id": 887861,
+   "group": "bienestar",
+   "declared": "mencion",
+   "verified": null,
+   "level": "declarado",
+   "number": null,
+   "holder": null,
+   "expires": null,
+   "detail": {
+    "codigos": [],
+    "texto": "VINAGRE DE MANZANA CON R INVIMA GARDEN   VINAGRE DE MANZANA CON R INVIMA GARDEN   VINAGRE D",
+    "product_id": 2087145,
+    "listados_que_declaran": 1,
+    "listados": 1
+   }
+  },
+  {
+   "cluster_id": 889582,
+   "group": "bienestar",
+   "declared": "mencion",
+   "verified": null,
+   "level": "declarado",
+   "number": null,
+   "holder": null,
+   "expires": null,
+   "detail": {
+    "codigos": [],
+    "texto": "7 EN 1 COMPLEX INVIMA NATURAL HEALTH   2300   7 EN 1 COMPLEX INVIMA NATURAL HEALT",
+    "product_id": 2096933,
+    "listados_que_declaran": 1,
+    "listados": 1
+   }
+  },
+  {
+   "cluster_id": 890128,
+   "group": "salud",
+   "declared": null,
+   "verified": "marca",
+   "level": "probable",
+   "number": "SD2019-0000676-R1",
+   "holder": "DXN COLOMBIA S A S",
+   "expires": "2029-07-08",
+   "detail": {
+    "fuente": "uqkt-7tia",
+    "marca": "zhi mocha",
+    "palabras": [
+     "ganoderma"
+    ],
+    "producto_registro": "SUPLEMENTO DIETARIO A BASE DE GANODERMA LUCIDUM MARCA ZHI MOCHA",
+    "product_id": 2099554
+   }
+  },
+  {
+   "cluster_id": 890473,
+   "group": "salud",
+   "declared": null,
+   "verified": "marca",
+   "level": "probable",
+   "number": "SD2019-0000840-R1",
+   "holder": "DXN COLOMBIA S A S",
+   "expires": "2029-07-04",
+   "detail": {
+    "fuente": "uqkt-7tia",
+    "marca": "lingzhi black coffee",
+    "palabras": [
+     "ganoderma"
+    ],
+    "producto_registro": "MEZCLA DE CAFE CON EXTRACTO DE GANODERMA LUCIDUM",
+    "product_id": 2101326
+   }
+  },
+  {
+   "cluster_id": 890832,
+   "group": "bienestar",
+   "declared": "mencion",
+   "verified": null,
+   "level": "declarado",
+   "number": null,
+   "holder": null,
+   "expires": null,
+   "detail": {
+    "codigos": [],
+    "texto": "7 en 1 Magnesio Complex INVIMA   6159   7 en 1 Magnesio Complex INVIMA",
+    "product_id": 2103206,
+    "listados_que_declaran": 3,
+    "listados": 3
+   }
+  },
+  {
+   "cluster_id": 891822,
+   "group": "bienestar",
+   "declared": null,
+   "verified": "marca",
+   "level": "probable",
+   "number": "SD2024-0004724",
+   "holder": "LABORATORIOS FUNAT S A S",
+   "expires": "2034-03-20",
+   "detail": {
+    "fuente": "uqkt-7tia",
+    "marca": "turmeric",
+    "palabras": [
+     "curcuma"
+    ],
+    "producto_registro": "SUPLEMENTO DIETARIO CON CÚRCUMA",
+    "product_id": 2108473
+   }
+  },
+  {
+   "cluster_id": 894654,
+   "group": "bienestar",
+   "declared": "mencion",
+   "verified": null,
+   "level": "declarado",
+   "number": null,
+   "holder": null,
+   "expires": null,
+   "detail": {
+    "codigos": [],
+    "texto": "COLLAGEN NEOCELL CON INVIMA 500 GR (D.P)   COLAGENO INVIMA   COLLAGEN NEOCELL CON INVIM",
+    "product_id": 2124612,
+    "listados_que_declaran": 3,
+    "listados": 3
+   }
+  },
+  {
+   "cluster_id": 895318,
+   "group": "bienestar",
+   "declared": "mencion",
+   "verified": null,
+   "level": "declarado",
+   "number": null,
+   "holder": null,
+   "expires": null,
+   "detail": {
+    "codigos": [],
+    "texto": "COLLAGEN WITH-PEPTIDES PROTEIN INVIMA   20   COLLAGEN WITH-PEPTIDES PROTEIN INVIMA",
+    "product_id": 2256555,
+    "listados_que_declaran": 1,
+    "listados": 2
+   }
+  },
+  {
+   "cluster_id": 896910,
+   "group": "otros",
+   "declared": "mencion",
+   "verified": null,
+   "level": "declarado",
+   "number": null,
+   "holder": null,
+   "expires": null,
+   "detail": {
+    "codigos": [],
+    "texto": "PAGMA   RESOLUCION Nro. 2024052912 invima   PAGMA",
+    "product_id": 2135497,
+    "listados_que_declaran": 1,
+    "listados": 1
+   }
+  },
+  {
+   "cluster_id": 897099,
+   "group": "bienestar",
+   "declared": "mencion",
+   "verified": null,
+   "level": "declarado",
+   "number": null,
+   "holder": null,
+   "expires": null,
+   "detail": {
+    "codigos": [],
+    "texto": "Collagen Neocell Invima X3 Unidades   Coll   Collagen Neocell Invima X3 Unidades",
+    "product_id": 2136202,
+    "listados_que_declaran": 1,
+    "listados": 1
+   }
+  },
+  {
+   "cluster_id": 897669,
+   "group": "salud",
+   "declared": "codigo",
+   "verified": "vigente",
+   "level": "verificado",
+   "number": "RSA-0017034-2022",
+   "holder": "NEXT FIEST SAS",
+   "expires": "2027-01-13",
+   "detail": {
+    "codigos": [
+     "RSA-0017034-2022"
+    ],
+    "texto": "de cada comida ¿Tiene registro Invima? RSA-0017034-2022 ¿Cuáles son los componentes? El product",
+    "product_id": 2139108,
+    "listados_que_declaran": 1,
+    "listados": 1,
+    "fuente": "ui32-p9f2",
+    "grupo": "ALIMENTOS",
+    "producto_registro": "BEBIDA A BASE DE AGUA (VARIEDADES): 1) CON COLAGENO HIDROLIZADO, GRANADA (PUNICA  GRANATUM), UVA (VITIS VINÍFERA) Y RESVERATROL, ENDULZADO CON STEVIA, ADICIONADO CON MINERALES MAGNESIO, SELENIO Y VITAMINA C, E, D, A Y BIOTINA.; 2) CON ALOE VERA (LINUM USITATISSIMUM), MANZANILLA (CHAMAEMELUM NOBILE) Y PROBIOTICOS, ENDULZADO CON STEVIA, ADICIONADO CON MINERALES MAGNESIO, SELENIO Y VITAMINA C, E, D, A Y BIOTINA.; 3) CON MORINGA (MORINGA OLEÍFERA), MANGOSTINO (GARCINIA MANGOSTANA), ENDULZADO CON STEVIA, ADICIONADO CON MINERALES HIERRO, ZINC, SELENIO Y VITAMINAS C, E, A Y D.; 4) CON TORONJIL (MELISSA OFFICINALIS), CIDRON (ALOYSIA CITRODORA), HIERBABUENA (MENTHA SPICATA) Y MENTA (MENTHA × PIPERITA), ENDULZADO CON STEVIA, ADICIONADO CON MINERALES MAGNESIO, SELENIO Y VITAMINA C, E, D, A Y BIOTINA.; 5) CON CEBOLLA (ALLIUM CEPA), LIMON (CITRUS LIMON), AJO (ALLIUM SATIVUM), MIEL DE ABEJAS, PROPOLEO Y MARAÑON (ANACARDIUM OCCIDENTALE), ENDULZADO CON STEVIA, ADICIONADO CON MINERALES HIERRO, ZINC, SELENIO Y VITAMINAS C, E, A Y D.; 6) CON ALCACHOFA (CYNARA SCOLYMUS), APIO (APIUM GRAVEOLENS) Y TE VERDE (CAMELIA SINENSIS), ENDULZADO CON STEVIA, ADICIONADO CON MINERALES MAGNESIO, CROMO Y VITAMINAS C, E, A Y D.; 7) CON CIRUELA (PRUNUS DOMESTICA), PITAHAYA (HYLOCEREUS UNDATUS), FIBRA DE PAPAYA (CARICA PAPAYA), FOS (FRUCTOOLIGOSACARIDOS), PSYLLIUM (PLANTAGO AFRA) Y PIÑA (ANANAS COMOSUS), ENDULZADO CON STEVIA.; 8) CON GUARANÁ (PAULLINIA CUPANA), BOROJO (ALIBERTIA PATINOI) Y MACA (LEPIDIUM MEYENII), ENDULZADO CON STEVIA, ADICIONADO CON MINERALES MAGNESIO, POTASIO, FOSFORO, HIERRO, ZINC Y VITAMINAS C, E, A COMPLEJO B (B1, B2, NIACINA, B6, B5, BIOTINA, ACIDO FOLICO Y B12), K Y B12.; 9) CON JENGIBRE (ZINGIBER OFFICINALE), ANIS (PIMPINELLA ANISUM), HINOJO (FOENICULUM VULGARE), ISOFLAVONAS DE SOYA Y CANELA (CINNAMOMUM VERUM), ENDULZADO CON STEVIA, ADICIONADO CON MINERALES HIERRO, ZINC, SELENIO Y VITAMINAS C, E, A Y D.; 10) CON NONI (MORINDA CITRIFOLIA), ARANDANO (LINUM USITATISSIMUM), ZANAHORIA (DAUCUS CAROTA) Y EXTRACTO DE MALTA, ENDULZADO CON STEVIA, ADICIONADO CON MINERALES MAGNESIO, POTASIO, FOSFORO, HIERRO, ZINC Y VITAMINAS C, E, A COMPLEJO B (B1, B2, NIACINA, B6, B5, BIOTINA, ACIDO FOLICO Y B12), K Y B12.; 11) CON ALCAHOFA (CYNARA SCOLYMUS) Y SPIRULINA (SPIRULINA MÁXIMA), ENDULZADO CON STEVIA, ADICIONADO CON MINERALES MAGNESIO, CROMO Y VITAMINAS C, E, A Y D.; 12) CON SPIRULINA Y CAFÉ (COFFEA ARÁBIGA), ENDULZADO CON STEVIA, ADICIONADO CON MINERALES MAGNESIO, CROMO Y VITAMINAS C, E, A Y D.; 13) CON MIEL, PROPOLEO Y JENGIBRE (ZINGIBER OFFICINALE), ENDULZADO CON STEVIA, ADICIONADO CON MINERALES HIERRO, ZINC, SELENIO Y VITAMINAS C, E, A Y D.; 14) CON CARDAMOMO (ELETTARIA CARDAMOMUM), HINOJO (FOENICULUM VULGARE) Y ANIS (PIMPINELLA ANISUM), ENDULZADO CON STEVIA, ADICIONADO CON MINERALES MAGNESIO, ZINC Y VITAMINAS C, E Y B2.; 15) CON ARANDANO (LINUM USITATISSIMUM) Y AÇAI BERRY (EUTERPE OLERACEA), ENDULZADO CON STEVIA, ADICIONADO CON MINERALES MAGNESIO, SELENIO Y VITAMINA C, E, D, A Y BIOTINA.; 16) CON LIMON (CITRUS LIMÓN), MANZANILLA (CHAMAEMELUM NOBILE) Y JENGIBRE (ZINGIBER OFFICINALE), ENDULZADO CON STEVIA, ADICIONADO CON MINERALES MAGNESIO, POTASIO, FOSFORO, HIERRO, ZINC Y VITAMINAS C, E, A COMPLEJO B (B1, B2, NIACINA, B6, B5, BIOTINA, ACIDO FOLICO Y B12), K Y B12.; 17) CON TOMATE DE ARBOL (SOLANUM BETACEUM) Y CURCUMA (CURCUMA LONGA), ENDULZADO CON STEVIA, ADICIONADO CON MINERALES HIERRO, ZINC, SELENIO Y VITAMINAS C, E, A Y D.; 18) CON ESPINACA (SPINACIA OLERACEA), REMOLACHA (BETA VULGARIS), MORA (RUBUS ULMIFOLIUS), ENDULZADO CON STEVIA, ADICIONADO CON MINERALES MAGNESIO, POTASIO, FOSFORO, HIERRO, ZINC Y VITAMINAS C, E, A COMPLEJO B (B1, B2, NIACINA, B6, B5, BIOTINA, ACIDO FOLICO Y B12), K Y B12.; 19) CON GRAVIOLA (ANNONA MURICATA), BETAGLUCANOS DE GANODERMA LUCIDUM, CALOSTRO BOVINO Y PROBIOTICOS, ENDULZADO CON STEVIA, ADICIONADO CON MINERALES HIERRO, ZINC, SELENIO Y VITAMINAS C, E, A Y D.; 20) CON MENTA (MENTHA × PIPERITA), MANZANILLA (CHAMAEMELUM NOBILE), HIERBABUENA (MENTHA SPICATA), ALOE VERA (LINUM USITATISSIMUM), ENDULZADO CON STEVIA, ADICIONADO CON MINERALES MAGNESIO, SELENIO Y VITAMINA C, E, D, A Y BIOTINA.; 21) CON TE VERDE (CAMELIA SINENSIS) Y JENGIBRE (ZINGIBER OFFICINALE), ENDULZADO CON STEVIA, ADICIONADO CON MINERALES MAGNESIO, CROMO Y VITAMINAS C, E, A Y D.; 22) CON CALOSTRO BOBINO, COLAGENO HIDROLIZADO, UVA (VITIS VINÍFERA), Y RESVERATROL, ENDULZADO CON STEVIA, ADICIONADO CON MINERALES HIERRO, ZINC, SELENIO Y VITAMINAS C, E, A Y D.; 23) CON COLAGENO HIDROLIZADO, ARANDANOS (VACCINIUM MYRTILLUS) Y UVA (VITIS VINÍFERA), ENDULZADO CON STEVIA, ADICIONADO CON MINERALES HIERRO, ZINC, SELENIO Y VITAMINAS C, E, A Y D.; 24) CON CHONTADURO (BACTRIS GASIPAES), GUARANÁ (PAULLINIA CUPANA), BOROJO (ALIBERTIA PATINOI) Y MACA (LEPIDIUM MEYENII), ENDULZADO CON STEVIA, ADICIONADO CON MINERALES MAGNESIO, POTASIO, FOSFORO, HIERRO, ZINC Y VITAMINAS C, E, A COMPLEJO B (B1, B2, NIACINA, B6, B5, BIOTINA, ACIDO FOLICO Y B12), K Y B12.; 25) CON MORINGA (MORINGA OLEÍFERA), JENGIBRE (ZINGIBER OFFICINALE), CURUCUMA (CURCUMA LONGA) Y RESVERATROL, ENDULZADO CON STEVIA, ADICIONADO CON MINERALES HIERRO, ZINC, SELENIO Y VITAMINAS C, E, A Y D.; 26) CON COLAGENO HIDROLIZADO, KIWI (ACTINIDIA DELICIOSA), ARANDANOS (VACCINIUM MYRTILLUS) Y BAYAS ROJAS (UVA (VITIS VINÍFERA), MORA (RUBUS ULMIFOLIUS) Y FRESA (FRAGARIA × ANANASSA), ENDULZADO CON STEVIA, ADICIONADO CON MINERALES HIERRO, ZINC, SELENIO Y VITAMINAS C, E, A Y D.; 27) CON MACA (LEPIDIUM MEYENII), HIGO (FICUS CARICA L), MANZANA (MALUS DOMESTICA) Y MANGOSTINO (GARCINIA MANGOSTANA), ENDULZADO CON STEVIA, ADICIONADO CON MINERALES MAGNESIO, POTASIO, FOSFORO, HIERRO, ZINC Y VITAMINAS C, E, A COMPLEJO B (B1, B2, NIACINA, B6, B5, BIOTINA, ACIDO FOLICO Y B12), K Y B12.; 28) CON MACA (LEPIDIUM MEYENII), ALBUMINA DE HUEVO, RESVERATROL, ENDULZADO CON STEVIA, ADICIONADO CON MINERALES MAGNESIO, POTASIO,  FOSFORO, HIERRO, ZINC Y VITAMINAS C, E, A COMPLEJO B (B1, B2, NIACINA, B6, B5, BIOTINA, ACIDO FOLICO Y B12), K Y B12.; 29) CON ALBUMINA DE HUEVO, GUARANÁ (PAULLINIA CUPANA) Y MACA (LEPIDIUM MEYENII), ENDULZADO CON STEVIA, ADICIONADO CON MINERALES MAGNESIO, POTASIO, FOSFORO, HIERRO, ZINC Y VITAMINAS C, E, A COMPLEJO B (B1, B2, NIACINA, B6, B5, BIOTINA, ACIDO FOLICO Y B12), K Y B12.; 30) CON AÇAI (EUTERPE OLERACEA), Y FRUTOS ROJOS FRESA (FRAGARIA CHILOENSIS), MORA (RUBUS ULMIFOLIUS), ARANDANOS (VACCINIUM MYRTILLUS) Y UVA (VITIS  VINÍFERA), ENDULZADO CON STEVIA, ADICIONADO CON MINERALES MAGNESIO, SELENIO Y VITAMINA C, E, D, A Y BIOTINA.; 31) CON HIERBABUENA (MENTHA SPICATA), APIO (APIUM GRAVEOLENS), ESPINACA (SPINACIA OLERACEA), ZANAHORIA (DAUCUS CAROTA), BRÓCOLI (BRASSICA OLERACEA), PEPINO (CUCUMIS SATIVUS), ALFALFA (MEDICAGO SATIVA) Y CIDRA (CITRUS MEDICA), ENDULZADO CON STEVIA, ADICIONADO CON MINERALES MAGNESIO, SELENIO Y VITAMINA C, E, D, A Y BIOTINA.; 32) CON AJO (ALLIUM SATIVUM), JENGIBRE (ZINGIBER OFFICINALE), MORINGA (MORINGA OLEÍFERA) Y AÇAI (EUTERPE OLERACEA), ENDULZADO CON STEVIA, ADICIONADO CON MINERALES HIERRO, ZINC, SELENIO Y VITAMINAS C, E, A Y D.; 33) CON ALCACHOFA (CYNARA CARDUNCULUS), ALOE (LINUM USITATISSIMUM), MANZANILLA (CHAMAEMELUM NOBILE) Y MENTA (MENTHA × PIPERITA), CON COLOR NATURAL CLOROFILA Y ENDULZADO CON STEVIA, ADICIONADO CON MINERALES MAGNESIO, CROMO Y VITAMINAS C, E, A Y D.; 34) CON AJO (ALLIUM SATIVUM), LIMON (CITRUS LIMON), APIO (APIUM GRAVEOLENS) Y UCHUVA (PHYSALIS PERUVIANA), ENDULZADO CON STEVIA, ADICIONADO CON MINERALES MAGNESIO, SELENIO Y VITAMINA C, E, D, A Y BIOTINA.; 35) CON CADAMOMO (ELETTARIA CARDAMOMUM) CON SABOR NATURAL ZARZAPARRILLA, ENDULZADO CON STEVIA, ADICIONADO CON MINERALES MAGNESIO, CROMO Y VITAMINAS C, E, A Y D.;"
+   }
+  },
+  {
+   "cluster_id": 898591,
+   "group": "salud",
+   "declared": "mencion",
+   "verified": null,
+   "level": "declarado",
+   "number": null,
+   "holder": null,
+   "expires": null,
+   "detail": {
+    "codigos": [],
+    "texto": "GOMAS FIBER GUMMIES CON INVIMA   000550   GOMAS FIBER GUMMIES CON INVIMA",
+    "product_id": 2143645,
+    "listados_que_declaran": 6,
+    "listados": 6
+   }
+  },
+  {
+   "cluster_id": 899061,
+   "group": "bienestar",
+   "declared": "mencion",
+   "verified": null,
+   "level": "declarado",
+   "number": null,
+   "holder": null,
+   "expires": null,
+   "detail": {
+    "codigos": [],
+    "texto": "RESVERATROL CON INVIMA GREENSOFG   RESVERATROL CON INVIMA GREENSOFG   RESVERATROL",
+    "product_id": 2145750,
+    "listados_que_declaran": 1,
+    "listados": 2
+   }
+  },
+  {
+   "cluster_id": 899671,
+   "group": "bienestar",
+   "declared": "mencion",
+   "verified": null,
+   "level": "declarado",
+   "number": null,
+   "holder": null,
+   "expires": null,
+   "detail": {
+    "codigos": [],
+    "texto": "GOTAS VALERIANA INVIMA   5425015   GOTAS VALERIANA INVIMA",
+    "product_id": 2148835,
+    "listados_que_declaran": 1,
+    "listados": 1
+   }
+  },
+  {
+   "cluster_id": 899674,
+   "group": "bienestar",
+   "declared": "mencion",
+   "verified": null,
+   "level": "declarado",
+   "number": null,
+   "holder": null,
+   "expires": null,
+   "detail": {
+    "codigos": [],
+    "texto": "PUMOSAN NOCHE CAJA x 24 sobres INVIMA   24751   PUMOSAN NOCHE CAJA x 24 sobres INVIMA",
+    "product_id": 2148848,
+    "listados_que_declaran": 1,
+    "listados": 1
+   }
+  },
+  {
+   "cluster_id": 899677,
+   "group": "bienestar",
+   "declared": "mencion",
+   "verified": null,
+   "level": "declarado",
+   "number": null,
+   "holder": null,
+   "expires": null,
+   "detail": {
+    "codigos": [],
+    "texto": "PUMOSAN DÍA CAJA x 24 sobres INVIMA   54184   PUMOSAN DÍA CAJA x 24 sobres INVIMA",
+    "product_id": 2148858,
+    "listados_que_declaran": 1,
+    "listados": 1
+   }
+  },
+  {
+   "cluster_id": 899689,
+   "group": "bienestar",
+   "declared": "mencion",
+   "verified": null,
+   "level": "declarado",
+   "number": null,
+   "holder": null,
+   "expires": null,
+   "detail": {
+    "codigos": [],
+    "texto": "CREATINA CONCENTRADA GOMAS INVIMA X2   26160   CREATINA CONCENTRADA GOMAS INVIMA X2",
+    "product_id": 2148936,
+    "listados_que_declaran": 1,
+    "listados": 2
+   }
+  },
+  {
+   "cluster_id": 899692,
+   "group": "bienestar",
+   "declared": "mencion",
+   "verified": null,
+   "level": "declarado",
+   "number": null,
+   "holder": null,
+   "expires": null,
+   "detail": {
+    "codigos": [],
+    "texto": "CREATINA CONCENTRADA GOMAS INVIMA x 3   65064   CREATINA CONCENTRADA GOMAS INVIMA x 3",
+    "product_id": 2148941,
+    "listados_que_declaran": 1,
+    "listados": 1
+   }
+  },
+  {
+   "cluster_id": 904382,
+   "group": "belleza",
+   "declared": "mencion",
+   "verified": null,
+   "level": "declarado",
+   "number": null,
+   "holder": null,
+   "expires": null,
+   "detail": {
+    "codigos": [],
+    "texto": "FLEXACIL ULTRA CON INVIMA   14   FLEXACIL ULTRA CON INVIMA",
+    "product_id": 2244571,
+    "listados_que_declaran": 1,
+    "listados": 3
+   }
+  },
+  {
+   "cluster_id": 907961,
+   "group": "bienestar",
+   "declared": "mencion",
+   "verified": null,
+   "level": "declarado",
+   "number": null,
+   "holder": null,
+   "expires": null,
+   "detail": {
+    "codigos": [],
+    "texto": "L CARNITINA CON INVIMA   L CARNITINA CON INVIMA   L CARNITINA CON INVIMA",
+    "product_id": 2246473,
+    "listados_que_declaran": 1,
+    "listados": 6
+   }
+  },
+  {
+   "cluster_id": 908542,
+   "group": "salud",
+   "declared": "mencion",
+   "verified": null,
+   "level": "declarado",
+   "number": null,
+   "holder": null,
+   "expires": null,
+   "detail": {
+    "codigos": [],
+    "texto": "Max Calm 454G Orig con Reg Invima   251649   Max Calm 454G Orig con Reg Invima",
+    "product_id": 2194736,
+    "listados_que_declaran": 1,
+    "listados": 6
+   }
+  },
+  {
+   "cluster_id": 908620,
+   "group": "bienestar",
+   "declared": null,
+   "verified": "marca",
+   "level": "probable",
+   "number": "PFT2020-0002730",
+   "holder": "ALIMENTOS NUTRICIONALES NATURAL HEALTH S A S",
+   "expires": "2030-06-01",
+   "detail": {
+    "fuente": "k3he-53cu",
+    "marca": "pulmosan",
+    "palabras": [
+     "helix",
+     "propoleo"
+    ],
+    "producto_registro": "HEDERA HELIX CON PROPOLEO",
+    "product_id": 2195067
+   }
+  },
+  {
+   "cluster_id": 908621,
+   "group": "bienestar",
+   "declared": null,
+   "verified": "marca",
+   "level": "probable",
+   "number": "PFM2022-0002829",
+   "holder": "ALIMENTOS NUTRICIONALES NATURAL HEALTH S A S",
+   "expires": "2032-04-25",
+   "detail": {
+    "fuente": "k3he-53cu",
+    "marca": "pulmosan nh",
+    "palabras": [
+     "helix"
+    ],
+    "producto_registro": "HEDERA HELIX",
+    "product_id": 2195069
+   }
+  },
+  {
+   "cluster_id": 909005,
+   "group": "salud",
+   "declared": "mencion",
+   "verified": null,
+   "level": "declarado",
+   "number": null,
+   "holder": null,
+   "expires": null,
+   "detail": {
+    "codigos": [],
+    "texto": "URO PROBIOTICOS + PREBIOTICOS CON INVIMA   URO PROBIOTICOS + PREBIOTICOS CON INVIMA",
+    "product_id": 2198083,
+    "listados_que_declaran": 1,
+    "listados": 1
+   }
+  },
+  {
+   "cluster_id": 909010,
+   "group": "salud",
+   "declared": "mencion",
+   "verified": null,
+   "level": "declarado",
+   "number": null,
+   "holder": null,
+   "expires": null,
+   "detail": {
+    "codigos": [],
+    "texto": "LEMME BURN CON INVIMA   LEMME BURN CON INVIMA",
+    "product_id": 2198157,
+    "listados_que_declaran": 1,
+    "listados": 1
+   }
+  },
+  {
+   "cluster_id": 910940,
+   "group": "bienestar",
+   "declared": null,
+   "verified": "marca",
+   "level": "probable",
+   "number": "PFM2018-0002609",
+   "holder": "LABORATORIOS MEDICK S A S",
+   "expires": "2028-08-03",
+   "detail": {
+    "fuente": "k3he-53cu",
+    "marca": "botanitas",
+    "palabras": [
+     "alcachofa",
+     "gotas"
+    ],
+    "producto_registro": "ALCACHOFA GOTAS",
+    "product_id": 2206898
+   }
+  },
+  {
+   "cluster_id": 910944,
+   "group": "bienestar",
+   "declared": null,
+   "verified": "marca",
+   "level": "probable",
+   "number": "PFM2018-0002609",
+   "holder": "LABORATORIOS MEDICK S A S",
+   "expires": "2028-08-03",
+   "detail": {
+    "fuente": "k3he-53cu",
+    "marca": "botanitas",
+    "palabras": [
+     "gotas"
+    ],
+    "producto_registro": "ALCACHOFA GOTAS",
+    "product_id": 2206904
+   }
+  },
+  {
+   "cluster_id": 910949,
+   "group": "bienestar",
+   "declared": null,
+   "verified": "marca",
+   "level": "probable",
+   "number": "PFM2018-0002609",
+   "holder": "LABORATORIOS MEDICK S A S",
+   "expires": "2028-08-03",
+   "detail": {
+    "fuente": "k3he-53cu",
+    "marca": "botanitas",
+    "palabras": [
+     "gotas"
+    ],
+    "producto_registro": "ALCACHOFA GOTAS",
+    "product_id": 2206909
+   }
+  },
+  {
+   "cluster_id": 910959,
+   "group": "bienestar",
+   "declared": null,
+   "verified": "marca",
+   "level": "probable",
+   "number": "PFM2016-0000341-R1",
+   "holder": "LABORATORIOS NATURFAR S A S",
+   "expires": "2026-11-23",
+   "detail": {
+    "fuente": "k3he-53cu",
+    "marca": "sagrax",
+    "palabras": [
+     "extracto"
+    ],
+    "producto_registro": "SAGRAX® EXTRACTO",
+    "product_id": 2206919
+   }
+  },
+  {
+   "cluster_id": 910974,
+   "group": "bienestar",
+   "declared": null,
+   "verified": "marca",
+   "level": "probable",
+   "number": "PFM2022-0001933-R1",
+   "holder": "LABORATORIOS NATURFAR S A S",
+   "expires": "2032-12-02",
+   "detail": {
+    "fuente": "k3he-53cu",
+    "marca": "zerotox",
+    "palabras": [
+     "jarabe"
+    ],
+    "producto_registro": "JARABE DE HIEDRA MARCA ZEROTOX",
+    "product_id": 2206936
+   }
+  },
+  {
+   "cluster_id": 910975,
+   "group": "bienestar",
+   "declared": null,
+   "verified": "marca",
+   "level": "probable",
+   "number": "PFM2017-0002578",
+   "holder": "LABORATORIOS NATURFAR S A S",
+   "expires": "2027-10-09",
+   "detail": {
+    "fuente": "k3he-53cu",
+    "marca": "bidesan",
+    "palabras": [
+     "oral"
+    ],
+    "producto_registro": "BIDENS PILOSA SOLUCION ORAL MARCA BIDESAN",
+    "product_id": 2206938
+   }
+  },
+  {
+   "cluster_id": 911082,
+   "group": "bienestar",
+   "declared": null,
+   "verified": "marca",
+   "level": "probable",
+   "number": "PFM2018-0002609",
+   "holder": "LABORATORIOS MEDICK S A S",
+   "expires": "2028-08-03",
+   "detail": {
+    "fuente": "k3he-53cu",
+    "marca": "botanitas",
+    "palabras": [
+     "gotas"
+    ],
+    "producto_registro": "ALCACHOFA GOTAS",
+    "product_id": 2207156
+   }
+  },
+  {
+   "cluster_id": 911083,
+   "group": "bienestar",
+   "declared": null,
+   "verified": "marca",
+   "level": "probable",
+   "number": "PFM2018-0002609",
+   "holder": "LABORATORIOS MEDICK S A S",
+   "expires": "2028-08-03",
+   "detail": {
+    "fuente": "k3he-53cu",
+    "marca": "botanitas",
+    "palabras": [
+     "gotas"
+    ],
+    "producto_registro": "ALCACHOFA GOTAS",
+    "product_id": 2207157
+   }
+  },
+  {
+   "cluster_id": 911084,
+   "group": "bienestar",
+   "declared": null,
+   "verified": "marca",
+   "level": "probable",
+   "number": "PFM2018-0002609",
+   "holder": "LABORATORIOS MEDICK S A S",
+   "expires": "2028-08-03",
+   "detail": {
+    "fuente": "k3he-53cu",
+    "marca": "botanitas",
+    "palabras": [
+     "gotas"
+    ],
+    "producto_registro": "ALCACHOFA GOTAS",
+    "product_id": 2207158
+   }
+  },
+  {
+   "cluster_id": 911085,
+   "group": "bienestar",
+   "declared": null,
+   "verified": "marca",
+   "level": "probable",
+   "number": "PFM2018-0002609",
+   "holder": "LABORATORIOS MEDICK S A S",
+   "expires": "2028-08-03",
+   "detail": {
+    "fuente": "k3he-53cu",
+    "marca": "botanitas",
+    "palabras": [
+     "gotas"
+    ],
+    "producto_registro": "ALCACHOFA GOTAS",
+    "product_id": 2207160
+   }
+  },
+  {
+   "cluster_id": 911099,
+   "group": "bienestar",
+   "declared": null,
+   "verified": "marca",
+   "level": "probable",
+   "number": "PFM 2021-00134 - R2",
+   "holder": "LABORATORIOS FUNAT S A S",
+   "expires": "2031-03-24",
+   "detail": {
+    "fuente": "k3he-53cu",
+    "marca": "funat",
+    "palabras": [
+     "romero"
+    ],
+    "producto_registro": "EXTRACTO DE ROMERO",
+    "product_id": 2207179
+   }
+  },
+  {
+   "cluster_id": 911286,
+   "group": "salud",
+   "declared": "mencion",
+   "verified": null,
+   "level": "declarado",
+   "number": null,
+   "holder": null,
+   "expires": null,
+   "detail": {
+    "codigos": [],
+    "texto": "MAGNESIO COMPLEX SOFTGELS CON INVIMA   000590   MAGNESIO COMPLEX SOFTGELS CON INVIMA",
+    "product_id": 2207909,
+    "listados_que_declaran": 2,
+    "listados": 2
+   }
+  },
+  {
+   "cluster_id": 911295,
+   "group": "salud",
+   "declared": "mencion",
+   "verified": null,
+   "level": "declarado",
+   "number": null,
+   "holder": null,
+   "expires": null,
+   "detail": {
+    "codigos": [],
+    "texto": "ASHWAN- D LIFE CON INVIMA   000591   ASHWAN- D LIFE CON INVIMA",
+    "product_id": 2207936,
+    "listados_que_declaran": 6,
+    "listados": 6
+   }
+  },
+  {
+   "cluster_id": 911388,
+   "group": "bienestar",
+   "declared": null,
+   "verified": "marca",
+   "level": "probable",
+   "number": "PFM2021- 000187 - R2",
+   "holder": "LABORATORIOS FUNAT S A S",
+   "expires": "2031-03-18",
+   "detail": {
+    "fuente": "k3he-53cu",
+    "marca": "funat",
+    "palabras": [
+     "alcachofa"
+    ],
+    "producto_registro": "EXTRACTO DE ALCACHOFA",
+    "product_id": 2208423
+   }
+  },
+  {
+   "cluster_id": 911454,
+   "group": "bienestar",
+   "declared": null,
+   "verified": "marca",
+   "level": "probable",
+   "number": "PFT2022-0002839",
+   "holder": "LABORATORIOS FUNAT S A S",
+   "expires": "2032-07-29",
+   "detail": {
+    "fuente": "k3he-53cu",
+    "marca": "passycalm",
+    "palabras": [
+     "extracto"
+    ],
+    "producto_registro": "VALERIANA PASIFLORA Y TORONJIL EXTRACTO",
+    "product_id": 2208515
+   }
+  },
+  {
+   "cluster_id": 911456,
+   "group": "bienestar",
+   "declared": null,
+   "verified": "marca",
+   "level": "probable",
+   "number": "SD2024-0004724",
+   "holder": "LABORATORIOS FUNAT S A S",
+   "expires": "2034-03-20",
+   "detail": {
+    "fuente": "uqkt-7tia",
+    "marca": "turmeric",
+    "palabras": [
+     "curcuma"
+    ],
+    "producto_registro": "SUPLEMENTO DIETARIO CON CÚRCUMA",
+    "product_id": 2208517
+   }
+  },
+  {
+   "cluster_id": 911641,
+   "group": "salud",
+   "declared": "mencion",
+   "verified": null,
+   "level": "declarado",
+   "number": null,
+   "holder": null,
+   "expires": null,
+   "detail": {
+    "codigos": [],
+    "texto": "RESVERATROL CON INVIMA-SOFT GELS   RESVERATROL1   RESVERATROL CON INVIMA-SOFT GELS",
+    "product_id": 2208990,
+    "listados_que_declaran": 1,
+    "listados": 1
+   }
+  },
+  {
+   "cluster_id": 911642,
+   "group": "bienestar",
+   "declared": "mencion",
+   "verified": null,
+   "level": "declarado",
+   "number": null,
+   "holder": null,
+   "expires": null,
+   "detail": {
+    "codigos": [],
+    "texto": "COLAGENO HIDROLIZADO CON INVIMA   colageno1   COLAGENO HIDROLIZADO CON INVIMA",
+    "product_id": 2208992,
+    "listados_que_declaran": 1,
+    "listados": 2
+   }
+  },
+  {
+   "cluster_id": 912650,
+   "group": "salud",
+   "declared": "mencion",
+   "verified": null,
+   "level": "declarado",
+   "number": null,
+   "holder": null,
+   "expires": null,
+   "detail": {
+    "codigos": [],
+    "texto": "SUPER ASHWAGANDHA CON INVIMA GS   000593   SUPER ASHWAGANDHA CON INVIMA GS",
+    "product_id": 2212957,
+    "listados_que_declaran": 5,
+    "listados": 5
+   }
+  },
+  {
+   "cluster_id": 912710,
+   "group": "bienestar",
+   "declared": "mencion",
+   "verified": null,
+   "level": "declarado",
+   "number": null,
+   "holder": null,
+   "expires": null,
+   "detail": {
+    "codigos": [],
+    "texto": "CITRATO 5 EN 1 PREMIUM NS CON INVIMA   CITRATO 5 EN 1 PREMIUM NS CON INVIMA   CITRATO 5 EN 1 PRE",
+    "product_id": 2213794,
+    "listados_que_declaran": 1,
+    "listados": 1
+   }
+  },
+  {
+   "cluster_id": 912711,
+   "group": "bienestar",
+   "declared": "mencion",
+   "verified": null,
+   "level": "declarado",
+   "number": null,
+   "holder": null,
+   "expires": null,
+   "detail": {
+    "codigos": [],
+    "texto": "NAD + RESVERATROL PREMIUM NS CON INVIMA   NAD + RESVERATROL PREMIUM NS CON INVIMA   NAD + RESVERATR",
+    "product_id": 2213798,
+    "listados_que_declaran": 1,
+    "listados": 1
+   }
+  },
+  {
+   "cluster_id": 912723,
+   "group": "bienestar",
+   "declared": "mencion",
+   "verified": null,
+   "level": "declarado",
+   "number": null,
+   "holder": null,
+   "expires": null,
+   "detail": {
+    "codigos": [],
+    "texto": "Hiptobil purgante 400 ml con INVIMA   PF66   Hiptobil purgante 400 ml con INVIMA",
+    "product_id": 2213826,
+    "listados_que_declaran": 1,
+    "listados": 1
+   }
+  },
+  {
+   "cluster_id": 915306,
+   "group": "bienestar",
+   "declared": "mencion",
+   "verified": null,
+   "level": "declarado",
+   "number": null,
+   "holder": null,
+   "expires": null,
+   "detail": {
+    "codigos": [],
+    "texto": "COLÁGENO + PROTEÍNA CON INVIMA   COLÁGENO + PROTEÍNA CON INVIMA",
+    "product_id": 2225766,
+    "listados_que_declaran": 1,
+    "listados": 1
+   }
+  },
+  {
+   "cluster_id": 917209,
+   "group": "bienestar",
+   "declared": "mencion",
+   "verified": null,
+   "level": "declarado",
+   "number": null,
+   "holder": null,
+   "expires": null,
+   "detail": {
+    "codigos": [],
+    "texto": "CREATINA NEOCELL INVIMA 500 GRAMOS (D.P)   CREATINA INVIMA   CREATINA NEOCELL INVIM",
+    "product_id": 2234083,
+    "listados_que_declaran": 2,
+    "listados": 2
+   }
+  },
+  {
+   "cluster_id": 918665,
+   "group": "bienestar",
+   "declared": "mencion",
+   "verified": null,
+   "level": "declarado",
+   "number": null,
+   "holder": null,
+   "expires": null,
+   "detail": {
+    "codigos": [],
+    "texto": "VITAL WORLD CALM MAGNESIO CON INVIMA   VITAL WORLD CALM MAGNESIO CON INVIMA",
+    "product_id": 2240031,
+    "listados_que_declaran": 1,
+    "listados": 1
+   }
+  },
+  {
+   "cluster_id": 919155,
+   "group": "bienestar",
+   "declared": "mencion",
+   "verified": null,
+   "level": "declarado",
+   "number": null,
+   "holder": null,
+   "expires": null,
+   "detail": {
+    "codigos": [],
+    "texto": "Combo colágeno+creatina  invima   Combo colágeno+creatina  invima",
+    "product_id": 2241874,
+    "listados_que_declaran": 1,
+    "listados": 1
+   }
+  },
+  {
+   "cluster_id": 919818,
+   "group": "bienestar",
+   "declared": "mencion",
+   "verified": null,
+   "level": "declarado",
+   "number": null,
+   "holder": null,
+   "expires": null,
+   "detail": {
+    "codigos": [],
+    "texto": "Gomitas vinagre de Manz Registro INVIMA   10   Gomitas vinagre de Manz Registro INVIMA",
+    "product_id": 2244537,
+    "listados_que_declaran": 1,
+    "listados": 1
+   }
+  },
+  {
+   "cluster_id": 920164,
+   "group": "bienestar",
+   "declared": "mencion",
+   "verified": null,
+   "level": "declarado",
+   "number": null,
+   "holder": null,
+   "expires": null,
+   "detail": {
+    "codigos": [],
+    "texto": "OMEGA 3 KRILL OIL CON INVIMA   OMEGA 3 KRILL OIL CON INVIMA   OMEGA 3 KRILL OIL CON INVI",
+    "product_id": 2246422,
+    "listados_que_declaran": 1,
+    "listados": 1
+   }
+  },
+  {
+   "cluster_id": 920545,
+   "group": "bienestar",
+   "declared": "mencion",
+   "verified": null,
+   "level": "declarado",
+   "number": null,
+   "holder": null,
+   "expires": null,
+   "detail": {
+    "codigos": [],
+    "texto": "CARDUUS MAR CON INVIMA   CARDUUS MAR CON INVIMA   CARDUUS MAR CON INVIMA",
+    "product_id": 2248423,
+    "listados_que_declaran": 1,
+    "listados": 1
+   }
+  },
+  {
+   "cluster_id": 922168,
+   "group": "bienestar",
+   "declared": "mencion",
+   "verified": null,
+   "level": "declarado",
+   "number": null,
+   "holder": null,
+   "expires": null,
+   "detail": {
+    "codigos": [],
+    "texto": "URO VITAL WORLD CON INVIMA   URO VITAL WORLD CON INVIMA",
+    "product_id": 2256543,
+    "listados_que_declaran": 1,
+    "listados": 1
+   }
+  },
+  {
+   "cluster_id": 922170,
+   "group": "bienestar",
+   "declared": "mencion",
+   "verified": null,
+   "level": "declarado",
+   "number": null,
+   "holder": null,
+   "expires": null,
+   "detail": {
+    "codigos": [],
+    "texto": "MYO & D-CHIRO INOSITOL INVIMA   19   MYO & D-CHIRO INOSITOL INVIMA",
+    "product_id": 2256550,
+    "listados_que_declaran": 1,
+    "listados": 1
+   }
+  },
+  {
+   "cluster_id": 923820,
+   "group": "bienestar",
+   "declared": "mencion",
+   "verified": null,
+   "level": "declarado",
+   "number": null,
+   "holder": null,
+   "expires": null,
+   "detail": {
+    "codigos": [],
+    "texto": "SUPRANA SLEEP CON INVIMA   SUPRANA SLEEP CON INVIMA",
+    "product_id": 2271986,
+    "listados_que_declaran": 2,
+    "listados": 3
+   }
+  },
+  {
+   "cluster_id": 925733,
+   "group": "bienestar",
+   "declared": "mencion",
+   "verified": null,
+   "level": "declarado",
+   "number": null,
+   "holder": null,
+   "expires": null,
+   "detail": {
+    "codigos": [],
+    "texto": "LAMPMATIC DRAINAGE -Lymphatic CON INVIMA   LAMPMATIC DRAINAGE -Lymphatic CON INVIMA",
+    "product_id": 2271320,
+    "listados_que_declaran": 1,
+    "listados": 1
+   }
+  },
+  {
+   "cluster_id": 926980,
+   "group": "bienestar",
+   "declared": "mencion",
+   "verified": null,
+   "level": "declarado",
+   "number": null,
+   "holder": null,
+   "expires": null,
+   "detail": {
+    "codigos": [],
+    "texto": "SUPRANA BALANCE CON INVIMA   26   SUPRANA BALANCE CON INVIMA",
+    "product_id": 2279782,
+    "listados_que_declaran": 1,
+    "listados": 1
+   }
+  },
+  {
+   "cluster_id": 926984,
+   "group": "bienestar",
+   "declared": "mencion",
+   "verified": null,
+   "level": "declarado",
+   "number": null,
+   "holder": null,
+   "expires": null,
+   "detail": {
+    "codigos": [],
+    "texto": "NITRIC OXIDE PREENTRENO NATURAL- INVIMA   28   NITRIC OXIDE PREENTRENO NATURAL- INVIMA",
+    "product_id": 2279795,
+    "listados_que_declaran": 1,
+    "listados": 1
+   }
+  },
+  {
+   "cluster_id": 927062,
+   "group": "bienestar",
+   "declared": "mencion",
+   "verified": null,
+   "level": "declarado",
+   "number": null,
+   "holder": null,
+   "expires": null,
+   "detail": {
+    "codigos": [],
+    "texto": "CREATINA NEOCELL CON INVIMA 280GR (D.P)   CRE280   CREATINA NEOCELL CON INVIMA 280GR (D",
+    "product_id": 2280078,
+    "listados_que_declaran": 2,
+    "listados": 2
+   }
+  },
+  {
+   "cluster_id": 927105,
+   "group": "bienestar",
+   "declared": "mencion",
+   "verified": null,
+   "level": "declarado",
+   "number": null,
+   "holder": null,
+   "expires": null,
+   "detail": {
+    "codigos": [],
+    "texto": "BERBERINA X 900MG X100SOFTG CON INVIMA   BERGARDEN   BERBERINA X 900MG X100SOFTG CON INVIMA",
+    "product_id": 2280236,
+    "listados_que_declaran": 1,
+    "listados": 1
+   }
+  },
+  {
+   "cluster_id": 927135,
+   "group": "bienestar",
+   "declared": "mencion",
+   "verified": null,
+   "level": "declarado",
+   "number": null,
+   "holder": null,
+   "expires": null,
+   "detail": {
+    "codigos": [],
+    "texto": "MAGNESIUM COMPLEX CON INVIMA   MAGNESIUM COMPLEX CON INVIMA   MAGNESIUM COMPLEX CON INVI",
+    "product_id": 2280431,
+    "listados_que_declaran": 1,
+    "listados": 1
+   }
+  },
+  {
+   "cluster_id": 927140,
+   "group": "salud",
+   "declared": "mencion",
+   "verified": null,
+   "level": "declarado",
+   "number": null,
+   "holder": null,
+   "expires": null,
+   "detail": {
+    "codigos": [],
+    "texto": "MAXI CALM ON REGISTRO INVIMA   000000   MAXI CALM ON REGISTRO INVIMA",
+    "product_id": 2280444,
+    "listados_que_declaran": 5,
+    "listados": 5
+   }
+  },
+  {
+   "cluster_id": 927548,
+   "group": "bienestar",
+   "declared": "mencion",
+   "verified": null,
+   "level": "declarado",
+   "number": null,
+   "holder": null,
+   "expires": null,
+   "detail": {
+    "codigos": [],
+    "texto": "ORGANIC BEET ROOT con invima   ORGANIC BEET ROOT con invima",
+    "product_id": 2282458,
+    "listados_que_declaran": 1,
+    "listados": 1
+   }
+  }
+ ]
+}

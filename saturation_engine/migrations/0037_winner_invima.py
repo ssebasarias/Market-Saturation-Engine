@@ -20,19 +20,30 @@ class Migration(migrations.Migration):
 
     operations = [
         migrations.RunSQL("SET lock_timeout = '15s'", reverse_sql="RESET lock_timeout"),
-        migrations.AddField(model_name="winnerv2", name="invima_declared",
-                            field=models.CharField(blank=True, max_length=12, null=True)),
-        migrations.AddField(model_name="winnerv2", name="invima_verified",
-                            field=models.CharField(blank=True, max_length=16, null=True)),
-        migrations.AddField(model_name="winnerv2", name="invima_number",
-                            field=models.CharField(blank=True, max_length=64, null=True)),
-        migrations.AddField(model_name="winnerv2", name="invima_holder",
-                            field=models.CharField(blank=True, max_length=255, null=True)),
-        migrations.AddField(model_name="winnerv2", name="invima_expires",
-                            field=models.DateField(blank=True, null=True)),
-        migrations.AddField(model_name="winnerv2", name="invima_version",
-                            field=models.CharField(blank=True, max_length=16, null=True)),
-        migrations.AddField(model_name="winnerv2", name="invima_detail",
-                            field=models.JSONField(blank=True, null=True)),
+        # Un solo ALTER (una sola espera del bloqueo) e idempotente: si el lock_timeout lo cancela se puede repetir.
+        migrations.SeparateDatabaseAndState(
+            database_operations=[migrations.RunSQL(
+                "ALTER TABLE winners_v2 " + """
+            ADD COLUMN IF NOT EXISTS invima_declared varchar(12) NULL,
+            ADD COLUMN IF NOT EXISTS invima_verified varchar(16) NULL,
+            ADD COLUMN IF NOT EXISTS invima_number varchar(64) NULL,
+            ADD COLUMN IF NOT EXISTS invima_holder varchar(255) NULL,
+            ADD COLUMN IF NOT EXISTS invima_expires date NULL,
+            ADD COLUMN IF NOT EXISTS invima_version varchar(16) NULL,
+            ADD COLUMN IF NOT EXISTS invima_detail jsonb NULL""",
+                reverse_sql="ALTER TABLE winners_v2 " + ", ".join(
+                    "DROP COLUMN IF EXISTS " + c for c in (
+                        "invima_declared", "invima_verified", "invima_number", "invima_holder", "invima_expires",
+                        "invima_version", "invima_detail")))],
+            state_operations=[
+                migrations.AddField(model_name="winnerv2", name="invima_declared", field=models.CharField(blank=True, max_length=12, null=True)),
+                migrations.AddField(model_name="winnerv2", name="invima_verified", field=models.CharField(blank=True, max_length=16, null=True)),
+                migrations.AddField(model_name="winnerv2", name="invima_number", field=models.CharField(blank=True, max_length=64, null=True)),
+                migrations.AddField(model_name="winnerv2", name="invima_holder", field=models.CharField(blank=True, max_length=255, null=True)),
+                migrations.AddField(model_name="winnerv2", name="invima_expires", field=models.DateField(blank=True, null=True)),
+                migrations.AddField(model_name="winnerv2", name="invima_version", field=models.CharField(blank=True, max_length=16, null=True)),
+                migrations.AddField(model_name="winnerv2", name="invima_detail", field=models.JSONField(blank=True, null=True)),
+            ],
+        ),
         migrations.RunSQL("RESET lock_timeout", reverse_sql="SET lock_timeout = '15s'"),
     ]
