@@ -418,3 +418,14 @@ def test_scan_product_without_any_answer_is_not_measured():
     cand = {"product_id": 1, "title": "x y z", "concept": None, "cost": 1000, "cluster_hashes": []}
     with pytest.raises(SearchError):
         cs.scan_product(cand, _Dead(), _FakeFetcher(), _fake_embedder())
+
+
+def test_brand_hit_confirms_with_a_low_cosine():
+    from saturation_engine.services.competition.matching import brand_hit
+
+    assert brand_hit("well fresh", "WellFresh - Tratamiento Natural")
+    assert brand_hit("well fresh", "Well Fresh - Tratamiento para el mal aliento")
+    assert not brand_hit("alma", "Alma box")  # nombres de < 5 letras no bastan
+    assert not brand_hit(None, "x")
+    assert classify(0.67, None, COMP_V0, brand=True) == "mismo"
+    assert classify(0.50, None, COMP_V0, brand=True) == "distinto"

@@ -93,6 +93,8 @@ def candidates_from_cards(cards: list[dict]) -> list[dict]:
             "rank": i, "cluster_id": c["cluster_id"], "product_id": rep.get(c["cluster_id"]),
             "build_version": c.get("build_version"), "title": c.get("canonical_title") or "",
             "concept": conc[0] if conc else None, "category": c.get("category_primary"),
+            "brand": (c.get("brand_competition") or {}).get("phrase"),
+            "concept_level": (c.get("concept_competition") or {}).get("level"),
             "cost": xp.get("sale_price"), "exito": (c.get("exito") or {}).get("score"),
             "image": c.get("image"), "cluster_hashes": hashes.get(c["cluster_id"], []),
         })

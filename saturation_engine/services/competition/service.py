@@ -28,7 +28,7 @@ from django.utils import timezone
 
 from . import economics as econ
 from .config import COMP_V0
-from .matching import CachedEmbedder, classify, image_phash, min_hamming
+from .matching import CachedEmbedder, brand_hit, classify, image_phash, min_hamming
 from .search import Blocked, SearchError
 from .stores import StoreFetcher, content_words, is_excluded, registrable_domain, shopify_handle
 
@@ -148,7 +148,8 @@ def scan_product(cand: Mapping, search, fetcher: StoreFetcher, embedder: CachedE
                 "title": (p.get("title") or "")[:500], "price": p.get("price"), "compare_at": p.get("compare_at"),
                 "available": p.get("available"), "image_url": p.get("image"),
                 "title_cos": round(cos, 4) if cos is not None else None, "phash_hamming": ham,
-                "match": classify(cos, ham, cfg), "via": info.get("via"), "source_query": q,
+                "match": classify(cos, ham, cfg, brand_hit(cand.get("brand"), p.get("title"))),
+                "via": info.get("via"), "source_query": q,
                 "has_meta_pixel": px["meta"] if px else None, "has_tiktok_pixel": px["tiktok"] if px else None,
                 "pixel_ids": {"meta": px["meta_ids"], "tiktok": px["tiktok_ids"]} if px else None,
             })
@@ -313,7 +314,7 @@ def market_line(block: Mapping | None) -> str | None:
 
 def refine_photos(cands: Sequence[Mapping], fetcher: StoreFetcher, cfg: Mapping = COMP_V0,
                   log: Callable[[str], None] = lambda m: None) -> int:
-    """Compara la foto de los competidores ya guardados con coseno en ``[tau_photo, tau_same)`` y sin pHash (filas de
+    """Compara la foto (y la marca) de los competidores ya guardados con coseno en ``[tau_photo, tau_same)`` y sin pHash (filas de
     una corrida con umbrales anteriores) y reclasifica todas las filas con la configuración actual. Sin buscador: solo
     descarga esas fotos. Devuelve las filas cambiadas."""
     from saturation_engine.models import MarketCompetitor, MarketScan
@@ -328,7 +329,7 @@ def refine_photos(cands: Sequence[Mapping], fetcher: StoreFetcher, cfg: Mapping 
             if (ham is None and r.title_cos is not None and cfg["tau_photo"] <= r.title_cos < cfg["tau_same"]
                     and cand.get("cluster_hashes") and r.image_url):
                 ham = min_hamming(image_phash(fetcher.get_image(r.image_url) or b""), cand["cluster_hashes"])
-            m = classify(r.title_cos, ham, cfg)
+            m = classify(r.title_cos, ham, cfg, brand_hit(cand.get("brand"), r.title))
             if m != r.match or ham != r.phash_hamming:
                 log(f"  {r.domain}: {r.match} → {m} (cos {r.title_cos}, pHash {ham}) «{(r.title or '')[:50]}»")
                 r.match, r.phash_hamming = m, ham

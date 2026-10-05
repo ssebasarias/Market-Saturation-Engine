@@ -2,6 +2,9 @@
 
 * **Título:** coseno bge-m3 (Ollama ``/api/embed``, el mismo modelo de ``tipo-v1``/``marca-v1``) entre el título
   canónico del clúster y el del competidor. ≥ ``tau_same`` → ``mismo``.
+* **Marca:** si el título del competidor lleva el nombre propio del producto (``brand_phrase`` de ``marca-v1``) y el
+  coseno es ≥ ``tau_photo`` → ``mismo`` («Well Fresh - Tratamiento para el mal aliento» frente a «elimina el mal
+  aliento well fresh gotas»: coseno 0.67, H-685).
 * **Foto:** si el coseno cae en ``[tau_photo, tau_same)``: se descarga la foto principal del competidor (en memoria,
   como ``compute_image_hashes``) y se compara su pHash con los de las fotos del clúster (``image_hashes``); Hamming ≤
   ``phash_max`` → ``mismo`` (la misma foto del proveedor re-subida). Sin foto igual: ``parecido`` desde ``tau_maybe``,
@@ -80,11 +83,26 @@ def image_phash(content: bytes) -> str | None:
         return None
 
 
-def classify(title_cos: float | None, ham: int | None, cfg: dict) -> str:
+def brand_hit(brand: str | None, title: str | None) -> bool:
+    """El nombre propio del producto (``marca-v1``: «well fresh», «kittysupps») está en el título del competidor,
+    sin tildes y tolerante a guiones y espacios («WellFresh» = «well fresh»)."""
+    from .stores import fold
+
+    if not brand or not title:
+        return False
+    b = fold(brand)
+    if len(b.replace(" ", "")) < 5:
+        return False
+    t = fold(title)
+    return b in t or b.replace(" ", "") in t.replace(" ", "")
+
+
+def classify(title_cos: float | None, ham: int | None, cfg: dict, brand: bool = False) -> str:
     if title_cos is None:
         return "distinto"
     if title_cos >= cfg["tau_same"]:
         return "mismo"
-    if ham is not None and ham <= cfg["phash_max"] and title_cos >= cfg.get("tau_photo", cfg["tau_maybe"]):
+    photo_ok = ham is not None and ham <= cfg["phash_max"]
+    if (photo_ok or brand) and title_cos >= cfg.get("tau_photo", cfg["tau_maybe"]):
         return "mismo"
     return "parecido" if title_cos >= cfg["tau_maybe"] else "distinto"
