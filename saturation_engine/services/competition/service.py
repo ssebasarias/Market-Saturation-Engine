@@ -115,6 +115,9 @@ def scan_product(cand: Mapping, search, fetcher: StoreFetcher, embedder: CachedE
         except SearchError as e:
             serp.append({"query": q, "results": [], "error": str(e)[:300]})
             log(f"  «{q}»: error {e}")
+    if serp and all(b["error"] for b in serp):
+        # ninguna consulta respondió: no es «sin competidores», es no medido (H-689)
+        raise SearchError("todas las consultas fallaron: " + "; ".join(b["error"] for b in serp)[:300])
     urls = {r["url"] for b in serp for r in b["results"]}
     targets = pick_store_urls(serp, cfg["max_stores_per_product"])
     qwords = content_words(" ".join([short_title(title, 10), cand.get("concept") or ""]))

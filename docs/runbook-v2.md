@@ -167,6 +167,26 @@ py scripts/trends_report.py --candidates docs/evidencia/tendencias/candidatos-60
 - La tarjeta del ganador muestra la línea «Google Trends (CO, 12 m)» cuando `concept_trends` tiene la consulta de su
   concepto; no cambia el orden ([evidencia](evidencia/2026-09-30-tendencias.md)).
 
+### 2.4.2 Competidores reales (`comp-v0`, opcional; agente-competencia, D-660…D-669 propuestas)
+
+```bash
+py manage.py migrate saturation_engine 0037_market_competitors       # tablas market_scans y market_competitors
+# cola por defecto: orden «éxito», conceptos no saturados, los 50 primeros; relanzar cada día busca solo los nuevos
+py manage.py fetch_competitors --build cv2.9 --top 50 --engine brave \
+    --save-candidates docs/evidencia/competencia/candidatos.json        # Brave: BRAVE_SEARCH_API_KEY en el .env
+py manage.py fetch_competitors --candidates-file c.json --engine file --serp-file serp.json   # resultados ya buscados
+py manage.py fetch_competitors --candidates-file c.json --refine-photos   # fotos de la franja dudosa, sin buscar
+py scripts/analysis/competencia_medicion.py --candidates c.json --out medicion.md
+```
+
+- Busca tiendas que ya venden el producto en Colombia, lee su precio (Shopify por `/products/<handle>.js`,
+  `/products.json` y `/meta.json`; otras por JSON-LD u Open Graph), sus píxeles de Meta y TikTok y si la tienda ya
+  cerró; la tarjeta muestra «Competencia: N tiendas a $min–$max · píxel Meta k · sugerido $P (margen)».
+- DuckDuckGo (`--engine ddg`) devolvió el reto anti-bots con User-Agent honesto (2026-10-05): la corrida se detiene
+  sola tras 2 bloqueos seguidos. Ritmo: 8–12 s entre búsquedas; corridas de más de 25 min con `Start-Process`.
+- Usa bge-m3 de Ollama (`localhost:11434`) y lo descarga al terminar.
+  ([evidencia](evidencia/2026-10-05-competencia.md)).
+
 ### 2.5 Tests
 
 ```bash
