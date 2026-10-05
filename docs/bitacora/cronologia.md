@@ -604,4 +604,4 @@
 | 2026-10-05 07:12 | agente-insumos-2 | Arranque: rama `feat/insumos-2` desde `desarrollo@fec1452` en `mse-wt-insumos2` (`.env` copiado). |  |
 | 2026-10-05 07:22 | agente-insumos-2 | Medición en dry-run de `tipo-v2.1` (clase `oficio`) en `cv2.9`: 331 entregables pasan a insumo (Herramientas 242, Ferretería y Cacharro 89); FP ≈ 5 % en 20 al azar | [evidencia](../evidencia/2026-10-05-insumos-2.md) |
 | 2026-10-05 07:25 | agente-insumos-2 | Escritura `tipo-v2.1` en `cv2.9` (07:23:38, 71 s, 87,611 filas) y `score_sellability --version vend-v1` (07:25:14, 20 s) | [evidencia](../evidencia/2026-10-05-insumos-2.md) |
-| 2026-10-05 07:35 | agente-insumos-2 | `precio-v1`: aviso `price_anomaly` en la tarjeta y chip en `/v2/ganadores` (3 entregables lo disparan); 234 tests. H-670…H-674, D-650…D-654 escritos. Sin push ni fusión | [evidencia](../evidencia/2026-10-05-insumos-2.md) |
+| 2026-10-05 07:33 | agente-insumos-2 | `precio-v1`: aviso `price_anomaly` en la tarjeta y chip en `/v2/ganadores` (3 entregables lo disparan); 234 tests. H-670…H-674, D-650…D-654 escritos. Sin push ni fusión | [evidencia](../evidencia/2026-10-05-insumos-2.md) |
