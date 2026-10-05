@@ -395,4 +395,5 @@
 /* Orden «éxito» exito-v0 (agente-exito, propuesta D-646) */
 .sx-concept.sx-exito { display: block; color: var(--text); }
 .sx-concept.sx-exito b { color: var(--primary); }
-.sx-exito-banner { line-height: 1.45; }
+.sx-group-banner.sx-exito-banner { display: block; line-height: 1.5; }
+.sx-exito-banner .v2-link { margin-left: 8px; }
