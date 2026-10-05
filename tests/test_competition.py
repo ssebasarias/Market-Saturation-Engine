@@ -155,7 +155,7 @@ def test_short_title_and_queries():
     assert cs.short_title("limpiador higado y vesicula 90 caps") == "limpiador higado y vesicula"
     assert cs.short_title("mascarilla labial glizen x 1") == "mascarilla labial glizen"
     qs = cs.build_queries("torox vigorizante 125ml", "vigorizante")
-    assert qs == ["torox vigorizante contra entrega", "vigorizante envio gratis colombia"]
+    assert qs == ["torox vigorizante contra entrega colombia", "vigorizante envio gratis colombia"]
     assert cs.build_queries("rebanador de queso", None)[1] == "rebanador de queso envio gratis colombia"
 
 
@@ -347,4 +347,18 @@ def test_command_dry_run_reads_a_candidates_file(tmp_path, capsys):
         mp.setattr(cs, "fresh_product_ids", lambda *a, **k: set())
         call_command("fetch_competitors", "--candidates-file", str(f), "--dry-run")
     out = capsys.readouterr().out
-    assert "rebanador de queso contra entrega" in out and "1 candidatos" in out
+    assert "rebanador de queso contra entrega colombia" in out and "1 candidatos" in out
+
+
+def test_serp_file_engine(tmp_path):
+    from saturation_engine.services.competition.search import SearchError, make_client
+
+    f = tmp_path / "serp.json"
+    f.write_text(json.dumps({"engine": "websearch", "queries": {"Corrector Postura contra entrega colombia": [
+        {"url": "https://a.co/products/x", "title": "Corrector"}, {"title": "sin url"}]}}), encoding="utf-8")
+    c = make_client("file", COMP_V0, serp_file=str(f))
+    assert c.name == "file:websearch"
+    assert c.search("corrector postura contra entrega colombia") == [
+        {"url": "https://a.co/products/x", "title": "Corrector", "snippet": ""}]
+    with pytest.raises(SearchError):
+        c.search("otra")

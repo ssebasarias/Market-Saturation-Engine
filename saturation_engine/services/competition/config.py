@@ -22,7 +22,7 @@ COMP_V0: dict = {
     "region": "co-es",  # DuckDuckGo ``kl``: resultados de Colombia en español
     # Consultas por producto (D-662): el título corto con la frase de compra del contraentrega, y el concepto (o el
     # título) con «envío gratis Colombia». ``{q}`` = título corto; ``{c}`` = concepto (o el título si no hay).
-    "query_templates": ("{q} contra entrega", "{c} envio gratis colombia"),
+    "query_templates": ("{q} contra entrega colombia", "{c} envio gratis colombia"),
     "max_title_words": 6,  # palabras de contenido del título corto
     "search_pause_s": (8.0, 12.0),  # ≥ 5–10 s entre búsquedas (pedido del dueño)
     "store_pause_s": (2.0, 4.0),  # entre peticiones a las tiendas (hosts distintos casi siempre)

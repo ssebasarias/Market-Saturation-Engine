@@ -102,7 +102,9 @@ class Command(BaseCommand):
         parser.add_argument("--build", default=None, help="build (defecto: el publicado)")
         parser.add_argument("--top", type=int, default=50)
         parser.add_argument("--orden", default="exito", help="exito | exito_puro | '' (orden por defecto)")
-        parser.add_argument("--engine", default=COMP_V0["engine"], choices=("ddg", "brave"))
+        parser.add_argument("--engine", default=COMP_V0["engine"], choices=("ddg", "brave", "file"))
+        parser.add_argument("--serp-file", default=None,
+                            help="con --engine file: JSON {engine, queries: {consulta: [{url, title}]}}")
         parser.add_argument("--candidates-file", default=None)
         parser.add_argument("--save-candidates", default=None)
         parser.add_argument("--max-age-days", type=float, default=None)
@@ -144,7 +146,7 @@ class Command(BaseCommand):
 
         from saturation_engine.services.title_embeddings import OllamaEmbedder
 
-        search = make_client(o["engine"], cfg)
+        search = make_client(o["engine"], cfg, serp_file=o["serp_file"])
         fetcher = StoreFetcher(pause_s=tuple(cfg["store_pause_s"]), timeout=tuple(cfg["timeout"]),
                                lexical_top=cfg["lexical_top"])
         embedder = CachedEmbedder(OllamaEmbedder(base_url=o["ollama_url"], keep_alive="2m").embed)

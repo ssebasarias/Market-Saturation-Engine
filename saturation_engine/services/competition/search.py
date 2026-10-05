@@ -9,7 +9,9 @@
   variable ``BRAVE_SEARCH_API_KEY`` (desde feb. 2026: 5 USD de crédito al mes ≈ 1,000 consultas, con tarjeta). Sin la
   variable, :class:`MissingKey`. No la lee ningún agente: la pone el dueño en el ``.env``.
 
-Ambos devuelven ``[{"url", "title", "snippet"}]`` y llevan la cuenta de peticiones y bloqueos.
+* :class:`SerpFile` — resultados ya buscados por otro medio, leídos de un JSON (sin red).
+
+Todos devuelven ``[{"url", "title", "snippet"}]`` y llevan la cuenta de peticiones y bloqueos.
 """
 
 from __future__ import annotations
@@ -161,10 +163,44 @@ class BraveSearch(_Paced):
                  "snippet": _text(x.get("description") or "")} for x in res if x.get("url")][:max_results]
 
 
-def make_client(engine: str, cfg: dict, sleep: Callable[[float], None] = time.sleep):
+@dataclass
+class SerpFile:
+    """Resultados ya buscados por otro medio (la clave de Brave del dueño en otra máquina, la búsqueda web de un
+    agente, una exportación manual): ``{"engine": "...", "queries": {"<consulta>": [{"url", "title", "snippet"}]}}``.
+    Una consulta que no está en el archivo es un :class:`SearchError` (no un bloqueo). No sale a la red."""
+
+    path: str = ""
+    name: str = "file"
+    n_requests: int = 0
+    n_blocked: int = 0
+    data: dict = field(default_factory=dict)
+
+    def __post_init__(self) -> None:
+        if self.path and not self.data:
+            import json
+            from pathlib import Path
+
+            raw = json.loads(Path(self.path).read_text(encoding="utf-8"))
+            self.data = {k.strip().lower(): v for k, v in (raw.get("queries") or {}).items()}
+            self.name = f"file:{raw.get('engine') or 'desconocido'}"
+
+    def search(self, query: str, max_results: int = 15) -> list[dict]:
+        self.n_requests += 1
+        res = self.data.get(query.strip().lower())
+        if res is None:
+            raise SearchError("consulta sin resultados en el archivo")
+        return [{"url": r["url"], "title": r.get("title") or "", "snippet": r.get("snippet") or ""}
+                for r in res if r.get("url")][:max_results]
+
+
+def make_client(engine: str, cfg: dict, sleep: Callable[[float], None] = time.sleep, serp_file: str | None = None):
     kw = {"pause_s": tuple(cfg["search_pause_s"]), "timeout": tuple(cfg["timeout"]), "sleep": sleep}
     if engine == "ddg":
         return DuckDuckGoHtml(region=cfg["region"], **kw)
     if engine == "brave":
         return BraveSearch(**kw)
+    if engine == "file":
+        if not serp_file:
+            raise ValueError("--engine file exige --serp-file")
+        return SerpFile(path=serp_file)
     raise ValueError(f"buscador desconocido: {engine}")
