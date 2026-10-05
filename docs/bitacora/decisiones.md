@@ -3115,3 +3115,38 @@ Formato: **ID · Fecha · Título** → Contexto / Opciones / Decisión / Eviden
   código pequeño pendiente). La API oficial de Trends (alfa, solicitud del dueño) o SerpApi quedan como alternativa
   si se quiere volumen.
 - **Costo:** 0. **Estado:** propuesta.
+
+<!-- agente-insumos-2: D-650 … D-654 (propuestas, 5 oct; las adopta o no el orquestador). Evidencia: docs/evidencia/2026-10-05-insumos-2.md -->
+
+## D-650 · 2026-10-05 · (propuesta) La ferretería y herramientas de oficio son una clase de insumo (`oficio`) en las categorías de ferretería, fuera de la vista por defecto
+- **Contexto:** H-670, H-671 y el dueño (cabeza de Herramientas = ferretería de tienda de variedades, no sirve para dropshipping).
+- **Decisión propuesta:** `tipo-v2.1` = `tipo-v2` + clase `insumo/oficio` por el primer sustantivo del título, solo en
+  `Herramientas` y `Ferretería y Cacharro`; visible con `include_insumo=1`. Escrita en `cv2.9` (331 entregables, FP ≈ 5 %).
+- **Alternativas descartadas:** sin puerta de categoría (toca Belleza, Hogar, Sex Shop, Cocina); incluir juegos de herramientas de
+  mano (el dueño votó «sí» a taladros y niveles láser).
+- **Costo:** 0. **Estado:** propuesta, aplicada a `cv2.9` con `--undo` disponible.
+
+## D-651 · 2026-10-05 · (propuesta) Los productos de reparación del hogar con anuncio y los gadgets de consumo quedan protegidos de la clase `oficio`
+- **Contexto:** H-671.
+- **Decisión propuesta:** lista de palabras de protección (`OFICIO_PROTECT`) y `has_hero_hook`; un título canónico protegido no
+  cambia por el voto de los miembros del clúster. Se amplía con las muestras que el dueño rechace.
+- **Costo:** 0. **Estado:** propuesta.
+
+## D-652 · 2026-10-05 · (propuesta) Aviso de precio anómalo en la tarjeta: piso de gama alta por clase de dispositivo; no se usa la razón contra la mediana de parecidos
+- **Contexto:** H-672, H-673.
+- **Decisión propuesta:** bloque `price_anomaly` (`precio-v1`) en la tarjeta y chip pequeño en `/v2/ganadores`; solo informa, no
+  ordena ni filtra. Pisos: celular 150,000, portátil 400,000, tableta 200,000, consola 400,000, TV 200,000, dron/GoPro 400,000.
+- **Alternativas descartadas:** «costo < 0.2 × mediana» (152 disparos, 0 de 40 buenos).
+- **Costo:** 0. **Estado:** propuesta, activa en la API de esta rama.
+
+## D-653 · 2026-10-05 · (propuesta) El refresco usa `--type-version tipo-v2.1` y vuelve a puntuar la vendibilidad
+- **Contexto:** H-674.
+- **Decisión propuesta:** sustituir `tipo-v2` por `tipo-v2.1` en el procedimiento del refresco y correr `score_sellability
+  --version vend-v1` después, porque la vendibilidad usa `type_kind`.
+- **Costo:** 0. **Estado:** propuesta.
+
+## D-654 · 2026-10-05 · (propuesta) Ampliar `OFICIO_HEADS` solo con lo que el dueño rechace en la cabeza de Herramientas
+- **Contexto:** quedan en la cabeza extractores, pinzas, prensa de banco, candado, tijera de ramas altas y tubo de guadaña.
+- **Decisión propuesta:** no añadirlos sin voto del dueño: son herramientas de mano que también se venden por anuncio. Mostrar
+  la cabeza nueva en el Tinder y ampliar según sus «no».
+- **Costo:** 0. **Estado:** propuesta.
