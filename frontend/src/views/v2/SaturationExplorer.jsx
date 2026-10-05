@@ -385,7 +385,24 @@ export function positionText(x) {
     : `más caro que el ${pct(x.price_position)} de ${fmtN(x.n_peers)} parecidos`
 }
 
-export function ExplorerCard({ w, m, onOpen, onOpenGroup, nivelBadge }) {
+// Orden «éxito» exito-v0 (agente-exito, propuesta D-646): probabilidad estimada de que el dueño diga «sí, lo
+// vendería» (votos del «Tinder de productos») y el porqué. Solo se muestra con ?orden=exito.
+export const ORDEN_OPTIONS = [
+  ['', 'Orden: de menos a más saturados (defecto)'],
+  ['exito', 'Orden: éxito — lo que más probablemente venderías'],
+]
+
+function ExitoLine({ e }) {
+  if (!e || e.score == null) return null
+  return (
+    <div className="sx-concept sx-exito"
+      title="Orden «éxito» exito-v0 (propuesta): probabilidad estimada de que digas «sí, lo vendería», aprendida de tus votos del Tinder de productos (categoría, vendibilidad y tipo). Solo reordena lo que ya pasa los filtros.">
+      <b>Éxito {Math.round(e.score)} %</b>{e.por_que ? <> · {e.por_que}</> : null}
+    </div>
+  )
+}
+
+export function ExplorerCard({ w, m, onOpen, onOpenGroup, nivelBadge, showExito }) {
   const x = w.explorer || {}
   // D-530 (vista «todos»): sin un m fijo, cada tarjeta lee la seguridad de su propia vista (view_m; 4 en «alta»,
   // que no tiene vista seleccionada). Las demás llamadas siguen pasando un m explícito (1…4), sin cambio.
@@ -420,6 +437,7 @@ export function ExplorerCard({ w, m, onOpen, onOpenGroup, nivelBadge }) {
           </div>
         </div>
 
+        {showExito && <ExitoLine e={w.exito} />}
         <CatalogStrip g={w.type_competition?.group} onOpenGroup={onOpenGroup} />
         <BrandLine b={w.brand_competition} />
         <ConceptLine c={w.concept_competition} />

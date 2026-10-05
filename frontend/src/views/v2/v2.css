@@ -391,3 +391,8 @@
 .v2-pager-jump { display: inline-flex; align-items: center; gap: 6px; }
 .v2-pager-jump label { display: inline-flex; align-items: center; gap: 6px; font-size: 12.5px; color: var(--text-mute); }
 .v2-pager-jump input { width: 56px; padding: 6px 8px !important; }
+
+/* Orden «éxito» exito-v0 (agente-exito, propuesta D-646) */
+.sx-concept.sx-exito { display: block; color: var(--text); }
+.sx-concept.sx-exito b { color: var(--primary); }
+.sx-exito-banner { line-height: 1.45; }
