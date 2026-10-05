@@ -50,6 +50,7 @@ from .concept_search import USE_WORDS
 from .type_competition import GENERIC_WORDS, KIND_CATALOG, KIND_HERO, fold
 
 TYPE_VERSION_V2 = "tipo-v2"
+TYPE_VERSION_V21 = "tipo-v2.1"
 KIND_INSUMO = "insumo"
 KIND_LABELS_V2 = {KIND_CATALOG: "de catálogo", KIND_HERO: "héroe", KIND_INSUMO: "insumo o repuesto"}
 
@@ -67,7 +68,11 @@ TYPE_V2: dict = {
     "assortment_min": 8,  # supplier assortments of a fashion / jewelry / decor noun (0 = off)
     "agro_supplier_min": 10,  # agro-veterinary stores: ≥ 10 agro listings …
     "agro_supplier_share": 0.25,  # … and ≥ 25 % of the identity's listings (0 = off)
+    "oficio": False,  # tipo-v2.1: insumo «oficio» (ferretería y herramientas de oficio) in the hardware categories
 }
+#: ``tipo-v2.1`` (agente-insumos-2, 5 oct, H-670): ``tipo-v2`` plus the insumo class ``oficio`` (:func:`oficio_of`).
+TYPE_V21: dict = {**TYPE_V2, "version": TYPE_VERSION_V21, "oficio": True}
+TYPE_CONFIGS = {TYPE_VERSION_V2: TYPE_V2, TYPE_VERSION_V21: TYPE_V21}
 
 _TOKEN_RE = re.compile(r"[a-zñ0-9]+")
 
@@ -349,6 +354,7 @@ INSUMO_CLASSES = {k: (label, i) for i, (k, label) in enumerate((
     ("granel", "Materiales a granel y empaques"),
     ("electrico", "Componentes eléctricos y electrónicos"),
     ("vehiculo", "Repuestos de moto y carro por modelo"),
+    ("oficio", "Ferretería y herramientas de oficio"),
 ), start=1)}
 #: Motorcycle brands and models (strong tokens: a word of Spanish would be ambiguous: «best», «hero», «viva»).
 MOTO_MODELS = _set("""
@@ -449,7 +455,8 @@ def vehicle_model(ws: Sequence[str]) -> str | None:
     return None
 
 
-def insumo_of(title: str | None, category: str | None = None, *, vehicle: bool = True) -> tuple[str, str] | None:
+def insumo_of(title: str | None, category: str | None = None, *, vehicle: bool = True,
+              oficio: bool = False) -> tuple[str, str] | None:
     """``(class, reason)`` of a B2B supply (a key of :data:`INSUMO_CLASSES`) or None. Pure.
 
     * ``repuestos``: a part noun first (tapa, válvula, inducido, pistón, carburador, cuchilla, yoyo …) with the machine
@@ -461,7 +468,8 @@ def insumo_of(title: str | None, category: str | None = None, *, vehicle: bool =
     * ``granel``: wicker, wire, resin, putty, packaging (papel burbuja, bolsas de seguridad, etiquetas térmicas) and
       rolls sold by length («x 50 metros»).
     * ``vehiculo``: a part that fits one motorcycle or car model («guarda cadena NKD», «bomba trasera DR 160», «filtro
-      aceite Twister 300»); accessories for any bike (lights, grips, helmets) are not."""
+      aceite Twister 300»); accessories for any bike (lights, grips, helmets) are not.
+    * ``oficio`` (``oficio=True``, tipo-v2.1): see :func:`oficio_of`."""
     ws = tokens(title)
     if not ws:
         return None
@@ -511,6 +519,64 @@ def insumo_of(title: str | None, category: str | None = None, *, vehicle: bool =
     for i, w in enumerate(ws[:-1]):
         if w == "x" and ws[i + 1].isdigit() and int(ws[i + 1]) >= 25 and i + 2 < len(ws) and ws[i + 2] in _BULK_LENGTH:
             return "granel", f"x {ws[i + 1]} {ws[i + 2]}"
+    return oficio_of(title, category) if oficio else None
+
+
+# ── «oficio»: hardware-store and trade items (tipo-v2.1) ─────────────────────
+#: Categories where the trade vocabulary applies (folded): «pala», «disco», «cinta», «rodillo» or «sellador» mean
+#: something else in Belleza, Cocina or Sex Shop (the first measure without this gate hit 144 beauty rows).
+OFICIO_CATEGORIES = frozenset({"herramientas", "ferreteria y cacharro", "ferreteria"})
+#: First content noun of a trade item: field tools, abrasives, welding, paints and sealants, fasteners, measuring and
+#: marking, machine accessories (plate, tank, bell, chain bar of a brush cutter or cutting machine), site consumables.
+#: Hand-tool sets (alicates, llaves, destornilladores, copas, raches, brocas) are NOT here: they are sold to the home
+#: handyman by ad («kit de herramientas 46 piezas»), the owner voted «sí» on drills and laser levels (30 Sep).
+OFICIO_HEADS = _set("""
+disco discos lija lijas piedra piedras muela muelas serrucho serruchos segueta seguetas
+pala palas pico picos azadon azadones machete machetes rastrillo rastrillos carretilla carretillas balde baldes hacha
+hachas barreton mazo mazos almadana llana llanas espatula espatulas brocha brochas rodillo rodillos
+cautin cautines soldadura electrodo electrodos careta caretas remachadora remachadoras
+aerosol lubricante lubricantes silicona sellador masilla estuco pintura thinner desengrasante antioxidante grasa
+esmalte pegacor fragua vinipel espuma teja buril
+tornillo tornillos clavo clavos puntilla puntillas tuerca tuercas arandela arandelas chazo chazos abrazadera
+abrazaderas amarre amarres angulos perfil acople acoples grapa grapas remache remaches cinta cintas
+flexometro tiralinea tiralineas escuadra plomada cincel cortafrio
+sonda fumigadora fumigadoras guadana guadanadora
+placa tanque transmision campana carcasa cubierta arnes cabo espada rodachin sifon rejilla cazuela cuchilla
+cuchillas
+""")
+#: A consumer product with a hook that sells by ad: cordless, rechargeable, laser, smart, solar, portable gadgets
+#: and DIY for the home. Never «oficio» (the hero protection of ``tipo-v2`` applies on top: :func:`has_hero_hook`).
+OFICIO_PROTECT = _set("""
+inalambrico inalambrica inalambricos inalambricas recargable recargables bateria baterias laser digital inteligente
+smart usb solar led bluetooth wifi portatil vacio hogar casa bricolaje diy pared reparador reparadora reparar arreglar
+goteras impermeabilizante epoxica pegamento moto motos butil destapa caneria cadena flex
+""")
+#: Agro-forestry machines and their accessories: the cordless / battery word is the machine's, not a gadget's.
+OFICIO_MACHINES = _set("guadana guadanadora fumigadora motosierra")
+
+
+def oficio_protected(title: str | None) -> bool:
+    """A title that is a consumer gadget or has a hero hook: never «oficio» (the agro-forestry machines keep their
+    battery word: :data:`OFICIO_MACHINES`). Pure."""
+    ws = tokens(title)
+    if has_hero_hook(title):
+        return True
+    head = (_first_content(ws, n=1) or [None])[0]
+    return bool(set(ws) & OFICIO_PROTECT) and head not in OFICIO_MACHINES
+
+
+def oficio_of(title: str | None, category: str | None = None) -> tuple[str, str] | None:
+    """``("oficio", reason)`` for a hardware-store or trade item (field tool, abrasive, welding, sealant, fastener,
+    measuring tool, machine accessory) in a hardware category, else None. Pure. A protected title
+    (:func:`oficio_protected`) is never «oficio»."""
+    if fold(category) not in OFICIO_CATEGORIES:
+        return None
+    ws = tokens(title)
+    if not ws or oficio_protected(title):
+        return None
+    head = (_first_content(ws, n=1) or [None])[0]
+    if head in OFICIO_HEADS:
+        return "oficio", f"herramienta o material de oficio: {head}"
     return None
 
 
@@ -791,6 +857,8 @@ def decide_cluster(member_rows: Sequence[int], *, title: str | None, category: s
     veh = bool(cfg.get("vehicle_parts", True))
     ins = majority([insumos[r][0] if insumos[r] else None for r in member_rows]) if n else (
         (insumo_of(title, category, vehicle=veh) or (None,))[0])
+    if ins == "oficio" and oficio_protected(title):
+        ins = None  # the cluster's own title is a consumer gadget: the members' vote does not override it (H-671)
     if ins:
         why = next((insumos[r][1] for r in member_rows if insumos[r] and insumos[r][0] == ins), None) if n else \
             (insumo_of(title, category, vehicle=veh) or (None, None))[1]
@@ -877,7 +945,8 @@ def measure(build: str, cfg: Mapping = TYPE_V2, *, identity_version: str | None 
     t1 = time.monotonic()
     families = [family_of(t, c) for t, c in zip(uni.titles, cats)]
     veh = bool(cfg.get("vehicle_parts", True))
-    insumos = [insumo_of(t, c, vehicle=veh) for t, c in zip(uni.titles, cats)]
+    ofi = bool(cfg.get("oficio", False))
+    insumos = [insumo_of(t, c, vehicle=veh, oficio=ofi) for t, c in zip(uni.titles, cats)]
     agro_ids = agro_suppliers(uni.identities.tolist(), insumos, min_items=int(cfg.get("agro_supplier_min", 10)),
                               min_share=float(cfg.get("agro_supplier_share", 0.25))) \
         if cfg.get("agro_supplier_min") else set()
