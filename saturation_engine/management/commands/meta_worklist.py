@@ -26,7 +26,7 @@ COLUMNS = ("puesto", "categoria", "titulo", "consulta", "url_biblioteca", "clust
 
 
 def pending_cards(api: str, *, n: int, skip: int = 0, params: dict | None = None, per_page: int = 96,
-                  max_pages: int = 40, timeout: float = 180, session=requests) -> list[dict]:
+                  max_pages: int = 40, timeout: float = 900, session=requests) -> list[dict]:
     """Los ``n`` primeros ganadores de ``?orden=exito`` sin sonda (tras saltar ``skip`` pendientes), sin repetir
     consulta. ``puesto`` es la posición en la lista «éxito» completa, no entre los pendientes."""
     base = {"orden": "exito", "scope": "todos", "exclude_catalog": "1", "deliverable": "1",

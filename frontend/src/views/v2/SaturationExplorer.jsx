@@ -4,6 +4,7 @@
 // frente a productos parecidos y un puntaje. D-472 (a): el precio sugerido del proveedor (y la «ganancia» que sale de
 // él) suele estar inflado: se muestra como dato secundario «no verificado» y ya no es filtro ni orden por defecto.
 import { Users, ShieldCheck, TrendingUp, Package, Info, Star, AlertTriangle, Layers, LayoutGrid, Search, Tag } from 'lucide-react'
+import { MetaProbe } from './MetaProbe.jsx'
 import { Img, fmtN, money, pct, plural, dominioLabel, GATE_LABEL, VigenciaBadge } from './shared.jsx'
 
 export const MAX_SUPPLIERS = [1, 2, 3, 4]
@@ -423,6 +424,7 @@ export function ExplorerCard({ w, m, onOpen, onOpenGroup, nivelBadge, showExito 
   const failed = x.gate_failed || []
   const signals = Object.entries(x.signals || {}).filter(([, v]) => v).map(([k]) => SIGNAL_LABEL[k] || k)
   return (
+    <div className="sx-card-wrap">
     <button className="card v2-card sx-card" onClick={() => onOpen(w.cluster_id)}>
       <div className="thumb">
         <Img src={w.image} alt={w.canonical_title} />
@@ -511,5 +513,8 @@ export function ExplorerCard({ w, m, onOpen, onOpenGroup, nivelBadge, showExito 
         </div>
       </div>
     </button>
+    {/* sonda de pauta en Meta (meta-v0, D-670…D-674): fuera del <button> de la tarjeta para que el formulario funcione */}
+    <MetaProbe meta={w.meta} clusterId={w.cluster_id} buildVersion={w.build_version} />
+    </div>
   )
 }
