@@ -235,7 +235,9 @@ class StoreFetcher:
             with self.session.get(url, timeout=self.timeout, stream=True, allow_redirects=True,
                                   headers={"Accept": "application/json" if accept_json else "text/html"}) as r:
                 body = r.raw.read(MAX_BYTES, decode_content=True) or b""
-                enc = r.encoding or "utf-8"
+                # requests supone ISO-8859-1 cuando la cabecera no trae charset: casi todas las tiendas son UTF-8
+                ctype = (r.headers.get("Content-Type") or "").lower()
+                enc = r.encoding if r.encoding and "charset" in ctype else "utf-8"
                 return r.status_code, body.decode(enc, errors="replace"), dict(r.headers)
         except requests.RequestException as e:
             return None, f"{type(e).__name__}: {e}", {}
