@@ -48,6 +48,11 @@ def _gate_value(key: str):
                 FloatField())
 
 
+#: ``?orden=`` values: only the orden «éxito» exito-v0 (agente-exito, D-646 propuesta); it never changes the default.
+EXITO_ORDENES = ("exito",)
+#: Hard filter of ``?orden=exito``: it reorders only clusters with 1…this many suppliers seen and the value gate passed.
+EXITO_MAX_SUPPLIERS = 4
+
 #: ``?ordering=`` → ORDER BY. A leading ``-`` flips the default direction.
 ORDERINGS = {
     "score": (F("winner_score").desc(nulls_last=True), F("rank").asc(nulls_last=True)),
@@ -299,6 +304,14 @@ class WinnersV2View(APIView):
         ot = OptionalTables()
         build = resolve_build(request)
         errors: dict[str, str] = {}
+        # Orden «éxito» exito-v0 (agente-exito, propuesta D-646): ?orden=exito (o ?ordering=exito) ordena por
+        # exito_score SOLO dentro de lo que ya pasa los filtros — siempre 1–4 proveedores vistos y compuerta de valor
+        # aprobada, y sin catálogo ni insumos salvo que se pidan (exclude_catalog=0, group_catalog, include_insumo,
+        # type_kind, type_group). Sin ?orden el orden por defecto no cambia.
+        orden = (params.get("orden") or "").strip().lower()
+        if orden and orden not in EXITO_ORDENES:
+            errors["orden"] = f"Valor inválido '{orden}'; use {list(EXITO_ORDENES)}."
+        exito = orden == "exito" or (params.get("ordering") or "").strip().lstrip("-") == "exito"
 
         qs = WinnerV2.objects.select_related("cluster", "cluster__parent")
         # D-531 (H-551, agente-lista): el build se filtra por la columna propia de winners_v2 (indexada,
@@ -494,7 +507,10 @@ class WinnersV2View(APIView):
         # D-515: the winners page shows «héroe» products; ?exclude_catalog=1 drops the catalogue types (they have their
         # own page, /api/v2/catalog/). Rows without a type group (not measured, no title vector) stay. The vista
         # "todos" (D-530) uses the same param — the frontend sends it by default there too, not a second flag.
-        exclude_catalog = (params.get("exclude_catalog") or "").strip().lower() in ("1", "true", "yes")
+        raw_exclude = params.get("exclude_catalog")
+        exclude_catalog = (raw_exclude or "").strip().lower() in ("1", "true", "yes")
+        if exito and raw_exclude is None and not group_catalog and not kinds:
+            exclude_catalog = True  # orden «éxito»: sin catálogo ni insumos por defecto (D-646)
         # tipo-v2 (agente-catalogo-2): exclude_catalog also takes out the insumos (spare parts, agrochemicals, bulk
         # materials) unless ?include_insumo=1; ?exclude_insumo=1 takes them out alone (with the catalogue shown).
         include_insumo = (params.get("include_insumo") or "").strip().lower() in ("1", "true", "yes")
@@ -528,12 +544,15 @@ class WinnersV2View(APIView):
             value_q &= cq
             qs_before_concept = qs_before_concept.filter(cq)
 
-        ordering = (params.get("ordering")
-                   or ("nivel" if todos else ("score" if m is None else "score_m"))).strip()
+        ordering = ("exito" if orden == "exito" else (params.get("ordering")
+                   or ("nivel" if todos else ("score" if m is None else "score_m")))).strip()
         key = ordering.lstrip("-")
-        if key not in ORDERINGS and key not in M_ORDERINGS and key != "nivel":
-            errors["ordering"] = (f"Valor inválido '{ordering}'; use {sorted([*ORDERINGS, *M_ORDERINGS, 'nivel'])} "
-                                  "(prefijo '-' invierte; 'nivel' no admite '-').")
+        if key not in ORDERINGS and key not in M_ORDERINGS and key not in ("nivel", "exito"):
+            errors["ordering"] = (f"Valor inválido '{ordering}'; use "
+                                  f"{sorted([*ORDERINGS, *M_ORDERINGS, 'nivel', 'exito'])} "
+                                  "(prefijo '-' invierte; 'nivel' y 'exito' no admiten '-').")
+        elif key == "exito" and ordering.startswith("-"):
+            errors["ordering"] = "'exito' no admite orden invertido."
         elif key == "nivel":
             if not todos:
                 errors["ordering"] = "'nivel' ordena la vista «todos»: requiere scope=todos."
@@ -543,7 +562,16 @@ class WinnersV2View(APIView):
             errors["ordering"] = f"'{key}' ordena por P(S ≤ m): requiere max_suppliers."
         if errors:
             return Response(errors, status=400)
-        if key == "nivel":
+        if key == "exito":
+            # D-646 (propuesta): reordena solo lo que ya pasa los filtros; aquí se añade la restricción dura (1–4
+            # proveedores vistos, compuerta de valor aprobada). Desempates: visto en el censo, menos saturado (nivel de
+            # la vista «todos»), menos proveedores del concepto, más vendibilidad vend-v1, más valor.
+            qs = qs.filter(gate_passed=True, n_suppliers__gte=1, n_suppliers__lte=EXITO_MAX_SUPPLIERS)
+            qs = qs.annotate(x_vig=_vigencia_rank_expr(), x_lvl=_level_expr(), x_conc=_concept_rank_expr())
+            order = (F("exito_score").desc(nulls_last=True), F("x_vig").asc(), F("x_lvl").asc(), F("x_conc").asc(),
+                     F("sellability_score").desc(nulls_last=True), F("value_score").desc(nulls_last=True),
+                     F("n_suppliers").asc(nulls_last=True))
+        elif key == "nivel":
             # banda de riesgo de la vista propia de cada fila (o P(S≤4) en «alta») + value_score: la misma forma
             # de score_m/winner_score_v2 (§12.3), pero leída en el nivel de cada clúster, no en un m fijo.
             # x_type (competencia del tipo, D-505): dentro del mismo nivel, menos competencia de tipo primero —
@@ -594,6 +622,12 @@ class WinnersV2View(APIView):
 
         meta = {"build_version": build, "ordering": ordering, "ranking_version": ranking,
                 "explorer_version": explorer, "max_suppliers": m}
+        # orden «éxito» exito-v0 (D-646, propuesta): versión del build (None = score_exito nunca corrió en él)
+        meta["exito_version"] = (WinnerV2.objects.filter(build_version=build, exito_version__isnull=False)
+                                 .values_list("exito_version", flat=True).first() if build else None)
+        if key == "exito":
+            meta["orden"] = "exito"
+            meta["exito_filtros"] = {"gate_passed": True, "min_suppliers": 1, "max_suppliers": EXITO_MAX_SUPPLIERS}
         if todos:
             meta["scope"] = "todos"
         if m is not None or (params.get("explorer_counts") or "").strip() in ("1", "true"):

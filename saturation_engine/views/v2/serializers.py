@@ -228,6 +228,8 @@ class WinnerDetailSerializer(WinnerMiniSerializer):
     # vendibilidad vend-v1 (agente-senales, propuesta): {version, score, stock, private, price, category, breakdown};
     # None = build no medido (score_sellability). Solo informativa: no cambia el orden ni los filtros.
     sellability = serializers.DictField(allow_null=True, required=False)
+    # orden «éxito» exito-v0 (agente-exito, propuesta): {version, score, por_que, breakdown}; None = no medido
+    exito = serializers.DictField(allow_null=True, required=False)
     trends = TrendsSerializer(allow_null=True, required=False)  # Google Trends tr-v1 (D-620…D-624)
 
 
@@ -315,6 +317,8 @@ class WinnerCardSerializer(serializers.Serializer):
     last_seen_max = serializers.DateTimeField(allow_null=True, required=False)
     # vendibilidad vend-v1 (agente-senales, propuesta); None = build no medido. No cambia el orden ni los filtros.
     sellability = serializers.DictField(allow_null=True, required=False)
+    # orden «éxito» exito-v0 (agente-exito, propuesta): {version, score, por_que, breakdown}; None = no medido
+    exito = serializers.DictField(allow_null=True, required=False)
     # Google Trends tr-v1 (agente-tendencias, D-620…D-624); None = no query of the winner was measured
     trends = TrendsSerializer(allow_null=True, required=False)
 
