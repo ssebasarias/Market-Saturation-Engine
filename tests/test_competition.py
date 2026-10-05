@@ -137,10 +137,12 @@ def test_store_fetcher_reads_product_js_and_meta_respecting_robots():
         "robots.txt": _Resp(200, "User-agent: *\nDisallow: /checkout\n"),
         "/products/corrector.js": _Resp(200, json.dumps(product)),
         "/meta.json": _Resp(200, json.dumps({"country": "CO", "currency": "COP", "name": "Tienda"})),
+        "/products/corrector": _Resp(200, "<html>producto</html>"),
     })
     f = StoreFetcher(session=s, sleep=lambda x: None)
     out = f.inspect("https://tienda.co/products/corrector", ["corrector", "postura"])
     assert out["platform"] == "shopify" and out["via"] == "product.js"
+    assert out["pixels"] == {"meta": False, "tiktok": False, "meta_ids": [], "tiktok_ids": []}
     assert out["products"][0]["price"] == 69900 and out["country"] == "CO" and out["currency"] == "COP"
     # robots.txt que lo prohíbe: no se pide la página
     s2 = _Session({"robots.txt": _Resp(200, "User-agent: *\nDisallow: /\n")})
@@ -231,13 +233,15 @@ class _FakeFetcher:
     def inspect(self, url, words):
         if "shop1" in url:
             return {"url": url, "domain": "shop1.co", "platform": "shopify", "country": "CO", "currency": "COP",
-                    "via": "product.js", "error": None,
+                    "via": "product.js", "error": None, "status": "ok",
+                    "pixels": {"meta": True, "tiktok": False, "meta_ids": ["1"], "tiktok_ids": []},
                     "products": [{"title": "Corrector de postura", "price": 79900, "url": url, "image": None}]}
         if "shop2" in url:
             return {"url": url, "domain": "shop2.com", "platform": "woocommerce", "country": None, "currency": "COP",
                     "via": "jsonld", "error": None,
                     "products": [{"title": "Faja reductora", "price": 59900, "url": url, "image": None}]}
-        return {"url": url, "domain": "x", "platform": None, "products": [], "error": "HTTP 403"}
+        return {"url": url, "domain": "shop3.co", "platform": None, "products": [], "error": "HTTP 402",
+                "status": "cerrada"}
 
     def get_image(self, url):
         return None
@@ -265,6 +269,8 @@ def test_scan_product_counts_matching_cop_stores_only():
     assert block["competitors"][0]["domain"] == "shop1.co" and block["pricing"]["cost"] == 20000
     assert cs.market_block({**scan, "status": "bloqueado"}, comps, 20000) is None
     assert "1 tiendas (1 Shopify)" in cs.market_line(block)
+    assert scan["n_meta_pixel"] == 1 and block["n_meta_pixel"] == 1 and block["competitors"][0]["has_meta_pixel"]
+    assert block["n_closed_stores"] == 1 and "píxel Meta 1" in cs.market_line(block)
 
 
 def test_best_per_domain_ignores_other_currencies_and_odd_prices():
@@ -298,7 +304,8 @@ class CompetitionApiTests(V2Base):
             {"url": "https://a.co/products/f", "domain": "a.co", "platform": "shopify", "is_shopify": True,
              "country": "CO", "currency": "COP", "title": "Fuente de agua gatos", "price": 129900.0,
              "compare_at": 159900.0, "available": True, "image_url": None, "title_cos": 0.88,
-             "phash_hamming": None, "match": "mismo", "via": "product.js", "source_query": "q"},
+             "phash_hamming": None, "match": "mismo", "via": "product.js", "source_query": "q",
+             "has_meta_pixel": True, "has_tiktok_pixel": True, "pixel_ids": {"meta": ["9"], "tiktok": []}},
             {"url": "https://b.com.co/f", "domain": "b.com.co", "platform": "woocommerce", "is_shopify": False,
              "country": None, "currency": "COP", "title": "Fuente para mascotas", "price": 109900.0,
              "compare_at": None, "available": True, "image_url": None, "title_cos": 0.83,
@@ -316,6 +323,7 @@ class CompetitionApiTests(V2Base):
         card = {c["cluster_id"]: c for c in d["results"]}[self.c_fountain.pk]
         m = card["market"]
         assert m["n_competitors"] == 2 and m["n_shopify"] == 1 and m["n_similar"] == 1
+        assert m["n_meta_pixel"] == 1 and m["n_tiktok_pixel"] == 1
         assert m["price_min"] == 109900 and m["price_max"] == 129900 and m["price_median"] == 119900
         assert m["pricing"]["cost"] == 30000  # costo actual del ganador, no el de la búsqueda
         assert m["pricing"]["label"] in ("competitivo", "margen_bajo", "no_rentable")
@@ -365,3 +373,32 @@ def test_serp_file_engine(tmp_path):
         {"url": "https://a.co/products/x", "title": "Corrector", "snippet": ""}]
     with pytest.raises(SearchError):
         c.search("otra")
+
+
+def test_detect_pixels_classic_and_shopify_apps():
+    from saturation_engine.services.competition.stores import detect_pixels
+
+    classic = "<script>!function(f){}(window,'https://connect.facebook.net/en_US/fbevents.js');fbq('init', '123456789012');</script>"
+    p = detect_pixels(classic)
+    assert p["meta"] and p["meta_ids"] == ["123456789012"] and not p["tiktok"]
+    shopify = ('webPixelsConfigList":[{"id":"1","configuration":"{\\"pixel_id\\":\\"2866280913750252\\",'
+               '\\"pixel_type\\":\\"facebook_pixel\\"}"},{"id":"2","configuration":"{\\"pixelCode\\":'
+               '\\"CSRRAPBC77UAMB3VSGJG\\"}"}]')
+    p = detect_pixels(shopify)
+    assert p["meta"] and p["meta_ids"] == ["2866280913750252"]
+    assert p["tiktok"] and p["tiktok_ids"] == ["CSRRAPBC77UAMB3VSGJG"]
+    assert detect_pixels("<html>sin pixel</html>") == {"meta": False, "tiktok": False, "meta_ids": [],
+                                                        "tiktok_ids": []}
+    p = detect_pixels('<script src="https://analytics.tiktok.com/i18n/pixel/events.js"></script>')
+    assert p["tiktok"] and not p["meta"]
+
+
+def test_store_status_and_closed_store():
+    from saturation_engine.services.competition.stores import store_status
+
+    assert store_status(402) == "cerrada" and store_status(429) == "bloqueada"
+    assert store_status(None, "ConnectionError: NameResolutionError(...)") == "sin_dns"
+    s = _Session({"robots.txt": _Resp(402, "")})
+    f = StoreFetcher(session=s, sleep=lambda x: None)
+    out = f.inspect("https://cerrada.co/products/x", ["x"])
+    assert out["status"] == "cerrada" and out["products"] == []

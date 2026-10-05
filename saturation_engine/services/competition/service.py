@@ -119,9 +119,15 @@ def scan_product(cand: Mapping, search, fetcher: StoreFetcher, embedder: CachedE
     targets = pick_store_urls(serp, cfg["max_stores_per_product"])
     qwords = content_words(" ".join([short_title(title, 10), cand.get("concept") or ""]))
     comps: list[dict] = []
+    stores: list[dict] = []
     for url, q in targets:
         info = fetcher.inspect(url, qwords)
         prods = info["products"]
+        px = info.get("pixels")
+        stores.append({"domain": info["domain"], "url": url, "platform": info.get("platform"),
+                       "status": info.get("status") or ("ok" if prods else "error"), "error": info.get("error"),
+                       "meta": px["meta"] if px else None, "tiktok": px["tiktok"] if px else None,
+                       "n_products": len(prods)})
         if info.get("error") and not prods:
             log(f"  {info['domain']}: {info['error']}")
         if not prods:
@@ -140,6 +146,8 @@ def scan_product(cand: Mapping, search, fetcher: StoreFetcher, embedder: CachedE
                 "available": p.get("available"), "image_url": p.get("image"),
                 "title_cos": round(cos, 4) if cos is not None else None, "phash_hamming": ham,
                 "match": classify(cos, ham, cfg), "via": info.get("via"), "source_query": q,
+                "has_meta_pixel": px["meta"] if px else None, "has_tiktok_pixel": px["tiktok"] if px else None,
+                "pixel_ids": {"meta": px["meta_ids"], "tiktok": px["tiktok_ids"]} if px else None,
             })
         best = max((c for c in comps if c["domain"] == info["domain"]), key=lambda c: c["title_cos"] or 0,
                    default=None)
@@ -159,6 +167,7 @@ def scan_product(cand: Mapping, search, fetcher: StoreFetcher, embedder: CachedE
         "error": None, "title": title, "cost": cand.get("cost"), "queries": queries, "serp": serp,
         "n_results": len(urls), "n_candidates": len(targets), "n_stores_checked": len(targets),
         "n_competitors": summary["n_competitors"], "n_shopify": summary["n_shopify"],
+        "n_meta_pixel": summary["n_meta_pixel"], "n_tiktok_pixel": summary["n_tiktok_pixel"], "stores": stores,
         "n_requests": (search.n_requests - n0s) + (fetcher.n_requests - n0f),
     }
     return scan, uniq
@@ -184,6 +193,8 @@ def summarize(comps: Iterable[Mapping], cfg: Mapping = COMP_V0) -> dict:
     similar = {c["domain"] for c in comps if c.get("match") == "parecido"} - {c["domain"] for c in best}
     return {
         "n_competitors": len(best), "n_shopify": sum(1 for c in best if c.get("is_shopify")),
+        "n_meta_pixel": sum(1 for c in best if c.get("has_meta_pixel")),
+        "n_tiktok_pixel": sum(1 for c in best if c.get("has_tiktok_pixel")),
         "n_similar": len(similar),
         "price_min": min(prices) if prices else None, "price_median": median(prices) if prices else None,
         "price_max": max(prices) if prices else None, "best": best,
@@ -242,10 +253,15 @@ def market_block(scan, comps: Sequence[Mapping], cost: float | None, cfg: Mappin
     return {
         "version": get("version"), "engine": get("engine"), "fetched_at": get("fetched_at"),
         "n_competitors": s["n_competitors"], "n_shopify": s["n_shopify"], "n_similar": s["n_similar"],
+        # señal automática de pauta (D-667): competidores con píxel de Meta / TikTok en su HTML público
+        "n_meta_pixel": s["n_meta_pixel"], "n_tiktok_pixel": s["n_tiktok_pixel"],
+        # tiendas halladas que ya cerraron (Shopify 402) o cuyo dominio no resuelve: competencia que no aguantó
+        "n_closed_stores": sum(1 for x in (get("stores") or []) if x.get("status") in ("cerrada", "sin_dns")),
         "no_competitors": s["n_competitors"] == 0,
         "price_min": s["price_min"], "price_median": s["price_median"], "price_max": s["price_max"],
         "competitors": [{k: c.get(k) for k in ("domain", "price", "compare_at", "url", "title", "platform",
-                                                "is_shopify", "title_cos", "phash_hamming")}
+                                                "is_shopify", "title_cos", "phash_hamming", "has_meta_pixel",
+                                                "has_tiktok_pixel")}
                         for c in s["best"][:5]],
         "pricing": pricing,
         "queries": list(get("queries") or []),
@@ -259,13 +275,14 @@ def market_blocks(product_costs: Mapping[int, float | None], cfg: Mapping = COMP
     pids = [p for p in product_costs if p is not None]
     if not pids:
         return {}
-    scans = {s.product_id: s for s in MarketScan.objects.filter(product_id__in=pids, version=cfg["version"])}
+    scans = {s.product_id: s for s in MarketScan.objects.filter(product_id__in=pids, version=cfg["version"])
+             .defer("serp")}
     comps: dict[int, list[dict]] = {}
     ok_ids = [s.pk for s in scans.values() if s.status == "ok"]
     if ok_ids:
         for c in MarketCompetitor.objects.filter(scan_id__in=ok_ids, match="mismo").values(
                 "product_id", "domain", "price", "compare_at", "url", "title", "platform", "is_shopify",
-                "title_cos", "phash_hamming", "match", "currency", "country"):
+                "title_cos", "phash_hamming", "match", "currency", "country", "has_meta_pixel", "has_tiktok_pixel"):
             comps.setdefault(c["product_id"], []).append(c)
         # «parecido» solo cuenta cuántos dominios hay: una consulta agregada basta
         for pid, dom in MarketCompetitor.objects.filter(scan_id__in=ok_ids, match="parecido").values_list(
@@ -284,6 +301,8 @@ def market_line(block: Mapping | None) -> str | None:
     else:
         head = (f"{block['n_competitors']} tiendas ({block['n_shopify']} Shopify) a "
                 f"${block['price_min']:,.0f}–${block['price_max']:,.0f}")
+    if block.get("n_meta_pixel") or block.get("n_tiktok_pixel"):
+        head += f" · píxel Meta {block.get('n_meta_pixel', 0)}, TikTok {block.get('n_tiktok_pixel', 0)}"
     if p:
         head += f" · sugerido ${p['suggested_price']:,.0f} (margen {p['margin_pct'] * 100:.0f} %)"
     return head.replace(",", ".")

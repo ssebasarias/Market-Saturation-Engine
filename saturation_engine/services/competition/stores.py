@@ -214,6 +214,7 @@ class StoreFetcher:
     _last: float = field(default=0.0, repr=False)
     _robots: dict = field(default_factory=dict, repr=False)
     _meta: dict = field(default_factory=dict, repr=False)
+    _down: dict = field(default_factory=dict, repr=False)
 
     def __post_init__(self) -> None:
         if self.session is None:
@@ -263,7 +264,9 @@ class StoreFetcher:
         if rp is None:
             rp = robotparser.RobotFileParser()
             status, text, _ = self._get(origin + "/robots.txt")
-            if status is None or status >= 500 or status in (401, 403):
+            if status is None or status == 402:  # sin DNS / sin conexión, o tienda Shopify cerrada
+                self._down[origin] = store_status(status, text)
+            if status is None or status >= 500 or status in (401, 402, 403):
                 rp.disallow_all = True
             elif status >= 400:
                 rp.allow_all = True
@@ -296,24 +299,36 @@ class StoreFetcher:
 
     # ── una URL de resultado ────────────────────────────────────────────────────
     def inspect(self, url: str, query_words: list[str]) -> dict:
+        """Productos, plataforma, país/moneda, píxeles y estado de la tienda de una URL de resultado."""
         p = urlparse(url)
         origin = f"{p.scheme}://{p.netloc}"
         out = {"url": url, "domain": registrable_domain(p.hostname or ""), "platform": None, "products": [],
-               "country": None, "currency": None, "error": None, "via": None}
+               "country": None, "currency": None, "error": None, "via": None, "status": "ok", "pixels": None}
         handle = shopify_handle(url)
+        prod = None
         if handle:
             data, err = self._json(f"{origin}/products/{handle}.js")
             prod = parse_shopify_js(data, origin) if data else None
             if prod:
                 out.update(platform="shopify", products=[prod], via="product.js")
-                self._add_meta(out, origin)
-                return out
         if not self.allowed(url):
-            out["error"] = "robots"
+            down = self._down.get(origin)
+            out["error"] = out["error"] or down or "robots"
+            out["status"] = "ok" if prod else (down or "robots")
+            if prod:
+                self._add_meta(out, origin)
             return out
         status, text, headers = self._get(url)
         if status != 200:
-            out["error"] = f"HTTP {status}" if status else text[:120]
+            out["status"] = store_status(status, text)
+            if not prod:
+                out["error"] = f"HTTP {status}" if status else text[:120]
+                return out
+            self._add_meta(out, origin)
+            return out
+        out["pixels"] = detect_pixels(text)
+        if prod:
+            self._add_meta(out, origin)
             return out
         out["platform"] = detect_platform(text, headers)
         if out["platform"] == "shopify":
@@ -340,3 +355,39 @@ class StoreFetcher:
         m = self.shop_meta(origin)
         out["country"], out["currency"] = m.get("country"), m.get("currency")
         out["shop_name"] = m.get("name")
+
+
+def store_status(status: int | None, text: str = "") -> str:
+    """``cerrada``: Shopify responde 402 cuando la tienda dejó de pagar o se pausó; ``sin_dns``: el dominio ya no
+    resuelve (tiendas de dropshipping que cierran); ``bloqueada``: 401/403/429; ``error``: lo demás."""
+    if status == 402:
+        return "cerrada"
+    if status is None and ("NameResolution" in text or "getaddrinfo" in text or "Failed to resolve" in text):
+        return "sin_dns"
+    if status in (401, 403, 429):
+        return "bloqueada"
+    return "error" if status != 200 else "ok"
+
+
+# ── píxeles de anuncios (HTML público) ──────────────────────────────────────────
+_META_PIXEL = (re.compile(r"fbq\(\s*['\"]init['\"]\s*,\s*['\"](\d{6,20})"),
+               re.compile(r'pixel_id\\?"\s*:\s*\\?"(\d{6,20})\\?"\s*,\s*\\?"pixel_type\\?"\s*:\s*\\?"facebook_pixel'))
+_META_MARKS = ("fbq(", "fbevents.js", "facebook_pixel")
+_TIKTOK_PIXEL = (re.compile(r"ttq\.load\(\s*['\"]([A-Z0-9]{8,30})"),
+                 re.compile(r'pixelCode\\?"\s*:\s*\\?"([A-Z0-9]{8,30})'))
+_TIKTOK_MARKS = ("analytics.tiktok.com", "ttq.load(", "pixelcode")
+
+
+def detect_pixels(html: str) -> dict:
+    """Píxel de Meta y de TikTok en el HTML público de una página (D-667, propuesta).
+
+    Meta: el código clásico (``fbq(``, ``connect.facebook.net/…/fbevents.js``) o la configuración de la app «Facebook &
+    Instagram» de Shopify (``"pixel_type":"facebook_pixel"`` en ``webPixelsConfigList``, sin ``fbq`` en la página).
+    TikTok: ``analytics.tiktok.com`` / ``ttq.load(`` o la app de Shopify (``"pixelCode"``). Solo se lee la página que
+    ya se pidió; nada de la Biblioteca de anuncios de Meta (sus términos prohíben automatizarla)."""
+    low = html.lower()
+    meta_ids = sorted({m for rx in _META_PIXEL for m in rx.findall(html)})
+    tt_ids = sorted({m for rx in _TIKTOK_PIXEL for m in rx.findall(html)})
+    return {"meta": bool(meta_ids) or any(k in low for k in _META_MARKS),
+            "tiktok": bool(tt_ids) or any(k in low for k in _TIKTOK_MARKS),
+            "meta_ids": meta_ids[:5], "tiktok_ids": tt_ids[:5]}

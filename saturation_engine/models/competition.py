@@ -20,7 +20,7 @@ class MarketScan(models.Model):
     version = models.CharField(max_length=16)
     cluster_id = models.BigIntegerField(null=True, blank=True)
     build_version = models.CharField(max_length=32, null=True, blank=True)
-    engine = models.CharField(max_length=16)
+    engine = models.CharField(max_length=32)  # ddg / brave / file:<origen>
     status = models.CharField(max_length=16, choices=STATUS_CHOICES)
     error = models.TextField(null=True, blank=True)
     title = models.TextField(null=True, blank=True)  # título canónico del clúster al buscar
@@ -33,6 +33,13 @@ class MarketScan(models.Model):
     n_stores_checked = models.IntegerField(default=0)
     n_competitors = models.IntegerField(default=0)  # tiendas distintas con el mismo producto, en COP
     n_shopify = models.IntegerField(default=0)  # … de ellas, Shopify
+    # … de ellas, con píxel de Meta (``fbq(``, ``fbevents.js``, ``facebook_pixel`` de Shopify) o de TikTok
+    # (``analytics.tiktok.com``, ``ttq.load``, ``pixelCode``) en el HTML público: probablemente pautan.
+    n_meta_pixel = models.IntegerField(default=0)
+    n_tiktok_pixel = models.IntegerField(default=0)
+    # Cada tienda visitada: [{domain, url, platform, status (ok / cerrada / sin_dns / robots / error), error, meta,
+    # tiktok, n_products}]. Las tiendas Shopify cerradas (HTTP 402) y los dominios que ya no resuelven también cuentan.
+    stores = models.JSONField(default=list, blank=True)
     n_requests = models.IntegerField(default=0)
     fetched_at = models.DateTimeField(default=timezone.now)
 
@@ -74,6 +81,10 @@ class MarketCompetitor(models.Model):
     phash_hamming = models.IntegerField(null=True, blank=True)  # mínima con las fotos del clúster
     match = models.CharField(max_length=12, choices=MATCH_CHOICES)
     via = models.CharField(max_length=24, null=True, blank=True)  # product.js / products.json / jsonld / og
+    # Píxeles en el HTML público de la tienda (None = la página no se pudo leer); ids para agrupar tiendas de un dueño.
+    has_meta_pixel = models.BooleanField(null=True, blank=True)
+    has_tiktok_pixel = models.BooleanField(null=True, blank=True)
+    pixel_ids = models.JSONField(null=True, blank=True)  # {"meta": [...], "tiktok": [...]}
     source_query = models.TextField(null=True, blank=True)
     fetched_at = models.DateTimeField(default=timezone.now)
 

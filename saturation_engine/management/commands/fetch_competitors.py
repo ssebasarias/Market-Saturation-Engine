@@ -12,7 +12,10 @@ precio sugerido con margen (agente-competencia; H-680…H-689, D-660…D-669; ``
     py manage.py fetch_competitors --build cv2.9 --top 50 --orden exito --engine brave
 
 Candidatos: la misma lista que da ``/api/v2/winners/`` (la vista se llama en el proceso, sin servidor), con
-``--orden exito`` por defecto. Ritmo: 8–12 s entre búsquedas, 2–4 s entre peticiones a tiendas, ``robots.txt`` de
+``--orden exito`` y solo conceptos no saturados (``--concept-levels low,mid,high,unknown``) por defecto: la cola de
+candidatos con potencial de venta que pidió el dueño (5 oct). Relanzarla cada día busca solo los candidatos nuevos (los
+ya buscados en ``--max-age-days`` se saltan). En cada tienda hallada se leen también los píxeles de Meta y TikTok del
+HTML público (señal de pauta). Ritmo: 8–12 s entre búsquedas, 2–4 s entre peticiones a tiendas, ``robots.txt`` de
 cada tienda respetado y User-Agent honesto. Un bloqueo del buscador (reto anti-bots, 403/429) se guarda como
 ``bloqueado``, espera ``--cooldown`` segundos y sigue; **dos bloqueos seguidos detienen la corrida**. Cada producto se
 guarda al terminarlo: cortar no pierde lo hecho y volver a lanzar salta los ya buscados (``--max-age-days``).
@@ -38,7 +41,7 @@ from saturation_engine.services.competition.search import Blocked, MissingKey, m
 from saturation_engine.services.competition.stores import StoreFetcher
 
 
-def api_cards(build: str | None, top: int, orden: str | None) -> list[dict]:
+def api_cards(build: str | None, top: int, orden: str | None, concept_levels: str | None = None) -> list[dict]:
     """Tarjetas de ``/api/v2/winners/`` llamando a la vista en el proceso (sin servidor HTTP)."""
     from rest_framework.test import APIRequestFactory, force_authenticate
 
@@ -54,6 +57,8 @@ def api_cards(build: str | None, top: int, orden: str | None) -> list[dict]:
             params["build"] = build
         if orden:
             params["orden"] = orden
+        if concept_levels:
+            params["concept_level"] = concept_levels
         req = factory.get("/api/v2/winners/", params)
         force_authenticate(req, user=staff)
         resp = view(req)
@@ -102,6 +107,9 @@ class Command(BaseCommand):
         parser.add_argument("--build", default=None, help="build (defecto: el publicado)")
         parser.add_argument("--top", type=int, default=50)
         parser.add_argument("--orden", default="exito", help="exito | exito_puro | '' (orden por defecto)")
+        parser.add_argument("--concept-levels", default="low,mid,high,unknown",
+                            help="cola por defecto (pedido del dueño, 5 oct): solo conceptos no saturados "
+                                 "(?concept_level=…); '' = sin filtro")
         parser.add_argument("--engine", default=COMP_V0["engine"], choices=("ddg", "brave", "file"))
         parser.add_argument("--serp-file", default=None,
                             help="con --engine file: JSON {engine, queries: {consulta: [{url, title}]}}")
@@ -119,12 +127,13 @@ class Command(BaseCommand):
             cands = data["candidates"] if isinstance(data, dict) else data
         else:
             self.stdout.write(f"pidiendo {o['top']} candidatos a la vista de ganadores (build {o['build'] or 'publicado'},"
-                              f" orden {o['orden'] or 'defecto'})…")
-            cands = candidates_from_cards(api_cards(o["build"], o["top"], o["orden"] or None))
+                              f" orden {o['orden'] or 'defecto'}, concepto {o['concept_levels'] or 'todos'})…")
+            cands = candidates_from_cards(api_cards(o["build"], o["top"], o["orden"] or None,
+                                                    o["concept_levels"] or None))
             if o["save_candidates"]:
                 Path(o["save_candidates"]).parent.mkdir(parents=True, exist_ok=True)
                 Path(o["save_candidates"]).write_text(json.dumps({
-                    "build": o["build"], "top": o["top"], "orden": o["orden"],
+                    "build": o["build"], "top": o["top"], "orden": o["orden"], "concept_levels": o["concept_levels"],
                     "saved_at": time.strftime("%Y-%m-%d %H:%M"), "candidates": cands},
                     ensure_ascii=False, indent=1), encoding="utf-8")
         cands = [c for c in cands if c.get("product_id")]
@@ -179,10 +188,16 @@ class Command(BaseCommand):
                     log(f"  FALLO: {type(e).__name__}: {e}")
                     continue
                 blocks_in_row = 0
-                cs.persist(scan, comps)
+                try:
+                    cs.persist(scan, comps)
+                except Exception as e:  # noqa: BLE001 — no perder la corrida por una fila
+                    stats["fallido"] += 1
+                    log(f"  FALLO al guardar: {type(e).__name__}: {e}")
+                    continue
                 stats["ok"] += 1
                 stats["con_competidores"] += bool(scan["n_competitors"])
-                log(f"  → {scan['n_competitors']} competidores ({scan['n_shopify']} Shopify), "
+                log(f"  → {scan['n_competitors']} competidores ({scan['n_shopify']} Shopify, píxel Meta "
+                    f"{scan['n_meta_pixel']}, TikTok {scan['n_tiktok_pixel']}), "
                     f"{scan['n_candidates']} tiendas vistas, {scan['n_requests']} peticiones")
         finally:
             unloaded = ollama_unload(o["ollama_url"])
