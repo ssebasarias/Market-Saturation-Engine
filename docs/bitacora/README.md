@@ -116,7 +116,10 @@ estaban en D-012 (H-145).
 | agente-exito (orden «probabilidad de éxito» con los votos del Tinder, vendibilidad y saturación) | H-665…H-669 | D-645…D-649 | `docs/evidencia/2026-10-05-exito.md` |
 | agente-insumos-2 (ferretería y repuestos de Herramientas como insumo; aviso de precio anómalo) | H-670…H-674 | D-650…D-654 | `docs/evidencia/2026-10-05-insumos-2.md` |
 | orquestador-05oct | H-675…H-679 | D-655…D-659 | `.claude/HANDOFF.md` |
-| **libres** | **H-155…H-159, H-177…H-179, H-680 en adelante** | **D-090…D-099, D-135…D-139, D-166…D-169, D-660 en adelante** | — |
+| agente-competencia (fase 2: tiendas Shopify que ya venden el producto, precios y precio competitivo con margen real) | H-680…H-689 | D-660…D-669 | `docs/evidencia/2026-10-05-competencia.md` |
+| agente-meta-2 (fase 2: consulta asistida de la Biblioteca de anuncios de Meta y su registro) | H-690…H-694 | D-670…D-674 | `docs/evidencia/2026-10-05-meta.md` |
+| agente-invima (registro sanitario INVIMA de los candidatos de Belleza, Salud y Bienestar) | H-695…H-699 | D-675…D-679 | `docs/evidencia/2026-10-05-invima.md` |
+| **libres** | **H-155…H-159, H-177…H-179, H-700 en adelante** | **D-090…D-099, D-135…D-139, D-166…D-169, D-680 en adelante** | — |
 
 Una sesión nueva pide un rango libre al orquestador (o al dueño) y lo anota en esta tabla **antes** de escribir
 el primer ID. Si dos entradas comparten ID por error (ya pasó con H-003, ver H-146), no se renumera la antigua: se
