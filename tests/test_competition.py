@@ -154,6 +154,9 @@ def test_store_fetcher_reads_product_js_and_meta_respecting_robots():
 def test_short_title_and_queries():
     assert cs.short_title("limpiador higado y vesicula 90 caps") == "limpiador higado y vesicula"
     assert cs.short_title("mascarilla labial glizen x 1") == "mascarilla labial glizen"
+    assert cs.short_title("semillas de jazmin agua luz y mil aromas") == "semillas de jazmin agua luz y mil aromas"
+    assert cs.short_title("semillas de jazmin agua luz y", 5) == "semillas de jazmin agua luz"
+    assert cs.short_title("kit accesorios repuestos guadaña 3 en 1") == "kit accesorios repuestos guadaña"
     qs = cs.build_queries("torox vigorizante 125ml", "vigorizante")
     assert qs == ["torox vigorizante contra entrega colombia", "vigorizante envio gratis colombia"]
     assert cs.build_queries("rebanador de queso", None)[1] == "rebanador de queso envio gratis colombia"

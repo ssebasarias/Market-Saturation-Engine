@@ -32,14 +32,17 @@ from .matching import CachedEmbedder, classify, image_phash, min_hamming
 from .search import Blocked, SearchError
 from .stores import StoreFetcher, content_words, is_excluded, registrable_domain, shopify_handle
 
+_CONNECTORS = frozenset("de del la las el los y o e en con para por sin un una al a x su sus".split())
 _UNITS = frozenset("caps capsulas cápsulas tabletas unidades uni und u ml gr g mg kg cm mm pcs piezas sobres".split())
 _NOISE = re.compile(r"^(x?\d+([.,]\d+)?(ml|gr|g|mg|kg|cm|mm|u|uds?|und|caps|pcs|%)?|x)$", re.I)
 
 
 def short_title(title: str, max_words: int = 6) -> str:
-    """Título para buscar: sin cantidades, medidas ni códigos con dígitos; hasta ``max_words`` palabras."""
-    words, after_number = [], False
-    for w in re.split(r"\s+", (title or "").strip()):
+    """Título para buscar: sin cantidades, medidas ni códigos con dígitos; hasta ``max_words`` palabras de contenido
+    (los conectores «de», «y», «para» no cuentan y no quedan al final)."""
+    text = re.sub(r"\d+\s*en\s*\d+", " ", (title or "").strip())  # «3 en 1»
+    words, n_content, after_number = [], 0, False
+    for w in re.split(r"\s+", text):
         w2 = w.strip(".,;:()[]|/+")
         if not w2 or _NOISE.match(w2) or (any(ch.isdigit() for ch in w2) and len(w2) <= 6):
             after_number = bool(w2)
@@ -48,9 +51,12 @@ def short_title(title: str, max_words: int = 6) -> str:
             after_number = False
             continue
         after_number = False
-        words.append(w2)
-        if len(words) >= max_words:
+        if n_content >= max_words:
             break
+        words.append(w2)
+        n_content += w2.lower() not in _CONNECTORS
+    while words and words[-1].lower() in _CONNECTORS:
+        words.pop()
     return " ".join(words)
 
 
