@@ -85,8 +85,17 @@ def main() -> None:
     ap.add_argument("--llm-cache", default=None)
     ap.add_argument("--out", default=None)
     ap.add_argument("--json-out", default=None)
+    ap.add_argument("--rerender", default=None, help="solo reescribe --out desde este JSON de una corrida anterior")
     ap.add_argument("--cfg", action="append", default=[], help="clave=valor sobre CONCEPT_V2 (JSON o texto)")
     a = ap.parse_args()
+    if a.rerender:  # only rewrite --out from an earlier --json-out
+        d = json.loads(Path(a.rerender).read_text(encoding="utf-8"))
+        for x in d["cases"]:
+            if isinstance(x.get("v1_queries"), str):  # jsonb by a raw cursor arrives as text (H-614)
+                x["v1_queries"] = json.loads(x["v1_queries"])
+        Path(a.rerender).write_text(json.dumps(d, ensure_ascii=False, indent=1), encoding="utf-8")
+        write_md(d["cases"], d["summary"], d["summary"]["build"], a.out)
+        return
     cfg = dict(cv.CONCEPT_V2)
     for kv in a.cfg:
         k, v = kv.split("=", 1)
@@ -100,7 +109,7 @@ def main() -> None:
     vec = cs.load_vectors(idx)
     print(f"índice y vectores: {len(idx):,} ({time.monotonic() - t0:.0f} s)", flush=True)
     inputs = cluster_inputs(a.build, [c["pid"] for c in truth], idx)
-    v1 = {int(c): (lv, n, q) for c, lv, n, q in cs._rows(
+    v1 = {int(c): (lv, n, json.loads(q) if isinstance(q, str) else q) for c, lv, n, q in cs._rows(
         "SELECT cluster_id, concept_level, concept_suppliers, concept_queries FROM winners_v2 WHERE build_version = %s "
         "AND cluster_id = ANY(%s)", [a.build, [v["cluster_id"] for v in inputs.values()]])}
     llm = CachedLLM(Path(a.llm_cache) if a.llm_cache else None, a.model)
@@ -147,7 +156,12 @@ def main() -> None:
         Path(a.json_out).write_text(json.dumps({"summary": summary, "cases": res}, ensure_ascii=False, indent=1),
                                     encoding="utf-8")
     if a.out:
-        lines = [f"# concepto-v1.1 frente a concepto-v2 en el conjunto de verdad (`{a.build}`)", "",
+        write_md(res, summary, a.build, a.out)
+
+
+def write_md(res: list, summary: dict, build: str, out: str) -> None:
+    if True:
+        lines = [f"# concepto-v1.1 frente a concepto-v2 en el conjunto de verdad (`{build}`)", "",
                  "Generado por `scripts/analysis/concepto_v2_eval.py`. «lleno» = ≥ 5 identidades venden la misma "
                  "función según la sonda de Dropi; acierto en «lleno» = `high` o `saturated`; acierto en «poco» = "
                  "`low`, `mid` o sin determinar.", "",
@@ -164,7 +178,7 @@ def main() -> None:
                          f"{x.get('v1_level') or 'sin det.'} {x.get('v1_n')} («{', '.join(x.get('v1_queries') or [])}») | "
                          f"**{x.get('v2_level') or 'sin det.'} {x.get('v2_n')}** | {', '.join(x.get('v2_queries') or [])} | "
                          f"{exs} |")
-        Path(a.out).write_text("\n".join(lines) + "\n", encoding="utf-8")
+        Path(out).write_text("\n".join(lines) + "\n", encoding="utf-8")
 
 
 if __name__ == "__main__":

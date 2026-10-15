@@ -34,7 +34,9 @@
    "title": "elimina celulas muertas renueva la piel",
    "v1_level": "low",
    "v1_n": 2,
-   "v1_queries": "[\"elimina celulas\"]",
+   "v1_queries": [
+    "elimina celulas"
+   ],
    "v2_level": "high",
    "v2_n": 8,
    "v2_queries": [
@@ -278,7 +280,9 @@
    "title": "profesional hair care-minoxidil 5%",
    "v1_level": "low",
    "v1_n": 3,
-   "v1_queries": "[\"hair care\"]",
+   "v1_queries": [
+    "hair care"
+   ],
    "v2_level": "saturated",
    "v2_n": 16,
    "v2_queries": [
@@ -518,7 +522,9 @@
    "title": "torox vigorizante 125ml",
    "v1_level": "mid",
    "v1_n": 6,
-   "v1_queries": "[\"vigorizante\"]",
+   "v1_queries": [
+    "vigorizante"
+   ],
    "v2_level": "high",
    "v2_n": 10,
    "v2_queries": [
@@ -766,7 +772,9 @@
    "title": "clarité despigmentante aclarador",
    "v1_level": "low",
    "v1_n": 2,
-   "v1_queries": "[\"despigmentante aclarador\"]",
+   "v1_queries": [
+    "despigmentante aclarador"
+   ],
    "v2_level": "high",
    "v2_n": 9,
    "v2_queries": [
@@ -1046,7 +1054,9 @@
    "title": "limpiador higado y vesicula 90 caps",
    "v1_level": "low",
    "v1_n": 2,
-   "v1_queries": "[\"limpiador higado\"]",
+   "v1_queries": [
+    "limpiador higado"
+   ],
    "v2_level": "saturated",
    "v2_n": 17,
    "v2_queries": [
@@ -1298,7 +1308,9 @@
    "title": "mascara de labios tratamiento",
    "v1_level": "low",
    "v1_n": 3,
-   "v1_queries": "[\"mascara labios\"]",
+   "v1_queries": [
+    "mascara labios"
+   ],
    "v2_level": "mid",
    "v2_n": 5,
    "v2_queries": [
@@ -1570,7 +1582,9 @@
    "title": "guantes y medias hidratantes de spa",
    "v1_level": "low",
    "v1_n": 2,
-   "v1_queries": "[\"guantes spa\"]",
+   "v1_queries": [
+    "guantes spa"
+   ],
    "v2_level": "high",
    "v2_n": 8,
    "v2_queries": [
@@ -1810,7 +1824,9 @@
    "title": "set interactivo y educativo infantill",
    "v1_level": "mid",
    "v1_n": 6,
-   "v1_queries": "[\"interactivo educativo\"]",
+   "v1_queries": [
+    "interactivo educativo"
+   ],
    "v2_level": "high",
    "v2_n": 10,
    "v2_queries": [
@@ -2090,7 +2106,9 @@
    "title": "mascarilla labial glizen x 1",
    "v1_level": "low",
    "v1_n": 2,
-   "v1_queries": "[\"mascarilla labial\"]",
+   "v1_queries": [
+    "mascarilla labial"
+   ],
    "v2_level": "mid",
    "v2_n": 6,
    "v2_queries": [
@@ -2332,7 +2350,10 @@
    "title": "medias terapia magnética",
    "v1_level": "low",
    "v1_n": 3,
-   "v1_queries": "[\"medias terapia\", \"calcetines terapia\"]",
+   "v1_queries": [
+    "medias terapia",
+    "calcetines terapia"
+   ],
    "v2_level": "mid",
    "v2_n": 5,
    "v2_queries": [
@@ -2571,7 +2592,9 @@
    "title": "rebanador de queso",
    "v1_level": "low",
    "v1_n": 3,
-   "v1_queries": "[\"rebanador queso\"]",
+   "v1_queries": [
+    "rebanador queso"
+   ],
    "v2_level": "mid",
    "v2_n": 6,
    "v2_queries": [
@@ -2809,7 +2832,9 @@
    "title": "mobika suplemento articular",
    "v1_level": "low",
    "v1_n": 2,
-   "v1_queries": "[\"suplemento articular\"]",
+   "v1_queries": [
+    "suplemento articular"
+   ],
    "v2_level": "mid",
    "v2_n": 6,
    "v2_queries": [
@@ -3049,7 +3074,9 @@
    "title": "limpiador de papaya 60 capsulas",
    "v1_level": "low",
    "v1_n": 2,
-   "v1_queries": "[\"limpiador papaya\"]",
+   "v1_queries": [
+    "limpiador papaya"
+   ],
    "v2_level": "low",
    "v2_n": 1,
    "v2_queries": [
@@ -3264,7 +3291,9 @@
    "title": "semillas de jazmin agua luz y mil aromas",
    "v1_level": "low",
    "v1_n": 2,
-   "v1_queries": "[\"semillas jazmin\"]",
+   "v1_queries": [
+    "semillas jazmin"
+   ],
    "v2_level": "low",
    "v2_n": 1,
    "v2_queries": [
@@ -3477,7 +3506,9 @@
    "title": "spray natural para alivio de encías",
    "v1_level": "low",
    "v1_n": 2,
-   "v1_queries": "[\"spray alivio\"]",
+   "v1_queries": [
+    "spray alivio"
+   ],
    "v2_level": "low",
    "v2_n": 2,
    "v2_queries": [
@@ -3684,7 +3715,10 @@
    "title": "clean nutra thyroid support tiroide",
    "v1_level": "saturated",
    "v1_n": 13,
-   "v1_queries": "[\"clean nutra\", \"nutra\"]",
+   "v1_queries": [
+    "clean nutra",
+    "nutra"
+   ],
    "v2_level": "low",
    "v2_n": 2,
    "v2_queries": [
@@ -3814,7 +3848,9 @@
    "title": "micro ingredients testosterone + 15 en 1",
    "v1_level": null,
    "v1_n": 1,
-   "v1_queries": "[\"micro ingredients\"]",
+   "v1_queries": [
+    "micro ingredients"
+   ],
    "v2_level": "saturated",
    "v2_n": 13,
    "v2_queries": [
@@ -4056,7 +4092,9 @@
    "title": "rainbow 90 capsules regalo obsequio",
    "v1_level": null,
    "v1_n": 2,
-   "v1_queries": "[\"rainbow capsules\"]",
+   "v1_queries": [
+    "rainbow capsules"
+   ],
    "v2_level": "high",
    "v2_n": 7,
    "v2_queries": [
@@ -4340,7 +4378,9 @@
    "title": "colla smile collagen powder 60ml",
    "v1_level": "low",
    "v1_n": 2,
-   "v1_queries": "[\"colla collagen\"]",
+   "v1_queries": [
+    "colla collagen"
+   ],
    "v2_level": "mid",
    "v2_n": 6,
    "v2_queries": [
@@ -4584,7 +4624,9 @@
    "title": "yeast infection carmelie",
    "v1_level": null,
    "v1_n": 1,
-   "v1_queries": "[\"yeast infection\"]",
+   "v1_queries": [
+    "yeast infection"
+   ],
    "v2_level": "high",
    "v2_n": 9,
    "v2_queries": [
@@ -4824,7 +4866,9 @@
    "title": "hair + bigvital",
    "v1_level": "saturated",
    "v1_n": 87,
-   "v1_queries": "[\"hair\"]",
+   "v1_queries": [
+    "hair"
+   ],
    "v2_level": "low",
    "v2_n": 3,
    "v2_queries": [
@@ -5066,7 +5110,9 @@
    "title": "detox digestivo estreñimiento",
    "v1_level": "low",
    "v1_n": 3,
-   "v1_queries": "[\"detox digestivo\"]",
+   "v1_queries": [
+    "detox digestivo"
+   ],
    "v2_level": "saturated",
    "v2_n": 21,
    "v2_queries": [
@@ -5310,7 +5356,10 @@
    "title": "magnesio l-threonato satoomi",
    "v1_level": "mid",
    "v1_n": 4,
-   "v1_queries": "[\"magnesio threonato\", \"threonato\"]",
+   "v1_queries": [
+    "magnesio threonato",
+    "threonato"
+   ],
    "v2_level": "high",
    "v2_n": 9,
    "v2_queries": [
@@ -5554,7 +5603,9 @@
    "title": "yacón 500ml",
    "v1_level": "mid",
    "v1_n": 5,
-   "v1_queries": "[\"yacon\"]",
+   "v1_queries": [
+    "yacon"
+   ],
    "v2_level": "mid",
    "v2_n": 5,
    "v2_queries": [
@@ -5800,7 +5851,9 @@
    "title": "luz de hada navideña 20m 600 luces",
    "v1_level": "saturated",
    "v1_n": 26,
-   "v1_queries": "[\"luz navideña\"]",
+   "v1_queries": [
+    "luz navideña"
+   ],
    "v2_level": "high",
    "v2_n": 12,
    "v2_queries": [
@@ -6080,7 +6133,9 @@
    "title": "lingo leap dropi cup",
    "v1_level": "high",
    "v1_n": 7,
-   "v1_queries": "[\"lingo leap\"]",
+   "v1_queries": [
+    "lingo leap"
+   ],
    "v2_level": "mid",
    "v2_n": 4,
    "v2_queries": [
@@ -6339,7 +6394,10 @@
    "title": "guantes para artritis piel",
    "v1_level": "saturated",
    "v1_n": 25,
-   "v1_queries": "[\"guantes artritis\", \"artritis\"]",
+   "v1_queries": [
+    "guantes artritis",
+    "artritis"
+   ],
    "v2_level": "high",
    "v2_n": 7,
    "v2_queries": [
@@ -6579,7 +6637,9 @@
    "title": "saw palmeto",
    "v1_level": "saturated",
    "v1_n": 18,
-   "v1_queries": "[\"saw palmeto\"]",
+   "v1_queries": [
+    "saw palmeto"
+   ],
    "v2_level": "saturated",
    "v2_n": 13,
    "v2_queries": [
@@ -6772,7 +6832,9 @@
    "title": "multimetro digital con medidor de contin",
    "v1_level": "low",
    "v1_n": 2,
-   "v1_queries": "[\"multimetro medidor\"]",
+   "v1_queries": [
+    "multimetro medidor"
+   ],
    "v2_level": "high",
    "v2_n": 12,
    "v2_queries": [
@@ -7053,7 +7115,9 @@
    "title": "dropi cup jabon de feromonas for her",
    "v1_level": "low",
    "v1_n": 3,
-   "v1_queries": "[\"jabon feromonas\"]",
+   "v1_queries": [
+    "jabon feromonas"
+   ],
    "v2_level": "saturated",
    "v2_n": 16,
    "v2_queries": [
@@ -7325,7 +7389,9 @@
    "title": "microingredients pure magnesium glycinat",
    "v1_level": "low",
    "v1_n": 2,
-   "v1_queries": "[\"pure magnesium\"]",
+   "v1_queries": [
+    "pure magnesium"
+   ],
    "v2_level": "high",
    "v2_n": 12,
    "v2_queries": [
@@ -7565,7 +7631,9 @@
    "title": "oregano x1000 ml total nutrix",
    "v1_level": "low",
    "v1_n": 2,
-   "v1_queries": "[\"oregano total\"]",
+   "v1_queries": [
+    "oregano total"
+   ],
    "v2_level": "saturated",
    "v2_n": 16,
    "v2_queries": [
@@ -7804,7 +7872,9 @@
    "title": "barberine clean nutrition",
    "v1_level": "low",
    "v1_n": 2,
-   "v1_queries": "[\"clean barberine\"]",
+   "v1_queries": [
+    "clean barberine"
+   ],
    "v2_level": "high",
    "v2_n": 8,
    "v2_queries": [
@@ -8047,7 +8117,9 @@
    "title": "kit reparador de bisagras pro x 8 und",
    "v1_level": null,
    "v1_n": 1,
-   "v1_queries": "[\"reparador bisagras\"]",
+   "v1_queries": [
+    "reparador bisagras"
+   ],
    "v2_level": "mid",
    "v2_n": 4,
    "v2_queries": [
@@ -8287,7 +8359,9 @@
    "title": "kit regeneración capilar-microinfusión",
    "v1_level": "low",
    "v1_n": 3,
-   "v1_queries": "[\"regeneracion capilar\"]",
+   "v1_queries": [
+    "regeneracion capilar"
+   ],
    "v2_level": "mid",
    "v2_n": 4,
    "v2_queries": [
@@ -8555,7 +8629,9 @@
    "title": "balsamo barubt pdrn pink",
    "v1_level": null,
    "v1_n": 1,
-   "v1_queries": "[\"balsamo pdrn\"]",
+   "v1_queries": [
+    "balsamo pdrn"
+   ],
    "v2_level": "saturated",
    "v2_n": 15,
    "v2_queries": [
@@ -8795,7 +8871,10 @@
    "title": "magicrelax yesnap x 30 sachets",
    "v1_level": null,
    "v1_n": 2,
-   "v1_queries": "[\"sachets magicrelax\", \"magicrelax\"]",
+   "v1_queries": [
+    "sachets magicrelax",
+    "magicrelax"
+   ],
    "v2_level": "mid",
    "v2_n": 4,
    "v2_queries": [
@@ -9022,7 +9101,9 @@
    "title": "afilador d cadena para motosierra",
    "v1_level": "low",
    "v1_n": 2,
-   "v1_queries": "[\"afilador motosierra\"]",
+   "v1_queries": [
+    "afilador motosierra"
+   ],
    "v2_level": "low",
    "v2_n": 1,
    "v2_queries": [
@@ -9273,7 +9354,9 @@
    "title": "spray de algas",
    "v1_level": null,
    "v1_n": 1,
-   "v1_queries": "[\"spray algas\"]",
+   "v1_queries": [
+    "spray algas"
+   ],
    "v2_level": "low",
    "v2_n": 1,
    "v2_queries": [
@@ -9520,7 +9603,9 @@
    "title": "adhesivos para uñas de pies y manos mmm",
    "v1_level": "mid",
    "v1_n": 5,
-   "v1_queries": "[\"adhesivos mmm\"]",
+   "v1_queries": [
+    "adhesivos mmm"
+   ],
    "v2_level": "high",
    "v2_n": 7,
    "v2_queries": [
@@ -9764,7 +9849,9 @@
    "title": "umex bálsamo reparador",
    "v1_level": null,
    "v1_n": 1,
-   "v1_queries": "[\"balsamo reparador\"]",
+   "v1_queries": [
+    "balsamo reparador"
+   ],
    "v2_level": "mid",
    "v2_n": 6,
    "v2_queries": [
@@ -10004,7 +10091,9 @@
    "title": "instant virgin",
    "v1_level": null,
    "v1_n": 1,
-   "v1_queries": "[\"instant virgin\"]",
+   "v1_queries": [
+    "instant virgin"
+   ],
    "v2_level": "low",
    "v2_n": 3,
    "v2_queries": [

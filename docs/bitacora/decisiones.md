@@ -3318,3 +3318,16 @@ Ver el detalle en [evidencia §5](../evidencia/2026-10-05-meta.md). Resumen: cua
 - **Decisión propuesta:** con Brave y ≥ 200 productos medidos, probar si «sin competidores» / «competitivo» / píxel
   predicen el «sí» del dueño fuera de pliegue (como D-617) antes de usarlo para ordenar.
 - **Estado:** propuesta.
+
+<!-- agente-concepto-v2: D-685 … D-694 (competencia de concepto por función). Evidencia: docs/evidencia/2026-10-15-concepto-v2.md -->
+## D-685 · 2026-10-15 · (propuesta) `concepto-v2`: búsquedas por función del LLM + juez de sustitutos, con los cortes de v1
+- **Contexto:** H-675/H-676 (v1.1 no ve los conceptos llenos), H-706 (los vecinos bge-m3 no sirven), H-707 (el juez cambia con el orden).
+- **Opciones descartadas:** vecinos bge-m3 de título (H-706); juez sí/no, por trozos, por pares o con `think` (H-707: menos preciso o 6–7× más lento); fichas de `product_concepts` (solo 19k de 243k productos).
+- **Decisión:** `services/winners_v2/concept_v2.py`, versión `concepto-v2`:
+  1. qwen3:8b (`think:false`) da producto, función y 4–6 búsquedas cortas por función (genérico, sinónimos, principio activo, inglés; sin marca).
+  2. Candidatos: listados del índice de v1.1 que casan con alguna búsqueda (palabras genéricas opcionales; si una frase encuentra < 3 identidades, cada palabra específica sola), una fila por identidad, las 30 más cercanas al clúster; más hasta 10 identidades de los vecinos bge-m3 de título con coseno ≥ 0.70.
+  3. Juez: la lista entera, dos veces (adelante y al revés), etiquetas «mismo / parecido / otro».
+  4. Conteo = media de los dos órdenes de (propias + «mismo» + ½ «parecido»); niveles con los cortes de v1 (≤ 3 / 4–6 / 7–12 / > 12). `use_mismatch` = falso (el juez ya mira el uso).
+- **Coste:** ≈ 12 s por clúster con la GPU libre; por eso se mide en una lista (cabeza de `?orden=exito`), no en todo el build.
+- **Evidencia:** H-708; `tests/test_concept_v2.py` (15) + `test_concept_search` + `test_api_v2`.
+- **Estado:** propuesta.

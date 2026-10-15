@@ -1,0 +1,42 @@
+lleno     2011689 elimina celulas muertas  0.65:10 0.7:2 0.75:1 0.8:0 0.85:0
+lleno     2141783 minoxidil 5 %  0.65:16 0.7:6 0.75:1 0.8:0 0.85:0
+lleno     2113545 Torox vigorizante  0.65:8 0.7:2 0.75:0 0.8:0 0.85:0
+lleno     1404760 Clarite despigmentante  0.65:73 0.7:29 0.75:9 0.8:1 0.85:1
+lleno     2018344 limpiador higado y vesicula  0.65:11 0.7:6 0.75:3 0.8:0 0.85:0
+lleno     1827695 mascara de labios  0.65:53 0.7:18 0.75:2 0.8:0 0.85:0
+lleno     1346235 guantes y medias de spa  0.65:33 0.7:11 0.75:2 0.8:0 0.85:0
+lleno     2078117 set educativo infantil  0.65:140 0.7:44 0.75:10 0.8:1 0.85:0
+conflicto 2151741 mascarilla labial Glizen: el 5 oct fuerte (concepto ~4), el 2 oct concepto lleno; mismo concepto que #15  0.65:30 0.7:2 0.75:0 0.8:0 0.85:0
+poco      136588 medias terapia magnetica  0.65:46 0.7:9 0.75:0 0.8:0 0.85:0
+poco      1180835 rebanador de queso  0.65:58 0.7:27 0.75:16 0.8:6 0.85:2
+poco      2171416 Mobika suplemento articular mascotas  0.65:5 0.7:0 0.75:0 0.8:0 0.85:0
+poco      1411762 limpiador de papaya capsulas  0.65:16 0.7:2 0.75:0 0.8:0 0.85:0
+poco      1962005 semillas de jazmin aromaticas  0.65:3 0.7:1 0.75:0 0.8:0 0.85:0
+poco      2009727 spray natural alivio de encias  0.65:18 0.7:1 0.75:0 0.8:0 0.85:0
+lleno     2269433 thyroid support  0.65:3 0.7:3 0.75:0 0.8:0 0.85:0
+lleno     2269508 testosterone 15 en 1  0.65:1 0.7:0 0.75:0 0.8:0 0.85:0
+lleno     2146601 Rainbow Light multivitaminico  0.65:57 0.7:25 0.75:4 0.8:4 0.85:4
+lleno     2181660 Colla Smile colageno  0.65:38 0.7:0 0.75:0 0.8:0 0.85:0
+lleno     2273152 yeast infection  0.65:0 0.7:0 0.75:0 0.8:0 0.85:0
+lleno     1847935 hair + Bigvital  0.65:9 0.7:2 0.75:0 0.8:0 0.85:0
+lleno     2174929 detox digestivo  0.65:28 0.7:4 0.75:1 0.8:0 0.85:0
+lleno     1656357 magnesio L-treonato  0.65:6 0.7:1 0.75:0 0.8:0 0.85:0
+lleno     2213871 yacon 500 ml  0.65:24 0.7:2 0.75:2 0.8:1 0.85:0
+lleno     2257581 luces de hada 20 m  0.65:86 0.7:28 0.75:3 0.8:1 0.85:0
+lleno     2163428 Lingo Leap: mismo gotero en 5 identidades  0.65:66 0.7:42 0.75:21 0.8:3 0.85:1
+lleno     2253773 guantes de compresion artritis >= 6  0.65:37 0.7:13 0.75:11 0.8:5 0.85:0
+lleno     2162297 saw palmetto >= 6  0.65:16 0.7:11 0.75:9 0.8:8 0.85:6
+lleno     2125791 multimetro digital >= 7 parecidos  0.65:109 0.7:46 0.75:12 0.8:8 0.85:0
+lleno     987008 jabon de feromonas  0.65:45 0.7:12 0.75:3 0.8:2 0.85:0
+lleno     2203095 magnesio glicinato  0.65:12 0.7:4 0.75:2 0.8:0 0.85:0
+lleno     2208557 oregano jarabe  0.65:9 0.7:1 0.75:0 0.8:0 0.85:0
+lleno     2246641 berberina  0.65:3 0.7:1 0.75:0 0.8:0 0.85:0
+poco      2061076 kit reparador de bisagras  0.65:20 0.7:0 0.75:0 0.8:0 0.85:0
+poco      2131469 kit microinfusion capilar  0.65:53 0.7:18 0.75:8 0.8:1 0.85:1
+poco      2228224 balsamo Barubt PDRN pink  0.65:2 0.7:0 0.75:0 0.8:0 0.85:0
+poco      2280062 magicrelax yesnap  0.65:8 0.7:1 0.75:0 0.8:0 0.85:0
+poco      1190988 afilador de cadena de motosierra  0.65:145 0.7:64 0.75:9 0.8:0 0.85:0
+poco      2039946 spray de algas  0.65:41 0.7:13 0.75:1 0.8:0 0.85:0
+poco      2246213 adhesivos para unas mmm  0.65:26 0.7:3 0.75:0 0.8:0 0.85:0
+poco      2137858 Umex balsamo  0.65:8 0.7:1 0.75:0 0.8:0 0.85:0
+poco      1565338 instant virgin  0.65:2 0.7:1 0.75:0 0.8:0 0.85:0

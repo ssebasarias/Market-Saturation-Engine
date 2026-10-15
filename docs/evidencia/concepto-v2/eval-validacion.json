@@ -34,7 +34,9 @@
    "title": "balsamo tranquilizante para dolores x 60",
    "v1_level": "low",
    "v1_n": 2,
-   "v1_queries": "[\"balsamo tranquilizante\"]",
+   "v1_queries": [
+    "balsamo tranquilizante"
+   ],
    "v2_level": "low",
    "v2_n": 3,
    "v2_queries": [
@@ -266,7 +268,10 @@
    "title": "omega kids dha",
    "v1_level": "high",
    "v1_n": 7,
-   "v1_queries": "[\"omega dha\", \"dha\"]",
+   "v1_queries": [
+    "omega dha",
+    "dha"
+   ],
    "v2_level": "mid",
    "v2_n": 6,
    "v2_queries": [
@@ -460,7 +465,10 @@
    "title": "gomas de fenogreco",
    "v1_level": "mid",
    "v1_n": 6,
-   "v1_queries": "[\"gomas fenogreco\", \"gomitas fenogreco\"]",
+   "v1_queries": [
+    "gomas fenogreco",
+    "gomitas fenogreco"
+   ],
    "v2_level": "mid",
    "v2_n": 6,
    "v2_queries": [
@@ -712,7 +720,9 @@
    "title": "escurridor mágico de silicona d05 36cm",
    "v1_level": "high",
    "v1_n": 12,
-   "v1_queries": "[\"escurridor magico\"]",
+   "v1_queries": [
+    "escurridor magico"
+   ],
    "v2_level": "mid",
    "v2_n": 5,
    "v2_queries": [
@@ -959,7 +969,9 @@
    "title": "soplete encendedor antorcha flameador fl",
    "v1_level": "low",
    "v1_n": 2,
-   "v1_queries": "[\"soplete antorcha\"]",
+   "v1_queries": [
+    "soplete antorcha"
+   ],
    "v2_level": "high",
    "v2_n": 10,
    "v2_queries": [
@@ -1202,7 +1214,9 @@
    "title": "chaleco moldeador de brazos 3 en 1",
    "v1_level": "high",
    "v1_n": 7,
-   "v1_queries": "[\"chaleco moldeador\"]",
+   "v1_queries": [
+    "chaleco moldeador"
+   ],
    "v2_level": "low",
    "v2_n": 2,
    "v2_queries": [
@@ -1421,7 +1435,9 @@
    "title": "santa cruz paleo zinc + cooper caps",
    "v1_level": "low",
    "v1_n": 3,
-   "v1_queries": "[\"santa cruz\"]",
+   "v1_queries": [
+    "santa cruz"
+   ],
    "v2_level": "high",
    "v2_n": 10,
    "v2_queries": [
@@ -1660,7 +1676,9 @@
    "title": "calzado sueco tipo crocs moda 0235-001",
    "v1_level": "low",
    "v1_n": 3,
-   "v1_queries": "[\"calzado sueco\"]",
+   "v1_queries": [
+    "calzado sueco"
+   ],
    "v2_level": "mid",
    "v2_n": 5,
    "v2_queries": [
@@ -1894,7 +1912,10 @@
    "title": "bolso mano libre multifuncional",
    "v1_level": "saturated",
    "v1_n": 67,
-   "v1_queries": "[\"bolso mano\", \"cartera mano\"]",
+   "v1_queries": [
+    "bolso mano",
+    "cartera mano"
+   ],
    "v2_level": "saturated",
    "v2_n": 19,
    "v2_queries": [
@@ -2174,7 +2195,9 @@
    "title": "adhesivo de masilla de hierro x2",
    "v1_level": null,
    "v1_n": 1,
-   "v1_queries": "[\"adhesivo masilla\"]",
+   "v1_queries": [
+    "adhesivo masilla"
+   ],
    "v2_level": "low",
    "v2_n": 2,
    "v2_queries": [
@@ -2389,7 +2412,9 @@
    "title": "chao canas home natural",
    "v1_level": "high",
    "v1_n": 7,
-   "v1_queries": "[\"chao canas\"]",
+   "v1_queries": [
+    "chao canas"
+   ],
    "v2_level": "saturated",
    "v2_n": 13,
    "v2_queries": [
@@ -2891,7 +2916,9 @@
    "title": "inositol equilibrio hormonal + obsequio",
    "v1_level": "low",
    "v1_n": 2,
-   "v1_queries": "[\"inositol equilibrio\"]",
+   "v1_queries": [
+    "inositol equilibrio"
+   ],
    "v2_level": "high",
    "v2_n": 10,
    "v2_queries": [
@@ -3135,7 +3162,9 @@
    "title": "enfermedad de la mujer cap x100 natura",
    "v1_level": "low",
    "v1_n": 2,
-   "v1_queries": "[\"cap natura\"]",
+   "v1_queries": [
+    "cap natura"
+   ],
    "v2_level": "mid",
    "v2_n": 6,
    "v2_queries": [
@@ -3374,7 +3403,9 @@
    "title": "pure dreams mini splash",
    "v1_level": "low",
    "v1_n": 3,
-   "v1_queries": "[\"pure splash\"]",
+   "v1_queries": [
+    "pure splash"
+   ],
    "v2_level": "high",
    "v2_n": 10,
    "v2_queries": [
@@ -3606,7 +3637,9 @@
    "title": "cases de diseños para iphone",
    "v1_level": "low",
    "v1_n": 2,
-   "v1_queries": "[\"cases iphone\"]",
+   "v1_queries": [
+    "cases iphone"
+   ],
    "v2_level": "high",
    "v2_n": 11,
    "v2_queries": [
@@ -3846,7 +3879,9 @@
    "title": "labial magico gloss flor encapsulada",
    "v1_level": "saturated",
    "v1_n": 17,
-   "v1_queries": "[\"labial magico\"]",
+   "v1_queries": [
+    "labial magico"
+   ],
    "v2_level": "saturated",
    "v2_n": 13,
    "v2_queries": [
@@ -4090,7 +4125,9 @@
    "title": "mammoth",
    "v1_level": null,
    "v1_n": 1,
-   "v1_queries": "[\"mammoth\"]",
+   "v1_queries": [
+    "mammoth"
+   ],
    "v2_level": "low",
    "v2_n": 1,
    "v2_queries": [
@@ -4317,7 +4354,9 @@
    "title": "luxury iphone case estuche para iphone",
    "v1_level": "low",
    "v1_n": 2,
-   "v1_queries": "[\"luxury estuche\"]",
+   "v1_queries": [
+    "luxury estuche"
+   ],
    "v2_level": "high",
    "v2_n": 11,
    "v2_queries": [
@@ -4597,7 +4636,9 @@
    "title": "desmanchador de pisos y juntas ion",
    "v1_level": "low",
    "v1_n": 2,
-   "v1_queries": "[\"desmanchador juntas\"]",
+   "v1_queries": [
+    "desmanchador juntas"
+   ],
    "v2_level": "mid",
    "v2_n": 5,
    "v2_queries": [
@@ -4841,7 +4882,10 @@
    "title": "proyector de estrellas astronauta led",
    "v1_level": "saturated",
    "v1_n": 101,
-   "v1_queries": "[\"proyector estrellas\", \"projector estrellas\"]",
+   "v1_queries": [
+    "proyector estrellas",
+    "projector estrellas"
+   ],
    "v2_level": "high",
    "v2_n": 11,
    "v2_queries": [
@@ -5125,7 +5169,9 @@
    "title": "eliminador olor baño peti poop-unidad",
    "v1_level": "saturated",
    "v1_n": 13,
-   "v1_queries": "[\"eliminador olor\"]",
+   "v1_queries": [
+    "eliminador olor"
+   ],
    "v2_level": "low",
    "v2_n": 3,
    "v2_queries": [
@@ -5365,7 +5411,9 @@
    "title": "cubierta de pitillo para termo x2",
    "v1_level": "low",
    "v1_n": 2,
-   "v1_queries": "[\"cubierta pitillo\"]",
+   "v1_queries": [
+    "cubierta pitillo"
+   ],
    "v2_level": "high",
    "v2_n": 10,
    "v2_queries": [
@@ -5586,7 +5634,9 @@
    "title": "rompecabezas metal puzzle 20 pcs iq test",
    "v1_level": "low",
    "v1_n": 3,
-   "v1_queries": "[\"rompecabezas puzzle\"]",
+   "v1_queries": [
+    "rompecabezas puzzle"
+   ],
    "v2_level": "mid",
    "v2_n": 6,
    "v2_queries": [
@@ -5805,7 +5855,9 @@
    "title": "filtro eléctrico silencioso para acuario",
    "v1_level": null,
    "v1_n": 1,
-   "v1_queries": "[\"filtro acuario\"]",
+   "v1_queries": [
+    "filtro acuario"
+   ],
    "v2_level": "low",
    "v2_n": 1,
    "v2_queries": [
@@ -6012,7 +6064,9 @@
    "title": "medidor de estatura digital portatil",
    "v1_level": "low",
    "v1_n": 2,
-   "v1_queries": "[\"medidor estatura\"]",
+   "v1_queries": [
+    "medidor estatura"
+   ],
    "v2_level": "low",
    "v2_n": 1,
    "v2_queries": [
@@ -6247,7 +6301,9 @@
    "title": "tarjeta adaptadora jeyi m 2 pcie x4",
    "v1_level": "low",
    "v1_n": 3,
-   "v1_queries": "[\"tarjeta adaptadora\"]",
+   "v1_queries": [
+    "tarjeta adaptadora"
+   ],
    "v2_level": "low",
    "v2_n": 1,
    "v2_queries": [
@@ -6456,7 +6512,10 @@
    "title": "estuche 360 para oppo reno 6 lite",
    "v1_level": "low",
    "v1_n": 1,
-   "v1_queries": "[\"estuche oppo\", \"oppo\"]",
+   "v1_queries": [
+    "estuche oppo",
+    "oppo"
+   ],
    "v2_level": "low",
    "v2_n": 3,
    "v2_queries": [
@@ -6688,7 +6747,9 @@
    "title": "carcasa xiaomi redmi note 9s pro pro max",
    "v1_level": "low",
    "v1_n": 2,
-   "v1_queries": "[\"carcasa note\"]",
+   "v1_queries": [
+    "carcasa note"
+   ],
    "v2_level": "mid",
    "v2_n": 6,
    "v2_queries": [

@@ -3643,3 +3643,35 @@ Evidencia: [`2026-10-05-sonda-exito.md`](../evidencia/2026-10-05-sonda-exito.md)
 - Los 18 archivos de `raw_data/*.jsonl` son `raw_products_*_deep.network.jsonl`, el monitor de red del scraper (`ls -la raw_data/*.jsonl`, 07:22). Los JSONL de productos ya estaban cargados y movidos a `raw_data/processed/`.
 - El loader relanzado a las 07:22 lo confirma: «Sin archivos pendientes» (`raw_data/logs/loader-daemon-20261015.log`).
 - Corrige el punto 2 y el «al reanudar» de `.claude/HANDOFF.md` del 5 oct: no hay carga pendiente.
+
+<!-- agente-concepto-v2: H-705 … H-714 (competencia de concepto por función). Evidencia: docs/evidencia/2026-10-15-concepto-v2.md -->
+## H-705 · 2026-10-15 · [Entorno] El control de aplicaciones de Windows bloquea la DLL de psycopg 3: `fetch_vectors` (vectores pgvector en binario) ya no funciona
+- 07:27: `import psycopg` falla con «DLL load failed while importing _psycopg: Una directiva de Control de aplicaciones bloqueó este archivo» (`psycopg_binary`); la implementación pura no encuentra `libpq`. Django sigue funcionando porque usa psycopg2.
+- Afecta a todo lo que llama a `services/retrieval.fetch_vectors` (vectores de título y de imagen): `score_concept_competition` con `--tau-sem`, pares, clústeres. No se midió en cada comando.
+- Arreglo en `feat/concepto-v2`, solo para `concept_search.load_vectors`: si psycopg 3 no carga, los vectores viajan como `halfvec_send` por psycopg2 (2 KB por fila; 240,317 vectores en ≈ 20 s). El resto queda como acción del dueño (permitir la DLL) o de un `fix/`.
+- Evidencia: [§1](../evidencia/2026-10-15-concepto-v2.md).
+
+## H-706 · 2026-10-15 · [Concepto] Los vecinos bge-m3 de título no separan «concepto lleno» de «candidato fuerte»
+- En el conjunto de verdad (26 llenos, 15 fuertes), contar identidades con coseno ≥ 0.75 al centroide del clúster da ≥ 7 en 6 de 26 llenos y en 3 de 15 fuertes (rebanador de queso 16, afilador de motosierra 9, microinfusión capilar 8). Torox, minoxidil y limpiador de hígado: 0–3. El nombre de marca pesa más que la función en títulos cortos.
+- Evidencia: [§2](../evidencia/2026-10-15-concepto-v2.md), `concepto-v2/lab-vecinos-bge.txt`.
+
+## H-707 · 2026-10-15 · [Concepto] El juez qwen3:8b (sin pensar) cambia sus etiquetas con el orden y el tamaño de la lista
+- La misma lista de candidatos al revés da otras etiquetas por candidato; en trozos de 8 acepta casi todo (25/26 llenos pero 3/15 fuertes); en sí/no acepta «reparador de cuero» para un bálsamo de piel; de a un par por llamada, 10/26 llenos. Con `think` tarda ≈ 90 s por clúster.
+- Lo más estable medido: la lista entera en una llamada, dos órdenes (adelante y al revés) y el conteo = media de los dos, con «parecido» a medio peso.
+- Evidencia: [§3](../evidencia/2026-10-15-concepto-v2.md), `concepto-v2/variantes.txt`.
+
+## H-708 · 2026-10-15 · [Concepto] `concepto-v2` detecta 7 de los 8 conceptos llenos de H-675 (v1.1: 0) y conserva a los 7 candidatos fuertes
+- `cv2.9`, conjunto de verdad: H-675 llenos en `high`/`saturated` 7/8 (v1.1 0/8); fuertes en `low`/`mid` 7/7 (Glizen incluido, v1.1 7/7).
+- Ampliado con H-653/H-654 (26 llenos, 15 fuertes): 20/26 frente a 6/26; fuertes 13/15 frente a 15/15 (pierde «bálsamo Barubt PDRN» y «adhesivos para uñas mmm»).
+- Validación aparte, etiquetada por Claude con las sondas IA de Dropi (21 llenos, 8 pocos): 11/21 frente a 7/21; 7/8 frente a 7/8.
+- La regla y los prompts se eligieron mirando el conjunto de verdad (≈ 7 variantes): sus cifras son optimistas; la validación no se usó para elegir.
+- Evidencia: [§4](../evidencia/2026-10-15-concepto-v2.md), `concepto-v2/eval-verdad.md`, `eval-validacion.md`.
+
+## H-709 · 2026-10-15 · [Verdad] La mascarilla labial Glizen tiene dos etiquetas opuestas en las sondas
+- H-653 (2 oct) la pone en «marca única, concepto lleno»; H-675 (5 oct) en «candidato fuerte» (concepto ≈ 4) y el #15 (máscara de labios, mismo concepto) en «concepto lleno». Ninguna medida de concepto puede acertar las dos; queda como `conflicto` fuera de las cuentas. v2 le da `mid` (6).
+- Evidencia: `concepto-v2/verdad.json`.
+
+## H-710 · 2026-10-15 · [Concepto] El error que queda en v2 son las búsquedas del LLM cuando el título es solo una marca
+- MAMMOTH → «suplemento mascotas», Lingo Leap → «tazón bebé», «barberine» → «suplemento cabello», «yeast infection» sin candidatos en algunas corridas. Sin descripción (H-633) el modelo adivina.
+- Además, el catálogo cambia con el loader en marcha: entre dos corridas del mismo conjunto 11 de 123 llamadas fueron nuevas (otros candidatos) y algunos niveles se movieron un escalón.
+- Evidencia: [§4–§5](../evidencia/2026-10-15-concepto-v2.md).
