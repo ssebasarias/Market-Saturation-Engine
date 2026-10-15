@@ -1098,17 +1098,43 @@ def load_index(identity_version: str | None) -> SearchIndex:
     return SearchIndex.build(pids, idents, [r[2] for r in rows])
 
 
+def parse_halfvec(blobs: Sequence[bytes], dim: int = 1024) -> np.ndarray:
+    """pgvector ``halfvec_send`` bytes (uint16 dim, uint16 unused, ``dim`` × float16 big-endian) → float32 (n, dim).
+    Pure."""
+    if not blobs:
+        return np.zeros((0, dim), dtype=np.float32)
+    raw = np.frombuffer(b"".join(bytes(b) for b in blobs), dtype=np.uint8).reshape(len(blobs), 4 + 2 * dim)
+    return raw[:, 4:].copy().view(">f2").astype(np.float32)
+
+
+def _fetch_bge_halfvec(pids: Sequence[int]) -> tuple[np.ndarray, np.ndarray]:
+    """``fetch_vectors`` without psycopg 3 (its binary DLL can be blocked by Windows application control, H-705):
+    the vectors travel as ``halfvec_send`` bytea through Django's psycopg2 cursor (2 KB per row)."""
+    rows = _rows("SELECT product_id, halfvec_send(emb_bge::halfvec) FROM product_title_embeddings "
+                 "WHERE emb_bge IS NOT NULL AND product_id = ANY(%s) ORDER BY product_id", [[int(x) for x in pids]])
+    ids = np.array([r[0] for r in rows], dtype=np.int64)
+    return ids, parse_halfvec([r[1] for r in rows])
+
+
 def load_vectors(idx: SearchIndex, chunk: int = 8192) -> TitleVectors:
     """bge-m3 title vectors of the index's listings (``product_title_embeddings.emb_bge``), float16 and L2-normalised:
     ≈ 2 KB per listing (≈ 460 MB for 226k)."""
-    from saturation_engine.services.retrieval import fetch_vectors
+    try:
+        from saturation_engine.services.retrieval import fetch_vectors
+
+        import psycopg  # noqa: F401  - the binary module is what application control can block
+    except ImportError:
+        fetch_vectors = None
 
     mat = np.zeros((len(idx.pids), 1024), dtype=np.float16)
     ok = np.zeros(len(idx.pids), dtype=bool)
     for a in range(0, len(idx.pids), chunk):
         want = idx.pids[a:a + chunk]
-        ids, m = fetch_vectors("SELECT product_id, emb_bge FROM product_title_embeddings WHERE emb_bge IS NOT NULL "
-                               "AND product_id = ANY(%s) ORDER BY product_id", [[int(x) for x in want]], 1024)
+        if fetch_vectors is None:
+            ids, m = _fetch_bge_halfvec(want)
+        else:
+            ids, m = fetch_vectors("SELECT product_id, emb_bge FROM product_title_embeddings WHERE emb_bge IS NOT "
+                                   "NULL AND product_id = ANY(%s) ORDER BY product_id", [[int(x) for x in want]], 1024)
         if not len(ids):
             continue
         pos = a + np.searchsorted(want, ids)
