@@ -139,13 +139,13 @@ def write_pair_scores(scores: pd.DataFrame, model_version: str, features_version
         deleted = PairScore.objects.filter(model_version=model_version).delete()[0]
         if deleted:
             say(f"borradas {deleted:,} filas previas de {model_version}")
-        connection.ensure_connection()
-        n = 0
-        with connection.connection.cursor() as cur:
-            with cur.copy("COPY pair_scores (pid_a, pid_b, p_same, model_version, features_version, scored_at, "
-                          "pairs_build_version, features_hash, model_sha1) FROM STDIN") as cp:
-                for a, b, v, h in zip(pa.tolist(), pb.tolist(), p.tolist(), fh):
-                    cp.write_row((a, b, round(v, 8), model_version, features_version, now, pairs_build_version, h,
-                                  model_sha1))
-                    n += 1
+        from saturation_engine.services.pg_compat import copy_rows, raw_connection
+
+        with raw_connection().cursor() as cur:
+            n = copy_rows(
+                cur, "pair_scores",
+                ("pid_a", "pid_b", "p_same", "model_version", "features_version", "scored_at",
+                 "pairs_build_version", "features_hash", "model_sha1"),
+                ((a, b, round(v, 8), model_version, features_version, now, pairs_build_version, h, model_sha1)
+                 for a, b, v, h in zip(pa.tolist(), pb.tolist(), p.tolist(), fh)))
     return {"deleted": int(deleted), "written": int(n), "seconds": round(time.perf_counter() - t0, 1)}

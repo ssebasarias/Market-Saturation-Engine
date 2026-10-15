@@ -82,12 +82,11 @@ def md5_cut(frac: float) -> str:
 
 def load_pairs(where: str, params: list | None = None, chunk: int = 100_000) -> pd.DataFrame:
     """``features.load_pair_frame`` with an arbitrary WHERE (same columns and parsing)."""
-    import psycopg
     from django.db import connection
 
     connection.ensure_connection()
     cols: dict[str, list] = {c: [] for c in F.PAIR_COLUMNS}
-    with psycopg.Cursor(connection.connection) as cur:
+    with connection.connection.cursor() as cur:
         cur.execute(F._PAIR_SQL.format(where=where), params)
         while True:
             rows = cur.fetchmany(chunk)

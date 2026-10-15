@@ -88,15 +88,10 @@ def _iter_decisions(pt: PairTable, d: Decisions, build_version: str, now):
 
 
 def _copy(table: str, columns, rows) -> int:
-    connection.ensure_connection()
-    raw = connection.connection
-    n = 0
-    with raw.cursor() as cur:
-        with cur.copy(f"COPY {table} ({', '.join(columns)}) FROM STDIN") as cp:
-            for row in rows:
-                cp.write_row(row)
-                n += 1
-    return n
+    from saturation_engine.services.pg_compat import copy_rows, raw_connection
+
+    with raw_connection().cursor() as cur:
+        return copy_rows(cur, table, columns, rows)
 
 
 def persist_build(

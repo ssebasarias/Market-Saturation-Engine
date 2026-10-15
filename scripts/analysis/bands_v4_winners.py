@@ -63,11 +63,10 @@ def _django():
 
 
 def _fetch_df(connection, sql, params, cols, chunk=200_000):
-    import psycopg
 
     connection.ensure_connection()
     parts = []
-    with psycopg.Cursor(connection.connection) as cur:
+    with connection.connection.cursor() as cur:
         cur.execute(sql, params)
         while True:
             rows = cur.fetchmany(chunk)
