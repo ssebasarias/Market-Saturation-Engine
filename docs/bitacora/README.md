@@ -123,7 +123,8 @@ estaban en D-012 (H-145).
 | agente-concepto-v2 (competencia de concepto que vea los conceptos llenos de H-675/H-676) | H-705…H-714 | D-685…D-694 | `docs/evidencia/2026-10-15-concepto-v2.md` |
 | agente-votos-2 (ronda 2 del Tinder: 200 productos por muestreo activo, página `LV2` con «¿por qué no?») | H-715…H-719 | D-695…D-699 | `docs/evidencia/2026-10-15-votos-ronda2.md` |
 | agente-hotfix-psycopg (psycopg 3 bloqueado por el control de aplicaciones de Windows: alternativa con psycopg2 en el pipeline) | H-720…H-724 | D-700…D-704 | `docs/evidencia/2026-10-15-hotfix-psycopg.md` |
-| **libres** | **H-155…H-159, H-177…H-179, H-725 en adelante** | **D-090…D-099, D-135…D-139, D-166…D-169, D-705 en adelante** | — |
+| agente-refresco-cv210 (build `cv2.10` con la pasada 4 completa, concepto-v2 «raise» y exito) | H-725…H-734 | D-705…D-714 | `docs/evidencia/2026-10-15-refresco-cv2.10.md` |
+| **libres** | **H-155…H-159, H-177…H-179, H-735 en adelante** | **D-090…D-099, D-135…D-139, D-166…D-169, D-715 en adelante** | — |
 
 Una sesión nueva pide un rango libre al orquestador (o al dueño) y lo anota en esta tabla **antes** de escribir
 el primer ID. Si dos entradas comparten ID por error (ya pasó con H-003, ver H-146), no se renumera la antigua: se
