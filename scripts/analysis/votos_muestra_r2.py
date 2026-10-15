@@ -73,12 +73,20 @@ EXCLUDED_KINDS = ("catalog", "insumo")            # views/v2/winners.EXCLUDED_KI
 CONCEPT_ORDER = ("low", "mid", "high", "saturated")
 OWNER, DROPSHIPPER = "Sebas", "Alexander"
 TITLE_DUP_STRATUM = 0.80    # coseno bge-m3 entre títulos del mismo estrato = el mismo concepto
-TITLE_DUP_ANY = 0.88        # y entre estratos distintos
+TITLE_DUP_ANY = 0.80        # y entre estratos distintos (una apuesta no repite el concepto de un parecido)
 TITLE_DUP_NEIGHBORS = 0.92  # entre dos vecinos de un mismo ganador
 SAME_PRODUCT_IMG = 0.93     # coseno SigLIP de la foto principal frente al ganador = la misma foto
 SAME_PRODUCT_TITLE = 0.95   # coseno bge-m3 frente al ganador = el mismo título en otra cuenta
+DUDA_BAND = 280            # banda de candidatos más cercanos a la frontera entre los que se reparte la zona de duda
 STAGE2_SIZE = 3000          # candidatos con embeddings para la zona de duda
 NO_PROB_QUANTILE = 0.25     # «puntuación baja de éxito»: cuartil inferior
+# Revisión a ojo de las hojas de contacto de la ronda 2 (2026-10-15): se rechazan al elegirlos.
+REVISION_VISUAL_R2 = {
+    2164790: "la foto es una captura de pantalla de un video, no el producto",
+    2203082: "la foto son dos ojos de dibujo animado, no un suplemento",
+}
+#: Contenido adulto que el filtro de la ronda 1 no cubre («Doble Estimulación Max» era un vibrador sin categoría).
+ADULT_EXTRA_RE = re.compile(r"\b(estimulacion|ereccion|orgasm\w*|masturb\w*|pene|clitor\w*|potenciador sexual)\b")
 STRATA_VOCAB = {
     "categoria": [*vm.CAT_GROUPS, "otros"],
     "banda_costo": [b for b, *_ in vm.COST_BANDS],
@@ -253,6 +261,27 @@ def exito_mixed_order(rows: list[dict], mix_exp: float = MIX_EXP) -> list[dict]:
     return out
 
 
+_STOP = {"para", "con", "sin", "los", "las", "del", "por", "kit", "set", "pack", "combo", "caja", "unidades", "unidad",
+         "und", "tipo", "como", "mas", "muy", "pro", "plus", "max", "nuevo", "nueva", "premium", "original"}
+
+
+def concept_stems(title: str | None) -> frozenset:
+    """Raíces (5 letras) de las palabras con contenido de un título: sin tildes, sin números ni palabras vacías."""
+    out = set()
+    for w in re.findall(r"[a-z]+", vm.fold(title)):
+        if len(w) >= 4 and w not in _STOP:
+            out.add(w[:5])
+    return frozenset(out)
+
+
+def concept_overlap(a: str | None, b: str | None) -> bool:
+    """Dos títulos del mismo concepto: comparten ≥ 2 raíces y al menos 2/3 de las del título más corto («mascara de
+    labios tratamiento» frente a «mascarilla de labios»)."""
+    sa, sb = concept_stems(a), concept_stems(b)
+    k = len(sa & sb)
+    return k >= 2 and k / max(1, min(len(sa), len(sb))) >= 2 / 3
+
+
 def cos(a, b) -> float:
     return float(np.dot(a, b))
 
@@ -402,7 +431,7 @@ class SelectorR2(vm.Selector):
 
     def allowed(self, row: dict, strict: bool = True) -> str | None:
         pid = int(row["product_id"])
-        if pid in vm.REVISION_VISUAL:
+        if pid in vm.REVISION_VISUAL or pid in REVISION_VISUAL_R2:
             return "revision_visual"
         if self.stratum != "control" and (pid in self.r1_pids or row["cluster_id"] in self.r1_clusters):
             return "ronda1"
@@ -417,6 +446,10 @@ class SelectorR2(vm.Selector):
         core = (row.get("title_core") or "").strip()
         if core and core in self.cores:
             return "title_core_repetido"
+        if self.stratum != "parecido":
+            for r in self.chosen:
+                if concept_overlap(row.get("title"), r.get("title")):
+                    return f"concepto_parecido:{int(r['product_id'])}"
         _, tv = self.vectors.get(pid)
         if tv is not None:
             for r in self.chosen:
@@ -580,7 +613,7 @@ def main(argv=None) -> int:
     pool = []
     for r in pool_raw:
         er = vm.enrich(r)
-        if er is None or vm.ADULT_TITLE_RE.search(vm.fold(er.get("title"))):
+        if er is None or vm.ADULT_TITLE_RE.search(vm.fold(er.get("title")))                 or ADULT_EXTRA_RE.search(vm.fold(er.get("title"))):
             continue
         x = exito_by_cluster.get(er["cluster_id"], {})
         er["exito_score"], er["exito_version"], er["cat"] = x.get("exito_score"), x.get("exito_version"), x.get("cat")
@@ -794,11 +827,21 @@ def main(argv=None) -> int:
         thr_d, duda_pool = thr, sub
     else:
         thr_d, duda_pool = thr1, stage2_pool
-    quotas = quota_by_sqrt(Counter(r["categoria"] for r in duda_pool), QUOTAS["duda"], min_per=3)
-    sel.set_stratum("duda", {d: {} for d in vm.DIMS})
     order = uncertainty_order(duda_pool, thr_d, rng)
-    got = fill_by_quota(order, quotas, "categoria", lambda r: sel.take(r, "duda"))
-    print(f"duda: {len(got)}/{QUOTAS['duda']}; frontera {thr_d:.3f}")
+    band = order[:DUDA_BAND]
+    tg = {"categoria": quota_by_sqrt(Counter(r["categoria"] for r in band), QUOTAS["duda"], min_per=2)}
+    for d in ("banda_costo", "saturacion", "demanda"):
+        tg[d] = vm.share_targets(vm.TARGET_SHARES[d], QUOTAS["duda"])
+    tg["tipo"] = vm.share_targets({"hero": 0.6, "sin_medir": 0.4, "catalog": 0.0, "insumo": 0.0}, QUOTAS["duda"])
+    sel.set_stratum("duda", tg)
+    n_du = sel.greedy(band, QUOTAS["duda"], "duda", rng)
+    for r in order[DUDA_BAND:]:           # si la banda no alcanza, lo siguiente más incierto
+        if n_du >= QUOTAS["duda"]:
+            break
+        if sel.take(r, "duda"):
+            n_du += 1
+    pd = [r["prob_si"] for r in sel.chosen if r["grupo"] == "duda"]
+    print(f"duda: {n_du}/{QUOTAS['duda']}; frontera {thr_d:.3f}; prob_si {min(pd):.3f}–{max(pd):.3f}")
 
     # 5e. Probables «no»: cuartil inferior del éxito, diversos (déficit de estratos como la ronda 1).
     taken_pids = {int(r["product_id"]) for r in sel.chosen}
@@ -879,7 +922,7 @@ def main(argv=None) -> int:
               f"(exactitud balanceada {bacc:.3f}); {len(train)} productos de entrenamiento, {int(y.sum())} sí.\n")
     costs = sorted(it["costo_cop"] for it in items)
     total_bytes = sum(checker.bytes.values())
-    md += [f"- Costo: mínimo {costs[0]:,}, mediana {costs[len(costs)//2]:,}, máximo {costs[-1]:,} COP.".replace(",", "."),
+    md += [f"- Costo: mínimo {costs[0]:,}, mediana {costs[len(costs)//2]:,}, máximo {costs[-1]:,} COP;".replace(",", "."),
            f"- Fotos: {len(checker.bytes)} archivos, {total_bytes/1024/1024:.2f} MB; lado mayor {vm.PHOTO_SIDE} px, JPEG calidad "
            f"{vm.PHOTO_QUALITY}.", ""]
     verif = {"fotos_ok": 0, "fotos_faltan": [], "sha1_repetidos": 0, "phash_min": None, "siglip_max": None}

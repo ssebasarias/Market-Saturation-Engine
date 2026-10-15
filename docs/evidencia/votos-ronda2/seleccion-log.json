@@ -1,0 +1,251 @@
+{
+ "descartes": [
+  {
+   "product_id": 1454954,
+   "grupo": "parecido",
+   "motivo": "mismo_producto:mismo_cluster",
+   "ganador": 1627516
+  },
+  {
+   "product_id": 1285919,
+   "cluster_id": 797458,
+   "grupo": "parecido",
+   "motivo": "titulo_parecido:708186:0.923"
+  },
+  {
+   "product_id": 2076747,
+   "cluster_id": 835383,
+   "grupo": "parecido",
+   "motivo": "titulo_parecido:2150213:0.952"
+  },
+  {
+   "product_id": 1744076,
+   "cluster_id": 846152,
+   "grupo": "parecido",
+   "motivo": "http_403"
+  },
+  {
+   "product_id": 1895153,
+   "cluster_id": 784546,
+   "grupo": "parecido",
+   "motivo": "duplicado_siglip:221406:0.940"
+  },
+  {
+   "product_id": 906740,
+   "cluster_id": 807311,
+   "grupo": "parecido",
+   "motivo": "duplicado_siglip:221406:0.949"
+  },
+  {
+   "product_id": 1671760,
+   "cluster_id": 838633,
+   "grupo": "parecido",
+   "motivo": "http_403"
+  },
+  {
+   "product_id": 1940799,
+   "cluster_id": 867978,
+   "grupo": "parecido",
+   "motivo": "title_core_repetido"
+  },
+  {
+   "product_id": 1942140,
+   "cluster_id": 868232,
+   "grupo": "parecido",
+   "motivo": "title_core_repetido"
+  },
+  {
+   "product_id": 1957317,
+   "cluster_id": 870240,
+   "grupo": "parecido",
+   "motivo": "title_core_repetido"
+  },
+  {
+   "product_id": 264300,
+   "cluster_id": 791928,
+   "grupo": "parecido",
+   "motivo": "title_core_repetido"
+  },
+  {
+   "product_id": 1817741,
+   "cluster_id": 850310,
+   "grupo": "apuesta",
+   "motivo": "concepto_parecido:1805543"
+  },
+  {
+   "product_id": 2203082,
+   "cluster_id": 909835,
+   "grupo": "apuesta",
+   "motivo": "revision_visual"
+  },
+  {
+   "product_id": 2148848,
+   "cluster_id": 899674,
+   "grupo": "apuesta",
+   "motivo": "concepto_parecido:2148858"
+  },
+  {
+   "product_id": 1827695,
+   "cluster_id": 851367,
+   "grupo": "apuesta",
+   "motivo": "concepto_parecido:2183830"
+  },
+  {
+   "product_id": 2037406,
+   "cluster_id": 882439,
+   "grupo": "apuesta",
+   "motivo": "tope_proveedor"
+  },
+  {
+   "product_id": 1404760,
+   "cluster_id": 830645,
+   "grupo": "apuesta",
+   "motivo": "grupo_tipo_repetido"
+  },
+  {
+   "product_id": 2064668,
+   "cluster_id": 885046,
+   "grupo": "apuesta",
+   "motivo": "tope_proveedor"
+  },
+  {
+   "product_id": 2009727,
+   "cluster_id": 878258,
+   "grupo": "apuesta",
+   "motivo": "tope_proveedor"
+  },
+  {
+   "product_id": 1436299,
+   "cluster_id": 831346,
+   "grupo": "apuesta",
+   "motivo": "tope_proveedor"
+  },
+  {
+   "product_id": 2280236,
+   "cluster_id": 927105,
+   "grupo": "apuesta",
+   "motivo": "tope_proveedor"
+  },
+  {
+   "product_id": 2063873,
+   "cluster_id": 885025,
+   "grupo": "apuesta",
+   "motivo": "tope_proveedor"
+  },
+  {
+   "product_id": 1459418,
+   "cluster_id": 831890,
+   "grupo": "apuesta",
+   "motivo": "tope_proveedor"
+  },
+  {
+   "product_id": 140817,
+   "cluster_id": 788174,
+   "grupo": "duda",
+   "motivo": "tope_proveedor"
+  },
+  {
+   "product_id": 2164790,
+   "cluster_id": 902999,
+   "grupo": "duda",
+   "motivo": "revision_visual"
+  },
+  {
+   "product_id": 722841,
+   "cluster_id": 809418,
+   "grupo": "duda",
+   "motivo": "tope_proveedor"
+  },
+  {
+   "product_id": 2189862,
+   "cluster_id": 907635,
+   "grupo": "duda",
+   "motivo": "tope_proveedor"
+  },
+  {
+   "product_id": 1971679,
+   "cluster_id": 847887,
+   "grupo": "duda",
+   "motivo": "tope_proveedor"
+  },
+  {
+   "product_id": 1565440,
+   "cluster_id": 834364,
+   "grupo": "duda",
+   "motivo": "tope_proveedor"
+  },
+  {
+   "product_id": 2125298,
+   "cluster_id": 848059,
+   "grupo": "duda",
+   "motivo": "tope_proveedor"
+  },
+  {
+   "product_id": 2245053,
+   "cluster_id": 919945,
+   "grupo": "duda",
+   "motivo": "tope_proveedor"
+  },
+  {
+   "product_id": 1638468,
+   "cluster_id": 837967,
+   "grupo": "duda",
+   "motivo": "tope_proveedor"
+  },
+  {
+   "product_id": 1963806,
+   "cluster_id": 871105,
+   "grupo": "duda",
+   "motivo": "tope_proveedor"
+  },
+  {
+   "product_id": 777775,
+   "cluster_id": 811149,
+   "grupo": "duda",
+   "motivo": "tope_proveedor"
+  },
+  {
+   "product_id": 1926219,
+   "cluster_id": 865434,
+   "grupo": "duda",
+   "motivo": "tope_proveedor"
+  },
+  {
+   "product_id": 1835448,
+   "cluster_id": 852552,
+   "grupo": "duda",
+   "motivo": "concepto_parecido:1940120"
+  },
+  {
+   "product_id": 480920,
+   "cluster_id": 787587,
+   "grupo": "no_probable",
+   "motivo": "tope_proveedor"
+  },
+  {
+   "product_id": 1853115,
+   "cluster_id": 854434,
+   "grupo": "no_probable",
+   "motivo": "tope_proveedor"
+  },
+  {
+   "product_id": 2088593,
+   "cluster_id": 888076,
+   "grupo": "no_probable",
+   "motivo": "tope_proveedor"
+  },
+  {
+   "product_id": 168449,
+   "cluster_id": 783793,
+   "grupo": "no_probable",
+   "motivo": "concepto_parecido:1719464"
+  }
+ ],
+ "controles_excluidos": [],
+ "control_plan_candidatos": {
+  "si": 48,
+  "no": 272,
+  "duda": 1
+ },
+ "nota_fotos": "fotos de la ronda 1 no se comparan con las de la ronda 2 salvo los controles"
+}
