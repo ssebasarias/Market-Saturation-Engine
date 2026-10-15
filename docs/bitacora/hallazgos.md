@@ -3643,3 +3643,31 @@ Evidencia: [`2026-10-05-sonda-exito.md`](../evidencia/2026-10-05-sonda-exito.md)
 - Los 18 archivos de `raw_data/*.jsonl` son `raw_products_*_deep.network.jsonl`, el monitor de red del scraper (`ls -la raw_data/*.jsonl`, 07:22). Los JSONL de productos ya estaban cargados y movidos a `raw_data/processed/`.
 - El loader relanzado a las 07:22 lo confirma: «Sin archivos pendientes» (`raw_data/logs/loader-daemon-20261015.log`).
 - Corrige el punto 2 y el «al reanudar» de `.claude/HANDOFF.md` del 5 oct: no hay carga pendiente.
+
+<!-- agente-votos-2: H-715 … H-719 (ronda 2 del Tinder). Evidencia: docs/evidencia/2026-10-15-votos-ronda2.md -->
+
+## H-715 · 2026-10-15 · [Votos] El `psycopg` 3 binario de este equipo está bloqueado por el control de aplicaciones; `votos_muestra.py` no corre, `psycopg2` sí
+- `import psycopg` falla con «DLL load failed while importing _psycopg: Una directiva de Control de aplicaciones bloqueó este archivo», en el worktree y en el checkout principal (≈ 07:31, `py -c "import psycopg"`). `psycopg2` 2.9.11 conecta bien.
+- Consecuencia: `scripts/analysis/votos_muestra.py` (`connect()`) no se puede ejecutar hoy; `votos_muestra_r2.py` usa `psycopg2` y solo importa sus funciones. Otros scripts que importen `psycopg` tendrán el mismo fallo: no medido cuáles.
+- Evidencia: [§1](../evidencia/2026-10-15-votos-ronda2.md).
+
+## H-716 · 2026-10-15 · [Votos] Con los votos de la ronda 1, imagen y título suben la AUC de P(sí del dueño) de 0.80 a 0.85; la frontera queda en P = 0.224
+- 199 productos (48 sí del dueño; etiqueta graduada de `exito-v1`), validación cruzada 5 × 5: solo estratos AUC 0.800 (p5 0.782); estratos + imagen SigLIP + título bge-m3 AUC 0.849 (p5 0.839), exactitud balanceada 0.788.
+- El umbral de máxima exactitud balanceada fuera de muestra es P(sí) = 0.224 (0.821). La zona de duda de la ronda 2 queda entre 0.217 y 0.231.
+- Es una probabilidad entre los productos de la ronda 1 (estratificada a propósito), no una tasa del catálogo; con 48 positivos la AUC tiene mucha incertidumbre.
+- Evidencia: [§2](../evidencia/2026-10-15-votos-ronda2.md).
+
+## H-717 · 2026-10-15 · [Orden] Los 50 primeros elegibles del orden «éxito» mezclado de `cv2.9` (fuera de la ronda 1) llegan al puesto 72 y no traen moda
+- 63,604 clústeres pasan los filtros del orden (compuerta, 1–4 proveedores, sin catálogo ni insumos); 58,866 son elegibles y no son de la ronda 1. Con una apuesta por grupo de tipo y sin concepto repetido, las 50 apuestas salen de los 72 primeros: belleza 9, bienestar 9, mascotas 7, salud 6, otros 6, hogar 3, vehículos 2, juguetería 2, herramientas 2, bebé 2, tecnología 1, deportes 1, moda 0.
+- El orden «éxito» concentra la cabeza en consumo personal (H-668); el control por categoría del orden se respetó, pero el reparto de la muestra no es el de la ronda 1.
+- Evidencia: [§2 y §3](../evidencia/2026-10-15-votos-ronda2.md).
+
+## H-718 · 2026-10-15 · [Votos] Los vecinos de los 8 ganadores son del mismo concepto de otras tiendas: 424–751 de ≈ 1,100 candidatos por ganador no están en el universo elegible
+- Por ganador, 991–1,161 candidatos (600 por imagen + 600 por título, pgvector exacto). Entre 424 y 751 no son elegibles hoy (vigencia, censo, foto, costo). Se descartó 1 vecino por ser el mismo producto (de ≈ 40 mirados): la regla por clúster, `title_core`, foto y título casi no dispara porque `cv2.9` ya junta esos casos.
+- Los 5 vecinos de cada ganador son la misma familia (recogedores de heces, mascarillas de labios, sérums de niacinamida, cámaras de reversa, multivitamínicos): prueban si el criterio del votante se repite en la familia.
+- Evidencia: [§2 y §3](../evidencia/2026-10-15-votos-ronda2.md).
+
+## H-719 · 2026-10-15 · [Fotos] La revisión a ojo rechazó 2 fotos que el detector aceptó y encontró 1 producto adulto sin categoría que el filtro de la ronda 1 deja pasar
+- En 4 hojas de contacto de 50: la foto de 2164790 es una captura de pantalla de un video y la de 2203082 son dos ojos de dibujo animado sobre un suplemento (ambos con `is_product_photo`). «Doble Estimulación Max» (2052703, categoría nula) era un vibrador y pasó el filtro de la ronda 1. Se añadió el filtro de títulos (`ADULT_EXTRA_RE`) y las 2 fotos a `REVISION_VISUAL_R2`.
+- El detector dejó pasar 2 de ≈ 190 fotos vistas (≈ 1 %, como en la ronda 1, H-636).
+- Evidencia: [§4](../evidencia/2026-10-15-votos-ronda2.md).
