@@ -29,8 +29,9 @@ def table_exists(name: str) -> bool:
 
 
 def _raw_connection():
-    connection.ensure_connection()
-    return connection.connection
+    from saturation_engine.services.pg_compat import raw_connection
+
+    return raw_connection()
 
 
 # =============================================================================
@@ -211,17 +212,9 @@ def load_pair_table(catalog: Catalog | None = None, build_version: str | None = 
         params.append(build_version)
     sql = (f"SELECT {', '.join(c + '::float8' for c in _PAIR_COLS)} FROM candidate_pairs "
            + (("WHERE " + " AND ".join(where)) if where else "") + " ORDER BY pid_a, pid_b")
-    parts: list[np.ndarray] = []
-    raw = _raw_connection()
-    import psycopg
+    from saturation_engine.services.pg_compat import iter_batches
 
-    with psycopg.Cursor(raw) as cur:
-        cur.execute(sql, params or None)
-        while True:
-            rows = cur.fetchmany(chunk)
-            if not rows:
-                break
-            parts.append(np.array(rows, dtype=np.float64))
+    parts: list[np.ndarray] = [np.array(rows, dtype=np.float64) for rows in iter_batches(sql, params or None, chunk)]
     arr = np.concatenate(parts) if parts else np.zeros((0, len(_PAIR_COLS)), dtype=np.float64)
     del parts
     info = {"n_loaded": int(len(arr))}
@@ -284,24 +277,18 @@ def load_pair_scores(pt: PairTable, model_version: str, features_version: str | 
         return np.full(len(pt), np.nan), info
     has_prov = provenance.available()
     prov_col = "pairs_build_version" if has_prov else "NULL::text"
-    raw = _raw_connection()
-    import psycopg
+    from saturation_engine.services.pg_compat import iter_batches
 
     parts: list[np.ndarray] = []
     builds: list[str | None] = []
-    with psycopg.Cursor(raw) as cur:
-        cur.execute(
-            "SELECT pid_a::float8, pid_b::float8, p_same::float8, "
-            "(CASE WHEN %s::text IS NULL OR features_version = %s::text THEN 1 ELSE 0 END)::float8, "
-            f"{prov_col} FROM pair_scores WHERE model_version = %s",
-            [features_version, features_version, model_version],
-        )
-        while True:
-            rows = cur.fetchmany(chunk)
-            if not rows:
-                break
-            parts.append(np.array([r[:4] for r in rows], dtype=np.float64))
-            builds.extend(r[4] for r in rows)
+    for rows in iter_batches(
+        "SELECT pid_a::float8, pid_b::float8, p_same::float8, "
+        "(CASE WHEN %s::text IS NULL OR features_version = %s::text THEN 1 ELSE 0 END)::float8, "
+        f"{prov_col} FROM pair_scores WHERE model_version = %s",
+        [features_version, features_version, model_version], chunk,
+    ):
+        parts.append(np.array([r[:4] for r in rows], dtype=np.float64))
+        builds.extend(r[4] for r in rows)
     arr = np.concatenate(parts) if parts else np.zeros((0, 4), dtype=np.float64)
     info["n_rows"] = int(len(arr))
     ok = arr[:, 3] > 0.5

@@ -371,33 +371,26 @@ def load_pair_frame(build_version: str | None = None, chunk: int = 100_000) -> p
     and its parts freed one at a time, and the frame is built without pandas' block consolidation
     (one more full copy). Same values, dtypes and row order as before.
     """
-    import psycopg
-    from django.db import connection, transaction
+    from saturation_engine.services.pg_compat import iter_batches
 
     where, params = "", None
     if build_version:
         where, params = "WHERE build_version = %s", [build_version]
-    connection.ensure_connection()
     cols: dict[str, list] = {c: [] for c in PAIR_COLUMNS}
-    # a named (server-side) cursor needs a transaction block
-    with transaction.atomic(), psycopg.ServerCursor(connection.connection, "mse_pair_frame") as cur:
-        cur.execute(_PAIR_SQL.format(where=where), params)
-        while True:
-            rows = cur.fetchmany(chunk)
-            if not rows:
-                break
-            arr = np.array(rows, dtype=np.float64)
-            for j, col in enumerate(PAIR_COLUMNS):
-                v = arr[:, j]
-                if col in ("pid_a", "pid_b", "supplier_a", "supplier_b"):
-                    cols[col].append(v.astype(np.int64))
-                elif col in _FLAG_COLUMNS:
-                    cols[col].append(v > 0.5)
-                elif col in _INT_COLUMNS:
-                    cols[col].append(v.astype(np.int32))
-                else:
-                    cols[col].append(v.astype(np.float32))
-            del arr, rows
+    # server-side cursor (named, inside a transaction block); psycopg 3 or psycopg2 (H-705)
+    for rows in iter_batches(_PAIR_SQL.format(where=where), params, chunk, name="mse_pair_frame"):
+        arr = np.array(rows, dtype=np.float64)
+        for j, col in enumerate(PAIR_COLUMNS):
+            v = arr[:, j]
+            if col in ("pid_a", "pid_b", "supplier_a", "supplier_b"):
+                cols[col].append(v.astype(np.int64))
+            elif col in _FLAG_COLUMNS:
+                cols[col].append(v > 0.5)
+            elif col in _INT_COLUMNS:
+                cols[col].append(v.astype(np.int32))
+            else:
+                cols[col].append(v.astype(np.float32))
+        del arr, rows
     empty = {"pid_a": np.int64, "pid_b": np.int64, "supplier_a": np.int64, "supplier_b": np.int64}
     data = {}
     for col in PAIR_COLUMNS:

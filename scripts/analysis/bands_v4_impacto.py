@@ -61,11 +61,10 @@ def _django():
 def _fetch_df(connection, sql: str, params: list, cols: list[str], chunk: int = 200_000) -> pd.DataFrame:
     """Rows of ``sql`` converted to Python in chunks (as ``clustering_v2.data.load_pair_table``: the result set stays in
     libpq's memory and only ``chunk`` rows at a time become Python objects)."""
-    import psycopg
 
     connection.ensure_connection()
     parts = []
-    with psycopg.Cursor(connection.connection) as cur:
+    with connection.connection.cursor() as cur:
         cur.execute(sql, params)
         while True:
             rows = cur.fetchmany(chunk)

@@ -615,49 +615,20 @@ def describe(values) -> dict:
 # Data loading (PostgreSQL)
 # =============================================================================
 def _raw_connection():
-    """The psycopg 3 connection behind Django's default connection (same transaction)."""
-    from django.db import connection
+    """The DB-API connection behind Django's default connection (same transaction); psycopg 3 or psycopg2."""
+    from saturation_engine.services.pg_compat import raw_connection
 
-    connection.ensure_connection()
-    return connection.connection
+    return raw_connection()
 
 
 def fetch_vectors(sql: str, params: Sequence | None, dim: int) -> tuple[np.ndarray, np.ndarray]:
-    """Run ``SELECT id, vector_column ...`` in binary mode -> (ids int64, float32 (n, dim)).
+    """Run ``SELECT id, vector_column ...`` -> (ids int64, float32 (n, dim)); NULL vectors skipped.
 
-    pgvector's binary format is ``uint16 dim, uint16 unused, dim x float4 BE``;
-    parsing the concatenated bytes with numpy is ~50x faster than text parsing.
-    Rows whose vector is NULL are skipped.
+    Works with psycopg 3 (binary server-side cursor) and, when its DLL is blocked (H-705), with psycopg2
+    (``vector_send`` bytes): see :func:`saturation_engine.services.pg_compat.fetch_vectors`."""
+    from saturation_engine.services import pg_compat
 
-    Read through a server-side cursor: a client cursor made libpq buffer the whole result
-    (the bge-m3 table is ~0.7 GB at 160k rows) on top of the numpy copies.
-    """
-    import psycopg
-    from django.db import transaction
-
-    width = 4 + 4 * dim
-    id_parts: list[np.ndarray] = []
-    mat_parts: list[np.ndarray] = []
-    # Django uses client-side-binding cursors, which cannot return binary rows; a named
-    # (server-side) cursor needs a transaction block.
-    with transaction.atomic(), psycopg.ServerCursor(_raw_connection(), "mse_fetch_vectors") as cur:
-        cur.execute(sql, params, binary=True)
-        while True:
-            batch = cur.fetchmany(4096)
-            if not batch:
-                break
-            rows = [r for r in batch if r[1] is not None]
-            if not rows:
-                continue
-            buf = b"".join(bytes(r[1]) for r in rows)
-            if len(buf) != width * len(rows):
-                raise ValueError(f"unexpected vector payload size (dim != {dim}?)")
-            arr = np.frombuffer(buf, dtype=np.uint8).reshape(len(rows), width)[:, 4:]
-            mat_parts.append(np.ascontiguousarray(arr).view(">f4").astype(np.float32))
-            id_parts.append(np.fromiter((r[0] for r in rows), dtype=np.int64, count=len(rows)))
-    if not id_parts:
-        return np.zeros(0, dtype=np.int64), np.zeros((0, dim), dtype=np.float32)
-    return np.concatenate(id_parts), np.concatenate(mat_parts)
+    return pg_compat.fetch_vectors(sql, params, dim)
 
 
 @dataclass
@@ -1134,15 +1105,10 @@ def write_candidate_pairs(res: BuildResult, rebuild: bool = False, progress=None
                 if not rebuild:
                     raise RuntimeError(f"{table} is not empty; use --rebuild to replace it")
                 cur.execute(f"TRUNCATE {table} RESTART IDENTITY")
-        raw = _raw_connection()
-        n = 0
-        with raw.cursor() as cur:
-            with cur.copy(f"COPY {table} ({', '.join(_COPY_COLUMNS)}) FROM STDIN") as cp:
-                for row in iter_rows(res, now, build_version):
-                    cp.write_row(row)
-                    n += 1
-                    if progress and n % 100_000 == 0:
-                        progress(n)
+        from saturation_engine.services.pg_compat import copy_rows
+
+        with _raw_connection().cursor() as cur:
+            n = copy_rows(cur, table, _COPY_COLUMNS, iter_rows(res, now, build_version), progress=progress)
     return n
 
 
@@ -1173,6 +1139,8 @@ def update_pair_column(
     else:
         rows = ((i, None, None, v) for i, v in zip(ids.tolist(), values.tolist()))
     with transaction.atomic():
+        from saturation_engine.services.pg_compat import copy_rows
+
         raw = _raw_connection()
         with raw.cursor() as cur:
             cur.execute("DROP TABLE IF EXISTS _cp_upd")
@@ -1180,11 +1148,9 @@ def update_pair_column(
                 f"CREATE TEMP TABLE _cp_upd (id bigint PRIMARY KEY, pid_a bigint, pid_b bigint, v {sql_type}) "
                 "ON COMMIT DROP"
             )
-            with cur.copy("COPY _cp_upd (id, pid_a, pid_b, v) FROM STDIN") as cp:
-                for i, a, b, v in rows:
-                    if v is None or (isinstance(v, float) and math.isnan(v)):
-                        continue
-                    cp.write_row((i, a, b, int(v) if sql_type == "integer" else float(v)))
+            copy_rows(cur, "_cp_upd", ("id", "pid_a", "pid_b", "v"),
+                      ((i, a, b, int(v) if sql_type == "integer" else float(v)) for i, a, b, v in rows
+                       if not (v is None or (isinstance(v, float) and math.isnan(v)))))
             same_pair = " AND c.pid_a = u.pid_a AND c.pid_b = u.pid_b" if with_pids else ""
             cur.execute(f"UPDATE {table} c SET {column} = u.v FROM _cp_upd u WHERE c.id = u.id{same_pair}")
             n = cur.rowcount

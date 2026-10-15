@@ -164,28 +164,44 @@ def unique_encode(texts: Sequence[str], encode: Callable[[list[str]], np.ndarray
 
 # ----------------------------------------------------------------------------- DB I/O
 def _copy_upsert(sql_types: list[str], columns: list[str], rows: list[tuple], upsert_sql: str) -> int:
-    """Binary COPY rows into a temp table, then run ``upsert_sql`` (reads ``_pte_tmp``)."""
-    import psycopg
+    """COPY rows into a temp table, then run ``upsert_sql`` (reads ``_pte_tmp``).
+
+    ``jsonb`` values are plain dicts. psycopg 3: binary COPY with pgvector's registered types; psycopg2 (psycopg 3
+    blocked by application control, H-705): COPY text format (vectors as pgvector literals, dicts as JSON)."""
     from django.db import connection, transaction
-    from psycopg.types import TypeInfo
-    from pgvector.psycopg.vector import register_vector_info
+
+    from saturation_engine.services import pg_compat
 
     if not rows:
         return 0
     with transaction.atomic():
         connection.ensure_connection()
         raw = connection.connection
-        info = TypeInfo.fetch(raw, "vector")
-        with psycopg.Cursor(raw) as cur:
-            register_vector_info(cur, info)
-            defs = ", ".join(f"{c} {t}" for c, t in zip(columns, sql_types))
-            # explicit DROPs: inside an outer transaction (tests) ON COMMIT DROP never fires
+        defs = ", ".join(f"{c} {t}" for c, t in zip(columns, sql_types))
+        if pg_compat.psycopg3_usable() and pg_compat.is_psycopg3(raw):
+            import psycopg
+            from psycopg.types import TypeInfo
+            from psycopg.types.json import Jsonb
+            from pgvector.psycopg.vector import register_vector_info
+
+            info = TypeInfo.fetch(raw, "vector")
+            with psycopg.Cursor(raw) as cur:
+                register_vector_info(cur, info)
+                # explicit DROPs: inside an outer transaction (tests) ON COMMIT DROP never fires
+                cur.execute("DROP TABLE IF EXISTS _pte_tmp")
+                cur.execute(f"CREATE TEMP TABLE _pte_tmp ({defs}) ON COMMIT DROP")
+                with cur.copy(f"COPY _pte_tmp ({', '.join(columns)}) FROM STDIN (FORMAT BINARY)") as cp:
+                    cp.set_types(sql_types)
+                    for row in rows:
+                        cp.write_row(tuple(Jsonb(v) if t == "jsonb" else v for v, t in zip(row, sql_types)))
+                cur.execute(upsert_sql)
+                n = cur.rowcount
+                cur.execute("DROP TABLE IF EXISTS _pte_tmp")
+                return n
+        with raw.cursor() as cur:
             cur.execute("DROP TABLE IF EXISTS _pte_tmp")
             cur.execute(f"CREATE TEMP TABLE _pte_tmp ({defs}) ON COMMIT DROP")
-            with cur.copy(f"COPY _pte_tmp ({', '.join(columns)}) FROM STDIN (FORMAT BINARY)") as cp:
-                cp.set_types(sql_types)
-                for row in rows:
-                    cp.write_row(row)
+            pg_compat.copy_rows(cur, "_pte_tmp", columns, rows)
             cur.execute(upsert_sql)
             n = cur.rowcount
             cur.execute("DROP TABLE IF EXISTS _pte_tmp")
@@ -193,9 +209,7 @@ def _copy_upsert(sql_types: list[str], columns: list[str], rows: list[tuple], up
 
 
 def upsert_minilm(pids: Sequence[int], vectors: np.ndarray, texts: Sequence[str], version: dict) -> int:
-    from psycopg.types.json import Jsonb
-
-    mv = Jsonb({"minilm": version})
+    mv = {"minilm": version}
     rows = [(int(p), vectors[i], texts[i], mv) for i, p in enumerate(pids)]
     return _copy_upsert(
         ["bigint", "vector", "text", "jsonb"],
@@ -211,9 +225,7 @@ def upsert_minilm(pids: Sequence[int], vectors: np.ndarray, texts: Sequence[str]
 
 
 def update_bge(pids: Sequence[int], vectors: np.ndarray, texts: Sequence[str], version: dict) -> int:
-    from psycopg.types.json import Jsonb
-
-    mv = Jsonb({"bge": version})
+    mv = {"bge": version}
     rows = [(int(p), vectors[i], texts[i], mv) for i, p in enumerate(pids)]
     return _copy_upsert(
         ["bigint", "vector", "text", "jsonb"],
