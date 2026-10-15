@@ -4,6 +4,13 @@
     py manage.py score_concept_competition --build cv2.7                               # escribe solo concept_*
     py manage.py score_concept_competition --build cv2.8 --llm-terms terms.json        # con términos del LLM
     py manage.py score_concept_competition --build cv2.7 --clear                       # borra concept_* del build
+    py manage.py score_concept_competition --build cv2.9 --version concepto-v2 --top-exito 300         --llm-cache raw_data/concepto-v2/llm-cache-cv2.9.json                         # concepto-v2 en la cabeza
+
+``concepto-v2`` (agente-concepto-v2, H-705…, D-685…; ``services/winners_v2/concept_v2.py``): búsquedas por función
+del LLM (qwen3:8b) + juez de sustitutos, ≈ 15 s por clúster con la GPU libre, así que se mide solo en una lista de
+clústeres (``--top-exito N``: los N primeros de ``?orden=exito``; ``--clusters``: ids). Escribe ``concept_*`` solo de
+esos clústeres con ``concept_version = "concepto-v2"``; las demás filas conservan ``concepto-v1.1``. Volver a v1.1:
+el comando sin ``--version`` (reescribe todas las filas del alcance) y después ``score_exito``.
 
 Por clúster PRODUCT en alguna vista del explorador ``sat-v1`` (``--scope views``, por defecto): el concepto que un
 dropshipper buscaría en Dropi (sustantivo + gancho, con sinónimos y variantes de escritura; reglas de
@@ -21,6 +28,7 @@ from __future__ import annotations
 
 import json
 import time
+from collections import Counter
 
 from django.core.management.base import BaseCommand, CommandError
 
@@ -59,6 +67,14 @@ class Command(BaseCommand):
         parser.add_argument("--dry-run", action="store_true")
         parser.add_argument("--clear", action="store_true", help="solo borra las columnas concept_* del build")
         parser.add_argument("--json-out", default=None)
+        parser.conflict_handler = parser._optionals.conflict_handler = "resolve"  # Django's own --version
+        parser.add_argument("--version", dest="concept_version", default=cs.CONCEPT_VERSION,
+                            choices=[cs.CONCEPT_VERSION, "concepto-v2"])
+        parser.add_argument("--top-exito", type=int, default=None,
+                            help="concepto-v2: los N primeros clústeres de ?orden=exito del build")
+        parser.add_argument("--clusters", default=None, help="concepto-v2: ids separados por comas o archivo JSON/txt")
+        parser.add_argument("--llm-cache", default=None, help="concepto-v2: JSON con las respuestas del LLM (reanudable)")
+        parser.add_argument("--model", default=None, help="concepto-v2: modelo de Ollama (defecto qwen3:8b)")
         parser.add_argument("--dump", default=None,
                             help="JSON {cluster_id: [identidades, nivel, tipo, búsquedas]} de cada clúster medido")
 
@@ -70,6 +86,8 @@ class Command(BaseCommand):
             return
         ident = opts["identity_version"]
         ident = tc.default_identity_version(build) if ident == "auto" else (None if ident == "none" else ident)
+        if opts["concept_version"] == "concepto-v2":
+            return self._v2(build, ident, opts)
         llm = {}
         if opts["llm_terms"]:
             with open(opts["llm_terms"], encoding="utf-8") as fh:
@@ -116,3 +134,50 @@ class Command(BaseCommand):
             f"(≤ 3: {lv['low']:,} · 4–6: {lv['mid']:,} · 7–12: {lv['high']:,} · > 12: {lv['saturated']:,} · "
             f"sin determinar {lv['unknown']:,})" + ("" if opts["dry_run"] else
                                                      f"; escritas {summary['written']['written']:,} filas")))
+
+    def _v2(self, build: str, ident, opts) -> None:
+        from pathlib import Path
+
+        from saturation_engine.services.winners_v2 import concept_v2 as cv
+
+        def say(m):
+            self.stdout.write(f"  {m} [{_private_mb()} MB]")
+
+        t0 = time.monotonic()
+        clusters: list[int] = []
+        if opts["clusters"]:
+            raw = opts["clusters"]
+            if Path(raw).exists():
+                txt = Path(raw).read_text(encoding="utf-8")
+                clusters = [int(x) for x in (json.loads(txt) if txt.strip().startswith("[") else txt.split())]
+            else:
+                clusters = [int(x) for x in raw.split(",") if x.strip()]
+        if opts["top_exito"]:
+            head = cv.exito_head(build, int(opts["top_exito"]))
+            say(f"cabeza de ?orden=exito: {len(head):,} clústeres")
+            clusters += [c for c in head if c not in set(clusters)]
+        if not clusters:
+            raise CommandError("concepto-v2 necesita --top-exito N o --clusters")
+        cfg = dict(cv.CONCEPT_V2)
+        if opts["model"]:
+            cfg["model"] = opts["model"]
+        llm = cv.CachedLLM(opts["llm_cache"], cfg["model"])
+        res = cv.measure(build, clusters, llm, cfg, identity_version=ident, progress=say)
+        lv = Counter(r["level"] for r in res.values())
+        summary = {"build": build, "version": cfg["version"], "identity_version": ident, "clusters": len(clusters),
+                   "measured": len(res), "llm_calls": llm.calls,
+                   "levels": {k: lv.get(k, 0) for k in cs.LEVELS},
+                   "config": {k: v for k, v in cfg.items() if not callable(v)}}
+        if opts["dump"]:
+            with open(opts["dump"], "w", encoding="utf-8") as fh:
+                json.dump({str(c): r for c, r in res.items()}, fh, ensure_ascii=False)
+        summary["written"] = None if opts["dry_run"] else cv.persist(build, res, cfg)
+        summary["timing_s_total"] = round(time.monotonic() - t0, 1)
+        if opts["json_out"]:
+            with open(opts["json_out"], "w", encoding="utf-8") as fh:
+                json.dump(summary, fh, ensure_ascii=False, indent=2, default=str)
+        self.stdout.write(json.dumps(summary, ensure_ascii=False, indent=2, default=str))
+        self.stdout.write(self.style.SUCCESS(
+            f"build {build}: concepto-v2 en {len(res):,} de {len(clusters):,} clústeres "
+            f"(≤ 3: {lv.get('low', 0):,} · 4–6: {lv.get('mid', 0):,} · 7–12: {lv.get('high', 0):,} · "
+            f"> 12: {lv.get('saturated', 0):,})" + ("" if opts["dry_run"] else "; escritas solo esas filas")))

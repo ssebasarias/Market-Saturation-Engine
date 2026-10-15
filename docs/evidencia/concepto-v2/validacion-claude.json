@@ -1,0 +1,179 @@
+{
+ "_doc": "Conjunto de validación de concepto-v2 etiquetado por CLAUDE (agente-concepto-v2, 2026-10-15), NO por el dueño. 45 productos al azar (semilla 15) de las sondas IA (semánticas) de Dropi de 28 sep, 30 sep y 2 oct (docs/evidencia/sonda-dropi-*/lote*.json) que no están en verdad.json. Regla fijada antes de ver v2: se cuentan las identidades distintas de la del producto que en los resultados de la IA de Dropi venden un sustituto directo (misma función, mismo usuario); lleno >= 5, poco <= 2, 3-4 o búsqueda IA sin relación = excluido. Excluidos (16): 2057475, 1743663, 1444119, 929192, 2007782, 1735400, 1963490, 2026715, 95092, 991531, 1653232, 2205277, 1874578, 2217964, 2023726, 2149613",
+ "casos": [
+  {
+   "pid": 2008707,
+   "label": "lleno",
+   "src": "Claude (sonda IA de Dropi)",
+   "nota": "balsamo tranquilizante para dolores"
+  },
+  {
+   "pid": 2201196,
+   "label": "lleno",
+   "src": "Claude (sonda IA de Dropi)",
+   "nota": "omega kids DHA"
+  },
+  {
+   "pid": 1847189,
+   "label": "lleno",
+   "src": "Claude (sonda IA de Dropi)",
+   "nota": "gomas de fenogreco"
+  },
+  {
+   "pid": 2100437,
+   "label": "lleno",
+   "src": "Claude (sonda IA de Dropi)",
+   "nota": "escurridor de silicona"
+  },
+  {
+   "pid": 565973,
+   "label": "lleno",
+   "src": "Claude (sonda IA de Dropi)",
+   "nota": "soplete flameador"
+  },
+  {
+   "pid": 1829898,
+   "label": "lleno",
+   "src": "Claude (sonda IA de Dropi)",
+   "nota": "chaleco moldeador de brazos"
+  },
+  {
+   "pid": 2170771,
+   "label": "lleno",
+   "src": "Claude (sonda IA de Dropi)",
+   "nota": "zinc + cobre capsulas"
+  },
+  {
+   "pid": 1876203,
+   "label": "lleno",
+   "src": "Claude (sonda IA de Dropi)",
+   "nota": "calzado sueco tipo crocs"
+  },
+  {
+   "pid": 2135468,
+   "label": "lleno",
+   "src": "Claude (sonda IA de Dropi)",
+   "nota": "bolso manos libres"
+  },
+  {
+   "pid": 2004308,
+   "label": "lleno",
+   "src": "Claude (sonda IA de Dropi)",
+   "nota": "masilla de hierro"
+  },
+  {
+   "pid": 2130096,
+   "label": "lleno",
+   "src": "Claude (sonda IA de Dropi)",
+   "nota": "chao canas shampoo cubre canas"
+  },
+  {
+   "pid": 1478125,
+   "label": "lleno",
+   "src": "Claude (sonda IA de Dropi)",
+   "nota": "mini afeitadora portatil"
+  },
+  {
+   "pid": 2193700,
+   "label": "lleno",
+   "src": "Claude (sonda IA de Dropi)",
+   "nota": "inositol"
+  },
+  {
+   "pid": 2205376,
+   "label": "lleno",
+   "src": "Claude (sonda IA de Dropi)",
+   "nota": "capsulas salud de la mujer"
+  },
+  {
+   "pid": 1948977,
+   "label": "lleno",
+   "src": "Claude (sonda IA de Dropi)",
+   "nota": "mini splash"
+  },
+  {
+   "pid": 722210,
+   "label": "lleno",
+   "src": "Claude (sonda IA de Dropi)",
+   "nota": "cases disenos iphone"
+  },
+  {
+   "pid": 2086487,
+   "label": "lleno",
+   "src": "Claude (sonda IA de Dropi)",
+   "nota": "labial magico flor"
+  },
+  {
+   "pid": 256322,
+   "label": "lleno",
+   "src": "Claude (sonda IA de Dropi)",
+   "nota": "MAMMOTH potenciador masculino"
+  },
+  {
+   "pid": 767460,
+   "label": "lleno",
+   "src": "Claude (sonda IA de Dropi)",
+   "nota": "luxury iphone case"
+  },
+  {
+   "pid": 723600,
+   "label": "lleno",
+   "src": "Claude (sonda IA de Dropi)",
+   "nota": "desmanchador pisos y juntas"
+  },
+  {
+   "pid": 1306883,
+   "label": "lleno",
+   "src": "Claude (sonda IA de Dropi)",
+   "nota": "proyector astronauta"
+  },
+  {
+   "pid": 494596,
+   "label": "poco",
+   "src": "Claude (sonda IA de Dropi)",
+   "nota": "spray eliminador de olor antes de usar el inodoro"
+  },
+  {
+   "pid": 1977891,
+   "label": "poco",
+   "src": "Claude (sonda IA de Dropi)",
+   "nota": "cubierta de pitillo para termo"
+  },
+  {
+   "pid": 1342992,
+   "label": "poco",
+   "src": "Claude (sonda IA de Dropi)",
+   "nota": "rompecabezas de metal IQ"
+  },
+  {
+   "pid": 1944096,
+   "label": "poco",
+   "src": "Claude (sonda IA de Dropi)",
+   "nota": "filtro silencioso para acuario"
+  },
+  {
+   "pid": 2027376,
+   "label": "poco",
+   "src": "Claude (sonda IA de Dropi)",
+   "nota": "medidor de estatura digital"
+  },
+  {
+   "pid": 1917733,
+   "label": "poco",
+   "src": "Claude (sonda IA de Dropi)",
+   "nota": "tarjeta adaptadora M.2 PCIe"
+  },
+  {
+   "pid": 333897,
+   "label": "poco",
+   "src": "Claude (sonda IA de Dropi)",
+   "nota": "estuche 360 Oppo Reno 6 Lite"
+  },
+  {
+   "pid": 20957,
+   "label": "poco",
+   "src": "Claude (sonda IA de Dropi)",
+   "nota": "carcasa Redmi Note 9s"
+  }
+ ]
+}

@@ -48,6 +48,9 @@ CONCEPT_V2: dict = {
     "judge_mode": "labels3",  # labels3 (mismo / parecido / otro) or binary (si / no)
     "judge_think": False,
     "judge_chunk": 0,  # candidates per judge call (0 = all in one call)
+    "judge_votes": 2,  # 2 = a second call with the list reversed
+    "vote_rule": "mean",  # mean: count = mean of the votes' counts; strict: per candidate the stricter label
+    "parecido_weight": 0.5,  # a «parecido» identity counts this much
     "max_queries": 6,
     "max_query_rows": 4000,  # a search matching more listings than this is too broad to be a concept (skipped)
     "titles_for_llm": 4,
@@ -317,6 +320,50 @@ def judged_bin(data: Mapping | None, n: int) -> list[str]:
     return out + ["otro"] * (n - len(out))
 
 
+JUDGE_PAIR_SCHEMA: dict = {
+    "type": "object",
+    "properties": {"r": {"type": "string", "enum": list(JUDGE_LABELS)}},
+    "required": ["r"],
+}
+
+JUDGE_PAIR_PROMPT = """Producto de referencia: {producto}
+Para qué sirve: {funcion}
+Título: {title}
+Categoría: {category}
+
+Etiquetas:
+- "mismo": el mismo tipo de producto para la misma necesidad (otra marca, presentación, cantidad o fórmula).
+- "parecido": otro formato que resuelve EXACTAMENTE la misma necesidad del mismo usuario; un cliente dudaría entre los
+  dos (gel exfoliante y sérum exfoliante; cápsulas y gotas del mismo suplemento).
+- "otro": todo lo demás: otra necesidad u otro efecto, otra parte del cuerpo, otro usuario (persona frente a mascota,
+  adulto frente a bebé), otro alimento u otro material; un aparato frente a un producto que se consume; un accesorio o
+  repuesto; solo comparte una palabra; un combo donde el producto de referencia no es lo principal.
+
+Producto de otro proveedor: {cand}
+Devuelve "r" con una etiqueta."""
+
+
+def judge_pair_prompt(terms: Mapping, title: str, cand_title: str, category: str | None = None) -> str:
+    return JUDGE_PAIR_PROMPT.format(producto=terms.get("producto") or title, funcion=terms.get("funcion") or "",
+                                    title=title, category=category or "sin categoría",
+                                    cand=(cand_title or "").strip()[:120])
+
+
+_RANK = {"otro": 0, "parecido": 1, "mismo": 2}
+
+
+def strictest(votes: Sequence[Sequence[str]]) -> list[str]:
+    """Per candidate, the most conservative label among the judge's votes (otro < parecido < mismo)."""
+    if not votes:
+        return []
+    return [min(col, key=lambda lb: _RANK.get(lb, 0)) for col in zip(*votes)]
+
+
+def weighted_count(own: int, same: int, similar: int, w: float) -> int:
+    """Identities selling the concept: own + «mismo» + ``w`` × «parecido» (rounded down)."""
+    return int(own + same + w * similar + 1e-9)
+
+
 # ── 4. one cluster ───────────────────────────────────────────────────────────
 LLMFn = Callable[..., tuple[dict | None, dict]]  # (prompt, schema, system, think=False) → (data, timing)
 
@@ -348,29 +395,57 @@ def measure_cluster(titles: Sequence[str], category: str | None, own_rows: Seque
     own_idents = {int(idx.identities[r]) for r in own}
     acc: list[int] = []
     labels: list[str] = []
+    vote_counts: list = []
     accept = set(cfg["accept"])
     tm2: dict = {}
     if len(cand.rows):
         ctitles = [idx.listing_title(int(r)) for r in cand.rows]
         think = bool(cfg.get("judge_think"))
         size = int(cfg.get("judge_chunk") or 0) or len(ctitles)
-        labels, lat = [], []
-        for a in range(0, len(ctitles), size):
-            part = ctitles[a:a + size]
-            if cfg.get("judge_mode") == "binary":
-                data, tm2 = llm(judge_bin_prompt(terms, titles[0] if titles else "", part, category),
-                                JUDGE_BIN_SCHEMA, JUDGE_SYSTEM, think=think)
-                labels += judged_bin(data, len(part))
-            else:
-                data, tm2 = llm(judge_prompt(terms, titles[0] if titles else "", part, category), JUDGE_SCHEMA,
-                                JUDGE_SYSTEM, think=think)
-                labels += judged(data, len(part))
-            lat.append(tm2.get("latency_s"))
+        votes, lat = [], []
+        for v in range(max(1, int(cfg.get("judge_votes") or 1))):
+            order = list(range(len(ctitles)))[::(-1 if v % 2 else 1)]  # second vote: the list reversed
+            lab_v = ["otro"] * len(ctitles)
+            for a in range(0, len(order), size):
+                part_idx = order[a:a + size]
+                part = [ctitles[i] for i in part_idx]
+                if cfg.get("judge_mode") == "pair":
+                    got = []
+                    for t in part:
+                        data, tm2 = llm(judge_pair_prompt(terms, titles[0] if titles else "", t, category),
+                                        JUDGE_PAIR_SCHEMA, JUDGE_SYSTEM, think=think)
+                        lb = str((data or {}).get("r") or "").strip().lower()
+                        got.append(lb if lb in JUDGE_LABELS else "otro")
+                        lat.append(tm2.get("latency_s"))
+                elif cfg.get("judge_mode") == "binary":
+                    data, tm2 = llm(judge_bin_prompt(terms, titles[0] if titles else "", part, category),
+                                    JUDGE_BIN_SCHEMA, JUDGE_SYSTEM, think=think)
+                    got = judged_bin(data, len(part))
+                else:
+                    data, tm2 = llm(judge_prompt(terms, titles[0] if titles else "", part, category), JUDGE_SCHEMA,
+                                    JUDGE_SYSTEM, think=think)
+                    got = judged(data, len(part))
+                for i, lb in zip(part_idx, got):
+                    lab_v[i] = lb
+                lat.append(tm2.get("latency_s"))
+            votes.append(lab_v)
+        labels = votes[0] if cfg.get("vote_rule") == "mean" else strictest(votes)
+        vote_counts = []
+        for lab_v in votes:
+            ids_m = {int(idx.identities[int(cand.rows[i])]) for i, lb in enumerate(lab_v) if lb == "mismo"}
+            ids_p = {int(idx.identities[int(cand.rows[i])]) for i, lb in enumerate(lab_v) if lb == "parecido"}
+            vote_counts.append([len(ids_m - own_idents), len((ids_p - ids_m) - own_idents)])
         tm2 = {"latency_s": round(sum(x or 0 for x in lat), 2)}
         acc = [i for i, lb in enumerate(labels) if lb in accept]
     acc_rows = [int(cand.rows[i]) for i in acc]
     acc_idents = {int(idx.identities[r]) for r in acc_rows} - own_idents
-    n = len(own_idents) + len(acc_idents)
+    same_idents = {int(idx.identities[int(cand.rows[i])]) for i, lb in enumerate(labels) if lb == "mismo"} - own_idents
+    w = float(cfg.get("parecido_weight", 1.0))
+    if cfg.get("vote_rule") == "mean" and vote_counts:
+        # the judge's labels move with the order of the list (H-707): the count is the mean of the orders' counts
+        n = int(sum(len(own_idents) + m + w * p for m, p in vote_counts) / len(vote_counts) + 1e-9)
+    else:
+        n = weighted_count(len(own_idents), len(same_idents), len(acc_idents - same_idents), w)
     lower_bound = cand.capped and len(acc) >= int(0.8 * len(cand.rows))
     bd = {
         "kind": "function", "method": "llm-judge", "noun": terms["producto"], "hook": None,
@@ -380,7 +455,7 @@ def measure_cluster(titles: Sequence[str], category: str | None, own_rows: Seque
         "accepted": len(acc_idents), "labels": dict(Counter(labels)),
         "same_suppliers": len(own_idents | {int(idx.identities[int(cand.rows[i])]) for i, lb in enumerate(labels)
                                             if lb == "mismo"}), "per_query": cand.per_query, "skipped_queries": cand.skipped,
-        "lower_bound": bool(lower_bound),
+        "lower_bound": bool(lower_bound), "vote_counts": vote_counts,
         "rejected_examples": [{"product_id": int(idx.pids[int(r)])} for i, r in enumerate(cand.rows.tolist())
                               if i not in acc][:5],
         "examples": [{"product_id": int(idx.pids[r]), "identity": int(idx.identities[r]), "cluster_id": None}
@@ -392,3 +467,151 @@ def measure_cluster(titles: Sequence[str], category: str | None, own_rows: Seque
     }
     return {"suppliers": n, "listings": len(own) + len(acc_rows), "level": cs.level_of(n, cfg),
             "queries": terms["busquedas"], "breakdown": bd}
+
+
+# ── 5. LLM cache, DB layer ───────────────────────────────────────────────────
+class CachedLLM:
+    """An :data:`LLMFn` memoised by (model, system, prompt, schema, think) in a JSON file: a run that stops can be
+    repeated without asking the model again, and an evaluation can be re-read exactly."""
+
+    def __init__(self, path, model: str = "qwen3:8b", fn: LLMFn | None = None, save_every: int = 20):
+        import json
+        from pathlib import Path
+
+        self.path = Path(path) if path else None
+        self.model, self.fn, self.save_every = model, fn, save_every
+        self.data = json.loads(self.path.read_text(encoding="utf-8")) if self.path and self.path.exists() else {}
+        self.calls = 0
+
+    def key(self, prompt: str, schema: dict, system: str, think: bool) -> str:
+        import hashlib
+        import json
+
+        parts = [self.model, system, prompt, schema] + (["think"] if think else [])
+        return hashlib.sha1(json.dumps(parts, ensure_ascii=False).encode()).hexdigest()
+
+    def __call__(self, prompt: str, schema: dict, system: str, think: bool = False):
+        k = self.key(prompt, schema, system, think)
+        if k in self.data:
+            return self.data[k]["data"], {"latency_s": self.data[k].get("latency_s"), "cached": True}
+        if self.fn is None:
+            self.fn = ollama_fn(self.model)
+        data, tm = self.fn(prompt, schema, system, think=think)
+        self.calls += 1
+        self.data[k] = {"data": data, "latency_s": tm.get("latency_s")}
+        if self.path and self.calls % self.save_every == 0:
+            self.save()
+        return data, tm
+
+    def save(self) -> None:
+        import json
+
+        if self.path:
+            self.path.write_text(json.dumps(self.data, ensure_ascii=False), encoding="utf-8")
+
+
+def cluster_inputs(build: str, clusters: Sequence[int], idx: cs.SearchIndex) -> dict[int, dict]:
+    """cluster_id → member rows of the index, titles (canonical, representative, then the members') and category."""
+    want = sorted({int(c) for c in clusters})
+    info = {int(c): (ct, rt, cat) for c, ct, rt, cat in cs._rows(
+        """SELECT c.cluster_id, c.canonical_title, rp.title, c.category_primary FROM clusters_v2 c
+           LEFT JOIN products rp ON rp.product_id = c.representative_product_id WHERE c.cluster_id = ANY(%s)""", [want])}
+    mem: dict[int, list[int]] = {}
+    for pid, cid in cs._rows("SELECT product_id, cluster_id FROM cluster_membership_v2 WHERE build_version = %s "
+                             "AND level = 'PRODUCT' AND cluster_id = ANY(%s)", [build, want]):
+        p = int(np.searchsorted(idx.pids, pid))
+        if p < len(idx.pids) and idx.pids[p] == pid:
+            mem.setdefault(int(cid), []).append(p)
+    out = {}
+    for c in want:
+        ct, rt, cat = info.get(c, (None, None, None))
+        own = sorted(mem.get(c, []))
+        titles = [t for t in (ct, rt) if t] + [idx.listing_title(r) for r in own if idx.listing_title(r)]
+        out[c] = {"own": own, "titles": titles, "category": cat}
+    return out
+
+
+def measure(build: str, clusters: Sequence[int], llm: LLMFn, cfg: Mapping = CONCEPT_V2, *,
+            identity_version: str | None, progress=None) -> dict[int, dict]:
+    """concepto-v2 of each cluster (read-only). Clusters without usable LLM terms are left out (they keep their
+    stored values)."""
+    say = progress or (lambda m: None)
+    t0 = time.monotonic()
+    idx = cs.load_index(identity_version)
+    vec = cs.load_vectors(idx)
+    inp = cluster_inputs(build, clusters, idx)
+    say(f"índice y vectores: {len(idx):,} listados; {len(inp):,} clústeres ({time.monotonic() - t0:.0f} s)")
+    out: dict[int, dict] = {}
+    for n, (cid, x) in enumerate(inp.items(), 1):
+        if not x["titles"]:
+            continue
+        r = measure_cluster(x["titles"], x["category"], x["own"], idx, vec, llm, cfg)
+        if r is not None:
+            out[cid] = r
+        if n % 25 == 0:
+            say(f"{n:,}/{len(inp):,} clústeres ({time.monotonic() - t0:.0f} s)")
+            if isinstance(llm, CachedLLM):
+                llm.save()
+    if isinstance(llm, CachedLLM):
+        llm.save()
+    return out
+
+
+def persist(build: str, results: Mapping[int, dict], cfg: Mapping = CONCEPT_V2, *, batch_size: int = 500) -> dict:
+    """Write ``concept_*`` of the measured clusters only (``concept_version = "concepto-v2"``); every other row of the
+    build keeps its values (``concepto-v1.1``). Undo: ``score_concept_competition --build <b>`` (v1.1, all rows)."""
+    from django.db import transaction
+
+    from saturation_engine.models import WinnerV2
+
+    titles = cs.example_titles([e["product_id"] for r in results.values() for e in r["breakdown"]["examples"]])
+    rej = cs.example_titles([e["product_id"] for r in results.values()
+                             for e in r["breakdown"].get("rejected_examples", [])])
+    written = 0
+    with transaction.atomic():
+        objs = list(WinnerV2.objects.filter(build_version=build, cluster_id__in=list(results))
+                    .only("id", "cluster_id", *cs.CONCEPT_FIELDS))
+        for w in objs:
+            r = results[w.cluster_id]
+            bd = dict(r["breakdown"])
+            bd["examples"] = [{**e, "title": titles.get(e["product_id"])} for e in bd["examples"]]
+            bd["rejected_examples"] = [{**e, "title": rej.get(e["product_id"])} for e in bd.get("rejected_examples", [])]
+            w.concept_suppliers = int(r["suppliers"])
+            w.concept_listings = int(r["listings"])
+            w.concept_level = r["level"]
+            w.concept_queries = list(r["queries"])
+            w.concept_version = cfg["version"]
+            w.concept_breakdown = bd
+            written += 1
+        WinnerV2.objects.bulk_update(objs, cs.CONCEPT_FIELDS, batch_size=batch_size)
+    return {"written": written}
+
+
+def exito_head(build: str, top: int, page_size: int = 100) -> list[int]:
+    """Cluster ids of the first ``top`` rows of ``?orden=exito`` (the API view in-process, without parallel workers:
+    H-676), in order."""
+    from django.contrib.auth import get_user_model
+    from django.db import connection
+    from rest_framework.test import APIRequestFactory, force_authenticate
+
+    from saturation_engine.views.v2.winners import WinnersV2View
+
+    with connection.cursor() as cur:
+        cur.execute("SET max_parallel_workers_per_gather = 0")
+    out: list[int] = []
+    page = 1
+    while len(out) < top:
+        req = APIRequestFactory().get(f"/api/v2/winners/?build={build}&scope=todos&orden=exito&page_size={page_size}"
+                                      f"&page={page}")
+        force_authenticate(req, user=get_user_model()(username="lector", is_staff=True, is_superuser=True))
+        resp = WinnersV2View.as_view()(req)
+        resp.render()
+        import json
+
+        data = json.loads(resp.content.decode("utf-8"))
+        rows = data.get("results") or []
+        if not rows:
+            break
+        out += [int(r["cluster_id"]) for r in rows]
+        page += 1
+    return out[:top]

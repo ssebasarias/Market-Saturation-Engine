@@ -1,0 +1,6927 @@
+{
+ "summary": {
+  "build": "cv2.9",
+  "model": "qwen3:8b",
+  "cfg_overrides": [],
+  "llm_calls": 8,
+  "v1.1": {
+   "lleno_high_sat": 7,
+   "n_lleno": 21,
+   "poco_low_mid": 7,
+   "n_poco": 8
+  },
+  "v2": {
+   "lleno_high_sat": 11,
+   "n_lleno": 21,
+   "poco_low_mid": 7,
+   "n_poco": 8
+  },
+  "v2_mismo": {
+   "lleno_high_sat": 4,
+   "n_lleno": 21,
+   "poco_low_mid": 8,
+   "n_poco": 8
+  },
+  "timing_s": 114.1
+ },
+ "cases": [
+  {
+   "pid": 2008707,
+   "label": "lleno",
+   "src": "Claude (sonda IA de Dropi)",
+   "nota": "balsamo tranquilizante para dolores",
+   "cluster_id": 878085,
+   "title": "balsamo tranquilizante para dolores x 60",
+   "v1_level": "low",
+   "v1_n": 2,
+   "v1_queries": "[\"balsamo tranquilizante\"]",
+   "v2_level": "low",
+   "v2_n": 3,
+   "v2_queries": [
+    "balsamo para dolores",
+    "crema para dolores",
+    "gel para dolores",
+    "balsamo antiedad",
+    "balsamo con mentol",
+    "balsamo con eucalipto"
+   ],
+   "v2_breakdown": {
+    "kind": "function",
+    "method": "llm-judge",
+    "noun": "balsamo para dolores",
+    "hook": null,
+    "funcion": "aliviar dolores musculares y articulares",
+    "marca": "Dropi",
+    "own_suppliers": 1,
+    "candidates": 30,
+    "lexical_suppliers": 240,
+    "semantic_candidates": 0,
+    "accepted": 3,
+    "labels": {
+     "otro": 27,
+     "parecido": 2,
+     "mismo": 1
+    },
+    "same_suppliers": 2,
+    "per_query": {
+     "balsamo para dolores": 189,
+     "crema para dolores": 138,
+     "gel para dolores": 138,
+     "balsamo antiedad": 127,
+     "balsamo con mentol": 64,
+     "balsamo con eucalipto": 68
+    },
+    "skipped_queries": [],
+    "lower_bound": false,
+    "vote_counts": [
+     [
+      1,
+      2
+     ],
+     [
+      2,
+      0
+     ]
+    ],
+    "rejected_examples": [
+     {
+      "product_id": 2091461,
+      "title": "BALSAMO HIDRATANTE"
+     },
+     {
+      "product_id": 2119425,
+      "title": "2UNIDADES-BALSAMO CALCIUM DR MELAXIN"
+     },
+     {
+      "product_id": 371288,
+      "title": "Parche para alivio de dolor corporal x10"
+     },
+     {
+      "product_id": 1981977,
+      "title": "BALSAMO HIDRATANTE PARA TATUAJES"
+     },
+     {
+      "product_id": 1900668,
+      "title": "SET X 3 BALSAMO LABIAL HIDRATANTE"
+     }
+    ],
+    "examples": [
+     {
+      "product_id": 1459413,
+      "identity": 366548,
+      "cluster_id": null,
+      "title": "ACEITE DE BALSAMO TRANQUILOX240 DROPI"
+     },
+     {
+      "product_id": 857054,
+      "identity": 208167,
+      "cluster_id": null,
+      "title": "3 BALSAMOS TRATAMIENTOS 30 ML C/U"
+     },
+     {
+      "product_id": 2140940,
+      "identity": 28373,
+      "cluster_id": null,
+      "title": "Masajeador Muscular Alivio Dolores"
+     }
+    ],
+    "use_mismatch": false,
+    "judged": [
+     [
+      2091461,
+      "otro"
+     ],
+     [
+      1459413,
+      "parecido"
+     ],
+     [
+      857054,
+      "parecido"
+     ],
+     [
+      2119425,
+      "otro"
+     ],
+     [
+      371288,
+      "otro"
+     ],
+     [
+      1981977,
+      "otro"
+     ],
+     [
+      1900668,
+      "otro"
+     ],
+     [
+      2243534,
+      "otro"
+     ],
+     [
+      2223804,
+      "otro"
+     ],
+     [
+      1637127,
+      "otro"
+     ],
+     [
+      2129142,
+      "otro"
+     ],
+     [
+      2140940,
+      "mismo"
+     ],
+     [
+      1986284,
+      "otro"
+     ],
+     [
+      273078,
+      "otro"
+     ],
+     [
+      2212569,
+      "otro"
+     ],
+     [
+      2241006,
+      "otro"
+     ],
+     [
+      720111,
+      "otro"
+     ],
+     [
+      1002778,
+      "otro"
+     ],
+     [
+      2102384,
+      "otro"
+     ],
+     [
+      2228031,
+      "otro"
+     ],
+     [
+      2204309,
+      "otro"
+     ],
+     [
+      1937580,
+      "otro"
+     ],
+     [
+      131246,
+      "otro"
+     ],
+     [
+      2169441,
+      "otro"
+     ],
+     [
+      341590,
+      "otro"
+     ],
+     [
+      2104165,
+      "otro"
+     ],
+     [
+      1728573,
+      "otro"
+     ],
+     [
+      2117479,
+      "otro"
+     ],
+     [
+      2012770,
+      "otro"
+     ],
+     [
+      2240940,
+      "otro"
+     ]
+    ],
+    "timing_s": 0.7,
+    "llm_latency_s": [
+     5.07,
+     9.94
+    ]
+   },
+   "v2s_n": 2,
+   "v2s_level": "low"
+  },
+  {
+   "pid": 2201196,
+   "label": "lleno",
+   "src": "Claude (sonda IA de Dropi)",
+   "nota": "omega kids DHA",
+   "cluster_id": 909555,
+   "title": "omega kids dha",
+   "v1_level": "high",
+   "v1_n": 7,
+   "v1_queries": "[\"omega dha\", \"dha\"]",
+   "v2_level": "mid",
+   "v2_n": 6,
+   "v2_queries": [
+    "dha niños",
+    "dha para niños",
+    "dha infantil",
+    "dha omega niños",
+    "dha para desarrollo cerebral"
+   ],
+   "v2_breakdown": {
+    "kind": "function",
+    "method": "llm-judge",
+    "noun": "suplemento dha para niños",
+    "hook": null,
+    "funcion": "mejorar la visión y desarrollo cerebral",
+    "marca": "Omega",
+    "own_suppliers": 2,
+    "candidates": 18,
+    "lexical_suppliers": 16,
+    "semantic_candidates": 2,
+    "accepted": 6,
+    "labels": {
+     "mismo": 3,
+     "parecido": 3,
+     "otro": 12
+    },
+    "same_suppliers": 5,
+    "per_query": {
+     "dha niños": 6,
+     "dha para niños": 6,
+     "dha infantil": 6,
+     "dha omega niños": 2,
+     "dha para desarrollo cerebral": 16
+    },
+    "skipped_queries": [],
+    "lower_bound": false,
+    "vote_counts": [
+     [
+      3,
+      3
+     ],
+     [
+      1,
+      7
+     ]
+    ],
+    "rejected_examples": [
+     {
+      "product_id": 2046537,
+      "title": "OMEGA 3,6,9 salud cerebral 100und"
+     },
+     {
+      "product_id": 1352507,
+      "title": "Pop-up Animales Desarrollo Bebe"
+     },
+     {
+      "product_id": 2207152,
+      "title": "p-natal dha x60 sof healthy america"
+     },
+     {
+      "product_id": 1952174,
+      "title": "Tapete Desarrollo Para Bebés 180 X 150cm"
+     },
+     {
+      "product_id": 1754841,
+      "title": "vitamina cerebral 1000  gramos"
+     }
+    ],
+    "examples": [
+     {
+      "product_id": 2231224,
+      "identity": 958664,
+      "cluster_id": null,
+      "title": "DHA OMEGA3 KIDS + OBSEQUIO"
+     },
+     {
+      "product_id": 1623274,
+      "identity": 394603,
+      "cluster_id": null,
+      "title": "Omega 3 EPA + DHA 1300 mg x 100 Softgels"
+     },
+     {
+      "product_id": 2166104,
+      "identity": 47,
+      "cluster_id": null,
+      "title": "DROPI CUP NORDIC NATURALS CHILDREN'S DHA"
+     },
+     {
+      "product_id": 2233342,
+      "identity": 958717,
+      "cluster_id": null,
+      "title": "GOMAS REGULA LA HIPERACTIVIDAD DHA"
+     },
+     {
+      "product_id": 2123859,
+      "identity": 472302,
+      "cluster_id": null,
+      "title": "Quick Push - Desarrollo Cognitivo"
+     }
+    ],
+    "use_mismatch": false,
+    "judged": [
+     [
+      2231224,
+      "mismo"
+     ],
+     [
+      1623274,
+      "parecido"
+     ],
+     [
+      2046537,
+      "otro"
+     ],
+     [
+      2166104,
+      "mismo"
+     ],
+     [
+      1352507,
+      "otro"
+     ],
+     [
+      2233342,
+      "mismo"
+     ],
+     [
+      2207152,
+      "otro"
+     ],
+     [
+      2123859,
+      "parecido"
+     ],
+     [
+      1952174,
+      "otro"
+     ],
+     [
+      1754841,
+      "otro"
+     ],
+     [
+      702059,
+      "otro"
+     ],
+     [
+      1923887,
+      "otro"
+     ],
+     [
+      70157,
+      "otro"
+     ],
+     [
+      2084679,
+      "otro"
+     ],
+     [
+      895809,
+      "otro"
+     ],
+     [
+      1969808,
+      "parecido"
+     ],
+     [
+      2090288,
+      "otro"
+     ],
+     [
+      1846545,
+      "otro"
+     ]
+    ],
+    "timing_s": 0.63,
+    "llm_latency_s": [
+     4.28,
+     9.76
+    ]
+   },
+   "v2s_n": 5,
+   "v2s_level": "mid"
+  },
+  {
+   "pid": 1847189,
+   "label": "lleno",
+   "src": "Claude (sonda IA de Dropi)",
+   "nota": "gomas de fenogreco",
+   "cluster_id": 853777,
+   "title": "gomas de fenogreco",
+   "v1_level": "mid",
+   "v1_n": 6,
+   "v1_queries": "[\"gomas fenogreco\", \"gomitas fenogreco\"]",
+   "v2_level": "mid",
+   "v2_n": 6,
+   "v2_queries": [
+    "gomas para bajar peso",
+    "gomas fenogreco",
+    "fenogreco gomas",
+    "gomas para perder peso"
+   ],
+   "v2_breakdown": {
+    "kind": "function",
+    "method": "llm-judge",
+    "noun": "gomas para bajar peso",
+    "hook": null,
+    "funcion": "controlar el apetito y perder peso",
+    "marca": "Dropi",
+    "own_suppliers": 1,
+    "candidates": 33,
+    "lexical_suppliers": 216,
+    "semantic_candidates": 3,
+    "accepted": 9,
+    "labels": {
+     "mismo": 3,
+     "otro": 24,
+     "parecido": 6
+    },
+    "same_suppliers": 4,
+    "per_query": {
+     "gomas para bajar peso": 216,
+     "gomas fenogreco": 5,
+     "fenogreco gomas": 5,
+     "gomas para perder peso": 215
+    },
+    "skipped_queries": [],
+    "lower_bound": false,
+    "vote_counts": [
+     [
+      3,
+      6
+     ],
+     [
+      3,
+      5
+     ]
+    ],
+    "rejected_examples": [
+     {
+      "product_id": 2111474,
+      "title": "Gomas de Melana de leon"
+     },
+     {
+      "product_id": 422462,
+      "title": "Gomas de CBD"
+     },
+     {
+      "product_id": 2252742,
+      "title": "Botas de Gallo- GOMA"
+     },
+     {
+      "product_id": 2265992,
+      "title": "Gomitas de Feromonas"
+     },
+     {
+      "product_id": 2214729,
+      "title": "GOMAS FIBER GUMMIES"
+     }
+    ],
+    "examples": [
+     {
+      "product_id": 2234801,
+      "identity": 205052,
+      "cluster_id": null,
+      "title": "GOMAS FENOGRECO DE GREENSOFG"
+     },
+     {
+      "product_id": 2098736,
+      "identity": 658886,
+      "cluster_id": null,
+      "title": "Gomitas Siemprebell X 60 Gomas Fenogreco"
+     },
+     {
+      "product_id": 1777211,
+      "identity": 286245,
+      "cluster_id": null,
+      "title": "GOMITAS FENOGRECO X60"
+     },
+     {
+      "product_id": 1974262,
+      "identity": 35040,
+      "cluster_id": null,
+      "title": "GOMAS VINAGRE DE MANZANA"
+     },
+     {
+      "product_id": 913287,
+      "identity": 243440,
+      "cluster_id": null,
+      "title": "GOMAS VINAGRE DE MANZANA GOMMY"
+     }
+    ],
+    "use_mismatch": false,
+    "judged": [
+     [
+      2234801,
+      "mismo"
+     ],
+     [
+      2098736,
+      "mismo"
+     ],
+     [
+      1777211,
+      "mismo"
+     ],
+     [
+      2111474,
+      "otro"
+     ],
+     [
+      422462,
+      "otro"
+     ],
+     [
+      2252742,
+      "otro"
+     ],
+     [
+      2265992,
+      "otro"
+     ],
+     [
+      1974262,
+      "parecido"
+     ],
+     [
+      2214729,
+      "otro"
+     ],
+     [
+      968658,
+      "otro"
+     ],
+     [
+      913287,
+      "parecido"
+     ],
+     [
+      1885801,
+      "otro"
+     ],
+     [
+      1883410,
+      "parecido"
+     ],
+     [
+      1984106,
+      "parecido"
+     ],
+     [
+      2030442,
+      "otro"
+     ],
+     [
+      2018172,
+      "otro"
+     ],
+     [
+      2033451,
+      "parecido"
+     ],
+     [
+      2165153,
+      "otro"
+     ],
+     [
+      1831461,
+      "otro"
+     ],
+     [
+      2153536,
+      "otro"
+     ],
+     [
+      2143377,
+      "otro"
+     ],
+     [
+      2016427,
+      "otro"
+     ],
+     [
+      64973,
+      "otro"
+     ],
+     [
+      1974210,
+      "otro"
+     ],
+     [
+      2082819,
+      "otro"
+     ],
+     [
+      2037385,
+      "parecido"
+     ],
+     [
+      2265605,
+      "otro"
+     ],
+     [
+      2280663,
+      "otro"
+     ],
+     [
+      2045125,
+      "otro"
+     ],
+     [
+      2099540,
+      "otro"
+     ],
+     [
+      2251286,
+      "otro"
+     ],
+     [
+      1533708,
+      "otro"
+     ],
+     [
+      2222291,
+      "otro"
+     ]
+    ],
+    "timing_s": 0.55,
+    "llm_latency_s": [
+     4.45,
+     10.59
+    ]
+   },
+   "v2s_n": 4,
+   "v2s_level": "mid"
+  },
+  {
+   "pid": 2100437,
+   "label": "lleno",
+   "src": "Claude (sonda IA de Dropi)",
+   "nota": "escurridor de silicona",
+   "cluster_id": 890294,
+   "title": "escurridor mágico de silicona d05 36cm",
+   "v1_level": "high",
+   "v1_n": 12,
+   "v1_queries": "[\"escurridor magico\"]",
+   "v2_level": "mid",
+   "v2_n": 5,
+   "v2_queries": [
+    "escurridor silicona",
+    "peine silicona",
+    "peine cabello",
+    "peine despeinador",
+    "peine silicona cabello",
+    "peine despeinar"
+   ],
+   "v2_breakdown": {
+    "kind": "function",
+    "method": "llm-judge",
+    "noun": "escurridor de silicona",
+    "hook": null,
+    "funcion": "limpiar y despeinar el cabello",
+    "marca": "",
+    "own_suppliers": 1,
+    "candidates": 31,
+    "lexical_suppliers": 460,
+    "semantic_candidates": 1,
+    "accepted": 6,
+    "labels": {
+     "mismo": 6,
+     "otro": 25
+    },
+    "same_suppliers": 7,
+    "per_query": {
+     "escurridor silicona": 26,
+     "peine silicona": 142,
+     "peine cabello": 17,
+     "peine despeinador": 196,
+     "peine silicona cabello": 419,
+     "peine despeinar": 142
+    },
+    "skipped_queries": [],
+    "lower_bound": false,
+    "vote_counts": [
+     [
+      6,
+      0
+     ],
+     [
+      1,
+      3
+     ]
+    ],
+    "rejected_examples": [
+     {
+      "product_id": 2119835,
+      "title": "VA Escurridor magico silicona"
+     },
+     {
+      "product_id": 1336356,
+      "title": "ESCURRIDOR DE SILICONA  A2406-276"
+     },
+     {
+      "product_id": 875999,
+      "title": "Escurridor retractil en silicona"
+     },
+     {
+      "product_id": 1030060,
+      "title": "Escurridor de silicona para lavaplatos"
+     },
+     {
+      "product_id": 1736235,
+      "title": "Escurridor lavaplatos silicona"
+     }
+    ],
+    "examples": [
+     {
+      "product_id": 2087700,
+      "identity": 106098,
+      "cluster_id": null,
+      "title": "ESCURRIDOR MÁGICO DE SILICONA D05 - 36C"
+     },
+     {
+      "product_id": 2215217,
+      "identity": 32580,
+      "cluster_id": null,
+      "title": "ESCURRIDOR MÁGICO DE SILICONA  - 36CM"
+     },
+     {
+      "product_id": 2215955,
+      "identity": 817140,
+      "cluster_id": null,
+      "title": "ESCURRIDOR MÁGICO DE SILICONA - 36cm"
+     },
+     {
+      "product_id": 2218658,
+      "identity": 179249,
+      "cluster_id": null,
+      "title": "ESCURRIDOR MÁGICO DE SILICONA D05"
+     },
+     {
+      "product_id": 2079490,
+      "identity": 775799,
+      "cluster_id": null,
+      "title": "ESCURRIDOR MÁGICO DE SILICONA"
+     }
+    ],
+    "use_mismatch": false,
+    "judged": [
+     [
+      2087700,
+      "mismo"
+     ],
+     [
+      2215217,
+      "mismo"
+     ],
+     [
+      2215955,
+      "mismo"
+     ],
+     [
+      2218658,
+      "mismo"
+     ],
+     [
+      2079490,
+      "mismo"
+     ],
+     [
+      2267091,
+      "mismo"
+     ],
+     [
+      2119835,
+      "otro"
+     ],
+     [
+      1336356,
+      "otro"
+     ],
+     [
+      875999,
+      "otro"
+     ],
+     [
+      1030060,
+      "otro"
+     ],
+     [
+      1736235,
+      "otro"
+     ],
+     [
+      1285593,
+      "otro"
+     ],
+     [
+      2137875,
+      "otro"
+     ],
+     [
+      1540503,
+      "otro"
+     ],
+     [
+      355801,
+      "otro"
+     ],
+     [
+      216218,
+      "otro"
+     ],
+     [
+      342525,
+      "otro"
+     ],
+     [
+      629186,
+      "otro"
+     ],
+     [
+      2269902,
+      "otro"
+     ],
+     [
+      2163264,
+      "otro"
+     ],
+     [
+      2130411,
+      "otro"
+     ],
+     [
+      979243,
+      "otro"
+     ],
+     [
+      1331574,
+      "otro"
+     ],
+     [
+      1472968,
+      "otro"
+     ],
+     [
+      2158482,
+      "otro"
+     ],
+     [
+      483103,
+      "otro"
+     ],
+     [
+      2272472,
+      "otro"
+     ],
+     [
+      1092455,
+      "otro"
+     ],
+     [
+      2252955,
+      "otro"
+     ],
+     [
+      1467255,
+      "otro"
+     ],
+     [
+      2166094,
+      "otro"
+     ]
+    ],
+    "timing_s": 0.57,
+    "llm_latency_s": [
+     4.59,
+     10.25
+    ]
+   },
+   "v2s_n": 7,
+   "v2s_level": "high"
+  },
+  {
+   "pid": 565973,
+   "label": "lleno",
+   "src": "Claude (sonda IA de Dropi)",
+   "nota": "soplete flameador",
+   "cluster_id": 803813,
+   "title": "soplete encendedor antorcha flameador fl",
+   "v1_level": "low",
+   "v1_n": 2,
+   "v1_queries": "[\"soplete antorcha\"]",
+   "v2_level": "high",
+   "v2_n": 10,
+   "v2_queries": [
+    "soplete encendedor",
+    "antorcha para encender",
+    "flameador encendedor",
+    "soplete para llamas",
+    "encendedor de llama",
+    "flameador para encender"
+   ],
+   "v2_breakdown": {
+    "kind": "function",
+    "method": "llm-judge",
+    "noun": "soplete para encender",
+    "hook": null,
+    "funcion": "encender fuego en lugares difíciles",
+    "marca": "FL",
+    "own_suppliers": 1,
+    "candidates": 30,
+    "lexical_suppliers": 138,
+    "semantic_candidates": 0,
+    "accepted": 13,
+    "labels": {
+     "parecido": 13,
+     "otro": 17
+    },
+    "same_suppliers": 1,
+    "per_query": {
+     "soplete encendedor": 2,
+     "antorcha para encender": 13,
+     "flameador encendedor": 103,
+     "soplete para llamas": 51,
+     "encendedor de llama": 128,
+     "flameador para encender": 3
+    },
+    "skipped_queries": [],
+    "lower_bound": false,
+    "vote_counts": [
+     [
+      0,
+      13
+     ],
+     [
+      1,
+      21
+     ]
+    ],
+    "rejected_examples": [
+     {
+      "product_id": 1604420,
+      "title": "Encendedor"
+     },
+     {
+      "product_id": 2116915,
+      "title": "ENCENDEDOR A2503-718"
+     },
+     {
+      "product_id": 1620128,
+      "title": "ENCENDEDOR CON LINTERNA"
+     },
+     {
+      "product_id": 1967308,
+      "title": "ENCENDEDOR CON LINTERNA"
+     },
+     {
+      "product_id": 2187621,
+      "title": "LINTERNA LLAVERO ENCENDEDOR"
+     }
+    ],
+    "examples": [
+     {
+      "product_id": 372316,
+      "identity": 19953,
+      "cluster_id": null,
+      "title": "Antorcha Soplete Flameador Para Cocinar"
+     },
+     {
+      "product_id": 96468,
+      "identity": 8705,
+      "cluster_id": null,
+      "title": "Soplete Gas Flameador Encendedor Recarga"
+     },
+     {
+      "product_id": 1069037,
+      "identity": 226241,
+      "cluster_id": null,
+      "title": "Encendedor soplete recargable de lujo"
+     },
+     {
+      "product_id": 1692495,
+      "identity": 42478,
+      "cluster_id": null,
+      "title": "Encendedor CL-68"
+     },
+     {
+      "product_id": 1142090,
+      "identity": 197931,
+      "cluster_id": null,
+      "title": "Encendedor Floppi Recargable"
+     }
+    ],
+    "use_mismatch": false,
+    "judged": [
+     [
+      372316,
+      "parecido"
+     ],
+     [
+      96468,
+      "parecido"
+     ],
+     [
+      1069037,
+      "parecido"
+     ],
+     [
+      1692495,
+      "parecido"
+     ],
+     [
+      1604420,
+      "otro"
+     ],
+     [
+      2116915,
+      "otro"
+     ],
+     [
+      1620128,
+      "otro"
+     ],
+     [
+      1967308,
+      "otro"
+     ],
+     [
+      2187621,
+      "otro"
+     ],
+     [
+      2225779,
+      "otro"
+     ],
+     [
+      1142090,
+      "parecido"
+     ],
+     [
+      1215940,
+      "parecido"
+     ],
+     [
+      1212060,
+      "parecido"
+     ],
+     [
+      2151077,
+      "otro"
+     ],
+     [
+      1817410,
+      "otro"
+     ],
+     [
+      1882883,
+      "otro"
+     ],
+     [
+      1914002,
+      "otro"
+     ],
+     [
+      1971106,
+      "otro"
+     ],
+     [
+      2043867,
+      "otro"
+     ],
+     [
+      2220128,
+      "otro"
+     ],
+     [
+      2238323,
+      "otro"
+     ],
+     [
+      2198829,
+      "parecido"
+     ],
+     [
+      1751563,
+      "parecido"
+     ],
+     [
+      878167,
+      "parecido"
+     ],
+     [
+      1865216,
+      "parecido"
+     ],
+     [
+      1661834,
+      "otro"
+     ],
+     [
+      337108,
+      "parecido"
+     ],
+     [
+      1984016,
+      "otro"
+     ],
+     [
+      1926829,
+      "otro"
+     ],
+     [
+      2104493,
+      "parecido"
+     ]
+    ],
+    "timing_s": 0.55,
+    "llm_latency_s": [
+     4.66,
+     9.87
+    ]
+   },
+   "v2s_n": 1,
+   "v2s_level": "low"
+  },
+  {
+   "pid": 1829898,
+   "label": "lleno",
+   "src": "Claude (sonda IA de Dropi)",
+   "nota": "chaleco moldeador de brazos",
+   "cluster_id": 851711,
+   "title": "chaleco moldeador de brazos 3 en 1",
+   "v1_level": "high",
+   "v1_n": 7,
+   "v1_queries": "[\"chaleco moldeador\"]",
+   "v2_level": "low",
+   "v2_n": 2,
+   "v2_queries": [
+    "chaleco moldeador",
+    "chaleco para brazos",
+    "moldeador brazos",
+    "chaleco tonificante",
+    "tonificar brazos",
+    "chaleco definicion brazos"
+   ],
+   "v2_breakdown": {
+    "kind": "function",
+    "method": "llm-judge",
+    "noun": "chaleco moldeador para brazos",
+    "hook": null,
+    "funcion": "ayudar a definir y tonificar los brazos",
+    "marca": "",
+    "own_suppliers": 1,
+    "candidates": 30,
+    "lexical_suppliers": 342,
+    "semantic_candidates": 0,
+    "accepted": 1,
+    "labels": {
+     "otro": 29,
+     "parecido": 1
+    },
+    "same_suppliers": 1,
+    "per_query": {
+     "chaleco moldeador": 6,
+     "chaleco para brazos": 281,
+     "moldeador brazos": 241,
+     "chaleco tonificante": 151,
+     "tonificar brazos": 182,
+     "chaleco definicion brazos": 285
+    },
+    "skipped_queries": [],
+    "lower_bound": false,
+    "vote_counts": [
+     [
+      0,
+      1
+     ],
+     [
+      1,
+      3
+     ]
+    ],
+    "rejected_examples": [
+     {
+      "product_id": 2265412,
+      "title": "Chaleco moldeador hombre"
+     },
+     {
+      "product_id": 2272932,
+      "title": "Faja Chaleco Moldeador"
+     },
+     {
+      "product_id": 1237582,
+      "title": "chaleco moldeador+gel"
+     },
+     {
+      "product_id": 966650,
+      "title": "Chaleco Corrector de postura"
+     },
+     {
+      "product_id": 2100415,
+      "title": "EXTENDEDERO DE BRAZOS PARA ROPA"
+     }
+    ],
+    "examples": [
+     {
+      "product_id": 2249418,
+      "identity": 986984,
+      "cluster_id": null,
+      "title": "Chaleco Brasier Moldeador con Manga"
+     }
+    ],
+    "use_mismatch": false,
+    "judged": [
+     [
+      2265412,
+      "otro"
+     ],
+     [
+      2249418,
+      "parecido"
+     ],
+     [
+      2272932,
+      "otro"
+     ],
+     [
+      1237582,
+      "otro"
+     ],
+     [
+      966650,
+      "otro"
+     ],
+     [
+      2100415,
+      "otro"
+     ],
+     [
+      2201762,
+      "otro"
+     ],
+     [
+      1665983,
+      "otro"
+     ],
+     [
+      476117,
+      "otro"
+     ],
+     [
+      410545,
+      "otro"
+     ],
+     [
+      557854,
+      "otro"
+     ],
+     [
+      1620429,
+      "otro"
+     ],
+     [
+      2211700,
+      "otro"
+     ],
+     [
+      1418512,
+      "otro"
+     ],
+     [
+      1678870,
+      "otro"
+     ],
+     [
+      2168786,
+      "otro"
+     ],
+     [
+      2117767,
+      "otro"
+     ],
+     [
+      2173834,
+      "otro"
+     ],
+     [
+      319877,
+      "otro"
+     ],
+     [
+      1649036,
+      "otro"
+     ],
+     [
+      790762,
+      "otro"
+     ],
+     [
+      1681632,
+      "otro"
+     ],
+     [
+      1906543,
+      "otro"
+     ],
+     [
+      1300775,
+      "otro"
+     ],
+     [
+      2078029,
+      "otro"
+     ],
+     [
+      1973950,
+      "otro"
+     ],
+     [
+      2101220,
+      "otro"
+     ],
+     [
+      875291,
+      "otro"
+     ],
+     [
+      1093913,
+      "otro"
+     ],
+     [
+      1415567,
+      "otro"
+     ]
+    ],
+    "timing_s": 0.55,
+    "llm_latency_s": [
+     4.84,
+     9.74
+    ]
+   },
+   "v2s_n": 1,
+   "v2s_level": "low"
+  },
+  {
+   "pid": 2170771,
+   "label": "lleno",
+   "src": "Claude (sonda IA de Dropi)",
+   "nota": "zinc + cobre capsulas",
+   "cluster_id": 903872,
+   "title": "santa cruz paleo zinc + cooper caps",
+   "v1_level": "low",
+   "v1_n": 3,
+   "v1_queries": "[\"santa cruz\"]",
+   "v2_level": "high",
+   "v2_n": 10,
+   "v2_queries": [
+    "zinc cobre",
+    "suplemento zinc",
+    "cobre piel",
+    "zinc piel"
+   ],
+   "v2_breakdown": {
+    "kind": "function",
+    "method": "llm-judge",
+    "noun": "suplemento zinc y cobre",
+    "hook": null,
+    "funcion": "mejorar la salud inmunológica y la piel",
+    "marca": "Santa Cruz",
+    "own_suppliers": 1,
+    "candidates": 30,
+    "lexical_suppliers": 221,
+    "semantic_candidates": 0,
+    "accepted": 13,
+    "labels": {
+     "parecido": 13,
+     "otro": 17
+    },
+    "same_suppliers": 1,
+    "per_query": {
+     "zinc cobre": 73,
+     "suplemento zinc": 39,
+     "cobre piel": 186,
+     "zinc piel": 190
+    },
+    "skipped_queries": [],
+    "lower_bound": false,
+    "vote_counts": [
+     [
+      0,
+      13
+     ],
+     [
+      1,
+      23
+     ]
+    ],
+    "rejected_examples": [
+     {
+      "product_id": 1878199,
+      "title": "Masajeador electrico piel+Masajeador ROS"
+     },
+     {
+      "product_id": 491191,
+      "title": "Collar Cobra Serpiente Plateado+ Estuche"
+     },
+     {
+      "product_id": 1776358,
+      "title": "SURE CON ZINC X 1000GR"
+     },
+     {
+      "product_id": 1961215,
+      "title": "Calcio, magnesio y Zinc- Workout"
+     },
+     {
+      "product_id": 2223468,
+      "title": "COMBO CORTINA +COBIJA PIEL DE CONEJO"
+     }
+    ],
+    "examples": [
+     {
+      "product_id": 1742258,
+      "identity": 289273,
+      "cluster_id": null,
+      "title": "PROBIOTICO+ZINC"
+     },
+     {
+      "product_id": 1957279,
+      "identity": 593915,
+      "cluster_id": null,
+      "title": "Calcium+ magnesium+ zinc"
+     },
+     {
+      "product_id": 1736101,
+      "identity": 457109,
+      "cluster_id": null,
+      "title": "Vitamina C + Óxido de Zinc Keops"
+     },
+     {
+      "product_id": 1921858,
+      "identity": 367888,
+      "cluster_id": null,
+      "title": "CALCIUM MAGNESIUM (ZINC + VITAMIN D3)"
+     },
+     {
+      "product_id": 1940626,
+      "identity": 463062,
+      "cluster_id": null,
+      "title": "Prebióticos + Probióticos + Zinc – X100"
+     }
+    ],
+    "use_mismatch": false,
+    "judged": [
+     [
+      1742258,
+      "parecido"
+     ],
+     [
+      1957279,
+      "parecido"
+     ],
+     [
+      1736101,
+      "parecido"
+     ],
+     [
+      1921858,
+      "parecido"
+     ],
+     [
+      1940626,
+      "parecido"
+     ],
+     [
+      2207134,
+      "parecido"
+     ],
+     [
+      1986572,
+      "parecido"
+     ],
+     [
+      1389860,
+      "parecido"
+     ],
+     [
+      2106155,
+      "parecido"
+     ],
+     [
+      1901191,
+      "parecido"
+     ],
+     [
+      2242693,
+      "parecido"
+     ],
+     [
+      2081177,
+      "parecido"
+     ],
+     [
+      2252156,
+      "parecido"
+     ],
+     [
+      1878199,
+      "otro"
+     ],
+     [
+      491191,
+      "otro"
+     ],
+     [
+      1776358,
+      "otro"
+     ],
+     [
+      1961215,
+      "otro"
+     ],
+     [
+      2223468,
+      "otro"
+     ],
+     [
+      1677050,
+      "otro"
+     ],
+     [
+      971965,
+      "otro"
+     ],
+     [
+      2096475,
+      "otro"
+     ],
+     [
+      1939429,
+      "otro"
+     ],
+     [
+      1999778,
+      "otro"
+     ],
+     [
+      1913240,
+      "otro"
+     ],
+     [
+      1754553,
+      "otro"
+     ],
+     [
+      2029964,
+      "otro"
+     ],
+     [
+      2010612,
+      "otro"
+     ],
+     [
+      2257934,
+      "otro"
+     ],
+     [
+      1638640,
+      "otro"
+     ],
+     [
+      1861385,
+      "otro"
+     ]
+    ],
+    "timing_s": 0.5,
+    "llm_latency_s": [
+     4.13,
+     11.33
+    ]
+   },
+   "v2s_n": 1,
+   "v2s_level": "low"
+  },
+  {
+   "pid": 1876203,
+   "label": "lleno",
+   "src": "Claude (sonda IA de Dropi)",
+   "nota": "calzado sueco tipo crocs",
+   "cluster_id": 857906,
+   "title": "calzado sueco tipo crocs moda 0235-001",
+   "v1_level": "low",
+   "v1_n": 3,
+   "v1_queries": "[\"calzado sueco\"]",
+   "v2_level": "mid",
+   "v2_n": 5,
+   "v2_queries": [
+    "calzado mujer",
+    "zapatos mujer",
+    "zapatos cuero",
+    "calzado comodidad"
+   ],
+   "v2_breakdown": {
+    "kind": "function",
+    "method": "llm-judge",
+    "noun": "calzado de cuero para mujer",
+    "hook": null,
+    "funcion": "proteger los pies y dar comodidad",
+    "marca": "",
+    "own_suppliers": 1,
+    "candidates": 30,
+    "lexical_suppliers": 495,
+    "semantic_candidates": 0,
+    "accepted": 4,
+    "labels": {
+     "parecido": 2,
+     "mismo": 2,
+     "otro": 26
+    },
+    "same_suppliers": 3,
+    "per_query": {
+     "calzado mujer": 169,
+     "zapatos mujer": 383,
+     "zapatos cuero": 12,
+     "calzado comodidad": 176
+    },
+    "skipped_queries": [],
+    "lower_bound": false,
+    "vote_counts": [
+     [
+      2,
+      2
+     ],
+     [
+      0,
+      11
+     ]
+    ],
+    "rejected_examples": [
+     {
+      "product_id": 1896649,
+      "title": "Calzado Enfermería Fit_030"
+     },
+     {
+      "product_id": 2121383,
+      "title": "BOTAS CAT 01 NEGRAS CALZADO"
+     },
+     {
+      "product_id": 2175648,
+      "title": "calzado clarks"
+     },
+     {
+      "product_id": 907436,
+      "title": "CALZADO TOMMY 011"
+     },
+     {
+      "product_id": 1836791,
+      "title": "Calzado Clásico Estilo Británico"
+     }
+    ],
+    "examples": [
+     {
+      "product_id": 1776518,
+      "identity": 3369,
+      "cluster_id": null,
+      "title": "calzado SUECO"
+     },
+     {
+      "product_id": 641411,
+      "identity": 54262,
+      "cluster_id": null,
+      "title": "Calzado Sueco Ortopédico LONDON"
+     },
+     {
+      "product_id": 1937509,
+      "identity": 78370,
+      "cluster_id": null,
+      "title": "ZAPATO StrideMax CROCS"
+     },
+     {
+      "product_id": 307225,
+      "identity": 49591,
+      "cluster_id": null,
+      "title": "CALZADO CUERO PR121"
+     }
+    ],
+    "use_mismatch": false,
+    "judged": [
+     [
+      1776518,
+      "parecido"
+     ],
+     [
+      641411,
+      "parecido"
+     ],
+     [
+      1937509,
+      "mismo"
+     ],
+     [
+      1896649,
+      "otro"
+     ],
+     [
+      2121383,
+      "otro"
+     ],
+     [
+      2175648,
+      "otro"
+     ],
+     [
+      907436,
+      "otro"
+     ],
+     [
+      307225,
+      "mismo"
+     ],
+     [
+      1836791,
+      "otro"
+     ],
+     [
+      107270,
+      "otro"
+     ],
+     [
+      1428072,
+      "otro"
+     ],
+     [
+      696735,
+      "otro"
+     ],
+     [
+      782396,
+      "otro"
+     ],
+     [
+      2148934,
+      "otro"
+     ],
+     [
+      1717655,
+      "otro"
+     ],
+     [
+      965512,
+      "otro"
+     ],
+     [
+      1977773,
+      "otro"
+     ],
+     [
+      930281,
+      "otro"
+     ],
+     [
+      428007,
+      "otro"
+     ],
+     [
+      2151026,
+      "otro"
+     ],
+     [
+      663215,
+      "otro"
+     ],
+     [
+      1061012,
+      "otro"
+     ],
+     [
+      638203,
+      "otro"
+     ],
+     [
+      2072027,
+      "otro"
+     ],
+     [
+      2130632,
+      "otro"
+     ],
+     [
+      618546,
+      "otro"
+     ],
+     [
+      49815,
+      "otro"
+     ],
+     [
+      1716990,
+      "otro"
+     ],
+     [
+      1381316,
+      "otro"
+     ],
+     [
+      490969,
+      "otro"
+     ]
+    ],
+    "timing_s": 0.52,
+    "llm_latency_s": [
+     4.17,
+     9.81
+    ]
+   },
+   "v2s_n": 3,
+   "v2s_level": "low"
+  },
+  {
+   "pid": 2135468,
+   "label": "lleno",
+   "src": "Claude (sonda IA de Dropi)",
+   "nota": "bolso manos libres",
+   "cluster_id": 896897,
+   "title": "bolso mano libre multifuncional",
+   "v1_level": "saturated",
+   "v1_n": 67,
+   "v1_queries": "[\"bolso mano\", \"cartera mano\"]",
+   "v2_level": "saturated",
+   "v2_n": 19,
+   "v2_queries": [
+    "bolso mano libre",
+    "bolso mujer",
+    "bolso un solo mano",
+    "bolso para mujer"
+   ],
+   "v2_breakdown": {
+    "kind": "function",
+    "method": "llm-judge",
+    "noun": "bolso mano libre para mujer",
+    "hook": null,
+    "funcion": "transportar cosas con una mano",
+    "marca": "Dropi",
+    "own_suppliers": 1,
+    "candidates": 40,
+    "lexical_suppliers": 708,
+    "semantic_candidates": 10,
+    "accepted": 20,
+    "labels": {
+     "mismo": 10,
+     "parecido": 10,
+     "otro": 20
+    },
+    "same_suppliers": 11,
+    "per_query": {
+     "bolso mano libre": 44,
+     "bolso mujer": 467,
+     "bolso un solo mano": 448,
+     "bolso para mujer": 467
+    },
+    "skipped_queries": [],
+    "lower_bound": false,
+    "vote_counts": [
+     [
+      10,
+      10
+     ],
+     [
+      2,
+      38
+     ]
+    ],
+    "rejected_examples": [
+     {
+      "product_id": 2116338,
+      "title": "Bolso alargado multipropósito"
+     },
+     {
+      "product_id": 1886018,
+      "title": "BOLSO CON USB MULTIFUNCIONAL"
+     },
+     {
+      "product_id": 1117729,
+      "title": "BOLSO MANOS LIBRE CON LLAVERO"
+     },
+     {
+      "product_id": 1156573,
+      "title": "MALETA BOLSO MULTIUSOS REF2204"
+     },
+     {
+      "product_id": 618930,
+      "title": "Bolso Multiusos 4 Funciones"
+     }
+    ],
+    "examples": [
+     {
+      "product_id": 1383054,
+      "identity": 97530,
+      "cluster_id": null,
+      "title": "Bolso Multifuncional"
+     },
+     {
+      "product_id": 1694205,
+      "identity": 66579,
+      "cluster_id": null,
+      "title": "BOLSO MULTIFUNCIONAL"
+     },
+     {
+      "product_id": 2218913,
+      "identity": 472806,
+      "cluster_id": null,
+      "title": "Bolso multifuncional"
+     },
+     {
+      "product_id": 107373,
+      "identity": 6898,
+      "cluster_id": null,
+      "title": "bolso mano libre Referencia C104"
+     },
+     {
+      "product_id": 679892,
+      "identity": 102824,
+      "cluster_id": null,
+      "title": "Bolso Manos libres"
+     }
+    ],
+    "use_mismatch": false,
+    "judged": [
+     [
+      1383054,
+      "mismo"
+     ],
+     [
+      1694205,
+      "mismo"
+     ],
+     [
+      2218913,
+      "mismo"
+     ],
+     [
+      107373,
+      "mismo"
+     ],
+     [
+      679892,
+      "mismo"
+     ],
+     [
+      2260026,
+      "mismo"
+     ],
+     [
+      898986,
+      "mismo"
+     ],
+     [
+      1206737,
+      "mismo"
+     ],
+     [
+      1418809,
+      "mismo"
+     ],
+     [
+      2043766,
+      "mismo"
+     ],
+     [
+      1674430,
+      "parecido"
+     ],
+     [
+      1471887,
+      "parecido"
+     ],
+     [
+      2240391,
+      "parecido"
+     ],
+     [
+      1231913,
+      "parecido"
+     ],
+     [
+      1232346,
+      "parecido"
+     ],
+     [
+      2163413,
+      "parecido"
+     ],
+     [
+      495384,
+      "parecido"
+     ],
+     [
+      1461935,
+      "parecido"
+     ],
+     [
+      1610179,
+      "parecido"
+     ],
+     [
+      2150530,
+      "parecido"
+     ],
+     [
+      2116338,
+      "otro"
+     ],
+     [
+      1886018,
+      "otro"
+     ],
+     [
+      1117729,
+      "otro"
+     ],
+     [
+      1156573,
+      "otro"
+     ],
+     [
+      618930,
+      "otro"
+     ],
+     [
+      2140054,
+      "otro"
+     ],
+     [
+      1366509,
+      "otro"
+     ],
+     [
+      1732497,
+      "otro"
+     ],
+     [
+      1875454,
+      "otro"
+     ],
+     [
+      2239670,
+      "otro"
+     ],
+     [
+      1739454,
+      "otro"
+     ],
+     [
+      745412,
+      "otro"
+     ],
+     [
+      643421,
+      "otro"
+     ],
+     [
+      1115382,
+      "otro"
+     ],
+     [
+      905786,
+      "otro"
+     ],
+     [
+      1877430,
+      "otro"
+     ],
+     [
+      1920672,
+      "otro"
+     ],
+     [
+      2133745,
+      "otro"
+     ],
+     [
+      1992650,
+      "otro"
+     ],
+     [
+      1997568,
+      "otro"
+     ]
+    ],
+    "timing_s": 14.79,
+    "llm_latency_s": [
+     4.04,
+     11.9
+    ]
+   },
+   "v2s_n": 11,
+   "v2s_level": "high"
+  },
+  {
+   "pid": 2004308,
+   "label": "lleno",
+   "src": "Claude (sonda IA de Dropi)",
+   "nota": "masilla de hierro",
+   "cluster_id": 877862,
+   "title": "adhesivo de masilla de hierro x2",
+   "v1_level": null,
+   "v1_n": 1,
+   "v1_queries": "[\"adhesivo masilla\"]",
+   "v2_level": "low",
+   "v2_n": 2,
+   "v2_queries": [
+    "adhesivo hierro",
+    "masilla hierro",
+    "adhesivo metal",
+    "masilla para hierro"
+   ],
+   "v2_breakdown": {
+    "kind": "function",
+    "method": "llm-judge",
+    "noun": "adhesivo para reparar hierro",
+    "hook": null,
+    "funcion": "reparar grietas en superficies metálicas",
+    "marca": "Dropi",
+    "own_suppliers": 1,
+    "candidates": 30,
+    "lexical_suppliers": 288,
+    "semantic_candidates": 0,
+    "accepted": 1,
+    "labels": {
+     "otro": 29,
+     "mismo": 1
+    },
+    "same_suppliers": 2,
+    "per_query": {
+     "adhesivo hierro": 220,
+     "masilla hierro": 30,
+     "adhesivo metal": 270,
+     "masilla para hierro": 30
+    },
+    "skipped_queries": [],
+    "lower_bound": false,
+    "vote_counts": [
+     [
+      1,
+      0
+     ],
+     [
+      1,
+      0
+     ]
+    ],
+    "rejected_examples": [
+     {
+      "product_id": 920541,
+      "title": "Sujetador adhesivo X2"
+     },
+     {
+      "product_id": 413710,
+      "title": "X 2 ADHESIVO CASCO 1202"
+     },
+     {
+      "product_id": 1077132,
+      "title": "Anclajes Adhesivos De Pared x2"
+     },
+     {
+      "product_id": 2136285,
+      "title": "Repuestos Adhesivos Quita Motas X2"
+     },
+     {
+      "product_id": 1454861,
+      "title": "STICKER ADHESIVO X3"
+     }
+    ],
+    "examples": [
+     {
+      "product_id": 928139,
+      "identity": 45331,
+      "cluster_id": null,
+      "title": "Pegamento Pegante Masilla Epoxica ⚡"
+     }
+    ],
+    "use_mismatch": false,
+    "judged": [
+     [
+      920541,
+      "otro"
+     ],
+     [
+      413710,
+      "otro"
+     ],
+     [
+      1077132,
+      "otro"
+     ],
+     [
+      2136285,
+      "otro"
+     ],
+     [
+      1454861,
+      "otro"
+     ],
+     [
+      369463,
+      "otro"
+     ],
+     [
+      1058488,
+      "otro"
+     ],
+     [
+      2083471,
+      "otro"
+     ],
+     [
+      731239,
+      "otro"
+     ],
+     [
+      745161,
+      "otro"
+     ],
+     [
+      348674,
+      "otro"
+     ],
+     [
+      1738318,
+      "otro"
+     ],
+     [
+      107030,
+      "otro"
+     ],
+     [
+      1744197,
+      "otro"
+     ],
+     [
+      928139,
+      "mismo"
+     ],
+     [
+      1999752,
+      "otro"
+     ],
+     [
+      2223052,
+      "otro"
+     ],
+     [
+      917994,
+      "otro"
+     ],
+     [
+      1958036,
+      "otro"
+     ],
+     [
+      2237857,
+      "otro"
+     ],
+     [
+      1716319,
+      "otro"
+     ],
+     [
+      1792204,
+      "otro"
+     ],
+     [
+      1835521,
+      "otro"
+     ],
+     [
+      1864325,
+      "otro"
+     ],
+     [
+      1735287,
+      "otro"
+     ],
+     [
+      2009952,
+      "otro"
+     ],
+     [
+      2219584,
+      "otro"
+     ],
+     [
+      2033328,
+      "otro"
+     ],
+     [
+      623200,
+      "otro"
+     ],
+     [
+      832441,
+      "otro"
+     ]
+    ],
+    "timing_s": 0.67,
+    "llm_latency_s": [
+     4.22,
+     9.87
+    ]
+   },
+   "v2s_n": 2,
+   "v2s_level": "low"
+  },
+  {
+   "pid": 2130096,
+   "label": "lleno",
+   "src": "Claude (sonda IA de Dropi)",
+   "nota": "chao canas shampoo cubre canas",
+   "cluster_id": 895810,
+   "title": "chao canas home natural",
+   "v1_level": "high",
+   "v1_n": 7,
+   "v1_queries": "[\"chao canas\"]",
+   "v2_level": "saturated",
+   "v2_n": 13,
+   "v2_queries": [
+    "crema canas",
+    "ocultar canas",
+    "crema cabello blanco",
+    "blanqueamiento cabello"
+   ],
+   "v2_breakdown": {
+    "kind": "function",
+    "method": "llm-judge",
+    "noun": "crema para canas",
+    "hook": null,
+    "funcion": "ocultar canas y mejorar el cabello",
+    "marca": "CHAO CANAS",
+    "own_suppliers": 1,
+    "candidates": 30,
+    "lexical_suppliers": 443,
+    "semantic_candidates": 0,
+    "accepted": 17,
+    "labels": {
+     "mismo": 10,
+     "parecido": 7,
+     "otro": 13
+    },
+    "same_suppliers": 11,
+    "per_query": {
+     "crema canas": 91,
+     "ocultar canas": 104,
+     "crema cabello blanco": 370,
+     "blanqueamiento cabello": 377
+    },
+    "skipped_queries": [],
+    "lower_bound": false,
+    "vote_counts": [
+     [
+      10,
+      7
+     ],
+     [
+      8,
+      5
+     ]
+    ],
+    "rejected_examples": [
+     {
+      "product_id": 2126600,
+      "title": "cosmetico raiz y canas"
+     },
+     {
+      "product_id": 1853365,
+      "title": "PEINES PINTA CANAS"
+     },
+     {
+      "product_id": 1816595,
+      "title": "hairline cubre canas bunee peine"
+     },
+     {
+      "product_id": 2928,
+      "title": "Shampoo Canas  Caja 10unid"
+     },
+     {
+      "product_id": 1630404,
+      "title": "Nova Shampoo Cubre Canas"
+     }
+    ],
+    "examples": [
+     {
+      "product_id": 2267452,
+      "identity": 197958,
+      "cluster_id": null,
+      "title": "Color Chao Chao Canas"
+     },
+     {
+      "product_id": 2152776,
+      "identity": 833801,
+      "cluster_id": null,
+      "title": "CHAO CANAS MALAYA"
+     },
+     {
+      "product_id": 1918244,
+      "identity": 44666,
+      "cluster_id": null,
+      "title": "CHAO CANAS SHAMPOO 250ML"
+     },
+     {
+      "product_id": 2226977,
+      "identity": 560296,
+      "cluster_id": null,
+      "title": "SHAMPOO CHAO CANAS + REGALO"
+     },
+     {
+      "product_id": 1943712,
+      "identity": 50965,
+      "cluster_id": null,
+      "title": "TINTE NATURAL PINTA CANAS INSTANTANEO"
+     }
+    ],
+    "use_mismatch": false,
+    "judged": [
+     [
+      2267452,
+      "mismo"
+     ],
+     [
+      2152776,
+      "parecido"
+     ],
+     [
+      1918244,
+      "mismo"
+     ],
+     [
+      2226977,
+      "parecido"
+     ],
+     [
+      1943712,
+      "parecido"
+     ],
+     [
+      2140385,
+      "mismo"
+     ],
+     [
+      2135961,
+      "mismo"
+     ],
+     [
+      1331000,
+      "parecido"
+     ],
+     [
+      1831431,
+      "parecido"
+     ],
+     [
+      2016876,
+      "parecido"
+     ],
+     [
+      896144,
+      "parecido"
+     ],
+     [
+      2126600,
+      "otro"
+     ],
+     [
+      1853365,
+      "otro"
+     ],
+     [
+      2263169,
+      "mismo"
+     ],
+     [
+      2272468,
+      "mismo"
+     ],
+     [
+      1971046,
+      "mismo"
+     ],
+     [
+      1853473,
+      "mismo"
+     ],
+     [
+      1867178,
+      "mismo"
+     ],
+     [
+      1018711,
+      "mismo"
+     ],
+     [
+      1816595,
+      "otro"
+     ],
+     [
+      2928,
+      "otro"
+     ],
+     [
+      1630404,
+      "otro"
+     ],
+     [
+      1652543,
+      "otro"
+     ],
+     [
+      2000838,
+      "otro"
+     ],
+     [
+      2158429,
+      "otro"
+     ],
+     [
+      1966096,
+      "otro"
+     ],
+     [
+      1685874,
+      "otro"
+     ],
+     [
+      1809002,
+      "otro"
+     ],
+     [
+      921165,
+      "otro"
+     ],
+     [
+      2141232,
+      "otro"
+     ]
+    ],
+    "timing_s": 0.55,
+    "llm_latency_s": [
+     4.35,
+     10.12
+    ]
+   },
+   "v2s_n": 11,
+   "v2s_level": "high"
+  },
+  {
+   "pid": 1478125,
+   "label": "lleno",
+   "src": "Claude (sonda IA de Dropi)",
+   "nota": "mini afeitadora portatil",
+   "cluster_id": 794154,
+   "title": "mini shaver afeitadora ropa motas",
+   "v1_level": null,
+   "v1_n": null,
+   "v1_queries": null,
+   "v2_level": "saturated",
+   "v2_n": 72,
+   "v2_queries": [
+    "afeitadora electrica",
+    "afeitadora hombre",
+    "shaver electrico",
+    "afeitadora para hombre",
+    "shaver cuerpo",
+    "shaver cara"
+   ],
+   "v2_breakdown": {
+    "kind": "function",
+    "method": "llm-judge",
+    "noun": "afeitadora para hombre",
+    "hook": null,
+    "funcion": "afeitar el cuerpo y la cara",
+    "marca": "",
+    "own_suppliers": 33,
+    "candidates": 40,
+    "lexical_suppliers": 403,
+    "semantic_candidates": 10,
+    "accepted": 40,
+    "labels": {
+     "mismo": 39,
+     "parecido": 1
+    },
+    "same_suppliers": 72,
+    "per_query": {
+     "afeitadora electrica": 84,
+     "afeitadora hombre": 285,
+     "shaver electrico": 84,
+     "afeitadora para hombre": 285,
+     "shaver cuerpo": 349,
+     "shaver cara": 349
+    },
+    "skipped_queries": [],
+    "lower_bound": true,
+    "vote_counts": [
+     [
+      39,
+      1
+     ],
+     [
+      40,
+      0
+     ]
+    ],
+    "rejected_examples": [],
+    "examples": [
+     {
+      "product_id": 586887,
+      "identity": 86189,
+      "cluster_id": null,
+      "title": "Mini shaver maquina afeitadora"
+     },
+     {
+      "product_id": 322829,
+      "identity": 5935,
+      "cluster_id": null,
+      "title": "Mini afeitadora SHAVER"
+     },
+     {
+      "product_id": 582974,
+      "identity": 7669,
+      "cluster_id": null,
+      "title": "MINI AFEITADORA SHAVER"
+     },
+     {
+      "product_id": 1628820,
+      "identity": 42478,
+      "cluster_id": null,
+      "title": "Afeitadora mini shaver"
+     },
+     {
+      "product_id": 2199900,
+      "identity": 231330,
+      "cluster_id": null,
+      "title": "Mini Afeitadora EléctricaPortatil SHAVER"
+     }
+    ],
+    "use_mismatch": false,
+    "judged": [
+     [
+      586887,
+      "mismo"
+     ],
+     [
+      322829,
+      "mismo"
+     ],
+     [
+      582974,
+      "mismo"
+     ],
+     [
+      1628820,
+      "mismo"
+     ],
+     [
+      2199900,
+      "mismo"
+     ],
+     [
+      275425,
+      "mismo"
+     ],
+     [
+      1726704,
+      "mismo"
+     ],
+     [
+      440089,
+      "mismo"
+     ],
+     [
+      2186129,
+      "parecido"
+     ],
+     [
+      497439,
+      "mismo"
+     ],
+     [
+      472413,
+      "mismo"
+     ],
+     [
+      2256260,
+      "mismo"
+     ],
+     [
+      1063520,
+      "mismo"
+     ],
+     [
+      1348906,
+      "mismo"
+     ],
+     [
+      2135760,
+      "mismo"
+     ],
+     [
+      1988018,
+      "mismo"
+     ],
+     [
+      388646,
+      "mismo"
+     ],
+     [
+      2105202,
+      "mismo"
+     ],
+     [
+      412647,
+      "mismo"
+     ],
+     [
+      459546,
+      "mismo"
+     ],
+     [
+      1671791,
+      "mismo"
+     ],
+     [
+      2178434,
+      "mismo"
+     ],
+     [
+      2272415,
+      "mismo"
+     ],
+     [
+      1941937,
+      "mismo"
+     ],
+     [
+      481808,
+      "mismo"
+     ],
+     [
+      1454939,
+      "mismo"
+     ],
+     [
+      2013025,
+      "mismo"
+     ],
+     [
+      1929415,
+      "mismo"
+     ],
+     [
+      329855,
+      "mismo"
+     ],
+     [
+      452226,
+      "mismo"
+     ],
+     [
+      1975500,
+      "mismo"
+     ],
+     [
+      742145,
+      "mismo"
+     ],
+     [
+      382606,
+      "mismo"
+     ],
+     [
+      622774,
+      "mismo"
+     ],
+     [
+      373536,
+      "mismo"
+     ],
+     [
+      699559,
+      "mismo"
+     ],
+     [
+      1661704,
+      "mismo"
+     ],
+     [
+      2080464,
+      "mismo"
+     ],
+     [
+      1681597,
+      "mismo"
+     ],
+     [
+      2156714,
+      "mismo"
+     ]
+    ],
+    "timing_s": 12.94,
+    "llm_latency_s": [
+     4.36,
+     12.33
+    ]
+   },
+   "v2s_n": 72,
+   "v2s_level": "saturated"
+  },
+  {
+   "pid": 2193700,
+   "label": "lleno",
+   "src": "Claude (sonda IA de Dropi)",
+   "nota": "inositol",
+   "cluster_id": 908329,
+   "title": "inositol equilibrio hormonal + obsequio",
+   "v1_level": "low",
+   "v1_n": 2,
+   "v1_queries": "[\"inositol equilibrio\"]",
+   "v2_level": "high",
+   "v2_n": 10,
+   "v2_queries": [
+    "inositol mujer",
+    "inositol equilibrio hormonal",
+    "inositol para mujeres",
+    "inositol salud hormonal",
+    "inositol suplemento mujer",
+    "equilibrio hormonal mujer"
+   ],
+   "v2_breakdown": {
+    "kind": "function",
+    "method": "llm-judge",
+    "noun": "suplemento inositol para mujer",
+    "hook": null,
+    "funcion": "equilibrar hormonas y mejorar la salud menstrual",
+    "marca": "Dropi",
+    "own_suppliers": 1,
+    "candidates": 30,
+    "lexical_suppliers": 95,
+    "semantic_candidates": 0,
+    "accepted": 9,
+    "labels": {
+     "mismo": 1,
+     "parecido": 8,
+     "otro": 21
+    },
+    "same_suppliers": 2,
+    "per_query": {
+     "inositol mujer": 48,
+     "inositol equilibrio hormonal": 95,
+     "inositol para mujeres": 48,
+     "inositol salud hormonal": 2,
+     "inositol suplemento mujer": 48,
+     "equilibrio hormonal mujer": 2
+    },
+    "skipped_queries": [],
+    "lower_bound": false,
+    "vote_counts": [
+     [
+      1,
+      8
+     ],
+     [
+      7,
+      15
+     ]
+    ],
+    "rejected_examples": [
+     {
+      "product_id": 1627816,
+      "title": "Suplemento Inositol polvo"
+     },
+     {
+      "product_id": 1874924,
+      "title": "INOSITOL"
+     },
+     {
+      "product_id": 2061824,
+      "title": "INOSITOL"
+     },
+     {
+      "product_id": 2079054,
+      "title": "Bio Femme 5-HTP+Inositol"
+     },
+     {
+      "product_id": 2251303,
+      "title": "MIO INOSITOL"
+     }
+    ],
+    "examples": [
+     {
+      "product_id": 2175941,
+      "identity": 37945,
+      "cluster_id": null,
+      "title": "Inositol Equilibrio Hormonal 120cap"
+     },
+     {
+      "product_id": 2230297,
+      "identity": 958717,
+      "cluster_id": null,
+      "title": "INOSITOL GUMMIS + OBSEQUIO"
+     },
+     {
+      "product_id": 2179151,
+      "identity": 19662,
+      "cluster_id": null,
+      "title": "Inositol Regulador Hormonal Advanced"
+     },
+     {
+      "product_id": 1333061,
+      "identity": 345873,
+      "cluster_id": null,
+      "title": "INOSITOL EN CAPSULAS"
+     },
+     {
+      "product_id": 2122834,
+      "identity": 835301,
+      "cluster_id": null,
+      "title": "Inositol Capsulas"
+     }
+    ],
+    "use_mismatch": false,
+    "judged": [
+     [
+      2175941,
+      "mismo"
+     ],
+     [
+      2230297,
+      "parecido"
+     ],
+     [
+      1627816,
+      "otro"
+     ],
+     [
+      1874924,
+      "otro"
+     ],
+     [
+      2061824,
+      "otro"
+     ],
+     [
+      2179151,
+      "parecido"
+     ],
+     [
+      1333061,
+      "parecido"
+     ],
+     [
+      2079054,
+      "otro"
+     ],
+     [
+      2251303,
+      "otro"
+     ],
+     [
+      2122834,
+      "parecido"
+     ],
+     [
+      2130167,
+      "otro"
+     ],
+     [
+      1966154,
+      "otro"
+     ],
+     [
+      2258969,
+      "otro"
+     ],
+     [
+      2024685,
+      "otro"
+     ],
+     [
+      1110196,
+      "otro"
+     ],
+     [
+      2151759,
+      "parecido"
+     ],
+     [
+      1911657,
+      "parecido"
+     ],
+     [
+      1896943,
+      "parecido"
+     ],
+     [
+      2223930,
+      "otro"
+     ],
+     [
+      2246465,
+      "otro"
+     ],
+     [
+      1863204,
+      "otro"
+     ],
+     [
+      1926760,
+      "otro"
+     ],
+     [
+      1949606,
+      "otro"
+     ],
+     [
+      2235767,
+      "otro"
+     ],
+     [
+      2011429,
+      "otro"
+     ],
+     [
+      1952696,
+      "otro"
+     ],
+     [
+      2135840,
+      "otro"
+     ],
+     [
+      2015644,
+      "otro"
+     ],
+     [
+      2162403,
+      "parecido"
+     ],
+     [
+      2035507,
+      "otro"
+     ]
+    ],
+    "timing_s": 0.62,
+    "llm_latency_s": [
+     4.58,
+     11.24
+    ]
+   },
+   "v2s_n": 2,
+   "v2s_level": "low"
+  },
+  {
+   "pid": 2205376,
+   "label": "lleno",
+   "src": "Claude (sonda IA de Dropi)",
+   "nota": "capsulas salud de la mujer",
+   "cluster_id": 910564,
+   "title": "enfermedad de la mujer cap x100 natura",
+   "v1_level": "low",
+   "v1_n": 2,
+   "v1_queries": "[\"cap natura\"]",
+   "v2_level": "mid",
+   "v2_n": 6,
+   "v2_queries": [
+    "suplemento mujer",
+    "regulador menstrual",
+    "hormonas mujer",
+    "fitoestrogenos"
+   ],
+   "v2_breakdown": {
+    "kind": "function",
+    "method": "llm-judge",
+    "noun": "suplemento para mujer",
+    "hook": null,
+    "funcion": "ayudar en la salud menstrual y equilibrio hormonal",
+    "marca": "Natura",
+    "own_suppliers": 1,
+    "candidates": 30,
+    "lexical_suppliers": 138,
+    "semantic_candidates": 0,
+    "accepted": 8,
+    "labels": {
+     "otro": 22,
+     "parecido": 8
+    },
+    "same_suppliers": 1,
+    "per_query": {
+     "suplemento mujer": 66,
+     "regulador menstrual": 79,
+     "hormonas mujer": 3,
+     "fitoestrogenos": 0
+    },
+    "skipped_queries": [],
+    "lower_bound": false,
+    "vote_counts": [
+     [
+      0,
+      8
+     ],
+     [
+      6,
+      1
+     ]
+    ],
+    "rejected_examples": [
+     {
+      "product_id": 318991,
+      "title": "Copa Menstrual PAQX10"
+     },
+     {
+      "product_id": 2178980,
+      "title": "Suplemento Teanina L Theanine 120 Caps"
+     },
+     {
+      "product_id": 2138023,
+      "title": "Suplemento Clearstem Antiacne 90 Capsula"
+     },
+     {
+      "product_id": 1997088,
+      "title": "ZOONE Suplemento Ocular x1"
+     },
+     {
+      "product_id": 2124274,
+      "title": "Copa Menstrual Hipoalergénica"
+     }
+    ],
+    "examples": [
+     {
+      "product_id": 1860184,
+      "identity": 260668,
+      "cluster_id": null,
+      "title": "Cerenity suplemento natural x 60 capsula"
+     },
+     {
+      "product_id": 2149051,
+      "identity": 660848,
+      "cluster_id": null,
+      "title": "TRUE FEM DIETARY SUPPLEMENT 60 CAPS"
+     },
+     {
+      "product_id": 706390,
+      "identity": 179291,
+      "cluster_id": null,
+      "title": "SUPLEMENTO MULTIVITAMINICO MUJER E-WOMAN"
+     },
+     {
+      "product_id": 250684,
+      "identity": 46926,
+      "cluster_id": null,
+      "title": "Suplemento multivitamínico mujer E-Woman"
+     },
+     {
+      "product_id": 1816639,
+      "identity": 30427,
+      "cluster_id": null,
+      "title": "30 CAPS DE REGULADOR HORMONAL Y DIETARIO"
+     }
+    ],
+    "use_mismatch": false,
+    "judged": [
+     [
+      318991,
+      "otro"
+     ],
+     [
+      1860184,
+      "parecido"
+     ],
+     [
+      2149051,
+      "parecido"
+     ],
+     [
+      706390,
+      "parecido"
+     ],
+     [
+      250684,
+      "parecido"
+     ],
+     [
+      1816639,
+      "parecido"
+     ],
+     [
+      2241721,
+      "parecido"
+     ],
+     [
+      1847338,
+      "parecido"
+     ],
+     [
+      1885922,
+      "parecido"
+     ],
+     [
+      2178980,
+      "otro"
+     ],
+     [
+      2138023,
+      "otro"
+     ],
+     [
+      1997088,
+      "otro"
+     ],
+     [
+      2124274,
+      "otro"
+     ],
+     [
+      578275,
+      "otro"
+     ],
+     [
+      310709,
+      "otro"
+     ],
+     [
+      1993702,
+      "otro"
+     ],
+     [
+      419038,
+      "otro"
+     ],
+     [
+      556529,
+      "otro"
+     ],
+     [
+      1892991,
+      "otro"
+     ],
+     [
+      2182977,
+      "otro"
+     ],
+     [
+      2109485,
+      "otro"
+     ],
+     [
+      8855,
+      "otro"
+     ],
+     [
+      2037434,
+      "otro"
+     ],
+     [
+      81804,
+      "otro"
+     ],
+     [
+      1930994,
+      "otro"
+     ],
+     [
+      1777586,
+      "otro"
+     ],
+     [
+      2015358,
+      "otro"
+     ],
+     [
+      1903316,
+      "otro"
+     ],
+     [
+      1749598,
+      "otro"
+     ],
+     [
+      1129942,
+      "otro"
+     ]
+    ],
+    "timing_s": 0.59,
+    "llm_latency_s": [
+     4.16,
+     9.76
+    ]
+   },
+   "v2s_n": 1,
+   "v2s_level": "low"
+  },
+  {
+   "pid": 1948977,
+   "label": "lleno",
+   "src": "Claude (sonda IA de Dropi)",
+   "nota": "mini splash",
+   "cluster_id": 869320,
+   "title": "pure dreams mini splash",
+   "v1_level": "low",
+   "v1_n": 3,
+   "v1_queries": "[\"pure splash\"]",
+   "v2_level": "high",
+   "v2_n": 10,
+   "v2_queries": [
+    "agua para dormir",
+    "agua para sueño",
+    "agua relajante",
+    "agua para descanso"
+   ],
+   "v2_breakdown": {
+    "kind": "function",
+    "method": "llm-judge",
+    "noun": "agua para dormir",
+    "hook": null,
+    "funcion": "ayudar a dormir mejor",
+    "marca": "PURE DREAMS",
+    "own_suppliers": 1,
+    "candidates": 31,
+    "lexical_suppliers": 201,
+    "semantic_candidates": 1,
+    "accepted": 3,
+    "labels": {
+     "otro": 28,
+     "parecido": 2,
+     "mismo": 1
+    },
+    "same_suppliers": 2,
+    "per_query": {
+     "agua para dormir": 93,
+     "agua para sueño": 49,
+     "agua relajante": 84,
+     "agua para descanso": 52
+    },
+    "skipped_queries": [],
+    "lower_bound": false,
+    "vote_counts": [
+     [
+      1,
+      2
+     ],
+     [
+      4,
+      24
+     ]
+    ],
+    "rejected_examples": [
+     {
+      "product_id": 742737,
+      "title": "Spray \"Sueño de Lavanda\""
+     },
+     {
+      "product_id": 271109,
+      "title": "Masajeador Mini Relajante Mimo"
+     },
+     {
+      "product_id": 733428,
+      "title": "Masajeador Mini Relajante Mimo"
+     },
+     {
+      "product_id": 2020914,
+      "title": "Masajeador Mini Relajante Mimo"
+     },
+     {
+      "product_id": 326495,
+      "title": "Mini Masajeador Portatil Relajante"
+     }
+    ],
+    "examples": [
+     {
+      "product_id": 1556602,
+      "identity": 269509,
+      "cluster_id": null,
+      "title": "Power Sleep: Sueño Perfecto"
+     },
+     {
+      "product_id": 100257,
+      "identity": 6606,
+      "cluster_id": null,
+      "title": "MASAJEADOR MINI RELAJANTE MIMO"
+     },
+     {
+      "product_id": 1227873,
+      "identity": 233103,
+      "cluster_id": null,
+      "title": "Antironquidos sueños plácidos"
+     }
+    ],
+    "use_mismatch": false,
+    "judged": [
+     [
+      742737,
+      "otro"
+     ],
+     [
+      1556602,
+      "parecido"
+     ],
+     [
+      100257,
+      "parecido"
+     ],
+     [
+      271109,
+      "otro"
+     ],
+     [
+      733428,
+      "otro"
+     ],
+     [
+      2020914,
+      "otro"
+     ],
+     [
+      326495,
+      "otro"
+     ],
+     [
+      426872,
+      "otro"
+     ],
+     [
+      1190997,
+      "otro"
+     ],
+     [
+      2127941,
+      "otro"
+     ],
+     [
+      899966,
+      "otro"
+     ],
+     [
+      476365,
+      "otro"
+     ],
+     [
+      99035,
+      "otro"
+     ],
+     [
+      1213660,
+      "otro"
+     ],
+     [
+      1227873,
+      "mismo"
+     ],
+     [
+      618494,
+      "otro"
+     ],
+     [
+      2213330,
+      "otro"
+     ],
+     [
+      2162930,
+      "otro"
+     ],
+     [
+      2280616,
+      "otro"
+     ],
+     [
+      2120197,
+      "otro"
+     ],
+     [
+      1690292,
+      "otro"
+     ],
+     [
+      49421,
+      "otro"
+     ],
+     [
+      1042664,
+      "otro"
+     ],
+     [
+      1415600,
+      "otro"
+     ],
+     [
+      1835785,
+      "otro"
+     ],
+     [
+      2092563,
+      "otro"
+     ],
+     [
+      1515680,
+      "otro"
+     ],
+     [
+      607389,
+      "otro"
+     ],
+     [
+      1900974,
+      "otro"
+     ],
+     [
+      1592691,
+      "otro"
+     ],
+     [
+      1827833,
+      "otro"
+     ]
+    ],
+    "timing_s": 0.55,
+    "llm_latency_s": [
+     4.1,
+     10.08
+    ]
+   },
+   "v2s_n": 2,
+   "v2s_level": "low"
+  },
+  {
+   "pid": 722210,
+   "label": "lleno",
+   "src": "Claude (sonda IA de Dropi)",
+   "nota": "cases disenos iphone",
+   "cluster_id": 809388,
+   "title": "cases de diseños para iphone",
+   "v1_level": "low",
+   "v1_n": 2,
+   "v1_queries": "[\"cases iphone\"]",
+   "v2_level": "high",
+   "v2_n": 11,
+   "v2_queries": [
+    "caso iphone personalizado",
+    "caso iphone diseño",
+    "caso iphone artesanal",
+    "caso iphone custom"
+   ],
+   "v2_breakdown": {
+    "kind": "function",
+    "method": "llm-judge",
+    "noun": "caso personalizado para iphone",
+    "hook": null,
+    "funcion": "proteger el telefono de arañazos y golpes",
+    "marca": "Dropi",
+    "own_suppliers": 1,
+    "candidates": 30,
+    "lexical_suppliers": 462,
+    "semantic_candidates": 0,
+    "accepted": 11,
+    "labels": {
+     "mismo": 5,
+     "parecido": 6,
+     "otro": 19
+    },
+    "same_suppliers": 6,
+    "per_query": {
+     "caso iphone personalizado": 292,
+     "caso iphone diseño": 304,
+     "caso iphone artesanal": 188,
+     "caso iphone custom": 144
+    },
+    "skipped_queries": [],
+    "lower_bound": false,
+    "vote_counts": [
+     [
+      5,
+      6
+     ],
+     [
+      11,
+      3
+     ]
+    ],
+    "rejected_examples": [
+     {
+      "product_id": 767460,
+      "title": "LUXURY IPHONE CASE, ESTUCHE PARA IPHONE"
+     },
+     {
+      "product_id": 531393,
+      "title": "Protector de cámara para Iphone"
+     },
+     {
+      "product_id": 50507,
+      "title": "IPHONE"
+     },
+     {
+      "product_id": 587176,
+      "title": "Protector de lentes para cámara iphone"
+     },
+     {
+      "product_id": 467546,
+      "title": "Protector De Carros Con Diseños"
+     }
+    ],
+    "examples": [
+     {
+      "product_id": 990335,
+      "identity": 264143,
+      "cluster_id": null,
+      "title": "CASE DISEÑO NASA PARA IPHONE"
+     },
+     {
+      "product_id": 2106630,
+      "identity": 639140,
+      "cluster_id": null,
+      "title": "PROTECTORES DE PANTALLA DE IPHONE"
+     },
+     {
+      "product_id": 1723614,
+      "identity": 111048,
+      "cluster_id": null,
+      "title": "CARCASA IPHONE REF 04-8"
+     },
+     {
+      "product_id": 1079094,
+      "identity": 291315,
+      "cluster_id": null,
+      "title": "FANTASTIC CASE IPHONE"
+     },
+     {
+      "product_id": 1643648,
+      "identity": 6605,
+      "cluster_id": null,
+      "title": "SILICONE CASE ORIGINAL PARA IPHONE"
+     }
+    ],
+    "use_mismatch": false,
+    "judged": [
+     [
+      990335,
+      "mismo"
+     ],
+     [
+      2106630,
+      "parecido"
+     ],
+     [
+      1723614,
+      "mismo"
+     ],
+     [
+      767460,
+      "otro"
+     ],
+     [
+      1079094,
+      "mismo"
+     ],
+     [
+      1643648,
+      "mismo"
+     ],
+     [
+      1105471,
+      "parecido"
+     ],
+     [
+      123635,
+      "parecido"
+     ],
+     [
+      531393,
+      "otro"
+     ],
+     [
+      50507,
+      "otro"
+     ],
+     [
+      1410104,
+      "parecido"
+     ],
+     [
+      587176,
+      "otro"
+     ],
+     [
+      467546,
+      "otro"
+     ],
+     [
+      1997069,
+      "otro"
+     ],
+     [
+      433037,
+      "parecido"
+     ],
+     [
+      98793,
+      "otro"
+     ],
+     [
+      1130837,
+      "mismo"
+     ],
+     [
+      2172645,
+      "otro"
+     ],
+     [
+      67888,
+      "otro"
+     ],
+     [
+      1934499,
+      "otro"
+     ],
+     [
+      1978842,
+      "otro"
+     ],
+     [
+      623646,
+      "otro"
+     ],
+     [
+      1573721,
+      "parecido"
+     ],
+     [
+      1002230,
+      "otro"
+     ],
+     [
+      69918,
+      "otro"
+     ],
+     [
+      611703,
+      "otro"
+     ],
+     [
+      1426794,
+      "otro"
+     ],
+     [
+      1648978,
+      "otro"
+     ],
+     [
+      1649003,
+      "otro"
+     ],
+     [
+      2205392,
+      "otro"
+     ]
+    ],
+    "timing_s": 0.55,
+    "llm_latency_s": [
+     4.28,
+     9.74
+    ]
+   },
+   "v2s_n": 6,
+   "v2s_level": "mid"
+  },
+  {
+   "pid": 2086487,
+   "label": "lleno",
+   "src": "Claude (sonda IA de Dropi)",
+   "nota": "labial magico flor",
+   "cluster_id": 887749,
+   "title": "labial magico gloss flor encapsulada",
+   "v1_level": "saturated",
+   "v1_n": 17,
+   "v1_queries": "[\"labial magico\"]",
+   "v2_level": "saturated",
+   "v2_n": 13,
+   "v2_queries": [
+    "labial hidratante",
+    "labial para mujer",
+    "labial protector",
+    "labial con vitamina e",
+    "labial hidratante mujer",
+    "labial protector labios"
+   ],
+   "v2_breakdown": {
+    "kind": "function",
+    "method": "llm-judge",
+    "noun": "labial hidratante para mujer",
+    "hook": null,
+    "funcion": "hidratar y proteger los labios",
+    "marca": "Labial Magico",
+    "own_suppliers": 1,
+    "candidates": 30,
+    "lexical_suppliers": 330,
+    "semantic_candidates": 0,
+    "accepted": 13,
+    "labels": {
+     "mismo": 4,
+     "parecido": 9,
+     "otro": 17
+    },
+    "same_suppliers": 5,
+    "per_query": {
+     "labial hidratante": 6,
+     "labial para mujer": 101,
+     "labial protector": 101,
+     "labial con vitamina e": 307,
+     "labial hidratante mujer": 6,
+     "labial protector labios": 134
+    },
+    "skipped_queries": [],
+    "lower_bound": false,
+    "vote_counts": [
+     [
+      4,
+      9
+     ],
+     [
+      6,
+      22
+     ]
+    ],
+    "rejected_examples": [
+     {
+      "product_id": 1859915,
+      "title": "Labial Flor"
+     },
+     {
+      "product_id": 2030747,
+      "title": "Labial Flor Magico Premium Kit x2"
+     },
+     {
+      "product_id": 1830378,
+      "title": "brillo labial intimo"
+     },
+     {
+      "product_id": 29019,
+      "title": "Labial mágico corazón"
+     },
+     {
+      "product_id": 2217151,
+      "title": "701371- LABIAL MAGICO DE FLOR CHANLEEVI"
+     }
+    ],
+    "examples": [
+     {
+      "product_id": 1762081,
+      "identity": 98,
+      "cluster_id": null,
+      "title": "LABIAL FLOR MAGICO GLOSS"
+     },
+     {
+      "product_id": 1921928,
+      "identity": 31457,
+      "cluster_id": null,
+      "title": "LABIAL MAGICO FLOR"
+     },
+     {
+      "product_id": 421302,
+      "identity": 8705,
+      "cluster_id": null,
+      "title": "Labial Gloss Mágico"
+     },
+     {
+      "product_id": 2144429,
+      "identity": 233898,
+      "cluster_id": null,
+      "title": "Labial Mágico Flor"
+     },
+     {
+      "product_id": 1946583,
+      "identity": 409447,
+      "cluster_id": null,
+      "title": "Labial Flor Magico Premium"
+     }
+    ],
+    "use_mismatch": false,
+    "judged": [
+     [
+      1762081,
+      "mismo"
+     ],
+     [
+      1921928,
+      "mismo"
+     ],
+     [
+      421302,
+      "mismo"
+     ],
+     [
+      2144429,
+      "mismo"
+     ],
+     [
+      1946583,
+      "parecido"
+     ],
+     [
+      1172589,
+      "parecido"
+     ],
+     [
+      2225735,
+      "parecido"
+     ],
+     [
+      394890,
+      "parecido"
+     ],
+     [
+      2109571,
+      "parecido"
+     ],
+     [
+      2167728,
+      "parecido"
+     ],
+     [
+      2136843,
+      "parecido"
+     ],
+     [
+      1241440,
+      "parecido"
+     ],
+     [
+      868052,
+      "parecido"
+     ],
+     [
+      1859915,
+      "otro"
+     ],
+     [
+      2030747,
+      "otro"
+     ],
+     [
+      1830378,
+      "otro"
+     ],
+     [
+      29019,
+      "otro"
+     ],
+     [
+      2217151,
+      "otro"
+     ],
+     [
+      591817,
+      "otro"
+     ],
+     [
+      923519,
+      "otro"
+     ],
+     [
+      702876,
+      "otro"
+     ],
+     [
+      2084046,
+      "otro"
+     ],
+     [
+      2280701,
+      "otro"
+     ],
+     [
+      559641,
+      "otro"
+     ],
+     [
+      2247213,
+      "otro"
+     ],
+     [
+      1940363,
+      "otro"
+     ],
+     [
+      1023138,
+      "otro"
+     ],
+     [
+      1062593,
+      "otro"
+     ],
+     [
+      1918618,
+      "otro"
+     ],
+     [
+      416250,
+      "otro"
+     ]
+    ],
+    "timing_s": 0.59,
+    "llm_latency_s": [
+     4.69,
+     11.31
+    ]
+   },
+   "v2s_n": 5,
+   "v2s_level": "mid"
+  },
+  {
+   "pid": 256322,
+   "label": "lleno",
+   "src": "Claude (sonda IA de Dropi)",
+   "nota": "MAMMOTH potenciador masculino",
+   "cluster_id": 791674,
+   "title": "mammoth",
+   "v1_level": null,
+   "v1_n": 1,
+   "v1_queries": "[\"mammoth\"]",
+   "v2_level": "low",
+   "v2_n": 1,
+   "v2_queries": [
+    "suplemento mascotas",
+    "alimento para perros",
+    "vitaminas perros",
+    "suplemento gatos"
+   ],
+   "v2_breakdown": {
+    "kind": "function",
+    "method": "llm-judge",
+    "noun": "suplemento para mascotas",
+    "hook": null,
+    "funcion": "mejorar la salud y energía de mascotas",
+    "marca": "MAMMOTH",
+    "own_suppliers": 1,
+    "candidates": 30,
+    "lexical_suppliers": 906,
+    "semantic_candidates": 0,
+    "accepted": 3,
+    "labels": {
+     "otro": 27,
+     "parecido": 3
+    },
+    "same_suppliers": 1,
+    "per_query": {
+     "suplemento mascotas": 511,
+     "alimento para perros": 6,
+     "vitaminas perros": 472,
+     "suplemento gatos": 345
+    },
+    "skipped_queries": [],
+    "lower_bound": false,
+    "vote_counts": [
+     [
+      0,
+      3
+     ],
+     [
+      0,
+      0
+     ]
+    ],
+    "rejected_examples": [
+     {
+      "product_id": 1894370,
+      "title": "Mascota"
+     },
+     {
+      "product_id": 1831461,
+      "title": "Mascotas de GOMA"
+     },
+     {
+      "product_id": 1856541,
+      "title": "Sombrilla Para Mascota"
+     },
+     {
+      "product_id": 2101256,
+      "title": "gatos"
+     },
+     {
+      "product_id": 1712716,
+      "title": "Cepillo Dientes Máscotas"
+     }
+    ],
+    "examples": [
+     {
+      "product_id": 1883781,
+      "identity": 353696,
+      "cluster_id": null,
+      "title": "Maryruth's Multivitaminico Frambuesa"
+     },
+     {
+      "product_id": 1828550,
+      "identity": 205052,
+      "cluster_id": null,
+      "title": "Maryruths Multivitaminico"
+     },
+     {
+      "product_id": 1934293,
+      "identity": 463062,
+      "cluster_id": null,
+      "title": "MaryRuth’s – Liquid Multivitamin"
+     }
+    ],
+    "use_mismatch": false,
+    "judged": [
+     [
+      1894370,
+      "otro"
+     ],
+     [
+      1883781,
+      "parecido"
+     ],
+     [
+      1831461,
+      "otro"
+     ],
+     [
+      1828550,
+      "parecido"
+     ],
+     [
+      1856541,
+      "otro"
+     ],
+     [
+      2101256,
+      "otro"
+     ],
+     [
+      1712716,
+      "otro"
+     ],
+     [
+      787952,
+      "otro"
+     ],
+     [
+      570636,
+      "otro"
+     ],
+     [
+      1934293,
+      "parecido"
+     ],
+     [
+      2099399,
+      "otro"
+     ],
+     [
+      1340328,
+      "otro"
+     ],
+     [
+      193327,
+      "otro"
+     ],
+     [
+      1334463,
+      "otro"
+     ],
+     [
+      554406,
+      "otro"
+     ],
+     [
+      1866598,
+      "otro"
+     ],
+     [
+      1691938,
+      "otro"
+     ],
+     [
+      1454923,
+      "otro"
+     ],
+     [
+      490724,
+      "otro"
+     ],
+     [
+      578761,
+      "otro"
+     ],
+     [
+      926735,
+      "otro"
+     ],
+     [
+      2104468,
+      "otro"
+     ],
+     [
+      2260092,
+      "otro"
+     ],
+     [
+      403566,
+      "otro"
+     ],
+     [
+      304646,
+      "otro"
+     ],
+     [
+      1465813,
+      "otro"
+     ],
+     [
+      2142489,
+      "otro"
+     ],
+     [
+      2119794,
+      "otro"
+     ],
+     [
+      1874501,
+      "otro"
+     ],
+     [
+      1837487,
+      "otro"
+     ]
+    ],
+    "timing_s": 0.55,
+    "llm_latency_s": [
+     4.27,
+     9.94
+    ]
+   },
+   "v2s_n": 1,
+   "v2s_level": "low"
+  },
+  {
+   "pid": 767460,
+   "label": "lleno",
+   "src": "Claude (sonda IA de Dropi)",
+   "nota": "luxury iphone case",
+   "cluster_id": 810861,
+   "title": "luxury iphone case estuche para iphone",
+   "v1_level": "low",
+   "v1_n": 2,
+   "v1_queries": "[\"luxury estuche\"]",
+   "v2_level": "high",
+   "v2_n": 11,
+   "v2_queries": [
+    "estuche iphone",
+    "caso iphone",
+    "proteccion iphone",
+    "iphone case"
+   ],
+   "v2_breakdown": {
+    "kind": "function",
+    "method": "llm-judge",
+    "noun": "estuche para iphone",
+    "hook": null,
+    "funcion": "proteger el telefono de daños",
+    "marca": "luxury",
+    "own_suppliers": 1,
+    "candidates": 40,
+    "lexical_suppliers": 269,
+    "semantic_candidates": 10,
+    "accepted": 11,
+    "labels": {
+     "mismo": 1,
+     "parecido": 10,
+     "otro": 29
+    },
+    "same_suppliers": 2,
+    "per_query": {
+     "estuche iphone": 6,
+     "caso iphone": 144,
+     "proteccion iphone": 267,
+     "iphone case": 6
+    },
+    "skipped_queries": [],
+    "lower_bound": false,
+    "vote_counts": [
+     [
+      1,
+      10
+     ],
+     [
+      14,
+      0
+     ]
+    ],
+    "rejected_examples": [
+     {
+      "product_id": 2025874,
+      "title": "Audifinos 4 Generacion Iphone + Estuche"
+     },
+     {
+      "product_id": 728378,
+      "title": "\"Estuches de Celular: Estilo y Protecció"
+     },
+     {
+      "product_id": 1723614,
+      "title": "CARCASA IPHONE REF 04-8"
+     },
+     {
+      "product_id": 123635,
+      "title": "IPHONE PROTECTOR DE PANTALLA"
+     },
+     {
+      "product_id": 2106630,
+      "title": "PROTECTORES DE PANTALLA DE IPHONE"
+     }
+    ],
+    "examples": [
+     {
+      "product_id": 1822865,
+      "identity": 38886,
+      "cluster_id": null,
+      "title": "Iphone 11 Estuche PREMIUM"
+     },
+     {
+      "product_id": 1002230,
+      "identity": 4011,
+      "cluster_id": null,
+      "title": "Estuche 360 Gkk para Iphone"
+     },
+     {
+      "product_id": 2238155,
+      "identity": 967954,
+      "cluster_id": null,
+      "title": "Estuche Iphone 17 Magsafe"
+     },
+     {
+      "product_id": 121251,
+      "identity": 21600,
+      "cluster_id": null,
+      "title": "Forro Estuche Para Celular iPhone XS Max"
+     },
+     {
+      "product_id": 959390,
+      "identity": 106656,
+      "cluster_id": null,
+      "title": "Estuche Para Iphone 11 Pro Con Proteccio"
+     }
+    ],
+    "use_mismatch": false,
+    "judged": [
+     [
+      1822865,
+      "mismo"
+     ],
+     [
+      1002230,
+      "parecido"
+     ],
+     [
+      2238155,
+      "parecido"
+     ],
+     [
+      121251,
+      "parecido"
+     ],
+     [
+      959390,
+      "parecido"
+     ],
+     [
+      2025874,
+      "otro"
+     ],
+     [
+      1079094,
+      "parecido"
+     ],
+     [
+      990746,
+      "parecido"
+     ],
+     [
+      722210,
+      "parecido"
+     ],
+     [
+      728378,
+      "otro"
+     ],
+     [
+      1643648,
+      "parecido"
+     ],
+     [
+      1723614,
+      "otro"
+     ],
+     [
+      123635,
+      "otro"
+     ],
+     [
+      2106630,
+      "otro"
+     ],
+     [
+      587176,
+      "otro"
+     ],
+     [
+      531393,
+      "otro"
+     ],
+     [
+      1934499,
+      "otro"
+     ],
+     [
+      1426794,
+      "otro"
+     ],
+     [
+      1130837,
+      "parecido"
+     ],
+     [
+      433037,
+      "parecido"
+     ],
+     [
+      2172645,
+      "otro"
+     ],
+     [
+      623646,
+      "otro"
+     ],
+     [
+      2077486,
+      "otro"
+     ],
+     [
+      505819,
+      "otro"
+     ],
+     [
+      1410104,
+      "otro"
+     ],
+     [
+      1906548,
+      "otro"
+     ],
+     [
+      67888,
+      "otro"
+     ],
+     [
+      698521,
+      "otro"
+     ],
+     [
+      69918,
+      "otro"
+     ],
+     [
+      1994629,
+      "otro"
+     ],
+     [
+      1924044,
+      "otro"
+     ],
+     [
+      648438,
+      "otro"
+     ],
+     [
+      1880553,
+      "otro"
+     ],
+     [
+      901256,
+      "otro"
+     ],
+     [
+      498057,
+      "otro"
+     ],
+     [
+      1159611,
+      "otro"
+     ],
+     [
+      2144317,
+      "otro"
+     ],
+     [
+      1833117,
+      "otro"
+     ],
+     [
+      558060,
+      "otro"
+     ],
+     [
+      1939138,
+      "otro"
+     ]
+    ],
+    "timing_s": 13.19,
+    "llm_latency_s": [
+     3.9,
+     12.63
+    ]
+   },
+   "v2s_n": 2,
+   "v2s_level": "low"
+  },
+  {
+   "pid": 723600,
+   "label": "lleno",
+   "src": "Claude (sonda IA de Dropi)",
+   "nota": "desmanchador pisos y juntas",
+   "cluster_id": 809487,
+   "title": "desmanchador de pisos y juntas ion",
+   "v1_level": "low",
+   "v1_n": 2,
+   "v1_queries": "[\"desmanchador juntas\"]",
+   "v2_level": "mid",
+   "v2_n": 5,
+   "v2_queries": [
+    "desmanchador juntas",
+    "desmanchador pisos",
+    "limpiador juntas",
+    "desmanchador piso",
+    "desmanchador juntas piso",
+    "limpiador juntas piso"
+   ],
+   "v2_breakdown": {
+    "kind": "function",
+    "method": "llm-judge",
+    "noun": "desmanchador de pisos y juntas",
+    "hook": null,
+    "funcion": "limpiar y desmanchar juntas y pisos",
+    "marca": "ION",
+    "own_suppliers": 1,
+    "candidates": 30,
+    "lexical_suppliers": 460,
+    "semantic_candidates": 0,
+    "accepted": 11,
+    "labels": {
+     "mismo": 2,
+     "parecido": 9,
+     "otro": 19
+    },
+    "same_suppliers": 3,
+    "per_query": {
+     "desmanchador juntas": 73,
+     "desmanchador pisos": 129,
+     "limpiador juntas": 3,
+     "desmanchador piso": 129,
+     "desmanchador juntas piso": 143,
+     "limpiador juntas piso": 442
+    },
+    "skipped_queries": [],
+    "lower_bound": false,
+    "vote_counts": [
+     [
+      2,
+      9
+     ],
+     [
+      3,
+      0
+     ]
+    ],
+    "rejected_examples": [
+     {
+      "product_id": 1678461,
+      "title": "Desmanchador HOME"
+     },
+     {
+      "product_id": 627611,
+      "title": "BLANQUEADOR DIENTES DESMANCHADOR"
+     },
+     {
+      "product_id": 2238151,
+      "title": "Stone Cleaner – Limpiador de Pisos y Pie"
+     },
+     {
+      "product_id": 204098,
+      "title": "LIMPIADOR DE PISOS ORGANICO Y  ECOLOGICO"
+     },
+     {
+      "product_id": 2015521,
+      "title": "Desmanchador Limpiador Bronce"
+     }
+    ],
+    "examples": [
+     {
+      "product_id": 697,
+      "identity": 236,
+      "cluster_id": null,
+      "title": "DESMANCHADOR DE JUNTAS ESSENTIAL"
+     },
+     {
+      "product_id": 1946523,
+      "identity": 56649,
+      "cluster_id": null,
+      "title": "kit desmanchador vidrios y kit juntax"
+     },
+     {
+      "product_id": 307392,
+      "identity": 40008,
+      "cluster_id": null,
+      "title": "DESMANCHADOR DE VIDRIOS"
+     },
+     {
+      "product_id": 896454,
+      "identity": 153330,
+      "cluster_id": null,
+      "title": "DESMANCHADOR DE VIDRIOS"
+     },
+     {
+      "product_id": 1453433,
+      "identity": 30804,
+      "cluster_id": null,
+      "title": "Desmanchador de Vidrios"
+     }
+    ],
+    "use_mismatch": false,
+    "judged": [
+     [
+      697,
+      "mismo"
+     ],
+     [
+      1946523,
+      "parecido"
+     ],
+     [
+      307392,
+      "parecido"
+     ],
+     [
+      896454,
+      "parecido"
+     ],
+     [
+      1453433,
+      "parecido"
+     ],
+     [
+      2204172,
+      "mismo"
+     ],
+     [
+      377085,
+      "parecido"
+     ],
+     [
+      1712157,
+      "parecido"
+     ],
+     [
+      1678461,
+      "otro"
+     ],
+     [
+      627611,
+      "otro"
+     ],
+     [
+      2238151,
+      "otro"
+     ],
+     [
+      204098,
+      "otro"
+     ],
+     [
+      2015521,
+      "otro"
+     ],
+     [
+      2222502,
+      "otro"
+     ],
+     [
+      467292,
+      "parecido"
+     ],
+     [
+      47825,
+      "otro"
+     ],
+     [
+      2285634,
+      "otro"
+     ],
+     [
+      71702,
+      "otro"
+     ],
+     [
+      2109624,
+      "otro"
+     ],
+     [
+      423330,
+      "otro"
+     ],
+     [
+      476744,
+      "parecido"
+     ],
+     [
+      1641964,
+      "parecido"
+     ],
+     [
+      372664,
+      "otro"
+     ],
+     [
+      1886356,
+      "otro"
+     ],
+     [
+      1944478,
+      "otro"
+     ],
+     [
+      2041266,
+      "otro"
+     ],
+     [
+      954659,
+      "otro"
+     ],
+     [
+      806351,
+      "otro"
+     ],
+     [
+      321173,
+      "otro"
+     ],
+     [
+      2101452,
+      "otro"
+     ]
+    ],
+    "timing_s": 0.71,
+    "llm_latency_s": [
+     4.82,
+     9.76
+    ]
+   },
+   "v2s_n": 3,
+   "v2s_level": "low"
+  },
+  {
+   "pid": 1306883,
+   "label": "lleno",
+   "src": "Claude (sonda IA de Dropi)",
+   "nota": "proyector astronauta",
+   "cluster_id": 827331,
+   "title": "proyector de estrellas astronauta led",
+   "v1_level": "saturated",
+   "v1_n": 101,
+   "v1_queries": "[\"proyector estrellas\", \"projector estrellas\"]",
+   "v2_level": "high",
+   "v2_n": 11,
+   "v2_queries": [
+    "proyector estrellas",
+    "proyector dormir",
+    "proyector cielo",
+    "proyector estrellas dormir",
+    "proyector cielo nocturno",
+    "proyector estrellas para dormir"
+   ],
+   "v2_breakdown": {
+    "kind": "function",
+    "method": "llm-judge",
+    "noun": "proyector de estrellas para dormir",
+    "hook": null,
+    "funcion": "crear ambiente relajante en la habitación",
+    "marca": "",
+    "own_suppliers": 2,
+    "candidates": 40,
+    "lexical_suppliers": 292,
+    "semantic_candidates": 10,
+    "accepted": 20,
+    "labels": {
+     "mismo": 1,
+     "parecido": 19,
+     "otro": 20
+    },
+    "same_suppliers": 3,
+    "per_query": {
+     "proyector estrellas": 47,
+     "proyector dormir": 93,
+     "proyector cielo": 11,
+     "proyector estrellas dormir": 225,
+     "proyector cielo nocturno": 112,
+     "proyector estrellas para dormir": 225
+    },
+    "skipped_queries": [],
+    "lower_bound": false,
+    "vote_counts": [
+     [
+      1,
+      19
+     ],
+     [
+      8,
+      2
+     ]
+    ],
+    "rejected_examples": [
+     {
+      "product_id": 340425,
+      "title": "Peluche Astronauta Proyector De Estrella"
+     },
+     {
+      "product_id": 914719,
+      "title": "Proyector De Luz Led, Galaxia, Estrellas"
+     },
+     {
+      "product_id": 1131336,
+      "title": "Proyector Estrellas Lámpara"
+     },
+     {
+      "product_id": 627281,
+      "title": "Astronauta Sentado Proyector De Estrella"
+     },
+     {
+      "product_id": 1728790,
+      "title": "Proyector Lampara De Galaxia Estrellas"
+     }
+    ],
+    "examples": [
+     {
+      "product_id": 553933,
+      "identity": 20135,
+      "cluster_id": null,
+      "title": "*PROYECTOR DE ESTRELLAS DE ASTRONAUTA*"
+     },
+     {
+      "product_id": 1366198,
+      "identity": 322280,
+      "cluster_id": null,
+      "title": "Proyector Estrellas Galaxias Astronauta"
+     },
+     {
+      "product_id": 1973029,
+      "identity": 6606,
+      "cluster_id": null,
+      "title": "Proyector Astronauta De Estrellas Galaxy"
+     },
+     {
+      "product_id": 1208009,
+      "identity": 179249,
+      "cluster_id": null,
+      "title": "Proyector de estrellas y astronautas"
+     },
+     {
+      "product_id": 122852,
+      "identity": 8705,
+      "cluster_id": null,
+      "title": "Proyector lampara astronauta de estrella"
+     }
+    ],
+    "use_mismatch": false,
+    "judged": [
+     [
+      553933,
+      "mismo"
+     ],
+     [
+      1366198,
+      "parecido"
+     ],
+     [
+      1973029,
+      "parecido"
+     ],
+     [
+      1208009,
+      "parecido"
+     ],
+     [
+      122852,
+      "parecido"
+     ],
+     [
+      2014868,
+      "parecido"
+     ],
+     [
+      495622,
+      "parecido"
+     ],
+     [
+      1188962,
+      "parecido"
+     ],
+     [
+      340425,
+      "otro"
+     ],
+     [
+      1939244,
+      "parecido"
+     ],
+     [
+      914719,
+      "otro"
+     ],
+     [
+      1131336,
+      "otro"
+     ],
+     [
+      627281,
+      "otro"
+     ],
+     [
+      1870428,
+      "parecido"
+     ],
+     [
+      1728790,
+      "otro"
+     ],
+     [
+      1760445,
+      "otro"
+     ],
+     [
+      419961,
+      "otro"
+     ],
+     [
+      1190737,
+      "otro"
+     ],
+     [
+      1751589,
+      "otro"
+     ],
+     [
+      419412,
+      "otro"
+     ],
+     [
+      2252643,
+      "parecido"
+     ],
+     [
+      1246285,
+      "otro"
+     ],
+     [
+      2015563,
+      "otro"
+     ],
+     [
+      1497537,
+      "otro"
+     ],
+     [
+      2076743,
+      "otro"
+     ],
+     [
+      2150197,
+      "parecido"
+     ],
+     [
+      2051371,
+      "otro"
+     ],
+     [
+      2020903,
+      "otro"
+     ],
+     [
+      414886,
+      "otro"
+     ],
+     [
+      1591359,
+      "otro"
+     ],
+     [
+      2162471,
+      "otro"
+     ],
+     [
+      2010008,
+      "otro"
+     ],
+     [
+      870703,
+      "parecido"
+     ],
+     [
+      1628566,
+      "parecido"
+     ],
+     [
+      763442,
+      "parecido"
+     ],
+     [
+      625188,
+      "parecido"
+     ],
+     [
+      2128981,
+      "parecido"
+     ],
+     [
+      1877306,
+      "parecido"
+     ],
+     [
+      928748,
+      "parecido"
+     ],
+     [
+      417476,
+      "parecido"
+     ]
+    ],
+    "timing_s": 12.89,
+    "llm_latency_s": [
+     4.83,
+     12.28
+    ]
+   },
+   "v2s_n": 3,
+   "v2s_level": "low"
+  },
+  {
+   "pid": 494596,
+   "label": "poco",
+   "src": "Claude (sonda IA de Dropi)",
+   "nota": "spray eliminador de olor antes de usar el inodoro",
+   "cluster_id": 802009,
+   "title": "eliminador olor baño peti poop-unidad",
+   "v1_level": "saturated",
+   "v1_n": 13,
+   "v1_queries": "[\"eliminador olor\"]",
+   "v2_level": "low",
+   "v2_n": 3,
+   "v2_queries": [
+    "eliminador olores baño",
+    "desodorante baño",
+    "limpiador olores",
+    "desodorante baño peti"
+   ],
+   "v2_breakdown": {
+    "kind": "function",
+    "method": "llm-judge",
+    "noun": "eliminador de olores para baño",
+    "hook": null,
+    "funcion": "eliminar olores desagradables en el baño",
+    "marca": "Peti",
+    "own_suppliers": 1,
+    "candidates": 30,
+    "lexical_suppliers": 676,
+    "semantic_candidates": 0,
+    "accepted": 7,
+    "labels": {
+     "parecido": 6,
+     "mismo": 1,
+     "otro": 23
+    },
+    "same_suppliers": 2,
+    "per_query": {
+     "eliminador olores baño": 464,
+     "desodorante baño": 448,
+     "limpiador olores": 406,
+     "desodorante baño peti": 448
+    },
+    "skipped_queries": [],
+    "lower_bound": false,
+    "vote_counts": [
+     [
+      1,
+      6
+     ],
+     [
+      0,
+      2
+     ]
+    ],
+    "rejected_examples": [
+     {
+      "product_id": 2226653,
+      "title": "Body Odor - Eliminador de Mal Olor"
+     },
+     {
+      "product_id": 737405,
+      "title": "Kit neutrilizador de olores"
+     },
+     {
+      "product_id": 2249601,
+      "title": "LIMPIADOR DESODORIZANTE TAPICERÍAS PETS"
+     },
+     {
+      "product_id": 164116,
+      "title": "ELIMINADOR DE OLORES PARA VEHICULOS"
+     },
+     {
+      "product_id": 1961977,
+      "title": "Eliminador de Olores 500 ml"
+     }
+    ],
+    "examples": [
+     {
+      "product_id": 57816,
+      "identity": 2060,
+      "cluster_id": null,
+      "title": "Eliminador de olores"
+     },
+     {
+      "product_id": 1868795,
+      "identity": 2507,
+      "cluster_id": null,
+      "title": "Eliminador de olores"
+     },
+     {
+      "product_id": 2270554,
+      "identity": 386253,
+      "cluster_id": null,
+      "title": "ELIMINADOR DE ORINA DE MASCOTAS"
+     },
+     {
+      "product_id": 2212646,
+      "identity": 634692,
+      "cluster_id": null,
+      "title": "Eliminador de Olores–necesidades mascota"
+     },
+     {
+      "product_id": 2270235,
+      "identity": 243946,
+      "cluster_id": null,
+      "title": "ELIMINADOR DE ORINA Y MALOS OLORES"
+     }
+    ],
+    "use_mismatch": false,
+    "judged": [
+     [
+      57816,
+      "parecido"
+     ],
+     [
+      1868795,
+      "parecido"
+     ],
+     [
+      2270554,
+      "mismo"
+     ],
+     [
+      2212646,
+      "parecido"
+     ],
+     [
+      2270235,
+      "parecido"
+     ],
+     [
+      2226653,
+      "otro"
+     ],
+     [
+      737405,
+      "otro"
+     ],
+     [
+      2249601,
+      "otro"
+     ],
+     [
+      164116,
+      "otro"
+     ],
+     [
+      2232299,
+      "parecido"
+     ],
+     [
+      2257586,
+      "parecido"
+     ],
+     [
+      1961977,
+      "otro"
+     ],
+     [
+      2184576,
+      "otro"
+     ],
+     [
+      1670502,
+      "otro"
+     ],
+     [
+      2222169,
+      "otro"
+     ],
+     [
+      2201479,
+      "otro"
+     ],
+     [
+      2284903,
+      "otro"
+     ],
+     [
+      2169002,
+      "otro"
+     ],
+     [
+      1971000,
+      "otro"
+     ],
+     [
+      1657035,
+      "otro"
+     ],
+     [
+      1919148,
+      "otro"
+     ],
+     [
+      595887,
+      "otro"
+     ],
+     [
+      2146154,
+      "otro"
+     ],
+     [
+      1949120,
+      "otro"
+     ],
+     [
+      218977,
+      "otro"
+     ],
+     [
+      738061,
+      "otro"
+     ],
+     [
+      863021,
+      "otro"
+     ],
+     [
+      2130916,
+      "otro"
+     ],
+     [
+      2009536,
+      "otro"
+     ],
+     [
+      2117876,
+      "otro"
+     ]
+    ],
+    "timing_s": 0.65,
+    "llm_latency_s": [
+     4.62,
+     10.18
+    ]
+   },
+   "v2s_n": 2,
+   "v2s_level": "low"
+  },
+  {
+   "pid": 1977891,
+   "label": "poco",
+   "src": "Claude (sonda IA de Dropi)",
+   "nota": "cubierta de pitillo para termo",
+   "cluster_id": 873172,
+   "title": "cubierta de pitillo para termo x2",
+   "v1_level": "low",
+   "v1_n": 2,
+   "v1_queries": "[\"cubierta pitillo\"]",
+   "v2_level": "high",
+   "v2_n": 10,
+   "v2_queries": [
+    "cubierta termo",
+    "proteccion termo",
+    "tapas termo",
+    "cubierta termo protectora"
+   ],
+   "v2_breakdown": {
+    "kind": "function",
+    "method": "llm-judge",
+    "noun": "cubierta para termo",
+    "hook": null,
+    "funcion": "proteger el termo de golpes y daños",
+    "marca": "Dropi",
+    "own_suppliers": 1,
+    "candidates": 30,
+    "lexical_suppliers": 579,
+    "semantic_candidates": 0,
+    "accepted": 2,
+    "labels": {
+     "otro": 28,
+     "mismo": 2
+    },
+    "same_suppliers": 3,
+    "per_query": {
+     "cubierta termo": 498,
+     "proteccion termo": 502,
+     "tapas termo": 9,
+     "cubierta termo protectora": 498
+    },
+    "skipped_queries": [],
+    "lower_bound": false,
+    "vote_counts": [
+     [
+      2,
+      0
+     ],
+     [
+      16,
+      0
+     ]
+    ],
+    "rejected_examples": [
+     {
+      "product_id": 392762,
+      "title": "Termo Pitillo con tapa Translucido"
+     },
+     {
+      "product_id": 2036215,
+      "title": "Termo Botella Para Agua Con Pitillo Y Co"
+     },
+     {
+      "product_id": 2244250,
+      "title": "TERMO CON PITILLO 750 ML"
+     },
+     {
+      "product_id": 1331045,
+      "title": "KKL-007 TERMO PITILLO"
+     },
+     {
+      "product_id": 2031990,
+      "title": "termo licuadora con pitillo"
+     }
+    ],
+    "examples": [
+     {
+      "product_id": 2125799,
+      "identity": 6338,
+      "cluster_id": null,
+      "title": "FUNDA PROTECTORA PARA TERMO A2503-364"
+     },
+     {
+      "product_id": 1122528,
+      "identity": 197931,
+      "cluster_id": null,
+      "title": "Protector Funda Silicona para termo"
+     }
+    ],
+    "use_mismatch": false,
+    "judged": [
+     [
+      392762,
+      "otro"
+     ],
+     [
+      2036215,
+      "otro"
+     ],
+     [
+      2244250,
+      "otro"
+     ],
+     [
+      1331045,
+      "otro"
+     ],
+     [
+      2031990,
+      "otro"
+     ],
+     [
+      2125799,
+      "mismo"
+     ],
+     [
+      590117,
+      "otro"
+     ],
+     [
+      2016505,
+      "otro"
+     ],
+     [
+      2182235,
+      "otro"
+     ],
+     [
+      1053943,
+      "otro"
+     ],
+     [
+      2264144,
+      "otro"
+     ],
+     [
+      2179269,
+      "otro"
+     ],
+     [
+      1750386,
+      "otro"
+     ],
+     [
+      2246486,
+      "otro"
+     ],
+     [
+      2076101,
+      "otro"
+     ],
+     [
+      922390,
+      "otro"
+     ],
+     [
+      1122528,
+      "mismo"
+     ],
+     [
+      1228880,
+      "otro"
+     ],
+     [
+      1884948,
+      "otro"
+     ],
+     [
+      1930830,
+      "otro"
+     ],
+     [
+      1328109,
+      "otro"
+     ],
+     [
+      1643404,
+      "otro"
+     ],
+     [
+      958185,
+      "otro"
+     ],
+     [
+      182210,
+      "otro"
+     ],
+     [
+      306914,
+      "otro"
+     ],
+     [
+      269924,
+      "otro"
+     ],
+     [
+      896181,
+      "otro"
+     ],
+     [
+      929029,
+      "otro"
+     ],
+     [
+      2272719,
+      "otro"
+     ],
+     [
+      1082463,
+      "otro"
+     ]
+    ],
+    "timing_s": 0.52,
+    "llm_latency_s": [
+     4.41,
+     9.87
+    ]
+   },
+   "v2s_n": 3,
+   "v2s_level": "low"
+  },
+  {
+   "pid": 1342992,
+   "label": "poco",
+   "src": "Claude (sonda IA de Dropi)",
+   "nota": "rompecabezas de metal IQ",
+   "cluster_id": 828068,
+   "title": "rompecabezas metal puzzle 20 pcs iq test",
+   "v1_level": "low",
+   "v1_n": 3,
+   "v1_queries": "[\"rompecabezas puzzle\"]",
+   "v2_level": "mid",
+   "v2_n": 6,
+   "v2_queries": [
+    "rompecabezas metal",
+    "puzzle mental",
+    "rompe cabezas",
+    "puzzle iq"
+   ],
+   "v2_breakdown": {
+    "kind": "function",
+    "method": "llm-judge",
+    "noun": "rompecabezas metalico",
+    "hook": null,
+    "funcion": "entretener y estimular la mente",
+    "marca": "Dropi",
+    "own_suppliers": 1,
+    "candidates": 31,
+    "lexical_suppliers": 168,
+    "semantic_candidates": 1,
+    "accepted": 1,
+    "labels": {
+     "otro": 30,
+     "mismo": 1
+    },
+    "same_suppliers": 2,
+    "per_query": {
+     "rompecabezas metal": 148,
+     "puzzle mental": 32,
+     "rompe cabezas": 3,
+     "puzzle iq": 25
+    },
+    "skipped_queries": [],
+    "lower_bound": false,
+    "vote_counts": [
+     [
+      1,
+      0
+     ],
+     [
+      0,
+      20
+     ]
+    ],
+    "rejected_examples": [
+     {
+      "product_id": 2076194,
+      "title": "ROMPECABEZAS DE 1000 PCS 🎈🕹️"
+     },
+     {
+      "product_id": 2236399,
+      "title": "ROMPECABEZAS"
+     },
+     {
+      "product_id": 2265666,
+      "title": "Rompecabezas"
+     },
+     {
+      "product_id": 1455988,
+      "title": "Rompecabezas De Madera"
+     },
+     {
+      "product_id": 99140,
+      "title": "Rompecabezas de numeros"
+     }
+    ],
+    "examples": [
+     {
+      "product_id": 1909497,
+      "identity": 436795,
+      "cluster_id": null,
+      "title": "JUEGO DE LLAVES 20 PIEZAS"
+     }
+    ],
+    "use_mismatch": false,
+    "judged": [
+     [
+      2076194,
+      "otro"
+     ],
+     [
+      2236399,
+      "otro"
+     ],
+     [
+      2265666,
+      "otro"
+     ],
+     [
+      1455988,
+      "otro"
+     ],
+     [
+      99140,
+      "otro"
+     ],
+     [
+      1510993,
+      "otro"
+     ],
+     [
+      1909262,
+      "otro"
+     ],
+     [
+      410627,
+      "otro"
+     ],
+     [
+      1623908,
+      "otro"
+     ],
+     [
+      1623946,
+      "otro"
+     ],
+     [
+      1234378,
+      "otro"
+     ],
+     [
+      1877705,
+      "otro"
+     ],
+     [
+      2248234,
+      "otro"
+     ],
+     [
+      1815248,
+      "otro"
+     ],
+     [
+      1930879,
+      "otro"
+     ],
+     [
+      2269403,
+      "otro"
+     ],
+     [
+      1110307,
+      "otro"
+     ],
+     [
+      2030269,
+      "otro"
+     ],
+     [
+      2125194,
+      "otro"
+     ],
+     [
+      2263916,
+      "otro"
+     ],
+     [
+      348857,
+      "otro"
+     ],
+     [
+      1336778,
+      "otro"
+     ],
+     [
+      1947903,
+      "otro"
+     ],
+     [
+      1186714,
+      "otro"
+     ],
+     [
+      1759665,
+      "otro"
+     ],
+     [
+      2220263,
+      "otro"
+     ],
+     [
+      1993158,
+      "otro"
+     ],
+     [
+      1712679,
+      "otro"
+     ],
+     [
+      1456323,
+      "otro"
+     ],
+     [
+      328789,
+      "otro"
+     ],
+     [
+      1909497,
+      "mismo"
+     ]
+    ],
+    "timing_s": 0.51,
+    "llm_latency_s": [
+     4.03,
+     10.14
+    ]
+   },
+   "v2s_n": 2,
+   "v2s_level": "low"
+  },
+  {
+   "pid": 1944096,
+   "label": "poco",
+   "src": "Claude (sonda IA de Dropi)",
+   "nota": "filtro silencioso para acuario",
+   "cluster_id": 868472,
+   "title": "filtro eléctrico silencioso para acuario",
+   "v1_level": null,
+   "v1_n": 1,
+   "v1_queries": "[\"filtro acuario\"]",
+   "v2_level": "low",
+   "v2_n": 1,
+   "v2_queries": [
+    "filtro acuario",
+    "filtro silencioso",
+    "filtro para peces",
+    "filtro acuario silencioso"
+   ],
+   "v2_breakdown": {
+    "kind": "function",
+    "method": "llm-judge",
+    "noun": "filtro para acuario",
+    "hook": null,
+    "funcion": "limpiar agua y mantener peces sanos",
+    "marca": "Dropi",
+    "own_suppliers": 1,
+    "candidates": 30,
+    "lexical_suppliers": 294,
+    "semantic_candidates": 0,
+    "accepted": 0,
+    "labels": {
+     "otro": 30
+    },
+    "same_suppliers": 1,
+    "per_query": {
+     "filtro acuario": 283,
+     "filtro silencioso": 289,
+     "filtro para peces": 284,
+     "filtro acuario silencioso": 291
+    },
+    "skipped_queries": [],
+    "lower_bound": false,
+    "vote_counts": [
+     [
+      0,
+      0
+     ],
+     [
+      0,
+      0
+     ]
+    ],
+    "rejected_examples": [
+     {
+      "product_id": 2281273,
+      "title": "Aspirador Nasal Eléctrico Silencioso Par"
+     },
+     {
+      "product_id": 2149752,
+      "title": "Cortaúñas Eléctrico Silencioso"
+     },
+     {
+      "product_id": 678816,
+      "title": "Filtro Calentador De Agua Eléctrico"
+     },
+     {
+      "product_id": 238885,
+      "title": "Filtro Purificador y Ahorrador De Agua"
+     },
+     {
+      "product_id": 2244209,
+      "title": "Filtro Purificador Y Ahorrador De Agua"
+     }
+    ],
+    "examples": [],
+    "use_mismatch": false,
+    "judged": [
+     [
+      2281273,
+      "otro"
+     ],
+     [
+      2149752,
+      "otro"
+     ],
+     [
+      678816,
+      "otro"
+     ],
+     [
+      238885,
+      "otro"
+     ],
+     [
+      2244209,
+      "otro"
+     ],
+     [
+      388105,
+      "otro"
+     ],
+     [
+      1906316,
+      "otro"
+     ],
+     [
+      1298626,
+      "otro"
+     ],
+     [
+      135410,
+      "otro"
+     ],
+     [
+      453602,
+      "otro"
+     ],
+     [
+      628932,
+      "otro"
+     ],
+     [
+      1155790,
+      "otro"
+     ],
+     [
+      1760444,
+      "otro"
+     ],
+     [
+      1882542,
+      "otro"
+     ],
+     [
+      1946588,
+      "otro"
+     ],
+     [
+      1668861,
+      "otro"
+     ],
+     [
+      1669901,
+      "otro"
+     ],
+     [
+      1682223,
+      "otro"
+     ],
+     [
+      1713468,
+      "otro"
+     ],
+     [
+      1868778,
+      "otro"
+     ],
+     [
+      1971403,
+      "otro"
+     ],
+     [
+      2180085,
+      "otro"
+     ],
+     [
+      2201993,
+      "otro"
+     ],
+     [
+      2204663,
+      "otro"
+     ],
+     [
+      2221425,
+      "otro"
+     ],
+     [
+      2221646,
+      "otro"
+     ],
+     [
+      673258,
+      "otro"
+     ],
+     [
+      881397,
+      "otro"
+     ],
+     [
+      722228,
+      "otro"
+     ],
+     [
+      1720814,
+      "otro"
+     ]
+    ],
+    "timing_s": 0.51,
+    "llm_latency_s": [
+     4.04,
+     9.95
+    ]
+   },
+   "v2s_n": 1,
+   "v2s_level": "low"
+  },
+  {
+   "pid": 2027376,
+   "label": "poco",
+   "src": "Claude (sonda IA de Dropi)",
+   "nota": "medidor de estatura digital",
+   "cluster_id": 880950,
+   "title": "medidor de estatura digital portatil",
+   "v1_level": "low",
+   "v1_n": 2,
+   "v1_queries": "[\"medidor estatura\"]",
+   "v2_level": "low",
+   "v2_n": 1,
+   "v2_queries": [
+    "medidor estatura niños",
+    "estatura niños",
+    "medidor altura niños",
+    "medidor crecimiento",
+    "medidor altura",
+    "medidor niños"
+   ],
+   "v2_breakdown": {
+    "kind": "function",
+    "method": "llm-judge",
+    "noun": "medidor de estatura para niños",
+    "hook": null,
+    "funcion": "medir la estatura de los niños de forma precisa",
+    "marca": "Dropi",
+    "own_suppliers": 1,
+    "candidates": 34,
+    "lexical_suppliers": 243,
+    "semantic_candidates": 4,
+    "accepted": 1,
+    "labels": {
+     "parecido": 1,
+     "otro": 33
+    },
+    "same_suppliers": 1,
+    "per_query": {
+     "medidor estatura niños": 125,
+     "estatura niños": 23,
+     "medidor altura niños": 132,
+     "medidor crecimiento": 211,
+     "medidor altura": 132,
+     "medidor niños": 110
+    },
+    "skipped_queries": [],
+    "lower_bound": false,
+    "vote_counts": [
+     [
+      0,
+      1
+     ],
+     [
+      1,
+      0
+     ]
+    ],
+    "rejected_examples": [
+     {
+      "product_id": 2032156,
+      "title": "MEDIDOR DE PRESION DIGITAL"
+     },
+     {
+      "product_id": 1243475,
+      "title": "Medidor De Grasa Corporal Digital"
+     },
+     {
+      "product_id": 1923922,
+      "title": "Oxímetro medidor Digital"
+     },
+     {
+      "product_id": 1909223,
+      "title": "Medidor de Líquidos con Pantalla Digital"
+     },
+     {
+      "product_id": 2197214,
+      "title": "MULTIMETRO DIGITAL TESTER MEDIDOR XL830L"
+     }
+    ],
+    "examples": [
+     {
+      "product_id": 2228271,
+      "identity": 539491,
+      "cluster_id": null,
+      "title": "Medidor De Estatura Inalambrico Digital"
+     }
+    ],
+    "use_mismatch": false,
+    "judged": [
+     [
+      2228271,
+      "parecido"
+     ],
+     [
+      2032156,
+      "otro"
+     ],
+     [
+      1243475,
+      "otro"
+     ],
+     [
+      1923922,
+      "otro"
+     ],
+     [
+      1909223,
+      "otro"
+     ],
+     [
+      2197214,
+      "otro"
+     ],
+     [
+      2125791,
+      "otro"
+     ],
+     [
+      1474366,
+      "otro"
+     ],
+     [
+      1027118,
+      "otro"
+     ],
+     [
+      1636996,
+      "otro"
+     ],
+     [
+      2271421,
+      "otro"
+     ],
+     [
+      1609057,
+      "otro"
+     ],
+     [
+      2263369,
+      "otro"
+     ],
+     [
+      1905189,
+      "otro"
+     ],
+     [
+      580855,
+      "otro"
+     ],
+     [
+      1920430,
+      "otro"
+     ],
+     [
+      2021127,
+      "otro"
+     ],
+     [
+      907809,
+      "otro"
+     ],
+     [
+      1951023,
+      "otro"
+     ],
+     [
+      2182112,
+      "otro"
+     ],
+     [
+      2255705,
+      "otro"
+     ],
+     [
+      1827525,
+      "otro"
+     ],
+     [
+      2280105,
+      "otro"
+     ],
+     [
+      2018730,
+      "otro"
+     ],
+     [
+      1933309,
+      "otro"
+     ],
+     [
+      1708879,
+      "otro"
+     ],
+     [
+      781585,
+      "otro"
+     ],
+     [
+      790829,
+      "otro"
+     ],
+     [
+      901514,
+      "otro"
+     ],
+     [
+      901706,
+      "otro"
+     ],
+     [
+      1928939,
+      "otro"
+     ],
+     [
+      1993902,
+      "otro"
+     ],
+     [
+      2239769,
+      "otro"
+     ],
+     [
+      1589368,
+      "otro"
+     ]
+    ],
+    "timing_s": 0.56,
+    "llm_latency_s": [
+     4.31,
+     10.41
+    ]
+   },
+   "v2s_n": 1,
+   "v2s_level": "low"
+  },
+  {
+   "pid": 1917733,
+   "label": "poco",
+   "src": "Claude (sonda IA de Dropi)",
+   "nota": "tarjeta adaptadora M.2 PCIe",
+   "cluster_id": 864039,
+   "title": "tarjeta adaptadora jeyi m 2 pcie x4",
+   "v1_level": "low",
+   "v1_n": 3,
+   "v1_queries": "[\"tarjeta adaptadora\"]",
+   "v2_level": "low",
+   "v2_n": 1,
+   "v2_queries": [
+    "tarjeta adaptadora m2 pcie",
+    "adaptador m2 pcie",
+    "tarjeta m2 a pcie",
+    "adaptador pcie m2",
+    "tarjeta m 2 pcie"
+   ],
+   "v2_breakdown": {
+    "kind": "function",
+    "method": "llm-judge",
+    "noun": "tarjeta adaptadora m.2 pcie",
+    "hook": null,
+    "funcion": "conectar dispositivo m.2 a pcie",
+    "marca": "Jeyi",
+    "own_suppliers": 1,
+    "candidates": 30,
+    "lexical_suppliers": 497,
+    "semantic_candidates": 0,
+    "accepted": 0,
+    "labels": {
+     "otro": 30
+    },
+    "same_suppliers": 1,
+    "per_query": {
+     "tarjeta adaptadora m2 pcie": 248,
+     "adaptador m2 pcie": 198,
+     "tarjeta m2 a pcie": 100,
+     "adaptador pcie m2": 198,
+     "tarjeta m 2 pcie": 381
+    },
+    "skipped_queries": [],
+    "lower_bound": false,
+    "vote_counts": [
+     [
+      0,
+      0
+     ],
+     [
+      0,
+      0
+     ]
+    ],
+    "rejected_examples": [
+     {
+      "product_id": 1683681,
+      "title": "CABLE ADAPTADOR 4"
+     },
+     {
+      "product_id": 946045,
+      "title": "Adaptador Multipuertos Usb 4 Puertos"
+     },
+     {
+      "product_id": 2029353,
+      "title": "Adaptador Duplicador De Pantalla 1X4"
+     },
+     {
+      "product_id": 1986874,
+      "title": "Cargador Adaptador Para Play 2"
+     },
+     {
+      "product_id": 1888462,
+      "title": "ADAPTADOR PARA X-360E"
+     }
+    ],
+    "examples": [],
+    "use_mismatch": false,
+    "judged": [
+     [
+      1683681,
+      "otro"
+     ],
+     [
+      946045,
+      "otro"
+     ],
+     [
+      2029353,
+      "otro"
+     ],
+     [
+      1986874,
+      "otro"
+     ],
+     [
+      1888462,
+      "otro"
+     ],
+     [
+      1606835,
+      "otro"
+     ],
+     [
+      932459,
+      "otro"
+     ],
+     [
+      2258793,
+      "otro"
+     ],
+     [
+      1078015,
+      "otro"
+     ],
+     [
+      1815629,
+      "otro"
+     ],
+     [
+      1636702,
+      "otro"
+     ],
+     [
+      2204057,
+      "otro"
+     ],
+     [
+      330091,
+      "otro"
+     ],
+     [
+      927552,
+      "otro"
+     ],
+     [
+      1833691,
+      "otro"
+     ],
+     [
+      2176692,
+      "otro"
+     ],
+     [
+      2239361,
+      "otro"
+     ],
+     [
+      1476317,
+      "otro"
+     ],
+     [
+      1963902,
+      "otro"
+     ],
+     [
+      2125324,
+      "otro"
+     ],
+     [
+      327064,
+      "otro"
+     ],
+     [
+      1953473,
+      "otro"
+     ],
+     [
+      555026,
+      "otro"
+     ],
+     [
+      1776210,
+      "otro"
+     ],
+     [
+      965509,
+      "otro"
+     ],
+     [
+      957883,
+      "otro"
+     ],
+     [
+      771500,
+      "otro"
+     ],
+     [
+      682550,
+      "otro"
+     ],
+     [
+      2198759,
+      "otro"
+     ],
+     [
+      2226817,
+      "otro"
+     ]
+    ],
+    "timing_s": 0.52,
+    "llm_latency_s": [
+     5.05,
+     9.92
+    ]
+   },
+   "v2s_n": 1,
+   "v2s_level": "low"
+  },
+  {
+   "pid": 333897,
+   "label": "poco",
+   "src": "Claude (sonda IA de Dropi)",
+   "nota": "estuche 360 Oppo Reno 6 Lite",
+   "cluster_id": 794642,
+   "title": "estuche 360 para oppo reno 6 lite",
+   "v1_level": "low",
+   "v1_n": 1,
+   "v1_queries": "[\"estuche oppo\", \"oppo\"]",
+   "v2_level": "low",
+   "v2_n": 3,
+   "v2_queries": [
+    "estuche 360",
+    "proteccion telefono",
+    "caso telefono",
+    "estuche telefono"
+   ],
+   "v2_breakdown": {
+    "kind": "function",
+    "method": "llm-judge",
+    "noun": "estuche 360 para telefono",
+    "hook": null,
+    "funcion": "proteger el telefono de golpes y arañazos",
+    "marca": "Oppo",
+    "own_suppliers": 1,
+    "candidates": 31,
+    "lexical_suppliers": 504,
+    "semantic_candidates": 1,
+    "accepted": 3,
+    "labels": {
+     "mismo": 2,
+     "parecido": 1,
+     "otro": 28
+    },
+    "same_suppliers": 3,
+    "per_query": {
+     "estuche 360": 377,
+     "proteccion telefono": 208,
+     "caso telefono": 95,
+     "estuche telefono": 92
+    },
+    "skipped_queries": [],
+    "lower_bound": false,
+    "vote_counts": [
+     [
+      2,
+      1
+     ],
+     [
+      1,
+      4
+     ]
+    ],
+    "rejected_examples": [
+     {
+      "product_id": 2076641,
+      "title": "Holder 360 espejo soporte celular"
+     },
+     {
+      "product_id": 2159834,
+      "title": "Holder 360 espejo"
+     },
+     {
+      "product_id": 2092100,
+      "title": "TE Holder 360 Espejo"
+     },
+     {
+      "product_id": 2257842,
+      "title": "Holder 360 espejo TCL"
+     },
+     {
+      "product_id": 449036,
+      "title": "Protector para reloj 360"
+     }
+    ],
+    "examples": [
+     {
+      "product_id": 1859653,
+      "identity": 320552,
+      "cluster_id": null,
+      "title": "Estuche Giratorio 360°"
+     },
+     {
+      "product_id": 1130837,
+      "identity": 251194,
+      "cluster_id": null,
+      "title": "Case IPHONE 360°"
+     },
+     {
+      "product_id": 2209876,
+      "identity": 946011,
+      "cluster_id": null,
+      "title": "Soporte Magnetico 360"
+     }
+    ],
+    "use_mismatch": false,
+    "judged": [
+     [
+      1859653,
+      "mismo"
+     ],
+     [
+      1130837,
+      "parecido"
+     ],
+     [
+      2076641,
+      "otro"
+     ],
+     [
+      2159834,
+      "otro"
+     ],
+     [
+      2092100,
+      "otro"
+     ],
+     [
+      2257842,
+      "otro"
+     ],
+     [
+      449036,
+      "otro"
+     ],
+     [
+      1909753,
+      "otro"
+     ],
+     [
+      2183012,
+      "otro"
+     ],
+     [
+      2102321,
+      "otro"
+     ],
+     [
+      2266214,
+      "otro"
+     ],
+     [
+      1200660,
+      "otro"
+     ],
+     [
+      1999382,
+      "otro"
+     ],
+     [
+      1616459,
+      "otro"
+     ],
+     [
+      2001219,
+      "otro"
+     ],
+     [
+      1936449,
+      "otro"
+     ],
+     [
+      1616500,
+      "otro"
+     ],
+     [
+      878131,
+      "otro"
+     ],
+     [
+      879934,
+      "otro"
+     ],
+     [
+      2211448,
+      "otro"
+     ],
+     [
+      499353,
+      "otro"
+     ],
+     [
+      2131112,
+      "otro"
+     ],
+     [
+      653182,
+      "otro"
+     ],
+     [
+      1948613,
+      "otro"
+     ],
+     [
+      2055148,
+      "otro"
+     ],
+     [
+      2130686,
+      "otro"
+     ],
+     [
+      2122321,
+      "otro"
+     ],
+     [
+      2233448,
+      "otro"
+     ],
+     [
+      2107575,
+      "otro"
+     ],
+     [
+      2209876,
+      "mismo"
+     ],
+     [
+      212743,
+      "otro"
+     ]
+    ],
+    "timing_s": 0.52,
+    "llm_latency_s": [
+     4.26,
+     11.61
+    ]
+   },
+   "v2s_n": 3,
+   "v2s_level": "low"
+  },
+  {
+   "pid": 20957,
+   "label": "poco",
+   "src": "Claude (sonda IA de Dropi)",
+   "nota": "carcasa Redmi Note 9s",
+   "cluster_id": 783737,
+   "title": "carcasa xiaomi redmi note 9s pro pro max",
+   "v1_level": "low",
+   "v1_n": 2,
+   "v1_queries": "[\"carcasa note\"]",
+   "v2_level": "mid",
+   "v2_n": 6,
+   "v2_queries": [
+    "carcasa telefono",
+    "proteccion telefono",
+    "caso telefono",
+    "caso celular"
+   ],
+   "v2_breakdown": {
+    "kind": "function",
+    "method": "llm-judge",
+    "noun": "carcasa para teléfono",
+    "hook": null,
+    "funcion": "proteger el teléfono de daños",
+    "marca": "Xiaomi",
+    "own_suppliers": 1,
+    "candidates": 31,
+    "lexical_suppliers": 491,
+    "semantic_candidates": 1,
+    "accepted": 9,
+    "labels": {
+     "otro": 22,
+     "parecido": 5,
+     "mismo": 4
+    },
+    "same_suppliers": 5,
+    "per_query": {
+     "carcasa telefono": 105,
+     "proteccion telefono": 208,
+     "caso telefono": 95,
+     "caso celular": 376
+    },
+    "skipped_queries": [],
+    "lower_bound": false,
+    "vote_counts": [
+     [
+      4,
+      5
+     ],
+     [
+      2,
+      4
+     ]
+    ],
+    "rejected_examples": [
+     {
+      "product_id": 2135455,
+      "title": "Carcasa MacBook Pro 13 A1278 Mate"
+     },
+     {
+      "product_id": 1327029,
+      "title": "CARCASA PC"
+     },
+     {
+      "product_id": 1931411,
+      "title": "Carcasa Acrílica para Control Xbox S X/S"
+     },
+     {
+      "product_id": 2014884,
+      "title": "Funda Carcasa Asus Rog Ally Xbox"
+     },
+     {
+      "product_id": 2176641,
+      "title": "CARCASA MOTOR 143R2"
+     }
+    ],
+    "examples": [
+     {
+      "product_id": 121251,
+      "identity": 21600,
+      "cluster_id": null,
+      "title": "Forro Estuche Para Celular iPhone XS Max"
+     },
+     {
+      "product_id": 1706158,
+      "identity": 38886,
+      "cluster_id": null,
+      "title": "NOTE 10S  FUNDA  ESTUCHE CARCAZA CELULAR"
+     },
+     {
+      "product_id": 1723614,
+      "identity": 111048,
+      "cluster_id": null,
+      "title": "CARCASA IPHONE REF 04-8"
+     },
+     {
+      "product_id": 991207,
+      "identity": 264143,
+      "cluster_id": null,
+      "title": "Case con protección grado milita XIAOMI"
+     },
+     {
+      "product_id": 750180,
+      "identity": 43033,
+      "cluster_id": null,
+      "title": "CASE CELULAR DOBLE PROTECCION"
+     }
+    ],
+    "use_mismatch": false,
+    "judged": [
+     [
+      2135455,
+      "otro"
+     ],
+     [
+      121251,
+      "parecido"
+     ],
+     [
+      1706158,
+      "mismo"
+     ],
+     [
+      1723614,
+      "parecido"
+     ],
+     [
+      991207,
+      "mismo"
+     ],
+     [
+      1327029,
+      "otro"
+     ],
+     [
+      1931411,
+      "otro"
+     ],
+     [
+      2014884,
+      "otro"
+     ],
+     [
+      2176641,
+      "otro"
+     ],
+     [
+      2085228,
+      "otro"
+     ],
+     [
+      750180,
+      "parecido"
+     ],
+     [
+      770751,
+      "otro"
+     ],
+     [
+      2250495,
+      "otro"
+     ],
+     [
+      2032395,
+      "otro"
+     ],
+     [
+      1734595,
+      "otro"
+     ],
+     [
+      2257822,
+      "otro"
+     ],
+     [
+      2159819,
+      "otro"
+     ],
+     [
+      1921985,
+      "otro"
+     ],
+     [
+      1719464,
+      "parecido"
+     ],
+     [
+      2020858,
+      "mismo"
+     ],
+     [
+      2234422,
+      "otro"
+     ],
+     [
+      740024,
+      "otro"
+     ],
+     [
+      2230673,
+      "otro"
+     ],
+     [
+      2160413,
+      "parecido"
+     ],
+     [
+      1884447,
+      "otro"
+     ],
+     [
+      2158649,
+      "otro"
+     ],
+     [
+      2239280,
+      "otro"
+     ],
+     [
+      1389816,
+      "otro"
+     ],
+     [
+      1824177,
+      "otro"
+     ],
+     [
+      1079718,
+      "otro"
+     ],
+     [
+      700774,
+      "mismo"
+     ]
+    ],
+    "timing_s": 0.54,
+    "llm_latency_s": [
+     4.38,
+     11.9
+    ]
+   },
+   "v2s_n": 5,
+   "v2s_level": "mid"
+  }
+ ]
+}

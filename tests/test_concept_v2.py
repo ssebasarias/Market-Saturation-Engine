@@ -123,15 +123,15 @@ def test_measure_cluster_counts_own_and_accepted_identities(idx):
     own = _rows(idx, [11])
     llm = FakeLLM({"producto": "minoxidil", "funcion": "crecer el cabello", "busquedas": ["minoxidil"], "marca": ""},
                   ["mismo", "parecido", "otro", "mismo"])
-    r = cv.measure_cluster(["Profesional hair care minoxidil 5%"], "Belleza", own, idx, None, llm,
-                           {**cv.CONCEPT_V2, "sem_neighbours": 0})
+    one = {**cv.CONCEPT_V2, "sem_neighbours": 0, "judge_votes": 1, "parecido_weight": 1.0}
+    r = cv.measure_cluster(["Profesional hair care minoxidil 5%"], "Belleza", own, idx, None, llm, one)
     assert r["suppliers"] == 1 + 3  # own + mismo, parecido, mismo
     assert r["level"] == "mid"
     assert r["breakdown"]["same_suppliers"] == 3
     assert r["breakdown"]["kind"] == "function" and r["breakdown"]["use_mismatch"] is False
     assert len(r["breakdown"]["judged"]) == 4
     only_same = cv.measure_cluster(["x minoxidil"], "Belleza", own, idx, None, llm,
-                                   {**cv.CONCEPT_V2, "sem_neighbours": 0, "accept": ["mismo"]})
+                                   {**one, "parecido_weight": 0.0})
     assert only_same["suppliers"] == 3
 
 
@@ -144,6 +144,60 @@ def test_measure_cluster_judges_in_chunks(idx):
     llm = FakeLLM({"producto": "minoxidil", "funcion": "f", "busquedas": ["minoxidil"], "marca": ""},
                   ["mismo"] * 10)
     r = cv.measure_cluster(["m"], None, _rows(idx, [11]), idx, None, llm,
-                           {**cv.CONCEPT_V2, "sem_neighbours": 0, "judge_chunk": 3})
+                           {**cv.CONCEPT_V2, "sem_neighbours": 0, "judge_chunk": 3, "judge_votes": 1})
     assert r["suppliers"] == 5
     assert sum(1 for s in llm.calls if s is not cv.TERMS_SCHEMA) == 2  # 4 candidates in chunks of 3
+
+
+def test_default_count_is_the_mean_of_two_list_orders_with_half_weight_for_similar(idx):
+    # forward order: mismo, parecido, otro, mismo; the reversed list gets the same positional answers, so the
+    # candidates are labelled differently: the count is the mean of both orders (H-707)
+    llm = FakeLLM({"producto": "minoxidil", "funcion": "f", "busquedas": ["minoxidil"], "marca": ""},
+                  ["mismo", "parecido", "otro", "otro"])
+    r = cv.measure_cluster(["m"], None, _rows(idx, [11]), idx, None, llm, {**cv.CONCEPT_V2, "sem_neighbours": 0})
+    assert r["breakdown"]["vote_counts"] == [[1, 1], [1, 1]]
+    assert r["suppliers"] == int(1 + 1 + 0.5 * 1)  # own + mismo + ½ parecido
+    assert sum(1 for s in llm.calls if s is not cv.TERMS_SCHEMA) == 2
+
+
+def test_weighted_count_and_strictest():
+    assert cv.weighted_count(1, 2, 3, 0.5) == 4
+    assert cv.strictest([["mismo", "parecido", "mismo"], ["parecido", "otro", "mismo"]]) == ["parecido", "otro", "mismo"]
+
+
+# ── DB: the command writes concepto-v2 only on the measured clusters ─────────
+from tests.test_concept_search import BUILD, concept_build  # noqa: E402,F401  (fixture)
+
+
+def test_command_v2_writes_only_measured_rows_and_keeps_v11(concept_build, tmp_path, monkeypatch):
+    from django.core.management import call_command
+
+    from saturation_engine.models import WinnerV2
+
+    call_command("score_concept_competition", "--build", BUILD, "--identity-version", "none")
+
+    def fake(model="qwen3:8b", timeout=180):
+        def call(prompt, schema, system, think=False):
+            if schema is cv.TERMS_SCHEMA:
+                return {"producto": "cojin para coxis", "funcion": "aliviar el dolor al sentarse",
+                        "busquedas": ["cojin coxis", "almohada coxis"], "marca": ""}, {"latency_s": 0}
+            n = prompt.count("\n", prompt.index("proveedores:"), prompt.index("Devuelve")) - 2
+            return {"r": ["mismo"] * n}, {"latency_s": 0}
+        return call
+
+    monkeypatch.setattr(cv, "ollama_fn", fake)
+    cache = tmp_path / "cache.json"
+    cid = concept_build[301].cluster_id
+    call_command("score_concept_competition", "--build", BUILD, "--identity-version", "none", "--version",
+                 "concepto-v2", "--clusters", str(cid), "--llm-cache", str(cache))
+    w = {x.cluster.representative_product_id: x for x in WinnerV2.objects.filter(build_version=BUILD)}
+    assert w[301].concept_version == "concepto-v2" and w[301].concept_breakdown["kind"] == "function"
+    # own + 302 + 303 + 306 (the fake judge accepts everything, even the «funda»); inactive 307 is not in the index
+    assert w[301].concept_suppliers == 4
+    assert w[301].concept_queries == ["cojin coxis", "almohada coxis"]
+    assert all(e["title"] for e in w[301].concept_breakdown["examples"])
+    assert w[304].concept_version == cs.CONCEPT_VERSION  # not measured: keeps v1.1
+    assert cache.exists()
+    # undo: v1.1 again on every row of the scope
+    call_command("score_concept_competition", "--build", BUILD, "--identity-version", "none")
+    assert WinnerV2.objects.get(cluster=concept_build[301]).concept_version == cs.CONCEPT_VERSION
