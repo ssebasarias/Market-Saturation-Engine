@@ -3715,3 +3715,31 @@ Evidencia: [`2026-10-05-sonda-exito.md`](../evidencia/2026-10-05-sonda-exito.md)
 - Efecto lateral: la máscara de labios (lleno según la sonda; v2 `mid` 5, no se escribe) sube del 21 al 3 al bajar alma serum en Belleza.
 - Todo `cv2.9`: high 17,250 → 17,350, saturated 58,680 → 58,714.
 - Evidencia: [§6](../evidencia/2026-10-15-concepto-v2.md), `concepto-v2/cabeza.md`.
+
+<!-- agente-hotfix-psycopg: H-720 … H-724 (psycopg 3 bloqueado). Evidencia: docs/evidencia/2026-10-15-hotfix-psycopg.md -->
+
+## H-720 · 2026-10-15 · [Entorno] El `.pyd` de psycopg 3 no está firmado y Windows lo bloquea de forma intermitente: a las 07:27 no cargaba, a las 11:30 carga
+- `py -m pip list`: `psycopg` y `psycopg-binary` 3.3.4 en el Python global 3.14.2 (`AppData\Local\Python\pythoncore-3.14-64`); el `.venv` de MSE no tiene psycopg 3 (solo `psycopg2-binary` 2.9.13). El archivo bloqueado es `site-packages\psycopg_binary\_psycopg.cp314-win_amd64.pyd` (`Get-AuthenticodeSignature`: `NotSigned`; `HKLM:\SYSTEM\CurrentControlSet\Control\CI\Policy` `VerifiedAndReputablePolicyState` = 1, Smart App Control activo, que decide por reputación).
+- A las 11:30–11:34 `py -c "import psycopg"` carga (3 de 3 intentos; `psycopg.pq.__impl__` = `binary`) y Django vuelve a usar psycopg 3 (`type(connection.connection)` = `psycopg.Connection`); a las 07:27–07:31 (H-705, H-715) fallaba. No se sabe cuándo vuelve a bloquear.
+- La implementación `python` pura no es viable aquí: busca `libpq.dll` y la libpq de psycopg2 se llama `libpq-<hash>.dll` (carpeta `psycopg2_binary.libs`), también sin firma; no se probó con renombrados (sería tocar el entorno).
+- Consecuencia: el código no puede depender de que psycopg 3 cargue. Acción del dueño (opcional): D-700.
+- Evidencia: [§1](../evidencia/2026-10-15-hotfix-psycopg.md).
+
+## H-721 · 2026-10-15 · [Pipeline] Con psycopg 3 bloqueado, Django cae en silencio a psycopg2 y 35 de 48 tests de BD de retrieval, clustering v2 y scorer fallan
+- Django 5.2 usa psycopg 3 si carga y psycopg2 si no. El pipeline usaba la API de psycopg 3 (`psycopg.Cursor(raw)`, `ServerCursor`, `cur.copy`, `pgvector.psycopg`) sobre `connection.connection`: con una conexión psycopg2 falla.
+- Medido en `desarrollo` (b5cd7ef) con un `psycopg.py` que lanza `ImportError` delante en `PYTHONPATH` (bloqueo simulado): `pytest tests/test_pair_scorer_chunks.py tests/test_retrieval_db.py tests/test_cluster_v2_db.py tests/test_pair_scorer_db.py` = 35 fallidos, 13 pasan. Fallan lecturas (`fetch_vectors`, `load_pair_table`, `load_pair_scores`, `load_pair_frame`) y escrituras (`write_candidate_pairs`, `update_pair_column`, `persist._copy`, `write_pair_scores`, `title_embeddings._copy_upsert`), no solo lo de H-705.
+- Consecuencia: `build_candidate_pairs`, `embed_titles`, `score_candidate_pairs`, `build_clusters_v2` y todo lo que llama a `fetch_vectors` no se podían correr con el bloqueo activo. Arreglo: D-701.
+- Evidencia: [§2](../evidencia/2026-10-15-hotfix-psycopg.md).
+
+## H-722 · 2026-10-15 · [Pipeline] Con el módulo nuevo, los mismos 564 tests pasan con psycopg 3 y con psycopg 3 bloqueado, y 1,000 vectores de `mse_dev` salen idénticos al bit por los dos motores
+- 564 tests (retrieval, pair_scorer, cluster_v2, winners_v2, concept, brand, type_competition, api_v2 y los 9 nuevos de `tests/test_pg_compat.py`): 564 pasan normal (59 s) y 564 pasan con el `psycopg.py` que falla en `PYTHONPATH` (56 s).
+- `fetch_vectors` de 1,000 `emb_bge` de `mse_dev:5434` (solo lectura): psycopg 3 binario 0.14 s, psycopg2 `vector_send` 0.07 s; matrices `float32 (1000, 1024)` iguales bit a bit entre motores, y su `float16` igual a la lectura `halfvec_send` de `concept_search` (`parse_halfvec`); ≈ 20,000 vectores/s por psycopg2 (4,134 en 0.2 s).
+- Evidencia: [§3](../evidencia/2026-10-15-hotfix-psycopg.md).
+
+## H-723 · 2026-10-15 · [Scripts] Diez scripts con `psycopg.connect(...)` propio siguen necesitando psycopg 3
+- `grep -rn "psycopg\b" scripts`: `scripts/analysis/votos_analisis.py` (561), `votos_muestra.py` (329), `scripts/exp/brand_dump_phrases.py`, `dropi_probe_compare.py`, `dropi_probe_page.py`, `dropi_probe_pairs.py`, `dropi_probe_plan.py`, `dropi_probe_summary.py`, `scripts/judge_benchmark.py`, `scripts/similarity_study.py` abren su propia conexión con psycopg 3 (no la de Django). No se tocaron (migrarlos cambia driver, cursor y parámetros); con el bloqueo activo hay que usar psycopg2 (`votos_muestra_r2.py` ya lo hace). Los tres que solo usaban `psycopg.Cursor(connection.connection)` (`bands_v4_impacto.py`, `bands_v4_winners.py`, `exp/psf_v2.py`) pasaron a `connection.connection.cursor()` (compilan; no se ejecutaron).
+- Evidencia: [§4](../evidencia/2026-10-15-hotfix-psycopg.md).
+
+## H-724 · 2026-10-15 · [Pipeline] Ningún módulo de `saturation_engine/` necesita ya que cargue la DLL de psycopg 3
+- `grep -rn "import psycopg\b" saturation_engine`: solo `services/pg_compat.py` (dentro de funciones; atrapa `ImportError`) y la rama psycopg 3 de `title_embeddings._copy_upsert` (protegida por `psycopg3_usable()`); `concept_search.py` ya no lo importa.
+- Evidencia: [§4](../evidencia/2026-10-15-hotfix-psycopg.md).

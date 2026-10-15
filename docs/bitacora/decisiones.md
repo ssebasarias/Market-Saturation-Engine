@@ -3380,3 +3380,29 @@ Ver el detalle en [evidencia §5](../evidencia/2026-10-05-meta.md). Resumen: cua
 - **No se adopta todavía:** el cambio de desempate low = mid de D-687. Con «raise», v2 no escribe `mid`, así que hoy no hace falta. Se revisa si v2 pasa a «all».
 - **Se mantiene como pendiente del dueño:** marcar «concepto lleno» en 30–50 productos de la cabeza nueva. Las etiquetas de este trabajo son del orquestador o de Claude, no del dueño.
 - **Vuelta atrás:** los dos comandos de §5 de la evidencia (≈ 3 min).
+
+<!-- agente-hotfix-psycopg: D-700 … D-704 (psycopg 3 bloqueado). Evidencia: docs/evidencia/2026-10-15-hotfix-psycopg.md -->
+
+## D-700 · 2026-10-15 · El bloqueo de la DLL de psycopg 3 es del sistema: se deja como acción del dueño y el código no depende de él
+- **Contexto:** H-720. El `.pyd` de `psycopg_binary` no está firmado; Smart App Control lo bloquea por reputación, a veces.
+- **Opciones:** (a) tocar la política de Windows / Smart App Control o instalar paquetes globales: fuera del encargo; (b) psycopg 3 en modo `python` con la libpq de psycopg2: no viable (H-720); (c) código que acepte los dos drivers: D-701.
+- **Decisión:** no se cambia nada del sistema. Acción del dueño, solo si quiere psycopg 3 estable: añadir una excepción para `C:\Users\guerr\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\psycopg_binary\` en la política de control de aplicaciones (o esperar a que Smart App Control asiente la reputación); no hace falta para que el pipeline funcione.
+- **Evidencia:** §1 de la evidencia. **Estado:** propuesta.
+
+## D-701 · 2026-10-15 · Un único módulo, `services/pg_compat.py`, para las lecturas y COPY masivos: psycopg 3 si carga y psycopg2 si no, con el mismo resultado
+- **Contexto:** H-721 (35 tests de BD fallan con el bloqueo), H-705 (arreglo solo para `concept_search`).
+- **Decisión:** `pg_compat` ofrece `fetch_vectors` (psycopg 3: binario; psycopg2: `vector_send(c::vector)` sobre un cursor con nombre, mismo payload float4), `iter_batches` (`fetchmany` con cursor de cliente o con nombre, vale para ambos drivers), `copy_rows` (psycopg 3 `cur.copy`; si no, formato texto de COPY con `copy_expert`; vectores como literales pgvector, `dict`/`list` como JSON), `parse_pgvector_send` y `parse_halfvec` (movido desde `concept_search`, que lo reexporta). `MSE_FORCE_PSYCOPG2=1` fuerza la rama psycopg2 (pruebas). Lo usan `retrieval` (`fetch_vectors`, `_raw_connection`, `write_candidate_pairs`, `update_pair_column`), `clustering_v2.data` (`load_pair_table`, `load_pair_scores`), `clustering_v2.persist` (`_copy`), `pair_scorer.features.load_pair_frame`, `pair_scorer.predict.write_pair_scores`, `title_embeddings._copy_upsert` y `concept_search.load_vectors` (una sola ruta, sin su rama `halfvec_send`).
+- **Evidencia:** commit `70abccb`; `tests/test_pg_compat.py`; H-722. **Estado:** propuesta.
+
+## D-702 · 2026-10-15 · El bloqueo se ensaya con un `psycopg.py` que falla en `PYTHONPATH`, no con cambios en el equipo
+- **Decisión:** `PYTHONPATH=<carpeta con un psycopg.py que hace raise ImportError(...)> py -m pytest ...`; Django cae a psycopg2 igual que el día del bloqueo. `tests/test_pg_compat.py` cubre además la rama psycopg2 con una conexión psycopg2 real y con `MSE_FORCE_PSYCOPG2`.
+- **Evidencia:** H-721, H-722. **Estado:** propuesta.
+
+## D-703 · 2026-10-15 · Los scripts con `psycopg.connect(...)` propio no se migran ahora
+- **Contexto:** H-723. Abren su propia conexión; son de un solo uso.
+- **Decisión:** se dejan; con el bloqueo activo se corren con psycopg2 (patrón de `votos_muestra_r2.py`). Los que usaban `psycopg.Cursor(connection.connection)` pasan a `connection.connection.cursor()`.
+- **Estado:** propuesta.
+
+## D-704 · 2026-10-15 · Qué reiniciar tras fusionar
+- **Decisión:** el scraper, el loader y el daemon del vectorizador (`workers/`) no importan estos módulos (grep): no hay que reiniciarlos. Hay que reiniciar solo procesos de Django ya levantados que sirvan la API v2 o lancen comandos largos que usen `fetch_vectors`/COPY (`build_candidate_pairs`, `embed_titles`, `score_candidate_pairs`, `build_clusters_v2`, `score_concept_competition`): leen el código al arrancar, así que los que estén en curso siguen con el viejo hasta su próxima ejecución.
+- **Estado:** propuesta.
