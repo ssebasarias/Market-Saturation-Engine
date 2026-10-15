@@ -119,7 +119,9 @@ estaban en D-012 (H-145).
 | agente-competencia (fase 2: tiendas Shopify que ya venden el producto, precios y precio competitivo con margen real) | H-680…H-689 | D-660…D-669 | `docs/evidencia/2026-10-05-competencia.md` |
 | agente-meta-2 (fase 2: consulta asistida de la Biblioteca de anuncios de Meta y su registro) | H-690…H-694 | D-670…D-674 | `docs/evidencia/2026-10-05-meta.md` |
 | agente-invima (registro sanitario INVIMA de los candidatos de Belleza, Salud y Bienestar) | H-695…H-699 | D-675…D-679 | `docs/evidencia/2026-10-05-invima.md` |
-| **libres** | **H-155…H-159, H-177…H-179, H-700 en adelante** | **D-090…D-099, D-135…D-139, D-166…D-169, D-680 en adelante** | — |
+| orquestador-15oct (reanudación tras la parada del 5 oct) | H-700…H-704 | D-680…D-684 | `.claude/HANDOFF.md` |
+| agente-concepto-v2 (competencia de concepto que vea los conceptos llenos de H-675/H-676) | H-705…H-714 | D-685…D-694 | `docs/evidencia/2026-10-15-concepto-v2.md` |
+| **libres** | **H-155…H-159, H-177…H-179, H-715 en adelante** | **D-090…D-099, D-135…D-139, D-166…D-169, D-695 en adelante** | — |
 
 Una sesión nueva pide un rango libre al orquestador (o al dueño) y lo anota en esta tabla **antes** de escribir
 el primer ID. Si dos entradas comparten ID por error (ya pasó con H-003, ver H-146), no se renumera la antigua: se
