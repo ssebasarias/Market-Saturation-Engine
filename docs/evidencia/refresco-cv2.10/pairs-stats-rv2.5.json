@@ -1,0 +1,79 @@
+{
+  "stats": {
+    "params": {
+      "k_visual": 50,
+      "k_title": 50,
+      "k_same": 10,
+      "visual_min": 0.78,
+      "title_min": 0.7,
+      "title_min_bge": 0.65,
+      "phash_max": 6,
+      "phash_hub_max": 50,
+      "title_core_max_group": 200,
+      "visual_keep_top": 0,
+      "title_keep_top": 0,
+      "include_same_supplier": true,
+      "only_sellable": true,
+      "limit": null,
+      "chunk": 1024
+    },
+    "universe": 247707,
+    "with_visual": 239028,
+    "with_minilm": 247707,
+    "with_bge": 247707,
+    "image_hashes": 281973,
+    "generic_image_hashes_dropped": 2318,
+    "products_with_hash": 239329,
+    "visual_directed_cross": 6484832,
+    "visual_directed_same": 797183,
+    "emb_minilm_directed_cross": 10204868,
+    "emb_minilm_directed_same": 906471,
+    "emb_bge_directed_cross": 9724744,
+    "emb_bge_directed_same": 1026812,
+    "lane_pairs": {
+      "visual_knn": 5066958,
+      "title_knn_minilm": 8316272,
+      "title_knn_bge": 7700035,
+      "title_core_exact": 339222,
+      "phash": 144309
+    },
+    "pairs": 17047219,
+    "enrich": {
+      "pairs": 17047219,
+      "visual_max_img": {
+        "images": 265284,
+        "filled": 16167149,
+        "seconds_load": 30.76,
+        "seconds_total": 49.11
+      },
+      "phash_min_hamming": {
+        "hashes": 281973,
+        "generic_dropped": 2318,
+        "from_lane": 144309,
+        "missing": 16902910,
+        "filled": 16052131,
+        "seconds_total": 4.89
+      }
+    }
+  },
+  "timings": {
+    "load_universe": 1.2,
+    "load_vectors": 97.88,
+    "lane_visual_knn": 1206.21,
+    "lane_title_knn_minilm": 513.43,
+    "lane_title_knn_bge": 1111.73,
+    "lane_title_core_exact": 1.33,
+    "lane_phash": 96.48,
+    "merge": 16.23,
+    "signals": 113.67,
+    "total_compute": 3158.16,
+    "enrich_visual_max_img": 49.11,
+    "enrich_phash": 4.89,
+    "enrich_total": 54.01,
+    "write": 236.54,
+    "total": 3448.91
+  },
+  "build_version": "rv2.5",
+  "enriched_in_build": true,
+  "dry_run": false
+}
