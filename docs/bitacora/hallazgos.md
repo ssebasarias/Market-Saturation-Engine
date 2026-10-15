@@ -3637,3 +3637,9 @@ Evidencia: [`2026-10-05-sonda-exito.md`](../evidencia/2026-10-05-sonda-exito.md)
 
 - **Concepto:** de los 8 productos con el concepto lleno según la sonda de H-675, ninguno tiene `concept_level` alto o saturado (6 son `low` y 2 `mid`). La consulta de concepto-v1 es demasiado literal; por ejemplo, busca «hair care» para el minoxidil. El arreglo va en la medición del concepto (concepto-v2), no en el orden. Fuente: agente-exito, `docs/evidencia/2026-10-05-exito-v1.md`.
 - **Base de datos:** el contenedor `market-saturation-engine-db-1` tiene `/dev/shm` de 64 MB, y las consultas paralelas de la lista fallan con «could not resize shared memory segment». Se aplicó `ALTER DATABASE mse_dev SET max_parallel_workers_per_gather = 0` (reversible con `RESET`). El arreglo de fondo es `shm_size` en el compose al recrear el contenedor; queda como acción del dueño o de una ventana sin procesos.
+
+## H-700 — Los «18 JSONL sin cargar» del handoff del 5 oct eran registros de red, no productos (2026-10-15, orquestador-15oct)
+
+- Los 18 archivos de `raw_data/*.jsonl` son `raw_products_*_deep.network.jsonl`, el monitor de red del scraper (`ls -la raw_data/*.jsonl`, 07:22). Los JSONL de productos ya estaban cargados y movidos a `raw_data/processed/`.
+- El loader relanzado a las 07:22 lo confirma: «Sin archivos pendientes» (`raw_data/logs/loader-daemon-20261015.log`).
+- Corrige el punto 2 y el «al reanudar» de `.claude/HANDOFF.md` del 5 oct: no hay carga pendiente.
