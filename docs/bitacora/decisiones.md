@@ -3372,3 +3372,11 @@ Ver el detalle en [evidencia §5](../evidencia/2026-10-05-meta.md). Resumen: cua
   4. Si se quiere v2 en todo el build: un juez más fuerte o más barato (no hay en local; ≈ 9 días de GPU con qwen3:8b para 63,604 clústeres).
   5. Arreglar el bloqueo de psycopg 3 (H-705) o pasar `fetch_vectors` a psycopg2.
 - **Estado:** propuesta.
+
+## D-680 — Se adopta concepto-v2 con la regla «raise» en `cv2.9` (2026-10-15, orquestador-15oct)
+
+- **Adopta D-685 y D-686** (agente-concepto-v2): v2 se escribe solo donde dice que el concepto está lleno (`high` o `saturated`); en el resto queda v1.1. Fuente: H-711, H-712 y [`2026-10-15-concepto-v2.md`](../evidencia/2026-10-15-concepto-v2.md).
+- **Por qué:** en el conjunto de H-675 v2 ve 7 de 8 conceptos llenos (v1.1: 0) y no mueve a ningún candidato fuerte. Con la regla «all», la frontera low/mid de v2, la menos fiable, hundía a 3 fuertes por los empates del orden (H-711).
+- **No se adopta todavía:** el cambio de desempate low = mid de D-687. Con «raise», v2 no escribe `mid`, así que hoy no hace falta. Se revisa si v2 pasa a «all».
+- **Se mantiene como pendiente del dueño:** marcar «concepto lleno» en 30–50 productos de la cabeza nueva. Las etiquetas de este trabajo son del orquestador o de Claude, no del dueño.
+- **Vuelta atrás:** los dos comandos de §5 de la evidencia (≈ 3 min).
