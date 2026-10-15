@@ -1288,9 +1288,10 @@ def example_titles(pids: Sequence[int]) -> dict[int, str]:
                                         [[int(x) for x in pids]])}
 
 
-def persist(build: str, run: ConceptRun, *, batch_size: int = 2000) -> dict:
+def persist(build: str, run: ConceptRun, *, batch_size: int = 2000, only_measured: bool = False) -> dict:
     """Write ``CONCEPT_FIELDS`` of the measured winners (only those columns). Winners of the build not measured get
-    them NULL (a stale value of an earlier run must not survive)."""
+    them NULL (a stale value of an earlier run must not survive), unless ``only_measured`` (a run on a list of
+    clusters, e.g. undoing ``concepto-v2`` there: the other rows keep their values)."""
     from django.db import transaction
 
     from saturation_engine.models import WinnerV2
@@ -1303,7 +1304,7 @@ def persist(build: str, run: ConceptRun, *, batch_size: int = 2000) -> dict:
         for w in objs:
             r = run.results.get(w.cluster_id)
             if r is None:
-                if w.concept_version is not None:
+                if w.concept_version is not None and not only_measured:
                     for f in CONCEPT_FIELDS:
                         setattr(w, f, None)
                     dirty.append(w)

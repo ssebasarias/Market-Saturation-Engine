@@ -557,6 +557,20 @@ def measure(build: str, clusters: Sequence[int], llm: LLMFn, cfg: Mapping = CONC
     return out
 
 
+FULL_LEVELS = (cs.LEVEL_HIGH, cs.LEVEL_SATURATED)
+
+
+def write_selection(results: Mapping[int, dict], rule: str = "raise") -> dict[int, dict]:
+    """The measured clusters that get ``concepto-v2`` written. ``raise`` (D-686): only those v2 calls ``high`` or
+    ``saturated``; the others keep their ``concepto-v1.1`` row. Why: v2 was validated as a detector of full concepts
+    (H-708), its low/mid boundary is noisy (½ «parecido», two orders), and the «éxito» order breaks its many score
+    ties by the concept level, so a v2 «mid» buried strong candidates that v1.1 called «low» (H-711). ``all``: every
+    measured cluster."""
+    if rule == "all":
+        return dict(results)
+    return {c: r for c, r in results.items() if r.get("level") in FULL_LEVELS}
+
+
 def persist(build: str, results: Mapping[int, dict], cfg: Mapping = CONCEPT_V2, *, batch_size: int = 500) -> dict:
     """Write ``concept_*`` of the measured clusters only (``concept_version = "concepto-v2"``); every other row of the
     build keeps its values (``concepto-v1.1``). Undo: ``score_concept_competition --build <b>`` (v1.1, all rows)."""

@@ -188,8 +188,15 @@ def test_command_v2_writes_only_measured_rows_and_keeps_v11(concept_build, tmp_p
     monkeypatch.setattr(cv, "ollama_fn", fake)
     cache = tmp_path / "cache.json"
     cid = concept_build[301].cluster_id
+    dump = tmp_path / "dump.json"
+    # default rule «raise» (D-686): v2 says mid (4) → the row keeps v1.1
     call_command("score_concept_competition", "--build", BUILD, "--identity-version", "none", "--version",
-                 "concepto-v2", "--clusters", str(cid), "--llm-cache", str(cache))
+                 "concepto-v2", "--clusters", str(cid), "--llm-cache", str(cache), "--dump", str(dump))
+    assert WinnerV2.objects.get(cluster=concept_build[301]).concept_version == cs.CONCEPT_VERSION
+    # «all» writes every measured cluster (from the dump: no LLM call)
+    monkeypatch.setattr(cv, "ollama_fn", None)
+    call_command("score_concept_competition", "--build", BUILD, "--identity-version", "none", "--version",
+                 "concepto-v2", "--from-dump", str(dump), "--write-rule", "all")
     w = {x.cluster.representative_product_id: x for x in WinnerV2.objects.filter(build_version=BUILD)}
     assert w[301].concept_version == "concepto-v2" and w[301].concept_breakdown["kind"] == "function"
     # own + 302 + 303 + 306 (the fake judge accepts everything, even the «funda»); inactive 307 is not in the index
@@ -198,6 +205,15 @@ def test_command_v2_writes_only_measured_rows_and_keeps_v11(concept_build, tmp_p
     assert all(e["title"] for e in w[301].concept_breakdown["examples"])
     assert w[304].concept_version == cs.CONCEPT_VERSION  # not measured: keeps v1.1
     assert cache.exists()
-    # undo: v1.1 again on every row of the scope
-    call_command("score_concept_competition", "--build", BUILD, "--identity-version", "none")
+    # undo on the list only: v1.1 measured and written for those clusters, the other rows untouched
+    WinnerV2.objects.filter(cluster=concept_build[304]).update(concept_queries=["marca"])
+    call_command("score_concept_competition", "--build", BUILD, "--identity-version", "none", "--clusters", str(cid))
     assert WinnerV2.objects.get(cluster=concept_build[301]).concept_version == cs.CONCEPT_VERSION
+    assert WinnerV2.objects.get(cluster=concept_build[304]).concept_queries == ["marca"]
+    assert WinnerV2.objects.get(cluster=concept_build[308]).concept_version == cs.CONCEPT_VERSION  # not cleared
+
+
+def test_write_selection_raise_keeps_only_full_levels():
+    res = {1: {"level": "low"}, 2: {"level": "mid"}, 3: {"level": "high"}, 4: {"level": "saturated"}}
+    assert set(cv.write_selection(res)) == {3, 4}
+    assert set(cv.write_selection(res, "all")) == {1, 2, 3, 4}

@@ -72,9 +72,14 @@ class Command(BaseCommand):
                             choices=[cs.CONCEPT_VERSION, "concepto-v2"])
         parser.add_argument("--top-exito", type=int, default=None,
                             help="concepto-v2: los N primeros clústeres de ?orden=exito del build")
-        parser.add_argument("--clusters", default=None, help="concepto-v2: ids separados por comas o archivo JSON/txt")
+        parser.add_argument("--clusters", default=None, help="ids separados por comas o archivo JSON/txt; con v1.1 mide y escribe solo esos (deshacer v2)")
         parser.add_argument("--llm-cache", default=None, help="concepto-v2: JSON con las respuestas del LLM (reanudable)")
         parser.add_argument("--model", default=None, help="concepto-v2: modelo de Ollama (defecto qwen3:8b)")
+        parser.add_argument("--write-rule", choices=["raise", "all"], default="raise",
+                            help="concepto-v2: raise (defecto, D-686) escribe solo los clústeres que v2 da high o "
+                                 "saturated y deja v1.1 en los demás; all escribe todos los medidos")
+        parser.add_argument("--from-dump", default=None,
+                            help="concepto-v2: no mide; escribe los resultados de un --dump anterior")
         parser.add_argument("--dump", default=None,
                             help="JSON {cluster_id: [identidades, nivel, tipo, búsquedas]} de cada clúster medido")
 
@@ -99,6 +104,9 @@ class Command(BaseCommand):
 
         t0 = time.monotonic()
         clusters = tc.query_clusters(build, opts["scope"])
+        only = self._cluster_list(opts["clusters"]) if opts["clusters"] else None
+        if only is not None:  # v1.1 on a list (e.g. undo concepto-v2 there): only those rows are written
+            clusters = [c for c in clusters if c in set(only)]
         if not clusters:
             raise CommandError(f"build {build!r}: ningún clúster en el alcance {opts['scope']!r} (¿falta el "
                                "explorador? score_winners_v2 --explorer-only)")
@@ -120,7 +128,7 @@ class Command(BaseCommand):
             summary["written"] = None
         else:
             t1 = time.monotonic()
-            summary["written"] = cs.persist(build, run)
+            summary["written"] = cs.persist(build, run, only_measured=only is not None)
             summary["timing_s_persist"] = round(time.monotonic() - t1, 1)
         summary["timing_s_total"] = round(time.monotonic() - t0, 1)
         summary["peak_private_mb"] = _private_mb()
@@ -135,6 +143,16 @@ class Command(BaseCommand):
             f"sin determinar {lv['unknown']:,})" + ("" if opts["dry_run"] else
                                                      f"; escritas {summary['written']['written']:,} filas")))
 
+    @staticmethod
+    def _cluster_list(raw: str) -> list[int]:
+        """Ids separated by commas, or a JSON list / whitespace-separated text file."""
+        from pathlib import Path
+
+        if Path(raw).exists():
+            txt = Path(raw).read_text(encoding="utf-8")
+            return [int(x) for x in (json.loads(txt) if txt.strip().startswith("[") else txt.split())]
+        return [int(x) for x in raw.split(",") if x.strip()]
+
     def _v2(self, build: str, ident, opts) -> None:
         from pathlib import Path
 
@@ -144,25 +162,23 @@ class Command(BaseCommand):
             self.stdout.write(f"  {m} [{_private_mb()} MB]")
 
         t0 = time.monotonic()
-        clusters: list[int] = []
-        if opts["clusters"]:
-            raw = opts["clusters"]
-            if Path(raw).exists():
-                txt = Path(raw).read_text(encoding="utf-8")
-                clusters = [int(x) for x in (json.loads(txt) if txt.strip().startswith("[") else txt.split())]
-            else:
-                clusters = [int(x) for x in raw.split(",") if x.strip()]
+        clusters: list[int] = self._cluster_list(opts["clusters"]) if opts["clusters"] else []
         if opts["top_exito"]:
             head = cv.exito_head(build, int(opts["top_exito"]))
             say(f"cabeza de ?orden=exito: {len(head):,} clústeres")
             clusters += [c for c in head if c not in set(clusters)]
-        if not clusters:
-            raise CommandError("concepto-v2 necesita --top-exito N o --clusters")
+        if not clusters and not opts["from_dump"]:
+            raise CommandError("concepto-v2 necesita --top-exito N, --clusters o --from-dump")
         cfg = dict(cv.CONCEPT_V2)
         if opts["model"]:
             cfg["model"] = opts["model"]
         llm = cv.CachedLLM(opts["llm_cache"], cfg["model"])
-        res = cv.measure(build, clusters, llm, cfg, identity_version=ident, progress=say)
+        if opts["from_dump"]:
+            with open(opts["from_dump"], encoding="utf-8") as fh:
+                res = {int(c): r for c, r in json.load(fh).items()}
+            clusters = clusters or list(res)
+        else:
+            res = cv.measure(build, clusters, llm, cfg, identity_version=ident, progress=say)
         lv = Counter(r["level"] for r in res.values())
         summary = {"build": build, "version": cfg["version"], "identity_version": ident, "clusters": len(clusters),
                    "measured": len(res), "llm_calls": llm.calls,
@@ -171,7 +187,10 @@ class Command(BaseCommand):
         if opts["dump"]:
             with open(opts["dump"], "w", encoding="utf-8") as fh:
                 json.dump({str(c): r for c, r in res.items()}, fh, ensure_ascii=False)
-        summary["written"] = None if opts["dry_run"] else cv.persist(build, res, cfg)
+        keep = cv.write_selection(res, opts["write_rule"])
+        summary["write_rule"] = opts["write_rule"]
+        summary["to_write"] = len(keep)
+        summary["written"] = None if opts["dry_run"] else cv.persist(build, keep, cfg)
         summary["timing_s_total"] = round(time.monotonic() - t0, 1)
         if opts["json_out"]:
             with open(opts["json_out"], "w", encoding="utf-8") as fh:
@@ -180,4 +199,5 @@ class Command(BaseCommand):
         self.stdout.write(self.style.SUCCESS(
             f"build {build}: concepto-v2 en {len(res):,} de {len(clusters):,} clústeres "
             f"(≤ 3: {lv.get('low', 0):,} · 4–6: {lv.get('mid', 0):,} · 7–12: {lv.get('high', 0):,} · "
-            f"> 12: {lv.get('saturated', 0):,})" + ("" if opts["dry_run"] else "; escritas solo esas filas")))
+            f"> 12: {lv.get('saturated', 0):,})" + ("" if opts["dry_run"] else
+                                                  f"; escritas {len(keep):,} filas (regla {opts['write_rule']})")))
