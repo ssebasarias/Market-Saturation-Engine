@@ -3318,3 +3318,29 @@ Ver el detalle en [evidencia §5](../evidencia/2026-10-05-meta.md). Resumen: cua
 - **Decisión propuesta:** con Brave y ≥ 200 productos medidos, probar si «sin competidores» / «competitivo» / píxel
   predicen el «sí» del dueño fuera de pliegue (como D-617) antes de usarlo para ordenar.
 - **Estado:** propuesta.
+
+<!-- agente-votos-2: D-695 … D-699 (ronda 2 del Tinder). Evidencia: docs/evidencia/2026-10-15-votos-ronda2.md -->
+
+## D-695 · 2026-10-15 · La ronda 2 muestrea 200 productos de `cv2.9` por estratos activos: 50 apuestas, 70 de duda, 40 parecidos, 25 probables «no», 15 controles
+- **Contexto:** el dueño aprobó el reparto el 2026-10-15 07:28; H-716, H-717, H-718.
+- **Decisión:** apuestas = primeros del orden `?orden=exito` mezclado fuera de la ronda 1, uno por grupo de tipo y sin concepto repetido (título bge-m3 ≥ 0.80 u ≥ 2/3 de raíces); duda = P(sí) más cercana a la frontera 0.224 de la regresión logística de H-716, repartida por categoría (raíz del tamaño) y diversificada en costo, saturación, demanda y tipo entre los 280 más inciertos; parecidos = 5 vecinos (imagen SigLIP + título bge-m3) de cada uno de los 8 ganadores; probables «no» = cuartil inferior de `exito_score`, diversos; controles = 7 sí, 7 no y 1 duda del dueño de la ronda 1. Semilla 20261015.
+- **Evidencia:** `scripts/analysis/votos_muestra_r2.py`, `tests/test_votos_muestra_r2.py`, `docs/evidencia/votos-ronda2/`.
+- **Estado:** propuesta.
+
+## D-696 · 2026-10-15 · «El mismo producto en otra cuenta» de un parecido se descarta por clúster, `title_core`, foto (SigLIP ≥ 0.93) o título (bge-m3 ≥ 0.95); no por tener otra identidad `sg-v3`
+- **Contexto:** el encargo decía «otra identidad `sg-v3` o mismo clúster = descartar». Descartar todo vecino de otra identidad dejaría solo los de la misma cuenta del ganador, que es lo contrario de lo que se quiere.
+- **Decisión:** se lee como «descartar al que es el mismo producto vendido por otra cuenta» y se detecta con las cuatro reglas. Pendiente de que el dueño confirme la lectura; si quiere solo vecinos de otras familias, hay que subir el umbral de familia.
+- **Estado:** propuesta.
+
+## D-697 · 2026-10-15 · Los controles y los estratos van solo en `estrato` y en el log; la página no debe mostrarlos ni `exito_*`/`prob_si`
+- **Decisión:** ids `w001…w200` barajados con la semilla + 1; la tarjeta muestra foto, título, categoría y costo; `estrato.control` guarda el id de la ronda 1 y los votos de la ronda 1 de cada control para medir consistencia (voto repetido del mismo votante). `pagina-ids.json` tiene el formato de la ronda 1.
+- **Estado:** propuesta.
+
+## D-698 · 2026-10-15 · Ocho motivos para el botón «¿por qué no?»
+- **Decisión:** `votos-ronda2/motivos.json`: concepto lleno, precio o margen, no lo compraría nadie, difícil de enviar o frágil, requiere registro o delicado, moda o talla, igual a otro de la lista, otro (texto libre). Salen de H-675, H-667, H-695 y de los «no» sin explicación de la ronda 1 (los votos no traen motivos).
+- **Estado:** propuesta.
+
+## D-699 · 2026-10-15 · Un muestreo que lee `exito` y `concept_*` de una BD que otro agente reescribe lee todo en una transacción `REPEATABLE READ` y guarda la versión leída
+- **Contexto:** concepto-v2 puede reescribir `cv2.9` durante el día; H-715 obliga a usar `psycopg2`.
+- **Decisión:** una sola conexión de solo lectura con instantánea fija, `exito` en la primera consulta, `exito_version` y `exito_score` guardados por producto y `max_parallel_workers_per_gather = 0` (H-676).
+- **Estado:** propuesta.

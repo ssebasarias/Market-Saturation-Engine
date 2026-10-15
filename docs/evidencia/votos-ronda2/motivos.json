@@ -1,0 +1,14 @@
+{
+  "version": 1,
+  "uso": "Opciones del botón «¿por qué no?» de la ronda 2: aparecen cuando el votante responde «no» (o «duda»); se elige una sola, y «otro» admite texto libre. No se muestran estratos ni puntuaciones.",
+  "motivos": [
+    {"id": "concepto_lleno", "texto": "Concepto lleno: muchos lo venden", "fuente": "H-675: 8 de los 20 primeros del orden éxito tenían la marca única pero el concepto con 5 o más tiendas."},
+    {"id": "precio_margen", "texto": "Precio o margen: no deja ganancia", "fuente": "H-667: el costo alto resta (mediana 38,000 COP en los «no» frente a 17,250 en los «sí»)."},
+    {"id": "nadie_lo_compraria", "texto": "No lo compraría nadie (poco atractivo)", "fuente": "Ronda 1: 111 de 200 productos fueron «no» de los tres votantes, sin otra explicación."},
+    {"id": "dificil_enviar", "texto": "Difícil de enviar, frágil o voluminoso", "fuente": "H-667: baja la tasa de sí en vehículos, deportes y juguetería (repuestos y piezas grandes)."},
+    {"id": "registro_delicado", "texto": "Requiere registro sanitario o es delicado", "fuente": "H-695 (INVIMA): suplementos y salud son el centro de las apuestas y casi ninguno declara registro."},
+    {"id": "moda_talla", "texto": "Moda o talla: devoluciones y variantes", "fuente": "H-667: moda y bebé en lo más bajo (moda, 4 % de sí en la ronda 1)."},
+    {"id": "mismo_en_otra_cuenta", "texto": "Es igual a otro de la lista o el mismo de otra cuenta", "fuente": "H-675: 3 de los 20 primeros eran el mismo artículo en otra identidad; D-695 (parecidos)."},
+    {"id": "otro", "texto": "Otro (escríbelo)", "fuente": "Respuesta abierta."}
+  ]
+}
