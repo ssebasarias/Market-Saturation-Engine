@@ -1,0 +1,10332 @@
+{
+ "summary": {
+  "build": "cv2.9",
+  "model": "qwen3:8b",
+  "cfg_overrides": [],
+  "llm_calls": 11,
+  "v1.1": {
+   "lleno_high_sat": 6,
+   "n_lleno": 26,
+   "poco_low_mid": 15,
+   "n_poco": 15
+  },
+  "v2": {
+   "lleno_high_sat": 20,
+   "n_lleno": 26,
+   "poco_low_mid": 13,
+   "n_poco": 15
+  },
+  "v2_mismo": {
+   "lleno_high_sat": 10,
+   "n_lleno": 26,
+   "poco_low_mid": 15,
+   "n_poco": 15
+  },
+  "timing_s": 143.8
+ },
+ "cases": [
+  {
+   "pid": 2011689,
+   "label": "lleno",
+   "src": "H-675 #6",
+   "nota": "elimina celulas muertas",
+   "cluster_id": 878658,
+   "title": "elimina celulas muertas renueva la piel",
+   "v1_level": "low",
+   "v1_n": 2,
+   "v1_queries": [
+    "elimina celulas"
+   ],
+   "v2_level": "high",
+   "v2_n": 8,
+   "v2_queries": [
+    "exfoliante piel",
+    "crema exfoliante",
+    "limpiador piel",
+    "exfoliante facial",
+    "celulas muertas piel",
+    "renueva piel"
+   ],
+   "v2_breakdown": {
+    "kind": "function",
+    "method": "llm-judge",
+    "noun": "crema exfoliante para piel",
+    "hook": null,
+    "funcion": "limpiar la piel y mejorar su textura",
+    "marca": "",
+    "own_suppliers": 1,
+    "candidates": 30,
+    "lexical_suppliers": 276,
+    "semantic_candidates": 0,
+    "accepted": 12,
+    "labels": {
+     "parecido": 10,
+     "otro": 18,
+     "mismo": 2
+    },
+    "same_suppliers": 3,
+    "per_query": {
+     "exfoliante piel": 248,
+     "crema exfoliante": 121,
+     "limpiador piel": 4,
+     "exfoliante facial": 18,
+     "celulas muertas piel": 183,
+     "renueva piel": 157
+    },
+    "skipped_queries": [],
+    "lower_bound": false,
+    "vote_counts": [
+     [
+      2,
+      10
+     ],
+     [
+      4,
+      7
+     ]
+    ],
+    "rejected_examples": [
+     {
+      "product_id": 2117423,
+      "title": "Reafirma Piel y Reduce Arrugas"
+     },
+     {
+      "product_id": 653685,
+      "title": "Masajeador Eléctrico Rejuvenecer piel"
+     },
+     {
+      "product_id": 1424758,
+      "title": "Quita callos o piel muerta eléctrico"
+     },
+     {
+      "product_id": 1631901,
+      "title": "QUITA CALLOS O PIEL MUERTA ELECTRICO"
+     },
+     {
+      "product_id": 2160958,
+      "title": "Piel OK+ - Eliminador de verrugas"
+     }
+    ],
+    "examples": [
+     {
+      "product_id": 2220311,
+      "identity": 43339,
+      "cluster_id": null,
+      "title": "1088-1163-9007-1170-Kit renueva tu piel"
+     },
+     {
+      "product_id": 1061980,
+      "identity": 287954,
+      "cluster_id": null,
+      "title": "FOOT PEEL ELIMINA CALLOS Y PIEL MUERTA"
+     },
+     {
+      "product_id": 2129880,
+      "identity": 218889,
+      "cluster_id": null,
+      "title": "Unifica el tono de la piel - Reborn"
+     },
+     {
+      "product_id": 1556129,
+      "identity": 269509,
+      "cluster_id": null,
+      "title": "HGH Antiaging: Rejuvenece tu Piel y Vida"
+     },
+     {
+      "product_id": 2151621,
+      "identity": 81817,
+      "cluster_id": null,
+      "title": "✨ Kit Piel Radiante & Renovada"
+     }
+    ],
+    "use_mismatch": false,
+    "judged": [
+     [
+      2220311,
+      "parecido"
+     ],
+     [
+      2117423,
+      "otro"
+     ],
+     [
+      1061980,
+      "mismo"
+     ],
+     [
+      2129880,
+      "parecido"
+     ],
+     [
+      1556129,
+      "parecido"
+     ],
+     [
+      653685,
+      "otro"
+     ],
+     [
+      1424758,
+      "otro"
+     ],
+     [
+      1631901,
+      "otro"
+     ],
+     [
+      2151621,
+      "parecido"
+     ],
+     [
+      1534931,
+      "mismo"
+     ],
+     [
+      2160958,
+      "otro"
+     ],
+     [
+      2143683,
+      "otro"
+     ],
+     [
+      2146181,
+      "parecido"
+     ],
+     [
+      1422808,
+      "otro"
+     ],
+     [
+      2183861,
+      "otro"
+     ],
+     [
+      1969819,
+      "parecido"
+     ],
+     [
+      6283,
+      "parecido"
+     ],
+     [
+      1726610,
+      "parecido"
+     ],
+     [
+      746938,
+      "parecido"
+     ],
+     [
+      15007,
+      "parecido"
+     ],
+     [
+      2064215,
+      "otro"
+     ],
+     [
+      2190544,
+      "otro"
+     ],
+     [
+      1863312,
+      "otro"
+     ],
+     [
+      2018987,
+      "otro"
+     ],
+     [
+      1767414,
+      "otro"
+     ],
+     [
+      99631,
+      "otro"
+     ],
+     [
+      728831,
+      "otro"
+     ],
+     [
+      1756719,
+      "otro"
+     ],
+     [
+      2260954,
+      "otro"
+     ],
+     [
+      2236429,
+      "otro"
+     ]
+    ],
+    "timing_s": 0.71,
+    "llm_latency_s": [
+     5.5,
+     10.04
+    ]
+   },
+   "v2s_n": 3,
+   "v2s_level": "low"
+  },
+  {
+   "pid": 2141783,
+   "label": "lleno",
+   "src": "H-675 #7",
+   "nota": "minoxidil 5 %",
+   "cluster_id": 898252,
+   "title": "profesional hair care-minoxidil 5%",
+   "v1_level": "low",
+   "v1_n": 3,
+   "v1_queries": [
+    "hair care"
+   ],
+   "v2_level": "saturated",
+   "v2_n": 16,
+   "v2_queries": [
+    "solucion caida cabello",
+    "minoxidil solucion",
+    "solucion para cabello",
+    "minoxidil 5"
+   ],
+   "v2_breakdown": {
+    "kind": "function",
+    "method": "llm-judge",
+    "noun": "solución para caída del cabello",
+    "hook": null,
+    "funcion": "reducir la caída del cabello y estimular el crecimiento",
+    "marca": "Professional",
+    "own_suppliers": 1,
+    "candidates": 30,
+    "lexical_suppliers": 418,
+    "semantic_candidates": 0,
+    "accepted": 14,
+    "labels": {
+     "mismo": 11,
+     "parecido": 3,
+     "otro": 16
+    },
+    "same_suppliers": 12,
+    "per_query": {
+     "solucion caida cabello": 399,
+     "minoxidil solucion": 54,
+     "solucion para cabello": 389,
+     "minoxidil 5": 14
+    },
+    "skipped_queries": [],
+    "lower_bound": false,
+    "vote_counts": [
+     [
+      11,
+      3
+     ],
+     [
+      16,
+      5
+     ]
+    ],
+    "rejected_examples": [
+     {
+      "product_id": 232148,
+      "title": "SHAMPOO CON MINOXIDIL"
+     },
+     {
+      "product_id": 1852294,
+      "title": "Secador Cabello Profesional 5000w"
+     },
+     {
+      "product_id": 147747,
+      "title": "Shampoo Minoxidil Para Crecimiento"
+     },
+     {
+      "product_id": 1688504,
+      "title": "ONDULADOR PROFESIONAL P/CABELLO 5+1"
+     },
+     {
+      "product_id": 2208578,
+      "title": "SHAMPOO MINOXIDIL + BIOTINA"
+     }
+    ],
+    "examples": [
+     {
+      "product_id": 104324,
+      "identity": 17788,
+      "cluster_id": null,
+      "title": "Minoxidil Karicia al 5% cabello y barba"
+     },
+     {
+      "product_id": 2124232,
+      "identity": 376574,
+      "cluster_id": null,
+      "title": "Minoxidil 5% Kirkland"
+     },
+     {
+      "product_id": 1811627,
+      "identity": 448091,
+      "cluster_id": null,
+      "title": "Minoxidil Kirkland 5%"
+     },
+     {
+      "product_id": 1904869,
+      "identity": 107918,
+      "cluster_id": null,
+      "title": "MINOXIDIL 5% KORMESIC"
+     },
+     {
+      "product_id": 983573,
+      "identity": 261355,
+      "cluster_id": null,
+      "title": "Tonico Minoxigrow 5% de minoxidil"
+     }
+    ],
+    "use_mismatch": false,
+    "judged": [
+     [
+      104324,
+      "mismo"
+     ],
+     [
+      2124232,
+      "mismo"
+     ],
+     [
+      1811627,
+      "mismo"
+     ],
+     [
+      1904869,
+      "mismo"
+     ],
+     [
+      983573,
+      "mismo"
+     ],
+     [
+      2097670,
+      "mismo"
+     ],
+     [
+      2189500,
+      "parecido"
+     ],
+     [
+      767543,
+      "mismo"
+     ],
+     [
+      310960,
+      "mismo"
+     ],
+     [
+      478934,
+      "mismo"
+     ],
+     [
+      434790,
+      "mismo"
+     ],
+     [
+      2263494,
+      "parecido"
+     ],
+     [
+      2194389,
+      "parecido"
+     ],
+     [
+      1672385,
+      "mismo"
+     ],
+     [
+      232148,
+      "otro"
+     ],
+     [
+      1852294,
+      "otro"
+     ],
+     [
+      147747,
+      "otro"
+     ],
+     [
+      1688504,
+      "otro"
+     ],
+     [
+      2208578,
+      "otro"
+     ],
+     [
+      1833910,
+      "otro"
+     ],
+     [
+      1248803,
+      "otro"
+     ],
+     [
+      1887839,
+      "otro"
+     ],
+     [
+      1637116,
+      "otro"
+     ],
+     [
+      914839,
+      "otro"
+     ],
+     [
+      804562,
+      "otro"
+     ],
+     [
+      414427,
+      "otro"
+     ],
+     [
+      1906334,
+      "otro"
+     ],
+     [
+      641151,
+      "otro"
+     ],
+     [
+      349080,
+      "otro"
+     ],
+     [
+      671405,
+      "otro"
+     ]
+    ],
+    "timing_s": 0.64,
+    "llm_latency_s": [
+     4.93,
+     12.52
+    ]
+   },
+   "v2s_n": 12,
+   "v2s_level": "high"
+  },
+  {
+   "pid": 2113545,
+   "label": "lleno",
+   "src": "H-675 #8",
+   "nota": "Torox vigorizante",
+   "cluster_id": 892527,
+   "title": "torox vigorizante 125ml",
+   "v1_level": "mid",
+   "v1_n": 6,
+   "v1_queries": [
+    "vigorizante"
+   ],
+   "v2_level": "high",
+   "v2_n": 10,
+   "v2_queries": [
+    "crema erectora",
+    "crema para ereccion",
+    "crema para aumento",
+    "crema sexual"
+   ],
+   "v2_breakdown": {
+    "kind": "function",
+    "method": "llm-judge",
+    "noun": "crema para aumento",
+    "hook": null,
+    "funcion": "mejorar la circulación y el deseo sexual",
+    "marca": "ToroX",
+    "own_suppliers": 1,
+    "candidates": 32,
+    "lexical_suppliers": 83,
+    "semantic_candidates": 2,
+    "accepted": 13,
+    "labels": {
+     "mismo": 7,
+     "parecido": 6,
+     "otro": 19
+    },
+    "same_suppliers": 8,
+    "per_query": {
+     "crema erectora": 0,
+     "crema para ereccion": 5,
+     "crema para aumento": 52,
+     "crema sexual": 30
+    },
+    "skipped_queries": [],
+    "lower_bound": false,
+    "vote_counts": [
+     [
+      7,
+      6
+     ],
+     [
+      6,
+      4
+     ]
+    ],
+    "rejected_examples": [
+     {
+      "product_id": 2162248,
+      "title": "Retardante Sexual Lubricante 15g  RET018"
+     },
+     {
+      "product_id": 1825381,
+      "title": "X12 Unidad Lubricante Sexual Caliente 5g"
+     },
+     {
+      "product_id": 1820321,
+      "title": "Volumax Bra-Aumento hasta 2 tallas"
+     },
+     {
+      "product_id": 2080649,
+      "title": "Parlante De 8¨Sonivox A Eleccion 110v"
+     },
+     {
+      "product_id": 2192372,
+      "title": "PROTEINA AUMENTA POMPIS Y BUSTO + REGALO"
+     }
+    ],
+    "examples": [
+     {
+      "product_id": 1991782,
+      "identity": 689887,
+      "cluster_id": null,
+      "title": "Potencializador Sexual - xBull 120ml"
+     },
+     {
+      "product_id": 1224499,
+      "identity": 325574,
+      "cluster_id": null,
+      "title": "ENERGIZANTE SEXUAL KINKON 500ML"
+     },
+     {
+      "product_id": 1635907,
+      "identity": 367574,
+      "cluster_id": null,
+      "title": "Potencializador sexual X 100 tabletas"
+     },
+     {
+      "product_id": 1712718,
+      "identity": 479682,
+      "cluster_id": null,
+      "title": "POTENCIADOR SEXUAL MASCULINO 500 ML"
+     },
+     {
+      "product_id": 373354,
+      "identity": 82500,
+      "cluster_id": null,
+      "title": "Activador Sexual x 30 Tabletas"
+     }
+    ],
+    "use_mismatch": false,
+    "judged": [
+     [
+      1991782,
+      "mismo"
+     ],
+     [
+      1224499,
+      "mismo"
+     ],
+     [
+      1635907,
+      "parecido"
+     ],
+     [
+      2162248,
+      "otro"
+     ],
+     [
+      1712718,
+      "mismo"
+     ],
+     [
+      373354,
+      "parecido"
+     ],
+     [
+      1825381,
+      "otro"
+     ],
+     [
+      1820321,
+      "otro"
+     ],
+     [
+      2220399,
+      "mismo"
+     ],
+     [
+      2080649,
+      "otro"
+     ],
+     [
+      2192372,
+      "otro"
+     ],
+     [
+      1828778,
+      "parecido"
+     ],
+     [
+      1663177,
+      "otro"
+     ],
+     [
+      1664104,
+      "otro"
+     ],
+     [
+      2229646,
+      "otro"
+     ],
+     [
+      75021,
+      "mismo"
+     ],
+     [
+      761979,
+      "parecido"
+     ],
+     [
+      258088,
+      "otro"
+     ],
+     [
+      1866226,
+      "otro"
+     ],
+     [
+      1372197,
+      "otro"
+     ],
+     [
+      2174430,
+      "parecido"
+     ],
+     [
+      615779,
+      "parecido"
+     ],
+     [
+      2036971,
+      "otro"
+     ],
+     [
+      2023397,
+      "otro"
+     ],
+     [
+      2267110,
+      "mismo"
+     ],
+     [
+      1584365,
+      "mismo"
+     ],
+     [
+      428253,
+      "otro"
+     ],
+     [
+      1893749,
+      "otro"
+     ],
+     [
+      2280077,
+      "otro"
+     ],
+     [
+      102319,
+      "otro"
+     ],
+     [
+      2231508,
+      "otro"
+     ],
+     [
+      2233696,
+      "otro"
+     ]
+    ],
+    "timing_s": 0.82,
+    "llm_latency_s": [
+     4.72,
+     12.16
+    ]
+   },
+   "v2s_n": 8,
+   "v2s_level": "high"
+  },
+  {
+   "pid": 1404760,
+   "label": "lleno",
+   "src": "H-675 #9",
+   "nota": "Clarite despigmentante",
+   "cluster_id": 830645,
+   "title": "clarité despigmentante aclarador",
+   "v1_level": "low",
+   "v1_n": 2,
+   "v1_queries": [
+    "despigmentante aclarador"
+   ],
+   "v2_level": "high",
+   "v2_n": 9,
+   "v2_queries": [
+    "despigmentante piel",
+    "crema clara piel",
+    "clarificante piel",
+    "aclarador piel"
+   ],
+   "v2_breakdown": {
+    "kind": "function",
+    "method": "llm-judge",
+    "noun": "crema despigmentante",
+    "hook": null,
+    "funcion": "clarificar la piel y reducir manchas",
+    "marca": "Clarité",
+    "own_suppliers": 1,
+    "candidates": 40,
+    "lexical_suppliers": 171,
+    "semantic_candidates": 10,
+    "accepted": 17,
+    "labels": {
+     "mismo": 10,
+     "parecido": 7,
+     "otro": 23
+    },
+    "same_suppliers": 11,
+    "per_query": {
+     "despigmentante piel": 6,
+     "crema clara piel": 3,
+     "clarificante piel": 155,
+     "aclarador piel": 169
+    },
+    "skipped_queries": [],
+    "lower_bound": false,
+    "vote_counts": [
+     [
+      10,
+      7
+     ],
+     [
+      2,
+      2
+     ]
+    ],
+    "rejected_examples": [
+     {
+      "product_id": 2173684,
+      "title": "Kit aclarador & acondicionador"
+     },
+     {
+      "product_id": 1946624,
+      "title": "TRULY(ACEITE ACLARADOR)"
+     },
+     {
+      "product_id": 48877,
+      "title": "Mascarilla Carbonatada Aclaradora"
+     },
+     {
+      "product_id": 2054845,
+      "title": "LUMINOSPIEL CREMA CORPORAL ACLARADORA"
+     },
+     {
+      "product_id": 1652543,
+      "title": "Kit Aclarador de Cabello Natural Rocío"
+     }
+    ],
+    "examples": [
+     {
+      "product_id": 908344,
+      "identity": 45244,
+      "cluster_id": null,
+      "title": "DESPIGMENTANTE ACLARADOR OJERAS"
+     },
+     {
+      "product_id": 1881000,
+      "identity": 568979,
+      "cluster_id": null,
+      "title": "CREMA ACLARADORA"
+     },
+     {
+      "product_id": 2174019,
+      "identity": 37945,
+      "cluster_id": null,
+      "title": "Despigmentante Relief Piel Clara 30ml"
+     },
+     {
+      "product_id": 241866,
+      "identity": 44586,
+      "cluster_id": null,
+      "title": "🔝STAINSKILL → ACLARADOR DE PIEL"
+     },
+     {
+      "product_id": 1683337,
+      "identity": 50965,
+      "cluster_id": null,
+      "title": "CREMA MAYCHEER ACALARADORA Y BLANQUEADOR"
+     }
+    ],
+    "use_mismatch": false,
+    "judged": [
+     [
+      908344,
+      "mismo"
+     ],
+     [
+      1881000,
+      "parecido"
+     ],
+     [
+      2174019,
+      "mismo"
+     ],
+     [
+      2173684,
+      "otro"
+     ],
+     [
+      1946624,
+      "otro"
+     ],
+     [
+      241866,
+      "mismo"
+     ],
+     [
+      48877,
+      "otro"
+     ],
+     [
+      1683337,
+      "parecido"
+     ],
+     [
+      1631952,
+      "parecido"
+     ],
+     [
+      1805454,
+      "parecido"
+     ],
+     [
+      2054845,
+      "otro"
+     ],
+     [
+      1652543,
+      "otro"
+     ],
+     [
+      2128490,
+      "mismo"
+     ],
+     [
+      2284854,
+      "otro"
+     ],
+     [
+      2256478,
+      "mismo"
+     ],
+     [
+      1886981,
+      "otro"
+     ],
+     [
+      1827782,
+      "otro"
+     ],
+     [
+      1750479,
+      "otro"
+     ],
+     [
+      912318,
+      "otro"
+     ],
+     [
+      1775638,
+      "otro"
+     ],
+     [
+      1877084,
+      "otro"
+     ],
+     [
+      1565786,
+      "otro"
+     ],
+     [
+      2143288,
+      "otro"
+     ],
+     [
+      2248636,
+      "otro"
+     ],
+     [
+      1841896,
+      "otro"
+     ],
+     [
+      2011926,
+      "otro"
+     ],
+     [
+      2117459,
+      "otro"
+     ],
+     [
+      1234564,
+      "otro"
+     ],
+     [
+      1767414,
+      "otro"
+     ],
+     [
+      212410,
+      "otro"
+     ],
+     [
+      284765,
+      "otro"
+     ],
+     [
+      439676,
+      "mismo"
+     ],
+     [
+      1171670,
+      "mismo"
+     ],
+     [
+      2271512,
+      "mismo"
+     ],
+     [
+      582151,
+      "mismo"
+     ],
+     [
+      1637892,
+      "mismo"
+     ],
+     [
+      2003136,
+      "otro"
+     ],
+     [
+      1646434,
+      "parecido"
+     ],
+     [
+      2149683,
+      "parecido"
+     ],
+     [
+      604933,
+      "parecido"
+     ]
+    ],
+    "timing_s": 15.38,
+    "llm_latency_s": [
+     5.03,
+     12.15
+    ]
+   },
+   "v2s_n": 11,
+   "v2s_level": "high"
+  },
+  {
+   "pid": 2018344,
+   "label": "lleno",
+   "src": "H-675 #10",
+   "nota": "limpiador higado y vesicula",
+   "cluster_id": 879791,
+   "title": "limpiador higado y vesicula 90 caps",
+   "v1_level": "low",
+   "v1_n": 2,
+   "v1_queries": [
+    "limpiador higado"
+   ],
+   "v2_level": "saturated",
+   "v2_n": 17,
+   "v2_queries": [
+    "limpiador higado",
+    "suplemento hepatico",
+    "hepatico capsulas",
+    "liver cleaner"
+   ],
+   "v2_breakdown": {
+    "kind": "function",
+    "method": "llm-judge",
+    "noun": "suplemento hepático",
+    "hook": null,
+    "funcion": "limpiar hígado y vesícula",
+    "marca": "Dropi",
+    "own_suppliers": 1,
+    "candidates": 33,
+    "lexical_suppliers": 74,
+    "semantic_candidates": 3,
+    "accepted": 19,
+    "labels": {
+     "mismo": 2,
+     "parecido": 17,
+     "otro": 14
+    },
+    "same_suppliers": 3,
+    "per_query": {
+     "limpiador higado": 2,
+     "suplemento hepatico": 10,
+     "hepatico capsulas": 10,
+     "liver cleaner": 65
+    },
+    "skipped_queries": [],
+    "lower_bound": false,
+    "vote_counts": [
+     [
+      2,
+      17
+     ],
+     [
+      22,
+      2
+     ]
+    ],
+    "rejected_examples": [
+     {
+      "product_id": 1011650,
+      "title": "Limpiador MYHIXEL Cleaner 100 mL"
+     },
+     {
+      "product_id": 514384,
+      "title": "Cap Cleaner"
+     },
+     {
+      "product_id": 2173000,
+      "title": "PLIX GUAVA JUICY CLEANSER 60ML"
+     },
+     {
+      "product_id": 1978748,
+      "title": "Limpiador Jugu Toy Cleaner 118ML OTR048"
+     },
+     {
+      "product_id": 1877545,
+      "title": "SPRAY LIMPIADOR LIMPIEZA NASAL CLEANER"
+     }
+    ],
+    "examples": [
+     {
+      "product_id": 1863117,
+      "identity": 579070,
+      "cluster_id": null,
+      "title": "Liver Cleanse y detox X 70 CAPSULAS"
+     },
+     {
+      "product_id": 1852280,
+      "identity": 463062,
+      "cluster_id": null,
+      "title": "LIVER CLEANSE Y DETOX X70 CAPSULAS"
+     },
+     {
+      "product_id": 2033188,
+      "identity": 30427,
+      "cluster_id": null,
+      "title": "V007 LIMPIADOR HEPATICO Y DIGESTIVO"
+     },
+     {
+      "product_id": 2227985,
+      "identity": 862580,
+      "cluster_id": null,
+      "title": "LIVER MILK THISTLE- LIMPIADOR HIGADO"
+     },
+     {
+      "product_id": 2209597,
+      "identity": 3242,
+      "cluster_id": null,
+      "title": "Liver Cleanse & Detox – 60 Cápsulas"
+     }
+    ],
+    "use_mismatch": false,
+    "judged": [
+     [
+      1863117,
+      "mismo"
+     ],
+     [
+      1852280,
+      "mismo"
+     ],
+     [
+      2033188,
+      "parecido"
+     ],
+     [
+      2227985,
+      "parecido"
+     ],
+     [
+      2209597,
+      "parecido"
+     ],
+     [
+      1011650,
+      "otro"
+     ],
+     [
+      514384,
+      "otro"
+     ],
+     [
+      2206067,
+      "parecido"
+     ],
+     [
+      2073117,
+      "parecido"
+     ],
+     [
+      2263064,
+      "parecido"
+     ],
+     [
+      2173000,
+      "otro"
+     ],
+     [
+      1978748,
+      "otro"
+     ],
+     [
+      2164788,
+      "parecido"
+     ],
+     [
+      2087762,
+      "parecido"
+     ],
+     [
+      2281139,
+      "parecido"
+     ],
+     [
+      1824199,
+      "parecido"
+     ],
+     [
+      1830573,
+      "parecido"
+     ],
+     [
+      1885935,
+      "parecido"
+     ],
+     [
+      1930579,
+      "parecido"
+     ],
+     [
+      1961898,
+      "parecido"
+     ],
+     [
+      2160701,
+      "parecido"
+     ],
+     [
+      2257892,
+      "parecido"
+     ],
+     [
+      2228397,
+      "parecido"
+     ],
+     [
+      1877545,
+      "otro"
+     ],
+     [
+      1606166,
+      "otro"
+     ],
+     [
+      2260492,
+      "otro"
+     ],
+     [
+      2210389,
+      "otro"
+     ],
+     [
+      1934067,
+      "otro"
+     ],
+     [
+      2118657,
+      "otro"
+     ],
+     [
+      1734522,
+      "otro"
+     ],
+     [
+      2280832,
+      "otro"
+     ],
+     [
+      2279429,
+      "otro"
+     ],
+     [
+      2198778,
+      "otro"
+     ]
+    ],
+    "timing_s": 0.65,
+    "llm_latency_s": [
+     5.02,
+     10.93
+    ]
+   },
+   "v2s_n": 3,
+   "v2s_level": "low"
+  },
+  {
+   "pid": 1827695,
+   "label": "lleno",
+   "src": "H-675 #15",
+   "nota": "mascara de labios",
+   "cluster_id": 851367,
+   "title": "mascara de labios tratamiento",
+   "v1_level": "low",
+   "v1_n": 3,
+   "v1_queries": [
+    "mascara labios"
+   ],
+   "v2_level": "mid",
+   "v2_n": 5,
+   "v2_queries": [
+    "mascara labios",
+    "labios hidratados",
+    "crema labios",
+    "labios tratamiento"
+   ],
+   "v2_breakdown": {
+    "kind": "function",
+    "method": "llm-judge",
+    "noun": "mascara labios tratamiento",
+    "hook": null,
+    "funcion": "hidratar y proteger los labios",
+    "marca": "Dropi",
+    "own_suppliers": 1,
+    "candidates": 38,
+    "lexical_suppliers": 62,
+    "semantic_candidates": 8,
+    "accepted": 15,
+    "labels": {
+     "mismo": 2,
+     "parecido": 13,
+     "otro": 23
+    },
+    "same_suppliers": 3,
+    "per_query": {
+     "mascara labios": 2,
+     "labios hidratados": 62,
+     "crema labios": 57,
+     "labios tratamiento": 57
+    },
+    "skipped_queries": [],
+    "lower_bound": false,
+    "vote_counts": [
+     [
+      2,
+      13
+     ],
+     [
+      0,
+      0
+     ]
+    ],
+    "rejected_examples": [
+     {
+      "product_id": 2217979,
+      "title": "MASAJEADOR DE LABIOS"
+     },
+     {
+      "product_id": 1637127,
+      "title": "BALSAMO DE LABIOS"
+     },
+     {
+      "product_id": 2129142,
+      "title": "BALSAMO DE LABIOS"
+     },
+     {
+      "product_id": 895998,
+      "title": "Labios medicina estética Deluxe"
+     },
+     {
+      "product_id": 1637929,
+      "title": "TINTA DE LABIOS"
+     }
+    ],
+    "examples": [
+     {
+      "product_id": 2102785,
+      "identity": 3242,
+      "cluster_id": null,
+      "title": "Mascarilla De Labios"
+     },
+     {
+      "product_id": 13206,
+      "identity": 2857,
+      "cluster_id": null,
+      "title": "Mascarilla hidratante para labios"
+     },
+     {
+      "product_id": 914689,
+      "identity": 11369,
+      "cluster_id": null,
+      "title": "Bioaqua  Mascarilla de labios BQY22125"
+     },
+     {
+      "product_id": 2142929,
+      "identity": 233898,
+      "cluster_id": null,
+      "title": "Mascarilla de Colágeno para Labios"
+     },
+     {
+      "product_id": 2104165,
+      "identity": 2521,
+      "cluster_id": null,
+      "title": "Balsamo Labios Rosy Lips Therapy"
+     }
+    ],
+    "use_mismatch": false,
+    "judged": [
+     [
+      2102785,
+      "mismo"
+     ],
+     [
+      13206,
+      "parecido"
+     ],
+     [
+      914689,
+      "mismo"
+     ],
+     [
+      2217979,
+      "otro"
+     ],
+     [
+      2142929,
+      "parecido"
+     ],
+     [
+      2104165,
+      "parecido"
+     ],
+     [
+      2169472,
+      "parecido"
+     ],
+     [
+      2122263,
+      "parecido"
+     ],
+     [
+      1637127,
+      "otro"
+     ],
+     [
+      2129142,
+      "otro"
+     ],
+     [
+      895998,
+      "otro"
+     ],
+     [
+      1686441,
+      "parecido"
+     ],
+     [
+      2218294,
+      "parecido"
+     ],
+     [
+      577754,
+      "parecido"
+     ],
+     [
+      2150683,
+      "parecido"
+     ],
+     [
+      1637929,
+      "otro"
+     ],
+     [
+      2074390,
+      "parecido"
+     ],
+     [
+      2032471,
+      "otro"
+     ],
+     [
+      2148779,
+      "parecido"
+     ],
+     [
+      591816,
+      "otro"
+     ],
+     [
+      2222991,
+      "parecido"
+     ],
+     [
+      2010564,
+      "parecido"
+     ],
+     [
+      1962809,
+      "otro"
+     ],
+     [
+      98993,
+      "otro"
+     ],
+     [
+      2152123,
+      "otro"
+     ],
+     [
+      1309093,
+      "otro"
+     ],
+     [
+      375088,
+      "otro"
+     ],
+     [
+      1963125,
+      "otro"
+     ],
+     [
+      5933,
+      "otro"
+     ],
+     [
+      1171856,
+      "otro"
+     ],
+     [
+      2135986,
+      "otro"
+     ],
+     [
+      2281727,
+      "otro"
+     ],
+     [
+      1354682,
+      "otro"
+     ],
+     [
+      2132672,
+      "otro"
+     ],
+     [
+      2244421,
+      "otro"
+     ],
+     [
+      2203376,
+      "otro"
+     ],
+     [
+      1127350,
+      "otro"
+     ],
+     [
+      1838371,
+      "otro"
+     ]
+    ],
+    "timing_s": 11.98,
+    "llm_latency_s": [
+     4.61,
+     11.46
+    ]
+   },
+   "v2s_n": 3,
+   "v2s_level": "low"
+  },
+  {
+   "pid": 1346235,
+   "label": "lleno",
+   "src": "H-675 #18",
+   "nota": "guantes y medias de spa",
+   "cluster_id": 828165,
+   "title": "guantes y medias hidratantes de spa",
+   "v1_level": "low",
+   "v1_n": 2,
+   "v1_queries": [
+    "guantes spa"
+   ],
+   "v2_level": "high",
+   "v2_n": 8,
+   "v2_queries": [
+    "guantes hidratantes",
+    "medias hidratantes",
+    "crema hidratante manos",
+    "crema hidratante pies"
+   ],
+   "v2_breakdown": {
+    "kind": "function",
+    "method": "llm-judge",
+    "noun": "guantes y medias hidratantes",
+    "hook": null,
+    "funcion": "hidratar y cuidar manos y pies",
+    "marca": "SPA",
+    "own_suppliers": 1,
+    "candidates": 30,
+    "lexical_suppliers": 368,
+    "semantic_candidates": 0,
+    "accepted": 8,
+    "labels": {
+     "mismo": 6,
+     "parecido": 2,
+     "otro": 22
+    },
+    "same_suppliers": 7,
+    "per_query": {
+     "guantes hidratantes": 368,
+     "medias hidratantes": 8,
+     "crema hidratante manos": 6,
+     "crema hidratante pies": 3
+    },
+    "skipped_queries": [],
+    "lower_bound": false,
+    "vote_counts": [
+     [
+      6,
+      2
+     ],
+     [
+      8,
+      0
+     ]
+    ],
+    "rejected_examples": [
+     {
+      "product_id": 2165153,
+      "title": "GOMAS HIDRATANTES"
+     },
+     {
+      "product_id": 2102605,
+      "title": "Gomas hidratantes para manos y pies"
+     },
+     {
+      "product_id": 2271515,
+      "title": "GEL HIDRATANTE"
+     },
+     {
+      "product_id": 1646828,
+      "title": "122915-barra hidratante manos y pies"
+     },
+     {
+      "product_id": 2128773,
+      "title": "Guantes De Protección"
+     }
+    ],
+    "examples": [
+     {
+      "product_id": 2260766,
+      "identity": 922501,
+      "cluster_id": null,
+      "title": "MEDIAS DE GEL HIDRATANTE"
+     },
+     {
+      "product_id": 1943665,
+      "identity": 50965,
+      "cluster_id": null,
+      "title": "MEDIAS DE SILICONA HIDRATANTE SPA PIES"
+     },
+     {
+      "product_id": 2180341,
+      "identity": 3803,
+      "cluster_id": null,
+      "title": "MEDIAS EN GEL HIDRATANTE X PAR"
+     },
+     {
+      "product_id": 100284,
+      "identity": 5935,
+      "cluster_id": null,
+      "title": "Guante exfoliante baño de spa"
+     },
+     {
+      "product_id": 1172437,
+      "identity": 917,
+      "cluster_id": null,
+      "title": "Medias De Silicona Hidratante"
+     }
+    ],
+    "use_mismatch": false,
+    "judged": [
+     [
+      2260766,
+      "mismo"
+     ],
+     [
+      1943665,
+      "parecido"
+     ],
+     [
+      2180341,
+      "mismo"
+     ],
+     [
+      100284,
+      "parecido"
+     ],
+     [
+      1172437,
+      "mismo"
+     ],
+     [
+      1716480,
+      "mismo"
+     ],
+     [
+      1122508,
+      "mismo"
+     ],
+     [
+      2116106,
+      "mismo"
+     ],
+     [
+      2165153,
+      "otro"
+     ],
+     [
+      2102605,
+      "otro"
+     ],
+     [
+      2271515,
+      "otro"
+     ],
+     [
+      1646828,
+      "otro"
+     ],
+     [
+      2128773,
+      "otro"
+     ],
+     [
+      261460,
+      "otro"
+     ],
+     [
+      2249197,
+      "otro"
+     ],
+     [
+      1353746,
+      "otro"
+     ],
+     [
+      2214883,
+      "otro"
+     ],
+     [
+      1770978,
+      "otro"
+     ],
+     [
+      1714527,
+      "otro"
+     ],
+     [
+      1063913,
+      "otro"
+     ],
+     [
+      1008620,
+      "otro"
+     ],
+     [
+      2103027,
+      "otro"
+     ],
+     [
+      2013605,
+      "otro"
+     ],
+     [
+      954862,
+      "otro"
+     ],
+     [
+      1901108,
+      "otro"
+     ],
+     [
+      1207286,
+      "otro"
+     ],
+     [
+      1992288,
+      "otro"
+     ],
+     [
+      330199,
+      "otro"
+     ],
+     [
+      348507,
+      "otro"
+     ],
+     [
+      1920059,
+      "otro"
+     ]
+    ],
+    "timing_s": 0.6,
+    "llm_latency_s": [
+     4.6,
+     10.67
+    ]
+   },
+   "v2s_n": 7,
+   "v2s_level": "high"
+  },
+  {
+   "pid": 2078117,
+   "label": "lleno",
+   "src": "H-675 #19",
+   "nota": "set educativo infantil",
+   "cluster_id": 886366,
+   "title": "set interactivo y educativo infantill",
+   "v1_level": "mid",
+   "v1_n": 6,
+   "v1_queries": [
+    "interactivo educativo"
+   ],
+   "v2_level": "high",
+   "v2_n": 10,
+   "v2_queries": [
+    "juegos educativos niños",
+    "juegos infantiles",
+    "juegos para niños",
+    "juegos educativos"
+   ],
+   "v2_breakdown": {
+    "kind": "function",
+    "method": "llm-judge",
+    "noun": "set interactivo para niños",
+    "hook": null,
+    "funcion": "entretener y educar a los niños",
+    "marca": "Infantill",
+    "own_suppliers": 1,
+    "candidates": 40,
+    "lexical_suppliers": 315,
+    "semantic_candidates": 10,
+    "accepted": 14,
+    "labels": {
+     "mismo": 3,
+     "parecido": 11,
+     "otro": 26
+    },
+    "same_suppliers": 4,
+    "per_query": {
+     "juegos educativos niños": 60,
+     "juegos infantiles": 295,
+     "juegos para niños": 0,
+     "juegos educativos": 60
+    },
+    "skipped_queries": [],
+    "lower_bound": false,
+    "vote_counts": [
+     [
+      3,
+      11
+     ],
+     [
+      3,
+      16
+     ]
+    ],
+    "rejected_examples": [
+     {
+      "product_id": 2229147,
+      "title": "UKELELE INFANTIL EDUCATIVO 🎸🥳❤️"
+     },
+     {
+      "product_id": 2206421,
+      "title": "Set De Escritorio Infantil Con Lampara"
+     },
+     {
+      "product_id": 2115676,
+      "title": "Set de Maquillaje Infantil"
+     },
+     {
+      "product_id": 2170226,
+      "title": "Set Infantil Lucky Bunny"
+     },
+     {
+      "product_id": 1920422,
+      "title": "Set Creativo de Manicure Infantil"
+     }
+    ],
+    "examples": [
+     {
+      "product_id": 1466322,
+      "identity": 129162,
+      "cluster_id": null,
+      "title": "SET INFANTIL"
+     },
+     {
+      "product_id": 2262794,
+      "identity": 432393,
+      "cluster_id": null,
+      "title": "Set de herramienta infantil"
+     },
+     {
+      "product_id": 388697,
+      "identity": 12108,
+      "cluster_id": null,
+      "title": "Cocina Infantil Caja Juego Set Interacti"
+     },
+     {
+      "product_id": 2056852,
+      "identity": 35040,
+      "cluster_id": null,
+      "title": "TELEFONO INTERACTIVO EDUCATIVO INFANTIL"
+     },
+     {
+      "product_id": 1951394,
+      "identity": 6338,
+      "cluster_id": null,
+      "title": "SET HERRAMIENTAS INFANTIL Y811-2"
+     }
+    ],
+    "use_mismatch": false,
+    "judged": [
+     [
+      1466322,
+      "mismo"
+     ],
+     [
+      2262794,
+      "parecido"
+     ],
+     [
+      388697,
+      "parecido"
+     ],
+     [
+      2056852,
+      "mismo"
+     ],
+     [
+      1951394,
+      "parecido"
+     ],
+     [
+      2233893,
+      "mismo"
+     ],
+     [
+      1518259,
+      "parecido"
+     ],
+     [
+      1999820,
+      "parecido"
+     ],
+     [
+      607852,
+      "parecido"
+     ],
+     [
+      2229147,
+      "otro"
+     ],
+     [
+      2272609,
+      "parecido"
+     ],
+     [
+      2206421,
+      "otro"
+     ],
+     [
+      2029237,
+      "parecido"
+     ],
+     [
+      882919,
+      "parecido"
+     ],
+     [
+      1986787,
+      "parecido"
+     ],
+     [
+      2115676,
+      "otro"
+     ],
+     [
+      2170226,
+      "otro"
+     ],
+     [
+      1203611,
+      "parecido"
+     ],
+     [
+      1920422,
+      "otro"
+     ],
+     [
+      2150151,
+      "otro"
+     ],
+     [
+      1902130,
+      "otro"
+     ],
+     [
+      2227051,
+      "otro"
+     ],
+     [
+      500012,
+      "otro"
+     ],
+     [
+      1860108,
+      "otro"
+     ],
+     [
+      1923541,
+      "otro"
+     ],
+     [
+      1086281,
+      "otro"
+     ],
+     [
+      761857,
+      "otro"
+     ],
+     [
+      1733725,
+      "otro"
+     ],
+     [
+      2140407,
+      "otro"
+     ],
+     [
+      2206389,
+      "otro"
+     ],
+     [
+      730448,
+      "otro"
+     ],
+     [
+      889463,
+      "otro"
+     ],
+     [
+      567916,
+      "otro"
+     ],
+     [
+      497284,
+      "otro"
+     ],
+     [
+      2233116,
+      "otro"
+     ],
+     [
+      79345,
+      "otro"
+     ],
+     [
+      1774997,
+      "otro"
+     ],
+     [
+      708083,
+      "otro"
+     ],
+     [
+      1573742,
+      "otro"
+     ],
+     [
+      1566113,
+      "otro"
+     ]
+    ],
+    "timing_s": 0.56,
+    "llm_latency_s": [
+     4.61,
+     12.29
+    ]
+   },
+   "v2s_n": 4,
+   "v2s_level": "mid"
+  },
+  {
+   "pid": 2151741,
+   "label": "conflicto",
+   "src": "H-675 #1 fuerte / H-653 lleno",
+   "nota": "mascarilla labial Glizen: el 5 oct fuerte (concepto ~4), el 2 oct concepto lleno; mismo concepto que #15",
+   "cluster_id": 900320,
+   "title": "mascarilla labial glizen x 1",
+   "v1_level": "low",
+   "v1_n": 2,
+   "v1_queries": [
+    "mascarilla labial"
+   ],
+   "v2_level": "mid",
+   "v2_n": 6,
+   "v2_queries": [
+    "mascarilla labial",
+    "labial hidratante",
+    "mascarilla labial mujer",
+    "labial protector",
+    "mascarilla labial hidratante"
+   ],
+   "v2_breakdown": {
+    "kind": "function",
+    "method": "llm-judge",
+    "noun": "mascarilla labial para mujer",
+    "hook": null,
+    "funcion": "hidratar y proteger los labios",
+    "marca": "Glizen",
+    "own_suppliers": 1,
+    "candidates": 30,
+    "lexical_suppliers": 303,
+    "semantic_candidates": 0,
+    "accepted": 10,
+    "labels": {
+     "mismo": 3,
+     "parecido": 7,
+     "otro": 20
+    },
+    "same_suppliers": 4,
+    "per_query": {
+     "mascarilla labial": 238,
+     "labial hidratante": 6,
+     "mascarilla labial mujer": 238,
+     "labial protector": 101,
+     "mascarilla labial hidratante": 303
+    },
+    "skipped_queries": [],
+    "lower_bound": false,
+    "vote_counts": [
+     [
+      3,
+      7
+     ],
+     [
+      4,
+      1
+     ]
+    ],
+    "rejected_examples": [
+     {
+      "product_id": 2184222,
+      "title": "lapiz labial x 12"
+     },
+     {
+      "product_id": 2162886,
+      "title": "701487 BRILLO LABIAL MAGICO X1"
+     },
+     {
+      "product_id": 1624333,
+      "title": "cyperus x1  + 1 mascarilla rostro obsequ"
+     },
+     {
+      "product_id": 1950529,
+      "title": "KIT DE LABIALES X 5"
+     },
+     {
+      "product_id": 2199199,
+      "title": "Mascarilla Super Liso 1000ml"
+     }
+    ],
+    "examples": [
+     {
+      "product_id": 2183830,
+      "identity": 45331,
+      "cluster_id": null,
+      "title": "Mascarilla refrescante para labios 2x1"
+     },
+     {
+      "product_id": 2102785,
+      "identity": 3242,
+      "cluster_id": null,
+      "title": "Mascarilla De Labios"
+     },
+     {
+      "product_id": 726041,
+      "identity": 53720,
+      "cluster_id": null,
+      "title": "pack x2 labiales de flor + 1 mascarilla"
+     },
+     {
+      "product_id": 421302,
+      "identity": 8705,
+      "cluster_id": null,
+      "title": "Labial Gloss Mágico"
+     },
+     {
+      "product_id": 13206,
+      "identity": 2857,
+      "cluster_id": null,
+      "title": "Mascarilla hidratante para labios"
+     }
+    ],
+    "use_mismatch": false,
+    "judged": [
+     [
+      2183830,
+      "mismo"
+     ],
+     [
+      2102785,
+      "parecido"
+     ],
+     [
+      726041,
+      "parecido"
+     ],
+     [
+      2184222,
+      "otro"
+     ],
+     [
+      2162886,
+      "otro"
+     ],
+     [
+      1624333,
+      "otro"
+     ],
+     [
+      1950529,
+      "otro"
+     ],
+     [
+      2199199,
+      "otro"
+     ],
+     [
+      421302,
+      "parecido"
+     ],
+     [
+      1386220,
+      "otro"
+     ],
+     [
+      13206,
+      "mismo"
+     ],
+     [
+      2167728,
+      "parecido"
+     ],
+     [
+      2148779,
+      "mismo"
+     ],
+     [
+      2275707,
+      "otro"
+     ],
+     [
+      1939655,
+      "otro"
+     ],
+     [
+      2142929,
+      "otro"
+     ],
+     [
+      2109560,
+      "otro"
+     ],
+     [
+      1241440,
+      "otro"
+     ],
+     [
+      1482135,
+      "parecido"
+     ],
+     [
+      392062,
+      "parecido"
+     ],
+     [
+      1382831,
+      "parecido"
+     ],
+     [
+      593351,
+      "otro"
+     ],
+     [
+      2030747,
+      "otro"
+     ],
+     [
+      868052,
+      "otro"
+     ],
+     [
+      1918618,
+      "otro"
+     ],
+     [
+      591817,
+      "otro"
+     ],
+     [
+      914689,
+      "otro"
+     ],
+     [
+      99628,
+      "otro"
+     ],
+     [
+      9424,
+      "otro"
+     ],
+     [
+      1867819,
+      "otro"
+     ]
+    ],
+    "timing_s": 0.59,
+    "llm_latency_s": [
+     5.12,
+     10.28
+    ]
+   },
+   "v2s_n": 4,
+   "v2s_level": "mid"
+  },
+  {
+   "pid": 136588,
+   "label": "poco",
+   "src": "H-675 #3",
+   "nota": "medias terapia magnetica",
+   "cluster_id": 788059,
+   "title": "medias terapia magnética",
+   "v1_level": "low",
+   "v1_n": 3,
+   "v1_queries": [
+    "medias terapia",
+    "calcetines terapia"
+   ],
+   "v2_level": "mid",
+   "v2_n": 5,
+   "v2_queries": [
+    "medias magneticas",
+    "terapia magnetica",
+    "medias para dolores",
+    "medias terapeuticas"
+   ],
+   "v2_breakdown": {
+    "kind": "function",
+    "method": "llm-judge",
+    "noun": "medias terapia magnética",
+    "hook": null,
+    "funcion": "mejorar circulación y aliviar dolores",
+    "marca": "Dropi",
+    "own_suppliers": 1,
+    "candidates": 30,
+    "lexical_suppliers": 657,
+    "semantic_candidates": 0,
+    "accepted": 16,
+    "labels": {
+     "otro": 14,
+     "parecido": 16
+    },
+    "same_suppliers": 1,
+    "per_query": {
+     "medias magneticas": 598,
+     "terapia magnetica": 5,
+     "medias para dolores": 394,
+     "medias terapeuticas": 343
+    },
+    "skipped_queries": [],
+    "lower_bound": false,
+    "vote_counts": [
+     [
+      0,
+      16
+     ],
+     [
+      0,
+      0
+     ]
+    ],
+    "rejected_examples": [
+     {
+      "product_id": 1973954,
+      "title": "Medias Térmicas"
+     },
+     {
+      "product_id": 1945912,
+      "title": "MEDIAS DE YOGA"
+     },
+     {
+      "product_id": 1833062,
+      "title": "MEDIAS DE YOGA"
+     },
+     {
+      "product_id": 1939268,
+      "title": "MEDIAS DE YOGA"
+     },
+     {
+      "product_id": 1425197,
+      "title": "Medias Termicas"
+     }
+    ],
+    "examples": [
+     {
+      "product_id": 1277497,
+      "identity": 11358,
+      "cluster_id": null,
+      "title": "Medias Acupuntura Masajeadora"
+     },
+     {
+      "product_id": 604734,
+      "identity": 147804,
+      "cluster_id": null,
+      "title": "MEDIAS COMPRESIÓN"
+     },
+     {
+      "product_id": 1121976,
+      "identity": 49671,
+      "cluster_id": null,
+      "title": "Medias de Compresion (Medicine)"
+     },
+     {
+      "product_id": 1894303,
+      "identity": 285814,
+      "cluster_id": null,
+      "title": "MEDIAS COMPRESION"
+     },
+     {
+      "product_id": 1845523,
+      "identity": 400396,
+      "cluster_id": null,
+      "title": "Medias de comprensión"
+     }
+    ],
+    "use_mismatch": false,
+    "judged": [
+     [
+      1973954,
+      "otro"
+     ],
+     [
+      1277497,
+      "parecido"
+     ],
+     [
+      1945912,
+      "otro"
+     ],
+     [
+      1833062,
+      "otro"
+     ],
+     [
+      1939268,
+      "otro"
+     ],
+     [
+      1425197,
+      "otro"
+     ],
+     [
+      581950,
+      "otro"
+     ],
+     [
+      613338,
+      "otro"
+     ],
+     [
+      918277,
+      "otro"
+     ],
+     [
+      604734,
+      "parecido"
+     ],
+     [
+      1682272,
+      "otro"
+     ],
+     [
+      915699,
+      "otro"
+     ],
+     [
+      961579,
+      "otro"
+     ],
+     [
+      2242636,
+      "otro"
+     ],
+     [
+      1121976,
+      "parecido"
+     ],
+     [
+      1894303,
+      "parecido"
+     ],
+     [
+      2260677,
+      "otro"
+     ],
+     [
+      1845523,
+      "parecido"
+     ],
+     [
+      260138,
+      "parecido"
+     ],
+     [
+      642660,
+      "parecido"
+     ],
+     [
+      1937607,
+      "parecido"
+     ],
+     [
+      1627610,
+      "parecido"
+     ],
+     [
+      2129444,
+      "parecido"
+     ],
+     [
+      2158672,
+      "parecido"
+     ],
+     [
+      387032,
+      "otro"
+     ],
+     [
+      1884227,
+      "parecido"
+     ],
+     [
+      2135649,
+      "parecido"
+     ],
+     [
+      420322,
+      "parecido"
+     ],
+     [
+      1987888,
+      "parecido"
+     ],
+     [
+      731926,
+      "parecido"
+     ]
+    ],
+    "timing_s": 0.57,
+    "llm_latency_s": [
+     4.81,
+     10.01
+    ]
+   },
+   "v2s_n": 1,
+   "v2s_level": "low"
+  },
+  {
+   "pid": 1180835,
+   "label": "poco",
+   "src": "H-675 #4",
+   "nota": "rebanador de queso",
+   "cluster_id": 825100,
+   "title": "rebanador de queso",
+   "v1_level": "low",
+   "v1_n": 3,
+   "v1_queries": [
+    "rebanador queso"
+   ],
+   "v2_level": "mid",
+   "v2_n": 6,
+   "v2_queries": [
+    "rebanador queso",
+    "cortador queso",
+    "queso rebanador"
+   ],
+   "v2_breakdown": {
+    "kind": "function",
+    "method": "llm-judge",
+    "noun": "rebanador de queso",
+    "hook": null,
+    "funcion": "cortar queso en rebanadas",
+    "marca": "Dropi",
+    "own_suppliers": 1,
+    "candidates": 30,
+    "lexical_suppliers": 74,
+    "semantic_candidates": 0,
+    "accepted": 9,
+    "labels": {
+     "mismo": 1,
+     "parecido": 8,
+     "otro": 21
+    },
+    "same_suppliers": 2,
+    "per_query": {
+     "rebanador queso": 74,
+     "cortador queso": 3,
+     "queso rebanador": 74
+    },
+    "skipped_queries": [],
+    "lower_bound": false,
+    "vote_counts": [
+     [
+      1,
+      8
+     ],
+     [
+      2,
+      6
+     ]
+    ],
+    "rejected_examples": [
+     {
+      "product_id": 1939291,
+      "title": "REBANADOR DE HUEVOS"
+     },
+     {
+      "product_id": 2216513,
+      "title": "Rebanadora de carne"
+     },
+     {
+      "product_id": 1345118,
+      "title": "Rebanador de verduras"
+     },
+     {
+      "product_id": 400288,
+      "title": "Rebanador De Cebolla"
+     },
+     {
+      "product_id": 2269792,
+      "title": "Rebanadora SK-446-110V"
+     }
+    ],
+    "examples": [
+     {
+      "product_id": 1344471,
+      "identity": 49927,
+      "cluster_id": null,
+      "title": "Cortador De Queso Rebanador Manual"
+     },
+     {
+      "product_id": 2129184,
+      "identity": 35040,
+      "cluster_id": null,
+      "title": "REBANADOR DE CARNE"
+     },
+     {
+      "product_id": 862613,
+      "identity": 33580,
+      "cluster_id": null,
+      "title": "Rallador de queso"
+     },
+     {
+      "product_id": 2262713,
+      "identity": 365543,
+      "cluster_id": null,
+      "title": "RAYADOR DE QUESO BN"
+     },
+     {
+      "product_id": 2073706,
+      "identity": 90713,
+      "cluster_id": null,
+      "title": "REBANADOR 3 EN 1"
+     }
+    ],
+    "use_mismatch": false,
+    "judged": [
+     [
+      1344471,
+      "mismo"
+     ],
+     [
+      2129184,
+      "parecido"
+     ],
+     [
+      1939291,
+      "otro"
+     ],
+     [
+      2216513,
+      "otro"
+     ],
+     [
+      1345118,
+      "otro"
+     ],
+     [
+      400288,
+      "otro"
+     ],
+     [
+      862613,
+      "parecido"
+     ],
+     [
+      2262713,
+      "parecido"
+     ],
+     [
+      2269792,
+      "otro"
+     ],
+     [
+      2100815,
+      "otro"
+     ],
+     [
+      682913,
+      "otro"
+     ],
+     [
+      2211675,
+      "otro"
+     ],
+     [
+      1565247,
+      "otro"
+     ],
+     [
+      839852,
+      "otro"
+     ],
+     [
+      1452341,
+      "otro"
+     ],
+     [
+      2218152,
+      "otro"
+     ],
+     [
+      2139794,
+      "otro"
+     ],
+     [
+      703848,
+      "otro"
+     ],
+     [
+      1474818,
+      "otro"
+     ],
+     [
+      687818,
+      "otro"
+     ],
+     [
+      2073706,
+      "parecido"
+     ],
+     [
+      194604,
+      "parecido"
+     ],
+     [
+      905979,
+      "parecido"
+     ],
+     [
+      2178123,
+      "parecido"
+     ],
+     [
+      1222716,
+      "otro"
+     ],
+     [
+      2263558,
+      "parecido"
+     ],
+     [
+      1722524,
+      "otro"
+     ],
+     [
+      1853274,
+      "otro"
+     ],
+     [
+      682525,
+      "otro"
+     ],
+     [
+      2126541,
+      "otro"
+     ]
+    ],
+    "timing_s": 0.55,
+    "llm_latency_s": [
+     4.73,
+     10.46
+    ]
+   },
+   "v2s_n": 2,
+   "v2s_level": "low"
+  },
+  {
+   "pid": 2171416,
+   "label": "poco",
+   "src": "H-675 #5",
+   "nota": "Mobika suplemento articular mascotas",
+   "cluster_id": 903991,
+   "title": "mobika suplemento articular",
+   "v1_level": "low",
+   "v1_n": 2,
+   "v1_queries": [
+    "suplemento articular"
+   ],
+   "v2_level": "mid",
+   "v2_n": 6,
+   "v2_queries": [
+    "suplemento articular mascotas",
+    "artrogal para perros",
+    "glucosamina perros",
+    "suplemento articulaciones mascotas"
+   ],
+   "v2_breakdown": {
+    "kind": "function",
+    "method": "llm-judge",
+    "noun": "suplemento articular para mascotas",
+    "hook": null,
+    "funcion": "mejorar la movilidad y salud articular",
+    "marca": "mobika",
+    "own_suppliers": 1,
+    "candidates": 30,
+    "lexical_suppliers": 331,
+    "semantic_candidates": 0,
+    "accepted": 8,
+    "labels": {
+     "mismo": 1,
+     "parecido": 7,
+     "otro": 22
+    },
+    "same_suppliers": 2,
+    "per_query": {
+     "suplemento articular mascotas": 55,
+     "artrogal para perros": 258,
+     "glucosamina perros": 292,
+     "suplemento articulaciones mascotas": 37
+    },
+    "skipped_queries": [],
+    "lower_bound": false,
+    "vote_counts": [
+     [
+      1,
+      7
+     ],
+     [
+      1,
+      11
+     ]
+    ],
+    "rejected_examples": [
+     {
+      "product_id": 1916064,
+      "title": "Muñequera termica protector articular"
+     },
+     {
+      "product_id": 865670,
+      "title": "Muñequera Térmica Protector Articular"
+     },
+     {
+      "product_id": 1777992,
+      "title": "Muñequera Térmica Protector Articular"
+     },
+     {
+      "product_id": 1102582,
+      "title": "Rodillera Ortopédica Articulada Ajustabl"
+     },
+     {
+      "product_id": 879837,
+      "title": "Soporte celular chupa articulado"
+     }
+    ],
+    "examples": [
+     {
+      "product_id": 2246483,
+      "identity": 75,
+      "cluster_id": null,
+      "title": "Suplemento Articular Funrich Glucosamina"
+     },
+     {
+      "product_id": 1588152,
+      "identity": 409447,
+      "cluster_id": null,
+      "title": "Rodillera Ortopedica Articulada Ajustabl"
+     },
+     {
+      "product_id": 2117332,
+      "identity": 10581,
+      "cluster_id": null,
+      "title": "KIT ARTICULAR"
+     },
+     {
+      "product_id": 706445,
+      "identity": 103626,
+      "cluster_id": null,
+      "title": "RODILLERA ARTICULADA  AJUSTABLE"
+     },
+     {
+      "product_id": 2032352,
+      "identity": 30427,
+      "cluster_id": null,
+      "title": "V008 FORTALECEDOR DE ARTICULACIONES 1LT"
+     }
+    ],
+    "use_mismatch": false,
+    "judged": [
+     [
+      2246483,
+      "mismo"
+     ],
+     [
+      1588152,
+      "parecido"
+     ],
+     [
+      1916064,
+      "otro"
+     ],
+     [
+      865670,
+      "otro"
+     ],
+     [
+      1777992,
+      "otro"
+     ],
+     [
+      1102582,
+      "otro"
+     ],
+     [
+      879837,
+      "otro"
+     ],
+     [
+      2117332,
+      "parecido"
+     ],
+     [
+      706445,
+      "parecido"
+     ],
+     [
+      2032352,
+      "parecido"
+     ],
+     [
+      1366616,
+      "parecido"
+     ],
+     [
+      2264932,
+      "otro"
+     ],
+     [
+      2266141,
+      "parecido"
+     ],
+     [
+      2282521,
+      "otro"
+     ],
+     [
+      2244896,
+      "otro"
+     ],
+     [
+      1849251,
+      "otro"
+     ],
+     [
+      2212555,
+      "parecido"
+     ],
+     [
+      1925520,
+      "otro"
+     ],
+     [
+      2032928,
+      "otro"
+     ],
+     [
+      2150288,
+      "otro"
+     ],
+     [
+      1939260,
+      "otro"
+     ],
+     [
+      2043182,
+      "otro"
+     ],
+     [
+      1967944,
+      "otro"
+     ],
+     [
+      99158,
+      "otro"
+     ],
+     [
+      2256476,
+      "otro"
+     ],
+     [
+      2169869,
+      "otro"
+     ],
+     [
+      2071796,
+      "otro"
+     ],
+     [
+      2195167,
+      "otro"
+     ],
+     [
+      2231881,
+      "otro"
+     ],
+     [
+      2117786,
+      "otro"
+     ]
+    ],
+    "timing_s": 0.53,
+    "llm_latency_s": [
+     4.96,
+     11.32
+    ]
+   },
+   "v2s_n": 2,
+   "v2s_level": "low"
+  },
+  {
+   "pid": 1411762,
+   "label": "poco",
+   "src": "H-675 #13",
+   "nota": "limpiador de papaya capsulas",
+   "cluster_id": 830793,
+   "title": "limpiador de papaya 60 capsulas",
+   "v1_level": "low",
+   "v1_n": 2,
+   "v1_queries": [
+    "limpiador papaya"
+   ],
+   "v2_level": "low",
+   "v2_n": 1,
+   "v2_queries": [
+    "limpiador piel",
+    "limpiador facial",
+    "limpiador de rostro",
+    "papaya piel"
+   ],
+   "v2_breakdown": {
+    "kind": "function",
+    "method": "llm-judge",
+    "noun": "limpiador de piel",
+    "hook": null,
+    "funcion": "limpiar la piel y eliminar impurezas",
+    "marca": "Dropi",
+    "own_suppliers": 1,
+    "candidates": 30,
+    "lexical_suppliers": 526,
+    "semantic_candidates": 0,
+    "accepted": 1,
+    "labels": {
+     "otro": 29,
+     "mismo": 1
+    },
+    "same_suppliers": 2,
+    "per_query": {
+     "limpiador piel": 4,
+     "limpiador facial": 73,
+     "limpiador de rostro": 417,
+     "papaya piel": 164
+    },
+    "skipped_queries": [],
+    "lower_bound": false,
+    "vote_counts": [
+     [
+      1,
+      0
+     ],
+     [
+      0,
+      0
+     ]
+    ],
+    "rejected_examples": [
+     {
+      "product_id": 118492,
+      "title": "Limpiador de juguetes 60 Ml"
+     },
+     {
+      "product_id": 211596,
+      "title": "Limpiador de Juguetes 60ml"
+     },
+     {
+      "product_id": 2251433,
+      "title": "Limpiador y Abrillantador 60g"
+     },
+     {
+      "product_id": 1827297,
+      "title": "Limpiador De Juguetes Sexuales 60Ml Sen"
+     },
+     {
+      "product_id": 1020527,
+      "title": "Toy Cleaner Limpiador Sen Íntimo 60 ml"
+     }
+    ],
+    "examples": [
+     {
+      "product_id": 2187553,
+      "identity": 43339,
+      "cluster_id": null,
+      "title": "735141- LIMPIADOR BIOAQUA PAPAYA VITAC"
+     }
+    ],
+    "use_mismatch": false,
+    "judged": [
+     [
+      118492,
+      "otro"
+     ],
+     [
+      211596,
+      "otro"
+     ],
+     [
+      2187553,
+      "mismo"
+     ],
+     [
+      2251433,
+      "otro"
+     ],
+     [
+      1827297,
+      "otro"
+     ],
+     [
+      1020527,
+      "otro"
+     ],
+     [
+      505035,
+      "otro"
+     ],
+     [
+      2117331,
+      "otro"
+     ],
+     [
+      2208455,
+      "otro"
+     ],
+     [
+      2183177,
+      "otro"
+     ],
+     [
+      615852,
+      "otro"
+     ],
+     [
+      2015491,
+      "otro"
+     ],
+     [
+      2077585,
+      "otro"
+     ],
+     [
+      145174,
+      "otro"
+     ],
+     [
+      782742,
+      "otro"
+     ],
+     [
+      562486,
+      "otro"
+     ],
+     [
+      763251,
+      "otro"
+     ],
+     [
+      1720441,
+      "otro"
+     ],
+     [
+      2080147,
+      "otro"
+     ],
+     [
+      719733,
+      "otro"
+     ],
+     [
+      1924012,
+      "otro"
+     ],
+     [
+      2031805,
+      "otro"
+     ],
+     [
+      1910537,
+      "otro"
+     ],
+     [
+      2076232,
+      "otro"
+     ],
+     [
+      2190805,
+      "otro"
+     ],
+     [
+      1890955,
+      "otro"
+     ],
+     [
+      873305,
+      "otro"
+     ],
+     [
+      2164772,
+      "otro"
+     ],
+     [
+      2124190,
+      "otro"
+     ],
+     [
+      2162457,
+      "otro"
+     ]
+    ],
+    "timing_s": 0.49,
+    "llm_latency_s": [
+     4.75,
+     10.42
+    ]
+   },
+   "v2s_n": 2,
+   "v2s_level": "low"
+  },
+  {
+   "pid": 1962005,
+   "label": "poco",
+   "src": "H-675 #14",
+   "nota": "semillas de jazmin aromaticas",
+   "cluster_id": 870755,
+   "title": "semillas de jazmin agua luz y mil aromas",
+   "v1_level": "low",
+   "v1_n": 2,
+   "v1_queries": [
+    "semillas jazmin"
+   ],
+   "v2_level": "low",
+   "v2_n": 1,
+   "v2_queries": [
+    "semillas aromaticas",
+    "semillas para ambiente",
+    "semillas aromatizantes",
+    "semillas purificadoras",
+    "aroma ambiente"
+   ],
+   "v2_breakdown": {
+    "kind": "function",
+    "method": "llm-judge",
+    "noun": "semillas aromáticas para ambiente",
+    "hook": null,
+    "funcion": "aromatizar y purificar el ambiente",
+    "marca": "Dropi",
+    "own_suppliers": 1,
+    "candidates": 31,
+    "lexical_suppliers": 280,
+    "semantic_candidates": 1,
+    "accepted": 0,
+    "labels": {
+     "otro": 31
+    },
+    "same_suppliers": 1,
+    "per_query": {
+     "semillas aromaticas": 47,
+     "semillas para ambiente": 124,
+     "semillas aromatizantes": 46,
+     "semillas purificadoras": 209,
+     "aroma ambiente": 10
+    },
+    "skipped_queries": [],
+    "lower_bound": false,
+    "vote_counts": [
+     [
+      0,
+      0
+     ],
+     [
+      0,
+      0
+     ]
+    ],
+    "rejected_examples": [
+     {
+      "product_id": 2262019,
+      "title": "100 Semillas Mix de Flores de colores"
+     },
+     {
+      "product_id": 218522,
+      "title": "Kit de Semillas"
+     },
+     {
+      "product_id": 2199118,
+      "title": "Ampolleta Semillas de Lino"
+     },
+     {
+      "product_id": 2128590,
+      "title": "semilla de calabaza"
+     },
+     {
+      "product_id": 1118919,
+      "title": "Semilla de calabaza"
+     }
+    ],
+    "examples": [],
+    "use_mismatch": false,
+    "judged": [
+     [
+      2262019,
+      "otro"
+     ],
+     [
+      218522,
+      "otro"
+     ],
+     [
+      2199118,
+      "otro"
+     ],
+     [
+      2128590,
+      "otro"
+     ],
+     [
+      1118919,
+      "otro"
+     ],
+     [
+      1983855,
+      "otro"
+     ],
+     [
+      2049848,
+      "otro"
+     ],
+     [
+      2101805,
+      "otro"
+     ],
+     [
+      2236440,
+      "otro"
+     ],
+     [
+      1898148,
+      "otro"
+     ],
+     [
+      2126003,
+      "otro"
+     ],
+     [
+      751566,
+      "otro"
+     ],
+     [
+      2147335,
+      "otro"
+     ],
+     [
+      2057596,
+      "otro"
+     ],
+     [
+      1476147,
+      "otro"
+     ],
+     [
+      2025057,
+      "otro"
+     ],
+     [
+      177975,
+      "otro"
+     ],
+     [
+      201669,
+      "otro"
+     ],
+     [
+      1740545,
+      "otro"
+     ],
+     [
+      2150152,
+      "otro"
+     ],
+     [
+      133345,
+      "otro"
+     ],
+     [
+      2126721,
+      "otro"
+     ],
+     [
+      2189948,
+      "otro"
+     ],
+     [
+      2115388,
+      "otro"
+     ],
+     [
+      1943654,
+      "otro"
+     ],
+     [
+      223998,
+      "otro"
+     ],
+     [
+      1888350,
+      "otro"
+     ],
+     [
+      118537,
+      "otro"
+     ],
+     [
+      2208630,
+      "otro"
+     ],
+     [
+      1752293,
+      "otro"
+     ],
+     [
+      2115202,
+      "otro"
+     ]
+    ],
+    "timing_s": 0.57,
+    "llm_latency_s": [
+     4.69,
+     10.5
+    ]
+   },
+   "v2s_n": 1,
+   "v2s_level": "low"
+  },
+  {
+   "pid": 2009727,
+   "label": "poco",
+   "src": "H-675 #17",
+   "nota": "spray natural alivio de encias",
+   "cluster_id": 878258,
+   "title": "spray natural para alivio de encías",
+   "v1_level": "low",
+   "v1_n": 2,
+   "v1_queries": [
+    "spray alivio"
+   ],
+   "v2_level": "low",
+   "v2_n": 2,
+   "v2_queries": [
+    "spray encias",
+    "alivio encias",
+    "sangrado encias",
+    "encias inflamadas"
+   ],
+   "v2_breakdown": {
+    "kind": "function",
+    "method": "llm-judge",
+    "noun": "spray para encías",
+    "hook": null,
+    "funcion": "aliviar inflamación y sangrado de encías",
+    "marca": "Dropi",
+    "own_suppliers": 1,
+    "candidates": 30,
+    "lexical_suppliers": 133,
+    "semantic_candidates": 0,
+    "accepted": 0,
+    "labels": {
+     "otro": 30
+    },
+    "same_suppliers": 1,
+    "per_query": {
+     "spray encias": 13,
+     "alivio encias": 108,
+     "sangrado encias": 41,
+     "encias inflamadas": 14
+    },
+    "skipped_queries": [],
+    "lower_bound": false,
+    "vote_counts": [
+     [
+      0,
+      0
+     ],
+     [
+      2,
+      0
+     ]
+    ],
+    "rejected_examples": [
+     {
+      "product_id": 538845,
+      "title": "SPRAY ALIVIO PSORIASIS"
+     },
+     {
+      "product_id": 333035,
+      "title": "Lápiz Alivio para hinchazón y picadura"
+     },
+     {
+      "product_id": 2270061,
+      "title": "Parches Para Alivio de la Menopausia"
+     },
+     {
+      "product_id": 2000672,
+      "title": "Rasca Encías Sensorial Para Bebes"
+     },
+     {
+      "product_id": 1912998,
+      "title": "VertigOFF alivia de forma natural"
+     }
+    ],
+    "examples": [],
+    "use_mismatch": false,
+    "judged": [
+     [
+      538845,
+      "otro"
+     ],
+     [
+      333035,
+      "otro"
+     ],
+     [
+      2270061,
+      "otro"
+     ],
+     [
+      2000672,
+      "otro"
+     ],
+     [
+      1912998,
+      "otro"
+     ],
+     [
+      2008111,
+      "otro"
+     ],
+     [
+      366969,
+      "otro"
+     ],
+     [
+      1930228,
+      "otro"
+     ],
+     [
+      414207,
+      "otro"
+     ],
+     [
+      415180,
+      "otro"
+     ],
+     [
+      2002782,
+      "otro"
+     ],
+     [
+      2107048,
+      "otro"
+     ],
+     [
+      10619,
+      "otro"
+     ],
+     [
+      2094490,
+      "otro"
+     ],
+     [
+      1635917,
+      "otro"
+     ],
+     [
+      2265744,
+      "otro"
+     ],
+     [
+      2158511,
+      "otro"
+     ],
+     [
+      1866668,
+      "otro"
+     ],
+     [
+      2204209,
+      "otro"
+     ],
+     [
+      2247462,
+      "otro"
+     ],
+     [
+      1744088,
+      "otro"
+     ],
+     [
+      762901,
+      "otro"
+     ],
+     [
+      1820408,
+      "otro"
+     ],
+     [
+      2204309,
+      "otro"
+     ],
+     [
+      476989,
+      "otro"
+     ],
+     [
+      2165642,
+      "otro"
+     ],
+     [
+      1995899,
+      "otro"
+     ],
+     [
+      1476015,
+      "otro"
+     ],
+     [
+      704103,
+      "otro"
+     ],
+     [
+      2150757,
+      "otro"
+     ]
+    ],
+    "timing_s": 0.55,
+    "llm_latency_s": [
+     5.73,
+     10.39
+    ]
+   },
+   "v2s_n": 1,
+   "v2s_level": "low"
+  },
+  {
+   "pid": 2269433,
+   "label": "lleno",
+   "src": "H-653",
+   "nota": "thyroid support",
+   "cluster_id": 925269,
+   "title": "clean nutra thyroid support tiroide",
+   "v1_level": "saturated",
+   "v1_n": 13,
+   "v1_queries": [
+    "clean nutra",
+    "nutra"
+   ],
+   "v2_level": "low",
+   "v2_n": 2,
+   "v2_queries": [
+    "suplemento tiroideo",
+    "soporte tiroideo",
+    "tiroide natural",
+    "tiroxina suplemento"
+   ],
+   "v2_breakdown": {
+    "kind": "function",
+    "method": "llm-judge",
+    "noun": "suplemento tiroideo",
+    "hook": null,
+    "funcion": "soporte para la función tiroidea",
+    "marca": "Clean Nutra",
+    "own_suppliers": 1,
+    "candidates": 7,
+    "lexical_suppliers": 4,
+    "semantic_candidates": 3,
+    "accepted": 2,
+    "labels": {
+     "mismo": 1,
+     "otro": 5,
+     "parecido": 1
+    },
+    "same_suppliers": 2,
+    "per_query": {
+     "suplemento tiroideo": 2,
+     "soporte tiroideo": 2,
+     "tiroide natural": 2,
+     "tiroxina suplemento": 2
+    },
+    "skipped_queries": [],
+    "lower_bound": false,
+    "vote_counts": [
+     [
+      1,
+      1
+     ],
+     [
+      1,
+      2
+     ]
+    ],
+    "rejected_examples": [
+     {
+      "product_id": 895967,
+      "title": "Tiroides Endocrinología"
+     },
+     {
+      "product_id": 1558762,
+      "title": "Tirosina: Energía y Metabolismo."
+     },
+     {
+      "product_id": 2049271,
+      "title": "CREATINE CLEAN NUTRA"
+     },
+     {
+      "product_id": 2280096,
+      "title": "CREATINE CLEAN NUTRA"
+     },
+     {
+      "product_id": 2176762,
+      "title": "Liver Support Detox Cleanse"
+     }
+    ],
+    "examples": [
+     {
+      "product_id": 2148958,
+      "identity": 660848,
+      "cluster_id": null,
+      "title": "PURE PEAK APOYO DE TIROIDES 60 CAPS"
+     },
+     {
+      "product_id": 2205761,
+      "identity": 833898,
+      "cluster_id": null,
+      "title": "l-tyrosine 500 mg plus seleniium x90 c"
+     }
+    ],
+    "use_mismatch": false,
+    "judged": [
+     [
+      2148958,
+      "mismo"
+     ],
+     [
+      895967,
+      "otro"
+     ],
+     [
+      1558762,
+      "otro"
+     ],
+     [
+      2205761,
+      "parecido"
+     ],
+     [
+      2049271,
+      "otro"
+     ],
+     [
+      2280096,
+      "otro"
+     ],
+     [
+      2176762,
+      "otro"
+     ]
+    ],
+    "timing_s": 0.55,
+    "llm_latency_s": [
+     4.62,
+     7.31
+    ]
+   },
+   "v2s_n": 2,
+   "v2s_level": "low"
+  },
+  {
+   "pid": 2269508,
+   "label": "lleno",
+   "src": "H-653",
+   "nota": "testosterone 15 en 1",
+   "cluster_id": 925287,
+   "title": "micro ingredients testosterone + 15 en 1",
+   "v1_level": null,
+   "v1_n": 1,
+   "v1_queries": [
+    "micro ingredients"
+   ],
+   "v2_level": "saturated",
+   "v2_n": 13,
+   "v2_queries": [
+    "aumentar testosterona",
+    "testosterona natural",
+    "suplemento testosterona",
+    "testosterona hombre",
+    "testosterona masculina"
+   ],
+   "v2_breakdown": {
+    "kind": "function",
+    "method": "llm-judge",
+    "noun": "suplemento para aumentar testosterona",
+    "hook": null,
+    "funcion": "mejorar la fuerza y la energía",
+    "marca": "Micro Ingredients",
+    "own_suppliers": 1,
+    "candidates": 30,
+    "lexical_suppliers": 80,
+    "semantic_candidates": 0,
+    "accepted": 16,
+    "labels": {
+     "mismo": 12,
+     "parecido": 4,
+     "otro": 14
+    },
+    "same_suppliers": 13,
+    "per_query": {
+     "aumentar testosterona": 16,
+     "testosterona natural": 12,
+     "suplemento testosterona": 12,
+     "testosterona hombre": 12,
+     "testosterona masculina": 78
+    },
+    "skipped_queries": [],
+    "lower_bound": false,
+    "vote_counts": [
+     [
+      12,
+      4
+     ],
+     [
+      9,
+      4
+     ]
+    ],
+    "rejected_examples": [
+     {
+      "product_id": 2207880,
+      "title": "Masturbador Masculino 2 En 1 MAS029"
+     },
+     {
+      "product_id": 1712718,
+      "title": "POTENCIADOR SEXUAL MASCULINO 500 ML"
+     },
+     {
+      "product_id": 2265858,
+      "title": "SEVEN 7 POTENCIA MASCULINA MACA 500 ML"
+     },
+     {
+      "product_id": 1863185,
+      "title": "COMBO (2) FEROMONAS MASCULINAS"
+     },
+     {
+      "product_id": 1760527,
+      "title": "Suplemento Libido Masculino Mujer - Uni"
+     }
+    ],
+    "examples": [
+     {
+      "product_id": 2199987,
+      "identity": 833801,
+      "cluster_id": null,
+      "title": "PROTEINA TESTOSTERONA + OBSEQUIO"
+     },
+     {
+      "product_id": 1917374,
+      "identity": 21472,
+      "cluster_id": null,
+      "title": "Turkesterone Testosterone + Ejercitador"
+     },
+     {
+      "product_id": 1725073,
+      "identity": 287942,
+      "cluster_id": null,
+      "title": "30ML ONE MILLION MASCULINA X 1"
+     },
+     {
+      "product_id": 1558804,
+      "identity": 269509,
+      "cluster_id": null,
+      "title": "Mens Plus: Potencia Masculina"
+     },
+     {
+      "product_id": 2236041,
+      "identity": 819932,
+      "cluster_id": null,
+      "title": "METHYL TESTOSTERONE WESCOTT 25MG 100 TAB"
+     }
+    ],
+    "use_mismatch": false,
+    "judged": [
+     [
+      2199987,
+      "mismo"
+     ],
+     [
+      1917374,
+      "parecido"
+     ],
+     [
+      1725073,
+      "mismo"
+     ],
+     [
+      2207880,
+      "otro"
+     ],
+     [
+      1558804,
+      "mismo"
+     ],
+     [
+      2236041,
+      "mismo"
+     ],
+     [
+      1940794,
+      "mismo"
+     ],
+     [
+      2233938,
+      "mismo"
+     ],
+     [
+      1712718,
+      "otro"
+     ],
+     [
+      1986483,
+      "mismo"
+     ],
+     [
+      2231499,
+      "mismo"
+     ],
+     [
+      2151686,
+      "mismo"
+     ],
+     [
+      2265858,
+      "otro"
+     ],
+     [
+      1863185,
+      "otro"
+     ],
+     [
+      2097345,
+      "parecido"
+     ],
+     [
+      1043786,
+      "parecido"
+     ],
+     [
+      1901420,
+      "parecido"
+     ],
+     [
+      1760527,
+      "otro"
+     ],
+     [
+      2018961,
+      "otro"
+     ],
+     [
+      920865,
+      "otro"
+     ],
+     [
+      2124465,
+      "otro"
+     ],
+     [
+      1867149,
+      "otro"
+     ],
+     [
+      1732900,
+      "otro"
+     ],
+     [
+      1998392,
+      "otro"
+     ],
+     [
+      2215424,
+      "mismo"
+     ],
+     [
+      1878989,
+      "mismo"
+     ],
+     [
+      2256616,
+      "mismo"
+     ],
+     [
+      1913465,
+      "otro"
+     ],
+     [
+      2163481,
+      "otro"
+     ],
+     [
+      423696,
+      "otro"
+     ]
+    ],
+    "timing_s": 0.53,
+    "llm_latency_s": [
+     4.41,
+     10.34
+    ]
+   },
+   "v2s_n": 13,
+   "v2s_level": "saturated"
+  },
+  {
+   "pid": 2146601,
+   "label": "lleno",
+   "src": "H-653",
+   "nota": "Rainbow Light multivitaminico",
+   "cluster_id": 899249,
+   "title": "rainbow 90 capsules regalo obsequio",
+   "v1_level": null,
+   "v1_n": 2,
+   "v1_queries": [
+    "rainbow capsules"
+   ],
+   "v2_level": "high",
+   "v2_n": 7,
+   "v2_queries": [
+    "suplemento vitaminico",
+    "vitaminas hombre",
+    "suplemento salud",
+    "vitaminas para hombre",
+    "suplemento energetico",
+    "vitaminas masculinas"
+   ],
+   "v2_breakdown": {
+    "kind": "function",
+    "method": "llm-judge",
+    "noun": "suplemento vitamínico para hombre",
+    "hook": null,
+    "funcion": "mejorar la salud general y energía",
+    "marca": "Rainbow",
+    "own_suppliers": 2,
+    "candidates": 40,
+    "lexical_suppliers": 326,
+    "semantic_candidates": 10,
+    "accepted": 8,
+    "labels": {
+     "parecido": 5,
+     "otro": 32,
+     "mismo": 3
+    },
+    "same_suppliers": 5,
+    "per_query": {
+     "suplemento vitaminico": 229,
+     "vitaminas hombre": 236,
+     "suplemento salud": 86,
+     "vitaminas para hombre": 236,
+     "suplemento energetico": 10,
+     "vitaminas masculinas": 282
+    },
+    "skipped_queries": [],
+    "lower_bound": false,
+    "vote_counts": [
+     [
+      3,
+      5
+     ],
+     [
+      4,
+      1
+     ]
+    ],
+    "rejected_examples": [
+     {
+      "product_id": 2176444,
+      "title": "Suplemento Alpha Lipoic 90 Cap 600 Mg"
+     },
+     {
+      "product_id": 2109485,
+      "title": "ZOOONE X 90 CAPS Suplemento para ojos"
+     },
+     {
+      "product_id": 2138023,
+      "title": "Suplemento Clearstem Antiacne 90 Capsula"
+     },
+     {
+      "product_id": 2026958,
+      "title": "VITAMINA C LIPOSOMAL - 90 Cápsulas"
+     },
+     {
+      "product_id": 2104671,
+      "title": "Vitaminas E perlas 90"
+     }
+    ],
+    "examples": [
+     {
+      "product_id": 2214384,
+      "identity": 651177,
+      "cluster_id": null,
+      "title": "RAINBOW LIGHT WOMENS ONE + MULTIVITAMIN"
+     },
+     {
+      "product_id": 2078764,
+      "identity": 777030,
+      "cluster_id": null,
+      "title": "VITAMINA C LIPOSOMAL x90 CAP + OBSEQUIO"
+     },
+     {
+      "product_id": 2207541,
+      "identity": 395382,
+      "cluster_id": null,
+      "title": "MULTIVITAMINICO PLATINUM 90 TABLETS"
+     },
+     {
+      "product_id": 2206084,
+      "identity": 833898,
+      "cluster_id": null,
+      "title": "eye vitamin & mineral x90 caps. zooone"
+     },
+     {
+      "product_id": 2244514,
+      "identity": 862580,
+      "cluster_id": null,
+      "title": "MULTIVITAMINICO RAINBOW COMBO X2 H/M"
+     }
+    ],
+    "use_mismatch": false,
+    "judged": [
+     [
+      2214384,
+      "parecido"
+     ],
+     [
+      2078764,
+      "parecido"
+     ],
+     [
+      2176444,
+      "otro"
+     ],
+     [
+      2109485,
+      "otro"
+     ],
+     [
+      2138023,
+      "otro"
+     ],
+     [
+      2026958,
+      "otro"
+     ],
+     [
+      2104671,
+      "otro"
+     ],
+     [
+      2019457,
+      "otro"
+     ],
+     [
+      2207541,
+      "parecido"
+     ],
+     [
+      2206084,
+      "parecido"
+     ],
+     [
+      2244514,
+      "parecido"
+     ],
+     [
+      1938537,
+      "otro"
+     ],
+     [
+      2104228,
+      "otro"
+     ],
+     [
+      2252753,
+      "otro"
+     ],
+     [
+      2008955,
+      "otro"
+     ],
+     [
+      2139870,
+      "otro"
+     ],
+     [
+      2220797,
+      "otro"
+     ],
+     [
+      2258950,
+      "otro"
+     ],
+     [
+      1860184,
+      "otro"
+     ],
+     [
+      2265510,
+      "mismo"
+     ],
+     [
+      1847785,
+      "otro"
+     ],
+     [
+      2194257,
+      "otro"
+     ],
+     [
+      1952830,
+      "mismo"
+     ],
+     [
+      1921598,
+      "otro"
+     ],
+     [
+      1963260,
+      "otro"
+     ],
+     [
+      2178467,
+      "otro"
+     ],
+     [
+      2242693,
+      "otro"
+     ],
+     [
+      1696628,
+      "otro"
+     ],
+     [
+      2103744,
+      "otro"
+     ],
+     [
+      2149051,
+      "otro"
+     ],
+     [
+      2164920,
+      "otro"
+     ],
+     [
+      2244539,
+      "otro"
+     ],
+     [
+      828973,
+      "otro"
+     ],
+     [
+      1964126,
+      "mismo"
+     ],
+     [
+      1861295,
+      "otro"
+     ],
+     [
+      2154945,
+      "otro"
+     ],
+     [
+      2175215,
+      "otro"
+     ],
+     [
+      1995547,
+      "otro"
+     ],
+     [
+      1709631,
+      "otro"
+     ],
+     [
+      1885941,
+      "otro"
+     ]
+    ],
+    "timing_s": 0.53,
+    "llm_latency_s": [
+     4.8,
+     12.63
+    ]
+   },
+   "v2s_n": 5,
+   "v2s_level": "mid"
+  },
+  {
+   "pid": 2181660,
+   "label": "lleno",
+   "src": "H-653",
+   "nota": "Colla Smile colageno",
+   "cluster_id": 905953,
+   "title": "colla smile collagen powder 60ml",
+   "v1_level": "low",
+   "v1_n": 2,
+   "v1_queries": [
+    "colla collagen"
+   ],
+   "v2_level": "mid",
+   "v2_n": 6,
+   "v2_queries": [
+    "colageno mujer",
+    "colageno para piel",
+    "colageno cabello",
+    "colageno uñas",
+    "collagen powder",
+    "colageno"
+   ],
+   "v2_breakdown": {
+    "kind": "function",
+    "method": "llm-judge",
+    "noun": "suplemento de colágeno para mujer",
+    "hook": null,
+    "funcion": "mejorar la piel, cabello y uñas",
+    "marca": "Colla",
+    "own_suppliers": 2,
+    "candidates": 30,
+    "lexical_suppliers": 752,
+    "semantic_candidates": 0,
+    "accepted": 6,
+    "labels": {
+     "mismo": 2,
+     "parecido": 4,
+     "otro": 24
+    },
+    "same_suppliers": 4,
+    "per_query": {
+     "colageno mujer": 264,
+     "colageno para piel": 3,
+     "colageno cabello": 591,
+     "colageno uñas": 560,
+     "collagen powder": 1,
+     "colageno": 264
+    },
+    "skipped_queries": [],
+    "lower_bound": false,
+    "vote_counts": [
+     [
+      2,
+      4
+     ],
+     [
+      4,
+      3
+     ]
+    ],
+    "rejected_examples": [
+     {
+      "product_id": 1844384,
+      "title": "Mascarilla hidratante con colágeno"
+     },
+     {
+      "product_id": 2142929,
+      "title": "Mascarilla de Colágeno para Labios"
+     },
+     {
+      "product_id": 1828210,
+      "title": "ALOE VERA COLAGENO FACIAL X 60"
+     },
+     {
+      "product_id": 1805556,
+      "title": "COLAGENO X 60 GOMAS"
+     },
+     {
+      "product_id": 1884578,
+      "title": "Aloe Vera Colágeno facial x 60"
+     }
+    ],
+    "examples": [
+     {
+      "product_id": 2206022,
+      "identity": 833898,
+      "cluster_id": null,
+      "title": "crema colageno x60 gr botanica face"
+     },
+     {
+      "product_id": 1847634,
+      "identity": 47,
+      "cluster_id": null,
+      "title": "BEAUTY BLOOM COLAGENO CHOCOLATE 600GR"
+     },
+     {
+      "product_id": 1632692,
+      "identity": 4203,
+      "cluster_id": null,
+      "title": "SERUM DE COLAGENO"
+     },
+     {
+      "product_id": 1976643,
+      "identity": 111111,
+      "cluster_id": null,
+      "title": "PASTILLAS COLAGENO 60 CAPSULA -64000 MCG"
+     },
+     {
+      "product_id": 1961031,
+      "identity": 5935,
+      "cluster_id": null,
+      "title": "Cápsulas de Colágeno"
+     }
+    ],
+    "use_mismatch": false,
+    "judged": [
+     [
+      2206022,
+      "mismo"
+     ],
+     [
+      1847634,
+      "parecido"
+     ],
+     [
+      1844384,
+      "otro"
+     ],
+     [
+      2142929,
+      "otro"
+     ],
+     [
+      1632692,
+      "parecido"
+     ],
+     [
+      1828210,
+      "otro"
+     ],
+     [
+      1805556,
+      "otro"
+     ],
+     [
+      1976643,
+      "mismo"
+     ],
+     [
+      1884578,
+      "otro"
+     ],
+     [
+      416098,
+      "otro"
+     ],
+     [
+      1607856,
+      "otro"
+     ],
+     [
+      98993,
+      "otro"
+     ],
+     [
+      1961031,
+      "parecido"
+     ],
+     [
+      1875771,
+      "otro"
+     ],
+     [
+      1171613,
+      "otro"
+     ],
+     [
+      2111060,
+      "otro"
+     ],
+     [
+      572305,
+      "otro"
+     ],
+     [
+      2124484,
+      "parecido"
+     ],
+     [
+      1111592,
+      "otro"
+     ],
+     [
+      2102063,
+      "otro"
+     ],
+     [
+      2074390,
+      "otro"
+     ],
+     [
+      1672072,
+      "otro"
+     ],
+     [
+      2121255,
+      "otro"
+     ],
+     [
+      984576,
+      "otro"
+     ],
+     [
+      901794,
+      "otro"
+     ],
+     [
+      2183916,
+      "otro"
+     ],
+     [
+      2173718,
+      "otro"
+     ],
+     [
+      613010,
+      "otro"
+     ],
+     [
+      2056377,
+      "otro"
+     ],
+     [
+      2105531,
+      "otro"
+     ]
+    ],
+    "timing_s": 0.51,
+    "llm_latency_s": [
+     4.9,
+     10.37
+    ]
+   },
+   "v2s_n": 4,
+   "v2s_level": "mid"
+  },
+  {
+   "pid": 2273152,
+   "label": "lleno",
+   "src": "H-653",
+   "nota": "yeast infection",
+   "cluster_id": 926247,
+   "title": "yeast infection carmelie",
+   "v1_level": null,
+   "v1_n": 1,
+   "v1_queries": [
+    "yeast infection"
+   ],
+   "v2_level": "high",
+   "v2_n": 9,
+   "v2_queries": [
+    "crema infeccion fungica",
+    "crema antifungica vagina",
+    "tratamiento infeccion vaginal",
+    "crema antifungica"
+   ],
+   "v2_breakdown": {
+    "kind": "function",
+    "method": "llm-judge",
+    "noun": "crema para infecciones fúngicas",
+    "hook": null,
+    "funcion": "tratar infecciones fúngicas en la vagina",
+    "marca": "Carmelie",
+    "own_suppliers": 1,
+    "candidates": 30,
+    "lexical_suppliers": 60,
+    "semantic_candidates": 0,
+    "accepted": 21,
+    "labels": {
+     "mismo": 1,
+     "parecido": 20,
+     "otro": 9
+    },
+    "same_suppliers": 2,
+    "per_query": {
+     "crema infeccion fungica": 2,
+     "crema antifungica vagina": 18,
+     "tratamiento infeccion vaginal": 49,
+     "crema antifungica": 0
+    },
+    "skipped_queries": [],
+    "lower_bound": false,
+    "vote_counts": [
+     [
+      1,
+      20
+     ],
+     [
+      4,
+      2
+     ]
+    ],
+    "rejected_examples": [
+     {
+      "product_id": 237699,
+      "title": "Bolas Vaginales"
+     },
+     {
+      "product_id": 2011158,
+      "title": "Hidratante Vaginal Íntimo"
+     },
+     {
+      "product_id": 2001568,
+      "title": "Vagina sarah"
+     },
+     {
+      "product_id": 74996,
+      "title": "Vagina masturbadora"
+     },
+     {
+      "product_id": 1830335,
+      "title": "lubricante vaginal"
+     }
+    ],
+    "examples": [
+     {
+      "product_id": 2009218,
+      "identity": 120213,
+      "cluster_id": null,
+      "title": "vaginal probiotic con caja X60CAPS"
+     },
+     {
+      "product_id": 2168964,
+      "identity": 290771,
+      "cluster_id": null,
+      "title": "Probióticos Vaginales Fem  OTR060"
+     },
+     {
+      "product_id": 2090827,
+      "identity": 645402,
+      "cluster_id": null,
+      "title": "Uro probiotico vaginal - caja"
+     },
+     {
+      "product_id": 2121356,
+      "identity": 651177,
+      "cluster_id": null,
+      "title": "HERAURÈ VAGINAL PROBIOTIC"
+     },
+     {
+      "product_id": 2116473,
+      "identity": 835301,
+      "cluster_id": null,
+      "title": "Vaginal Probiotic"
+     }
+    ],
+    "use_mismatch": false,
+    "judged": [
+     [
+      2009218,
+      "mismo"
+     ],
+     [
+      2168964,
+      "parecido"
+     ],
+     [
+      2090827,
+      "parecido"
+     ],
+     [
+      2121356,
+      "parecido"
+     ],
+     [
+      2116473,
+      "parecido"
+     ],
+     [
+      2240788,
+      "parecido"
+     ],
+     [
+      2009671,
+      "parecido"
+     ],
+     [
+      2137423,
+      "parecido"
+     ],
+     [
+      237699,
+      "otro"
+     ],
+     [
+      2011158,
+      "otro"
+     ],
+     [
+      1988060,
+      "parecido"
+     ],
+     [
+      2001568,
+      "otro"
+     ],
+     [
+      2166073,
+      "parecido"
+     ],
+     [
+      1635335,
+      "parecido"
+     ],
+     [
+      74996,
+      "otro"
+     ],
+     [
+      1830335,
+      "otro"
+     ],
+     [
+      1501629,
+      "parecido"
+     ],
+     [
+      1511782,
+      "parecido"
+     ],
+     [
+      1712204,
+      "parecido"
+     ],
+     [
+      1899330,
+      "parecido"
+     ],
+     [
+      2138195,
+      "parecido"
+     ],
+     [
+      1830568,
+      "parecido"
+     ],
+     [
+      1984219,
+      "parecido"
+     ],
+     [
+      1059195,
+      "otro"
+     ],
+     [
+      1510833,
+      "parecido"
+     ],
+     [
+      1739656,
+      "parecido"
+     ],
+     [
+      1929890,
+      "parecido"
+     ],
+     [
+      848269,
+      "otro"
+     ],
+     [
+      652078,
+      "otro"
+     ],
+     [
+      2172905,
+      "otro"
+     ]
+    ],
+    "timing_s": 0.54,
+    "llm_latency_s": [
+     5.28,
+     10.38
+    ]
+   },
+   "v2s_n": 2,
+   "v2s_level": "low"
+  },
+  {
+   "pid": 1847935,
+   "label": "lleno",
+   "src": "H-653",
+   "nota": "hair + Bigvital",
+   "cluster_id": 853858,
+   "title": "hair + bigvital",
+   "v1_level": "saturated",
+   "v1_n": 87,
+   "v1_queries": [
+    "hair"
+   ],
+   "v2_level": "low",
+   "v2_n": 3,
+   "v2_queries": [
+    "suplemento cabello",
+    "crecimiento cabello",
+    "fortalecer pelo",
+    "biotina cabello",
+    "suplemento pelo"
+   ],
+   "v2_breakdown": {
+    "kind": "function",
+    "method": "llm-judge",
+    "noun": "suplemento para cabello",
+    "hook": null,
+    "funcion": "fortalecer el cabello y promover el crecimiento",
+    "marca": "Bigvital",
+    "own_suppliers": 1,
+    "candidates": 30,
+    "lexical_suppliers": 557,
+    "semantic_candidates": 0,
+    "accepted": 5,
+    "labels": {
+     "mismo": 1,
+     "parecido": 4,
+     "otro": 25
+    },
+    "same_suppliers": 2,
+    "per_query": {
+     "suplemento cabello": 371,
+     "crecimiento cabello": 25,
+     "fortalecer pelo": 272,
+     "biotina cabello": 430,
+     "suplemento pelo": 264
+    },
+    "skipped_queries": [],
+    "lower_bound": false,
+    "vote_counts": [
+     [
+      1,
+      4
+     ],
+     [
+      2,
+      1
+     ]
+    ],
+    "rejected_examples": [
+     {
+      "product_id": 2046615,
+      "title": "KIT SEPILLO PARA EL CABELLO X2"
+     },
+     {
+      "product_id": 125290,
+      "title": "CLIP INVISIBLE PARA EL CABELLO x 2"
+     },
+     {
+      "product_id": 2183726,
+      "title": "DUO CABELLO Y CUERPO"
+     },
+     {
+      "product_id": 1807028,
+      "title": "combo catnip x2+cepillo quita pelo"
+     },
+     {
+      "product_id": 2116129,
+      "title": "PEINE+EXTRACTOR DE PELO+SPRAY"
+     }
+    ],
+    "examples": [
+     {
+      "product_id": 1878999,
+      "identity": 454816,
+      "cluster_id": null,
+      "title": "HAIR + SUPLEMENTO PARA EL CABELLO"
+     },
+     {
+      "product_id": 1006961,
+      "identity": 197931,
+      "cluster_id": null,
+      "title": "Labial de cabello + Peine plancha"
+     },
+     {
+      "product_id": 2208578,
+      "identity": 833801,
+      "cluster_id": null,
+      "title": "SHAMPOO MINOXIDIL + BIOTINA"
+     },
+     {
+      "product_id": 2214886,
+      "identity": 47,
+      "cluster_id": null,
+      "title": "BIOTINA MAX+COLÁGENO WINDBOSS x2"
+     },
+     {
+      "product_id": 2207513,
+      "identity": 608238,
+      "cluster_id": null,
+      "title": "BIOTINE MAX+ COLLAGEN"
+     }
+    ],
+    "use_mismatch": false,
+    "judged": [
+     [
+      1878999,
+      "mismo"
+     ],
+     [
+      1006961,
+      "parecido"
+     ],
+     [
+      2046615,
+      "otro"
+     ],
+     [
+      125290,
+      "otro"
+     ],
+     [
+      2183726,
+      "otro"
+     ],
+     [
+      2208578,
+      "parecido"
+     ],
+     [
+      2214886,
+      "parecido"
+     ],
+     [
+      2207513,
+      "parecido"
+     ],
+     [
+      1807028,
+      "otro"
+     ],
+     [
+      2116129,
+      "otro"
+     ],
+     [
+      1627965,
+      "otro"
+     ],
+     [
+      2071833,
+      "otro"
+     ],
+     [
+      2008316,
+      "otro"
+     ],
+     [
+      831220,
+      "otro"
+     ],
+     [
+      1830171,
+      "otro"
+     ],
+     [
+      431989,
+      "otro"
+     ],
+     [
+      2080144,
+      "otro"
+     ],
+     [
+      2043685,
+      "otro"
+     ],
+     [
+      2044478,
+      "otro"
+     ],
+     [
+      930484,
+      "otro"
+     ],
+     [
+      911684,
+      "otro"
+     ],
+     [
+      1800859,
+      "otro"
+     ],
+     [
+      1509200,
+      "otro"
+     ],
+     [
+      1988465,
+      "otro"
+     ],
+     [
+      2137311,
+      "otro"
+     ],
+     [
+      1904447,
+      "otro"
+     ],
+     [
+      2226466,
+      "otro"
+     ],
+     [
+      2233291,
+      "otro"
+     ],
+     [
+      871341,
+      "otro"
+     ],
+     [
+      2040774,
+      "otro"
+     ]
+    ],
+    "timing_s": 0.51,
+    "llm_latency_s": [
+     4.82,
+     10.03
+    ]
+   },
+   "v2s_n": 2,
+   "v2s_level": "low"
+  },
+  {
+   "pid": 2174929,
+   "label": "lleno",
+   "src": "H-653",
+   "nota": "detox digestivo",
+   "cluster_id": 904738,
+   "title": "detox digestivo estreñimiento",
+   "v1_level": "low",
+   "v1_n": 3,
+   "v1_queries": [
+    "detox digestivo"
+   ],
+   "v2_level": "saturated",
+   "v2_n": 21,
+   "v2_queries": [
+    "suplemento digestivo",
+    "aliviar estreñimiento",
+    "probiotico estreñimiento",
+    "digestivo natural"
+   ],
+   "v2_breakdown": {
+    "kind": "function",
+    "method": "llm-judge",
+    "noun": "suplemento digestivo",
+    "hook": null,
+    "funcion": "mejorar la digestión y aliviar el estreñimiento",
+    "marca": "Dropi",
+    "own_suppliers": 1,
+    "candidates": 31,
+    "lexical_suppliers": 221,
+    "semantic_candidates": 1,
+    "accepted": 26,
+    "labels": {
+     "mismo": 6,
+     "parecido": 20,
+     "otro": 5
+    },
+    "same_suppliers": 7,
+    "per_query": {
+     "suplemento digestivo": 27,
+     "aliviar estreñimiento": 120,
+     "probiotico estreñimiento": 202,
+     "digestivo natural": 27
+    },
+    "skipped_queries": [],
+    "lower_bound": true,
+    "vote_counts": [
+     [
+      6,
+      20
+     ],
+     [
+      22,
+      5
+     ]
+    ],
+    "rejected_examples": [
+     {
+      "product_id": 223822,
+      "title": "PARCHE DIGESTIVO (  DOLOR DE ESTOMAGO )"
+     },
+     {
+      "product_id": 2033188,
+      "title": "V007 LIMPIADOR HEPATICO Y DIGESTIVO"
+     },
+     {
+      "product_id": 2233424,
+      "title": "ANTI HEMORROIDES+ENZIMAS DIGESTIVAS"
+     },
+     {
+      "product_id": 1842912,
+      "title": "Aliviar Tensión Presión Del Oído DDD"
+     },
+     {
+      "product_id": 2116505,
+      "title": "DETOX"
+     }
+    ],
+    "examples": [
+     {
+      "product_id": 2223867,
+      "identity": 12814,
+      "cluster_id": null,
+      "title": "ADIOS ESTREÑIMIENTO - ACTIVA DIGESTION"
+     },
+     {
+      "product_id": 1248775,
+      "identity": 917,
+      "cluster_id": null,
+      "title": "Colon Detox Limpieza y Alivio Digestivo"
+     },
+     {
+      "product_id": 1260945,
+      "identity": 248350,
+      "cluster_id": null,
+      "title": "Colon Detox Limpieza y Alivio Digestivo"
+     },
+     {
+      "product_id": 2227032,
+      "identity": 35040,
+      "cluster_id": null,
+      "title": "DIGESTIVE ENZYMES"
+     },
+     {
+      "product_id": 2037651,
+      "identity": 197958,
+      "cluster_id": null,
+      "title": "🧬 DIGESTIVE ENZYMES"
+     }
+    ],
+    "use_mismatch": false,
+    "judged": [
+     [
+      2223867,
+      "mismo"
+     ],
+     [
+      1248775,
+      "mismo"
+     ],
+     [
+      1260945,
+      "mismo"
+     ],
+     [
+      2227032,
+      "parecido"
+     ],
+     [
+      2037651,
+      "parecido"
+     ],
+     [
+      2155937,
+      "parecido"
+     ],
+     [
+      2246369,
+      "parecido"
+     ],
+     [
+      1997120,
+      "parecido"
+     ],
+     [
+      2048503,
+      "parecido"
+     ],
+     [
+      2229699,
+      "parecido"
+     ],
+     [
+      393046,
+      "mismo"
+     ],
+     [
+      1631912,
+      "mismo"
+     ],
+     [
+      206050,
+      "mismo"
+     ],
+     [
+      223822,
+      "otro"
+     ],
+     [
+      2033188,
+      "otro"
+     ],
+     [
+      2128740,
+      "parecido"
+     ],
+     [
+      2233424,
+      "otro"
+     ],
+     [
+      2230187,
+      "parecido"
+     ],
+     [
+      1986506,
+      "parecido"
+     ],
+     [
+      2138942,
+      "parecido"
+     ],
+     [
+      2133014,
+      "parecido"
+     ],
+     [
+      2104713,
+      "parecido"
+     ],
+     [
+      70160,
+      "parecido"
+     ],
+     [
+      1749575,
+      "parecido"
+     ],
+     [
+      2238938,
+      "parecido"
+     ],
+     [
+      1879899,
+      "parecido"
+     ],
+     [
+      34195,
+      "parecido"
+     ],
+     [
+      2182965,
+      "parecido"
+     ],
+     [
+      1615699,
+      "parecido"
+     ],
+     [
+      1842912,
+      "otro"
+     ],
+     [
+      2116505,
+      "otro"
+     ]
+    ],
+    "timing_s": 0.55,
+    "llm_latency_s": [
+     4.5,
+     12.31
+    ]
+   },
+   "v2s_n": 7,
+   "v2s_level": "high"
+  },
+  {
+   "pid": 1656357,
+   "label": "lleno",
+   "src": "H-653",
+   "nota": "magnesio L-treonato",
+   "cluster_id": 839535,
+   "title": "magnesio l-threonato satoomi",
+   "v1_level": "mid",
+   "v1_n": 4,
+   "v1_queries": [
+    "magnesio threonato",
+    "threonato"
+   ],
+   "v2_level": "high",
+   "v2_n": 9,
+   "v2_queries": [
+    "magnesio",
+    "magnesio l treonato",
+    "magnesio suplemento",
+    "magnesio l threonato",
+    "magnesio para nervios",
+    "magnesio para musculos"
+   ],
+   "v2_breakdown": {
+    "kind": "function",
+    "method": "llm-judge",
+    "noun": "suplemento magnesio",
+    "hook": null,
+    "funcion": "mejorar la salud muscular y nerviosa",
+    "marca": "Satoomi",
+    "own_suppliers": 1,
+    "candidates": 30,
+    "lexical_suppliers": 164,
+    "semantic_candidates": 0,
+    "accepted": 5,
+    "labels": {
+     "mismo": 2,
+     "parecido": 3,
+     "otro": 25
+    },
+    "same_suppliers": 3,
+    "per_query": {
+     "magnesio": 155,
+     "magnesio l treonato": 2,
+     "magnesio suplemento": 155,
+     "magnesio l threonato": 2,
+     "magnesio para nervios": 155,
+     "magnesio para musculos": 164
+    },
+    "skipped_queries": [],
+    "lower_bound": false,
+    "vote_counts": [
+     [
+      2,
+      3
+     ],
+     [
+      4,
+      18
+     ]
+    ],
+    "rejected_examples": [
+     {
+      "product_id": 1115547,
+      "title": "magnesio"
+     },
+     {
+      "product_id": 2211593,
+      "title": "magnesio"
+     },
+     {
+      "product_id": 1947344,
+      "title": "Taurato de magnesio - Biowell"
+     },
+     {
+      "product_id": 2082857,
+      "title": "Magnesio potasio"
+     },
+     {
+      "product_id": 2278796,
+      "title": "THORNE MAGNESIUM"
+     }
+    ],
+    "examples": [
+     {
+      "product_id": 1621184,
+      "identity": 284948,
+      "cluster_id": null,
+      "title": "L-Treonato Magnesio 666mg x 30 caps"
+     },
+     {
+      "product_id": 1962816,
+      "identity": 480941,
+      "cluster_id": null,
+      "title": "GLICINATO DE MAGNESIO SATOOMI"
+     },
+     {
+      "product_id": 2205862,
+      "identity": 833898,
+      "cluster_id": null,
+      "title": "treonato de magnesio x245 gr bendita m"
+     },
+     {
+      "product_id": 1825164,
+      "identity": 366548,
+      "cluster_id": null,
+      "title": "GLICINATO DE MAGNESIO 1100 MG SATOOMI"
+     },
+     {
+      "product_id": 1916517,
+      "identity": 25788,
+      "cluster_id": null,
+      "title": "Magnesio y melatonina"
+     }
+    ],
+    "use_mismatch": false,
+    "judged": [
+     [
+      1621184,
+      "mismo"
+     ],
+     [
+      1962816,
+      "parecido"
+     ],
+     [
+      2205862,
+      "mismo"
+     ],
+     [
+      1825164,
+      "parecido"
+     ],
+     [
+      1115547,
+      "otro"
+     ],
+     [
+      2211593,
+      "otro"
+     ],
+     [
+      1916517,
+      "parecido"
+     ],
+     [
+      1947344,
+      "otro"
+     ],
+     [
+      2082857,
+      "otro"
+     ],
+     [
+      2278796,
+      "otro"
+     ],
+     [
+      1896281,
+      "otro"
+     ],
+     [
+      2071881,
+      "otro"
+     ],
+     [
+      1998171,
+      "otro"
+     ],
+     [
+      2111314,
+      "otro"
+     ],
+     [
+      2090606,
+      "otro"
+     ],
+     [
+      2229765,
+      "otro"
+     ],
+     [
+      289774,
+      "otro"
+     ],
+     [
+      2103799,
+      "otro"
+     ],
+     [
+      2133227,
+      "otro"
+     ],
+     [
+      2161949,
+      "otro"
+     ],
+     [
+      2208688,
+      "otro"
+     ],
+     [
+      2272212,
+      "otro"
+     ],
+     [
+      2227293,
+      "otro"
+     ],
+     [
+      2271645,
+      "otro"
+     ],
+     [
+      2163147,
+      "otro"
+     ],
+     [
+      1694940,
+      "otro"
+     ],
+     [
+      2129899,
+      "otro"
+     ],
+     [
+      1422806,
+      "otro"
+     ],
+     [
+      1672615,
+      "otro"
+     ],
+     [
+      1741235,
+      "otro"
+     ]
+    ],
+    "timing_s": 0.52,
+    "llm_latency_s": [
+     5.02,
+     10.29
+    ]
+   },
+   "v2s_n": 3,
+   "v2s_level": "low"
+  },
+  {
+   "pid": 2213871,
+   "label": "lleno",
+   "src": "H-653",
+   "nota": "yacon 500 ml",
+   "cluster_id": 912733,
+   "title": "yacón 500ml",
+   "v1_level": "mid",
+   "v1_n": 5,
+   "v1_queries": [
+    "yacon"
+   ],
+   "v2_level": "mid",
+   "v2_n": 5,
+   "v2_queries": [
+    "bebida yacon",
+    "raiz yacon",
+    "yacon natural",
+    "yacon hidratacion",
+    "yacon digestivo"
+   ],
+   "v2_breakdown": {
+    "kind": "function",
+    "method": "llm-judge",
+    "noun": "bebida natural para adultos",
+    "hook": null,
+    "funcion": "hidratar y mejorar el sistema digestivo",
+    "marca": "Dropi",
+    "own_suppliers": 1,
+    "candidates": 31,
+    "lexical_suppliers": 80,
+    "semantic_candidates": 1,
+    "accepted": 7,
+    "labels": {
+     "mismo": 1,
+     "parecido": 6,
+     "otro": 24
+    },
+    "same_suppliers": 2,
+    "per_query": {
+     "bebida yacon": 4,
+     "raiz yacon": 18,
+     "yacon natural": 4,
+     "yacon hidratacion": 43,
+     "yacon digestivo": 31
+    },
+    "skipped_queries": [],
+    "lower_bound": false,
+    "vote_counts": [
+     [
+      1,
+      6
+     ],
+     [
+      1,
+      9
+     ]
+    ],
+    "rejected_examples": [
+     {
+      "product_id": 1467231,
+      "title": "Rinse máxima hidratación coco 500 ml"
+     },
+     {
+      "product_id": 1926101,
+      "title": "CREMA CORPORAL HIDRATACION INTENSA x500g"
+     },
+     {
+      "product_id": 1983808,
+      "title": "MASCARILLA DE HIDRATACIÓN ML"
+     },
+     {
+      "product_id": 2182965,
+      "title": "FIBERMAX FIBRA DIGESTIVA 500 g"
+     },
+     {
+      "product_id": 2244621,
+      "title": "Tratamiento  Bluepet – Hidratación 550ml"
+     }
+    ],
+    "examples": [
+     {
+      "product_id": 1688534,
+      "identity": 479682,
+      "cluster_id": null,
+      "title": "yacon 360 ml"
+     },
+     {
+      "product_id": 2205776,
+      "identity": 833898,
+      "cluster_id": null,
+      "title": "yacon root 500 mg cap x90 naturally"
+     },
+     {
+      "product_id": 2176014,
+      "identity": 514281,
+      "cluster_id": null,
+      "title": "FZ-W-M x500ml Peptidos, Yacon, Curcuma"
+     },
+     {
+      "product_id": 2253123,
+      "identity": 325661,
+      "cluster_id": null,
+      "title": "VITAL CON YACON NOPAL PICOLINATO 360 ML"
+     },
+     {
+      "product_id": 1615699,
+      "identity": 366548,
+      "cluster_id": null,
+      "title": "MISTIKA JARABE X 500 ML (Salud digestiv)"
+     }
+    ],
+    "use_mismatch": false,
+    "judged": [
+     [
+      1688534,
+      "mismo"
+     ],
+     [
+      2205776,
+      "parecido"
+     ],
+     [
+      2176014,
+      "parecido"
+     ],
+     [
+      2253123,
+      "parecido"
+     ],
+     [
+      1467231,
+      "otro"
+     ],
+     [
+      1926101,
+      "otro"
+     ],
+     [
+      1615699,
+      "parecido"
+     ],
+     [
+      1983808,
+      "otro"
+     ],
+     [
+      2182965,
+      "otro"
+     ],
+     [
+      2244621,
+      "otro"
+     ],
+     [
+      1680737,
+      "otro"
+     ],
+     [
+      2118143,
+      "otro"
+     ],
+     [
+      1759014,
+      "otro"
+     ],
+     [
+      2142934,
+      "otro"
+     ],
+     [
+      2173564,
+      "parecido"
+     ],
+     [
+      1232521,
+      "otro"
+     ],
+     [
+      1935467,
+      "parecido"
+     ],
+     [
+      636176,
+      "otro"
+     ],
+     [
+      1952469,
+      "otro"
+     ],
+     [
+      2188044,
+      "otro"
+     ],
+     [
+      890701,
+      "otro"
+     ],
+     [
+      2235618,
+      "otro"
+     ],
+     [
+      1560547,
+      "otro"
+     ],
+     [
+      2236308,
+      "otro"
+     ],
+     [
+      1669169,
+      "otro"
+     ],
+     [
+      1436799,
+      "otro"
+     ],
+     [
+      2097508,
+      "otro"
+     ],
+     [
+      1961553,
+      "otro"
+     ],
+     [
+      1944599,
+      "otro"
+     ],
+     [
+      2248727,
+      "otro"
+     ],
+     [
+      1221809,
+      "otro"
+     ]
+    ],
+    "timing_s": 7.16,
+    "llm_latency_s": [
+     4.17,
+     11.92
+    ]
+   },
+   "v2s_n": 2,
+   "v2s_level": "low"
+  },
+  {
+   "pid": 2257581,
+   "label": "lleno",
+   "src": "H-653",
+   "nota": "luces de hada 20 m",
+   "cluster_id": 922374,
+   "title": "luz de hada navideña 20m 600 luces",
+   "v1_level": "saturated",
+   "v1_n": 26,
+   "v1_queries": [
+    "luz navideña"
+   ],
+   "v2_level": "high",
+   "v2_n": 12,
+   "v2_queries": [
+    "luz navidad",
+    "luz decorativa",
+    "luz de hada",
+    "luz festiva"
+   ],
+   "v2_breakdown": {
+    "kind": "function",
+    "method": "llm-judge",
+    "noun": "luz navideña decorativa",
+    "hook": null,
+    "funcion": "decorar espacios en navidad",
+    "marca": "",
+    "own_suppliers": 1,
+    "candidates": 40,
+    "lexical_suppliers": 580,
+    "semantic_candidates": 10,
+    "accepted": 33,
+    "labels": {
+     "mismo": 1,
+     "parecido": 32,
+     "otro": 7
+    },
+    "same_suppliers": 2,
+    "per_query": {
+     "luz navidad": 546,
+     "luz decorativa": 19,
+     "luz de hada": 67,
+     "luz festiva": 0
+    },
+    "skipped_queries": [],
+    "lower_bound": true,
+    "vote_counts": [
+     [
+      1,
+      32
+     ],
+     [
+      1,
+      10
+     ]
+    ],
+    "rejected_examples": [
+     {
+      "product_id": 1692062,
+      "title": "Barra De Luz Led Lampara  20 Cm"
+     },
+     {
+      "product_id": 2275866,
+      "title": "luz navideña de 100"
+     },
+     {
+      "product_id": 1934769,
+      "title": "luz navideña panel solar 10 mtrs"
+     },
+     {
+      "product_id": 1638468,
+      "title": "LAMPARA LUZ LED 6 SALIDAS"
+     },
+     {
+      "product_id": 1424434,
+      "title": "Luz Navideña Redonda"
+     }
+    ],
+    "examples": [
+     {
+      "product_id": 2189544,
+      "identity": 915084,
+      "cluster_id": null,
+      "title": "LUZ NAVIDEÑA 20 MTS CALIDA"
+     },
+     {
+      "product_id": 1457064,
+      "identity": 108906,
+      "cluster_id": null,
+      "title": "Luz De Navidad X 20 Led X3 Metros Conect"
+     },
+     {
+      "product_id": 2275114,
+      "identity": 7165,
+      "cluster_id": null,
+      "title": "Luz Navidad Extensión 50mts 500 leds"
+     },
+     {
+      "product_id": 582586,
+      "identity": 39095,
+      "cluster_id": null,
+      "title": "Luces De Hada Led Alambre De Cobre"
+     },
+     {
+      "product_id": 409822,
+      "identity": 53474,
+      "cluster_id": null,
+      "title": "LUZ LED 200 BOMBILLOS LINEAL BLANCA 16M"
+     }
+    ],
+    "use_mismatch": false,
+    "judged": [
+     [
+      2189544,
+      "mismo"
+     ],
+     [
+      1457064,
+      "parecido"
+     ],
+     [
+      2275114,
+      "parecido"
+     ],
+     [
+      582586,
+      "parecido"
+     ],
+     [
+      1692062,
+      "otro"
+     ],
+     [
+      409822,
+      "parecido"
+     ],
+     [
+      1395661,
+      "parecido"
+     ],
+     [
+      2275866,
+      "otro"
+     ],
+     [
+      1931497,
+      "parecido"
+     ],
+     [
+      1970230,
+      "parecido"
+     ],
+     [
+      917547,
+      "parecido"
+     ],
+     [
+      1934769,
+      "otro"
+     ],
+     [
+      1638468,
+      "otro"
+     ],
+     [
+      1970860,
+      "parecido"
+     ],
+     [
+      1424434,
+      "otro"
+     ],
+     [
+      1290370,
+      "parecido"
+     ],
+     [
+      1965148,
+      "parecido"
+     ],
+     [
+      1942257,
+      "parecido"
+     ],
+     [
+      1977108,
+      "parecido"
+     ],
+     [
+      72712,
+      "parecido"
+     ],
+     [
+      1971485,
+      "parecido"
+     ],
+     [
+      1329286,
+      "parecido"
+     ],
+     [
+      497152,
+      "parecido"
+     ],
+     [
+      2106653,
+      "otro"
+     ],
+     [
+      1609099,
+      "parecido"
+     ],
+     [
+      1947618,
+      "otro"
+     ],
+     [
+      2217500,
+      "parecido"
+     ],
+     [
+      478882,
+      "parecido"
+     ],
+     [
+      169026,
+      "parecido"
+     ],
+     [
+      1102374,
+      "parecido"
+     ],
+     [
+      1452581,
+      "parecido"
+     ],
+     [
+      1961211,
+      "parecido"
+     ],
+     [
+      1974819,
+      "parecido"
+     ],
+     [
+      1991606,
+      "parecido"
+     ],
+     [
+      1983654,
+      "parecido"
+     ],
+     [
+      2242885,
+      "parecido"
+     ],
+     [
+      1985461,
+      "parecido"
+     ],
+     [
+      2243302,
+      "parecido"
+     ],
+     [
+      2012284,
+      "parecido"
+     ],
+     [
+      495752,
+      "parecido"
+     ]
+    ],
+    "timing_s": 0.57,
+    "llm_latency_s": [
+     4.15,
+     12.59
+    ]
+   },
+   "v2s_n": 2,
+   "v2s_level": "low"
+  },
+  {
+   "pid": 2163428,
+   "label": "lleno",
+   "src": "H-653 falso unico",
+   "nota": "Lingo Leap: mismo gotero en 5 identidades",
+   "cluster_id": 902735,
+   "title": "lingo leap dropi cup",
+   "v1_level": "high",
+   "v1_n": 7,
+   "v1_queries": [
+    "lingo leap"
+   ],
+   "v2_level": "mid",
+   "v2_n": 4,
+   "v2_queries": [
+    "tazon bebe",
+    "tazon leche",
+    "tazon niño",
+    "tazon lactancia",
+    "tazon bebe leche",
+    "tazon lactancia bebe"
+   ],
+   "v2_breakdown": {
+    "kind": "function",
+    "method": "llm-judge",
+    "noun": "tazón para bebé",
+    "hook": null,
+    "funcion": "almacenar leche o comida para bebé",
+    "marca": "LINGO LEAP",
+    "own_suppliers": 1,
+    "candidates": 40,
+    "lexical_suppliers": 152,
+    "semantic_candidates": 10,
+    "accepted": 1,
+    "labels": {
+     "otro": 39,
+     "parecido": 1
+    },
+    "same_suppliers": 1,
+    "per_query": {
+     "tazon bebe": 20,
+     "tazon leche": 143,
+     "tazon niño": 20,
+     "tazon lactancia": 43,
+     "tazon bebe leche": 143,
+     "tazon lactancia bebe": 43
+    },
+    "skipped_queries": [],
+    "lower_bound": false,
+    "vote_counts": [
+     [
+      0,
+      1
+     ],
+     [
+      6,
+      0
+     ]
+    ],
+    "rejected_examples": [
+     {
+      "product_id": 1989593,
+      "title": "LECHE PAL PELO SPLASH CAPILAR CELESTIAL"
+     },
+     {
+      "product_id": 1319908,
+      "title": "Espumador Leche Batidora Mano Mezclador"
+     },
+     {
+      "product_id": 1840905,
+      "title": "Extractor Leche Portátil - VIP"
+     },
+     {
+      "product_id": 1402037,
+      "title": "Espumador De Leche De Mano"
+     },
+     {
+      "product_id": 2172700,
+      "title": "AMAR LECHE DORADA"
+     }
+    ],
+    "examples": [
+     {
+      "product_id": 1285371,
+      "identity": 29805,
+      "cluster_id": null,
+      "title": "COPAS SILICONAS RECOLECTORAS DE LECHE"
+     }
+    ],
+    "use_mismatch": false,
+    "judged": [
+     [
+      1989593,
+      "otro"
+     ],
+     [
+      1285371,
+      "parecido"
+     ],
+     [
+      1319908,
+      "otro"
+     ],
+     [
+      1840905,
+      "otro"
+     ],
+     [
+      1402037,
+      "otro"
+     ],
+     [
+      2172700,
+      "otro"
+     ],
+     [
+      2077358,
+      "otro"
+     ],
+     [
+      1971217,
+      "otro"
+     ],
+     [
+      426965,
+      "otro"
+     ],
+     [
+      968147,
+      "otro"
+     ],
+     [
+      1611286,
+      "otro"
+     ],
+     [
+      2259735,
+      "otro"
+     ],
+     [
+      2163554,
+      "otro"
+     ],
+     [
+      849084,
+      "otro"
+     ],
+     [
+      1924070,
+      "otro"
+     ],
+     [
+      1931656,
+      "otro"
+     ],
+     [
+      625371,
+      "otro"
+     ],
+     [
+      2177773,
+      "otro"
+     ],
+     [
+      1890549,
+      "otro"
+     ],
+     [
+      2248926,
+      "otro"
+     ],
+     [
+      1849166,
+      "otro"
+     ],
+     [
+      470282,
+      "otro"
+     ],
+     [
+      1754110,
+      "otro"
+     ],
+     [
+      1908939,
+      "otro"
+     ],
+     [
+      2268892,
+      "otro"
+     ],
+     [
+      1266726,
+      "otro"
+     ],
+     [
+      264873,
+      "otro"
+     ],
+     [
+      1669524,
+      "otro"
+     ],
+     [
+      1565227,
+      "otro"
+     ],
+     [
+      2036763,
+      "otro"
+     ],
+     [
+      872784,
+      "otro"
+     ],
+     [
+      2155167,
+      "otro"
+     ],
+     [
+      2098347,
+      "otro"
+     ],
+     [
+      2216911,
+      "otro"
+     ],
+     [
+      2265706,
+      "otro"
+     ],
+     [
+      2260461,
+      "otro"
+     ],
+     [
+      2105687,
+      "otro"
+     ],
+     [
+      1470094,
+      "otro"
+     ],
+     [
+      1636684,
+      "otro"
+     ],
+     [
+      2182727,
+      "otro"
+     ]
+    ],
+    "timing_s": 12.58,
+    "llm_latency_s": [
+     4.78,
+     12.06
+    ]
+   },
+   "v2s_n": 1,
+   "v2s_level": "low"
+  },
+  {
+   "pid": 2253773,
+   "label": "lleno",
+   "src": "H-653 falso unico",
+   "nota": "guantes de compresion artritis >= 6",
+   "cluster_id": 921727,
+   "title": "guantes para artritis piel",
+   "v1_level": "saturated",
+   "v1_n": 25,
+   "v1_queries": [
+    "guantes artritis",
+    "artritis"
+   ],
+   "v2_level": "high",
+   "v2_n": 7,
+   "v2_queries": [
+    "guantes artritis",
+    "guantes para artritis",
+    "guantes piel artritis",
+    "guantes para dolor articular"
+   ],
+   "v2_breakdown": {
+    "kind": "function",
+    "method": "llm-judge",
+    "noun": "guantes para artritis",
+    "hook": null,
+    "funcion": "proteger las manos de la artritis",
+    "marca": "Dropi",
+    "own_suppliers": 1,
+    "candidates": 30,
+    "lexical_suppliers": 485,
+    "semantic_candidates": 0,
+    "accepted": 10,
+    "labels": {
+     "mismo": 3,
+     "parecido": 7,
+     "otro": 20
+    },
+    "same_suppliers": 4,
+    "per_query": {
+     "guantes artritis": 11,
+     "guantes para artritis": 11,
+     "guantes piel artritis": 401,
+     "guantes para dolor articular": 370
+    },
+    "skipped_queries": [],
+    "lower_bound": false,
+    "vote_counts": [
+     [
+      3,
+      7
+     ],
+     [
+      0,
+      12
+     ]
+    ],
+    "rejected_examples": [
+     {
+      "product_id": 249288,
+      "title": "Guante para piel muerta"
+     },
+     {
+      "product_id": 1654740,
+      "title": "Guantes Artritis  + Masajeador cervical"
+     },
+     {
+      "product_id": 2214883,
+      "title": "GUANTES A2503-178"
+     },
+     {
+      "product_id": 2080599,
+      "title": "Guantes Ortopédicos"
+     },
+     {
+      "product_id": 1849187,
+      "title": "Guantes Para Gimnasio"
+     }
+    ],
+    "examples": [
+     {
+      "product_id": 1046296,
+      "identity": 35655,
+      "cluster_id": null,
+      "title": "Guantes de compresión artritis"
+     },
+     {
+      "product_id": 2243604,
+      "identity": 22343,
+      "cluster_id": null,
+      "title": "Guante Masajeador para Artritis"
+     },
+     {
+      "product_id": 2169199,
+      "identity": 2775,
+      "cluster_id": null,
+      "title": "Guante Masajeador Para Artritis"
+     },
+     {
+      "product_id": 2258888,
+      "identity": 671741,
+      "cluster_id": null,
+      "title": "Guante Masajeador Para Artritis"
+     },
+     {
+      "product_id": 1835892,
+      "identity": 47,
+      "cluster_id": null,
+      "title": "PAR DE GUANTES PARA ARTRITIS L"
+     }
+    ],
+    "use_mismatch": false,
+    "judged": [
+     [
+      1046296,
+      "mismo"
+     ],
+     [
+      2243604,
+      "parecido"
+     ],
+     [
+      2169199,
+      "parecido"
+     ],
+     [
+      2258888,
+      "parecido"
+     ],
+     [
+      1835892,
+      "mismo"
+     ],
+     [
+      2228369,
+      "parecido"
+     ],
+     [
+      2245285,
+      "parecido"
+     ],
+     [
+      2109194,
+      "mismo"
+     ],
+     [
+      48480,
+      "parecido"
+     ],
+     [
+      249288,
+      "otro"
+     ],
+     [
+      2282501,
+      "parecido"
+     ],
+     [
+      1654740,
+      "otro"
+     ],
+     [
+      2214883,
+      "otro"
+     ],
+     [
+      2080599,
+      "otro"
+     ],
+     [
+      1849187,
+      "otro"
+     ],
+     [
+      2037505,
+      "otro"
+     ],
+     [
+      1881459,
+      "otro"
+     ],
+     [
+      2091359,
+      "otro"
+     ],
+     [
+      2257277,
+      "otro"
+     ],
+     [
+      2056424,
+      "otro"
+     ],
+     [
+      2128773,
+      "otro"
+     ],
+     [
+      348507,
+      "otro"
+     ],
+     [
+      488588,
+      "otro"
+     ],
+     [
+      888786,
+      "otro"
+     ],
+     [
+      2077160,
+      "otro"
+     ],
+     [
+      2081120,
+      "otro"
+     ],
+     [
+      1719816,
+      "otro"
+     ],
+     [
+      1716473,
+      "otro"
+     ],
+     [
+      1814932,
+      "otro"
+     ],
+     [
+      2259093,
+      "otro"
+     ]
+    ],
+    "timing_s": 0.55,
+    "llm_latency_s": [
+     4.33,
+     11.81
+    ]
+   },
+   "v2s_n": 4,
+   "v2s_level": "mid"
+  },
+  {
+   "pid": 2162297,
+   "label": "lleno",
+   "src": "H-653 falso unico",
+   "nota": "saw palmetto >= 6",
+   "cluster_id": 902540,
+   "title": "saw palmeto",
+   "v1_level": "saturated",
+   "v1_n": 18,
+   "v1_queries": [
+    "saw palmeto"
+   ],
+   "v2_level": "saturated",
+   "v2_n": 13,
+   "v2_queries": [
+    "saw palmeto",
+    "palmeto",
+    "saw palmeto suplemento",
+    "inmunidad natural",
+    "suplemento inmunidad"
+   ],
+   "v2_breakdown": {
+    "kind": "function",
+    "method": "llm-judge",
+    "noun": "suplemento para el sistema inmunológico",
+    "hook": null,
+    "funcion": "fortalecer el sistema inmunológico y mejorar la salud general",
+    "marca": "Saw Palmeto",
+    "own_suppliers": 1,
+    "candidates": 18,
+    "lexical_suppliers": 18,
+    "semantic_candidates": 0,
+    "accepted": 11,
+    "labels": {
+     "mismo": 11,
+     "otro": 7
+    },
+    "same_suppliers": 12,
+    "per_query": {
+     "saw palmeto": 17,
+     "palmeto": 17,
+     "saw palmeto suplemento": 17,
+     "inmunidad natural": 1,
+     "suplemento inmunidad": 1
+    },
+    "skipped_queries": [],
+    "lower_bound": false,
+    "vote_counts": [
+     [
+      11,
+      0
+     ],
+     [
+      12,
+      4
+     ]
+    ],
+    "rejected_examples": [
+     {
+      "product_id": 1952844,
+      "title": "PROSTATA SAW PALMETTO"
+     },
+     {
+      "product_id": 1948132,
+      "title": "Saw Palmetto Workout"
+     },
+     {
+      "product_id": 1956375,
+      "title": "PROSTATE PLUS + SAW PALMETO"
+     },
+     {
+      "product_id": 1987325,
+      "title": "SAW PALMETTO TOTAL HEALTH"
+     },
+     {
+      "product_id": 2272292,
+      "title": "PROSTAMAX MAS SAW PALMETTO COMBO"
+     }
+    ],
+    "examples": [
+     {
+      "product_id": 1957330,
+      "identity": 593915,
+      "cluster_id": null,
+      "title": "Saw palmetto"
+     },
+     {
+      "product_id": 1977209,
+      "identity": 287689,
+      "cluster_id": null,
+      "title": "SAW PALMETTO"
+     },
+     {
+      "product_id": 2011465,
+      "identity": 56278,
+      "cluster_id": null,
+      "title": "Saw Palmetto"
+     },
+     {
+      "product_id": 2108477,
+      "identity": 47559,
+      "cluster_id": null,
+      "title": "Saw Palmetto"
+     },
+     {
+      "product_id": 2215448,
+      "identity": 943117,
+      "cluster_id": null,
+      "title": "SAW PALMETTO"
+     }
+    ],
+    "use_mismatch": false,
+    "judged": [
+     [
+      1957330,
+      "mismo"
+     ],
+     [
+      1977209,
+      "mismo"
+     ],
+     [
+      2011465,
+      "mismo"
+     ],
+     [
+      2108477,
+      "mismo"
+     ],
+     [
+      2215448,
+      "mismo"
+     ],
+     [
+      2233135,
+      "mismo"
+     ],
+     [
+      1952844,
+      "otro"
+     ],
+     [
+      1685313,
+      "mismo"
+     ],
+     [
+      1948132,
+      "otro"
+     ],
+     [
+      1956375,
+      "otro"
+     ],
+     [
+      828970,
+      "mismo"
+     ],
+     [
+      1987325,
+      "otro"
+     ],
+     [
+      693074,
+      "mismo"
+     ],
+     [
+      2272292,
+      "otro"
+     ],
+     [
+      2088385,
+      "otro"
+     ],
+     [
+      2205385,
+      "mismo"
+     ],
+     [
+      1565123,
+      "mismo"
+     ],
+     [
+      2030442,
+      "otro"
+     ]
+    ],
+    "timing_s": 0.5,
+    "llm_latency_s": [
+     4.79,
+     9.33
+    ]
+   },
+   "v2s_n": 12,
+   "v2s_level": "high"
+  },
+  {
+   "pid": 2125791,
+   "label": "lleno",
+   "src": "H-653 mercancia comun",
+   "nota": "multimetro digital >= 7 parecidos",
+   "cluster_id": 894889,
+   "title": "multimetro digital con medidor de contin",
+   "v1_level": "low",
+   "v1_n": 2,
+   "v1_queries": [
+    "multimetro medidor"
+   ],
+   "v2_level": "high",
+   "v2_n": 12,
+   "v2_queries": [
+    "multimetro continuidad",
+    "medidor continuidad",
+    "multimetro electrico",
+    "tester continuidad",
+    "medidor electrico"
+   ],
+   "v2_breakdown": {
+    "kind": "function",
+    "method": "llm-judge",
+    "noun": "multimetro para medir continuidad",
+    "hook": null,
+    "funcion": "verificar continuidad en circuitos eléctricos",
+    "marca": "",
+    "own_suppliers": 1,
+    "candidates": 40,
+    "lexical_suppliers": 133,
+    "semantic_candidates": 10,
+    "accepted": 15,
+    "labels": {
+     "mismo": 15,
+     "otro": 25
+    },
+    "same_suppliers": 16,
+    "per_query": {
+     "multimetro continuidad": 24,
+     "medidor continuidad": 113,
+     "multimetro electrico": 21,
+     "tester continuidad": 18,
+     "medidor electrico": 110
+    },
+    "skipped_queries": [],
+    "lower_bound": false,
+    "vote_counts": [
+     [
+      15,
+      0
+     ],
+     [
+      3,
+      8
+     ]
+    ],
+    "rejected_examples": [
+     {
+      "product_id": 1909223,
+      "title": "Medidor de Líquidos con Pantalla Digital"
+     },
+     {
+      "product_id": 2091857,
+      "title": "Multimetro De Pinza Digital DT266"
+     },
+     {
+      "product_id": 2032156,
+      "title": "MEDIDOR DE PRESION DIGITAL"
+     },
+     {
+      "product_id": 1923922,
+      "title": "Oxímetro medidor Digital"
+     },
+     {
+      "product_id": 1849327,
+      "title": "Nivel Laser Con Metro y Medidor Multipro"
+     }
+    ],
+    "examples": [
+     {
+      "product_id": 203510,
+      "identity": 12510,
+      "cluster_id": null,
+      "title": "Multimetro digital"
+     },
+     {
+      "product_id": 904052,
+      "identity": 229179,
+      "cluster_id": null,
+      "title": "MULTIMETRO DIGITAL"
+     },
+     {
+      "product_id": 1889773,
+      "identity": 102652,
+      "cluster_id": null,
+      "title": "MULTIMETRO DIGITAL XL830L"
+     },
+     {
+      "product_id": 1948251,
+      "identity": 6338,
+      "cluster_id": null,
+      "title": "MULTIMETRO DIGITAL XL830L"
+     },
+     {
+      "product_id": 2181478,
+      "identity": 96165,
+      "cluster_id": null,
+      "title": "MULTIMETRO DIGITAL VD802"
+     }
+    ],
+    "use_mismatch": false,
+    "judged": [
+     [
+      203510,
+      "mismo"
+     ],
+     [
+      904052,
+      "mismo"
+     ],
+     [
+      1889773,
+      "mismo"
+     ],
+     [
+      1948251,
+      "mismo"
+     ],
+     [
+      2181478,
+      "mismo"
+     ],
+     [
+      2190760,
+      "mismo"
+     ],
+     [
+      2197214,
+      "mismo"
+     ],
+     [
+      2228558,
+      "mismo"
+     ],
+     [
+      2150950,
+      "mismo"
+     ],
+     [
+      2079941,
+      "mismo"
+     ],
+     [
+      893043,
+      "mismo"
+     ],
+     [
+      2182367,
+      "mismo"
+     ],
+     [
+      2272989,
+      "mismo"
+     ],
+     [
+      1909223,
+      "otro"
+     ],
+     [
+      2279684,
+      "mismo"
+     ],
+     [
+      74682,
+      "mismo"
+     ],
+     [
+      2091857,
+      "otro"
+     ],
+     [
+      2032156,
+      "otro"
+     ],
+     [
+      1923922,
+      "otro"
+     ],
+     [
+      1849327,
+      "otro"
+     ],
+     [
+      1901527,
+      "otro"
+     ],
+     [
+      790829,
+      "otro"
+     ],
+     [
+      1826349,
+      "otro"
+     ],
+     [
+      2013045,
+      "otro"
+     ],
+     [
+      1905189,
+      "otro"
+     ],
+     [
+      1827525,
+      "otro"
+     ],
+     [
+      2280105,
+      "otro"
+     ],
+     [
+      1734030,
+      "otro"
+     ],
+     [
+      907809,
+      "otro"
+     ],
+     [
+      1951023,
+      "otro"
+     ],
+     [
+      1836125,
+      "otro"
+     ],
+     [
+      2181763,
+      "otro"
+     ],
+     [
+      659391,
+      "otro"
+     ],
+     [
+      1505254,
+      "otro"
+     ],
+     [
+      2048145,
+      "otro"
+     ],
+     [
+      2164633,
+      "otro"
+     ],
+     [
+      1882894,
+      "otro"
+     ],
+     [
+      1755748,
+      "otro"
+     ],
+     [
+      2159683,
+      "otro"
+     ],
+     [
+      2141745,
+      "otro"
+     ]
+    ],
+    "timing_s": 12.25,
+    "llm_latency_s": [
+     4.56,
+     11.66
+    ]
+   },
+   "v2s_n": 16,
+   "v2s_level": "saturated"
+  },
+  {
+   "pid": 987008,
+   "label": "lleno",
+   "src": "H-654",
+   "nota": "jabon de feromonas",
+   "cluster_id": 820194,
+   "title": "dropi cup jabon de feromonas for her",
+   "v1_level": "low",
+   "v1_n": 3,
+   "v1_queries": [
+    "jabon feromonas"
+   ],
+   "v2_level": "saturated",
+   "v2_n": 16,
+   "v2_queries": [
+    "jabon feromonas mujer",
+    "feromonas mujer",
+    "jabon atractivo mujer",
+    "feromona mujer"
+   ],
+   "v2_breakdown": {
+    "kind": "function",
+    "method": "llm-judge",
+    "noun": "jabón para mujer",
+    "hook": null,
+    "funcion": "atraer a hombres mediante feromonas",
+    "marca": "DROPI",
+    "own_suppliers": 1,
+    "candidates": 38,
+    "lexical_suppliers": 328,
+    "semantic_candidates": 8,
+    "accepted": 10,
+    "labels": {
+     "mismo": 3,
+     "parecido": 7,
+     "otro": 28
+    },
+    "same_suppliers": 4,
+    "per_query": {
+     "jabon feromonas mujer": 2,
+     "feromonas mujer": 68,
+     "jabon atractivo mujer": 277,
+     "feromona mujer": 68
+    },
+    "skipped_queries": [],
+    "lower_bound": false,
+    "vote_counts": [
+     [
+      3,
+      7
+     ],
+     [
+      24,
+      1
+     ]
+    ],
+    "rejected_examples": [
+     {
+      "product_id": 2118148,
+      "title": "Mini Ramo Flores Jabon DROPI CUP"
+     },
+     {
+      "product_id": 1382744,
+      "title": "Perfume lure her con feromonas"
+     },
+     {
+      "product_id": 1683147,
+      "title": "Feromonas Mujer"
+     },
+     {
+      "product_id": 1809060,
+      "title": "CREMA CON FEROMONAS FEMENINA ORIGINAL"
+     },
+     {
+      "product_id": 691821,
+      "title": "Perfume feromonas hombre lure her"
+     }
+    ],
+    "examples": [
+     {
+      "product_id": 621297,
+      "identity": 839,
+      "cluster_id": null,
+      "title": "FEROMONAS PARA MUJER - ROLL-ON DROPI CUP"
+     },
+     {
+      "product_id": 1706419,
+      "identity": 151037,
+      "cluster_id": null,
+      "title": "DROPI CUP SERENE FEROMONAS"
+     },
+     {
+      "product_id": 1091559,
+      "identity": 162728,
+      "cluster_id": null,
+      "title": "FEROMONAS FOR  WOMAN DM HIM"
+     },
+     {
+      "product_id": 2173762,
+      "identity": 525739,
+      "cluster_id": null,
+      "title": "GODA - FOR HER FEROMON 15ML ULTRA POTENT"
+     },
+     {
+      "product_id": 2134527,
+      "identity": 290771,
+      "cluster_id": null,
+      "title": "Perfume  Feromonas Femenino FER009"
+     }
+    ],
+    "use_mismatch": false,
+    "judged": [
+     [
+      621297,
+      "mismo"
+     ],
+     [
+      1706419,
+      "parecido"
+     ],
+     [
+      2118148,
+      "otro"
+     ],
+     [
+      1382744,
+      "otro"
+     ],
+     [
+      1091559,
+      "parecido"
+     ],
+     [
+      2173762,
+      "mismo"
+     ],
+     [
+      2134527,
+      "parecido"
+     ],
+     [
+      1683147,
+      "otro"
+     ],
+     [
+      2178420,
+      "mismo"
+     ],
+     [
+      1830062,
+      "parecido"
+     ],
+     [
+      1809060,
+      "otro"
+     ],
+     [
+      691821,
+      "otro"
+     ],
+     [
+      2224221,
+      "parecido"
+     ],
+     [
+      2233796,
+      "otro"
+     ],
+     [
+      1566570,
+      "otro"
+     ],
+     [
+      1737319,
+      "otro"
+     ],
+     [
+      651991,
+      "parecido"
+     ],
+     [
+      129773,
+      "parecido"
+     ],
+     [
+      2280663,
+      "otro"
+     ],
+     [
+      1755361,
+      "otro"
+     ],
+     [
+      1866113,
+      "otro"
+     ],
+     [
+      1007520,
+      "otro"
+     ],
+     [
+      1750777,
+      "otro"
+     ],
+     [
+      1876964,
+      "otro"
+     ],
+     [
+      2138404,
+      "otro"
+     ],
+     [
+      323412,
+      "otro"
+     ],
+     [
+      2284960,
+      "otro"
+     ],
+     [
+      2216903,
+      "otro"
+     ],
+     [
+      2122846,
+      "otro"
+     ],
+     [
+      1900665,
+      "otro"
+     ],
+     [
+      2161826,
+      "otro"
+     ],
+     [
+      2163592,
+      "otro"
+     ],
+     [
+      2118639,
+      "otro"
+     ],
+     [
+      1891467,
+      "otro"
+     ],
+     [
+      1212042,
+      "otro"
+     ],
+     [
+      1844493,
+      "otro"
+     ],
+     [
+      2182727,
+      "otro"
+     ],
+     [
+      1331316,
+      "otro"
+     ]
+    ],
+    "timing_s": 0.65,
+    "llm_latency_s": [
+     4.24,
+     11.93
+    ]
+   },
+   "v2s_n": 4,
+   "v2s_level": "mid"
+  },
+  {
+   "pid": 2203095,
+   "label": "lleno",
+   "src": "H-654",
+   "nota": "magnesio glicinato",
+   "cluster_id": 909843,
+   "title": "microingredients pure magnesium glycinat",
+   "v1_level": "low",
+   "v1_n": 2,
+   "v1_queries": [
+    "pure magnesium"
+   ],
+   "v2_level": "high",
+   "v2_n": 12,
+   "v2_queries": [
+    "magnesio",
+    "magnesio glycinato",
+    "magnesio para adultos",
+    "magnesio suplemento"
+   ],
+   "v2_breakdown": {
+    "kind": "function",
+    "method": "llm-judge",
+    "noun": "suplemento magnesio",
+    "hook": null,
+    "funcion": "mejorar la salud muscular y nerviosa",
+    "marca": "Microingredients",
+    "own_suppliers": 1,
+    "candidates": 30,
+    "lexical_suppliers": 155,
+    "semantic_candidates": 0,
+    "accepted": 15,
+    "labels": {
+     "mismo": 8,
+     "parecido": 7,
+     "otro": 15
+    },
+    "same_suppliers": 9,
+    "per_query": {
+     "magnesio": 155,
+     "magnesio glycinato": 23,
+     "magnesio para adultos": 155,
+     "magnesio suplemento": 155
+    },
+    "skipped_queries": [],
+    "lower_bound": false,
+    "vote_counts": [
+     [
+      8,
+      7
+     ],
+     [
+      1,
+      22
+     ]
+    ],
+    "rejected_examples": [
+     {
+      "product_id": 1620641,
+      "title": "Glicinato de Magnesio 250gEssential Food"
+     },
+     {
+      "product_id": 1986534,
+      "title": "Glicinato de magnesio X100 green world"
+     },
+     {
+      "product_id": 1436785,
+      "title": "GLICINATO DE MAGNESIO CON INVIMA"
+     },
+     {
+      "product_id": 1580816,
+      "title": "GLICINATO DE MAGNESIO X 100 SOFTGELS"
+     },
+     {
+      "product_id": 1883782,
+      "title": "Glicinato De Magnesio X 100 Softgels"
+     }
+    ],
+    "examples": [
+     {
+      "product_id": 1957308,
+      "identity": 593915,
+      "cluster_id": null,
+      "title": "Magnesium Glycinate"
+     },
+     {
+      "product_id": 1892255,
+      "identity": 289273,
+      "cluster_id": null,
+      "title": "GLYCINATE MAGNESIUM"
+     },
+     {
+      "product_id": 2214993,
+      "identity": 608238,
+      "cluster_id": null,
+      "title": "Magnesio Complex  Microingredients"
+     },
+     {
+      "product_id": 1921629,
+      "identity": 367888,
+      "cluster_id": null,
+      "title": "MAGNESIUM GLYCINATE X 100 SOFTGELS"
+     },
+     {
+      "product_id": 1938416,
+      "identity": 653173,
+      "cluster_id": null,
+      "title": "MAGNESIUM GLYCINATE  100 capsulas"
+     }
+    ],
+    "use_mismatch": false,
+    "judged": [
+     [
+      1957308,
+      "mismo"
+     ],
+     [
+      1892255,
+      "mismo"
+     ],
+     [
+      2214993,
+      "mismo"
+     ],
+     [
+      1921629,
+      "mismo"
+     ],
+     [
+      1938416,
+      "mismo"
+     ],
+     [
+      2208577,
+      "mismo"
+     ],
+     [
+      1804667,
+      "mismo"
+     ],
+     [
+      1869405,
+      "parecido"
+     ],
+     [
+      1694940,
+      "parecido"
+     ],
+     [
+      1940544,
+      "mismo"
+     ],
+     [
+      1620641,
+      "otro"
+     ],
+     [
+      1986534,
+      "otro"
+     ],
+     [
+      1436785,
+      "otro"
+     ],
+     [
+      1580816,
+      "otro"
+     ],
+     [
+      1883782,
+      "otro"
+     ],
+     [
+      2095857,
+      "parecido"
+     ],
+     [
+      2188211,
+      "parecido"
+     ],
+     [
+      1987330,
+      "parecido"
+     ],
+     [
+      1930681,
+      "parecido"
+     ],
+     [
+      1860206,
+      "parecido"
+     ],
+     [
+      1962768,
+      "otro"
+     ],
+     [
+      1905514,
+      "otro"
+     ],
+     [
+      2271655,
+      "otro"
+     ],
+     [
+      2196464,
+      "otro"
+     ],
+     [
+      1727406,
+      "otro"
+     ],
+     [
+      2201124,
+      "otro"
+     ],
+     [
+      2272867,
+      "otro"
+     ],
+     [
+      2244788,
+      "otro"
+     ],
+     [
+      2134603,
+      "otro"
+     ],
+     [
+      2101775,
+      "otro"
+     ]
+    ],
+    "timing_s": 0.53,
+    "llm_latency_s": [
+     4.29,
+     10.5
+    ]
+   },
+   "v2s_n": 9,
+   "v2s_level": "high"
+  },
+  {
+   "pid": 2208557,
+   "label": "lleno",
+   "src": "H-654",
+   "nota": "oregano jarabe",
+   "cluster_id": 911486,
+   "title": "oregano x1000 ml total nutrix",
+   "v1_level": "low",
+   "v1_n": 2,
+   "v1_queries": [
+    "oregano total"
+   ],
+   "v2_level": "saturated",
+   "v2_n": 16,
+   "v2_queries": [
+    "aceite oregano",
+    "oregano aceite",
+    "oregano medicinal",
+    "oregano natural"
+   ],
+   "v2_breakdown": {
+    "kind": "function",
+    "method": "llm-judge",
+    "noun": "aceite de oregano",
+    "hook": null,
+    "funcion": "tratar infecciones y dolores",
+    "marca": "Total Nutrix",
+    "own_suppliers": 1,
+    "candidates": 30,
+    "lexical_suppliers": 100,
+    "semantic_candidates": 0,
+    "accepted": 25,
+    "labels": {
+     "parecido": 25,
+     "otro": 5
+    },
+    "same_suppliers": 1,
+    "per_query": {
+     "aceite oregano": 75,
+     "oregano aceite": 75,
+     "oregano medicinal": 100,
+     "oregano natural": 75
+    },
+    "skipped_queries": [],
+    "lower_bound": true,
+    "vote_counts": [
+     [
+      0,
+      25
+     ],
+     [
+      6,
+      23
+     ]
+    ],
+    "rejected_examples": [
+     {
+      "product_id": 1940612,
+      "title": "Oil of Oregano + Black Seed Oil – x100"
+     },
+     {
+      "product_id": 2195150,
+      "title": "OREGANO GELATINA"
+     },
+     {
+      "product_id": 2213788,
+      "title": "OREGANO PREMIUM NS"
+     },
+     {
+      "product_id": 1989273,
+      "title": "Extracto de orégano"
+     },
+     {
+      "product_id": 2082871,
+      "title": "Orégano"
+     }
+    ],
+    "examples": [
+     {
+      "product_id": 2037139,
+      "identity": 302619,
+      "cluster_id": null,
+      "title": "Oregano y vitaminas X100"
+     },
+     {
+      "product_id": 2126473,
+      "identity": 386113,
+      "cluster_id": null,
+      "title": "OREGANO EN GOMAS 3000MG TOTAL HEALTH"
+     },
+     {
+      "product_id": 2135934,
+      "identity": 286245,
+      "cluster_id": null,
+      "title": "OREGANO SOFTGELS X50"
+     },
+     {
+      "product_id": 2225817,
+      "identity": 943117,
+      "cluster_id": null,
+      "title": "Oil of Oregano 4000 mg"
+     },
+     {
+      "product_id": 2260893,
+      "identity": 29151,
+      "cluster_id": null,
+      "title": "OIL OREGANO EN BOLSA X6000 MG"
+     }
+    ],
+    "use_mismatch": false,
+    "judged": [
+     [
+      2037139,
+      "parecido"
+     ],
+     [
+      2126473,
+      "parecido"
+     ],
+     [
+      2135934,
+      "parecido"
+     ],
+     [
+      2225817,
+      "parecido"
+     ],
+     [
+      2260893,
+      "parecido"
+     ],
+     [
+      2252860,
+      "parecido"
+     ],
+     [
+      601212,
+      "parecido"
+     ],
+     [
+      2184077,
+      "parecido"
+     ],
+     [
+      1962549,
+      "parecido"
+     ],
+     [
+      2123756,
+      "parecido"
+     ],
+     [
+      2238017,
+      "parecido"
+     ],
+     [
+      1963904,
+      "parecido"
+     ],
+     [
+      1940612,
+      "otro"
+     ],
+     [
+      1980450,
+      "parecido"
+     ],
+     [
+      994031,
+      "parecido"
+     ],
+     [
+      2012403,
+      "parecido"
+     ],
+     [
+      1900969,
+      "parecido"
+     ],
+     [
+      2174596,
+      "parecido"
+     ],
+     [
+      2109473,
+      "parecido"
+     ],
+     [
+      1938345,
+      "parecido"
+     ],
+     [
+      1926636,
+      "parecido"
+     ],
+     [
+      2087910,
+      "parecido"
+     ],
+     [
+      2097353,
+      "parecido"
+     ],
+     [
+      2064668,
+      "parecido"
+     ],
+     [
+      2150152,
+      "parecido"
+     ],
+     [
+      1944098,
+      "parecido"
+     ],
+     [
+      2195150,
+      "otro"
+     ],
+     [
+      2213788,
+      "otro"
+     ],
+     [
+      1989273,
+      "otro"
+     ],
+     [
+      2082871,
+      "otro"
+     ]
+    ],
+    "timing_s": 0.56,
+    "llm_latency_s": [
+     4.18,
+     13.75
+    ]
+   },
+   "v2s_n": 1,
+   "v2s_level": "low"
+  },
+  {
+   "pid": 2246641,
+   "label": "lleno",
+   "src": "H-654",
+   "nota": "berberina",
+   "cluster_id": 920222,
+   "title": "barberine clean nutrition",
+   "v1_level": "low",
+   "v1_n": 2,
+   "v1_queries": [
+    "clean barberine"
+   ],
+   "v2_level": "high",
+   "v2_n": 8,
+   "v2_queries": [
+    "suplemento cabello",
+    "fortalecer cabello",
+    "caida cabello",
+    "suplemento cabello fuerte"
+   ],
+   "v2_breakdown": {
+    "kind": "function",
+    "method": "llm-judge",
+    "noun": "suplemento para cabello",
+    "hook": null,
+    "funcion": "fortalecer el cabello y prevenir caída",
+    "marca": "Barberine",
+    "own_suppliers": 1,
+    "candidates": 31,
+    "lexical_suppliers": 413,
+    "semantic_candidates": 1,
+    "accepted": 10,
+    "labels": {
+     "otro": 21,
+     "mismo": 10
+    },
+    "same_suppliers": 11,
+    "per_query": {
+     "suplemento cabello": 371,
+     "fortalecer cabello": 375,
+     "caida cabello": 6,
+     "suplemento cabello fuerte": 409
+    },
+    "skipped_queries": [],
+    "lower_bound": false,
+    "vote_counts": [
+     [
+      10,
+      0
+     ],
+     [
+      2,
+      7
+     ]
+    ],
+    "rejected_examples": [
+     {
+      "product_id": 294284,
+      "title": "\"Nutrición de uñas fuertes y saludables\""
+     },
+     {
+      "product_id": 2262641,
+      "title": "CEPILLO P/CABELLO BN"
+     },
+     {
+      "product_id": 2207279,
+      "title": "Kit Nutritivo y Reparador Cabello Afro"
+     },
+     {
+      "product_id": 1027422,
+      "title": "Crecimiento cuidado cabello claro Niños"
+     },
+     {
+      "product_id": 2236440,
+      "title": "Proteína Orgánica Semillas Lino cabello"
+     }
+    ],
+    "examples": [
+     {
+      "product_id": 101790,
+      "identity": 11500,
+      "cluster_id": null,
+      "title": "Tratamiento Alimento Para el Cabello"
+     },
+     {
+      "product_id": 889746,
+      "identity": 67889,
+      "cluster_id": null,
+      "title": "MASCARILLA NUTRIENTE CABELLO/KERATINA"
+     },
+     {
+      "product_id": 2232104,
+      "identity": 958717,
+      "cluster_id": null,
+      "title": "BIOTINA CAPSULAS UÑAS CABELLO PIEL"
+     },
+     {
+      "product_id": 2081534,
+      "identity": 45331,
+      "cluster_id": null,
+      "title": "SERUM BODY WISE CRECIMIENTO CABELLO"
+     },
+     {
+      "product_id": 2124304,
+      "identity": 151037,
+      "cluster_id": null,
+      "title": "Dropi cup batana crecimiento de cabello"
+     }
+    ],
+    "use_mismatch": false,
+    "judged": [
+     [
+      294284,
+      "otro"
+     ],
+     [
+      101790,
+      "mismo"
+     ],
+     [
+      889746,
+      "mismo"
+     ],
+     [
+      2262641,
+      "otro"
+     ],
+     [
+      2232104,
+      "mismo"
+     ],
+     [
+      2207279,
+      "otro"
+     ],
+     [
+      1027422,
+      "otro"
+     ],
+     [
+      2081534,
+      "mismo"
+     ],
+     [
+      2236440,
+      "otro"
+     ],
+     [
+      1975417,
+      "otro"
+     ],
+     [
+      2124304,
+      "mismo"
+     ],
+     [
+      2100061,
+      "mismo"
+     ],
+     [
+      2267171,
+      "mismo"
+     ],
+     [
+      831220,
+      "otro"
+     ],
+     [
+      1964801,
+      "mismo"
+     ],
+     [
+      1962498,
+      "mismo"
+     ],
+     [
+      1979553,
+      "otro"
+     ],
+     [
+      1774255,
+      "otro"
+     ],
+     [
+      987203,
+      "otro"
+     ],
+     [
+      2044478,
+      "otro"
+     ],
+     [
+      1466129,
+      "mismo"
+     ],
+     [
+      2055472,
+      "otro"
+     ],
+     [
+      2129792,
+      "otro"
+     ],
+     [
+      2233291,
+      "otro"
+     ],
+     [
+      1486993,
+      "otro"
+     ],
+     [
+      2114335,
+      "otro"
+     ],
+     [
+      2036932,
+      "otro"
+     ],
+     [
+      119515,
+      "otro"
+     ],
+     [
+      1685915,
+      "otro"
+     ],
+     [
+      837267,
+      "otro"
+     ],
+     [
+      2235889,
+      "otro"
+     ]
+    ],
+    "timing_s": 0.52,
+    "llm_latency_s": [
+     4.59,
+     10.75
+    ]
+   },
+   "v2s_n": 11,
+   "v2s_level": "high"
+  },
+  {
+   "pid": 2061076,
+   "label": "poco",
+   "src": "H-653 unico",
+   "nota": "kit reparador de bisagras",
+   "cluster_id": 884945,
+   "title": "kit reparador de bisagras pro x 8 und",
+   "v1_level": null,
+   "v1_n": 1,
+   "v1_queries": [
+    "reparador bisagras"
+   ],
+   "v2_level": "mid",
+   "v2_n": 4,
+   "v2_queries": [
+    "kit reparacion bisagras",
+    "reparador bisagras",
+    "reparacion bisagras",
+    "reparar bisagras"
+   ],
+   "v2_breakdown": {
+    "kind": "function",
+    "method": "llm-judge",
+    "noun": "kit reparador de bisagras",
+    "hook": null,
+    "funcion": "reparar y mantener bisagras",
+    "marca": "Dropi",
+    "own_suppliers": 1,
+    "candidates": 30,
+    "lexical_suppliers": 146,
+    "semantic_candidates": 0,
+    "accepted": 6,
+    "labels": {
+     "mismo": 4,
+     "parecido": 2,
+     "otro": 24
+    },
+    "same_suppliers": 5,
+    "per_query": {
+     "kit reparacion bisagras": 80,
+     "reparador bisagras": 99,
+     "reparacion bisagras": 80,
+     "reparar bisagras": 31
+    },
+    "skipped_queries": [],
+    "lower_bound": false,
+    "vote_counts": [
+     [
+      4,
+      2
+     ],
+     [
+      1,
+      1
+     ]
+    ],
+    "rejected_examples": [
+     {
+      "product_id": 348698,
+      "title": "Set de bisagras x 2 pcs"
+     },
+     {
+      "product_id": 649127,
+      "title": "Kit reparador de vidrio"
+     },
+     {
+      "product_id": 841015,
+      "title": "Guia Para Instalacion De Bisagras Kit De"
+     },
+     {
+      "product_id": 198070,
+      "title": "KIT REPARADOR DE VIDRIO  PARABRISA"
+     },
+     {
+      "product_id": 1389559,
+      "title": "BISAGRA TUBULAR 3/8 x UND,"
+     }
+    ],
+    "examples": [
+     {
+      "product_id": 2031707,
+      "identity": 552251,
+      "cluster_id": null,
+      "title": "Plara de reparacion de bisagras"
+     },
+     {
+      "product_id": 2153946,
+      "identity": 28386,
+      "cluster_id": null,
+      "title": "KIT LIMPIEZA + REPARACION"
+     },
+     {
+      "product_id": 939052,
+      "identity": 245642,
+      "cluster_id": null,
+      "title": "kit de Reparación"
+     },
+     {
+      "product_id": 1977270,
+      "identity": 475263,
+      "cluster_id": null,
+      "title": "Kit emergencia y reparación Milagros"
+     },
+     {
+      "product_id": 1613884,
+      "identity": 423388,
+      "cluster_id": null,
+      "title": "Kit Reparacion Profunda"
+     }
+    ],
+    "use_mismatch": false,
+    "judged": [
+     [
+      2031707,
+      "mismo"
+     ],
+     [
+      2153946,
+      "parecido"
+     ],
+     [
+      939052,
+      "mismo"
+     ],
+     [
+      1977270,
+      "mismo"
+     ],
+     [
+      348698,
+      "otro"
+     ],
+     [
+      649127,
+      "otro"
+     ],
+     [
+      841015,
+      "otro"
+     ],
+     [
+      198070,
+      "otro"
+     ],
+     [
+      1389559,
+      "otro"
+     ],
+     [
+      1613884,
+      "parecido"
+     ],
+     [
+      772093,
+      "otro"
+     ],
+     [
+      1877433,
+      "otro"
+     ],
+     [
+      791832,
+      "otro"
+     ],
+     [
+      330855,
+      "otro"
+     ],
+     [
+      1924698,
+      "otro"
+     ],
+     [
+      123407,
+      "otro"
+     ],
+     [
+      847567,
+      "otro"
+     ],
+     [
+      911380,
+      "otro"
+     ],
+     [
+      88173,
+      "otro"
+     ],
+     [
+      1899749,
+      "mismo"
+     ],
+     [
+      138243,
+      "otro"
+     ],
+     [
+      1850908,
+      "otro"
+     ],
+     [
+      2263714,
+      "otro"
+     ],
+     [
+      1865832,
+      "otro"
+     ],
+     [
+      1264477,
+      "otro"
+     ],
+     [
+      2042712,
+      "otro"
+     ],
+     [
+      580431,
+      "otro"
+     ],
+     [
+      874608,
+      "otro"
+     ],
+     [
+      1655508,
+      "otro"
+     ],
+     [
+      1941606,
+      "otro"
+     ]
+    ],
+    "timing_s": 0.56,
+    "llm_latency_s": [
+     4.34,
+     10.53
+    ]
+   },
+   "v2s_n": 5,
+   "v2s_level": "mid"
+  },
+  {
+   "pid": 2131469,
+   "label": "poco",
+   "src": "H-653 unico",
+   "nota": "kit microinfusion capilar",
+   "cluster_id": 896111,
+   "title": "kit regeneración capilar-microinfusión",
+   "v1_level": "low",
+   "v1_n": 3,
+   "v1_queries": [
+    "regeneracion capilar"
+   ],
+   "v2_level": "mid",
+   "v2_n": 4,
+   "v2_queries": [
+    "regeneracion capilar",
+    "crecimiento cabello",
+    "tratamiento cabello",
+    "capilar fortalece"
+   ],
+   "v2_breakdown": {
+    "kind": "function",
+    "method": "llm-judge",
+    "noun": "kit regeneración capilar",
+    "hook": null,
+    "funcion": "recuperar y fortalecer el cabello",
+    "marca": "Dropi",
+    "own_suppliers": 1,
+    "candidates": 40,
+    "lexical_suppliers": 373,
+    "semantic_candidates": 10,
+    "accepted": 3,
+    "labels": {
+     "mismo": 1,
+     "parecido": 2,
+     "otro": 37
+    },
+    "same_suppliers": 2,
+    "per_query": {
+     "regeneracion capilar": 2,
+     "crecimiento cabello": 24,
+     "tratamiento cabello": 370,
+     "capilar fortalece": 3
+    },
+    "skipped_queries": [],
+    "lower_bound": false,
+    "vote_counts": [
+     [
+      1,
+      2
+     ],
+     [
+      3,
+      4
+     ]
+    ],
+    "rejected_examples": [
+     {
+      "product_id": 2044478,
+      "title": "DI Kit Cuidado Cabello"
+     },
+     {
+      "product_id": 2114335,
+      "title": "Kit cuidado del cabello"
+     },
+     {
+      "product_id": 2123911,
+      "title": "Kit de Decoración para el Cabello"
+     },
+     {
+      "product_id": 2137311,
+      "title": "Kit Para El Cuidado Y Lavado Del Cabello"
+     },
+     {
+      "product_id": 1904447,
+      "title": "Kit Para El Cuidado y Lavado Del Cabello"
+     }
+    ],
+    "examples": [
+     {
+      "product_id": 720291,
+      "identity": 70647,
+      "cluster_id": null,
+      "title": "KIT REGENERACIÓN CAPILAR"
+     },
+     {
+      "product_id": 2272526,
+      "identity": 45331,
+      "cluster_id": null,
+      "title": "Regeneracion Capilar Con Microagujas MMM"
+     },
+     {
+      "product_id": 6277,
+      "identity": 2090,
+      "cluster_id": null,
+      "title": "KIT PARA CAÍDA DEL CABELLO"
+     }
+    ],
+    "use_mismatch": false,
+    "judged": [
+     [
+      720291,
+      "mismo"
+     ],
+     [
+      2272526,
+      "parecido"
+     ],
+     [
+      2044478,
+      "otro"
+     ],
+     [
+      2114335,
+      "otro"
+     ],
+     [
+      2123911,
+      "otro"
+     ],
+     [
+      2137311,
+      "otro"
+     ],
+     [
+      1904447,
+      "otro"
+     ],
+     [
+      6277,
+      "parecido"
+     ],
+     [
+      2021196,
+      "otro"
+     ],
+     [
+      2207279,
+      "otro"
+     ],
+     [
+      2008316,
+      "otro"
+     ],
+     [
+      1965489,
+      "otro"
+     ],
+     [
+      675851,
+      "otro"
+     ],
+     [
+      1760394,
+      "otro"
+     ],
+     [
+      1979553,
+      "otro"
+     ],
+     [
+      831220,
+      "otro"
+     ],
+     [
+      2046615,
+      "otro"
+     ],
+     [
+      2258846,
+      "otro"
+     ],
+     [
+      1975417,
+      "otro"
+     ],
+     [
+      2045834,
+      "otro"
+     ],
+     [
+      930484,
+      "otro"
+     ],
+     [
+      1448861,
+      "otro"
+     ],
+     [
+      840888,
+      "otro"
+     ],
+     [
+      2267171,
+      "otro"
+     ],
+     [
+      1466129,
+      "otro"
+     ],
+     [
+      2055472,
+      "otro"
+     ],
+     [
+      2271657,
+      "otro"
+     ],
+     [
+      2129792,
+      "otro"
+     ],
+     [
+      2008352,
+      "otro"
+     ],
+     [
+      1652543,
+      "otro"
+     ],
+     [
+      960277,
+      "otro"
+     ],
+     [
+      1329420,
+      "otro"
+     ],
+     [
+      2189213,
+      "otro"
+     ],
+     [
+      2153831,
+      "otro"
+     ],
+     [
+      1733658,
+      "otro"
+     ],
+     [
+      2179136,
+      "otro"
+     ],
+     [
+      55864,
+      "otro"
+     ],
+     [
+      600305,
+      "otro"
+     ],
+     [
+      1905389,
+      "otro"
+     ],
+     [
+      1843527,
+      "otro"
+     ]
+    ],
+    "timing_s": 0.57,
+    "llm_latency_s": [
+     4.24,
+     12.42
+    ]
+   },
+   "v2s_n": 2,
+   "v2s_level": "low"
+  },
+  {
+   "pid": 2228224,
+   "label": "poco",
+   "src": "H-653 unico",
+   "nota": "balsamo Barubt PDRN pink",
+   "cluster_id": 915972,
+   "title": "balsamo barubt pdrn pink",
+   "v1_level": null,
+   "v1_n": 1,
+   "v1_queries": [
+    "balsamo pdrn"
+   ],
+   "v2_level": "saturated",
+   "v2_n": 15,
+   "v2_queries": [
+    "balsamo labios",
+    "crema labios",
+    "hidratante labios",
+    "balsamo labios pdrn"
+   ],
+   "v2_breakdown": {
+    "kind": "function",
+    "method": "llm-judge",
+    "noun": "balsamo para labios",
+    "hook": null,
+    "funcion": "hidratar y proteger los labios",
+    "marca": "Barubt",
+    "own_suppliers": 1,
+    "candidates": 30,
+    "lexical_suppliers": 100,
+    "semantic_candidates": 0,
+    "accepted": 10,
+    "labels": {
+     "otro": 20,
+     "mismo": 3,
+     "parecido": 7
+    },
+    "same_suppliers": 4,
+    "per_query": {
+     "balsamo labios": 8,
+     "crema labios": 57,
+     "hidratante labios": 9,
+     "balsamo labios pdrn": 100
+    },
+    "skipped_queries": [],
+    "lower_bound": false,
+    "vote_counts": [
+     [
+      3,
+      7
+     ],
+     [
+      21,
+      4
+     ]
+    ],
+    "rejected_examples": [
+     {
+      "product_id": 2102169,
+      "title": "MASCARILLA PDRN PINK"
+     },
+     {
+      "product_id": 2191751,
+      "title": "MEDICUBE PDRN PINK CREAM 60ML"
+     },
+     {
+      "product_id": 1989855,
+      "title": "BLOOMSHELL BLOOM LOVE BALSAMO"
+     },
+     {
+      "product_id": 2102384,
+      "title": "BALSAMO KAHI"
+     },
+     {
+      "product_id": 2228031,
+      "title": "BALSAMO KAHI"
+     }
+    ],
+    "examples": [
+     {
+      "product_id": 2243534,
+      "identity": 94,
+      "cluster_id": null,
+      "title": "BALSAMO"
+     },
+     {
+      "product_id": 1637127,
+      "identity": 345873,
+      "cluster_id": null,
+      "title": "BALSAMO DE LABIOS"
+     },
+     {
+      "product_id": 2129142,
+      "identity": 10135,
+      "cluster_id": null,
+      "title": "BALSAMO DE LABIOS"
+     },
+     {
+      "product_id": 2091461,
+      "identity": 97791,
+      "cluster_id": null,
+      "title": "BALSAMO HIDRATANTE"
+     },
+     {
+      "product_id": 2104165,
+      "identity": 2521,
+      "cluster_id": null,
+      "title": "Balsamo Labios Rosy Lips Therapy"
+     }
+    ],
+    "use_mismatch": false,
+    "judged": [
+     [
+      2102169,
+      "otro"
+     ],
+     [
+      2191751,
+      "otro"
+     ],
+     [
+      2243534,
+      "mismo"
+     ],
+     [
+      1989855,
+      "otro"
+     ],
+     [
+      1637127,
+      "mismo"
+     ],
+     [
+      2129142,
+      "mismo"
+     ],
+     [
+      2091461,
+      "parecido"
+     ],
+     [
+      2104165,
+      "parecido"
+     ],
+     [
+      2102384,
+      "otro"
+     ],
+     [
+      2228031,
+      "otro"
+     ],
+     [
+      131246,
+      "otro"
+     ],
+     [
+      2231953,
+      "otro"
+     ],
+     [
+      1900665,
+      "otro"
+     ],
+     [
+      1062593,
+      "parecido"
+     ],
+     [
+      1634402,
+      "parecido"
+     ],
+     [
+      1940375,
+      "parecido"
+     ],
+     [
+      1986284,
+      "otro"
+     ],
+     [
+      2222406,
+      "otro"
+     ],
+     [
+      1828241,
+      "otro"
+     ],
+     [
+      2239781,
+      "parecido"
+     ],
+     [
+      2256756,
+      "parecido"
+     ],
+     [
+      2135812,
+      "otro"
+     ],
+     [
+      2166011,
+      "otro"
+     ],
+     [
+      591813,
+      "otro"
+     ],
+     [
+      2136129,
+      "otro"
+     ],
+     [
+      2180291,
+      "otro"
+     ],
+     [
+      2223804,
+      "otro"
+     ],
+     [
+      720111,
+      "otro"
+     ],
+     [
+      2225618,
+      "otro"
+     ],
+     [
+      2016530,
+      "otro"
+     ]
+    ],
+    "timing_s": 0.57,
+    "llm_latency_s": [
+     4.32,
+     10.44
+    ]
+   },
+   "v2s_n": 4,
+   "v2s_level": "mid"
+  },
+  {
+   "pid": 2280062,
+   "label": "poco",
+   "src": "H-653 unico",
+   "nota": "magicrelax yesnap",
+   "cluster_id": 927060,
+   "title": "magicrelax yesnap x 30 sachets",
+   "v1_level": null,
+   "v1_n": 2,
+   "v1_queries": [
+    "sachets magicrelax",
+    "magicrelax"
+   ],
+   "v2_level": "mid",
+   "v2_n": 4,
+   "v2_queries": [
+    "sachet relajante",
+    "sachet para dormir",
+    "sachet de relajacion",
+    "sachet para descanso",
+    "sachet para calmar"
+   ],
+   "v2_breakdown": {
+    "kind": "function",
+    "method": "llm-judge",
+    "noun": "sachet para relajación",
+    "hook": null,
+    "funcion": "ayudar a relajarse y mejorar el sueño",
+    "marca": "MagicRelax",
+    "own_suppliers": 1,
+    "candidates": 31,
+    "lexical_suppliers": 235,
+    "semantic_candidates": 1,
+    "accepted": 2,
+    "labels": {
+     "otro": 29,
+     "mismo": 2
+    },
+    "same_suppliers": 3,
+    "per_query": {
+     "sachet relajante": 135,
+     "sachet para dormir": 142,
+     "sachet de relajacion": 76,
+     "sachet para descanso": 103,
+     "sachet para calmar": 54
+    },
+    "skipped_queries": [],
+    "lower_bound": false,
+    "vote_counts": [
+     [
+      2,
+      0
+     ],
+     [
+      2,
+      5
+     ]
+    ],
+    "rejected_examples": [
+     {
+      "product_id": 966450,
+      "title": "SACHET CREATINA MAX CREA 30g ELITEMAX"
+     },
+     {
+      "product_id": 1982036,
+      "title": "Sachet Tratamiento Mayonesa Capilar X30"
+     },
+     {
+      "product_id": 1492536,
+      "title": "Dilatador y Relajante anal 30ML EXXTREME"
+     },
+     {
+      "product_id": 1548517,
+      "title": "POWERS´X PACK 100 SACHETS"
+     },
+     {
+      "product_id": 1963558,
+      "title": "SACHET TRATAMIENTO HIALURONICO 30ML*24"
+     }
+    ],
+    "examples": [
+     {
+      "product_id": 2280232,
+      "identity": 223647,
+      "cluster_id": null,
+      "title": "Aceite de cannabis para dormir Cont.30ml"
+     },
+     {
+      "product_id": 2269921,
+      "identity": 651177,
+      "cluster_id": null,
+      "title": "YESNAP MAGICRELAX 8 EN 1 MAGNESIUM"
+     }
+    ],
+    "use_mismatch": false,
+    "judged": [
+     [
+      966450,
+      "otro"
+     ],
+     [
+      1982036,
+      "otro"
+     ],
+     [
+      1492536,
+      "otro"
+     ],
+     [
+      1548517,
+      "otro"
+     ],
+     [
+      1963558,
+      "otro"
+     ],
+     [
+      1990294,
+      "otro"
+     ],
+     [
+      2280232,
+      "mismo"
+     ],
+     [
+      393028,
+      "otro"
+     ],
+     [
+      2201212,
+      "otro"
+     ],
+     [
+      104735,
+      "otro"
+     ],
+     [
+      1902710,
+      "otro"
+     ],
+     [
+      1513399,
+      "otro"
+     ],
+     [
+      1945697,
+      "otro"
+     ],
+     [
+      2153508,
+      "otro"
+     ],
+     [
+      1885693,
+      "otro"
+     ],
+     [
+      2172923,
+      "otro"
+     ],
+     [
+      1688342,
+      "otro"
+     ],
+     [
+      2178999,
+      "otro"
+     ],
+     [
+      1582368,
+      "otro"
+     ],
+     [
+      1894383,
+      "otro"
+     ],
+     [
+      1826709,
+      "otro"
+     ],
+     [
+      1015889,
+      "otro"
+     ],
+     [
+      246266,
+      "otro"
+     ],
+     [
+      1018871,
+      "otro"
+     ],
+     [
+      1888496,
+      "otro"
+     ],
+     [
+      1592691,
+      "otro"
+     ],
+     [
+      684928,
+      "otro"
+     ],
+     [
+      2023235,
+      "otro"
+     ],
+     [
+      121917,
+      "otro"
+     ],
+     [
+      1749951,
+      "otro"
+     ],
+     [
+      2269921,
+      "mismo"
+     ]
+    ],
+    "timing_s": 0.58,
+    "llm_latency_s": [
+     4.76,
+     10.73
+    ]
+   },
+   "v2s_n": 3,
+   "v2s_level": "low"
+  },
+  {
+   "pid": 1190988,
+   "label": "poco",
+   "src": "H-653 unico",
+   "nota": "afilador de cadena de motosierra",
+   "cluster_id": 825369,
+   "title": "afilador d cadena para motosierra",
+   "v1_level": "low",
+   "v1_n": 2,
+   "v1_queries": [
+    "afilador motosierra"
+   ],
+   "v2_level": "low",
+   "v2_n": 1,
+   "v2_queries": [
+    "afilador cadena",
+    "afilador motosierra",
+    "cadena motosierra",
+    "afilador sierra",
+    "afilador cadena motosierra",
+    "afilador sierra cadena"
+   ],
+   "v2_breakdown": {
+    "kind": "function",
+    "method": "llm-judge",
+    "noun": "afilador de cadena para motosierra",
+    "hook": null,
+    "funcion": "mantener afilada la cadena de la motosierra",
+    "marca": "AG-095",
+    "own_suppliers": 1,
+    "candidates": 40,
+    "lexical_suppliers": 429,
+    "semantic_candidates": 10,
+    "accepted": 0,
+    "labels": {
+     "otro": 40
+    },
+    "same_suppliers": 1,
+    "per_query": {
+     "afilador cadena": 352,
+     "afilador motosierra": 255,
+     "cadena motosierra": 15,
+     "afilador sierra": 251,
+     "afilador cadena motosierra": 392,
+     "afilador sierra cadena": 395
+    },
+    "skipped_queries": [],
+    "lower_bound": false,
+    "vote_counts": [
+     [
+      0,
+      0
+     ],
+     [
+      0,
+      0
+     ]
+    ],
+    "rejected_examples": [
+     {
+      "product_id": 1881797,
+      "title": "Afilador Para Cuchillos"
+     },
+     {
+      "product_id": 171320,
+      "title": "AFILADOR DE CUCHILLO"
+     },
+     {
+      "product_id": 316293,
+      "title": "AFILADOR DE CUCHILLO"
+     },
+     {
+      "product_id": 905972,
+      "title": "AFILADOR DE CUCHILLO"
+     },
+     {
+      "product_id": 1759449,
+      "title": "Afilador de cuchillo"
+     }
+    ],
+    "examples": [],
+    "use_mismatch": false,
+    "judged": [
+     [
+      1881797,
+      "otro"
+     ],
+     [
+      171320,
+      "otro"
+     ],
+     [
+      316293,
+      "otro"
+     ],
+     [
+      905972,
+      "otro"
+     ],
+     [
+      1759449,
+      "otro"
+     ],
+     [
+      1857110,
+      "otro"
+     ],
+     [
+      1945515,
+      "otro"
+     ],
+     [
+      2028119,
+      "otro"
+     ],
+     [
+      2079853,
+      "otro"
+     ],
+     [
+      89965,
+      "otro"
+     ],
+     [
+      332563,
+      "otro"
+     ],
+     [
+      1030022,
+      "otro"
+     ],
+     [
+      209948,
+      "otro"
+     ],
+     [
+      260128,
+      "otro"
+     ],
+     [
+      301387,
+      "otro"
+     ],
+     [
+      332076,
+      "otro"
+     ],
+     [
+      388870,
+      "otro"
+     ],
+     [
+      418804,
+      "otro"
+     ],
+     [
+      453510,
+      "otro"
+     ],
+     [
+      1234432,
+      "otro"
+     ],
+     [
+      599230,
+      "otro"
+     ],
+     [
+      1565280,
+      "otro"
+     ],
+     [
+      1868608,
+      "otro"
+     ],
+     [
+      724746,
+      "otro"
+     ],
+     [
+      782952,
+      "otro"
+     ],
+     [
+      924651,
+      "otro"
+     ],
+     [
+      1050917,
+      "otro"
+     ],
+     [
+      1331301,
+      "otro"
+     ],
+     [
+      1565004,
+      "otro"
+     ],
+     [
+      1694037,
+      "otro"
+     ],
+     [
+      2222397,
+      "otro"
+     ],
+     [
+      2120559,
+      "otro"
+     ],
+     [
+      1825624,
+      "otro"
+     ],
+     [
+      1875774,
+      "otro"
+     ],
+     [
+      1877301,
+      "otro"
+     ],
+     [
+      1888635,
+      "otro"
+     ],
+     [
+      2256145,
+      "otro"
+     ],
+     [
+      2250564,
+      "otro"
+     ],
+     [
+      1876811,
+      "otro"
+     ],
+     [
+      2262088,
+      "otro"
+     ]
+    ],
+    "timing_s": 12.35,
+    "llm_latency_s": [
+     4.82,
+     11.78
+    ]
+   },
+   "v2s_n": 1,
+   "v2s_level": "low"
+  },
+  {
+   "pid": 2039946,
+   "label": "poco",
+   "src": "H-653 unico",
+   "nota": "spray de algas",
+   "cluster_id": 882889,
+   "title": "spray de algas",
+   "v1_level": null,
+   "v1_n": 1,
+   "v1_queries": [
+    "spray algas"
+   ],
+   "v2_level": "low",
+   "v2_n": 1,
+   "v2_queries": [
+    "spray antiparasitario",
+    "algas para perros",
+    "repelente natural mascotas",
+    "spray para garrapatas"
+   ],
+   "v2_breakdown": {
+    "kind": "function",
+    "method": "llm-judge",
+    "noun": "spray de algas para mascotas",
+    "hook": null,
+    "funcion": "proteger contra parásitos y malos olores",
+    "marca": "Dropi",
+    "own_suppliers": 1,
+    "candidates": 40,
+    "lexical_suppliers": 298,
+    "semantic_candidates": 10,
+    "accepted": 0,
+    "labels": {
+     "otro": 40
+    },
+    "same_suppliers": 1,
+    "per_query": {
+     "spray antiparasitario": 1,
+     "algas para perros": 262,
+     "repelente natural mascotas": 81,
+     "spray para garrapatas": 3
+    },
+    "skipped_queries": [],
+    "lower_bound": false,
+    "vote_counts": [
+     [
+      0,
+      0
+     ],
+     [
+      0,
+      0
+     ]
+    ],
+    "rejected_examples": [
+     {
+      "product_id": 2051160,
+      "title": "Repelente de Insectos en Spray"
+     },
+     {
+      "product_id": 1385475,
+      "title": "Spray Repelente de piojos"
+     },
+     {
+      "product_id": 2173706,
+      "title": "Spray Repelente de piojos"
+     },
+     {
+      "product_id": 1190449,
+      "title": "Parches Colageno Ojeras Mascarilla Algas"
+     },
+     {
+      "product_id": 82738,
+      "title": "Alisador Algas Marinas, Cabello Natural"
+     }
+    ],
+    "examples": [],
+    "use_mismatch": false,
+    "judged": [
+     [
+      2051160,
+      "otro"
+     ],
+     [
+      1385475,
+      "otro"
+     ],
+     [
+      2173706,
+      "otro"
+     ],
+     [
+      1190449,
+      "otro"
+     ],
+     [
+      82738,
+      "otro"
+     ],
+     [
+      265786,
+      "otro"
+     ],
+     [
+      2143234,
+      "otro"
+     ],
+     [
+      2144606,
+      "otro"
+     ],
+     [
+      2132250,
+      "otro"
+     ],
+     [
+      1680443,
+      "otro"
+     ],
+     [
+      2107145,
+      "otro"
+     ],
+     [
+      884239,
+      "otro"
+     ],
+     [
+      65919,
+      "otro"
+     ],
+     [
+      1109000,
+      "otro"
+     ],
+     [
+      1892116,
+      "otro"
+     ],
+     [
+      1995424,
+      "otro"
+     ],
+     [
+      304698,
+      "otro"
+     ],
+     [
+      1844011,
+      "otro"
+     ],
+     [
+      774319,
+      "otro"
+     ],
+     [
+      701796,
+      "otro"
+     ],
+     [
+      2035011,
+      "otro"
+     ],
+     [
+      2244567,
+      "otro"
+     ],
+     [
+      290263,
+      "otro"
+     ],
+     [
+      1752087,
+      "otro"
+     ],
+     [
+      1248805,
+      "otro"
+     ],
+     [
+      1102362,
+      "otro"
+     ],
+     [
+      2055475,
+      "otro"
+     ],
+     [
+      1745363,
+      "otro"
+     ],
+     [
+      1499697,
+      "otro"
+     ],
+     [
+      1948331,
+      "otro"
+     ],
+     [
+      422427,
+      "otro"
+     ],
+     [
+      1775404,
+      "otro"
+     ],
+     [
+      2075079,
+      "otro"
+     ],
+     [
+      353625,
+      "otro"
+     ],
+     [
+      706551,
+      "otro"
+     ],
+     [
+      2152480,
+      "otro"
+     ],
+     [
+      2103027,
+      "otro"
+     ],
+     [
+      410303,
+      "otro"
+     ],
+     [
+      2234144,
+      "otro"
+     ],
+     [
+      1612412,
+      "otro"
+     ]
+    ],
+    "timing_s": 0.7,
+    "llm_latency_s": [
+     4.64,
+     12.23
+    ]
+   },
+   "v2s_n": 1,
+   "v2s_level": "low"
+  },
+  {
+   "pid": 2246213,
+   "label": "poco",
+   "src": "H-653 unico",
+   "nota": "adhesivos para unas mmm",
+   "cluster_id": 920098,
+   "title": "adhesivos para uñas de pies y manos mmm",
+   "v1_level": "mid",
+   "v1_n": 5,
+   "v1_queries": [
+    "adhesivos mmm"
+   ],
+   "v2_level": "high",
+   "v2_n": 7,
+   "v2_queries": [
+    "adhesivo uñas",
+    "pegar uñas",
+    "adhesivo uñas manos",
+    "adhesivo uñas pies",
+    "uñas adhesivo",
+    "pegar uñas manos"
+   ],
+   "v2_breakdown": {
+    "kind": "function",
+    "method": "llm-judge",
+    "noun": "adhesivo para uñas",
+    "hook": null,
+    "funcion": "pegar uñas de pies y manos",
+    "marca": "MMM",
+    "own_suppliers": 1,
+    "candidates": 30,
+    "lexical_suppliers": 713,
+    "semantic_candidates": 0,
+    "accepted": 6,
+    "labels": {
+     "parecido": 5,
+     "otro": 24,
+     "mismo": 1
+    },
+    "same_suppliers": 2,
+    "per_query": {
+     "adhesivo uñas": 430,
+     "pegar uñas": 327,
+     "adhesivo uñas manos": 652,
+     "adhesivo uñas pies": 526,
+     "uñas adhesivo": 430,
+     "pegar uñas manos": 580
+    },
+    "skipped_queries": [],
+    "lower_bound": false,
+    "vote_counts": [
+     [
+      1,
+      5
+     ],
+     [
+      5,
+      7
+     ]
+    ],
+    "rejected_examples": [
+     {
+      "product_id": 1646828,
+      "title": "122915-barra hidratante manos y pies"
+     },
+     {
+      "product_id": 2102605,
+      "title": "Gomas hidratantes para manos y pies"
+     },
+     {
+      "product_id": 497983,
+      "title": "maquillaje de uñas"
+     },
+     {
+      "product_id": 1632671,
+      "title": "ENDURECEDOR DE UÑAS"
+     },
+     {
+      "product_id": 1294036,
+      "title": "Lima De Uñas Para Bebes O Niños"
+     }
+    ],
+    "examples": [
+     {
+      "product_id": 966619,
+      "identity": 259305,
+      "cluster_id": null,
+      "title": "UÑAS NIÑA CON ADHESIVO"
+     },
+     {
+      "product_id": 922199,
+      "identity": 5935,
+      "cluster_id": null,
+      "title": "Pegamento para uñas Adoro"
+     },
+     {
+      "product_id": 2242417,
+      "identity": 797199,
+      "cluster_id": null,
+      "title": "Parches Adhesivos para Pies x10"
+     },
+     {
+      "product_id": 748451,
+      "identity": 194738,
+      "cluster_id": null,
+      "title": "STICKERS DE UÑAS"
+     },
+     {
+      "product_id": 2143554,
+      "identity": 233898,
+      "cluster_id": null,
+      "title": "Stickers de Uñas – Manos Perfectas en Mi"
+     }
+    ],
+    "use_mismatch": false,
+    "judged": [
+     [
+      966619,
+      "parecido"
+     ],
+     [
+      1646828,
+      "otro"
+     ],
+     [
+      922199,
+      "mismo"
+     ],
+     [
+      2102605,
+      "otro"
+     ],
+     [
+      497983,
+      "otro"
+     ],
+     [
+      2242417,
+      "parecido"
+     ],
+     [
+      748451,
+      "parecido"
+     ],
+     [
+      2143554,
+      "parecido"
+     ],
+     [
+      1632671,
+      "otro"
+     ],
+     [
+      1833314,
+      "parecido"
+     ],
+     [
+      1294036,
+      "otro"
+     ],
+     [
+      2014629,
+      "otro"
+     ],
+     [
+      1752979,
+      "otro"
+     ],
+     [
+      799542,
+      "otro"
+     ],
+     [
+      2083471,
+      "otro"
+     ],
+     [
+      2017425,
+      "otro"
+     ],
+     [
+      1593029,
+      "otro"
+     ],
+     [
+      2097913,
+      "otro"
+     ],
+     [
+      2079390,
+      "otro"
+     ],
+     [
+      279027,
+      "otro"
+     ],
+     [
+      1572735,
+      "otro"
+     ],
+     [
+      2125337,
+      "otro"
+     ],
+     [
+      2096112,
+      "otro"
+     ],
+     [
+      594334,
+      "otro"
+     ],
+     [
+      570223,
+      "otro"
+     ],
+     [
+      906187,
+      "otro"
+     ],
+     [
+      2136589,
+      "otro"
+     ],
+     [
+      579126,
+      "otro"
+     ],
+     [
+      2090023,
+      "otro"
+     ],
+     [
+      2219327,
+      "otro"
+     ]
+    ],
+    "timing_s": 0.61,
+    "llm_latency_s": [
+     4.87,
+     11.61
+    ]
+   },
+   "v2s_n": 2,
+   "v2s_level": "low"
+  },
+  {
+   "pid": 2137858,
+   "label": "poco",
+   "src": "H-653 unico",
+   "nota": "Umex balsamo",
+   "cluster_id": 897446,
+   "title": "umex bálsamo reparador",
+   "v1_level": null,
+   "v1_n": 1,
+   "v1_queries": [
+    "balsamo reparador"
+   ],
+   "v2_level": "mid",
+   "v2_n": 6,
+   "v2_queries": [
+    "balsamo piel",
+    "balsamo reparador piel",
+    "balsamo cicatrizante",
+    "balsamo para heridas"
+   ],
+   "v2_breakdown": {
+    "kind": "function",
+    "method": "llm-judge",
+    "noun": "bálsamo reparador para piel",
+    "hook": null,
+    "funcion": "reparar y aliviar la piel irritada",
+    "marca": "umex",
+    "own_suppliers": 1,
+    "candidates": 30,
+    "lexical_suppliers": 271,
+    "semantic_candidates": 0,
+    "accepted": 15,
+    "labels": {
+     "mismo": 3,
+     "parecido": 12,
+     "otro": 15
+    },
+    "same_suppliers": 4,
+    "per_query": {
+     "balsamo piel": 200,
+     "balsamo reparador piel": 256,
+     "balsamo cicatrizante": 79,
+     "balsamo para heridas": 66
+    },
+    "skipped_queries": [],
+    "lower_bound": false,
+    "vote_counts": [
+     [
+      3,
+      12
+     ],
+     [
+      2,
+      0
+     ]
+    ],
+    "rejected_examples": [
+     {
+      "product_id": 1562783,
+      "title": "Bálsamo curativo para perros ó gatos"
+     },
+     {
+      "product_id": 577608,
+      "title": "Carmex Bálsamo Labial Medicado"
+     },
+     {
+      "product_id": 591813,
+      "title": "Bálsamo labial"
+     },
+     {
+      "product_id": 2150703,
+      "title": "Reparador Esmalte Dental"
+     },
+     {
+      "product_id": 1042789,
+      "title": "Bálsamo hidratante mascotas"
+     }
+    ],
+    "examples": [
+     {
+      "product_id": 59295,
+      "identity": 8151,
+      "cluster_id": null,
+      "title": "SERUM REPARADOR"
+     },
+     {
+      "product_id": 1283822,
+      "identity": 323312,
+      "cluster_id": null,
+      "title": "BÁLSAMO DESMAQUILLANTE"
+     },
+     {
+      "product_id": 692493,
+      "identity": 174840,
+      "cluster_id": null,
+      "title": "SHAMPOO REPARADOR - YUBLANSSA"
+     },
+     {
+      "product_id": 33597,
+      "identity": 259,
+      "cluster_id": null,
+      "title": "Serum Reparador Celular x 30 ml"
+     },
+     {
+      "product_id": 2143281,
+      "identity": 57938,
+      "cluster_id": null,
+      "title": "Base reparadora"
+     }
+    ],
+    "use_mismatch": false,
+    "judged": [
+     [
+      59295,
+      "mismo"
+     ],
+     [
+      1283822,
+      "parecido"
+     ],
+     [
+      692493,
+      "mismo"
+     ],
+     [
+      33597,
+      "mismo"
+     ],
+     [
+      2143281,
+      "parecido"
+     ],
+     [
+      2248705,
+      "parecido"
+     ],
+     [
+      189669,
+      "parecido"
+     ],
+     [
+      1562783,
+      "otro"
+     ],
+     [
+      577608,
+      "otro"
+     ],
+     [
+      591813,
+      "otro"
+     ],
+     [
+      2150703,
+      "otro"
+     ],
+     [
+      2091459,
+      "parecido"
+     ],
+     [
+      1042789,
+      "otro"
+     ],
+     [
+      1383583,
+      "parecido"
+     ],
+     [
+      1681439,
+      "otro"
+     ],
+     [
+      410886,
+      "otro"
+     ],
+     [
+      2239914,
+      "parecido"
+     ],
+     [
+      1272378,
+      "parecido"
+     ],
+     [
+      1979783,
+      "parecido"
+     ],
+     [
+      880929,
+      "otro"
+     ],
+     [
+      1725677,
+      "parecido"
+     ],
+     [
+      1684584,
+      "parecido"
+     ],
+     [
+      1094937,
+      "parecido"
+     ],
+     [
+      2238149,
+      "otro"
+     ],
+     [
+      2207770,
+      "otro"
+     ],
+     [
+      593255,
+      "otro"
+     ],
+     [
+      11124,
+      "otro"
+     ],
+     [
+      1382785,
+      "otro"
+     ],
+     [
+      2016530,
+      "otro"
+     ],
+     [
+      1063885,
+      "otro"
+     ]
+    ],
+    "timing_s": 0.61,
+    "llm_latency_s": [
+     4.56,
+     10.06
+    ]
+   },
+   "v2s_n": 4,
+   "v2s_level": "mid"
+  },
+  {
+   "pid": 1565338,
+   "label": "poco",
+   "src": "H-653 unico",
+   "nota": "instant virgin",
+   "cluster_id": 834360,
+   "title": "instant virgin",
+   "v1_level": null,
+   "v1_n": 1,
+   "v1_queries": [
+    "instant virgin"
+   ],
+   "v2_level": "low",
+   "v2_n": 3,
+   "v2_queries": [
+    "shampoo seco",
+    "shampoo para cabello seco",
+    "hidratante cabello",
+    "shampoo seco cabello"
+   ],
+   "v2_breakdown": {
+    "kind": "function",
+    "method": "llm-judge",
+    "noun": "shampoo para cabello seco",
+    "hook": null,
+    "funcion": "hidratar y recuperar el cabello seco",
+    "marca": "Instant Virgin",
+    "own_suppliers": 1,
+    "candidates": 31,
+    "lexical_suppliers": 625,
+    "semantic_candidates": 1,
+    "accepted": 6,
+    "labels": {
+     "otro": 25,
+     "mismo": 1,
+     "parecido": 5
+    },
+    "same_suppliers": 2,
+    "per_query": {
+     "shampoo seco": 4,
+     "shampoo para cabello seco": 564,
+     "hidratante cabello": 452,
+     "shampoo seco cabello": 564
+    },
+    "skipped_queries": [],
+    "lower_bound": false,
+    "vote_counts": [
+     [
+      1,
+      5
+     ],
+     [
+      0,
+      4
+     ]
+    ],
+    "rejected_examples": [
+     {
+      "product_id": 2011158,
+      "title": "Hidratante Vaginal Íntimo"
+     },
+     {
+      "product_id": 2134261,
+      "title": "Lubricante Hidratante Vaginal LUB072"
+     },
+     {
+      "product_id": 119931,
+      "title": "Lubricante Intimo Hidratante Vaginal"
+     },
+     {
+      "product_id": 2196634,
+      "title": "Negro Hair Dye Shampoo Tinte Instantaneo"
+     },
+     {
+      "product_id": 2104904,
+      "title": "Tinte Para Cabello Tapa Canas Instantane"
+     }
+    ],
+    "examples": [
+     {
+      "product_id": 1245552,
+      "identity": 330565,
+      "cluster_id": null,
+      "title": "SHAMPOO REPARACION INMEDIATA"
+     },
+     {
+      "product_id": 976453,
+      "identity": 5381,
+      "cluster_id": null,
+      "title": "CREMA TRULY HIDRATANTE"
+     },
+     {
+      "product_id": 1817710,
+      "identity": 156110,
+      "cluster_id": null,
+      "title": "Crema hidratante truly-soft serve"
+     },
+     {
+      "product_id": 2143781,
+      "identity": 233898,
+      "cluster_id": null,
+      "title": "Brillo Mágico Hidratante Magic"
+     },
+     {
+      "product_id": 165222,
+      "identity": 30203,
+      "cluster_id": null,
+      "title": "Brillo e Hidratante"
+     }
+    ],
+    "use_mismatch": false,
+    "judged": [
+     [
+      2011158,
+      "otro"
+     ],
+     [
+      1245552,
+      "mismo"
+     ],
+     [
+      976453,
+      "parecido"
+     ],
+     [
+      2134261,
+      "otro"
+     ],
+     [
+      119931,
+      "otro"
+     ],
+     [
+      2196634,
+      "otro"
+     ],
+     [
+      1817710,
+      "parecido"
+     ],
+     [
+      2104904,
+      "otro"
+     ],
+     [
+      2076867,
+      "otro"
+     ],
+     [
+      2143781,
+      "parecido"
+     ],
+     [
+      2071721,
+      "otro"
+     ],
+     [
+      165222,
+      "parecido"
+     ],
+     [
+      1983786,
+      "parecido"
+     ],
+     [
+      2209680,
+      "otro"
+     ],
+     [
+      2036932,
+      "otro"
+     ],
+     [
+      261460,
+      "otro"
+     ],
+     [
+      2090240,
+      "otro"
+     ],
+     [
+      2107405,
+      "otro"
+     ],
+     [
+      1031551,
+      "otro"
+     ],
+     [
+      1828766,
+      "otro"
+     ],
+     [
+      595891,
+      "otro"
+     ],
+     [
+      407349,
+      "otro"
+     ],
+     [
+      2271515,
+      "otro"
+     ],
+     [
+      2280773,
+      "otro"
+     ],
+     [
+      307970,
+      "otro"
+     ],
+     [
+      2103027,
+      "otro"
+     ],
+     [
+      1920912,
+      "otro"
+     ],
+     [
+      2120406,
+      "otro"
+     ],
+     [
+      2086722,
+      "otro"
+     ],
+     [
+      2219534,
+      "otro"
+     ],
+     [
+      1888596,
+      "otro"
+     ]
+    ],
+    "timing_s": 0.53,
+    "llm_latency_s": [
+     4.31,
+     9.9
+    ]
+   },
+   "v2s_n": 2,
+   "v2s_level": "low"
+  }
+ ]
+}

@@ -1,0 +1,176 @@
+{
+  "build": "cv2.9",
+  "scope": "explorer",
+  "identity_version": "sg-v3",
+  "config": {
+    "version": "concepto-v1.1",
+    "low_max": 3,
+    "mid_max": 6,
+    "high_max": 12,
+    "noun_min_first": 3,
+    "noun_scan": 4,
+    "hook_share_max": 0.3,
+    "hook_min_ident": 2,
+    "hook_alone_max": 40,
+    "hook_alone_share": 0.25,
+    "broad_noun": 50,
+    "name_max_df": 2,
+    "colloc_share": 0.5,
+    "unique_min_df": 3,
+    "hook_min_lift": 0.5,
+    "tau_sem": 0.85,
+    "max_queries": 4
+  },
+  "measure": {
+    "info": {
+      "listings": 247713,
+      "stems": 45206,
+      "identity_version": "sg-v3",
+      "measured": 348,
+      "llm_terms": 0,
+      "timing": {
+        "load_s": 43.6,
+        "measure_s": 5.8
+      }
+    },
+    "all": {
+      "n": 348,
+      "levels": {
+        "low": 195,
+        "mid": 40,
+        "high": 18,
+        "saturated": 22,
+        "unknown": 73
+      },
+      "kinds": {
+        "noun+unique": 49,
+        "noun+hook": 248,
+        "name": 20,
+        "noun": 27,
+        "named": 4
+      },
+      "suppliers": {
+        "p10": 1.0,
+        "p50": 2.0,
+        "p80": 4.0,
+        "p90": 7.0
+      },
+      "gt6": 40,
+      "gt12": 22,
+      "use_mismatch": 16
+    },
+    "by_view": {
+      "1": {
+        "n": 284,
+        "levels": {
+          "low": 172,
+          "mid": 29,
+          "high": 11,
+          "saturated": 15,
+          "unknown": 57
+        },
+        "kinds": {
+          "noun+unique": 38,
+          "noun+hook": 210,
+          "name": 15,
+          "noun": 17,
+          "named": 4
+        },
+        "suppliers": {
+          "p10": 1.0,
+          "p50": 2.0,
+          "p80": 3.0,
+          "p90": 6.0
+        },
+        "gt6": 26,
+        "gt12": 15,
+        "use_mismatch": 10
+      },
+      "2": {
+        "n": 319,
+        "levels": {
+          "low": 184,
+          "mid": 37,
+          "high": 16,
+          "saturated": 18,
+          "unknown": 64
+        },
+        "kinds": {
+          "noun+unique": 43,
+          "noun+hook": 233,
+          "name": 17,
+          "noun": 22,
+          "named": 4
+        },
+        "suppliers": {
+          "p10": 1.0,
+          "p50": 2.0,
+          "p80": 4.0,
+          "p90": 7.0
+        },
+        "gt6": 34,
+        "gt12": 18,
+        "use_mismatch": 15
+      },
+      "3": {
+        "n": 328,
+        "levels": {
+          "low": 188,
+          "mid": 37,
+          "high": 17,
+          "saturated": 19,
+          "unknown": 67
+        },
+        "kinds": {
+          "noun+unique": 45,
+          "noun+hook": 237,
+          "name": 18,
+          "noun": 24,
+          "named": 4
+        },
+        "suppliers": {
+          "p10": 1.0,
+          "p50": 2.0,
+          "p80": 4.0,
+          "p90": 7.0
+        },
+        "gt6": 36,
+        "gt12": 19,
+        "use_mismatch": 16
+      },
+      "4": {
+        "n": 344,
+        "levels": {
+          "low": 195,
+          "mid": 40,
+          "high": 18,
+          "saturated": 21,
+          "unknown": 70
+        },
+        "kinds": {
+          "noun+unique": 47,
+          "noun+hook": 247,
+          "name": 19,
+          "noun": 27,
+          "named": 4
+        },
+        "suppliers": {
+          "p10": 1.0,
+          "p50": 2.0,
+          "p80": 4.0,
+          "p90": 7.0
+        },
+        "gt6": 39,
+        "gt12": 21,
+        "use_mismatch": 16
+      }
+    }
+  },
+  "written": {
+    "written": 348,
+    "cleared": 0
+  },
+  "timing_s_persist": 18.3,
+  "timing_s_total": 89.2,
+  "peak_private_mb": "1,297"
+}

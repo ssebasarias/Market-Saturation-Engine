@@ -1,0 +1,39 @@
+# Variantes del juez medidas en verdad.json (salida de resumen_variantes.py; ver evidencia §3)
+== eval-b.json None
+  peso parecido 1.0: todo 18/26 llenos, 12/15 fuertes (pierde ['Mobika suplemento articula', 'magicrelax yesnap', 'instant virgin']) | H-675 6/8 llenos, 5/6 fuertes (pierde ['Mobika suplemento articula'])
+  peso parecido 0.5: todo 18/26 llenos, 13/15 fuertes (pierde ['Mobika suplemento articula', 'instant virgin']) | H-675 6/8 llenos, 5/6 fuertes (pierde ['Mobika suplemento articula'])
+  peso parecido 0.0: todo 7/26 llenos, 15/15 fuertes (pierde []) | H-675 3/8 llenos, 6/6 fuertes (pierde [])
+== eval-c.json None
+  peso parecido 1.0: todo 19/26 llenos, 11/15 fuertes (pierde ['medias terapia magnetica', 'kit microinfusion capilar', 'balsamo Barubt PDRN pink', 'spray de algas']) | H-675 7/8 llenos, 5/6 fuertes (pierde ['medias terapia magnetica'])
+  peso parecido 0.5: todo 18/26 llenos, 12/15 fuertes (pierde ['kit microinfusion capilar', 'balsamo Barubt PDRN pink', 'spray de algas']) | H-675 7/8 llenos, 6/6 fuertes (pierde [])
+  peso parecido 0.0: todo 5/26 llenos, 13/15 fuertes (pierde ['balsamo Barubt PDRN pink', 'spray de algas']) | H-675 0/8 llenos, 6/6 fuertes (pierde [])
+== eval-d.json None
+  peso parecido 1.0: todo 22/26 llenos, 8/15 fuertes (pierde ['medias terapia magnetica', 'rebanador de queso', 'Mobika suplemento articula', 'kit reparador de bisagras', 'balsamo Barubt PDRN pink', 'adhesivos para unas mmm', 'Umex balsamo']) | H-675 8/8 llenos, 3/6 fuertes (pierde ['medias terapia magnetica', 'rebanador de queso', 'Mobika suplemento articula'])
+  peso parecido 0.5: todo 20/26 llenos, 12/15 fuertes (pierde ['medias terapia magnetica', 'balsamo Barubt PDRN pink', 'Umex balsamo']) | H-675 8/8 llenos, 5/6 fuertes (pierde ['medias terapia magnetica'])
+  peso parecido 0.0: todo 10/26 llenos, 15/15 fuertes (pierde []) | H-675 4/8 llenos, 6/6 fuertes (pierde [])
+== eval-e-bin.json ['judge_mode=binary']
+  peso parecido 1.0: todo 21/26 llenos, 10/15 fuertes (pierde ['rebanador de queso', 'kit reparador de bisagras', 'kit microinfusion capilar', 'balsamo Barubt PDRN pink', 'Umex balsamo']) | H-675 8/8 llenos, 5/6 fuertes (pierde ['rebanador de queso'])
+  peso parecido 0.5: todo 21/26 llenos, 10/15 fuertes (pierde ['rebanador de queso', 'kit reparador de bisagras', 'kit microinfusion capilar', 'balsamo Barubt PDRN pink', 'Umex balsamo']) | H-675 8/8 llenos, 5/6 fuertes (pierde ['rebanador de queso'])
+  peso parecido 0.0: todo 21/26 llenos, 10/15 fuertes (pierde ['rebanador de queso', 'kit reparador de bisagras', 'kit microinfusion capilar', 'balsamo Barubt PDRN pink', 'Umex balsamo']) | H-675 8/8 llenos, 5/6 fuertes (pierde ['rebanador de queso'])
+== eval-g-l3c8.json ['judge_chunk=8']
+  peso parecido 1.0: todo 25/26 llenos, 3/15 fuertes (pierde ['medias terapia magnetica', 'rebanador de queso', 'Mobika suplemento articula', 'semillas de jazmin aromati', 'kit reparador de bisagras', 'kit microinfusion capilar', 'balsamo Barubt PDRN pink', 'magicrelax yesnap', 'spray de algas', 'adhesivos para unas mmm', 'Umex balsamo', 'instant virgin']) | H-675 8/8 llenos, 2/6 fuertes (pierde ['medias terapia magnetica', 'rebanador de queso', 'Mobika suplemento articula', 'semillas de jazmin aromati'])
+  peso parecido 0.5: todo 25/26 llenos, 6/15 fuertes (pierde ['medias terapia magnetica', 'rebanador de queso', 'Mobika suplemento articula', 'kit reparador de bisagras', 'kit microinfusion capilar', 'balsamo Barubt PDRN pink', 'magicrelax yesnap', 'adhesivos para unas mmm', 'Umex balsamo']) | H-675 8/8 llenos, 3/6 fuertes (pierde ['medias terapia magnetica', 'rebanador de queso', 'Mobika suplemento articula'])
+  peso parecido 0.0: todo 19/26 llenos, 11/15 fuertes (pierde ['Mobika suplemento articula', 'kit microinfusion capilar', 'balsamo Barubt PDRN pink', 'Umex balsamo']) | H-675 7/8 llenos, 5/6 fuertes (pierde ['Mobika suplemento articula'])
+== eval-i-v2.json ['judge_votes=2']
+  peso parecido 1.0: todo 11/26 llenos, 13/15 fuertes (pierde ['Mobika suplemento articula', 'balsamo Barubt PDRN pink']) | H-675 3/8 llenos, 5/6 fuertes (pierde ['Mobika suplemento articula'])
+  peso parecido 0.5: todo 10/26 llenos, 14/15 fuertes (pierde ['balsamo Barubt PDRN pink']) | H-675 3/8 llenos, 6/6 fuertes (pierde [])
+  peso parecido 0.0: todo 4/26 llenos, 15/15 fuertes (pierde []) | H-675 2/8 llenos, 6/6 fuertes (pierde [])
+== eval-j-pair.json ['judge_mode=pair']
+  peso parecido 1.0: todo 10/26 llenos, 13/15 fuertes (pierde ['balsamo Barubt PDRN pink', 'magicrelax yesnap']) | H-675 5/8 llenos, 6/6 fuertes (pierde [])
+  peso parecido 0.5: todo 10/26 llenos, 13/15 fuertes (pierde ['balsamo Barubt PDRN pink', 'magicrelax yesnap']) | H-675 5/8 llenos, 6/6 fuertes (pierde [])
+  peso parecido 0.0: todo 9/26 llenos, 13/15 fuertes (pierde ['balsamo Barubt PDRN pink', 'magicrelax yesnap']) | H-675 5/8 llenos, 6/6 fuertes (pierde [])
+
+== eval-k-votes.json (judge_votes=2, mismos prompts que eval-d): agregación de los dos órdenes
+peso 1.0 regla fwd: 22/26 llenos, 7/15 fuertes, H-675 llenos 8/8; pierde ['medias terapia magnetica', 'rebanador de queso', 'Mobika suplemento articu', 'kit reparador de bisagra', 'balsamo Barubt PDRN pink', 'adhesivos para unas mmm', 'Umex balsamo', 'instant virgin']
+peso 1.0 regla rev: 22/26 llenos, 9/15 fuertes, H-675 llenos 7/8; pierde ['rebanador de queso', 'Mobika suplemento articu', 'kit microinfusion capila', 'balsamo Barubt PDRN pink', 'magicrelax yesnap', 'adhesivos para unas mmm']
+peso 1.0 regla mean: 23/26 llenos, 9/15 fuertes, H-675 llenos 8/8; pierde ['medias terapia magnetica', 'rebanador de queso', 'Mobika suplemento articu', 'balsamo Barubt PDRN pink', 'adhesivos para unas mmm', 'Umex balsamo']
+peso 1.0 regla max: 24/26 llenos, 5/15 fuertes, H-675 llenos 8/8; pierde ['medias terapia magnetica', 'rebanador de queso', 'Mobika suplemento articu', 'kit reparador de bisagra', 'kit microinfusion capila', 'balsamo Barubt PDRN pink', 'magicrelax yesnap', 'adhesivos para unas mmm', 'Umex balsamo', 'instant virgin']
+peso 0.5 regla fwd: 20/26 llenos, 12/15 fuertes, H-675 llenos 8/8; pierde ['medias terapia magnetica', 'balsamo Barubt PDRN pink', 'Umex balsamo']
+peso 0.5 regla rev: 18/26 llenos, 12/15 fuertes, H-675 llenos 7/8; pierde ['Mobika suplemento articu', 'balsamo Barubt PDRN pink', 'adhesivos para unas mmm']
+peso 0.5 regla mean: 20/26 llenos, 13/15 fuertes, H-675 llenos 7/8; pierde ['balsamo Barubt PDRN pink', 'adhesivos para unas mmm']
+peso 0.5 regla max: 23/26 llenos, 10/15 fuertes, H-675 llenos 8/8; pierde ['medias terapia magnetica', 'Mobika suplemento articu', 'balsamo Barubt PDRN pink', 'adhesivos para unas mmm', 'Umex balsamo']

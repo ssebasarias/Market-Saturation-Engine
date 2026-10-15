@@ -1038,3 +1038,25 @@ No cambia v1, ranking, `sat-v1` ni `tipo-v1`.
   ordenar por la medida promueve sus errores (marcas y modelos tomados como gancho, ganchos débiles). El criterio de
   D-535 no se cumple solo con reglas; D-544 propone el paso con LLM en la cabeza y la validación ciega de cada cabeza
   nueva antes de publicar el orden.
+
+### 17.4 `concepto-v2`: competencia por función (**propuesta**, D-685…D-687)
+
+Encargo del orquestador-15oct (H-675/H-676: v1.1 daba `low`/`mid` a 8 de 8 conceptos llenos de la sonda en Dropi).
+Código: `services/winners_v2/concept_v2.py`, `score_concept_competition --version concepto-v2`. Evidencia:
+[2026-10-15-concepto-v2.md](evidencia/2026-10-15-concepto-v2.md).
+
+- **Medida:** el LLM local (qwen3:8b) dice qué es el producto, para qué sirve y 4–6 búsquedas por función (genérico,
+  sinónimos, principio activo, inglés; sin marca). Los candidatos salen del índice de v1.1 (mismas raíces, variantes y
+  vetos de sinónimos) más los vecinos bge-m3 del título; un juez (el mismo modelo) etiqueta cada candidato «mismo /
+  parecido / otro» dos veces, con la lista al derecho y al revés. Conteo = media de los dos órdenes de
+  propias + «mismo» + ½ «parecido»; niveles con los cortes de v1 (≤ 3 / 4–6 / 7–12 / > 12).
+- **Validación:** H-675 7/8 llenos detectados (v1.1 0/8) y 7/7 fuertes conservados; verdad ampliada 20/26 frente a
+  6/26, con 13/15 fuertes frente a 15/15; validación etiquetada por Claude 11/21 frente a 7/21 (H-708).
+- **Coste y alcance:** ≈ 12 s por clúster con la GPU libre: se mide una lista (cabeza de `?orden=exito`), el resto del
+  build conserva v1.1 (`concept_version` dice cuál tiene cada fila). La API y `score_exito` no cambian: leen
+  `concept_level`.
+- **Límites:** títulos que son solo una marca (el LLM adivina, H-710); el juez es ruidoso (H-707); el catálogo cambia
+  con el loader y las respuestas no son exactamente repetibles.
+- **Refresco:** `score_concept_competition` (v1.1) → `score_exito` → `score_concept_competition --build cv2.N --version
+  concepto-v2 --top-exito 300 --llm-cache raw_data/concepto-v2/llm-cache-cv2.N.json` → `score_exito` otra vez (la
+  cabeza que se mide sale de `exito_score` con v1.1).

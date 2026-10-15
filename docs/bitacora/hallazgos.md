@@ -3671,3 +3671,47 @@ Evidencia: [`2026-10-05-sonda-exito.md`](../evidencia/2026-10-05-sonda-exito.md)
 - En 4 hojas de contacto de 50: la foto de 2164790 es una captura de pantalla de un video y la de 2203082 son dos ojos de dibujo animado sobre un suplemento (ambos con `is_product_photo`). «Doble Estimulación Max» (2052703, categoría nula) era un vibrador y pasó el filtro de la ronda 1. Se añadió el filtro de títulos (`ADULT_EXTRA_RE`) y las 2 fotos a `REVISION_VISUAL_R2`.
 - El detector dejó pasar 2 de ≈ 190 fotos vistas (≈ 1 %, como en la ronda 1, H-636).
 - Evidencia: [§4](../evidencia/2026-10-15-votos-ronda2.md).
+<!-- agente-concepto-v2: H-705 … H-714 (competencia de concepto por función). Evidencia: docs/evidencia/2026-10-15-concepto-v2.md -->
+## H-705 · 2026-10-15 · [Entorno] El control de aplicaciones de Windows bloquea la DLL de psycopg 3: `fetch_vectors` (vectores pgvector en binario) ya no funciona
+- 07:27: `import psycopg` falla con «DLL load failed while importing _psycopg: Una directiva de Control de aplicaciones bloqueó este archivo» (`psycopg_binary`); la implementación pura no encuentra `libpq`. Django sigue funcionando porque usa psycopg2.
+- Afecta a todo lo que llama a `services/retrieval.fetch_vectors` (vectores de título y de imagen): `score_concept_competition` con `--tau-sem`, pares, clústeres. No se midió en cada comando.
+- Arreglo en `feat/concepto-v2`, solo para `concept_search.load_vectors`: si psycopg 3 no carga, los vectores viajan como `halfvec_send` por psycopg2 (2 KB por fila; 240,317 vectores en ≈ 20 s). El resto queda como acción del dueño (permitir la DLL) o de un `fix/`.
+- Evidencia: [§1](../evidencia/2026-10-15-concepto-v2.md).
+
+## H-706 · 2026-10-15 · [Concepto] Los vecinos bge-m3 de título no separan «concepto lleno» de «candidato fuerte»
+- En el conjunto de verdad (26 llenos, 15 fuertes), contar identidades con coseno ≥ 0.75 al centroide del clúster da ≥ 7 en 6 de 26 llenos y en 3 de 15 fuertes (rebanador de queso 16, afilador de motosierra 9, microinfusión capilar 8). Torox, minoxidil y limpiador de hígado: 0–3. El nombre de marca pesa más que la función en títulos cortos.
+- Evidencia: [§2](../evidencia/2026-10-15-concepto-v2.md), `concepto-v2/lab-vecinos-bge.txt`.
+
+## H-707 · 2026-10-15 · [Concepto] El juez qwen3:8b (sin pensar) cambia sus etiquetas con el orden y el tamaño de la lista
+- La misma lista de candidatos al revés da otras etiquetas por candidato; en trozos de 8 acepta casi todo (25/26 llenos pero 3/15 fuertes); en sí/no acepta «reparador de cuero» para un bálsamo de piel; de a un par por llamada, 10/26 llenos. Con `think` tarda ≈ 90 s por clúster.
+- Lo más estable medido: la lista entera en una llamada, dos órdenes (adelante y al revés) y el conteo = media de los dos, con «parecido» a medio peso.
+- Evidencia: [§3](../evidencia/2026-10-15-concepto-v2.md), `concepto-v2/variantes.txt`.
+
+## H-708 · 2026-10-15 · [Concepto] `concepto-v2` detecta 7 de los 8 conceptos llenos de H-675 (v1.1: 0) y conserva a los 7 candidatos fuertes
+- `cv2.9`, conjunto de verdad: H-675 llenos en `high`/`saturated` 7/8 (v1.1 0/8); fuertes en `low`/`mid` 7/7 (Glizen incluido, v1.1 7/7).
+- Ampliado con H-653/H-654 (26 llenos, 15 fuertes): 20/26 frente a 6/26; fuertes 13/15 frente a 15/15 (pierde «bálsamo Barubt PDRN» y «adhesivos para uñas mmm»).
+- Validación aparte, etiquetada por Claude con las sondas IA de Dropi (21 llenos, 8 pocos): 11/21 frente a 7/21; 7/8 frente a 7/8.
+- La regla y los prompts se eligieron mirando el conjunto de verdad (≈ 7 variantes): sus cifras son optimistas; la validación no se usó para elegir.
+- Evidencia: [§4](../evidencia/2026-10-15-concepto-v2.md), `concepto-v2/eval-verdad.md`, `eval-validacion.md`.
+
+## H-709 · 2026-10-15 · [Verdad] La mascarilla labial Glizen tiene dos etiquetas opuestas en las sondas
+- H-653 (2 oct) la pone en «marca única, concepto lleno»; H-675 (5 oct) en «candidato fuerte» (concepto ≈ 4) y el #15 (máscara de labios, mismo concepto) en «concepto lleno». Ninguna medida de concepto puede acertar las dos; queda como `conflicto` fuera de las cuentas. v2 le da `mid` (6).
+- Evidencia: `concepto-v2/verdad.json`.
+
+## H-710 · 2026-10-15 · [Concepto] El error que queda en v2 son las búsquedas del LLM cuando el título es solo una marca
+- MAMMOTH → «suplemento mascotas», Lingo Leap → «tazón bebé», «barberine» → «suplemento cabello», «yeast infection» sin candidatos en algunas corridas. Sin descripción (H-633) el modelo adivina.
+- Además, el catálogo cambia con el loader en marcha: entre dos corridas del mismo conjunto 11 de 123 llamadas fueron nuevas (otros candidatos) y algunos niveles se movieron un escalón.
+- Evidencia: [§4–§5](../evidencia/2026-10-15-concepto-v2.md).
+
+## H-711 · 2026-10-15 · [Orden] En `?orden=exito` un «mid» del concepto cuesta decenas de puestos por los empates, aunque su factor sea 1.0
+- Escribir v2 en los 349 clústeres medidos (regla «all») movió 27 de los 50 primeros y bajó al rebanador de queso del 5 al 73, a Mobika del 6 al 85 y a las medias magnéticas del 32 a más allá del 200: v2 les da `mid` (5–6) y v1.1 `low`.
+- Causa: la probabilidad «éxito» (reglas) tiene miles de empates por categoría y la API los desempata por el nivel del concepto (`x_conc`: low antes que mid/sin determinar), así que la frontera low/mid —la más ruidosa de v2— decide la cabeza.
+- Se deshizo (v1.1 otra vez en esos 349) y se escribió con la regla «raise» (D-686).
+- Evidencia: [§5](../evidencia/2026-10-15-concepto-v2.md).
+
+## H-712 · 2026-10-15 · [Orden] Con `concepto-v2` («raise») cambian 15 de los 50 primeros de `?orden=exito` y ningún candidato fuerte se mueve
+- `cv2.9`: v2 escrito en 150 clústeres (105 high, 45 saturated) de 349 medidos; siguen 35 de los 50 primeros. Salen 14 que v2 da lleno (minoxidil, Clarité, set educativo, alma serum, clorofila, orégano…) y 1 por la deriva de v1.1 (rompecabezas de metal, low 3 → mid 4 al volver a medirlo con el catálogo de hoy).
+- Fuertes de H-675: rebanador 5 → 5, Mobika 6 → 6, jazmín 17 → 17, medias magnéticas 32 → 32, spray de encías 48 → 38. Torox 10 → 45.
+- Efecto lateral: la máscara de labios (lleno según la sonda; v2 `mid` 5, no se escribe) sube del 21 al 3 al bajar alma serum en Belleza.
+- Todo `cv2.9`: high 17,250 → 17,350, saturated 58,680 → 58,714.
+- Evidencia: [§6](../evidencia/2026-10-15-concepto-v2.md), `concepto-v2/cabeza.md`.
