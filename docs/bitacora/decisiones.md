@@ -3329,5 +3329,22 @@ Ver el detalle en [evidencia §5](../evidencia/2026-10-05-meta.md). Resumen: cua
   3. Juez: la lista entera, dos veces (adelante y al revés), etiquetas «mismo / parecido / otro».
   4. Conteo = media de los dos órdenes de (propias + «mismo» + ½ «parecido»); niveles con los cortes de v1 (≤ 3 / 4–6 / 7–12 / > 12). `use_mismatch` = falso (el juez ya mira el uso).
 - **Coste:** ≈ 12 s por clúster con la GPU libre; por eso se mide en una lista (cabeza de `?orden=exito`), no en todo el build.
-- **Evidencia:** H-708; `tests/test_concept_v2.py` (15) + `test_concept_search` + `test_api_v2`.
+- **Evidencia:** H-708; `tests/test_concept_v2.py` (16) + `test_concept_search` + `test_api_v2`: 123 passed.
+- **Estado:** propuesta.
+
+## D-686 · 2026-10-15 · (propuesta, ya aplicada en `cv2.9`) `concepto-v2` se escribe solo donde dice lleno («raise»), en la cabeza de `?orden=exito`
+- **Contexto:** H-708 (en H-675: 7/8 llenos frente a 0/8, 7/7 fuertes); H-711 (escribir también los `low`/`mid` de v2 enterró a tres fuertes por los empates).
+- **Decisión:** `score_concept_competition --version concepto-v2 --write-rule raise` (valor por defecto): de los clústeres medidos se escriben con `concept_version = "concepto-v2"` solo los que v2 da `high`/`saturated`; los demás conservan v1.1. En `cv2.9`: 300 primeros de `?orden=exito` + 71 de verdad y validación → 349 medidos, 150 escritos; después `score_exito --build cv2.9` (exito-v1).
+- **Volver a v1.1:** `score_concept_competition --build cv2.9 --scope explorer --clusters docs/evidencia/concepto-v2/clusters-medidos-v2.json` y `score_exito --build cv2.9` (≈ 3 min; las demás filas no se tocan).
+- **Evidencia:** [§5–§6](../evidencia/2026-10-15-concepto-v2.md); H-712.
+- **Estado:** propuesta del agente; escrita en `cv2.9` porque cumplía el criterio del encargo. El orquestador la adopta o la deshace.
+
+## D-687 · 2026-10-15 · (propuesta) Pasos siguientes de concepto-v2
+- **Contexto:** H-707 (juez ruidoso), H-710 (títulos de solo marca), H-711 (empates del orden), H-709 (Glizen).
+- **Propuestas:**
+  1. Desempate de `?orden=exito`: tratar `low` y `mid` igual en `x_conc` (solo `high`/`saturated` cuentan); la frontera low/mid no está validada con nada.
+  2. Refresco (`mse-refresco`): tras `score_exito`, `concepto-v2 --top-exito 300` y otra vez `score_exito` (≈ 70 min de GPU).
+  3. Validación con personas: que el dueño o el dropshipper marquen «concepto lleno» en 30–50 productos de la cabeza nueva (las etiquetas de esta evidencia son del orquestador y de Claude).
+  4. Si se quiere v2 en todo el build: un juez más fuerte o más barato (no hay en local; ≈ 9 días de GPU con qwen3:8b para 63,604 clústeres).
+  5. Arreglar el bloqueo de psycopg 3 (H-705) o pasar `fetch_vectors` a psycopg2.
 - **Estado:** propuesta.

@@ -1,0 +1,55 @@
+{
+  "build": "cv2.9",
+  "version": "concepto-v2",
+  "identity_version": "sg-v3",
+  "clusters": 349,
+  "measured": 349,
+  "llm_calls": 0,
+  "levels": {
+    "low": 109,
+    "mid": 90,
+    "high": 105,
+    "saturated": 45
+  },
+  "config": {
+    "version": "concepto-v2",
+    "low_max": 3,
+    "mid_max": 6,
+    "high_max": 12,
+    "noun_min_first": 3,
+    "noun_scan": 4,
+    "hook_share_max": 0.3,
+    "hook_min_ident": 2,
+    "hook_alone_max": 40,
+    "hook_alone_share": 0.25,
+    "broad_noun": 50,
+    "name_max_df": 2,
+    "colloc_share": 0.5,
+    "unique_min_df": 3,
+    "hook_min_lift": 0.5,
+    "tau_sem": null,
+    "max_queries": 6,
+    "model": "qwen3:8b",
+    "max_candidates": 30,
+    "sem_neighbours": 10,
+    "sem_min_cos": 0.7,
+    "accept": [
+      "mismo",
+      "parecido"
+    ],
+    "judge_mode": "labels3",
+    "judge_think": false,
+    "judge_chunk": 0,
+    "judge_votes": 2,
+    "vote_rule": "mean",
+    "parecido_weight": 0.5,
+    "max_query_rows": 4000,
+    "titles_for_llm": 4
+  },
+  "write_rule": "raise",
+  "to_write": 150,
+  "written": {
+    "written": 150
+  },
+  "timing_s_total": 1.2
+}

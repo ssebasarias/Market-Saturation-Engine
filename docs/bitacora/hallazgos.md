@@ -3675,3 +3675,16 @@ Evidencia: [`2026-10-05-sonda-exito.md`](../evidencia/2026-10-05-sonda-exito.md)
 - MAMMOTH → «suplemento mascotas», Lingo Leap → «tazón bebé», «barberine» → «suplemento cabello», «yeast infection» sin candidatos en algunas corridas. Sin descripción (H-633) el modelo adivina.
 - Además, el catálogo cambia con el loader en marcha: entre dos corridas del mismo conjunto 11 de 123 llamadas fueron nuevas (otros candidatos) y algunos niveles se movieron un escalón.
 - Evidencia: [§4–§5](../evidencia/2026-10-15-concepto-v2.md).
+
+## H-711 · 2026-10-15 · [Orden] En `?orden=exito` un «mid» del concepto cuesta decenas de puestos por los empates, aunque su factor sea 1.0
+- Escribir v2 en los 349 clústeres medidos (regla «all») movió 27 de los 50 primeros y bajó al rebanador de queso del 5 al 73, a Mobika del 6 al 85 y a las medias magnéticas del 32 a más allá del 200: v2 les da `mid` (5–6) y v1.1 `low`.
+- Causa: la probabilidad «éxito» (reglas) tiene miles de empates por categoría y la API los desempata por el nivel del concepto (`x_conc`: low antes que mid/sin determinar), así que la frontera low/mid —la más ruidosa de v2— decide la cabeza.
+- Se deshizo (v1.1 otra vez en esos 349) y se escribió con la regla «raise» (D-686).
+- Evidencia: [§5](../evidencia/2026-10-15-concepto-v2.md).
+
+## H-712 · 2026-10-15 · [Orden] Con `concepto-v2` («raise») cambian 15 de los 50 primeros de `?orden=exito` y ningún candidato fuerte se mueve
+- `cv2.9`: v2 escrito en 150 clústeres (105 high, 45 saturated) de 349 medidos; siguen 35 de los 50 primeros. Salen 14 que v2 da lleno (minoxidil, Clarité, set educativo, alma serum, clorofila, orégano…) y 1 por la deriva de v1.1 (rompecabezas de metal, low 3 → mid 4 al volver a medirlo con el catálogo de hoy).
+- Fuertes de H-675: rebanador 5 → 5, Mobika 6 → 6, jazmín 17 → 17, medias magnéticas 32 → 32, spray de encías 48 → 38. Torox 10 → 45.
+- Efecto lateral: la máscara de labios (lleno según la sonda; v2 `mid` 5, no se escribe) sube del 21 al 3 al bajar alma serum en Belleza.
+- Todo `cv2.9`: high 17,250 → 17,350, saturated 58,680 → 58,714.
+- Evidencia: [§6](../evidencia/2026-10-15-concepto-v2.md), `concepto-v2/cabeza.md`.
